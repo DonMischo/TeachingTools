@@ -29,6 +29,7 @@ from ..display_names import short_name
 from ..models import KiKompassMaterial, KiKompassPruefung, KiKompassStand, Student, Teacher, ToolSession, Transaction
 from .maus import _buchende_lehrkraft, _haus_name
 from ..sitzung import anzeigename, sitzung_fuer, teilnehmer
+from ..freigabe import darf_sitzung
 
 router = APIRouter(prefix="/api/kikompass", tags=["kikompass"])
 
@@ -183,7 +184,7 @@ def sitzung_stand(
 @router.get("/sitzung/{code}/uebersicht", response_model=list[UebersichtZeile])
 def uebersicht(code: str, db: Session = Depends(get_db), teacher: Teacher = Depends(get_current_teacher)):
     session = _sitzung(code, db)
-    if session.created_by != teacher.id and teacher.role != "admin":
+    if not darf_sitzung(db, teacher, session):
         raise HTTPException(403, "Diese Sitzung gehört jemand anderem.")
     zeilen = db.query(KiKompassStand).filter_by(session_id=session.id).all()
     zeilen.sort(key=lambda z: z.name.lower())

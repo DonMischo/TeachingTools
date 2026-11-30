@@ -21,6 +21,7 @@ from ..availability import is_allowed
 from ..database import get_db
 from ..sitzung import anzeigename, csv_antwort, sitzung_fuer, teilnehmer
 from ..models import LebenStand, SitzungStand, Student, Teacher, ToolSession
+from ..freigabe import darf_sitzung
 
 router = APIRouter(prefix="/api/leben", tags=["leben"])
 
@@ -111,7 +112,7 @@ def stand_melden(
 
 def _lehrkraft_sitzung(code: str, db: Session, teacher: Teacher) -> ToolSession:
     session = _sitzung(code, db)
-    if session.created_by != teacher.id and teacher.role != "admin":
+    if not darf_sitzung(db, teacher, session):
         raise HTTPException(403, "Diese Sitzung gehört jemand anderem.")
     return session
 

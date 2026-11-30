@@ -23,6 +23,7 @@ from ..availability import is_allowed
 from ..database import get_db
 from ..models import MainCharacterStand, Student, Teacher, ToolSession
 from ..sitzung import sitzung_fuer, teilnehmer
+from ..freigabe import darf_sitzung
 
 router = APIRouter(prefix="/api/main-character", tags=["main-character"])
 
@@ -100,7 +101,7 @@ def sitzung_stand(
 @router.get("/sitzung/{code}/uebersicht", response_model=Uebersicht)
 def uebersicht(code: str, db: Session = Depends(get_db), teacher: Teacher = Depends(get_current_teacher)):
     session = _sitzung(code, db)
-    if session.created_by != teacher.id and teacher.role != "admin":
+    if not darf_sitzung(db, teacher, session):
         raise HTTPException(403, "Diese Sitzung gehört jemand anderem.")
     zeilen = (
         db.query(MainCharacterStand)

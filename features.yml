@@ -48,6 +48,7 @@ kern:
       - Sitzungen für Klasse, A/B-Hälfte, Kurs oder WPF-Gruppe (jedes Werkzeug, je Klasse ein eigener Code)
       - "Sitzungsmenü ☰: Dashboard (Tabelle, Kacheln, Matrix, Rangliste) und Auswertung (Kennzahlen, schwerste Aufgaben, CSV/PDF/DOCX) als Schublade, jederzeit"
       - Gemeinsamer Sitzungsstand aller Werkzeuge (/api/sitzungen)
+      - "Sitzungen mit Kolleg·innen teilen (Vertretung): die Kollegin leitet Dashboard, Gastzugang und Schließen; nur die Besitzerin teilt, geteilte Sitzungen sind nicht »meine« und lassen sich zurückgeben"
       - Sitzungswahl beim Öffnen jeder Sim: die Lehrkraft wählt Klasse/Kurs oder setzt fort (einmal je Tab, »Ohne Sitzung weiter« möglich)
       - Lernende, die eine Sim direkt öffnen, landen ohne Code in der offenen Sitzung ihrer Klasse bzw. ihres Kurses (bei mehreren wählbar)
       - Verlauf je Person im Dashboard (aufklappbares Log mit ✓/✗), sobald eine Sim ihn meldet

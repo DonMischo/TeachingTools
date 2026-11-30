@@ -34,7 +34,7 @@ Details, Workshop-Instanz und Gestaltungsregeln: [Wiki → Setup](https://github
 
 - **[Hauspokal und Punkte](https://github.com/DonMischo/TeachingTools/wiki/Hauspokal-und-Punkte)** — Live-Häuserdiagramm, Punkte an Klassen, Kurse und Gruppen, Punkte-Leitfaden und Log
 - **[Mitmachen per Code](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code)** — ein Code für alle Werkzeuge (`/play`), QR-Beitritt, zeitlich begrenzter Gastzugang
-- **[Sitzungsmenü](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code#sitzungsmenü)** — Live-Dashboard und Auswertung (CSV, PDF, DOCX) für jedes Werkzeug
+- **[Sitzungsmenü](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code#sitzungsmenü)** — Live-Dashboard und Auswertung (CSV, PDF, DOCX) für jedes Werkzeug; eigene Sitzungen mit Kolleg·innen teilen (Vertretung)
 - **[Selbst mitspielen](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code#selbst-mitspielen)** — Lehrkraft spielt mit, ohne in Ranglisten oder Hauspunkten aufzutauchen
 - **[Erfolge](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code#erfolge)** — alle Erfolge aller Werkzeuge auf einer Seite
 - **Tickets** (`/tickets`) — Fehler, Wünsche, Verbesserungen und Fragen melden, betroffenes Feature wählen, Dringlichkeit von dringend bis nice to have, Upvotes; Admins pflegen alles im Board (Bereiche, Checkliste, Antwort, Zeiterfassung) und tragen Tickets per JSON-Export/-Import zwischen Instanzen (Abgleich ohne Doppelte)

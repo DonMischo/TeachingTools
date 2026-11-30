@@ -23,6 +23,7 @@ from ..database import get_db
 from ..auth import create_guest_token, get_current_teacher, guest_id_to_resume, guest_minutes_left, guest_token_minutes
 from ..models import Teacher
 from ..join_codes import BY_KEY
+from ..freigabe import darf_leiten
 
 router = APIRouter(prefix="/api/guest", tags=["guest"])
 
@@ -195,9 +196,7 @@ def restart_guest_access(
     Angemeldete Schueler sind nicht betroffen; sie haengen nicht am Gast-Token.
     """
     session = _resolve_session(body.tool, body.code, db)
-    entry = BY_KEY[body.tool]
-    owner = getattr(session, entry.owner_column, None)
-    if owner != teacher.id and teacher.role != "admin":
+    if not darf_leiten(db, teacher, body.tool, session):
         raise HTTPException(403, "Das ist nicht deine Sitzung")
     session.guest_epoch = (session.guest_epoch or 0) + 1
     # Der naechste Kurs faengt bei voller Zeit an — der Neustart ist genau fuer

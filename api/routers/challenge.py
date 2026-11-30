@@ -33,6 +33,7 @@ from ..challenge_lauf import AntwortIn, DeckIn, SKINS, STANDARD_STARTSTUFE, Star
 from .. import scoping
 from ..models import ChallengeKalibrierung, ChallengeSet, ChallengeStand, Class, Student, StudentGroupMember, Teacher, ToolSession, Transaction
 from ..upload_utils import ALLOWED_EXTENSIONS, save_image
+from ..freigabe import darf_vertreten
 from .karten_quiz import _anzeigename, _wer
 
 router = APIRouter(prefix="/api/challenge", tags=["challenge"])
@@ -555,7 +556,7 @@ def bestenliste(code: str, spiel: str = "huepfen", db: Session = Depends(get_db)
 
 def _eigene_sitzung(db: Session, code: str, lehrkraft: Teacher) -> ToolSession:
     s = _sitzung(db, code)
-    if s.created_by != lehrkraft.id:
+    if not darf_vertreten(db, lehrkraft, "simulation", s):
         raise HTTPException(403, "Das ist nicht deine Sitzung.")
     return s
 

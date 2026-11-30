@@ -89,6 +89,8 @@ Die Beschriftung ist klein geschrieben: »offen«, »läuft«, »wartet«, »bee
 2. `normal`: Auswertung, CSV, Schließen / Wieder öffnen, Zurücksetzen
 3. `gefahr` (rot): Beenden, **Löschen**. Vor dem Löschen kommt immer ein `confirm`.
 
+**Teilen (Vertretung):** Eigene Sitzungen bekommen »👥 Teilen« (öffnet `SitzungTeilen` in einer `Schublade`), im ☰-Menü steht »👥 Mit Kolleg·in teilen«. Mit mir geteilte Sitzungen stehen in derselben Liste mit »👥 geteilt von …«; sie sind wählbar, schließbar und zurückzugeben, aber nicht »meine« (`mine` false, `geteilt` true) und nicht weiterzuteilen. Backend: `api/freigabe.py` (`darf_sitzung`, `darf_leiten`, `darf_vertreten`) statt eigener `created_by`-Vergleiche.
+
 **Wörter:** Es heißt »Sitzung«, nicht »Session«. Bingo sagt »Runde«.
 
 Nicht wiederverwenden: `SessionGrid` (entfernt) und eigene `<ul>`-Listen.

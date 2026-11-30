@@ -19,6 +19,7 @@ from ..models import ChallengeSet, KartenSatz, SimBeitrag, Student, StudentGroup
 from ..sitzung import teilnehmer
 from ..utils import gen_code
 from .. import availability, scoping, tool_catalog
+from ..freigabe import darf_sitzung, darf_vertreten
 
 router = APIRouter(prefix="/api/tool-sessions", tags=["tool-sessions"])
 
@@ -203,7 +204,8 @@ def update_settings(
     session = db.query(ToolSession).filter_by(code=code.upper()).first()
     if not session:
         raise HTTPException(404, "Sitzung nicht gefunden")
-    if session.created_by != teacher.id:
+    # Besitzerin oder Vertretung — Admins nicht: es sind die Einstellungen der Lehrkraft
+    if not darf_vertreten(db, teacher, "simulation", session):
         raise HTTPException(403, "Das ist nicht deine Sitzung.")
     if len(json.dumps(body)) > SETTINGS_MAX_BYTES:
         raise HTTPException(413, "Die Einstellungen sind zu groß.")
@@ -376,7 +378,7 @@ def beitraege_leeren(
     session = _beitrag_session(code, db)
     if art not in BEITRAG_ARTEN:
         raise HTTPException(422, f"Unbekannte Art: {art}")
-    if session.created_by != teacher.id and teacher.role != "admin":
+    if not darf_sitzung(db, teacher, session):
         raise HTTPException(403, "Diese Sitzung gehört jemand anderem.")
     db.query(SimBeitrag).filter_by(session_id=session.id, art=art).delete()
     db.commit()

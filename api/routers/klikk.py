@@ -15,11 +15,12 @@ from typing import Literal, Union
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy import func
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, object_session
 
 from ..auth import Guest, get_player
 from ..availability import is_allowed
 from ..database import get_db
+from ..freigabe import darf_sitzung
 from ..models import KlikkBeitrag, KlikkGebot, KlikkProfil, KlikkReaktion, KlikkSpielstand, KlikkWoche, Student, Teacher, ToolSession
 from ..sitzung import sitzung_fuer, teilnehmer
 
@@ -105,7 +106,7 @@ def _darf_mitmachen(db: Session, session: ToolSession, spieler) -> None:
 
 
 def _ist_leitung(session: ToolSession, spieler) -> bool:
-    return isinstance(spieler, Teacher) and (spieler.id == session.created_by or spieler.role == "admin")
+    return isinstance(spieler, Teacher) and darf_sitzung(object_session(session), spieler, session)
 
 
 def _stand(session: ToolSession) -> dict:

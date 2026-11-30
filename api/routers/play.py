@@ -12,7 +12,8 @@ from sqlalchemy.orm import Session, object_session
 from ..database import get_db
 from ..auth import get_current_teacher
 from ..join_codes import BY_KEY, JoinCodeTool, find_sessions
-from ..models import Class, Teacher
+from ..freigabe import darf_leiten, ist_besitzer
+from ..models import Class, SitzungFreigabe, Teacher
 from .. import scoping
 
 router = APIRouter(prefix="/api/play", tags=["play"])
@@ -149,9 +150,13 @@ class SessionRow(BaseModel):
     owner: str | None = None
     # Für welche Klasse bzw. welchen Kurs die Sitzung läuft (»9a«, »9 NaT«)
     scope_label: str | None = None
+    # Mit mir geteilt (Vertretung): leiten ja, aber nicht meine — mine bleibt False
+    geteilt: bool = False
+    # Mit wie vielen Kolleg·innen die Besitzerin die Sitzung teilt
+    freigaben: int = 0
 
 
-def _row(tool: JoinCodeTool, session, teacher: Teacher) -> SessionRow:
+def _row(tool: JoinCodeTool, session, teacher: Teacher, geteilt: bool = False) -> SessionRow:
     status = getattr(session, "status", None)
     created = getattr(session, "created_at", None)
     return SessionRow(
@@ -168,6 +173,9 @@ def _row(tool: JoinCodeTool, session, teacher: Teacher) -> SessionRow:
         ref_title=_ref_title(session),
         owner=_owner_name(session, tool),
         scope_label=_scope_label(session),
+        geteilt=geteilt,
+        freigaben=object_session(session).query(SitzungFreigabe)
+        .filter_by(tool=tool.key, code=getattr(session, tool.column)).count(),
     )
 
 
@@ -212,7 +220,8 @@ def list_sessions(
     db: Session = Depends(get_db),
     current: Teacher = Depends(get_current_teacher),
 ):
-    """Laufende Sitzungen eines Werkzeugs — die eigenen, fuer Admins alle.
+    """Laufende Sitzungen eines Werkzeugs — die eigenen, fuer Admins alle,
+    dazu die mit mir geteilten (``geteilt``, hinten angehaengt).
 
     `slug` grenzt die zustandslosen Werkzeuge weiter ein: sie teilen sich das
     Modell ToolSession, "welche Tipp-Sitzungen laufen" braucht also noch den
@@ -227,9 +236,34 @@ def list_sessions(
             raise HTTPException(400, f"{entry.label} kennt keine Slugs")
         q = q.filter(entry.model.tool_slug == slug)
     rows = q.all()
+    geteilt = _geteilte(db, entry, current, slug)
     if hasattr(entry.model, "created_at"):
         rows.sort(key=lambda r: r.created_at or "", reverse=True)
-    return [_row(entry, r, current) for r in rows]
+        geteilt.sort(key=lambda r: r.created_at or "", reverse=True)
+    schon = {id(r) for r in rows}
+    return [_row(entry, r, current) for r in rows] + [
+        _row(entry, r, current, geteilt=True) for r in geteilt if id(r) not in schon]
+
+
+def _geteilte(db: Session, entry: JoinCodeTool, current: Teacher, slug: str | None = None) -> list:
+    codes = [c for (c,) in db.query(SitzungFreigabe.code).filter_by(tool=entry.key, teacher_id=current.id).all()]
+    if not codes:
+        return []
+    q = db.query(entry.model).filter(getattr(entry.model, entry.column).in_(codes))
+    if slug is not None and hasattr(entry.model, "tool_slug"):
+        q = q.filter(entry.model.tool_slug == slug)
+    # Admins sehen fremde Sitzungen ohnehin; geteilt heißt hier: nicht meine
+    return [r for r in q.all() if getattr(r, entry.owner_column, None) != current.id]
+
+
+@router.get("/geteilt", response_model=list[SessionRow])
+def mit_mir_geteilt(db: Session = Depends(get_db), current: Teacher = Depends(get_current_teacher)):
+    """Alle mit mir geteilten Sitzungen, über alle Werkzeuge — für die Vertretung."""
+    out = []
+    for entry in BY_KEY.values():
+        out += [_row(entry, r, current, geteilt=True) for r in _geteilte(db, entry, current)]
+    out.sort(key=lambda r: r.created_at or "", reverse=True)
+    return out
 
 
 def _own_session(tool: str, code: str, db: Session, current: Teacher):
@@ -239,7 +273,7 @@ def _own_session(tool: str, code: str, db: Session, current: Teacher):
     session = db.query(entry.model).filter(getattr(entry.model, entry.column) == code).first()
     if not session:
         raise HTTPException(404, "Sitzung nicht gefunden")
-    if getattr(session, entry.owner_column, None) != current.id and current.role != "admin":
+    if not darf_leiten(db, current, tool, session):
         raise HTTPException(403, "Das ist nicht deine Sitzung")
     return entry, session
 
@@ -263,3 +297,77 @@ def reopen_session(code: str, tool: str, db: Session = Depends(get_db),
     db.commit()
     db.refresh(session)
     return _row(entry, session, current)
+
+
+# ── Teilen mit Kolleg·innen (Vertretung) ────────────────────────────────────
+#
+# Nur die Besitzerin teilt — eine geteilte Sitzung ist nicht eigen, also auch
+# nicht weiterzugeben. Zurückgeben (die eigene Freigabe löschen) darf auch die
+# Kollegin, mit der geteilt wurde.
+
+
+class FreigabeIn(BaseModel):
+    teacher_id: int
+
+
+class FreigabeOut(BaseModel):
+    teacher_id: int
+    name: str
+
+
+def _sitzung_oder_404(tool: str, code: str, db: Session):
+    entry = _tool_or_400(tool)
+    session = db.query(entry.model).filter(getattr(entry.model, entry.column) == code.upper()).first()
+    if not session:
+        raise HTTPException(404, "Sitzung nicht gefunden")
+    return entry, session
+
+
+def _nur_besitzerin(tool: str, code: str, db: Session, current: Teacher):
+    entry, session = _sitzung_oder_404(tool, code, db)
+    if not ist_besitzer(tool, session, current):
+        raise HTTPException(403, "Teilen kann nur, wem die Sitzung gehört.")
+    return entry, session
+
+
+def _freigabe_out(f: SitzungFreigabe) -> FreigabeOut:
+    t = f.teacher
+    return FreigabeOut(teacher_id=f.teacher_id, name=f"{t.first_name} {t.last_name}".strip() if t else "?")
+
+
+@router.get("/sessions/{code}/freigaben", response_model=list[FreigabeOut])
+def freigaben(code: str, tool: str, db: Session = Depends(get_db), current: Teacher = Depends(get_current_teacher)):
+    entry, session = _nur_besitzerin(tool, code, db, current)
+    zeilen = db.query(SitzungFreigabe).filter_by(tool=entry.key, code=getattr(session, entry.column)).all()
+    return sorted((_freigabe_out(f) for f in zeilen), key=lambda f: f.name.lower())
+
+
+@router.post("/sessions/{code}/freigaben", response_model=FreigabeOut, status_code=201)
+def freigabe_geben(code: str, tool: str, body: FreigabeIn, db: Session = Depends(get_db),
+                   current: Teacher = Depends(get_current_teacher)):
+    entry, session = _nur_besitzerin(tool, code, db, current)
+    if body.teacher_id == current.id:
+        raise HTTPException(422, "Die Sitzung gehört dir schon.")
+    kollegin = db.get(Teacher, body.teacher_id)
+    if kollegin is None or not kollegin.active:
+        raise HTTPException(404, "Lehrkraft nicht gefunden")
+    echt = getattr(session, entry.column)
+    f = db.query(SitzungFreigabe).filter_by(tool=entry.key, code=echt, teacher_id=kollegin.id).first()
+    if f is None:
+        f = SitzungFreigabe(tool=entry.key, code=echt, teacher_id=kollegin.id, erteilt_von=current.id)
+        db.add(f)
+        db.commit()
+        db.refresh(f)
+    return _freigabe_out(f)
+
+
+@router.delete("/sessions/{code}/freigaben/{teacher_id}", status_code=204)
+def freigabe_nehmen(code: str, tool: str, teacher_id: int, db: Session = Depends(get_db),
+                    current: Teacher = Depends(get_current_teacher)):
+    """Die Besitzerin nimmt die Freigabe zurück — oder die Kollegin gibt sie zurück."""
+    entry, session = _sitzung_oder_404(tool, code, db)
+    if teacher_id != current.id and not ist_besitzer(tool, session, current):
+        raise HTTPException(403, "Das ist nicht deine Sitzung")
+    db.query(SitzungFreigabe).filter_by(tool=entry.key, code=getattr(session, entry.column),
+                                        teacher_id=teacher_id).delete()
+    db.commit()

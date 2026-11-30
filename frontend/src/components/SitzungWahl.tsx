@@ -30,6 +30,11 @@ export function useWerkzeugSitzung(werkzeug: string, aktiv: boolean,
     () => (alle ?? []).filter(z => z.mine && (refId === undefined || z.ref_id === refId)),
     [alle, refId],
   );
+  // Mit mir geteilt (Vertretung): wählbar, aber nicht meine — kein Vorwählen
+  const geteilte = useMemo(
+    () => (alle ?? []).filter(z => z.geteilt && (refId === undefined || z.ref_id === refId)),
+    [alle, refId],
+  );
 
   async function waehle(code: string) {
     try { setze(await api.toolSessions.get(code)); setFehler(""); } catch { setFehler("Die Sitzung ließ sich nicht laden."); }
@@ -51,7 +56,7 @@ export function useWerkzeugSitzung(werkzeug: string, aktiv: boolean,
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ersteCode, sitzung]);
 
-  return { werkzeug, sitzung, setze, meine, waehle, neu, fehler, laedt: aktiv && isLoading };
+  return { werkzeug, sitzung, setze, meine, geteilte, waehle, neu, fehler, laedt: aktiv && isLoading };
 }
 
 export type SitzungWahl = ReturnType<typeof useWerkzeugSitzung>;

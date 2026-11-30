@@ -27,6 +27,7 @@ from ..display_names import short_name
 from ..models import ExitGameSession, Student, Teacher, ToolSession
 from ..ws_auth import ws_guest, ws_identity
 from ..ws_manager import receive_json, reject
+from ..freigabe import darf_sitzung
 
 router = APIRouter(prefix="/api/medien", tags=["medien-live"])
 
@@ -157,7 +158,7 @@ async def medien_ws(code: str, websocket: WebSocket, db: Session = Depends(get_d
     lehrkraft = False
     if identity and identity[0] == "teacher":
         teacher = db.get(Teacher, identity[1])
-        lehrkraft = bool(teacher and (besitzer == teacher.id or teacher.role == "admin"))
+        lehrkraft = bool(teacher and (besitzer == teacher.id or teacher.role == "admin" or (sitzung is not None and darf_sitzung(db, teacher, sitzung))))
         key = f"l{identity[1]}"
         name = (" ".join(x for x in [f"{teacher.first_name[:1]}." if teacher.first_name else "", teacher.last_name] if x)
                 if teacher else "Lehrkraft")

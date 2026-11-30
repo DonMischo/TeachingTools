@@ -29,6 +29,7 @@ from ..models import Student, Teacher, ToolSession, Transaction, VerkehrPruefung
 from .maus import _buchende_lehrkraft, _haus_name
 from ..ws_auth import ws_guest, ws_identity
 from ..ws_manager import RoomManager, receive_json, reject
+from ..freigabe import darf_sitzung
 
 router = APIRouter(prefix="/api/verkehr", tags=["verkehr"])
 mgr = RoomManager()
@@ -205,7 +206,7 @@ async def verkehr_ws(code: str, websocket: WebSocket, db: Session = Depends(get_
     lehrkraft = False
     if identity and identity[0] == "teacher":
         teacher = db.get(Teacher, identity[1])
-        lehrkraft = bool(teacher and (sitzung.created_by == teacher.id or teacher.role == "admin"))
+        lehrkraft = darf_sitzung(db, teacher, sitzung)
         key, name = f"l{identity[1]}", (" ".join(x for x in [f"{teacher.first_name[:1]}." if teacher.first_name else "", teacher.last_name] if x) if teacher else "Lehrkraft")
     elif identity:
         student = db.get(Student, identity[1])

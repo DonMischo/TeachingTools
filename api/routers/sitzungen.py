@@ -24,6 +24,7 @@ from ..availability import is_allowed
 from ..database import get_db
 from ..models import SitzungStand, Student, Teacher, ToolSession
 from ..sitzung import anzeigename, teilnehmer
+from ..freigabe import darf_sitzung
 from .tool_sessions import SESSION_TOOLS
 
 router = APIRouter(prefix="/api/sitzungen", tags=["sitzungen"])
@@ -105,7 +106,7 @@ def _sitzung(db: Session, code: str) -> ToolSession:
 
 def _eigene_sitzung(db: Session, code: str, teacher: Teacher) -> ToolSession:
     session = _sitzung(db, code)
-    if session.created_by != teacher.id and teacher.role != "admin":
+    if not darf_sitzung(db, teacher, session):
         raise HTTPException(403, "Diese Sitzung gehört jemand anderem.")
     return session
 

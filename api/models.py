@@ -2104,6 +2104,29 @@ class ToolSession(Base):
     creator: Mapped["Teacher"] = relationship()
 
 
+class SitzungFreigabe(Base):
+    """Eine Lehrkraft teilt eine eigene Sitzung mit einer Kollegin — etwa für
+    eine Vertretungsstunde. Die Kollegin darf die Sitzung dann leiten (Übersicht,
+    Gastzugang, Schließen), sie gehört ihr aber nicht: kein Weiterteilen, und in
+    »meine Sitzungen« steht sie nicht.
+
+    Adressiert über die Join-Code-Registry (api/join_codes.py): ``tool`` ist der
+    Schlüssel dort (»simulation« für alle Sims und Werkzeuge), ``code`` der
+    Code der Sitzung. Siehe api/freigabe.py.
+    """
+    __tablename__ = "sitzung_freigaben"
+    __table_args__ = (UniqueConstraint("tool", "code", "teacher_id", name="uq_sitzung_freigabe"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    tool: Mapped[str] = mapped_column(String(30), nullable=False)
+    code: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
+    teacher_id: Mapped[int] = mapped_column(ForeignKey("teachers.id", ondelete="CASCADE"), nullable=False, index=True)
+    erteilt_von: Mapped[int] = mapped_column(ForeignKey("teachers.id", ondelete="CASCADE"), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    teacher: Mapped["Teacher"] = relationship(foreign_keys=[teacher_id])
+
+
 class SitzungStand(Base):
     """Stand einer Person in einer Werkzeugsitzung — eine Zeile je Teilnehmer.
 

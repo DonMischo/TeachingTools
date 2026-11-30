@@ -22,11 +22,12 @@ import { SitzungLeiste, useWerkzeugSitzung, type SitzungWahl } from "@/component
 import SitzungDashboard from "@/components/sitzung/SitzungDashboard";
 import SitzungAuswertung from "@/components/sitzung/SitzungAuswertung";
 import { Schublade } from "@/components/sitzung/Schublade";
+import { SitzungTeilen } from "@/components/sitzung/SitzungTeilen";
 import type { SitzungAnsicht, SitzungQuelle } from "@/lib/sitzung/typen";
 import { WikiAnsicht } from "@/components/wiki/WikiAnsicht";
 import { TicketMelden } from "@/components/tickets/TicketMelden";
 
-type Fenster = "beitritt" | "dashboard" | "auswertung" | "wechseln" | "wiki" | "ticket" | "start";
+type Fenster = "beitritt" | "dashboard" | "auswertung" | "wechseln" | "wiki" | "ticket" | "start" | "teilen";
 
 export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht, wahl, menue, anonym = false, quelle }: {
   tool: string;
@@ -75,7 +76,7 @@ export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht,
     let alt: string | null = null;
     try { alt = sessionStorage.getItem(merk); } catch { /* ohne Speicher fragen wir eben */ }
     if (alt === "ohne") return;
-    if (alt && intern.meine.some(z => z.code === alt)) intern.waehle(alt);
+    if (alt && [...intern.meine, ...intern.geteilte].some(z => z.code === alt)) intern.waehle(alt);
     else setFenster(f => f ?? "start");
     // intern.waehle/meine ändern sich je Render; entscheidend sind Laden und Wahl
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -137,6 +138,9 @@ export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht,
           {!anonym && <MenuePunkt onClick={() => oeffne("auswertung")} title="Kennzahlen, schwerste Aufgaben, Download">📊 Auswertung</MenuePunkt>}
           {w && <MenuePunkt onClick={() => setFenster("wechseln")}>🔄 Sitzung wechseln / neue Klasse</MenuePunkt>}
           <MenuePunkt onClick={() => oeffne("beitritt")}>📱 Code, QR und Gastzugang</MenuePunkt>
+          {session && !w?.geteilte.some(z => z.code === session.code) && (
+            <MenuePunkt onClick={() => setFenster("teilen")} title="Mit einer Kollegin teilen, z. B. für eine Vertretung">👥 Mit Kolleg·in teilen</MenuePunkt>
+          )}
           {session && !anonym && !quelle && <MenuePunkt onClick={neueRunde} gefahr title="Löscht die gemeldeten Stände dieser Sitzung">🧹 Neue Runde</MenuePunkt>}
         </MenueAbschnitt>
         {session && menue && <MenueAbschnitt titel="Anzeige">{menue(session)}</MenueAbschnitt>}
@@ -156,6 +160,11 @@ export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht,
         <Schublade titel={`📊 ${title}`} onClose={schliessen}>
           {warten}
           {session && <SitzungAuswertung code={session.code} ansicht={ansicht} quelle={quelle} titel={title} />}
+        </Schublade>
+      )}
+      {fenster === "teilen" && session && (
+        <Schublade titel={`👥 ${title} teilen`} onClose={schliessen}>
+          <SitzungTeilen tool="simulation" code={session.code} />
         </Schublade>
       )}
       {fenster === "wiki" && (

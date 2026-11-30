@@ -38,6 +38,7 @@ from ..database import get_db
 from ..display_names import short_name
 from ..karten_projektion import SCHEIN, transformiere
 from ..models import Class, KartenBrett, KartenEbeneEigen, KartenLernstand, KartenQuizStand, KartenSatz, Student, Teacher, ToolSession, Transaction
+from ..freigabe import darf_vertreten
 from .karten import DATEN, EIGEN_PRAEFIX, EIGENE, katalog
 
 router = APIRouter(prefix="/api/karten/quiz", tags=["karten-quiz"])
@@ -537,7 +538,7 @@ def selbst_antwort(satz_id: int, body: UebenIn, db: Session = Depends(get_db), w
 
 def _eigene_sitzung(db: Session, code: str, lehrkraft: Teacher) -> ToolSession:
     s = _sitzung(db, code)
-    if s.created_by != lehrkraft.id:
+    if not darf_vertreten(db, lehrkraft, "simulation", s):
         raise HTTPException(403, "Das ist nicht deine Sitzung.")
     return s
 

@@ -1652,7 +1652,14 @@ export type PlaySessionRow = {
   owner: string | null;
   /** »9a« bzw. »9 NaT«, wo die Sitzung einer Klasse/einem Kurs gehört */
   scope_label?: string | null;
+  /** Mit mir geteilt (Vertretung): leiten ja, aber nicht meine — `mine` bleibt false */
+  geteilt?: boolean;
+  /** Mit wie vielen Kolleg·innen die Besitzerin die Sitzung teilt */
+  freigaben?: number;
 };
+
+/** Eine Kollegin, mit der eine Sitzung geteilt ist (api/routers/play.py). */
+export type SitzungFreigabe = { teacher_id: number; name: string };
 
 /** Ein Treffer der Code-Suche auf /play (siehe api/routers/play.py). */
 export type PlayMatch = {
@@ -1734,6 +1741,21 @@ export const api = {
     reopen: (tool: string, code: string) =>
       apiFetch<PlaySessionRow>(
         `play/sessions/${encodeURIComponent(code)}/reopen?tool=${encodeURIComponent(tool)}`, { method: "POST" }),
+    /** Alle mit mir geteilten Sitzungen über alle Werkzeuge (Vertretung). */
+    geteilt: () => apiFetch<PlaySessionRow[]>("play/geteilt"),
+    /** Mit wem die eigene Sitzung geteilt ist — nur für die Besitzerin. */
+    freigaben: (tool: string, code: string) =>
+      apiFetch<SitzungFreigabe[]>(
+        `play/sessions/${encodeURIComponent(code)}/freigaben?tool=${encodeURIComponent(tool)}`),
+    teilen: (tool: string, code: string, teacher_id: number) =>
+      apiFetch<SitzungFreigabe>(
+        `play/sessions/${encodeURIComponent(code)}/freigaben?tool=${encodeURIComponent(tool)}`,
+        { method: "POST", body: JSON.stringify({ teacher_id }) }),
+    /** Besitzerin entzieht — oder die Kollegin gibt mit der eigenen Id zurück. */
+    entziehen: (tool: string, code: string, teacher_id: number) =>
+      apiFetch<void>(
+        `play/sessions/${encodeURIComponent(code)}/freigaben/${teacher_id}?tool=${encodeURIComponent(tool)}`,
+        { method: "DELETE" }),
   },
 
   // QR/join-link guest access (see api/routers/guest.py)

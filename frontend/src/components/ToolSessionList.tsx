@@ -8,16 +8,21 @@
  * Mit `wahl` (Sitzung je Klasse): die eigenen Sitzungen wählen und für eine
  * weitere Klasse starten.
  *
+ * Eigene Sitzungen lassen sich mit Kolleg·innen teilen (Vertretung); mit mir
+ * geteilte stehen dabei, sind aber nicht »meine«: zurückgeben statt teilen.
+ *
  * Schließen nimmt Gäste heraus, lässt den Code aber stehen — ein gedruckter QR
  * funktioniert nach dem Wiederöffnen weiter.
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { api, type PlaySessionRow } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/contexts/ToastContext";
 import { SitzungListe, SitzungAktion, type SitzungEintrag } from "@/components/sitzung/SitzungListe";
 import type { SitzungWahl } from "@/components/SitzungWahl";
+import { Schublade } from "@/components/sitzung/Schublade";
+import { SitzungTeilen } from "@/components/sitzung/SitzungTeilen";
 
 export function ToolSessionList({ slug, wahl, titel, text }: {
   slug: string;
@@ -45,13 +50,25 @@ export function ToolSessionList({ slug, wahl, titel, text }: {
     onSuccess: () => qc.invalidateQueries({ queryKey: key }),
     onError: (e: unknown) => toast((e as Error).message ?? "Fehler", "error"),
   });
+  const [teilen, setTeilen] = useState<string | null>(null);
+  const zurueck = useMutation({
+    mutationFn: (s: PlaySessionRow) => api.play.entziehen("simulation", s.code, auth?.teacher?.id ?? 0),
+    onSuccess: () => qc.invalidateQueries({ queryKey: key }),
+    onError: (e: unknown) => toast((e as Error).message ?? "Fehler", "error"),
+  });
 
   if (!isTeacher && !wahl) return null;
 
-  const sessions = wahl ? wahl.meine : alle;
+  const sessions = wahl ? [...wahl.meine, ...wahl.geteilte] : alle;
   const gewaehlt = wahl?.sitzung?.code;
 
   return (
+    <>
+    {teilen && (
+      <Schublade titel={`👥 Sitzung ${teilen} teilen`} onClose={() => setTeilen(null)}>
+        <SitzungTeilen tool="simulation" code={teilen} />
+      </Schublade>
+    )}
     <SitzungListe
       titel={titel ?? (wahl ? "Deine Sitzungen" : "Laufende Sitzungen")}
       text={text}
@@ -64,7 +81,8 @@ export function ToolSessionList({ slug, wahl, titel, text }: {
         klasse: s.scope_label ?? (wahl ? "ohne Klasse" : null),
         info: [
           ...(s.ref_title && !wahl ? [s.ref_title] : []),
-          ...(s.mine ? [] : [s.owner ?? "fremde Sitzung"]),
+          ...(s.mine ? [] : [s.geteilt ? `👥 geteilt von ${s.owner ?? "Kolleg·in"}` : s.owner ?? "fremde Sitzung"]),
+          ...(s.mine && s.freigaben ? [`👥 geteilt mit ${s.freigaben}`] : []),
           ...(s.created_at ? [new Date(s.created_at).toLocaleDateString("de-DE")] : []),
         ],
         gewaehlt: s.code === gewaehlt,
@@ -73,7 +91,7 @@ export function ToolSessionList({ slug, wahl, titel, text }: {
             {wahl
               ? s.code !== gewaehlt && <SitzungAktion art="haupt" onClick={() => wahl.waehle(s.code)}>Wählen</SitzungAktion>
               : <SitzungAktion art="haupt" href={s.join_url}>Ansehen</SitzungAktion>}
-            {s.mine && (
+            {(s.mine || s.geteilt) && (
               <SitzungAktion
                 disabled={toggleMut.isPending}
                 onClick={() => toggleMut.mutate(s)}
@@ -82,9 +100,21 @@ export function ToolSessionList({ slug, wahl, titel, text }: {
                 {s.closed ? "Wieder öffnen" : "Schließen"}
               </SitzungAktion>
             )}
+            {s.mine && (
+              <SitzungAktion onClick={() => setTeilen(s.code)} title="Mit einer Kollegin teilen, z. B. für eine Vertretung">
+                👥 Teilen
+              </SitzungAktion>
+            )}
+            {s.geteilt && (
+              <SitzungAktion disabled={zurueck.isPending} onClick={() => zurueck.mutate(s)}
+                title="Die Freigabe zurückgeben — die Sitzung verschwindet aus deiner Liste">
+                Zurückgeben
+              </SitzungAktion>
+            )}
           </>
         ),
       }))}
     />
+    </>
   );
 }
