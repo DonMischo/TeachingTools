@@ -4,7 +4,7 @@
  * legt `MatheStandGeben` um ihren Inhalt, die Blätter darin melden mit
  * `useMelden()` — ohne Anbieter (Tests, eingebettete Teile) tut es nichts.
  */
-import { createContext, useContext, useMemo, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, type ReactNode } from "react";
 import { useSimStand } from "@/hooks/useSimStand";
 import type { MausZugang } from "@/lib/api";
 import { geprueft, gespielt, leererMatheStand, notiert } from "@/lib/mathe-stand";
@@ -32,5 +32,7 @@ export function MatheStandGeben({ slug, aktuell, zugang, children }: {
     gespielt: (id, punkte, text) => aendern(s => gespielt(s, id, punkte, text)),
     notiert: text => aendern(s => notiert(s, text)),
   }), [aendern]);
+  // Welches Blatt geöffnet wurde, steht im Verlauf — so sieht man auch reines Erkunden.
+  useEffect(() => { if (aktuell) melder.notiert(`Geöffnet: ${aktuell}`); }, [aktuell, melder]);
   return <Ctx.Provider value={melder}>{children}</Ctx.Provider>;
 }

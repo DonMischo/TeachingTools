@@ -10,6 +10,7 @@ import { baueDocx, herunterladen, type DocxBlock } from "@/lib/docx";
 import { ergebnis, mischeArten, stimmt, type Art, type Sachaufgabe } from "@/lib/geometrie/aufgabe";
 import { LEER, zaehle } from "@/components/prozent/ui";
 import { SkizzenBild, skizzeAlsPng } from "./Skizze";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 type Props<A extends string> = {
   arten: readonly Art<A>[];
@@ -17,6 +18,8 @@ type Props<A extends string> = {
   /** Überschrift des Word-Arbeitsblatts, z. B. »Vierecke – Übungen« */
   titel: string;
   datei: string;
+  /** Für den Sitzungsstand: Aufgaben-Id = `${bereich}-${art}` (z. B. »uebungen-umfang«). */
+  bereich?: string;
 };
 
 /** Arbeitsblatt: Aufgaben mit Skizze und Antwortlinien, Lösungen auf eigener Seite. */
@@ -86,6 +89,7 @@ export default function Aufgabenblatt<A extends string>(props: Props<A>) {
   const [gezaehlt, setGezaehlt] = useState(false);
   const [punkte, setPunkte] = useState(LEER);
   const [export_, setExport] = useState(false);
+  const melden = useMelden();
 
   const neu = (aus = gewaehlt) => {
     setS(erzeuge(aus[Math.floor(Math.random() * aus.length)]));
@@ -98,6 +102,8 @@ export default function Aufgabenblatt<A extends string>(props: Props<A>) {
     const u: Record<string, boolean> = {};
     for (const g of s.gesucht) u[g.key] = stimmt(g, ein[g.key]);
     setUrteil(u);
+    const ok = Object.values(u).every(Boolean);
+    melden.geprueft(`${props.bereich ?? "aufgabe"}-${s.art}`, ok, `${s.titel}${tipps || weg ? " (mit Hilfe)" : ""}`);
     if (!gezaehlt && !tipps && !weg) { setPunkte(p => zaehle(p, Object.values(u).every(Boolean))); setGezaehlt(true); }
   };
   const setze = (k: string, v: string) => { setEin({ ...ein, [k]: v }); setUrteil(null); };

@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 import { leseZahl, z } from "@/lib/prozent";
 import { radPunkte, radRunde, type RadRunde } from "@/lib/kreis-aufgaben";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 const RUNDEN = 5, SCHLUESSEL = "hp_kreis_rad_best";
 const liesBest = () => { try { return Number(localStorage.getItem(SCHLUESSEL)) || 0; } catch { return 0; } };
@@ -25,6 +26,7 @@ export default function RadRollen() {
   const [summe, setSumme] = useState(0);
   const [best, setBest] = useState(0);
   const anim = useRef(0);
+  const melden = useMelden();
 
   useEffect(() => { setBest(liesBest()); return () => cancelAnimationFrame(anim.current); }, []);
 
@@ -41,6 +43,7 @@ export default function RadRollen() {
     const strecke = n * 2 * Math.PI * radius;
     const punkte = radPunkte(runde.s, strecke);
     setWurf({ strecke, radius, punkte });
+    melden.notiert(`Rad-Rollen Wurf ${nr + 1}: ${punkte} Punkte`);
     let t0 = 0;
     const schritt = (jetzt: number) => {
       if (!t0) t0 = jetzt;
@@ -54,6 +57,7 @@ export default function RadRollen() {
   const weiter = () => {
     if (nr + 1 < RUNDEN) return neueRunde(nr + 1);
     const gesamt = summe;
+    melden.gespielt("rad", gesamt, `Rad-Rollen: ${gesamt} von ${RUNDEN * 100} Punkten`);
     if (gesamt > best) { setBest(gesamt); schreibBest(gesamt); }
     setPhase("ende");
   };

@@ -1,7 +1,8 @@
 "use client";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import { SimKopf } from "@/components/SimKopf";
+import { useStandMelden } from "@/hooks/useSimStand";
 
 const ROWS = 10;
 const COLS = 10;
@@ -44,6 +45,15 @@ export default function Abakus({ action, vorgabe }: { action?: ReactNode; vorgab
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [active, mode],
   );
+
+  // Sitzung: jede gelegte Zahl, sobald die Kugeln 1,5 s ruhen.
+  const name = mode === "single" ? "Alle gleich" : "Stellenwert";
+  const { melden } = useStandMelden("abacus", `${name}: ${fmt(total)}`);
+  useEffect(() => {
+    if (total === 0) return;
+    const t = setTimeout(() => melden.erkundet(`${name}: ${fmt(total)} gelegt`, "gelegt"), 1500);
+    return () => clearTimeout(t);
+  }, [total, name, melden]);
 
   function clickBead(row: number, index: number) {
     setActive(prev => {

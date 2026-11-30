@@ -18,6 +18,8 @@ import Geraden from "./Geraden";
 import Kreisteile from "./Kreisteile";
 import RadRollen from "./RadRollen";
 import { SimKopf } from "@/components/SimKopf";
+import { MatheStandGeben } from "@/components/mathe/MatheStand";
+import type { MausZugang } from "@/lib/api";
 
 const BLAETTER = [
   { id: "labor", icon: "⭕", label: "Kreis-Labor" },
@@ -33,16 +35,18 @@ const INHALT: Record<Blatt, (v?: Vorgabe) => ReactNode> = {
   labor: v => <KreisLabor startR={zahl(v, "r")} />,
   geraden: () => <Geraden />,
   teile: () => <Kreisteile />,
-  uebungen: () => <Aufgabenblatt arten={UEBUNG_ARTEN} erzeuge={a => erzeugeUebung(a)} titel="Kreis – Übungen" datei="Kreis-Uebungen.docx" />,
-  anwendungen: () => <Aufgabenblatt arten={ANWENDUNG_ARTEN} erzeuge={a => erzeugeAnwendung(a)} titel="Kreis – Anwendungsaufgaben" datei="Kreis-Anwendungen.docx" />,
+  uebungen: () => <Aufgabenblatt arten={UEBUNG_ARTEN} erzeuge={a => erzeugeUebung(a)} titel="Kreis – Übungen" datei="Kreis-Uebungen.docx" bereich="uebungen" />,
+  anwendungen: () => <Aufgabenblatt arten={ANWENDUNG_ARTEN} erzeuge={a => erzeugeAnwendung(a)} titel="Kreis – Anwendungsaufgaben" datei="Kreis-Anwendungen.docx" bereich="anwendungen" />,
   spiel: () => <RadRollen />,
 };
 
-export default function Kreis({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
+export default function Kreis({ action, vorgabe, zugang }: { action?: ReactNode; vorgabe?: Vorgabe; zugang?: MausZugang }) {
   // Station mit festem Reiter: ohne Reiterleiste, wie es der TaskCrawler verspricht.
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "labor");
+  const b = BLAETTER.find(x => x.id === blatt)!;
   return (
+    <MatheStandGeben slug="kreis" aktuell={`${b.icon} ${b.label}`} zugang={zugang}>
     <div className="page">
       <SimKopf titel="⭕ Kreis" action={action}>
         Radius, Durchmesser, Umfang und Fläche zum Ziehen, woher π kommt, Sekante, Tangente und Passante, Kreisteile vom
@@ -62,5 +66,6 @@ export default function Kreis({ action, vorgabe }: { action?: ReactNode; vorgabe
 
       {INHALT[blatt](vorgabe)}
     </div>
+    </MatheStandGeben>
   );
 }
