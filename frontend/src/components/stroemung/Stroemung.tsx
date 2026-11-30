@@ -23,8 +23,6 @@ import Baukasten from "./Baukasten";
 import { vorgabeAus, type Vorgabe as BaukastenVorgabe } from "@/lib/stroemung/baukastenDatei";
 import { api } from "@/lib/api";
 import { SimKopf } from "@/components/SimKopf";
-import { useSimStand } from "@/hooks/useSimStand";
-import { leererStroemungStand, stationGeoeffnet } from "@/lib/stroemung/sitzung";
 
 /** Fertige Stationen; was hier fehlt, zeigt eine Vorschau. */
 const STATION_INHALT: Record<string, () => ReactNode> = {
@@ -68,9 +66,6 @@ export default function Stroemung({ action, vorgabe, code, lehrkraft = false }: 
     return () => { aktiv = false; };
   }, [code, lehrkraft, fest]);
   const station = STATIONEN.find(s => s.id === id) ?? STATIONEN[0];
-  // Sitzungsstand: welche Stationen geöffnet wurden (nur mit Sitzung gemeldet)
-  const { aendern: melde } = useSimStand("stroemung", leererStroemungStand, `${station.icon} ${station.titel}`);
-  useEffect(() => { melde(s => stationGeoeffnet(s, station.id)); }, [station.id, melde]);
   const chip = (an: boolean) => `px-3 py-1.5 rounded-lg text-sm font-bold transition-colors ${an ? "bg-accent text-accent-fg" : "text-muted hover:text-fg"}`;
 
   return (
