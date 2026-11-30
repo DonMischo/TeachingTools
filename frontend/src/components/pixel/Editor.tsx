@@ -46,9 +46,13 @@ type Zug =
   | { art: "schieben"; start: Punkt; teil: Uint8Array; r: Rahmen; dx: number; dy: number }
   | { art: "pan"; sx: number; sy: number; ox: number; oy: number };
 
-export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurLesen, lehrkraft, zugang, zurueck, kopieren }: {
+export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurLesen, lehrkraft, zugang, zurueck, kopieren, gespeichert, melde }: {
   id: number; name: string; daten: PixelDaten; geteilt: boolean; nurLesen: boolean; lehrkraft: boolean; zugang?: MausZugang;
   zurueck: () => void; kopieren: (name: string, daten: PixelDaten) => Promise<void>;
+  /** Für den Sitzungsstand: nach jedem Speichern Name und Maße (keine Bilddaten). */
+  gespeichert?: (name: string, breite: number, hoehe: number, bilder: number) => void;
+  /** Für den Sitzungsverlauf (z. B. Exporte). */
+  melde?: (text: string) => void;
 }) {
   const pRef = useRef<Projekt>(null as unknown as Projekt);
   if (!pRef.current) pRef.current = ausDaten(daten);
@@ -110,6 +114,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         await api.pixel.speichern(id, { name: name.trim() || "Ohne Namen", daten: zuDaten(pRef.current), vorschau: vorschauPng(pRef.current) }, zugang);
         setStatus(s => s === "speichert" ? "gespeichert" : s);
         setFehler("");
+        gespeichert?.(name.trim() || "Ohne Namen", pRef.current.breite, pRef.current.hoehe, pRef.current.bilder.length);
       } catch (e) { setStatus("fehler"); setFehler(meldung(e)); }
     }, 1200);
     return () => clearTimeout(t);
@@ -461,7 +466,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         {!nurLesen && <BildMenue p={p} farbe={farbe} aendern={aendern} zelle={zelle} ebene={ebeneOk} bild={bildOk} einpassen={einpassen}
           importieren={() => bildEingabe.current?.click()} meldung={setFehler}
           neuesProjekt={(n, q) => kopieren(n, zuDaten(q)).catch(e => setFehler(meldung(e)))} name={name} />}
-        <ExportMenue p={p} name={name} bild={bildOk} />
+        <ExportMenue p={p} name={name} bild={bildOk} melde={melde} />
         {nurLesen
           ? <button className="btn-primary" onClick={() => kopieren(`${name} (Kopie)`, zuDaten(p)).catch(e => setFehler(meldung(e)))}>Als Kopie bearbeiten</button>
           : lehrkraft && <label className="flex items-center gap-1 text-sm" title="Alle Schüler·innen sehen das Projekt unter »Vorlagen« und können es kopieren">
@@ -846,9 +851,9 @@ function BildMenue({ p, farbe, aendern, zelle, ebene, bild, einpassen, importier
   );
 }
 
-function ExportMenue({ p, name, bild }: { p: Projekt; name: string; bild: number }) {
+function ExportMenue({ p, name, bild, melde }: { p: Projekt; name: string; bild: number; melde?: (text: string) => void }) {
   const n = dateiname(name);
-  const knopf = (t: string, f: () => void) => <button className="text-left px-2 py-1 rounded hover:bg-surface-hover text-sm" onClick={e => { f(); const d = e.currentTarget.closest("details"); if (d) d.open = false; }}>{t}</button>;
+  const knopf = (t: string, f: () => void) => <button className="text-left px-2 py-1 rounded hover:bg-surface-hover text-sm" onClick={e => { f(); melde?.(`»${name}« exportiert: ${t}`); const d = e.currentTarget.closest("details"); if (d) d.open = false; }}>{t}</button>;
   return (
     <details className="relative">
       <summary className="btn-secondary list-none cursor-pointer">⬇️ Export</summary>

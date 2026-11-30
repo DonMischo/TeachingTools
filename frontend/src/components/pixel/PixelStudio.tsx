@@ -14,6 +14,8 @@ import { BEISPIELE } from "@/lib/pixel/beispiele";
 import { bildDateiLesen, vorschauPng } from "./leinwand";
 import Editor from "./Editor";
 import { SimKopf } from "@/components/SimKopf";
+import { mitLog, useSimStand } from "@/hooks/useSimStand";
+import { leererPixelStand } from "@/lib/pixel/sitzung";
 
 const GROESSEN = [8, 16, 24, 32, 48, 64, 128];
 
@@ -22,20 +24,31 @@ export default function PixelStudio({ action, zugang }: { action?: ReactNode; zu
   const lehrkraft = auth?.user_type === "teacher";
   const [offen, setOffen] = useState<{ id: number; name: string; daten: PixelDaten; geteilt: boolean; fremd: boolean } | null>(null);
 
+  // Sitzungsstand: welches Projekt, wie groß, wann zuletzt geändert — nie die Bilddaten.
+  const { aendern } = useSimStand("pixel", leererPixelStand,
+    offen ? `${offen.fremd ? "Ansehen" : "Zeichnen"}: ${offen.name} (${offen.daten.breite}×${offen.daten.hoehe})` : "Bibliothek", zugang);
+  const oeffne = (o: NonNullable<typeof offen>, wie: "angelegt" | "geöffnet" = "geöffnet") => {
+    setOffen(o);
+    aendern(s => mitLog({ ...s, angelegt: s.angelegt + (wie === "angelegt" ? 1 : 0) },
+      `${o.fremd ? "Angesehen" : wie === "angelegt" ? "Neues Projekt" : "Geöffnet"}: »${o.name}« (${o.daten.breite}×${o.daten.hoehe})`));
+  };
+
   if (offen) return (
     <Editor key={offen.id} id={offen.id} name={offen.name} daten={offen.daten} geteilt={offen.geteilt} nurLesen={offen.fremd}
       lehrkraft={lehrkraft} zugang={zugang} zurueck={() => setOffen(null)}
       kopieren={async (name, daten) => {
         const neu = await api.pixel.anlegen({ name, daten }, zugang);
-        setOffen({ id: neu.id, name: neu.name, daten: neu.daten as PixelDaten, geteilt: false, fremd: false });
-      }} />
+        oeffne({ id: neu.id, name: neu.name, daten: neu.daten as PixelDaten, geteilt: false, fremd: false }, "angelegt");
+      }}
+      gespeichert={(name, breite, hoehe, bilder) => aendern(s => ({ ...s, projekt: { name, breite, hoehe, bilder, zuletzt: new Date().toISOString() } }))}
+      melde={text => aendern(s => mitLog({ ...s, exporte: s.exporte + 1 }, text))} />
   );
-  return <Bibliothek action={action} zugang={zugang} oeffne={setOffen} />;
+  return <Bibliothek action={action} zugang={zugang} oeffne={oeffne} />;
 }
 
 function Bibliothek({ action, zugang, oeffne }: {
   action?: ReactNode; zugang?: MausZugang;
-  oeffne: (o: { id: number; name: string; daten: PixelDaten; geteilt: boolean; fremd: boolean }) => void;
+  oeffne: (o: { id: number; name: string; daten: PixelDaten; geteilt: boolean; fremd: boolean }, wie?: "angelegt" | "geöffnet") => void;
 }) {
   const [eigene, setEigene] = useState<PixelProjektKurz[] | null>(null);
   const [vorlagen, setVorlagen] = useState<PixelProjektKurz[]>([]);
@@ -58,7 +71,7 @@ function Bibliothek({ action, zugang, oeffne }: {
     setFehler("");
     try {
       const r = await api.pixel.anlegen({ name, daten, vorschau: vorschauPng(ausDaten(daten)) }, zugang);
-      oeffne({ id: r.id, name: r.name, daten: r.daten as PixelDaten, geteilt: false, fremd: false });
+      oeffne({ id: r.id, name: r.name, daten: r.daten as PixelDaten, geteilt: false, fremd: false }, "angelegt");
     } catch (e) { setFehler(meldung(e)); }
   }
 
