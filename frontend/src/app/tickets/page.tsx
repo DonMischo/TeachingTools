@@ -219,5 +219,5 @@ function Tickets() {
 }
 
 export default function TicketsPage() {
-  return <RequireAccount icon="🎫" title="Tickets"><Tickets /></RequireAccount>;
+  return <RequireAccount icon="🎫" title="Tickets" nurKonto><Tickets /></RequireAccount>;
 }

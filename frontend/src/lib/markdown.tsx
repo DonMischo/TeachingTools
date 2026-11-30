@@ -33,7 +33,10 @@ type Punkt = { text: string; erledigt?: boolean; kinder: Punkt[] };
 
 const LISTE = /^(\s*)([-*]|\d+[.)])\s+(.*)$/;
 
-export function Markdown({ text, className = "" }: { text: string; className?: string }) {
+/** Überschriften für ganze Seiten (Wiki); ohne `gross` bleiben sie klein wie in Karten und Notizen. */
+const GROSS = ["text-2xl font-black mt-3", "text-xl font-bold mt-3", "text-lg font-semibold mt-2", "text-base font-semibold mt-1"];
+
+export function Markdown({ text, className = "", gross = false }: { text: string; className?: string; gross?: boolean }) {
   const zeilen = text.replace(/\r\n?/g, "\n").split("\n");
   const bloecke: ReactNode[] = [];
   let i = 0;
@@ -51,8 +54,9 @@ export function Markdown({ text, className = "" }: { text: string; className?: s
     }
     const h = /^(#{1,6})\s+(.*)$/.exec(z);
     if (h) {
-      const groesse = h[1].length === 1 ? "text-base" : h[1].length === 2 ? "text-sm" : "text-sm text-muted";
-      bloecke.push(<p key={k} role="heading" aria-level={h[1].length} className={`font-semibold ${groesse}`}>{inline(h[2], k)}</p>);
+      const groesse = gross ? GROSS[Math.min(h[1].length, 4) - 1]
+        : `font-semibold ${h[1].length === 1 ? "text-base" : h[1].length === 2 ? "text-sm" : "text-sm text-muted"}`;
+      bloecke.push(<p key={k} role="heading" aria-level={h[1].length} className={`${groesse} first:mt-0`}>{inline(h[2], k)}</p>);
       i++;
       continue;
     }

@@ -51,7 +51,7 @@ function Seite() {
             {s.autor}{s.geaendert_von && s.geaendert_von !== s.autor && ` · zuletzt ${s.geaendert_von}`} · {new Date(s.geaendert_am).toLocaleDateString("de-DE")}
           </SimKopf>
           <article className="card p-5">
-            {s.inhalt.trim() ? <Markdown text={s.inhalt} /> : <p className="text-sm text-muted">Noch leer.</p>}
+            {s.inhalt.trim() ? <Markdown text={s.inhalt} gross className="gap-2 leading-relaxed" /> : <p className="text-sm text-muted">Noch leer.</p>}
           </article>
           <div className="flex gap-3">
             <SitzungAktion onClick={() => dateiSpeichern(s.inhalt, `${slug}.md`, "text/markdown")}>⬇ Markdown</SitzungAktion>
@@ -67,5 +67,5 @@ function Seite() {
 }
 
 export default function WikiSeitePage() {
-  return <RequireAccount icon="📖" title="Wiki"><Seite /></RequireAccount>;
+  return <RequireAccount icon="📖" title="Wiki" nurKonto><Seite /></RequireAccount>;
 }

@@ -13,10 +13,12 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 
 export function RequireAccount({
-  icon = "🔬", title = "Simulationen", children,
+  icon = "🔬", title = "Simulationen", nurKonto = false, children,
 }: {
   icon?: string;
   title?: string;
+  /** Seiten ohne Sitzung (Tickets, Wiki): kein Code-Feld, nur der Hinweis aufs Anmelden */
+  nurKonto?: boolean;
   children: React.ReactNode;
 }) {
   const { auth, ready } = useAuth();
@@ -38,6 +40,20 @@ export function RequireAccount({
     const c = code.trim().toUpperCase();
     if (c) router.push(`/play/simulation/${encodeURIComponent(c)}`);
   };
+
+  if (nurKonto) {
+    return (
+      <div className="flex-1 flex items-center justify-center p-6">
+        <div className="card px-6 py-8 max-w-md w-full text-center">
+          <div className="text-4xl mb-2">{icon}</div>
+          <h1 className="text-xl font-black">{title} — bitte anmelden</h1>
+          <p className="text-sm text-muted mt-2 leading-relaxed">
+            Diese Seite gibt es nur mit eigenem Zugang. Melde dich links unten an.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex-1 flex items-center justify-center p-6">

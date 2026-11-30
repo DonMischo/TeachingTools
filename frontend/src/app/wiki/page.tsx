@@ -99,5 +99,5 @@ function Wiki() {
 }
 
 export default function WikiPage() {
-  return <RequireAccount icon="📖" title="Wiki"><Wiki /></RequireAccount>;
+  return <RequireAccount icon="📖" title="Wiki" nurKonto><Wiki /></RequireAccount>;
 }
