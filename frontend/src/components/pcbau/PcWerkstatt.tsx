@@ -15,6 +15,7 @@ import Erkennen from "./Erkennen";
 import Vergleich from "./Vergleich";
 import { PcbDefs } from "./zeichnungen";
 import { SimKopf } from "@/components/SimKopf";
+import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
 
 const BLAETTER = [
   { id: "bauen", icon: "🔧", label: "Bauen" },
@@ -31,8 +32,11 @@ export default function PcWerkstatt({ action, vorgabe }: { action?: ReactNode; v
   const [blick, setBlick] = useState<Blick>("real");
   const g = GERAETE.find(x => x.id === geraetId)!;
   const nurErkennen = blatt === "bauen" && !g.bauen;
+  const { melden } = useStandMelden("pcbau",
+    `${BLAETTER.find(b => b.id === blatt)!.label}${blatt === "vergleich" ? "" : `: ${g.name}`}`);
 
   return (
+    <SimMelden.Provider value={melden}>
     <div className="page">
       <PcbDefs />
       <SimKopf titel="🪛 PC-Werkstatt" action={action}>
@@ -77,5 +81,6 @@ export default function PcWerkstatt({ action, vorgabe }: { action?: ReactNode; v
           : blatt === "bauen" ? <Bauen key={g.id} g={g} blick={blick} />
             : <Erkennen key={g.id} g={g} blick={blick} />}
     </div>
+    </SimMelden.Provider>
   );
 }

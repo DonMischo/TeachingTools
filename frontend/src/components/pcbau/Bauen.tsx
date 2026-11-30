@@ -5,6 +5,7 @@
  * P8/P9 …) rächen sich erst beim Einschalten.
  */
 import { useEffect, useState } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import {
   antwortRichtig, ausbauen, einbauen, einschalten, hindernis, istDrin, kabel, kabelAbziehen, kabelDrin, kisteTeile,
   stecken, steckenAnKnoten, teil, teilDrin, tipp, vollstaendig, type Startergebnis, type Steckergebnis,
@@ -29,6 +30,7 @@ export default function Bauen({ g, blick }: { g: Geraet; blick: Blick }) {
   const [start, setStart] = useState<number | null>(null);
   const [fehler, setFehler] = useState(0);
   const [best, setBest] = useState<number | null>(null);
+  const melden = useSimMelden();
 
   useEffect(() => {
     try { const v = localStorage.getItem(bestKey(g.id)); setBest(v ? Number(v) : null); } catch { setBest(null); }
@@ -98,6 +100,10 @@ export default function Bauen({ g, blick }: { g: Geraet; blick: Blick }) {
       }
     }
     setLauf({ ergebnis, fertig, ms, neuBest });
+    melden.geloest(`bauen-${g.id}`, fertig, fertig
+      ? `${g.name} gebaut ✓${ms !== null ? ` in ${Math.round(ms / 1000)} s` : ""}${fehler ? `, ${fehler} Fehlgriff${fehler === 1 ? "" : "e"}` : ""}`
+      : ergebnis.stufe === "ok" ? `${g.name} eingeschaltet: läuft, aber noch nicht vollständig`
+        : `${g.name} eingeschaltet: ${ergebnis.pruefung.titel}`);
     setAuswahl(null);
     if (ergebnis.stufe !== "ok" && ergebnis.pruefung.piep && (!g.lautsprecher || kabelDrin(bau, g.lautsprecher))) piepen(ergebnis.pruefung.piep);
   }

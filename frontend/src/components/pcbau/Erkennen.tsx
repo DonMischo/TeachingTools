@@ -1,6 +1,7 @@
 "use client";
 /** Erkennen: Teile anklicken und nachlesen, oder im Quiz das gesuchte Teil finden. */
 import { useEffect, useMemo, useState } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import { inSchicht, komplett, teil } from "@/lib/pcbau/logik";
 import type { Geraet, Teil } from "@/lib/pcbau/typen";
 import { Ansicht, KATEGORIEN, type Blick } from "./Ansichten";
@@ -27,6 +28,7 @@ export default function Erkennen({ g, blick }: { g: Geraet; blick: Blick }) {
   const [quiz, setQuiz] = useState<{ aufgaben: Aufgabe[]; i: number; punkte: number; versuch: number } | null>(null);
   const [blitz, setBlitz] = useState<{ id: string; ok: boolean } | null>(null);
   const [best, setBest] = useState<number | null>(null);
+  const melden = useSimMelden();
 
   useEffect(() => {
     setQuiz(null); setMarkiert(null);
@@ -45,12 +47,14 @@ export default function Erkennen({ g, blick }: { g: Geraet; blick: Blick }) {
     const ziel = quiz.aufgaben[quiz.i].id;
     const ok = id === ziel;
     setBlitz({ id, ok });
+    melden.geloest(`erkennen-${g.id}`, ok, `Erkennen ${g.name}: ${teil(g, ziel)?.name ?? ziel} ${ok ? "gefunden ✓" : `— ${teil(g, id)?.name ?? id} angetippt`}`);
     setTimeout(() => {
       setBlitz(null);
       if (!ok && quiz.versuch === 0) { setQuiz({ ...quiz, versuch: 1 }); return; }
       const punkte = quiz.punkte + (ok ? (quiz.versuch === 0 ? 2 : 1) : 0);
       const i = quiz.i + 1;
       setQuiz({ ...quiz, i, punkte, versuch: 0 });
+      if (i >= quiz.aufgaben.length) melden.gespielt(`quiz-${g.id}`, punkte, `Quiz ${g.name}: ${punkte} von ${quiz.aufgaben.length * 2} Punkten`);
       if (i >= quiz.aufgaben.length && (best === null || punkte > best)) {
         setBest(punkte);
         try { localStorage.setItem(speicher, String(punkte)); } catch { /* nur im Speicher */ }
