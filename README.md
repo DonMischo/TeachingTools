@@ -62,7 +62,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Abakus** — Rechenrahmen zum Schieben
 - **Rechenregeln** — Punkt vor Strich am Obstkorb
 - **Rechenzeichen** — ein Bild zu jedem Zeichen, von + bis ∫ und f′
-- **Stellenwerttafeln** — Dezimal-, Binär- und Hexadezimaltafel mit Bündeln und Spielen
+- **Stellenwerttafeln** — Dezimal-, Binär- und Hexadezimaltafel mit Bündeln und Spielen, Binär-Rechner als Hilfsmittel
 - **Zahlenbereiche** — ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ mit Mengendiagramm und Zahlenstrahl-Lupe
 - **Brüche** — Brüche als Pizza und Band, Rechnen mit Bild
 - **Schriftliche Rechenverfahren** — schriftlich rechnen Schritt für Schritt auf Karopapier
@@ -106,8 +106,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Maus-Führerschein** — PC-Grundkurs auf nachgebautem Windows, Ubuntu, macOS und Handy
 - **Markieren und Bearbeiten** — Textbearbeitung und Tastenkürzel, Quellen fürs Referat
 - **PC-Werkstatt** — PC, 386er und Raspberry Pi zusammenbauen, Handy zerlegen
-- **Binär-Rechner** — acht Bits mit Stellenwerten
-- **Bildformate** — PBM, PGM und PPM zum Anfassen
+- **Bildformate** — PBM, PGM und PPM zum Anfassen, mit Binär-Rechner als Hilfsmittel
 - **Farbmodelle** — RGB, CMYK, HSV und HSL an derselben Farbe
 - **Schichtenmodell** — OSI/TCP-IP mit echten Bytes, ein Katzenfoto reist nach Tokio
 - **Algorithmen-Werkstatt** — Automaten, Flussdiagramme und Code-Abenteuer mit Blöcken
