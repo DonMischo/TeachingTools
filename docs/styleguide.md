@@ -154,6 +154,11 @@ Auswertung jederzeit: Auf Host-Seiten öffnet sie `AuswertungKnopf`, in Sims das
 
 **Was eine Sim tun muss, damit die Lehrkraft sieht, was die Lernenden machen:**
 
+**Gemeinsame Helfer** (nicht je Sim neu bauen):
+- `useSimStand(slug, leer, aktuell)` (`hooks/useSimStand.ts`): eigener Stand `S` mit `log`, je Sitzung im Browser gemerkt und gemeldet; `aendern(s => mitLog(s, text, ok))`.
+- `useStandMelden(slug, aktuell)` + `simAnsicht({ aufgaben, spiele, rang })` (`lib/simStand.ts`): fertige Form für Aufgaben (richtig/Versuche), Spiele (Bestwert) und Erkunden; Unterkomponenten melden über `useSimMelden()`.
+- Geometrie-Blätter: `MatheStandGeben` + `useMelden()` (`components/mathe/MatheStand.tsx`), Ansicht `matheAnsicht` (`lib/mathe-stand.ts`).
+
 1. In der Komponente den Stand melden:
    ```tsx
    const zugang = useSimZugang();
