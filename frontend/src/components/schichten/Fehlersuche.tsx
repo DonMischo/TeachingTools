@@ -5,6 +5,7 @@
  */
 import { useMemo, useState } from "react";
 import { FAELLE } from "@/lib/schichten/fehler";
+import { useSimMelden } from "@/hooks/useSimStand";
 import { SCHICHTEN, schicht, type SchichtNr } from "@/lib/schichten/kapselung";
 import type { Modell, Niveau } from "./Bausteine";
 import { verbucheFehlersuche, type Erfolg } from "@/lib/schichten/wertung";
@@ -37,9 +38,12 @@ export default function Fehlersuche({ modell, niveau = "fortgeschritten" }: { mo
   const fertig = pos >= reihe.length - 1 && tipp !== null;
 
   const [neuFrei, setNeuFrei] = useState<Erfolg[]>([]);
+  const melden = useSimMelden();
   const antworten = (nr: SchichtNr) => {
     if (tipp !== null) return;
     setTipp(nr);
+    const ok = gruppe(nr) === gruppe(fall.loesung);
+    melden.geloest("fehlersuche", ok, `Fehlersuche »${fall.titel}«: ${ok ? "richtige Schicht ✓" : `Schicht ${gruppe(nr)} getippt, richtig war ${gruppe(fall.loesung)}`}`);
     setNeuFrei(aendereErfolge(alt => verbucheFehlersuche(alt, gruppe(nr) === gruppe(fall.loesung))).neu);
     setPunkte(p => ({ richtig: p.richtig + (gruppe(nr) === gruppe(fall.loesung) ? 1 : 0), versuche: p.versuche + 1 }));
   };

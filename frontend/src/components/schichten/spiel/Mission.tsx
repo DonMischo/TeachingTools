@@ -19,6 +19,7 @@ import Routing from "./Routing";
 import AuftragsKasten from "./Auftrag";
 import ErfolgeTafel from "./ErfolgeTafel";
 import { aendereErfolge, useErfolge } from "./erfolge";
+import { useSimMelden } from "@/hooks/useSimStand";
 
 const STUFEN = [
   { id: "auftrag", icon: "✉️", label: "Auftrag" },
@@ -47,6 +48,7 @@ export default function Mission({ modell, niveau = "fortgeschritten" }: { modell
   const [abschluss, setAbschluss] = useState<{ punkte: number; neu: Erfolg[] } | null>(null);
   const [runde, setRunde] = useState(0);
   const erfolge = useErfolge();
+  const melden = useSimMelden();
 
   useEffect(() => {
     if (!meldung) return;
@@ -64,11 +66,14 @@ export default function Mission({ modell, niveau = "fortgeschritten" }: { modell
     const w = stufenWertung(fehler[i], hilfe[i], niveau);
     setWertungen(alt => alt.map((v, k) => (k === i ? w : v)));
     setMeldung(`${STUFEN[i].icon} ${STUFEN[i].label} geschafft: +${zahl(w.punkte)} Punkte ${sternchen(w.sterne)}`);
+    melden.geloest(STUFEN[i].id, true,
+      `Mission ${STUFEN[i].label} ✓ (${fehler[i]} Fehlversuch${fehler[i] === 1 ? "" : "e"}${hilfe[i] ? ", mit Binär-Rechner" : ""}, ${"⭐".repeat(w.sterne) || "0 ⭐"})`);
     if (STUFEN[i].id === "routing") {
       const nachStufe = <T,>(liste: T[]) =>
         Object.fromEntries(GEWERTET.map(id => [id, liste[STUFEN.findIndex(s => s.id === id)]])) as Record<GewerteteStufe, T>;
       const r = aendereErfolge(alt => verbucheMission(alt, { ziel: ziel.id, niveau, fehler: nachStufe(fehler), hilfe: nachStufe(hilfe) }));
       setAbschluss({ punkte: r.punkte, neu: r.neu });
+      melden.gespielt("mission", r.punkte, `Mission nach ${ziel.ort} geschafft: ${zahl(r.punkte)} Punkte`);
     }
   };
 

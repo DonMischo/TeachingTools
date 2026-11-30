@@ -20,6 +20,7 @@ import Fehlersuche from "./Fehlersuche";
 import Mission from "./spiel/Mission";
 import { SimKopf } from "@/components/SimKopf";
 import { BinaerrechnerKnopf } from "@/components/simulationen/Binaerrechner";
+import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
 
 const REITER = [
   { id: "reise", ebene: "kennen", icon: "📸", label: "Reise" },
@@ -49,7 +50,10 @@ export default function Schichtenmodell({ action, vorgabe }: { action?: ReactNod
   }, []);
 
   const ebene = REITER.find(r => r.id === reiter)!.ebene;
+  const { melden } = useStandMelden("schichten",
+    `${REITER.find(r => r.id === reiter)!.label} · ${modell === "osi" ? "OSI" : "TCP/IP"} · ${NIVEAUS.find(x => x.id === niveau)!.label}`);
   return (
+    <SimMelden.Provider value={melden}>
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">
       <SimKopf titel="📶 Schichtenmodell" action={<><BinaerrechnerKnopf />{action}</>}>Lena schickt ihrem Bruder in Tokio mit der App PurrMsg ein Foto. In der einen Sekunde bis zur Ankunft geht es durch sieben Schichten hinunter, um die halbe Welt und wieder hinauf.</SimKopf>
       <div className="flex flex-wrap items-center gap-3">
@@ -78,6 +82,7 @@ export default function Schichtenmodell({ action, vorgabe }: { action?: ReactNod
       {reiter === "mission" && <Mission modell={modell} niveau={niveau} />}
       {reiter === "fehler" && <Fehlersuche modell={modell} niveau={niveau} />}
     </div>
+    </SimMelden.Provider>
   );
 }
 
