@@ -4,6 +4,7 @@
  * Drei Erdmodelle zeigen, wie man den Kern entdeckt hat.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import { ERDRADIUS, SCHICHTEN } from "@/lib/erde/schichten";
 import { MODELLE, ankunft, faecher, type Erdmodell, type Strahl, type Welle } from "@/lib/erde/seismik";
 
@@ -15,6 +16,7 @@ type Auswahl = "P" | "S" | "PS";
 export default function Seismik() {
   const leinwandRef = useRef<HTMLCanvasElement>(null);
   const [modell, setModell] = useState<Erdmodell>("innenkern");
+  const melden = useSimMelden();
   const [auswahl, setAuswahl] = useState<Auswahl>("PS");
   const [anzahl, setAnzahl] = useState(36);
   const [laeuft, setLaeuft] = useState(true);
@@ -63,7 +65,7 @@ export default function Seismik() {
           <b>Wie sieht die Erde innen aus?</b>
           {MODELLE.map(m => (
             <label key={m.id} className="flex items-start gap-2 cursor-pointer">
-              <input type="radio" checked={modell === m.id} onChange={() => setModell(m.id)} className="mt-1" />
+              <input type="radio" checked={modell === m.id} onChange={() => { setModell(m.id); melden.erkundet(`Erdbebenwellen: Modell »${m.label}«`, "modelle"); }} className="mt-1" />
               <span><b>{m.label}</b><br /><span className="text-xs text-muted">{m.jahr}</span></span>
             </label>
           ))}

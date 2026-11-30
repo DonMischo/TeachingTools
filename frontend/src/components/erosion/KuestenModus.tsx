@@ -6,6 +6,7 @@
  * Für Profile im Detail: die Simulation »Küstendynamik«.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import {
   KUESTEN, kuesteErzeugen, kuestenFormen, kuestenFarben, kuestenSchritt, rueckgang, STANDARD_KUESTE, ueberflutet, wasserstand,
   type Kueste, type KuestenParameter, type KuestenTyp,
@@ -21,6 +22,8 @@ const chip = (an: boolean) => `px-3 py-1.5 rounded-lg text-sm font-bold transiti
 export default function KuestenModus({ startTyp }: { startTyp?: KuestenTyp }) {
   const [typ, setTyp] = useState<KuestenTyp>(startTyp ?? "steil");
   const [seed, setSeed] = useState(4);
+  const melden = useSimMelden();
+  const typName = KUESTEN.find(x => x.id === typ)?.label ?? typ;
   const [fein, setFein] = useState(false);
   const [deichHoehe, setDeichHoehe] = useState(8);
   const neu = () => kuesteErzeugen({ typ, seed, deich: deichHoehe }, fein ? 512 : 256, fein ? 3 : 6);
@@ -141,9 +144,9 @@ export default function KuestenModus({ startTyp }: { startTyp?: KuestenTyp }) {
         </div>
         <aside className="card flex flex-col gap-3 p-4 text-sm">
           <div className="flex flex-wrap gap-2">
-            <button className="btn-primary" onClick={() => setLaeuft(l => !l)}>{laeuft ? "⏸ Anhalten" : "▶ Jahre laufen lassen"}</button>
-            <button className="btn-secondary" disabled={laeuft} onClick={() => { for (let i = 0; i < 10; i++) schritt(); setVersion(v => v + 1); }}>⏭ 10 Jahre</button>
-            <button className="btn-secondary" onClick={() => { schritt(true); setVersion(v => v + 1); }}>🌊 Sturmflut!</button>
+            <button className="btn-primary" onClick={() => { if (!laeuft) melden.erkundet(`Küste: ${typName} — Jahre laufen lassen`, "kueste"); setLaeuft(l => !l); }}>{laeuft ? "⏸ Anhalten" : "▶ Jahre laufen lassen"}</button>
+            <button className="btn-secondary" disabled={laeuft} onClick={() => { for (let i = 0; i < 10; i++) schritt(); setVersion(v => v + 1); melden.erkundet(`Küste: ${typName} — 10 Jahre`, "kueste"); }}>⏭ 10 Jahre</button>
+            <button className="btn-secondary" onClick={() => { schritt(true); setVersion(v => v + 1); melden.erkundet(`Küste: ${typName} — Sturmflut ausgelöst`, "kueste"); }}>🌊 Sturmflut!</button>
             <button className="btn-secondary" onClick={() => { setLaeuft(false); k.current = neu(); setLetzterSturm(null); setVersion(v => v + 1); }}>↺</button>
           </div>
           <div className={`rounded-lg px-3 py-1.5 font-bold ${sturmJetzt ? "bg-bad/15" : "bg-accent/10"}`}>

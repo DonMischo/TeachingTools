@@ -4,6 +4,7 @@
  * Flüsse und Seen entstehen. Vorbild terrain-erosion-3-ways (MIT).
  */
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import { erzeuge, type GelaendeWahl } from "@/lib/gelaende/gelaende";
 import { ATLAS_SCHICHTEN, gelaendeFarben } from "@/lib/gelaende/farbe";
 import {
@@ -36,6 +37,7 @@ const REGLER: { k: keyof ErosionsParameter; label: string; text: string; max: nu
 export default function FlussErosion({ startAnsicht }: { startAnsicht?: Ansicht }) {
   const [wahl, setWahl] = useState<GelaendeWahl>({ art: "huegel", seed: 12, fluss: true, relief: 1.3 });
   const [fein, setFein] = useState(false);
+  const melden = useSimMelden();
   const g = useMemo(() => (fein ? erzeuge(wahl, 512, 6) : erzeuge(wahl, 256, 12)), [wahl, fein]);
   const zustand = useRef<ErosionsZustand | null>(null);
   const [version, setVersion] = useState(0);
@@ -157,8 +159,8 @@ export default function FlussErosion({ startAnsicht }: { startAnsicht?: Ansicht 
         </div>
         <aside className="card flex flex-col gap-3 p-4 text-sm">
           <div className="flex flex-wrap gap-2">
-            <button className="btn-primary" onClick={() => setLaeuft(l => !l)}>{laeuft ? "⏸ Anhalten" : "▶ Regnen lassen"}</button>
-            <button className="btn-secondary" disabled={laeuft} onClick={() => { for (let i = 0; i < 20; i++) erosionSchritt(zustand.current!, param); setVersion(v => v + 1); }}>⏭ 20 Schritte</button>
+            <button className="btn-primary" onClick={() => { if (!laeuft) melden.erkundet(`Flüsse: Regen gestartet (${wahl.art}, Relief ${wahl.relief})`, "fluss"); setLaeuft(l => !l); }}>{laeuft ? "⏸ Anhalten" : "▶ Regnen lassen"}</button>
+            <button className="btn-secondary" disabled={laeuft} onClick={() => { for (let i = 0; i < 20; i++) erosionSchritt(zustand.current!, param); setVersion(v => v + 1); melden.erkundet("Flüsse: 20 Schritte gerechnet", "fluss"); }}>⏭ 20 Schritte</button>
             <button className="btn-secondary" onClick={() => { setLaeuft(false); zustand.current = erosionStart(g); setVersion(v => v + 1); }}>↺ Zurück</button>
           </div>
           <div>

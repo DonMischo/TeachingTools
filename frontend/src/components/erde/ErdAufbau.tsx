@@ -17,6 +17,7 @@ import Seismik from "./Seismik";
 import KonvektionsAnsicht from "./KonvektionsAnsicht";
 import { ELEMENTE, SCHICHTEN } from "@/lib/erde/schichten";
 import { SimKopf } from "@/components/SimKopf";
+import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
 
 // three.js nur im Browser laden.
 const Keil3D = lazy(() => import("./Keil3D"));
@@ -38,7 +39,9 @@ const REITER: { id: Reiter; icon: string; label: string }[] = [
 export default function ErdAufbau({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
   const festerReiter = wahl(vorgabe, "reiter", ["keil", "profil", "wellen", "konvektion", "wissen"] as const);
   const [reiter, setReiter] = useState<Reiter>(festerReiter ?? "keil");
+  const { melden } = useStandMelden("erdaufbau", REITER.find(r => r.id === reiter)!.label);
   return (
+    <SimMelden.Provider value={melden}>
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">
       <SimKopf titel="🌍 Aufbau der Erde" action={action}>
         Von der Kruste bis zum Kern: Schichten, Gesteine, Minerale, Temperatur, Druck, Zähigkeit — und wie man das ohne Bohrloch herausgefunden hat.
@@ -46,7 +49,7 @@ export default function ErdAufbau({ action, vorgabe }: { action?: ReactNode; vor
 
       {!festerReiter && <div className="inline-flex flex-wrap self-start rounded-xl border border-line p-1 bg-surface">
         {REITER.map(r => (
-          <button key={r.id} onClick={() => setReiter(r.id)}
+          <button key={r.id} onClick={() => { if (r.id !== reiter) melden.erkundet(`Reiter: ${r.label}`); setReiter(r.id); }}
             className={`px-3 py-1.5 rounded-lg text-sm font-bold transition-colors ${
               reiter === r.id ? "bg-accent text-accent-fg" : "text-muted hover:text-fg"}`}>
             {r.icon} {r.label}
@@ -64,6 +67,7 @@ export default function ErdAufbau({ action, vorgabe }: { action?: ReactNode; vor
       {reiter === "konvektion" && <KonvektionsAnsicht />}
       {reiter === "wissen" && <Wissen />}
     </div>
+    </SimMelden.Provider>
   );
 }
 

@@ -11,11 +11,12 @@ import {
   sturmflut, tide, wasserstand, wellen, wellenhoehe,
   type KuestenArt, type Profil, type Wetter, type WetterLage,
 } from "@/lib/kueste/profil";
-import { anwenden, massnahmenFuer, type MassnahmeId } from "@/lib/kueste/massnahmen";
+import { anwenden, massnahmenFuer, MASSNAHMEN, type MassnahmeId } from "@/lib/kueste/massnahmen";
 import { begriffe as begriffeVon, type Begriff } from "@/lib/kueste/begriffe";
 import { AUSSCHNITT, trefferBei, trifft, zeichne, type Ausschnitt, type QuizTreffer } from "./zeichnen";
 import { useZoom, ZOOM_KNOPF, ZOOM_KNOPF_AN } from "./zoom";
 import KliffAnsicht from "./KliffAnsicht";
+import type { KuesteEreignis } from "@/lib/kueste/sitzung";
 
 const ARTEN: { id: KuestenArt; icon: string; name: string; ort: string }[] = [
   { id: "flach", icon: "🏖️", name: "Flachküste", ort: "Sandstrand und Düne, Vorbild: Sylt (Nordsee)" },
@@ -69,7 +70,7 @@ const BEISPIEL: Record<KuestenArt, { titel: string; punkte: string[] }> = {
   },
 };
 
-export default function ProfilAnsicht() {
+export default function ProfilAnsicht({ melden, onArt }: { melden?: (e: KuesteEreignis) => void; onArt?: (a: KuestenArt) => void } = {}) {
   const [art, setArt] = useState<KuestenArt>("flach");
   const profil = useRef<Profil>(neuesProfil("flach"));
   const [, setTick] = useState(0);
@@ -107,6 +108,7 @@ export default function ProfilAnsicht() {
     profil.current = neuesProfil(a);
     lage.current = null;
     setArt(a);
+    onArt?.(a);
     setMarkiert(null);
     setQuiz(null);
     setTick(t => t + 1);
@@ -206,6 +208,7 @@ export default function ProfilAnsicht() {
       const ziel = zuletzt.current.begriffe.find(x => x.id === quiz.frage!.id) ?? quiz.frage;
       const ok = trifft(b, ziel, mx, my);
       quizTreffer.current = { ...ziel, ok, bis: performance.now() + 1800 };
+      melden?.({ art: "quiz", begriff: ziel.name, ok });
       setQuiz({
         ...quiz,
         richtig: quiz.richtig + (ok ? 1 : 0),
@@ -234,7 +237,8 @@ export default function ProfilAnsicht() {
   }
 
   function massnahme(id: MassnahmeId) {
-    anwenden(profil.current, id);
+    const e = anwenden(profil.current, id);
+    melden?.({ art: "massnahme", name: MASSNAHMEN.find(m => m.id === id)?.name ?? id, ergebnis: e.text, ok: e.ok });
     setTick(t => t + 1);
   }
 
@@ -269,7 +273,7 @@ export default function ProfilAnsicht() {
     return (
       <div className="flex flex-col gap-4">
         {auswahl}
-        <KliffAnsicht />
+        <KliffAnsicht melden={melden} />
       </div>
     );
   }
@@ -317,9 +321,9 @@ export default function ProfilAnsicht() {
             </button>
           ))}
         </div>
-        <button onClick={() => { sturmflut(profil.current, 0.55); if (tempo === "min") setTempo("std"); }}
+        <button onClick={() => { sturmflut(profil.current, 0.55); melden?.({ art: "sturmflut", wo: ARTEN.find(a => a.id === art)!.name, stark: false }); if (tempo === "min") setTempo("std"); }}
           className="px-3 py-1.5 rounded-lg text-sm font-bold border border-line hover:bg-surface-hover">🌊 Sturmflut</button>
-        <button onClick={() => { sturmflut(profil.current, 1); if (tempo === "min") setTempo("std"); }}
+        <button onClick={() => { sturmflut(profil.current, 1); melden?.({ art: "sturmflut", wo: ARTEN.find(a => a.id === art)!.name, stark: true }); if (tempo === "min") setTempo("std"); }}
           className="px-3 py-1.5 rounded-lg text-sm font-bold border border-red-500/50 text-red-600 dark:text-red-400 hover:bg-surface-hover">🌪️ Schwere Sturmflut</button>
         <button onClick={() => neu(art)} className="px-3 py-1.5 rounded-lg text-sm font-bold border border-line hover:bg-surface-hover">↺ Neu</button>
         <label className="flex items-center gap-1.5 text-sm ml-auto">

@@ -57,7 +57,11 @@ const SANDKASTEN_BAUTEN: Record<Stil, BauTyp[]> = {
 };
 const ALLE_WERKZEUGE: Werkzeug[] = ["fernstrasse", "haupt", "neben", "gasse", "ring", "autobahn", "bahn", "aquaedukt", "kanal", "tram", "bus", "sbahn", "ubahn", "mauer", "rechteckmauer", "raster", "zone"];
 
-export default function Planen({ g, bild, sandkasten, aktiv = true }: { g: Gelaende; bild: GelaendeBilder; sandkasten?: boolean; aktiv?: boolean }) {
+export default function Planen({ g, bild, sandkasten, aktiv = true, geprueft }: {
+  g: Gelaende; bild: GelaendeBilder; sandkasten?: boolean; aktiv?: boolean;
+  /** Meldet jede Regelprüfung an den Sitzungsstand (lib/stadt/sitzung.ts) */
+  geprueft?: (p: { auftrag?: string; titel: string; ergebnis: { ok: boolean }[] }) => void;
+}) {
   const [auftragId, setAuftragId] = useState<string>(AUFTRAEGE[0].id);
   const [stilFrei, setStilFrei] = useState<Stil>("europaeisch");
   const [regelsatz, setRegelsatz] = useState<string>("");
@@ -206,7 +210,13 @@ export default function Planen({ g, bild, sandkasten, aktiv = true }: { g: Gelae
   const werkzeuge = auftrag?.werkzeuge ?? ALLE_WERKZEUGE;
   const bauten = auftrag?.bauten ?? [...SANDKASTEN_BAUTEN[stilFrei], "haltestelle"];
   const regeln = auftrag?.regeln ?? REGELSAETZE.find(r => r.id === regelsatz)?.regeln ?? null;
-  const pruefen = () => { if (regeln) { setErgebnis(pruefe(regeln, plan, g, start)); setMarke(null); } };
+  const pruefen = () => {
+    if (!regeln) return;
+    const e = pruefe(regeln, plan, g, start);
+    setErgebnis(e);
+    setMarke(null);
+    geprueft?.({ auftrag: auftrag?.id, titel: auftrag?.titel ?? REGELSAETZE.find(r => r.id === regelsatz)?.label ?? regelsatz, ergebnis: e });
+  };
   const fokus = useMemo(() => {
     if (start) { const pts = start.zonen.flatMap(z => z.poly); const c = schwerpunkt(pts); return { x: c.x, y: c.y, r: 900 }; }
     return null;

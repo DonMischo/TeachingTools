@@ -4,6 +4,7 @@
  * abziehen, nach Temperatur/Dichte/Zustand einfärben, Mantelkonvektion live.
  */
 import { useEffect, useRef, useState } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import { SCHICHTEN, SCHICHT_NACH_ID } from "@/lib/erde/schichten";
 import { FARBMODI, type Farbmodus } from "@/lib/erde/farben";
 import { tempoAusStufe } from "@/lib/erde/konvektion";
@@ -47,6 +48,9 @@ export default function Keil3D() {
   const [ausgewaehlt, setAusgewaehlt] = useState<string | null>("kruste");
   const [hover, setHover] = useState<string | null>(null);
   const [quiz, setQuiz] = useState<Quiz | null>(null);
+  const melden = useSimMelden();
+  const meldenRef = useRef(melden);
+  meldenRef.current = melden;
 
   const quizRef = useRef(quiz);
   quizRef.current = quiz;
@@ -67,6 +71,9 @@ export default function Keil3D() {
       if (q) {
         if (!id) return;
         const ok = id === q.ziel;
+        meldenRef.current.geloest(`schicht-${q.ziel}`, ok, ok
+          ? `Schicht-Quiz: ${SCHICHT_NACH_ID[id].name} ✓`
+          : `Schicht-Quiz: ${SCHICHT_NACH_ID[id].name} angetippt statt ${SCHICHT_NACH_ID[q.ziel]?.name ?? q.ziel}`);
         setQuiz({
           ...q, gefragt: q.gefragt + 1, richtig: q.richtig + (ok ? 1 : 0),
           ziel: ok ? neuesZiel(abgezogenRef.current, q.ziel) : q.ziel,
@@ -74,6 +81,7 @@ export default function Keil3D() {
         });
         return;
       }
+      if (id) meldenRef.current.erkundet(`Schicht angesehen: ${SCHICHT_NACH_ID[id]?.name ?? id}`, "schichten");
       setAusgewaehlt(id);
     };
     s.beiBild = projiziere => {

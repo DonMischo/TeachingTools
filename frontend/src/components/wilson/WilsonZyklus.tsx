@@ -16,6 +16,7 @@ import { spalten, zeichne } from "./zeichnen";
 import { WilsonMantel } from "./mantel";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import { SimKopf } from "@/components/SimKopf";
+import { SimMelden, useSimMelden, useStandMelden } from "@/hooks/useSimStand";
 
 type Reiter = "schnitt" | "quiz" | "wissen";
 
@@ -39,7 +40,9 @@ export default function WilsonZyklus({ action, vorgabe }: { action?: ReactNode; 
   const festerReiter = wahl(vorgabe, "reiter", ["schnitt", "quiz", "wissen"] as const);
   const phase = PHASEN.find(p => p.id === wahl(vorgabe, "phase", PHASEN.map(p => p.id)));
   const [reiter, setReiter] = useState<Reiter>(festerReiter ?? "schnitt");
+  const { melden } = useStandMelden("wilson", REITER.find(r => r.id === reiter)!.label);
   return (
+    <SimMelden.Provider value={melden}>
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">
       <SimKopf titel="🌋 Wilson-Zyklus" action={action}>
         Ein Kontinent zerbricht, ein Ozean öffnet sich — und schließt sich nach Hunderten Millionen Jahren wieder zu einem Gebirge.
@@ -57,6 +60,7 @@ export default function WilsonZyklus({ action, vorgabe }: { action?: ReactNode; 
       {reiter === "quiz" && <Quiz />}
       {reiter === "wissen" && <Wissen />}
     </div>
+    </SimMelden.Provider>
   );
 }
 
@@ -95,6 +99,7 @@ function Querschnitt({ start = 0 }: { start?: number }) {
   const [laeuft, setLaeuft] = useState(false);
   const [tempo, setTempo] = useState(10);
   const [schalter, setSchalter] = useState<Schalter>({ beschriftung: true, konvektion: true, magnet: true, beben: true });
+  const melden = useSimMelden();
   const tRef = useRef(t);
   tRef.current = t;
 
@@ -126,7 +131,7 @@ function Querschnitt({ start = 0 }: { start?: number }) {
       <div className="flex flex-col gap-1">
         <div className="relative h-8 rounded-lg overflow-hidden flex text-[11px] font-bold text-white">
           {PHASEN.map(p => (
-            <button key={p.id} onClick={() => { setLaeuft(false); setT(p.von + 0.01); }}
+            <button key={p.id} onClick={() => { setLaeuft(false); setT(p.von + 0.01); melden.erkundet(`Querschnitt: Phase »${p.name}« angesehen`, "phasen"); }}
               className={`h-full flex items-center justify-center px-1 truncate transition-opacity ${ph.id === p.id ? "opacity-100" : "opacity-60 hover:opacity-90"}`}
               style={{ width: `${((p.bis - p.von) / ZYKLUS) * 100}%`, background: PHASE_FARBE[p.id] }} title={p.name}>
               {p.name}
@@ -135,7 +140,7 @@ function Querschnitt({ start = 0 }: { start?: number }) {
           <div className="absolute top-0 bottom-0 w-0.5 bg-white pointer-events-none" style={{ left: `${(t / ZYKLUS) * 100}%` }} />
         </div>
         <div className="flex flex-wrap items-center gap-2 text-sm">
-          <button onClick={() => setLaeuft(l => !l)} className="btn-primary px-3 py-1">
+          <button onClick={() => { if (!laeuft) melden.erkundet("Querschnitt: Zyklus abgespielt"); setLaeuft(l => !l); }} className="btn-primary px-3 py-1">
             {laeuft ? "⏸ anhalten" : "▶ abspielen"}
           </button>
           <input type="range" min={0} max={ZYKLUS - 0.1} step={0.1} value={t} onChange={e => { setLaeuft(false); setT(+e.target.value); }} className="flex-1 min-w-[200px]" />
@@ -206,10 +211,14 @@ function Quiz() {
   const [antwort, setAntwort] = useState<string | null>(null);
   const [punkte, setPunkte] = useState({ richtig: 0, gefragt: 0 });
   const richtig = phaseBei(t);
+  const melden = useSimMelden();
 
   function waehle(id: string) {
     if (antwort) return;
     setAntwort(id);
+    const ok = id === richtig.id;
+    melden.geloest(`phase-${richtig.id}`, ok, ok ? `Welche Phase? ${richtig.name} ✓`
+      : `Welche Phase? ${PHASEN.find(p => p.id === id)?.name ?? id} statt ${richtig.name}`);
     setPunkte(p => ({ richtig: p.richtig + (id === richtig.id ? 1 : 0), gefragt: p.gefragt + 1 }));
   }
 

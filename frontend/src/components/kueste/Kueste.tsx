@@ -13,7 +13,7 @@
  * Grundlage sind die Geografie-Materialien Klasse 5/6 (Steil- und
  * Flachküste, Ebbe/Flut-Stationen, Küstenschutz).
  */
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import ProfilAnsicht from "./ProfilAnsicht";
 import Draufsicht from "./Draufsicht";
@@ -21,6 +21,8 @@ import Gezeiten from "./Gezeiten";
 import KuestenGalerie from "./KuestenGalerie";
 import SimVerweis from "@/components/gelaende/SimVerweis";
 import { SimKopf } from "@/components/SimKopf";
+import { useSimStand } from "@/hooks/useSimStand";
+import { kuesteLeer, kuesteMelden, type KuesteEreignis } from "@/lib/kueste/sitzung";
 
 type Reiter = "profil" | "draufsicht" | "gezeiten" | "galerie" | "wissen";
 
@@ -39,6 +41,14 @@ const REITER: { id: Reiter; icon: string; label: string }[] = [
 export default function Kueste({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
   const festerReiter = wahl(vorgabe, "reiter", ["profil", "draufsicht", "gezeiten", "galerie", "wissen"] as const);
   const [reiter, setReiter] = useState<Reiter>(festerReiter ?? "profil");
+  const [art, setArt] = useState("flach");
+  const label = REITER.find(r => r.id === reiter)!.label;
+  const { aendern } = useSimStand("kueste", kuesteLeer, reiter === "profil" ? `${label}: ${art}` : label);
+  const melden = (e: KuesteEreignis) => aendern(s => kuesteMelden(s, e));
+  useEffect(() => {
+    const id = reiter === "profil" ? art : reiter;
+    if (["flach", "steil", "marsch", "draufsicht", "gezeiten"].includes(id)) aendern(s => kuesteMelden(s, { art: "gesehen", id }));
+  }, [reiter, art, aendern]);
   return (
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">
       <SimKopf titel="🌊 Küstendynamik" action={action}>
@@ -58,8 +68,8 @@ export default function Kueste({ action, vorgabe }: { action?: ReactNode; vorgab
         <SimVerweis href="/simulationen/erosion?modus=kueste&typ=steil" text="🌧️ Küste von oben: Erosion" />
       </div>}
 
-      {reiter === "profil" && <ProfilAnsicht />}
-      {reiter === "draufsicht" && <Draufsicht />}
+      {reiter === "profil" && <ProfilAnsicht melden={melden} onArt={setArt} />}
+      {reiter === "draufsicht" && <Draufsicht melden={melden} />}
       {reiter === "gezeiten" && <Gezeiten />}
       {reiter === "galerie" && <KuestenGalerie />}
       {reiter === "wissen" && <Wissen />}

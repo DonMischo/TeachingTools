@@ -6,6 +6,7 @@
  * lassen sich per Klick setzen. Rechnung: `@/lib/kueste/laengs`.
  */
 import { useEffect, useRef, useState } from "react";
+import type { KuesteEreignis } from "@/lib/kueste/sitzung";
 import {
   DXL, KLIFF_ZELLEN, ZELLEN, aufspuelen, buhneSetzen, deckwerkSetzen, entfernen, hakenLaenge,
   istKliff, laengsSchritt, neueKueste, transport, type Laengs,
@@ -34,7 +35,7 @@ const zahl = (v: number, st = 0) => v.toLocaleString("de-DE", { minimumFractionD
 
 interface Korn { x: number; t: number; weg: number }
 
-export default function Draufsicht() {
+export default function Draufsicht({ melden }: { melden?: (e: KuesteEreignis) => void } = {}) {
   const kueste = useRef<Laengs>(neueKueste());
   const [, setTick] = useState(0);
   const [winkel, setWinkel] = useState(15);
@@ -260,6 +261,7 @@ export default function Draufsicht() {
     else if (werkzeug === "deckwerk") deckwerkSetzen(k, zelle);
     else if (werkzeug === "sand") aufspuelen(k, zelle);
     else entfernen(k, zelle);
+    melden?.({ art: "bauen", was: `${WERKZEUGE.find(w => w.id === werkzeug)?.label ?? werkzeug} bei ${Math.round(x)} m` });
     setTick(t => t + 1);
   }
 

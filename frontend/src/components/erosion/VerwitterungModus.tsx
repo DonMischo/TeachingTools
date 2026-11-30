@@ -5,6 +5,7 @@
  * oder als Klima. Balken zeigen, welche Kraft gerade am meisten bewirkt.
  */
 import { useEffect, useRef, useState } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import {
   abgetragen, GESTEINE, hoehlen, KLIMATE, KRAEFTE, schritt, STOFFE, verwittert, LUFT, SCHUTT,
   type Gestein, type Klima, type Querschnitt,
@@ -20,6 +21,7 @@ const chip = (an: boolean) => `px-2.5 py-1.5 rounded-lg text-sm font-bold transi
 export default function VerwitterungModus({ startGestein }: { startGestein?: Gestein }) {
   const [gestein, setGestein] = useState<Gestein>(startGestein ?? "granit");
   const [seed, setSeed] = useState(3);
+  const melden = useSimMelden();
   const [klimaId, setKlimaId] = useState<string>(STECKBRIEFE[startGestein ?? "granit"].klima);
   const [k, setK] = useState<Klima>(KLIMATE.find(x => x.id === STECKBRIEFE[startGestein ?? "granit"].klima)!.k);
   const q = useRef<Querschnitt>(querschnitt(gestein, seed, 400, 220, false));
@@ -128,7 +130,7 @@ export default function VerwitterungModus({ startGestein }: { startGestein?: Ges
     setTempo(t => Math.max(t, 4));
     setLaeuft(true);
   };
-  const waehleGestein = (g: Gestein) => { setGestein(g); setLaeuft(false); waehleKlima(STECKBRIEFE[g].klima); };
+  const waehleGestein = (g: Gestein) => { melden.erkundet(`Gestein gewählt: ${GESTEINE.find(x => x.id === g)?.label ?? g}`, "gestein"); setGestein(g); setLaeuft(false); waehleKlima(STECKBRIEFE[g].klima); };
   const z = q.current;
   // Formen auch ohne Zeichenschleife aktuell halten (z. B. nach »⏭«)
   if (z.stand > 0 && (z.stand - formen.current.stand >= 10 || z.stand < formen.current.stand || formen.current.stand < 0)) formen.current = { stand: z.stand, liste: formenErkennen(z) };
@@ -203,11 +205,11 @@ export default function VerwitterungModus({ startGestein }: { startGestein?: Ges
         </div>
         <aside className="card flex flex-col gap-3 p-4 text-sm">
           <div className="flex flex-wrap gap-2">
-            <button className="btn-primary" onClick={() => setLaeuft(l => !l)}>{laeuft ? "⏸ Anhalten" : "▶ Verwittern lassen"}</button>
+            <button className="btn-primary" onClick={() => { if (!laeuft) melden.erkundet(`Verwittern: ${GESTEINE.find(x => x.id === gestein)?.label ?? gestein} (${KLIMATE.find(x => x.id === klimaId)?.label ?? klimaId})`, "gestein"); setLaeuft(l => !l); }}>{laeuft ? "⏸ Anhalten" : "▶ Verwittern lassen"}</button>
             <button className="btn-secondary" disabled={laeuft} onClick={() => { for (let i = 0; i < 50; i++) schritt(q.current, k); setVersion(v => v + 1); }}>⏭ {Math.round(5000 / (z.lupe?.faktor ?? 1))} Jahre</button>
             <button className="btn-secondary" onClick={() => { setLaeuft(false); if (z.lupe) schliesseLupe(); else setSeed(s => s + 1); }} title={z.lupe ? "Zurück zur Übersicht" : "Neuer Querschnitt"}>↺</button>
           </div>
-          {phasen && <button className="btn-primary" onClick={starteFilm}>📜 Entstehung abspielen ({phasen.length} {phasen.length === 1 ? "Phase" : "Phasen"})</button>}
+          {phasen && <button className="btn-primary" onClick={() => { melden.erkundet(`Entstehung abgespielt: ${GESTEINE.find(x => x.id === gestein)?.label ?? gestein}`, "gestein"); starteFilm(); }}>📜 Entstehung abspielen ({phasen.length} {phasen.length === 1 ? "Phase" : "Phasen"})</button>}
           <label className="flex items-center gap-2 text-xs text-muted"><input type="checkbox" checked={marken} onChange={e => setMarken(e.target.checked)} /> Formen beschriften</label>
           <label className="flex items-center gap-2 text-xs text-muted" title="Blau: wo in letzter Zeit viel Wasser durch das Gestein floss"><input type="checkbox" checked={wege} onChange={e => setWege(e.target.checked)} /> 💧 Wasserwege im Gestein zeigen</label>
           {gestein === "kalk" && (

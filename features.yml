@@ -396,6 +396,7 @@ simulationen:
       - Lupenzoom (Klick zoomt an die Lupenstelle), nie weiter hinaus als die Grundansicht
       - Galerie »Echte Küsten«: 53 frei lizenzierte Commons-Fotos (Rügen, Møns Klint, Steilufer, Watt, Küstenschutz) mit Erklärung und Nachweis, passende Fotos unter jedem Kliff
       - Wissensteil mit Quellen
+      - "Sitzungsstand fürs Dashboard: Beschriften-Quiz (richtig/gefragt, gefundene Begriffe), gebaute Schutzmaßnahmen, Sturmfluten, erkundete Küsten; Verlauf je Person"
   - id: erdaufbau
     name: Aufbau der Erde
     kann:
@@ -408,6 +409,7 @@ simulationen:
       - Erdbebenwellen: Strahlenverfolgung durch die Kugel, P- und S-Schatten, Laufzeit-Animation, drei Erdmodelle (homogen, flüssiger Kern, fester Innenkern)
       - Konvektionslöser zum Ausprobieren: Zähigkeit/Rayleigh-Zahl, Heizung durch Kern und Radioaktivität, Kontinent als Deckel, heiße und kalte Flecken setzen; Strömung in cm/Jahr und Wärmetransport
       - Wissensteil: Zusammensetzung, Woher wissen wir das, Wärmequellen, Geodynamo, Schichttabelle, Quellen
+      - "Sitzungsstand fürs Dashboard: Schicht-Quiz im Keilschnitt je Schicht (Matrix), angesehene Schichten, Erdbebenwellen-Modelle und Konvektions-Einstellungen im Verlauf"
   - id: wilson
     name: Wilson-Zyklus
     kann:
@@ -419,6 +421,7 @@ simulationen:
       - Mantelströmung mit dem Stokes-Löser aus »Aufbau der Erde«, angetrieben von abtauchender Platte, Rücken und Plume; Erdbeben (Graben, Rücken, Benioff-Zone, Kollision), Plattengeschwindigkeiten
       - Phasenkarten mit heutigem Beispiel, Plattengrenzen und Begriffen; Quiz »Welche Phase?«
       - Wissensteil: Tuzo Wilson, Superkontinente, Wilson-Zyklen in Deutschland, Antrieb der Platten, Beweise, Quellen
+      - "Sitzungsstand fürs Dashboard: Quiz »Welche Phase?« je Phase (Matrix, Trefferquote), angesehene Phasen und Abspielen im Verlauf"
   - id: schichten
     name: Schichtenmodell
     kann:
@@ -467,6 +470,7 @@ simulationen:
       - Geländeinfo unter dem Mauszeiger (Höhe, Neigung, Aue, Abstand zum Wasser)
       - 3D-Stadt (three.js) mit Häusern, Dachformen und Wahrzeichen aus Blender (scripts/stadt/baue.py), Fenstern aus dem Shader, Mauern, Aquädukt, Wald aus den TaskCrawler-Bäumen und Schatten; Fliegen oder Laufen mit dem eigenen Avatar (Häuser, Mauern und Wasser halten auf, Brücken nicht)
       - Als TaskCrawler-Werkzeug mit festem Reiter und Stil
+      - "Sitzungsstand fürs Dashboard: bestes Regelprüfungs-Ergebnis und Sterne je Auftrag (Matrix, Rangliste), Prüfungen im Sandkasten, Wachstums-Quiz; Verlauf je Person"
   - id: erosion
     name: Erosion
     kann:
@@ -487,6 +491,7 @@ simulationen:
       - Wirkungsbalken zeigen, welche Kraft gerade am meisten verändert; Sonne, Wind, Regen, Schnee und Eis in Rissen sichtbar
       - 3D-Flug im Stil von Voxel Space
       - Als TaskCrawler-Werkzeug mit fester Ansicht
+      - "Sitzungsstand fürs Dashboard: Versuche je Bereich (Flüsse, Küste, Gesteine) und was gerechnet wurde im Verlauf, ohne Wertung"
   - id: vulkan
     name: Vulkane
     kann:
@@ -502,6 +507,7 @@ simulationen:
       - Querschnitt durch alle Schichten mit Schlot, Gängen, Magmakammer und Ringbrüchen, drehbar, höchstens 2,5-fach überhöht
       - Kennzahlen Höhe, Durchmesser, Hangneigung, Volumen, Ascheanteil; Karte mit verwitternden Lavaströmen, Beschriftungen und 3D-Flug
       - Als TaskCrawler-Werkzeug mit festem Typ (schild, schicht, hotspot) und Untergrund
+      - "Sitzungsstand fürs Dashboard: jeder ausgelöste Ausbruch mit Typ, SiO₂, Gas und explosiv/effusiv, Serien, Calderen, ausprobierte Typen; ohne Wertung"
   - id: stromkreis
     name: Stromkreise
     kann:

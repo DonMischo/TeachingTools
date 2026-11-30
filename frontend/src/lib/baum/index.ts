@@ -15,7 +15,6 @@ import "./flows";
 import "./photo";
 import "./key";
 import "./game";
-import { BAUM_REITER as VIEWS } from "./sitzung";
 
 // Bedienelemente nehmen die Farben des App-Themes (Akzent für Gewähltes und Hauptknöpfe), damit der Kontrast
 // in hellen wie dunklen Themes stimmt. Die botanischen Farben (Blattgrün, Wasser, Zucker …) gelten nur für Grafiken.
@@ -99,8 +98,13 @@ table.data th { font-weight: 700; color: var(--muted); font-size: .8rem }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
 `;
 
-
-export { BL };
+const VIEWS = [
+  ["leben", "Lebenslauf", "Life"],
+  ["stroeme", "Im Baum", "Flows"],
+  ["foto", "Fotosynthese", "Photo"],
+  ["bestimmen", "Bäume bestimmen", "Key"],
+  ["spiel", "Sei ein Baum", "Game"],
+] as const;
 
 export function mountBaumleben(root: HTMLElement): () => void {
   BL.root = root;
@@ -122,7 +126,6 @@ export function mountBaumleben(root: HTMLElement): () => void {
       } else if (built[id]) BL[mod].onHide?.();
     }
     BL.store.set("tab", name);
-    BL.melde?.({ art: "reiter", id: name });
   };
   BL.show = show;
   root.querySelector("#tabs")!.addEventListener("click", e => {

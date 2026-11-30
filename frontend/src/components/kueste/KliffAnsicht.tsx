@@ -16,6 +16,7 @@ import type { Begriff } from "@/lib/kueste/begriffe";
 import { trefferBei, trefferZeigen, trifft, type Ausschnitt, type QuizTreffer } from "./zeichnen";
 import { zeichneKliff } from "./kliffZeichnen";
 import { useZoom, ZOOM_KNOPF, ZOOM_KNOPF_AN } from "./zoom";
+import type { KuesteEreignis } from "@/lib/kueste/sitzung";
 import { BildStreifen } from "./KuestenGalerie";
 import { bilderZuKliff } from "@/lib/kueste/galerie";
 
@@ -80,7 +81,7 @@ function Balken({ wert, max, farbe, marke }: { wert: number; max: number; farbe:
   );
 }
 
-export default function KliffAnsicht() {
+export default function KliffAnsicht({ melden }: { melden?: (e: KuesteEreignis) => void } = {}) {
   const [typ, setTyp] = useState<KliffTyp>("kreide");
   const kliff = useRef<Kliff>(neuesKliff("kreide"));
   const [, setTick] = useState(0);
@@ -227,6 +228,7 @@ export default function KliffAnsicht() {
       const ziel = zuletzt.current.begriffe.find(x => x.id === quiz.frage!.id) ?? quiz.frage;
       const ok = trifft(b, ziel, mx, my);
       quizTreffer.current = { ...ziel, ok, bis: performance.now() + 1800 };
+      melden?.({ art: "quiz", begriff: ziel.name, ok });
       setQuiz({
         ...quiz, richtig: quiz.richtig + (ok ? 1 : 0), gefragt: quiz.gefragt + 1, frage: neueFrage(ziel.id),
         rueck: ok ? `Richtig: ${ziel.name}!` : best ? `Das war »${best.name}«. Das rote Oval zeigt, wo ${ziel.name} liegt.` : `Daneben — das rote Oval zeigt, wo ${ziel.name} liegt.`,
@@ -293,8 +295,8 @@ export default function KliffAnsicht() {
             <button key={t.id} onClick={() => setTempo(t.id)} className={`px-2 py-1 rounded-lg text-xs font-bold ${tempo === t.id ? "bg-accent text-accent-fg" : "text-muted hover:text-fg"}`}>{t.label}</button>
           ))}
         </div>
-        <button onClick={() => kSturmflut(kliff.current, 0.6)} className="px-3 py-1.5 rounded-lg text-sm font-bold border border-line hover:bg-surface-hover">🌊 Sturmflut</button>
-        <button onClick={() => kSturmflut(kliff.current, 1)} className="px-3 py-1.5 rounded-lg text-sm font-bold border border-red-500/50 text-red-600 dark:text-red-400 hover:bg-surface-hover">🌪️ Schwere Sturmflut</button>
+        <button onClick={() => { kSturmflut(kliff.current, 0.6); melden?.({ art: "sturmflut", wo: KLIFF_TYPEN.find(t => t.id === typ)!.name, stark: false }); }} className="px-3 py-1.5 rounded-lg text-sm font-bold border border-line hover:bg-surface-hover">🌊 Sturmflut</button>
+        <button onClick={() => { kSturmflut(kliff.current, 1); melden?.({ art: "sturmflut", wo: KLIFF_TYPEN.find(t => t.id === typ)!.name, stark: true }); }} className="px-3 py-1.5 rounded-lg text-sm font-bold border border-red-500/50 text-red-600 dark:text-red-400 hover:bg-surface-hover">🌪️ Schwere Sturmflut</button>
         <button onClick={() => { kliff.current.saettigung = 1; setModus("hand"); setHand({ ...hand, regen: true }); }} className="px-3 py-1.5 rounded-lg text-sm font-bold border border-line hover:bg-surface-hover" title="Wochenlanger Regen: das Grundwasser steigt auf 100 %">🌧️ Dauerregen</button>
         <button onClick={() => neu(typ)} className="px-3 py-1.5 rounded-lg text-sm font-bold border border-line hover:bg-surface-hover">↺ Neu</button>
         <label className="flex items-center gap-1.5 text-sm ml-auto"><input type="checkbox" checked={schilderAn} onChange={e => setSchilderAn(e.target.checked)} /> Begriffe</label>
@@ -405,7 +407,7 @@ export default function KliffAnsicht() {
               <p className="text-xs text-muted">{m.was}</p>
               {offen === m.id && <div className="text-xs flex flex-col gap-1"><p><b className="text-green-600 dark:text-green-400">＋</b> {m.plus}</p><p><b className="text-red-600 dark:text-red-400">－</b> {m.minus}</p></div>}
               <div className="flex gap-2 mt-1">
-                <button onClick={() => { kMassnahme(kliff.current, m.id); setTick(x => x + 1); }} className="btn-primary px-3 py-1 text-sm">Bauen</button>
+                <button onClick={() => { kMassnahme(kliff.current, m.id); melden?.({ art: "massnahme", name: `${m.name} (${KLIFF_TYPEN.find(t => t.id === typ)!.name})` }); setTick(x => x + 1); }} className="btn-primary px-3 py-1 text-sm">Bauen</button>
                 <button onClick={() => setOffen(offen === m.id ? null : m.id)} className="px-3 py-1 rounded-lg text-sm border border-line hover:bg-surface-hover">{offen === m.id ? "weniger" : "Vor- und Nachteile"}</button>
               </div>
             </div>

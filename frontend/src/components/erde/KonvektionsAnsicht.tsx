@@ -4,6 +4,7 @@
  * Reglern für Zähigkeit, Heizung und einen Kontinent als Deckel.
  */
 import { useEffect, useRef, useState } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import { JAHRE_JE_ZEITEINHEIT, Konvektion, tempoAusStufe, viskositaetAusRa } from "@/lib/erde/konvektion";
 import { glut, mantelFarbe } from "@/lib/erde/farben";
 import { zehnHoch } from "./SchichtInfo";
@@ -19,6 +20,7 @@ export default function KonvektionsAnsicht() {
   const loeserRef = useRef<Konvektion | null>(null);
   const teilchenRef = useRef<{ x: number; z: number }[]>([]);
   const [logRa, setLogRa] = useState(5);
+  const melden = useSimMelden();
   const [heizung, setHeizung] = useState<Heizung>("kern");
   const [deckel, setDeckel] = useState(false);
   const [deckelMitte, setDeckelMitte] = useState(0.5);
@@ -129,13 +131,13 @@ export default function KonvektionsAnsicht() {
             <b>Was heizt?</b>
             <div className="flex flex-wrap gap-1">
               {([["kern", "der Kern"], ["zerfall", "Radioaktivität"], ["beides", "beides"]] as [Heizung, string][]).map(([id, l]) => (
-                <button key={id} onClick={() => setHeizung(id)}
+                <button key={id} onClick={() => { setHeizung(id); melden.erkundet(`Konvektion: Heizung durch ${l}`, "konvektion"); }}
                   className={`px-2.5 py-1 rounded-lg text-xs font-bold ${heizung === id ? "bg-accent text-accent-fg" : "border border-line"}`}>{l}</button>
               ))}
             </div>
           </div>
           <label className="flex items-center gap-2">
-            <input type="checkbox" checked={deckel} onChange={e => setDeckel(e.target.checked)} />
+            <input type="checkbox" checked={deckel} onChange={e => { setDeckel(e.target.checked); melden.erkundet(`Konvektion: Kontinent als Deckel ${e.target.checked ? "an" : "aus"}`, "konvektion"); }} />
             <b>Kontinent als Deckel</b>
           </label>
           {deckel && (

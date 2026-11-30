@@ -19,7 +19,11 @@ import Stadt3D from "./Stadt3D";
 
 const chip = (an: boolean) => `px-3 py-1.5 rounded-lg text-sm font-bold transition-colors ${an ? "bg-accent text-accent-fg" : "text-muted hover:text-fg"}`;
 
-export default function WachstumAnsicht({ g, bild, stil, setStil }: { g: Gelaende; bild: GelaendeBilder; stil: Stil; setStil: (s: Stil) => void }) {
+export default function WachstumAnsicht({ g, bild, stil, setStil, quizGemeldet }: {
+  g: Gelaende; bild: GelaendeBilder; stil: Stil; setStil: (s: Stil) => void;
+  /** Meldet jede beantwortete Quizfrage an den Sitzungsstand */
+  quizGemeldet?: (frage: string, ok: boolean) => void;
+}) {
   const [epochen, setEpochen] = useState<Epoche[] | null>(null);
   const [idx, setIdx] = useState(0);
   const [zonen, setZonen] = useState(false);
@@ -51,7 +55,10 @@ export default function WachstumAnsicht({ g, bild, stil, setStil }: { g: Gelaend
   const oepnv = useMemo(() => (stadt && stadt.bauten.some(b => b.typ === "haltestelle" || b.typ === "umsteige") ? erschliessung(stadt, hs) : null), [stadt, hs]);
   const standort = useMemo(() => (fokus ? standortText(g, fokus, stil) : null), [fokus, g, stil]);
   const startQuiz = () => epochen && setQuiz({ fragen: quizFragen(stil, epochen, idx, Date.now() % 1e6), nr: 0, punkte: 0, antwort: null });
-  const antworte = (ok: boolean, wahl?: number) => setQuiz(q => (q && !q.antwort ? { ...q, punkte: q.punkte + (ok ? 1 : 0), antwort: { ok, wahl } } : q));
+  const antworte = (ok: boolean, wahl?: number) => {
+    if (frage && quiz && !quiz.antwort) quizGemeldet?.(frage.text, ok);
+    setQuiz(q => (q && !q.antwort ? { ...q, punkte: q.punkte + (ok ? 1 : 0), antwort: { ok, wahl } } : q));
+  };
   const marken = frage?.art === "zeige" && quiz?.antwort && stadt ? (() => { const o = zielOrt(frage, stadt); return o ? [{ p: o, r: 40, farbe: quiz.antwort.ok ? "#16a34a" : "#dc2626" }] : []; })() : undefined;
 
   return (

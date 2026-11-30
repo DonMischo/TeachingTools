@@ -28,6 +28,8 @@ import Aufbau from "./aufbau/Aufbau";
 import Planen from "./Planen";
 import Erklaerung from "./Erklaerung";
 import { SimKopf } from "@/components/SimKopf";
+import { mitLog, useSimStand } from "@/hooks/useSimStand";
+import { stadtGeprueft, stadtLeer, stadtQuiz } from "@/lib/stadt/sitzung";
 
 const REITER = [
   { id: "wachstum", icon: "🕰️", label: "Wachstum" },
@@ -51,6 +53,10 @@ export default function Stadtentwicklung({ action, vorgabe, speicherSchluessel }
   // Gelände passend zum Stadttyp planen (Quellsee, Erzberg, Bucht …) oder frei wählen
   const [passend, setPassend] = useState(true);
   const [wahl, setWahl] = useState<GelaendeWahl>(() => passendeWahl(stil, 12));
+  const { aendern } = useSimStand("stadt", stadtLeer,
+    `${REITER.find(r => r.id === reiter)!.label} · ${STILE.find(x => x.id === stil)?.label ?? stil}`);
+  const geprueft = (p: Parameters<typeof stadtGeprueft>[1]) => aendern(s => stadtGeprueft(s, p));
+  const quizGemeldet = (frage: string, ok: boolean) => aendern(s => stadtQuiz(s, frage, ok));
   const waehleStil = (s: Stil) => { setStil(s); if (passend) setWahl(w => passendeWahl(s, w.seed)); };
   const roh = useMemo(() => erzeuge(wahl), [wahl]);
   const [erodiert, setErodiert] = useState<Gelaende | null>(null);
@@ -75,7 +81,7 @@ export default function Stadtentwicklung({ action, vorgabe, speicherSchluessel }
       <div className="flex flex-wrap items-center justify-between gap-2">
         {!fest && (
           <div className="inline-flex flex-wrap self-start rounded-xl border border-line p-1 bg-surface">
-            {REITER.map(r => <button key={r.id} onClick={() => setReiter(r.id)} className={chip(reiter === r.id)}>{r.icon} {r.label}</button>)}
+            {REITER.map(r => <button key={r.id} onClick={() => { if (r.id !== reiter) aendern(s => mitLog(s, `Reiter: ${r.label}`)); setReiter(r.id); }} className={chip(reiter === r.id)}>{r.icon} {r.label}</button>)}
           </div>
         )}
         {reiter !== "erklaerung" && (
@@ -92,11 +98,11 @@ export default function Stadtentwicklung({ action, vorgabe, speicherSchluessel }
       {!bild ? <div className="h-[600px]" /> : (
         <>
           {/* Planen und Sandkasten bleiben eingehängt, damit Pläne beim Reiterwechsel erhalten bleiben */}
-          <div hidden={reiter !== "wachstum"}>{reiter === "wachstum" && <WachstumAnsicht g={g} bild={bild} stil={stil} setStil={waehleStil} />}</div>
+          <div hidden={reiter !== "wachstum"}>{reiter === "wachstum" && <WachstumAnsicht g={g} bild={bild} stil={stil} setStil={waehleStil} quizGemeldet={quizGemeldet} />}</div>
           <div hidden={reiter !== "bauen"}><BauModus g={g} bild={bild} stil={stil} setStil={waehleStil} aktiv={reiter === "bauen"} /></div>
           {reiter === "aufbau" && <Aufbau g={g} stil={stil} setStil={waehleStil} speicherSchluessel={speicherSchluessel} />}
-          <div hidden={reiter !== "planen"}><Planen g={g} bild={bild} aktiv={reiter === "planen"} /></div>
-          <div hidden={reiter !== "sandkasten"}><Planen g={g} bild={bild} sandkasten aktiv={reiter === "sandkasten"} /></div>
+          <div hidden={reiter !== "planen"}><Planen g={g} bild={bild} aktiv={reiter === "planen"} geprueft={geprueft} /></div>
+          <div hidden={reiter !== "sandkasten"}><Planen g={g} bild={bild} sandkasten aktiv={reiter === "sandkasten"} geprueft={geprueft} /></div>
           {reiter === "erklaerung" && <Erklaerung />}
         </>
       )}

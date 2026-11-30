@@ -6,6 +6,8 @@
  * Querschnitt mit allen Schichten und 3D-Flug (Voxel Space wie bei der Erosion).
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useStandMelden } from "@/hooks/useSimStand";
+import { ausbruchText } from "@/lib/vulkan/sitzung";
 import { wahl as vorgabeWahl, type Vorgabe } from "@/lib/vorgabe";
 import {
   ausbrechen, caldera, explosivAnteil, hotspotPhase, jahreJeAusbruch, kennzahlen, lavaWerte, schritt, STOFFE, TYPEN, vulkanStart,
@@ -67,6 +69,8 @@ export default function Vulkan({ action, vorgabe }: { action?: ReactNode; vorgab
   const [winkel, setWinkel] = useState(0);
   /** Simulation, Fotogalerie oder Wissen */
   const [seite, setSeite] = useState<"sim" | "galerie" | "wissen">("sim");
+  const typName = typ === "eigen" ? "Eigenes Magma" : TYPEN.find(t => t.id === typ)?.label ?? typ;
+  const { melden } = useStandMelden("vulkan", seite === "sim" ? `${typName}${meer && !hotspot ? " im Meer" : ""}` : seite === "galerie" ? "Echte Vulkane" : "Wissen");
   const [wissenId, setWissenId] = useState("tephra");
   const wissenZeigen = (id: string) => { setWissenId(id); setSeite("wissen"); };
   const karteRef = useRef<HTMLCanvasElement>(null);
@@ -212,7 +216,7 @@ export default function Vulkan({ action, vorgabe }: { action?: ReactNode; vorgab
   const a = v.ausbruch;
   const hp = v.platte ? hotspotPhase(v) : null;
 
-  const typWaehlen = (t: TypId) => { setTyp(t); setMagma({ ...TYPEN.find(x => x.id === t)!.magma }); setHotspot(t === "hotspot"); neu(seed, meer, t === "hotspot"); };
+  const typWaehlen = (t: TypId) => { if (t !== typ) melden.erkundet(`Typ gewählt: ${TYPEN.find(x => x.id === t)!.label}`, "typen"); setTyp(t); setMagma({ ...TYPEN.find(x => x.id === t)!.magma }); setHotspot(t === "hotspot"); neu(seed, meer, t === "hotspot"); };
   const beschreibung = typ === "eigen" ? "Eigenes Magma: Schiebe Kieselsäure und Gas und schau, welche Form entsteht." : TYPEN.find(t => t.id === typ)!.text;
 
   return (
@@ -222,7 +226,7 @@ export default function Vulkan({ action, vorgabe }: { action?: ReactNode; vorgab
         {!festTyp && (
           <div className="inline-flex flex-wrap rounded-xl border border-line p-1 bg-surface">
             {TYPEN.map(t => <button key={t.id} onClick={() => typWaehlen(t.id)} className={chip(typ === t.id)}>{t.icon} {t.label}</button>)}
-            <button onClick={() => setTyp("eigen")} className={chip(typ === "eigen")}>🧪 Eigenes Magma</button>
+            <button onClick={() => { if (typ !== "eigen") melden.erkundet("Typ gewählt: Eigenes Magma", "typen"); setTyp("eigen"); }} className={chip(typ === "eigen")}>🧪 Eigenes Magma</button>
           </div>
         )}
         <div className="inline-flex rounded-xl border border-line p-1 bg-surface">
@@ -288,10 +292,10 @@ export default function Vulkan({ action, vorgabe }: { action?: ReactNode; vorgab
 
         <aside className="card flex flex-col gap-3 p-4 text-sm">
           <div className="flex flex-wrap gap-2">
-            <button className="btn-primary" onClick={() => { setRaffer(0); setDauer(d => !d); }}>{dauer ? "⏸ Anhalten" : "▶ Ausbrüche"}</button>
-            <button className="btn-secondary" disabled={laeuft || !!a} onClick={() => { ausbrechen(v, magma); setVersion(x => x + 1); }}>💥 Ein Ausbruch</button>
-            <button className="btn-secondary" disabled={laeuft} onClick={() => { setDauer(false); setRaffer(10); }} title="10 Ausbrüche schnell hintereinander">⏩ 10 Ausbrüche</button>
-            <button className="btn-secondary" disabled={laeuft || v.nr < 5 || kz.hoehe < 300} onClick={() => { caldera(v, magma); setVersion(x => x + 1); }} title="Riesiger Ausbruch: Die Magmakammer leert sich, der Gipfel bricht ein">🕳️ Caldera</button>
+            <button className="btn-primary" onClick={() => { if (!dauer) melden.erkundet(`Ausbrüche laufen lassen: ${ausbruchText(typName, magma, explosiv)}`, "serien"); setRaffer(0); setDauer(d => !d); }}>{dauer ? "⏸ Anhalten" : "▶ Ausbrüche"}</button>
+            <button className="btn-secondary" disabled={laeuft || !!a} onClick={() => { const b = ausbrechen(v, magma); melden.erkundet(`Ausbruch ${v.nr}: ${ausbruchText(typName, magma, b.explosiv)}`, "ausbrueche"); setVersion(x => x + 1); }}>💥 Ein Ausbruch</button>
+            <button className="btn-secondary" disabled={laeuft} onClick={() => { melden.erkundet(`10 Ausbrüche: ${ausbruchText(typName, magma, explosiv)}`, "serien"); setDauer(false); setRaffer(10); }} title="10 Ausbrüche schnell hintereinander">⏩ 10 Ausbrüche</button>
+            <button className="btn-secondary" disabled={laeuft || v.nr < 5 || kz.hoehe < 300} onClick={() => { melden.erkundet(`Caldera nach ${v.nr} Ausbrüchen (Berg ${Math.round(kz.hoehe)} m hoch)`, "caldera"); caldera(v, magma); setVersion(x => x + 1); }} title="Riesiger Ausbruch: Die Magmakammer leert sich, der Gipfel bricht ein">🕳️ Caldera</button>
             <button className="btn-secondary" onClick={() => neu()}>↺ Neu</button>
           </div>
           <div className={`rounded-lg px-3 py-2 ${a ? "bg-bad/10" : "bg-accent/10"}`}>
