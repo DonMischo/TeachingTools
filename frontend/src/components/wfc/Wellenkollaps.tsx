@@ -20,6 +20,7 @@ import Buehne, { type Pinsel } from "./Buehne";
 import TexturSynthese from "./TexturSynthese";
 import { zeichneKachel } from "./zeichnen";
 import { SimKopf } from "@/components/SimKopf";
+import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
 
 type Reiter = "kacheln" | "vorlage" | "textur" | "erklaerung";
 const REITER: { id: Reiter; icon: string; label: string }[] = [
@@ -59,7 +60,9 @@ function mische(w: Welle, i: number, farbe: (p: number) => [number, number, numb
 export default function Wellenkollaps({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
   const fest = wahl(vorgabe, "reiter", REITER.map(r => r.id));
   const [reiter, setReiter] = useState<Reiter>(fest ?? "kacheln");
+  const { melden } = useStandMelden("wfc", REITER.find(r => r.id === reiter)!.label);
   return (
+    <SimMelden.Provider value={melden}>
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">
       <SimKopf titel="🧩 Wellenfunktionskollaps" action={action}>
         Aus wenigen Nachbarschaftsregeln entsteht Stück für Stück ein Bild, das überall zusammenpasst — wie beim Sudoku.
@@ -74,6 +77,7 @@ export default function Wellenkollaps({ action, vorgabe }: { action?: ReactNode;
       {reiter === "textur" && <TexturSynthese startProbe={text(vorgabe, "probe")} />}
       {reiter === "erklaerung" && <Erklaerung />}
     </div>
+    </SimMelden.Provider>
   );
 }
 
@@ -115,7 +119,7 @@ function Kacheln({ startSatz }: { startSatz?: string }) {
         <span className="text-xs text-muted">{v.length} Kacheln (mit Drehungen)</span>
       </div>
       <p className="text-sm text-muted">{satz.text}</p>
-      <Buehne key={`${satzId}-${groesse}`} modell={modell} b={groesse} h={groesse} pinsel={pinsel}
+      <Buehne key={`${satzId}-${groesse}`} modell={modell} b={groesse} h={groesse} pinsel={pinsel} name={`Kacheln »${satz.name}«`}
         zeichneZelle={(ctx, p, x, y, g) => zeichneKachel(ctx, satz.id, v[p], x, y, g)}
         mischfarbe={(w, i) => mische(w, i, p => farben[p])} />
     </div>
@@ -186,7 +190,7 @@ function VorlageModell({ startVorlage }: { startVorlage?: string }) {
           </div>
           <p className="text-xs text-muted max-w-[210px]">{vorlage.text}</p>
         </section>
-        <Buehne key={`${groesse}`} modell={gelernt.modell} b={groesse} h={groesse} pinsel={pinsel}
+        <Buehne key={`${groesse}`} modell={gelernt.modell} b={groesse} h={groesse} pinsel={pinsel} name={`Vorlage »${vorlage.name}« (N = ${n})`}
           zeichneZelle={(ctx, p, x, y, g) => { ctx.fillStyle = FARBEN[gelernt.pixel[p][0]]?.hex ?? "#f0f"; ctx.fillRect(x, y, g, g); }}
           mischfarbe={(w, i) => mische(w, i, p => farben[p])} />
       </div>

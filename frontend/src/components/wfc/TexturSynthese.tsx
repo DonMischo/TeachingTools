@@ -7,6 +7,7 @@
  * die Höhlenwände) und die Pixel-Vorlagen aus dem Reiter »Vorlage«.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import { MUSTER_NAME, MUSTER_SYNTHESE, musterProbe, type Muster } from "@/lib/gebaeude/muster";
 import { VORLAGEN } from "@/lib/wfc/ueberlappend";
 import { FARBEN } from "@/lib/regeln/maschine";
@@ -66,6 +67,12 @@ export default function TexturSynthese({ startProbe }: { startProbe?: string }) 
   const [tempo, setTempo] = useState(400);
   const [seed, setSeed] = useState(1);
   const [stand, setStand] = useState({ runde: 0, anteil: 0, fertig: false });
+  const melden = useSimMelden();
+  useEffect(() => {
+    if (stand.fertig) melden.erkundet(`Textur aus »${quelle.id}« synthetisiert (${groesse}×${groesse}, N = ${n})`, "texturen");
+    // nur beim Übergang zu »fertig«
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stand.fertig]);
 
   const probe = useMemo(() => probeAus(quelle), [quelle]);
   const probeRef = useRef<HTMLCanvasElement>(null);

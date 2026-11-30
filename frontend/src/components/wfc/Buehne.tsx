@@ -6,6 +6,7 @@
  * der Lauf beginnt mit neuem Zufall von vorn — die Festlegungen bleiben.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import { festlegen, neueWelle, schritt, type Modell, type Welle } from "@/lib/wfc/kern";
 
 export interface Pinsel { name: string; farbe: string; erlaubt: (p: number) => boolean }
@@ -19,13 +20,15 @@ interface Props {
   zeichneZelle: (ctx: CanvasRenderingContext2D, p: number, x: number, y: number, g: number) => void;
   /** Farbe einer Musterauswahl als Überlagerung (Mischfarbe) */
   mischfarbe: (w: Welle, i: number) => string;
+  /** Wie der Lauf im Sitzungsverlauf heißt, z. B. »Kacheln: Landschaft«. */
+  name?: string;
 }
 
 const TEMPI: [number, string][] = [
   [0.03, "super langsam"], [0.2, "sehr langsam"], [1, "langsam"], [5, "mittel"], [40, "schnell"], [100000, "sofort"],
 ];
 
-export default function Buehne({ modell, b, h, pinsel, zeichneZelle, mischfarbe }: Props) {
+export default function Buehne({ modell, b, h, pinsel, zeichneZelle, mischfarbe, name = "WFC" }: Props) {
   const [seed, setSeed] = useState(1);
   const [neustart, setNeustart] = useState(0);
   const [festgelegt, setFestgelegt] = useState<Map<number, number>>(new Map());
@@ -150,6 +153,16 @@ export default function Buehne({ modell, b, h, pinsel, zeichneZelle, mischfarbe 
 
   const { w, versuche, unmoeglich } = lauf.current!;
   const offen = w.zahl.reduce((n, z) => n + (z > 1 ? 1 : 0), 0);
+
+  // Erkunden: jeder fertige Lauf (und jede unmögliche Festlegung) kommt in den Sitzungsverlauf.
+  const melden = useSimMelden();
+  useEffect(() => {
+    if (w.fertig) melden.erkundet(`${name}: ${b}×${h} fertig nach ${w.schritte} Schritten`
+      + `${versuche > 1 ? `, ${versuche - 1}× Widerspruch` : ""}${festgelegt.size ? `, ${festgelegt.size} Zellen festgelegt` : ""}`, "fertig");
+    else if (unmoeglich) melden.erkundet(`${name}: Festlegungen passen nicht zusammen`);
+    // nur beim Übergang zu »fertig« bzw. »unmöglich« je Lauf
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [w, w.fertig, unmoeglich]);
   const knopf = "px-3 py-1.5 rounded-lg text-sm font-bold border border-line bg-surface hover:border-accent disabled:opacity-40";
   const chip = (an: boolean) => `px-3 py-1.5 rounded-lg text-sm font-bold border ${an ? "bg-accent text-accent-fg border-transparent" : "border-line text-muted"}`;
 
