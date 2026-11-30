@@ -50,6 +50,7 @@ MAX_UNIT_LEN = 20
 MAX_OPTIONS = 20
 MAX_OPTION_LEN = 100
 MAX_TEXT_ANSWER = 1000
+AUDIENCES = ("students", "teachers")
 MAX_SCALE_STEPS = 12   # the student view renders one button per step
 
 
@@ -146,14 +147,18 @@ def _question_results(session: BarometerSession, q: BarometerQuestion, include_t
     return {"distribution": dist, "count": count}
 
 
-def _my_answers(session: BarometerSession, student_id: int, guest_id: str | None) -> dict:
+def _my_answers(session: BarometerSession, student_id: int, guest_id: str | None,
+                teacher_id: int | None = None) -> dict:
     out: dict = {}
     for r in session.responses:
         if guest_id:
             if r.guest_id != guest_id:
                 continue
+        elif teacher_id:
+            if r.teacher_id != teacher_id:
+                continue
         else:
-            if r.guest_id is not None or r.student_id != (student_id or None):
+            if r.guest_id is not None or r.teacher_id is not None or r.student_id != (student_id or None):
                 continue
         q = next((qq for qq in session.questions if qq.id == r.question_id), None)
         kind = q.kind if q else None
@@ -167,25 +172,29 @@ def _my_answers(session: BarometerSession, student_id: int, guest_id: str | None
 
 
 def _get_response(db: Session, s: BarometerSession, q: BarometerQuestion, student_id: int,
-                   guest_id: str | None) -> BarometerResponse | None:
-    """Same upsert key as the vote today: guest_id for guests, else student_id."""
+                   guest_id: str | None, teacher_id: int | None = None) -> BarometerResponse | None:
+    """Upsert key: guest_id for guests, teacher_id for teachers, else student_id."""
     if guest_id:
         return db.query(BarometerResponse).filter_by(
             session_id=s.id, question_id=q.id, guest_id=guest_id
         ).first()
+    if teacher_id:
+        return db.query(BarometerResponse).filter_by(
+            session_id=s.id, question_id=q.id, teacher_id=teacher_id
+        ).first()
     return db.query(BarometerResponse).filter_by(
-        session_id=s.id, question_id=q.id, student_id=student_id or None, guest_id=None
+        session_id=s.id, question_id=q.id, student_id=student_id or None, guest_id=None, teacher_id=None
     ).first()
 
 
 def _condition_met(db: Session, s: BarometerSession, q: BarometerQuestion, student_id: int,
-                    guest_id: str | None) -> bool:
+                    guest_id: str | None, teacher_id: int | None = None) -> bool:
     """Whether this player's saved answer to q's parent question satisfies q.show_if."""
     if not q.show_if:
         return True
     parent = s.questions[q.show_if["question"]]
     options = q.show_if["options"]
-    parent_resp = _get_response(db, s, parent, student_id, guest_id)
+    parent_resp = _get_response(db, s, parent, student_id, guest_id, teacher_id)
     if not parent_resp:
         return False
     if parent.kind == "choice":
@@ -196,11 +205,11 @@ def _condition_met(db: Session, s: BarometerSession, q: BarometerQuestion, stude
 
 
 def _save_answer(db: Session, s: BarometerSession, q: BarometerQuestion, student_id: int,
-                  guest_id: str | None, answer: dict) -> dict | None:
+                  guest_id: str | None, answer: dict, teacher_id: int | None = None) -> dict | None:
     """Validate + upsert one answer (`answer` carries value/text/choices).
     Returns the ack fields, or None when the answer is invalid or its
     show_if condition isn't met — in which case nothing is saved."""
-    if not _condition_met(db, s, q, student_id, guest_id):
+    if not _condition_met(db, s, q, student_id, guest_id, teacher_id):
         return None
 
     save_value = save_text = save_number = save_choices = None
@@ -253,7 +262,7 @@ def _save_answer(db: Session, s: BarometerSession, q: BarometerQuestion, student
     else:
         return None
 
-    existing = _get_response(db, s, q, student_id, guest_id)
+    existing = _get_response(db, s, q, student_id, guest_id, teacher_id)
     if existing:
         existing.value = save_value
         existing.text = save_text
@@ -265,6 +274,7 @@ def _save_answer(db: Session, s: BarometerSession, q: BarometerQuestion, student
             question_id=q.id,
             student_id=student_id or None,
             guest_id=guest_id,
+            teacher_id=teacher_id,
             value=save_value,
             text=save_text,
             number=save_number,
@@ -274,10 +284,11 @@ def _save_answer(db: Session, s: BarometerSession, q: BarometerQuestion, student
     return ack
 
 
-def _prune_followups(db: Session, s: BarometerSession, student_id: int, guest_id: str | None) -> list[int]:
+def _prune_followups(db: Session, s: BarometerSession, student_id: int, guest_id: str | None,
+                     teacher_id: int | None = None) -> list[int]:
     """Delete this player's response to any question whose show_if is no
     longer satisfied, walking questions in order so chains cascade."""
-    responses = {q.id: _get_response(db, s, q, student_id, guest_id) for q in s.questions}
+    responses = {q.id: _get_response(db, s, q, student_id, guest_id, teacher_id) for q in s.questions}
     deleted: list[int] = []
     for q in s.questions:
         if not q.show_if:
@@ -353,6 +364,8 @@ class SessionCreate(BaseModel):
     anonymous: bool = False
     # None = Schulvorgabe, 0 = bis geschlossen, sonst 60 … 43200 Minuten
     guest_minutes: int | None = None
+    # wer mit eigenem Konto teilnimmt: "students" und/oder "teachers"
+    audience: list[str] = ["students"]
 
 
 class QuestionOut(BaseModel):
@@ -389,6 +402,7 @@ class SessionOut(BaseModel):
     results_public: bool
     anonymous: bool = False
     guest_minutes: int | None = None
+    audience: list[str] = ["students"]
     current_question_idx: int
     results_visible: bool
     shared: bool
@@ -445,6 +459,10 @@ def _validate_umfrage(data) -> list[str]:
     if gm is not None and (not isinstance(gm, int) or isinstance(gm, bool)
                            or not (gm == 0 or GAST_MIN <= gm <= GAST_MAX)):
         errors.append(f"'guest_minutes' muss leer (Schulvorgabe), 0 (bis geschlossen) oder {GAST_MIN} bis {GAST_MAX} sein")
+
+    aud = data.get("audience")
+    if aud is not None and (not isinstance(aud, list) or any(a not in AUDIENCES for a in aud)):
+        errors.append("'audience' muss eine Liste aus 'students' und/oder 'teachers' sein")
 
     questions = data.get("questions")
     if not isinstance(questions, list) or not questions:
@@ -674,6 +692,7 @@ def create_session(
         mode=body.mode,
         anonymous=body.anonymous,
         guest_minutes=body.guest_minutes,
+        audience=body.audience,
     )
     db.add(session)
     db.flush()
@@ -702,6 +721,7 @@ def clone_session_impl(db: Session, code: str, teacher: Teacher) -> BarometerSes
         mode=template.mode,
         anonymous=template.anonymous,
         guest_minutes=template.guest_minutes,
+        audience=template.audience,
     )
     db.add(session)
     db.flush()
@@ -754,6 +774,8 @@ def download_template(_: Teacher = Depends(get_current_teacher)):
             "antworten pro Folie und sehen danach auf Wunsch das Ergebnis. 'self' – alle Fragen stehen auf einer "
             "Seite und werden einmal abgeschickt; gut für längere Fragebögen, Hausaufgaben oder Elternumfragen.",
             "'shared': true macht die Umfrage für alle Lehrkräfte im Pool sichtbar (Standard false).",
+            "'audience': wer mit eigenem Konto teilnimmt – Liste aus 'students' und/oder 'teachers' "
+            "(Standard ['students']). Gäste schaltet die Lehrkraft beim Start frei.",
             "REIHENFOLGE: Die Liste 'questions' ist die Reihenfolge der Umfrage. Alle Indizes zählen ab 0 "
             "(erste Frage = 0, erste Option = 0).",
             "FRAGEARTEN 'kind' – jede Frage braucht 'text' (die Frage bzw. Aussage):",
@@ -884,6 +906,7 @@ def upload_session(
             mode=raw.get("mode", "live"),
             anonymous=bool(raw.get("anonymous", False)),
             guest_minutes=raw.get("guest_minutes"),
+            audience=raw.get("audience", ["students"]),
             questions=[QuestionIn(**{k: v for k, v in q.items() if k in QuestionIn.model_fields}) for q in raw["questions"]],
         ),
         db=db, current=current,
@@ -936,6 +959,7 @@ def update_session(
     s.mode = body.mode
     s.anonymous = body.anonymous
     s.guest_minutes = body.guest_minutes
+    s.audience = body.audience
     for q in list(s.questions):
         db.delete(q)
     db.flush()
@@ -1029,7 +1053,7 @@ def export_session(
 
     groups: dict[tuple, list[BarometerResponse]] = defaultdict(list)
     for r in s.responses:
-        groups[(r.student_id, r.guest_id)].append(r)
+        groups[(r.student_id, r.guest_id, r.teacher_id)].append(r)
     ordered_keys = sorted(
         groups.keys(),
         key=lambda k: (min(r.answered_at for r in groups[k]), min(r.id for r in groups[k])),
@@ -1353,6 +1377,8 @@ async def barometer_ws(
         return
     ident_role, ident_id = identity if identity else (None, 0)
     guest_id: str | None = None
+    teacher_id: int | None = None
+    audience = s.audience or ["students"]
 
     if role == "teacher":
         teacher = db.get(Teacher, ident_id) if ident_role == "teacher" else None
@@ -1363,15 +1389,18 @@ async def barometer_ws(
     elif guest:
         student_id = 0
         guest_id = guest.id
+    elif ident_role == "teacher" and "teachers" in audience:
+        student_id = 0
+        teacher_id = ident_id
     else:
-        if ident_role != "student":
+        if ident_role != "student" or "students" not in audience:
             await reject(websocket, 4003)
             return
         student_id = ident_id
     # Gaeste haben keine student_id. Unter dem gemeinsamen Platz 0 verdraengte
     # jeder neue Gast den vorigen im Raum — nur der zuletzt verbundene bekam die
     # Fragen, alle anderen sahen weiter die Lobby.
-    player_key = guest_id or student_id
+    player_key = guest_id or (f"t{teacher_id}" if teacher_id else student_id)
 
     await websocket.accept()
 
@@ -1384,7 +1413,7 @@ async def barometer_ws(
     else:
         mgr.add_student(code, player_key, websocket)
         state = _state_msg(s)
-        state["my_answers"] = _my_answers(s, student_id, guest_id)
+        state["my_answers"] = _my_answers(s, student_id, guest_id, teacher_id)
         slides = _slides(s)
         if s.results_visible and 0 <= s.current_question_idx < len(slides):
             slide_qs = slides[s.current_question_idx]
@@ -1453,10 +1482,10 @@ async def barometer_ws(
                     if not q:
                         continue
                     answer = {"value": data.get("value"), "text": data.get("text"), "choices": data.get("choices")}
-                    ack = _save_answer(db, s, q, student_id, guest_id, answer)
+                    ack = _save_answer(db, s, q, student_id, guest_id, answer, teacher_id)
                     if ack is None:
                         continue
-                    pruned = _prune_followups(db, s, student_id, guest_id)
+                    pruned = _prune_followups(db, s, student_id, guest_id, teacher_id)
                     db.commit()
                     db.refresh(s)
                     q = next(qq for qq in s.questions if qq.id == qid)
@@ -1474,7 +1503,7 @@ async def barometer_ws(
                         })
                     await websocket.send_json({
                         "event": "response_ack", "question_id": qid, **ack,
-                        "my_answers": _my_answers(s, student_id, guest_id),
+                        "my_answers": _my_answers(s, student_id, guest_id, teacher_id),
                     })
 
                 elif action == "submit":
@@ -1498,7 +1527,7 @@ async def barometer_ws(
                         if not q:
                             continue
                         answer = {"value": a.get("value"), "text": a.get("text"), "choices": a.get("choices")}
-                        ack = _save_answer(db, s, q, student_id, guest_id, answer)
+                        ack = _save_answer(db, s, q, student_id, guest_id, answer, teacher_id)
                         if ack is not None:
                             touched.append(qid)
                     # Abgesendet wird das ganze Formular bzw. die ganze Folie: was darin nicht
@@ -1506,12 +1535,12 @@ async def barometer_ws(
                     cleared: list[int] = []
                     for q in s.questions:
                         if q.id in scope_ids and q.id not in touched:
-                            old = _get_response(db, s, q, student_id, guest_id)
+                            old = _get_response(db, s, q, student_id, guest_id, teacher_id)
                             if old:
                                 db.delete(old)
                                 cleared.append(q.id)
                     db.flush()
-                    pruned = _prune_followups(db, s, student_id, guest_id)
+                    pruned = _prune_followups(db, s, student_id, guest_id, teacher_id)
                     db.commit()
                     db.refresh(s)
                     for qid in dict.fromkeys(touched + cleared + pruned):
@@ -1523,7 +1552,7 @@ async def barometer_ws(
                         })
                     await websocket.send_json({
                         "event": "submitted",
-                        "my_answers": _my_answers(s, student_id, guest_id),
+                        "my_answers": _my_answers(s, student_id, guest_id, teacher_id),
                     })
 
     except WebSocketDisconnect:

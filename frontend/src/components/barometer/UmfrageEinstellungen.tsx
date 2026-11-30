@@ -3,16 +3,58 @@ import { useState } from "react";
 import {
   GAST_MIN, gastAufteilen, gastMinuten, gastMinutenGueltig, type GastEinheit,
 } from "@/lib/barometer";
+import type { BarometerAudience } from "@/lib/api";
+
+const ZIELGRUPPEN: { id: BarometerAudience; label: string }[] = [
+  { id: "students", label: "Schüler·innen" },
+  { id: "teachers", label: "Lehrkräfte" },
+];
 
 type Wahl = "standard" | "eigen" | "offen";
 
+/** Aufklappliste mit Häkchen: wer mit eigenem Konto mitmachen darf. */
+function ZielgruppenWahl({ audience, onAudience }: {
+  audience: BarometerAudience[];
+  onAudience: (v: BarometerAudience[]) => void;
+}) {
+  const gewaehlt = ZIELGRUPPEN.filter(z => audience.includes(z.id));
+  function schalte(id: BarometerAudience, an: boolean) {
+    // Reihenfolge der Liste beibehalten, egal in welcher Folge geklickt wird.
+    onAudience(ZIELGRUPPEN.map(z => z.id).filter(z => z === id ? an : audience.includes(z)));
+  }
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-sm">
+      <span>Wer nimmt teil:</span>
+      <details className="relative">
+        <summary className="input !w-auto text-sm py-1 cursor-pointer list-none select-none">
+          {gewaehlt.length ? gewaehlt.map(z => z.label).join(", ") : "Nur Gäste"} ▾
+        </summary>
+        <div className="absolute z-20 mt-1 min-w-full card p-2 flex flex-col gap-1 shadow-lg">
+          {ZIELGRUPPEN.map(z => (
+            <label key={z.id} className="flex items-center gap-2 cursor-pointer whitespace-nowrap">
+              <input type="checkbox" checked={audience.includes(z.id)}
+                onChange={e => schalte(z.id, e.target.checked)} />
+              {z.label}
+            </label>
+          ))}
+          <p className="text-xs text-muted whitespace-nowrap pt-1 border-t border-line">
+            Gäste schaltest du beim Start per QR-Code frei.
+          </p>
+        </div>
+      </details>
+    </div>
+  );
+}
+
 /**
- * Anonym + Länge des Gastfensters. `guestMinutes`: null = Schulvorgabe,
+ * Zielgruppe, Anonym + Länge des Gastfensters. `guestMinutes`: null = Schulvorgabe,
  * 0 = bis die Umfrage geschlossen wird, sonst Minuten (NaN = Eingabe unbrauchbar).
  * Beim Laden einer anderen Umfrage per `key` neu einhängen — die Auswahl und
  * die Eingabe leben hier lokal.
  */
-export function UmfrageEinstellungen({ anonymous, onAnonymous, guestMinutes, onGuestMinutes }: {
+export function UmfrageEinstellungen({ audience, onAudience, anonymous, onAnonymous, guestMinutes, onGuestMinutes }: {
+  audience: BarometerAudience[];
+  onAudience: (v: BarometerAudience[]) => void;
   anonymous: boolean;
   onAnonymous: (v: boolean) => void;
   guestMinutes: number | null;
@@ -37,6 +79,7 @@ export function UmfrageEinstellungen({ anonymous, onAnonymous, guestMinutes, onG
 
   return (
     <div className="flex flex-col gap-2">
+      <ZielgruppenWahl audience={audience} onAudience={onAudience} />
       <label className="flex items-center gap-2 text-sm cursor-pointer">
         <input type="checkbox" checked={anonymous} onChange={e => onAnonymous(e.target.checked)} />
         Anonym — Gäste geben keinen Namen ein

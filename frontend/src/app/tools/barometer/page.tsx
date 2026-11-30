@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { api, BarometerSessionSummary, BarometerSessionOut, BarometerMode } from "@/lib/api";
+import { api, BarometerSessionSummary, BarometerSessionOut, BarometerMode, BarometerAudience } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/contexts/ToastContext";
 import { useAvailability } from "@/hooks/useAvailability";
@@ -32,6 +32,7 @@ export default function BarometerPage() {
   const [mode, setMode] = useState<BarometerMode>("live");
   const [anonymous, setAnonymous] = useState(false);
   const [guestMinutes, setGuestMinutes] = useState<number | null>(null);
+  const [audience, setAudience] = useState<BarometerAudience[]>(["students"]);
   const [items, setItems] = useState<DraftItem[]>([blankQuestion()]);
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState<UploadError | null>(null);
@@ -51,6 +52,7 @@ export default function BarometerPage() {
     setMode(s.mode);
     setAnonymous(s.anonymous ?? false);
     setGuestMinutes(s.guest_minutes ?? null);
+    setAudience(s.audience ?? ["students"]);
     setItems(questionsToDrafts(s.questions));
     setShowCreate(true);
   }
@@ -72,6 +74,7 @@ export default function BarometerPage() {
     setMode("live");
     setAnonymous(false);
     setGuestMinutes(null);
+    setAudience(["students"]);
     setItems([blankQuestion()]);
     setShowCreate(false);
   }
@@ -91,8 +94,8 @@ export default function BarometerPage() {
 
   const createMut = useMutation({
     mutationFn: () => editingCode
-      ? api.barometer.update(editingCode, { title: title.trim(), shared, mode, anonymous, guest_minutes: guestMinutes, questions: questionBody() })
-      : api.barometer.create({ title: title.trim(), shared, mode, anonymous, guest_minutes: guestMinutes, questions: questionBody() }),
+      ? api.barometer.update(editingCode, { title: title.trim(), shared, mode, anonymous, guest_minutes: guestMinutes, audience, questions: questionBody() })
+      : api.barometer.create({ title: title.trim(), shared, mode, anonymous, guest_minutes: guestMinutes, audience, questions: questionBody() }),
     onSuccess: (s) => {
       qc.invalidateQueries({ queryKey: ["barometer"] });
       resetForm();
@@ -220,6 +223,7 @@ export default function BarometerPage() {
           </label>
 
           <UmfrageEinstellungen key={editingCode ?? "neu"}
+            audience={audience} onAudience={setAudience}
             anonymous={anonymous} onAnonymous={setAnonymous}
             guestMinutes={guestMinutes} onGuestMinutes={setGuestMinutes} />
 

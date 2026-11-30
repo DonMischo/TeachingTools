@@ -159,7 +159,7 @@ export default function BarometerPlayPage() {
       onRejected: (c) => {
         if (c === 4004) setError("Umfrage nicht gefunden.");
         else if (c === 4001) { if (isGuest) guest.markExpired(); else setError("Bitte einloggen, um teilzunehmen."); }
-        else if (c === 4003) setError("Nur Schüler können an dieser Umfrage teilnehmen.");
+        else if (c === 4003) setError("Diese Umfrage ist nicht für deine Nutzergruppe freigegeben.");
       },
     },
   );

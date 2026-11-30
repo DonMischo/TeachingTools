@@ -294,10 +294,13 @@ export type BarometerSessionOut = {
   anonymous: boolean;
   /** Gastfenster in Minuten: null = Schulvorgabe, 0 = bis geschlossen, sonst 60 … 43200. */
   guest_minutes: number | null;
+  /** Wer mit eigenem Konto teilnimmt; Gäste regelt der Gastzugang. */
+  audience: BarometerAudience[];
   questions: BarometerQuestionOut[];
 };
 
-export type BarometerSettings = { anonymous?: boolean; guest_minutes?: number | null };
+export type BarometerAudience = "students" | "teachers";
+export type BarometerSettings = { anonymous?: boolean; guest_minutes?: number | null; audience?: BarometerAudience[] };
 
 export type BarometerSessionSummary = {
   id: number;

@@ -29,7 +29,7 @@ describe("UmfrageEinstellungen", () => {
   it("meldet Schulvorgabe, eigene Dauer und bis geschlossen", async () => {
     const user = userEvent.setup();
     const onMin = vi.fn();
-    render(<UmfrageEinstellungen anonymous={false} onAnonymous={() => {}} guestMinutes={null} onGuestMinutes={onMin} />);
+    render(<UmfrageEinstellungen audience={["students"]} onAudience={() => {}} anonymous={false} onAnonymous={() => {}} guestMinutes={null} onGuestMinutes={onMin} />);
     const wahl = screen.getByLabelText("Dauer des Gastzugangs");
     await user.selectOptions(wahl, "eigen");
     expect(onMin).toHaveBeenLastCalledWith(120);
@@ -42,10 +42,22 @@ describe("UmfrageEinstellungen", () => {
   });
 
   it("zeigt eine gespeicherte Dauer in Tagen", () => {
-    render(<UmfrageEinstellungen anonymous onAnonymous={() => {}} guestMinutes={7 * 1440} onGuestMinutes={() => {}} />);
+    render(<UmfrageEinstellungen audience={["students"]} onAudience={() => {}} anonymous onAnonymous={() => {}} guestMinutes={7 * 1440} onGuestMinutes={() => {}} />);
     expect((screen.getByLabelText("Dauer") as HTMLInputElement).value).toBe("7");
     expect((screen.getByLabelText("Einheit") as HTMLSelectElement).value).toBe("d");
-    expect((screen.getByRole("checkbox") as HTMLInputElement).checked).toBe(true);
+    expect((screen.getByLabelText(/Anonym/) as HTMLInputElement).checked).toBe(true);
+  });
+
+  it("wählt die Zielgruppe per Häkchen und behält die Reihenfolge", async () => {
+    const user = userEvent.setup();
+    const onAud = vi.fn();
+    render(<UmfrageEinstellungen audience={["teachers"]} onAudience={onAud} anonymous={false}
+      onAnonymous={() => {}} guestMinutes={null} onGuestMinutes={() => {}} />);
+    expect(screen.getByText("Lehrkräfte ▾")).toBeTruthy();
+    await user.click(screen.getByLabelText("Schüler·innen"));
+    expect(onAud).toHaveBeenLastCalledWith(["students", "teachers"]);
+    await user.click(screen.getByLabelText("Lehrkräfte"));
+    expect(onAud).toHaveBeenLastCalledWith([]);
   });
 });
 

@@ -1102,6 +1102,7 @@ tools:
       - KI-Auswertung der Freitexte über externe KI
       - Mit Kolleginnen und Kollegen teilen
       - Anonym (ohne Namen) und eigene Gastzugangs-Dauer bis 30 Tage oder bis zum Schließen
+      - Zielgruppe wählbar - Schülerinnen und Schüler, Lehrkräfte oder beide (dazu Gäste per QR)
   - id: exit-ticket
     name: Exit Ticket
     faehigkeiten: {use: [true, false], host: [true, false]}

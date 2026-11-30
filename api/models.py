@@ -769,6 +769,10 @@ class BarometerSession(Base):
     # (Admin › Gastzugang), 0 = offen bis die Umfrage geschlossen wird, sonst
     # 60 … 43200 (30 Tage). Gelesen in api.routers.guest._fensterlaenge.
     guest_minutes: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # Wer mit eigenem Konto teilnehmen darf: "students" und/oder "teachers".
+    # Gaeste regelt weiter allow_guests.
+    audience: Mapped[list] = mapped_column(JSON, nullable=False, default=lambda: ["students"],
+                                           server_default='["students"]')
 
     creator: Mapped["Teacher"] = relationship()
     questions: Mapped[list["BarometerQuestion"]] = relationship(
@@ -819,6 +823,7 @@ class BarometerResponse(Base):
     __table_args__ = (
         UniqueConstraint("session_id", "question_id", "student_id", name="uq_baro_student_question"),
         UniqueConstraint("session_id", "question_id", "guest_id", name="uq_baro_guest_question"),
+        UniqueConstraint("session_id", "question_id", "teacher_id", name="uq_baro_teacher_question"),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -827,6 +832,8 @@ class BarometerResponse(Base):
     student_id: Mapped[int | None] = mapped_column(ForeignKey("students.id", ondelete="SET NULL"), nullable=True)
     # QR/join-link guest: the guest token's id (dedupes anonymous votes per guest)
     guest_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    # Lehrkraft, die selbst teilnimmt (audience enthaelt "teachers")
+    teacher_id: Mapped[int | None] = mapped_column(ForeignKey("teachers.id", ondelete="SET NULL"), nullable=True)
     value: Mapped[int | None] = mapped_column(Integer, nullable=True)
     text: Mapped[str | None] = mapped_column(Text, nullable=True)
     number: Mapped[float | None] = mapped_column(Float, nullable=True)
