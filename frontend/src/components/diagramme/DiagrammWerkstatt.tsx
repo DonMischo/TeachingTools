@@ -22,6 +22,8 @@ import { CodeFeld } from "./CodeFeld";
 import { Spickzettel } from "./Spickzettel";
 import { KiPrompt } from "./KiPrompt";
 import { SimKopf } from "@/components/SimKopf";
+import { mitLog, useSimStand } from "@/hooks/useSimStand";
+import { leererDiagrammStand } from "@/lib/diagramme/sitzung";
 
 const SPEICHER = "hp_diagramme";
 
@@ -177,6 +179,18 @@ export default function DiagrammWerkstatt({ action }: { action?: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [code]);
 
+  // Stand für die Sitzung: Größe des gezeichneten Diagramms, nicht der Code.
+  const { aendern } = useSimStand("diagramme", leererDiagrammStand,
+    `${blatt.name || "(ohne Namen)"} · ${modus === "code" ? "Code" : "Bausteine"}`);
+  const groesse = ergebnis && gezeichnet === code ? `${ergebnis.formen.length}/${ergebnis.verbindungen.length}` : null;
+  useEffect(() => {
+    if (!ergebnis || !groesse) return;
+    aendern(s => ({ ...s, diagramme: ablage.liste.length, name: blatt.name, knoten: ergebnis.formen.length, kanten: ergebnis.verbindungen.length }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [groesse, blatt.name, ablage.liste.length, aendern]);
+  const melde = (text: string, export_ = false) =>
+    aendern(s => mitLog({ ...s, exporte: s.exporte + (export_ ? 1 : 0) }, text));
+
   const formIds = useMemo(() => new Set(ergebnis?.formen.map(f => f.id)), [ergebnis]);
   const verbIds = useMemo(() => new Set(ergebnis?.verbindungen.map(v => v.id)), [ergebnis]);
 
@@ -319,6 +333,7 @@ export default function DiagrammWerkstatt({ action }: { action?: ReactNode }) {
     const v = VORLAGEN.find(x => x.id === vorlageId);
     if (!v) return;
     const b = neuesBlatt(v.id === "leer" ? "Neues Diagramm" : v.name, v.code);
+    melde(v.id === "leer" ? "Neues leeres Diagramm" : `Neues Diagramm aus Vorlage »${v.name}«`);
     setAblage(a => ({ aktiv: b.id, liste: [...a.liste, b] }));
     setVerlauf({ zurueck: [], vor: [] });
     setAuswahl(null);
@@ -343,16 +358,25 @@ export default function DiagrammWerkstatt({ action }: { action?: ReactNode }) {
     if (!f) return;
     const text = await f.text();
     const b = neuesBlatt(f.name.replace(/\.d2$/i, ""), text);
+    melde(`Datei geöffnet: ${b.name}`);
     setAblage(a => ({ aktiv: b.id, liste: [...a.liste, b] }));
     setVerlauf({ zurueck: [], vor: [] });
     setAuswahl(null);
     setZoom(null);
   };
 
-  const alsSvg = () => ergebnis && herunterladen(`${dateiname(blatt.name)}.svg`, new Blob([ergebnis.svg], { type: "image/svg+xml" }));
-  const alsD2 = () => herunterladen(`${dateiname(blatt.name)}.d2`, new Blob([code], { type: "text/plain" }));
+  const alsSvg = () => {
+    if (!ergebnis) return;
+    melde(`»${blatt.name}« als SVG gespeichert (${ergebnis.formen.length} Knoten)`, true);
+    herunterladen(`${dateiname(blatt.name)}.svg`, new Blob([ergebnis.svg], { type: "image/svg+xml" }));
+  };
+  const alsD2 = () => {
+    melde(`»${blatt.name}« als .d2 gespeichert`, true);
+    herunterladen(`${dateiname(blatt.name)}.d2`, new Blob([code], { type: "text/plain" }));
+  };
   const alsPng = () => {
     if (!ergebnis) return;
+    melde(`»${blatt.name}« als PNG gespeichert (${ergebnis.formen.length} Knoten)`, true);
     const url = URL.createObjectURL(new Blob([ergebnis.svg], { type: "image/svg+xml" }));
     const bild = new Image();
     bild.onload = () => {
