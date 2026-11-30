@@ -12,6 +12,7 @@ import { BOTSCHAFTEN, asciiSicher, codiere, decodiere } from "@/lib/stellenwertS
 import { Chips } from "@/components/prozent/ui";
 import { kopiereText } from "@/lib/zwischenablage";
 import { GeheimErklaerung } from "./Erklaerung";
+import { useSimMelden } from "@/hooks/useSimStand";
 import { SendenLeiste, type Empfangen, type Geheimpost } from "./Geheimpost";
 
 type Code = 2 | 16;
@@ -46,6 +47,7 @@ function Entschluesseln({ code, empfangen }: { code: Code; empfangen?: { text: s
   const [start, setStart] = useState(0);
   const [dauer, setDauer] = useState(0);
   const felder = useRef<(HTMLInputElement | null)[]>([]);
+  const melden = useSimMelden();
 
   const lade = (t: string) => {
     const sicher = asciiSicher(t);
@@ -56,7 +58,12 @@ function Entschluesseln({ code, empfangen }: { code: Code; empfangen?: { text: s
   useEffect(() => { lade(empfangen?.text ?? BOTSCHAFTEN[Math.floor(Math.random() * BOTSCHAFTEN.length)]); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const geschafft = text !== null && eingaben.every((e, i) => e === text[i]);
-  useEffect(() => { if (geschafft) setDauer(Math.round((Date.now() - start) / 1000)); }, [geschafft, start]);
+  useEffect(() => {
+    if (!geschafft) return;
+    const s = Math.round((Date.now() - start) / 1000);
+    setDauer(s);
+    melden.geloest("geheim", true, `Geheimbotschaft (${code === 2 ? "binär" : "hex"}) geknackt: »${text}« in ${s} s, ${hilfen} Hilfen`);
+  }, [geschafft, start]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (text === null) return null;
   const bytes = codiere(text, code);

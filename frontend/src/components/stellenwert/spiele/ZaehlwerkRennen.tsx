@@ -9,6 +9,7 @@
  * Stellenwerten gezählt (+ 1 H, − 3 Z …), bis 1 000, 1 Million oder 1 Milliarde.
  */
 import { useEffect, useRef, useState } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import { BASEN, INDEX, geaenderteStellen, schreibe, spalte, ziffer, ziffernVon, type Basis } from "@/lib/stellenwert";
 import { DEZ_BEREICHE, zaehlRunde, zaehlZiel, zehnerSchritt, type ZaehlRunde } from "@/lib/stellenwertSpiele";
 import { Chips } from "@/components/prozent/ui";
@@ -61,6 +62,7 @@ function MitdrehenSchalter({ an, setze }: { an: boolean; setze: (b: boolean) => 
 const uhr = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 export default function ZaehlwerkRennen() {
+  const melden = useSimMelden();
   const [stufe, setStufe] = useState<"1" | "2" | "3">("1");
   const [basen, setBasen] = useState<Basis[]>([2, 10, 16]);
   const [bereich, setBereich] = useState<(typeof DEZ_BEREICHE)[number]["id"]>("4");
@@ -104,6 +106,9 @@ export default function ZaehlwerkRennen() {
   useEffect(() => {
     if (phase === "ende" && punkte > liesBest(modus)) { schreibBest(modus, punkte); setBest(punkte); }
   }, [phase, punkte, modus]);
+  useEffect(() => {
+    if (phase === "ende") melden.gespielt("zaehlwerk", punkte, `Zählwerk-Rennen: ${punkte} Punkte, ${stat.richtig}/${stat.gesamt} richtig`);
+  }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const neueRunde = () => {
     const r = zaehlRunde(Number(stufe) as 1 | 2 | 3, basen, Math.random, dezStellen);

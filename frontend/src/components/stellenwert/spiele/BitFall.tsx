@@ -7,6 +7,7 @@
  * acht statt vier Bits. Zahlen im Zehner- oder im Sechzehnersystem.
  */
 import { useEffect, useRef, useState } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import { HEX_FARBEN, INDEX, lies, schreibe } from "@/lib/stellenwert";
 import { FALL_HOEHE, ausBits, bitsVon, fallPunkte, fallStufe, fallTakt, neueZeile, type FallZeile } from "@/lib/stellenwertSpiele";
 import { Chips } from "@/components/prozent/ui";
@@ -20,6 +21,7 @@ type Zeile = FallZeile & { an: number[]; eingabe: string };
 const mitZustand = (z: FallZeile): Zeile => ({ ...z, an: Array(z.bits).fill(0), eingabe: "" });
 
 export default function BitFall() {
+  const melden = useSimMelden();
   const [anzeige, setAnzeige] = useState<10 | 16>(10);
   const [phase, setPhase] = useState<"start" | "laeuft" | "ende">("start");
   const [zeilen, setZeilen] = useState<Zeile[]>([]);
@@ -53,6 +55,9 @@ export default function BitFall() {
   useEffect(() => {
     if (phase === "ende" && punkte > liesBest()) { schreibBest(punkte); setBest(punkte); }
   }, [phase, punkte]);
+  useEffect(() => {
+    if (phase === "ende") melden.gespielt("bitfall", punkte, `Bit-Fall: ${punkte} Punkte, ${geloest} Zeilen gelöst`);
+  }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const starte = () => {
     id.current = 0;

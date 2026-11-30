@@ -10,6 +10,7 @@ import {
 } from "@/lib/stellenwert";
 import { LEER, zaehle } from "@/components/prozent/ui";
 import { TafelAnsicht } from "./teile";
+import { useSimMelden } from "@/hooks/useSimStand";
 
 const STUFEN = [
   { id: 1, label: "⭐ leicht" },
@@ -45,6 +46,7 @@ export default function Ueben() {
   const [gezaehlt, setGezaehlt] = useState(false);
   const [weg, setWeg] = useState(false);
   const [punkte, setPunkte] = useState(LEER);
+  const melden = useSimMelden();
 
   const neu = (a = arten, s = stufe) => {
     setAufgabe(wuerfle(a, s)); setEingabe(""); setUrteil(null); setUnlesbar(false); setGezaehlt(false); setWeg(false);
@@ -63,7 +65,10 @@ export default function Ueben() {
     setUnlesbar(r === null);
     if (r === null) { setUrteil(null); return; }
     setUrteil(r);
-    if (!gezaehlt && !weg) { setPunkte(p => zaehle(p, r)); setGezaehlt(true); }
+    if (!gezaehlt && !weg) {
+      setPunkte(p => zaehle(p, r)); setGezaehlt(true);
+      melden.geloest(aufgabe.art, r, `${aufgabe.frage} → ${eingabe.trim()} ${r ? "✓" : `✗ (richtig: ${loesungText(aufgabe)})`}`);
+    }
   };
 
   return (

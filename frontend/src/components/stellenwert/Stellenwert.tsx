@@ -14,6 +14,7 @@ import Ueben from "./Ueben";
 import Spiele from "./Spiele";
 import { Eingang, useGeheimpost, type Empfangen, type Geheimpost } from "./spiele/Geheimpost";
 import { SimKopf } from "@/components/SimKopf";
+import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
 
 const BLAETTER = [
   { id: "tafel", icon: "🧱", label: "Tafel" },
@@ -42,7 +43,12 @@ export default function Stellenwert({ action, zugang, vorgabe }: { action?: Reac
   const geheimpost = useGeheimpost(zugang);
   const post = geheimpost.code ? geheimpost : undefined;
   const [empfangen, setEmpfangen] = useState<Empfangen | null>(null);
+  // Sitzung: Üben, Geheimbotschaft und Spielergebnisse ans Dashboard
+  const b = BLAETTER.find(x => x.id === blatt)!;
+  const { melden } = useStandMelden("stellenwert", `${b.icon} ${b.label}`,
+    zugang ? { code: zugang.code, token: zugang.token ?? null } : undefined);
   return (
+    <SimMelden.Provider value={melden}>
     <div className="page">
       <SimKopf titel="🔢 Stellenwerttafeln" action={action}>
         Zehnersystem, Zweiersystem (binär) und Sechzehnersystem (hexadezimal) in der Stellenwerttafel:
@@ -64,5 +70,6 @@ export default function Stellenwert({ action, zugang, vorgabe }: { action?: Reac
 
       {INHALT[blatt]({ post, empfangen })}
     </div>
+    </SimMelden.Provider>
   );
 }
