@@ -2,6 +2,9 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import { SimKopf } from "@/components/SimKopf";
+import { BinaerrechnerKnopf } from "@/components/simulationen/Binaerrechner";
+import { mitLog, useSimStand } from "@/hooks/useSimStand";
+import { FORMAT_NAME, leererBildStand } from "@/lib/bildformate/sitzung";
 
 /**
  * PBM / PGM / PPM (Netpbm-Textformate) zum Anfassen: links die Datei als Text,
@@ -262,6 +265,8 @@ export default function Bildformate({ action, vorgabe }: { action?: ReactNode; v
 
   const p = useMemo(() => parse(src), [src]);
   const { w, h, comps, max, values, spans, magic } = p;
+  const { aendern } = useSimStand("bildformate", leererBildStand,
+    `${FORMAT_NAME[tab]} (${tab})${!p.error && w > 0 ? ` · ${w} × ${h}` : ""}`);
   const cell = Math.max(1, Math.min(48, Math.floor(460 / Math.max(w, 1)), Math.floor(420 / Math.max(h, 1))));
 
   // Cursor im Text → zugehöriges Pixel hervorheben.
@@ -332,6 +337,7 @@ export default function Bildformate({ action, vorgabe }: { action?: ReactNode; v
   function paint(index: number) {
     const base = index * comps;
     if (base + comps > values.length) return;
+    aendern(s => ({ ...s, formate: { ...s.formate, [tab]: { ...s.formate[tab], gemalt: (s.formate[tab]?.gemalt ?? 0) + 1 } } }));
     if (magic === "P1") writePixel(index, [values[base] >= 1 ? 0 : 1]);
     else if (magic === "P2") writePixel(index, [Math.round((gray / 255) * max)]);
     else writePixel(index, rgb.map(c => Math.round((c / 255) * max)));
@@ -355,10 +361,18 @@ export default function Bildformate({ action, vorgabe }: { action?: ReactNode; v
 
   const expected = w * h * comps;
   const complete = !p.error && w > 0 && values.length === expected;
+  // Eigenes Bild = vollständig und nicht mehr das Beispiel; jede neue Größe kommt in den Verlauf.
+  const eigenesBild = complete && src !== EXAMPLES[tab] ? `${w} × ${h}` : null;
+  useEffect(() => {
+    if (!eigenesBild) return;
+    aendern(s => s.formate[tab]?.fertig === eigenesBild ? s
+      : mitLog({ ...s, formate: { ...s.formate, [tab]: { ...s.formate[tab], fertig: eigenesBild } } },
+        `${FORMAT_NAME[tab]}: eigenes Bild ${eigenesBild} ✓`, true));
+  }, [eigenesBild, tab, aendern]);
 
   return (
     <div className="page">
-      <SimKopf titel="🖼️ Bildformate" action={action}>
+      <SimKopf titel="🖼️ Bildformate" action={<><BinaerrechnerKnopf />{action}</>}>
         PBM, PGM und PPM sind Bilddateien aus lauter Zahlen. Links tippen, rechts sofort sehen —
         oder ins Bild klicken und zusehen, wie sich die Zahlen ändern.
       </SimKopf>
