@@ -5,6 +5,9 @@ import { ToolSessionBar } from "@/components/ToolSessionBar";
 import { RequireAccount } from "@/components/RequireAccount";
 import { useAuth } from "@/contexts/AuthContext";
 import { api } from "@/lib/api";
+import { stromkreisAnsicht } from "@/lib/stromkreis/sitzung";
+
+const ANSICHT = stromkreisAnsicht();
 
 export default function StromkreisPage() {
   const { auth } = useAuth();
@@ -19,7 +22,7 @@ export default function StromkreisPage() {
 
   return (
     <RequireAccount icon="💡" title="Stromkreise">
-      <Stromkreis action={<ToolSessionBar tool="stromkreis" title="Stromkreise" />} code={code} lehrkraft={lehrkraft} />
+      <Stromkreis action={<ToolSessionBar tool="stromkreis" title="Stromkreise" ansicht={ANSICHT} />} code={code} lehrkraft={lehrkraft} />
     </RequireAccount>
   );
 }

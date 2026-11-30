@@ -24,6 +24,8 @@ import Oszilloskop from "./Oszilloskop";
 import KlassenVorgabe from "./KlassenVorgabe";
 import Wassermodell from "./Wassermodell";
 import { SimKopf } from "@/components/SimKopf";
+import { useSimStand } from "@/hooks/useSimStand";
+import { beispielGeoeffnet, leererStromkreisStand, schaltungGebaut, wassermodellGeoeffnet, zusammensetzung } from "@/lib/stromkreis/sitzung";
 
 const TEMPI = [
   { wert: 1, label: "Echtzeit" },
@@ -60,6 +62,17 @@ export default function Stromkreis({ action, start, code, lehrkraft = false }: P
   const [vorgabeAbruf, setVorgabeAbruf] = useState(0);
   const [dateiFehler, setDateiFehler] = useState<string | null>(null);
   const dateiWahl = useRef<HTMLInputElement>(null);
+
+  // Sitzungsstand: gebaute Schaltungen, Beispiele, Wassermodell (nur mit Sitzung gemeldet)
+  const { aendern: melde } = useSimStand("stromkreis", leererStromkreisStand,
+    wasser ? "💧 Wassermodell" : `Schaltung: ${zusammensetzung(schaltung)}`);
+  const selbstGebaut = verlauf.liste.length > 1;
+  useEffect(() => {
+    // Erst melden, wenn drei Sekunden lang nichts mehr gezeichnet wurde
+    if (!selbstGebaut) return;
+    const t = setTimeout(() => melde(s => schaltungGebaut(s, schaltung)), 3000);
+    return () => clearTimeout(t);
+  }, [schaltung, selbstGebaut, melde]);
 
   const sim = useRef<Simulation | null>(null);
   const ansicht = useRef<Ansicht>({ x: 40, y: 40, zoom: 1.5 });
@@ -212,7 +225,7 @@ export default function Stromkreis({ action, start, code, lehrkraft = false }: P
         <div className="inline-flex rounded-xl border border-line p-1 bg-surface">
           <button className={chip(!wasser && anzeige.stil === "schaltplan")} onClick={() => { setWasser(false); setAnzeige(a => ({ ...a, stil: "schaltplan" })); }}>Schaltplan</button>
           <button className={chip(!wasser && anzeige.stil === "realistisch")} onClick={() => { setWasser(false); setAnzeige(a => ({ ...a, stil: "realistisch" })); }}>Realistisch</button>
-          <button className={chip(wasser)} onClick={() => setWasser(true)} title="Der Stromkreis als Wasserkreislauf, mit einblendbarer Elektrik">💧 Wassermodell</button>
+          <button className={chip(wasser)} onClick={() => { if (!wasser) melde(wassermodellGeoeffnet); setWasser(true); }} title="Der Stromkreis als Wasserkreislauf, mit einblendbarer Elektrik">💧 Wassermodell</button>
         </div>
         {!wasser && <>
         <button className="btn btn-primary" onClick={() => setAnzeige(a => ({ ...a, laufend: !a.laufend }))}>
@@ -240,7 +253,7 @@ export default function Stromkreis({ action, start, code, lehrkraft = false }: P
         </label>
         <select
           className="input w-auto" value="" aria-label="Beispiel laden"
-          onChange={e => { const b = BEISPIELE.find(x => x.id === e.target.value); if (b) laden(b.schaltung, b.tempo ?? 1, b.idee); }}
+          onChange={e => { const b = BEISPIELE.find(x => x.id === e.target.value); if (b) { laden(b.schaltung, b.tempo ?? 1, b.idee); melde(s => beispielGeoeffnet(s, b.id)); } }}
         >
           <option value="">📚 Beispiel laden …</option>
           {BEISPIELE.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
