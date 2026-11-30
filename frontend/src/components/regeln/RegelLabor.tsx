@@ -18,6 +18,7 @@ import Labyrinthe from "./Labyrinthe";
 import GebaeudeDemo from "./GebaeudeDemo";
 import Beispiele from "./Beispiele";
 import { SimKopf } from "@/components/SimKopf";
+import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
 
 type Reiter = "lehrgang" | "raetsel" | "labor" | "beispiele" | "labyrinthe" | "gebaeude";
 
@@ -46,7 +47,9 @@ export default function RegelLabor({ action, vorgabe }: { action?: ReactNode; vo
   const festeStation = vorWahl(vorgabe, "station", STATIONEN.map(s => s.id));
   const festesRaetsel = vorWahl(vorgabe, "raetsel", RAETSEL.map(r => r.id));
   const [reiter, setReiter] = useState<Reiter>(festerReiter ?? "lehrgang");
+  const { melden } = useStandMelden("regeln", REITER.find(r => r.id === reiter)!.label);
   return (
+    <SimMelden.Provider value={melden}>
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">
       <SimKopf titel="🧬 Regel-Labor" action={action}>
         Ein paar Ersetzungsregeln auf einem Raster — und daraus wachsen Labyrinthe, Muster und Grundrisse.
@@ -63,6 +66,7 @@ export default function RegelLabor({ action, vorgabe }: { action?: ReactNode; vo
       {reiter === "labyrinthe" && <Labyrinthe />}
       {reiter === "gebaeude" && <GebaeudeDemo />}
     </div>
+    </SimMelden.Provider>
   );
 }
 
@@ -88,7 +92,7 @@ function Lehrgang({ fest }: { fest?: string }) {
           )}
         </div>
       </section>
-      <Werkbank key={`${s.id}-${reset}`} vorlage={s.programm} start={s.start} />
+      <Werkbank key={`${s.id}-${reset}`} vorlage={s.programm} start={s.start} name={`Lehrgang »${s.titel}«`} />
     </div>
   );
 }
@@ -126,7 +130,7 @@ function Raetsel({ fest }: { fest?: string }) {
           {r.start.mitte && `, in der Mitte ${FARBEN[r.start.mitte].name.toLowerCase()}`}. Das Programm im Editor ist nur ein Anfang — ändere es.
         </p>
       </section>
-      <Werkbank key={r.id} vorlage={r.vorlage} start={r.start} maxRegeln={r.maxRegeln} pruefe={r.pruefe} onGeloest={merke} />
+      <Werkbank key={r.id} vorlage={r.vorlage} start={r.start} maxRegeln={r.maxRegeln} pruefe={r.pruefe} onGeloest={merke} name={`Rätsel »${r.titel}«`} aufgabe={r.id} />
     </div>
   );
 }
@@ -164,7 +168,7 @@ function Labor() {
           </select>
         </label>
       </div>
-      <Werkbank key={laden} vorlage={vorlage} start={start} />
+      <Werkbank key={laden} vorlage={vorlage} start={start} name={`Freies Labor ${groesse}×${groesse}`} />
       <p className="text-xs text-muted">
         Idee nach <a className="underline" href="https://github.com/mxgmn/MarkovJunior" target="_blank" rel="noreferrer">MarkovJunior</a> von Maxim Gumin (MIT-Lizenz) — hier stark vereinfacht nachgebaut.
         Angestoßen von den Clips des Kanals <a className="underline" href="https://www.instagram.com/index.opensource/" target="_blank" rel="noreferrer">index.opensource</a>.

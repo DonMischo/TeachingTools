@@ -5,6 +5,7 @@
  * demselben Labyrinth — mit sichtbarer Datenstruktur und Vergleichstabelle.
  */
 import { useEffect, useRef, useState } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import {
   K, START, entferneWaende, erzeuge, loese, neuesLab, ziel,
   type Erzeuger, type Lab, type Loeser, type Loesung,
@@ -59,6 +60,7 @@ export default function Labyrinthe() {
   const [laeuft, setLaeuft] = useState(false);
   const [tempo, setTempo] = useState(4);
   const [vergleich, setVergleich] = useState<Zeile[]>([]);
+  const melden = useSimMelden();
   const [, setTakt] = useState(0);
   const neuZeichnen = () => setTakt(t => t + 1);
 
@@ -96,6 +98,7 @@ export default function Labyrinthe() {
     } else if (loeser) {
       const e = erg.current;
       setVergleich(v => [...v, { loeser, besucht: e.besucht, weg: e.weg }]);
+      melden.erkundet(`Labyrinth ${n}×${n} (${ERZEUGER[erzeuger].name}): ${LOESER[loeser].name} — Weg ${e.weg} Felder, ${e.besucht} angeschaut`, "labyrinthe");
     }
     return false;
   };

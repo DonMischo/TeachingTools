@@ -5,6 +5,7 @@
  * Programm startet den Lauf neu (gleicher Zufall, damit man vergleichen kann).
  */
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import {
   FARBEN, JOKER, blockText, kandidaten, laufeDurch, programm, programmText, regel, regelText, schritt, starte,
   type Art, type Block, type Muster, type Programm, type Raster, type Start, type Symmetrie,
@@ -17,6 +18,9 @@ interface Props {
   maxRegeln?: number;
   pruefe?: (r: Raster) => string | null;
   onGeloest?: () => void;
+  /** Für den Sitzungsverlauf: wie dieser Lauf heißt, und bei Rätseln die Aufgaben-Id. */
+  name?: string;
+  aufgabe?: string;
 }
 
 // Schritte je Bild (60 Bilder/s); unter 1 heißt: nur in manchen Bildern ein Schritt
@@ -27,7 +31,7 @@ const ARTEN: [Art, string][] = [["eins", "eins – ein Treffer"], ["markov", "ma
 const SYMMETRIEN: [Symmetrie, string][] = [["alle", "↻ gedreht & gespiegelt"], ["spiegel", "⇆ nur gespiegelt"], ["fest", "• genau so"]];
 const PINSEL = [...Object.keys(FARBEN), JOKER];
 
-export default function Werkbank({ vorlage, start, maxRegeln, pruefe, onGeloest }: Props) {
+export default function Werkbank({ vorlage, start, maxRegeln, pruefe, onGeloest, name = "Labor", aufgabe }: Props) {
   const [prog, setProg] = useState<Programm>(() => programm(vorlage));
   const [seed, setSeed] = useState(1);
   const [neustart, setNeustart] = useState(0);
@@ -75,6 +79,17 @@ export default function Werkbank({ vorlage, start, maxRegeln, pruefe, onGeloest 
   useEffect(() => {
     if (geloest && !gemeldet.current) { gemeldet.current = true; onGeloest?.(); }
   }, [geloest, onGeloest]);
+
+  // Jeder bis zum Ende gelaufene Versuch kommt in den Sitzungsverlauf; Rätsel zählen als Aufgabe.
+  const melden = useSimMelden();
+  useEffect(() => {
+    if (!lauf.fertig) return;
+    const wie = `${regelZahl} Regel${regelZahl === 1 ? "" : "n"}, ${lauf.gesamt} Schritte`;
+    if (aufgabe && pruefe) melden.geloest(aufgabe, geloest, `${name}: ${geloest ? "gelöst ✓" : zuViele ? `zu viele Regeln (höchstens ${maxRegeln})` : ergebnis} (${wie})`);
+    else melden.erkundet(`${name}: Programm durchgelaufen (${wie})`, "laeufe");
+    // nur beim Übergang zu »fertig« je Lauf
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lauf, lauf.fertig]);
 
   const aendere = (f: (p: Programm) => void) => {
     const neu = structuredClone(prog);

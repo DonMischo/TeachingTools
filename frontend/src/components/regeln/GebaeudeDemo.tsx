@@ -6,6 +6,7 @@
  * TaskCrawler, wo in den Zimmern Rätsel warten.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import { bauePlan, REGELN, type Plan } from "@/lib/gebaeude/plan";
 import Gebaeude, { type GebaeudeArt, type Ort } from "@/components/gebaeude/Gebaeude";
 import HausModell from "@/components/gebaeude/HausModell";
@@ -20,6 +21,7 @@ import { kartenArt, weltVon } from "@/components/gebaeude/frei/welt";
 
 export default function GebaeudeDemo() {
   const [stockwerke, setStockwerke] = useState(3);
+  const melden = useSimMelden();
   const [zimmer, setZimmer] = useState(4);
   const [avatar, setAvatar] = useState<Avatar>(STANDARD_AVATAR);
   useEffect(() => { setAvatar(ladeAvatar()); }, []);
@@ -85,6 +87,7 @@ export default function GebaeudeDemo() {
         : `Stockwerk ${stock + 2} — die Treppe endet genau dort, wo unten das Treppenhaus war.`);
     } else {
       setMeldung(verlies ? "🎉 Der Endboss ist besiegt — Ausgang erreicht!" : "🎉 Ausgang erreicht!");
+      melden.erkundet(`Gebäude (${art}, ${karten.length} Ebenen): Ausgang erreicht`, "gebaeude");
     }
   };
 
