@@ -10,7 +10,8 @@
  *   füllen   links steht eine Rechnung, rechts so viele hinlegen, bis die Waage gerade ist
  *   zeichen  die Waage wird festgehalten — erst das Zeichen raten, dann loslassen
  */
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import { Balance, Konfetti, Piece, GAP, PAN_INNER, STACK_MAX_H, tiltFor, type PanContent } from "./Balance";
 
 export const DINGE = [
@@ -145,6 +146,14 @@ export default function RechnenModus() {
   const zeichen = vergleich(L, R);
   const verdeckt = art === "zeichen" && tipp === null;
   const geschafft = (art === "fuellen" && zeichen === "=") || (art === "zeichen" && tipp === zeichen);
+  const melden = useSimMelden();
+  useEffect(() => {
+    if (geschafft && art === "fuellen") melden.geloest("rechnen-fuellen", true, `Aufgefüllt: ${term(links)} = ${term(rechts)}`);
+  }, [geschafft]); // eslint-disable-line react-hooks/exhaustive-deps
+  const tippe = (z: string) => {
+    setTipp(z);
+    melden.geloest("rechnen-zeichen", z === zeichen, `${term(links)} ${z} ${term(rechts)} ${z === zeichen ? "✓" : `✗ (richtig: ${zeichen})`}`);
+  };
 
   function neueAufgabe(a: Art = art) {
     const l = rechnung();
@@ -233,7 +242,7 @@ export default function RechnenModus() {
         <div className="card p-4 flex flex-wrap items-center justify-center gap-3">
           <span className="text-sm">Die Waage wird noch festgehalten. Was gehört in die Mitte?</span>
           {(["<", "=", ">"] as const).map(z => (
-            <button key={z} onClick={() => setTipp(z)} disabled={tipp !== null}
+            <button key={z} onClick={() => tippe(z)} disabled={tipp !== null}
               className={`btn text-3xl font-black w-16 ${tipp === z ? (z === zeichen ? "border-ok text-ok" : "border-bad text-bad") : ""}`}>
               {z}
             </button>

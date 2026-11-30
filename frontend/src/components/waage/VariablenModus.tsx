@@ -7,8 +7,10 @@
  * beiden Größen. So bleibt wahr, was die Waage verspricht: die Zahl der
  * Gewichte ist das Gewicht.
  */
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { fmtNum, MINUS } from "@/lib/gleichung";
+import { formatFeq } from "@/lib/formel";
+import { useSimMelden } from "@/hooks/useSimStand";
 import {
   applyFOp, evalExpr, evalMono, exprToLatex, feqToLatex, formatExpr, formatFOp, initialValues,
   isolated, monoBody, monoKey, parseFormel, parseSingleMono, PRESETS, solveFor, suggestFOps, varsOf,
@@ -250,6 +252,10 @@ export default function VariablenModus({ onMessage, fest, ausLink }: {
     [values, target, targetValue],
   );
   const done = isolated(current, target);
+  const melden = useSimMelden();
+  useEffect(() => {
+    if (done && ops.length) melden.geloest("variablen", true, `${formatFeq(chain[0])} nach ${target} umgestellt (${ops.length} Schritte)`);
+  }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const apply = useCallback((op: FOp) => {
     setChain(c => [...c, applyFOp(c[c.length - 1], op)]);

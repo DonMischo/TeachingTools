@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import Gleichungswaage from "@/components/waage/Gleichungswaage";
 import { ToolSessionBar } from "@/components/ToolSessionBar";
 import { RequireAccount } from "@/components/RequireAccount";
+import { gleichungswaageAnsicht } from "@/lib/gleichungswaage/sitzung";
 
 /**
  * `?reaktion=…`, `?gleichung=…` oder `?formel=…` öffnen die Waage mit genau
@@ -23,7 +24,7 @@ function MitVorgabe() {
       : gleichung
         ? { modus: "zahlen" as const, gleichung }
         : undefined;
-  return <Gleichungswaage action={<ToolSessionBar tool="gleichungswaage" title="Gleichungswaage" />} start={start} />;
+  return <Gleichungswaage action={<ToolSessionBar tool="gleichungswaage" title="Gleichungswaage" ansicht={gleichungswaageAnsicht()} />} start={start} />;
 }
 
 export default function GleichungswaagePage() {

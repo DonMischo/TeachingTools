@@ -8,7 +8,7 @@
  * sagen, was drinsteckt. Beides lässt sich verstellen, auch falsch: die Waage
  * kippt nach der Masse, die Elementtabelle zeigt, was fehlt.
  */
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   bondHint, chargeBalance, CHEM_PRESETS, countAtoms, elementBalance, formatCharge, formatParts,
   formatReaction, fmtMass, formatSide, hasIons, isBalanced, molarMass, oxidationStates,
@@ -16,6 +16,7 @@ import {
   type Part, type Reaction, type SideKey, type Species,
 } from "@/lib/chemie";
 import { element, missingElectrons, shellGoal, textOn } from "@/lib/elemente";
+import { useSimMelden } from "@/hooks/useSimStand";
 import {
   Balance, bestLayout, flowLayout, GAP, Konfetti, Piece, tiltFor, useExitingItems, useWobble,
   type PanContent, type Placed,
@@ -366,6 +367,10 @@ export default function ChemieModus({ onMessage, fest, anfang }: {
   const charges = chargeBalance(reaction);
   const ionen = hasIons(reaction);
   const done = isBalanced(reaction);
+  const melden = useSimMelden();
+  useEffect(() => {
+    if (done) melden.geloest("chemie", true, `Ausgeglichen: ${formatReaction(reaction)}`);
+  }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
   const unknown = unknownElements(reaction);
   const ml = sideMass(reaction.left) ?? 0;
   const mr = sideMass(reaction.right) ?? 0;

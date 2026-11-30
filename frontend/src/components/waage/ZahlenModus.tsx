@@ -12,12 +12,14 @@
  * (oder aus ihr heraus) — dann kippt die Waage, und die Gleichung stimmt nicht
  * mehr. Plus- und Minus-Teil derselben Art dürfen dabei nebeneinander liegen.
  */
-import { useCallback, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import {
   applyOp, clean, coeffs, equationToLatex, evalSide, fmtNum, formatOp, formatSide,
   generateTask, hasPairs, isSolved, LEVELS, MINUS, parseEquation, putOn, sideToLatex, simplify, solve,
   suggestions, takeOff, type Equation, type Op, type Side,
 } from "@/lib/gleichung";
+import { formatEquation } from "@/lib/gleichung";
+import { useSimMelden } from "@/hooks/useSimStand";
 import {
   Balance, bestLayout, flowLayout, GAP, Konfetti, Piece, Protokoll, tiltFor,
   useExitingItems, useWobble, type PanContent, type Placed,
@@ -314,6 +316,10 @@ export default function ZahlenModus({ onMessage, fest, anfang }: {
   const solvedX = broken ? null : isSolved(current);
   const noX = coeffs(current.left).x === 0 && coeffs(current.right).x === 0;
   const pairs = hasPairs(current.left) || hasPairs(current.right);
+  const melden = useSimMelden();
+  useEffect(() => {
+    if (solvedX !== null && ops.length) melden.geloest("zahlen", true, `${formatEquation(original)} gelöst: x = ${fmtNum(solvedX)} (${ops.length} Schritte)`);
+  }, [solvedX]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const push = useCallback((eq: Equation, label: string) => {
     setChain(c => [...c, eq]);
