@@ -278,6 +278,7 @@ simulationen:
       - Übungen und Anwendungen als Word-Arbeitsblatt (.docx) mit Skizzen, Antwortlinien und Lösungen hinten
       - "Spiel Flächen-Duell: zwei Vierecke auf Kästchenpapier, das größere antippen; 60 s, Serienbonus, Flächen rücken mit der Serie zusammen"
       - "Spiel Bauhof mit Levels und Sternen: Gehege bauen (Rechteck aufziehen, Zaun = Umfang reicht, Platz = Fläche genügt, Felsen/Wasser draußen; drei Sterne für das größtmögliche Gehege) und Wand streichen (Wand ohne Fenster und Tür mit möglichst wenigen Rechteck-Strichen, Summe der Teilflächen als Rechnung)"
+      - "Sitzungsstand fürs Dashboard: Weide/Fläche selbst gelegt, Übungen und Anwendungen je Art, Bauhof-Level (Matrix, richtig/geprüft), Bestwert Flächen-Duell; Verlauf je Person"
   - id: geometrie
     name: Geometrie
     faehigkeiten: {use: [true, true]}
@@ -290,6 +291,7 @@ simulationen:
       - "Spiegeln im Koordinatensystem an x-Achse, y-Achse, Parallelen und Ursprung mit Bildkoordinaten"
       - "Übungen und Sachaufgaben (Uhr, Kompass, Bahnübergang, Billard, Spiegelschrift, Windrad, Schatzkarte, Leiter) mit Skizze, als Word-Arbeitsblatt (.docx)"
       - "Spiel Winkel-Billard: über die Bande ins Loch, Einfallswinkel = Ausfallswinkel, Spiegeltrick, Rekord im Browser"
+      - "Sitzungsstand fürs Dashboard: Winkel messen/zeichnen, Winkel an Geraden, Symmetrie, Spiegeln im Koordinatensystem, Übungen und Anwendungen je Art (Matrix), Bestwert Winkel-Billard; Verlauf je Person"
   - id: funktionen
     name: Funktionen und Koordinatensystem
     kann:
@@ -302,6 +304,7 @@ simulationen:
       - "Koordinaten-Lauf: Punkte im Jump'n'Run setzen (erst laufen, dann springen), 5 Welten mit 23 Leveln"
       - Figuren, Achsen- und Punktsymmetrie, Steigungsdreiecke, y = mx + n
       - Infohappen mit Vorführen, Vorführen je Level, Hinweise zu typischen Fehlern, Sterne
+      - "Sitzungsstand fürs Dashboard: geschaffte Koordinaten-Lauf-Level mit Sternen und Fehlern (Matrix); Verlauf je Person (Graphen nur als geöffnetes Blatt)"
   - id: ki
     name: KI-Werkstatt
     kann:
@@ -936,6 +939,7 @@ simulationen:
       - "Anwendungsaufgaben: Giebel, Segel, Leiter, Abkürzung, Wimpelkette, Dreiecksbeet, Verkehrsschild, Dachneigung"
       - Übungen und Anwendungen als Word-Arbeitsblatt (.docx) mit Skizzen, Antwortlinien und Lösungen hinten
       - "Spiel Dreiecks-Blitz: Dreiecke in der 3 × 3-Tafel nach Seiten und Winkeln einordnen, 60 s, Serienbonus, Rekord im Browser"
+      - "Sitzungsstand fürs Dashboard: Übungen und Anwendungen je Art (Matrix, richtig/geprüft), Bestwert Dreiecks-Blitz; Verlauf je Person"
   - id: trigonometrie
     name: Trigonometrie
     faehigkeiten: {use: [true, true]}
@@ -951,6 +955,7 @@ simulationen:
       - "Sachaufgaben: Turm, Leiter, Fluss, Triangulieren, Wanderweg, Steigung, Doppelpeilung, Dach, Sonnenstand"
       - Arbeitsblatt als Word-Datei (.docx) mit Bildern, Antwortlinien und Lösungsseite
       - "Spiel Küstenwache: Peilung → Kurs und Strecke → Rettungsboot, drei Stufen"
+      - "Sitzungsstand fürs Dashboard: Dreiecks-Aufgaben je Fall und Sachaufgaben je Szenario (Matrix), Bestwerte Küstenwache und Welle treffen; Verlauf je Person"
   - id: quadratisch
     name: Quadratische Funktionen
     faehigkeiten: {use: [true, true]}
@@ -963,6 +968,7 @@ simulationen:
       - "Prüfungsaufgaben mit Teilaufgaben und BE (Brücke, Basketball, Springbrunnen, Gewinn, Gehege, Rampe), Word-Export mit Graph und Lösungen"
       - "Spiel Korbwurf: Scheitelpunkt der Wurfbahn setzen, Ballphysik (Ring/Brett/Decke), springende Verteidiger, 3D-Avatare, Stufen mit/ohne Vorschau und Term eintippen"
       - "Spiel Feuerwehr: Düsendruck und Winkel ergeben die Strahlparabel, Hitze bestimmt den Mindestabstand, Tropfen-Physik und begrenzter Tank"
+      - "Sitzungsstand fürs Dashboard: Üben je Thema und Prüfungsaufgaben je Art (Matrix), Korbwürfe im Verlauf, Bestwerte Korbwurf und Feuerwehr"
   - id: stochastik
     name: Daten und Stochastik
     faehigkeiten: {use: [true, true]}
@@ -979,6 +985,7 @@ simulationen:
       - "Vierfeldertafel, bedingte Wahrscheinlichkeit, Baum ↔ Tafel, Unabhängigkeit"
       - "Kombinatorik (mit/ohne Zurücklegen, mit einem Griff) und Zufallsgrößen mit Histogramm und Erwartungswert"
       - "Üben in drei Stufen mit Tipps und Lösungsweg; fünf Spiele; 17 Erfolge auch auf /erfolge"
+      - "Sitzungsstand fürs Dashboard: Übungen je Lektion (Matrix, richtig/geprüft), Bestwerte der fünf Spiele, Simulationen und Umfragen im Verlauf"
   - id: kreis
     name: Kreis
     faehigkeiten: {use: [true, true]}
@@ -991,6 +998,7 @@ simulationen:
       - "Sachaufgaben: Pizza, Fahrradrad, Uhrzeiger, Laufbahn, Brunnen mit Weg, Tortenstück, Rasensprenger"
       - Arbeitsblatt als Word-Datei (.docx) mit Skizzen, Antwortlinien und Lösungsseite
       - "Spiel Rad-Rollen: Umdrehungen oder Radius ausrechnen, das Rad rollt bis zur Fahne; Rekord im Browser"
+      - "Sitzungsstand fürs Dashboard: Übungen und Anwendungen je Art (Matrix, richtig/geprüft), Rad-Rollen-Würfe und Bestwert; Verlauf je Person"
   - id: koerper
     name: Körper
     faehigkeiten: {use: [true, true]}
@@ -1008,6 +1016,7 @@ simulationen:
       - "Spiel »Wer fasst mehr?«: größeres Volumen antippen, Messbecher füllen sich; 60 s, Serienbonus, Rekord im Browser"
       - "Spiel »Renovieren«: Raum als Netz, streichen/tapezieren/fliesen mit Fenstern und Türen je Wand, Boden zuschaltbar; Fläche bzw. Tapetenbahnen rechnen, einkaufen, Punkte für Rechnung, Reichen und Preis; freier Planer"
       - "Spiel »Füllen«: Pool, Rundpool, Sprungbecken mit schrägem Boden, Ballon, Luftmatratze — schätzen (Auswahl), genau rechnen, Kopfsprung (Flachköpper/Land unter) bzw. Aufpumpen (schlapp/prall/Peng)"
+      - "Sitzungsstand fürs Dashboard: Ansichten zeichnen, nach Plan bauen, Übungen und Anwendungen je Art, Renovieren- und Füllen-Rechnungen (Matrix), Bestwerte der drei Spiele; Verlauf je Person"
   - id: stellenwert
     name: Stellenwerttafeln
     faehigkeiten: {use: [true, true]}
@@ -1060,6 +1069,7 @@ simulationen:
       - "Gleichsetzungsverfahren und Einsetzungsverfahren mit Drag & Drop des Terms"
       - "Übungen in drei Stufen und Sachaufgaben mit echten Preisen"
       - "Spiel Tarif-Check: Gleichstand berechnen, günstigeres Angebot wählen, Kostengraph"
+      - "Sitzungsstand fürs Dashboard: durchgerechnete Verfahren, Übungen je Stufe, Sachaufgaben, Tarif-Check (Matrix, richtig/geprüft), Bestwert Tarif-Check; Verlauf je Person"
   - id: aehnlichkeit
     name: Ähnlichkeit und Maßstab
     faehigkeiten: {use: [true, true]}
@@ -1069,6 +1079,7 @@ simulationen:
       - "Maßstab umrechnen in beide Richtungen, Verkleinerung und Vergrößerung, Beispielbild je Maßstab zum Nachmessen (Karten, Modellbahn, Bauplan, Lageplan, Lupe, Mikroskop)"
       - "Übungen: Streckfaktor, fehlende Seite, Fläche, Karte, Plan, Maßstab bestimmen"
       - "Spiel Zoom-Treffer: Zentrum und Streckfaktor finden, fünf Runden, drei Stufen"
+      - "Sitzungsstand fürs Dashboard: Übungen je Art (Matrix, richtig/geprüft), Zoom-Treffer-Runden und Bestwert; Verlauf je Person"
   - id: schriftlich
     name: Schriftliche Rechenverfahren
     faehigkeiten: {use: [true, true]}
