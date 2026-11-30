@@ -27,6 +27,7 @@ import {
   type Node, type Op, type Pfad, type Zug, type StufenModus, type Rechenart,
 } from "@/lib/rechenregeln";
 import { SimKopf } from "@/components/SimKopf";
+import { useStandMelden } from "@/hooks/useSimStand";
 
 type Reiter = "korb" | "zug" | "stufen";
 
@@ -129,7 +130,7 @@ function Eigenes({ platzhalter, onSubmit, fehler }: {
  */
 function Loesungsfeld({ loesung, onGeprueft, onZeigen }: {
   loesung: number;
-  onGeprueft: (richtig: boolean) => void;
+  onGeprueft: (richtig: boolean, eingabe: string) => void;
   /** Aufgeben — gibt die Lösung frei, ohne sie zu zählen. */
   onZeigen?: () => void;
 }) {
@@ -149,7 +150,7 @@ function Loesungsfeld({ loesung, onGeprueft, onZeigen }: {
     setUrteil(richtig ? "richtig" : "falsch");
     if (!gezaehlt) {
       setGezaehlt(true);
-      onGeprueft(richtig);
+      onGeprueft(richtig, text.trim());
     }
   }
 
@@ -354,7 +355,7 @@ function lesbar(term: string | undefined): string | undefined {
   try { return Number.isFinite(wert(parse(term))) ? term : undefined; } catch { return undefined; }
 }
 
-function Obstkorb({ melde, fest }: { melde: (richtig: boolean) => void; fest?: string }) {
+function Obstkorb({ melde, fest }: { melde: (richtig: boolean, text: string) => void; fest?: string }) {
   const anfang = lesbar(fest) ?? "2 + 3 · 4";
   const [stufe, setStufe] = useState("1");
   const [src, setSrc] = useState(anfang);
@@ -444,7 +445,7 @@ function Obstkorb({ melde, fest }: { melde: (richtig: boolean) => void; fest?: s
 
       {/* Erst selbst rechnen — solange der Term noch nicht ausgerechnet dasteht. */}
       {!fertig && richtig !== null && (
-        <Loesungsfeld key={src} loesung={richtig} onGeprueft={melde} />
+        <Loesungsfeld key={src} loesung={richtig} onGeprueft={(r, t) => melde(r, `${src} = ${t}${r ? "" : ` (richtig: ${fmt(richtig)})`}`)} />
       )}
 
       {/* Bühne */}
@@ -738,7 +739,7 @@ function zahlWort(kern: number, stellen: number): string {
 const stellenWort = (n: number) => (Math.abs(n) === 1 ? "1 Stelle" : `${Math.abs(n)} Stellen`);
 
 function Stufenzahlen({ melde, fest }: {
-  melde: (richtig: boolean) => void;
+  melde: (richtig: boolean, text: string) => void;
   /** Feste Rechnung (TaskCrawler-Station): keine anderen Zahlen, kein »Lösung zeigen«. */
   fest?: { a: number; b: number; art: Rechenart };
 }) {
@@ -809,7 +810,7 @@ function Stufenzahlen({ melde, fest }: {
         <Loesungsfeld
           key={`${art}|${aText}|${bText}`}
           loesung={z.ergebnis}
-          onGeprueft={r => { setOffen(true); melde(r); }}
+          onGeprueft={(r, t) => { setOffen(true); melde(r, `${aText} ${art === "*" ? "·" : ":"} ${bText} = ${t}${r ? "" : ` (richtig: ${fmt(z.ergebnis)})`}`); }}
           onZeigen={fest ? undefined : () => setOffen(true)} />
       )}
 
@@ -910,7 +911,12 @@ export default function Rechenregeln({ action, vorgabe }: { action?: ReactNode; 
   // Umschalten abgebaut, und ein Zähler, der beim Reiterwechsel auf 0 springt,
   // wäre keiner.
   const [punkte, setPunkte] = useState(LEER);
-  const melde = (richtig: boolean) => setPunkte(p => zaehle(p, richtig));
+  const r = REITER.find(x => x.id === reiter)!;
+  const { melden } = useStandMelden("rechenregeln", `${r.icon} ${r.titel}`);
+  const melde = (richtig: boolean, text: string) => {
+    setPunkte(p => zaehle(p, richtig));
+    melden.geloest(reiter, richtig, `${r.titel}: ${text} ${richtig ? "✓" : "✗"}`);
+  };
 
   return (
     <div className="flex flex-col gap-5 p-6 max-w-seite mx-auto w-full">

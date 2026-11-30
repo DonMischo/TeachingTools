@@ -228,9 +228,14 @@ BL.Key = (function () {
       const b = e.target.closest(".answers button"); if (!b || quiz.answered) return;
       quiz.answered = true;
       const ok = b.dataset.id === t.id; if (ok) quiz.score++;
+      BL.melde?.({ art: "quiz", kind: quiz.kind, baum: t.de, ok });
       BL.$$(".answers button", node).forEach(x => { if (x.dataset.id === t.id) x.classList.add("ok"); else if (x === b) x.classList.add("bad"); });
       BL.$("#qfb", node).innerHTML = `<div class="panel stack"><p><b>${ok ? "Richtig." : "Das war " + t.de + "."}</b> ${t.blatt}</p><button class="btn primary" id="qn">Weiter</button></div>`;
-      BL.$("#qn", node).onclick = () => { quiz.i++; quiz.answered = false; render(); };
+      BL.$("#qn", node).onclick = () => {
+        quiz.i++; quiz.answered = false;
+        if (quiz.i >= quiz.items.length) BL.melde?.({ art: "quizEnde", kind: quiz.kind, richtig: quiz.score, von: quiz.items.length });
+        render();
+      };
     });
     body.append(node);
   }

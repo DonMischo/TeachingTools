@@ -456,6 +456,7 @@ BL.Game = (function () {
   function finalize() {
     const sc = score().sum, best = BL.store.get("gamebest", {}); if (!best[s.sp] || sc > best[s.sp]) { best[s.sp] = sc; BL.store.set("gamebest", best); }
     BL.store.set("gamestats", [...BL.store.get("gamestats", []), stats()].slice(-200));
+    BL.melde?.({ art: "spiel", baum: SPECIES[s.sp]?.name ?? s.sp, punkte: sc, forst: !!s.forst, alter: s.age });
   }
 
   // ---------- Ansicht ----------
