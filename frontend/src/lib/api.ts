@@ -1695,7 +1695,8 @@ export type SnapProjectDetail = SnapProjectOut & { xml: string };
 export type TicketArt = "fehler" | "wunsch" | "verbesserung" | "frage";
 export type TicketPrio = "dringend" | "hoch" | "normal" | "nice";
 export type TicketStatus = "offen" | "in_arbeit" | "erledigt" | "abgelehnt";
-export interface TicketIn { art: TicketArt; prio: TicketPrio; titel: string; text: string; bereich: string }
+export interface TicketIn { art: TicketArt; prio: TicketPrio; titel: string; text: string; bereich: string; feature: string }
+export interface TicketFeature { id: string; name: string; gruppe: string }
 export interface TicketNotiz { t: string; done: boolean }
 /** minuten null = Uhr läuft */
 export interface TicketZeit { start: string; minuten: number | null; notiz: string }
@@ -3281,6 +3282,8 @@ export const api = {
   // Tickets: Fehler, Wünsche, Verbesserungen (siehe api/routers/tickets.py)
   tickets: {
     liste: () => apiFetch<TicketOut[]>("tickets"),
+    /** Features aus features.yml zum Auswählen */
+    features: () => apiFetch<TicketFeature[]>("tickets/features"),
     anlegen: (body: TicketIn) => apiFetch<TicketOut>("tickets", { method: "POST", body: JSON.stringify(body) }),
     aendern: (id: number, body: TicketIn) => apiFetch<TicketOut>(`tickets/${id}`, { method: "PUT", body: JSON.stringify(body) }),
     verwalten: (id: number, body: Partial<TicketIn> & { status?: TicketStatus; antwort?: string; notizen?: TicketNotiz[]; zeiten?: TicketZeit[] }) =>

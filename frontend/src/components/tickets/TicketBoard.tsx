@@ -14,6 +14,7 @@ import { MarkdownFeld } from "@/components/MarkdownFeld";
 import { SitzungAktion } from "@/components/sitzung/SitzungListe";
 import { ARTEN, PRIOS, Pille, STATI } from "./ticketArten";
 import { UhrAnzeige, Zeiterfassung, dauer } from "./Zeiterfassung";
+import { FeatureWahl, useFeatures } from "./FeatureWahl";
 
 const OHNE = "Ohne Bereich";
 
@@ -21,6 +22,7 @@ const OHNE = "Ohne Bereich";
 const klartext = (md: string) => md.replace(/[#>*`_[\]]|\(https?:[^)]*\)|^\s*[-*]\s+(\[[ x]\]\s*)?/gm, "").replace(/\s+/g, " ").trim();
 
 function Karte({ t, onOeffnen }: { t: TicketOut; onOeffnen: () => void }) {
+  const { name: feature } = useFeatures();
   const status = STATI.find(s => s.id === t.status)!;
   const prio = PRIOS.find(p => p.id === t.prio)!;
   const art = ARTEN.find(a => a.id === t.art)!;
@@ -38,6 +40,7 @@ function Karte({ t, onOeffnen }: { t: TicketOut; onOeffnen: () => void }) {
         <span className="ml-auto text-xs text-muted tabular-nums" title="Stimmen">▲ {t.stimmen}</span>
       </div>
       <h4 className="font-semibold leading-snug break-words">{t.titel}</h4>
+      {t.feature && t.bereich && <span className="self-start text-[11px] px-2 py-0.5 rounded-full bg-surface-hover text-muted">{feature(t.feature)}</span>}
       {vorschau && <p className="text-sm text-muted line-clamp-3 break-words">{vorschau}</p>}
       {offen.length > 0 && (
         <ul className="list-disc pl-5 text-xs text-muted">{offen.map((n, i) => <li key={i} className="break-words">{n.t}</li>)}</ul>
@@ -63,11 +66,11 @@ function TicketPflege({ t, bereiche, onClose }: { t: TicketOut; bereiche: string
   const qc = useQueryClient();
   const [e, setE] = useState({
     titel: t.titel, text: t.text, art: t.art as TicketArt, prio: t.prio as TicketPrio, status: t.status,
-    bereich: t.bereich, antwort: t.antwort, notizen: t.notizen.map(n => ({ ...n })),
+    bereich: t.bereich, feature: t.feature, antwort: t.antwort, notizen: t.notizen.map(n => ({ ...n })),
   });
   const [neueNotiz, setNeueNotiz] = useState("");
   const geaendert = JSON.stringify(e) !== JSON.stringify({
-    titel: t.titel, text: t.text, art: t.art, prio: t.prio, status: t.status, bereich: t.bereich, antwort: t.antwort, notizen: t.notizen,
+    titel: t.titel, text: t.text, art: t.art, prio: t.prio, status: t.status, bereich: t.bereich, feature: t.feature, antwort: t.antwort, notizen: t.notizen,
   });
   const neu = () => qc.invalidateQueries({ queryKey: ["tickets"] });
   const speichern = useMutation({
@@ -110,6 +113,9 @@ function TicketPflege({ t, bereiche, onClose }: { t: TicketOut; bereiche: string
         <Feld label="Bereich">
           <input className="input" list="ticket-bereiche" maxLength={80} value={e.bereich} onChange={x => setE({ ...e, bereich: x.target.value })} />
           <datalist id="ticket-bereiche">{bereiche.map(b => <option key={b} value={b} />)}</datalist>
+        </Feld>
+        <Feld label="Betrifft Feature">
+          <FeatureWahl wert={e.feature} onChange={feature => setE(v => ({ ...v, feature }))} />
         </Feld>
       </div>
       <div className="label">Beschreibung</div>
@@ -155,13 +161,18 @@ function TicketPflege({ t, bereiche, onClose }: { t: TicketOut; bereiche: string
 export function TicketBoard({ tickets, alle }: { tickets: TicketOut[]; alle: TicketOut[] }) {
   const [offenId, setOffenId] = useState<number | null>(null);
   const zahl = (f: (t: TicketOut) => boolean) => alle.filter(f).length;
+  const { name: feature } = useFeatures();
   const bereiche = useMemo(() => [...new Set(alle.map(t => t.bereich).filter(Boolean))].sort(), [alle]);
   const gruppen = useMemo(() => {
     const m = new Map<string, TicketOut[]>();
-    for (const t of tickets) m.set(t.bereich || OHNE, [...(m.get(t.bereich || OHNE) ?? []), t]);
+    // Ohne Bereich ordnet das gewählte Feature ein (z. B. Fehlermeldungen zu »Caputh«)
+    for (const t of tickets) {
+      const k = t.bereich || feature(t.feature) || OHNE;
+      m.set(k, [...(m.get(k) ?? []), t]);
+    }
     return [...m.entries()]
       .sort(([a], [b]) => (a === OHNE ? 1 : b === OHNE ? -1 : a.localeCompare(b, "de")));
-  }, [tickets]);
+  }, [tickets, feature]);
   const offen = alle.find(t => t.id === offenId);
 
   return (

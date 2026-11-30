@@ -15,10 +15,11 @@ import { SitzungAktion } from "@/components/sitzung/SitzungListe";
 import { ARTEN, PRIOS, PRIO_RANG, Pille, STATI } from "@/components/tickets/ticketArten";
 import { TicketBoard } from "@/components/tickets/TicketBoard";
 import { TicketAbgleich } from "@/components/tickets/TicketAbgleich";
+import { FeatureWahl, useFeatures } from "@/components/tickets/FeatureWahl";
 
 type Sortierung = "stimmen" | "prio" | "neu";
 
-const LEER: TicketIn = { art: "fehler", prio: "normal", titel: "", text: "", bereich: "" };
+const LEER: TicketIn = { art: "fehler", prio: "normal", titel: "", text: "", bereich: "", feature: "" };
 
 function TicketFormular({ start, onSpeichern, onAbbrechen, laeuft }: {
   start: TicketIn; onSpeichern: (t: TicketIn) => void; onAbbrechen: () => void; laeuft: boolean;
@@ -43,8 +44,8 @@ function TicketFormular({ start, onSpeichern, onAbbrechen, laeuft }: {
         <label className="label">Titel
           <input className="input" required maxLength={200} value={t.titel} onChange={e => setT({ ...t, titel: e.target.value })} />
         </label>
-        <label className="label">Wo? (Seite, Werkzeug)
-          <input className="input" maxLength={80} value={t.bereich} onChange={e => setT({ ...t, bereich: e.target.value })} />
+        <label className="label">{t.art === "wunsch" ? "Gehört zu (optional)" : "Betrifft"}
+          <FeatureWahl wert={t.feature} onChange={feature => setT({ ...t, feature })} />
         </label>
       </div>
       <div className="label">Beschreibung</div>
@@ -59,6 +60,7 @@ function TicketFormular({ start, onSpeichern, onAbbrechen, laeuft }: {
 
 function TicketZeile({ t, admin }: { t: TicketOut; admin: boolean }) {
   const qc = useQueryClient();
+  const { name: feature } = useFeatures();
   const [offen, setOffen] = useState(false);
   const [bearbeiten, setBearbeiten] = useState(false);
   const [antwort, setAntwort] = useState(t.antwort);
@@ -72,7 +74,7 @@ function TicketZeile({ t, admin }: { t: TicketOut; admin: boolean }) {
   const art = ARTEN.find(a => a.id === t.art)!;
 
   if (bearbeiten) {
-    return <TicketFormular start={{ art: t.art as TicketArt, prio: t.prio as TicketPrio, titel: t.titel, text: t.text, bereich: t.bereich }}
+    return <TicketFormular start={{ art: t.art as TicketArt, prio: t.prio as TicketPrio, titel: t.titel, text: t.text, bereich: t.bereich, feature: t.feature }}
       onSpeichern={b => aendern.mutate(b)} onAbbrechen={() => setBearbeiten(false)} laeuft={aendern.isPending} />;
   }
 
@@ -93,6 +95,7 @@ function TicketZeile({ t, admin }: { t: TicketOut; admin: boolean }) {
           <Pille ton={status.ton}>{status.label}</Pille>
           <Pille ton={prio.ton}>{prio.label}</Pille>
           <span>{art.label.split(" ").slice(1).join(" ")}</span>
+          {t.feature && <span>· {feature(t.feature)}</span>}
           {t.bereich && <span>· {t.bereich}</span>}
           <span>· {t.autor} · {new Date(t.erstellt_am).toLocaleDateString("de-DE")}</span>
           {t.antwort && !offen && <span>· 💬 Antwort</span>}
@@ -153,8 +156,12 @@ function Tickets() {
   const [sort, setSort] = useState<Sortierung>("stimmen");
   const [suche, setSuche] = useState("");
   const [ansicht, setAnsicht] = useState<"board" | "liste">("board");
+  const [featureFilter, setFeatureFilter] = useState("");
+  const { name: featureName } = useFeatures();
   const board = admin && ansicht === "board";
   const { data: tickets = [], isLoading } = useQuery({ queryKey: ["tickets"], queryFn: api.tickets.liste });
+  const genutzt = useMemo(() => [...new Set(tickets.map(t => t.feature).filter(Boolean))]
+    .sort((a, b) => featureName(a).localeCompare(featureName(b), "de")), [tickets, featureName]);
   const anlegen = useMutation({
     mutationFn: api.tickets.anlegen,
     onSuccess: () => { setNeu(false); qc.invalidateQueries({ queryKey: ["tickets"] }); },
@@ -165,12 +172,13 @@ function Tickets() {
     return tickets
       .filter(t => status === "alle" || (status === "aktiv" ? t.status === "offen" || t.status === "in_arbeit" : t.status === status))
       .filter(t => art === "alle" || t.art === art)
-      .filter(t => !q || `${t.titel} ${t.text} ${t.bereich}`.toLowerCase().includes(q))
+      .filter(t => !featureFilter || t.feature === featureFilter)
+      .filter(t => !q || `${t.titel} ${t.text} ${t.bereich} ${featureName(t.feature)}`.toLowerCase().includes(q))
       .sort((a, b) =>
         sort === "neu" ? b.erstellt_am.localeCompare(a.erstellt_am)
         : sort === "prio" ? PRIO_RANG[a.prio] - PRIO_RANG[b.prio] || b.stimmen - a.stimmen
         : b.stimmen - a.stimmen || PRIO_RANG[a.prio] - PRIO_RANG[b.prio]);
-  }, [tickets, status, art, sort, suche]);
+  }, [tickets, status, art, sort, suche, featureFilter, featureName]);
 
   return (
     <div className="page">
@@ -204,6 +212,12 @@ function Tickets() {
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <input className="input max-w-xs" placeholder="Suchen …" value={suche} onChange={e => setSuche(e.target.value)} />
+        {genutzt.length > 0 && (
+          <select className="input w-auto" aria-label="Feature" value={featureFilter} onChange={e => setFeatureFilter(e.target.value)}>
+            <option value="">alle Features</option>
+            {genutzt.map(id => <option key={id} value={id}>{featureName(id)}</option>)}
+          </select>
+        )}
         <label className="text-sm text-muted flex items-center gap-2">Sortieren:
           <select className="input w-auto" value={sort} onChange={e => setSort(e.target.value as Sortierung)}>
             <option value="stimmen">meiste Stimmen</option>

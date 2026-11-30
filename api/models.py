@@ -3212,6 +3212,8 @@ class Ticket(Base):
     titel: Mapped[str] = mapped_column(String(200), nullable=False)
     text: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
     bereich: Mapped[str] = mapped_column(String(80), nullable=False, server_default="")
+    # Betroffenes Feature: id aus features.yml (leer = keins gewählt)
+    feature: Mapped[str] = mapped_column(String(60), nullable=False, server_default="", index=True)
     # »t:<id>« oder »s:<id>«, damit Lehrkräfte und Lernende im selben Feld stehen
     autor_key: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
     autor: Mapped[str] = mapped_column(String(120), nullable=False)

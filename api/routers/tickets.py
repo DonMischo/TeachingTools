@@ -10,6 +10,8 @@
 - Export/Import (nur Admin) als JSON, um Tickets zwischen Instanzen zu tragen
   (Schule ↔ zu Hause). Abgeglichen wird über ``uid``, sonst über den Titel;
   ``?probe=true`` zeigt nur, was passieren würde.
+- ``feature``: betroffenes Feature als id aus features.yml; die Auswahl liefert
+  ``GET /api/tickets/features`` (für jedes Konto, anders als /api/ueberblick).
 """
 import re
 from datetime import datetime, timezone
@@ -24,6 +26,7 @@ from ..auth import get_current_user
 from ..database import get_db
 from ..display_names import short_name
 from ..models import Student, Teacher, Ticket, TicketStimme
+from .ueberblick import ueberblick
 
 router = APIRouter(prefix="/api/tickets", tags=["tickets"])
 
@@ -52,6 +55,7 @@ class TicketIn(BaseModel):
     titel: str = Field(min_length=1, max_length=200)
     text: str = Field(default="", max_length=20000)
     bereich: str = Field(default="", max_length=80)
+    feature: str = Field(default="", max_length=60)
 
     @field_validator("titel")
     @classmethod
@@ -81,6 +85,7 @@ class TicketAdminIn(BaseModel):
     titel: str | None = Field(default=None, min_length=1, max_length=200)
     text: str | None = Field(default=None, max_length=20000)
     bereich: str | None = Field(default=None, max_length=80)
+    feature: str | None = Field(default=None, max_length=60)
     antwort: str | None = Field(default=None, max_length=20000)
     notizen: list[Notiz] | None = Field(default=None, max_length=100)
     zeiten: list[Zeit] | None = Field(default=None, max_length=500)
@@ -94,6 +99,7 @@ class TicketOut(BaseModel):
     titel: str
     text: str
     bereich: str
+    feature: str
     autor: str
     antwort: str
     notizen: list[Notiz]
@@ -115,7 +121,7 @@ def _out(db: Session, t: Ticket, user: Union[Teacher, Student]) -> TicketOut:
     laeuft = next((z for z in zeiten if z.get("minuten") is None), None)
     return TicketOut(
         id=t.id, art=t.art, prio=t.prio, status=t.status, titel=t.titel, text=t.text, bereich=t.bereich,
-        autor=t.autor, antwort=t.antwort, notizen=t.notizen or [], zeiten=zeiten,
+        feature=t.feature or "", autor=t.autor, antwort=t.antwort, notizen=t.notizen or [], zeiten=zeiten,
         zeit_minuten=sum(z.get("minuten") or 0 for z in zeiten), uhr_seit=laeuft["start"] if laeuft else None,
         stimmen=anzahl, gestimmt=gestimmt, eigen=t.autor_key == key,
         erstellt_am=t.erstellt_am, geaendert_am=t.geaendert_am,
@@ -146,7 +152,7 @@ def liste(db: Session = Depends(get_db), user: Union[Teacher, Student] = Depends
 
 
 FORMAT = "tt-tickets"
-FELDER = ("art", "prio", "status", "titel", "text", "bereich", "antwort", "notizen")
+FELDER = ("art", "prio", "status", "titel", "text", "bereich", "feature", "antwort", "notizen")
 
 
 class TicketExport(BaseModel):
@@ -157,6 +163,7 @@ class TicketExport(BaseModel):
     titel: str = Field(min_length=1, max_length=200)
     text: str = Field(default="", max_length=20000)
     bereich: str = Field(default="", max_length=80)
+    feature: str = Field(default="", max_length=60)
     autor: str = Field(default="", max_length=120)
     antwort: str = Field(default="", max_length=20000)
     notizen: list[Notiz] = Field(default_factory=list, max_length=100)
@@ -186,6 +193,19 @@ def _titel_key(titel: str) -> str:
 
 def _utc(d: datetime | None) -> datetime | None:
     return d.replace(tzinfo=timezone.utc) if d is not None and d.tzinfo is None else d
+
+
+class FeatureOut(BaseModel):
+    id: str
+    name: str
+    gruppe: str
+
+
+@router.get("/features", response_model=list[FeatureOut])
+def features(_: Union[Teacher, Student] = Depends(get_current_user)):
+    """Alle Features aus features.yml zum Auswählen, nach Bereich."""
+    return [FeatureOut(id=e["id"], name=e["name"], gruppe=b["name"])
+            for b in ueberblick()["bereiche"] if b["id"] != "datenschutz" for e in b["eintraege"]]
 
 
 @router.get("/export", response_model=ExportDatei)

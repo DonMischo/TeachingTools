@@ -168,3 +168,19 @@ def test_export_import_gleicht_ab(client, db, teacher_token, admin_token):
     # Zeiten nicht doppelt beim zweiten Import
     client.post("/api/tickets/import", json=datei, headers=h)
     assert next(t for t in client.get("/api/tickets", headers=h).json() if t["id"] == a["id"])["zeit_minuten"] == 30
+
+
+def test_feature_auswahl_und_feld(client, db, teacher_token):
+    client.cookies.clear()
+    ada = schueler(db)
+    liste = client.get("/api/tickets/features", headers=als(ada)).json()
+    ids = {f["id"] for f in liste}
+    assert {"tickets", "wiki", "schriftlich"} <= ids
+    assert all(f["gruppe"] for f in liste)
+    client.cookies.clear()
+    h = auth(teacher_token)
+    t = client.post("/api/tickets", json=_ticket(feature="schriftlich"), headers=h).json()
+    assert t["feature"] == "schriftlich"
+    datei = client.get("/api/tickets/export", headers=h)  # Lehrkraft darf nicht exportieren
+    assert datei.status_code == 403
+    assert client.put(f"/api/tickets/{t['id']}", json=_ticket(feature=""), headers=h).json()["feature"] == ""
