@@ -267,6 +267,7 @@ simulationen:
       - PBM, PGM und PPM als Text bearbeiten, Bild in Echtzeit
       - "Knopf »◈ Binär-Rechner« im Kopf: acht Bits mit Stellenwerten, Dezimalwert 0–255 mit Rechenweg, als Schublade neben der Sim"
       - Ins Bild klicken schreibt den Wert zurück in den Text
+      - "Sitzungs-Dashboard: eigene Bilder je Format (PBM/PGM/PPM) als Haken, gemalte Pixel, Verlauf"
   - id: vierecke
     name: Vierecke
     kann:
@@ -315,6 +316,7 @@ simulationen:
       - Neuron lernen lassen, Zeichnen und Erkennen
       - »Echt oder KI« mit eigenen Bildpaaren
       - Hintergrundtexte in drei Lesestufen
+      - "Sitzungs-Dashboard: Zerlegen, Raten, Neuron, zwei Neuronen und Echt oder KI als Aufgaben, geschriebene Texte und erkannte Zeichnungen, Verlauf"
   - id: sonnensystem
     name: Sonnensystem
     kann:
@@ -445,6 +447,7 @@ simulationen:
       - Mission zum Selbermachen — Wort → ASCII → Bits → DNS-Jagd → Felder füllen → Routing mit längstem Präfix (23 Router, acht Empfänger, Köder in den Tabellen)
       - Fehlersuche mit 13 Fällen und Windows-Werkzeugen (ipconfig, ping, nslookup, tracert)
       - Als TaskCrawler-Werkzeug mit festem Reiter und Modell
+      - "Sitzungs-Dashboard: Mission-Stufen (Fehlversuche, Hilfe, Sterne) und Fehlersuche als Aufgaben, Missionspunkte als Rangliste, Verlauf"
   - id: dla
     name: Fraktales Wachstum
     kann:
@@ -569,6 +572,7 @@ simulationen:
       - Prompt-Baukasten für KI-Chats (Mindmap, Ablaufdiagramm, frei; Thema, Stichworte, bisheriges Diagramm mitschicken) und Vorlage »Mit KI erstellen« mit demselben Auftrag als Kommentar; beim Einfügen wird nur der Codeblock der Antwort übernommen
       - Vorlagen (Mindmap, Ablaufdiagramm, Gruppen), Ablage im Browser, Rückgängig/Wiederholen, Export als PNG, SVG und .d2, .d2 öffnen
       - Übernimmt Diagramme aus anderen Werkzeugen als neues Blatt (localStorage hp_diagramm_import, z. B. KI-Kompass-Workflows)
+      - "Sitzungs-Dashboard: offenes Diagramm (Name, Knoten, Verbindungen), Zahl der Diagramme und Exporte, Verlauf; kein D2-Code an den Server"
   - id: pse
     name: Periodensystem
     kann:
@@ -653,6 +657,7 @@ simulationen:
       - Randbedingungen: Zellen oder Rand festlegen, Widerspruch → Neustart mit neuem Zufall, unmögliche Festlegungen gemeldet
       - Reiter Textur: Textur-Synthese nach Harrison (portiert aus github.com/mxgmn/TextureSynthesis, MIT) zum Zuschauen, nahtlos, Proben aus den Gebäude-Oberflächen und Pixel-Vorlagen; erzeugt auch die Fels/Erde/Sand/Eis-Texturen der Gebäude
       - Als TaskCrawler-Werkzeug mit festem Reiter/Satz/Vorlage/Probe
+      - "Sitzungs-Dashboard: nur Erkunden – fertige Läufe und synthetisierte Texturen als Zähler und im Verlauf, keine Punkte"
   - id: algo
     name: Algorithmen-Werkstatt
     kann:
@@ -693,6 +698,7 @@ simulationen:
       - Gebäude aus einer Wachstumsregel (WBB=WAW): Stockwerke in 3D zum Durchlaufen, daneben der Grundriss als Raster; Grundlage der TaskCrawler-Gebäudeansicht
       - 3D-Welt zum freien Durchlaufen (Wald, Höhle, Gebäude) mit dem Regelprogramm der weiten Karte daneben; Grundlage der TaskCrawler-Ansicht 3D-Welt
       - Ganzes Haus als drehbares Modell (alle Stockwerke, Treppen, Stützen, Sockel) in 17 Stilen (Klassisch, Beton, Glas & Neon, Gartenpalast, Verlies, Burg, Holzhütte, Eispalast, Wüstentempel, Raumstation, Lavahöhle, Steinzeithöhle, Antiker Tempel, Mittelalter, Gotik, Viktorianisch, Retro)
+      - "Sitzungs-Dashboard: Rätsel als Aufgaben (gelöst oder warum nicht); Lehrgang, Labor, Labyrinthe und Gebäude als Erkunden im Verlauf"
   - id: spielalgo
     name: Spielalgorithmen
     kann:
@@ -706,6 +712,7 @@ simulationen:
       - Zyklische Generierung nach Joris Dormans – Ablauf-Graph (Schlüssel und Schloss, zwei Wege, versteckte Abkürzung, gefährlicher Weg, Nebenschleifen mit Aussicht, Tempo), Lösbarkeitsprüfung und Karte mit A*-Gängen, wahlweise in Höhlenform
       - Je Reiter aufklappbar »Genauer hinschauen« – gekürzter Code, Hintergrund und Stellschrauben für Parameter und Regeln (u. a. eigener Growing-Tree-Erzeuger als fünfte Spalte, BSP-Schnittregeln und Rundgänge, Nachbarschaft 4/8/24, Dichte aus Rauschen, Voronoi-Abstandsarten, Grat- und Wertrauschen, gewichtetes A* mit Diagonalen, Graph-Regeln und Kartenform)
       - Verweise auf Regel-Labor, Wellenfunktionskollaps, Fraktales Wachstum, Algorithmen-Werkstatt, Erosion und Stadtentwicklung
+      - "Sitzungs-Dashboard: nur Erkunden – selbst angestoßene Läufe je Reiter (Schritte, Notiz) als Zähler und im Verlauf"
   - id: pixel
     name: Pixel-Studio
     kann:
@@ -723,6 +730,7 @@ simulationen:
       - Befehle – Inseln ordnen, Inseln zu Bildern, Sprite-Sheet zerschneiden, Farbrampe (Hue Shifter), Pixel-Shift mit Alt+Pfeilen, pixelgenaue Striche
       - Import animierter GIFs (alle Bilder mit Dauer) und von Sprite-Sheets
       - Drei eingebaute Beispiele (Schleim mit Ebenen/Tags/Umriss, Lagerfeuer mit Farbzyklus, nahtlose Wasser-Kachel) zum Ansehen und Kopieren
+      - "Sitzungs-Dashboard: zuletzt bearbeitetes Projekt (Name, Größe, Bilder, letzte Änderung), angelegte Projekte, Exporte, Verlauf; keine Bilddaten"
   - id: verkehr
     name: GTA – Ganztagsaufmerksamkeit im Verkehr – zu Fuß
     kann:
@@ -775,6 +783,7 @@ simulationen:
       - Bestenliste mit den besten hundert je Modus; Lektionen und Wettschreiben werten Tempo × (1 − Fehlerquote)²
       - Wettschreiben-Start schickt der Server an alle, verpasste Starts holt die Seite beim Zurückkehren nach
       - Eigene Texte per JSON, nachträglich per Formular bearbeitbar
+      - "Sitzungs-Dashboard: Lektionen als Haken mit bester Geschwindigkeit, Bestwerte Wortregen und Tastenjagd, Rangliste nach Anschlägen/Min, Verlauf"
   - id: maus
     name: Maus-Führerschein
     faehigkeiten: {use: [true, true]}
@@ -832,6 +841,7 @@ simulationen:
       - Teile erkennen und Quiz für alle Geräte inklusive Smartphone
       - Smartphone in vier Schichten zerlegen (Rückseite, Bleche, Akku)
       - Damals & heute — Kennzahlen der Geräte im Vergleich
+      - "Sitzungs-Dashboard: Bauen je Gerät (jedes Einschalten ein Versuch), Teile erkennen, Quiz-Punkte je Gerät, Verlauf"
   - id: medien
     name: Geschichte der Medien
     faehigkeiten: {use: [true, true]}
@@ -1099,6 +1109,7 @@ simulationen:
       - Farbcode Hex ↔ Dezimal je Kanal mit Rechenweg in beide Richtungen
       - Freier Umrechner Hex ↔ Dezimal mit Stellenwerten und fortgesetzter Division
       - "Spiel Hex-Farbmischer: Zielfarbe in drei Stufen nachmischen, Sterne, Tipp kostet einen Stern"
+      - "Sitzungs-Dashboard: jede gemischte Farbe je Stufe, Rundensumme als Bestwert, angesehene Farbmodelle, Verlauf"
   - id: rechenregeln
     name: Rechenregeln
     kann:
