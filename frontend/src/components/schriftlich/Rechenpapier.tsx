@@ -14,7 +14,8 @@ import { ZELLE } from "./Rechenblatt";
 
 const schl = (r: number, c: number) => `${r}:${c}`;
 
-export function Rechenpapier({ ablauf, onErgebnis }: { ablauf: Ablauf; onErgebnis?: (ok: boolean) => void }) {
+/** `onLoesung`: die Lösung wurde eingetragen statt gerechnet (für den Sitzungsverlauf). */
+export function Rechenpapier({ ablauf, onErgebnis, onLoesung }: { ablauf: Ablauf; onErgebnis?: (ok: boolean) => void; onLoesung?: () => void }) {
   const ende = ablauf.schritte[ablauf.schritte.length - 1];
   const gegeben = useMemo(() => new Set(ablauf.schritte[0].zellen.map(z => schl(z.r, z.c))), [ablauf]);
   const zeichen = ende.zellen.filter(z => z.art === "zeichen");
@@ -45,7 +46,7 @@ export function Rechenpapier({ ablauf, onErgebnis }: { ablauf: Ablauf; onErgebni
     const ergebnisFelder = [...felder.entries()].filter(([, z]) => z.art === "ergebnis").map(([k]) => k);
     onErgebnis?.(ergebnisFelder.every(richtig));
   };
-  const loesung = () => { setWerte(Object.fromEntries([...felder.entries()].map(([k, z]) => [k, soll(z)]))); setGeprueft(true); };
+  const loesung = () => { setWerte(Object.fromEntries([...felder.entries()].map(([k, z]) => [k, soll(z)]))); setGeprueft(true); onLoesung?.(); };
   const leeren = () => { setWerte({}); setKreise({}); setGeprueft(false); };
   const einer = ablauf.einer;
 

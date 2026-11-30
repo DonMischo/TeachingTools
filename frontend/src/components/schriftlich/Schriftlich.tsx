@@ -6,13 +6,14 @@
  *   ✍️ Üben           Ergebnis an den Walzen einstellen (wie im Zählwerk), prüfen, Rechenweg ansehen
  *   🕵️ Fehlerdetektiv Spiel: den Fehler in fertig gerechneten Aufgaben finden
  */
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import { Chips } from "@/components/prozent/ui";
 import { aufgabe, mitFehler, rechne, stellenName, type Methode, type Op } from "@/lib/schriftlich";
 import { Abspieler } from "./Rechenblatt";
 import { Rechenpapier } from "./Rechenpapier";
 import { SimKopf } from "@/components/SimKopf";
+import { SimMelden, useSimMelden, useStandMelden } from "@/hooks/useSimStand";
 
 const METHODEN: { id: Methode; label: string }[] = [
   { id: "entbuendeln", label: "Abziehen mit Borgen (−1 merken)" }, { id: "ergaenzen", label: "Ergänzen mit Übertrag (+1 unten)" },
@@ -64,7 +65,22 @@ function Ueben() {
   const [stand, setStand] = useState({ r: 0, g: 0, zuletzt: null as null | boolean });
   const [nr, setNr] = useState(0); // frisches Papier je Aufgabe
   const ablauf = useMemo(() => rechne(op, auf.a, auf.b, methode), [op, auf, methode]);
-  const neu = (o = op, s = stufe) => { setAuf(aufgabe(o, s)); setWeg(false); setNr(n => n + 1); setStand(x => ({ ...x, zuletzt: null })); };
+  const melden = useSimMelden();
+  // Versuche an dieser Aufgabe; nach dem ersten richtigen Ergebnis wird nicht mehr gemeldet
+  const versuch = useRef({ n: 0, fertig: false });
+  const ergebnis = (ok: boolean) => {
+    setStand(x => ({ r: x.r + (ok && x.zuletzt === null ? 1 : 0), g: x.g + (x.zuletzt === null ? 1 : 0), zuletzt: ok }));
+    if (versuch.current.fertig) return;
+    const n = ++versuch.current.n;
+    versuch.current.fertig = ok;
+    melden.geloest(`ueben${op}`, ok, `${auf.a} ${op} ${auf.b}: ${ok ? "✓ richtig" : "✗ noch falsch"} (Versuch ${n})`);
+  };
+  const loesungEingetragen = () => {
+    if (versuch.current.fertig) return;
+    versuch.current.fertig = true;
+    melden.erkundet(`${auf.a} ${op} ${auf.b}: Lösung eingetragen (nicht selbst gerechnet)`);
+  };
+  const neu = (o = op, s = stufe) => { versuch.current = { n: 0, fertig: false }; setAuf(aufgabe(o, s)); setWeg(false); setNr(n => n + 1); setStand(x => ({ ...x, zuletzt: null })); };
   return (
     <div className="card p-4 flex flex-col gap-3">
       <div className="flex flex-wrap gap-2 items-center">
@@ -75,7 +91,7 @@ function Ueben() {
       </div>
       {op === "−" && <Chips wahl={methode} setze={m => { setMethode(m); setNr(n => n + 1); }} optionen={METHODEN} />}
       <p className="text-sm text-muted">Rechne auf dem Karopapier: jede Ziffer in ihr Kästchen, von rechts nach links. Überträge kannst du dir in den Kreisen merken.{op === ":" ? " Unter der Aufgabe ist Platz für deine Zwischenschritte (malnehmen, abziehen, herunterholen)." : op === "·" ? " Erst die Teilprodukte, dann addieren." : ""}</p>
-      <Rechenpapier key={`${nr}-${op}-${methode}`} ablauf={ablauf} onErgebnis={ok => setStand(x => ({ r: x.r + (ok && x.zuletzt === null ? 1 : 0), g: x.g + (x.zuletzt === null ? 1 : 0), zuletzt: ok }))} />
+      <Rechenpapier key={`${nr}-${op}-${methode}`} ablauf={ablauf} onErgebnis={ergebnis} onLoesung={loesungEingetragen} />
       {stand.zuletzt !== null && <p className={`font-bold ${stand.zuletzt ? "text-ok" : "text-bad"}`}>{stand.zuletzt ? "✔ Das Ergebnis stimmt!" : "✘ Im Ergebnis stimmt noch etwas nicht — die roten Kästchen zeigen, wo."}</p>}
       <div className="flex flex-wrap gap-2">
         <button className="btn-secondary" onClick={() => setWeg(w => !w)}>{weg ? "Rechenweg zu" : "Rechenweg Schritt für Schritt"}</button>
@@ -106,15 +122,18 @@ function Fehlerdetektiv() {
   const [rueck, setRueck] = useState<null | { ok: boolean; text: string }>(null);
   const [best, setBest] = useState(() => { try { return Number(localStorage.getItem(BEST)) || 0; } catch { return 0; } });
   const RUNDEN = 8;
+  const melden = useSimMelden();
   const tippe = (exp: number) => {
     if (rueck) return;
     const ok = exp === fall.exp;
+    melden.geloest("fehler", ok, `Fehlerdetektiv: ${fall.a} ${fall.op} ${fall.b} = ${fall.falsch}, getippt ${stellenName(exp)} ${ok ? "✓" : `✗ (Fehler bei ${stellenName(fall.exp)})`}`);
     setPunkte(p => p + (ok ? 10 : 0));
     setRueck({ ok, text: (ok ? "Gefunden! " : `Nein — der Fehler steckt bei den ${stellenName(fall.exp)}n. `) + fall.grund + ` Richtig wäre ${fall.op === "+" ? fall.a + fall.b : fall.a - fall.b}.` });
   };
   const weiter = () => {
     if (runde + 1 >= RUNDEN) {
       setLaeuft(false);
+      melden.gespielt("detektiv", punkte, `Fehlerdetektiv: ${punkte} von ${RUNDEN * 10} Punkten`);
       if (punkte > best) { setBest(punkte); try { localStorage.setItem(BEST, String(punkte)); } catch { /* egal */ } }
       return;
     }
@@ -175,7 +194,10 @@ const INHALT: Record<Blatt, () => ReactNode> = { vorfuehren: () => <Vorfuehren /
 export default function Schriftlich({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "vorfuehren");
+  const b = BLAETTER.find(x => x.id === blatt)!;
+  const { melden } = useStandMelden("schriftlich", `${b.icon} ${b.label}`);
   return (
+    <SimMelden.Provider value={melden}>
     <div className="page">
       <SimKopf titel="✏️ Schriftliche Rechenverfahren" action={action}>Addieren, Subtrahieren, Multiplizieren und Dividieren schriftlich — jeder Schritt sichtbar, mit den Walzen der Stellenwerttafel und fliegenden Überträgen. Dazu Üben auf Karopapier mit Übertragskreisen und das Spiel Fehlerdetektiv.</SimKopf>
       {!festerReiter && <div className="inline-flex flex-wrap self-start rounded-xl border border-line p-1 bg-surface">
@@ -188,5 +210,6 @@ export default function Schriftlich({ action, vorgabe }: { action?: ReactNode; v
       </div>}
       {INHALT[blatt]()}
     </div>
+    </SimMelden.Provider>
   );
 }
