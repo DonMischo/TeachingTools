@@ -5,8 +5,14 @@
 - Ändern darf, wer das Ticket angelegt hat, oder ein Admin. Status und
   Antwort setzt nur ein Admin.
 - Löschen: Autor·in oder Admin.
+- Zeiterfassung (nur Admin): Uhr starten/stoppen oder Einträge von Hand;
+  andere Konten sehen die Zeiten nicht.
+- Export/Import (nur Admin) als JSON, um Tickets zwischen Instanzen zu tragen
+  (Schule ↔ zu Hause). Abgeglichen wird über ``uid``, sonst über den Titel;
+  ``?probe=true`` zeigt nur, was passieren würde.
 """
-from datetime import datetime
+import re
+from datetime import datetime, timezone
 from typing import Literal, Union
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -61,6 +67,12 @@ class Notiz(BaseModel):
     done: bool = False
 
 
+class Zeit(BaseModel):
+    start: datetime
+    minuten: int | None = Field(default=None, ge=0, le=24 * 60)
+    notiz: str = Field(default="", max_length=300)
+
+
 class TicketAdminIn(BaseModel):
     """Admin-Pflege im Board: jedes Feld einzeln, fehlende bleiben."""
     art: Art | None = None
@@ -71,6 +83,7 @@ class TicketAdminIn(BaseModel):
     bereich: str | None = Field(default=None, max_length=80)
     antwort: str | None = Field(default=None, max_length=20000)
     notizen: list[Notiz] | None = Field(default=None, max_length=100)
+    zeiten: list[Zeit] | None = Field(default=None, max_length=500)
 
 
 class TicketOut(BaseModel):
@@ -84,6 +97,9 @@ class TicketOut(BaseModel):
     autor: str
     antwort: str
     notizen: list[Notiz]
+    zeiten: list[Zeit]
+    zeit_minuten: int
+    uhr_seit: datetime | None
     stimmen: int
     gestimmt: bool
     eigen: bool
@@ -95,11 +111,20 @@ def _out(db: Session, t: Ticket, user: Union[Teacher, Student]) -> TicketOut:
     key = _key(user)
     anzahl = db.scalar(select(func.count()).select_from(TicketStimme).where(TicketStimme.ticket_id == t.id)) or 0
     gestimmt = db.scalar(select(TicketStimme.id).where(TicketStimme.ticket_id == t.id, TicketStimme.waehler == key)) is not None
+    zeiten = (t.zeiten or []) if _ist_admin(user) else []
+    laeuft = next((z for z in zeiten if z.get("minuten") is None), None)
     return TicketOut(
         id=t.id, art=t.art, prio=t.prio, status=t.status, titel=t.titel, text=t.text, bereich=t.bereich,
-        autor=t.autor, antwort=t.antwort, notizen=t.notizen or [], stimmen=anzahl, gestimmt=gestimmt, eigen=t.autor_key == key,
+        autor=t.autor, antwort=t.antwort, notizen=t.notizen or [], zeiten=zeiten,
+        zeit_minuten=sum(z.get("minuten") or 0 for z in zeiten), uhr_seit=laeuft["start"] if laeuft else None,
+        stimmen=anzahl, gestimmt=gestimmt, eigen=t.autor_key == key,
         erstellt_am=t.erstellt_am, geaendert_am=t.geaendert_am,
     )
+
+
+def _nur_admin(user: Union[Teacher, Student]) -> None:
+    if not _ist_admin(user):
+        raise HTTPException(403, "Nur für Admins.")
 
 
 def _ticket(db: Session, ticket_id: int) -> Ticket:
@@ -118,6 +143,117 @@ def _darf_aendern(t: Ticket, user: Union[Teacher, Student]) -> None:
 def liste(db: Session = Depends(get_db), user: Union[Teacher, Student] = Depends(get_current_user)):
     tickets = db.scalars(select(Ticket).order_by(Ticket.erstellt_am.desc())).all()
     return [_out(db, t, user) for t in tickets]
+
+
+FORMAT = "tt-tickets"
+FELDER = ("art", "prio", "status", "titel", "text", "bereich", "antwort", "notizen")
+
+
+class TicketExport(BaseModel):
+    uid: str = Field(min_length=1, max_length=36)
+    art: Art
+    prio: Prio
+    status: Status
+    titel: str = Field(min_length=1, max_length=200)
+    text: str = Field(default="", max_length=20000)
+    bereich: str = Field(default="", max_length=80)
+    autor: str = Field(default="", max_length=120)
+    antwort: str = Field(default="", max_length=20000)
+    notizen: list[Notiz] = Field(default_factory=list, max_length=100)
+    zeiten: list[Zeit] = Field(default_factory=list, max_length=500)
+    stimmen: int = 0  # nur zur Info, Stimmen hängen an Konten der Instanz
+    erstellt_am: datetime | None = None
+    geaendert_am: datetime | None = None
+
+
+class ExportDatei(BaseModel):
+    format: Literal["tt-tickets"] = FORMAT
+    version: int = 1
+    exportiert_am: datetime | None = None
+    tickets: list[TicketExport] = Field(max_length=5000)
+
+
+class ImportErgebnis(BaseModel):
+    neu: list[str]
+    aktualisiert: list[str]
+    lokal_neuer: list[str]
+    gleich: int
+
+
+def _titel_key(titel: str) -> str:
+    return re.sub(r"\s+", " ", titel).strip().casefold()
+
+
+def _utc(d: datetime | None) -> datetime | None:
+    return d.replace(tzinfo=timezone.utc) if d is not None and d.tzinfo is None else d
+
+
+@router.get("/export", response_model=ExportDatei)
+def exportieren(db: Session = Depends(get_db), user: Union[Teacher, Student] = Depends(get_current_user)):
+    _nur_admin(user)
+    tickets = db.scalars(select(Ticket).order_by(Ticket.erstellt_am)).all()
+    zeilen = []
+    for t in tickets:
+        o = _out(db, t, user)
+        zeilen.append(TicketExport(uid=t.uid, **{k: getattr(o, k) for k in FELDER}, autor=t.autor, zeiten=o.zeiten,
+                                   stimmen=o.stimmen, erstellt_am=t.erstellt_am, geaendert_am=t.geaendert_am))
+    return ExportDatei(exportiert_am=_jetzt(), tickets=zeilen)
+
+
+@router.post("/import", response_model=ImportErgebnis)
+def importieren(body: ExportDatei, probe: bool = False, db: Session = Depends(get_db),
+                user: Union[Teacher, Student] = Depends(get_current_user)):
+    """Gleicht die Datei mit den vorhandenen Tickets ab: neue anlegen, bei
+    Unterschieden die neuere Fassung behalten. Zeiten beider Seiten werden
+    zusammengeführt (über den Startzeitpunkt), damit keine Arbeitszeit verloren geht."""
+    _nur_admin(user)
+    vorhanden = db.scalars(select(Ticket)).all()
+    nach_uid = {t.uid: t for t in vorhanden}
+    nach_titel = {_titel_key(t.titel): t for t in vorhanden}
+    erg = ImportErgebnis(neu=[], aktualisiert=[], lokal_neuer=[], gleich=0)
+    for e in body.tickets:
+        daten = e.model_dump(mode="json")
+        t = nach_uid.get(e.uid) or nach_titel.get(_titel_key(e.titel))
+        if t is None:
+            erg.neu.append(e.titel)
+            if not probe:
+                t = Ticket(uid=e.uid, autor_key="import", autor=e.autor or "Import",
+                           zeiten=daten["zeiten"], **{k: daten[k] for k in FELDER})
+                if e.erstellt_am:
+                    t.erstellt_am = e.erstellt_am
+                db.add(t)
+                nach_uid[e.uid] = t
+                nach_titel[_titel_key(e.titel)] = t
+            continue
+        lokal = {k: getattr(t, k) for k in FELDER}
+        lokal["notizen"] = [Notiz(**n).model_dump() for n in (t.notizen or [])]
+        starts = {_zeit_key(z["start"]) for z in (t.zeiten or [])}
+        neue_zeiten = [z for z in daten["zeiten"] if _zeit_key(z["start"]) not in starts]
+        felder_gleich = lokal == {k: daten[k] for k in FELDER}
+        if felder_gleich and not neue_zeiten:
+            erg.gleich += 1
+            continue
+        datei_neuer = e.geaendert_am is not None and _utc(e.geaendert_am) > _utc(t.geaendert_am)
+        if felder_gleich or datei_neuer:
+            erg.aktualisiert.append(e.titel)
+            if not probe:
+                if datei_neuer:
+                    for k in FELDER:
+                        setattr(t, k, daten[k])
+                t.zeiten = [*(t.zeiten or []), *neue_zeiten]
+        else:
+            erg.lokal_neuer.append(e.titel)
+            if not probe and neue_zeiten:
+                t.zeiten = [*(t.zeiten or []), *neue_zeiten]
+    if not probe:
+        db.commit()
+    return erg
+
+
+def _zeit_key(start: str) -> str:
+    """Startzeit normalisiert (UTC, Sekunden), damit »+00:00« und »Z« gleich zählen."""
+    d = _utc(datetime.fromisoformat(start.replace("Z", "+00:00")))
+    return d.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
 
 
 @router.post("", response_model=TicketOut, status_code=201)
@@ -147,8 +283,43 @@ def verwalten(ticket_id: int, body: TicketAdminIn, db: Session = Depends(get_db)
     if not _ist_admin(user):
         raise HTTPException(403, "Status und Antwort setzt nur ein Admin.")
     t = _ticket(db, ticket_id)
-    for k, v in body.model_dump(exclude_none=True).items():
+    for k, v in body.model_dump(exclude_none=True, mode="json").items():
         setattr(t, k, v)
+    db.commit()
+    db.refresh(t)
+    return _out(db, t, user)
+
+
+def _jetzt() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+@router.post("/{ticket_id}/uhr/start", response_model=TicketOut)
+def uhr_start(ticket_id: int, db: Session = Depends(get_db), user: Union[Teacher, Student] = Depends(get_current_user)):
+    _nur_admin(user)
+    t = _ticket(db, ticket_id)
+    zeiten = list(t.zeiten or [])
+    if not any(z.get("minuten") is None for z in zeiten):
+        zeiten.append({"start": _jetzt().isoformat(), "minuten": None, "notiz": ""})
+        t.zeiten = zeiten
+        db.commit()
+        db.refresh(t)
+    return _out(db, t, user)
+
+
+@router.post("/{ticket_id}/uhr/stopp", response_model=TicketOut)
+def uhr_stopp(ticket_id: int, db: Session = Depends(get_db), user: Union[Teacher, Student] = Depends(get_current_user)):
+    _nur_admin(user)
+    t = _ticket(db, ticket_id)
+    zeiten = []
+    for z in t.zeiten or []:
+        if z.get("minuten") is None:
+            start = datetime.fromisoformat(z["start"])
+            if start.tzinfo is None:
+                start = start.replace(tzinfo=timezone.utc)
+            z = {**z, "minuten": max(1, round((_jetzt() - start).total_seconds() / 60))}
+        zeiten.append(z)
+    t.zeiten = zeiten
     db.commit()
     db.refresh(t)
     return _out(db, t, user)

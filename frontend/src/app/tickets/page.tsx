@@ -14,6 +14,7 @@ import { MarkdownFeld } from "@/components/MarkdownFeld";
 import { SitzungAktion } from "@/components/sitzung/SitzungListe";
 import { ARTEN, PRIOS, PRIO_RANG, Pille, STATI } from "@/components/tickets/ticketArten";
 import { TicketBoard } from "@/components/tickets/TicketBoard";
+import { TicketAbgleich } from "@/components/tickets/TicketAbgleich";
 
 type Sortierung = "stimmen" | "prio" | "neu";
 
@@ -174,7 +175,10 @@ function Tickets() {
   return (
     <div className="page">
       <SimKopf titel="🎫 Tickets"
-        action={!neu && <button className="btn-primary" onClick={() => setNeu(true)}>＋ Neues Ticket</button>}>
+        action={<>
+          {admin && <TicketAbgleich />}
+          {!neu && <button className="btn-primary" onClick={() => setNeu(true)}>＋ Neues Ticket</button>}
+        </>}>
         Fehler melden, Wünsche und Verbesserungen vorschlagen. Mit ▲ stimmst du für ein Ticket.
       </SimKopf>
 

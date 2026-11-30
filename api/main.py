@@ -269,6 +269,8 @@ def _run_migrations(db_engine):
         "ALTER TABLE schreibraum_rooms ADD COLUMN IF NOT EXISTS mode VARCHAR(20) NOT NULL DEFAULT 'next-free-line'",
         "ALTER TABLE students ADD COLUMN IF NOT EXISTS extra_fields JSON NOT NULL DEFAULT '{}'",
         "ALTER TABLE tickets ADD COLUMN IF NOT EXISTS notizen JSON NOT NULL DEFAULT '[]'",
+        "ALTER TABLE tickets ADD COLUMN IF NOT EXISTS zeiten JSON NOT NULL DEFAULT '[]'",
+        "ALTER TABLE tickets ADD COLUMN IF NOT EXISTS uid VARCHAR(36) NOT NULL DEFAULT gen_random_uuid()::text",
         "ALTER TABLE quiz_sessions ADD COLUMN IF NOT EXISTS team_mode BOOLEAN NOT NULL DEFAULT FALSE",
         "ALTER TABLE quiz_participants ADD COLUMN IF NOT EXISTS team_id INTEGER REFERENCES quiz_teams(id) ON DELETE SET NULL",
         "ALTER TABLE tool_sessions ADD COLUMN IF NOT EXISTS status VARCHAR(20) NOT NULL DEFAULT 'open'",

@@ -64,6 +64,8 @@ kern:
       - Dringlichkeit dringend, hoch, normal, nice to have; Status offen, in Arbeit, erledigt, abgelehnt (setzt nur ein Admin)
       - Upvote je Konto (umschaltbar), Sortieren nach Stimmen, Dringlichkeit oder neu, Filter nach Status und Art, Suche
       - "Admin-Board: Kennzahlen, Kartenraster je Bereich, Schublade zum Pflegen aller Felder, Checkliste mit Fortschritt, Antwort an alle"
+      - "Zeiterfassung je Ticket (nur Admin): Uhr starten/stoppen, Zeit nachtragen mit Datum und Notiz, Summe auf der Karte und im Board"
+      - "Export/Import als JSON (nur Admin), um Tickets zwischen Instanzen zu tragen (Schule ↔ zu Hause): Abgleich über Ticket-Kennung, sonst Titel; Probe zeigt neu, aktualisiert, hier neuer, gleich; neuere Fassung gewinnt, Zeiten werden zusammengeführt"
   - id: wiki
     name: Wiki
     kann:

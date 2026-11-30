@@ -13,6 +13,7 @@ import { Schublade } from "@/components/sitzung/Schublade";
 import { MarkdownFeld } from "@/components/MarkdownFeld";
 import { SitzungAktion } from "@/components/sitzung/SitzungListe";
 import { ARTEN, PRIOS, Pille, STATI } from "./ticketArten";
+import { UhrAnzeige, Zeiterfassung, dauer } from "./Zeiterfassung";
 
 const OHNE = "Ohne Bereich";
 
@@ -41,6 +42,7 @@ function Karte({ t, onOeffnen }: { t: TicketOut; onOeffnen: () => void }) {
       {offen.length > 0 && (
         <ul className="list-disc pl-5 text-xs text-muted">{offen.map((n, i) => <li key={i} className="break-words">{n.t}</li>)}</ul>
       )}
+      <UhrAnzeige t={t} />
       {t.notizen.length > 0 && (
         <div className="mt-auto flex items-center gap-2 text-xs text-muted tabular-nums">
           <div className="flex-1 h-1 rounded bg-line overflow-hidden">
@@ -133,6 +135,8 @@ function TicketPflege({ t, bereiche, onClose }: { t: TicketOut; bereiche: string
         </div>
       </div>
 
+      <div className="border-t border-line pt-3"><Zeiterfassung t={t} /></div>
+
       <Feld label="Antwort an alle (Markdown)">
         <textarea className="input min-h-[80px] text-sm" value={e.antwort} onChange={x => setE({ ...e, antwort: x.target.value })} />
       </Feld>
@@ -168,6 +172,7 @@ export function TicketBoard({ tickets, alle }: { tickets: TicketOut[]; alle: Tic
         <span><b className="text-fg">{zahl(t => t.art === "fehler" && (t.status === "offen" || t.status === "in_arbeit"))}</b> offene Fehler</span>
         <span><b className="text-fg">{zahl(t => t.prio === "dringend" && t.status !== "erledigt" && t.status !== "abgelehnt")}</b> dringend</span>
         <span><b className="text-fg">{zahl(t => t.status === "erledigt")}</b> erledigt</span>
+        <span>⏱ <b className="text-fg">{dauer(alle.reduce((s, t) => s + t.zeit_minuten, 0))}</b> erfasst</span>
       </div>
       {gruppen.length === 0 && <p className="text-sm text-muted">Keine Tickets.</p>}
       {gruppen.map(([bereich, liste]) => (

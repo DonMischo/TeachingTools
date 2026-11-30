@@ -110,3 +110,61 @@ def test_admin_board_pflegt_notizen_und_felder(client, teacher_token, admin_toke
     j = r.json()
     assert (j["bereich"], j["art"], j["titel"]) == ("Simulationen", "verbesserung", "Knopf fehlt")
     assert j["notizen"] == [{"t": "nachstellen", "done": True}, {"t": "beheben", "done": False}]
+
+
+def test_zeiterfassung_nur_admin(client, db, teacher_token, admin_token):
+    client.cookies.clear()
+    tid = client.post("/api/tickets", json=_ticket(), headers=auth(teacher_token)).json()["id"]
+    assert client.post(f"/api/tickets/{tid}/uhr/start", headers=auth(teacher_token)).status_code == 403
+    client.cookies.clear()
+    h = auth(admin_token)
+    r = client.post(f"/api/tickets/{tid}/uhr/start", headers=h).json()
+    assert r["uhr_seit"] is not None and len(r["zeiten"]) == 1
+    # zweiter Start legt keine zweite laufende Uhr an
+    assert len(client.post(f"/api/tickets/{tid}/uhr/start", headers=h).json()["zeiten"]) == 1
+    r = client.post(f"/api/tickets/{tid}/uhr/stopp", headers=h).json()
+    assert r["uhr_seit"] is None and r["zeit_minuten"] == 1
+    # von Hand nachtragen
+    zeiten = r["zeiten"] + [{"start": "2026-11-29T10:00:00Z", "minuten": 45, "notiz": "Recherche"}]
+    r = client.patch(f"/api/tickets/{tid}", json={"zeiten": zeiten}, headers=h).json()
+    assert r["zeit_minuten"] == 46
+    # Lehrkraft sieht keine Zeiten
+    client.cookies.clear()
+    t = client.get("/api/tickets", headers=auth(teacher_token)).json()[0]
+    assert t["zeiten"] == [] and t["zeit_minuten"] == 0
+
+
+def test_export_import_gleicht_ab(client, db, teacher_token, admin_token):
+    client.cookies.clear()
+    h = auth(admin_token)
+    a = client.post("/api/tickets", json=_ticket(titel="Alpha"), headers=h).json()
+    client.post("/api/tickets", json=_ticket(titel="Beta"), headers=h)
+    datei = client.get("/api/tickets/export", headers=h).json()
+    assert datei["format"] == "tt-tickets" and len(datei["tickets"]) == 2
+    assert client.get("/api/tickets/export", headers=auth(teacher_token)).status_code in (401, 403)
+    client.cookies.clear()
+
+    # unverändert zurück: nichts doppelt
+    r = client.post("/api/tickets/import", json=datei, headers=h).json()
+    assert r == {"neu": [], "aktualisiert": [], "lokal_neuer": [], "gleich": 2}
+
+    # zu Hause bearbeitet (neuer), plus ein neues Ticket und Zeit; Titel-Treffer ohne uid
+    alpha = next(t for t in datei["tickets"] if t["titel"] == "Alpha")
+    alpha.update(status="erledigt", geaendert_am="2099-01-01T00:00:00Z",
+                 zeiten=[{"start": "2026-11-29T10:00:00Z", "minuten": 30, "notiz": ""}])
+    datei["tickets"].append({**alpha, "uid": "andere-uid", "titel": "  beta ", "status": "offen",
+                             "geaendert_am": "2000-01-01T00:00:00Z", "zeiten": []})
+    datei["tickets"].append({**alpha, "uid": "neu-1", "titel": "Gamma", "zeiten": []})
+    probe = client.post("/api/tickets/import?probe=true", json=datei, headers=h).json()
+    assert probe["neu"] == ["Gamma"] and probe["aktualisiert"] == ["Alpha"]
+    assert probe["lokal_neuer"] == ["  beta "]
+    assert len(client.get("/api/tickets", headers=h).json()) == 2  # Probe schreibt nichts
+
+    client.post("/api/tickets/import", json=datei, headers=h)
+    liste = {t["titel"]: t for t in client.get("/api/tickets", headers=h).json()}
+    assert set(liste) == {"Alpha", "Beta", "Gamma"}
+    assert liste["Alpha"]["status"] == "erledigt" and liste["Alpha"]["zeit_minuten"] == 30
+    assert liste["Beta"]["status"] == "offen" and liste["Gamma"]["autor"]
+    # Zeiten nicht doppelt beim zweiten Import
+    client.post("/api/tickets/import", json=datei, headers=h)
+    assert next(t for t in client.get("/api/tickets", headers=h).json() if t["id"] == a["id"])["zeit_minuten"] == 30

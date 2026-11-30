@@ -1697,8 +1697,12 @@ export type TicketPrio = "dringend" | "hoch" | "normal" | "nice";
 export type TicketStatus = "offen" | "in_arbeit" | "erledigt" | "abgelehnt";
 export interface TicketIn { art: TicketArt; prio: TicketPrio; titel: string; text: string; bereich: string }
 export interface TicketNotiz { t: string; done: boolean }
+/** minuten null = Uhr läuft */
+export interface TicketZeit { start: string; minuten: number | null; notiz: string }
+export interface TicketImportErgebnis { neu: string[]; aktualisiert: string[]; lokal_neuer: string[]; gleich: number }
 export interface TicketOut extends TicketIn {
   id: number; status: TicketStatus; autor: string; antwort: string; notizen: TicketNotiz[];
+  zeiten: TicketZeit[]; zeit_minuten: number; uhr_seit: string | null;
   stimmen: number; gestimmt: boolean; eigen: boolean; erstellt_am: string; geaendert_am: string;
 }
 export interface WikiSeiteIn { titel: string; kategorie: string; inhalt: string }
@@ -3279,9 +3283,15 @@ export const api = {
     liste: () => apiFetch<TicketOut[]>("tickets"),
     anlegen: (body: TicketIn) => apiFetch<TicketOut>("tickets", { method: "POST", body: JSON.stringify(body) }),
     aendern: (id: number, body: TicketIn) => apiFetch<TicketOut>(`tickets/${id}`, { method: "PUT", body: JSON.stringify(body) }),
-    verwalten: (id: number, body: Partial<TicketIn> & { status?: TicketStatus; antwort?: string; notizen?: TicketNotiz[] }) =>
+    verwalten: (id: number, body: Partial<TicketIn> & { status?: TicketStatus; antwort?: string; notizen?: TicketNotiz[]; zeiten?: TicketZeit[] }) =>
       apiFetch<TicketOut>(`tickets/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
     stimme: (id: number) => apiFetch<TicketOut>(`tickets/${id}/stimme`, { method: "POST" }),
+    uhr: (id: number, aktion: "start" | "stopp") => apiFetch<TicketOut>(`tickets/${id}/uhr/${aktion}`, { method: "POST" }),
+    /** Admin: alle Tickets als JSON (Format tt-tickets) */
+    exportieren: () => apiFetch<unknown>("tickets/export"),
+    /** Admin: Datei abgleichen; probe = nur zeigen, was passieren würde */
+    importieren: (datei: unknown, probe: boolean) =>
+      apiFetch<TicketImportErgebnis>(`tickets/import${probe ? "?probe=true" : ""}`, { method: "POST", body: JSON.stringify(datei) }),
     loeschen: (id: number) => apiFetch<void>(`tickets/${id}`, { method: "DELETE" }),
   },
   // Wiki: Markdown-Seiten, JSON-Vorlage (siehe api/routers/wiki.py)
