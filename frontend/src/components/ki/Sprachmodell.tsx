@@ -25,6 +25,7 @@ import { Trainieren } from "@/components/ki/Trainieren";
 import { Attention } from "@/components/ki/Attention";
 import { Raten } from "@/components/ki/Raten";
 import { Wissen } from "@/components/ki/Wissen";
+import { useSimMelden } from "@/hooks/useSimStand";
 import type { KiZugang } from "@/components/ki/KiWerkstatt";
 
 type Station = "auftrag" | "zerlegen" | "schreiben" | "ergebnis" | "trainieren" | "attention" | "raten";
@@ -139,6 +140,7 @@ export function Sprachmodell({ zugang, onSignatur }: {
   const [quote, setQuote] = useState<number | null>(null);
   // Ein selbst gezähltes Netz ersetzt das kuratierte, solange es da ist.
   const [gelernt, setGelernt] = useState<Netz | null>(null);
+  const melden = useSimMelden();
 
   const netz: Netz = useMemo(() => gelernt ?? netzMit(thema), [gelernt, thema]);
   // Der Verlauf als reine Wortliste — so weit zurück, wie das Netz schaut.
@@ -232,7 +234,10 @@ export function Sprachmodell({ zugang, onSignatur }: {
         <div className="flex flex-col gap-4">
           <Zerleger
             text={netz.prompt}
-            onWeiter={q => { setQuote(q); setStation("schreiben"); }}
+            onWeiter={q => {
+              setQuote(q); setStation("schreiben");
+              melden.geloest("zerlegen", q >= 70, `Sprachmodell: Satz zerlegt, ${q} % der Schnitte richtig`);
+            }}
           />
           <Wissen thema="zerlegen" />
         </div>
@@ -297,7 +302,10 @@ export function Sprachmodell({ zugang, onSignatur }: {
             <button
               type="button"
               disabled={!fertigMoeglich}
-              onClick={() => setStation("ergebnis")}
+              onClick={() => {
+                setStation("ergebnis");
+                melden.erkundet(`Sprachmodell: Text mit ${woerter.length} Wörtern geschrieben (Erwartbarkeit ${Math.round(wert * 100)} %)`, "texte");
+              }}
               className="px-4 py-2 rounded-xl font-black bg-accent text-accent-fg
                 disabled:opacity-40 disabled:cursor-not-allowed"
             >

@@ -16,6 +16,7 @@
  * wissen, worum es geht. Das Netz kennt nur Häufigkeiten.
  */
 import { useMemo, useState } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import { trainiere, woerterAus } from "@/lib/ki/trainieren";
 import { KORPORA } from "@/lib/ki/korpora";
 import { fortsetzungen, type Wort } from "@/lib/ki/wortnetz";
@@ -47,6 +48,7 @@ function startPosition(woerter: readonly string[], seed: number, runden: number)
 export function Raten() {
   const [korpusNr, setKorpusNr] = useState(0);
   const [seed, setSeed] = useState(42);
+  const melden = useSimMelden();
   const [stand, setStand] = useState<Stand>({ ich: 0, maschine: 0, runde: 0 });
   const [wahl, setWahl] = useState<string | null>(null);
 
@@ -81,6 +83,8 @@ export function Raten() {
   function tippe(wort: string) {
     if (wahl !== null) return;
     setWahl(wort);
+    melden.geloest("raten", wort === richtig,
+      `Raten: »${wort}« getippt${wort === richtig ? " ✓" : `, es war »${richtig}«`}${vorschlag.tipp === richtig ? " (Maschine richtig)" : " (Maschine falsch)"}`);
     setStand(s => ({
       ich: s.ich + (wort === richtig ? 1 : 0),
       maschine: s.maschine + (vorschlag.tipp === richtig ? 1 : 0),

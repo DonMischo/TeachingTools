@@ -6,8 +6,13 @@ import Steuerung from "./Steuerung";
 import { speichereBild } from "./Flaeche";
 import { RaumSzene, type Modus } from "./raumSzene";
 import { useWachstum, type Einstellung } from "./useWachstum";
+import type { FertigerHaufen } from "@/lib/dla/sitzung";
 
-export default function Raum({ karte, setKarte }: { karte: Farbkarte; setKarte: (k: Farbkarte) => void }) {
+export default function Raum({ karte, setKarte, onFertig }: {
+  karte: Farbkarte; setKarte: (k: Farbkarte) => void;
+  /** Ein Haufen ist ausgewachsen (für den Sitzungsstand). */
+  onFertig?: (h: FertigerHaufen) => void;
+}) {
   const [e, setE] = useState<Einstellung>({ anzahl: 50_000, haftung: 1, saat: "punkt" });
   const [lauf, setLauf] = useState(0);
   const [modus, setModus] = useState<Modus>("punkte");
@@ -38,6 +43,13 @@ export default function Raum({ karte, setKarte }: { karte: Farbkarte; setKarte: 
   };
 
   const { stand, laeuft, setLaeuft } = useWachstum(3, e, lauf, zeichne);
+  // Einmal je fertigem Haufen melden; die Einstellung ist die, mit der er wuchs.
+  const fertigRef = useRef(onFertig);
+  useEffect(() => { fertigRef.current = onFertig; });
+  useEffect(() => {
+    if (stand.fertig) fertigRef.current?.({ raum: true, anzahl: stand.anzahl, haftung: e.haftung, saat: e.saat, d: stand.dim?.d ?? null });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stand.fertig]);
 
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px] items-start">

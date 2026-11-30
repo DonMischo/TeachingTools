@@ -20,11 +20,13 @@ import { Bilder } from "@/components/ki/Bilder";
 import { Lernen } from "@/components/ki/Lernen";
 import { EchtOderKi } from "@/components/ki/EchtOderKi";
 import { SimKopf } from "@/components/SimKopf";
+import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
 
 /** Woran die Tafel hängt: der Sitzungscode und, bei Gästen, ihr Token. */
 export type KiZugang = { code: string; token?: string | null; name?: string };
 
 type Reiter = "sprache" | "bilder" | "lernen" | "echt";
+const REITER_TITEL: Record<Reiter, string> = { sprache: "Sprachmodell", bilder: "Bilder", lernen: "Lernen", echt: "Echt oder KI" };
 
 /**
  * `vorgabe` (TaskCrawler-Station): `{ reiter: "sprache" | "bilder" | "lernen" | "echt" }`
@@ -40,6 +42,9 @@ export default function KiWerkstatt({ action, zugang, vorgabe }: {
   const [reiter, setReiter] = useState<Reiter>(festerReiter ?? "sprache");
   const [signatur, setSignatur] = useState<string | null>(null);
   const [eigene, setEigene] = useState<KiZugang | undefined>(undefined);
+
+  const { melden } = useStandMelden("ki", REITER_TITEL[reiter],
+    zugang ? { code: zugang.code, token: zugang.token ?? null } : undefined);
 
   const istLehrkraft = auth?.role === "teacher" || auth?.role === "admin";
   const name = zugang?.name
@@ -65,6 +70,7 @@ export default function KiWerkstatt({ action, zugang, vorgabe }: {
     : eigene ? { ...eigene, name } : undefined;
 
   return (
+    <SimMelden.Provider value={melden}>
     <div className="flex flex-col gap-5 p-6 max-w-seite mx-auto w-full">
       <SimKopf titel="🤖 KI-Werkstatt" action={action}>
         Vier Reiter zum Anfassen: Wörter würfeln, Bilder aus Rauschen holen, eine Maschine
@@ -94,6 +100,7 @@ export default function KiWerkstatt({ action, zugang, vorgabe }: {
         <EchtOderKi zugang={tafelZugang} />
       </div>
     </div>
+    </SimMelden.Provider>
   );
 }
 

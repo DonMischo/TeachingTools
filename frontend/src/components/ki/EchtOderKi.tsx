@@ -17,6 +17,7 @@
  * Medienbildung.
  */
 import { useCallback, useEffect, useState } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import { api, type BildPaarOut, type SpielPaarOut } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { Wissen } from "@/components/ki/Wissen";
@@ -39,6 +40,7 @@ export function EchtOderKi({ zugang }: { zugang?: KiZugang }) {
   const { auth } = useAuth();
   const istLehrkraft = auth?.role === "teacher" || auth?.role === "admin";
   const [teil, setTeil] = useState<Teil>("raten");
+  const melden = useSimMelden();
 
   // ── Raten ──────────────────────────────────────────────────────────────
   const [paare, setPaare] = useState<SpielPaarOut[]>([]);
@@ -84,6 +86,8 @@ export function EchtOderKi({ zugang }: { zugang?: KiZugang }) {
       const loesung = await api.bildpaare.aufloesung(paar.id, code, zugang?.token);
       setAntwort({ seite, echt: loesung.echt, hinweis: loesung.hinweis });
       setPunkte(p => ({ richtig: p.richtig + (seite === loesung.echt ? 1 : 0), gesamt: p.gesamt + 1 }));
+      const ok = seite === loesung.echt;
+      melden.geloest("echt", ok, `Echt oder KI: Bildpaar ${nr + 1} ${ok ? "richtig erkannt ✓" : "falsch getippt"}`);
     } catch (e) {
       setFehler(e instanceof Error ? e.message : "Die Auflösung kam nicht an.");
     }

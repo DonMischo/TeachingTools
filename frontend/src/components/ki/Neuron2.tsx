@@ -19,6 +19,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { DATENSAETZE } from "@/lib/ki/perzeptron";
+import { useSimMelden } from "@/hooks/useSimStand";
 import {
   START_SEED, starte, lernschritt2, treffer2, fehler2, vorwaerts, linie2, type Netz2,
 } from "@/lib/ki/netz2";
@@ -66,6 +67,12 @@ export function Neuron2() {
    */
   const austrainiert = fertig && fehler < 0.02;
   const steckt = !austrainiert && durchgaenge > 1200;
+  const melden = useSimMelden();
+  useEffect(() => {
+    if (austrainiert) melden.geloest("neuron2", true, `Zwei Neuronen: »${satz.titel}« in ${durchgaenge} Durchgängen austrainiert ✓`);
+    // nur beim Übergang zu »austrainiert«
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [austrainiert, nr]);
 
   function zuruecksetzen(neuerSatz = nr, neuerSeed = seed) {
     setNr(neuerSatz);

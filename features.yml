@@ -324,6 +324,7 @@ simulationen:
       - Größen, Entfernungen mit Lichtlauf, Kepler-Gesetze
       - Erdmagnetfeld mit Sonnensturm
       - Galerie mit rund 90 Bildern zum Freischalten
+      - Sitzungs-Dashboard - Scans, gelöste Aufträge, Erfolge und Flugzeit je Lernendem, Verlauf der Funde
       - Hintergrundmusik in Endlosschleife (3 s überblendet), abschaltbar per 🔊 und im Flugmenü
   - id: leben
     name: Rock your Life
@@ -448,6 +449,7 @@ simulationen:
       - Fraktale Dimension per Masse-Radius-Methode live im log-log-Diagramm mit Vergleichsgeraden
       - Zeitlupe eines einzelnen Wanderers mit Spur und Fangkreis, Erklärung mit Beispielen aus Natur und Technik
       - Als TaskCrawler-Werkzeug mit festem Reiter
+      - Sitzungs-Dashboard - gewachsene Haufen 2D/3D mit Einstellungen und gemessener Dimension im Verlauf
   - id: stadt
     name: Stadtentwicklung
     kann:
@@ -513,6 +515,7 @@ simulationen:
       - 16 Beispielschaltungen; Speichern und Öffnen als JSON-Datei
       - Lehrkraft gibt Schaltung und Arbeitsauftrag an die Sitzung; Beitretende starten mit einer eigenen Kopie
       - Wassermodell - Fass, Rohre, Ventile (einzeln, Reihe, parallel), Rückrohr mit Pumpe und Hahn als Schalter; Regler blendet Batterie, Widerstände, Ströme und Potenziale darüber
+      - Sitzungs-Dashboard - gebaute Schaltungen nach Bauteilen, geöffnete Beispiele und Wassermodell im Verlauf
   - id: stroemung
     name: Druck & Strömung
     kann:

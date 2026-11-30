@@ -34,6 +34,8 @@ import { useForschung } from "./fortschritt";
 import { useFlugLive, type Zugang } from "./useFlugLive";
 import { useMusik } from "./musik";
 import { SimKopf } from "@/components/SimKopf";
+import { useSimStand } from "@/hooks/useSimStand";
+import { leererSonnensystemStand, sonnensystemAbgleich } from "@/lib/sonnensystem/sitzung";
 
 const Uebersicht = lazy(() => import("./Uebersicht"));
 const Flug = lazy(() => import("./Flug"));
@@ -81,6 +83,16 @@ export default function Sonnensystem({ action, speicherSchluessel = "geraet", le
   const live = useFlugLive(reiter === "flug" ? zugang : null);
   const { fortschritt } = forschung;
   const zeigeAlles = lehrkraft && alleZeigen;
+
+  // Für das Sitzungs-Dashboard: Abbild des Forschungsstands + Verlauf (Scans, Aufträge, Erfolge).
+  const offenerKoerper = steckbrief ? KOERPER_NACH_ID[steckbrief]?.name : null;
+  const aktuell = `${REITER.find(r => r.id === reiter)?.name ?? reiter}${offenerKoerper ? ` · Steckbrief ${offenerKoerper}` : ""}`;
+  const { stand: meldung, aendern: meldeAendern } = useSimStand("sonnensystem", leererSonnensystemStand, aktuell);
+  const { geladen } = forschung;
+  useEffect(() => {
+    if (!geladen) return;
+    meldeAendern(s => sonnensystemAbgleich(s, { ...fortschritt, flugzeit: fortschritt.statistik.flugzeit }));
+  }, [geladen, fortschritt, meldung, meldeAendern]);
 
   useEffect(() => {
     setImBrowser(true);

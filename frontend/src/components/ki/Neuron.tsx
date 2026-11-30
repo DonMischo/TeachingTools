@@ -16,6 +16,7 @@ import {
 } from "@/lib/ki/perzeptron";
 import { rng } from "@/lib/ki/rng";
 import { Netzbild } from "@/components/ki/Netzbild";
+import { useSimMelden } from "@/hooks/useSimStand";
 import { Wissen } from "@/components/ki/Wissen";
 import { MitFachworten } from "@/components/ki/Fachwort";
 
@@ -34,6 +35,13 @@ export function Neuron() {
   const richtig = treffer(g, satz.punkte);
   const quote = Math.round((richtig / satz.punkte.length) * 100);
   const trennlinie = linie(g);
+  const melden = useSimMelden();
+  const trainiert = schritte > 0 && richtig === satz.punkte.length;
+  useEffect(() => {
+    if (trainiert) melden.geloest("neuron", true, `Neuron: »${satz.titel}« in ${schritte} Schritten trainiert ✓`);
+    // nur beim Übergang zu »alles richtig«
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [trainiert, nr]);
 
   function zuruecksetzen(neuerSatz = nr) {
     setNr(neuerSatz);

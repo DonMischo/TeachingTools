@@ -18,6 +18,7 @@ import {
   KANTE, leeresBild, istLeer, erkenne, type Beispiel, type Bild, type Urteil,
 } from "@/lib/ki/knn";
 import { Wissen } from "@/components/ki/Wissen";
+import { useSimMelden } from "@/hooks/useSimStand";
 
 const FORMEN = ["Kreis", "Kreuz", "Dreieck"];
 const FELD = 224;
@@ -44,6 +45,7 @@ export function Zeichnen() {
   const [bild, setBild] = useState<Bild>(leeresBild);
   const [beispiele, setBeispiele] = useState<Beispiel[]>([]);
   const [urteil, setUrteil] = useState<Urteil | null>(null);
+  const melden = useSimMelden();
   const malt = useRef(false);
   const naechsteId = useRef(1);
 
@@ -69,7 +71,9 @@ export function Zeichnen() {
   }
 
   function raten() {
-    setUrteil(erkenne(beispiele, bild));
+    const u = erkenne(beispiele, bild);
+    setUrteil(u);
+    if (u) melden.erkundet(`Zeichnen: Maschine erkennt »${u.klasse}« (${beispiele.length} Beispiele gelernt)`, "erkannt");
   }
 
   const jeKlasse = FORMEN.map(f => ({ form: f, anzahl: beispiele.filter(b => b.klasse === f).length }));

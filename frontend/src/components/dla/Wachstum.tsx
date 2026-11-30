@@ -8,13 +8,15 @@
  *   Raum      — 3D bis 500 000 Teilchen als drehbare Punktwolke
  *   So geht's — Zeitlupe eines einzelnen Wanderers und Erklärung
  */
-import { useState, type ReactNode } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import type { Farbkarte } from "@/lib/dla/kern";
 import Flaeche from "./Flaeche";
 import Raum from "./Raum";
 import Erklaerung from "./Erklaerung";
 import { SimKopf } from "@/components/SimKopf";
+import { useSimStand } from "@/hooks/useSimStand";
+import { haufenFertig, leererDlaStand, type FertigerHaufen } from "@/lib/dla/sitzung";
 
 const REITER = [
   { id: "flaeche", icon: "🌿", label: "Fläche (2D)" },
@@ -32,6 +34,10 @@ export default function Wachstum({ action, vorgabe }: { action?: ReactNode; vorg
   const [reiter, setReiter] = useState<Reiter>(fest ?? "flaeche");
   // Ein Verlauf für Fläche und Raum
   const [karte, setKarte] = useState<Farbkarte>("ozean");
+  // Sitzungsstand: welche Haufen gewachsen sind (nur mit Sitzung gemeldet)
+  const aktiv = REITER.find(r => r.id === reiter)!;
+  const { aendern } = useSimStand("dla", leererDlaStand, `${aktiv.icon} ${aktiv.label}`);
+  const onFertig = useCallback((h: FertigerHaufen) => aendern(s => haufenFertig(s, h)), [aendern]);
   return (
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">
       <SimKopf titel="🪸 Fraktales Wachstum" action={action}>
@@ -42,8 +48,8 @@ export default function Wachstum({ action, vorgabe }: { action?: ReactNode; vorg
           {REITER.map(r => <button key={r.id} onClick={() => setReiter(r.id)} className={chip(reiter === r.id)}>{r.icon} {r.label}</button>)}
         </div>
       )}
-      {reiter === "flaeche" && <Flaeche karte={karte} setKarte={setKarte} />}
-      {reiter === "raum" && <Raum karte={karte} setKarte={setKarte} />}
+      {reiter === "flaeche" && <Flaeche karte={karte} setKarte={setKarte} onFertig={onFertig} />}
+      {reiter === "raum" && <Raum karte={karte} setKarte={setKarte} onFertig={onFertig} />}
       {reiter === "erklaerung" && <Erklaerung />}
     </div>
   );

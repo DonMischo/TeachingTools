@@ -91,5 +91,6 @@ export function useForschung(schluessel: string) {
   const zuruecksetzen = useCallback(() => setStand(v => ({ ...v, fortschritt: LEERER_FORTSCHRITT })), []);
   const gesehen = useCallback((id: string) => setNeu(n => n.filter(e => e.id !== id)), []);
 
-  return { fortschritt, aendere, zuruecksetzen, neueErfolge: neu, gesehen };
+  // geladen: der Stand gehört schon zu diesem Platz (für den Abgleich mit der Sitzung).
+  return { fortschritt, geladen: stand.fuer === schluessel, aendere, zuruecksetzen, neueErfolge: neu, gesehen };
 }

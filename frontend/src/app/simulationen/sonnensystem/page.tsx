@@ -5,6 +5,9 @@ import { ToolSessionBar } from "@/components/ToolSessionBar";
 import { RequireAccount } from "@/components/RequireAccount";
 import { useAuth } from "@/contexts/AuthContext";
 import { api } from "@/lib/api";
+import { sonnensystemAnsicht } from "@/lib/sonnensystem/sitzung";
+
+const ANSICHT = sonnensystemAnsicht();
 
 export default function SonnensystemPage() {
   const { auth } = useAuth();
@@ -18,7 +21,7 @@ export default function SonnensystemPage() {
   return (
     <RequireAccount icon="🪐" title="Sonnensystem">
       <Sonnensystem
-        action={<ToolSessionBar tool="sonnensystem" title="Sonnensystem" />}
+        action={<ToolSessionBar tool="sonnensystem" title="Sonnensystem" ansicht={ANSICHT} />}
         speicherSchluessel={auth ? `konto-${auth.user_type}-${auth.student?.id ?? auth.teacher?.id ?? 0}` : "geraet"}
         lehrkraft={lehrkraft}
         zugang={code ? { code } : null}
