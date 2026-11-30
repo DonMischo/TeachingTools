@@ -5,6 +5,7 @@ import { ToolSessionBar } from "@/components/ToolSessionBar";
 import { RequireAccount } from "@/components/RequireAccount";
 import { useAuth } from "@/contexts/AuthContext";
 import { api } from "@/lib/api";
+import { leviathanAnsicht } from "@/lib/leviathan/sitzung";
 
 export default function LeviathanPage() {
   const { auth } = useAuth();
@@ -19,7 +20,7 @@ export default function LeviathanPage() {
 
   return (
     <RequireAccount icon="🐋" title="Leviathan">
-      <Leviathan action={<ToolSessionBar tool="leviathan" title="Leviathan" />}
+      <Leviathan action={<ToolSessionBar tool="leviathan" title="Leviathan" ansicht={leviathanAnsicht()} />}
         code={code} lehrkraft={lehrkraft}
         speicherSchluessel={auth ? `konto-${auth.user_type}-${auth.student?.id ?? auth.teacher?.id ?? 0}` : "geraet"} />
     </RequireAccount>

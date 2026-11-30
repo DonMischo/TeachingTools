@@ -18,6 +18,9 @@ import Quellen from "./Quellen";
 import Spiel from "./Spiel";
 import Start from "./Start";
 import { SimKopf } from "@/components/SimKopf";
+import { useMeinStand } from "@/hooks/useMeinStand";
+import { useSimZugang } from "@/contexts/SimSitzungContext";
+import { leviathanAktuell, leviathanStand } from "@/lib/leviathan/sitzung";
 
 const VERSION = 1;
 
@@ -66,6 +69,8 @@ export default function Leviathan({ action, code, lehrkraft = false, speicherSch
 
   const z = stand.fuer === schluessel ? stand.z : null;
   const setZ = useCallback((neu: Zustand | null) => setStand({ fuer: schluessel, z: neu }), [schluessel]);
+  // Lernende melden Stand und Rundenverlauf an die Sitzung (Lehrkräfte haben keinen Zugang).
+  useMeinStand(useSimZugang(), z ? leviathanStand(z) : null, leviathanAktuell(z));
 
   // Die Lehrkraft probiert frei aus; Schüler:innen folgen ihrer Vorgabe, wenn es eine gibt.
   const einst = vorgabe ?? STANDARD_EINSTELLUNGEN;
