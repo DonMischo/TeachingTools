@@ -57,6 +57,19 @@ kern:
       - Sammelt die vorhandenen Erfolge ein (Sonnensystem, Schichtenmodell, Verkehr, Periodensystem)
       - Leitet Erfolge aus dem gespeicherten Fortschritt ab, wo ein Werkzeug keine führt (Algorithmen-Werkstatt, Koordinaten-Lauf, Regel-Labor)
       - Liest nur, schreibt nie; fasst Stände mehrerer Profile eines Geräts zusammen (je Erfolg der beste Wert)
+  - id: tickets
+    name: Tickets
+    kann:
+      - Fehler, Wünsche, Verbesserungen und Fragen melden (/tickets), für jedes Konto; Beschreibung in Markdown, Bereich (wo in TT)
+      - Dringlichkeit dringend, hoch, normal, nice to have; Status offen, in Arbeit, erledigt, abgelehnt (setzt nur ein Admin)
+      - Upvote je Konto (umschaltbar), Sortieren nach Stimmen, Dringlichkeit oder neu, Filter nach Status und Art, Suche
+      - "Admin-Board: Kennzahlen, Kartenraster je Bereich, Schublade zum Pflegen aller Felder, Checkliste mit Fortschritt, Antwort an alle"
+  - id: wiki
+    name: Wiki
+    kann:
+      - Seiten in Markdown nach Kategorie (/wiki), lesen für jedes Konto, schreiben für Lehrkräfte; löschen nur Autor·in oder Admin
+      - Upload als .md (Titel aus der ersten Überschrift) oder .json; gleicher Titel überschreibt
+      - JSON-Vorlage ({"seiten":[{"titel","kategorie","inhalt"}]}) mit Markdown-Beispiel zum Herunterladen, Export je Seite als .md oder .json
 
 aktivitaeten:
   - id: caputh

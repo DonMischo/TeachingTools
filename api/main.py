@@ -137,6 +137,11 @@ app.include_router(slideshow_router.router)
 from .routers import bildpaare as bildpaare_router
 app.include_router(bildpaare_router.router)
 
+from .routers import tickets as tickets_router
+app.include_router(tickets_router.router)
+from .routers import wiki as wiki_router
+app.include_router(wiki_router.router)
+
 HAUS_LOGO_DIR = Path(__file__).parent.parent / "data" / "haeuser"
 HAUS_LOGO_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/uploads/haeuser", StaticFiles(directory=str(HAUS_LOGO_DIR)), name="haus_logos")
@@ -263,6 +268,7 @@ def _run_migrations(db_engine):
         "ALTER TABLE slideshow_items ADD COLUMN IF NOT EXISTS calendar_categories JSON NOT NULL DEFAULT '[]'",
         "ALTER TABLE schreibraum_rooms ADD COLUMN IF NOT EXISTS mode VARCHAR(20) NOT NULL DEFAULT 'next-free-line'",
         "ALTER TABLE students ADD COLUMN IF NOT EXISTS extra_fields JSON NOT NULL DEFAULT '{}'",
+        "ALTER TABLE tickets ADD COLUMN IF NOT EXISTS notizen JSON NOT NULL DEFAULT '[]'",
         "ALTER TABLE quiz_sessions ADD COLUMN IF NOT EXISTS team_mode BOOLEAN NOT NULL DEFAULT FALSE",
         "ALTER TABLE quiz_participants ADD COLUMN IF NOT EXISTS team_id INTEGER REFERENCES quiz_teams(id) ON DELETE SET NULL",
         "ALTER TABLE tool_sessions ADD COLUMN IF NOT EXISTS status VARCHAR(20) NOT NULL DEFAULT 'open'",

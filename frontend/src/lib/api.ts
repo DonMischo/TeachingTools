@@ -1692,6 +1692,20 @@ export type SnapProjectOut = {
 
 export type SnapProjectDetail = SnapProjectOut & { xml: string };
 
+export type TicketArt = "fehler" | "wunsch" | "verbesserung" | "frage";
+export type TicketPrio = "dringend" | "hoch" | "normal" | "nice";
+export type TicketStatus = "offen" | "in_arbeit" | "erledigt" | "abgelehnt";
+export interface TicketIn { art: TicketArt; prio: TicketPrio; titel: string; text: string; bereich: string }
+export interface TicketNotiz { t: string; done: boolean }
+export interface TicketOut extends TicketIn {
+  id: number; status: TicketStatus; autor: string; antwort: string; notizen: TicketNotiz[];
+  stimmen: number; gestimmt: boolean; eigen: boolean; erstellt_am: string; geaendert_am: string;
+}
+export interface WikiSeiteIn { titel: string; kategorie: string; inhalt: string }
+export interface WikiSeiteKurz { slug: string; titel: string; kategorie: string; geaendert_am: string }
+export interface WikiSeiteOut extends WikiSeiteKurz { inhalt: string; autor: string; geaendert_von: string; darf_loeschen: boolean }
+export interface WikiVorlage { seiten: WikiSeiteIn[] }
+
 export const api = {
   // Playhub: Beitrittscode ohne Werkzeugnamen auflösen (siehe api/routers/play.py)
   play: {
@@ -3259,6 +3273,28 @@ export const api = {
     update: (id: number, body: { title?: string; xml?: string; class_id?: number | null }) =>
       apiFetch<SnapProjectDetail>(`snap/${id}`, { method: "PUT", body: JSON.stringify(body) }),
     remove: (id: number) => apiFetch<void>(`snap/${id}`, { method: "DELETE" }),
+  },
+  // Tickets: Fehler, Wünsche, Verbesserungen (siehe api/routers/tickets.py)
+  tickets: {
+    liste: () => apiFetch<TicketOut[]>("tickets"),
+    anlegen: (body: TicketIn) => apiFetch<TicketOut>("tickets", { method: "POST", body: JSON.stringify(body) }),
+    aendern: (id: number, body: TicketIn) => apiFetch<TicketOut>(`tickets/${id}`, { method: "PUT", body: JSON.stringify(body) }),
+    verwalten: (id: number, body: Partial<TicketIn> & { status?: TicketStatus; antwort?: string; notizen?: TicketNotiz[] }) =>
+      apiFetch<TicketOut>(`tickets/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
+    stimme: (id: number) => apiFetch<TicketOut>(`tickets/${id}/stimme`, { method: "POST" }),
+    loeschen: (id: number) => apiFetch<void>(`tickets/${id}`, { method: "DELETE" }),
+  },
+  // Wiki: Markdown-Seiten, JSON-Vorlage (siehe api/routers/wiki.py)
+  wiki: {
+    liste: () => apiFetch<WikiSeiteKurz[]>("wiki"),
+    lesen: (slug: string) => apiFetch<WikiSeiteOut>(`wiki/${encodeURIComponent(slug)}`),
+    vorlage: () => apiFetch<WikiVorlage>("wiki/vorlage"),
+    exportieren: (slug: string) => apiFetch<WikiVorlage>(`wiki/${encodeURIComponent(slug)}/export`),
+    anlegen: (body: WikiSeiteIn) => apiFetch<WikiSeiteOut>("wiki", { method: "POST", body: JSON.stringify(body) }),
+    aendern: (slug: string, body: WikiSeiteIn) =>
+      apiFetch<WikiSeiteOut>(`wiki/${encodeURIComponent(slug)}`, { method: "PUT", body: JSON.stringify(body) }),
+    importieren: (body: WikiVorlage) => apiFetch<WikiSeiteKurz[]>("wiki/import", { method: "POST", body: JSON.stringify(body) }),
+    loeschen: (slug: string) => apiFetch<void>(`wiki/${encodeURIComponent(slug)}`, { method: "DELETE" }),
   },
   apiFetch,
 };

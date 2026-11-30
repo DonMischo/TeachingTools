@@ -37,6 +37,8 @@ Details, Workshop-Instanz und Gestaltungsregeln: [Wiki → Setup](https://github
 - **[Sitzungsmenü](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code#sitzungsmenü)** — Live-Dashboard und Auswertung (CSV, PDF, DOCX) für jedes Werkzeug
 - **[Selbst mitspielen](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code#selbst-mitspielen)** — Lehrkraft spielt mit, ohne in Ranglisten oder Hauspunkten aufzutauchen
 - **[Erfolge](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code#erfolge)** — alle Erfolge aller Werkzeuge auf einer Seite
+- **Tickets** (`/tickets`) — Fehler, Wünsche, Verbesserungen und Fragen melden, Dringlichkeit von dringend bis nice to have, Upvotes; Admins pflegen alles im Board (Bereiche, Checkliste, Antwort)
+- **Wiki** (`/wiki`) — Seiten in Markdown nach Kategorie, Upload als .md oder .json, JSON-Vorlage mit Markdown-Beispiel, Export je Seite
 
 ### 🎮 Aktivitäten
 

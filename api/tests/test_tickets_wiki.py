@@ -1,0 +1,112 @@
+"""Tickets (Anlegen, Stimme, Rechte) und Wiki (Markdown-Seiten, Vorlage, Import)."""
+from api.tests.conftest import auth
+from api.tests.test_maus import als, schueler
+from api.tests.test_maus_ausbau import _zweite_lehrkraft
+
+
+def _ticket(**rest) -> dict:
+    d = {"art": "fehler", "prio": "dringend", "titel": "Knopf fehlt", "text": "Im **Kalender**.", "bereich": "Kalender"}
+    d.update(rest)
+    return d
+
+
+def test_ticket_anlegen_und_stimme_umschalten(client, db, teacher_token):
+    h = auth(teacher_token)
+    t = client.post("/api/tickets", json=_ticket(), headers=h)
+    assert t.status_code == 201, t.text
+    tid = t.json()["id"]
+    assert t.json()["status"] == "offen" and t.json()["eigen"] is True
+
+    client.cookies.clear()
+    ada = schueler(db)
+    r = client.post(f"/api/tickets/{tid}/stimme", headers=als(ada))
+    assert r.json()["stimmen"] == 1 and r.json()["gestimmt"] is True
+    client.cookies.clear()
+    assert client.post(f"/api/tickets/{tid}/stimme", headers=h).json()["stimmen"] == 2
+    client.cookies.clear()
+    r = client.post(f"/api/tickets/{tid}/stimme", headers=als(ada))
+    assert r.json()["stimmen"] == 1 and r.json()["gestimmt"] is False
+
+
+def test_ticket_ungueltig_und_anonym(client, teacher_token):
+    h = auth(teacher_token)
+    assert client.post("/api/tickets", json=_ticket(prio="egal"), headers=h).status_code == 422
+    assert client.post("/api/tickets", json=_ticket(art="x"), headers=h).status_code == 422
+    assert client.post("/api/tickets", json=_ticket(titel="  "), headers=h).status_code == 422
+    client.cookies.clear()
+    assert client.get("/api/tickets").status_code == 401
+
+
+def test_ticket_nur_eigenes_aendern_status_nur_admin(client, db, teacher_token, admin_token):
+    tid = client.post("/api/tickets", json=_ticket(), headers=auth(teacher_token)).json()["id"]
+    client.cookies.clear()
+    bert = _zweite_lehrkraft(db)
+    assert client.put(f"/api/tickets/{tid}", json=_ticket(titel="Fremd"), headers=als(bert, "teacher")).status_code == 403
+    assert client.delete(f"/api/tickets/{tid}", headers=als(bert, "teacher")).status_code == 403
+    client.cookies.clear()
+    assert client.patch(f"/api/tickets/{tid}", json={"status": "erledigt"}, headers=auth(teacher_token)).status_code == 403
+    client.cookies.clear()
+    r = client.patch(f"/api/tickets/{tid}", json={"status": "in_arbeit", "prio": "nice", "antwort": "Schaue ich mir an."},
+                     headers=auth(admin_token))
+    assert r.status_code == 200
+    assert (r.json()["status"], r.json()["prio"], r.json()["antwort"]) == ("in_arbeit", "nice", "Schaue ich mir an.")
+    assert client.delete(f"/api/tickets/{tid}", headers=auth(admin_token)).status_code == 204
+
+
+def test_ticket_mit_stimmen_loeschen(client, teacher_token):
+    h = auth(teacher_token)
+    tid = client.post("/api/tickets", json=_ticket(), headers=h).json()["id"]
+    client.post(f"/api/tickets/{tid}/stimme", headers=h)
+    assert client.delete(f"/api/tickets/{tid}", headers=h).status_code == 204
+    assert client.get("/api/tickets", headers=h).json() == []
+
+
+def test_wiki_anlegen_lesen_aendern(client, db, teacher_token):
+    h = auth(teacher_token)
+    r = client.post("/api/wiki", json={"titel": "Über Größen", "kategorie": "Mathe", "inhalt": "# Hallo"}, headers=h)
+    assert r.status_code == 201, r.text
+    assert r.json()["slug"] == "ueber-groessen"
+    assert client.post("/api/wiki", json={"titel": "Über Größen"}, headers=h).json()["slug"] == "ueber-groessen-2"
+
+    client.cookies.clear()
+    ada = schueler(db)
+    assert client.get("/api/wiki/ueber-groessen", headers=als(ada)).json()["inhalt"] == "# Hallo"
+    assert client.post("/api/wiki", json={"titel": "Schüler"}, headers=als(ada)).status_code == 403
+    assert client.put("/api/wiki/ueber-groessen", json={"titel": "x"}, headers=als(ada)).status_code == 403
+
+    client.cookies.clear()
+    bert = _zweite_lehrkraft(db)
+    r = client.put("/api/wiki/ueber-groessen", json={"titel": "Über Größen", "inhalt": "neu"}, headers=als(bert, "teacher"))
+    assert r.json()["inhalt"] == "neu" and r.json()["darf_loeschen"] is False
+    assert client.delete("/api/wiki/ueber-groessen", headers=als(bert, "teacher")).status_code == 403
+    client.cookies.clear()
+    assert client.delete("/api/wiki/ueber-groessen", headers=h).status_code == 204
+
+
+def test_wiki_vorlage_import_und_export(client, teacher_token):
+    h = auth(teacher_token)
+    vorlage = client.get("/api/wiki/vorlage", headers=h).json()
+    assert "**fett**" in vorlage["seiten"][0]["inhalt"]
+    r = client.post("/api/wiki/import", json=vorlage, headers=h)
+    assert r.status_code == 200 and r.json()[0]["slug"] == "beispielseite"
+    # gleicher Titel überschreibt statt zu verdoppeln
+    vorlage["seiten"][0]["inhalt"] = "anders"
+    client.post("/api/wiki/import", json=vorlage, headers=h)
+    assert len(client.get("/api/wiki", headers=h).json()) == 1
+    export = client.get("/api/wiki/beispielseite/export", headers=h).json()
+    assert export == {"seiten": [{"titel": "Beispielseite", "kategorie": "Anleitungen", "inhalt": "anders"}]}
+    assert client.post("/api/wiki/import", json={"seiten": []}, headers=h).status_code == 422
+
+
+def test_admin_board_pflegt_notizen_und_felder(client, teacher_token, admin_token):
+    client.cookies.clear()
+    tid = client.post("/api/tickets", json=_ticket(), headers=auth(teacher_token)).json()["id"]
+    assert client.patch(f"/api/tickets/{tid}", json={"notizen": []}, headers=auth(teacher_token)).status_code == 403
+    client.cookies.clear()
+    r = client.patch(f"/api/tickets/{tid}", headers=auth(admin_token), json={
+        "bereich": "Simulationen", "art": "verbesserung",
+        "notizen": [{"t": "nachstellen", "done": True}, {"t": "beheben"}]})
+    assert r.status_code == 200, r.text
+    j = r.json()
+    assert (j["bereich"], j["art"], j["titel"]) == ("Simulationen", "verbesserung", "Knopf fehlt")
+    assert j["notizen"] == [{"t": "nachstellen", "done": True}, {"t": "beheben", "done": False}]

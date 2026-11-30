@@ -3198,3 +3198,54 @@ class CurriculumPlan(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
     owner: Mapped["Teacher"] = relationship()
+
+
+class Ticket(Base):
+    """Ticket für Fehler, Wünsche und Verbesserungen an TT. Jedes Konto darf
+    eines anlegen und abstimmen; den Status setzt nur ein Admin."""
+    __tablename__ = "tickets"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    art: Mapped[str] = mapped_column(String(20), nullable=False)        # fehler | wunsch | verbesserung | frage
+    prio: Mapped[str] = mapped_column(String(20), nullable=False)       # dringend | hoch | normal | nice
+    status: Mapped[str] = mapped_column(String(20), nullable=False, server_default="offen", index=True)
+    titel: Mapped[str] = mapped_column(String(200), nullable=False)
+    text: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
+    bereich: Mapped[str] = mapped_column(String(80), nullable=False, server_default="")
+    # »t:<id>« oder »s:<id>«, damit Lehrkräfte und Lernende im selben Feld stehen
+    autor_key: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
+    autor: Mapped[str] = mapped_column(String(120), nullable=False)
+    antwort: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
+    # Admin-Checkliste: [{"t": "…", "done": false}]
+    notizen: Mapped[list] = mapped_column(JSON, nullable=False, default=list, server_default="[]")
+    erstellt_am: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    geaendert_am: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+    stimmen: Mapped[list["TicketStimme"]] = relationship(cascade="all, delete-orphan", passive_deletes=True)
+
+
+class TicketStimme(Base):
+    """Eine Stimme je Konto und Ticket."""
+    __tablename__ = "ticket_stimmen"
+    __table_args__ = (UniqueConstraint("ticket_id", "waehler", name="uq_ticket_stimme"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    ticket_id: Mapped[int] = mapped_column(ForeignKey("tickets.id", ondelete="CASCADE"), nullable=False, index=True)
+    waehler: Mapped[str] = mapped_column(String(20), nullable=False)
+
+
+class WikiSeite(Base):
+    """Wiki-Seite in Markdown. Lesen darf jedes Konto, schreiben jede Lehrkraft;
+    löschen nur, wer sie angelegt hat, oder ein Admin."""
+    __tablename__ = "wiki_seiten"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    slug: Mapped[str] = mapped_column(String(120), unique=True, nullable=False, index=True)
+    titel: Mapped[str] = mapped_column(String(200), nullable=False)
+    kategorie: Mapped[str] = mapped_column(String(80), nullable=False, server_default="")
+    inhalt: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
+    teacher_id: Mapped[int | None] = mapped_column(ForeignKey("teachers.id", ondelete="SET NULL"), nullable=True)
+    autor: Mapped[str] = mapped_column(String(120), nullable=False)
+    geaendert_von: Mapped[str] = mapped_column(String(120), nullable=False, server_default="")
+    erstellt_am: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    geaendert_am: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())

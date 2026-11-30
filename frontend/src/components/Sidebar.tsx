@@ -295,6 +295,16 @@ export function Sidebar({ iconOnly = false }: { iconOnly?: boolean }) {
             <NavIcon name="admin" />
           </Link>
         )}
+        {/* Wiki und Tickets — für alle Konten */}
+        {auth && ([["wiki", "Wiki", "/wiki"], ["tickets", "Tickets", "/tickets"]] as const).map(([name, label, href]) => (
+          <Link key={name} href={href} title={label}
+            className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors
+              ${isActive(href)
+                ? "bg-accent text-accent-fg"
+                : "text-muted hover:bg-surface-hover"}`}>
+            <NavIcon name={name} />
+          </Link>
+        ))}
         {/* Login / user */}
         <button
           suppressHydrationWarning

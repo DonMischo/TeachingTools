@@ -6,7 +6,7 @@ export type NavKey =
   | "home" | "caputh" | "sportundspiele" | "haeuser" | "klassen"
   | "schreibraum" | "barometer" | "auction" | "bingo" | "exit-ticket" | "classroom"
   | "tools" | "aktivitaeten" | "simulationen" | "kalender" | "fragmente" | "erfolge"
-  | "admin" | "punkte" | "user" | "login";
+  | "admin" | "punkte" | "user" | "login" | "tickets" | "wiki";
 
 const ERFOLGE_GLYPH = (
   <svg viewBox="0 0 20 20" fill="none" width="18" height="18">
@@ -23,6 +23,25 @@ const FRAGMENTE_GLYPH = (
     <rect x="7" y="4" width="10" height="12" rx="1.5" fill="currentColor" fillOpacity=".2"
       stroke="currentColor" strokeWidth="1.3" transform="rotate(6 12 10)"/>
     <circle cx="12" cy="5" r="1.4" fill="currentColor"/>
+  </svg>
+);
+
+const TICKETS_GLYPH = (
+  <svg viewBox="0 0 20 20" fill="none" width="18" height="18">
+    <path d="M3 5.5A1.5 1.5 0 014.5 4h11A1.5 1.5 0 0117 5.5V8a2 2 0 000 4v2.5a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 013 14.5V12a2 2 0 000-4V5.5z"
+      fill="currentColor" fillOpacity=".15" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
+    <path d="M12.5 4.5v11" stroke="currentColor" strokeWidth="1.1" strokeDasharray="1.4 1.4"/>
+    <path d="M6 8h4M6 11h3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
+  </svg>
+);
+
+const WIKI_GLYPH = (
+  <svg viewBox="0 0 20 20" fill="none" width="18" height="18">
+    <path d="M10 5.2C8.4 4 6 3.6 3 4v11.5c3-.4 5.4 0 7 1.2 1.6-1.2 4-1.6 7-1.2V4c-3-.4-5.4 0-7 1.2z"
+      fill="currentColor" fillOpacity=".15" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round"/>
+    <path d="M10 5.2v11.5" stroke="currentColor" strokeWidth="1.2"/>
+    <path d="M5 7.5c1.3-.1 2.4.1 3.3.5M5 10.3c1.3-.1 2.4.1 3.3.5M11.7 8c.9-.4 2-.6 3.3-.5M11.7 10.8c.9-.4 2-.6 3.3-.5"
+      stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
   </svg>
 );
 
@@ -334,6 +353,8 @@ const FANTASY: Record<NavKey, React.ReactElement> = {
   ),
   fragmente: FRAGMENTE_GLYPH,
   erfolge: ERFOLGE_GLYPH,
+  tickets: TICKETS_GLYPH,
+  wiki: WIKI_GLYPH,
 };
 
 /* ── Cyberpunk SVG icons (angular, circuit feel) ────────────────────────── */
@@ -467,6 +488,8 @@ const CYBER: Record<NavKey, React.ReactElement> = {
   </svg>,
   fragmente: FRAGMENTE_GLYPH,
   erfolge: ERFOLGE_GLYPH,
+  tickets: TICKETS_GLYPH,
+  wiki: WIKI_GLYPH,
 };
 
 /* ── Emoji fallback set ─────────────────────────────────────────────────── */
@@ -488,6 +511,8 @@ const EMOJI: Record<NavKey, string> = {
   kalender:       "📅",
   fragmente:      "🗂️",
   erfolge:        "🏅",
+  tickets:        "🎫",
+  wiki:           "📖",
   admin:          "🧙",
   punkte:         "⭐",
   user:           "👤",
