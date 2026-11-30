@@ -255,10 +255,12 @@ simulationen:
       - Formeln umstellen (F = m·a, p = F/A)
       - Reaktionsgleichungen ausgleichen mit Ionen, Kernteilchen, Oxidationszahlen, Oktett-Hinweis
       - Rechenweg wie im Heft, LaTeX-Eingabe
+      - "Sitzungsstand fürs Dashboard: gelöste Aufgaben je Modus (Rechnen-Zeichen, Auffüllen, Gleichung, Formel, Reaktion) mit Schrittzahl im Verlauf"
   - id: abacus
     name: Abakus
     kann:
       - Rechenrahmen, Modus »Alle gleich« oder »Stellenwert«
+      - "Sitzungsstand fürs Dashboard: gelegte Zahlen im Verlauf je Person (nur Erkunden, keine Punkte)"
   - id: bildformate
     name: Bildformate
     kann:
@@ -894,6 +896,7 @@ simulationen:
       - Umrechner mit »Komma wandert« und Bruch bei der Zeit
       - Alltagsbeispiele auf einer logarithmischen Achse
       - Länge · Fläche · Volumen — Strecke, Quadrat, Würfel füllen sich; Umrechnungszahl hoch 1, 2, 3
+      - "Sitzungsstand fürs Dashboard: angesehene Größen (Matrix) und ausprobierte Umrechnungen im Verlauf (nur Erkunden, keine Punkte)"
   - id: rechenzeichen
     name: Rechenzeichen
     faehigkeiten: {use: [true, true]}
@@ -902,6 +905,7 @@ simulationen:
       - ² ³ √ als Quadrat, Würfel und Suche nach der Quadratseite
       - < > ≤ ≥ an Säulen und Zahlenstrahl
       - ∫ als Streifensumme und f′ als Tangentensteigung mit Sekante
+      - "Sitzungsstand fürs Dashboard: angesehene Zeichen (Matrix) im Verlauf (nur Erkunden, keine Punkte)"
   - id: prozent
     name: Prozent- und Zinsrechnung
     faehigkeiten: {use: [true, true]}
@@ -917,6 +921,7 @@ simulationen:
       - "Saftbar: Schorle auf Prozent mischen (Saft, Nektar, Wasser), verdünnen und verstärken"
       - "Handy-Check: Barzahlung, 0 %-Finanzierung, Ratenkauf, Vertrag mit Kleingedrucktem und Kontoverlauf"
       - "Mein Kiosk: acht Wochen Kalkulation mit Aufschlag, Mehrwertsteuer, Mengenrabatt, Verderb und Ereignissen; 600 Schüler·innen kaufen per Kaufwahrscheinlichkeit, Eröffnungsandrang, Ruf aus Kundenzufriedenheit mit Sternen und Kommentaren"
+      - "Sitzungsstand fürs Dashboard: Sachaufgaben je Art (Matrix, Trefferquote), Handy-Check-Fälle, Bestwerte aller vier Spiele, Rangliste Prozent-Blitz; Verlauf je Person"
   - id: dreiecke
     name: Dreiecke
     faehigkeiten: {use: [true, true]}
@@ -1020,6 +1025,7 @@ simulationen:
       - "Zählwerk-Rennen: Antwort durch Drehen der Walzen, Übertrag auf Wunsch automatisch und Walze für Walze"
       - "Zählwerk-Rennen auf Zeit oder mit fester Aufgabenzahl; im Zehnersystem Schritte in Stellenwerten (+ 1 H) bis 1 000, 1 Million oder 1 Milliarde"
       - "Geheimbotschaft: Code direkt an Anwesende derselben Sitzung schicken, Empfänger nimmt an, höchstens eine Botschaft je 3 Minuten"
+      - "Sitzungsstand fürs Dashboard: Übungen je Art (Matrix, Trefferquote), geknackte Geheimbotschaften, Bestwerte Bit-Fall und Zählwerk-Rennen; Verlauf je Person"
   - id: zahlenbereiche
     name: Zahlenbereiche
     faehigkeiten: {use: [true, true]}
@@ -1031,6 +1037,7 @@ simulationen:
       - "Steckbriefe mit Eigenschaften und Beispielen, Erweiterungsleiter, Abgeschlossenheit mit Gegenbeispielen"
       - "Spiel Zahlen-Detektiv: alle zutreffenden Bereiche antippen, 10 Zahlen oder 60 s, drei Stufen, Rekord"
       - "Spiel Zahlenregen: passende Zahlen mit dem Korb fangen, wechselnde Ziele, drei Herzen"
+      - "Sitzungsstand fürs Dashboard: Einsortieren und Detektiv-Zahlen (Matrix, Trefferquote), Bestwerte beider Spiele, eigene Zahlen im Verlauf"
   - id: brueche
     name: Brüche
     faehigkeiten: {use: [true, true]}
@@ -1042,6 +1049,7 @@ simulationen:
       - "Bruchteile von Größen vorwärts und rückwärts mit Sachaufgaben"
       - "Bruch ↔ Dezimalzahl über 10/100/1000 und die Stellenwerttafel, periodische Dezimalzahlen"
       - "Wichtige Brüche mit Dezimalzahl und Prozent, Spiel Bruch-Memory"
+      - "Sitzungsstand fürs Dashboard: Üben je Rechenart und Bruchteile (Matrix, Trefferquote), geschafftes Memory; Verlauf je Person"
   - id: lgs
     name: Lineare Gleichungssysteme
     faehigkeiten: {use: [true, true]}
@@ -1070,6 +1078,7 @@ simulationen:
       - "Rechenketten mit Bögen, Zerlegung in Zehner (Übertrag) und Einer, Division mit Probe"
       - "Üben auf Karopapier: eine Ziffer je Kästchen, Übertragskreise, Zwischenschritte, Prüfen je Kästchen"
       - "Spiel Fehlerdetektiv: falsche Ziffer finden, Fehler wird erklärt"
+      - "Sitzungsstand fürs Dashboard: Karopapier-Aufgaben je Rechenart mit Versuchen (eingetragene Lösung zählt nicht), Fehlerdetektiv-Fälle und Bestwert; Verlauf je Person"
   - id: farbmodelle
     name: Farbmodelle
     faehigkeiten: {use: [true, true]}
@@ -1086,6 +1095,7 @@ simulationen:
       - Vertauschungsgesetz am Rechenzug
       - Stufenzahlen und Kommaverschiebung an der Stellenwerttafel
       - Schrittweise lösen, Aufgaben würfeln, eigene Terme, Punktestand
+      - "Sitzungsstand fürs Dashboard: Ergebnisse im Obstkorb und bei den Stufenzahlen (Matrix, Trefferquote); Verlauf je Person"
 
 tools:
   - id: schreibraum
