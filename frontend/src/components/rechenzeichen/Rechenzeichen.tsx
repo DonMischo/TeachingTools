@@ -8,15 +8,16 @@
  * Quadrat, < und > vergleichen, ≤ und ≥ markieren Zahlen auf dem Zahlenstrahl.
  * Für die Oberstufe: ∫ als Summe dünner Streifen, f′ als Steigung der Tangente.
  */
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import { AbspielKnopf, Dinge, Regler, Wuerfel, feld, useZaehler, wuerfelMass } from "@/components/groessen/bausteine";
 import { Ableitung, Integral } from "./Analysis";
 import { SimKopf } from "@/components/SimKopf";
+import { useStandMelden } from "@/hooks/useSimStand";
 
-type Id = "plus" | "minus" | "mal" | "geteilt" | "quadrat" | "hoch3" | "wurzel" | "vergleich" | "zahlenstrahl" | "integral" | "ableitung";
+export type Id = "plus" | "minus" | "mal" | "geteilt" | "quadrat" | "hoch3" | "wurzel" | "vergleich" | "zahlenstrahl" | "integral" | "ableitung";
 
-const ZEICHEN: { id: Id; zeichen: string; name: string }[] = [
+export const ZEICHEN: { id: Id; zeichen: string; name: string }[] = [
   { id: "plus", zeichen: "+", name: "plus" },
   { id: "minus", zeichen: "−", name: "minus" },
   { id: "mal", zeichen: "·", name: "mal" },
@@ -360,6 +361,9 @@ export default function Rechenzeichen({ action, vorgabe }: { action?: ReactNode;
   const festerReiter = wahl(vorgabe, "reiter", ZEICHEN.map(x => x.id));
   const [id, setId] = useState<Id>(festerReiter ?? "plus");
   const z = ZEICHEN.find(x => x.id === id)!;
+  // Sitzung: nur Erkunden — welches Zeichen angesehen wurde
+  const { melden } = useStandMelden("rechenzeichen", `${z.zeichen} — ${z.name}`);
+  useEffect(() => { melden.erkundet(`Angesehen: ${z.zeichen} (${z.name})`, `zeichen-${z.id}`); }, [z, melden]);
   return (
     <div className="page">
       <SimKopf titel="➗ Rechenzeichen" action={action}>
