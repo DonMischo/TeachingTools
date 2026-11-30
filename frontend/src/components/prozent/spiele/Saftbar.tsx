@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ZUTATEN, bewerte, erzeugeBestellung, mischung, rechenweg, type Bestellung, type Stufe, type Urteil, type ZutatId } from "@/lib/saftbar";
 import { euro, z } from "@/lib/prozent";
+import { useSimMelden } from "@/hooks/useSimStand";
 
 const GAESTE = 6;
 const RATE = 60; // ml pro Sekunde beim Gedrückthalten
@@ -61,6 +62,7 @@ export default function Saftbar() {
   const [kasse, setKasse] = useState({ geld: 0, sterne: 0 });
   const [best, setBest] = useState(0);
   const [ueber, setUeber] = useState(false);
+  const melden = useSimMelden();
   const letzte = useRef(0);
   const teileRef = useRef(teile);
   const setzeTeile = (t: Partial<Record<ZutatId, number>>) => { teileRef.current = t; setTeile(t); };
@@ -103,6 +105,7 @@ export default function Saftbar() {
   };
   const weiter = () => {
     if (nr >= GAESTE) {
+      melden.gespielt("saft", kasse.sterne, `Saftbar (Stufe ${stufe}): ${kasse.sterne} Sterne, ${euro(kasse.geld)} eingenommen`);
       if (stufe && kasse.sterne > liesBest(stufe)) { schreibBest(stufe, kasse.sterne); setBest(kasse.sterne); }
       setNr(GAESTE + 1);
       return;

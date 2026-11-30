@@ -17,6 +17,7 @@ import Zinsen from "./Zinsen";
 import Ueben from "./Ueben";
 import Spiele from "./Spiele";
 import { SimKopf } from "@/components/SimKopf";
+import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
 
 const BLAETTER = [
   { id: "anschauen", icon: "👀", label: "Anschauen" },
@@ -41,7 +42,10 @@ export default function Prozent({ action, vorgabe }: { action?: ReactNode; vorga
   // Station mit festem Reiter: ohne Reiterleiste, wie es der TaskCrawler verspricht.
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "anschauen");
+  const b = BLAETTER.find(x => x.id === blatt)!;
+  const { melden } = useStandMelden("prozent", `${b.icon} ${b.label}`);
   return (
+    <SimMelden.Provider value={melden}>
     <div className="page">
       <SimKopf titel="💯 Prozent- und Zinsrechnung" action={action}>
         Prozente sehen (Kreis, Streifen, Hunderterfeld), mit dem Dreisatz rechnen, im Kopf rechnen lernen,
@@ -61,5 +65,6 @@ export default function Prozent({ action, vorgabe }: { action?: ReactNode; vorga
 
       {INHALT[blatt]()}
     </div>
+    </SimMelden.Provider>
   );
 }

@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { BLITZ, blitzWertung, erzeugeRunde, type Runde } from "@/lib/prozent";
 import { FARBE, HunderterBild, KreisBild } from "./bilder";
 import { Chips } from "./ui";
+import { useSimMelden } from "@/hooks/useSimStand";
 
 const DAUER = 60, STRAFE = 3;
 const SCHLUESSEL = "hp_prozent_blitz_best";
@@ -56,6 +57,7 @@ export default function Spiel() {
   const [fehler, setFehler] = useState<Fehler[]>([]);
   const [rueck, setRueck] = useState<{ ok: boolean; text: string; plus: number; schnell: boolean } | null>(null);
   const [best, setBest] = useState(0);
+  const melden = useSimMelden();
   const ende = useRef(0);
   // seit wann die Antworten anklickbar sind, und wie oft in Folge vorschnell geklickt wurde
   const gezeigt = useRef(0);
@@ -80,6 +82,9 @@ export default function Spiel() {
     if (phase !== "ende") return;
     if (punkte > liesBest()) { schreibBest(punkte); setBest(punkte); }
   }, [phase, punkte]);
+  useEffect(() => {
+    if (phase === "ende") melden.gespielt("blitz", punkte, `Prozent-Blitz: ${punkte} Punkte, ${stat.richtig}/${stat.gesamt} richtig`);
+  }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const starte = () => {
     ende.current = Date.now() + DAUER * 1000;

@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AUFGABEN_ARTEN, erzeugeAufgabe, pruefe, type Aufgabe, type AufgabenArt, type Stufe } from "@/lib/prozent";
 import { LEER, zaehle } from "./ui";
+import { useSimMelden } from "@/hooks/useSimStand";
 
 const STUFEN = [
   { id: 1, label: "⭐ leicht" },
@@ -27,6 +28,7 @@ export default function Ueben() {
   const [gezaehlt, setGezaehlt] = useState(false);
   const [weg, setWeg] = useState(false);
   const [punkte, setPunkte] = useState(LEER);
+  const melden = useSimMelden();
   const [blatt, setBlatt] = useState<Aufgabe[] | null>(null);
 
   const neu = (a = arten, s = stufe) => {
@@ -45,7 +47,11 @@ export default function Ueben() {
     const r = pruefe(aufgabe, eingabe);
     if (r === null) { setUrteil(null); return; }
     setUrteil(r);
-    if (!gezaehlt && !weg) { setPunkte(p => zaehle(p, r)); setGezaehlt(true); }
+    if (!gezaehlt && !weg) {
+      setPunkte(p => zaehle(p, r)); setGezaehlt(true);
+      const ziel = `${String(aufgabe.loesung).replace(".", ",")} ${aufgabe.einheit}`.trim();
+      melden.geloest(aufgabe.art, r, `${aufgabe.text} → ${eingabe.trim()} ${r ? "✓" : `✗ (richtig: ${ziel})`}`);
+    }
   };
 
   return (

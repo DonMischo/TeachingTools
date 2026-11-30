@@ -5,7 +5,8 @@
  * nachrechnen (Gesamtkosten, Aufpreis in %), dann die Auflösung mit Konto über
  * drei Jahre. Fünf Fälle je Runde.
  */
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import { MONATE, PREISFALL, SIM_ONLY, bestes, erzeugeFall, kontoVerlauf, warten, type Auswertung } from "@/lib/handy";
 import { euro, leseZahl, z } from "@/lib/prozent";
 
@@ -43,6 +44,10 @@ export default function HandyCheck() {
   const [eingabe, setEingabe] = useState({ kosten: "", prozent: "" });
   const [punkte, setPunkte] = useState(0);
   const [rechnung, setRechnung] = useState<{ kosten: boolean; prozent: boolean } | null>(null);
+  const melden = useSimMelden();
+  useEffect(() => {
+    if (nr > FAELLE) melden.gespielt("handy", punkte, `Handy-Check: ${punkte} von ${FAELLE * 5} Punkten`);
+  }, [nr]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const neuerFall = () => {
     setFall(erzeugeFall()); setOffen(new Set()); setGewaehlt(null); setSchritt("wahl");
@@ -84,6 +89,7 @@ export default function HandyCheck() {
     const k = leseZahl(eingabe.kosten), p = leseZahl(eingabe.prozent);
     const r = { kosten: k !== null && Math.abs(k - wahl.kosten) <= 1, prozent: p !== null && Math.abs(p - wahl.aufpreisProzent) <= 0.6 };
     setRechnung(r);
+    melden.geloest("handyfall", wahl === top, `Handy-Check Fall ${nr}: ${wahl === top ? "günstigstes Angebot ✓" : wahl.machbar ? "machbar, aber nicht das günstigste ✗" : "nicht leistbar ✗"}, Kosten ${r.kosten ? "✓" : "✗"}, Aufpreis-% ${r.prozent ? "✓" : "✗"}`);
     setPunkte(x => x + (wahl === top ? 3 : wahl.machbar ? 1 : 0) + (r.kosten ? 1 : 0) + (r.prozent ? 1 : 0));
     setSchritt("aufloesung");
   };

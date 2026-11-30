@@ -12,6 +12,7 @@ import {
   type Ereignis, type Lager, type Plan, type ProduktId, type Wochenbericht,
 } from "@/lib/kiosk";
 import { euro, z } from "@/lib/prozent";
+import { useSimMelden } from "@/hooks/useSimStand";
 
 const SCHLUESSEL = "hp_prozent_kiosk_best";
 const liesBest = () => { try { return Number(localStorage.getItem(SCHLUESSEL)) || 0; } catch { return 0; } };
@@ -155,6 +156,7 @@ export default function Kiosk() {
   const [rueckblick, setRueckblick] = useState(false);
   const [kalk, setKalk] = useState<ProduktId | null>(null);
   const [best, setBest] = useState(0);
+  const melden = useSimMelden();
 
   const starte = () => {
     setWoche(1); setKasse(START_KASSE); setKassen([START_KASSE]); setPlan(leererPlan()); setLager(leeresLager());
@@ -211,6 +213,7 @@ export default function Kiosk() {
   };
   const naechste = () => {
     if (woche >= WOCHEN) {
+      melden.gespielt("kiosk", Math.round(kasse - START_KASSE), `Mein Kiosk: Endkasse ${euro(kasse)} (Gewinn ${euro(kasse - START_KASSE)})`);
       if (kasse > liesBest()) { schreibBest(kasse); setBest(kasse); }
       setWoche(WOCHEN + 1);
       return;
