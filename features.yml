@@ -747,6 +747,7 @@ simulationen:
       - LTB, der Pinguin-Begleiter mit Begrüßung und Sicherheitstipps; fragen mit L oder Klick auf ihn (Tipp passend zum Ort)
       - Zeitraffer ×2/×5/×10 oder stufenlos bis ×10 (Lehrkraft für alle)
       - Müll aufheben und einwerfen für Punkte und Karma (nie auf der Fahrbahn bücken)
+      - Sitzungs-Dashboard: Führerschein, Pflicht- und alle Aufträge (Matrix), schwere Verstöße, Karma, sichere Querungen, Erfolge; Verlauf mit Aufträgen, Erfolgen und schweren Verstößen
   - id: tippen
     name: Tippen (10-Finger-Trainer)
     faehigkeiten: {use: [true, true], host: [true, false], upload: [true, false]}
@@ -832,6 +833,7 @@ simulationen:
       - In einer Sitzung Morse, Fax, Anruf, Pager und SMS an andere schicken und beantworten; gemeinsame Höhlenwand zum Malen und Raten (auch an TaskCrawler-Stationen mit allen aus derselben TaskCrawler-Sitzung)
       - Fortschritt am Server je Konto bzw. Gast (wie TaskCrawler), offline im Browser
       - TaskCrawler-Station bzw. Link ?station= öffnet eine gewählte Station des Zeitstrahls
+      - Sitzungs-Dashboard: Stationen (Matrix), gelöste Demos, Rekorde und Erfolge je Lernendem, Rangliste nach Stationen, Verlauf
   - id: klikk
     name: Klikk
     faehigkeiten: {use: [true, true]}
@@ -870,6 +872,7 @@ simulationen:
       - Spiele-Apps machen beim Wiederöffnen dort weiter, wo man sie verlassen hat (auch mitten im Kampf); Mitteilungen blenden nach 2 Sekunden aus und bleiben auf dem Startbildschirm
       - Elemon-Duelle gegen Mitschüler·innen derselben Sitzung (Herausforderung stellen/annehmen, Züge verdeckt bis beide gezogen haben)
       - Live-Werbeauktion der Klasse mit anonymen Profilen, Firmenrollen, verdeckten Geboten und Auswertung (Lehrkraft leitet)
+      - Sitzungs-Dashboard: Wo in der Woche, Entscheidungen, Nicht reagiert, Nachrichten an Jonas, Challenges, Faktenchecks, Hausaufgaben, Handyzeit; Verlauf mit den gewählten Antworten (neutral, ohne Freitext)
   - id: groessen
     name: Größen & Einheiten
     faehigkeiten: {use: [true, true]}
