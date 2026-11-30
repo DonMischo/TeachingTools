@@ -116,7 +116,8 @@ function Stoffwahl({ wert, setze }: { wert: string; setze: (id: string) => void 
   );
 }
 
-export default function Teilchenmodell() {
+/** `onVersuch`: welcher Versuch gerade aufgebaut ist, für den Sitzungsstand. */
+export default function Teilchenmodell({ onVersuch }: { onVersuch?: (text: string) => void } = {}) {
   const [modus, setModus] = useState<Modus>("zustand");
   const [a, setA] = useState("h2o");
   const [b, setB] = useState("oel");
@@ -163,6 +164,17 @@ export default function Teilchenmodell() {
     setTakt(t => t + 1);
   };
   useEffect(neu, [modus, a, b, rid, tid, did]);
+  const versuchRef = useRef(onVersuch);
+  useEffect(() => { versuchRef.current = onVersuch; });
+  useEffect(() => {
+    const stoff = (id: string) => AUSWAHL.find(x => x.id === id)?.name ?? id;
+    versuchRef.current?.(modus === "zustand" ? `Aggregatzustand: ${stoff(a)}`
+      : modus === "mischen" ? `Mischen: ${stoff(a)} + ${stoff(b)}`
+      : modus === "trennen" ? `Trennen: ${trennung.titel}`
+      : modus === "diffusion" ? `Diffusion: ${diffusion.titel}`
+      : `Reaktion: ${reaktion.titel} (${reaktion.gleichung})`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [modus, a, b, rid, tid, did]);
   useEffect(() => { if (sz.current) sz.current.T = T; }, [T]);
 
   useEffect(() => {

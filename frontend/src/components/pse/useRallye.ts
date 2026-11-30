@@ -17,6 +17,8 @@ import {
 import {
   istRichtig, naechsteAufgabe, punkteFuer, RUNDE, urteil, type Aufgabe, type Bereich,
 } from "@/lib/pse/rallye";
+import type { RallyeEreignis } from "@/lib/pse/sitzung";
+import { PSE } from "@/lib/pse/elemente";
 
 export type Rueckmeldung = { z: number; richtig: boolean } | null;
 
@@ -41,7 +43,10 @@ export interface Rallye {
   aufgeben: () => void;
 }
 
-export function useRallye(): Rallye {
+/** `melde`: Antworten, Aufgeben und Rundenende für den Sitzungsstand (lib/pse/sitzung.ts). */
+export function useRallye(melde?: (e: RallyeEreignis) => void): Rallye {
+  const meldeRef = useRef(melde);
+  useEffect(() => { meldeRef.current = melde; });
   const [bereich, setBereichRoh] = useState<Bereich>("schule");
   const [stand, setStand] = useState<Stand>(LEERER_STAND);
   const [geladen, setGeladen] = useState(false);
@@ -85,6 +90,8 @@ export function useRallye(): Rallye {
 
   const antworte = useCallback((z: number) => {
     if (!aufgabe || geloest || ergebnis) return;
+    const element = PSE.find(e => e.z === z)?.name ?? String(z);
+    meldeRef.current?.({ art: "antwort", aufgabe: aufgabe.art, frage: aufgabe.frage, element, ok: istRichtig(aufgabe, z) });
     if (!istRichtig(aufgabe, z)) {
       setVersuche(v => v + 1);
       setRueckmeldung({ z, richtig: false });
@@ -118,11 +125,18 @@ export function useRallye(): Rallye {
   /** Aufgeben zeigt die Lösung, bringt aber keinen Punkt. */
   const aufgeben = useCallback(() => {
     if (!aufgabe || geloest) return;
+    meldeRef.current?.({ art: "aufgegeben", aufgabe: aufgabe.art, frage: aufgabe.frage });
     setGeloest(true);
     setRueckmeldung(null);
     setVersuche(v => v + 1);
     setStand(s => ({ ...s, serieJetzt: 0 }));
   }, [aufgabe, geloest]);
+
+  // Rundenende einmal melden — nicht im State-Updater, den StrictMode doppelt aufruft.
+  useEffect(() => {
+    if (ergebnis) meldeRef.current?.({ art: "runde", bereich, punkte: ergebnis.punkte, sterne: ergebnis.sterne, erfolge: ergebnis.erfolge.map(e => e.id) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ergebnis]);
 
   return {
     aufgabe, nummer, punkte, versuche, rueckmeldung, geloest, ergebnis,

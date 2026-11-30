@@ -10,12 +10,14 @@
  * Die ersten beiden Reiter sind dieselben Bauteile wie im Reiter
  * »Atommodelle« des Periodensystems; dort bleibt alles, wie es war.
  */
-import { useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { KATEGORIEN, PSE, pseNummer, suche, type PseElement } from "@/lib/pse/elemente";
 import Atommodelle from "@/components/pse/Atommodelle";
 import LewisLabor from "./LewisLabor";
 import Teilchenmodell from "./Teilchenmodell";
 import { SimKopf } from "@/components/SimKopf";
+import { useSimStand } from "@/hooks/useSimStand";
+import { atomEreignis, leererAtomStand, type AtomEreignis } from "@/lib/atome/sitzung";
 
 type Reiter = "atom" | "bindung" | "lewis" | "teilchen";
 
@@ -58,6 +60,13 @@ export default function Atomwerkstatt({ action }: { action?: ReactNode }) {
   // Bor ist der rote Faden der Atommodelle.
   const [e, setE] = useState<PseElement>(pseNummer(5)!);
   const info = REITER.find(r => r[0] === reiter)!;
+  // Sitzungsstand: Reiter, angesehene Atommodelle, gebaute Moleküle, Teilchen-Versuche
+  const zeigtElement = reiter === "atom" || reiter === "bindung";
+  const { aendern } = useSimStand("atommodelle", leererAtomStand, `${info[1]}${zeigtElement ? `: ${e.name}` : ""}`);
+  const melde = useCallback((ev: AtomEreignis) => aendern(s => atomEreignis(s, ev)), [aendern]);
+  const versuch = useCallback((text: string) => melde({ art: "versuch", text }), [melde]);
+  useEffect(() => { melde({ art: "reiter", id: reiter }); }, [reiter, melde]);
+  useEffect(() => { if (reiter === "atom") melde({ art: "element", z: e.z, name: e.name }); }, [reiter, e, melde]);
 
   return (
     <div className="flex flex-col gap-4 p-4 sm:p-6 max-w-[var(--seite-breite)] mx-auto w-full">
@@ -82,8 +91,8 @@ export default function Atomwerkstatt({ action }: { action?: ReactNode }) {
       {reiter === "bindung" && (
         <div className="w-full max-w-[640px]"><Atommodelle e={e} onWahl={setE} blickFest="bindung" /></div>
       )}
-      {reiter === "lewis" && <LewisLabor />}
-      {reiter === "teilchen" && <Teilchenmodell />}
+      {reiter === "lewis" && <LewisLabor onEreignis={melde} />}
+      {reiter === "teilchen" && <Teilchenmodell onVersuch={versuch} />}
     </div>
   );
 }

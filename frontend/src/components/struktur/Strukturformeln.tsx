@@ -6,26 +6,17 @@
  * der Code hier ist eigener, die Idee dieselbe: Name rein, Bild raus, mit
  * den Schaltern, die der Unterricht braucht.
  */
-import { lazy, Suspense, useMemo, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ausName } from "@/lib/struktur/iupac";
 import { formelTief, molareMasse, summenformel } from "@/lib/struktur/molekuel";
 import { text as vorgabeText, type Vorgabe } from "@/lib/vorgabe";
 import Formelbild, { STANDARD, type Optionen } from "./Formelbild";
 import { SimKopf } from "@/components/SimKopf";
+import { useSimStand } from "@/hooks/useSimStand";
+import { BEISPIELE, formelGezeichnet, leererStrukturStand } from "@/lib/struktur/sitzung";
 
 // three.js ist groß — das Modell wird erst geladen, wenn jemand auf 3D schaltet.
 const Raumbild = lazy(() => import("./Raumbild"));
-
-/** Beispiele nach Stoffgruppe — der Weg durch die Organik der Mittelstufe. */
-const BEISPIELE: { gruppe: string; namen: string[] }[] = [
-  { gruppe: "Alkane", namen: ["Methan", "Propan", "Octan", "2,3-Dimethylbutan", "Cyclohexan"] },
-  { gruppe: "Alkene und Alkine", namen: ["Ethen", "Prop-2-en", "Buta-1,3-dien", "Ethin", "3-Methylbut-1-in"] },
-  { gruppe: "Halogenalkane", namen: ["2-Chlorpropan", "1,2-Dibromcyclohexan", "1-Chlor-3-Iodpropan"] },
-  { gruppe: "Alkohole", namen: ["Methanol", "Ethanol", "Propan-2-ol", "Glycerin"] },
-  { gruppe: "Aldehyde und Ketone", namen: ["Methanal", "Pentanal", "Aceton", "Butan-2-on"] },
-  { gruppe: "Säuren und Ester", namen: ["Ameisensäure", "Essigsäure", "Butansäure", "Butansäurepropylester"] },
-  { gruppe: "Aromaten und Amine", namen: ["Benzol", "Phenol", "Toluol", "Methanamin"] },
-];
 
 /** Ein Schalter zum Anhaken. */
 function Haken({ an, setzen, children }: { an: boolean; setzen: (b: boolean) => void; children: ReactNode }) {
@@ -44,6 +35,21 @@ export default function Strukturformeln({ action, vorgabe }: { action?: ReactNod
   const bildRef = useRef<HTMLDivElement>(null);
 
   const ergebnis = useMemo(() => ausName(eingabe), [eingabe]);
+
+  // Sitzungsstand: was gezeichnet wurde. Erst melden, wenn 1,5 s nicht mehr getippt wurde;
+  // die Startformel zählt erst, wenn jemand etwas eingibt.
+  const { aendern: melde } = useSimStand("strukturformeln", leererStrukturStand,
+    `${ergebnis.ok ? ergebnis.name : eingabe}`.slice(0, 120));
+  const quelle = useRef<"start" | "tippen" | "beispiel">("start");
+  useEffect(() => {
+    if (quelle.current === "start") return;
+    const beispiel = quelle.current === "beispiel";
+    const r = ergebnis;
+    const t = setTimeout(() => melde(s => formelGezeichnet(s, {
+      name: eingabe, ok: r.ok, formel: r.ok ? formelTief(summenformel(r.m)) : undefined, beispiel,
+    })), beispiel ? 0 : 1500);
+    return () => clearTimeout(t);
+  }, [eingabe, ergebnis, melde]);
 
   const herunterladen = () => {
     const svg = bildRef.current?.querySelector("svg");
@@ -81,7 +87,7 @@ export default function Strukturformeln({ action, vorgabe }: { action?: ReactNod
       <div className="flex flex-wrap gap-2 items-center">
         <input
           value={eingabe}
-          onChange={e => setEingabe(e.target.value)}
+          onChange={e => { quelle.current = "tippen"; setEingabe(e.target.value); }}
           placeholder="z. B. 2,3-Dimethylbutan"
           spellCheck={false}
           aria-label="Name der Verbindung"
@@ -183,7 +189,7 @@ export default function Strukturformeln({ action, vorgabe }: { action?: ReactNod
                   <div className="text-xs text-muted mb-1">{g.gruppe}</div>
                   <div className="flex flex-wrap gap-1">
                     {g.namen.map(n => (
-                      <button key={n} onClick={() => setEingabe(n)}
+                      <button key={n} onClick={() => { quelle.current = "beispiel"; setEingabe(n); }}
                         className={`px-2 py-0.5 rounded-lg border text-xs ${
                           eingabe === n ? "border-accent text-fg" : "border-line text-muted hover:text-fg"}`}>
                         {n}

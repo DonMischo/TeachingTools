@@ -18,6 +18,8 @@ import Atommodelle from "./Atommodelle";
 import { useRallye } from "./useRallye";
 import { elementeIm } from "@/lib/pse/rallye";
 import { SimKopf } from "@/components/SimKopf";
+import { useSimStand } from "@/hooks/useSimStand";
+import { elementAngesehen, leererPseStand, rallyeEreignis, type RallyeEreignis } from "@/lib/pse/sitzung";
 
 /** Die drei Reiter: nachschlagen, Modelle bauen, Rallye spielen. */
 type Modus = "nachschlagen" | "modelle" | "rallye";
@@ -130,11 +132,18 @@ export default function Periodensystem({ action, vorgabe, nur }: {
   nur?: Modus;
 }) {
   const [modus, setModus] = useState<Modus>(nur ?? "nachschlagen");
-  const rallye = useRallye();
   const [gewaehlt, setGewaehlt] = useState<PseElement | null>(() => {
     const wunsch = vorgabeText(vorgabe, "element");
     return wunsch ? pseElement(wunsch) ?? suche(wunsch)[0] ?? null : null;
   });
+  // Sitzungsstand: Rallye (Antworten, Runden, Erfolge) und angesehene Elemente
+  const reiterText = modus === "rallye" ? "🏁 Rallye" : modus === "modelle" ? "⚛️ Atommodelle" : "🔎 Nachschlagen";
+  const { aendern: melde } = useSimStand("pse", leererPseStand, gewaehlt && modus !== "rallye" ? `${reiterText}: ${gewaehlt.name}` : reiterText);
+  const rallye = useRallye(useCallback((e: RallyeEreignis) => melde(s => rallyeEreignis(s, e)), [melde]));
+  useEffect(() => {
+    if (!gewaehlt || modus === "rallye") return;
+    melde(s => elementAngesehen(s, gewaehlt.z, gewaehlt.name, modus === "modelle" ? "Atommodell" : "Steckbrief"));
+  }, [gewaehlt, modus, melde]);
   const [filter, setFilter] = useState<Kategorie | null>(null);
   const [text, setText] = useState("");
 

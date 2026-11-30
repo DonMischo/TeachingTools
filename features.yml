@@ -589,6 +589,7 @@ simulationen:
       - Elektronenkonfiguration aus den gemessenen PubChem-Daten, also mit den Ausnahmen (Chrom 3d⁵ 4s¹)
       - Elemente überall im gleichen quadratischen Feld (Raster, Legende, Steckbrief) aus einer Quelle gezeichnet
       - Reiter »Atommodelle« auch hier; dieselbe Ansicht gibt es als eigene Simulation
+      - Sitzungs-Dashboard - Rallye-Antworten je Frageart (Matrix), Runden, beste Runde (Rangliste), Erfolge, angesehene Elemente; Verlauf
   - id: atommodelle
     name: Atommodelle
     kann:
@@ -624,6 +625,7 @@ simulationen:
       - Valenzstrichformel derselben Verbindung darunter; rotes Ausrufezeichen, wo das Oktett nicht aufgeht
       - 27 Vorlagen in drei Gruppen (Bor und Nachbarn, Elemente, Moleküle); Salze fehlen bewusst — die halten keine gemeinsamen Elektronenpaare
       - Elektronenbilanz je Atom mit Oktett- bzw. Duettprüfung; Klartext-Hinweis, wenn eine Kombination nicht aufgeht
+      - Sitzungs-Dashboard - selbst gebaute Moleküle im Lewis-Labor (Vorlagen getrennt), angesehene Atommodelle, Versuche im Teilchenmodell, besuchte Reiter; Verlauf
   - id: strukturformeln
     name: Strukturformeln
     kann:
@@ -636,6 +638,7 @@ simulationen:
       - Drehen, spiegeln und als SVG speichern
       - Summenformel (Hill), molare Masse und Zahl der C-Atome; H-Atome aus der Bindigkeit gerechnet
       - Als TaskCrawler-Werkzeug mit festem Namen
+      - Sitzungs-Dashboard - selbst getippte und als Beispiel angesehene Verbindungen, nicht erkannte Namen, Stoffgruppen als Matrix; Verlauf
   - id: wfc
     name: Wellenfunktionskollaps
     kann:

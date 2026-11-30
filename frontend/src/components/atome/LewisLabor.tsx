@@ -15,6 +15,7 @@ import {
   type Vorlage,
 } from "@/lib/atome/lewis";
 import { summenformel } from "@/lib/pse/bindung";
+import type { AtomEreignis } from "@/lib/atome/sitzung";
 
 const W = 900, H = 520;
 const MAX_ATOME = 72;
@@ -47,7 +48,8 @@ function Schalter({ an, setze, children }: { an: boolean; setze: (f: (x: boolean
   );
 }
 
-export default function LewisLabor() {
+/** `onEreignis`: fertige Moleküle und eingesetzte Vorlagen für den Sitzungsstand (lib/atome/sitzung.ts). */
+export default function LewisLabor({ onEreignis }: { onEreignis?: (e: AtomEreignis) => void } = {}) {
   const leinwand = useRef<HTMLCanvasElement>(null);
   const lab = useRef<Labor>(neuesLabor(W, H));
   const blitze = useRef<(Ereignis & { t: number })[]>([]);
@@ -66,9 +68,22 @@ export default function LewisLabor() {
   const nachFormel = useMemo(() => new Map(MOLEKUELE.map(m => [summenformel(m.atome.map(a => a[0])), m])), []);
 
   const auffrischen = () => setTeile(molekuele(lab.current));
+  // Fertige Moleküle (alle Oktette/Duette voll) melden, sobald eine Formel neu fertig ist.
+  // Formeln aus Vorlagen zählen nicht als selbst gebaut, bis das Labor neu ausgelegt wird.
+  const meldeRef = useRef(onEreignis);
+  useEffect(() => { meldeRef.current = onEreignis; });
+  const fertigVorher = useRef(new Set<string>());
+  const ausVorlage = useRef(new Set<string>());
+  useEffect(() => {
+    const fertig = new Map(teile.filter(m => m.atome.length > 1 && m.offen.length === 0).map(m => [m.formel, m]));
+    for (const [formel, m] of fertig) if (!fertigVorher.current.has(formel))
+      meldeRef.current?.({ art: "molekuel", formel: m.gesetzt, name: m.name, vorlage: ausVorlage.current.has(formel) });
+    fertigVorher.current = new Set(fertig.keys());
+  }, [teile]);
 
   const lege = (symbole: string[]) => {
     lab.current = neuesLabor(W, H);
+    ausVorlage.current = new Set();
     // Im Kreis auslegen — weit genug auseinander, dass noch nichts passiert.
     symbole.forEach((s, i) => {
       const w = (i / symbole.length) * Math.PI * 2 - Math.PI / 2;
@@ -79,6 +94,8 @@ export default function LewisLabor() {
   };
 
   const setzeEin = (m: Vorlage, n: number) => {
+    ausVorlage.current.add(summenformel(m.atome.map(a => a[0])));
+    meldeRef.current?.({ art: "vorlage", label: m.label });
     for (let i = 0; i < n; i++) {
       if (lab.current.atome.length + m.atome.length > MAX_ATOME) break;
       const p = freierPlatz(lab.current);
@@ -95,6 +112,7 @@ export default function LewisLabor() {
     // Dicht beieinander in der Mitte, damit die Kräfte gleich wirken — wer
     // schwach zusammenhält, driftet mit der Wärmebewegung auseinander.
     const liste = v.teile.flatMap(([label, n]) => Array<Vorlage>(n).fill(MOLEKUELE.find(m => m.label === label)!));
+    ausVorlage.current = new Set(liste.map(m => summenformel(m.atome.map(a => a[0]))));
     const spalten = Math.ceil(Math.sqrt(liste.length * 1.5));
     const zeilen = Math.ceil(liste.length / spalten);
     liste.forEach((m, i) => {
