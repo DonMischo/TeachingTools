@@ -14,6 +14,7 @@ import {
   type Bau, type P2, type Raster, type Riss, type Strich,
 } from "@/lib/koerper-risse";
 import { Chips } from "@/components/prozent/ui";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 const de = (x: number, s = 1) => x.toLocaleString("de-DE", { maximumFractionDigits: s });
 const RISSNAME: Record<Riss, string> = { aufriss: "Aufriss (vorn)", grundriss: "Grundriss (oben)", seitenriss: "Seitenriss (links)" };
@@ -259,6 +260,7 @@ function AnsichtenZeichnen() {
   const hoehe = 5, tiefe = b[0].length;
   const [eigen, setEigen] = useState<Record<Riss, Raster>>(() => ({ aufriss: leer(b.length, hoehe), grundriss: leer(b.length, tiefe), seitenriss: leer(tiefe, hoehe) }));
   const [geprueft, setGeprueft] = useState(false);
+  const melden = useMelden();
   const neu = (s = stufe) => {
     const n = zufallsBau(Math.random, s);
     setB(n); setGeprueft(false);
@@ -286,7 +288,11 @@ function AnsichtenZeichnen() {
         </div>
       </div>
       <div className="flex gap-2">
-        <button className="btn-primary" onClick={() => setGeprueft(true)}>Prüfen</button>
+        <button className="btn-primary" onClick={() => {
+          const n = (["aufriss", "grundriss", "seitenriss"] as Riss[]).filter(ok).length;
+          if (!geprueft) melden.geprueft("risse-zeichnen", n === 3, `Ansichten zeichnen (Stufe ${stufe}): ${n} von 3 Rissen richtig`);
+          setGeprueft(true);
+        }}>Prüfen</button>
         <button className="btn-secondary" onClick={() => neu()}>Neuer Bau</button>
       </div>
       {geprueft && (["aufriss", "grundriss", "seitenriss"] as Riss[]).every(ok) && <p className="font-bold text-ok">🎉 Alle drei Ansichten richtig!</p>}
@@ -298,6 +304,7 @@ function NachPlan() {
   const [ziel, setZiel] = useState<Bau>(() => zufallsBau(Math.random, 2));
   const [b, setB] = useState<Bau>(() => leererBau(4, 3));
   const [geprueft, setGeprueft] = useState(false);
+  const melden = useMelden();
   const hoehe = Math.max(1, ...ziel.flat());
   const passt = (["aufriss", "grundriss", "seitenriss"] as Riss[]).every(r => gleicheAnsicht(ansichtVon(b, r), ansichtVon(ziel, r)));
   return (
@@ -310,7 +317,10 @@ function NachPlan() {
         <BauSchraeg b={b} />
       </div>
       <div className="flex gap-2">
-        <button className="btn-primary" onClick={() => setGeprueft(true)}>Prüfen</button>
+        <button className="btn-primary" onClick={() => {
+          if (!geprueft) melden.geprueft("risse-bauen", passt, `Nach Plan bauen: ${passt ? "alle drei Ansichten stimmen" : "Ansichten stimmen noch nicht"}`);
+          setGeprueft(true);
+        }}>Prüfen</button>
         <button className="btn-secondary" onClick={() => { setZiel(zufallsBau(Math.random, 2)); setB(leererBau(4, 3)); setGeprueft(false); }}>Neuer Plan</button>
       </div>
       {geprueft && <p className={`font-bold ${passt ? "text-ok" : "text-bad"}`}>{passt ? "✔ Passt — alle drei Ansichten stimmen!" : "✘ Noch nicht: Vergleiche Aufriss, Seitenriss und Grundriss einzeln."}</p>}

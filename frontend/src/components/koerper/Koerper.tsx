@@ -34,6 +34,8 @@ import Fuellen from "./Fuellen";
 import Risse from "./Risse";
 import { FARBE, LINIENFARBE, type Ansicht, type ZAnsicht } from "./szene";
 import { SimKopf } from "@/components/SimKopf";
+import { MatheStandGeben } from "@/components/mathe/MatheStand";
+import type { MausZugang } from "@/lib/api";
 
 type Tab = "labor" | "netz" | "linien" | "risse" | "zusammen" | "uebungen" | "anwendungen" | "spiel" | "renovieren" | "fuellen";
 const TABS: { id: Tab; label: string; icon: string }[] = [
@@ -92,10 +94,21 @@ function Regler({ felder, m, setze }: { felder: { key: string; label: string; mi
   );
 }
 
-export default function Koerper({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
+export default function Koerper(props: { action?: ReactNode; vorgabe?: Vorgabe; zugang?: MausZugang }) {
+  const [tab, setReiter] = useState<string | null>(null);
+  const aktiv = TABS.find(x => x.id === tab);
+  return (
+    <MatheStandGeben slug="koerper" aktuell={aktiv ? `${aktiv.icon} ${aktiv.label}` : null} zugang={props.zugang}>
+      <KoerperInhalt {...props} onReiter={setReiter} />
+    </MatheStandGeben>
+  );
+}
+
+function KoerperInhalt({ action, vorgabe, onReiter }: { action?: ReactNode; vorgabe?: Vorgabe; onReiter: (r: string) => void }) {
   // Station mit festem Reiter: ohne Reiterleiste, wie es der TaskCrawler verspricht.
   const festerReiter = wahl(vorgabe, "reiter", TABS.map(t => t.id));
   const [tab, setTab] = useState<Tab>(festerReiter ?? "labor");
+  useEffect(() => { onReiter(tab); }, [tab, onReiter]);
   const [key, setKey] = useState<KoerperKey>(wahl(vorgabe, "koerper", KOERPER_REIHE) ?? "quader");
   const [masseJe, setMasseJe] = useState<Partial<Record<KoerperKey, Masse>>>(() => {
     const k = wahl(vorgabe, "koerper", KOERPER_REIHE), m = zahlen(vorgabe, "masse");
@@ -181,8 +194,8 @@ export default function Koerper({ action, vorgabe }: { action?: ReactNode; vorga
         ))}
       </div>}
 
-      {tab === "uebungen" && <Aufgabenblatt arten={UEBUNG_ARTEN} erzeuge={a => erzeugeUebung(a)} titel="Körper – Übungen" datei="Koerper-Uebungen.docx" />}
-      {tab === "anwendungen" && <Aufgabenblatt arten={ANWENDUNG_ARTEN} erzeuge={a => erzeugeAnwendung(a)} titel="Körper – Anwendungsaufgaben" datei="Koerper-Anwendungen.docx" />}
+      {tab === "uebungen" && <Aufgabenblatt arten={UEBUNG_ARTEN} erzeuge={a => erzeugeUebung(a)} titel="Körper – Übungen" datei="Koerper-Uebungen.docx" bereich="uebungen" />}
+      {tab === "anwendungen" && <Aufgabenblatt arten={ANWENDUNG_ARTEN} erzeuge={a => erzeugeAnwendung(a)} titel="Körper – Anwendungsaufgaben" datei="Koerper-Anwendungen.docx" bereich="anwendungen" />}
       {tab === "risse" && <Risse />}
       {tab === "spiel" && <FassDuell />}
       {tab === "renovieren" && <Renovieren />}

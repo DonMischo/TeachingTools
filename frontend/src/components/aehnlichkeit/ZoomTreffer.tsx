@@ -8,6 +8,7 @@
 import { useState } from "react";
 import { passung, streckeFigur, zoomZiel, type P } from "@/lib/aehnlichkeit";
 import { Blatt, FigurZeichnung, sx, sy } from "./Blatt";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 const BEST = "hp_aehnlichkeit_zoom_best";
 const de = (x: number, s = 2) => x.toLocaleString("de-DE", { maximumFractionDigits: s });
@@ -25,11 +26,14 @@ export default function ZoomTreffer() {
   const bild = streckeFigur(ziel.fig.f, z, k);
   const fertig = runde >= 5;
 
+  const melden = useMelden();
   const pruefe = () => {
     const f = passung(bild, ziel.ziel), p = punkteFuer(f);
+    melden.notiert(`Zoom-Treffer Runde ${runde + 1}: k = ${de(k)}, +${p} Punkte`);
     setErgebnis({ fehler: f, punkte: p });
     const s = summe + p;
     setSumme(s);
+    if (runde === 4) melden.gespielt("zoom", s, `Zoom-Treffer (Stufe ${stufe}): ${s} von 500 Punkten`);
     if (runde === 4 && s > best) { setBest(s); try { localStorage.setItem(BEST, String(s)); } catch { /* egal */ } }
   };
   const weiter = () => { setRunde(r => r + 1); setZiel(zoomZiel(Math.random, stufe)); setErgebnis(null); setK(1); setZ({ x: 0, y: 3 }); };

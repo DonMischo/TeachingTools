@@ -13,6 +13,7 @@ import { useEffect, useState } from "react";
 import { leseZahl, z } from "@/lib/prozent";
 import { BEHAELTER_REIHE, behaelter, hoeheBei, pumpe, schaetzOptionen, springe, zielRechnung, type Behaelter } from "@/lib/koerper-fuellen";
 import { SkizzenBild } from "@/components/geometrie/Skizze";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 const RUNDEN = 5, SCHLUESSEL = "hp_koerper_fuellen_best";
 const liesBest = () => { try { return Number(localStorage.getItem(SCHLUESSEL)) || 0; } catch { return 0; } };
@@ -104,6 +105,7 @@ export default function Fuellen() {
   const [pkt, setPkt] = useState({ schaetzen: 0, rechnen: 0, test: 0 });
   const [summe, setSumme] = useState(0);
   const [best, setBest] = useState(0);
+  const melden = useMelden();
   const [reihe, setReihe] = useState(BEHAELTER_REIHE);
   useEffect(() => { setBest(liesBest()); }, []);
 
@@ -156,6 +158,7 @@ export default function Fuellen() {
     const x = leseZahl(eingabe);
     const ok = x !== null && Math.abs(x - b.V) <= b.V * 0.02;
     setVersuche(v => v + 1);
+    melden.geprueft("fuellen", ok, `Füllen Behälter ${runde + 1}: V = ${eingabe || "–"} l${loesung ? " (mit Lösungsweg)" : tipps ? " (mit Tipp)" : ""}`);
     if (ok) { setPkt(p => ({ ...p, rechnen: loesung ? 0 : tipps ? 15 : versuche === 0 ? 30 : 20 })); setEingabe(""); setStufe("test"); }
   };
   const testen = () => {
@@ -171,6 +174,7 @@ export default function Fuellen() {
     setSumme(s);
     if (runde + 1 >= RUNDEN) {
       if (s > best) { setBest(s); schreibBest(s); }
+      melden.gespielt("fuellen", s, `Füllen: ${s} von ${RUNDEN * 100} Punkten`);
       setStufe("ende");
     } else neu(runde + 1);
   };

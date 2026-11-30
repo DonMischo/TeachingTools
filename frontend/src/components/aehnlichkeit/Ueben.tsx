@@ -2,6 +2,7 @@
 /** Übungen zu Streckfaktor, ähnlichen Dreiecken, Fläche und Maßstab — mit Rechenweg. */
 import { useState } from "react";
 import { aufgabe, AUFGABEN_ARTEN, type AufgabenArt } from "@/lib/aehnlichkeit";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 export default function Ueben() {
   const [art, setArt] = useState<AufgabenArt>("faktor");
@@ -10,6 +11,7 @@ export default function Ueben() {
   const [ok, setOk] = useState<null | boolean>(null);
   const [weg, setWeg] = useState(false);
   const [stand, setStand] = useState({ r: 0, g: 0 });
+  const melden = useMelden();
   const neu = (x: AufgabenArt = art) => { setA(aufgabe(x)); setEingabe(""); setOk(null); setWeg(false); };
   const pruefe = () => {
     const t = eingabe.replace(/\s/g, "");
@@ -19,6 +21,7 @@ export default function Ueben() {
     const r = Math.abs(v - a.loesung) <= Math.max(0.01, Math.abs(a.loesung) * 0.01);
     if (ok === null) setStand(s => ({ r: s.r + (r ? 1 : 0), g: s.g + 1 }));
     setOk(r);
+    melden.geprueft(art, r, `${AUFGABEN_ARTEN.find(x => x.id === art)!.label}: ${eingabe.trim()}${a.einheit ? " " + a.einheit : ""}${weg ? " (mit Rechenweg)" : ""}`);
   };
   return (
     <div className="card p-4 flex flex-col gap-3">

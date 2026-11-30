@@ -11,6 +11,7 @@ import { KOERPER } from "@/lib/koerper";
 import { rahmen, type Skizze } from "@/lib/geometrie/skizze";
 import { z } from "@/lib/prozent";
 import { SkizzenInhalt } from "@/components/geometrie/Skizze";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 const DAUER = 60, STRAFE = 3, SCHLUESSEL = "hp_koerper_fass_best";
 const liesBest = () => { try { return Number(localStorage.getItem(SCHLUESSEL)) || 0; } catch { return 0; } };
@@ -49,6 +50,10 @@ export default function FassDuell() {
     return () => clearInterval(t);
   }, [phase]);
 
+  const melden = useMelden();
+  useEffect(() => {
+    if (phase === "ende") melden.gespielt("fass", punkte, `Wer fasst mehr?: ${punkte} Punkte`);
+  }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (phase === "ende" && punkte > best) { setBest(punkte); schreibBest(punkte); }
   }, [phase, punkte, best]);

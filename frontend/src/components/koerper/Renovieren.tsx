@@ -14,6 +14,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import { euro, leseZahl, z } from "@/lib/prozent";
+import { useMelden } from "@/components/mathe/MatheStand";
 import {
   ARTEN, FLAECHEN, FLAECHEN_NAME, OEFFNUNG, START_EINSTELLUNG, auftrag, guenstigsterEinkauf, leererRaum, rechne, wandBreite,
   type ArtId, type Auftrag, type Einstellung, type Flaeche, type OeffnungArt, type Raum, type Wand,
@@ -231,6 +232,7 @@ function Spiel() {
   const [auswahl, setAuswahl] = useState<Flaeche | null>(null);
   const [best, setBest] = useState(0);
   useEffect(() => { setBest(liesBest()); }, []);
+  const melden = useMelden();
 
   const rg = useMemo(() => (auf ? rechne(auf.raum, auf.art, auf.einst) : null), [auf]);
   const art = auf ? ARTEN[auf.art] : null;
@@ -280,6 +282,7 @@ function Spiel() {
     const x = leseZahl(eingabe);
     const ok = x !== null && Math.abs(x - ziel.wert) <= Math.max(0.05, ziel.wert * 0.02);
     setVersuche(v => v + 1);
+    melden.geprueft("renovieren", ok, `Renovieren Auftrag ${runde + 1}: ${ziel.label} = ${eingabe || "–"} ${ziel.einheit}`);
     if (ok) { setRichtig(true); setPhase("kaufen"); }
   };
   const menge = korb.reduce((s, n, i) => s + n * art.gebinde[i].inhalt, 0);
@@ -310,6 +313,7 @@ function Spiel() {
     if (runde + 1 >= RUNDEN) {
       const s = alle.reduce((a, b) => a + b, 0);
       if (s > best) { setBest(s); schreibBest(s); }
+      melden.gespielt("renovieren", s, `Renovieren: ${s} von ${RUNDEN * 100} Punkten`);
       setPhase("ende");
     } else neu(runde + 1);
   };

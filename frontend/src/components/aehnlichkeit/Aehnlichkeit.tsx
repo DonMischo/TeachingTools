@@ -15,6 +15,8 @@ import Massstab from "./Massstab";
 import Ueben from "./Ueben";
 import ZoomTreffer from "./ZoomTreffer";
 import { SimKopf } from "@/components/SimKopf";
+import { MatheStandGeben } from "@/components/mathe/MatheStand";
+import type { MausZugang } from "@/lib/api";
 
 const BLAETTER = [
   { id: "streckung", icon: "🔍", label: "Zentrische Streckung" },
@@ -33,10 +35,12 @@ const INHALT: Record<Blatt, () => ReactNode> = {
   spiel: () => <div className="card p-4"><ZoomTreffer /></div>,
 };
 
-export default function Aehnlichkeit({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
+export default function Aehnlichkeit({ action, vorgabe, zugang }: { action?: ReactNode; vorgabe?: Vorgabe; zugang?: MausZugang }) {
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "streckung");
+  const aktiv = BLAETTER.find(x => x.id === blatt);
   return (
+    <MatheStandGeben slug="aehnlichkeit" aktuell={aktiv ? `${aktiv.icon} ${aktiv.label}` : null} zugang={zugang}>
     <div className="page">
       <SimKopf titel="🔍 Ähnlichkeit und Maßstab" action={action}>Zentrische Streckung zum Ziehen, ähnliche Dreiecke, Maßstab auf Karten und Plänen — mit Übungen und dem Spiel Zoom-Treffer.</SimKopf>
       {!festerReiter && <div className="inline-flex flex-wrap self-start rounded-xl border border-line p-1 bg-surface">
@@ -49,5 +53,6 @@ export default function Aehnlichkeit({ action, vorgabe }: { action?: ReactNode; 
       </div>}
       {INHALT[blatt]()}
     </div>
+    </MatheStandGeben>
   );
 }
