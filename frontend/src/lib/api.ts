@@ -1706,8 +1706,8 @@ export interface TicketOut extends TicketIn {
   zeiten: TicketZeit[]; zeit_minuten: number; uhr_seit: string | null;
   stimmen: number; gestimmt: boolean; eigen: boolean; erstellt_am: string; geaendert_am: string;
 }
-export interface WikiSeiteIn { titel: string; kategorie: string; inhalt: string }
-export interface WikiSeiteKurz { slug: string; titel: string; kategorie: string; geaendert_am: string }
+export interface WikiSeiteIn { titel: string; kategorie: string; inhalt: string; feature?: string }
+export interface WikiSeiteKurz { slug: string; titel: string; kategorie: string; feature: string; geaendert_am: string }
 export interface WikiSeiteOut extends WikiSeiteKurz { inhalt: string; autor: string; geaendert_von: string; darf_loeschen: boolean }
 export interface WikiVorlage { seiten: WikiSeiteIn[] }
 
@@ -3301,6 +3301,8 @@ export const api = {
   wiki: {
     liste: () => apiFetch<WikiSeiteKurz[]>("wiki"),
     lesen: (slug: string) => apiFetch<WikiSeiteOut>(`wiki/${encodeURIComponent(slug)}`),
+    /** Seite zu einem Feature (id aus features.yml) — für das ☰-Menü der Werkzeuge */
+    zumFeature: (feature: string) => apiFetch<WikiSeiteOut>(`wiki/feature/${encodeURIComponent(feature)}`),
     vorlage: () => apiFetch<WikiVorlage>("wiki/vorlage"),
     exportieren: (slug: string) => apiFetch<WikiVorlage>(`wiki/${encodeURIComponent(slug)}/export`),
     anlegen: (body: WikiSeiteIn) => apiFetch<WikiSeiteOut>("wiki", { method: "POST", body: JSON.stringify(body) }),

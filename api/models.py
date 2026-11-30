@@ -3251,6 +3251,8 @@ class WikiSeite(Base):
     titel: Mapped[str] = mapped_column(String(200), nullable=False)
     kategorie: Mapped[str] = mapped_column(String(80), nullable=False, server_default="")
     inhalt: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
+    # Seite zu einem Feature (id aus features.yml); das ☰-Menü der Werkzeuge öffnet sie
+    feature: Mapped[str] = mapped_column(String(60), nullable=False, server_default="", index=True)
     teacher_id: Mapped[int | None] = mapped_column(ForeignKey("teachers.id", ondelete="SET NULL"), nullable=True)
     autor: Mapped[str] = mapped_column(String(120), nullable=False)
     geaendert_von: Mapped[str] = mapped_column(String(120), nullable=False, server_default="")

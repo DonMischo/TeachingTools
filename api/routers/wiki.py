@@ -7,6 +7,8 @@
   Slug schon, wird die Seite überschrieben.
 - ``GET /api/wiki/vorlage``: die JSON-Vorlage mit Beispiel-Markdown.
 - ``GET /api/wiki/{slug}/export``: eine Seite im Vorlagen-Format.
+- ``GET /api/wiki/feature/{id}``: die Seite zu einem Feature (id aus
+  features.yml, ``feature`` in der Vorlage); das ☰-Menü der Werkzeuge nutzt das.
 
 Markdown-Dateien liest das Frontend selbst und schickt sie als Vorlage-JSON.
 """
@@ -56,6 +58,7 @@ class SeiteIn(BaseModel):
     titel: str = Field(min_length=1, max_length=200)
     kategorie: str = Field(default="", max_length=80)
     inhalt: str = Field(default="", max_length=200_000)
+    feature: str = Field(default="", max_length=60)
 
     @field_validator("titel", "kategorie")
     @classmethod
@@ -78,6 +81,7 @@ class SeiteKurz(BaseModel):
     slug: str
     titel: str
     kategorie: str
+    feature: str
     geaendert_am: datetime
 
 
@@ -98,7 +102,7 @@ def _ist_admin(user: Union[Teacher, Student]) -> bool:
 
 def _out(s: WikiSeite, user: Union[Teacher, Student]) -> SeiteOut:
     return SeiteOut(
-        slug=s.slug, titel=s.titel, kategorie=s.kategorie, geaendert_am=s.geaendert_am, inhalt=s.inhalt,
+        slug=s.slug, titel=s.titel, kategorie=s.kategorie, feature=s.feature or "", geaendert_am=s.geaendert_am, inhalt=s.inhalt,
         autor=s.autor, geaendert_von=s.geaendert_von,
         darf_loeschen=_ist_admin(user) or (isinstance(user, Teacher) and s.teacher_id == user.id),
     )
@@ -150,10 +154,19 @@ def importieren(body: ImportIn, db: Session = Depends(get_db), teacher: Teacher 
             s = WikiSeite(slug=slug, teacher_id=teacher.id, autor=_name(teacher))
             db.add(s)
         s.titel, s.kategorie, s.inhalt, s.geaendert_von = seite.titel, seite.kategorie, seite.inhalt, _name(teacher)
+        s.feature = seite.feature
         db.flush()
         ergebnis.append(s)
     db.commit()
     return ergebnis
+
+
+@router.get("/feature/{feature}", response_model=SeiteOut)
+def zum_feature(feature: str, db: Session = Depends(get_db), user: Union[Teacher, Student] = Depends(get_current_user)):
+    s = db.scalar(select(WikiSeite).where(WikiSeite.feature == feature).order_by(WikiSeite.id))
+    if s is None:
+        raise HTTPException(404, "Zu diesem Feature gibt es noch keine Wiki-Seite.")
+    return _out(s, user)
 
 
 @router.get("/{slug}", response_model=SeiteOut)
@@ -164,13 +177,14 @@ def lesen(slug: str, db: Session = Depends(get_db), user: Union[Teacher, Student
 @router.get("/{slug}/export")
 def exportieren(slug: str, db: Session = Depends(get_db), _: Union[Teacher, Student] = Depends(get_current_user)):
     s = _seite(db, slug)
-    return {"seiten": [{"titel": s.titel, "kategorie": s.kategorie, "inhalt": s.inhalt}]}
+    return {"seiten": [{"titel": s.titel, "kategorie": s.kategorie, "inhalt": s.inhalt, "feature": s.feature or ""}]}
 
 
 @router.put("/{slug}", response_model=SeiteOut)
 def aendern(slug: str, body: SeiteIn, db: Session = Depends(get_db), teacher: Teacher = Depends(get_current_teacher)):
     s = _seite(db, slug)
     s.titel, s.kategorie, s.inhalt, s.geaendert_von = body.titel, body.kategorie, body.inhalt, _name(teacher)
+    s.feature = body.feature
     db.commit()
     db.refresh(s)
     return _out(s, teacher)

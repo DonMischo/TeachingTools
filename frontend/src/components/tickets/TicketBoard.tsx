@@ -17,6 +17,12 @@ import { UhrAnzeige, Zeiterfassung, dauer } from "./Zeiterfassung";
 import { FeatureWahl, useFeatures } from "./FeatureWahl";
 
 const OHNE = "Ohne Bereich";
+const ZU_SCHLUESSEL = "hp_tickets_zu";
+
+/** Zugeklappte Bereiche, je Browser gemerkt */
+function ladeZu(): Set<string> {
+  try { return new Set(JSON.parse(localStorage.getItem(ZU_SCHLUESSEL) ?? "[]")); } catch { return new Set(); }
+}
 
 /** Markdown grob zu Text für die Vorschau auf der Karte. */
 const klartext = (md: string) => md.replace(/[#>*`_[\]]|\(https?:[^)]*\)|^\s*[-*]\s+(\[[ x]\]\s*)?/gm, "").replace(/\s+/g, " ").trim();
@@ -174,6 +180,12 @@ export function TicketBoard({ tickets, alle }: { tickets: TicketOut[]; alle: Tic
       .sort(([a], [b]) => (a === OHNE ? 1 : b === OHNE ? -1 : a.localeCompare(b, "de")));
   }, [tickets, feature]);
   const offen = alle.find(t => t.id === offenId);
+  const [zu, setZu] = useState<Set<string>>(ladeZu);
+  const zuSetzen = (neu: Set<string>) => {
+    setZu(neu);
+    try { localStorage.setItem(ZU_SCHLUESSEL, JSON.stringify([...neu])); } catch { /* ohne Speicher eben nur für jetzt */ }
+  };
+  const umschalten = (b: string) => { const n = new Set(zu); if (n.has(b)) n.delete(b); else n.add(b); zuSetzen(n); };
 
   return (
     <div className="flex flex-col gap-5">
@@ -184,17 +196,27 @@ export function TicketBoard({ tickets, alle }: { tickets: TicketOut[]; alle: Tic
         <span><b className="text-fg">{zahl(t => t.prio === "dringend" && t.status !== "erledigt" && t.status !== "abgelehnt")}</b> dringend</span>
         <span><b className="text-fg">{zahl(t => t.status === "erledigt")}</b> erledigt</span>
         <span>⏱ <b className="text-fg">{dauer(alle.reduce((s, t) => s + t.zeit_minuten, 0))}</b> erfasst</span>
+        {gruppen.length > 1 && (
+          <span className="ml-auto flex gap-3">
+            <button type="button" className="hover:text-fg" onClick={() => zuSetzen(new Set(gruppen.map(([b]) => b)))}>alle zuklappen</button>
+            <button type="button" className="hover:text-fg" onClick={() => zuSetzen(new Set())}>alle aufklappen</button>
+          </span>
+        )}
       </div>
       {gruppen.length === 0 && <p className="text-sm text-muted">Keine Tickets.</p>}
       {gruppen.map(([bereich, liste]) => (
         <section key={bereich} className="flex flex-col gap-2">
-          <div className="flex items-baseline gap-2 border-b border-line pb-1">
+          <button type="button" onClick={() => umschalten(bereich)} aria-expanded={!zu.has(bereich)}
+            className="flex items-baseline gap-2 border-b border-line pb-1 text-left hover:text-accent">
+            <span className="text-muted text-xs w-3">{zu.has(bereich) ? "▸" : "▾"}</span>
             <h3 className="font-bold">{bereich}</h3>
             <span className="text-sm text-muted tabular-nums">{liste.length}</span>
-          </div>
-          <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(270px,1fr))]">
-            {liste.map(t => <Karte key={t.id} t={t} onOeffnen={() => setOffenId(t.id)} />)}
-          </div>
+          </button>
+          {!zu.has(bereich) && (
+            <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(270px,1fr))]">
+              {liste.map(t => <Karte key={t.id} t={t} onOeffnen={() => setOffenId(t.id)} />)}
+            </div>
+          )}
         </section>
       ))}
       {offen && <TicketPflege key={offen.id} t={offen} bereiche={bereiche} onClose={() => setOffenId(null)} />}

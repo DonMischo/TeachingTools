@@ -64,7 +64,8 @@ kern:
       - Betroffenes Feature aus features.yml wählbar (nach Bereich gruppiert), Filter nach Feature; ohne Bereich ordnet das Board nach Feature ein
       - Dringlichkeit dringend, hoch, normal, nice to have; Status offen, in Arbeit, erledigt, abgelehnt (setzt nur ein Admin)
       - Upvote je Konto (umschaltbar), Sortieren nach Stimmen, Dringlichkeit oder neu, Filter nach Status und Art, Suche
-      - "Admin-Board: Kennzahlen, Kartenraster je Bereich, Schublade zum Pflegen aller Felder, Checkliste mit Fortschritt, Antwort an alle"
+      - "☰-Menü jedes Werkzeugs: »🎫 Ticket melden« mit dem Werkzeug als Feature schon eingetragen"
+      - "Admin-Board: Kennzahlen, Kartenraster je Bereich (auf- und zuklappbar, je Browser gemerkt), Schublade zum Pflegen aller Felder, Checkliste mit Fortschritt, Antwort an alle"
       - "Zeiterfassung je Ticket (nur Admin): Uhr starten/stoppen, Zeit nachtragen mit Datum und Notiz, Summe auf der Karte und im Board"
       - "Export/Import als JSON (nur Admin), um Tickets zwischen Instanzen zu tragen (Schule ↔ zu Hause): Abgleich über Ticket-Kennung, sonst Titel; Probe zeigt neu, aktualisiert, hier neuer, gleich; neuere Fassung gewinnt, Zeiten werden zusammengeführt"
   - id: wiki
@@ -72,7 +73,9 @@ kern:
     kann:
       - Seiten in Markdown nach Kategorie (/wiki), lesen für jedes Konto, schreiben für Lehrkräfte; löschen nur Autor·in oder Admin
       - Upload als .md (Titel aus der ersten Überschrift) oder .json; gleicher Titel überschreibt
-      - JSON-Vorlage ({"seiten":[{"titel","kategorie","inhalt"}]}) mit Markdown-Beispiel zum Herunterladen, Export je Seite als .md oder .json
+      - JSON-Vorlage ({"seiten":[{"titel","kategorie","inhalt","feature"}]}) mit Markdown-Beispiel zum Herunterladen, Export je Seite als .md oder .json
+      - Startinhalt in data/wiki/tt-wiki.json: eine Seite je Feature (Simulationen einzeln) mit »Was es kann«, Details aus dem GitHub-Wiki, Abschnitt »Vorlagen« bei Werkzeugen mit Vorlagen, Querverweisen; dazu Überblick, Vorlagen, Rollen und Datenschutz, Setup
+      - Seite mit Werkzeug verknüpfbar (feature); im ☰-Menü jedes Werkzeugs öffnet »📖 Wiki« sie in einer Schublade, Verweise auf andere Seiten öffnen sich dort mit »← zurück«
 
 aktivitaeten:
   - id: caputh

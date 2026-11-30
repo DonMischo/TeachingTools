@@ -2,6 +2,7 @@
 import { useState } from "react";
 import type { WikiSeiteIn } from "@/lib/api";
 import { MarkdownFeld } from "@/components/MarkdownFeld";
+import { FeatureWahl } from "@/components/tickets/FeatureWahl";
 
 export function WikiFormular({ start, kategorien, onSpeichern, onAbbrechen, laeuft }: {
   start: WikiSeiteIn;
@@ -23,6 +24,9 @@ export function WikiFormular({ start, kategorien, onSpeichern, onAbbrechen, laeu
           <datalist id="wiki-kategorien">{kategorien.map(k => <option key={k} value={k} />)}</datalist>
         </label>
       </div>
+      <label className="label">Gehört zu Werkzeug (dann öffnet das ☰-Menü dort diese Seite)
+        <FeatureWahl wert={s.feature ?? ""} onChange={feature => setS(v => ({ ...v, feature }))} />
+      </label>
       <div className="label">Inhalt (Markdown)</div>
       <MarkdownFeld label="Inhalt" wert={s.inhalt} onChange={inhalt => setS(v => ({ ...v, inhalt }))} />
       <div className="flex gap-2 justify-end">

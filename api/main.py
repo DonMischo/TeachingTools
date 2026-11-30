@@ -271,6 +271,7 @@ def _run_migrations(db_engine):
         "ALTER TABLE tickets ADD COLUMN IF NOT EXISTS notizen JSON NOT NULL DEFAULT '[]'",
         "ALTER TABLE tickets ADD COLUMN IF NOT EXISTS zeiten JSON NOT NULL DEFAULT '[]'",
         "ALTER TABLE tickets ADD COLUMN IF NOT EXISTS feature VARCHAR(60) NOT NULL DEFAULT ''",
+        "ALTER TABLE wiki_seiten ADD COLUMN IF NOT EXISTS feature VARCHAR(60) NOT NULL DEFAULT ''",
         "ALTER TABLE tickets ADD COLUMN IF NOT EXISTS uid VARCHAR(36) NOT NULL DEFAULT gen_random_uuid()::text",
         "ALTER TABLE quiz_sessions ADD COLUMN IF NOT EXISTS team_mode BOOLEAN NOT NULL DEFAULT FALSE",
         "ALTER TABLE quiz_participants ADD COLUMN IF NOT EXISTS team_id INTEGER REFERENCES quiz_teams(id) ON DELETE SET NULL",

@@ -49,7 +49,7 @@ Stand 2026-11-26. Wer einen neuen Baustein braucht, erweitert den bestehenden, s
 
 Die Leiste hat zwei Knöpfe:
 - »📱 Zum Mitmachen« öffnet Code, QR, Gastzugang und die Liste der Sitzungen.
-- ☰ öffnet das Sitzungsmenü mit Dashboard, Auswertung, Sitzung wechseln, Neue Runde und den Anzeige-Optionen des Werkzeugs.
+- ☰ öffnet das Sitzungsmenü mit Dashboard, Auswertung, Sitzung wechseln, Neue Runde und den Anzeige-Optionen des Werkzeugs. Darunter steht »Hilfe« mit »📖 Wiki« (Wiki-Seite mit `feature` = `tool`) und »🎫 Ticket melden« (Feature schon eingetragen); das kommt automatisch, kein Werkzeug baut es selbst.
 
 Dashboard und Auswertung öffnen sich als **Schublade von rechts** (`components/sitzung/Schublade.tsx`). Die Sim bleibt daneben bedienbar, und »Vollbild« macht daraus die Beamer-Ansicht.
 

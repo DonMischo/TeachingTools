@@ -94,7 +94,7 @@ def test_wiki_vorlage_import_und_export(client, teacher_token):
     client.post("/api/wiki/import", json=vorlage, headers=h)
     assert len(client.get("/api/wiki", headers=h).json()) == 1
     export = client.get("/api/wiki/beispielseite/export", headers=h).json()
-    assert export == {"seiten": [{"titel": "Beispielseite", "kategorie": "Anleitungen", "inhalt": "anders"}]}
+    assert export == {"seiten": [{"titel": "Beispielseite", "kategorie": "Anleitungen", "inhalt": "anders", "feature": ""}]}
     assert client.post("/api/wiki/import", json={"seiten": []}, headers=h).status_code == 422
 
 
@@ -184,3 +184,13 @@ def test_feature_auswahl_und_feld(client, db, teacher_token):
     datei = client.get("/api/tickets/export", headers=h)  # Lehrkraft darf nicht exportieren
     assert datei.status_code == 403
     assert client.put(f"/api/tickets/{t['id']}", json=_ticket(feature=""), headers=h).json()["feature"] == ""
+
+
+def test_wiki_seite_zum_feature(client, db, teacher_token):
+    h = auth(teacher_token)
+    assert client.get("/api/wiki/feature/caputh", headers=h).status_code == 404
+    client.post("/api/wiki/import", headers=h, json={"seiten": [{"titel": "Caputh", "inhalt": "Quiz", "feature": "caputh"}]})
+    client.cookies.clear()
+    ada = schueler(db)
+    r = client.get("/api/wiki/feature/caputh", headers=als(ada))
+    assert r.status_code == 200 and r.json()["slug"] == "caputh" and r.json()["feature"] == "caputh"

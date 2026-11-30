@@ -42,7 +42,7 @@ function Seite() {
     <div className="page max-w-4xl">
       <Link href="/wiki" className="text-sm text-muted hover:text-fg">← Wiki{s.kategorie && ` · ${s.kategorie}`}</Link>
       {bearbeiten ? (
-        <WikiFormular start={{ titel: s.titel, kategorie: s.kategorie, inhalt: s.inhalt }}
+        <WikiFormular start={{ titel: s.titel, kategorie: s.kategorie, inhalt: s.inhalt, feature: s.feature }}
           kategorien={[...new Set(alle.map(x => x.kategorie).filter(Boolean))].sort()}
           onSpeichern={b => speichern.mutate(b)} onAbbrechen={() => setBearbeiten(false)} laeuft={speichern.isPending} />
       ) : (

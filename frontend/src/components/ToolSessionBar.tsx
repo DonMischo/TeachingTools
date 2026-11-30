@@ -23,8 +23,10 @@ import SitzungDashboard from "@/components/sitzung/SitzungDashboard";
 import SitzungAuswertung from "@/components/sitzung/SitzungAuswertung";
 import { Schublade } from "@/components/sitzung/Schublade";
 import type { SitzungAnsicht, SitzungQuelle } from "@/lib/sitzung/typen";
+import { WikiAnsicht } from "@/components/wiki/WikiAnsicht";
+import { TicketMelden } from "@/components/tickets/TicketMelden";
 
-type Fenster = "beitritt" | "dashboard" | "auswertung" | "wechseln";
+type Fenster = "beitritt" | "dashboard" | "auswertung" | "wechseln" | "wiki" | "ticket";
 
 export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht, wahl, menue, anonym = false, quelle }: {
   tool: string;
@@ -109,6 +111,10 @@ export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht,
           {session && !anonym && !quelle && <MenuePunkt onClick={neueRunde} gefahr title="Löscht die gemeldeten Stände dieser Sitzung">🧹 Neue Runde</MenuePunkt>}
         </MenueAbschnitt>
         {session && menue && <MenueAbschnitt titel="Anzeige">{menue(session)}</MenueAbschnitt>}
+        <MenueAbschnitt titel="Hilfe">
+          <MenuePunkt onClick={() => setFenster("wiki")} title="Wiki-Eintrag zu diesem Werkzeug">📖 Wiki</MenuePunkt>
+          <MenuePunkt onClick={() => setFenster("ticket")} title="Fehler oder Verbesserung zu diesem Werkzeug melden">🎫 Ticket melden</MenuePunkt>
+        </MenueAbschnitt>
       </Menue>
 
       {fenster === "dashboard" && (
@@ -121,6 +127,16 @@ export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht,
         <Schublade titel={`📊 ${title}`} onClose={schliessen}>
           {warten}
           {session && <SitzungAuswertung code={session.code} ansicht={ansicht} quelle={quelle} titel={title} />}
+        </Schublade>
+      )}
+      {fenster === "wiki" && (
+        <Schublade titel={`📖 Wiki · ${title}`} onClose={schliessen}>
+          <WikiAnsicht feature={tool} />
+        </Schublade>
+      )}
+      {fenster === "ticket" && (
+        <Schublade titel={`🎫 Ticket · ${title}`} onClose={schliessen}>
+          <TicketMelden feature={tool} onFertig={schliessen} />
         </Schublade>
       )}
       {fenster === "wechseln" && wahl && (
