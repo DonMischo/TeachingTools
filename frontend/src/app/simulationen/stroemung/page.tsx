@@ -5,6 +5,9 @@ import { ToolSessionBar } from "@/components/ToolSessionBar";
 import { RequireAccount } from "@/components/RequireAccount";
 import { useAuth } from "@/contexts/AuthContext";
 import { api } from "@/lib/api";
+import { stroemungAnsicht } from "@/lib/stroemung/sitzung";
+
+const ANSICHT = stroemungAnsicht();
 
 export default function StroemungPage() {
   const { auth } = useAuth();
@@ -18,7 +21,7 @@ export default function StroemungPage() {
 
   return (
     <RequireAccount icon="💧" title="Druck & Strömung">
-      <Stroemung action={<ToolSessionBar tool="stroemung" title="Druck & Strömung" />} code={code} lehrkraft={lehrkraft} />
+      <Stroemung action={<ToolSessionBar tool="stroemung" title="Druck & Strömung" ansicht={ANSICHT} />} code={code} lehrkraft={lehrkraft} />
     </RequireAccount>
   );
 }
