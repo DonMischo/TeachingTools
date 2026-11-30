@@ -21,6 +21,8 @@ import Anwendungen from "./Anwendungen";
 import Kuestenwache from "./Kuestenwache";
 import Pendel from "./Pendel";
 import { SimKopf } from "@/components/SimKopf";
+import { MatheStandGeben } from "@/components/mathe/MatheStand";
+import type { MausZugang } from "@/lib/api";
 
 const BLAETTER = [
   { id: "kreis", icon: "⭕", label: "Einheitskreis" },
@@ -45,11 +47,13 @@ const INHALT: Record<Blatt, () => ReactNode> = {
   spiel: () => <Kuestenwache />,
 };
 
-export default function Trigonometrie({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
+export default function Trigonometrie({ action, vorgabe, zugang }: { action?: ReactNode; vorgabe?: Vorgabe; zugang?: MausZugang }) {
   // Station mit festem Reiter: ohne Reiterleiste, wie es der TaskCrawler verspricht.
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "kreis");
+  const aktiv = BLAETTER.find(x => x.id === blatt);
   return (
+    <MatheStandGeben slug="trigonometrie" aktuell={aktiv ? `${aktiv.icon} ${aktiv.label}` : null} zugang={zugang}>
     <div className="page">
       <SimKopf titel="🔺 Trigonometrie" action={action}>
         sin, cos und tan am Einheitskreis und als Funktion, im rechtwinkligen und im allgemeinen Dreieck — mit Aufgaben,
@@ -69,5 +73,6 @@ export default function Trigonometrie({ action, vorgabe }: { action?: ReactNode;
 
       {INHALT[blatt]()}
     </div>
+    </MatheStandGeben>
   );
 }

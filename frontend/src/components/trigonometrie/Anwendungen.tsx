@@ -10,6 +10,7 @@ import { SZENARIO_ARTEN, cosG, erzeugeSzenario, sinG, tanG, type Szenario, type 
 import { leseZahl, z } from "@/lib/prozent";
 import { LEER, zaehle } from "@/components/prozent/ui";
 import { baueDocx, herunterladen, svgZuPng, type DocxBlock } from "@/lib/docx";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 const W = 560, H = 300;
 const ORANGE = "#f59e0b", ROT = "#ef4444", BLAU = "#3b82f6";
@@ -290,6 +291,7 @@ export default function Anwendungen() {
   const [gezaehlt, setGezaehlt] = useState(false);
   const [punkte, setPunkte] = useState(LEER);
   const [export_, setExport] = useState(false);
+  const melden = useMelden();
 
   const neu = (a = art) => { setS(erzeugeSzenario(a)); setEin({}); setUrteil(null); setTipps(0); setWeg(false); setGezaehlt(false); };
   useEffect(() => { neu(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -299,6 +301,7 @@ export default function Anwendungen() {
     const u: Record<string, boolean> = {};
     for (const g of s.gesucht) { const x = leseZahl(ein[g.key] ?? ""); u[g.key] = x !== null && Math.abs(x - g.wert) <= g.tol; }
     setUrteil(u);
+    melden.geprueft(`anwendung-${s.art}`, Object.values(u).every(Boolean), `Anwendung ${SZENARIO_ARTEN.find(x => x.id === s.art)?.label ?? s.art}${tipps || weg ? " (mit Hilfe)" : ""}`);
     if (!gezaehlt && !tipps && !weg) { setPunkte(p => zaehle(p, Object.values(u).every(Boolean))); setGezaehlt(true); }
   };
 

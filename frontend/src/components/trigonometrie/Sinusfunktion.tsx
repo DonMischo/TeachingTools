@@ -9,6 +9,7 @@
 import { useState } from "react";
 import { Regler } from "@/components/groessen/bausteine";
 import { z } from "@/lib/prozent";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 const W = 900, H = 340, L = 50, R = 20;
 const X = (x: number) => L + (x / 720) * (W - L - R); // 0° … 720°
@@ -126,10 +127,12 @@ export default function Sinusfunktion() {
   };
   const setze = (k: "a" | "b" | "c" | "d") => (v: number) => { setP({ ...p, [k]: v }); setGeprueft(null); };
 
+  const melden = useMelden();
   const neuesZiel = () => { setSpiel(ziel()); setP(GRUND("sin")); setGeprueft(null); };
   const pruefen = () => {
     if (!spiel) return;
     const d = abstand(p, spiel), punkte = Math.max(0, Math.round(100 - d * 80));
+    melden.gespielt("welle", punkte, `Welle treffen (${p.fn}): ${punkte} von 100 Punkten`);
     setGeprueft(punkte);
     setRunden(r => [...r, { punkte }]);
   };

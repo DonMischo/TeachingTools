@@ -11,6 +11,7 @@ import {
 import { leseZahl } from "@/lib/prozent";
 import { LEER, zaehle } from "@/components/prozent/ui";
 import { DreieckBild, Rechenweg } from "./Dreiecke";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 export default function Aufgaben() {
   const [arten, setArten] = useState<AufgabenArt[]>(["rechtwinklig", "SSS", "SWS", "WSW", "SSW"]);
@@ -21,6 +22,7 @@ export default function Aufgaben() {
   const [tipp, setTipp] = useState(0);
   const [gezaehlt, setGezaehlt] = useState(false);
   const [punkte, setPunkte] = useState(LEER);
+  const melden = useMelden();
 
   const neu = (xs = arten) => {
     setA(erzeugeAufgabe(xs[Math.floor(Math.random() * xs.length)]));
@@ -60,6 +62,7 @@ export default function Aufgaben() {
       }
     }
     setUrteil(u);
+    melden.geprueft(`aufgabe-${a.art}`, alles, `Dreiecks-Aufgabe ${AUFGABEN_ARTEN.find(x => x.id === a.art)?.label ?? a.art}${tipp ? " (mit Tipp)" : ""}`);
     if (!gezaehlt && tipp === 0) { setPunkte(p => zaehle(p, alles)); setGezaehlt(true); }
   };
   const gegebenText = GROESSEN.filter(g => a.gegeben[g] !== undefined).map(g => `${ZEICHEN[g]} = ${wert(g, a.gegeben[g]!)}`).join(";  ");
