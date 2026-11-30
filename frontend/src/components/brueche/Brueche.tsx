@@ -17,6 +17,7 @@ import Groessen from "./Groessen";
 import Dezimal from "./Dezimal";
 import Wichtige from "./Wichtige";
 import { SimKopf } from "@/components/SimKopf";
+import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
 
 const BLAETTER = [
   { id: "verstehen", icon: "🍕", label: "Verstehen" },
@@ -40,7 +41,10 @@ const INHALT: Record<Blatt, () => ReactNode> = {
 export default function Brueche({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "verstehen");
+  const b = BLAETTER.find(x => x.id === blatt)!;
+  const { melden } = useStandMelden("brueche", `${b.icon} ${b.label}`);
   return (
+    <SimMelden.Provider value={melden}>
     <div className="page">
       <SimKopf titel="🍕 Brüche" action={action}>
         Brüche sehen und verstehen, erweitern und kürzen, rechnen mit Rechenweg, Bruchteile von Größen
@@ -56,5 +60,6 @@ export default function Brueche({ action, vorgabe }: { action?: ReactNode; vorga
       </div>}
       {INHALT[blatt]()}
     </div>
+    </SimMelden.Provider>
   );
 }

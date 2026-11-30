@@ -7,6 +7,7 @@
 import { useState } from "react";
 import { bruchteilAufgabe, bruchteilWeg, bt, type Bruch } from "@/lib/brueche";
 import { BruchSatz, Rechenzeile } from "./bild";
+import { useSimMelden } from "@/hooks/useSimStand";
 
 const de = (x: number) => x.toLocaleString("de-DE", { maximumFractionDigits: 3 });
 const EINHEITEN = ["g", "kg", "€", "min", "m", "ℓ", "Kinder"];
@@ -45,12 +46,16 @@ export default function Groessen() {
   const [ergebnis, setErgebnis] = useState<null | boolean>(null);
   const [zeigeWeg, setZeigeWeg] = useState(false);
   const [stand, setStand] = useState({ r: 0, g: 0 });
+  const melden = useSimMelden();
   const neu = (r = rueck) => { setAuf(bruchteilAufgabe(Math.random, r)); setAntwort(""); setErgebnis(null); setZeigeWeg(false); };
   const pruefe = () => {
     const x = Number(antwort.replace(/\s/g, "").replace(",", "."));
     if (!Number.isFinite(x) || antwort.trim() === "") return;
     const ok = Math.abs(x - auf.loesung) < 0.005;
-    if (ergebnis === null) setStand(s => ({ r: s.r + (ok ? 1 : 0), g: s.g + 1 }));
+    if (ergebnis === null) {
+      setStand(s => ({ r: s.r + (ok ? 1 : 0), g: s.g + 1 }));
+      melden.geloest("bruchteil", ok, `${auf.frage} → ${antwort.trim()} ${auf.ganzes.einheit} ${ok ? "✓" : `✗ (richtig: ${String(auf.loesung).replace(".", ",")})`}`);
+    }
     setErgebnis(ok);
   };
 

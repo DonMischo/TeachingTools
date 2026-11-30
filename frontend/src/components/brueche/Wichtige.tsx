@@ -6,6 +6,7 @@
 import { useEffect, useState } from "react";
 import { WICHTIGE, wort } from "@/lib/brueche";
 import { BruchBild, BruchSatz } from "./bild";
+import { useSimMelden } from "@/hooks/useSimStand";
 
 const BEST = "hp_brueche_memory_best";
 type Karte = { id: number; paar: number; seite: "bruch" | "zahl"; text: string; bild: boolean };
@@ -33,10 +34,12 @@ function Memory() {
   const [gefunden, setGefunden] = useState<Set<number>>(new Set());
   const [zuege, setZuege] = useState(0);
   const [best, setBest] = useState(0);
+  const melden = useSimMelden();
   useEffect(() => { setKarten(legeKarten()); try { setBest(Number(localStorage.getItem(BEST)) || 0); } catch { /* egal */ } }, []);
   const fertig = karten.length > 0 && gefunden.size === karten.length / 2;
   useEffect(() => {
     if (!fertig) return;
+    melden.geloest("memory", true, `Bruch-Memory geschafft in ${zuege} Zügen`);
     if (!best || zuege < best) { setBest(zuege); try { localStorage.setItem(BEST, String(zuege)); } catch { /* egal */ } }
   }, [fertig]); // eslint-disable-line react-hooks/exhaustive-deps
 

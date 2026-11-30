@@ -8,6 +8,7 @@
 import { useMemo, useState } from "react";
 import { bt, erweitere, gleich, kgv, kreuzWeg, kuerze, leseBruch, OPS, rechne, rechenAufgabe, REGELN, wert, type Bruch, type Op } from "@/lib/brueche";
 import { BruchBild, BruchSatz, Rechenzeile } from "./bild";
+import { useSimMelden } from "@/hooks/useSimStand";
 
 const OP_NAME: Record<Op, string> = { "+": "plus", "−": "minus", "·": "mal", ":": "geteilt durch" };
 
@@ -150,13 +151,17 @@ function Ueben() {
   const [weg, setWeg] = useState(false);
   const [stand, setStand] = useState({ r: 0, g: 0 });
   const loesung = rechne(auf.a, op, auf.b);
+  const melden = useSimMelden();
   const neu = (o = op, s = stufe) => { setAuf(rechenAufgabe(Math.random, o, s)); setAntwort(""); setRueck(null); setWeg(false); };
   const pruefe = () => {
     const x = leseBruch(antwort);
     if (!x) { setRueck({ ok: false, text: "Als Bruch eingeben, z. B. 5/12 oder 1 1/2." }); return; }
     const ok = gleich(x, loesung.ergebnis);
     const gekuerzt = ok && kuerze(x).n === x.n;
-    if (!rueck) setStand(s => ({ r: s.r + (ok ? 1 : 0), g: s.g + 1 }));
+    if (!rueck) {
+      setStand(s => ({ r: s.r + (ok ? 1 : 0), g: s.g + 1 }));
+      melden.geloest(`rechnen${op}`, ok, `${bt(auf.a)} ${op} ${bt(auf.b)} = ${antwort.trim()} ${ok ? "✓" : `✗ (richtig: ${bt(kuerze(loesung.ergebnis))})`}`);
+    }
     setRueck({ ok, text: ok ? (gekuerzt ? "Richtig!" : `Richtig — aber noch kürzen: ${bt(kuerze(x))}.`) : "Noch nicht. Schau dir den Rechenweg an." });
   };
   return (
