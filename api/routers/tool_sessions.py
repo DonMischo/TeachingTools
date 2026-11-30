@@ -14,8 +14,8 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from ..database import get_db
-from ..auth import get_current_teacher, get_player
-from ..models import ChallengeSet, KartenSatz, SimBeitrag, Teacher, TimelineSet, ToolSession
+from ..auth import get_current_teacher, get_current_user, get_player
+from ..models import ChallengeSet, KartenSatz, SimBeitrag, Student, StudentGroupMember, Teacher, TimelineSet, ToolSession
 from ..sitzung import teilnehmer
 from ..utils import gen_code
 from .. import availability, scoping, tool_catalog
@@ -142,6 +142,36 @@ def create_or_get(
         db.commit()
         db.refresh(session)
     return _out(session, db)
+
+
+class FuerMichOut(BaseModel):
+    code: str
+    scope_label: str | None
+    lehrkraft: str
+
+
+@router.get("/fuer-mich", response_model=list[FuerMichOut])
+def fuer_mich(tool: str, db: Session = Depends(get_db), user: Teacher | Student = Depends(get_current_user)):
+    """Offene Sitzungen eines Werkzeugs für die eigene Klasse oder einen eigenen
+    Kurs/WPF/A-B-Gruppe, neueste zuerst. So landen Lernende, die eine Sim direkt
+    öffnen, ohne Code in der Sitzung ihrer Lehrkraft. Lehrkräfte: leer."""
+    if not isinstance(user, Student):
+        return []
+    gruppen = [g for (g,) in db.query(StudentGroupMember.group_id).filter_by(student_id=user.id).all()]
+    bedingung = ToolSession.group_id.in_(gruppen) if gruppen else None
+    if user.class_id is not None:
+        klasse = ToolSession.class_id == user.class_id
+        bedingung = klasse if bedingung is None else (klasse | bedingung)
+    if bedingung is None:
+        return []
+    zeilen = (db.query(ToolSession)
+              .filter(ToolSession.tool_slug == tool, ToolSession.status != "closed", bedingung)
+              .order_by(ToolSession.created_at.desc(), ToolSession.id.desc()).all())
+    return [FuerMichOut(
+        code=z.code,
+        scope_label=scoping.scope_label(db, z.class_id, z.group_id),
+        lehrkraft=f"{z.creator.first_name} {z.creator.last_name}" if getattr(z, "creator", None) else "",
+    ) for z in zeilen]
 
 
 @router.get("/{code}", response_model=ToolSessionOut)

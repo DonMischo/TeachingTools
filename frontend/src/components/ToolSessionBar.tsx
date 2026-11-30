@@ -8,7 +8,7 @@
  * Der Code bleibt pro Lehrkraft, Werkzeug, Inhalt und Klasse derselbe, ein
  * ausgedruckter QR gilt also weiter. Siehe docs/plan-sitzung-dashboard-auswertung.md.
  */
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { api, type ToolSessionOut } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
@@ -18,7 +18,7 @@ import { useLanUrl } from "@/hooks/useLanUrl";
 import { ToolSessionList } from "@/components/ToolSessionList";
 import { SelbstSpielenKnopf } from "@/components/LehrkraftSpielt";
 import { Menue, MenueAbschnitt, MenuePunkt } from "@/components/Menue";
-import { SitzungLeiste, type SitzungWahl } from "@/components/SitzungWahl";
+import { SitzungLeiste, useWerkzeugSitzung, type SitzungWahl } from "@/components/SitzungWahl";
 import SitzungDashboard from "@/components/sitzung/SitzungDashboard";
 import SitzungAuswertung from "@/components/sitzung/SitzungAuswertung";
 import { Schublade } from "@/components/sitzung/Schublade";
@@ -26,7 +26,7 @@ import type { SitzungAnsicht, SitzungQuelle } from "@/lib/sitzung/typen";
 import { WikiAnsicht } from "@/components/wiki/WikiAnsicht";
 import { TicketMelden } from "@/components/tickets/TicketMelden";
 
-type Fenster = "beitritt" | "dashboard" | "auswertung" | "wechseln" | "wiki" | "ticket";
+type Fenster = "beitritt" | "dashboard" | "auswertung" | "wechseln" | "wiki" | "ticket" | "start";
 
 export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht, wahl, menue, anonym = false, quelle }: {
   tool: string;
@@ -52,16 +52,45 @@ export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht,
   const qc = useQueryClient();
   const [fenster, setFenster] = useState<Fenster | null>(null);
   const [geholt, setSession] = useState<ToolSessionOut | null>(null);
-  const session = sitzung ?? geholt;
+  const isTeacher = auth?.role === "teacher" || auth?.role === "admin";
+  // Sitzung je Klasse für alle Werkzeuge: Seiten ohne eigene Wahl (wahl/sitzung)
+  // bekommen sie hier — beim Öffnen fragt die Leiste einmal je Tab nach der Klasse.
+  const eigeneWahl = !wahl && !sitzung;
+  const intern = useWerkzeugSitzung(tool, isTeacher && eigeneWahl, { refId });
+  const w = wahl ?? (eigeneWahl ? intern : undefined);
+  const session = sitzung ?? w?.sitzung ?? geholt;
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-  // Hook muss vor dem frühen Return laufen.
+  // Hooks müssen vor dem frühen Return laufen.
   const joinUrl = useLanUrl(session ? `/play/simulation/${session.code}` : "");
+  const merk = `hp_tool_sitzung_${tool}${refId != null ? `_${refId}` : ""}`;
+  const gewaehlt = intern.sitzung?.code;
+  useEffect(() => {
+    if (!isTeacher || !eigeneWahl || intern.laedt) return;
+    if (gewaehlt) {
+      try { sessionStorage.setItem(merk, gewaehlt); } catch { /* nur für jetzt */ }
+      setFenster(f => (f === "start" ? null : f));
+      return;
+    }
+    let alt: string | null = null;
+    try { alt = sessionStorage.getItem(merk); } catch { /* ohne Speicher fragen wir eben */ }
+    if (alt === "ohne") return;
+    if (alt && intern.meine.some(z => z.code === alt)) intern.waehle(alt);
+    else setFenster(f => f ?? "start");
+    // intern.waehle/meine ändern sich je Render; entscheidend sind Laden und Wahl
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isTeacher, eigeneWahl, intern.laedt, gewaehlt, merk]);
 
-  const isTeacher = auth?.role === "teacher" || auth?.role === "admin";
   if (!isTeacher) return null;
 
+  function ohneSitzung() {
+    try { sessionStorage.setItem(merk, "ohne"); } catch { /* nur für jetzt */ }
+    setFenster(null);
+  }
+
   async function oeffne(f: Fenster) {
+    // Ohne gewählte Sitzung erst die Klasse wählen, damit jede ihren eigenen Code bekommt
+    if (!session && eigeneWahl) { setFenster("start"); return; }
     setFenster(f);
     if (session) return;
     try {
@@ -106,7 +135,7 @@ export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht,
         <MenueAbschnitt titel={session?.scope_label ? `Sitzung · ${session.scope_label}` : "Sitzung"}>
           {!anonym && <MenuePunkt onClick={() => oeffne("dashboard")} title="Live: wer macht mit, wie weit, was gerade">📈 Dashboard</MenuePunkt>}
           {!anonym && <MenuePunkt onClick={() => oeffne("auswertung")} title="Kennzahlen, schwerste Aufgaben, Download">📊 Auswertung</MenuePunkt>}
-          {wahl && <MenuePunkt onClick={() => setFenster("wechseln")}>🔄 Sitzung wechseln / neue Klasse</MenuePunkt>}
+          {w && <MenuePunkt onClick={() => setFenster("wechseln")}>🔄 Sitzung wechseln / neue Klasse</MenuePunkt>}
           <MenuePunkt onClick={() => oeffne("beitritt")}>📱 Code, QR und Gastzugang</MenuePunkt>
           {session && !anonym && !quelle && <MenuePunkt onClick={neueRunde} gefahr title="Löscht die gemeldeten Stände dieser Sitzung">🧹 Neue Runde</MenuePunkt>}
         </MenueAbschnitt>
@@ -139,10 +168,27 @@ export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht,
           <TicketMelden feature={tool} onFertig={schliessen} />
         </Schublade>
       )}
-      {fenster === "wechseln" && wahl && (
+      {fenster === "wechseln" && w && (
         <Schublade titel="🔄 Sitzung wechseln" onClose={schliessen}>
-          <SitzungLeiste wahl={wahl} />
+          <SitzungLeiste wahl={w} />
         </Schublade>
+      )}
+      {fenster === "start" && eigeneWahl && (
+        <div className="fixed inset-0 z-100 flex items-center justify-center bg-black/60 p-4" onClick={ohneSitzung}>
+          <div role="dialog" aria-modal="true" aria-label={`Sitzung für ${title}`} onClick={e => e.stopPropagation()}
+            className="bg-page border border-line rounded-2xl w-full max-w-3xl max-h-[85vh] overflow-y-auto shadow-2xl text-left p-5 flex flex-col gap-3">
+            <div className="flex items-center gap-2">
+              <h2 className="text-xl font-black flex-1">{title}: für welche Klasse?</h2>
+              <button type="button" className="btn-secondary text-sm" onClick={ohneSitzung}>Ohne Sitzung weiter</button>
+            </div>
+            <p className="text-sm text-muted">
+              Jede Klasse bzw. jeder Kurs bekommt einen eigenen Code, ein eigenes Dashboard und eine eigene Auswertung.
+              Lernende, die die Sim direkt öffnen, landen automatisch in der Sitzung ihrer Klasse.
+            </p>
+            <ToolSessionList slug={tool} wahl={intern} titel="Oder fortsetzen" />
+            {intern.fehler && <p className="text-sm text-bad">{intern.fehler}</p>}
+          </div>
+        </div>
       )}
 
       {fenster === "beitritt" && (

@@ -8,6 +8,7 @@ import { useLessonSession } from "@/contexts/LessonSessionContext";
 import { LessonGuideSidebar } from "@/components/LessonGuideSidebar";
 import { MaterialViewerOverlay } from "@/components/MaterialViewerOverlay";
 import { LehrkraftLeiste } from "@/components/LehrkraftSpielt";
+import { SimSitzungAuto } from "@/contexts/SimSitzungContext";
 
 // Pages that use the full screen — only icon strip shown
 const FULLSCREEN = ["/aktivitaeten/caputh/host/", "/play/"];
@@ -42,7 +43,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex app-viewport overflow-hidden">
       <Sidebar />
       <main className={`flex-1 min-h-0 h-full app-scroll flex flex-col transition-[margin-left,margin-right] duration-200 ease-out ${panelOpen ? "ml-72" : ""} ${lessonMarginRight}`}>
-        {children}
+        <SimSitzungAuto>{children}</SimSitzungAuto>
       </main>
       <LessonGuideSidebar />
       <MaterialViewerOverlay />

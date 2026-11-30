@@ -10,7 +10,7 @@
 import { useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api, type SitzungZeile } from "@/lib/api";
-import { fortschrittVon, sekunden, vor, zelle, type SitzungAnsicht, type SitzungQuelle } from "@/lib/sitzung/typen";
+import { fortschrittVon, sekunden, vor, zelle, type LogEintrag, type SitzungAnsicht, type SitzungQuelle } from "@/lib/sitzung/typen";
 
 export type DashboardArt = "tabelle" | "kacheln" | "matrix" | "rangliste";
 
@@ -56,7 +56,25 @@ function Balken({ wert }: { wert: number }) {
   );
 }
 
-export default function SitzungDashboard({ code, ansicht: vorgegeben, quelle, takt = 5000, leer, detail, detailLabel = "Log" }: {
+/** Verlauf einer Person: neueste oben, ✓/✗ wenn bewertet. */
+export function VerlaufListe({ eintraege }: { eintraege: LogEintrag[] }) {
+  if (!eintraege.length) return <p className="text-xs text-muted px-3 pb-2">Noch nichts im Verlauf.</p>;
+  return (
+    <ol className="text-xs px-3 pb-2 flex flex-col gap-0.5 max-h-60 overflow-y-auto">
+      {[...eintraege].reverse().map((e, i) => (
+        <li key={i} className="flex gap-2">
+          <span className={`w-3 shrink-0 ${e.ok === true ? "text-ok" : e.ok === false ? "text-bad" : "text-muted"}`}>
+            {e.ok === true ? "✓" : e.ok === false ? "✗" : "·"}
+          </span>
+          {e.zeit && <span className="text-muted tabular-nums shrink-0">{new Date(e.zeit).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}</span>}
+          <span>{e.text}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export default function SitzungDashboard({ code, ansicht: vorgegeben, quelle, takt = 5000, leer, detail: eigenesDetail, detailLabel = "Log" }: {
   code: string | undefined;
   ansicht?: SitzungAnsicht;
   /** Eigene Datenquelle (Adapter) statt des gemeinsamen Sitzungsstands */
@@ -81,6 +99,9 @@ export default function SitzungDashboard({ code, ansicht: vorgegeben, quelle, ta
     try { localStorage.setItem(SPEICHER, a); } catch { /* nur Bequemlichkeit */ }
   };
 
+  // Ohne eigenes Detail zeigt der Verlauf aus der Ansicht (ansicht.log) das Log
+  const log = ansicht?.log;
+  const detail = eigenesDetail ?? (log ? (z: SitzungZeile) => <VerlaufListe eintraege={log(z.daten)} /> : undefined);
   const spalten = ansicht?.spalten ?? [];
   const aufgaben = ansicht?.aufgaben ?? [];
 

@@ -13,6 +13,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useParams } from "next/navigation";
 import { api, type ToolSessionOut } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
+import { SimZugangGeben } from "@/contexts/SimSitzungContext";
 import { useGuestSession } from "@/hooks/useGuestSession";
 import { GuestExpired } from "@/components/GuestExpired";
 import { PlayerIdentityForm } from "@/components/PlayerIdentityForm";
@@ -367,8 +368,11 @@ export default function SimulationJoinPage() {
             />
           : tool.node;
 
+  // Jede Sim liest den Zugang über useSimZugang() (Stand ans Dashboard melden)
+  const mitZugang = <SimZugangGeben zugang={lernend ? { code, token: auth ? null : guest.token } : undefined}>{body}</SimZugangGeben>;
+
   // Angemeldete gehen direkt hinein — für sie gilt die Werkzeug-Freigabe.
-  if (auth) return <Buehne>{body}</Buehne>;
+  if (auth) return <Buehne>{mitZugang}</Buehne>;
 
   if (guest.expired) return <GuestExpired gameIcon={tool.icon} onRejoin={guest.rejoin} />;
 
@@ -389,5 +393,5 @@ export default function SimulationJoinPage() {
     );
   }
 
-  return <Buehne>{body}</Buehne>;
+  return <Buehne>{mitZugang}</Buehne>;
 }

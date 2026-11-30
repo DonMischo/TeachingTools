@@ -140,6 +140,28 @@ Auswertung jederzeit: Auf Host-Seiten öffnet sie `AuswertungKnopf`, in Sims das
 
 1. **Seite:** `<MeinWerkzeug action={<ToolSessionBar tool="slug" title="…" ansicht={…} />} />`.
 2. **Komponente:** Sie beginnt mit `<SimKopf titel action={action}>Beschreibung</SimKopf>`, darunter folgt die Reiterleiste.
-3. **Stand der Lernenden:** `useMeinStand` schreibt ihn, `lib/<slug>/sitzung.ts` liefert die `SitzungAnsicht`.
+3. **Stand der Lernenden:** `useMeinStand(useSimZugang(), daten, aktuell)` schreibt ihn, `lib/<slug>/sitzung.ts` liefert die `SitzungAnsicht` (Abschnitt 9).
 4. **Host-Seite, falls es eine gibt:** `SitzungKopf` + `SitzungDashboard`. Die Startseite bekommt eine `SitzungListe`.
 5. **Hilfe, README und features.yml** im selben Zug nachziehen.
+
+## 9. Sitzung und Stand je Sim
+
+**Sitzung wählen** macht die `ToolSessionBar` für jede Sim selbst: Beim Öffnen fragt sie die Lehrkraft einmal je Tab nach Klasse/Kurs (oder »Ohne Sitzung weiter«). Eine Seite mit eigener Wahl gibt `wahl` oder `sitzung` mit, dann fragt die Leiste nicht.
+
+**Lernende** bekommen den Zugang zur Sitzung über den Kontext, nicht als Prop:
+- über Code/QR setzt `/play/simulation/<code>` ihn,
+- wer `/simulationen/<slug>` direkt öffnet, landet in der offenen Sitzung der eigenen Klasse bzw. des Kurses (`SimSitzungAuto`, `/api/tool-sessions/fuer-mich`).
+
+**Was eine Sim tun muss, damit die Lehrkraft sieht, was die Lernenden machen:**
+
+1. In der Komponente den Stand melden:
+   ```tsx
+   const zugang = useSimZugang();
+   useMeinStand(zugang, { aufgaben, log }, aktuellerReiter);
+   ```
+   - `daten` ist ein kleines JSON (wenige kB): je Aufgabe Ergebnis und Versuche, Punkte, geschaffte Stufen.
+   - `log`: die letzten Ereignisse, höchstens 50, je `{ zeit: ISO, text: "37 + 45 = 82", ok: true }`. Ältere fallen vorne heraus.
+   - `aktuell`: was gerade offen ist (»Üben: Subtrahieren«), höchstens 120 Zeichen.
+2. In `lib/<slug>/sitzung.ts` die `SitzungAnsicht` beschreiben: `spalten` (Kennzahlen), optional `aufgaben` + `geschafft` (Matrix), `rang`, und `log: d => liste(d, "log") as LogEintrag[]` für den aufklappbaren Verlauf.
+3. Die Seite gibt sie der Leiste mit: `<ToolSessionBar tool="slug" title="…" ansicht={meineAnsicht()} />`.
+4. Lehrkräfte melden keinen Stand (`useSimZugang()` ist für sie leer); Tests mit gemocktem `useMeinStand` prüfen, was gemeldet wird.

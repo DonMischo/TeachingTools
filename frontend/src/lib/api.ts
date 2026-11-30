@@ -2178,6 +2178,9 @@ export const api = {
   },
 
   toolSessions: {
+    /** Lernende: offene Sitzungen dieses Werkzeugs für die eigene Klasse/den eigenen Kurs, neueste zuerst */
+    fuerMich: (tool: string) =>
+      apiFetch<{ code: string; scope_label: string | null; lehrkraft: string }[]>(`tool-sessions/fuer-mich?tool=${encodeURIComponent(tool)}`),
     /** Session der Lehrkraft für dieses Werkzeug — legt sie beim ersten Mal an. */
     /** `scope` (Challenge, Markieren): je Klasse bzw. Kurs eine eigene Sitzung. */
     create: (tool_slug: string, ref_id?: number, scope?: { class_id?: number; group_id?: number }) =>

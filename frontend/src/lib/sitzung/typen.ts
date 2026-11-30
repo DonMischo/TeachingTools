@@ -35,6 +35,9 @@ export type Spalte = {
 
 export type Aufgabe = { id: string; titel: string; icon?: string };
 
+/** Ein Eintrag im Verlauf einer Person: was sie gemacht hat und wie es ausging. */
+export type LogEintrag = { zeit?: string; text: string; ok?: boolean };
+
 export interface SitzungAnsicht {
   spalten: Spalte[];
   /** Aufgaben für Haken-Matrix und »am schwersten«. */
@@ -42,6 +45,8 @@ export interface SitzungAnsicht {
   geschafft?: (d: Daten, aufgabe: string) => boolean;
   /** Fortschritt 0–1 für Balken und Kacheln; ohne Angabe: Anteil geschaffter Aufgaben. */
   fortschritt?: (d: Daten) => number;
+  /** Verlauf je Person (neueste zuletzt), aufklappbar in der Dashboard-Tabelle. */
+  log?: (d: Daten) => LogEintrag[];
   /** Wertung für die Ansicht »Rangliste«. */
   rang?: { titel: string; art: "zahl" | "zeit"; richtung: "min" | "max"; wert: (d: Daten) => number | null };
 }
