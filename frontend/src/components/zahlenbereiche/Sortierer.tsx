@@ -6,6 +6,8 @@
 import { useEffect, useRef, useState } from "react";
 import { BEREICHE, begruendung, bereicheVon, FARBE, pruefeAuswahl, wuerfleZahl, ZEICHEN, type Bereich, type Zahl } from "@/lib/zahlenbereiche";
 import { ZahlAnzeige } from "./teile";
+import { text as zahlText } from "@/lib/zahlenbereiche";
+import { useSimMelden } from "@/hooks/useSimStand";
 
 const BEST = "hp_zahlenbereiche_detektiv_best";
 const lies = () => { try { return Number(localStorage.getItem(BEST)) || 0; } catch { return 0; } };
@@ -22,6 +24,7 @@ export default function Sortierer() {
   const [stand, setStand] = useState({ punkte: 0, aufgaben: 0, richtig: 0, serie: 0 });
   const [zeit, setZeit] = useState(60);
   const [best, setBest] = useState(0);
+  const melden = useSimMelden();
   const fertig = laeuft && ((modus === "zehn" && stand.aufgaben >= 10 && !rueck) || (modus === "zeit" && zeit <= 0));
   const uhr = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -33,6 +36,7 @@ export default function Sortierer() {
   }, [laeuft, modus]);
   useEffect(() => {
     if (!fertig) return;
+    melden.gespielt("detektiv", stand.punkte, `Zahlen-Detektiv: ${stand.punkte} Punkte, ${stand.richtig}/${stand.aufgaben} richtig`);
     if (stand.punkte > best) { setBest(stand.punkte); try { localStorage.setItem(BEST, String(stand.punkte)); } catch { /* egal */ } }
   }, [fertig]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -43,6 +47,8 @@ export default function Sortierer() {
   const umschalten = (b: Bereich) => { if (rueck) return; setWahl(w => { const n = new Set(w); if (n.has(b)) n.delete(b); else n.add(b); return n; }); };
   const pruefen = () => {
     const p = pruefeAuswahl(zahl, wahl);
+    const gewaehlt = BEREICHE.filter(b => wahl.has(b)).map(b => ZEICHEN[b]).join(", ") || "nichts";
+    melden.geloest("bereiche", p.richtig, `Detektiv: ${zahlText(zahl)} → ${gewaehlt} ${p.richtig ? "✓" : `✗ (richtig: ${bereicheVon(zahl).map(b => ZEICHEN[b]).join(", ")})`}`);
     setStand(s => {
       const serie = p.richtig ? s.serie + 1 : 0;
       return { punkte: s.punkte + (p.richtig ? 10 + Math.min(serie - 1, 5) * 2 : 0), aufgaben: s.aufgaben + 1, richtig: s.richtig + (p.richtig ? 1 : 0), serie };

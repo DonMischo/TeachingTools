@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { begruendung, FANGZIELE, kleinsterBereich, FARBE, wuerfleZahl, type Bereich, type Fangziel, type Zahl } from "@/lib/zahlenbereiche";
 import { ZahlAnzeige } from "./teile";
+import { useSimMelden } from "@/hooks/useSimStand";
 
 const BEST = "hp_zahlenbereiche_regen_best";
 const KORB = 0.16; // Korbbreite als Anteil der Feldbreite
@@ -31,6 +32,7 @@ export default function Zahlenregen() {
   const [, setTakt] = useState(0);
   const [ende, setEnde] = useState<{ punkte: number; grund: string } | null>(null);
   const [best, setBest] = useState(0);
+  const melden = useSimMelden();
   const feld = useRef<HTMLDivElement>(null);
   const s = useRef({ korb: 0.5, tropfen: [] as Tropfen[], punkte: 0, herzen: 3, treffer: 0, level: 0, naechste: 0, id: 0, zuletzt: 0, links: false, rechts: false, meldung: "" });
 
@@ -43,7 +45,8 @@ export default function Zahlenregen() {
     setLaeuft(false);
     setEnde({ punkte: p, grund });
     setBest(b => { if (p > b) { try { localStorage.setItem(BEST, String(p)); } catch { /* egal */ } return p; } return b; });
-  }, []);
+    melden.gespielt("regen", p, `Zahlenregen: ${p} Punkte, ${s.current.treffer} Treffer — ${grund}`);
+  }, [melden]);
 
   useEffect(() => {
     if (!laeuft) return;

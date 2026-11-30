@@ -9,6 +9,8 @@ import {
   BEREICHE, begruendung, bereicheVon, FARBE, kleinsterBereich, leseZahl, schluessel, STECKBRIEFE, text, wuerfleZahl, ZEICHEN, type Bereich, type Zahl,
 } from "@/lib/zahlenbereiche";
 import { BereichZeichen, ZahlAnzeige } from "./teile";
+import { text as zahlText } from "@/lib/zahlenbereiche";
+import { useSimMelden } from "@/hooks/useSimStand";
 
 const B = 800, H = 470;
 /** Ellipsen, außen → innen, nach links verschoben, damit jeder Ring rechts Platz für seine Zahlen hat */
@@ -104,6 +106,7 @@ export default function Mengenbild() {
   const [sortieren, setSortieren] = useState<Zahl | null>(null);
   const [rueck, setRueck] = useState<{ ok: boolean; text: string } | null>(null);
   const [punkte, setPunkte] = useState({ richtig: 0, gesamt: 0 });
+  const melden = useSimMelden();
   const [schwebe, setSchwebe] = useState<Schwebe | null>(null);
 
   const plaetze = useMemo(() => {
@@ -118,6 +121,7 @@ export default function Mengenbild() {
     if (!x) { setFehler("Nicht verstanden. Beispiele: 7, −3, 3/4, 2,5, 0,(3), √2, pi"); return; }
     setFehler(""); setEingabe(""); dazu(x); setGewaehlt(kleinsterBereich(x));
     setRueck({ ok: true, text: begruendung(x) });
+    melden.erkundet(`Eigene Zahl ${zahlText(x)} liegt in ${ZEICHEN[kleinsterBereich(x)]}`);
   };
 
   const neueAufgabe = () => { setSortieren(wuerfleZahl(Math.random, 2)); setRueck(null); };
@@ -131,6 +135,7 @@ export default function Mengenbild() {
     const soll = kleinsterBereich(sortieren);
     const ok = b === soll;
     setPunkte(p => ({ richtig: p.richtig + (ok ? 1 : 0), gesamt: p.gesamt + 1 }));
+    melden.geloest("einsortieren", ok, `Einsortieren: ${zahlText(sortieren)} → ${ZEICHEN[b]} ${ok ? "✓" : `✗ (richtig: ${ZEICHEN[soll]})`}`);
     setRueck({ ok, text: ok ? begruendung(sortieren) : `Nicht ganz: Die Zahl gehört ins innerste Feld ${ZEICHEN[soll]}. ${begruendung(sortieren)}` });
     dazu(sortieren);
     setGewaehlt(soll);

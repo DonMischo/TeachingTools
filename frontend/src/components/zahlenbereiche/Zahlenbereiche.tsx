@@ -15,6 +15,7 @@ import Steckbriefe from "./Steckbriefe";
 import Sortierer from "./Sortierer";
 import Zahlenregen from "./Zahlenregen";
 import { SimKopf } from "@/components/SimKopf";
+import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
 
 const BLAETTER = [
   { id: "menge", icon: "🪆", label: "Mengenbild" },
@@ -49,7 +50,10 @@ const INHALT: Record<Blatt, () => ReactNode> = {
 export default function Zahlenbereiche({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "menge");
+  const b = BLAETTER.find(x => x.id === blatt)!;
+  const { melden } = useStandMelden("zahlenbereiche", `${b.icon} ${b.label}`);
   return (
+    <SimMelden.Provider value={melden}>
     <div className="page">
       <SimKopf titel="🪆 Zahlenbereiche" action={action}>
         Von den natürlichen bis zu den reellen Zahlen: ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ als Mengenbild und auf dem Zahlenstrahl,
@@ -65,5 +69,6 @@ export default function Zahlenbereiche({ action, vorgabe }: { action?: ReactNode
       </div>}
       {INHALT[blatt]()}
     </div>
+    </SimMelden.Provider>
   );
 }
