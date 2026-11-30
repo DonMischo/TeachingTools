@@ -22,6 +22,8 @@ import Tastenjagd from "@/components/tippen/Tastenjagd";
 import TippMaterial from "@/components/tippen/TippMaterial";
 import Bestenliste from "@/components/tippen/Bestenliste";
 import Wettschreiben from "@/components/tippen/Wettschreiben";
+import { useSimStand } from "@/hooks/useSimStand";
+import { leererTippStand, tippErgebnis, type TippErgebnis } from "@/lib/tippen/sitzung";
 
 const MODI = [
   { id: "lektionen", label: "📚 Lektionen", nurHost: false },
@@ -73,15 +75,17 @@ export default function Tippen({
    * abgelehnter Wert (unplausibel, Werkzeug gesperrt) soll dem Kind nicht die
    * gerade geschaffte Runde vermiesen.
    */
+  const { aendern } = useSimStand("tippen", leererTippStand, MODI.find(m => m.id === modus)!.label.replace(/^\S+ /, ""));
   const melden = useCallback(
-    (modus: TippModus) =>
-      verwaltung
-        ? (e: { wert: number; anschlaege: number; fehler: number; dauer_ms: number; kontext: string }) => {
-            const { wert, ...extra } = e;
-            api.bestenlisten.eintragen("tippen", { modus, wert, extra }).catch(() => {});
-          }
-        : undefined,
-    [verwaltung],
+    (modus: TippModus) => (e: TippErgebnis) => {
+      // in den Sitzungsstand (Dashboard der Lehrkraft) …
+      aendern(s => tippErgebnis(s, modus, e));
+      // … und mit Konto in die Bestenliste
+      if (!verwaltung) return;
+      const { wert, ...extra } = e;
+      api.bestenlisten.eintragen("tippen", { modus, wert, extra }).catch(() => {});
+    },
+    [verwaltung, aendern],
   );
 
   const texte = sammlung ? alsLektionen(sammlung) : LEKTIONEN;
