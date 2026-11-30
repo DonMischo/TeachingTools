@@ -4,7 +4,7 @@
  *   Start → Anmeldung (AGB, Rechte) → fünf Nachmittage → Jonas' Handy → Datenspiegel
  * Der Stand liegt nur im Browser (localStorage), nichts geht an den Server.
  */
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ergaenze, klassenZeit, klassenZiel, neuerStand, starte, zeit, zumSpiegel } from "@/lib/klikk/motor";
 import { api, type KlikkUhr } from "@/lib/api";
 import { TAGE } from "@/lib/klikk/geschichte";
@@ -19,6 +19,8 @@ import OpferWoche from "./OpferWoche";
 import Morgen from "./Morgen";
 import type { MausZugang } from "@/lib/api";
 import { SimKopf } from "@/components/SimKopf";
+import { useSimStand, mitLog } from "@/hooks/useSimStand";
+import { klikkAktuell, klikkEreignisse, leererKlikkStand, mitKlikk } from "@/lib/klikk/sitzung";
 
 const SCHLUESSEL = "hp_klikk_stand";
 
@@ -45,6 +47,17 @@ export default function Klikk({ action, zugang, verwaltung, konto }: { action?: 
     if (!stand) return;
     try { localStorage.setItem(SCHLUESSEL, JSON.stringify(stand)); } catch { /* voll oder gesperrt */ }
   }, [stand]);
+
+  // Lernende melden ihre Entscheidungen neutral an die Sitzung (nur Sitzungskontext, nie die Lehrkraft).
+  const { aendern: melde } = useSimStand("klikk", leererKlikkStand, klikkAktuell(stand));
+  const vorher = useRef<Stand | null>(null);
+  useEffect(() => {
+    if (!stand) return;
+    const alt = vorher.current;
+    vorher.current = stand;
+    const neu = alt && alt.seed === stand.seed ? klikkEreignisse(alt, stand) : [];
+    melde(k => neu.reduce((x, e) => mitLog(x, e.text, e.ok), mitKlikk(k, stand)));
+  }, [stand, melde]);
 
   const setze = useCallback((f: (s: Stand) => Stand) => setStand(s => (s ? f(s) : s)), []);
 

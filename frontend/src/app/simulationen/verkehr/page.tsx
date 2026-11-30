@@ -5,6 +5,7 @@ import { ToolSessionBar } from "@/components/ToolSessionBar";
 import { RequireAccount } from "@/components/RequireAccount";
 import { useAuth } from "@/contexts/AuthContext";
 import { api } from "@/lib/api";
+import { verkehrAnsicht } from "@/lib/verkehr/sitzung";
 
 export default function VerkehrPage() {
   const { auth } = useAuth();
@@ -19,7 +20,7 @@ export default function VerkehrPage() {
 
   return (
     <RequireAccount icon="🚦" title="GTA – Ganztagsaufmerksamkeit im Verkehr – zu Fuß">
-      <Verkehr action={<ToolSessionBar tool="verkehr" title="GTA – Ganztagsaufmerksamkeit im Verkehr – zu Fuß" />} zugang={code ? { code } : null}
+      <Verkehr action={<ToolSessionBar tool="verkehr" title="GTA – Ganztagsaufmerksamkeit im Verkehr – zu Fuß" ansicht={verkehrAnsicht()} />} zugang={code ? { code } : null}
         speicherSchluessel={auth ? `konto-${auth.user_type}-${auth.student?.id ?? auth.teacher?.id ?? 0}` : "geraet"}
         konto={auth?.user_type === "student"} />
     </RequireAccount>

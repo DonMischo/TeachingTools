@@ -26,6 +26,8 @@ import Posteingang from "./Posteingang";
 import { MedienLiveKontext, useMedienLive, type LiveZugang } from "@/lib/medien/live";
 import { useAuth } from "@/contexts/AuthContext";
 import { SimKopf } from "@/components/SimKopf";
+import { useSimStand, mitLog } from "@/hooks/useSimStand";
+import { leererMedienStand, medienTexte, mitFortschritt } from "@/lib/medien/sitzung";
 
 /** Lehrkraft: alles freischalten gilt nur für diese Browser-Sitzung (Tab), gespeichert wird nichts */
 const ALLES_FREI = "hp_medien_alles_frei";
@@ -83,6 +85,10 @@ export default function Medien({ action, vorgabe, speicher, live, sitzungFrei }:
   const zugang = typeof speicher === "object" ? speicher : undefined;
   const schluessel = speicher === undefined ? "browser" : zugang ? `${zugang.code}:${zugang.token ?? ""}` : "konto";
 
+  // Lernende melden Stationen, Demos und Rekorde an die Sitzung (Lehrkräfte haben keinen Zugang).
+  const { aendern: melde } = useSimStand("medien", leererMedienStand, REITER.find(r => r.id === reiter)?.label);
+  useEffect(() => { melde(s => mitFortschritt(s, f)); }, [melde, f]);
+
   const [neuerErfolg, setNeuerErfolg] = useState<(typeof ERFOLGE)[number] | null>(null);
   const zeige = (neu: Fortschritt) => {
     aktuell.current = neu; setF(neu);
@@ -108,12 +114,15 @@ export default function Medien({ action, vorgabe, speicher, live, sitzungFrei }:
   };
   const aendere = (aenderung: Aenderung) => {
     const vorher = erreichte(aktuell.current);
-    const neu = aenderung(aktuell.current);
+    const aktuellVorher = aktuell.current;
+    const neu = aenderung(aktuellVorher);
     if (neu === aktuell.current) return;
     // Neu erreichter Erfolg? Kurz einblenden.
     const frisch = ERFOLGE.find(e => !vorher.has(e.id) && e.wert(neu) >= e.ziel);
     if (frisch) { setNeuerErfolg(frisch); window.setTimeout(() => setNeuerErfolg(x => (x?.id === frisch.id ? null : x)), 5000); }
     zeige(neu);
+    const texte = medienTexte(aktuellVorher, neu);
+    if (texte.length) melde(s => texte.reduce((x, t) => mitLog(x, t, true), s));
     if (speicher === undefined) schreibe(neu); else sende(neu);
   };
   const zuruecksetzen = () => {

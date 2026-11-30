@@ -13,6 +13,8 @@ import { GESTEN } from "@/lib/verkehr/gesten";
 import { MELDUNGEN, type Meldung, type RegelId } from "@/lib/verkehr/regeln";
 import { soloNetz } from "@/lib/verkehr/netz";
 import { ERFOLGE, MISSIONEN } from "@/lib/verkehr/missionen";
+import { useSimStand, mitLog } from "@/hooks/useSimStand";
+import { leererVerkehrStand, mitFortschritt, neuTexte } from "@/lib/verkehr/sitzung";
 import { ECHTE_UHR, FAKTOR_MAX, gestellt, mitFaktor, type Abfahrt, type UhrStellung } from "@/lib/verkehr/fahrplan";
 import type { SchildArt } from "@/lib/verkehr/schilder";
 import { useVerkehrLive, type Zugang } from "./useVerkehrLive";
@@ -199,6 +201,14 @@ export default function Verkehr({ action, zugang = null, speicherSchluessel = "l
 
   const fortschritt = useFortschritt(speicherSchluessel);
   const { buche } = fortschritt;
+  // Lernende melden Aufträge, Verstöße und Erfolge an die Sitzung — nur über den
+  // Sitzungskontext, nie über den Live-Raum-Code der Lehrkraft (Prop `zugang`).
+  const { aendern: melde } = useSimStand("verkehr", leererVerkehrStand, `Unterwegs: ${untergrund}`);
+  useEffect(() => { melde((s) => mitFortschritt(s, fortschritt.f, punkte)); }, [melde, fortschritt.f, punkte]);
+  useEffect(() => {
+    const texte = neuTexte(fortschritt.neu.auftraege, fortschritt.neu.erfolge);
+    if (texte.length) melde((s) => texte.reduce((x, t) => mitLog(x, t, true), s));
+  }, [melde, fortschritt.neu]);
 
   /** LTB etwas sagen lassen — er entscheidet selbst, ob es gerade passt. */
   const ltbSag = useCallback((a: LtbAnlass) => {
@@ -220,8 +230,9 @@ export default function Verkehr({ action, zugang = null, speicherSchluessel = "l
   const onMeldung = useCallback((m: Meldung, t: number) => {
     zeige(m);
     buche({ typ: "meldung", id: m.id, t });
+    if (m.schwer) melde((s) => mitLog(s, `Schwerer Verstoß: ${m.text}`, false));
     ltbSag({ typ: "meldung", id: m.id });
-  }, [zeige, buche, ltbSag]);
+  }, [zeige, buche, ltbSag, melde]);
 
   const onUntergrund = useCallback((art: Untergrund["art"] | "bus") => { setUntergrund(art); ltbSag({ typ: "untergrund", art }); }, [ltbSag]);
   // Vorige Werte als Ref: der Tipp kommt nur beim Wechsel, nicht bei jedem Update.
