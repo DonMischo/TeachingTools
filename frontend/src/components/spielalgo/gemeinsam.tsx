@@ -5,6 +5,7 @@
  * Knopfleiste dazu und der Rahmen aus Bühne + Erklärung.
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 
 export const TEMPI: [number, string][] = [
   [0.05, "Zeitlupe"], [0.25, "langsam"], [1, "mittel"], [5, "schnell"], [40, "sehr schnell"], [100000, "sofort"],
@@ -89,6 +90,16 @@ export function useAblauf(start: () => Generator<string, unknown>, deps: unknown
     return () => cancelAnimationFrame(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [laeuft, tempo, runde]);
+
+  // Erkunden für den Sitzungsverlauf: jeder selbst angestoßene Lauf (neue Einstellung, »neu«),
+  // nicht der automatische beim Öffnen des Reiters. Der Reiter steht davor (Spielalgorithmen.tsx).
+  const melden = useSimMelden();
+  const laeufe = useRef(0);
+  useEffect(() => {
+    if (!fertig || laeufe.current++ === 0) return;
+    melden.erkundet(`erzeugt in ${schritte} Schritten${notiz ? ` – ${notiz.slice(0, 80)}` : ""}`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fertig]);
 
   return {
     takt, notiz, schritte, laeuft, fertig, tempo, setTempo,

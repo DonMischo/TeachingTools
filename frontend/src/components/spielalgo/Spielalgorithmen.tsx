@@ -4,7 +4,7 @@
  * Je Reiter ein Verfahren mit Erklärung und Schritt-für-Schritt-Ablauf.
  * Rechenkerne in `lib/spielalgo/`, Labyrinth-Erzeuger aus `lib/regeln`.
  */
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import LabyrinthVergleich from "./LabyrinthVergleich";
@@ -15,6 +15,7 @@ import Gelaende from "./Gelaende";
 import Wegsuche from "./Wegsuche";
 import Zyklisch from "./Zyklisch";
 import { SimKopf } from "@/components/SimKopf";
+import { SimMelden, useStandMelden, type Melden } from "@/hooks/useSimStand";
 
 const REITER = [
   { id: "labyrinth", icon: "🌀", label: "Labyrinthe" },
@@ -35,7 +36,12 @@ const chip = (an: boolean) =>
 export default function Spielalgorithmen({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
   const fest = wahl(vorgabe, "reiter", REITER.map(r => r.id));
   const [reiter, setReiter] = useState<Reiter>(fest ?? "labyrinth");
+  const r = REITER.find(x => x.id === reiter)!;
+  const { melden } = useStandMelden("spielalgo", r.label);
+  // Jeder Lauf zählt für seinen Reiter und steht mit dessen Namen im Verlauf.
+  const imReiter = useMemo<Melden>(() => ({ ...melden, erkundet: text => melden.erkundet(`${r.label}: ${text}`, r.id) }), [melden, r]);
   return (
+    <SimMelden.Provider value={imReiter}>
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">
       <SimKopf titel="🎲 Spielalgorithmen" action={action}>
         Wie bauen Spiele ihre Welten selbst? Labyrinthe, Räume, Höhlen, Wälder, Gebirge, Wege und ganze Abenteuer – Schritt für Schritt zum Zuschauen und Ausprobieren.
@@ -56,6 +62,7 @@ export default function Spielalgorithmen({ action, vorgabe }: { action?: ReactNo
       {reiter === "zyklus" && <Zyklisch />}
       {reiter === "mehr" && <Mehr />}
     </div>
+    </SimMelden.Provider>
   );
 }
 
