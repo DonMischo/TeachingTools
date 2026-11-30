@@ -8,7 +8,8 @@
  * wandert«) und die Größenleiter: Dinge aus dem Alltag auf einer
  * logarithmischen Achse, damit man ein Gefühl für die Einheiten bekommt.
  */
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import {
   HOCH, KATEGORIEN, bestEinheit, faktor, kategorie, kommaStellen, laengenSchritt, ohneHohlmasse, schritt, umrechnen, ungefaehr, zahl,
   type Kategorie,
@@ -200,6 +201,16 @@ export default function Umrechnen() {
 
   const v = Number(eingabe.replace(",", ".").replace(/\s/g, ""));
   const gueltig = eingabe.trim() !== "" && Number.isFinite(v);
+
+  // Sitzung: nur Erkunden — welche Größe offen ist und was umgerechnet wurde (sobald die Eingabe 1,5 s ruht)
+  const melden = useSimMelden();
+  useEffect(() => { melden.erkundet(`Größe angesehen: ${voll.icon} ${voll.name}`, `kat-${katId}`); }, [katId, melden]); // eslint-disable-line react-hooks/exhaustive-deps
+  const einheit = k.einheiten[von]?.zeichen;
+  useEffect(() => {
+    if (!gueltig || eingabe.trim() === "1" || !einheit) return;
+    const t = setTimeout(() => melden.erkundet(`Umgerechnet: ${eingabe.trim()} ${einheit}`, "umgerechnet"), 1500);
+    return () => clearTimeout(t);
+  }, [eingabe, einheit, gueltig, melden]);
 
   return (
     <div className="flex flex-col gap-4">

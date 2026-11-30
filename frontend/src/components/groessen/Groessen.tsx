@@ -9,6 +9,7 @@ import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import Umrechnen from "./Umrechnen";
 import Dimensionen from "./Dimensionen";
 import { SimKopf } from "@/components/SimKopf";
+import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
 
 const BLAETTER = [
   { id: "umrechnen", icon: "🔁", label: "Umrechnen" },
@@ -19,7 +20,10 @@ export default function Groessen({ action, vorgabe }: { action?: ReactNode; vorg
   // Station mit festem Reiter: ohne Reiterleiste, wie es der TaskCrawler verspricht.
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<(typeof BLAETTER)[number]["id"]>(festerReiter ?? "umrechnen");
+  const b = BLAETTER.find(x => x.id === blatt)!;
+  const { melden } = useStandMelden("groessen", `${b.icon} ${b.label}`);
   return (
+    <SimMelden.Provider value={melden}>
     <div className="page">
       <SimKopf titel={<>🪜 Größen &amp; Einheiten</>} action={action}>
         Länge, Fläche, Volumen, Gewicht, Zeit und Geld umrechnen — mit Einheitenleiter, Alltagsbeispielen und der Frage,
@@ -39,5 +43,6 @@ export default function Groessen({ action, vorgabe }: { action?: ReactNode; vorg
 
       {blatt === "umrechnen" ? <Umrechnen /> : <Dimensionen />}
     </div>
+    </SimMelden.Provider>
   );
 }
