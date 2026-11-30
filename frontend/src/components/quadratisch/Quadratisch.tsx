@@ -28,6 +28,8 @@ import PruefungsBlatt from "./Pruefung";
 import Korbwurf from "./Korbwurf";
 import Feuerwehr from "./Feuerwehr";
 import { SimKopf } from "@/components/SimKopf";
+import { MatheStandGeben } from "@/components/mathe/MatheStand";
+import type { MausZugang } from "@/lib/api";
 
 const BLAETTER = [
   { id: "normal", icon: "🔵", label: "Normalparabel" },
@@ -60,11 +62,13 @@ const INHALT: Record<Blatt, () => ReactNode> = {
   feuerwehr: () => <Feuerwehr />,
 };
 
-export default function Quadratisch({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
+export default function Quadratisch({ action, vorgabe, zugang }: { action?: ReactNode; vorgabe?: Vorgabe; zugang?: MausZugang }) {
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "normal");
   const i = BLAETTER.findIndex(b => b.id === blatt);
+  const aktiv = BLAETTER.find(x => x.id === blatt);
   return (
+    <MatheStandGeben slug="quadratisch" aktuell={aktiv ? `${aktiv.icon} ${aktiv.label}` : null} zugang={zugang}>
     <div className="page">
       <SimKopf titel="⛲ Quadratische Funktionen" action={action}>
         Von der Normalparabel bis zur p-q-Formel, Schritt für Schritt: verschieben, strecken, Scheitelpunktform
@@ -89,5 +93,6 @@ export default function Quadratisch({ action, vorgabe }: { action?: ReactNode; v
         </div>
       )}
     </div>
+    </MatheStandGeben>
   );
 }

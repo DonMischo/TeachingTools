@@ -19,6 +19,7 @@ import {
 import { LEVEL, WELTEN, infoNach, type Info } from "@/lib/koordinaten/level";
 import { Tex } from "@/components/Tex";
 import { Spielfeld, type Effekt } from "./Spielfeld";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 const AKTION_MS = 380;
 const SATZ_MS = 2400;
@@ -275,6 +276,7 @@ function LevelAnsicht({ level, stand, onErgebnis, onKarte, onNaechstes, onInfo }
   const [meldung, setMeldung] = useState<{ text: string; gut: boolean } | null>(null);
   const [geschafft, setGeschafft] = useState<number | null>(null);
   const flaeche = useRef<HTMLDivElement>(null);
+  const melden = useMelden();
 
   const kopfRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -293,10 +295,11 @@ function LevelAnsicht({ level, stand, onErgebnis, onKarte, onNaechstes, onInfo }
         const st = sterneFuer(feld.zustand.fehler);
         setGeschafft(st);
         onErgebnis(level.id, st);
+        melden.geprueft(`lauf-${level.id}`, true, `Koordinaten-Lauf »${level.titel}«: ${st} Sterne, ${feld.zustand.fehler} Fehler`);
       }
     } else if (e.art === "daneben") setMeldung({ text: e.hinweis, gut: false });
     else if (e.art === "schon") setMeldung({ text: "Diesen Punkt hast du schon gesetzt.", gut: false });
-  }, [feld, level.id, onErgebnis]);
+  }, [feld, level.id, level.titel, onErgebnis, melden]);
 
   const tasten = useTastatur(spielerTu, demo.aktiv || geschafft !== null);
 

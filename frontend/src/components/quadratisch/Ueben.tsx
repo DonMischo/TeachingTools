@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { UEB_ARTEN, erzeugeUebung, feldLoesung, feldStimmt, nfZuSpf, scheitel, schnitt, pqFormel, type Feld, type Stufe, type UebAufgabe, type UebArt } from "@/lib/quadratisch";
 import { LEER, zaehle } from "@/components/prozent/ui";
 import { AufgabenGraph, FARBE, Term } from "./teile";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 const STUFEN = [{ id: 1, label: "⭐ leicht" }, { id: 2, label: "⭐⭐ mittel" }, { id: 3, label: "⭐⭐⭐ schwer" }] as const;
 const GRUPPEN = [{ id: "grund", label: "Verstehen" }, { id: "rechnen", label: "Rechnen" }] as const;
@@ -70,6 +71,7 @@ export default function Ueben() {
   const [weg, setWeg] = useState(false);
   const [gezaehlt, setGezaehlt] = useState(false);
   const [punkte, setPunkte] = useState(LEER);
+  const melden = useMelden();
 
   const neu = (aus = arten, st = stufe) => {
     setA(erzeugeUebung(aus[Math.floor(Math.random() * aus.length)], st));
@@ -88,6 +90,7 @@ export default function Ueben() {
     const u: Record<string, boolean> = {};
     for (const f of a.felder) u[f.key] = feldStimmt(f, ein[f.key]);
     setUrteil(u);
+    melden.geprueft(`ueben-${a.art}`, Object.values(u).every(Boolean), `Üben ${UEB_ARTEN.find(x => x.id === a.art)?.label ?? a.art}${tipps || weg ? " (mit Hilfe)" : ""}`);
     if (!gezaehlt && !tipps && !weg) { setPunkte(p => zaehle(p, Object.values(u).every(Boolean))); setGezaehlt(true); }
   };
   const alleRichtig = urteil && Object.values(urteil).every(Boolean);

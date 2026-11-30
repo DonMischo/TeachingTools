@@ -17,6 +17,7 @@ import { rechteck, schritt, stoss, type Koerper, type Strecke } from "@/lib/wurf
 import { ladeAvatar, type Avatar } from "@/components/gebaeude/avatar";
 import { F, Regler, Term } from "./teile";
 import Figuren3D from "./Figuren3D";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 const W = 660, H = 420, MX = 30, MY = 26;
 const X0 = -1, X1 = 33, Y0 = 0, Y1 = 16;
@@ -52,6 +53,7 @@ export default function Feuerwehr() {
   const [glut, setGlut] = useState<number[]>(() => level.braende.map(() => 1));
   const [wasser, setWasser] = useState(WASSER_START);
   const [punkte, setPunkte] = useState(0);
+  const melden = useMelden();
   const [status, setStatus] = useState<"laeuft" | "geloescht" | "leer" | "fertig">("laeuft");
   const [best, setBest] = useState(0);
   const [drei, setDrei] = useState(false);
@@ -131,6 +133,7 @@ export default function Feuerwehr() {
   const weiter = () => {
     if (lv + 1 >= FLEVELS.length) {
       setStatus("fertig");
+      melden.gespielt("feuerwehr", punkte, `Feuerwehr: ${punkte} Punkte`);
       if (punkte > best) { setBest(punkte); try { localStorage.setItem(BEST, String(punkte)); } catch { /* privat */ } }
     } else starteLevel(lv + 1);
   };

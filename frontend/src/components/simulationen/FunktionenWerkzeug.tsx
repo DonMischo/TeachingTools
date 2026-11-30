@@ -10,6 +10,8 @@ import { useState, type ReactNode } from "react";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import Funktionen from "./Funktionen";
 import KoordinatenLauf from "@/components/koordinaten/KoordinatenLauf";
+import { MatheStandGeben } from "@/components/mathe/MatheStand";
+import type { MausZugang } from "@/lib/api";
 
 type Reiter = "graphen" | "lauf";
 const REITER: { id: Reiter; label: string }[] = [
@@ -20,8 +22,8 @@ const REITER: { id: Reiter; label: string }[] = [
 const chip = (an: boolean) =>
   `px-3 py-1.5 rounded-lg text-sm font-bold transition-colors ${an ? "bg-accent text-accent-fg" : "text-muted hover:text-fg"}`;
 
-export default function FunktionenWerkzeug({ action, vorgabe, speicherSchluessel }: {
-  action?: ReactNode; vorgabe?: Vorgabe; speicherSchluessel?: string;
+export default function FunktionenWerkzeug({ action, vorgabe, speicherSchluessel, zugang }: {
+  action?: ReactNode; vorgabe?: Vorgabe; speicherSchluessel?: string; zugang?: MausZugang;
 }) {
   const fest = wahl(vorgabe, "reiter", REITER.map(r => r.id));
   const [reiter, setReiter] = useState<Reiter>(fest ?? "graphen");
@@ -29,6 +31,7 @@ export default function FunktionenWerkzeug({ action, vorgabe, speicherSchluessel
   const [zurKarte, setZurKarte] = useState(0);
 
   return (
+    <MatheStandGeben slug="funktionen" aktuell={REITER.find(r => r.id === reiter)!.label} zugang={zugang}>
     <div className="flex flex-col w-full">
       <div className="flex flex-col gap-4 px-6 pt-6 max-w-seite mx-auto w-full">
         <div className="flex items-start justify-between gap-3 flex-wrap">
@@ -48,5 +51,6 @@ export default function FunktionenWerkzeug({ action, vorgabe, speicherSchluessel
         ? <Funktionen kopf={false} vorgabe={vorgabe} />
         : <div className="p-6 max-w-seite mx-auto w-full"><KoordinatenLauf speicherSchluessel={speicherSchluessel} zurKarte={zurKarte} /></div>}
     </div>
+    </MatheStandGeben>
   );
 }

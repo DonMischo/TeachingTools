@@ -17,6 +17,7 @@ import { ladeAvatar, type Avatar } from "@/components/gebaeude/avatar";
 import Figuren3D, { type FigurLage } from "./Figuren3D";
 import { Chips } from "@/components/prozent/ui";
 import { F, FARBE, Term } from "./teile";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 type Stufe = "vorschau" | "blind" | "term";
 const STUFEN = [
@@ -48,6 +49,7 @@ export default function Korbwurf() {
   const [ich, setIch] = useState<Avatar | null>(null);
   const [versuch, setVersuch] = useState(0);
   const [punkte, setPunkte] = useState(0);
+  const melden = useMelden();
   const [fertig, setFertig] = useState(false);
   const [best, setBest] = useState(0);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -88,6 +90,7 @@ export default function Korbwurf() {
         setFlug(w.spur.length - 1); setWurf(w); setLauf(null); setUhr(w.t0 + (w.spur.length - 1) / 60);
         if (w.treffer) setPunkte(p => p + Math.max(1, 3 - versuch));
         else setVersuch(v => v + 1);
+        melden.notiert(`Korbwurf Wurf ${lv + 1}, Versuch ${versuch + 1}: ${w.treffer ? "Treffer" : "daneben"}`);
         return;
       }
       setFlug(i);
@@ -98,6 +101,7 @@ export default function Korbwurf() {
     setWurf(null); setLauf(null); setFlug(null); setVersuch(0);
     if (lv + 1 >= LEVELS.length) {
       setFertig(true);
+      melden.gespielt("korbwurf", punkte, `Korbwurf (${STUFEN.find(s => s.id === stufe)!.label}): ${punkte} Punkte`);
       if (punkte > best) { setBest(punkte); try { localStorage.setItem(bestKey(stufe), String(punkte)); } catch { /* privat */ } }
     } else setLv(l => l + 1);
   };

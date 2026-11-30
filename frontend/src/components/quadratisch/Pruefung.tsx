@@ -10,6 +10,7 @@ import { PRUEF_ARTEN, erzeugePruefung, feldLoesung, feldStimmt, type Pruefung, t
 import { baueDocx, herunterladen, svgZuPng, type DocxBlock } from "@/lib/docx";
 import { AufgabenGraph, graphSvgText } from "./teile";
 import { Felder } from "./Ueben";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 const BUCHSTABE = "abcdefgh";
 
@@ -79,10 +80,12 @@ function TeilKarte({ p, j }: { p: Pruefung; j: number }) {
   const [ein, setEin] = useState<Record<string, string>>({});
   const [urteil, setUrteil] = useState<Record<string, boolean> | null>(null);
   const [offen, setOffen] = useState(false);
+  const melden = useMelden();
   const pruefen = () => {
     const u: Record<string, boolean> = {};
     for (const f of t.felder) u[f.key] = feldStimmt(f, ein[f.key]);
     setUrteil(u);
+    melden.geprueft(`pruefung-${p.art}`, Object.values(u).every(Boolean), `Prüfungsaufgabe ${p.titel} ${BUCHSTABE[j]})${offen ? " (mit Lösung)" : ""}`);
   };
   const ok = urteil && Object.values(urteil).every(Boolean);
   return (
