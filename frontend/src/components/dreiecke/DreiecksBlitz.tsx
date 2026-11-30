@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import { blitzDreieck, skizzeDreieck } from "@/lib/dreiecke-aufgaben";
 import { SEITEN_NAMEN, WINKEL_NAMEN, type NachSeiten, type NachWinkeln } from "@/lib/dreiecke";
 import { SkizzenInhalt } from "@/components/geometrie/Skizze";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 const DAUER = 60, STRAFE = 3, SCHLUESSEL = "hp_dreiecke_blitz_best";
 const liesBest = () => { try { return Number(localStorage.getItem(SCHLUESSEL)) || 0; } catch { return 0; } };
@@ -31,6 +32,7 @@ export default function DreiecksBlitz() {
   const [zeige, setZeige] = useState<{ s: NachSeiten; w: NachWinkeln; richtig: boolean } | null>(null);
   const [best, setBest] = useState(0);
   const ende = useRef(0);
+  const melden = useMelden();
 
   useEffect(() => { setBest(liesBest()); }, []);
   useEffect(() => {
@@ -45,6 +47,10 @@ export default function DreiecksBlitz() {
   useEffect(() => {
     if (phase === "ende" && punkte > best) { setBest(punkte); schreibBest(punkte); }
   }, [phase, punkte, best]);
+
+  useEffect(() => {
+    if (phase === "ende") melden.gespielt("blitz", punkte, `Dreiecks-Blitz: ${punkte} Punkte`);
+  }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const start = () => {
     ende.current = Date.now() + DAUER * 1000;

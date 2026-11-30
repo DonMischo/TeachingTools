@@ -263,6 +263,7 @@ simulationen:
     name: Bildformate
     kann:
       - PBM, PGM und PPM als Text bearbeiten, Bild in Echtzeit
+      - "Knopf »◈ Binär-Rechner« im Kopf: acht Bits mit Stellenwerten, Dezimalwert 0–255 mit Rechenweg, als Schublade neben der Sim"
       - Ins Bild klicken schreibt den Wert zurück in den Text
   - id: vierecke
     name: Vierecke
@@ -287,10 +288,6 @@ simulationen:
       - "Spiegeln im Koordinatensystem an x-Achse, y-Achse, Parallelen und Ursprung mit Bildkoordinaten"
       - "Übungen und Sachaufgaben (Uhr, Kompass, Bahnübergang, Billard, Spiegelschrift, Windrad, Schatzkarte, Leiter) mit Skizze, als Word-Arbeitsblatt (.docx)"
       - "Spiel Winkel-Billard: über die Bande ins Loch, Einfallswinkel = Ausfallswinkel, Spiegeltrick, Rekord im Browser"
-  - id: binaerrechner
-    name: Binär-Rechner
-    kann:
-      - Acht Bits mit Stellenwerten, Werte von 0 bis 255 mit Rechenweg
   - id: funktionen
     name: Funktionen und Koordinatensystem
     kann:
@@ -426,6 +423,7 @@ simulationen:
     name: Schichtenmodell
     kann:
       - Ein Foto reist von Erfurt nach Tokio durch alle Schichten (Idee rick.theengineer, Instagram), OSI oder TCP/IP umschaltbar; Lenas App heißt PurrMsg
+      - "Knopf »◈ Binär-Rechner« im Kopf (Schublade neben der Sim); in den Missionen eingebettet mit Zielzahl"
       - Drei Niveaus — Einsteiger (ab Kl. 6, einfache Sprache, Umschlag-Bild), Fortgeschritten, Experte (Prüfsummen von Hand, Krypto/RFC-Details)
       - Vom Bild zu den Zahlen — Pixel-Regler, RGB und Hex mit Rechenweg, Rohgröße gegen JPEG, JPEG-Kopf und Quantisierungstabelle
       - Arbeitsauftrag und »Wissen dazu« in jeder Missionsstufe, Hilfen je Niveau
@@ -995,6 +993,7 @@ simulationen:
     name: Stellenwerttafeln
     faehigkeiten: {use: [true, true]}
     kann:
+      - "Knopf »◈ Binär-Rechner« im Kopf: acht Bits mit Stellenwerten, Dezimalwert 0–255 mit Rechenweg, als Schublade neben der Sim (früher eigene Sim, /simulationen/binaerrechner leitet hierher)"
       - Stellenwerttafel für Zehner-, Zweier- und Sechzehnersystem mit Plättchen oder Ziffern
       - Mehrere Zahlen als Zeilen untereinander in der Stellenwerttafel, per Häkchen auswählen und löschen
       - Bündeln und Entbündeln automatisch oder von Hand

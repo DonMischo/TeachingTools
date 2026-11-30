@@ -128,7 +128,7 @@ export function StufeBits({ wort, niveau, fertig, fehler, onHilfe }: { wort: str
             <button className="chip text-xs" onClick={() => setRechnerZeile(null)}>✕ schließen</button>
           </div>
           <p className="text-xs text-muted">Probiere hier aus, welche Bits zusammen {wort.charCodeAt(rechnerZeile)} ergeben — dann übertrage sie in die Tabelle. {HILFE_PREIS}</p>
-          <Binaerrechner key={rechnerZeile} eingebettet ziel={wort.charCodeAt(rechnerZeile)} zielText={wort[rechnerZeile] === " " ? "Leerzeichen" : wort[rechnerZeile]} onBits={setRechnerBits} />
+          <Binaerrechner key={rechnerZeile} ziel={wort.charCodeAt(rechnerZeile)} zielText={wort[rechnerZeile] === " " ? "Leerzeichen" : wort[rechnerZeile]} onBits={setRechnerBits} />
           {hilfe && (
             <button className="btn btn-secondary self-start" onClick={() => { const z = rechnerZeile; setBits(alt => alt.map((r, k) => (k === z ? [...rechnerBits] : r))); setGeprueft(false); }}>
               ⬇ In Zeile »{wort[rechnerZeile]}« übernehmen

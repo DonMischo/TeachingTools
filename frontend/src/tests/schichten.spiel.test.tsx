@@ -89,7 +89,7 @@ describe("Schichtenmodell — Anwenden", () => {
 
     // Bits mit Binär-Rechner: Ziel steht drin, »übernehmen« füllt die Zeile
     fireEvent.click(screen.getByLabelText("Binär-Rechner für Zeichen 1"));
-    expect(screen.getByText(/ZIEL = 75 \(K\)/)).toBeInTheDocument();
+    expect(screen.getByText(/Ziel: 75 \(K\)/)).toBeInTheDocument();
     for (let i = 0; i < 8; i++) {
       fireEvent.click(screen.getByLabelText(`Binär-Rechner für Zeichen ${i + 1}`));
       const c = "Katze 42".charCodeAt(i);

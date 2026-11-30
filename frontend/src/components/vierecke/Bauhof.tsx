@@ -7,6 +7,7 @@
  * das erreichte Level und die Sterne bleiben auf dem Gerät.
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useMelden } from "@/components/mathe/MatheStand";
 import {
   aufziehen, bewerteGehege, flaeche, gehegeLevel, passt, umfang, wandLevel, wandSterne,
   type GehegeLevel, type Gitter, type Rechteck, type WandLevel,
@@ -72,13 +73,15 @@ function Gehege({ start, weiter }: { start: number; weiter: (sterne: number, nr:
   const [fehlversuche, setFehl] = useState(0);
   const [meldung, setMeldung] = useState<string | null>(null);
   const [fertig, setFertig] = useState<number | null>(null);
+  const melden = useMelden();
 
   const neu = (nr: number) => { setL(gehegeLevel(nr)); setPlan(null); setFehl(0); setMeldung(null); setFertig(null); };
   const bauen = () => {
     if (!plan) return;
     const b = bewerteGehege(l, plan);
-    if (!b.ok) { setFehl(f => f + 1); setMeldung(b.grund!); return; }
+    if (!b.ok) { setFehl(f => f + 1); setMeldung(b.grund!); melden.geprueft("bauhof-gehege", false, `Gehege Level ${l.nr}: ${b.grund}`); return; }
     const s = fehlversuche ? Math.max(1, b.sterne - 1) : b.sterne;
+    melden.geprueft("bauhof-gehege", true, `Gehege Level ${l.nr} gebaut: ${plan.b} · ${plan.h}, ${s} Sterne`);
     setFertig(s); setMeldung(null); weiter(s, l.nr);
   };
 
@@ -153,6 +156,7 @@ function Wand({ start, weiter }: { start: number; weiter: (sterne: number, nr: n
   const [striche, setStriche] = useState<Rechteck[]>([]);
   const [meldung, setMeldung] = useState<string | null>(null);
   const [fertig, setFertig] = useState<number | null>(null);
+  const melden = useMelden();
 
   const neu = (nr: number) => { setL(wandLevel(nr)); setStriche([]); setMeldung(null); setFertig(null); };
   // Gestrichenes zählt wie ein Fenster: darüber darf kein neuer Strich.
@@ -167,7 +171,10 @@ function Wand({ start, weiter }: { start: number; weiter: (sterne: number, nr: n
     }
     const neu = [...striche, r];
     setStriche(neu); setMeldung(null);
-    if (gestrichen + flaeche(r) === l.flaeche) { const s = wandSterne(l, neu.length); setFertig(s); weiter(s, l.nr); }
+    if (gestrichen + flaeche(r) === l.flaeche) {
+      const s = wandSterne(l, neu.length); setFertig(s); weiter(s, l.nr);
+      melden.geprueft("bauhof-wand", true, `Wand Level ${l.nr} gestrichen: ${l.flaeche} Kästchen in ${neu.length} Strichen, ${s} Sterne`);
+    }
   };
 
   const wand = (

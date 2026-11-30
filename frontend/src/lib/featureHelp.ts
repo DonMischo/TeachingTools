@@ -974,15 +974,6 @@ export const FEATURE_HELP: Record<string, FeatureHelp> = {
       { label: "📱 Mitmachen", text: "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet, Länge stellt der Admin ein)." },
     ],
   },
-  binaerrechner: {
-    title: "Binär-Rechner",
-    intro: "Acht Bits zum Umschalten: jedes hat seinen Stellenwert, zusammen ergeben sie jede Zahl von 0 bis 255.",
-    sections: [
-      { label: "🔢 Nutzung", text: "Klick schaltet ein Bit um. Über jedem Schalter steht sein Stellenwert (128, 64, … 1), darunter die Bitnummer. Der Rechenweg zeigt, welche Stellenwerte addiert werden." },
-      { label: "🎨 Aussehen", text: "Der Terminal-Look der Raumstation Nova-7 gehört zum TaskCrawler-Zusammenhang und bleibt bewusst dunkel — er folgt nicht dem Hell/Dunkel-Wechsel der App." },
-      { label: "📱 Mitmachen", text: "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet, Länge stellt der Admin ein)." },
-    ],
-  },
   gleichungswaage: {
     title: "Gleichungswaage",
     intro: "Äquivalenzumformungen zum Anschauen — in vier Modi: Rechnen, Zahlen, Variablen und Chemie. Was auf der einen Seite passiert, muss auch auf der anderen passieren, sonst kippt die Waage.",

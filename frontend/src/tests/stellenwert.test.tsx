@@ -209,7 +209,7 @@ describe("Oberfläche", () => {
     fireEvent.click(screen.getByRole("button", { name: /Spiele/ }));
     fireEvent.click(screen.getAllByRole("button", { name: /Zählwerk-Rennen/ })[0]);
     fireEvent.click(screen.getByRole("button", { name: /10 Aufgaben/ }));
-    fireEvent.click(screen.getByRole("button", { name: /Binär/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Binär(?!-Rechner)/ }));
     fireEvent.click(screen.getByRole("button", { name: /Hexadezimal/ }));
     fireEvent.click(screen.getByRole("button", { name: /bis 1 Million/ }));
     fireEvent.click(screen.getByRole("button", { name: /Start/ }));

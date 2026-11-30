@@ -34,6 +34,8 @@ import FlaechenDuell from "@/components/vierecke/FlaechenDuell";
 import Bauhof from "@/components/vierecke/Bauhof";
 import { ANWENDUNG_ARTEN, UEBUNG_ARTEN, erzeugeAnwendung, erzeugeUebung } from "@/lib/vierecke-aufgaben";
 import { SimKopf } from "@/components/SimKopf";
+import { MatheStandGeben, useMelden } from "@/components/mathe/MatheStand";
+import type { MausZugang } from "@/lib/api";
 
 type Tab = "formen" | "umfang" | "flaeche" | "uebungen" | "anwendungen" | "spiel" | "bauhof";
 
@@ -283,11 +285,23 @@ const UEBEN: Tab[] = ["uebungen", "anwendungen", "spiel", "bauhof"];
  * rechnung?: true }. Form, Maße und Blatt stehen dann fest; die fertige Rechnung (u = …, A = …) bleibt
  * verborgen, außer `rechnung: true` — sonst stünde die Antwort schon da.
  */
-export default function Vierecke({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
+export default function Vierecke(props: { action?: ReactNode; vorgabe?: Vorgabe; zugang?: MausZugang }) {
+  const [tab, setTab] = useState<Tab>("formen");
+  const aktiv = TABS.find(x => x.id === tab)!;
+  return (
+    <MatheStandGeben slug="vierecke" aktuell={`${aktiv.icon} ${aktiv.label}`} zugang={props.zugang}>
+      <VierEcke {...props} onTab={setTab} />
+    </MatheStandGeben>
+  );
+}
+
+function VierEcke({ action, vorgabe, onTab }: { action?: ReactNode; vorgabe?: Vorgabe; onTab: (t: Tab) => void }) {
+  const melden = useMelden();
   const festeForm = wahl(vorgabe, "form", SHAPE_ORDER);
   const festesBlatt = festeForm ? (wahl(vorgabe, "blatt", ["formen", "umfang", "flaeche"] as const) ?? "formen") : undefined;
   const rechnungZeigen = !festeForm || vorgabe?.rechnung === true;
   const [tab, setTab] = useState<Tab>(festesBlatt ?? "formen");
+  useEffect(() => { onTab(tab); }, [tab, onTab]);
   const [shapeKey, setShapeKey] = useState<ShapeKey>(festeForm ?? "quadrat");
   const [vals, setVals] = useState<Vals>(() => {
     if (!festeForm) return defaults(SHAPES.quadrat);
@@ -337,6 +351,9 @@ export default function Vierecke({ action, vorgabe }: { action?: ReactNode; vorg
     const next = [...arr];
     next[i] = true;
     set(next);
+    // Selbst bis zum Schluss gelegt (nicht per »alles«): zählt als gelöst.
+    if (next.every(Boolean)) melden.geprueft(tab === "umfang" ? "umfang" : "flaeche",
+      true, tab === "umfang" ? `Weide eingezäunt: ${a} × ${b}, u = ${next.length}` : `Fläche ausgelegt: ${a} × ${b}, A = ${next.length}`);
   };
 
   const zaunHinweis = useMemo(() => {
@@ -369,8 +386,8 @@ export default function Vierecke({ action, vorgabe }: { action?: ReactNode; vorg
         ))}
       </div>}
 
-      {tab === "uebungen" && <Aufgabenblatt arten={UEBUNG_ARTEN} erzeuge={a => erzeugeUebung(a)} titel="Vierecke – Übungen" datei="Vierecke-Uebungen.docx" />}
-      {tab === "anwendungen" && <Aufgabenblatt arten={ANWENDUNG_ARTEN} erzeuge={a => erzeugeAnwendung(a)} titel="Vierecke – Anwendungsaufgaben" datei="Vierecke-Anwendungen.docx" />}
+      {tab === "uebungen" && <Aufgabenblatt arten={UEBUNG_ARTEN} erzeuge={a => erzeugeUebung(a)} titel="Vierecke – Übungen" datei="Vierecke-Uebungen.docx" bereich="uebungen" />}
+      {tab === "anwendungen" && <Aufgabenblatt arten={ANWENDUNG_ARTEN} erzeuge={a => erzeugeAnwendung(a)} titel="Vierecke – Anwendungsaufgaben" datei="Vierecke-Anwendungen.docx" bereich="anwendungen" />}
       {tab === "spiel" && <FlaechenDuell />}
       {tab === "bauhof" && <Bauhof />}
 

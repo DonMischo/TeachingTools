@@ -11,6 +11,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { LOCH_R, abstand, loesungen, polar, richtung, spiegelLoecher, stoss, tischFuer, type Pt, type Stoss, type Tisch } from "@/lib/grundbegriffe";
 import { imSvg } from "./ziehen";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 const RUNDEN = 10, VERSUCHE = 3, K = 50, M = 26, TEMPO = 16, SCHLUESSEL = "hp_geometrie_billard_best";
 const liesBest = () => { try { return Number(localStorage.getItem(SCHLUESSEL)) || 0; } catch { return 0; } };
@@ -44,6 +45,7 @@ export default function WinkelBillard() {
   const [best, setBest] = useState(0);
   const svg = useRef<SVGSVGElement>(null);
   const anim = useRef(0);
+  const melden = useMelden();
 
   useEffect(() => { setBest(liesBest()); return () => cancelAnimationFrame(anim.current); }, []);
 
@@ -57,6 +59,7 @@ export default function WinkelBillard() {
     if (s.versenkt) {
       const p = Math.max(0, VERSUCHE - versuch - (hilfe ? 1 : 0));
       setPunkte(x => x + p); setRundenPunkte(r => [...r, p]);
+      melden.notiert(`Winkel-Billard Tisch ${runde + 1}: versenkt mit ${s.banden} Banden, +${p}`);
       setMeldung(`🎉 Versenkt mit ${s.banden} Bande${s.banden === 1 ? "" : "n"}! +${p} Punkt${p === 1 ? "" : "e"}`);
       setPhase("ergebnis");
       return;
@@ -95,6 +98,7 @@ export default function WinkelBillard() {
     const n = runde + 1;
     if (n >= RUNDEN) {
       setPhase("ende");
+      melden.gespielt("billard", punkte, `Winkel-Billard: ${punkte} Punkte`);
       if (punkte > best) { setBest(punkte); schreibBest(punkte); }
       return;
     }

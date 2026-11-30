@@ -13,6 +13,7 @@ import { spiegel, type Achse } from "@/lib/koordinaten/spiel";
 import { achsenName, spiegelRegel, zufallsAchse } from "@/lib/geometrie-aufgaben";
 import { LEER, zaehle } from "@/components/prozent/ui";
 import type { Pt } from "@/lib/grundbegriffe";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 const N = 6, U = 32, RAND = 26, GR = 2 * N * U + 2 * RAND;
 const sx = (x: number) => RAND + (x + N) * U, sy = (y: number) => RAND + (N - y) * U;
@@ -67,6 +68,7 @@ export default function Koordinaten() {
   const [geprueft, setGeprueft] = useState(false);
   const [hilfe, setHilfe] = useState(false);
   const [punkte, setPunkte] = useState(LEER);
+  const melden = useMelden();
 
   const neu = (f = form, w = wahl) => {
     const a = erzeuge(f, w);
@@ -83,7 +85,11 @@ export default function Koordinaten() {
     const nx = [...ein]; nx[j] = { x: String(p.x), y: String(p.y) };
     setEin(nx); setGeprueft(false);
   };
-  const pruefe = () => { if (!geprueft && !hilfe) setPunkte(p => zaehle(p, alle)); setGeprueft(true); };
+  const pruefe = () => {
+    if (!geprueft && !hilfe) setPunkte(p => zaehle(p, alle));
+    if (!geprueft) melden.geprueft("koordinaten", alle, `Spiegeln im Koordinatensystem: ${stimmt.filter(Boolean).length} von ${stimmt.length} Bildpunkten${hilfe ? " (mit Hilfe)" : ""}`);
+    setGeprueft(true);
+  };
 
   const raster: ReactNode[] = [], zahlen: ReactNode[] = [], ziele: ReactNode[] = [];
   for (let i = -N; i <= N; i++) {

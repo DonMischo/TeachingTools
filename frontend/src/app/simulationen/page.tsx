@@ -45,14 +45,6 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#0ea5e9",
   },
   {
-    slug: "binaerrechner",
-    href: "/simulationen/binaerrechner",
-    icon: "◈",
-    title: "Binär-Rechner",
-    description: "Acht Bits zum Umschalten: Stellenwerte addieren sich zum Dezimalwert. Zeigt den Rechenweg und deckt 0 bis 255 ab.",
-    color: "#00d4ff",
-  },
-  {
     slug: "funktionen",
     href: "/simulationen/funktionen",
     icon: "📈",

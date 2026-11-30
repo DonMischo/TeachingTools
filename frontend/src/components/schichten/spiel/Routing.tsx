@@ -148,7 +148,7 @@ export default function Routing({ ziel, niveau = "fortgeschritten", fertig, fehl
               <p className="text-xs text-muted">
                 Stell eine Zahl der Zieladresse in Bits dar — z. B. die letzte, {ziel.ip.split(".")[3]}. Bei /25 zählt das erste Bit dieser Zahl mit: 0 = unter 128, 1 = ab 128. {HILFE_PREIS}
               </p>
-              <Binaerrechner eingebettet ziel={+ziel.ip.split(".")[3]} zielText={`letzte Zahl von ${ziel.ip}`} />
+              <Binaerrechner ziel={+ziel.ip.split(".")[3]} zielText={`letzte Zahl von ${ziel.ip}`} />
             </div>
           )}
           {einfach

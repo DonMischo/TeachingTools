@@ -20,6 +20,8 @@ import Symmetrie from "./Symmetrie";
 import Koordinaten from "./Koordinaten";
 import WinkelBillard from "./WinkelBillard";
 import { SimKopf } from "@/components/SimKopf";
+import { MatheStandGeben } from "@/components/mathe/MatheStand";
+import type { MausZugang } from "@/lib/api";
 
 const BLAETTER = [
   { id: "winkel", icon: "📐", label: "Winkel" },
@@ -39,16 +41,18 @@ const INHALT: Record<Blatt, () => ReactNode> = {
   saetze: () => <Winkelsaetze />,
   symmetrie: () => <Symmetrie />,
   koordinaten: () => <Koordinaten />,
-  uebungen: () => <Aufgabenblatt arten={UEBUNG_ARTEN} erzeuge={a => erzeugeUebung(a)} titel="Geometrie – Übungen" datei="Geometrie-Uebungen.docx" />,
-  anwendungen: () => <Aufgabenblatt arten={ANWENDUNG_ARTEN} erzeuge={a => erzeugeAnwendung(a)} titel="Geometrie – Anwendungsaufgaben" datei="Geometrie-Anwendungen.docx" />,
+  uebungen: () => <Aufgabenblatt arten={UEBUNG_ARTEN} erzeuge={a => erzeugeUebung(a)} titel="Geometrie – Übungen" datei="Geometrie-Uebungen.docx" bereich="uebungen" />,
+  anwendungen: () => <Aufgabenblatt arten={ANWENDUNG_ARTEN} erzeuge={a => erzeugeAnwendung(a)} titel="Geometrie – Anwendungsaufgaben" datei="Geometrie-Anwendungen.docx" bereich="anwendungen" />,
   spiel: () => <WinkelBillard />,
 };
 
 /** `vorgabe` (TaskCrawler-Station): { reiter: "symmetrie" } öffnet nur dieses Blatt. */
-export default function Geometrie({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
+export default function Geometrie({ action, vorgabe, zugang }: { action?: ReactNode; vorgabe?: Vorgabe; zugang?: MausZugang }) {
   const fest = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(fest ?? "winkel");
+  const aktiv = BLAETTER.find(x => x.id === blatt);
   return (
+    <MatheStandGeben slug="geometrie" aktuell={aktiv ? `${aktiv.icon} ${aktiv.label}` : null} zugang={zugang}>
     <div className="page">
       <SimKopf titel="📏 Geometrie" action={action}>
         Grundbegriffe für Klasse 5–7: Winkel messen und zeichnen, Lage von Geraden, Winkel an Parallelen, Symmetrie auf
@@ -68,5 +72,6 @@ export default function Geometrie({ action, vorgabe }: { action?: ReactNode; vor
 
       {INHALT[blatt]()}
     </div>
+    </MatheStandGeben>
   );
 }

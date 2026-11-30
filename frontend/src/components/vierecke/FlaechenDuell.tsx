@@ -10,6 +10,7 @@ import { duellPaar } from "@/lib/vierecke-aufgaben";
 import { z } from "@/lib/prozent";
 import { SkizzenInhalt } from "@/components/geometrie/Skizze";
 import { SHAPES } from "@/lib/vierecke";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 const DAUER = 60, STRAFE = 3, SCHLUESSEL = "hp_vierecke_duell_best";
 const liesBest = () => { try { return Number(localStorage.getItem(SCHLUESSEL)) || 0; } catch { return 0; } };
@@ -28,6 +29,10 @@ export default function FlaechenDuell() {
   const ende = useRef(0);
 
   useEffect(() => { setBest(liesBest()); }, []);
+  const melden = useMelden();
+  useEffect(() => {
+    if (phase === "ende") melden.gespielt("duell", punkte, `Flächen-Duell: ${punkte} Punkte`);
+  }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (phase !== "spiel") return;

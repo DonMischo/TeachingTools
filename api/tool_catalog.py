@@ -181,9 +181,6 @@ CATALOG: list[CatalogTool] = [
     CatalogTool("geometrie", "📏 Geometrie", "📏", "simulationen", {
         "use": _cap(True, True),
     }),
-    CatalogTool("binaerrechner", "◈ Binär-Rechner", "◈", "simulationen", {
-        "use": _cap(True, True),
-    }),
     CatalogTool("funktionen", "📈 Funktionen und Koordinatensystem", "📈", "simulationen", {
         "use": _cap(True, True),
     }),

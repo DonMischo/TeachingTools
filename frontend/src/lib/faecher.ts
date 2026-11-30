@@ -27,7 +27,6 @@ export const STANDARD_FAECHER: Record<string, string[]> = {
   bildformate: ["Informatik"],
   vierecke: ["Mathematik"],
   geometrie: ["Mathematik"],
-  binaerrechner: ["Informatik", "Mathematik"],
   funktionen: ["Mathematik"],
   ki: ["Informatik"],
   sonnensystem: ["Physik", "Astronomie", "Geografie"],

@@ -12,6 +12,7 @@ import { z } from "@/lib/prozent";
 import { BEZIEHUNGEN, WINKEL_IDS, norm, partner, polar, richtung, teile, winkelGroesse, type Beziehung, type WinkelId } from "@/lib/grundbegriffe";
 import { LEER, zaehle } from "@/components/prozent/ui";
 import { useZiehen } from "./ziehen";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 const W = 640, H = 420, S1 = { x: 330, y: 140 }, ABST = 150, R = 42;
 const scr = (m: { x: number; y: number }, r: number, g: number) => { const p = polar({ x: 0, y: 0 }, r, g); return { x: m.x + p.x, y: m.y - p.y }; };
@@ -31,6 +32,7 @@ export default function Winkelsaetze() {
   const [werte, setWerte] = useState(true);
   const [ueben, setUeben] = useState<null | { w: WinkelId; bez: Beziehung; antwort?: WinkelId }>(null);
   const [punkte, setPunkte] = useState(LEER);
+  const melden = useMelden();
 
   const { start, props } = useZiehen<"s">((_, p) => {
     let g = richtung(S1, { x: p.x, y: 2 * S1.y - p.y });
@@ -55,6 +57,7 @@ export default function Winkelsaetze() {
       const ok = partner(ueben.w, ueben.bez).includes(w);
       setUeben({ ...ueben, antwort: w });
       setPunkte(p => zaehle(p, ok));
+      melden.geprueft("saetze", ok, `Winkel an Geraden: ${BEZIEHUNGEN.find(b => b.id === ueben.bez)?.label ?? ueben.bez} zu ${ueben.w} → ${w}`);
       return;
     }
     setSel(w);

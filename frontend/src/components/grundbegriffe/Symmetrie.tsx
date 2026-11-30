@@ -14,6 +14,7 @@ import {
   type AchsenTyp, type Drehfigur, type GitterAchse, type Gruppe, type Pt, type Zelle,
 } from "@/lib/grundbegriffe";
 import { LEER, zaehle } from "@/components/prozent/ui";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 type Modus = "achse" | "punkt" | "finden" | "drehen";
 const N = 10, Z = 38, RAND = 10, GROESSE = N * Z + 2 * RAND;
@@ -246,10 +247,16 @@ function Drehen({ onErgebnis }: { onErgebnis: (ok: boolean) => void }) {
   );
 }
 
+const SYM_TITEL: Record<Modus, string> = { achse: "Achse spiegeln", punkt: "Punkt spiegeln", finden: "Achsen finden", drehen: "Drehen" };
+
 export default function Symmetrie() {
   const [modus, setModus] = useState<Modus>("achse");
   const [punkte, setPunkte] = useState(LEER);
-  const zaehl = (ok: boolean) => setPunkte(p => zaehle(p, ok));
+  const melden = useMelden();
+  const zaehl = (ok: boolean) => {
+    setPunkte(p => zaehle(p, ok));
+    melden.geprueft(`symmetrie-${modus}`, ok, `Symmetrie: ${SYM_TITEL[modus]}`);
+  };
   return (
     <div className="card p-4 sm:p-5 flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-1.5">

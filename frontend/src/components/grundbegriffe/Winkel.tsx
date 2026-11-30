@@ -14,6 +14,7 @@ import { leseZahl } from "@/lib/prozent";
 import { GRIECHISCH, WINKELARTEN, norm, polar, richtung, winkelArt } from "@/lib/grundbegriffe";
 import { LEER, zaehle } from "@/components/prozent/ui";
 import { useZiehen } from "./ziehen";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 const W = 640, H = 440, S = { x: 320, y: 225 }, L = 190;
 /** Mathematische Richtung → Bildschirmpunkt um S. */
@@ -92,6 +93,7 @@ export default function Winkel() {
   const [eingabe, setEingabe] = useState("");
   const [urteil, setUrteil] = useState<null | { ok: boolean; text: string }>(null);
   const [punkte, setPunkte] = useState(LEER);
+  const melden = useMelden();
 
   const { start, props } = useZiehen<"A" | "B">((n, p) => {
     const r = richtung(S, { x: p.x, y: 2 * S.y - p.y });
@@ -118,10 +120,12 @@ export default function Winkel() {
       const ok = Math.abs(x - grad) <= 1;
       setUrteil({ ok, text: ok ? `Richtig: ${name} = ${grad}°.` : `Nicht ganz — gemessen sind ${grad}°. Lege den Nullpunkt auf S und 0° auf den Schenkel SA.` });
       setPunkte(p => zaehle(p, ok));
+      melden.geprueft("winkel-messen", ok, `Winkel messen: ${x}° eingegeben, ${grad}° richtig`);
     } else {
       const ok = Math.abs(grad - ziel) <= 1;
       setUrteil({ ok, text: ok ? `Genau: ${name} = ${grad}°.` : `Dein Winkel ist ${grad}° groß, gesucht sind ${ziel}°.` });
       setPunkte(p => zaehle(p, ok));
+      melden.geprueft("winkel-zeichnen", ok, `Winkel zeichnen: ${grad}° gezeichnet, ${ziel}° gesucht`);
     }
   };
 

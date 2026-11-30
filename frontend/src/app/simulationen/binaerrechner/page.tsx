@@ -1,12 +1,10 @@
-"use client";
-import Binaerrechner from "@/components/simulationen/Binaerrechner";
-import { ToolSessionBar } from "@/components/ToolSessionBar";
-import { RequireAccount } from "@/components/RequireAccount";
+import { redirect } from "next/navigation";
 
+/**
+ * Den Binär-Rechner gibt es nicht mehr als eigene Sim: er ist ein Hilfsmittel
+ * (Knopf »◈ Binär-Rechner«) in Stellenwerttafeln, Schichtenmodell und
+ * Bildformate. Alte Links und Lesezeichen landen bei den Stellenwerttafeln.
+ */
 export default function BinaerrechnerPage() {
-  return (
-    <RequireAccount icon="◈" title="Binär-Rechner">
-      <Binaerrechner action={<ToolSessionBar tool="binaerrechner" title="Binär-Rechner" />} />
-    </RequireAccount>
-  );
+  redirect("/simulationen/stellenwert");
 }

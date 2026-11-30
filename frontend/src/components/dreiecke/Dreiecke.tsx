@@ -23,6 +23,8 @@ import Linien from "./Linien";
 import Flaeche from "./Flaeche";
 import DreiecksBlitz from "./DreiecksBlitz";
 import { SimKopf } from "@/components/SimKopf";
+import { MatheStandGeben } from "@/components/mathe/MatheStand";
+import type { MausZugang } from "@/lib/api";
 
 const BLAETTER = [
   { id: "arten", icon: "△", label: "Dreiecksarten" },
@@ -44,7 +46,7 @@ function startDreieck(vorgabe?: Vorgabe): Dreieck {
   return d.map(p => ({ x: p.x - dx, y: p.y + dy })) as Dreieck;
 }
 
-export default function Dreiecke({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
+export default function Dreiecke({ action, vorgabe, zugang }: { action?: ReactNode; vorgabe?: Vorgabe; zugang?: MausZugang }) {
   const [blatt, setBlatt] = useState<Blatt>(wahl(vorgabe, "reiter", ["arten", "saetze", "linien", "flaeche"] as const) ?? "arten");
   // Ein Dreieck für die ersten drei Blätter: was man in »Arten« zieht, liegt auch bei den Sätzen und Linien.
   const [d, setD] = useState<Dreieck>(() => startDreieck(vorgabe));
@@ -54,12 +56,14 @@ export default function Dreiecke({ action, vorgabe }: { action?: ReactNode; vorg
     saetze: () => <Winkelsaetze d={d} setD={setD} />,
     linien: () => <Linien d={d} setD={setD} />,
     flaeche: () => <Flaeche />,
-    uebungen: () => <Aufgabenblatt arten={UEBUNG_ARTEN} erzeuge={a => erzeugeUebung(a)} titel="Dreiecke – Übungen" datei="Dreiecke-Uebungen.docx" />,
-    anwendungen: () => <Aufgabenblatt arten={ANWENDUNG_ARTEN} erzeuge={a => erzeugeAnwendung(a)} titel="Dreiecke – Anwendungsaufgaben" datei="Dreiecke-Anwendungen.docx" />,
+    uebungen: () => <Aufgabenblatt arten={UEBUNG_ARTEN} erzeuge={a => erzeugeUebung(a)} titel="Dreiecke – Übungen" datei="Dreiecke-Uebungen.docx" bereich="uebungen" />,
+    anwendungen: () => <Aufgabenblatt arten={ANWENDUNG_ARTEN} erzeuge={a => erzeugeAnwendung(a)} titel="Dreiecke – Anwendungsaufgaben" datei="Dreiecke-Anwendungen.docx" bereich="anwendungen" />,
     spiel: () => <DreiecksBlitz />,
   };
 
+  const aktiv = BLAETTER.find(x => x.id === blatt);
   return (
+    <MatheStandGeben slug="dreiecke" aktuell={aktiv ? `${aktiv.icon} ${aktiv.label}` : null} zugang={zugang}>
     <div className="page">
       <SimKopf titel="△ Dreiecke" action={action}>
         Dreiecksarten zum Ziehen, Winkelsumme, Außenwinkel, Basiswinkel und Thales, die besonderen Linien mit Umkreis und Inkreis,
@@ -78,5 +82,6 @@ export default function Dreiecke({ action, vorgabe }: { action?: ReactNode; vorg
       {/* key: Übungen und Anwendungen sind dasselbe Bauteil — ohne Schlüssel bliebe die Artenauswahl stehen. */}
       <div key={blatt} className="contents">{inhalt[blatt]()}</div>
     </div>
+    </MatheStandGeben>
   );
 }

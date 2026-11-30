@@ -15,6 +15,7 @@ import Spiele from "./Spiele";
 import { Eingang, useGeheimpost, type Empfangen, type Geheimpost } from "./spiele/Geheimpost";
 import { SimKopf } from "@/components/SimKopf";
 import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
+import { BinaerrechnerKnopf } from "@/components/simulationen/Binaerrechner";
 
 const BLAETTER = [
   { id: "tafel", icon: "🧱", label: "Tafel" },
@@ -50,7 +51,7 @@ export default function Stellenwert({ action, zugang, vorgabe }: { action?: Reac
   return (
     <SimMelden.Provider value={melden}>
     <div className="page">
-      <SimKopf titel="🔢 Stellenwerttafeln" action={action}>
+      <SimKopf titel="🔢 Stellenwerttafeln" action={<><BinaerrechnerKnopf />{action}</>}>
         Zehnersystem, Zweiersystem (binär) und Sechzehnersystem (hexadezimal) in der Stellenwerttafel:
         Plättchen legen und bündeln, umrechnen Schritt für Schritt, üben — und drei Spiele.
       </SimKopf>
