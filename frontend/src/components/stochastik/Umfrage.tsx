@@ -15,6 +15,7 @@ import { kenngroessen, modalwerte } from "@/lib/stochastik/kenngroessen";
 import { prozent, zahl } from "@/lib/stochastik/zahlen";
 import { DIA_ARTEN, Diagramm, Boxplot, StrichTabelle, Striche, type DiaArt } from "./diagramme";
 import { Chips, Kachel, Kasten, LektionsKopf, Navi, useMelden } from "./ui";
+import { useMelden as useSitzungMelden } from "@/components/mathe/MatheStand";
 
 const VORLAGE = { frage: "Wie viele Stunden schläfst du in der Nacht vor einem Schultag?", optionen: ["7", "8", "9", "10"] };
 
@@ -27,14 +28,15 @@ export default function Umfrage() {
   const [tt, setTt] = useState<{ titel: string; saetze: Datensatz[] } | null>(null);
   const [frageNr, setFrageNr] = useState(0);
   const melden = useMelden();
+  const sitzung = useSitzungMelden();
   const gemeldet = useRef(false);
 
   const zahlen = alleZahlen(optionen);
   const eigen = ausErhebung({ frage, optionen, striche, zahlen });
   const summe = striche.reduce((a, b) => a + b, 0);
   useEffect(() => {
-    if (summe >= 10 && !gemeldet.current) { gemeldet.current = true; melden(s => ({ ...s, umfragen: s.umfragen + 1 })); }
-  }, [summe, melden]);
+    if (summe >= 10 && !gemeldet.current) { gemeldet.current = true; melden(s => ({ ...s, umfragen: s.umfragen + 1 })); sitzung.notiert(`Eigene Erhebung »${frage}« ausgewertet`); }
+  }, [summe, melden]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const satz: Datensatz | null = quelle === "eigen" ? (summe ? eigen : null) : tt?.saetze[frageNr] ?? null;
 
@@ -88,7 +90,7 @@ export default function Umfrage() {
           </div>
         </div>
       ) : (
-        <TtUmfrage onDaten={(titel, saetze) => { setTt({ titel, saetze }); setFrageNr(0); melden(s => ({ ...s, umfragen: s.umfragen + 1 })); }} />
+        <TtUmfrage onDaten={(titel, saetze) => { setTt({ titel, saetze }); setFrageNr(0); melden(s => ({ ...s, umfragen: s.umfragen + 1 })); sitzung.notiert(`Umfrage »${titel}« übernommen`); }} />
       )}
 
       {quelle === "tt" && tt && (

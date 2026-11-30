@@ -23,6 +23,8 @@ import Ueben from "./Ueben";
 import Spiele from "./Spiele";
 import { ErfolgsMelder, Navi, useMelden } from "./ui";
 import { SimKopf } from "@/components/SimKopf";
+import { MatheStandGeben } from "@/components/mathe/MatheStand";
+import type { MausZugang } from "@/lib/api";
 
 const EXTRA = [
   { id: "ueben", icon: "✍️", label: "Üben" },
@@ -82,7 +84,7 @@ function Besuch({ id }: { id: Blatt }) {
   return null;
 }
 
-export default function Stochastik({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
+export default function Stochastik({ action, vorgabe, zugang }: { action?: ReactNode; vorgabe?: Vorgabe; zugang?: MausZugang }) {
   // Station mit festem Reiter: ohne Reiterleiste, wie es der TaskCrawler verspricht.
   const festerReiter = wahl(vorgabe, "reiter", ALLE);
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "erfassen");
@@ -96,7 +98,9 @@ export default function Stochastik({ action, vorgabe }: { action?: ReactNode; vo
   const lekt = LEKTIONEN.find(l => l.id === blatt);
   const i = lekt ? LEKTIONEN.indexOf(lekt) : -1;
 
+  const offen = lekt ?? EXTRA.find(e => e.id === blatt);
   return (
+    <MatheStandGeben slug="stochastik" aktuell={offen ? `${offen.icon} ${offen.label}` : null} zugang={zugang}>
     <ErfolgsMelder>
       <EigeneDaten>
       <Navi.Provider value={{ gehe, niveau }}>
@@ -195,5 +199,6 @@ export default function Stochastik({ action, vorgabe }: { action?: ReactNode; vo
       </Navi.Provider>
       </EigeneDaten>
     </ErfolgsMelder>
+    </MatheStandGeben>
   );
 }

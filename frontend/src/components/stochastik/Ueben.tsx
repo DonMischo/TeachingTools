@@ -12,6 +12,7 @@ import { Felder } from "@/components/quadratisch/Ueben";
 import { REIHE } from "@/lib/stochastik/zufall";
 import { Diagramm, TafelAnsicht, Urne, Rad } from "./diagramme";
 import { Navi, useMelden } from "./ui";
+import { useMelden as useSitzungMelden } from "@/components/mathe/MatheStand";
 
 const STUFEN = [{ id: 1, label: "⭐ Grundlagen" }, { id: 2, label: "⭐⭐ Standard" }, { id: 3, label: "⭐⭐⭐ knifflig" }] as const;
 
@@ -40,6 +41,7 @@ export default function Ueben({ stufe: klStufe }: { stufe: KlStufe | null }) {
   const [gezaehlt, setGezaehlt] = useState(false);
   const [punkte, setPunkte] = useState(LEER);
   const melden = useMelden();
+  const sitzung = useSitzungMelden();
 
   const neu = (aus = arten, st = stufe) => {
     setA(erzeuge(aus[Math.floor(Math.random() * aus.length)], st));
@@ -58,6 +60,7 @@ export default function Ueben({ stufe: klStufe }: { stufe: KlStufe | null }) {
     const u: Record<string, boolean> = {};
     for (const f of a.felder) u[f.key] = stimmt(f, ein[f.key]);
     setUrteil(u);
+    sitzung.geprueft(`ueben-${a.lektion}`, Object.values(u).every(Boolean), `Übung ${lektion(a.lektion).label}${tipps || weg ? " (mit Hilfe)" : ""}`);
     if (!gezaehlt && !tipps && !weg) {
       const ok = Object.values(u).every(Boolean);
       const p = zaehle(punkte, ok);

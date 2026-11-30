@@ -12,6 +12,7 @@ import { bt, prozent, summe, wert, zahl } from "@/lib/stochastik/zahlen";
 import { Baum, Diagramm, Histogramm, StrichTabelle } from "./diagramme";
 import { GeraetBild, radWinkel, useGeraet } from "./Geraete";
 import { Chips, Kachel, Kasten, LektionsKopf, Navi, useMelden } from "./ui";
+import { useMelden as useSitzungMelden } from "@/components/mathe/MatheStand";
 
 /** Kurze Beschriftung für Pfade: »r«, »b«, »K«, »3«. */
 export function kurzVon(e: Experiment) {
@@ -24,6 +25,7 @@ export function Experimente() {
   const [protokoll, setProtokoll] = useState<string[][]>([]);
   const [drehung, setDrehung] = useState(0);
   const melden = useMelden();
+  const sitzung = useSitzungMelden();
   const e = g.experiment;
   const schluessel = JSON.stringify(e) + stufen;
   useEffect(() => setProtokoll([]), [schluessel]);
@@ -40,6 +42,7 @@ export function Experimente() {
     const l = neu[neu.length - 1];
     if (e.art === "rad") setDrehung(d => radWinkel(e, l[l.length - 1], d));
     melden(s => ({ ...s, versuche: s.versuche + n }));
+    sitzung.notiert(`Zufallsexperiment »${e.art}«: ${n} Versuche simuliert`);
   };
   const zuViele = e.art === "urne" && !e.zuruecklegen && stufen > g.kugelZahl;
 
@@ -98,6 +101,7 @@ export function Labor() {
   const { niveau } = useContext(Navi);
   const g = useGeraet("wuerfel");
   const melden = useMelden();
+  const sitzung = useSitzungMelden();
   const e = g.experiment;
   const opts = g.ok ? ausgaenge(e) : [];
   const [ziel, setZiel] = useState<string[]>([]);
@@ -117,6 +121,7 @@ export function Labor() {
     const neu = simuliere(e.art === "urne" ? { ...e, zuruecklegen: true } : e, 1, n, Math.random).map(x => x[0]);
     setLaeufe(l => [...l, ...neu].slice(-200000));
     melden(s => ({ ...s, versuche: s.versuche + n }));
+    sitzung.notiert(`Zufallsexperiment »${e.art}«: ${n} Versuche simuliert`);
   };
 
   return (

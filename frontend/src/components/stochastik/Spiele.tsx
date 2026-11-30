@@ -15,6 +15,7 @@ import { lade } from "@/lib/stochastik/erfolge";
 import { GeraetBild } from "./Geraete";
 import { TafelAnsicht } from "./diagramme";
 import { Navi, useMelden } from "./ui";
+import { useMelden as useSitzungMelden } from "@/components/mathe/MatheStand";
 
 /** Uhr für ein Spiel auf Zeit. */
 function useUhr(sekunden: number, laeuft: boolean, ende: () => void) {
@@ -54,10 +55,12 @@ function Rahmen({ titel, rest, punkte, best, children }: { titel: string; rest?:
 
 function useSpielstand(id: SpielId) {
   const melden = useMelden();
+  const sitzung = useSitzungMelden();
   const [best, setBest] = useState(0);
   useEffect(() => setBest(lade().best[id] ?? 0), [id]);
   const fertig = (wertung: number) => {
     setBest(b => Math.max(b, wertung));
+    sitzung.gespielt(id, wertung, `${SPIELE.find(s => s.id === id)?.name ?? id}: ${wertung}`);
     melden(s => ({ ...s, best: { ...s.best, [id]: Math.max(s.best[id] ?? 0, wertung) }, runden: { ...s.runden, [id]: (s.runden[id] ?? 0) + 1 } }));
   };
   return { best, fertig };

@@ -7,6 +7,7 @@ import { bruch, bt, prozent, wert, zahl, type Bruch } from "@/lib/stochastik/zah
 import type { Knoten } from "@/lib/stochastik/zufall";
 import { Baum, Histogramm, TafelAnsicht } from "./diagramme";
 import { Chips, Kachel, Kasten, LektionsKopf, Navi, useMelden } from "./ui";
+import { useMelden as useSitzungMelden } from "@/components/mathe/MatheStand";
 
 // ── Vierfeldertafel ──────────────────────────────────────────────────────
 
@@ -195,6 +196,7 @@ export function Zufallsgroessen() {
   const [an, setAn] = useState<number[]>([]);
   const [sim, setSim] = useState<{ n: number; schnitt: number } | null>(null);
   const melden = useMelden();
+  const sitzung = useSitzungMelden();
   const ges = plan.reduce((a, p) => a + p.felder, 0);
   const v: Wert[] = useMemo(() => (sz === "summe" ? augensumme() : sz === "kopf" ? muenzKopf(nM)
     : verteilung(plan.map(p => ({ x: p.gewinn - einsatz, p: bruch(p.felder, ges) })))), [sz, nM, plan, einsatz, ges]);
@@ -210,6 +212,7 @@ export function Zufallsgroessen() {
     }
     setSim(alt => { const m = (alt?.n ?? 0) + n; return { n: m, schnitt: ((alt?.schnitt ?? 0) * (alt?.n ?? 0) + s) / m }; });
     melden(st => ({ ...st, versuche: st.versuche + n }));
+    sitzung.notiert(`Zufallsgröße: ${n} Durchgänge simuliert`);
   };
   return (
     <div className="flex flex-col gap-4">
