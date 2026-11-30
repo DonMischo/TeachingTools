@@ -12,6 +12,7 @@ import {
   stelleFrei, T, wuerfleSystem, type Gleichung, type Q, type Term, type Var,
 } from "@/lib/lgs";
 import { GleichungSatz, KachelZeile, Umformer, VFARBE } from "./teile";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 export type System = { g1: Gleichung; g2: Gleichung };
 const andere = (v: Var): Var => (v === "x" ? "y" : "x");
@@ -33,8 +34,15 @@ export function SystemWahl({ sys, setze }: { sys: System; setze: (s: System) => 
   );
 }
 
-function Ergebnis({ sys, x, y }: { sys: System; x: Q; y: Q }) {
+const NAME = { addition: "Additionsverfahren", gleichsetzung: "Gleichsetzungsverfahren", einsetzung: "Einsetzungsverfahren" } as const;
+
+function Ergebnis({ sys, x, y, verfahren }: { sys: System; x: Q; y: Q; verfahren: "addition" | "gleichsetzung" | "einsetzung" }) {
   const ok = erfuellt(sys.g1, x, y) && erfuellt(sys.g2, x, y);
+  const melden = useMelden();
+  const l = `(${qDeutsch(x)} | ${qDeutsch(y)})`;
+  useEffect(() => {
+    melden.geprueft(`verfahren-${verfahren}`, ok, `${NAME[verfahren]} durchgerechnet: L = {${l}}`);
+  }, [l]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="rounded-xl bg-page p-3 flex flex-col gap-1">
       <p className="text-xl font-black text-ok">L = {"{"}({qDeutsch(x)} | {qDeutsch(y)}){"}"}</p>
@@ -141,7 +149,7 @@ export function Addition({ sys }: { sys: System }) {
               <p className="text-sm font-bold text-ok">✔ {v} ist weg — übrig bleibt eine Gleichung mit nur {rest}.</p>
               <Umformer start={ausNormal(summe)} ziel={rest} titel={`Nach ${rest} auflösen`} onFertig={e => setWert1(wertVon(e))} />
               {wert1 && <Rueckwaerts sys={sys} v={rest} wert={wert1} onFertig={(x, y) => setLoesung({ x, y })} />}
-              {loesung && <Ergebnis sys={sys} x={loesung.x} y={loesung.y} />}
+              {loesung && <Ergebnis sys={sys} x={loesung.x} y={loesung.y} verfahren="addition" />}
             </>
       )}
     </div>
@@ -186,7 +194,7 @@ export function Gleichsetzung({ sys }: { sys: System }) {
                   <p className="font-bold">Gleichgesetzt: <GleichungSatz g={gleich!} /></p>
                   <Umformer start={gleich!} ziel={rest} titel={`Nach ${rest} auflösen`} onFertig={e => setWert1(wertVon(e))} />
                   {wert1 && <Rueckwaerts sys={sys} v={rest} wert={wert1} onFertig={(x, y) => setLoesung({ x, y })} />}
-                  {loesung && <Ergebnis sys={sys} x={loesung.x} y={loesung.y} />}
+                  {loesung && <Ergebnis sys={sys} x={loesung.x} y={loesung.y} verfahren="gleichsetzung" />}
                 </>}
           </div>
         )}
@@ -257,7 +265,7 @@ export function Einsetzung({ sys }: { sys: System }) {
                   return (
                     <>
                       <p className="text-sm font-bold">4. {rest} = {qDeutsch(wert1)} in <GleichungSatz g={frei} /> einsetzen: {v} = {qDeutsch(w)}</p>
-                      {!loesung ? <button className="btn-primary self-start" onClick={() => setLoesung({ x, y })}>Lösung zeigen</button> : <Ergebnis sys={sys} x={loesung.x} y={loesung.y} />}
+                      {!loesung ? <button className="btn-primary self-start" onClick={() => setLoesung({ x, y })}>Lösung zeigen</button> : <Ergebnis sys={sys} x={loesung.x} y={loesung.y} verfahren="einsetzung" />}
                     </>
                   );
                 })()}

@@ -8,6 +8,7 @@
 import { useState } from "react";
 import { gleichstand, kosten, TARIFE, type Tarifvergleich } from "@/lib/lgs";
 import { mische } from "@/components/brueche/Wichtige";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 const euro = (v: number) => v.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 const de = (v: number, s = 1) => v.toLocaleString("de-DE", { maximumFractionDigits: s });
@@ -57,6 +58,7 @@ export default function Tarife() {
   const [eingabe, setEingabe] = useState("");
   const [punkte, setPunkte] = useState(0);
   const [log, setLog] = useState<string[]>([]);
+  const melden = useMelden();
   const r = runden[i];
   const fertig = i >= runden.length;
   const g = r ? gleichstand(r.v)! : 0;
@@ -66,6 +68,7 @@ export default function Tarife() {
     if (!Number.isFinite(x) || !eingabe.trim()) return;
     const ok = Math.abs(x - g) <= Math.max(0.051, Math.abs(g) * 0.02);
     setPunkte(p => p + (ok ? 2 : 0));
+    melden.geprueft("tarif-gleich", ok, `Tarif-Check ${r.v.a.name}/${r.v.b.name}: gleich teuer bei ${eingabe} ${r.v.einheit}`);
     setLog([ok ? `✔ Richtig: bei ${de(g)} ${r.v.einheit} sind beide gleich teuer (+2).` : `✘ Gleich teuer erst bei ${de(g)} ${r.v.einheit}.`,
       `Ansatz: ${de(r.v.a.grund, 2)} + ${de(r.v.a.jeEinheit, 2)}·x = ${de(r.v.b.grund, 2)} + ${de(r.v.b.jeEinheit, 2)}·x`]);
     setPhase("wahl");
@@ -74,10 +77,14 @@ export default function Tarife() {
     const ka = kosten(r.v.a, r.menge), kb = kosten(r.v.b, r.menge);
     const ok = (welcher === "a") === (ka <= kb);
     setPunkte(p => p + (ok ? 1 : 0));
+    melden.geprueft("tarif-wahl", ok, `Tarif-Check bei ${de(r.menge)} ${r.v.einheit}: ${welcher === "a" ? r.v.a.name : r.v.b.name} gewählt`);
     setLog(l => [...l, `${ok ? "✔" : "✘"} Bei ${de(r.menge)} ${r.v.einheit}: ${r.v.a.name} ${euro(ka)}, ${r.v.b.name} ${euro(kb)}${ok ? " (+1)" : ""}.`]);
     setPhase("auswertung");
   };
-  const weiter = () => { setI(i + 1); setPhase("gleich"); setEingabe(""); setLog([]); };
+  const weiter = () => {
+    if (i + 1 >= runden.length) melden.gespielt("tarife", punkte, `Tarif-Check: ${punkte} von ${runden.length * 3} Punkten`);
+    setI(i + 1); setPhase("gleich"); setEingabe(""); setLog([]);
+  };
 
   if (fertig) return (
     <div className="flex flex-col gap-3 items-start">

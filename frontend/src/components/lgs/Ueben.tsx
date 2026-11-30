@@ -7,6 +7,7 @@ import { useState } from "react";
 import { leseTerm, loeseSystem, qWert, sachaufgabe, wuerfleSystem } from "@/lib/lgs";
 import { GleichungSatz } from "./teile";
 import type { System } from "./Verfahren";
+import { useMelden } from "@/components/mathe/MatheStand";
 
 const zahl = (t: string) => { const v = leseTerm(t); return v && v.x.z === 0 && v.y.z === 0 ? qWert(v.k) : null; };
 const de = (x: number) => x.toLocaleString("de-DE", { maximumFractionDigits: 2 });
@@ -20,6 +21,7 @@ export default function Ueben({ oeffnen }: { oeffnen: (s: System) => void }) {
   const [rueck, setRueck] = useState<null | boolean>(null);
   const [ansatz, setAnsatz] = useState(false);
   const [stand, setStand] = useState({ r: 0, g: 0 });
+  const melden = useMelden();
   const neu = (a = art, s = stufe) => {
     if (a === "rechnen") setAuf(wuerfleSystem(Math.random, s)); else setSach(sachaufgabe());
     setEx(""); setEy(""); setRueck(null); setAnsatz(false);
@@ -32,6 +34,8 @@ export default function Ueben({ oeffnen }: { oeffnen: (s: System) => void }) {
     const ok = l.art === "eine" && Math.abs(qWert(l.x) - x) < 0.005 && Math.abs(qWert(l.y) - y) < 0.005;
     if (rueck === null) setStand(s => ({ r: s.r + (ok ? 1 : 0), g: s.g + 1 }));
     setRueck(ok);
+    melden.geprueft(art === "rechnen" ? `rechnen-${stufe}` : "sach", ok,
+      `${art === "rechnen" ? `System lösen (Stufe ${stufe})` : `Sachaufgabe »${sach.kontext.titel}«`}: x = ${ex}, y = ${ey}${ansatz ? " (mit Ansatz)" : ""}`);
   };
   return (
     <div className="card p-4 flex flex-col gap-3">

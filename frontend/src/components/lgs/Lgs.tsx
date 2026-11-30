@@ -16,6 +16,8 @@ import { Addition, Einsetzung, Gleichsetzung, SystemWahl, type System } from "./
 import Ueben from "./Ueben";
 import Tarife from "./Tarife";
 import { SimKopf } from "@/components/SimKopf";
+import { MatheStandGeben } from "@/components/mathe/MatheStand";
+import type { MausZugang } from "@/lib/api";
 
 const BLAETTER = [
   { id: "grafisch", icon: "📈", label: "Grafisch" },
@@ -45,12 +47,14 @@ const HINWEIS: Record<VerfahrenId, string> = {
   einsetzung: "Gut, wenn eine Gleichung schon nach einer Variablen aufgelöst ist oder eine Variable den Faktor 1 hat.",
 };
 
-export default function Lgs({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
+export default function Lgs({ action, vorgabe, zugang }: { action?: ReactNode; vorgabe?: Vorgabe; zugang?: MausZugang }) {
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "grafisch");
   const [systeme, setSysteme] = useState<Record<VerfahrenId, System>>(START);
   const verfahren = blatt === "addition" || blatt === "gleichsetzung" || blatt === "einsetzung";
+  const aktiv = BLAETTER.find(x => x.id === blatt);
   return (
+    <MatheStandGeben slug="lgs" aktuell={aktiv ? `${aktiv.icon} ${aktiv.label}` : null} zugang={zugang}>
     <div className="page">
       <SimKopf titel="🔀 Lineare Gleichungssysteme" action={action}>
         Zwei Gleichungen, zwei Unbekannte: grafisch als Schnittpunkt zweier Geraden, rechnerisch mit Additions-,
@@ -80,5 +84,6 @@ export default function Lgs({ action, vorgabe }: { action?: ReactNode; vorgabe?:
       {blatt === "ueben" && <Ueben oeffnen={s => { setSysteme(x => ({ ...x, addition: s })); setBlatt("addition"); }} />}
       {blatt === "tarife" && <div className="card p-4"><Tarife /></div>}
     </div>
+    </MatheStandGeben>
   );
 }
