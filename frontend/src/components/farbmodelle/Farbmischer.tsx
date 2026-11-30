@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { ziffer } from "@/lib/stellenwert";
 import { farbAbstand, farbSterne, hexFarbe, zielFarbe, type Rgb } from "@/lib/farbmodelle";
 import { Chips } from "@/components/prozent/ui";
+import { useSimMelden } from "@/hooks/useSimStand";
 
 const RUNDEN = 5;
 const KANAELE = [
@@ -33,6 +34,7 @@ export default function Farbmischer() {
   const [tipp, setTipp] = useState(false);
   const [runde, setRunde] = useState(1);
   const [sterne, setSterne] = useState<number[]>([]);
+  const melden = useSimMelden();
 
   const mix = alsRgb(ziffern);
   const einerFest = stufe === "2";
@@ -54,6 +56,11 @@ export default function Farbmischer() {
     if (!ziel || aufgedeckt) return;
     const s = Math.max(0, farbSterne(farbAbstand(ziel, mix)) - (tipp ? 1 : 0));
     setSterne(xs => [...xs, s]); setAufgedeckt(true);
+    melden.geloest(`mischen-${stufe}`, s >= 2, `Farbmischer: ${hexFarbe(ziel)} als ${hexFarbe(mix)} gemischt, ${"⭐".repeat(s) || "0 ⭐"}`);
+    if (sterne.length + 1 >= RUNDEN) {
+      const summe = sterne.reduce((a, b) => a + b, s);
+      melden.gespielt("farbmischer", summe, `Farbmischer Stufe ${stufe}: ${summe} von ${RUNDEN * 3} ⭐`);
+    }
   };
 
   const ende = sterne.length >= RUNDEN && aufgedeckt;

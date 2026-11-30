@@ -13,6 +13,7 @@ import Farbraeume from "./Farbraeume";
 import HexDez from "./HexDez";
 import Farbmischer from "./Farbmischer";
 import { SimKopf } from "@/components/SimKopf";
+import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
 
 const BLAETTER = [
   { id: "modelle", icon: "🌈", label: "Farbmodelle" },
@@ -26,7 +27,9 @@ export default function Farbmodelle({ action, vorgabe }: { action?: ReactNode; v
   const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
   const [blatt, setBlatt] = useState<Blatt>(festerReiter ?? "modelle");
   const [farbe, setFarbe] = useState<Rgb>([255, 128, 0]);
+  const { melden } = useStandMelden("farbmodelle", BLAETTER.find(b => b.id === blatt)!.label);
   return (
+    <SimMelden.Provider value={melden}>
     <div className="page">
       <SimKopf titel="🎨 Farbmodelle" action={action}>
         RGB, CMYK, HSV und HSL: dieselbe Farbe, vier Beschreibungen. Farbcodes zwischen Hex und Dezimal umrechnen — und im Spiel nachmischen.
@@ -47,5 +50,6 @@ export default function Farbmodelle({ action, vorgabe }: { action?: ReactNode; v
       {blatt === "hexdez" && <HexDez farbe={farbe} setFarbe={setFarbe} />}
       {blatt === "spiel" && <div className="card p-4 sm:p-5"><Farbmischer /></div>}
     </div>
+    </SimMelden.Provider>
   );
 }

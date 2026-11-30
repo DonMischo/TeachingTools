@@ -5,6 +5,7 @@
  * und seine Regler; darunter steht dieselbe Farbe in allen Schreibweisen.
  */
 import { useEffect, useRef, useState, type PointerEvent as PEvent } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 import { Chips } from "@/components/prozent/ui";
 import {
   cmykZuRgb, grau, hexFarbe, hslZuRgb, hsvZuRgb, kurzHex, rgbZuCmyk, rgbZuHsl, rgbZuHsv, umkehren, ausHex, type Rgb,
@@ -153,6 +154,7 @@ const ROT = "#ef4444", GRUEN = "#22c55e", BLAU = "#3b82f6";
 
 export default function Farbraeume({ farbe, setFarbe }: { farbe: Rgb; setFarbe: (c: Rgb) => void }) {
   const [modell, setModell] = useState<Modell>("rgb");
+  const melden = useSimMelden();
   const [cmyk, setCmyk] = useKoordinaten(farbe, rgbZuCmyk, k => cmykZuRgb(k as [number, number, number, number]));
   const [hsv, setHsv] = useKoordinaten(farbe, rgbZuHsv, ([h, s, v]) => hsvZuRgb(h, s, v));
   const [hsl, setHsl] = useKoordinaten(farbe, rgbZuHsl, ([h, s, l]) => hslZuRgb(h, s, l));
@@ -177,7 +179,7 @@ export default function Farbraeume({ farbe, setFarbe }: { farbe: Rgb; setFarbe: 
 
   return (
     <div className="flex flex-col gap-4">
-      <Chips wahl={modell} setze={setModell} optionen={MODELLE} />
+      <Chips wahl={modell} setze={m => { setModell(m); melden.erkundet(`Farbmodell ${m.toUpperCase()} angesehen`, "modelle"); }} optionen={MODELLE} />
       <div className="card p-4 sm:p-5 flex flex-wrap gap-6 items-start">
         <div className="flex flex-col items-center gap-3">
           {modell === "rgb" && <Lichtkreise farbe={farbe} />}
