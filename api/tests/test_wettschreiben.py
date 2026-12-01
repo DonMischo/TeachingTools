@@ -138,6 +138,26 @@ def test_start_setzt_den_status(client, teacher_token):
     code = _rennen(client, teacher_token)["code"]
     r = client.post(f"/api/wettschreiben/{code}/start", headers=auth(teacher_token))
     assert r.json()["status"] == "laeuft"
+    # Erst der Countdown: »Los!« liegt noch bis zu 3 s in der Zukunft.
+    assert 0 < r.json()["start_in_ms"] <= wettschreiben.COUNTDOWN_S * 1000
+    assert client.get(f"/api/wettschreiben/{code}", headers=auth(teacher_token)).json()["start_in_ms"] > 0
+
+
+def test_restzeit_nur_waehrend_des_countdowns():
+    from datetime import datetime, timedelta, timezone
+    jetzt = datetime(2026, 12, 1, 9, 0, tzinfo=timezone.utc)
+
+    class R:
+        status = "laeuft"
+        started_at = jetzt + timedelta(seconds=2)
+
+    assert wettschreiben.start_in_ms(R(), jetzt) == 2000
+    R.started_at = (jetzt + timedelta(seconds=1)).replace(tzinfo=None)  # SQLite liefert ohne Zone
+    assert wettschreiben.start_in_ms(R(), jetzt) == 1000
+    R.started_at = jetzt - timedelta(seconds=1)
+    assert wettschreiben.start_in_ms(R(), jetzt) is None
+    R.status, R.started_at = "lobby", None
+    assert wettschreiben.start_in_ms(R(), jetzt) is None
 
 
 def test_ende_schreibt_den_zwischenstand_fest(client, db, teacher, teacher_token):
@@ -275,7 +295,7 @@ def test_start_wird_vom_server_gesendet(client, teacher_token, monkeypatch):
     monkeypatch.setattr(wettschreiben.mgr, "broadcast", merken)
     code = _rennen(client, teacher_token)["code"]
     assert client.post(f"/api/wettschreiben/{code}/start", headers=auth(teacher_token)).status_code == 200
-    assert (code, {"typ": "start"}) in gesendet
+    assert (code, {"typ": "start", "in_ms": wettschreiben.COUNTDOWN_S * 1000}) in gesendet
     client.post(f"/api/wettschreiben/{code}/ende", headers=auth(teacher_token))
     assert any(m.get("status") == "fertig" for _, m in gesendet)
 

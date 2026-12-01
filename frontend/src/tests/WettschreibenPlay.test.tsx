@@ -55,9 +55,12 @@ class MockWebSocket {
   close = vi.fn();
   send = vi.fn();
 }
+const sockets: MockWebSocket[] = [];
 vi.stubGlobal("WebSocket", class extends MockWebSocket {
-  constructor(..._args: unknown[]) { super(); }
+  constructor(..._args: unknown[]) { super(); sockets.push(this); }
 });
+/** Eine Server-Nachricht an den zuletzt geöffneten Socket. */
+const vomServer = (m: object) => act(() => { sockets.at(-1)!.onmessage?.({ data: JSON.stringify(m) }); });
 
 import WettschreibenPlayPage from "@/app/play/wettschreiben/[code]/page";
 
@@ -195,5 +198,45 @@ describe("Wettschreiben — Wortregen", () => {
     // Start gibt die Lehrkraft — kein eigener »Los«-Knopf.
     expect(screen.queryByRole("button", { name: /Los/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("textbox", { name: "Renntext tippen" })).not.toBeInTheDocument();
+  });
+});
+
+describe("Wettschreiben — Countdown zum Start", () => {
+  beforeEach(() => { angemeldet = { role: "student", name: "Ada" }; });
+
+  async function beigetreten() {
+    const user = userEvent.setup();
+    await zeigen();
+    await user.type(await screen.findByPlaceholderText("Dein Name"), "Ada");
+    await user.click(screen.getByRole("button", { name: /Beitreten/ }));
+    await screen.findByRole("textbox", { name: "Renntext tippen" });
+  }
+
+  it("zählt 3 – 2 – 1 herunter und gibt erst bei »Los!« den Text frei", async () => {
+    await beigetreten();
+    vi.useFakeTimers({ shouldAdvanceTime: false });
+    try {
+      vomServer({ typ: "start", in_ms: 3000 });
+      expect(screen.getByTestId("start-countdown").textContent).toBe("3");
+      expect(document.querySelector("[data-aktuell]")).toBeNull();
+      act(() => { vi.advanceTimersByTime(1100); });
+      expect(screen.getByTestId("start-countdown").textContent).toBe("2");
+      expect(document.querySelector("[data-aktuell]")).toBeNull();
+      act(() => { vi.advanceTimersByTime(2000); });
+      expect(screen.getByTestId("start-countdown").textContent).toBe("Los!");
+      expect(document.querySelector("[data-aktuell]")).not.toBeNull();
+      act(() => { vi.advanceTimersByTime(1000); });
+      expect(screen.queryByTestId("start-countdown")).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("mitten im Countdown neu geladen: zählt den Rest mit statt sofort zu starten", async () => {
+    rennenLesen.mockResolvedValue({ ...RENNEN, status: "laeuft", start_in_ms: 1500 });
+    await beigetreten();
+    expect(screen.getByTestId("start-countdown").textContent).toMatch(/^[12]$/);
+    expect(document.querySelector("[data-aktuell]")).toBeNull();
+    await waitFor(() => expect(document.querySelector("[data-aktuell]")).not.toBeNull(), { timeout: 3000 });
   });
 });

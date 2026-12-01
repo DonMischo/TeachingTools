@@ -1409,6 +1409,8 @@ export type WettschreibenRennen = {
   status: string;
   allow_guests: boolean;
   teilnehmer: WettschreibenTeilnehmer[];
+  /** Countdown läuft: so viele ms bis »Los!« */
+  start_in_ms?: number | null;
 };
 
 export type TippText = { title: string; text: string };

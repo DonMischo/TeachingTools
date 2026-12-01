@@ -18,6 +18,7 @@ import { JoinQR } from "@/components/JoinQR";
 import { GuestAccessToggle } from "@/components/GuestAccessToggle";
 import { useLanUrl } from "@/hooks/useLanUrl";
 import { Rennbahn, type Laeufer } from "@/components/tippen/Rennbahn";
+import { StartCountdown } from "@/components/tippen/StartCountdown";
 
 const SPEICHER = "hp_wettschreiben_code";
 
@@ -29,6 +30,11 @@ export default function Wettschreiben({ texte }: { texte: Lektion[] }) {
   const [laeufer, setLaeufer] = useState<Laeufer[]>([]);
   const [fehler, setFehler] = useState<string | null>(null);
   const [laedt, setLaedt] = useState(false);
+  // Derselbe Countdown wie bei den Schreibenden, für den Beamer.
+  const [losUm, setLosUm] = useState<number | null>(null);
+  useEffect(() => {
+    if (rennen?.start_in_ms) setLosUm(Date.now() + rennen.start_in_ms);
+  }, [rennen?.start_in_ms]);
 
   const beitrittsUrl = useLanUrl(rennen ? `/play/wettschreiben/${rennen.code}` : "");
 
@@ -218,6 +224,7 @@ export default function Wettschreiben({ texte }: { texte: Lektion[] }) {
       {fehler && <p className="text-sm text-bad">{fehler}</p>}
 
       <Rennbahn laeufer={laeufer} laenge={rennen.text.length} punkte={regen} />
+      <StartCountdown bis={losUm} />
     </div>
   );
 }

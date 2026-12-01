@@ -16,7 +16,7 @@ Folge davon, bewusst in Kauf genommen: Stürzt der Server mitten im Rennen ab,
 sind die Zwischenstände weg. Ein Rennen dauert eine Minute — das ist zu
 verschmerzen.
 """
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, WebSocket, WebSocketDisconnect
@@ -70,6 +70,8 @@ class RennenOut(BaseModel):
     status: str
     allow_guests: bool
     teilnehmer: list[TeilnehmerOut]
+    # Läuft der Countdown noch: so viele ms bis »Los!« (sonst None).
+    start_in_ms: int | None = None
 
 
 class BeitrittIn(BaseModel):
@@ -82,6 +84,20 @@ class BeitrittOut(BaseModel):
 
 
 # ── Helfer ──────────────────────────────────────────────────────────────────
+
+# Nach »Starten« zählt jede·r 3 – 2 – 1 herunter und tippt erst bei »Los!«. Der
+# Server schickt die Restzeit statt einer Uhrzeit: die Uhren der Geräte gehen
+# verschieden, die Laufzeit der Nachricht ist im Schulnetz fast gleich.
+COUNTDOWN_S = 3
+
+
+def start_in_ms(s: WettschreibenSession, jetzt: datetime | None = None) -> int | None:
+    """Restzeit bis »Los!«, solange der Countdown läuft."""
+    if s.status != "laeuft" or s.started_at is None:
+        return None
+    los = s.started_at if s.started_at.tzinfo else s.started_at.replace(tzinfo=timezone.utc)
+    rest = (los - (jetzt or datetime.now(timezone.utc))).total_seconds() * 1000
+    return round(rest) if rest > 0 else None
 
 def _rennen(code: str, db: Session) -> WettschreibenSession:
     s = db.query(WettschreibenSession).filter_by(code=code.upper()).first()
@@ -108,7 +124,7 @@ def _to_out(s: WettschreibenSession) -> RennenOut:
             dauer_ms=(live or {}).get("dauer_ms", t.dauer_ms),
         ))
     return RennenOut(code=s.code, title=s.title, text=s.text, modus=s.modus, status=s.status,
-                     allow_guests=s.allow_guests, teilnehmer=teilnehmer)
+                     allow_guests=s.allow_guests, teilnehmer=teilnehmer, start_in_ms=start_in_ms(s))
 
 
 def wertung(pos: int, anschlaege: int, fehler: int, dauer_ms: int | None) -> float | None:
@@ -218,12 +234,13 @@ async def starten(code: str, db: Session = Depends(get_db),
     if s.status != "lobby":
         raise HTTPException(409, "Das Rennen läuft schon oder ist vorbei.")
     s.status = "laeuft"
-    s.started_at = datetime.now(timezone.utc)
+    # started_at ist »Los!«, nicht der Klick: erst kommt der Countdown.
+    s.started_at = datetime.now(timezone.utc) + timedelta(seconds=COUNTDOWN_S)
     db.commit()
     db.refresh(s)
     # Der Server schickt den Start selbst an alle (wie bei Caputh) — nicht der
     # Host-Socket, der in einem Hintergrund-Tab gerade getrennt sein kann.
-    await mgr.broadcast(s.code, {"typ": "start"})
+    await mgr.broadcast(s.code, {"typ": "start", "in_ms": COUNTDOWN_S * 1000})
     return _to_out(s)
 
 
@@ -287,7 +304,8 @@ async def wettschreiben_ws(code: str, websocket: WebSocket, role: str = "student
     else:
         mgr.add_student(code, teilnehmer_id, websocket)
 
-    await websocket.send_json({"typ": "status", "status": s.status, "text": s.text})
+    # Wer mitten im Countdown (wieder) dazukommt, zählt den Rest mit.
+    await websocket.send_json({"typ": "status", "status": s.status, "text": s.text, "start_in_ms": start_in_ms(s)})
     await _sende_stand(code, s.modus)
 
     try:

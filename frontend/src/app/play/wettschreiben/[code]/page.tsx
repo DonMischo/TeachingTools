@@ -25,6 +25,7 @@ import { zeichenZuTaste } from "@/lib/tippen/layout";
 import { Tastatur } from "@/components/tippen/Tastatur";
 import { Wert, Klickhinweis } from "@/components/tippen/Wert";
 import { Rennbahn, type Laeufer } from "@/components/tippen/Rennbahn";
+import { StartCountdown } from "@/components/tippen/StartCountdown";
 import Wortregen from "@/components/tippen/Wortregen";
 import { wortvorrat, vorbei, type Regen } from "@/lib/tippen/wortregen";
 
@@ -68,15 +69,29 @@ export default function WettschreibenPlayPage() {
   const gesendetRef = useRef("");
   const statusRef = useRef(status);
   statusRef.current = status;
+  // Countdown: »Los!« zu dieser Zeit (Date.now() dieses Geräts); getippt wird erst dann.
+  const [losUm, setLosUm] = useState<number | null>(null);
+  const startUhr = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (startUhr.current) clearTimeout(startUhr.current); }, []);
 
-  /** Vom Warten ins Rennen: einmal frisch aufsetzen — ein zweites Startsignal (Wiederverbinden) setzt nichts zurück. */
-  const losgehen = (text: string) => {
-    if (statusRef.current === "laeuft") return;
-    statusRef.current = "laeuft";
-    setStatus("laeuft");
-    const frisch = start(text);
-    standRef.current = frisch;
-    setStand(frisch);
+  /**
+   * Vom Warten ins Rennen: einmal frisch aufsetzen — ein zweites Startsignal
+   * (Wiederverbinden) setzt nichts zurück. `inMs`: Restzeit des Countdowns vom Server.
+   */
+  const losgehen = (text: string, inMs?: number | null) => {
+    if (statusRef.current === "laeuft" || startUhr.current) return;
+    const los = () => {
+      startUhr.current = null;
+      statusRef.current = "laeuft";
+      setStatus("laeuft");
+      const frisch = start(text);
+      standRef.current = frisch;
+      setStand(frisch);
+    };
+    const rest = inMs ?? 0;
+    setLosUm(Date.now() + Math.max(0, rest));
+    if (rest > 0) startUhr.current = setTimeout(los, rest);
+    else los();
   };
 
   useEffect(() => { setMontiert(true); }, []);
@@ -100,7 +115,12 @@ export default function WettschreibenPlayPage() {
     if (!code || !ready || (!auth && !gast.session)) return;
     api.wettschreiben
       .lesen(code, gast.session?.token)
-      .then(r => { setRennen(r); setStatus(r.status); })
+      .then(r => {
+        setRennen(r);
+        // Mitten im Countdown neu geladen: den Rest mitzählen statt sofort loszutippen.
+        if (r.status === "laeuft" && r.start_in_ms) losgehen(r.text, r.start_in_ms);
+        else setStatus(r.status);
+      })
       .catch(() => setNichtGefunden(true));
   }, [code, ready, auth, gast.session?.token]);
 
@@ -114,10 +134,10 @@ export default function WettschreibenPlayPage() {
     m => {
       if (m.typ === "stand") setLaeufer(m.teilnehmer);
       if (m.typ === "status") {
-        if (m.status === "laeuft" && rennen) losgehen(rennen.text);
+        if (m.status === "laeuft" && rennen) losgehen(rennen.text, m.start_in_ms);
         else setStatus(m.status);
       }
-      if (m.typ === "start" && rennen) losgehen(rennen.text);
+      if (m.typ === "start" && rennen) losgehen(rennen.text, m.in_ms);
     },
   );
 
@@ -128,7 +148,7 @@ export default function WettschreibenPlayPage() {
     const nachsehen = () => {
       if (document.visibilityState !== "visible") return;
       api.wettschreiben.lesen(code, gastToken).then(r => {
-        if (r.status === "laeuft") losgehen(r.text);
+        if (r.status === "laeuft") losgehen(r.text, r.start_in_ms);
         else setStatus(r.status);
       }).catch(() => { /* beim nächsten Mal */ });
     };
@@ -241,6 +261,7 @@ export default function WettschreibenPlayPage() {
             {status === "fertig" && "Rennen beendet"}
           </span>
         </div>
+        <StartCountdown bis={losUm} />
         <Wortregen
           zeigeFinger
           woerter={regenWoerter}
@@ -307,6 +328,7 @@ export default function WettschreibenPlayPage() {
       </div>
 
       <Rennbahn laeufer={laeufer} laenge={rennen.text.length} ich={teilnehmerId} />
+      <StartCountdown bis={losUm} />
 
       <Tastatur naechste={naechste} gedrueckt={gedrueckt} zeigeFinger />
     </div>
