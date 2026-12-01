@@ -15,6 +15,7 @@ import * as THREE from "three";
 import type { Stueck } from "@/lib/playalong/typen";
 import { stimmFarbe, zeichenAnzeige } from "@/lib/playalong/typen";
 import { sichtbar, taktstriche, type Index, type Transport } from "@/lib/playalong/zeit";
+import { Equalizer } from "./equalizer";
 
 export interface BildZustand {
   stueck: Stueck | null;
@@ -145,8 +146,7 @@ export class BuehneSzene {
   private funkenNext = 0;
   private sterne: THREE.Points;
   private gitter: THREE.GridHelper;
-  private saeulen: THREE.InstancedMesh;
-  private saeulenH: Float32Array;
+  private equalizer: Equalizer;
   private gezuendet = new Set<string>();
   private letzterSchlag = -999;
   private puls = 0;
@@ -155,7 +155,6 @@ export class BuehneSzene {
   private raf = 0;
   private uhr = new THREE.Timer();
   private beob: ResizeObserver;
-  private dummy = new THREE.Object3D();
   /** Bildschirm-x jeder Spurmitte an der Trefferlinie (für Beschriftungen) */
   onLayout?: (spuren: { x: number; w: number }[], hoehe: number) => void;
 
@@ -229,17 +228,9 @@ export class BuehneSzene {
     this.sterne = new THREE.Points(sg, new THREE.PointsMaterial({ size: 0.35, map: this.glow, color: 0xe9d5ff, transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending }));
     this.scene.add(this.sterne);
 
-    // Equalizer-Säulen links und rechts
-    const proSeite = 18;
-    this.saeulen = new THREE.InstancedMesh(new THREE.BoxGeometry(0.55, 1, 0.55),
-      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }), proSeite * 2);
-    this.saeulenH = new Float32Array(proSeite * 2).fill(0.2);
-    const farbe = new THREE.Color();
-    for (let i = 0; i < proSeite * 2; i++) {
-      farbe.setHSL(0.72 + (i % proSeite) / proSeite * 0.25, 0.9, 0.55);
-      this.saeulen.setColorAt(i, farbe);
-    }
-    this.scene.add(this.saeulen);
+    // Equalizer-Türme links und rechts
+    this.equalizer = new Equalizer(this.glow);
+    this.scene.add(this.equalizer.gruppe);
 
     this.beob = new ResizeObserver(() => this.groesse());
     this.beob.observe(box);
@@ -304,6 +295,7 @@ export class BuehneSzene {
     this.trefferLinie.scale.x = this.breite + 0.6;
     this.trefferGlow.scale.set(this.breite + 4, 1.6, 1);
     for (const m of this.striche) m.scale.x = this.breite;
+    this.equalizer.setzeBreite(this.breite);
     // Kamera so weit zurück, dass alle Spuren passen
     this.passeKamera();
     this.gezuendet.clear();
@@ -374,8 +366,7 @@ export class BuehneSzene {
     if (z.laeuft && schlag !== this.letzterSchlag) {
       this.letzterSchlag = schlag;
       this.puls = schlag >= 0 && s && schlag % s.zaehler === 0 ? 1 : 0.6;
-      // Säulen bekommen neue Ziele
-      for (let i = 0; i < this.saeulenH.length; i++) this.saeulenH[i] = 0.6 + Math.random() * (schlag >= 0 ? 4.5 : 1.5) * this.puls;
+      this.equalizer.schlag(this.puls, schlag >= 0);
     }
     this.puls = Math.max(0, this.puls - dt * 3.2);
 
@@ -394,19 +385,7 @@ export class BuehneSzene {
     (this.trefferLinie.material as THREE.MeshBasicMaterial).opacity = 0.55 + 0.45 * this.puls;
     this.trefferGlow.material.opacity = 0.25 + 0.55 * this.puls;
 
-    // Säulen
-    const proSeite = this.saeulenH.length / 2;
-    for (let i = 0; i < this.saeulenH.length; i++) {
-      const seite = i < proSeite ? -1 : 1, j = i % proSeite;
-      const ziel = this.saeulenH[i];
-      this.saeulenH[i] = ziel + (0.3 - ziel) * Math.min(1, dt * 2.2);
-      const h = Math.max(0.15, this.saeulenH[i]);
-      this.dummy.position.set(seite * (this.breite / 2 + 1.6 + (j % 2) * 0.9), h / 2, 2 - j * 2.6);
-      this.dummy.scale.set(1, h, 1);
-      this.dummy.updateMatrix();
-      this.saeulen.setMatrixAt(i, this.dummy.matrix);
-    }
-    this.saeulen.instanceMatrix.needsUpdate = true;
+    this.equalizer.update(dt);
 
     // Taktstriche
     if (s) {
@@ -483,6 +462,7 @@ export class BuehneSzene {
           this.gezuendet.add(schluessel);
           if (!gedimmt) {
             spur.blitz = 1;
+            this.equalizer.treffer(spur.x);
             this.funke(spur.x, 0, new THREE.Color(anz.farbe), 26, 1);
           }
         }
