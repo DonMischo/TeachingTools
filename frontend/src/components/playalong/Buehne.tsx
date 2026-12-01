@@ -15,6 +15,7 @@ import { GROOVES, STANDARD_MISCHUNG, Taktgeber, type Mischung } from "@/lib/play
 import type { Raum } from "./usePlayalongRaum";
 import { Buehne3D } from "./Buehne3D";
 import { Hud } from "./Hud";
+import { LexiTanz } from "@/components/begleiterin/LexiTanz";
 
 export interface BibEintrag { key: string; titel: string; stueck: Stueck; quelle: string }
 
@@ -219,6 +220,7 @@ export function Buehne({ raum, bibliothek, einladen, onWahl }: {
                     <div className="text-sm text-white/60">oben links – oder im Reiter »Stücke« ein eigenes bauen</div>
                   </div>
                 </div>}
+            {stueck && <LexiTanz groove={groove} transport={tr} uhr={raum.uhr} groesse={vollbild ? 192 : 96} className="absolute bottom-2 left-3" />}
             {stueck && (
               <div className={`absolute bottom-3 right-3 flex gap-2 ${vollbild ? "" : "opacity-90"}`}>
                 <button className="rounded-full bg-white/15 hover:bg-white/25 backdrop-blur px-4 py-2 text-white font-black text-lg"

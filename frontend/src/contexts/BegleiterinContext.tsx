@@ -8,6 +8,8 @@
  *   components/begleiterin/useHilfeAngebot.ts).
  * - `bereit`: sie ist an und steht auf dieser Seite. Nur dann übernimmt sie
  *   Tipps (siehe components/begleiterin/Tipp.tsx), sonst zeigt die Sim sie selbst.
+ * - `useLexiAufDerBuehne()`: Lexi tanzt gerade im Play-Along (LexiTanz) — dann
+ *   bleibt die Lexi unten rechts weg, sonst stünde sie doppelt da.
  * - `useBegleiterFeature(slug)`: Seiten ohne Slug im Pfad (/play/simulation/<code>)
  *   sagen ihr, welches Werkzeug läuft.
  */
@@ -32,6 +34,8 @@ interface Wert {
   sage: (n: NeueNachricht) => number;
   verstumme: (id?: number) => void;
   setFeature: (slug: string | null) => void;
+  aufDerBuehne: boolean;
+  setAufDerBuehne: (f: (n: number) => number) => void;
 }
 
 const Ctx = createContext<Wert | null>(null);
@@ -41,6 +45,7 @@ export function BegleiterinProvider({ children }: { children: ReactNode }) {
   const [an, setAn] = useState(true);
   const [nachricht, setNachricht] = useState<Nachricht | null>(null);
   const [featureOverride, setFeature] = useState<string | null>(null);
+  const [buehne, setAufDerBuehne] = useState(0);
   const zaehler = useRef(0);
 
   // Nur lesen; geschrieben wird beim Umschalten (sonst überschreibt StrictMode den Stand).
@@ -69,13 +74,15 @@ export function BegleiterinProvider({ children }: { children: ReactNode }) {
   const feature = featureOverride ?? featureAusPfad(pfad);
   const wert = useMemo<Wert>(() => ({
     an, umschalten, sichtbar, bereit: an && sichtbar, feature, nachricht, sage, verstumme, setFeature,
-  }), [an, umschalten, sichtbar, feature, nachricht, sage, verstumme]);
+    aufDerBuehne: buehne > 0, setAufDerBuehne,
+  }), [an, umschalten, sichtbar, feature, nachricht, sage, verstumme, buehne]);
   return <Ctx.Provider value={wert}>{children}</Ctx.Provider>;
 }
 
 const AUS: Wert = {
   an: false, umschalten: () => {}, sichtbar: false, bereit: false, feature: null, nachricht: null,
   sage: () => 0, verstumme: () => {}, setFeature: () => {},
+  aufDerBuehne: false, setAufDerBuehne: () => {},
 };
 
 /** Ohne Provider (Tests, Standalone) ist sie einfach aus. */
@@ -90,4 +97,13 @@ export function useBegleiterFeature(slug: string | null | undefined) {
     setFeature(slug);
     return () => setFeature(null);
   }, [slug, setFeature]);
+}
+
+export function useLexiAufDerBuehne(aktiv = true) {
+  const { setAufDerBuehne } = useBegleiterin();
+  useEffect(() => {
+    if (!aktiv) return;
+    setAufDerBuehne(n => n + 1);
+    return () => setAufDerBuehne(n => n - 1);
+  }, [aktiv, setAufDerBuehne]);
 }

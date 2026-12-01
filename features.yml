@@ -93,6 +93,7 @@ kern:
       - Grüßt einmal je Tab und Werkzeug, wenn es Hilfe oder einen Wiki-Eintrag gibt; Infos verschwinden nach 7 s, Tipps bleiben, solange die Sim sie zeigt
       - "An/aus in der Seitenleiste über ihr Gesicht (farbig = an, grau = aus), je Browser gemerkt"
       - Animationen Ruhe mit Blinzeln, Reden, Blättern; Sprite-Sheet aus scripts/begleiterin/zeichne.py
+      - "Play-Along: Lexi tanzt auf der Bühne (und klein auf den Handys) im Takt der gemeinsamen Uhr, Outfit und Tanz je Groove: Hard Rock (Lederjacke mit Nieten, Bandana, Headbangen mit Pommesgabel), Disco, Hip-Hop, Reggae, Latin, Marsch, Walzer, sonst Schuluniform mit Buch (scripts/begleiterin/musik.py)"
 
 aktivitaeten:
   - id: caputh

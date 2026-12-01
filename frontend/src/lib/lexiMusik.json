@@ -1,0 +1,128 @@
+{
+  "groesse": 64,
+  "frames": [
+    "rock_ruhe",
+    "rock_0",
+    "rock_1",
+    "rock_2",
+    "rock_3",
+    "disco_ruhe",
+    "disco_0",
+    "disco_1",
+    "disco_2",
+    "disco_3",
+    "hiphop_ruhe",
+    "hiphop_0",
+    "hiphop_1",
+    "hiphop_2",
+    "hiphop_3",
+    "reggae_ruhe",
+    "reggae_0",
+    "reggae_1",
+    "reggae_2",
+    "reggae_3",
+    "latin_ruhe",
+    "latin_0",
+    "latin_1",
+    "latin_2",
+    "latin_3",
+    "marsch_ruhe",
+    "marsch_0",
+    "marsch_1",
+    "walzer_ruhe",
+    "walzer_0",
+    "walzer_1",
+    "walzer_2",
+    "schule_ruhe",
+    "schule_0",
+    "schule_1"
+  ],
+  "stile": {
+    "rock": {
+      "ruhe": 0,
+      "tanz": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "schlaege": 1
+    },
+    "disco": {
+      "ruhe": 5,
+      "tanz": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "schlaege": 2
+    },
+    "hiphop": {
+      "ruhe": 10,
+      "tanz": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "schlaege": 1
+    },
+    "reggae": {
+      "ruhe": 15,
+      "tanz": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "schlaege": 2
+    },
+    "latin": {
+      "ruhe": 20,
+      "tanz": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "schlaege": 2
+    },
+    "marsch": {
+      "ruhe": 25,
+      "tanz": [
+        26,
+        27
+      ],
+      "schlaege": 1
+    },
+    "walzer": {
+      "ruhe": 28,
+      "tanz": [
+        29,
+        30,
+        31
+      ],
+      "schlaege": 3
+    },
+    "schule": {
+      "ruhe": 32,
+      "tanz": [
+        33,
+        34
+      ],
+      "schlaege": 1
+    }
+  },
+  "groove": {
+    "aus": "schule",
+    "klick": "schule",
+    "rock": "rock",
+    "pop": "disco",
+    "marsch": "marsch",
+    "walzer": "walzer",
+    "reggae": "reggae",
+    "latin": "latin",
+    "hiphop": "hiphop"
+  }
+}

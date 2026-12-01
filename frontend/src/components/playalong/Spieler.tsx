@@ -13,6 +13,7 @@ import { mitLog } from "@/lib/simStand";
 import { usePlayalongRaum, type RaumZugang } from "./usePlayalongRaum";
 import { Spur2D } from "./Spur2D";
 import { Ueben } from "./Ueben";
+import { LexiTanz } from "@/components/begleiterin/LexiTanz";
 
 export function PlayAlongSpieler({ zugang }: { zugang: RaumZugang }) {
   const raum = usePlayalongRaum(zugang);
@@ -117,6 +118,7 @@ export function PlayAlongSpieler({ zugang }: { zugang: RaumZugang }) {
   return (
     <div className="h-full flex flex-col bg-[#0b0420] text-white">
       <div className="flex items-center gap-3 px-3 py-2" style={{ background: `linear-gradient(90deg, ${farbe}cc, transparent)` }}>
+        <LexiTanz groove={stueck.groove} transport={tr} uhr={raum.uhr} groesse={48} className="shrink-0 -my-1" />
         <div className="min-w-0 flex-1">
           <div className="text-xl font-black truncate">{stimme.name}</div>
           <div className="text-xs opacity-80 truncate">{stueck.titel} · {ansage.teil} · Takt {Math.min(ansage.takt + 1, stueck.takte)}/{stueck.takte}</div>

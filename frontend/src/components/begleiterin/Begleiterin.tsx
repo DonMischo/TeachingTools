@@ -30,7 +30,7 @@ function schonGegruesst(feature: string): boolean {
 }
 
 export function Begleiterin() {
-  const { bereit, feature, nachricht, sage, verstumme, umschalten } = useBegleiterin();
+  const { bereit, feature, nachricht, sage, verstumme, umschalten, aufDerBuehne } = useBegleiterin();
   const { auth } = useAuth();
   const [menue, setMenue] = useState<"zu" | "menue" | "hilfe">("zu");
   const [wiki, setWiki] = useState(false);
@@ -68,7 +68,8 @@ export function Begleiterin() {
 
   useEffect(() => { setMenue("zu"); setWiki(false); }, [feature]);
 
-  if (!bereit) return null;
+  // Tanzt sie gerade im Play-Along auf der Bühne, steht sie nicht noch einmal unten rechts.
+  if (!bereit || aufDerBuehne) return null;
 
   function wikiAuf() {
     setMenue("zu");
