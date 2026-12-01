@@ -53,7 +53,7 @@ export default function GebaeudeDemo() {
     setStock(0);
     setBesucht(karten.map(st => st.raeume.map(() => false)));
     setMeldung(freiPlan
-      ? "Laufe mit W/S, drehe dich mit A/D oder ziehe mit der Maus. Ein Klick auf den Boden oder eine Zahl (1–9, 0 = Tor) läuft hin."
+      ? "Laufe mit W/S oder halte die linke Maustaste, drehe dich mit A/D oder mit gehaltener rechter Maustaste. Ein Klick auf den Boden oder eine Zahl (1–9, 0 = Tor) läuft hin."
       : "Klicke auf ein Feld, nutze die Pfeiltasten oder tippe eine Zimmernummer (1–9, 0 = Treppe bzw. Tür).");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [plan, freiPlan]);
