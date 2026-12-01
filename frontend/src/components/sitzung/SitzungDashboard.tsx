@@ -121,6 +121,17 @@ export default function SitzungDashboard({ code, ansicht: vorgegeben, quelle, ta
           <div key={`${z.name}-${i}`} className="rounded-xl border border-line p-3 flex flex-col gap-2 text-sm">
             <div className="truncate"><Name z={z} /></div>
             {f != null && <Balken wert={f} />}
+            {spalten.length > 0 && (
+              // Der ganze Stand bisher, nicht nur das, woran die Person gerade sitzt.
+              <dl className="text-xs flex flex-col gap-0.5">
+                {spalten.map(sp => (
+                  <div key={sp.id} className="flex gap-2" title={sp.titel}>
+                    <dt className="flex-1 truncate text-muted">{sp.icon && <span className="mr-1">{sp.icon}</span>}{sp.titel}</dt>
+                    <dd className="tabular-nums">{zelle(sp, z.daten) || "—"}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
             <div className="text-xs text-muted truncate" title={z.aktuell ?? undefined}>{z.aktuell ?? "—"}</div>
             <div className="text-xs text-muted text-right">{vor(z.aktualisiert_am)}</div>
           </div>

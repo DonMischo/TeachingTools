@@ -55,6 +55,17 @@ describe("SitzungDashboard", () => {
     expect(localStorage.getItem("hp_dashboard_ansicht")).toBe("rangliste");
   });
 
+  it("Kacheln zeigen den ganzen Stand je Spalte, nicht nur »gerade«", async () => {
+    const u = userEvent.setup();
+    zeige(ansicht);
+    await screen.findByTestId("dashboard-tabelle");
+    await u.click(screen.getByRole("button", { name: /Kacheln/ }));
+    const kacheln = screen.getByTestId("dashboard-kacheln");
+    expect(within(kacheln).getAllByText("Punkte")).toHaveLength(2);
+    expect(within(kacheln).getByText("3")).toBeInTheDocument();
+    expect(within(kacheln).getByText("5")).toBeInTheDocument();
+  });
+
   it("ohne Ansicht nur Name und gerade, keine Matrix/Rangliste", async () => {
     zeige();
     await screen.findByTestId("dashboard-tabelle");
