@@ -4,36 +4,62 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 vi.mock("@/lib/api", () => ({ api: { school: { toolFaecher: async () => ({ faecher: { pse: ["Physik"] } }) } } }));
 
-import { VorlageInteraktivDialog } from "@/components/exitgame/VorlageInteraktivDialog";
+import { VorlageDialog } from "@/components/vorlagen/VorlageDialog";
 import { SIM_STATIONEN } from "@/components/exitgame/SimStation";
 import { reparaturPrompt } from "@/lib/uploadError";
+
+const OPTIONEN = async () => ({
+  module: [
+    { id: "timeline", name: "Zeit- und Zahlenstrahl", beschreibung: "Achse", standard: true },
+    { id: "boss", name: "Boss-Kampf", beschreibung: "Kampf", standard: false },
+  ],
+});
 
 function zeige(onDownload = vi.fn()) {
   render(
     <QueryClientProvider client={new QueryClient()}>
-      <VorlageInteraktivDialog onClose={() => {}} onDownload={onDownload} />
+      <VorlageDialog titel="Vorlage" immer="Folien." optionen={OPTIONEN} onClose={() => {}} onDownload={onDownload} />
     </QueryClientProvider>,
   );
   return onDownload;
 }
 
-describe("Interaktive Vorlage nach Fach", () => {
-  it("ohne Auswahl lädt sie alle Werkzeuge", () => {
+describe("Vorlage-Dialog", () => {
+  it("vorgewählte Bausteine, keine Werkzeuge", async () => {
     const onDownload = zeige();
+    await screen.findByText("Boss-Kampf");
     fireEvent.click(screen.getByRole("button", { name: /Herunterladen/ }));
-    expect(onDownload).toHaveBeenCalledWith(undefined);
+    expect(onDownload).toHaveBeenCalledWith({ module: ["timeline"], werkzeuge: [] });
   });
 
-  it("mit Fach nur dessen Werkzeuge, von Hand gesetzte Fächer gelten", async () => {
+  it("Bausteine umschalten", async () => {
     const onDownload = zeige();
-    fireEvent.click(await screen.findByText("Chemie"));
+    fireEvent.click(await screen.findByText("Boss-Kampf"));
+    fireEvent.click(screen.getByText("Zeit- und Zahlenstrahl"));
     fireEvent.click(screen.getByRole("button", { name: /Herunterladen/ }));
-    const liste: string[] = onDownload.mock.calls[0][0];
+    expect(onDownload.mock.calls[0][0].module).toEqual(["boss"]);
+  });
+
+  it("Fach filtert die Liste, »Alle gezeigten wählen« nimmt nur deren Werkzeuge, von Hand gesetzte Fächer gelten", async () => {
+    const onDownload = zeige();
+    await screen.findByText("Boss-Kampf");
+    fireEvent.click(await screen.findByText("Chemie"));
+    fireEvent.click(screen.getByRole("button", { name: "Alle gezeigten wählen" }));
+    fireEvent.click(screen.getByRole("button", { name: /Herunterladen/ }));
+    const liste: string[] = onDownload.mock.calls[0][0].werkzeuge;
     expect(liste).toContain("strukturformeln");
     expect(liste).not.toContain("vierecke");
     // Die Schule hat pse auf Physik umgestellt.
     expect(liste).not.toContain("pse");
     expect(liste.every(w => w in SIM_STATIONEN)).toBe(true);
+  });
+
+  it("einzelnes Werkzeug ankreuzen", async () => {
+    const onDownload = zeige();
+    await screen.findByText("Boss-Kampf");
+    fireEvent.click(screen.getByText("Gleichungswaage"));
+    fireEvent.click(screen.getByRole("button", { name: /Herunterladen/ }));
+    expect(onDownload.mock.calls[0][0].werkzeuge).toEqual(["gleichungswaage"]);
   });
 });
 

@@ -162,6 +162,9 @@ class QuizQuestion(Base):
     # type "timeline": the TimelineGameSpec (see api/timeline_engine.py) —
     # holds the solution values, so it is never sent to students raw.
     content: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    # Werkzeug zur Frage: {"tool", "config"} wie an einer TaskCrawler-Aufgabe
+    # (Werte: exitgame_katalog.WERKZEUGE). Schüler öffnen es beim Antworten.
+    sim: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 
     quiz: Mapped["Quiz"] = relationship(back_populates="questions")
     answers: Mapped[list["QuizAnswer"]] = relationship(

@@ -273,3 +273,16 @@ KATALOG = {
     "slide.station": OBJEKTE,
     "task.sim": WERKZEUGE,
 }
+
+
+def sim_fehler(sim, where: str) -> list[str]:
+    """'sim' an einer TaskCrawler-Aufgabe, an Erklärung/Beispiel oder an einer
+    Caputh-Frage: ein Werkzeug aus WERKZEUGE, config ein Objekt."""
+    if sim is None:
+        return []
+    if not isinstance(sim, dict) or sim.get("tool") not in WERKZEUGE:
+        tool = sim.get("tool") if isinstance(sim, dict) else sim
+        return [f"{where}: 'sim.tool' '{tool}' gibt es nicht (erlaubt: {', '.join(sorted(WERKZEUGE))})"]
+    if sim.get("config") is not None and not isinstance(sim.get("config"), dict):
+        return [f"{where}: 'sim.config' muss ein Objekt sein, z.B. {{\"gleichung\": \"3x + 4 = 19\"}}"]
+    return []

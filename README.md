@@ -43,9 +43,9 @@ Details, Workshop-Instanz und Gestaltungsregeln: [Wiki → Setup](https://github
 
 ### 🎮 Aktivitäten
 
-- **[Caputh](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#caputh)** — Live-Quiz mit Host-Screen, Team-Modus und Quiz-Bibliothek
+- **[Caputh](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#caputh)** — Live-Quiz mit Host-Screen, Team-Modus, Quiz-Bibliothek und Werkzeugen (Simulationen) je Frage; Vorlage mit wählbaren Fragetypen und Werkzeugen für die KI
 - **[Bingo](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#bingo)** — eigene Karte je Person, Lehrkraft ruft auf
-- **[TaskCrawler](https://github.com/DonMischo/TeachingTools/wiki/TaskCrawler)** — Aufgabenpfad im eigenen Tempo, als Folien, Gebäude, Verlies oder 3D-Welt
+- **[TaskCrawler](https://github.com/DonMischo/TeachingTools/wiki/TaskCrawler)** — Aufgabenpfad im eigenen Tempo, als Folien, Gebäude, Verlies oder 3D-Welt; Vorlage mit wählbaren Bausteinen und Werkzeugen für die KI
 - **[Challenge](https://github.com/DonMischo/TeachingTools/wiki/Challenge)** — Leistungsüberprüfung als Minispiel in zehn Spielarten auf denselben Daten
 - **[Lückentext](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#lückentext)** — Wortbank, Freitext oder Multiple Choice, live oder als Übung, PDF-Export
 - **[Zeitstrahl](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#zeitstrahl)** — Zeitleisten anzeigen, Ereignisse einsortieren, Fehler finden

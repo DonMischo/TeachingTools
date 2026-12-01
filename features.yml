@@ -105,7 +105,8 @@ aktivitaeten:
       - "Host-Screen: »Fragen zeigen« schaltbar, aus = Fragen und Antworten nur auf den Geräten"
       - Bilder in Fragen, eingebettete Lückentexte und Zeitstrahlen
       - Gruppenauswertung
-      - Import als .json/.zip, Vorlage
+      - Import als .json/.zip, Vorlage per Dialog (Fragetypen und Werkzeuge wählen, gegliederte KI-Anleitung nur fürs Gewählte)
+      - Werkzeug je Frage (»sim« wie im TaskCrawler): Schüler öffnen die Simulation beim Antworten
       - Bearbeiten per Formular (alle Fragetypen inkl. Zeitstrahl, Bilder direkt hochladen), frühere Auswertungen bleiben gültig
   - id: bingo
     name: Bingo
@@ -144,14 +145,15 @@ aktivitaeten:
       - "Karte unten rechts in der 3D-Welt: Wege, Stationen in ihrer Farbe, Tor, Pfeil für Standort und Blickrichtung; ein Klick läuft dorthin"
       - "Weitere Welten: Winterwald (Tannen mit Schneekappen), Oase (Palmen, Sand, Sandsteinfelsen, Wasserring um die Plätze), Leuchtpilzwald (Nacht, Riesenpilze mit leuchtenden Hüten) — als neue Stile winter, oase, pilze"
       - "Karten der 3D-Welt aus der Regelmaschine, weit und luftig: Plätze stempeln, Wege graben, Rundwege, Durchgänge, Sackgassen weg, dann strecken (Wege drei Felder breit); Wald und Höhle mit angenagten Rändern und einzelnen Bäumen bzw. Säulen im Weg"
-      - Zwei Vorlagen: schlank (Folien-Bausteine) und interaktiv (spielbares Verlies mit Stationen, Monstern, Bossen, Werkzeugen, »gebaeude«-Startansicht)
+      - "Vorlage per Dialog: Bausteine (Zeitstrahl, Differenzierung, Karte, Boss, Aussehen, Gebäude/Verlies/3D-Welt) und Werkzeuge (nach Fach filterbar) wählen; Beispiel und KI-Anleitung enthalten nur das Gewählte, mit 3D-Welt wird das Beispiel ein spielbares Verlies"
+      - "KI-Anleitung als gegliedertes Objekt (Auftrag, Ausgabe, Felder, Bausteine, Werkzeuge mit Einbindung und config-Schlüsseln, Prüfliste), gemeinsamer Aufbau mit Caputh in api/vorlage_ki.py"
       - Spielfigur wählbar: sieben Klassen (Normal, Krieger, Magier, Priester, Rapper, Rocker, Metalhead), männlich/weiblich, vier Hauttöne, oder die 30 Avatar-Tiere als 3D-Figuren im Pokémon/Palworld-Stil (Chibi-Proportionen, Anime-Gesichter, Toon-Look mit Umriss; in Blender per Skript gebaut, scripts/avatare); alle mit Skelett und Bewegungen (Idle, Gehen, Rennen, Angriff, Treffer, Jubel, Tod; Menschen aus Quaternius' Universal Animation Library, CC0, Tiere je Körperbau selbst animiert); drehende Vorschau mit Jubel bei neuer Wahl; im Gebäude läuft die Figur, im Bosskampf greift sie an, zuckt bei Gegentreffern und jubelt beim Sieg; gespeichert auf dem Gerät (auch im Regel-Labor); TaskCrawler fragt beim ersten Betreten, Gäste bekommen ihr Beitritts-Tier
       - Textfassung (📄 Text) immer neben der 2.5D-Ansicht wählbar
       - Ergebnissicherung: Merksatz je Folie (»ergebnissicherung«), am Ende als gestaltetes PDF nach Abschnitten mit Namen und Datum; kommt erst mit /finish (kann Lösungen enthalten); die Lehrkraft lädt dasselbe PDF im Live-Dashboard
       - 39 Stationsobjekte inkl. Medien durch die Zeit (neu: Lagerfeuer, Quipu, Orakelknochen, Maya-Faltbuch, Tastenhandy, Röhren-PC) (Höhlenmalerei bis KI-Rechenzentrum); das Objekt spricht (Telefon klingelt, Radio sendet …); ohne »station« reihum statt Tafel/Schreibtisch
       - Beispiel »Zeitreise der Medien«: sechs Epochen (Steinzeit bis Photoshop/Deepfakes/ChatGPT) mit Epochen-Stil und passenden Geräten; freiwillige 🌍-Aufgaben am Globus ohne Codeschnipsel (China, Korea, Inka, Maya, Kuba/Lateinamerika, Japan, Kenia)
-      - "Interaktive Vorlage mit Nachschlageliste »_katalog«: alle Ansichten, Stile, Objekte und Werkzeuge samt config-Parametern (eine Quelle mit der Upload-Prüfung: api/exitgame_katalog.py); beim Herunterladen auf die Werkzeuge gewählter Fächer kürzbar (?werkzeuge=)"
-      - "Vorlagen bitten die KI, Anleitung und Katalog nicht zurückzuschicken; Upload-Fehler lassen sich als fertiger Reparatur-Prompt »Für die KI kopieren«"
+      - "Mit 3D-Welt Nachschlageliste »_katalog«: Ansichten, Stile, Objekte und Minispiele (eine Quelle mit der Upload-Prüfung: api/exitgame_katalog.py)"
+      - "Vorlagen bitten die KI, Anleitung und Katalog (alle »_«-Schlüssel) nicht zurückzuschicken; Upload-Fehler lassen sich als fertiger Reparatur-Prompt »Für die KI kopieren«"
       - "17 Stile (Klassisch, Beton, Glas & Neon, Gartenpalast, Verlies, Burg, Holzhütte, Eispalast, Wüstentempel, Raumstation, Lavahöhle, Steinzeithöhle, Antiker Tempel, Mittelalter, Gotik, Viktorianisch, Retro), wahlweise je Abschnitt ein eigener (\"gebaeude\": {\"stile\": […]}), z. B. Zeitreise der Medien von der Steinzeit bis heute; Oberflächen je Stil als gemalte Muster (Fels, Mauerwerk, Dielen, Parkett, Marmor, Fachwerk, Tapete, Teppich, Metall, Eis …), Höhlen organisch aus Felsbrocken mit Tropfsteinen, Verzierungen (Säulen, Turmspitzen, Zinnen, Eiskristalle); Lavahöhle mit glühenden Rissen (leuchten auch im dunklen Verlies); legt das Spiel Ansicht/Stil fest, gibt es keine Auswahl — sonst wählen die Schüler"
       - Stationen anklicken; 13 Objekte in den Zimmern (Computer, Kuckucksuhr, Globus, Tresor …), automatisch passend oder per "station"
       - "Werkzeug-Stationen: eine Aufgabe öffnet eine Simulation mit fester Vorgabe (\"sim\": {tool, config}) — Gleichungswaage, Funktionen, Vierecke, Rechenregeln mit genau einer Aufgabe, alle übrigen auf einen Reiter festgelegt; Antwort wird weiter serverseitig geprüft"

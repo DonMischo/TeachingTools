@@ -9,6 +9,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useAvailability } from "@/hooks/useAvailability";
 import { UploadErrorDialog } from "@/components/UploadErrorDialog";
 import { parseUploadError, UploadError } from "@/lib/uploadError";
+import { VorlageDialog, vorlageSpeichern } from "@/components/vorlagen/VorlageDialog";
 
 const QUIZ_TYPE_LABELS: Record<string, string> = {
   classic: "Klassisch",
@@ -35,6 +36,7 @@ export default function CaputhsPage() {
   const qc = useQueryClient();
   const { auth } = useAuth();
   const { can } = useAvailability();
+  const [showVorlage, setShowVorlage] = useState(false);
   const { data: capuths = [], isLoading } = useQuery({
     queryKey: ["capuths"],
     queryFn: api.capuths.list,
@@ -131,10 +133,12 @@ export default function CaputhsPage() {
               📊 Gruppenauswertung
             </Link>
           )}
-          <a href="/api/capuths/template" download="caputh_vorlage.json"
-            className="px-3 py-1.5 text-sm border border-line rounded-lg text-muted hover:border-muted transition-colors">
-            Vorlage
-          </a>
+          {isTeacher && (
+            <button onClick={() => setShowVorlage(true)} title="JSON-Vorlage mit KI-Anleitung: Fragetypen und Werkzeuge wählen"
+              className="px-3 py-1.5 text-sm border border-line rounded-lg text-muted hover:border-muted transition-colors">
+              📄 Vorlage
+            </button>
+          )}
           {auth && can("caputh", "upload") && (
             <label className="btn-primary px-3 py-1.5 text-sm cursor-pointer">
               {uploading ? "Hochladen…" : "+ Hochladen"}
@@ -144,6 +148,13 @@ export default function CaputhsPage() {
           )}
         </div>
       </div>
+
+      {showVorlage && (
+        <VorlageDialog titel="Caputh-Vorlage für die KI"
+          immer="Auswahl-, Wahr/Falsch-, Umfrage- und Sortierfragen, Bilder, Formeln, Punkte und Zeiten."
+          optionen={api.capuths.templateOptionen} onClose={() => setShowVorlage(false)}
+          onDownload={async a => { setShowVorlage(false); vorlageSpeichern(await api.capuths.template(a), "caputh_vorlage.json"); }} />
+      )}
 
       {error && (
         <p className="mb-4 p-3 bg-red-500/10 border border-red-500/30 text-red-400 rounded-lg text-sm">{error}</p>

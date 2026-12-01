@@ -17,6 +17,8 @@ import { TimelineGameBoard, timelineAnswerComplete } from "@/components/timeline
 import { TimelineAnswer, TimelineBoard, TimelineSolution } from "@/components/timeline/types";
 import KartenBrett, { kartenAntwortVollstaendig } from "@/components/karten/KartenBrett";
 import type { KartenAntwort, KartenBrettDaten, KartenLoesung } from "@/lib/karten/quiz";
+import type { ExitGameSim } from "@/lib/api";
+import { SimKnopf } from "@/components/exitgame/SimStation";
 
 type Answer = { id: number; text: string; order: number };
 type Question = {
@@ -28,6 +30,8 @@ type Question = {
   answers: Answer[];
   timeline?: TimelineBoard | null;
   karte?: KartenBrettDaten | null;
+  /** Werkzeug zur Frage, öffnet sich im Vollbild (wie an einer TaskCrawler-Aufgabe). */
+  sim?: ExitGameSim | null;
 };
 
 type Phase =
@@ -239,6 +243,7 @@ export default function PlayPage() {
             answers,
             timeline: msg.timeline ?? null,
             karte: msg.karte ?? null,
+            sim: msg.sim ?? null,
           },
           participantId,
           chosen: [],
@@ -453,6 +458,9 @@ export default function PlayPage() {
     const isUmrechnung = q.type === "umrechnung";
     const hasAnswered = phase.answered || (phase.chosen.length > 0 && (q.type === "single" || q.type === "true_false" || q.type === "survey"));
     const sortComplete = isSort && phase.chosen.length === q.answers.length;
+    const werkzeug = q.sim && !phase.answered && (
+      <div className="self-center bg-page text-fg rounded-xl p-1"><SimKnopf sim={q.sim} frage={q.question_text} /></div>
+    );
 
     if (q.type === "timeline" && q.timeline) {
       const board = q.timeline;
@@ -470,6 +478,7 @@ export default function PlayPage() {
               </h2>
             )}
             <div className="self-center"><QuestionTypeBadge type={q.type} size="sm" /></div>
+            {werkzeug}
             <div className="bg-page text-fg rounded-2xl p-3">
               <TimelineGameBoard board={board} answer={tlAnswer} onChange={setTlAnswer} disabled={phase.answered} />
             </div>
@@ -496,6 +505,7 @@ export default function PlayPage() {
             {q.question_text && (
               <h2 className="text-xl font-bold text-center whitespace-pre-line leading-snug"><MathText text={q.question_text} /></h2>
             )}
+            {werkzeug}
             <div className="bg-page text-fg rounded-2xl p-3">
               <KartenBrett brett={brett} antwort={kartenAntwort} onChange={setKartenAntwort} disabled={phase.answered} />
             </div>
@@ -532,6 +542,7 @@ export default function PlayPage() {
             <p className="text-white/60 text-lg font-semibold">Rechne um:</p>
             {q.question_text && <h2 className="text-3xl font-bold text-center whitespace-pre-line leading-snug"><MathText text={q.question_text} /></h2>}
             <QuestionTypeBadge type={q.type} size="md" />
+            {werkzeug}
             {phase.answered ? (
               <p className="text-yellow-300 text-sm animate-pulse mt-2">✓ Antwort gesendet</p>
             ) : (
@@ -573,6 +584,7 @@ export default function PlayPage() {
           )}
           {q.question_text && <h2 className="text-2xl font-bold text-center whitespace-pre-line leading-snug"><MathText text={q.question_text} /></h2>}
           <QuestionTypeBadge type={q.type} size="md" />
+          {!hasAnswered && werkzeug}
           {(hasAnswered || (isSort && phase.answered)) && (
             <p className="text-yellow-300 text-sm animate-pulse">✓ Antwort gesendet</p>
           )}

@@ -23,6 +23,7 @@ export default function CaputhDetailPage() {
     queryKey: ["caputh", quizId],
     queryFn: () => api.capuths.get(quizId),
   });
+  const { data: katalog } = useQuery({ queryKey: ["exitgame-katalog"], queryFn: api.exitgame.katalog, staleTime: Infinity });
 
   const [teamMode, setTeamMode] = useState(false);
   const [starting, setStarting] = useState(false);
@@ -63,7 +64,7 @@ export default function CaputhDetailPage() {
         <VorlagenEditor
           title="Caputh bearbeiten"
           load={() => api.capuths.exportJson(quizId) as Promise<CaputhJson>}
-          render={(v, set) => <CaputhForm value={v} onChange={set} upload={file => api.capuths.uploadAsset(quizId, file)} />}
+          render={(v, set) => <CaputhForm value={v} onChange={set} katalog={katalog} upload={file => api.capuths.uploadAsset(quizId, file)} />}
           save={data => api.capuths.update(quizId, data)}
           fileName={`caputh_${quizId}.json`}
           onSaved={r => {

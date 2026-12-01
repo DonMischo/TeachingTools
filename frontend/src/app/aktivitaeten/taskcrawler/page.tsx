@@ -3,11 +3,11 @@ import { useRef, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { api, ExitGameOut, GeneratorInfo } from "@/lib/api";
+import { api, ExitGameOut, GeneratorInfo, type VorlageAuswahl } from "@/lib/api";
 import { useToast } from "@/contexts/ToastContext";
 import { useAvailability } from "@/hooks/useAvailability";
 import { UploadErrorDialog } from "@/components/UploadErrorDialog";
-import { VorlageInteraktivDialog } from "@/components/exitgame/VorlageInteraktivDialog";
+import { VorlageDialog, vorlageSpeichern } from "@/components/vorlagen/VorlageDialog";
 import { parseUploadError, UploadError } from "@/lib/uploadError";
 
 function GeneratorsHintPanel({ onClose }: { onClose: () => void }) {
@@ -107,16 +107,10 @@ export default function ExitgamePage() {
     }
   }
 
-  /** Schlanke Vorlage (Folien) oder interaktive Vorlage (2.5D: Gebäude, Verlies, Stationen, Werkzeuge) */
-  async function handleTemplate(interaktiv = false, werkzeuge?: string[]) {
-    const tpl = interaktiv ? await api.exitgame.templateInteraktiv(werkzeuge) : await api.exitgame.template();
-    const blob = new Blob([JSON.stringify(tpl, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = interaktiv ? "taskcrawler-vorlage-interaktiv.json" : "taskcrawler-vorlage.json";
-    a.click();
-    URL.revokeObjectURL(url);
+  /** Vorlage mit den im Dialog gewählten Bausteinen und Werkzeugen; mit »welt« wird das Beispiel ein Verlies. */
+  async function handleTemplate(auswahl: VorlageAuswahl) {
+    const tpl = await api.exitgame.template(auswahl);
+    vorlageSpeichern(tpl, auswahl.module.includes("welt") ? "taskcrawler-vorlage-interaktiv.json" : "taskcrawler-vorlage.json");
   }
 
   return (
@@ -134,13 +128,9 @@ export default function ExitgamePage() {
             <button onClick={() => setShowGenerators(true)} className="text-sm border border-line rounded-lg px-3 py-1.5 hover:border-accent">
               🧮 Generatoren
             </button>
-            <button onClick={() => handleTemplate()} title="Schlanke Vorlage: alle Bausteine für Folien-TaskCrawler"
+            <button onClick={() => setShowVorlage(true)} title="JSON-Vorlage mit KI-Anleitung: Bausteine, 3D-Welt und Werkzeuge wählen"
               className="text-sm border border-line rounded-lg px-3 py-1.5 hover:border-accent">
               📄 Vorlage
-            </button>
-            <button onClick={() => setShowVorlage(true)} title="Vorlage für die 2.5D-Ansicht: Gebäude, Verlies, Ebene, Stationen, Monster, Werkzeuge"
-              className="text-sm border border-line rounded-lg px-3 py-1.5 hover:border-accent">
-              🏰 Vorlage interaktiv
             </button>
             <button onClick={() => fileRef.current?.click()} disabled={uploading}
               className="btn-primary text-sm py-1.5 px-4">
@@ -185,8 +175,10 @@ export default function ExitgamePage() {
       <UploadErrorDialog error={uploadError} onClose={() => setUploadError(null)} />
       {showGenerators && <GeneratorsHintPanel onClose={() => setShowGenerators(false)} />}
       {showVorlage && (
-        <VorlageInteraktivDialog onClose={() => setShowVorlage(false)}
-          onDownload={w => { setShowVorlage(false); handleTemplate(true, w); }} />
+        <VorlageDialog titel="TaskCrawler-Vorlage für die KI"
+          immer="Folien, Aufgaben (Auswahl, Wahr/Falsch, Eingabe), Türcodes, Hilfen, Merksätze, Bilder, Videos, Links und Formeln."
+          optionen={api.exitgame.templateOptionen} onClose={() => setShowVorlage(false)}
+          onDownload={a => { setShowVorlage(false); handleTemplate(a); }} />
       )}
     </div>
   );

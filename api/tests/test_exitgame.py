@@ -857,9 +857,10 @@ def test_upload_rejects_unknown_station(client, teacher_token):
 def test_slim_template_leaves_2_5d_to_the_interactive_one(client, teacher_token):
     tpl = client.get("/api/exitgames/template", headers=_auth(teacher_token)).json()
     assert not [s for s in tpl["slides"] if (s.get("task") or {}).get("sim") or s.get("station")]
-    assert "gebaeude" not in tpl
-    assert "WERKZEUGE" not in tpl["_ai_instructions"]
-    assert "Vorlage interaktiv" in tpl["_ai_instructions"]
+    assert "gebaeude" not in tpl and "_katalog" not in tpl
+    anleitung = tpl["_ai_instructions"]
+    assert "werkzeuge" not in anleitung and "welt" not in anleitung["bausteine"]
+    assert any("'sim'" in r for r in anleitung["pruefliste"])
 
 
 def test_interactive_template_is_a_valid_2_5d_game(client, teacher_token):
@@ -874,34 +875,66 @@ def test_interactive_template_is_a_valid_2_5d_game(client, teacher_token):
     assert {"gleichungswaage", "funktionen", "vierecke", "rechenregeln"} <= tools
     assert sum(1 for s in tpl["slides"] if s["type"] == "door") == 2
     anleitung = tpl["_ai_instructions"]
-    assert "WERKZEUGE" in anleitung and "GEBÄUDE" in anleitung and "GRUNDLAGEN" in anleitung
+    assert {"welt", "boss", "timeline"} <= set(anleitung["bausteine"])
+    assert "gleichung" in anleitung["werkzeuge"]["liste"]["gleichungswaage"]["config"]
     kat = tpl["_katalog"]
     assert {"lava", "burg", "verlies"} <= set(kat["gebaeude.stil"])
     assert {"monster", "boss"} <= set(kat["slide.station"])
-    assert "gleichung" in kat["task.sim"]["gleichungswaage"]["config"]
+    assert "task.sim" not in kat  # Werkzeuge stehen in der Anleitung
     r = _upload(client, teacher_token, tpl)
     assert r.status_code == 201, r.json()
 
 
-def test_templates_ask_the_ai_not_to_echo_instructions_and_catalog(client, teacher_token):
+def test_template_instructions_are_structured(client, teacher_token):
+    """Die Anleitung ist ein Objekt mit festen Abschnitten: Auftrag und
+    Ausgaberegeln vorn, die Prüfliste hinten."""
     for pfad in ("template", "template-interaktiv"):
         anleitung = client.get(f"/api/exitgames/{pfad}", headers=_auth(teacher_token)).json()["_ai_instructions"]
-        assert anleitung.startswith("Antworte nur mit dem fertigen JSON, ohne '_ai_instructions' und '_katalog'")
-        assert anleitung.count("Antworte nur mit dem fertigen JSON") == 1, pfad
+        assert list(anleitung)[:2] == ["auftrag", "ausgabe"] and list(anleitung)[-1] == "pruefliste"
+        assert anleitung["ausgabe"][0].startswith("Antworte nur mit dem fertigen JSON")
+        assert any("'_'" in r for r in anleitung["ausgabe"])
 
 
-def test_interactive_template_catalog_can_be_cut_to_some_tools(client, teacher_token):
+def test_template_modules_cut_instructions_and_example(client, teacher_token):
+    voll = client.get("/api/exitgames/template?module=timeline,dda,karte,boss,stil", headers=_auth(teacher_token)).json()
+    knapp = client.get("/api/exitgames/template?module=", headers=_auth(teacher_token)).json()
+    assert "bausteine" not in knapp["_ai_instructions"]
+    assert not [s for s in knapp["slides"] if s["type"] == "boss" or (s.get("task") or {}).get("kind") == "timeline"]
+    assert "dda" not in knapp and "style" not in knapp
+    assert set(voll["_ai_instructions"]["bausteine"]) == {"timeline", "dda", "karte", "boss", "stil"}
+    assert len(json.dumps(knapp)) < len(json.dumps(voll)) - 5000
+    # Ohne Bausteine bleibt das Beispiel ein gültiges Spiel.
+    assert _upload(client, teacher_token, knapp).status_code == 201
+
+
+def test_template_options_list_the_modules(client, teacher_token):
+    module = client.get("/api/exitgames/template/optionen", headers=_auth(teacher_token)).json()["module"]
+    assert {m["id"] for m in module} == {"timeline", "dda", "karte", "boss", "stil", "welt"}
+    assert all({"name", "beschreibung", "standard"} <= set(m) for m in module)
+
+
+def test_interactive_template_can_be_cut_to_some_tools(client, teacher_token):
     voll = client.get("/api/exitgames/template-interaktiv", headers=_auth(teacher_token)).json()
     tpl = client.get("/api/exitgames/template-interaktiv?werkzeuge=stromkreis,pse,gibtsnicht,pse",
                      headers=_auth(teacher_token)).json()
-    assert list(tpl["_katalog"]["task.sim"]) == ["stromkreis", "pse"]
+    werkzeuge = tpl["_ai_instructions"]["werkzeuge"]
+    assert list(werkzeuge["liste"]) == ["stromkreis", "pse"]
+    assert werkzeuge["einbinden"]["beispiel"]["tool"] == "stromkreis"
+    assert {"feld", "form", "ablauf", "regeln"} <= set(werkzeuge["einbinden"])
+    # Das Beispiel zeigt nur gewählte Werkzeuge.
+    assert not [s for s in tpl["slides"] if (s.get("task") or {}).get("sim")]
     assert tpl["_katalog"]["slide.station"] == voll["_katalog"]["slide.station"]
-    assert "auf stromkreis, pse gekürzt" in tpl["_ai_instructions"]
     assert len(json.dumps(tpl)) < len(json.dumps(voll)) - 5000
     leer = client.get("/api/exitgames/template-interaktiv?werkzeuge=", headers=_auth(teacher_token)).json()
-    assert leer["_katalog"]["task.sim"] == {} and "lass 'sim' weg" in leer["_ai_instructions"]
+    assert "werkzeuge" not in leer["_ai_instructions"]
     # Gekürzt lässt sich die Vorlage weiter so hochladen, wie sie ist.
     assert _upload(client, teacher_token, tpl).status_code == 201
+
+
+def test_slim_template_can_carry_tools(client, teacher_token):
+    tpl = client.get("/api/exitgames/template?werkzeuge=gleichungswaage", headers=_auth(teacher_token)).json()
+    assert list(tpl["_ai_instructions"]["werkzeuge"]["liste"]) == ["gleichungswaage"]
+    assert "_katalog" not in tpl
 
 
 def test_upload_validates_gebaeude(client, teacher_token):

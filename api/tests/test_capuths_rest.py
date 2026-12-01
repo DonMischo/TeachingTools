@@ -484,3 +484,62 @@ class TestReportQueryBatching:
         assert [q["answered"] for q in rows["Ada"]["questions"]] == [True, True]
         assert [q["answered"] for q in rows["Ben"]["questions"]] == [True, False]
         assert rows["Cem"]["questions"][0] == {"question": "Q1?", "type": "single", "answered": False, "correct": False}
+
+
+class TestWerkzeug:
+    """Eine Caputh-Frage kann ein Werkzeug öffnen ('sim' wie im TaskCrawler)."""
+
+    SIM = {"tool": "gleichungswaage", "config": {"gleichung": "3x + 4 = 19"}}
+
+    def _quiz(self, sim):
+        q = {**MINIMAL_QUIZ["questions"][0], "sim": sim}
+        return {**MINIMAL_QUIZ, "questions": [q, MINIMAL_QUIZ["questions"][1]]}
+
+    def _upload(self, client, teacher_token, quiz):
+        return client.post("/api/capuths/upload", headers=auth(teacher_token),
+                           files={"file": ("q.json", json.dumps(quiz).encode(), "application/json")})
+
+    def test_sim_wird_gespeichert_und_exportiert(self, client, teacher_token):
+        r = self._upload(client, teacher_token, self._quiz(self.SIM))
+        assert r.status_code == 201, r.text
+        export = client.get(f"/api/capuths/{r.json()['id']}/export", headers=auth(teacher_token)).json()
+        assert export["questions"][0]["sim"] == self.SIM
+        assert "sim" not in export["questions"][1]
+
+    def test_unbekanntes_werkzeug_abgelehnt(self, client, teacher_token):
+        r = self._upload(client, teacher_token, self._quiz({"tool": "toaster"}))
+        assert r.status_code == 422 and "sim.tool" in r.text
+
+    def test_sim_geht_mit_der_antwortphase_raus(self, db):
+        from api.routers.capuths import _question_answering_msg
+        quiz = Quiz(title="T", max_points=2)
+        db.add(quiz)
+        db.flush()
+        q = QuizQuestion(quiz_id=quiz.id, order=0, type="single", question_text="x", sim=self.SIM)
+        db.add(q)
+        db.flush()
+        assert _question_answering_msg(q, 20)["sim"] == self.SIM
+
+
+class TestVorlage:
+    def test_standard_hat_alle_bausteine_ohne_werkzeuge(self, client, teacher_token):
+        tpl = client.get("/api/capuths/template", headers=auth(teacher_token)).json()
+        anleitung = tpl["_ai_instructions"]
+        assert list(anleitung)[:2] == ["auftrag", "ausgabe"] and list(anleitung)[-1] == "pruefliste"
+        assert set(anleitung["bausteine"]) == {"umrechnung", "timeline", "karte"}
+        assert "werkzeuge" not in anleitung
+
+    def test_auswahl_kuerzt_anleitung_und_beispiel(self, client, teacher_token):
+        tpl = client.get("/api/capuths/template?module=&werkzeuge=pse,vierecke", headers=auth(teacher_token)).json()
+        anleitung = tpl["_ai_instructions"]
+        assert "bausteine" not in anleitung
+        assert not {"timeline", "umrechnung"} & {q["type"] for q in tpl["questions"]}
+        assert list(anleitung["werkzeuge"]["liste"]) == ["pse", "vierecke"]
+        assert any("time_limit" in r for r in anleitung["werkzeuge"]["einbinden"]["regeln"])
+        r = client.post("/api/capuths/upload", headers=auth(teacher_token),
+                        files={"file": ("q.json", json.dumps(tpl).encode(), "application/json")})
+        assert r.status_code == 201, r.text
+
+    def test_optionen(self, client, teacher_token):
+        module = client.get("/api/capuths/template/optionen", headers=auth(teacher_token)).json()["module"]
+        assert [m["id"] for m in module] == ["umrechnung", "timeline", "karte"]

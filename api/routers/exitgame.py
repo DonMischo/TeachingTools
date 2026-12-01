@@ -52,6 +52,7 @@ from .. import challenge_lauf
 from ..challenge_lauf import AntwortIn, DeckIn, SKINS as BOSS_SKINS, StartIn
 from .. import dda as dda_engine
 from .. import exitgame_katalog as katalog
+from .. import vorlage_ki
 from .. import scoping
 from .. import timeline_engine
 from .. import karten_quiz as karten_engine
@@ -81,7 +82,6 @@ ALLOWED_TASK_KINDS = {"single", "multi", "true_false", "input", "timeline", "kar
 
 # 2.5D: Werkzeuge ("sim": {"tool", "config"}), Objekte im Zimmer ("station"),
 # Ansicht und Stil ("gebaeude": {"ansicht", "stil"}) — alle aus exitgame_katalog.
-SIM_TOOLS = set(katalog.WERKZEUGE)
 STATION_OBJECTS = set(katalog.OBJEKTE)
 GEBAEUDE_ANSICHTEN = set(katalog.ANSICHTEN)
 GEBAEUDE_STILE = set(katalog.STILE)
@@ -216,16 +216,7 @@ def _task_errors(task: dict, where: str) -> list[str]:
     return errors
 
 
-def _sim_errors(sim, where: str) -> list[str]:
-    """'sim' an einer Aufgabe oder an Erklärung/Beispiel: ein Werkzeug aus dem Katalog."""
-    if sim is None:
-        return []
-    if not isinstance(sim, dict) or sim.get("tool") not in SIM_TOOLS:
-        tool = sim.get("tool") if isinstance(sim, dict) else sim
-        return [f"{where}: 'sim.tool' '{tool}' gibt es nicht (erlaubt: {', '.join(sorted(SIM_TOOLS))})"]
-    if sim.get("config") is not None and not isinstance(sim.get("config"), dict):
-        return [f"{where}: 'sim.config' muss ein Objekt sein, z.B. {{\"gleichung\": \"3x + 4 = 19\"}}"]
-    return []
+_sim_errors = katalog.sim_fehler  # auch für Caputh-Fragen
 
 
 def _boss_standards(slide: dict) -> dict:
@@ -490,102 +481,256 @@ def list_exitgames(db: Session = Depends(get_db), current=Depends(get_current_us
     return [_to_out(g) for g in games]
 
 
-# Steht vorn in jeder Vorlage: Die KI soll Anleitung und Katalog nicht
-# zurückschicken. Das ist ein Drittel der Datei, und kostenlose Modelle brechen
-# lange Antworten ab — dann ist das JSON kaputt.
-AUSGABE = (
-    "Antworte nur mit dem fertigen JSON, ohne '_ai_instructions' und '_katalog': beide sind nur für dich "
-    "und werden beim Hochladen ignoriert, sie machen die Antwort bloß lang. Bricht deine Antwort trotzdem ab, "
-    "schreib erst einen kurzen Plan (Abschnitte, Aufgaben, Werkzeuge) und dann die slides Abschnitt für Abschnitt. "
-)
+# ---------------------------------------------------------------------------
+# Vorlage: Beispiel-JSON + KI-Anleitung (Gerüst in api/vorlage_ki.py)
+# ---------------------------------------------------------------------------
+
+# Bausteine, die die Lehrkraft im Download-Dialog an- und abwählt:
+# id → (Name, wozu, im Dialog vorgewählt). Die Grundlage — Folien, Aufgaben,
+# Türcode, Hilfen, Bilder/Videos/Links, Formeln — ist immer drin.
+VORLAGE_MODULE = {
+    "timeline": ("Zeit- und Zahlenstrahl", "Ereignisse oder Werte auf einer Achse ordnen oder Fehler finden.", True),
+    "dda": ("Differenzierung", "Stufen von wenig bis viel Unterstützung; das Spiel stuft jeden Schüler laufend ein.", True),
+    "karte": ("Kartenquiz", "Orte benennen oder finden — braucht einen Kartensatz aus dem Kartentool.", False),
+    "boss": ("Boss-Kampf", "Kampf-Folie aus einem Challenge-Satz, mit Spielarten zur Wahl.", False),
+    "stil": ("Aussehen", "Theme, Schrift und Farben der Spielansicht.", False),
+    "welt": ("Gebäude, Verlies & 3D-Welt", "Zimmer, Stationen, Monster und Minispiele — das Beispiel wird ein Verlies.", False),
+}
+
+_BAUSTEINE = {
+    "timeline": {
+        "task": "kind 'timeline' mit Feld 'timeline': {mode, axis, items, scoring?, tolerance?}",
+        "axis": "{kind: 'year'|'number', min, max, step?, unit?}; Jahre v. Chr. sind negativ",
+        "mode": {
+            "sort": "Items an die richtige Stelle ziehen; items: [{id, label, value}]",
+            "spot": "Items stehen bei 'value'; falsch platzierte tragen ihren wahren Wert in 'actual' (mindestens eines)",
+        },
+        "scoring": {
+            "position": "die Stelle zählt; tolerance = erlaubte Abweichung in Achseneinheiten, 0 = exakt",
+            "order": "nur die Reihenfolge zählt — fair bei unsicheren Jahreszahlen",
+        },
+        "exact_date": "'JJJJ', 'JJJJ-MM' oder 'JJJJ-MM-TT' (nur n. Chr., Jahr = value). Pflicht, sobald zwei Items im "
+                      "selben Jahr liegen; bei 'spot' steht das wahre Datum in 'exact_date_actual'.",
+    },
+    "dda": {
+        "feld": "dda: {enabled: true, levels: [...]} — mindestens 3, empfohlen 5 Stufen von wenig zu viel Unterstützung",
+        "level": {
+            "name": "Name der Stufe",
+            "hintCount": "wie viele hints freigegeben werden",
+            "timeLimitSeconds": "sichtbare Richtzeit je Aufgabe; läuft sie ab, wird ein Hinweis früher frei (kein Abbruch)",
+            "extraExample": "true = das extraExample der Slide erscheint nach einem Fehlversuch",
+            "offerEasier": "true = die easierAlternative wird angeboten",
+        },
+        "ohne": "Ohne dda: feste 2 Hinweise je Slide, keine Richtzeit.",
+    },
+    "karte": {
+        "task": "kind 'karte' mit Feld 'karte': {satz: <Kartensatz-Id>, modus: 'benennen'|'finden', "
+                "wortbank: true|false, mindestens: 0.5–1.0}",
+        "regeln": [
+            "Gelöst ab dem Anteil 'mindestens' richtiger Objekte.",
+            "Die Kartensatz-Id kommt aus dem Kartentool der Lehrkraft — frag danach oder lass einen Platzhalter.",
+        ],
+    },
+    "boss": {
+        "slide": "type 'boss' mit 'challenge' (Pflicht); optional 'spiel' (Standard 'boss'), 'spiele' (Liste zur Wahl), "
+                 "'skin', 'theme', 'startstufe' (1-4, Standard 2), 'codeFragment', 'station'",
+        "spiel": "normal|karten|boss|huepfen|turm|detektiv|alchemie|bruecke|gericht|gluecksrad ('gericht' nur mit 'claims')",
+        "skin": "monster|rap|prinzessin|einhorn",
+        "theme": "klassisch|wald|ninja|verlies|antike|weltraum",
+        "challenge": {
+            "facts": "Wissensbausteine [{id, text}]; 'decoy': true = Ablenker",
+            "challenges": "Aufgaben mit 'solve': {all: [fakt-ids]} oder {any: [...]}, 'strength', 'stage' (Etappe), 'feedback'",
+            "optional": "'stages', 'levels' (Anpassungen je Stufe), 'claims' (Behauptungen mit 'refutedBy' für den Gerichtssaal)",
+        },
+        "regeln": [
+            "Mindestens 5 Challenges je Etappe, eine Kombo (solve 'all') und 2 Ablenker.",
+            "Besiegt, wenn alle Challenges gelöst sind; dann gilt sein codeFragment als eingesammelt.",
+        ],
+    },
+    "stil": {
+        "feld": "style: {theme, font, customVars} — gilt nur für die Spielansicht der Schüler",
+        "theme": "dark|christmas|halloween|pirate|cyberpunk",
+        "font": "CSS-Schriftfamilie",
+        "customVars": "einzelne Farben, die das theme überschreiben: '--accent', '--bg', '--surface', '--text'",
+    },
+    "welt": {
+        "idee": "Jedes Spiel lässt sich als Folien oder räumlich spielen. Jeder Abschnitt wird ein Stockwerk/eine Ebene, "
+                "jede Slide davor ein Zimmer (1-9 nummeriert), die Tür wird Treppe bzw. Tür. Zurück geht es jederzeit.",
+        "werte": "Alle erlaubten Werte stehen in '_katalog' (Ansichten, Stile, Objekte, Minispiele).",
+        "gebaeude": {
+            "ansicht": "_katalog['gebaeude.ansicht']; fehlt sie, wählen die Schüler selbst",
+            "stil": "_katalog['gebaeude.stil']; fehlt er, wählen die Schüler",
+            "stile": "ein Stil je Abschnitt in Reihenfolge, z.B. eine Reise durch die Epochen; fehlt einer, gilt 'stil'",
+            "minispiele": "false schaltet die Minispiele der 3D-Welt ab",
+        },
+        "slide": {
+            "station": "Objekt im Zimmer (_katalog['slide.station']); es spricht selbst (»Das Telefon klingelt …«), "
+                       "also passend zum Inhalt wählen. Ohne Angabe: Werkzeug → passendes Gerät, Zeitstrahl → kalender, "
+                       "im Verlies übrige Aufgaben → monster, sonst reihum.",
+            "minispiel": "nur Ansicht 'frei': an Aufgaben ein Kampf (_katalog['slide.minispiel (Aufgabe)']), an "
+                         "Erklärung/Beispiel ein Sammelspiel statt Erz, an Türen ein Boss (_katalog['slide.minispiel (Tür)']). "
+                         "Passend zum Inhalt, z.B. 'folge' beim Morsen. Ohne Angabe: Kämpfe reihum.",
+        },
+        "regeln": [
+            "3-6 Zimmer je Abschnitt.",
+            "Eine Aufgabe ohne codeFragment ist freiwillig, z.B. »Weltweit (freiwillig): …« an einem globus.",
+        ],
+    },
+}
+
+
+def _anleitung(an: set[str], werkzeuge: list[str]) -> dict:
+    kinds = {
+        "single": "genau eine Antwort mit 'correct': true",
+        "multi": "die Auswahl muss genau die richtigen Antworten treffen",
+        "true_false": "zwei Antworten (Wahr/Falsch)",
+        "input": "'accept' = Liste akzeptierter Antworten; Groß/Klein und Komma/Punkt egal; bei Wörtern alle sinnvollen Formulierungen",
+    }
+    for k in ("timeline", "karte"):
+        if k in an:
+            kinds[k] = f"siehe bausteine.{k}"
+    typen = {
+        "explanation": "nur lesen, Weiter-Knopf",
+        "example": "nur lesen: ein durchgerechnetes Beispiel",
+        "task": "muss gelöst werden: 'task' (eine Aufgabe) oder 'tasks' (Liste, alle müssen stimmen)",
+        "door": "Abschnittsende: schwerere Transferaufgabe in 'task' und/oder Codeschloss; 'onFailReview' = "
+                "Slide-IDs als Rücksprung nach 2 Fehlversuchen",
+    }
+    if "boss" in an:
+        typen["boss"] = "Kampf-Folie, siehe bausteine.boss"
+    abschnitte = {
+        "felder": {
+            "title": "Pflicht",
+            "subject": "Pflicht, Freitext, z.B. 'physik'",
+            "grade": "Freitext: '7', '5,6,7' oder '5-10'",
+            "description, tags": "optional; tags ist eine Liste",
+            "completion": "{message, code}: den code zeigen die Schüler am Ende der Lehrkraft",
+            "slides": "Pflicht, siehe 'slides'",
+        },
+        "slides": {
+            "aufbau": [
+                "Ein Abschnitt = alle Slides bis einschließlich einer Tür: erklären → zeigen → üben → Tür.",
+                "8-15 Slides insgesamt; nicht jede Aufgabenart muss vorkommen.",
+                "Jede 'id' ist eindeutig.",
+            ],
+            "type": typen,
+            "felder": {
+                "title, text": "Inhalt der Slide",
+                "hints": "2-4 je Slide, vom Schubser bis fast zur Lösung; erscheinen erst nach einem Fehlversuch",
+                "extraExample": "zweites durchgerechnetes Beispiel (Text) für Schüler, die mehr Hilfe brauchen",
+                "ergebnissicherung": "1-3 Sätze, die hängen bleiben sollen (Merksatz, Formel, Stichpunkte mit '- '); "
+                                     "kommen erst nach dem Spiel als PDF, dürfen also die Lösung enthalten",
+                "media": "eins je Slide: {kind: 'image', src: Datei aus assets/ oder Bild-URL, alt} | "
+                         "{kind: 'video', src: YouTube-/Vimeo-Link} | {kind: 'html', src: URL einer einbettbaren Seite}; "
+                         "'height' in px begrenzt die Höhe (Piktogramme z.B. 180)",
+            },
+        },
+        "aufgaben": {
+            "kind": kinds,
+            "answers": "[{text, correct}]",
+            "codeFragment": "Schnipsel (z.B. 'HE'), den der Schüler beim Lösen einsammelt, siehe 'tuercode'",
+            "easierAlternative": "leichtere Fassung (Aufbau wie task); Angebot nach 2 Fehlern und verbrauchten Hinweisen",
+            "variants": "gleichwertige Fassungen, nur die abweichenden Felder; jeder Schüler bekommt fest eine (Abschreibschutz)",
+        },
+        "tuercode": [
+            "Der Code einer Tür = die codeFragments des Abschnitts davor in Lesereihenfolge.",
+            "Die Tür geht nur auf, wenn der Schüler alle Schnipsel selbst eingesammelt hat; sonst zeigt sie die offenen Aufgaben.",
+            "3-6 Schnipsel je Abschnitt. Groß/Klein, Leerzeichen und Bindestriche sind egal.",
+            "Ein Feld 'code' an der Tür gibt es nicht; completion.code ist davon unabhängig.",
+        ],
+        "mathe": ["KaTeX: die zu lösende Formel abgesetzt ($$…$$), inline ($…$) nur für einzelne Symbole.",
+                  "Dezimalkomma als $3{,}14$."],
+    }
+    bausteine = {k: _BAUSTEINE[k] for k in VORLAGE_MODULE if k in an}
+    if bausteine:
+        abschnitte["bausteine"] = bausteine
+    pruefliste = [
+        "Keine Lösung in Fragen, Antworten oder Bildern verraten.",
+        "Jede task-Slide hat eine Aufgabe mit Lösung; jede Tür eine Aufgabe oder Schnipsel davor.",
+        "onFailReview nennt nur vorhandene Slide-IDs.",
+        "Nur Bausteine aus dieser Anleitung verwenden.",
+    ]
+    if werkzeuge:
+        abschnitte["werkzeuge"] = vorlage_ki.werkzeuge_abschnitt(
+            werkzeuge,
+            feld="'sim' in der task; an explanation/example darf es direkt an der Slide stehen (zum Ausprobieren ohne Antwort)",
+            ablauf=["Schüler schließt es mit »✓ Zur Antwort« und beantwortet die Aufgabe."],
+            regeln=["Für Zeitstrahl-Aufgaben gibt es kein Werkzeug, sondern kind 'timeline'."] if "timeline" in an else [],
+        )
+    else:
+        pruefliste.append("Kein Feld 'sim': für dieses Spiel gibt es keine Werkzeuge.")
+    abschnitte["upload"] = ".json, oder .zip mit taskcrawler.json und einem Ordner assets/ für eigene Bilder"
+    auftrag = ("Erstelle einen TaskCrawler zu deinem Thema: ein Lernspiel, in dem Schüler Folien lesen, Aufgaben "
+               "lösen und mit eingesammelten Codeschnipseln Türen öffnen. ")
+    auftrag += ("Das Beispiel ist ein spielbares Verlies mit zwei Ebenen — ersetze Thema, Aufgaben und Codes, behalte den Aufbau."
+                if "welt" in an else
+                "Das Beispiel zeigt jeden gewählten Baustein einmal — ersetze die Inhalte, kopiere, was du brauchst, lösche den Rest.")
+    return vorlage_ki.anleitung(auftrag, abschnitte, pruefliste)
+
+
+def _ohne_fremde_sims(slide: dict, werkzeuge: list[str]) -> dict:
+    """Das Beispiel zeigt nur Werkzeuge, die gewählt sind."""
+    def ohne(d: dict) -> dict:
+        if d.get("sim") is None or (d["sim"] or {}).get("tool") in werkzeuge:
+            return d
+        return {k: v for k, v in d.items() if k != "sim"}
+    s = ohne(slide)
+    if isinstance(s.get("task"), dict):
+        s = {**s, "task": ohne(s["task"])}
+    if isinstance(s.get("tasks"), list):
+        s = {**s, "tasks": [ohne(t) for t in s["tasks"]]}
+    return s
+
+
+def _vorlage(module: list[str], werkzeuge: list[str]) -> dict:
+    an = set(module)
+    beispiel = _beispiel_welt() if "welt" in an else _beispiel_schlank()
+    slides = [
+        _ohne_fremde_sims(s, werkzeuge) for s in beispiel["slides"]
+        if not (s["type"] == "boss" and "boss" not in an)
+        and not ((s.get("task") or {}).get("kind") == "timeline" and "timeline" not in an)
+    ]
+    if "dda" not in an:
+        beispiel.pop("dda", None)
+    if "stil" not in an:
+        beispiel.pop("style", None)
+    kopf: dict = {"_ai_instructions": _anleitung(an, werkzeuge)}
+    if "welt" in an:
+        kopf["_katalog"] = {k: v for k, v in katalog.KATALOG.items() if k != "task.sim"}
+    return {**kopf, **beispiel, "slides": slides}
+
+
+@router.get("/api/exitgames/template/optionen")
+def template_optionen(_: Teacher = Depends(get_current_teacher)):
+    """Was der Download-Dialog anbietet: die Bausteine. Die Werkzeuge kennt das
+    Frontend selbst (SIM_STATIONEN, mit Fächern)."""
+    return {"module": [{"id": k, "name": n, "beschreibung": b, "standard": s}
+                       for k, (n, b, s) in VORLAGE_MODULE.items()]}
 
 
 @router.get("/api/exitgames/template")
-def download_template(_: Teacher = Depends(get_current_teacher)):
-    """The Vorlage a teacher downloads and hands to an AI. It is a feature
-    showcase: every element the format supports appears exactly once, so the
-    instructions can stay short and the example carries the detail."""
+def download_template(module: str | None = None, werkzeuge: str | None = None,
+                      _: Teacher = Depends(get_current_teacher)):
+    """Die Vorlage, die eine Lehrkraft herunterlädt und einer KI gibt.
+
+    `module` und `werkzeuge` (kommagetrennt) kommen aus dem Download-Dialog.
+    Ohne Parameter: alle Bausteine außer der 3D-Welt, keine Werkzeuge — die
+    schlanke Vorlage wie bisher."""
+    gewaehlt = vorlage_ki.auswahl(module, VORLAGE_MODULE)
+    return _vorlage([m for m in VORLAGE_MODULE if m != "welt"] if gewaehlt is None else gewaehlt,
+                    vorlage_ki.auswahl(werkzeuge, katalog.WERKZEUGE) or [])
+
+
+@router.get("/api/exitgames/template-interaktiv")
+def download_template_interaktiv(werkzeuge: str | None = None, _: Teacher = Depends(get_current_teacher)):
+    """Alle Bausteine samt 3D-Welt; ohne `werkzeuge` alle Werkzeuge."""
+    gewaehlt = vorlage_ki.auswahl(werkzeuge, katalog.WERKZEUGE)
+    return _vorlage(list(VORLAGE_MODULE), list(katalog.WERKZEUGE) if gewaehlt is None else gewaehlt)
+
+
+def _beispiel_schlank() -> dict:
+    """Jeder Baustein der Folien-Ansicht genau einmal, als Hebelgesetz-Spiel."""
     return {
-        "_ai_instructions": AUSGABE + (
-            "Fülle dieses JSON mit deinem eigenen Thema. Die Vorlage zeigt jeden Baustein des Formats genau "
-            "einmal — kopiere, was du brauchst, und lösche den Rest. Pflicht sind nur title, subject, slides; "
-            "subject/grade/tags sind Freitext (grade z.B. '7', '5,6,7' oder '5-10'), completion.code ist der "
-            "Exit-Code am Ende. Ein Spiel hat meist 8-15 Slides und muss nicht alle Aufgabenarten nutzen. "
-            "--- SLIDES --- 'explanation' und 'example': nur lesen, Weiter-Button. 'task': muss gelöst werden "
-            "('task' für eine Aufgabe, 'tasks' für mehrere auf einer Slide — dann müssen alle stimmen). "
-            "'door': Abschluss eines Abschnitts — schwerere Transferaufgabe und/oder Codeschloss; "
-            "'onFailReview' verlinkt nach 2 Fehlversuchen zurück auf frühere Slides. Slide-IDs eindeutig, "
-            "Aufbau: erklären -> zeigen -> üben -> Tür. 'boss': Kampf-Folie aus einem Challenge-Satz (siehe BOSS). Schüler dürfen eine Aufgabe mit »Später lösen« offen "
-            "lassen — was fehlt, fällt spätestens an der Tür auf. "
-            "--- TÜRCODE --- Jede Aufgabe kann ein 'codeFragment' vergeben (z.B. \"HE\"), das der Schüler beim "
-            "richtigen Lösen einsammelt. Der Code einer Tür ist die Aneinanderreihung der Fragmente des "
-            "Abschnitts davor (seit der vorigen Tür) in Lesereihenfolge; an der Tür tippt der Schüler ihn ein, "
-            "geprüft wird serverseitig (Groß/Klein, Leerzeichen und Bindestriche egal). Abschreiben nützt "
-            "nichts: die Tür geht nur auf, wenn der Schüler alle Schnipsel des Abschnitts selbst "
-            "eingesammelt hat — sonst zeigt sie genau die offenen Aufgaben als Rücksprung-Links. "
-            "Sinnvoll sind 3-6 Fragmente pro "
-            "Abschnitt. Davon unabhängig ist completion.code: der Code, den die Schüler am Ende der Lehrkraft "
-            "zeigen. "
-            "--- ERGEBNISSICHERUNG --- Jede Slide kann 'ergebnissicherung' tragen: 1-3 Sätze, was nach dem "
-            "Spiel hängen bleiben soll (Merksatz, Regel, Formel in $…$, Stichpunkte mit '- ' am Zeilenanfang). "
-            "Am Ende lädt der Schüler alle Merksätze als gestaltetes PDF herunter, nach Abschnitten sortiert. "
-            "Sie werden erst nach dem Spiel ausgeliefert, dürfen also die Lösung enthalten. Sinnvoll an jeder "
-            "Aufgabe und an wichtigen Erklärungen. "
-            "--- AUFGABEN (task.kind) --- 'single' (genau eine Antwort richtig), 'multi' (die Auswahl muss "
-            "exakt der Menge der richtigen Antworten entsprechen), 'true_false' (zwei Antworten), 'input' "
-            "(accept = Liste akzeptierter Antworten; Groß/Klein und Komma vs. Punkt sind egal, pro Zahl "
-            "reicht eine Schreibweise, bei Wörtern alle sinnvollen Formulierungen auflisten), 'timeline' "
-            "(Zeit-/Zahlenstrahl), 'karte' (Kartenquiz: \"karte\": {\"satz\": <Kartensatz-Id>, \"modus\": "
-            "\"benennen\"|\"finden\", \"wortbank\": true|false, \"mindestens\": 0.5–1.0} — gelöst ab diesem Anteil "
-            "richtiger Objekte). Andere Arten gibt es nicht. "
-            "--- TIMELINE --- axis: {kind 'year'|'number', min, max, step?, unit?}. mode 'sort': Items an die "
-            "richtige Stelle ziehen — scoring 'position' (tolerance = erlaubte Abweichung in Achseneinheiten, "
-            "0 = exakt) oder 'order' (nur die Reihenfolge zählt, fair bei unsicheren Jahreszahlen). mode "
-            "'spot': Items stehen bei 'value', die falsch platzierten tragen ihren wahren Wert in 'actual' "
-            "und sollen markiert werden (mindestens eines). Jahre v. Chr. sind negativ. 'exact_date' "
-            "('JJJJ', 'JJJJ-MM' oder 'JJJJ-MM-TT', nur n. Chr., Jahr muss zu 'value' passen) ist nötig, "
-            "sobald zwei Items im selben Jahr liegen; bei 'spot' steht das wahre Datum in "
-            "'exact_date_actual'. "
-            "--- HILFEN --- 'hints': geordnete Liste pro Slide (2-4), vom sanften Schubser bis fast zur "
-            "Lösung; der Hinweis-Button erscheint erst nach einem Fehlversuch. 'easierAlternative' (Aufbau "
-            "wie 'task'): leichtere Fassung, wird als Ja/Nein-Angebot vorgeschlagen, sobald der Schüler 2x "
-            "falsch lag und seine Hinweise verbraucht hat. 'variants': gleichwertige Fassungen derselben "
-            "Aufgabe (nur die abweichenden Felder); jeder Schüler bekommt fest eine zugelost — "
-            "Abschreibschutz, lohnt sich bei wichtigen Aufgaben. 'extraExample' (Text pro Slide): ein "
-            "zweites durchgerechnetes Beispiel für Schüler, deren Stufe es vorsieht. "
-            "--- DDA --- dda.levels ist die Differenzierungsleiter dieses Spiels: mindestens 3, empfohlen 5 "
-            "Stufen von wenig zu viel Unterstützung. Das Spiel stuft jeden Schüler laufend nach Antwortzeit, "
-            "Fehlern und Hinweisnutzung in eine Stufe ein. Jede Stufe steuert: 'hintCount' = wie viele hints "
-            "freigegeben werden, 'timeLimitSeconds' = sichtbare Richtzeit pro Aufgabe (kein Abbruch — läuft "
-            "sie ab, wird ein Hinweis vorzeitig frei), 'extraExample' = ob das 'extraExample' der Slide nach "
-            "einem Fehlversuch eingeblendet wird, 'offerEasier' = ob die easierAlternative überhaupt "
-            "angeboten wird. Ohne dda-Feld: feste 2 Hinweise pro Slide, keine Richtzeit. "
-            "--- MEDIEN --- media, eine pro Slide: 'image' (Dateiname aus dem assets/-Ordner des ZIPs oder "
-            "Bild-URL), 'video' (YouTube-/Vimeo-Link), 'html' (URL einer einbettbaren Simulation). 'height' "
-            "in px begrenzt die Höhe (bei Bildern die maximale Höhe — für Piktogramme z.B. 180, sonst füllen "
-            "sie die ganze Spalte). "
-            "--- STYLE --- theme: 'dark', 'christmas', 'halloween', 'pirate', 'cyberpunk'; font: "
-            "CSS-Schriftfamilie; customVars: einzelne Farben ('--accent', '--bg', '--surface', '--text'), "
-            "die das theme überschreiben. Gilt nur für die Spielansicht der Schüler. "
-            "--- MATHE --- KaTeX: die zu lösende Formel immer abgesetzt ($$...$$), inline ($...$) nur für "
-            "einzelne Symbole, Dezimalkomma als $3{,}14$. "
-            "--- 2.5D --- Gebäude, Verlies, Ebene, Stationen und Werkzeuge (Simulationen) stehen in der "
-            "»Vorlage interaktiv«. "
-            "--- BOSS --- Eine Folie 'type': 'boss' hat 'challenge' (Pflicht), optional 'spiel' (Standard 'boss'), "
-            "'spiele' (Liste, aus der der Schüler wählt), 'skin' (monster, rap, prinzessin, einhorn), 'theme' "
-            "(klassisch, wald, ninja, verlies, antike, weltraum), 'startstufe' (1-4, Standard 2), 'codeFragment' und "
-            "'station'. Spielarten: normal, karten, boss, huepfen, turm, detektiv, alchemie, bruecke, gericht, gluecksrad "
-            "('gericht' nur mit 'claims'). 'challenge' ist ein Satz aus 'facts' (Wissensbausteine, 'decoy': true = "
-            "Ablenker), 'challenges' (Aufgaben mit 'solve': {'all': [fakt-ids]} oder {'any': [...]}, 'strength', "
-            "'stage' = Etappe, 'feedback'), optional 'stages', 'levels' (Anpassungen je Stufe) und 'claims' "
-            "(Behauptungen mit 'refutedBy' für den Gerichtssaal). Plane mindestens 5 Challenges je Etappe, "
-            "einen Kombo (solve 'all') und 2 Ablenker. Der Boss ist besiegt, wenn alle Challenges gelöst sind; "
-            "dann gilt sein codeFragment als eingesammelt. "
-            "--- UPLOAD --- .json, oder .zip mit taskcrawler.json und einem Ordner assets/ für eigene Bilder. "
-            "--- REGELN --- Keine Lösung in Fragen, Antworten oder Bildern verraten. Jede task-Slide braucht "
-            "eine Aufgabe, jede Tür eine Aufgabe ODER Codeschnipsel davor (ein Feld 'code' an der Tür gibt es "
-            "nicht mehr). onFailReview nur auf vorhandene Slide-IDs."
-        ),
         "id": "vorlage-alle-bausteine",
         "title": "Vorlage: alle Bausteine (Hebelgesetz)",
         "description": "Zeigt jeden Baustein des Formats genau einmal.",
@@ -812,46 +957,6 @@ def upload_exitgame(
     return _to_out(game)
 
 
-ANLEITUNG_25D = (
-    "Das ist die interaktive Vorlage: dasselbe Format wie die schlanke »Vorlage«, dazu alles für die "
-    "2.5D-Ansicht. Das Beispiel ist ein spielbares Verlies mit zwei Ebenen — ersetze Thema, Aufgaben "
-    "und Codes, behalte den Aufbau. Alle erlaubten Werte stehen in '_katalog' direkt unter dieser "
-    "Anleitung (Ansichten, Stile, Objekte, Werkzeuge mit ihren config-Schlüsseln). "
-    "--- WERKZEUGE --- Eine Aufgabe kann eine Simulation als Werkzeug öffnen: "
-    "\"sim\": {\"tool\": …, \"config\": {…}} in der task (Werkzeuge und Schlüssel: _katalog['task.sim']; "
-    "Erklärung und Beispiel dürfen dasselbe 'sim' direkt an der Folie tragen, zum Ausprobieren ohne Antwort; "
-    "'?' = optional, 'a|b' = einer dieser Werte). Die Simulation öffnet sich dann nur mit dieser einen "
-    "Vorgabe (keine anderen Aufgaben, kein Reiterwechsel); die Antwort tippt der Schüler danach wie "
-    "gewohnt ein — also immer zusätzlich kind 'input' oder 'single' mit Lösung angeben. Beispiele: "
-    "{\"tool\": \"gleichungswaage\", \"config\": {\"gleichung\": \"3x + 4 = 19\"}}, "
-    "{\"tool\": \"vierecke\", \"config\": {\"form\": \"trapez\", \"masse\": {\"a\": 8, \"c\": 4, \"h\": 3}}}, "
-    "{\"tool\": \"sonnensystem\", \"config\": {\"reiter\": \"kepler\"}}. "
-    "Für Zeitstrahl-Aufgaben gibt es kein Werkzeug, sondern kind 'timeline' (siehe unten). "
-    "--- GEBÄUDE --- Jedes Spiel lässt sich als Folien oder in 2.5D spielen. 'gebaeude' legt fest: "
-    "{\"ansicht\": …, \"stil\": …} (Werte: _katalog['gebaeude.ansicht'] und ['gebaeude.stil']). Was hier "
-    "steht, ist fest — die Schüler bekommen dafür keine Auswahl. Fehlt ein Feld, wählen die Schüler "
-    "selbst (Ansicht: Folien/Gebäude/Verlies/Ebene, Stil: alle Stile). Jeder Abschnitt kann einen eigenen "
-    "Stil bekommen: \"stile\": [\"steinzeit\", \"gotisch\", \"viktorianisch\", \"retro\", \"neon\"] "
-    "(einer je Abschnitt in Reihenfolge; fehlt einer, gilt 'stil') — z.B. eine Reise durch die Epochen. "
-    "Jeder Abschnitt (alles bis einschließlich einer Tür) wird ein Stockwerk/eine Ebene/ein Bereich, "
-    "jede Slide davor ein Zimmer, die Tür wird Treppe bzw. Tür — bewacht von einem Boss im Verlies. "
-    "Zurück geht es jederzeit. 3-6 Zimmer pro Abschnitt sind gut; die Zimmer sind 1-9 nummeriert "
-    "(Zifferntasten laufen hin). 'station' an der Slide wählt das Objekt im Zimmer "
-    "(_katalog['slide.station']) — das Objekt spricht dann selbst (»Das Telefon klingelt …«), also passt "
-    "es zum Inhalt: Telefon, Radio, Schriftrolle, Smartphone … Ohne Angabe: Werkzeug → passendes Gerät "
-    "(Waage, Abakus …), Zeitstrahl → kalender, sonst reihum wechselnde Objekte, im Verlies jede übrige "
-    "Aufgabe → monster. Gelöste Monster liegen besiegt am Boden. "
-    "--- MINISPIELE (3D-Welt, ansicht 'frei') --- Vor jeder Aufgabe läuft ein kurzes Geschicklichkeitsspiel, "
-    "an jeder Tür ein Boss, Erklärungen und Beispiele sind Erz. 'minispiel' an der Slide legt es fest: an "
-    "Aufgaben der Kampf (_katalog['slide.minispiel (Aufgabe)']), an Erklärung/Beispiel ein Sammelspiel statt "
-    "Erz (dieselben Werte, ohne Gegner), an Türen der Boss (_katalog['slide.minispiel (Tür)']). Wähl passend "
-    "zum Inhalt, z.B. 'folge' (Tastenfolge) beim Morsen, 'konter' beim Auslöser einer Kamera. Ohne Angabe: "
-    "Kämpfe reihum, Infos Erz. \"gebaeude\": {\"minispiele\": false} schaltet alle Minispiele ab. "
-    "Eine Aufgabe ohne 'codeFragment' ist freiwillig: Sie hält keine Tür auf — gut für Zusatzwissen, "
-    "etwa »🌍 Weltweit (freiwillig): …« an einem globus. "
-)
-
-
 @router.get("/api/exitgames/katalog")
 def get_katalog(_=Depends(get_current_user)):
     """Erlaubte Werte samt Beschreibung — für die Auswahllisten im Formular-Editor."""
@@ -863,28 +968,9 @@ def get_katalog(_=Depends(get_current_user)):
     }
 
 
-@router.get("/api/exitgames/template-interaktiv")
-def download_template_interaktiv(werkzeuge: str | None = None, teacher: Teacher = Depends(get_current_teacher)):
-    """Die Vorlage für die 2.5D-Ansicht: ein spielbares Verlies mit Stationen,
-    Monstern, Bossen und Werkzeugen. Die Anleitung besteht aus dem 2.5D-Teil
-    und den Grundlagen der schlanken Vorlage.
-
-    `werkzeuge` (kommagetrennt) kürzt den Katalog auf diese Werkzeuge, etwa die
-    eines Fachs: Mit jeder Simulation wächst er sonst weiter."""
-    grundlagen = download_template(teacher)["_ai_instructions"].removeprefix(AUSGABE)
-    kat, gekuerzt = katalog.KATALOG, ""
-    if werkzeuge is not None:
-        namen = [w for w in dict.fromkeys(x.strip() for x in werkzeuge.split(",")) if w in katalog.WERKZEUGE]
-        kat = {**kat, "task.sim": {w: katalog.WERKZEUGE[w] for w in namen}}
-        gekuerzt = (
-            f"--- NUR DIESE WERKZEUGE --- _katalog['task.sim'] ist auf {', '.join(namen)} gekürzt. Nimm nur diese; "
-            "die Werkzeuge im Beispiel zeigen bloß das Format. "
-            if namen else
-            "--- KEINE WERKZEUGE --- Für dieses Spiel gibt es keine Werkzeuge: lass 'sim' weg. "
-        )
+def _beispiel_welt() -> dict:
+    """Ein spielbares Verlies mit zwei Ebenen: Monster, Bosse, Stationen und Werkzeuge."""
     return {
-        "_ai_instructions": AUSGABE + gekuerzt + ANLEITUNG_25D + "--- GRUNDLAGEN --- " + grundlagen,
-        "_katalog": kat,
         "id": "vorlage-interaktiv",
         "title": "Vorlage interaktiv: Das Verlies der Rechenkünste",
         "description": "Ein Verlies mit zwei Ebenen: Monster, Bosse, Stationen und Werkzeuge.",

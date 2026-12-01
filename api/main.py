@@ -341,6 +341,7 @@ def _run_migrations(db_engine):
         END $$;
         """,
         "ALTER TABLE quiz_questions ADD COLUMN IF NOT EXISTS content JSON",
+        "ALTER TABLE quiz_questions ADD COLUMN IF NOT EXISTS sim JSON",
         "ALTER TABLE practice_tasks ADD COLUMN IF NOT EXISTS board JSON",
         # Student authorship (shared student pool) on reusable content tables.
         "ALTER TABLE quizzes ADD COLUMN IF NOT EXISTS created_by_student INTEGER REFERENCES students(id) ON DELETE SET NULL",

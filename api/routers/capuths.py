@@ -23,7 +23,9 @@ from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, WebSock
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
+from .. import exitgame_katalog
 from .. import timeline_engine
+from .. import vorlage_ki
 from .. import karten_quiz as karten_engine
 from .karten_quiz import karten_aufloesen
 from ..database import get_db
@@ -202,6 +204,9 @@ def _parse_caputh_json(data: dict) -> tuple[dict, list[dict]]:
             spec_errors = karten_engine.pruefe_einbettung(content, f"Question {i}.karte")
             if spec_errors:
                 raise ValueError("; ".join(spec_errors))
+        sim_errors = exitgame_katalog.sim_fehler(q.get("sim"), f"Question {i}")
+        if sim_errors:
+            raise ValueError("; ".join(sim_errors))
         answers = []
         for j, a in enumerate(q.get("answers", []) if qtype not in ("timeline", "karte") else []):
             answers.append({
@@ -217,6 +222,7 @@ def _parse_caputh_json(data: dict) -> tuple[dict, list[dict]]:
             "time_limit": q.get("time_limit"),
             "preview_time": q.get("preview_time"),
             "content": content,
+            "sim": q.get("sim"),
             "answers": answers,
         })
 
@@ -357,6 +363,8 @@ def _question_answering_msg(
     if q.type == "karte" and q.content:
         # Karte ohne Namen, Objekte nur als Token — geprüft wird auf dem Server
         msg["karte"] = karten_engine.brett_fuer_spieler(q.content)
+    if q.sim:
+        msg["sim"] = q.sim
     return msg
 
 
@@ -464,62 +472,137 @@ def list_capuths(db: Session = Depends(get_db), current=Depends(get_current_user
     return out
 
 
+# Bausteine, die die Lehrkraft im Download-Dialog an- und abwählt:
+# id → (Name, wozu, im Dialog vorgewählt). Die Grundlage — Auswahl-, Wahr/Falsch-,
+# Umfrage- und Sortierfragen, Bilder, Formeln, Punkte und Zeiten — ist immer drin.
+VORLAGE_MODULE = {
+    "umrechnung": ("Einheiten umrechnen", "Zahlenwert in einer Zieleinheit eintippen.", True),
+    "timeline": ("Zeit- und Zahlenstrahl", "Ereignisse oder Werte auf einer Achse ordnen oder Fehler finden.", True),
+    "karte": ("Kartenquiz", "Orte benennen oder finden — braucht einen Kartensatz aus dem Kartentool.", False),
+}
+
+_BAUSTEINE = {
+    "umrechnung": {
+        "frage": "type 'umrechnung', 'question' = Ausgangswert (z.B. '300 m'), genau eine Antwort: "
+                 "'text' = Zahl + Leerzeichen + Zieleinheit (z.B. '30000 cm')",
+        "anzeige": "Rechne um: [question] = [Eingabefeld] [Einheit] — Schüler tippen nur die Zahl.",
+    },
+    "timeline": {
+        "frage": "type 'timeline', statt 'answers' ein Feld 'timeline': {mode, axis, items, scoring?, tolerance?}",
+        "axis": "{kind: 'year'|'number', min, max, step?, unit?}; Jahre v. Chr. negativ (-753 = 753 v. Chr.)",
+        "mode": {
+            "sort": "Items an die richtige Stelle ziehen; items: [{id, label, value}], value wird nicht gezeigt",
+            "spot": "Items stehen bei 'value'; falsch platzierte tragen ihren wahren Wert zusätzlich in 'actual'",
+        },
+        "scoring": {
+            "position": "Standard; tolerance = erlaubte Abweichung in Achseneinheiten: 0 = exakt, sonst z.B. 1, 5, "
+                        "100 (Jahrhundert), 1000000 (erdgeschichtlich)",
+            "order": "nur die Reihenfolge zählt — fair bei unsicheren Jahreszahlen",
+        },
+        "exact_date": "'JJJJ', 'JJJJ-MM' oder 'JJJJ-MM-TT' (n. Chr., Jahr = value). Pflicht, sobald zwei Items im selben "
+                      "Jahr liegen; bei 'spot' ist es die angezeigte Stelle, die wahre steht in 'exact_date_actual'. "
+                      "Achse dann eng wählen (z.B. 1914 bis 1919).",
+        "punkte": "Teilpunkte je richtig platziertem oder markiertem Item.",
+    },
+    "karte": {
+        "frage": "type 'karte', statt 'answers' ein Feld 'karte': {satz: <Kartensatz-Id>, modus: 'benennen'|'finden', "
+                 "wortbank: true|false}",
+        "regeln": [
+            "Teilpunkte je richtigem Objekt.",
+            "Die Kartensatz-Id kommt aus dem Kartentool der Lehrkraft — frag danach oder lass einen Platzhalter.",
+        ],
+    },
+}
+
+
+def _anleitung(an: set[str], werkzeuge: list[str]) -> dict:
+    typen = {
+        "single": "genau eine Antwort mit 'correct': true",
+        "multi": "mehrere richtig, Teilpunkte",
+        "true_false": "zwei Antworten Wahr/Falsch",
+        "survey": "Umfrage ohne Wertung, Antworten ohne 'correct'",
+        "sort": "Reihenfolge sortieren; jede Antwort trägt 'order' ab 1",
+    }
+    for k in VORLAGE_MODULE:
+        if k in an:
+            typen[k] = f"siehe bausteine.{k}"
+    abschnitte = {
+        "felder": {
+            "title": "Pflicht",
+            "description": "optional",
+            "type": "classic (normales Quiz) | tue (Tägliche Übung) | test (Klassenarbeitsvorbereitung) | "
+                    "assignment (Aufgabenblatt) | competition (Wettbewerb) | custom",
+            "grade": "7 | '5,6,7' | '5-10'; weglassen = alle Klassen",
+            "tags": "Freitextliste, z.B. ['mathe', 'erdkunde']",
+            "max_points": "höchstens Anzahl gewerteter Fragen × 2 (survey und sort zählen nicht)",
+            "time_limit_default": "Sekunden je Frage",
+            "preview_time_default": "Sekunden, in denen nur die Frage ohne Antworten zu sehen ist; 0 = Lehrkraft schaltet weiter",
+            "settings": "{randomize_answer_order: true|false}",
+            "questions": "Pflicht, siehe 'fragen'",
+        },
+        "fragen": {
+            "felder": {
+                "type": "siehe 'type' unten",
+                "question": "Fragetext",
+                "answers": "[{text, correct}]",
+                "image": "optional, Datei aus gfx/ (z.B. 'gfx/karte.svg')",
+                "time_limit, preview_time": "optional, überschreiben die Standardwerte für diese Frage",
+            },
+            "type": typen,
+        },
+        "mathe": ["KaTeX: inline $x^2$, abgesetzt $$u = 2 \\cdot (a + b)$$.",
+                  "Einheiten als $\\text{cm}^2$, Dezimalkomma als $3{,}14$."],
+    }
+    bausteine = {k: _BAUSTEINE[k] for k in VORLAGE_MODULE if k in an}
+    if bausteine:
+        abschnitte["bausteine"] = bausteine
+    pruefliste = [
+        "Keine Hinweise auf die richtige Antwort in Fragen, Antworten oder Bildern.",
+        "Bilder illustrieren das Thema, sie sind keine Lösungshilfe.",
+        "max_points hält das Limit ein.",
+        "Nur Fragetypen aus dieser Anleitung verwenden.",
+    ]
+    if werkzeuge:
+        abschnitte["werkzeuge"] = vorlage_ki.werkzeuge_abschnitt(
+            werkzeuge,
+            feld="'sim' an der Frage, neben 'answers' (geht bei jedem Fragetyp)",
+            ablauf=["Das Werkzeug öffnet sich erst in der Antwortphase; die Zeit läuft weiter.",
+                    "Schüler schließt es mit »✓ Zur Antwort« und antwortet."],
+            regeln=["Fragen mit Werkzeug brauchen mehr Zeit: time_limit mindestens 60."],
+        )
+    else:
+        pruefliste.append("Kein Feld 'sim': für dieses Quiz gibt es keine Werkzeuge.")
+    abschnitte["upload"] = ".json, oder .zip mit der JSON-Datei und einem Ordner gfx/ für Bilder"
+    return vorlage_ki.anleitung(
+        "Erstelle ein Caputh-Quiz zu deinem Thema: ein Live-Quiz, bei dem die Klasse jede Frage gleichzeitig "
+        "auf dem eigenen Gerät beantwortet. Das Beispiel zeigt jeden gewählten Fragetyp einmal — ersetze die "
+        "Inhalte, behalte das Format.",
+        abschnitte, pruefliste)
+
+
+@router.get("/api/capuths/template/optionen")
+def template_optionen(_: Teacher = Depends(get_current_teacher)):
+    """Was der Download-Dialog anbietet: die Bausteine (Werkzeuge kennt das Frontend)."""
+    return {"module": [{"id": k, "name": n, "beschreibung": b, "standard": s}
+                       for k, (n, b, s) in VORLAGE_MODULE.items()]}
+
+
 @router.get("/api/capuths/template")
-def download_template(_: Teacher = Depends(get_current_teacher)):
-    from fastapi.responses import JSONResponse
-    return JSONResponse({
-        "_ai_instructions": (
-            "Erstelle ein Caputh-Quiz im vorgegebenen JSON-Format. "
-            "--- PFLICHTFELDER --- "
-            "title (string), type, grade, tags, max_points, time_limit_default, questions. "
-            "--- TYPEN (type-Feld) --- "
-            "'classic' (normales Quiz), 'tue' (Tägliche Übung, kurz & häufig), "
-            "'test' (Klassenarbeitsvorbereitung), 'assignment' (Aufgabenblatt), "
-            "'competition' (Wettbewerb), 'custom' (sonstiges). "
-            "--- KLASSENSTUFEN (grade-Feld) --- "
-            "Einzelne Zahl: 7 | Liste: '5,6,7' | Bereich: '5-10' | Alle Klassen: weglassen oder leer lassen. "
-            "--- TAGS --- "
-            "Freitextliste, z.B. ['mathe', 'erdkunde', 'sport', 'deutsch', 'biologie', 'physik', 'chemie', 'fun', 'geschichte', 'informatik']. "
-            "--- FRAGETYPEN --- "
-            "'single' (1 richtige Antwort), 'multi' (mehrere richtig, Teilpunkte), "
-            "'true_false' (Wahr/Falsch), 'survey' (keine Wertung), 'sort' (Reihenfolge sortieren, 'order' beginnt bei 1), "
-            "'umrechnung' (Zahlenwert tippen, 1 Antwort: 'text' = Zahl + Leerzeichen + Zieleinheit z.B. '30000 cm'), "
-            "'timeline' (Zeitstrahl/Zahlenstrahl: statt 'answers' ein Feld 'timeline' = {mode, axis, items}). 'karte' (Kartenquiz: statt 'answers' ein Feld 'karte' = {\"satz\": <Kartensatz-Id>, \"modus\": \"benennen\"|\"finden\", \"wortbank\": true|false} — Nummern benennen oder Orte anklicken, Teilpunkte je richtigem Objekt). "
-            "Umrechnung: Anzeige lautet 'Rechne um: [Frage] = [Eingabefeld] [Einheit]'. Schüler tippen die Zahl, Einheit wird automatisch daneben gezeigt. "
-            "--- TIMELINE-FRAGEN --- timeline.mode 'sort': Schüler ziehen die items an die richtige Stelle "
-            "(items [{id, label, value}]; value = korrekte Position, wird Schülern NICHT gezeigt). "
-            "timeline.mode 'spot': items werden bei 'value' angezeigt; falsch platzierte tragen ihren wahren Wert "
-            "zusätzlich in 'actual' — Schüler markieren die Fehler. axis: {kind: 'year'|'number', min, max, step?, "
-            "unit?}; Jahre v. Chr. negativ (-753 = 753 v. Chr.). scoring 'position' (Standard) wertet die Stelle "
-            "mit einer wählbaren tolerance = erlaubte Abweichung in Achseneinheiten (Jahren): 0 = exakt (Jahr bzw. "
-            "exact_date muss genau stimmen), sonst z.B. 1, 2, 5, 10, 15, 100 (Jahrhundert), 1000 (Jahrtausend) oder "
-            "1000000 (1 Mio. Jahre, für erdgeschichtliche Achsen). scoring 'order' wertet nur die Reihenfolge (fair "
-            "bei unsicheren Jahreszahlen; tolerance wird dann ignoriert). "
-            "Teilpunkte gibt es pro richtig platziertem/markiertem Item. "
-            "--- GENAUE DATEN IN TIMELINE-FRAGEN --- Ein item darf zusätzlich 'exact_date' tragen (ISO-8601 "
-            "n. Chr.: 'JJJJ', 'JJJJ-MM' oder 'JJJJ-MM-TT', z.B. '1914-07-28'); das Jahr darin muss zu 'value' "
-            "passen. Damit wird das item taggenau positioniert und bewertet — PFLICHT, sobald zwei items im "
-            "selben Jahr liegen (z.B. Attentat von Sarajevo 1914-06-28 und Kriegserklärung 1914-07-28), sonst "
-            "sitzen sie exakt übereinander und sind weder sortierbar noch bewertbar. Bei mode 'spot' gibt "
-            "'exact_date' die ANGEZEIGTE (evtl. falsche) Stelle an; die wahre Stelle kommt in 'actual' + "
-            "optional 'exact_date_actual' — so lässt sich ein Fehler auch innerhalb desselben Jahres verstecken. "
-            "Achse eng wählen (z.B. min 1914, max 1919), damit Tage sichtbar werden. "
-            "--- PUNKTE --- "
-            "max_points darf maximal Anzahl_Aufgaben × 2 betragen (Umfragen/sort zählen nicht). "
-            "--- VORSCHAUZEIT (preview_time_default, preview_time) --- "
-            "preview_time_default (Quiz-Ebene, Sekunden) gilt für jede Frage ohne eigenes 'preview_time'. "
-            "Während der Vorschauzeit sehen Schüler nur die Frage (ohne Antwortoptionen); danach wird automatisch "
-            "zu 'answering' gewechselt. 0 oder weglassen = kein automatischer Wechsel (Lehrer muss manuell weiterklicken). "
-            "'preview_time' pro Frage überschreibt den Default für diese eine Frage. "
-            "--- MATHEMATISCHE FORMELN --- "
-            "Inline-Formeln: $\\frac{a}{b}$, $x^2$, $3 \\cdot 4 =$. "
-            "Abgesetzte Formel (zentriert, groß): $$u = 2 \\cdot (a + b)$$. "
-            "KaTeX-Syntax. Einheiten: $\\text{mm}$, $\\text{cm}^2$. Dezimalkomma: $3{,}14$. "
-            "--- BILDER --- "
-            "Bilder liegen in gfx/ (z.B. 'gfx/karte.svg'). "
-            "WICHTIG: Keine Hinweise auf die richtige Antwort in Bildern, Fragen oder Antwortoptionen. "
-            "Bilder dienen nur der Illustration des Themas, nicht als Lösungshilfe."
-        ),
+def download_template(module: str | None = None, werkzeuge: str | None = None,
+                      _: Teacher = Depends(get_current_teacher)):
+    """Die Vorlage zum Ausfüllen durch eine KI. `module` und `werkzeuge`
+    (kommagetrennt) kommen aus dem Download-Dialog; ohne Parameter: alle
+    Bausteine, keine Werkzeuge."""
+    gewaehlt = vorlage_ki.auswahl(module, VORLAGE_MODULE)
+    an = set(VORLAGE_MODULE if gewaehlt is None else gewaehlt)
+    tools = vorlage_ki.auswahl(werkzeuge, exitgame_katalog.WERKZEUGE) or []
+    beispiel = _beispiel()
+    fragen = [q for q in beispiel["questions"] if q["type"] not in VORLAGE_MODULE or q["type"] in an]
+    return {"_ai_instructions": _anleitung(an, tools), **beispiel, "questions": fragen}
+
+
+def _beispiel() -> dict:
+    return {
         "title": "Beispiel Caputh",
         "description": "Ein Beispiel-Caputh mit allen Fragetypen",
         "type": "classic",
@@ -622,7 +705,7 @@ def download_template(_: Teacher = Depends(get_current_teacher)):
                 },
             },
         ],
-    })
+    }
 
 
 @router.post("/api/capuths/upload", response_model=QuizOut, status_code=201, dependencies=[Depends(require_capability("caputh", "upload"))])
@@ -712,6 +795,8 @@ def _caputh_to_json(quiz: Quiz) -> dict:
             d["time_limit"] = q.time_limit
         if q.preview_time is not None:
             d["preview_time"] = q.preview_time
+        if q.sim:
+            d["sim"] = q.sim
         if q.type == "timeline":
             d["timeline"] = q.content
         elif q.type == "karte":

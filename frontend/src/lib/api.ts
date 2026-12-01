@@ -906,6 +906,14 @@ export type ExitGameTask = {
   // bestimmten Gleichung). Nur Hilfsmittel — geprüft wird die Antwort.
   sim?: ExitGameSim;
 };
+/** Baustein im Download-Dialog einer KI-Vorlage (vom Server, je Werkzeug). */
+export type VorlageModul = { id: string; name: string; beschreibung: string; standard: boolean };
+/** Was die Lehrkraft im VorlageDialog gewählt hat: Bausteine und Werkzeuge (SIM_STATIONEN-Schlüssel). */
+export type VorlageAuswahl = { module: string[]; werkzeuge: string[] };
+function vorlageQuery(a?: VorlageAuswahl): string {
+  return a ? `?module=${encodeURIComponent(a.module.join(","))}&werkzeuge=${encodeURIComponent(a.werkzeuge.join(","))}` : "";
+}
+
 export type ExitGameSim = { tool: string; config?: Record<string, unknown> };
 export type ExitGameSlide = {
   id: string;
@@ -2471,6 +2479,8 @@ export const api = {
     delete: (id: number) => apiFetch<void>(`capuths/${id}`, { method: "DELETE" }),
     /** Bearbeiten-Modus: Inhalt im Upload-Format laden und zurückschreiben. */
     exportJson: (id: number) => apiFetch<Record<string, unknown>>(`capuths/${id}/export`),
+    template: (auswahl?: VorlageAuswahl) => apiFetch<Record<string, unknown>>("capuths/template" + vorlageQuery(auswahl)),
+    templateOptionen: () => apiFetch<{ module: VorlageModul[] }>("capuths/template/optionen"),
     uploadAsset: (id: number, file: File) => uploadAsset(`capuths/${id}/assets`, file),
     update: (id: number, data: unknown) =>
       apiFetch<QuizOut & { warning?: string | null }>(`capuths/${id}`, { method: "PUT", body: JSON.stringify(data) }),
@@ -2879,16 +2889,15 @@ export const api = {
   exitgame: {
     list: () => apiFetch<ExitGameOut[]>("exitgames"),
     get: (id: number) => apiFetch<ExitGameDetailOut>(`exitgames/${id}`),
-    template: () => apiFetch<Record<string, unknown>>("exitgames/template"),
+    /** Vorlage für die KI; die Auswahl kommt aus dem VorlageDialog (ohne = schlanke Vorlage). */
+    template: (auswahl?: VorlageAuswahl) => apiFetch<Record<string, unknown>>("exitgames/template" + vorlageQuery(auswahl)),
+    templateOptionen: () => apiFetch<{ module: VorlageModul[] }>("exitgames/template/optionen"),
     uploadAsset: (id: number, file: File) => uploadAsset(`exitgames/${id}/assets`, file),
     /** Erlaubte Ansichten, Stile, Objekte und Werkzeuge — für die Auswahllisten im Editor. */
     katalog: () => apiFetch<{
       ansichten: Record<string, string>; stile: Record<string, string>; objekte: Record<string, string>;
       werkzeuge: Record<string, { name: string; config?: Record<string, string>; hinweis?: string }>;
     }>("exitgames/katalog"),
-    /** `werkzeuge` kürzt den Katalog auf diese Simulationen (z. B. die eines Fachs); ohne = alle. */
-    templateInteraktiv: (werkzeuge?: string[]) => apiFetch<Record<string, unknown>>(
-      "exitgames/template-interaktiv" + (werkzeuge ? `?werkzeuge=${encodeURIComponent(werkzeuge.join(","))}` : "")),
     delete: (id: number) => apiFetch<void>(`exitgames/${id}`, { method: "DELETE" }),
     update: (id: number, data: unknown) =>
       apiFetch<ExitGameOut>(`exitgames/${id}`, { method: "PUT", body: JSON.stringify(data) }),

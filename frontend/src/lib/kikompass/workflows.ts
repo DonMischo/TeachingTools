@@ -68,7 +68,7 @@ export const TT_ZIELE: TtZiel[] = [
   { id: "lueckentext", name: "Lückentext", href: "/aktivitaeten/lueckentexte" },
   { id: "zeitstrahl", name: "Zeitstrahl", href: "/aktivitaeten/zeitstrahl" },
   { id: "taskcrawler", name: "TaskCrawler", href: "/aktivitaeten/taskcrawler",
-    hinweis: "Nimm »🏰 Vorlage interaktiv« und wähle dein Fach: Dann listet die Vorlage nur passende Werkzeuge und bleibt kurz." },
+    hinweis: "Wähl im Vorlage-Dialog nur die Bausteine und Werkzeuge, die du brauchst (z. B. per Fach): Dann bleibt die Vorlage kurz." },
   { id: "challenge", name: "Challenge", href: "/aktivitaeten/challenge" },
   { id: "barometer", name: "Barometer", href: "/tools/barometer" },
   { id: "tipptexte", name: "Tipptexte (10-Finger)", href: "/simulationen/tippen" },

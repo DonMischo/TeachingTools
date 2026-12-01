@@ -209,6 +209,7 @@ class QuizQuestionOut(BaseModel):
     # type "timeline": full TimelineGameSpec incl. solutions — teacher-only
     # endpoints; students get the sanitized board over the WS instead.
     content: dict | None = None
+    sim: dict | None = None
 
     model_config = {"from_attributes": True}
 

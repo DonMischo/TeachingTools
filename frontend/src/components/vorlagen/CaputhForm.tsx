@@ -4,6 +4,8 @@ import type { TimelineGameSpec } from "@/components/timeline/types";
 import { AntwortListe, BildFeld, Feld, Gruppe, Karte, ListenFeld, StufenFeld, ZahlFeld, ZeilenKnoepfe, move, type Antwort } from "./felder";
 import { LEERES_ZEITSTRAHL_SPIEL, ZeitstrahlSpielForm } from "./ZeitstrahlSpielForm";
 import { KarteFrageForm, LEERE_KARTE, type KarteVerweis } from "./KarteFrageForm";
+import { SimFelder, type Katalog } from "./SimFelder";
+import type { ExitGameSim } from "@/lib/api";
 
 export type CaputhFrage = {
   type: "single" | "multi" | "survey" | "true_false" | "sort" | "umrechnung" | "timeline" | "karte";
@@ -14,6 +16,8 @@ export type CaputhFrage = {
   answers?: Antwort[];
   timeline?: TimelineGameSpec;
   karte?: KarteVerweis;
+  /** Werkzeug, das Schüler beim Antworten öffnen können. */
+  sim?: ExitGameSim;
 };
 
 export type CaputhJson = {
@@ -88,7 +92,7 @@ function splitWert(text: string): [string, string] {
 /** Bild hochladen; ohne (z. B. im Test) fällt das Bildfeld weg. */
 type Upload = (file: File) => Promise<{ path: string }>;
 
-function FrageForm({ q, i, onChange, upload }: { q: CaputhFrage; i: number; onChange: (q: CaputhFrage) => void; upload?: Upload }) {
+function FrageForm({ q, i, onChange, upload, katalog }: { q: CaputhFrage; i: number; onChange: (q: CaputhFrage) => void; upload?: Upload; katalog?: Katalog }) {
   const answers = q.answers ?? [];
   return (
     <>
@@ -154,11 +158,19 @@ function FrageForm({ q, i, onChange, upload }: { q: CaputhFrage; i: number; onCh
             mode={q.type === "survey" ? "none" : q.type === "sort" ? "order" : q.type} />
         </Gruppe>
       )}
+
+      {katalog && (
+        <SimFelder sim={q.sim} katalog={katalog} onChange={sim => {
+          const { sim: _alt, ...rest } = q;
+          onChange(sim ? { ...rest, sim } : rest);
+        }} />
+      )}
     </>
   );
 }
 
-export function CaputhForm({ value, onChange, upload }: { value: CaputhJson; onChange: (v: CaputhJson) => void; upload?: Upload }) {
+/** `katalog` (Werkzeuge aus api.exitgame.katalog): ohne fällt die Werkzeug-Auswahl weg. */
+export function CaputhForm({ value, onChange, upload, katalog }: { value: CaputhJson; onChange: (v: CaputhJson) => void; upload?: Upload; katalog?: Katalog }) {
   const set = (patch: Partial<CaputhJson>) => onChange({ ...value, ...patch });
   const questions = value.questions;
   const setQ = (qs: CaputhFrage[]) => set({ questions: qs });
@@ -206,7 +218,7 @@ export function CaputhForm({ value, onChange, upload }: { value: CaputhJson; onC
             knoepfe={<ZeilenKnoepfe index={i} count={questions.length} what="Frage"
               onMove={d => setQ(move(questions, i, d))}
               onRemove={() => confirm(`Frage ${i + 1} löschen?`) && setQ(questions.filter((_, j) => j !== i))} />}>
-            <FrageForm q={q} i={i} upload={upload} onChange={nq => setQ(questions.map((x, j) => j === i ? nq : x))} />
+            <FrageForm q={q} i={i} upload={upload} katalog={katalog} onChange={nq => setQ(questions.map((x, j) => j === i ? nq : x))} />
           </Karte>
         ))}
         <button type="button" className="btn-primary text-sm self-start"

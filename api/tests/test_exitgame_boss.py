@@ -181,7 +181,7 @@ def test_templates_contain_valid_boss_slides(client, teacher_token):
         for b in bosse:
             fehler, _ = eng.pruefe_satz({"title": "Boss", **b["challenge"]})
             assert not fehler, fehler
-        assert "boss" in tpl["_ai_instructions"]
+        assert "boss" in tpl["_ai_instructions"]["bausteine"]
         assert _upload(client, teacher_token, tpl).status_code == 201
 
 
