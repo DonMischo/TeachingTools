@@ -86,6 +86,7 @@ kern:
       - "Chibi-Pixelfigur (64×64, Bibliothekarin mit Brille und Zöpfen) unten rechts in jedem Werkzeug und unter /play; nicht auf Übersichten und Beamer-/Host-Seiten"
       - Sagt Tipps der Sims in einer Sprechblase (Baustein <Tipp>); ist sie aus, stehen die Tipps wie bisher in der Sim
       - "Klick auf sie: Kurzhilfe zum Werkzeug (wie das (?)), Wiki-Eintrag zum Feature in einer Schublade, »Im Wiki stöbern«"
+      - "(?)-Hilfe auf den Übersichtskarten: sie lugt oben rechts über den Rahmen des Hilfefensters (wie die Büroklammer) und spricht beim Öffnen"
       - Grüßt einmal je Tab und Werkzeug, wenn es Hilfe oder einen Wiki-Eintrag gibt; Infos verschwinden nach 7 s, Tipps bleiben, solange die Sim sie zeigt
       - "An/aus in der Seitenleiste über ihr Gesicht (farbig = an, grau = aus), je Browser gemerkt"
       - Animationen Ruhe mit Blinzeln, Reden, Blättern; Sprite-Sheet aus scripts/begleiterin/zeichne.py

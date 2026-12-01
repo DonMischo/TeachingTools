@@ -23,6 +23,7 @@ import { begleiterinSichtbar, featureAusPfad } from "@/lib/begleiterin";
 import { BegleiterinProvider, useBegleiterin } from "@/contexts/BegleiterinContext";
 import { Begleiterin } from "@/components/begleiterin/Begleiterin";
 import { Tipp } from "@/components/begleiterin/Tipp";
+import HelpButton from "@/components/HelpButton";
 
 function Schalter() {
   const { an, umschalten } = useBegleiterin();
@@ -125,5 +126,27 @@ describe("Begleiterin", () => {
     expect(screen.queryByLabelText("Begleiterin: Hilfe öffnen")).toBeNull();
     fireEvent.click(screen.getByText("falsch klicken"));
     expect(screen.getByText("inline: Erst die Klammer rechnen.")).toBeTruthy();
+  });
+});
+
+describe("(?)-Hilfe auf den Übersichten", () => {
+  function hilfe() {
+    pfad = "/simulationen";
+    return render(<BegleiterinProvider><Schalter /><HelpButton slug="vulkan" /></BegleiterinProvider>);
+  }
+
+  it("zeigt die Begleiterin oben rechts an der Hilfe", () => {
+    hilfe();
+    fireEvent.click(screen.getByLabelText("Hilfe zu Vulkane"));
+    expect(screen.getByRole("dialog", { name: "Hilfe zu Vulkane" })).toBeTruthy();
+    expect(screen.getByTestId("hilfe-begleiterin")).toBeTruthy();
+  });
+
+  it("ohne sie, wenn sie ausgeschaltet ist", () => {
+    hilfe();
+    fireEvent.click(screen.getByText("ist an"));
+    fireEvent.click(screen.getByLabelText("Hilfe zu Vulkane"));
+    expect(screen.getByText("Schild oder Schicht?")).toBeTruthy();
+    expect(screen.queryByTestId("hilfe-begleiterin")).toBeNull();
   });
 });

@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import { HelpCircle } from "lucide-react";
 import { FEATURE_HELP } from "@/lib/featureHelp";
+import { useBegleiterin } from "@/contexts/BegleiterinContext";
+import { redeDauer } from "@/lib/begleiterin";
+import { Sprite } from "@/components/begleiterin/Sprite";
 
 /**
  * Kleines (?)-Symbol, das eine Kurzhilfe zum jeweiligen Feature öffnet.
@@ -12,6 +15,7 @@ import { FEATURE_HELP } from "@/lib/featureHelp";
 export default function HelpButton({ slug, className = "" }: { slug: string; className?: string }) {
   const [open, setOpen] = useState(false);
   const help = FEATURE_HELP[slug];
+  const { an: begleiterin } = useBegleiterin();
 
   useEffect(() => {
     if (!open) return;
@@ -38,17 +42,19 @@ export default function HelpButton({ slug, className = "" }: { slug: string; cla
 
       {open && (
         <div
-          className="fixed inset-0 z-100 flex items-center justify-center bg-black/70 p-6"
+          className={`fixed inset-0 z-100 flex items-center justify-center bg-black/70 p-6 ${begleiterin ? "pt-20" : ""}`}
           onClick={(e) => { stop(e); setOpen(false); }}
         >
+          <div className="relative w-full max-w-md" onClick={stop}>
+          {/* Die Begleiterin lugt oben rechts über den Rand, wie die Büroklammer. */}
+          {begleiterin && <HilfeBegleiterin text={help.intro} />}
           <div
             role="dialog"
             aria-modal="true"
             aria-label={`Hilfe zu ${help.title}`}
-            className="card w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden shadow-2xl text-left"
-            onClick={stop}
+            className="card w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl text-left"
           >
-            <div className="flex items-center gap-2 px-5 py-3 border-b border-line shrink-0">
+            <div className={`flex items-center gap-2 pl-5 py-3 border-b border-line shrink-0 ${begleiterin ? "pr-24" : "pr-5"}`}>
               <HelpCircle size={18} className="text-accent" />
               <span className="font-black text-base flex-1">{help.title}</span>
               <button
@@ -73,8 +79,22 @@ export default function HelpButton({ slug, className = "" }: { slug: string; cla
               </div>
             </div>
           </div>
+          </div>
         </div>
       )}
     </>
+  );
+}
+
+function HilfeBegleiterin({ text }: { text: string }) {
+  const [redet, setRedet] = useState(true);
+  useEffect(() => {
+    const t = setTimeout(() => setRedet(false), redeDauer(text));
+    return () => clearTimeout(t);
+  }, [text]);
+  return (
+    <div data-testid="hilfe-begleiterin" className="absolute -top-16 -right-6 z-10 pointer-events-none">
+      <Sprite animation={redet ? "reden" : "idle"} groesse={96} />
+    </div>
   );
 }
