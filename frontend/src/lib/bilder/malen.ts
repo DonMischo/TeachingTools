@@ -80,10 +80,11 @@ const SCHRIFT: Record<string, number[]> = {
 };
 
 /** Text in Pixelschrift; `g` = Größe eines Schriftpixels. Liefert die belegten Pixel-Rechtecke (für Prüfungen). */
-export function text(r: Raster, s: string, x: number, y: number, g: number, c: Rgb) {
+/** `schritt`: Zellen von Buchstabe zu Buchstabe (5 breit + Abstand). */
+export function text(r: Raster, s: string, x: number, y: number, g: number, c: Rgb, schritt = 6) {
   [...s.toUpperCase()].forEach((ch, k) => {
     const z = SCHRIFT[ch] ?? SCHRIFT[" "];
-    z.forEach((bits, row) => { for (let col = 0; col < 5; col++) if (bits & (16 >> col)) rechteck(r, x + (k * 6 + col) * g, y + row * g, g, g, c); });
+    z.forEach((bits, row) => { for (let col = 0; col < 5; col++) if (bits & (16 >> col)) rechteck(r, x + (k * schritt + col) * g, y + row * g, g, g, c); });
   });
 }
 

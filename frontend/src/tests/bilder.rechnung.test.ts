@@ -69,6 +69,25 @@ describe("Bildfunk: jede Mission ist lösbar und lehrt, was sie verspricht", () 
     expect(funken(mission("kristalle"), wahl(32, 4)).erkannt).toBe(true);
   });
 
+  it("Kristalle: 32 × 32 mit 4 Bit ist die Bestlösung, bei 16 × 16 verschwimmen die Kristalle", () => {
+    const m = mission("kristalle");
+    expect(bestloesung(m)!.wahl).toMatchObject({ aufloesung: 32, bit: 4 });
+    for (const bit of [4, 8, 24] as const) expect(sterne(m, funken(m, wahl(16, bit))), `16 × 16, ${bit} Bit`).toBeLessThanOrEqual(2);
+  });
+
+  it("Inschrift: 32 × 32 ist unlesbar, 64 × 64 mit 1 Bit reicht", () => {
+    const m = mission("inschrift");
+    for (const bit of [1, 2, 4, 8, 24] as const) expect(funken(m, wahl(32, bit)).erkannt, `32 × 32, ${bit} Bit`).toBe(false);
+    expect(bestloesung(m)!.wahl).toMatchObject({ aufloesung: 64, bit: 1 });
+  });
+
+  it("Schachbrett: in Grau wird der blaue Himmel dunkel — es braucht Farbe", () => {
+    const m = mission("schachbrett");
+    expect(funken(m, wahl(32, 1)).erkannt).toBe(false);
+    expect(funken(m, wahl(32, 2)).erkannt).toBe(false);
+    expect(funken(m, wahl(32, 4)).erkannt).toBe(true);
+  });
+
   it("Dünen: nur mit Lauflänge passt ein Farbbild durch die Antenne", () => {
     const m = mission("wueste");
     expect(bestloesung(m)!.wahl.packen).toBe("lauf");
@@ -77,7 +96,7 @@ describe("Bildfunk: jede Mission ist lösbar und lehrt, was sie verspricht", () 
 
   it("Schachbrett: Lauflänge macht die Datei größer", () => {
     const m = mission("schachbrett");
-    expect(funken(m, wahl(32, 2, "lauf")).bytes).toBeGreaterThan(funken(m, wahl(32, 2)).bytes);
+    expect(funken(m, wahl(32, 4, "lauf")).bytes).toBeGreaterThan(funken(m, wahl(32, 4)).bytes);
   });
 
   it("Polarlicht: JPG gewinnt, Comic: JPG verliert", () => {

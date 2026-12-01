@@ -52,21 +52,28 @@ function landung(): Raster {
   return r;
 }
 
-const HOEHLE: Rgb = [60, 50, 70], ROT: Rgb = [220, 40, 50], GRUEN: Rgb = [40, 190, 80], BLAU: Rgb = [50, 90, 230];
-function kristall(r: Raster, x: number, c: Rgb) {
-  vieleck(r, [[x, 100], [x + 6, 52], [x + 14, 40], [x + 22, 52], [x + 28, 100]], c);
+const HOEHLE: Rgb = [60, 50, 70], ROT: Rgb = [220, 40, 50], GRUEN: Rgb = [30, 210, 60], BLAU: Rgb = [50, 90, 230];
+/**
+ * Schmal (6 Pixel) und mittig auf einer 8er-Grenze: bei 16 × 16 teilt sich jedes Klötzchen
+ * Kristall und Höhlenwand (die Wand gewinnt), bei 32 × 32 bleibt er zu drei Vierteln Kristall.
+ */
+function kristall(r: Raster, m: number, c: Rgb) {
+  vieleck(r, [[m - 3, 100], [m - 3, 54], [m, 42], [m + 3, 54], [m + 3, 100]], c);
 }
+const KRISTALL_X = [24, 64, 104];
 function hoehle(): Raster {
   const r = neuesRaster(SEITE, SEITE, HOEHLE);
   rechteck(r, 0, 100, 128, 28, [40, 32, 46]);
-  kristall(r, 8, ROT); kristall(r, 50, GRUEN); kristall(r, 92, BLAU);
+  kristall(r, KRISTALL_X[0], ROT); kristall(r, KRISTALL_X[1], GRUEN); kristall(r, KRISTALL_X[2], BLAU);
   return r;
 }
 
 const TAFEL: Rgb = [200, 195, 185], SCHRIFT: Rgb = [40, 35, 30];
 function inschrift(): Raster {
   const r = neuesRaster(SEITE, SEITE, TAFEL);
-  text(r, "HALLO ERDE", 6, 58, 2, SCHRIFT);
+  // zwei Zeilen, 2 Pixel je Zelle, 2 Zellen Abstand; x ≡ 2 (mod 4): bei 32 × 32 halbiert jedes Klötzchen einen Strich
+  text(r, "HALLO", 30, 40, 2, SCHRIFT, 7);
+  text(r, "ERDE", 38, 70, 2, SCHRIFT, 7);
   return r;
 }
 
@@ -81,9 +88,9 @@ function wueste(): Raster {
   return r;
 }
 
-const HELL: Rgb = [235, 235, 235], DUNKEL: Rgb = [30, 30, 30], DUNST: Rgb = [170, 180, 190];
+const HELL: Rgb = [235, 235, 235], DUNKEL: Rgb = [30, 30, 30], BLAUHIMMEL: Rgb = [40, 90, 200];
 function schachbrett(): Raster {
-  const r = neuesRaster(SEITE, SEITE, DUNST);
+  const r = neuesRaster(SEITE, SEITE, BLAUHIMMEL);
   for (let y = 40; y < 128; y += 4) for (let x = 0; x < 128; x += 4) rechteck(r, x, y, 4, 4, ((x + y) / 4) % 2 ? DUNKEL : HELL);
   return r;
 }
@@ -169,9 +176,9 @@ export const MISSIONEN: Mission[] = [
     frage: "Rot, Grün oder Blau — welcher Kristall ist welcher?",
     szene: hoehle, schluessel: { Höhle: HOEHLE, Rot: ROT, Grün: GRUEN, Blau: BLAU },
     merkmale: [
-      { name: "linker Kristall", x: 18, y: 62, w: 8, h: 20, soll: "Rot" },
-      { name: "mittlerer Kristall", x: 60, y: 62, w: 8, h: 20, soll: "Grün" },
-      { name: "rechter Kristall", x: 102, y: 62, w: 8, h: 20, soll: "Blau" },
+      { name: "linker Kristall", x: 22, y: 62, w: 4, h: 30, soll: "Rot" },
+      { name: "mittlerer Kristall", x: 62, y: 62, w: 4, h: 30, soll: "Grün" },
+      { name: "rechter Kristall", x: 102, y: 62, w: 4, h: 30, soll: "Blau" },
       { name: "Höhlenwand", x: 40, y: 8, w: 48, h: 20, soll: "Höhle" },
     ],
     budget: 1000, frei: { aufloesung: AUFLOESUNGEN, bit: ALLE_BIT, packen: ["ohne"] },
@@ -184,11 +191,13 @@ export const MISSIONEN: Mission[] = [
     frage: "Kann man die Buchstaben lesen?",
     szene: inschrift, schluessel: { Tafel: TAFEL, Schrift: SCHRIFT },
     merkmale: [
-      { name: "H: linker Strich", x: 6, y: 60, w: 2, h: 10, soll: "Schrift" },
-      { name: "H: Lücke", x: 9, y: 59, w: 4, h: 4, soll: "Tafel" },
-      { name: "O: Rand", x: 54, y: 61, w: 2, h: 8, soll: "Schrift" },
-      { name: "O: Loch", x: 57, y: 61, w: 4, h: 8, soll: "Tafel" },
-      { name: "freie Tafel", x: 40, y: 90, w: 20, h: 20, soll: "Tafel" },
+      { name: "H: linker Strich", x: 30, y: 40, w: 2, h: 14, soll: "Schrift" },
+      { name: "H: Lücke", x: 32, y: 40, w: 6, h: 6, soll: "Tafel" },
+      { name: "O: Rand", x: 86, y: 42, w: 2, h: 10, soll: "Schrift" },
+      { name: "O: Loch", x: 88, y: 42, w: 6, h: 10, soll: "Tafel" },
+      { name: "E: Lücke", x: 40, y: 72, w: 8, h: 4, soll: "Tafel" },
+      { name: "E: Balken", x: 38, y: 70, w: 10, h: 2, soll: "Schrift" },
+      { name: "freie Tafel", x: 40, y: 96, w: 20, h: 20, soll: "Tafel" },
     ],
     budget: 700, frei: { aufloesung: AUFLOESUNGEN, bit: ALLE_BIT, packen: ["ohne"] },
     lehre: "Schrift braucht genug Pixel, aber keine Farben: 2 Farben reichen. Auflösung vor Farbtiefe!",
@@ -211,18 +220,18 @@ export const MISSIONEN: Mission[] = [
   },
   {
     id: "schachbrett", titel: "Die Schachbrett-Ebene", icon: "🏁",
-    auftrag: "Ein seltsames Feld aus hellen und dunklen Platten! Wir brauchen jede einzelne Platte.",
-    frage: "Sind die Platten einzeln zu sehen?",
-    szene: schachbrett, schluessel: { Hell: HELL, Dunkel: DUNKEL, Dunst: DUNST },
+    auftrag: "Ein seltsames Feld aus hellen und dunklen Platten unter blauem Himmel! Wir brauchen jede einzelne Platte.",
+    frage: "Sind die Platten einzeln zu sehen — und ist der Himmel blau?",
+    szene: schachbrett, schluessel: { Hell: HELL, Dunkel: DUNKEL, Himmel: BLAUHIMMEL },
     merkmale: [
       { name: "Platte 1", x: 40, y: 60, w: 4, h: 4, soll: "Dunkel" },
       { name: "Platte 2", x: 44, y: 60, w: 4, h: 4, soll: "Hell" },
       { name: "Platte 3", x: 80, y: 100, w: 4, h: 4, soll: "Dunkel" },
       { name: "Platte 4", x: 80, y: 104, w: 4, h: 4, soll: "Hell" },
-      { name: "Dunst oben", x: 20, y: 8, w: 30, h: 20, soll: "Dunst" },
+      { name: "blauer Himmel", x: 20, y: 8, w: 30, h: 20, soll: "Himmel" },
     ],
-    budget: 400, frei: { aufloesung: AUFLOESUNGEN, bit: ALLE_BIT, packen: ["ohne", "lauf"] },
-    lehre: "Lauflänge hilft nicht immer: Wechselt die Farbe ständig, wird die Datei sogar größer!",
+    budget: 600, frei: { aufloesung: AUFLOESUNGEN, bit: ALLE_BIT, packen: ["ohne", "lauf"] },
+    lehre: "Lauflänge hilft nicht immer: Wechselt die Farbe ständig, wird die Datei sogar größer! Und der blaue Himmel braucht Farbe — in Grau wird er so dunkel wie die Platten.",
   },
   {
     id: "polarlicht", titel: "Das Polarlicht", icon: "🌌",
