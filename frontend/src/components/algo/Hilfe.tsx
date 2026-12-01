@@ -10,6 +10,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { hilfestufe, type Hilfestufe } from "@/lib/algo/hilfe";
 import type { Wertung } from "@/lib/algo/wertung";
+import { useHilfeAngebot } from "@/components/begleiterin/useHilfeAngebot";
 
 export const HilfeKontext = createContext<{ hilfsmodus: boolean }>({ hilfsmodus: false });
 export const useHilfsmodus = () => useContext(HilfeKontext).hilfsmodus;
@@ -69,6 +70,14 @@ export function HilfeLeiste({ m, tipp, hinweis, onVorfuehren, vorfuehrenText = "
   const zeigeTipp = offen || m.stufe >= 1;
   const zeigeHinweis = m.stufe >= 2;
   const zeigeVorfuehren = !!onVorfuehren && (m.stufe >= 3 || m.hilfsmodus);
+  // Wer festhängt (Hilfestufe 3), dem bietet die Begleiterin das Vorführen an.
+  useHilfeAngebot({
+    wann: !!onVorfuehren && m.stufe >= 3 && !m.vorgefuehrt,
+    schluessel: "vorfuehren",
+    text: "Du hängst hier schon eine Weile. Soll ich es dir vorführen? Danach gibt es halbe Punkte.",
+    ja: "🎬 Ja, zeig's mir",
+    onJa: () => { m.vorfuehren(); onVorfuehren?.(); },
+  });
   return (
     <div className="flex flex-col gap-1.5 text-sm" data-testid="hilfe-leiste">
       <div className="flex items-center gap-3 text-xs text-muted flex-wrap">

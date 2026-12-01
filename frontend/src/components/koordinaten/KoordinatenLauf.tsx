@@ -20,6 +20,7 @@ import { LEVEL, WELTEN, infoNach, type Info } from "@/lib/koordinaten/level";
 import { Tex } from "@/components/Tex";
 import { Spielfeld, type Effekt } from "./Spielfeld";
 import { useMelden } from "@/components/mathe/MatheStand";
+import { useHilfeAngebot } from "@/components/begleiterin/useHilfeAngebot";
 
 const AKTION_MS = 380;
 const SATZ_MS = 2400;
@@ -311,6 +312,15 @@ function LevelAnsicht({ level, stand, onErgebnis, onKarte, onNaechstes, onInfo }
       flaeche.current?.focus({ preventScroll: true });
     });
   };
+
+  // Nach drei Fehlsprüngen bietet die Begleiterin an, den Weg vorzuführen.
+  useHilfeAngebot({
+    wann: feld.zustand.fehler >= 3 && geschafft === null && !demo.aktiv,
+    schluessel: level.id,
+    text: `Schon ${feld.zustand.fehler} Fehlsprünge. Soll ich dir den Weg zum nächsten Punkt vorführen?`,
+    ja: "▶ Ja, zeig's mir",
+    onJa: vorfuehren,
+  });
 
   const neu = () => { demo.stopp(); feld.neu(); setMeldung(null); setGeschafft(null); flaeche.current?.focus({ preventScroll: true }); };
   const { zustand } = feld;

@@ -193,3 +193,17 @@ Die Begleiterin (Pixelfigur unten rechts) steht in jedem Werkzeug und unter `/pl
 - Seiten ohne Werkzeug-Slug im Pfad sagen ihr mit `useBegleiterFeature(slug)`, welches Werkzeug läuft (so macht es `/play/simulation/<code>`).
 - Lösungen, die erst nach einem Klick auf »💡 Tipp« erscheinen sollen, bleiben hinter dem Knopf. Erst der aufgedeckte Tipp kommt in `<Tipp>`.
 
+**Hilfe anbieten, wenn jemand festhängt:** `useHilfeAngebot` (`components/begleiterin/useHilfeAngebot.ts`). Die Sim entscheidet, wann jemand festhängt (Fehlversuche, Richtzeit, Hilfestufe), die Begleiterin fragt mit Ja/Nein:
+
+```tsx
+useHilfeAngebot({
+  wann: fehler >= 3 && !geschafft,
+  schluessel: aufgabe.id,              // je Schlüssel höchstens einmal fragen
+  text: "Soll ich dir den Weg vorführen?",
+  ja: "▶ Ja, zeig's mir",
+  onJa: vorfuehren,                    // dieselbe Aktion wie der Knopf der Sim
+});
+```
+
+Die Knöpfe der Sim (»Vorführen«, »Hinweis anzeigen«) bleiben stehen; ist die Begleiterin aus, fragt niemand. Im Prüfungsmodus `wann` falsch lassen.
+

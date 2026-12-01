@@ -4,6 +4,8 @@
  *
  * - `sage({ text, titel })` zeigt eine Sprechblase und gibt eine id zurück;
  *   `verstumme(id)` nimmt genau diese wieder weg (eine neuere bleibt stehen).
+ * - `aktionen`: Knöpfe in der Blase (Ja/Nein bei Hilfe-Angeboten, siehe
+ *   components/begleiterin/useHilfeAngebot.ts).
  * - `bereit`: sie ist an und steht auf dieser Seite. Nur dann übernimmt sie
  *   Tipps (siehe components/begleiterin/Tipp.tsx), sonst zeigt die Sim sie selbst.
  * - `useBegleiterFeature(slug)`: Seiten ohne Slug im Pfad (/play/simulation/<code>)
@@ -15,7 +17,10 @@ import { begleiterinSichtbar, featureAusPfad } from "@/lib/begleiterin";
 
 const LS_KEY = "hp_begleiterin";
 
-export interface Nachricht { id: number; text: string; titel?: string; art: "tipp" | "info" }
+/** Knopf in der Sprechblase; nach dem Klick geht die Blase zu. */
+export interface Aktion { label: string; wirkung: () => void }
+export interface Nachricht { id: number; text: string; titel?: string; art: "tipp" | "info" | "frage"; aktionen?: Aktion[] }
+type NeueNachricht = { text: string; titel?: string; art?: Nachricht["art"]; aktionen?: Aktion[] };
 
 interface Wert {
   an: boolean;
@@ -24,7 +29,7 @@ interface Wert {
   bereit: boolean;
   feature: string | null;
   nachricht: Nachricht | null;
-  sage: (n: { text: string; titel?: string; art?: Nachricht["art"] }) => number;
+  sage: (n: NeueNachricht) => number;
   verstumme: (id?: number) => void;
   setFeature: (slug: string | null) => void;
 }
@@ -50,9 +55,9 @@ export function BegleiterinProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const sage = useCallback((n: { text: string; titel?: string; art?: Nachricht["art"] }) => {
+  const sage = useCallback((n: NeueNachricht) => {
     const id = ++zaehler.current;
-    setNachricht({ id, text: n.text, titel: n.titel, art: n.art ?? "info" });
+    setNachricht({ id, text: n.text, titel: n.titel, art: n.art ?? "info", aktionen: n.aktionen });
     return id;
   }, []);
 

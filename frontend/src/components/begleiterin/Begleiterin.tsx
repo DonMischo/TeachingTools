@@ -116,6 +116,15 @@ export function Begleiterin() {
               <div className="flex flex-col gap-1 pr-4">
                 <p className="font-bold">{nachricht.titel ?? (nachricht.art === "tipp" ? "💡 Tipp" : "")}</p>
                 <p>{nachricht.text}</p>
+                {nachricht.aktionen && (
+                  <div className="flex flex-wrap gap-2 mt-1">
+                    {nachricht.aktionen.map((a, i) => (
+                      <button key={a.label} type="button"
+                        className={`${i === 0 ? "btn-primary" : "btn-secondary"} !py-1 !px-2.5 text-xs`}
+                        onClick={() => { verstumme(nachricht.id); a.wirkung(); }}>{a.label}</button>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 

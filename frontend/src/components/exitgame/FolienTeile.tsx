@@ -21,6 +21,8 @@ import type { KartenAntwort, KartenBrettDaten } from "@/lib/karten/quiz";
 import type { SicherungsAbschnitt } from "@/lib/taskcrawler/ergebnisPdf";
 import { SimKnopf } from "./SimStation";
 import { Vorlesen } from "@/components/maus/Stufenkopf";
+import { useHilfeAngebot } from "@/components/begleiterin/useHilfeAngebot";
+import { useBegleiterin } from "@/contexts/BegleiterinContext";
 
 // ── Theming ────────────────────────────────────────────────────────────────
 // Presets override the app's standard CSS variables, scoped to the player
@@ -204,6 +206,7 @@ function SingleTaskWidget({
     return () => clearInterval(t);
   }, [richtzeit, solved]);
   const timeUp = secondsLeft === 0;
+  const hinweisFrei = hints.length > 0 && (attempts > hintsShown || timeUp) && hintsShown < hintBudget;
 
   const answerMut = useMutation({
     mutationFn: (answer: unknown) =>
@@ -231,6 +234,24 @@ function SingleTaskWidget({
     onSuccess: () => setHintsShown(h => h + 1),
   });
 
+  // Die Begleiterin bietet den freigegebenen Hinweis an (DDA: Hinweis-Budget,
+  // Richtzeit) und später die leichtere Aufgabe; was sie gab, sagt sie auch.
+  useHilfeAngebot({
+    wann: hinweisFrei && !solved && !hintMut.isPending,
+    schluessel: `${slideId}-${taskIndex}-${variant}-hinweis-${hintsShown}`,
+    text: timeUp && attempts <= hintsShown
+      ? "Die Richtzeit ist um. Soll ich dir einen Hinweis geben?"
+      : "Das war noch nicht richtig. Soll ich dir einen Hinweis geben?",
+    ja: `💡 Ja, Hinweis ${hintsShown + 1}/${hintBudget}`,
+    onJa: () => hintMut.mutate(hintsShown),
+  });
+  const { bereit: begleiterinBereit, sage, verstumme } = useBegleiterin();
+  useEffect(() => {
+    if (!begleiterinBereit || hintsShown === 0 || solved || !hints[hintsShown - 1]) return;
+    const id = sage({ titel: `💡 Hinweis ${hintsShown}`, text: hints[hintsShown - 1], art: "tipp" });
+    return () => verstumme(id);
+  }, [begleiterinBereit, hintsShown, solved, hints, sage, verstumme]);
+
   const easierMut = useMutation({
     mutationFn: () => api.exitgame.attempts.postEvent(attemptId, slideId, "easier_taken", { task_index: taskIndex }),
     onSuccess: () => {
@@ -245,6 +266,15 @@ function SingleTaskWidget({
       setTimelineAnswer({});
       setKartenAntwort({ antworten: {} });
     },
+  });
+  useHilfeAngebot({
+    wann: showEasierOffer && !easierMut.isPending,
+    schluessel: `${slideId}-${taskIndex}-leichter`,
+    text: "Die Hinweise sind aufgebraucht. Möchtest du eine leichtere Aufgabe probieren?",
+    ja: "Ja, leichter",
+    onJa: () => easierMut.mutate(),
+    nein: "Nein, weiter so",
+    onNein: () => setShowEasierOffer(false),
   });
 
   if (solved) {
@@ -367,7 +397,7 @@ function SingleTaskWidget({
         </div>
       )}
 
-      {hints.length > 0 && (attempts > hintsShown || timeUp) && hintsShown < hintBudget && (
+      {hinweisFrei && (
         <button onClick={() => hintMut.mutate(hintsShown)} disabled={hintMut.isPending}
           className="text-xs text-accent hover:underline self-start">
           💡 Hinweis anzeigen ({hintsShown}/{hintBudget})

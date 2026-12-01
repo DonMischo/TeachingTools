@@ -24,6 +24,7 @@ import { BegleiterinProvider, useBegleiterin } from "@/contexts/BegleiterinConte
 import { Begleiterin } from "@/components/begleiterin/Begleiterin";
 import { Tipp } from "@/components/begleiterin/Tipp";
 import HelpButton from "@/components/HelpButton";
+import { useHilfeAngebot } from "@/components/begleiterin/useHilfeAngebot";
 
 function Schalter() {
   const { an, umschalten } = useBegleiterin();
@@ -148,5 +149,61 @@ describe("(?)-Hilfe auf den Übersichten", () => {
     fireEvent.click(screen.getByLabelText("Hilfe zu Vulkane"));
     expect(screen.getByText("Schild oder Schicht?")).toBeTruthy();
     expect(screen.queryByTestId("hilfe-begleiterin")).toBeNull();
+  });
+});
+
+describe("Hilfe anbieten, wenn jemand festhängt", () => {
+  function Aufgabe({ onVorfuehren }: { onVorfuehren: () => void }) {
+    const [fehler, setFehler] = useState(0);
+    const [nr, setNr] = useState(1);
+    useHilfeAngebot({
+      wann: fehler >= 3, schluessel: `aufgabe-${nr}`,
+      text: "Soll ich es dir vorführen?", ja: "Ja, zeig's mir", onJa: onVorfuehren,
+    });
+    return (
+      <>
+        <button onClick={() => setFehler(f => f + 1)}>daneben</button>
+        <button onClick={() => { setNr(n => n + 1); setFehler(0); }}>nächste Aufgabe</button>
+      </>
+    );
+  }
+  function aufbauen2(onVorfuehren = vi.fn()) {
+    render(<BegleiterinProvider><Schalter /><Aufgabe onVorfuehren={onVorfuehren} /><Begleiterin /></BegleiterinProvider>, {
+      wrapper: ({ children }) => <QueryClientProvider client={new QueryClient()}>{children}</QueryClientProvider>,
+    });
+    return onVorfuehren;
+  }
+  const daneben = (n: number) => { for (let i = 0; i < n; i++) fireEvent.click(screen.getByText("daneben")); };
+
+  it("fragt erst nach dem Festhängen, »Ja« führt vor", () => {
+    sessionStorage.setItem("hp_begleiterin_gruss", JSON.stringify(["vulkan"]));
+    const vorfuehren = aufbauen2();
+    daneben(2);
+    expect(screen.queryByText("Soll ich es dir vorführen?")).toBeNull();
+    daneben(1);
+    expect(screen.getByText("Soll ich es dir vorführen?")).toBeTruthy();
+    fireEvent.click(screen.getByText("Ja, zeig's mir"));
+    expect(vorfuehren).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText("Soll ich es dir vorführen?")).toBeNull();
+  });
+
+  it("nach »Nein« fragt sie bei derselben Aufgabe nicht wieder, bei der nächsten schon", () => {
+    sessionStorage.setItem("hp_begleiterin_gruss", JSON.stringify(["vulkan"]));
+    const vorfuehren = aufbauen2();
+    daneben(3);
+    fireEvent.click(screen.getByText("Nein, ich schaff das"));
+    daneben(2);
+    expect(screen.queryByText("Soll ich es dir vorführen?")).toBeNull();
+    fireEvent.click(screen.getByText("nächste Aufgabe"));
+    daneben(3);
+    expect(screen.getByText("Soll ich es dir vorführen?")).toBeTruthy();
+    expect(vorfuehren).not.toHaveBeenCalled();
+  });
+
+  it("ausgeschaltet fragt sie nicht", () => {
+    aufbauen2();
+    fireEvent.click(screen.getByText("ist an"));
+    daneben(4);
+    expect(screen.queryByText("Soll ich es dir vorführen?")).toBeNull();
   });
 });

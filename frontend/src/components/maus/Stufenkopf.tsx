@@ -7,6 +7,10 @@
  */
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useMausKontext } from "./MausKontext";
+import { useHilfeAngebot } from "@/components/begleiterin/useHilfeAngebot";
+
+/** So lange darf eine Stufe ungelöst offen sein, bevor die Begleiterin Vorführen anbietet. */
+const HAENGT_NACH_S = 90;
 
 /**
  * Nur der Auftrag selbst: Tipps und Zähler tragen `data-zusatz` und bleiben
@@ -101,6 +105,21 @@ export function Stufenkopf({
   const auftragRef = useRef<HTMLDivElement>(null);
   const zeigeDemo = onDemo && !pruefung;
   const knopfText = pruefung && !hervor ? "Überspringen" : weiterText;
+  // Die Stufen zählen ihre Fehlversuche nicht gemeinsam: Zeit ohne Lösung zeigt das Festhängen.
+  const [sekunden, setSekunden] = useState(0);
+  useEffect(() => {
+    setSekunden(0);
+    if (hervor) return;
+    const t = setInterval(() => setSekunden(s => s + 1), 1000);
+    return () => clearInterval(t);
+  }, [titel, hervor]);
+  useHilfeAngebot({
+    wann: !!zeigeDemo && !hervor && sekunden >= HAENGT_NACH_S,
+    schluessel: titel,
+    text: "Das klappt noch nicht so recht? Soll ich dir vorführen, wie es geht?",
+    ja: "▶ Ja, zeig's mir",
+    onJa: () => onDemo?.(),
+  });
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-3">
