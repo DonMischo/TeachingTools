@@ -317,7 +317,7 @@ function IrfanDialog({ art, stand, dateiBytes, schliessen, anwenden, gespeichert
   const [groesse, setGroesse] = useState<number | null>(null);
   const [rahmen, setRahmen] = useState<Rahmen>({ x: 0, y: 0, w: 200, h: 200 });
   const [alt, setAlt] = useState<Rgb>([0, 0, 0]);
-  const [neu, setNeu] = useState<Rgb>([40, 120, 255]);
+  const [neu, setNeu] = useState<Rgb>([255, 80, 160]);
   const [toleranz, setToleranz] = useState(40);
   const klein = useMemo(() => (art === "ersetzen" ? skalieren(b, 200, Math.round((200 * b.h) / b.w)) : null), [art, b]);
   const ersetzt = useMemo(() => (klein ? farbeErsetzen(klein, alt, neu, toleranz) : null), [klein, alt, neu, toleranz]);
