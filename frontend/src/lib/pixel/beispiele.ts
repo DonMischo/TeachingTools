@@ -6,6 +6,8 @@
 import { neuesProjekt, neueId, type Projekt } from "./dokument";
 import { bewegungEinfuegen, STANDARD_BEWEGUNG } from "./animation";
 import { bildEinfuegen } from "./werkzeuge";
+import BIBLIOTHEKARIN from "./bibliothekarin.json";
+import SPRITE from "@/lib/begleiterinSprite.json";
 
 /** Zeichenraster → Zelle; Zeichen laut `farben` (Zeichen → Palettenwert), alles andere durchsichtig */
 function raster(zeilen: string[], w: number, h: number, farben: Record<string, number>): Uint8Array {
@@ -108,7 +110,26 @@ function wasser(): Projekt {
   return p;
 }
 
+/**
+ * Unsere Bibliothekarin (die Begleiterin unten rechts): alle drei Animationen hintereinander,
+ * je eine als Tag. Bilder und Palette schreibt scripts/begleiterin/zeichne.py.
+ */
+function bibliothekarin(): Projekt {
+  const p = neuesProjekt(64, 64, BIBLIOTHEKARIN.palette);
+  const id = p.ebenen[0].id;
+  p.ebenen[0].name = "Bibliothekarin";
+  const wert = Object.fromEntries([...BIBLIOTHEKARIN.alphabet].map((z, i) => [z, i + 1]));
+  const zelle = (name: string) => raster((BIBLIOTHEKARIN.bilder as Record<string, string[]>)[name], 64, 64, wert);
+  p.bilder = []; p.zellen[id] = []; p.tags = [];
+  for (const [tag, a] of Object.entries(SPRITE.animationen)) {
+    p.tags.push({ name: tag, von: p.bilder.length, bis: p.bilder.length + a.frames.length - 1 });
+    for (const f of a.frames) { p.bilder.push({ dauer: a.ms }); p.zellen[id].push(zelle(SPRITE.frames[f])); }
+  }
+  return p;
+}
+
 export const BEISPIELE: { id: string; name: string; text: string; bauen: () => Projekt }[] = [
+  { id: "bibliothekarin", name: "Unsere Bibliothekarin", text: "Die Begleiterin unten rechts: 64×64, Tags »idle«, »reden« und »blaettern«. Als Kopie bearbeiten und ihr ein neues Outfit malen!", bauen: bibliothekarin },
   { id: "schleim", name: "Schleim", text: "Zwei Ebenen (Figur und halbdurchsichtiger Schatten), Tags »stehen« und »hüpfen«, Umriss als Modifier.", bauen: schleim },
   { id: "feuer", name: "Lagerfeuer", text: "Farbzyklus: Rot, Orange und Gelb wandern im Kreis — die Flamme flackert, ohne dass ein Pixel sich bewegt.", bauen: feuer },
   { id: "wasser", name: "Wasser-Kachel", text: "Nahtlose 16×16-Kachel (Kachel 3×3 in der Vorschau), die per Verschieben mit Umlauf strömt.", bauen: wasser },

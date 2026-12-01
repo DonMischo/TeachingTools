@@ -1,8 +1,9 @@
 """Begleiterin: chibi librarian companion (64x64 pixel art, twin tails).
 
 Draws every frame in code. Writes frontend/public/begleiterin/begleiterin.png
-(sprite sheet, one row, 64 px per frame) and frontend/src/lib/begleiterinSprite.json
-(animations -> frame indices), plus a scaled preview GIF next to this script.
+(sprite sheet, one row, 64 px per frame), frontend/src/lib/begleiterinSprite.json
+(animations -> frame indices), frontend/src/lib/pixel/bibliothekarin.json (palette + frames for
+the Pixel-Studio example) and a scaled preview GIF next to this script.
 
 Run: python scripts/begleiterin/zeichne.py
 """
@@ -13,6 +14,8 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.join(HERE, "..", "..", "frontend", "public", "begleiterin")
 META = os.path.join(HERE, "..", "..", "frontend", "src", "lib", "begleiterinSprite.json")
+STUDIO = os.path.join(HERE, "..", "..", "frontend", "src", "lib", "pixel", "bibliothekarin.json")
+ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 
 C = {
     "H0": "#ffffff", "H1": "#f4f2ea", "H2": "#d9d5c8", "H3": "#aaa596", "HL": "#6b6676",
@@ -215,6 +218,28 @@ def main():
                             for k, (fs, ms, lp) in ANIM.items()}}
     with open(META, "w", encoding="utf-8") as fh:
         json.dump(meta, fh, ensure_ascii=False, indent=2)
+
+    # Pixel-Studio-Beispiel: Palette + jedes Bild als Zeichenkette (ein Zeichen je Pixel, "." = durchsichtig)
+    palette, zeichen = [], {}
+    bilder = []
+    for f in imgs:
+        zeilen = []
+        for y in range(64):
+            z = ""
+            for x in range(64):
+                r, g, b, a = f.getpixel((x, y))
+                if a < 128:
+                    z += "."
+                    continue
+                farbe = "#%02x%02x%02x" % (r, g, b)
+                if farbe not in zeichen:
+                    zeichen[farbe] = ALPHABET[len(palette)]
+                    palette.append(farbe)
+                z += zeichen[farbe]
+            zeilen.append(z)
+        bilder.append(zeilen)
+    with open(STUDIO, "w", encoding="utf-8") as fh:
+        json.dump({"palette": palette, "alphabet": ALPHABET[:len(palette)], "bilder": dict(zip(NAMES, bilder))}, fh)
 
     seq = ANIM["idle"][0] + ["reden", "reden_zu"] * 3 + ANIM["blaettern"][0] + ANIM["idle"][0]
     gif = []

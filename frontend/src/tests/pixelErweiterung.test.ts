@@ -185,7 +185,7 @@ describe("Pixel-Studio: Beispiele", () => {
       for (const e of q.ebenen) expect(q.zellen[e.id]).toHaveLength(q.bilder.length);
       expect(zusammensetzen(q, 0).some(v => v > 0)).toBe(true);
     }
-    const s = BEISPIELE[0].bauen();
+    const s = BEISPIELE.find(b => b.id === "schleim")!.bauen();
     expect(s.tags.map(t => t.name)).toEqual(["stehen", "hüpfen"]);
     expect(s.ebenen[1].mods).toHaveLength(1);
     // der Schatten bewegt sich nicht mit
