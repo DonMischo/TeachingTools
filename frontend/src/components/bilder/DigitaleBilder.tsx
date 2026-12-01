@@ -7,11 +7,11 @@
  * die Blatt-Kennungen sowie die alten Werte P1|P2|P3 (früher »Bildformate«) und modelle|hexdez|spiel
  * (früher »Farbmodelle«).
  */
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import { SimKopf } from "@/components/SimKopf";
 import { BinaerrechnerKnopf } from "@/components/simulationen/Binaerrechner";
-import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
+import { SimMelden, useStandMelden, type Melden } from "@/hooks/useSimStand";
 import Netpbm, { type Magic } from "./Netpbm";
 import Farben, { type FarbTeil } from "./Farben";
 import Aufloesung from "./Aufloesung";
@@ -22,6 +22,8 @@ import Formate from "./Formate";
 import Bearbeiten from "./Bearbeiten";
 import Bildfunk from "./Bildfunk";
 import Merkblatt from "./Merkblatt";
+import { ErfolgeBlatt, ErfolgsMelder, useBilderErfolg } from "./Erfolge";
+import { loest, sieht } from "@/lib/bilder/erfolge";
 
 export const BLAETTER = [
   { id: "pixel", icon: "🔲", label: "Pixel & Bits", lp: "Kl. 5/6 · Information und Daten an Rastergrafiken, Binärsystem" },
@@ -32,13 +34,20 @@ export const BLAETTER = [
   { id: "bearbeiten", icon: "🛠️", label: "Bearbeiten", lp: "Kl. 5/6 · Werkzeuge zur Bearbeitung von Rastergrafiken; manipulierte Bilder erkennen (DB)" },
   { id: "bildfunk", icon: "🛰️", label: "Bildfunk", lp: "Spiel: alles zusammen — Auflösung, Farbtiefe, Packen, Übertragung" },
   { id: "merkblatt", icon: "📋", label: "Merkblatt", lp: "Zusammenfassung zum Ausdrucken" },
+  { id: "erfolge", icon: "🏆", label: "Erfolge", lp: "" },
 ] as const;
 export type Blatt = (typeof BLAETTER)[number]["id"];
 
 const ALT_PIXEL = ["P1", "P2", "P3"] as const;
 const ALT_FARBE = ["modelle", "hexdez", "spiel"] as const;
 
-export default function DigitaleBilder({ action, vorgabe, start }: { action?: ReactNode; vorgabe?: Vorgabe; start?: Blatt }) {
+type Props = { action?: ReactNode; vorgabe?: Vorgabe; start?: Blatt };
+
+export default function DigitaleBilder(props: Props) {
+  return <ErfolgsMelder><Sim {...props} /></ErfolgsMelder>;
+}
+
+function Sim({ action, vorgabe, start }: Props) {
   const fest = wahl(vorgabe, "reiter", [...BLAETTER.map(b => b.id), ...ALT_PIXEL, ...ALT_FARBE]);
   const festesBlatt: Blatt | null = !fest ? null
     : (ALT_PIXEL as readonly string[]).includes(fest) ? "pixel"
@@ -51,7 +60,19 @@ export default function DigitaleBilder({ action, vorgabe, start }: { action?: Re
     if (b && BLAETTER.some(x => x.id === b)) setBlatt(b as Blatt);
   }, [festesBlatt, start]);
   const info = BLAETTER.find(b => b.id === blatt)!;
-  const { melden } = useStandMelden("bildformate", info.label);
+  const { melden: fuerSitzung } = useStandMelden("bildformate", info.label);
+  // Jede Meldung geht an die Sitzung und zugleich in die Erfolge (lib/bilder/erfolge.ts)
+  const merken = useBilderErfolg();
+  const melden = useMemo<Melden>(() => ({
+    geloest: (id, ok, text) => { fuerSitzung.geloest(id, ok, text); merken(s => loest(s, id, ok, text)); },
+    gespielt: (id, punkte, text) => { fuerSitzung.gespielt(id, punkte, text); merken(); },
+    erkundet: (text, zaehler) => {
+      fuerSitzung.erkundet(text, zaehler);
+      merken(zaehler === "zoom" || zaehler === "geheim" ? s => sieht(s, zaehler, text) : undefined);
+    },
+  }), [fuerSitzung, merken]);
+  // auch das Blatt, mit dem die Sim startet, zählt als angesehen (die Erfolge selbst nicht)
+  useEffect(() => { if (blatt !== "erfolge") merken(s => sieht(s, "blatt", blatt)); }, [blatt, merken]);
   // Geheimpost fürs Geheimbild: anwesend ist, wer die Sim offen hat — egal welches Blatt
   const geheimpost = useGeheimpost(useSimZugang(), "bildformate");
   const post = geheimpost.code ? geheimpost : undefined;
@@ -79,7 +100,7 @@ export default function DigitaleBilder({ action, vorgabe, start }: { action?: Re
             </button>
           ))}
         </div>}
-        {!festesBlatt && <p className="text-xs text-muted -mt-2">📚 Lehrplan MBI: {info.lp}</p>}
+        {!festesBlatt && info.lp && <p className="text-xs text-muted -mt-2">📚 Lehrplan MBI: {info.lp}</p>}
 
         {post && <Eingang post={post} was={() => "ein Geheimbild"}
           oeffnen={p => { if (p.inhalt) { setEmpfangen({ id: p.id, code: p.inhalt, von: p.von_name }); setBlatt("codieren"); } }} />}
@@ -92,6 +113,7 @@ export default function DigitaleBilder({ action, vorgabe, start }: { action?: Re
         {blatt === "bearbeiten" && <Bearbeiten />}
         {blatt === "bildfunk" && <Bildfunk />}
         {blatt === "merkblatt" && <Merkblatt geheZu={wechseln} />}
+        {blatt === "erfolge" && <ErfolgeBlatt />}
       </div>
     </SimMelden.Provider>
   );

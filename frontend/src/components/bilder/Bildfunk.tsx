@@ -31,11 +31,12 @@ export default function Bildfunk() {
   if (offen) return <MissionAnsicht key={offen.id} m={offen} best={sterne[offen.id] ?? 0}
     zurueck={() => setOffen(null)}
     weiter={() => { const i = MISSIONEN.indexOf(offen); setOffen(i + 1 < MISSIONEN.length ? MISSIONEN[i + 1] : null); }}
-    geschafft={(n) => setSterne(s => {
-      const neu = { ...s, [offen.id]: Math.max(s[offen.id] ?? 0, n) };
+    geschafft={(n) => {
+      // sofort speichern, nicht erst im Updater: die Erfolge lesen den Speicher gleich danach
+      const alt = ladeSterne(), neu = { ...alt, [offen.id]: Math.max(alt[offen.id] ?? 0, n) };
       try { localStorage.setItem(SPEICHER, JSON.stringify(neu)); } catch { /* nur Komfort */ }
-      return neu;
-    })}
+      setSterne(neu);
+    }}
     gesamt={summe} />;
 
   return (

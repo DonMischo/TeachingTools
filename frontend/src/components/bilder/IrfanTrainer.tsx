@@ -69,7 +69,7 @@ type Fertig = Exclude<Eintrag, "—"> & { a: Aktion; menue: string };
 const ALLE = MENUES.flatMap(m => m.eintraege.filter((e): e is Exclude<Eintrag, "—"> => e !== "—").map(e => ({ ...e, menue: m.name })));
 const BEFEHLE = ALLE.filter((e): e is Fertig => e.a !== null);
 
-const AUFTRAEGE: { id: string; text: string; weg: Aktion }[] = [
+export const AUFTRAEGE: { id: string; text: string; weg: Aktion }[] = [
   { id: "info", text: "Finde heraus, wie viele Pixel das Bild hat und wie viel Speicher es braucht.", weg: "info" },
   { id: "rechts", text: "Dreh das Bild nach rechts.", weg: "rechts" },
   { id: "hspiegeln", text: "Spiegle das Bild, sodass sie in die andere Richtung schaut.", weg: "hspiegeln" },

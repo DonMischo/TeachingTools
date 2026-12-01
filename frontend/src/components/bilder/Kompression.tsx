@@ -7,7 +7,9 @@
  *   🧩 JPG-Kacheln                8×8-Kacheln, 64 Grundmuster, feine Muster fliegen raus
  *   👁️ Augen-Trick                Farbe grob, Helligkeit fein: fällt kaum auf
  */
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { useBilderErfolg } from "./Erfolge";
+import { sieht } from "@/lib/bilder/erfolge";
 import {
   aufPalette, ausPalette, dct8, formatBytes, hell, idct8, jpgNachbau, lauflaenge, lauflaengeBytes, medianCut, neuesRaster, qTabelle,
   rgbHex, speicherBytes, type Raster,
@@ -28,6 +30,8 @@ const TEILE: { id: Teil; label: string; stufe: string }[] = [
 export default function Kompression() {
   const melden = useSimMelden();
   const [teil, setTeil] = useState<Teil>("lauf");
+  const merken = useBilderErfolg();
+  useEffect(() => merken(s => sieht(s, "packen", teil)), [teil, merken]);
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-2">

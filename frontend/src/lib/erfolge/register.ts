@@ -29,6 +29,7 @@ import { ergaenze } from "@/lib/klikk/motor";
 import type { Stand } from "@/lib/klikk/typen";
 import { ERFOLGE as MEDIEN_ERFOLGE } from "@/lib/medien/erfolge";
 import { ERFOLGE as STOCHASTIK_ERFOLGE, lade as ladeStochastik } from "@/lib/stochastik/erfolge";
+import { ERFOLGE as BILDER_ERFOLGE, lade as ladeBilder, ladeSterne as ladeBildfunk } from "@/lib/bilder/erfolge";
 import { ERFOLGE as FREI_ERFOLGE, ladeErfolge as ladeFrei } from "@/lib/gebaeude/erfolge";
 import { leer as medienLeer, sauber as medienSauber, type Fortschritt as MedienStand } from "@/lib/medien/fortschritt";
 
@@ -249,6 +250,15 @@ function stochastik(): SchauErfolg[] {
   }));
 }
 
+/** Digitale Bilder: eigener Erfolgsstand plus die Bildfunk-Sterne, beide feste Schlüssel. */
+function bilder(): SchauErfolg[] {
+  const w = { stand: ladeBilder(), sterne: ladeBildfunk() };
+  return BILDER_ERFOLGE.map(e => ({
+    id: e.id, icon: e.icon, name: e.name, text: e.text, gruppe: e.gruppe,
+    wert: Math.min(e.wert(w), e.ziel), ziel: e.ziel, erreicht: e.wert(w) >= e.ziel,
+  }));
+}
+
 /** TaskCrawler in der 3D-Welt: Minispiele (Kämpfe, Bosse, Sammelspiele), für alle Spiele zusammen. */
 function taskcrawler(): SchauErfolg[] {
   const s = ladeFrei();
@@ -269,6 +279,7 @@ export const WERKZEUGE: WerkzeugErfolge[] = [
   { slug: "funktionen", name: "Koordinaten-Lauf", icon: "📈", bereich: "Simulationen", lies: koordinaten },
   { slug: "regeln", name: "Regel-Labor", icon: "🧬", bereich: "Simulationen", lies: regeln },
   { slug: "stochastik", name: "Daten und Stochastik", icon: "🎲", bereich: "Simulationen", lies: stochastik },
+  { slug: "bilder", name: "Digitale Bilder", icon: "🖼️", bereich: "Simulationen", lies: bilder },
   { slug: "taskcrawler", name: "TaskCrawler – Minispiele", icon: "⚔️", bereich: "Spiele", link: "/play", lies: taskcrawler },
 ];
 
