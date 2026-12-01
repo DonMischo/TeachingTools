@@ -14,6 +14,12 @@
  * »Vorführen« spielt den Profi-Weg mit der Vorführ-Bühne des
  * Maus-Führerscheins vor (Zeiger, Maus, Tastatur) und setzt das Feld danach
  * zurück — üben muss man selbst.
+ *
+ * Wer festhängt (HILFE_AB_FEHLERN Fehlversuche oder HILFE_AB_SEKUNDEN ohne
+ * Lösung), bekommt »Vorführen« als Hauptknopf und das Angebot der Begleiterin.
+ * Fehlversuche: richtig, aber mit der falschen Technik; Tippen in einer reinen
+ * Markier-Aufgabe; eine Mausauswahl, die nicht löst; »Von vorn«. Beides zählt je
+ * Teilaufgabe neu, denn jede bekommt ein frisches Feld.
  */
 import { useEffect, useRef, useState } from "react";
 import { pruefe, type Aufgabe } from "@/lib/markieren/aufgaben";
@@ -21,6 +27,10 @@ import { TECHNIKEN, technikAusTaste, zaehltAlsAktion, type Technik } from "@/lib
 import { vorfuehrung } from "@/lib/markieren/vorfuehren";
 import { mitTasten } from "@/components/maus/Taste";
 import { DemoBuehne, useDemo, type Ort } from "@/components/maus/Demo";
+import { useHilfeAngebot } from "@/components/begleiterin/useHilfeAngebot";
+
+export const HILFE_AB_FEHLERN = 3;
+export const HILFE_AB_SEKUNDEN = 45;
 
 export type Loesung = { ms: number; aktionen: number; techniken: Technik[] };
 
@@ -77,10 +87,39 @@ export function Textfeld({ aufgabe, verlangt = [], onGeloest, pauseMs = 700, fok
   const [gesehen, setGesehen] = useState<Technik[]>([]);
   const [zeilen, setZeilen] = useState(() => aufgabe.text.split("\n").length);
   const [aktZeile, setAktZeile] = useState<number | null>(null);
+  const [fehler, setFehler] = useState(0);
+  const [sekunden, setSekunden] = useState(0);
+  const [vorgefuehrt, setVorgefuehrt] = useState(false);
+  // Derselbe Fehler zählt erst nach einem neuen Mausdruck wieder (pruefen läuft bei jeder Taste).
+  const letzterFehler = useRef<string | null>(null);
   const nurAnsehen = aufgabe.pruefung.art === "auswahl" || aufgabe.pruefung.art === "cursor";
   const breite = Math.max(...aufgabe.text.split("\n").map(z => z.length), 30);
 
   const demo = useDemo(() => { zeigt.current = false; vonVorn(); });
+
+  function fehlversuch(grund: string) {
+    if (letzterFehler.current === grund) return;
+    letzterFehler.current = grund;
+    setFehler(n => n + 1);
+  }
+
+  // Uhr der Teilaufgabe: steht, solange gelöst ist oder vorgeführt wird.
+  useEffect(() => {
+    if (!vorfuehren || geloest || demo.aktiv) return;
+    const t = setInterval(() => setSekunden(s => s + 1), 1000);
+    return () => clearInterval(t);
+  }, [vorfuehren, geloest, demo.aktiv]);
+
+  const haengt = vorfuehren && !geloest && !demo.aktiv && (fehler >= HILFE_AB_FEHLERN || sekunden >= HILFE_AB_SEKUNDEN);
+  useHilfeAngebot({
+    wann: haengt && !vorgefuehrt,
+    schluessel: "vorfuehren",
+    text: fehler >= HILFE_AB_FEHLERN
+      ? "Das klappt noch nicht. Soll ich dir den schnellen Weg vorführen? Danach bist du dran."
+      : "Du knobelst schon eine Weile. Soll ich dir den schnellen Weg vorführen?",
+    ja: "▶ Ja, zeig's mir",
+    onJa: () => vormachen(),
+  });
 
   useEffect(() => { start.current = performance.now(); }, []);
   // Ein ausstehendes »weiter« darf nicht nach dem Abbau feuern (sonst zählt die Aufgabe doppelt).
@@ -106,6 +145,7 @@ export function Textfeld({ aufgabe, verlangt = [], onGeloest, pauseMs = 700, fok
       if (!nurAnsehen) return;
       e.preventDefault();
       setHinweis("Hier wird nur markiert — der Text bleibt, wie er ist.");
+      fehlversuch("tippen");
     };
     el.addEventListener("beforeinput", sperre);
     // Losgelassen wird auch außerhalb des Felds.
@@ -142,6 +182,7 @@ export function Textfeld({ aufgabe, verlangt = [], onGeloest, pauseMs = 700, fok
     const fehlt = verlangt.filter(t => !benutzt.current.has(t));
     if (fehlt.length) {
       setHinweis(`Richtig — aber übe hier: ${fehlt.map(t => TECHNIKEN[t].name).join(" und ")}. Versuch es noch einmal so.`);
+      fehlversuch("technik");
       return;
     }
     fertig.current = true;
@@ -157,6 +198,10 @@ export function Textfeld({ aufgabe, verlangt = [], onGeloest, pauseMs = 700, fok
     const el = feld.current;
     if (m && el && m.detail === 1 && !m.shift && el.selectionEnd > el.selectionStart) merke("ziehen");
     pruefen();
+    // Markiert, aber nicht gelöst (und nicht schon als falsche Technik gezählt).
+    if (m && el && !fertig.current && !zeigt.current && el.selectionEnd > el.selectionStart && letzterFehler.current === null) {
+      fehlversuch("auswahl");
+    }
   }
 
   function vonVorn() {
@@ -172,6 +217,7 @@ export function Textfeld({ aufgabe, verlangt = [], onGeloest, pauseMs = 700, fok
   function vormachen() {
     const el = feld.current;
     if (!el) return;
+    setVorgefuehrt(true);
     if (weiter.current) { clearTimeout(weiter.current); weiter.current = null; }
     fertig.current = false;
     setGeloest(false);
@@ -221,6 +267,7 @@ export function Textfeld({ aufgabe, verlangt = [], onGeloest, pauseMs = 700, fok
           style={{ minWidth: `${breite + 4}ch` }}
           onMouseDown={e => {
             if (ohneMaus) { e.preventDefault(); setHinweis("Nur Tastatur — die Maus bleibt heute liegen!"); return; }
+            letzterFehler.current = null;
             if (e.button !== 0) { aktionen.current++; return; }
             if (e.detail <= 1) aktionen.current++;
             if (e.detail === 2) merke("doppelklick");
@@ -245,9 +292,10 @@ export function Textfeld({ aufgabe, verlangt = [], onGeloest, pauseMs = 700, fok
         />
       </div>
       <div className="flex items-center gap-3 flex-wrap text-sm min-h-8">
-        <button type="button" className="btn-secondary text-sm" onClick={vonVorn} title="Text zurück auf den Anfang">↺ Von vorn</button>
+        <button type="button" className="btn-secondary text-sm" title="Text zurück auf den Anfang"
+          onClick={() => { letzterFehler.current = null; setFehler(n => n + 1); vonVorn(); }}>↺ Von vorn</button>
         {vorfuehren && (
-          <button type="button" className="btn-secondary text-sm" onClick={vormachen} disabled={demo.aktiv}
+          <button type="button" className={`${haengt && !vorgefuehrt ? "btn-primary animate-pulse" : "btn-secondary"} text-sm`} onClick={vormachen} disabled={demo.aktiv}
             title="Zeigt den schnellen Weg mit Maus und Tastatur — danach bist du dran">▶ Vorführen</button>
         )}
         <span className="text-muted">Benutzt:</span>

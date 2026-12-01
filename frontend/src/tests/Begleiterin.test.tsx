@@ -25,6 +25,8 @@ import { Begleiterin } from "@/components/begleiterin/Begleiterin";
 import { Tipp } from "@/components/begleiterin/Tipp";
 import HelpButton from "@/components/HelpButton";
 import { useHilfeAngebot } from "@/components/begleiterin/useHilfeAngebot";
+import { Textfeld, HILFE_AB_FEHLERN, HILFE_AB_SEKUNDEN } from "@/components/markieren/Textfeld";
+import { wuerfle, zufall } from "@/lib/markieren/aufgaben";
 
 function Schalter() {
   const { an, umschalten } = useBegleiterin();
@@ -205,5 +207,69 @@ describe("Hilfe anbieten, wenn jemand festhängt", () => {
     fireEvent.click(screen.getByText("ist an"));
     daneben(4);
     expect(screen.queryByText("Soll ich es dir vorführen?")).toBeNull();
+  });
+});
+
+describe("Markieren: Hilfe nach Fehlversuchen oder Zeit, je Teilaufgabe neu", () => {
+  const FRAGE = /Soll ich dir den schnellen Weg vorführen/;
+  function Lektion() {
+    const [nr, setNr] = useState(0);
+    const aufgabe = wuerfle("wortMarkieren", zufall(3 + nr));
+    return (
+      <>
+        <button onClick={() => setNr(n => n + 1)}>nächste Teilaufgabe</button>
+        <Textfeld key={nr} aufgabe={aufgabe} verlangt={["doppelklick"]} onGeloest={() => {}} vorfuehren />
+      </>
+    );
+  }
+  function aufbauen3() {
+    sessionStorage.setItem("hp_begleiterin_gruss", JSON.stringify(["vulkan"]));
+    render(<QueryClientProvider client={new QueryClient()}><BegleiterinProvider><Lektion /><Begleiterin /></BegleiterinProvider></QueryClientProvider>);
+  }
+  const vonVorn = (n: number) => { for (let i = 0; i < n; i++) fireEvent.click(screen.getByText("↺ Von vorn")); };
+
+  it("nach genug Fehlversuchen: Angebot und Vorführen als Hauptknopf", () => {
+    aufbauen3();
+    vonVorn(HILFE_AB_FEHLERN - 1);
+    expect(screen.queryByText(FRAGE)).toBeNull();
+    expect(screen.getByText("▶ Vorführen").className).toContain("btn-secondary");
+    vonVorn(1);
+    expect(screen.getByText(FRAGE)).toBeTruthy();
+    expect(screen.getByText("▶ Vorführen").className).toContain("btn-primary");
+  });
+
+  it("falsche Technik zählt als Fehlversuch, derselbe Fehler erst nach neuem Mausdruck wieder", () => {
+    aufbauen3();
+    const feld = screen.getByLabelText("Übungstext") as HTMLTextAreaElement;
+    const a = wuerfle("wortMarkieren", zufall(3));
+    const ziel = a.pruefung.art === "auswahl" ? a.pruefung.ziel : { von: 0, bis: 0 };
+    const ziehen = () => act(() => {
+      fireEvent.mouseDown(feld, { button: 0, detail: 1 });
+      feld.setSelectionRange(ziel.von, ziel.bis);
+      fireEvent.mouseUp(window);
+      fireEvent.keyUp(feld, { key: "Shift" });   // pruefen ein zweites Mal: zählt nicht doppelt
+    });
+    ziehen(); ziehen();
+    expect(screen.queryByText(FRAGE)).toBeNull();
+    ziehen();
+    expect(screen.getByText(FRAGE)).toBeTruthy();
+  });
+
+  it("nach der Zeit ohne Lösung, und die nächste Teilaufgabe fängt bei null an", () => {
+    vi.useFakeTimers();
+    try {
+      aufbauen3();
+      act(() => { vi.advanceTimersByTime((HILFE_AB_SEKUNDEN - 1) * 1000); });
+      expect(screen.queryByText(FRAGE)).toBeNull();
+      act(() => { vi.advanceTimersByTime(1500); });
+      expect(screen.getByText(FRAGE)).toBeTruthy();
+      fireEvent.click(screen.getByText("nächste Teilaufgabe"));
+      expect(screen.queryByText(FRAGE)).toBeNull();
+      vonVorn(HILFE_AB_FEHLERN - 1);
+      expect(screen.queryByText(FRAGE)).toBeNull();
+      expect(screen.getByText("▶ Vorführen").className).toContain("btn-secondary");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

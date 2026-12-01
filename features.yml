@@ -88,7 +88,7 @@ kern:
       - "Klick auf sie: Kurzhilfe zum Werkzeug (wie das (?)), Wiki-Eintrag zum Feature in einer Schublade, »Im Wiki stöbern«"
       - "(?)-Hilfe auf den Übersichtskarten: sie lugt oben rechts über den Rahmen des Hilfefensters (wie die Büroklammer) und spricht beim Öffnen"
       - "Hilfe anbieten, wenn jemand festhängt (useHilfeAngebot): fragt mit Ja/Nein, ob sie vorführen oder einen Hinweis geben soll; je Aufgabe höchstens einmal"
-      - "Vorführen angeboten in Algorithmen-Werkstatt (Hilfestufe 3 der unscharfen Hilfe), Koordinaten-Lauf (ab 3 Fehlsprüngen), Maus-Führerschein (Stufe 90 s ungelöst)"
+      - "Vorführen angeboten in Algorithmen-Werkstatt (Hilfestufe 3 der unscharfen Hilfe), Koordinaten-Lauf (ab 3 Fehlsprüngen), Maus-Führerschein (Stufe 90 s ungelöst), Markieren-Lektionen (3 Fehlversuche oder 45 s je Teilaufgabe; Vorführen wird dann Hauptknopf)"
       - "TaskCrawler: bietet den Hinweis an, sobald die DDA-Stufe ihn freigibt (falsche Antwort oder Richtzeit um), sagt ihn dann in der Sprechblase; nach aufgebrauchten Hinweisen die leichtere Aufgabe"
       - Grüßt einmal je Tab und Werkzeug, wenn es Hilfe oder einen Wiki-Eintrag gibt; Infos verschwinden nach 7 s, Tipps bleiben, solange die Sim sie zeigt
       - "An/aus in der Seitenleiste über ihr Gesicht (farbig = an, grau = aus), je Browser gemerkt"
