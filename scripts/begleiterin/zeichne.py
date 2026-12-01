@@ -1,4 +1,4 @@
-"""Begleiterin: chibi librarian companion (64x64 pixel art, twin tails).
+"""Begleiterin Lexi: chibi librarian companion (64x64 pixel art, twin tails).
 
 Draws every frame in code. Writes frontend/public/begleiterin/begleiterin.png
 (sprite sheet, one row, 64 px per frame), frontend/src/lib/begleiterinSprite.json

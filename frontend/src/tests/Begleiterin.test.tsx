@@ -84,7 +84,7 @@ describe("Begleiterin", () => {
     aufbauen();
     fireEvent.click(screen.getByText("ist an"));
     expect(localStorage.getItem("hp_begleiterin")).toBe("0");
-    expect(screen.queryByLabelText("Begleiterin: Hilfe öffnen")).toBeNull();
+    expect(screen.queryByLabelText("Lexi: Hilfe öffnen")).toBeNull();
     fireEvent.click(screen.getByText("falsch klicken"));
     expect(screen.getByText("inline: Erst die Klammer rechnen.")).toBeTruthy();
   });
@@ -93,15 +93,15 @@ describe("Begleiterin", () => {
     localStorage.setItem("hp_begleiterin", "0");
     aufbauen();
     expect(await screen.findByText("ist aus")).toBeTruthy();
-    expect(screen.queryByLabelText("Begleiterin: Hilfe öffnen")).toBeNull();
+    expect(screen.queryByLabelText("Lexi: Hilfe öffnen")).toBeNull();
   });
 
   it("Menü: Kurzhilfe zum Werkzeug und Wiki-Eintrag in der Schublade", async () => {
     aufbauen();
-    fireEvent.click(screen.getByLabelText("Begleiterin: Hilfe öffnen"));
+    fireEvent.click(screen.getByLabelText("Lexi: Hilfe öffnen"));
     fireEvent.click(await screen.findByText("📖 Wiki: Vulkane verstehen"));
     expect(screen.getByRole("dialog", { name: "📖 Wiki" })).toBeTruthy();
-    fireEvent.click(screen.getByLabelText("Begleiterin: Hilfe öffnen"));
+    fireEvent.click(screen.getByLabelText("Lexi: Hilfe öffnen"));
     fireEvent.click(screen.getByText("💡 Was kann ich hier machen?"));
     expect(screen.getByText("Schild oder Schicht?")).toBeTruthy();
     expect(screen.getByText("Gas und SiO₂ einstellen.")).toBeTruthy();
@@ -111,13 +111,13 @@ describe("Begleiterin", () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     try {
       const { unmount } = aufbauen();
-      expect(await screen.findByText("Hallo! 👋")).toBeTruthy();
+      expect(await screen.findByText("Hallo, ich bin Lexi! 👋")).toBeTruthy();
       await act(async () => { vi.advanceTimersByTime(7100); });
-      expect(screen.queryByText("Hallo! 👋")).toBeNull();
+      expect(screen.queryByText("Hallo, ich bin Lexi! 👋")).toBeNull();
       unmount();
       aufbauen();
       await act(async () => { vi.advanceTimersByTime(50); });
-      expect(screen.queryByText("Hallo! 👋")).toBeNull();
+      expect(screen.queryByText("Hallo, ich bin Lexi! 👋")).toBeNull();
     } finally {
       vi.useRealTimers();
     }
@@ -126,7 +126,7 @@ describe("Begleiterin", () => {
   it("steht nicht auf Seiten außerhalb der Werkzeuge", () => {
     pfad = "/klassen";
     aufbauen();
-    expect(screen.queryByLabelText("Begleiterin: Hilfe öffnen")).toBeNull();
+    expect(screen.queryByLabelText("Lexi: Hilfe öffnen")).toBeNull();
     fireEvent.click(screen.getByText("falsch klicken"));
     expect(screen.getByText("inline: Erst die Klammer rechnen.")).toBeTruthy();
   });

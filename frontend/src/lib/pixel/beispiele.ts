@@ -111,13 +111,13 @@ function wasser(): Projekt {
 }
 
 /**
- * Unsere Bibliothekarin (die Begleiterin unten rechts): alle drei Animationen hintereinander,
+ * Lexi, unsere Bibliothekarin (die Begleiterin unten rechts): alle drei Animationen hintereinander,
  * je eine als Tag. Bilder und Palette schreibt scripts/begleiterin/zeichne.py.
  */
 function bibliothekarin(): Projekt {
   const p = neuesProjekt(64, 64, BIBLIOTHEKARIN.palette);
   const id = p.ebenen[0].id;
-  p.ebenen[0].name = "Bibliothekarin";
+  p.ebenen[0].name = "Lexi";
   const wert = Object.fromEntries([...BIBLIOTHEKARIN.alphabet].map((z, i) => [z, i + 1]));
   const zelle = (name: string) => raster((BIBLIOTHEKARIN.bilder as Record<string, string[]>)[name], 64, 64, wert);
   p.bilder = []; p.zellen[id] = []; p.tags = [];
@@ -129,7 +129,7 @@ function bibliothekarin(): Projekt {
 }
 
 export const BEISPIELE: { id: string; name: string; text: string; bauen: () => Projekt }[] = [
-  { id: "bibliothekarin", name: "Unsere Bibliothekarin", text: "Die Begleiterin unten rechts: 64×64, Tags »idle«, »reden« und »blaettern«. Als Kopie bearbeiten und ihr ein neues Outfit malen!", bauen: bibliothekarin },
+  { id: "bibliothekarin", name: "Lexi, unsere Bibliothekarin", text: "Die Begleiterin unten rechts: 64×64, Tags »idle«, »reden« und »blaettern«. Als Kopie bearbeiten und ihr ein neues Outfit malen!", bauen: bibliothekarin },
   { id: "schleim", name: "Schleim", text: "Zwei Ebenen (Figur und halbdurchsichtiger Schatten), Tags »stehen« und »hüpfen«, Umriss als Modifier.", bauen: schleim },
   { id: "feuer", name: "Lagerfeuer", text: "Farbzyklus: Rot, Orange und Gelb wandern im Kreis — die Flamme flackert, ohne dass ein Pixel sich bewegt.", bauen: feuer },
   { id: "wasser", name: "Wasser-Kachel", text: "Nahtlose 16×16-Kachel (Kachel 3×3 in der Vorschau), die per Verschieben mit Umlauf strömt.", bauen: wasser },

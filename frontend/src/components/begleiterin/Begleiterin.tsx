@@ -62,7 +62,7 @@ export function Begleiterin() {
   // Einmal je Tab und Werkzeug sagt sie, dass sie helfen kann.
   useEffect(() => {
     if (!bereit || !feature || (!seite && !hilfe) || schonGegruesst(feature)) return;
-    sage({ text: "Brauchst du Hilfe? Klick mich an, dann zeige ich dir Tipps und den Wiki-Eintrag.", titel: "Hallo! 👋" });
+    sage({ text: "Brauchst du Hilfe? Klick mich an, dann zeige ich dir Tipps und den Wiki-Eintrag.", titel: "Hallo, ich bin Lexi! 👋" });
   }, [bereit, feature, seite, hilfe, sage]);
 
   useEffect(() => { setMenue("zu"); setWiki(false); }, [feature]);
@@ -131,7 +131,7 @@ export function Begleiterin() {
             <span aria-hidden className="absolute -bottom-2 right-14 w-4 h-4 rotate-45 bg-surface border-r-2 border-b-2 border-line" />
           </div>
         )}
-        <button type="button" aria-label="Begleiterin: Hilfe öffnen" aria-expanded={zeigtMenue}
+        <button type="button" aria-label="Lexi: Hilfe öffnen" aria-expanded={zeigtMenue}
           title="Hilfe, Tipps und Wiki"
           onClick={() => setMenue(m => (m === "zu" ? "menue" : "zu"))}
           className="pointer-events-auto rounded-2xl focus-visible:outline-2 focus-visible:outline-accent hover:-translate-y-0.5 transition-transform">
