@@ -19,7 +19,7 @@ import { GuestExpired } from "@/components/GuestExpired";
 import { PlayerIdentityForm } from "@/components/PlayerIdentityForm";
 import Gleichungswaage from "@/components/waage/Gleichungswaage";
 import Abakus from "@/components/simulationen/Abakus";
-import Bildformate from "@/components/simulationen/Bildformate";
+import DigitaleBilder from "@/components/bilder/DigitaleBilder";
 import Vierecke from "@/components/simulationen/Vierecke";
 import Geometrie from "@/components/grundbegriffe/Geometrie";
 import FunktionenWerkzeug from "@/components/simulationen/FunktionenWerkzeug";
@@ -35,7 +35,6 @@ import Dreiecke from "@/components/dreiecke/Dreiecke";
 import Kreis from "@/components/kreis/Kreis";
 import Koerper from "@/components/koerper/Koerper";
 import Stellenwert from "@/components/stellenwert/Stellenwert";
-import Farbmodelle from "@/components/farbmodelle/Farbmodelle";
 import Schriftlich from "@/components/schriftlich/Schriftlich";
 import Aehnlichkeit from "@/components/aehnlichkeit/Aehnlichkeit";
 import Lgs from "@/components/lgs/Lgs";
@@ -86,7 +85,7 @@ import Strukturformeln from "@/components/struktur/Strukturformeln";
 const TOOLS: Record<string, { title: string; icon: string; node: React.ReactNode }> = {
   gleichungswaage: { title: "Gleichungswaage", icon: "⚖️", node: <Gleichungswaage /> },
   abacus: { title: "Abakus", icon: "🧮", node: <Abakus /> },
-  bildformate: { title: "Bildformate", icon: "🖼️", node: <Bildformate /> },
+  bildformate: { title: "Digitale Bilder", icon: "🖼️", node: <DigitaleBilder /> },
   vierecke: { title: "Vierecke", icon: "📐", node: <Vierecke /> },
   geometrie: { title: "Geometrie", icon: "📏", node: <Geometrie /> },
   funktionen: { title: "Funktionen und Koordinatensystem", icon: "📈", node: <FunktionenWerkzeug /> },
@@ -103,7 +102,8 @@ const TOOLS: Record<string, { title: string; icon: string; node: React.ReactNode
   kreis: { title: "Kreis", icon: "⭕", node: <Kreis /> },
   koerper: { title: "Körper", icon: "🧊", node: <Koerper /> },
   stellenwert: { title: "Stellenwerttafeln", icon: "🔢", node: <Stellenwert /> },
-  farbmodelle: { title: "Farbmodelle", icon: "🎨", node: <Farbmodelle /> },
+  // Farbmodelle ist ein Blatt der Digitalen Bilder; alte Codes landen dort.
+  farbmodelle: { title: "Digitale Bilder", icon: "🖼️", node: <DigitaleBilder start="farben" /> },
   schriftlich: { title: "Schriftliche Rechenverfahren", icon: "✏️", node: <Schriftlich /> },
   aehnlichkeit: { title: "Ähnlichkeit und Maßstab", icon: "🔍", node: <Aehnlichkeit /> },
   lgs: { title: "Lineare Gleichungssysteme", icon: "🔀", node: <Lgs /> },

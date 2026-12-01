@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
-import Farbmodelle from "@/components/farbmodelle/Farbmodelle";
+import Farben from "@/components/bilder/Farben";
 import {
   ausHex, cmykZuRgb, farbAbstand, farbSterne, hexFarbe, hslZuRgb, hsvZuRgb, kurzHex, rgbZuCmyk, rgbZuHsl, rgbZuHsv, zielFarbe, type Rgb,
 } from "@/lib/farbmodelle";
@@ -57,7 +57,7 @@ describe("Farbmischer", () => {
 
 describe("Simulation", () => {
   it("jedes Modell und jedes Blatt öffnet, die Farbe bleibt dieselbe", () => {
-    render(<Farbmodelle />);
+    render(<Farben />);
     for (const m of [/CMYK/, /HSV/, /HSL/, /RGB/]) fireEvent.click(screen.getByRole("button", { name: m }));
     fireEvent.change(screen.getByLabelText("Blau als Zahl"), { target: { value: "200" } });
     expect(screen.getByText("rgb(255, 128, 200)")).toBeTruthy();

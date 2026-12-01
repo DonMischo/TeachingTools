@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { renderWithProviders } from "./helpers";
 import Abakus from "@/components/simulationen/Abakus";
-import Bildformate from "@/components/simulationen/Bildformate";
+import DigitaleBilder from "@/components/bilder/DigitaleBilder";
 import Binaerrechner from "@/components/simulationen/Binaerrechner";
 import Tippen from "@/components/tippen/Tippen";
 import MausFuehrerschein from "@/components/maus/MausFuehrerschein";
@@ -36,14 +36,16 @@ describe("Simulationen mit festem Reiter (TaskCrawler-Stationen)", () => {
     expect(screen.getByRole("button", { name: "Stellenwert" })).toBeInTheDocument();
   });
 
-  it("Bildformate: PGM fest, keine Formatwahl", () => {
-    render(<Bildformate vorgabe={{ reiter: "P2" }} />);
+  it("Digitale Bilder: PGM fest (alte Bildformate-Station), keine Formatwahl und keine Reiter", () => {
+    render(<DigitaleBilder vorgabe={{ reiter: "P2" }} />);
+    expect(screen.queryByRole("button", { name: /Bildfunk/ })).not.toBeInTheDocument();
     expect(screen.queryByText("PBM")).not.toBeInTheDocument();
     expect(screen.queryByText("PPM")).not.toBeInTheDocument();
     expect((document.querySelector("textarea") as HTMLTextAreaElement).value).toMatch(/^P2/);
   });
-  it("Bildformate frei: Formatwahl da", () => {
-    render(<Bildformate />);
+  it("Digitale Bilder frei: Reiter und Formatwahl da", () => {
+    render(<DigitaleBilder />);
+    expect(screen.getByRole("button", { name: /Bildfunk/ })).toBeInTheDocument();
     expect(screen.getByText("PBM")).toBeInTheDocument();
     expect(screen.getByText("PPM")).toBeInTheDocument();
   });

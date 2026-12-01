@@ -163,12 +163,18 @@ export const FEATURE_HELP: Record<string, FeatureHelp> = {
     ],
   },
   bildformate: {
-    title: "Bildformate (PBM · PGM · PPM)",
-    intro: "Die Netpbm-Textformate zum Anfassen: eine Bilddatei besteht nur aus Zahlen — links tippen, rechts das Bild.",
+    title: "Digitale Bilder",
+    intro: "Der MBI-Lernbereich »Bilder bearbeiten« (Kl. 5/6) und »Technik der Medienproduktion« (Kl. 7/8) in einer Sim: von Pixel und Bit über Farben, Auflösung und Codierung bis zu Dateiformaten, Kompression, Bildbearbeitung und dem Spiel Bildfunk. Früher zwei Sims (Bildformate, Farbmodelle); alte Links und Codes führen hierher.",
     sections: [
-      { label: "🎨 Formate", text: "PBM (P1) schwarz-weiß mit 0 und 1, PGM (P2) Graustufen bis zum Maximalwert, PPM (P3) Farbe mit drei Werten (Rot Grün Blau) je Pixel. Jedes Format hat sein eigenes Blatt — Umschalten löscht nichts." },
-      { label: "✏️ Bearbeiten", text: "Im Text tippen aktualisiert das Bild sofort; ein Klick ins Bild schreibt den Wert zurück in den Text. Der Cursor im Text markiert das passende Pixel rot." },
-      { label: "↹ Aufräumen", text: "Zeilenumbrüche sind egal — die Werte werden der Reihe nach gelesen. »Aufräumen« bricht sie nach je »Breite« Werten um und füllt fehlende Werte mit 0 auf." },
+      { label: "🔲 Pixel & Bits", text: "PBM (P1), PGM (P2) und PPM (P3) als Text: links tippen, rechts das Bild; ein Klick ins Bild schreibt den Wert zurück. Unter dem Bild steht der Wert des Pixels auch als Bitmuster. »Aufräumen« bricht die Werte nach je »Breite« um." },
+      { label: "🎨 Farben", text: "RGB, CMYK, HSV und HSL an derselben Farbe; Hex ↔ Dez mit Rechenweg; Spiel Farbmischer (Zielfarbe mit #RRGGBB nachmischen, drei Stufen)." },
+      { label: "📐 Auflösung & Farbtiefe", text: "Zeichnung, Gemälde oder Pixel-Art mit 8 bis 512 Pixeln und 1 bis 24 Bit (feste Paletten, wahlweise gerastert). Daneben der Speicherbedarf mit Rechenweg (Breite × Höhe × Bit ÷ 8), eine Tabelle aller Kombinationen und eine Rechenaufgabe." },
+      { label: "🔢 Codieren", text: "Bits → Bild (malen, was die Bitfolge sagt) und Bild → Bits (tippen, mit Live-Vorschau), je nach Vorschrift mit 1 oder 2 Bit. »Gleiche Bits, andere Vorschrift« zeigt den Unterschied zwischen Daten und Information. Das Geheimbild (8 × 8, 4 Farben) wird zu 32 Hex-Ziffern, die ein anderes Kind wieder entschlüsselt." },
+      { label: "💾 Formate & Packen", text: "Dasselbe 512 × 512-Bild als BMP, PNG, GIF, JPG und WebP mit echter Dateigröße, Lupe (Original gegen Format) und Download zum Öffnen in IrfanView. Steckbriefe der Formate und ein Spiel zu Dateiendungen (Bild, Musik, Video, Text, Tabelle, Präsentation, PDF, Archiv). »So wird gepackt«: Lauflänge zum Klicken, Palette (Malen nach Zahlen), Augen-Trick (Farbe grob fällt kaum auf), JPG-Kacheln mit den 64 Grundmustern und einer Kachel unter der Lupe, Wörterbuch (LZW) Schritt für Schritt." },
+      { label: "🛠️ Bearbeiten", text: "Zoom bis 6 400 %: ab 1 200 % Pixelgitter, ab 4 000 % die RGB-Werte in jedem Pixel. IrfanView-Trainer: Nachbau mit deutschen Menüs, Tastenkürzeln, Statuszeile, Dialogen (Informationen, Größe ändern, Farbtiefe reduzieren, Farbkorrektur, Speichern unter mit echter Dateigröße) und zehn Aufträgen. »Echt oder bearbeitet?«: acht Bilder, Auflösung mit Vorher/Nachher-Schieber, Unterschiedskarte, Spur und Diskussionsfrage." },
+      { label: "🛰️ Bildfunk", text: "Spiel: Die Sonde Pixi funkt Bilder vom Mond Pixelon. Acht Missionen schalten Auflösung, Farbtiefe, Lauflänge und JPG frei. Die Bodenstation prüft im empfangenen Bild echte Merkmale (Farben, Loch, Schrift, Sterne); Sterne gibt es nach der Dateigröße im Vergleich zur kleinsten möglichen Lösung. Jede Mission hat eine Lehre (z. B. Lauflänge versagt beim Schachbrett, JPG gewinnt beim Polarlicht, verliert beim Comic)." },
+      { label: "📋 Merkblatt", text: "Das Wichtigste auf einer Seite zum Ausdrucken, mit Fachbegriffen und Sprung in die Blätter." },
+      { label: "📊 Sitzung", text: "Dashboard: gelöste Aufgaben je Blatt (eigene PBM/PGM/PPM, Speicher, Codieren, Endungen, IrfanView, Echt oder bearbeitet, Farbmischer), Bildfunk-Sterne als Rangliste, Verlauf." },
       { label: "📱 Mitmachen", text: "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet, Länge stellt der Admin ein)." },
     ],
   },
@@ -432,14 +438,9 @@ export const FEATURE_HELP: Record<string, FeatureHelp> = {
     ],
   },
   farbmodelle: {
-    title: "Farbmodelle",
-    intro: "Wie Bildschirm, Drucker und Mensch Farben beschreiben — RGB, CMYK, HSV und HSL an derselben Farbe, Farbcodes in Hex und Dezimal und ein Spiel zum Nachmischen.",
-    sections: [
-      { label: "🌈 Farbmodelle", text: "Modell wählen: RGB zeigt drei Lichtkegel auf schwarzer Wand (additiv: alles voll = Weiß), CMYK drei Tintenkreise auf weißem Papier plus Schwarz K (subtraktiv: mehr Tinte = dunkler). HSV und HSL haben einen Farbkreis für den Farbton und ein Feld für Sättigung und Hellwert bzw. Helligkeit zum Ziehen. Alle Regler gibt es auch als Zahlenfeld. Darunter steht dieselbe Farbe als Hex (mit Kurzform, wenn möglich), rgb(), Prozent, CMYK, HSV, hsl(), Grauwert und Gegenfarbe; der Farbwähler des Browsers setzt sie direkt." },
-      { label: "🔢 Hex ↔ Dez", text: "Farbcode tippen (#FF8000 oder kurz #F80) oder je Kanal eine Zahl von 0 bis 255 — beides bleibt verbunden. Jeder Kanal zeigt den Rechenweg in beide Richtungen: 16er-Ziffer · 16 + Einerziffer, und geteilt durch 16 mit Rest. Darunter ein freier Umrechner für ganze Zahlen bis 12 Hex-Stellen mit Stellenwert-Tabelle und fortgesetzter Division. Die Farbe ist dieselbe wie im ersten Blatt." },
-      { label: "🎮 Farbmischer", text: "Eine Zielfarbe mit #RRGGBB nachmischen: je Kanal 16er- und Einerstelle drehen, Wert und Balken zeigen, wie viel Rot/Grün/Blau drin ist. Stufe 1 nur 00/80/FF, Stufe 2 Einerstelle 0, Stufe 3 alles. Fünf Farben, bis zu 3 Sterne je Farbe, ein Tipp kostet einen." },
-      { label: "📱 Mitmachen", text: "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet, Länge stellt der Admin ein)." },
-    ],
+    title: "Farbmodelle → Digitale Bilder",
+    intro: "Die Farbmodelle sind jetzt das Blatt »Farben« der Sim »Digitale Bilder« (RGB, CMYK, HSV, HSL, Hex ↔ Dez, Farbmischer). Alte Links und Codes führen dorthin.",
+    sections: [],
   },
   zahlenbereiche: {
     title: "Zahlenbereiche",
@@ -504,7 +505,7 @@ export const FEATURE_HELP: Record<string, FeatureHelp> = {
   },
   stellenwert: {
     title: "Stellenwerttafeln",
-    intro: "Zehner-, Zweier- und Sechzehnersystem in der Stellenwerttafel — vier Blätter zum Legen, Verstehen, Üben und Spielen. Der Hex-Farbmischer ist in die Simulation »Farbmodelle« umgezogen.",
+    intro: "Zehner-, Zweier- und Sechzehnersystem in der Stellenwerttafel — vier Blätter zum Legen, Verstehen, Üben und Spielen. Der Hex-Farbmischer ist in die Simulation »Digitale Bilder« (Blatt Farben) umgezogen.",
     sections: [
       { label: "🧱 Tafel", text: "System wählen (Zehner, Zweier, Sechzehner) und die Größe der Tafel (bis Tausender/Millionen/Milliarden, 4/8/12 Bit, 2–4 Hex-Stellen); im Zehnersystem schaltet »Mit Komma« die Spalten bis Tausendstel dazu. Mit + und − legt man Plättchen (oder Ziffern). »Automatisch bündeln« macht den Übertrag selbst und leiht beim Wegnehmen; ohne das liegen auch 13 Plättchen in einer Spalte, und man bündelt bzw. entbündelt von Hand. Darunter der Wert als Summe »Ziffer · Stellenwert« und dieselbe Zahl in allen drei Systemen — Bits in Vierer-Päckchen, jedes in der Farbe seiner Hex-Ziffer. Beim Systemwechsel bleibt die Zahl erhalten. Eine getippte Zahl erscheint sofort in der letzten Zeile. »➕ Neue Zeile« (oder Enter im Feld) schreibt sie als feste Zeile fest und fängt darunter eine leere an — so stehen mehrere Zahlen untereinander in derselben Tafel, nur die letzte (▶) lässt sich verändern, führende Nullen bleiben leer; Zeilen per Häkchen auswählen und löschen." },
       { label: "💡 Verstehen", text: "Bündeln als Bild für alle drei Basen, der Ziffernvorrat (A–F = 10–15), die Stellenwerte als Potenzen, ein Zählwerk mit Übertrag zum Durchklicken, Umrechnen Schritt für Schritt mit eigener Zahl (Stellenwerte abziehen oder fortgesetzt teilen, zurück per Ziffer · Stellenwert), Vierer-Päckchen zwischen Binär und Hex, Kommazahlen in der Tafel und Beispiele aus dem Alltag (Webfarben, Bytes, ASCII, MAC-Adressen, Uhr, römische Zahlen)." },

@@ -276,12 +276,12 @@ def _classroom_launch(db: Session, teacher: Teacher, ref_id: str | None, klasse:
 # ── bildformate ───────────────────────────────────────────────────────────────
 
 def _bildformate_refs(db: Session, teacher: Teacher) -> list[dict]:
-    return [{"ref_id": None, "label": "Bildformate (PBM/PGM/PPM)"}]
+    return [{"ref_id": None, "label": "Digitale Bilder"}]
 
 
 def _bildformate_launch(db: Session, teacher: Teacher, ref_id: str | None, klasse: str | None) -> LaunchResult:
     # Static tool: no session/code — students open the same page.
-    return LaunchResult(host_url="/simulationen/bildformate", join_url="/simulationen/bildformate", code=None)
+    return LaunchResult(host_url="/simulationen/bilder", join_url="/simulationen/bilder", code=None)
 
 
 # ── gleichungswaage ───────────────────────────────────────────────────────────
@@ -388,7 +388,7 @@ REGISTRY: dict[str, ToolDescriptor] = {
         ToolDescriptor("zeitstrahl", "📏 Zeitstrahl", True, False, _zeitstrahl_refs, _zeitstrahl_launch),
         ToolDescriptor("challenge", "⚔️ Challenge", True, False, _challenge_refs, _challenge_launch),
         ToolDescriptor("classroom", "🖥️ Classroom", False, False, _classroom_refs, _classroom_launch),
-        ToolDescriptor("bildformate", "🖼️ Bildformate", False, False, _bildformate_refs, _bildformate_launch, waehlbar=False),
+        ToolDescriptor("bildformate", "🖼️ Digitale Bilder", False, False, _bildformate_refs, _bildformate_launch, waehlbar=False),
         ToolDescriptor("gleichungswaage", "⚖️ Gleichungswaage", False, False, _gleichungswaage_refs, _gleichungswaage_launch, waehlbar=False),
         ToolDescriptor("vierecke", "📐 Vierecke", False, False, _vierecke_refs, _vierecke_launch, waehlbar=False),
         # Bildformate, Gleichungswaage und Vierecke stehen dort mit drin; ihre eigenen

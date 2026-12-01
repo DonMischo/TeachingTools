@@ -1,10 +1,6 @@
 "use client";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { wahl, type Vorgabe } from "@/lib/vorgabe";
-import { SimKopf } from "@/components/SimKopf";
-import { BinaerrechnerKnopf } from "@/components/simulationen/Binaerrechner";
-import { mitLog, useSimStand } from "@/hooks/useSimStand";
-import { FORMAT_NAME, leererBildStand } from "@/lib/bildformate/sitzung";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useSimMelden } from "@/hooks/useSimStand";
 
 /**
  * PBM / PGM / PPM (Netpbm-Textformate) zum Anfassen: links die Datei als Text,
@@ -16,7 +12,8 @@ import { FORMAT_NAME, leererBildStand } from "@/lib/bildformate/sitzung";
  * `#` sind erlaubt, und unvollständige Dateien werden trotzdem angezeigt.
  */
 
-type Magic = "P1" | "P2" | "P3";
+export type Magic = "P1" | "P2" | "P3";
+const FORMAT_NAME: Record<Magic, string> = { P1: "PBM", P2: "PGM", P3: "PPM" };
 
 const MAX_DIM = 128;
 
@@ -247,11 +244,9 @@ function rebuild(src: string, p: Parsed): string {
 // ── Seite ─────────────────────────────────────────────────────────────────────
 
 /**
- * `vorgabe` (TaskCrawler-Station): `{ reiter: "P1" | "P2" | "P3" }` legt das Format fest
- * (PBM / PGM / PPM) und blendet die Formatwahl aus.
+ * `festesFormat` (TaskCrawler-Station) legt das Format fest und blendet die Formatwahl aus.
  */
-export default function Bildformate({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
-  const festesFormat = wahl(vorgabe, "reiter", ["P1", "P2", "P3"] as const);
+export default function Netpbm({ festesFormat }: { festesFormat?: Magic | null }) {
   const [tab, setTab] = useState<Magic>(festesFormat ?? "P1");
   const [texts, setTexts] = useState<Record<Magic, string>>(EXAMPLES);
   const [gray, setGray] = useState(0);
@@ -265,8 +260,7 @@ export default function Bildformate({ action, vorgabe }: { action?: ReactNode; v
 
   const p = useMemo(() => parse(src), [src]);
   const { w, h, comps, max, values, spans, magic } = p;
-  const { aendern } = useSimStand("bildformate", leererBildStand,
-    `${FORMAT_NAME[tab]} (${tab})${!p.error && w > 0 ? ` · ${w} × ${h}` : ""}`);
+  const melden = useSimMelden();
   const cell = Math.max(1, Math.min(48, Math.floor(460 / Math.max(w, 1)), Math.floor(420 / Math.max(h, 1))));
 
   // Cursor im Text → zugehöriges Pixel hervorheben.
@@ -337,7 +331,6 @@ export default function Bildformate({ action, vorgabe }: { action?: ReactNode; v
   function paint(index: number) {
     const base = index * comps;
     if (base + comps > values.length) return;
-    aendern(s => ({ ...s, formate: { ...s.formate, [tab]: { ...s.formate[tab], gemalt: (s.formate[tab]?.gemalt ?? 0) + 1 } } }));
     if (magic === "P1") writePixel(index, [values[base] >= 1 ? 0 : 1]);
     else if (magic === "P2") writePixel(index, [Math.round((gray / 255) * max)]);
     else writePixel(index, rgb.map(c => Math.round((c / 255) * max)));
@@ -355,27 +348,32 @@ export default function Bildformate({ action, vorgabe }: { action?: ReactNode; v
     const base = index * comps;
     const pos = `Zeile ${Math.floor(index / w) + 1}, Spalte ${(index % w) + 1}`;
     if (base + comps > values.length) return `${pos} · noch kein Wert`;
-    if (magic === "P3") return `${pos} · R ${values[base]}  G ${values[base + 1]}  B ${values[base + 2]}`;
-    return `${pos} · Wert ${values[base]}`;
+    // Binärsystem (Lehrplan Kl. 5/6): jeder Wert als Bitmuster, so viele Bits wie der Maximalwert braucht
+    const bits = Math.max(1, Math.ceil(Math.log2(max + 1)));
+    const b = (v: number) => v.toString(2).padStart(bits, "0");
+    if (magic === "P3") return `${pos} · R ${values[base]}  G ${values[base + 1]}  B ${values[base + 2]}  =  ${b(values[base])} ${b(values[base + 1])} ${b(values[base + 2])} (${3 * bits} Bit)`;
+    return `${pos} · Wert ${values[base]} = ${b(values[base])}₂ (${bits} Bit)`;
   }
 
   const expected = w * h * comps;
   const complete = !p.error && w > 0 && values.length === expected;
   // Eigenes Bild = vollständig und nicht mehr das Beispiel; jede neue Größe kommt in den Verlauf.
   const eigenesBild = complete && src !== EXAMPLES[tab] ? `${w} × ${h}` : null;
+  // Jede neue eigene Bildgröße je Format einmal melden (nicht bei jedem Tastendruck).
+  const gemeldet = useRef(new Set<string>());
   useEffect(() => {
-    if (!eigenesBild) return;
-    aendern(s => s.formate[tab]?.fertig === eigenesBild ? s
-      : mitLog({ ...s, formate: { ...s.formate, [tab]: { ...s.formate[tab], fertig: eigenesBild } } },
-        `${FORMAT_NAME[tab]}: eigenes Bild ${eigenesBild} ✓`, true));
-  }, [eigenesBild, tab, aendern]);
+    if (!eigenesBild || gemeldet.current.has(tab + eigenesBild)) return;
+    gemeldet.current.add(tab + eigenesBild);
+    melden.geloest(`netpbm-${tab}`, true, `${FORMAT_NAME[tab]}: eigenes Bild ${eigenesBild} ✓`);
+  }, [eigenesBild, tab, melden]);
 
   return (
-    <div className="page">
-      <SimKopf titel="🖼️ Bildformate" action={<><BinaerrechnerKnopf />{action}</>}>
+    <div className="flex flex-col gap-4">
+      <p className="text-sm text-muted">
         PBM, PGM und PPM sind Bilddateien aus lauter Zahlen. Links tippen, rechts sofort sehen —
-        oder ins Bild klicken und zusehen, wie sich die Zahlen ändern.
-      </SimKopf>
+        oder ins Bild klicken und zusehen, wie sich die Zahlen ändern. Fahr mit der Maus über ein Pixel:
+        Unten steht sein Wert auch als Bitmuster.
+      </p>
 
       {/* Formatwahl — jedes Format hat sein eigenes Blatt, nichts geht verloren */}
       <div className="flex flex-wrap items-center gap-2">

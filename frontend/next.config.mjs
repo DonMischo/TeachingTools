@@ -35,6 +35,9 @@ const nextConfig = {
       { source: "/aktivitaeten/exitgame", destination: "/aktivitaeten/taskcrawler", permanent: false },
       { source: "/aktivitaeten/exitgame/:rest*", destination: "/aktivitaeten/taskcrawler/:rest*", permanent: false },
       { source: "/play/exitgame/:rest*", destination: "/play/taskcrawler/:rest*", permanent: false },
+      // Bildformate und Farbmodelle sind seit 12/2026 eine Sim: »Digitale Bilder«.
+      { source: "/simulationen/bildformate", destination: "/simulationen/bilder", permanent: false },
+      { source: "/simulationen/farbmodelle", destination: "/simulationen/bilder?blatt=farben", permanent: false },
     ];
   },
   async rewrites() {

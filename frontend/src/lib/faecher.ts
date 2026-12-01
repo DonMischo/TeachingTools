@@ -24,7 +24,7 @@ export const FAECHER: { name: string; farbe: string }[] = [
 export const STANDARD_FAECHER: Record<string, string[]> = {
   karten: ["Geografie", "Geschichte", "Sozialkunde", "Wirtschaft und Recht"],
   gleichungswaage: ["Mathematik", "Physik", "Chemie"],
-  bildformate: ["Informatik"],
+  bildformate: ["Informatik", "Kunst", "Physik"],
   vierecke: ["Mathematik"],
   geometrie: ["Mathematik"],
   funktionen: ["Mathematik"],

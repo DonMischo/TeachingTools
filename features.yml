@@ -263,12 +263,20 @@ simulationen:
       - Rechenrahmen, Modus »Alle gleich« oder »Stellenwert«
       - "Sitzungsstand fürs Dashboard: gelegte Zahlen im Verlauf je Person (nur Erkunden, keine Punkte)"
   - id: bildformate
-    name: Bildformate
+    name: Digitale Bilder
     kann:
-      - PBM, PGM und PPM als Text bearbeiten, Bild in Echtzeit
+      - "MBI-Lernbereich »Bilder bearbeiten« (Kl. 5/6) und »Technik der Medienproduktion« (Kl. 7/8) in acht Blättern; früher Bildformate + Farbmodelle, alte Links leiten weiter"
+      - "Pixel & Bits: PBM, PGM und PPM als Text, Bild in Echtzeit, Klick ins Bild schreibt zurück, Pixelwert als Bitmuster"
       - "Knopf »◈ Binär-Rechner« im Kopf: acht Bits mit Stellenwerten, Dezimalwert 0–255 mit Rechenweg, als Schublade neben der Sim"
-      - Ins Bild klicken schreibt den Wert zurück in den Text
-      - "Sitzungs-Dashboard: eigene Bilder je Format (PBM/PGM/PPM) als Haken, gemalte Pixel, Verlauf"
+      - "Farben: RGB, CMYK, HSV, HSL an derselben Farbe, Hex ↔ Dez mit Rechenweg, Spiel Hex-Farbmischer"
+      - "Auflösung & Farbtiefe: 8–512 Pixel, 1–24 Bit (feste Paletten, Rastern), Speicherbedarf mit Rechenweg, Größentabelle, Rechenaufgabe"
+      - "Codieren: Bits → Bild malen, Bild → Bits tippen (1 und 2 Bit), gleiche Bits mit anderer Vorschrift, Geheimbild als 32-stelliger Hex-Code"
+      - "Formate: dasselbe 512 × 512-Bild (zwei Wikipe-tan-Bilder CC BY-SA, Pixel-Art) als BMP, PNG, GIF, JPG, WebP mit echter Größe, Lupe und Download; Steckbriefe; Spiel Dateiendungen"
+      - "So wird gepackt: Lauflänge zum Klicken, Palette, Augen-Trick (Farbe vs. Helligkeit grob), JPG-Kacheln mit 64 Grundmustern und Kachel-Lupe, Wörterbuch (LZW) schrittweise"
+      - "Bearbeiten: Zoom bis 6 400 % mit RGB-Werten je Pixel, IrfanView-Trainer (deutsche Menüs, Tastenkürzel, Dialoge, zehn Aufträge), »Echt oder bearbeitet?« mit Vorher/Nachher und Diskussionsfragen"
+      - "Spiel Bildfunk: Sonde Pixi funkt Bilder vom Mond, acht Missionen, echte Merkmalsprüfung im empfangenen Bild, Sterne nach Abstand zur kleinsten Lösung"
+      - Merkblatt zum Ausdrucken
+      - "Sitzungs-Dashboard: Aufgaben je Blatt, Bildfunk-Sterne als Rangliste, Farbmischer, Verlauf"
   - id: vierecke
     name: Vierecke
     kann:
@@ -1102,15 +1110,10 @@ simulationen:
       - "Spiel Fehlerdetektiv: falsche Ziffer finden, Fehler wird erklärt"
       - "Sitzungsstand fürs Dashboard: Karopapier-Aufgaben je Rechenart mit Versuchen (eingetragene Lösung zählt nicht), Fehlerdetektiv-Fälle und Bestwert; Verlauf je Person"
   - id: farbmodelle
-    name: Farbmodelle
+    name: Farbmodelle (Blatt in Digitale Bilder)
     faehigkeiten: {use: [true, true]}
     kann:
-      - "RGB als additive Lichtmischung, CMYK als subtraktive Druckmischung, HSV und HSL mit Farbkreis und Ziehfeld"
-      - Dieselbe Farbe in allen Schreibweisen (Hex mit Kurzform, rgb(), Prozent, CMYK, HSV, hsl(), Grauwert, Gegenfarbe)
-      - Farbcode Hex ↔ Dezimal je Kanal mit Rechenweg in beide Richtungen
-      - Freier Umrechner Hex ↔ Dezimal mit Stellenwerten und fortgesetzter Division
-      - "Spiel Hex-Farbmischer: Zielfarbe in drei Stufen nachmischen, Sterne, Tipp kostet einen Stern"
-      - "Sitzungs-Dashboard: jede gemischte Farbe je Stufe, Rundensumme als Bestwert, angesehene Farbmodelle, Verlauf"
+      - "Seit 12/2026 das Blatt »Farben« der Sim »Digitale Bilder«; /simulationen/farbmodelle und alte Codes führen dorthin"
   - id: rechenregeln
     name: Rechenregeln
     kann:

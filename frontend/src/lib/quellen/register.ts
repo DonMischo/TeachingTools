@@ -212,6 +212,21 @@ export const REGISTER: WerkzeugQuellen[] = [
     ],
   },
   {
+    slug: "bildformate", name: "🖼️ Digitale Bilder",
+    eintraege: [
+      { quelle: "Wikipe-tan Avatar", urheber: "SunRuikang; Figur von Kasuga", lizenz: "CC BY-SA 4.0",
+        url: "https://commons.wikimedia.org/wiki/File:Wikipe-tan_Avatar.png",
+        verwendung: "public/bilder/wikipe-tan-zeichnung.png — auf Weiß gesetzt, zugeschnitten, auf 512 × 512 verkleinert" },
+      { quelle: "Wikipe-tan, reading and editing a page", urheber: "David Revoy; Figur von Kasuga", lizenz: "CC BY-SA 4.0",
+        url: "https://commons.wikimedia.org/wiki/File:Wikipe-tan,_reading_and_editing_a_page.jpg",
+        verwendung: "public/bilder/wikipe-tan-gemaelde.png — quadratisch zugeschnitten, auf 512 × 512 verkleinert" },
+      { quelle: "IrfanView (Oberfläche nachgebaut, keine Programmteile)", urheber: "Irfan Skiljan", lizenz: "Nachbau zu Unterrichtszwecken; Menünamen nach der deutschen Sprachdatei",
+        url: "https://www.irfanview.de", verwendung: "IrfanView-Trainer im Blatt »Bearbeiten«" },
+      { quelle: "JPEG-Quantisierungstabellen", urheber: "ITU-T T.81 (Anhang K)", lizenz: "Norm, frei verwendbare Zahlenwerte",
+        verwendung: "JPG-Nachbau in src/lib/bilder/raster.ts" },
+    ],
+  },
+  {
     slug: "sonnensystem", name: "🪐 Sonnensystem",
     eintraege: [
       { quelle: "SpaceshipGenerator", urheber: "Michael Davies", lizenz: "MIT", url: "https://github.com/a1studmuffin/SpaceshipGenerator", verwendung: "Verfahren der Raumschiffe im Flug (Würfel, Rumpfabschnitte, Triebwerke, Gitter, Antennen, Geschütze); Blender-Skript nach TypeScript übertragen in components/sonnensystem/raumschiff.ts, Texturen selbst gezeichnet" },

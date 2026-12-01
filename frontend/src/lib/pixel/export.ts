@@ -5,7 +5,7 @@
 import { hexZuRgb, zusammensetzenIndex, type Projekt } from "./dokument";
 
 /** LZW-Kodierung nach GIF-Art: Codes variabler Breite, als Unterblöcke ≤ 255 Byte */
-function lzw(pixel: Uint8Array, minBits: number): number[] {
+export function lzw(pixel: Uint8Array, minBits: number): number[] {
   const clear = 1 << minBits, ende = clear + 1;
   let breite = minBits + 1, naechster = ende + 1;
   let tabelle = new Map<string, number>();

@@ -45,7 +45,7 @@ BUNDLES: dict[str, Bundle] = {
         label="Simulationen",
         download_as="simulationen.html",
         tools=("gleichungswaage", "abacus", "bildformate"),
-        note="Gleichungswaage, Abakus und Bildformate in einer Datei — Doppelklick genügt, "
+        note="Gleichungswaage, Abakus und Digitale Bilder in einer Datei — Doppelklick genügt, "
              "kein Internet und keine Anmeldung nötig.",
     ),
 }

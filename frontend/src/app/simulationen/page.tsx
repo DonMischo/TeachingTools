@@ -22,10 +22,10 @@ const ALL_CARDS: Werkzeug[] = [
   },
   {
     slug: "bildformate",
-    href: "/simulationen/bildformate",
+    href: "/simulationen/bilder",
     icon: "🖼️",
-    title: "Bildformate",
-    description: "PBM, PGM und PPM zum Anfassen — Zahlen tippen und das Bild live sehen oder ins Bild klicken und die Zahlen ändern.",
+    title: "Digitale Bilder",
+    description: "Alles zum MBI-Lernbereich »Bilder bearbeiten«: Pixel und Bits (PBM/PGM/PPM), Farben (RGB, CMYK, HSV, Hex, Farbmischer), Auflösung und Farbtiefe mit Speicherbedarf, Bilder als Bitfolge codieren, BMP/PNG/GIF/JPG/WebP mit echten Dateigrößen und Kompression zum Zusehen, Zoom bis zum Pixel, IrfanView-Training und »Echt oder bearbeitet?«. Dazu das Spiel Bildfunk: Mit der Sonde Pixi Bilder vom Mond funken.",
     color: "#f97316",
   },
   {
@@ -379,14 +379,6 @@ const ALL_CARDS: Werkzeug[] = [
     title: "Schriftliche Rechenverfahren",
     description: "Schriftlich addieren, subtrahieren (Borgen mit »−1« oder Ergänzen mit Übertrag), multiplizieren und dividieren — jeder Schritt sichtbar auf Karopapier in den Farben der Stellenwerttafel. Unter jeder Spalte dreht eine Walze wie im Zählwerk: Läuft sie über die 9, fliegt der Übertrag in die nächste Spalte; beim Entbündeln fliegt der Zehner herüber. Üben auf Karopapier mit Übertragskreisen und das Spiel Fehlerdetektiv.",
     color: "#0d9488",
-  },
-  {
-    slug: "farbmodelle",
-    href: "/simulationen/farbmodelle",
-    icon: "🎨",
-    title: "Farbmodelle",
-    description: "RGB als Licht, CMYK als Druckfarbe, HSV und HSL mit Farbkreis: dieselbe Farbe in jedem Modell, mit Reglern und Bild, dazu alle Schreibweisen von #RRGGBB bis hsl(). Farbcodes zwischen Hex und Dezimal umrechnen, je Kanal mit Rechenweg, und im Spiel Hex-Farbmischer eine Zielfarbe nachmischen.",
-    color: "#f97316",
   },
   {
     slug: "rechenregeln",

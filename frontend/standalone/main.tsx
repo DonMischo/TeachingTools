@@ -12,7 +12,7 @@ import "./styles.css";
 import { WaageStyles } from "@/components/waage/Balance";
 import Gleichungswaage from "@/components/waage/Gleichungswaage";
 import Abakus from "@/components/simulationen/Abakus";
-import Bildformate from "@/components/simulationen/Bildformate";
+import DigitaleBilder from "@/components/bilder/DigitaleBilder";
 import Vierecke from "@/components/simulationen/Vierecke";
 import Geometrie from "@/components/grundbegriffe/Geometrie";
 import Binaerrechner from "@/components/simulationen/Binaerrechner";
@@ -27,7 +27,6 @@ import Dreiecke from "@/components/dreiecke/Dreiecke";
 import Kreis from "@/components/kreis/Kreis";
 import Koerper from "@/components/koerper/Koerper";
 import Stellenwert from "@/components/stellenwert/Stellenwert";
-import Farbmodelle from "@/components/farbmodelle/Farbmodelle";
 import Schriftlich from "@/components/schriftlich/Schriftlich";
 import Aehnlichkeit from "@/components/aehnlichkeit/Aehnlichkeit";
 import Lgs from "@/components/lgs/Lgs";
@@ -63,7 +62,7 @@ import Schichtenmodell from "@/components/schichten/Schichtenmodell";
 const TOOLS: { id: string; icon: string; label: string; node: ReactNode }[] = [
   { id: "waage", icon: "⚖️", label: "Gleichungswaage", node: <Gleichungswaage /> },
   { id: "abakus", icon: "🧮", label: "Abakus", node: <Abakus /> },
-  { id: "bildformate", icon: "🖼️", label: "Bildformate", node: <Bildformate /> },
+  { id: "bildformate", icon: "🖼️", label: "Digitale Bilder", node: <DigitaleBilder /> },
   { id: "vierecke", icon: "📐", label: "Vierecke", node: <Vierecke /> },
   { id: "geometrie", icon: "📏", label: "Geometrie", node: <Geometrie /> },
   { id: "binaer", icon: "◈", label: "Binär-Rechner", node: <Binaerrechner /> },
@@ -78,7 +77,6 @@ const TOOLS: { id: string; icon: string; label: string; node: ReactNode }[] = [
   { id: "kreis", icon: "⭕", label: "Kreis", node: <Kreis /> },
   { id: "koerper", icon: "🧊", label: "Körper", node: <Koerper /> },
   { id: "stellenwert", icon: "🔢", label: "Stellenwerttafeln", node: <Stellenwert /> },
-  { id: "farbmodelle", icon: "🎨", label: "Farbmodelle", node: <Farbmodelle /> },
   { id: "schriftlich", icon: "✏️", label: "Schriftliche Rechenverfahren", node: <Schriftlich /> },
   { id: "aehnlichkeit", icon: "🔍", label: "Ähnlichkeit und Maßstab", node: <Aehnlichkeit /> },
   { id: "lgs", icon: "🔀", label: "Lineare Gleichungssysteme", node: <Lgs /> },

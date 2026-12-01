@@ -159,7 +159,7 @@ CATALOG: list[CatalogTool] = [
     CatalogTool("schriftlich", "✏️ Schriftliche Rechenverfahren", "✏️", "simulationen", {
         "use": _cap(True, True),
     }),
-    CatalogTool("farbmodelle", "🎨 Farbmodelle", "🎨", "simulationen", {
+    CatalogTool("farbmodelle", "🎨 Farbmodelle (jetzt Blatt in Digitale Bilder)", "🎨", "simulationen", {
         "use": _cap(True, True),
     }),
     # Rechenregeln: eigenes Tempo, eigener QR, kein Host.
@@ -172,7 +172,7 @@ CATALOG: list[CatalogTool] = [
     CatalogTool("abacus", "🧮 Abakus", "🧮", "simulationen", {
         "use": _cap(True, True),
     }),
-    CatalogTool("bildformate", "🖼️ Bildformate", "🖼️", "simulationen", {
+    CatalogTool("bildformate", "🖼️ Digitale Bilder", "🖼️", "simulationen", {
         "use": _cap(True, True),
     }),
     CatalogTool("vierecke", "📐 Vierecke", "📐", "simulationen", {

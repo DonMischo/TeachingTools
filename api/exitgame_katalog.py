@@ -191,7 +191,7 @@ WERKZEUGE = {
     },
     "binaerrechner": {"name": "Binär-Rechner", "config": {"zahl": "Startzahl 0-255"}},
     "abacus": {"name": "Abakus", "config": {"reiter": "single|place"}},
-    "bildformate": {"name": "Bildformate", "config": {"reiter": "P1|P2|P3"}},
+    "bildformate": {"name": "Digitale Bilder", "config": {"reiter?": "pixel|farben|aufloesung|codieren|formate|bearbeiten|bildfunk|merkblatt|P1|P2|P3"}},
     "tippen": {"name": "10-Finger-Trainer", "config": {"reiter": "lektionen|wortregen|tastenjagd"}},
     "maus": {
         "name": "Maus-Führerschein",
@@ -220,7 +220,7 @@ WERKZEUGE = {
             "raetsel?": "bei raetsel: alles|punkte|schach|labyrinth|rundwege",
         },
     },
-    "farbmodelle": {"name": "Farbmodelle", "config": {"reiter?": "modelle|hexdez|spiel"}},
+    "farbmodelle": {"name": "Farbmodelle (Blatt Farben in Digitale Bilder)", "config": {"reiter?": "modelle|hexdez|spiel"}},
     "markieren": {"name": "Markieren & Bearbeiten", "config": {"reiter?": "techniken|challenge|quellen|beste|spick"}},
     "pcbau": {"name": "PC-Werkstatt", "config": {"reiter?": "bauen|erkennen|vergleich"}},
     "algo": {"name": "Algorithmen-Werkstatt", "config": {"reiter?": "automat|fluss|abenteuer"}},

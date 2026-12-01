@@ -36,7 +36,7 @@ const laden = (f: () => Promise<{ default: unknown }>): LazyExoticComponent<SimK
 export const SIM_STATIONEN: Record<string, { name: string; icon: string; Komponente: LazyExoticComponent<SimKomponente> }> = {
   gleichungswaage: { name: "Gleichungswaage", icon: "⚖️", Komponente: laden(() => import("@/components/waage/Gleichungswaage")) },
   abacus: { name: "Abakus", icon: "🧮", Komponente: laden(() => import("@/components/simulationen/Abakus")) },
-  bildformate: { name: "Bildformate", icon: "🖼️", Komponente: laden(() => import("@/components/simulationen/Bildformate")) },
+  bildformate: { name: "Digitale Bilder", icon: "🖼️", Komponente: laden(() => import("@/components/bilder/DigitaleBilder")) },
   vierecke: { name: "Vierecke", icon: "📐", Komponente: laden(() => import("@/components/simulationen/Vierecke")) },
   geometrie: { name: "Geometrie", icon: "📏", Komponente: laden(() => import("@/components/grundbegriffe/Geometrie")) },
   dreiecke: { name: "Dreiecke", icon: "△", Komponente: laden(() => import("@/components/dreiecke/Dreiecke")) },
@@ -67,7 +67,7 @@ export const SIM_STATIONEN: Record<string, { name: string; icon: string; Kompone
   prozent: { name: "Prozent- und Zinsrechnung", icon: "💯", Komponente: laden(() => import("@/components/prozent/Prozent")) },
   trigonometrie: { name: "Trigonometrie", icon: "🔺", Komponente: laden(() => import("@/components/trigonometrie/Trigonometrie")) },
   stellenwert: { name: "Stellenwerttafeln", icon: "🔢", Komponente: laden(() => import("@/components/stellenwert/Stellenwert")) },
-  farbmodelle: { name: "Farbmodelle", icon: "🎨", Komponente: laden(() => import("@/components/farbmodelle/Farbmodelle")) },
+  farbmodelle: { name: "Farbmodelle", icon: "🎨", Komponente: laden(() => import("@/components/bilder/FarbenStation")) },
   markieren: { name: "Markieren & Bearbeiten", icon: "🖍️", Komponente: laden(() => import("@/components/markieren/Markieren")) },
   pcbau: { name: "PC-Werkstatt", icon: "🪛", Komponente: laden(() => import("@/components/pcbau/PcWerkstatt")) },
   algo: { name: "Algorithmen-Werkstatt", icon: "🔀", Komponente: laden(() => import("@/components/algo/Algorithmen")) },
