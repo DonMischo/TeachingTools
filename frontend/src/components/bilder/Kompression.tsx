@@ -219,6 +219,11 @@ function Woerterbuch() {
           {k >= schritte.length && (
             <p className="text-sm mt-2">{text.length} Buchstaben → <b>{codes.length} Nummern</b>. Je öfter sich etwas wiederholt, desto mehr spart das Wörterbuch.</p>
           )}
+          {k >= schritte.length && (
+            <p className="text-xs text-muted mt-1">🤔 Warum steht ein langes Wort im Wörterbuch, wird aber nie benutzt? Das Wörterbuch lernt bei jedem Schritt
+              nur einen Buchstaben dazu und nimmt immer das längste Stück, das es schon kennt. Ein neues Wort kennt es erst, wenn die Stelle schon vorbei ist —
+              es lohnt sich erst bei langen Texten. Der Empfänger baut beim Auspacken dasselbe Wörterbuch nach, deshalb darf nur benutzt werden, was er schon kennt.</p>
+          )}
         </div>
       </div>
     </div>
