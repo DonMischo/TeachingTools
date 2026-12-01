@@ -66,6 +66,71 @@ export function freistellen(r: Raster, x: number, y: number, w: number, h: numbe
   return out;
 }
 
+export type Rahmen = { x: number; y: number; w: number; h: number };
+
+/** Ganzzahliger Rahmen, ins Bild geschnitten. */
+function rahmen(r: Raster, m: Rahmen) {
+  const x0 = Math.max(0, Math.round(m.x)), y0 = Math.max(0, Math.round(m.y));
+  return { x0, y0, x1: Math.min(r.w, Math.round(m.x + m.w)), y1: Math.min(r.h, Math.round(m.y + m.h)) };
+}
+
+/** »Ausschneiden - Markierung« (innen = true) bzw. »… außerhalb der Markierung«: mit der Hintergrundfarbe füllen. */
+export function ausschneiden(r: Raster, m: Rahmen, innen = true, farbe: Rgb = [255, 255, 255]): Raster {
+  const out = kopie(r), { x0, y0, x1, y1 } = rahmen(r, m);
+  for (let y = 0; y < r.h; y++) for (let x = 0; x < r.w; x++) {
+    if ((x >= x0 && x < x1 && y >= y0 && y < y1) !== innen) continue;
+    const i = (y * r.w + x) * 4;
+    out.d[i] = farbe[0]; out.d[i + 1] = farbe[1]; out.d[i + 2] = farbe[2];
+  }
+  return out;
+}
+
+/** »Einfügen«: ein kopiertes Stück an (x, y) setzen, über den Rand Ragendes fällt weg. */
+export function einfuegen(r: Raster, stueck: Raster, x: number, y: number): Raster {
+  const out = kopie(r), ox = Math.round(x), oy = Math.round(y);
+  for (let yy = 0; yy < stueck.h; yy++) for (let xx = 0; xx < stueck.w; xx++) {
+    const tx = ox + xx, ty = oy + yy;
+    if (tx < 0 || ty < 0 || tx >= r.w || ty >= r.h) continue;
+    const i = (yy * stueck.w + xx) * 4, o = (ty * r.w + tx) * 4;
+    out.d[o] = stueck.d[i]; out.d[o + 1] = stueck.d[i + 1]; out.d[o + 2] = stueck.d[i + 2];
+  }
+  return out;
+}
+
+/** »Auto-Korrektur«: je Farbkanal das dunkelste und hellste 0,5 % auf 0 und 255 strecken (Tonwertkorrektur). */
+export function autokorrektur(r: Raster): Raster {
+  const out = kopie(r), n = r.w * r.h, rand = Math.floor(n * 0.005);
+  for (let c = 0; c < 3; c++) {
+    const hist = new Array(256).fill(0);
+    for (let i = 0; i < n; i++) hist[r.d[i * 4 + c]]++;
+    let lo = 0, hi = 255, s = 0;
+    while (lo < 255 && (s += hist[lo]) <= rand) lo++;
+    s = 0;
+    while (hi > 0 && (s += hist[hi]) <= rand) hi--;
+    if (hi <= lo) continue;
+    for (let i = 0; i < n; i++) out.d[i * 4 + c] = ((r.d[i * 4 + c] - lo) * 255) / (hi - lo);
+  }
+  return out;
+}
+
+/** »Farbe ersetzen«: alle Pixel, die höchstens `toleranz` von `alt` entfernt sind, werden `neu`. */
+export function farbeErsetzen(r: Raster, alt: Rgb, neu: Rgb, toleranz: number): Raster {
+  const out = kopie(r);
+  for (let i = 0; i < r.w * r.h; i++) {
+    if (farbAbstand([r.d[i * 4], r.d[i * 4 + 1], r.d[i * 4 + 2]], alt) > toleranz) continue;
+    out.d[i * 4] = neu[0]; out.d[i * 4 + 1] = neu[1]; out.d[i * 4 + 2] = neu[2];
+  }
+  return out;
+}
+
+/** »Schärfen«: Kanten betonen (Pixel ×5 minus die vier Nachbarn). */
+export function schaerfen(r: Raster): Raster {
+  const out = kopie(r), p = (x: number, y: number, c: number) => r.d[(Math.min(r.h - 1, Math.max(0, y)) * r.w + Math.min(r.w - 1, Math.max(0, x))) * 4 + c];
+  for (let y = 0; y < r.h; y++) for (let x = 0; x < r.w; x++) for (let c = 0; c < 3; c++)
+    out.d[(y * r.w + x) * 4 + c] = 5 * p(x, y, c) - p(x - 1, y, c) - p(x + 1, y, c) - p(x, y - 1, c) - p(x, y + 1, c);
+  return out;
+}
+
 // ── Fälschungen ──────────────────────────────────────────────────────────────
 
 function farbton(c: Rgb | number[]): { h: number; s: number; v: number } {
@@ -122,7 +187,7 @@ function beauty(r: Raster): Raster {
 }
 
 /** Ein Aufkleber hineinkopiert: Pixi, 64 Pixel groß, unten rechts. */
-function einfuegen(r: Raster): Raster {
+function aufkleber(r: Raster): Raster {
   const out = kopie(r), p = pixi(64), x0 = r.w - 100, y0 = r.h - 96;
   for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) {
     const i = (y * 64 + x) * 4, o = ((y0 + y) * r.w + x0 + x) * 4;
@@ -157,7 +222,7 @@ export const FAELSCHUNGEN: Faelschung[] = [
   { id: "beauty", titel: "Beauty-Filter", machen: beauty,
     spur: "Die Haut ist glatt wie Plastik und heller — feine Schattierungen sind weg.",
     frage: "Beauty-Filter sind in vielen Apps automatisch an. Ist das noch ein echtes Foto von dir?" },
-  { id: "einfuegen", titel: "etwas hineinkopiert", machen: einfuegen,
+  { id: "einfuegen", titel: "etwas hineinkopiert", machen: aufkleber,
     spur: "Pixi passt nicht dazu: anderer Stil, harte Kanten, falsches Licht. Hineinkopiertes verrät sich oft an Rändern und Schatten.",
     frage: "Mit KI kann man heute Dinge hineinsetzen, die perfekt passen. Woran erkennst du dann noch etwas?" },
   { id: "filter", titel: "Farbfilter", machen: filter,

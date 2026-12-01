@@ -130,3 +130,40 @@ describe("Bearbeiten, Packen, Codieren", () => {
     expect(ausHex("ABC")).toBeNull();
   });
 });
+
+import { ausschneiden, autokorrektur, einfuegen, farbeErsetzen, schaerfen } from "@/lib/bilder/bearbeiten";
+
+describe("IrfanView-Befehle", () => {
+  it("Ausschneiden füllt die Markierung weiß, außerhalb füllt den Rest", () => {
+    const r = neuesRaster(4, 4, [10, 20, 30]);
+    const innen = ausschneiden(r, { x: 1, y: 1, w: 2, h: 2 });
+    expect([innen.d[(1 * 4 + 1) * 4], innen.d[0]]).toEqual([255, 10]);
+    const aussen = ausschneiden(r, { x: 1, y: 1, w: 2, h: 2 }, false);
+    expect([aussen.d[(1 * 4 + 1) * 4], aussen.d[0]]).toEqual([10, 255]);
+  });
+
+  it("Einfügen setzt das Stück an die Ecke und schneidet am Rand ab", () => {
+    const r = einfuegen(neuesRaster(4, 4), neuesRaster(3, 3, [1, 2, 3]), 2, 2);
+    expect(r.d[(2 * 4 + 2) * 4]).toBe(1);
+    expect(r.d[(3 * 4 + 3) * 4]).toBe(1);
+    expect(r.d[0]).toBe(255);
+  });
+
+  it("Auto-Korrektur streckt ein flaues Bild auf 0 bis 255", () => {
+    const r = neuesRaster(1, 10); verlauf(r, [100, 100, 100], [150, 150, 150]);
+    const k = autokorrektur(r);
+    expect(k.d[0]).toBe(0);
+    expect(k.d[9 * 4]).toBe(255);
+  });
+
+  it("Farbe ersetzen nimmt mit Toleranz ähnliche Töne mit", () => {
+    const r = neuesRaster(2, 1, [200, 0, 0]); r.d[4] = 180;
+    expect(farbeErsetzen(r, [200, 0, 0], [0, 0, 255], 0).d[4]).toBe(180);
+    expect(farbeErsetzen(r, [200, 0, 0], [0, 0, 255], 30).d[4]).toBe(0);
+  });
+
+  it("Schärfen lässt Flächen gleich", () => {
+    const r = neuesRaster(3, 3, [100, 100, 100]);
+    expect(Array.from(schaerfen(r).d)).toEqual(Array.from(r.d));
+  });
+});
