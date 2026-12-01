@@ -65,6 +65,7 @@ const RENNEN = {
   code: "RACE01",
   title: "Runde 1",
   text: "die zeit ist um",
+  modus: "text",
   status: "lobby",
   allow_guests: true,
   teilnehmer: [],
@@ -138,6 +139,15 @@ describe("Wettschreiben — Beitritt", () => {
     expect(await screen.findByText(/schon gelaufen/)).toBeInTheDocument();
   });
 
+  it("fragt nicht noch einmal nach dem Namen, wenn er im Playhub schon stand", async () => {
+    localStorage.setItem("hp_play_RACE01", JSON.stringify({ name: "Bo", avatar: "fox" }));
+    await zeigen();
+    await waitFor(() => expect(rennenBeitreten).toHaveBeenCalledWith("RACE01", "Bo", "gast-token"));
+    expect(guestJoin).toHaveBeenCalledTimes(1);
+    expect(screen.queryByPlaceholderText("Dein Name")).not.toBeInTheDocument();
+    expect(localStorage.getItem("hp_play_RACE01")).toBeNull();
+  });
+
   it("blockt hart, wenn das Gastfenster abgelaufen ist", async () => {
     abgelaufen = true;
     await zeigen();
@@ -165,5 +175,25 @@ describe("Wettschreiben — angemeldet", () => {
     expect(screen.getByText(/Gleich geht es los/)).toBeInTheDocument();
     // In der Lobby ist noch keine Stelle markiert — getippt wird erst nach dem Start.
     expect(document.querySelector("[data-aktuell]")).toBeNull();
+  });
+});
+
+describe("Wettschreiben — Wortregen", () => {
+  beforeEach(() => {
+    angemeldet = { role: "student", name: "Ada" };
+    rennenLesen.mockResolvedValue({ ...RENNEN, modus: "wortregen", text: "haus maus baum" });
+  });
+
+  it("zeigt den Wortregen statt des Renntextes und wartet auf die Lehrkraft", async () => {
+    const user = userEvent.setup();
+    await zeigen();
+    await user.type(await screen.findByPlaceholderText("Dein Name"), "Ada");
+    await user.click(screen.getByRole("button", { name: /Beitreten/ }));
+
+    expect(await screen.findByLabelText(/Wortregen — fallende Wörter/)).toBeInTheDocument();
+    expect(screen.getByText(/es regnen die 3 Wörter/)).toBeInTheDocument();
+    // Start gibt die Lehrkraft — kein eigener »Los«-Knopf.
+    expect(screen.queryByRole("button", { name: /Los/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("textbox", { name: "Renntext tippen" })).not.toBeInTheDocument();
   });
 });

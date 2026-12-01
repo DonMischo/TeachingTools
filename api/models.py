@@ -2335,6 +2335,9 @@ class WettschreibenSession(Base):
     code: Mapped[str] = mapped_column(String(8), unique=True, index=True, nullable=False)
     title: Mapped[str] = mapped_column(String(200), nullable=False)
     text: Mapped[str] = mapped_column(Text, nullable=False)
+    # »text«: alle tippen `text` ab. »wortregen«: `text` ist der Wortvorrat,
+    # aus dem bei allen dieselben Wörter in derselben Folge regnen.
+    modus: Mapped[str] = mapped_column(String(20), nullable=False, server_default="text", default="text")
     # lobby → laeuft → fertig
     status: Mapped[str] = mapped_column(String(20), nullable=False, server_default="lobby")
     allow_guests: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="0")

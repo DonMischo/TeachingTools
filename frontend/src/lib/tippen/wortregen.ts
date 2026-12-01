@@ -138,3 +138,34 @@ export function stufe(laufzeitMs: number) {
     abstandMs: Math.max(900, 2600 - minuten * 900), // Zeit bis zum nächsten Wort
   };
 }
+
+/**
+ * Der Wortvorrat fürs Wettschreiben im Wortregen: die Wörter eines Textes,
+ * ohne Satzzeichen am Rand und ohne Dubletten. Groß/klein bleibt stehen —
+ * es ist der Text, den die Lehrkraft gewählt hat.
+ */
+export function wortvorrat(text: string): string[] {
+  const woerter = text
+    .split(/\s+/)
+    .map(w => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ""))
+    .filter(w => w.length > 0);
+  return [...new Set(woerter)];
+}
+
+/**
+ * Zufall, der bei allen Mitspielern gleich läuft: derselbe Rennen-Code ergibt
+ * dieselben Wörter an denselben Stellen. Mulberry32, angestoßen von FNV-1a
+ * über den Code.
+ */
+export function zufallAus(seed: string): () => number {
+  let h = 0x811c9dc5;
+  for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 0x01000193) >>> 0;
+  let a = h;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}

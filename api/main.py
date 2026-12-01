@@ -461,6 +461,7 @@ def _run_migrations(db_engine):
         "ALTER TABLE lueckentext_sessions ADD COLUMN IF NOT EXISTS guests_opened_at TIMESTAMPTZ",
         "ALTER TABLE schreibraum_rooms ADD COLUMN IF NOT EXISTS guests_opened_at TIMESTAMPTZ",
         "ALTER TABLE wettschreiben_sessions ADD COLUMN IF NOT EXISTS guests_opened_at TIMESTAMPTZ",
+        "ALTER TABLE wettschreiben_sessions ADD COLUMN IF NOT EXISTS modus VARCHAR(20) NOT NULL DEFAULT 'text'",
         "ALTER TABLE tool_sessions ADD COLUMN IF NOT EXISTS guests_opened_at TIMESTAMPTZ",
         "ALTER TABLE tool_sessions ADD COLUMN IF NOT EXISTS settings JSON NOT NULL DEFAULT '{}'",
         # Challenge-Sitzungen je Klasse bzw. Kurs/WPF/A-B-Gruppe

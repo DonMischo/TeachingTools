@@ -10,9 +10,10 @@
  */
 import { useCallback, useEffect, useState } from "react";
 import { useAvailability } from "@/hooks/useAvailability";
-import { api, type WettschreibenRennen } from "@/lib/api";
+import { api, type WettschreibenRennen, type WettschreibenModus } from "@/lib/api";
 import { useLiveSocket } from "@/hooks/useLiveSocket";
 import { type Lektion } from "@/lib/tippen/lektionen";
+import { wortvorrat } from "@/lib/tippen/wortregen";
 import { JoinQR } from "@/components/JoinQR";
 import { GuestAccessToggle } from "@/components/GuestAccessToggle";
 import { useLanUrl } from "@/hooks/useLanUrl";
@@ -23,6 +24,7 @@ const SPEICHER = "hp_wettschreiben_code";
 export default function Wettschreiben({ texte }: { texte: Lektion[] }) {
   const { can, ready } = useAvailability();
   const [auswahl, setAuswahl] = useState(0);
+  const [modus, setModus] = useState<WettschreibenModus>("text");
   const [rennen, setRennen] = useState<WettschreibenRennen | null>(null);
   const [laeufer, setLaeufer] = useState<Laeufer[]>([]);
   const [fehler, setFehler] = useState<string | null>(null);
@@ -50,7 +52,11 @@ export default function Wettschreiben({ texte }: { texte: Lektion[] }) {
     setLaedt(true);
     setFehler(null);
     try {
-      const neu = await api.wettschreiben.anlegen(texte[auswahl].titel, texte[auswahl].text);
+      const { titel, text } = texte[auswahl];
+      // Im Wortregen regnen die Wörter des Textes — als Vorrat, nicht als Folge.
+      const vorrat = modus === "wortregen" ? wortvorrat(text).join(" ") : text;
+      if (!vorrat) throw new Error("In diesem Text stehen keine Wörter.");
+      const neu = await api.wettschreiben.anlegen(titel, vorrat, modus);
       localStorage.setItem(SPEICHER, neu.code);
       setRennen(neu);
       setLaeufer([]);
@@ -59,7 +65,7 @@ export default function Wettschreiben({ texte }: { texte: Lektion[] }) {
     } finally {
       setLaedt(false);
     }
-  }, [texte, auswahl]);
+  }, [texte, auswahl, modus]);
 
   async function starten() {
     if (!rennen) return;
@@ -107,8 +113,26 @@ export default function Wettschreiben({ texte }: { texte: Lektion[] }) {
           <div className="text-lg font-black">🏁 Wettschreiben</div>
           <p className="text-sm text-muted mt-1 max-w-lg">
             Alle tippen denselben Text, die Balken laufen nebeneinander. Du legst das Rennen an,
-            teilst Code oder QR und startest, wenn alle da sind.
+            teilst Code oder QR und startest, wenn alle da sind. Im Wortregen fallen bei allen
+            dieselben Wörter aus dem Text, es zählen die Punkte, bis die Leben weg sind.
           </p>
+        </div>
+
+        <div role="radiogroup" aria-label="Art des Rennens" className="flex flex-wrap gap-2">
+          {([["text", "⌨️ Text abtippen"], ["wortregen", "🌧️ Wortregen"]] as const).map(([id, label]) => (
+            <button
+              key={id}
+              role="radio"
+              aria-checked={modus === id}
+              onClick={() => setModus(id)}
+              className={
+                "text-sm rounded-lg px-3 py-1.5 border transition-colors " +
+                (modus === id ? "border-accent text-accent font-bold" : "border-line hover:border-accent")
+              }
+            >
+              {label}
+            </button>
+          ))}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -119,7 +143,9 @@ export default function Wettschreiben({ texte }: { texte: Lektion[] }) {
             className="text-sm bg-page border border-line rounded-lg px-3 py-1.5"
           >
             {texte.map((t, i) => (
-              <option key={t.id} value={i}>{t.titel} ({t.text.length} Zeichen)</option>
+              <option key={t.id} value={i}>
+                {t.titel} ({modus === "wortregen" ? `${wortvorrat(t.text).length} Wörter` : `${t.text.length} Zeichen`})
+              </option>
             ))}
           </select>
           <button
@@ -137,6 +163,7 @@ export default function Wettschreiben({ texte }: { texte: Lektion[] }) {
   }
 
   const imZiel = laeufer.filter(l => l.dauer_ms !== null).length;
+  const regen = rennen.modus === "wortregen";
 
   return (
     <div className="card flex flex-col gap-4 p-5">
@@ -146,7 +173,9 @@ export default function Wettschreiben({ texte }: { texte: Lektion[] }) {
           <span className="text-xs uppercase tracking-widest text-muted">Code</span>
           <span className="text-3xl font-black tracking-[0.2em] text-accent">{rennen.code}</span>
           <span className="text-sm text-muted">
-            {rennen.title} · {rennen.text.length} Zeichen
+            {regen
+              ? `🌧️ Wortregen · ${rennen.title} · ${wortvorrat(rennen.text).length} Wörter`
+              : `${rennen.title} · ${rennen.text.length} Zeichen`}
           </span>
           <GuestAccessToggle tool="wettschreiben" code={rennen.code} />
         </div>
@@ -180,7 +209,7 @@ export default function Wettschreiben({ texte }: { texte: Lektion[] }) {
           )}
           <span className="text-xs text-muted">
             {rennen.status === "lobby" && `${laeufer.length} warten`}
-            {rennen.status === "laeuft" && `${imZiel} von ${laeufer.length} im Ziel`}
+            {rennen.status === "laeuft" && `${imZiel} von ${laeufer.length} ${regen ? "raus" : "im Ziel"}`}
             {rennen.status === "fertig" && "gelaufen"}
           </span>
         </div>
@@ -188,7 +217,7 @@ export default function Wettschreiben({ texte }: { texte: Lektion[] }) {
 
       {fehler && <p className="text-sm text-bad">{fehler}</p>}
 
-      <Rennbahn laeufer={laeufer} laenge={rennen.text.length} />
+      <Rennbahn laeufer={laeufer} laenge={rennen.text.length} punkte={regen} />
     </div>
   );
 }

@@ -103,7 +103,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 
 **[Informatik](https://github.com/DonMischo/TeachingTools/wiki/Sim-Informatik)**
 
-- **Tippen** — 10-Finger-Trainer mit Fehlersperre und Klassenrennen
+- **Tippen** — 10-Finger-Trainer mit Fehlersperre und Klassenrennen (Text oder Wortregen)
 - **Maus-Führerschein** — PC-Grundkurs auf nachgebautem Windows, Ubuntu, macOS und Handy
 - **Markieren und Bearbeiten** — Textbearbeitung und Tastenkürzel, Quellen fürs Referat
 - **PC-Werkstatt** — PC, 386er und Raspberry Pi zusammenbauen, Handy zerlegen

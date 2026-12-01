@@ -29,18 +29,52 @@ export function Rennbahn({
   laeufer,
   laenge,
   ich,
+  punkte = false,
 }: {
   laeufer: Laeufer[];
   /** Zeichenzahl des Textes — das Ziel. */
   laenge: number;
   /** Eigene Teilnehmernummer, falls man selbst mitschreibt. */
   ich?: number | null;
+  /** Wortregen: `pos` sind Punkte, der Balken misst am Besten, »fertig« heißt ausgeschieden. */
+  punkte?: boolean;
 }) {
   if (laeufer.length === 0) {
     return (
       <p className="text-sm text-muted text-center py-6">
         Noch niemand da. Der Code oben führt hierher.
       </p>
+    );
+  }
+
+  if (punkte) {
+    const bester = Math.max(1, ...laeufer.map(l => l.pos));
+    return (
+      <ol className="flex flex-col gap-2">
+        {laeufer.map((l, i) => {
+          const raus = l.dauer_ms !== null;
+          const selbst = ich != null && l.id === ich;
+          return (
+            <li key={l.id} data-laeufer={l.id} className="flex items-center gap-3">
+              <span className="w-6 text-sm tabular-nums text-muted text-right">{i + 1}.</span>
+              <span className={"w-28 sm:w-36 truncate text-sm " + (selbst ? "font-black text-accent" : "")}>
+                {l.name}
+              </span>
+              <div className="flex-1 h-4 rounded-full bg-line overflow-hidden relative">
+                <div
+                  className="h-full transition-[width] duration-200"
+                  style={{
+                    width: `${(l.pos / bester) * 100}%`,
+                    background: selbst ? "var(--accent)" : raus ? "var(--text-muted)" : "var(--green)",
+                  }}
+                />
+              </div>
+              <span className="w-16 text-xs tabular-nums text-right font-bold">{l.pos} P</span>
+              <span className="w-16 text-xs text-right text-muted">{raus ? "raus" : "im Regen"}</span>
+            </li>
+          );
+        })}
+      </ol>
     );
   }
 

@@ -278,3 +278,63 @@ def test_start_wird_vom_server_gesendet(client, teacher_token, monkeypatch):
     assert (code, {"typ": "start"}) in gesendet
     client.post(f"/api/wettschreiben/{code}/ende", headers=auth(teacher_token))
     assert any(m.get("status") == "fertig" for _, m in gesendet)
+
+
+# ── Wortregen als Rennen ───────────────────────────────────────────────────
+
+def test_wortregen_rennen_merkt_sich_den_modus(client, teacher_token):
+    r = client.post("/api/wettschreiben",
+                    json={"title": "Regen", "text": "haus maus baum", "modus": "wortregen"},
+                    headers=auth(teacher_token))
+    assert r.status_code == 201, r.text
+    assert r.json()["modus"] == "wortregen"
+    assert _rennen(client, teacher_token)["modus"] == "text"
+
+
+def test_unbekannter_modus_wird_abgelehnt(client, teacher_token):
+    r = client.post("/api/wettschreiben", json={"title": "X", "text": TEXT, "modus": "quatsch"},
+                    headers=auth(teacher_token))
+    assert r.status_code == 422
+
+
+def test_wortregen_rangliste_nach_punkten():
+    """Im Wortregen zählen die Punkte — wer noch spielt, steht zwischen den Ausgeschiedenen."""
+    wettschreiben._stand["W"] = {
+        1: {"name": "Raus", "pos": 40, "anschlaege": 50, "fehler": 2, "dauer_ms": 30000},
+        2: {"name": "Spielt", "pos": 90, "anschlaege": 95, "fehler": 1, "dauer_ms": None},
+        3: {"name": "Vorn", "pos": 120, "anschlaege": 130, "fehler": 9, "dauer_ms": 60000},
+    }
+    liste = wettschreiben._rangliste("W", "wortregen")
+    assert [d["name"] for d in liste] == ["Vorn", "Spielt", "Raus"]
+    assert [d["wertung"] for d in liste] == [120, None, 40]
+
+
+def test_wortregen_punkte_ueber_textlaenge_und_ende_erst_bei_vorbei(client, db, teacher, teacher_token):
+    r = client.post("/api/wettschreiben",
+                    json={"title": "Regen", "text": "haus maus", "modus": "wortregen"},
+                    headers=auth(teacher_token))
+    code = r.json()["code"]
+    client.cookies.clear()
+    token = create_guest_token(code, "Bo")
+    tid = client.post(f"/api/wettschreiben/{code}/join", json={"name": "Bo"},
+                      headers=gast(token)).json()["teilnehmer_id"]
+
+    async def lauf():
+        async with connect_ws(app, _scope(code, [], spieler_query(tid, token))) as spieler:
+            await spieler.receive_json()
+            await spieler.receive_json()
+            # Mehr Punkte als der Vorrat Zeichen hat — und noch nicht vorbei.
+            await spieler.send_json({"typ": "fortschritt", "pos": 50, "anschlaege": 52,
+                                     "fehler": 2, "dauer_ms": 9000})
+            stand = await spieler.receive_json()
+            assert stand["teilnehmer"][0]["pos"] == 50
+            assert stand["teilnehmer"][0]["dauer_ms"] is None
+            await spieler.send_json({"typ": "fortschritt", "pos": 60, "anschlaege": 63,
+                                     "fehler": 3, "dauer_ms": 11000, "vorbei": True})
+            stand = await spieler.receive_json()
+            assert stand["teilnehmer"][0]["wertung"] == 60
+
+    asyncio.run(lauf())
+
+    t = db.query(WettschreibenSession).filter_by(code=code).first().teilnehmer[0]
+    assert (t.pos, t.dauer_ms) == (60, 11000)

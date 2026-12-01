@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   starteRegen, spawn, schritt, tippe, vorbei, naechstesZeichen, stufe, LEBEN_START,
+  wortvorrat, zufallAus,
 } from "@/lib/tippen/wortregen";
 import {
   starteJagd, jagdStart, jagdTreffer, jagdVorbei, jagdZiel, langsamste, schnitt, zieleFuer,
@@ -187,5 +188,19 @@ describe("Zeichenvorrat", () => {
     const zwei = zeichenBis(1);
     expect([...LEKTIONEN[1].neueZeichen].every(c => zwei.includes(c))).toBe(true);
     expect(zwei).not.toContain("q"); // kommt erst in Lektion 4
+  });
+});
+
+describe("Wortregen im Wettschreiben", () => {
+  it("macht aus einem Text einen Vorrat ohne Satzzeichen und Dubletten", () => {
+    expect(wortvorrat("Der Hund, der Hund bellt. »Wau!«")).toEqual(["Der", "Hund", "der", "bellt", "Wau"]);
+  });
+
+  it("würfelt bei gleichem Code für alle dieselbe Folge", () => {
+    const a = zufallAus("ABC123"), b = zufallAus("ABC123"), c = zufallAus("XYZ999");
+    const folgeA = [a(), a(), a()];
+    expect([b(), b(), b()]).toEqual(folgeA);
+    expect([c(), c(), c()]).not.toEqual(folgeA);
+    expect(folgeA.every(x => x >= 0 && x < 1)).toBe(true);
   });
 });

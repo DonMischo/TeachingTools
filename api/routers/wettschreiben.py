@@ -8,11 +8,16 @@ WebSocket und liegt in `_stand` im Speicher; erst wer ins Ziel kommt (oder das
 Rennen beendet vorfindet), bekommt sein Ergebnis in die Zeile geschrieben.
 Sonst schriebe eine Klasse von dreissig Kindern bei jedem Anschlag in SQLite.
 
+Zwei Modi: »text« (alle tippen denselben Text, Ziel ist sein Ende) und
+»wortregen« (aus `text` als Wortvorrat regnen bei allen dieselben Wörter;
+`pos` sind dann die Punkte, und »im Ziel« ist, wer alle Leben verloren hat).
+
 Folge davon, bewusst in Kauf genommen: Stürzt der Server mitten im Rennen ab,
 sind die Zwischenstände weg. Ein Rennen dauert eine Minute — das ist zu
 verschmerzen.
 """
 from datetime import datetime, timezone
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, WebSocket, WebSocketDisconnect
 from pydantic import BaseModel, Field
@@ -36,6 +41,8 @@ mgr = RoomManager()
 _stand: dict[str, dict[int, dict]] = {}
 
 MAX_TEXT = 5000
+# Wortregen: Punkte sind Zeichen gefangener Wörter — mehr schafft niemand in einer Stunde.
+MAX_PUNKTE = 100_000
 
 
 # ── Schemata ────────────────────────────────────────────────────────────────
@@ -43,6 +50,7 @@ MAX_TEXT = 5000
 class RennenIn(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     text: str = Field(min_length=1)
+    modus: Literal["text", "wortregen"] = "text"
 
 
 class TeilnehmerOut(BaseModel):
@@ -58,6 +66,7 @@ class RennenOut(BaseModel):
     code: str
     title: str
     text: str
+    modus: str
     status: str
     allow_guests: bool
     teilnehmer: list[TeilnehmerOut]
@@ -98,7 +107,7 @@ def _to_out(s: WettschreibenSession) -> RennenOut:
             fehler=live["fehler"] if live else t.fehler,
             dauer_ms=(live or {}).get("dauer_ms", t.dauer_ms),
         ))
-    return RennenOut(code=s.code, title=s.title, text=s.text, status=s.status,
+    return RennenOut(code=s.code, title=s.title, text=s.text, modus=s.modus, status=s.status,
                      allow_guests=s.allow_guests, teilnehmer=teilnehmer)
 
 
@@ -116,8 +125,15 @@ def wertung(pos: int, anschlaege: int, fehler: int, dauer_ms: int | None) -> flo
     return round(tempo * (1 - quote) ** 2, 1)
 
 
-def _rangliste(code: str) -> list[dict]:
-    """Wer im Ziel ist, zuerst — nach Wertung (Tempo × Sauberkeit); danach die Übrigen nach Fortschritt."""
+def _rangliste(code: str, modus: str = "text") -> list[dict]:
+    """Wer im Ziel ist, zuerst — nach Wertung (Tempo × Sauberkeit); danach die Übrigen nach Fortschritt.
+
+    Im Wortregen zählen nur die Punkte (`pos`), ob noch im Spiel oder schon raus.
+    """
+    if modus == "wortregen":
+        eintraege = [{"id": tid, **d, "wertung": d["pos"] if d.get("dauer_ms") is not None else None}
+                     for tid, d in _stand.get(code, {}).items()]
+        return sorted(eintraege, key=lambda d: -d["pos"])
     eintraege = [{"id": tid, **d, "wertung": wertung(d["pos"], d["anschlaege"], d["fehler"], d.get("dauer_ms"))}
                  for tid, d in _stand.get(code, {}).items()]
     def schluessel(d):
@@ -126,8 +142,8 @@ def _rangliste(code: str) -> list[dict]:
     return sorted(eintraege, key=schluessel)
 
 
-async def _sende_stand(code: str) -> None:
-    await mgr.broadcast(code, {"typ": "stand", "teilnehmer": _rangliste(code)})
+async def _sende_stand(code: str, modus: str = "text") -> None:
+    await mgr.broadcast(code, {"typ": "stand", "teilnehmer": _rangliste(code, modus)})
 
 
 # ── REST ────────────────────────────────────────────────────────────────────
@@ -144,6 +160,7 @@ def anlegen(body: RennenIn, db: Session = Depends(get_db),
         code=gen_code(db, WettschreibenSession),
         title=body.title.strip()[:200],
         text=body.text,
+        modus=body.modus,
         created_by=teacher.id,
     )
     db.add(s)
@@ -271,7 +288,7 @@ async def wettschreiben_ws(code: str, websocket: WebSocket, role: str = "student
         mgr.add_student(code, teilnehmer_id, websocket)
 
     await websocket.send_json({"typ": "status", "status": s.status, "text": s.text})
-    await _sende_stand(code)
+    await _sende_stand(code, s.modus)
 
     try:
         while True:
@@ -282,18 +299,21 @@ async def wettschreiben_ws(code: str, websocket: WebSocket, role: str = "student
             eintrag = _stand.setdefault(code, {}).setdefault(
                 teilnehmer_id, {"name": "", "pos": 0, "anschlaege": 0, "fehler": 0, "dauer_ms": None}
             )
-            eintrag["pos"] = max(0, min(int(nachricht.get("pos", 0)), len(s.text)))
+            wortregen = s.modus == "wortregen"
+            obergrenze = MAX_PUNKTE if wortregen else len(s.text)
+            eintrag["pos"] = max(0, min(int(nachricht.get("pos", 0)), obergrenze))
             eintrag["anschlaege"] = max(0, int(nachricht.get("anschlaege", 0)))
             eintrag["fehler"] = max(0, int(nachricht.get("fehler", 0)))
             if not eintrag["name"]:
                 mitglied = db.get(WettschreibenTeilnehmer, teilnehmer_id)
                 eintrag["name"] = mitglied.name if mitglied else "?"
 
-            if eintrag["pos"] >= len(s.text) and eintrag["dauer_ms"] is None:
+            im_ziel = bool(nachricht.get("vorbei")) if wortregen else eintrag["pos"] >= len(s.text)
+            if im_ziel and eintrag["dauer_ms"] is None:
                 eintrag["dauer_ms"] = max(0, int(nachricht.get("dauer_ms", 0)))
                 _schreibe_ergebnis(db, teilnehmer_id, eintrag)
 
-            await _sende_stand(code)
+            await _sende_stand(code, s.modus)
     except WebSocketDisconnect:
         pass
     finally:

@@ -1398,10 +1398,13 @@ export type WettschreibenTeilnehmer = {
   fehler: number;
   dauer_ms: number | null;
 };
+export type WettschreibenModus = "text" | "wortregen";
 export type WettschreibenRennen = {
   code: string;
   title: string;
   text: string;
+  /** text: alle tippen `text` ab · wortregen: `text` ist der Wortvorrat, `pos` sind Punkte */
+  modus: WettschreibenModus;
   /** lobby | laeuft | fertig */
   status: string;
   allow_guests: boolean;
@@ -2164,8 +2167,8 @@ export const api = {
 
   // Tipp-Rennen (siehe api/routers/wettschreiben.py)
   wettschreiben: {
-    anlegen: (title: string, text: string) =>
-      apiFetch<WettschreibenRennen>("wettschreiben", { method: "POST", body: JSON.stringify({ title, text }) }),
+    anlegen: (title: string, text: string, modus: WettschreibenModus = "text") =>
+      apiFetch<WettschreibenRennen>("wettschreiben", { method: "POST", body: JSON.stringify({ title, text, modus }) }),
     lesen: (code: string, guestToken?: string | null) =>
       apiFetch<WettschreibenRennen>(`wettschreiben/${encodeURIComponent(code)}`, {
         headers: guestToken ? { Authorization: `Bearer ${guestToken}` } : undefined,

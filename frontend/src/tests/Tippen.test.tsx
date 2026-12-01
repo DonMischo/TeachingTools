@@ -331,6 +331,25 @@ describe("Wettschreiben im Werkzeug", () => {
     // Der Renntext kommt aus demselben Material wie die Lektionen.
     expect(screen.getByLabelText("Text für das Rennen")).toBeInTheDocument();
   });
+
+  it("legt im Wortregen den Wortvorrat des Textes an", async () => {
+    vi.spyOn(api.tipptexte, "list").mockResolvedValue([]);
+    const anlegen = vi.spyOn(api.wettschreiben, "anlegen").mockResolvedValue({
+      code: "REGEN1", title: "T", text: "a b", modus: "wortregen", status: "lobby",
+      allow_guests: false, teilnehmer: [],
+    });
+    renderWithProviders(<Tippen verwaltung />);
+    fireEvent.click(screen.getByRole("tab", { name: /Wettschreiben/ }));
+    fireEvent.click(await screen.findByRole("radio", { name: /Wortregen/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Rennen anlegen/ }));
+
+    await waitFor(() => expect(anlegen).toHaveBeenCalled());
+    const [, vorrat, modus] = anlegen.mock.calls[0];
+    expect(modus).toBe("wortregen");
+    // Keine Dubletten im Vorrat.
+    const woerter = vorrat.split(" ");
+    expect(new Set(woerter).size).toBe(woerter.length);
+  });
 });
 
 describe("Bestenliste", () => {

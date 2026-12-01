@@ -10,11 +10,12 @@
  * Rechnung im Entwicklungsmodus doppelt ausführen. Gerendert wird über einen
  * schlichten Bildzähler.
  */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LEKTIONEN, zeichenBis } from "@/lib/tippen/lektionen";
 import { nachschub } from "@/lib/tippen/woerter";
 import {
-  starteRegen, spawn, schritt, tippe, vorbei, naechstesZeichen, stufe, LEBEN_START,
+  starteRegen, spawn, schritt, tippe, vorbei, naechstesZeichen, stufe, zufallAus, LEBEN_START,
+  type Regen,
 } from "@/lib/tippen/wortregen";
 import { zeichenZuTaste } from "@/lib/tippen/layout";
 import { useTippEingabe } from "@/hooks/useTippEingabe";
@@ -23,11 +24,24 @@ import { Wert, Klickhinweis } from "@/components/tippen/Wert";
 
 type Phase = "bereit" | "laeuft" | "vorbei";
 
+/**
+ * Im Wettschreiben: die Lehrkraft startet und beendet, der Zufall hängt am
+ * Rennen-Code (alle bekommen dieselben Wörter), und jeder neue Stand geht an
+ * die Seite, die ihn gedrosselt an den Server meldet.
+ */
+export type WortregenRennen = {
+  seed: string;
+  /** lobby | laeuft | fertig */
+  status: string;
+  onStand: (r: Regen) => void;
+};
+
 export default function Wortregen({
   zeigeFinger,
   woerter,
   quelle,
   onErgebnis,
+  rennen,
 }: {
   zeigeFinger: boolean;
   /** Eigene Wortliste aus hochgeladenem Material; sonst die Lektionswörter. */
@@ -35,6 +49,7 @@ export default function Wortregen({
   /** Name der Sammlung, aus der die Wörter kommen. */
   quelle?: string;
   onErgebnis?: (e: { wert: number; anschlaege: number; fehler: number; dauer_ms: number; kontext: string }) => void;
+  rennen?: WortregenRennen;
 }) {
   const [bisLektion, setBisLektion] = useState(LEKTIONEN.length - 1);
   const [phase, setPhase] = useState<Phase>("bereit");
@@ -45,6 +60,10 @@ export default function Wortregen({
   // Die Bildschleife hängt nicht am Prop-Wechsel — der Melder wandert über ein Ref hinein.
   const onErgebnisRef = useRef(onErgebnis);
   useEffect(() => { onErgebnisRef.current = onErgebnis; }, [onErgebnis]);
+  const onStandRef = useRef(rennen?.onStand);
+  useEffect(() => { onStandRef.current = rennen?.onStand; }, [rennen?.onStand]);
+  const seed = rennen?.seed;
+  const zufall = useMemo(() => (seed ? zufallAus(seed) : Math.random), [seed]);
 
   const eigeneWoerter = woerter && woerter.length > 0 ? woerter : undefined;
   const erlaubt = zeichenBis(bisLektion);
@@ -52,6 +71,7 @@ export default function Wortregen({
   const anschlag = useCallback((zeichen: string) => {
     if (vorbei(regenRef.current)) return;
     regenRef.current = tippe(regenRef.current, zeichen);
+    onStandRef.current?.(regenRef.current);
     setBild(b => b + 1);
   }, []);
 
@@ -76,12 +96,13 @@ export default function Wortregen({
       if (uhrRef.current.seitSpawn >= abstandMs) {
         uhrRef.current.seitSpawn = 0;
         const wort = eigeneWoerter
-          ? eigeneWoerter[Math.floor(Math.random() * eigeneWoerter.length)]
-          : nachschub(erlaubt, Math.random);
-        next = spawn(next, wort, 0.05 + Math.random() * 0.7);
+          ? eigeneWoerter[Math.floor(zufall() * eigeneWoerter.length)]
+          : nachschub(erlaubt, zufall);
+        next = spawn(next, wort, 0.05 + zufall() * 0.7);
       }
 
       regenRef.current = next;
+      onStandRef.current?.(next);
       setBild(b => b + 1);
 
       if (vorbei(next)) {
@@ -98,13 +119,20 @@ export default function Wortregen({
 
     raf = requestAnimationFrame(bild);
     return () => cancelAnimationFrame(raf);
-  }, [phase, erlaubt, eigeneWoerter]);
+  }, [phase, erlaubt, eigeneWoerter, zufall]);
 
   function starten() {
     regenRef.current = starteRegen();
     setPhase("laeuft");
     fokussieren();
   }
+
+  // Im Rennen gibt die Lehrkraft Start und Ende vor.
+  const rennStatus = rennen?.status;
+  useEffect(() => {
+    if (rennStatus === "laeuft" && phase === "bereit") starten();
+    if (rennStatus === "fertig" && phase === "laeuft") setPhase("vorbei");
+  }, [rennStatus, phase]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   const r = regenRef.current;
   const soll = naechstesZeichen(r);
@@ -175,12 +203,16 @@ export default function Wortregen({
               Tippe ein fallendes Wort, bevor es unten ankommt. Ein begonnenes Wort bleibt dran,
               bis es fertig ist. Drei Wörter dürfen durchkommen.
             </p>
-            <button
-              onClick={starten}
-              className="border border-accent text-accent rounded-lg px-4 py-2 text-sm font-bold"
-            >
-              ▶ Los
-            </button>
+            {rennen ? (
+              <p className="text-sm font-bold">Gleich geht es los — Finger auf die Grundstellung.</p>
+            ) : (
+              <button
+                onClick={starten}
+                className="border border-accent text-accent rounded-lg px-4 py-2 text-sm font-bold"
+              >
+                ▶ Los
+              </button>
+            )}
           </div>
         )}
 
@@ -192,12 +224,14 @@ export default function Wortregen({
               {r.gefangen} Wörter gefangen, {r.verpasst} durchgelassen,{" "}
               {Math.round(fehlerquote * 100)} % Fehler.
             </div>
-            <button
-              onClick={starten}
-              className="border border-accent text-accent rounded-lg px-4 py-2 text-sm font-bold"
-            >
-              ↺ Nochmal
-            </button>
+            {!rennen && (
+              <button
+                onClick={starten}
+                className="border border-accent text-accent rounded-lg px-4 py-2 text-sm font-bold"
+              >
+                ↺ Nochmal
+              </button>
+            )}
           </div>
         )}
 

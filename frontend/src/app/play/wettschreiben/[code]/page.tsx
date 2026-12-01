@@ -10,12 +10,13 @@
  * hundert Nachrichten je Sekunde beschäftigt, von denen jede an alle
  * zurückgespiegelt würde. Ein Viertelsekundentakt reicht fürs Auge.
  */
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { api, type WettschreibenRennen } from "@/lib/api";
 import { useLiveSocket } from "@/hooks/useLiveSocket";
 import { useAuth } from "@/contexts/AuthContext";
 import { useGuestSession } from "@/hooks/useGuestSession";
+import { useHubIdentity } from "@/hooks/useHubIdentity";
 import { useTippEingabe } from "@/hooks/useTippEingabe";
 import { GuestExpired } from "@/components/GuestExpired";
 import { PlayerIdentityForm } from "@/components/PlayerIdentityForm";
@@ -24,6 +25,8 @@ import { zeichenZuTaste } from "@/lib/tippen/layout";
 import { Tastatur } from "@/components/tippen/Tastatur";
 import { Wert, Klickhinweis } from "@/components/tippen/Wert";
 import { Rennbahn, type Laeufer } from "@/components/tippen/Rennbahn";
+import Wortregen from "@/components/tippen/Wortregen";
+import { wortvorrat, vorbei, type Regen } from "@/lib/tippen/wortregen";
 
 const TAKT_MS = 250;
 
@@ -57,6 +60,11 @@ export default function WettschreibenPlayPage() {
   const [verfehlt, setVerfehlt] = useState(false);
 
   const standRef = useRef(stand);
+  // Wortregen: der letzte Spielstand, den der Takt unten meldet.
+  const regenRef = useRef<Regen | null>(null);
+  const onRegenStand = useCallback((r: Regen) => { regenRef.current = r; }, []);
+  const regenText = rennen?.modus === "wortregen" ? rennen.text : null;
+  const regenWoerter = useMemo(() => (regenText ? wortvorrat(regenText) : []), [regenText]);
   const gesendetRef = useRef("");
   const statusRef = useRef(status);
   statusRef.current = status;
@@ -133,18 +141,19 @@ export default function WettschreibenPlayPage() {
   useEffect(() => {
     if (teilnehmerId === null) return;
     const id = setInterval(() => {
+      const r = regenRef.current;
       const s = standRef.current;
-      const w = werte(s, performance.now());
-      const abdruck = `${s.pos}/${s.anschlaege}/${s.fehler}`;
+      // Im Wortregen sind die Punkte der Fortschritt; »vorbei« meldet das Ausscheiden.
+      const meldung = r
+        ? { pos: r.punkte, anschlaege: r.anschlaege, fehler: r.fehler,
+            dauer_ms: Math.round(r.laufzeit), vorbei: vorbei(r) }
+        : { pos: s.pos, anschlaege: s.anschlaege, fehler: s.fehler,
+            dauer_ms: Math.round(werte(s, performance.now()).dauer * 1000) };
+      // Die Zeit läuft immer — gemeldet wird nur, wenn sich am Stand etwas tut.
+      const abdruck = `${meldung.pos}/${meldung.anschlaege}/${meldung.fehler}/${r ? vorbei(r) : ""}`;
       if (abdruck === gesendetRef.current) return;
       gesendetRef.current = abdruck;
-      const raus = sende({
-        typ: "fortschritt",
-        pos: s.pos,
-        anschlaege: s.anschlaege,
-        fehler: s.fehler,
-        dauer_ms: Math.round(w.dauer * 1000),
-      });
+      const raus = sende({ typ: "fortschritt", ...meldung });
       // Gerade keine Verbindung: beim nächsten Takt nochmal, sonst hinge der
       // Balken nach dem Wiederverbinden bis zum nächsten Anschlag.
       if (!raus) gesendetRef.current = "";
@@ -183,6 +192,13 @@ export default function WettschreibenPlayPage() {
     }
   }
 
+  // Über /play gekommen: der Name steht schon fest, also still beitreten.
+  useHubIdentity(
+    code,
+    montiert && ready && teilnehmerId === null && (!!auth || !!gast.session || gaesteErlaubt === true),
+    id => { void beitreten(id.name); },
+  );
+
   if (!montiert || !ready) return <Hinweis icon="⏳" title="Einen Moment" text="Der Code wird geprüft." />;
   if (nichtGefunden) {
     return <Hinweis icon="🔍" title="Diesen Code kenne ich nicht"
@@ -213,6 +229,28 @@ export default function WettschreibenPlayPage() {
   }
 
   if (!rennen) return <Hinweis icon="⏳" title="Einen Moment" text="Das Rennen wird geladen." />;
+
+  if (rennen.modus === "wortregen") {
+    return (
+      <div className="flex flex-col gap-4 p-4 sm:p-6 max-w-4xl mx-auto w-full">
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="text-xl font-black tracking-tight flex-1">🌧️ {rennen.title}</h1>
+          <span className="text-xs text-muted">
+            {status === "lobby" && "warten auf den Start …"}
+            {status === "laeuft" && "los!"}
+            {status === "fertig" && "Rennen beendet"}
+          </span>
+        </div>
+        <Wortregen
+          zeigeFinger
+          woerter={regenWoerter}
+          quelle={rennen.title}
+          rennen={{ seed: rennen.code, status, onStand: onRegenStand }}
+        />
+        <Rennbahn laeufer={laeufer} laenge={0} ich={teilnehmerId} punkte />
+      </div>
+    );
+  }
 
   const w = werte(stand, performance.now());
   const soll = erwartet(stand);

@@ -802,6 +802,7 @@ simulationen:
       - Anschläge pro Minute, Fehlerquote, schwächste Tasten
       - Bestenliste mit den besten hundert je Modus; Lektionen und Wettschreiben werten Tempo × (1 − Fehlerquote)²
       - Wettschreiben-Start schickt der Server an alle, verpasste Starts holt die Seite beim Zurückkehren nach
+      - Wettschreiben auch als Wortregen-Rennen: alle bekommen dieselben Wörter aus dem Text, Rangliste nach Punkten
       - Eigene Texte per JSON, nachträglich per Formular bearbeitbar
       - "Sitzungs-Dashboard: Lektionen als Haken mit bester Geschwindigkeit, Bestwerte Wortregen und Tastenjagd, Rangliste nach Anschlägen/Min, Verlauf"
   - id: maus
