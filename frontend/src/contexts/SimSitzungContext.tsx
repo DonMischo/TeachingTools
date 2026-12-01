@@ -32,6 +32,8 @@ export function SimZugangGeben({ zugang, children }: { zugang: MausZugang | unde
 }
 
 const SIM_PFAD = /^\/simulationen\/([^/]+)\/?$/;
+/** Seiten, deren Pfad anders heißt als das Werkzeug */
+const WERKZEUG_ZUM_PFAD: Record<string, string> = { bilder: "bildformate" };
 const merkSchluessel = (slug: string) => `hp_sim_sitzung_${slug}`;
 
 function gemerkt(slug: string): string | null {
@@ -40,7 +42,8 @@ function gemerkt(slug: string): string | null {
 
 /** Für direkt geöffnete Sims: Lernende landen in der Sitzung ihrer Klasse. */
 export function SimSitzungAuto({ children }: { children: ReactNode }) {
-  const slug = usePathname().match(SIM_PFAD)?.[1];
+  const pfad = usePathname().match(SIM_PFAD)?.[1];
+  const slug = pfad ? WERKZEUG_ZUM_PFAD[pfad] ?? pfad : undefined;
   const { auth } = useAuth();
   const schueler = auth?.user_type === "student";
   const { data: sitzungen = [] } = useQuery({

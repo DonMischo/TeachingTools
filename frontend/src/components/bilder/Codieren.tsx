@@ -1,9 +1,12 @@
 "use client";
 /**
  * Blatt »Codieren«: Bild ↔ Bitfolge nach Vorschrift (MBI Kl. 5/6), dazu
- * »Gleiche Bits, andere Vorschrift« (Daten vs. Information) und das Geheimbild als Hex-Code zum Weitergeben.
+ * »Gleiche Bits, andere Vorschrift« (Daten vs. Information) und das Geheimbild als Hex-Code zum Weitergeben:
+ * abschreiben, kopieren oder in einer Sitzung verschicken (Geheimpost wie in den Stellenwerttafeln).
  */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { kopiereText } from "@/lib/zwischenablage";
+import { SendenLeiste, type Geheimpost } from "@/components/stellenwert/spiele/Geheimpost";
 import { AUFGABEN, VORSCHRIFT_1, VORSCHRIFT_2, ausBits, ausHex, gleich, zuBits, zuHex, type Aufgabe, type Vorschrift } from "@/lib/bilder/codieren";
 import { useSimMelden } from "@/hooks/useSimStand";
 
@@ -15,8 +18,12 @@ const MODI: { id: Modus; label: string }[] = [
   { id: "geheim", label: "✉️ Geheimbild" },
 ];
 
-export default function Codieren() {
-  const [modus, setModus] = useState<Modus>("decodieren");
+/** Ein angenommenes Geheimbild aus der Geheimpost. */
+export type EmpfangenesBild = { id: number; code: string; von: string };
+
+export default function Codieren({ post, empfangen }: { post?: Geheimpost; empfangen?: EmpfangenesBild | null }) {
+  const [modus, setModus] = useState<Modus>(empfangen ? "geheim" : "decodieren");
+  useEffect(() => { if (empfangen) setModus("geheim"); }, [empfangen]);
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-2">
@@ -25,7 +32,7 @@ export default function Codieren() {
       {modus === "decodieren" && <Decodieren />}
       {modus === "codieren" && <CodierenAufgabe />}
       {modus === "vorschrift" && <AndereVorschrift />}
-      {modus === "geheim" && <Geheimbild />}
+      {modus === "geheim" && <Geheimbild key={empfangen?.id ?? 0} post={post} empfangen={empfangen ?? undefined} />}
     </div>
   );
 }
@@ -218,28 +225,46 @@ function AndereVorschrift() {
 
 // ── Geheimbild ───────────────────────────────────────────────────────────────
 
-function Geheimbild() {
+function Geheimbild({ post, empfangen: angenommen }: { post?: Geheimpost; empfangen?: EmpfangenesBild }) {
   const melden = useSimMelden();
   const v = VORSCHRIFT_2;
   const [pixel, setPixel] = useState<number[]>(() => new Array(64).fill(0));
   const [pinsel, setPinsel] = useState(1);
-  const [code, setCode] = useState("");
+  const [code, setCode] = useState(angenommen?.code ?? "");
+  const [kopiert, setKopiert] = useState<boolean | null>(null);
   const empfangen = ausHex(code);
+  const hex = zuHex(pixel);
+  useEffect(() => {
+    if (angenommen) melden.erkundet(`Geheimbild von ${angenommen.von} angenommen`, "geheim");
+  }, [angenommen]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
       <div className="card p-4 flex flex-col gap-3 items-start">
         <div className="text-xs uppercase tracking-widest text-muted">✏️ Male dein Geheimbild</div>
         <Pinsel v={v} wert={pinsel} setze={setPinsel} />
-        <Gitter pixel={pixel} v={v} malen={i => setPixel(p => p.map((x, k) => (k === i ? pinsel : x)))} label="Geheimbild" />
+        <Gitter pixel={pixel} v={v} malen={i => { setPixel(p => p.map((x, k) => (k === i ? pinsel : x))); setKopiert(null); }} label="Geheimbild" />
         <div className="text-sm">Als Bits ({64 * 2} Bit):</div>
         <pre className="font-mono text-xs leading-snug">{zuBits(pixel, v).join("\n")}</pre>
         <div className="text-sm">Kürzer als Hex-Code (4 Bit = 1 Ziffer):</div>
-        <div className="font-mono text-xl font-black tracking-wider text-accent select-all">{zuHex(pixel)}</div>
+        <div className="font-mono text-xl font-black tracking-wider text-accent select-all">{hex}</div>
         <p className="text-xs text-muted">Schreib den Code auf einen Zettel und gib ihn weiter — oder flüstere ihn. Wer ihn bekommt, tippt ihn rechts ein.</p>
-        <button className="btn-secondary" onClick={() => { setPixel(new Array(64).fill(0)); }}>Leeren</button>
+        <div className="flex flex-wrap gap-2 items-center">
+          <button className="btn-primary" onClick={async () => setKopiert(await kopiereText(hex))}>📋 Code kopieren</button>
+          <button className="btn-secondary" onClick={() => { setPixel(new Array(64).fill(0)); setKopiert(null); }}>Leeren</button>
+          {kopiert && <span className="text-sm text-ok font-bold" role="status">Kopiert!</span>}
+        </div>
+        {kopiert === false && (
+          <div className="flex flex-col gap-1 w-full" role="status">
+            <span className="text-sm text-bad">Der Browser lässt das Kopieren hier nicht zu. Der Code ist unten markiert — mit Strg+C kopieren:</span>
+            <textarea className="input font-mono text-sm" readOnly rows={1} value={hex} aria-label="Code zum Kopieren"
+              ref={el => { el?.focus(); el?.select(); }} onFocus={e => e.target.select()} />
+          </div>
+        )}
+        <div className="w-full"><SendenLeiste post={post} inhalt={hex} basis={16} sim="Digitale Bilder" /></div>
       </div>
       <div className="card p-4 flex flex-col gap-3 items-start">
         <div className="text-xs uppercase tracking-widest text-muted">📥 Einen fremden Code entschlüsseln</div>
+        {angenommen && code === angenommen.code && <p className="font-bold">📨 Geheimbild von {angenommen.von}</p>}
         <input className="input font-mono w-full" value={code} placeholder="z. B. 0000 0550 15A5 …" aria-label="Geheimcode"
           onChange={e => {
             setCode(e.target.value);

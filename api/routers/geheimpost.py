@@ -1,5 +1,6 @@
-"""Geheimpost — in der Geheimbotschaft (Simulation »stellenwert«) einen Code an
-jemanden schicken, der gerade in derselben Sitzung ist.
+"""Geheimpost — einen Code an jemanden schicken, der gerade in derselben
+Sitzung ist: die Geheimbotschaft (Simulation »stellenwert«, ASCII-Bytes) und
+das Geheimbild (Simulation »bildformate«, 32 Hex-Ziffern = 8 × 8 Pixel à 2 Bit).
 
 - Wer gerade da ist, merkt sich der Server im Speicher: jede Abfrage von
   ``GET /geheimpost`` zählt als »bin noch da«. Wer länger als ANWESEND nichts
@@ -54,7 +55,8 @@ def _name(spieler: Spieler) -> str:
 
 
 def _sitzung(code: str, db: Session) -> ToolSession:
-    return sitzung_fuer(db, code, "stellenwert", "Geheimpost gibt es nur in den Stellenwerttafeln.")
+    return sitzung_fuer(db, code, ("stellenwert", "bildformate"),
+                        "Geheimpost gibt es nur in den Stellenwerttafeln und in Digitale Bilder.")
 
 
 def _da(session_id: int) -> dict[str, tuple[str, datetime]]:
@@ -66,7 +68,13 @@ def _da(session_id: int) -> dict[str, tuple[str, datetime]]:
     return raum
 
 
-def _gueltiger_inhalt(inhalt: str, basis: int) -> str:
+def _gueltiger_inhalt(inhalt: str, basis: int, werkzeug: str = "stellenwert") -> str:
+    if werkzeug == "bildformate":
+        # Geheimbild: genau 32 Hex-Ziffern, in Vierergruppen wie auf dem Bildschirm
+        ziffern = re.sub(r"\s", "", inhalt)
+        if basis != 16 or not re.fullmatch(r"[0-9a-fA-F]{32}", ziffern):
+            raise HTTPException(422, "Ein Geheimbild-Code hat genau 32 Hex-Ziffern.")
+        return " ".join(ziffern[i:i + 4].upper() for i in range(0, 32, 4))
     teile = inhalt.split()
     muster = re.compile(r"^[01]{1,8}$" if basis == 2 else r"^[0-9a-fA-F]{1,2}$")
     if not teile or len(teile) > MAX_BYTES or not all(muster.match(t) for t in teile):
@@ -176,7 +184,7 @@ def senden(code: str, body: SendenIn, db: Session = Depends(get_db), spieler=Dep
     raum = _da(session.id)
     if body.an not in raum:
         raise HTTPException(404, "Diese Person ist gerade nicht in der Sitzung.")
-    inhalt = _gueltiger_inhalt(body.inhalt, body.basis)
+    inhalt = _gueltiger_inhalt(body.inhalt, body.basis, session.tool_slug)
     rest = _sperre_rest(session.id, ich, db)
     if rest:
         raise HTTPException(429, f"Noch {rest} Sekunden bis zur nächsten Botschaft.")

@@ -1,7 +1,8 @@
 "use client";
 /**
  * Geheimpost: einen Code an jemanden schicken, der gerade dieselbe Sitzung
- * offen hat — irgendein Blatt der Stellenwerttafeln reicht. Der Empfänger muss annehmen;
+ * offen hat — irgendein Blatt der Stellenwerttafeln reicht. Digitale Bilder
+ * schickt damit Geheimbilder (`werkzeug` = "bildformate"). Der Empfänger muss annehmen;
  * je Absender geht höchstens alle 3 Minuten eine Botschaft raus — das prüft
  * der Server (api/routers/geheimpost.py), die Seite zählt nur herunter.
  */
@@ -36,7 +37,7 @@ export type Geheimpost = {
  * selbst — dieselbe, die »Zum Mitmachen« ausgibt. Alle anderen bleiben ohne
  * Post: ohne Sitzung gibt es niemanden, dem man schreiben könnte.
  */
-export function useGeheimpost(zugang?: StellenwertZugang): Geheimpost {
+export function useGeheimpost(zugang?: StellenwertZugang, werkzeug = "stellenwert"): Geheimpost {
   const { auth } = useAuth();
   const [eigener, setEigener] = useState<string | null>(null);
   const [stand, setStand] = useState<GeheimStand | null>(null);
@@ -49,11 +50,11 @@ export function useGeheimpost(zugang?: StellenwertZugang): Geheimpost {
   useEffect(() => {
     if (zugang?.code || eigener || !lehrkraft) return;
     let abbruch = false;
-    api.toolSessions.create("stellenwert")
+    api.toolSessions.create(werkzeug)
       .then(s => { if (!abbruch) setEigener(s.code); })
       .catch(() => { /* ohne Code keine Post */ });
     return () => { abbruch = true; };
-  }, [zugang?.code, eigener, lehrkraft]);
+  }, [zugang?.code, eigener, lehrkraft, werkzeug]);
 
   const laden = useCallback(async () => {
     if (!code) return;
@@ -107,9 +108,11 @@ const STATUS: Record<GeheimPostOut["status"], string> = {
 };
 
 /** Im Verschlüsseln-Blatt: Empfänger wählen und abschicken. */
-export function SendenLeiste({ post, inhalt, basis }: {
+export function SendenLeiste({ post, inhalt, basis, sim = "die Stellenwerttafeln" }: {
   /** fehlt ohne Sitzung */
   post?: Geheimpost; inhalt: string; basis: 2 | 16;
+  /** für den Hinweis »Wer … mit dem Code öffnet« */
+  sim?: string;
 }) {
   const [an, setAn] = useState("");
   const [ok, setOk] = useState("");
@@ -125,7 +128,7 @@ export function SendenLeiste({ post, inhalt, basis }: {
     <div className="rounded-xl border border-line p-3 flex flex-col gap-2">
       <b>📨 An jemanden in der Sitzung schicken</b>
       {anwesend.length === 0
-        ? <p className="text-sm text-muted">Gerade ist niemand sonst in der Sitzung. Wer die Stellenwerttafeln mit dem Code öffnet, erscheint hier.</p>
+        ? <p className="text-sm text-muted">Gerade ist niemand sonst in der Sitzung. Wer {sim} mit dem Code öffnet, erscheint hier.</p>
         : (
           <div className="flex flex-wrap gap-2 items-center">
             <select className="input" value={an} onChange={e => { setAn(e.target.value); setOk(""); }} aria-label="Empfänger">
@@ -150,8 +153,14 @@ export function SendenLeiste({ post, inhalt, basis }: {
   );
 }
 
-/** Oben auf jedem Blatt: was gerade für mich bereitliegt — annehmen oder ablehnen. */
-export function Eingang({ post, angenommen }: { post: Geheimpost; angenommen: (e: Empfangen) => void }) {
+/**
+ * Oben auf jedem Blatt: was gerade für mich bereitliegt — annehmen oder ablehnen.
+ * `oeffnen` ersetzt das Entschlüsseln als ASCII-Botschaft (Geheimbild), `was` den Text.
+ */
+export function Eingang({ post, angenommen, oeffnen, was }: {
+  post: Geheimpost; angenommen?: (e: Empfangen) => void;
+  oeffnen?: (p: GeheimPostOut) => void; was?: (p: GeheimPostOut) => string;
+}) {
   const offen = post.stand?.eingang ?? [];
   if (!offen.length) return null;
   return (
@@ -159,11 +168,12 @@ export function Eingang({ post, angenommen }: { post: Geheimpost; angenommen: (e
       {offen.map(p => (
         <div key={p.id} className="rounded-xl border-2 border-accent bg-surface p-3 flex flex-wrap items-center gap-3">
           <span className="text-2xl">📨</span>
-          <span className="flex-1 min-w-48"><b>{p.von_name}</b> schickt dir eine Geheimbotschaft ({p.basis === 16 ? "Hex" : "Binär"}).</span>
+          <span className="flex-1 min-w-48"><b>{p.von_name}</b> schickt dir {was ? was(p) : `eine Geheimbotschaft (${p.basis === 16 ? "Hex" : "Binär"})`}.</span>
           <button className="btn-primary" onClick={async () => {
             const r = await post.antworten(p.id, true);
+            if (r && oeffnen) { oeffnen(r); return; }
             const text = r?.inhalt ? decodiere(r.inhalt, r.basis) : null;
-            if (r && text) angenommen({ id: r.id, text, von: r.von_name, basis: r.basis });
+            if (r && text) angenommen?.({ id: r.id, text, von: r.von_name, basis: r.basis });
           }}>Annehmen und knacken</button>
           <button className="btn" onClick={() => post.antworten(p.id, false)}>Ablehnen</button>
         </div>

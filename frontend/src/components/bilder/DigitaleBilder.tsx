@@ -15,7 +15,9 @@ import { SimMelden, useStandMelden } from "@/hooks/useSimStand";
 import Netpbm, { type Magic } from "./Netpbm";
 import Farben, { type FarbTeil } from "./Farben";
 import Aufloesung from "./Aufloesung";
-import Codieren from "./Codieren";
+import Codieren, { type EmpfangenesBild } from "./Codieren";
+import { useSimZugang } from "@/contexts/SimSitzungContext";
+import { Eingang, useGeheimpost } from "@/components/stellenwert/spiele/Geheimpost";
 import Formate from "./Formate";
 import Bearbeiten from "./Bearbeiten";
 import Bildfunk from "./Bildfunk";
@@ -50,6 +52,10 @@ export default function DigitaleBilder({ action, vorgabe, start }: { action?: Re
   }, [festesBlatt, start]);
   const info = BLAETTER.find(b => b.id === blatt)!;
   const { melden } = useStandMelden("bildformate", info.label);
+  // Geheimpost fürs Geheimbild: anwesend ist, wer die Sim offen hat — egal welches Blatt
+  const geheimpost = useGeheimpost(useSimZugang(), "bildformate");
+  const post = geheimpost.code ? geheimpost : undefined;
+  const [empfangen, setEmpfangen] = useState<EmpfangenesBild | null>(null);
   const wechseln = (b: Blatt) => {
     setBlatt(b);
     melden.erkundet(`Blatt »${BLAETTER.find(x => x.id === b)!.label}« geöffnet`, "blatt");
@@ -75,10 +81,13 @@ export default function DigitaleBilder({ action, vorgabe, start }: { action?: Re
         </div>}
         {!festesBlatt && <p className="text-xs text-muted -mt-2">📚 Lehrplan MBI: {info.lp}</p>}
 
+        {post && <Eingang post={post} was={() => "ein Geheimbild"}
+          oeffnen={p => { if (p.inhalt) { setEmpfangen({ id: p.id, code: p.inhalt, von: p.von_name }); setBlatt("codieren"); } }} />}
+
         {blatt === "pixel" && <Netpbm festesFormat={(ALT_PIXEL as readonly string[]).includes(fest ?? "") ? fest as Magic : null} />}
         {blatt === "farben" && <Farben festerTeil={(ALT_FARBE as readonly string[]).includes(fest ?? "") ? fest as FarbTeil : null} />}
         {blatt === "aufloesung" && <Aufloesung />}
-        {blatt === "codieren" && <Codieren />}
+        {blatt === "codieren" && <Codieren post={post} empfangen={empfangen} />}
         {blatt === "formate" && <Formate />}
         {blatt === "bearbeiten" && <Bearbeiten />}
         {blatt === "bildfunk" && <Bildfunk />}

@@ -148,3 +148,15 @@ def test_nur_in_den_stellenwerttafeln(client, teacher_token):
     code = _sitzung(client, teacher_token, slug="prozent")
     client.cookies.clear()
     assert client.get(f"/api/tool-sessions/{code}/geheimpost", headers=auth(teacher_token)).status_code == 400
+
+
+def test_geheimbild_in_digitale_bilder(client, teacher_token):
+    """Digitale Bilder: 32 Hex-Ziffern, in Vierergruppen gespeichert; ASCII-Bytes gehen dort nicht."""
+    code = _sitzung(client, teacher_token, "bildformate")
+    mia, ben = _gast(client, code, "Mia"), _gast(client, code, "Ben")
+    ben_schluessel = _stand(client, code, ben)["ich"]["schluessel"]
+    _stand(client, code, mia)
+    assert _senden(client, code, mia, ben_schluessel, inhalt=HI_HEX).status_code == 422
+    r = _senden(client, code, mia, ben_schluessel, inhalt="0000055015a5" + "0" * 20)
+    assert r.status_code == 201, r.text
+    assert r.json()["inhalt"] == "0000 0550 15A5 0000 0000 0000 0000 0000"

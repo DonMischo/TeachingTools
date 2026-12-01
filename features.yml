@@ -270,7 +270,7 @@ simulationen:
       - "Knopf »◈ Binär-Rechner« im Kopf: acht Bits mit Stellenwerten, Dezimalwert 0–255 mit Rechenweg, als Schublade neben der Sim"
       - "Farben: RGB, CMYK, HSV, HSL an derselben Farbe, Hex ↔ Dez mit Rechenweg, Spiel Hex-Farbmischer"
       - "Auflösung & Farbtiefe: 8–512 Pixel, 1–24 Bit (feste Paletten, Rastern), Speicherbedarf mit Rechenweg, Größentabelle, Rechenaufgabe"
-      - "Codieren: Bits → Bild malen, Bild → Bits tippen (1 und 2 Bit), gleiche Bits mit anderer Vorschrift, Geheimbild als 32-stelliger Hex-Code"
+      - "Codieren: Bits → Bild malen, Bild → Bits tippen (1 und 2 Bit), gleiche Bits mit anderer Vorschrift, Geheimbild als 32-stelliger Hex-Code (kopieren oder per Geheimpost an Anwesende der Sitzung schicken, wie in den Stellenwerttafeln)"
       - "Formate: dasselbe 512 × 512-Bild (zwei Wikipe-tan-Bilder CC BY-SA, Pixel-Art) als BMP, PNG, GIF, JPG, WebP mit echter Größe, Lupe und Download; Steckbriefe; Spiel Dateiendungen"
       - "So wird gepackt: Lauflänge zum Klicken, Palette, Augen-Trick (Farbe vs. Helligkeit grob), JPG-Kacheln mit 64 Grundmustern und Kachel-Lupe, Wörterbuch (LZW) schrittweise"
       - "Bearbeiten: Zoom bis 6 400 % mit RGB-Werten je Pixel, IrfanView-Trainer (deutsche Menüs, Tastenkürzel, Dialoge, zehn Aufträge), »Echt oder bearbeitet?« mit Vorher/Nachher und Diskussionsfragen"
