@@ -8,7 +8,7 @@ vi.mock("@/contexts/SimSitzungContext", () => ({ useSimZugang: () => ({ code: "P
 vi.mock("@/lib/api", async orig => {
   const echt = await orig<typeof import("@/lib/api")>();
   return { ...echt, api: { ...echt.api, pixel: {
-    liste: () => Promise.resolve([]), vorlagen: () => Promise.resolve([]),
+    liste: () => Promise.resolve([]), vorlagen: () => Promise.resolve([]), meineVorschlaege: () => Promise.resolve([]),
     anlegen: (b: { name: string; daten: unknown }) => Promise.resolve({ id: 7, name: b.name, daten: b.daten }),
     speichern: () => Promise.resolve({}),
   } } };

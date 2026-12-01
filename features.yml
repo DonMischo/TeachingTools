@@ -748,6 +748,8 @@ simulationen:
       - Bildbefehle – Spiegeln, Umriss, Schatten, Farbe ersetzen, Drehen, Leinwandgröße, Skalieren, Bild importieren (auf die Palette abgebildet)
       - Export als PNG, animiertes GIF (eigener Kodierer), Sprite-Sheet mit JSON (Lage, Dauer, Tags) und Projektdatei
       - Bibliothek am Konto mit automatischem Speichern und Vorschaubildern; Lehrkräfte teilen Vorlagen, Schüler·innen bearbeiten Kopien; Gäste speichern über den Sitzungscode
+      - "Vorschläge für die Bibliothek: Lernende reichen in einer Sitzung ein eigenes Bild ein (eingefrorene Kopie); nur die Lehrkräfte der Sitzung sehen es, mit jedem Einzelbild aus den echten Daten; erst nach dem Annehmen steht es mit Autorname in der Bibliothek, Ablehnen löscht die Bilddaten"
+      - "Beispiel »Unsere Bibliothekarin«: die Begleiterin (64×64) mit ihren Animationen als Tags, zum Ansehen und als Kopie Umgestalten"
       - Bewegung aus einem Bild erzeugen – Verschieben (mit Umlauf), Hüpfen, Wackeln, Drehen, Pulsieren, Atmen, Blinken, Aus-/Einblenden (Dither), Farbzyklus; nur aktive oder alle Ebenen, mit Tag
       - Modifier je Ebene (nicht-destruktiv, in allen Bildern) – Farbe (Farbton, Sättigung, Helligkeit, Kontrast, Deckkraft) und Umriss außen/innen 1–8 px; einbacken in die Pixel
       - Befehle – Inseln ordnen, Inseln zu Bildern, Sprite-Sheet zerschneiden, Farbrampe (Hue Shifter), Pixel-Shift mit Alt+Pfeilen, pixelgenaue Striche

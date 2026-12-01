@@ -2803,11 +2803,47 @@ class PixelProjekt(Base):
     daten: Mapped[dict] = mapped_column(JSON, nullable=False)
     vorschau: Mapped[str | None] = mapped_column(Text, nullable=True)
     geteilt: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
+    # wer es gezeichnet hat, wenn eine Lehrkraft einen Vorschlag in die Bibliothek übernommen hat
+    autor: Mapped[str | None] = mapped_column(String(100), nullable=True)
     erstellt_am: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     aktualisiert_am: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
 
+
+
+class PixelVorschlag(Base):
+    """Pixel-Studio: ein Bild, das Lernende für die Bibliothek vorschlagen.
+
+    Es ist eine eingefrorene Kopie (spätere Änderungen am Projekt zählen nicht) und
+    nur für die Einreichenden und die Lehrkräfte der Sitzung sichtbar. Erst wenn
+    eine Lehrkraft annimmt, entsteht daraus eine geteilte Vorlage mit Autorname;
+    beim Ablehnen werden die Bilddaten gelöscht.
+    """
+    __tablename__ = "pixel_vorschlaege"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[int] = mapped_column(
+        ForeignKey("tool_sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    projekt_id: Mapped[int | None] = mapped_column(
+        ForeignKey("pixel_projekte.id", ondelete="SET NULL"), nullable=True, index=True)
+    student_id: Mapped[int | None] = mapped_column(ForeignKey("students.id", ondelete="CASCADE"), nullable=True)
+    teacher_id: Mapped[int | None] = mapped_column(ForeignKey("teachers.id", ondelete="CASCADE"), nullable=True)
+    guest_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    autor: Mapped[str] = mapped_column(String(100), nullable=False)
+    klasse: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    name: Mapped[str] = mapped_column(String(80), nullable=False)
+    breite: Mapped[int] = mapped_column(Integer, nullable=False)
+    hoehe: Mapped[int] = mapped_column(Integer, nullable=False)
+    bilder: Mapped[int] = mapped_column(Integer, nullable=False)
+    daten: Mapped[dict] = mapped_column(JSON, nullable=False)
+    vorschau: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # "offen" | "angenommen" | "abgelehnt"
+    status: Mapped[str] = mapped_column(String(20), nullable=False, server_default="offen", index=True)
+    entschieden_von: Mapped[int | None] = mapped_column(ForeignKey("teachers.id", ondelete="SET NULL"), nullable=True)
+    vorlage_id: Mapped[int | None] = mapped_column(ForeignKey("pixel_projekte.id", ondelete="SET NULL"), nullable=True)
+    erstellt_am: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    entschieden_am: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 class KartenSatz(Base):
     """Eine gespeicherte Karte der Lehrkraft (Kartentool »karten«).

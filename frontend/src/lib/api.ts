@@ -1300,8 +1300,16 @@ export type MausZugang = { code: string; token: string | null };
 export interface PixelProjektKurz {
   id: number; name: string; breite: number; hoehe: number; bilder: number;
   vorschau: string | null; geteilt: boolean; aktualisiert_am: string | null; besitzer: string | null;
+  /** wer es gezeichnet hat, wenn eine Lehrkraft einen Vorschlag übernommen hat */
+  autor?: string | null;
 }
 export interface PixelProjektVoll extends PixelProjektKurz { daten: unknown }
+/** Vorschlag für die Bibliothek: Lernende sehen nur den Stand, Lehrkräfte der Sitzung alles. */
+export interface PixelVorschlagKurz { id: number; projekt_id: number | null; name: string; status: "offen" | "angenommen" | "abgelehnt"; erstellt_am: string | null }
+export interface PixelVorschlag extends PixelVorschlagKurz {
+  autor: string; klasse: string | null; code: string; breite: number; hoehe: number; bilder: number; vorschau: string | null;
+}
+export interface PixelVorschlagVoll extends PixelVorschlag { daten: unknown }
 /** ohne Zugang: Konto-Routen; mit Code: Sitzungs-Routen (Gäste schicken ihr Token) */
 const pixelPfad = (z: MausZugang | undefined, rest: string) =>
   z ? `pixel/sitzung/${encodeURIComponent(z.code)}/${rest}` : `pixel/${rest}`;
@@ -2097,6 +2105,14 @@ export const api = {
     speichern: (id: number, body: { name?: string; daten?: unknown; vorschau?: string | null; geteilt?: boolean }, z?: MausZugang) =>
       apiFetch<PixelProjektVoll>(pixelPfad(z, `projekte/${id}`), { method: "PUT", body: JSON.stringify(body), ...pixelKopf(z) }),
     loeschen: (id: number, z?: MausZugang) => apiFetch<unknown>(pixelPfad(z, `projekte/${id}`), { method: "DELETE", ...pixelKopf(z) }),
+    // Vorschläge für die Bibliothek: einreichen nur in einer Sitzung, entscheiden nur die Lehrkräfte der Sitzung
+    vorschlagen: (projektId: number, z: MausZugang) =>
+      apiFetch<PixelVorschlagKurz>(pixelPfad(z, "vorschlaege"), { method: "POST", body: JSON.stringify({ projekt_id: projektId }), ...pixelKopf(z) }),
+    meineVorschlaege: (z: MausZugang) => apiFetch<PixelVorschlagKurz[]>(pixelPfad(z, "vorschlaege"), pixelKopf(z)),
+    vorschlaege: () => apiFetch<PixelVorschlag[]>("pixel/vorschlaege"),
+    vorschlag: (id: number) => apiFetch<PixelVorschlagVoll>(`pixel/vorschlaege/${id}`),
+    entscheiden: (id: number, body: { annehmen: boolean; name?: string; vorschau?: string }) =>
+      apiFetch<PixelVorschlag>(`pixel/vorschlaege/${id}/entscheidung`, { method: "POST", body: JSON.stringify(body) }),
   },
 
   // Geschichte der Medien: Fortschritt am Konto bzw. am Gast (siehe api/routers/medien.py)

@@ -2,9 +2,13 @@
 /**
  * Pixel-Studio: Bibliothek (eigene Projekte, Vorlagen der Lehrkräfte, Neu, Import) und Editor.
  * Ohne `zugang` speichert es am Konto, mit Code und Gast-Token in der Sitzung.
+ * Lernende schlagen eigene Bilder für die Bibliothek vor (nur in einer Sitzung), die Lehrkraft
+ * der Sitzung entscheidet (Vorschlaege.tsx).
  */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { api, type MausZugang, type PixelProjektKurz } from "@/lib/api";
+import { api, type MausZugang, type PixelProjektKurz, type PixelVorschlagKurz } from "@/lib/api";
+import { useSimZugang } from "@/contexts/SimSitzungContext";
+import { LehrkraftVorschlaege, VorschlagStand } from "./Vorschlaege";
 import { useAuth } from "@/contexts/AuthContext";
 import { ausDaten, neuesProjekt, PALETTEN, zuDaten, type PixelDaten } from "@/lib/pixel/dokument";
 import { quantisieren } from "@/lib/pixel/werkzeuge";
@@ -43,14 +47,18 @@ export default function PixelStudio({ action, zugang }: { action?: ReactNode; zu
       gespeichert={(name, breite, hoehe, bilder) => aendern(s => ({ ...s, projekt: { name, breite, hoehe, bilder, zuletzt: new Date().toISOString() } }))}
       melde={text => aendern(s => mitLog({ ...s, exporte: s.exporte + 1 }, text))} />
   );
-  return <Bibliothek action={action} zugang={zugang} oeffne={oeffne} />;
+  return <Bibliothek action={action} zugang={zugang} oeffne={oeffne} lehrkraft={lehrkraft} />;
 }
 
-function Bibliothek({ action, zugang, oeffne }: {
-  action?: ReactNode; zugang?: MausZugang;
+function Bibliothek({ action, zugang, oeffne, lehrkraft }: {
+  action?: ReactNode; zugang?: MausZugang; lehrkraft: boolean;
   oeffne: (o: { id: number; name: string; daten: PixelDaten; geteilt: boolean; fremd: boolean }, wie?: "angelegt" | "geöffnet") => void;
 }) {
   const [eigene, setEigene] = useState<PixelProjektKurz[] | null>(null);
+  // Vorschlagen geht nur in einer Sitzung: über den Code oder die Sitzung der eigenen Klasse
+  const simZugang = useSimZugang();
+  const sitzung = zugang ?? simZugang;
+  const [vorschlaege, setVorschlaege] = useState<Record<number, PixelVorschlagKurz>>({});
   const [vorlagen, setVorlagen] = useState<PixelProjektKurz[]>([]);
   const [fehler, setFehler] = useState("");
   const [neu, setNeu] = useState({ name: "Mein Sprite", breite: 16, hoehe: 16, palette: PALETTEN[0].id });
@@ -64,7 +72,13 @@ function Bibliothek({ action, zugang, oeffne }: {
   const laden = useCallback(() => {
     api.pixel.liste(zugang).then(setEigene).catch(e => { setEigene([]); setFehler(meldung(e)); });
     api.pixel.vorlagen(zugang).then(setVorlagen).catch(() => setVorlagen([]));
-  }, [zugang]);
+    // neuester Vorschlag je Projekt (die Liste kommt neueste zuerst)
+    if (sitzung && !lehrkraft) api.pixel.meineVorschlaege(sitzung).then(l => {
+      const je: Record<number, PixelVorschlagKurz> = {};
+      for (const v of l) if (v.projekt_id != null && !je[v.projekt_id]) je[v.projekt_id] = v;
+      setVorschlaege(je);
+    }).catch(() => setVorschlaege({}));
+  }, [zugang, sitzung, lehrkraft]);
   useEffect(laden, [laden]);
 
   async function anlegen(daten: PixelDaten, name: string) {
@@ -80,6 +94,13 @@ function Bibliothek({ action, zugang, oeffne }: {
       const r = await api.pixel.laden(k.id, zugang);
       oeffne({ id: r.id, name: r.name, daten: r.daten as PixelDaten, geteilt: r.geteilt, fremd });
     } catch (e) { setFehler(meldung(e)); }
+  }
+
+  async function vorschlagen(k: PixelProjektKurz) {
+    if (!sitzung) return;
+    if (!confirm(`»${k.name}« für die Bibliothek vorschlagen?\n\nDeine Lehrkraft sieht es sich an. Nimmt sie es an, sehen es alle — mit deinem Namen.`)) return;
+    setFehler("");
+    try { await api.pixel.vorschlagen(k.id, sitzung); laden(); } catch (e) { setFehler(meldung(e)); }
   }
 
   async function importieren(f: File) {
@@ -163,20 +184,28 @@ function Bibliothek({ action, zugang, oeffne }: {
         </div>
       </section>
 
+      {lehrkraft && <LehrkraftVorschlaege geaendert={laden}
+        ansehen={(name, daten, id) => oeffne({ id: -100000 - id, name, daten, geteilt: false, fremd: true })} />}
+
       <section className="flex flex-col gap-2">
         <h2 className="font-bold">📁 Meine Projekte</h2>
+        {!lehrkraft && (sitzung
+          ? <p className="text-muted text-sm">📤 schlägt ein Bild für die Bibliothek vor. Deine Lehrkraft prüft es — erst dann sehen es alle, mit deinem Namen.</p>
+          : <p className="text-muted text-sm">Eigene Bilder für die Bibliothek vorschlagen geht in einer Sitzung deiner Lehrkraft (Code oder QR).</p>)}
         {eigene === null ? <p className="text-muted text-sm">Lade …</p>
           : eigene.length === 0 ? <p className="text-muted text-sm">Noch keine Projekte. Leg oben eins an!</p>
           : <Raster liste={eigene} oeffnen={k => oeffnen(k, false)} loeschen={async k => {
               if (!confirm(`»${k.name}« wirklich löschen?`)) return;
               await api.pixel.loeschen(k.id, zugang).catch(e => setFehler(meldung(e)));
               laden();
-            }} />}
+            }}
+              vorschlagen={sitzung && !lehrkraft ? k => (vorschlaege[k.id]?.status === "offen" ? undefined : () => vorschlagen(k)) : undefined}
+              unten={k => <VorschlagStand stand={vorschlaege[k.id]} />} />}
       </section>
 
       {vorlagen.length > 0 && (
         <section className="flex flex-col gap-2">
-          <h2 className="font-bold">📚 Vorlagen der Lehrkräfte</h2>
+          <h2 className="font-bold">📚 Vorlagen und Bibliothek</h2>
           <p className="text-muted text-sm">Öffnen zum Ansehen, »Als Kopie bearbeiten« legt sie in deine Projekte.</p>
           <Raster liste={vorlagen} oeffnen={k => oeffnen(k, true)} />
         </section>
@@ -185,7 +214,12 @@ function Bibliothek({ action, zugang, oeffne }: {
   );
 }
 
-function Raster({ liste, oeffnen, loeschen }: { liste: PixelProjektKurz[]; oeffnen: (k: PixelProjektKurz) => void; loeschen?: (k: PixelProjektKurz) => void }) {
+function Raster({ liste, oeffnen, loeschen, vorschlagen, unten }: {
+  liste: PixelProjektKurz[]; oeffnen: (k: PixelProjektKurz) => void; loeschen?: (k: PixelProjektKurz) => void;
+  /** je Projekt: was 📤 tut (undefined = gerade nicht möglich, z. B. wartet schon) */
+  vorschlagen?: (k: PixelProjektKurz) => (() => void) | undefined;
+  unten?: (k: PixelProjektKurz) => ReactNode;
+}) {
   return (
     <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))" }}>
       {liste.map(k => (
@@ -198,10 +232,16 @@ function Raster({ liste, oeffnen, loeschen }: { liste: PixelProjektKurz[]; oeffn
           <div className="flex items-center gap-1">
             <button onClick={() => oeffnen(k)} className="flex-1 min-w-0 text-left">
               <div className="font-semibold text-sm truncate">{k.geteilt ? "📚 " : ""}{k.name}</div>
-              <div className="text-xs text-muted">{k.breite}×{k.hoehe}{k.bilder > 1 ? ` · ${k.bilder} Bilder` : ""}{k.besitzer ? ` · ${k.besitzer}` : ""}</div>
+              <div className="text-xs text-muted">{k.breite}×{k.hoehe}{k.bilder > 1 ? ` · ${k.bilder} Bilder` : ""}{k.autor ? ` · von ${k.autor}` : k.besitzer ? ` · ${k.besitzer}` : ""}</div>
             </button>
+            {vorschlagen && (() => {
+              const los = vorschlagen(k);
+              return <button title={los ? "Für die Bibliothek vorschlagen" : "Wartet schon auf die Lehrkraft"} aria-label={`»${k.name}« für die Bibliothek vorschlagen`}
+                className="text-muted hover:text-fg px-1 disabled:opacity-40" disabled={!los} onClick={los}>📤</button>;
+            })()}
             {loeschen && <button title="Löschen" className="text-muted hover:text-bad px-1" onClick={() => loeschen(k)}>🗑</button>}
           </div>
+          {unten?.(k)}
         </div>
       ))}
     </div>

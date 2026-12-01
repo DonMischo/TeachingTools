@@ -115,7 +115,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Regel-Labor** — Ersetzungsregeln nach MarkovJunior, Labyrinthe, Gebäude
 - **Spielalgorithmen** — wie Spiele ihre Welten prozedural bauen
 - **Wellenfunktionskollaps** — Wave Function Collapse und Textur-Synthese Schritt für Schritt
-- **Pixel-Studio** — Pixelgrafik mit Ebenen und Animation
+- **Pixel-Studio** — Pixelgrafik mit Ebenen und Animation; Lernende schlagen Bilder für die Bibliothek vor, die Lehrkraft gibt sie frei
 
 **[Medien und Gesellschaft](https://github.com/DonMischo/TeachingTools/wiki/Sim-Medien-und-Gesellschaft)**
 

@@ -139,3 +139,84 @@ def test_falsches_werkzeug(client, teacher_token):
     r = client.get(f"/api/pixel/sitzung/{code}/projekte", headers=auth(teacher_token))
     assert r.status_code == 400
     assert client.get("/api/pixel/sitzung/ZZZZZZ/projekte", headers=auth(teacher_token)).status_code == 404
+
+
+# ── Vorschläge für die Bibliothek ─────────────────────────────────────────────
+
+def _lehrkraft(db, vorname="Bert") -> str:
+    from api.models import Teacher
+    t = Teacher(first_name=vorname, last_name="Beispiel", active=True, password_hash=hash_password("x"), role="teacher")
+    db.add(t)
+    db.flush()
+    return create_access_token({"sub": str(t.id), "type": "teacher"})
+
+
+def _vorschlag(client, code, tok, pid):
+    client.cookies.clear()
+    return client.post(f"/api/pixel/sitzung/{code}/vorschlaege", json={"projekt_id": pid}, headers=auth(tok))
+
+
+def test_vorschlag_nur_fuer_die_lehrkraft_der_sitzung_bis_zur_freigabe(client, db, teacher_token):
+    code = _sitzung(client, teacher_token)
+    gast = _gast(client, teacher_token, code, "Mia")
+    pid = client.post(f"/api/pixel/sitzung/{code}/projekte", json={"name": "Drache", "daten": _daten(4, 4, 2), "vorschau": PNG},
+                      headers=auth(gast)).json()["id"]
+    r = _vorschlag(client, code, gast, pid)
+    assert r.status_code == 201, r.text
+    vid = r.json()["id"]
+    assert _vorschlag(client, code, gast, pid).status_code == 409  # wartet schon
+
+    # noch nicht in der Bibliothek, und eine fremde Lehrkraft sieht nichts
+    assert client.get(f"/api/pixel/sitzung/{code}/vorlagen", headers=auth(gast)).json() == []
+    fremd = _lehrkraft(db)
+    client.cookies.clear()
+    assert client.get("/api/pixel/vorschlaege", headers=auth(fremd)).json() == []
+    assert client.get(f"/api/pixel/vorschlaege/{vid}", headers=auth(fremd)).status_code == 404
+    assert client.post(f"/api/pixel/vorschlaege/{vid}/entscheidung", json={"annehmen": True}, headers=auth(fremd)).status_code == 404
+
+    # die Lehrkraft der Sitzung sieht ihn samt allen Bildern
+    offen = client.get("/api/pixel/vorschlaege", headers=auth(teacher_token)).json()
+    assert [(v["id"], v["autor"], v["code"], v["bilder"]) for v in offen] == [(vid, "Mia", code, 2)]
+    assert len(client.get(f"/api/pixel/vorschlaege/{vid}", headers=auth(teacher_token)).json()["daten"]["bilder"]) == 2
+
+    # Änderungen nach dem Vorschlagen zählen nicht (eingefrorene Kopie)
+    client.put(f"/api/pixel/sitzung/{code}/projekte/{pid}", json={"daten": _daten(8, 8, 1)}, headers=auth(gast))
+    client.cookies.clear()
+    r = client.post(f"/api/pixel/vorschlaege/{vid}/entscheidung", json={"annehmen": True}, headers=auth(teacher_token))
+    assert r.status_code == 200 and r.json()["status"] == "angenommen"
+    vorlagen = client.get(f"/api/pixel/sitzung/{code}/vorlagen", headers=auth(gast)).json()
+    assert [(v["name"], v["autor"], v["breite"], v["bilder"]) for v in vorlagen] == [("Drache", "Mia", 4, 2)]
+    assert client.post(f"/api/pixel/vorschlaege/{vid}/entscheidung", json={"annehmen": False}, headers=auth(teacher_token)).status_code == 409
+    assert [v["status"] for v in client.get(f"/api/pixel/sitzung/{code}/vorschlaege", headers=auth(gast)).json()] == ["angenommen"]
+
+
+def test_abgelehnt_loescht_die_bilddaten(client, db, teacher_token):
+    from api.models import PixelVorschlag
+    code = _sitzung(client, teacher_token)
+    gast = _gast(client, teacher_token, code)
+    pid = client.post(f"/api/pixel/sitzung/{code}/projekte", json={"name": "Quatsch", "daten": _daten(), "vorschau": PNG},
+                      headers=auth(gast)).json()["id"]
+    vid = _vorschlag(client, code, gast, pid).json()["id"]
+    client.cookies.clear()
+    r = client.post(f"/api/pixel/vorschlaege/{vid}/entscheidung", json={"annehmen": False}, headers=auth(teacher_token))
+    assert r.json()["status"] == "abgelehnt"
+    v = db.get(PixelVorschlag, vid)
+    db.refresh(v)
+    assert v.daten == {} and v.vorschau is None
+    assert client.get(f"/api/pixel/vorschlaege/{vid}", headers=auth(teacher_token)).status_code == 404
+    assert client.get(f"/api/pixel/sitzung/{code}/vorlagen", headers=auth(gast)).json() == []
+
+
+def test_vorschlag_nur_eigene_projekte_und_nicht_von_lehrkraeften(client, db, teacher_token):
+    code = _sitzung(client, teacher_token)
+    mia, ben = _gast(client, teacher_token, code, "Mia"), _gast(client, teacher_token, code, "Ben")
+    pid = client.post(f"/api/pixel/sitzung/{code}/projekte", json={"name": "x", "daten": _daten()}, headers=auth(mia)).json()["id"]
+    assert _vorschlag(client, code, ben, pid).status_code == 404
+    tpid = _neu(client, teacher_token).json()["id"]
+    assert _vorschlag(client, code, teacher_token, tpid).status_code == 400
+    # Schüler·innen dürfen keine offenen Vorschläge anderer abrufen oder entscheiden
+    vid = _vorschlag(client, code, mia, pid).json()["id"]
+    schueler = _schueler(db)
+    client.cookies.clear()
+    assert client.get("/api/pixel/vorschlaege", headers=auth(schueler)).status_code == 403
+    assert client.post(f"/api/pixel/vorschlaege/{vid}/entscheidung", json={"annehmen": True}, headers=auth(schueler)).status_code == 403
