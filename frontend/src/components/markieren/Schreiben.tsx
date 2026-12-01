@@ -4,8 +4,11 @@
  * Satzzeichen, Sonderzeichen bis Alt Gr, zum Schluss Rechtschreibung.
  * Die Bildschirmtastatur zeigt für das nächste Zeichen die nötigen Tasten
  * (bei Alt-Gr-Zeichen beide), der Hinweis darunter sagt es in Worten.
+ *
+ * Abtippen heißt tippen: Die Vorlage lässt sich nicht markieren oder kopieren,
+ * und das Feld nimmt nichts per Einfügen oder Ziehen an.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 import type { MarkierStand } from "@/lib/markieren/speicher";
 import { SCHREIB_LEKTIONEN, richtigBis, stimmt, tastenFuer } from "@/lib/markieren/schreiben";
 import { mitTasten } from "@/components/maus/Taste";
@@ -28,6 +31,7 @@ export default function Schreiben({ stand, aendern, onAktuell }: {
   const [text, setText] = useState(anfang);
   const [geloest, setGeloest] = useState(false);
   const [gedrueckt, setGedrueckt] = useState<Set<string>>(new Set());
+  const [eingefuegt, setEingefuegt] = useState(false);
   const feld = useRef<HTMLTextAreaElement>(null);
   const weiter = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -35,6 +39,7 @@ export default function Schreiben({ stand, aendern, onAktuell }: {
   useEffect(() => {
     setText(anfang);
     setGeloest(false);
+    setEingefuegt(false);
     feld.current?.focus();
   }, [idx, nr, anfang]);
   useEffect(() => {
@@ -43,6 +48,8 @@ export default function Schreiben({ stand, aendern, onAktuell }: {
   }, [lektion.id, nr, fertig]);
 
   function waehle(i: number) { setIdx(i); setNr(0); }
+  const sperren = (e: SyntheticEvent) => e.preventDefault();
+  const nichtEinfuegen = (e: SyntheticEvent) => { e.preventDefault(); setEingefuegt(true); };
 
   function eingabe(neu: string) {
     if (geloest) return;
@@ -103,20 +110,23 @@ export default function Schreiben({ stand, aendern, onAktuell }: {
               <span className="text-sm text-muted">Satz {nr + 1} von {lektion.saetze.length}</span>
             </div>
             {!korrektur && (
-              <p className="font-mono text-xl rounded-xl bg-surface-hover px-4 py-3 whitespace-pre-wrap" data-testid="schreib-vorlage">
+              <p className="font-mono text-xl rounded-xl bg-surface-hover px-4 py-3 whitespace-pre-wrap select-none" data-testid="schreib-vorlage"
+                onCopy={sperren} onCut={sperren} onContextMenu={sperren} onDragStart={sperren}>
                 {soll.split("").map((c, i) => (
                   <span key={i} className={i < bis ? "text-ok" : i === bis && !geloest ? "underline decoration-2 decoration-accent" : ""}>{c}</span>
                 ))}
               </p>
             )}
             <textarea ref={feld} value={text} rows={2} spellCheck={false} autoCorrect="off" autoCapitalize="off" aria-label="Eingabe"
-              onChange={e => eingabe(e.target.value)}
+              onChange={e => { setEingefuegt(false); eingabe(e.target.value); }}
+              onPaste={nichtEinfuegen} onDrop={nichtEinfuegen}
               onKeyDown={e => setGedrueckt(g => new Set(g).add(e.code))}
               onKeyUp={e => setGedrueckt(g => { const n = new Set(g); n.delete(e.code); return n; })}
               onBlur={() => setGedrueckt(new Set())}
               className={`input font-mono text-xl ${geloest ? "!border-ok" : bis < text.length && !korrektur ? "!border-bad" : ""}`} />
             <div className="min-h-6 text-sm">
               {geloest ? <span className="text-ok font-bold">✅ Richtig!</span>
+                : eingefuegt ? <span className="text-bad font-bold">Einfügen gilt hier nicht — selbst tippen!</span>
                 : !korrektur && bis < text.length ? <span className="text-bad">{mitTasten("Ab hier stimmt es nicht — mit [[Rücktaste]] zurück.")}</span>
                 : hilfe ? <span className="text-muted">Nächstes Zeichen: {mitTasten(hilfe.text)}</span>
                 : korrektur ? <span className="text-muted">Tipp: Groß/klein, Umlaute, Komma, doppelte Buchstaben …</span> : null}
