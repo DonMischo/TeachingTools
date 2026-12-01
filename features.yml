@@ -802,6 +802,7 @@ simulationen:
       - Bildschirmtastatur mit Fingerfarben, neun Lektionsstufen
       - Fehlersperre ohne Rücktaste
       - Modi Lektionen, Wortregen, Tastenjagd, Wettschreiben (Klassenrennen)
+      - "Wortregen »Groß und klein«: 100 verschiedene Wörter in echter Schreibung (Nomen groß), Groß/klein zählt, Großes mit Umschalt"
       - Anschläge pro Minute, Fehlerquote, schwächste Tasten
       - Bestenliste mit den besten hundert je Modus; Lektionen und Wettschreiben werten Tempo × (1 − Fehlerquote)²
       - Wettschreiben-Start schickt der Server an alle, verpasste Starts holt die Seite beim Zurückkehren nach

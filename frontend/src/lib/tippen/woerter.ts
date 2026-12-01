@@ -72,3 +72,24 @@ export function nachschub(erlaubt: string, zufall: () => number): string {
   if (pool.length >= GENUG) return pool[Math.floor(zufall() * pool.length)];
   return silbeFuer(erlaubt, 3 + Math.floor(zufall() * 2), zufall);
 }
+
+/**
+ * Wortregen »Groß und klein«: hundert verschiedene Wörter in echter
+ * Schreibung — Nomen groß, Verben und Adjektive klein. Hier ist die
+ * Umschalttaste gerade die Übung, und »haus« fängt kein »Haus«.
+ */
+export const GROSS_KLEIN_WOERTER = [
+  // Nomen
+  "Haus", "Baum", "Schule", "Lehrer", "Klasse", "Tafel", "Kreide", "Buch", "Heft", "Stift",
+  "Pause", "Garten", "Blume", "Wiese", "Wald", "Berg", "Fluss", "Meer", "Sonne", "Regen",
+  "Wolke", "Wind", "Schnee", "Winter", "Sommer", "Montag", "Freitag", "Morgen", "Abend", "Nacht",
+  "Woche", "Monat", "Jahr", "Stunde", "Minute", "Hund", "Katze", "Vogel", "Pferd", "Fisch",
+  "Apfel", "Birne", "Banane", "Brot", "Butter", "Käse", "Milch", "Wasser", "Saft", "Tisch",
+  "Stuhl", "Fenster", "Tür", "Zimmer", "Küche", "Straße", "Fahrrad", "Bus", "Zug", "Name",
+  // Verben
+  "lesen", "schreiben", "rechnen", "lernen", "malen", "singen", "spielen", "laufen", "springen", "lachen",
+  "denken", "fragen", "sagen", "gehen", "kommen", "sehen", "hören", "bauen", "kochen", "tanzen",
+  // Adjektive
+  "groß", "klein", "schnell", "langsam", "laut", "leise", "warm", "kalt", "hell", "dunkel",
+  "neu", "alt", "gut", "froh", "müde", "rund", "bunt", "weich", "hart", "still",
+];

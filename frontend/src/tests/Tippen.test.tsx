@@ -266,6 +266,15 @@ describe("Wortregen (Bedienung)", () => {
     // Lektion 1 ist die Grundstellung — q darf dort nicht vorkommen.
     expect(screen.getByText(/^asdfjklö$/)).toBeInTheDocument();
   });
+
+  it("Modus »Groß und klein«: hundert Wörter, Groß/klein zählt", () => {
+    render(<Tippen />);
+    fireEvent.click(screen.getByRole("tab", { name: /Wortregen/ }));
+    fireEvent.change(screen.getByLabelText("Tasten bis Lektion"), { target: { value: "gk" } });
+    expect((screen.getByLabelText("Tasten bis Lektion") as HTMLSelectElement).value).toBe("gk");
+    expect(screen.getByRole("option", { name: "Groß und klein (100 Wörter)" })).toBeInTheDocument();
+    expect(screen.getByText("Groß/klein zählt")).toBeInTheDocument();
+  });
 });
 
 describe("Rennbahn", () => {

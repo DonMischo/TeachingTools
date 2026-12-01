@@ -4,6 +4,7 @@
  *
  * Die Wörter kommen nur aus den Tasten, die bis zur gewählten Lektion dran
  * waren — unter Zeitdruck nach einer nie gezeigten Taste zu suchen, übt nichts.
+ * Oder »Groß und klein«: hundert Wörter in echter Schreibung, Groß/klein zählt.
  *
  * Der Spielstand liegt in einem Ref, nicht im State: Die Bildschleife rechnet
  * ihn 60-mal je Sekunde weiter, und ein Zustandswechsel je Bild würde dieselbe
@@ -12,7 +13,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LEKTIONEN, zeichenBis } from "@/lib/tippen/lektionen";
-import { nachschub } from "@/lib/tippen/woerter";
+import { nachschub, GROSS_KLEIN_WOERTER } from "@/lib/tippen/woerter";
 import {
   starteRegen, spawn, schritt, tippe, vorbei, naechstesZeichen, stufe, zufallAus, LEBEN_START,
   type Regen,
@@ -52,6 +53,7 @@ export default function Wortregen({
   rennen?: WortregenRennen;
 }) {
   const [bisLektion, setBisLektion] = useState(LEKTIONEN.length - 1);
+  const [grossKlein, setGrossKlein] = useState(false);
   const [phase, setPhase] = useState<Phase>("bereit");
   const [, setBild] = useState(0);
 
@@ -65,7 +67,8 @@ export default function Wortregen({
   const seed = rennen?.seed;
   const zufall = useMemo(() => (seed ? zufallAus(seed) : Math.random), [seed]);
 
-  const eigeneWoerter = woerter && woerter.length > 0 ? woerter : undefined;
+  const eigeneWoerter = woerter && woerter.length > 0 ? woerter : grossKlein ? GROSS_KLEIN_WOERTER : undefined;
+  const vonAussen = !!woerter && woerter.length > 0;
   const erlaubt = zeichenBis(bisLektion);
 
   const anschlag = useCallback((zeichen: string) => {
@@ -112,7 +115,7 @@ export default function Wortregen({
           anschlaege: next.anschlaege,
           fehler: next.fehler,
           dauer_ms: Math.round(next.laufzeit),
-          kontext: quelle ?? `bis Lektion ${bisLektion + 1}`,
+          kontext: quelle ?? (grossKlein ? "Groß und klein" : `bis Lektion ${bisLektion + 1}`),
         });
       } else raf = requestAnimationFrame(bild);
     };
@@ -142,16 +145,20 @@ export default function Wortregen({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
-        {eigeneWoerter ? (
+        {vonAussen ? (
           <span className="text-xs text-muted">
-            es regnen die {eigeneWoerter.length} Wörter aus{" "}
+            es regnen die {eigeneWoerter!.length} Wörter aus{" "}
             <b className="text-fg">{quelle ?? "der Sammlung"}</b>
           </span>
         ) : (
           <>
             <select
-              value={bisLektion}
-              onChange={e => setBisLektion(Number(e.target.value))}
+              value={grossKlein ? "gk" : bisLektion}
+              onChange={e => {
+                const gk = e.target.value === "gk";
+                setGrossKlein(gk);
+                if (!gk) setBisLektion(Number(e.target.value));
+              }}
               aria-label="Tasten bis Lektion"
               disabled={phase === "laeuft"}
               className="text-sm bg-surface border border-line rounded-lg px-3 py-1.5 disabled:opacity-50"
@@ -159,9 +166,12 @@ export default function Wortregen({
               {LEKTIONEN.map((l, i) => (
                 <option key={l.id} value={i}>Tasten bis Lektion {i + 1}</option>
               ))}
+              <option value="gk">Groß und klein ({GROSS_KLEIN_WOERTER.length} Wörter)</option>
             </select>
             <span className="text-xs text-muted">
-              es regnet nur aus: <b className="text-fg font-mono">{erlaubt.trim()}</b>
+              {grossKlein
+                ? <>Nomen groß, alles andere klein — <b className="text-fg">Groß/klein zählt</b>, Großes mit Umschalt</>
+                : <>es regnet nur aus: <b className="text-fg font-mono">{erlaubt.trim()}</b></>}
             </span>
           </>
         )}

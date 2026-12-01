@@ -6,7 +6,8 @@ import {
 import {
   starteJagd, jagdStart, jagdTreffer, jagdVorbei, jagdZiel, langsamste, schnitt, zieleFuer,
 } from "@/lib/tippen/tastenjagd";
-import { woerterFuer, silbeFuer, nachschub } from "@/lib/tippen/woerter";
+import { woerterFuer, silbeFuer, nachschub, GROSS_KLEIN_WOERTER } from "@/lib/tippen/woerter";
+import { zeichenZuTaste } from "@/lib/tippen/layout";
 import { zeichenBis, LEKTIONEN } from "@/lib/tippen/lektionen";
 
 /** Zufall mit fester Folge — damit die Tests nicht würfeln. */
@@ -202,5 +203,27 @@ describe("Wortregen im Wettschreiben", () => {
     expect([b(), b(), b()]).toEqual(folgeA);
     expect([c(), c(), c()]).not.toEqual(folgeA);
     expect(folgeA.every(x => x >= 0 && x < 1)).toBe(true);
+  });
+});
+
+describe("Wortregen »Groß und klein«", () => {
+  it("hat hundert verschiedene Wörter, große und kleine", () => {
+    expect(GROSS_KLEIN_WOERTER).toHaveLength(100);
+    expect(new Set(GROSS_KLEIN_WOERTER).size).toBe(100);
+    expect(GROSS_KLEIN_WOERTER.some(w => /^\p{Lu}/u.test(w))).toBe(true);
+    expect(GROSS_KLEIN_WOERTER.some(w => /^\p{Ll}/u.test(w))).toBe(true);
+  });
+
+  it("jedes Zeichen liegt auf der Tastatur (ohne Tottasten)", () => {
+    for (const w of GROSS_KLEIN_WOERTER) for (const c of w) expect(zeichenZuTaste(c), `${w}: ${c}`).toBeDefined();
+  });
+
+  it("klein getippt fängt kein großes Wort", () => {
+    let r = spawn(starteRegen(), "Haus", 0.5);
+    r = tippe(r, "h");
+    expect(r.fehler).toBe(1);
+    expect(r.aktiv).toBeNull();
+    for (const c of "Haus") r = tippe(r, c);
+    expect(r.gefangen).toBe(1);
   });
 });
