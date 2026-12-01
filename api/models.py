@@ -2326,6 +2326,27 @@ class TippSammlung(Base):
     creator: Mapped["Teacher"] = relationship()
 
 
+class PlayalongStueck(Base):
+    """Ein Arrangement für den Play-Along: Tempo, Takt, Teile und je Stimme
+    die Einsätze als Liste ``[schritt, zeichen, länge]``.
+
+    JSON-Blob-Muster wie TippSammlung: geprüft wird beim Speichern in
+    api/playalong_stueck.py. ``geteilt`` macht das Stück für alle Lehrkräfte
+    der Schule sichtbar (nur lesen und kopieren).
+    """
+    __tablename__ = "playalong_stuecke"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    titel: Mapped[str] = mapped_column(String(200), nullable=False)
+    daten: Mapped[dict] = mapped_column(JSON, nullable=False, server_default="{}")
+    geteilt: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default=sql_expr.false())
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("teachers.id", ondelete="CASCADE"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+    creator: Mapped["Teacher"] = relationship()
+
+
 class WettschreibenSession(Base):
     """Ein Tipp-Rennen: alle tippen denselben Text, die Balken laufen live.
 

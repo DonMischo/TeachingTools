@@ -69,6 +69,14 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#38bdf8",
   },
   {
+    slug: "playalong",
+    href: "/simulationen/playalong",
+    icon: "🥁",
+    title: "Play-Along",
+    description: "Klassenmusizieren im gemeinsamen Takt: der Beamer zeigt alle Stimmen als Neon-Spuren und macht den Ton, jedes Handy zeigt die eigene Stimme groß. Bodypercussion, Boomwhacker, Becher, Rhythmusinstrumente, Akkorde — mit Editor für eigene Arrangements.",
+    color: "#a855f7",
+  },
+  {
     slug: "leben",
     href: "/simulationen/leben",
     icon: "🎸",

@@ -205,6 +205,12 @@ CATALOG: list[CatalogTool] = [
     CatalogTool("leben", "🎸 Rock your Life", "🎸", "simulationen", {
         "use": _cap(True, True),
     }),
+    # Klassenmusizieren: Lehrkraft startet ein Arrangement, jede·r sieht die
+    # eigene Stimme im selben Takt (Server-Uhr), nur der Beamer macht Ton.
+    CatalogTool("playalong", "🥁 Play-Along", "🥁", "simulationen", {
+        "use": _cap(True, True),
+        "host": _cap(True, False),
+    }),
     CatalogTool("algo", "🔀 Algorithmen-Werkstatt", "🔀", "simulationen", {
         "use": _cap(True, True),
     }),

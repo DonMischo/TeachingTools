@@ -1742,6 +1742,9 @@ export interface WikiSeiteKurz { slug: string; titel: string; kategorie: string;
 export interface WikiSeiteOut extends WikiSeiteKurz { inhalt: string; autor: string; geaendert_von: string; darf_loeschen: boolean }
 export interface WikiVorlage { seiten: WikiSeiteIn[] }
 
+export interface PlayalongStueckKurz { id: number; titel: string; geteilt: boolean; mein: boolean; von: string | null; stimmen: number; tempo: number; daten: import("@/lib/playalong/typen").Stueck }
+export interface PlayalongStueckOut { id: number; titel: string; geteilt: boolean; mein: boolean; daten: import("@/lib/playalong/typen").Stueck }
+
 export const api = {
   // Playhub: Beitrittscode ohne Werkzeugnamen auflösen (siehe api/routers/play.py)
   play: {
@@ -2210,6 +2213,21 @@ export const api = {
       apiFetch<WettschreibenRennen>(`wettschreiben/${encodeURIComponent(code)}/start`, { method: "POST" }),
     beenden: (code: string) =>
       apiFetch<WettschreibenRennen>(`wettschreiben/${encodeURIComponent(code)}/ende`, { method: "POST" }),
+  },
+
+  // Play-Along: eigene Arrangements (api/routers/playalong.py)
+  playalong: {
+    liste: () => apiFetch<PlayalongStueckKurz[]>("playalong/stuecke"),
+    hole: (id: number) => apiFetch<PlayalongStueckOut>(`playalong/stuecke/${id}`),
+    anlegen: (daten: unknown, geteilt: boolean) =>
+      apiFetch<PlayalongStueckOut>("playalong/stuecke", { method: "POST", body: JSON.stringify({ daten, geteilt }) }),
+    aendern: (id: number, daten: unknown, geteilt: boolean) =>
+      apiFetch<PlayalongStueckOut>(`playalong/stuecke/${id}`, { method: "PUT", body: JSON.stringify({ daten, geteilt }) }),
+    loeschen: (id: number) => apiFetch<void>(`playalong/stuecke/${id}`, { method: "DELETE" }),
+    /** KI-Vorlage; Bausteine = Instrumentenarten (Werkzeuge gibt es hier nicht) */
+    template: (auswahl?: VorlageAuswahl) =>
+      apiFetch<Record<string, unknown>>("playalong/template" + (auswahl ? `?module=${encodeURIComponent(auswahl.module.join(","))}` : "")),
+    templateOptionen: () => apiFetch<{ module: VorlageModul[] }>("playalong/template/optionen"),
   },
 
   // Hochgeladenes Tippmaterial (siehe api/routers/tipptexte.py)

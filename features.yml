@@ -355,6 +355,17 @@ simulationen:
       - Galerie mit rund 90 Bildern zum Freischalten
       - Sitzungs-Dashboard - Scans, gelöste Aufträge, Erfolge und Flugzeit je Lernendem, Verlauf der Funde
       - Hintergrundmusik in Endlosschleife (3 s überblendet), abschaltbar per 🔊 und im Flugmenü
+  - id: playalong
+    name: Play-Along
+    kann:
+      - 3D-Bühne für den Beamer (three.js) - eine Neon-Spur je Stimme, Noten fliegen auf die Trefferlinie, Funken, Equalizer im Takt, Feuerwerk am Ende; 2D-Ersatz ohne WebGL
+      - Gemeinsame Uhr im Live-Raum (/api/playalong/{code}/ws) - Versatz zur Serverzeit per ping/pong (schnellste Probe), Start/Tempo/Schleife als Transport; nur der Beamer macht Ton
+      - Eigene Stimme groß auf dem Handy (fallende Noten, Ansage des nächsten Einsatzes, Vibration), freie Wahl oder Zuteilung durch die Lehrkraft (»Verteilen«)
+      - Synthetisierte Klänge ohne Samples - Bodypercussion, Rhythmusinstrumente, Becher, Boomwhacker in Rohrfarben, gezupfte Akkorde, 8 Grooves
+      - Transport mit Vorzählen, Tempo, Start ab Teil, Schleife je Teil, Stimmen zum Einüben vorspielen, eigene Aufnahme als Begleitung, Lautsprecher-Verzögerung
+      - 7 eingebaute Stücke (eigene oder gemeinfreie), Editor im Drumcomputer-Raster mit Takte kopieren/wiederholen, Tempo tippen, Vorhören; eigene Stücke speichern, mit Kolleg·innen teilen, als Datei exportieren/importieren
+      - Üben allein mit Mittippen (perfekt/gut/daneben, Serie, Treffsicherheit) - Bestwert im Sitzungs-Dashboard
+      - KI-Vorlage (📄 Vorlage, Instrumente wählbar) mit gegliederter Anleitung und Kurzschrift-Mustern ({takt, folge, mal}), Hochladen mit Prüfung jedes Zeichens samt Stimme/Takt/Schlag in der Meldung
   - id: leben
     name: Rock your Life
     kann:

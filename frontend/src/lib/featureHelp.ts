@@ -673,6 +673,19 @@ export const FEATURE_HELP: Record<string, FeatureHelp> = {
       { label: "📱 Mitmachen", text: "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet)." },
     ],
   },
+  playalong: {
+    title: "Play-Along",
+    intro: "Klassenmusizieren im gemeinsamen Takt, wie bei den Play-Along-Videos — nur mit eigenen Stücken und je Kind der eigenen Stimme. Der Beamer zeigt alle Stimmen als leuchtende Spuren und macht als einziges Gerät den Ton; jedes Handy oder Tablet zeigt nur die eigene Stimme, groß und im selben Takt.",
+    sections: [
+      { label: "🎬 Bühne", text: "Stück wählen, »▶ Los« (oder Leertaste). Die Noten fliegen auf die Trefferlinie zu; wenn sie sie berühren, ist der Einsatz. Vorzählen ist voreingestellt (ein Takt). Tempo, Groove, »Start ab« und »Schleife« (einen Teil immer wieder) stehen unter der Bühne, ⛶ macht Vollbild für den Beamer. Am Ende eines Stücks gibt es ein Feuerwerk." },
+      { label: "🔊 Einüben", text: "In der Stimmenliste rechts spielt 🔊 eine Stimme hörbar mit — gut zum Einüben. Sobald eine Gruppe sicher ist: 🔇, dann spielt nur noch die Klasse. Beim Darüberfahren werden die anderen Spuren gedimmt." },
+      { label: "📱 Klasse", text: "»Klasse mitspielen lassen« öffnet eine Sitzung; über »📱 Zum Mitmachen« kommen alle per QR-Code herein (auch als Gast). Wer drin ist, wählt selbst eine Stimme oder bekommt eine zugeteilt (»🎲 Verteilen« oder je Person). Die Geräte rechnen mit einer gemeinsamen Uhr: jedes misst seinen Abstand zur Serverzeit (oben steht, auf wie viele Millisekunden genau) und braucht danach den Server nicht mehr. Die Geräte machen bewusst keinen Ton — das wäre nie gleichzeitig." },
+      { label: "🎼 Stücke", text: "Sieben eingebaute Stücke (Bodypercussion, Boomwhacker mit Bruder Jakob und Ode an die Freude, Rhythmus-Rondo, Becher-Beat, Pachelbel, Walzer im 3/4-Takt). Eigene Stücke baut der Editor: ein Raster wie beim Drumcomputer, je Zeile eine Stimme, Klick setzt das Zeichen. Takte markieren, kopieren und »bis zum Ende wiederholen« macht eine Begleitung in Sekunden. Eigene Stücke lassen sich mit Kolleg·innen teilen und als Datei weitergeben." },
+      { label: "📄 Vorlage für die KI", text: "»📄 Vorlage« im Reiter Stücke lädt ein Beispiel-Stück samt Anleitung für eine KI. Vorher wählen Sie die Instrumente (Bodypercussion, Rhythmusinstrumente, Boomwhacker, Akkorde, Becher, freier Text) — nur die stehen in Anleitung und Beispiel. Die KI schreibt die Stimmen in einer Kurzschrift (»st . kl . st . kl .« je Takt, mit Wiederholungen). Die fertige Datei mit »⬆ Hochladen« speichern; passt etwas nicht, nennt die Meldung Stimme, Takt und Schlag. Danach lässt sich alles im Editor anpassen." },
+      { label: "🎵 Eigene Aufnahme", text: "Statt des eingebauten Grooves kann der Beamer eine eigene Aufnahme abspielen (Mischpult → Eigene Aufnahme). Die Datei bleibt auf dem Rechner. Im Editor steht, bei welcher Sekunde Takt 1 beginnt; das Tempo des Stücks muss zur Aufnahme passen. Für Bluetooth-Lautsprecher gibt es die Lautsprecher-Verzögerung." },
+      { label: "🎯 Üben", text: "Allein üben: Stück und Stimme wählen, Tempo 50–120 %. Mit »Mittippen« wird es ein Rhythmusspiel: bei jedem Einsatz tippen oder die Leertaste drücken — perfekt, gut, daneben, verpasst und eine Treffsicherheit in Prozent. Der Bestwert erscheint im Dashboard der Sitzung." },
+    ],
+  },
   stromkreis: {
     title: "Stromkreise",
     intro: "Schaltungen bauen und zusehen, wie der Strom fließt. Gerechnet wird wie in einem Schaltungssimulator (Knotenpotenzialverfahren), vereinfacht für die Schule: ideale Leitungen, Quellen mit Innenwiderstand, Trafo ohne Kernverluste. Vorbild ist der Circuit Simulator von Paul Falstad; alles läuft im Browser.",

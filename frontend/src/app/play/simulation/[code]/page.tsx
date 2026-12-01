@@ -50,6 +50,7 @@ import ElemonSpiel from "@/components/elemon/ElemonSpiel";
 import Uebung from "@/components/simulationen/Uebung";
 import KiWerkstatt from "@/components/ki/KiWerkstatt";
 import Sonnensystem from "@/components/sonnensystem/Sonnensystem";
+import { PlayAlongSpieler } from "@/components/playalong/Spieler";
 import Verkehr from "@/components/verkehr/Verkehr";
 import RockYourLife from "@/components/leben/RockYourLife";
 import Leviathan from "@/components/leviathan/Leviathan";
@@ -145,6 +146,8 @@ const TOOLS: Record<string, { title: string; icon: string; node: React.ReactNode
   "main-character": { title: "Main Character", icon: "👑", node: null },
   // Der Flug merkt sich Erforschtes je Code bzw. Konto — dafür braucht er den Code.
   sonnensystem: { title: "Sonnensystem", icon: "🪐", node: null },
+  // Play-Along ist ein Live-Raum je Code (gemeinsame Uhr, Zuteilung) — Code und Gast-Token.
+  playalong: { title: "Play-Along", icon: "🥁", node: null },
   // Die Stadt ist ein Live-Raum je Code — dafür braucht sie Code und Gast-Token.
   verkehr: { title: "GTA – Ganztagsaufmerksamkeit im Verkehr – zu Fuß", icon: "🚦", node: null },
   // Die Lebenssimulation meldet Stand und Protokoll an die Lehrkraft — dafür braucht sie Code und Gast-Token.
@@ -273,6 +276,8 @@ export default function SimulationJoinPage() {
               : `gast-${code}`}
               lehrkraft={auth?.role === "teacher" || auth?.role === "admin"}
               zugang={{ code, token: guest.token }} />
+        : session.tool_slug === "playalong"
+          ? <PlayAlongSpieler zugang={{ code, token: auth ? null : guest.token }} />
         : session.tool_slug === "verkehr"
           ? <Verkehr zugang={{ code, token: guest.token }}
               // Wie beim Maus-Führerschein: Angemeldete je Konto, Gäste je Code und Gast-Id.

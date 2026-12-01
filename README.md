@@ -126,6 +126,10 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Leviathan** — vernetzte Regierungssimulation
 - **GTA – Verkehr** — zu Fuß durchs echte Schulviertel, mit Fußgänger-Führerschein
 
+**Musik**
+
+- **Play-Along** — Klassenmusizieren im gemeinsamen Takt: Beamer mit Neon-Spuren und Ton, jedes Gerät zeigt die eigene Stimme; Editor für eigene Arrangements
+
 ### 🔨 Tools für Lehrkräfte
 
 - **[Schreibraum](https://github.com/DonMischo/TeachingTools/wiki/Tools#schreibraum)** — die Klasse schreibt gemeinsam an einem Text

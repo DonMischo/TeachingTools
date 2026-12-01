@@ -24,8 +24,12 @@ export function vorlageSpeichern(inhalt: unknown, dateiname: string) {
   URL.revokeObjectURL(a.href);
 }
 
-export function VorlageDialog({ titel, immer, optionen, onClose, onDownload }: {
+export function VorlageDialog({ titel, immer, optionen, onClose, onDownload, mitWerkzeugen = true, bausteineTitel = "Bausteine" }: {
   titel: string;
+  /** Simulationen als Werkzeuge anbieten (TaskCrawler, Caputh) — Play-Along kennt keine */
+  mitWerkzeugen?: boolean;
+  /** Überschrift der Bausteine (Play-Along: Instrumente) */
+  bausteineTitel?: string;
   /** Was ohne Auswahl immer drin ist, in einem Satz. */
   immer: string;
   optionen: () => Promise<{ module: VorlageModul[] }>;
@@ -69,7 +73,7 @@ export function VorlageDialog({ titel, immer, optionen, onClose, onDownload }: {
         </p>
 
         <section className="flex flex-col gap-2">
-          <h4 className="text-sm font-semibold">Bausteine</h4>
+          <h4 className="text-sm font-semibold">{bausteineTitel}</h4>
           {!opt ? <p className="text-xs text-muted">Lade …</p> : (
             <div className="grid gap-1.5 sm:grid-cols-2">
               {opt.module.map(m => (
@@ -86,7 +90,7 @@ export function VorlageDialog({ titel, immer, optionen, onClose, onDownload }: {
           )}
         </section>
 
-        <section className="flex flex-col gap-2">
+        {mitWerkzeugen && <section className="flex flex-col gap-2">
           <div className="flex items-baseline justify-between gap-2 flex-wrap">
             <h4 className="text-sm font-semibold">Werkzeuge (Simulationen)</h4>
             <span className="text-xs text-muted">{werkzeuge.length === 0 ? "keine gewählt" : `${werkzeuge.length} gewählt`}</span>
@@ -112,7 +116,7 @@ export function VorlageDialog({ titel, immer, optionen, onClose, onDownload }: {
               </label>
             ))}
           </div>
-        </section>
+        </section>}
 
         <p className="text-xs text-muted">
           Tipp: Bricht die Antwort der KI ab, lass sie erst einen Plan schreiben und dann Abschnitt für Abschnitt.

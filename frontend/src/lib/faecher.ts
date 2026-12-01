@@ -18,6 +18,7 @@ export const FAECHER: { name: string; farbe: string }[] = [
   { name: "Wirtschaft und Recht", farbe: "#e11d48" },
   { name: "Sozialkunde", farbe: "#f59e0b" },
   { name: "Verkehrserziehung", farbe: "#eab308" },
+  { name: "Musik", farbe: "#a855f7" },
 ];
 
 /** Voreinstellung: welche Fächer ein Werkzeug hat, solange niemand sie ändert. */
@@ -30,6 +31,7 @@ export const STANDARD_FAECHER: Record<string, string[]> = {
   funktionen: ["Mathematik"],
   ki: ["Informatik"],
   sonnensystem: ["Physik", "Astronomie", "Geografie"],
+  playalong: ["Musik"],
   leben: ["Wirtschaft und Recht", "Sozialkunde"],
   leviathan: ["Sozialkunde", "Wirtschaft und Recht", "Geografie"],
   kueste: ["Geografie"],
