@@ -54,3 +54,21 @@ describe("Spickzettel-PDF", () => {
     expect(doc.getNumberOfPages()).toBe(1);
   });
 });
+
+describe("Dashboard-Ansicht", () => {
+  it("zeigt Schreib-Lektionen und Challenge-Runden", async () => {
+    const { markierAnsicht } = await import("@/lib/markieren/sitzung");
+    const a = markierAnsicht();
+    const d = {
+      lektionen: ["doppelklick"], schreiben: ["gross", "umlaute"], quellen: {},
+      challenge: { gemischt: { best_ms: 41000, runden: 3 }, tastatur: { best_ms: null, runden: 2 } },
+    };
+    const wert = (id: string) => (a.spalten.find(s => s.id === id) as { wert: (d: object) => unknown }).wert(d);
+    expect(wert("schreiben")).toBe(2);
+    expect(wert("runden")).toBe(5);
+    expect(a.geschafft!(d, "schreiben:gross")).toBe(true);
+    expect(a.geschafft!(d, "schreiben:satzzeichen")).toBe(false);
+    expect(a.geschafft!(d, "doppelklick")).toBe(true);
+    expect(new Set(a.aufgaben!.map(x => x.id)).size).toBe(a.aufgaben!.length);
+  });
+});
