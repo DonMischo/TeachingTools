@@ -24,7 +24,7 @@
  * Kennt wie das Gebäude keine Inhalte: Wer die Welt benutzt, gibt Karte,
  * Zustände und Abschnitt vor und entscheidet, was bei der Ankunft passiert.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import * as THREE from "three";
 import {
   ZELLE, feldBei, feldMitte, freiWeg, freieStrecke, istFrei, ortBei, ortMitte, schiebeHeraus,
@@ -109,7 +109,9 @@ const RUNE: Record<Taste, { zeichen: string; farbe: string }> = {
 };
 /** Steuerkreuz: Reihenfolge der Knöpfe im 3×3-Raster (null = leer) */
 const KREUZ: (Taste | null)[] = [null, "hoch", null, "links", null, "rechts", null, "runter", null];
-const PFEIL: Record<Taste, string> = { links: "⬅", rechts: "➡", hoch: "⬆", runter: "⬇", los: "👊" };
+/** Ausweichen: so lange (s) blinzeln die Augen, bevor sie zur Seite schauen */
+const BLINZELN = 0.24;
+const PFEIL: Record<Taste, string> ={ links: "⬅", rechts: "➡", hoch: "⬆", runter: "⬇", los: "👊" };
 const TASTE: Record<string, Taste> = {
   e: "los", enter: "los", " ": "los", a: "links", arrowleft: "links", d: "rechts", arrowright: "rechts",
   w: "hoch", arrowup: "hoch", s: "runter", arrowdown: "runter",
@@ -176,6 +178,7 @@ export default function FreiWelt({
   const kraftEl = useRef<HTMLDivElement>(null);
   const pusteEl = useRef<HTMLDivElement>(null);
   const taktEl = useRef<HTMLDivElement>(null);
+  const augenEl = useRef<HTMLDivElement>(null);
   const [volltreffer, setVolltreffer] = useState(0);
   const karteEl = useRef<HTMLCanvasElement>(null);
   const pfeilEl = useRef<HTMLDivElement>(null);
@@ -210,6 +213,12 @@ export default function FreiWelt({
     pfadOrt: null as FreiOrt | null,
     tasten: new Set<string>(),
     knueppel: { x: 0, y: 0 },
+    /** linke Maustaste gehalten: die Figur läuft zum Zeiger (Bildschirmpunkt) */
+    maus: null as { x: number; y: number } | null,
+    /** schon betretene Orte je Ebene: die öffnen sich beim Drüberlaufen nicht noch einmal, nur mit E */
+    besucht: new WeakMap<object, Set<string>>(),
+    /** zu diesem Ort wurde ausdrücklich geschickt (Klick, Nummer, Liste): der öffnet sich auch erneut */
+    gewollt: "",
     /** an welchem Ort die Figur gerade steht */
     drin: "",
     wandHoehe: 0,
@@ -290,6 +299,10 @@ export default function FreiWelt({
   const betrete = (ort: FreiOrt) => {
     const l = lage.current;
     if (l.warte || l.duell) return;
+    const eb = l.plan.ebenen[l.stock];
+    const schon = l.besucht.get(eb) ?? new Set<string>();
+    schon.add(ortSchluessel(ort));
+    l.besucht.set(eb, schon);
     const z = ort.art === "raum" ? l.zustaende[l.stock]?.[ort.raum] : null;
     const st = ort.art === "raum" ? station(ort.raum) : null;
     // vorgegebenes Sammelspiel statt Erz (bei Stufe »aus« bleibt es beim Erz)
@@ -377,6 +390,7 @@ export default function FreiWelt({
     if (ort && ortSchluessel(ortBei(e, l.x, l.z, l.stock > 0)) === ortSchluessel(ort)) { if (!wartetAufStart(ort)) betrete(ort); return; }
     l.pfad = freiWeg(e, von, ziel).map(([x, y]) => [feldMitte(x), feldMitte(y)]);
     l.pfadOrt = ort;
+    l.gewollt = ort ? ortSchluessel(ort) : "";
   };
 
   // ── einmalig: Renderer, Licht, Eingaben, Schleife ────────────────────────
@@ -475,7 +489,7 @@ export default function FreiWelt({
       if (!LAUF.has(k)) return;
       ev.preventDefault();
       l.tasten.add(k);
-      if (k !== "shift") { l.pfad = []; l.pfadOrt = null; }
+      if (k !== "shift") { l.pfad = []; l.pfadOrt = null; l.gewollt = ""; }
     };
     const hoch = (ev: KeyboardEvent) => {
       lage.current.tasten.delete(ev.key.toLowerCase());
@@ -486,12 +500,14 @@ export default function FreiWelt({
     window.addEventListener("keyup", hoch);
     window.addEventListener("blur", weg);
 
-    // ── Zeiger: ziehen dreht, tippen läuft ──
+    // ── Zeiger: ziehen dreht, tippen läuft; Maus: rechts halten dreht, links halten läuft zum Zeiger ──
     const zeiger = new THREE.Raycaster();
-    let griff: { id: number; x: number; y: number; weit: number; zeit: number } | null = null;
+    let griff: { id: number; x: number; y: number; weit: number; zeit: number; art: "finger" | "lauf" | "dreh" } | null = null;
     const druck = (ev: PointerEvent) => {
       if (!lage.current.aktiv) return;
-      griff = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, weit: 0, zeit: performance.now() };
+      const art = ev.pointerType !== "mouse" ? "finger" : ev.button === 0 ? "lauf" : "dreh";
+      griff = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, weit: 0, zeit: performance.now(), art };
+      if (art === "lauf") lage.current.maus = { x: ev.clientX, y: ev.clientY };
       flaeche.setPointerCapture(ev.pointerId);
     };
     const zug = (ev: PointerEvent) => {
@@ -499,6 +515,7 @@ export default function FreiWelt({
       const l = lage.current, dx = ev.clientX - griff.x, dy = ev.clientY - griff.y;
       griff.weit += Math.abs(dx) + Math.abs(dy);
       griff.x = ev.clientX; griff.y = ev.clientY;
+      if (griff.art === "lauf") { if (l.maus) l.maus = { x: ev.clientX, y: ev.clientY }; return; }
       if (griff.weit < 6) return;
       if (l.oben) return; // die Draufsicht bleibt nach Norden ausgerichtet
       l.blick -= dx * 0.006;
@@ -506,9 +523,10 @@ export default function FreiWelt({
     };
     const los = (ev: PointerEvent) => {
       if (!griff || griff.id !== ev.pointerId) return;
-      const tipp = griff.weit < 6 && performance.now() - griff.zeit < 500;
+      const tipp = griff.weit < 6 && performance.now() - griff.zeit < 500 && griff.art !== "dreh";
       griff = null;
       const l = lage.current;
+      l.maus = null;
       if (!tipp || !l.aktiv) return;
       const r = flaeche.getBoundingClientRect();
       zeiger.setFromCamera(new THREE.Vector2(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1), kamera);
@@ -533,6 +551,9 @@ export default function FreiWelt({
     flaeche.addEventListener("pointerup", los);
     flaeche.addEventListener("pointercancel", los);
     flaeche.addEventListener("wheel", rad, { passive: false });
+    // die rechte Maustaste dreht die Kamera: kein Kontextmenü im Spiel
+    const keinMenue = (ev: MouseEvent) => ev.preventDefault();
+    flaeche.addEventListener("contextmenu", keinMenue);
 
     // ── Schleife ──
     const auge = new THREE.Vector3(), kopf = new THREE.Vector3(), punkt = new THREE.Vector3();
@@ -573,6 +594,11 @@ export default function FreiWelt({
           if (ladeEl.current) ladeEl.current.style.width = `${Math.min(100, k.ladung * 100)}%`;
           if (kraftEl.current) kraftEl.current.style.width = `${k.kraft * 100}%`;
           if (pusteEl.current) pusteEl.current.style.width = `${k.ausdauer * 100}%`;
+          // Ausweichen: die Augen starren, blinzeln kurz vor dem Moment, dann schauen sie zur Seite
+          if (augenEl.current && k.art === "ausweichen") {
+            const w = (k.t - (k.ab - BLINZELN)) / BLINZELN;
+            augenEl.current.style.setProperty("--lid", String(w > 0 && w < 1 ? Math.sin(w * Math.PI) : 0));
+          }
           if ((k.art === "block" || k.art === "ziel" || k.art === "kraft") && !l.duellSchlag && k.t > 0.3) { l.duellSchlag = true; monster?.spiele("angriff"); }
           if (k.art === "konter" && !l.duellSchlag && anteil > KONTER_ZIEL - 0.25) { l.duellSchlag = true; monster?.spiele("angriff"); }
           if (k.art === "ausweichen" && !l.duellGezeigt && k.t >= k.ab) { l.duellGezeigt = true; monster?.spiele("angriff"); l.setDuell(bildVon(k, true)); }
@@ -639,7 +665,19 @@ export default function FreiWelt({
       if (!l.oben) l.blick += dreh * DREHEN * dt;
 
       let vx = 0, vz = 0, tempo = 0;
-      if (l.pfad.length) {
+      // linke Maustaste gehalten: geradewegs zum Punkt unter dem Zeiger (weit weg rennt die Figur)
+      let mausZiel: THREE.Vector3 | null = null;
+      if (l.maus && l.aktiv && !l.warte && !l.duell) {
+        const r = flaeche.getBoundingClientRect();
+        zeiger.setFromCamera(new THREE.Vector2(((l.maus.x - r.left) / r.width) * 2 - 1, -((l.maus.y - r.top) / r.height) * 2 + 1), kamera);
+        const p = new THREE.Vector3();
+        if (zeiger.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -l.y), p)) mausZiel = p;
+        l.pfad = []; l.pfadOrt = null; l.gewollt = "";
+      }
+      if (mausZiel) {
+        const ab = Math.hypot(mausZiel.x - l.x, mausZiel.z - l.z);
+        if (ab > 0.4) { vx = (mausZiel.x - l.x) / ab; vz = (mausZiel.z - l.z) / ab; tempo = ab > 6 ? RENNEN : GEHEN; }
+      } else if (l.pfad.length) {
         // gerade Strecken abkürzen: den fernsten Wegpunkt ansteuern, zu dem nichts im Weg ist
         // (mit Abstand zur Wand: sonst schneidet die Figur Ecken an und prallt ab)
         while (l.pfad.length > 1 && freieStrecke(e, l.x, l.z, l.pfad[1][0], l.pfad[1][1], ABSTAND_WAND) === 1) l.pfad.shift();
@@ -717,11 +755,14 @@ export default function FreiWelt({
         l.hiebSperre = 0;
         // Der Rückweg öffnet sich nur auf Wunsch (E bzw. Knopf), sonst liefe man aus Versehen zurück;
         // ein Erz wartet auf die Hiebe, ein Kampf auf den Startknopf. Alles andere beginnt von selbst.
+        // Schon betretene Orte öffnen sich beim Drüberlaufen nicht noch einmal (nur mit E oder wenn man ausdrücklich hingeschickt wurde)
         const erz = ort?.art === "raum" && l.zustaende[l.stock]?.[ort.raum] === "info";
-        if (ort && ort.art !== "zurueck" && l.aktiv) {
-          l.pfad = []; l.pfadOrt = null; l.tasten.clear();
+        const schon = !!schluessel && !!l.besucht.get(e)?.has(schluessel) && l.gewollt !== schluessel;
+        if (ort && ort.art !== "zurueck" && l.aktiv && !schon) {
+          l.pfad = []; l.pfadOrt = null; l.tasten.clear(); l.maus = null;
           if (!erz && !wartetAufStart(ort)) betrete(ort);
         }
+        if (ort) l.gewollt = "";
       }
 
       // Draufsicht: schräg von Süden, weit oben; die Durchsicht schneidet um die Figur alles Hohe weg
@@ -1092,10 +1133,21 @@ export default function FreiWelt({
             )}
             {duell.art === "ausweichen" && (
               <>
-                <div className="text-6xl h-20 flex items-center" data-richtung={duell.richtung ?? ""}>{duell.richtung ? PFEIL[duell.richtung] : "👀"}</div>
+                {/* zwei Augen starren dich an, blinzeln und schauen dann nach links oder rechts */}
+                <div ref={augenEl} className="h-20 flex items-center gap-3" data-richtung={duell.richtung ?? ""} style={{ "--lid": "0" } as CSSProperties}>
+                  {[0, 1].map(i => (
+                    <div key={i} className="relative w-16 h-12 rounded-[50%] bg-white border-[3px] border-gray-900 overflow-hidden">
+                      <div className="absolute left-1/2 top-1/2 w-7 h-7 -ml-3.5 -mt-3.5 rounded-full bg-gray-900 transition-transform duration-75"
+                        style={{ transform: duell.richtung ? `translateX(${duell.richtung === "links" ? -17 : 17}px)` : "scale(1.15)" }}>
+                        <div className="absolute left-1.5 top-1.5 w-2 h-2 rounded-full bg-white" />
+                      </div>
+                      <div className="absolute inset-x-0 top-0 bg-violet-700 border-b-[3px] border-gray-900" style={{ height: "calc(var(--lid) * 100%)" }} />
+                    </div>
+                  ))}
+                </div>
                 <p className="text-xs text-muted text-center">
                   {duell.ergebnis === "gut" && duell.reaktion !== null ? `Reaktion: ${duell.reaktion.toFixed(2).replace(".", ",")} s`
-                    : duell.richtung ? "Schnell in diese Richtung!" : "Achtung … gleich zeigt ein Pfeil, wohin du ausweichst (A/D oder ←/→)."}
+                    : duell.richtung ? "Schnell dorthin, wohin die Augen schauen!" : "Achtung … nach dem Blinzeln schauen die Augen, wohin du ausweichst (A/D oder ←/→)."}
                 </p>
                 <div className="flex gap-3">
                   {(["links", "rechts"] as const).map(t => (

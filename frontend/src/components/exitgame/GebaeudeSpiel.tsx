@@ -5,7 +5,7 @@
  * wird wie in der Folienansicht auf dem Server (gleiche Ereignisse,
  * gleiche Aufgaben-Bausteine) — das Gebäude ist nur eine andere Ansicht.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   api, type DdaAdaptation, type ExitGameAttemptSummary, type ExitGameData, type ExitGameFragment,
 } from "@/lib/api";
@@ -203,6 +203,19 @@ export default function GebaeudeSpiel({
     else zeige(idx);
   };
 
+  // Vollbild: die Spielfläche samt Aufgaben-Fenstern füllt den Schirm
+  const spielEl = useRef<HTMLDivElement>(null);
+  const [vollbild, setVollbild] = useState(false);
+  useEffect(() => {
+    const neu = () => setVollbild(document.fullscreenElement === spielEl.current && !!spielEl.current);
+    document.addEventListener("fullscreenchange", neu);
+    return () => document.removeEventListener("fullscreenchange", neu);
+  }, []);
+  const umschaltenVollbild = () => {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else spielEl.current?.requestFullscreen?.().catch(() => {});
+  };
+
   const s = offen !== null ? slides[offen] : null;
   const abschnitt = teile[stock];
   const verlies = monster[stock];
@@ -212,7 +225,7 @@ export default function GebaeudeSpiel({
     <div className="flex flex-col gap-3 flex-1 min-h-0">
       {/* ab lg füllt das Spiel die ganze Höhe; darunter bleibt die Karte 70vh hoch */}
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] lg:grid-rows-[minmax(0,1fr)] gap-3 items-start lg:items-stretch lg:flex-1 lg:min-h-0">
-        <div className="relative h-[70vh] min-h-[380px] lg:h-auto rounded-2xl border border-line overflow-hidden bg-linear-to-b from-sky-900/30 to-transparent">
+        <div ref={spielEl} className={`relative h-[70vh] min-h-[380px] lg:h-auto overflow-hidden bg-linear-to-b from-sky-900/30 to-transparent ${vollbild ? "bg-page" : "rounded-2xl border border-line"}`}>
           {freiPlan
             ? <FreiWelt plan={freiPlan} stock={stock} zustaende={zustaende} zielOffen={zielOffen} objekte={objekte}
                 stile={freiStile} waechter={waechter} kaempfe={kaempfe} bosse={bosse} seed={seedAus(code)} gegenschlag={gegenschlag}
@@ -226,6 +239,11 @@ export default function GebaeudeSpiel({
               {W.icon} {W.stock} {stock + 1} / {teile.length}
             </div>
             <AvatarWahl avatar={avatar} onWahl={setAvatar} startOffen={ersteWahl} />
+            <button onClick={umschaltenVollbild} data-vollbild={vollbild ? "an" : "aus"}
+              className="rounded-lg bg-surface/90 border border-line px-2 py-1 text-xs font-bold hover:border-accent"
+              title={vollbild ? "Vollbild verlassen (Esc)" : "Vollbild"}>
+              {vollbild ? "🗗 Fenster" : "⛶ Vollbild"}
+            </button>
           </div>
 
           {neueErfolge.length > 0 && (
@@ -337,7 +355,7 @@ export default function GebaeudeSpiel({
           <h2 className="font-black">{data.title}</h2>
           <p className="text-xs text-muted">
             {frei
-              ? "Laufe mit W/S oder den Pfeiltasten, drehe dich mit A/D oder durch Ziehen mit der Maus (Umschalt rennt, Mausrad zoomt). »2D« oben rechts bzw. V zeigt dieselbe Welt von oben. Ein Klick auf den Boden oder eine Station läuft hin, ebenso die Nummer (1–9, 0 = Tor). Blaues Erz baust du mit E ab (drei Hiebe) und bekommst einen Info-Splitter; an den Aufgaben wartet ein kleiner Kampf"
+              ? "Laufe mit W/S oder den Pfeiltasten oder halte die linke Maustaste (die Figur läuft zum Zeiger), drehe dich mit A/D oder mit gehaltener rechter Maustaste (Umschalt rennt, Mausrad zoomt). »2D« oben rechts bzw. V zeigt dieselbe Welt von oben. Ein Klick auf den Boden oder eine Station läuft hin, ebenso die Nummer (1–9, 0 = Tor). Eine schon besuchte Station öffnet sich beim Drüberlaufen nicht noch einmal, nur mit E. Blaues Erz baust du mit E ab (drei Hiebe) und bekommst einen Info-Splitter; an den Aufgaben wartet ein kleiner Kampf"
               : "Klicke auf den Boden oder ein Zimmer, nutze die Pfeiltasten oder tippe die Zimmernummer (1–9, 0 = Treppe bzw. Tür). In den Zimmern warten Erklärungen und Aufgaben"}
             {verlies ? " — die Monster geben sich erst geschlagen, wenn du ihre Aufgabe löst" : ""}; jede gelöste Aufgabe gibt einen
             Codeschnipsel für {frei ? (verlies ? "den Boss am Tor" : "das Tor") : art === "ebene" ? "die nächste Tür" : verlies ? "den Boss an der Treppe" : "die Tür zum Treppenhaus"}.
