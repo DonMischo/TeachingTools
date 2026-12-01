@@ -106,7 +106,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Maus-Führerschein** — PC-Grundkurs auf nachgebautem Windows, Ubuntu, macOS und Handy
 - **Markieren und Bearbeiten** — Textbearbeitung und Tastenkürzel, Quellen fürs Referat
 - **PC-Werkstatt** — PC, 386er und Raspberry Pi zusammenbauen, Handy zerlegen
-- **Digitale Bilder** — Pixel, Bits und Farben, Auflösung und Speicher, Codieren (Geheimbild per Geheimpost an die Klasse), BMP/PNG/GIF/JPG mit echten Größen, Kompression zum Zusehen, IrfanView-Trainer, »Echt oder bearbeitet?«, das Spiel Bildfunk und 19 Erfolge
+- **Digitale Bilder** — Pixel, Bits und Farben, Auflösung und Speicher, Codieren (Geheimbild per Geheimpost an die Klasse), BMP/PNG/GIF/JPG mit echten Größen, Kompression zum Zusehen, IrfanView-Trainer, »Echt oder bearbeitet?«, das Spiel Bildfunk und 18 Erfolge
 - **Schichtenmodell** — OSI/TCP-IP mit echten Bytes, ein Katzenfoto reist nach Tokio
 - **Algorithmen-Werkstatt** — Automaten, Flussdiagramme und Code-Abenteuer mit Blöcken
 - **Diagramm-Werkstatt** — Ablaufdiagramme und Mindmaps mit D2

@@ -276,7 +276,7 @@ simulationen:
       - "Bearbeiten: Zoom bis 6 400 % mit RGB-Werten je Pixel, IrfanView-Trainer (vollständige deutsche Menüs, Wichtiges mit rotem Dreieck, Markieren/Ausschneiden/Einfügen, Auto-Korrektur, Farbe ersetzen, 15 Aufträge), »Echt oder bearbeitet?« mit Vorher/Nachher und Diskussionsfragen"
       - "Spiel Bildfunk: Sonde Pixi funkt Bilder vom Mond, acht Missionen, echte Merkmalsprüfung im empfangenen Bild, Sterne nach Abstand zur kleinsten Lösung"
       - Merkblatt zum Ausdrucken
-      - "Erfolge: 19 in drei Gruppen (Entdecken, Können, Bildfunk), Blatt »🏆 Erfolge« mit Fortschritt, Meldung beim Erreichen, auch unter /erfolge"
+      - "Erfolge: 18 in drei Gruppen (Entdecken, Können, Bildfunk), Blatt »🏆 Erfolge« mit Fortschritt, Meldung beim Erreichen, auch unter /erfolge"
       - "Sitzungs-Dashboard: Aufgaben je Blatt, Bildfunk-Sterne als Rangliste, Farbmischer, Verlauf"
   - id: vierecke
     name: Vierecke
