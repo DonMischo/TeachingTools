@@ -58,7 +58,7 @@ const HOEHLE: Rgb = [60, 50, 70], ROT: Rgb = [220, 40, 50], GRUEN: Rgb = [30, 21
  * Kristall und Höhlenwand (die Wand gewinnt), bei 32 × 32 bleibt er zu drei Vierteln Kristall.
  */
 function kristall(r: Raster, m: number, c: Rgb) {
-  vieleck(r, [[m - 3, 100], [m - 3, 54], [m, 42], [m + 3, 54], [m + 3, 100]], c);
+  vieleck(r, [[m - 3, 100], [m - 3, 62], [m, 26], [m + 3, 62], [m + 3, 100]], c);
 }
 const KRISTALL_X = [24, 64, 104];
 function hoehle(): Raster {
