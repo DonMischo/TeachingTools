@@ -172,3 +172,24 @@ Auswertung jederzeit: Auf Host-Seiten öffnet sie `AuswertungKnopf`, in Sims das
 2. In `lib/<slug>/sitzung.ts` die `SitzungAnsicht` beschreiben: `spalten` (Kennzahlen), optional `aufgaben` + `geschafft` (Matrix), `rang`, und `log: d => liste(d, "log") as LogEintrag[]` für den aufklappbaren Verlauf.
 3. Die Seite gibt sie der Leiste mit: `<ToolSessionBar tool="slug" title="…" ansicht={meineAnsicht()} />`.
 4. Lehrkräfte melden keinen Stand (`useSimZugang()` ist für sie leer); Tests mit gemocktem `useMeinStand` prüfen, was gemeldet wird.
+
+## 10. Tipps und Begleiterin
+
+`components/begleiterin/Tipp.tsx`, `components/begleiterin/Begleiterin.tsx`
+
+Die Begleiterin (Pixelfigur unten rechts) steht in jedem Werkzeug und unter `/play`. Sie kommt aus der `AppShell`, kein Werkzeug baut sie selbst ein. Ein Klick auf sie zeigt die Kurzhilfe (`lib/featureHelp.ts`) und den Wiki-Eintrag zum Feature. In der Seitenleiste schaltet ihr Gesicht sie an (farbig) und aus (grau).
+
+**Tipps einer Sim** laufen über `<Tipp>`, nicht über eine eigene Zeile:
+
+```tsx
+<Tipp text={hinweis} titel="✋ Noch nicht">
+  <p className="text-sm font-bold text-amber-600">✋ {hinweis}</p>
+</Tipp>
+```
+
+- Ist die Begleiterin an, sagt sie den Tipp in ihrer Sprechblase, und an der Stelle erscheint nichts.
+- Ist sie aus, steht `children` in der Sim (ohne `children` eine schlichte Zeile »💡 text«).
+- `text` leer oder `null` heißt: kein Tipp. Die Sprechblase geht dann wieder weg.
+- Seiten ohne Werkzeug-Slug im Pfad sagen ihr mit `useBegleiterFeature(slug)`, welches Werkzeug läuft (so macht es `/play/simulation/<code>`).
+- Lösungen, die erst nach einem Klick auf »💡 Tipp« erscheinen sollen, bleiben hinter dem Knopf. Erst der aufgedeckte Tipp kommt in `<Tipp>`.
+

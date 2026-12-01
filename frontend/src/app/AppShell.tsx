@@ -9,6 +9,7 @@ import { LessonGuideSidebar } from "@/components/LessonGuideSidebar";
 import { MaterialViewerOverlay } from "@/components/MaterialViewerOverlay";
 import { LehrkraftLeiste } from "@/components/LehrkraftSpielt";
 import { SimSitzungAuto } from "@/contexts/SimSitzungContext";
+import { Begleiterin } from "@/components/begleiterin/Begleiterin";
 
 // Pages that use the full screen — only icon strip shown
 const FULLSCREEN = ["/aktivitaeten/caputh/host/", "/play/"];
@@ -35,6 +36,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <LessonGuideSidebar />
         <MaterialViewerOverlay />
         <LehrkraftLeiste />
+        <Begleiterin />
       </div>
     );
   }
@@ -48,6 +50,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <LessonGuideSidebar />
       <MaterialViewerOverlay />
       <LehrkraftLeiste />
+      <Begleiterin />
     </div>
   );
 }

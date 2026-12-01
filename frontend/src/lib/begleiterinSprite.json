@@ -1,0 +1,50 @@
+{
+  "groesse": 64,
+  "frames": [
+    "ruhe",
+    "ruhe_tief",
+    "blinzeln",
+    "reden",
+    "reden_zu",
+    "blaettern1",
+    "blaettern2",
+    "blaettern3"
+  ],
+  "animationen": {
+    "idle": {
+      "frames": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "ms": 150,
+      "schleife": true
+    },
+    "reden": {
+      "frames": [
+        3,
+        4
+      ],
+      "ms": 140,
+      "schleife": true
+    },
+    "blaettern": {
+      "frames": [
+        5,
+        6,
+        7,
+        0
+      ],
+      "ms": 130,
+      "schleife": false
+    }
+  }
+}

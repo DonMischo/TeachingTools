@@ -1,0 +1,88 @@
+"use client";
+/**
+ * Begleiterin an/aus (pro Browser gemerkt) und was sie gerade sagt.
+ *
+ * - `sage({ text, titel })` zeigt eine Sprechblase und gibt eine id zurück;
+ *   `verstumme(id)` nimmt genau diese wieder weg (eine neuere bleibt stehen).
+ * - `bereit`: sie ist an und steht auf dieser Seite. Nur dann übernimmt sie
+ *   Tipps (siehe components/begleiterin/Tipp.tsx), sonst zeigt die Sim sie selbst.
+ * - `useBegleiterFeature(slug)`: Seiten ohne Slug im Pfad (/play/simulation/<code>)
+ *   sagen ihr, welches Werkzeug läuft.
+ */
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { begleiterinSichtbar, featureAusPfad } from "@/lib/begleiterin";
+
+const LS_KEY = "hp_begleiterin";
+
+export interface Nachricht { id: number; text: string; titel?: string; art: "tipp" | "info" }
+
+interface Wert {
+  an: boolean;
+  umschalten: () => void;
+  sichtbar: boolean;
+  bereit: boolean;
+  feature: string | null;
+  nachricht: Nachricht | null;
+  sage: (n: { text: string; titel?: string; art?: Nachricht["art"] }) => number;
+  verstumme: (id?: number) => void;
+  setFeature: (slug: string | null) => void;
+}
+
+const Ctx = createContext<Wert | null>(null);
+
+export function BegleiterinProvider({ children }: { children: ReactNode }) {
+  const pfad = usePathname() ?? "";
+  const [an, setAn] = useState(true);
+  const [nachricht, setNachricht] = useState<Nachricht | null>(null);
+  const [featureOverride, setFeature] = useState<string | null>(null);
+  const zaehler = useRef(0);
+
+  // Nur lesen; geschrieben wird beim Umschalten (sonst überschreibt StrictMode den Stand).
+  useEffect(() => {
+    try { if (localStorage.getItem(LS_KEY) === "0") setAn(false); } catch { /* privat */ }
+  }, []);
+
+  const umschalten = useCallback(() => {
+    setAn(v => {
+      try { localStorage.setItem(LS_KEY, v ? "0" : "1"); } catch { /* privat */ }
+      return !v;
+    });
+  }, []);
+
+  const sage = useCallback((n: { text: string; titel?: string; art?: Nachricht["art"] }) => {
+    const id = ++zaehler.current;
+    setNachricht({ id, text: n.text, titel: n.titel, art: n.art ?? "info" });
+    return id;
+  }, []);
+
+  const verstumme = useCallback((id?: number) => {
+    setNachricht(n => (id === undefined || n?.id === id ? null : n));
+  }, []);
+
+  const sichtbar = begleiterinSichtbar(pfad);
+  const feature = featureOverride ?? featureAusPfad(pfad);
+  const wert = useMemo<Wert>(() => ({
+    an, umschalten, sichtbar, bereit: an && sichtbar, feature, nachricht, sage, verstumme, setFeature,
+  }), [an, umschalten, sichtbar, feature, nachricht, sage, verstumme]);
+  return <Ctx.Provider value={wert}>{children}</Ctx.Provider>;
+}
+
+const AUS: Wert = {
+  an: false, umschalten: () => {}, sichtbar: false, bereit: false, feature: null, nachricht: null,
+  sage: () => 0, verstumme: () => {}, setFeature: () => {},
+};
+
+/** Ohne Provider (Tests, Standalone) ist sie einfach aus. */
+export function useBegleiterin(): Wert {
+  return useContext(Ctx) ?? AUS;
+}
+
+export function useBegleiterFeature(slug: string | null | undefined) {
+  const { setFeature } = useBegleiterin();
+  useEffect(() => {
+    if (!slug) return;
+    setFeature(slug);
+    return () => setFeature(null);
+  }, [slug, setFeature]);
+}

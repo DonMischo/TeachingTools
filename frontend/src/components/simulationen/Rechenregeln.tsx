@@ -28,6 +28,7 @@ import {
 } from "@/lib/rechenregeln";
 import { SimKopf } from "@/components/SimKopf";
 import { useStandMelden } from "@/hooks/useSimStand";
+import { Tipp } from "@/components/begleiterin/Tipp";
 
 type Reiter = "korb" | "zug" | "stufen";
 
@@ -455,9 +456,9 @@ function Obstkorb({ melde, fest }: { melde: (richtig: boolean, text: string) => 
         </div>
       </div>
 
-      {hinweis && (
+      <Tipp text={hinweis} titel="✋ Noch nicht">
         <p className="text-sm font-bold text-amber-600 dark:text-amber-400">✋ {hinweis}</p>
-      )}
+      </Tipp>
 
       {fertig && (
         <div className="p-4 rounded-2xl border-2 border-green-500/50 bg-green-500/10 flex flex-col gap-1">

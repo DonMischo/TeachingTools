@@ -8,6 +8,7 @@ import { ThemeProvider } from "@/contexts/ThemeContext";
 import { SidebarPanelProvider } from "@/contexts/SidebarPanelContext";
 import { ToastProvider } from "@/contexts/ToastContext";
 import { LessonSessionProvider } from "@/contexts/LessonSessionContext";
+import { BegleiterinProvider } from "@/contexts/BegleiterinContext";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient({ defaultOptions: { queries: { staleTime: 5_000 } } }));
@@ -15,7 +16,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <AuthProvider>
-          <ToastProvider><SidebarPanelProvider><SelectedClassProvider><LessonSessionProvider>{children}</LessonSessionProvider></SelectedClassProvider></SidebarPanelProvider></ToastProvider>
+          <ToastProvider><SidebarPanelProvider><SelectedClassProvider><LessonSessionProvider><BegleiterinProvider>{children}</BegleiterinProvider></LessonSessionProvider></SelectedClassProvider></SidebarPanelProvider></ToastProvider>
         </AuthProvider>
       </ThemeProvider>
     </QueryClientProvider>

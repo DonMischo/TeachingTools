@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { useBegleiterin } from "@/contexts/BegleiterinContext";
+import { Gesicht } from "@/components/begleiterin/Sprite";
 import { useAuth } from "@/contexts/AuthContext";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, ClassOut, TransactionOut, StudentGroupOut, GroupType } from "@/lib/api";
@@ -162,6 +164,7 @@ export function Sidebar({ iconOnly = false }: { iconOnly?: boolean }) {
   const { isAdmin, hasAny: hasAdminFeature } = useAdminAccess();
   const canSeeAdmin = isAdmin || hasAdminFeature;
   const { can: canUse, ready: availReady } = useAvailability();
+  const begleiterin = useBegleiterin();
 
   const { data: classes = [] } = useQuery<ClassOut[]>({
     queryKey: ["classes"],
@@ -295,6 +298,12 @@ export function Sidebar({ iconOnly = false }: { iconOnly?: boolean }) {
             <NavIcon name="admin" />
           </Link>
         )}
+        {/* Begleiterin an (farbig) / aus (grau) */}
+        <button type="button" onClick={begleiterin.umschalten} aria-pressed={begleiterin.an}
+          title={begleiterin.an ? "Begleiterin ausschalten" : "Begleiterin einschalten"}
+          className="w-9 h-9 rounded-lg flex items-center justify-center overflow-hidden transition-colors hover:bg-surface-hover">
+          <Gesicht className={begleiterin.an ? "" : "grayscale opacity-50"} />
+        </button>
         {/* Wiki und Tickets — für alle Konten */}
         {auth && ([["wiki", "Wiki", "/wiki"], ["tickets", "Tickets", "/tickets"]] as const).map(([name, label, href]) => (
           <Link key={name} href={href} title={label}

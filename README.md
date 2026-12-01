@@ -38,6 +38,7 @@ Details, Workshop-Instanz und Gestaltungsregeln: [Wiki → Setup](https://github
 - **[Selbst mitspielen](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code#selbst-mitspielen)** — Lehrkraft spielt mit, ohne in Ranglisten oder Hauspunkten aufzutauchen
 - **[Erfolge](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code#erfolge)** — alle Erfolge aller Werkzeuge auf einer Seite
 - **Tickets** (`/tickets`) — Fehler, Wünsche, Verbesserungen und Fragen melden, betroffenes Feature wählen, Dringlichkeit von dringend bis nice to have, Upvotes; Admins pflegen alles im Board (Bereiche, Checkliste, Antwort, Zeiterfassung) und tragen Tickets per JSON-Export/-Import zwischen Instanzen (Abgleich ohne Doppelte)
+- **Begleiterin** — Pixel-Helferin unten rechts in jedem Werkzeug: sagt Tipps der Sims in Sprechblasen, zeigt Kurzhilfe und Wiki-Eintrag zum Werkzeug; in der Seitenleiste an- und ausschaltbar
 - **Wiki** (`/wiki`) — Seiten in Markdown nach Kategorie, Upload als .md oder .json, JSON-Vorlage mit Markdown-Beispiel, Export je Seite; Startinhalt mit einer Seite je Feature (`data/wiki/tt-wiki.json`), aus dem ☰-Menü jedes Werkzeugs erreichbar
 
 ### 🎮 Aktivitäten

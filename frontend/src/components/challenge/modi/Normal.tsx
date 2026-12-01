@@ -5,6 +5,7 @@ import type { ChallengeAntwort } from "@/lib/api";
 import type { ModusProps } from "./typen";
 import { krabbeln } from "@/lib/krabbler";
 import { Ablage, FaktKarte, Frage, Herzen, Treffermeldung } from "./teile";
+import { Tipp } from "@/components/begleiterin/Tipp";
 
 export default function Normal({ brett, lauf, zurKarte }: ModusProps) {
   const [aktiv, setAktiv] = useState<string | null>(null);
@@ -74,7 +75,7 @@ export default function Normal({ brett, lauf, zurKarte }: ModusProps) {
           <div className="flex flex-wrap gap-2">
             <button className="btn-primary" disabled={!ablage.length || sende} onClick={angreifen}>Antworten</button>
             {challenge.tip && (tipp
-              ? <span className="text-muted self-center">💡 {challenge.tip}</span>
+              ? <Tipp text={challenge.tip}><span className="text-muted self-center">💡 {challenge.tip}</span></Tipp>
               : <button className="btn-secondary" onClick={() => setTipp(true)}>💡 Tipp</button>)}
           </div>
         </div>

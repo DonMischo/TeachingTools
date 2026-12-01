@@ -14,6 +14,7 @@ import { useParams } from "next/navigation";
 import { api, type ToolSessionOut } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { SimZugangGeben } from "@/contexts/SimSitzungContext";
+import { useBegleiterFeature } from "@/contexts/BegleiterinContext";
 import { useGuestSession } from "@/hooks/useGuestSession";
 import { GuestExpired } from "@/components/GuestExpired";
 import { PlayerIdentityForm } from "@/components/PlayerIdentityForm";
@@ -217,6 +218,7 @@ export default function SimulationJoinPage() {
     if (!code) return;
     api.toolSessions.get(code).then(setSession).catch(() => setNotFound(true));
   }, [code]);
+  useBegleiterFeature(session?.tool_slug);
 
   async function handleJoin(name: string) {
     setJoining(true);
