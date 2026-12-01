@@ -18,6 +18,7 @@ import { WikiAnsicht } from "@/components/wiki/WikiAnsicht";
 import { Sprite } from "./Sprite";
 
 const GRUSS_KEY = "hp_begleiterin_gruss";
+const MENUE_FRAGE = "Wobei kann ich helfen?";
 
 function schonGegruesst(feature: string): boolean {
   try {
@@ -77,6 +78,9 @@ export function Begleiterin() {
 
   const zeigtMenue = menue !== "zu";
   const blase = zeigtMenue || nachricht;
+  // Tooltip: ihr Name, darunter, was sie gerade sagt.
+  const gesagt = zeigtMenue ? MENUE_FRAGE : nachricht?.text;
+  const tooltip = gesagt ? `Lexi\n${gesagt}` : "Lexi";
 
   return (
     <>
@@ -90,7 +94,7 @@ export function Begleiterin() {
 
             {menue === "menue" && (
               <div className="flex flex-col gap-1.5 pr-4">
-                <p className="font-bold">Wobei kann ich helfen?</p>
+                <p className="font-bold">Lexi: {MENUE_FRAGE}</p>
                 {hilfe && <button type="button" className="text-left text-accent hover:underline" onClick={() => setMenue("hilfe")}>💡 Was kann ich hier machen?</button>}
                 {seite && <button type="button" className="text-left text-accent hover:underline" onClick={wikiAuf}>📖 Wiki: {seite.titel}</button>}
                 {!hilfe && !seite && <p className="text-muted">Zu diesem Werkzeug habe ich noch nichts gesammelt.</p>}
@@ -132,7 +136,7 @@ export function Begleiterin() {
           </div>
         )}
         <button type="button" aria-label="Lexi: Hilfe öffnen" aria-expanded={zeigtMenue}
-          title="Hilfe, Tipps und Wiki"
+          title={tooltip}
           onClick={() => setMenue(m => (m === "zu" ? "menue" : "zu"))}
           className="pointer-events-auto rounded-2xl focus-visible:outline-2 focus-visible:outline-accent hover:-translate-y-0.5 transition-transform">
           <Sprite animation={anim} onEnde={() => setAnim("idle")} />

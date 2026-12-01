@@ -300,7 +300,7 @@ export function Sidebar({ iconOnly = false }: { iconOnly?: boolean }) {
         )}
         {/* Begleiterin an (farbig) / aus (grau) */}
         <button type="button" onClick={begleiterin.umschalten} aria-pressed={begleiterin.an}
-          title={begleiterin.an ? "Begleiterin ausschalten" : "Begleiterin einschalten"}
+          title={begleiterin.an ? "Lexi ausschalten" : "Lexi anschalten"}
           className="w-9 h-9 rounded-lg flex items-center justify-center overflow-hidden transition-colors hover:bg-surface-hover">
           <Gesicht className={begleiterin.an ? "" : "grayscale opacity-50"} />
         </button>

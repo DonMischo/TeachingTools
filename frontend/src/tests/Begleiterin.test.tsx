@@ -96,6 +96,18 @@ describe("Begleiterin", () => {
     expect(screen.queryByLabelText("Lexi: Hilfe öffnen")).toBeNull();
   });
 
+  it("Tooltip: »Lexi«, darunter, was sie gerade sagt; Menü fragt als Lexi", () => {
+    sessionStorage.setItem("hp_begleiterin_gruss", JSON.stringify(["vulkan"]));
+    aufbauen();
+    const knopf = screen.getByLabelText("Lexi: Hilfe öffnen");
+    expect(knopf.getAttribute("title")).toBe("Lexi");
+    fireEvent.click(screen.getByText("falsch klicken"));
+    expect(knopf.getAttribute("title")).toBe("Lexi\nErst die Klammer rechnen.");
+    fireEvent.click(knopf);
+    expect(screen.getByText("Lexi: Wobei kann ich helfen?")).toBeTruthy();
+    expect(knopf.getAttribute("title")).toBe("Lexi\nWobei kann ich helfen?");
+  });
+
   it("Menü: Kurzhilfe zum Werkzeug und Wiki-Eintrag in der Schublade", async () => {
     aufbauen();
     fireEvent.click(screen.getByLabelText("Lexi: Hilfe öffnen"));
