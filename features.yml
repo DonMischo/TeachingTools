@@ -64,8 +64,8 @@ kern:
   - id: tickets
     name: Tickets
     kann:
-      - Fehler, Wünsche, Verbesserungen und Fragen melden (/tickets), für jedes Konto; Beschreibung in Markdown, Bereich (wo in TT)
-      - Betroffenes Feature aus features.yml wählbar (nach Bereich gruppiert), Filter nach Feature; ohne Bereich ordnet das Board nach Feature ein
+      - Fehler, Wünsche, Verbesserungen und Fragen melden (/tickets), für jedes Konto; Beschreibung in Markdown, Bereich frei wählbar (schon benutzte zur Auswahl oder ein neuer)
+      - Betroffenes Feature aus features.yml wählbar (nach Bereich gruppiert), Filter nach Feature; ohne Bereich ordnet das Board nach Feature ein; Admins ziehen Karten in einen anderen oder neuen Bereich
       - Dringlichkeit dringend, hoch, normal, nice to have; Status offen, in Arbeit, erledigt, abgelehnt (setzt nur ein Admin)
       - Upvote je Konto (umschaltbar), Sortieren nach Stimmen, Dringlichkeit oder neu, Filter nach Status und Art, Suche
       - "☰-Menü jedes Werkzeugs: »🎫 Ticket melden« mit dem Werkzeug als Feature schon eingetragen"

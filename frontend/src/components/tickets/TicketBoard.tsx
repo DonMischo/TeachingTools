@@ -3,10 +3,11 @@
  * Admin-Ansicht der Tickets als Board: Kennzahlen oben, darunter je Bereich ein
  * Kartenraster. Eine Karte zeigt Status, Dringlichkeit, Stimmen, den Anfang der
  * Beschreibung, offene Notizen und den Fortschritt der Checkliste. Ein Klick
- * öffnet die Schublade, in der der Admin alles pflegt. Reihenfolge und Filter
- * kommen von der Seite.
+ * öffnet die Schublade, in der der Admin alles pflegt. Karten lassen sich in
+ * einen anderen (auch zugeklappten) oder neuen Bereich ziehen. Reihenfolge und
+ * Filter kommen von der Seite.
  */
-import { useMemo, useState } from "react";
+import { useMemo, useState, type DragEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, type TicketArt, type TicketNotiz, type TicketOut, type TicketPrio, type TicketStatus } from "@/lib/api";
 import { Schublade } from "@/components/sitzung/Schublade";
@@ -15,9 +16,11 @@ import { SitzungAktion } from "@/components/sitzung/SitzungListe";
 import { ARTEN, PRIOS, Pille, STATI } from "./ticketArten";
 import { UhrAnzeige, Zeiterfassung, dauer } from "./Zeiterfassung";
 import { FeatureWahl, useFeatures } from "./FeatureWahl";
+import { BereichWahl } from "./BereichWahl";
 
 const OHNE = "Ohne Bereich";
 const ZU_SCHLUESSEL = "hp_tickets_zu";
+const ZIEH_TYP = "application/x-tt-ticket";
 
 /** Zugeklappte Bereiche, je Browser gemerkt */
 function ladeZu(): Set<string> {
@@ -27,7 +30,7 @@ function ladeZu(): Set<string> {
 /** Markdown grob zu Text für die Vorschau auf der Karte. */
 const klartext = (md: string) => md.replace(/[#>*`_[\]]|\(https?:[^)]*\)|^\s*[-*]\s+(\[[ x]\]\s*)?/gm, "").replace(/\s+/g, " ").trim();
 
-function Karte({ t, onOeffnen }: { t: TicketOut; onOeffnen: () => void }) {
+function Karte({ t, onOeffnen, onZiehen }: { t: TicketOut; onOeffnen: () => void; onZiehen: (an: boolean) => void }) {
   const { name: feature } = useFeatures();
   const status = STATI.find(s => s.id === t.status)!;
   const prio = PRIOS.find(p => p.id === t.prio)!;
@@ -36,8 +39,10 @@ function Karte({ t, onOeffnen }: { t: TicketOut; onOeffnen: () => void }) {
   const offen = t.notizen.filter(n => !n.done && n.t.trim()).slice(0, 3);
   const vorschau = klartext(t.text);
   return (
-    <button type="button" onClick={onOeffnen}
-      className={`card p-3 text-left flex flex-col gap-2 min-w-0 transition hover:border-line-active hover:-translate-y-px
+    <button type="button" onClick={onOeffnen} draggable
+      onDragStart={e => { e.dataTransfer.setData(ZIEH_TYP, String(t.id)); e.dataTransfer.effectAllowed = "move"; onZiehen(true); }}
+      onDragEnd={() => onZiehen(false)}
+      className={`card p-3 cursor-grab active:cursor-grabbing text-left flex flex-col gap-2 min-w-0 transition hover:border-line-active hover:-translate-y-px
         ${t.status === "erledigt" || t.status === "abgelehnt" ? "opacity-70" : ""}`}>
       <div className="flex items-center gap-1.5 flex-wrap">
         <Pille ton={status.ton}>{status.label}</Pille>
@@ -68,7 +73,7 @@ function Feld({ label, children }: { label: string; children: React.ReactNode })
   return <label className="label flex flex-col gap-1">{label}{children}</label>;
 }
 
-function TicketPflege({ t, bereiche, onClose }: { t: TicketOut; bereiche: string[]; onClose: () => void }) {
+function TicketPflege({ t, onClose }: { t: TicketOut; onClose: () => void }) {
   const qc = useQueryClient();
   const [e, setE] = useState({
     titel: t.titel, text: t.text, art: t.art as TicketArt, prio: t.prio as TicketPrio, status: t.status,
@@ -117,8 +122,7 @@ function TicketPflege({ t, bereiche, onClose }: { t: TicketOut; bereiche: string
           </select>
         </Feld>
         <Feld label="Bereich">
-          <input className="input" list="ticket-bereiche" maxLength={80} value={e.bereich} onChange={x => setE({ ...e, bereich: x.target.value })} />
-          <datalist id="ticket-bereiche">{bereiche.map(b => <option key={b} value={b} />)}</datalist>
+          <BereichWahl wert={e.bereich} onChange={bereich => setE(v => ({ ...v, bereich }))} />
         </Feld>
         <Feld label="Betrifft Feature">
           <FeatureWahl wert={e.feature} onChange={feature => setE(v => ({ ...v, feature }))} />
@@ -168,7 +172,36 @@ export function TicketBoard({ tickets, alle }: { tickets: TicketOut[]; alle: Tic
   const [offenId, setOffenId] = useState<number | null>(null);
   const zahl = (f: (t: TicketOut) => boolean) => alle.filter(f).length;
   const { name: feature } = useFeatures();
-  const bereiche = useMemo(() => [...new Set(alle.map(t => t.bereich).filter(Boolean))].sort(), [alle]);
+  const qc = useQueryClient();
+  const [ziehe, setZiehe] = useState(false);
+  const [ueber, setUeber] = useState<string | null>(null);
+  const verschieben = useMutation({
+    mutationFn: ({ id, bereich }: { id: number; bereich: string }) => api.tickets.verwalten(id, { bereich }),
+    onMutate: ({ id, bereich }) => {
+      qc.setQueryData<TicketOut[]>(["tickets"], l => l?.map(t => (t.id === id ? { ...t, bereich } : t)));
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: ["tickets"] }),
+  });
+  const ablegen = (e: DragEvent, bereich: string | null) => {
+    e.preventDefault();
+    setUeber(null); setZiehe(false);
+    const id = Number(e.dataTransfer.getData(ZIEH_TYP));
+    const t = alle.find(x => x.id === id);
+    if (!t) return;
+    const ziel = bereich ?? window.prompt("Name des neuen Bereichs:")?.trim().slice(0, 80);
+    if (ziel === undefined || ziel === null || (bereich === null && !ziel)) return;
+    const neu = ziel === OHNE ? "" : ziel;
+    if (neu !== t.bereich) verschieben.mutate({ id, bereich: neu });
+  };
+  const ziel = (bereich: string | null) => ({
+    onDragOver: (e: DragEvent) => {
+      if (!e.dataTransfer.types.includes(ZIEH_TYP)) return;
+      e.preventDefault(); e.dataTransfer.dropEffect = "move";
+      if (ueber !== (bereich ?? "")) setUeber(bereich ?? "");
+    },
+    onDragLeave: (e: DragEvent) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setUeber(null); },
+    onDrop: (e: DragEvent) => ablegen(e, bereich),
+  });
   const gruppen = useMemo(() => {
     const m = new Map<string, TicketOut[]>();
     // Ohne Bereich ordnet das gewählte Feature ein (z. B. Fehlermeldungen zu »Caputh«)
@@ -205,7 +238,8 @@ export function TicketBoard({ tickets, alle }: { tickets: TicketOut[]; alle: Tic
       </div>
       {gruppen.length === 0 && <p className="text-sm text-muted">Keine Tickets.</p>}
       {gruppen.map(([bereich, liste]) => (
-        <section key={bereich} className="flex flex-col gap-2">
+        <section key={bereich} {...ziel(bereich)}
+          className={`flex flex-col gap-2 rounded-lg transition ${ueber === bereich ? "outline-2 outline-dashed outline-accent outline-offset-4" : ""}`}>
           <button type="button" onClick={() => umschalten(bereich)} aria-expanded={!zu.has(bereich)}
             className="flex items-baseline gap-2 border-b border-line pb-1 text-left hover:text-accent">
             <span className="text-muted text-xs w-3">{zu.has(bereich) ? "▸" : "▾"}</span>
@@ -214,12 +248,19 @@ export function TicketBoard({ tickets, alle }: { tickets: TicketOut[]; alle: Tic
           </button>
           {!zu.has(bereich) && (
             <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(270px,1fr))]">
-              {liste.map(t => <Karte key={t.id} t={t} onOeffnen={() => setOffenId(t.id)} />)}
+              {liste.map(t => <Karte key={t.id} t={t} onOeffnen={() => setOffenId(t.id)} onZiehen={setZiehe} />)}
             </div>
           )}
         </section>
       ))}
-      {offen && <TicketPflege key={offen.id} t={offen} bereiche={bereiche} onClose={() => setOffenId(null)} />}
+      {ziehe && (
+        <div {...ziel(null)}
+          className={`rounded-lg border-2 border-dashed p-4 text-center text-sm transition
+            ${ueber === "" ? "border-accent text-accent" : "border-line text-muted"}`}>
+          ＋ hier ablegen für einen neuen Bereich
+        </div>
+      )}
+      {offen && <TicketPflege key={offen.id} t={offen} onClose={() => setOffenId(null)} />}
     </div>
   );
 }

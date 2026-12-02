@@ -5,6 +5,7 @@ import type { TicketIn } from "@/lib/api";
 import { MarkdownFeld } from "@/components/MarkdownFeld";
 import { ARTEN, PRIOS } from "./ticketArten";
 import { FeatureWahl } from "./FeatureWahl";
+import { BereichWahl } from "./BereichWahl";
 
 export function TicketFormular({ start, onSpeichern, onAbbrechen, laeuft }: {
   start: TicketIn; onSpeichern: (t: TicketIn) => void; onAbbrechen: () => void; laeuft: boolean;
@@ -33,6 +34,9 @@ export function TicketFormular({ start, onSpeichern, onAbbrechen, laeuft }: {
           <FeatureWahl wert={t.feature} onChange={feature => setT({ ...t, feature })} />
         </label>
       </div>
+      <label className="label sm:max-w-[50%]">Bereich (optional)
+        <BereichWahl wert={t.bereich} onChange={bereich => setT(v => ({ ...v, bereich }))} />
+      </label>
       <div className="label">Beschreibung</div>
       <MarkdownFeld label="Beschreibung" wert={t.text} onChange={text => setT(v => ({ ...v, text }))} />
       <div className="flex gap-2 justify-end">

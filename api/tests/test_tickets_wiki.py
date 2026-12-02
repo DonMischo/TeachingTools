@@ -194,3 +194,12 @@ def test_wiki_seite_zum_feature(client, db, teacher_token):
     ada = schueler(db)
     r = client.get("/api/wiki/feature/caputh", headers=als(ada))
     assert r.status_code == 200 and r.json()["slug"] == "caputh" and r.json()["feature"] == "caputh"
+
+
+def test_bereiche_zum_wiederverwenden(client, db, teacher_token):
+    h = auth(teacher_token)
+    for b in ("Neue Spiele", "Kalender", "", "Neue Spiele", "bilder"):
+        assert client.post("/api/tickets", json=_ticket(bereich=b), headers=h).status_code == 201
+    assert client.get("/api/tickets/bereiche", headers=h).json() == ["bilder", "Kalender", "Neue Spiele"]
+    client.cookies.clear()
+    assert client.get("/api/tickets/bereiche", headers=als(schueler(db))).status_code == 200

@@ -12,6 +12,8 @@
   ``?probe=true`` zeigt nur, was passieren würde.
 - ``feature``: betroffenes Feature als id aus features.yml; die Auswahl liefert
   ``GET /api/tickets/features`` (für jedes Konto, anders als /api/ueberblick).
+- ``bereich``: freie Kategorie; ``GET /api/tickets/bereiche`` liefert die
+  schon benutzten zum Wiederverwenden.
 """
 import re
 from datetime import datetime, timezone
@@ -206,6 +208,13 @@ def features(_: Union[Teacher, Student] = Depends(get_current_user)):
     """Alle Features aus features.yml zum Auswählen, nach Bereich."""
     return [FeatureOut(id=e["id"], name=e["name"], gruppe=b["name"])
             for b in ueberblick()["bereiche"] if b["id"] != "datenschutz" for e in b["eintraege"]]
+
+
+@router.get("/bereiche", response_model=list[str])
+def bereiche(db: Session = Depends(get_db), _: Union[Teacher, Student] = Depends(get_current_user)):
+    """Schon benutzte Bereiche (Kategorien) zum Wiederverwenden, alphabetisch."""
+    werte = db.scalars(select(Ticket.bereich).where(Ticket.bereich != "").distinct()).all()
+    return sorted(werte, key=str.casefold)
 
 
 @router.get("/export", response_model=ExportDatei)

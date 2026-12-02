@@ -3363,6 +3363,8 @@ export const api = {
     anlegen: (body: TicketIn) => apiFetch<TicketOut>("tickets", { method: "POST", body: JSON.stringify(body) }),
     aendern: (id: number, body: TicketIn) => apiFetch<TicketOut>(`tickets/${id}`, { method: "PUT", body: JSON.stringify(body) }),
     verwalten: (id: number, body: Partial<TicketIn> & { status?: TicketStatus; antwort?: string; notizen?: TicketNotiz[]; zeiten?: TicketZeit[] }) =>
+    /** Schon benutzte Bereiche (Kategorien) */
+    bereiche: () => apiFetch<string[]>("tickets/bereiche"),
       apiFetch<TicketOut>(`tickets/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
     stimme: (id: number) => apiFetch<TicketOut>(`tickets/${id}/stimme`, { method: "POST" }),
     uhr: (id: number, aktion: "start" | "stopp") => apiFetch<TicketOut>(`tickets/${id}/uhr/${aktion}`, { method: "POST" }),
