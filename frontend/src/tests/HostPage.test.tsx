@@ -204,7 +204,8 @@ describe("HostPage – game flow", () => {
     const btn = screen.getByRole("button", { name: /auflösen/i });
     await userEvent.click(btn);
 
-    expect(socket.send).toHaveBeenCalledWith(JSON.stringify({ action: "next" }));
+    // `von` nennt die Phase des Knopfs, damit ein später Klick keine überspringt
+    expect(socket.send).toHaveBeenCalledWith(JSON.stringify({ action: "next", von: "answering" }));
   });
 
   it("revealed phase: shows ranking after 'ranking' server event", () => {

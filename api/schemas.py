@@ -265,6 +265,8 @@ class SessionOut(BaseModel):
     points_awarded: int | None
     participant_count: int = 0
     team_mode: bool = False
+    closed: bool = False
+    auto_mode: bool = False
 
     model_config = {"from_attributes": True}
 

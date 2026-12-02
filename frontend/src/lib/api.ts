@@ -2523,9 +2523,12 @@ export const api = {
     /** Bericht je Teilnehmer und Frage (✓/✗) — Grundlage der gemeinsamen Auswertung */
     sessionReport: (code: string) => apiFetch<CaputhReport>(`sessions/${code}/report`),
     listSessions: (quizId: number) =>
-      apiFetch<{ join_code: string; status: string; class_id: number | null; group_id: number | null; scope_label: string; participant_count: number; points_awarded: number | null; points_by_class: ClassPoints[]; started_at: string | null; finished_at: string | null }[]>(`capuths/${quizId}/sessions`),
+      apiFetch<{ join_code: string; status: string; class_id: number | null; group_id: number | null; scope_label: string; participant_count: number; closed: boolean; auto_mode: boolean; points_awarded: number | null; points_by_class: ClassPoints[]; started_at: string | null; finished_at: string | null }[]>(`capuths/${quizId}/sessions`),
     resetSession: (code: string) =>
       apiFetch<{ join_code: string; status: string }>(`sessions/${code}/reset`, { method: "POST" }),
+    /** Schließen: niemand Neues tritt bei; Wieder öffnen mit demselben Code */
+    setClosed: (code: string, zu: boolean) =>
+      apiFetch<{ join_code: string; closed: boolean }>(`sessions/${code}/${zu ? "close" : "reopen"}`, { method: "POST" }),
     deleteSession: (code: string) =>
       apiFetch<void>(`sessions/${code}`, { method: "DELETE" }),
     clearSessions: (quizId: number) =>

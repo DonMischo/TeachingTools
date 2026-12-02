@@ -476,6 +476,9 @@ def _run_migrations(db_engine):
         # nicht auf den Migrationszeitpunkt datiert; DEFAULT danach fuer neue.
         "ALTER TABLE quiz_sessions ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ",
         "ALTER TABLE quiz_sessions ALTER COLUMN created_at SET DEFAULT NOW()",
+        # Caputh: Sitzung schliessen/oeffnen und Auto-Modus
+        "ALTER TABLE quiz_sessions ADD COLUMN IF NOT EXISTS closed BOOLEAN NOT NULL DEFAULT FALSE",
+        "ALTER TABLE quiz_sessions ADD COLUMN IF NOT EXISTS auto_mode BOOLEAN NOT NULL DEFAULT FALSE",
         # Zwei-Faktor fuer Lehrkraefte (Klarpasswort-Zugriffe, siehe api/totp.py).
         "ALTER TABLE teachers ADD COLUMN IF NOT EXISTS totp_secret VARCHAR(64)",
         "ALTER TABLE teachers ADD COLUMN IF NOT EXISTS totp_confirmed BOOLEAN NOT NULL DEFAULT FALSE",

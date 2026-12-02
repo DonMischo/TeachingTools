@@ -16,12 +16,16 @@ export function istSpielerseite(pfad: string): boolean {
 }
 
 /** Knopf auf der Steuerungsseite: öffnet die Spielerseite im selben Tab und merkt sich den Weg zurück. */
-export function SelbstSpielenKnopf({ href, className = "btn-secondary" }: { href: string; className?: string }) {
+export function SelbstSpielenKnopf({ href, className = "btn-secondary", neuerTab = false }: {
+  href: string; className?: string;
+  /** Spielerseite im neuen Tab öffnen, damit die Steuerung (z. B. am Beamer) stehen bleibt */
+  neuerTab?: boolean;
+}) {
   const [pfad, setPfad] = useState<string | null>(null);
   useEffect(() => { setPfad(window.location.pathname); }, []);
   const ziel = pfad ? `${href}${href.includes("?") ? "&" : "?"}zurueck=${encodeURIComponent(pfad)}` : href;
   return (
-    <Link href={ziel} className={className}
+    <Link href={ziel} className={className} target={neuerTab ? "_blank" : undefined}
           title="Spiel selbst durch — dein Stand bleibt erhalten, für die Klasse bist du unsichtbar">
       ▶ Selbst mitspielen
     </Link>

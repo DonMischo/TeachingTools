@@ -10,6 +10,9 @@ import { useAvailability } from "@/hooks/useAvailability";
 import { UploadErrorDialog } from "@/components/UploadErrorDialog";
 import { parseUploadError, UploadError } from "@/lib/uploadError";
 import { VorlageDialog, vorlageSpeichern } from "@/components/vorlagen/VorlageDialog";
+import { VorlagenEditor } from "@/components/vorlagen/VorlagenEditor";
+import { CaputhForm, type CaputhJson } from "@/components/vorlagen/CaputhForm";
+import { useToast } from "@/contexts/ToastContext";
 
 const QUIZ_TYPE_LABELS: Record<string, string> = {
   classic: "Klassisch",
@@ -258,6 +261,9 @@ function QuizCard({
 }) {
   // Standardmaessig offen: die Sitzungen sind der Grund, warum man hier ist.
   const [sessionsOpen, setSessionsOpen] = useState(true);
+  const qc = useQueryClient();
+  const { toast } = useToast();
+  const { data: katalog } = useQuery({ queryKey: ["exitgame-katalog"], queryFn: api.exitgame.katalog, staleTime: Infinity, enabled: canDelete });
   const typeColor = QUIZ_TYPE_COLORS[quiz.quiz_type] ?? QUIZ_TYPE_COLORS.custom;
   const typeLabel = QUIZ_TYPE_LABELS[quiz.quiz_type] ?? quiz.quiz_type;
 
@@ -318,6 +324,23 @@ function QuizCard({
           )}
         </div>
       </div>
+      {canDelete && (
+        // Bearbeiten gehört zum Quiz, nicht zum Starten einer Sitzung (wie im TaskCrawler)
+        <div className="mt-2">
+          <VorlagenEditor
+            title="Caputh bearbeiten"
+            load={() => api.capuths.exportJson(quiz.id) as Promise<CaputhJson>}
+            render={(v, set) => <CaputhForm value={v} onChange={set} katalog={katalog} upload={file => api.capuths.uploadAsset(quiz.id, file)} />}
+            save={data => api.capuths.update(quiz.id, data)}
+            fileName={`caputh_${quiz.id}.json`}
+            onSaved={r => {
+              qc.invalidateQueries({ queryKey: ["caputh", quiz.id] });
+              qc.invalidateQueries({ queryKey: ["capuths"] });
+              toast(r.warning ?? "Gespeichert", r.warning ? "error" : "success");
+            }}
+          />
+        </div>
+      )}
       {sessionsOpen && <div className="mt-3"><CaputhSitzungen quizId={quiz.id} /></div>}
     </li>
   );

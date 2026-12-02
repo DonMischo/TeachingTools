@@ -2,28 +2,22 @@
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { type Scope, scopeBody } from "@/components/ScopeSelect";
 import { CaputhSitzungen } from "@/components/caputh/CaputhSitzungen";
 import { useAuth } from "@/contexts/AuthContext";
-import { useToast } from "@/contexts/ToastContext";
-import { VorlagenEditor } from "@/components/vorlagen/VorlagenEditor";
-import { CaputhForm, type CaputhJson } from "@/components/vorlagen/CaputhForm";
 
 export default function CaputhDetailPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const { auth } = useAuth();
   const quizId = Number(id);
-  const qc = useQueryClient();
-  const { toast } = useToast();
 
   const { data: quiz, isLoading } = useQuery({
     queryKey: ["caputh", quizId],
     queryFn: () => api.capuths.get(quizId),
   });
-  const { data: katalog } = useQuery({ queryKey: ["exitgame-katalog"], queryFn: api.exitgame.katalog, staleTime: Infinity });
 
   const [teamMode, setTeamMode] = useState(false);
   const [starting, setStarting] = useState(false);
@@ -59,21 +53,6 @@ export default function CaputhDetailPage() {
       <p className="text-sm text-muted mb-4">
         {quiz.question_count} Fragen · Standard-Zeit {quiz.time_limit_default}s
       </p>
-
-      <div className="mb-6">
-        <VorlagenEditor
-          title="Caputh bearbeiten"
-          load={() => api.capuths.exportJson(quizId) as Promise<CaputhJson>}
-          render={(v, set) => <CaputhForm value={v} onChange={set} katalog={katalog} upload={file => api.capuths.uploadAsset(quizId, file)} />}
-          save={data => api.capuths.update(quizId, data)}
-          fileName={`caputh_${quizId}.json`}
-          onSaved={r => {
-            qc.invalidateQueries({ queryKey: ["caputh", quizId] });
-            qc.invalidateQueries({ queryKey: ["capuths"] });
-            toast(r.warning ?? "Gespeichert", r.warning ? "error" : "success");
-          }}
-        />
-      </div>
 
       {/* Question list */}
       <div className="mb-8 space-y-2">

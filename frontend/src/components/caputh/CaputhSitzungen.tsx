@@ -16,6 +16,8 @@ type SessionRow = {
   /** »9a« bzw. »9 NaT« — bei einem Kurs/WPF steckt keine Klasse dahinter. */
   scope_label: string;
   participant_count: number;
+  /** geschlossen: niemand Neues kommt mehr hinein */
+  closed: boolean;
   points_awarded: number | null;
   /** Je Klasse eine Zeile — bei einer klassenübergreifenden Runde mehrere. */
   points_by_class: ClassPoints[];
@@ -40,6 +42,7 @@ export function CaputhSitzungen({ quizId, neu }: { quizId: number; neu?: Sitzung
   const deleteMut = useMutation({ mutationFn: (code: string) => api.capuths.deleteSession(code), ...fertig });
   const clearMut = useMutation({ mutationFn: () => api.capuths.clearSessions(quizId), ...fertig });
   const resetMut = useMutation({ mutationFn: (code: string) => api.capuths.resetSession(code), ...fertig });
+  const offenMut = useMutation({ mutationFn: ({ code, zu }: { code: string; zu: boolean }) => api.capuths.setClosed(code, zu), ...fertig });
 
   return (
     <SitzungListe
@@ -61,14 +64,21 @@ export function CaputhSitzungen({ quizId, neu }: { quizId: number; neu?: Sitzung
           : scored ? [`${s.points_awarded} Pkt.`] : [];
         return {
           code: s.join_code,
-          status: s.status === "active" ? { label: "läuft", ton: "live" }
-            : s.status === "waiting" ? { label: "wartet", ton: "wartet" }
-            : { label: "beendet", ton: "aus" },
+          status: s.status === "finished" ? { label: "beendet", ton: "aus" }
+            : s.closed ? { label: "geschlossen", ton: "aus" }
+            : s.status === "active" ? { label: "läuft", ton: "live" }
+            : { label: "wartet", ton: "wartet" },
           klasse: cls?.display_name ?? s.scope_label,
           info: [`${s.participant_count} Teiln.`, ...points],
           aktionen: <>
             {s.status !== "finished" && (
               <SitzungAktion art="haupt" href={`/aktivitaeten/caputh/host/${s.join_code}`}>Dashboard</SitzungAktion>
+            )}
+            {s.status !== "finished" && (
+              <SitzungAktion onClick={() => offenMut.mutate({ code: s.join_code, zu: !s.closed })} disabled={offenMut.isPending}
+                title={s.closed ? "Wieder öffnen — der Code bleibt derselbe" : "Schließen — niemand Neues kann mehr beitreten"}>
+                {s.closed ? "Wieder öffnen" : "Schließen"}
+              </SitzungAktion>
             )}
             {scored && <SitzungAktion href={`/api/sessions/${s.join_code}/report?fmt=csv`} download>CSV</SitzungAktion>}
             {!scored && (

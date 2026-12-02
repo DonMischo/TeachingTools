@@ -6,6 +6,7 @@
      border-line  border-line-active         Rahmen
      accent / accent-fg                      Akzent und Schrift darauf
      ok / bad                                richtig / falsch
+     antwort-1 … antwort-4                   Antwortfelder A–D (Caputh)
      max-w-seite                             Inhaltsbreite aller Seiten
 
    Die Werte kommen aus dem gewählten Theme ([data-theme=…]) und wechseln mit.
@@ -25,11 +26,21 @@
   --color-ok: var(--green);
   --color-bad: var(--red);
   --container-seite: var(--seite-breite);
+  /* Antwortfelder im Caputh (A–D): bg-antwort-1 … bg-antwort-4, Schrift darauf weiß */
+  --color-antwort-1: var(--antwort-1);
+  --color-antwort-2: var(--antwort-2);
+  --color-antwort-3: var(--antwort-3);
+  --color-antwort-4: var(--antwort-4);
 }
 
 /* Einheitliche Inhaltsbreite aller Seiten (max-w-seite). */
 :root {
   --seite-breite: 1440px;
+  /* Rot und Grün folgen dem Theme, Blau und Gelb sind so gewählt, dass weiße Schrift darauf lesbar bleibt. */
+  --antwort-1: var(--red);
+  --antwort-2: #2f6bd0;
+  --antwort-3: #c98a00;
+  --antwort-4: var(--green);
 }
 
 /* ── Default (dunkel, gelb) ──────────────────────────────────────────── */

@@ -13,7 +13,11 @@ export const FEATURE_HELP: Record<string, FeatureHelp> = {
       { label: "👥 Beitreten", text: "Schüler öffnen die Beitritts-Seite und geben den Code ein." },
       { label: "⬆️ Hochladen", text: "Eigene Quizze über »+ Hochladen« als .json oder .zip importieren." },
       { label: "📄 Vorlage", text: "»Vorlage« öffnet einen Dialog: Fragetypen (Umrechnen, Zeitstrahl, Karte) und Werkzeuge (Simulationen) wählen, dann lädt caputh_vorlage.json herunter — Beispiel plus gegliederte KI-Anleitung, die nur das Gewählte erklärt. Eine Frage mit »sim« zeigt Schülern beim Antworten einen Knopf, der das Werkzeug öffnet; im Bearbeiten-Modus wählst du es je Frage." },
-      { label: "🧑‍🏫 Selbst mitspielen", text: "»▶ Selbst mitspielen« an der Steuerung öffnet dasselbe Spiel wie bei den Schülern. Über »← Steuerung« geht es zurück, der eigene Stand bleibt erhalten. Für die Klasse bist du unsichtbar: keine Rangliste, keine Lobby, keine Hauspunkte; nur in der eigenen Auswertung stehst du, markiert als »Lehrkraft«." },
+      { label: "🧑‍🏫 Selbst mitspielen", text: "»▶ Selbst mitspielen« in der Lobby öffnet das Spiel in einem neuen Tab, ohne Beitrittsformular: dein Name kommt vom Konto. Der Beamer-Tab bleibt die Steuerung. Unten links auf deinem Platz steht eine Steuerleiste (Starten, Weiter, ⏩ Auto), so kannst du auch vom Handy aus lenken. Für die Klasse bist du unsichtbar: keine Rangliste, keine Lobby, keine Hauspunkte; nur in der eigenen Auswertung stehst du, markiert als »Lehrkraft«." },
+      { label: "⏩ Auto-Modus", text: "»⏩ Auto« am Beamer: Ist die Antwortzeit um, kommt die Auflösung, nach ein paar Sekunden das Ranking und dann die nächste Frage, ohne Klick. Der Server taktet, es läuft also auch weiter, wenn der Beamer-Tab kurz weg ist. »Weiter« von Hand geht jederzeit." },
+      { label: "🔒 Schließen", text: "»🔓 offen« in der Lobby oder »Schließen« in der Sitzungsliste: Niemand Neues kann beitreten. Wer schon mitspielt, kommt nach einem Abriss wieder rein." },
+      { label: "🧊 3D-Bühne", text: "In der Lobby laufen die Avatare der Beigetretenen auf eine Wiese, am Ende steht eine Siegertreppe. »🧊 3D aus« spart Ladezeit auf schwachen Rechnern; dann gibt es die einfache Liste." },
+      { label: "✎ Bearbeiten", text: "»✎ Bearbeiten« steht direkt an der Karte in der Caputh-Bibliothek, nicht erst nach »Starten«." },
     ],
   },
   bingo: {

@@ -221,6 +221,10 @@ class QuizSession(Base):
     # Set for every scored session, so a single-class run has one entry.
     points_by_class: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     team_mode: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false())
+    # Geschlossen: niemand Neues tritt bei, wer schon drin ist, kommt wieder rein.
+    closed: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false(), default=False)
+    # Auto-Modus: der Server schaltet Auflösung, Ranking und naechste Frage selbst weiter.
+    auto_mode: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false(), default=False)
     # QR/join-link guests may join this session (teacher opt-in)
     allow_guests: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false())
     # Zaehler fuer »Gastzugang neu starten«. Jedes Gast-Token merkt sich den

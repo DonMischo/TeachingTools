@@ -15,6 +15,12 @@ import { TimelineBoard, TimelineSolution } from "@/components/timeline/types";
 import KartenBrett from "@/components/karten/KartenBrett";
 import type { KartenBrettDaten, KartenLoesung } from "@/lib/karten/quiz";
 import { SelbstSpielenKnopf } from "@/components/LehrkraftSpielt";
+import dynamic from "next/dynamic";
+import { lies3D, merke3D, type BuehnenFigur } from "@/components/caputh/AvatarBuehne";
+
+// three.js nur laden, wenn die 3D-Bühne an ist
+const TreffpunktWiese = dynamic(() => import("@/components/caputh/AvatarBuehne").then(m => m.TreffpunktWiese), { ssr: false });
+const Siegertreppe = dynamic(() => import("@/components/caputh/AvatarBuehne").then(m => m.Siegertreppe), { ssr: false });
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -52,7 +58,8 @@ type HostPhase =
   | { kind: "finished"; pointsAwarded: number; title: string; finalRanking: RankEntry[]; scoreRatio: number; isReplay: boolean;
       pointsByClass: ClassPoints[]; scopeLabel: string; isGroupScope: boolean };
 
-const COLORS = ["#e21b3c", "#1368ce", "#d89e00", "#26890c"];
+/** Antwortfelder A–D in den Theme-Farben (theme.css: --antwort-1 … 4); Schrift darauf ist weiß. */
+const COLORS = ["var(--antwort-1)", "var(--antwort-2)", "var(--antwort-3)", "var(--antwort-4)"];
 
 // ─── Countdown component ─────────────────────────────────────────────────────
 
@@ -84,7 +91,7 @@ function Countdown({
   }, [remaining, onZero]);
 
   const pct = seconds > 0 ? remaining / seconds : 0;
-  const color = pct > 0.5 ? "#26890c" : pct > 0.25 ? "#d89e00" : "#e21b3c";
+  const color = pct > 0.5 ? "var(--green)" : pct > 0.25 ? "var(--accent)" : "var(--red)";
 
   return (
     <div className="flex flex-col items-center gap-1">
@@ -194,6 +201,20 @@ export default function HostPage() {
   const [newTeamName, setNewTeamName] = useState("");
   // Warum die Verbindung abgewiesen wurde (4003/4004) — sonst stünde »Verbinde…« ewig da.
   const [connectError, setConnectError] = useState<string | null>(null);
+  // Auto-Modus liegt auf dem Server (läuft auch, wenn dieser Tab zu ist)
+  const [auto, setAuto] = useState(false);
+  const [geschlossen, setGeschlossen] = useState(false);
+  // 3D-Bühne (Lobby-Wiese, Siegertreppe) — abschaltbar für schwache Beamer-Rechner
+  const [mit3D, setMit3D] = useState(true);
+  useEffect(() => { setMit3D(lies3D()); }, []);
+  const schalte3D = () => setMit3D(an => { merke3D(!an); return !an; });
+
+  function schalteGeschlossen() {
+    fetch(`/api/sessions/${code}/${geschlossen ? "reopen" : "close"}`, { method: "POST", credentials: "include" })
+      .then(r => r.ok ? r.json() : null)
+      .then(s => { if (s) setGeschlossen(!!s.closed); })
+      .catch(() => {});
+  }
 
   useEffect(() => { setMounted(true); }, []);
 
@@ -239,6 +260,11 @@ export default function HostPage() {
         // der schon Beigetretenen, sonst stünde dort nur die Zahl.
         setPhase({ kind: "waiting", participantCount: msg.participant_count, participants: msg.participants ?? [] });
         if (msg.team_mode) { setTeamMode(true); reloadTeams(); }
+        setAuto(!!msg.auto_mode);
+        setGeschlossen(!!msg.closed);
+
+      } else if (msg.event === "auto_mode") {
+        setAuto(!!msg.an);
 
       } else if (msg.event === "participant_joined") {
         // Kommt bei jedem Verbinden eines Spielers, auch nach seinem Neuladen —
@@ -396,7 +422,7 @@ export default function HostPage() {
         <p className="text-fg text-base">{confirmDialog.msg}</p>
         <div className="flex gap-3 justify-end">
           <button onClick={() => setConfirmDialog(null)} className="btn-secondary px-4 py-2">Abbrechen</button>
-          <button onClick={() => { confirmDialog.onYes(); setConfirmDialog(null); }} className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-500 font-semibold">Ja</button>
+          <button onClick={() => { confirmDialog.onYes(); setConfirmDialog(null); }} className="btn-danger px-4 py-2">Ja</button>
         </div>
       </div>
     </div>
@@ -409,6 +435,15 @@ export default function HostPage() {
       {zeigen ? "👁 Fragen zeigen" : "🙈 Fragen verborgen"}
     </button>
   );
+
+  const autoKnopf = (
+    <button type="button" onClick={() => send("auto", { an: !auto })} aria-pressed={auto}
+      title="Auflösung und Ranking eine Weile zeigen, dann von selbst zur nächsten Frage"
+      className={`text-xs border rounded-lg px-2.5 py-1 ${auto ? "border-accent bg-accent text-accent-fg" : "border-line hover:border-accent"}`}>
+      ⏩ Auto {auto ? "an" : "aus"}
+    </button>
+  );
+  const autoHinweis = auto ? <span className="text-muted text-sm">⏩ geht gleich von selbst weiter</span> : null;
 
   // Auswertung jederzeit, auch mitten im Quiz — als Schublade über dem Beamerbild
   const auswertungKnopf = (
@@ -427,7 +462,7 @@ export default function HostPage() {
           level="M"
           style={{ display: "block", width: "min(70vw, 55vh)", height: "auto" }}
         />
-        <p className="text-2xl font-black font-mono text-indigo-900 tracking-widest">{code}</p>
+        <p className="text-2xl font-black font-mono text-[#1e1b4b] tracking-widest">{code}</p>
         <p className="text-muted text-xs">{joinUrl}</p>
         <GuestAccessToggle tool="caputh" code={code} />
       </div>
@@ -466,7 +501,12 @@ export default function HostPage() {
 
         {/* Main content */}
         <div className="flex-1 flex flex-col items-center justify-center gap-5 p-8 relative z-20 overflow-y-auto">
-          <p className="text-6xl">🏆</p>
+          {mit3D && phase.finalRanking.length > 0 ? (
+            <Siegertreppe className="w-full max-w-4xl h-[52vh] min-h-[280px] border border-line"
+              figuren={phase.finalRanking.map((r): BuehnenFigur => ({ id: r.pid, name: r.name, avatar: r.avatar, zeile: `${r.score.toFixed(1)} Punkte` }))} />
+          ) : (
+            <p className="text-6xl">🏆</p>
+          )}
           <h1 className="text-4xl font-bold text-center">{phase.title}</h1>
           {phase.isReplay ? (
             <p className="text-base text-muted text-center bg-surface rounded-xl px-4 py-2">
@@ -485,7 +525,7 @@ export default function HostPage() {
                       {c.ratio != null && (
                         <td className="pr-4 py-0.5 text-muted text-sm">{Math.round(c.ratio * 100)} %</td>
                       )}
-                      <td className="py-0.5 font-bold text-yellow-400">{c.points} Punkte</td>
+                      <td className="py-0.5 font-bold text-accent">{c.points} Punkte</td>
                     </tr>
                   ))}
                 </tbody>
@@ -499,7 +539,7 @@ export default function HostPage() {
           ) : (
             <p className="text-xl text-fg text-center">
               Klasse erhält{" "}
-              <span className="font-bold text-yellow-400">{phase.pointsAwarded} Hauspunkte</span>!
+              <span className="font-bold text-accent">{phase.pointsAwarded} Hauspunkte</span>!
             </p>
           )}
           <div className="flex gap-3 flex-wrap justify-center mt-2">
@@ -520,6 +560,9 @@ export default function HostPage() {
               Auswertung (CSV)
             </a>
             <AuswertungKnopf titel={phase.title} quelle={caputhQuelle(code)} className="px-6 py-3 border border-line rounded-xl font-semibold hover:border-accent" />
+            <button type="button" onClick={schalte3D} className="px-4 py-3 border border-line rounded-xl text-sm hover:border-accent">
+              {mit3D ? "🧊 3D aus" : "🧊 3D an"}
+            </button>
           </div>
         </div>
 
@@ -532,12 +575,12 @@ export default function HostPage() {
             <div className="flex-1 overflow-y-auto divide-y divide-line">
               {phase.finalRanking.map((r) => (
                 <div key={r.pid} className="flex items-center gap-2 px-3 py-2">
-                  <span className="text-sm font-black w-5 text-center text-yellow-400 shrink-0">
+                  <span className="text-sm font-black w-5 text-center text-accent shrink-0">
                     {r.rank === 1 ? "🥇" : r.rank === 2 ? "🥈" : r.rank === 3 ? "🥉" : r.rank}
                   </span>
                   <AvatarDisplay avatarId={r.avatar} size="sm" />
                   <span className="flex-1 text-xs truncate">{r.name}</span>
-                  <span className="text-xs font-mono text-yellow-300 shrink-0">{r.score.toFixed(1)}</span>
+                  <span className="text-xs font-mono text-accent shrink-0">{r.score.toFixed(1)}</span>
                 </div>
               ))}
             </div>
@@ -552,9 +595,21 @@ export default function HostPage() {
     return (
       <div className="flex flex-col h-screen bg-page text-fg p-6">
         {confirmModal}
-        <div className="flex items-center gap-3 mb-6">
+        <div className="flex items-center gap-3 mb-4 flex-wrap">
           <span className="text-sm bg-surface-hover px-3 py-1 rounded-sm font-mono">{code}</span>
           <span className="text-sm text-muted">{phase.participantCount} Teilnehmer</span>
+          <span className="flex-1" />
+          {autoKnopf}
+          <button type="button" onClick={schalteGeschlossen} aria-pressed={geschlossen}
+            title={geschlossen ? "Wieder öffnen — neue Teilnehmende können beitreten" : "Schließen — niemand Neues kann mehr beitreten"}
+            className={`text-xs border rounded-lg px-2.5 py-1 ${geschlossen ? "border-bad text-bad" : "border-line hover:border-accent"}`}>
+            {geschlossen ? "🔒 geschlossen" : "🔓 offen"}
+          </button>
+          <button type="button" onClick={schalte3D} aria-pressed={mit3D}
+            title="3D-Wiese und Siegertreppe mit den Avataren — aus spart Ladezeit und Datenmenge"
+            className="text-xs border border-line rounded-lg px-2.5 py-1 hover:border-accent">
+            {mit3D ? "🧊 3D an" : "🧊 3D aus"}
+          </button>
         </div>
 
         <div className="flex-1 flex gap-8 items-start justify-center pt-4 px-4">
@@ -570,24 +625,29 @@ export default function HostPage() {
               <QRCodeSVG value={joinUrl} size={220} bgColor="#ffffff" fgColor="#1e1b4b" level="M" />
             </button>
             <p className="text-muted text-sm">oder Code eingeben:</p>
-            <p className="text-5xl font-black font-mono tracking-[0.2em] text-yellow-400">{code}</p>
+            <p className="text-5xl font-black font-mono tracking-[0.2em] text-accent">{code}</p>
             <p className="text-muted text-xs break-all max-w-[240px] text-center">{joinUrl}</p>
             {/* Wie auf jeder anderen Hostseite direkt am QR — vorher steckte der
                 Schalter nur im QR-Overlay und war praktisch nicht zu finden. */}
             <GuestAccessToggle tool="caputh" code={code} className="text-sm text-fg hover:text-fg" />
-            <SelbstSpielenKnopf href={`/play/${code}`} className="text-xs border border-line rounded-lg px-2 py-1 text-fg hover:border-accent" />
+            {/* in einem neuen Tab: dieser bleibt die Steuerung am Beamer */}
+            <SelbstSpielenKnopf href={`/play/${code}`} neuerTab className="text-xs border border-line rounded-lg px-2 py-1 text-fg hover:border-accent" />
           </div>
 
           {/* Participants + start */}
-          <div className="flex flex-col gap-4 min-w-0 flex-1 max-w-lg">
+          <div className={`flex flex-col gap-4 min-w-0 flex-1 ${mit3D ? "" : "max-w-lg"}`}>
+            {mit3D && (
+              <TreffpunktWiese className="w-full h-[46vh] min-h-[260px] border border-line"
+                figuren={phase.participants.map((p): BuehnenFigur => ({ id: p.id, name: p.name, avatar: p.avatar }))} />
+            )}
             {teamMode && (
               <div className="bg-surface rounded-2xl p-4 flex flex-col gap-2">
-                <p className="text-yellow-400 text-sm font-semibold">👥 Team-Modus</p>
+                <p className="text-accent text-sm font-semibold">👥 Team-Modus</p>
                 <div className="flex flex-wrap gap-2">
                   {teams.map(t => (
                     <span key={t.id} className="flex items-center gap-1 text-xs bg-surface-hover px-2 py-1 rounded-lg">
                       {t.name}
-                      <button onClick={() => removeTeam(t.id)} className="text-red-400 hover:text-red-300 ml-0.5">🗑</button>
+                      <button onClick={() => removeTeam(t.id)} className="text-bad hover:opacity-80 ml-0.5">🗑</button>
                     </span>
                   ))}
                 </div>
@@ -609,7 +669,7 @@ export default function HostPage() {
             <div className="flex flex-wrap gap-3 min-h-[80px]">
               {phase.participants.map((p) => (
                 <div key={p.id} className="flex flex-col items-center gap-1 group relative">
-                  <AvatarDisplay avatarId={p.avatar} size="md" />
+                  <AvatarDisplay avatarId={p.avatar} size={mit3D ? "sm" : "md"} />
                   <span className="text-xs text-muted max-w-[56px] truncate text-center">{p.name}</span>
                   <div className="absolute -top-1 -right-1 hidden group-hover:flex gap-0.5">
                     <button
@@ -618,12 +678,12 @@ export default function HostPage() {
                         const name = prompt("Neuer Name:", p.name);
                         if (name?.trim()) send("rename", { participant_id: p.id, name: name.trim() });
                       }}
-                      className="bg-blue-600 text-white text-xs px-1 rounded-sm"
+                      className="bg-accent text-accent-fg text-xs px-1 rounded-sm"
                     >✎</button>
                     <button
                       title="Rauswerfen"
                       onClick={() => { if (confirm(`${p.name} rauswerfen?`)) send("kick", { participant_id: p.id }); }}
-                      className="bg-red-600 text-white text-xs px-1 rounded-sm"
+                      className="bg-bad text-white text-xs px-1 rounded-sm"
                     >✕</button>
                   </div>
                 </div>
@@ -664,6 +724,7 @@ export default function HostPage() {
             Frage {q.idx + 1} / {q.total}
           </span>
           <span className="flex items-center gap-3">
+            {autoKnopf}
             {zeigenKnopf}
             {auswertungKnopf}
             <span className="text-muted text-sm">{phase.participantCount} Teilnehmer</span>
@@ -693,7 +754,7 @@ export default function HostPage() {
         <div className="flex items-center justify-center gap-4 px-6 py-5 bg-surface border-t border-line">
           {q.previewTime ? (
             <div className="flex items-center gap-4">
-              <Countdown key={q.id} seconds={q.previewTime} onZero={() => send("show_answers")} />
+              <Countdown key={q.id} seconds={q.previewTime} onZero={() => send("next", { von: "preview" })} />
               <span className="text-muted text-sm">Antworten erscheinen gleich…</span>
             </div>
           ) : (
@@ -705,7 +766,7 @@ export default function HostPage() {
             </button>
           )}
           <button
-            onClick={() => send("next")}
+            onClick={() => send("next", { von: "preview" })}
             className="btn-secondary px-5 py-4 text-sm font-medium rounded-xl"
           >
             Überspringen
@@ -728,9 +789,10 @@ export default function HostPage() {
           <button onClick={() => setShowJoinQR(true)} className="font-mono text-muted hover:text-fg transition-colors" title="QR zeigen">{code}</button>
           <span className="text-fg font-semibold">Frage {q.idx + 1} / {q.total}</span>
           <span className="flex items-center gap-3">
+            {autoKnopf}
             {zeigenKnopf}
             {auswertungKnopf}
-            <span className="text-green-400 text-sm font-medium">
+            <span className="text-ok text-sm font-medium">
               {responses} / {participantCount} geantwortet
             </span>
           </span>
@@ -749,7 +811,7 @@ export default function HostPage() {
             <div className="mt-1"><QuestionTypeBadge type={q.type} size="sm" /></div>
           </div>
           <div className="ml-8 shrink-0">
-            <Countdown seconds={timeLimit} onZero={() => send("next")} />
+            <Countdown seconds={timeLimit} onZero={() => send("next", { von: "answering" })} />
           </div>
         </div>
 
@@ -779,7 +841,7 @@ export default function HostPage() {
             <p className="text-muted text-sm mb-2">Schüler sortieren die Antworten…</p>
             {answers.map((a, i) => (
               <div key={a.id} className="flex items-center gap-3 w-full max-w-lg bg-surface rounded-xl px-4 py-3">
-                <span className="w-7 h-7 rounded-full flex items-center justify-center text-sm font-black shrink-0"
+                <span className="w-7 h-7 rounded-full flex items-center justify-center text-sm font-black shrink-0 text-white"
                   style={{ backgroundColor: COLORS[i % COLORS.length] }}>{i + 1}</span>
                 <span className="flex-1 font-semibold"><MathText text={a.text} /></span>
               </div>
@@ -790,14 +852,14 @@ export default function HostPage() {
             <p className="text-muted text-base">Schüler geben einen Zahlenwert ein…</p>
             <div className="flex items-center gap-3 bg-surface rounded-2xl px-8 py-5">
               <span className="text-muted text-xl font-bold">=</span>
-              <span className="text-white/30 text-4xl font-black w-32 text-center border-2 border-dashed border-line rounded-xl py-2">?</span>
+              <span className="text-muted text-4xl font-black w-32 text-center border-2 border-dashed border-line rounded-xl py-2">?</span>
               {answers[0] && (() => {
                 const parts = answers[0].text.split(" ");
                 const unit = parts.length > 1 && !/^\d+$/.test(parts[parts.length - 1]) ? parts[parts.length - 1] : "";
                 return unit ? <span className="text-fg text-2xl font-semibold">{unit}</span> : null;
               })()}
             </div>
-            <p className="text-green-400 font-bold text-lg">{counts[answers[0]?.id ?? 0] ?? 0} richtig</p>
+            <p className="text-ok font-bold text-lg">{counts[answers[0]?.id ?? 0] ?? 0} richtig</p>
           </div>
         ) : (
         <div className="flex-1 grid grid-cols-2 gap-3 p-6">
@@ -807,12 +869,12 @@ export default function HostPage() {
             return (
               <div
                 key={a.id}
-                className="relative rounded-2xl overflow-hidden flex flex-col justify-end"
+                className="relative rounded-2xl overflow-hidden flex flex-col justify-end text-white"
                 style={{ backgroundColor: COLORS[i % COLORS.length] }}
               >
                 {/* Live bar */}
                 <div
-                  className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-20 transition-all duration-500"
+                  className="absolute bottom-0 left-0 right-0 bg-black/20 transition-all duration-500"
                   style={{ height: `${pct * 100}%` }}
                 />
                 <div className="relative p-4 flex justify-between items-end">
@@ -828,8 +890,8 @@ export default function HostPage() {
         {/* Controls */}
         <div className="flex justify-center px-6 py-4 bg-surface border-t border-line">
           <button
-            onClick={() => send("next")}
-            className="px-8 py-3 bg-orange-500 text-white font-bold rounded-xl hover:bg-orange-400"
+            onClick={() => send("next", { von: "answering" })}
+            className="btn-primary px-8 py-3 font-bold rounded-xl"
           >
             Jetzt auflösen →
           </button>
@@ -849,7 +911,7 @@ export default function HostPage() {
         <div className="flex items-center justify-between px-6 py-3 bg-surface border-b border-line">
           <button onClick={() => setShowJoinQR(true)} className="font-mono text-muted hover:text-fg transition-colors" title="QR zeigen">{code}</button>
           <span className="text-fg font-semibold">Auflösung – Frage {q.idx + 1} / {q.total}</span>
-          <div />
+          <span className="flex items-center gap-3">{autoKnopf}{auswertungKnopf}</span>
         </div>
 
         <div className="flex-1 flex flex-col gap-4 p-6 min-h-0 overflow-y-auto">
@@ -877,12 +939,12 @@ export default function HostPage() {
               </div>
             ) : q.type === "umrechnung" ? (
               <div className="flex flex-col items-center gap-4">
-                <div className="bg-green-900/40 border border-green-700 rounded-2xl px-8 py-5 text-center">
+                <div className="bg-ok/15 border border-ok rounded-2xl px-8 py-5 text-center">
                   <p className="text-muted text-sm mb-1">Richtige Antwort:</p>
-                  <p className="text-4xl font-black text-green-300"><MathText text={answers[0]?.text ?? ""} /></p>
+                  <p className="text-4xl font-black text-ok"><MathText text={answers[0]?.text ?? ""} /></p>
                 </div>
                 <p className="text-fg text-base">
-                  <span className="text-green-400 font-bold text-xl">{counts[answers[0]?.id ?? 0] ?? 0}</span>
+                  <span className="text-ok font-bold text-xl">{counts[answers[0]?.id ?? 0] ?? 0}</span>
                   {" Schüler hatten die richtige Zahl"}
                 </p>
               </div>
@@ -892,8 +954,8 @@ export default function HostPage() {
                 const a = answers.find(x => x.id === cid);
                 if (!a) return null;
                 return (
-                  <div key={cid} className="flex items-center gap-3 bg-green-900/40 border border-green-700 rounded-xl px-4 py-3">
-                    <span className="w-8 h-8 rounded-full bg-green-600 flex items-center justify-center text-base font-black shrink-0">{pos + 1}</span>
+                  <div key={cid} className="flex items-center gap-3 bg-ok/15 border border-ok rounded-xl px-4 py-3">
+                    <span className="w-8 h-8 rounded-full bg-ok text-white flex items-center justify-center text-base font-black shrink-0">{pos + 1}</span>
                     <span className="flex-1 font-semibold text-lg">{a.text}</span>
                   </div>
                 );
@@ -903,12 +965,12 @@ export default function HostPage() {
               const isCorrect = correctIds?.includes(a.id);
               const count = counts[a.id] ?? 0;
               const pct = total > 0 ? Math.round((count / total) * 100) : 0;
-              const barColor = isCorrect ? "#4ade80" : COLORS[i % COLORS.length];
+              const barColor = isCorrect ? "var(--green)" : COLORS[i % COLORS.length];
               return (
                 <div key={a.id} className={`${!isCorrect && correctIds !== null ? "opacity-55" : ""}`}>
                   <div className="flex items-center gap-3 mb-1">
-                    <div className="w-6 h-6 rounded-full shrink-0 flex items-center justify-center text-sm font-black"
-                      style={{ backgroundColor: isCorrect ? "#26890c" : COLORS[i % COLORS.length] }}>
+                    <div className="w-6 h-6 rounded-full shrink-0 flex items-center justify-center text-sm font-black text-white"
+                      style={{ backgroundColor: isCorrect ? "var(--green)" : COLORS[i % COLORS.length] }}>
                       {isCorrect ? "✓" : ""}
                     </div>
                     <span className="font-semibold text-lg whitespace-pre-line leading-snug flex-1"><MathText text={a.text} /></span>
@@ -928,9 +990,10 @@ export default function HostPage() {
           </div>
         </div>
 
-        <div className="flex justify-center px-6 py-4 bg-surface border-t border-line">
+        <div className="flex justify-center items-center gap-4 px-6 py-4 bg-surface border-t border-line">
+          {autoHinweis}
           <button
-            onClick={() => send("next")}
+            onClick={() => send("next", { von: "revealed" })}
             className="btn-primary px-8 py-3 font-bold rounded-xl text-lg"
           >
             Ranking zeigen 🏆
@@ -949,7 +1012,7 @@ export default function HostPage() {
         <div className="flex items-center justify-between px-6 py-3 bg-surface border-b border-line">
           <button onClick={() => setShowJoinQR(true)} className="font-mono text-muted hover:text-fg transition-colors" title="QR zeigen">{code}</button>
           <span className="text-fg font-semibold text-xl">🏆 Zwischenranking</span>
-          <div />
+          <span className="flex items-center gap-3">{autoKnopf}{auswertungKnopf}</span>
         </div>
 
         <div className="flex-1 flex flex-col items-center justify-center gap-3 p-6 overflow-y-auto">
@@ -958,22 +1021,23 @@ export default function HostPage() {
               key={r.pid}
               className="flex items-center gap-4 bg-surface rounded-2xl px-5 py-3 w-full max-w-lg"
             >
-              <span className="text-2xl font-black w-10 text-center text-yellow-400">
+              <span className="text-2xl font-black w-10 text-center text-accent">
                 {r.rank === 1 ? "🥇" : r.rank === 2 ? "🥈" : r.rank === 3 ? "🥉" : r.rank}
               </span>
               <AvatarDisplay avatarId={r.avatar} size="sm" />
               <span className="flex-1 text-lg font-semibold">{r.name}</span>
               <div className="text-right">
-                <div className="font-mono font-bold text-yellow-300 text-lg">{r.score.toFixed(2)}</div>
-                {r.delta > 0 && <div className="text-green-400 text-sm">+{r.delta.toFixed(2)}</div>}
+                <div className="font-mono font-bold text-accent text-lg">{r.score.toFixed(2)}</div>
+                {r.delta > 0 && <div className="text-ok text-sm">+{r.delta.toFixed(2)}</div>}
               </div>
             </div>
           ))}
         </div>
 
-        <div className="flex justify-center px-6 py-4 bg-surface border-t border-line">
+        <div className="flex justify-center items-center gap-4 px-6 py-4 bg-surface border-t border-line">
+          {autoHinweis}
           <button
-            onClick={() => send("next")}
+            onClick={() => send("next", { von: "ranking" })}
             className="btn-primary px-8 py-3 font-bold rounded-xl text-lg"
           >
             {isLast ? "Caputh beenden 🏁" : "Nächste Frage →"}

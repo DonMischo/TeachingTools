@@ -624,3 +624,112 @@ def test_verbindung_beendet_ihre_transaktion_vor_dem_warten(db, game_session, p1
                 await asyncio.sleep(0.05)
                 assert len(commits) > vorher, "Schueler-Verbindung wartet mit offener Transaktion"
     _run(db, run)
+
+
+# ── Lehrkraft spielt mit und steuert, Auto-Modus, Schliessen ───────────────
+
+def _lehrkraft_spieler_scope(code: str, teacher_id: int, participant_id: int) -> dict:
+    sc = _scope(code, "student", participant_id)
+    sc["query_string"] = f"role=student&participant_id={participant_id}".encode()
+    sc["headers"] = bearer_headers(teacher_id)
+    return sc
+
+
+def test_mitspielende_besitzerin_kann_vom_spielerplatz_starten(db, game_session, teacher, p1):
+    platz = QuizParticipant(session_id=game_session.id, name="Frau L.", avatar="owl", teacher_id=teacher.id)
+    db.add(platz)
+    db.flush()
+
+    async def run():
+        async with connect_ws(app, _lehrkraft_spieler_scope("GAME01", teacher.id, platz.id)) as ws:
+            joined = await ws.receive_json()
+            assert joined["event"] == "joined"
+            assert joined["host"] is True
+            await ws.send_json({"action": "start"})
+            preview = await _drain_until(ws, "question_preview")
+            assert preview["question_idx"] == 0
+    _run(db, run)
+
+
+def test_schueler_kann_nicht_steuern(db, game_session, p1):
+    async def run():
+        async with connect_ws(app, _scope("GAME01", participant_id=p1.id)) as ws:
+            joined = await ws.receive_json()
+            assert joined["host"] is False
+            await ws.send_json({"action": "start"})
+        db.expire_all()
+        assert db.get(QuizSession, game_session.id).status == "waiting"
+    _run(db, run)
+
+
+def test_auto_modus_schaltet_aufloesung_ranking_und_naechste_frage_selbst(
+        db, game_session, p1, two_question_quiz, monkeypatch):
+    monkeypatch.setattr(quiz_router, "AUTO_AUFLOESUNG", 0.05)
+    monkeypatch.setattr(quiz_router, "AUTO_RANKING", 0.05)
+    monkeypatch.setattr(quiz_router, "AUTO_VORSCHAU", 30)  # die zweite Vorschau bleibt stehen
+    db.close = lambda: None  # der Takt nimmt dieselbe Test-Sitzung
+    monkeypatch.setattr(quiz_router, "_neue_db", lambda: db)
+
+    async def run():
+        async with connect_ws(app, _scope("GAME01", role="teacher")) as teacher_ws:
+            state = await teacher_ws.receive_json()
+            assert state["auto_mode"] is False
+            async with connect_ws(app, _scope("GAME01", participant_id=p1.id)) as student_ws:
+                await student_ws.receive_json()
+                await _drain_until(teacher_ws, "participant_joined")
+                await teacher_ws.send_json({"action": "auto", "an": True})
+                assert (await _drain_until(teacher_ws, "auto_mode"))["an"] is True
+                await _advance_to_answering(teacher_ws, student_ws)
+                await student_ws.send_json({"action": "answer", "answer_ids": [two_question_quiz["correct_id"]]})
+                await _drain_until(teacher_ws, "reveal")
+                # ab hier ohne Klick
+                await asyncio.wait_for(_drain_until(teacher_ws, "ranking"), 2)
+                nxt = await asyncio.wait_for(_drain_until(teacher_ws, "question_preview"), 2)
+                assert nxt["question_idx"] == 1
+    _run(db, run)
+
+
+def test_spaeter_weiter_klick_ueberspringt_keine_phase(db, game_session, p1, two_question_quiz):
+    async def run():
+        async with connect_ws(app, _scope("GAME01", role="teacher")) as teacher_ws:
+            await teacher_ws.receive_json()
+            async with connect_ws(app, _scope("GAME01", participant_id=p1.id)) as student_ws:
+                await student_ws.receive_json()
+                await _drain_until(teacher_ws, "participant_joined")
+                await _advance_to_answering(teacher_ws, student_ws)
+                await teacher_ws.send_json({"action": "next", "von": "answering"})
+                await _drain_until(teacher_ws, "reveal")
+                # der Countdown am Beamer kommt zu spät — er darf das Ranking nicht auslösen
+                await teacher_ws.send_json({"action": "next", "von": "answering"})
+                await teacher_ws.send_json({"action": "next", "von": "revealed"})
+                await _drain_until(teacher_ws, "ranking")
+        assert quiz_router._phases["GAME01"]["phase"] == "ranking"
+    _run(db, run)
+
+
+def test_geschlossene_sitzung_nimmt_niemand_neuen_auf(client, db, game_session, teacher_token):
+    h = {"Authorization": f"Bearer {teacher_token}"}
+    r = client.post("/api/sessions/GAME01/close", headers=h)
+    assert r.status_code == 200 and r.json()["closed"] is True
+    from api.auth import create_guest_token
+    gt = create_guest_token("GAME01", "Gast")
+    client.cookies.clear()  # sonst ginge der Gast als angemeldete Lehrkraft durch
+    r = client.post("/api/sessions/GAME01/join", json={"name": "Neu", "avatar": "cat"},
+                    headers={"Authorization": f"Bearer {gt}"})
+    assert r.status_code == 409
+    # die Besitzerin selbst darf noch mitspielen
+    assert client.post("/api/sessions/GAME01/join", json={"name": "x", "avatar": "owl"}, headers=h).status_code == 201
+    assert client.post("/api/sessions/GAME01/reopen", headers=h).json()["closed"] is False
+
+
+def test_start_nach_server_neustart(db, game_session, p1):
+    """Status »active« ohne Spielstand im Speicher (Server neu gestartet): Starten geht trotzdem."""
+    game_session.status = "active"
+    db.flush()
+
+    async def run():
+        async with connect_ws(app, _scope("GAME01", role="teacher")) as teacher_ws:
+            assert (await teacher_ws.receive_json())["event"] == "state"
+            await teacher_ws.send_json({"action": "start"})
+            assert (await _drain_until(teacher_ws, "question_preview"))["question_idx"] == 0
+    _run(db, run)

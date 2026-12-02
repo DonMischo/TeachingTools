@@ -17,6 +17,8 @@ const FULLSCREEN = ["/aktivitaeten/caputh/host/", "/play/"];
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isFullscreen = FULLSCREEN.some((p) => pathname.startsWith(p));
+  // Caputh-Spielerseite (/play/<CODE>): Lernende haben dort Zeitdruck, Lexi lenkt nur ab.
+  const ohneLexi = /^\/play\/[^/]+\/?$/.test(pathname);
   const { panelOpen } = useSidebarPanel();
   const { session, collapsed } = useLessonSession();
   const { auth, ready } = useAuth();
@@ -36,7 +38,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <LessonGuideSidebar />
         <MaterialViewerOverlay />
         <LehrkraftLeiste />
-        <Begleiterin />
+        {!ohneLexi && <Begleiterin />}
       </div>
     );
   }

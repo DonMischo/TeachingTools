@@ -28,7 +28,7 @@ from .. import timeline_engine
 from .. import vorlage_ki
 from .. import karten_quiz as karten_engine
 from .karten_quiz import karten_aufloesen
-from ..database import get_db
+from ..database import get_db, SessionLocal
 from ..sitzung import csv_antwort
 from ..models import (
     Quiz, QuizQuestion, QuizAnswer, QuizSession, QuizParticipant, QuizResponse, QuizTeam, Transaction, Teacher, Class,
@@ -155,23 +155,65 @@ async def _inactivity_watchdog(get_db_fn):
             db.close()
 
 
-async def _auto_show_answers(code: str, delay: int, db: Session):
-    """Auto-transition preview → answering after preview_time seconds."""
-    await asyncio.sleep(delay)
+# Wie lange der Auto-Modus die Phasen stehen laesst (Sekunden). Die Antwortzeit
+# kommt aus der Frage, die Vorschau aus preview_time, sonst AUTO_VORSCHAU.
+AUTO_VORSCHAU = 5
+AUTO_AUFLOESUNG = 7
+AUTO_RANKING = 6
+
+
+def _vorschau_zeit(s: QuizSession, q: QuizQuestion) -> int | None:
+    return q.preview_time if q.preview_time is not None else s.quiz.preview_time_default
+
+
+def _plane_auto(code: str, s: QuizSession) -> None:
+    """Plant den naechsten Schritt der laufenden Phase.
+
+    Die Vorschau mit preview_time schaltet immer selbst weiter, alles andere nur
+    im Auto-Modus. Ein Takt merkt sich Phase, Frage und den Phasen-Eintrag; hat
+    die Lehrkraft inzwischen selbst weitergeschaltet, tut er nichts."""
     ph = _phases.get(code)
-    if not ph or ph.get("phase") != "preview":
+    if not ph or s.status != "active":
         return
-    s = db.query(QuizSession).filter_by(join_code=code).first()
-    if not s or s.status != "active":
+    phase = ph["phase"]
+    idx = s.current_question_idx
+    if phase == "preview":
+        delay = _vorschau_zeit(s, s.quiz.questions[idx]) or (AUTO_VORSCHAU if s.auto_mode else None)
+    elif not s.auto_mode:
+        delay = None
+    elif phase == "answering":
+        delay = (ph.get("time_limit") or 0) + 1
+    elif phase == "revealed":
+        delay = AUTO_AUFLOESUNG
+    elif phase == "ranking":
+        delay = AUTO_RANKING
+    else:
+        delay = None
+    if delay:
+        asyncio.create_task(_auto_schritt(code, ph, phase, idx, delay))
+
+
+# Eigene DB-Sitzung je Takt: die der Verbindung kann laengst zu sein (Tests ersetzen sie).
+_neue_db = SessionLocal
+
+
+async def _auto_schritt(code: str, ph: dict, phase: str, idx: int, delay: float):
+    await asyncio.sleep(delay)
+    if _phases.get(code) is not ph or ph.get("phase") != phase:
         return
-    q = s.quiz.questions[s.current_question_idx]
-    tl = q.time_limit or s.quiz.time_limit_default
-    ph["phase"] = "answering"
-    ph["answer_start_time"] = time.time()
-    ph["time_limit"] = tl
-    msg = _question_answering_msg(q, tl, len(s.participants))
-    ph["answer_order"] = [a["id"] for a in msg["answers"]]
-    await mgr.broadcast(code, msg)
+    db = _neue_db()
+    try:
+        s = db.query(QuizSession).filter_by(join_code=code).first()
+        if not s or s.status != "active" or s.current_question_idx != idx:
+            return
+        if phase != "preview" and not s.auto_mode:
+            return
+        await _weiter(s, db, code)
+    except Exception:
+        logger.exception("Caputh %s: Auto-Schritt in Phase %s fehlgeschlagen", code, phase)
+        db.rollback()
+    finally:
+        db.close()
 
 
 # ---------------------------------------------------------------------------
@@ -439,6 +481,8 @@ def _state_msg(s: QuizSession, db: Session) -> dict:
         "event": "state",
         "status": s.status,
         "team_mode": s.team_mode,
+        "auto_mode": s.auto_mode,
+        "closed": s.closed,
         "current_question_idx": s.current_question_idx,
         "total_questions": len(questions),
         "question": {
@@ -1198,6 +1242,8 @@ def list_caputh_sessions(quiz_id: int, db: Session = Depends(get_db), current: T
             "group_id": s.group_id,
             "scope_label": scoping.scope_label(db, s.class_id, s.group_id),
             "participant_count": len(s.participants),
+            "closed": s.closed,
+            "auto_mode": s.auto_mode,
             "points_awarded": s.points_awarded,
             "points_by_class": _stored_breakdown(s, db),
             "started_at": s.started_at.isoformat() if s.started_at else None,
@@ -1239,6 +1285,33 @@ def clear_sessions(quiz_id: int, db: Session = Depends(get_db), current: Teacher
     for s in sessions:
         _delete_session_rows(s, db)
     db.commit()
+
+
+def _eigene_sitzung(code: str, db: Session, current: Teacher) -> QuizSession:
+    s = db.query(QuizSession).filter_by(join_code=code).first()
+    if not s:
+        raise HTTPException(404, "Session not found")
+    require_session_owner(s, current)
+    return s
+
+
+@router.post("/api/sessions/{code}/close", response_model=SessionOut)
+def close_session(code: str, db: Session = Depends(get_db), current: Teacher = Depends(get_current_teacher)):
+    """Niemand Neues kommt mehr hinein; wer schon mitspielt, kommt nach einem Abriss wieder rein."""
+    s = _eigene_sitzung(code, db, current)
+    s.closed = True
+    db.commit()
+    db.refresh(s)
+    return _session_out(s, db)
+
+
+@router.post("/api/sessions/{code}/reopen", response_model=SessionOut)
+def reopen_session(code: str, db: Session = Depends(get_db), current: Teacher = Depends(get_current_teacher)):
+    s = _eigene_sitzung(code, db, current)
+    s.closed = False
+    db.commit()
+    db.refresh(s)
+    return _session_out(s, db)
 
 
 @router.post("/api/sessions/{code}/reset", status_code=200)
@@ -1424,6 +1497,9 @@ def join_session(code: str, body: ParticipantJoin, db: Session = Depends(get_db)
         existing = db.query(QuizParticipant).filter_by(session_id=s.id, guest_id=None, teacher_id=None,
                                                        name=name).first()
 
+    if s.closed and not existing and not (teacher_id is not None and is_session_owner(s, player)):
+        raise HTTPException(409, "Die Sitzung ist geschlossen — es kann niemand mehr beitreten.")
+
     if existing:
         # Beim Wiedereinstieg zaehlt die frische Wahl, nicht die von vorhin.
         existing.name = name
@@ -1500,6 +1576,10 @@ async def session_ws(
     db: Session = Depends(get_db),
 ):
     pid: int | None = None
+    # Die Lehrkraft, der die Sitzung gehoert, darf auch vom Spielerplatz aus
+    # steuern — sonst stuende sie beim Mitspielen in der Lobby und koennte
+    # nicht starten.
+    steuert = False
     try:
         s = db.query(QuizSession).filter_by(join_code=code).first()
         if not s:
@@ -1528,6 +1608,7 @@ async def session_ws(
                 await websocket.send_json(_state_msg(s, db))
             else:
                 await _resync_teacher(s, db, code, websocket)
+                await websocket.send_json({"event": "auto_mode", "an": s.auto_mode})
         else:
             # Unauthenticated players must hold a live guest token scoped to this
             # code (only issued when the teacher opted in — enforces opt-in +
@@ -1542,8 +1623,10 @@ async def session_ws(
                 await websocket.close(code=4003)
                 return
             pid = p.id
+            steuert = p.teacher_id is not None and is_session_owner(s, db.get(Teacher, p.teacher_id))
             mgr.add_student(code, pid, websocket)
-            await websocket.send_json({"event": "joined", "name": p.name, "avatar": p.avatar})
+            await websocket.send_json({"event": "joined", "name": p.name, "avatar": p.avatar,
+                                       "host": steuert, "auto_mode": s.auto_mode})
             await _resync_student(s, db, code, pid, websocket)
             if p.teacher_id is None:  # die mitspielende Lehrkraft erscheint nicht in der Lobby am Beamer
                 await mgr.send_teachers(code, {
@@ -1563,7 +1646,7 @@ async def session_ws(
                 s = db.query(QuizSession).filter_by(join_code=code).first()
 
                 try:
-                    if role == "teacher":
+                    if role == "teacher" or (steuert and action != "answer"):
                         await _handle_teacher_action(action, data, s, db, code, websocket)
                     else:
                         await _handle_student_action(action, data, s, db, code, pid)
@@ -1734,7 +1817,9 @@ async def _handle_teacher_action(action: str, data: dict, s: QuizSession, db: Se
     questions = s.quiz.questions
 
     # ── start ──────────────────────────────────────────────────────────────
-    if action == "start" and s.status == "waiting":
+    # Auch »läuft« ohne Spielstand: nach einem Server-Neustart ist _phases leer,
+    # die Lobby zeigt dann wieder »Starten« — der Knopf darf nicht ins Leere gehen.
+    if action == "start" and (s.status == "waiting" or (s.status == "active" and not ph)):
         _phases[code] = {
             "phase": "preview",
             "answer_start_time": None,
@@ -1750,67 +1835,27 @@ async def _handle_teacher_action(action: str, data: dict, s: QuizSession, db: Se
         db.commit()
         db.expire_all()
         s = db.query(QuizSession).filter_by(join_code=code).first()
-        q = s.quiz.questions[0]
-        tl = q.time_limit or s.quiz.time_limit_default
-        await mgr.broadcast(code, _question_preview_msg(q, 0, len(s.quiz.questions), tl, len(s.participants)))
-        pt = q.preview_time if q.preview_time is not None else s.quiz.preview_time_default
-        if pt:
-            asyncio.create_task(_auto_show_answers(code, pt, db))
+        await _zeige_vorschau(s, code)
 
     # ── show_answers — preview → answering ─────────────────────────────────
     elif action == "show_answers" and s.status == "active" and ph and ph["phase"] == "preview":
-        q = questions[s.current_question_idx]
-        tl = q.time_limit or s.quiz.time_limit_default
-        ph["phase"] = "answering"
-        ph["answer_start_time"] = time.time()
-        ph["time_limit"] = tl
-        msg = _question_answering_msg(q, tl, len(s.participants))
-        ph["answer_order"] = [a["id"] for a in msg["answers"]]
-        await mgr.broadcast(code, msg)
+        await _antworten_zeigen(s, code)
 
     # ── next — handles all mid-game advances ───────────────────────────────
+    # `von` nennt die Phase, aus der der Knopf kam: ein spaeter Klick (oder der
+    # Countdown am Beamer) darf nicht eine Phase ueberspringen, die der
+    # Auto-Modus schon weitergeschaltet hat.
     elif action == "next" and s.status == "active" and ph:
+        if data.get("von") and data["von"] != ph["phase"]:
+            return
+        await _weiter(s, db, code)
 
-        if ph["phase"] == "preview":
-            # Skip preview, go straight to answering
-            q = questions[s.current_question_idx]
-            tl = q.time_limit or s.quiz.time_limit_default
-            ph["phase"] = "answering"
-            ph["answer_start_time"] = time.time()
-            ph["time_limit"] = tl
-            msg = _question_answering_msg(q, tl, len(s.participants))
-            ph["answer_order"] = [a["id"] for a in msg["answers"]]
-            await mgr.broadcast(code, msg)
-
-        elif ph["phase"] == "answering":
-            # Reveal answers (no ranking yet)
-            await _do_reveal(s, db, code)
-
-        elif ph["phase"] == "revealed":
-            # Show ranking slide
-            await _do_ranking(s, code)
-
-        elif ph["phase"] == "ranking":
-            # Advance to next question or finish
-            next_idx = s.current_question_idx + 1
-            if next_idx >= len(questions):
-                await _finish_session(s, db, code)
-            else:
-                ph["phase"] = "preview"
-                ph["answer_start_time"] = None
-                ph["answer_times"] = {}
-                ph["answered_pids"] = set()
-                ph["last_delta"] = {}
-                ph.pop("answer_order", None)
-                s.current_question_idx = next_idx
-                db.commit()
-                db.expire_all()
-                s = db.query(QuizSession).filter_by(join_code=code).first()
-                q = s.quiz.questions[next_idx]
-                tl = q.time_limit or s.quiz.time_limit_default
-                await mgr.broadcast(code, _question_preview_msg(q, next_idx, len(s.quiz.questions), tl, len(s.participants)))
-                if q.preview_time:
-                    asyncio.create_task(_auto_show_answers(code, q.preview_time, db))
+    # ── auto — Auto-Modus an/aus ───────────────────────────────────────────
+    elif action == "auto":
+        s.auto_mode = bool(data.get("an"))
+        db.commit()
+        await mgr.broadcast(code, {"event": "auto_mode", "an": s.auto_mode})
+        _plane_auto(code, s)
 
     # ── kick ───────────────────────────────────────────────────────────────
     elif action == "kick":
@@ -1896,6 +1941,56 @@ def _score_ratio(q: QuizQuestion, resp: QuizResponse) -> float:
     return max(0.0, (correct_selected - wrong_selected) / n_correct)
 
 
+async def _zeige_vorschau(s: QuizSession, code: str):
+    """Vorschau der aktuellen Frage an alle."""
+    idx = s.current_question_idx
+    q = s.quiz.questions[idx]
+    tl = q.time_limit or s.quiz.time_limit_default
+    await mgr.broadcast(code, _question_preview_msg(q, idx, len(s.quiz.questions), tl, len(s.participants)))
+    _plane_auto(code, s)
+
+
+async def _antworten_zeigen(s: QuizSession, code: str):
+    """preview → answering."""
+    ph = _phases[code]
+    q = s.quiz.questions[s.current_question_idx]
+    tl = q.time_limit or s.quiz.time_limit_default
+    ph["phase"] = "answering"
+    ph["answer_start_time"] = time.time()
+    ph["time_limit"] = tl
+    msg = _question_answering_msg(q, tl, len(s.participants))
+    ph["answer_order"] = [a["id"] for a in msg["answers"]]
+    await mgr.broadcast(code, msg)
+    _plane_auto(code, s)
+
+
+async def _weiter(s: QuizSession, db: Session, code: str):
+    """Ein Schritt weiter: Vorschau → Antworten → Auflösung → Ranking → naechste Frage/Ende."""
+    ph = _phases[code]
+    if ph["phase"] == "preview":
+        await _antworten_zeigen(s, code)
+    elif ph["phase"] == "answering":
+        await _do_reveal(s, db, code)
+    elif ph["phase"] == "revealed":
+        await _do_ranking(s, code)
+    elif ph["phase"] == "ranking":
+        next_idx = s.current_question_idx + 1
+        if next_idx >= len(s.quiz.questions):
+            await _finish_session(s, db, code)
+            return
+        ph["phase"] = "preview"
+        ph["answer_start_time"] = None
+        ph["answer_times"] = {}
+        ph["answered_pids"] = set()
+        ph["last_delta"] = {}
+        ph.pop("answer_order", None)
+        s.current_question_idx = next_idx
+        db.commit()
+        db.expire_all()
+        s = db.query(QuizSession).filter_by(join_code=code).first()
+        await _zeige_vorschau(s, code)
+
+
 async def _do_reveal(s: QuizSession, db: Session, code: str):
     ph = _phases[code]
     ph["phase"] = "revealed"
@@ -1962,6 +2057,7 @@ async def _do_reveal(s: QuizSession, db: Session, code: str):
     if q.type == "karte" and q.content:
         msg["karte_loesung"] = karten_engine.loesung(q.content)
     await mgr.broadcast(code, msg)
+    _plane_auto(code, s)
 
 
 async def _do_ranking(s: QuizSession, code: str):
@@ -1973,6 +2069,7 @@ async def _do_ranking(s: QuizSession, code: str):
         "ranking": ranking,
         "is_last": s.current_question_idx + 1 >= len(s.quiz.questions),
     })
+    _plane_auto(code, s)
 
 
 def _class_breakdown(s: QuizSession, db: Session) -> list[dict]:

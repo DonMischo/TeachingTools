@@ -108,7 +108,12 @@ aktivitaeten:
       - Gruppenauswertung
       - Import als .json/.zip, Vorlage per Dialog (Fragetypen und Werkzeuge wählen, gegliederte KI-Anleitung nur fürs Gewählte)
       - Werkzeug je Frage (»sim« wie im TaskCrawler): Schüler öffnen die Simulation beim Antworten
-      - Bearbeiten per Formular (alle Fragetypen inkl. Zeitstrahl, Bilder direkt hochladen), frühere Auswertungen bleiben gültig
+      - Bearbeiten per Formular direkt an der Karte in der Bibliothek (alle Fragetypen inkl. Zeitstrahl, Bilder direkt hochladen), frühere Auswertungen bleiben gültig
+      - "Auto-Modus: Auflösung und Ranking stehen ein paar Sekunden, dann geht es von selbst weiter (läuft auf dem Server, schaltbar am Beamer und auf dem Spielerplatz)"
+      - "Sitzung schließen/wieder öffnen: geschlossen kommt niemand Neues hinein, wer schon mitspielt, kommt nach einem Abriss zurück"
+      - "Lehrkraft spielt mit: ohne Beitrittsformular direkt in der Lobby (neuer Tab), mit Steuerleiste (Starten, Weiter, Auto) am eigenen Platz"
+      - "3D-Bühne mit den Avataren: Treffpunkt-Wiese in der Lobby (Plätze per Poisson-Scheibe, ohne Überlappung) und Siegertreppe am Ende, abschaltbar"
+      - Antwortfelder in Theme-Farben (Tokens antwort-1 … 4), keine Lexi auf der Spielerseite
   - id: bingo
     name: Bingo
     faehigkeiten: {use: [true, true], host: [true, false], create: [true, true]}

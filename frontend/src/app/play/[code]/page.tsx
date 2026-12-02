@@ -44,7 +44,8 @@ type Phase =
 
 type RankEntry = { pid: number; name: string; avatar: string; score: number; delta: number; rank: number };
 
-const COLORS = ["#e21b3c", "#1368ce", "#d89e00", "#26890c"];
+/** Antwortfelder A–D in den Theme-Farben (theme.css: --antwort-1 … 4) */
+const COLORS = ["var(--antwort-1)", "var(--antwort-2)", "var(--antwort-3)", "var(--antwort-4)"];
 
 function Confetti({ ratio }: { ratio: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -102,8 +103,8 @@ function Podium({ ranking }: { ranking: { pid: number; name: string; avatar: str
       {top3.map((r) => (
         <div key={r.pid} className="flex flex-col items-center gap-1">
           <AvatarDisplay avatarId={r.avatar} size="sm" />
-          <span className="text-white font-semibold text-xs text-center max-w-[64px] truncate">{r.name}</span>
-          <span className="text-white/70 font-mono text-xs">{r.score.toFixed(1)}</span>
+          <span className="text-fg font-semibold text-xs text-center max-w-[64px] truncate">{r.name}</span>
+          <span className="text-muted font-mono text-xs">{r.score.toFixed(1)}</span>
           <div
             className="w-20 flex items-start justify-center rounded-t-xl pt-2 text-2xl font-black"
             style={{ height: `${heights[r.rank]}px`, background: bgs[r.rank] }}
@@ -128,10 +129,10 @@ function StudentCountdown({ seconds, stopped }: { seconds: number; stopped: bool
   }, [remaining, stopped]);
 
   const pct = seconds > 0 ? remaining / seconds : 0;
-  const color = pct > 0.5 ? "#26890c" : pct > 0.25 ? "#d89e00" : "#e21b3c";
+  const color = pct > 0.5 ? "var(--green)" : pct > 0.25 ? "var(--accent)" : "var(--red)";
 
   return (
-    <div className="w-full h-2 bg-indigo-900">
+    <div className="w-full h-2 bg-surface-hover">
       <div
         className="h-full transition-all duration-1000"
         style={{ width: `${pct * 100}%`, backgroundColor: color }}
@@ -163,6 +164,9 @@ export default function PlayPage() {
   const [scopeClasses, setScopeClasses] = useState<ScopeClassOption[]>([]);
   // Im Playhub gewählt — dann bleibt hier höchstens noch die Teamwahl.
   const [hubIdentity, setHubIdentity] = useState<PlayIdentity | null>(null);
+  // Die Lehrkraft, der die Sitzung gehört, steuert vom Spielerplatz aus mit.
+  const [host, setHost] = useState(false);
+  const [auto, setAuto] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -210,6 +214,8 @@ export default function PlayPage() {
       const { participantId, name: playerName, avatar: playerAvatar } = player;
 
       if (msg.event === "joined") {
+        setHost(!!msg.host);
+        setAuto(!!msg.auto_mode);
         setPhase({ kind: "waiting", participantId, name: playerName, avatar: playerAvatar });
 
       } else if (msg.event === "state") {
@@ -297,6 +303,9 @@ export default function PlayPage() {
           if (prev.kind === "waiting") return { ...prev, name: newName };
           return prev;
         });
+
+      } else if (msg.event === "auto_mode") {
+        setAuto(!!msg.an);
 
       } else if (msg.event === "finished") {
         setPhase((prev) => ({
@@ -388,8 +397,52 @@ export default function PlayPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase.kind === "question" ? (phase as Extract<Phase, { kind: "question" }>).question.id : null]);
 
+  // Lehrkräfte brauchen kein Beitrittsformular: der Name kommt vom Konto, der
+  // Avatar vom letzten Mal (oder der 3D-Figur). Sie landen direkt in der Lobby.
+  const lehrkraftBeitritt = useRef(false);
+  useEffect(() => {
+    if (!mounted || !savedLoaded || !sessionLoaded || phase.kind !== "join" || hubIdentity) return;
+    if (auth?.user_type !== "teacher" || lehrkraftBeitritt.current || joinError) return;
+    lehrkraftBeitritt.current = true;
+    // nicht über gebaeude/avatar.ts lesen: das zöge three.js auf jedes Handy
+    let tier: string | undefined;
+    try { tier = JSON.parse(localStorage.getItem("hp_avatar") ?? "null")?.tier; } catch { /* ohne Speicher */ }
+    const avatar = saved?.avatar ?? tier ?? "owl";
+    void handleJoin("Lehrkraft", avatar, null);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mounted, savedLoaded, sessionLoaded, phase.kind, auth, hubIdentity, joinError]);
+
+  // Wohin »Weiter« aus der Sicht des Spielerplatzes führt; `von` schützt vor Doppelschritten (siehe API).
+  const weiter: { von: string; label: string } | null =
+    phase.kind === "preview" ? { von: "preview", label: "Antworten zeigen →" }
+    : phase.kind === "question" ? { von: "answering", label: "Auflösen →" }
+    : phase.kind === "reveal" && phase.myRank === null ? { von: "revealed", label: "Ranking →" }
+    : phase.kind === "reveal" ? { von: "ranking", label: "Weiter →" }
+    : null;
+  const leiste = host && phase.kind !== "join" ? (
+    <div className="fixed bottom-3 left-3 z-[60] flex items-center gap-2 rounded-full bg-surface/90 border border-line shadow-lg px-2 py-1.5 text-xs backdrop-blur" data-host-leiste>
+      <span className="pl-1 text-muted font-semibold">Steuerung</span>
+      {phase.kind === "waiting" && (
+        <button type="button" className="btn-primary rounded-full px-3 py-1 font-bold" onClick={() => live.send({ action: "start" })}>🚀 Starten</button>
+      )}
+      {weiter && !auto && (
+        <button type="button" className="btn-primary rounded-full px-3 py-1 font-bold" onClick={() => live.send({ action: "next", von: weiter.von })}>{weiter.label}</button>
+      )}
+      {phase.kind !== "finished" && (
+        <button type="button" aria-pressed={auto} onClick={() => live.send({ action: "auto", an: !auto })}
+          className={`chip rounded-full px-3 py-1 ${auto ? "chip-on" : ""}`}
+          title="Auflösung und Ranking eine Weile zeigen, dann von selbst weiter">⏩ Auto</button>
+      )}
+    </div>
+  ) : null;
+
+  function renderPhase() {
   // ── Join screen ────────────────────────────────────────────────────
   if (!mounted) return null;
+  if (phase.kind === "join" && auth?.user_type === "teacher" && !joinError && !hubIdentity
+      && (!lehrkraftBeitritt.current || connecting)) {
+    return <div className="min-h-screen bg-page text-muted flex items-center justify-center">Du trittst der Lobby bei …</div>;
+  }
 
   // Guest's 60-min window elapsed → hard block, no rejoin.
   if (guest.expired && !auth) return <GuestExpired gameIcon="🏕️" onRejoin={guest.rejoin} />;
@@ -415,17 +468,17 @@ export default function PlayPage() {
   // ── Waiting ────────────────────────────────────────────────────────
   if (phase.kind === "waiting") {
     return (
-      <div className="min-h-screen bg-linear-to-br from-indigo-900 via-purple-900 to-pink-900 flex flex-col items-center justify-center gap-6 p-6">
+      <div className="min-h-screen bg-page text-fg flex flex-col items-center justify-center gap-6 p-6">
         <AvatarDisplay avatarId={phase.avatar} size="lg" />
         <div className="text-center">
-          <h2 className="text-3xl font-bold text-white">{phase.name}</h2>
-          <p className="text-white/60 mt-2">Warte auf den Lehrer…</p>
+          <h2 className="text-3xl font-bold">{phase.name}</h2>
+          <p className="text-muted mt-2">Warte auf den Start…</p>
         </div>
         <div className="flex gap-1 mt-2">
           {[0, 1, 2].map((i) => (
             <span
               key={i}
-              className="w-3 h-3 rounded-full bg-yellow-400"
+              className="w-3 h-3 rounded-full bg-accent"
               style={{ animation: `toon-bounce 0.9s ease-in-out ${i * 0.2}s infinite` }}
             />
           ))}
@@ -437,14 +490,14 @@ export default function PlayPage() {
   // ── Preview ────────────────────────────────────────────────────────
   if (phase.kind === "preview") {
     return (
-      <div className="min-h-screen bg-linear-to-br from-indigo-900 via-purple-900 to-pink-900 flex flex-col items-center justify-center gap-5 p-6 text-white">
+      <div className="min-h-screen bg-page text-fg flex flex-col items-center justify-center gap-5 p-6">
         <QuestionTypeBadge type={phase.questionType} size="lg" />
         {phase.imagePath && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={`/uploads/quizzes/${phase.imagePath}`} alt="" className="max-h-48 rounded-xl object-contain shadow-xl" />
         )}
         <h2 className="text-3xl font-bold text-center max-w-sm whitespace-pre-line leading-snug"><MathText text={phase.questionText} /></h2>
-        <p className="text-white/50 text-base animate-pulse mt-2">Warte auf Antworten…</p>
+        <p className="text-muted text-base animate-pulse mt-2">Warte auf Antworten…</p>
         <AvatarDisplay avatarId={phase.avatar} size="md" />
       </div>
     );
@@ -469,7 +522,7 @@ export default function PlayPage() {
         live.send({ action: "answer", timeline_answer: tlAnswer });
       };
       return (
-        <div className="flex flex-col h-dvh bg-indigo-800 text-white overflow-hidden">
+        <div className="flex flex-col h-dvh bg-page text-fg overflow-hidden">
           <StudentCountdown seconds={phase.timeLimit} stopped={phase.answered} />
           <div className="flex-1 min-h-0 flex flex-col gap-3 p-4 overflow-y-auto">
             {q.question_text && (
@@ -483,11 +536,11 @@ export default function PlayPage() {
               <TimelineGameBoard board={board} answer={tlAnswer} onChange={setTlAnswer} disabled={phase.answered} />
             </div>
             {phase.answered ? (
-              <p className="text-yellow-300 text-sm animate-pulse text-center">✓ Antwort gesendet</p>
+              <p className="text-accent text-sm animate-pulse text-center">✓ Antwort gesendet</p>
             ) : (
               <button onClick={submitTl}
                 disabled={!timelineAnswerComplete(board, tlAnswer)}
-                className="w-full py-3 bg-yellow-400 text-black font-bold text-lg rounded-2xl disabled:opacity-40">
+                className="w-full py-3 btn-primary font-bold text-lg rounded-2xl disabled:opacity-40">
                 Antwort abschicken ✓
               </button>
             )}
@@ -499,7 +552,7 @@ export default function PlayPage() {
     if (q.type === "karte" && q.karte) {
       const brett = q.karte;
       return (
-        <div className="flex flex-col h-dvh bg-indigo-800 text-white overflow-hidden">
+        <div className="flex flex-col h-dvh bg-page text-fg overflow-hidden">
           <StudentCountdown seconds={phase.timeLimit} stopped={phase.answered} />
           <div className="flex-1 min-h-0 flex flex-col gap-3 p-4 overflow-y-auto">
             {q.question_text && (
@@ -510,11 +563,11 @@ export default function PlayPage() {
               <KartenBrett brett={brett} antwort={kartenAntwort} onChange={setKartenAntwort} disabled={phase.answered} />
             </div>
             {phase.answered ? (
-              <p className="text-yellow-300 text-sm animate-pulse text-center">✓ Antwort gesendet</p>
+              <p className="text-accent text-sm animate-pulse text-center">✓ Antwort gesendet</p>
             ) : (
               <button onClick={() => live.send({ action: "answer", karte_answer: kartenAntwort })}
                 disabled={!Object.values(kartenAntwort.antworten).some(Boolean)}
-                className="w-full py-3 bg-yellow-400 text-black font-bold text-lg rounded-2xl disabled:opacity-40">
+                className="w-full py-3 btn-primary font-bold text-lg rounded-2xl disabled:opacity-40">
                 {kartenAntwortVollstaendig(brett, kartenAntwort) ? "Antwort abschicken ✓" : "Abschicken (noch nicht alles ausgefüllt)"}
               </button>
             )}
@@ -532,38 +585,38 @@ export default function PlayPage() {
         live.send({ action: "answer", answer_text: textInput.trim().replace(/\s/g, "") });
       };
       return (
-        <div className="flex flex-col h-dvh bg-indigo-800 text-white overflow-hidden">
+        <div className="flex flex-col h-dvh bg-page text-fg overflow-hidden">
           <StudentCountdown seconds={phase.timeLimit} stopped={phase.answered} />
           <div className="flex-1 flex flex-col items-center justify-center gap-5 p-6 overflow-y-auto">
             {q.image_path && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={`/uploads/quizzes/${q.image_path}`} alt="" className="max-h-32 rounded-xl object-contain" />
             )}
-            <p className="text-white/60 text-lg font-semibold">Rechne um:</p>
+            <p className="text-muted text-lg font-semibold">Rechne um:</p>
             {q.question_text && <h2 className="text-3xl font-bold text-center whitespace-pre-line leading-snug"><MathText text={q.question_text} /></h2>}
             <QuestionTypeBadge type={q.type} size="md" />
             {werkzeug}
             {phase.answered ? (
-              <p className="text-yellow-300 text-sm animate-pulse mt-2">✓ Antwort gesendet</p>
+              <p className="text-accent text-sm animate-pulse mt-2">✓ Antwort gesendet</p>
             ) : (
               <div className="flex items-center gap-3 mt-2">
-                <span className="text-white/70 text-2xl font-bold">=</span>
+                <span className="text-muted text-2xl font-bold">=</span>
                 <input
                   type="text"
                   inputMode="numeric"
                   value={textInput}
                   onChange={(e) => setTextInput(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && submitText()}
-                  className="bg-white/20 text-white text-2xl font-bold text-center rounded-xl px-4 py-3 w-40 outline-hidden focus:ring-2 focus:ring-yellow-400 placeholder:text-white/30"
+                  className="input text-2xl font-bold text-center w-40"
                   placeholder="?"
                   // eslint-disable-next-line jsx-a11y/no-autofocus
                   autoFocus
                 />
-                {unit && <span className="text-white text-xl font-semibold">{unit}</span>}
+                {unit && <span className="text-xl font-semibold">{unit}</span>}
                 <button
                   onClick={submitText}
                   disabled={!textInput.trim()}
-                  className="px-4 py-3 bg-yellow-400 text-black font-bold rounded-xl disabled:opacity-40 hover:bg-yellow-300 transition-colors"
+                  className="btn-primary px-4 py-3 font-bold rounded-xl disabled:opacity-40"
                 >✓</button>
               </div>
             )}
@@ -573,7 +626,7 @@ export default function PlayPage() {
     }
 
     return (
-      <div className="flex flex-col h-dvh bg-indigo-800 text-white overflow-hidden">
+      <div className="flex flex-col h-dvh bg-page text-fg overflow-hidden">
         {/* Countdown bar */}
         <StudentCountdown seconds={phase.timeLimit} stopped={hasAnswered || sortComplete} />
 
@@ -586,10 +639,10 @@ export default function PlayPage() {
           <QuestionTypeBadge type={q.type} size="md" />
           {!hasAnswered && werkzeug}
           {(hasAnswered || (isSort && phase.answered)) && (
-            <p className="text-yellow-300 text-sm animate-pulse">✓ Antwort gesendet</p>
+            <p className="text-accent text-sm animate-pulse">✓ Antwort gesendet</p>
           )}
           {isSort && !phase.answered && (
-            <p className="text-white/60 text-xs text-center">Tippe die Antworten in der richtigen Reihenfolge an ({phase.chosen.length}/{q.answers.length})</p>
+            <p className="text-muted text-xs text-center">Tippe die Antworten in der richtigen Reihenfolge an ({phase.chosen.length}/{q.answers.length})</p>
           )}
         </div>
 
@@ -608,8 +661,8 @@ export default function PlayPage() {
                       : [...phase.chosen, a.id];
                     setPhase({ ...phase, chosen: newChosen });
                   }}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-left transition-all duration-150 ${
-                    isRanked ? "ring-2 ring-white scale-95" : "hover:scale-102 active:scale-95"
+                  className={`flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-left text-white transition-all duration-150 ${
+                    isRanked ? "ring-2 ring-fg scale-95" : "hover:scale-102 active:scale-95"
                   }`}
                   style={{ backgroundColor: COLORS[i % COLORS.length] }}
                 >
@@ -623,7 +676,7 @@ export default function PlayPage() {
             {sortComplete && !phase.answered && (
               <button
                 onClick={() => sendAnswer(phase.chosen)}
-                className="w-full py-3 mt-1 bg-yellow-400 text-black font-bold text-lg rounded-2xl"
+                className="w-full py-3 mt-1 btn-primary font-bold text-lg rounded-2xl"
               >
                 Reihenfolge bestätigen ✓
               </button>
@@ -638,7 +691,7 @@ export default function PlayPage() {
               onClick={() => !hasAnswered && toggleChoice(phase, a.id)}
               disabled={hasAnswered && !isMulti}
               className={`py-6 px-4 rounded-2xl font-bold text-center text-white text-xl whitespace-pre-line leading-snug transition-all duration-150 ${
-                phase.chosen.includes(a.id) ? "ring-4 ring-white scale-95" : "hover:scale-105 active:scale-95"
+                phase.chosen.includes(a.id) ? "ring-4 ring-fg scale-95" : "hover:scale-105 active:scale-95"
               }`}
               style={{ backgroundColor: COLORS[i % COLORS.length] }}
             >
@@ -651,7 +704,7 @@ export default function PlayPage() {
           <div className="p-4 pt-0 shrink-0">
             <button
               onClick={() => sendAnswer(phase.chosen)}
-              className="w-full py-4 bg-yellow-400 text-black font-bold text-lg rounded-2xl"
+              className="w-full py-4 btn-primary font-bold text-lg rounded-2xl"
             >
               Antwort abschicken ✓
             </button>
@@ -670,15 +723,15 @@ export default function PlayPage() {
     const pctScore = phase.scoreRatio !== null ? Math.round(phase.scoreRatio * 100) : null;
 
     let feedbackIcon = "📊";
-    let feedbackColor = "text-white";
+    let feedbackColor = "text-fg";
     let feedbackText = "Umfrage";
-    if (phase.isCorrect === true) { feedbackIcon = "✅"; feedbackColor = "text-green-400"; feedbackText = "Richtig!"; }
-    else if (phase.isCorrect === false && pctScore === null) { feedbackIcon = "❌"; feedbackColor = "text-red-400"; feedbackText = "Falsch"; }
-    else if (pctScore !== null && pctScore > 0 && pctScore < 100) { feedbackIcon = "🟡"; feedbackColor = "text-yellow-400"; feedbackText = `${pctScore}% richtig`; }
-    else if (pctScore === 0) { feedbackIcon = "❌"; feedbackColor = "text-red-400"; feedbackText = "Keine Punkte"; }
+    if (phase.isCorrect === true) { feedbackIcon = "✅"; feedbackColor = "text-ok"; feedbackText = "Richtig!"; }
+    else if (phase.isCorrect === false && pctScore === null) { feedbackIcon = "❌"; feedbackColor = "text-bad"; feedbackText = "Falsch"; }
+    else if (pctScore !== null && pctScore > 0 && pctScore < 100) { feedbackIcon = "🟡"; feedbackColor = "text-accent"; feedbackText = `${pctScore}% richtig`; }
+    else if (pctScore === 0) { feedbackIcon = "❌"; feedbackColor = "text-bad"; feedbackText = "Keine Punkte"; }
 
     return (
-      <div className="flex flex-col min-h-screen bg-gray-900 text-white">
+      <div className="flex flex-col min-h-screen bg-page text-fg">
         {/* Personal feedback header */}
         <div className="flex flex-col items-center gap-2 pt-8 pb-4 px-6">
           <AvatarDisplay avatarId={phase.avatar} size="lg" />
@@ -686,9 +739,9 @@ export default function PlayPage() {
           <p className={`text-2xl font-black ${feedbackColor}`}>{feedbackText}</p>
           {phase.myRank !== null && (
             <div className="mt-1 text-center">
-              <p className="text-yellow-300 text-xl font-black">Platz {phase.myRank}</p>
+              <p className="text-accent text-xl font-black">Platz {phase.myRank}</p>
               {phase.myDelta !== null && phase.myDelta > 0 && (
-                <p className="text-green-400 text-base">+{phase.myDelta.toFixed(2)} Punkte</p>
+                <p className="text-ok text-base">+{phase.myDelta.toFixed(2)} Punkte</p>
               )}
             </div>
           )}
@@ -728,9 +781,9 @@ export default function PlayPage() {
         {q.answers.length > 0 && (
           <div className="flex-1 flex flex-col gap-2 px-4 pb-4">
             {q.type === "umrechnung" ? (
-              <div className={`rounded-xl px-4 py-5 text-center ${phase.isCorrect ? "bg-green-700" : "bg-gray-700"}`}>
-                <p className="text-white/70 text-sm mb-1">Richtige Antwort:</p>
-                <p className="text-2xl font-black text-white"><MathText text={q.answers[0]?.text ?? ""} /></p>
+              <div className={`rounded-xl px-4 py-5 text-center ${phase.isCorrect ? "bg-ok/20 border border-ok" : "bg-surface"}`}>
+                <p className="text-muted text-sm mb-1">Richtige Antwort:</p>
+                <p className="text-2xl font-black"><MathText text={q.answers[0]?.text ?? ""} /></p>
               </div>
             ) : q.type === "sort" && phase.correct ? (
               // Sort reveal: show correct order, indicate which positions student got right
@@ -740,10 +793,10 @@ export default function PlayPage() {
                 const myPos = phase.chosen.indexOf(cid);
                 const gotIt = myPos === pos;
                 return (
-                  <div key={cid} className={`flex items-center gap-2 px-3 py-2 rounded-xl ${gotIt ? "bg-green-700" : "bg-gray-700"}`}>
-                    <span className="w-7 h-7 rounded-full bg-black/30 flex items-center justify-center text-sm font-black shrink-0">{pos + 1}</span>
+                  <div key={cid} className={`flex items-center gap-2 px-3 py-2 rounded-xl ${gotIt ? "bg-ok/20 border border-ok" : "bg-surface"}`}>
+                    <span className="w-7 h-7 rounded-full bg-surface-hover flex items-center justify-center text-sm font-black shrink-0">{pos + 1}</span>
                     <span className="flex-1 font-bold text-base"><MathText text={a.text} /></span>
-                    {myPos !== -1 && <span className="text-sm font-mono text-white/60">dein Platz: {myPos + 1}</span>}
+                    {myPos !== -1 && <span className="text-sm font-mono text-muted">dein Platz: {myPos + 1}</span>}
                     <span className="text-lg">{gotIt ? "✓" : myPos !== -1 ? "✗" : ""}</span>
                   </div>
                 );
@@ -757,13 +810,13 @@ export default function PlayPage() {
               const dimmed = phase.correct !== null && !isCorrect;
               return (
                 <div key={a.id} className={`rounded-xl overflow-hidden ${dimmed ? "opacity-50" : ""}`}>
-                  <div className="flex items-center gap-2 px-3 py-2" style={{ backgroundColor: isCorrect ? "#26890c" : COLORS[i % COLORS.length] }}>
+                  <div className="flex items-center gap-2 px-3 py-2 text-white" style={{ backgroundColor: isCorrect ? "var(--green)" : COLORS[i % COLORS.length] }}>
                     <span className="flex-1 font-bold text-base whitespace-pre-line"><MathText text={a.text} /></span>
                     <span className="text-sm font-mono">{count} ({pct}%)</span>
                     {iChose && <span className="text-lg">{isCorrect ? "✓" : "✗"}</span>}
                   </div>
                   <div className="h-2 bg-black/20">
-                    <div className="h-full transition-all duration-700" style={{ width: `${pct}%`, backgroundColor: isCorrect ? "#4ade80" : "rgba(255,255,255,0.4)" }} />
+                    <div className="h-full transition-all duration-700" style={{ width: `${pct}%`, backgroundColor: isCorrect ? "var(--green)" : "rgba(255,255,255,0.4)" }} />
                   </div>
                 </div>
               );
@@ -771,7 +824,7 @@ export default function PlayPage() {
             )}
           </div>
         )}
-        <p className="text-center text-gray-500 text-sm pb-4">Warte auf nächste Frage…</p>
+        <p className="text-center text-muted text-sm pb-4">Warte auf nächste Frage…</p>
       </div>
     );
   }
@@ -779,14 +832,14 @@ export default function PlayPage() {
   // ── Finished ───────────────────────────────────────────────────────
   if (phase.kind === "finished") {
     return (
-      <div className="relative min-h-screen bg-linear-to-br from-yellow-400 via-orange-400 to-pink-500 flex flex-col items-center justify-center gap-4 p-6 text-center overflow-hidden">
+      <div className="relative min-h-screen bg-page text-fg flex flex-col items-center justify-center gap-4 p-6 text-center overflow-hidden">
         <Confetti ratio={phase.scoreRatio} />
         <AvatarDisplay avatarId={phase.avatar} size="lg" />
-        <h1 className="text-3xl font-bold text-white drop-shadow-sm relative z-20">{phase.title}</h1>
-        <div className="bg-white/20 backdrop-blur-sm rounded-3xl px-8 py-4 relative z-20">
-          <p className="text-white text-lg">Eure Klasse hat</p>
-          <p className="text-6xl font-black text-white drop-shadow-sm">{phase.points}</p>
-          <p className="text-white text-lg">Punkte gewonnen! 🎉</p>
+        <h1 className="text-3xl font-bold relative z-20">{phase.title}</h1>
+        <div className="card rounded-3xl px-8 py-4 relative z-20">
+          <p className="text-lg">Eure Klasse hat</p>
+          <p className="text-6xl font-black text-accent">{phase.points}</p>
+          <p className="text-lg">Punkte gewonnen! 🎉</p>
         </div>
         {phase.finalRanking.length > 0 && (
           <div className="w-full max-w-xs relative z-20">
@@ -798,4 +851,8 @@ export default function PlayPage() {
   }
 
   return null;
+  }
+
+  const inhalt = renderPhase();
+  return inhalt ? <>{inhalt}{leiste}</> : null;
 }

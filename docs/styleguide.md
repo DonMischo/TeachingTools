@@ -15,6 +15,7 @@ Stand 2026-11-26. Wer einen neuen Baustein braucht, erweitert den bestehenden, s
 | Rahmen | `border-line`, `border-line-active` |
 | Akzent | `accent`, `accent-fg` (Schrift auf Akzent) |
 | richtig / falsch | `ok`, `bad` |
+| Antwortfelder A–D (Caputh) | `antwort-1` … `antwort-4`, Schrift darauf weiß |
 
 **Bausteine:**
 - `.page` ist der Seitenrahmen.
