@@ -15,6 +15,8 @@ import { TimelineBoard, TimelineSolution } from "@/components/timeline/types";
 import KartenBrett from "@/components/karten/KartenBrett";
 import type { KartenBrettDaten, KartenLoesung } from "@/lib/karten/quiz";
 import { SelbstSpielenKnopf } from "@/components/LehrkraftSpielt";
+import { SzeneBild, type ZielZustand } from "@/components/szene/SzeneBild";
+import { perKlick, type Szene } from "@/lib/szene";
 import dynamic from "next/dynamic";
 import { lies3D, merke3D, type BuehnenFigur } from "@/components/caputh/AvatarBuehne";
 
@@ -24,7 +26,7 @@ const Siegertreppe = dynamic(() => import("@/components/caputh/AvatarBuehne").th
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
-type Answer = { id: number; text: string; order: number };
+type Answer = { id: number; text: string; order: number; ziel?: string };
 
 type QuestionInfo = {
   id: number;
@@ -32,6 +34,8 @@ type QuestionInfo = {
   total: number;
   text: string;
   imagePath: string | null;
+  /** Szene statt Bild (lib/szene.ts) */
+  szene: Szene | null;
   timeLimit: number;
   previewTime: number | null;
   type: string;
@@ -315,6 +319,7 @@ export default function HostPage() {
           total: msg.total_questions,
           text: msg.question_text,
           imagePath: msg.image_path,
+          szene: msg.szene ?? null,
           timeLimit: msg.time_limit,
           previewTime: msg.preview_time ?? null,
           type: msg.question_type,
@@ -742,6 +747,7 @@ export default function HostPage() {
               className="max-h-64 rounded-xl object-contain shadow-xl"
             />
           )}
+          {q.szene && <SzeneBild szene={q.szene} className="w-full max-w-2xl" />}
           <h2 className="text-4xl font-bold text-center max-w-3xl leading-snug whitespace-pre-line"><MathText text={q.text} /></h2>
           </>}
           <div className="flex items-center gap-3 mt-1">
@@ -805,6 +811,7 @@ export default function HostPage() {
               // eslint-disable-next-line @next/next/no-img-element
               <img src={`/uploads/quizzes/${q.imagePath}`} alt="" className="h-24 rounded-lg object-contain mb-2" />
             )}
+            {zeigen && q.szene && <SzeneBild szene={q.szene} className="w-full max-w-md mb-2" />}
             <h2 className="text-2xl font-bold whitespace-pre-line leading-snug">
               {zeigen ? <MathText text={q.text} /> : <span className="text-muted">📱 Frage {q.idx + 1} — auf eurem Gerät</span>}
             </h2>
@@ -916,6 +923,12 @@ export default function HostPage() {
 
         <div className="flex-1 flex flex-col gap-4 p-6 min-h-0 overflow-y-auto">
           <h2 className="text-2xl font-bold whitespace-pre-line leading-snug"><MathText text={q.text} /></h2>
+          {q.szene && (
+            <SzeneBild szene={q.szene} className="w-full max-w-xl self-center"
+              ziele={perKlick(answers) ? {
+                zustand: Object.fromEntries(answers.filter(a => correctIds?.includes(a.id)).map(a => [a.ziel!, "richtig" as ZielZustand])),
+              } : undefined} />
+          )}
           <div className="flex flex-col gap-3 flex-1 justify-center">
             {q.type === "karte" && phase.karte && phase.kartenLoesung ? (
               <div className="w-full max-w-4xl mx-auto bg-page text-fg rounded-2xl p-4">

@@ -165,6 +165,8 @@ class QuizQuestion(Base):
     # Werkzeug zur Frage: {"tool", "config"} wie an einer TaskCrawler-Aufgabe
     # (Werte: exitgame_katalog.WERKZEUGE). Schüler öffnen es beim Antworten.
     sim: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    # Szene statt Bild (api/szene.py): Skizze oder Graph aus den Sim-Bausteinen
+    szene: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 
     quiz: Mapped["Quiz"] = relationship(back_populates="questions")
     answers: Mapped[list["QuizAnswer"]] = relationship(
@@ -181,6 +183,8 @@ class QuizAnswer(Base):
     order: Mapped[int] = mapped_column(Integer, nullable=False)
     text: Mapped[str] = mapped_column(Text, nullable=False)
     correct: Mapped[bool | None] = mapped_column(Boolean, nullable=True)  # null for survey
+    # Klickziel in der Szene der Frage (id eines Teils) — dann wird per Klick geantwortet
+    ziel: Mapped[str | None] = mapped_column(String(60), nullable=True)
 
     question: Mapped["QuizQuestion"] = relationship(back_populates="answers")
 

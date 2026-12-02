@@ -1,3 +1,4 @@
+import type { Szene } from "@/lib/szene";
 import type {
   TimelineBoard, TimelineGameSpec, TimelineSetDetail, TimelineSetOut,
 } from "@/components/timeline/types";
@@ -883,12 +884,16 @@ export type ExitGameOut = {
   created_at: string;
 };
 
-export type ExitGameMedia = { kind: "image" | "html" | "video"; src: string; alt?: string; height?: number };
-export type ExitGameAnswer = { text: string; correct?: boolean };
+/** `szene`: Skizze oder Graph statt eines Bildes (lib/szene.ts), dann ohne src */
+export type ExitGameMedia = { kind: "image" | "html" | "video" | "szene"; src: string; alt?: string; height?: number; szene?: Szene };
+/** `ziel`: Klickziel in der task.szene — dann wird per Klick in die Szene geantwortet */
+export type ExitGameAnswer = { text: string; correct?: boolean; ziel?: string };
 export type ExitGameTask = {
   kind: "single" | "multi" | "true_false" | "input" | "timeline" | "karte";
   question?: string;
   answers?: ExitGameAnswer[];
+  /** Szene statt Bild über den Antworten (lib/szene.ts) */
+  szene?: Szene;
   accept?: string[];
   // kind "timeline": the Zeitstrahl game spec (sort/spot), checked server-side.
   timeline?: TimelineGameSpec;

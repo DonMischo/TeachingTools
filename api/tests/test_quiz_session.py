@@ -733,3 +733,22 @@ def test_start_nach_server_neustart(db, game_session, p1):
             await teacher_ws.send_json({"action": "start"})
             assert (await _drain_until(teacher_ws, "question_preview"))["question_idx"] == 0
     _run(db, run)
+
+
+def test_beamer_neu_geladen_im_ranking_bekommt_erst_die_frage(db, game_session, p1, two_question_quiz):
+    """Sonst baut die Host-Seite die Auflösung ohne Frage auf und stürzt ab."""
+    async def run():
+        async with connect_ws(app, _scope("GAME01", role="teacher")) as teacher_ws:
+            await teacher_ws.receive_json()
+            async with connect_ws(app, _scope("GAME01", participant_id=p1.id)) as student_ws:
+                await student_ws.receive_json()
+                await _drain_until(teacher_ws, "participant_joined")
+                await _advance_to_answering(teacher_ws, student_ws)
+                await teacher_ws.send_json({"action": "next", "von": "answering"})
+                await _drain_until(teacher_ws, "reveal")
+                await teacher_ws.send_json({"action": "next", "von": "revealed"})
+                await _drain_until(teacher_ws, "ranking")
+        async with connect_ws(app, _scope("GAME01", role="teacher")) as neu:
+            folge = [(await neu.receive_json())["event"] for _ in range(4)]
+            assert folge == ["question_preview", "question_answering", "reveal", "ranking"]
+    _run(db, run)

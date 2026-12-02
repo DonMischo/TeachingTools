@@ -10,6 +10,8 @@ import { ChallengeForm, type ChallengeJson } from "./ChallengeForm";
 import { SPIELARTEN } from "@/lib/challenge/spielarten";
 import { THEMES } from "@/lib/challenge/themes";
 import { SimFelder, type Katalog } from "./SimFelder";
+import { SzeneFeld } from "./SzeneFeld";
+import { perKlick, zielIds } from "@/lib/szene";
 import { BOSS_ARTEN, KAMPF_ARTEN, KAMPF_NAME, SAMMEL_NAME } from "@/lib/gebaeude/kampf";
 
 /** Bild hochladen (landet in data/exitgames/{id}/assets) und Vorschau-Adresse. */
@@ -73,9 +75,18 @@ function AufgabeForm({ task, onChange, katalog, name, leichter = true }: {
         <textarea className="input" rows={2} value={task.question ?? ""} onChange={e => onChange({ ...task, question: e.target.value })} />
       </Feld>
 
+      {(task.kind === "single" || task.kind === "multi" || task.kind === "true_false" || task.kind === "input") && (
+        <SzeneFeld szene={task.szene} onChange={szene => {
+          const { szene: _alt, ...rest } = task;
+          onChange(szene ? { ...rest, szene } : { ...rest, answers: rest.answers?.map(({ ziel: _z, ...a }) => a) });
+        }} />
+      )}
+
       {(task.kind === "single" || task.kind === "multi") && (
         <Gruppe label="Antworten">
-          <AntwortListe name={name} mode={task.kind} answers={task.answers ?? []} onChange={answers => onChange({ ...task, answers })} />
+          <AntwortListe name={name} mode={task.kind} answers={task.answers ?? []} onChange={answers => onChange({ ...task, answers })}
+            ziele={zielIds(task.szene)} />
+          {perKlick(task.answers) && task.szene && <p className="text-xs text-muted">🎯 Die Lernenden antworten per Klick in die Szene.</p>}
         </Gruppe>
       )}
       {task.kind === "true_false" && (
@@ -258,6 +269,10 @@ function FolieForm({ slide, slides, onChange, katalog, name, bilder, exitgameId 
           )}
         </div>
       )}
+
+      <SzeneFeld label="… oder Szene statt Bild (optional)"
+        szene={slide.media?.kind === "szene" ? slide.media.szene : undefined}
+        onChange={szene => onChange({ ...slide, media: szene ? { kind: "szene", src: "", szene } : slide.media?.kind === "szene" ? undefined : slide.media })} />
 
       <div className="grid gap-3 sm:grid-cols-2">
         <Feld label={bilder ? "… oder Adresse eines Bildes/Videos" : "Bild oder Video (optional)"} hint="z. B. ein YouTube-Link">

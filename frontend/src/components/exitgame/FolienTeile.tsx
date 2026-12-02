@@ -4,6 +4,8 @@
  * Abschluss. Genutzt von der Folienansicht (play/taskcrawler/[code]) und vom
  * Gebäude (GebaeudeSpiel).
  */
+import { SzeneBild, type ZielZustand } from "@/components/szene/SzeneBild";
+import { perKlick } from "@/lib/szene";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import {
@@ -150,6 +152,9 @@ export function MediaView({ media, exitgameId }: {
   media: NonNullable<ExitGameSlide["media"]>; exitgameId: number;
 }) {
   const height = media.height ?? 360;
+  if (media.kind === "szene") {
+    return media.szene ? <SzeneBild szene={media.szene} className="w-full max-w-xl self-start" /> : null;
+  }
   if (media.kind === "image") {
     // `height` caps images too — a pictogram should not fill the column.
     // `self-start` matters: the surrounding column is a flex container, and a
@@ -311,7 +316,34 @@ function SingleTaskWidget({
       </div>
       {activeTask.sim && <SimKnopf sim={activeTask.sim} frage={activeTask.question} />}
 
-      {(activeTask.kind === "single" || activeTask.kind === "true_false") && (
+      {/* Szene statt Bild; tragen die Antworten ein Ziel, wird per Klick in die Szene geantwortet */}
+      {activeTask.szene && (() => {
+        const klick = perKlick(activeTask.answers) && ["single", "true_false", "multi"].includes(activeTask.kind);
+        if (!klick) return <SzeneBild szene={activeTask.szene} className="w-full max-w-xl" />;
+        const zustand = Object.fromEntries((activeTask.answers ?? []).map(a => {
+          const gewaehlt = activeTask.kind === "multi" ? multiSelected.has(a.text) : selected === a.text;
+          const z: ZielZustand = gewaehlt ? (activeTask.kind !== "multi" && feedback === "wrong" ? "falsch" : "gewaehlt") : "waehlbar";
+          return [a.ziel!, z];
+        }));
+        return (
+          <div className="flex flex-col gap-2">
+            <p className="text-xs text-muted" data-vorlesen>{activeTask.kind === "multi" ? "Tippe alle passenden Teile an, dann »Prüfen«." : "Tippe die Antwort in der Zeichnung an."}</p>
+            <SzeneBild szene={activeTask.szene} className="w-full max-w-xl" ziele={{
+              zustand,
+              onKlick: answerMut.isPending ? undefined : (id) => {
+                const a = (activeTask.answers ?? []).find(x => x.ziel === id);
+                if (!a) return;
+                if (activeTask.kind === "multi") {
+                  setMultiSelected(prev => { const n = new Set(prev); if (n.has(a.text)) n.delete(a.text); else n.add(a.text); return n; });
+                } else submitSingle(a.text);
+              },
+            }} />
+            {activeTask.kind === "multi" && <button onClick={submitMulti} className="btn-primary text-sm py-1 px-3 self-start">Prüfen</button>}
+          </div>
+        );
+      })()}
+
+      {(activeTask.kind === "single" || activeTask.kind === "true_false") && !(activeTask.szene && perKlick(activeTask.answers)) && (
         <div className="flex flex-wrap gap-2">
           {answerOptions.map(a => (
             <button key={a.text} onClick={() => submitSingle(a.text)}
@@ -324,7 +356,7 @@ function SingleTaskWidget({
         </div>
       )}
 
-      {activeTask.kind === "multi" && (
+      {activeTask.kind === "multi" && !(activeTask.szene && perKlick(activeTask.answers)) && (
         <div className="flex flex-col gap-1.5">
           {answerOptions.map(a => (
             <label key={a.text} className="flex items-center gap-2 text-sm cursor-pointer" data-vorlesen>

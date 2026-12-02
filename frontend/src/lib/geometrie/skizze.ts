@@ -7,17 +7,20 @@
  */
 export type Pt = { x: number; y: number };
 
-export type Flaeche = { pts: Pt[]; farbe?: string; deckkraft?: number; ausgespart?: boolean };
-export type Strecke = { a: Pt; b: Pt; text?: string; art?: "seite" | "hilfe" | "gesucht" | "unsichtbar" };
-export type Winkel = { p: Pt; von: Pt; bis: Pt; text?: string; recht?: boolean };
-export type Kreis = { m: Pt; r: number; farbe?: string; deckkraft?: number; gestrichelt?: boolean };
-export type Marke = { p: Pt; text: string; groesse?: number };
+/** `id`: Klickziel (Szene statt Bild in Caputh/TaskCrawler, siehe lib/szene.ts). */
+type Ziel = { id?: string };
+export type Flaeche = Ziel & { pts: Pt[]; farbe?: string; deckkraft?: number; ausgespart?: boolean };
+/** `ende`: »strahl« bekommt einen Pfeil bei b, »gerade« an beiden Enden (sonst Strecke). */
+export type Strecke = Ziel & { a: Pt; b: Pt; text?: string; art?: "seite" | "hilfe" | "gesucht" | "unsichtbar"; ende?: "strecke" | "strahl" | "gerade"; farbe?: string };
+export type Winkel = Ziel & { p: Pt; von: Pt; bis: Pt; text?: string; recht?: boolean };
+export type Kreis = Ziel & { m: Pt; r: number; farbe?: string; deckkraft?: number; gestrichelt?: boolean };
+export type Marke = Ziel & { p: Pt; text: string; groesse?: number };
 /**
  * Kreisbogen um `m` von `von` bis `bis` (Grad, 0° = rechts, gegen den
  * Uhrzeigersinn wie in der Mathematik). Mit `flaeche` wird er gefüllt:
  * »sektor« = Kreisausschnitt (Tortenstück), »segment« = Kreisabschnitt.
  */
-export type Bogen = { m: Pt; r: number; von: number; bis: number; flaeche?: "sektor" | "segment"; farbe?: string; deckkraft?: number; text?: string; gestrichelt?: boolean };
+export type Bogen = Ziel & { m: Pt; r: number; von: number; bis: number; flaeche?: "sektor" | "segment"; farbe?: string; deckkraft?: number; text?: string; gestrichelt?: boolean };
 
 export type Skizze = {
   flaechen?: Flaeche[];
@@ -102,4 +105,4 @@ export function ecken(pts: Pt[], namen = "ABCDEFGH"): Marke[] {
 }
 
 /** Linienzug: »sichtbar« wie eine Seite, »verdeckt« dünn und gestrichelt (verdeckte Kanten im Schrägbild). */
-export type Zug = { pts: Pt[]; art?: "sichtbar" | "verdeckt" | "hilfe"; geschlossen?: boolean };
+export type Zug = Ziel & { pts: Pt[]; art?: "sichtbar" | "verdeckt" | "hilfe"; geschlossen?: boolean };

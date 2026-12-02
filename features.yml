@@ -114,6 +114,8 @@ aktivitaeten:
       - "Lehrkraft spielt mit: ohne Beitrittsformular direkt in der Lobby (neuer Tab), mit Steuerleiste (Starten, Weiter, Auto) am eigenen Platz"
       - "3D-Bühne mit den Avataren: Treffpunkt-Wiese in der Lobby (Plätze per Poisson-Scheibe, ohne Überlappung) und Siegertreppe am Ende, abschaltbar"
       - Antwortfelder in Theme-Farben (Tokens antwort-1 … 4), keine Lexi auf der Spielerseite
+      - "Szene statt Bild: Geometrie-Skizze (Linien, Strahlen, Geraden, Punkte, Kreise, Flächen, Winkel) oder Funktionsgraph, gezeichnet mit den Sim-Bausteinen; Vorlagen und Formular im Bearbeiten-Modus"
+      - "Antwort per Klick in die Szene (ziel an den Antworten), Auflösung markiert die richtigen Teile am Beamer und auf dem Gerät"
   - id: bingo
     name: Bingo
     faehigkeiten: {use: [true, true], host: [true, false], create: [true, true]}
@@ -133,6 +135,7 @@ aktivitaeten:
       - "Krabbler bei falscher Antwort: Käfer sperren 10–45 s Maus und Tastatur, ab drei Fehlern pro Minute mit Mutmacher und Fehlerzahl, darunter der letzte Erklärtext zum Nachlesen, ohne Erklärung davor der Text der Station selbst (auch Challenge Normal, Bingo, Lückentext)"
       - Erklärtexte und Aufgaben mit 🔊 vorlesen (Frage, Antworten, Beispiel, Hinweise)
       - Werkzeuge (Simulationen) an Aufgaben und auch an Erklärung/Beispiel zum Ausprobieren
+      - "Szene statt Bild an Folie (media kind szene) und Aufgabe (task.szene): Geometrie-Skizze oder Funktionsgraph, Antwort per Klick in die Szene"
       - Serverseitige Fuzzy-Anpassung der Schwierigkeit (Hinweise, Zeitlimits, leichtere Aufgaben)
       - Aufgaben aus Generatoren, eingebettete Lückentexte und Zeitstrahlen
       - Import als .json/.zip, Vorlage mit allen Bausteinen

@@ -19,13 +19,17 @@ import KartenBrett, { kartenAntwortVollstaendig } from "@/components/karten/Kart
 import type { KartenAntwort, KartenBrettDaten, KartenLoesung } from "@/lib/karten/quiz";
 import type { ExitGameSim } from "@/lib/api";
 import { SimKnopf } from "@/components/exitgame/SimStation";
+import { SzeneBild, type ZielZustand } from "@/components/szene/SzeneBild";
+import { perKlick, type Szene } from "@/lib/szene";
 
-type Answer = { id: number; text: string; order: number };
+type Answer = { id: number; text: string; order: number; ziel?: string };
 type Question = {
   id: number;
   type: string;
   question_text: string;
   image_path: string | null;
+  /** Szene statt Bild (lib/szene.ts); mit `ziel` an den Antworten wird per Klick geantwortet */
+  szene?: Szene | null;
   time_limit: number | null;
   answers: Answer[];
   timeline?: TimelineBoard | null;
@@ -37,9 +41,9 @@ type Question = {
 type Phase =
   | { kind: "join" }
   | { kind: "waiting"; participantId: number; name: string; avatar: string }
-  | { kind: "preview"; participantId: number; avatar: string; questionText: string; imagePath: string | null; timeLimit: number; questionType: string }
+  | { kind: "preview"; participantId: number; avatar: string; questionText: string; imagePath: string | null; szene: Szene | null; timeLimit: number; questionType: string }
   | { kind: "question"; question: Question; participantId: number; chosen: number[]; avatar: string; answered: boolean; timeLimit: number }
-  | { kind: "reveal"; question: Question; chosen: number[]; correct: number[] | null; isCorrect: boolean | null; scoreRatio: number | null; counts: Record<number, number>; avatar: string; myRank: number | null; myDelta: number | null; timelineSolution: TimelineSolution | null; kartenLoesung: KartenLoesung | null }
+  | { kind: "reveal"; question: Question; chosen: number[]; correct: number[] | null; isCorrect: boolean | null; scoreRatio: number | null; counts: Record<number, number>; avatar: string; myRank: number | null; myDelta: number | null; rankingDa?: boolean; timelineSolution: TimelineSolution | null; kartenLoesung: KartenLoesung | null }
   | { kind: "finished"; points: number; title: string; avatar: string; finalRanking: RankEntry[]; scoreRatio: number };
 
 type RankEntry = { pid: number; name: string; avatar: string; score: number; delta: number; rank: number };
@@ -231,6 +235,7 @@ export default function PlayPage() {
           avatar: playerAvatar,
           questionText: msg.question_text,
           imagePath: msg.image_path,
+          szene: msg.szene ?? null,
           timeLimit: msg.time_limit,
           questionType: msg.question_type ?? "single",
         });
@@ -245,6 +250,7 @@ export default function PlayPage() {
             // keep question text+image from preview phase so student still sees them
             question_text: prev.kind === "preview" ? prev.questionText : "",
             image_path: prev.kind === "preview" ? prev.imagePath : null,
+            szene: msg.szene ?? (prev.kind === "preview" ? prev.szene : null),
             time_limit: msg.time_limit,
             answers,
             timeline: msg.timeline ?? null,
@@ -287,7 +293,8 @@ export default function PlayPage() {
         const myEntry = (msg.ranking as RankEntry[]).find((r) => r.pid === participantId) ?? null;
         setPhase((prev) => {
           if (prev.kind !== "reveal") return prev;
-          return { ...prev, myRank: myEntry?.rank ?? null, myDelta: myEntry?.delta ?? null };
+          // rankingDa auch ohne eigenen Platz (die mitspielende Lehrkraft steht nie im Ranking)
+          return { ...prev, myRank: myEntry?.rank ?? null, myDelta: myEntry?.delta ?? null, rankingDa: true };
         });
 
       } else if (msg.event === "kicked") {
@@ -416,7 +423,7 @@ export default function PlayPage() {
   const weiter: { von: string; label: string } | null =
     phase.kind === "preview" ? { von: "preview", label: "Antworten zeigen →" }
     : phase.kind === "question" ? { von: "answering", label: "Auflösen →" }
-    : phase.kind === "reveal" && phase.myRank === null ? { von: "revealed", label: "Ranking →" }
+    : phase.kind === "reveal" && !phase.rankingDa ? { von: "revealed", label: "Ranking →" }
     : phase.kind === "reveal" ? { von: "ranking", label: "Weiter →" }
     : null;
   const leiste = host && phase.kind !== "join" ? (
@@ -496,6 +503,7 @@ export default function PlayPage() {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={`/uploads/quizzes/${phase.imagePath}`} alt="" className="max-h-48 rounded-xl object-contain shadow-xl" />
         )}
+        {phase.szene && <SzeneBild szene={phase.szene} className="w-full max-w-md" />}
         <h2 className="text-3xl font-bold text-center max-w-sm whitespace-pre-line leading-snug"><MathText text={phase.questionText} /></h2>
         <p className="text-muted text-base animate-pulse mt-2">Warte auf Antworten…</p>
         <AvatarDisplay avatarId={phase.avatar} size="md" />
@@ -507,6 +515,8 @@ export default function PlayPage() {
   if (phase.kind === "question") {
     const q = phase.question;
     const isMulti = q.type === "multi";
+    // Antwort per Klick in die Szene: jede Antwort hat ein Ziel
+    const klick = !!q.szene && perKlick(q.answers);
     const isSort = q.type === "sort";
     const isUmrechnung = q.type === "umrechnung";
     const hasAnswered = phase.answered || (phase.chosen.length > 0 && (q.type === "single" || q.type === "true_false" || q.type === "survey"));
@@ -635,6 +645,7 @@ export default function PlayPage() {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={`/uploads/quizzes/${q.image_path}`} alt="" className="max-h-32 rounded-xl object-contain" />
           )}
+          {q.szene && !klick && <SzeneBild szene={q.szene} className="w-full max-w-md" />}
           {q.question_text && <h2 className="text-2xl font-bold text-center whitespace-pre-line leading-snug"><MathText text={q.question_text} /></h2>}
           <QuestionTypeBadge type={q.type} size="md" />
           {!hasAnswered && werkzeug}
@@ -684,6 +695,19 @@ export default function PlayPage() {
           </div>
         ) : (
         <>
+        {klick && q.szene ? (
+          <div className="px-4 pb-4 shrink-0 flex flex-col items-center gap-2">
+            <p className="text-muted text-sm">{isMulti ? "Tippe alle passenden Teile an" : "Tippe die Antwort in der Zeichnung an"}</p>
+            <SzeneBild szene={q.szene} className="w-full max-w-xl"
+              ziele={{
+                zustand: Object.fromEntries(q.answers.map(a => [a.ziel!, (phase.chosen.includes(a.id) ? "gewaehlt" : "waehlbar") as ZielZustand])),
+                onKlick: hasAnswered && !isMulti ? undefined : (id) => {
+                  const a = q.answers.find(x => x.ziel === id);
+                  if (a) toggleChoice(phase, a.id);
+                },
+              }} />
+          </div>
+        ) : (
         <div className="grid grid-cols-2 gap-3 p-4 shrink-0">
           {q.answers.map((a, i) => (
             <button
@@ -699,6 +723,7 @@ export default function PlayPage() {
             </button>
           ))}
         </div>
+        )}
 
         {isMulti && phase.chosen.length > 0 && (
           <div className="p-4 pt-0 shrink-0">
@@ -774,6 +799,18 @@ export default function PlayPage() {
                 solution={phase.timelineSolution}
               />
             </div>
+          </div>
+        )}
+
+        {q.szene && (
+          <div className="px-4 pb-4 flex justify-center">
+            <SzeneBild szene={q.szene} className="w-full max-w-xl"
+              ziele={perKlick(q.answers) ? {
+                zustand: Object.fromEntries(q.answers.flatMap(a => {
+                  const z: ZielZustand | null = phase.correct?.includes(a.id) ? "richtig" : phase.chosen.includes(a.id) ? "falsch" : null;
+                  return z ? [[a.ziel!, z]] : [];
+                })),
+              } : undefined} />
           </div>
         )}
 

@@ -479,6 +479,9 @@ def _run_migrations(db_engine):
         # Caputh: Sitzung schliessen/oeffnen und Auto-Modus
         "ALTER TABLE quiz_sessions ADD COLUMN IF NOT EXISTS closed BOOLEAN NOT NULL DEFAULT FALSE",
         "ALTER TABLE quiz_sessions ADD COLUMN IF NOT EXISTS auto_mode BOOLEAN NOT NULL DEFAULT FALSE",
+        # Caputh: Szene statt Bild, Antworten per Klick in die Szene
+        "ALTER TABLE quiz_questions ADD COLUMN IF NOT EXISTS szene JSON",
+        "ALTER TABLE quiz_answers ADD COLUMN IF NOT EXISTS ziel VARCHAR(60)",
         # Zwei-Faktor fuer Lehrkraefte (Klarpasswort-Zugriffe, siehe api/totp.py).
         "ALTER TABLE teachers ADD COLUMN IF NOT EXISTS totp_secret VARCHAR(64)",
         "ALTER TABLE teachers ADD COLUMN IF NOT EXISTS totp_confirmed BOOLEAN NOT NULL DEFAULT FALSE",

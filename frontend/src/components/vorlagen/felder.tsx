@@ -118,7 +118,8 @@ export function TextListe({ values, onChange, placeholder, addLabel = "+ hinzuf�
   );
 }
 
-export type Antwort = { text: string; correct?: boolean };
+/** `ziel`: Klickziel in der Szene der Frage (id eines Teils) */
+export type Antwort = { text: string; correct?: boolean; ziel?: string };
 
 /**
  * Antwortmöglichkeiten.
@@ -127,8 +128,10 @@ export type Antwort = { text: string; correct?: boolean };
  * - none: ohne Wertung (Umfrage)
  * - order: die Reihenfolge ist die Lösung
  */
-export function AntwortListe({ answers, onChange, mode, name }: {
+export function AntwortListe({ answers, onChange, mode, name, ziele }: {
   answers: Antwort[]; onChange: (a: Antwort[]) => void; mode: "single" | "multi" | "none" | "order"; name: string;
+  /** Klickziele der Szene: dann je Antwort eine Auswahl, welches Teil sie ist (alle oder keine) */
+  ziele?: string[];
 }) {
   function setCorrect(i: number, on: boolean) {
     onChange(answers.map((a, j) => mode === "single" ? { ...a, correct: j === i } : j === i ? { ...a, correct: on } : a));
@@ -150,6 +153,18 @@ export function AntwortListe({ answers, onChange, mode, name }: {
           <input className={`input flex-1 text-sm ${a.correct && mode !== "none" && mode !== "order" ? "border-green-500" : ""}`}
             value={a.text} placeholder={`Antwort ${i + 1}`} aria-label={`Antwort ${i + 1}`}
             onChange={e => onChange(answers.map((x, j) => j === i ? { ...x, text: e.target.value } : x))} />
+          {ziele && ziele.length > 0 && (
+            <select className="input w-32 text-xs py-1" value={a.ziel ?? ""} aria-label={`Klickziel für Antwort ${i + 1}`}
+              title="Welches Teil der Szene diese Antwort ist (dann wird per Klick geantwortet)"
+              onChange={e => onChange(answers.map((x, j) => {
+                if (j !== i) return x;
+                const { ziel: _alt, ...rest } = x;
+                return e.target.value ? { ...rest, ziel: e.target.value } : rest;
+              }))}>
+              <option value="">kein Klickziel</option>
+              {ziele.map(z => <option key={z} value={z}>🎯 {z}</option>)}
+            </select>
+          )}
           <ZeilenKnoepfe index={i} count={answers.length} what="Antwort"
             onMove={d => onChange(move(answers, i, d))} onRemove={() => onChange(answers.filter((_, j) => j !== i))} />
         </div>

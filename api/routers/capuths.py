@@ -24,6 +24,7 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from .. import exitgame_katalog
+from .. import szene as szene_mod
 from .. import timeline_engine
 from .. import vorlage_ki
 from .. import karten_quiz as karten_engine
@@ -249,12 +250,21 @@ def _parse_caputh_json(data: dict) -> tuple[dict, list[dict]]:
         sim_errors = exitgame_katalog.sim_fehler(q.get("sim"), f"Question {i}")
         if sim_errors:
             raise ValueError("; ".join(sim_errors))
+        raw_answers = q.get("answers", []) if qtype not in ("timeline", "karte") else []
+        szene_errors = szene_mod.szene_fehler(q.get("szene"), f"Question {i}")
+        if not szene_errors:
+            szene_errors = szene_mod.klick_fehler(q.get("szene"), raw_answers, f"Question {i}")
+            if any(a.get("ziel") for a in raw_answers if isinstance(a, dict)) and qtype not in ("single", "multi", "true_false", "survey"):
+                szene_errors.append(f"Question {i}: Antworten per Klick ('ziel') gibt es nur bei single, multi, true_false und survey")
+        if szene_errors:
+            raise ValueError("; ".join(szene_errors))
         answers = []
-        for j, a in enumerate(q.get("answers", []) if qtype not in ("timeline", "karte") else []):
+        for j, a in enumerate(raw_answers):
             answers.append({
                 "order": j,
                 "text": a.get("text", ""),
                 "correct": a.get("correct") if qtype != "survey" else None,
+                "ziel": a.get("ziel") or None,
             })
         questions.append({
             "order": i,
@@ -265,6 +275,7 @@ def _parse_caputh_json(data: dict) -> tuple[dict, list[dict]]:
             "preview_time": q.get("preview_time"),
             "content": content,
             "sim": q.get("sim"),
+            "szene": q.get("szene"),
             "answers": answers,
         })
 
@@ -374,6 +385,8 @@ def _question_preview_msg(q: QuizQuestion, idx: int, total: int, time_limit: int
         "time_limit": time_limit,
         "preview_time": q.preview_time if q.preview_time is not None else q.quiz.preview_time_default,
         "question_type": q.type,
+        # Szene statt Bild: schon in der Vorschau zu sehen (die Klickziele erst beim Antworten)
+        "szene": q.szene,
         "participant_count": participant_count,
     }
 
@@ -381,7 +394,8 @@ def _question_preview_msg(q: QuizQuestion, idx: int, total: int, time_limit: int
 def _question_answering_msg(
     q: QuizQuestion, time_limit: int, participant_count: int = 0, answer_order: list[int] | None = None
 ) -> dict:
-    answers = [{"id": a.id, "text": a.text, "order": a.order} for a in q.answers]
+    answers = [{"id": a.id, "text": a.text, "order": a.order, **({"ziel": a.ziel} if a.ziel else {})}
+               for a in q.answers]
     if answer_order is not None:
         # Restore previously-shuffled order so reconnecting clients see the same sequence
         id_to_ans = {a["id"]: a for a in answers}
@@ -407,6 +421,8 @@ def _question_answering_msg(
         msg["karte"] = karten_engine.brett_fuer_spieler(q.content)
     if q.sim:
         msg["sim"] = q.sim
+    if q.szene:
+        msg["szene"] = q.szene
     return msg
 
 
@@ -590,6 +606,8 @@ def _anleitung(an: set[str], werkzeuge: list[str]) -> dict:
                 "question": "Fragetext",
                 "answers": "[{text, correct}]",
                 "image": "optional, Datei aus gfx/ (z.B. 'gfx/karte.svg')",
+                "szene": "optional statt image: Skizze oder Graph, den TT zeichnet, siehe 'szene'",
+                "answers[].ziel": "optional: id eines Teils der Szene, dann wird per Klick geantwortet",
                 "time_limit, preview_time": "optional, überschreiben die Standardwerte für diese Frage",
             },
             "type": typen,
@@ -616,6 +634,7 @@ def _anleitung(an: set[str], werkzeuge: list[str]) -> dict:
         )
     else:
         pruefliste.append("Kein Feld 'sim': für dieses Quiz gibt es keine Werkzeuge.")
+    abschnitte["szene"] = szene_mod.ANLEITUNG
     abschnitte["upload"] = ".json, oder .zip mit der JSON-Datei und einem Ordner gfx/ für Bilder"
     return vorlage_ki.anleitung(
         "Erstelle ein Caputh-Quiz zu deinem Thema: ein Live-Quiz, bei dem die Klasse jede Frage gleichzeitig "
@@ -841,13 +860,16 @@ def _caputh_to_json(quiz: Quiz) -> dict:
             d["preview_time"] = q.preview_time
         if q.sim:
             d["sim"] = q.sim
+        if q.szene:
+            d["szene"] = q.szene
         if q.type == "timeline":
             d["timeline"] = q.content
         elif q.type == "karte":
             d["karte"] = q.content
         else:
             d["answers"] = [
-                {"text": a.text} if q.type == "survey" else {"text": a.text, "correct": bool(a.correct)}
+                {"text": a.text, **({} if q.type == "survey" else {"correct": bool(a.correct)}),
+                 **({"ziel": a.ziel} if a.ziel else {})}
                 for a in q.answers
             ]
         questions.append(d)
@@ -1706,6 +1728,10 @@ async def _resync_teacher(s: QuizSession, db: Session, code: str, ws: WebSocket)
         })
 
     elif ph["phase"] in ("revealed", "ranking"):
+        # Erst Frage und Antworten: die Auflösung am Beamer baut auf ihnen auf
+        # (ohne sie stürzte die Seite beim Neuladen während Auflösung/Ranking ab).
+        await ws.send_json(_question_preview_msg(q, s.current_question_idx, len(questions), tl, n_participants))
+        await ws.send_json(_question_answering_msg(q, tl, n_participants, ph.get("answer_order")))
         if q.type == "sort":
             correct_ids = [a.id for a in sorted(q.answers, key=lambda a: a.order)]
         elif q.type == "umrechnung":

@@ -138,6 +138,7 @@ baut sie ein. Im Code heißt sie `begleiterin`. Details: `docs/styleguide.md` §
 | `frontend/src/lib/quellen/register.ts` | Fremde Daten, Bilder, Vorbilder: Quelle, Urheber, Lizenz, Verwendung |
 | `frontend/src/lib/erfolge/register.ts` | Sim hat Erfolge → `/erfolge` liest sie (nur lesen, nie schreiben) |
 | `api/challenge_*` | Sim soll Challenge-Minispiel werden (eigenes Thema) |
+| `api/szene.py` + `frontend/src/lib/szene.ts` + `components/szene/SzeneBild.tsx` | Sim soll als **Szene statt Bild** in Caputh/TaskCrawler auftauchen: neue `art` mit Prüfung (Server), Zeichnung mit `ziele` (Klickziele per `id`), Vorlage in `SZENEN_VORLAGEN` und Formular in `vorlagen/SzeneFeld.tsx`. Bisher: `skizze` (Geometrie-Sims) und `graph` (Funktionen) |
 
 ## 8. Fallen, die schon passiert sind
 

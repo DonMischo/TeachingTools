@@ -7,7 +7,7 @@
  * liefert den Inhalt im Upload-Format (`load`), ein PUT nimmt ihn entgegen
  * (`save`) und prüft mit demselben Validator wie beim Hochladen.
  */
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 /** Server-Fehler lesbar machen: FastAPI liefert detail als Text, als
  *  {message, errors[]} oder als Pydantic-Liste. */
@@ -25,8 +25,10 @@ export function formatApiError(e: unknown): string[] {
 const BTN = "text-xs px-3 py-1.5 border border-line rounded-lg text-muted hover:border-accent hover:text-accent transition-colors disabled:opacity-40";
 
 export function VorlagenEditor<T, R>({
-  load, save, onSaved, render, fileName = "inhalt.json", label = "✎ Bearbeiten", title = "Bearbeiten",
+  load, save, onSaved, render, fileName = "inhalt.json", label = "✎ Bearbeiten", title = "Bearbeiten", oeffnen,
 }: {
+  /** Eigener Knopf woanders (z. B. in einer Knopfzeile): jede Erhöhung öffnet den Editor, ein eigener Knopf entfällt. */
+  oeffnen?: number;
   load: () => Promise<T>;
   save: (data: T) => Promise<R>;
   onSaved?: (result: R) => void;
@@ -55,6 +57,11 @@ export function VorlagenEditor<T, R>({
       setBusy(false);
     }
   }
+
+  useEffect(() => {
+    if (oeffnen) void open();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [oeffnen]);
 
   function change(v: T) {
     setValue(v);
@@ -117,6 +124,9 @@ export function VorlagenEditor<T, R>({
   }
 
   if (value === null) {
+    if (oeffnen !== undefined) {
+      return errors.length ? <span className="flex flex-col gap-1">{errors.map((m, i) => <span key={i} className="text-xs text-red-500">{m}</span>)}</span> : null;
+    }
     return (
       <span className="inline-flex flex-col gap-1">
         <button onClick={open} disabled={busy} className={BTN}>{busy ? "Lädt…" : label}</button>

@@ -6,6 +6,8 @@ import { LEERES_ZEITSTRAHL_SPIEL, ZeitstrahlSpielForm } from "./ZeitstrahlSpielF
 import { KarteFrageForm, LEERE_KARTE, type KarteVerweis } from "./KarteFrageForm";
 import { SimFelder, type Katalog } from "./SimFelder";
 import type { ExitGameSim } from "@/lib/api";
+import { SzeneFeld } from "./SzeneFeld";
+import { perKlick, zielIds, type Szene } from "@/lib/szene";
 
 export type CaputhFrage = {
   type: "single" | "multi" | "survey" | "true_false" | "sort" | "umrechnung" | "timeline" | "karte";
@@ -18,6 +20,8 @@ export type CaputhFrage = {
   karte?: KarteVerweis;
   /** Werkzeug, das Schüler beim Antworten öffnen können. */
   sim?: ExitGameSim;
+  /** Szene statt Bild (lib/szene.ts); mit `ziel` an den Antworten per Klick */
+  szene?: Szene;
 };
 
 export type CaputhJson = {
@@ -119,6 +123,15 @@ function FrageForm({ q, i, onChange, upload, katalog }: { q: CaputhFrage; i: num
           urlFor={p => `/uploads/quizzes/${p}`} onChange={image => onChange({ ...q, image })} />
       )}
 
+      {q.type !== "timeline" && q.type !== "karte" && (
+        <SzeneFeld szene={q.szene} onChange={szene => {
+          const { szene: _alt, ...rest } = q;
+          // ohne Szene gibt es keine Klickziele mehr
+          const ohneZiel = (rest.answers ?? []).map(({ ziel: _z, ...a }) => a);
+          onChange(szene ? { ...rest, szene } : { ...rest, answers: rest.answers && ohneZiel });
+        }} />
+      )}
+
       {q.type === "umrechnung" && (() => {
         const [zahl, einheit] = splitWert(answers[0]?.text ?? "");
         const set = (z: string, e: string) => onChange({ ...q, answers: [{ text: e ? `${z} ${e}` : z, correct: true }] });
@@ -155,7 +168,12 @@ function FrageForm({ q, i, onChange, upload, katalog }: { q: CaputhFrage; i: num
       {(q.type === "single" || q.type === "multi" || q.type === "survey" || q.type === "sort") && (
         <Gruppe label="Antworten">
           <AntwortListe name={`frage-${i}`} answers={answers} onChange={a => onChange({ ...q, answers: a })}
-            mode={q.type === "survey" ? "none" : q.type === "sort" ? "order" : q.type} />
+            mode={q.type === "survey" ? "none" : q.type === "sort" ? "order" : q.type}
+            ziele={q.type !== "sort" ? zielIds(q.szene) : undefined} />
+          {q.szene && answers.some(a => a.ziel) && !perKlick(answers) && (
+            <p className="text-xs text-bad">Klickziele: entweder jede Antwort bekommt eins oder keine.</p>
+          )}
+          {perKlick(answers) && <p className="text-xs text-muted">🎯 Die Lernenden antworten per Klick in die Szene.</p>}
         </Gruppe>
       )}
 

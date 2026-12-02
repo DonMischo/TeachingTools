@@ -43,7 +43,7 @@ Details, Workshop-Instanz und Gestaltungsregeln: [Wiki → Setup](https://github
 
 ### 🎮 Aktivitäten
 
-- **[Caputh](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#caputh)** — Live-Quiz mit Host-Screen, Team-Modus, Auto-Modus, 3D-Lobby und Siegertreppe mit den Avataren, Quiz-Bibliothek und Werkzeugen (Simulationen) je Frage; Vorlage mit wählbaren Fragetypen und Werkzeugen für die KI
+- **[Caputh](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#caputh)** — Live-Quiz mit Host-Screen, Team-Modus, Auto-Modus, 3D-Lobby und Siegertreppe mit den Avataren, Szenen statt Bildern (Skizze/Graph, Antwort per Klick), Quiz-Bibliothek und Werkzeugen (Simulationen) je Frage; Vorlage mit wählbaren Fragetypen und Werkzeugen für die KI
 - **[Bingo](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#bingo)** — eigene Karte je Person, Lehrkraft ruft auf
 - **[TaskCrawler](https://github.com/DonMischo/TeachingTools/wiki/TaskCrawler)** — Aufgabenpfad im eigenen Tempo, als Folien, Gebäude, Verlies oder 3D-Welt; Vorlage mit wählbaren Bausteinen und Werkzeugen für die KI
 - **[Challenge](https://github.com/DonMischo/TeachingTools/wiki/Challenge)** — Leistungsüberprüfung als Minispiel in zehn Spielarten auf denselben Daten

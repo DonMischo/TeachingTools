@@ -261,6 +261,7 @@ function QuizCard({
 }) {
   // Standardmaessig offen: die Sitzungen sind der Grund, warum man hier ist.
   const [sessionsOpen, setSessionsOpen] = useState(true);
+  const [bearbeiten, setBearbeiten] = useState(0);
   const qc = useQueryClient();
   const { toast } = useToast();
   const { data: katalog } = useQuery({ queryKey: ["exitgame-katalog"], queryFn: api.exitgame.katalog, staleTime: Infinity, enabled: canDelete });
@@ -311,6 +312,12 @@ function QuizCard({
             </button>
           )}
           {canDelete && (
+            <button onClick={() => setBearbeiten(n => n + 1)}
+              className="px-3 py-1.5 text-sm border border-line text-muted rounded-lg hover:border-accent hover:text-accent transition-colors">
+              ✎ Bearbeiten
+            </button>
+          )}
+          {canDelete && (
             <Link href={`/aktivitaeten/caputh/${quiz.id}`}
               className="btn-primary px-3 py-1.5 text-sm">
               Starten
@@ -326,9 +333,10 @@ function QuizCard({
       </div>
       {canDelete && (
         // Bearbeiten gehört zum Quiz, nicht zum Starten einer Sitzung (wie im TaskCrawler)
-        <div className="mt-2">
+        <div className="mt-2 empty:hidden">
           <VorlagenEditor
             title="Caputh bearbeiten"
+            oeffnen={bearbeiten}
             load={() => api.capuths.exportJson(quiz.id) as Promise<CaputhJson>}
             render={(v, set) => <CaputhForm value={v} onChange={set} katalog={katalog} upload={file => api.capuths.uploadAsset(quiz.id, file)} />}
             save={data => api.capuths.update(quiz.id, data)}

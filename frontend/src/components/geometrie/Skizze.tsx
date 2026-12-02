@@ -4,6 +4,9 @@
  * Flächen, Strecken mit Beschriftung außen, Winkelbögen, rechte Winkel,
  * Kreise, Eckpunktnamen und auf Wunsch ein Kästchenraster. `skizzeAlsPng`
  * liefert dasselbe Bild für den Word-Export.
+ *
+ * Teile mit `id` können Klickziele sein (`ziele`): Caputh und TaskCrawler
+ * zeigen die Skizze statt eines Bildes, und man antwortet per Klick.
  */
 import type { ReactNode } from "react";
 import { svgZuPng } from "@/lib/docx";
@@ -18,8 +21,45 @@ function Txt({ x, y, children, farbe = "var(--text)", groesse = 15 }: { x: numbe
     stroke="var(--surface)" strokeWidth={4} paintOrder="stroke" strokeLinejoin="round">{children}</text>;
 }
 
+/** Zustand eines Klickziels: wählbar, gewählt, nach der Auflösung richtig/falsch. */
+export type ZielZustand = "waehlbar" | "gewaehlt" | "richtig" | "falsch";
+export type SkizzenZiele = { zustand: Record<string, ZielZustand>; onKlick?: (id: string) => void };
+
+export const ZIEL_FARBE: Record<ZielZustand, string | null> = {
+  waehlbar: null, gewaehlt: "var(--accent)", richtig: "var(--green)", falsch: "var(--red)",
+};
+
+/** Pfeilspitze bei `spitze`, aus Richtung `von` kommend (Strahl, Gerade). */
+function pfeil(von: Pt, spitze: Pt, farbe: string, key: string) {
+  const dx = spitze.x - von.x, dy = spitze.y - von.y, l = Math.hypot(dx, dy) || 1;
+  const ux = dx / l, uy = dy / l, g = 12, b = 6;
+  const p = `${spitze.x},${spitze.y} ${spitze.x - ux * g - uy * b},${spitze.y - uy * g + ux * b} ${spitze.x - ux * g + uy * b},${spitze.y - uy * g - ux * b}`;
+  return <polygon key={key} points={p} fill={farbe} />;
+}
+
+/** Klickziele: wie ein Teil aussieht und reagiert, wenn es in `ziele` steht. */
+export function zielHelfer(ziele?: SkizzenZiele) {
+  const zustand = (id?: string): ZielZustand | undefined => (id && ziele ? ziele.zustand[id] : undefined);
+  const farbe = (id: string | undefined, sonst: string) => { const z = zustand(id); return (z && ZIEL_FARBE[z]) ?? sonst; };
+  const hervor = (id?: string) => { const z = zustand(id); return !!z && z !== "waehlbar"; };
+  const klickbar = (id?: string) => !!(id && ziele?.onKlick && zustand(id));
+  const gruppe = (id: string | undefined, key: string, kinder: ReactNode) => {
+    const z = zustand(id);
+    if (!z) return <g key={key}>{kinder}</g>;
+    return (
+      <g key={key} data-ziel={id} data-zustand={z}
+        role={klickbar(id) ? "button" : undefined} aria-label={klickbar(id) ? `Auswahl ${id}` : undefined}
+        style={{ cursor: klickbar(id) ? "pointer" : undefined }}
+        onClick={klickbar(id) ? () => ziele!.onKlick!(id!) : undefined}>
+        {kinder}
+      </g>
+    );
+  };
+  return { zustand, farbe, hervor, klickbar, gruppe };
+}
+
 /** Nur der Inhalt (ohne <svg>), damit Spiele mehrere Skizzen nebeneinander setzen können. */
-export function SkizzenInhalt({ s, w = SKIZZE_W, h = SKIZZE_H }: { s: Skizze; w?: number; h?: number }) {
+export function SkizzenInhalt({ s, w = SKIZZE_W, h = SKIZZE_H, ziele }: { s: Skizze; w?: number; h?: number; ziele?: SkizzenZiele }) {
   const r = rahmen(s);
   const k = Math.min((w - 2 * RAND) / r.breite, (h - 2 * RAND) / r.hoehe);
   const ox = (w - r.breite * k) / 2 - r.minX * k, oy = (h - r.hoehe * k) / 2 - r.minY * k;
@@ -27,6 +67,8 @@ export function SkizzenInhalt({ s, w = SKIZZE_W, h = SKIZZE_H }: { s: Skizze; w?
   const figur = (s.flaechen ?? []).flatMap(f => f.pts);
   const innen = T(schwerpunkt(figur.length ? figur : allePunkte(s)));
   const pfad = (pts: Pt[]) => pts.map(p => { const q = T(p); return `${q.x},${q.y}`; }).join(" ");
+  // Ein breiter unsichtbarer Strich macht dünne Linien auf dem Handy treffbar.
+  const z = zielHelfer(ziele);
 
   const raster: ReactNode[] = [];
   if (s.raster) {
@@ -38,16 +80,17 @@ export function SkizzenInhalt({ s, w = SKIZZE_W, h = SKIZZE_H }: { s: Skizze; w?
   return (
     <g>
       {raster.length > 0 && <g stroke="var(--border)" strokeWidth={1}>{raster}</g>}
-      {(s.flaechen ?? []).map((f, i) => (
-        <polygon key={`f${i}`} points={pfad(f.pts)} strokeLinejoin="round"
-          fill={f.ausgespart ? "var(--surface)" : f.farbe ?? "var(--accent)"} fillOpacity={f.ausgespart ? 1 : f.deckkraft ?? 0.16}
-          stroke={f.ausgespart ? "var(--text-muted)" : f.farbe ?? "var(--accent)"} strokeWidth={f.ausgespart ? 2 : 3}
-          strokeDasharray={f.ausgespart ? "6 4" : undefined} />
+      {(s.flaechen ?? []).map((f, i) => z.gruppe(f.id, `f${i}`,
+        <polygon points={pfad(f.pts)} strokeLinejoin="round"
+          fill={f.ausgespart ? "var(--surface)" : z.farbe(f.id, f.farbe ?? "var(--accent)")}
+          fillOpacity={f.ausgespart ? 1 : z.hervor(f.id) ? 0.35 : f.deckkraft ?? 0.16}
+          stroke={f.ausgespart ? "var(--text-muted)" : z.farbe(f.id, f.farbe ?? "var(--accent)")} strokeWidth={f.ausgespart ? 2 : 3}
+          strokeDasharray={f.ausgespart ? "6 4" : undefined} />,
       ))}
       {(s.kreise ?? []).map((c, i) => {
-        const m = T(c.m);
-        return <circle key={`k${i}`} cx={m.x} cy={m.y} r={c.r * k} fill={c.farbe ?? "var(--accent)"} fillOpacity={c.deckkraft ?? 0.12}
-          stroke={c.farbe ?? "var(--accent)"} strokeWidth={3} strokeDasharray={c.gestrichelt ? "6 4" : undefined} />;
+        const m = T(c.m), farbe = z.farbe(c.id, c.farbe ?? "var(--accent)");
+        return z.gruppe(c.id, `k${i}`, <circle cx={m.x} cy={m.y} r={c.r * k} fill={farbe} fillOpacity={z.hervor(c.id) ? 0.3 : c.deckkraft ?? 0.12}
+          stroke={farbe} strokeWidth={3} strokeDasharray={c.gestrichelt ? "6 4" : undefined} />);
       })}
       {(s.boegen ?? []).map((b, i) => {
         const p1 = T(bogenPunkt(b.m, b.r, b.von)), p2 = T(bogenPunkt(b.m, b.r, b.bis)), m = T(b.m), rr = b.r * k;
@@ -55,14 +98,14 @@ export function SkizzenInhalt({ s, w = SKIZZE_W, h = SKIZZE_H }: { s: Skizze; w?
         // Gegen den Uhrzeigersinn auf dem Bildschirm = sweep-flag 0 im SVG.
         const arc = `A ${rr} ${rr} 0 ${Math.abs(span) > 180 ? 1 : 0} ${span > 0 ? 0 : 1} ${p2.x} ${p2.y}`;
         const d = b.flaeche === "sektor" ? `M ${m.x} ${m.y} L ${p1.x} ${p1.y} ${arc} Z` : b.flaeche === "segment" ? `M ${p1.x} ${p1.y} ${arc} Z` : `M ${p1.x} ${p1.y} ${arc}`;
-        const farbe = b.farbe ?? "var(--accent)";
+        const farbe = z.farbe(b.id, b.farbe ?? "var(--accent)");
         const mitte = T(bogenPunkt(b.m, b.r + (16 + (b.text?.length ?? 0) * 2.6) / k, (b.von + b.bis) / 2));
-        return (
-          <g key={`b${i}`}>
+        return z.gruppe(b.id, `b${i}`,
+          <g>
             <path d={d} fill={b.flaeche ? farbe : "none"} fillOpacity={b.deckkraft ?? 0.2} stroke={farbe} strokeWidth={3}
               strokeLinejoin="round" strokeDasharray={b.gestrichelt ? "6 4" : undefined} />
             {b.text && <Txt x={mitte.x} y={mitte.y}>{b.text}</Txt>}
-          </g>
+          </g>,
         );
       })}
       {(s.winkel ?? []).map((wi, i) => {
@@ -73,57 +116,66 @@ export function SkizzenInhalt({ s, w = SKIZZE_W, h = SKIZZE_H }: { s: Skizze; w?
         const halb = { x: ua.x + ub.x, y: ua.y + ub.y }, lh = Math.hypot(halb.x, halb.y) || 1;
         if (wi.recht) {
           const e = 14;
-          return (
-            <g key={`w${i}`}>
+          return z.gruppe(wi.id, `w${i}`,
+            <g>
               <path d={`M ${p.x + ua.x * e} ${p.y + ua.y * e} L ${p.x + (ua.x + ub.x) * e} ${p.y + (ua.y + ub.y) * e} L ${p.x + ub.x * e} ${p.y + ub.y * e}`}
-                fill="none" stroke="var(--text-muted)" strokeWidth={1.5} />
+                fill="none" stroke={z.farbe(wi.id, "var(--text-muted)")} strokeWidth={z.hervor(wi.id) ? 3 : 1.5} />
               <circle cx={p.x + halb.x / lh * e * 0.75} cy={p.y + halb.y / lh * e * 0.75} r={1.8} fill="var(--text-muted)" />
+              {z.klickbar(wi.id) && <circle cx={p.x + halb.x / lh * e} cy={p.y + halb.y / lh * e} r={18} fill="transparent" />}
               {wi.text && <Txt x={p.x + halb.x / lh * (e + 22)} y={p.y + halb.y / lh * (e + 22)} farbe={ORANGE}>{wi.text}</Txt>}
-            </g>
+            </g>,
           );
         }
         const rad = 26;
         const d = Math.atan2(ua.x * ub.y - ua.y * ub.x, ua.x * ub.x + ua.y * ub.y);
         const ab = rad + 12 + (wi.text ? wi.text.length * 3 : 0);
-        return (
-          <g key={`w${i}`}>
+        return z.gruppe(wi.id, `w${i}`,
+          <g>
             <path d={`M ${p.x} ${p.y} L ${p.x + ua.x * rad} ${p.y + ua.y * rad} A ${rad} ${rad} 0 0 ${d > 0 ? 1 : 0} ${p.x + ub.x * rad} ${p.y + ub.y * rad} Z`}
-              fill="#fbbf24" fillOpacity={0.6} stroke={ORANGE} strokeWidth={1.5} />
+              fill={z.farbe(wi.id, "#fbbf24")} fillOpacity={0.6} stroke={z.farbe(wi.id, ORANGE)} strokeWidth={1.5} />
             {wi.text && <Txt x={p.x + halb.x / lh * ab} y={p.y + halb.y / lh * ab} farbe={ORANGE}>{wi.text}</Txt>}
-          </g>
+          </g>,
         );
       })}
       {(s.zuege ?? []).map((zg, i) => {
         const pts = zg.pts.map(p => { const q = T(p); return `${q.x},${q.y}`; }).join(" ");
         const art = zg.art ?? "sichtbar";
         const Tag = zg.geschlossen ? "polygon" : "polyline";
-        return <Tag key={`z${i}`} points={pts} fill="none" strokeLinejoin="round" strokeLinecap="round"
-          stroke={art === "verdeckt" ? "var(--text-muted)" : art === "hilfe" ? ORANGE : "var(--accent)"}
-          strokeWidth={art === "sichtbar" ? 3 : 1.8} strokeDasharray={art === "sichtbar" ? undefined : "6 5"} />;
+        return z.gruppe(zg.id, `z${i}`, <Tag points={pts} fill="none" strokeLinejoin="round" strokeLinecap="round"
+          stroke={z.farbe(zg.id, art === "verdeckt" ? "var(--text-muted)" : art === "hilfe" ? ORANGE : "var(--accent)")}
+          strokeWidth={z.hervor(zg.id) ? 5 : art === "sichtbar" ? 3 : 1.8} strokeDasharray={art === "sichtbar" ? undefined : "6 5"} />);
       })}
       {(s.strecken ?? []).map((st, i) => {
         const a = T(st.a), b = T(st.b), n = aussen(a, b, innen);
         const art = st.art ?? "seite";
-        const farbe = art === "gesucht" ? ROT : art === "hilfe" ? ORANGE : "var(--accent)";
+        const farbe = z.farbe(st.id, st.farbe ?? (art === "gesucht" ? ROT : art === "hilfe" ? ORANGE : "var(--accent)"));
         const ab = 14 + (st.text ? st.text.length * 2.6 : 0);
-        return (
-          <g key={`s${i}`}>
-            {art !== "unsichtbar" && <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={farbe} strokeWidth={art === "seite" ? 3 : 2}
+        const sichtbar = art !== "unsichtbar";
+        return z.gruppe(st.id, `s${i}`,
+          <g>
+            {z.klickbar(st.id) && <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="transparent" strokeWidth={26} strokeLinecap="round" />}
+            {sichtbar && <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={farbe} strokeWidth={z.hervor(st.id) ? 5 : art === "seite" ? 3 : 2}
               strokeDasharray={art === "seite" ? undefined : "6 4"} strokeLinecap="round" />}
+            {sichtbar && (st.ende === "strahl" || st.ende === "gerade") && pfeil(a, b, farbe, "pb")}
+            {sichtbar && st.ende === "gerade" && pfeil(b, a, farbe, "pa")}
             {st.text && <Txt x={(a.x + b.x) / 2 + n.x * ab} y={(a.y + b.y) / 2 + n.y * ab} farbe={art === "gesucht" ? ROT : art === "hilfe" ? ORANGE : "var(--text)"}>{st.text}</Txt>}
-          </g>
+          </g>,
         );
       })}
       {(s.marken ?? []).map((m, i) => {
         const p = T(m.p);
         // Ein Buchstabe ist ein Eckpunktname: rückt nach außen und bekommt einen Punkt.
-        if (/^[A-Z]['′]?$/.test(m.text)) {
+        const punkt = /^[A-Z]['′]?$/.test(m.text);
+        if (punkt || m.id) {
           const dx = p.x - innen.x, dy = p.y - innen.y, l = Math.hypot(dx, dy) || 1;
-          return (
-            <g key={`m${i}`}>
-              <circle cx={p.x} cy={p.y} r={3.5} fill="var(--text)" />
-              <Txt x={p.x + dx / l * 17} y={p.y + dy / l * 17}>{m.text}</Txt>
-            </g>
+          return z.gruppe(m.id, `m${i}`,
+            <g>
+              {z.klickbar(m.id) && <circle cx={p.x} cy={p.y} r={18} fill="transparent" />}
+              {punkt && <circle cx={p.x} cy={p.y} r={z.hervor(m.id) ? 6.5 : 3.5} fill={z.farbe(m.id, "var(--text)")} />}
+              {punkt
+                ? <Txt x={p.x + dx / l * 17} y={p.y + dy / l * 17}>{m.text}</Txt>
+                : <Txt x={p.x} y={p.y} groesse={m.groesse ?? 15} farbe={z.farbe(m.id, "var(--text)")}>{m.text}</Txt>}
+            </g>,
           );
         }
         return <Txt key={`m${i}`} x={p.x} y={p.y} groesse={m.groesse ?? 15}>{m.text}</Txt>;

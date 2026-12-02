@@ -52,6 +52,7 @@ from .. import challenge_lauf
 from ..challenge_lauf import AntwortIn, DeckIn, SKINS as BOSS_SKINS, StartIn
 from .. import dda as dda_engine
 from .. import exitgame_katalog as katalog
+from .. import szene as szene_mod
 from .. import vorlage_ki
 from .. import scoping
 from .. import timeline_engine
@@ -207,6 +208,10 @@ def _task_errors(task: dict, where: str) -> list[str]:
     elif kind == "karte":
         errors.extend(karten_engine.pruefe_einbettung(task.get("karte"), f"{where}.karte"))
     errors.extend(_sim_errors(task.get("sim"), where))
+    szene_err = szene_mod.szene_fehler(task.get("szene"), f"{where}.szene")
+    if not szene_err and kind in ("single", "multi", "true_false"):
+        szene_err = szene_mod.klick_fehler(task.get("szene"), task.get("answers"), where)
+    errors.extend(szene_err)
     fragment = task.get("codeFragment")
     if fragment is not None and (not isinstance(fragment, str) or not fragment.strip()):
         errors.append(f"{where}: 'codeFragment' muss ein nicht-leerer Text sein")
@@ -349,6 +354,9 @@ def _validate_exitgame(data: dict) -> list[str]:
                 errors.append(f"{where}: 'minispiel' gibt es nur bei Aufgaben, Erklärungen, Beispielen und Türen")
             elif minispiel not in erlaubt:
                 errors.append(f"{where}: 'minispiel' '{minispiel}' gibt es nicht (erlaubt: {', '.join(erlaubt)})")
+        media = slide.get("media")
+        if isinstance(media, dict) and media.get("kind") == "szene":
+            errors.extend(szene_mod.szene_fehler(media.get("szene"), f"{where}.media"))
         station = slide.get("station")
         if station is not None and station not in STATION_OBJECTS:
             errors.append(f"{where}: 'station' '{station}' gibt es nicht (erlaubt: {', '.join(sorted(STATION_OBJECTS))})")
@@ -621,13 +629,15 @@ def _anleitung(an: set[str], werkzeuge: list[str]) -> dict:
                 "ergebnissicherung": "1-3 Sätze, die hängen bleiben sollen (Merksatz, Formel, Stichpunkte mit '- '); "
                                      "kommen erst nach dem Spiel als PDF, dürfen also die Lösung enthalten",
                 "media": "eins je Slide: {kind: 'image', src: Datei aus assets/ oder Bild-URL, alt} | "
-                         "{kind: 'video', src: YouTube-/Vimeo-Link} | {kind: 'html', src: URL einer einbettbaren Seite}; "
+                         "{kind: 'video', src: YouTube-/Vimeo-Link} | {kind: 'html', src: URL einer einbettbaren Seite} | "
+                         "{kind: 'szene', szene: {...}} (Skizze oder Graph, den TT zeichnet, siehe 'szene'); "
                          "'height' in px begrenzt die Höhe (Piktogramme z.B. 180)",
             },
         },
         "aufgaben": {
             "kind": kinds,
-            "answers": "[{text, correct}]",
+            "answers": "[{text, correct, ziel?}] — ziel: id eines Teils der task.szene, dann wird per Klick geantwortet",
+            "szene": "optional an der Aufgabe: Skizze oder Graph direkt über den Antworten, siehe 'szene'",
             "codeFragment": "Schnipsel (z.B. 'HE'), den der Schüler beim Lösen einsammelt, siehe 'tuercode'",
             "easierAlternative": "leichtere Fassung (Aufbau wie task); Angebot nach 2 Fehlern und verbrauchten Hinweisen",
             "variants": "gleichwertige Fassungen, nur die abweichenden Felder; jeder Schüler bekommt fest eine (Abschreibschutz)",
@@ -659,6 +669,7 @@ def _anleitung(an: set[str], werkzeuge: list[str]) -> dict:
         )
     else:
         pruefliste.append("Kein Feld 'sim': für dieses Spiel gibt es keine Werkzeuge.")
+    abschnitte["szene"] = szene_mod.ANLEITUNG
     abschnitte["upload"] = ".json, oder .zip mit taskcrawler.json und einem Ordner assets/ für eigene Bilder"
     auftrag = ("Erstelle einen TaskCrawler zu deinem Thema: ein Lernspiel, in dem Schüler Folien lesen, Aufgaben "
                "lösen und mit eingesammelten Codeschnipseln Türen öffnen. ")
