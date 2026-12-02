@@ -12,6 +12,7 @@ import { WALD_SVG } from "./wald";
 import { ARKTIS_SVG } from "./arktis";
 import { DSCHUNGEL_SVG } from "./dschungel";
 import { URZEIT_SVG } from "./urzeit";
+import { FANTASIE_SVG } from "./fantasie";
 
 const SAETZE: Record<string, SvgSzene> = {
   savanne: SAVANNE_SVG,
@@ -20,6 +21,7 @@ const SAETZE: Record<string, SvgSzene> = {
   arktis: ARKTIS_SVG,
   dschungel: DSCHUNGEL_SVG,
   urzeit: URZEIT_SVG,
+  fantasie: FANTASIE_SVG,
 };
 
 const B = 1600;

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { Glaetter, Messer, grenzeFuer, kalibriere, pegelAus, type Analysator } from "@/lib/ruhesafari/laut";
+import {
+  anzeigeAnteil, filterKette, Glaetter, Grundrauschen, Messer, grenzeFuer, kalibriere, pegelAus, PEGEL_BASIS, relativ, type Analysator,
+} from "@/lib/ruhesafari/laut";
 import { bereinigen, exportieren, importieren, standard } from "@/lib/ruhesafari/einstellungen";
 
 /** Ein Analysator, der Sinus-Puffer mit wählbarer Amplitude liefert. */
@@ -64,6 +66,57 @@ describe("Ruhe-Safari: Pegel", () => {
   });
 });
 
+describe("Ruhe-Safari: Störgeräusche", () => {
+  it("das Grundrauschen ist das untere Zehntel der letzten zwei Minuten", () => {
+    const g = new Grundrauschen();
+    let boden = 0;
+    // 30 s Stille bei 40, dann 30 s Reden bei 60
+    for (let t = 0; t <= 60_000; t += 200) boden = g.neu(t, t < 30_000 ? 40 : 60);
+    expect(boden).toBe(40);
+  });
+
+  it("vergisst alte Stille nach dem Fenster (anderer Raum, Lüfter an)", () => {
+    const g = new Grundrauschen(10_000);
+    let boden = 0;
+    for (let t = 0; t <= 30_000; t += 200) boden = g.neu(t, t < 10_000 ? 30 : 45);
+    expect(boden).toBe(45);
+  });
+
+  it("Stille liegt nach dem Abzug bei der Basis, Lautes darüber", () => {
+    expect(relativ(42, 42)).toBe(PEGEL_BASIS);
+    expect(relativ(40, 42)).toBe(PEGEL_BASIS);
+    expect(relativ(57, 42)).toBe(PEGEL_BASIS + 15);
+  });
+
+  it("mit Grundrauschen gelten die Ziele relativ zur Stille", () => {
+    const cfg = { kalibrierung: 50, rauschfilter: { grundrauschen: true } };
+    expect(grenzeFuer("stumm", cfg)).toBe(PEGEL_BASIS + 6);
+    expect(grenzeFuer("partner", { ...cfg, rauschfilter: { grundrauschen: false } })).toBe(70);
+  });
+
+  it("der Balken beginnt bei Stille", () => {
+    expect(anzeigeAnteil(PEGEL_BASIS)).toBeLessThan(0.1);
+    expect(anzeigeAnteil(95)).toBe(1);
+    expect(anzeigeAnteil(10)).toBe(0);
+  });
+
+  it("Filter: Brummen = Hochpass, Sprache = Band 300–3400 Hz", () => {
+    expect(filterKette("aus")).toEqual([]);
+    expect(filterKette("brummen")).toEqual([{ type: "highpass", frequency: 150 }]);
+    expect(filterKette("sprache").map(f => f.frequency)).toEqual([300, 3400]);
+  });
+
+  it("der Messer liefert das Grundrauschen mit (gemockter Analysator)", () => {
+    const a = falscherAnalysator();
+    const m = new Messer(a, 1000);
+    a.setze(0.001);
+    let w = m.messen(0);
+    for (let t = 100; t <= 5000; t += 100) w = m.messen(t);
+    expect(w.boden).toBeCloseTo(40, 0);
+    expect(relativ(w.glatt, w.boden)).toBeCloseTo(PEGEL_BASIS, 0);
+  });
+});
+
 describe("Ruhe-Safari: Einstellungen", () => {
   it("füllt Fehlendes mit Vorgaben und begrenzt Werte", () => {
     const e = bereinigen({ karenzS: 999, stil: "aquarell", nachsicht: { an: true } });
@@ -71,6 +124,11 @@ describe("Ruhe-Safari: Einstellungen", () => {
     expect(e.stil).toBe("svg");
     expect(e.nachsicht).toEqual({ an: true, anzahl: 2, fensterMin: 5 });
     expect(e.erholungS).toBe(15);
+  });
+
+  it("übernimmt die alte »selteneChance« als Chance für selten", () => {
+    expect(bereinigen({ selteneChance: 0.2 }).chancen).toEqual({ ungewoehnlich: 0.25, selten: 0.2, episch: 0.02 });
+    expect(bereinigen({}).rauschfilter).toEqual({ band: "sprache", grundrauschen: true, browser: false });
   });
 
   it("»ohne Zeitlimit« bleibt erhalten", () => {

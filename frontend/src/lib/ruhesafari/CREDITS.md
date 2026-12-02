@@ -9,5 +9,8 @@
   wenn es still ist). Übernommen wurde nur diese Idee, keine Bilder, Tiere, Texte
   oder Gestaltung.
 - Tier-Infos in `szenen/*.ts` sind allgemeines Wissen in eigenen Worten.
+- Fantasie: Fabelwesen aus allgemein bekannten Sagen (Einhorn, Greif, Phönix,
+  Drache, Fee, Irrlicht, Mondhase, Wolpertinger) in eigener Gestaltung; Pilzwichtel
+  und Kristallschnecke sind eigene Erfindungen.
 
 Wer etwas Fremdes hinzufügt (Bild, Ton), trägt hier Quelle, Urheber und Lizenz ein.

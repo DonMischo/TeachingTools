@@ -7,6 +7,7 @@ const PAL = {
   k: "#1d1d22", w: "#fbf3d0", o: "#f59a2a", O: "#e2572e", b: "#3a86f0", B: "#14182a", s: "#9a8466",
   S: "#4a3a28", c: "#e8dcc4", t: "#5a4f48", T: "#3a3430", r: "#e2382e", y: "#f2c230", m: "#7a5434",
   j: "#e2a83e", J: "#2b2015", h: "#b8bcc4", H: "#4a4e56",
+  g: "#6ab45a", G: "#3a7a30",
 };
 
 function hintergrund(ctx: CanvasRenderingContext2D, nacht: boolean) {
@@ -48,6 +49,20 @@ export const DSCHUNGEL_PIXEL: PixelSzene = {
   wolke: "#6c7a72",
   fuss: { ara: 5, kapuziner: 3, harpyie: 2 },
   tiere: {
+    leguan: [
+      "....GGGG....",
+      "...gggggggkg",
+      "Gggggggggyg.",
+      "...g....g...",
+    ],
+    boa: [
+      ".......ssss.",
+      "......scsyks",
+      "ssscsscss...",
+      "scsscsscs...",
+      "sscssscss...",
+      ".ssssssss...",
+    ],
     tukan: [
       "..kkk.....",
       ".kkbkoooo.",

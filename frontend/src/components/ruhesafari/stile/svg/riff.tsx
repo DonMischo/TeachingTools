@@ -188,6 +188,30 @@ const Mantarochen = () => (
   </g>
 );
 
+const Einsiedlerkrebs = () => (
+  <g>
+    <path d="M40 98 Q24 98 22 80 Q22 58 44 56 Q64 58 64 76 Q60 72 52 72 Q42 74 44 86 Z" fill="#e8c9a0" />
+    <path d="M30 70 Q40 62 52 64 M28 82 Q36 76 46 78" stroke="#c49a6a" strokeWidth="2.5" fill="none" />
+    <ellipse cx="62" cy="88" rx="14" ry="9" fill="#e2583e" />
+    <path d="M70 84 Q84 78 88 86 Q84 94 72 92 Z" fill="#e2583e" />
+    <path d="M58 96 l-4 4 M64 97 l0 3 M70 96 l4 4" stroke="#c43a26" strokeWidth="2.4" strokeLinecap="round" />
+    <path d="M66 80 L64 70 M72 80 L74 70" stroke="#c43a26" strokeWidth="2" />
+    <circle cx="64" cy="69" r="2.2" fill="#111" /><circle cx="74" cy="69" r="2.2" fill="#111" />
+  </g>
+);
+
+const Muraene = () => (
+  <g>
+    <path d="M0 100 Q10 80 30 76 Q54 72 70 60 Q84 50 96 56 Q100 66 90 70 Q76 74 62 84 Q44 96 20 100 Z" fill="#6e8a3a" />
+    <g fill="#c9d46a" opacity="0.8">
+      {[[20, 90], [32, 84], [44, 80], [56, 74], [66, 66], [78, 60]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="2.2" />)}
+    </g>
+    <path d="M86 66 Q94 70 98 64" stroke="#3a4a1e" strokeWidth="2" fill="none" />
+    <circle cx="88" cy="58" r="2.2" fill="#f2d24a" /><circle cx="88" cy="58" r="1" fill="#111" />
+    <path d="M60 68 Q66 56 74 54" stroke="#4e6a2a" strokeWidth="3" fill="none" />
+  </g>
+);
+
 export const RIFF_SVG: SvgSzene = {
   himmel: { tag: ["#56c3df", "#0c5f8f"], nacht: ["#0b2448", "#030d1c"] },
   bogen: { rand: 0, scheitel: 0 },
@@ -196,6 +220,7 @@ export const RIFF_SVG: SvgSzene = {
   Vordergrund,
   wolke: "#4a5a6a",
   tiere: {
+    einsiedlerkrebs: Einsiedlerkrebs, muraene: Muraene,
     clownfisch: Clownfisch, doktorfisch: Doktorfisch, seestern: Seestern, qualle: Qualle,
     schildkroete: Schildkroete, oktopus: Oktopus, seepferdchen: Seepferdchen, mantarochen: Mantarochen,
   },

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  anteil, beenden, fortsetzen, pausieren, plane, restMs, schritt, starten, verlaengern, waehleTier,
+  anteil, beenden, fortsetzen, pausieren, plane, restMs, schritt, starten, verlaengern, waehleTier, wuerfleStufe,
   zusammenfassen, type Plan, type Zustand,
 } from "@/lib/ruhesafari/logik";
 import { standard } from "@/lib/ruhesafari/einstellungen";
@@ -56,10 +56,22 @@ describe("Ruhe-Safari: erstes Tier und Takt", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("mit der seltenen Chance kommt ein seltenes Tier", () => {
+  it("die gewürfelte Stufe bestimmt die Seltenheit", () => {
     const { z } = aufbau();
-    expect(waehleTier(SAVANNE, z, 0.5, () => 0.1)?.seltenheit).toBe("selten");
-    expect(waehleTier(SAVANNE, z, 0.05, () => 0.1)?.seltenheit).toBe("haeufig");
+    const chancen = { ungewoehnlich: 0.3, selten: 0.1, episch: 0.05 };
+    expect(wuerfleStufe(chancen, 0.01)).toBe("episch");
+    expect(wuerfleStufe(chancen, 0.1)).toBe("selten");
+    expect(wuerfleStufe(chancen, 0.3)).toBe("ungewoehnlich");
+    expect(wuerfleStufe(chancen, 0.5)).toBe("haeufig");
+    expect(waehleTier(SAVANNE, z, chancen, () => 0.01)?.seltenheit).toBe("episch");
+    expect(waehleTier(SAVANNE, z, chancen, () => 0.5)?.seltenheit).toBe("haeufig");
+  });
+
+  it("ist die Stufe schon ganz in der Szene, kommt die nächst häufigere", () => {
+    const { z } = aufbau();
+    const episch = SAVANNE.tiere.find(t => t.seltenheit === "episch")!;
+    const mitEpisch = { ...z, tiere: [{ nr: 1, tierId: episch.id, x: 0.5, y: 0.9, gespiegelt: false, seit: 0 }] };
+    expect(waehleTier(SAVANNE, mitEpisch, { ungewoehnlich: 0, selten: 0, episch: 1 }, () => 0)?.seltenheit).toBe("selten");
   });
 });
 
@@ -170,8 +182,9 @@ describe("Ruhe-Safari: Zeit, Phasen, Pause", () => {
   });
 
   it("Phasen laufen nacheinander mit eigenem Ziel", () => {
+    // feste Grenzen (ohne Abzug des Grundrauschens), damit die Pegel unten eindeutig sind
     const plan = plane({
-      ...standard(), phasenAn: true,
+      ...standard(), phasenAn: true, rauschfilter: { band: "sprache", grundrauschen: false, browser: false },
       phasen: [{ name: "Still", minuten: 1, ziel: "stumm" }, { name: "Partner", minuten: 1, ziel: "partner" }],
     });
     expect(plan.phasen.map(p => p.grenze)).toEqual([45, 65]);

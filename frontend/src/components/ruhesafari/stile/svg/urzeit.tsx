@@ -180,6 +180,35 @@ const Archaeopteryx = () => (
   </g>
 );
 
+const Compsognathus = () => (
+  <g>
+    <path d="M30 76 Q12 70 2 76" stroke="#7a9a5a" strokeWidth="5" fill="none" strokeLinecap="round" />
+    <path d="M42 84 L40 98 M50 84 L52 98" stroke="#5a7a3e" strokeWidth="3.5" strokeLinecap="round" />
+    <path d="M36 98 h6 M50 98 h6" stroke="#3a5a2a" strokeWidth="2" />
+    <ellipse cx="46" cy="78" rx="14" ry="9" fill="#8aaa5a" />
+    <path d="M54 72 Q60 60 66 58 L70 64 Q64 68 60 78 Z" fill="#8aaa5a" />
+    <path d="M64 54 Q78 52 84 60 Q80 66 70 66 Z" fill="#8aaa5a" />
+    <circle cx="72" cy="58" r="1.6" fill="#111" />
+    <path d="M56 80 l4 4 M54 82 l2 5" stroke="#5a7a3e" strokeWidth="2" strokeLinecap="round" />
+    <path d="M36 72 Q46 66 56 70" stroke="#c9a45a" strokeWidth="2" fill="none" strokeDasharray="3 3" />
+  </g>
+);
+
+const Spinosaurus = () => (
+  <g>
+    <path d="M24 66 Q6 62 -4 72" stroke="#8a6a4a" strokeWidth="9" fill="none" strokeLinecap="round" />
+    <path d="M24 58 Q30 18 46 16 Q62 18 66 56 Z" fill="#d9703a" />
+    <path d="M30 56 L34 26 M40 56 L42 20 M50 56 L52 22 M60 56 L60 34" stroke="#b85a2a" strokeWidth="2" />
+    <path d="M38 72 L34 98 M52 72 L56 98" stroke="#7a5a3a" strokeWidth="9" strokeLinecap="round" />
+    <path d="M30 98 h10 M52 98 h10" stroke="#4a3426" strokeWidth="3" />
+    <ellipse cx="44" cy="62" rx="24" ry="14" fill="#9a7a56" />
+    <path d="M62 56 Q72 48 80 50 L96 56 Q96 62 84 62 L70 64 Z" fill="#9a7a56" />
+    <path d="M80 60 L96 58" stroke="#6a4e34" strokeWidth="1.5" />
+    <circle cx="76" cy="52" r="1.8" fill="#222" />
+    <path d="M62 66 l6 4 M60 70 l4 5" stroke="#7a5a3a" strokeWidth="3" strokeLinecap="round" />
+  </g>
+);
+
 export const URZEIT_SVG: SvgSzene = {
   himmel: { tag: ["#f2c88e", "#fbeccc"], nacht: ["#160c26", "#3a2040"] },
   bogen: { rand: 500, scheitel: 110 },
@@ -187,6 +216,7 @@ export const URZEIT_SVG: SvgSzene = {
   Vordergrund,
   wolke: "#7c7068",
   tiere: {
+    compsognathus: Compsognathus, spinosaurus: Spinosaurus,
     triceratops: Triceratops, brachiosaurus: Brachiosaurus, stegosaurus: Stegosaurus, parasaurolophus: Parasaurolophus,
     ankylosaurus: Ankylosaurus, pteranodon: Pteranodon, trex: Trex, archaeopteryx: Archaeopteryx,
   },

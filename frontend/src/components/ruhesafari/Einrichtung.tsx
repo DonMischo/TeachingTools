@@ -115,7 +115,7 @@ export function Einrichtung({ cfg, aendern, stil, mikro, pegel, grenze, kalibrie
                 </div>
                 <div className="p-2">
                   <div className="font-bold">{s.icon} {s.name}</div>
-                  <div className="text-xs text-muted">{s.tiere.length} Tiere, davon {s.tiere.filter(t => t.seltenheit === "selten").length} seltene</div>
+                  <div className="text-xs text-muted">{s.tiere.length} Tiere · {s.tiere.filter(t => t.seltenheit !== "haeufig").length} besondere</div>
                 </div>
               </button>
             ))}

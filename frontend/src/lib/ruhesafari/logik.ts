@@ -10,7 +10,7 @@
  * dazu: in der Pause bleibt alles stehen.
  */
 import { grenzeFuer } from "./laut";
-import type { Einstellungen, Sichtung, Szene, Tier } from "./typen";
+import { SELTENHEITEN, type Chancen, type Einstellungen, type Seltenheit, type Sichtung, type Szene, type Tier } from "./typen";
 
 export type Lage = "idle" | "ruhig" | "zuLaut" | "erholung" | "fertig";
 
@@ -28,7 +28,7 @@ export interface Plan {
   ersteTierMinMs: number;
   ersteTierMaxMs: number;
   tierAbstandMs: number;
-  selteneChance: number;
+  chancen: Chancen;
   zuLaut: Einstellungen["zuLaut"];
   nachsicht: { an: boolean; anzahl: number; fensterMs: number };
   zeitModus: Einstellungen["zeitModus"];
@@ -96,7 +96,7 @@ export function plane(cfg: Einstellungen): Plan {
     ersteTierMinMs: cfg.ersteTierMinS * 1000,
     ersteTierMaxMs: Math.max(cfg.ersteTierMinS, cfg.ersteTierMaxS) * 1000,
     tierAbstandMs: cfg.tierAbstandS * 1000,
-    selteneChance: cfg.selteneChance,
+    chancen: cfg.chancen,
     zuLaut: cfg.zuLaut,
     nachsicht: { an: cfg.nachsicht.an, anzahl: cfg.nachsicht.anzahl, fensterMs: cfg.nachsicht.fensterMin * 60_000 },
     zeitModus: cfg.zeitModus,
@@ -164,19 +164,34 @@ export function anteil(z: Zustand, plan: Plan): number {
 
 // ── Tiere ──────────────────────────────────────────────────────────────────
 
+/** Würfelt die Stufe: erst episch, dann selten, dann ungewöhnlich, sonst häufig. */
+export function wuerfleStufe(chancen: Chancen, wurf: number): Seltenheit {
+  let grenze = 0;
+  for (const stufe of ["episch", "selten", "ungewoehnlich"] as const) {
+    grenze += chancen[stufe];
+    if (wurf < grenze) return stufe;
+  }
+  return "haeufig";
+}
+
 /**
- * Wählt das nächste Tier: mit `selteneChance` ein seltenes, sonst ein häufiges.
- * Wer schon in der Szene steht, kommt nicht doppelt; noch nie gesehene Tiere
+ * Wählt das nächste Tier: die Stufe wird gewürfelt. Steht von dieser Stufe
+ * schon jedes Tier in der Szene, kommt eins der nächst häufigeren (danach der
+ * selteneren). Wer schon da ist, kommt nicht doppelt; noch nie gesehene Tiere
  * haben Vorrang, damit die Sammlung wächst.
  */
-export function waehleTier(szene: Szene, z: Zustand, chance: number, zufall: Zufall): Tier | null {
+export function waehleTier(szene: Szene, z: Zustand, chancen: Chancen, zufall: Zufall): Tier | null {
   const da = new Set(z.tiere.map(t => t.tierId));
   const frei = szene.tiere.filter(t => !da.has(t.id));
   if (frei.length === 0) return null;
-  const selten = frei.filter(t => t.seltenheit === "selten");
-  const haeufig = frei.filter(t => t.seltenheit === "haeufig");
-  const wurf = zufall();
-  let topf = selten.length > 0 && wurf < chance ? selten : haeufig.length > 0 ? haeufig : selten;
+  const stufe = wuerfleStufe(chancen, zufall());
+  const i = SELTENHEITEN.indexOf(stufe);
+  const reihe = [...SELTENHEITEN.slice(0, i + 1).reverse(), ...SELTENHEITEN.slice(i + 1)];
+  let topf: Tier[] = [];
+  for (const s of reihe) {
+    topf = frei.filter(t => t.seltenheit === s);
+    if (topf.length > 0) break;
+  }
   const neu = topf.filter(t => !z.gesehen[t.id]);
   if (neu.length > 0) topf = neu;
   return topf[Math.min(topf.length - 1, Math.floor(zufall() * topf.length))];
@@ -247,7 +262,7 @@ export function schritt(z: Zustand, m: Messung, plan: Plan, szene: Szene, zufall
       n.laengsteSerieMs = Math.max(n.laengsteSerieMs, n.serieMs);
       n.tierRuheMs += dt;
       if (n.tierRuheMs >= n.naechstesTierMs) {
-        const tier = waehleTier(szene, n, plan.selteneChance, zufall);
+        const tier = waehleTier(szene, n, plan.chancen, zufall);
         if (tier) n = setzeTier(n, tier, m.jetzt, zufall);
         n = { ...n, tierRuheMs: 0, naechstesTierMs: plan.tierAbstandMs };
       }
@@ -283,19 +298,22 @@ export interface Zusammenfassung {
   laengsteSerieMinuten: number;
   /** verschiedene Tiere */
   tiere: string[];
+  /** selten oder episch */
   selten: string[];
+  episch: string[];
   sichtungen: number;
 }
 
 export function zusammenfassen(z: Zustand, szene: Szene): Zusammenfassung {
   const ids = Object.keys(z.gesehen);
-  const seltene = new Set(szene.tiere.filter(t => t.seltenheit === "selten").map(t => t.id));
+  const stufe = new Map(szene.tiere.map(t => [t.id, t.seltenheit]));
   return {
     ruheMinuten: Math.floor(z.ruheMs / 60_000),
     gesamtMinuten: Math.floor(z.gesamtMs / 60_000),
     laengsteSerieMinuten: Math.floor(z.laengsteSerieMs / 60_000),
     tiere: ids,
-    selten: ids.filter(id => seltene.has(id)),
+    selten: ids.filter(id => stufe.get(id) === "selten" || stufe.get(id) === "episch"),
+    episch: ids.filter(id => stufe.get(id) === "episch"),
     sichtungen: Object.values(z.gesehen).reduce((a, b) => a + b, 0),
   };
 }

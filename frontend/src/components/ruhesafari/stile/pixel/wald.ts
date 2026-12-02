@@ -6,7 +6,7 @@ import { flaeche, kreis, rechteck, sprite, zufall } from "./werkzeug";
 const PAL = {
   b: "#b9773b", B: "#8f5a2c", w: "#f3e8d6", k: "#111111", f: "#e2702a", F: "#c45a1c",
   d: "#2d1b12", r: "#c4572a", c: "#f2dcc0", h: "#6a5040", H: "#3e2c22", a: "#a88a68",
-  A: "#7e6248", g: "#8f8f8a", l: "#ccab7e", L: "#7a5a3a", o: "#8a6a46", O: "#c9a77a", y: "#e0b24a",
+  A: "#7e6248", g: "#8f8f8a", R: "#e8743a", l: "#ccab7e", L: "#7a5a3a", o: "#8a6a46", O: "#c9a77a", y: "#e0b24a",
 };
 
 const TANNE = [
@@ -85,6 +85,23 @@ export const WALD_PIXEL: PixelSzene = {
   vordergrund,
   wolke: "#6d7480",
   tiere: {
+    rotkehlchen: [
+      "...hh.",
+      "..hhkk",
+      "hhRRh.",
+      ".hRRh.",
+      "..k.k.",
+    ],
+    wildschwein: [
+      "...HHHHH.......",
+      ".hhhhhhhhhH.H..",
+      "hhhhhhhhhhhhh..",
+      "hhhhhhhhhhhkhhh",
+      "hhhhhhhhhhhhhhw",
+      ".hhhhhhhhhhhh..",
+      ".HH.hh...HH.hh.",
+      ".HH.hh...HH.hh.",
+    ],
     reh: [
       "...........B.B..",
       "...........bbb..",

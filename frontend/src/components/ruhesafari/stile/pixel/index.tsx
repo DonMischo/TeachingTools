@@ -16,6 +16,7 @@ import { WALD_PIXEL } from "./wald";
 import { ARKTIS_PIXEL } from "./arktis";
 import { DSCHUNGEL_PIXEL } from "./dschungel";
 import { URZEIT_PIXEL } from "./urzeit";
+import { FANTASIE_PIXEL } from "./fantasie";
 
 const SAETZE: Record<string, PixelSzene> = {
   savanne: SAVANNE_PIXEL,
@@ -24,6 +25,7 @@ const SAETZE: Record<string, PixelSzene> = {
   arktis: ARKTIS_PIXEL,
   dschungel: DSCHUNGEL_PIXEL,
   urzeit: URZEIT_PIXEL,
+  fantasie: FANTASIE_PIXEL,
 };
 
 // ── Sprites vorbereiten ────────────────────────────────────────────────────

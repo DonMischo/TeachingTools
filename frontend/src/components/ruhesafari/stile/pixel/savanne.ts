@@ -7,6 +7,7 @@ const PAL = {
   k: "#2b1a0e", y: "#e8b04a", Y: "#c08732", o: "#a8642a", w: "#f4f1ea", b: "#24201e",
   g: "#a3aab1", G: "#7d848b", i: "#f3ecd8", c: "#c9a36b", C: "#ead29e", p: "#e3a48a",
   B: "#3a3434", m: "#5a4128", s: "#8b6a45", S: "#5e4529",
+  v: "#8a7666", h: "#9a90a6", H: "#7a6e80", r: "#c9a0a8",
 };
 
 const AKAZIE = [
@@ -66,6 +67,27 @@ export const SAVANNE_PIXEL: PixelSzene = {
   vordergrund,
   wolke: "#7d7f8c",
   tiere: {
+    warzenschwein: [
+      "..bbbbbb......",
+      ".vvvvvvvvvv...",
+      "vvvvvvvvvvvvk.",
+      "vvvvvvvvvvvvvi",
+      "vvvvvvvvvvvvvv",
+      ".vvvvvvvvvvv..",
+      ".vv.vv..vv.vv.",
+      ".vv.vv..vv.vv.",
+    ],
+    flusspferd: [
+      "...........HH...",
+      "..hhhhhhhhhhhh..",
+      ".hhhhhhhhhhhkhh.",
+      "hhhhhhhhhhhhhhrr",
+      "hhhhhhhhhhhhhrrr",
+      "hhhhhhhhhhhhhh..",
+      ".hrrrrrrrrrrh...",
+      ".HH.hh...HH.hh..",
+      ".HH.hh...HH.hh..",
+    ],
     giraffe: [
       "...........k.k..",
       "...........kyk..",

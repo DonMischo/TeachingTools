@@ -101,8 +101,14 @@ export function EinstellungenPanel({ cfg, aendern, onTon }: { cfg: Einstellungen
             min
           </div>
         </Zeile>
-        <Zeile titel="Seltene Tiere" hilfe="Chance, dass ein neues Tier ein seltenes ist.">
-          <Regler label="Chance seltene Tiere" wert={Math.round(cfg.selteneChance * 100)} min={0} max={50} einheit="%" onChange={v => setze("selteneChance", v / 100)} />
+        <Zeile titel="Seltenheit" hilfe="Chance je neues Tier; der Rest ist häufig.">
+          {([["ungewoehnlich", "◆ ungewöhnlich", 60], ["selten", "✨ selten", 30], ["episch", "🌟 episch", 10]] as const).map(([k, text, max]) => (
+            <div key={k} className="flex items-center gap-2 text-sm">
+              <span className="w-28 shrink-0">{text}</span>
+              <Regler label={`Chance ${text}`} wert={Math.round(cfg.chancen[k] * 100)} min={0} max={max} einheit="%"
+                onChange={v => setze("chancen", { ...cfg.chancen, [k]: v / 100 })} />
+            </div>
+          ))}
         </Zeile>
         <Zeile titel="Wenn es zu laut ist">
           <Wahl wert={cfg.zuLaut} onChange={v => setze("zuLaut", v)}

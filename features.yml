@@ -1211,10 +1211,12 @@ tools:
     kann:
       - Lautstärke-Begleiter für den Beamer, Mikrofon nur im Browser (nichts wird aufgenommen oder verschickt)
       - Scheue Tiere zeigen sich in der Stille, bei Lärm zieht die Szene zu; keine Punkte, keine Nadel, keine Ampel
-      - Sechs Szenen (Savanne, Korallenriff, Wald, Arktis, Dschungel, Urzeit) mit je 8 Tieren, davon 2 selten; Vektor- und Pixel-Stil, Tag und Nacht (Polarlicht, Glühwürmchen)
+      - Sieben Szenen (Savanne, Korallenriff, Wald, Arktis, Dschungel, Urzeit, Fantasie) mit je 10 Tieren bzw. Fabelwesen; Vektor- und Pixel-Stil, Tag und Nacht (Polarlicht, Glühwürmchen)
+      - Vier Seltenheitsstufen (häufig, ungewöhnlich, selten, episch) mit einstellbarer Chance je Stufe
       - Unter Wasser kein Himmel: Lichtfleck an der Oberfläche zeigt die Zeit, bei Lärm wird das Wasser trüb
       - Ziele Stumm, Einzelarbeit, Partnerarbeit oder eigener Pegel, Kalibrierung auf den Raum, Mikrofonwahl
       - Lautstärke-Balken mit Grenze in den Einstellungen, auf Wunsch auch in der Szene
+      - Störgeräusche - Grundrauschen (Lüfter, Mikrofonrauschen) wird laufend abgezogen, Filter »nur Sprache« oder »Brummen weg«, optional Rauschunterdrückung des Browsers
       - Einstellungen als Schublade, auch während der Safari und im Tafelorganizer; Änderungen gelten sofort
       - Tiersammlung über alle Safaris (je Klasse, wenn verknüpft) - je Szene häufig/selten, wie oft gesehen, Steckbrief; Unentdeckte als Schattenriss
       - Zeit 5–45 min, eigene Dauer oder ohne Limit, Phasen mit eigenem Ziel und Vorlagen, geplanter Start

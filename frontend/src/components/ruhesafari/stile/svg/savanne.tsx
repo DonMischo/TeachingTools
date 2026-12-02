@@ -212,6 +212,37 @@ const Schuppentier = () => (
   </g>
 );
 
+const Warzenschwein = () => (
+  <g>
+    <path d="M18 64 Q12 58 10 50" stroke="#5a4a3e" strokeWidth="2" fill="none" />
+    <path d="M10 50 l-2 -3 M10 50 l2 -3" stroke="#3a2e26" strokeWidth="2" />
+    <path d="M28 80 L26 98 M60 80 L62 98" stroke="#6a5a4c" strokeWidth="6" strokeLinecap="round" />
+    <path d="M36 82 L36 98 M52 82 L53 98" stroke="#7d6b5c" strokeWidth="6" strokeLinecap="round" />
+    <ellipse cx="44" cy="72" rx="26" ry="15" fill="#8a7666" />
+    <path d="M26 58 Q44 50 64 58" stroke="#4a3a2e" strokeWidth="5" fill="none" strokeLinecap="round" />
+    <path d="M62 62 Q80 58 92 74 Q94 86 84 88 Q70 88 64 80 Z" fill="#8a7666" />
+    <ellipse cx="91" cy="82" rx="5" ry="6" fill="#a8907e" />
+    <path d="M82 80 Q90 70 94 66 M78 82 Q84 74 86 70" stroke="#f3ecd8" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+    <circle cx="74" cy="70" r="3" fill="#7a6656" />
+    <circle cx="80" cy="68" r="1.6" fill="#222" />
+    <path d="M66 58 L64 50 L72 56 Z" fill="#7a6656" />
+  </g>
+);
+
+const Flusspferd = () => (
+  <g>
+    <rect x="22" y="76" width="12" height="22" rx="5" fill="#7a6e80" /><rect x="54" y="76" width="12" height="22" rx="5" fill="#7a6e80" />
+    <rect x="30" y="78" width="12" height="20" rx="5" fill="#948aa0" /><rect x="62" y="78" width="12" height="20" rx="5" fill="#948aa0" />
+    <ellipse cx="44" cy="66" rx="34" ry="20" fill="#9a90a6" />
+    <ellipse cx="46" cy="80" rx="26" ry="6" fill="#c9a0a8" />
+    <path d="M70 52 Q90 48 96 62 Q98 76 86 78 Q74 78 70 70 Z" fill="#9a90a6" />
+    <ellipse cx="88" cy="70" rx="9" ry="8" fill="#c9a0a8" />
+    <circle cx="90" cy="66" r="1.3" fill="#5a4a5a" /><circle cx="95" cy="68" r="1.3" fill="#5a4a5a" />
+    <circle cx="76" cy="52" r="3.4" fill="#9a90a6" /><circle cx="82" cy="50" r="2.4" fill="#9a90a6" />
+    <circle cx="78" cy="56" r="1.8" fill="#222" />
+  </g>
+);
+
 export const SAVANNE_SVG: SvgSzene = {
   himmel: { tag: ["#8fc8e8", "#fbe7bf"], nacht: ["#0f1838", "#3b3466"] },
   bogen: { rand: 540, scheitel: 120 },
@@ -219,6 +250,7 @@ export const SAVANNE_SVG: SvgSzene = {
   Vordergrund,
   wolke: "#7d7f8c",
   tiere: {
+    warzenschwein: Warzenschwein, flusspferd: Flusspferd,
     giraffe: Giraffe, zebra: Zebra, elefant: Elefant, erdmaennchen: Erdmaennchen,
     strauss: Strauss, nashorn: Nashorn, gepard: Gepard, schuppentier: Schuppentier,
   },

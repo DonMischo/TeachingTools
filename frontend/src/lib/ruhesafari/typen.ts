@@ -6,7 +6,17 @@
  * (logik.ts) kennt weder Stil noch Bilder.
  */
 
-export type Seltenheit = "haeufig" | "selten";
+export type Seltenheit = "haeufig" | "ungewoehnlich" | "selten" | "episch";
+
+/** von häufig nach episch */
+export const SELTENHEITEN: Seltenheit[] = ["haeufig", "ungewoehnlich", "selten", "episch"];
+export const SELTENHEIT_NAME: Record<Seltenheit, string> = {
+  haeufig: "Häufig", ungewoehnlich: "Ungewöhnlich", selten: "Selten", episch: "Episch",
+};
+export const SELTENHEIT_ZEICHEN: Record<Seltenheit, string> = { haeufig: "", ungewoehnlich: "◆", selten: "✨", episch: "🌟" };
+
+/** Chance je Stufe für ein neues Tier (0–1); der Rest ist häufig. */
+export type Chancen = { ungewoehnlich: number; selten: number; episch: number };
 
 /** Wie ein Tier in Ruhe »lebt«. Der Zeichner setzt das je Stil um. */
 export type Ruheanimation = "wippen" | "atmen" | "schwimmen" | "schweben" | "flattern" | "schnuppern";
@@ -87,8 +97,8 @@ export interface Einstellungen {
   ersteTierMinS: number;
   ersteTierMaxS: number;
   tierAbstandS: number;
-  /** Chance, dass ein neues Tier ein seltenes ist (0–1) */
-  selteneChance: number;
+  /** Chance je Seltenheitsstufe für ein neues Tier */
+  chancen: Chancen;
   zuLaut: ZuLautVerhalten;
   nachsicht: { an: boolean; anzahl: number; fensterMin: number };
   zeitModus: ZeitModus;
@@ -103,6 +113,8 @@ export interface Einstellungen {
   /** Start erst nach so vielen Minuten (0 = sofort) */
   startInMin: number;
   mikrofonId: string | null;
+  /** Störgeräusche: Bandfilter, Grundrauschen abziehen, Rauschunterdrückung des Browsers */
+  rauschfilter: { band: "aus" | "brummen" | "sprache"; grundrauschen: boolean; browser: boolean };
   /** TT-Anbindung, alles aus bis die Lehrkraft es einschaltet */
   tt: { erfolge: boolean; verlauf: boolean; punkte: { an: boolean; abMinuten: number; punkte: number } };
 }

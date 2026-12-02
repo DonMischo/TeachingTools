@@ -43,6 +43,42 @@ export class Glaetter {
   leeren() { this.werte = []; }
 }
 
+/**
+ * Grundrauschen des Raums (Lüfter, Rauschen des Mikrofons): das 10-%-Quantil
+ * der geglätteten Werte der letzten zwei Minuten. Kurze Stille-Lücken reichen,
+ * damit es auch in einer lauten Phase nicht mitwandert.
+ */
+export class Grundrauschen {
+  private werte: { t: number; v: number }[] = [];
+  constructor(private fensterMs = 120_000, private anteil = 0.1) {}
+
+  neu(t: number, v: number): number {
+    this.werte.push({ t, v });
+    const grenze = t - this.fensterMs;
+    while (this.werte.length > 1 && this.werte[0].t < grenze) this.werte.shift();
+    const s = this.werte.map(w => w.v).sort((a, b) => a - b);
+    return s[Math.min(s.length - 1, Math.floor(s.length * this.anteil))];
+  }
+}
+
+/** So hoch steht Stille auf der Skala, wenn das Grundrauschen abgezogen wird. */
+export const PEGEL_BASIS = 30;
+/** Pegel über dem Grundrauschen, auf die gewohnte Skala gelegt (Stille = 30). */
+export const relativ = (glatt: number, boden: number) => PEGEL_BASIS + Math.max(0, glatt - boden);
+
+/** Anzeige-Balken: 25 = leer, 95 = voll – Stille steht dann fast ganz links. */
+export const ANZEIGE_MIN = 25;
+export const ANZEIGE_MAX = 95;
+export const anzeigeAnteil = (p: number) => Math.max(0, Math.min(1, (p - ANZEIGE_MIN) / (ANZEIGE_MAX - ANZEIGE_MIN)));
+
+export type Bandfilter = "aus" | "brummen" | "sprache";
+/** Filter vor dem Messen: »brummen« schneidet tiefes Brummen ab, »sprache« lässt nur den Sprachbereich durch. */
+export function filterKette(b: Bandfilter): { type: "highpass" | "lowpass"; frequency: number }[] {
+  if (b === "brummen") return [{ type: "highpass", frequency: 150 }];
+  if (b === "sprache") return [{ type: "highpass", frequency: 300 }, { type: "lowpass", frequency: 3400 }];
+  return [];
+}
+
 /** Das, was vom AnalyserNode gebraucht wird (zum Testen ersetzbar). */
 export interface Analysator {
   fftSize: number;
@@ -53,16 +89,18 @@ export interface Analysator {
 export class Messer {
   private puffer: Float32Array<ArrayBuffer>;
   private glaetter: Glaetter;
+  private rauschen = new Grundrauschen();
   constructor(private analysator: Analysator, fensterMs = 2000) {
     this.puffer = new Float32Array(analysator.fftSize);
     this.glaetter = new Glaetter(fensterMs);
   }
 
-  /** roh: Pegel dieses Puffers; glatt: gleitendes Mittel */
-  messen(jetzt: number): { roh: number; glatt: number } {
+  /** roh: Pegel dieses Puffers; glatt: gleitendes Mittel; boden: Grundrauschen */
+  messen(jetzt: number): { roh: number; glatt: number; boden: number } {
     this.analysator.getFloatTimeDomainData(this.puffer);
     const roh = pegelAus(this.puffer);
-    return { roh, glatt: this.glaetter.neu(jetzt, roh) };
+    const glatt = this.glaetter.neu(jetzt, roh);
+    return { roh, glatt, boden: this.rauschen.neu(jetzt, glatt) };
   }
 }
 
@@ -77,10 +115,14 @@ export const ZIEL_NAMEN: Record<Lautstaerkeziel, string> = {
   stumm: "Stumm", einzel: "Einzelarbeit", partner: "Partnerarbeit",
 };
 
-/** Pegel, ab dem es »zu laut« ist. */
-export function grenzeFuer(ziel: Ziel, cfg: Pick<Einstellungen, "kalibrierung">): number {
+/**
+ * Pegel, ab dem es »zu laut« ist. Mit abgezogenem Grundrauschen liegt Stille
+ * bei PEGEL_BASIS – das wirkt wie eine laufende Kalibrierung.
+ */
+export function grenzeFuer(ziel: Ziel, cfg: Pick<Einstellungen, "kalibrierung"> & { rauschfilter?: { grundrauschen: boolean } }): number {
   if (typeof ziel === "number") return ziel;
-  return cfg.kalibrierung != null ? cfg.kalibrierung + ZIEL_ABSTAND[ziel] : ZIEL_FEST[ziel];
+  const basis = cfg.rauschfilter?.grundrauschen ? PEGEL_BASIS : cfg.kalibrierung;
+  return basis != null ? basis + ZIEL_ABSTAND[ziel] : ZIEL_FEST[ziel];
 }
 
 /**

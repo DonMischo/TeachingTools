@@ -4,7 +4,7 @@
  * und die Einstellungs-Schublade. Dazu der Pegelmesser, den die Szene auf
  * Wunsch auch selbst zeigt.
  */
-import { grenzeFuer, ZIEL_NAMEN } from "@/lib/ruhesafari/laut";
+import { anzeigeAnteil, grenzeFuer, ZIEL_NAMEN } from "@/lib/ruhesafari/laut";
 import type { Einstellungen, Lautstaerkeziel } from "@/lib/ruhesafari/typen";
 import { MIKRO_MELDUNG, type Geraet, type MikroStatus } from "./useMikrofon";
 
@@ -28,11 +28,13 @@ export function Pegelmesser({ pegel, grenze, hell = false, className = "" }: {
 }) {
   const p = Math.max(0, Math.min(100, pegel ?? 0));
   const zuLaut = pegel != null && pegel > grenze;
+  // Balken beginnt bei Stille (Skala 25–95), damit ein stiller Raum fast leer aussieht
+  const breite = pegel == null ? 0 : anzeigeAnteil(pegel) * 100;
   return (
     <div className={`relative h-3 rounded-full overflow-hidden ${hell ? "bg-white/25" : "bg-surface-hover"} ${className}`}
       role="meter" aria-label="Lautstärke" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(p)}>
-      <div className={`absolute inset-y-0 left-0 ${zuLaut ? "bg-bad" : "bg-ok"}`} style={{ width: `${p}%`, transition: "width 0.2s" }} />
-      <div className={`absolute inset-y-0 w-0.5 ${hell ? "bg-white" : "bg-fg"}`} style={{ left: `${grenze}%` }} title="Grenze" />
+      <div className={`absolute inset-y-0 left-0 ${zuLaut ? "bg-bad" : "bg-ok"}`} style={{ width: `${breite}%`, transition: "width 0.2s" }} />
+      <div className={`absolute inset-y-0 w-0.5 ${hell ? "bg-white" : "bg-fg"}`} style={{ left: `${anzeigeAnteil(grenze) * 100}%` }} title="Grenze" />
     </div>
   );
 }
@@ -96,6 +98,29 @@ export function MikrofonBlock({ cfg, aendern, mikro, pegel, grenze, kalibriert, 
         </div>
       )}
 
+      <div className="flex flex-col gap-2 rounded-xl bg-surface-hover p-3">
+        <div className="text-sm font-semibold">Störgeräusche</div>
+        <label className="flex items-start gap-2 text-sm">
+          <input type="checkbox" className="mt-1" checked={cfg.rauschfilter.grundrauschen}
+            onChange={e => aendern(c => ({ ...c, rauschfilter: { ...c.rauschfilter, grundrauschen: e.target.checked } }))} />
+          <span>Grundrauschen abziehen <span className="text-muted">– Lüfter, Beamer und Rauschen des Mikrofons zählen nicht; Stille steht links. Die Ziele gelten als »so viel lauter als Stille«.</span></span>
+        </label>
+        <div className="flex flex-wrap items-center gap-1.5 text-sm">
+          <span className="text-muted">Filter:</span>
+          {([["aus", "aus"], ["brummen", "Brummen weg"], ["sprache", "nur Sprache"]] as const).map(([b, text]) => (
+            <button key={b} type="button" aria-pressed={cfg.rauschfilter.band === b}
+              className={`chip ${cfg.rauschfilter.band === b ? "chip-on" : ""}`}
+              onClick={() => aendern(c => ({ ...c, rauschfilter: { ...c.rauschfilter, band: b } }))}>{text}</button>
+          ))}
+        </div>
+        <label className="flex items-start gap-2 text-sm">
+          <input type="checkbox" className="mt-1" checked={cfg.rauschfilter.browser}
+            onChange={e => aendern(c => ({ ...c, rauschfilter: { ...c.rauschfilter, browser: e.target.checked } }))} />
+          <span>Rauschunterdrückung des Browsers <span className="text-muted">– dämpft gleichmäßiges Rauschen zusätzlich, kann aber leises Flüstern verschlucken.</span></span>
+        </label>
+      </div>
+
+      {!cfg.rauschfilter.grundrauschen && (
       <div className="flex flex-wrap items-center gap-2 rounded-xl bg-surface-hover p-3">
         <div className="flex-1 min-w-40">
           <div className="text-sm font-semibold">Kalibrierung</div>
@@ -110,6 +135,7 @@ export function MikrofonBlock({ cfg, aendern, mikro, pegel, grenze, kalibriert, 
           <button type="button" className="text-xs text-muted hover:text-fg" onClick={() => aendern(c => ({ ...c, kalibrierung: null }))}>löschen</button>
         )}
       </div>
+      )}
     </section>
   );
 }

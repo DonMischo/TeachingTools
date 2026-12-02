@@ -7,6 +7,7 @@ const PAL = {
   g: "#8aac54", G: "#6a8a3e", o: "#e0a85a", i: "#f3ecd8", k: "#222222", b: "#8cb0c6", B: "#6a8ca2",
   e: "#e07a3a", l: "#9cb05a", t: "#58b4b0", T: "#3a8a8a", a: "#a8965e", A: "#857548", p: "#c9824a",
   P: "#e8c48a", r: "#7a9a54", R: "#5a7a3e", u: "#3a6ab8",
+  n: "#9a7a56", N: "#7a5a3a",
 };
 
 function palmfarn(ctx: CanvasRenderingContext2D, x: number, y: number, h: number, stamm: string, wedel: string) {
@@ -67,6 +68,30 @@ export const URZEIT_PIXEL: PixelSzene = {
   vordergrund,
   wolke: "#7c7068",
   tiere: {
+    compsognathus: [
+      ".......ll.",
+      "......llkl",
+      "......ll..",
+      "..lllll...",
+      "llllll....",
+      "l...G.G...",
+      "....G.G...",
+    ],
+    spinosaurus: [
+      "......eeee........",
+      ".....eeeeee.......",
+      "....eeeeeeee......",
+      "....eeeeeeee......",
+      "...nnnnnnnnnnn....",
+      "..nnnnnnnnnnnnnnk.",
+      ".nnnnnnnnnnnnnnnnn",
+      "nnn.nnnnnnnn......",
+      "nn...NNnNN........",
+      "n....NN.NN........",
+      ".....NN..NN.......",
+      ".....NN..NN.......",
+      "....NNN.NNN.......",
+    ],
     triceratops: [
       "........oo.i.....",
       ".......ooo.i.....",

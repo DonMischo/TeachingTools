@@ -6,6 +6,7 @@ import { flaeche, rechteck } from "./werkzeug";
 const PAL = {
   w: "#f3f1ea", W: "#cfcdc6", k: "#1b1f24", g: "#a8b2bc", G: "#7f8a95", b: "#8c7458", B: "#6b5640",
   a: "#c9b48e", r: "#a8765a", R: "#8a5e44", c: "#c99a7e", i: "#f3ecd8", y: "#f2c230", s: "#9fd0ea",
+  l: "#b9875a", L: "#4a3426", m: "#4a3a2e", M: "#c9b89c",
 };
 
 function hintergrund(ctx: CanvasRenderingContext2D, nacht: boolean) {
@@ -54,6 +55,22 @@ export const ARKTIS_PIXEL: PixelSzene = {
   vordergrund,
   wolke: "#8a94a4",
   tiere: {
+    lemming: [
+      "...LL..",
+      ".llllkl",
+      "llllll.",
+      ".W..W..",
+    ],
+    moschusochse: [
+      "...mmmmmm......",
+      ".mmmmmmmmmmMMM.",
+      "mmmmmmmmmmmmkMm",
+      "mmmmmmmmmmmmmm.",
+      "mmmmmmmmmmmmm..",
+      "mmmmmmmmmmmm...",
+      ".WW.WW...WW.WW.",
+      ".WW.WW...WW.WW.",
+    ],
     eisbaer: [
       "............Ww......",
       "....wwwwww.wwwww....",

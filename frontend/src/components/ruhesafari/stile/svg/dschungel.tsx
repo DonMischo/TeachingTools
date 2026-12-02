@@ -187,6 +187,29 @@ const Harpyie = () => (
   </g>
 );
 
+const Leguan = () => (
+  <g>
+    <path d="M30 94 Q10 96 0 90" stroke="#5aa04a" strokeWidth="5" fill="none" strokeLinecap="round" />
+    <path d="M4 91 l3 -2 M10 93 l3 -2" stroke="#3a7a30" strokeWidth="2" />
+    <ellipse cx="48" cy="90" rx="22" ry="8" fill="#6ab45a" />
+    <path d="M30 84 l4 -5 l4 5 l4 -5 l4 5 l4 -5 l4 5 l4 -5 l4 5" stroke="#3a7a30" strokeWidth="2" fill="none" />
+    <path d="M66 86 Q80 78 92 86 Q90 94 74 94 Z" fill="#6ab45a" />
+    <ellipse cx="70" cy="94" rx="5" ry="4" fill="#e8c45a" />
+    <circle cx="82" cy="85" r="2" fill="#111" />
+    <path d="M36 96 l-3 4 M58 96 l3 4" stroke="#3a7a30" strokeWidth="3" strokeLinecap="round" />
+  </g>
+);
+
+const Boa = () => (
+  <g>
+    <path d="M8 98 Q20 80 40 88 Q60 96 74 82 Q86 70 76 62 Q64 56 58 68" stroke="#8a6a3a" strokeWidth="12" fill="none" strokeLinecap="round" />
+    <path d="M8 98 Q20 80 40 88 Q60 96 74 82 Q86 70 76 62 Q64 56 58 68" stroke="#c9a46a" strokeWidth="5" fill="none" strokeDasharray="6 7" strokeLinecap="round" />
+    <ellipse cx="56" cy="70" rx="9" ry="6" fill="#8a6a3a" />
+    <circle cx="52" cy="68" r="1.8" fill="#f2d24a" /><circle cx="52" cy="68" r="0.8" fill="#111" />
+    <path d="M47 72 l-5 1 l3 2 M42 73 l-3 -1" stroke="#c43a3a" strokeWidth="1.2" fill="none" />
+  </g>
+);
+
 export const DSCHUNGEL_SVG: SvgSzene = {
   himmel: { tag: ["#a8dcc4", "#eaf6dc"], nacht: ["#071a16", "#1c3a30"] },
   bogen: { rand: 360, scheitel: 90 },
@@ -194,6 +217,7 @@ export const DSCHUNGEL_SVG: SvgSzene = {
   Vordergrund,
   wolke: "#6c7a72",
   tiere: {
+    leguan: Leguan, boa: Boa,
     tukan: Tukan, faultier: Faultier, frosch: Frosch, tapir: Tapir,
     ara: Ara, kapuziner: Kapuziner, jaguar: Jaguar, harpyie: Harpyie,
   },

@@ -4,7 +4,7 @@
  * nichts wird aufgenommen, gespeichert oder verschickt.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Messer } from "@/lib/ruhesafari/laut";
+import { filterKette, Messer, type Bandfilter } from "@/lib/ruhesafari/laut";
 
 export type MikroStatus = "aus" | "fragt" | "an" | "verweigert" | "unsicher" | "kein" | "fehler";
 
@@ -17,7 +17,9 @@ export const MIKRO_MELDUNG: Record<Exclude<MikroStatus, "aus" | "fragt" | "an">,
 
 export interface Geraet { id: string; name: string }
 
-export function useMikrofon(geraetId: string | null) {
+export function useMikrofon(geraetId: string | null, filter: { band: Bandfilter; browser: boolean } = { band: "aus", browser: false }) {
+  const filterRef = useRef(filter);
+  filterRef.current = filter;
   const [status, setStatus] = useState<MikroStatus>("aus");
   const [geraete, setGeraete] = useState<Geraet[]>([]);
   const messer = useRef<Messer | null>(null);
@@ -42,14 +44,24 @@ export function useMikrofon(geraetId: string | null) {
       const s = await navigator.mediaDevices.getUserMedia({
         audio: {
           ...(id ? { deviceId: { exact: id } } : {}),
-          // Rohpegel: Automatik würde leise Räume hochziehen und laute dämpfen
-          echoCancellation: false, noiseSuppression: false, autoGainControl: false,
+          // Rohpegel: Automatik würde leise Räume hochziehen und laute dämpfen.
+          // Die Rauschunterdrückung des Browsers ist wählbar (dämpft gleichmäßiges Rauschen).
+          echoCancellation: false, noiseSuppression: filterRef.current.browser, autoGainControl: false,
         },
       });
       const ctx = new AudioContext();
       const analysator = ctx.createAnalyser();
       analysator.fftSize = 2048;
-      ctx.createMediaStreamSource(s).connect(analysator);
+      // Bandfilter vor dem Messen (Brummen / nur Sprachbereich)
+      let knoten: AudioNode = ctx.createMediaStreamSource(s);
+      for (const f of filterKette(filterRef.current.band)) {
+        const bq = ctx.createBiquadFilter();
+        bq.type = f.type;
+        bq.frequency.value = f.frequency;
+        knoten.connect(bq);
+        knoten = bq;
+      }
+      knoten.connect(analysator);
       strom.current = s;
       kontext.current = ctx;
       messer.current = new Messer(analysator, 2000);

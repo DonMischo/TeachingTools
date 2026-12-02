@@ -11,7 +11,8 @@ import { WALD } from "./wald";
 import { ARKTIS } from "./arktis";
 import { DSCHUNGEL } from "./dschungel";
 import { URZEIT } from "./urzeit";
+import { FANTASIE } from "./fantasie";
 
-export const SZENEN: Szene[] = [SAVANNE, RIFF, WALD, ARKTIS, DSCHUNGEL, URZEIT];
+export const SZENEN: Szene[] = [SAVANNE, RIFF, WALD, ARKTIS, DSCHUNGEL, URZEIT, FANTASIE];
 
 export const szeneMit = (id: string): Szene => SZENEN.find(s => s.id === id) ?? SZENEN[0];

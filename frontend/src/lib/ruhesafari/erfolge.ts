@@ -12,11 +12,12 @@ export interface ErfolgStand {
   /** »szene:tier« */
   tiere: string[];
   selten: string[];
+  episch: string[];
 }
 
 export const ERFOLG_SCHLUESSEL = "hp_ruhesafari_erfolge";
 
-export const leererStand = (): ErfolgStand => ({ sitzungen: 0, ruheMinuten: 0, besteSitzungMinuten: 0, tiere: [], selten: [] });
+export const leererStand = (): ErfolgStand => ({ sitzungen: 0, ruheMinuten: 0, besteSitzungMinuten: 0, tiere: [], selten: [], episch: [] });
 
 export function ladeErfolge(): ErfolgStand {
   try {
@@ -40,6 +41,7 @@ export function eintragen(s: ErfolgStand, z: Zusammenfassung, szene: string): Er
     besteSitzungMinuten: Math.max(s.besteSitzungMinuten, z.ruheMinuten),
     tiere: dazu(s.tiere, z.tiere),
     selten: dazu(s.selten, z.selten),
+    episch: dazu(s.episch ?? [], z.episch),
   };
 }
 
@@ -52,17 +54,18 @@ export interface RuheErfolg {
   wert: (s: ErfolgStand) => number;
 }
 
-const ALLE_SELTENEN = SZENEN.flatMap(sz => sz.tiere.filter(t => t.seltenheit === "selten").map(t => `${sz.id}:${t.id}`));
+const ALLE_SELTENEN = SZENEN.flatMap(sz => sz.tiere.filter(t => t.seltenheit === "selten" || t.seltenheit === "episch").map(t => `${sz.id}:${t.id}`));
 
 export const ERFOLGE: RuheErfolg[] = [
   { id: "erste-sichtung", icon: "👀", name: "Erste Sichtung", text: "Ein Tier hat sich gezeigt.", ziel: 1, wert: s => s.tiere.length },
   { id: "erste-seltene", icon: "✨", name: "Erste seltene Sichtung", text: "Ein seltenes Tier kam aus dem Versteck.", ziel: 1, wert: s => s.selten.length },
+  { id: "erste-epische", icon: "🌟", name: "Episch!", text: "Ein episches Tier hat sich gezeigt.", ziel: 1, wert: s => (s.episch ?? []).length },
   { id: "ganze-stunde", icon: "🕰️", name: "Eine ganze Stunde ruhig", text: "45 ruhige Minuten in einer Sitzung – eine Schulstunde.", ziel: 45, wert: s => s.besteSitzungMinuten },
   ...SZENEN.map(sz => ({
     id: `${sz.id}-komplett`, icon: sz.icon, name: `${sz.name} komplett`, text: `Alle Tiere der Szene »${sz.name}« gesehen.`,
     ziel: sz.tiere.length, wert: (s: ErfolgStand) => s.tiere.filter(t => t.startsWith(`${sz.id}:`)).length,
   })),
-  { id: "alle-seltenen", icon: "🌟", name: "Alle Seltenen", text: "Jedes seltene Tier aller Szenen gesehen.", ziel: ALLE_SELTENEN.length,
+  { id: "alle-seltenen", icon: "🌟", name: "Alle Seltenen", text: "Jedes seltene und epische Tier aller Szenen gesehen.", ziel: ALLE_SELTENEN.length,
     wert: s => s.selten.filter(t => ALLE_SELTENEN.includes(t)).length },
   { id: "zehn-safaris", icon: "🧭", name: "Zehn Safaris", text: "Zehn Sitzungen bis zum Ende.", ziel: 10, wert: s => s.sitzungen },
   { id: "fuenf-stunden", icon: "🌙", name: "Fünf Stunden Stille", text: "Zusammen 300 ruhige Minuten.", ziel: 300, wert: s => s.ruheMinuten },

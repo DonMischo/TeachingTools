@@ -158,6 +158,32 @@ const Narwal = () => (
   </g>
 );
 
+const Lemming = () => (
+  <g>
+    <ellipse cx="48" cy="86" rx="26" ry="13" fill="#b9875a" />
+    <path d="M26 82 Q46 72 70 80" stroke="#4a3426" strokeWidth="4" fill="none" />
+    <ellipse cx="44" cy="92" rx="18" ry="6" fill="#e8d4b8" />
+    <circle cx="70" cy="82" r="11" fill="#b9875a" />
+    <circle cx="66" cy="73" r="3.5" fill="#a07448" />
+    <circle cx="74" cy="80" r="2" fill="#111" />
+    <circle cx="81" cy="85" r="1.6" fill="#5a3a2a" />
+    <path d="M36 98 h6 M56 98 h6" stroke="#8a6040" strokeWidth="3" strokeLinecap="round" />
+  </g>
+);
+
+const Moschusochse = () => (
+  <g>
+    <path d="M26 82 L26 98 M58 82 L60 98" stroke="#d8cfc0" strokeWidth="6" strokeLinecap="round" />
+    <path d="M34 84 L34 98 M50 84 L51 98" stroke="#e8dfd0" strokeWidth="6" strokeLinecap="round" />
+    <path d="M10 88 Q10 56 42 52 Q70 50 76 70 L76 90 Q60 96 40 94 Q22 96 10 88 Z" fill="#4a3a2e" />
+    <path d="M20 60 Q40 48 64 56 L60 64 Q40 58 24 66 Z" fill="#7a6250" />
+    <path d="M68 60 Q86 60 90 78 Q88 88 78 88 Q70 86 68 76 Z" fill="#3a2c22" />
+    <path d="M66 62 Q72 54 80 58 Q86 64 82 72" stroke="#c9b89c" strokeWidth="4" fill="none" strokeLinecap="round" />
+    <circle cx="80" cy="70" r="1.6" fill="#111" />
+    <ellipse cx="86" cy="84" rx="4" ry="3" fill="#8a7a6a" />
+  </g>
+);
+
 export const ARKTIS_SVG: SvgSzene = {
   himmel: { tag: ["#9fd0f0", "#eaf5fb"], nacht: ["#061226", "#1c2a52"] },
   bogen: { rand: 500, scheitel: 140 },
@@ -165,6 +191,7 @@ export const ARKTIS_SVG: SvgSzene = {
   Vordergrund,
   wolke: "#8a94a4",
   tiere: {
+    lemming: Lemming, moschusochse: Moschusochse,
     eisbaer: Eisbaer, polarfuchs: Polarfuchs, schneehase: Schneehase, robbe: Robbe,
     rentier: Rentier, walross: Walross, schneeeule: Schneeeule, narwal: Narwal,
   },

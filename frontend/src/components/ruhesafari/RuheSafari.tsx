@@ -13,7 +13,7 @@ import type { SitzungWahl } from "@/components/SitzungWahl";
 import { api } from "@/lib/api";
 import { laden, speichern } from "@/lib/ruhesafari/einstellungen";
 import { eintragen, ladeErfolge, speichereErfolge } from "@/lib/ruhesafari/erfolge";
-import { grenzeFuer, kalibriere } from "@/lib/ruhesafari/laut";
+import { grenzeFuer, kalibriere, relativ } from "@/lib/ruhesafari/laut";
 import {
   anteil, beenden, fortsetzen, pausieren, plane, restMs, schritt, starten, verlaengern, zusammenfassen,
   type Plan, type Zustand,
@@ -101,7 +101,9 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
   const [vollbild, setVollbild] = useState(false);
   const buehne = useRef<HTMLDivElement>(null);
   const ruhig = useReduzierteBewegung();
-  const mikro = useMikrofon(cfg?.mikrofonId ?? null);
+  const mikro = useMikrofon(cfg?.mikrofonId ?? null, {
+    band: cfg?.rauschfilter.band ?? "sprache", browser: cfg?.rauschfilter.browser ?? false,
+  });
   // ?probe: Prüfen ohne Mikrofon (fester leiser Pegel, Taste L = laut/leise)
   const [probe, setProbe] = useState<null | { laut: boolean }>(null);
   useEffect(() => {
@@ -125,14 +127,16 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
   const stil = STILE[cfg?.stil ?? "svg"];
 
   // Der Takt: messen, Automat weiterschalten, Kalibrierung sammeln
-  const stand = useRef({ plan, szene, kalib });
-  stand.current = { plan, szene, kalib };
+  const stand = useRef({ plan, szene, kalib, grundrauschen: true });
+  stand.current = { plan, szene, kalib, grundrauschen: cfg?.rauschfilter.grundrauschen ?? true };
   useEffect(() => {
     if (mikro.status !== "an" && !probe) return;
     const id = setInterval(() => {
       const t = Date.now();
       const pr = probeRef.current;
-      const w = pr ? { roh: pr.laut ? 85 : 25, glatt: pr.laut ? 85 : 25 } : mikro.messen(t);
+      const gemessen = pr ? { roh: pr.laut ? 85 : 25, glatt: pr.laut ? 85 : 25, boden: 25 } : mikro.messen(t);
+      // Grundrauschen abziehen: Stille steht dann bei PEGEL_BASIS
+      const w = gemessen && stand.current.grundrauschen ? { ...gemessen, glatt: relativ(gemessen.glatt, gemessen.boden) } : gemessen;
       setJetzt(t);
       if (!w) return;
       setPegel(w.glatt);
@@ -184,6 +188,17 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
     // z nur lesen, wenn der Zähler steigt
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [zaehler, buchSchluessel, szene.id]);
+
+  // Filter geändert: Mikrofon mit der neuen Kette neu starten
+  const filterSchluessel = cfg ? `${cfg.rauschfilter.band}|${cfg.rauschfilter.browser}` : "";
+  const filterVorher = useRef(filterSchluessel);
+  useEffect(() => {
+    if (filterVorher.current === filterSchluessel) return;
+    filterVorher.current = filterSchluessel;
+    if (mikro.status === "an") mikro.starten();
+    // nur auf die Filterwahl reagieren
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filterSchluessel]);
 
   const laufend = !!z && z.lage !== "fertig";
   useEffect(() => {

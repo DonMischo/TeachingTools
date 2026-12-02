@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { api } from "@/lib/api";
 import type { Zusammenfassung } from "@/lib/ruhesafari/logik";
-import type { Szene } from "@/lib/ruhesafari/typen";
+import { SELTENHEIT_ZEICHEN, type Szene } from "@/lib/ruhesafari/typen";
 import type { StilDef } from "./stile/typen";
 
 export function Abschluss({ zus, szene, stil, punkte, onNochmal, onZurueck }: {
@@ -46,7 +46,7 @@ export function Abschluss({ zus, szene, stil, punkte, onNochmal, onZurueck }: {
         <div className="flex flex-wrap justify-center gap-y-3">
           {zeile(zus.ruheMinuten, "ruhige Minuten")}
           {zeile(zus.tiere.length, zus.tiere.length === 1 ? "Tier gesehen" : "Tiere gesehen")}
-          {zeile(zus.selten.length, "seltene")}
+          {zeile(zus.selten.length, zus.episch.length ? `seltene, davon ${zus.episch.length} episch` : "seltene")}
           {zeile(`${zus.laengsteSerieMinuten} min`, "längste Ruhe am Stück")}
         </div>
         {zus.tiere.length > 0 && (
@@ -54,7 +54,7 @@ export function Abschluss({ zus, szene, stil, punkte, onNochmal, onZurueck }: {
             {zus.tiere.map(id => (
               <li key={id} className="flex flex-col items-center text-xs gap-1 rounded-xl bg-white/10 p-2">
                 <stil.TierBild szene={szene.id} tier={id} groesse={56} />
-                <span>{name(id)}{zus.selten.includes(id) ? " ✨" : ""}</span>
+                <span>{name(id)} {SELTENHEIT_ZEICHEN[szene.tiere.find(t => t.id === id)?.seltenheit ?? "haeufig"]}</span>
               </li>
             ))}
           </ul>

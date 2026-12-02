@@ -41,7 +41,7 @@ export function standard(): Einstellungen {
     ersteTierMinS: 10,
     ersteTierMaxS: 20,
     tierAbstandS: 300,
-    selteneChance: 0.12,
+    chancen: { ungewoehnlich: 0.25, selten: 0.08, episch: 0.02 },
     zuLaut: "pause",
     nachsicht: { an: false, anzahl: 2, fensterMin: 5 },
     zeitModus: "uhr",
@@ -54,6 +54,7 @@ export function standard(): Einstellungen {
     beamerModus: true,
     startInMin: 0,
     mikrofonId: null,
+    rauschfilter: { band: "sprache", grundrauschen: true, browser: false },
     tt: { erfolge: false, verlauf: false, punkte: { an: false, abMinuten: 20, punkte: 5 } },
   };
 }
@@ -120,7 +121,16 @@ export function bereinigen(roh: unknown): Einstellungen {
     ersteTierMinS: ersteMin,
     ersteTierMaxS: zahl(o.ersteTierMaxS, s.ersteTierMaxS, ersteMin, 900),
     tierAbstandS: zahl(o.tierAbstandS, s.tierAbstandS, 10, 1800),
-    selteneChance: zahl(o.selteneChance, s.selteneChance, 0, 1),
+    chancen: (() => {
+      const c = obj(o.chancen);
+      // ältere Dateien kannten nur »selteneChance«
+      const alt = typeof o.selteneChance === "number" ? o.selteneChance : undefined;
+      return {
+        ungewoehnlich: zahl(c.ungewoehnlich, s.chancen.ungewoehnlich, 0, 0.6),
+        selten: zahl(c.selten ?? alt, s.chancen.selten, 0, 0.3),
+        episch: zahl(c.episch, s.chancen.episch, 0, 0.1),
+      };
+    })(),
     zuLaut: eins(o.zuLaut, ["weglaufen", "pause"] as const, s.zuLaut),
     nachsicht: {
       an: ja(nachsicht.an, s.nachsicht.an),
@@ -137,6 +147,14 @@ export function bereinigen(roh: unknown): Einstellungen {
     beamerModus: ja(o.beamerModus, s.beamerModus),
     startInMin: zahl(o.startInMin, s.startInMin, 0, 60),
     mikrofonId: typeof o.mikrofonId === "string" ? o.mikrofonId : null,
+    rauschfilter: (() => {
+      const r = obj(o.rauschfilter);
+      return {
+        band: eins(r.band, ["aus", "brummen", "sprache"] as const, s.rauschfilter.band),
+        grundrauschen: ja(r.grundrauschen, s.rauschfilter.grundrauschen),
+        browser: ja(r.browser, s.rauschfilter.browser),
+      };
+    })(),
     tt: {
       erfolge: ja(tt.erfolge, s.tt.erfolge),
       verlauf: ja(tt.verlauf, s.tt.verlauf),

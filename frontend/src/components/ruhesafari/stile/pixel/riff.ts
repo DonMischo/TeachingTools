@@ -7,6 +7,7 @@ const PAL = {
   o: "#f47a1f", w: "#ffffff", k: "#111111", b: "#2f63d8", B: "#14234f", y: "#ffd23a",
   r: "#e9573f", R: "#b83a26", P: "#ffc29a", p: "#f6b8e2", q: "#e77fc0", g: "#8cae5a",
   n: "#7b5a2e", N: "#94703a", s: "#f2c230", S: "#d99a16", m: "#2d4566", M: "#d6e3ef",
+  e: "#6e8a3a", E: "#c9d46a",
 };
 
 const KORALLE = [
@@ -69,6 +70,22 @@ export const RIFF_PIXEL: PixelSzene = {
   vordergrund,
   wolke: "#4a5a6a",
   tiere: {
+    einsiedlerkrebs: [
+      "..PPP.....",
+      ".PNNPP.k.k",
+      "PPNPPPrrrr",
+      "PPPPPrrrrr",
+      ".PPPrrrr..",
+      "....r.r.r.",
+    ],
+    muraene: [
+      "...........eeee.",
+      "..........eekeee",
+      ".........eeEe.ee",
+      "....eeEeeee.....",
+      "eeeeEe..........",
+      "Ee..............",
+    ],
     clownfisch: [
       "....oo....",
       "o..wooow..",

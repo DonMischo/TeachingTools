@@ -212,6 +212,35 @@ const Waldkauz = () => (
   </g>
 );
 
+const Rotkehlchen = () => (
+  <g>
+    <path d="M44 100 l-2 -8 M52 100 l1 -8" stroke="#6a4a3a" strokeWidth="2.4" strokeLinecap="round" />
+    <path d="M26 74 L10 70 L14 80 Z" fill="#7a6248" />
+    <ellipse cx="46" cy="78" rx="22" ry="16" fill="#8a7052" />
+    <ellipse cx="56" cy="80" rx="13" ry="12" fill="#e8743a" />
+    <ellipse cx="50" cy="88" rx="12" ry="6" fill="#f2ece0" />
+    <circle cx="62" cy="62" r="11" fill="#8a7052" />
+    <path d="M58 64 Q64 76 70 68 Q70 60 66 58 Z" fill="#e8743a" />
+    <path d="M72 62 L80 63 L72 66 Z" fill="#3a2a1c" />
+    <circle cx="66" cy="59" r="2" fill="#111" />
+  </g>
+);
+
+const Wildschwein = () => (
+  <g>
+    <path d="M14 66 Q8 70 10 76" stroke="#3a2e26" strokeWidth="2" fill="none" />
+    <path d="M28 78 L26 98 M60 78 L62 98" stroke="#3a2e26" strokeWidth="6" strokeLinecap="round" />
+    <path d="M36 80 L36 98 M52 80 L53 98" stroke="#4a3c30" strokeWidth="6" strokeLinecap="round" />
+    <ellipse cx="44" cy="68" rx="28" ry="17" fill="#5a4838" />
+    <path d="M22 56 Q44 44 66 54" stroke="#3a2e26" strokeWidth="5" fill="none" strokeLinecap="round" />
+    <path d="M62 56 Q82 58 96 78 Q90 86 78 84 Q66 80 60 72 Z" fill="#5a4838" />
+    <ellipse cx="94" cy="80" rx="4" ry="5" fill="#7a6656" />
+    <path d="M86 80 Q92 74 92 70" stroke="#f3ecd8" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+    <path d="M66 56 L66 46 L72 54 Z" fill="#3a2e26" />
+    <circle cx="76" cy="64" r="1.6" fill="#111" />
+  </g>
+);
+
 export const WALD_SVG: SvgSzene = {
   himmel: { tag: ["#a6d6f0", "#eaf4d8"], nacht: ["#0d1530", "#2a3456"] },
   bogen: { rand: 520, scheitel: 110 },
@@ -219,6 +248,7 @@ export const WALD_SVG: SvgSzene = {
   Vordergrund,
   wolke: "#6d7480",
   tiere: {
+    rotkehlchen: Rotkehlchen, wildschwein: Wildschwein,
     reh: Reh, fuchs: Fuchs, eichhoernchen: Eichhoernchen, igel: Igel,
     hase: Hase, dachs: Dachs, luchs: Luchs, waldkauz: Waldkauz,
   },
