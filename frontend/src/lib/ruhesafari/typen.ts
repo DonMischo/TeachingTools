@@ -81,6 +81,8 @@ export interface Einstellungen {
   version: 1;
   szene: string;
   stil: Stil;
+  /** Pixel-Stil: 1 = grob (160 × 90), 2 = mittel, 4 = fein (640 × 360) */
+  pixelStufe: 1 | 2 | 4;
   /** Dauer der Stillarbeit ohne Phasen; null = ohne Zeitlimit */
   minuten: number | null;
   ziel: Ziel;

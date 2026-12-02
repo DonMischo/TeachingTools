@@ -303,7 +303,7 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
       onZuruecksetzen={() => { speichereSammlung(buchSchluessel, {}); setBuch({}); }} />
   );
   const pegelInSzene = z && cfg.pegelAnzeige && z.lage !== "fertig" && (
-    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[min(40%,26rem)] rounded-full bg-black/35 p-1.5 backdrop-blur-sm pointer-events-none">
+    <div className="absolute bottom-[4.5rem] left-1/2 -translate-x-1/2 w-[min(40%,26rem)] rounded-full bg-black/35 p-1.5 backdrop-blur-sm pointer-events-none">
       <Pegelmesser pegel={pegelJetzt == null ? null : pegelJetzt + cfg.empfindlichkeit} grenze={grenzeJetzt} hell />
     </div>
   );
@@ -341,7 +341,7 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
     const mikroFehler = !probe && mikro.status in MIKRO_MELDUNG ? MIKRO_MELDUNG[mikro.status as keyof typeof MIKRO_MELDUNG] : null;
     return (
       <div className="absolute inset-0 overflow-hidden" onMouseMove={bewegt}>
-        <stil.Buehne szene={szene} tiere={z?.tiere ?? []} geflohen={z?.geflohen ?? []} trueb={trueb} nacht={cfg.nacht} himmel={himmel} ruhig={ruhig} />
+        <stil.Buehne szene={szene} tiere={z?.tiere ?? []} geflohen={z?.geflohen ?? []} trueb={trueb} nacht={cfg.nacht} himmel={himmel} ruhig={ruhig} aufloesung={cfg.pixelStufe} />
         {zeitAnzeigen}
         <div className={`card absolute bottom-3 right-20 z-40 p-2 flex flex-wrap items-center gap-2 text-sm shadow-xl max-w-[calc(100%-6rem)] transition-opacity duration-700 ${knoepfe || !z ? "opacity-100" : "opacity-0 hover:opacity-100"}`}
           aria-label="Ruhe-Safari steuern">
@@ -403,7 +403,7 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
       ) : (
         <div ref={buehne} onMouseMove={bewegt} onClick={bewegt}
           className={`relative w-full overflow-hidden bg-black ${vollbild ? "h-screen" : "aspect-video rounded-2xl"} ${knoepfe ? "" : "cursor-none"}`}>
-          <stil.Buehne szene={szene} tiere={z.tiere} geflohen={z.geflohen} trueb={trueb} nacht={cfg.nacht} himmel={himmel} ruhig={ruhig} />
+          <stil.Buehne szene={szene} tiere={z.tiere} geflohen={z.geflohen} trueb={trueb} nacht={cfg.nacht} himmel={himmel} ruhig={ruhig} aufloesung={cfg.pixelStufe} />
           {zeitAnzeigen}
           {cfg.digitaleZeit && rest != null && (
             <span className={`absolute top-4 right-4 text-white/80 text-lg tabular-nums drop-shadow transition-opacity ${knoepfe ? "opacity-0" : "opacity-100"}`}>{mmss(rest)}</span>

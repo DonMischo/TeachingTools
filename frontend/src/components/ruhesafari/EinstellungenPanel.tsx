@@ -136,6 +136,15 @@ export function EinstellungenPanel({ cfg, aendern, onTon }: { cfg: Einstellungen
         </Zeile>
         <Zeile titel="Darstellung">
           <Wahl wert={cfg.stil} onChange={v => setze("stil", v)} optionen={[["svg", "Vektor"], ["pixel", "Pixel"]]} />
+          {cfg.stil === "pixel" && (
+            <div className="flex flex-wrap items-center gap-1.5 text-sm">
+              <span className="text-muted">Pixel-Auflösung:</span>
+              {([[1, "grob"], [2, "mittel"], [4, "fein"]] as const).map(([f, text]) => (
+                <button key={f} type="button" aria-pressed={cfg.pixelStufe === f} className={`chip ${cfg.pixelStufe === f ? "chip-on" : ""}`}
+                  onClick={() => setze("pixelStufe", f)}>{text}</button>
+              ))}
+            </div>
+          )}
           <Schalter an={cfg.nacht} onChange={v => setze("nacht", v)}>Nachtvariante</Schalter>
           <Schalter an={cfg.sammlung} onChange={v => setze("sammlung", v)}>Tiersammlung zeigen</Schalter>
           <Schalter an={cfg.pegelAnzeige} onChange={v => setze("pegelAnzeige", v)}>Lautstärke mit Grenze in der Szene zeigen</Schalter>

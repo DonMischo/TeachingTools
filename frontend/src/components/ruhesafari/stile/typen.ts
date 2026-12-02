@@ -18,6 +18,8 @@ export interface BuehnenProps {
   himmel: number | null;
   /** prefers-reduced-motion: keine Bewegung außer dem Nötigsten */
   ruhig: boolean;
+  /** Pixel-Stil: Bild 1-, 2- oder 4-fach per Scale2x (andere Stile ignorieren es) */
+  aufloesung?: 1 | 2 | 4;
 }
 
 export interface StilDef {

@@ -10,6 +10,7 @@ import type { Sichtung } from "@/lib/ruhesafari/typen";
 import type { BuehnenProps, StilDef } from "../typen";
 import { PB, PH, type Palette, type PixelSzene } from "./typen";
 import { kreis, mische, verlauf } from "./werkzeug";
+import { hochskalieren } from "./scale2x";
 import { SAVANNE_PIXEL } from "./savanne";
 import { RIFF_PIXEL } from "./riff";
 import { WALD_PIXEL } from "./wald";
@@ -91,9 +92,23 @@ function PixelBuehne(props: BuehnenProps) {
   const flucht = useRef(new Map<number, number>());
 
   useEffect(() => {
+    // Gezeichnet wird auf 160 × 90 Pixel; die sichtbare Fläche bekommt das Bild
+    // per Scale2x verdoppelt (Treppen geglättet, keine neuen Farben).
     const c = leinwand.current;
-    const ctx = c?.getContext("2d");
-    if (!c || !ctx) return;
+    const sicht = c?.getContext("2d");
+    const roh = document.createElement("canvas");
+    roh.width = PB;
+    roh.height = PH;
+    const ctx = roh.getContext("2d", { willReadFrequently: true });
+    if (!c || !ctx || !sicht) return;
+    const zeigen = () => {
+      const f = aktuell.current.aufloesung ?? 4;
+      if (c.width !== PB * f) { c.width = PB * f; c.height = PH * f; }
+      const daten = ctx.getImageData(0, 0, PB, PH);
+      if (f === 1) { sicht.putImageData(daten, 0, 0); return; }
+      const gross = hochskalieren(new Uint32Array(daten.data.buffer), PB, PH, f);
+      sicht.putImageData(new ImageData(new Uint8ClampedArray(gross.buffer as ArrayBuffer), PB * f, PH * f), 0, 0);
+    };
     let land: { key: string; bild: HTMLCanvasElement } | null = null;
     let laeuft = true;
     let zuletzt = 0;
@@ -211,7 +226,7 @@ function PixelBuehne(props: BuehnenProps) {
 
     const runde = (t: number) => {
       if (!laeuft) return;
-      if (t - zuletzt > 80) { zuletzt = t; zeichne(t); }
+      if (t - zuletzt > 80) { zuletzt = t; zeichne(t); zeigen(); }
       requestAnimationFrame(runde);
     };
     requestAnimationFrame(runde);
