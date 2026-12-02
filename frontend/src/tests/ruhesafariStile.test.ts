@@ -4,11 +4,13 @@ import { STILE } from "@/components/ruhesafari/stile";
 import { PIXEL_SAETZE } from "@/components/ruhesafari/stile/pixel";
 
 describe("Ruhe-Safari: Szenen und Stile", () => {
-  it("jede Szene hat 10 Tiere: 5 häufig, 3 ungewöhnlich, 1 selten, 1 episch – mit gültigem Ort", () => {
+  it("jede Szene hat 5 häufige, 3 ungewöhnliche, 1 seltenes, 1 episches Tier je Zehnerreihe – mit gültigem Ort", () => {
     expect(SZENEN.map(s => s.id)).toEqual(["savanne", "riff", "wald", "arktis", "dschungel", "urzeit", "fantasie"]);
     for (const s of SZENEN) {
       const zahl = (st: string) => s.tiere.filter(t => t.seltenheit === st).length;
-      expect([zahl("haeufig"), zahl("ungewoehnlich"), zahl("selten"), zahl("episch")], s.id).toEqual([5, 3, 1, 1]);
+      const reihen = s.tiere.length / 10;
+      expect(Number.isInteger(reihen), s.id).toBe(true);
+      expect([zahl("haeufig"), zahl("ungewoehnlich"), zahl("selten"), zahl("episch")], s.id).toEqual([5, 3, 1, 1].map(n => n * reihen));
       expect(new Set(s.tiere.map(t => t.id)).size).toBe(s.tiere.length);
       for (const t of s.tiere) {
         for (const [a, b] of [t.ort.x, t.ort.y]) {

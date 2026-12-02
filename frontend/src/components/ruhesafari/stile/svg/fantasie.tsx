@@ -225,6 +225,142 @@ const Drache = () => (
   </g>
 );
 
+const Kobold = () => (
+  <g>
+    <path d="M40 98 h8 M54 98 h8" stroke="#5a3a2a" strokeWidth="4" strokeLinecap="round" />
+    <path d="M38 96 L40 74 L62 74 L64 96 Z" fill="#a8845a" />
+    <path d="M44 82 h14" stroke="#7a5a3a" strokeWidth="2" />
+    <ellipse cx="51" cy="64" rx="13" ry="12" fill="#8ac87a" />
+    <path d="M36 60 L26 54 L38 66 Z M66 60 L76 54 L64 66 Z" fill="#8ac87a" />
+    <path d="M36 56 Q50 6 66 56 Z" fill="#e2585e" />
+    <circle cx="52" cy="14" r="3" fill="#f2d45a" />
+    <circle cx="46" cy="64" r="2" fill="#222" /><circle cx="56" cy="64" r="2" fill="#222" />
+    <path d="M46 71 Q51 74 56 71" stroke="#3a5a2a" strokeWidth="1.6" fill="none" />
+    <ellipse cx="51" cy="67" rx="2.4" ry="2" fill="#6aa85a" />
+  </g>
+);
+
+const Feendrache = () => (
+  <g>
+    <path d="M20 74 Q8 70 4 78 Q12 76 18 80" stroke="#c8a0f0" strokeWidth="3" fill="none" strokeLinecap="round" />
+    <g fill="#c8f0ff" opacity="0.8">
+      <path d="M44 66 Q30 40 20 52 Q24 64 44 70 Z" /><path d="M54 66 Q68 40 78 52 Q74 64 54 70 Z" />
+    </g>
+    <ellipse cx="44" cy="76" rx="20" ry="8" fill="#c8a0f0" />
+    <path d="M60 72 Q70 62 80 66 Q84 72 76 76 Z" fill="#c8a0f0" />
+    <circle cx="74" cy="68" r="1.6" fill="#222" />
+    <path d="M70 62 L68 56 M74 62 L76 56" stroke="#f2d45a" strokeWidth="1.8" strokeLinecap="round" />
+    <g fill="#ffd34a"><circle cx="86" cy="70" r="1.6" /><circle cx="91" cy="66" r="1.1" /><circle cx="90" cy="74" r="1" /></g>
+  </g>
+);
+
+const Laternenfrosch = () => (
+  <g>
+    <path d="M24 96 Q16 84 28 80 L34 92 Z M76 96 Q84 84 72 80 L66 92 Z" fill="#5aa04a" />
+    <ellipse cx="50" cy="84" rx="24" ry="13" fill="#6ab45a" />
+    <circle cx="50" cy="92" r="9" fill="#ffe27a" opacity="0.5" />
+    <circle cx="50" cy="91" r="6" fill="#ffe27a" />
+    <circle cx="38" cy="73" r="7" fill="#6ab45a" /><circle cx="62" cy="73" r="7" fill="#6ab45a" />
+    <circle cx="38" cy="72" r="3.4" fill="#222" /><circle cx="62" cy="72" r="3.4" fill="#222" />
+    <circle cx="39" cy="71" r="1" fill="#fff" /><circle cx="63" cy="71" r="1" fill="#fff" />
+  </g>
+);
+
+const Wolkenschaf = () => (
+  <g>
+    <g fill="#ffffff">
+      <circle cx="32" cy="74" r="14" /><circle cx="48" cy="66" r="16" /><circle cx="64" cy="74" r="14" /><circle cx="48" cy="80" r="14" />
+    </g>
+    <ellipse cx="74" cy="68" rx="10" ry="9" fill="#6a6478" />
+    <ellipse cx="68" cy="62" rx="4" ry="2.4" fill="#6a6478" />
+    <circle cx="77" cy="66" r="1.6" fill="#fff" />
+    <path d="M40 92 l0 6 M56 92 l0 6" stroke="#6a6478" strokeWidth="3" strokeLinecap="round" />
+    <circle cx="40" cy="64" r="5" fill="#eef2ff" />
+  </g>
+);
+
+const Moosling = () => (
+  <g>
+    <path d="M18 98 Q18 66 50 64 Q82 66 82 98 Z" fill="#5a9a4a" />
+    <g fill="#7ac46a"><circle cx="30" cy="84" r="6" /><circle cx="50" cy="72" r="7" /><circle cx="68" cy="82" r="6" /><circle cx="40" cy="92" r="5" /></g>
+    <path d="M30 66 Q24 52 34 50 Q36 60 36 66 Z M70 66 Q76 52 66 50 Q64 60 64 66 Z" fill="#8ad07a" />
+    <circle cx="42" cy="82" r="3.4" fill="#fff" /><circle cx="58" cy="82" r="3.4" fill="#fff" />
+    <circle cx="43" cy="83" r="1.8" fill="#222" /><circle cx="59" cy="83" r="1.8" fill="#222" />
+    <circle cx="62" cy="68" r="2.2" fill="#f7a1b0" />
+  </g>
+);
+
+const Elwedritsche = () => (
+  <g>
+    <path d="M44 100 l-2 -8 M54 100 l1 -8" stroke="#e8a23a" strokeWidth="3" strokeLinecap="round" />
+    <path d="M28 76 L12 68 L16 82 Z" fill="#7a5a3a" />
+    <ellipse cx="48" cy="80" rx="22" ry="14" fill="#a8845a" />
+    <path d="M34 76 Q48 66 62 76 Q48 84 34 76 Z" fill="#7a5a3a" />
+    <circle cx="64" cy="60" r="10" fill="#a8845a" />
+    <path d="M72 60 Q86 60 88 66 Q80 70 72 66 Z" fill="#e8a23a" />
+    <circle cx="66" cy="57" r="1.8" fill="#111" />
+    <path d="M60 52 Q56 40 50 36 M56 44 L50 44 M66 51 Q70 38 78 34 M70 42 L76 42" stroke="#c9b48e" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+  </g>
+);
+
+const Basilisk = () => (
+  <g>
+    <path d="M28 86 Q12 90 4 80 Q14 84 22 80" stroke="#3a8a5a" strokeWidth="6" fill="none" strokeLinecap="round" />
+    <path d="M34 92 L32 98 M60 92 L62 98" stroke="#2a6a42" strokeWidth="5" strokeLinecap="round" />
+    <ellipse cx="46" cy="84" rx="22" ry="10" fill="#4ab07a" />
+    <path d="M28 76 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6" stroke="#e2585e" strokeWidth="2.4" fill="none" />
+    <path d="M62 80 Q72 62 84 66 Q92 72 86 80 Q76 84 66 86 Z" fill="#4ab07a" />
+    <path d="M74 62 L76 54 L79 60 L82 52 L84 60 L87 55 L86 64 Z" fill="#f2d45a" />
+    <circle cx="80" cy="70" r="2.2" fill="#f2d45a" /><circle cx="80" cy="70" r="1" fill="#111" />
+    <path d="M86 76 l6 1" stroke="#c43a3a" strokeWidth="1.4" />
+  </g>
+);
+
+const Gartenschildkroete = () => (
+  <g>
+    <path d="M18 90 Q10 96 6 98 M76 90 Q84 96 86 98" stroke="#8aa86a" strokeWidth="8" strokeLinecap="round" />
+    <ellipse cx="86" cy="84" rx="10" ry="8" fill="#9ab87a" />
+    <circle cx="90" cy="81" r="1.8" fill="#222" />
+    <path d="M14 92 Q16 60 48 58 Q80 60 82 92 Z" fill="#8a6a46" />
+    <path d="M24 86 Q48 76 72 86" stroke="#6a4e34" strokeWidth="2" fill="none" />
+    <ellipse cx="48" cy="60" rx="30" ry="6" fill="#6ab45a" />
+    <rect x="44" y="34" width="5" height="24" fill="#7a5a3a" />
+    <circle cx="46" cy="30" r="12" fill="#4a9a4a" /><circle cx="38" cy="36" r="7" fill="#5aa85a" />
+    <g fill="#ffffff"><circle cx="30" cy="56" r="2" /><circle cx="62" cy="55" r="2" /></g>
+    <g fill="#e2585e"><circle cx="30" cy="56" r="0.9" /><circle cx="62" cy="55" r="0.9" /><circle cx="52" cy="28" r="2" /></g>
+  </g>
+);
+
+const Sternenhirsch = () => (
+  <g>
+    <path d="M30 64 L28 98 M60 64 L62 98" stroke="#3a3a7a" strokeWidth="4" strokeLinecap="round" />
+    <path d="M36 66 L36 98 M54 66 L55 98" stroke="#4a4a9a" strokeWidth="4" strokeLinecap="round" />
+    <ellipse cx="45" cy="58" rx="24" ry="13" fill="#5a5ab0" />
+    <path d="M60 52 L70 30 L78 32 L72 58 Z" fill="#5a5ab0" />
+    <path d="M70 28 Q82 22 90 32 Q88 37 80 37 Q72 35 70 28 Z" fill="#5a5ab0" />
+    <circle cx="79" cy="29" r="1.6" fill="#fff6a8" />
+    <g stroke="#bff0ff" strokeWidth="2.6" fill="none" strokeLinecap="round">
+      <path d="M72 26 Q66 12 58 6 M66 16 L60 18 M62 10 L66 4" /><path d="M76 25 Q80 10 90 4 M82 14 L88 14 M86 7 L84 1" />
+    </g>
+    <g fill="#fff6a8" className="rs-stern">
+      {[[30, 54], [40, 50], [50, 56], [36, 62], [58, 52], [66, 42]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="1.6" />)}
+    </g>
+    <path d="M30 54 L40 50 L50 56 L58 52" stroke="#fff6a8" strokeWidth="0.8" opacity="0.6" fill="none" />
+  </g>
+);
+
+const Himmelswal = () => (
+  <g>
+    <path d="M4 66 Q0 52 12 56 Q16 60 18 66 Q10 70 4 66 Z" fill="#7ab4e0" />
+    <path d="M14 66 Q30 44 64 46 Q92 48 98 66 Q92 82 60 84 Q30 84 14 66 Z" fill="#8ac4ec" />
+    <path d="M30 74 Q60 90 94 70 Q88 82 60 84 Q36 84 30 74 Z" fill="#eef6ff" />
+    <path d="M40 78 l4 4 M50 80 l3 4 M60 80 l2 4 M70 78 l1 4" stroke="#c4dcf0" strokeWidth="1.4" />
+    <path d="M50 70 Q44 80 50 86 Q54 78 56 72 Z" fill="#7ab4e0" />
+    <circle cx="84" cy="62" r="2.2" fill="#2a3a5a" />
+    <g fill="#ffffff" opacity="0.8"><circle cx="70" cy="36" r="4" /><circle cx="76" cy="30" r="3" /><circle cx="66" cy="28" r="2.4" /></g>
+  </g>
+);
+
 export const FANTASIE_SVG: SvgSzene = {
   himmel: { tag: ["#b8c8f8", "#fbe4f2"], nacht: ["#120a30", "#3a2060"] },
   bogen: { rand: 520, scheitel: 120 },
@@ -234,5 +370,7 @@ export const FANTASIE_SVG: SvgSzene = {
   tiere: {
     irrlicht: Irrlicht, fee: Fee, pilzwichtel: Pilzwichtel, mondhase: Mondhase, kristallschnecke: Kristallschnecke,
     einhorn: Einhorn, greif: Greif, wolpertinger: Wolpertinger, phoenix: Phoenix, drache: Drache,
+    kobold: Kobold, feendrache: Feendrache, laternenfrosch: Laternenfrosch, wolkenschaf: Wolkenschaf, moosling: Moosling,
+    elwedritsche: Elwedritsche, basilisk: Basilisk, gartenschildkroete: Gartenschildkroete, sternenhirsch: Sternenhirsch, himmelswal: Himmelswal,
   },
 };
