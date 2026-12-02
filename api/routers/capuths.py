@@ -14,6 +14,7 @@ import logging
 import math
 import random
 import re
+import shutil
 import time
 import zipfile
 from datetime import datetime, timezone
@@ -996,6 +997,10 @@ def delete_caputh(
         db.delete(s)
     db.delete(caputh)
     db.commit()
+    # Hochgeladene Bilder (Fragenbilder, Szenen-Bilder) liegen unter
+    # data/quizzes/<id>/ und gehören nur diesem Quiz. Der Pfad wird hier
+    # berechnet, nicht aus asset_path gelesen — so zeigt er nie woandershin.
+    shutil.rmtree(QUIZ_DATA_ROOT / str(quiz_id), ignore_errors=True)
 
 
 # ---------------------------------------------------------------------------

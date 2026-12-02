@@ -187,6 +187,22 @@ class TestCRUD:
         r2 = client.get(f"/api/capuths/{uploaded['id']}")
         assert r2.status_code == 404
 
+    def test_delete_entfernt_die_hochgeladenen_bilder(self, client, teacher_token, uploaded, tmp_path, monkeypatch):
+        """Fragen- und Szenenbilder liegen unter data/quizzes/<id>/ — sie gehen mit,
+        die Bilder eines anderen Quiz bleiben."""
+        import api.routers.capuths as caputh_router
+        monkeypatch.setattr(caputh_router, "QUIZ_DATA_ROOT", tmp_path)
+        eigen = tmp_path / str(uploaded["id"]) / "gfx"
+        eigen.mkdir(parents=True)
+        (eigen / "zelle.png").write_bytes(b"png")
+        fremd = tmp_path / str(uploaded["id"] + 1) / "gfx"
+        fremd.mkdir(parents=True)
+        (fremd / "auge.png").write_bytes(b"png")
+        r = client.delete(f"/api/capuths/{uploaded['id']}", headers={"Authorization": f"Bearer {teacher_token}"})
+        assert r.status_code == 204
+        assert not (tmp_path / str(uploaded["id"])).exists()
+        assert (fremd / "auge.png").exists()
+
     def test_delete_requires_auth(self, client, uploaded):
         # The upload fixture logged in via cookie — clear it so this request
         # is genuinely unauthenticated (shared TestClient cookie jar).
