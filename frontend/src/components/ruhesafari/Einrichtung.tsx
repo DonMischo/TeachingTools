@@ -83,7 +83,7 @@ function PhasenEditor({ cfg, aendern }: { cfg: Einstellungen; aendern: Aendern }
   );
 }
 
-export function Einrichtung({ cfg, aendern, stil, mikro, pegel, grenze, kalibriert, onKalibrieren, wahl, verlauf, onStart, onEinstellungen }: {
+export function Einrichtung({ cfg, aendern, stil, mikro, pegel, grenze, kalibriert, onKalibrieren, wahl, verlauf, onStart, onEinstellungen, onSammlung }: {
   cfg: Einstellungen;
   aendern: Aendern;
   stil: StilDef;
@@ -98,6 +98,7 @@ export function Einrichtung({ cfg, aendern, stil, mikro, pegel, grenze, kalibrie
   verlauf: VerlaufEintrag[];
   onStart: () => void;
   onEinstellungen: () => void;
+  onSammlung: () => void;
 }) {
   const eigeneDauer = cfg.minuten != null && !(DAUER_VORGABEN as readonly number[]).includes(cfg.minuten);
 
@@ -156,6 +157,7 @@ export function Einrichtung({ cfg, aendern, stil, mikro, pegel, grenze, kalibrie
         <div className="flex flex-wrap gap-2">
           <button type="button" className="btn-primary text-lg py-3 flex-1" onClick={onStart}>▶ Safari starten</button>
           <button type="button" className="btn-secondary" onClick={onEinstellungen}>⚙ Einstellungen</button>
+          <button type="button" className="btn-secondary" onClick={onSammlung}>📖 Tiersammlung</button>
         </div>
       </div>
 

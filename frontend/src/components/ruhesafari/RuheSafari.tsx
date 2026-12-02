@@ -28,6 +28,8 @@ import { STILE } from "./stile";
 import { MIKRO_MELDUNG, useMikrofon } from "./useMikrofon";
 import { MikrofonBlock, Pegelmesser } from "./Mikrofon";
 import { Schublade } from "@/components/sitzung/Schublade";
+import { Tiersammlung } from "./Tiersammlung";
+import { ladeSammlung, sammlungSchluessel, speichereSammlung, zaehle, type SammlungStand } from "@/lib/ruhesafari/sammlung";
 
 const TAKT_MS = 200;
 const KALIBRIER_MS = 10_000;
@@ -165,6 +167,24 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
     }
   }, [zus, cfg, szene.id, wahl]);
 
+  const [buchOffen, setBuchOffen] = useState(false);
+  const buchSchluessel = sammlungSchluessel(konto, wahl?.sitzung?.code);
+  const [buch, setBuch] = useState<SammlungStand>({});
+  useEffect(() => { setBuch(ladeSammlung(buchSchluessel)); }, [buchSchluessel]);
+  const gezaehlt = useRef(0);
+  const zaehler = z?.zaehler ?? 0;
+  useEffect(() => {
+    if (!z || zaehler <= gezaehlt.current) return;
+    const neu = [...z.tiere, ...z.geflohen].filter(t => t.nr > gezaehlt.current).map(t => t.tierId);
+    gezaehlt.current = zaehler;
+    if (neu.length === 0) return;
+    const stand = zaehle(ladeSammlung(buchSchluessel), szene.id, neu);
+    speichereSammlung(buchSchluessel, stand);
+    setBuch(stand);
+    // z nur lesen, wenn der Zähler steigt
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [zaehler, buchSchluessel, szene.id]);
+
   const laufend = !!z && z.lage !== "fertig";
   useEffect(() => {
     if (cfg && laufend) setPlan(plane(cfg));
@@ -175,6 +195,7 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
     if (mikro.status !== "an" && !probe) await mikro.starten();
     const p = plane(cfg);
     laufNr.current += 1;
+    gezaehlt.current = 0;
     setPlan(p);
     setZ(starten(p, Date.now(), Math.random, cfg.startInMin * 60_000));
     setOffen(false);
@@ -261,6 +282,11 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
       <EinstellungenPanel cfg={cfg} aendern={aendern} onTon={() => gong(cfg.endTon.lautstaerke)} />
     </Schublade>
   );
+  const tierbuch = buchOffen && (
+    <Tiersammlung stand={buch} heute={z?.gesehen ?? {}} szeneStart={szene.id} stil={stil} klasse={wahl?.sitzung?.scope_label}
+      onClose={() => setBuchOffen(false)}
+      onZuruecksetzen={() => { speichereSammlung(buchSchluessel, {}); setBuch({}); }} />
+  );
   const pegelInSzene = z && cfg.pegelAnzeige && z.lage !== "fertig" && (
     <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[min(40%,26rem)] rounded-full bg-black/35 p-1.5 backdrop-blur-sm pointer-events-none">
       <Pegelmesser pegel={pegelJetzt == null ? null : pegelJetzt + cfg.empfindlichkeit} grenze={grenzeJetzt} hell />
@@ -288,9 +314,9 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
       )}
       {pegelInSzene}
       {cfg.sammlung && (
-        <div className="absolute bottom-3 left-3">
+        <button type="button" className="absolute bottom-3 left-3 block" onClick={() => setBuchOffen(true)} title="Tiersammlung öffnen">
           <Sammlung szene={szene} gesehen={z.gesehen} stil={stil} groesse={vollbild ? 56 : 40} />
-        </div>
+        </button>
       )}
     </>
   );
@@ -318,6 +344,7 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
                 <option value="phasen">Phasen ({cfg.phasen.length})</option>
               </select>
               <button type="button" className="btn-primary text-sm py-1" onClick={los}>▶ Start</button>
+              <button type="button" className="btn-secondary text-sm py-1" onClick={() => setBuchOffen(true)} title="Tiersammlung">📖</button>
               <button type="button" className="btn-secondary text-sm py-1" onClick={() => setOffen(true)} title="Mikrofon, Ziele, Kalibrierung, Phasen, Stil …">⚙</button>
             </>
           ) : (
@@ -340,7 +367,7 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
             <Abschluss zus={zus} szene={szene} stil={stil} punkte={punkte} onNochmal={los} onZurueck={zurueck} />
           </div>
         )}
-        {schublade}
+        {schublade}{tierbuch}
       </div>
     );
   }
@@ -355,8 +382,8 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
         <>
           <Einrichtung cfg={cfg} aendern={aendern} stil={stil} mikro={mikro} pegel={pegelJetzt} grenze={grenzeJetzt}
             kalibriert={kalibriertRest} onKalibrieren={starteKalibrierung}
-            wahl={wahl} verlauf={verlauf} onStart={los} onEinstellungen={() => setOffen(true)} />
-          {schublade}
+            wahl={wahl} verlauf={verlauf} onStart={los} onEinstellungen={() => setOffen(true)} onSammlung={() => setBuchOffen(true)} />
+          {schublade}{tierbuch}
         </>
       ) : (
         <div ref={buehne} onMouseMove={bewegt} onClick={bewegt}
@@ -388,7 +415,7 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
           {zus && (
             <Abschluss zus={zus} szene={szene} stil={stil} punkte={punkte} onNochmal={los} onZurueck={zurueck} />
           )}
-          {schublade}
+          {schublade}{tierbuch}
         </div>
       )}
       {z && !probe && mikro.status !== "an" && mikro.status !== "fragt" && (
