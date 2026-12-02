@@ -17,6 +17,8 @@ export const WALD: Szene = {
       info: "Ein Igel hat etwa 6000 bis 8000 Stacheln." },
     { id: "hase", name: "Feldhase", seltenheit: "haeufig", ort: { x: [0.08, 0.92], y: [0.8, 0.94] }, groesse: 0.13, ruhe: "atmen",
       info: "Feldhasen schlagen Haken: Sie wechseln im vollen Lauf blitzschnell die Richtung." },
+    { id: "dachs", name: "Dachs", seltenheit: "haeufig", ort: { x: [0.1, 0.88], y: [0.84, 0.95] }, groesse: 0.12, ruhe: "schnuppern",
+      info: "Dachse graben riesige Baue mit vielen Gängen, die oft über Generationen bewohnt werden." },
     { id: "luchs", name: "Luchs", seltenheit: "selten", ort: { x: [0.1, 0.88], y: [0.76, 0.9] }, groesse: 0.2, ruhe: "atmen",
       info: "Selten! Die Haarpinsel an den Ohren helfen ihm vielleicht beim Hören." },
     // sitzt auf dem Ast des großen Baums links (Bild je Stil)

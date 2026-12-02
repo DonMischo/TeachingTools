@@ -2,13 +2,12 @@
 /** Vor dem Start: Szene, Zeit, Lautstärkeziel, Phasen, Mikrofon, Klasse. */
 import type { ReactNode } from "react";
 import { DAUER_VORGABEN } from "@/lib/ruhesafari/einstellungen";
-import { grenzeFuer, ZIEL_NAMEN } from "@/lib/ruhesafari/laut";
 import { SZENEN } from "@/lib/ruhesafari/szenen";
 import type { Einstellungen, Phase, Ziel } from "@/lib/ruhesafari/typen";
 import { ToolSessionList } from "@/components/ToolSessionList";
 import type { SitzungWahl } from "@/components/SitzungWahl";
 import type { StilDef } from "./stile/typen";
-import { MIKRO_MELDUNG, type Geraet, type MikroStatus } from "./useMikrofon";
+import { MikrofonBlock, type MikroSteuerung } from "./Mikrofon";
 
 type Aendern = (f: (e: Einstellungen) => Einstellungen) => void;
 
@@ -20,26 +19,6 @@ function Block({ titel, children }: { titel: string; children: ReactNode }) {
       <h2 className="text-sm font-bold uppercase tracking-wider text-muted">{titel}</h2>
       {children}
     </section>
-  );
-}
-
-function ZielWahl({ ziel, onChange }: { ziel: Ziel; onChange: (z: Ziel) => void }) {
-  const eigen = typeof ziel === "number";
-  return (
-    <div className="flex flex-wrap items-center gap-1.5">
-      {(["stumm", "einzel", "partner"] as const).map(z => (
-        <button key={z} type="button" className={`chip ${ziel === z ? "chip-on" : ""}`} aria-pressed={ziel === z} onClick={() => onChange(z)}>
-          {ZIEL_NAMEN[z]}
-        </button>
-      ))}
-      <button type="button" className={`chip ${eigen ? "chip-on" : ""}`} aria-pressed={eigen} onClick={() => onChange(eigen ? ziel : 55)}>Eigener Pegel</button>
-      {eigen && (
-        <label className="flex items-center gap-2 text-sm">
-          <input type="range" min={20} max={90} value={ziel} aria-label="Eigener Pegel" onChange={e => onChange(Number(e.target.value))} />
-          <span className="tabular-nums">{ziel}</span>
-        </label>
-      )}
-    </div>
   );
 }
 
@@ -104,24 +83,23 @@ function PhasenEditor({ cfg, aendern }: { cfg: Einstellungen; aendern: Aendern }
   );
 }
 
-export function Einrichtung({ cfg, aendern, stil, mikro, pegel, kalibriert, onKalibrieren, wahl, verlauf, onStart }: {
+export function Einrichtung({ cfg, aendern, stil, mikro, pegel, grenze, kalibriert, onKalibrieren, wahl, verlauf, onStart, onEinstellungen }: {
   cfg: Einstellungen;
   aendern: Aendern;
   stil: StilDef;
-  mikro: { status: MikroStatus; geraete: Geraet[]; starten: (id?: string | null) => void };
+  mikro: MikroSteuerung;
   /** geglätteter Pegel, solange das Mikrofon an ist */
   pegel: number | null;
+  grenze: number;
   /** Restsekunden der laufenden Kalibrierung, null = keine */
   kalibriert: number | null;
   onKalibrieren: () => void;
   wahl?: SitzungWahl;
   verlauf: VerlaufEintrag[];
   onStart: () => void;
+  onEinstellungen: () => void;
 }) {
-  const grenze = grenzeFuer(cfg.phasenAn ? cfg.phasen[0]?.ziel ?? cfg.ziel : cfg.ziel, cfg);
-  const fehler = mikro.status in MIKRO_MELDUNG ? MIKRO_MELDUNG[mikro.status as keyof typeof MIKRO_MELDUNG] : null;
   const eigeneDauer = cfg.minuten != null && !(DAUER_VORGABEN as readonly number[]).includes(cfg.minuten);
-  const anzeigePegel = pegel == null ? null : pegel + cfg.empfindlichkeit;
 
   return (
     <div className="grid gap-4 lg:grid-cols-[3fr_2fr]">
@@ -166,12 +144,6 @@ export function Einrichtung({ cfg, aendern, stil, mikro, pegel, kalibriert, onKa
           )}
         </Block>
 
-        {!cfg.phasenAn && (
-          <Block titel="Lautstärkeziel">
-            <ZielWahl ziel={cfg.ziel} onChange={z => aendern(c => ({ ...c, ziel: z }))} />
-          </Block>
-        )}
-
         <Block titel="Start">
           <div className="flex flex-wrap gap-1.5">
             {[0, 1, 2, 5].map(m => (
@@ -181,51 +153,17 @@ export function Einrichtung({ cfg, aendern, stil, mikro, pegel, kalibriert, onKa
           </div>
         </Block>
 
-        <button type="button" className="btn-primary text-lg py-3" onClick={onStart}>▶ Safari starten</button>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="btn-primary text-lg py-3 flex-1" onClick={onStart}>▶ Safari starten</button>
+          <button type="button" className="btn-secondary" onClick={onEinstellungen}>⚙ Einstellungen</button>
+        </div>
       </div>
 
       <div className="flex flex-col gap-4">
         <div className="card p-4 flex flex-col gap-3">
-          <Block titel="Mikrofon">
-            <p className="text-xs text-muted">Gemessen wird nur die Lautstärke, direkt in diesem Browser. Nichts wird aufgenommen, gespeichert oder verschickt.</p>
-            {fehler && <p className="text-sm text-bad" role="alert">{fehler}</p>}
-            {mikro.status !== "an"
-              ? <button type="button" className="btn-secondary self-start" disabled={mikro.status === "fragt"} onClick={() => mikro.starten()}>
-                  🎙 Mikrofon einschalten
-                </button>
-              : (
-                <>
-                  {mikro.geraete.length > 1 && (
-                    <select className="input py-1 text-sm" aria-label="Mikrofon wählen" value={cfg.mikrofonId ?? ""}
-                      onChange={e => { const id = e.target.value || null; aendern(c => ({ ...c, mikrofonId: id })); mikro.starten(id); }}>
-                      <option value="">Standard-Mikrofon</option>
-                      {mikro.geraete.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
-                    </select>
-                  )}
-                  {anzeigePegel != null && (
-                    <div className="flex flex-col gap-1" aria-label="Pegel zum Einrichten">
-                      <div className="relative h-3 rounded-full bg-surface-hover overflow-hidden">
-                        <div className={`absolute inset-y-0 left-0 ${anzeigePegel > grenze ? "bg-bad" : "bg-ok"}`}
-                          style={{ width: `${Math.max(0, Math.min(100, anzeigePegel))}%`, transition: "width 0.2s" }} />
-                        <div className="absolute inset-y-0 w-0.5 bg-fg" style={{ left: `${grenze}%` }} title="Grenze" />
-                      </div>
-                      <span className="text-xs text-muted">Pegel {Math.round(anzeigePegel)} · Grenze {Math.round(grenze)} (nur hier sichtbar, nicht in der Szene)</span>
-                    </div>
-                  )}
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button type="button" className="btn-secondary text-sm" disabled={kalibriert != null} onClick={onKalibrieren}>
-                      {kalibriert != null ? `Kalibriere … ${kalibriert} s` : "🎚 Raum kalibrieren (10 s)"}
-                    </button>
-                    {cfg.kalibrierung != null && (
-                      <>
-                        <span className="text-xs text-muted">Ruhepegel {cfg.kalibrierung}</span>
-                        <button type="button" className="text-xs text-muted hover:text-fg" onClick={() => aendern(c => ({ ...c, kalibrierung: null }))}>löschen</button>
-                      </>
-                    )}
-                  </div>
-                  <p className="text-xs text-muted">Zum Kalibrieren 10 Sekunden so leise sein wie in der Stillarbeit. Die Ziele richten sich dann nach diesem Raum.</p>
-                </>
-              )}
+          <Block titel="Mikrofon und Lautstärke">
+            <MikrofonBlock cfg={cfg} aendern={aendern} mikro={mikro} pegel={pegel} grenze={grenze}
+              kalibriert={kalibriert} onKalibrieren={onKalibrieren} />
           </Block>
         </div>
 

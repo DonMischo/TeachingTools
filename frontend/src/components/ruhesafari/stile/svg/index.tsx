@@ -9,11 +9,17 @@ import type { SvgSzene } from "./typen";
 import { SAVANNE_SVG } from "./savanne";
 import { RIFF_SVG } from "./riff";
 import { WALD_SVG } from "./wald";
+import { ARKTIS_SVG } from "./arktis";
+import { DSCHUNGEL_SVG } from "./dschungel";
+import { URZEIT_SVG } from "./urzeit";
 
 const SAETZE: Record<string, SvgSzene> = {
   savanne: SAVANNE_SVG,
   riff: RIFF_SVG,
   wald: WALD_SVG,
+  arktis: ARKTIS_SVG,
+  dschungel: DSCHUNGEL_SVG,
+  urzeit: URZEIT_SVG,
 };
 
 const B = 1600;
@@ -57,6 +63,11 @@ const CSS = `
 
 const STERNE = Array.from({ length: 60 }, (_, i) => ({
   x: (i * 263.7) % B, y: (i * 97.3) % 420, r: 1 + (i % 3) * 0.7, d: (i % 7) * 0.6,
+}));
+
+/** Schwebeteilchen im trüben Wasser */
+const TRUEBUNG = Array.from({ length: 70 }, (_, i) => ({
+  x: (i * 211.3) % B, y: (i * 127.9) % H, r: 2 + (i % 4) * 1.5, d: (i % 9) * 0.6,
 }));
 
 function TierG({ s, tier, Bild, flucht }: { s: Sichtung; tier: Tier; Bild: React.FC; flucht?: boolean }) {
@@ -120,10 +131,13 @@ function SvgBuehne({ szene, tiere, geflohen, trueb, nacht, himmel, ruhig }: Bueh
       </defs>
       <g className="rs-szene">
         <rect width={B} height={H} fill={`url(#rs-himmel-${szene.id})`} />
-        {nacht && STERNE.map((s, i) => (
+        {nacht && !satz.unterWasser && STERNE.map((s, i) => (
           <circle key={i} className="rs-stern" cx={s.x} cy={s.y} r={s.r} fill="#fff" style={{ animationDelay: `${s.d}s` }} />
         ))}
-        {himmel != null && (
+        {himmel != null && satz.unterWasser && (
+          <ellipse cx={sx} cy="0" rx="260" ry="70" fill="url(#rs-schein)" opacity={nacht ? 0.5 : 1} />
+        )}
+        {himmel != null && !satz.unterWasser && (
           <g>
             <circle cx={sx} cy={sy} r={nacht ? 90 : 130} fill="url(#rs-schein)" />
             {nacht
@@ -137,6 +151,14 @@ function SvgBuehne({ szene, tiere, geflohen, trueb, nacht, himmel, ruhig }: Bueh
         {Vordergrund && <Vordergrund nacht={nacht} />}
         {nacht && <rect width={B} height={H} fill="#1b2350" opacity="0.18" style={{ mixBlendMode: "multiply" }} />}
       </g>
+      {satz.unterWasser ? (
+        <g className="rs-wolken" aria-hidden>
+          <rect width={B} height={H} fill={satz.wolke} opacity="0.5" />
+          <g fill="#c9c2a4" opacity="0.5">
+            {TRUEBUNG.map((t, i) => <circle key={i} className="rs-schweben" cx={t.x} cy={t.y} r={t.r} style={{ animationDelay: `${-t.d}s` }} />)}
+          </g>
+        </g>
+      ) : (
       <g className="rs-wolken" aria-hidden>
         <rect width={B} height={H} fill={satz.wolke} opacity="0.22" />
         <Wolke x={240} y={120} s={1.4} farbe={satz.wolke} />
@@ -145,6 +167,7 @@ function SvgBuehne({ szene, tiere, geflohen, trueb, nacht, himmel, ruhig }: Bueh
         <Wolke x={500} y={220} s={1.1} farbe={satz.wolke} />
         <Wolke x={1080} y={240} s={1.2} farbe={satz.wolke} />
       </g>
+      )}
     </svg>
   );
 }

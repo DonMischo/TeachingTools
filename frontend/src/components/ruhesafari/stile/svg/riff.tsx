@@ -148,6 +148,23 @@ const Schildkroete = () => (
   </g>
 );
 
+const Oktopus = () => (
+  <g>
+    <g stroke="#d9573a" strokeWidth="6" fill="none" strokeLinecap="round">
+      <path d="M36 72 Q24 86 14 82 Q8 78 12 74" />
+      <path d="M42 76 Q36 92 26 97" />
+      <path d="M50 78 Q50 94 44 99" />
+      <path d="M58 76 Q64 92 74 97" />
+      <path d="M64 72 Q76 86 86 82 Q92 78 88 74" />
+    </g>
+    <ellipse cx="50" cy="56" rx="22" ry="24" fill="#e8694a" />
+    <ellipse cx="44" cy="44" rx="6" ry="8" fill="#f39a7a" opacity="0.7" />
+    <circle cx="42" cy="62" r="4.5" fill="#fff" /><circle cx="58" cy="62" r="4.5" fill="#fff" />
+    <circle cx="43" cy="63" r="2.4" fill="#222" /><circle cx="59" cy="63" r="2.4" fill="#222" />
+    <g fill="#c4472c"><circle cx="38" cy="40" r="2" /><circle cx="60" cy="44" r="2.4" /><circle cx="52" cy="36" r="1.6" /></g>
+  </g>
+);
+
 const Seepferdchen = () => (
   <g>
     <path d="M52 100 Q36 96 40 84 Q46 76 54 82 Q58 88 50 90" stroke="#f2c230" strokeWidth="6" fill="none" strokeLinecap="round" />
@@ -173,12 +190,13 @@ const Mantarochen = () => (
 
 export const RIFF_SVG: SvgSzene = {
   himmel: { tag: ["#56c3df", "#0c5f8f"], nacht: ["#0b2448", "#030d1c"] },
-  bogen: { rand: 90, scheitel: 40 },
+  bogen: { rand: 0, scheitel: 0 },
+  unterWasser: true,
   Hintergrund,
   Vordergrund,
   wolke: "#4a5a6a",
   tiere: {
     clownfisch: Clownfisch, doktorfisch: Doktorfisch, seestern: Seestern, qualle: Qualle,
-    schildkroete: Schildkroete, seepferdchen: Seepferdchen, mantarochen: Mantarochen,
+    schildkroete: Schildkroete, oktopus: Oktopus, seepferdchen: Seepferdchen, mantarochen: Mantarochen,
   },
 };

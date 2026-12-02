@@ -157,6 +157,18 @@ export const SAVANNE_PIXEL: PixelSzene = {
       "...p...p....",
       "..pp..pp....",
     ],
+    nashorn: [
+      "............i...",
+      "..........G.ii..",
+      "...gggggggggggi.",
+      ".gggggggggggkggg",
+      "gggggggggggggggg",
+      "Ggggggggggggg...",
+      ".ggggggggggg....",
+      ".GG.gg...GG.gg..",
+      ".GG.gg...GG.gg..",
+      ".ii.ii...ii.ii..",
+    ],
     gepard: [
       "............y.y.",
       "...........yyyy.",

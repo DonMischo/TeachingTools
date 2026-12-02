@@ -16,8 +16,12 @@ export interface PixelSzene {
   /** zeichnet Land, Bäume usw. auf die 160 × 90 Fläche */
   hintergrund: (ctx: CanvasRenderingContext2D, nacht: boolean) => void;
   vordergrund?: (ctx: CanvasRenderingContext2D, nacht: boolean) => void;
+  /** unter Wasser: Lichtfleck an der Oberfläche statt Sonne, trübes Wasser statt Wolken */
+  unterWasser?: boolean;
   wolke: string;
   tiere: Record<string, string[]>;
+  /** Zeilen eines Sprites unterhalb der Füße (Schwanz hängt unter den Ast) */
+  fuss?: Record<string, number>;
 }
 
 export const PB = 160;

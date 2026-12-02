@@ -16,6 +16,8 @@ export interface SvgSzene {
   Hintergrund: FC<{ nacht: boolean }>;
   /** vor den Tieren (Grasbüschel, Korallen) */
   Vordergrund?: FC<{ nacht: boolean }>;
+  /** unter Wasser: kein Himmel, die Zeit zeigt ein Lichtfleck an der Oberfläche, Lärm trübt das Wasser */
+  unterWasser?: boolean;
   /** Farbe der Wolken, wenn es zu laut wird */
   wolke: string;
   tiere: Record<string, FC>;

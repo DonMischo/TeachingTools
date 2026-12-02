@@ -17,6 +17,8 @@ export const RIFF: Szene = {
       info: "Quallen bestehen zu fast 98 Prozent aus Wasser." },
     { id: "schildkroete", name: "Meeresschildkröte", seltenheit: "haeufig", ort: { x: [0.1, 0.85], y: [0.35, 0.65] }, groesse: 0.2, ruhe: "schwimmen",
       info: "Sie kehren zum Eierlegen an den Strand zurück, an dem sie selbst geschlüpft sind." },
+    { id: "oktopus", name: "Oktopus", seltenheit: "haeufig", ort: { x: [0.1, 0.9], y: [0.86, 0.95] }, groesse: 0.13, ruhe: "schweben",
+      info: "Ein Oktopus hat drei Herzen und kann in Sekunden seine Farbe ändern." },
     { id: "seepferdchen", name: "Seepferdchen", seltenheit: "selten", ort: { x: [0.1, 0.9], y: [0.6, 0.82] }, groesse: 0.13, ruhe: "schweben",
       info: "Selten! Bei Seepferdchen trägt der Vater die Jungen aus." },
     { id: "mantarochen", name: "Mantarochen", seltenheit: "selten", ort: { x: [0.15, 0.85], y: [0.2, 0.4] }, groesse: 0.24, ruhe: "flattern",

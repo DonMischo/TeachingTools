@@ -132,6 +132,7 @@ export function EinstellungenPanel({ cfg, aendern, onTon }: { cfg: Einstellungen
           <Wahl wert={cfg.stil} onChange={v => setze("stil", v)} optionen={[["svg", "Vektor"], ["pixel", "Pixel"]]} />
           <Schalter an={cfg.nacht} onChange={v => setze("nacht", v)}>Nachtvariante</Schalter>
           <Schalter an={cfg.sammlung} onChange={v => setze("sammlung", v)}>Tiersammlung zeigen</Schalter>
+          <Schalter an={cfg.pegelAnzeige} onChange={v => setze("pegelAnzeige", v)}>Lautstärke mit Grenze in der Szene zeigen</Schalter>
           <Schalter an={cfg.beamerModus} onChange={v => setze("beamerModus", v)}>Beamer-Modus: Knöpfe nach 3 s ohne Maus ausblenden</Schalter>
         </Zeile>
         <Zeile titel="Ton am Ende">

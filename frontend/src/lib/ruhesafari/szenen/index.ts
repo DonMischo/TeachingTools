@@ -8,7 +8,10 @@ import type { Szene } from "../typen";
 import { SAVANNE } from "./savanne";
 import { RIFF } from "./riff";
 import { WALD } from "./wald";
+import { ARKTIS } from "./arktis";
+import { DSCHUNGEL } from "./dschungel";
+import { URZEIT } from "./urzeit";
 
-export const SZENEN: Szene[] = [SAVANNE, RIFF, WALD];
+export const SZENEN: Szene[] = [SAVANNE, RIFF, WALD, ARKTIS, DSCHUNGEL, URZEIT];
 
 export const szeneMit = (id: string): Szene => SZENEN.find(s => s.id === id) ?? SZENEN[0];

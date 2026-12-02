@@ -13,7 +13,7 @@ import type { SitzungWahl } from "@/components/SitzungWahl";
 import { api } from "@/lib/api";
 import { laden, speichern } from "@/lib/ruhesafari/einstellungen";
 import { eintragen, ladeErfolge, speichereErfolge } from "@/lib/ruhesafari/erfolge";
-import { kalibriere } from "@/lib/ruhesafari/laut";
+import { grenzeFuer, kalibriere } from "@/lib/ruhesafari/laut";
 import {
   anteil, beenden, fortsetzen, pausieren, plane, restMs, schritt, starten, verlaengern, zusammenfassen,
   type Plan, type Zustand,
@@ -26,6 +26,8 @@ import { EinstellungenPanel } from "./EinstellungenPanel";
 import { Sammlung } from "./Sammlung";
 import { STILE } from "./stile";
 import { MIKRO_MELDUNG, useMikrofon } from "./useMikrofon";
+import { MikrofonBlock, Pegelmesser } from "./Mikrofon";
+import { Schublade } from "@/components/sitzung/Schublade";
 
 const TAKT_MS = 200;
 const KALIBRIER_MS = 10_000;
@@ -163,6 +165,11 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
     }
   }, [zus, cfg, szene.id, wahl]);
 
+  const laufend = !!z && z.lage !== "fertig";
+  useEffect(() => {
+    if (cfg && laufend) setPlan(plane(cfg));
+  }, [cfg, laufend]);
+
   async function los() {
     if (!cfg) return;
     if (mikro.status !== "an" && !probe) await mikro.starten();
@@ -200,6 +207,7 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
     const f = (e: KeyboardEvent) => {
       const ziel = e.target as HTMLElement | null;
       if (ziel && (ziel.tagName === "INPUT" || ziel.tagName === "TEXTAREA" || ziel.tagName === "SELECT" || ziel.isContentEditable)) return;
+      if (ziel?.closest?.('[role="dialog"]')) return;
       if (e.key === " ") { e.preventDefault(); pause(); }
       else if (e.key === "+") zeit(60_000);
       else if (e.key === "-") zeit(-60_000);
@@ -237,6 +245,28 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
     </MenuePunkt>
   ));
 
+  const grenzeJetzt = z && plan
+    ? plan.phasen[Math.min(z.phase, plan.phasen.length - 1)].grenze
+    : grenzeFuer(cfg.phasenAn ? cfg.phasen[0]?.ziel ?? cfg.ziel : cfg.ziel, cfg);
+  const kalibriertRest = kalib ? Math.max(0, Math.ceil((kalib.bis - jetzt) / 1000)) : null;
+  const starteKalibrierung = () => setKalib({ bis: Date.now() + KALIBRIER_MS, werte: [] });
+  const pegelJetzt = mikro.status === "an" || probe ? pegel : null;
+  const schublade = offen && (
+    <Schublade titel="⚙ Ruhe-Safari einstellen" onClose={() => setOffen(false)}>
+      <section className="card p-4 flex flex-col gap-2">
+        <h2 className="text-lg font-bold">🎙 Mikrofon und Lautstärke</h2>
+        <MikrofonBlock cfg={cfg} aendern={aendern} mikro={mikro} pegel={pegelJetzt} grenze={grenzeJetzt}
+          kalibriert={kalibriertRest} onKalibrieren={starteKalibrierung} />
+      </section>
+      <EinstellungenPanel cfg={cfg} aendern={aendern} onTon={() => gong(cfg.endTon.lautstaerke)} />
+    </Schublade>
+  );
+  const pegelInSzene = z && cfg.pegelAnzeige && z.lage !== "fertig" && (
+    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[min(40%,26rem)] rounded-full bg-black/35 p-1.5 backdrop-blur-sm pointer-events-none">
+      <Pegelmesser pegel={pegelJetzt == null ? null : pegelJetzt + cfg.empfindlichkeit} grenze={grenzeJetzt} hell />
+    </div>
+  );
+
   const zeitAnzeigen = z && (
     <>
       {z.lage === "idle" && z.startUm != null && (
@@ -256,6 +286,7 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
             strokeDasharray={`${anteil(z, plan) * 106.8} 106.8`} />
         </svg>
       )}
+      {pegelInSzene}
       {cfg.sammlung && (
         <div className="absolute bottom-3 left-3">
           <Sammlung szene={szene} gesehen={z.gesehen} stil={stil} groesse={vollbild ? 56 : 40} />
@@ -287,7 +318,7 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
                 <option value="phasen">Phasen ({cfg.phasen.length})</option>
               </select>
               <button type="button" className="btn-primary text-sm py-1" onClick={los}>▶ Start</button>
-              <a href="/tools/ruhe-safari" className="text-xs text-muted hover:text-fg" title="Ziele, Kalibrierung, Phasen, Stil …">⚙ mehr</a>
+              <button type="button" className="btn-secondary text-sm py-1" onClick={() => setOffen(true)} title="Mikrofon, Ziele, Kalibrierung, Phasen, Stil …">⚙</button>
             </>
           ) : (
             <>
@@ -299,6 +330,7 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
                 <button type="button" className="btn-secondary text-sm py-1" onClick={() => setZ(a => (a ? beenden(a) : a))}>■ Beenden</button>
               </>}
               {z.lage === "fertig" && <button type="button" className="btn-secondary text-sm py-1" onClick={zurueck}>Schließen</button>}
+              <button type="button" className="btn-secondary text-sm py-1" onClick={() => setOffen(true)} title="Einstellungen">⚙</button>
             </>
           )}
           {mikroFehler && <p className="text-xs text-bad w-full" role="alert">{mikroFehler}</p>}
@@ -308,6 +340,7 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
             <Abschluss zus={zus} szene={szene} stil={stil} punkte={punkte} onNochmal={los} onZurueck={zurueck} />
           </div>
         )}
+        {schublade}
       </div>
     );
   }
@@ -320,14 +353,10 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
 
       {!z ? (
         <>
-          <Einrichtung cfg={cfg} aendern={aendern} stil={stil} mikro={mikro} pegel={mikro.status === "an" ? pegel : null}
-            kalibriert={kalib ? Math.max(0, Math.ceil((kalib.bis - jetzt) / 1000)) : null}
-            onKalibrieren={() => setKalib({ bis: Date.now() + KALIBRIER_MS, werte: [] })}
-            wahl={wahl} verlauf={verlauf} onStart={los} />
-          <button type="button" className="btn-secondary self-start" aria-expanded={offen} onClick={() => setOffen(o => !o)}>
-            ⚙ Einstellungen {offen ? "ausblenden" : "anzeigen"}
-          </button>
-          {offen && <EinstellungenPanel cfg={cfg} aendern={aendern} onTon={() => gong(cfg.endTon.lautstaerke)} />}
+          <Einrichtung cfg={cfg} aendern={aendern} stil={stil} mikro={mikro} pegel={pegelJetzt} grenze={grenzeJetzt}
+            kalibriert={kalibriertRest} onKalibrieren={starteKalibrierung}
+            wahl={wahl} verlauf={verlauf} onStart={los} onEinstellungen={() => setOffen(true)} />
+          {schublade}
         </>
       ) : (
         <div ref={buehne} onMouseMove={bewegt} onClick={bewegt}
@@ -351,6 +380,7 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
                 {cfg.digitaleZeit && rest != null && <span className="rounded-xl bg-black/45 text-white text-sm px-3 py-2 tabular-nums">{mmss(rest)}</span>}
               </>
             )}
+            <Knopf onClick={() => setOffen(true)} titel="Einstellungen">⚙</Knopf>
             <Knopf onClick={umschaltenVollbild} titel="Vollbild (F)">{vollbild ? "⤡" : "⛶"}</Knopf>
             {z.lage !== "fertig" && <Knopf onClick={() => setZ(a => (a ? beenden(a) : a))} titel="Safari beenden">■ Beenden</Knopf>}
           </div>
@@ -358,6 +388,7 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
           {zus && (
             <Abschluss zus={zus} szene={szene} stil={stil} punkte={punkte} onNochmal={los} onZurueck={zurueck} />
           )}
+          {schublade}
         </div>
       )}
       {z && !probe && mikro.status !== "an" && mikro.status !== "fragt" && (

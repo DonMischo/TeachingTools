@@ -161,6 +161,21 @@ const Hase = () => (
   </g>
 );
 
+const Dachs = () => (
+  <g>
+    <path d="M30 86 L28 98 M62 86 L64 98" stroke="#2b2b2b" strokeWidth="6" strokeLinecap="round" />
+    <path d="M38 88 L38 98 M54 88 L55 98" stroke="#3a3a3a" strokeWidth="6" strokeLinecap="round" />
+    <path d="M16 84 Q10 76 18 73" stroke="#8a8a86" strokeWidth="5" fill="none" strokeLinecap="round" />
+    <ellipse cx="44" cy="80" rx="28" ry="12" fill="#8f8f8a" />
+    <path d="M20 75 Q44 64 68 72" stroke="#b5b5ae" strokeWidth="3" fill="none" />
+    <path d="M62 70 Q80 64 97 84 Q87 91 72 89 Q62 84 62 70 Z" fill="#f2f0ea" />
+    <path d="M66 70 Q80 68 95 84 L90 87 Q78 76 64 77 Z" fill="#222" />
+    <circle cx="96" cy="84" r="2.6" fill="#222" />
+    <circle cx="80" cy="76" r="1.6" fill="#fff" />
+    <circle cx="68" cy="68" r="3" fill="#f2f0ea" />
+  </g>
+);
+
 const Luchs = () => (
   <g>
     <path d="M22 66 Q14 62 12 70" stroke="#c9a77a" strokeWidth="6" fill="none" strokeLinecap="round" />
@@ -205,6 +220,6 @@ export const WALD_SVG: SvgSzene = {
   wolke: "#6d7480",
   tiere: {
     reh: Reh, fuchs: Fuchs, eichhoernchen: Eichhoernchen, igel: Igel,
-    hase: Hase, luchs: Luchs, waldkauz: Waldkauz,
+    hase: Hase, dachs: Dachs, luchs: Luchs, waldkauz: Waldkauz,
   },
 };

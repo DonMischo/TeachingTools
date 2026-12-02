@@ -157,6 +157,24 @@ const Strauss = () => (
   </g>
 );
 
+const Nashorn = () => (
+  <g>
+    <path d="M16 58 Q10 64 12 72" stroke="#6f6a66" strokeWidth="2" fill="none" />
+    <rect x="20" y="66" width="11" height="32" rx="4" fill="#7d7873" />
+    <rect x="52" y="66" width="11" height="32" rx="4" fill="#7d7873" />
+    <rect x="29" y="68" width="11" height="30" rx="4" fill="#948f89" />
+    <rect x="61" y="68" width="11" height="30" rx="4" fill="#948f89" />
+    <ellipse cx="44" cy="62" rx="30" ry="18" fill="#9c968f" />
+    <path d="M30 54 Q44 48 58 54" stroke="#857f78" strokeWidth="2" fill="none" />
+    <path d="M66 52 Q86 50 95 66 Q93 77 80 77 Q70 77 64 70 Z" fill="#9c968f" />
+    <path d="M86 58 L95 38 L92 60 Z" fill="#e8dfcc" />
+    <path d="M80 56 L84 47 L85 58 Z" fill="#e8dfcc" />
+    <path d="M70 50 L67 41 L75 48 Z" fill="#857f78" />
+    <circle cx="78" cy="60" r="1.6" fill="#222" />
+    <path d="M18 98 h13 M28 98 h12 M50 98 h13 M60 98 h12" stroke="#eae4d6" strokeWidth="1.5" />
+  </g>
+);
+
 const Gepard = () => (
   <g>
     <path d="M18 68 Q4 76 8 92" stroke="#e9b65a" strokeWidth="4" fill="none" strokeLinecap="round" />
@@ -202,6 +220,6 @@ export const SAVANNE_SVG: SvgSzene = {
   wolke: "#7d7f8c",
   tiere: {
     giraffe: Giraffe, zebra: Zebra, elefant: Elefant, erdmaennchen: Erdmaennchen,
-    strauss: Strauss, gepard: Gepard, schuppentier: Schuppentier,
+    strauss: Strauss, nashorn: Nashorn, gepard: Gepard, schuppentier: Schuppentier,
   },
 };

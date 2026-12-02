@@ -210,6 +210,8 @@ export function schritt(z: Zustand, m: Messung, plan: Plan, szene: Szene, zufall
     return { ...n, lage: "ruhig", startUm: null };
   }
 
+  // Einstellungen können sich während des Laufs ändern: Phase bleibt im Plan
+  if (n.phase >= plan.phasen.length) n.phase = plan.phasen.length - 1;
   const phase = plan.phasen[n.phase];
   const ueber = pegel > phase.grenze;
   n.ueber = ueber;

@@ -97,6 +97,8 @@ export interface Einstellungen {
   endTon: { an: boolean; lautstaerke: number };
   nacht: boolean;
   sammlung: boolean;
+  /** Lautstärke mit Grenze sichtbar in der Szene (aus = nur Tiere und Wolken) */
+  pegelAnzeige: boolean;
   beamerModus: boolean;
   /** Start erst nach so vielen Minuten (0 = sofort) */
   startInMin: number;

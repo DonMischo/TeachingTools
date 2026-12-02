@@ -63,7 +63,8 @@ function vordergrund(ctx: CanvasRenderingContext2D, nacht: boolean) {
 export const RIFF_PIXEL: PixelSzene = {
   palette: PAL,
   himmel: { tag: ["#56c3df", "#0c5f8f"], nacht: ["#0b2448", "#030d1c"] },
-  bogen: { rand: 9, scheitel: 4 },
+  bogen: { rand: 0, scheitel: 0 },
+  unterWasser: true,
   hintergrund,
   vordergrund,
   wolke: "#4a5a6a",
@@ -109,6 +110,16 @@ export const RIFF_PIXEL: PixelSzene = {
       "gnnNnnNnnNng..",
       "g.nnnnnnnn....",
       "...g.....g....",
+    ],
+    oktopus: [
+      "...rrrr...",
+      "..rrrrrr..",
+      "..rwkrwkr.",
+      ".rrrrrrrr.",
+      "..rrrrrr..",
+      ".r.r.r.r..",
+      "r..r.r..r.",
+      "...r..r...",
     ],
     seepferdchen: [
       "..sss..",

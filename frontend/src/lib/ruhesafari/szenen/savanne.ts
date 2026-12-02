@@ -17,6 +17,8 @@ export const SAVANNE: Szene = {
       info: "Eins hält immer Wache, während die anderen nach Futter graben." },
     { id: "strauss", name: "Strauß", seltenheit: "haeufig", ort: { x: [0.08, 0.92], y: [0.66, 0.84] }, groesse: 0.3, ruhe: "wippen",
       info: "Der größte Vogel der Welt kann nicht fliegen, aber schneller laufen als ein Pferd." },
+    { id: "nashorn", name: "Nashorn", seltenheit: "haeufig", ort: { x: [0.1, 0.86], y: [0.72, 0.86] }, groesse: 0.22, ruhe: "atmen",
+      info: "Das Horn des Nashorns besteht aus Keratin – wie unsere Fingernägel." },
     { id: "gepard", name: "Gepard", seltenheit: "selten", ort: { x: [0.1, 0.9], y: [0.76, 0.92] }, groesse: 0.17, ruhe: "atmen",
       info: "Selten! Geparden ruhen sich nach einem Sprint lange im Schatten aus." },
     { id: "schuppentier", name: "Schuppentier", seltenheit: "selten", ort: { x: [0.08, 0.92], y: [0.86, 0.97] }, groesse: 0.1, ruhe: "schnuppern",

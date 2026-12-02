@@ -13,11 +13,17 @@ import { kreis, mische, verlauf } from "./werkzeug";
 import { SAVANNE_PIXEL } from "./savanne";
 import { RIFF_PIXEL } from "./riff";
 import { WALD_PIXEL } from "./wald";
+import { ARKTIS_PIXEL } from "./arktis";
+import { DSCHUNGEL_PIXEL } from "./dschungel";
+import { URZEIT_PIXEL } from "./urzeit";
 
 const SAETZE: Record<string, PixelSzene> = {
   savanne: SAVANNE_PIXEL,
   riff: RIFF_PIXEL,
   wald: WALD_PIXEL,
+  arktis: ARKTIS_PIXEL,
+  dschungel: DSCHUNGEL_PIXEL,
+  urzeit: URZEIT_PIXEL,
 };
 
 // ── Sprites vorbereiten ────────────────────────────────────────────────────
@@ -101,13 +107,21 @@ function PixelBuehne(props: BuehnenProps) {
       // Himmel
       const [oben, unten] = nacht ? satz.himmel.nacht : satz.himmel.tag;
       verlauf(ctx, 0, PH, PB, oben, unten, 6);
-      if (nacht) {
+      if (nacht && !satz.unterWasser) {
         for (const s of STERNE) {
           ctx.fillStyle = ruhig || Math.sin(t / 900 + s.d) > -0.5 ? "#ffffff" : "#8890b0";
           ctx.fillRect(s.x, s.y, 1, 1);
         }
       }
-      if (himmel != null) {
+      if (himmel != null && satz.unterWasser) {
+        // Lichtfleck an der Wasseroberfläche wandert mit der Zeit
+        const sx = Math.round(12 + himmel * (PB - 24));
+        ctx.fillStyle = nacht ? "rgba(200,220,255,0.18)" : "rgba(255,255,255,0.35)";
+        for (let y = 0; y < 6; y++) {
+          const w = 26 - y * 4;
+          for (let x = -w; x <= w; x++) if ((x + y) % 2 === 0 || y < 2) ctx.fillRect(sx + x, y, 1, 1);
+        }
+      } else if (himmel != null) {
         const sx = 12 + himmel * (PB - 24);
         const sy = satz.bogen.rand - Math.sin(himmel * Math.PI) * (satz.bogen.rand - satz.bogen.scheitel);
         if (nacht) {
@@ -147,10 +161,10 @@ function PixelBuehne(props: BuehnenProps) {
           alpha = Math.max(0, 1 - fp);
         }
         const x = Math.round(s.x * PB - bild.width / 2) + dx;
-        const y = Math.round(s.y * PH - bild.height) + dy;
+        const y = Math.round(s.y * PH - bild.height + (satz.fuss?.[s.tierId] ?? 0)) + dy;
         ctx.globalAlpha = alpha * 0.18;
         ctx.fillStyle = "#000";
-        ctx.fillRect(x + 2, Math.round(s.y * PH), bild.width - 4, 1);
+        if (!satz.fuss?.[s.tierId]) ctx.fillRect(x + 2, Math.round(s.y * PH), bild.width - 4, 1);
         ctx.globalAlpha = alpha;
         ctx.drawImage(bild, x, y);
         ctx.globalAlpha = 1;
@@ -170,6 +184,18 @@ function PixelBuehne(props: BuehnenProps) {
         ctx.globalAlpha = nebel * 0.55;
         ctx.fillStyle = satz.wolke;
         for (let y = 0; y < PH; y++) for (let x = (y % 2); x < PB; x += 2) ctx.fillRect(x, y, 1, 1);
+        if (satz.unterWasser) {
+          // trübes Wasser: Schwebeteilchen statt Wolken
+          ctx.globalAlpha = Math.min(1, nebel * 1.2);
+          ctx.fillStyle = "#c9c2a4";
+          for (let i = 0; i < 60; i++) {
+            const x = (i * 37 + Math.round(ruhig ? 0 : t / 400)) % PB;
+            const y = (i * 23 + Math.round(ruhig ? 0 : Math.sin(t / 900 + i) * 2)) % PH;
+            ctx.fillRect(x, (y + PH) % PH, 1, 1);
+          }
+          ctx.globalAlpha = 1;
+          return;
+        }
         ctx.globalAlpha = Math.min(1, nebel * 1.4);
         const ab = Math.round((1 - nebel) * -30);
         wolke(ctx, 24, 10 + ab, 1.3, satz.wolke);

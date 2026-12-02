@@ -5,7 +5,7 @@ import { PIXEL_SAETZE } from "@/components/ruhesafari/stile/pixel";
 
 describe("Ruhe-Safari: Szenen und Stile", () => {
   it("jede Szene hat 6–8 Tiere, davon 1–2 seltene, mit gültigem Ort", () => {
-    expect(SZENEN.map(s => s.id)).toEqual(["savanne", "riff", "wald"]);
+    expect(SZENEN.map(s => s.id)).toEqual(["savanne", "riff", "wald", "arktis", "dschungel", "urzeit"]);
     for (const s of SZENEN) {
       expect(s.tiere.length).toBeGreaterThanOrEqual(6);
       expect(s.tiere.length).toBeLessThanOrEqual(8);
@@ -37,7 +37,7 @@ describe("Ruhe-Safari: Szenen und Stile", () => {
         for (const z of zeilen) for (const c of z) {
           if (c !== ".") expect(satz.palette[c], `${id}/${tier}: »${c}«`).toBeTruthy();
         }
-        expect(Object.keys(satz.palette).length).toBeLessThanOrEqual(18);
+        expect(Object.keys(satz.palette).length).toBeLessThanOrEqual(20);
       }
     }
   });

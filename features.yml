@@ -1211,8 +1211,11 @@ tools:
     kann:
       - Lautstärke-Begleiter für den Beamer, Mikrofon nur im Browser (nichts wird aufgenommen oder verschickt)
       - Scheue Tiere zeigen sich in der Stille, bei Lärm zieht die Szene zu; keine Punkte, keine Nadel, keine Ampel
-      - Drei Szenen (Savanne, Korallenriff, Wald) mit je 7 Tieren, davon 2 selten; Vektor- und Pixel-Stil, Tag und Nacht
+      - Sechs Szenen (Savanne, Korallenriff, Wald, Arktis, Dschungel, Urzeit) mit je 8 Tieren, davon 2 selten; Vektor- und Pixel-Stil, Tag und Nacht (Polarlicht, Glühwürmchen)
+      - Unter Wasser kein Himmel: Lichtfleck an der Oberfläche zeigt die Zeit, bei Lärm wird das Wasser trüb
       - Ziele Stumm, Einzelarbeit, Partnerarbeit oder eigener Pegel, Kalibrierung auf den Raum, Mikrofonwahl
+      - Lautstärke-Balken mit Grenze in den Einstellungen, auf Wunsch auch in der Szene
+      - Einstellungen als Schublade, auch während der Safari und im Tafelorganizer; Änderungen gelten sofort
       - Zeit 5–45 min, eigene Dauer oder ohne Limit, Phasen mit eigenem Ziel und Vorlagen, geplanter Start
       - Karenz, Erholung, Takt, Nachsicht für Ausrutscher, Zeit nur im Ruhebereich zählen
       - Pause, +5 min, Tasten Leertaste/+/−/F, Vollbild, Beamer-Modus, sanfter Abschluss mit Zusammenfassung
