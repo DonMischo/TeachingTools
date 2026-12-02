@@ -5,6 +5,8 @@
  *
  * - `skizze`: Geometrie-Skizze wie in Geometrie, Dreiecke, Vierecke, Kreis, Körper
  * - `graph`: Funktionsgraphen im Koordinatensystem wie in der Sim Funktionen
+ * - `kueste`: Querschnitt aus der Sim Küstendynamik; Klickziele sind ihre
+ *   Fachbegriffe (kliff, kehle, plattform, strand, duene, watt …)
  *
  * Teile mit `id` sind Klickziele. Tragen die Antworten einer Auswahlfrage je
  * ein `ziel`, antworten die Lernenden mit einem Klick in die Szene.
@@ -16,13 +18,19 @@ export type GraphPunkt = { x: number; y: number; id?: string; text?: string };
 
 export type Szene =
   | { art: "skizze"; skizze: Skizze }
-  | { art: "graph"; terme: GraphTerm[]; punkte?: GraphPunkt[]; x?: [number, number]; y?: [number, number] };
+  | { art: "graph"; terme: GraphTerm[]; punkte?: GraphPunkt[]; x?: [number, number]; y?: [number, number] }
+  /** `ziele`: welche Fachbegriffe anklickbar sind; `beschriften`: Schilder zeigen (verrät die Lösung!) */
+  /** `ganz`: Steilküste ganz zeigen statt nur den Kliffuß (für Abbruchkante und Schichten) */
+  | { art: "kueste"; kueste: KuestenTyp; ziele?: string[]; beschriften?: boolean; ganz?: boolean };
+
+export type KuestenTyp = "kreide" | "moen" | "mergel" | "sand" | "flach" | "marsch";
 
 /** Alle Klickziele der Szene, in der Reihenfolge, in der sie vorkommen. */
 export function zielIds(s: Szene | null | undefined): string[] {
   if (!s) return [];
   const ids: string[] = [];
   const nimm = (e: { id?: string }) => { if (e.id && !ids.includes(e.id)) ids.push(e.id); };
+  if (s.art === "kueste") return [...(s.ziele ?? [])];
   if (s.art === "skizze") {
     const k = s.skizze ?? {};
     for (const liste of [k.strecken, k.marken, k.flaechen, k.kreise, k.winkel, k.boegen, k.zuege]) (liste ?? []).forEach(nimm);
@@ -82,6 +90,14 @@ export const SZENEN_VORLAGEN: { name: string; szene: Szene }[] = [
       ],
       marken: [{ p: { x: 0, y: 0 }, text: "M" }],
     } },
+  },
+  {
+    name: "Steilküste: Kliff, Hohlkehle, Plattform",
+    szene: { art: "kueste", kueste: "kreide", ziele: ["kliff", "kehle", "plattform", "halde"] },
+  },
+  {
+    name: "Flachküste: Strand, Düne, Riff",
+    szene: { art: "kueste", kueste: "flach", ziele: ["strand", "duene", "riff", "brecher"] },
   },
   {
     name: "Zwei Graphen",

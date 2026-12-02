@@ -267,6 +267,7 @@ class SessionOut(BaseModel):
     team_mode: bool = False
     closed: bool = False
     auto_mode: bool = False
+    teacher_in_ranking: bool = False
 
     model_config = {"from_attributes": True}
 

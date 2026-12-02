@@ -47,3 +47,18 @@ describe("Szene statt Bild", () => {
     expect(container.textContent).toContain("x+*");
   });
 });
+
+describe("Küste als Szene", () => {
+  it("jede Küsten-Vorlage nennt nur Ziele, die es in der frischen Küste gibt", async () => {
+    const { kuestenBegriffe } = await import("@/components/szene/KuesteSzene");
+    for (const v of SZENEN_VORLAGEN) {
+      if (v.szene.art !== "kueste") continue;
+      const gibt = kuestenBegriffe(v.szene.kueste).map(b => b.id);
+      expect(gibt, v.name).toEqual(expect.arrayContaining(v.szene.ziele ?? []));
+    }
+  });
+
+  it("die Ziele einer Küsten-Szene sind ihre Klickziele", () => {
+    expect(zielIds({ art: "kueste", kueste: "marsch", ziele: ["watt", "koog"] })).toEqual(["watt", "koog"]);
+  });
+});

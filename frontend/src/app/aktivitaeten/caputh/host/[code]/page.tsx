@@ -47,6 +47,8 @@ type RankEntry = {
   avatar: string;
   score: number;
   delta: number;
+  /** mitspielende Lehrkraft (nur mit Schalter »im Ranking«) */
+  lehrkraft?: boolean;
   rank: number;
 };
 
@@ -208,6 +210,8 @@ export default function HostPage() {
   // Auto-Modus liegt auf dem Server (läuft auch, wenn dieser Tab zu ist)
   const [auto, setAuto] = useState(false);
   const [geschlossen, setGeschlossen] = useState(false);
+  // Mitspielende Lehrkraft im Ranking zeigen (Klassenpunkte zählen sie nie)
+  const [lehrkraftRanking, setLehrkraftRanking] = useState(false);
   // 3D-Bühne (Lobby-Wiese, Siegertreppe) — abschaltbar für schwache Beamer-Rechner
   const [mit3D, setMit3D] = useState(true);
   useEffect(() => { setMit3D(lies3D()); }, []);
@@ -266,9 +270,13 @@ export default function HostPage() {
         if (msg.team_mode) { setTeamMode(true); reloadTeams(); }
         setAuto(!!msg.auto_mode);
         setGeschlossen(!!msg.closed);
+        setLehrkraftRanking(!!msg.teacher_in_ranking);
 
       } else if (msg.event === "auto_mode") {
         setAuto(!!msg.an);
+
+      } else if (msg.event === "lehrkraft_ranking") {
+        setLehrkraftRanking(!!msg.an);
 
       } else if (msg.event === "participant_joined") {
         // Kommt bei jedem Verbinden eines Spielers, auch nach seinem Neuladen —
@@ -448,6 +456,15 @@ export default function HostPage() {
       ⏩ Auto {auto ? "an" : "aus"}
     </button>
   );
+  const rankingKnopf = (
+    <button type="button" onClick={() => send("lehrkraft_ranking", { an: !lehrkraftRanking })} aria-pressed={lehrkraftRanking}
+      title="Spielst du mit, stehst du mit 🧑‍🏫 im Ranking — Hauspunkte bekommt die Klasse trotzdem nur für sich"
+      className={`text-xs border rounded-lg px-2.5 py-1 ${lehrkraftRanking ? "border-accent bg-accent text-accent-fg" : "border-line hover:border-accent"}`}>
+      🧑‍🏫 {lehrkraftRanking ? "im Ranking" : "nicht im Ranking"}
+    </button>
+  );
+  // Auch mitten im Spiel: Selbst-Mitspielen in einem neuen Tab (der Beamer bleibt Steuerung)
+  const mitspielenKnopf = <SelbstSpielenKnopf href={`/play/${code}`} neuerTab className="text-xs border border-line rounded-lg px-2.5 py-1 hover:border-accent" />;
   const autoHinweis = auto ? <span className="text-muted text-sm">⏩ geht gleich von selbst weiter</span> : null;
 
   // Auswertung jederzeit, auch mitten im Quiz — als Schublade über dem Beamerbild
@@ -508,7 +525,7 @@ export default function HostPage() {
         <div className="flex-1 flex flex-col items-center justify-center gap-5 p-8 relative z-20 overflow-y-auto">
           {mit3D && phase.finalRanking.length > 0 ? (
             <Siegertreppe className="w-full max-w-4xl h-[52vh] min-h-[280px] border border-line"
-              figuren={phase.finalRanking.map((r): BuehnenFigur => ({ id: r.pid, name: r.name, avatar: r.avatar, zeile: `${r.score.toFixed(1)} Punkte` }))} />
+              figuren={phase.finalRanking.map((r): BuehnenFigur => ({ id: r.pid, name: r.lehrkraft ? `${r.name} (Lehrkraft)` : r.name, avatar: r.avatar, zeile: `${r.score.toFixed(1)} Punkte` }))} />
           ) : (
             <p className="text-6xl">🏆</p>
           )}
@@ -584,7 +601,7 @@ export default function HostPage() {
                     {r.rank === 1 ? "🥇" : r.rank === 2 ? "🥈" : r.rank === 3 ? "🥉" : r.rank}
                   </span>
                   <AvatarDisplay avatarId={r.avatar} size="sm" />
-                  <span className="flex-1 text-xs truncate">{r.name}</span>
+                  <span className="flex-1 text-xs truncate">{r.name}{r.lehrkraft && " 🧑‍🏫"}</span>
                   <span className="text-xs font-mono text-accent shrink-0">{r.score.toFixed(1)}</span>
                 </div>
               ))}
@@ -604,6 +621,7 @@ export default function HostPage() {
           <span className="text-sm bg-surface-hover px-3 py-1 rounded-sm font-mono">{code}</span>
           <span className="text-sm text-muted">{phase.participantCount} Teilnehmer</span>
           <span className="flex-1" />
+          {rankingKnopf}
           {autoKnopf}
           <button type="button" onClick={schalteGeschlossen} aria-pressed={geschlossen}
             title={geschlossen ? "Wieder öffnen — neue Teilnehmende können beitreten" : "Schließen — niemand Neues kann mehr beitreten"}
@@ -729,6 +747,8 @@ export default function HostPage() {
             Frage {q.idx + 1} / {q.total}
           </span>
           <span className="flex items-center gap-3">
+            {mitspielenKnopf}
+            {rankingKnopf}
             {autoKnopf}
             {zeigenKnopf}
             {auswertungKnopf}
@@ -795,6 +815,8 @@ export default function HostPage() {
           <button onClick={() => setShowJoinQR(true)} className="font-mono text-muted hover:text-fg transition-colors" title="QR zeigen">{code}</button>
           <span className="text-fg font-semibold">Frage {q.idx + 1} / {q.total}</span>
           <span className="flex items-center gap-3">
+            {mitspielenKnopf}
+            {rankingKnopf}
             {autoKnopf}
             {zeigenKnopf}
             {auswertungKnopf}
@@ -918,7 +940,7 @@ export default function HostPage() {
         <div className="flex items-center justify-between px-6 py-3 bg-surface border-b border-line">
           <button onClick={() => setShowJoinQR(true)} className="font-mono text-muted hover:text-fg transition-colors" title="QR zeigen">{code}</button>
           <span className="text-fg font-semibold">Auflösung – Frage {q.idx + 1} / {q.total}</span>
-          <span className="flex items-center gap-3">{autoKnopf}{auswertungKnopf}</span>
+          <span className="flex items-center gap-3">{mitspielenKnopf}{rankingKnopf}{autoKnopf}{auswertungKnopf}</span>
         </div>
 
         <div className="flex-1 flex flex-col gap-4 p-6 min-h-0 overflow-y-auto">
@@ -1025,7 +1047,7 @@ export default function HostPage() {
         <div className="flex items-center justify-between px-6 py-3 bg-surface border-b border-line">
           <button onClick={() => setShowJoinQR(true)} className="font-mono text-muted hover:text-fg transition-colors" title="QR zeigen">{code}</button>
           <span className="text-fg font-semibold text-xl">🏆 Zwischenranking</span>
-          <span className="flex items-center gap-3">{autoKnopf}{auswertungKnopf}</span>
+          <span className="flex items-center gap-3">{mitspielenKnopf}{rankingKnopf}{autoKnopf}{auswertungKnopf}</span>
         </div>
 
         <div className="flex-1 flex flex-col items-center justify-center gap-3 p-6 overflow-y-auto">
@@ -1038,7 +1060,7 @@ export default function HostPage() {
                 {r.rank === 1 ? "🥇" : r.rank === 2 ? "🥈" : r.rank === 3 ? "🥉" : r.rank}
               </span>
               <AvatarDisplay avatarId={r.avatar} size="sm" />
-              <span className="flex-1 text-lg font-semibold">{r.name}</span>
+              <span className="flex-1 text-lg font-semibold">{r.name}{r.lehrkraft && " 🧑‍🏫"}</span>
               <div className="text-right">
                 <div className="font-mono font-bold text-accent text-lg">{r.score.toFixed(2)}</div>
                 {r.delta > 0 && <div className="text-ok text-sm">+{r.delta.toFixed(2)}</div>}

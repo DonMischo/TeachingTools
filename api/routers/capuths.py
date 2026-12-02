@@ -475,13 +475,17 @@ def _build_ranking(s: QuizSession, scores: dict, last_delta: dict) -> list:
             })
     else:
         result = []
-        for p in _schueler(s):
+        # Die mitspielende Lehrkraft nur, wenn die Sitzung es will (Schalter am Beamer);
+        # Klassenpunkte zaehlen sie nie (_score_by_class nimmt _schueler).
+        leute = s.participants if s.teacher_in_ranking else _schueler(s)
+        for p in leute:
             result.append({
                 "pid": p.id,
                 "name": p.name,
                 "avatar": p.avatar,
                 "score": scores.get(p.id, 0.0),
                 "delta": last_delta.get(p.id, 0.0),
+                **({"lehrkraft": True} if p.teacher_id is not None else {}),
             })
     result.sort(key=lambda x: x["score"], reverse=True)
     for i, entry in enumerate(result):
@@ -499,6 +503,7 @@ def _state_msg(s: QuizSession, db: Session) -> dict:
         "team_mode": s.team_mode,
         "auto_mode": s.auto_mode,
         "closed": s.closed,
+        "teacher_in_ranking": s.teacher_in_ranking,
         "current_question_idx": s.current_question_idx,
         "total_questions": len(questions),
         "question": {
@@ -1631,6 +1636,7 @@ async def session_ws(
             else:
                 await _resync_teacher(s, db, code, websocket)
                 await websocket.send_json({"event": "auto_mode", "an": s.auto_mode})
+                await websocket.send_json({"event": "lehrkraft_ranking", "an": s.teacher_in_ranking})
         else:
             # Unauthenticated players must hold a live guest token scoped to this
             # code (only issued when the teacher opted in — enforces opt-in +
@@ -1875,6 +1881,12 @@ async def _handle_teacher_action(action: str, data: dict, s: QuizSession, db: Se
         if data.get("von") and data["von"] != ph["phase"]:
             return
         await _weiter(s, db, code)
+
+    # ── lehrkraft_ranking — mitspielende Lehrkraft im Ranking zeigen ──────────
+    elif action == "lehrkraft_ranking":
+        s.teacher_in_ranking = bool(data.get("an"))
+        db.commit()
+        await mgr.broadcast(code, {"event": "lehrkraft_ranking", "an": s.teacher_in_ranking})
 
     # ── auto — Auto-Modus an/aus ───────────────────────────────────────────
     elif action == "auto":

@@ -752,3 +752,28 @@ def test_beamer_neu_geladen_im_ranking_bekommt_erst_die_frage(db, game_session, 
             folge = [(await neu.receive_json())["event"] for _ in range(4)]
             assert folge == ["question_preview", "question_answering", "reveal", "ranking"]
     _run(db, run)
+
+
+def test_lehrkraft_im_ranking_nur_mit_schalter(db, game_session, teacher, p1, two_question_quiz):
+    from api.routers.capuths import _build_ranking
+    platz = QuizParticipant(session_id=game_session.id, name="Frau L.", avatar="owl", teacher_id=teacher.id)
+    db.add(platz)
+    db.flush()
+    db.refresh(game_session)
+    scores = {p1.id: 1.0, platz.id: 2.0}
+    assert [r["pid"] for r in _build_ranking(game_session, scores, {})] == [p1.id]
+    game_session.teacher_in_ranking = True
+    ranking = _build_ranking(game_session, scores, {})
+    assert [r["pid"] for r in ranking] == [platz.id, p1.id]
+    assert ranking[0]["lehrkraft"] is True and "lehrkraft" not in ranking[1]
+
+
+def test_schalter_lehrkraft_ranking_per_socket(db, game_session):
+    async def run():
+        async with connect_ws(app, _scope("GAME01", role="teacher")) as ws:
+            assert (await ws.receive_json())["teacher_in_ranking"] is False
+            await ws.send_json({"action": "lehrkraft_ranking", "an": True})
+            assert (await _drain_until(ws, "lehrkraft_ranking"))["an"] is True
+        db.expire_all()
+        assert db.get(QuizSession, game_session.id).teacher_in_ranking is True
+    _run(db, run)

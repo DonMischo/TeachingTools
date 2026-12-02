@@ -10,8 +10,11 @@ import { SzeneBild } from "@/components/szene/SzeneBild";
 import { SZENEN_VORLAGEN, zielIds, type GraphPunkt, type GraphTerm, type Szene } from "@/lib/szene";
 import type { Flaeche, Kreis, Marke, Pt, Skizze, Strecke, Winkel } from "@/lib/geometrie/skizze";
 import { Gruppe, ZeilenKnoepfe, move } from "./felder";
+import { KUESTEN_TYPEN, kuestenBegriffe } from "@/components/szene/KuesteSzene";
+import type { KuestenTyp } from "@/lib/szene";
 
 const LEER_SKIZZE: Szene = { art: "skizze", skizze: { strecken: [{ a: { x: 0, y: 0 }, b: { x: 6, y: 0 }, ende: "gerade", text: "g" }] } };
+const LEER_KUESTE: Szene = { art: "kueste", kueste: "kreide", ziele: ["kliff", "kehle"] };
 const LEER_GRAPH: Szene = { art: "graph", x: [-5, 5], y: [-5, 5], terme: [{ term: "x^2", text: "f" }] };
 
 /** Zahl-Eingabe, schmal; leer bleibt 0. */
@@ -129,6 +132,46 @@ function GraphFelder({ s, onChange }: { s: Extract<Szene, { art: "graph" }>; onC
   );
 }
 
+function KuestenFelder({ s, onChange }: { s: Extract<Szene, { art: "kueste" }>; onChange: (s: Szene) => void }) {
+  const moeglich = kuestenBegriffe(s.kueste);
+  const ziele = s.ziele ?? [];
+  const fehlen = ziele.filter(z => !moeglich.some(m => m.id === z));
+  return (
+    <div className="flex flex-col gap-3">
+      <select className="input text-sm w-fit" value={s.kueste} aria-label="Küste"
+        onChange={e => {
+          const kueste = e.target.value as KuestenTyp;
+          const gibt = new Set(kuestenBegriffe(kueste).map(m => m.id));
+          onChange({ ...s, kueste, ziele: ziele.filter(z => gibt.has(z)) });
+        }}>
+        {KUESTEN_TYPEN.map(k => <option key={k.id} value={k.id}>{k.name}</option>)}
+      </select>
+      <Gruppe label="Anklickbare Teile (Klickziele)">
+        <div className="flex flex-wrap gap-x-4 gap-y-1">
+          {moeglich.map(m => (
+            <label key={m.id} className="text-xs flex items-center gap-1.5">
+              <input type="checkbox" checked={ziele.includes(m.id)}
+                onChange={e => onChange({ ...s, ziele: e.target.checked ? [...ziele, m.id] : ziele.filter(z => z !== m.id) })} />
+              {m.name} <span className="text-muted font-mono">{m.id}</span>
+            </label>
+          ))}
+        </div>
+      </Gruppe>
+      {fehlen.length > 0 && <p className="text-xs text-bad">Gibt es in dieser Küste nicht: {fehlen.join(", ")}</p>}
+      <label className="text-xs flex items-center gap-2">
+        <input type="checkbox" checked={!!s.beschriften} onChange={e => onChange({ ...s, beschriften: e.target.checked || undefined })} />
+        Schilder mit den Fachbegriffen zeigen (verrät bei Klickfragen die Lösung)
+      </label>
+      {!["flach", "marsch"].includes(s.kueste) && (
+        <label className="text-xs flex items-center gap-2">
+          <input type="checkbox" checked={!!s.ganz} onChange={e => onChange({ ...s, ganz: e.target.checked || undefined })} />
+          Ganzes Kliff zeigen (sonst nur den Kliffuß — dort sind Hohlkehle, Halde und Plattform groß genug zum Antippen)
+        </label>
+      )}
+    </div>
+  );
+}
+
 export function SzeneFeld({ szene, onChange, label = "Szene statt Bild (optional)" }: {
   szene: Szene | null | undefined; onChange: (s: Szene | undefined) => void; label?: string;
 }) {
@@ -140,11 +183,13 @@ export function SzeneFeld({ szene, onChange, label = "Szene statt Bild (optional
           if (v === "weg") onChange(undefined);
           else if (v === "skizze") onChange(LEER_SKIZZE);
           else if (v === "graph") onChange(LEER_GRAPH);
+          else if (v === "kueste") onChange(LEER_KUESTE);
           else if (v) onChange(structuredClone(SZENEN_VORLAGEN[Number(v)].szene));
         }}>
         <option value="">{szene ? "Andere Szene wählen …" : "Keine Szene — wählen …"}</option>
         <option value="skizze">Leere Geometrie-Skizze</option>
         <option value="graph">Leerer Funktionsgraph</option>
+        <option value="kueste">Küste (Steil-, Flachküste, Marsch)</option>
         {SZENEN_VORLAGEN.map((v, i) => <option key={v.name} value={i}>Vorlage: {v.name}</option>)}
         {szene && <option value="weg">✕ Szene entfernen</option>}
       </select>
@@ -153,7 +198,9 @@ export function SzeneFeld({ szene, onChange, label = "Szene statt Bild (optional
           <div>
             {szene.art === "skizze"
               ? <SkizzenFelder s={szene.skizze ?? {}} onChange={skizze => onChange({ art: "skizze", skizze })} />
-              : <GraphFelder s={szene} onChange={onChange} />}
+              : szene.art === "kueste"
+                ? <KuestenFelder s={szene} onChange={onChange} />
+                : <GraphFelder s={szene} onChange={onChange} />}
           </div>
           <div className="flex flex-col gap-1">
             <SzeneBild szene={szene} ziele={{ zustand: Object.fromEntries(zielIds(szene).map(id => [id, "waehlbar" as const])) }} />

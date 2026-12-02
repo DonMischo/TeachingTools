@@ -8,13 +8,19 @@ hochzuladen. Gezeichnet wird im Browser (frontend/src/lib/szene.ts):
   Geometrie, Dreiecke, Vierecke, Kreis und Körper (lib/geometrie/skizze.ts)
 - ``{"art": "graph", "terme": [{"term": "x^2", "id": "f"}], ...}`` — Graphen
   im Koordinatensystem wie in der Sim Funktionen
+- ``{"art": "kueste", "kueste": "kreide", "ziele": ["kliff", "kehle"]}`` —
+  Querschnitt aus der Sim Küstendynamik; Klickziele sind ihre Fachbegriffe
+  (welche es gibt, hängt von der Küste ab und rechnet der Browser aus)
 
 Teile mit ``id`` sind Klickziele: Tragen die Antworten einer Auswahlfrage je
 ein ``ziel``, antworten die Lernenden mit einem Klick in die Szene.
 """
 import json
+import re
 
-ARTEN = ("skizze", "graph")
+ARTEN = ("skizze", "graph", "kueste")
+# Querschnitte aus der Sim Küstendynamik: vier Kliffe, Flachküste, Marsch
+KUESTEN = ("kreide", "moen", "mergel", "sand", "flach", "marsch")
 SKIZZEN_TEILE = ("flaechen", "strecken", "winkel", "kreise", "boegen", "marken", "zuege")
 MAX_ZEICHEN = 20_000
 
@@ -38,6 +44,8 @@ def ziel_ids(szene) -> set[str]:
             for e in sk.get(teil) or []:
                 if isinstance(e, dict) and isinstance(e.get("id"), str):
                     ids.add(e["id"])
+    elif szene.get("art") == "kueste":
+        ids.update(z for z in szene.get("ziele") or [] if isinstance(z, str))
     elif szene.get("art") == "graph":
         for teil in ("terme", "punkte"):
             for e in szene.get(teil) or []:
@@ -57,6 +65,14 @@ def szene_fehler(szene, where: str) -> list[str]:
     if art not in ARTEN:
         return [f"{where}: 'szene.art' '{art}' gibt es nicht (erlaubt: {', '.join(ARTEN)})"]
     fehler: list[str] = []
+    if art == "kueste":
+        if szene.get("kueste") not in KUESTEN:
+            fehler.append(f"{where}: 'szene.kueste' muss eines von {', '.join(KUESTEN)} sein")
+        ziele = szene.get("ziele")
+        if ziele is not None and not (isinstance(ziele, list) and all(
+                isinstance(z, str) and re.fullmatch(r"[a-z0-9_]{1,30}", z) for z in ziele)):
+            fehler.append(f"{where}: 'szene.ziele' ist eine Liste von Fachbegriffen, z.B. [\"kliff\", \"kehle\"]")
+        return fehler
     if art == "skizze":
         sk = szene.get("skizze")
         if not isinstance(sk, dict):
@@ -140,6 +156,14 @@ ANLEITUNG = {
     "graph": {
         "form": "{art: 'graph', terme: [{term: 'x^2 - 1', id?, text?}], punkte?: [{x, y, text?, id?}], x?: [-5, 5], y?: [-5, 5]}",
         "term": "Schreibweise wie in der Sim Funktionen: x^2, 2*x+1, sqrt(x), sin(x), abs(x)",
+    },
+    "kueste": {
+        "form": "{art: 'kueste', kueste: 'kreide'|'moen'|'mergel'|'sand'|'flach'|'marsch', ziele: [Fachbegriffe], beschriften?: false}",
+        "steilkueste": "kreide/moen/mergel/sand: kliff, kehle (Brandungshohlkehle), halde (Kliffhalde), plattform (Abrasionsplattform), kante, block",
+        "flachkueste": "flach: strand, duene, riff, priel, brecher, roller, vorstrand, spuel",
+        "marsch": "marsch: watt, wattpriel, vorland, aussen (Außenböschung), kronen (Deichkrone), binnen, koog",
+        "hinweis": "beschriften: true zeigt die Fachbegriffe als Schilder — bei Klickfragen weglassen",
+        "ganz": "Steilküste: Standard ist der Kliffuß (Hohlkehle, Halde, Plattform groß); ganz: true zeigt das ganze Kliff mit Abbruchkante und Schichten",
     },
     "beispiel_klick": {
         "question": "Klicke die Gerade an, die zu g parallel ist.",

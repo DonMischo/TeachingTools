@@ -94,3 +94,12 @@ def test_taskcrawler_aufgabe_mit_szene():
     assert _task_errors(task, "t") == []
     task["answers"] = [{"text": "h", "correct": True, "ziel": "x"}]
     assert any("gibt es in der Szene nicht" in f for f in _task_errors(task, "t"))
+
+
+def test_kueste_als_szene_mit_klickzielen():
+    k = {"art": "kueste", "kueste": "kreide", "ziele": ["kliff", "kehle"]}
+    assert szene.szene_fehler(k, "q") == []
+    assert szene.ziel_ids(k) == {"kliff", "kehle"}
+    assert szene.klick_fehler(k, [{"text": "Hohlkehle", "ziel": "kehle"}, {"text": "Kliff", "ziel": "kliff"}], "q") == []
+    assert szene.szene_fehler({"art": "kueste", "kueste": "fjord"}, "q")
+    assert szene.szene_fehler({"art": "kueste", "kueste": "flach", "ziele": ["Düne!"]}, "q")

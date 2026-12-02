@@ -6,11 +6,17 @@
  * grün/rot markiert.
  */
 import { useMemo } from "react";
+import dynamic from "next/dynamic";
 import { SkizzenInhalt, SKIZZE_W, SKIZZE_H, zielHelfer, type SkizzenZiele } from "@/components/geometrie/Skizze";
 import { axisStep, evalAt, fmt, parseFunction } from "@/lib/funktionen";
 import type { Szene } from "@/lib/szene";
 
 export type { SkizzenZiele as SzenenZiele, ZielZustand } from "@/components/geometrie/Skizze";
+
+// Das Küstenmodell ist groß — nur laden, wenn eine Küsten-Szene vorkommt
+const KuesteSzene = dynamic(() => import("./KuesteSzene").then(m => m.KuesteSzene), {
+  ssr: false, loading: () => <p className="p-6 text-sm text-muted">Lade die Küste …</p>,
+});
 
 const GW = 560, GH = 360, GR = 30;
 const FARBEN = ["var(--accent)", "#2f6bd0", "#16a34a", "#c026d3"];
@@ -90,13 +96,17 @@ function Graph({ s, ziele }: { s: Extract<Szene, { art: "graph" }>; ziele?: Skiz
 
 export function SzeneBild({ szene, ziele, className = "" }: { szene: Szene; ziele?: SkizzenZiele; className?: string }) {
   return (
-    <div className={`rounded-xl border border-line bg-surface text-fg overflow-hidden ${className}`} data-szene={szene.art}>
+    // Höhe passt immer auf den Bildschirm: die Breite folgt dem Seitenverhältnis (alle Szenen ~1,6–2 : 1)
+    <div className={`rounded-xl border border-line bg-surface text-fg overflow-hidden ${className}`} data-szene={szene.art}
+      style={{ maxWidth: "min(100%, calc((100dvh - 14rem) * 1.7))", marginInline: "auto" }}>
       {szene.art === "skizze" ? (
         <svg viewBox={`0 0 ${SKIZZE_W} ${SKIZZE_H}`} className="w-full h-auto" role="img" aria-label="Skizze">
           <SkizzenInhalt s={szene.skizze ?? {}} ziele={ziele} />
         </svg>
       ) : szene.art === "graph" ? (
         <Graph s={szene} ziele={ziele} />
+      ) : szene.art === "kueste" ? (
+        <KuesteSzene typ={szene.kueste} beschriften={szene.beschriften} ganz={szene.ganz} ziele={ziele} />
       ) : (
         <p className="p-3 text-sm text-muted">Diese Szene kennt TT nicht.</p>
       )}

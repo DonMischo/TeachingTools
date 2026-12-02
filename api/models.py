@@ -229,6 +229,8 @@ class QuizSession(Base):
     closed: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false(), default=False)
     # Auto-Modus: der Server schaltet Auflösung, Ranking und naechste Frage selbst weiter.
     auto_mode: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false(), default=False)
+    # Mitspielende Lehrkraft im Ranking zeigen (nie in den Klassenpunkten)
+    teacher_in_ranking: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false(), default=False)
     # QR/join-link guests may join this session (teacher opt-in)
     allow_guests: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false())
     # Zaehler fuer »Gastzugang neu starten«. Jedes Gast-Token merkt sich den
