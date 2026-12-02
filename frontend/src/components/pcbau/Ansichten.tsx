@@ -37,6 +37,8 @@ export type AnsichtProps = {
   schicht?: number;
   /** Kurzes Aufleuchten nach einer Quiz-Antwort. */
   blitz?: { id: string; ok: boolean } | null;
+  /** Szene in Caputh/TaskCrawler: mehrere Teile zugleich markiert (gewählt, richtig, falsch) */
+  zustaende?: Record<string, "waehlbar" | "gewaehlt" | "richtig" | "falsch">;
   onTeil?: (id: string) => void;
   onZiel?: (id: string) => void;
   onPort?: (id: string) => void;
@@ -91,7 +93,9 @@ function KabelBild({ g, k, ports, aktiv }: { g: Geraet; k: Kabel; ports: string[
   );
 }
 
-export function Realansicht({ g, bau, an = false, auswahl, markiert, namen, schicht, blitz, onTeil, onZiel, onPort }: AnsichtProps) {
+const ZUSTAND_FARBE = { gewaehlt: "#2f6bd0", richtig: "#22c55e", falsch: "#ef4444" } as const;
+
+export function Realansicht({ g, bau, an = false, auswahl, markiert, namen, schicht, blitz, zustaende, onTeil, onZiel, onPort }: AnsichtProps) {
   const besetzt = belegt(bau);
   const gewaehlt = auswahl?.art === "teil" ? teil(g, auswahl.id) : undefined;
   const kabelWahl = auswahl?.art === "kabel" ? auswahl.id : null;
@@ -108,8 +112,9 @@ export function Realansicht({ g, bau, an = false, auswahl, markiert, namen, schi
         const ziel = gewaehlt?.id === t.id && !drin;
         if (!drin && !ziel) return null;
         const { x, y, w, h } = t.rect;
-        const hervor = markiert === t.id || (blitz?.id === t.id);
-        const blitzFarbe = blitz?.id === t.id ? (blitz.ok ? "#22c55e" : "#ef4444") : "#facc15";
+        const zs = zustaende?.[t.id];
+        const hervor = markiert === t.id || (blitz?.id === t.id) || (!!zs && zs !== "waehlbar");
+        const blitzFarbe = zs && zs !== "waehlbar" ? ZUSTAND_FARBE[zs] : blitz?.id === t.id ? (blitz.ok ? "#22c55e" : "#ef4444") : "#facc15";
         return (
           <g key={t.id} transform={`translate(${x} ${y})`}>
             <g opacity={ziel ? .35 : 1}><Zeichnung name={t.zeichnung} w={w} h={h} an={an} /></g>
@@ -122,6 +127,7 @@ export function Realansicht({ g, bau, an = false, auswahl, markiert, namen, schi
               <rect width={w} height={h} rx={6} fill="transparent" className={onTeil ? "cursor-pointer" : ""}
                 stroke={hervor ? blitzFarbe : "transparent"} strokeWidth={hervor ? 3 : 0}
                 role={onTeil ? "button" : undefined} aria-label={onTeil ? t.name : undefined}
+                data-ziel={zs ? t.id : undefined} data-zustand={zs}
                 onClick={() => onTeil?.(t.id)}>
                 <title>{t.name}</title>
               </rect>

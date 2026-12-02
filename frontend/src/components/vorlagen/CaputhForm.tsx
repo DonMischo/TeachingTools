@@ -124,7 +124,7 @@ function FrageForm({ q, i, onChange, upload, katalog }: { q: CaputhFrage; i: num
       )}
 
       {q.type !== "timeline" && q.type !== "karte" && (
-        <SzeneFeld szene={q.szene} onChange={szene => {
+        <SzeneFeld szene={q.szene} bilder={upload ? { upload, url: p => `/uploads/quizzes/${p}` } : undefined} onChange={szene => {
           const { szene: _alt, ...rest } = q;
           // ohne Szene gibt es keine Klickziele mehr
           const ohneZiel = (rest.answers ?? []).map(({ ziel: _z, ...a }) => a);

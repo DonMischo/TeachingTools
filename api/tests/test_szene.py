@@ -103,3 +103,28 @@ def test_kueste_als_szene_mit_klickzielen():
     assert szene.klick_fehler(k, [{"text": "Hohlkehle", "ziel": "kehle"}, {"text": "Kliff", "ziel": "kliff"}], "q") == []
     assert szene.szene_fehler({"art": "kueste", "kueste": "fjord"}, "q")
     assert szene.szene_fehler({"art": "kueste", "kueste": "flach", "ziele": ["Düne!"]}, "q")
+
+
+def test_neue_szenen_arten_und_ihre_ziele():
+    pse = {"art": "pse", "ausschnitt": "haupt", "ziele": ["Cl", "Na"]}
+    dia = {"art": "diagramm", "typ": "saeulen", "werte": [{"name": "Mathe", "wert": 7, "id": "mathe"}, {"name": "Sport", "wert": 9}]}
+    pc = {"art": "pc", "geraet": "pc", "ziele": ["cpu", "ram"]}
+    vul = {"art": "vulkan", "typ": "schicht", "ziele": ["schlot"]}
+    bild = {"art": "bild", "src": "/uploads/quizzes/zelle.png", "flaechen": [
+        {"id": "kern", "form": "rechteck", "x": 40, "y": 40, "w": 20, "h": 20},
+        {"id": "wand", "form": "vieleck", "pts": [[0, 0], [100, 0], [100, 5]]}]}
+    for s in (pse, dia, pc, vul, bild):
+        assert szene.szene_fehler(s, "q") == [], s["art"]
+    assert szene.ziel_ids(pse) == {"Cl", "Na"}
+    assert szene.ziel_ids(dia) == {"mathe"}
+    assert szene.ziel_ids(bild) == {"kern", "wand"}
+
+
+def test_neue_szenen_lehnen_falsches_ab():
+    assert szene.szene_fehler({"art": "pc", "geraet": "toaster"}, "q")
+    assert szene.szene_fehler({"art": "vulkan", "typ": "schlamm"}, "q")
+    assert szene.szene_fehler({"art": "diagramm", "typ": "saeulen", "werte": []}, "q")
+    assert szene.szene_fehler({"art": "diagramm", "typ": "torte", "werte": [{"name": "a", "wert": 1}]}, "q")
+    # nur hochgeladene Bilder oder https — kein javascript: oder fremdes http
+    assert szene.szene_fehler({"art": "bild", "src": "javascript:alert(1)", "flaechen": []}, "q")
+    assert szene.szene_fehler({"art": "bild", "src": "/uploads/x.png", "flaechen": [{"id": "a", "form": "kreis"}]}, "q")

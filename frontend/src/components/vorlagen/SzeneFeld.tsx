@@ -10,6 +10,16 @@ import { SzeneBild } from "@/components/szene/SzeneBild";
 import { SZENEN_VORLAGEN, zielIds, type GraphPunkt, type GraphTerm, type Szene } from "@/lib/szene";
 import type { Flaeche, Kreis, Marke, Pt, Skizze, Strecke, Winkel } from "@/lib/geometrie/skizze";
 import { Gruppe, ZeilenKnoepfe, move } from "./felder";
+import { BildFelder, DiagrammFelder, PcFelder, PseFelder, VulkanFelder, type Bilder } from "./SzeneFelderMehr";
+
+/** Leere Szenen je Art (Auswahl »Neu: …«) */
+const LEER: Record<string, Szene> = {
+  pse: { art: "pse", ausschnitt: "haupt", ziele: [] },
+  diagramm: { art: "diagramm", typ: "saeulen", werte: [{ name: "A", wert: 3, id: "a" }, { name: "B", wert: 5, id: "b" }] },
+  pc: { art: "pc", geraet: "pc", ziele: [] },
+  vulkan: { art: "vulkan", typ: "schicht", ziele: [] },
+  bild: { art: "bild", src: "", flaechen: [] },
+};
 import { KUESTEN_TYPEN, kuestenBegriffe } from "@/components/szene/KuesteSzene";
 import type { KuestenTyp } from "@/lib/szene";
 
@@ -172,11 +182,13 @@ function KuestenFelder({ s, onChange }: { s: Extract<Szene, { art: "kueste" }>; 
   );
 }
 
-export function SzeneFeld({ szene, onChange, label = "Szene statt Bild (optional)" }: {
+export function SzeneFeld({ szene, onChange, label = "Szene statt Bild (optional)", bilder }: {
   szene: Szene | null | undefined; onChange: (s: Szene | undefined) => void; label?: string;
+  /** Hochladen für »Bild mit Klickflächen« */
+  bilder?: Bilder;
 }) {
   return (
-    <Gruppe label={label} hint="TT zeichnet die Szene selbst, mit den Bausteinen der Geometrie- und Funktionen-Sims. Teile mit »id« können die Antworten per Klick sein.">
+    <Gruppe label={label} hint="TT zeichnet die Szene selbst, mit den Bausteinen der Sims (Geometrie, Funktionen, Küste, Periodensystem, Diagramme, PC-Werkstatt, Vulkan) — oder ein eigenes Bild mit Klickflächen. Teile mit »id« können die Antworten per Klick sein.">
       <select className="input text-sm w-fit" value="" aria-label="Szene wählen"
         onChange={e => {
           const v = e.target.value;
@@ -184,23 +196,32 @@ export function SzeneFeld({ szene, onChange, label = "Szene statt Bild (optional
           else if (v === "skizze") onChange(LEER_SKIZZE);
           else if (v === "graph") onChange(LEER_GRAPH);
           else if (v === "kueste") onChange(LEER_KUESTE);
+          else if (LEER[v]) onChange(structuredClone(LEER[v]));
           else if (v) onChange(structuredClone(SZENEN_VORLAGEN[Number(v)].szene));
         }}>
         <option value="">{szene ? "Andere Szene wählen …" : "Keine Szene — wählen …"}</option>
         <option value="skizze">Leere Geometrie-Skizze</option>
         <option value="graph">Leerer Funktionsgraph</option>
         <option value="kueste">Küste (Steil-, Flachküste, Marsch)</option>
+        <option value="pse">Periodensystem</option>
+        <option value="diagramm">Diagramm (Säulen, Balken, Linie, Kreis, Klima)</option>
+        <option value="pc">PC-Werkstatt (Bauteile)</option>
+        <option value="vulkan">Vulkan im Querschnitt</option>
+        <option value="bild">Eigenes Bild mit Klickflächen</option>
         {SZENEN_VORLAGEN.map((v, i) => <option key={v.name} value={i}>Vorlage: {v.name}</option>)}
         {szene && <option value="weg">✕ Szene entfernen</option>}
       </select>
       {szene && (
         <div className="grid gap-3 lg:grid-cols-[1fr_minmax(0,360px)] items-start">
           <div>
-            {szene.art === "skizze"
-              ? <SkizzenFelder s={szene.skizze ?? {}} onChange={skizze => onChange({ art: "skizze", skizze })} />
-              : szene.art === "kueste"
-                ? <KuestenFelder s={szene} onChange={onChange} />
-                : <GraphFelder s={szene} onChange={onChange} />}
+            {szene.art === "skizze" ? <SkizzenFelder s={szene.skizze ?? {}} onChange={skizze => onChange({ art: "skizze", skizze })} />
+              : szene.art === "kueste" ? <KuestenFelder s={szene} onChange={onChange} />
+              : szene.art === "graph" ? <GraphFelder s={szene} onChange={onChange} />
+              : szene.art === "pse" ? <PseFelder s={szene} onChange={onChange} />
+              : szene.art === "diagramm" ? <DiagrammFelder s={szene} onChange={onChange} />
+              : szene.art === "pc" ? <PcFelder s={szene} onChange={onChange} />
+              : szene.art === "vulkan" ? <VulkanFelder s={szene} onChange={onChange} />
+              : <BildFelder s={szene} onChange={onChange} bilder={bilder} />}
           </div>
           <div className="flex flex-col gap-1">
             <SzeneBild szene={szene} ziele={{ zustand: Object.fromEntries(zielIds(szene).map(id => [id, "waehlbar" as const])) }} />

@@ -18,6 +18,12 @@ const KuesteSzene = dynamic(() => import("./KuesteSzene").then(m => m.KuesteSzen
   ssr: false, loading: () => <p className="p-6 text-sm text-muted">Lade die Küste …</p>,
 });
 
+const PcSzene = dynamic(() => import("./PcSzene").then(m => m.PcSzene), { ssr: false });
+import { PseSzene } from "./PseSzene";
+import { DiagrammSzene } from "./DiagrammSzene";
+import { VulkanSzene } from "./VulkanSzene";
+import { BildSzene } from "./BildSzene";
+
 const GW = 560, GH = 360, GR = 30;
 const FARBEN = ["var(--accent)", "#2f6bd0", "#16a34a", "#c026d3"];
 
@@ -94,11 +100,21 @@ function Graph({ s, ziele }: { s: Extract<Szene, { art: "graph" }>; ziele?: Skiz
   );
 }
 
+/** Breite : Höhe je Szene — daraus die größte Breite, bei der sie noch auf den Bildschirm passt */
+function verhaeltnis(s: Szene): number {
+  if (s.art === "pse") return s.ausschnitt === "ganz" ? 1.9 : 1.15;
+  if (s.art === "pc") return 1.33;
+  if (s.art === "bild") return 1.5;
+  return 1.7;
+}
+
 export function SzeneBild({ szene, ziele, className = "" }: { szene: Szene; ziele?: SkizzenZiele; className?: string }) {
   return (
-    // Höhe passt immer auf den Bildschirm: die Breite folgt dem Seitenverhältnis (alle Szenen ~1,6–2 : 1)
-    <div className={`rounded-xl border border-line bg-surface text-fg overflow-hidden ${className}`} data-szene={szene.art}
-      style={{ maxWidth: "min(100%, calc((100dvh - 14rem) * 1.7))", marginInline: "auto" }}>
+    // Außen: die Breite, die die Seite will (className). Innen: Deckel, damit die
+    // Höhe auf den Bildschirm passt (alle Szenen sind etwa 1,6–2 : 1).
+    <div className={className}>
+    <div className="rounded-xl border border-line bg-surface text-fg overflow-hidden" data-szene={szene.art}
+      style={{ maxWidth: `calc((100dvh - 14rem) * ${verhaeltnis(szene)})`, marginInline: "auto" }}>
       {szene.art === "skizze" ? (
         <svg viewBox={`0 0 ${SKIZZE_W} ${SKIZZE_H}`} className="w-full h-auto" role="img" aria-label="Skizze">
           <SkizzenInhalt s={szene.skizze ?? {}} ziele={ziele} />
@@ -107,9 +123,20 @@ export function SzeneBild({ szene, ziele, className = "" }: { szene: Szene; ziel
         <Graph s={szene} ziele={ziele} />
       ) : szene.art === "kueste" ? (
         <KuesteSzene typ={szene.kueste} beschriften={szene.beschriften} ganz={szene.ganz} ziele={ziele} />
+      ) : szene.art === "pse" ? (
+        <PseSzene ausschnitt={szene.ausschnitt} farben={szene.farben ?? true} markiert={szene.markiert} ohneSymbole={szene.ohneSymbole} ziele={ziele} />
+      ) : szene.art === "diagramm" ? (
+        <DiagrammSzene typ={szene.typ} werte={szene.werte ?? []} titel={szene.titel} einheit={szene.einheit} einheit2={szene.einheit2} ziele={ziele} />
+      ) : szene.art === "pc" ? (
+        <PcSzene geraet={szene.geraet} schicht={szene.schicht} namen={szene.namen} ziele={ziele} />
+      ) : szene.art === "vulkan" ? (
+        <VulkanSzene typ={szene.typ} beschriften={szene.beschriften} ziele={ziele} />
+      ) : szene.art === "bild" ? (
+        <BildSzene src={szene.src} alt={szene.alt} flaechen={szene.flaechen ?? []} ziele={ziele} />
       ) : (
         <p className="p-3 text-sm text-muted">Diese Szene kennt TT nicht.</p>
       )}
+    </div>
     </div>
   );
 }

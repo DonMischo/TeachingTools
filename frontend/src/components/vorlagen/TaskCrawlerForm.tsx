@@ -60,8 +60,8 @@ const ANSICHT_NAMEN: Record<string, string> = {
   folien: "Folien (klassisch)", gebaeude: "Gebäude", verlies: "Verlies", ebene: "Ebene", frei: "3D-Welt (frei laufen)",
 };
 
-function AufgabeForm({ task, onChange, katalog, name, leichter = true }: {
-  task: ExitGameTask; onChange: (t: ExitGameTask) => void; katalog?: Katalog; name: string; leichter?: boolean;
+function AufgabeForm({ task, onChange, katalog, name, leichter = true, bilder }: {
+  task: ExitGameTask; onChange: (t: ExitGameTask) => void; katalog?: Katalog; name: string; leichter?: boolean; bilder?: Bilder;
 }) {
   const sim = task.sim;
   return (
@@ -76,7 +76,7 @@ function AufgabeForm({ task, onChange, katalog, name, leichter = true }: {
       </Feld>
 
       {(task.kind === "single" || task.kind === "multi" || task.kind === "true_false" || task.kind === "input") && (
-        <SzeneFeld szene={task.szene} onChange={szene => {
+        <SzeneFeld szene={task.szene} bilder={bilder} onChange={szene => {
           const { szene: _alt, ...rest } = task;
           onChange(szene ? { ...rest, szene } : { ...rest, answers: rest.answers?.map(({ ziel: _z, ...a }) => a) });
         }} />
@@ -136,7 +136,7 @@ function AufgabeForm({ task, onChange, katalog, name, leichter = true }: {
           </label>
           {task.easierAlternative && (
             <div className="ml-6 pl-3 border-l-2 border-line">
-              <AufgabeForm task={task.easierAlternative} name={`${name}-leichter`} katalog={katalog} leichter={false}
+              <AufgabeForm task={task.easierAlternative} name={`${name}-leichter`} katalog={katalog} leichter={false} bilder={bilder}
                 onChange={easierAlternative => onChange({ ...task, easierAlternative })} />
             </div>
           )}
@@ -270,7 +270,7 @@ function FolieForm({ slide, slides, onChange, katalog, name, bilder, exitgameId 
         </div>
       )}
 
-      <SzeneFeld label="… oder Szene statt Bild (optional)"
+      <SzeneFeld label="… oder Szene statt Bild (optional)" bilder={bilder}
         szene={slide.media?.kind === "szene" ? slide.media.szene : undefined}
         onChange={szene => onChange({ ...slide, media: szene ? { kind: "szene", src: "", szene } : slide.media?.kind === "szene" ? undefined : slide.media })} />
 
@@ -329,7 +329,7 @@ function FolieForm({ slide, slides, onChange, katalog, name, bilder, exitgameId 
                 onMove={d => setTasks(move(tasks, j, d))} onRemove={() => setTasks(tasks.filter((_, k) => k !== j))} />
             </div>
           )}
-          <AufgabeForm task={t} name={`${name}-a${j}`} katalog={katalog} onChange={nt => setTasks(tasks.map((x, k) => k === j ? nt : x))} />
+          <AufgabeForm task={t} name={`${name}-a${j}`} katalog={katalog} bilder={bilder} onChange={nt => setTasks(tasks.map((x, k) => k === j ? nt : x))} />
         </div>
       ))}
       {slide.type === "task" && (

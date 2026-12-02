@@ -18,7 +18,11 @@ ein ``ziel``, antworten die Lernenden mit einem Klick in die Szene.
 import json
 import re
 
-ARTEN = ("skizze", "graph", "kueste")
+ARTEN = ("skizze", "graph", "kueste", "pse", "diagramm", "pc", "vulkan", "bild")
+DIAGRAMME = ("saeulen", "balken", "linie", "kreis", "klima")
+GERAETE = ("pc", "pc386", "pi", "handy")
+VULKANE = ("schicht", "schild")
+_ID = re.compile(r"[A-Za-z0-9_]{1,30}")
 # Querschnitte aus der Sim Küstendynamik: vier Kliffe, Flachküste, Marsch
 KUESTEN = ("kreide", "moen", "mergel", "sand", "flach", "marsch")
 SKIZZEN_TEILE = ("flaechen", "strecken", "winkel", "kreise", "boegen", "marken", "zuege")
@@ -44,8 +48,12 @@ def ziel_ids(szene) -> set[str]:
             for e in sk.get(teil) or []:
                 if isinstance(e, dict) and isinstance(e.get("id"), str):
                     ids.add(e["id"])
-    elif szene.get("art") == "kueste":
+    elif szene.get("art") in ("kueste", "pse", "pc", "vulkan"):
         ids.update(z for z in szene.get("ziele") or [] if isinstance(z, str))
+    elif szene.get("art") == "diagramm":
+        ids.update(w["id"] for w in szene.get("werte") or [] if isinstance(w, dict) and isinstance(w.get("id"), str))
+    elif szene.get("art") == "bild":
+        ids.update(f["id"] for f in szene.get("flaechen") or [] if isinstance(f, dict) and isinstance(f.get("id"), str))
     elif szene.get("art") == "graph":
         for teil in ("terme", "punkte"):
             for e in szene.get(teil) or []:
@@ -65,6 +73,48 @@ def szene_fehler(szene, where: str) -> list[str]:
     if art not in ARTEN:
         return [f"{where}: 'szene.art' '{art}' gibt es nicht (erlaubt: {', '.join(ARTEN)})"]
     fehler: list[str] = []
+    if art in ("pse", "pc", "vulkan"):
+        for feld in ("ziele", "markiert"):
+            liste = szene.get(feld)
+            if liste is not None and not (isinstance(liste, list) and all(isinstance(z, str) and _ID.fullmatch(z) for z in liste)):
+                fehler.append(f"{where}: 'szene.{feld}' ist eine Liste von Kennungen, z.B. [\"Cl\", \"Na\"]")
+        if art == "pse" and szene.get("ausschnitt") not in (None, "haupt", "ganz"):
+            fehler.append(f"{where}: 'szene.ausschnitt' muss haupt oder ganz sein")
+        if art == "pc" and szene.get("geraet") not in GERAETE:
+            fehler.append(f"{where}: 'szene.geraet' muss eines von {', '.join(GERAETE)} sein")
+        if art == "vulkan" and szene.get("typ") not in VULKANE:
+            fehler.append(f"{where}: 'szene.typ' muss schicht oder schild sein")
+        return fehler
+    if art == "diagramm":
+        if szene.get("typ") not in DIAGRAMME:
+            fehler.append(f"{where}: 'szene.typ' muss eines von {', '.join(DIAGRAMME)} sein")
+        werte = szene.get("werte")
+        if not isinstance(werte, list) or not werte or len(werte) > 40:
+            fehler.append(f"{where}: 'szene.werte' braucht 1 bis 40 Einträge [{{name, wert, id?}}]")
+        else:
+            for i, w in enumerate(werte):
+                if not (isinstance(w, dict) and isinstance(w.get("name"), str) and _zahl(w.get("wert"))):
+                    fehler.append(f"{where}: szene.werte[{i}] braucht name (Text) und wert (Zahl)")
+                elif w.get("id") is not None and not (isinstance(w["id"], str) and _ID.fullmatch(w["id"])):
+                    fehler.append(f"{where}: szene.werte[{i}].id ist eine Kennung ohne Leerzeichen")
+        return fehler
+    if art == "bild":
+        src = szene.get("src")
+        if not (isinstance(src, str) and (src.startswith("/uploads/") or src.startswith("https://"))):
+            fehler.append(f"{where}: 'szene.src' muss ein hochgeladenes Bild (/uploads/…) oder eine https-Adresse sein")
+        for i, f in enumerate(szene.get("flaechen") or []):
+            ok = isinstance(f, dict) and isinstance(f.get("id"), str) and _ID.fullmatch(f["id"])
+            if ok and f.get("form") == "rechteck":
+                ok = all(_zahl(f.get(k)) for k in ("x", "y", "w", "h"))
+            elif ok and f.get("form") == "vieleck":
+                pts = f.get("pts")
+                ok = isinstance(pts, list) and len(pts) >= 3 and all(
+                    isinstance(p, list) and len(p) == 2 and all(_zahl(v) for v in p) for p in pts)
+            else:
+                ok = False
+            if not ok:
+                fehler.append(f"{where}: szene.flaechen[{i}] braucht id und form rechteck (x, y, w, h) oder vieleck (pts), Angaben in Prozent")
+        return fehler
     if art == "kueste":
         if szene.get("kueste") not in KUESTEN:
             fehler.append(f"{where}: 'szene.kueste' muss eines von {', '.join(KUESTEN)} sein")
@@ -165,6 +215,14 @@ ANLEITUNG = {
         "hinweis": "beschriften: true zeigt die Fachbegriffe als Schilder — bei Klickfragen weglassen",
         "ganz": "Steilküste: Standard ist der Kliffuß (Hohlkehle, Halde, Plattform groß); ganz: true zeigt das ganze Kliff mit Abbruchkante und Schichten",
     },
+    "pse": "{art: 'pse', ausschnitt: 'haupt'|'ganz', ziele: ['Cl', 'Na', …], markiert?: [...], ohneSymbole?: false} — Klickziele sind Elementsymbole",
+    "diagramm": "{art: 'diagramm', typ: 'saeulen'|'balken'|'linie'|'kreis'|'klima', titel?, einheit?, werte: [{name, wert, id?}]} — "
+                "beim Klimadiagramm wert = Temperatur (°C), wert2 = Niederschlag (mm), 12 Monate",
+    "pc": "{art: 'pc', geraet: 'pc'|'pc386'|'pi'|'handy', ziele: [Teile-ids]} — PC: cpu, ram, gpu, psu, m2, hdd, mainboard, kuehler, chipsatz, cmos",
+    "vulkan": "{art: 'vulkan', typ: 'schicht'|'schild', ziele: [...]} — schicht: magmakammer, schlot, krater, nebenkrater, lavaschicht, "
+              "ascheschicht, aschewolke, grundgebirge; schild: magmakammer, schlot, krater, lavastrom, spalte, lavadecken, grundgebirge",
+    "bild": "{art: 'bild', src: '/uploads/…', flaechen: [{id, form: 'rechteck', x, y, w, h} | {id, form: 'vieleck', pts: [[x, y], …]}]} — "
+            "Angaben in Prozent des Bildes; besser im Formular zeichnen",
     "beispiel_klick": {
         "question": "Klicke die Gerade an, die zu g parallel ist.",
         "szene": {"art": "skizze", "skizze": {"strecken": [

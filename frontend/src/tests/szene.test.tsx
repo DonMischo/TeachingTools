@@ -62,3 +62,36 @@ describe("Küste als Szene", () => {
     expect(zielIds({ art: "kueste", kueste: "marsch", ziele: ["watt", "koog"] })).toEqual(["watt", "koog"]);
   });
 });
+
+describe("Periodensystem, Diagramm, PC, Vulkan, Bild als Szene", () => {
+  it("die Vorlagen nennen nur Ziele, die es gibt", async () => {
+    const { pseSymbole } = await import("@/components/szene/PseSzene");
+    const { pcTeile } = await import("@/components/szene/PcSzene");
+    const { VULKAN_TEILE } = await import("@/components/szene/VulkanSzene");
+    for (const { name, szene: s } of SZENEN_VORLAGEN) {
+      const gibt = s.art === "pse" ? pseSymbole(s.ausschnitt ?? "haupt")
+        : s.art === "pc" ? pcTeile(s.geraet, s.schicht).map(t => t.id)
+        : s.art === "vulkan" ? VULKAN_TEILE[s.typ].map(t => t.id) : null;
+      if (gibt) expect(gibt, name).toEqual(expect.arrayContaining((s as { ziele?: string[] }).ziele ?? []));
+    }
+  });
+
+  it.each([
+    ["pse", { art: "pse", ausschnitt: "haupt", ziele: ["Cl", "Na"] } as Szene, "Cl"],
+    ["diagramm", { art: "diagramm", typ: "saeulen", werte: [{ name: "A", wert: 2, id: "a" }, { name: "B", wert: 3, id: "b" }] } as Szene, "b"],
+    ["vulkan", { art: "vulkan", typ: "schicht", ziele: ["schlot", "krater"] } as Szene, "schlot"],
+    ["bild", { art: "bild", src: "/x.png", flaechen: [{ id: "kern", form: "rechteck", x: 1, y: 1, w: 5, h: 5 }] } as Szene, "kern"],
+  ])("%s: Klick auf ein Ziel wird gemeldet", (_art, s, id) => {
+    const onKlick = vi.fn();
+    const { container } = render(<SzeneBild szene={s} ziele={{ zustand: Object.fromEntries(zielIds(s).map(z => [z, "waehlbar"])), onKlick }} />);
+    fireEvent.click(container.querySelector(`[data-ziel="${id}"]`)!);
+    expect(onKlick).toHaveBeenCalledWith(id);
+  });
+
+  it("Klimadiagramm zeichnet Temperaturlinie und Niederschlagssäulen", () => {
+    const v = SZENEN_VORLAGEN.find(x => x.name.startsWith("Klimadiagramm"))!.szene;
+    const { container } = render(<SzeneBild szene={v} />);
+    expect(container.querySelectorAll("polyline")).toHaveLength(1);
+    expect(container.querySelectorAll("rect").length).toBeGreaterThanOrEqual(12);
+  });
+});
