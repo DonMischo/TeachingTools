@@ -31,6 +31,7 @@ import { ERFOLGE as MEDIEN_ERFOLGE } from "@/lib/medien/erfolge";
 import { ERFOLGE as STOCHASTIK_ERFOLGE, lade as ladeStochastik } from "@/lib/stochastik/erfolge";
 import { ERFOLGE as BILDER_ERFOLGE, lade as ladeBilder, ladeSterne as ladeBildfunk } from "@/lib/bilder/erfolge";
 import { ERFOLGE as FREI_ERFOLGE, ladeErfolge as ladeFrei } from "@/lib/gebaeude/erfolge";
+import { ERFOLGE as RUHE_ERFOLGE, ladeErfolge as ladeRuhe } from "@/lib/ruhesafari/erfolge";
 import { leer as medienLeer, sauber as medienSauber, type Fortschritt as MedienStand } from "@/lib/medien/fortschritt";
 
 /** Ein Erfolg, wie ihn die Übersicht zeigt — unabhängig davon, woher er kommt. */
@@ -260,6 +261,15 @@ function bilder(): SchauErfolg[] {
 }
 
 /** TaskCrawler in der 3D-Welt: Minispiele (Kämpfe, Bosse, Sammelspiele), für alle Spiele zusammen. */
+/** Ruhe-Safari: Stand der Klasse auf diesem Gerät, fester Schlüssel. */
+function ruheSafari(): SchauErfolg[] {
+  const stand = ladeRuhe();
+  return RUHE_ERFOLGE.map(e => ({
+    id: e.id, icon: e.icon, name: e.name, text: e.text,
+    wert: Math.min(e.wert(stand), e.ziel), ziel: e.ziel, erreicht: e.wert(stand) >= e.ziel,
+  }));
+}
+
 function taskcrawler(): SchauErfolg[] {
   const s = ladeFrei();
   return FREI_ERFOLGE.map(e => ({
@@ -280,6 +290,7 @@ export const WERKZEUGE: WerkzeugErfolge[] = [
   { slug: "regeln", name: "Regel-Labor", icon: "🧬", bereich: "Simulationen", lies: regeln },
   { slug: "stochastik", name: "Daten und Stochastik", icon: "🎲", bereich: "Simulationen", lies: stochastik },
   { slug: "bilder", name: "Digitale Bilder", icon: "🖼️", bereich: "Simulationen", lies: bilder },
+  { slug: "ruhe-safari", name: "Ruhe-Safari", icon: "🦒", bereich: "Werkzeuge", link: "/tools/ruhe-safari", lies: ruheSafari },
   { slug: "taskcrawler", name: "TaskCrawler – Minispiele", icon: "⚔️", bereich: "Spiele", link: "/play", lies: taskcrawler },
 ];
 

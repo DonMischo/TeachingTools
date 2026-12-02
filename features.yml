@@ -1200,7 +1200,24 @@ tools:
     faehigkeiten: {use: [true, false]}
     kann:
       - Widgets Uhr, Timer, Stoppuhr, Arbeitsform, Notizen
-      - Frei anordnen, Layout im Browser gespeichert
+      - Frei anordnen und an der Ecke skalieren, Layout im Browser gespeichert
+      - Notizen in Markdown mit Tabellen, Listen, Aufgabenlisten, Überschriften, fett, kursiv, durchgestrichen, Code
+      - Timer mit Stunden, Minuten und Sekunden (je zweistellig)
+      - Arbeitsform-Bilder mit Lexi und zufällig gemischten Mitschüler·innen (Pixel, eigene Figuren)
+      - Hintergrund wählbar, auch die Ruhe-Safari-Szene hinter den Widgets
+  - id: ruhe-safari
+    name: Ruhe-Safari
+    faehigkeiten: {use: [true, false]}
+    kann:
+      - Lautstärke-Begleiter für den Beamer, Mikrofon nur im Browser (nichts wird aufgenommen oder verschickt)
+      - Scheue Tiere zeigen sich in der Stille, bei Lärm zieht die Szene zu; keine Punkte, keine Nadel, keine Ampel
+      - Drei Szenen (Savanne, Korallenriff, Wald) mit je 7 Tieren, davon 2 selten; Vektor- und Pixel-Stil, Tag und Nacht
+      - Ziele Stumm, Einzelarbeit, Partnerarbeit oder eigener Pegel, Kalibrierung auf den Raum, Mikrofonwahl
+      - Zeit 5–45 min, eigene Dauer oder ohne Limit, Phasen mit eigenem Ziel und Vorlagen, geplanter Start
+      - Karenz, Erholung, Takt, Nachsicht für Ausrutscher, Zeit nur im Ruhebereich zählen
+      - Pause, +5 min, Tasten Leertaste/+/−/F, Vollbild, Beamer-Modus, sanfter Abschluss mit Zusammenfassung
+      - Einstellungen im Browser, Export und Import als JSON
+      - Optional Erfolge, Verlauf in der Klassensitzung und Hauspunkte nach Bestätigung
   - id: stundenplaner
     name: Stundenplaner
     faehigkeiten: {use: [true, false], create: [true, false]}

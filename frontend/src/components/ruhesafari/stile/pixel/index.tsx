@@ -1,0 +1,226 @@
+"use client";
+/**
+ * Pixel-Stil der Ruhe-Safari: zeichnet 160 × 90 Pixel auf ein Canvas und lässt
+ * den Browser scharfkantig hochskalieren (image-rendering: pixelated).
+ * Bewegung in ganzen Pixeln, ~12 Bilder je Sekunde; mit reduzierter Bewegung
+ * stehen die Tiere still.
+ */
+import { useEffect, useRef } from "react";
+import type { Sichtung } from "@/lib/ruhesafari/typen";
+import type { BuehnenProps, StilDef } from "../typen";
+import { PB, PH, type Palette, type PixelSzene } from "./typen";
+import { kreis, mische, verlauf } from "./werkzeug";
+import { SAVANNE_PIXEL } from "./savanne";
+import { RIFF_PIXEL } from "./riff";
+import { WALD_PIXEL } from "./wald";
+
+const SAETZE: Record<string, PixelSzene> = {
+  savanne: SAVANNE_PIXEL,
+  riff: RIFF_PIXEL,
+  wald: WALD_PIXEL,
+};
+
+// ── Sprites vorbereiten ────────────────────────────────────────────────────
+
+const spriteCache = new Map<string, HTMLCanvasElement>();
+
+export function spriteMasse(zeilen: string[]) {
+  return { b: Math.max(...zeilen.map(z => z.length)), h: zeilen.length };
+}
+
+function spriteCanvas(zeilen: string[], palette: Palette, gespiegelt: boolean, schluessel: string): HTMLCanvasElement {
+  const k = `${schluessel}:${gespiegelt ? 1 : 0}`;
+  const alt = spriteCache.get(k);
+  if (alt) return alt;
+  const { b, h } = spriteMasse(zeilen);
+  const c = document.createElement("canvas");
+  c.width = b;
+  c.height = h;
+  const ctx = c.getContext("2d")!;
+  zeilen.forEach((z, y) => {
+    for (let x = 0; x < z.length; x++) {
+      const f = palette[z[x]];
+      if (!f) continue;
+      ctx.fillStyle = f;
+      ctx.fillRect(gespiegelt ? b - 1 - x : x, y, 1, 1);
+    }
+  });
+  spriteCache.set(k, c);
+  return c;
+}
+
+// ── Bühne ──────────────────────────────────────────────────────────────────
+
+const STERNE = Array.from({ length: 40 }, (_, i) => ({ x: (i * 37) % PB, y: (i * 23) % 44, d: i % 5 }));
+
+function wolke(ctx: CanvasRenderingContext2D, x: number, y: number, s: number, farbe: string) {
+  kreis(ctx, x, y, 6 * s, farbe);
+  kreis(ctx, x - 7 * s, y + 2 * s, 4 * s, farbe);
+  kreis(ctx, x + 8 * s, y + 2 * s, 5 * s, farbe);
+  ctx.fillStyle = farbe;
+  ctx.fillRect(Math.round(x - 10 * s), Math.round(y + 2 * s), Math.round(22 * s), Math.round(4 * s));
+}
+
+function versatz(s: Sichtung, ruhe: string, t: number, ruhig: boolean): [number, number] {
+  if (ruhig) return [0, 0];
+  const p = t / 1000 + s.nr * 1.3;
+  switch (ruhe) {
+    case "wippen": return [0, Math.sin(p * 1.2) > 0.6 ? -1 : 0];
+    case "atmen": return [0, Math.sin(p * 1.7) > 0.85 ? -1 : 0];
+    case "schwimmen": return [Math.round(Math.sin(p * 0.8) * 2), Math.round(Math.sin(p * 1.3))];
+    case "schweben": return [0, Math.round(Math.sin(p * 1.1) * 2)];
+    case "flattern": return [0, Math.round(Math.sin(p * 1.6) * 1.5)];
+    case "schnuppern": return [0, p % 2.8 < 0.15 ? -1 : 0];
+    default: return [0, 0];
+  }
+}
+
+function PixelBuehne(props: BuehnenProps) {
+  const leinwand = useRef<HTMLCanvasElement>(null);
+  const aktuell = useRef(props);
+  aktuell.current = props;
+  const trueb = useRef({ wert: props.trueb, seit: 0 });
+  const flucht = useRef(new Map<number, number>());
+
+  useEffect(() => {
+    const c = leinwand.current;
+    const ctx = c?.getContext("2d");
+    if (!c || !ctx) return;
+    let land: { key: string; bild: HTMLCanvasElement } | null = null;
+    let laeuft = true;
+    let zuletzt = 0;
+
+    const zeichne = (t: number) => {
+      const { szene, tiere, geflohen, nacht, himmel, ruhig } = aktuell.current;
+      const satz = SAETZE[szene.id] ?? SAVANNE_PIXEL;
+      const jetzt = Date.now();
+      if (aktuell.current.trueb !== trueb.current.wert) trueb.current = { wert: aktuell.current.trueb, seit: jetzt };
+      const tp = Math.min(1, (jetzt - trueb.current.seit) / 2500);
+      const nebel = trueb.current.wert ? tp : 1 - tp;
+
+      // Himmel
+      const [oben, unten] = nacht ? satz.himmel.nacht : satz.himmel.tag;
+      verlauf(ctx, 0, PH, PB, oben, unten, 6);
+      if (nacht) {
+        for (const s of STERNE) {
+          ctx.fillStyle = ruhig || Math.sin(t / 900 + s.d) > -0.5 ? "#ffffff" : "#8890b0";
+          ctx.fillRect(s.x, s.y, 1, 1);
+        }
+      }
+      if (himmel != null) {
+        const sx = 12 + himmel * (PB - 24);
+        const sy = satz.bogen.rand - Math.sin(himmel * Math.PI) * (satz.bogen.rand - satz.bogen.scheitel);
+        if (nacht) {
+          kreis(ctx, sx, sy, 4, "#f1edd6");
+          kreis(ctx, sx + 2, sy - 1, 3, mische(oben, unten, 0.2));
+        } else {
+          kreis(ctx, sx, sy, 6, mische("#ffd970", unten, 0.5));
+          kreis(ctx, sx, sy, 5, "#ffd970");
+        }
+      }
+
+      // Land (einmal je Szene und Tageszeit gezeichnet)
+      const key = `${szene.id}:${nacht}`;
+      if (!land || land.key !== key) {
+        const bild = document.createElement("canvas");
+        bild.width = PB;
+        bild.height = PH;
+        satz.hintergrund(bild.getContext("2d")!, nacht);
+        land = { key, bild };
+      }
+      ctx.drawImage(land.bild, 0, 0);
+
+      // Tiere, hinten zuerst
+      const nachTier = new Map(szene.tiere.map(x => [x.id, x]));
+      const male = (s: Sichtung, fliehend: boolean) => {
+        const zeilen = satz.tiere[s.tierId];
+        const tier = nachTier.get(s.tierId);
+        if (!zeilen || !tier) return;
+        const bild = spriteCanvas(zeilen, satz.palette, s.gespiegelt, `${szene.id}:${s.tierId}`);
+        let [dx, dy] = versatz(s, tier.ruhe, t, ruhig);
+        let alpha = ruhig ? 1 : Math.min(1, (jetzt - s.seit) / 2000);
+        if (fliehend) {
+          if (!flucht.current.has(s.nr)) flucht.current.set(s.nr, jetzt);
+          const fp = (jetzt - flucht.current.get(s.nr)!) / 1600;
+          dx += Math.round(fp * fp * 180) * (s.gespiegelt ? -1 : 1);
+          dy = 0;
+          alpha = Math.max(0, 1 - fp);
+        }
+        const x = Math.round(s.x * PB - bild.width / 2) + dx;
+        const y = Math.round(s.y * PH - bild.height) + dy;
+        ctx.globalAlpha = alpha * 0.18;
+        ctx.fillStyle = "#000";
+        ctx.fillRect(x + 2, Math.round(s.y * PH), bild.width - 4, 1);
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(bild, x, y);
+        ctx.globalAlpha = 1;
+      };
+      [...tiere].sort((a, b) => a.y - b.y).forEach(s => male(s, false));
+      geflohen.forEach(s => male(s, true));
+      if (geflohen.length === 0) flucht.current.clear();
+
+      satz.vordergrund?.(ctx, nacht);
+      if (nacht) {
+        ctx.fillStyle = "rgba(27,35,80,0.22)";
+        ctx.fillRect(0, 0, PB, PH);
+      }
+
+      // Zu laut: grauer Schleier im Schachbrett, Wolken ziehen herein
+      if (nebel > 0) {
+        ctx.globalAlpha = nebel * 0.55;
+        ctx.fillStyle = satz.wolke;
+        for (let y = 0; y < PH; y++) for (let x = (y % 2); x < PB; x += 2) ctx.fillRect(x, y, 1, 1);
+        ctx.globalAlpha = Math.min(1, nebel * 1.4);
+        const ab = Math.round((1 - nebel) * -30);
+        wolke(ctx, 24, 10 + ab, 1.3, satz.wolke);
+        wolke(ctx, 76, 6 + ab, 1.6, mische(satz.wolke, "#ffffff", 0.12));
+        wolke(ctx, 132, 12 + ab, 1.4, satz.wolke);
+        wolke(ctx, 52, 24 + ab, 1, mische(satz.wolke, "#000000", 0.08));
+        wolke(ctx, 108, 26 + ab, 1.1, satz.wolke);
+        ctx.globalAlpha = 1;
+      }
+    };
+
+    const runde = (t: number) => {
+      if (!laeuft) return;
+      if (t - zuletzt > 80) { zuletzt = t; zeichne(t); }
+      requestAnimationFrame(runde);
+    };
+    requestAnimationFrame(runde);
+    return () => { laeuft = false; };
+  }, []);
+
+  return (
+    <canvas ref={leinwand} width={PB} height={PH} role="img" aria-label={props.szene.name}
+      className="block w-full h-full object-cover" style={{ imageRendering: "pixelated" }} />
+  );
+}
+
+function TierBild({ szene, tier, groesse }: { szene: string; tier: string; groesse: number }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const satz = SAETZE[szene];
+  const zeilen = satz?.tiere[tier];
+  useEffect(() => {
+    const c = ref.current;
+    if (!c || !zeilen || !satz) return;
+    const bild = spriteCanvas(zeilen, satz.palette, false, `${szene}:${tier}`);
+    c.width = bild.width;
+    c.height = bild.height;
+    c.getContext("2d")!.drawImage(bild, 0, 0);
+  }, [zeilen, satz, szene, tier]);
+  if (!zeilen) return <span style={{ width: groesse, height: groesse, display: "inline-block" }} />;
+  const { b, h } = spriteMasse(zeilen);
+  const k = groesse / Math.max(b, h);
+  return <canvas ref={ref} aria-hidden style={{ width: b * k, height: h * k, imageRendering: "pixelated", display: "block", margin: "auto" }} />;
+}
+
+export const PIXEL_STIL: StilDef = {
+  id: "pixel",
+  name: "Pixel",
+  Buehne: PixelBuehne,
+  TierBild,
+  hatTier: (szene, tier) => !!SAETZE[szene]?.tiere[tier],
+};
+
+/** Für Tests: alle Sätze mit Palette, um Zeichen ohne Farbe zu finden. */
+export const PIXEL_SAETZE = SAETZE;

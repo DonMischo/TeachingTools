@@ -1066,7 +1066,22 @@ export const FEATURE_HELP: Record<string, FeatureHelp> = {
     intro: "Anzeige-Screen für Beamer/Board mit frei platzierbaren Widgets.",
     sections: [
       { label: "🎯 Nutzung", text: "Widgets ein-/ausblenden und frei anordnen: Uhr, Timer, Stoppuhr, Arbeitsform, Notizen." },
+      { label: "🦒 Hintergrund", text: "Unter ⚙ Widgets lässt sich die Ruhe-Safari als Hintergrund wählen: Die Szene liegt hinter den Widgets, die Karte unten rechts startet und pausiert sie. Ziele, Kalibrierung, Phasen und Stil stellst du in der Ruhe-Safari selbst ein, sie gelten hier mit." },
+      { label: "⏱ Timer", text: "Stunden, Minuten und Sekunden je zweistellig; Pfeiltasten zählen hoch und runter." },
+      { label: "↘ Größe", text: "Die Ecke ◢ unten rechts ziehen vergrößert oder verkleinert ein Widget samt Schrift (halb bis vierfach). Doppelklick auf die Ecke = normale Größe." },
+      { label: "📝 Notizen", text: "Notizen sind Markdown: **fett**, *kursiv*, ~~durchgestrichen~~, Überschriften, Listen, Aufgabenlisten (- [ ]), Tabellen und Code – die Knöpfe setzen die Zeichen. »👁 Ansicht« zeigt das Ergebnis, Doppelklick darauf bearbeitet wieder." },
       { label: "💾 Layout", text: "Die Anordnung wird lokal im Browser gespeichert." },
+    ],
+  },
+  "ruhe-safari": {
+    title: "Ruhe-Safari",
+    intro: "Lautstärke-Begleiter für den Beamer: Solange die Klasse unter dem Ziel bleibt, zeigen sich nach und nach scheue Tiere. Wird es zu laut, zieht die Szene zu. Keine Punkte, keine Nadel, keine Ampel.",
+    sections: [
+      { label: "🎙 Mikrofon", text: "Gemessen wird nur die Lautstärke, direkt im Browser. Nichts wird aufgenommen, gespeichert oder verschickt. Das Mikrofon braucht https (oder localhost). »Raum kalibrieren« misst 10 s den Ruhepegel; die Ziele Stumm, Einzelarbeit und Partnerarbeit richten sich dann nach dem Raum." },
+      { label: "⏱ Zeit", text: "5–45 Minuten, eigene Dauer oder ohne Zeitlimit, auch als Phasen mit eigenem Ziel (Vorlagen speicherbar). Sonne/Mond oder ein dünner Bogen zeigen die Zeit. Start sofort oder in 1–5 Minuten. Tasten: Leertaste = Pause, + / − = eine Minute mehr/weniger, F = Vollbild." },
+      { label: "🦒 Tiere", text: "Erstes Tier nach 10–20 s Ruhe, dann etwa alle 5 Minuten. Drei Szenen (Savanne, Korallenriff, Wald) mit je 7 Tieren, 2 davon selten. Bei »zu laut« pausiert die Szene oder die Tiere laufen weg. Karenz, Erholung, Takt und Nachsicht (Ausrutscher) sind einstellbar." },
+      { label: "🎨 Darstellung", text: "Vektor- oder Pixel-Stil (☰-Menü), Tag oder Nacht, Tiersammlung, Beamer-Modus blendet die Knöpfe nach 3 s ohne Maus aus. Einstellungen bleiben im Browser und lassen sich als JSON exportieren und importieren." },
+      { label: "🏠 TT", text: "Alles aus, bis du es einschaltest: Erfolge (/erfolge), Zusammenfassung in der Klassensitzung, Hauspunkte nach einer Mindestzeit (du bestätigst jedes Mal). Die Klasse verknüpfst du freiwillig vor dem Start." },
     ],
   },
   "main-character": {

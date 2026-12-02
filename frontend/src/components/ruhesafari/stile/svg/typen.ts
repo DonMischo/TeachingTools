@@ -1,0 +1,22 @@
+import type { FC } from "react";
+
+/**
+ * Bildersatz einer Szene im Vektor-Stil.
+ *
+ * Bühne: 1600 × 900. Tiere: je ein Bild in einem Kasten 100 × 100, Blick nach
+ * rechts, Fußpunkt unten in der Mitte (50 | 100). Der Zeichner skaliert,
+ * spiegelt und bewegt sie.
+ */
+export interface SvgSzene {
+  /** Himmel oben/unten bei Tag und Nacht (Verlauf) */
+  himmel: { tag: [string, string]; nacht: [string, string] };
+  /** wo Sonne und Mond laufen: Höhe am Rand und im Scheitel */
+  bogen: { rand: number; scheitel: number };
+  /** Land, Wasser, Bäume — hinter den Tieren */
+  Hintergrund: FC<{ nacht: boolean }>;
+  /** vor den Tieren (Grasbüschel, Korallen) */
+  Vordergrund?: FC<{ nacht: boolean }>;
+  /** Farbe der Wolken, wenn es zu laut wird */
+  wolke: string;
+  tiere: Record<string, FC>;
+}

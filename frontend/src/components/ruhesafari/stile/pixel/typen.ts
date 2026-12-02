@@ -1,0 +1,24 @@
+/**
+ * Bildersatz einer Szene im Pixel-Stil.
+ *
+ * Bühne: 160 × 90 Pixel, hochskaliert mit image-rendering: pixelated.
+ * Sprites: Zeilen aus Zeichen, je Zeichen eine Farbe der Szenen-Palette,
+ * ».« = durchsichtig. Blick nach rechts, Fußpunkt unten in der Mitte.
+ */
+export type Palette = Record<string, string>;
+
+export interface PixelSzene {
+  /** begrenzte Palette der Szene (Tiere) */
+  palette: Palette;
+  /** Himmel/Wasser oben und unten, Tag und Nacht */
+  himmel: { tag: [string, string]; nacht: [string, string] };
+  bogen: { rand: number; scheitel: number };
+  /** zeichnet Land, Bäume usw. auf die 160 × 90 Fläche */
+  hintergrund: (ctx: CanvasRenderingContext2D, nacht: boolean) => void;
+  vordergrund?: (ctx: CanvasRenderingContext2D, nacht: boolean) => void;
+  wolke: string;
+  tiere: Record<string, string[]>;
+}
+
+export const PB = 160;
+export const PH = 90;

@@ -56,6 +56,14 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#60a5fa",
   },
   {
+    slug: "ruhe-safari",
+    href: "/tools/ruhe-safari",
+    icon: "🦒",
+    title: "Ruhe-Safari",
+    description: "Lautstärke-Begleiter für den Beamer: Bleibt die Klasse leise, zeigen sich scheue Tiere. Misst nur im Browser.",
+    color: "#d9a43c",
+  },
+  {
     slug: "kompendium",
     href: "/tools/kompendium",
     icon: "📚",

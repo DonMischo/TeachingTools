@@ -1,0 +1,299 @@
+/**
+ * Ruhe-Safari: der Ablauf als reiner Zustandsautomat.
+ *
+ * Kein React, keine Uhr, kein Zufall von außen: `schritt` bekommt die Zeit, den
+ * geglätteten Pegel und eine Zufallsquelle und gibt den neuen Zustand zurück.
+ * Deshalb lässt sich alles mit einer falschen Uhr testen.
+ *
+ * Zustände: idle (noch nicht oder geplant gestartet), ruhig, zuLaut,
+ * erholung (nach »zu laut« erst N Sekunden ruhig), fertig. `pausiert` liegt quer
+ * dazu: in der Pause bleibt alles stehen.
+ */
+import { grenzeFuer } from "./laut";
+import type { Einstellungen, Sichtung, Szene, Tier } from "./typen";
+
+export type Lage = "idle" | "ruhig" | "zuLaut" | "erholung" | "fertig";
+
+export interface PlanPhase {
+  name: string;
+  /** null = ohne Zeitlimit */
+  dauerMs: number | null;
+  grenze: number;
+}
+
+export interface Plan {
+  phasen: PlanPhase[];
+  karenzMs: number;
+  erholungMs: number;
+  ersteTierMinMs: number;
+  ersteTierMaxMs: number;
+  tierAbstandMs: number;
+  selteneChance: number;
+  zuLaut: Einstellungen["zuLaut"];
+  nachsicht: { an: boolean; anzahl: number; fensterMs: number };
+  zeitModus: Einstellungen["zeitModus"];
+  empfindlichkeit: number;
+}
+
+export interface Zustand {
+  lage: Lage;
+  pausiert: boolean;
+  /** geplanter Start (ms), solange lage = idle */
+  startUm: number | null;
+  phase: number;
+  /** gezählte Zeit der laufenden Phase (Uhr oder nur Ruhezeit, je zeitModus) */
+  phaseMs: number;
+  /** +5 min / −1 min auf die laufende Phase */
+  extraMs: number;
+  /** wie lange es schon ununterbrochen zu laut ist */
+  ueberMs: number;
+  erholungMs: number;
+  /** Ruhezeit seit dem letzten Tier und wann das nächste fällig ist */
+  tierRuheMs: number;
+  naechstesTierMs: number;
+  tiere: Sichtung[];
+  /** gerade weggelaufene Tiere (für die Animation) */
+  geflohen: Sichtung[];
+  /** Zeitstempel, ab wann die Szene getrübt ist (null = klar) */
+  truebSeit: number | null;
+  /** Zeitstempel verziehener Ausrutscher */
+  ausrutscher: number[];
+  zaehler: number;
+  /** Statistik für den Abschluss */
+  gesehen: Record<string, number>;
+  ruheMs: number;
+  gesamtMs: number;
+  serieMs: number;
+  laengsteSerieMs: number;
+  letzteZeit: number | null;
+  /** letzter (korrigierter) Pegel und ob er über der Grenze lag, nur zur Anzeige */
+  pegel: number;
+  ueber: boolean;
+}
+
+export interface Messung {
+  jetzt: number;
+  /** geglätteter Pegel (0–100) */
+  pegel: number;
+}
+
+export type Zufall = () => number;
+
+// ── Plan aus den Einstellungen ─────────────────────────────────────────────
+
+export function plane(cfg: Einstellungen): Plan {
+  const roh = cfg.phasenAn && cfg.phasen.length > 0
+    ? cfg.phasen
+    : [{ name: "Stillarbeit", minuten: cfg.minuten, ziel: cfg.ziel }];
+  return {
+    phasen: roh.map(p => ({
+      name: p.name,
+      dauerMs: p.minuten == null ? null : Math.max(0, p.minuten) * 60_000,
+      grenze: grenzeFuer(p.ziel, cfg),
+    })),
+    karenzMs: cfg.karenzS * 1000,
+    erholungMs: cfg.erholungS * 1000,
+    ersteTierMinMs: cfg.ersteTierMinS * 1000,
+    ersteTierMaxMs: Math.max(cfg.ersteTierMinS, cfg.ersteTierMaxS) * 1000,
+    tierAbstandMs: cfg.tierAbstandS * 1000,
+    selteneChance: cfg.selteneChance,
+    zuLaut: cfg.zuLaut,
+    nachsicht: { an: cfg.nachsicht.an, anzahl: cfg.nachsicht.anzahl, fensterMs: cfg.nachsicht.fensterMin * 60_000 },
+    zeitModus: cfg.zeitModus,
+    empfindlichkeit: cfg.empfindlichkeit,
+  };
+}
+
+// ── Anfang und Bedienung ───────────────────────────────────────────────────
+
+export function leer(): Zustand {
+  return {
+    lage: "idle", pausiert: false, startUm: null, phase: 0, phaseMs: 0, extraMs: 0,
+    ueberMs: 0, erholungMs: 0, tierRuheMs: 0, naechstesTierMs: 0,
+    tiere: [], geflohen: [], truebSeit: null, ausrutscher: [], zaehler: 0,
+    gesehen: {}, ruheMs: 0, gesamtMs: 0, serieMs: 0, laengsteSerieMs: 0,
+    letzteZeit: null, pegel: 0, ueber: false,
+  };
+}
+
+const ersteFrist = (plan: Plan, zufall: Zufall) =>
+  plan.ersteTierMinMs + Math.round(zufall() * (plan.ersteTierMaxMs - plan.ersteTierMinMs));
+
+/** Startet sofort oder (mit `inMs` > 0) später. */
+export function starten(plan: Plan, jetzt: number, zufall: Zufall, inMs = 0): Zustand {
+  const z = { ...leer(), naechstesTierMs: ersteFrist(plan, zufall), letzteZeit: jetzt };
+  return inMs > 0 ? { ...z, startUm: jetzt + inMs } : { ...z, lage: "ruhig" };
+}
+
+export function pausieren(z: Zustand): Zustand {
+  return z.lage === "fertig" ? z : { ...z, pausiert: true };
+}
+
+export function fortsetzen(z: Zustand, jetzt: number): Zustand {
+  return { ...z, pausiert: false, letzteZeit: jetzt };
+}
+
+/**
+ * Zeit der laufenden Phase ändern (+5 min, −1 min …). Ohne Zeitlimit bleibt
+ * alles, wie es ist; weniger als die schon gelaufene Zeit geht nicht.
+ */
+export function verlaengern(z: Zustand, plan: Plan, ms: number): Zustand {
+  const dauer = plan.phasen[z.phase]?.dauerMs;
+  if (dauer == null || z.lage === "fertig") return z;
+  const extraMs = Math.max(z.phaseMs - dauer, z.extraMs + ms);
+  return { ...z, extraMs };
+}
+
+export function beenden(z: Zustand): Zustand {
+  return { ...z, lage: "fertig", pausiert: false };
+}
+
+/** Restzeit der laufenden Phase in ms (null = ohne Zeitlimit). */
+export function restMs(z: Zustand, plan: Plan): number | null {
+  const dauer = plan.phasen[z.phase]?.dauerMs;
+  return dauer == null ? null : Math.max(0, dauer + z.extraMs - z.phaseMs);
+}
+
+/** Anteil der laufenden Phase, der schon um ist (0–1); ohne Zeitlimit 0. */
+export function anteil(z: Zustand, plan: Plan): number {
+  const dauer = plan.phasen[z.phase]?.dauerMs;
+  if (dauer == null) return 0;
+  const gesamt = dauer + z.extraMs;
+  return gesamt <= 0 ? 1 : Math.min(1, z.phaseMs / gesamt);
+}
+
+// ── Tiere ──────────────────────────────────────────────────────────────────
+
+/**
+ * Wählt das nächste Tier: mit `selteneChance` ein seltenes, sonst ein häufiges.
+ * Wer schon in der Szene steht, kommt nicht doppelt; noch nie gesehene Tiere
+ * haben Vorrang, damit die Sammlung wächst.
+ */
+export function waehleTier(szene: Szene, z: Zustand, chance: number, zufall: Zufall): Tier | null {
+  const da = new Set(z.tiere.map(t => t.tierId));
+  const frei = szene.tiere.filter(t => !da.has(t.id));
+  if (frei.length === 0) return null;
+  const selten = frei.filter(t => t.seltenheit === "selten");
+  const haeufig = frei.filter(t => t.seltenheit === "haeufig");
+  const wurf = zufall();
+  let topf = selten.length > 0 && wurf < chance ? selten : haeufig.length > 0 ? haeufig : selten;
+  const neu = topf.filter(t => !z.gesehen[t.id]);
+  if (neu.length > 0) topf = neu;
+  return topf[Math.min(topf.length - 1, Math.floor(zufall() * topf.length))];
+}
+
+function setzeTier(z: Zustand, tier: Tier, jetzt: number, zufall: Zufall): Zustand {
+  const zwischen = ([a, b]: [number, number]) => a + zufall() * (b - a);
+  const s: Sichtung = {
+    nr: z.zaehler + 1, tierId: tier.id, x: zwischen(tier.ort.x), y: zwischen(tier.ort.y),
+    gespiegelt: zufall() < 0.5, seit: jetzt,
+  };
+  return {
+    ...z, zaehler: s.nr, tiere: [...z.tiere, s],
+    gesehen: { ...z.gesehen, [tier.id]: (z.gesehen[tier.id] ?? 0) + 1 },
+  };
+}
+
+// ── Ein Schritt ────────────────────────────────────────────────────────────
+
+/** Höchstens so viel Zeit zählt je Schritt (Tab im Hintergrund, Rechner im Schlaf). */
+const MAX_SCHRITT_MS = 60_000;
+
+export function schritt(z: Zustand, m: Messung, plan: Plan, szene: Szene, zufall: Zufall): Zustand {
+  const dt = z.letzteZeit == null ? 0 : Math.min(MAX_SCHRITT_MS, Math.max(0, m.jetzt - z.letzteZeit));
+  const pegel = m.pegel + plan.empfindlichkeit;
+  let n: Zustand = { ...z, letzteZeit: m.jetzt, pegel };
+
+  if (n.lage === "fertig" || n.pausiert) return n;
+  if (n.lage === "idle") {
+    if (n.startUm == null || m.jetzt < n.startUm) return n;
+    return { ...n, lage: "ruhig", startUm: null };
+  }
+
+  const phase = plan.phasen[n.phase];
+  const ueber = pegel > phase.grenze;
+  n.ueber = ueber;
+  n.gesamtMs += dt;
+  n.ueberMs = ueber ? n.ueberMs + dt : 0;
+  if (n.geflohen.length > 0 && n.truebSeit != null && m.jetzt - n.truebSeit > 4000) n.geflohen = [];
+
+  // Zeit der Phase: Uhrzeit oder nur Zeit im Ruhebereich
+  if (plan.zeitModus === "uhr" || !ueber) n.phaseMs += dt;
+
+  const zuLautJetzt = n.ueberMs >= plan.karenzMs && n.ueberMs > 0;
+
+  if (n.lage === "ruhig") {
+    if (zuLautJetzt) {
+      const fenster = n.ausrutscher.filter(t => m.jetzt - t < plan.nachsicht.fensterMs);
+      if (plan.nachsicht.an && fenster.length < plan.nachsicht.anzahl) {
+        // Verziehen: die Szene bleibt klar, der Ausrutscher wird gezählt.
+        n = { ...n, ausrutscher: [...fenster, m.jetzt], ueberMs: 0 };
+      } else {
+        const weg = plan.zuLaut === "weglaufen";
+        n = {
+          ...n, lage: "zuLaut", truebSeit: m.jetzt, serieMs: 0, erholungMs: 0,
+          ausrutscher: fenster,
+          tiere: weg ? [] : n.tiere,
+          geflohen: weg ? n.tiere : [],
+          tierRuheMs: weg ? 0 : n.tierRuheMs,
+          naechstesTierMs: weg ? ersteFrist(plan, zufall) : n.naechstesTierMs,
+        };
+      }
+    } else if (!ueber) {
+      n.ruheMs += dt;
+      n.serieMs += dt;
+      n.laengsteSerieMs = Math.max(n.laengsteSerieMs, n.serieMs);
+      n.tierRuheMs += dt;
+      if (n.tierRuheMs >= n.naechstesTierMs) {
+        const tier = waehleTier(szene, n, plan.selteneChance, zufall);
+        if (tier) n = setzeTier(n, tier, m.jetzt, zufall);
+        n = { ...n, tierRuheMs: 0, naechstesTierMs: plan.tierAbstandMs };
+      }
+    }
+  } else if (n.lage === "zuLaut") {
+    if (!ueber) n = { ...n, lage: "erholung", erholungMs: 0 };
+  } else if (n.lage === "erholung") {
+    if (zuLautJetzt) {
+      n = { ...n, lage: "zuLaut", erholungMs: 0 };
+    } else if (!ueber) {
+      n.erholungMs += dt;
+      if (n.erholungMs >= plan.erholungMs) n = { ...n, lage: "ruhig", truebSeit: null, erholungMs: 0, ueberMs: 0 };
+    }
+  }
+
+  // Phasenende
+  const dauer = phase.dauerMs;
+  if (dauer != null && n.phaseMs >= dauer + n.extraMs) {
+    if (n.phase + 1 < plan.phasen.length) {
+      n = { ...n, phase: n.phase + 1, phaseMs: 0, extraMs: 0, ueberMs: 0 };
+    } else {
+      n = { ...n, lage: "fertig" };
+    }
+  }
+  return n;
+}
+
+// ── Abschluss ──────────────────────────────────────────────────────────────
+
+export interface Zusammenfassung {
+  ruheMinuten: number;
+  gesamtMinuten: number;
+  laengsteSerieMinuten: number;
+  /** verschiedene Tiere */
+  tiere: string[];
+  selten: string[];
+  sichtungen: number;
+}
+
+export function zusammenfassen(z: Zustand, szene: Szene): Zusammenfassung {
+  const ids = Object.keys(z.gesehen);
+  const seltene = new Set(szene.tiere.filter(t => t.seltenheit === "selten").map(t => t.id));
+  return {
+    ruheMinuten: Math.floor(z.ruheMs / 60_000),
+    gesamtMinuten: Math.floor(z.gesamtMs / 60_000),
+    laengsteSerieMinuten: Math.floor(z.laengsteSerieMs / 60_000),
+    tiere: ids,
+    selten: ids.filter(id => seltene.has(id)),
+    sichtungen: Object.values(z.gesehen).reduce((a, b) => a + b, 0),
+  };
+}

@@ -148,6 +148,11 @@ const TOOLS: Record<string, { title: string; icon: string; node: React.ReactNode
   sonnensystem: { title: "Sonnensystem", icon: "🪐", node: null },
   // Play-Along ist ein Live-Raum je Code (gemeinsame Uhr, Zuteilung) — Code und Gast-Token.
   playalong: { title: "Play-Along", icon: "🥁", node: null },
+  // Die Ruhe-Safari läuft nur auf dem Beamer; wer den Code scannt, bekommt einen Hinweis.
+  "ruhe-safari": {
+    title: "Ruhe-Safari", icon: "🦒",
+    node: <p className="card p-6 text-center text-lg">🤫 Die Ruhe-Safari läuft vorne auf dem Beamer. Arbeite leise weiter – dann zeigen sich die Tiere.</p>,
+  },
   // Die Stadt ist ein Live-Raum je Code — dafür braucht sie Code und Gast-Token.
   verkehr: { title: "GTA – Ganztagsaufmerksamkeit im Verkehr – zu Fuß", icon: "🚦", node: null },
   // Die Lebenssimulation meldet Stand und Protokoll an die Lehrkraft — dafür braucht sie Code und Gast-Token.

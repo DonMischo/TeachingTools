@@ -359,6 +359,11 @@ CATALOG: list[CatalogTool] = [
     CatalogTool("main-character", "👑 Main Character", "👑", "tools", {
         "use": _cap(True, True),
     }),
+    # Ruhe-Safari: Lautstärke-Begleiter für den Beamer. Misst nur im Browser,
+    # die Sitzung (je Klasse, freiwillig) hält nur den Verlauf der Zusammenfassungen.
+    CatalogTool("ruhe-safari", "🦒 Ruhe-Safari", "🦒", "tools", {
+        "use": _cap(True, False),
+    }),
     CatalogTool("snap", "🧱 Snap!", "🧱", "tools", {
         "use": _cap(True, False),
         "create": _cap(True, False),

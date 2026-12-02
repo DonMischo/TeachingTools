@@ -136,7 +136,8 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **[Umfrage](https://github.com/DonMischo/TeachingTools/wiki/Tools#umfrage)** — viele Fragetypen, live oder zum Selbstausfüllen
 - **[Exit Ticket](https://github.com/DonMischo/TeachingTools/wiki/Tools#exit-ticket)** — anonymes Feedback am Stundenende
 - **[Auktion](https://github.com/DonMischo/TeachingTools/wiki/Tools#auktion)** — Haussprecher bieten mit Hauspunkten
-- **[Tafelorganizer](https://github.com/DonMischo/TeachingTools/wiki/Tools#tafelorganizer)** — Beamer-Ansicht mit Uhr, Timer und Notizen
+- **[Tafelorganizer](https://github.com/DonMischo/TeachingTools/wiki/Tools#tafelorganizer)** — Beamer-Ansicht mit Uhr, Timer und Markdown-Notizen, Widgets skalierbar, Ruhe-Safari als Hintergrund
+- **[Ruhe-Safari](https://github.com/DonMischo/TeachingTools/wiki/Tools#ruhe-safari)** — Lautstärke-Begleiter für den Beamer: in der Stille zeigen sich scheue Tiere
 - **[Stundenplaner](https://github.com/DonMischo/TeachingTools/wiki/Tools#stundenplaner)** — Verlaufsplanungen mit Material und Export
 - **[Methoden-Kompendium](https://github.com/DonMischo/TeachingTools/wiki/Tools#methoden-kompendium)** — über 400 Methoden mit Quellen
 - **[Was kann TT?](https://github.com/DonMischo/TeachingTools/wiki/Tools#was-kann-tt)** — diese Feature-Liste als durchsuchbare Seite
@@ -160,6 +161,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - Schülernamen außerhalb der Klassenleitung nur als »Vorname N.«
 - 2FA für Lehrkräfte, verschlüsselte Zugangsdaten, Audit-Log
 - Keine KI in der App: KI-Funktionen erzeugen nur Prompts, Schülerdaten bleiben auf dem Server
+- Ruhe-Safari: Die Lautstärke wird nur auf dem Gerät gemessen, nichts wird aufgenommen, gespeichert oder verschickt
 - Details: [Wiki → Rollen und Datenschutz](https://github.com/DonMischo/TeachingTools/wiki/Rollen-und-Datenschutz)
 
 ---

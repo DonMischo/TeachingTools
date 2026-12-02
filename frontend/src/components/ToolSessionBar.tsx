@@ -29,7 +29,7 @@ import { TicketMelden } from "@/components/tickets/TicketMelden";
 
 type Fenster = "beitritt" | "dashboard" | "auswertung" | "wechseln" | "wiki" | "ticket" | "start" | "teilen";
 
-export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht, wahl, menue, anonym = false, quelle }: {
+export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht, wahl, menue, anzeige, anonym = false, quelle }: {
   tool: string;
   title: string;
   /** Einstellungen, die das Werkzeug für seine Sitzung anbietet (Geschichte der Medien: alles freischalten) */
@@ -44,6 +44,8 @@ export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht,
   wahl?: SitzungWahl;
   /** Weitere Punkte im ☰-Menü (Anzeige-Optionen des Werkzeugs) */
   menue?: (session: ToolSessionOut) => ReactNode;
+  /** Anzeige-Optionen, die auch ohne Sitzung gelten (Ruhe-Safari: Stil) */
+  anzeige?: ReactNode;
   /** Werkzeuge, die bewusst keine Einzelstände zeigen (Main Character, KI-Kompass): kein Dashboard, keine Auswertung */
   anonym?: boolean;
   /** Eigene Datenquelle (Adapter) für Werkzeuge mit eigenen Tabellen — dann ohne »Neue Runde« (macht das Werkzeug selbst) */
@@ -143,7 +145,7 @@ export function ToolSessionBar({ tool, title, refId, sitzung, optionen, ansicht,
           )}
           {session && !anonym && !quelle && <MenuePunkt onClick={neueRunde} gefahr title="Löscht die gemeldeten Stände dieser Sitzung">🧹 Neue Runde</MenuePunkt>}
         </MenueAbschnitt>
-        {session && menue && <MenueAbschnitt titel="Anzeige">{menue(session)}</MenueAbschnitt>}
+        {(anzeige || (session && menue)) && <MenueAbschnitt titel="Anzeige">{anzeige}{session && menue?.(session)}</MenueAbschnitt>}
         <MenueAbschnitt titel="Hilfe">
           <MenuePunkt onClick={() => setFenster("wiki")} title="Wiki-Eintrag zu diesem Werkzeug">📖 Wiki</MenuePunkt>
           <MenuePunkt onClick={() => setFenster("ticket")} title="Fehler oder Verbesserung zu diesem Werkzeug melden">🎫 Ticket melden</MenuePunkt>
