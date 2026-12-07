@@ -23,6 +23,7 @@ import { bildCanvas, bildDateiLesen, dateiname, herunterladen, pngVon, rgbaCanva
 import { meldung, SCHACH } from "./PixelStudio";
 import { Fenster, useDialog } from "./Dialog";
 import { FormatWahl } from "./FormatWahl";
+import { Menueleiste, Panel, type Eintrag, type Menue } from "./Menue";
 import { drehenTeil, KOERPER, STANDARD_VERFORMEN, type Koerper, verformAktiv, verformen, verformNull, type Teil, type VerformOptionen } from "@/lib/pixel/verformen";
 import { ausMaske, ausschnittAuswahl, einrasten, kanten, kantenPixel, kantenWeg, kombinieren, lasso, leeren, zauberstab, zuMaske, type Auswahl } from "@/lib/pixel/auswahl";
 import { MAX_PINSEL, MUSTER, musterWert, PINSEL_FORMEN, pinselPunkte, type Muster, type PinselForm } from "@/lib/pixel/muster";
@@ -116,6 +117,13 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const farbZiel = useRef<{ wert: number; gemerkt: boolean } | null>(null);
   const dlg = useDialog();
   const [importDatei, setImportDatei] = useState<File | null>(null);
+  // Arbeitsfläche: Felder rechts, Zeitleiste, Dialoge
+  const [dock, setDock] = useState(true);
+  useEffect(() => { if (window.innerWidth < 1024) setDock(false); }, []);
+  const [zeitOffen, setZeitOffen] = useState(true);
+  const [bewegungOffen, setBewegungOffen] = useState(false);
+  const [formatOffen, setFormatOffen] = useState<[number, number] | null>(null);
+  const [hilfe, setHilfe] = useState(false);
 
   // aktive Ebene/Bild gültig halten (nach Löschen, Rückgängig …)
   const ebeneOk = p.ebenen.some(e => e.id === ebene) ? ebene : p.ebenen[p.ebenen.length - 1].id;
@@ -627,6 +635,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       if (strg && k === "v") { e.preventDefault(); einfuegen(); return; }
       if (strg && k === "a") { e.preventDefault(); auswahl.current = { x: 0, y: 0, w: p.breite, h: p.hoehe }; setAuswahlVer(v => v + 1); zeichne(); return; }
       if (strg) return;
+      if (e.key === "Tab") { e.preventDefault(); setDock(d => !d); return; }
       if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); auswahlLeeren(); return; }
       if (e.key === "Enter" && trafoAn) { e.preventDefault(); trafoAnwenden(); return; }
       if (e.key === "Escape" && trafoAn) { setTrafo(t => ({ ...t, winkel: 0, v: verformNull(t.v) })); return; }
@@ -687,220 +696,297 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const aktiveEbene = p.ebenen.find(e => e.id === ebeneOk)!;
   const ebIdx = p.ebenen.indexOf(aktiveEbene);
 
+  const auswahlAlles = () => { auswahl.current = { x: 0, y: 0, w: p.breite, h: p.hoehe }; setAuswahlVer(v => v + 1); zeichne(); };
+  const auswahlAufheben = () => { auswahl.current = null; setAuswahlVer(v => v + 1); zeichne(); };
+  const wzInfo = WERKZEUGE.find(w => w.id === wz)!;
+  const menues: Menue[] = [
+    { titel: "Datei", eintraege: [
+      { text: "← Zur Bibliothek", tun: zurueck },
+      nurLesen
+        ? { text: "Als Kopie bearbeiten", tun: () => { kopieren(`${name} (Kopie)`, zuDaten(p)).catch(e => setFehler(meldung(e))); } }
+        : { text: "Kopie anlegen", tun: () => { kopieren(`${name} (Kopie)`, zuDaten(p)).catch(e => setFehler(meldung(e))); }, titel: "dieses Projekt als neues Projekt in der Bibliothek" },
+      ...(!nurLesen ? [{ text: "🖼️ Bild importieren …", tun: () => bildEingabe.current?.click(), titel: "ab dem aktuellen Bild in die aktive Ebene; ein Sheet wird zu mehreren Bildern" }] : []),
+      ...(lehrkraft && !nurLesen ? [{ text: "📚 Als Vorlage teilen", an: geteilt, titel: "Alle Schüler·innen sehen das Projekt unter »Vorlagen« und können es kopieren", tun: async () => {
+        try { await api.pixel.speichern(id, { geteilt: !geteilt }, zugang); setGeteilt(!geteilt); } catch (x) { setFehler(meldung(x)); }
+      } }] : []),
+      { kopf: "Exportieren" },
+      ...exportEintraege(p, name, bildOk, melde),
+    ] },
+    ...(!nurLesen ? [{ titel: "Bearbeiten", eintraege: [
+      { text: "Rückgängig", taste: "Strg+Z", aus: !undo.current.length, tun: () => rueckgaengig(false) },
+      { text: "Wiederholen", taste: "Strg+Y", aus: !redo.current.length, tun: () => rueckgaengig(true) },
+      "-",
+      { text: "Ausschneiden", taste: "Strg+X", tun: () => kopiereAuswahl(true) },
+      { text: "Kopieren", taste: "Strg+C", tun: () => kopiereAuswahl(false) },
+      { text: "Einfügen", taste: "Strg+V", aus: !ablage.current, tun: einfuegen },
+      { text: "Auswahl leeren", taste: "Entf", aus: !auswahl.current, tun: auswahlLeeren },
+      "-",
+      { text: "Alles auswählen", taste: "Strg+A", tun: auswahlAlles },
+      { text: "Auswahl aufheben", taste: "Esc", aus: !auswahl.current, tun: auswahlAufheben },
+      { text: "✂️ Auswahl → neue Ebene", aus: !auswahl.current || p.ebenen.length >= MAX_EBENEN, tun: () => auswahlAufEbene("Auswahl") },
+    ] as Eintrag[] },
+    { titel: "Bild", eintraege: bildEintraege({ dlg, p, farbe, aendern, zelle, ebene: ebeneOk, bild: bildOk, einpassen, meldung: setFehler,
+      neuesProjekt: (n, q) => kopieren(n, zuDaten(q)).catch(e => setFehler(meldung(e))), name, format: () => setFormatOffen([p.breite, p.hoehe]) }) }] : []),
+    { titel: "Ansicht", eintraege: [
+      { text: "Vergrößern", taste: "+", tun: () => zoomen(1) },
+      { text: "Verkleinern", taste: "−", tun: () => zoomen(-1) },
+      { text: "Einpassen", taste: "0", tun: einpassen },
+      "-",
+      { text: "Pixelraster", an: opt.raster, tun: () => setOpt(o => ({ ...o, raster: !o.raster })) },
+      { text: "🧅 Zwiebelhaut", an: opt.zwiebel, titel: "vorheriges und nächstes Bild durchscheinen lassen", tun: () => setOpt(o => ({ ...o, zwiebel: !o.zwiebel })) },
+      { text: "Vorschau als Kachel 3×3", an: opt.kachel3, titel: "passt der Rand nahtlos?", tun: () => setOpt(o => ({ ...o, kachel3: !o.kachel3 })) },
+      { kopf: "Kachelraster" },
+      ...[0, 8, 16, 32].map(k => ({ text: k ? `${k}×${k}` : "aus", an: p.kachel === k, tun: () => { if (nurLesen) { p.kachel = k; neu(); } else aendern(() => { p.kachel = k; }); } })),
+      "-",
+      { text: "Felder rechts", an: dock, taste: "Tab", tun: () => setDock(d => !d) },
+      { text: "Zeitleiste", an: zeitOffen, tun: () => setZeitOffen(z => !z) },
+    ] },
+    { titel: "Animation", eintraege: [
+      { text: abspielen ? "⏸ Anhalten" : "▶ Abspielen", aus: p.bilder.length < 2, tun: () => setAbspielen(!abspielen) },
+      { text: "Vorheriges Bild", taste: ",", tun: () => setBild(Math.max(0, bildOk - 1)) },
+      { text: "Nächstes Bild", taste: ".", tun: () => setBild(Math.min(p.bilder.length - 1, bildOk + 1)) },
+      ...(!nurLesen ? [
+        "-",
+        { text: "＋ Leeres Bild dahinter", aus: p.bilder.length >= MAX_BILDER, tun: () => { aendern(() => bildEinfuegen(p, bildOk, false)); setBild(bildOk + 1); setBereich([bildOk + 1, bildOk + 1]); } },
+        { text: "⧉ Bild verdoppeln", aus: p.bilder.length >= MAX_BILDER, tun: () => { aendern(() => bildEinfuegen(p, bildOk, true)); setBild(bildOk + 1); setBereich([bildOk + 1, bildOk + 1]); } },
+        { text: "🗑 Bild löschen", aus: p.bilder.length <= 1, tun: () => { aendern(() => bildLoeschen(p, bildOk)); setBild(Math.max(0, bildOk - 1)); setBereich([0, 0]); } },
+        "-",
+        { text: "🎬 Bewegung erzeugen …", tun: () => setBewegungOffen(true), titel: "aus diesem Bild eine Animation: hüpfen, drehen, Portal, Waffen-Schwünge …" },
+      ] as Eintrag[] : []),
+    ] },
+    { titel: "Hilfe", eintraege: [{ text: "⌨️ Tasten und Maus …", tun: () => setHilfe(true) }] },
+  ];
+
   return (
-    <div className="flex flex-col gap-3 p-3 sm:p-4 max-w-[var(--seite-breite)] mx-auto w-full">
-      {/* Kopfzeile */}
-      <div className="flex flex-wrap items-center gap-2">
-        <button className="btn-secondary" onClick={zurueck}>← Bibliothek</button>
-        <input className="input font-bold min-w-0 w-56" value={name} maxLength={80} disabled={nurLesen}
+    <div className="fixed inset-0 z-[65] flex flex-col bg-page text-fg select-none">
+      {/* Menüleiste */}
+      <header className="flex items-center gap-1 px-1.5 h-10 border-b border-line bg-surface shrink-0 min-w-0">
+        <button className="px-2 py-1 rounded hover:bg-surface-hover" title="zur Bibliothek" onClick={zurueck}>←</button>
+        <span className="text-lg px-1" aria-hidden>👾</span>
+        <Menueleiste menues={menues} />
+        <input className="input font-bold min-w-0 w-28 sm:w-48 py-0.5 ml-2" value={name} maxLength={80} disabled={nurLesen} aria-label="Name des Projekts"
           onChange={e => { setName(e.target.value); setStatus("ungespeichert"); }} />
-        <span className={`text-xs ${status === "fehler" ? "text-bad" : "text-muted"}`}>{statusText}</span>
-        <span className="text-xs text-muted">{p.breite}×{p.hoehe}</span>
+        <span className={`text-xs whitespace-nowrap hidden sm:inline ${status === "fehler" ? "text-bad" : "text-muted"}`}>{statusText}</span>
         <div className="flex-1" />
         {!nurLesen && <>
-          <button className="btn-secondary" title="Rückgängig (Strg+Z)" disabled={!undo.current.length} onClick={() => rueckgaengig(false)}>↶</button>
-          <button className="btn-secondary" title="Wiederholen (Strg+Y)" disabled={!redo.current.length} onClick={() => rueckgaengig(true)}>↷</button>
+          <button className="px-2 py-1 rounded hover:bg-surface-hover disabled:opacity-30" title="Rückgängig (Strg+Z)" disabled={!undo.current.length} onClick={() => rueckgaengig(false)}>↶</button>
+          <button className="px-2 py-1 rounded hover:bg-surface-hover disabled:opacity-30" title="Wiederholen (Strg+Y)" disabled={!redo.current.length} onClick={() => rueckgaengig(true)}>↷</button>
         </>}
-        {!nurLesen && <BildMenue dlg={dlg} p={p} farbe={farbe} aendern={aendern} zelle={zelle} ebene={ebeneOk} bild={bildOk} einpassen={einpassen}
-          importieren={() => bildEingabe.current?.click()} meldung={setFehler}
-          neuesProjekt={(n, q) => kopieren(n, zuDaten(q)).catch(e => setFehler(meldung(e)))} name={name} />}
-        <ExportMenue p={p} name={name} bild={bildOk} melde={melde} />
-        {nurLesen
-          ? <button className="btn-primary" onClick={() => kopieren(`${name} (Kopie)`, zuDaten(p)).catch(e => setFehler(meldung(e)))}>Als Kopie bearbeiten</button>
-          : lehrkraft && <label className="flex items-center gap-1 text-sm" title="Alle Schüler·innen sehen das Projekt unter »Vorlagen« und können es kopieren">
-              <input type="checkbox" checked={geteilt} onChange={async e => {
-                const v = e.target.checked;
-                try { await api.pixel.speichern(id, { geteilt: v }, zugang); setGeteilt(v); } catch (x) { setFehler(meldung(x)); }
-              }} /> 📚 Als Vorlage teilen</label>}
-      </div>
-      {fehler && <p className="text-bad text-sm">{fehler} <button className="underline" onClick={() => setFehler("")}>ok</button></p>}
+        {nurLesen && <button className="btn-primary py-1" onClick={() => kopieren(`${name} (Kopie)`, zuDaten(p)).catch(e => setFehler(meldung(e)))}>Als Kopie bearbeiten</button>}
+        <button className={`px-2 py-1 rounded text-sm ${dock ? "bg-surface-hover" : "hover:bg-surface-hover"}`} title="Felder rechts: Vorschau, Farben, Ebenen (Tab)" onClick={() => setDock(!dock)}>▥</button>
+      </header>
 
-      <div className="flex flex-col lg:flex-row gap-3 min-h-0">
-        {/* Werkzeuge */}
-        {!nurLesen && (
-          <div className="card p-2 flex lg:flex-col flex-wrap gap-1 lg:w-[150px] shrink-0 self-start">
-            {WERKZEUGE.map(w => (
-              <button key={w.id} title={`${w.label} (${w.taste})`} onClick={() => setWz(w.id)}
-                className={`rounded-lg px-2 py-1.5 text-sm text-left flex items-center gap-2 ${wz === w.id ? "bg-accent text-accent-fg" : "hover:bg-surface-hover"}`}>
-                <span>{w.icon}</span><span className="hidden lg:inline">{w.label}</span><span className="hidden lg:inline ml-auto text-xs opacity-60">{w.taste}</span>
-              </button>
-            ))}
-            <div className="lg:border-t border-line lg:pt-2 lg:mt-1 flex lg:flex-col flex-wrap gap-1 text-sm">
-              {(wz === "stift" || wz === "radierer") && <>
-                {opt.form !== "stempel" && <label className="flex items-center gap-1" title="Pinselgröße ([ und ], Strg+Mausrad)">Größe
-                  <input type="range" min={1} max={MAX_PINSEL} value={opt.groesse} onChange={e => setOpt({ ...opt, groesse: +e.target.value })} className="w-16" />
-                  <span className="text-xs">{opt.groesse}</span></label>}
-                <div className="flex flex-wrap gap-0.5" role="group" aria-label="Pinselform" title="Pinselform (Strg+Shift+Mausrad)">
-                  {PINSEL_FORMEN.map(f => <button key={f.id} title={f.label} aria-pressed={opt.form === f.id} onClick={() => setOpt({ ...opt, form: f.id })}
-                    className={`rounded px-1.5 py-0.5 text-sm ${opt.form === f.id ? "bg-accent text-accent-fg" : "hover:bg-surface-hover"}`}>{f.icon}</button>)}
-                </div>
-                {opt.form === "spray" && <label className="flex items-center gap-1" title="wie dicht ein Strich deckt">Dichte
-                  <input type="range" min={2} max={100} value={opt.dichte} onChange={e => setOpt({ ...opt, dichte: +e.target.value })} className="w-16" />
-                  <span className="text-xs">{opt.dichte} %</span></label>}
-                {opt.form === "muster" && <div className="flex flex-wrap items-center gap-1">
-                  <select className="input text-xs py-0.5" aria-label="Muster" title="»a« malt die gewählte Farbe, »b« die andere" value={opt.muster} onChange={e => setOpt({ ...opt, muster: e.target.value })}>
-                    {MUSTER.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
-                    {eigeneMuster.length > 0 && <optgroup label="Eigene">{eigeneMuster.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}</optgroup>}
-                  </select>
-                  {eigeneMuster.some(m => m.id === opt.muster) && <button className="chip px-1" title="eigenes Muster bearbeiten" onClick={() => setMusterEdit(eigeneMuster.find(m => m.id === opt.muster)!)}>✏️</button>}
-                  <button className="chip px-1" title="eigenes Muster zeichnen (wird für dich gemerkt)" onClick={() => setMusterEdit("neu")}>＋ eigenes</button>
-                </div>}
-                {opt.form === "stempel" && <>
-                  <button className="chip" title="Auswahl (oder ganzes Bild) dieser Ebene wird der Stempel" onClick={() => { kopiereAuswahl(false); setAblageVer(v => v + 1); zeichne(); }}>📋 aus Auswahl</button>
-                  <button className="chip" title="ein Bild (PNG) als Stempel laden: Farben auf die Palette, durchsichtige Stellen bleiben frei; höchstens so groß wie die Leinwand" onClick={() => pngStempel.current?.click()}>🖼️ PNG laden</button>
-                  <input ref={pngStempel} type="file" accept="image/png,image/gif,image/webp,image/jpeg" className="hidden" aria-label="Bild als Stempel laden" onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) stempelLaden(f); }} />
-                  <span className="text-xs text-muted" data-ver={ablageVer}>{ablage.current ? `Stempel ${ablage.current.w}×${ablage.current.h}` : "Ablage leer"}</span>
-                </>}
-              </>}
-              {wz === "stift" && opt.groesse === 1 && <Haken an={opt.pixelgenau} setze={v => setOpt({ ...opt, pixelgenau: v })} titel="Striche ohne dicke Ecken: an Knicken bleibt kein zusätzliches Pixel stehen">◢ pixelgenau</Haken>}
-              {(wz === "rechteck" || wz === "ellipse") && <span className="text-xs text-muted" title="mit Dither wird das Innere gerastert">Rand: gewählte Farbe · innen: die andere (durchsichtig = leer)</span>}
-              {(wz === "fuellen" || wz === "zauberstab") && <Haken an={opt.global} setze={v => setOpt({ ...opt, global: v })} titel="alle Pixel dieser Farbe, nicht nur zusammenhängende">überall</Haken>}
-              {wz === "lasso" && <Haken an={opt.magnet} setze={v => setOpt({ ...opt, magnet: v })} titel="rastet an Umrissen und Farbgrenzen der aktiven Ebene ein und folgt ihnen">🧲 magnetisch</Haken>}
-              {(wz === "auswahl" || wz === "lasso" || wz === "zauberstab") && <span className="text-xs text-muted">Shift: dazu · Alt: weg · Esc: aufheben</span>}
-              {(wz === "drehen" || wz === "verformen") && <TrafoFeld wz={wz} t={trafo} setze={setTrafo} an={trafoAn} anwenden={() => trafoAnwenden()} auswahl={!!auswahl.current} bilder={p.bilder.length} bild={bildOk} />}
-              <Haken an={opt.spiegelX} setze={v => setOpt({ ...opt, spiegelX: v })} titel="Symmetrie links/rechts">⇆ spiegeln</Haken>
-              <Haken an={opt.spiegelY} setze={v => setOpt({ ...opt, spiegelY: v })} titel="Symmetrie oben/unten">⇅ spiegeln</Haken>
-              <Haken an={opt.dither} setze={v => setOpt({ ...opt, dither: v })} titel="nur jedes zweite Pixel (Schachbrett) – für Verläufe">▚ Dither</Haken>
+      {/* Werkzeugoptionen */}
+      {!nurLesen && (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 py-1 min-h-9 border-b border-line bg-surface text-sm shrink-0">
+          <span className="font-bold whitespace-nowrap">{wzInfo.icon} {wzInfo.label}</span>
+          <span className="w-px self-stretch bg-line" />
+          {(wz === "stift" || wz === "radierer") && <>
+            {opt.form !== "stempel" && <label className="flex items-center gap-1" title="Pinselgröße ([ und ], Strg+Mausrad)">Größe
+              <input type="range" min={1} max={MAX_PINSEL} value={opt.groesse} onChange={e => setOpt({ ...opt, groesse: +e.target.value })} className="w-20" />
+              <span className="text-xs w-5">{opt.groesse}</span></label>}
+            <div className="flex gap-0.5" role="group" aria-label="Pinselform" title="Pinselform (Strg+Shift+Mausrad)">
+              {PINSEL_FORMEN.map(f => <button key={f.id} title={f.label} aria-pressed={opt.form === f.id} onClick={() => setOpt({ ...opt, form: f.id })}
+                className={`rounded px-1.5 py-0.5 ${opt.form === f.id ? "bg-accent text-accent-fg" : "hover:bg-surface-hover"}`}>{f.icon}</button>)}
             </div>
-          </div>
+            {opt.form === "spray" && <label className="flex items-center gap-1" title="wie dicht ein Strich deckt">Dichte
+              <input type="range" min={2} max={100} value={opt.dichte} onChange={e => setOpt({ ...opt, dichte: +e.target.value })} className="w-20" />
+              <span className="text-xs">{opt.dichte} %</span></label>}
+            {opt.form === "muster" && <div className="flex items-center gap-1">
+              <select className="input text-xs py-0.5" aria-label="Muster" title="»a« malt die gewählte Farbe, »b« die andere" value={opt.muster} onChange={e => setOpt({ ...opt, muster: e.target.value })}>
+                {MUSTER.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
+                {eigeneMuster.length > 0 && <optgroup label="Eigene">{eigeneMuster.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}</optgroup>}
+              </select>
+              {eigeneMuster.some(m => m.id === opt.muster) && <button className="chip px-1" title="eigenes Muster bearbeiten" onClick={() => setMusterEdit(eigeneMuster.find(m => m.id === opt.muster)!)}>✏️</button>}
+              <button className="chip px-1" title="eigenes Muster zeichnen (wird für dich gemerkt)" onClick={() => setMusterEdit("neu")}>＋ eigenes</button>
+            </div>}
+            {opt.form === "stempel" && <>
+              <button className="chip" title="Auswahl (oder ganzes Bild) dieser Ebene wird der Stempel" onClick={() => { kopiereAuswahl(false); setAblageVer(v => v + 1); zeichne(); }}>📋 aus Auswahl</button>
+              <button className="chip" title="ein Bild (PNG) als Stempel laden: Farben auf die Palette, durchsichtige Stellen bleiben frei; höchstens so groß wie die Leinwand" onClick={() => pngStempel.current?.click()}>🖼️ PNG laden</button>
+              <input ref={pngStempel} type="file" accept="image/png,image/gif,image/webp,image/jpeg" className="hidden" aria-label="Bild als Stempel laden" onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) stempelLaden(f); }} />
+              <span className="text-xs text-muted" data-ver={ablageVer}>{ablage.current ? `Stempel ${ablage.current.w}×${ablage.current.h}` : "Ablage leer"}</span>
+            </>}
+          </>}
+          {wz === "stift" && opt.groesse === 1 && <Haken an={opt.pixelgenau} setze={v => setOpt({ ...opt, pixelgenau: v })} titel="Striche ohne dicke Ecken: an Knicken bleibt kein zusätzliches Pixel stehen">◢ pixelgenau</Haken>}
+          {(wz === "rechteck" || wz === "ellipse") && <span className="text-xs text-muted" title="mit Dither wird das Innere gerastert">Rand: gewählte Farbe · innen: die andere (durchsichtig = leer)</span>}
+          {(wz === "fuellen" || wz === "zauberstab") && <Haken an={opt.global} setze={v => setOpt({ ...opt, global: v })} titel="alle Pixel dieser Farbe, nicht nur zusammenhängende">überall</Haken>}
+          {wz === "lasso" && <Haken an={opt.magnet} setze={v => setOpt({ ...opt, magnet: v })} titel="rastet an Umrissen und Farbgrenzen der aktiven Ebene ein und folgt ihnen">🧲 magnetisch</Haken>}
+          {(wz === "auswahl" || wz === "lasso" || wz === "zauberstab") && <span className="text-xs text-muted">Shift: dazu · Alt: weg · Esc: aufheben</span>}
+          {(wz === "drehen" || wz === "verformen") && <TrafoFeld wz={wz} t={trafo} setze={setTrafo} an={trafoAn} anwenden={() => trafoAnwenden()} auswahl={!!auswahl.current} bilder={p.bilder.length} bild={bildOk} />}
+          <span className="flex-1" />
+          <Haken an={opt.spiegelX} setze={v => setOpt({ ...opt, spiegelX: v })} titel="Symmetrie links/rechts">⇆</Haken>
+          <Haken an={opt.spiegelY} setze={v => setOpt({ ...opt, spiegelY: v })} titel="Symmetrie oben/unten">⇅</Haken>
+          <Haken an={opt.dither} setze={v => setOpt({ ...opt, dither: v })} titel="nur jedes zweite Pixel (Schachbrett) – für Verläufe">▚ Dither</Haken>
+        </div>
+      )}
+
+      <div className="flex flex-1 min-h-0 relative">
+        {/* Werkzeugleiste */}
+        {!nurLesen && (
+          <nav aria-label="Werkzeuge" className="w-12 shrink-0 border-r border-line bg-surface flex flex-col items-center gap-0.5 py-1 overflow-y-auto">
+            {WERKZEUGE.map(w => (
+              <button key={w.id} title={`${w.label} (${w.taste})`} aria-label={w.label} aria-pressed={wz === w.id} onClick={() => setWz(w.id)}
+                className={`w-9 h-8 shrink-0 rounded-md text-base ${wz === w.id ? "bg-accent text-accent-fg" : "hover:bg-surface-hover"}`}>{w.icon}</button>
+            ))}
+            <div className="mt-2 relative w-10 h-10 shrink-0" title="linke und rechte Farbe (X tauscht)">
+              <span className="absolute right-0 bottom-0"><Feld wert={farbe[1]} p={p} titel="rechte Farbe" /></span>
+              <span className="absolute left-0 top-0 z-10"><Feld wert={farbe[0]} p={p} titel="linke Farbe" /></span>
+            </div>
+            <button className="text-xs text-muted shrink-0" title="Farben tauschen (X)" onClick={() => setFarbe([farbe[1], farbe[0]])}>⇄</button>
+          </nav>
         )}
 
-        {/* Leinwand */}
-        <div className="flex-1 min-w-0 flex flex-col gap-2">
-          <div ref={box} className="relative rounded-xl border border-line bg-surface overflow-hidden h-[52vh] lg:h-[64vh] touch-none select-none">
+        {/* Leinwand + Zeitleiste */}
+        <main className="flex-1 min-w-0 flex flex-col">
+          <div ref={box} className="relative flex-1 min-h-0 bg-surface-hover/40 overflow-hidden touch-none"
+            onPointerDownCapture={() => { if (dock && window.innerWidth < 1024) setDock(false); }}>
             <canvas ref={canvas} className="absolute inset-0 w-full h-full"
               style={{ cursor: nurLesen ? "grab" : wz === "verschieben" ? "move" : wz === "pipette" ? "copy" : "crosshair" }}
               onPointerDown={runter} onPointerMove={bewegen} onPointerUp={hoch} onPointerCancel={hoch}
               onPointerLeave={() => { if (!zug.current) { zeiger.current = null; zeichne(); } }}
               onContextMenu={e => e.preventDefault()} onWheel={rad} />
-            <div className="absolute bottom-2 right-2 flex gap-1 items-center text-xs bg-surface/90 rounded-lg border border-line px-2 py-1">
-              <button onClick={() => zoomen(-1)}>−</button>
-              <span className="w-10 text-center">{ansicht.zoom * 100}%</span>
-              <button onClick={() => zoomen(1)}>+</button>
-              <button className="ml-1" title="Einpassen (0)" onClick={einpassen}>⤢</button>
-              <label className="ml-2 flex items-center gap-1"><input type="checkbox" checked={opt.raster} onChange={e => setOpt({ ...opt, raster: e.target.checked })} />Raster</label>
-            </div>
-            {zeiger.current && innen(zeiger.current) && <div className="absolute top-2 left-2 text-xs text-muted bg-surface/90 rounded px-1.5">x {zeiger.current[0]} · y {zeiger.current[1]}</div>}
+            {fehler && <p role="alert" className="absolute top-2 left-1/2 -translate-x-1/2 max-w-[90%] card px-3 py-1.5 text-sm text-bad shadow-lg">{fehler} <button className="underline ml-1" onClick={() => setFehler("")}>ok</button></p>}
           </div>
-          <p className="text-xs text-muted">Linke Maustaste: linke Farbe · rechte Maustaste: rechte Farbe · Shift+Mausrad: Zoom · Strg+Mausrad: Pinselgröße · Strg+Shift+Mausrad: Pinselform · Leertaste oder Mitteltaste + Ziehen: Ansicht verschieben · Shift: gerade Linien und Quadrate · Strg+C/X/V mit Auswahl</p>
-          <Zeitleiste dlg={dlg} p={p} ver={ver} bild={bildOk} setBild={setBild} bereich={bereich} setBereich={setBereich} nurLesen={nurLesen}
-            aendern={aendern} zwiebel={opt.zwiebel} setZwiebel={v => setOpt({ ...opt, zwiebel: v })}
-            bewegung={(o, alle, dauer) => {
-              const art = BEWEGUNGEN.find(b => b.id === o.art)!;
-              let n = 0;
-              aendern(() => { n = bewegungEinfuegen(p, bildOk, alle ? p.ebenen.map(e => e.id) : [ebeneOk], o, dauer, art.label.toLowerCase()); });
-              setBereich([bildOk, bildOk + n - 1]); setAbspielen(true);
-            }}
-            waffeEbene={auswahl.current && p.ebenen.length < MAX_EBENEN ? () => auswahlAufEbene("Waffe") : undefined} />
-        </div>
+          {zeitOffen && <Zeitleiste dlg={dlg} p={p} ver={ver} bild={bildOk} setBild={setBild} bereich={bereich} setBereich={setBereich} nurLesen={nurLesen}
+            aendern={aendern} bewegungOeffnen={() => setBewegungOffen(true)} />}
+          {/* Statusleiste */}
+          <footer className="flex items-center gap-3 px-2 h-7 border-t border-line bg-surface text-xs text-muted shrink-0 whitespace-nowrap overflow-hidden">
+            <span className="w-24">{zeiger.current && innen(zeiger.current) ? `x ${zeiger.current[0]} · y ${zeiger.current[1]}` : "—"}</span>
+            <span>{p.breite}×{p.hoehe} · Bild {bildOk + 1}/{p.bilder.length}</span>
+            <span className="flex items-center gap-1">
+              <button className="px-1 hover:text-fg" title="verkleinern (−)" onClick={() => zoomen(-1)}>−</button>
+              <span className="w-12 text-center">{ansicht.zoom * 100}%</span>
+              <button className="px-1 hover:text-fg" title="vergrößern (+)" onClick={() => zoomen(1)}>+</button>
+              <button className="px-1 hover:text-fg" title="einpassen (0)" onClick={einpassen}>⤢</button>
+            </span>
+            <label className="flex items-center gap-1"><input type="checkbox" checked={opt.raster} onChange={e => setOpt({ ...opt, raster: e.target.checked })} />Raster</label>
+            <span className="truncate hidden md:inline">Leertaste + Ziehen: verschieben · Shift+Mausrad: Zoom · Strg+Mausrad: Pinselgröße</span>
+          </footer>
+        </main>
 
-        {/* rechte Spalte */}
-        <div className="flex flex-col gap-3 lg:w-[270px] shrink-0">
-          <Vorschau p={p} ver={ver} bild={bildOk} bereich={bereich} abspielen={abspielen} setAbspielen={setAbspielen}
-            kachel3={opt.kachel3} setKachel3={v => setOpt({ ...opt, kachel3: v })} />
-          <section className="card p-3 flex flex-col gap-2">
-            <div className="flex items-center gap-2">
-              <h3 className="font-bold text-sm flex-1">🎨 Farben</h3>
-              <Feld wert={farbe[0]} p={p} titel="linke Farbe" />
-              <button className="text-xs" title="tauschen (X)" onClick={() => setFarbe([farbe[1], farbe[0]])}>⇄</button>
-              <Feld wert={farbe[1]} p={p} titel="rechte Farbe" />
-            </div>
-            <div className="grid grid-cols-8 gap-1">
-              <button title="durchsichtig" onClick={() => setFarbe([0, farbe[1]])} onContextMenu={e => { e.preventDefault(); setFarbe([farbe[0], 0]); }}
-                className={`aspect-square rounded border ${farbe[0] === 0 ? "ring-2 ring-accent" : "border-line"}`} style={SCHACH} />
-              {p.palette.map((c, k) => (
-                <button key={k} title={`${c} — Doppelklick: ändern`} onClick={() => setFarbe([k + 1, farbe[1]])}
-                  onContextMenu={e => { e.preventDefault(); setFarbe([farbe[0], k + 1]); }} onDoubleClick={() => farbeBearbeiten(k + 1)}
-                  className={`aspect-square rounded border relative ${farbe[0] === k + 1 ? "ring-2 ring-accent z-10" : farbe[1] === k + 1 ? "ring-2 ring-line-active" : "border-line"}`}
-                  style={{ background: c }} />
-              ))}
-            </div>
-            {!nurLesen && (
-              <div className="flex flex-wrap gap-1 text-xs">
-                <button className="chip" disabled={p.palette.length >= MAX_FARBEN} onClick={() => {
-                  aendern(() => p.palette.push(p.palette[Math.max(0, farbe[0] - 1)] ?? "#808080"));
-                  setFarbe([p.palette.length, farbe[1]]);
-                  farbeBearbeiten(p.palette.length);
-                }}>＋ Farbe</button>
-                <button className="chip" disabled={!farbe[0]} onClick={() => farbeBearbeiten(farbe[0])}>✏️ ändern</button>
-                <button className="chip" disabled={!farbe[0] || p.palette.length <= 1} onClick={async () => {
-                  const benutzt = Object.values(p.zellen).some(zs => zs.some(z => z.includes(farbe[0])));
-                  if (benutzt && !(await dlg.bestaetigen("Farbe entfernen?", "Diese Farbe wird benutzt. Entfernen macht diese Pixel durchsichtig.", { ok: "Entfernen", gefahr: true }))) return;
-                  aendern(() => farbeEntfernen(pRef.current, farbe[0]));
-                  setFarbe([Math.min(farbe[0], pRef.current.palette.length), 0]);
-                }}>－ entfernen</button>
-                <button className="chip" disabled={farbe[0] <= 1} title="nach links rücken" onClick={() => { aendern(() => farbenTauschen(pRef.current, farbe[0], farbe[0] - 1)); setFarbe([farbe[0] - 1, farbe[1]]); }}>◀</button>
-                <button className="chip" disabled={!farbe[0] || farbe[0] >= p.palette.length} title="nach rechts rücken" onClick={() => { aendern(() => farbenTauschen(pRef.current, farbe[0], farbe[0] + 1)); setFarbe([farbe[0] + 1, farbe[1]]); }}>▶</button>
-                <select className="input text-xs py-0.5" value="" onChange={async e => { const pal = PALETTEN.find(x => x.id === e.target.value); if (pal && await dlg.bestaetigen(`Palette »${pal.name}« laden?`, "Jedes Pixel bekommt die ähnlichste Farbe der neuen Palette.", { ok: "Laden" })) paletteLaden(pal.farben); }}>
-                  <option value="">Palette laden …</option>
-                  {PALETTEN.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}
-                </select>
+        {/* Felder rechts: auf breiten Schirmen daneben, sonst darübergelegt */}
+        {dock && (
+          <aside className="w-64 shrink-0 border-l border-line bg-surface flex flex-col min-h-0 max-lg:absolute max-lg:right-0 max-lg:inset-y-0 max-lg:z-30 max-lg:shadow-2xl">
+            <Panel titel="👀 Vorschau" aktionen={p.bilder.length > 1 && <button className="chip py-0" onClick={() => setAbspielen(!abspielen)}>{abspielen ? "⏸" : "▶"}</button>}>
+              <Vorschau p={p} ver={ver} bild={bildOk} bereich={bereich} abspielen={abspielen} setAbspielen={setAbspielen} kachel3={opt.kachel3} />
+            </Panel>
+            <Panel titel="🎨 Farben">
+              <div className="grid grid-cols-8 gap-1 max-h-40 overflow-y-auto p-0.5">
+                <button title="durchsichtig" onClick={() => setFarbe([0, farbe[1]])} onContextMenu={e => { e.preventDefault(); setFarbe([farbe[0], 0]); }}
+                  className={`aspect-square rounded border ${farbe[0] === 0 ? "ring-2 ring-accent" : "border-line"}`} style={SCHACH} />
+                {p.palette.map((c, k) => (
+                  <button key={k} title={`${c} — Doppelklick: ändern`} onClick={() => setFarbe([k + 1, farbe[1]])}
+                    onContextMenu={e => { e.preventDefault(); setFarbe([farbe[0], k + 1]); }} onDoubleClick={() => farbeBearbeiten(k + 1)}
+                    className={`aspect-square rounded border relative ${farbe[0] === k + 1 ? "ring-2 ring-accent z-10" : farbe[1] === k + 1 ? "ring-2 ring-line-active" : "border-line"}`}
+                    style={{ background: c }} />
+                ))}
               </div>
-            )}
-            <input ref={farbEingabe} type="color" className="sr-only" onChange={e => {
-              const z = farbZiel.current;
-              if (!z) return;
-              if (!z.gemerkt) { merke(); z.gemerkt = true; }
-              pRef.current.palette[z.wert - 1] = e.target.value;
-              neu();
-            }} />
-          </section>
-
-          <section className="card p-3 flex flex-col gap-2">
-            <div className="flex items-center gap-1">
-              <h3 className="font-bold text-sm flex-1">🗂️ Ebenen</h3>
-              {!nurLesen && <>
-                <button className="chip" title="neue Ebene" disabled={p.ebenen.length >= MAX_EBENEN} onClick={() => {
-                  const nid = neueId();
-                  aendern(() => {
-                    p.ebenen.splice(ebIdx + 1, 0, { id: nid, name: `Ebene ${p.ebenen.length + 1}`, sichtbar: true, deckkraft: 1 });
-                    p.zellen[nid] = p.bilder.map(() => leereZelle(p));
-                  });
-                  setEbene(nid);
-                }}>＋</button>
-                <button className="chip" title="Ebene verdoppeln" disabled={p.ebenen.length >= MAX_EBENEN} onClick={() => {
-                  const nid = neueId();
-                  aendern(() => {
-                    p.ebenen.splice(ebIdx + 1, 0, { ...aktiveEbene, id: nid, name: `${aktiveEbene.name} Kopie` });
-                    p.zellen[nid] = p.zellen[ebeneOk].map(z => z.slice());
-                  });
-                  setEbene(nid);
-                }}>⧉</button>
-                <button className="chip" title="mit der Ebene darunter verschmelzen" disabled={ebIdx === 0} onClick={() => { aendern(() => ebeneVerschmelzen(pRef.current, ebIdx)); setEbene(p.ebenen[ebIdx - 1].id); }}>⤓</button>
-                <button className="chip" title="Ebene löschen" disabled={p.ebenen.length <= 1} onClick={async () => {
-                  if (!(await dlg.bestaetigen(`Ebene »${aktiveEbene.name}« löschen?`, "Alle Bilder dieser Ebene gehen verloren (Rückgängig geht).", { ok: "Löschen", gefahr: true }))) return;
-                  aendern(() => { p.ebenen.splice(ebIdx, 1); delete p.zellen[ebeneOk]; });
-                }}>🗑</button>
-              </>}
-            </div>
-            <div className="flex flex-col gap-1">
-              {[...p.ebenen].reverse().map(e => {
-                const k = p.ebenen.indexOf(e);
-                return (
-                  <div key={e.id} className={`flex items-center gap-1 rounded-lg px-1.5 py-1 text-sm cursor-pointer ${e.id === ebeneOk ? "bg-accent/15 ring-1 ring-accent" : "hover:bg-surface-hover"}`} onClick={() => setEbene(e.id)}>
-                    <button title={e.sichtbar ? "ausblenden" : "einblenden"} onClick={x => { x.stopPropagation(); e.sichtbar = !e.sichtbar; neu(); setStatus(nurLesen ? "gespeichert" : "ungespeichert"); }}>{e.sichtbar ? "👁" : "🙈"}</button>
-                    <EbenenBild p={p} ver={ver} ebene={e.id} bild={bildOk} />
-                    <span className="flex-1 truncate" onDoubleClick={async () => { if (nurLesen) return; const n = await dlg.eingabe("Ebene umbenennen", "Name der Ebene", e.name); if (n) aendern(() => { e.name = n.slice(0, 40); }); }}>{e.name}</span>
-                    {!nurLesen && <>
-                      <button className="text-xs text-muted" title="nach oben" disabled={k === p.ebenen.length - 1} onClick={x => { x.stopPropagation(); aendern(() => { p.ebenen.splice(k, 1); p.ebenen.splice(k + 1, 0, e); }); }}>▲</button>
-                      <button className="text-xs text-muted" title="nach unten" disabled={k === 0} onClick={x => { x.stopPropagation(); aendern(() => { p.ebenen.splice(k, 1); p.ebenen.splice(k - 1, 0, e); }); }}>▼</button>
-                    </>}
-                  </div>
-                );
-              })}
-            </div>
-            {!nurLesen && (
-              <label className="flex items-center gap-2 text-xs">Deckkraft
-                <input type="range" min={10} max={100} step={5} value={Math.round(aktiveEbene.deckkraft * 100)} className="flex-1"
-                  onChange={e => { aktiveEbene.deckkraft = +e.target.value / 100; setStatus("ungespeichert"); neu(); }} />
-                {Math.round(aktiveEbene.deckkraft * 100)} %</label>
-            )}
-            <p className="text-xs text-muted">Doppelklick auf den Namen: umbenennen</p>
-            {!nurLesen && <ModifierListe ebene={aktiveEbene} p={p} merke={merke} aendern={aendern} neu={() => { setStatus("ungespeichert"); neu(); }} />}
-          </section>
-        </div>
+              {!nurLesen && (
+                <div className="flex flex-wrap gap-1 text-xs">
+                  <button className="chip" title="neue Farbe" disabled={p.palette.length >= MAX_FARBEN} onClick={() => {
+                    aendern(() => p.palette.push(p.palette[Math.max(0, farbe[0] - 1)] ?? "#808080"));
+                    setFarbe([p.palette.length, farbe[1]]);
+                    farbeBearbeiten(p.palette.length);
+                  }}>＋</button>
+                  <button className="chip" title="Farbe ändern" disabled={!farbe[0]} onClick={() => farbeBearbeiten(farbe[0])}>✏️</button>
+                  <button className="chip" title="Farbe entfernen" disabled={!farbe[0] || p.palette.length <= 1} onClick={async () => {
+                    const benutzt = Object.values(p.zellen).some(zs => zs.some(z => z.includes(farbe[0])));
+                    if (benutzt && !(await dlg.bestaetigen("Farbe entfernen?", "Diese Farbe wird benutzt. Entfernen macht diese Pixel durchsichtig.", { ok: "Entfernen", gefahr: true }))) return;
+                    aendern(() => farbeEntfernen(pRef.current, farbe[0]));
+                    setFarbe([Math.min(farbe[0], pRef.current.palette.length), 0]);
+                  }}>－</button>
+                  <button className="chip" disabled={farbe[0] <= 1} title="nach links rücken" onClick={() => { aendern(() => farbenTauschen(pRef.current, farbe[0], farbe[0] - 1)); setFarbe([farbe[0] - 1, farbe[1]]); }}>◀</button>
+                  <button className="chip" disabled={!farbe[0] || farbe[0] >= p.palette.length} title="nach rechts rücken" onClick={() => { aendern(() => farbenTauschen(pRef.current, farbe[0], farbe[0] + 1)); setFarbe([farbe[0] + 1, farbe[1]]); }}>▶</button>
+                  <select className="input text-xs py-0.5 w-full" value="" aria-label="Palette laden" onChange={async e => { const pal = PALETTEN.find(x => x.id === e.target.value); if (pal && await dlg.bestaetigen(`Palette »${pal.name}« laden?`, "Jedes Pixel bekommt die ähnlichste Farbe der neuen Palette.", { ok: "Laden" })) paletteLaden(pal.farben); }}>
+                    <option value="">Palette laden …</option>
+                    {PALETTEN.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}
+                  </select>
+                </div>
+              )}
+              <input ref={farbEingabe} type="color" className="sr-only" onChange={e => {
+                const z = farbZiel.current;
+                if (!z) return;
+                if (!z.gemerkt) { merke(); z.gemerkt = true; }
+                pRef.current.palette[z.wert - 1] = e.target.value;
+                neu();
+              }} />
+            </Panel>
+            <Panel titel="🗂️ Ebenen" fuellen aktionen={!nurLesen && <>
+              <button className="chip px-1 py-0" title="neue Ebene" disabled={p.ebenen.length >= MAX_EBENEN} onClick={() => {
+                const nid = neueId();
+                aendern(() => {
+                  p.ebenen.splice(ebIdx + 1, 0, { id: nid, name: `Ebene ${p.ebenen.length + 1}`, sichtbar: true, deckkraft: 1 });
+                  p.zellen[nid] = p.bilder.map(() => leereZelle(p));
+                });
+                setEbene(nid);
+              }}>＋</button>
+              <button className="chip px-1 py-0" title="Ebene verdoppeln" disabled={p.ebenen.length >= MAX_EBENEN} onClick={() => {
+                const nid = neueId();
+                aendern(() => {
+                  p.ebenen.splice(ebIdx + 1, 0, { ...aktiveEbene, id: nid, name: `${aktiveEbene.name} Kopie` });
+                  p.zellen[nid] = p.zellen[ebeneOk].map(z => z.slice());
+                });
+                setEbene(nid);
+              }}>⧉</button>
+              <button className="chip px-1 py-0" title="mit der Ebene darunter verschmelzen" disabled={ebIdx === 0} onClick={() => { aendern(() => ebeneVerschmelzen(pRef.current, ebIdx)); setEbene(p.ebenen[ebIdx - 1].id); }}>⤓</button>
+              <button className="chip px-1 py-0" title="Ebene löschen" disabled={p.ebenen.length <= 1} onClick={async () => {
+                if (!(await dlg.bestaetigen(`Ebene »${aktiveEbene.name}« löschen?`, "Alle Bilder dieser Ebene gehen verloren (Rückgängig geht).", { ok: "Löschen", gefahr: true }))) return;
+                aendern(() => { p.ebenen.splice(ebIdx, 1); delete p.zellen[ebeneOk]; });
+              }}>🗑</button>
+            </>}>
+              <div className="flex flex-col gap-1">
+                {[...p.ebenen].reverse().map(e => {
+                  const k = p.ebenen.indexOf(e);
+                  return (
+                    <div key={e.id} className={`flex items-center gap-1 rounded-lg px-1.5 py-1 text-sm cursor-pointer ${e.id === ebeneOk ? "bg-accent/15 ring-1 ring-accent" : "hover:bg-surface-hover"}`} onClick={() => setEbene(e.id)}>
+                      <button title={e.sichtbar ? "ausblenden" : "einblenden"} onClick={x => { x.stopPropagation(); e.sichtbar = !e.sichtbar; neu(); setStatus(nurLesen ? "gespeichert" : "ungespeichert"); }}>{e.sichtbar ? "👁" : "🙈"}</button>
+                      <EbenenBild p={p} ver={ver} ebene={e.id} bild={bildOk} />
+                      <span className="flex-1 truncate" title="Doppelklick: umbenennen" onDoubleClick={async () => { if (nurLesen) return; const n = await dlg.eingabe("Ebene umbenennen", "Name der Ebene", e.name); if (n) aendern(() => { e.name = n.slice(0, 40); }); }}>{e.name}</span>
+                      {!nurLesen && <>
+                        <button className="text-xs text-muted" title="nach oben" disabled={k === p.ebenen.length - 1} onClick={x => { x.stopPropagation(); aendern(() => { p.ebenen.splice(k, 1); p.ebenen.splice(k + 1, 0, e); }); }}>▲</button>
+                        <button className="text-xs text-muted" title="nach unten" disabled={k === 0} onClick={x => { x.stopPropagation(); aendern(() => { p.ebenen.splice(k, 1); p.ebenen.splice(k - 1, 0, e); }); }}>▼</button>
+                      </>}
+                    </div>
+                  );
+                })}
+              </div>
+              {!nurLesen && (
+                <label className="flex items-center gap-2 text-xs">Deckkraft
+                  <input type="range" min={10} max={100} step={5} value={Math.round(aktiveEbene.deckkraft * 100)} className="flex-1"
+                    onChange={e => { aktiveEbene.deckkraft = +e.target.value / 100; setStatus("ungespeichert"); neu(); }} />
+                  {Math.round(aktiveEbene.deckkraft * 100)} %</label>
+              )}
+              {!nurLesen && <ModifierListe ebene={aktiveEbene} p={p} merke={merke} aendern={aendern} neu={() => { setStatus("ungespeichert"); neu(); }} />}
+            </Panel>
+          </aside>
+        )}
       </div>
+
       {dlg.element}
+      {bewegungOffen && !nurLesen && <Fenster titel="🎬 Bewegung erzeugen" breite="max-w-3xl" schliessen={() => setBewegungOffen(false)}>
+        <BewegungsFeld p={p} bild={bildOk} frei={MAX_BILDER - p.bilder.length + 1}
+          waffeEbene={auswahl.current && p.ebenen.length < MAX_EBENEN ? () => auswahlAufEbene("Waffe") : undefined}
+          los={(o, alle, dauer) => {
+            const art = BEWEGUNGEN.find(b => b.id === o.art)!;
+            let n = 0;
+            aendern(() => { n = bewegungEinfuegen(p, bildOk, alle ? p.ebenen.map(e => e.id) : [ebeneOk], o, dauer, art.label.toLowerCase()); });
+            setBereich([bildOk, bildOk + n - 1]); setAbspielen(true); setBewegungOffen(false);
+          }} />
+      </Fenster>}
+      {formatOffen && <Fenster titel="Leinwandgröße" breite="max-w-2xl" schliessen={() => setFormatOffen(null)}>
+        <p className="text-sm text-muted">Der Inhalt bleibt mittig; was über den Rand ragt, wird abgeschnitten.</p>
+        <FormatWahl w={formatOffen[0]} h={formatOffen[1]} max={MAX_SEITE} setze={(w, h) => setFormatOffen([w, h])} />
+        <div className="flex justify-end gap-2">
+          <button className="btn-secondary" onClick={() => setFormatOffen(null)}>Abbrechen</button>
+          <button className="btn-primary" onClick={() => { const [w, h] = formatOffen; setFormatOffen(null); aendern(() => leinwandGroesse(p, w, h)); setTimeout(einpassen, 0); }}>Übernehmen</button>
+        </div>
+      </Fenster>}
+      {hilfe && <Fenster titel="⌨️ Tasten und Maus" breite="max-w-xl" schliessen={() => setHilfe(false)}>
+        <ul className="text-sm flex flex-col gap-1 list-disc pl-5 select-text">
+          {TASTEN_HILFE.map(t => <li key={t}>{t}</li>)}
+          <li>Werkzeuge: {WERKZEUGE.map(w => `${w.label} (${w.taste})`).join(", ")}</li>
+        </ul>
+      </Fenster>}
       {musterEdit && <MusterEditor start={musterEdit === "neu" ? null : musterEdit}
         farbeA={p.palette[farbe[0] - 1] ?? "#000000"} farbeB={p.palette[farbe[1] - 1] ?? "#9ca3af"}
         schliessen={() => setMusterEdit(null)}
@@ -911,6 +997,20 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     </div>
   );
 }
+
+const TASTEN_HILFE = [
+  "Linke Maustaste malt mit der linken, rechte mit der rechten Farbe; X tauscht sie",
+  "Shift+Mausrad oder + und −: Zoom · 0: einpassen",
+  "Strg+Mausrad oder [ und ]: Pinselgröße · Strg+Shift+Mausrad: Pinselform",
+  "Leertaste oder mittlere Maustaste + Ziehen: Ansicht verschieben",
+  "Shift: gerade Linien und Quadrate",
+  "Strg+Z / Strg+Y: rückgängig / wiederholen",
+  "Strg+C / X / V: kopieren, ausschneiden, einfügen · Strg+A: alles · Esc: Auswahl aufheben · Entf: leeren",
+  "Alt+Pfeiltasten: Auswahl (oder Bild) um 1 Pixel schieben",
+  ", und .: vorheriges und nächstes Bild",
+  "Enter / Esc: Drehen oder Verformen anwenden / zurücksetzen",
+  "Tab: Felder rechts ein- und ausblenden",
+];
 
 // ---- Hilfen
 
@@ -965,19 +1065,15 @@ function EbenenBild({ p, ver, ebene, bild }: { p: Projekt; ver: number; ebene: s
   return <MiniBild zeichne={z} ver={ver} groesse={24} />;
 }
 
-function Zeitleiste({ dlg, p, ver, bild, setBild, bereich, setBereich, nurLesen, aendern, zwiebel, setZwiebel, bewegung, waffeEbene }: {
+function Zeitleiste({ dlg, p, ver, bild, setBild, bereich, setBereich, nurLesen, aendern, bewegungOeffnen }: {
   dlg: Dlg; p: Projekt; ver: number; bild: number; setBild: (k: number) => void; bereich: [number, number]; setBereich: (b: [number, number]) => void;
-  nurLesen: boolean; aendern: (f: () => void) => void; zwiebel: boolean; setZwiebel: (v: boolean) => void;
-  bewegung: (o: BewegungsOptionen, alleEbenen: boolean, dauer: number) => void;
-  /** Auswahl auf eine eigene Ebene »Waffe« legen (nur mit Auswahl) */
-  waffeEbene?: () => void;
+  nurLesen: boolean; aendern: (f: () => void) => void; bewegungOeffnen: () => void;
 }) {
   const [a, b] = [Math.min(...bereich), Math.max(...bereich)];
-  const [bwOffen, setBwOffen] = useState(false);
   return (
-    <section className="card p-2 flex flex-col gap-2">
-      <div className="flex flex-wrap items-center gap-1 text-sm">
-        <h3 className="font-bold mr-2">🎞️ Bilder</h3>
+    <section className="border-t border-line bg-surface px-2 py-1 flex flex-col gap-1 shrink-0" aria-label="Zeitleiste">
+      <div className="flex flex-wrap items-center gap-1 text-xs">
+        <span className="font-bold mr-1">🎞️ Bilder</span>
         {!nurLesen && <>
           <button className="chip" disabled={p.bilder.length >= MAX_BILDER} title="leeres Bild dahinter" onClick={() => { aendern(() => bildEinfuegen(p, bild, false)); setBild(bild + 1); setBereich([bild + 1, bild + 1]); }}>＋ leer</button>
           <button className="chip" disabled={p.bilder.length >= MAX_BILDER} title="Bild verdoppeln" onClick={() => { aendern(() => bildEinfuegen(p, bild, true)); setBild(bild + 1); setBereich([bild + 1, bild + 1]); }}>⧉ Kopie</button>
@@ -985,43 +1081,39 @@ function Zeitleiste({ dlg, p, ver, bild, setBild, bereich, setBereich, nurLesen,
           <button className="chip" disabled={bild === 0} title="nach links" onClick={() => { aendern(() => bildVerschieben(p, bild, bild - 1)); setBild(bild - 1); }}>◀</button>
           <button className="chip" disabled={bild >= p.bilder.length - 1} title="nach rechts" onClick={() => { aendern(() => bildVerschieben(p, bild, bild + 1)); setBild(bild + 1); }}>▶</button>
           <label className="flex items-center gap-1 ml-2">Dauer
-            <input type="number" className="input w-20 py-0.5" min={20} max={5000} step={10} value={p.bilder[bild].dauer}
+            <input type="number" className="input w-16 py-0 text-xs" min={20} max={5000} step={10} value={p.bilder[bild].dauer}
               onChange={e => { const v = Math.max(20, Math.min(5000, +e.target.value || 100)); aendern(() => { p.bilder[bild].dauer = v; }); }} /> ms</label>
         </>}
-        {!nurLesen && <button className={`chip ${bwOffen ? "chip-on" : ""}`} title="aus diesem Bild eine Animation erzeugen" onClick={() => setBwOffen(!bwOffen)}>🎬 Bewegung …</button>}
-        <label className="flex items-center gap-1 ml-2" title="vorheriges und nächstes Bild durchscheinen lassen"><input type="checkbox" checked={zwiebel} onChange={e => setZwiebel(e.target.checked)} />🧅 Zwiebelhaut</label>
-      </div>
-      {bwOffen && !nurLesen && <BewegungsFeld p={p} bild={Math.min(bild, p.bilder.length - 1)} waffeEbene={waffeEbene} frei={MAX_BILDER - p.bilder.length + 1} los={(o, alle, dauer) => { bewegung(o, alle, dauer); setBwOffen(false); }} />}
-      <div className="flex gap-1 overflow-x-auto pb-1">
-        {p.bilder.map((_, k) => (
-          <button key={k} onClick={e => { setBild(k); setBereich(e.shiftKey ? [bild, k] : [k, k]); }}
-            title="Klick: Bild wählen · Shift+Klick: Bereich (für Tags und Vorschau)"
-            className={`shrink-0 rounded-lg p-1 flex flex-col items-center gap-0.5 border ${k === bild ? "border-accent bg-accent/10" : k >= a && k <= b && a !== b ? "border-line-active" : "border-line"}`}>
-            <MiniBild zeichne={() => bildCanvas(p, k)} ver={`${ver}-${k}`} groesse={40} />
-            <span className="text-[10px] text-muted">{k + 1}</span>
-          </button>
-        ))}
-      </div>
-      <div className="flex flex-wrap items-center gap-1 text-xs">
+        {!nurLesen && <button className="chip" title="aus diesem Bild eine Animation erzeugen" onClick={bewegungOeffnen}>🎬 Bewegung …</button>}
+        <span className="w-px self-stretch bg-line mx-1" />
         <span className="text-muted">Tags:</span>
         {p.tags.map((t, i) => (
-          <span key={i} className="chip flex items-center gap-1">
+          <span key={i} className="chip flex items-center gap-1 py-0">
             <button onClick={() => { setBereich([t.von, t.bis]); setBild(t.von); }}>🏷️ {t.name} ({t.von + 1}–{t.bis + 1})</button>
             {!nurLesen && <button className="text-muted hover:text-bad" onClick={() => aendern(() => { p.tags.splice(i, 1); })}>×</button>}
           </span>
         ))}
-        {!nurLesen && <button className="chip" title="Bereich mit Shift+Klick wählen, dann benennen (z. B. »laufen«)" onClick={async () => {
+        {!nurLesen && <button className="chip py-0" title="Bereich mit Shift+Klick wählen, dann benennen (z. B. »laufen«)" onClick={async () => {
           const n = await dlg.eingabe("Tag anlegen", `Name für die Bilder ${a + 1}–${b + 1}`, "", "z. B. laufen, springen, angreifen");
           if (n) aendern(() => { p.tags.push({ name: n.slice(0, 30), von: a, bis: b }); });
-        }}>＋ Tag für {a + 1}–{b + 1}</button>}
+        }}>＋ Tag {a + 1}–{b + 1}</button>}
+      </div>
+      <div className="flex gap-1 overflow-x-auto pb-0.5">
+        {p.bilder.map((_, k) => (
+          <button key={k} onClick={e => { setBild(k); setBereich(e.shiftKey ? [bild, k] : [k, k]); }}
+            title="Klick: Bild wählen · Shift+Klick: Bereich (für Tags und Vorschau)"
+            className={`shrink-0 rounded p-0.5 flex flex-col items-center gap-0.5 border ${k === bild ? "border-accent bg-accent/10" : k >= a && k <= b && a !== b ? "border-line-active" : "border-line"}`}>
+            <MiniBild zeichne={() => bildCanvas(p, k)} ver={`${ver}-${k}`} groesse={32} />
+            <span className="text-[10px] text-muted">{k + 1}</span>
+          </button>
+        ))}
       </div>
     </section>
   );
 }
 
-function Vorschau({ p, ver, bild, bereich, abspielen, setAbspielen, kachel3, setKachel3 }: {
-  p: Projekt; ver: number; bild: number; bereich: [number, number]; abspielen: boolean; setAbspielen: (v: boolean) => void;
-  kachel3: boolean; setKachel3: (v: boolean) => void;
+function Vorschau({ p, ver, bild, bereich, abspielen, setAbspielen, kachel3 }: {
+  p: Projekt; ver: number; bild: number; bereich: [number, number]; abspielen: boolean; setAbspielen: (v: boolean) => void; kachel3: boolean;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [k, setK] = useState(0);
@@ -1040,7 +1132,7 @@ function Vorschau({ p, ver, bild, bereich, abspielen, setAbspielen, kachel3, set
   useEffect(() => {
     const c = ref.current;
     if (!c) return;
-    const n = kachel3 ? 3 : 1, s = Math.max(1, Math.floor(220 / (Math.max(p.breite, p.hoehe) * n)));
+    const n = kachel3 ? 3 : 1, s = Math.max(1, Math.floor(200 / (Math.max(p.breite, p.hoehe) * n)));
     c.width = p.breite * s * n; c.height = p.hoehe * s * n;
     const ctx = c.getContext("2d");
     if (!ctx) return;
@@ -1049,11 +1141,7 @@ function Vorschau({ p, ver, bild, bereich, abspielen, setAbspielen, kachel3, set
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) ctx.drawImage(quelle, x * p.breite * s, y * p.hoehe * s, p.breite * s, p.hoehe * s);
   }, [p, ver, zeige, kachel3]);
   return (
-    <section className="card p-3 flex flex-col gap-2">
-      <div className="flex items-center gap-2">
-        <h3 className="font-bold text-sm flex-1">👀 Vorschau</h3>
-        {p.bilder.length > 1 && <button className="chip" onClick={() => setAbspielen(!abspielen)}>{abspielen ? "⏸ Stopp" : "▶ Abspielen"}</button>}
-      </div>
+    <>
       {p.bilder.length > 1 && (
         <select className="input text-xs py-0.5" aria-label="Was abgespielt wird" value={tag ? tagWahl : -1}
           onChange={e => { const t = +e.target.value; setTagWahl(t); setK(p.tags[t]?.von ?? 0); setAbspielen(true); }}>
@@ -1061,106 +1149,81 @@ function Vorschau({ p, ver, bild, bereich, abspielen, setAbspielen, kachel3, set
           {p.tags.map((t, i) => <option key={i} value={i}>🏷️ {t.name} ({t.von + 1}–{t.bis + 1})</option>)}
         </select>
       )}
-      <div className="rounded-lg flex items-center justify-center p-2" style={SCHACH}>
-        <canvas ref={ref} style={{ imageRendering: "pixelated", maxWidth: "100%" }} />
+      <div className="rounded flex items-center justify-center p-1 max-h-48" style={SCHACH}>
+        <canvas ref={ref} style={{ imageRendering: "pixelated", maxWidth: "100%", maxHeight: "11rem" }} />
       </div>
-      <label className="flex items-center gap-1 text-xs" title="Kachel 3×3 nebeneinander: passt der Rand nahtlos?"><input type="checkbox" checked={kachel3} onChange={e => setKachel3(e.target.checked)} />Kachel 3×3 (Nahtprüfung)</label>
-    </section>
+    </>
   );
 }
 
-function BildMenue({ dlg, p, farbe, aendern, zelle, ebene, bild, einpassen, importieren, meldung: melde, neuesProjekt, name }: {
+/** Menü »Bild«: Befehle für das aktuelle Bild, alle Bilder der Ebene und das ganze Projekt */
+function bildEintraege({ dlg, p, farbe, aendern, zelle, ebene, bild, einpassen, meldung: melde, neuesProjekt, name, format }: {
   dlg: Dlg; p: Projekt; farbe: [number, number]; aendern: (f: () => void) => void; zelle: () => Uint8Array; ebene: string; bild: number;
-  einpassen: () => void; importieren: () => void; meldung: (t: string) => void; neuesProjekt: (name: string, q: Projekt) => void; name: string;
-}) {
+  einpassen: () => void; meldung: (t: string) => void; neuesProjekt: (name: string, q: Projekt) => void; name: string; format: () => void;
+}): Eintrag[] {
   const zellen = (alle: boolean, f: (z: Uint8Array) => Uint8Array) => aendern(() => {
     if (alle) p.zellen[ebene] = p.zellen[ebene].map(f);
     else p.zellen[ebene][bild] = f(zelle());
   });
-  const knopf = (t: string, f: () => void, titel?: string) => <button className="text-left px-2 py-1 rounded hover:bg-surface-hover text-sm" title={titel} onClick={e => { f(); const d = e.currentTarget.closest("details"); if (d) d.open = false; }}>{t}</button>;
-  const [format, setFormat] = useState<[number, number] | null>(null);
-  return (<>
-      {format && <Fenster titel="Leinwandgröße" breite="max-w-2xl" schliessen={() => setFormat(null)}>
-        <p className="text-sm text-muted">Der Inhalt bleibt mittig; was über den Rand ragt, wird abgeschnitten.</p>
-        <FormatWahl w={format[0]} h={format[1]} max={MAX_SEITE} setze={(w, h) => setFormat([w, h])} />
-        <div className="flex justify-end gap-2">
-          <button className="btn-secondary" onClick={() => setFormat(null)}>Abbrechen</button>
-          <button className="btn-primary" onClick={() => { const [w, h] = format; setFormat(null); aendern(() => leinwandGroesse(p, w, h)); setTimeout(einpassen, 0); }}>Übernehmen</button>
-        </div>
-      </Fenster>}
-    <details className="relative">
-      <summary className="btn-secondary list-none cursor-pointer">🛠️ Bild</summary>
-      <div className="absolute right-0 z-30 mt-1 w-72 card p-2 flex flex-col shadow-lg max-h-[70vh] overflow-y-auto">
-        <span className="text-xs text-muted px-2 pt-1">Aktive Ebene, dieses Bild</span>
-        {knopf("⇆ Spiegeln (links/rechts)", () => zellen(false, z => spiegelnH(z, p.breite, p.hoehe)))}
-        {knopf("⇅ Spiegeln (oben/unten)", () => zellen(false, z => spiegelnV(z, p.breite, p.hoehe)))}
-        {knopf("◻ Umriss in linker Farbe", () => farbe[0] && zellen(false, z => umriss(z, p.breite, p.hoehe, farbe[0])), "durchsichtige Pixel neben belegten bekommen die linke Farbe")}
-        {knopf("◼ Umriss mit Ecken", () => farbe[0] && zellen(false, z => umriss(z, p.breite, p.hoehe, farbe[0], true)))}
-        {knopf("◢ Schatten in linker Farbe", () => farbe[0] && zellen(false, z => schatten(z, p.breite, p.hoehe, farbe[0])), "eine Kopie 1 Pixel nach rechts unten, hinter die Figur")}
-        {knopf("↔ Um halbe Größe verschieben", () => zellen(false, z => verschieben(z, p.breite, p.hoehe, Math.floor(p.breite / 2), Math.floor(p.hoehe / 2))), "zeigt bei Kacheln die Naht in der Mitte")}
-        <span className="text-xs text-muted px-2 pt-2">Aktive Ebene, alle Bilder</span>
-        {knopf("🎨 Linke Farbe → rechte Farbe", () => zellen(true, z => umfaerben(z, farbe[0], farbe[1])))}
-        {knopf("⇆ Alle Bilder spiegeln", () => zellen(true, z => spiegelnH(z, p.breite, p.hoehe)), "z. B. eine Laufanimation nach links aus der nach rechts")}
-        {knopf("🖼️ Bild importieren … (ab diesem Bild, aktive Ebene)", importieren, "ein Sheet wird zu mehreren Bildern; Farben kommen in die Palette")}
-        <span className="text-xs text-muted px-2 pt-2">Befehle</span>
-        {knopf("🧩 Inseln ordnen", () => {
-          const n = inselnOrdnen(zelle(), p.breite, p.hoehe, 1);
-          if (!n) return melde("Die Inseln passen geordnet nicht auf die Leinwand — erst die Leinwand vergrößern.");
-          aendern(() => { p.zellen[ebene][bild] = n; });
-        }, "jedes zusammenhängende Pixelstück kommt in ein eigenes Rasterfeld, von oben links")}
-        {knopf("🎞️ Inseln → Bilder (neues Projekt)", () => {
-          const q = inselnZuBildern(p, ebene, bild);
-          if (!q) return melde("Auf dieser Ebene ist nichts gezeichnet.");
-          neuesProjekt(`${name} (Bilder)`, q);
-        }, "jedes Pixelstück wird ein Bild einer Animation, unten mittig ausgerichtet")}
-        {knopf("✂️ Sprite-Sheet zerschneiden (neues Projekt) …", async () => {
-          const m = await dlg.groesse("Sprite-Sheet zerschneiden", 16, 16, "Größe eines Bildes im Sheet. Felder werden zeilenweise zu Bildern, leere fallen weg.");
-          if (!m) return;
-          const q = sheetZuBildern(zelle(), p.breite, p.hoehe, p.palette, m[0], m[1]);
-          if (!q) return melde("Keine belegten Felder in dieser Größe gefunden.");
-          neuesProjekt(`${name} (Sheet)`, q);
-        }, "zeilenweise Felder fester Größe, leere Felder fallen weg")}
-        {knopf("🌈 Farbrampe aus linker Farbe", () => {
-          if (!farbe[0]) return;
-          const neu = farbrampe(p.palette[farbe[0] - 1], 2).filter(c => !p.palette.includes(c));
-          if (p.palette.length + neu.length > 255) return melde("Die Palette ist voll.");
-          aendern(() => { p.palette.push(...neu); });
-        }, "zwei dunklere (Richtung Blau) und zwei hellere Töne (Richtung Gelb) kommen in die Palette")}
-        <span className="text-xs text-muted px-2 pt-2">Ganzes Projekt</span>
-        {knopf("↻ Um 90° drehen", () => { aendern(() => drehenProjekt(p)); setTimeout(einpassen, 0); })}
-        {knopf("📐 Leinwandgröße / Format …", () => setFormat([p.breite, p.hoehe]), "frei oder mit Seitenverhältnis, dazu übliche Formate (Konsolen, Bildschirm, Kacheln)")}
-        {knopf("✖2 Skalieren (doppelt)", () => { if (p.breite * 2 > MAX_SEITE || p.hoehe * 2 > MAX_SEITE) return melde(`Höchstens ${MAX_SEITE} Pixel je Seite.`); aendern(() => skalieren(p, p.breite * 2, p.hoehe * 2)); setTimeout(einpassen, 0); })}
-        {knopf("½ Skalieren (halb)", () => { if (p.breite < 2 || p.hoehe < 2) return; aendern(() => skalieren(p, Math.floor(p.breite / 2), Math.floor(p.hoehe / 2))); setTimeout(einpassen, 0); })}
-        <div className="flex items-center gap-1 px-2 py-1 text-sm">Kachelraster
-          {[0, 8, 16, 32].map(k => <button key={k} className={`chip ${p.kachel === k ? "chip-on" : ""}`} onClick={() => aendern(() => { p.kachel = k; })}>{k || "aus"}</button>)}
-        </div>
-      </div>
-    </details>
-  </>);
+  return [
+    { kopf: "Aktive Ebene, dieses Bild" },
+    { text: "⇆ Spiegeln (links/rechts)", tun: () => zellen(false, z => spiegelnH(z, p.breite, p.hoehe)) },
+    { text: "⇅ Spiegeln (oben/unten)", tun: () => zellen(false, z => spiegelnV(z, p.breite, p.hoehe)) },
+    { text: "◻ Umriss in linker Farbe", aus: !farbe[0], tun: () => zellen(false, z => umriss(z, p.breite, p.hoehe, farbe[0])), titel: "durchsichtige Pixel neben belegten bekommen die linke Farbe" },
+    { text: "◼ Umriss mit Ecken", aus: !farbe[0], tun: () => zellen(false, z => umriss(z, p.breite, p.hoehe, farbe[0], true)) },
+    { text: "◢ Schatten in linker Farbe", aus: !farbe[0], tun: () => zellen(false, z => schatten(z, p.breite, p.hoehe, farbe[0])), titel: "eine Kopie 1 Pixel nach rechts unten, hinter die Figur" },
+    { text: "↔ Um halbe Größe verschieben", tun: () => zellen(false, z => verschieben(z, p.breite, p.hoehe, Math.floor(p.breite / 2), Math.floor(p.hoehe / 2))), titel: "zeigt bei Kacheln die Naht in der Mitte" },
+    { kopf: "Aktive Ebene, alle Bilder" },
+    { text: "🎨 Linke Farbe → rechte Farbe", tun: () => zellen(true, z => umfaerben(z, farbe[0], farbe[1])) },
+    { text: "⇆ Alle Bilder spiegeln", tun: () => zellen(true, z => spiegelnH(z, p.breite, p.hoehe)), titel: "z. B. eine Laufanimation nach links aus der nach rechts" },
+    { kopf: "Befehle" },
+    { text: "🧩 Inseln ordnen", titel: "jedes zusammenhängende Pixelstück kommt in ein eigenes Rasterfeld, von oben links", tun: () => {
+      const n = inselnOrdnen(zelle(), p.breite, p.hoehe, 1);
+      if (!n) return melde("Die Inseln passen geordnet nicht auf die Leinwand — erst die Leinwand vergrößern.");
+      aendern(() => { p.zellen[ebene][bild] = n; });
+    } },
+    { text: "🎞️ Inseln → Bilder (neues Projekt)", titel: "jedes Pixelstück wird ein Bild einer Animation, unten mittig ausgerichtet", tun: () => {
+      const q = inselnZuBildern(p, ebene, bild);
+      if (!q) return melde("Auf dieser Ebene ist nichts gezeichnet.");
+      neuesProjekt(`${name} (Bilder)`, q);
+    } },
+    { text: "✂️ Sprite-Sheet zerschneiden …", titel: "zeilenweise Felder fester Größe werden Bilder eines neuen Projekts, leere fallen weg", tun: async () => {
+      const m = await dlg.groesse("Sprite-Sheet zerschneiden", 16, 16, "Größe eines Bildes im Sheet. Felder werden zeilenweise zu Bildern, leere fallen weg.");
+      if (!m) return;
+      const q = sheetZuBildern(zelle(), p.breite, p.hoehe, p.palette, m[0], m[1]);
+      if (!q) return melde("Keine belegten Felder in dieser Größe gefunden.");
+      neuesProjekt(`${name} (Sheet)`, q);
+    } },
+    { text: "🌈 Farbrampe aus linker Farbe", aus: !farbe[0], titel: "zwei dunklere (Richtung Blau) und zwei hellere Töne (Richtung Gelb) kommen in die Palette", tun: () => {
+      const neu = farbrampe(p.palette[farbe[0] - 1], 2).filter(c => !p.palette.includes(c));
+      if (p.palette.length + neu.length > 255) return melde("Die Palette ist voll.");
+      aendern(() => { p.palette.push(...neu); });
+    } },
+    { kopf: "Ganzes Projekt" },
+    { text: "↻ Um 90° drehen", tun: () => { aendern(() => drehenProjekt(p)); setTimeout(einpassen, 0); } },
+    { text: "📐 Leinwandgröße / Format …", tun: format, titel: "frei oder mit Seitenverhältnis, dazu übliche Formate (Konsolen, Bildschirm, Kacheln)" },
+    { text: "✖2 Skalieren (doppelt)", tun: () => { if (p.breite * 2 > MAX_SEITE || p.hoehe * 2 > MAX_SEITE) return melde(`Höchstens ${MAX_SEITE} Pixel je Seite.`); aendern(() => skalieren(p, p.breite * 2, p.hoehe * 2)); setTimeout(einpassen, 0); } },
+    { text: "½ Skalieren (halb)", aus: p.breite < 2 || p.hoehe < 2, tun: () => { aendern(() => skalieren(p, Math.floor(p.breite / 2), Math.floor(p.hoehe / 2))); setTimeout(einpassen, 0); } },
+  ];
 }
 
-function ExportMenue({ p, name, bild, melde }: { p: Projekt; name: string; bild: number; melde?: (text: string) => void }) {
+/** Einträge »Exportieren« im Menü Datei */
+function exportEintraege(p: Projekt, name: string, bild: number, melde?: (text: string) => void): Eintrag[] {
   const n = dateiname(name);
-  const knopf = (t: string, f: () => void) => <button className="text-left px-2 py-1 rounded hover:bg-surface-hover text-sm" onClick={e => { f(); melde?.(`»${name}« exportiert: ${t}`); const d = e.currentTarget.closest("details"); if (d) d.open = false; }}>{t}</button>;
-  return (
-    <details className="relative">
-      <summary className="btn-secondary list-none cursor-pointer">⬇️ Export</summary>
-      <div className="absolute right-0 z-30 mt-1 w-64 card p-2 flex flex-col shadow-lg">
-        {knopf("PNG – dieses Bild", () => herunterladen(`${n}.png`, pngVon(p, bild)))}
-        {knopf("PNG – dieses Bild, 8× groß", () => herunterladen(`${n}-x8.png`, pngVon(p, bild, 8)))}
-        {knopf("GIF – Animation", () => herunterladen(`${n}.gif`, new Blob([gif(p, 1) as BlobPart], { type: "image/gif" })))}
-        {knopf("GIF – Animation, 4× groß", () => herunterladen(`${n}-x4.gif`, new Blob([gif(p, 4) as BlobPart], { type: "image/gif" })))}
-        {knopf("Sprite-Sheet (PNG + JSON)", () => {
-          const s = sheetPng(p, p.bilder.length);
-          herunterladen(`${n}-sheet.png`, s.png);
-          herunterladen(`${n}-sheet.json`, new Blob([s.json], { type: "application/json" }));
-        })}
-        {knopf("Projektdatei (.json)", () => herunterladen(`${n}.ttpixel.json`, new Blob([JSON.stringify(zuDaten(p))], { type: "application/json" })))}
-      </div>
-    </details>
-  );
+  const e = (text: string, f: () => void): Eintrag => ({ text, tun: () => { f(); melde?.(`»${name}« exportiert: ${text}`); } });
+  return [
+    e("PNG – dieses Bild", () => herunterladen(`${n}.png`, pngVon(p, bild))),
+    e("PNG – dieses Bild, 8× groß", () => herunterladen(`${n}-x8.png`, pngVon(p, bild, 8))),
+    e("GIF – Animation", () => herunterladen(`${n}.gif`, new Blob([gif(p, 1) as BlobPart], { type: "image/gif" }))),
+    e("GIF – Animation, 4× groß", () => herunterladen(`${n}-x4.gif`, new Blob([gif(p, 4) as BlobPart], { type: "image/gif" }))),
+    e("Sprite-Sheet (PNG + JSON)", () => {
+      const s = sheetPng(p, p.bilder.length);
+      herunterladen(`${n}-sheet.png`, s.png);
+      herunterladen(`${n}-sheet.json`, new Blob([s.json], { type: "application/json" }));
+    }),
+    e("Projektdatei (.json)", () => herunterladen(`${n}.ttpixel.json`, new Blob([JSON.stringify(zuDaten(p))], { type: "application/json" }))),
+  ];
 }
-
 
 /** Bewegung aus dem aktuellen Bild: Art, Bilderzahl, Werte, Ebenen */
 function BewegungsFeld({ p, bild, waffeEbene, frei, los }: { p: Projekt; bild: number; waffeEbene?: () => void; frei: number; los: (o: BewegungsOptionen, alleEbenen: boolean, dauer: number) => void }) {
@@ -1297,22 +1360,21 @@ function TrafoFeld({ wz, t, setze, an, anwenden, auswahl, bilder, bild }: {
 }) {
   const v = t.v, kippen = v.art === "kippen", grenze = kippen ? 80 : 64;
   const zahl = (wert: number, min: number, max: number, neu: (x: number) => void, einheit: string) => (
-    <label className="flex flex-col gap-0.5 text-xs">
-      <input type="range" min={min} max={max} value={wert} onChange={e => neu(+e.target.value)} />
-      <span className="flex items-center gap-1"><input type="number" className="input w-16 py-0 text-xs" min={min} max={max} value={wert}
-        onChange={e => neu(Math.max(min, Math.min(max, Math.round(+e.target.value) || 0)))} />{einheit}</span>
+    <label className="flex items-center gap-1 text-xs">
+      <input type="range" className="w-24" min={min} max={max} value={wert} onChange={e => neu(+e.target.value)} />
+      <input type="number" className="input w-14 py-0 text-xs" min={min} max={max} value={wert}
+        onChange={e => neu(Math.max(min, Math.min(max, Math.round(+e.target.value) || 0)))} />{einheit}
     </label>
   );
   return (
-    <div className="flex flex-col gap-1 text-xs">
-      <span className="text-muted">{auswahl ? "wirkt auf die Auswahl" : "wirkt auf die ganze Ebene"}</span>
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+      <span className="text-muted" title={kippen ? "Ziehen: waagrecht um y, senkrecht um x. Art oder Achse wechseln übernimmt das Bisherige." : "Ziehen ändert die Stärke; Shift beim Drehen: 15°-Schritte"}>{auswahl ? "auf die Auswahl" : "auf die ganze Ebene"} ⓘ</span>
       {wz === "drehen" ? <>
         {zahl(t.winkel, -180, 180, w => setze(x => ({ ...x, winkel: w })), "°")}
         <div className="flex flex-wrap gap-0.5">
           {[-90, -45, -15, 15, 45, 90].map(d => <button key={d} className="chip px-1" onClick={() => setze(x => ({ ...x, winkel: ((x.winkel + d + 540) % 360) - 180 }))}>{d > 0 ? "+" : ""}{d}</button>)}
         </div>
         <Haken an={t.glatt} setze={g => setze(x => ({ ...x, glatt: g }))} titel="RotSprite: erst 8-fach mit Scale2x vergrößern, dann drehen — Kanten bleiben sauber">glatt</Haken>
-        <span className="text-muted">Ziehen dreht, Shift: 15°-Schritte</span>
       </> : <>
         {/* Art oder Achse wechseln schreibt die offene Verformung erst fest, die nächste wirkt auf das Ergebnis */}
         <select className="input text-xs py-0.5" aria-label="Art der Verformung" value={v.art}
@@ -1341,7 +1403,6 @@ function TrafoFeld({ wz, t, setze, an, anwenden, auswahl, bilder, bild }: {
         {v.art === "welle" && <label className="flex items-center gap-1">Wellen
           <input type="number" className="input w-12 py-0 text-xs" min={0.5} max={8} step={0.5} value={v.wellen}
             onChange={e => setze(x => ({ ...x, v: { ...x.v, wellen: Math.max(0.5, Math.min(8, +e.target.value || 1)) } }))} /></label>}
-        <span className="text-muted">{kippen ? "Ziehen: waagrecht um y, senkrecht um x" : "Ziehen nach links/rechts ändert die Stärke"}. Art oder Achse wechseln übernimmt das Bisherige.</span>
       </>}
       <Haken an={t.alleBilder} setze={g => setze(x => ({ ...x, alleBilder: g }))} titel="dieselbe Änderung in jedem Bild der aktiven Ebene">alle Bilder</Haken>
       <div className="flex gap-1">
