@@ -1,7 +1,7 @@
 {
   "name": "tt-teaching-tools",
   "productName": "TT - Teaching Tools",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "TT - Teaching Tools als Windows-App (ohne Docker)",
   "author": "TT - Teaching Tools",
   "license": "SEE LICENSE IN ../LICENSE",
