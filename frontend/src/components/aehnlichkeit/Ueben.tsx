@@ -1,12 +1,14 @@
 "use client";
-/** Übungen zu Streckfaktor, ähnlichen Dreiecken, Fläche und Maßstab — mit Rechenweg. */
+/** Übungen zu Streckfaktor, ähnlichen Dreiecken, Fläche, Maßstab und Strahlensätzen — mit Rechenweg und ggf. Skizze. */
 import { useState } from "react";
 import { aufgabe, AUFGABEN_ARTEN, type AufgabenArt } from "@/lib/aehnlichkeit";
 import { useMelden } from "@/components/mathe/MatheStand";
+import { StrahlFigur } from "./StrahlFigur";
 
-export default function Ueben() {
-  const [art, setArt] = useState<AufgabenArt>("faktor");
-  const [a, setA] = useState(() => aufgabe("faktor"));
+export default function Ueben({ arten }: { arten?: readonly AufgabenArt[] }) {
+  const liste = arten ? AUFGABEN_ARTEN.filter(x => arten.includes(x.id)) : AUFGABEN_ARTEN;
+  const [art, setArt] = useState<AufgabenArt>(liste[0].id);
+  const [a, setA] = useState(() => aufgabe(liste[0].id));
   const [eingabe, setEingabe] = useState("");
   const [ok, setOk] = useState<null | boolean>(null);
   const [weg, setWeg] = useState(false);
@@ -26,10 +28,11 @@ export default function Ueben() {
   return (
     <div className="card p-4 flex flex-col gap-3">
       <div className="flex flex-wrap gap-1.5 items-center">
-        {AUFGABEN_ARTEN.map(x => <button key={x.id} className={`chip ${art === x.id ? "chip-on" : ""}`} onClick={() => { setArt(x.id); neu(x.id); }}>{x.label}</button>)}
+        {liste.map(x => <button key={x.id} className={`chip ${art === x.id ? "chip-on" : ""}`} onClick={() => { setArt(x.id); neu(x.id); }}>{x.label}</button>)}
         {stand.g > 0 && <span className="text-sm font-bold ml-3">{stand.r} / {stand.g} richtig</span>}
       </div>
       <p className="text-lg">{a.frage}</p>
+      {a.figur && <StrahlFigur f={a.figur} />}
       <div className="flex flex-wrap items-center gap-2">
         <input className="input w-36" value={eingabe} onChange={e => setEingabe(e.target.value)} onKeyDown={e => { if (e.key === "Enter") pruefe(); }} aria-label="Antwort" />
         {a.einheit && <span className="font-bold">{a.einheit}</span>}

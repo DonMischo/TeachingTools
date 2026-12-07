@@ -80,7 +80,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Vierecke** — Formeln, Umfang und Fläche mit Herleitung als Trickfilm
 - **Kreis** — π herleiten, Geraden am Kreis, Kreisteile
 - **Körper** — 3D-Körper, Netze, Bastelbogen, Risse und Rechenspiele
-- **Ähnlichkeit und Maßstab** — zentrische Streckung und Maßstab
+- **Ähnlichkeit und Maßstab** — zentrische Streckung, Strahlensätze und Maßstab
 - **Trigonometrie** — Einheitskreis, Funktionsgraphen, Dreiecksrechner, Pendel
 - **Funktionen und Koordinatensystem** — Term, Tabelle und Graph verbunden, dazu ein Koordinaten-Jump'n'Run
 - **Quadratische Funktionen** — Unterrichtseinheit von der Normalparabel bis zur p-q-Formel

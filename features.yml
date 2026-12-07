@@ -1138,8 +1138,9 @@ simulationen:
     kann:
       - "Zentrische Streckung mit ziehbarem Zentrum, k von −3 bis 3, Strahlen, Seitenverhältnisse, Umfang und Fläche"
       - "Ähnlichkeitssätze und Dreieck zum Selberbauen mit Ähnlichkeitsprüfung"
+      - "Strahlensätze: V- und X-Figur zum Ziehen mit live gemessenen Verhältnissen, Parallele lösbar (Umkehrung), Erklärkarten, Vorführen an Baumschatten, Daumensprung und Lochkamera"
       - "Maßstab umrechnen in beide Richtungen, Verkleinerung und Vergrößerung, Beispielbild je Maßstab zum Nachmessen (Karten, Modellbahn, Bauplan, Lageplan, Lupe, Mikroskop)"
-      - "Übungen: Streckfaktor, fehlende Seite, Fläche, Karte, Plan, Maßstab bestimmen"
+      - "Übungen: Streckfaktor, fehlende Seite, Fläche, Karte, Plan, Maßstab bestimmen, 1. und 2. Strahlensatz (mit Skizze), Strahlensatz im Alltag"
       - "Spiel Zoom-Treffer: Zentrum und Streckfaktor finden, fünf Runden, drei Stufen"
       - "Sitzungsstand fürs Dashboard: Übungen je Art (Matrix, richtig/geprüft), Zoom-Treffer-Runden und Bestwert; Verlauf je Person"
   - id: schriftlich

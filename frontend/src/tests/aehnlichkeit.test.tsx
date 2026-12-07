@@ -76,3 +76,31 @@ describe("Oberfläche", () => {
     expect(screen.getByText(/Gesucht war Z/)).toBeTruthy();
   });
 });
+
+describe("Strahlensätze", () => {
+  it("Aufgaben haben eine Skizze, deren Verhältnisse zur Lösung passen", () => {
+    const r = zufall(3);
+    for (const art of ["strahl1", "strahl2"] as const) for (let i = 0; i < 40; i++) {
+      const x = aufgabe(art, r);
+      expect(x.figur).toBeTruthy();
+      expect(Object.values(x.figur!.werte).filter(w => !/\d/.test(w))).toHaveLength(1);
+      // ZB' = |t| · ZB in der Skizze, wie in der Aufgabe
+      if (x.frage.includes("ZB'?")) expect(x.loesung).toBeCloseTo(Math.abs(x.figur!.t) * x.figur!.zb, 9);
+    }
+  });
+  it("Blatt: Figur, Vorführen, Üben mit Skizze", () => {
+    render(<Aehnlichkeit />);
+    fireEvent.click(screen.getByRole("button", { name: /Strahlensätze/ }));
+    expect(screen.getByRole("img", { name: "Strahlensatzfigur" })).toBeTruthy();
+    expect(screen.getByText("✔ gleiche Verhältnisse")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /2\. Strahlensatz/ }));
+    expect(screen.getAllByText("✔ gleiche Verhältnisse")).toHaveLength(2);
+    fireEvent.click(screen.getByRole("button", { name: /X-Figur/ }));
+    expect(document.body.textContent).toContain("X-Figur: Z liegt zwischen");
+    fireEvent.click(screen.getByRole("button", { name: /Vorführen/ }));
+    for (let i = 0; i < 4; i++) fireEvent.click(screen.getByRole("button", { name: /Weiter/ }));
+    expect(document.body.textContent).toContain("h = 1,5 m · 12 : 2 = 9 m");
+    fireEvent.click(screen.getAllByRole("button", { name: /✍️ Üben/ }).at(-1)!);
+    expect(screen.getByRole("img", { name: /Skizze/ })).toBeTruthy();
+  });
+});
