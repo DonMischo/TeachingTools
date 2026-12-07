@@ -3,7 +3,7 @@ import { bereich, hin, teilung, zurueck } from "@/lib/funktionen/skala";
 
 describe("Achsenteilung", () => {
   it("rechnet hin und zurück", () => {
-    for (const s of ["linear", "quadrat", "log"] as const) {
+    for (const s of ["linear", "quadrat", "quadratGedehnt", "log"] as const) {
       for (const v of [0.5, 3, 40]) expect(zurueck(s, hin(s, v))).toBeCloseTo(v, 9);
     }
     expect(hin("quadrat", -9)).toBe(-3);
@@ -35,5 +35,15 @@ describe("Achsenteilung", () => {
     const t = teilung("quadrat", -2, 4, 50);
     expect(t.zahlen).toEqual([-4, -1, 0, 1, 4, 9, 16]);
     expect(t.raster).toEqual(t.zahlen);
+  });
+
+  it("dehnt die zweite quadratische Achse: 1, 2, 3 bei 1, 4, 9", () => {
+    expect([1, 2, 3].map(x => hin("quadratGedehnt", x))).toEqual([1, 4, 9]);
+    expect(hin("quadratGedehnt", -3)).toBe(-9);
+    // 0 … 100 in Bildkoordinaten = Werte 0 … 10, 4 px je Einheit
+    const t = teilung("quadratGedehnt", 0, 100, 4);
+    expect(t.raster).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(t.zahlen).toContain(10);
+    expect(t.zahlen).not.toContain(1);   // 1 liegt nur 4 px neben der 0
   });
 });

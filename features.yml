@@ -336,7 +336,7 @@ simulationen:
       - Formelsatz und Rechenweg je Punkt
       - Normal- und Scheitelpunktform, π-Achsen für Winkelfunktionen
       - Zoom, Achsen einzeln dehnen, Verschieben, Vorlagen würfeln
-      - "Funktionspapier: x- und y-Achse je linear, quadratisch oder logarithmisch geteilt"
+      - "Funktionspapier: x- und y-Achse je linear, quadratisch (1, 4, 9 gleich weit oder 1, 2, 3 im Abstand x²) oder logarithmisch geteilt"
       - Mehrere Funktionen (f, g, h …) mit Auswahl für die Wertetabelle, Schnittpunkte markiert
       - Graph als SVG, PNG oder PDF exportieren
       - "Koordinaten-Lauf: Punkte im Jump'n'Run setzen (erst laufen, dann springen), 5 Welten mit 23 Leveln"
