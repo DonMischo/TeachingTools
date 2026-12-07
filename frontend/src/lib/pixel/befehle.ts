@@ -3,7 +3,7 @@
  * zerschneiden, Modifier einbacken, Pixel innerhalb eines Bereichs schieben.
  * »Insel« = zusammenhängende belegte Pixel (auch über Ecken).
  */
-import { ebenenBild, hexZuRgb, leereZelle, naechsteFarbe, neuesProjekt, rgbZuHex, MAX_FARBEN, type Projekt } from "./dokument";
+import { ebenenBild, hexZuRgb, leereZelle, naechsteFarbe, neuesProjekt, rgbZuHex, MAX_BILDER, MAX_FARBEN, type Projekt } from "./dokument";
 import { modifierAnwenden } from "./modifier";
 import type { Rahmen } from "./werkzeuge";
 
@@ -125,4 +125,36 @@ export function bereichSchieben(z: Uint8Array, w: number, r: Rahmen, dx: number,
   for (let y = 0; y < r.h; y++) for (let x = 0; x < r.w; x++)
     teil[(((y + dy) % r.h + r.h) % r.h) * r.w + (((x + dx) % r.w + r.w) % r.w)] = z[(r.y + y) * w + r.x + x];
   for (let y = 0; y < r.h; y++) z.set(teil.subarray(y * r.w, (y + 1) * r.w), (r.y + y) * w + r.x);
+}
+
+/**
+ * Bilder eines anderen Projekts (Import) in die Ebene `ebene` setzen, ab Bild `ab`: das Bild dort wird
+ * ersetzt, fehlende Bilder kommen hinten dazu (bis MAX_BILDER). Farben werden übernommen (gleiche treffen,
+ * neue kommen in die Palette, solange Platz ist), Tags rücken mit. Gibt die Zahl gesetzter Bilder zurück.
+ */
+export function bilderEinfuegen(p: Projekt, ebene: string, ab: number, q: Projekt): number {
+  const index = new Map<string, number>(p.palette.map((c, k) => [c.toLowerCase(), k + 1]));
+  const abb = [0, ...q.palette.map(c => {
+    const v = index.get(c.toLowerCase());
+    if (v !== undefined) return v;
+    if (p.palette.length < MAX_FARBEN) { p.palette.push(c); index.set(c.toLowerCase(), p.palette.length); return p.palette.length; }
+    const [r, g, b] = hexZuRgb(c);
+    return naechsteFarbe(p.palette.map(hexZuRgb), r, g, b);
+  })];
+  const qe = q.ebenen[0].id;
+  let n = 0;
+  for (let k = 0; k < q.bilder.length; k++) {
+    const t = ab + k;
+    if (t >= p.bilder.length) {
+      if (p.bilder.length >= MAX_BILDER) break;
+      p.bilder.push({ dauer: q.bilder[k].dauer });
+      for (const e of p.ebenen) p.zellen[e.id].push(leereZelle(p));
+    } else if (k > 0) p.bilder[t].dauer = q.bilder[k].dauer;
+    const z = leereZelle(p), quelle = q.zellen[qe][k];
+    for (let y = 0; y < Math.min(p.hoehe, q.hoehe); y++) for (let x = 0; x < Math.min(p.breite, q.breite); x++) z[y * p.breite + x] = abb[quelle[y * q.breite + x]] ?? 0;
+    p.zellen[ebene][t] = z;
+    n++;
+  }
+  for (const t of q.tags) if (ab + t.von < ab + n) p.tags.push({ name: t.name, von: ab + t.von, bis: Math.min(ab + t.bis, ab + n - 1) });
+  return n;
 }

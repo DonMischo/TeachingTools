@@ -12,16 +12,17 @@ import {
 } from "@/lib/pixel/dokument";
 import {
   alleZellen, ausschnitt, bildEinfuegen, bildLoeschen, bildVerschieben, ditherAn, drehenProjekt, ebeneVerschmelzen, einsetzen,
-  ellipse, farbeEntfernen, farbenTauschen, fuellen, leinwandGroesse, linie, pinsel, quantisieren, rechteck, schatten, setze,
+  ellipse, farbeEntfernen, farbenTauschen, fuellen, leinwandGroesse, linie, pinsel, rechteck, schatten, setze,
   skalieren, spiegelnH, spiegelnV, spiegelpunkte, umfaerben, umriss, verschieben, type Punkt,
 } from "@/lib/pixel/werkzeuge";
 import { gif } from "@/lib/pixel/export";
 import { BEWEGUNGEN, bewegungEinfuegen, STANDARD_BEWEGUNG, type BewegungsOptionen } from "@/lib/pixel/animation";
 import { farbrampe, neuerModifier, type Modifier } from "@/lib/pixel/modifier";
-import { bereichSchieben, einbacken, inselnOrdnen, inselnZuBildern, sheetZuBildern } from "@/lib/pixel/befehle";
-import { bildCanvas, bildDateiLesen, dateiname, herunterladen, pngVon, rgbaCanvas, sheetPng, vorschauPng } from "./leinwand";
+import { bereichSchieben, bilderEinfuegen, einbacken, inselnOrdnen, inselnZuBildern, sheetZuBildern } from "@/lib/pixel/befehle";
+import { bildCanvas, dateiname, herunterladen, pngVon, rgbaCanvas, sheetPng, vorschauPng } from "./leinwand";
 import { meldung, SCHACH } from "./PixelStudio";
 import { useDialog } from "./Dialog";
+import ImportDialog from "./ImportDialog";
 
 type Dlg = ReturnType<typeof useDialog>;
 
@@ -85,6 +86,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const farbEingabe = useRef<HTMLInputElement>(null), bildEingabe = useRef<HTMLInputElement>(null);
   const farbZiel = useRef<{ wert: number; gemerkt: boolean } | null>(null);
   const dlg = useDialog();
+  const [importDatei, setImportDatei] = useState<File | null>(null);
 
   // aktive Ebene/Bild gültig halten (nach Löschen, Rückgängig …)
   const ebeneOk = p.ebenen.some(e => e.id === ebene) ? ebene : p.ebenen[p.ebenen.length - 1].id;
@@ -436,17 +438,13 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     f.click();
   }
 
-  // ---- Import in die aktuelle Zelle
-  async function bildImportieren(datei: File) {
-    try {
-      const { rgba, w, h } = await bildDateiLesen(datei, 256);
-      const q = quantisieren(rgba, p.palette, false);
-      aendern(() => {
-        const z = zelle();
-        z.fill(0);
-        einsetzen(z, p.breite, p.hoehe, q.zelle, w, h, 0, 0);
-      });
-    } catch (e) { setFehler(meldung(e)); }
+  // ---- Import (Dialog) in die aktive Ebene, ab dem aktuellen Bild
+  function importUebernehmen(q: Projekt) {
+    setImportDatei(null);
+    let n = 0;
+    aendern(() => { n = bilderEinfuegen(pRef.current, ebeneOk, bildOk, q); });
+    if (n < q.bilder.length) setFehler(`Nur ${n} von ${q.bilder.length} Bildern passten hinein (höchstens ${MAX_BILDER}).`);
+    if (q.breite > p.breite || q.hoehe > p.hoehe) setFehler(`Das importierte Bild (${q.breite}×${q.hoehe}) ist größer als die Leinwand und wurde oben links abgeschnitten.`);
   }
 
   const statusText = nurLesen ? "📚 Vorlage (nur ansehen)" : { gespeichert: "✓ gespeichert", ungespeichert: "… ungespeichert", speichert: "speichert …", fehler: "⚠️ nicht gespeichert" }[status];
@@ -642,7 +640,8 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         </div>
       </div>
       {dlg.element}
-      <input ref={bildEingabe} type="file" accept="image/*" hidden onChange={e => { const f = e.target.files?.[0]; if (f) bildImportieren(f); e.target.value = ""; }} />
+      {importDatei && <ImportDialog datei={importDatei} projektPalette={p.palette} passend={[p.breite, p.hoehe]} schliessen={() => setImportDatei(null)} fertig={q => importUebernehmen(q)} />}
+      <input ref={bildEingabe} type="file" accept="image/*" hidden onChange={e => { const f = e.target.files?.[0]; if (f) setImportDatei(f); e.target.value = ""; }} />
     </div>
   );
 }
@@ -811,7 +810,7 @@ function BildMenue({ dlg, p, farbe, aendern, zelle, ebene, bild, einpassen, impo
         <span className="text-xs text-muted px-2 pt-2">Aktive Ebene, alle Bilder</span>
         {knopf("🎨 Linke Farbe → rechte Farbe", () => zellen(true, z => umfaerben(z, farbe[0], farbe[1])))}
         {knopf("⇆ Alle Bilder spiegeln", () => zellen(true, z => spiegelnH(z, p.breite, p.hoehe)), "z. B. eine Laufanimation nach links aus der nach rechts")}
-        {knopf("🖼️ Bild importieren (ersetzt dieses Bild der Ebene)", importieren)}
+        {knopf("🖼️ Bild importieren … (ab diesem Bild, aktive Ebene)", importieren, "ein Sheet wird zu mehreren Bildern; Farben kommen in die Palette")}
         <span className="text-xs text-muted px-2 pt-2">Befehle</span>
         {knopf("🧩 Inseln ordnen", () => {
           const n = inselnOrdnen(zelle(), p.breite, p.hoehe, 1);
