@@ -54,7 +54,7 @@ export function Challenges({ sitzung, lehrkraft, eigene, anlegen }: {
         : <>
           {sitzungen.length > 1 && <label className="flex items-center gap-2 text-sm">Sitzung
             <select className="input py-0.5" value={wahl.sitzung?.code ?? ""} onChange={e => wahl.waehle(e.target.value)}>
-              {sitzungen.map(s => <option key={s.code} value={s.code}>{s.scope_label ?? s.code} · {s.code}</option>)}
+              {sitzungen.map(s => <option key={s.code} value={s.code}>{s.scope_label || "ohne Klasse"} · {s.code}</option>)}
             </select></label>}
           {z && <NeueChallenge neu={body => tun(() => api.pixel.challengeNeu(z, body))} />}
         </>)}
