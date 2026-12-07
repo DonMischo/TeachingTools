@@ -17,6 +17,7 @@ import { gifLesen, gifZuProjekt } from "@/lib/pixel/gifLesen";
 import { BEISPIELE } from "@/lib/pixel/beispiele";
 import { bildDateiLesen, vorschauPng } from "./leinwand";
 import Editor from "./Editor";
+import { useDialog } from "./Dialog";
 import { SimKopf } from "@/components/SimKopf";
 import { mitLog, useSimStand } from "@/hooks/useSimStand";
 import { leererPixelStand } from "@/lib/pixel/sitzung";
@@ -65,6 +66,7 @@ function Bibliothek({ action, zugang, oeffne, lehrkraft }: {
   const [importPalette, setImportPalette] = useState(true);
   const [sheet, setSheet] = useState({ an: false, w: 16, h: 16 });
   const datei = useRef<HTMLInputElement>(null);
+  const dlg = useDialog();
   // Vorschaubilder der Beispiele brauchen ein Canvas: erst im Browser bauen
   const [beispielBilder, setBeispielBilder] = useState<Record<string, string>>({});
   useEffect(() => { setBeispielBilder(Object.fromEntries(BEISPIELE.map(b => [b.id, vorschauPng(b.bauen())]))); }, []);
@@ -98,7 +100,7 @@ function Bibliothek({ action, zugang, oeffne, lehrkraft }: {
 
   async function vorschlagen(k: PixelProjektKurz) {
     if (!sitzung) return;
-    if (!confirm(`»${k.name}« für die Bibliothek vorschlagen?\n\nDeine Lehrkraft sieht es sich an. Nimmt sie es an, sehen es alle — mit deinem Namen.`)) return;
+    if (!(await dlg.bestaetigen(`»${k.name}« für die Bibliothek vorschlagen?`, "Deine Lehrkraft sieht es sich an. Nimmt sie es an, sehen es alle — mit deinem Namen.", { ok: "Vorschlagen" }))) return;
     setFehler("");
     try { await api.pixel.vorschlagen(k.id, sitzung); laden(); } catch (e) { setFehler(meldung(e)); }
   }
@@ -195,7 +197,7 @@ function Bibliothek({ action, zugang, oeffne, lehrkraft }: {
         {eigene === null ? <p className="text-muted text-sm">Lade …</p>
           : eigene.length === 0 ? <p className="text-muted text-sm">Noch keine Projekte. Leg oben eins an!</p>
           : <Raster liste={eigene} oeffnen={k => oeffnen(k, false)} loeschen={async k => {
-              if (!confirm(`»${k.name}« wirklich löschen?`)) return;
+              if (!(await dlg.bestaetigen(`»${k.name}« löschen?`, "Das Projekt ist danach weg.", { ok: "Löschen", gefahr: true }))) return;
               await api.pixel.loeschen(k.id, zugang).catch(e => setFehler(meldung(e)));
               laden();
             }}
@@ -210,6 +212,7 @@ function Bibliothek({ action, zugang, oeffne, lehrkraft }: {
           <Raster liste={vorlagen} oeffnen={k => oeffnen(k, true)} />
         </section>
       )}
+      {dlg.element}
     </div>
   );
 }

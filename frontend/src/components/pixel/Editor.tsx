@@ -21,6 +21,9 @@ import { farbrampe, neuerModifier, type Modifier } from "@/lib/pixel/modifier";
 import { bereichSchieben, einbacken, inselnOrdnen, inselnZuBildern, sheetZuBildern } from "@/lib/pixel/befehle";
 import { bildCanvas, bildDateiLesen, dateiname, herunterladen, pngVon, rgbaCanvas, sheetPng, vorschauPng } from "./leinwand";
 import { meldung, SCHACH } from "./PixelStudio";
+import { useDialog } from "./Dialog";
+
+type Dlg = ReturnType<typeof useDialog>;
 
 type Werkzeug = "stift" | "radierer" | "fuellen" | "linie" | "rechteck" | "ellipse" | "pipette" | "auswahl" | "verschieben";
 const WERKZEUGE: { id: Werkzeug; icon: string; label: string; taste: string }[] = [
@@ -81,6 +84,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const canvas = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null);
   const farbEingabe = useRef<HTMLInputElement>(null), bildEingabe = useRef<HTMLInputElement>(null);
   const farbZiel = useRef<{ wert: number; gemerkt: boolean } | null>(null);
+  const dlg = useDialog();
 
   // aktive Ebene/Bild gültig halten (nach Löschen, Rückgängig …)
   const ebeneOk = p.ebenen.some(e => e.id === ebene) ? ebene : p.ebenen[p.ebenen.length - 1].id;
@@ -463,7 +467,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
           <button className="btn-secondary" title="Rückgängig (Strg+Z)" disabled={!undo.current.length} onClick={() => rueckgaengig(false)}>↶</button>
           <button className="btn-secondary" title="Wiederholen (Strg+Y)" disabled={!redo.current.length} onClick={() => rueckgaengig(true)}>↷</button>
         </>}
-        {!nurLesen && <BildMenue p={p} farbe={farbe} aendern={aendern} zelle={zelle} ebene={ebeneOk} bild={bildOk} einpassen={einpassen}
+        {!nurLesen && <BildMenue dlg={dlg} p={p} farbe={farbe} aendern={aendern} zelle={zelle} ebene={ebeneOk} bild={bildOk} einpassen={einpassen}
           importieren={() => bildEingabe.current?.click()} meldung={setFehler}
           neuesProjekt={(n, q) => kopieren(n, zuDaten(q)).catch(e => setFehler(meldung(e)))} name={name} />}
         <ExportMenue p={p} name={name} bild={bildOk} melde={melde} />
@@ -521,7 +525,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
             {zeiger.current && innen(zeiger.current) && <div className="absolute top-2 left-2 text-xs text-muted bg-surface/90 rounded px-1.5">x {zeiger.current[0]} · y {zeiger.current[1]}</div>}
           </div>
           <p className="text-xs text-muted">Linke Maustaste: linke Farbe · rechte Maustaste: rechte Farbe · Mausrad: Zoom · Leertaste oder Mitteltaste + Ziehen: Ansicht verschieben · Shift: gerade Linien und Quadrate · Strg+C/X/V mit Auswahl</p>
-          <Zeitleiste p={p} ver={ver} bild={bildOk} setBild={setBild} bereich={bereich} setBereich={setBereich} nurLesen={nurLesen}
+          <Zeitleiste dlg={dlg} p={p} ver={ver} bild={bildOk} setBild={setBild} bereich={bereich} setBereich={setBereich} nurLesen={nurLesen}
             aendern={aendern} zwiebel={opt.zwiebel} setZwiebel={v => setOpt({ ...opt, zwiebel: v })}
             bewegung={(o, alle, dauer) => {
               const art = BEWEGUNGEN.find(b => b.id === o.art)!;
@@ -560,15 +564,15 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
                   farbeBearbeiten(p.palette.length);
                 }}>＋ Farbe</button>
                 <button className="chip" disabled={!farbe[0]} onClick={() => farbeBearbeiten(farbe[0])}>✏️ ändern</button>
-                <button className="chip" disabled={!farbe[0] || p.palette.length <= 1} onClick={() => {
+                <button className="chip" disabled={!farbe[0] || p.palette.length <= 1} onClick={async () => {
                   const benutzt = Object.values(p.zellen).some(zs => zs.some(z => z.includes(farbe[0])));
-                  if (benutzt && !confirm("Diese Farbe wird benutzt. Entfernen macht diese Pixel durchsichtig. Weiter?")) return;
+                  if (benutzt && !(await dlg.bestaetigen("Farbe entfernen?", "Diese Farbe wird benutzt. Entfernen macht diese Pixel durchsichtig.", { ok: "Entfernen", gefahr: true }))) return;
                   aendern(() => farbeEntfernen(pRef.current, farbe[0]));
                   setFarbe([Math.min(farbe[0], pRef.current.palette.length), 0]);
                 }}>－ entfernen</button>
                 <button className="chip" disabled={farbe[0] <= 1} title="nach links rücken" onClick={() => { aendern(() => farbenTauschen(pRef.current, farbe[0], farbe[0] - 1)); setFarbe([farbe[0] - 1, farbe[1]]); }}>◀</button>
                 <button className="chip" disabled={!farbe[0] || farbe[0] >= p.palette.length} title="nach rechts rücken" onClick={() => { aendern(() => farbenTauschen(pRef.current, farbe[0], farbe[0] + 1)); setFarbe([farbe[0] + 1, farbe[1]]); }}>▶</button>
-                <select className="input text-xs py-0.5" value="" onChange={e => { const pal = PALETTEN.find(x => x.id === e.target.value); if (pal && confirm(`Palette »${pal.name}« laden? Pixel bekommen die ähnlichste neue Farbe.`)) paletteLaden(pal.farben); }}>
+                <select className="input text-xs py-0.5" value="" onChange={async e => { const pal = PALETTEN.find(x => x.id === e.target.value); if (pal && await dlg.bestaetigen(`Palette »${pal.name}« laden?`, "Jedes Pixel bekommt die ähnlichste Farbe der neuen Palette.", { ok: "Laden" })) paletteLaden(pal.farben); }}>
                   <option value="">Palette laden …</option>
                   {PALETTEN.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}
                 </select>
@@ -604,8 +608,8 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
                   setEbene(nid);
                 }}>⧉</button>
                 <button className="chip" title="mit der Ebene darunter verschmelzen" disabled={ebIdx === 0} onClick={() => { aendern(() => ebeneVerschmelzen(pRef.current, ebIdx)); setEbene(p.ebenen[ebIdx - 1].id); }}>⤓</button>
-                <button className="chip" title="Ebene löschen" disabled={p.ebenen.length <= 1} onClick={() => {
-                  if (!confirm(`Ebene »${aktiveEbene.name}« löschen?`)) return;
+                <button className="chip" title="Ebene löschen" disabled={p.ebenen.length <= 1} onClick={async () => {
+                  if (!(await dlg.bestaetigen(`Ebene »${aktiveEbene.name}« löschen?`, "Alle Bilder dieser Ebene gehen verloren (Rückgängig geht).", { ok: "Löschen", gefahr: true }))) return;
                   aendern(() => { p.ebenen.splice(ebIdx, 1); delete p.zellen[ebeneOk]; });
                 }}>🗑</button>
               </>}
@@ -617,7 +621,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
                   <div key={e.id} className={`flex items-center gap-1 rounded-lg px-1.5 py-1 text-sm cursor-pointer ${e.id === ebeneOk ? "bg-accent/15 ring-1 ring-accent" : "hover:bg-surface-hover"}`} onClick={() => setEbene(e.id)}>
                     <button title={e.sichtbar ? "ausblenden" : "einblenden"} onClick={x => { x.stopPropagation(); e.sichtbar = !e.sichtbar; neu(); setStatus(nurLesen ? "gespeichert" : "ungespeichert"); }}>{e.sichtbar ? "👁" : "🙈"}</button>
                     <EbenenBild p={p} ver={ver} ebene={e.id} bild={bildOk} />
-                    <span className="flex-1 truncate" onDoubleClick={() => { if (nurLesen) return; const n = prompt("Name der Ebene", e.name); if (n?.trim()) aendern(() => { e.name = n.trim().slice(0, 40); }); }}>{e.name}</span>
+                    <span className="flex-1 truncate" onDoubleClick={async () => { if (nurLesen) return; const n = await dlg.eingabe("Ebene umbenennen", "Name der Ebene", e.name); if (n) aendern(() => { e.name = n.slice(0, 40); }); }}>{e.name}</span>
                     {!nurLesen && <>
                       <button className="text-xs text-muted" title="nach oben" disabled={k === p.ebenen.length - 1} onClick={x => { x.stopPropagation(); aendern(() => { p.ebenen.splice(k, 1); p.ebenen.splice(k + 1, 0, e); }); }}>▲</button>
                       <button className="text-xs text-muted" title="nach unten" disabled={k === 0} onClick={x => { x.stopPropagation(); aendern(() => { p.ebenen.splice(k, 1); p.ebenen.splice(k - 1, 0, e); }); }}>▼</button>
@@ -637,6 +641,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
           </section>
         </div>
       </div>
+      {dlg.element}
       <input ref={bildEingabe} type="file" accept="image/*" hidden onChange={e => { const f = e.target.files?.[0]; if (f) bildImportieren(f); e.target.value = ""; }} />
     </div>
   );
@@ -692,8 +697,8 @@ function EbenenBild({ p, ver, ebene, bild }: { p: Projekt; ver: number; ebene: s
   return <MiniBild zeichne={z} ver={ver} groesse={24} />;
 }
 
-function Zeitleiste({ p, ver, bild, setBild, bereich, setBereich, nurLesen, aendern, zwiebel, setZwiebel, bewegung }: {
-  p: Projekt; ver: number; bild: number; setBild: (k: number) => void; bereich: [number, number]; setBereich: (b: [number, number]) => void;
+function Zeitleiste({ dlg, p, ver, bild, setBild, bereich, setBereich, nurLesen, aendern, zwiebel, setZwiebel, bewegung }: {
+  dlg: Dlg; p: Projekt; ver: number; bild: number; setBild: (k: number) => void; bereich: [number, number]; setBereich: (b: [number, number]) => void;
   nurLesen: boolean; aendern: (f: () => void) => void; zwiebel: boolean; setZwiebel: (v: boolean) => void;
   bewegung: (o: BewegungsOptionen, alleEbenen: boolean, dauer: number) => void;
 }) {
@@ -735,9 +740,9 @@ function Zeitleiste({ p, ver, bild, setBild, bereich, setBereich, nurLesen, aend
             {!nurLesen && <button className="text-muted hover:text-bad" onClick={() => aendern(() => { p.tags.splice(i, 1); })}>×</button>}
           </span>
         ))}
-        {!nurLesen && <button className="chip" title="Bereich mit Shift+Klick wählen, dann benennen (z. B. »laufen«)" onClick={() => {
-          const n = prompt(`Name für die Bilder ${a + 1}–${b + 1} (z. B. laufen, springen):`);
-          if (n?.trim()) aendern(() => { p.tags.push({ name: n.trim().slice(0, 30), von: a, bis: b }); });
+        {!nurLesen && <button className="chip" title="Bereich mit Shift+Klick wählen, dann benennen (z. B. »laufen«)" onClick={async () => {
+          const n = await dlg.eingabe("Tag anlegen", `Name für die Bilder ${a + 1}–${b + 1}`, "", "z. B. laufen, springen, angreifen");
+          if (n) aendern(() => { p.tags.push({ name: n.slice(0, 30), von: a, bis: b }); });
         }}>＋ Tag für {a + 1}–{b + 1}</button>}
       </div>
     </section>
@@ -783,8 +788,8 @@ function Vorschau({ p, ver, bild, bereich, abspielen, setAbspielen, kachel3, set
   );
 }
 
-function BildMenue({ p, farbe, aendern, zelle, ebene, bild, einpassen, importieren, meldung: melde, neuesProjekt, name }: {
-  p: Projekt; farbe: [number, number]; aendern: (f: () => void) => void; zelle: () => Uint8Array; ebene: string; bild: number;
+function BildMenue({ dlg, p, farbe, aendern, zelle, ebene, bild, einpassen, importieren, meldung: melde, neuesProjekt, name }: {
+  dlg: Dlg; p: Projekt; farbe: [number, number]; aendern: (f: () => void) => void; zelle: () => Uint8Array; ebene: string; bild: number;
   einpassen: () => void; importieren: () => void; meldung: (t: string) => void; neuesProjekt: (name: string, q: Projekt) => void; name: string;
 }) {
   const zellen = (alle: boolean, f: (z: Uint8Array) => Uint8Array) => aendern(() => {
@@ -818,11 +823,10 @@ function BildMenue({ p, farbe, aendern, zelle, ebene, bild, einpassen, importier
           if (!q) return melde("Auf dieser Ebene ist nichts gezeichnet.");
           neuesProjekt(`${name} (Bilder)`, q);
         }, "jedes Pixelstück wird ein Bild einer Animation, unten mittig ausgerichtet")}
-        {knopf("✂️ Sprite-Sheet zerschneiden (neues Projekt) …", () => {
-          const t = prompt("Größe eines Bildes im Sheet (Breite×Höhe):", "16x16");
-          const m = t?.match(/(\d+)\s*[x×*]\s*(\d+)/);
+        {knopf("✂️ Sprite-Sheet zerschneiden (neues Projekt) …", async () => {
+          const m = await dlg.groesse("Sprite-Sheet zerschneiden", 16, 16, "Größe eines Bildes im Sheet. Felder werden zeilenweise zu Bildern, leere fallen weg.");
           if (!m) return;
-          const q = sheetZuBildern(zelle(), p.breite, p.hoehe, p.palette, Math.max(1, +m[1]), Math.max(1, +m[2]));
+          const q = sheetZuBildern(zelle(), p.breite, p.hoehe, p.palette, m[0], m[1]);
           if (!q) return melde("Keine belegten Felder in dieser Größe gefunden.");
           neuesProjekt(`${name} (Sheet)`, q);
         }, "zeilenweise Felder fester Größe, leere Felder fallen weg")}
@@ -834,14 +838,12 @@ function BildMenue({ p, farbe, aendern, zelle, ebene, bild, einpassen, importier
         }, "zwei dunklere (Richtung Blau) und zwei hellere Töne (Richtung Gelb) kommen in die Palette")}
         <span className="text-xs text-muted px-2 pt-2">Ganzes Projekt</span>
         {knopf("↻ Um 90° drehen", () => { aendern(() => drehenProjekt(p)); setTimeout(einpassen, 0); })}
-        {knopf("📐 Leinwandgröße …", () => {
-          const t = prompt("Neue Größe (Breite×Höhe), Inhalt bleibt mittig:", `${p.breite}x${p.hoehe}`);
-          const m = t?.match(/(\d+)\s*[x×*]\s*(\d+)/);
+        {knopf("📐 Leinwandgröße …", async () => {
+          const m = await dlg.groesse("Leinwandgröße", p.breite, p.hoehe, "Der Inhalt bleibt mittig; höchstens 256 je Seite.");
           if (!m) return;
-          const w = Math.max(1, Math.min(256, +m[1])), h = Math.max(1, Math.min(256, +m[2]));
-          aendern(() => leinwandGroesse(p, w, h)); setTimeout(einpassen, 0);
+          aendern(() => leinwandGroesse(p, m[0], m[1])); setTimeout(einpassen, 0);
         })}
-        {knopf("✖2 Skalieren (doppelt)", () => { if (p.breite * 2 > 256 || p.hoehe * 2 > 256) return alert("Höchstens 256 Pixel je Seite."); aendern(() => skalieren(p, p.breite * 2, p.hoehe * 2)); setTimeout(einpassen, 0); })}
+        {knopf("✖2 Skalieren (doppelt)", () => { if (p.breite * 2 > 256 || p.hoehe * 2 > 256) return melde("Höchstens 256 Pixel je Seite."); aendern(() => skalieren(p, p.breite * 2, p.hoehe * 2)); setTimeout(einpassen, 0); })}
         {knopf("½ Skalieren (halb)", () => { if (p.breite < 2 || p.hoehe < 2) return; aendern(() => skalieren(p, Math.floor(p.breite / 2), Math.floor(p.hoehe / 2))); setTimeout(einpassen, 0); })}
         <div className="flex items-center gap-1 px-2 py-1 text-sm">Kachelraster
           {[0, 8, 16, 32].map(k => <button key={k} className={`chip ${p.kachel === k ? "chip-on" : ""}`} onClick={() => aendern(() => { p.kachel = k; })}>{k || "aus"}</button>)}

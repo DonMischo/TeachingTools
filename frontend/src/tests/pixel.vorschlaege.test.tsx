@@ -47,13 +47,15 @@ describe("Lernende schlagen vor", () => {
   it("📤 fragt nach und schickt den Vorschlag in die Sitzung", async () => {
     standard();
     pixel.vorschlagen.mockResolvedValue({ id: 1, projekt_id: 7, name: "Drache", status: "offen", erstellt_am: null });
-    vi.spyOn(window, "confirm").mockReturnValue(true);
     render(<PixelStudio />);
     await act(async () => {});
     expect(screen.getByText(/Deine Lehrkraft prüft es/)).toBeTruthy();
     pixel.meineVorschlaege.mockResolvedValue([{ id: 1, projekt_id: 7, name: "Drache", status: "offen", erstellt_am: null }]);
     await act(async () => { fireEvent.click(screen.getByRole("button", { name: /»Drache« für die Bibliothek vorschlagen/ })); });
-    expect(window.confirm).toHaveBeenCalledWith(expect.stringContaining("mit deinem Namen"));
+    // Rückfrage im Dialog, erst »Vorschlagen« schickt ab
+    expect(screen.getByRole("dialog").textContent).toContain("mit deinem Namen");
+    expect(pixel.vorschlagen).not.toHaveBeenCalled();
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Vorschlagen" })); });
     expect(pixel.vorschlagen).toHaveBeenCalledWith(7, { code: "PIX1", token: null });
     expect(screen.getByText("⏳ wartet auf die Lehrkraft")).toBeTruthy();
     // wartet schon: kein zweites Mal
@@ -102,10 +104,12 @@ describe("Lehrkraft entscheidet", () => {
     pixel.vorschlaege.mockResolvedValue([VORSCHLAG]);
     pixel.vorschlag.mockResolvedValue({ ...VORSCHLAG, daten: zuDaten(neuesProjekt(8, 8)) });
     pixel.entscheiden.mockResolvedValue({ ...VORSCHLAG, status: "abgelehnt" });
-    vi.spyOn(window, "confirm").mockReturnValue(false);
     render(<PixelStudio />);
     await act(async () => {});
     await act(async () => { fireEvent.click(screen.getByRole("button", { name: /Ablehnen/ })); });
+    expect(screen.getByRole("dialog").textContent).toContain("gelöscht");
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Abbrechen" })); });
+    expect(screen.queryByRole("dialog")).toBeNull();
     expect(pixel.entscheiden).not.toHaveBeenCalled();
   });
 });

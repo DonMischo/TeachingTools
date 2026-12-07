@@ -12,6 +12,7 @@ import { api, type PixelVorschlag, type PixelVorschlagKurz } from "@/lib/api";
 import { ausDaten, type PixelDaten, type Projekt } from "@/lib/pixel/dokument";
 import { pngVon, vorschauPng } from "./leinwand";
 import { SCHACH, meldung } from "./PixelStudio";
+import { useDialog } from "./Dialog";
 
 type Geladen = PixelVorschlag & { projekt: Projekt | null; daten: PixelDaten | null };
 
@@ -26,6 +27,7 @@ export function LehrkraftVorschlaege({ ansehen, geaendert }: {
 }) {
   const [liste, setListe] = useState<Geladen[] | null>(null);
   const [fehler, setFehler] = useState("");
+  const dlg = useDialog();
 
   const laden = useCallback(async () => {
     try {
@@ -45,7 +47,7 @@ export function LehrkraftVorschlaege({ ansehen, geaendert }: {
   if (!liste || liste.length === 0) return fehler ? <p className="text-bad text-sm">{fehler}</p> : null;
 
   const entscheiden = async (v: Geladen, annehmen: boolean) => {
-    if (!annehmen && !confirm(`»${v.name}« von ${v.autor} ablehnen? Das Bild wird dann gelöscht.`)) return;
+    if (!annehmen && !(await dlg.bestaetigen(`»${v.name}« von ${v.autor} ablehnen?`, "Das Bild wird dann gelöscht.", { ok: "Ablehnen", gefahr: true }))) return;
     try {
       await api.pixel.entscheiden(v.id, annehmen && v.projekt ? { annehmen, vorschau: vorschauPng(v.projekt) } : { annehmen });
       if (annehmen) geaendert();
@@ -84,6 +86,7 @@ export function LehrkraftVorschlaege({ ansehen, geaendert }: {
           </div>
         </div>
       ))}
+      {dlg.element}
     </section>
   );
 }
