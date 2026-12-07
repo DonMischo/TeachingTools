@@ -110,7 +110,7 @@ export default function ImportDialog({ datei, projektPalette, passend, schliesse
             </div>
             <div className="flex flex-wrap items-center gap-1">Bildgröße
               {fw <= MAX_SEITE && fh <= MAX_SEITE && <button className={`chip ${o.zielW === fw && o.zielH === fh ? "chip-on" : ""}`} onClick={() => setze(ziel(Math.max(fw, fh)))}>Original</button>}
-              {GROESSEN.filter(g => g < Math.max(fw, fh) || g === 256).map(g => <button key={g} className={`chip ${lang === g ? "chip-on" : ""}`} onClick={() => setze(ziel(g))}>{g}</button>)}
+              {GROESSEN.filter(g => g < Math.max(fw, fh)).map(g => <button key={g} className={`chip ${lang === g ? "chip-on" : ""}`} onClick={() => setze(ziel(g))}>{g}</button>)}
               <span className="flex items-center gap-1 ml-1">{zahl(o.zielW, v => setze({ zielW: v }), 1, MAX_SEITE)}×{zahl(o.zielH, v => setze({ zielH: v }), 1, MAX_SEITE)}</span>
             </div>
             <label className="flex items-center gap-2">Verkleinern

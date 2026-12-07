@@ -754,8 +754,12 @@ function Vorschau({ p, ver, bild, bereich, abspielen, setAbspielen, kachel3, set
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [k, setK] = useState(0);
+  // -1 = gewählter Bereich der Zeitleiste (sonst alle Bilder), sonst Nummer des Tags
+  const [tagWahl, setTagWahl] = useState(-1);
   const [a, b] = [Math.min(...bereich), Math.max(...bereich)];
-  const von = a !== b ? a : 0, bis = a !== b ? b : p.bilder.length - 1;
+  const tag = p.tags[tagWahl];
+  const von = tag ? Math.min(tag.von, p.bilder.length - 1) : a !== b ? a : 0;
+  const bis = tag ? Math.min(tag.bis, p.bilder.length - 1) : a !== b ? b : p.bilder.length - 1;
   const zeige = abspielen ? Math.min(Math.max(k, von), bis) : bild;
   useEffect(() => {
     if (!abspielen) return;
@@ -779,6 +783,13 @@ function Vorschau({ p, ver, bild, bereich, abspielen, setAbspielen, kachel3, set
         <h3 className="font-bold text-sm flex-1">👀 Vorschau</h3>
         {p.bilder.length > 1 && <button className="chip" onClick={() => setAbspielen(!abspielen)}>{abspielen ? "⏸ Stopp" : "▶ Abspielen"}</button>}
       </div>
+      {p.bilder.length > 1 && (
+        <select className="input text-xs py-0.5" aria-label="Was abgespielt wird" value={tag ? tagWahl : -1}
+          onChange={e => { const t = +e.target.value; setTagWahl(t); setK(p.tags[t]?.von ?? 0); setAbspielen(true); }}>
+          <option value={-1}>{a !== b ? `Bereich ${a + 1}–${b + 1}` : "alle Bilder"}</option>
+          {p.tags.map((t, i) => <option key={i} value={i}>🏷️ {t.name} ({t.von + 1}–{t.bis + 1})</option>)}
+        </select>
+      )}
       <div className="rounded-lg flex items-center justify-center p-2" style={SCHACH}>
         <canvas ref={ref} style={{ imageRendering: "pixelated", maxWidth: "100%" }} />
       </div>
