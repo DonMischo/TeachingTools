@@ -175,7 +175,6 @@ check_native_prereqs() {
   fi
   log "Using Node.js $(node --version) and $(python3 --version 2>&1)"
   command -v soffice >/dev/null 2>&1 || command -v libreoffice >/dev/null 2>&1 ||     warn "LibreOffice not found: PDF/ODT exports need it (e.g. sudo apt install libreoffice-writer)."
-  command -v pandoc >/dev/null 2>&1 || warn "pandoc not found: DOCX exports of maps need it (e.g. sudo apt install pandoc)."
 }
 
 # 1. Ensure Docker is present
@@ -288,7 +287,8 @@ if [ "$NATIVE" -eq 1 ]; then
     python3 -m venv .venv
   fi
   log "Installing API packages (pip)..."
-  .venv/bin/python -m pip install --disable-pip-version-check -r api/requirements.txt
+  # pypandoc_binary brings its own pandoc (DOCX exports), no system install needed
+  .venv/bin/python -m pip install --disable-pip-version-check -r api/requirements.txt pypandoc_binary
   log "Installing launcher packages (bundled PostgreSQL)..."
   npm install --prefix desktop --omit=dev --no-audit --no-fund
   log "Starting TT - Teaching Tools (first start builds the frontend, several minutes)..."

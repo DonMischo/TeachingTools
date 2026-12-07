@@ -101,7 +101,8 @@ Copy-Item (Split-Path $pyExe) $py -Recurse
 Get-ChildItem $py -Recurse -Filter 'EXTERNALLY-MANAGED' | Remove-Item -Force
 & "$py\python.exe" -m ensurepip --upgrade
 Invoke-Checked 'ensurepip'
-& "$py\python.exe" -m pip install --no-cache-dir --disable-pip-version-check -r (Join-Path $Root 'api\requirements.txt')
+# pypandoc_binary: pandoc fuer die DOCX-Exporte gleich mit (im Container kommt es per apt)
+& "$py\python.exe" -m pip install --no-cache-dir --disable-pip-version-check -r (Join-Path $Root 'api\requirements.txt') pypandoc_binary
 Invoke-Checked 'pip install'
 
 # --- 4. Server-Vorlage ----------------------------------------------------------
@@ -120,6 +121,9 @@ Remove-Item -Recurse -Force "$server\api\tests" -ErrorAction SilentlyContinue
 
 # --- 5. Electron ----------------------------------------------------------------
 Set-Location $Desktop
+# App-Symbol aus frontend\src\app\icon.svg (sharp liegt im Frontend)
+node -e "require(process.argv[1])(process.argv[2], { density: 600 }).resize(512, 512).png().toFile(process.argv[3])" (Join-Path $Root 'frontend\node_modules\sharp') (Join-Path $Root 'frontend\src\app\icon.svg') (Join-Path $Stage 'icon.png')
+Invoke-Checked 'Symbol rendern'
 Write-Step '[5/5] Electron-App (entpackt)'
 npx electron-builder --win --x64 --dir --publish never
 Invoke-Checked 'electron-builder --dir'

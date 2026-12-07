@@ -117,11 +117,15 @@ function Install-NativePrereqs {
         if (-not ((Get-ToolVersion 'python' @('--version')) -ge [version]'3.11')) { Write-Err "Python 3.11+ not found after install. Open a new window and re-run."; exit 1 }
     }
     Write-Step "Using Node.js $(node --version) and $(python --version)"
-    if (-not (Test-Path 'C:\Program Files\LibreOffice\program\soffice.exe')) {
-        Write-Warn "LibreOffice not found: PDF/ODT exports need it (winget install TheDocumentFoundation.LibreOffice)."
-    }
-    if (-not (Get-Command pandoc -ErrorAction SilentlyContinue)) {
-        Write-Warn "pandoc not found: DOCX exports of maps need it (winget install JohnMacFarlane.Pandoc)."
+    # LibreOffice turns exports into PDF/ODT. desktop\stack.js finds it via the registry.
+    $office = (Get-ItemProperty 'HKLM:\SOFTWARE\LibreOffice\UNO\InstallPath' -ErrorAction SilentlyContinue).'(default)'
+    if (-not $office -and -not (Get-Command soffice -ErrorAction SilentlyContinue)) {
+        if ((Read-Host "LibreOffice not found - PDF/ODT exports need it. Install it now via winget (~350 MB)? [y/N]") -match '^[yYjJ]') {
+            winget install -e --id TheDocumentFoundation.LibreOffice --accept-source-agreements --accept-package-agreements
+        }
+        else {
+            Write-Warn "Without LibreOffice, PDF/ODT exports are missing. Install later: winget install TheDocumentFoundation.LibreOffice"
+        }
     }
 }
 
@@ -293,7 +297,8 @@ if ($native) {
         if ($LASTEXITCODE -ne 0) { Write-Err "python -m venv failed."; exit 1 }
     }
     Write-Step "Installing API packages (pip)..."
-    .\.venv\Scripts\python.exe -m pip install --disable-pip-version-check -r api\requirements.txt
+    # pypandoc_binary brings its own pandoc (DOCX exports), no system install needed
+    .\.venv\Scripts\python.exe -m pip install --disable-pip-version-check -r api\requirements.txt pypandoc_binary
     if ($LASTEXITCODE -ne 0) { Write-Err "pip install failed."; exit 1 }
     Write-Step "Installing launcher packages (bundled PostgreSQL)..."
     # --cpu=x64: Windows on ARM runs the x64 PostgreSQL build

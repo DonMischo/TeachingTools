@@ -20,7 +20,7 @@ const fs = require("fs");
 const http = require("http");
 const path = require("path");
 const httpProxy = require("http-proxy");
-const { startPostgres, startApi, waitForPort, freePort, lanIp, pipe, killTree } = require("./stack");
+const { startPostgres, startApi, waitForPort, freePort, lanIp, pipe, killTree, libreOfficeDir, installFontsWindows } = require("./stack");
 
 // Fest, weil next build die /api-Rewrites mit diesem Port einbrennt (build.ps1).
 const API_PORT = 18339;
@@ -47,6 +47,13 @@ function loadConfig() {
   try { cfg = JSON.parse(fs.readFileSync(file, "utf8")); } catch {}
   let changed = false;
   if (!cfg.port) { cfg.port = 1339; changed = true; }
+  // Port von der Installer-Seite (installer.nsh): gilt ab jetzt, die Datei ist nur der Übergabeweg.
+  const portFile = path.join(path.dirname(process.execPath), "port.txt");
+  if (fs.existsSync(portFile)) {
+    const p = parseInt(fs.readFileSync(portFile, "utf8"), 10);
+    if (p >= 1 && p <= 65535) { cfg.port = p; changed = true; log(`[setup] Port ${p} aus dem Installer`); }
+    fs.rmSync(portFile, { force: true });
+  }
   if (!cfg.secretKey) { cfg.secretKey = crypto.randomBytes(48).toString("hex"); changed = true; }
   if (!cfg.pgPassword) { cfg.pgPassword = crypto.randomBytes(24).toString("hex"); changed = true; }
   if (!cfg.pgPort) { cfg.pgPort = 18341; changed = true; }
@@ -94,6 +101,7 @@ function startProxy(port, nextPort) {
 async function startAll() {
   const cfg = loadConfig();
   prepareServerDir();
+  installFontsWindows(path.join(SERVER, "api", "fonts"), log);
 
   pg = await startPostgres({ dataDir: path.join(USER, "pgdata"), port: await freePort(cfg.pgPort), password: cfg.pgPassword, log });
 
@@ -126,6 +134,7 @@ async function startAll() {
 
   await Promise.all([waitForPort(API_PORT), waitForPort(nextPort)]);
   const port = await freePort(cfg.port);
+  if (port !== cfg.port) log(`[app] Port ${cfg.port} ist belegt, nehme ${port}`);
   proxy = await startProxy(port, nextPort);
   log(`[app] bereit auf Port ${port}`);
   return port;
@@ -139,6 +148,9 @@ function buildMenu(port) {
       submenu: [
         { label: "Im Browser öffnen", click: () => shell.openExternal(`http://localhost:${port}`) },
         { label: `Adresse für Schüler·innen: http://${ip || "localhost"}:${port}`, enabled: false },
+        libreOfficeDir()
+          ? { label: "PDF-Export: LibreOffice gefunden", enabled: false }
+          : { label: "PDF-Export: LibreOffice installieren …", click: () => shell.openExternal("https://de.libreoffice.org/download/download/") },
         { type: "separator" },
         { label: "Datenordner öffnen", click: () => shell.openPath(USER) },
         { label: "Protokoll öffnen", click: () => shell.openPath(LOG_FILE) },

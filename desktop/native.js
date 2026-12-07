@@ -14,7 +14,7 @@
 const { spawn, spawnSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
-const { startPostgres, startApi, waitForPort, freePort, lanIp, pipe, killTree } = require("./stack");
+const { startPostgres, startApi, waitForPort, freePort, lanIp, pipe, killTree, installFontsWindows } = require("./stack");
 
 const ROOT = path.resolve(__dirname, "..");
 const STATE = path.join(ROOT, ".native");
@@ -73,6 +73,7 @@ async function start() {
   process.on("SIGHUP", () => shutdown());
 
   try {
+    installFontsWindows(path.join(ROOT, "api", "fonts"), log);
     pg = await startPostgres({
       dataDir: path.join(STATE, "pgdata"),
       port: dbPort,

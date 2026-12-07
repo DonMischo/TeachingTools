@@ -20,11 +20,15 @@ files:
 afterPack: after-pack.cjs
 
 win:
+  # gerendert aus frontend/src/app/icon.svg (build.ps1)
+  icon: stage/icon.png
   target:
     - target: nsis
       arch: [x64]
 
 nsis:
+  # Zusatzseite »Port« nach der Ordnerwahl
+  include: installer.nsh
   oneClick: false
   # Pro Benutzer, ohne Adminrechte (Lehrkräfte-Laptops)
   perMachine: false
