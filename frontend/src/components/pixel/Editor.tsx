@@ -22,13 +22,14 @@ import { bereichSchieben, bilderEinfuegen, einbacken, inselnOrdnen, inselnZuBild
 import { bildCanvas, dateiname, herunterladen, pngVon, rgbaCanvas, sheetPng, vorschauPng } from "./leinwand";
 import { meldung, SCHACH } from "./PixelStudio";
 import { useDialog } from "./Dialog";
+import { drehenTeil, STANDARD_VERFORMEN, verformen, type Teil, type VerformOptionen } from "@/lib/pixel/verformen";
 import { ausMaske, ausschnittAuswahl, kanten, kombinieren, lasso, leeren, zauberstab, zuMaske, type Auswahl } from "@/lib/pixel/auswahl";
 import { MAX_PINSEL, MUSTER, musterWert, PINSEL_FORMEN, pinselPunkte, type PinselForm } from "@/lib/pixel/muster";
 import ImportDialog from "./ImportDialog";
 
 type Dlg = ReturnType<typeof useDialog>;
 
-type Werkzeug = "stift" | "radierer" | "fuellen" | "linie" | "rechteck" | "ellipse" | "pipette" | "auswahl" | "lasso" | "zauberstab" | "verschieben";
+type Werkzeug = "stift" | "radierer" | "fuellen" | "linie" | "rechteck" | "ellipse" | "pipette" | "auswahl" | "lasso" | "zauberstab" | "verschieben" | "drehen" | "verformen";
 const WERKZEUGE: { id: Werkzeug; icon: string; label: string; taste: string }[] = [
   { id: "stift", icon: "✏️", label: "Stift", taste: "B" },
   { id: "radierer", icon: "🧽", label: "Radierer", taste: "E" },
@@ -41,6 +42,8 @@ const WERKZEUGE: { id: Werkzeug; icon: string; label: string; taste: string }[] 
   { id: "lasso", icon: "➰", label: "Lasso", taste: "Q" },
   { id: "zauberstab", icon: "🪄", label: "Zauberstab", taste: "W" },
   { id: "verschieben", icon: "✋", label: "Verschieben", taste: "V" },
+  { id: "drehen", icon: "🔄", label: "Drehen", taste: "T" },
+  { id: "verformen", icon: "🌀", label: "Verformen", taste: "D" },
 ];
 const ZOOMS = [1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64];
 /** Rückgängig-Liste: höchstens so viele Pixel insgesamt */
@@ -54,7 +57,12 @@ type Zug =
   | { art: "auswahl"; start: Punkt; modus: AuswahlModus }
   | { art: "lasso"; pfad: Punkt[]; modus: AuswahlModus }
   | { art: "schieben"; start: Punkt; teil: Uint8Array; r: Auswahl; dx: number; dy: number }
-  | { art: "pan"; sx: number; sy: number; ox: number; oy: number };
+  | { art: "pan"; sx: number; sy: number; ox: number; oy: number }
+  | { art: "drehen"; mx: number; my: number; a0: number; w0: number }
+  | { art: "verformen"; sx: number; w0: number };
+/** Einstellungen der Werkzeuge Drehen und Verformen (wirken auf die Auswahl, sonst die ganze Ebene) */
+interface Trafo { winkel: number; glatt: boolean; v: VerformOptionen; alleBilder: boolean }
+const TRAFO_START: Trafo = { winkel: 0, glatt: true, v: STANDARD_VERFORMEN, alleBilder: false };
 
 export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurLesen, lehrkraft, zugang, zurueck, kopieren, gespeichert, melde }: {
   id: number; name: string; daten: PixelDaten; geteilt: boolean; nurLesen: boolean; lehrkraft: boolean; zugang?: MausZugang;
@@ -81,7 +89,9 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const [geteilt, setGeteilt] = useState(geteilt0);
   const [status, setStatus] = useState<"gespeichert" | "ungespeichert" | "speichert" | "fehler">("gespeichert");
   const [fehler, setFehler] = useState("");
-  const [, setAuswahlVer] = useState(0);
+  const [auswahlVer, setAuswahlVer] = useState(0);
+  const [trafo, setTrafo] = useState<Trafo>(TRAFO_START);
+  const trafoMerk = useRef<{ schluessel: string; erg: ReturnType<typeof trafoRechnen> } | null>(null);
   const undo = useRef<Projekt[]>([]), redo = useRef<Projekt[]>([]);
   const auswahl = useRef<Auswahl | null>(null);
   const ablage = useRef<{ teil: Uint8Array; w: number; h: number } | null>(null);
@@ -173,10 +183,12 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     const eid = q.ebenen.some(e => e.id === ebene) ? ebene : q.ebenen[q.ebenen.length - 1].id;
     const echt = q.zellen[eid][bi];
     const z = zug.current;
-    if (z?.art === "form" || z?.art === "schieben") {
+    const tv = trafoVorschau(q, echt, `${ver}|${auswahlVer}|${bi}|${eid}`);
+    if (z?.art === "form" || z?.art === "schieben" || tv) {
       const tmp = echt.slice();
-      if (z.art === "form") setze(tmp, q.breite, q.hoehe, formPunkte(z, wz, opt.gefuellt), z.wert, opt.dither ? ditherAn : undefined);
-      else einsetzen(tmp, q.breite, q.hoehe, z.teil, z.r.w, z.r.h, z.r.x + z.dx, z.r.y + z.dy);
+      if (z?.art === "form") setze(tmp, q.breite, q.hoehe, formPunkte(z, wz, opt.gefuellt), z.wert, opt.dither ? ditherAn : undefined);
+      else if (z?.art === "schieben") einsetzen(tmp, q.breite, q.hoehe, z.teil, z.r.w, z.r.h, z.r.x + z.dx, z.r.y + z.dy);
+      else if (tv) { leeren(tmp, q.breite, tv.r); einsetzen(tmp, q.breite, q.hoehe, tv.teil.teil, tv.teil.w, tv.teil.h, tv.x0, tv.y0); }
       q.zellen[eid][bi] = tmp;
       ctx.drawImage(rgbaCanvas(zusammensetzen(q, bi), q.breite, q.hoehe), ox, oy, bw, bh);
       q.zellen[eid][bi] = echt;
@@ -229,7 +241,8 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         ctx.strokeRect(ox + x0 * zoom + 0.5, oy + y0 * zoom + 0.5, st.w * zoom - 1, st.h * zoom - 1);
       } else for (const [x, y] of pinselPunkte(zp[0], zp[1], opt.groesse, opt.form === "spray" || opt.form === "stempel" ? "rund" : opt.form)) ctx.strokeRect(ox + x * zoom + 0.5, oy + y * zoom + 0.5, zoom - 1, zoom - 1);
     }
-  }, [ansicht, bild, ebene, opt, wz, nurLesen]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- trafoVorschau liest dieselben Werte (trafo, wz)
+  }, [ansicht, bild, ebene, opt, wz, nurLesen, trafo, ver, auswahlVer]);
   useEffect(() => { zeichne(); }, [zeichne, ver]);
   useEffect(() => {
     const b = box.current;
@@ -243,6 +256,11 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const pixelBei = (e: { clientX: number; clientY: number }): Punkt => {
     const r = canvas.current!.getBoundingClientRect();
     return [Math.floor((e.clientX - r.left - ansicht.ox) / ansicht.zoom), Math.floor((e.clientY - r.top - ansicht.oy) / ansicht.zoom)];
+  };
+  /** Zeigerposition in Pixeln mit Nachkommastellen (für den Drehwinkel) */
+  const feinBei = (e: { clientX: number; clientY: number }): [number, number] => {
+    const r = canvas.current!.getBoundingClientRect();
+    return [(e.clientX - r.left - ansicht.ox) / ansicht.zoom, (e.clientY - r.top - ansicht.oy) / ansicht.zoom];
   };
   const innen = ([x, y]: Punkt) => x >= 0 && y >= 0 && x < p.breite && y < p.hoehe;
 
@@ -311,7 +329,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     }
     const slot = e.button === 2 ? 1 : 0, wert = wz === "radierer" ? 0 : farbe[slot];
     const ebeneObj = p.ebenen.find(x => x.id === ebeneOk)!;
-    if (!ebeneObj.sichtbar && ["stift", "radierer", "fuellen", "linie", "rechteck", "ellipse", "verschieben"].includes(wz)) {
+    if (!ebeneObj.sichtbar && ["stift", "radierer", "fuellen", "linie", "rechteck", "ellipse", "verschieben", "drehen", "verformen"].includes(wz)) {
       setFehler("Diese Ebene ist ausgeblendet — erst einblenden (👁), dann zeichnen."); return;
     }
     switch (wz) {
@@ -343,6 +361,15 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         if (!innen(pt)) return;
         auswahl.current = kombinieren(auswahl.current, zauberstab(zelle(), p.breite, p.hoehe, pt[0], pt[1], opt.global), auswahlModus(e), p.breite, p.hoehe);
         setAuswahlVer(v => v + 1); zeichne(); break;
+      case "drehen": {
+        // um die Mitte der Auswahl: der Winkel folgt dem Zeiger
+        const r = auswahl.current ?? { x: 0, y: 0, w: p.breite, h: p.hoehe }, [fx, fy] = feinBei(e), mx = r.x + r.w / 2, my = r.y + r.h / 2;
+        zug.current = { art: "drehen", mx, my, a0: Math.atan2(fy - my, fx - mx), w0: trafo.winkel };
+        break;
+      }
+      case "verformen":
+        zug.current = { art: "verformen", sx: e.clientX, w0: trafo.v.wert };
+        break;
       case "verschieben": {
         const r: Auswahl = auswahl.current ?? { x: 0, y: 0, w: p.breite, h: p.hoehe };
         merke();
@@ -359,6 +386,20 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     zeiger.current = pt;
     if (!z) { zeichne(); return; }
     if (z.art === "pan") { setAnsicht(a => ({ ...a, ox: z.ox + e.clientX - z.sx, oy: z.oy + e.clientY - z.sy })); return; }
+    if (z.art === "drehen") {
+      const [fx, fy] = feinBei(e);
+      let w = z.w0 + (Math.atan2(fy - z.my, fx - z.mx) - z.a0) * 180 / Math.PI;
+      w = ((Math.round(w) + 540) % 360) - 180;
+      if (e.shiftKey) w = Math.round(w / 15) * 15;
+      setTrafo(t => ({ ...t, winkel: w }));
+      return;
+    }
+    if (z.art === "verformen") {
+      const d = Math.round((e.clientX - z.sx) / ansicht.zoom), kippen = trafo.v.art === "kippen";
+      const w = Math.max(kippen ? -80 : -64, Math.min(kippen ? 80 : 64, z.w0 + (kippen ? d * 2 : d)));
+      setTrafo(t => ({ ...t, v: { ...t.v, wert: w } }));
+      return;
+    }
     if (z.art === "malen" && z.stempel) {
       // Stempel: erst wieder, wenn der Zeiger eine Stempelbreite weiter ist
       const a = ablage.current;
@@ -437,6 +478,39 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     return () => c.removeEventListener("wheel", h);
   }, []);
 
+  // ---- Drehen und Verformen
+  const trafoAn = (wz === "drehen" && trafo.winkel % 360 !== 0) || (wz === "verformen" && trafo.v.wert !== 0);
+  /** Ergebnis für eine Zelle: Auswahl (sonst alles) herausnehmen, umrechnen, mittig wieder einsetzen */
+  function trafoRechnen(z: Uint8Array, q: Projekt) {
+    const r: Auswahl = auswahl.current ?? { x: 0, y: 0, w: q.breite, h: q.hoehe };
+    const t: Teil = { teil: ausschnittAuswahl(z, q.breite, r), w: r.w, h: r.h };
+    const teil = wz === "drehen" ? drehenTeil(t, trafo.winkel, trafo.glatt) : verformen(t, trafo.v);
+    return { r, teil, x0: Math.round(r.x + r.w / 2 - teil.w / 2), y0: Math.round(r.y + r.h / 2 - teil.h / 2) };
+  }
+  /** Vorschau beim Zeichnen; gemerkt, damit Mausbewegungen nicht jedes Mal neu drehen */
+  function trafoVorschau(q: Projekt, z: Uint8Array, stand: string) {
+    if (!trafoAn || nurLesen) return null;
+    const schluessel = `${stand}|${wz}|${JSON.stringify(trafo)}`;
+    if (trafoMerk.current?.schluessel !== schluessel) trafoMerk.current = { schluessel, erg: trafoRechnen(z, q) };
+    return trafoMerk.current.erg;
+  }
+  function trafoAnwenden() {
+    if (!trafoAn) return;
+    let neueAuswahl: Auswahl | null = null;
+    aendern(() => {
+      const q = pRef.current, ks = trafo.alleBilder ? q.bilder.map((_, k) => k) : [bildOk];
+      for (const k of ks) {
+        const z = q.zellen[ebeneOk][k], e = trafoRechnen(z, q);
+        leeren(z, q.breite, e.r);
+        einsetzen(z, q.breite, q.hoehe, e.teil.teil, e.teil.w, e.teil.h, e.x0, e.y0);
+        if (k === bildOk) neueAuswahl = innerhalb({ x: e.x0, y: e.y0, w: e.teil.w, h: e.teil.h, maske: e.teil.teil.map(v => (v ? 1 : 0)) }, q);
+      }
+    });
+    if (auswahl.current) auswahl.current = neueAuswahl;
+    setAuswahlVer(v => v + 1);
+    setTrafo(t => ({ ...t, winkel: 0, v: { ...t.v, wert: 0 } }));
+  }
+
   // ---- Befehle
   const aendern = (f: () => void) => { if (nurLesen) return; merke(); f(); neu(); };
   const kopiereAuswahl = (ausschneiden: boolean) => {
@@ -475,6 +549,8 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       if (strg && k === "a") { e.preventDefault(); auswahl.current = { x: 0, y: 0, w: p.breite, h: p.hoehe }; setAuswahlVer(v => v + 1); zeichne(); return; }
       if (strg) return;
       if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); auswahlLeeren(); return; }
+      if (e.key === "Enter" && trafoAn) { e.preventDefault(); trafoAnwenden(); return; }
+      if (e.key === "Escape" && trafoAn) { setTrafo(t => ({ ...t, winkel: 0, v: { ...t.v, wert: 0 } })); return; }
       if (e.key === "Escape") { auswahl.current = null; setAuswahlVer(v => v + 1); zeichne(); return; }
       const w = WERKZEUGE.find(x => x.taste.toLowerCase() === k);
       if (w) { setWz(w.id); return; }
@@ -591,6 +667,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
               {(wz === "rechteck" || wz === "ellipse") && <Haken an={opt.gefuellt} setze={v => setOpt({ ...opt, gefuellt: v })}>gefüllt</Haken>}
               {(wz === "fuellen" || wz === "zauberstab") && <Haken an={opt.global} setze={v => setOpt({ ...opt, global: v })} titel="alle Pixel dieser Farbe, nicht nur zusammenhängende">überall</Haken>}
               {(wz === "auswahl" || wz === "lasso" || wz === "zauberstab") && <span className="text-xs text-muted">Shift: dazu · Alt: weg · Esc: aufheben</span>}
+              {(wz === "drehen" || wz === "verformen") && <TrafoFeld wz={wz} t={trafo} setze={setTrafo} an={trafoAn} anwenden={trafoAnwenden} auswahl={!!auswahl.current} />}
               <Haken an={opt.spiegelX} setze={v => setOpt({ ...opt, spiegelX: v })} titel="Symmetrie links/rechts">⇆ spiegeln</Haken>
               <Haken an={opt.spiegelY} setze={v => setOpt({ ...opt, spiegelY: v })} titel="Symmetrie oben/unten">⇅ spiegeln</Haken>
               <Haken an={opt.dither} setze={v => setOpt({ ...opt, dither: v })} titel="nur jedes zweite Pixel (Schachbrett) – für Verläufe">▚ Dither</Haken>
@@ -1069,6 +1146,55 @@ function ModifierListe({ ebene, p, merke, aendern, neu }: { ebene: Ebene; p: Pro
       {mods.length > 0 && <button className="chip self-start" title="Effekte fest in die Pixel aller Bilder schreiben; neue Farben kommen in die Palette"
         onClick={() => aendern(() => einbacken(p, ebene.id))}>✔ Anwenden (einbacken)</button>}
       {!mods.length && <p className="text-xs text-muted">Effekte, die die Pixel nicht verändern und in allen Bildern wirken.</p>}
+    </div>
+  );
+}
+
+/** Regler für Drehen und Verformen; die Vorschau zeigt die Leinwand, »Anwenden« (Enter) schreibt es fest */
+function TrafoFeld({ wz, t, setze, an, anwenden, auswahl }: {
+  wz: "drehen" | "verformen"; t: Trafo; setze: (f: (t: Trafo) => Trafo) => void; an: boolean; anwenden: () => void; auswahl: boolean;
+}) {
+  const v = t.v, kippen = v.art === "kippen", grenze = kippen ? 80 : 64;
+  const zahl = (wert: number, min: number, max: number, neu: (x: number) => void, einheit: string) => (
+    <label className="flex flex-col gap-0.5 text-xs">
+      <input type="range" min={min} max={max} value={wert} onChange={e => neu(+e.target.value)} />
+      <span className="flex items-center gap-1"><input type="number" className="input w-16 py-0 text-xs" min={min} max={max} value={wert}
+        onChange={e => neu(Math.max(min, Math.min(max, Math.round(+e.target.value) || 0)))} />{einheit}</span>
+    </label>
+  );
+  return (
+    <div className="flex flex-col gap-1 text-xs">
+      <span className="text-muted">{auswahl ? "wirkt auf die Auswahl" : "wirkt auf die ganze Ebene"}</span>
+      {wz === "drehen" ? <>
+        {zahl(t.winkel, -180, 180, w => setze(x => ({ ...x, winkel: w })), "°")}
+        <div className="flex flex-wrap gap-0.5">
+          {[-90, -45, -15, 15, 45, 90].map(d => <button key={d} className="chip px-1" onClick={() => setze(x => ({ ...x, winkel: ((x.winkel + d + 540) % 360) - 180 }))}>{d > 0 ? "+" : ""}{d}</button>)}
+        </div>
+        <Haken an={t.glatt} setze={g => setze(x => ({ ...x, glatt: g }))} titel="RotSprite: erst 8-fach mit Scale2x vergrößern, dann drehen — Kanten bleiben sauber">glatt</Haken>
+        <span className="text-muted">Ziehen dreht, Shift: 15°-Schritte</span>
+      </> : <>
+        <select className="input text-xs py-0.5" aria-label="Art der Verformung" value={v.art}
+          onChange={e => setze(x => ({ ...x, v: { ...x.v, art: e.target.value as VerformOptionen["art"], wert: 0 } }))}>
+          <option value="kippen">3D drehen (Perspektive)</option>
+          <option value="bogen">Bogen</option>
+          <option value="welle">Welle</option>
+        </select>
+        <div className="flex gap-0.5" role="group" aria-label="Achse">
+          {(["y", "x"] as const).map(a => <button key={a} aria-pressed={v.achse === a} className={`chip px-1 ${v.achse === a ? "chip-on" : ""}`}
+            title={kippen ? (a === "y" ? "um die senkrechte Achse (wie eine Tür)" : "um die waagrechte Achse (nach vorn/hinten kippen)") : (a === "y" ? "die senkrechte Achse biegen (Zeilen wandern seitlich)" : "die waagrechte Achse biegen (Spalten wandern auf und ab)")}
+            onClick={() => setze(x => ({ ...x, v: { ...x.v, achse: a } }))}>{a === "y" ? "↕ y" : "↔ x"}</button>)}
+        </div>
+        {zahl(v.wert, -grenze, grenze, w => setze(x => ({ ...x, v: { ...x.v, wert: w } })), kippen ? "°" : "px")}
+        {v.art === "welle" && <label className="flex items-center gap-1">Wellen
+          <input type="number" className="input w-12 py-0 text-xs" min={0.5} max={8} step={0.5} value={v.wellen}
+            onChange={e => setze(x => ({ ...x, v: { ...x.v, wellen: Math.max(0.5, Math.min(8, +e.target.value || 1)) } }))} /></label>}
+        <span className="text-muted">Ziehen nach links/rechts ändert die Stärke</span>
+      </>}
+      <Haken an={t.alleBilder} setze={g => setze(x => ({ ...x, alleBilder: g }))} titel="dieselbe Änderung in jedem Bild der aktiven Ebene">alle Bilder</Haken>
+      <div className="flex gap-1">
+        <button className="btn-primary py-0.5 px-2 text-xs" disabled={!an} onClick={anwenden} title="Enter">✔ Anwenden</button>
+        <button className="chip" disabled={!an} title="Esc" onClick={() => setze(x => ({ ...x, winkel: 0, v: { ...x.v, wert: 0 } }))}>↺</button>
+      </div>
     </div>
   );
 }
