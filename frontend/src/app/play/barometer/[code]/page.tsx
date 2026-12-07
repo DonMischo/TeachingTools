@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLiveSocket } from "@/hooks/useLiveSocket";
@@ -12,6 +12,7 @@ import { SlideForm } from "@/components/barometer/AnswerInput";
 import { api } from "@/lib/api";
 import type { BarometerAnswer, BarometerKind, BarometerResults, BarometerScaleStyle, BarometerShowIf } from "@/lib/api";
 import { conditionMet, segmentsOf, slidesOf, zahlAusserhalb } from "@/lib/barometer";
+import { personVon } from "@/lib/person";
 
 type Question = {
   id: number; order: number; text: string;
@@ -71,6 +72,23 @@ function submitPayload(questions: Question[], answers: Record<number, BarometerA
   return out;
 }
 
+/** Noch nicht abgeschickte Antworten je Umfrage und Person im Browser — ein Neuladen verliert sie nicht. */
+function ladeEntwurf(key: string | null): Record<number, BarometerAnswer> {
+  if (!key) return {};
+  try {
+    const x: unknown = JSON.parse(localStorage.getItem(key) ?? "{}");
+    return x && typeof x === "object" && !Array.isArray(x) ? myAnswersToRecord(x as Record<string, BarometerAnswer>) : {};
+  } catch { return {}; }
+}
+
+function schreibEntwurf(key: string | null, answers: Record<number, BarometerAnswer> | null) {
+  if (!key) return;
+  try {
+    if (answers && Object.keys(answers).length) localStorage.setItem(key, JSON.stringify(answers));
+    else localStorage.removeItem(key);
+  } catch { /* nur Komfort */ }
+}
+
 function Pruefen({ fehler }: { fehler: Question[] }) {
   if (fehler.length === 0) return null;
   return (
@@ -116,6 +134,9 @@ export default function BarometerPlayPage() {
   }
 
   const gt = guest.token;
+  const person = mounted ? personVon(auth, gt) : "";
+  const entwurfKey = useRef<string | null>(null);
+  entwurfKey.current = person ? `hp_umfrage_entwurf_${code}__${person}` : null;
   const live = useLiveSocket(
     // Gäste verbinden erst, wenn sie ein Token haben.
     mounted && !(isGuest && !gt) ? `/api/barometer/${code}/ws?role=student${gt ? `&guest_token=${gt}` : ""}` : null,
@@ -125,9 +146,12 @@ export default function BarometerPlayPage() {
           setPhase({ type: "closed" });
           return;
         }
-        setAnswers(myAnswersToRecord(msg.my_answers));
+        // ein Entwurf ist neuer als das, was der Server hat
+        const entwurf = ladeEntwurf(entwurfKey.current);
+        const offen = Object.keys(entwurf).length > 0;
+        setAnswers({ ...myAnswersToRecord(msg.my_answers), ...entwurf });
         if (msg.mode === "self") {
-          setPhase({ type: "self", questions: msg.questions ?? [], submitted: Object.keys(msg.my_answers ?? {}).length > 0 });
+          setPhase({ type: "self", questions: msg.questions ?? [], submitted: !offen && Object.keys(msg.my_answers ?? {}).length > 0 });
         } else if (msg.current_slide >= 0 && msg.slide) {
           if (msg.results_visible) {
             setPhase({ type: "results", index: msg.current_slide, questions: msg.slide, results: msg.results ?? {} });
@@ -148,6 +172,7 @@ export default function BarometerPlayPage() {
       } else if (msg.event === "response_ack") {
         setAnswers(myAnswersToRecord(msg.my_answers));
       } else if (msg.event === "submitted") {
+        schreibEntwurf(entwurfKey.current, null);
         setAnswers(myAnswersToRecord(msg.my_answers));
         setPhase(prev => prev.type === "slide" ? { ...prev, sent: true } : prev.type === "self" ? { ...prev, submitted: true } : prev);
       } else if (msg.event === "closed") {
@@ -169,6 +194,7 @@ export default function BarometerPlayPage() {
       const next = { ...prev };
       if (value === undefined) delete next[id];
       else next[id] = value;
+      schreibEntwurf(entwurfKey.current, next);
       return next;
     });
     // Reopen a slide's "gespeichert" state when the answer changes again.

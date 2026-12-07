@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useGemerkt } from "@/hooks/useGemerkt";
 import { useSimMelden } from "@/hooks/useSimStand";
 
 /**
@@ -247,8 +248,9 @@ function rebuild(src: string, p: Parsed): string {
  * `festesFormat` (TaskCrawler-Station) legt das Format fest und blendet die Formatwahl aus.
  */
 export default function Netpbm({ festesFormat }: { festesFormat?: Magic | null }) {
-  const [tab, setTab] = useState<Magic>(festesFormat ?? "P1");
-  const [texts, setTexts] = useState<Record<Magic, string>>(EXAMPLES);
+  const [gemerkt, setTab] = useGemerkt<Magic>("hp_bilder_netpbm_format", "P1");
+  const tab: Magic = festesFormat ?? (gemerkt in EXAMPLES ? gemerkt : "P1");
+  const [texts, setTexts] = useGemerkt<Record<Magic, string>>("hp_bilder_netpbm", EXAMPLES);
   const [gray, setGray] = useState(0);
   const [rgb, setRgb] = useState<[number, number, number]>([255, 0, 0]);
   const [caret, setCaret] = useState<number | null>(null);

@@ -7,6 +7,7 @@
  *   🧮 So wird gepackt Lauflänge, Palette, Wörterbuch, JPG-Kacheln, Augen-Trick (Kompression.tsx)
  */
 import { useEffect, useMemo, useState, useDeferredValue } from "react";
+import { useGemerkt } from "@/hooks/useGemerkt";
 import { ausPalette, bmp, formatBytes, gif, type Raster } from "@/lib/bilder/raster";
 import { useSimMelden } from "@/hooks/useSimStand";
 import { BildWahl, Nachweis, RasterBild, browserDatei, dateiLesen, herunterladen, useBild, type BildId } from "./bildLaden";
@@ -15,7 +16,7 @@ import Kompression from "./Kompression";
 type Teil = "speichern" | "endungen" | "packen";
 
 export default function Formate() {
-  const [teil, setTeil] = useState<Teil>("speichern");
+  const [teil, setTeil] = useGemerkt<Teil>("hp_bilder_formate", "speichern");
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-2">

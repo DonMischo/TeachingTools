@@ -13,12 +13,13 @@ import {
 import { FARBTIEFEN } from "@/lib/bilder/raster";
 import { useSimMelden } from "@/hooks/useSimStand";
 import { RasterBild } from "./bildLaden";
+import { personSchluessel } from "@/lib/person";
 
 const SPEICHER = "hp_bildfunk_sterne";
 const BYTE_JE_SEKUNDE = 400; // Pixis Funkgeschwindigkeit (für die Animation)
 
 function ladeSterne(): Record<string, number> {
-  try { return JSON.parse(localStorage.getItem(SPEICHER) ?? "{}"); } catch { return {}; }
+  try { return JSON.parse(localStorage.getItem(personSchluessel(SPEICHER)) ?? "{}"); } catch { return {}; }
 }
 
 export default function Bildfunk() {
@@ -34,7 +35,7 @@ export default function Bildfunk() {
     geschafft={(n) => {
       // sofort speichern, nicht erst im Updater: die Erfolge lesen den Speicher gleich danach
       const alt = ladeSterne(), neu = { ...alt, [offen.id]: Math.max(alt[offen.id] ?? 0, n) };
-      try { localStorage.setItem(SPEICHER, JSON.stringify(neu)); } catch { /* nur Komfort */ }
+      try { localStorage.setItem(personSchluessel(SPEICHER), JSON.stringify(neu)); } catch { /* nur Komfort */ }
       setSterne(neu);
     }}
     gesamt={summe} />;

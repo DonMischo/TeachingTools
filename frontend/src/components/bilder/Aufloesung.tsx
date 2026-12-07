@@ -5,6 +5,7 @@
  * (MBI Kl. 5/6: den Zusammenhang zwischen Auflösung, Farbtiefe und Speicherbedarf erklären)
  */
 import { useMemo, useState } from "react";
+import { useGemerkt } from "@/hooks/useGemerkt";
 import { FARBTIEFEN, farbtiefe, formatBytes, palette, rgbHex, skalieren, speicherBytes, type Farbtiefe } from "@/lib/bilder/raster";
 import { useSimMelden } from "@/hooks/useSimStand";
 import { BildWahl, Nachweis, RasterBild, useBild, type BildId } from "./bildLaden";
@@ -13,10 +14,12 @@ const AUFLOESUNGEN = [8, 16, 32, 64, 128, 256, 512];
 const de = (n: number) => n.toLocaleString("de-DE");
 
 export default function Aufloesung() {
-  const [bildId, setBildId] = useState<BildId>("zeichnung");
-  const [a, setA] = useState(64);
-  const [bit, setBit] = useState<Farbtiefe>(24);
-  const [rastern, setRastern] = useState(false);
+  const [{ bildId, a, bit, rastern }, setWahl] = useGemerkt<{ bildId: BildId; a: number; bit: Farbtiefe; rastern: boolean }>(
+    "hp_bilder_aufloesung", { bildId: "zeichnung", a: 64, bit: 24, rastern: false });
+  const setBildId = (x: BildId) => setWahl(w => ({ ...w, bildId: x }));
+  const setA = (x: number) => setWahl(w => ({ ...w, a: x }));
+  const setBit = (x: Farbtiefe) => setWahl(w => ({ ...w, bit: x }));
+  const setRastern = (x: boolean) => setWahl(w => ({ ...w, rastern: x }));
   const quelle = useBild(bildId);
   const bild = useMemo(() => quelle ? farbtiefe(skalieren(quelle, a, a), bit, rastern).bild : null, [quelle, a, bit, rastern]);
   const bytes = speicherBytes(a, a, bit), max = speicherBytes(512, 512, 24);

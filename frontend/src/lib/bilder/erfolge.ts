@@ -1,12 +1,13 @@
 /**
  * Erfolge der Sim »Digitale Bilder«.
  *
- * Der Stand liegt im Browser unter `hp_bilder_erfolge` (ohne Konto nutzbar, getrennt vom
- * Sitzungsstand). Die Blätter melden wie gewohnt über `useSimMelden()`; DigitaleBilder.tsx
+ * Der Stand liegt im Browser unter `hp_bilder_erfolge` je Person (lib/person.ts; ohne Konto nutzbar,
+ * getrennt vom Sitzungsstand). Die Blätter melden wie gewohnt über `useSimMelden()`; DigitaleBilder.tsx
  * schreibt dabei auch hier mit. Bildfunk-Sterne stehen schon unter `hp_bildfunk_sterne` und
  * werden nur gelesen. Die Übersicht /erfolge liest dieselben beiden Schlüssel.
  */
 import { MISSIONEN } from "./bildfunk";
+import { personSchluessel } from "@/lib/person";
 
 export const SPEICHER = "hp_bilder_erfolge";
 export const STERNE = "hp_bildfunk_sterne";
@@ -44,8 +45,8 @@ export function sauber(roh: unknown): Stand {
 const lies = <T>(k: string, aus: (x: unknown) => T, sonst: T): T => {
   try { const roh = localStorage.getItem(k); return roh ? aus(JSON.parse(roh)) : sonst; } catch { return sonst; }
 };
-export const lade = () => lies(SPEICHER, sauber, leer());
-export const ladeSterne = (): Record<string, number> => lies(STERNE, x => {
+export const lade = () => lies(personSchluessel(SPEICHER), sauber, leer());
+export const ladeSterne = (): Record<string, number> => lies(personSchluessel(STERNE), x => {
   const o = x && typeof x === "object" ? (x as Record<string, unknown>) : {};
   return Object.fromEntries(Object.entries(o).filter(([, v]) => typeof v === "number")) as Record<string, number>;
 }, {});
@@ -112,6 +113,6 @@ export function merke(aendern: (s: Stand) => Stand = s => s): Erfolg[] {
   const w: Werte = { stand: neu, sterne: ladeSterne() };
   const frisch = erreicht(w).filter(e => !neu.gemeldet.includes(e.id));
   const gespeichert = frisch.length ? { ...neu, gemeldet: [...neu.gemeldet, ...frisch.map(e => e.id)] } : neu;
-  try { localStorage.setItem(SPEICHER, JSON.stringify(gespeichert)); } catch { /* privates Fenster */ }
+  try { localStorage.setItem(personSchluessel(SPEICHER), JSON.stringify(gespeichert)); } catch { /* privates Fenster */ }
   return frisch;
 }

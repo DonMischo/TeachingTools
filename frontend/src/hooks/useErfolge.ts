@@ -8,6 +8,7 @@
  */
 import { useEffect, useState } from "react";
 import { lieseAlle, type WerkzeugSchau } from "@/lib/erfolge/register";
+import { usePerson } from "@/hooks/useGemerkt";
 
 export interface Erfolgsschau {
   werkzeuge: WerkzeugSchau[];
@@ -22,8 +23,10 @@ export function useErfolge(): Erfolgsschau {
   const [werkzeuge, setWerkzeuge] = useState<WerkzeugSchau[]>([]);
   const [geladen, setGeladen] = useState(false);
 
+  // Digitale Bilder merkt je Person (lib/person.ts) — neu lesen, sobald das Konto bekannt ist
+  const person = usePerson();
   const neuLesen = () => { setWerkzeuge(lieseAlle()); setGeladen(true); };
-  useEffect(() => { neuLesen(); }, []);
+  useEffect(() => { neuLesen(); }, [person]);
 
   return {
     werkzeuge,

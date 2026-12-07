@@ -1,6 +1,6 @@
 "use client";
 /** Blatt »Bearbeiten«: Zoom bis zum Pixel, IrfanView-Trainer, Echt oder bearbeitet? */
-import { useState } from "react";
+import { useGemerkt } from "@/hooks/useGemerkt";
 import Zoom from "./Zoom";
 import IrfanTrainer from "./IrfanTrainer";
 import EchtOderBearbeitet from "./EchtOderBearbeitet";
@@ -8,7 +8,7 @@ import EchtOderBearbeitet from "./EchtOderBearbeitet";
 type Teil = "zoom" | "irfan" | "echt";
 
 export default function Bearbeiten() {
-  const [teil, setTeil] = useState<Teil>("zoom");
+  const [teil, setTeil] = useGemerkt<Teil>("hp_bilder_bearbeiten", "zoom");
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-2">

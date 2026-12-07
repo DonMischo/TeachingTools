@@ -24,6 +24,7 @@ import Bildfunk from "./Bildfunk";
 import Merkblatt from "./Merkblatt";
 import { ErfolgeBlatt, ErfolgsMelder, useBilderErfolg } from "./Erfolge";
 import { loest, sieht } from "@/lib/bilder/erfolge";
+import { useGemerkt, usePerson } from "@/hooks/useGemerkt";
 
 export const BLAETTER = [
   { id: "pixel", icon: "🔲", label: "Pixel & Bits", lp: "Kl. 5/6 · Information und Daten an Rastergrafiken, Binärsystem" },
@@ -44,7 +45,9 @@ const ALT_FARBE = ["modelle", "hexdez", "spiel"] as const;
 type Props = { action?: ReactNode; vorgabe?: Vorgabe; start?: Blatt };
 
 export default function DigitaleBilder(props: Props) {
-  return <ErfolgsMelder><Sim {...props} /></ErfolgsMelder>;
+  // Erfolge, Sterne und offene Arbeit liegen je Konto/Gast im Browser; neu laden, sobald die Person feststeht
+  const person = usePerson(useSimZugang()?.token);
+  return <ErfolgsMelder key={person}><Sim {...props} /></ErfolgsMelder>;
 }
 
 function Sim({ action, vorgabe, start }: Props) {
@@ -52,7 +55,8 @@ function Sim({ action, vorgabe, start }: Props) {
   const festesBlatt: Blatt | null = !fest ? null
     : (ALT_PIXEL as readonly string[]).includes(fest) ? "pixel"
     : (ALT_FARBE as readonly string[]).includes(fest) ? "farben" : fest as Blatt;
-  const [blatt, setBlatt] = useState<Blatt>(festesBlatt ?? start ?? "pixel");
+  const [gemerkt, setBlatt] = useGemerkt<string>("hp_bilder_blatt", start ?? "pixel");
+  const blatt: Blatt = festesBlatt ?? (BLAETTER.some(b => b.id === gemerkt) ? gemerkt as Blatt : "pixel");
   // Weiterleitungen (/simulationen/farbmodelle → ?blatt=farben) und Lesezeichen auf ein Blatt
   useEffect(() => {
     if (festesBlatt || start) return;

@@ -5,6 +5,7 @@
  * abschreiben, kopieren oder in einer Sitzung verschicken (Geheimpost wie in den Stellenwerttafeln).
  */
 import { useEffect, useMemo, useState } from "react";
+import { useGemerkt } from "@/hooks/useGemerkt";
 import { kopiereText } from "@/lib/zwischenablage";
 import { SendenLeiste, type Geheimpost } from "@/components/stellenwert/spiele/Geheimpost";
 import { AUFGABEN, VORSCHRIFT_1, VORSCHRIFT_2, ausBits, ausHex, gleich, zuBits, zuHex, type Aufgabe, type Vorschrift } from "@/lib/bilder/codieren";
@@ -22,7 +23,8 @@ const MODI: { id: Modus; label: string }[] = [
 export type EmpfangenesBild = { id: number; code: string; von: string };
 
 export default function Codieren({ post, empfangen }: { post?: Geheimpost; empfangen?: EmpfangenesBild | null }) {
-  const [modus, setModus] = useState<Modus>(empfangen ? "geheim" : "decodieren");
+  const [gemerkt, setModus] = useGemerkt<Modus>("hp_bilder_codieren", "decodieren");
+  const modus: Modus = MODI.some(m => m.id === gemerkt) ? gemerkt : "decodieren";
   useEffect(() => { if (empfangen) setModus("geheim"); }, [empfangen]);
   return (
     <div className="flex flex-col gap-4">
@@ -228,7 +230,7 @@ function AndereVorschrift() {
 function Geheimbild({ post, empfangen: angenommen }: { post?: Geheimpost; empfangen?: EmpfangenesBild }) {
   const melden = useSimMelden();
   const v = VORSCHRIFT_2;
-  const [pixel, setPixel] = useState<number[]>(() => new Array(64).fill(0));
+  const [pixel, setPixel] = useGemerkt<number[]>("hp_bilder_geheimbild", new Array(64).fill(0));
   const [pinsel, setPinsel] = useState(1);
   const [code, setCode] = useState(angenommen?.code ?? "");
   const [kopiert, setKopiert] = useState<boolean | null>(null);

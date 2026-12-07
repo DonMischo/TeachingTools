@@ -8,6 +8,7 @@
  *   👁️ Augen-Trick                Farbe grob, Helligkeit fein: fällt kaum auf
  */
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { useGemerkt } from "@/hooks/useGemerkt";
 import { useBilderErfolg } from "./Erfolge";
 import { sieht } from "@/lib/bilder/erfolge";
 import {
@@ -29,7 +30,7 @@ const TEILE: { id: Teil; label: string; stufe: string }[] = [
 
 export default function Kompression() {
   const melden = useSimMelden();
-  const [teil, setTeil] = useState<Teil>("lauf");
+  const [teil, setTeil] = useGemerkt<Teil>("hp_bilder_packen", "lauf");
   const merken = useBilderErfolg();
   useEffect(() => merken(s => sieht(s, "packen", teil)), [teil, merken]);
   return (

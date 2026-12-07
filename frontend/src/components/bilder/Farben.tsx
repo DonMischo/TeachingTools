@@ -6,7 +6,7 @@
  *   🎮 Farbmischer  eine Zielfarbe mit Hex-Ziffern nachmischen
  * Die ersten beiden Teile teilen sich eine Farbe. Gemeldet wird über den SimMelden-Kontext der Sim.
  */
-import { useState } from "react";
+import { useGemerkt } from "@/hooks/useGemerkt";
 import type { Rgb } from "@/lib/farbmodelle";
 import Farbraeume from "@/components/farbmodelle/Farbraeume";
 import HexDez from "@/components/farbmodelle/HexDez";
@@ -20,8 +20,9 @@ export const FARB_TEILE = [
 export type FarbTeil = (typeof FARB_TEILE)[number]["id"];
 
 export default function Farben({ festerTeil }: { festerTeil?: FarbTeil | null }) {
-  const [teil, setTeil] = useState<FarbTeil>(festerTeil ?? "modelle");
-  const [farbe, setFarbe] = useState<Rgb>([255, 128, 0]);
+  const [gemerkt, setTeil] = useGemerkt<FarbTeil>("hp_bilder_farbteil", "modelle");
+  const teil = festerTeil ?? (FARB_TEILE.some(t => t.id === gemerkt) ? gemerkt : "modelle");
+  const [farbe, setFarbe] = useGemerkt<Rgb>("hp_bilder_farbe", [255, 128, 0]);
   return (
     <div className="flex flex-col gap-4">
       {!festerTeil && <div className="flex flex-wrap items-center gap-2">
