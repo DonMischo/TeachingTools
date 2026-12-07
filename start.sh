@@ -9,6 +9,15 @@ if [ ! -f .env ]; then
     echo
 fi
 
+# Without Docker (install.sh --no-docker): run in the background, log in .native/tt.log
+if grep -q '^TT_MODE=native' .env 2>/dev/null; then
+    mkdir -p .native
+    nohup node desktop/native.js start > .native/tt.log 2>&1 &
+    echo "TT - Teaching Tools starts without Docker (first start builds the frontend, several minutes)."
+    echo "Follow the log: tail -f .native/tt.log    Stop: ./stop.sh"
+    exit 0
+fi
+
 # Detect LAN IP — use the interface that routes to the internet (excludes virtual/docker bridges)
 HOST_IP=$(ip route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="src") print $(i+1)}' | head -1)
 if [ -z "$HOST_IP" ]; then

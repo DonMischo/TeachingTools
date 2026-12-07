@@ -9,6 +9,14 @@ if not exist .env (
     echo.
 )
 
+:: Without Docker (install.bat -NoDocker): runs in this window, Ctrl+C stops
+findstr /b /c:"TT_MODE=native" .env >nul 2>&1
+if %ERRORLEVEL% equ 0 (
+    node desktop
+ative.js start
+    exit /b
+)
+
 :: Detect LAN IP — pick the IP on the interface that has the default gateway
 for /f "usebackq" %%a in (`powershell -NoProfile -Command "(Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.PrefixOrigin -eq 'Dhcp' -or $_.PrefixOrigin -eq 'Manual' } | Where-Object { $_.IPAddress -notmatch '^(127\.|169\.254\.|172\.)' } | Sort-Object InterfaceMetric | Select-Object -First 1).IPAddress"`) do set HOST_IP=%%a
 if not defined HOST_IP set HOST_IP=localhost

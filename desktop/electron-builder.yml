@@ -1,0 +1,36 @@
+# TT - Teaching Tools als Windows-App. Gebaut von build.bat (desktop/build.ps1).
+appId: de.teachingtools.tt
+productName: TT - Teaching Tools
+copyright: "TT - Teaching Tools"
+
+# Ohne ASAR: die Postgres-Binaries aus node_modules müssen als echte Dateien startbar sein.
+asar: false
+
+directories:
+  output: dist
+
+files:
+  - main.js
+  - stack.js
+  - package.json
+
+# Web (Next.js standalone), Python samt Paketen und die Server-Vorlage (api/, data/)
+# kopiert after-pack.cjs nach resources/ — electron-builder ließe dort node_modules
+# und .next aus.
+afterPack: after-pack.cjs
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+
+nsis:
+  oneClick: false
+  # Pro Benutzer, ohne Adminrechte (Lehrkräfte-Laptops)
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: TT - Teaching Tools
+  # Datenbank und Uploads liegen in %APPDATA% und überleben eine Neuinstallation.
+  deleteAppDataOnUninstall: false

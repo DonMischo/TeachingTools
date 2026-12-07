@@ -7,6 +7,10 @@ set -eu
 # Installs Docker (Engine + Compose plugin) if missing, then builds & starts the
 # whole stack. All app packages (pip / npm / apt) install inside the containers,
 # so Docker is the only host prerequisite this script bootstraps.
+#
+# Without Docker (--no-docker): needs Node.js 20+ and Python 3.11+ (with venv),
+# sets up .venv/ for the API and runs PostgreSQL from the embedded-postgres npm
+# package (desktop/native.js). Run as a normal user, PostgreSQL refuses root.
 
 log()  { printf '\n\033[1;36m==>\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33mWARN:\033[0m %s\n' "$*"; }
@@ -18,6 +22,13 @@ cd "$SCRIPT_DIR"
 OS="$(uname -s)"
 SUDO=""
 NEEDS_RELOGIN=0
+NATIVE=0
+for arg in "$@"; do
+  case "$arg" in
+    --no-docker) NATIVE=1 ;;
+    *) err "Unknown option: $arg (only --no-docker)"; exit 1 ;;
+  esac
+done
 
 resolve_sudo() {
   if [ "$(id -u)" -eq 0 ]; then
@@ -143,8 +154,34 @@ install_docker_macos() {
   exit 1
 }
 
+# Without Docker: check Node.js + Python instead of Docker
+version_ge() {  # version_ge "3.12.1" 3 11
+  maj=$(echo "$1" | sed -n 's/^[^0-9]*\([0-9]*\)\.\([0-9]*\).*//p')
+  min=$(echo "$1" | sed -n 's/^[^0-9]*\([0-9]*\)\.\([0-9]*\).*//p')
+  [ -n "$maj" ] && { [ "$maj" -gt "$2" ] || { [ "$maj" -eq "$2" ] && [ "$min" -ge "$3" ]; }; }
+}
+check_native_prereqs() {
+  if [ "$(id -u)" -eq 0 ]; then
+    err "Without Docker, run the installer as a normal user (PostgreSQL refuses to run as root)."
+    exit 1
+  fi
+  if ! command -v node >/dev/null 2>&1 || ! version_ge "$(node --version)" 20 0; then
+    err "Node.js 20+ is required. Install it (e.g. https://nodejs.org or 'brew install node') and re-run."
+    exit 1
+  fi
+  if ! command -v python3 >/dev/null 2>&1 || ! version_ge "$(python3 --version 2>&1)" 3 11; then
+    err "Python 3.11+ is required (Debian/Ubuntu: sudo apt install python3 python3-venv; macOS: brew install python)."
+    exit 1
+  fi
+  log "Using Node.js $(node --version) and $(python3 --version 2>&1)"
+  command -v soffice >/dev/null 2>&1 || command -v libreoffice >/dev/null 2>&1 ||     warn "LibreOffice not found: PDF/ODT exports need it (e.g. sudo apt install libreoffice-writer)."
+  command -v pandoc >/dev/null 2>&1 || warn "pandoc not found: DOCX exports of maps need it (e.g. sudo apt install pandoc)."
+}
+
 # 1. Ensure Docker is present
-if ! command -v docker >/dev/null 2>&1; then
+if [ "$NATIVE" -eq 1 ]; then
+  check_native_prereqs
+elif ! command -v docker >/dev/null 2>&1; then
   case "$OS" in
     Linux)  install_docker_linux ;;
     Darwin) install_docker_macos ;;
@@ -155,14 +192,14 @@ else
 fi
 
 # 2. Ensure the Compose v2 plugin is available
-if ! docker compose version >/dev/null 2>&1 && ! $SUDO docker compose version >/dev/null 2>&1; then
+if [ "$NATIVE" -eq 0 ] && ! docker compose version >/dev/null 2>&1 && ! $SUDO docker compose version >/dev/null 2>&1; then
   err "Docker Compose v2 plugin not found. Update Docker to a recent version and re-run."
   exit 1
 fi
 
 # 3. Make sure the daemon is reachable; pick the right docker invocation
 DOCKER="docker"
-if ! docker info >/dev/null 2>&1; then
+if [ "$NATIVE" -eq 0 ] && ! docker info >/dev/null 2>&1; then
   if [ "$NEEDS_RELOGIN" -eq 1 ] && [ -n "$SUDO" ] && $SUDO docker info >/dev/null 2>&1; then
     warn "Using sudo for this first run. Log out/in (or run 'newgrp docker') to use Docker without sudo later."
     DOCKER="$SUDO docker"
@@ -219,10 +256,14 @@ log "Detected LAN IP: $HOST_IP"
 # (docker-compose.yml falls back to it) or the API could no longer connect.
 get_env_var() { grep -E "^$1=" .env 2>/dev/null | tail -1 | cut -d= -f2- | tr -d '\r'; }
 random_hex() { od -An -tx1 -N"$1" /dev/urandom | tr -d ' \n'; }
-PROJECT=$($DOCKER compose config 2>/dev/null | sed -n 's/^name: *//p' | head -1)
-PROJECT=${PROJECT:-$(basename "$(pwd)" | tr '[:upper:]' '[:lower:]')}
 DB_EXISTS=0
-$DOCKER volume inspect "${PROJECT}_hauspokal-pg-data" >/dev/null 2>&1 && DB_EXISTS=1
+if [ "$NATIVE" -eq 1 ]; then
+  [ -f .native/pgdata/PG_VERSION ] && DB_EXISTS=1
+else
+  PROJECT=$($DOCKER compose config 2>/dev/null | sed -n 's/^name: *//p' | head -1)
+  PROJECT=${PROJECT:-$(basename "$(pwd)" | tr '[:upper:]' '[:lower:]')}
+  $DOCKER volume inspect "${PROJECT}_hauspokal-pg-data" >/dev/null 2>&1 && DB_EXISTS=1
+fi
 DEFAULT_KEY="change-me-in-production"
 OLD_KEY=$(get_env_var SECRET_KEY)
 if [ -z "$OLD_KEY" ] || [ "$OLD_KEY" = "$DEFAULT_KEY" ] || [ "${#OLD_KEY}" -lt 32 ]; then
@@ -238,6 +279,23 @@ if [ -z "$(get_env_var POSTGRES_PASSWORD)" ] && [ "$DB_EXISTS" -eq 0 ]; then
   set_env_var POSTGRES_PASSWORD "$(random_hex 24)"
   log "Random database password written to .env (POSTGRES_PASSWORD)."
 fi
+
+# 6a. Without Docker: Python venv + launcher packages, then start in the background
+if [ "$NATIVE" -eq 1 ]; then
+  set_env_var TT_MODE native
+  if [ ! -x .venv/bin/python ]; then
+    log "Creating Python environment (.venv)..."
+    python3 -m venv .venv
+  fi
+  log "Installing API packages (pip)..."
+  .venv/bin/python -m pip install --disable-pip-version-check -r api/requirements.txt
+  log "Installing launcher packages (bundled PostgreSQL)..."
+  npm install --prefix desktop --omit=dev --no-audit --no-fund
+  log "Starting TT - Teaching Tools (first start builds the frontend, several minutes)..."
+  ./start.sh
+  exit 0
+fi
+set_env_var TT_MODE docker
 
 # 6. Build & start the stack (first build downloads images / installs packages)
 log "Building and starting TT - Teaching Tools (first run may take several minutes)..."

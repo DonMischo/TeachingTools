@@ -24,6 +24,10 @@ Auf dem Host braucht es nur Docker. Das Setup-Skript installiert es bei Bedarf, 
 - Frontend: http://localhost:1339 · API: http://localhost:8000
 - Beim ersten Start legt ein Setup-Dialog den ersten Admin und die Klassen an.
 
+**Ohne Docker** (z. B. ohne Adminrechte oder ohne WSL2): `install.bat -NoDocker` bzw. `./install.sh --no-docker`. Unter Windows fragt `install.bat` auch selbst, wenn Docker fehlt. Gebraucht werden Node.js 20+ und Python 3.11+ (Windows: per winget nachinstalliert), PostgreSQL 17 kommt als npm-Paket mit (`desktop/native.js`). Die Datenbank liegt in `.native/`, Python in `.venv/`. `start`/`stop` erkennen den Modus an `TT_MODE` in `.env`. Für PDF-/DOCX-Exporte LibreOffice und pandoc installieren. Unter Linux/macOS als normaler Benutzer starten, PostgreSQL läuft nicht als root.
+
+**Windows-App** (Electron, ohne Docker, ohne Node/Python beim Nutzer): `build.bat` baut `desktop\dist\TT - Teaching Tools Setup *.exe` (Installation pro Benutzer, ohne Adminrechte) und `desktop\dist\win-unpacked\` zum Ausprobieren (`build.bat -NoInstaller` hört dort auf). Die App startet PostgreSQL, API und Frontend selbst. Schüler·innen erreichen sie im selben Netz unter der Adresse im Fenstertitel. Daten liegen in `%APPDATA%\TT - Teaching Tools`. Zum Bauen: Node.js 20+, git, uv (wird bei Bedarf installiert). `api/` und `data/` kommen aus dem letzten Commit, damit keine lokalen Schuldaten in den Installer geraten.
+
 Details, Workshop-Instanz und Gestaltungsregeln: [Wiki → Setup](https://github.com/DonMischo/TeachingTools/wiki/Setup)
 
 ---

@@ -8,6 +8,9 @@ const API_PORT = process.env.API_PORT ?? "8000";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Windows-App (desktop/build.ps1): eigenständiger Server ohne volles node_modules.
+  // Wurzel = frontend/, sonst nimmt Next das Repo (dort liegt auch ein package.json).
+  ...(process.env.NEXT_STANDALONE === "1" ? { output: "standalone", outputFileTracingRoot: __dirname } : {}),
   turbopack: {},
   // D2 läuft nur im Browser. Seine Node-Fassung startet einen WASM-Worker, den
   // Turbopack ab Next 16.4 nicht mehr für den Server bündeln kann.

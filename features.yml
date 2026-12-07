@@ -13,7 +13,7 @@ projekt:
     frontend: [Next.js 16, React 19, Tailwind CSS 4, TanStack Query, KaTeX, three.js]
     backend: [FastAPI, SQLAlchemy, WebSockets]
     datenbank: PostgreSQL 17
-    betrieb: Docker Compose (postgres, api, frontend), LibreOffice für PDF-Exporte
+    betrieb: Docker Compose (postgres, api, frontend), LibreOffice für PDF-Exporte; alternativ ohne Docker (install --no-docker, PostgreSQL per embedded-postgres) oder als Windows-App (Electron, build.bat)
   dienste:
     frontend: http://localhost:1339
     api: http://localhost:8000

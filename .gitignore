@@ -58,6 +58,13 @@ node_modules/
 package-lock.json
 package.json
 
+# TT ohne Docker / Windows-App (desktop/)
+!desktop/package.json
+!desktop/package-lock.json
+desktop/stage/
+desktop/dist/
+.native/
+
 # presentations
 presentations/node_modules/
 presentations/package-lock.json

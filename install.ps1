@@ -6,9 +6,19 @@
   whole stack. All app packages (pip / npm / apt) install inside the containers,
   so Docker Desktop is the only host prerequisite this script bootstraps.
 
+  Without Docker (-NoDocker): installs Node.js and Python if missing, sets up
+  .venv\ for the API and runs PostgreSQL from the embedded-postgres npm package
+  (desktop\native.js). No admin rights, no WSL. Chosen automatically when asked
+  and Docker is not installed.
+
   Usage (from the repo root):
-      powershell -ExecutionPolicy Bypass -File .\install.ps1
+      powershell -ExecutionPolicy Bypass -File .\install.ps1 [-NoDocker]
 #>
+param(
+    [switch]$NoDocker,
+    # internal: elevated re-run in Docker mode (skips the mode question)
+    [switch]$Docker
+)
 
 $ErrorActionPreference = 'Stop'
 
@@ -77,24 +87,75 @@ function Set-EnvVar($key, $val) {
     Set-Content -Path .env -Value $lines -Encoding ascii
 }
 
-# --- Self-elevate to Administrator (needed to install WSL2 + Docker Desktop) ---
-$principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
-if (-not $principal.IsInRole([Security.Principal.WindowsBuiltinRole]::Administrator)) {
-    Write-Step "Requesting administrator privileges..."
-    Start-Process powershell -Verb RunAs -ArgumentList @(
-        '-NoExit', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSCommandPath`""
-    )
-    exit
+function Test-DockerInstalled { [bool](Get-Command docker -ErrorAction SilentlyContinue) }
+
+function Update-Path {
+    $env:Path = [System.Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' +
+                [System.Environment]::GetEnvironmentVariable('Path', 'User')
+}
+
+# Returns the major.minor of a command's version output, or $null.
+function Get-ToolVersion($cmd, $verArgs) {
+    if (-not (Get-Command $cmd -ErrorAction SilentlyContinue)) { return $null }
+    $out = (& $cmd @verArgs 2>&1 | Out-String)
+    if ($out -match '(\d+)\.(\d+)') { return [version]"$($Matches[1]).$($Matches[2])" }
+    return $null
+}
+
+# Node.js + Python for the install without Docker (winget, per user where possible).
+function Install-NativePrereqs {
+    if (-not ((Get-ToolVersion 'node' @('--version')) -ge [version]'20.0')) {
+        Write-Step "Installing Node.js LTS via winget..."
+        winget install -e --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements
+        Update-Path
+        if (-not (Get-Command node -ErrorAction SilentlyContinue)) { Write-Err "Node.js not found after install. Open a new window and re-run."; exit 1 }
+    }
+    if (-not ((Get-ToolVersion 'python' @('--version')) -ge [version]'3.11')) {
+        Write-Step "Installing Python 3.12 via winget..."
+        winget install -e --id Python.Python.3.12 --scope user --accept-source-agreements --accept-package-agreements
+        Update-Path
+        if (-not ((Get-ToolVersion 'python' @('--version')) -ge [version]'3.11')) { Write-Err "Python 3.11+ not found after install. Open a new window and re-run."; exit 1 }
+    }
+    Write-Step "Using Node.js $(node --version) and $(python --version)"
+    if (-not (Test-Path 'C:\Program Files\LibreOffice\program\soffice.exe')) {
+        Write-Warn "LibreOffice not found: PDF/ODT exports need it (winget install TheDocumentFoundation.LibreOffice)."
+    }
+    if (-not (Get-Command pandoc -ErrorAction SilentlyContinue)) {
+        Write-Warn "pandoc not found: DOCX exports of maps need it (winget install JohnMacFarlane.Pandoc)."
+    }
 }
 
 # Run from the repo root (the folder this script lives in)
 Set-Location -Path $PSScriptRoot
 
-function Test-DockerInstalled { [bool](Get-Command docker -ErrorAction SilentlyContinue) }
+# --- Docker or not? ---
+$native = [bool]$NoDocker
+if (-not $native -and -not $Docker -and -not (Test-DockerInstalled)) {
+    Write-Host ""
+    Write-Host "Docker is not installed. How should TT - Teaching Tools run?"
+    Write-Host "  [1] With Docker Desktop (recommended for a school server; installs Docker + WSL2, needs admin and a reboot)"
+    Write-Host "  [2] Without Docker (Node.js + Python + bundled PostgreSQL, no admin rights)"
+    $native = ((Read-Host "Choice [1]") -eq '2')
+}
+
+# --- Self-elevate to Administrator (needed to install WSL2 + Docker Desktop) ---
+if (-not $native) {
+    $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
+    if (-not $principal.IsInRole([Security.Principal.WindowsBuiltinRole]::Administrator)) {
+        Write-Step "Requesting administrator privileges..."
+        Start-Process powershell -Verb RunAs -ArgumentList @(
+            '-NoExit', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSCommandPath`"", '-Docker'
+        )
+        exit
+    }
+}
 
 $dockerInstalledNow = $false
 
-if (-not (Test-DockerInstalled)) {
+if ($native) {
+    Install-NativePrereqs
+}
+elseif (-not (Test-DockerInstalled)) {
     Write-Step "Docker not found. Installing Docker Desktop..."
 
     if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
@@ -116,8 +177,7 @@ else {
 }
 
 # Refresh PATH so 'docker' resolves in this session after a fresh install
-$env:Path = [System.Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' +
-            [System.Environment]::GetEnvironmentVariable('Path', 'User')
+Update-Path
 
 if ($dockerInstalledNow) {
     Write-Warn "Docker Desktop (and possibly WSL2) was just installed."
@@ -154,8 +214,8 @@ $env:HOST_IP = $HOST_IP
 Write-Step "Detected LAN IP: $HOST_IP"
 
 # --- Ensure the Docker daemon is running ---
-docker info *> $null
-if ($LASTEXITCODE -ne 0) {
+if (-not $native) { docker info *> $null }
+if (-not $native -and $LASTEXITCODE -ne 0) {
     Write-Step "Starting Docker Desktop..."
     $dd = "C:\Program Files\Docker\Docker\Docker Desktop.exe"
     if (Test-Path $dd) { Start-Process $dd } else { Write-Warn "Docker Desktop not found at the default path." }
@@ -195,12 +255,17 @@ function New-RandomHex($bytes) {
     $rng.GetBytes($buf); $rng.Dispose()
     return -join ($buf | ForEach-Object { $_.ToString('x2') })
 }
-$ErrorActionPreference = 'Continue'   # docker writes to stderr for a missing volume
-$m = docker compose config 2>$null | Select-String -Pattern '^name:\s*(.+)$' | Select-Object -First 1
-$project = if ($m) { $m.Matches[0].Groups[1].Value.Trim() } else { (Split-Path $PSScriptRoot -Leaf).ToLower() }
-docker volume inspect "${project}_hauspokal-pg-data" *> $null
-$dbExists = ($LASTEXITCODE -eq 0)
-$ErrorActionPreference = 'Stop'
+if ($native) {
+    $dbExists = Test-Path '.native\pgdata\PG_VERSION'
+}
+else {
+    $ErrorActionPreference = 'Continue'   # docker writes to stderr for a missing volume
+    $m = docker compose config 2>$null | Select-String -Pattern '^name:\s*(.+)$' | Select-Object -First 1
+    $project = if ($m) { $m.Matches[0].Groups[1].Value.Trim() } else { (Split-Path $PSScriptRoot -Leaf).ToLower() }
+    docker volume inspect "${project}_hauspokal-pg-data" *> $null
+    $dbExists = ($LASTEXITCODE -eq 0)
+    $ErrorActionPreference = 'Stop'
+}
 
 $defaultKey = 'change-me-in-production'
 $key = Get-EnvVar 'SECRET_KEY'
@@ -218,6 +283,31 @@ if (-not (Get-EnvVar 'POSTGRES_PASSWORD') -and -not $dbExists) {
     Set-EnvVar 'POSTGRES_PASSWORD' (New-RandomHex 24)
     Write-Step "Random database password written to .env (POSTGRES_PASSWORD)."
 }
+
+# --- Without Docker: Python venv + launcher packages, then start in a new window ---
+if ($native) {
+    Set-EnvVar 'TT_MODE' 'native'
+    if (-not (Test-Path '.venv\Scripts\python.exe')) {
+        Write-Step "Creating Python environment (.venv)..."
+        python -m venv .venv
+        if ($LASTEXITCODE -ne 0) { Write-Err "python -m venv failed."; exit 1 }
+    }
+    Write-Step "Installing API packages (pip)..."
+    .\.venv\Scripts\python.exe -m pip install --disable-pip-version-check -r api\requirements.txt
+    if ($LASTEXITCODE -ne 0) { Write-Err "pip install failed."; exit 1 }
+    Write-Step "Installing launcher packages (bundled PostgreSQL)..."
+    # --cpu=x64: Windows on ARM runs the x64 PostgreSQL build
+    npm install --prefix desktop --omit=dev --cpu=x64 --os=win32 --no-audit --no-fund
+    if ($LASTEXITCODE -ne 0) { Write-Err "npm install (desktop) failed."; exit 1 }
+    Write-Step "Starting TT - Teaching Tools in a new window (first start builds the frontend, several minutes)..."
+    Start-Process cmd -ArgumentList '/k', 'start.bat' -WorkingDirectory $PSScriptRoot
+    Write-Host "  Frontend  >  http://$HOST_IP`:$APP_PORT  (once the new window says it is running)"
+    Write-Host ""
+    Write-Host "Start again with start.bat, stop with stop.bat or Ctrl+C in that window."
+    exit 0
+}
+
+Set-EnvVar 'TT_MODE' 'docker'
 
 # --- Build & start the stack (first run downloads images / installs packages) ---
 Write-Step "Building and starting TT - Teaching Tools (first run may take several minutes)..."

@@ -1,0 +1,25 @@
+{
+  "name": "tt-teaching-tools",
+  "productName": "TT - Teaching Tools",
+  "version": "1.0.0",
+  "description": "TT - Teaching Tools als Windows-App (ohne Docker)",
+  "author": "TT - Teaching Tools",
+  "license": "SEE LICENSE IN ../LICENSE",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "native:start": "node native.js start",
+    "native:stop": "node native.js stop",
+    "dist:dir": "electron-builder --win --x64 --dir --publish never",
+    "dist:win": "electron-builder --win --x64 --publish never"
+  },
+  "dependencies": {
+    "embedded-postgres": "17.7.0-beta.16",
+    "http-proxy": "^1.18.1",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "electron": "^42.3.3",
+    "electron-builder": "^26.8.1"
+  }
+}
