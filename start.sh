@@ -23,6 +23,10 @@ HOST_IP=$(ip route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="sr
 if [ -z "$HOST_IP" ]; then
     HOST_IP=$(hostname -I 2>/dev/null | tr ' ' '\n' | grep '^192\.168\.' | head -1)
 fi
+# macOS has neither `ip` nor `hostname -I`: address of the default-route interface
+if [ -z "$HOST_IP" ] && [ "$(uname)" = "Darwin" ]; then
+    HOST_IP=$(ipconfig getifaddr "$(route -n get default 2>/dev/null | awk '/interface:/{print $2}')" 2>/dev/null || true)
+fi
 HOST_IP=${HOST_IP:-localhost}
 
 echo "Detected LAN IP: $HOST_IP"

@@ -19,7 +19,8 @@
 Auf dem Host braucht es nur Docker. Das Setup-Skript installiert es bei Bedarf, legt `.env` mit zufälligen Schlüsseln an und startet alle Dienste.
 
 - Windows: `install.bat`
-- Linux / macOS: `./install.sh`
+- macOS: `install-macos.command` im Finder doppelklicken (oder `sh install-macos.command`). Fragt Docker oder ohne Docker, installiert per Homebrew, was fehlt (Homebrew selbst, Docker Desktop bzw. Node.js/Python, LibreOffice auf Nachfrage), und ruft dann `install.sh` auf. Blockiert macOS den Doppelklick: Rechtsklick → Öffnen.
+- Linux: `sh install.sh`
 - Danach: `start` / `stop` (`.bat` bzw. `.sh`)
 - Frontend: http://localhost:1339 · API: http://localhost:8000
 - Beim ersten Start legt ein Setup-Dialog den ersten Admin und die Klassen an.

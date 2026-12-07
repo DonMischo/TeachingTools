@@ -145,7 +145,7 @@ choose_port() {
 install_docker_macos() {
   log "Docker not found. Installing Docker Desktop for Mac..."
   if command -v brew >/dev/null 2>&1; then
-    brew install --cask docker
+    brew install --cask docker-desktop || brew install --cask docker
     open -a Docker || true
     warn "Docker Desktop installed. Finish its first-run setup, then re-run ./install.sh."
     exit 0
@@ -156,8 +156,8 @@ install_docker_macos() {
 
 # Without Docker: check Node.js + Python instead of Docker
 version_ge() {  # version_ge "3.12.1" 3 11
-  maj=$(echo "$1" | sed -n 's/^[^0-9]*\([0-9]*\)\.\([0-9]*\).*//p')
-  min=$(echo "$1" | sed -n 's/^[^0-9]*\([0-9]*\)\.\([0-9]*\).*//p')
+  maj=$(echo "$1" | sed -n 's/^[^0-9]*\([0-9]*\)\.\([0-9]*\).*/\1/p')
+  min=$(echo "$1" | sed -n 's/^[^0-9]*\([0-9]*\)\.\([0-9]*\).*/\2/p')
   [ -n "$maj" ] && { [ "$maj" -gt "$2" ] || { [ "$maj" -eq "$2" ] && [ "$min" -ge "$3" ]; }; }
 }
 check_native_prereqs() {
@@ -242,6 +242,9 @@ log "Ports — frontend: $APP_PORT · postgres: $DB_PORT · api: $API_PORT"
 # 5. Detect LAN IP (same logic as start.sh)
 HOST_IP=$(ip route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="src") print $(i+1)}' | head -1)
 [ -z "${HOST_IP:-}" ] && HOST_IP=$(hostname -I 2>/dev/null | tr ' ' '\n' | grep '^192\.168\.' | head -1)
+# macOS has neither `ip` nor `hostname -I`: address of the default-route interface
+[ -z "${HOST_IP:-}" ] && [ "$OS" = "Darwin" ] && \
+  HOST_IP=$(ipconfig getifaddr "$(route -n get default 2>/dev/null | awk '/interface:/{print $2}')" 2>/dev/null || true)
 HOST_IP=${HOST_IP:-localhost}
 export HOST_IP
 log "Detected LAN IP: $HOST_IP"
@@ -292,7 +295,7 @@ if [ "$NATIVE" -eq 1 ]; then
   log "Installing launcher packages (bundled PostgreSQL)..."
   npm install --prefix desktop --omit=dev --no-audit --no-fund
   log "Starting TT - Teaching Tools (first start builds the frontend, several minutes)..."
-  ./start.sh
+  sh ./start.sh
   exit 0
 fi
 set_env_var TT_MODE docker
