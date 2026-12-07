@@ -41,7 +41,8 @@ export interface Projekt extends Omit<PixelDaten, "zellen"> {
   zellen: Record<string, Uint8Array[]>;
 }
 
-export const MAX_SEITE = 256;
+/** höchstens so viele Pixel je Seite (Szenen bis 480×270 passen; Figuren sind viel kleiner) */
+export const MAX_SEITE = 512;
 export const MAX_BILDER = 64;
 export const MAX_EBENEN = 16;
 export const MAX_FARBEN = 255;

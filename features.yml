@@ -765,13 +765,13 @@ simulationen:
   - id: pixel
     name: Pixel-Studio
     kann:
-      - Pixelgrafik zeichnen (8×8 bis 256×256) mit fester Palette – Stift mit Pinselgröße 1–32 und Formen (Quadrat, Rund, Raute, Spray, Muster-Texturen und eigene Muster, Spray mit Dichte, Stempel aus der Ablage oder einem PNG; Strg+Mausrad), Radierer, Füllen (zusammenhängend oder überall), Linie, Rechteck, Ellipse (innen in der zweiten Farbe, mit Dither gerastert), Pipette, Auswahl/Lasso (magnetisch an Umrissen)/Zauberstab als Maske (Shift dazu, Alt weg) mit Kopieren/Ausschneiden/Einfügen, Verschieben
+      - Pixelgrafik zeichnen (1 bis 512 Pixel je Seite, frei oder mit Seitenverhältnis, Formatvorschläge von Figur und Kachel bis Konsole und Szene) mit fester Palette – Stift mit Pinselgröße 1–32 und Formen (Quadrat, Rund, Raute, Spray, Muster-Texturen und eigene Muster, Spray mit Dichte, Stempel aus der Ablage oder einem PNG; Strg+Mausrad), Radierer, Füllen (zusammenhängend oder überall), Linie, Rechteck, Ellipse (innen in der zweiten Farbe, mit Dither gerastert), Pipette, Auswahl/Lasso (magnetisch an Umrissen)/Zauberstab als Maske (Shift dazu, Alt weg) mit Kopieren/Ausschneiden/Einfügen, Verschieben
       - Symmetrie-Zeichnen links/rechts und oben/unten, Dither (Schachbrett), Shift für gerade Linien und Quadrate, linke/rechte Maustaste = zwei Farben
       - Palette bearbeiten (Farbe ändern färbt alle Pixel mit), Farben hinzufügen/entfernen/umsortieren, fünf Vorlagen-Paletten mit Umrechnung auf die ähnlichste Farbe
       - Bis 16 Ebenen mit Sichtbarkeit, Deckkraft, Verdoppeln, Umsortieren, Verschmelzen
       - Animation mit bis 64 Bildern, Dauer je Bild, Zwiebelhaut, Vorschau, Tags für Abschnitte (z. B. laufen, springen)
       - Kachelraster und Kachel-3×3-Vorschau für nahtlose Muster
-      - Bildbefehle – Spiegeln, Umriss, Schatten, Farbe ersetzen, Drehen, Leinwandgröße, Skalieren, Bild importieren (auf die Palette abgebildet)
+      - Bildbefehle – Spiegeln, Umriss, Schatten, Farbe ersetzen, Drehen, Leinwandgröße/Format, Skalieren, Bild importieren (auf die Palette abgebildet)
       - Export als PNG, animiertes GIF (eigener Kodierer), Sprite-Sheet mit JSON (Lage, Dauer, Tags) und Projektdatei
       - Bibliothek am Konto mit automatischem Speichern und Vorschaubildern; Lehrkräfte teilen Vorlagen, Schüler·innen bearbeiten Kopien; Gäste speichern über den Sitzungscode
       - "Vorschläge für die Bibliothek: Lernende reichen in einer Sitzung ein eigenes Bild ein (eingefrorene Kopie); nur die Lehrkräfte der Sitzung sehen es, mit jedem Einzelbild aus den echten Daten; erst nach dem Annehmen steht es mit Autorname in der Bibliothek, Ablehnen löscht die Bilddaten"

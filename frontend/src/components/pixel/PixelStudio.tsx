@@ -10,18 +10,18 @@ import { api, type MausZugang, type PixelProjektKurz, type PixelVorschlagKurz } 
 import { useSimZugang } from "@/contexts/SimSitzungContext";
 import { LehrkraftVorschlaege, VorschlagStand } from "./Vorschlaege";
 import { useAuth } from "@/contexts/AuthContext";
-import { ausDaten, neuesProjekt, PALETTEN, zuDaten, type PixelDaten } from "@/lib/pixel/dokument";
+import { ausDaten, MAX_SEITE, neuesProjekt, PALETTEN, zuDaten, type PixelDaten } from "@/lib/pixel/dokument";
 import { gifLesen, gifZuProjekt } from "@/lib/pixel/gifLesen";
 import { BEISPIELE } from "@/lib/pixel/beispiele";
 import { vorschauPng } from "./leinwand";
 import Editor from "./Editor";
 import ImportDialog from "./ImportDialog";
+import { FormatWahl } from "./FormatWahl";
 import { useDialog } from "./Dialog";
 import { SimKopf } from "@/components/SimKopf";
 import { mitLog, useSimStand } from "@/hooks/useSimStand";
 import { leererPixelStand } from "@/lib/pixel/sitzung";
 
-const GROESSEN = [8, 16, 24, 32, 48, 64, 128];
 
 export default function PixelStudio({ action, zugang }: { action?: ReactNode; zugang?: MausZugang }) {
   const { auth } = useAuth();
@@ -127,12 +127,6 @@ function Bibliothek({ action, zugang, oeffne, lehrkraft }: {
           <label className="flex flex-col gap-1 text-sm">Name
             <input className="input" value={neu.name} maxLength={80} onChange={e => setNeu({ ...neu, name: e.target.value })} />
           </label>
-          <label className="flex flex-col gap-1 text-sm">Breite
-            <input className="input w-20" type="number" min={1} max={256} value={neu.breite} onChange={e => setNeu({ ...neu, breite: grenze(+e.target.value) })} />
-          </label>
-          <label className="flex flex-col gap-1 text-sm">Höhe
-            <input className="input w-20" type="number" min={1} max={256} value={neu.hoehe} onChange={e => setNeu({ ...neu, hoehe: grenze(+e.target.value) })} />
-          </label>
           <label className="flex flex-col gap-1 text-sm">Palette
             <select className="input" value={neu.palette} onChange={e => setNeu({ ...neu, palette: e.target.value })}>
               {PALETTEN.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
@@ -140,9 +134,7 @@ function Bibliothek({ action, zugang, oeffne, lehrkraft }: {
           </label>
           <button className="btn-primary" onClick={() => anlegen(zuDaten(neuesProjekt(neu.breite, neu.hoehe, PALETTEN.find(p => p.id === neu.palette)!.farben)), neu.name.trim() || "Ohne Namen")}>Anlegen</button>
         </div>
-        <div className="flex flex-wrap gap-1">
-          {GROESSEN.map(g => <button key={g} className={`chip ${neu.breite === g && neu.hoehe === g ? "chip-on" : ""}`} onClick={() => setNeu({ ...neu, breite: g, hoehe: g })}>{g}×{g}</button>)}
-        </div>
+        <FormatWahl w={neu.breite} h={neu.hoehe} max={MAX_SEITE} setze={(breite, hoehe) => setNeu({ ...neu, breite, hoehe })} />
         <div className="flex flex-wrap gap-3 items-center text-sm border-t border-line pt-3">
           <button className="btn-secondary" onClick={() => datei.current?.click()}>🖼️ Bild importieren …</button>
           <span className="text-muted">Das Bild wird in Originalgröße gelesen. Im Dialog stellst du Raster (große quadratische Bilder: 4×4-Sprite-Sheet mit Tags je Zeile), Bildgröße, Hintergrund und Farbanzahl ein. Animierte GIFs werden direkt mit allen Bildern übernommen.</span>
@@ -238,8 +230,6 @@ function Raster({ liste, oeffnen, loeschen, vorschlagen, unten }: {
 
 /** Schachbrett für durchsichtige Pixel */
 export const SCHACH = { background: "repeating-conic-gradient(#c8c8c8 0% 25%, #f0f0f0 0% 50%) 50% / 16px 16px" };
-
-const grenze = (v: number) => Math.max(1, Math.min(256, Math.round(v) || 1));
 
 export function meldung(e: unknown) {
   const t = e instanceof Error ? e.message : String(e);

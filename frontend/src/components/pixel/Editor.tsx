@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointer
 import { api, type MausZugang } from "@/lib/api";
 import {
   ausDaten, groesse, hexZuRgb, klonen, leereZelle, MAX_BILDER, MAX_EBENEN, MAX_FARBEN, naechsteFarbe, neueId, PALETTEN,
-  zuDaten, zusammensetzen, type Ebene, type PixelDaten, type Projekt,
+  MAX_SEITE, zuDaten, zusammensetzen, type Ebene, type PixelDaten, type Projekt,
 } from "@/lib/pixel/dokument";
 import {
   alleZellen, bildEinfuegen, bildLoeschen, bildVerschieben, ditherAn, drehenProjekt, ebeneVerschmelzen, einsetzen,
@@ -21,7 +21,8 @@ import { farbrampe, neuerModifier, type Modifier } from "@/lib/pixel/modifier";
 import { bereichSchieben, bilderEinfuegen, einbacken, inselnOrdnen, inselnZuBildern, sheetZuBildern } from "@/lib/pixel/befehle";
 import { bildCanvas, bildDateiLesen, dateiname, herunterladen, pngVon, rgbaCanvas, sheetPng, vorschauPng } from "./leinwand";
 import { meldung, SCHACH } from "./PixelStudio";
-import { useDialog } from "./Dialog";
+import { Fenster, useDialog } from "./Dialog";
+import { FormatWahl } from "./FormatWahl";
 import { drehenTeil, KOERPER, STANDARD_VERFORMEN, type Koerper, verformAktiv, verformen, verformNull, type Teil, type VerformOptionen } from "@/lib/pixel/verformen";
 import { ausMaske, ausschnittAuswahl, einrasten, kanten, kantenPixel, kantenWeg, kombinieren, lasso, leeren, zauberstab, zuMaske, type Auswahl } from "@/lib/pixel/auswahl";
 import { MAX_PINSEL, MUSTER, musterWert, PINSEL_FORMEN, pinselPunkte, type Muster, type PinselForm } from "@/lib/pixel/muster";
@@ -1077,7 +1078,16 @@ function BildMenue({ dlg, p, farbe, aendern, zelle, ebene, bild, einpassen, impo
     else p.zellen[ebene][bild] = f(zelle());
   });
   const knopf = (t: string, f: () => void, titel?: string) => <button className="text-left px-2 py-1 rounded hover:bg-surface-hover text-sm" title={titel} onClick={e => { f(); const d = e.currentTarget.closest("details"); if (d) d.open = false; }}>{t}</button>;
-  return (
+  const [format, setFormat] = useState<[number, number] | null>(null);
+  return (<>
+      {format && <Fenster titel="Leinwandgröße" breite="max-w-2xl" schliessen={() => setFormat(null)}>
+        <p className="text-sm text-muted">Der Inhalt bleibt mittig; was über den Rand ragt, wird abgeschnitten.</p>
+        <FormatWahl w={format[0]} h={format[1]} max={MAX_SEITE} setze={(w, h) => setFormat([w, h])} />
+        <div className="flex justify-end gap-2">
+          <button className="btn-secondary" onClick={() => setFormat(null)}>Abbrechen</button>
+          <button className="btn-primary" onClick={() => { const [w, h] = format; setFormat(null); aendern(() => leinwandGroesse(p, w, h)); setTimeout(einpassen, 0); }}>Übernehmen</button>
+        </div>
+      </Fenster>}
     <details className="relative">
       <summary className="btn-secondary list-none cursor-pointer">🛠️ Bild</summary>
       <div className="absolute right-0 z-30 mt-1 w-72 card p-2 flex flex-col shadow-lg max-h-[70vh] overflow-y-auto">
@@ -1118,19 +1128,15 @@ function BildMenue({ dlg, p, farbe, aendern, zelle, ebene, bild, einpassen, impo
         }, "zwei dunklere (Richtung Blau) und zwei hellere Töne (Richtung Gelb) kommen in die Palette")}
         <span className="text-xs text-muted px-2 pt-2">Ganzes Projekt</span>
         {knopf("↻ Um 90° drehen", () => { aendern(() => drehenProjekt(p)); setTimeout(einpassen, 0); })}
-        {knopf("📐 Leinwandgröße …", async () => {
-          const m = await dlg.groesse("Leinwandgröße", p.breite, p.hoehe, "Der Inhalt bleibt mittig; höchstens 256 je Seite.");
-          if (!m) return;
-          aendern(() => leinwandGroesse(p, m[0], m[1])); setTimeout(einpassen, 0);
-        })}
-        {knopf("✖2 Skalieren (doppelt)", () => { if (p.breite * 2 > 256 || p.hoehe * 2 > 256) return melde("Höchstens 256 Pixel je Seite."); aendern(() => skalieren(p, p.breite * 2, p.hoehe * 2)); setTimeout(einpassen, 0); })}
+        {knopf("📐 Leinwandgröße / Format …", () => setFormat([p.breite, p.hoehe]), "frei oder mit Seitenverhältnis, dazu übliche Formate (Konsolen, Bildschirm, Kacheln)")}
+        {knopf("✖2 Skalieren (doppelt)", () => { if (p.breite * 2 > MAX_SEITE || p.hoehe * 2 > MAX_SEITE) return melde(`Höchstens ${MAX_SEITE} Pixel je Seite.`); aendern(() => skalieren(p, p.breite * 2, p.hoehe * 2)); setTimeout(einpassen, 0); })}
         {knopf("½ Skalieren (halb)", () => { if (p.breite < 2 || p.hoehe < 2) return; aendern(() => skalieren(p, Math.floor(p.breite / 2), Math.floor(p.hoehe / 2))); setTimeout(einpassen, 0); })}
         <div className="flex items-center gap-1 px-2 py-1 text-sm">Kachelraster
           {[0, 8, 16, 32].map(k => <button key={k} className={`chip ${p.kachel === k ? "chip-on" : ""}`} onClick={() => aendern(() => { p.kachel = k; })}>{k || "aus"}</button>)}
         </div>
       </div>
     </details>
-  );
+  </>);
 }
 
 function ExportMenue({ p, name, bild, melde }: { p: Projekt; name: string; bild: number; melde?: (text: string) => void }) {

@@ -64,7 +64,7 @@ def _pruefe(daten) -> tuple[int, int, int]:
     if not isinstance(daten, dict):
         raise HTTPException(400, "Ungültiges Projekt")
     b, h, bilder = daten.get("breite"), daten.get("hoehe"), daten.get("bilder")
-    ok = all(isinstance(x, int) and not isinstance(x, bool) and 1 <= x <= 256 for x in (b, h))
+    ok = all(isinstance(x, int) and not isinstance(x, bool) and 1 <= x <= 512 for x in (b, h))
     if not ok or not isinstance(bilder, list) or not 1 <= len(bilder) <= 64:
         raise HTTPException(400, "Ungültige Größe oder Bilderzahl")
     if len(json.dumps(daten)) > MAX_JSON:

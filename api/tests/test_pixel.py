@@ -64,7 +64,9 @@ def test_validierung(client, db, teacher_token):
     tok = _schueler(db)
     client.cookies.clear()
     url = "/api/pixel/projekte"
-    assert client.post(url, json={"name": "x", "daten": _daten(257, 4)}, headers=auth(tok)).status_code == 400
+    assert client.post(url, json={"name": "x", "daten": _daten(513, 4)}, headers=auth(tok)).status_code == 400
+    # Szenen bis 512 je Seite sind erlaubt
+    assert client.post(url, json={"name": "x", "daten": _daten(480, 270)}, headers=auth(tok)).status_code < 300
     assert client.post(url, json={"name": "x", "daten": _daten(4, 4, 65)}, headers=auth(tok)).status_code == 400
     assert client.post(url, json={"name": "x", "daten": {"breite": 4}}, headers=auth(tok)).status_code == 400
     assert client.post(url, json={"name": " ", "daten": _daten()}, headers=auth(tok)).status_code == 400

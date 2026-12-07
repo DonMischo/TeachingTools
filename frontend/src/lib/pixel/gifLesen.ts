@@ -2,7 +2,7 @@
  * Pixel-Studio: animiertes GIF lesen. Liefert jedes Bild fertig zusammengesetzt (mit Durchsichtigkeit,
  * Zeilensprung und den Entsorgungsarten 1–3) samt Dauer — und daraus ein Projekt.
  */
-import { neuesProjekt, type Projekt } from "./dokument";
+import { MAX_SEITE, neuesProjekt, type Projekt } from "./dokument";
 import { aufPalette } from "./befehle";
 
 export interface GifBilder { breite: number; hoehe: number; bilder: { rgba: Uint8ClampedArray; dauer: number }[] }
@@ -99,9 +99,9 @@ export function gifLesen(b: Uint8Array): GifBilder {
   return { breite: W, hoehe: H, bilder };
 }
 
-/** Projekt aus einem GIF (höchstens 256×256 und 64 Bilder; Farben werden zur Palette) */
+/** Projekt aus einem GIF (höchstens MAX_SEITE je Seite und 64 Bilder; Farben werden zur Palette) */
 export function gifZuProjekt(g: GifBilder): Projekt {
-  if (g.breite > 256 || g.hoehe > 256) throw new Error("Das GIF ist größer als 256×256 Pixel.");
+  if (g.breite > MAX_SEITE || g.hoehe > MAX_SEITE) throw new Error(`Das GIF ist größer als ${MAX_SEITE}×${MAX_SEITE} Pixel.`);
   if (!g.bilder.length) throw new Error("Das GIF enthält keine Bilder.");
   const p = neuesProjekt(g.breite, g.hoehe, []);
   const id = p.ebenen[0].id;

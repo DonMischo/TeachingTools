@@ -56,11 +56,14 @@ export const STANDARD_IMPORT: ImportOptionen = {
   farben: 32, palette: null, dither: "aus", tags: SHEET_TAGS, leereWeg: true, dauer: 120,
 };
 
+/** ab dieser Größe gilt ein Bild als Sprite-Sheet (Figuren sind selten größer, auch wenn die Leinwand mehr kann) */
+const SHEET_AB = 256;
+
 /** Startwerte zu einem Bild: große quadratische Bilder gelten als 4×4-Sheet, sonst Felder bis 256 px */
 export function importVorschlag(w: number, h: number): ImportOptionen {
   let spalten = 1, zeilen = 1;
-  if (w === h && w > MAX_SEITE) spalten = zeilen = 4;
-  else { spalten = Math.ceil(w / MAX_SEITE); zeilen = Math.ceil(h / MAX_SEITE); }
+  if (w === h && w > SHEET_AB) spalten = zeilen = 4;
+  else { spalten = Math.ceil(w / SHEET_AB); zeilen = Math.ceil(h / SHEET_AB); }
   const fw = Math.floor(w / spalten), fh = Math.floor(h / zeilen);
   const f = Math.min(1, MAX_SEITE / Math.max(fw, fh));
   return {
