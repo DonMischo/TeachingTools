@@ -10,6 +10,7 @@
  * `zusammensetzen` reichen, um ein Bild zu zeichnen.
  */
 
+import { ankerLesen, bildZusatz, boxenLesen, type Box } from "./boxen";
 import { modifierAnwenden, type Modifier } from "./modifier";
 
 export interface Ebene {
@@ -17,7 +18,13 @@ export interface Ebene {
   /** nicht-destruktive Effekte (Farbe, Umriss), wirken in jedem Bild */
   mods?: Modifier[];
 }
-export interface Bild { dauer: number }
+export interface Bild {
+  dauer: number;
+  /** Hitboxen für Spiele (Körper/Treffer), in Pixeln des Bildes */
+  boxen?: Box[];
+  /** Ankerpunkt (wo das Spiel die Figur platziert) */
+  anker?: [number, number];
+}
 /** benannter Abschnitt der Zeitleiste, z. B. »laufen« = Bilder 2–5 */
 export interface Tag { name: string; von: number; bis: number }
 
@@ -73,7 +80,7 @@ export function neuesProjekt(breite: number, hoehe: number, palette: string[] = 
 
 export function klonen(p: Projekt): Projekt {
   return {
-    ...p, palette: [...p.palette], ebenen: p.ebenen.map(e => ({ ...e, mods: e.mods?.map(m => ({ ...m })) })), bilder: p.bilder.map(b => ({ ...b })),
+    ...p, palette: [...p.palette], ebenen: p.ebenen.map(e => ({ ...e, mods: e.mods?.map(m => ({ ...m })) })), bilder: p.bilder.map(b => ({ dauer: b.dauer, ...bildZusatz(b) })),
     tags: p.tags.map(t => ({ ...t })),
     zellen: Object.fromEntries(Object.entries(p.zellen).map(([k, z]) => [k, z.map(c => c.slice())])),
   };
@@ -119,7 +126,10 @@ export function zuDaten(p: Projekt): PixelDaten {
 /** liest gespeicherte Daten tolerant ein: fehlende Zellen werden leer, zu große Werte gekappt */
 export function ausDaten(d: PixelDaten): Projekt {
   const breite = Math.max(1, Math.min(MAX_SEITE, d.breite | 0)), hoehe = Math.max(1, Math.min(MAX_SEITE, d.hoehe | 0));
-  const bilder = (d.bilder?.length ? d.bilder : [{ dauer: 120 }]).slice(0, MAX_BILDER).map(b => ({ dauer: Math.max(20, b.dauer | 0 || 120) }));
+  const bilder = (d.bilder?.length ? d.bilder : [{ dauer: 120 }]).slice(0, MAX_BILDER).map(b => {
+    const boxen = boxenLesen(b.boxen, breite, hoehe), anker = ankerLesen(b.anker, breite, hoehe);
+    return { dauer: Math.max(20, b.dauer | 0 || 120), ...(boxen ? { boxen } : {}), ...(anker ? { anker } : {}) };
+  });
   const ebenen = (d.ebenen?.length ? d.ebenen : [{ id: neueId(), name: "Ebene 1", sichtbar: true, deckkraft: 1 }]).slice(0, MAX_EBENEN);
   const palette = (d.palette ?? []).slice(0, MAX_FARBEN);
   const p: Projekt = { v: 1, breite, hoehe, palette, ebenen, bilder, tags: d.tags ?? [], kachel: d.kachel ?? 0, zellen: {} };

@@ -2,6 +2,7 @@
  * Pixel-Studio: Zeichenwerkzeuge und Bildbefehle als reine Rechnung auf Zellen (Uint8Array, w × h).
  * Keine Abhängigkeit vom Zeichnen — der Editor ruft sie auf und zeigt das Ergebnis.
  */
+import { bildZusatz, boxenDrehen, boxenSkalieren, boxenVerschieben } from "./boxen";
 import { hexZuRgb, leereZelle, naechsteFarbe, type Projekt } from "./dokument";
 
 export type Punkt = [number, number];
@@ -160,7 +161,9 @@ export function alleZellen(p: Projekt, f: (z: Uint8Array) => Uint8Array) {
 
 export function drehenProjekt(p: Projekt) {
   alleZellen(p, z => drehen90(z, p.breite, p.hoehe));
+  const h0 = p.hoehe;
   [p.breite, p.hoehe] = [p.hoehe, p.breite];
+  boxenDrehen(p, h0);
 }
 
 /** Leinwand vergrößern/verkleinern; anker 0…1 je Achse (0.5 = mittig) */
@@ -175,6 +178,7 @@ export function leinwandGroesse(p: Projekt, nb: number, nh: number, ax = 0.5, ay
     return n;
   });
   p.breite = nb; p.hoehe = nh;
+  boxenVerschieben(p, ox, oy, nb, nh);
 }
 
 /** Bild skalieren (nächster Nachbar) */
@@ -184,7 +188,9 @@ export function skalieren(p: Projekt, nb: number, nh: number) {
     for (let y = 0; y < nh; y++) for (let x = 0; x < nb; x++) n[y * nb + x] = z[Math.floor(y * p.hoehe / nh) * p.breite + Math.floor(x * p.breite / nb)];
     return n;
   });
+  const fx = nb / p.breite, fy = nh / p.hoehe;
   p.breite = nb; p.hoehe = nh;
+  boxenSkalieren(p, fx, fy, nb, nh);
 }
 
 /** Palettenfarbe entfernen: Pixel dieser Farbe werden durchsichtig, höhere Werte rücken nach */
@@ -225,7 +231,7 @@ export function quantisieren(rgba: Uint8ClampedArray | Uint8Array, palette: stri
 
 /** neues Bild (Frame) hinter `nach` einfügen — leer oder als Kopie */
 export function bildEinfuegen(p: Projekt, nach: number, kopie: boolean) {
-  p.bilder.splice(nach + 1, 0, { dauer: p.bilder[nach]?.dauer ?? 120 });
+  p.bilder.splice(nach + 1, 0, { dauer: p.bilder[nach]?.dauer ?? 120, ...(kopie && p.bilder[nach] ? bildZusatz(p.bilder[nach]) : {}) });
   for (const e of p.ebenen) p.zellen[e.id].splice(nach + 1, 0, kopie ? p.zellen[e.id][nach].slice() : leereZelle(p));
   for (const t of p.tags) { if (t.von > nach) t.von++; if (t.bis > nach) t.bis++; }
 }

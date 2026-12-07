@@ -27,6 +27,7 @@ import { Menueleiste, Panel, type Eintrag, type Menue } from "./Menue";
 import { ExportFenster } from "./ExportFenster";
 import { LospecFenster } from "./LospecFenster";
 import { pruefen, type Befund } from "@/lib/pixel/pruefen";
+import { BOX_ARTEN, bildZusatz, boxBei, boxUm, kappen, type BoxArt } from "@/lib/pixel/boxen";
 import { abtoenTabelle, farbUmriss, randAbdunkeln } from "@/lib/pixel/abtoenen";
 import { unterschied, zeitrafferBilder, zeitrafferProjekt, type Schritt } from "@/lib/pixel/zeitraffer";
 import { drehenTeil, KOERPER, STANDARD_VERFORMEN, type Koerper, verformAktiv, verformen, verformNull, type Teil, type VerformOptionen } from "@/lib/pixel/verformen";
@@ -39,7 +40,7 @@ import { MusterEditor } from "./MusterEditor";
 
 type Dlg = ReturnType<typeof useDialog>;
 
-type Werkzeug = "stift" | "radierer" | "abtoenen" | "fuellen" | "linie" | "rechteck" | "ellipse" | "pipette" | "auswahl" | "lasso" | "zauberstab" | "verschieben" | "drehen" | "verformen";
+type Werkzeug = "stift" | "radierer" | "abtoenen" | "fuellen" | "linie" | "rechteck" | "ellipse" | "pipette" | "auswahl" | "lasso" | "zauberstab" | "verschieben" | "drehen" | "verformen" | "box";
 const WERKZEUGE: { id: Werkzeug; icon: string; label: string; taste: string }[] = [
   { id: "stift", icon: "✏️", label: "Stift", taste: "B" },
   { id: "radierer", icon: "🧽", label: "Radierer", taste: "E" },
@@ -55,6 +56,7 @@ const WERKZEUGE: { id: Werkzeug; icon: string; label: string; taste: string }[] 
   { id: "verschieben", icon: "✋", label: "Verschieben", taste: "V" },
   { id: "drehen", icon: "🔄", label: "Drehen", taste: "T" },
   { id: "verformen", icon: "🌀", label: "Verformen", taste: "D" },
+  { id: "box", icon: "🎯", label: "Hitbox und Anker", taste: "H" },
 ];
 const ZOOMS = [1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64];
 /** Rückgängig-Liste: höchstens so viele Pixel insgesamt */
@@ -70,6 +72,7 @@ type Zug =
   | { art: "malen"; letzter: Punkt; wert: number; wert2: number; pfad: Punkt[]; alt: Map<number, number>; stempel?: Punkt }
   | { art: "form"; start: Punkt; ende: Punkt; wert: number; wert2: number }
   | { art: "auswahl"; start: Punkt; modus: AuswahlModus }
+  | { art: "box"; start: Punkt; boxArt: BoxArt }
   | { art: "lasso"; pfad: Punkt[]; modus: AuswahlModus; magnet: Uint8Array | null }
   | { art: "schieben"; start: Punkt; teil: Uint8Array; r: Auswahl; dx: number; dy: number }
   | { art: "pan"; sx: number; sy: number; ox: number; oy: number }
@@ -104,7 +107,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const alleMuster = [...MUSTER, ...eigeneMuster];
   const [ablageVer, setAblageVer] = useState(0);
   const pngStempel = useRef<HTMLInputElement>(null);
-  const [opt, setOpt] = useState({ form: "quadrat" as PinselForm, muster: MUSTER[0].id, pixelgenau: true, spiegelX: false, spiegelY: false, dither: false, magnet: true, groesse: 1, dichte: 25, global: false, raster: true, zwiebel: false, kachel3: false });
+  const [opt, setOpt] = useState({ form: "quadrat" as PinselForm, muster: MUSTER[0].id, pixelgenau: true, spiegelX: false, spiegelY: false, dither: false, magnet: true, groesse: 1, dichte: 25, global: false, raster: true, zwiebel: false, kachel3: false, boxen: false, boxArt: "koerper" as BoxArt | "anker" });
   const [ansicht, setAnsicht] = useState({ zoom: 8, ox: 0, oy: 0 });
   const [abspielen, setAbspielen] = useState(false);
   const [name, setName] = useState(name0);
@@ -291,6 +294,20 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     if (z?.art === "lasso" && z.pfad.length) {
       ameisen(() => { z.pfad.forEach(([x, y], i) => (i ? ctx.lineTo : ctx.moveTo).call(ctx, ox + (x + 0.5) * zoom, oy + (y + 0.5) * zoom)); ctx.closePath(); });
     }
+    // Hitboxen und Anker des aktuellen Bildes
+    if (wz === "box" || opt.boxen) {
+      const bb = q.bilder[bi], zg = z?.art === "box" && zeiger.current ? [{ art: z.boxArt, ...rahmenAus(z.start, zeiger.current) }] : [];
+      for (const x of [...(bb.boxen ?? []), ...zg]) {
+        const f = BOX_ARTEN.find(a => a.id === x.art)!.farbe;
+        ctx.fillStyle = f + "33"; ctx.fillRect(ox + x.x * zoom, oy + x.y * zoom, x.w * zoom, x.h * zoom);
+        ctx.strokeStyle = f; ctx.lineWidth = 2; ctx.strokeRect(ox + x.x * zoom + 1, oy + x.y * zoom + 1, x.w * zoom - 2, x.h * zoom - 2);
+      }
+      if (bb.anker) {
+        const ax = ox + (bb.anker[0] + 0.5) * zoom, ay = oy + (bb.anker[1] + 0.5) * zoom, l = Math.max(6, zoom);
+        ctx.strokeStyle = "#000"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ax - l, ay); ctx.lineTo(ax + l, ay); ctx.moveTo(ax, ay - l); ctx.lineTo(ax, ay + l); ctx.stroke();
+        ctx.strokeStyle = "#facc15"; ctx.lineWidth = 1.5; ctx.stroke();
+      }
+    }
     // Pixel-Prüfung: betroffene Pixel umrahmen
     if (markiert) {
       ctx.strokeStyle = "#ff00d4"; ctx.lineWidth = Math.max(1.5, Math.min(3, zoom / 4));
@@ -454,6 +471,13 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         break;
       case "auswahl":
         zug.current = { art: "auswahl", start: pt, modus: auswahlModus(e) }; zeichne(); break;
+      case "box": {
+        if (!innen(pt)) return;
+        const b = p.bilder[bildOk];
+        if (e.altKey) { const k = boxBei(b.boxen, pt[0], pt[1]); if (k >= 0) aendern(() => { b.boxen!.splice(k, 1); if (!b.boxen!.length) delete b.boxen; }); break; }
+        if (opt.boxArt === "anker") { aendern(() => { b.anker = [pt[0], pt[1]]; }); break; }
+        zug.current = { art: "box", start: pt, boxArt: opt.boxArt }; zeichne(); break;
+      }
       case "lasso": {
         // magnetisch: an Umrisse und Farbgrenzen der aktiven Ebene einrasten
         const magnet = opt.magnet ? kantenPixel(zelle(), p.breite, p.hoehe) : null;
@@ -548,6 +572,10 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       // ein einzelner Klick ohne Shift/Alt hebt die Auswahl auf
       auswahl.current = z.modus === "neu" && !(k && (k.w > 1 || k.h > 1)) ? null : kombinieren(auswahl.current, k, z.modus, q.breite, q.hoehe);
       setAuswahlVer(v => v + 1); zeichne();
+    } else if (z.art === "box" && zeiger.current) {
+      const r = rahmenAus(z.start, zeiger.current), b = kappen({ art: z.boxArt, ...r }, q.breite, q.hoehe), bild = q.bilder[bildOk];
+      if (b) aendern(() => { (bild.boxen ??= []).push(b); if (bild.boxen.length > 16) bild.boxen.shift(); });
+      else zeichne();
     } else if (z.art === "lasso") {
       // magnetisch die Lücke zum Anfang entlang der Kante schließen
       if (z.magnet && z.pfad.length > 2) z.pfad.push(...lassoStueck(z, z.pfad[z.pfad.length - 1], z.pfad[0], false).slice(0, -1));
@@ -798,6 +826,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       "-",
       { text: "Pixelraster", an: opt.raster, tun: () => setOpt(o => ({ ...o, raster: !o.raster })) },
       { text: "🧅 Zwiebelhaut", an: opt.zwiebel, titel: "vorheriges und nächstes Bild durchscheinen lassen", tun: () => setOpt(o => ({ ...o, zwiebel: !o.zwiebel })) },
+      { text: "🎯 Hitboxen und Anker zeigen", an: opt.boxen, titel: "auch außerhalb des Hitbox-Werkzeugs", tun: () => setOpt(o => ({ ...o, boxen: !o.boxen })) },
       { text: "Vorschau als Kachel 3×3", an: opt.kachel3, titel: "passt der Rand nahtlos?", tun: () => setOpt(o => ({ ...o, kachel3: !o.kachel3 })) },
       "-",
       { text: "📷 Referenzbild laden …", titel: "ein Foto oder eine Skizze zum Nachzeichnen unter die Pixel legen (wird nicht gespeichert)", tun: () => referenzEingabe.current?.click() },
@@ -884,6 +913,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
           {(wz === "fuellen" || wz === "zauberstab") && <Haken an={opt.global} setze={v => setOpt({ ...opt, global: v })} titel="alle Pixel dieser Farbe, nicht nur zusammenhängende">überall</Haken>}
           {wz === "lasso" && <Haken an={opt.magnet} setze={v => setOpt({ ...opt, magnet: v })} titel="rastet an Umrissen und Farbgrenzen der aktiven Ebene ein und folgt ihnen">🧲 magnetisch</Haken>}
           {(wz === "auswahl" || wz === "lasso" || wz === "zauberstab") && <span className="text-xs text-muted">Shift: dazu · Alt: weg · Esc: aufheben</span>}
+          {wz === "box" && <BoxFeld p={p} bild={bildOk} art={opt.boxArt} setArt={a => setOpt({ ...opt, boxArt: a })} aendern={aendern} />}
           {(wz === "drehen" || wz === "verformen") && <TrafoFeld wz={wz} t={trafo} setze={setTrafo} an={trafoAn} anwenden={() => trafoAnwenden()} auswahl={!!auswahl.current} bilder={p.bilder.length} bild={bildOk} />}
           <span className="flex-1" />
           <Haken an={opt.spiegelX} setze={v => setOpt({ ...opt, spiegelX: v })} titel="Symmetrie links/rechts">⇆</Haken>
@@ -1044,7 +1074,15 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
           los={(o, alle, dauer) => {
             const art = BEWEGUNGEN.find(b => b.id === o.art)!;
             let n = 0;
-            aendern(() => { n = bewegungEinfuegen(p, bildOk, alle ? p.ebenen.map(e => e.id) : [ebeneOk], o, dauer, art.label.toLowerCase()); });
+            aendern(() => {
+              n = bewegungEinfuegen(p, bildOk, alle ? p.ebenen.map(e => e.id) : [ebeneOk], o, dauer, art.label.toLowerCase());
+              // Waffe auf eigener Ebene: in jedem Bild des Schwungs eine Trefferbox um die Waffe
+              if (WAFFEN.includes(o.art) && !alle && p.ebenen.length > 1) for (let k = bildOk; k < bildOk + n; k++) {
+                const b = boxUm(p.zellen[ebeneOk][k], p.breite, p.hoehe, "treffer"), bb = p.bilder[k];
+                bb.boxen = [...(bb.boxen ?? []).filter(x => x.art !== "treffer"), ...(b ? [b] : [])];
+                if (!bb.boxen.length) delete bb.boxen;
+              }
+            });
             setBereich([bildOk, bildOk + n - 1]); setAbspielen(true); setBewegungOffen(false);
           }} />
       </Fenster>}
@@ -1100,6 +1138,22 @@ const TASTEN_HILFE = [
 ];
 
 // ---- Hilfen
+
+/** Werkzeugoptionen Hitbox: Art (Körper, Treffer, Anker), Übernehmen aus dem vorigen Bild, auf alle Bilder */
+function BoxFeld({ p, bild, art, setArt, aendern }: { p: Projekt; bild: number; art: BoxArt | "anker"; setArt: (a: BoxArt | "anker") => void; aendern: (f: () => void) => void }) {
+  const b = p.bilder[bild];
+  return <>
+    <div className="flex gap-0.5" role="group" aria-label="Art">
+      {BOX_ARTEN.map(a => <button key={a.id} title={a.text} aria-pressed={art === a.id} className={`chip py-0 ${art === a.id ? "chip-on" : ""}`} onClick={() => setArt(a.id)}>
+        <span className="inline-block w-2.5 h-2.5 rounded-sm mr-1" style={{ background: a.farbe }} />{a.label}</button>)}
+      <button title="Ankerpunkt: wo das Spiel die Figur hinstellt, meist zwischen den Füßen" aria-pressed={art === "anker"} className={`chip py-0 ${art === "anker" ? "chip-on" : ""}`} onClick={() => setArt("anker")}>✛ Anker</button>
+    </div>
+    <span className="text-xs text-muted">{art === "anker" ? "Klick setzt den Anker" : "Ziehen legt eine Box an"} · Alt+Klick löscht eine Box · {b.boxen?.length ?? 0} Boxen</span>
+    <button className="chip py-0" disabled={bild === 0} title="Boxen und Anker des vorigen Bildes übernehmen" onClick={() => aendern(() => { const z = bildZusatz(p.bilder[bild - 1]); delete b.boxen; delete b.anker; Object.assign(b, z); })}>⇢ vom vorigen</button>
+    <button className="chip py-0" title="Boxen und Anker dieses Bildes in alle Bilder kopieren" onClick={() => aendern(() => { for (const x of p.bilder) if (x !== b) { delete x.boxen; delete x.anker; Object.assign(x, bildZusatz(b)); } })}>⇉ auf alle Bilder</button>
+    <button className="chip py-0" disabled={!b.boxen && !b.anker} title="Boxen und Anker dieses Bildes löschen" onClick={() => aendern(() => { delete b.boxen; delete b.anker; })}>🗑</button>
+  </>;
+}
 
 interface Referenz { bild: HTMLImageElement; deckkraft: number; oben: boolean; skala: number; dx: number; dy: number; sichtbar: boolean }
 

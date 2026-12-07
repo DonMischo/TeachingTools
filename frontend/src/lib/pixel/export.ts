@@ -2,6 +2,7 @@
  * Pixel-Studio: Ausgabe als GIF (eigener Kodierer, LZW) und Sprite-Sheet-Aufteilung.
  * Das PNG entsteht im Browser über ein Canvas (siehe components/pixel/leinwand.ts).
  */
+import { bildZusatz } from "./boxen";
 import { hexZuRgb, zusammensetzenIndex, type Projekt } from "./dokument";
 
 /** LZW-Kodierung nach GIF-Art: Codes variabler Breite, als Unterblöcke ≤ 255 Byte */
@@ -81,6 +82,7 @@ export function gif(p: Projekt, zoom = 1, von = 0, bis = p.bilder.length - 1): U
 /** Lage der Bilder in einem Sprite-Sheet (Raster mit `spalten` Spalten) plus Beschreibung als JSON */
 export function spriteSheet(p: Projekt, spalten = p.bilder.length) {
   const s = Math.max(1, Math.min(spalten, p.bilder.length)), zeilen = Math.ceil(p.bilder.length / s);
-  const bilder = p.bilder.map((b, k) => ({ x: (k % s) * p.breite, y: Math.floor(k / s) * p.hoehe, w: p.breite, h: p.hoehe, dauer: b.dauer }));
+  // Hitboxen und Anker relativ zum Bild
+  const bilder = p.bilder.map((b, k) => ({ x: (k % s) * p.breite, y: Math.floor(k / s) * p.hoehe, w: p.breite, h: p.hoehe, dauer: b.dauer, ...bildZusatz(b) }));
   return { breite: s * p.breite, hoehe: zeilen * p.hoehe, bilder, tags: p.tags.map(t => ({ ...t })) };
 }

@@ -45,7 +45,11 @@ export function sheetPng(p: Projekt, spalten: number, zoom = 1): { png: string; 
     ctx.imageSmoothingEnabled = false;
     s.bilder.forEach((b, k) => ctx.drawImage(bildCanvas(p, k), b.x * zoom, b.y * zoom, b.w * zoom, b.h * zoom));
   }
-  const json = { ...s, breite: s.breite * zoom, hoehe: s.hoehe * zoom, bilder: s.bilder.map(b => ({ ...b, x: b.x * zoom, y: b.y * zoom, w: b.w * zoom, h: b.h * zoom })) };
+  const json = { ...s, breite: s.breite * zoom, hoehe: s.hoehe * zoom, bilder: s.bilder.map(b => ({
+    ...b, x: b.x * zoom, y: b.y * zoom, w: b.w * zoom, h: b.h * zoom,
+    ...(b.boxen ? { boxen: b.boxen.map(x => ({ ...x, x: x.x * zoom, y: x.y * zoom, w: x.w * zoom, h: x.h * zoom })) } : {}),
+    ...(b.anker ? { anker: [b.anker[0] * zoom + Math.floor(zoom / 2), b.anker[1] * zoom + Math.floor(zoom / 2)] } : {}),
+  })) };
   return { png: c.toDataURL("image/png"), json: JSON.stringify(json, null, 1) };
 }
 
