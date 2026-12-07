@@ -11,7 +11,7 @@ import {
   zuDaten, zusammensetzen, type Ebene, type PixelDaten, type Projekt,
 } from "@/lib/pixel/dokument";
 import {
-  alleZellen, ausschnitt, bildEinfuegen, bildLoeschen, bildVerschieben, ditherAn, drehenProjekt, ebeneVerschmelzen, einsetzen,
+  alleZellen, bildEinfuegen, bildLoeschen, bildVerschieben, ditherAn, drehenProjekt, ebeneVerschmelzen, einsetzen,
   ellipse, farbeEntfernen, farbenTauschen, fuellen, leinwandGroesse, linie, rechteck, schatten, setze,
   skalieren, spiegelnH, spiegelnV, spiegelpunkte, umfaerben, umriss, verschieben, type Punkt,
 } from "@/lib/pixel/werkzeuge";
@@ -22,12 +22,13 @@ import { bereichSchieben, bilderEinfuegen, einbacken, inselnOrdnen, inselnZuBild
 import { bildCanvas, dateiname, herunterladen, pngVon, rgbaCanvas, sheetPng, vorschauPng } from "./leinwand";
 import { meldung, SCHACH } from "./PixelStudio";
 import { useDialog } from "./Dialog";
+import { ausMaske, ausschnittAuswahl, kanten, kombinieren, lasso, leeren, zauberstab, zuMaske, type Auswahl } from "@/lib/pixel/auswahl";
 import { MAX_PINSEL, MUSTER, musterWert, PINSEL_FORMEN, pinselPunkte, type PinselForm } from "@/lib/pixel/muster";
 import ImportDialog from "./ImportDialog";
 
 type Dlg = ReturnType<typeof useDialog>;
 
-type Werkzeug = "stift" | "radierer" | "fuellen" | "linie" | "rechteck" | "ellipse" | "pipette" | "auswahl" | "verschieben";
+type Werkzeug = "stift" | "radierer" | "fuellen" | "linie" | "rechteck" | "ellipse" | "pipette" | "auswahl" | "lasso" | "zauberstab" | "verschieben";
 const WERKZEUGE: { id: Werkzeug; icon: string; label: string; taste: string }[] = [
   { id: "stift", icon: "✏️", label: "Stift", taste: "B" },
   { id: "radierer", icon: "🧽", label: "Radierer", taste: "E" },
@@ -37,6 +38,8 @@ const WERKZEUGE: { id: Werkzeug; icon: string; label: string; taste: string }[] 
   { id: "ellipse", icon: "⭕", label: "Ellipse", taste: "O" },
   { id: "pipette", icon: "💧", label: "Pipette", taste: "I" },
   { id: "auswahl", icon: "⬚", label: "Auswahl", taste: "M" },
+  { id: "lasso", icon: "➰", label: "Lasso", taste: "Q" },
+  { id: "zauberstab", icon: "🪄", label: "Zauberstab", taste: "W" },
   { id: "verschieben", icon: "✋", label: "Verschieben", taste: "V" },
 ];
 const ZOOMS = [1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64];
@@ -44,11 +47,13 @@ const ZOOMS = [1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64];
 const UNDO_PIXEL = 24_000_000;
 
 interface Rahmen { x: number; y: number; w: number; h: number }
+type AuswahlModus = "neu" | "dazu" | "weg";
 type Zug =
   | { art: "malen"; letzter: Punkt; wert: number; wert2: number; pfad: Punkt[]; alt: Map<number, number>; stempel?: Punkt }
   | { art: "form"; start: Punkt; ende: Punkt; wert: number }
-  | { art: "auswahl"; start: Punkt }
-  | { art: "schieben"; start: Punkt; teil: Uint8Array; r: Rahmen; dx: number; dy: number }
+  | { art: "auswahl"; start: Punkt; modus: AuswahlModus }
+  | { art: "lasso"; pfad: Punkt[]; modus: AuswahlModus }
+  | { art: "schieben"; start: Punkt; teil: Uint8Array; r: Auswahl; dx: number; dy: number }
   | { art: "pan"; sx: number; sy: number; ox: number; oy: number };
 
 export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurLesen, lehrkraft, zugang, zurueck, kopieren, gespeichert, melde }: {
@@ -78,7 +83,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const [fehler, setFehler] = useState("");
   const [, setAuswahlVer] = useState(0);
   const undo = useRef<Projekt[]>([]), redo = useRef<Projekt[]>([]);
-  const auswahl = useRef<Rahmen | null>(null);
+  const auswahl = useRef<Auswahl | null>(null);
   const ablage = useRef<{ teil: Uint8Array; w: number; h: number } | null>(null);
   const zug = useRef<Zug | null>(null);
   const zeiger = useRef<Punkt | null>(null);
@@ -191,12 +196,25 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     }
     ctx.strokeStyle = "rgba(0,0,0,0.35)"; ctx.lineWidth = 1; ctx.strokeRect(ox - 0.5, oy - 0.5, bw + 1, bh + 1);
     // Auswahl
-    const a = z?.art === "auswahl" && zeiger.current ? rahmenAus(z.start, zeiger.current) : auswahl.current;
-    if (a) {
-      const sx = z?.art === "schieben" ? z.dx : 0, sy = z?.art === "schieben" ? z.dy : 0;
-      ctx.setLineDash([4, 3]); ctx.strokeStyle = "#000"; ctx.strokeRect(ox + (a.x + sx) * zoom + 0.5, oy + (a.y + sy) * zoom + 0.5, a.w * zoom - 1, a.h * zoom - 1);
-      ctx.strokeStyle = "#fff"; ctx.lineDashOffset = 3; ctx.strokeRect(ox + (a.x + sx) * zoom + 0.5, oy + (a.y + sy) * zoom + 0.5, a.w * zoom - 1, a.h * zoom - 1);
+    // Auswahl: »Ameisen« an den Kanten der Maske; beim Ziehen das neue Rechteck bzw. der Lasso-Pfad
+    const ameisen = (pfad: () => void) => {
+      ctx.lineWidth = 1; ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = "#000"; ctx.beginPath(); pfad(); ctx.stroke();
+      ctx.strokeStyle = "#fff"; ctx.lineDashOffset = 3; ctx.beginPath(); pfad(); ctx.stroke();
       ctx.setLineDash([]); ctx.lineDashOffset = 0;
+    };
+    const a = auswahl.current;
+    if (a && !(z?.art === "auswahl" && z.modus === "neu") && !(z?.art === "lasso" && z.modus === "neu")) {
+      const sx = z?.art === "schieben" ? z.dx : 0, sy = z?.art === "schieben" ? z.dy : 0;
+      const k = kanten(a);
+      ameisen(() => { for (const [x0, y0, x1, y1] of k) { ctx.moveTo(ox + (x0 + sx) * zoom + 0.5, oy + (y0 + sy) * zoom + 0.5); ctx.lineTo(ox + (x1 + sx) * zoom + 0.5, oy + (y1 + sy) * zoom + 0.5); } });
+    }
+    if (z?.art === "auswahl" && zeiger.current) {
+      const r = rahmenAus(z.start, zeiger.current);
+      ameisen(() => ctx.rect(ox + r.x * zoom + 0.5, oy + r.y * zoom + 0.5, r.w * zoom - 1, r.h * zoom - 1));
+    }
+    if (z?.art === "lasso" && z.pfad.length) {
+      ameisen(() => { z.pfad.forEach(([x, y], i) => (i ? ctx.lineTo : ctx.moveTo).call(ctx, ox + (x + 0.5) * zoom, oy + (y + 0.5) * zoom)); ctx.closePath(); });
     }
     // Zeiger: Pinselumriss
     const zp = zeiger.current;
@@ -236,7 +254,8 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       for (const [a, b] of spiegelpunkte(pt, q.breite, q.hoehe, opt.spiegelX, opt.spiegelY)) {
         if (a < 0 || b < 0 || a >= q.breite || b >= q.hoehe || (opt.dither && !ditherAn(a, b))) continue;
         let v = wert;
-        if (m) { const mv = musterWert(m, a, b); if (!mv) continue; v = mv === 1 ? wert : wert2; }
+        // Muster: »b« mit durchsichtiger zweiter Farbe lässt den Pixel stehen (außer beim Radieren)
+        if (m) { const mv = musterWert(m, a, b); if (!mv || (mv === 2 && !wert2 && wert)) continue; v = mv === 1 ? wert : wert2; }
         const i = b * q.breite + a;
         if (alt && !alt.has(i)) alt.set(i, z[i]);
         z[i] = v;
@@ -317,12 +336,18 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         if (innen(pt)) nimmFarbe(pt, slot);
         break;
       case "auswahl":
-        auswahl.current = null; zug.current = { art: "auswahl", start: pt }; zeichne(); break;
+        zug.current = { art: "auswahl", start: pt, modus: auswahlModus(e) }; zeichne(); break;
+      case "lasso":
+        zug.current = { art: "lasso", pfad: [pt], modus: auswahlModus(e) }; zeichne(); break;
+      case "zauberstab":
+        if (!innen(pt)) return;
+        auswahl.current = kombinieren(auswahl.current, zauberstab(zelle(), p.breite, p.hoehe, pt[0], pt[1], opt.global), auswahlModus(e), p.breite, p.hoehe);
+        setAuswahlVer(v => v + 1); zeichne(); break;
       case "verschieben": {
-        const r = auswahl.current ?? { x: 0, y: 0, w: p.breite, h: p.hoehe };
+        const r: Auswahl = auswahl.current ?? { x: 0, y: 0, w: p.breite, h: p.hoehe };
         merke();
-        const teil = ausschnitt(zelle(), p.breite, r.x, r.y, r.w, r.h);
-        for (let y = r.y; y < r.y + r.h; y++) zelle().fill(0, y * p.breite + r.x, y * p.breite + r.x + r.w);
+        const teil = ausschnittAuswahl(zelle(), p.breite, r);
+        leeren(zelle(), p.breite, r);
         zug.current = { art: "schieben", start: pt, teil, r, dx: 0, dy: 0 };
         zeichne(); break;
       }
@@ -350,6 +375,10 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     }
     if (z.art === "form") { z.ende = e.shiftKey ? gerade(z.start, pt, wz === "linie") : pt; zeichne(); return; }
     if (z.art === "schieben") { z.dx = pt[0] - z.start[0]; z.dy = pt[1] - z.start[1]; zeichne(); return; }
+    if (z.art === "lasso") {
+      const l = z.pfad[z.pfad.length - 1];
+      if (l[0] !== pt[0] || l[1] !== pt[1]) z.pfad.push(...linie(l[0], l[1], pt[0], pt[1]).slice(1));
+    }
     zeichne();
   }
 
@@ -365,11 +394,16 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       neu();
     } else if (z.art === "auswahl" && zeiger.current) {
       const r = rahmenAus(z.start, zeiger.current), k = schneide(r, q);
-      auswahl.current = k && (k.w > 1 || k.h > 1) ? k : null;
+      // ein einzelner Klick ohne Shift/Alt hebt die Auswahl auf
+      auswahl.current = z.modus === "neu" && !(k && (k.w > 1 || k.h > 1)) ? null : kombinieren(auswahl.current, k, z.modus, q.breite, q.hoehe);
+      setAuswahlVer(v => v + 1); zeichne();
+    } else if (z.art === "lasso") {
+      auswahl.current = z.modus === "neu" && z.pfad.length < 3 ? null : kombinieren(auswahl.current, lasso(z.pfad, q.breite, q.hoehe), z.modus, q.breite, q.hoehe);
       setAuswahlVer(v => v + 1); zeichne();
     } else if (z.art === "schieben") {
       einsetzen(zelle(), q.breite, q.hoehe, z.teil, z.r.w, z.r.h, z.r.x + z.dx, z.r.y + z.dy);
-      if (auswahl.current) auswahl.current = { ...auswahl.current, x: auswahl.current.x + z.dx, y: auswahl.current.y + z.dy };
+      // die Maske wandert mit (ragt sie hinaus, bleibt nur der sichtbare Teil)
+      if (auswahl.current) auswahl.current = innerhalb({ ...auswahl.current, x: auswahl.current.x + z.dx, y: auswahl.current.y + z.dy }, q);
       neu();
     } else if (z.art === "malen") neu();
   }
@@ -406,9 +440,9 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   // ---- Befehle
   const aendern = (f: () => void) => { if (nurLesen) return; merke(); f(); neu(); };
   const kopiereAuswahl = (ausschneiden: boolean) => {
-    const r = auswahl.current ?? { x: 0, y: 0, w: p.breite, h: p.hoehe };
-    ablage.current = { teil: ausschnitt(zelle(), p.breite, r.x, r.y, r.w, r.h), w: r.w, h: r.h };
-    if (ausschneiden) aendern(() => { for (let y = r.y; y < r.y + r.h; y++) zelle().fill(0, y * p.breite + r.x, y * p.breite + r.x + r.w); });
+    const r: Auswahl = auswahl.current ?? { x: 0, y: 0, w: p.breite, h: p.hoehe };
+    ablage.current = { teil: ausschnittAuswahl(zelle(), p.breite, r), w: r.w, h: r.h };
+    if (ausschneiden) aendern(() => leeren(zelle(), p.breite, r));
   };
   const einfuegen = () => {
     const a = ablage.current;
@@ -421,7 +455,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const auswahlLeeren = () => {
     const r = auswahl.current;
     if (!r) return;
-    aendern(() => { for (let y = r.y; y < r.y + r.h; y++) zelle().fill(0, y * p.breite + r.x, y * p.breite + r.x + r.w); });
+    aendern(() => leeren(zelle(), p.breite, r));
   };
 
   // ---- Tasten
@@ -555,7 +589,8 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
               </>}
               {wz === "stift" && opt.groesse === 1 && <Haken an={opt.pixelgenau} setze={v => setOpt({ ...opt, pixelgenau: v })} titel="Striche ohne dicke Ecken: an Knicken bleibt kein zusätzliches Pixel stehen">◢ pixelgenau</Haken>}
               {(wz === "rechteck" || wz === "ellipse") && <Haken an={opt.gefuellt} setze={v => setOpt({ ...opt, gefuellt: v })}>gefüllt</Haken>}
-              {wz === "fuellen" && <Haken an={opt.global} setze={v => setOpt({ ...opt, global: v })} titel="alle Pixel dieser Farbe, nicht nur zusammenhängende">überall</Haken>}
+              {(wz === "fuellen" || wz === "zauberstab") && <Haken an={opt.global} setze={v => setOpt({ ...opt, global: v })} titel="alle Pixel dieser Farbe, nicht nur zusammenhängende">überall</Haken>}
+              {(wz === "auswahl" || wz === "lasso" || wz === "zauberstab") && <span className="text-xs text-muted">Shift: dazu · Alt: weg · Esc: aufheben</span>}
               <Haken an={opt.spiegelX} setze={v => setOpt({ ...opt, spiegelX: v })} titel="Symmetrie links/rechts">⇆ spiegeln</Haken>
               <Haken an={opt.spiegelY} setze={v => setOpt({ ...opt, spiegelY: v })} titel="Symmetrie oben/unten">⇅ spiegeln</Haken>
               <Haken an={opt.dither} setze={v => setOpt({ ...opt, dither: v })} titel="nur jedes zweite Pixel (Schachbrett) – für Verläufe">▚ Dither</Haken>
@@ -719,6 +754,9 @@ function gerade(a: Punkt, b: Punkt, linieArt: boolean): Punkt {
   const w = Math.atan2(dy, dx), s = Math.round(w / (Math.PI / 4)) * (Math.PI / 4), l = Math.hypot(dx, dy);
   return [a[0] + Math.round(Math.cos(s) * l), a[1] + Math.round(Math.sin(s) * l)];
 }
+const auswahlModus = (e: { shiftKey: boolean; altKey: boolean }): AuswahlModus => (e.altKey ? "weg" : e.shiftKey ? "dazu" : "neu");
+/** Auswahl auf die Leinwand zuschneiden (null, wenn nichts übrig bleibt) */
+const innerhalb = (a: Auswahl, q: Projekt) => ausMaske(zuMaske(a, q.breite, q.hoehe), q.breite, q.hoehe);
 const rahmenAus = (a: Punkt, b: Punkt): Rahmen => ({ x: Math.min(a[0], b[0]), y: Math.min(a[1], b[1]), w: Math.abs(a[0] - b[0]) + 1, h: Math.abs(a[1] - b[1]) + 1 });
 function schneide(r: Rahmen, q: Projekt): Rahmen | null {
   const x = Math.max(0, r.x), y = Math.max(0, r.y), x2 = Math.min(q.breite, r.x + r.w), y2 = Math.min(q.hoehe, r.y + r.h);
