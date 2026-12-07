@@ -10,6 +10,7 @@ import Prozent from "@/components/prozent/Prozent";
 import Stellenwert from "@/components/stellenwert/Stellenwert";
 import Groessen from "@/components/groessen/Groessen";
 import { SIM_STATIONEN } from "@/components/exitgame/SimStation";
+import PlayAlong from "@/components/playalong/PlayAlong";
 
 describe("Simulationen mit fester Vorgabe (TaskCrawler-Stationen)", () => {
   it("Funktionen: Term fest, keine Vorlagen", () => {
@@ -74,9 +75,16 @@ describe("Simulationen mit fester Vorgabe (TaskCrawler-Stationen)", () => {
 
   it("Kreis, Körper und die übrigen Sims sind als Station anwählbar", () => {
     for (const s of ["kreis", "koerper", "groessen", "rechenzeichen", "prozent", "trigonometrie", "stellenwert", "farbmodelle",
-      "markieren", "pcbau", "algo", "stromkreis", "diagramme", "baum", "klikk", "medien", "leviathan", "kikompass", "atommodelle"]) {
+      "markieren", "pcbau", "algo", "stromkreis", "diagramme", "baum", "klikk", "medien", "leviathan", "kikompass", "atommodelle", "playalong"]) {
       expect(SIM_STATIONEN[s], s).toBeTruthy();
     }
+  });
+
+  it("Play-Along: festes Stück öffnet nur das Üben, ohne Stückwahl", () => {
+    render(<PlayAlong vorgabe={{ stueck: "ode" }} />);
+    expect(screen.getByText(/Übe »Ode an die Freude«/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Stücke/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: "Bruder Jakob (Boomwhacker)" })).not.toBeInTheDocument();
   });
 
   it("fester Reiter blendet die Reiterleiste aus, ohne Vorgabe bleibt sie", () => {

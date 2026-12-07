@@ -7,6 +7,7 @@
 import type { ExitGameSim } from "@/lib/api";
 import { Feld } from "./felder";
 import { EPOCHEN, MEDIEN } from "@/lib/medien/medien";
+import { EINGEBAUT } from "@/lib/playalong/stuecke";
 
 export type Katalog = {
   ansichten: Record<string, string>;
@@ -55,6 +56,20 @@ export function SimFelder({ sim, katalog, onChange }: { sim?: ExitGameSim; katal
                   {MEDIEN.filter(m => m.epoche === ep.id).map(m => <option key={m.id} value={m.id}>{m.icon} {m.name} ({m.jahrText})</option>)}
                 </optgroup>
               ))}
+            </select>
+          </Feld>
+        );
+        // Play-Along: Stück aus den eingebauten wählen
+        if (sim.tool === "playalong" && k === "stueck") return (
+          <Feld key={k} label="Stück" hint="Lernende üben genau dieses Stück.">
+            <select className="input text-sm" value={alsText(sim.config?.stueck)}
+              onChange={e => {
+                const config = { ...sim.config };
+                if (e.target.value) config.stueck = e.target.value; else delete config.stueck;
+                onChange({ ...sim, config });
+              }}>
+              <option value="">— frei wählbar —</option>
+              {EINGEBAUT.map(s => <option key={s.id} value={s.id}>{s.stueck.titel}</option>)}
             </select>
           </Feld>
         );

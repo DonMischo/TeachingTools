@@ -79,6 +79,7 @@ export const SIM_STATIONEN: Record<string, { name: string; icon: string; Kompone
   baum: { name: "Baumleben", icon: "🌳", Komponente: laden(() => import("@/components/baum/Baumleben")) },
   klikk: { name: "Klikk", icon: "📱", Komponente: laden(() => import("@/components/klikk/Klikk")) },
   medien: { name: "Geschichte der Medien", icon: "📜", Komponente: laden(() => import("@/components/medien/Medien").then(m => ({ default: (p: { vorgabe?: Vorgabe }) => <MedienMitRaum Medien={m.default} {...p} /> }))) },
+  playalong: { name: "Play-Along", icon: "🥁", Komponente: laden(() => import("@/components/playalong/PlayAlong")) },
   leviathan: { name: "Leviathan", icon: "🐋", Komponente: laden(() => import("@/components/leviathan/Leviathan")) },
   // Stand nur im Browser, unter eigenem Schlüssel — die Station hängt an keiner Sitzung.
   kikompass: { name: "KI-Kompass", icon: "🧭", Komponente: laden(() => import("@/components/kikompass/KiKompass").then(m => ({ default: (p: { vorgabe?: Vorgabe }) => <m.default konto={false} speicherSchluessel="taskcrawler" {...p} /> }))) },

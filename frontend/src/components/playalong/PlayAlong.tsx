@@ -5,6 +5,8 @@
  * Lehrkraft: Bühne (Beamer + Ton), Stücke (Sammlung + Editor), Üben.
  * Lernende mit Sitzung: die eigene Stimme auf dem Gerät (Spieler.tsx).
  * Lernende ohne Sitzung: Üben mit den eingebauten Stücken.
+ * Als Station in anderen Werkzeugen (TaskCrawler, Caputh, Fragmente):
+ * `vorgabe.stueck` = Id eines eingebauten Stücks → nur Üben mit genau diesem.
  */
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -29,8 +31,19 @@ const REITER: { id: Reiter; name: string }[] = [
   { id: "ueben", name: "🎯 Üben" },
 ];
 
-export default function PlayAlong({ action, wahl, lehrkraft }: { action?: ReactNode; wahl?: SitzungWahl; lehrkraft: boolean }) {
+export default function PlayAlong({ action, wahl, lehrkraft = false, vorgabe }: {
+  action?: ReactNode; wahl?: SitzungWahl; lehrkraft?: boolean; vorgabe?: Record<string, unknown>;
+}) {
   const zugang = useSimZugang();
+  const fest = EINGEBAUT.find(e => e.id === vorgabe?.stueck);
+  if (fest) {
+    return (
+      <div className="flex flex-col gap-4 p-4 sm:p-6 max-w-seite mx-auto w-full">
+        <SimKopf titel="🥁 Play-Along" action={action}>Übe »{fest.stueck.titel}«: Stimme wählen, mittippen, langsamer wenn nötig.</SimKopf>
+        <Ueben bibliothek={[{ key: fest.id, titel: fest.stueck.titel, stueck: fest.stueck, quelle: "Eingebaut" }]} />
+      </div>
+    );
+  }
   if (!lehrkraft && zugang) {
     return (
       <div className="flex flex-col gap-3 p-4 sm:p-6 max-w-seite mx-auto w-full">
