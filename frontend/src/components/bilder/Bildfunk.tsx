@@ -10,13 +10,18 @@ import {
   MISSIONEN, PACKEN, QUALITAETEN, SEITE, bestloesung, funkantwort, funken, sterne as sterneVon, szene,
   type Funkspruch, type Mission, type Wahl,
 } from "@/lib/bilder/bildfunk";
-import { FARBTIEFEN } from "@/lib/bilder/raster";
+import { FARBTIEFEN, speicherBytes } from "@/lib/bilder/raster";
 import { useSimMelden } from "@/hooks/useSimStand";
 import { RasterBild } from "./bildLaden";
 import { personSchluessel } from "@/lib/person";
+import { diplomPdf } from "./bilderPdf";
 
 const SPEICHER = "hp_bildfunk_sterne";
 const BYTE_JE_SEKUNDE = 400; // Pixis Funkgeschwindigkeit (für die Animation)
+/** Größenleiste: rechts das Originalbild, links der kleinste mögliche Funkspruch, dazwischen Zehnerstufen. */
+const ORIGINAL = speicherBytes(SEITE, SEITE, 24), KLEINSTE = speicherBytes(16, 16, 1);
+const MARKEN: [number, string][] = [[100, "100 B"], [1000, "1 KB"], [10000, "10 KB"]];
+const lage = (n: number) => Math.min(100, (100 * Math.log(Math.max(1, n / KLEINSTE))) / Math.log(ORIGINAL / KLEINSTE));
 
 function ladeSterne(): Record<string, number> {
   try { return JSON.parse(localStorage.getItem(personSchluessel(SPEICHER)) ?? "{}"); } catch { return {}; }
@@ -65,18 +70,28 @@ export default function Bildfunk() {
           </button>
         ))}
       </div>
-      {summe === MISSIONEN.length * 3 && <Diplom summe={summe} />}
+      {summe === MISSIONEN.length * 3 && <Diplom sterne={sterne} />}
     </div>
   );
 }
 
-function Diplom({ summe }: { summe: number }) {
+function Diplom({ sterne }: { sterne: Record<string, number> }) {
+  const [name, setName] = useState("");
+  const [laedt, setLaedt] = useState(false);
+  const summe = MISSIONEN.reduce((a, m) => a + (sterne[m.id] ?? 0), 0);
+  const laden = async () => {
+    setLaedt(true);
+    try { await diplomPdf(name, MISSIONEN.map(m => ({ titel: m.titel, sterne: sterne[m.id] ?? 0 }))); } finally { setLaedt(false); }
+  };
   return (
     <div className="card p-6 text-center flex flex-col items-center gap-2 border-accent">
       <div className="text-5xl">🏅</div>
       <div className="text-2xl font-black">Funk-Diplom: Profi-Funker·in von Pixelon</div>
       <p className="text-sm text-muted">Alle {summe} Sterne! Du weißt, wie Auflösung, Farbtiefe, Lauflänge und JPG zusammenspielen.</p>
-      <button className="btn-secondary" onClick={() => window.print()}>🖨️ Drucken</button>
+      <div className="flex flex-wrap items-center justify-center gap-2 mt-1">
+        <input className="input w-56" value={name} onChange={e => setName(e.target.value)} placeholder="Dein Name fürs Diplom" aria-label="Name fürs Diplom" maxLength={40} />
+        <button className="btn-primary" disabled={laedt} onClick={laden}>{laedt ? "…" : "📄 Diplom als PDF"}</button>
+      </div>
     </div>
   );
 }
@@ -109,7 +124,7 @@ function MissionAnsicht({ m, best, zurueck, weiter, geschafft, gesamt }: {
       const p = Math.min(1, (t - t0) / dauer);
       setFortschritt(p);
       if (p < 1) { raf.current = requestAnimationFrame(schritt); return; }
-      const n = sterneVon(m, f);
+      const n = sterneVon(m, wahl, f);
       setErgebnis({ f, n, text: funkantwort(m, wahl, f) });
       setPhase("ergebnis");
       setVersuche(v => v + 1);
@@ -123,7 +138,8 @@ function MissionAnsicht({ m, best, zurueck, weiter, geschafft, gesamt }: {
     raf.current = requestAnimationFrame(schritt);
   };
 
-  const anteil = Math.min(1.5, f.bytes / m.budget);
+  const prozent = (n: number) => (100 * n) / ORIGINAL;
+  const deProzent = (n: number) => prozent(n).toLocaleString("de-DE", { maximumFractionDigits: prozent(n) < 10 ? 1 : 0 });
   const bitstrom = useMemo(() => (f.werte ?? []).slice(0, 400).map(v => (v & 0xffff).toString(2).padStart(wahl.bit === 24 ? 8 : wahl.bit, "0")).join(""), [f, wahl.bit]);
   const z = 256 / SEITE;
 
@@ -193,9 +209,19 @@ function MissionAnsicht({ m, best, zurueck, weiter, geschafft, gesamt }: {
               <span>🔋 Funkgröße: <b className="font-mono">{f.bytes.toLocaleString("de-DE")} Byte</b>{wahl.packen !== "ohne" && <span className="text-muted"> (ungepackt {f.roh.toLocaleString("de-DE")})</span>}</span>
               <span className="text-muted">Budget {m.budget.toLocaleString("de-DE")} Byte</span>
             </div>
-            <div className="h-4 rounded-full bg-surface-hover overflow-hidden relative" role="meter" aria-valuenow={f.bytes} aria-valuemax={m.budget} aria-label="Funkgröße">
-              <div className={`h-full ${f.bytes <= m.budget ? "bg-ok" : "bg-bad"}`} style={{ width: `${(Math.min(1, anteil) * 100) / 1.0}%` }} />
+            <div className="h-4 rounded-full bg-surface-hover overflow-hidden relative" role="meter" aria-valuenow={f.bytes} aria-valuemin={KLEINSTE} aria-valuemax={ORIGINAL}
+              aria-label="Funkgröße im Vergleich zum Originalbild" title="Ganz rechts = das Originalbild; von Strich zu Strich zehnmal so viele Byte">
+              <div className={`h-full ${f.bytes <= m.budget ? "bg-ok" : "bg-bad"}`} style={{ width: `${Math.max(1.5, lage(f.bytes))}%` }} />
+              {MARKEN.map(([n]) => <span key={n} className="absolute top-0 bottom-0 w-px bg-fg/25" style={{ left: `${lage(n)}%` }} aria-hidden />)}
+              <div className="absolute -top-0.5 -bottom-0.5 w-1 rounded bg-fg" style={{ left: `calc(${lage(m.budget)}% - 2px)` }} title={`Budget ${m.budget} Byte`} aria-hidden />
             </div>
+            <div className="relative h-4 text-[10px] text-muted font-mono">
+              {MARKEN.map(([n, t]) => <span key={n} className="absolute -translate-x-1/2" style={{ left: `${lage(n)}%` }}>{t}</span>)}
+              <span className="absolute right-0">Original</span>
+            </div>
+            <p className="text-xs text-muted">
+              <b className="text-fg">{deProzent(f.bytes)} %</b> vom Originalbild ({SEITE} × {SEITE} Pixel, 24 Bit = {ORIGINAL.toLocaleString("de-DE")} Byte) · ▮ = Budget ({deProzent(m.budget)} %) · von Strich zu Strich zehnmal so viel
+            </p>
             <p className="text-xs text-muted font-mono">
               {wahl.packen === "jpg" ? `JPG schätzt die Größe aus den übrigen Kachel-Anteilen.`
                 : `${wahl.aufloesung} · ${wahl.aufloesung} Pixel × ${wahl.bit} Bit ÷ 8 = ${f.roh.toLocaleString("de-DE")} Byte${wahl.packen === "lauf" ? " → mit Lauflänge " + f.bytes.toLocaleString("de-DE") + " Byte" : ""}`}

@@ -22,7 +22,7 @@ export default function Aufloesung() {
   const setRastern = (x: boolean) => setWahl(w => ({ ...w, rastern: x }));
   const quelle = useBild(bildId);
   const bild = useMemo(() => quelle ? farbtiefe(skalieren(quelle, a, a), bit, rastern).bild : null, [quelle, a, bit, rastern]);
-  const bytes = speicherBytes(a, a, bit), max = speicherBytes(512, 512, 24);
+  const bytes = speicherBytes(a, a, bit);
   const pal = palette(bit);
 
   return (
@@ -83,9 +83,7 @@ export default function Aufloesung() {
               {de(a * a)} Pixel × {bit} Bit = {de(a * a * bit)} Bit<br />
               {de(a * a * bit)} Bit ÷ 8 = <b className="text-accent">{de(bytes)} Byte</b> {bytes >= 1024 && <>≈ {formatBytes(bytes)}</>}
             </div>
-            <div className="h-3 rounded-full bg-surface-hover overflow-hidden" title="im Vergleich zu 512 × 512 mit 24 Bit">
-              <div className="h-full bg-accent" style={{ width: `${Math.max(0.5, (100 * bytes) / max)}%` }} />
-            </div>
+            <SpeicherLeiste bytes={bytes} />
             <p className="text-xs text-muted">
               Zum Vergleich: Eine Seite Text hat etwa 2 000 Zeichen = 2 000 Byte. Dieses Bild braucht so viel Platz wie
               {" "}{bytes / 2000 < 1 ? "weniger als eine Seite" : `${de(Math.round(bytes / 2000))} Seiten`} Text. 1 KB = 1 024 Byte.
@@ -96,6 +94,31 @@ export default function Aufloesung() {
 
       <GroessenTabelle a={a} bit={bit} setze={(x, b) => { setA(x); setBit(b); }} />
       <Rechenaufgabe />
+    </div>
+  );
+}
+
+/**
+ * Leiste mit Zehnerstufen (logarithmisch): Linear wäre alles unter 128 × 128 ein Strich am linken Rand,
+ * so rückt jede Stufe Auflösung (× 4) und jede Stufe Farbtiefe sichtbar weiter.
+ */
+const LEISTE_MIN = speicherBytes(8, 8, 1), LEISTE_MAX = speicherBytes(512, 512, 24);
+const MARKEN: [number, string][] = [[10, "10 B"], [100, "100 B"], [1000, "1 KB"], [10000, "10 KB"], [100000, "100 KB"]];
+const lage = (n: number) => (100 * Math.log(n / LEISTE_MIN)) / Math.log(LEISTE_MAX / LEISTE_MIN);
+
+function SpeicherLeiste({ bytes }: { bytes: number }) {
+  return (
+    <div className="flex flex-col gap-0.5">
+      <div className="h-3 rounded-full bg-surface-hover overflow-hidden relative" role="meter" aria-valuenow={bytes} aria-valuemin={LEISTE_MIN} aria-valuemax={LEISTE_MAX}
+        aria-label="Speicherbedarf" title="Jeder Strich ist zehnmal so viel wie der davor">
+        <div className="h-full bg-accent" style={{ width: `${Math.max(1.5, lage(bytes))}%` }} />
+        {MARKEN.map(([n]) => <span key={n} className="absolute top-0 bottom-0 w-px bg-fg/30" style={{ left: `${lage(n)}%` }} />)}
+      </div>
+      <div className="relative h-4 text-[10px] text-muted font-mono">
+        {MARKEN.map(([n, t]) => <span key={n} className="absolute -translate-x-1/2" style={{ left: `${lage(n)}%` }}>{t}</span>)}
+        <span className="absolute right-0">768 KB</span>
+      </div>
+      <p className="text-[11px] text-muted">Von Strich zu Strich: zehnmal so viel Speicher.</p>
     </div>
   );
 }

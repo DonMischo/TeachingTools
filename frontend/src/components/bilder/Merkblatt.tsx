@@ -1,8 +1,10 @@
 "use client";
-/** Blatt »Merkblatt«: das Wichtigste zu digitalen Bildern auf einer Seite, mit Sprung ins passende Blatt und Druckknopf. */
+/** Blatt »Merkblatt«: das Wichtigste zu digitalen Bildern auf einer Seite, mit Sprung ins passende Blatt und PDF zum Herunterladen. */
+import { useState } from "react";
 import type { Blatt } from "./DigitaleBilder";
+import { merkblattPdf } from "./bilderPdf";
 
-const ABSCHNITTE: { titel: string; blatt: Blatt; punkte: string[] }[] = [
+export const ABSCHNITTE: { titel: string; blatt: Blatt; punkte: string[] }[] = [
   { titel: "🔲 Pixel und Bits", blatt: "pixel", punkte: [
     "Eine Rastergrafik ist ein Gitter aus Pixeln. Jedes Pixel hat genau eine Farbe.",
     "Der Computer speichert jede Farbe als Zahl — und jede Zahl als Bits (0 und 1).",
@@ -36,18 +38,22 @@ const ABSCHNITTE: { titel: string; blatt: Blatt; punkte: string[] }[] = [
   ] },
 ];
 
-const BEGRIFFE: [string, string][] = [
+export const BEGRIFFE: [string, string][] = [
   ["Pixel", "kleinster Bildpunkt mit genau einer Farbe"], ["Bit / Byte", "0 oder 1 / 8 Bit"], ["Auflösung", "Breite × Höhe in Pixeln"],
   ["Farbtiefe", "Bit je Pixel"], ["Codierung", "Vorschrift, wie aus Daten Information wird"], ["Kompression", "Daten packen, damit die Datei kleiner wird"],
   ["Rastergrafik", "Bild aus Pixeln (BMP, PNG, JPG, GIF)"], ["Vektorgrafik", "Bild aus Formen (SVG)"],
 ];
 
 export default function Merkblatt({ geheZu }: { geheZu: (b: Blatt) => void }) {
+  const [laedt, setLaedt] = useState(false);
   return (
     <div className="flex flex-col gap-4 merkblatt">
       <div className="flex flex-wrap items-center gap-3 print:hidden">
         <p className="text-sm text-muted flex-1">Das Wichtigste auf einen Blick. Ein Klick auf eine Überschrift öffnet das passende Blatt.</p>
-        <button className="btn-secondary" onClick={() => window.print()}>🖨️ Drucken</button>
+        <button className="btn-secondary" disabled={laedt}
+          onClick={async () => { setLaedt(true); try { await merkblattPdf(ABSCHNITTE, BEGRIFFE); } finally { setLaedt(false); } }}>
+          {laedt ? "…" : "📄 Als PDF herunterladen"}
+        </button>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {ABSCHNITTE.map(a => (

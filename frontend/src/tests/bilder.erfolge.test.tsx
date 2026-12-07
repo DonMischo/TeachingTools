@@ -49,8 +49,8 @@ describe("Rechnung", () => {
 describe("in der Sim", () => {
   it("das Startblatt zählt, Rundgang poppt nach allen acht Blättern auf", () => {
     render(<DigitaleBilder />);
-    expect(lade().gesehen.blatt).toEqual(["pixel"]);
-    for (const n of [/Farben/, /Auflösung/, /Codieren/, /Formate/, /Bearbeiten/, /Bildfunk/, /Merkblatt/])
+    expect(lade().gesehen.blatt).toEqual(["aufloesung"]);
+    for (const n of [/Farben/, /Pixel & Bits/, /Codieren/, /Formate/, /Bearbeiten/, /Bildfunk/, /Merkblatt/])
       fireEvent.click(screen.getAllByRole("button", { name: n })[0]);
     expect(lade().gesehen.blatt).toHaveLength(8);
     expect(screen.getByText("Erfolg erreicht")).toBeTruthy();

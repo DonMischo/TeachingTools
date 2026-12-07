@@ -181,7 +181,7 @@ export const MISSIONEN: Mission[] = [
       { name: "rechter Kristall", x: 102, y: 62, w: 4, h: 30, soll: "Blau" },
       { name: "Höhlenwand", x: 40, y: 8, w: 48, h: 20, soll: "Höhle" },
     ],
-    budget: 1000, frei: { aufloesung: AUFLOESUNGEN, bit: ALLE_BIT, packen: ["ohne"] },
+    budget: 1100, frei: { aufloesung: AUFLOESUNGEN, bit: ALLE_BIT, packen: ["ohne"] },
     neu: "Farbtiefe: Wie viele Bit hat ein Pixel?",
     lehre: "Mehr Bit je Pixel = mehr Farben. Mit 2 Bit gibt es nur Grau — Rot und Blau sehen dann gleich aus.",
   },
@@ -199,7 +199,7 @@ export const MISSIONEN: Mission[] = [
       { name: "E: Balken", x: 38, y: 70, w: 10, h: 2, soll: "Schrift" },
       { name: "freie Tafel", x: 40, y: 96, w: 20, h: 20, soll: "Tafel" },
     ],
-    budget: 700, frei: { aufloesung: AUFLOESUNGEN, bit: ALLE_BIT, packen: ["ohne"] },
+    budget: 1100, frei: { aufloesung: AUFLOESUNGEN, bit: ALLE_BIT, packen: ["ohne"] },
     lehre: "Schrift braucht genug Pixel, aber keine Farben: 2 Farben reichen. Auflösung vor Farbtiefe!",
   },
   {
@@ -230,7 +230,7 @@ export const MISSIONEN: Mission[] = [
       { name: "Platte 4", x: 80, y: 104, w: 4, h: 4, soll: "Hell" },
       { name: "blauer Himmel", x: 20, y: 8, w: 30, h: 20, soll: "Himmel" },
     ],
-    budget: 600, frei: { aufloesung: AUFLOESUNGEN, bit: ALLE_BIT, packen: ["ohne", "lauf"] },
+    budget: 1100, frei: { aufloesung: AUFLOESUNGEN, bit: ALLE_BIT, packen: ["ohne", "lauf"] },
     lehre: "Lauflänge hilft nicht immer: Wechselt die Farbe ständig, wird die Datei sogar größer! Und der blaue Himmel braucht Farbe — in Grau wird er so dunkel wie die Platten.",
   },
   {
@@ -354,11 +354,41 @@ export function bestloesung(m: Mission): { wahl: Wahl; bytes: number } | null {
   return best;
 }
 
-/** 0 = nicht geschafft, 1 = erkannt und im Budget, 2 = höchstens 1,5 × Bestlösung, 3 = höchstens 1,1 ×. */
-export function sterne(m: Mission, f: Funkspruch): number {
+/**
+ * Schritte zwischen zwei Einstellungen am Funkpult: je Stufe Auflösung, Farbtiefe und JPG-Qualität einer,
+ * anderes Packverfahren einer. Ein Schritt bei der Auflösung vervierfacht die Bytes — darum zählt für ⭐⭐
+ * die Wahl und nicht nur die Größe.
+ */
+export function schritte(a: Wahl, b: Wahl): number {
+  const stufe = <T,>(liste: readonly T[], x: T, y: T) => Math.abs(liste.indexOf(x) - liste.indexOf(y));
+  let n = stufe(AUFLOESUNGEN, a.aufloesung, b.aufloesung) + (a.packen === b.packen ? 0 : 1);
+  if (a.packen === "jpg" && b.packen === "jpg") n += stufe(QUALITAETEN, a.qualitaet, b.qualitaet);
+  else if (a.packen !== "jpg" && b.packen !== "jpg") n += stufe(ALLE_BIT, a.bit, b.bit);
+  return n;
+}
+
+/** Alle erkannten Einstellungen, die höchstens 1,1 × so groß sind wie die Bestlösung (die ⭐⭐⭐-Lösungen). */
+const spitzeCache = new Map<string, Wahl[]>();
+export function spitzenloesungen(m: Mission): Wahl[] {
+  let s = spitzeCache.get(m.id);
+  if (!s) {
+    const b = bestloesung(m)?.bytes ?? 0;
+    s = kombinationen(m).filter(w => { const f = funken(m, w); return f.erkannt && f.bytes <= b * 1.1; });
+    spitzeCache.set(m.id, s);
+  }
+  return s;
+}
+
+/**
+ * 0 = nicht geschafft (nicht erkannt oder über dem Budget), 3 = höchstens 1,1 × Bestlösung,
+ * 2 = höchstens 1,5 × Bestlösung oder nur einen Schritt neben einer ⭐⭐⭐-Lösung, sonst 1.
+ */
+export function sterne(m: Mission, w: Wahl, f: Funkspruch): number {
   if (!f.erkannt || f.bytes > m.budget) return 0;
   const b = bestloesung(m)?.bytes ?? f.bytes;
-  return f.bytes <= b * 1.1 ? 3 : f.bytes <= b * 1.5 ? 2 : 1;
+  if (f.bytes <= b * 1.1) return 3;
+  if (f.bytes <= b * 1.5 || spitzenloesungen(m).some(s => schritte(s, w) <= 1)) return 2;
+  return 1;
 }
 
 /** Was die Bodenstation sagt — mit echter Ursache: Wir probieren aus, was geholfen hätte. */

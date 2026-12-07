@@ -72,7 +72,7 @@ describe("Bildfunk: jede Mission ist lösbar und lehrt, was sie verspricht", () 
   it("Kristalle: 32 × 32 mit 4 Bit ist die Bestlösung, bei 16 × 16 verschwimmen die Kristalle", () => {
     const m = mission("kristalle");
     expect(bestloesung(m)!.wahl).toMatchObject({ aufloesung: 32, bit: 4 });
-    for (const bit of [4, 8, 24] as const) expect(sterne(m, funken(m, wahl(16, bit))), `16 × 16, ${bit} Bit`).toBeLessThanOrEqual(2);
+    for (const bit of [4, 8, 24] as const) expect(sterne(m, wahl(16, bit), funken(m, wahl(16, bit))), `16 × 16, ${bit} Bit`).toBeLessThanOrEqual(2);
   });
 
   it("Inschrift: 32 × 32 ist unlesbar, 64 × 64 mit 1 Bit reicht", () => {
@@ -106,8 +106,19 @@ describe("Bildfunk: jede Mission ist lösbar und lehrt, was sie verspricht", () 
 
   it("Sterne: Bestlösung = 3, zu groß = 0", () => {
     const m = mission("landung");
-    expect(sterne(m, funken(m, bestloesung(m)!.wahl))).toBe(3);
-    expect(sterne(m, funken(m, wahl(128, 1)))).toBe(0);
+    expect(sterne(m, bestloesung(m)!.wahl, funken(m, bestloesung(m)!.wahl))).toBe(3);
+    expect(sterne(m, wahl(128, 1), funken(m, wahl(128, 1)))).toBe(0);
+  });
+
+  it("Sterne: einen Schritt neben der Bestlösung gibt es ⭐⭐, auch wenn die Datei viel größer ist", () => {
+    const m = mission("landung");
+    expect(bestloesung(m)!.wahl.aufloesung).toBe(32);
+    const f = funken(m, wahl(64, 1));
+    expect(f.bytes).toBeGreaterThan(bestloesung(m)!.bytes * 1.5); // 4-fach: früher nur ⭐
+    expect(sterne(m, wahl(64, 1), f)).toBe(2);
+    const k = mission("kristalle"); // Bestlösung 32 × 32, 4 Bit: 8 Bit ist einen Schritt daneben und passt ins Budget
+    expect(sterne(k, wahl(32, 8), funken(k, wahl(32, 8)))).toBe(2);
+    expect(sterne(k, wahl(64, 4), funken(k, wahl(64, 4)))).toBe(0); // viermal so groß: über dem Budget
   });
 });
 

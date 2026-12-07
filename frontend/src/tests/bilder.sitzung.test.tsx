@@ -15,7 +15,7 @@ const letzte = () => stand.mock.calls.filter(c => c[1]).at(-1)!;
 
 describe("Digitale Bilder in der Sitzung", () => {
   it("eigenes PBM-Bild zählt als Aufgabe und steht im Verlauf", () => {
-    render(<DigitaleBilder />);
+    render(<DigitaleBilder start="pixel" />);
     fireEvent.change(screen.getByLabelText("Bilddatei als Text"), { target: { value: "P1\n2 2\n1 0\n0 1\n" } });
     const [zugang, daten, aktuell] = letzte();
     expect(zugang).toEqual({ code: "BILD1", token: null });

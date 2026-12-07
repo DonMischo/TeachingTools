@@ -27,9 +27,9 @@ import { loest, sieht } from "@/lib/bilder/erfolge";
 import { useGemerkt, usePerson } from "@/hooks/useGemerkt";
 
 export const BLAETTER = [
-  { id: "pixel", icon: "🔲", label: "Pixel & Bits", lp: "Kl. 5/6 · Information und Daten an Rastergrafiken, Binärsystem" },
-  { id: "farben", icon: "🎨", label: "Farben", lp: "Kl. 5/6 · Aufbau des RGB-Farbmodells" },
   { id: "aufloesung", icon: "📐", label: "Auflösung & Farbtiefe", lp: "Kl. 5/6 · Auflösung, Farbtiefe und Speicherbedarf" },
+  { id: "farben", icon: "🎨", label: "Farben", lp: "Kl. 5/6 · Aufbau des RGB-Farbmodells" },
+  { id: "pixel", icon: "🔲", label: "Pixel & Bits", lp: "Kl. 5/6 · Information und Daten an Rastergrafiken, Binärsystem" },
   { id: "codieren", icon: "🔢", label: "Codieren", lp: "Kl. 5/6 · Bilder nach Codierungsvorschrift in Bitfolgen überführen und umgekehrt" },
   { id: "formate", icon: "💾", label: "Formate & Packen", lp: "Kl. 5/6 · Dateitypen an der Endung erkennen · Kl. 7/8 · Dateiformate, Codierung, Datenkompression" },
   { id: "bearbeiten", icon: "🛠️", label: "Bearbeiten", lp: "Kl. 5/6 · Werkzeuge zur Bearbeitung von Rastergrafiken; manipulierte Bilder erkennen (DB)" },
@@ -55,8 +55,8 @@ function Sim({ action, vorgabe, start }: Props) {
   const festesBlatt: Blatt | null = !fest ? null
     : (ALT_PIXEL as readonly string[]).includes(fest) ? "pixel"
     : (ALT_FARBE as readonly string[]).includes(fest) ? "farben" : fest as Blatt;
-  const [gemerkt, setBlatt] = useGemerkt<string>("hp_bilder_blatt", start ?? "pixel");
-  const blatt: Blatt = festesBlatt ?? (BLAETTER.some(b => b.id === gemerkt) ? gemerkt as Blatt : "pixel");
+  const [gemerkt, setBlatt] = useGemerkt<string>("hp_bilder_blatt", start ?? "aufloesung");
+  const blatt: Blatt = festesBlatt ?? (BLAETTER.some(b => b.id === gemerkt) ? gemerkt as Blatt : "aufloesung");
   // Weiterleitungen (/simulationen/farbmodelle → ?blatt=farben) und Lesezeichen auf ein Blatt
   useEffect(() => {
     if (festesBlatt || start) return;
