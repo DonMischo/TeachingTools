@@ -773,6 +773,7 @@ simulationen:
       - Animation mit bis 64 Bildern, Dauer je Bild, Zwiebelhaut, Vorschau, Tags für Abschnitte (z. B. laufen, springen)
       - Kachelraster und Kachel-3×3-Vorschau für nahtlose Muster
       - Pixel-Prüfung – findet Einzelpixel, unruhige Treppen (Jaggies), Banding, Kissen-Schattierung und fast gleiche Farben im aktuellen Bild und markiert die Pixel auf der Leinwand
+      - Zeitraffer (jede Änderung seit dem Öffnen abspielen, als GIF speichern) und Referenzbild zum Nachzeichnen (Deckkraft, Größe, Lage, unter oder über den Pixeln)
       - Bildbefehle – Spiegeln, Umriss, Schatten, Farbe ersetzen, Drehen, Leinwandgröße/Format, Skalieren, Bild importieren (auf die Palette abgebildet)
       - Export als PNG, animiertes GIF (eigener Kodierer), Sprite-Sheet mit JSON (Lage, Dauer, Tags) und Projektdatei
       - Bibliothek am Konto mit automatischem Speichern und Vorschaubildern; Lehrkräfte teilen Vorlagen, Schüler·innen bearbeiten Kopien; Gäste speichern über den Sitzungscode

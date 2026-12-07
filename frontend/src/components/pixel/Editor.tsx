@@ -25,6 +25,7 @@ import { Fenster, useDialog } from "./Dialog";
 import { FormatWahl } from "./FormatWahl";
 import { Menueleiste, Panel, type Eintrag, type Menue } from "./Menue";
 import { pruefen, type Befund } from "@/lib/pixel/pruefen";
+import { unterschied, zeitrafferBilder, zeitrafferProjekt, type Schritt } from "@/lib/pixel/zeitraffer";
 import { drehenTeil, KOERPER, STANDARD_VERFORMEN, type Koerper, verformAktiv, verformen, verformNull, type Teil, type VerformOptionen } from "@/lib/pixel/verformen";
 import { ausMaske, ausschnittAuswahl, einrasten, kanten, kantenPixel, kantenWeg, kombinieren, lasso, leeren, zauberstab, zuMaske, type Auswahl } from "@/lib/pixel/auswahl";
 import { MAX_PINSEL, MUSTER, musterWert, PINSEL_FORMEN, pinselPunkte, type Muster, type PinselForm } from "@/lib/pixel/muster";
@@ -54,6 +55,8 @@ const WERKZEUGE: { id: Werkzeug; icon: string; label: string; taste: string }[] 
 const ZOOMS = [1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64];
 /** Rückgängig-Liste: höchstens so viele Pixel insgesamt */
 const UNDO_PIXEL = 24_000_000;
+/** größere Projekte (Pixel × Bilder × Ebenen) zeichnen keinen Zeitraffer auf */
+const ZEITRAFFER_MAX = 8_000_000;
 /** Fangradius des magnetischen Lassos in Pixeln */
 const MAGNET = 3;
 
@@ -135,15 +138,31 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const bildOk = Math.min(bild, p.bilder.length - 1);
   const zelle = () => p.zellen[ebeneOk][bildOk];
 
+  // Zeitraffer: jede Änderung als Unterschied zum Stand davor (nur in dieser Sitzung, nicht bei sehr großen Projekten)
+  const zr = useRef<{ start: Projekt; letzter: Projekt; schritte: Schritt[]; aus: boolean } | null>(null);
+  if (!zr.current) zr.current = { start: klonen(p), letzter: klonen(p), schritte: [], aus: groesse(p) > ZEITRAFFER_MAX };
+  const aufnehmen = useCallback(() => {
+    const z = zr.current!;
+    if (z.aus) return;
+    const s = unterschied(z.letzter, pRef.current);
+    if (s) { z.schritte.push(s); z.letzter = klonen(pRef.current); }
+  }, []);
+  const [zeitraffer, setZeitraffer] = useState<ReturnType<typeof zeitrafferBilder> | null>(null);
+  // Referenzbild (Foto oder Skizze) unter oder über den Pixeln, wird nicht gespeichert
+  const [referenz, setReferenz] = useState<Referenz | null>(null);
+  const referenzEingabe = useRef<HTMLInputElement>(null);
+
   /** vor jeder Änderung: Kopie auf die Rückgängig-Liste */
   const merke = useCallback(() => {
+    aufnehmen();
     undo.current.push(klonen(pRef.current));
     let summe = undo.current.reduce((a, q) => a + groesse(q), 0);
     while (undo.current.length > 1 && summe > UNDO_PIXEL) summe -= groesse(undo.current.shift()!);
     redo.current = [];
     setStatus("ungespeichert");
-  }, []);
+  }, [aufnehmen]);
   const rueckgaengig = useCallback((vor: boolean) => {
+    aufnehmen();
     const von = vor ? redo.current : undo.current, nach = vor ? undo.current : redo.current;
     const q = von.pop();
     if (!q) return;
@@ -151,7 +170,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     pRef.current = q;
     setStatus("ungespeichert");
     neu();
-  }, [neu]);
+  }, [neu, aufnehmen]);
 
   // ---- Speichern (verzögert, nach jeder Änderung)
   useEffect(() => {
@@ -198,6 +217,16 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       ctx.fillRect(ox + x * kz, oy + y * kz, kz, kz);
     }
     ctx.restore();
+    const refZeichnen = () => {
+      if (!referenz?.sichtbar) return;
+      const f = Math.min(bw / referenz.bild.naturalWidth, bh / referenz.bild.naturalHeight) * referenz.skala / 100;
+      const rw = referenz.bild.naturalWidth * f, rh = referenz.bild.naturalHeight * f;
+      ctx.save(); ctx.globalAlpha = referenz.deckkraft / 100; ctx.imageSmoothingEnabled = true;
+      ctx.beginPath(); ctx.rect(ox, oy, bw, bh); ctx.clip();
+      ctx.drawImage(referenz.bild, ox + (bw - rw) / 2 + referenz.dx * bw / 100, oy + (bh - rh) / 2 + referenz.dy * bh / 100, rw, rh);
+      ctx.restore();
+    };
+    if (!referenz?.oben) refZeichnen();
     ctx.imageSmoothingEnabled = false;
     const bi = Math.min(bild, q.bilder.length - 1);
     if (opt.zwiebel) {
@@ -219,6 +248,8 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       ctx.drawImage(rgbaCanvas(zusammensetzen(q, bi), q.breite, q.hoehe), ox, oy, bw, bh);
       q.zellen[eid][bi] = echt;
     } else ctx.drawImage(rgbaCanvas(zusammensetzen(q, bi), q.breite, q.hoehe), ox, oy, bw, bh);
+    if (referenz?.oben) refZeichnen();
+    ctx.imageSmoothingEnabled = false;
     // Raster
     if (opt.raster && zoom >= 6) {
       ctx.strokeStyle = "rgba(0,0,0,0.12)"; ctx.lineWidth = 1; ctx.beginPath();
@@ -273,7 +304,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       } else for (const [x, y] of pinselPunkte(zp[0], zp[1], opt.groesse, opt.form === "spray" || opt.form === "stempel" ? "rund" : opt.form)) ctx.strokeRect(ox + x * zoom + 0.5, oy + y * zoom + 0.5, zoom - 1, zoom - 1);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps -- trafoVorschau liest dieselben Werte (trafo, wz)
-  }, [ansicht, bild, ebene, opt, wz, nurLesen, trafo, ver, auswahlVer, markiert]);
+  }, [ansicht, bild, ebene, opt, wz, nurLesen, trafo, ver, auswahlVer, markiert, referenz]);
   useEffect(() => { zeichne(); }, [zeichne, ver]);
   useEffect(() => {
     const b = box.current;
@@ -746,6 +777,9 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       { text: "Pixelraster", an: opt.raster, tun: () => setOpt(o => ({ ...o, raster: !o.raster })) },
       { text: "🧅 Zwiebelhaut", an: opt.zwiebel, titel: "vorheriges und nächstes Bild durchscheinen lassen", tun: () => setOpt(o => ({ ...o, zwiebel: !o.zwiebel })) },
       { text: "Vorschau als Kachel 3×3", an: opt.kachel3, titel: "passt der Rand nahtlos?", tun: () => setOpt(o => ({ ...o, kachel3: !o.kachel3 })) },
+      "-",
+      { text: "📷 Referenzbild laden …", titel: "ein Foto oder eine Skizze zum Nachzeichnen unter die Pixel legen (wird nicht gespeichert)", tun: () => referenzEingabe.current?.click() },
+      { text: "📷 Referenzbild zeigen", aus: !referenz, an: !!referenz?.sichtbar, tun: () => setReferenz(r => r && { ...r, sichtbar: !r.sichtbar }) },
       { kopf: "Kachelraster" },
       ...[0, 8, 16, 32].map(k => ({ text: k ? `${k}×${k}` : "aus", an: p.kachel === k, tun: () => { if (nurLesen) { p.kachel = k; neu(); } else aendern(() => { p.kachel = k; }); } })),
       "-",
@@ -766,6 +800,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       ] as Eintrag[] : []),
     ] },
     { titel: "Extras", eintraege: [
+      { text: "⏱️ Zeitraffer …", titel: "spielt ab, wie das Bild entstanden ist (seit dem Öffnen); als GIF speicherbar", aus: zr.current.aus, tun: () => { aufnehmen(); setZeitraffer(zeitrafferBilder(zr.current!.start, zr.current!.schritte)); } },
       { text: "🔍 Pixel-Prüfung", titel: "sucht typische Fehler im aktuellen Bild: Einzelpixel, unruhige Treppen, Banding, Kissen-Schattierung, ähnliche Farben", tun: pruefenJetzt },
     ] },
     { titel: "Hilfe", eintraege: [{ text: "⌨️ Tasten und Maus …", tun: () => setHilfe(true) }] },
@@ -859,6 +894,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
               onPointerDown={runter} onPointerMove={bewegen} onPointerUp={hoch} onPointerCancel={hoch}
               onPointerLeave={() => { if (!zug.current) { zeiger.current = null; zeichne(); } }}
               onContextMenu={e => e.preventDefault()} onWheel={rad} />
+            {referenz && <ReferenzLeiste r={referenz} setze={setReferenz} />}
             {pruefung && <PruefFeld befunde={pruefung} marke={pruefMarke} setMarke={setPruefMarke} neu={pruefenJetzt} zu={() => setPruefung(null)} />}
             {fehler && <p role="alert" className="absolute top-2 left-1/2 -translate-x-1/2 max-w-[90%] card px-3 py-1.5 text-sm text-bad shadow-lg">{fehler} <button className="underline ml-1" onClick={() => setFehler("")}>ok</button></p>}
           </div>
@@ -996,6 +1032,15 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
           <button className="btn-primary" onClick={() => { const [w, h] = formatOffen; setFormatOffen(null); aendern(() => leinwandGroesse(p, w, h)); setTimeout(einpassen, 0); }}>Übernehmen</button>
         </div>
       </Fenster>}
+      {zeitraffer && <ZeitrafferFenster daten={zeitraffer} name={name} schliessen={() => setZeitraffer(null)} />}
+      <input ref={referenzEingabe} type="file" accept="image/*" hidden aria-label="Referenzbild laden" onChange={e => {
+        const f = e.target.files?.[0]; e.target.value = "";
+        if (!f) return;
+        const img = new Image();
+        img.onload = () => setReferenz({ bild: img, deckkraft: 40, oben: false, skala: 100, dx: 0, dy: 0, sichtbar: true });
+        img.onerror = () => setFehler("Dieses Bild ließ sich nicht laden.");
+        img.src = URL.createObjectURL(f);
+      }} />
       {hilfe && <Fenster titel="⌨️ Tasten und Maus" breite="max-w-xl" schliessen={() => setHilfe(false)}>
         <ul className="text-sm flex flex-col gap-1 list-disc pl-5 select-text">
           {TASTEN_HILFE.map(t => <li key={t}>{t}</li>)}
@@ -1028,6 +1073,73 @@ const TASTEN_HILFE = [
 ];
 
 // ---- Hilfen
+
+interface Referenz { bild: HTMLImageElement; deckkraft: number; oben: boolean; skala: number; dx: number; dy: number; sichtbar: boolean }
+
+/** Einstellungen des Referenzbilds unten links über der Leinwand */
+function ReferenzLeiste({ r, setze }: { r: Referenz; setze: (f: (r: Referenz | null) => Referenz | null) => void }) {
+  const regler = (label: string, feld: "deckkraft" | "skala" | "dx" | "dy", min: number, max: number, titel: string) => (
+    <label className="flex items-center gap-1" title={titel}>{label}
+      <input type="range" className="w-16" min={min} max={max} value={r[feld]} onChange={e => { const v = +e.target.value; setze(x => x && { ...x, [feld]: v }); }} /></label>
+  );
+  return (
+    <div className="absolute bottom-2 left-2 card px-2 py-1 shadow-lg text-xs flex flex-wrap items-center gap-x-2 gap-y-1 max-w-[calc(100%-1rem)]" aria-label="Referenzbild">
+      <b>📷</b>
+      <button className="chip py-0" title="ein- und ausblenden" onClick={() => setze(x => x && { ...x, sichtbar: !x.sichtbar })}>{r.sichtbar ? "👁" : "🙈"}</button>
+      {regler("Deckkraft", "deckkraft", 5, 100, "wie stark das Referenzbild durchscheint")}
+      {regler("Größe", "skala", 20, 300, "Größe gegenüber der Leinwand")}
+      {regler("↔", "dx", -60, 60, "nach links oder rechts schieben")}
+      {regler("↕", "dy", -60, 60, "nach oben oder unten schieben")}
+      <label className="flex items-center gap-1" title="über statt unter den Pixeln"><input type="checkbox" checked={r.oben} onChange={e => { const v = e.target.checked; setze(x => x && { ...x, oben: v }); }} />oben</label>
+      <button className="px-1 text-muted hover:text-bad" title="Referenzbild entfernen" onClick={() => setze(() => null)}>✕</button>
+    </div>
+  );
+}
+
+/** Wiedergabe des Zeitraffers mit Regler, Tempo und GIF-Export */
+function ZeitrafferFenster({ daten, name, schliessen }: { daten: ReturnType<typeof zeitrafferBilder>; name: string; schliessen: () => void }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const [k, setK] = useState(0);
+  const [laeuft, setLaeuft] = useState(true);
+  const [tempo, setTempo] = useState(12);
+  const n = daten.bilder.length, s = Math.max(1, Math.floor(360 / Math.max(daten.w, daten.h)));
+  useEffect(() => {
+    if (!laeuft) return;
+    const t = setTimeout(() => setK(x => (x >= n - 1 ? (x === n - 1 ? x + 1 : 0) : x + 1)), k >= n - 1 ? 1500 : 1000 / tempo);
+    return () => clearTimeout(t);
+  }, [laeuft, k, n, tempo]);
+  const zeige = Math.min(k, n - 1);
+  useEffect(() => {
+    const c = ref.current, ctx = c?.getContext("2d");
+    if (!c || !ctx) return;
+    c.width = daten.w; c.height = daten.h;
+    const pal = daten.palette.map(hexZuRgb), img = ctx.createImageData(daten.w, daten.h);
+    daten.bilder[zeige].forEach((v, i) => { if (v) { const [r, g, b] = pal[v - 1] ?? [255, 0, 255]; img.data.set([r, g, b, 255], i * 4); } });
+    ctx.putImageData(img, 0, 0);
+  }, [daten, zeige]);
+  return (
+    <Fenster titel="⏱️ Zeitraffer" breite="max-w-xl" schliessen={schliessen}>
+      {n < 2 ? <p className="text-sm text-muted">Noch nichts aufgezeichnet. Der Zeitraffer zeichnet jede Änderung seit dem Öffnen des Projekts auf.</p> : <>
+        <div className="flex justify-center rounded p-2" style={SCHACH}>
+          <canvas ref={ref} style={{ imageRendering: "pixelated", width: daten.w * s, height: daten.h * s, maxWidth: "100%" }} />
+        </div>
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <button className="btn-secondary py-1" onClick={() => { if (k >= n - 1) setK(0); setLaeuft(!laeuft); }}>{laeuft ? "⏸" : "▶"}</button>
+          <input type="range" className="flex-1" min={0} max={n - 1} value={zeige} aria-label="Schritt" onChange={e => { setLaeuft(false); setK(+e.target.value); }} />
+          <span className="text-xs text-muted w-16 text-right">{zeige + 1}/{n}</span>
+          <select className="input text-xs py-0.5" value={tempo} aria-label="Tempo" onChange={e => setTempo(+e.target.value)}>
+            {[4, 8, 12, 24, 48].map(t => <option key={t} value={t}>{t} Schritte/s</option>)}
+          </select>
+        </div>
+        <div className="flex justify-between items-center gap-2">
+          <span className="text-xs text-muted">Seit dem Öffnen des Projekts; nach dem Schließen ist der Zeitraffer weg.</span>
+          <button className="btn-primary py-1" onClick={() => herunterladen(`${dateiname(name)}-zeitraffer.gif`,
+            new Blob([gif(zeitrafferProjekt(daten, Math.round(1000 / tempo)), Math.max(1, Math.min(4, Math.floor(256 / Math.max(daten.w, daten.h))))) as BlobPart], { type: "image/gif" }))}>⬇️ GIF</button>
+        </div>
+      </>}
+    </Fenster>
+  );
+}
 
 /** Ergebnis der Pixel-Prüfung über der Leinwand: Klick auf einen Befund markiert seine Pixel */
 function PruefFeld({ befunde, marke, setMarke, neu, zu }: { befunde: Befund[]; marke: number; setMarke: (k: number) => void; neu: () => void; zu: () => void }) {

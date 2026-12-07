@@ -122,7 +122,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Regel-Labor** — Ersetzungsregeln nach MarkovJunior, Labyrinthe, Gebäude
 - **Spielalgorithmen** — wie Spiele ihre Welten prozedural bauen
 - **Wellenfunktionskollaps** — Wave Function Collapse und Textur-Synthese Schritt für Schritt
-- **Pixel-Studio** — Zeichenprogramm im Vollbild (Menüs, Werkzeugleiste, einklappbare Felder, passt ohne Scrollen auf PC und Tablet) für Pixelgrafik mit Ebenen und Animation bis 512 Pixel je Seite (Formatvorschläge und feste Seitenverhältnisse), Import-Dialog für Sprite-Sheets (Freistellen, Farbreduktion), Lasso/Zauberstab, Muster-Pinsel, Drehen und Verformen (3D mit angenommenem Körper oder aus Vorder- und Seitenbild), Waffen-Schwünge, Pixel-Prüfung auf typische Fehler; Lernende schlagen Bilder für die Bibliothek vor, die Lehrkraft gibt sie frei
+- **Pixel-Studio** — Zeichenprogramm im Vollbild (Menüs, Werkzeugleiste, einklappbare Felder, passt ohne Scrollen auf PC und Tablet) für Pixelgrafik mit Ebenen und Animation bis 512 Pixel je Seite (Formatvorschläge und feste Seitenverhältnisse), Import-Dialog für Sprite-Sheets (Freistellen, Farbreduktion), Lasso/Zauberstab, Muster-Pinsel, Drehen und Verformen (3D mit angenommenem Körper oder aus Vorder- und Seitenbild), Waffen-Schwünge, Pixel-Prüfung auf typische Fehler, Zeitraffer, Referenzbild; Lernende schlagen Bilder für die Bibliothek vor, die Lehrkraft gibt sie frei
 
 **[Medien und Gesellschaft](https://github.com/DonMischo/TeachingTools/wiki/Sim-Medien-und-Gesellschaft)**
 
