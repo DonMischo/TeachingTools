@@ -53,7 +53,7 @@ interface Rahmen { x: number; y: number; w: number; h: number }
 type AuswahlModus = "neu" | "dazu" | "weg";
 type Zug =
   | { art: "malen"; letzter: Punkt; wert: number; wert2: number; pfad: Punkt[]; alt: Map<number, number>; stempel?: Punkt }
-  | { art: "form"; start: Punkt; ende: Punkt; wert: number }
+  | { art: "form"; start: Punkt; ende: Punkt; wert: number; wert2: number }
   | { art: "auswahl"; start: Punkt; modus: AuswahlModus }
   | { art: "lasso"; pfad: Punkt[]; modus: AuswahlModus }
   | { art: "schieben"; start: Punkt; teil: Uint8Array; r: Auswahl; dx: number; dy: number }
@@ -186,7 +186,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     const tv = trafoVorschau(q, echt, `${ver}|${auswahlVer}|${bi}|${eid}`);
     if (z?.art === "form" || z?.art === "schieben" || tv) {
       const tmp = echt.slice();
-      if (z?.art === "form") setze(tmp, q.breite, q.hoehe, formPunkte(z, wz, opt.gefuellt), z.wert, opt.dither ? ditherAn : undefined);
+      if (z?.art === "form") formSetzen(tmp, q, z);
       else if (z?.art === "schieben") einsetzen(tmp, q.breite, q.hoehe, z.teil, z.r.w, z.r.h, z.r.x + z.dx, z.r.y + z.dy);
       else if (tv) { leeren(tmp, q.breite, tv.r); einsetzen(tmp, q.breite, q.hoehe, tv.teil.teil, tv.teil.w, tv.teil.h, tv.x0, tv.y0); }
       q.zellen[eid][bi] = tmp;
@@ -281,6 +281,21 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     }
   }
 
+  /**
+   * Linie, Rechteck, Ellipse setzen (mit Spiegeln). Gefüllt: Rand in der Farbe `wert`, Inneres in der zweiten
+   * Farbe (ist sie durchsichtig, in derselben) — mit Dither nur das Innere im Schachbrett, der Rand bleibt dicht.
+   */
+  function formSetzen(zl: Uint8Array, q: Projekt, z: { start: Punkt; ende: Punkt; wert: number; wert2: number }) {
+    const dm = opt.dither ? ditherAn : undefined;
+    const gespiegelt = (pts: Punkt[]) => pts.flatMap(pt => spiegelpunkte(pt, q.breite, q.hoehe, opt.spiegelX, opt.spiegelY));
+    if (opt.gefuellt && wz !== "linie") {
+      const rand = formPunkte(z, wz, false), aufRand = new Set(rand.map(([x, y]) => `${x},${y}`));
+      const innen = formPunkte(z, wz, true).filter(([x, y]) => !aufRand.has(`${x},${y}`));
+      setze(zl, q.breite, q.hoehe, gespiegelt(innen), z.wert2 || z.wert, dm);
+      setze(zl, q.breite, q.hoehe, gespiegelt(rand), z.wert);
+    } else setze(zl, q.breite, q.hoehe, gespiegelt(formPunkte(z, wz, opt.gefuellt)), z.wert, dm);
+  }
+
   /** Inhalt der Ablage mittig auf (x, y) setzen; radieren macht seine Pixel durchsichtig */
   function stempeln([x, y]: Punkt, radieren: boolean) {
     const a = ablage.current, q = pRef.current, z = q.zellen[ebeneOk][bildOk];
@@ -346,10 +361,10 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       case "fuellen":
         if (!innen(pt)) return;
         merke();
-        for (const [x, y] of spiegelpunkte(pt, p.breite, p.hoehe, opt.spiegelX, opt.spiegelY)) fuellen(zelle(), p.breite, p.hoehe, x, y, wert, opt.global);
+        for (const [x, y] of spiegelpunkte(pt, p.breite, p.hoehe, opt.spiegelX, opt.spiegelY)) fuellen(zelle(), p.breite, p.hoehe, x, y, wert, opt.global, opt.dither ? ditherAn : undefined);
         neu(); break;
       case "linie": case "rechteck": case "ellipse":
-        zug.current = { art: "form", start: pt, ende: pt, wert }; zeichne(); break;
+        zug.current = { art: "form", start: pt, ende: pt, wert, wert2: farbe[1 - slot] }; zeichne(); break;
       case "pipette":
         if (innen(pt)) nimmFarbe(pt, slot);
         break;
@@ -430,8 +445,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     const q = pRef.current;
     if (z.art === "form") {
       merke();
-      for (const pt of formPunkte(z, wz, opt.gefuellt))
-        setze(zelle(), q.breite, q.hoehe, spiegelpunkte(pt, q.breite, q.hoehe, opt.spiegelX, opt.spiegelY), z.wert, opt.dither ? ditherAn : undefined);
+      formSetzen(zelle(), q, z);
       neu();
     } else if (z.art === "auswahl" && zeiger.current) {
       const r = rahmenAus(z.start, zeiger.current), k = schneide(r, q);
@@ -666,7 +680,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
                 </>}
               </>}
               {wz === "stift" && opt.groesse === 1 && <Haken an={opt.pixelgenau} setze={v => setOpt({ ...opt, pixelgenau: v })} titel="Striche ohne dicke Ecken: an Knicken bleibt kein zusätzliches Pixel stehen">◢ pixelgenau</Haken>}
-              {(wz === "rechteck" || wz === "ellipse") && <Haken an={opt.gefuellt} setze={v => setOpt({ ...opt, gefuellt: v })}>gefüllt</Haken>}
+              {(wz === "rechteck" || wz === "ellipse") && <Haken an={opt.gefuellt} setze={v => setOpt({ ...opt, gefuellt: v })} titel="Rand in der gewählten, Inneres in der anderen Farbe (ist die durchsichtig: in derselben); mit Dither wird das Innere gerastert">gefüllt</Haken>}
               {(wz === "fuellen" || wz === "zauberstab") && <Haken an={opt.global} setze={v => setOpt({ ...opt, global: v })} titel="alle Pixel dieser Farbe, nicht nur zusammenhängende">überall</Haken>}
               {(wz === "auswahl" || wz === "lasso" || wz === "zauberstab") && <span className="text-xs text-muted">Shift: dazu · Alt: weg · Esc: aufheben</span>}
               {(wz === "drehen" || wz === "verformen") && <TrafoFeld wz={wz} t={trafo} setze={setTrafo} an={trafoAn} anwenden={trafoAnwenden} auswahl={!!auswahl.current} />}

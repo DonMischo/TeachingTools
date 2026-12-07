@@ -69,17 +69,19 @@ export function setze(z: Uint8Array, w: number, h: number, pts: Punkt[], wert: n
   for (const [x, y] of pts) if (x >= 0 && y >= 0 && x < w && y < h && (!maske || maske(x, y))) z[y * w + x] = wert;
 }
 
-/** Füllen: zusammenhängend (4er-Nachbarschaft) oder alle Pixel derselben Farbe */
-export function fuellen(z: Uint8Array, w: number, h: number, x: number, y: number, wert: number, global = false) {
+/** Füllen: zusammenhängend (4er-Nachbarschaft) oder alle Pixel derselben Farbe; `maske` (z. B. Dither) begrenzt, was gesetzt wird */
+export function fuellen(z: Uint8Array, w: number, h: number, x: number, y: number, wert: number, global = false, maske?: (x: number, y: number) => boolean) {
   if (x < 0 || y < 0 || x >= w || y >= h) return;
   const alt = z[y * w + x];
   if (alt === wert) return;
-  if (global) { for (let i = 0; i < z.length; i++) if (z[i] === alt) z[i] = wert; return; }
-  const stapel = [y * w + x];
+  const setzen = (i: number) => { if (!maske || maske(i % w, (i - (i % w)) / w)) z[i] = wert; };
+  if (global) { for (let i = 0; i < z.length; i++) if (z[i] === alt) setzen(i); return; }
+  const gesehen = new Uint8Array(z.length), stapel = [y * w + x];
   while (stapel.length) {
     const i = stapel.pop()!;
-    if (z[i] !== alt) continue;
-    z[i] = wert;
+    if (gesehen[i] || z[i] !== alt) continue;
+    gesehen[i] = 1;
+    setzen(i);
     const px = i % w;
     if (px > 0) stapel.push(i - 1);
     if (px < w - 1) stapel.push(i + 1);

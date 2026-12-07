@@ -93,6 +93,15 @@ describe("Pixel-Studio: Werkzeuge", () => {
     expect(b.filter(v => v === 5)).toHaveLength(11);
   });
 
+  it("füllt mit Dither nur jedes zweite Feld, auch über ungesetzte hinweg", () => {
+    const z = new Uint8Array(16), schach = (x: number, y: number) => (x + y) % 2 === 0;
+    fuellen(z, 4, 4, 0, 0, 5, false, schach);
+    expect(z.filter(v => v === 5)).toHaveLength(8);
+    expect(z[0]).toBe(5); expect(z[1]).toBe(0); expect(z[15]).toBe(5);
+    const g = new Uint8Array(16); fuellen(g, 4, 4, 1, 0, 3, true, schach);
+    expect(g.filter(v => v === 3)).toHaveLength(8);
+  });
+
   it("Umriss, Schatten, Spiegeln, Verschieben", () => {
     const z = new Uint8Array(9); z[4] = 1;
     expect(umriss(z, 3, 3, 2).filter(v => v === 2)).toHaveLength(4);
