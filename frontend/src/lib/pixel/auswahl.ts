@@ -100,17 +100,23 @@ export function kantenWeg(k: Uint8Array, W: number, H: number, a: Punkt, b: Punk
   return weg.reverse();
 }
 
-/** Zauberstab: gleicher Palettenwert, zusammenhängend (4er-Nachbarn) oder überall */
-export function zauberstab(z: Uint8Array, W: number, H: number, x: number, y: number, ueberall = false): Auswahl | null {
+/**
+ * Zauberstab: gleicher Palettenwert, zusammenhängend oder überall. Zusammenhängend zählen auch
+ * Ecken (8er-Nachbarn), sonst zerfallen schräge Pixel-Linien (Schwert, Stab) in Einzelpixel.
+ */
+export function zauberstab(z: Uint8Array, W: number, H: number, x: number, y: number, ueberall = false, ecken = true): Auswahl | null {
   if (x < 0 || y < 0 || x >= W || y >= H) return null;
   const v = z[y * W + x], m = new Uint8Array(W * H);
   if (ueberall) { for (let i = 0; i < z.length; i++) if (z[i] === v) m[i] = 1; return ausMaske(m, W, H); }
   const stapel = [y * W + x];
   m[y * W + x] = 1;
   while (stapel.length) {
-    const i = stapel.pop()!, px = i % W;
-    const nb = [px > 0 ? i - 1 : -1, px < W - 1 ? i + 1 : -1, i >= W ? i - W : -1, i < z.length - W ? i + W : -1];
-    for (const j of nb) if (j >= 0 && !m[j] && z[j] === v) { m[j] = 1; stapel.push(j); }
+    const i = stapel.pop()!, px = i % W, py = (i - px) / W;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      if ((!dx && !dy) || (!ecken && dx && dy)) continue;
+      const nx = px + dx, ny = py + dy, j = ny * W + nx;
+      if (nx >= 0 && ny >= 0 && nx < W && ny < H && !m[j] && z[j] === v) { m[j] = 1; stapel.push(j); }
+    }
   }
   return ausMaske(m, W, H);
 }

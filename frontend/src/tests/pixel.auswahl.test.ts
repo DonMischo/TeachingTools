@@ -23,6 +23,11 @@ describe("Auswahl: Zauberstab", () => {
     expect([a.x, a.y, a.w, a.h]).toEqual([0, 0, 2, 2]);
     expect(drin(a, 3, 0)).toBe(false);
   });
+  it("schräge Linie hängt über Ecken zusammen (abschaltbar)", () => {
+    const d = new Uint8Array([1, 0, 0, 0, 1, 0, 0, 0, 1]);
+    expect(zauberstab(d, 3, 3, 0, 0)!.w).toBe(3);
+    expect(zauberstab(d, 3, 3, 0, 0, false, false)!.w).toBe(1);
+  });
   it("überall", () => {
     const a = zauberstab(z, 4, 3, 0, 0, true)!;
     expect(drin(a, 3, 0)).toBe(true);
