@@ -4,10 +4,18 @@
  * bleiben stehen (Hintergrund). Alles mit nächstem Nachbarn, damit keine neuen Farben entstehen.
  */
 import type { Projekt } from "./dokument";
-import { ansichtenDrehen, drehen3d, type Koerper } from "./verformen";
+import { ansichtenDrehen, drehen3d, scale2x, type Koerper, type Teil } from "./verformen";
 
 export type Bewegung = "verschieben" | "huepfen" | "wackeln" | "drehen" | "pulsieren" | "atmen" | "blinken" | "ausblenden" | "einblenden" | "farbzyklus"
-  | "portal" | "kreiseln" | "wiegen";
+  | "portal" | "kreiseln" | "wiegen"
+  | "hieb" | "stich" | "piek" | "ueberkopf" | "wirbeln";
+
+/** Waffen-Bewegungen: wirken auf die ganze Ebene — die Waffe gehört deshalb auf eine eigene Ebene */
+export const WAFFEN: Bewegung[] = ["hieb", "stich", "piek", "ueberkopf", "wirbeln"];
+/** sinnvolle Startwerte, wenn man eine Waffen-Bewegung wählt */
+export const WAFFEN_START: Partial<Record<Bewegung, Partial<BewegungsOptionen>>> = {
+  hieb: { winkel: 140 }, ueberkopf: { winkel: 150 }, wirbeln: { winkel: 360 }, stich: { weite: 6 }, piek: { weite: 3 },
+};
 
 export const BEWEGUNGEN: { id: Bewegung; icon: string; label: string; text: string }[] = [
   { id: "verschieben", icon: "➡️", label: "Verschieben", text: "Gleitet um dx/dy; mit »Umlauf« kommt es auf der anderen Seite wieder herein (Wasser, Wolken, Förderband)." },
@@ -23,6 +31,11 @@ export const BEWEGUNGEN: { id: Bewegung; icon: string; label: string; text: stri
   { id: "portal", icon: "🌀", label: "Portal", text: "Wellen laufen quer durch Zeilen und Spalten, der Raum wabert (Portal, Hitze, Unterwasser, Zauber)." },
   { id: "kreiseln", icon: "🪙", label: "3D-Drehen", text: "Dreht sich in 3D mit Perspektive um die senkrechte Achse (Münze, Schild, Portal-Tor); über 90° sieht man die Rückseite." },
   { id: "wiegen", icon: "🌾", label: "Wiegen", text: "Biegt sich hin und her, unten bleibt fest (Gras, Baum, Fahne, Flamme)." },
+  { id: "hieb", icon: "🗡️", label: "Hieb", text: "Waffe: ausholen, schnell durchziehen, zurück — um den Griff gedreht (Schwert, Dolch, Keule)." },
+  { id: "stich", icon: "🔱", label: "Stich", text: "Waffe: zurückziehen und weit nach vorn stoßen, entlang der Klinge (Speer, Degen, Lanze)." },
+  { id: "piek", icon: "👉", label: "Piek", text: "Waffe: zwei kurze, schnelle Stöße nach vorn (Dolch, Stock, Finger)." },
+  { id: "ueberkopf", icon: "🪓", label: "Überkopf", text: "Waffe: weit hinter den Kopf ausholen und mit Wucht nach vorn unten schlagen (Axt, Hammer, Stab)." },
+  { id: "wirbeln", icon: "🌀", label: "Wirbeln", text: "Waffe: dreht sich um ihre Mitte (Stab, geworfene Axt, Bumerang)." },
 ];
 
 export interface BewegungsOptionen {
@@ -45,9 +58,13 @@ export interface BewegungsOptionen {
   koerper: Koerper;
   /** »kreiseln« mit Körper »ansichten«: Index des Bilds mit der Seitenansicht */
   seitenBild: number;
+  /** Waffen: der Griff ist sonst das untere (bei waagrechter Waffe das linke) Ende */
+  griffTauschen: boolean;
+  /** Waffen: Wischspur (gerasterte Zwischenlagen) bei schnellen Bewegungen */
+  spur: boolean;
 }
 
-export const STANDARD_BEWEGUNG: BewegungsOptionen = { art: "huepfen", bilder: 8, dx: 8, dy: 0, umlauf: true, weite: 4, winkel: 360, staerke: 0.2, farbVon: 1, farbBis: 4, wellen: 1.5, koerper: "flach", seitenBild: -1 };
+export const STANDARD_BEWEGUNG: BewegungsOptionen = { art: "huepfen", bilder: 8, dx: 8, dy: 0, umlauf: true, weite: 4, winkel: 360, staerke: 0.2, farbVon: 1, farbBis: 4, wellen: 1.5, koerper: "flach", seitenBild: -1, griffTauschen: false, spur: true };
 
 /** 4×4-Bayer-Schwellen (0…15) fürs Dither-Blenden */
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -123,6 +140,88 @@ function kreiselt(z: Uint8Array, w: number, h: number, grad: number, koerper: Ko
   return n;
 }
 
+/**
+ * Längsachse der Waffe (Hauptachse der belegten Pixel): Griff, Richtung Griff → Spitze, Mitte.
+ * Der Griff ist das untere Ende (bei waagrechter Waffe das linke), mit `tauschen` das andere.
+ */
+export function waffenAchse(z: Uint8Array, w: number, h: number, tauschen = false) {
+  let n = 0, mx = 0, my = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (z[y * w + x]) { n++; mx += x + 0.5; my += y + 0.5; }
+  if (!n) return null;
+  mx /= n; my /= n;
+  let sxx = 0, syy = 0, sxy = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (z[y * w + x]) { const a = x + 0.5 - mx, b = y + 0.5 - my; sxx += a * a; syy += b * b; sxy += a * b; }
+  const th = 0.5 * Math.atan2(2 * sxy, sxx - syy), dx = Math.cos(th), dy = Math.sin(th);
+  let lo = Infinity, hi = -Infinity;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (z[y * w + x]) { const p = (x + 0.5 - mx) * dx + (y + 0.5 - my) * dy; lo = Math.min(lo, p); hi = Math.max(hi, p); }
+  const A = [mx + dx * lo, my + dy * lo], B = [mx + dx * hi, my + dy * hi];
+  // unten = größeres y; fast waagrecht: links
+  let griffA = Math.abs(A[1] - B[1]) > 0.5 ? A[1] > B[1] : A[0] < B[0];
+  if (tauschen) griffA = !griffA;
+  const [g, s] = griffA ? [A, B] : [B, A], laenge = Math.hypot(s[0] - g[0], s[1] - g[1]) || 1;
+  return { gx: g[0], gy: g[1], rx: (s[0] - g[0]) / laenge, ry: (s[1] - g[1]) / laenge, mx, my, laenge };
+}
+
+/** Schlüsselbilder (Zeit 0…1, Wert) weich verbunden (smoothstep) */
+function kurve(keys: [number, number][], t: number) {
+  for (let i = 1; i < keys.length; i++) {
+    const [t0, v0] = keys[i - 1], [t1, v1] = keys[i];
+    if (t <= t1) { const u = (t - t0) / (t1 - t0 || 1); return v0 + (v1 - v0) * u * u * (3 - 2 * u); }
+  }
+  return keys[keys.length - 1][1];
+}
+const KURVEN: Partial<Record<Bewegung, [number, number][]>> = {
+  hieb: [[0, 0], [0.25, -0.35], [0.5, 0.65], [0.75, 0.65], [1, 0]],
+  ueberkopf: [[0, 0], [0.35, -0.6], [0.55, 0.45], [0.7, 0.4], [1, 0]],
+  stich: [[0, 0], [0.3, -0.3], [0.5, 1], [0.7, 1], [1, 0]],
+  piek: [[0, 0], [0.2, 1], [0.4, 0], [0.6, 1], [0.8, 0], [1, 0]],
+};
+
+/** 8-fach mit Scale2x vergrößerte Zelle (RotSprite), je Quelle einmal berechnet */
+const GROSS = new WeakMap<Uint8Array, Teil>();
+function gedrehtUm(z: Uint8Array, w: number, h: number, grad: number, px: number, py: number) {
+  if (grad % 360 === 0) return z.slice();
+  let g = GROSS.get(z);
+  if (!g) { g = { teil: z, w, h }; for (let i = 0; i < 3; i++) g = scale2x(g); GROSS.set(z, g); }
+  const G = g, f = G.w / w, r = grad * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+  const n = new Uint8Array(z.length);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const u = x + 0.5 - px, v = y + 0.5 - py;
+    const qx = Math.floor((c * u + s * v + px) * f), qy = Math.floor((-s * u + c * v + py) * f);
+    if (qx >= 0 && qy >= 0 && qx < G.w && qy < G.h) n[y * w + x] = G.teil[qy * G.w + qx];
+  }
+  // dünne Klingen (1 Pixel) reißen beim Rückwärts-Abtasten auf: jedes Quellpixel zusätzlich vorwärts setzen, wo noch Lücke ist
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const v = z[y * w + x];
+    if (!v) continue;
+    const u = x + 0.5 - px, q = y + 0.5 - py, X = Math.floor(c * u - s * q + px), Y = Math.floor(s * u + c * q + py);
+    if (X >= 0 && Y >= 0 && X < w && Y < h && !n[Y * w + X]) n[Y * w + X] = v;
+  }
+  return n;
+}
+
+/** Waffen-Bewegung: drehen um den Griff (Hieb, Überkopf), um die Mitte (Wirbeln) oder schieben entlang der Klinge */
+function waffenBild(z: Uint8Array, w: number, h: number, o: BewegungsOptionen, k: number, n: number) {
+  const a = waffenAchse(z, w, h, o.griffTauschen);
+  if (!a) return z.slice();
+  const drehen = o.art === "hieb" || o.art === "ueberkopf" || o.art === "wirbeln";
+  const wert = (t: number) => o.art === "wirbeln" ? o.winkel * t : (drehen ? o.winkel : o.weite) * kurve(KURVEN[o.art]!, t);
+  const lage = (v: number) => o.art === "wirbeln" ? gedrehtUm(z, w, h, v, a.mx, a.my)
+    : drehen ? gedrehtUm(z, w, h, v, a.gx, a.gy) : versetzt(z, w, h, Math.round(a.rx * v), Math.round(a.ry * v), false);
+  const v1 = wert(k / n), bild = lage(v1);
+  if (!o.spur || k === 0) return bild;
+  // Wischspur: Zwischenlagen seit dem letzten Bild, im Schachbrett und nur dort, wo noch nichts ist
+  const v0 = wert((k - 1) / n), m = Math.min(4, Math.floor(Math.abs(v1 - v0) / (drehen ? 15 : 2)));
+  for (let i = m; i >= 1; i--) {
+    const g = lage(v0 + (v1 - v0) * i / (m + 1));
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const j = y * w + x;
+      if (!bild[j] && g[j] && (x + y + i) % 2 === 0) bild[j] = g[j];
+    }
+  }
+  return bild;
+}
+
 /** Bild k von n der Bewegung aus der Zelle z (`seite`: Zelle der Seitenansicht für »kreiseln« mit Vorder- + Seitenbild) */
 export function bewegungsBild(z: Uint8Array, w: number, h: number, o: BewegungsOptionen, k: number, seite?: Uint8Array): Uint8Array {
   const n = Math.max(1, o.bilder), t = k / n, tEnde = n > 1 ? k / (n - 1) : 1;
@@ -157,6 +256,7 @@ export function bewegungsBild(z: Uint8Array, w: number, h: number, o: BewegungsO
       ]);
     }
     case "kreiseln": return kreiselt(z, w, h, o.winkel * t, o.koerper, seite);
+    case "hieb": case "stich": case "piek": case "ueberkopf": case "wirbeln": return waffenBild(z, w, h, o, k, n);
     case "wiegen": {
       // oben schwingt am weitesten, die unterste Zeile des Inhalts steht fest
       const unten = boden(z, w, h), oben = decke(z, w, h), hoehe = Math.max(1, unten - oben), aus = o.weite * Math.sin(2 * Math.PI * t);

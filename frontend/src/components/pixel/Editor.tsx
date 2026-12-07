@@ -16,7 +16,7 @@ import {
   skalieren, spiegelnH, spiegelnV, spiegelpunkte, umfaerben, umriss, verschieben, type Punkt,
 } from "@/lib/pixel/werkzeuge";
 import { gif } from "@/lib/pixel/export";
-import { BEWEGUNGEN, bewegungEinfuegen, STANDARD_BEWEGUNG, type BewegungsOptionen } from "@/lib/pixel/animation";
+import { BEWEGUNGEN, bewegungEinfuegen, STANDARD_BEWEGUNG, WAFFEN, WAFFEN_START, type BewegungsOptionen } from "@/lib/pixel/animation";
 import { farbrampe, neuerModifier, type Modifier } from "@/lib/pixel/modifier";
 import { bereichSchieben, bilderEinfuegen, einbacken, inselnOrdnen, inselnZuBildern, sheetZuBildern } from "@/lib/pixel/befehle";
 import { bildCanvas, dateiname, herunterladen, pngVon, rgbaCanvas, sheetPng, vorschauPng } from "./leinwand";
@@ -561,6 +561,20 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
 
   // ---- Befehle
   const aendern = (f: () => void) => { if (nurLesen) return; merke(); f(); neu(); };
+  /** die Auswahl aus diesem Bild auf eine neue Ebene darüber legen (z. B. eine Waffe, die sich allein bewegen soll) */
+  const auswahlAufEbene = (name: string) => {
+    const r = auswahl.current;
+    if (!r || p.ebenen.length >= MAX_EBENEN) return;
+    const nid = neueId();
+    aendern(() => {
+      const neu = p.bilder.map(() => leereZelle(p)), alt = p.zellen[ebeneOk][bildOk];
+      einsetzen(neu[bildOk], p.breite, p.hoehe, ausschnittAuswahl(alt, p.breite, r), r.w, r.h, r.x, r.y);
+      leeren(alt, p.breite, r);
+      p.ebenen.splice(p.ebenen.findIndex(e => e.id === ebeneOk) + 1, 0, { id: nid, name, sichtbar: true, deckkraft: 1 });
+      p.zellen[nid] = neu;
+    });
+    setEbene(nid);
+  };
   const kopiereAuswahl = (ausschneiden: boolean) => {
     const r: Auswahl = auswahl.current ?? { x: 0, y: 0, w: p.breite, h: p.hoehe };
     ablage.current = { teil: ausschnittAuswahl(zelle(), p.breite, r), w: r.w, h: r.h };
@@ -749,7 +763,8 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
               let n = 0;
               aendern(() => { n = bewegungEinfuegen(p, bildOk, alle ? p.ebenen.map(e => e.id) : [ebeneOk], o, dauer, art.label.toLowerCase()); });
               setBereich([bildOk, bildOk + n - 1]); setAbspielen(true);
-            }} />
+            }}
+            waffeEbene={auswahl.current && p.ebenen.length < MAX_EBENEN ? () => auswahlAufEbene("Waffe") : undefined} />
         </div>
 
         {/* rechte Spalte */}
@@ -918,10 +933,12 @@ function EbenenBild({ p, ver, ebene, bild }: { p: Projekt; ver: number; ebene: s
   return <MiniBild zeichne={z} ver={ver} groesse={24} />;
 }
 
-function Zeitleiste({ dlg, p, ver, bild, setBild, bereich, setBereich, nurLesen, aendern, zwiebel, setZwiebel, bewegung }: {
+function Zeitleiste({ dlg, p, ver, bild, setBild, bereich, setBereich, nurLesen, aendern, zwiebel, setZwiebel, bewegung, waffeEbene }: {
   dlg: Dlg; p: Projekt; ver: number; bild: number; setBild: (k: number) => void; bereich: [number, number]; setBereich: (b: [number, number]) => void;
   nurLesen: boolean; aendern: (f: () => void) => void; zwiebel: boolean; setZwiebel: (v: boolean) => void;
   bewegung: (o: BewegungsOptionen, alleEbenen: boolean, dauer: number) => void;
+  /** Auswahl auf eine eigene Ebene »Waffe« legen (nur mit Auswahl) */
+  waffeEbene?: () => void;
 }) {
   const [a, b] = [Math.min(...bereich), Math.max(...bereich)];
   const [bwOffen, setBwOffen] = useState(false);
@@ -942,7 +959,7 @@ function Zeitleiste({ dlg, p, ver, bild, setBild, bereich, setBereich, nurLesen,
         {!nurLesen && <button className={`chip ${bwOffen ? "chip-on" : ""}`} title="aus diesem Bild eine Animation erzeugen" onClick={() => setBwOffen(!bwOffen)}>🎬 Bewegung …</button>}
         <label className="flex items-center gap-1 ml-2" title="vorheriges und nächstes Bild durchscheinen lassen"><input type="checkbox" checked={zwiebel} onChange={e => setZwiebel(e.target.checked)} />🧅 Zwiebelhaut</label>
       </div>
-      {bwOffen && !nurLesen && <BewegungsFeld p={p} bild={Math.min(bild, p.bilder.length - 1)} frei={MAX_BILDER - p.bilder.length + 1} los={(o, alle, dauer) => { bewegung(o, alle, dauer); setBwOffen(false); }} />}
+      {bwOffen && !nurLesen && <BewegungsFeld p={p} bild={Math.min(bild, p.bilder.length - 1)} waffeEbene={waffeEbene} frei={MAX_BILDER - p.bilder.length + 1} los={(o, alle, dauer) => { bewegung(o, alle, dauer); setBwOffen(false); }} />}
       <div className="flex gap-1 overflow-x-auto pb-1">
         {p.bilder.map((_, k) => (
           <button key={k} onClick={e => { setBild(k); setBereich(e.shiftKey ? [bild, k] : [k, k]); }}
@@ -1109,7 +1126,7 @@ function ExportMenue({ p, name, bild, melde }: { p: Projekt; name: string; bild:
 
 
 /** Bewegung aus dem aktuellen Bild: Art, Bilderzahl, Werte, Ebenen */
-function BewegungsFeld({ p, bild, frei, los }: { p: Projekt; bild: number; frei: number; los: (o: BewegungsOptionen, alleEbenen: boolean, dauer: number) => void }) {
+function BewegungsFeld({ p, bild, waffeEbene, frei, los }: { p: Projekt; bild: number; waffeEbene?: () => void; frei: number; los: (o: BewegungsOptionen, alleEbenen: boolean, dauer: number) => void }) {
   const [o, setO] = useState<BewegungsOptionen>({ ...STANDARD_BEWEGUNG, farbBis: Math.min(4, p.palette.length) });
   const [alle, setAlle] = useState(false);
   const [dauer, setDauer] = useState(100);
@@ -1121,15 +1138,23 @@ function BewegungsFeld({ p, bild, frei, los }: { p: Projekt; bild: number; frei:
   return (
     <div className="rounded-lg border border-line p-2 flex flex-col gap-2 text-sm bg-surface-hover/40">
       <div className="flex flex-wrap gap-1">
-        {BEWEGUNGEN.map(b => <button key={b.id} className={`chip ${o.art === b.id ? "chip-on" : ""}`} title={b.text} onClick={() => setO({ ...o, art: b.id })}>{b.icon} {b.label}</button>)}
+        {BEWEGUNGEN.map(b => <button key={b.id} className={`chip ${o.art === b.id ? "chip-on" : ""}`} title={b.text} onClick={() => setO({ ...o, ...WAFFEN_START[b.id], art: b.id })}>{b.icon} {b.label}</button>)}
       </div>
       <p className="text-xs text-muted">{art.text} Das aktuelle Bild wird Bild 1, dahinter kommen die neuen Bilder; ein Tag markiert sie.</p>
+      {WAFFEN.includes(o.art) && <div className="flex flex-wrap items-center gap-2 text-xs rounded border border-line px-2 py-1">
+        <span className="text-muted flex-1">Die Waffe bewegt die ganze aktive Ebene. Wähl sie mit dem Zauberstab (W) oder Lasso und leg sie auf eine eigene Ebene — dann bleibt die Figur stehen.</span>
+        <button className="chip" disabled={!waffeEbene} title={waffeEbene ? "die Auswahl aus diesem Bild auf eine neue Ebene »Waffe« legen" : "erst die Waffe auswählen"} onClick={waffeEbene}>✂️ Auswahl → Ebene »Waffe«</button>
+      </div>}
       <div className="flex flex-wrap gap-3 items-center">
         {zahl("Bilder", o.bilder, v => setO({ ...o, bilder: v }), 2, Math.max(2, Math.min(32, frei)))}
         {zahl("Dauer (ms)", dauer, setDauer, 20, 2000, 10)}
         {o.art === "verschieben" && <>{zahl("dx", o.dx, v => setO({ ...o, dx: v }), -256, 256)}{zahl("dy", o.dy, v => setO({ ...o, dy: v }), -256, 256)}
           <Haken an={o.umlauf} setze={v => setO({ ...o, umlauf: v })} titel="was hinausgleitet, kommt gegenüber wieder herein">Umlauf</Haken></>}
         {(o.art === "huepfen" || o.art === "wackeln" || o.art === "portal" || o.art === "wiegen") && zahl(o.art === "huepfen" ? "Höhe (px)" : o.art === "portal" ? "Ausschlag (px)" : "Weite (px)", o.weite, v => setO({ ...o, weite: v }), 1, 64)}
+        {(o.art === "stich" || o.art === "piek") && zahl("Weite (px)", o.weite, v => setO({ ...o, weite: v }), 1, 64)}
+        {(o.art === "hieb" || o.art === "ueberkopf" || o.art === "wirbeln") && zahl("Winkel (°, minus = andersherum)", o.winkel, v => setO({ ...o, winkel: v }), -720, 720, 10)}
+        {WAFFEN.includes(o.art) && o.art !== "wirbeln" && <Haken an={o.griffTauschen} setze={v => setO({ ...o, griffTauschen: v })} titel="sonst ist das untere (bei waagrechter Waffe das linke) Ende der Griff">Griff am anderen Ende</Haken>}
+        {WAFFEN.includes(o.art) && <Haken an={o.spur} setze={v => setO({ ...o, spur: v })} titel="gerasterte Zwischenlagen bei schnellen Bewegungen">Wischspur</Haken>}
         {o.art === "portal" && zahl("Wellen", o.wellen, v => setO({ ...o, wellen: v }), 0.5, 8, 0.5)}
         {o.art === "kreiseln" && <KoerperWahl wert={o.koerper} setze={k => setO({ ...o, koerper: k })}
           bilder={p.bilder.length} bild={bild} seite={o.seitenBild} setzeSeite={s => setO({ ...o, seitenBild: s })} />}
