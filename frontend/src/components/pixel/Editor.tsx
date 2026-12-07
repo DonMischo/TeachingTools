@@ -12,7 +12,7 @@ import {
 } from "@/lib/pixel/dokument";
 import {
   alleZellen, ausschnitt, bildEinfuegen, bildLoeschen, bildVerschieben, ditherAn, drehenProjekt, ebeneVerschmelzen, einsetzen,
-  ellipse, farbeEntfernen, farbenTauschen, fuellen, leinwandGroesse, linie, pinsel, rechteck, schatten, setze,
+  ellipse, farbeEntfernen, farbenTauschen, fuellen, leinwandGroesse, linie, rechteck, schatten, setze,
   skalieren, spiegelnH, spiegelnV, spiegelpunkte, umfaerben, umriss, verschieben, type Punkt,
 } from "@/lib/pixel/werkzeuge";
 import { gif } from "@/lib/pixel/export";
@@ -22,6 +22,7 @@ import { bereichSchieben, bilderEinfuegen, einbacken, inselnOrdnen, inselnZuBild
 import { bildCanvas, dateiname, herunterladen, pngVon, rgbaCanvas, sheetPng, vorschauPng } from "./leinwand";
 import { meldung, SCHACH } from "./PixelStudio";
 import { useDialog } from "./Dialog";
+import { MAX_PINSEL, MUSTER, musterWert, PINSEL_FORMEN, pinselPunkte, type PinselForm } from "@/lib/pixel/muster";
 import ImportDialog from "./ImportDialog";
 
 type Dlg = ReturnType<typeof useDialog>;
@@ -44,7 +45,7 @@ const UNDO_PIXEL = 24_000_000;
 
 interface Rahmen { x: number; y: number; w: number; h: number }
 type Zug =
-  | { art: "malen"; letzter: Punkt; wert: number; pfad: Punkt[]; alt: Map<number, number> }
+  | { art: "malen"; letzter: Punkt; wert: number; wert2: number; pfad: Punkt[]; alt: Map<number, number>; stempel?: Punkt }
   | { art: "form"; start: Punkt; ende: Punkt; wert: number }
   | { art: "auswahl"; start: Punkt }
   | { art: "schieben"; start: Punkt; teil: Uint8Array; r: Rahmen; dx: number; dy: number }
@@ -68,7 +69,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const [bereich, setBereich] = useState<[number, number]>([0, 0]);
   const [wz, setWz] = useState<Werkzeug>("stift");
   const [farbe, setFarbe] = useState<[number, number]>([Math.min(1, p.palette.length), 0]);
-  const [opt, setOpt] = useState({ pixelgenau: true, spiegelX: false, spiegelY: false, dither: false, gefuellt: false, groesse: 1, global: false, raster: true, zwiebel: false, kachel3: false });
+  const [opt, setOpt] = useState({ form: "quadrat" as PinselForm, muster: MUSTER[0].id, pixelgenau: true, spiegelX: false, spiegelY: false, dither: false, gefuellt: false, groesse: 1, global: false, raster: true, zwiebel: false, kachel3: false });
   const [ansicht, setAnsicht] = useState({ zoom: 8, ox: 0, oy: 0 });
   const [abspielen, setAbspielen] = useState(false);
   const [name, setName] = useState(name0);
@@ -201,7 +202,14 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     const zp = zeiger.current;
     if (zp && !nurLesen && (wz === "stift" || wz === "radierer")) {
       ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = 1;
-      for (const [x, y] of pinsel(zp[0], zp[1], opt.groesse)) ctx.strokeRect(ox + x * zoom + 0.5, oy + y * zoom + 0.5, zoom - 1, zoom - 1);
+      const st = opt.form === "stempel" ? ablage.current : null;
+      if (st) {
+        // Stempel halb durchsichtig unter dem Zeiger
+        const x0 = zp[0] - Math.floor(st.w / 2), y0 = zp[1] - Math.floor(st.h / 2), pal = q.palette.map(hexZuRgb), rgba = new Uint8ClampedArray(st.w * st.h * 4);
+        st.teil.forEach((v, i) => { if (v) { const [r, g, b2] = pal[v - 1] ?? [255, 0, 255]; rgba.set([r, g, b2, 255], i * 4); } });
+        ctx.globalAlpha = 0.55; ctx.drawImage(rgbaCanvas(rgba, st.w, st.h), ox + x0 * zoom, oy + y0 * zoom, st.w * zoom, st.h * zoom); ctx.globalAlpha = 1;
+        ctx.strokeRect(ox + x0 * zoom + 0.5, oy + y0 * zoom + 0.5, st.w * zoom - 1, st.h * zoom - 1);
+      } else for (const [x, y] of pinselPunkte(zp[0], zp[1], opt.groesse, opt.form === "spray" || opt.form === "stempel" ? "rund" : opt.form)) ctx.strokeRect(ox + x * zoom + 0.5, oy + y * zoom + 0.5, zoom - 1, zoom - 1);
     }
   }, [ansicht, bild, ebene, opt, wz, nurLesen]);
   useEffect(() => { zeichne(); }, [zeichne, ver]);
@@ -220,19 +228,37 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   };
   const innen = ([x, y]: Punkt) => x >= 0 && y >= 0 && x < p.breite && y < p.hoehe;
 
-  function malen(x: number, y: number, wert: number, alt?: Map<number, number>) {
+  /** ein Pinseltupfer: Form, Spiegeln, Dither; beim Muster malt »a« die Farbe `wert`, »b« die andere (`wert2`) */
+  function malen(x: number, y: number, wert: number, wert2: number, alt?: Map<number, number>) {
     const q = pRef.current, z = q.zellen[ebeneOk][bildOk];
-    for (const pt of pinsel(x, y, opt.groesse)) {
-      const pts = spiegelpunkte(pt, q.breite, q.hoehe, opt.spiegelX, opt.spiegelY);
-      if (alt) for (const [a, b] of pts) { const i = b * q.breite + a; if (a >= 0 && b >= 0 && a < q.breite && b < q.hoehe && !alt.has(i)) alt.set(i, z[i]); }
-      setze(z, q.breite, q.hoehe, pts, wert, opt.dither ? ditherAn : undefined);
+    const m = opt.form === "muster" ? MUSTER.find(k => k.id === opt.muster) ?? MUSTER[0] : null;
+    for (const pt of pinselPunkte(x, y, opt.groesse, opt.form)) {
+      for (const [a, b] of spiegelpunkte(pt, q.breite, q.hoehe, opt.spiegelX, opt.spiegelY)) {
+        if (a < 0 || b < 0 || a >= q.breite || b >= q.hoehe || (opt.dither && !ditherAn(a, b))) continue;
+        let v = wert;
+        if (m) { const mv = musterWert(m, a, b); if (!mv) continue; v = mv === 1 ? wert : wert2; }
+        const i = b * q.breite + a;
+        if (alt && !alt.has(i)) alt.set(i, z[i]);
+        z[i] = v;
+      }
+    }
+  }
+
+  /** Inhalt der Ablage mittig auf (x, y) setzen; radieren macht seine Pixel durchsichtig */
+  function stempeln([x, y]: Punkt, radieren: boolean) {
+    const a = ablage.current, q = pRef.current, z = q.zellen[ebeneOk][bildOk];
+    if (!a) return;
+    const x0 = x - Math.floor(a.w / 2), y0 = y - Math.floor(a.h / 2);
+    for (let j = 0; j < a.h; j++) for (let i = 0; i < a.w; i++) {
+      const v = a.teil[j * a.w + i], px = x0 + i, py = y0 + j;
+      if (v && px >= 0 && py >= 0 && px < q.breite && py < q.hoehe) z[py * q.breite + px] = radieren ? 0 : v;
     }
   }
 
   /** pixelgenau: ein Eck-Pixel zwischen zwei schräg benachbarten Punkten wird zurückgenommen (keine »L«-Treppen) */
   function eckeWeg(z: Extract<Zug, { art: "malen" }>) {
     const f = z.pfad, n = f.length;
-    if (!opt.pixelgenau || opt.groesse !== 1 || n < 3) return;
+    if (!opt.pixelgenau || opt.groesse !== 1 || opt.form === "spray" || opt.form === "muster" || n < 3) return;
     const [a, b, c] = [f[n - 3], f[n - 2], f[n - 1]];
     const nah = (u: Punkt, v: Punkt) => Math.abs(u[0] - v[0]) + Math.abs(u[1] - v[1]) === 1;
     if (!(nah(a, b) && nah(b, c) && Math.abs(a[0] - c[0]) === 1 && Math.abs(a[1] - c[1]) === 1)) return;
@@ -270,8 +296,16 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       setFehler("Diese Ebene ist ausgeblendet — erst einblenden (👁), dann zeichnen."); return;
     }
     switch (wz) {
-      case "stift": case "radierer":
-        { merke(); const alt = new Map<number, number>(); malen(pt[0], pt[1], wert, alt); zug.current = { art: "malen", letzter: pt, wert, pfad: [pt], alt }; neu(); break; }
+      case "stift": case "radierer": {
+        const wert2 = wz === "radierer" ? 0 : farbe[1 - slot];
+        if (opt.form === "stempel") {
+          if (!ablage.current) { setFehler("Für den Stempel erst etwas auswählen und kopieren (Strg+C) — oder »📋 aus Auswahl« drücken."); return; }
+          merke(); stempeln(pt, wz === "radierer");
+          zug.current = { art: "malen", letzter: pt, wert, wert2, pfad: [pt], alt: new Map(), stempel: pt }; neu(); break;
+        }
+        merke(); const alt = new Map<number, number>(); malen(pt[0], pt[1], wert, wert2, alt);
+        zug.current = { art: "malen", letzter: pt, wert, wert2, pfad: [pt], alt }; neu(); break;
+      }
       case "fuellen":
         if (!innen(pt)) return;
         merke();
@@ -300,9 +334,15 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     zeiger.current = pt;
     if (!z) { zeichne(); return; }
     if (z.art === "pan") { setAnsicht(a => ({ ...a, ox: z.ox + e.clientX - z.sx, oy: z.oy + e.clientY - z.sy })); return; }
+    if (z.art === "malen" && z.stempel) {
+      // Stempel: erst wieder, wenn der Zeiger eine Stempelbreite weiter ist
+      const a = ablage.current;
+      if (a && Math.max(Math.abs(pt[0] - z.stempel[0]) / a.w, Math.abs(pt[1] - z.stempel[1]) / a.h) >= 1) { stempeln(pt, wz === "radierer"); z.stempel = pt; }
+      z.letzter = pt; zeichne(); return;
+    }
     if (z.art === "malen") {
       for (const [x, y] of linie(z.letzter[0], z.letzter[1], pt[0], pt[1]).slice(1)) {
-        malen(x, y, z.wert, z.alt);
+        malen(x, y, z.wert, z.wert2, z.alt);
         z.pfad.push([x, y]);
         eckeWeg(z);
       }
@@ -344,6 +384,13 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     });
   }
   function rad(e: RWheelEvent) {
+    // Strg+Rad: Pinselgröße, Strg+Shift+Rad: Pinselform
+    if (e.ctrlKey || e.metaKey) {
+      const d = (e.deltaY || e.deltaX) < 0 ? 1 : -1, n = PINSEL_FORMEN.length;
+      if (e.shiftKey) setOpt(o => ({ ...o, form: PINSEL_FORMEN[(PINSEL_FORMEN.findIndex(f => f.id === o.form) + d + n) % n].id }));
+      else setOpt(o => ({ ...o, groesse: Math.max(1, Math.min(MAX_PINSEL, o.groesse + d)) }));
+      return;
+    }
     const r = canvas.current!.getBoundingClientRect();
     zoomen(e.deltaY < 0 ? 1 : -1, e.clientX - r.left, e.clientY - r.top);
   }
@@ -407,7 +454,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       }
       if (k === "x") { setFarbe(f => [f[1], f[0]]); return; }
       if (k === "[") { setOpt(o => ({ ...o, groesse: Math.max(1, o.groesse - 1) })); return; }
-      if (k === "]") { setOpt(o => ({ ...o, groesse: Math.min(8, o.groesse + 1) })); return; }
+      if (k === "]") { setOpt(o => ({ ...o, groesse: Math.min(MAX_PINSEL, o.groesse + 1) })); return; }
       if (k === ",") { setBild(b => Math.max(0, b - 1)); return; }
       if (k === ".") { setBild(b => Math.min(pRef.current.bilder.length - 1, b + 1)); return; }
       if (k === "+" || k === "=") { zoomen(1); return; }
@@ -490,11 +537,22 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
               </button>
             ))}
             <div className="lg:border-t border-line lg:pt-2 lg:mt-1 flex lg:flex-col flex-wrap gap-1 text-sm">
-              {(wz === "stift" || wz === "radierer") && (
-                <label className="flex items-center gap-1" title="Pinselgröße ([ und ])">Größe
-                  <input type="range" min={1} max={8} value={opt.groesse} onChange={e => setOpt({ ...opt, groesse: +e.target.value })} className="w-16" />
-                  <span className="text-xs">{opt.groesse}</span></label>
-              )}
+              {(wz === "stift" || wz === "radierer") && <>
+                {opt.form !== "stempel" && <label className="flex items-center gap-1" title="Pinselgröße ([ und ], Strg+Mausrad)">Größe
+                  <input type="range" min={1} max={MAX_PINSEL} value={opt.groesse} onChange={e => setOpt({ ...opt, groesse: +e.target.value })} className="w-16" />
+                  <span className="text-xs">{opt.groesse}</span></label>}
+                <div className="flex flex-wrap gap-0.5" role="group" aria-label="Pinselform" title="Pinselform (Strg+Shift+Mausrad)">
+                  {PINSEL_FORMEN.map(f => <button key={f.id} title={f.label} aria-pressed={opt.form === f.id} onClick={() => setOpt({ ...opt, form: f.id })}
+                    className={`rounded px-1.5 py-0.5 text-sm ${opt.form === f.id ? "bg-accent text-accent-fg" : "hover:bg-surface-hover"}`}>{f.icon}</button>)}
+                </div>
+                {opt.form === "muster" && <select className="input text-xs py-0.5" aria-label="Muster" title="»a« malt die gewählte Farbe, »b« die andere" value={opt.muster} onChange={e => setOpt({ ...opt, muster: e.target.value })}>
+                  {MUSTER.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
+                </select>}
+                {opt.form === "stempel" && <>
+                  <button className="chip" title="Auswahl (oder ganzes Bild) dieser Ebene wird der Stempel" onClick={() => { kopiereAuswahl(false); zeichne(); }}>📋 aus Auswahl</button>
+                  <span className="text-xs text-muted">{ablage.current ? `Stempel ${ablage.current.w}×${ablage.current.h}` : "Ablage leer"}</span>
+                </>}
+              </>}
               {wz === "stift" && opt.groesse === 1 && <Haken an={opt.pixelgenau} setze={v => setOpt({ ...opt, pixelgenau: v })} titel="Striche ohne dicke Ecken: an Knicken bleibt kein zusätzliches Pixel stehen">◢ pixelgenau</Haken>}
               {(wz === "rechteck" || wz === "ellipse") && <Haken an={opt.gefuellt} setze={v => setOpt({ ...opt, gefuellt: v })}>gefüllt</Haken>}
               {wz === "fuellen" && <Haken an={opt.global} setze={v => setOpt({ ...opt, global: v })} titel="alle Pixel dieser Farbe, nicht nur zusammenhängende">überall</Haken>}
@@ -522,7 +580,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
             </div>
             {zeiger.current && innen(zeiger.current) && <div className="absolute top-2 left-2 text-xs text-muted bg-surface/90 rounded px-1.5">x {zeiger.current[0]} · y {zeiger.current[1]}</div>}
           </div>
-          <p className="text-xs text-muted">Linke Maustaste: linke Farbe · rechte Maustaste: rechte Farbe · Mausrad: Zoom · Leertaste oder Mitteltaste + Ziehen: Ansicht verschieben · Shift: gerade Linien und Quadrate · Strg+C/X/V mit Auswahl</p>
+          <p className="text-xs text-muted">Linke Maustaste: linke Farbe · rechte Maustaste: rechte Farbe · Mausrad: Zoom · Strg+Mausrad: Pinselgröße · Strg+Shift+Mausrad: Pinselform · Leertaste oder Mitteltaste + Ziehen: Ansicht verschieben · Shift: gerade Linien und Quadrate · Strg+C/X/V mit Auswahl</p>
           <Zeitleiste dlg={dlg} p={p} ver={ver} bild={bildOk} setBild={setBild} bereich={bereich} setBereich={setBereich} nurLesen={nurLesen}
             aendern={aendern} zwiebel={opt.zwiebel} setZwiebel={v => setOpt({ ...opt, zwiebel: v })}
             bewegung={(o, alle, dauer) => {
