@@ -137,6 +137,11 @@ export default function ImportDialog({ datei, projektPalette, passend, schliesse
             {o.hg === "hell" && regler("ab Helligkeit", o.hell, v => setze({ hell: v }), 150, 252, "Pixel mindestens so hell (und kaum farbig) gelten als Hintergrund")}
             {o.hg !== "aus" && regler("Saum", o.saum, v => setze({ saum: v }), 0, 3, "so viele Pixel heller Rand (Kantenglättung) werden an der Figur noch entfernt")}
             {o.hg !== "aus" && o.hg !== "farbe" && o.spalten * o.zeilen > 1 && <label className="flex items-center gap-1"><input type="checkbox" checked={o.jeFeld} onChange={e => setze({ jeFeld: e.target.checked })} /> je Feld vom Feldrand her</label>}
+            {o.hg !== "aus" && o.hg !== "farbe" && <>
+              {o.jeFeld && o.spalten * o.zeilen > 1 && <label className="flex items-center gap-1" title="Hintergrund, den Flügel oder Beine nur in einem Bild einschließen: ist die Stelle im Bild davor oder danach (gleiche Zeile) offen, fällt sie auch hier weg. Augen und Lichter bleiben, weil sie in jedem Bild in der Figur liegen.">
+                <input type="checkbox" checked={o.lochFolge} onChange={e => setze({ lochFolge: e.target.checked })} /> eingeschlossene Flächen über die Folge</label>}
+              {regler("Löcher ab", o.lochGroesse, v => setze({ lochGroesse: v }), 0, 400, "eingeschlossene Flächen in Hintergrundfarbe ab so vielen Pixeln (im Original) entfernen; 0 = aus. Klein lassen schützt Augen und Lichter.")}
+            </>}
             {regler("Deckkraft-Schwelle", o.alphaSchwelle, v => setze({ alphaSchwelle: v }), 1, 255, "halbdurchsichtige Pixel darunter werden durchsichtig, darüber deckend")}
           </fieldset>
 

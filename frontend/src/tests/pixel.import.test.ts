@@ -143,3 +143,33 @@ describe("Import in den Editor", () => {
     expect(p.tags).toEqual([{ name: "laufen", von: 0, bis: 1 }]);
   });
 });
+
+describe("Import: eingeschlossene Flächen", () => {
+  const o = { ...STANDARD_IMPORT, hg: "rand" as const, saum: 0, spalten: 3, zeilen: 1, jeFeld: true };
+  // drei 10×10-Felder: im mittleren schließen »Flügel« (rot) ein 4×4-Weiß ein, davor und danach ist es offen;
+  // ein 1-Pixel-»Auge« (weiß in rotem Kopf, oben links) liegt in jedem Bild an derselben Stelle
+  const sheet = bild(30, 10, (X, y) => {
+    const k = Math.floor(X / 10), x = X % 10;
+    if (x >= 1 && x <= 3 && y >= 1 && y <= 3) return x === 2 && y === 2 ? WEISS : ROT;
+    const fluegel = x >= 4 && x <= 9 && y >= 4 && y <= 9 && (x === 4 || x === 9 || y === 4 || y === 9);
+    if (k === 1 && fluegel) return ROT;
+    if (k !== 1 && fluegel && y !== 9) return ROT; // unten offen
+    return WEISS;
+  });
+  const loch = (b: Rgba) => alpha(b, 16, 6), auge = (b: Rgba, k: number) => alpha(b, k * 10 + 2, 2);
+
+  it("ohne Regel bleibt das eingeschlossene Weiß", () => {
+    expect(loch(hintergrundEntfernen(sheet, { ...o, lochFolge: false }))).toBe(255);
+  });
+  it("über die Folge: das Loch fällt weg, das Auge bleibt", () => {
+    const b = hintergrundEntfernen(sheet, o);
+    expect(loch(b)).toBe(0);
+    expect(alpha(b, 14, 4)).toBe(255);
+    for (const k of [0, 1, 2]) expect(auge(b, k)).toBe(255);
+  });
+  it("ab Größe: großes Loch weg, kleines Auge bleibt", () => {
+    const b = hintergrundEntfernen(sheet, { ...o, lochFolge: false, lochGroesse: 4 });
+    expect(loch(b)).toBe(0);
+    for (const k of [0, 1, 2]) expect(auge(b, k)).toBe(255);
+  });
+});

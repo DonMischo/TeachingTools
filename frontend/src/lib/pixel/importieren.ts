@@ -31,6 +31,10 @@ export interface ImportOptionen {
   saum: number;
   /** Fluten je Rasterfeld (sonst nur vom Bildrand) */
   jeFeld: boolean;
+  /** eingeschlossene Flächen in Hintergrundfarbe ab dieser Größe in Pixeln entfernen (0 = aus) */
+  lochGroesse: number;
+  /** eingeschlossene Flächen entfernen, die im Nachbarbild derselben Zeile offener Hintergrund sind */
+  lochFolge: boolean;
   /** Deckkraft darunter gilt als durchsichtig */
   alphaSchwelle: number;
   /** Anzahl Farben nach dem Reduzieren (2…255) */
@@ -48,7 +52,7 @@ export const SHEET_TAGS = ["stehen", "laufen", "angreifen", "spezial"];
 
 export const STANDARD_IMPORT: ImportOptionen = {
   spalten: 1, zeilen: 1, zielW: 32, zielH: 32, skalierung: "mittel",
-  hg: "aus", hgFarbe: null, toleranz: 40, hell: 224, saum: 1, jeFeld: true, alphaSchwelle: 128,
+  hg: "aus", hgFarbe: null, toleranz: 40, hell: 224, saum: 1, jeFeld: true, lochGroesse: 0, lochFolge: true, alphaSchwelle: 128,
   farben: 32, palette: null, dither: "aus", tags: SHEET_TAGS, leereWeg: true, dauer: 120,
 };
 
@@ -99,13 +103,21 @@ export function felder(w: number, h: number, spalten: number, zeilen: number) {
   return aus;
 }
 
-/** Hintergrund durchsichtig machen (gibt ein neues Bild zurück) */
-export function hintergrundEntfernen(q: Rgba, o: Pick<ImportOptionen, "hg" | "hgFarbe" | "toleranz" | "hell" | "saum" | "jeFeld" | "spalten" | "zeilen" | "alphaSchwelle">): Rgba {
+/**
+ * Hintergrund durchsichtig machen (gibt ein neues Bild zurück).
+ *
+ * rand/hell fluten vom (Feld-)Rand her. Eingeschlossene Flächen in Hintergrundfarbe — zwischen Beinen, unter
+ * Flügeln — erreicht das Fluten nicht. Sie fallen in einem zweiten Schritt weg, wenn sie mindestens `lochGroesse`
+ * Pixel groß sind, oder mit `lochFolge`, wenn im Nachbarbild derselben Zeile (davor/danach) mindestens die Hälfte
+ * dieser Stelle offener Hintergrund ist: Ein Flügel schließt die Lücke nur in einem Bild, Augen und Lichter
+ * liegen dagegen in jedem Bild in der Figur.
+ */
+export function hintergrundEntfernen(q: Rgba, o: Pick<ImportOptionen, "hg" | "hgFarbe" | "toleranz" | "hell" | "saum" | "jeFeld" | "spalten" | "zeilen" | "alphaSchwelle"> & Partial<Pick<ImportOptionen, "lochGroesse" | "lochFolge">>): Rgba {
   const b: Rgba = { d: new Uint8ClampedArray(q.d), w: q.w, h: q.h };
   if (o.hg === "aus") return b;
   const d = b.d, W = b.w, g = grenze(o.toleranz);
   const bereiche = o.jeFeld && o.spalten * o.zeilen > 1 ? felder(W, b.h, o.spalten, o.zeilen) : [{ x: 0, y: 0, w: W, h: b.h, zeile: 0 }];
-  for (const f of bereiche) {
+  const stand = bereiche.map(f => {
     const farbe = o.hgFarbe ?? randFarbe(b, f.x, f.y, f.w, f.h);
     const istHg = (i: number) => {
       const p = i * 4;
@@ -145,6 +157,33 @@ export function hintergrundEntfernen(q: Rgba, o: Pick<ImportOptionen, "hg" | "hg
         if (y < f.y + f.h - 1) rein(x, y + 1);
       }
     }
+    return { f, frei, istHg, imSaum, offen: frei.slice() };
+  });
+
+  // eingeschlossene Flächen in Hintergrundfarbe (nur beim Fluten; »farbe« nimmt ohnehin alles)
+  const groesse = o.lochGroesse ?? 0, folge = !!o.lochFolge && bereiche.length > 1;
+  if (o.hg !== "farbe" && (groesse > 0 || folge)) stand.forEach(({ f, frei, istHg, offen }, k) => {
+    const nachbarn = folge ? [stand[k - 1], stand[k + 1]].filter(n => n && n.f.zeile === f.zeile && n.f.w === f.w && n.f.h === f.h) : [];
+    const gesehen = new Uint8Array(f.w * f.h);
+    for (let start = 0; start < f.w * f.h; start++) {
+      if (offen[start] || gesehen[start] || !istHg((f.y + ((start / f.w) | 0)) * W + f.x + (start % f.w))) continue;
+      // eine eingeschlossene Fläche einsammeln (4er-Nachbarn)
+      const flaeche = [start], stapel = [start];
+      gesehen[start] = 1;
+      while (stapel.length) {
+        const l = stapel.pop()!, lx = l % f.w, ly = (l / f.w) | 0;
+        for (const [nx, ny] of [[lx - 1, ly], [lx + 1, ly], [lx, ly - 1], [lx, ly + 1]]) {
+          if (nx < 0 || ny < 0 || nx >= f.w || ny >= f.h) continue;
+          const m = ny * f.w + nx;
+          if (!gesehen[m] && !offen[m] && istHg((f.y + ny) * W + f.x + nx)) { gesehen[m] = 1; flaeche.push(m); stapel.push(m); }
+        }
+      }
+      const offenNebenan = nachbarn.some(n => flaeche.filter(l => n.offen[l]).length * 2 >= flaeche.length);
+      if ((groesse > 0 && flaeche.length >= groesse) || offenNebenan) for (const l of flaeche) frei[l] = 1;
+    }
+  });
+
+  for (const { f, frei, imSaum } of stand) {
     // Saum: helle/ähnliche Kantenpixel neben dem Hintergrund (Anti-Aliasing-Reste) nach und nach weg
     for (let s = 0; s < o.saum; s++) {
       const weg: number[] = [];
