@@ -4,7 +4,7 @@
  * bleiben stehen (Hintergrund). Alles mit nächstem Nachbarn, damit keine neuen Farben entstehen.
  */
 import type { Projekt } from "./dokument";
-import { drehen3d, type Koerper } from "./verformen";
+import { ansichtenDrehen, drehen3d, type Koerper } from "./verformen";
 
 export type Bewegung = "verschieben" | "huepfen" | "wackeln" | "drehen" | "pulsieren" | "atmen" | "blinken" | "ausblenden" | "einblenden" | "farbzyklus"
   | "portal" | "kreiseln" | "wiegen";
@@ -41,11 +41,13 @@ export interface BewegungsOptionen {
   farbBis: number;
   /** Zahl der Wellen über die Bildbreite für »portal« */
   wellen: number;
-  /** »kreiseln«: angenommener Körper (Kreis → Kugel, Quadrat → Würfel) */
+  /** »kreiseln«: angenommener Körper (Kreis → Kugel, Quadrat → Würfel, Vorder- + Seitenbild) */
   koerper: Koerper;
+  /** »kreiseln« mit Körper »ansichten«: Index des Bilds mit der Seitenansicht */
+  seitenBild: number;
 }
 
-export const STANDARD_BEWEGUNG: BewegungsOptionen = { art: "huepfen", bilder: 8, dx: 8, dy: 0, umlauf: true, weite: 4, winkel: 360, staerke: 0.2, farbVon: 1, farbBis: 4, wellen: 1.5, koerper: "flach" };
+export const STANDARD_BEWEGUNG: BewegungsOptionen = { art: "huepfen", bilder: 8, dx: 8, dy: 0, umlauf: true, weite: 4, winkel: 360, staerke: 0.2, farbVon: 1, farbBis: 4, wellen: 1.5, koerper: "flach", seitenBild: -1 };
 
 /** 4×4-Bayer-Schwellen (0…15) fürs Dither-Blenden */
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -106,13 +108,13 @@ function abgetastet(z: Uint8Array, w: number, h: number, quelle: (x: number, y: 
 }
 
 /** 3D-Drehung um die senkrechte Achse durch die Mitte des Inhalts, auf die Zellgröße zugeschnitten */
-function kreiselt(z: Uint8Array, w: number, h: number, grad: number, koerper: Koerper) {
+function kreiselt(z: Uint8Array, w: number, h: number, grad: number, koerper: Koerper, seite?: Uint8Array) {
   let x0 = w, x1 = -1;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (z[y * w + x]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); }
   if (x1 < 0) return z.slice();
   const bw = x1 - x0 + 1, teil = new Uint8Array(bw * h);
   for (let y = 0; y < h; y++) teil.set(z.subarray(y * w + x0, y * w + x1 + 1), y * bw);
-  const d = drehen3d({ teil, w: bw, h }, grad, 0, 0, koerper), n = new Uint8Array(z.length);
+  const d = koerper === "ansichten" && seite ? ansichtenDrehen({ teil, w: bw, h }, { teil: seite, w, h }, grad) : drehen3d({ teil, w: bw, h }, grad, 0, 0, koerper), n = new Uint8Array(z.length);
   const ox = Math.round(x0 + bw / 2 - d.w / 2), oy = Math.round(h / 2 - d.h / 2);
   for (let y = 0; y < d.h; y++) for (let x = 0; x < d.w; x++) {
     const v = d.teil[y * d.w + x], X = ox + x, Y = oy + y;
@@ -121,8 +123,8 @@ function kreiselt(z: Uint8Array, w: number, h: number, grad: number, koerper: Ko
   return n;
 }
 
-/** Bild k von n der Bewegung aus der Zelle z */
-export function bewegungsBild(z: Uint8Array, w: number, h: number, o: BewegungsOptionen, k: number): Uint8Array {
+/** Bild k von n der Bewegung aus der Zelle z (`seite`: Zelle der Seitenansicht für »kreiseln« mit Vorder- + Seitenbild) */
+export function bewegungsBild(z: Uint8Array, w: number, h: number, o: BewegungsOptionen, k: number, seite?: Uint8Array): Uint8Array {
   const n = Math.max(1, o.bilder), t = k / n, tEnde = n > 1 ? k / (n - 1) : 1;
   switch (o.art) {
     case "verschieben": return versetzt(z, w, h, Math.round(o.dx * t), Math.round(o.dy * t), o.umlauf);
@@ -154,7 +156,7 @@ export function bewegungsBild(z: Uint8Array, w: number, h: number, o: BewegungsO
         Math.floor(y + 0.5 - A * Math.sin(f * (x + 0.5) / w - ph)),
       ]);
     }
-    case "kreiseln": return kreiselt(z, w, h, o.winkel * t, o.koerper);
+    case "kreiseln": return kreiselt(z, w, h, o.winkel * t, o.koerper, seite);
     case "wiegen": {
       // oben schwingt am weitesten, die unterste Zeile des Inhalts steht fest
       const unten = boden(z, w, h), oben = decke(z, w, h), hoehe = Math.max(1, unten - oben), aus = o.weite * Math.sin(2 * Math.PI * t);
@@ -179,10 +181,13 @@ export function bewegungsBild(z: Uint8Array, w: number, h: number, o: BewegungsO
 export function bewegungEinfuegen(p: Projekt, bild: number, ebenen: string[], o: BewegungsOptionen, dauer: number, tag: string) {
   const n = Math.max(2, Math.min(o.bilder, 64 - p.bilder.length + 1));
   const quelle = Object.fromEntries(p.ebenen.map(e => [e.id, p.zellen[e.id][bild].slice()]));
+  // Seitenansicht vor dem Einfügen der neuen Bilder merken (danach verschieben sich die Nummern)
+  const mitSeite = o.art === "kreiseln" && o.koerper === "ansichten" && o.seitenBild >= 0 && o.seitenBild < p.bilder.length;
+  const seite = Object.fromEntries(p.ebenen.map(e => [e.id, mitSeite ? p.zellen[e.id][o.seitenBild].slice() : undefined]));
   p.bilder.splice(bild + 1, 0, ...Array.from({ length: n - 1 }, () => ({ dauer })));
   p.bilder[bild].dauer = dauer;
   for (const e of p.ebenen) {
-    const neu = Array.from({ length: n }, (_, k) => ebenen.includes(e.id) ? bewegungsBild(quelle[e.id], p.breite, p.hoehe, { ...o, bilder: n }, k) : quelle[e.id].slice());
+    const neu = Array.from({ length: n }, (_, k) => ebenen.includes(e.id) ? bewegungsBild(quelle[e.id], p.breite, p.hoehe, { ...o, bilder: n }, k, seite[e.id]) : quelle[e.id].slice());
     p.zellen[e.id].splice(bild, 1, ...neu);
   }
   for (const t of p.tags) { if (t.von > bild) t.von += n - 1; if (t.bis >= bild) t.bis += n - 1; }

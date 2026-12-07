@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { drehen90 } from "@/lib/pixel/werkzeuge";
-import { drehen3d, drehenTeil, scale2x, verformen, STANDARD_VERFORMEN } from "@/lib/pixel/verformen";
+import { ansichtenDrehen, drehen3d, drehenTeil, scale2x, verformen, STANDARD_VERFORMEN } from "@/lib/pixel/verformen";
 import { bewegungsBild, STANDARD_BEWEGUNG } from "@/lib/pixel/animation";
 
 const t = (w: number, h: number, f: (x: number, y: number) => number) => {
@@ -119,5 +119,33 @@ describe("3D annehmen", () => {
   it("auto: rechteckig → Block, rund → gewölbt", () => {
     expect([...drehen3d(quadrat, 40, 20, 0, "auto").teil]).toEqual([...drehen3d(quadrat, 40, 20, 0, "block").teil]);
     expect([...drehen3d(kreis, 40, 20, 0, "auto").teil]).toEqual([...drehen3d(kreis, 40, 20, 0, "gewoelbt").teil]);
+  });
+});
+
+describe("Vorder- und Seitenbild", () => {
+  // vorn: Figur 4 breit (Farbe 1, Gesicht 3 in der Mitte); Seite: 3 tief (Farbe 2, Nase 4 links)
+  const vorn = t(7, 8, (x, y) => (x >= 1 && x <= 4 && y >= 1 && y <= 6 ? (y === 2 && (x === 2 || x === 3) ? 3 : 1) : 0));
+  const seite = t(7, 8, (x, y) => (x <= 2 && y >= 1 && y <= 6 ? (y === 2 && x === 0 ? 4 : 2) : 0));
+
+  it("0° zeigt genau das Vorderbild", () => {
+    const d = ansichtenDrehen(vorn, seite, 0);
+    expect([d.w, d.h]).toEqual([7, 8]);
+    expect([...d.teil]).toEqual([...vorn.teil]);
+  });
+  it("90° um y zeigt genau das Seitenbild (ohne leere Spalten)", () => {
+    const d = ansichtenDrehen(vorn, seite, 90);
+    expect([d.w, d.h]).toEqual([3, 8]);
+    const erwartet = Array.from({ length: 8 * 3 }, (_, i) => seite.teil[Math.floor(i / 3) * 7 + (i % 3)]);
+    expect([...d.teil]).toEqual(erwartet);
+  });
+  it("45° dazwischen: beide Ansichten sichtbar, keine neuen Farben", () => {
+    const d = ansichtenDrehen(vorn, seite, 45), farben = new Set(d.teil);
+    expect(farben.has(1) || farben.has(3)).toBe(true);
+    expect(farben.has(2) || farben.has(4)).toBe(true);
+    expect([...farben].every(f => [0, 1, 2, 3, 4].includes(f))).toBe(true);
+  });
+  it("ohne Seitenbild-Inhalt wie flach", () => {
+    const leer = t(7, 8, () => 0);
+    expect([...ansichtenDrehen(vorn, leer, 30).teil]).toEqual([...drehen3d(vorn, 30).teil]);
   });
 });

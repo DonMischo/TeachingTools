@@ -63,8 +63,9 @@ type Zug =
   | { art: "drehen"; mx: number; my: number; a0: number; w0: number }
   | { art: "verformen"; sx: number; sy: number; w0: number; x0: number };
 /** Einstellungen der Werkzeuge Drehen und Verformen (wirken auf die Auswahl, sonst die ganze Ebene) */
-interface Trafo { winkel: number; glatt: boolean; v: VerformOptionen; alleBilder: boolean }
-const TRAFO_START: Trafo = { winkel: 0, glatt: true, v: STANDARD_VERFORMEN, alleBilder: false };
+/** `seite`: Bild mit der Seitenansicht für »3D annehmen: Vorder- + Seitenbild« (−1 = keins) */
+interface Trafo { winkel: number; glatt: boolean; v: VerformOptionen; alleBilder: boolean; seite: number }
+const TRAFO_START: Trafo = { winkel: 0, glatt: true, v: STANDARD_VERFORMEN, alleBilder: false, seite: -1 };
 
 export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurLesen, lehrkraft, zugang, zurueck, kopieren, gespeichert, melde }: {
   id: number; name: string; daten: PixelDaten; geteilt: boolean; nurLesen: boolean; lehrkraft: boolean; zugang?: MausZugang;
@@ -519,7 +520,10 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   function trafoRechnen(z: Uint8Array, q: Projekt, art: Werkzeug = wz) {
     const r: Auswahl = auswahl.current ?? { x: 0, y: 0, w: q.breite, h: q.hoehe };
     const t: Teil = { teil: ausschnittAuswahl(z, q.breite, r), w: r.w, h: r.h };
-    const teil = art === "drehen" ? drehenTeil(t, trafo.winkel, trafo.glatt) : verformen(t, trafo.v);
+    // Seitenansicht: dasselbe Rechteck aus dem gewählten Bild (ohne Maske), Zeilen passen so zum Vorderbild
+    const sz = trafo.v.koerper === "ansichten" ? q.zellen[ebeneOk]?.[trafo.seite] : undefined;
+    const seite: Teil | null = sz ? { teil: ausschnittAuswahl(sz, q.breite, { x: r.x, y: r.y, w: r.w, h: r.h }), w: r.w, h: r.h } : null;
+    const teil = art === "drehen" ? drehenTeil(t, trafo.winkel, trafo.glatt) : verformen(t, trafo.v, seite);
     return { r, teil, x0: Math.round(r.x + r.w / 2 - teil.w / 2), y0: Math.round(r.y + r.h / 2 - teil.h / 2) };
   }
   /** Vorschau beim Zeichnen; gemerkt, damit Mausbewegungen nicht jedes Mal neu drehen */
@@ -712,7 +716,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
               {(wz === "fuellen" || wz === "zauberstab") && <Haken an={opt.global} setze={v => setOpt({ ...opt, global: v })} titel="alle Pixel dieser Farbe, nicht nur zusammenhängende">überall</Haken>}
               {wz === "lasso" && <Haken an={opt.magnet} setze={v => setOpt({ ...opt, magnet: v })} titel="rastet an Umrissen und Farbgrenzen der aktiven Ebene ein und folgt ihnen">🧲 magnetisch</Haken>}
               {(wz === "auswahl" || wz === "lasso" || wz === "zauberstab") && <span className="text-xs text-muted">Shift: dazu · Alt: weg · Esc: aufheben</span>}
-              {(wz === "drehen" || wz === "verformen") && <TrafoFeld wz={wz} t={trafo} setze={setTrafo} an={trafoAn} anwenden={() => trafoAnwenden()} auswahl={!!auswahl.current} />}
+              {(wz === "drehen" || wz === "verformen") && <TrafoFeld wz={wz} t={trafo} setze={setTrafo} an={trafoAn} anwenden={() => trafoAnwenden()} auswahl={!!auswahl.current} bilder={p.bilder.length} bild={bildOk} />}
               <Haken an={opt.spiegelX} setze={v => setOpt({ ...opt, spiegelX: v })} titel="Symmetrie links/rechts">⇆ spiegeln</Haken>
               <Haken an={opt.spiegelY} setze={v => setOpt({ ...opt, spiegelY: v })} titel="Symmetrie oben/unten">⇅ spiegeln</Haken>
               <Haken an={opt.dither} setze={v => setOpt({ ...opt, dither: v })} titel="nur jedes zweite Pixel (Schachbrett) – für Verläufe">▚ Dither</Haken>
@@ -938,7 +942,7 @@ function Zeitleiste({ dlg, p, ver, bild, setBild, bereich, setBereich, nurLesen,
         {!nurLesen && <button className={`chip ${bwOffen ? "chip-on" : ""}`} title="aus diesem Bild eine Animation erzeugen" onClick={() => setBwOffen(!bwOffen)}>🎬 Bewegung …</button>}
         <label className="flex items-center gap-1 ml-2" title="vorheriges und nächstes Bild durchscheinen lassen"><input type="checkbox" checked={zwiebel} onChange={e => setZwiebel(e.target.checked)} />🧅 Zwiebelhaut</label>
       </div>
-      {bwOffen && !nurLesen && <BewegungsFeld p={p} frei={MAX_BILDER - p.bilder.length + 1} los={(o, alle, dauer) => { bewegung(o, alle, dauer); setBwOffen(false); }} />}
+      {bwOffen && !nurLesen && <BewegungsFeld p={p} bild={Math.min(bild, p.bilder.length - 1)} frei={MAX_BILDER - p.bilder.length + 1} los={(o, alle, dauer) => { bewegung(o, alle, dauer); setBwOffen(false); }} />}
       <div className="flex gap-1 overflow-x-auto pb-1">
         {p.bilder.map((_, k) => (
           <button key={k} onClick={e => { setBild(k); setBereich(e.shiftKey ? [bild, k] : [k, k]); }}
@@ -1105,7 +1109,7 @@ function ExportMenue({ p, name, bild, melde }: { p: Projekt; name: string; bild:
 
 
 /** Bewegung aus dem aktuellen Bild: Art, Bilderzahl, Werte, Ebenen */
-function BewegungsFeld({ p, frei, los }: { p: Projekt; frei: number; los: (o: BewegungsOptionen, alleEbenen: boolean, dauer: number) => void }) {
+function BewegungsFeld({ p, bild, frei, los }: { p: Projekt; bild: number; frei: number; los: (o: BewegungsOptionen, alleEbenen: boolean, dauer: number) => void }) {
   const [o, setO] = useState<BewegungsOptionen>({ ...STANDARD_BEWEGUNG, farbBis: Math.min(4, p.palette.length) });
   const [alle, setAlle] = useState(false);
   const [dauer, setDauer] = useState(100);
@@ -1127,7 +1131,8 @@ function BewegungsFeld({ p, frei, los }: { p: Projekt; frei: number; los: (o: Be
           <Haken an={o.umlauf} setze={v => setO({ ...o, umlauf: v })} titel="was hinausgleitet, kommt gegenüber wieder herein">Umlauf</Haken></>}
         {(o.art === "huepfen" || o.art === "wackeln" || o.art === "portal" || o.art === "wiegen") && zahl(o.art === "huepfen" ? "Höhe (px)" : o.art === "portal" ? "Ausschlag (px)" : "Weite (px)", o.weite, v => setO({ ...o, weite: v }), 1, 64)}
         {o.art === "portal" && zahl("Wellen", o.wellen, v => setO({ ...o, wellen: v }), 0.5, 8, 0.5)}
-        {o.art === "kreiseln" && <KoerperWahl wert={o.koerper} setze={k => setO({ ...o, koerper: k })} />}
+        {o.art === "kreiseln" && <KoerperWahl wert={o.koerper} setze={k => setO({ ...o, koerper: k })}
+          bilder={p.bilder.length} bild={bild} seite={o.seitenBild} setzeSeite={s => setO({ ...o, seitenBild: s })} />}
         {(o.art === "drehen" || o.art === "kreiseln") && zahl("Winkel (°)", o.winkel, v => setO({ ...o, winkel: v }), -720, 720, 15)}
         {(o.art === "pulsieren" || o.art === "atmen") && zahl("Stärke (%)", Math.round(o.staerke * 100), v => setO({ ...o, staerke: v / 100 }), 1, 80)}
         {o.art === "farbzyklus" && <>{zahl("Farbe von", o.farbVon, v => setO({ ...o, farbVon: v }), 1, p.palette.length)}{zahl("bis", o.farbBis, v => setO({ ...o, farbBis: v }), 1, p.palette.length)}</>}
@@ -1198,19 +1203,35 @@ function ModifierListe({ ebene, p, merke, aendern, neu }: { ebene: Ebene; p: Pro
 }
 
 /** »3D annehmen«: welcher Körper hinter dem Bild steckt, wenn es in 3D gedreht wird */
-function KoerperWahl({ wert, setze }: { wert: Koerper; setze: (k: Koerper) => void }) {
+function KoerperWahl({ wert, setze, bilder, bild, seite, setzeSeite }: {
+  wert: Koerper; setze: (k: Koerper) => void; bilder: number; bild: number; seite: number; setzeSeite: (s: number) => void;
+}) {
+  // ohne gewählte Seitenansicht: das nächste Bild (oder das vorige, wenn es das letzte ist)
+  const vorschlag = bild + 1 < bilder ? bild + 1 : Math.max(0, bild - 1);
+  const s = seite >= 0 && seite < bilder ? seite : vorschlag;
   return (
-    <label className="flex items-center gap-1 text-xs" title="Kreis → Kugel, Quadrat → Würfel: das Bild bekommt Tiefe, beim Drehen sieht man Seiten">3D annehmen
-      <select className="input text-xs py-0.5" value={wert} onChange={e => setze(e.target.value as Koerper)}>
-        {KOERPER.map(k => <option key={k.id} value={k.id} title={k.text}>{k.label}</option>)}
-      </select>
-    </label>
+    <div className="flex flex-col gap-1 text-xs">
+      <label className="flex items-center gap-1" title="Kreis → Kugel, Quadrat → Würfel: das Bild bekommt Tiefe, beim Drehen sieht man Seiten">3D annehmen
+        <select className="input text-xs py-0.5" value={wert} onChange={e => { const k = e.target.value as Koerper; setze(k); if (k === "ansichten") setzeSeite(s); }}>
+          {KOERPER.map(k => <option key={k.id} value={k.id} title={k.text}>{k.label}</option>)}
+        </select>
+      </label>
+      {wert === "ansichten" && <>
+        <label className="flex items-center gap-1" title="Bei +90° um y zeigt der Körper genau dieses Bild; dazwischen entstehen die Übergänge">Seitenbild
+          <select className="input text-xs py-0.5" value={s} onChange={e => setzeSeite(+e.target.value)}>
+            {Array.from({ length: bilder }, (_, i) => <option key={i} value={i} disabled={i === bild}>Bild {i + 1}{i === bild ? " (vorn)" : ""}</option>)}
+          </select>
+        </label>
+        {(bilder < 2 || s === bild) && <span className="text-bad">Leg die Seitenansicht in ein zweites Bild.</span>}
+        <span className="text-muted">Vorn ist das aktuelle Bild (Bild {bild + 1}). Bei +90° um y zeigt der Körper genau das Seitenbild, bei −90° gespiegelt.</span>
+      </>}
+    </div>
   );
 }
 
 /** Regler für Drehen und Verformen; die Vorschau zeigt die Leinwand, »Anwenden« (Enter) schreibt es fest */
-function TrafoFeld({ wz, t, setze, an, anwenden, auswahl }: {
-  wz: "drehen" | "verformen"; t: Trafo; setze: (f: (t: Trafo) => Trafo) => void; an: boolean; anwenden: () => void; auswahl: boolean;
+function TrafoFeld({ wz, t, setze, an, anwenden, auswahl, bilder, bild }: {
+  wz: "drehen" | "verformen"; t: Trafo; setze: (f: (t: Trafo) => Trafo) => void; an: boolean; anwenden: () => void; auswahl: boolean; bilder: number; bild: number;
 }) {
   const v = t.v, kippen = v.art === "kippen", grenze = kippen ? 80 : 64;
   const zahl = (wert: number, min: number, max: number, neu: (x: number) => void, einheit: string) => (
@@ -1245,7 +1266,8 @@ function TrafoFeld({ wz, t, setze, an, anwenden, auswahl }: {
           {zahl(v.kippX, -grenze, grenze, w => setze(x => ({ ...x, v: { ...x.v, kippX: w } })), "°")}
           <span title="in der Bildebene, vor dem Kippen">⟳ in der Ebene</span>
           {zahl(v.kippZ, -180, 180, w => setze(x => ({ ...x, v: { ...x.v, kippZ: w } })), "°")}
-          <KoerperWahl wert={v.koerper} setze={k => setze(x => ({ ...x, v: { ...x.v, koerper: k } }))} />
+          <KoerperWahl wert={v.koerper} setze={k => setze(x => ({ ...x, v: { ...x.v, koerper: k } }))}
+            bilder={bilder} bild={bild} seite={t.seite} setzeSeite={s => setze(x => ({ ...x, seite: s }))} />
         </> : <>
           <div className="flex gap-0.5" role="group" aria-label="Achse">
             {(["y", "x"] as const).map(a => <button key={a} aria-pressed={v.achse === a} className={`chip px-1 ${v.achse === a ? "chip-on" : ""}`}

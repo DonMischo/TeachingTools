@@ -46,13 +46,18 @@ export function drehenTeil(t: Teil, grad: number, glatt = true): Teil {
 }
 
 export type VerformArt = "kippen" | "bogen" | "welle";
-/** 3D annehmen: flach (Blatt), gewölbt (Kreis → Kugel), Block (Quadrat → Würfel), auto wählt nach der Form */
-export type Koerper = "flach" | "gewoelbt" | "block" | "auto";
+/**
+ * 3D annehmen: flach (Blatt), gewölbt (Kreis → Kugel), Block (Quadrat → Würfel), auto wählt nach der Form;
+ * »ansichten« baut den Körper aus einem Vorder- und einem Seitenbild (braucht das Seitenbild, sonst flach)
+ */
+export type Koerper = "flach" | "gewoelbt" | "block" | "auto" | "ansichten";
+type Huelle = Exclude<Koerper, "flach" | "ansichten">;
 export const KOERPER: { id: Koerper; label: string; text: string }[] = [
   { id: "flach", label: "flach", text: "wie ein Blatt Papier" },
   { id: "auto", label: "automatisch", text: "fast rechteckig → Block, sonst gewölbt" },
   { id: "gewoelbt", label: "gewölbt", text: "nach innen dicker: ein Kreis wird eine Kugel" },
   { id: "block", label: "Block", text: "um die kürzere Seite herausgezogen: ein Quadrat wird ein Würfel" },
+  { id: "ansichten", label: "Vorder- + Seitenbild", text: "das aktuelle Bild ist vorn, ein zweites Bild die Seite; dazwischen entstehen die Übergänge" },
 ];
 export interface VerformOptionen {
   art: VerformArt;
@@ -77,9 +82,9 @@ export const verformAktiv = (o: VerformOptionen) => o.wert !== 0 || (o.art === "
 export const verformNull = (o: VerformOptionen): VerformOptionen => ({ ...o, wert: 0, kippX: 0, kippZ: 0 });
 
 /** auf ein Teil anwenden (gibt ein neues, ggf. größeres Teil zurück) */
-export function verformen(t: Teil, o: VerformOptionen): Teil {
+export function verformen(t: Teil, o: VerformOptionen, seite?: Teil | null): Teil {
   if (!verformAktiv(o)) return { teil: t.teil.slice(), w: t.w, h: t.h };
-  if (o.art === "kippen") return drehen3d(t, o.wert, o.kippX, o.kippZ, o.koerper);
+  if (o.art === "kippen") return o.koerper === "ansichten" && seite ? ansichtenDrehen(t, seite, o.wert, o.kippX, o.kippZ) : drehen3d(t, o.wert, o.kippX, o.kippZ, o.koerper);
   // für Achse x die Rolle von Breite und Höhe tauschen: transponieren, wie Achse y rechnen, zurück
   if (o.achse === "x") return transponiert(verformen(transponiert(t), { ...o, achse: "y" }));
   return biegenY(t, o);
@@ -99,12 +104,17 @@ const mal = (a: M3, b: M3): M3 => a.map(z => [0, 1, 2].map(j => z[0] * b[0][j] +
  * `umY` um die senkrechte, dann `umX` um die waagrechte Achse. Positive Winkel holen die rechte bzw. untere
  * Seite nach hinten. Über 90° sieht man die Rückseite (gespiegelt).
  */
-export function drehen3d(t: Teil, umY: number, umX = 0, umZ = 0, koerper: Koerper = "flach"): Teil {
+/** Bilder der Objektachsen x, y, z nach der Drehung (erst z, dann y, dann x) */
+function achsen(umY: number, umX: number, umZ: number) {
   const r = (g: number) => [Math.cos(g * Math.PI / 180), Math.sin(g * Math.PI / 180)];
   const [cy, sy] = r(umY), [cx, sx] = r(umX), [cz, sz] = r(umZ);
   const R = mal(mal([[1, 0, 0], [0, cx, -sx], [0, sx, cx]], [[cy, 0, -sy], [0, 1, 0], [sy, 0, cy]]), [[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]]);
-  const ex = [R[0][0], R[1][0], R[2][0]], ey = [R[0][1], R[1][1], R[2][1]], nv = [R[0][2], R[1][2], R[2][2]];
-  if (koerper !== "flach") return koerperDrehen(t, ex, ey, nv, koerper);
+  return { ex: [R[0][0], R[1][0], R[2][0]], ey: [R[0][1], R[1][1], R[2][1]], nv: [R[0][2], R[1][2], R[2][2]] };
+}
+
+export function drehen3d(t: Teil, umY: number, umX = 0, umZ = 0, koerper: Koerper = "flach"): Teil {
+  const { ex, ey, nv } = achsen(umY, umX, umZ);
+  if (koerper !== "flach" && koerper !== "ansichten") return koerperDrehen(t, ex, ey, nv, koerper);
   const D = 2.5 * Math.max(t.w, t.h), hw = t.w / 2, hh = t.h / 2;
   // Ausdehnung der projizierten Ecken (symmetrisch, damit die Mitte bleibt)
   let um = 0, vm = 0;
@@ -131,7 +141,7 @@ export function drehen3d(t: Teil, umY: number, umX = 0, umZ = 0, koerper: Koerpe
  * mit R = größter Abstand wird die Dicke √(d·(2R − d)) — beim Kreis genau eine Kugel. »block«: überall
  * die halbe kürzere Seite des Inhalts — beim Quadrat ein Würfel.
  */
-export function dicken(t: Teil, koerper: Exclude<Koerper, "flach">): Float32Array {
+export function dicken(t: Teil, koerper: Huelle): Float32Array {
   const { teil: z, w, h } = t, n = w * h, d = new Float32Array(n);
   let x0 = w, x1 = -1, y0 = h, y1 = -1, belegt = 0;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (z[y * w + x]) { belegt++; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
@@ -158,7 +168,7 @@ export function dicken(t: Teil, koerper: Exclude<Koerper, "flach">): Float32Arra
  * wie ein Dia durch den Körper). Gezeichnet wird nur die Hülle — Deckel und Seitenwände —, je Pixel in
  * halben Schritten, mit Tiefenpuffer und Perspektive.
  */
-function koerperDrehen(t: Teil, ex: number[], ey: number[], nv: number[], koerper: Exclude<Koerper, "flach">): Teil {
+function koerperDrehen(t: Teil, ex: number[], ey: number[], nv: number[], koerper: Huelle): Teil {
   const { teil: z, w, h } = t, d = dicken(t, koerper);
   let dm = 0.5;
   for (let i = 0; i < d.length; i++) dm = Math.max(dm, d[i]);
@@ -187,6 +197,60 @@ function koerperDrehen(t: Teil, ex: number[], ey: number[], nv: number[], koerpe
         if (X < 0 || Y < 0 || X >= W || Y >= H) continue;
         const i = Y * W + X;
         if (tz < tiefe[i]) { tiefe[i] = tz; n[i] = c; }
+      }
+    }
+  }
+  return { teil: n, w: W, h: H };
+}
+
+/**
+ * Zwei Ansichten (»visual hull«): Das Vorderbild gibt Breite und Höhe, das Seitenbild (gleiche Zeilen) die
+ * Tiefe — ein Würfelchen ist da, wo beide Bilder an dieser Stelle belegt sind. Jede sichtbare Fläche nimmt die
+ * Farbe der Ansicht, zu der sie zeigt: Seitenwände das Seitenbild, alle anderen das Vorderbild. Ohne
+ * Perspektive (parallel), damit 0° genau das Vorderbild und +90° um y genau das Seitenbild zeigt.
+ */
+export function ansichtenDrehen(front: Teil, seite: Teil, umY: number, umX = 0, umZ = 0): Teil {
+  const { w, h } = front, sh = Math.min(h, seite.h);
+  let s0 = seite.w, s1 = -1;
+  for (let y = 0; y < sh; y++) for (let j = 0; j < seite.w; j++) if (seite.teil[y * seite.w + j]) { s0 = Math.min(s0, j); s1 = Math.max(s1, j); }
+  if (s1 < 0) return drehen3d(front, umY, umX, umZ);
+  // Drehpunkt auf ganzen Pixeln, damit 0° und 90° Pixel genau auf Pixel legen (auch bei ungerader Größe)
+  const T = s1 - s0 + 1, hw = Math.floor(w / 2), hh = Math.floor(h / 2), hd = Math.floor(T / 2), { ex, ey, nv } = achsen(umY, umX, umZ);
+  const F = (x: number, y: number) => front.teil[y * w + x];
+  const S = (k: number, y: number) => (y < sh ? seite.teil[y * seite.w + s0 + k] : 0);
+  // Tiefe k = 0 ist die linke Spalte des Seitenbilds: bei +90° um y zeigt sie nach links, also z = hd − k − ½
+  const drin = (x: number, y: number, k: number) => x >= 0 && y >= 0 && k >= 0 && x < w && y < h && k < T && !!F(x, y) && !!S(k, y);
+  // Richtung zur Kamera in Objektkoordinaten
+  const zuKamera = [-ex[2], -ey[2], -nv[2]];
+  const RICHT: [number, number, number][] = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+  const proj = (x: number, y: number, z: number) => [x * ex[0] + y * ey[0] + z * nv[0], x * ex[1] + y * ey[1] + z * nv[1], x * ex[2] + y * ey[2] + z * nv[2]];
+  let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+  for (const x of [-hw, w - hw]) for (const y of [-hh, h - hh]) for (const z of [hd - T, hd]) {
+    const [u, v] = proj(x, y, z);
+    u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v);
+  }
+  // Ursprung auf ganze Pixel legen: bei 0° landet jedes Pixel genau auf sich selbst
+  const U = Math.floor(u0 + 1e-6), V = Math.floor(v0 + 1e-6);
+  const W = Math.max(1, Math.ceil(u1 - 1e-6) - U), H = Math.max(1, Math.ceil(v1 - 1e-6) - V);
+  const n = new Uint8Array(W * H), tiefe = new Float32Array(W * H).fill(Infinity);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (!F(x, y)) continue;
+    for (let k = 0; k < T; k++) {
+      if (!S(k, y)) continue;
+      // die offene Seite, die am meisten zur Kamera zeigt, bestimmt die Farbe; ganz innen: nichts zeichnen
+      let best = -2, farbe = 0;
+      for (const [dx, dy, dz] of RICHT) {
+        if (drin(x + dx, y + dy, k - dz)) continue;
+        const s = dx * zuKamera[0] + dy * zuKamera[1] + dz * zuKamera[2];
+        if (s > best) { best = s; farbe = dx ? S(k, y) : F(x, y); }
+      }
+      if (!farbe) continue;
+      for (const oz of [0.25, 0.75]) for (const oy of [0.25, 0.75]) for (const ox of [0.25, 0.75]) {
+        const [u, v, tz] = proj(x + ox - hw, y + oy - hh, hd - k - 1 + oz);
+        const X = Math.floor(u - U), Y = Math.floor(v - V);
+        if (X < 0 || Y < 0 || X >= W || Y >= H) continue;
+        const i = Y * W + X;
+        if (tz < tiefe[i]) { tiefe[i] = tz; n[i] = farbe; }
       }
     }
   }
