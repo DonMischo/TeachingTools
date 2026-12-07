@@ -18,15 +18,20 @@ export const PINSEL_FORMEN: { id: PinselForm; icon: string; label: string }[] = 
 ];
 export const MAX_PINSEL = 32;
 
-/** Pixel des Pinsels der Größe n um (x, y); Spray nimmt zufällig etwa ein Viertel der runden Fläche */
-export function pinselPunkte(x: number, y: number, n: number, form: PinselForm = "quadrat", zufall: () => number = Math.random): Punkt[] {
-  if (n <= 1) return form === "spray" && zufall() > 0.5 ? [] : [[x, y]];
+/**
+ * Pixel des Pinsels der Größe n um (x, y). Spray streut zufällig in der runden Fläche: `dichte` (0…1) ist die
+ * Deckung nach einem Strich. Beim Ziehen überlappen sich etwa n/2 Tupfer, deshalb trifft ein einzelner Tupfer
+ * nur mit 1 − (1 − dichte)^(2/n) — sonst wird der Strich fast voll.
+ */
+export function pinselPunkte(x: number, y: number, n: number, form: PinselForm = "quadrat", zufall: () => number = Math.random, dichte = 0.25): Punkt[] {
+  const p = form === "spray" ? 1 - Math.pow(1 - Math.max(0.01, Math.min(1, dichte)), 1 / Math.max(1, n / 2)) : 1;
+  if (n <= 1) return form === "spray" && zufall() > p ? [] : [[x, y]];
   const aus: Punkt[] = [], a = -Math.floor((n - 1) / 2), m = (n - 1) / 2, r = n / 2 - 0.25;
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
     const dx = i - m, dy = j - m;
     if (form === "raute" && Math.abs(dx) + Math.abs(dy) > r) continue;
     if ((form === "rund" || form === "spray" || form === "muster") && dx * dx + dy * dy > r * r) continue;
-    if (form === "spray" && zufall() > 0.25) continue;
+    if (form === "spray" && zufall() > p) continue;
     aus.push([x + a + i, y + a + j]);
   }
   return aus;
@@ -46,6 +51,18 @@ export const MUSTER: Muster[] = [
   { id: "steine", name: "Pflaster", zeilen: ["aaab.aaa", "aaab.aaa", "bbbb.bbb", "........", "a.aaaab.", "a.aaaab.", "b.bbbbb.", "........"] },
   { id: "rauschen", name: "Rauschen", zeilen: ["a..b.a..", "..a...b.", ".b..a...", "a...b..a", "..a....b", ".b..a.a.", "b.....b.", "..ab...a"] },
 ];
+
+/** eigenes Muster aus einem Raster (0 = nichts, 1 = a, 2 = b), Zeile für Zeile */
+export function musterAusRaster(id: string, name: string, werte: ArrayLike<number>, w: number, h: number): Muster {
+  const zeilen = Array.from({ length: h }, (_, y) => Array.from({ length: w }, (_, x) => ".ab"[werte[y * w + x]] ?? ".").join(""));
+  return { id, name: name.trim() || "Eigenes Muster", zeilen };
+}
+
+/** Muster → Raster (0/1/2) zum Bearbeiten */
+export function musterZuRaster(m: Muster): { werte: number[]; w: number; h: number } {
+  const h = m.zeilen.length, w = Math.max(...m.zeilen.map(z => z.length));
+  return { werte: Array.from({ length: w * h }, (_, i) => musterWert(m, i % w, Math.floor(i / w))), w, h };
+}
 
 /** 0 = nichts, 1 = gewählte Farbe, 2 = andere Farbe */
 export function musterWert(m: Muster, x: number, y: number): 0 | 1 | 2 {

@@ -19,13 +19,16 @@ import { gif } from "@/lib/pixel/export";
 import { BEWEGUNGEN, bewegungEinfuegen, STANDARD_BEWEGUNG, WAFFEN, WAFFEN_START, type BewegungsOptionen } from "@/lib/pixel/animation";
 import { farbrampe, neuerModifier, type Modifier } from "@/lib/pixel/modifier";
 import { bereichSchieben, bilderEinfuegen, einbacken, inselnOrdnen, inselnZuBildern, sheetZuBildern } from "@/lib/pixel/befehle";
-import { bildCanvas, dateiname, herunterladen, pngVon, rgbaCanvas, sheetPng, vorschauPng } from "./leinwand";
+import { bildCanvas, bildDateiLesen, dateiname, herunterladen, pngVon, rgbaCanvas, sheetPng, vorschauPng } from "./leinwand";
 import { meldung, SCHACH } from "./PixelStudio";
 import { useDialog } from "./Dialog";
 import { drehenTeil, KOERPER, STANDARD_VERFORMEN, type Koerper, verformAktiv, verformen, verformNull, type Teil, type VerformOptionen } from "@/lib/pixel/verformen";
 import { ausMaske, ausschnittAuswahl, einrasten, kanten, kantenPixel, kantenWeg, kombinieren, lasso, leeren, zauberstab, zuMaske, type Auswahl } from "@/lib/pixel/auswahl";
-import { MAX_PINSEL, MUSTER, musterWert, PINSEL_FORMEN, pinselPunkte, type PinselForm } from "@/lib/pixel/muster";
+import { MAX_PINSEL, MUSTER, musterWert, PINSEL_FORMEN, pinselPunkte, type Muster, type PinselForm } from "@/lib/pixel/muster";
+import { aufPaletteSetzen } from "@/lib/pixel/importieren";
+import { useGemerkt } from "@/hooks/useGemerkt";
 import ImportDialog from "./ImportDialog";
+import { MusterEditor } from "./MusterEditor";
 
 type Dlg = ReturnType<typeof useDialog>;
 
@@ -85,7 +88,13 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const [bereich, setBereich] = useState<[number, number]>([0, 0]);
   const [wz, setWz] = useState<Werkzeug>("stift");
   const [farbe, setFarbe] = useState<[number, number]>([Math.min(1, p.palette.length), 0]);
-  const [opt, setOpt] = useState({ form: "quadrat" as PinselForm, muster: MUSTER[0].id, pixelgenau: true, spiegelX: false, spiegelY: false, dither: false, magnet: true, groesse: 1, global: false, raster: true, zwiebel: false, kachel3: false });
+  // eigene Muster je Person (gelten in allen Projekten); null = Editor zu, "neu" = neues Muster
+  const [eigeneMuster, setEigeneMuster] = useGemerkt<Muster[]>("pixel-muster", []);
+  const [musterEdit, setMusterEdit] = useState<Muster | "neu" | null>(null);
+  const alleMuster = [...MUSTER, ...eigeneMuster];
+  const [ablageVer, setAblageVer] = useState(0);
+  const pngStempel = useRef<HTMLInputElement>(null);
+  const [opt, setOpt] = useState({ form: "quadrat" as PinselForm, muster: MUSTER[0].id, pixelgenau: true, spiegelX: false, spiegelY: false, dither: false, magnet: true, groesse: 1, dichte: 25, global: false, raster: true, zwiebel: false, kachel3: false });
   const [ansicht, setAnsicht] = useState({ zoom: 8, ox: 0, oy: 0 });
   const [abspielen, setAbspielen] = useState(false);
   const [name, setName] = useState(name0);
@@ -270,8 +279,8 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   /** ein Pinseltupfer: Form, Spiegeln, Dither; beim Muster malt »a« die Farbe `wert`, »b« die andere (`wert2`) */
   function malen(x: number, y: number, wert: number, wert2: number, alt?: Map<number, number>) {
     const q = pRef.current, z = q.zellen[ebeneOk][bildOk];
-    const m = opt.form === "muster" ? MUSTER.find(k => k.id === opt.muster) ?? MUSTER[0] : null;
-    for (const pt of pinselPunkte(x, y, opt.groesse, opt.form)) {
+    const m = opt.form === "muster" ? alleMuster.find(k => k.id === opt.muster) ?? MUSTER[0] : null;
+    for (const pt of pinselPunkte(x, y, opt.groesse, opt.form, Math.random, opt.dichte / 100)) {
       for (const [a, b] of spiegelpunkte(pt, q.breite, q.hoehe, opt.spiegelX, opt.spiegelY)) {
         if (a < 0 || b < 0 || a >= q.breite || b >= q.hoehe || (opt.dither && !ditherAn(a, b))) continue;
         let v = wert;
@@ -561,6 +570,13 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
 
   // ---- Befehle
   const aendern = (f: () => void) => { if (nurLesen) return; merke(); f(); neu(); };
+  /** Bild als Stempel: auf die Palette abgebildet, Halbtransparentes unter 50 % bleibt frei, höchstens Leinwandgröße */
+  const stempelLaden = (f: File) => {
+    bildDateiLesen(f, Math.max(p.breite, p.hoehe)).then(({ rgba, w, h }) => {
+      ablage.current = { teil: aufPaletteSetzen({ d: rgba, w, h }, p.palette.map(hexZuRgb), "aus"), w, h };
+      setAblageVer(v => v + 1); zeichne();
+    }).catch(() => dlg.hinweis("Bild nicht lesbar", "Diese Datei konnte nicht als Bild gelesen werden."));
+  };
   /** die Auswahl aus diesem Bild auf eine neue Ebene darüber legen (z. B. eine Waffe, die sich allein bewegen soll) */
   const auswahlAufEbene = (name: string) => {
     const r = auswahl.current;
@@ -717,12 +733,22 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
                   {PINSEL_FORMEN.map(f => <button key={f.id} title={f.label} aria-pressed={opt.form === f.id} onClick={() => setOpt({ ...opt, form: f.id })}
                     className={`rounded px-1.5 py-0.5 text-sm ${opt.form === f.id ? "bg-accent text-accent-fg" : "hover:bg-surface-hover"}`}>{f.icon}</button>)}
                 </div>
-                {opt.form === "muster" && <select className="input text-xs py-0.5" aria-label="Muster" title="»a« malt die gewählte Farbe, »b« die andere" value={opt.muster} onChange={e => setOpt({ ...opt, muster: e.target.value })}>
-                  {MUSTER.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
-                </select>}
+                {opt.form === "spray" && <label className="flex items-center gap-1" title="wie dicht ein Strich deckt">Dichte
+                  <input type="range" min={2} max={100} value={opt.dichte} onChange={e => setOpt({ ...opt, dichte: +e.target.value })} className="w-16" />
+                  <span className="text-xs">{opt.dichte} %</span></label>}
+                {opt.form === "muster" && <div className="flex flex-wrap items-center gap-1">
+                  <select className="input text-xs py-0.5" aria-label="Muster" title="»a« malt die gewählte Farbe, »b« die andere" value={opt.muster} onChange={e => setOpt({ ...opt, muster: e.target.value })}>
+                    {MUSTER.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
+                    {eigeneMuster.length > 0 && <optgroup label="Eigene">{eigeneMuster.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}</optgroup>}
+                  </select>
+                  {eigeneMuster.some(m => m.id === opt.muster) && <button className="chip px-1" title="eigenes Muster bearbeiten" onClick={() => setMusterEdit(eigeneMuster.find(m => m.id === opt.muster)!)}>✏️</button>}
+                  <button className="chip px-1" title="eigenes Muster zeichnen (wird für dich gemerkt)" onClick={() => setMusterEdit("neu")}>＋ eigenes</button>
+                </div>}
                 {opt.form === "stempel" && <>
-                  <button className="chip" title="Auswahl (oder ganzes Bild) dieser Ebene wird der Stempel" onClick={() => { kopiereAuswahl(false); zeichne(); }}>📋 aus Auswahl</button>
-                  <span className="text-xs text-muted">{ablage.current ? `Stempel ${ablage.current.w}×${ablage.current.h}` : "Ablage leer"}</span>
+                  <button className="chip" title="Auswahl (oder ganzes Bild) dieser Ebene wird der Stempel" onClick={() => { kopiereAuswahl(false); setAblageVer(v => v + 1); zeichne(); }}>📋 aus Auswahl</button>
+                  <button className="chip" title="ein Bild (PNG) als Stempel laden: Farben auf die Palette, durchsichtige Stellen bleiben frei; höchstens so groß wie die Leinwand" onClick={() => pngStempel.current?.click()}>🖼️ PNG laden</button>
+                  <input ref={pngStempel} type="file" accept="image/png,image/gif,image/webp,image/jpeg" className="hidden" aria-label="Bild als Stempel laden" onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) stempelLaden(f); }} />
+                  <span className="text-xs text-muted" data-ver={ablageVer}>{ablage.current ? `Stempel ${ablage.current.w}×${ablage.current.h}` : "Ablage leer"}</span>
                 </>}
               </>}
               {wz === "stift" && opt.groesse === 1 && <Haken an={opt.pixelgenau} setze={v => setOpt({ ...opt, pixelgenau: v })} titel="Striche ohne dicke Ecken: an Knicken bleibt kein zusätzliches Pixel stehen">◢ pixelgenau</Haken>}
@@ -874,6 +900,11 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         </div>
       </div>
       {dlg.element}
+      {musterEdit && <MusterEditor start={musterEdit === "neu" ? null : musterEdit}
+        farbeA={p.palette[farbe[0] - 1] ?? "#000000"} farbeB={p.palette[farbe[1] - 1] ?? "#9ca3af"}
+        schliessen={() => setMusterEdit(null)}
+        speichern={m => { setEigeneMuster(alt => alt.some(x => x.id === m.id) ? alt.map(x => (x.id === m.id ? m : x)) : [...alt, m]); setOpt(o => ({ ...o, form: "muster", muster: m.id })); setMusterEdit(null); }}
+        loeschen={musterEdit === "neu" ? undefined : () => { const id = musterEdit.id; setEigeneMuster(alt => alt.filter(x => x.id !== id)); setOpt(o => ({ ...o, muster: MUSTER[0].id })); setMusterEdit(null); }} />}
       {importDatei && <ImportDialog datei={importDatei} projektPalette={p.palette} passend={[p.breite, p.hoehe]} schliessen={() => setImportDatei(null)} fertig={q => importUebernehmen(q)} />}
       <input ref={bildEingabe} type="file" accept="image/*" hidden onChange={e => { const f = e.target.files?.[0]; if (f) setImportDatei(f); e.target.value = ""; }} />
     </div>

@@ -765,7 +765,7 @@ simulationen:
   - id: pixel
     name: Pixel-Studio
     kann:
-      - Pixelgrafik zeichnen (8×8 bis 256×256) mit fester Palette – Stift mit Pinselgröße 1–32 und Formen (Quadrat, Rund, Raute, Spray, Muster-Texturen, Stempel aus der Ablage; Strg+Mausrad), Radierer, Füllen (zusammenhängend oder überall), Linie, Rechteck, Ellipse (innen in der zweiten Farbe, mit Dither gerastert), Pipette, Auswahl/Lasso (magnetisch an Umrissen)/Zauberstab als Maske (Shift dazu, Alt weg) mit Kopieren/Ausschneiden/Einfügen, Verschieben
+      - Pixelgrafik zeichnen (8×8 bis 256×256) mit fester Palette – Stift mit Pinselgröße 1–32 und Formen (Quadrat, Rund, Raute, Spray, Muster-Texturen und eigene Muster, Spray mit Dichte, Stempel aus der Ablage oder einem PNG; Strg+Mausrad), Radierer, Füllen (zusammenhängend oder überall), Linie, Rechteck, Ellipse (innen in der zweiten Farbe, mit Dither gerastert), Pipette, Auswahl/Lasso (magnetisch an Umrissen)/Zauberstab als Maske (Shift dazu, Alt weg) mit Kopieren/Ausschneiden/Einfügen, Verschieben
       - Symmetrie-Zeichnen links/rechts und oben/unten, Dither (Schachbrett), Shift für gerade Linien und Quadrate, linke/rechte Maustaste = zwei Farben
       - Palette bearbeiten (Farbe ändern färbt alle Pixel mit), Farben hinzufügen/entfernen/umsortieren, fünf Vorlagen-Paletten mit Umrechnung auf die ähnlichste Farbe
       - Bis 16 Ebenen mit Sichtbarkeit, Deckkraft, Verdoppeln, Umsortieren, Verschmelzen
