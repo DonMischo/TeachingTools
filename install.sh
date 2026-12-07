@@ -294,6 +294,10 @@ if [ "$NATIVE" -eq 1 ]; then
   .venv/bin/python -m pip install --disable-pip-version-check -r api/requirements.txt pypandoc_binary
   log "Installing launcher packages (bundled PostgreSQL)..."
   npm install --prefix desktop --omit=dev --no-audit --no-fund
+  log "Installing frontend packages (npm)..."
+  # server-wrapper.js needs http-proxy before its own sync-deps step runs,
+  # so a fresh checkout must have frontend/node_modules (same flags as the Dockerfile)
+  npm install --prefix frontend --legacy-peer-deps --no-audit --no-fund
   log "Starting TT - Teaching Tools (first start builds the frontend, several minutes)..."
   sh ./start.sh
   exit 0
