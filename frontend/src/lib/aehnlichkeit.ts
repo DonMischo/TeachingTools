@@ -81,7 +81,18 @@ const zz = (r: Zufall, a: number, b: number) => a + Math.floor(r() * (b - a + 1)
 const eins = <T,>(r: Zufall, xs: readonly T[]): T => xs[Math.floor(r() * xs.length)];
 const de = (x: number) => x.toLocaleString("de-DE", { maximumFractionDigits: 3 });
 
+/** weg: Zeilen des Rechenwegs; Abschnitte in $…$ sind LaTeX (Brüche statt »:«) */
 export type Aufgabe = { art: string; frage: string; loesung: number; einheit: string; weg: string[]; figur?: StrahlFigurDaten };
+
+// LaTeX-Bausteine für den Rechenweg: Zahl mit Dezimalkomma, Einheiten, Bruch, Umformung wie bei der Gleichungswaage
+const tz = (x: number) => de(x).replace(",", "{,}");
+const tcm = (x: number) => String.raw`${tz(x)}\,\text{cm}`, tm = (x: number) => String.raw`${tz(x)}\,\text{m}`;
+const fr = (a: string, b: string) => String.raw`\frac{${a}}{${b}}`;
+/** Bruchgleichung x/nenner = rz/rn, mal nenner, ausrechnen → zwei Zeilen */
+const bruchGl = (x: string, nenner: string, rz: string, rn: string, erg: string) => [
+  String.raw`$${fr(x, nenner)} = ${fr(rz, rn)} \qquad \big|\; \cdot ${nenner}$`,
+  String.raw`$${x} = ${fr(rz, rn)} \cdot ${nenner} = ${erg}$`,
+];
 export const AUFGABEN_ARTEN = [
   { id: "faktor", label: "Streckfaktor" },
   { id: "seite", label: "fehlende Seite" },
@@ -101,34 +112,34 @@ export function aufgabe(art: AufgabenArt, r: Zufall = Math.random): Aufgabe {
     case "faktor": {
       const a = zz(r, 2, 9), k = eins(r, [0.5, 1.5, 2, 2.5, 3, 4]);
       return { art, frage: `Eine Strecke ist ${a} cm lang, ihr Bild nach der Streckung ${de(a * k)} cm. Wie groß ist der Streckfaktor k?`,
-        loesung: k, einheit: "", weg: [`k = Bildstrecke : Originalstrecke = ${de(a * k)} : ${a} = ${de(k)}`] };
+        loesung: k, einheit: "", weg: [String.raw`$k = ${fr(String.raw`\text{Bildstrecke}`, String.raw`\text{Originalstrecke}`)} = ${fr(tcm(a * k), tcm(a))} = ${tz(k)}$`] };
     }
     case "seite": {
       const a = zz(r, 2, 8), b = zz(r, 3, 9), k = eins(r, [1.5, 2, 2.5, 3]);
       return { art, frage: `Zwei Dreiecke sind ähnlich. Im kleinen sind zwei Seiten a = ${a} cm und b = ${b} cm, im großen ist a' = ${de(a * k)} cm. Wie lang ist b'?`,
-        loesung: b * k, einheit: "cm", weg: [`k = a' : a = ${de(a * k)} : ${a} = ${de(k)}`, `b' = k · b = ${de(k)} · ${b} cm = ${de(b * k)} cm`] };
+        loesung: b * k, einheit: "cm", weg: [String.raw`$k = ${fr("a'", "a")} = ${fr(tcm(a * k), tcm(a))} = ${tz(k)}$`, String.raw`$b' = k \cdot b = ${tz(k)} \cdot ${tcm(b)} = ${tcm(b * k)}$`] };
     }
     case "flaeche": {
       const A = zz(r, 4, 30), k = eins(r, [2, 3, 0.5, 1.5]);
       return { art, frage: `Eine Figur hat den Flächeninhalt ${A} cm². Sie wird mit k = ${de(k)} gestreckt. Wie groß ist die Bildfläche?`,
-        loesung: A * k * k, einheit: "cm²", weg: [`Längen mal k, Flächen mal k²: k² = ${de(k * k)}`, `A' = ${de(k * k)} · ${A} cm² = ${de(A * k * k)} cm²`] };
+        loesung: A * k * k, einheit: "cm²", weg: ["Längen mal k, Flächen mal k²:", String.raw`$k^2 = ${Number.isInteger(k) ? tz(k) : `(${tz(k)})`}^2 = ${tz(k * k)}$`, String.raw`$A' = ${tz(k * k)} \cdot ${A}\,\text{cm}^2 = ${tz(A * k * k)}\,\text{cm}^2$`] };
     }
     case "karte": {
       const m = eins(r, [25000, 50000, 100000, 200000]), cm = zz(r, 2, 15) + eins(r, [0, 0.5]);
       const echtKm = (cm * m) / 100000;
       return { art, frage: `Auf einer Karte im Maßstab 1 : ${m.toLocaleString("de-DE")} sind zwei Orte ${de(cm)} cm voneinander entfernt. Wie weit ist das in Wirklichkeit (in km)?`,
-        loesung: echtKm, einheit: "km", weg: [`${de(cm)} cm · ${m.toLocaleString("de-DE")} = ${de(cm * m)} cm`, `${de(cm * m)} cm = ${de(echtKm)} km (1 km = 100 000 cm)`] };
+        loesung: echtKm, einheit: "km", weg: [String.raw`$${tcm(cm)} \cdot ${tz(m)} = ${tcm(cm * m)}$`, String.raw`$${fr(tcm(cm * m), String.raw`100\,000`)} = ${tz(echtKm)}\,\text{km}$ (1 km = 100 000 cm)`] };
     }
     case "plan": {
       const m = eins(r, [50, 100, 200]), meter = zz(r, 3, 20);
       return { art, frage: `Ein Zimmer ist ${meter} m lang. Wie lang ist es auf einem Bauplan im Maßstab 1 : ${m} (in cm)?`,
-        loesung: (meter * 100) / m, einheit: "cm", weg: [`${meter} m = ${meter * 100} cm`, `${meter * 100} cm : ${m} = ${de((meter * 100) / m)} cm`] };
+        loesung: (meter * 100) / m, einheit: "cm", weg: [String.raw`$${tm(meter)} = ${tcm(meter * 100)}$`, String.raw`$${fr(tcm(meter * 100), String(m))} = ${tcm((meter * 100) / m)}$`] };
     }
     case "massstab": {
       const m = eins(r, [10000, 20000, 25000, 50000]), cm = zz(r, 2, 8);
       const echtM = (cm * m) / 100;
       return { art, frage: `${de(cm)} cm auf der Karte sind in Wirklichkeit ${de(echtM)} m. Welcher Maßstab 1 : n? Gib n an.`,
-        loesung: m, einheit: "", weg: [`${de(echtM)} m = ${de(echtM * 100)} cm`, `n = ${de(echtM * 100)} cm : ${de(cm)} cm = ${m.toLocaleString("de-DE")}`] };
+        loesung: m, einheit: "", weg: [String.raw`$${tm(echtM)} = ${tcm(echtM * 100)}$`, String.raw`$n = ${fr(tcm(echtM * 100), tcm(cm))} = ${tz(m)}$`] };
     }
     case "strahl1": return strahl1(r);
     case "strahl2": return strahl2(r);
@@ -168,13 +179,13 @@ function strahl1(r: Zufall): Aufgabe {
       art: "strahl1", einheit: "cm", loesung: bb,
       frage: `V-Figur mit AB ∥ A'B': ZA = ${cm(za)}, AA' = ${cm(aa)}, ZB = ${cm(zb)}. Wie lang ist BB'?`,
       figur: { za, zb, t: k, werte: { ZA: cm(za), "AA'": cm(aa), ZB: cm(zb), "BB'": "x" } },
-      weg: ["1. Strahlensatz (Abschnitte auf den Strahlen): ZA : AA' = ZB : BB'", `${de(za)} : ${de(aa)} = ${de(zb)} : x`, `x = ${de(zb)} · ${de(aa)} : ${de(za)} = ${de(bb)} cm`],
+      weg: [String.raw`1. Strahlensatz (Abschnitte auf den Strahlen), x in den Zähler: $${fr("BB'", "ZB")} = ${fr("AA'", "ZA")}$`, ...bruchGl("x", tcm(zb), tcm(aa), tcm(za), tcm(bb))],
     };
     return {
       art: "strahl1", einheit: "cm", loesung: zb * k,
       frage: `V-Figur mit AB ∥ A'B': ZA = ${cm(za)}, ZA' = ${cm(za * k)}, ZB = ${cm(zb)}. Wie lang ist ZB'?`,
       figur: { za, zb, t: k, werte: { ZA: cm(za), "ZA'": cm(za * k), ZB: cm(zb), "ZB'": "x" } },
-      weg: ["1. Strahlensatz: ZA : ZA' = ZB : ZB'", `${de(za)} : ${de(za * k)} = ${de(zb)} : x`, `x = ${de(zb)} · ${de(za * k)} : ${de(za)} = ${de(zb * k)} cm`],
+      weg: [String.raw`1. Strahlensatz, x in den Zähler: $${fr("ZB'", "ZB")} = ${fr("ZA'", "ZA")}$`, ...bruchGl("x", tcm(zb), tcm(za * k), tcm(za), tcm(zb * k))],
     };
   }
   // X-Figur: Z liegt zwischen den Parallelen
@@ -183,7 +194,7 @@ function strahl1(r: Zufall): Aufgabe {
     art: "strahl1", einheit: "cm", loesung: zb * k,
     frage: `X-Figur mit AB ∥ A'B' (die Geraden kreuzen sich in Z): ZA = ${cm(za)}, ZA' = ${cm(za * k)}, ZB = ${cm(zb)}. Wie lang ist ZB'?`,
     figur: { za, zb, t: -k, werte: { ZA: cm(za), "ZA'": cm(za * k), ZB: cm(zb), "ZB'": "x" } },
-    weg: ["1. Strahlensatz, auch in der X-Figur: ZA : ZA' = ZB : ZB'", `${de(za)} : ${de(za * k)} = ${de(zb)} : x`, `x = ${de(zb)} · ${de(za * k)} : ${de(za)} = ${de(zb * k)} cm`],
+    weg: [String.raw`1. Strahlensatz, auch in der X-Figur: $${fr("ZB'", "ZB")} = ${fr("ZA'", "ZA")}$`, ...bruchGl("x", tcm(zb), tcm(za * k), tcm(za), tcm(zb * k))],
   };
 }
 
@@ -196,8 +207,8 @@ function strahl2(r: Zufall): Aufgabe {
       art: "strahl2", einheit: "cm", loesung: ab * k,
       frage: `V-Figur mit AB ∥ A'B': ZA = ${cm(za)}, AA' = ${cm(aa)}, AB = ${cm(ab)}. Wie lang ist A'B'?`,
       figur: { za, zb, t: k, werte: { ZA: cm(za), "AA'": cm(aa), AB: cm(ab), "A'B'": "x" } },
-      weg: [`Vorsicht: Der 2. Strahlensatz braucht die Strecken ab Z. ZA' = ZA + AA' = ${de(za)} + ${de(aa)} = ${de(za * k)} cm`,
-        "2. Strahlensatz: A'B' : AB = ZA' : ZA", `x : ${de(ab)} = ${de(za * k)} : ${de(za)}`, `x = ${de(ab)} · ${de(za * k)} : ${de(za)} = ${de(ab * k)} cm`],
+      weg: [String.raw`Vorsicht: Der 2. Strahlensatz braucht die Strecken ab Z: $ZA' = ZA + AA' = ${tcm(za)} + ${tcm(aa)} = ${tcm(za * k)}$`,
+        String.raw`2. Strahlensatz: $${fr("A'B'", "AB")} = ${fr("ZA'", "ZA")}$`, ...bruchGl("x", tcm(ab), tcm(za * k), tcm(za), tcm(ab * k))],
     };
   }
   const k = eins(r, [0.5, 1.5, 2, 2.5]);
@@ -205,7 +216,7 @@ function strahl2(r: Zufall): Aufgabe {
     art: "strahl2", einheit: "cm", loesung: ab,
     frage: `X-Figur mit AB ∥ A'B': ZB = ${cm(zb)}, ZB' = ${cm(zb * k)}, A'B' = ${cm(ab * k)}. Wie lang ist AB?`,
     figur: { za, zb, t: -k, werte: { ZB: cm(zb), "ZB'": cm(zb * k), "A'B'": cm(ab * k), AB: "x" } },
-    weg: ["2. Strahlensatz: AB : A'B' = ZB : ZB'", `x : ${de(ab * k)} = ${de(zb)} : ${de(zb * k)}`, `x = ${de(ab * k)} · ${de(zb)} : ${de(zb * k)} = ${de(ab)} cm`],
+    weg: [String.raw`2. Strahlensatz: $${fr("AB", "A'B'")} = ${fr("ZB", "ZB'")}$`, ...bruchGl("x", tcm(ab * k), tcm(zb), tcm(zb * k), tcm(ab))],
   };
 }
 
@@ -218,7 +229,7 @@ function strahlSach(r: Zufall): Aufgabe {
       frage: `Ein ${de(s)} m hoher Stab wirft einen ${de(a)} m langen Schatten. Ein Baum daneben wirft zur selben Zeit einen ${de(a * k)} m langen Schatten; beide Schatten enden am selben Punkt. Wie hoch ist der Baum?`,
       figur: { za: a, zb: Math.hypot(a, s), t: k, werte: { ZA: `${de(a)} m`, "ZA'": `${de(a * k)} m`, AB: `${de(s)} m`, "A'B'": "h" } },
       weg: ["Stab und Baum stehen senkrecht, also parallel; der Sonnenstrahl und der Boden sind die zwei Strahlen von der Schattenspitze Z aus.",
-        "2. Strahlensatz: h : Stab = Baumschatten : Stabschatten", `h : ${de(s)} = ${de(a * k)} : ${de(a)}`, `h = ${de(s)} m · ${de(a * k)} : ${de(a)} = ${de(s * k)} m`],
+        String.raw`2. Strahlensatz: $${fr("h", String.raw`\text{Stab}`)} = ${fr(String.raw`\text{Baumschatten}`, String.raw`\text{Stabschatten}`)}$`, ...bruchGl("h", tm(s), tm(a * k), tm(a), tm(s * k))],
     };
   }
   if (welche === "daumen") {
@@ -228,7 +239,7 @@ function strahlSach(r: Zufall): Aufgabe {
       frage: `Daumensprung: Die Augen sind 6 cm voneinander entfernt, der Daumen ist ${arm} cm vom Auge weg. Beim Wechsel vom linken zum rechten Auge springt der Daumen am Ziel um ${sprung} m. Wie weit ist das Ziel entfernt?`,
       figur: { za: 3, zb: 3, t: -3, werte: { ZA: `${arm} cm`, AB: "6 cm", "A'B'": `${sprung} m`, "ZA'": "x" } },
       weg: ["Die beiden Sehstrahlen kreuzen sich im Daumen Z (X-Figur); Augenabstand und Sprung sind parallel.",
-        "2. Strahlensatz: x : Armlänge = Sprung : Augenabstand", `x = ${arm} cm · ${sprung} m : 6 cm = ${de(x)} m`, `Faustregel: ungefähr ${de(arm / 6)}-mal die Sprungweite.`],
+        String.raw`2. Strahlensatz: $${fr("x", String.raw`\text{Armlänge}`)} = ${fr(String.raw`\text{Sprung}`, String.raw`\text{Augenabstand}`)}$`, ...bruchGl("x", tcm(arm), tm(sprung), tcm(6), tm(x)), `Faustregel: ungefähr ${de(arm / 6)}-mal die Sprungweite.`],
     };
   }
   const G = eins(r, [20, 30, 40, 60]), g = eins(r, [1, 1.5, 2, 3]), b = eins(r, [10, 15, 20]), B = (G * b) / (g * 100);
@@ -237,7 +248,7 @@ function strahlSach(r: Zufall): Aufgabe {
     frage: `Lochkamera: Eine ${G} cm hohe Kerze steht ${de(g)} m vor dem Loch. Der Schirm ist ${b} cm hinter dem Loch. Wie groß ist das Bild der Kerze?`,
     figur: { za: 4, zb: 4, t: -0.5, werte: { ZA: `${de(g)} m`, "ZA'": `${b} cm`, AB: `${G} cm`, "A'B'": "B" } },
     weg: ["Die Lichtstrahlen kreuzen sich im Loch Z (X-Figur); Kerze und Bild sind parallel.",
-      `Gleiche Einheit: g = ${de(g)} m = ${de(g * 100)} cm`, "2. Strahlensatz: B : G = b : g", `B = ${G} cm · ${b} : ${de(g * 100)} = ${de(B)} cm (steht auf dem Kopf)`],
+      String.raw`Gleiche Einheit: $g = ${tm(g)} = ${tcm(g * 100)}$`, String.raw`2. Strahlensatz: $${fr("B", "G")} = ${fr("b", "g")}$`, ...bruchGl("B", tcm(G), tcm(b), tcm(g * 100), tcm(B)), "Das Bild steht auf dem Kopf."],
   };
 }
 

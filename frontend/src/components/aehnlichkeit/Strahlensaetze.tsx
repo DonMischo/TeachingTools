@@ -43,6 +43,7 @@ export default function Strahlensaetze() {
 function Entdecken() {
   const [lage, setLage] = useState<Lage>(VORLAGEN.v);
   const [parallel, setParallel] = useState(true);
+  const [laengen, setLaengen] = useState(false);
   const [satz, setSatz] = useState<Satz>("s1");
   const griff = useRef<null | "z" | "a" | "b" | "a2" | "b2">(null);
   const { z, a, b, t1, t2 } = lage;
@@ -142,12 +143,12 @@ function Entdecken() {
           <line x1={sx(a.x)} y1={sy(a.y)} x2={sx(b.x)} y2={sy(b.y)} stroke={GRUEN} strokeWidth={3} />
           <line x1={sx(a2.x)} y1={sy(a2.y)} x2={sx(b2.x)} y2={sy(b2.y)} stroke={istParallel ? GRUEN : "#dc2626"} strokeWidth={3} />
           {spuren}
-          <Boegen boegen={boegen} id="strahl-bogen" />
+          <Boegen boegen={boegen} id="strahl-bogen" alle={laengen} />
           {griffKreis(z, "Z", GRUEN)}
           {griffKreis(a, "A", "#64748b")}{griffKreis(b, "B", "#64748b")}
           {griffKreis(a2, "A'", "#7c3aed")}{griffKreis(b2, "B'", "#7c3aed")}
         </Blatt>
-        <p className="text-xs text-muted">Ziehen: Z verschiebt alles, A und B drehen die Strahlen, A&apos; schiebt die Parallele (auch über Z hinaus zur X-Figur). Bogen antippen oder mit der Maus überfahren zeigt die Länge. 1 Kästchen = 1 cm.{!parallel && " Ohne Einrasten bewegt B' nur sich selbst."}</p>
+        <p className="text-xs text-muted">Ziehen: Z verschiebt alles, A und B drehen die Strahlen, A&apos; schiebt die Parallele (auch über Z hinaus zur X-Figur). Bogen antippen oder überfahren zeigt seine Länge, »Längen zeigen« alle. 1 Kästchen = 1 cm.{!parallel && " Ohne Einrasten bewegt B' nur sich selbst."}</p>
       </div>
       <div className="card p-4 flex flex-col gap-3">
         <div className="flex flex-wrap gap-1.5">
@@ -155,6 +156,7 @@ function Entdecken() {
           <button className="chip" onClick={() => setLage(VORLAGEN.x)}>X-Figur</button>
           <label className="chip cursor-pointer"><input type="checkbox" className="mr-1" checked={parallel}
             onChange={e => { setParallel(e.target.checked); if (e.target.checked) setLage(l => ({ ...l, t2: l.t1 })); }} />parallel einrasten</label>
+          <label className="chip cursor-pointer"><input type="checkbox" className="mr-1" checked={laengen} onChange={e => setLaengen(e.target.checked)} />Längen zeigen</label>
         </div>
         <Chips wahl={satz} setze={setSatz} optionen={SAETZE} />
         <div className="flex flex-col gap-2">

@@ -1,6 +1,7 @@
 /** Ähnlichkeit und Maßstab: Streckung, Ähnlichkeitsfaktor, Maßstab, Aufgaben, Spielziel und die Blätter. */
 import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
+import katex from "katex";
 import Aehnlichkeit from "@/components/aehnlichkeit/Aehnlichkeit";
 import { dreieckAusSeiten } from "@/components/aehnlichkeit/Aehnlich";
 import { BEISPIELE, beispielFuer } from "@/components/aehnlichkeit/Beispiele";
@@ -46,6 +47,19 @@ describe("Rechnung", () => {
       expect(Number.isFinite(x.loesung)).toBe(true);
       expect(x.loesung).toBeGreaterThan(0);
       expect(x.weg.length).toBeGreaterThan(0);
+    }
+  });
+  it("Rechenweg: jede Formel lässt sich setzen, geteilt wird mit Bruch statt »:«", () => {
+    const r = zufall(5);
+    for (const a of AUFGABEN_ARTEN) for (let i = 0; i < 30; i++) {
+      for (const zeile of aufgabe(a.id, r).weg) {
+        const teile = zeile.split("$");
+        expect(teile.length % 2).toBe(1); // $ paarweise
+        teile.forEach((t, j) => {
+          if (j % 2) expect(() => katex.renderToString(t, { throwOnError: true })).not.toThrow();
+          expect(t).not.toMatch(/\d\s*:\s*\d/);
+        });
+      }
     }
   });
   it("Spielziel ist mit dem richtigen Z und k genau zu treffen", () => {

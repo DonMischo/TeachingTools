@@ -4,6 +4,12 @@ import { useState } from "react";
 import { aufgabe, AUFGABEN_ARTEN, type AufgabenArt } from "@/lib/aehnlichkeit";
 import { useMelden } from "@/components/mathe/MatheStand";
 import { StrahlFigur } from "./StrahlFigur";
+import { Tex } from "@/components/Tex";
+
+/** Eine Rechenweg-Zeile: Text, Abschnitte in $…$ werden als Formel gesetzt */
+function WegZeile({ zeile }: { zeile: string }) {
+  return <>{zeile.split("$").map((t, i) => (i % 2 ? <span key={i} className="text-lg"><Tex tex={t} /></span> : <span key={i}>{t}</span>))}</>;
+}
 
 export default function Ueben({ arten }: { arten?: readonly AufgabenArt[] }) {
   const liste = arten ? AUFGABEN_ARTEN.filter(x => arten.includes(x.id)) : AUFGABEN_ARTEN;
@@ -41,7 +47,7 @@ export default function Ueben({ arten }: { arten?: readonly AufgabenArt[] }) {
         <button className="btn-secondary" onClick={() => neu()}>Neue Aufgabe</button>
       </div>
       {ok !== null && <p className={`font-bold ${ok ? "text-ok" : "text-bad"}`}>{ok ? "✔ Richtig!" : "✘ Noch nicht."}</p>}
-      {weg && <ol className="list-decimal pl-5 text-sm">{a.weg.map(s => <li key={s}>{s}</li>)}</ol>}
+      {weg && <ol className="list-decimal pl-5 text-sm flex flex-col gap-2">{a.weg.map(s => <li key={s}><WegZeile zeile={s} /></li>)}</ol>}
     </div>
   );
 }

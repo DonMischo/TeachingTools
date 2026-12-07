@@ -3,8 +3,8 @@
  * Bögen über Strecken wie beim Größen-Umrechnen: quadratische Kurve mit
  * Pfeilspitze, Beschriftung als Schild im Scheitel. Schilder kommen in eine
  * zweite Ebene, damit kein Bogen ein Schild überdeckt. Alles in Pixeln.
- * Schilder erscheinen erst beim Überfahren oder Antippen (sie verdecken sonst
- * die Strahlen), außer der Bogen ist `immer` beschriftet.
+ * Schilder (Schrift mit Halo) erscheinen erst beim Überfahren oder Antippen,
+ * außer der Bogen ist `immer` beschriftet oder `alle` ist an.
  */
 import { useState } from "react";
 import type { P } from "@/lib/aehnlichkeit";
@@ -20,7 +20,8 @@ export type BogenDaten = {
   immer?: boolean;
 };
 
-export function Boegen({ boegen, id }: { boegen: BogenDaten[]; id: string }) {
+/** alle = alle Schilder zeigen (Schalter »Längen zeigen«, im Üben immer) */
+export function Boegen({ boegen, id, alle = false }: { boegen: BogenDaten[]; id: string; alle?: boolean }) {
   const [offen, setOffen] = useState<string | null>(null);
   const farben = [...new Set(boegen.map(b => b.farbe))];
   const marker = (f: string) => `${id}-${farben.indexOf(f)}`;
@@ -49,10 +50,11 @@ export function Boegen({ boegen, id }: { boegen: BogenDaten[]; id: string }) {
             onPointerUp={e => { if (e.pointerType !== "mouse") setOffen(o => (o === b.key ? null : b.key)); }} />
         </g>
       ))}
-      {teile.filter(({ b }) => b.immer || offen === b.key).map(({ b, sx, sy }) => (
+      {teile.filter(({ b }) => alle || b.immer || offen === b.key).map(({ b, sx, sy }) => (
         <g key={b.key + "-s"} style={{ pointerEvents: "none" }}>
-          <rect x={sx - b.text.length * 3.9 - 6} y={sy - 11} width={b.text.length * 7.8 + 12} height={22} rx={6} fill="var(--color-surface)" />
-          <text x={sx} y={sy} textAnchor="middle" dominantBaseline="central" fontSize={14} fontWeight={800} fill={b.farbe}>{b.text}</text>
+          {/* Halo statt Kasten: Schrift mit breitem Rand in Hintergrundfarbe, die Strahlen bleiben sichtbar */}
+          <text x={sx} y={sy} textAnchor="middle" dominantBaseline="central" fontSize={14} fontWeight={800} fill={b.farbe}
+            stroke="var(--color-surface)" strokeWidth={4} strokeLinejoin="round" paintOrder="stroke">{b.text}</text>
         </g>
       ))}
     </g>
