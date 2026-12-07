@@ -203,3 +203,20 @@ def test_bereiche_zum_wiederverwenden(client, db, teacher_token):
     assert client.get("/api/tickets/bereiche", headers=h).json() == ["bilder", "Kalender", "Neue Spiele"]
     client.cookies.clear()
     assert client.get("/api/tickets/bereiche", headers=als(schueler(db))).status_code == 200
+
+
+def test_wiki_startinhalt_nur_bei_leerem_wiki(client, db, teacher_token, tmp_path):
+    import json
+    from api.seed import WIKI_JSON, wiki_startinhalt
+
+    datei = tmp_path / "wiki.json"
+    datei.write_text(json.dumps({"seiten": [
+        {"titel": "Überblick", "kategorie": "Grundlagen", "inhalt": "# Hallo", "feature": ""},
+        {"titel": "Karten", "kategorie": "Werkzeuge", "inhalt": "Text", "feature": "karten"},
+    ]}), encoding="utf-8")
+    assert wiki_startinhalt(db, datei) == 2
+    r = client.get("/api/wiki/feature/karten", headers=auth(teacher_token))
+    assert r.status_code == 200 and r.json()["autor"] == "TT"
+    assert wiki_startinhalt(db, datei) == 0  # schon gefüllt: nichts überschreiben
+    assert wiki_startinhalt(db, tmp_path / "fehlt.json") == 0
+    assert WIKI_JSON.exists()  # die echte Datei liegt im Repo

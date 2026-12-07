@@ -15,7 +15,7 @@ from .routers import classes, teachers, transactions, auth as auth_router, setup
 from .routers.sportfest import disciplines as sf_disciplines, results as sf_results, auswertung as sf_auswertung
 from .routers.schreibraum import rooms as schreibraum_rooms, collab as schreibraum_collab
 from .routers.capuths import _inactivity_watchdog
-from .seed import ensure_classes, ensure_sportfest_disciplines, ensure_teacher_roles, ensure_wochenstunden, ensure_calendar_tags, ensure_school_settings
+from .seed import ensure_classes, ensure_sportfest_disciplines, ensure_teacher_roles, ensure_wochenstunden, ensure_calendar_tags, ensure_school_settings, ensure_wiki
 
 app = FastAPI(title="TT - Teaching Tools API")
 
@@ -756,5 +756,6 @@ async def startup():
     ensure_wochenstunden()
     ensure_calendar_tags()
     ensure_school_settings()
+    ensure_wiki()
     asyncio.create_task(_inactivity_watchdog(get_db))
     asyncio.create_task(_klassen_taeglich())

@@ -5,8 +5,10 @@
 Vorlagen, Rollen und Datenschutz, Setup). Jede Feature-Seite trägt `feature`,
 damit das ☰-Menü des Werkzeugs sie öffnet.
 
-**Einspielen:** im Wiki (`/wiki`) als Lehrkraft »⬆ Hochladen« und diese Datei
-wählen. Gleicher Titel überschreibt, eigene Seiten bleiben.
+**Einspielen:** passiert beim API-Start von selbst, solange das Wiki leer ist
+(`ensure_wiki` in `api/seed.py`). Hat das Wiki schon Seiten, bleibt es unberührt;
+Updates dann im Wiki (`/wiki`) als Lehrkraft per »⬆ Hochladen« mit dieser Datei.
+Gleicher Titel überschreibt, eigene Seiten bleiben.
 
 **Neu erzeugen** (nach Änderungen an `features.yml` oder am GitHub-Wiki):
 

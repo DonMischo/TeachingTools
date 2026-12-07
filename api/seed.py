@@ -1,9 +1,13 @@
+import json
 from pathlib import Path
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 from .database import SessionLocal
-from .models import Class, SportfestDiscipline, TeacherRole, SubjectWochenstunden, CalendarTag, SchoolSettings
+from .models import Class, SportfestDiscipline, TeacherRole, SubjectWochenstunden, CalendarTag, SchoolSettings, WikiSeite
 
 CLASS_CODES = [f"{grade}{section}" for grade in range(5, 11) for section in ("a", "b", "c")]
 GFX_DIR = Path(__file__).parent.parent / "data" / "gfx"
+WIKI_JSON = Path(__file__).parent.parent / "data" / "wiki" / "tt-wiki.json"
 
 _SF_DISCIPLINES = [
     ("sprint",       "Sprint"),
@@ -116,5 +120,27 @@ def ensure_school_settings():
         if not db.get(SchoolSettings, 1):
             db.add(SchoolSettings(id=1, bundesland="TH"))
             db.commit()
+    finally:
+        db.close()
+
+
+def wiki_startinhalt(db: Session, pfad: Path = WIKI_JSON) -> int:
+    """Leeres Wiki mit data/wiki/tt-wiki.json füllen. Sobald es eine Seite gibt,
+    bleibt alles, wie es ist; Updates spielt man weiter per »⬆ Hochladen« ein."""
+    from .routers.wiki import ImportIn, slugify
+
+    if not pfad.exists() or db.scalar(select(WikiSeite.id).limit(1)) is not None:
+        return 0
+    seiten = {slugify(s.titel): s for s in ImportIn.model_validate(json.loads(pfad.read_text(encoding="utf-8"))).seiten}
+    for slug, s in seiten.items():
+        db.add(WikiSeite(slug=slug, autor="TT", geaendert_von="TT", **s.model_dump()))
+    db.commit()
+    return len(seiten)
+
+
+def ensure_wiki():
+    db = SessionLocal()
+    try:
+        wiki_startinhalt(db)
     finally:
         db.close()
