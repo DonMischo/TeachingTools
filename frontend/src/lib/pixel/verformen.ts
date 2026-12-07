@@ -3,8 +3,8 @@
  *
  * Drehen »glatt« folgt RotSprite: erst dreimal Scale2x (8-fach, Kanten bleiben pixelig-rund), dann
  * mit nächstem Nachbarn drehen und in der Mitte jedes Zielpixels abtasten. Vielfache von 90° sind exakt.
- * Verformen: »kippen« dreht die Fläche in 3D um die senkrechte (y) oder waagrechte (x) Achse, mit
- * Perspektive — die nahe Seite wird größer, die ferne kleiner. »bogen« und »welle« biegen die Achse:
+ * Verformen: »kippen« dreht die Fläche in 3D um die senkrechte (y), die waagrechte (x) und die Blick-Achse
+ * (z), alles in einem Schritt und mit Perspektive — die nahe Seite wird größer, die ferne kleiner. »bogen« und »welle« biegen die Achse:
  * Spalten (Achse x) bzw. Zeilen (Achse y) werden gegeneinander verschoben.
  */
 
@@ -46,23 +46,43 @@ export function drehenTeil(t: Teil, grad: number, glatt = true): Teil {
 }
 
 export type VerformArt = "kippen" | "bogen" | "welle";
+/** 3D annehmen: flach (Blatt), gewölbt (Kreis → Kugel), Block (Quadrat → Würfel), auto wählt nach der Form */
+export type Koerper = "flach" | "gewoelbt" | "block" | "auto";
+export const KOERPER: { id: Koerper; label: string; text: string }[] = [
+  { id: "flach", label: "flach", text: "wie ein Blatt Papier" },
+  { id: "auto", label: "automatisch", text: "fast rechteckig → Block, sonst gewölbt" },
+  { id: "gewoelbt", label: "gewölbt", text: "nach innen dicker: ein Kreis wird eine Kugel" },
+  { id: "block", label: "Block", text: "um die kürzere Seite herausgezogen: ein Quadrat wird ein Würfel" },
+];
 export interface VerformOptionen {
   art: VerformArt;
-  /** kippen: Drehachse; bogen/welle: die Achse, die gebogen wird */
+  /** bogen/welle: die Achse, die gebogen wird (kippen nimmt alle drei Winkel) */
   achse: "x" | "y";
-  /** kippen: Winkel in Grad (−80…80); bogen/welle: Ausschlag in Pixeln */
+  /** kippen: Winkel um die senkrechte Achse y in Grad (wie eine Tür); bogen/welle: Ausschlag in Pixeln */
   wert: number;
+  /** kippen: Winkel um die waagrechte Achse x (wie eine Klappe) */
+  kippX: number;
+  /** kippen: Winkel in der Bildebene (z) */
+  kippZ: number;
+  /** kippen: welcher Körper hinter dem Bild angenommen wird */
+  koerper: Koerper;
   /** welle: Zahl der Wellen über die Breite */
   wellen: number;
 }
-export const STANDARD_VERFORMEN: VerformOptionen = { art: "kippen", achse: "y", wert: 0, wellen: 1 };
+export const STANDARD_VERFORMEN: VerformOptionen = { art: "kippen", achse: "y", wert: 0, kippX: 0, kippZ: 0, koerper: "flach", wellen: 1 };
+
+/** ändert die Verformung etwas? */
+export const verformAktiv = (o: VerformOptionen) => o.wert !== 0 || (o.art === "kippen" && (o.kippX !== 0 || o.kippZ !== 0));
+/** dieselbe Art ohne Ausschlag */
+export const verformNull = (o: VerformOptionen): VerformOptionen => ({ ...o, wert: 0, kippX: 0, kippZ: 0 });
 
 /** auf ein Teil anwenden (gibt ein neues, ggf. größeres Teil zurück) */
 export function verformen(t: Teil, o: VerformOptionen): Teil {
-  if (!o.wert) return { teil: t.teil.slice(), w: t.w, h: t.h };
+  if (!verformAktiv(o)) return { teil: t.teil.slice(), w: t.w, h: t.h };
+  if (o.art === "kippen") return drehen3d(t, o.wert, o.kippX, o.kippZ, o.koerper);
   // für Achse x die Rolle von Breite und Höhe tauschen: transponieren, wie Achse y rechnen, zurück
   if (o.achse === "x") return transponiert(verformen(transponiert(t), { ...o, achse: "y" }));
-  return o.art === "kippen" ? kippenY(t, o.wert) : biegenY(t, o);
+  return biegenY(t, o);
 }
 
 function transponiert({ teil, w, h }: Teil): Teil {
@@ -71,23 +91,104 @@ function transponiert({ teil, w, h }: Teil): Teil {
   return { teil: n, w: h, h: w };
 }
 
-/** 3D-Drehung um die senkrechte Achse mit Perspektive: Kamera im Abstand 2,5 × Größe */
-function kippenY(t: Teil, grad: number): Teil {
-  const a = Math.max(-85, Math.min(85, grad)) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+type M3 = number[][];
+const mal = (a: M3, b: M3): M3 => a.map(z => [0, 1, 2].map(j => z[0] * b[0][j] + z[1] * b[1][j] + z[2] * b[2][j]));
+
+/**
+ * 3D-Drehung der Fläche mit Perspektive (Kamera im Abstand 2,5 × Größe): erst `umZ` in der Bildebene, dann
+ * `umY` um die senkrechte, dann `umX` um die waagrechte Achse. Positive Winkel holen die rechte bzw. untere
+ * Seite nach hinten. Über 90° sieht man die Rückseite (gespiegelt).
+ */
+export function drehen3d(t: Teil, umY: number, umX = 0, umZ = 0, koerper: Koerper = "flach"): Teil {
+  const r = (g: number) => [Math.cos(g * Math.PI / 180), Math.sin(g * Math.PI / 180)];
+  const [cy, sy] = r(umY), [cx, sx] = r(umX), [cz, sz] = r(umZ);
+  const R = mal(mal([[1, 0, 0], [0, cx, -sx], [0, sx, cx]], [[cy, 0, -sy], [0, 1, 0], [sy, 0, cy]]), [[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]]);
+  const ex = [R[0][0], R[1][0], R[2][0]], ey = [R[0][1], R[1][1], R[2][1]], nv = [R[0][2], R[1][2], R[2][2]];
+  if (koerper !== "flach") return koerperDrehen(t, ex, ey, nv, koerper);
   const D = 2.5 * Math.max(t.w, t.h), hw = t.w / 2, hh = t.h / 2;
   // Ausdehnung der projizierten Ecken (symmetrisch, damit die Mitte bleibt)
   let um = 0, vm = 0;
   for (const xs of [-hw, hw]) for (const ys of [-hh, hh]) {
-    const k = D / (D + xs * s);
-    um = Math.max(um, Math.abs(xs * c * k)); vm = Math.max(vm, Math.abs(ys * k));
+    const k = D / (D + xs * ex[2] + ys * ey[2]);
+    um = Math.max(um, Math.abs((xs * ex[0] + ys * ey[0]) * k)); vm = Math.max(vm, Math.abs((xs * ex[1] + ys * ey[1]) * k));
   }
-  const W = Math.max(1, Math.ceil(um) * 2), H = Math.max(1, Math.ceil(vm) * 2), n = new Uint8Array(W * H);
+  const W = Math.max(1, Math.ceil(um - 1e-9) * 2), H = Math.max(1, Math.ceil(vm - 1e-9) * 2), n = new Uint8Array(W * H);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const u = x + 0.5 - W / 2, v = y + 0.5 - H / 2, nenner = c * D - u * s;
-    if (nenner <= 0) continue;
-    const xs = u * D / nenner, ys = v * (D + xs * s) / D;
-    const ix = Math.floor(xs + hw), iy = Math.floor(ys + hh);
+    // Sehstrahl von der Kamera (0, 0, −D) durch (u, v, 0) mit der gedrehten Ebene schneiden
+    const u = x + 0.5 - W / 2, v = y + 0.5 - H / 2, nd = nv[0] * u + nv[1] * v + nv[2] * D;
+    if (Math.abs(nd) < 1e-9) continue;
+    const s = nv[2] * D / nd;
+    if (s <= 0) continue;
+    const P = [s * u, s * v, s * D - D];
+    const ix = Math.floor(P[0] * ex[0] + P[1] * ex[1] + P[2] * ex[2] + hw), iy = Math.floor(P[0] * ey[0] + P[1] * ey[1] + P[2] * ey[2] + hh);
     if (ix >= 0 && iy >= 0 && ix < t.w && iy < t.h) n[y * W + x] = t.teil[iy * t.w + ix];
+  }
+  return { teil: n, w: W, h: H };
+}
+
+/**
+ * Halbe Dicke je Pixel für den angenommenen Körper. »gewölbt«: aus dem Abstand zum Rand (Chamfer 1/√2);
+ * mit R = größter Abstand wird die Dicke √(d·(2R − d)) — beim Kreis genau eine Kugel. »block«: überall
+ * die halbe kürzere Seite des Inhalts — beim Quadrat ein Würfel.
+ */
+export function dicken(t: Teil, koerper: Exclude<Koerper, "flach">): Float32Array {
+  const { teil: z, w, h } = t, n = w * h, d = new Float32Array(n);
+  let x0 = w, x1 = -1, y0 = h, y1 = -1, belegt = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (z[y * w + x]) { belegt++; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  if (!belegt) return d;
+  const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+  const art = koerper === "auto" ? (belegt / (bw * bh) >= 0.9 ? "block" : "gewoelbt") : koerper;
+  if (art === "block") { for (let i = 0; i < n; i++) if (z[i]) d[i] = Math.min(bw, bh) / 2; return d; }
+  const INF = 1e9, S = Math.SQRT2;
+  for (let i = 0; i < n; i++) d[i] = z[i] ? INF : 0;
+  const at = (x: number, y: number) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : d[y * w + x]);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[y * w + x])
+    d[y * w + x] = Math.min(d[y * w + x], at(x - 1, y) + 1, at(x, y - 1) + 1, at(x - 1, y - 1) + S, at(x + 1, y - 1) + S);
+  for (let y = h - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) if (d[y * w + x])
+    d[y * w + x] = Math.min(d[y * w + x], at(x + 1, y) + 1, at(x, y + 1) + 1, at(x + 1, y + 1) + S, at(x - 1, y + 1) + S);
+  // Abstand von der Pixelmitte zum Rand: am Rand ½
+  let R = 0;
+  for (let i = 0; i < n; i++) if (z[i]) { d[i] -= 0.5; R = Math.max(R, d[i]); }
+  for (let i = 0; i < n; i++) if (z[i]) d[i] = Math.max(0.5, Math.sqrt(d[i] * (2 * R - d[i])));
+  return d;
+}
+
+/**
+ * Körper drehen: jedes Pixel ist eine Säule von −Dicke bis +Dicke in der Farbe des Pixels (das Bild geht
+ * wie ein Dia durch den Körper). Gezeichnet wird nur die Hülle — Deckel und Seitenwände —, je Pixel in
+ * halben Schritten, mit Tiefenpuffer und Perspektive.
+ */
+function koerperDrehen(t: Teil, ex: number[], ey: number[], nv: number[], koerper: Exclude<Koerper, "flach">): Teil {
+  const { teil: z, w, h } = t, d = dicken(t, koerper);
+  let dm = 0.5;
+  for (let i = 0; i < d.length; i++) dm = Math.max(dm, d[i]);
+  // Kamera weiter weg als beim Blatt: sonst wirkt die Vorderseite eines Blocks deutlich größer als das Bild
+  const D = 6 * Math.max(w, h, 2 * dm), hw = w / 2, hh = h / 2;
+  const proj = (x: number, y: number, q: number) => {
+    const P0 = x * ex[0] + y * ey[0] + q * nv[0], P1 = x * ex[1] + y * ey[1] + q * nv[1], P2 = x * ex[2] + y * ey[2] + q * nv[2], k = D / (D + P2);
+    return [P0 * k, P1 * k, P2];
+  };
+  let um = 0, vm = 0;
+  for (const x of [-hw, hw]) for (const y of [-hh, hh]) for (const q of [-dm, dm]) { const [u, v] = proj(x, y, q); um = Math.max(um, Math.abs(u)); vm = Math.max(vm, Math.abs(v)); }
+  const W = Math.max(1, Math.ceil(um - 1e-9) * 2), H = Math.max(1, Math.ceil(vm - 1e-9) * 2);
+  const n = new Uint8Array(W * H), tiefe = new Float32Array(W * H).fill(Infinity);
+  const dd = (x: number, y: number) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : d[y * w + x]);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const c = z[y * w + x];
+    if (!c) continue;
+    const di = d[y * w + x], nb = Math.min(dd(x - 1, y), dd(x + 1, y), dd(x, y - 1), dd(x, y + 1));
+    // nur die Hülle: Deckel vorn/hinten oder eine Wand, wo die Nachbarsäule dünner ist (|q| ≥ m); das Innere wird übersprungen
+    const m = Math.min(di - 0.75, nb), q0 = -di + 0.25;
+    for (let q = q0; q < di; q += 0.5) {
+      if (Math.abs(q) < m) { q = q0 + Math.ceil((m - q0) / 0.5) * 0.5 - 0.5; continue; }
+      for (const oy of [0.25, 0.75]) for (const ox of [0.25, 0.75]) {
+        const [u, v, tz] = proj(x + ox - hw, y + oy - hh, q);
+        const X = Math.floor(u + W / 2), Y = Math.floor(v + H / 2);
+        if (X < 0 || Y < 0 || X >= W || Y >= H) continue;
+        const i = Y * W + X;
+        if (tz < tiefe[i]) { tiefe[i] = tz; n[i] = c; }
+      }
+    }
   }
   return { teil: n, w: W, h: H };
 }

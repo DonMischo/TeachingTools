@@ -22,7 +22,7 @@ import { bereichSchieben, bilderEinfuegen, einbacken, inselnOrdnen, inselnZuBild
 import { bildCanvas, dateiname, herunterladen, pngVon, rgbaCanvas, sheetPng, vorschauPng } from "./leinwand";
 import { meldung, SCHACH } from "./PixelStudio";
 import { useDialog } from "./Dialog";
-import { drehenTeil, STANDARD_VERFORMEN, verformen, type Teil, type VerformOptionen } from "@/lib/pixel/verformen";
+import { drehenTeil, KOERPER, STANDARD_VERFORMEN, type Koerper, verformAktiv, verformen, verformNull, type Teil, type VerformOptionen } from "@/lib/pixel/verformen";
 import { ausMaske, ausschnittAuswahl, einrasten, kanten, kantenPixel, kantenWeg, kombinieren, lasso, leeren, zauberstab, zuMaske, type Auswahl } from "@/lib/pixel/auswahl";
 import { MAX_PINSEL, MUSTER, musterWert, PINSEL_FORMEN, pinselPunkte, type PinselForm } from "@/lib/pixel/muster";
 import ImportDialog from "./ImportDialog";
@@ -61,7 +61,7 @@ type Zug =
   | { art: "schieben"; start: Punkt; teil: Uint8Array; r: Auswahl; dx: number; dy: number }
   | { art: "pan"; sx: number; sy: number; ox: number; oy: number }
   | { art: "drehen"; mx: number; my: number; a0: number; w0: number }
-  | { art: "verformen"; sx: number; w0: number };
+  | { art: "verformen"; sx: number; sy: number; w0: number; x0: number };
 /** Einstellungen der Werkzeuge Drehen und Verformen (wirken auf die Auswahl, sonst die ganze Ebene) */
 interface Trafo { winkel: number; glatt: boolean; v: VerformOptionen; alleBilder: boolean }
 const TRAFO_START: Trafo = { winkel: 0, glatt: true, v: STANDARD_VERFORMEN, alleBilder: false };
@@ -84,7 +84,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const [bereich, setBereich] = useState<[number, number]>([0, 0]);
   const [wz, setWz] = useState<Werkzeug>("stift");
   const [farbe, setFarbe] = useState<[number, number]>([Math.min(1, p.palette.length), 0]);
-  const [opt, setOpt] = useState({ form: "quadrat" as PinselForm, muster: MUSTER[0].id, pixelgenau: true, spiegelX: false, spiegelY: false, dither: false, gefuellt: false, magnet: true, groesse: 1, global: false, raster: true, zwiebel: false, kachel3: false });
+  const [opt, setOpt] = useState({ form: "quadrat" as PinselForm, muster: MUSTER[0].id, pixelgenau: true, spiegelX: false, spiegelY: false, dither: false, magnet: true, groesse: 1, global: false, raster: true, zwiebel: false, kachel3: false });
   const [ansicht, setAnsicht] = useState({ zoom: 8, ox: 0, oy: 0 });
   const [abspielen, setAbspielen] = useState(false);
   const [name, setName] = useState(name0);
@@ -284,18 +284,19 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   }
 
   /**
-   * Linie, Rechteck, Ellipse setzen (mit Spiegeln). Gefüllt: Rand in der Farbe `wert`, Inneres in der zweiten
-   * Farbe (ist sie durchsichtig, in derselben) — mit Dither nur das Innere im Schachbrett, der Rand bleibt dicht.
+   * Linie, Rechteck, Ellipse setzen (mit Spiegeln). Rechteck und Ellipse: Rand in der Farbe `wert`, Inneres in der
+   * anderen Farbe aus »Farben« — ist die durchsichtig, bleibt nur der Rand. Mit Dither wird das Innere gerastert,
+   * der Rand bleibt dicht; ohne Füllung wird der Rand gerastert.
    */
   function formSetzen(zl: Uint8Array, q: Projekt, z: { start: Punkt; ende: Punkt; wert: number; wert2: number }) {
     const dm = opt.dither ? ditherAn : undefined;
     const gespiegelt = (pts: Punkt[]) => pts.flatMap(pt => spiegelpunkte(pt, q.breite, q.hoehe, opt.spiegelX, opt.spiegelY));
-    if (opt.gefuellt && wz !== "linie") {
+    if (wz !== "linie" && z.wert2) {
       const rand = formPunkte(z, wz, false), aufRand = new Set(rand.map(([x, y]) => `${x},${y}`));
       const innen = formPunkte(z, wz, true).filter(([x, y]) => !aufRand.has(`${x},${y}`));
-      setze(zl, q.breite, q.hoehe, gespiegelt(innen), z.wert2 || z.wert, dm);
+      setze(zl, q.breite, q.hoehe, gespiegelt(innen), z.wert2, dm);
       setze(zl, q.breite, q.hoehe, gespiegelt(rand), z.wert);
-    } else setze(zl, q.breite, q.hoehe, gespiegelt(formPunkte(z, wz, opt.gefuellt)), z.wert, dm);
+    } else setze(zl, q.breite, q.hoehe, gespiegelt(formPunkte(z, wz, false)), z.wert, dm);
   }
 
   /** Inhalt der Ablage mittig auf (x, y) setzen; radieren macht seine Pixel durchsichtig */
@@ -388,7 +389,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         break;
       }
       case "verformen":
-        zug.current = { art: "verformen", sx: e.clientX, w0: trafo.v.wert };
+        zug.current = { art: "verformen", sx: e.clientX, sy: e.clientY, w0: trafo.v.wert, x0: trafo.v.kippX };
         break;
       case "verschieben": {
         const r: Auswahl = auswahl.current ?? { x: 0, y: 0, w: p.breite, h: p.hoehe };
@@ -415,9 +416,10 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       return;
     }
     if (z.art === "verformen") {
-      const d = Math.round((e.clientX - z.sx) / ansicht.zoom), kippen = trafo.v.art === "kippen";
-      const w = Math.max(kippen ? -80 : -64, Math.min(kippen ? 80 : 64, z.w0 + (kippen ? d * 2 : d)));
-      setTrafo(t => ({ ...t, v: { ...t.v, wert: w } }));
+      // 3D drehen: waagrecht ziehen dreht um y, senkrecht um x; Bogen/Welle: waagrecht ändert den Ausschlag
+      const d = Math.round((e.clientX - z.sx) / ansicht.zoom), dy = Math.round((e.clientY - z.sy) / ansicht.zoom), kippen = trafo.v.art === "kippen";
+      const g = kippen ? 80 : 64, klemm = (x: number) => Math.max(-g, Math.min(g, x));
+      setTrafo(t => ({ ...t, v: kippen ? { ...t.v, wert: klemm(z.w0 + d * 2), kippX: klemm(z.x0 + dy * 2) } : { ...t.v, wert: klemm(z.w0 + d) } }));
       return;
     }
     if (z.art === "malen" && z.stempel) {
@@ -510,12 +512,14 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   }, []);
 
   // ---- Drehen und Verformen
-  const trafoAn = (wz === "drehen" && trafo.winkel % 360 !== 0) || (wz === "verformen" && trafo.v.wert !== 0);
+  /** steht für dieses Werkzeug eine Änderung aus? */
+  const trafoOffen = (art: Werkzeug) => (art === "drehen" && trafo.winkel % 360 !== 0) || (art === "verformen" && verformAktiv(trafo.v));
+  const trafoAn = trafoOffen(wz);
   /** Ergebnis für eine Zelle: Auswahl (sonst alles) herausnehmen, umrechnen, mittig wieder einsetzen */
-  function trafoRechnen(z: Uint8Array, q: Projekt) {
+  function trafoRechnen(z: Uint8Array, q: Projekt, art: Werkzeug = wz) {
     const r: Auswahl = auswahl.current ?? { x: 0, y: 0, w: q.breite, h: q.hoehe };
     const t: Teil = { teil: ausschnittAuswahl(z, q.breite, r), w: r.w, h: r.h };
-    const teil = wz === "drehen" ? drehenTeil(t, trafo.winkel, trafo.glatt) : verformen(t, trafo.v);
+    const teil = art === "drehen" ? drehenTeil(t, trafo.winkel, trafo.glatt) : verformen(t, trafo.v);
     return { r, teil, x0: Math.round(r.x + r.w / 2 - teil.w / 2), y0: Math.round(r.y + r.h / 2 - teil.h / 2) };
   }
   /** Vorschau beim Zeichnen; gemerkt, damit Mausbewegungen nicht jedes Mal neu drehen */
@@ -525,13 +529,14 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     if (trafoMerk.current?.schluessel !== schluessel) trafoMerk.current = { schluessel, erg: trafoRechnen(z, q) };
     return trafoMerk.current.erg;
   }
-  function trafoAnwenden() {
-    if (!trafoAn) return;
+  /** festschreiben; danach wirkt die nächste Drehung/Verformung auf diesen Stand */
+  function trafoAnwenden(art: Werkzeug = wz) {
+    if (!trafoOffen(art)) return;
     let neueAuswahl: Auswahl | null = null;
     aendern(() => {
       const q = pRef.current, ks = trafo.alleBilder ? q.bilder.map((_, k) => k) : [bildOk];
       for (const k of ks) {
-        const z = q.zellen[ebeneOk][k], e = trafoRechnen(z, q);
+        const z = q.zellen[ebeneOk][k], e = trafoRechnen(z, q, art);
         leeren(z, q.breite, e.r);
         einsetzen(z, q.breite, q.hoehe, e.teil.teil, e.teil.w, e.teil.h, e.x0, e.y0);
         if (k === bildOk) neueAuswahl = innerhalb({ x: e.x0, y: e.y0, w: e.teil.w, h: e.teil.h, maske: e.teil.teil.map(v => (v ? 1 : 0)) }, q);
@@ -539,8 +544,16 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     });
     if (auswahl.current) auswahl.current = neueAuswahl;
     setAuswahlVer(v => v + 1);
-    setTrafo(t => ({ ...t, winkel: 0, v: { ...t.v, wert: 0 } }));
+    setTrafo(t => ({ ...t, winkel: 0, v: verformNull(t.v) }));
   }
+  // wer das Werkzeug wechselt, behält die Drehung/Verformung (statt sie still zu verwerfen)
+  const vorWz = useRef(wz);
+  useEffect(() => {
+    const alt = vorWz.current;
+    vorWz.current = wz;
+    if (alt !== wz && (alt === "drehen" || alt === "verformen")) trafoAnwenden(alt);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- nur beim Werkzeugwechsel
+  }, [wz]);
 
   // ---- Befehle
   const aendern = (f: () => void) => { if (nurLesen) return; merke(); f(); neu(); };
@@ -581,7 +594,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       if (strg) return;
       if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); auswahlLeeren(); return; }
       if (e.key === "Enter" && trafoAn) { e.preventDefault(); trafoAnwenden(); return; }
-      if (e.key === "Escape" && trafoAn) { setTrafo(t => ({ ...t, winkel: 0, v: { ...t.v, wert: 0 } })); return; }
+      if (e.key === "Escape" && trafoAn) { setTrafo(t => ({ ...t, winkel: 0, v: verformNull(t.v) })); return; }
       if (e.key === "Escape") { auswahl.current = null; setAuswahlVer(v => v + 1); zeichne(); return; }
       const w = WERKZEUGE.find(x => x.taste.toLowerCase() === k);
       if (w) { setWz(w.id); return; }
@@ -695,11 +708,11 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
                 </>}
               </>}
               {wz === "stift" && opt.groesse === 1 && <Haken an={opt.pixelgenau} setze={v => setOpt({ ...opt, pixelgenau: v })} titel="Striche ohne dicke Ecken: an Knicken bleibt kein zusätzliches Pixel stehen">◢ pixelgenau</Haken>}
-              {(wz === "rechteck" || wz === "ellipse") && <Haken an={opt.gefuellt} setze={v => setOpt({ ...opt, gefuellt: v })} titel="Rand in der gewählten, Inneres in der anderen Farbe (ist die durchsichtig: in derselben); mit Dither wird das Innere gerastert">gefüllt</Haken>}
+              {(wz === "rechteck" || wz === "ellipse") && <span className="text-xs text-muted" title="mit Dither wird das Innere gerastert">Rand: gewählte Farbe · innen: die andere (durchsichtig = leer)</span>}
               {(wz === "fuellen" || wz === "zauberstab") && <Haken an={opt.global} setze={v => setOpt({ ...opt, global: v })} titel="alle Pixel dieser Farbe, nicht nur zusammenhängende">überall</Haken>}
               {wz === "lasso" && <Haken an={opt.magnet} setze={v => setOpt({ ...opt, magnet: v })} titel="rastet an Umrissen und Farbgrenzen der aktiven Ebene ein und folgt ihnen">🧲 magnetisch</Haken>}
               {(wz === "auswahl" || wz === "lasso" || wz === "zauberstab") && <span className="text-xs text-muted">Shift: dazu · Alt: weg · Esc: aufheben</span>}
-              {(wz === "drehen" || wz === "verformen") && <TrafoFeld wz={wz} t={trafo} setze={setTrafo} an={trafoAn} anwenden={trafoAnwenden} auswahl={!!auswahl.current} />}
+              {(wz === "drehen" || wz === "verformen") && <TrafoFeld wz={wz} t={trafo} setze={setTrafo} an={trafoAn} anwenden={() => trafoAnwenden()} auswahl={!!auswahl.current} />}
               <Haken an={opt.spiegelX} setze={v => setOpt({ ...opt, spiegelX: v })} titel="Symmetrie links/rechts">⇆ spiegeln</Haken>
               <Haken an={opt.spiegelY} setze={v => setOpt({ ...opt, spiegelY: v })} titel="Symmetrie oben/unten">⇅ spiegeln</Haken>
               <Haken an={opt.dither} setze={v => setOpt({ ...opt, dither: v })} titel="nur jedes zweite Pixel (Schachbrett) – für Verläufe">▚ Dither</Haken>
@@ -1112,8 +1125,10 @@ function BewegungsFeld({ p, frei, los }: { p: Projekt; frei: number; los: (o: Be
         {zahl("Dauer (ms)", dauer, setDauer, 20, 2000, 10)}
         {o.art === "verschieben" && <>{zahl("dx", o.dx, v => setO({ ...o, dx: v }), -256, 256)}{zahl("dy", o.dy, v => setO({ ...o, dy: v }), -256, 256)}
           <Haken an={o.umlauf} setze={v => setO({ ...o, umlauf: v })} titel="was hinausgleitet, kommt gegenüber wieder herein">Umlauf</Haken></>}
-        {(o.art === "huepfen" || o.art === "wackeln") && zahl(o.art === "huepfen" ? "Höhe (px)" : "Weite (px)", o.weite, v => setO({ ...o, weite: v }), 1, 64)}
-        {o.art === "drehen" && zahl("Winkel (°)", o.winkel, v => setO({ ...o, winkel: v }), -720, 720, 15)}
+        {(o.art === "huepfen" || o.art === "wackeln" || o.art === "portal" || o.art === "wiegen") && zahl(o.art === "huepfen" ? "Höhe (px)" : o.art === "portal" ? "Ausschlag (px)" : "Weite (px)", o.weite, v => setO({ ...o, weite: v }), 1, 64)}
+        {o.art === "portal" && zahl("Wellen", o.wellen, v => setO({ ...o, wellen: v }), 0.5, 8, 0.5)}
+        {o.art === "kreiseln" && <KoerperWahl wert={o.koerper} setze={k => setO({ ...o, koerper: k })} />}
+        {(o.art === "drehen" || o.art === "kreiseln") && zahl("Winkel (°)", o.winkel, v => setO({ ...o, winkel: v }), -720, 720, 15)}
         {(o.art === "pulsieren" || o.art === "atmen") && zahl("Stärke (%)", Math.round(o.staerke * 100), v => setO({ ...o, staerke: v / 100 }), 1, 80)}
         {o.art === "farbzyklus" && <>{zahl("Farbe von", o.farbVon, v => setO({ ...o, farbVon: v }), 1, p.palette.length)}{zahl("bis", o.farbBis, v => setO({ ...o, farbBis: v }), 1, p.palette.length)}</>}
         <Haken an={alle} setze={setAlle} titel="sonst bewegt sich nur die aktive Ebene, die anderen bleiben stehen">alle Ebenen</Haken>
@@ -1182,6 +1197,17 @@ function ModifierListe({ ebene, p, merke, aendern, neu }: { ebene: Ebene; p: Pro
   );
 }
 
+/** »3D annehmen«: welcher Körper hinter dem Bild steckt, wenn es in 3D gedreht wird */
+function KoerperWahl({ wert, setze }: { wert: Koerper; setze: (k: Koerper) => void }) {
+  return (
+    <label className="flex items-center gap-1 text-xs" title="Kreis → Kugel, Quadrat → Würfel: das Bild bekommt Tiefe, beim Drehen sieht man Seiten">3D annehmen
+      <select className="input text-xs py-0.5" value={wert} onChange={e => setze(e.target.value as Koerper)}>
+        {KOERPER.map(k => <option key={k.id} value={k.id} title={k.text}>{k.label}</option>)}
+      </select>
+    </label>
+  );
+}
+
 /** Regler für Drehen und Verformen; die Vorschau zeigt die Leinwand, »Anwenden« (Enter) schreibt es fest */
 function TrafoFeld({ wz, t, setze, an, anwenden, auswahl }: {
   wz: "drehen" | "verformen"; t: Trafo; setze: (f: (t: Trafo) => Trafo) => void; an: boolean; anwenden: () => void; auswahl: boolean;
@@ -1205,27 +1231,38 @@ function TrafoFeld({ wz, t, setze, an, anwenden, auswahl }: {
         <Haken an={t.glatt} setze={g => setze(x => ({ ...x, glatt: g }))} titel="RotSprite: erst 8-fach mit Scale2x vergrößern, dann drehen — Kanten bleiben sauber">glatt</Haken>
         <span className="text-muted">Ziehen dreht, Shift: 15°-Schritte</span>
       </> : <>
+        {/* Art oder Achse wechseln schreibt die offene Verformung erst fest, die nächste wirkt auf das Ergebnis */}
         <select className="input text-xs py-0.5" aria-label="Art der Verformung" value={v.art}
-          onChange={e => setze(x => ({ ...x, v: { ...x.v, art: e.target.value as VerformOptionen["art"], wert: 0 } }))}>
+          onChange={e => { const art = e.target.value as VerformOptionen["art"]; if (an) anwenden(); setze(x => ({ ...x, v: { ...verformNull(x.v), art } })); }}>
           <option value="kippen">3D drehen (Perspektive)</option>
           <option value="bogen">Bogen</option>
           <option value="welle">Welle</option>
         </select>
-        <div className="flex gap-0.5" role="group" aria-label="Achse">
-          {(["y", "x"] as const).map(a => <button key={a} aria-pressed={v.achse === a} className={`chip px-1 ${v.achse === a ? "chip-on" : ""}`}
-            title={kippen ? (a === "y" ? "um die senkrechte Achse (wie eine Tür)" : "um die waagrechte Achse (nach vorn/hinten kippen)") : (a === "y" ? "die senkrechte Achse biegen (Zeilen wandern seitlich)" : "die waagrechte Achse biegen (Spalten wandern auf und ab)")}
-            onClick={() => setze(x => ({ ...x, v: { ...x.v, achse: a } }))}>{a === "y" ? "↕ y" : "↔ x"}</button>)}
-        </div>
-        {zahl(v.wert, -grenze, grenze, w => setze(x => ({ ...x, v: { ...x.v, wert: w } })), kippen ? "°" : "px")}
+        {kippen ? <>
+          <span title="um die senkrechte Achse (wie eine Tür)">↕ um y</span>
+          {zahl(v.wert, -grenze, grenze, w => setze(x => ({ ...x, v: { ...x.v, wert: w } })), "°")}
+          <span title="um die waagrechte Achse (nach vorn/hinten kippen)">↔ um x</span>
+          {zahl(v.kippX, -grenze, grenze, w => setze(x => ({ ...x, v: { ...x.v, kippX: w } })), "°")}
+          <span title="in der Bildebene, vor dem Kippen">⟳ in der Ebene</span>
+          {zahl(v.kippZ, -180, 180, w => setze(x => ({ ...x, v: { ...x.v, kippZ: w } })), "°")}
+          <KoerperWahl wert={v.koerper} setze={k => setze(x => ({ ...x, v: { ...x.v, koerper: k } }))} />
+        </> : <>
+          <div className="flex gap-0.5" role="group" aria-label="Achse">
+            {(["y", "x"] as const).map(a => <button key={a} aria-pressed={v.achse === a} className={`chip px-1 ${v.achse === a ? "chip-on" : ""}`}
+              title={a === "y" ? "die senkrechte Achse biegen (Zeilen wandern seitlich)" : "die waagrechte Achse biegen (Spalten wandern auf und ab)"}
+              onClick={() => { if (a === v.achse) return; if (an) anwenden(); setze(x => ({ ...x, v: { ...verformNull(x.v), achse: a } })); }}>{a === "y" ? "↕ y" : "↔ x"}</button>)}
+          </div>
+          {zahl(v.wert, -grenze, grenze, w => setze(x => ({ ...x, v: { ...x.v, wert: w } })), "px")}
+        </>}
         {v.art === "welle" && <label className="flex items-center gap-1">Wellen
           <input type="number" className="input w-12 py-0 text-xs" min={0.5} max={8} step={0.5} value={v.wellen}
             onChange={e => setze(x => ({ ...x, v: { ...x.v, wellen: Math.max(0.5, Math.min(8, +e.target.value || 1)) } }))} /></label>}
-        <span className="text-muted">Ziehen nach links/rechts ändert die Stärke</span>
+        <span className="text-muted">{kippen ? "Ziehen: waagrecht um y, senkrecht um x" : "Ziehen nach links/rechts ändert die Stärke"}. Art oder Achse wechseln übernimmt das Bisherige.</span>
       </>}
       <Haken an={t.alleBilder} setze={g => setze(x => ({ ...x, alleBilder: g }))} titel="dieselbe Änderung in jedem Bild der aktiven Ebene">alle Bilder</Haken>
       <div className="flex gap-1">
         <button className="btn-primary py-0.5 px-2 text-xs" disabled={!an} onClick={anwenden} title="Enter">✔ Anwenden</button>
-        <button className="chip" disabled={!an} title="Esc" onClick={() => setze(x => ({ ...x, winkel: 0, v: { ...x.v, wert: 0 } }))}>↺</button>
+        <button className="chip" disabled={!an} title="Esc" onClick={() => setze(x => ({ ...x, winkel: 0, v: verformNull(x.v) }))}>↺</button>
       </div>
     </div>
   );

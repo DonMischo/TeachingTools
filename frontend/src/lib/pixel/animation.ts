@@ -4,8 +4,10 @@
  * bleiben stehen (Hintergrund). Alles mit nächstem Nachbarn, damit keine neuen Farben entstehen.
  */
 import type { Projekt } from "./dokument";
+import { drehen3d, type Koerper } from "./verformen";
 
-export type Bewegung = "verschieben" | "huepfen" | "wackeln" | "drehen" | "pulsieren" | "atmen" | "blinken" | "ausblenden" | "einblenden" | "farbzyklus";
+export type Bewegung = "verschieben" | "huepfen" | "wackeln" | "drehen" | "pulsieren" | "atmen" | "blinken" | "ausblenden" | "einblenden" | "farbzyklus"
+  | "portal" | "kreiseln" | "wiegen";
 
 export const BEWEGUNGEN: { id: Bewegung; icon: string; label: string; text: string }[] = [
   { id: "verschieben", icon: "➡️", label: "Verschieben", text: "Gleitet um dx/dy; mit »Umlauf« kommt es auf der anderen Seite wieder herein (Wasser, Wolken, Förderband)." },
@@ -18,6 +20,9 @@ export const BEWEGUNGEN: { id: Bewegung; icon: string; label: string; text: stri
   { id: "ausblenden", icon: "🌫️", label: "Ausblenden", text: "Verschwindet Pixel für Pixel im Dither-Muster." },
   { id: "einblenden", icon: "🌅", label: "Einblenden", text: "Taucht Pixel für Pixel im Dither-Muster auf." },
   { id: "farbzyklus", icon: "🌈", label: "Farbzyklus", text: "Die Palettenfarben von … bis rotieren (Wasserfall, Lava, Neon)." },
+  { id: "portal", icon: "🌀", label: "Portal", text: "Wellen laufen quer durch Zeilen und Spalten, der Raum wabert (Portal, Hitze, Unterwasser, Zauber)." },
+  { id: "kreiseln", icon: "🪙", label: "3D-Drehen", text: "Dreht sich in 3D mit Perspektive um die senkrechte Achse (Münze, Schild, Portal-Tor); über 90° sieht man die Rückseite." },
+  { id: "wiegen", icon: "🌾", label: "Wiegen", text: "Biegt sich hin und her, unten bleibt fest (Gras, Baum, Fahne, Flamme)." },
 ];
 
 export interface BewegungsOptionen {
@@ -34,9 +39,13 @@ export interface BewegungsOptionen {
   staerke: number;
   farbVon: number;
   farbBis: number;
+  /** Zahl der Wellen über die Bildbreite für »portal« */
+  wellen: number;
+  /** »kreiseln«: angenommener Körper (Kreis → Kugel, Quadrat → Würfel) */
+  koerper: Koerper;
 }
 
-export const STANDARD_BEWEGUNG: BewegungsOptionen = { art: "huepfen", bilder: 8, dx: 8, dy: 0, umlauf: true, weite: 4, winkel: 360, staerke: 0.2, farbVon: 1, farbBis: 4 };
+export const STANDARD_BEWEGUNG: BewegungsOptionen = { art: "huepfen", bilder: 8, dx: 8, dy: 0, umlauf: true, weite: 4, winkel: 360, staerke: 0.2, farbVon: 1, farbBis: 4, wellen: 1.5, koerper: "flach" };
 
 /** 4×4-Bayer-Schwellen (0…15) fürs Dither-Blenden */
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -80,6 +89,38 @@ function boden(z: Uint8Array, w: number, h: number) {
   return h;
 }
 
+/** oberste belegte Zeile (leer → 0) */
+function decke(z: Uint8Array, w: number, h: number) {
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (z[y * w + x]) return y;
+  return 0;
+}
+
+/** in jedem Zielpixel (x, y) das Quellpixel (qx, qy) nehmen; außerhalb bleibt es leer */
+function abgetastet(z: Uint8Array, w: number, h: number, quelle: (x: number, y: number) => [number, number]) {
+  const n = new Uint8Array(z.length);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const [qx, qy] = quelle(x, y);
+    if (qx >= 0 && qy >= 0 && qx < w && qy < h) n[y * w + x] = z[qy * w + qx];
+  }
+  return n;
+}
+
+/** 3D-Drehung um die senkrechte Achse durch die Mitte des Inhalts, auf die Zellgröße zugeschnitten */
+function kreiselt(z: Uint8Array, w: number, h: number, grad: number, koerper: Koerper) {
+  let x0 = w, x1 = -1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (z[y * w + x]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); }
+  if (x1 < 0) return z.slice();
+  const bw = x1 - x0 + 1, teil = new Uint8Array(bw * h);
+  for (let y = 0; y < h; y++) teil.set(z.subarray(y * w + x0, y * w + x1 + 1), y * bw);
+  const d = drehen3d({ teil, w: bw, h }, grad, 0, 0, koerper), n = new Uint8Array(z.length);
+  const ox = Math.round(x0 + bw / 2 - d.w / 2), oy = Math.round(h / 2 - d.h / 2);
+  for (let y = 0; y < d.h; y++) for (let x = 0; x < d.w; x++) {
+    const v = d.teil[y * d.w + x], X = ox + x, Y = oy + y;
+    if (v && X >= 0 && Y >= 0 && X < w && Y < h) n[Y * w + X] = v;
+  }
+  return n;
+}
+
 /** Bild k von n der Bewegung aus der Zelle z */
 export function bewegungsBild(z: Uint8Array, w: number, h: number, o: BewegungsOptionen, k: number): Uint8Array {
   const n = Math.max(1, o.bilder), t = k / n, tEnde = n > 1 ? k / (n - 1) : 1;
@@ -104,6 +145,23 @@ export function bewegungsBild(z: Uint8Array, w: number, h: number, o: BewegungsO
         if (z[i] && BAYER[(y & 3) * 4 + (x & 3)] < Math.round(sicht * 16)) nz[i] = z[i];
       }
       return nz;
+    }
+    case "portal": {
+      // Zeilen wandern mit einer Welle über y, Spalten mit einer über x; die Phase läuft einmal herum (Schleife)
+      const ph = 2 * Math.PI * t, f = 2 * Math.PI * Math.max(0.5, o.wellen), A = o.weite;
+      return abgetastet(z, w, h, (x, y) => [
+        Math.floor(x + 0.5 - A * Math.sin(f * (y + 0.5) / h - ph)),
+        Math.floor(y + 0.5 - A * Math.sin(f * (x + 0.5) / w - ph)),
+      ]);
+    }
+    case "kreiseln": return kreiselt(z, w, h, o.winkel * t, o.koerper);
+    case "wiegen": {
+      // oben schwingt am weitesten, die unterste Zeile des Inhalts steht fest
+      const unten = boden(z, w, h), oben = decke(z, w, h), hoehe = Math.max(1, unten - oben), aus = o.weite * Math.sin(2 * Math.PI * t);
+      return abgetastet(z, w, h, (x, y) => {
+        const r = Math.max(0, Math.min(1, (unten - y - 0.5) / hoehe));
+        return [x - Math.round(aus * r * r), y];
+      });
     }
     case "farbzyklus": {
       const a = Math.min(o.farbVon, o.farbBis), b = Math.max(o.farbVon, o.farbBis), m = b - a + 1;
