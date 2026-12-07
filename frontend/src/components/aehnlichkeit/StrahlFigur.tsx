@@ -53,7 +53,7 @@ export function StrahlFigur({ f }: { f: StrahlFigurDaten }) {
       <line x1={A.x} y1={A.y} x2={B.x} y2={B.y} stroke="var(--color-muted)" strokeWidth={1.5} />
       <line x1={A2.x} y1={A2.y} x2={B2.x} y2={B2.y} stroke="var(--color-muted)" strokeWidth={1.5} />
       {spuren}
-      <Boegen boegen={boegen} id="sf-bogen" alle />
+      <Boegen boegen={boegen} id="sf-bogen" alle luecke={6} />
       {punkt(Z, "Z")}{punkt(A, "A")}{punkt(B, "B")}{punkt(A2, "A'")}{punkt(B2, "B'")}
       <text x={W - 8} y={H - 8} textAnchor="end" fontSize={11} fill="var(--color-muted)">AB ∥ A&apos;B&apos; · Skizze nicht maßstäblich</text>
     </svg>

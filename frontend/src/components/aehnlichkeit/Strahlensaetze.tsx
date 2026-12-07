@@ -143,7 +143,7 @@ function Entdecken() {
           <line x1={sx(a.x)} y1={sy(a.y)} x2={sx(b.x)} y2={sy(b.y)} stroke={GRUEN} strokeWidth={3} />
           <line x1={sx(a2.x)} y1={sy(a2.y)} x2={sx(b2.x)} y2={sy(b2.y)} stroke={istParallel ? GRUEN : "#dc2626"} strokeWidth={3} />
           {spuren}
-          <Boegen boegen={boegen} id="strahl-bogen" alle={laengen} />
+          <Boegen boegen={boegen} id="strahl-bogen" alle={laengen} luecke={11} />
           {griffKreis(z, "Z", GRUEN)}
           {griffKreis(a, "A", "#64748b")}{griffKreis(b, "B", "#64748b")}
           {griffKreis(a2, "A'", "#7c3aed")}{griffKreis(b2, "B'", "#7c3aed")}
