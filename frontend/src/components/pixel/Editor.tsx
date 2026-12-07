@@ -24,7 +24,10 @@ import { meldung, SCHACH } from "./PixelStudio";
 import { Fenster, useDialog } from "./Dialog";
 import { FormatWahl } from "./FormatWahl";
 import { Menueleiste, Panel, type Eintrag, type Menue } from "./Menue";
+import { ExportFenster } from "./ExportFenster";
+import { LospecFenster } from "./LospecFenster";
 import { pruefen, type Befund } from "@/lib/pixel/pruefen";
+import { abtoenTabelle, farbUmriss, randAbdunkeln } from "@/lib/pixel/abtoenen";
 import { unterschied, zeitrafferBilder, zeitrafferProjekt, type Schritt } from "@/lib/pixel/zeitraffer";
 import { drehenTeil, KOERPER, STANDARD_VERFORMEN, type Koerper, verformAktiv, verformen, verformNull, type Teil, type VerformOptionen } from "@/lib/pixel/verformen";
 import { ausMaske, ausschnittAuswahl, einrasten, kanten, kantenPixel, kantenWeg, kombinieren, lasso, leeren, zauberstab, zuMaske, type Auswahl } from "@/lib/pixel/auswahl";
@@ -36,10 +39,11 @@ import { MusterEditor } from "./MusterEditor";
 
 type Dlg = ReturnType<typeof useDialog>;
 
-type Werkzeug = "stift" | "radierer" | "fuellen" | "linie" | "rechteck" | "ellipse" | "pipette" | "auswahl" | "lasso" | "zauberstab" | "verschieben" | "drehen" | "verformen";
+type Werkzeug = "stift" | "radierer" | "abtoenen" | "fuellen" | "linie" | "rechteck" | "ellipse" | "pipette" | "auswahl" | "lasso" | "zauberstab" | "verschieben" | "drehen" | "verformen";
 const WERKZEUGE: { id: Werkzeug; icon: string; label: string; taste: string }[] = [
   { id: "stift", icon: "✏️", label: "Stift", taste: "B" },
   { id: "radierer", icon: "🧽", label: "Radierer", taste: "E" },
+  { id: "abtoenen", icon: "🌗", label: "Abtönen", taste: "U" },
   { id: "fuellen", icon: "🪣", label: "Füllen", taste: "G" },
   { id: "linie", icon: "📏", label: "Linie", taste: "L" },
   { id: "rechteck", icon: "⬜", label: "Rechteck", taste: "R" },
@@ -128,6 +132,8 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const [bewegungOffen, setBewegungOffen] = useState(false);
   const [formatOffen, setFormatOffen] = useState<[number, number] | null>(null);
   const [hilfe, setHilfe] = useState(false);
+  const [exportOffen, setExportOffen] = useState(false);
+  const [lospecOffen, setLospecOffen] = useState(false);
   // Pixel-Prüfung: Befunde des aktuellen Bildes, `pruefMarke` = welcher Befund auf der Leinwand markiert ist
   const [pruefung, setPruefung] = useState<Befund[] | null>(null);
   const [pruefMarke, setPruefMarke] = useState(0);
@@ -292,9 +298,9 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     }
     // Zeiger: Pinselumriss
     const zp = zeiger.current;
-    if (zp && !nurLesen && (wz === "stift" || wz === "radierer")) {
+    if (zp && !nurLesen && (wz === "stift" || wz === "radierer" || wz === "abtoenen")) {
       ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = 1;
-      const st = opt.form === "stempel" ? ablage.current : null;
+      const st = opt.form === "stempel" && wz !== "abtoenen" ? ablage.current : null;
       if (st) {
         // Stempel halb durchsichtig unter dem Zeiger
         const x0 = zp[0] - Math.floor(st.w / 2), y0 = zp[1] - Math.floor(st.h / 2), pal = q.palette.map(hexZuRgb), rgba = new Uint8ClampedArray(st.w * st.h * 4);
@@ -329,10 +335,19 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   /** ein Pinseltupfer: Form, Spiegeln, Dither; beim Muster malt »a« die Farbe `wert`, »b« die andere (`wert2`) */
   function malen(x: number, y: number, wert: number, wert2: number, alt?: Map<number, number>) {
     const q = pRef.current, z = q.zellen[ebeneOk][bildOk];
-    const m = opt.form === "muster" ? alleMuster.find(k => k.id === opt.muster) ?? MUSTER[0] : null;
-    for (const pt of pinselPunkte(x, y, opt.groesse, opt.form, Math.random, opt.dichte / 100)) {
+    const toenen = wz === "abtoenen" ? abtoenTabelle(q.palette, wert > 0 ? 1 : -1) : null;
+    const form = toenen && (opt.form === "muster" || opt.form === "stempel") ? "quadrat" : opt.form;
+    const m = !toenen && opt.form === "muster" ? alleMuster.find(k => k.id === opt.muster) ?? MUSTER[0] : null;
+    for (const pt of pinselPunkte(x, y, opt.groesse, form, Math.random, opt.dichte / 100)) {
       for (const [a, b] of spiegelpunkte(pt, q.breite, q.hoehe, opt.spiegelX, opt.spiegelY)) {
         if (a < 0 || b < 0 || a >= q.breite || b >= q.hoehe || (opt.dither && !ditherAn(a, b))) continue;
+        if (toenen) {
+          // abtönen: jedes Pixel nur einmal je Strich, Durchsichtiges bleibt
+          const i = b * q.breite + a;
+          if (!z[i] || alt?.has(i)) continue;
+          alt?.set(i, z[i]); z[i] = toenen[z[i]];
+          continue;
+        }
         let v = wert;
         // Muster: »b« mit durchsichtiger zweiter Farbe lässt den Pixel stehen (außer beim Radieren)
         if (m) { const mv = musterWert(m, a, b); if (!mv || (mv === 2 && !wert2 && wert)) continue; v = mv === 1 ? wert : wert2; }
@@ -373,7 +388,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   /** pixelgenau: ein Eck-Pixel zwischen zwei schräg benachbarten Punkten wird zurückgenommen (keine »L«-Treppen) */
   function eckeWeg(z: Extract<Zug, { art: "malen" }>) {
     const f = z.pfad, n = f.length;
-    if (!opt.pixelgenau || opt.groesse !== 1 || opt.form === "spray" || opt.form === "muster" || n < 3) return;
+    if (wz === "abtoenen" || !opt.pixelgenau || opt.groesse !== 1 || opt.form === "spray" || opt.form === "muster" || n < 3) return;
     const [a, b, c] = [f[n - 3], f[n - 2], f[n - 1]];
     const nah = (u: Punkt, v: Punkt) => Math.abs(u[0] - v[0]) + Math.abs(u[1] - v[1]) === 1;
     if (!(nah(a, b) && nah(b, c) && Math.abs(a[0] - c[0]) === 1 && Math.abs(a[1] - c[1]) === 1)) return;
@@ -407,7 +422,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     }
     const slot = e.button === 2 ? 1 : 0, wert = wz === "radierer" ? 0 : farbe[slot];
     const ebeneObj = p.ebenen.find(x => x.id === ebeneOk)!;
-    if (!ebeneObj.sichtbar && ["stift", "radierer", "fuellen", "linie", "rechteck", "ellipse", "verschieben", "drehen", "verformen"].includes(wz)) {
+    if (!ebeneObj.sichtbar && ["stift", "radierer", "abtoenen", "fuellen", "linie", "rechteck", "ellipse", "verschieben", "drehen", "verformen"].includes(wz)) {
       setFehler("Diese Ebene ist ausgeblendet — erst einblenden (👁), dann zeichnen."); return;
     }
     switch (wz) {
@@ -420,6 +435,12 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         }
         merke(); const alt = new Map<number, number>(); malen(pt[0], pt[1], wert, wert2, alt);
         zug.current = { art: "malen", letzter: pt, wert, wert2, pfad: [pt], alt }; neu(); break;
+      }
+      case "abtoenen": {
+        // links dunkler, rechts heller
+        merke(); const alt = new Map<number, number>(), richtung = slot ? 1 : -1;
+        malen(pt[0], pt[1], richtung, 0, alt);
+        zug.current = { art: "malen", letzter: pt, wert: richtung, wert2: 0, pfad: [pt], alt }; neu(); break;
       }
       case "fuellen":
         if (!innen(pt)) return;
@@ -752,6 +773,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         try { await api.pixel.speichern(id, { geteilt: !geteilt }, zugang); setGeteilt(!geteilt); } catch (x) { setFehler(meldung(x)); }
       } }] : []),
       { kopf: "Exportieren" },
+      { text: "⬇️ Exportieren …", titel: "PNG, GIF oder Sprite-Sheet in beliebiger ganzzahliger Vergrößerung, GIF auch nur für einen Tag", tun: () => setExportOffen(true) },
       ...exportEintraege(p, name, bildOk, melde),
     ] },
     ...(!nurLesen ? [{ titel: "Bearbeiten", eintraege: [
@@ -830,18 +852,19 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 py-1 min-h-9 border-b border-line bg-surface text-sm shrink-0">
           <span className="font-bold whitespace-nowrap">{wzInfo.icon} {wzInfo.label}</span>
           <span className="w-px self-stretch bg-line" />
-          {(wz === "stift" || wz === "radierer") && <>
-            {opt.form !== "stempel" && <label className="flex items-center gap-1" title="Pinselgröße ([ und ], Strg+Mausrad)">Größe
+          {wz === "abtoenen" && <span className="text-xs text-muted" title="gewählt wird die nächste Farbe der Palette, die wirklich dunkler bzw. heller ist — der Farbton wandert dabei Richtung Blau bzw. Gelb">Linke Maustaste: dunkler · rechte: heller · jedes Pixel einmal je Strich</span>}
+          {(wz === "stift" || wz === "radierer" || wz === "abtoenen") && <>
+            {(opt.form !== "stempel" || wz === "abtoenen") && <label className="flex items-center gap-1" title="Pinselgröße ([ und ], Strg+Mausrad)">Größe
               <input type="range" min={1} max={MAX_PINSEL} value={opt.groesse} onChange={e => setOpt({ ...opt, groesse: +e.target.value })} className="w-20" />
               <span className="text-xs w-5">{opt.groesse}</span></label>}
             <div className="flex gap-0.5" role="group" aria-label="Pinselform" title="Pinselform (Strg+Shift+Mausrad)">
-              {PINSEL_FORMEN.map(f => <button key={f.id} title={f.label} aria-pressed={opt.form === f.id} onClick={() => setOpt({ ...opt, form: f.id })}
+              {PINSEL_FORMEN.filter(f => wz !== "abtoenen" || (f.id !== "muster" && f.id !== "stempel")).map(f => <button key={f.id} title={f.label} aria-pressed={opt.form === f.id} onClick={() => setOpt({ ...opt, form: f.id })}
                 className={`rounded px-1.5 py-0.5 ${opt.form === f.id ? "bg-accent text-accent-fg" : "hover:bg-surface-hover"}`}>{f.icon}</button>)}
             </div>
             {opt.form === "spray" && <label className="flex items-center gap-1" title="wie dicht ein Strich deckt">Dichte
               <input type="range" min={2} max={100} value={opt.dichte} onChange={e => setOpt({ ...opt, dichte: +e.target.value })} className="w-20" />
               <span className="text-xs">{opt.dichte} %</span></label>}
-            {opt.form === "muster" && <div className="flex items-center gap-1">
+            {opt.form === "muster" && wz !== "abtoenen" && <div className="flex items-center gap-1">
               <select className="input text-xs py-0.5" aria-label="Muster" title="»a« malt die gewählte Farbe, »b« die andere" value={opt.muster} onChange={e => setOpt({ ...opt, muster: e.target.value })}>
                 {MUSTER.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
                 {eigeneMuster.length > 0 && <optgroup label="Eigene">{eigeneMuster.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}</optgroup>}
@@ -849,7 +872,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
               {eigeneMuster.some(m => m.id === opt.muster) && <button className="chip px-1" title="eigenes Muster bearbeiten" onClick={() => setMusterEdit(eigeneMuster.find(m => m.id === opt.muster)!)}>✏️</button>}
               <button className="chip px-1" title="eigenes Muster zeichnen (wird für dich gemerkt)" onClick={() => setMusterEdit("neu")}>＋ eigenes</button>
             </div>}
-            {opt.form === "stempel" && <>
+            {opt.form === "stempel" && wz !== "abtoenen" && <>
               <button className="chip" title="Auswahl (oder ganzes Bild) dieser Ebene wird der Stempel" onClick={() => { kopiereAuswahl(false); setAblageVer(v => v + 1); zeichne(); }}>📋 aus Auswahl</button>
               <button className="chip" title="ein Bild (PNG) als Stempel laden: Farben auf die Palette, durchsichtige Stellen bleiben frei; höchstens so groß wie die Leinwand" onClick={() => pngStempel.current?.click()}>🖼️ PNG laden</button>
               <input ref={pngStempel} type="file" accept="image/png,image/gif,image/webp,image/jpeg" className="hidden" aria-label="Bild als Stempel laden" onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) stempelLaden(f); }} />
@@ -948,6 +971,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
                   }}>－</button>
                   <button className="chip" disabled={farbe[0] <= 1} title="nach links rücken" onClick={() => { aendern(() => farbenTauschen(pRef.current, farbe[0], farbe[0] - 1)); setFarbe([farbe[0] - 1, farbe[1]]); }}>◀</button>
                   <button className="chip" disabled={!farbe[0] || farbe[0] >= p.palette.length} title="nach rechts rücken" onClick={() => { aendern(() => farbenTauschen(pRef.current, farbe[0], farbe[0] + 1)); setFarbe([farbe[0] + 1, farbe[1]]); }}>▶</button>
+                  <button className="chip" title="Palette von lospec.com per Name laden (z. B. PICO-8, Endesga 32)" onClick={() => setLospecOffen(true)}>🌐 Lospec</button>
                   <select className="input text-xs py-0.5 w-full" value="" aria-label="Palette laden" onChange={async e => { const pal = PALETTEN.find(x => x.id === e.target.value); if (pal && await dlg.bestaetigen(`Palette »${pal.name}« laden?`, "Jedes Pixel bekommt die ähnlichste Farbe der neuen Palette.", { ok: "Laden" })) paletteLaden(pal.farben); }}>
                     <option value="">Palette laden …</option>
                     {PALETTEN.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}
@@ -1032,6 +1056,9 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
           <button className="btn-primary" onClick={() => { const [w, h] = formatOffen; setFormatOffen(null); aendern(() => leinwandGroesse(p, w, h)); setTimeout(einpassen, 0); }}>Übernehmen</button>
         </div>
       </Fenster>}
+      {exportOffen && <ExportFenster p={p} name={name} bild={bildOk} melde={melde} schliessen={() => setExportOffen(false)} />}
+      {lospecOffen && <LospecFenster schliessen={() => setLospecOffen(false)} ersetzen={paletteLaden}
+        anhaengen={farben => aendern(() => { const q = pRef.current; q.palette.push(...farben.filter(c => !q.palette.includes(c)).slice(0, MAX_FARBEN - q.palette.length)); })} />}
       {zeitraffer && <ZeitrafferFenster daten={zeitraffer} name={name} schliessen={() => setZeitraffer(null)} />}
       <input ref={referenzEingabe} type="file" accept="image/*" hidden aria-label="Referenzbild laden" onChange={e => {
         const f = e.target.files?.[0]; e.target.value = "";
@@ -1320,6 +1347,8 @@ function bildEintraege({ dlg, p, farbe, aendern, zelle, ebene, bild, einpassen, 
     { text: "⇅ Spiegeln (oben/unten)", tun: () => zellen(false, z => spiegelnV(z, p.breite, p.hoehe)) },
     { text: "◻ Umriss in linker Farbe", aus: !farbe[0], tun: () => zellen(false, z => umriss(z, p.breite, p.hoehe, farbe[0])), titel: "durchsichtige Pixel neben belegten bekommen die linke Farbe" },
     { text: "◼ Umriss mit Ecken", aus: !farbe[0], tun: () => zellen(false, z => umriss(z, p.breite, p.hoehe, farbe[0], true)) },
+    { text: "◻ Farbiger Umriss (dunkler als die Figur)", tun: () => zellen(false, z => farbUmriss(z, p.breite, p.hoehe, p.palette)), titel: "»Selout«: jedes Umrisspixel bekommt die Farbe seines Nachbarn, zwei Stufen dunkler — statt überall Schwarz" },
+    { text: "▣ Rand innen abdunkeln", tun: () => zellen(false, z => randAbdunkeln(z, p.breite, p.hoehe, p.palette)), titel: "die äußersten Pixel der Figur werden eine Stufe dunkler" },
     { text: "◢ Schatten in linker Farbe", aus: !farbe[0], tun: () => zellen(false, z => schatten(z, p.breite, p.hoehe, farbe[0])), titel: "eine Kopie 1 Pixel nach rechts unten, hinter die Figur" },
     { text: "↔ Um halbe Größe verschieben", tun: () => zellen(false, z => verschieben(z, p.breite, p.hoehe, Math.floor(p.breite / 2), Math.floor(p.hoehe / 2))), titel: "zeigt bei Kacheln die Naht in der Mitte" },
     { kopf: "Aktive Ebene, alle Bilder" },
