@@ -3,6 +3,7 @@
  * die gewählten Ebenen verschoben, gedreht, gestaucht, ausgeblendet … werden; die übrigen Ebenen
  * bleiben stehen (Hintergrund). Alles mit nächstem Nachbarn, damit keine neuen Farben entstehen.
  */
+import { karteBilder } from "./karte";
 import type { Projekt } from "./dokument";
 import { ansichtenDrehen, drehen3d, scale2x, type Koerper, type Teil } from "./verformen";
 
@@ -291,6 +292,7 @@ export function bewegungEinfuegen(p: Projekt, bild: number, ebenen: string[], o:
     p.zellen[e.id].splice(bild, 1, ...neu);
   }
   for (const t of p.tags) { if (t.von > bild) t.von += n - 1; if (t.bis >= bild) t.bis += n - 1; }
+  karteBilder(p, v => (v > bild ? v + n - 1 : v));
   p.tags.push({ name: tag, von: bild, bis: bild + n - 1 });
   return n;
 }

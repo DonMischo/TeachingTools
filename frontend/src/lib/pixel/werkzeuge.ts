@@ -2,6 +2,7 @@
  * Pixel-Studio: Zeichenwerkzeuge und Bildbefehle als reine Rechnung auf Zellen (Uint8Array, w × h).
  * Keine Abhängigkeit vom Zeichnen — der Editor ruft sie auf und zeigt das Ergebnis.
  */
+import { karteBilder } from "./karte";
 import { bildZusatz, boxenDrehen, boxenSkalieren, boxenVerschieben } from "./boxen";
 import { hexZuRgb, leereZelle, naechsteFarbe, type Projekt } from "./dokument";
 
@@ -234,6 +235,7 @@ export function bildEinfuegen(p: Projekt, nach: number, kopie: boolean) {
   p.bilder.splice(nach + 1, 0, { dauer: p.bilder[nach]?.dauer ?? 120, ...(kopie && p.bilder[nach] ? bildZusatz(p.bilder[nach]) : {}) });
   for (const e of p.ebenen) p.zellen[e.id].splice(nach + 1, 0, kopie ? p.zellen[e.id][nach].slice() : leereZelle(p));
   for (const t of p.tags) { if (t.von > nach) t.von++; if (t.bis > nach) t.bis++; }
+  karteBilder(p, v => (v > nach ? v + 1 : v));
 }
 export function bildLoeschen(p: Projekt, k: number) {
   if (p.bilder.length <= 1) return;
@@ -241,11 +243,14 @@ export function bildLoeschen(p: Projekt, k: number) {
   for (const e of p.ebenen) p.zellen[e.id].splice(k, 1);
   p.tags = p.tags.map(t => ({ ...t, von: t.von > k ? t.von - 1 : t.von, bis: t.bis >= k ? Math.max(0, t.bis - 1) : t.bis }))
     .filter(t => t.von <= t.bis && t.von < p.bilder.length);
+  karteBilder(p, v => (v === k ? -1 : v > k ? v - 1 : v));
 }
 export function bildVerschieben(p: Projekt, k: number, nach: number) {
   if (nach < 0 || nach >= p.bilder.length) return;
   const [b] = p.bilder.splice(k, 1); p.bilder.splice(nach, 0, b);
   for (const e of p.ebenen) { const [z] = p.zellen[e.id].splice(k, 1); p.zellen[e.id].splice(nach, 0, z); }
+  // wie splice: k wandert nach `nach`, die dazwischen rücken um eins
+  karteBilder(p, v => (v === k ? nach : k < nach && v > k && v <= nach ? v - 1 : k > nach && v >= nach && v < k ? v + 1 : v));
 }
 /** Ebene mit der darunter verschmelzen (Deckkraft wird eingerechnet: unter 50 % verschwindet sie) */
 export function ebeneVerschmelzen(p: Projekt, idx: number) {

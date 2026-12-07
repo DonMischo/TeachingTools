@@ -776,6 +776,7 @@ simulationen:
       - Zeitraffer (jede Änderung seit dem Öffnen abspielen, als GIF speichern) und Referenzbild zum Nachzeichnen (Deckkraft, Größe, Lage, unter oder über den Pixeln)
       - Abtönen-Werkzeug (dunkler/heller mit Farbtonverschiebung entlang der Palette), farbiger Umriss (Selout), Rand abdunkeln, Paletten von Lospec per Name, Export-Dialog mit ganzzahliger Vergrößerung (×1–×16) für PNG, GIF (auch je Tag) und Sprite-Sheet (Spalten wählbar)
       - Hitboxen (Körper/Treffer) und Ankerpunkt je Bild, im Sprite-Sheet-JSON; Waffen-Schwünge erzeugen Trefferboxen um die Waffe
+      - Kachelkarte – Bilder als Kacheln zu einem Level zusammensetzen (bis 64×64 Felder, Füllen, PNG oder neues Projekt), Gelände mit Auto-Tiling aus 16 Randkacheln, die sich aus einer Kachel erzeugen lassen
       - Bildbefehle – Spiegeln, Umriss, Schatten, Farbe ersetzen, Drehen, Leinwandgröße/Format, Skalieren, Bild importieren (auf die Palette abgebildet)
       - Export als PNG, animiertes GIF (eigener Kodierer), Sprite-Sheet mit JSON (Lage, Dauer, Tags) und Projektdatei
       - Bibliothek am Konto mit automatischem Speichern und Vorschaubildern; Lehrkräfte teilen Vorlagen, Schüler·innen bearbeiten Kopien; Gäste speichern über den Sitzungscode

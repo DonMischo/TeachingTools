@@ -26,6 +26,8 @@ import { FormatWahl } from "./FormatWahl";
 import { Menueleiste, Panel, type Eintrag, type Menue } from "./Menue";
 import { ExportFenster } from "./ExportFenster";
 import { LospecFenster } from "./LospecFenster";
+import { KartenFenster } from "./KartenFenster";
+import { AUTO_BILDER, randKacheln } from "@/lib/pixel/karte";
 import { pruefen, type Befund } from "@/lib/pixel/pruefen";
 import { BOX_ARTEN, bildZusatz, boxBei, boxUm, kappen, type BoxArt } from "@/lib/pixel/boxen";
 import { abtoenTabelle, farbUmriss, randAbdunkeln } from "@/lib/pixel/abtoenen";
@@ -137,6 +139,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const [hilfe, setHilfe] = useState(false);
   const [exportOffen, setExportOffen] = useState(false);
   const [lospecOffen, setLospecOffen] = useState(false);
+  const [karteOffen, setKarteOffen] = useState(false);
   // Pixel-Prüfung: Befunde des aktuellen Bildes, `pruefMarke` = welcher Befund auf der Leinwand markiert ist
   const [pruefung, setPruefung] = useState<Befund[] | null>(null);
   const [pruefMarke, setPruefMarke] = useState(0);
@@ -786,6 +789,21 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const aktiveEbene = p.ebenen.find(e => e.id === ebeneOk)!;
   const ebIdx = p.ebenen.indexOf(aktiveEbene);
 
+  /** 16 Randkacheln aus dem aktuellen Bild (aktive Ebene bekommt die Ränder) als Gelände-Tag hinten anhängen */
+  const randSatz = async () => {
+    if (p.bilder.length + AUTO_BILDER > MAX_BILDER) return setFehler(`Dafür braucht es ${AUTO_BILDER} freie Bilder (höchstens ${MAX_BILDER}).`);
+    if (!farbe[0]) return setFehler("Erst links eine Randfarbe wählen (nicht durchsichtig).");
+    const n = await dlg.eingabe("16 Randkacheln", "Name des Geländes (wird ein Tag)", "", "z. B. gras, wasser, mauer");
+    if (!n) return;
+    aendern(() => {
+      const von = p.bilder.length, saetze = randKacheln(p.zellen[ebeneOk][bildOk], p.breite, p.hoehe, farbe[0]);
+      for (let m = 0; m < AUTO_BILDER; m++) {
+        p.bilder.push({ dauer: p.bilder[bildOk].dauer });
+        for (const e of p.ebenen) p.zellen[e.id].push(e.id === ebeneOk ? saetze[m] : p.zellen[e.id][bildOk].slice());
+      }
+      p.tags.push({ name: n.slice(0, 30), von, bis: von + AUTO_BILDER - 1 });
+    });
+  };
   const pruefenJetzt = () => { setPruefung(pruefen(zusammensetzenIndex(p, bildOk), p.breite, p.hoehe, p.palette)); setPruefMarke(0); };
   const auswahlAlles = () => { auswahl.current = { x: 0, y: 0, w: p.breite, h: p.hoehe }; setAuswahlVer(v => v + 1); zeichne(); };
   const auswahlAufheben = () => { auswahl.current = null; setAuswahlVer(v => v + 1); zeichne(); };
@@ -852,6 +870,10 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     ] },
     { titel: "Extras", eintraege: [
       { text: "⏱️ Zeitraffer …", titel: "spielt ab, wie das Bild entstanden ist (seit dem Öffnen); als GIF speicherbar", aus: zr.current.aus, tun: () => { aufnehmen(); setZeitraffer(zeitrafferBilder(zr.current!.start, zr.current!.schritte)); } },
+      "-",
+      { text: "🗺️ Kachelkarte …", titel: "die Bilder des Projekts als Kacheln zu einem Level zusammensetzen, mit Auto-Tiling", tun: () => setKarteOffen(true) },
+      ...(!nurLesen ? [{ text: "🧱 16 Randkacheln erzeugen (Gelände) …", titel: "aus dem aktuellen Bild 16 Kacheln mit Rand in der linken Farbe an den offenen Seiten, als Tag — für Auto-Tiling in der Kachelkarte", tun: randSatz }] : []),
+      "-",
       { text: "🔍 Pixel-Prüfung", titel: "sucht typische Fehler im aktuellen Bild: Einzelpixel, unruhige Treppen, Banding, Kissen-Schattierung, ähnliche Farben", tun: pruefenJetzt },
     ] },
     { titel: "Hilfe", eintraege: [{ text: "⌨️ Tasten und Maus …", tun: () => setHilfe(true) }] },
@@ -1094,6 +1116,8 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
           <button className="btn-primary" onClick={() => { const [w, h] = formatOffen; setFormatOffen(null); aendern(() => leinwandGroesse(p, w, h)); setTimeout(einpassen, 0); }}>Übernehmen</button>
         </div>
       </Fenster>}
+      {karteOffen && <KartenFenster p={p} ver={ver} bild={bildOk} name={name} nurLesen={nurLesen} merke={merke} neu={neu} schliessen={() => setKarteOffen(false)}
+        neuesProjekt={(n, q) => kopieren(n, zuDaten(q)).catch(e => setFehler(meldung(e)))} />}
       {exportOffen && <ExportFenster p={p} name={name} bild={bildOk} melde={melde} schliessen={() => setExportOffen(false)} />}
       {lospecOffen && <LospecFenster schliessen={() => setLospecOffen(false)} ersetzen={paletteLaden}
         anhaengen={farben => aendern(() => { const q = pRef.current; q.palette.push(...farben.filter(c => !q.palette.includes(c)).slice(0, MAX_FARBEN - q.palette.length)); })} />}

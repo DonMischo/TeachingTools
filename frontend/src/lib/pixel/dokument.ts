@@ -10,6 +10,7 @@
  * `zusammensetzen` reichen, um ein Bild zu zeichnen.
  */
 
+import { karteKlonen, karteLesen, type Karte } from "./karte";
 import { ankerLesen, bildZusatz, boxenLesen, type Box } from "./boxen";
 import { modifierAnwenden, type Modifier } from "./modifier";
 
@@ -41,6 +42,8 @@ export interface PixelDaten {
   tags: Tag[];
   /** Kachelgröße fürs Raster und die Kachel-Vorschau (0 = aus) */
   kachel: number;
+  /** Kachelkarte aus den Bildern des Projekts */
+  karte?: Karte;
 }
 
 /** Arbeitsform im Editor */
@@ -81,7 +84,7 @@ export function neuesProjekt(breite: number, hoehe: number, palette: string[] = 
 export function klonen(p: Projekt): Projekt {
   return {
     ...p, palette: [...p.palette], ebenen: p.ebenen.map(e => ({ ...e, mods: e.mods?.map(m => ({ ...m })) })), bilder: p.bilder.map(b => ({ dauer: b.dauer, ...bildZusatz(b) })),
-    tags: p.tags.map(t => ({ ...t })),
+    tags: p.tags.map(t => ({ ...t })), karte: p.karte && karteKlonen(p.karte),
     zellen: Object.fromEntries(Object.entries(p.zellen).map(([k, z]) => [k, z.map(c => c.slice())])),
   };
 }
@@ -133,6 +136,8 @@ export function ausDaten(d: PixelDaten): Projekt {
   const ebenen = (d.ebenen?.length ? d.ebenen : [{ id: neueId(), name: "Ebene 1", sichtbar: true, deckkraft: 1 }]).slice(0, MAX_EBENEN);
   const palette = (d.palette ?? []).slice(0, MAX_FARBEN);
   const p: Projekt = { v: 1, breite, hoehe, palette, ebenen, bilder, tags: d.tags ?? [], kachel: d.kachel ?? 0, zellen: {} };
+  const karte = karteLesen(d.karte, bilder.length);
+  if (karte) p.karte = karte;
   for (const e of ebenen) {
     p.zellen[e.id] = bilder.map((_, k) => {
       const z = dekodiere(d.zellen?.[e.id]?.[k] ?? "", breite * hoehe);
