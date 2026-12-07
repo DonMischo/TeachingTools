@@ -552,107 +552,297 @@ export default function Funktionen({ action, vorgabe, kopf = true }: {
         </div>
       </div>
 
-      {/* Term */}
-      <div className="flex flex-col gap-2">
-        {/* Eine Zeile je Funktion: Name, Eingabe, Vorlage (und ✕ bei g, h …). */}
-        {funcs.map(f => (
-          <div key={f.name} className="flex flex-col gap-1">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-mono font-bold text-lg"
-                style={f.name !== "f" || weitere.length ? { color: FARBE[f.name] } : undefined}>
-                {f.name}(x) =
-              </span>
-              <input
-                value={f.src}
-                onChange={e => setTerm(f.name, e.target.value)}
-                readOnly={f.name === "f" && festerTerm !== undefined}
-                spellCheck={false}
-                autoFocus={f.name !== "f" && f.src === ""}
-                placeholder={f.name === "f" ? undefined : "z. B. x^2 - 1"}
-                aria-label={f.name === "f" ? "Funktionsterm" : `Funktionsterm ${f.name}`}
-                className="flex-1 min-w-48 sm:flex-none sm:w-[24rem] bg-page border border-line rounded-lg px-3 py-2 font-mono text-lg"
-              />
-              {/* Wert bleibt leer: so löst auch dieselbe Vorlage nochmal aus und würfelt neu. */}
-              {festerTerm === undefined && (
-                <select
-                  value=""
-                  onChange={e => vorlage(f.name, e.target.value)}
-                  aria-label={`Vorlage für ${f.name}`}
-                  title="Vorlage einsetzen — dieselbe nochmal wählen würfelt neue Zahlen"
-                  className="sm:ml-auto bg-page border border-line rounded-lg px-2 py-2.5 text-sm hover:border-accent"
-                >
-                  <option value="" disabled>Vorlage …</option>
-                  {TEMPLATES.map(t => <option key={t.key} value={t.key}>{t.label}</option>)}
-                </select>
-              )}
-              {f.name !== "f" ? (
-                <button onClick={() => entferne(f.name)} title={`${f.name} entfernen`} aria-label={`${f.name} entfernen`}
-                  className="text-sm text-muted hover:text-bad px-2">✕</button>
-              ) : weitere.length > 0 && (
-                // Platzhalter in ✕-Breite, damit Feld und Menü mit g, h … bündig stehen
-                <span aria-hidden className="text-sm px-2 invisible">✕</span>
-              )}
-            </div>
-            {f.src.trim() === "" && f.name !== "f" ? null
-              : !f.parsed.ok
-                ? <p className="text-sm text-red-500">{f.parsed.error}</p>
-                : !hasX(f.parsed.node)
-                  ? <p className="text-sm text-amber-500">In dem Term steht kein x — der Graph ist eine waagerechte Linie.</p>
-                  : null}
-          </div>
-        ))}
-        {festerTerm === undefined && weitere.length < WEITERE.length && (
-          <button onClick={neueFunktion} className="self-start text-xs px-2.5 py-1 rounded-lg border border-dashed border-line hover:border-accent">
-            ＋ weitere Funktion ({WEITERE.find(n => !weitere.some(w => w.name === n))}(x))
-          </button>
-        )}
-
-        {/* Die Terme, wie sie in einem Heft stünden — alle nebeneinander. Die
-            Eingabe bleibt Text: getippt wird »x^2«, gesetzt erscheint es hochgestellt. */}
-        {drawn.length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {drawn.map(f => (
-              <div key={f.name} className="rounded-xl bg-page border border-line px-4 py-3 overflow-x-auto"
-                style={weitere.length ? { borderColor: FARBE[f.name] } : undefined}>
-                <Tex tex={`${f.name}(x) = ${toLatex(f.node)}`} className="text-2xl" />
+      {/* Terme links, Koordinatensystem rechts und groß; die Wertetabelle darunter. */}
+      <div className="grid gap-5 items-start lg:grid-cols-[minmax(16rem,22rem)_minmax(0,1fr)]">
+        {/* Term */}
+        <div className="flex flex-col gap-2">
+          {/* Eine Zeile je Funktion: Name, Eingabe, Vorlage (und ✕ bei g, h …). */}
+          {funcs.map(f => (
+            <div key={f.name} className="flex flex-col gap-1">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="font-mono font-bold text-lg"
+                  style={f.name !== "f" || weitere.length ? { color: FARBE[f.name] } : undefined}>
+                  {f.name}(x) =
+                </span>
+                <input
+                  value={f.src}
+                  onChange={e => setTerm(f.name, e.target.value)}
+                  readOnly={f.name === "f" && festerTerm !== undefined}
+                  spellCheck={false}
+                  autoFocus={f.name !== "f" && f.src === ""}
+                  placeholder={f.name === "f" ? undefined : "z. B. x^2 - 1"}
+                  aria-label={f.name === "f" ? "Funktionsterm" : `Funktionsterm ${f.name}`}
+                  className="flex-1 min-w-40 bg-page border border-line rounded-lg px-3 py-2 font-mono text-lg"
+                />
+                {/* Wert bleibt leer: so löst auch dieselbe Vorlage nochmal aus und würfelt neu. */}
+                {festerTerm === undefined && (
+                  <select
+                    value=""
+                    onChange={e => vorlage(f.name, e.target.value)}
+                    aria-label={`Vorlage für ${f.name}`}
+                    title="Vorlage einsetzen — dieselbe nochmal wählen würfelt neue Zahlen"
+                    className="sm:ml-auto bg-page border border-line rounded-lg px-2 py-2.5 text-sm hover:border-accent"
+                  >
+                    <option value="" disabled>Vorlage …</option>
+                    {TEMPLATES.map(t => <option key={t.key} value={t.key}>{t.label}</option>)}
+                  </select>
+                )}
+                {f.name !== "f" ? (
+                  <button onClick={() => entferne(f.name)} title={`${f.name} entfernen`} aria-label={`${f.name} entfernen`}
+                    className="text-sm text-muted hover:text-bad px-2">✕</button>
+                ) : weitere.length > 0 && (
+                  // Platzhalter in ✕-Breite, damit Feld und Menü mit g, h … bündig stehen
+                  <span aria-hidden className="text-sm px-2 invisible">✕</span>
+                )}
               </div>
-            ))}
-          </div>
-        )}
-        {formen && festerTerm === undefined && (
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-xs text-muted mr-0.5">Form</span>
-            {([["nf", "Normalform", formen.nf], ["spf", "Scheitelpunktform", formen.spf]] as const).map(
-              ([key, label, term]) => (
-                <button
-                  key={key}
-                  onClick={() => setSrc(term)}
-                  title={`f(x) = ${term}`}
-                  className={`text-xs px-2.5 py-1 rounded-lg border transition-colors ${
-                    src.trim() === term
-                      ? "border-accent bg-accent/10 font-bold"
-                      : "border-line hover:border-accent"
-                  }`}
-                >
-                  {label}
-                </button>
-              ),
-            )}
-            <span className="text-xs text-muted ml-1">
-              Scheitelpunkt ({fmt(vertexOf.d)} | {fmt(vertexOf.e)})
-            </span>
-          </div>
-        )}
+              {f.src.trim() === "" && f.name !== "f" ? null
+                : !f.parsed.ok
+                  ? <p className="text-sm text-red-500">{f.parsed.error}</p>
+                  : !hasX(f.parsed.node)
+                    ? <p className="text-sm text-amber-500">In dem Term steht kein x — der Graph ist eine waagerechte Linie.</p>
+                    : null}
+            </div>
+          ))}
+          {festerTerm === undefined && weitere.length < WEITERE.length && (
+            <button onClick={neueFunktion} className="self-start text-xs px-2.5 py-1 rounded-lg border border-dashed border-line hover:border-accent">
+              ＋ weitere Funktion ({WEITERE.find(n => !weitere.some(w => w.name === n))}(x))
+            </button>
+          )}
 
-        {/* Auch hier feste Höhe — sonst springt die Seite beim Vorlagenwechsel. */}
-        {festerTerm === undefined && <p className="text-xs text-muted min-h-8">
-          {tpl
-            ? <>💡 {TEMPLATES.find(t => t.key === tpl)!.hint} <span className="opacity-70">Dieselbe Vorlage nochmal wählen: neue Zahlen.</span></>
-            : "Eine Vorlage wählen (Menü neben dem Term) — dieselbe nochmal wählen würfelt neue Zahlen."}
-        </p>}
+          {/* Die Terme, wie sie in einem Heft stünden — alle nebeneinander. Die
+              Eingabe bleibt Text: getippt wird »x^2«, gesetzt erscheint es hochgestellt. */}
+          {drawn.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {drawn.map(f => (
+                <div key={f.name} className="rounded-xl bg-page border border-line px-4 py-3 overflow-x-auto"
+                  style={weitere.length ? { borderColor: FARBE[f.name] } : undefined}>
+                  <Tex tex={`${f.name}(x) = ${toLatex(f.node)}`} className="text-2xl" />
+                </div>
+              ))}
+            </div>
+          )}
+          {formen && festerTerm === undefined && (
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <span className="text-xs text-muted mr-0.5">Form</span>
+              {([["nf", "Normalform", formen.nf], ["spf", "Scheitelpunktform", formen.spf]] as const).map(
+                ([key, label, term]) => (
+                  <button
+                    key={key}
+                    onClick={() => setSrc(term)}
+                    title={`f(x) = ${term}`}
+                    className={`text-xs px-2.5 py-1 rounded-lg border transition-colors ${
+                      src.trim() === term
+                        ? "border-accent bg-accent/10 font-bold"
+                        : "border-line hover:border-accent"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ),
+              )}
+              <span className="text-xs text-muted ml-1">
+                Scheitelpunkt ({fmt(vertexOf.d)} | {fmt(vertexOf.e)})
+              </span>
+            </div>
+          )}
+
+          {/* Auch hier feste Höhe — sonst springt die Seite beim Vorlagenwechsel. */}
+          {festerTerm === undefined && <p className="text-xs text-muted min-h-8">
+            {tpl
+              ? <>💡 {TEMPLATES.find(t => t.key === tpl)!.hint} <span className="opacity-70">Dieselbe Vorlage nochmal wählen: neue Zahlen.</span></>
+              : "Eine Vorlage wählen (Menü neben dem Term) — dieselbe nochmal wählen würfelt neue Zahlen."}
+          </p>}
+        </div>
+
+        <div className="min-w-0">
+          {/* Koordinatensystem */}
+          <div className="card p-3">
+            {/* Ausschnitt. Beide Achsen zusammen — oder jede für sich, wenn eine
+                Kurve flach liegt oder aus dem Bild läuft. */}
+            <div className="flex items-center gap-1.5 flex-wrap mb-2">
+              <span className="text-xs text-muted mr-0.5">Ansicht</span>
+              <ZoomBtn onClick={() => scale(1 / 1.4, 1 / 1.4)} title="Hineinzoomen">＋</ZoomBtn>
+              <ZoomBtn onClick={() => scale(1.4, 1.4)} title="Herauszoomen">−</ZoomBtn>
+              <span className="text-xs text-muted ml-1.5">x</span>
+              <ZoomBtn onClick={() => scale(1 / 1.4, 1)} title="x-Achse dehnen">＋</ZoomBtn>
+              <ZoomBtn onClick={() => scale(1.4, 1)} title="x-Achse stauchen">−</ZoomBtn>
+              <span className="text-xs text-muted ml-1.5">y</span>
+              <ZoomBtn onClick={() => scale(1, 1 / 1.4)} title="y-Achse dehnen">＋</ZoomBtn>
+              <ZoomBtn onClick={() => scale(1, 1.4)} title="y-Achse stauchen">−</ZoomBtn>
+              <button
+                onClick={() => setZoom(null)}
+                disabled={!zoom}
+                title="Wieder automatisch einpassen"
+                className="text-xs px-2 py-1 rounded-lg border border-line hover:border-accent disabled:opacity-40 ml-1"
+              >
+                Passend
+              </button>
+              {/* Funktionspapier: Achsen quadratisch oder logarithmisch geteilt. */}
+              {([["x", skalaX, setSkalaX], ["y", skalaY, setSkalaY]] as const).map(([achse, wert, setze]) => (
+                <label key={achse} className="flex items-center gap-1 text-xs text-muted ml-2">
+                  {achse}-Achse
+                  <select value={wert} onChange={e => setze(e.target.value as Skala)}
+                    aria-label={`Teilung der ${achse}-Achse`}
+                    className="bg-page border border-line rounded-lg px-1.5 py-1 text-xs text-fg hover:border-accent">
+                    {SKALEN.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
+                  </select>
+                </label>
+              ))}
+            </div>
+            <svg
+              ref={svgRef}
+              viewBox={`0 0 ${W} ${H}`}
+              className="w-full h-auto mx-auto"
+              // Höhe ≤ 78vh über die Breite — max-h würde das Bild einrücken und die Zeigerumrechnung verschieben
+              style={{ maxWidth: `calc(78vh * ${W} / ${H})`, touchAction: "none", cursor: dragging ? "grabbing" : "grab" }}
+              onPointerDown={onDown}
+              onPointerMove={onMove}
+              onPointerUp={onUp}
+              onPointerCancel={onUp}
+              onPointerLeave={() => { if (!drag.current) { setHoverX(null); setHoverS(null); } }}
+              role="img"
+              aria-label={`Graph von ${drawn.map(f => `${f.name}(x) = ${f.src}`).join(", ") || `f(x) = ${src}`}`}
+            >
+              {/* Raster */}
+              <g stroke="var(--border)" strokeWidth={1} opacity={0.4}>
+                {xTeilung.raster.map(t => (
+                  <line key={`gx${t}`} x1={sx(t)} y1={M} x2={sx(t)} y2={H - M} />
+                ))}
+                {yTeilung.raster.map(t => (
+                  <line key={`gy${t}`} x1={M} y1={sy(t)} x2={W - M} y2={sy(t)} />
+                ))}
+              </g>
+
+              {/* Achsen */}
+              <g stroke="var(--text)" strokeWidth={1.8}>
+                <line x1={M} y1={achseY} x2={W - M} y2={achseY} />
+                <line x1={achseX} y1={M} x2={achseX} y2={H - M} />
+              </g>
+              <g fill="var(--text-muted)" fontSize={11} style={{ fontVariantNumeric: "tabular-nums" }}>
+                {xTeilung.zahlen.filter(t => Math.abs(t) > 1e-9).map(t => (
+                  <text key={`tx${t}`} x={sx(t)} y={achseY + 15} textAnchor="middle">{fmtX(t)}</text>
+                ))}
+                {yTeilung.zahlen.filter(t => Math.abs(t) > 1e-9).map(t => (
+                  <text key={`ty${t}`} x={achseX - 6} y={sy(t) + 4} textAnchor="end">{fmt(t)}</text>
+                ))}
+                <text x={W - M + 4} y={achseY + 4} fontWeight={700}>x</text>
+                <text x={achseX + 5} y={M - 6} fontWeight={700}>y</text>
+              </g>
+
+              {/* Kurven — am Rand der Zeichenfläche abgeschnitten */}
+              <defs>
+                <clipPath id="funktionen-flaeche"><rect x={M} y={M} width={PLOT_W} height={PLOT_H} /></clipPath>
+              </defs>
+              <g clipPath="url(#funktionen-flaeche)">
+                {curves.map(c => c.paths.map((d, i) => (
+                  <path key={`${c.name}${i}`} d={d} fill="none" stroke={FARBE[c.name]} strokeWidth={2.5}
+                    strokeLinecap="round" strokeLinejoin="round" />
+                )))}
+              </g>
+
+              {/* Legende — bei mehreren Kurven, samt Schnittpunkten; so steht alles auch im Export */}
+              {drawn.length > 1 && (() => {
+                const zeilen = [
+                  ...drawn.map(f => ({ t: `${f.name}(x) = ${kurz(f.src)}`, c: FARBE[f.name] })),
+                  ...schnitte.map((p, i) => ({ t: `S${i + 1}(${fmtX(p.x)} | ${fmt(p.y)})`, c: "var(--text)" })),
+                ];
+                return (
+                  <g transform={`translate(${M + 6}, ${M + 6})`} fontSize={12} fontWeight={700}>
+                    <rect width={Math.max(...zeilen.map(z => 16 + 7 * z.t.length))} height={zeilen.length * 16 + 8}
+                      rx={6} fill="var(--surface)" stroke="var(--border)" opacity={0.92} />
+                    {zeilen.map((z, i) => (
+                      <text key={i} x={8} y={17 + i * 16} fill={z.c}>{z.t}</text>
+                    ))}
+                  </g>
+                );
+              })()}
+
+              {/* Schnittpunkte */}
+              {schnitte.map((p, i) => (
+                <g key={`s${i}`}>
+                  <circle cx={sx(p.x)} cy={sy(p.y)} r={6} fill="var(--surface)" stroke="var(--text)" strokeWidth={2.2} />
+                  <circle cx={sx(p.x)} cy={sy(p.y)} r={2} fill="var(--text)" />
+                  <text x={sx(p.x) + 8} y={sy(p.y) + 17} fontSize={11.5} fontWeight={800} fill="var(--text)"
+                    stroke="var(--surface)" strokeWidth={3.5} paintOrder="stroke">
+                    S{i + 1}
+                  </text>
+                </g>
+              ))}
+
+              {/* Tabellenpunkte — sie sind die Brücke zur Wertetabelle */}
+              {single && rows.map((r, i) =>
+                r.y === null || !Number.isFinite(sx(r.x) + sy(r.y)) ? null : (
+                  <circle
+                    key={`p${i}`}
+                    cx={sx(r.x)} cy={sy(r.y)}
+                    r={hoverRow === i ? 7 : 4}
+                    fill={hoverRow === i ? "#f59e0b" : FARBE[single.name]}
+                    stroke="var(--surface)" strokeWidth={1.5}
+                    style={{ cursor: "pointer" }}
+                    onPointerEnter={() => setHoverRow(i)}
+                    onPointerLeave={() => setHoverRow(null)}
+                    onClick={() => { if (!swallowClick.current) setWegX(r.x); }}
+                  />
+                ),
+              )}
+
+              {/* Fadenkreuz */}
+              {marks.map(marked => marked.y !== null && Number.isFinite(sx(marked.x) + sy(marked.y)) && (
+                <g key={marked.y}>
+                  <line x1={sx(marked.x)} y1={sy(marked.y)} x2={sx(marked.x)} y2={achseY}
+                    stroke="#f59e0b" strokeWidth={1.2} strokeDasharray="4 3" />
+                  <line x1={sx(marked.x)} y1={sy(marked.y)} x2={achseX} y2={sy(marked.y)}
+                    stroke="#f59e0b" strokeWidth={1.2} strokeDasharray="4 3" />
+                  <circle cx={sx(marked.x)} cy={sy(marked.y)} r={6} fill="#f59e0b" />
+                  <g transform={`translate(${Math.min(sx(marked.x) + 10, W - 118)}, ${Math.max(sy(marked.y) - 26, M + 4)})`}>
+                    <rect width={108} height={22} rx={5} fill="var(--bg)" stroke="#f59e0b" strokeWidth={1} />
+                    <text x={54} y={15} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--text)">
+                      ({fmtX(marked.x)} | {fmt(marked.y)})
+                    </text>
+                  </g>
+                </g>
+              ))}
+            </svg>
+
+            {/* Bewusst unveränderlich. Vorher stand hier abwechselnd der Hinweis
+                oder die Punktangabe — zwei Texte verschiedener Länge, die je nach
+                Spaltenbreite unterschiedlich oft umbrachen. Dadurch wuchs und
+                schrumpfte die Seite bei jedem Überfahren der Tabelle. Die
+                Koordinaten stehen ohnehin am Punkt selbst, im SVG, wo sie nichts
+                umwerfen können. */}
+            <p className="text-xs text-muted mt-1">
+              Über den Graphen oder die Tabelle fahren zeigt den Punkt samt Koordinaten.
+              Anklicken zeigt den Rechenweg. Mausrad zoomt, Ziehen verschiebt den Ausschnitt.
+            </p>
+            {drawn.length > 1 && (
+              <div className="text-sm mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                <span className="font-bold">Schnittpunkte:</span>
+                {schnitte.length ? schnitte.map((p, i) => (
+                  <span key={i} style={{ fontVariantNumeric: "tabular-nums" }}>
+                    S{i + 1}({fmtX(p.x)} | {fmt(p.y)}){" "}
+                    <span className="text-muted text-xs">
+                      <span style={{ color: FARBE[p.a] }}>{p.a}</span> ∩ <span style={{ color: FARBE[p.b] }}>{p.b}</span>
+                    </span>
+                  </span>
+                )) : <span className="text-muted">keine im sichtbaren Ausschnitt</span>}
+              </div>
+            )}
+            <div className="flex items-center gap-1.5 mt-2">
+              <span className="text-xs text-muted mr-0.5">Exportieren</span>
+              {(["svg", "png", "pdf"] as const).map(art => (
+                <button key={art} onClick={() => exportiere(art)} disabled={exportLaeuft}
+                  className="text-xs px-2.5 py-1 rounded-lg border border-line hover:border-accent disabled:opacity-40 uppercase">
+                  {art}
+                </button>
+              ))}
+            </div>
+          </div>
+
+        </div>
+
       </div>
 
-      {/* Wertetabelle — quer gelegt und über dem Diagramm: eine Zeile je
+      {/* Wertetabelle — quer gelegt und unter dem Diagramm: eine Zeile je
           Größe, eine Spalte je Stelle. So liest sie sich wie an der Tafel,
           und bei vielen Stellen wird waagerecht gescrollt statt in die Länge
           gezogen. Die Beschriftungsspalte bleibt dabei stehen. */}
@@ -793,192 +983,6 @@ export default function Funktionen({ action, vorgabe, kopf = true }: {
             — heißt: dort ist die Funktion nicht definiert.
           </p>
         )}
-      </div>
-
-      <div>
-        {/* Koordinatensystem */}
-        <div className="card p-3">
-          {/* Ausschnitt. Beide Achsen zusammen — oder jede für sich, wenn eine
-              Kurve flach liegt oder aus dem Bild läuft. */}
-          <div className="flex items-center gap-1.5 flex-wrap mb-2">
-            <span className="text-xs text-muted mr-0.5">Ansicht</span>
-            <ZoomBtn onClick={() => scale(1 / 1.4, 1 / 1.4)} title="Hineinzoomen">＋</ZoomBtn>
-            <ZoomBtn onClick={() => scale(1.4, 1.4)} title="Herauszoomen">−</ZoomBtn>
-            <span className="text-xs text-muted ml-1.5">x</span>
-            <ZoomBtn onClick={() => scale(1 / 1.4, 1)} title="x-Achse dehnen">＋</ZoomBtn>
-            <ZoomBtn onClick={() => scale(1.4, 1)} title="x-Achse stauchen">−</ZoomBtn>
-            <span className="text-xs text-muted ml-1.5">y</span>
-            <ZoomBtn onClick={() => scale(1, 1 / 1.4)} title="y-Achse dehnen">＋</ZoomBtn>
-            <ZoomBtn onClick={() => scale(1, 1.4)} title="y-Achse stauchen">−</ZoomBtn>
-            <button
-              onClick={() => setZoom(null)}
-              disabled={!zoom}
-              title="Wieder automatisch einpassen"
-              className="text-xs px-2 py-1 rounded-lg border border-line hover:border-accent disabled:opacity-40 ml-1"
-            >
-              Passend
-            </button>
-            {/* Funktionspapier: Achsen quadratisch oder logarithmisch geteilt. */}
-            {([["x", skalaX, setSkalaX], ["y", skalaY, setSkalaY]] as const).map(([achse, wert, setze]) => (
-              <label key={achse} className="flex items-center gap-1 text-xs text-muted ml-2">
-                {achse}-Achse
-                <select value={wert} onChange={e => setze(e.target.value as Skala)}
-                  aria-label={`Teilung der ${achse}-Achse`}
-                  className="bg-page border border-line rounded-lg px-1.5 py-1 text-xs text-fg hover:border-accent">
-                  {SKALEN.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
-                </select>
-              </label>
-            ))}
-          </div>
-          <svg
-            ref={svgRef}
-            viewBox={`0 0 ${W} ${H}`}
-            className="w-full h-auto mx-auto"
-            // Höhe ≤ 60vh über die Breite — max-h würde das Bild einrücken und die Zeigerumrechnung verschieben
-            style={{ maxWidth: `calc(60vh * ${W} / ${H})`, touchAction: "none", cursor: dragging ? "grabbing" : "grab" }}
-            onPointerDown={onDown}
-            onPointerMove={onMove}
-            onPointerUp={onUp}
-            onPointerCancel={onUp}
-            onPointerLeave={() => { if (!drag.current) { setHoverX(null); setHoverS(null); } }}
-            role="img"
-            aria-label={`Graph von ${drawn.map(f => `${f.name}(x) = ${f.src}`).join(", ") || `f(x) = ${src}`}`}
-          >
-            {/* Raster */}
-            <g stroke="var(--border)" strokeWidth={1} opacity={0.4}>
-              {xTeilung.raster.map(t => (
-                <line key={`gx${t}`} x1={sx(t)} y1={M} x2={sx(t)} y2={H - M} />
-              ))}
-              {yTeilung.raster.map(t => (
-                <line key={`gy${t}`} x1={M} y1={sy(t)} x2={W - M} y2={sy(t)} />
-              ))}
-            </g>
-
-            {/* Achsen */}
-            <g stroke="var(--text)" strokeWidth={1.8}>
-              <line x1={M} y1={achseY} x2={W - M} y2={achseY} />
-              <line x1={achseX} y1={M} x2={achseX} y2={H - M} />
-            </g>
-            <g fill="var(--text-muted)" fontSize={11} style={{ fontVariantNumeric: "tabular-nums" }}>
-              {xTeilung.zahlen.filter(t => Math.abs(t) > 1e-9).map(t => (
-                <text key={`tx${t}`} x={sx(t)} y={achseY + 15} textAnchor="middle">{fmtX(t)}</text>
-              ))}
-              {yTeilung.zahlen.filter(t => Math.abs(t) > 1e-9).map(t => (
-                <text key={`ty${t}`} x={achseX - 6} y={sy(t) + 4} textAnchor="end">{fmt(t)}</text>
-              ))}
-              <text x={W - M + 4} y={achseY + 4} fontWeight={700}>x</text>
-              <text x={achseX + 5} y={M - 6} fontWeight={700}>y</text>
-            </g>
-
-            {/* Kurven — am Rand der Zeichenfläche abgeschnitten */}
-            <defs>
-              <clipPath id="funktionen-flaeche"><rect x={M} y={M} width={PLOT_W} height={PLOT_H} /></clipPath>
-            </defs>
-            <g clipPath="url(#funktionen-flaeche)">
-              {curves.map(c => c.paths.map((d, i) => (
-                <path key={`${c.name}${i}`} d={d} fill="none" stroke={FARBE[c.name]} strokeWidth={2.5}
-                  strokeLinecap="round" strokeLinejoin="round" />
-              )))}
-            </g>
-
-            {/* Legende — bei mehreren Kurven, samt Schnittpunkten; so steht alles auch im Export */}
-            {drawn.length > 1 && (() => {
-              const zeilen = [
-                ...drawn.map(f => ({ t: `${f.name}(x) = ${kurz(f.src)}`, c: FARBE[f.name] })),
-                ...schnitte.map((p, i) => ({ t: `S${i + 1}(${fmtX(p.x)} | ${fmt(p.y)})`, c: "var(--text)" })),
-              ];
-              return (
-                <g transform={`translate(${M + 6}, ${M + 6})`} fontSize={12} fontWeight={700}>
-                  <rect width={Math.max(...zeilen.map(z => 16 + 7 * z.t.length))} height={zeilen.length * 16 + 8}
-                    rx={6} fill="var(--surface)" stroke="var(--border)" opacity={0.92} />
-                  {zeilen.map((z, i) => (
-                    <text key={i} x={8} y={17 + i * 16} fill={z.c}>{z.t}</text>
-                  ))}
-                </g>
-              );
-            })()}
-
-            {/* Schnittpunkte */}
-            {schnitte.map((p, i) => (
-              <g key={`s${i}`}>
-                <circle cx={sx(p.x)} cy={sy(p.y)} r={6} fill="var(--surface)" stroke="var(--text)" strokeWidth={2.2} />
-                <circle cx={sx(p.x)} cy={sy(p.y)} r={2} fill="var(--text)" />
-                <text x={sx(p.x) + 8} y={sy(p.y) + 17} fontSize={11.5} fontWeight={800} fill="var(--text)"
-                  stroke="var(--surface)" strokeWidth={3.5} paintOrder="stroke">
-                  S{i + 1}
-                </text>
-              </g>
-            ))}
-
-            {/* Tabellenpunkte — sie sind die Brücke zur Wertetabelle */}
-            {single && rows.map((r, i) =>
-              r.y === null || !Number.isFinite(sx(r.x) + sy(r.y)) ? null : (
-                <circle
-                  key={`p${i}`}
-                  cx={sx(r.x)} cy={sy(r.y)}
-                  r={hoverRow === i ? 7 : 4}
-                  fill={hoverRow === i ? "#f59e0b" : FARBE[single.name]}
-                  stroke="var(--surface)" strokeWidth={1.5}
-                  style={{ cursor: "pointer" }}
-                  onPointerEnter={() => setHoverRow(i)}
-                  onPointerLeave={() => setHoverRow(null)}
-                  onClick={() => { if (!swallowClick.current) setWegX(r.x); }}
-                />
-              ),
-            )}
-
-            {/* Fadenkreuz */}
-            {marks.map(marked => marked.y !== null && Number.isFinite(sx(marked.x) + sy(marked.y)) && (
-              <g key={marked.y}>
-                <line x1={sx(marked.x)} y1={sy(marked.y)} x2={sx(marked.x)} y2={achseY}
-                  stroke="#f59e0b" strokeWidth={1.2} strokeDasharray="4 3" />
-                <line x1={sx(marked.x)} y1={sy(marked.y)} x2={achseX} y2={sy(marked.y)}
-                  stroke="#f59e0b" strokeWidth={1.2} strokeDasharray="4 3" />
-                <circle cx={sx(marked.x)} cy={sy(marked.y)} r={6} fill="#f59e0b" />
-                <g transform={`translate(${Math.min(sx(marked.x) + 10, W - 118)}, ${Math.max(sy(marked.y) - 26, M + 4)})`}>
-                  <rect width={108} height={22} rx={5} fill="var(--bg)" stroke="#f59e0b" strokeWidth={1} />
-                  <text x={54} y={15} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--text)">
-                    ({fmtX(marked.x)} | {fmt(marked.y)})
-                  </text>
-                </g>
-              </g>
-            ))}
-          </svg>
-
-          {/* Bewusst unveränderlich. Vorher stand hier abwechselnd der Hinweis
-              oder die Punktangabe — zwei Texte verschiedener Länge, die je nach
-              Spaltenbreite unterschiedlich oft umbrachen. Dadurch wuchs und
-              schrumpfte die Seite bei jedem Überfahren der Tabelle. Die
-              Koordinaten stehen ohnehin am Punkt selbst, im SVG, wo sie nichts
-              umwerfen können. */}
-          <p className="text-xs text-muted mt-1">
-            Über den Graphen oder die Tabelle fahren zeigt den Punkt samt Koordinaten.
-            Anklicken zeigt den Rechenweg. Mausrad zoomt, Ziehen verschiebt den Ausschnitt.
-          </p>
-          {drawn.length > 1 && (
-            <div className="text-sm mt-2 flex flex-wrap gap-x-4 gap-y-1">
-              <span className="font-bold">Schnittpunkte:</span>
-              {schnitte.length ? schnitte.map((p, i) => (
-                <span key={i} style={{ fontVariantNumeric: "tabular-nums" }}>
-                  S{i + 1}({fmtX(p.x)} | {fmt(p.y)}){" "}
-                  <span className="text-muted text-xs">
-                    <span style={{ color: FARBE[p.a] }}>{p.a}</span> ∩ <span style={{ color: FARBE[p.b] }}>{p.b}</span>
-                  </span>
-                </span>
-              )) : <span className="text-muted">keine im sichtbaren Ausschnitt</span>}
-            </div>
-          )}
-          <div className="flex items-center gap-1.5 mt-2">
-            <span className="text-xs text-muted mr-0.5">Exportieren</span>
-            {(["svg", "png", "pdf"] as const).map(art => (
-              <button key={art} onClick={() => exportiere(art)} disabled={exportLaeuft}
-                className="text-xs px-2.5 py-1 rounded-lg border border-line hover:border-accent disabled:opacity-40 uppercase">
-                {art}
-              </button>
-            ))}
-          </div>
-        </div>
-
       </div>
 
       {wegX !== null && act && (

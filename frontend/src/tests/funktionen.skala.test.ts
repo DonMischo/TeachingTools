@@ -6,8 +6,8 @@ describe("Achsenteilung", () => {
     for (const s of ["linear", "quadrat", "log"] as const) {
       for (const v of [0.5, 3, 40]) expect(zurueck(s, hin(s, v))).toBeCloseTo(v, 9);
     }
-    expect(hin("quadrat", -3)).toBe(-9);
-    expect(zurueck("quadrat", -9)).toBe(-3);
+    expect(hin("quadrat", -9)).toBe(-3);
+    expect(zurueck("quadrat", -3)).toBe(-9);
   });
 
   it("kennt auf log-Papier keine Werte ≤ 0", () => {
@@ -19,11 +19,9 @@ describe("Achsenteilung", () => {
     expect(10 ** b).toBeCloseTo(5);
   });
 
-  it("macht y = x² auf quadratischer x-Achse zur Geraden", () => {
-    const f = (x: number) => 2 * x * x;
-    const u = [1, 2, 3].map(x => hin("quadrat", x));
-    const steig = (i: number) => (f(zurueck("quadrat", u[i + 1])) - f(zurueck("quadrat", u[i]))) / (u[i + 1] - u[i]);
-    expect(steig(0)).toBeCloseTo(steig(1));
+  it("macht y = x² auf quadratischer y-Achse zur Geraden", () => {
+    const u = [1, 2, 3].map(x => hin("quadrat", x * x));
+    expect(u).toEqual([1, 2, 3]);
   });
 
   it("teilt log-Achsen in Dekaden", () => {
@@ -33,11 +31,9 @@ describe("Achsenteilung", () => {
     expect(teilung("log", -1, 5, 60).zahlen).toEqual([0.1, 1, 10, 100, 1000, 10000, 100000]);
   });
 
-  it("lässt auf quadratischer Achse gedrängte Zahlen weg", () => {
-    // 0 … 100 in Bildkoordinaten = Werte 0 … 10, 4 px je Einheit
-    const t = teilung("quadrat", 0, 100, 4);
-    expect(t.raster).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    expect(t.zahlen).toContain(10);
-    expect(t.zahlen).not.toContain(1);   // 1 und 2 liegen nur 12 px auseinander
+  it("teilt quadratische Achsen in gleiche Schritte mit Quadratzahlen", () => {
+    const t = teilung("quadrat", -2, 4, 50);
+    expect(t.zahlen).toEqual([-4, -1, 0, 1, 4, 9, 16]);
+    expect(t.raster).toEqual(t.zahlen);
   });
 });
