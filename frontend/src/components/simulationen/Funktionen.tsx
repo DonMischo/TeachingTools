@@ -20,6 +20,7 @@ import {
 } from "@/lib/funktionen";
 import { Tex } from "@/components/Tex";
 import { exportPdf, exportPng, exportSvg } from "@/lib/svgExport";
+import { SKALEN, bereich, hin, teilung, zurueck, type Skala } from "@/lib/funktionen/skala";
 
 /* ── Zeichenfläche ─────────────────────────────────────────────────────────── */
 
@@ -33,20 +34,28 @@ const SAMPLES = 600;                 // Auflösung der Kurve
  * `round` legt die Grenzen auf ganze Zahlen — dann trifft das Einer-Raster die
  * Ränder und man kann Kästchen zählen. Im π-Modus bleibt es krumm.
  */
-function autoY(nodes: Node[], x0: number, x1: number, round: boolean, tight = false): { y0: number; y1: number } {
+function autoY(
+  nodes: Node[], x0: number, x1: number, round: boolean, tight = false,
+  sx: Skala = "linear", sy: Skala = "linear",
+): { y0: number; y1: number } {
+  // x0/x1 und das Ergebnis in Bildkoordinaten der jeweiligen Achsenteilung.
   const ys: number[] = [];
   for (const node of nodes) {
     for (let i = 0; i <= 200; i++) {
-      const y = evalAt(node, x0 + ((x1 - x0) * i) / 200);
-      if (y !== null && Math.abs(y) < 1e6) ys.push(y);
+      const y = evalAt(node, zurueck(sx, x0 + ((x1 - x0) * i) / 200));
+      if (y !== null && Math.abs(y) < 1e6) {
+        const u = hin(sy, y);
+        if (Number.isFinite(u)) ys.push(u);
+      }
     }
   }
-  if (!ys.length) return { y0: -5, y1: 5 };
+  if (!ys.length) return sy === "log" ? { y0: -2, y1: 1 } : { y0: -5, y1: 5 };
   ys.sort((a, b) => a - b);
   // Ränder kappen: eine Polstelle soll die Skala nicht allein bestimmen.
   const lo = ys[Math.floor(ys.length * 0.02)];
   const hi = ys[Math.floor(ys.length * 0.98)];
-  let y0 = Math.min(lo, 0), y1 = Math.max(hi, 0);
+  // Die 0 gehört aufs Bild — außer auf log-Papier, wo es sie nicht gibt.
+  let y0 = sy === "log" ? lo : Math.min(lo, 0), y1 = sy === "log" ? hi : Math.max(hi, 0);
   if (y1 - y0 < 1e-6) { y0 -= 1; y1 += 1; }
   // Beim quadratischen Raster bleibt der y-Bereich eng: die Luft entsteht
   // ohnehin dadurch, dass das Seitenverhältnis die x-Achse aufzieht. Sonst
@@ -55,7 +64,7 @@ function autoY(nodes: Node[], x0: number, x1: number, round: boolean, tight = fa
     const pad = (y1 - y0) * 0.12;
     y0 -= pad; y1 += pad;
   }
-  if (round) { y0 = Math.floor(y0); y1 = Math.ceil(y1); }
+  if (round && sy === "linear") { y0 = Math.floor(y0); y1 = Math.ceil(y1); }
   return { y0, y1 };
 }
 
@@ -179,6 +188,10 @@ export default function Funktionen({ action, vorgabe, kopf = true }: {
   const [schritteOffen, setSchritteOffen] = useState(true);
   // null = automatisch einpassen. Sobald jemand zoomt, steht hier sein Ausschnitt.
   const [zoom, setZoom] = useState<Viewport | null>(null);
+  // Achsenteilung (Funktionspapier): linear, quadratisch oder logarithmisch.
+  const [skalaX, setSkalaX] = useState<Skala>("linear");
+  const [skalaY, setSkalaY] = useState<Skala>("linear");
+  const linear = skalaX === "linear" && skalaY === "linear";
   const svgRef = useRef<SVGSVGElement | null>(null);
   // Läuft ein Ziehen? Merkt sich Startpunkt und Ausschnitt von damals, damit
   // die Verschiebung nicht von Zwischenschritten abhängt und nicht driftet.
@@ -234,12 +247,12 @@ export default function Funktionen({ action, vorgabe, kopf = true }: {
 
   const baseView: Viewport = useMemo(() => {
     // Etwas Luft links und rechts, damit die Randpunkte nicht am Rahmen kleben.
-    const a = from * unit, b = to * unit;
-    const pad = Math.max((b - a) * 0.1, 0.5 * unit);
+    const [a, b] = bereich(skalaX, from * unit, to * unit);
+    const pad = skalaX === "linear" ? Math.max((b - a) * 0.1, 0.5 * unit) : (b - a) * 0.05;
     const x0 = a - pad, x1 = b + pad;
     const roh: Viewport = drawn.length
-      ? { x0, x1, ...autoY(drawn.map(f => f.node), x0, x1, !pi, !pi) }
-      : { x0, x1, y0: -5, y1: 5 };
+      ? { x0, x1, ...autoY(drawn.map(f => f.node), x0, x1, !pi, !pi && linear, skalaX, skalaY) }
+      : { x0, x1, ...(skalaY === "log" ? { y0: -2, y1: 1 } : { y0: -5, y1: 5 }) };
     // Ungestreckt sind die Kästchen quadratisch: ein Schritt nach rechts ist
     // so lang wie ein Schritt nach oben. Wer das nicht will, dehnt eine Achse
     // einzeln — dann gilt es bewusst nicht mehr.
@@ -247,15 +260,15 @@ export default function Funktionen({ action, vorgabe, kopf = true }: {
     // Im π-Modus nicht: dort ist ein x-Schritt ein Bruchteil von π und ein
     // y-Schritt eine 1 — die sind nicht vergleichbar, Quadrate hätten keine
     // Bedeutung.
-    return pi ? roh : squareViewport(roh, PLOT_W, PLOT_H);
+    return pi || !linear ? roh : squareViewport(roh, PLOT_W, PLOT_H);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [funcs, from, to, unit, pi]);
+  }, [funcs, from, to, unit, pi, skalaX, skalaY]);
 
   const view = zoom ?? baseView;
 
   // Neue Funktion oder neuer Bereich: wieder automatisch einpassen. Ohne das
   // bliebe der alte Ausschnitt stehen und die neue Kurve läge daneben.
-  useEffect(() => { setZoom(null); }, [src, from, to, pi]);
+  useEffect(() => { setZoom(null); }, [src, from, to, pi, skalaX, skalaY]);
 
   /** Beide Achsen oder nur eine skalieren. Faktor < 1 heißt hineinzoomen. */
   const scale = (fx: number, fy: number) =>
@@ -276,8 +289,12 @@ export default function Funktionen({ action, vorgabe, kopf = true }: {
     return () => el.removeEventListener("wheel", onWheel);
   }, [baseView]);
 
-  const sx = (x: number) => M + ((x - view.x0) / (view.x1 - view.x0)) * (W - 2 * M);
-  const sy = (y: number) => H - M - ((y - view.y0) / (view.y1 - view.y0)) * (H - 2 * M);
+  // Werte → viewBox. NaN, wo es den Wert auf log-Papier nicht gibt.
+  const sx = (x: number) => M + ((hin(skalaX, x) - view.x0) / (view.x1 - view.x0)) * (W - 2 * M);
+  const sy = (y: number) => H - M - ((hin(skalaY, y) - view.y0) / (view.y1 - view.y0)) * (H - 2 * M);
+  // Wo die Achsen liegen: bei 0 — auf log-Papier gibt es keine 0, dann am Rand.
+  const achseY = skalaY === "log" ? H - M : sy(0);
+  const achseX = skalaX === "log" ? M : sx(0);
 
   /** Eine Kurve, an Lücken und Polstellen in Teilstücke zerlegt. */
   const pathsOf = (node: Node) => {
@@ -285,8 +302,10 @@ export default function Funktionen({ action, vorgabe, kopf = true }: {
     let cur: string[] = [];
     let prevY: number | null = null;
     for (let i = 0; i <= SAMPLES; i++) {
-      const x = view.x0 + ((view.x1 - view.x0) * i) / SAMPLES;
-      const y = evalAt(node, x);
+      const x = zurueck(skalaX, view.x0 + ((view.x1 - view.x0) * i) / SAMPLES);
+      const w = evalAt(node, x);
+      const u = w === null ? NaN : hin(skalaY, w);
+      const y = Number.isFinite(u) ? u : null;            // Bildkoordinate
       const inside = y !== null && y > view.y0 - (view.y1 - view.y0) && y < view.y1 + (view.y1 - view.y0);
       // Ein Sprung über die halbe Höhe ist eine Polstelle, keine Linie.
       const jump = prevY !== null && y !== null && Math.abs(y - prevY) > (view.y1 - view.y0) * 0.9;
@@ -294,7 +313,7 @@ export default function Funktionen({ action, vorgabe, kopf = true }: {
         if (cur.length > 1) out.push(cur.join(" "));
         cur = [];
       }
-      if (y !== null && inside) cur.push(`${cur.length ? "L" : "M"}${sx(x).toFixed(2)},${sy(y).toFixed(2)}`);
+      if (w !== null && inside) cur.push(`${cur.length ? "L" : "M"}${sx(x).toFixed(2)},${sy(w).toFixed(2)}`);
       prevY = y;
     }
     if (cur.length > 1) out.push(cur.join(" "));
@@ -311,8 +330,10 @@ export default function Funktionen({ action, vorgabe, kopf = true }: {
     const out: { x: number; y: number; a: string; b: string }[] = [];
     for (let i = 0; i < drawn.length; i++) {
       for (let j = i + 1; j < drawn.length; j++) {
-        for (const p of intersections(drawn[i].node, drawn[j].node, view.x0, view.x1)) {
-          if (p.y >= view.y0 && p.y <= view.y1) out.push({ ...p, a: drawn[i].name, b: drawn[j].name });
+        const xa = zurueck(skalaX, view.x0), xb = zurueck(skalaX, view.x1);
+        for (const p of intersections(drawn[i].node, drawn[j].node, xa, xb)) {
+          const u = hin(skalaY, p.y);
+          if (u >= view.y0 && u <= view.y1) out.push({ ...p, a: drawn[i].name, b: drawn[j].name });
         }
       }
     }
@@ -326,7 +347,7 @@ export default function Funktionen({ action, vorgabe, kopf = true }: {
   // sonst wären die Maßstäbe zwar gleich, die Kästchen aber trotzdem länglich
   // (etwa 5er-Schritte quer, 1er-Schritte hoch).
   const spanX = view.x1 - view.x0, spanY = view.y1 - view.y0;
-  const gleicherMassstab = !pi && Math.abs(spanX / PLOT_W - spanY / PLOT_H) < 1e-9;
+  const gleicherMassstab = !pi && linear && Math.abs(spanX / PLOT_W - spanY / PLOT_H) < 1e-9;
   const gemeinsam = axisStep(Math.max(spanX, spanY), true);
   const xStep = pi ? piAxisStep(spanX) : gleicherMassstab ? gemeinsam : axisStep(spanX, true);
   const yStep = gleicherMassstab ? gemeinsam : axisStep(spanY, !pi);
@@ -335,6 +356,13 @@ export default function Funktionen({ action, vorgabe, kopf = true }: {
     for (let t = Math.ceil(a / s) * s; t <= b + 1e-9; t += s) out.push(Math.round(t * 1e6) / 1e6);
     return out;
   };
+  // Teilstriche als Werte; linear wie bisher, sonst nach Funktionspapier.
+  const xTeilung = skalaX === "linear"
+    ? { raster: ticks(view.x0, view.x1, xStep), zahlen: ticks(view.x0, view.x1, xStep) }
+    : teilung(skalaX, view.x0, view.x1, PLOT_W / spanX);
+  const yTeilung = skalaY === "linear"
+    ? { raster: ticks(view.y0, view.y1, yStep), zahlen: ticks(view.y0, view.y1, yStep) }
+    : teilung(skalaY, view.y0, view.y1, PLOT_H / spanY);
 
   function onDown(e: React.PointerEvent<SVGSVGElement>) {
     if (e.button !== 0) return;
@@ -388,7 +416,9 @@ export default function Funktionen({ action, vorgabe, kopf = true }: {
       const dist = Math.hypot(sx(p.x) - px, sy(p.y) - py);
       if (dist < best) { best = dist; snap = p.x; }
     }
-    setHoverX(snap ?? xAtPixel(px, view.x0, view.x1, W, M));
+    if (snap !== null || skalaX === "linear") { setHoverX(snap ?? xAtPixel(px, view.x0, view.x1, W, M)); return; }
+    const u = xAtPixel(px, view.x0, view.x1, W, M);
+    setHoverX(u === null ? null : Number(zurueck(skalaX, u).toPrecision(4)));
   }
 
   function onUp(e: React.PointerEvent<SVGSVGElement>) {
@@ -457,7 +487,7 @@ export default function Funktionen({ action, vorgabe, kopf = true }: {
   const reset = () => {
     setSrc(anfang.src); setFrom(anfang.from); setTo(anfang.to);
     setStep(anfang.step); setPi(anfang.pi); setTpl(null); setZoom(null);
-    setWeitere([]); setInTabelle(["f"]);
+    setWeitere([]); setInTabelle(["f"]); setSkalaX("linear"); setSkalaY("linear");
   };
 
   const setTerm = (name: string, term: string) =>
@@ -788,6 +818,17 @@ export default function Funktionen({ action, vorgabe, kopf = true }: {
             >
               Passend
             </button>
+            {/* Funktionspapier: Achsen quadratisch oder logarithmisch geteilt. */}
+            {([["x", skalaX, setSkalaX], ["y", skalaY, setSkalaY]] as const).map(([achse, wert, setze]) => (
+              <label key={achse} className="flex items-center gap-1 text-xs text-muted ml-2">
+                {achse}-Achse
+                <select value={wert} onChange={e => setze(e.target.value as Skala)}
+                  aria-label={`Teilung der ${achse}-Achse`}
+                  className="bg-page border border-line rounded-lg px-1.5 py-1 text-xs text-fg hover:border-accent">
+                  {SKALEN.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
+                </select>
+              </label>
+            ))}
           </div>
           <svg
             ref={svgRef}
@@ -805,28 +846,28 @@ export default function Funktionen({ action, vorgabe, kopf = true }: {
           >
             {/* Raster */}
             <g stroke="var(--border)" strokeWidth={1} opacity={0.4}>
-              {ticks(view.x0, view.x1, xStep).map(t => (
+              {xTeilung.raster.map(t => (
                 <line key={`gx${t}`} x1={sx(t)} y1={M} x2={sx(t)} y2={H - M} />
               ))}
-              {ticks(view.y0, view.y1, yStep).map(t => (
+              {yTeilung.raster.map(t => (
                 <line key={`gy${t}`} x1={M} y1={sy(t)} x2={W - M} y2={sy(t)} />
               ))}
             </g>
 
             {/* Achsen */}
             <g stroke="var(--text)" strokeWidth={1.8}>
-              <line x1={M} y1={sy(0)} x2={W - M} y2={sy(0)} />
-              <line x1={sx(0)} y1={M} x2={sx(0)} y2={H - M} />
+              <line x1={M} y1={achseY} x2={W - M} y2={achseY} />
+              <line x1={achseX} y1={M} x2={achseX} y2={H - M} />
             </g>
             <g fill="var(--text-muted)" fontSize={11} style={{ fontVariantNumeric: "tabular-nums" }}>
-              {ticks(view.x0, view.x1, xStep).filter(t => Math.abs(t) > 1e-9).map(t => (
-                <text key={`tx${t}`} x={sx(t)} y={sy(0) + 15} textAnchor="middle">{fmtX(t)}</text>
+              {xTeilung.zahlen.filter(t => Math.abs(t) > 1e-9).map(t => (
+                <text key={`tx${t}`} x={sx(t)} y={achseY + 15} textAnchor="middle">{fmtX(t)}</text>
               ))}
-              {ticks(view.y0, view.y1, yStep).filter(t => Math.abs(t) > 1e-9).map(t => (
-                <text key={`ty${t}`} x={sx(0) - 6} y={sy(t) + 4} textAnchor="end">{fmt(t)}</text>
+              {yTeilung.zahlen.filter(t => Math.abs(t) > 1e-9).map(t => (
+                <text key={`ty${t}`} x={achseX - 6} y={sy(t) + 4} textAnchor="end">{fmt(t)}</text>
               ))}
-              <text x={W - M + 4} y={sy(0) + 4} fontWeight={700}>x</text>
-              <text x={sx(0) + 5} y={M - 6} fontWeight={700}>y</text>
+              <text x={W - M + 4} y={achseY + 4} fontWeight={700}>x</text>
+              <text x={achseX + 5} y={M - 6} fontWeight={700}>y</text>
             </g>
 
             {/* Kurven — am Rand der Zeichenfläche abgeschnitten */}
@@ -871,7 +912,7 @@ export default function Funktionen({ action, vorgabe, kopf = true }: {
 
             {/* Tabellenpunkte — sie sind die Brücke zur Wertetabelle */}
             {single && rows.map((r, i) =>
-              r.y === null ? null : (
+              r.y === null || !Number.isFinite(sx(r.x) + sy(r.y)) ? null : (
                 <circle
                   key={`p${i}`}
                   cx={sx(r.x)} cy={sy(r.y)}
@@ -887,11 +928,11 @@ export default function Funktionen({ action, vorgabe, kopf = true }: {
             )}
 
             {/* Fadenkreuz */}
-            {marks.map(marked => marked.y !== null && (
+            {marks.map(marked => marked.y !== null && Number.isFinite(sx(marked.x) + sy(marked.y)) && (
               <g key={marked.y}>
-                <line x1={sx(marked.x)} y1={sy(marked.y)} x2={sx(marked.x)} y2={sy(0)}
+                <line x1={sx(marked.x)} y1={sy(marked.y)} x2={sx(marked.x)} y2={achseY}
                   stroke="#f59e0b" strokeWidth={1.2} strokeDasharray="4 3" />
-                <line x1={sx(marked.x)} y1={sy(marked.y)} x2={sx(0)} y2={sy(marked.y)}
+                <line x1={sx(marked.x)} y1={sy(marked.y)} x2={achseX} y2={sy(marked.y)}
                   stroke="#f59e0b" strokeWidth={1.2} strokeDasharray="4 3" />
                 <circle cx={sx(marked.x)} cy={sy(marked.y)} r={6} fill="#f59e0b" />
                 <g transform={`translate(${Math.min(sx(marked.x) + 10, W - 118)}, ${Math.max(sy(marked.y) - 26, M + 4)})`}>

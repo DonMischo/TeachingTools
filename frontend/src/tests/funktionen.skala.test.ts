@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest";
+import { bereich, hin, teilung, zurueck } from "@/lib/funktionen/skala";
+
+describe("Achsenteilung", () => {
+  it("rechnet hin und zurück", () => {
+    for (const s of ["linear", "quadrat", "log"] as const) {
+      for (const v of [0.5, 3, 40]) expect(zurueck(s, hin(s, v))).toBeCloseTo(v, 9);
+    }
+    expect(hin("quadrat", -3)).toBe(-9);
+    expect(zurueck("quadrat", -9)).toBe(-3);
+  });
+
+  it("kennt auf log-Papier keine Werte ≤ 0", () => {
+    expect(hin("log", 0)).toBeNaN();
+    expect(hin("log", -1)).toBeNaN();
+    // Bereich −5 … 5: unten geht es bei 5/100 los
+    const [a, b] = bereich("log", -5, 5);
+    expect(10 ** a).toBeCloseTo(0.05);
+    expect(10 ** b).toBeCloseTo(5);
+  });
+
+  it("macht y = x² auf quadratischer x-Achse zur Geraden", () => {
+    const f = (x: number) => 2 * x * x;
+    const u = [1, 2, 3].map(x => hin("quadrat", x));
+    const steig = (i: number) => (f(zurueck("quadrat", u[i + 1])) - f(zurueck("quadrat", u[i]))) / (u[i + 1] - u[i]);
+    expect(steig(0)).toBeCloseTo(steig(1));
+  });
+
+  it("teilt log-Achsen in Dekaden", () => {
+    const t = teilung("log", -1, 2, 190);   // 3 Dekaden auf ~570 px
+    expect(t.zahlen).toEqual([0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100]);
+    expect(t.raster).toContain(0.3);
+    expect(teilung("log", -1, 5, 60).zahlen).toEqual([0.1, 1, 10, 100, 1000, 10000, 100000]);
+  });
+
+  it("lässt auf quadratischer Achse gedrängte Zahlen weg", () => {
+    // 0 … 100 in Bildkoordinaten = Werte 0 … 10, 4 px je Einheit
+    const t = teilung("quadrat", 0, 100, 4);
+    expect(t.raster).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(t.zahlen).toContain(10);
+    expect(t.zahlen).not.toContain(1);   // 1 und 2 liegen nur 12 px auseinander
+  });
+});
