@@ -466,14 +466,16 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       else setOpt(o => ({ ...o, groesse: Math.max(1, Math.min(MAX_PINSEL, o.groesse + d)) }));
       return;
     }
+    // Zoom nur mit Shift — das bloße Rad scrollt die Seite
+    if (!e.shiftKey) return;
     const r = canvas.current!.getBoundingClientRect();
-    zoomen(e.deltaY < 0 ? 1 : -1, e.clientX - r.left, e.clientY - r.top);
+    zoomen((e.deltaY || e.deltaX) < 0 ? 1 : -1, e.clientX - r.left, e.clientY - r.top);
   }
-  // Rad ohne Seitenscrollen
+  // mit Shift/Strg kein Seitenscrollen (und kein Browser-Zoom); ohne scrollt die Seite wie gewohnt
   useEffect(() => {
     const c = canvas.current;
     if (!c) return;
-    const h = (e: WheelEvent) => e.preventDefault();
+    const h = (e: WheelEvent) => { if (e.shiftKey || e.ctrlKey || e.metaKey) e.preventDefault(); };
     c.addEventListener("wheel", h, { passive: false });
     return () => c.removeEventListener("wheel", h);
   }, []);
@@ -692,7 +694,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
             </div>
             {zeiger.current && innen(zeiger.current) && <div className="absolute top-2 left-2 text-xs text-muted bg-surface/90 rounded px-1.5">x {zeiger.current[0]} · y {zeiger.current[1]}</div>}
           </div>
-          <p className="text-xs text-muted">Linke Maustaste: linke Farbe · rechte Maustaste: rechte Farbe · Mausrad: Zoom · Strg+Mausrad: Pinselgröße · Strg+Shift+Mausrad: Pinselform · Leertaste oder Mitteltaste + Ziehen: Ansicht verschieben · Shift: gerade Linien und Quadrate · Strg+C/X/V mit Auswahl</p>
+          <p className="text-xs text-muted">Linke Maustaste: linke Farbe · rechte Maustaste: rechte Farbe · Shift+Mausrad: Zoom · Strg+Mausrad: Pinselgröße · Strg+Shift+Mausrad: Pinselform · Leertaste oder Mitteltaste + Ziehen: Ansicht verschieben · Shift: gerade Linien und Quadrate · Strg+C/X/V mit Auswahl</p>
           <Zeitleiste dlg={dlg} p={p} ver={ver} bild={bildOk} setBild={setBild} bereich={bereich} setBereich={setBereich} nurLesen={nurLesen}
             aendern={aendern} zwiebel={opt.zwiebel} setZwiebel={v => setOpt({ ...opt, zwiebel: v })}
             bewegung={(o, alle, dauer) => {

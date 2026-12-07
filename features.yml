@@ -765,7 +765,7 @@ simulationen:
   - id: pixel
     name: Pixel-Studio
     kann:
-      - Pixelgrafik zeichnen (8×8 bis 256×256) mit fester Palette – Stift mit Pinselgröße, Radierer, Füllen (zusammenhängend oder überall), Linie, Rechteck, Ellipse, Pipette, Auswahl mit Kopieren/Ausschneiden/Einfügen, Verschieben
+      - Pixelgrafik zeichnen (8×8 bis 256×256) mit fester Palette – Stift mit Pinselgröße 1–32 und Formen (Quadrat, Rund, Raute, Spray, Muster-Texturen, Stempel aus der Ablage; Strg+Mausrad), Radierer, Füllen (zusammenhängend oder überall), Linie, Rechteck, Ellipse, Pipette, Auswahl/Lasso/Zauberstab als Maske (Shift dazu, Alt weg) mit Kopieren/Ausschneiden/Einfügen, Verschieben
       - Symmetrie-Zeichnen links/rechts und oben/unten, Dither (Schachbrett), Shift für gerade Linien und Quadrate, linke/rechte Maustaste = zwei Farben
       - Palette bearbeiten (Farbe ändern färbt alle Pixel mit), Farben hinzufügen/entfernen/umsortieren, fünf Vorlagen-Paletten mit Umrechnung auf die ähnlichste Farbe
       - Bis 16 Ebenen mit Sichtbarkeit, Deckkraft, Verdoppeln, Umsortieren, Verschmelzen
@@ -780,6 +780,9 @@ simulationen:
       - Modifier je Ebene (nicht-destruktiv, in allen Bildern) – Farbe (Farbton, Sättigung, Helligkeit, Kontrast, Deckkraft) und Umriss außen/innen 1–8 px; einbacken in die Pixel
       - Befehle – Inseln ordnen, Inseln zu Bildern, Sprite-Sheet zerschneiden, Farbrampe (Hue Shifter), Pixel-Shift mit Alt+Pfeilen, pixelgenaue Striche
       - Import animierter GIFs (alle Bilder mit Dauer) und von Sprite-Sheets
+      - "Import-Dialog in Originalgröße: Raster (große quadratische Bilder als 4×4-Sheet mit Tags je Zeile), Bildgröße, Hintergrund freistellen (Randfarbe, helles Weiß, eine Farbe; Saum, Toleranz, Deckkraft-Schwelle, Farbe per Klick), bis 255 Farben per Median-Cut + k-Means, danach Abbilden auf eine Palette, Floyd-Steinberg"
+      - "Drehen (beliebiger Winkel, RotSprite) und Verformen (3D-Drehung mit Perspektive, Bogen, Welle je Achse) mit Vorschau, auf Wunsch in allen Bildern"
+      - Vorschau spielt einen gewählten Tag; Dialoge statt Browser-Rückfragen; Zoom mit Shift+Mausrad
       - Drei eingebaute Beispiele (Schleim mit Ebenen/Tags/Umriss, Lagerfeuer mit Farbzyklus, nahtlose Wasser-Kachel) zum Ansehen und Kopieren
       - "Sitzungs-Dashboard: zuletzt bearbeitetes Projekt (Name, Größe, Bilder, letzte Änderung), angelegte Projekte, Exporte, Verlauf; keine Bilddaten"
   - id: verkehr
