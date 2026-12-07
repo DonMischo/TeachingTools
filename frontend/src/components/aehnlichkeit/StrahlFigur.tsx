@@ -1,8 +1,9 @@
 "use client";
 /** Skizze einer Strahlensatzfigur (V oder X) mit beschrifteten Strecken; die gesuchte in Akzentfarbe. */
+import { Boegen, normaleWeg, type BogenDaten } from "./Bogen";
 import { strahlPunkte, type P, type Strecke, type StrahlFigurDaten } from "@/lib/aehnlichkeit";
 
-const W = 440, H = 250, RAND = 42;
+const W = 460, H = 290, RAND = 64;
 
 export function StrahlFigur({ f }: { f: StrahlFigurDaten }) {
   const p = strahlPunkte(f);
@@ -23,26 +24,19 @@ export function StrahlFigur({ f }: { f: StrahlFigurDaten }) {
     AB: [A, B, 0], "A'B'": [A2, B2, 0],
   };
   const mitte = { x: alle.reduce((q, x) => q + T(x).x, 0) / 5, y: alle.reduce((q, x) => q + T(x).y, 0) / 5 };
-  const beschriftung = (k: Strecke, wert: string) => {
+  // Bögen wie beim Größen-Umrechnen: Strahlstücke wölben sich von der Figurmitte weg, Parallelen von Z weg
+  const boegen: BogenDaten[] = (Object.entries(f.werte) as [Strecke, string][]).map(([k, wert]) => {
     const [a, b, stufe] = STRECKEN[k];
-    const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-    const l = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-    let n = { x: -(b.y - a.y) / l, y: (b.x - a.x) / l };
-    // Parallelen: Beschriftung weg von Z; Strahlstücke: weg von der Figurmitte
-    const weg = stufe === 0 ? Z : mitte;
-    if (n.x * (m.x - weg.x) + n.y * (m.y - weg.y) < 0) n = { x: -n.x, y: -n.y };
-    const d = stufe === 2 ? 34 : 16, gesucht = !/\d/.test(wert);
-    return (
-      <g key={k}>
-        {stufe === 2 && <line x1={a.x + n.x * 24} y1={a.y + n.y * 24} x2={b.x + n.x * 24} y2={b.y + n.y * 24} stroke="var(--color-muted)" strokeWidth={1.2} markerStart="url(#sf-pfeil)" markerEnd="url(#sf-pfeil)" />}
-        <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={gesucht ? "var(--color-accent)" : "var(--color-fg)"} strokeWidth={gesucht ? 4 : 2.5} />
-        <text x={m.x + n.x * d} y={m.y + n.y * d + 5} textAnchor="middle" fontSize={14} fontWeight={800}
-          fill={gesucht ? "var(--color-accent)" : "var(--color-fg)"} stroke="var(--color-surface)" strokeWidth={4} paintOrder="stroke">{wert}</text>
-      </g>
-    );
-  };
+    const gesucht = !/\d/.test(wert);
+    return { key: k, p: a, q: b, n: normaleWeg(a, b, stufe === 0 ? Z : mitte), h: stufe === 2 ? 92 : 38,
+      farbe: gesucht ? "var(--color-accent)" : "#2563eb", text: wert };
+  });
+  const spuren = (Object.entries(f.werte) as [Strecke, string][]).map(([k, wert]) => {
+    const [a, b] = STRECKEN[k];
+    return <line key={k} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={/\d/.test(wert) ? "#2563eb" : "var(--color-accent)"} strokeWidth={4} opacity={0.6} />;
+  });
   const punkt = (q: P, name: string) => {
-    const dx = q.x - mitte.x, dy = q.y - mitte.y, l = Math.hypot(dx, dy) || 1;
+    const dx = mitte.x - q.x, dy = mitte.y - q.y, l = Math.hypot(dx, dy) || 1; // nach innen, die Bögen wölben sich nach außen
     const nah = name === "Z";
     return (
       <g key={name}>
@@ -54,12 +48,12 @@ export function StrahlFigur({ f }: { f: StrahlFigurDaten }) {
   const [s1a, s1b] = strahl(A, A2), [s2a, s2b] = strahl(B, B2);
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-lg bg-surface rounded-xl border border-line" role="img" aria-label={`Skizze: ${v ? "V" : "X"}-Figur`}>
-      <defs><marker id="sf-pfeil" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--color-muted)" /></marker></defs>
       <line x1={s1a.x} y1={s1a.y} x2={s1b.x} y2={s1b.y} stroke="var(--color-muted)" strokeWidth={1.5} />
       <line x1={s2a.x} y1={s2a.y} x2={s2b.x} y2={s2b.y} stroke="var(--color-muted)" strokeWidth={1.5} />
       <line x1={A.x} y1={A.y} x2={B.x} y2={B.y} stroke="var(--color-muted)" strokeWidth={1.5} />
       <line x1={A2.x} y1={A2.y} x2={B2.x} y2={B2.y} stroke="var(--color-muted)" strokeWidth={1.5} />
-      {(Object.entries(f.werte) as [Strecke, string][]).map(([k, w]) => beschriftung(k, w))}
+      {spuren}
+      <Boegen boegen={boegen} id="sf-bogen" />
       {punkt(Z, "Z")}{punkt(A, "A")}{punkt(B, "B")}{punkt(A2, "A'")}{punkt(B2, "B'")}
       <text x={W - 8} y={H - 8} textAnchor="end" fontSize={11} fill="var(--color-muted)">AB ∥ A&apos;B&apos; · Skizze nicht maßstäblich</text>
     </svg>

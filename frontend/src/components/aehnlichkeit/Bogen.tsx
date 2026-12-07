@@ -1,0 +1,53 @@
+/**
+ * Bögen über Strecken wie beim Größen-Umrechnen: quadratische Kurve mit
+ * Pfeilspitze, Beschriftung als Schild im Scheitel. Schilder kommen in eine
+ * zweite Ebene, damit kein Bogen ein Schild überdeckt. Alles in Pixeln.
+ */
+import type { P } from "@/lib/aehnlichkeit";
+
+export type BogenDaten = {
+  key: string; p: P; q: P;
+  /** Einheitsvektor, in den sich der Bogen wölbt */
+  n: P;
+  /** Höhe des Kontrollpunkts; der Scheitel liegt halb so hoch */
+  h: number;
+  farbe: string; text: string;
+};
+
+export function Boegen({ boegen, id }: { boegen: BogenDaten[]; id: string }) {
+  const farben = [...new Set(boegen.map(b => b.farbe))];
+  const marker = (f: string) => `${id}-${farben.indexOf(f)}`;
+  const teile = boegen.map(b => {
+    const l = Math.hypot(b.q.x - b.p.x, b.q.y - b.p.y) || 1;
+    const e = { x: (b.q.x - b.p.x) / l, y: (b.q.y - b.p.y) / l };
+    const x1 = b.p.x + e.x * 3, y1 = b.p.y + e.y * 3, x2 = b.q.x - e.x * 3, y2 = b.q.y - e.y * 3;
+    const mx = (b.p.x + b.q.x) / 2, my = (b.p.y + b.q.y) / 2;
+    return { b, d: `M ${x1} ${y1} Q ${mx + b.n.x * b.h} ${my + b.n.y * b.h} ${x2} ${y2}`, sx: mx + (b.n.x * b.h) / 2, sy: my + (b.n.y * b.h) / 2 };
+  });
+  return (
+    <g>
+      <defs>
+        {farben.map(f => (
+          <marker key={f} id={marker(f)} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill={f} />
+          </marker>
+        ))}
+      </defs>
+      {teile.map(({ b, d }) => <path key={b.key} d={d} fill="none" stroke={b.farbe} strokeWidth={2.5} markerEnd={`url(#${marker(b.farbe)})`} />)}
+      {teile.map(({ b, sx, sy }) => (
+        <g key={b.key + "-s"}>
+          <rect x={sx - b.text.length * 3.9 - 6} y={sy - 11} width={b.text.length * 7.8 + 12} height={22} rx={6} fill="var(--color-surface)" />
+          <text x={sx} y={sy} textAnchor="middle" dominantBaseline="central" fontSize={14} fontWeight={800} fill={b.farbe}>{b.text}</text>
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** Einheitsnormale von p→q, so gedreht, dass sie von »weg« fortzeigt */
+export function normaleWeg(p: P, q: P, weg: P): P {
+  const l = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+  const n = { x: -(q.y - p.y) / l, y: (q.x - p.x) / l };
+  const m = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
+  return n.x * (m.x - weg.x) + n.y * (m.y - weg.y) < 0 ? { x: -n.x, y: -n.y } : n;
+}

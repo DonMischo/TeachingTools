@@ -6,6 +6,7 @@
  */
 import { useState, type ReactNode } from "react";
 import { Chips } from "@/components/prozent/ui";
+import { Boegen, type BogenDaten } from "./Bogen";
 
 type Schritt = { text: string; an: string[]; rechnung?: string };
 type Szene = { id: string; label: string; schritte: Schritt[]; bild: (an: (id: string) => boolean) => ReactNode };
@@ -15,6 +16,9 @@ const strich = (an: boolean, normal = MUTED) => ({ stroke: an ? AKZENT : normal,
 const Schrift = ({ x, y, an, children, anker = "middle" }: { x: number; y: number; an: boolean; children: ReactNode; anker?: "start" | "middle" | "end" }) => (
   <text x={x} y={y} textAnchor={anker} fontSize={14} fontWeight={800} fill={an ? AKZENT : FG} stroke="var(--color-surface)" strokeWidth={4} paintOrder="stroke">{children}</text>
 );
+/** Maßbogen unter einer waagrechten Strecke, wie beim Größen-Umrechnen; hervorgehoben in Akzentfarbe */
+const masz = (key: string, x1: number, y1: number, x2: number, y2: number, h: number, an: (id: string) => boolean, text: string): BogenDaten =>
+  ({ key, p: { x: x1, y: y1 }, q: { x: x2, y: y2 }, n: { x: 0, y: 1 }, h, farbe: an(key) ? AKZENT : MUTED, text });
 const Punkt = ({ x, y, name, dx = 0, dy = -10 }: { x: number; y: number; name: string; dx?: number; dy?: number }) => (
   <g><circle cx={x} cy={y} r={3.5} fill={FG} /><text x={x + dx} y={y + dy} textAnchor="middle" fontSize={12} fontWeight={900} fill={MUTED}>{name}</text></g>
 );
@@ -38,10 +42,9 @@ const SZENEN: Szene[] = [
         <circle cx={290} cy={95} r={42} fill="#16a34a" opacity={0.35} />
         <line x1={290} y1={230} x2={290} y2={50} {...strich(an("baum"), FG)} />
         <line x1={90} y1={230} x2={90} y2={200} {...strich(an("stab"), FG)} />
-        <line x1={50} y1={244} x2={90} y2={244} {...strich(an("za"))} />
-        <line x1={50} y1={266} x2={290} y2={266} {...strich(an("za2"))} />
-        <Schrift x={70} y={259} an={an("za")}>2 m</Schrift>
-        <Schrift x={190} y={282} an={an("za2")}>12 m</Schrift>
+        <Boegen id="b-schatten" boegen={[
+          masz("za", 50, 230, 90, 230, 40, an, "2 m"), masz("za2", 50, 230, 290, 230, 88, an, "12 m"),
+        ]} />
         <Schrift x={100} y={210} an={an("stab")} anker="start">1,5 m</Schrift>
         <Schrift x={300} y={150} an={an("baum")} anker="start">h = ?</Schrift>
         <Punkt x={50} y={230} name="Z" dx={-10} dy={4} /><Punkt x={90} y={230} name="A" dx={8} dy={14} /><Punkt x={90} y={200} name="B" dx={-8} />
@@ -67,11 +70,11 @@ const SZENEN: Szene[] = [
         <rect x={116} y={118} width={8} height={24} rx={4} fill={an("daumen") ? AKZENT : "#d97706"} />
         <rect x={420} y={30} width={50} height={200} fill="var(--color-line)" />
         <line x1={460} y1={46} x2={460} y2={214} {...strich(an("sprung"), FG)} />
-        <line x1={44} y1={170} x2={120} y2={170} {...strich(an("arm"))} />
-        <line x1={120} y1={240} x2={460} y2={240} {...strich(an("x"))} />
+        <path d="M44 150 V232 M120 142 V232 M460 214 V232" stroke={MUTED} strokeWidth={1} strokeDasharray="3 4" />
+        <Boegen id="b-daumen" boegen={[
+          masz("arm", 44, 232, 120, 232, 40, an, "60 cm"), masz("x", 120, 232, 460, 232, 56, an, "x = ?"),
+        ]} />
         <Schrift x={22} y={92} an={an("augen")} anker="start">6 cm</Schrift>
-        <Schrift x={82} y={188} an={an("arm")}>60 cm</Schrift>
-        <Schrift x={290} y={256} an={an("x")}>x = ?</Schrift>
         <Schrift x={415} y={136} an={an("sprung")} anker="end">50 m</Schrift>
         <Punkt x={44} y={110} name="A" dx={-10} dy={0} /><Punkt x={44} y={150} name="B" dx={-10} dy={10} /><Punkt x={120} y={130} name="Z" dy={-16} />
         <Punkt x={460} y={214} name="A'" dx={-14} dy={14} /><Punkt x={460} y={46} name="B'" dx={-14} dy={-4} />
@@ -97,12 +100,12 @@ const SZENEN: Szene[] = [
         <path d="M60 58 q-8 12 0 22 q8 -10 0 -22" fill="#f97316" />
         <line x1={80} y1={60} x2={80} y2={200} {...strich(an("kerze"), FG)} />
         <line x1={420} y1={95} x2={420} y2={165} {...strich(an("bild"), FG)} />
-        <line x1={60} y1={228} x2={300} y2={228} {...strich(an("g"))} />
-        <line x1={300} y1={228} x2={420} y2={228} {...strich(an("b"))} />
+        <path d="M60 200 V214 M300 136 V214 M420 165 V214" stroke={MUTED} strokeWidth={1} strokeDasharray="3 4" />
+        <Boegen id="b-loch" boegen={[
+          masz("g", 60, 214, 300, 214, 80, an, "g = 1,5 m"), masz("b", 300, 214, 420, 214, 80, an, "b = 20 cm"),
+        ]} />
         <Schrift x={92} y={135} an={an("kerze")} anker="start">G = 30 cm</Schrift>
         <Schrift x={438} y={135} an={an("bild")} anker="start">B = ?</Schrift>
-        <Schrift x={180} y={248} an={an("g")}>g = 1,5 m</Schrift>
-        <Schrift x={360} y={248} an={an("b")}>b = 20 cm</Schrift>
         <Punkt x={300} y={130} name="Z" dy={-14} />
       </>
     ),

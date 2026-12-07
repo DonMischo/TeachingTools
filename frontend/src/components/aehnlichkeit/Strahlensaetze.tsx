@@ -6,7 +6,8 @@
 import { useRef, useState, type ReactNode } from "react";
 import { abstand, gleichesVerhaeltnis, strecke, STRAHL_ARTEN, type P } from "@/lib/aehnlichkeit";
 import { Chips } from "@/components/prozent/ui";
-import { Blatt, BEREICH, sx, sy } from "./Blatt";
+import { Blatt, sx, sy } from "./Blatt";
+import { Boegen, normaleWeg, type BogenDaten } from "./Bogen";
 import StrahlAnwendungen from "./StrahlAnwendungen";
 import Ueben from "./Ueben";
 
@@ -90,31 +91,29 @@ function Entdecken() {
     : satz === "s1b" ? [{ links: ["ZA", L.ZA, "AA'", L.AA2], rechts: ["ZB", L.ZB, "BB'", L.BB2] }]
     : [{ links: ["ZA", L.ZA, "ZA'", L.ZA2], rechts: ["AB", L.AB, "A'B'", L.A2B2] }, { links: ["ZB", L.ZB, "ZB'", L.ZB2], rechts: ["AB", L.AB, "A'B'", L.A2B2] }];
 
-  // Markierte Strecken: neben den Strahl versetzt, damit ZA und ZA' nicht übereinander liegen
-  const versetzt = (p: P, q: P, r: P, andere: P, tm: number, stufe: number, farbe: string, text: string) => {
+  // Benutzte Strecken: farbig nachgezogen und mit einem Bogen wie beim Größen-Umrechnen beschriftet
+  const boegen: BogenDaten[] = [], spuren: ReactNode[] = [];
+  const px = (q: P): P => ({ x: sx(q.x), y: sy(q.y) });
+  const v2 = t1 > 0 && t2 > 0; // V-Figur: ganze Strecken ab Z mit höherem Bogen über die kurzen
+  const auswaerts = (r: P, andere: P, tm: number): P => {
     const l = Math.hypot(r.x, r.y) || 1;
-    let n = { x: -r.y / l, y: r.x / l };
-    if ((n.x * andere.x + n.y * andere.y) * Math.sign(tm || 1) > 0) n = { x: -n.x, y: -n.y };
-    const d = 0.45 * stufe;
-    const P1 = { x: p.x + n.x * d, y: p.y + n.y * d }, Q1 = { x: q.x + n.x * d, y: q.y + n.y * d };
-    return <Markierung key={text} p={P1} q={Q1} n={n} farbe={farbe} text={text} />;
+    const n = { x: -r.y / l, y: r.x / l };
+    return (n.x * andere.x + n.y * andere.y) * Math.sign(tm || 1) > 0 ? { x: -n.x, y: -n.y } : n;
   };
-  const markiert: ReactNode[] = [];
-  const v2 = t1 > 0 && t2 > 0; // V-Figur: ganze Strecken in zweiter Reihe
-  const strahlStueck = (name: string, farbe: string) => {
+  const markiere = (name: string, farbe: string) => {
     const wert = de(L[name.replace(/'/g, "2") as keyof typeof L], 1);
-    if (name === "ZA") markiert.push(versetzt(z, a, u, v, 0.5, 1, farbe, `ZA = ${wert}`));
-    if (name === "ZA'") markiert.push(versetzt(z, a2, u, v, t1 / 2, v2 ? 2 : 1, farbe, `ZA' = ${wert}`));
-    if (name === "AA'") markiert.push(versetzt(a, a2, u, v, (1 + t1) / 2, 1, farbe, `AA' = ${wert}`));
-    if (name === "ZB") markiert.push(versetzt(z, b, v, u, 0.5, 1, farbe, `ZB = ${wert}`));
-    if (name === "ZB'") markiert.push(versetzt(z, b2, v, u, t2 / 2, v2 ? 2 : 1, farbe, `ZB' = ${wert}`));
-    if (name === "BB'") markiert.push(versetzt(b, b2, v, u, (1 + t2) / 2, 1, farbe, `BB' = ${wert}`));
-    if (name === "AB") markiert.push(<Markierung key="AB" p={a} q={b} farbe={farbe} text={`AB = ${wert}`} weg={z} />);
-    if (name === "A'B'") markiert.push(<Markierung key="A'B'" p={a2} q={b2} farbe={farbe} text={`A'B' = ${wert}`} weg={z} />);
+    const STUECKE: Record<string, [P, P, P]> = {
+      ZA: [z, a, auswaerts(u, v, 0.5)], "ZA'": [z, a2, auswaerts(u, v, t1 / 2)], "AA'": [a, a2, auswaerts(u, v, (1 + t1) / 2)],
+      ZB: [z, b, auswaerts(v, u, 0.5)], "ZB'": [z, b2, auswaerts(v, u, t2 / 2)], "BB'": [b, b2, auswaerts(v, u, (1 + t2) / 2)],
+    };
+    const [p, q, n] = STUECKE[name] ?? (name === "AB" ? [a, b, normaleWeg(px(a), px(b), px(z))] : [a2, b2, normaleWeg(px(a2), px(b2), px(z))]);
+    const lang = v2 && (name === "ZA'" || name === "ZB'");
+    spuren.push(<line key={name} x1={sx(p.x)} y1={sy(p.y)} x2={sx(q.x)} y2={sy(q.y)} stroke={farbe} strokeWidth={5} strokeLinecap="round" opacity={0.55} />);
+    boegen.push({ key: name, p: px(p), q: px(q), n, h: lang ? 110 : 44, farbe, text: `${name} = ${wert}` });
   };
   const g0 = gleichungen[0];
-  strahlStueck(g0.links[0], BLAU); strahlStueck(g0.links[2], BLAU);
-  strahlStueck(g0.rechts[0], ORANGE); strahlStueck(g0.rechts[2], ORANGE);
+  markiere(g0.links[0], BLAU); markiere(g0.links[2], BLAU);
+  markiere(g0.rechts[0], ORANGE); markiere(g0.rechts[2], ORANGE);
 
   // ganze Geraden durch Z, schwach; die benutzten Stücke kräftig
   const gerade = (r: P) => {
@@ -142,7 +141,8 @@ function Entdecken() {
           {stueck(u, t1)}{stueck(v, t2)}
           <line x1={sx(a.x)} y1={sy(a.y)} x2={sx(b.x)} y2={sy(b.y)} stroke={GRUEN} strokeWidth={3} />
           <line x1={sx(a2.x)} y1={sy(a2.y)} x2={sx(b2.x)} y2={sy(b2.y)} stroke={istParallel ? GRUEN : "#dc2626"} strokeWidth={3} />
-          {markiert}
+          {spuren}
+          <Boegen boegen={boegen} id="strahl-bogen" />
           {griffKreis(z, "Z", GRUEN)}
           {griffKreis(a, "A", "#64748b")}{griffKreis(b, "B", "#64748b")}
           {griffKreis(a2, "A'", "#7c3aed")}{griffKreis(b2, "B'", "#7c3aed")}
@@ -179,25 +179,6 @@ function Entdecken() {
         {!parallel && <p className="text-xs text-muted">Umkehrung: Stimmen ZA : ZA&apos; und ZB : ZB&apos; überein, sind die Geraden parallel. Probier es: Zieh B&apos;, bis der 1. Strahlensatz ✔ zeigt. Beim 2. Strahlensatz gilt die Umkehrung nicht.</p>}
       </div>
     </section>
-  );
-}
-
-/** Farbige Maßlinie mit Beschriftung; n = Versatzrichtung (Einheiten) oder weg = Punkt, von dem die Schrift wegzeigt */
-function Markierung({ p, q, n, farbe, text, weg }: { p: P; q: P; n?: P; farbe: string; text: string; weg?: P }) {
-  const m = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
-  let r = n;
-  if (!r) {
-    const l = abstand(p, q) || 1;
-    r = { x: -(q.y - p.y) / l, y: (q.x - p.x) / l };
-    if (weg && r.x * (m.x - weg.x) + r.y * (m.y - weg.y) < 0) r = { x: -r.x, y: -r.y };
-  }
-  const tx = Math.max(BEREICH.x0 + 1.5, Math.min(BEREICH.x1 - 1.5, m.x + r.x * 0.75));
-  const ty = Math.max(BEREICH.y0 + 0.6, Math.min(BEREICH.y1 - 0.3, m.y + r.y * 0.75));
-  return (
-    <g>
-      <line x1={sx(p.x)} y1={sy(p.y)} x2={sx(q.x)} y2={sy(q.y)} stroke={farbe} strokeWidth={5} strokeLinecap="round" opacity={0.85} />
-      <text x={sx(tx)} y={sy(ty) + 5} textAnchor="middle" fontSize={13} fontWeight={800} fill={farbe} stroke="var(--color-surface)" strokeWidth={4} paintOrder="stroke">{text}</text>
-    </g>
   );
 }
 
