@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointer
 import { api, type MausZugang } from "@/lib/api";
 import {
   ausDaten, groesse, hexZuRgb, klonen, leereZelle, MAX_BILDER, MAX_EBENEN, MAX_FARBEN, naechsteFarbe, neueId, PALETTEN,
-  MAX_SEITE, zuDaten, zusammensetzen, type Ebene, type PixelDaten, type Projekt,
+  MAX_SEITE, zuDaten, zusammensetzen, zusammensetzenIndex, type Ebene, type PixelDaten, type Projekt,
 } from "@/lib/pixel/dokument";
 import {
   alleZellen, bildEinfuegen, bildLoeschen, bildVerschieben, ditherAn, drehenProjekt, ebeneVerschmelzen, einsetzen,
@@ -24,6 +24,7 @@ import { meldung, SCHACH } from "./PixelStudio";
 import { Fenster, useDialog } from "./Dialog";
 import { FormatWahl } from "./FormatWahl";
 import { Menueleiste, Panel, type Eintrag, type Menue } from "./Menue";
+import { pruefen, type Befund } from "@/lib/pixel/pruefen";
 import { drehenTeil, KOERPER, STANDARD_VERFORMEN, type Koerper, verformAktiv, verformen, verformNull, type Teil, type VerformOptionen } from "@/lib/pixel/verformen";
 import { ausMaske, ausschnittAuswahl, einrasten, kanten, kantenPixel, kantenWeg, kombinieren, lasso, leeren, zauberstab, zuMaske, type Auswahl } from "@/lib/pixel/auswahl";
 import { MAX_PINSEL, MUSTER, musterWert, PINSEL_FORMEN, pinselPunkte, type Muster, type PinselForm } from "@/lib/pixel/muster";
@@ -124,6 +125,10 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const [bewegungOffen, setBewegungOffen] = useState(false);
   const [formatOffen, setFormatOffen] = useState<[number, number] | null>(null);
   const [hilfe, setHilfe] = useState(false);
+  // Pixel-Prüfung: Befunde des aktuellen Bildes, `pruefMarke` = welcher Befund auf der Leinwand markiert ist
+  const [pruefung, setPruefung] = useState<Befund[] | null>(null);
+  const [pruefMarke, setPruefMarke] = useState(0);
+  const markiert = pruefung?.[pruefMarke]?.pixel ?? null;
 
   // aktive Ebene/Bild gültig halten (nach Löschen, Rückgängig …)
   const ebeneOk = p.ebenen.some(e => e.id === ebene) ? ebene : p.ebenen[p.ebenen.length - 1].id;
@@ -249,6 +254,11 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     if (z?.art === "lasso" && z.pfad.length) {
       ameisen(() => { z.pfad.forEach(([x, y], i) => (i ? ctx.lineTo : ctx.moveTo).call(ctx, ox + (x + 0.5) * zoom, oy + (y + 0.5) * zoom)); ctx.closePath(); });
     }
+    // Pixel-Prüfung: betroffene Pixel umrahmen
+    if (markiert) {
+      ctx.strokeStyle = "#ff00d4"; ctx.lineWidth = Math.max(1.5, Math.min(3, zoom / 4));
+      for (const i of markiert) ctx.strokeRect(ox + (i % q.breite) * zoom + 1, oy + Math.floor(i / q.breite) * zoom + 1, zoom - 2, zoom - 2);
+    }
     // Zeiger: Pinselumriss
     const zp = zeiger.current;
     if (zp && !nurLesen && (wz === "stift" || wz === "radierer")) {
@@ -263,7 +273,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       } else for (const [x, y] of pinselPunkte(zp[0], zp[1], opt.groesse, opt.form === "spray" || opt.form === "stempel" ? "rund" : opt.form)) ctx.strokeRect(ox + x * zoom + 0.5, oy + y * zoom + 0.5, zoom - 1, zoom - 1);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps -- trafoVorschau liest dieselben Werte (trafo, wz)
-  }, [ansicht, bild, ebene, opt, wz, nurLesen, trafo, ver, auswahlVer]);
+  }, [ansicht, bild, ebene, opt, wz, nurLesen, trafo, ver, auswahlVer, markiert]);
   useEffect(() => { zeichne(); }, [zeichne, ver]);
   useEffect(() => {
     const b = box.current;
@@ -696,6 +706,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const aktiveEbene = p.ebenen.find(e => e.id === ebeneOk)!;
   const ebIdx = p.ebenen.indexOf(aktiveEbene);
 
+  const pruefenJetzt = () => { setPruefung(pruefen(zusammensetzenIndex(p, bildOk), p.breite, p.hoehe, p.palette)); setPruefMarke(0); };
   const auswahlAlles = () => { auswahl.current = { x: 0, y: 0, w: p.breite, h: p.hoehe }; setAuswahlVer(v => v + 1); zeichne(); };
   const auswahlAufheben = () => { auswahl.current = null; setAuswahlVer(v => v + 1); zeichne(); };
   const wzInfo = WERKZEUGE.find(w => w.id === wz)!;
@@ -753,6 +764,9 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         "-",
         { text: "🎬 Bewegung erzeugen …", tun: () => setBewegungOffen(true), titel: "aus diesem Bild eine Animation: hüpfen, drehen, Portal, Waffen-Schwünge …" },
       ] as Eintrag[] : []),
+    ] },
+    { titel: "Extras", eintraege: [
+      { text: "🔍 Pixel-Prüfung", titel: "sucht typische Fehler im aktuellen Bild: Einzelpixel, unruhige Treppen, Banding, Kissen-Schattierung, ähnliche Farben", tun: pruefenJetzt },
     ] },
     { titel: "Hilfe", eintraege: [{ text: "⌨️ Tasten und Maus …", tun: () => setHilfe(true) }] },
   ];
@@ -845,6 +859,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
               onPointerDown={runter} onPointerMove={bewegen} onPointerUp={hoch} onPointerCancel={hoch}
               onPointerLeave={() => { if (!zug.current) { zeiger.current = null; zeichne(); } }}
               onContextMenu={e => e.preventDefault()} onWheel={rad} />
+            {pruefung && <PruefFeld befunde={pruefung} marke={pruefMarke} setMarke={setPruefMarke} neu={pruefenJetzt} zu={() => setPruefung(null)} />}
             {fehler && <p role="alert" className="absolute top-2 left-1/2 -translate-x-1/2 max-w-[90%] card px-3 py-1.5 text-sm text-bad shadow-lg">{fehler} <button className="underline ml-1" onClick={() => setFehler("")}>ok</button></p>}
           </div>
           {zeitOffen && <Zeitleiste dlg={dlg} p={p} ver={ver} bild={bildOk} setBild={setBild} bereich={bereich} setBereich={setBereich} nurLesen={nurLesen}
@@ -1013,6 +1028,28 @@ const TASTEN_HILFE = [
 ];
 
 // ---- Hilfen
+
+/** Ergebnis der Pixel-Prüfung über der Leinwand: Klick auf einen Befund markiert seine Pixel */
+function PruefFeld({ befunde, marke, setMarke, neu, zu }: { befunde: Befund[]; marke: number; setMarke: (k: number) => void; neu: () => void; zu: () => void }) {
+  const b = befunde[marke];
+  return (
+    <div className="absolute top-2 right-2 w-72 max-h-[calc(100%-1rem)] overflow-y-auto card p-2 shadow-xl text-sm flex flex-col gap-1.5 select-text" aria-label="Pixel-Prüfung">
+      <div className="flex items-center gap-1">
+        <b className="flex-1">🔍 Pixel-Prüfung</b>
+        <button className="chip py-0" title="nach Änderungen neu prüfen" onClick={neu}>↻</button>
+        <button className="px-1 text-muted hover:text-fg" title="schließen" onClick={zu}>✕</button>
+      </div>
+      {!befunde.length && <p className="text-ok">Keine typischen Fehler gefunden 👍</p>}
+      {befunde.map((x, k) => (
+        <button key={x.art} onClick={() => setMarke(k)} className={`text-left rounded px-2 py-1 border ${k === marke ? "border-accent bg-accent/10" : "border-line hover:bg-surface-hover"}`}>
+          {x.titel} <span className="text-xs text-muted">({x.pixel.length} Pixel)</span>
+        </button>
+      ))}
+      {b && <p className="text-xs text-muted">{b.text} Die Pixel sind <span style={{ color: "#ff00d4" }}>pink</span> umrandet.</p>}
+      {befunde.length > 0 && <p className="text-[11px] text-muted">Faustregeln, keine Fehler im strengen Sinn — du entscheidest.</p>}
+    </div>
+  );
+}
 
 function formPunkte(z: { start: Punkt; ende: Punkt }, art: Werkzeug, gefuellt: boolean): Punkt[] {
   const [x0, y0] = z.start, [x1, y1] = z.ende;
