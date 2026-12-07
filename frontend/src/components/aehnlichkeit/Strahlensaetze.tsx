@@ -147,7 +147,7 @@ function Entdecken() {
           {griffKreis(a, "A", "#64748b")}{griffKreis(b, "B", "#64748b")}
           {griffKreis(a2, "A'", "#7c3aed")}{griffKreis(b2, "B'", "#7c3aed")}
         </Blatt>
-        <p className="text-xs text-muted">Ziehen: Z verschiebt alles, A und B drehen die Strahlen, A&apos; schiebt die Parallele (auch über Z hinaus zur X-Figur). 1 Kästchen = 1 cm.{!parallel && " Ohne Einrasten bewegt B' nur sich selbst."}</p>
+        <p className="text-xs text-muted">Ziehen: Z verschiebt alles, A und B drehen die Strahlen, A&apos; schiebt die Parallele (auch über Z hinaus zur X-Figur). Bogen antippen oder mit der Maus überfahren zeigt die Länge. 1 Kästchen = 1 cm.{!parallel && " Ohne Einrasten bewegt B' nur sich selbst."}</p>
       </div>
       <div className="card p-4 flex flex-col gap-3">
         <div className="flex flex-wrap gap-1.5">

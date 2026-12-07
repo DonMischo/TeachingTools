@@ -98,8 +98,14 @@ describe("Strahlensätze", () => {
     fireEvent.click(screen.getByRole("button", { name: /X-Figur/ }));
     expect(document.body.textContent).toContain("X-Figur: Z liegt zwischen");
     fireEvent.click(screen.getByRole("button", { name: /Vorführen/ }));
-    for (let i = 0; i < 4; i++) fireEvent.click(screen.getByRole("button", { name: /Weiter/ }));
-    expect(document.body.textContent).toContain("h = 1,5 m · 12 : 2 = 9 m");
+    for (let i = 0; i < 3; i++) fireEvent.click(screen.getByRole("button", { name: /Weiter/ }));
+    expect(document.body.textContent).toContain("Rechenweg");
+    fireEvent.click(screen.getByRole("button", { name: /Weiter/ }));
+    expect(document.body.textContent).toContain("| · 1,5 m");
+    for (let i = 0; i < 2; i++) fireEvent.click(screen.getByRole("button", { name: /Weiter/ }));
+    expect(screen.getByText("Schritt 7 von 7")).toBeTruthy();
+    expect(document.querySelectorAll(".katex .mfrac").length).toBeGreaterThan(0);
+    expect(document.body.textContent).toMatch(/h=9\s*m/);
     fireEvent.click(screen.getAllByRole("button", { name: /✍️ Üben/ }).at(-1)!);
     expect(screen.getByRole("img", { name: /Skizze/ })).toBeTruthy();
   });

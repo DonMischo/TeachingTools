@@ -1,8 +1,12 @@
+"use client";
 /**
  * Bögen über Strecken wie beim Größen-Umrechnen: quadratische Kurve mit
  * Pfeilspitze, Beschriftung als Schild im Scheitel. Schilder kommen in eine
  * zweite Ebene, damit kein Bogen ein Schild überdeckt. Alles in Pixeln.
+ * Schilder erscheinen erst beim Überfahren oder Antippen (sie verdecken sonst
+ * die Strahlen), außer der Bogen ist `immer` beschriftet.
  */
+import { useState } from "react";
 import type { P } from "@/lib/aehnlichkeit";
 
 export type BogenDaten = {
@@ -12,9 +16,12 @@ export type BogenDaten = {
   /** Höhe des Kontrollpunkts; der Scheitel liegt halb so hoch */
   h: number;
   farbe: string; text: string;
+  /** Schild immer zeigen, nicht erst beim Überfahren */
+  immer?: boolean;
 };
 
 export function Boegen({ boegen, id }: { boegen: BogenDaten[]; id: string }) {
+  const [offen, setOffen] = useState<string | null>(null);
   const farben = [...new Set(boegen.map(b => b.farbe))];
   const marker = (f: string) => `${id}-${farben.indexOf(f)}`;
   const teile = boegen.map(b => {
@@ -33,9 +40,17 @@ export function Boegen({ boegen, id }: { boegen: BogenDaten[]; id: string }) {
           </marker>
         ))}
       </defs>
-      {teile.map(({ b, d }) => <path key={b.key} d={d} fill="none" stroke={b.farbe} strokeWidth={2.5} markerEnd={`url(#${marker(b.farbe)})`} />)}
-      {teile.map(({ b, sx, sy }) => (
-        <g key={b.key + "-s"}>
+      {teile.map(({ b, d }) => (
+        <g key={b.key}>
+          <path d={d} fill="none" stroke={b.farbe} strokeWidth={offen === b.key ? 3.5 : 2.5} markerEnd={`url(#${marker(b.farbe)})`} />
+          {/* breiter unsichtbarer Strich zum Treffen mit Maus oder Finger */}
+          <path d={d} fill="none" stroke="transparent" strokeWidth={16} style={{ pointerEvents: "stroke", cursor: "help" }}
+            onPointerEnter={e => { if (e.pointerType === "mouse") setOffen(b.key); }} onPointerLeave={e => { if (e.pointerType === "mouse") setOffen(o => (o === b.key ? null : o)); }}
+            onPointerUp={e => { if (e.pointerType !== "mouse") setOffen(o => (o === b.key ? null : b.key)); }} />
+        </g>
+      ))}
+      {teile.filter(({ b }) => b.immer || offen === b.key).map(({ b, sx, sy }) => (
+        <g key={b.key + "-s"} style={{ pointerEvents: "none" }}>
           <rect x={sx - b.text.length * 3.9 - 6} y={sy - 11} width={b.text.length * 7.8 + 12} height={22} rx={6} fill="var(--color-surface)" />
           <text x={sx} y={sy} textAnchor="middle" dominantBaseline="central" fontSize={14} fontWeight={800} fill={b.farbe}>{b.text}</text>
         </g>

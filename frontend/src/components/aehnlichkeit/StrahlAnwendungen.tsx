@@ -2,14 +2,21 @@
 /**
  * Strahlensätze vorgeführt: drei Alltagsszenen Schritt für Schritt
  * (Baumhöhe per Schatten, Daumensprung, Lochkamera). Jeder Schritt
- * hebt die Teile der Skizze hervor, um die es gerade geht.
+ * hebt die Teile der Skizze hervor, um die es gerade geht; gerechnet wird
+ * als Bruchgleichung mit Rechenweg wie bei der Gleichungswaage.
  */
 import { useState, type ReactNode } from "react";
 import { Chips } from "@/components/prozent/ui";
 import { Boegen, type BogenDaten } from "./Bogen";
+import { Protokoll } from "@/components/waage/Balance";
 
-type Schritt = { text: string; an: string[]; rechnung?: string };
-type Szene = { id: string; label: string; schritte: Schritt[]; bild: (an: (id: string) => boolean) => ReactNode };
+/** zeilen = so viele Zeilen der Gleichung stehen nach diesem Schritt im Rechenweg */
+type Schritt = { text: string; an: string[]; zeilen?: number };
+/** Rechenweg wie bei der Gleichungswaage: LaTeX links/rechts, op = Umformung, die zur nächsten Zeile führt */
+type Zeile = { left: string; right: string; op?: string };
+type Szene = { id: string; label: string; schritte: Schritt[]; gleichung: Zeile[]; bild: (an: (id: string) => boolean) => ReactNode };
+const m = (x: string) => String.raw`${x}\,\text{m}`, cm = (x: string) => String.raw`${x}\,\text{cm}`;
+const bruch = (a: string, b: string) => String.raw`\frac{${a}}{${b}}`;
 
 const AKZENT = "var(--color-accent)", FG = "var(--color-fg)", MUTED = "var(--color-muted)";
 const strich = (an: boolean, normal = MUTED) => ({ stroke: an ? AKZENT : normal, strokeWidth: an ? 4 : 2 });
@@ -18,7 +25,7 @@ const Schrift = ({ x, y, an, children, anker = "middle" }: { x: number; y: numbe
 );
 /** Maßbogen unter einer waagrechten Strecke, wie beim Größen-Umrechnen; hervorgehoben in Akzentfarbe */
 const masz = (key: string, x1: number, y1: number, x2: number, y2: number, h: number, an: (id: string) => boolean, text: string): BogenDaten =>
-  ({ key, p: { x: x1, y: y1 }, q: { x: x2, y: y2 }, n: { x: 0, y: 1 }, h, farbe: an(key) ? AKZENT : MUTED, text });
+  ({ key, p: { x: x1, y: y1 }, q: { x: x2, y: y2 }, n: { x: 0, y: 1 }, h, farbe: an(key) ? AKZENT : MUTED, text, immer: an(key) });
 const Punkt = ({ x, y, name, dx = 0, dy = -10 }: { x: number; y: number; name: string; dx?: number; dy?: number }) => (
   <g><circle cx={x} cy={y} r={3.5} fill={FG} /><text x={x + dx} y={y + dy} textAnchor="middle" fontSize={12} fontWeight={900} fill={MUTED}>{name}</text></g>
 );
@@ -30,8 +37,16 @@ const SZENEN: Szene[] = [
       { text: "Ein 1,5 m hoher Stab und ein Baum stehen senkrecht auf ebenem Boden. Man stellt den Stab so, dass beide Schatten am selben Punkt Z enden.", an: ["stab", "baum"] },
       { text: "Der Sonnenstrahl über Stab- und Baumspitze und der Boden sind zwei Strahlen, die in Z beginnen. Stab und Baum sind parallel (beide senkrecht): eine V-Figur.", an: ["strahl", "boden"] },
       { text: "Gemessen: Der Stabschatten ist ZA = 2 m lang, der Baumschatten ZA' = 12 m.", an: ["za", "za2"] },
-      { text: "2. Strahlensatz: Die Parallelen verhalten sich wie die Strecken ab Z.", an: ["stab", "baum", "za", "za2"], rechnung: "h : 1,5 m = 12 m : 2 m" },
-      { text: "Nach h auflösen. Der Baum ist sechsmal so hoch wie der Stab, weil sein Schatten sechsmal so lang ist.", an: ["baum"], rechnung: "h = 1,5 m · 12 : 2 = 9 m" },
+      { text: "2. Strahlensatz als Bruchgleichung: links die Parallelen (Baum durch Stab), rechts die Strecken ab Z (Baumschatten durch Stabschatten). Das gesuchte h steht oben im Zähler.", an: ["stab", "baum", "za", "za2"], zeilen: 1 },
+      { text: "Wie bei der Gleichungswaage: Auf beiden Seiten mal 1,5 m. Links kürzt sich 1,5 m weg, h steht allein.", an: ["baum"], zeilen: 2 },
+      { text: "Den Bruch ausrechnen: 12 m : 2 m = 6. Die Einheit m kürzt sich weg — der Baumschatten ist sechsmal so lang.", an: ["za", "za2"], zeilen: 3 },
+      { text: "Malnehmen: Der Baum ist 9 m hoch.", an: ["baum"], zeilen: 4 },
+    ],
+    gleichung: [
+      { left: bruch("h", m("1{,}5")), right: bruch(m("12"), m("2")), op: "· 1,5 m" },
+      { left: "h", right: String.raw`${bruch(m("12"), m("2"))} \cdot ${m("1{,}5")}` },
+      { left: "h", right: String.raw`6 \cdot ${m("1{,}5")}` },
+      { left: "h", right: m("9") },
     ],
     bild: an => (
       <>
@@ -58,8 +73,16 @@ const SZENEN: Szene[] = [
       { text: "Arm ausstrecken, Daumen hoch. Erst nur mit dem linken, dann nur mit dem rechten Auge über den Daumen peilen: Der Daumen »springt« am Ziel zur Seite.", an: ["augen", "daumen"] },
       { text: "Die beiden Sehstrahlen kreuzen sich im Daumen Z. Augenabstand und Sprungweite liegen parallel: eine X-Figur.", an: ["sicht"] },
       { text: "Bekannt: Augenabstand AB ≈ 6 cm, Armlänge ZA ≈ 60 cm. Am Haus schätzt man die Sprungweite A'B' ≈ 50 m (z. B. über die Länge der Häuserzeile).", an: ["augen", "arm", "sprung"] },
-      { text: "2. Strahlensatz: Entfernung zur Armlänge wie Sprungweite zum Augenabstand.", an: ["arm", "x", "augen", "sprung"], rechnung: "x : 60 cm = 50 m : 6 cm" },
-      { text: "Weil 60 : 6 = 10 ist, gilt die Faustregel: Entfernung ≈ 10 · Sprungweite.", an: ["x"], rechnung: "x = 50 m · 60 : 6 = 500 m" },
+      { text: "2. Strahlensatz als Bruchgleichung: Strecken ab Z (Entfernung durch Armlänge) wie die Parallelen (Sprung durch Augenabstand). x steht oben im Zähler.", an: ["arm", "x", "augen", "sprung"], zeilen: 1 },
+      { text: "Auf beiden Seiten mal 60 cm — dann steht x allein.", an: ["x", "arm"], zeilen: 2 },
+      { text: "Umsortieren: 60 cm : 6 cm = 10, die cm kürzen sich weg.", an: ["arm", "augen"], zeilen: 3 },
+      { text: "Das Haus ist etwa 500 m entfernt. Weil die Armlänge immer etwa zehnmal der Augenabstand ist, gilt die Faustregel: Entfernung ≈ 10 · Sprungweite.", an: ["x"], zeilen: 4 },
+    ],
+    gleichung: [
+      { left: bruch("x", cm("60")), right: bruch(m("50"), cm("6")), op: "· 60 cm" },
+      { left: "x", right: String.raw`${bruch(m("50"), cm("6"))} \cdot ${cm("60")}` },
+      { left: "x", right: String.raw`${m("50")} \cdot ${bruch(cm("60"), cm("6"))} = ${m("50")} \cdot 10` },
+      { left: "x", right: m("500") },
     ],
     bild: an => (
       <>
@@ -87,8 +110,16 @@ const SZENEN: Szene[] = [
       { text: "Licht von der Flammenspitze und vom Fuß der Kerze geht geradlinig durch das kleine Loch Z und trifft hinten auf den Schirm.", an: ["licht"] },
       { text: "Die Lichtstrahlen kreuzen sich im Loch: eine X-Figur. Kerze und Bild auf dem Schirm sind parallel. Das Bild steht deshalb auf dem Kopf.", an: ["kerze", "bild"] },
       { text: "Gemessen: Kerze G = 30 cm, Gegenstandsweite g = 1,5 m = 150 cm, Bildweite b = 20 cm.", an: ["kerze", "g", "b"] },
-      { text: "2. Strahlensatz: Bildgröße zu Gegenstandsgröße wie Bildweite zu Gegenstandsweite.", an: ["bild", "kerze", "b", "g"], rechnung: "B : 30 cm = 20 cm : 150 cm" },
-      { text: "Die Kamera verkleinert mit k = −20 : 150 ≈ −0,13; das Minus heißt: auf dem Kopf.", an: ["bild"], rechnung: "B = 30 cm · 20 : 150 = 4 cm" },
+      { text: "2. Strahlensatz als Bruchgleichung: Bildgröße durch Kerzengröße wie Bildweite durch Gegenstandsweite — beide Weiten in cm. B steht oben im Zähler.", an: ["bild", "kerze", "b", "g"], zeilen: 1 },
+      { text: "Auf beiden Seiten mal 30 cm — dann steht B allein.", an: ["bild", "kerze"], zeilen: 2 },
+      { text: "Den Bruch kürzen: 20 : 150 = 2 : 15, die cm kürzen sich weg.", an: ["b", "g"], zeilen: 3 },
+      { text: "Das Bild ist 4 cm groß. Die Kamera verkleinert mit k = −2/15 ≈ −0,13; das Minus heißt: Das Bild steht auf dem Kopf.", an: ["bild"], zeilen: 4 },
+    ],
+    gleichung: [
+      { left: bruch("B", cm("30")), right: bruch(cm("20"), cm("150")), op: "· 30 cm" },
+      { left: "B", right: String.raw`${bruch(cm("20"), cm("150"))} \cdot ${cm("30")}` },
+      { left: "B", right: String.raw`${bruch("2", "15")} \cdot ${cm("30")}` },
+      { left: "B", right: cm("4") },
     ],
     bild: an => (
       <>
@@ -118,23 +149,21 @@ export default function StrahlAnwendungen() {
   const szene = SZENEN.find(s => s.id === id)!;
   const schritt = szene.schritte[n];
   const an = (x: string) => schritt.an.includes(x);
+  const zeilen = schritt.zeilen ?? 0;
   return (
     <section className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_24rem]">
       <div className="card p-3">
         <svg viewBox="0 0 480 290" className="w-full bg-surface rounded-xl" role="img" aria-label={szene.label}>{szene.bild(an)}</svg>
+        {zeilen > 0 && <div className="mt-3"><Protokoll tex lines={szene.gleichung.slice(0, zeilen).map((z, i) => ({ ...z, op: i < zeilen - 1 ? z.op : undefined }))} /></div>}
       </div>
       <div className="card p-4 flex flex-col gap-3">
         <Chips wahl={id} setze={x => { setId(x); setN(0); }} optionen={SZENEN.map(s => ({ id: s.id, label: s.label }))} />
         <p className="text-xs text-muted">Schritt {n + 1} von {szene.schritte.length}</p>
         <p className="text-sm">{schritt.text}</p>
-        {schritt.rechnung && <p className="text-lg font-black text-accent">{schritt.rechnung}</p>}
         <div className="flex gap-2">
           <button className="btn-secondary" disabled={n === 0} onClick={() => setN(n - 1)}>◀ Zurück</button>
           <button className="btn-primary" disabled={n === szene.schritte.length - 1} onClick={() => setN(n + 1)}>Weiter ▶</button>
         </div>
-        <ol className="list-decimal pl-5 text-xs text-muted">
-          {szene.schritte.slice(0, n + 1).filter(s => s.rechnung).map(s => <li key={s.rechnung}>{s.rechnung}</li>)}
-        </ol>
       </div>
     </section>
   );

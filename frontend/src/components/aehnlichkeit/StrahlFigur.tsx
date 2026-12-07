@@ -29,7 +29,7 @@ export function StrahlFigur({ f }: { f: StrahlFigurDaten }) {
     const [a, b, stufe] = STRECKEN[k];
     const gesucht = !/\d/.test(wert);
     return { key: k, p: a, q: b, n: normaleWeg(a, b, stufe === 0 ? Z : mitte), h: stufe === 2 ? 92 : 38,
-      farbe: gesucht ? "var(--color-accent)" : "#2563eb", text: wert };
+      farbe: gesucht ? "var(--color-accent)" : "#2563eb", text: wert, immer: gesucht };
   });
   const spuren = (Object.entries(f.werte) as [Strecke, string][]).map(([k, wert]) => {
     const [a, b] = STRECKEN[k];
@@ -55,7 +55,7 @@ export function StrahlFigur({ f }: { f: StrahlFigurDaten }) {
       {spuren}
       <Boegen boegen={boegen} id="sf-bogen" />
       {punkt(Z, "Z")}{punkt(A, "A")}{punkt(B, "B")}{punkt(A2, "A'")}{punkt(B2, "B'")}
-      <text x={W - 8} y={H - 8} textAnchor="end" fontSize={11} fill="var(--color-muted)">AB ∥ A&apos;B&apos; · Skizze nicht maßstäblich</text>
+      <text x={W - 8} y={H - 8} textAnchor="end" fontSize={11} fill="var(--color-muted)">AB ∥ A&apos;B&apos; · Bogen antippen zeigt die Länge · nicht maßstäblich</text>
     </svg>
   );
 }
