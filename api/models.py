@@ -2879,6 +2879,60 @@ class PixelVorschlag(Base):
     erstellt_am: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     entschieden_am: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
+class PixelChallenge(Base):
+    """Pixel-Studio: Klassen-Challenge einer Sitzung (Thema, Größe, Farben).
+
+    Ablauf: »offen« (Lernende reichen je ein Bild ein) → »abstimmung« (anonyme Galerie,
+    je eine Stimme, nicht fürs eigene Bild) → »beendet« (Namen und Stimmen sichtbar).
+    """
+    __tablename__ = "pixel_challenges"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[int] = mapped_column(
+        ForeignKey("tool_sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    teacher_id: Mapped[int | None] = mapped_column(ForeignKey("teachers.id", ondelete="SET NULL"), nullable=True)
+    thema: Mapped[str] = mapped_column(String(120), nullable=False)
+    breite: Mapped[int] = mapped_column(Integer, nullable=False)
+    hoehe: Mapped[int] = mapped_column(Integer, nullable=False)
+    # 0 = beliebig viele Farben
+    max_farben: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    # feste Palette (Liste von Hex-Farben) oder None
+    palette: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    status: Mapped[str] = mapped_column(String(20), nullable=False, server_default="offen")
+    erstellt_am: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class PixelEinreichung(Base):
+    """Ein Bild für eine Challenge: eingefrorene Vorschau, je Teilnehmer·in eins."""
+    __tablename__ = "pixel_einreichungen"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    challenge_id: Mapped[int] = mapped_column(
+        ForeignKey("pixel_challenges.id", ondelete="CASCADE"), nullable=False, index=True)
+    student_id: Mapped[int | None] = mapped_column(ForeignKey("students.id", ondelete="CASCADE"), nullable=True)
+    teacher_id: Mapped[int | None] = mapped_column(ForeignKey("teachers.id", ondelete="CASCADE"), nullable=True)
+    guest_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    autor: Mapped[str] = mapped_column(String(100), nullable=False)
+    klasse: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    name: Mapped[str] = mapped_column(String(80), nullable=False)
+    vorschau: Mapped[str] = mapped_column(Text, nullable=False)
+    erstellt_am: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class PixelStimme(Base):
+    """Eine Stimme in der Abstimmung einer Challenge (je Teilnehmer·in eine)."""
+    __tablename__ = "pixel_stimmen"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    challenge_id: Mapped[int] = mapped_column(
+        ForeignKey("pixel_challenges.id", ondelete="CASCADE"), nullable=False, index=True)
+    einreichung_id: Mapped[int] = mapped_column(
+        ForeignKey("pixel_einreichungen.id", ondelete="CASCADE"), nullable=False, index=True)
+    student_id: Mapped[int | None] = mapped_column(ForeignKey("students.id", ondelete="CASCADE"), nullable=True)
+    teacher_id: Mapped[int | None] = mapped_column(ForeignKey("teachers.id", ondelete="CASCADE"), nullable=True)
+    guest_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+
+
 class KartenSatz(Base):
     """Eine gespeicherte Karte der Lehrkraft (Kartentool »karten«).
 

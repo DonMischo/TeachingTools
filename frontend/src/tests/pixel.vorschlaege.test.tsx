@@ -24,6 +24,7 @@ vi.mock("@/components/pixel/leinwand", async orig => ({
   ...(await orig<object>()), vorschauPng: () => "data:image/png;base64,NEU", pngVon: (_p: unknown, i: number) => `bild-${i}`,
 }));
 vi.mock("@/components/pixel/Editor", () => ({ default: () => null }));
+vi.mock("@/components/pixel/Challenges", () => ({ Challenges: () => null }));
 
 import PixelStudio from "@/components/pixel/PixelStudio";
 import { BEISPIELE } from "@/lib/pixel/beispiele";

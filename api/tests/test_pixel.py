@@ -222,3 +222,75 @@ def test_vorschlag_nur_eigene_projekte_und_nicht_von_lehrkraeften(client, db, te
     client.cookies.clear()
     assert client.get("/api/pixel/vorschlaege", headers=auth(schueler)).status_code == 403
     assert client.post(f"/api/pixel/vorschlaege/{vid}/entscheidung", json={"annehmen": True}, headers=auth(schueler)).status_code == 403
+
+
+def _challenge(client, code, tok, **kw):
+    body = {"thema": "Drache", "breite": 4, "hoehe": 4, **kw}
+    return client.post(f"/api/pixel/sitzung/{code}/challenges", json=body, headers=auth(tok))
+
+
+def _bild(client, code, tok, name="Bild", b=4, h=4, palette=None):
+    d = _daten(b, h)
+    if palette is not None:
+        d["palette"] = palette
+    return client.post(f"/api/pixel/sitzung/{code}/projekte", json={"name": name, "daten": d, "vorschau": PNG},
+                       headers=auth(tok)).json()["id"]
+
+
+def test_challenge_ablauf(client, db, teacher_token):
+    code = _sitzung(client, teacher_token)
+    mia, ben = _gast(client, teacher_token, code, "Mia"), _gast(client, teacher_token, code, "Ben")
+    assert _challenge(client, code, mia).status_code == 403
+    r = _challenge(client, code, teacher_token)
+    assert r.status_code == 201, r.text
+    cid = r.json()["id"]
+    url = f"/api/pixel/sitzung/{code}/challenges/{cid}"
+
+    # Größe muss passen, nur eigene Projekte, Lehrkraft reicht nicht ein
+    falsch = _bild(client, code, mia, b=8, h=8)
+    assert client.post(f"{url}/einreichen", json={"projekt_id": falsch}, headers=auth(mia)).status_code == 400
+    pm, pb = _bild(client, code, mia, "Mias Drache"), _bild(client, code, ben, "Bens Drache")
+    assert client.post(f"{url}/einreichen", json={"projekt_id": pb}, headers=auth(mia)).status_code == 404
+    assert client.post(f"{url}/einreichen", json={"projekt_id": pm}, headers=auth(teacher_token)).status_code == 400
+    r = client.post(f"{url}/einreichen", json={"projekt_id": pm}, headers=auth(mia))
+    assert r.status_code == 200 and r.json()["eingereicht"]
+    client.post(f"{url}/einreichen", json={"projekt_id": pb}, headers=auth(ben))
+
+    # während »offen« sieht man nur das eigene Bild; abstimmen geht noch nicht
+    liste = client.get(f"/api/pixel/sitzung/{code}/challenges", headers=auth(mia)).json()[0]
+    assert liste["anzahl"] == 2 and [e["name"] for e in liste["eintraege"]] == ["Mias Drache"]
+    eid_b = [e["id"] for e in client.get(f"/api/pixel/sitzung/{code}/challenges", headers=auth(ben)).json()[0]["eintraege"]][0]
+    assert client.post(f"{url}/stimme", json={"einreichung_id": eid_b}, headers=auth(mia)).status_code == 409
+
+    # Abstimmung: anonyme Galerie, nicht fürs eigene Bild, nur eine Stimme
+    assert client.patch(url, json={"status": "abstimmung"}, headers=auth(mia)).status_code == 403
+    assert client.patch(url, json={"status": "abstimmung"}, headers=auth(teacher_token)).status_code == 200
+    gal = client.get(f"/api/pixel/sitzung/{code}/challenges", headers=auth(mia)).json()[0]["eintraege"]
+    assert len(gal) == 2 and all(e["autor"] is None and e["stimmen"] is None for e in gal)
+    eid_m = next(e["id"] for e in gal if e["meins"])
+    assert client.post(f"{url}/stimme", json={"einreichung_id": eid_m}, headers=auth(mia)).status_code == 400
+    assert client.post(f"{url}/stimme", json={"einreichung_id": eid_b}, headers=auth(mia)).json()["meine_stimme"] == eid_b
+    client.post(f"{url}/stimme", json={"einreichung_id": eid_b}, headers=auth(mia))  # nochmal zählt nicht doppelt
+    assert client.post(f"{url}/einreichen", json={"projekt_id": pm}, headers=auth(mia)).status_code == 409
+
+    # beendet: Namen und Stimmen, sortiert
+    client.patch(url, json={"status": "beendet"}, headers=auth(teacher_token))
+    erg = client.get(f"/api/pixel/sitzung/{code}/challenges", headers=auth(ben)).json()[0]["eintraege"]
+    assert [(e["autor"], e["stimmen"]) for e in erg] == [("Ben", 1), ("Mia", 0)]
+    assert client.delete(url, headers=auth(teacher_token)).status_code == 200
+    assert client.get(f"/api/pixel/sitzung/{code}/challenges", headers=auth(mia)).json() == []
+
+
+def test_challenge_farben(client, teacher_token):
+    code = _sitzung(client, teacher_token)
+    mia = _gast(client, teacher_token, code, "Mia")
+    assert _challenge(client, code, teacher_token, palette=["rot"]).status_code == 400
+    cid = _challenge(client, code, teacher_token, max_farben=2, palette=["#000000", "#FFFFFF", "#ff0000"]).json()["id"]
+    url = f"/api/pixel/sitzung/{code}/challenges/{cid}/einreichen"
+    zu_viele = _bild(client, code, mia, palette=["#000000", "#ffffff", "#ff0000"])
+    fremd = _bild(client, code, mia, palette=["#000000", "#00ff00"])
+    gut = _bild(client, code, mia, palette=["#000000", "#ffffff"])
+    assert client.post(url, json={"projekt_id": zu_viele}, headers=auth(mia)).status_code == 400
+    assert client.post(url, json={"projekt_id": fremd}, headers=auth(mia)).status_code == 400
+    assert client.post(url, json={"projekt_id": gut}, headers=auth(mia)).status_code == 200
+    assert client.delete(url, headers=auth(mia)).json()["eingereicht"] is False

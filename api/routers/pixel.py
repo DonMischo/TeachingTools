@@ -4,7 +4,12 @@ Vorschläge: Lernende schlagen in einer Sitzung ein eigenes Bild für die Biblio
 Der Server friert eine Kopie ein; sehen dürfen sie nur die Einreichenden und die
 Lehrkräfte der Sitzung (``darf_sitzung``). Erst nach dem Annehmen wird daraus eine
 geteilte Vorlage mit Autorname — nichts landet ungeprüft bei allen.
+
+Challenges: die Lehrkraft stellt in einer Sitzung ein Thema mit Größe und Farben; Lernende
+reichen je ein Bild ein (eingefrorene Vorschau), stimmen dann anonym ab, am Ende werden
+Namen und Stimmen gezeigt.
 """
+import re
 import json
 from datetime import datetime, timezone
 from typing import Union
@@ -17,7 +22,7 @@ from ..auth import Guest, get_current_user, get_player
 from ..availability import is_allowed
 from ..database import get_db
 from ..freigabe import darf_sitzung
-from ..models import PixelProjekt, PixelVorschlag, Student, Teacher, ToolSession
+from ..models import PixelChallenge, PixelEinreichung, PixelProjekt, PixelStimme, PixelVorschlag, Student, Teacher, ToolSession
 from ..sitzung import anzeigename, sitzung_fuer, teilnehmer
 
 router = APIRouter(prefix="/api/pixel", tags=["pixel"])
@@ -395,3 +400,213 @@ def entscheiden(vid: int, body: EntscheidungIn, db: Session = Depends(get_db), u
     db.commit()
     db.refresh(v)
     return _vorschlag_lehrkraft(v, s.code)
+
+
+# ---- Challenges
+
+MAX_CHALLENGES = 20
+STATUS_FOLGE = ("offen", "abstimmung", "beendet")
+HEX = re.compile(r"^#[0-9a-f]{6}$")
+
+
+class ChallengeIn(BaseModel):
+    thema: str
+    breite: int
+    hoehe: int
+    max_farben: int = 0
+    palette: list[str] | None = None
+
+
+class StatusIn(BaseModel):
+    status: str
+
+
+class EinreichenIn(BaseModel):
+    projekt_id: int
+
+
+class StimmeIn(BaseModel):
+    einreichung_id: int
+
+
+class EintragOut(BaseModel):
+    id: int
+    name: str
+    vorschau: str
+    autor: str | None = None
+    klasse: str | None = None
+    stimmen: int | None = None
+    meins: bool = False
+
+
+class ChallengeOut(BaseModel):
+    id: int
+    thema: str
+    breite: int
+    hoehe: int
+    max_farben: int
+    palette: list[str] | None = None
+    status: str
+    erstellt_am: datetime | None = None
+    anzahl: int
+    eingereicht: bool
+    meine_stimme: int | None = None
+    eintraege: list[EintragOut] = []
+
+
+def _leitet(db: Session, s, session: ToolSession) -> bool:
+    return isinstance(s, Teacher) and darf_sitzung(db, s, session)
+
+
+def _challenge(db: Session, session: ToolSession, cid: int) -> PixelChallenge:
+    c = db.get(PixelChallenge, cid)
+    if c is None or c.session_id != session.id:
+        raise HTTPException(404, "Challenge nicht gefunden")
+    return c
+
+
+def _challenge_out(db: Session, c: PixelChallenge, s, leitet: bool) -> ChallengeOut:
+    wer = teilnehmer(s)
+    eintraege = db.query(PixelEinreichung).filter_by(challenge_id=c.id).order_by(PixelEinreichung.id).all()
+    stimmen: dict[int, int] = {}
+    for st in db.query(PixelStimme).filter_by(challenge_id=c.id).all():
+        stimmen[st.einreichung_id] = stimmen.get(st.einreichung_id, 0) + 1
+    meine = db.query(PixelStimme).filter_by(challenge_id=c.id, **wer).first()
+    ist_meins = lambda e: all(getattr(e, k) == v for k, v in wer.items())  # noqa: E731
+    sichtbar = leitet or c.status != "offen"
+    namen = leitet or c.status == "beendet"
+    zahlen = leitet or c.status == "beendet"
+    liste = [EintragOut(id=e.id, name=e.name, vorschau=e.vorschau, meins=ist_meins(e),
+                        autor=e.autor if namen else None, klasse=e.klasse if namen else None,
+                        stimmen=stimmen.get(e.id, 0) if zahlen else None)
+             for e in eintraege if sichtbar or ist_meins(e)]
+    if zahlen:
+        liste.sort(key=lambda e: -(e.stimmen or 0))
+    return ChallengeOut(id=c.id, thema=c.thema, breite=c.breite, hoehe=c.hoehe, max_farben=c.max_farben,
+                        palette=c.palette, status=c.status, erstellt_am=c.erstellt_am, anzahl=len(eintraege),
+                        eingereicht=any(ist_meins(e) for e in eintraege),
+                        meine_stimme=meine.einreichung_id if meine else None, eintraege=liste)
+
+
+@router.get("/sitzung/{code}/challenges", response_model=list[ChallengeOut])
+def challenges(code: str, db: Session = Depends(get_db), s: Spieler = Depends(get_player)):
+    session = _sitzung(code, db)
+    _pruefe_recht(db, s)
+    leitet = _leitet(db, s, session)
+    rows = db.query(PixelChallenge).filter_by(session_id=session.id).order_by(PixelChallenge.id.desc()).all()
+    return [_challenge_out(db, c, s, leitet) for c in rows]
+
+
+@router.post("/sitzung/{code}/challenges", response_model=ChallengeOut, status_code=201)
+def challenge_neu(code: str, body: ChallengeIn, db: Session = Depends(get_db), s: Spieler = Depends(get_player)):
+    session = _sitzung(code, db)
+    if not _leitet(db, s, session):
+        raise HTTPException(403, "Nur die Lehrkraft der Sitzung stellt Challenges.")
+    thema = (body.thema or "").strip()
+    if not 1 <= len(thema) <= 120:
+        raise HTTPException(400, "Das Thema muss 1 bis 120 Zeichen lang sein.")
+    if not (1 <= body.breite <= 512 and 1 <= body.hoehe <= 512) or not 0 <= body.max_farben <= 255:
+        raise HTTPException(400, "Ungültige Größe oder Farbanzahl")
+    palette = None
+    if body.palette is not None:
+        palette = [c.lower() for c in body.palette]
+        if not 1 <= len(palette) <= 255 or not all(HEX.match(c) for c in palette):
+            raise HTTPException(400, "Ungültige Palette")
+    if db.query(PixelChallenge).filter_by(session_id=session.id).count() >= MAX_CHALLENGES:
+        raise HTTPException(429, f"Höchstens {MAX_CHALLENGES} Challenges je Sitzung.")
+    c = PixelChallenge(session_id=session.id, teacher_id=s.id, thema=thema, breite=body.breite, hoehe=body.hoehe,
+                       max_farben=body.max_farben, palette=palette, status="offen")
+    db.add(c)
+    db.commit()
+    db.refresh(c)
+    return _challenge_out(db, c, s, True)
+
+
+@router.patch("/sitzung/{code}/challenges/{cid}", response_model=ChallengeOut)
+def challenge_status(code: str, cid: int, body: StatusIn, db: Session = Depends(get_db), s: Spieler = Depends(get_player)):
+    session = _sitzung(code, db)
+    if not _leitet(db, s, session):
+        raise HTTPException(403, "Nur die Lehrkraft der Sitzung steuert die Challenge.")
+    c = _challenge(db, session, cid)
+    if body.status not in STATUS_FOLGE:
+        raise HTTPException(400, "Unbekannter Status")
+    c.status = body.status
+    db.commit()
+    return _challenge_out(db, c, s, True)
+
+
+@router.delete("/sitzung/{code}/challenges/{cid}")
+def challenge_loeschen(code: str, cid: int, db: Session = Depends(get_db), s: Spieler = Depends(get_player)):
+    session = _sitzung(code, db)
+    if not _leitet(db, s, session):
+        raise HTTPException(403, "Nur die Lehrkraft der Sitzung löscht Challenges.")
+    db.delete(_challenge(db, session, cid))
+    db.commit()
+    return {"ok": True}
+
+
+@router.post("/sitzung/{code}/challenges/{cid}/einreichen", response_model=ChallengeOut)
+def einreichen(code: str, cid: int, body: EinreichenIn, db: Session = Depends(get_db), s: Spieler = Depends(get_player)):
+    session = _sitzung(code, db)
+    _pruefe_recht(db, s)
+    if isinstance(s, Teacher):
+        raise HTTPException(400, "Lehrkräfte reichen nicht ein.")
+    c = _challenge(db, session, cid)
+    if c.status != "offen":
+        raise HTTPException(409, "Einreichen ist vorbei.")
+    p = _eigene(db, s, session).filter(PixelProjekt.id == body.projekt_id).first()
+    if p is None:
+        raise HTTPException(404, "Projekt nicht gefunden")
+    if (p.breite, p.hoehe) != (c.breite, c.hoehe):
+        raise HTTPException(400, f"Das Bild muss {c.breite}×{c.hoehe} Pixel groß sein.")
+    farben = [str(x).lower() for x in (p.daten or {}).get("palette", [])]
+    if c.max_farben and len(farben) > c.max_farben:
+        raise HTTPException(400, f"Höchstens {c.max_farben} Farben in der Palette.")
+    if c.palette and not set(farben) <= set(c.palette):
+        raise HTTPException(400, "Nur Farben aus der Palette der Challenge.")
+    if not p.vorschau:
+        raise HTTPException(400, "Das Bild hat noch keine Vorschau — einmal öffnen und speichern.")
+    autor, klasse, _ = anzeigename(s)
+    wer = teilnehmer(s)
+    alt = db.query(PixelEinreichung).filter_by(challenge_id=c.id, **wer).first()
+    if alt:
+        alt.name, alt.vorschau = p.name, p.vorschau
+    else:
+        db.add(PixelEinreichung(challenge_id=c.id, autor=autor[:100], klasse=klasse, name=p.name, vorschau=p.vorschau, **wer))
+    db.commit()
+    return _challenge_out(db, c, s, False)
+
+
+@router.delete("/sitzung/{code}/challenges/{cid}/einreichen", response_model=ChallengeOut)
+def zurueckziehen(code: str, cid: int, db: Session = Depends(get_db), s: Spieler = Depends(get_player)):
+    session = _sitzung(code, db)
+    c = _challenge(db, session, cid)
+    if c.status != "offen":
+        raise HTTPException(409, "Einreichen ist vorbei.")
+    db.query(PixelEinreichung).filter_by(challenge_id=c.id, **teilnehmer(s)).delete()
+    db.commit()
+    return _challenge_out(db, c, s, _leitet(db, s, session))
+
+
+@router.post("/sitzung/{code}/challenges/{cid}/stimme", response_model=ChallengeOut)
+def abstimmen(code: str, cid: int, body: StimmeIn, db: Session = Depends(get_db), s: Spieler = Depends(get_player)):
+    session = _sitzung(code, db)
+    _pruefe_recht(db, s)
+    if isinstance(s, Teacher):
+        raise HTTPException(400, "Lehrkräfte stimmen nicht ab.")
+    c = _challenge(db, session, cid)
+    if c.status != "abstimmung":
+        raise HTTPException(409, "Gerade wird nicht abgestimmt.")
+    e = db.get(PixelEinreichung, body.einreichung_id)
+    if e is None or e.challenge_id != c.id:
+        raise HTTPException(404, "Bild nicht gefunden")
+    wer = teilnehmer(s)
+    if all(getattr(e, k) == v for k, v in wer.items()):
+        raise HTTPException(400, "Für das eigene Bild kann man nicht stimmen.")
+    st = db.query(PixelStimme).filter_by(challenge_id=c.id, **wer).first()
+    if st:
+        st.einreichung_id = e.id
+    else:
+        db.add(PixelStimme(challenge_id=c.id, einreichung_id=e.id, **wer))
+    db.commit()
+    return _challenge_out(db, c, s, False)

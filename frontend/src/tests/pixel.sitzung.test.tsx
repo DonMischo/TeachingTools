@@ -17,6 +17,7 @@ vi.mock("@/lib/api", async orig => {
 // jsdom kann weder Canvas noch ImageData: Vorschau und Editor sind hier Attrappen.
 vi.mock("@/components/pixel/leinwand", async orig => ({ ...(await orig<object>()), vorschauPng: () => "" }));
 vi.mock("@/components/pixel/Editor", () => ({ default: () => null }));
+vi.mock("@/components/pixel/Challenges", () => ({ Challenges: () => null }));
 
 import PixelStudio from "@/components/pixel/PixelStudio";
 import { pixelAnsicht } from "@/lib/pixel/sitzung";

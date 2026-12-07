@@ -9,6 +9,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { api, type MausZugang, type PixelProjektKurz, type PixelVorschlagKurz } from "@/lib/api";
 import { useSimZugang } from "@/contexts/SimSitzungContext";
 import { LehrkraftVorschlaege, VorschlagStand } from "./Vorschlaege";
+import { Challenges } from "./Challenges";
 import { useAuth } from "@/contexts/AuthContext";
 import { ausDaten, MAX_SEITE, neuesProjekt, PALETTEN, zuDaten, type PixelDaten } from "@/lib/pixel/dokument";
 import { gifLesen, gifZuProjekt } from "@/lib/pixel/gifLesen";
@@ -163,6 +164,8 @@ function Bibliothek({ action, zugang, oeffne, lehrkraft }: {
 
       {lehrkraft && <LehrkraftVorschlaege geaendert={laden}
         ansehen={(name, daten, id) => oeffne({ id: -100000 - id, name, daten, geteilt: false, fremd: true })} />}
+
+      <Challenges sitzung={sitzung} lehrkraft={lehrkraft} eigene={eigene} anlegen={anlegen} />
 
       <section className="flex flex-col gap-2">
         <h2 className="font-bold">📁 Meine Projekte</h2>

@@ -1323,6 +1323,13 @@ export interface PixelVorschlag extends PixelVorschlagKurz {
   autor: string; klasse: string | null; code: string; breite: number; hoehe: number; bilder: number; vorschau: string | null;
 }
 export interface PixelVorschlagVoll extends PixelVorschlag { daten: unknown }
+/** Klassen-Challenge: Galerie anonym während der Abstimmung, Namen und Stimmen erst bei »beendet« (Lehrkraft immer) */
+export interface PixelEintrag { id: number; name: string; vorschau: string; autor: string | null; klasse: string | null; stimmen: number | null; meins: boolean }
+export interface PixelChallenge {
+  id: number; thema: string; breite: number; hoehe: number; max_farben: number; palette: string[] | null;
+  status: "offen" | "abstimmung" | "beendet"; erstellt_am: string | null;
+  anzahl: number; eingereicht: boolean; meine_stimme: number | null; eintraege: PixelEintrag[];
+}
 /** ohne Zugang: Konto-Routen; mit Code: Sitzungs-Routen (Gäste schicken ihr Token) */
 const pixelPfad = (z: MausZugang | undefined, rest: string) =>
   z ? `pixel/sitzung/${encodeURIComponent(z.code)}/${rest}` : `pixel/${rest}`;
@@ -2125,6 +2132,19 @@ export const api = {
     vorschlagen: (projektId: number, z: MausZugang) =>
       apiFetch<PixelVorschlagKurz>(pixelPfad(z, "vorschlaege"), { method: "POST", body: JSON.stringify({ projekt_id: projektId }), ...pixelKopf(z) }),
     meineVorschlaege: (z: MausZugang) => apiFetch<PixelVorschlagKurz[]>(pixelPfad(z, "vorschlaege"), pixelKopf(z)),
+    // Klassen-Challenges einer Sitzung (Lehrkraft ohne Token: Cookie)
+    challenges: (z: MausZugang) => apiFetch<PixelChallenge[]>(pixelPfad(z, "challenges"), pixelKopf(z)),
+    challengeNeu: (z: MausZugang, body: { thema: string; breite: number; hoehe: number; max_farben: number; palette: string[] | null }) =>
+      apiFetch<PixelChallenge>(pixelPfad(z, "challenges"), { method: "POST", body: JSON.stringify(body), ...pixelKopf(z) }),
+    challengeStatus: (z: MausZugang, id: number, status: PixelChallenge["status"]) =>
+      apiFetch<PixelChallenge>(pixelPfad(z, `challenges/${id}`), { method: "PATCH", body: JSON.stringify({ status }), ...pixelKopf(z) }),
+    challengeLoeschen: (z: MausZugang, id: number) => apiFetch<unknown>(pixelPfad(z, `challenges/${id}`), { method: "DELETE", ...pixelKopf(z) }),
+    einreichen: (z: MausZugang, id: number, projektId: number) =>
+      apiFetch<PixelChallenge>(pixelPfad(z, `challenges/${id}/einreichen`), { method: "POST", body: JSON.stringify({ projekt_id: projektId }), ...pixelKopf(z) }),
+    zurueckziehen: (z: MausZugang, id: number) =>
+      apiFetch<PixelChallenge>(pixelPfad(z, `challenges/${id}/einreichen`), { method: "DELETE", ...pixelKopf(z) }),
+    abstimmen: (z: MausZugang, id: number, einreichungId: number) =>
+      apiFetch<PixelChallenge>(pixelPfad(z, `challenges/${id}/stimme`), { method: "POST", body: JSON.stringify({ einreichung_id: einreichungId }), ...pixelKopf(z) }),
     vorschlaege: () => apiFetch<PixelVorschlag[]>("pixel/vorschlaege"),
     vorschlag: (id: number) => apiFetch<PixelVorschlagVoll>(`pixel/vorschlaege/${id}`),
     entscheiden: (id: number, body: { annehmen: boolean; name?: string; vorschau?: string }) =>
