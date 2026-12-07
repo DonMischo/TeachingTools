@@ -57,6 +57,49 @@ export function lasso(pfad: Punkt[], W: number, H: number): Auswahl | null {
   return ausMaske(m, W, H);
 }
 
+/** Kantenpixel: gesetzte Pixel, die an einen anderen Wert oder den Leinwandrand grenzen (Umrisse und Farbgrenzen) */
+export function kantenPixel(z: Uint8Array, W: number, H: number): Uint8Array {
+  const k = new Uint8Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x, v = z[i];
+    if (v && (x === 0 || y === 0 || x === W - 1 || y === H - 1 || z[i - 1] !== v || z[i + 1] !== v || z[i - W] !== v || z[i + W] !== v)) k[i] = 1;
+  }
+  return k;
+}
+
+/** magnetisch: nächstes Kantenpixel im Umkreis r, sonst der Punkt selbst */
+export function einrasten(k: Uint8Array, W: number, H: number, x: number, y: number, r: number): Punkt {
+  let best: Punkt = [x, y], bd = Infinity;
+  for (let j = Math.max(0, y - r); j <= Math.min(H - 1, y + r); j++) for (let i = Math.max(0, x - r); i <= Math.min(W - 1, x + r); i++) {
+    const d = (i - x) ** 2 + (j - y) ** 2;
+    if (k[j * W + i] && d <= r * r && d < bd) { bd = d; best = [i, j]; }
+  }
+  return best;
+}
+
+/** kürzester Weg (8er-Nachbarn) über Kantenpixel von a nach b mit höchstens `max` Schritten; ohne Weg null */
+export function kantenWeg(k: Uint8Array, W: number, H: number, a: Punkt, b: Punkt, max: number): Punkt[] | null {
+  const ia = a[1] * W + a[0], ib = b[1] * W + b[0];
+  if (!k[ia] || !k[ib]) return null;
+  const vor = new Map<number, number>([[ia, -1]]);
+  let rand = [ia];
+  for (let s = 0; s < max && rand.length && !vor.has(ib); s++) {
+    const neu: number[] = [];
+    for (const i of rand) {
+      const x = i % W, y = (i - x) / W;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const nx = x + dx, ny = y + dy, j = ny * W + nx;
+        if ((dx || dy) && nx >= 0 && ny >= 0 && nx < W && ny < H && k[j] && !vor.has(j)) { vor.set(j, i); neu.push(j); }
+      }
+    }
+    rand = neu;
+  }
+  if (!vor.has(ib)) return null;
+  const weg: Punkt[] = [];
+  for (let i = ib; i !== -1; i = vor.get(i)!) weg.push([i % W, Math.floor(i / W)]);
+  return weg.reverse();
+}
+
 /** Zauberstab: gleicher Palettenwert, zusammenhängend (4er-Nachbarn) oder überall */
 export function zauberstab(z: Uint8Array, W: number, H: number, x: number, y: number, ueberall = false): Auswahl | null {
   if (x < 0 || y < 0 || x >= W || y >= H) return null;

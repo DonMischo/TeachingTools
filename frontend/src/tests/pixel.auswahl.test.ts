@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ausschnittAuswahl, drin, kanten, kombinieren, lasso, leeren, zauberstab } from "@/lib/pixel/auswahl";
+import { ausschnittAuswahl, drin, einrasten, kanten, kantenPixel, kantenWeg, kombinieren, lasso, leeren, zauberstab } from "@/lib/pixel/auswahl";
 
 describe("Auswahl: Lasso", () => {
   it("Dreieck nimmt Pixel innen und den Rand", () => {
@@ -50,5 +50,30 @@ describe("Auswahl: kombinieren, ausschneiden, leeren", () => {
   });
   it("Kanten eines einzelnen Pixels: vier", () => {
     expect(kanten({ x: 1, y: 1, w: 1, h: 1, maske: new Uint8Array([1]) }).length).toBe(4);
+  });
+});
+
+describe("Auswahl: magnetisches Lasso", () => {
+  // 7×7 mit einem gefüllten 3×3-Quadrat bei (2,2)…(4,4)
+  const W = 7, z = new Uint8Array(W * W);
+  for (let y = 2; y <= 4; y++) for (let x = 2; x <= 4; x++) z[y * W + x] = 1;
+  const k = kantenPixel(z, W, W);
+
+  it("Kantenpixel sind nur der Umriss", () => {
+    expect(k.reduce((a, b) => a + b, 0)).toBe(8);
+    expect(k[3 * W + 3]).toBe(0);
+  });
+
+  it("rastet im Umkreis ein, außerhalb nicht", () => {
+    expect(einrasten(k, W, W, 0, 3, 3)).toEqual([2, 3]);
+    expect(einrasten(k, W, W, 6, 0, 1)).toEqual([6, 0]);
+  });
+
+  it("folgt der Kante um die Ecke statt quer durch", () => {
+    const weg = kantenWeg(k, W, W, [2, 3], [3, 2], 6)!;
+    expect(weg[0]).toEqual([2, 3]);
+    expect(weg[weg.length - 1]).toEqual([3, 2]);
+    expect(weg.every(([x, y]) => k[y * W + x] === 1)).toBe(true);
+    expect(kantenWeg(k, W, W, [2, 3], [0, 0], 6)).toBeNull();
   });
 });

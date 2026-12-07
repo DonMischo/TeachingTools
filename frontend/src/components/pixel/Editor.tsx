@@ -23,7 +23,7 @@ import { bildCanvas, dateiname, herunterladen, pngVon, rgbaCanvas, sheetPng, vor
 import { meldung, SCHACH } from "./PixelStudio";
 import { useDialog } from "./Dialog";
 import { drehenTeil, STANDARD_VERFORMEN, verformen, type Teil, type VerformOptionen } from "@/lib/pixel/verformen";
-import { ausMaske, ausschnittAuswahl, kanten, kombinieren, lasso, leeren, zauberstab, zuMaske, type Auswahl } from "@/lib/pixel/auswahl";
+import { ausMaske, ausschnittAuswahl, einrasten, kanten, kantenPixel, kantenWeg, kombinieren, lasso, leeren, zauberstab, zuMaske, type Auswahl } from "@/lib/pixel/auswahl";
 import { MAX_PINSEL, MUSTER, musterWert, PINSEL_FORMEN, pinselPunkte, type PinselForm } from "@/lib/pixel/muster";
 import ImportDialog from "./ImportDialog";
 
@@ -48,6 +48,8 @@ const WERKZEUGE: { id: Werkzeug; icon: string; label: string; taste: string }[] 
 const ZOOMS = [1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64];
 /** Rückgängig-Liste: höchstens so viele Pixel insgesamt */
 const UNDO_PIXEL = 24_000_000;
+/** Fangradius des magnetischen Lassos in Pixeln */
+const MAGNET = 3;
 
 interface Rahmen { x: number; y: number; w: number; h: number }
 type AuswahlModus = "neu" | "dazu" | "weg";
@@ -55,7 +57,7 @@ type Zug =
   | { art: "malen"; letzter: Punkt; wert: number; wert2: number; pfad: Punkt[]; alt: Map<number, number>; stempel?: Punkt }
   | { art: "form"; start: Punkt; ende: Punkt; wert: number; wert2: number }
   | { art: "auswahl"; start: Punkt; modus: AuswahlModus }
-  | { art: "lasso"; pfad: Punkt[]; modus: AuswahlModus }
+  | { art: "lasso"; pfad: Punkt[]; modus: AuswahlModus; magnet: Uint8Array | null }
   | { art: "schieben"; start: Punkt; teil: Uint8Array; r: Auswahl; dx: number; dy: number }
   | { art: "pan"; sx: number; sy: number; ox: number; oy: number }
   | { art: "drehen"; mx: number; my: number; a0: number; w0: number }
@@ -82,7 +84,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const [bereich, setBereich] = useState<[number, number]>([0, 0]);
   const [wz, setWz] = useState<Werkzeug>("stift");
   const [farbe, setFarbe] = useState<[number, number]>([Math.min(1, p.palette.length), 0]);
-  const [opt, setOpt] = useState({ form: "quadrat" as PinselForm, muster: MUSTER[0].id, pixelgenau: true, spiegelX: false, spiegelY: false, dither: false, gefuellt: false, groesse: 1, global: false, raster: true, zwiebel: false, kachel3: false });
+  const [opt, setOpt] = useState({ form: "quadrat" as PinselForm, muster: MUSTER[0].id, pixelgenau: true, spiegelX: false, spiegelY: false, dither: false, gefuellt: false, magnet: true, groesse: 1, global: false, raster: true, zwiebel: false, kachel3: false });
   const [ansicht, setAnsicht] = useState({ zoom: 8, ox: 0, oy: 0 });
   const [abspielen, setAbspielen] = useState(false);
   const [name, setName] = useState(name0);
@@ -370,8 +372,11 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         break;
       case "auswahl":
         zug.current = { art: "auswahl", start: pt, modus: auswahlModus(e) }; zeichne(); break;
-      case "lasso":
-        zug.current = { art: "lasso", pfad: [pt], modus: auswahlModus(e) }; zeichne(); break;
+      case "lasso": {
+        // magnetisch: an Umrisse und Farbgrenzen der aktiven Ebene einrasten
+        const magnet = opt.magnet ? kantenPixel(zelle(), p.breite, p.hoehe) : null;
+        zug.current = { art: "lasso", pfad: [magnet ? einrasten(magnet, p.breite, p.hoehe, pt[0], pt[1], MAGNET) : pt], modus: auswahlModus(e), magnet }; zeichne(); break;
+      }
       case "zauberstab":
         if (!innen(pt)) return;
         auswahl.current = kombinieren(auswahl.current, zauberstab(zelle(), p.breite, p.hoehe, pt[0], pt[1], opt.global), auswahlModus(e), p.breite, p.hoehe);
@@ -432,10 +437,18 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     if (z.art === "form") { z.ende = e.shiftKey ? gerade(z.start, pt, wz === "linie") : pt; zeichne(); return; }
     if (z.art === "schieben") { z.dx = pt[0] - z.start[0]; z.dy = pt[1] - z.start[1]; zeichne(); return; }
     if (z.art === "lasso") {
-      const l = z.pfad[z.pfad.length - 1];
-      if (l[0] !== pt[0] || l[1] !== pt[1]) z.pfad.push(...linie(l[0], l[1], pt[0], pt[1]).slice(1));
+      z.pfad.push(...lassoStueck(z, z.pfad[z.pfad.length - 1], pt, true));
     }
     zeichne();
+  }
+
+  /** nächstes Lasso-Stück von l nach pt (ohne l): magnetisch entlang der Kante, sonst gerade */
+  function lassoStueck(z: { magnet: Uint8Array | null }, l: Punkt, pt: Punkt, rasten: boolean): Punkt[] {
+    const q = pRef.current, k = z.magnet;
+    const ziel = k && rasten ? einrasten(k, q.breite, q.hoehe, pt[0], pt[1], MAGNET) : pt;
+    if (l[0] === ziel[0] && l[1] === ziel[1]) return [];
+    const weit = Math.max(Math.abs(ziel[0] - l[0]), Math.abs(ziel[1] - l[1]));
+    return ((k && kantenWeg(k, q.breite, q.hoehe, l, ziel, 2 * weit + 6)) || linie(l[0], l[1], ziel[0], ziel[1])).slice(1);
   }
 
   function hoch() {
@@ -453,6 +466,8 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       auswahl.current = z.modus === "neu" && !(k && (k.w > 1 || k.h > 1)) ? null : kombinieren(auswahl.current, k, z.modus, q.breite, q.hoehe);
       setAuswahlVer(v => v + 1); zeichne();
     } else if (z.art === "lasso") {
+      // magnetisch die Lücke zum Anfang entlang der Kante schließen
+      if (z.magnet && z.pfad.length > 2) z.pfad.push(...lassoStueck(z, z.pfad[z.pfad.length - 1], z.pfad[0], false).slice(0, -1));
       auswahl.current = z.modus === "neu" && z.pfad.length < 3 ? null : kombinieren(auswahl.current, lasso(z.pfad, q.breite, q.hoehe), z.modus, q.breite, q.hoehe);
       setAuswahlVer(v => v + 1); zeichne();
     } else if (z.art === "schieben") {
@@ -682,6 +697,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
               {wz === "stift" && opt.groesse === 1 && <Haken an={opt.pixelgenau} setze={v => setOpt({ ...opt, pixelgenau: v })} titel="Striche ohne dicke Ecken: an Knicken bleibt kein zusätzliches Pixel stehen">◢ pixelgenau</Haken>}
               {(wz === "rechteck" || wz === "ellipse") && <Haken an={opt.gefuellt} setze={v => setOpt({ ...opt, gefuellt: v })} titel="Rand in der gewählten, Inneres in der anderen Farbe (ist die durchsichtig: in derselben); mit Dither wird das Innere gerastert">gefüllt</Haken>}
               {(wz === "fuellen" || wz === "zauberstab") && <Haken an={opt.global} setze={v => setOpt({ ...opt, global: v })} titel="alle Pixel dieser Farbe, nicht nur zusammenhängende">überall</Haken>}
+              {wz === "lasso" && <Haken an={opt.magnet} setze={v => setOpt({ ...opt, magnet: v })} titel="rastet an Umrissen und Farbgrenzen der aktiven Ebene ein und folgt ihnen">🧲 magnetisch</Haken>}
               {(wz === "auswahl" || wz === "lasso" || wz === "zauberstab") && <span className="text-xs text-muted">Shift: dazu · Alt: weg · Esc: aufheben</span>}
               {(wz === "drehen" || wz === "verformen") && <TrafoFeld wz={wz} t={trafo} setze={setTrafo} an={trafoAn} anwenden={trafoAnwenden} auswahl={!!auswahl.current} />}
               <Haken an={opt.spiegelX} setze={v => setOpt({ ...opt, spiegelX: v })} titel="Symmetrie links/rechts">⇆ spiegeln</Haken>
