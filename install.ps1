@@ -304,6 +304,11 @@ if ($native) {
     # --cpu=x64: Windows on ARM runs the x64 PostgreSQL build
     npm install --prefix desktop --omit=dev --cpu=x64 --os=win32 --no-audit --no-fund
     if ($LASTEXITCODE -ne 0) { Write-Err "npm install (desktop) failed."; exit 1 }
+    Write-Step "Installing frontend packages (npm)..."
+    # server-wrapper.js needs http-proxy before its own sync-deps step runs,
+    # so a fresh checkout must have frontend\node_modules (same flags as the Dockerfile)
+    npm install --prefix frontend --legacy-peer-deps --no-audit --no-fund
+    if ($LASTEXITCODE -ne 0) { Write-Err "npm install (frontend) failed."; exit 1 }
     Write-Step "Starting TT - Teaching Tools in a new window (first start builds the frontend, several minutes)..."
     Start-Process cmd -ArgumentList '/k', 'start.bat' -WorkingDirectory $PSScriptRoot
     Write-Host "  Frontend  >  http://$HOST_IP`:$APP_PORT  (once the new window says it is running)"
