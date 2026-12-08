@@ -147,7 +147,9 @@ function SvgBuehne({ szene, tiere, geflohen, trueb, nacht, himmel, ruhig }: Bueh
               : <circle cx={sx} cy={sy} r="46" fill="#ffd970" />}
           </g>
         )}
-        <Hintergrund nacht={nacht} />
+        {satz.bild
+          ? <image href={nacht ? satz.bild.nacht : satz.bild.tag} x="0" y="0" width={B} height={H} preserveAspectRatio="xMidYMid slice" />
+          : Hintergrund && <Hintergrund nacht={nacht} />}
         {zeichne(tiere, false)}
         {zeichne(geflohen, true)}
         {Vordergrund && <Vordergrund nacht={nacht} />}

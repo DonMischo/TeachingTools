@@ -1,177 +1,11 @@
 /**
- * Fantasie im Vektor-Stil, selbst gezeichnet. Aufbau nach einer Bildvorlage der
- * Lehrkraft (vereinfacht): links Schneeberge und Gletscher, hinten ein Schloss
- * auf einem Wolkenhügel, Mitte Hochebene mit Bäumen und Wasserfall in einen See,
- * rechts Wüste mit Felsnadeln, Bogen und Kakteen, ganz rechts ein Vulkan, vorne
- * lila Felsen mit Höhle und Kristallen. Bühne 1600 × 900.
- * Freie Wiese für die Tiere: y ≈ 0.62–1.0 (Seen links und in der Mitte bleiben klein).
+ * Fantasie im Vektor-Stil. Die Landschaft ist ein Blender-Render mit
+ * durchsichtigem Himmel (public/ruhesafari/fantasie-*.webp; Aufbau nach einer
+ * Bildvorlage der Lehrkraft): Schneeberge, Gletscher, Schloss, Hochebene mit
+ * Wasserfall, Wüste mit Felsen, Vulkan, lila Felsen mit Kristallen. Himmel,
+ * Sonne/Mond und Sterne zeichnet weiter die Bühne. Die Fabelwesen sind eigenes SVG.
  */
 import type { SvgSzene } from "./typen";
-
-function Kristall({ x, y, s, farbe, nacht }: { x: number; y: number; s: number; farbe: string; nacht: boolean }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`} className={nacht ? "rs-stern" : undefined}>
-      <path d="M0 0 L-14 -40 L0 -74 L14 -40 Z" fill={farbe} opacity="0.9" />
-      <path d="M-18 0 L-30 -26 L-20 -44 L-10 -22 Z" fill={farbe} opacity="0.7" />
-      <path d="M16 0 L26 -30 L34 -18 L28 0 Z" fill={farbe} opacity="0.75" />
-      <path d="M0 -74 L4 -40 L0 0" stroke="#ffffff" strokeWidth="3" opacity="0.6" fill="none" />
-    </g>
-  );
-}
-
-function Tanne({ x, y, s, farbe }: { x: number; y: number; s: number; farbe: string }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`} fill={farbe}>
-      <path d="M0 -70 L-18 -36 L-10 -36 L-24 -8 L24 -8 L10 -36 L18 -36 Z" />
-      <rect x="-3" y="-8" width="6" height="10" fill="#5a3e2a" />
-    </g>
-  );
-}
-
-function Baum({ x, y, s, f }: { x: number; y: number; s: number; f: { stamm: string; krone: string; hell: string } }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d="M-7 0 L-5 -50 L5 -50 L7 0 Z" fill={f.stamm} />
-      <ellipse cx="0" cy="-70" rx="46" ry="34" fill={f.krone} />
-      <ellipse cx="-12" cy="-82" rx="24" ry="16" fill={f.hell} />
-    </g>
-  );
-}
-
-function Wolke({ x, y, s, farbe }: { x: number; y: number; s: number; farbe: string }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`} fill={farbe}>
-      <ellipse cx="0" cy="0" rx="70" ry="22" /><ellipse cx="-30" cy="-12" rx="34" ry="22" /><ellipse cx="24" cy="-16" rx="40" ry="26" />
-    </g>
-  );
-}
-
-function Kaktus({ x, y, s, farbe }: { x: number; y: number; s: number; farbe: string }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`} stroke={farbe} strokeLinecap="round" fill="none">
-      <path d="M0 0 L0 -56" strokeWidth="12" />
-      <path d="M0 -24 L-14 -24 L-14 -40 M0 -32 L14 -32 L14 -48" strokeWidth="8" />
-    </g>
-  );
-}
-
-function Hintergrund({ nacht }: { nacht: boolean }) {
-  const f = nacht
-    ? {
-      berg: "#3a4a78", berg2: "#2e3a64", schnee: "#9aa8d0", eis: "#5a7aa8", eis2: "#45649a", tanne: "#1f3a3a",
-      schloss: "#8a86b8", dach: "#4a3a8a", fenster: "#ffe27a", huegel: "#2f4a4a", wolke: "#4a4a7a",
-      fels: "#5a4a5a", ebene: "#2e5a42", stamm: "#3a2a24", krone: "#21503a", hell: "#2a6448",
-      wasser: "#2a4a8a", wasser2: "#3a5a9a", fall: "#a8c8f0", sand: "#7a6a5a", sand2: "#6a5a4a", mesa: "#7a4a3a",
-      kaktus: "#2e5a3a", vulkan: "#3a2a4a", lava: "#ff6a2a", rauch: "#4a405a", wiese: "#2e4a3a", wiese2: "#28402f",
-      lila: "#3a2a54", lila2: "#2a1e40", hoehle: "#140c20", stein: "#4a3a4a", blume: "#c8a8f0",
-    }
-    : {
-      berg: "#b4c0e8", berg2: "#9aa8d8", schnee: "#f4f6ff", eis: "#c8e4f8", eis2: "#9ec8ec", tanne: "#3a6e5e",
-      schloss: "#ece6f6", dach: "#8a78c8", fenster: "#8a78c8", huegel: "#7ab47a", wolke: "#f2f4ff",
-      fels: "#9a7a6a", ebene: "#7ac46a", stamm: "#7a5236", krone: "#4e9a4e", hell: "#6ab85a",
-      wasser: "#4a90d8", wasser2: "#6ab0ec", fall: "#e8f6ff", sand: "#ecc88a", sand2: "#dcb070", mesa: "#c87a4e",
-      kaktus: "#4a9a5a", vulkan: "#8a6a8a", lava: "#ff6a3a", rauch: "#8a7a92", wiese: "#9ad47a", wiese2: "#86c468",
-      lila: "#8a74a8", lila2: "#6e5a8e", hoehle: "#3a2a4a", stein: "#8a6a6a", blume: "#ffffff",
-    };
-  return (
-    <g>
-      {/* Wolken am Himmel */}
-      <Wolke x={420} y={90} s={1.2} farbe={f.wolke} />
-      <Wolke x={1260} y={70} s={1} farbe={f.wolke} />
-
-      {/* Vulkan rechts hinten mit Rauch und Lava */}
-      <g fill={f.rauch} opacity="0.85">
-        <circle className="rs-schweben" cx="1480" cy="150" r="46" /><circle className="rs-schweben" style={{ animationDelay: "-2s" }} cx="1530" cy="90" r="56" />
-        <circle className="rs-schweben" style={{ animationDelay: "-4s" }} cx="1570" cy="30" r="64" />
-      </g>
-      <path d="M1180 470 L1430 200 L1500 200 L1600 300 L1600 470 Z" fill={f.vulkan} />
-      <path d="M1430 200 L1500 200 L1486 214 L1444 214 Z" fill={f.lava} />
-      <path d="M1460 214 L1440 290 L1452 280 L1430 380 M1478 214 L1500 300 L1490 296 L1510 360" stroke={f.lava} strokeWidth="7" fill="none" opacity="0.9" strokeLinejoin="round" />
-
-      {/* Schneeberge links */}
-      <path d="M0 470 L0 200 L150 70 L260 170 L330 130 L480 300 L560 470 Z" fill={f.berg} />
-      <path d="M150 70 L200 116 L176 112 L160 140 L138 114 L112 130 Z M330 130 L370 176 L344 170 L326 190 L306 160 Z" fill={f.schnee} />
-      <path d="M380 470 L470 250 L560 330 L640 470 Z" fill={f.berg2} />
-      <path d="M470 250 L500 280 L480 282 L462 270 Z" fill={f.schnee} />
-
-      {/* Schloss auf dem Wolkenhügel */}
-      <ellipse cx="860" cy="410" rx="230" ry="80" fill={f.huegel} />
-      <g fill={f.schloss}>
-        <rect x="800" y="260" width="120" height="110" />
-        <rect x="770" y="300" width="34" height="80" /><rect x="916" y="300" width="34" height="80" />
-        <rect x="842" y="190" width="36" height="90" />
-      </g>
-      <g fill={f.dach}>
-        <path d="M842 190 L860 130 L878 190 Z" /><path d="M770 300 L787 256 L804 300 Z" /><path d="M916 300 L933 256 L950 300 Z" />
-        <path d="M800 260 L812 228 L824 260 Z M896 260 L908 228 L920 260 Z" />
-      </g>
-      <g fill={f.fenster} className={nacht ? "rs-stern" : undefined}>
-        <rect x="854" y="210" width="12" height="18" rx="6" /><rect x="820" y="300" width="10" height="16" rx="5" /><rect x="890" y="300" width="10" height="16" rx="5" />
-        <rect x="782" y="320" width="9" height="14" rx="4" /><rect x="929" y="320" width="9" height="14" rx="4" />
-      </g>
-      <Wolke x={690} y={410} s={1.3} farbe={f.wolke} />
-      <Wolke x={1040} y={420} s={1.2} farbe={f.wolke} />
-
-      {/* Wüste rechts: Sand, Felsnadeln, Bogen, Kakteen */}
-      <path d="M980 470 Q1200 420 1400 450 Q1500 460 1600 450 L1600 640 L980 640 Z" fill={f.sand} />
-      <path d="M1000 560 Q1250 520 1600 560 L1600 640 L1000 640 Z" fill={f.sand2} />
-      <path d="M1180 470 L1196 330 L1230 320 L1246 470 Z M1240 470 L1256 380 L1282 384 L1290 470 Z" fill={f.mesa} />
-      <path d="M1370 520 Q1374 440 1440 436 Q1506 440 1510 520 L1484 520 Q1480 472 1440 470 Q1400 472 1396 520 Z" fill={f.mesa} />
-      <Kaktus x={1140} y={560} s={1} farbe={f.kaktus} />
-      <Kaktus x={1540} y={600} s={0.9} farbe={f.kaktus} />
-
-      {/* Gletscher und Eisklippen links mit Tannen */}
-      <path d="M0 440 L380 460 L420 640 L0 660 Z" fill={f.eis} />
-      <g stroke={f.eis2} strokeWidth="6">
-        <path d="M60 470 L50 640 M130 466 L124 650 M200 470 L196 650 M270 470 L268 648 M340 466 L350 640" />
-      </g>
-      <path d="M0 440 L380 460 L384 480 L0 462 Z" fill={f.schnee} />
-      <Tanne x={90} y={446} s={1.1} farbe={f.tanne} /><Tanne x={170} y={452} s={0.9} farbe={f.tanne} />
-      <Tanne x={300} y={458} s={1} farbe={f.tanne} />
-
-      {/* Hochebene mit Klippe, Bäumen und Wasserfall */}
-      <path d="M420 480 Q600 440 820 470 Q900 476 980 500 L990 600 L420 610 Z" fill={f.fels} />
-      <path d="M420 480 Q600 440 820 470 Q900 476 980 500 L976 520 Q900 496 820 492 Q600 466 420 500 Z" fill={f.ebene} />
-      <Baum x={520} y={470} s={1.1} f={f} /><Baum x={640} y={456} s={1.3} f={f} /><Baum x={760} y={462} s={1} f={f} />
-      <path d="M880 482 L930 486 L930 640 L880 640 Z" fill={f.fall} opacity="0.9" />
-      <path d="M892 490 L892 630 M910 492 L912 630" stroke={nacht ? "#c8dcff" : "#ffffff"} strokeWidth="3" className="rs-stern" />
-
-      {/* Wiese, See unter dem Wasserfall, kleiner See links */}
-      <path d="M0 600 Q300 580 640 600 Q1000 614 1600 590 L1600 900 L0 900 Z" fill={f.wiese} />
-      <ellipse cx="900" cy="640" rx="190" ry="30" fill={f.wasser} />
-      <ellipse cx="900" cy="636" rx="120" ry="14" fill={f.wasser2} opacity="0.7" />
-      <path d="M0 640 Q160 630 320 650 Q300 700 180 712 Q80 716 0 708 Z" fill={f.wasser} />
-      <path d="M0 760 Q400 744 800 770 Q1200 790 1600 754 L1600 900 L0 900 Z" fill={f.wiese2} />
-      <g fill={f.stein}>
-        <ellipse cx="560" cy="700" rx="28" ry="14" /><ellipse cx="1180" cy="690" rx="24" ry="12" /><ellipse cx="760" cy="830" rx="20" ry="10" />
-      </g>
-
-      {/* lila Felsen mit Höhle rechts vorne */}
-      <path d="M1260 900 Q1270 700 1400 650 Q1530 610 1600 640 L1600 900 Z" fill={f.lila} />
-      <path d="M1400 780 Q1410 700 1470 696 Q1530 700 1540 780 Z" fill={f.hoehle} />
-      <path d="M1300 900 Q1320 820 1400 800 L1460 900 Z" fill={f.lila2} />
-
-      <g fill={f.blume}>
-        {[[380, 830], [560, 860], [880, 840], [1060, 870], [640, 800], [300, 880], [1000, 760]].map(([x, y], i) => (
-          <g key={i}><circle cx={x} cy={y} r="5" /><circle cx={x} cy={y} r="2" fill="#ffd34a" /></g>
-        ))}
-      </g>
-    </g>
-  );
-}
-
-function Vordergrund({ nacht }: { nacht: boolean }) {
-  return (
-    <g>
-      <Kristall x={1480} y={900} s={1.4} farbe={nacht ? "#c08aff" : "#b48af0"} nacht={nacht} />
-      <Kristall x={1380} y={905} s={0.9} farbe={nacht ? "#c08aff" : "#c8a0f8"} nacht={nacht} />
-      <g stroke={nacht ? "#2a4a3a" : "#5a9a4a"} strokeWidth="5" fill="none" strokeLinecap="round">
-        <path d="M60 900 Q54 870 40 856 M70 900 Q72 866 84 850 M50 900 Q40 884 24 878" />
-        <path d="M680 900 Q674 872 662 862 M690 900 Q694 870 706 858" />
-      </g>
-    </g>
-  );
-}
 
 const Irrlicht = () => (
   <g>
@@ -458,8 +292,7 @@ const Himmelswal = () => (
 export const FANTASIE_SVG: SvgSzene = {
   himmel: { tag: ["#7ab4ec", "#d4e8fb"], nacht: ["#0e1638", "#2e2a5e"] },
   bogen: { rand: 430, scheitel: 110 },
-  Hintergrund,
-  Vordergrund,
+  bild: { tag: "/ruhesafari/fantasie-tag.webp", nacht: "/ruhesafari/fantasie-nacht.webp" },
   wolke: "#7a7090",
   tiere: {
     irrlicht: Irrlicht, fee: Fee, pilzwichtel: Pilzwichtel, mondhase: Mondhase, kristallschnecke: Kristallschnecke,

@@ -12,8 +12,10 @@ export interface SvgSzene {
   himmel: { tag: [string, string]; nacht: [string, string] };
   /** wo Sonne und Mond laufen: Höhe am Rand und im Scheitel */
   bogen: { rand: number; scheitel: number };
-  /** Land, Wasser, Bäume — hinter den Tieren */
-  Hintergrund: FC<{ nacht: boolean }>;
+  /** Land, Wasser, Bäume — hinter den Tieren (oder `bild`) */
+  Hintergrund?: FC<{ nacht: boolean }>;
+  /** gerendertes Landschaftsbild mit durchsichtigem Himmel (public/…), statt Hintergrund */
+  bild?: { tag: string; nacht: string };
   /** vor den Tieren (Grasbüschel, Korallen) */
   Vordergrund?: FC<{ nacht: boolean }>;
   /** unter Wasser: kein Himmel, die Zeit zeigt ein Lichtfleck an der Oberfläche, Lärm trübt das Wasser */

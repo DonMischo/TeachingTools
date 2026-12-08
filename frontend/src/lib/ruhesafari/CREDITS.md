@@ -16,6 +16,8 @@
 
 - Fantasie-Hintergrund: Aufbau (Schneeberge, Gletscher, Schloss, Wasserfall, Wüste,
   Vulkan, Kristallhöhle) nach einer Bildvorlage, die die Lehrkraft am 2026-12-08
-  geliefert hat; vereinfacht und als eigener Code neu gezeichnet, keine Pixel übernommen.
+  geliefert hat. Eigene 3D-Szene in Blender 5.3 (EEVEE), aus Code aufgebaut, als Tag-
+  und Nachtbild mit durchsichtigem Himmel gerendert: `public/ruhesafari/fantasie-*.webp`.
+  Keine fremden Modelle oder Texturen, keine Pixel aus der Vorlage.
 
 Wer etwas Fremdes hinzufügt (Bild, Ton), trägt hier Quelle, Urheber und Lizenz ein.

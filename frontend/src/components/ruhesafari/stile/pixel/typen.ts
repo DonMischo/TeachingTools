@@ -14,7 +14,9 @@ export interface PixelSzene {
   himmel: { tag: [string, string]; nacht: [string, string] };
   bogen: { rand: number; scheitel: number };
   /** zeichnet Land, Bäume usw. auf die 160 × 90 Fläche */
-  hintergrund: (ctx: CanvasRenderingContext2D, nacht: boolean) => void;
+  hintergrund?: (ctx: CanvasRenderingContext2D, nacht: boolean) => void;
+  /** gerendertes Landschaftsbild (durchsichtiger Himmel), wird auf 160 × 90 verkleinert */
+  bild?: { tag: string; nacht: string };
   vordergrund?: (ctx: CanvasRenderingContext2D, nacht: boolean) => void;
   /** unter Wasser: Lichtfleck an der Oberfläche statt Sonne, trübes Wasser statt Wolken */
   unterWasser?: boolean;

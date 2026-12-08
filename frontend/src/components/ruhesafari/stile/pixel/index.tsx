@@ -32,6 +32,18 @@ const SAETZE: Record<string, PixelSzene> = {
 // ── Sprites vorbereiten ────────────────────────────────────────────────────
 
 const spriteCache = new Map<string, HTMLCanvasElement>();
+const bildCache = new Map<string, HTMLImageElement>();
+
+/** Gerendertes Landschaftsbild laden; null, solange es noch lädt. */
+function ladeBild(src: string): HTMLImageElement | null {
+  let b = bildCache.get(src);
+  if (!b) {
+    b = new Image();
+    b.src = src;
+    bildCache.set(src, b);
+  }
+  return b.complete && b.naturalWidth > 0 ? b : null;
+}
 
 export function spriteMasse(zeilen: string[]) {
   return { b: Math.max(...zeilen.map(z => z.length)), h: zeilen.length };
@@ -156,10 +168,20 @@ function PixelBuehne(props: BuehnenProps) {
         const bild = document.createElement("canvas");
         bild.width = PB;
         bild.height = PH;
-        satz.hintergrund(bild.getContext("2d")!, nacht);
-        land = { key, bild };
+        const bctx = bild.getContext("2d")!;
+        let fertig = true;
+        if (satz.bild) {
+          const vorlage = ladeBild(nacht ? satz.bild.nacht : satz.bild.tag);
+          if (vorlage) {
+            bctx.imageSmoothingEnabled = true;
+            bctx.imageSmoothingQuality = "high";
+            bctx.drawImage(vorlage, 0, 0, PB, PH);
+          } else fertig = false;
+        } else satz.hintergrund?.(bctx, nacht);
+        if (fertig) land = { key, bild };
+        else ctx.drawImage(bild, 0, 0);
       }
-      ctx.drawImage(land.bild, 0, 0);
+      if (land) ctx.drawImage(land.bild, 0, 0);
 
       // Tiere, hinten zuerst
       const nachTier = new Map(szene.tiere.map(x => [x.id, x]));
