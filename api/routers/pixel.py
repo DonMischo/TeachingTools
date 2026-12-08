@@ -11,6 +11,7 @@ Namen und Stimmen gezeigt.
 """
 import re
 import json
+import httpx
 from datetime import datetime, timezone
 from typing import Union
 
@@ -610,3 +611,44 @@ def abstimmen(code: str, cid: int, body: StimmeIn, db: Session = Depends(get_db)
         db.add(PixelStimme(challenge_id=c.id, einreichung_id=e.id, **wer))
     db.commit()
     return _challenge_out(db, c, s, False)
+
+
+# ---- Paletten von Lospec über den Server (Schulfilter sperren lospec.com im Browser manchmal)
+
+LOSPEC_NAME = re.compile(r"^[a-z0-9][a-z0-9-]{0,79}$")
+_lospec_cache: dict[str, dict] = {}
+
+
+@router.get("/lospec/{kennung}")
+def lospec_konto(kennung: str, u=Depends(get_current_user)):
+    return _lospec(kennung)
+
+
+@router.get("/sitzung/{code}/lospec/{kennung}")
+def lospec_sitzung(code: str, kennung: str, db: Session = Depends(get_db), s: Spieler = Depends(get_player)):
+    _sitzung(code, db)
+    return _lospec(kennung)
+
+
+def _lospec(kennung: str) -> dict:
+    """Farben einer Lospec-Palette: nur Name und Hex-Farben, im Speicher gemerkt."""
+    if not LOSPEC_NAME.match(kennung):
+        raise HTTPException(400, "Ungültiger Name")
+    if kennung not in _lospec_cache:
+        try:
+            r = httpx.get(f"https://lospec.com/palette-list/{kennung}.json", timeout=8)
+        except httpx.HTTPError:
+            raise HTTPException(502, "Lospec ist gerade nicht erreichbar.")
+        if r.status_code == 404:
+            raise HTTPException(404, "Diese Palette gibt es bei Lospec nicht.")
+        try:
+            j = r.json()
+            farben = [c for c in j.get("colors", []) if isinstance(c, str) and re.fullmatch(r"[0-9a-fA-F]{6}", c)][:255]
+        except (ValueError, AttributeError):
+            farben = []
+        if r.status_code != 200 or not farben:
+            raise HTTPException(502, "Lospec hat keine Palette geliefert.")
+        if len(_lospec_cache) > 500:
+            _lospec_cache.clear()
+        _lospec_cache[kennung] = {"name": str(j.get("name") or kennung)[:60], "colors": farben}
+    return _lospec_cache[kennung]

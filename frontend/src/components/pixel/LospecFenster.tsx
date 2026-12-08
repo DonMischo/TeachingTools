@@ -1,13 +1,13 @@
 "use client";
 /**
- * Pixel-Studio: Palette von Lospec (lospec.com, Sammlung freier Pixelart-Paletten) per Name laden.
+ * Pixel-Studio: Paletten von Lospec (lospec.com, Sammlung freier Pixelart-Paletten). Die beliebten sind fest
+ * eingebaut (gehen ohne Netz und hinter Schulfiltern); andere holt unser Server per Name, notfalls der Browser.
  * Gesendet wird nur der Name der Palette.
  */
 import { useState } from "react";
+import { api, type MausZugang } from "@/lib/api";
+import { LOSPEC_PALETTEN } from "@/lib/pixel/lospecPaletten";
 import { Fenster } from "./Dialog";
-
-/** bekannte Paletten (nur Namen; die Farben kommen von Lospec) */
-export const BELIEBTE_PALETTEN = ["pico-8", "sweetie-16", "endesga-32", "resurrect-64", "aap-64", "dawnbringer-16", "dawnbringer-32", "nyx8", "slso8", "oil-6", "ammo-8", "kirokaze-gameboy", "2bit-demichrome", "endesga-64", "lost-century", "apollo", "journey", "na16"];
 
 /** Eingabe → Lospec-Kennung: »Endesga 32« → »endesga-32«; ein eingefügter Link wird auf die Kennung gekürzt */
 export function lospecKennung(eingabe: string): string {
@@ -23,19 +23,21 @@ export function lospecFarben(j: unknown): { name: string; farben: string[] } | n
   return farben.length ? { name: typeof o.name === "string" ? o.name.slice(0, 60) : "Lospec", farben } : null;
 }
 
-export function LospecFenster({ schliessen, ersetzen, anhaengen }: { schliessen: () => void; ersetzen: (farben: string[]) => void; anhaengen: (farben: string[]) => void }) {
+export function LospecFenster({ zugang, schliessen, ersetzen, anhaengen }: { zugang?: MausZugang; schliessen: () => void; ersetzen: (farben: string[]) => void; anhaengen: (farben: string[]) => void }) {
   const [eingabe, setEingabe] = useState("");
   const [lage, setLage] = useState<"leer" | "laedt" | "fehler">("leer");
   const [pal, setPal] = useState<{ name: string; farben: string[] } | null>(null);
   const holen = async (name: string) => {
     const k = lospecKennung(name);
     if (!k) return;
-    setEingabe(k); setLage("laedt"); setPal(null);
-    try {
-      const r = await fetch(`https://lospec.com/palette-list/${encodeURIComponent(k)}.json`);
-      const p = r.ok ? lospecFarben(await r.json()) : null;
-      setPal(p); setLage(p ? "leer" : "fehler");
-    } catch { setLage("fehler"); }
+    setEingabe(k); setPal(null);
+    const fest = LOSPEC_PALETTEN.find(p => p.id === k);
+    if (fest) { setPal({ name: fest.name, farben: fest.farben }); setLage("leer"); return; }
+    setLage("laedt");
+    // erst über unseren Server, dann direkt (falls der Server kein Netz hat)
+    let p = await api.pixel.lospec(k, zugang).then(lospecFarben).catch(() => null);
+    if (!p) p = await fetch(`https://lospec.com/palette-list/${encodeURIComponent(k)}.json`).then(r => (r.ok ? r.json() : null)).then(lospecFarben).catch(() => null);
+    setPal(p); setLage(p ? "leer" : "fehler");
   };
   return (
     <Fenster titel="🌐 Palette von Lospec" breite="max-w-lg" schliessen={schliessen}>
@@ -44,11 +46,15 @@ export function LospecFenster({ schliessen, ersetzen, anhaengen }: { schliessen:
         <input className="input flex-1" value={eingabe} placeholder="pico-8" aria-label="Name der Palette" onChange={e => setEingabe(e.target.value)} />
         <button className="btn-primary" disabled={lage === "laedt"}>Laden</button>
       </form>
-      <div className="flex flex-wrap gap-1">
-        {BELIEBTE_PALETTEN.map(n => <button key={n} className="chip text-xs py-0" onClick={() => holen(n)}>{n}</button>)}
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-1 max-h-56 overflow-y-auto pr-1">
+        {LOSPEC_PALETTEN.map(p => (
+          <button key={p.id} className={`chip text-xs py-0.5 flex-col items-start gap-0.5 ${eingabe === p.id ? "chip-on" : ""}`} title={p.autor ? `von ${p.autor}` : undefined} onClick={() => holen(p.id)}>
+            <span>{p.name} <span className="text-muted">({p.farben.length})</span></span>
+            <span className="flex h-2 w-full overflow-hidden rounded-sm">{p.farben.slice(0, 32).map((c, i) => <span key={i} className="flex-1" style={{ background: c }} />)}</span>
+          </button>))}
       </div>
       {lage === "laedt" && <p className="text-sm text-muted">lädt …</p>}
-      {lage === "fehler" && <p className="text-sm text-bad">Diese Palette gibt es bei Lospec nicht (oder Lospec ist nicht erreichbar).</p>}
+      {lage === "fehler" && <p className="text-sm text-bad">Diese Palette gibt es bei Lospec nicht, oder Lospec ist von hier aus nicht erreichbar. Die eingebauten Paletten oben gehen immer.</p>}
       {pal && <>
         <p className="text-sm font-bold">{pal.name} · {pal.farben.length} Farben</p>
         <div className="flex flex-wrap gap-0.5">{pal.farben.map((c, i) => <span key={i} title={c} className="w-5 h-5 rounded-sm border border-line" style={{ background: c }} />)}</div>

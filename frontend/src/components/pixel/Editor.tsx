@@ -1119,7 +1119,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       {karteOffen && <KartenFenster p={p} ver={ver} bild={bildOk} name={name} nurLesen={nurLesen} merke={merke} neu={neu} schliessen={() => setKarteOffen(false)}
         neuesProjekt={(n, q) => kopieren(n, zuDaten(q)).catch(e => setFehler(meldung(e)))} />}
       {exportOffen && <ExportFenster p={p} name={name} bild={bildOk} melde={melde} schliessen={() => setExportOffen(false)} />}
-      {lospecOffen && <LospecFenster schliessen={() => setLospecOffen(false)} ersetzen={paletteLaden}
+      {lospecOffen && <LospecFenster zugang={zugang} schliessen={() => setLospecOffen(false)} ersetzen={paletteLaden}
         anhaengen={farben => aendern(() => { const q = pRef.current; q.palette.push(...farben.filter(c => !q.palette.includes(c)).slice(0, MAX_FARBEN - q.palette.length)); })} />}
       {zeitraffer && <ZeitrafferFenster daten={zeitraffer} name={name} schliessen={() => setZeitraffer(null)} />}
       <input ref={referenzEingabe} type="file" accept="image/*" hidden aria-label="Referenzbild laden" onChange={e => {

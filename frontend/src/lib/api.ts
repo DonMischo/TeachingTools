@@ -2132,6 +2132,8 @@ export const api = {
     vorschlagen: (projektId: number, z: MausZugang) =>
       apiFetch<PixelVorschlagKurz>(pixelPfad(z, "vorschlaege"), { method: "POST", body: JSON.stringify({ projekt_id: projektId }), ...pixelKopf(z) }),
     meineVorschlaege: (z: MausZugang) => apiFetch<PixelVorschlagKurz[]>(pixelPfad(z, "vorschlaege"), pixelKopf(z)),
+    /** Lospec-Palette über unseren Server (falls ein Filter lospec.com im Browser sperrt) */
+    lospec: (kennung: string, z?: MausZugang) => apiFetch<{ name: string; colors: string[] }>(pixelPfad(z, `lospec/${encodeURIComponent(kennung)}`), pixelKopf(z)),
     // Klassen-Challenges einer Sitzung (Lehrkraft ohne Token: Cookie)
     challenges: (z: MausZugang) => apiFetch<PixelChallenge[]>(pixelPfad(z, "challenges"), pixelKopf(z)),
     challengeNeu: (z: MausZugang, body: { thema: string; breite: number; hoehe: number; max_farben: number; palette: string[] | null }) =>

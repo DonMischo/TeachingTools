@@ -294,3 +294,29 @@ def test_challenge_farben(client, teacher_token):
     assert client.post(url, json={"projekt_id": fremd}, headers=auth(mia)).status_code == 400
     assert client.post(url, json={"projekt_id": gut}, headers=auth(mia)).status_code == 200
     assert client.delete(url, headers=auth(mia)).json()["eingereicht"] is False
+
+
+def test_lospec_ueber_den_server(client, teacher_token, monkeypatch):
+    import httpx
+    from api.routers import pixel
+
+    class Antwort:
+        def __init__(self, code, j):
+            self.status_code, self._j = code, j
+
+        def json(self):
+            return self._j
+
+    def holen(url, timeout):
+        if "fehlt" in url:
+            return Antwort(404, {})
+        return Antwort(200, {"name": "Testpalette", "colors": ["000000", "FFFFFF", "kaputt"]})
+
+    monkeypatch.setattr(httpx, "get", holen)
+    pixel._lospec_cache.clear()
+    r = client.get("/api/pixel/lospec/test-4", headers=auth(teacher_token))
+    assert r.status_code == 200 and r.json() == {"name": "Testpalette", "colors": ["000000", "FFFFFF"]}
+    assert client.get("/api/pixel/lospec/fehlt", headers=auth(teacher_token)).status_code == 404
+    assert client.get("/api/pixel/lospec/Böse..", headers=auth(teacher_token)).status_code == 400
+    client.cookies.clear()
+    assert client.get("/api/pixel/lospec/test-4").status_code == 401
