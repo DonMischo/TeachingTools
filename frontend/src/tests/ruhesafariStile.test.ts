@@ -60,6 +60,22 @@ describe("Ruhe-Safari: Szenen und Stile", () => {
       expect(existsSync(`public/ruhesafari/${d}`), d).toBe(true);
   });
 
+  it("kleine Wesen haben einen eigenen Bühnenbogen, verkleinert wird nie", async () => {
+    const { existsSync } = await import("node:fs");
+    const { bogenPixel, figurFuer } = await import("@/components/ruhesafari/stile/kreatur");
+    for (const k of KREATUREN) {
+      if (k.buehne != null) {
+        expect(k.buehne, k.id).toBeLessThan(1);
+        expect(existsSync(`public/pixel/kreaturen/buehne/${k.id}.png`), k.id).toBe(true);
+      }
+    }
+    expect(KREATUREN.find(k => k.id === "irrlicht")!.buehne).toBeLessThan(0.5);
+    const f = figurFuer("drache")!;
+    expect(bogenPixel(f, f.mass * 0.3)).toBe(1);
+    expect(bogenPixel(f, f.mass * 1.5)).toBe(1);
+    expect(bogenPixel(f, f.mass * 2.2)).toBe(2);
+  });
+
   it("Fantasie: alle Wesen als Bogen, nach Größe gestaffelt", () => {
     const fantasie = SZENEN.find(s => s.id === "fantasie")!;
     const boegen = PIXEL_SAETZE.fantasie.boegen ?? {};

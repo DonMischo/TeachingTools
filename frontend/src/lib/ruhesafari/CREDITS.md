@@ -36,7 +36,7 @@
 - Fantasie-Eigenerfindungen (Greif, Pilzwichtel, Kristallschnecke, Feendrache,
   Laternenfrosch, Wolkenschaf, Moosling, Elwedritsche, Gartenschildkröte, Sternenhirsch,
   Himmelswal): eigene Bögen im gleichen Stil, aus Formteilen gezeichnet mit
-  `scripts/ruhesafari/kreaturen_zeichnen.py`. Größen aller Bögen:
-  `scripts/ruhesafari/kreaturen_masse.py`.
+  `scripts/ruhesafari/kreaturen_zeichnen.py`. Größen aller Bögen und die kleinen Bühnenbögen
+  (`public/pixel/kreaturen/buehne/`): `scripts/ruhesafari/kreaturen_masse.py`.
 
 Wer etwas Fremdes hinzufügt (Bild, Ton), trägt hier Quelle, Urheber und Lizenz ein.

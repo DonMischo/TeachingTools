@@ -19,6 +19,8 @@ export function kreaturFigur(k: Kreatur) {
     fuss: k.fuss,
     mass: k.mass,
     fliegt: !!k.fliegt,
+    buehne: k.buehne,
+    buehneFuss: k.buehneFuss ?? k.fuss,
     animationen: {
       huepfen: reihe(1, ZEILEN_MS[1], schweben),
       sitzen: reihe(0, ZEILEN_MS[0], schweben),
@@ -47,12 +49,13 @@ export function kreaturBildJetzt(f: KreaturFigur, alterMs: number, versatz: numb
 }
 
 /**
- * Wie viele Bildschirmpixel ein Bogenpixel bekommt, damit die Figur hoch Bildschirmpixel misst:
- * ganzzahlig beim Vergrößern, 1/n beim Verkleinern – so bleibt das Pixelraster gleichmäßig.
+ * Wie viele Bildschirmpixel ein Bogenpixel bekommt, damit die Figur etwa hoch Bildschirmpixel misst.
+ * Nie verkleinern (dafür gibt es kleine Bühnenbögen), vergrößern nur ganzzahlig und erst,
+ * wenn es fast das Doppelte sein soll – sonst wäre ein Einhorn so groß wie der Drache.
  */
 export function bogenPixel(f: KreaturFigur, hoch: number) {
   const p = hoch / f.mass;
-  return p >= 1 ? Math.round(p) : 1 / Math.max(1, Math.round(1 / p));
+  return p < 1.75 ? 1 : Math.round(p);
 }
 
 /** Bewegtes Fabelwesen im 100 × 100-Kasten des Vektor-Stils (Fußpunkt 50 | 100, Figur 100 hoch). */

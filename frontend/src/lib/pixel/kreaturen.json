@@ -24,7 +24,9 @@
    "info": "Wichtel sind kleine Hausgeister aus Sagen im ganzen deutschsprachigen Raum.",
    "fuss": 61,
    "groesse": 0.09,
-   "mass": 55
+   "mass": 55,
+   "buehne": 0.42,
+   "buehneFuss": 61
   },
   {
    "id": "keimling",
@@ -34,7 +36,9 @@
    "info": "Ausgedacht: Ein Keimling wächst nur dort, wo es lange still ist.",
    "fuss": 61,
    "groesse": 0.06,
-   "mass": 50
+   "mass": 50,
+   "buehne": 0.308,
+   "buehneFuss": 61
   },
   {
    "id": "irrlicht",
@@ -45,7 +49,9 @@
    "fuss": 61,
    "fliegt": true,
    "groesse": 0.05,
-   "mass": 37
+   "mass": 37,
+   "buehne": 0.347,
+   "buehneFuss": 61
   },
   {
    "id": "fee",
@@ -56,7 +62,9 @@
    "fuss": 61,
    "fliegt": true,
    "groesse": 0.07,
-   "mass": 46
+   "mass": 46,
+   "buehne": 0.39,
+   "buehneFuss": 61
   },
   {
    "id": "pixie",
@@ -67,7 +75,9 @@
    "fuss": 61,
    "fliegt": true,
    "groesse": 0.06,
-   "mass": 50
+   "mass": 50,
+   "buehne": 0.308,
+   "buehneFuss": 61
   },
   {
    "id": "heinzelmaennchen",
@@ -77,7 +87,9 @@
    "info": "Die Kölner Heinzelmännchen erledigten nachts heimlich die Arbeit der Leute.",
    "fuss": 61,
    "groesse": 0.09,
-   "mass": 53
+   "mass": 53,
+   "buehne": 0.436,
+   "buehneFuss": 61
   },
   {
    "id": "brownie",
@@ -87,7 +99,9 @@
    "info": "Ein schottischer Hausgeist, der nachts putzt – Lohn: eine Schale Milch.",
    "fuss": 61,
    "groesse": 0.1,
-   "mass": 56
+   "mass": 56,
+   "buehne": 0.458,
+   "buehneFuss": 61
   },
   {
    "id": "leprechaun",
@@ -97,7 +111,9 @@
    "info": "Der irische Schuster-Kobold versteckt seinen Goldtopf am Ende des Regenbogens.",
    "fuss": 61,
    "groesse": 0.1,
-   "mass": 53
+   "mass": 53,
+   "buehne": 0.484,
+   "buehneFuss": 61
   },
   {
    "id": "blaetterwicht",
@@ -107,7 +123,9 @@
    "info": "Ausgedacht: Er sieht aus wie ein Laubhaufen, bis er sich bewegt.",
    "fuss": 61,
    "groesse": 0.1,
-   "mass": 57
+   "mass": 57,
+   "buehne": 0.45,
+   "buehneFuss": 61
   },
   {
    "id": "dryade",
@@ -117,7 +135,9 @@
    "info": "In griechischen Sagen lebt in jedem Baum eine Dryade.",
    "fuss": 61,
    "groesse": 0.2,
-   "mass": 57
+   "mass": 57,
+   "buehne": 0.9,
+   "buehneFuss": 61
   },
   {
    "id": "hirschdryade",
@@ -157,7 +177,9 @@
    "info": "Goblins sind freche Unholde aus englischen Volksmärchen.",
    "fuss": 61,
    "groesse": 0.12,
-   "mass": 46
+   "mass": 46,
+   "buehne": 0.669,
+   "buehneFuss": 61
   },
   {
    "id": "faun",
@@ -167,7 +189,9 @@
    "info": "Der Faun mit Bocksbeinen ist ein Waldgeist aus der römischen Sage.",
    "fuss": 61,
    "groesse": 0.2,
-   "mass": 57
+   "mass": 57,
+   "buehne": 0.9,
+   "buehneFuss": 61
   },
   {
    "id": "eulenbaer",
@@ -187,7 +211,9 @@
    "info": "Menehune sind kleine Baumeister aus Sagen von Hawaii, die nur nachts arbeiten.",
    "fuss": 61,
    "groesse": 0.1,
-   "mass": 50
+   "mass": 50,
+   "buehne": 0.513,
+   "buehneFuss": 61
   },
   {
    "id": "alraune",
@@ -197,7 +223,9 @@
    "info": "Die Alraune ist eine echte Pflanze; ihre Wurzel sieht aus wie ein kleiner Mensch.",
    "fuss": 61,
    "groesse": 0.08,
-   "mass": 61
+   "mass": 61,
+   "buehne": 0.336,
+   "buehneFuss": 61
   },
   {
    "id": "zentaur",
@@ -237,7 +265,9 @@
    "info": "Der Hobgoblin ist der größere, meist gutmütige Vetter des Goblins.",
    "fuss": 61,
    "groesse": 0.16,
-   "mass": 56
+   "mass": 56,
+   "buehne": 0.733,
+   "buehneFuss": 61
   },
   {
    "id": "kitsune",
@@ -247,7 +277,9 @@
    "info": "In Japan bekommt ein Fuchs alle hundert Jahre einen weiteren Schwanz – bis zu neun.",
    "fuss": 61,
    "groesse": 0.14,
-   "mass": 52
+   "mass": 52,
+   "buehne": 0.691,
+   "buehneFuss": 61
   },
   {
    "id": "einhorn",
@@ -278,7 +310,9 @@
    "fuss": 61,
    "fliegt": true,
    "groesse": 0.07,
-   "mass": 48
+   "mass": 48,
+   "buehne": 0.374,
+   "buehneFuss": 61
   },
   {
    "id": "mondhase",
@@ -288,7 +322,9 @@
    "info": "In Ostasien erzählt man, im Mondgesicht sei ein Hase zu sehen, der Reiskuchen stampft.",
    "fuss": 61,
    "groesse": 0.09,
-   "mass": 58
+   "mass": 58,
+   "buehne": 0.398,
+   "buehneFuss": 61
   },
   {
    "id": "sylphe",
@@ -299,7 +335,9 @@
    "fuss": 61,
    "fliegt": true,
    "groesse": 0.1,
-   "mass": 53
+   "mass": 53,
+   "buehne": 0.484,
+   "buehneFuss": 61
   },
   {
    "id": "windgeist",
@@ -310,7 +348,9 @@
    "fuss": 61,
    "fliegt": true,
    "groesse": 0.1,
-   "mass": 49
+   "mass": 49,
+   "buehne": 0.523,
+   "buehneFuss": 61
   },
   {
    "id": "engel",
@@ -386,7 +426,9 @@
    "fuss": 61,
    "fliegt": true,
    "groesse": 0.18,
-   "mass": 59
+   "mass": 59,
+   "buehne": 0.783,
+   "buehneFuss": 62
   },
   {
    "id": "fenghuang",
@@ -418,7 +460,9 @@
    "info": "Zwerge schmieden in nordischen Sagen Schätze tief im Berg.",
    "fuss": 61,
    "groesse": 0.14,
-   "mass": 51
+   "mass": 51,
+   "buehne": 0.704,
+   "buehneFuss": 61
   },
   {
    "id": "erdgeist",
@@ -428,7 +472,9 @@
    "info": "Ein Erdelementar aus Fels und Moos.",
    "fuss": 61,
    "groesse": 0.12,
-   "mass": 50
+   "mass": 50,
+   "buehne": 0.616,
+   "buehneFuss": 61
   },
   {
    "id": "feuergeist",
@@ -438,7 +484,9 @@
    "info": "Ein Feuerelementar; Paracelsus nannte Feuergeister »Salamander«.",
    "fuss": 61,
    "groesse": 0.14,
-   "mass": 59
+   "mass": 59,
+   "buehne": 0.609,
+   "buehneFuss": 61
   },
   {
    "id": "wasserspeier",
@@ -449,7 +497,9 @@
    "fuss": 61,
    "fliegt": true,
    "groesse": 0.13,
-   "mass": 52
+   "mass": 52,
+   "buehne": 0.641,
+   "buehneFuss": 61
   },
   {
    "id": "ork",
@@ -490,7 +540,9 @@
    "fuss": 61,
    "fliegt": true,
    "groesse": 0.13,
-   "mass": 51
+   "mass": 51,
+   "buehne": 0.654,
+   "buehneFuss": 61
   },
   {
    "id": "milchdrache",
@@ -573,7 +625,9 @@
    "info": "Japanischer Wassergeist mit einer Wasserschale auf dem Kopf – verbeugt er sich, verliert er seine Kraft.",
    "fuss": 61,
    "groesse": 0.1,
-   "mass": 48
+   "mass": 48,
+   "buehne": 0.534,
+   "buehneFuss": 61
   },
   {
    "id": "shellycoat",
@@ -583,7 +637,9 @@
    "info": "Ein schottischer Bachgeist, dessen Muschelmantel bei jedem Schritt klappert.",
    "fuss": 61,
    "groesse": 0.13,
-   "mass": 41
+   "mass": 41,
+   "buehne": 0.813,
+   "buehneFuss": 61
   },
   {
    "id": "asrai",
@@ -593,7 +649,9 @@
    "info": "Englische Wasserfeen, die im Sonnenlicht zu Wasser zerfließen.",
    "fuss": 61,
    "groesse": 0.12,
-   "mass": 55
+   "mass": 55,
+   "buehne": 0.56,
+   "buehneFuss": 61
   },
   {
    "id": "wassergeist",
@@ -603,7 +661,9 @@
    "info": "Ein Wasserelementar; Paracelsus nannte Wassergeister »Undinen«.",
    "fuss": 61,
    "groesse": 0.14,
-   "mass": 60
+   "mass": 60,
+   "buehne": 0.599,
+   "buehneFuss": 61
   },
   {
    "id": "selkie",
@@ -613,7 +673,9 @@
    "info": "Selkies sind Robben, die an Land ihr Fell ablegen – eine Sage von den schottischen Inseln.",
    "fuss": 61,
    "groesse": 0.16,
-   "mass": 57
+   "mass": 57,
+   "buehne": 0.72,
+   "buehneFuss": 61
   },
   {
    "id": "jiaoren",
@@ -623,7 +685,9 @@
    "info": "Chinesische Meerleute, deren Tränen zu Perlen werden.",
    "fuss": 61,
    "groesse": 0.18,
-   "mass": 58
+   "mass": 58,
+   "buehne": 0.796,
+   "buehneFuss": 62
   },
   {
    "id": "blaue_maenner",
@@ -673,7 +737,9 @@
    "info": "Ein Eiselementar aus Splittern und Schneeflocken.",
    "fuss": 61,
    "groesse": 0.12,
-   "mass": 56
+   "mass": 56,
+   "buehne": 0.55,
+   "buehneFuss": 61
   },
   {
    "id": "draugr",
@@ -683,7 +749,9 @@
    "info": "Ein Wiedergänger aus isländischen Sagas, der Grabhügel bewacht.",
    "fuss": 61,
    "groesse": 0.2,
-   "mass": 57
+   "mass": 57,
+   "buehne": 0.9,
+   "buehneFuss": 61
   },
   {
    "id": "bigfoot",
@@ -774,7 +842,9 @@
    "info": "Kleine Teufel sind Spaßfiguren im Kasperltheater.",
    "fuss": 61,
    "groesse": 0.09,
-   "mass": 50
+   "mass": 50,
+   "buehne": 0.462,
+   "buehneFuss": 61
   },
   {
    "id": "imp",
@@ -784,7 +854,9 @@
    "info": "Imps sind kleine, lästige Kobolde aus englischen Sagen.",
    "fuss": 61,
    "groesse": 0.1,
-   "mass": 48
+   "mass": 48,
+   "buehne": 0.534,
+   "buehneFuss": 61
   },
   {
    "id": "rauchgeist",
@@ -795,7 +867,9 @@
    "fuss": 61,
    "fliegt": true,
    "groesse": 0.1,
-   "mass": 54
+   "mass": 54,
+   "buehne": 0.475,
+   "buehneFuss": 61
   },
   {
    "id": "schemen",
@@ -806,7 +880,9 @@
    "fuss": 61,
    "fliegt": true,
    "groesse": 0.14,
-   "mass": 53
+   "mass": 53,
+   "buehne": 0.678,
+   "buehneFuss": 61
   },
   {
    "id": "ghul",
@@ -917,7 +993,9 @@
    "info": "Aziza sind hilfreiche Waldgeister aus Westafrika, die Jägern Wissen schenken.",
    "fuss": 61,
    "groesse": 0.08,
-   "mass": 56
+   "mass": 56,
+   "buehne": 0.366,
+   "buehneFuss": 61
   },
   {
    "id": "mumie",
@@ -938,7 +1016,9 @@
    "fuss": 61,
    "fliegt": true,
    "groesse": 0.08,
-   "mass": 57
+   "mass": 57,
+   "buehne": 0.36,
+   "buehneFuss": 61
   },
   {
    "id": "basilisk",
@@ -948,7 +1028,9 @@
    "info": "Der Basilisk, »kleiner König« der Schlangen, sollte mit seinem Blick versteinern.",
    "fuss": 61,
    "groesse": 0.12,
-   "mass": 47
+   "mass": 47,
+   "buehne": 0.655,
+   "buehneFuss": 61
   },
   {
    "id": "dschinn",
@@ -1020,7 +1102,9 @@
    "info": "Ein bayerisches Fabeltier aus Hase, Ente und Reh – mit Geweih und Flügeln.",
    "fuss": 61,
    "groesse": 0.1,
-   "mass": 56
+   "mass": 56,
+   "buehne": 0.458,
+   "buehneFuss": 61
   },
   {
    "id": "laternenfrosch",
@@ -1030,7 +1114,9 @@
    "info": "Ausgedacht: Seine Kehle leuchtet wie eine Laterne, wenn er leise quakt.",
    "fuss": 60,
    "groesse": 0.05,
-   "mass": 35
+   "mass": 35,
+   "buehne": 0.366,
+   "buehneFuss": 60
   },
   {
    "id": "greif",
@@ -1038,9 +1124,9 @@
    "gruppe": "fantasie",
    "seltenheit": "ungewoehnlich",
    "info": "Halb Adler, halb Löwe: Der Greif bewacht in Sagen Gold und Schätze.",
-   "fuss": 62,
+   "fuss": 61,
    "groesse": 0.24,
-   "mass": 54
+   "mass": 45
   },
   {
    "id": "pilzwichtel",
@@ -1050,7 +1136,9 @@
    "info": "Ausgedacht: Pilzwichtel wohnen unter ihrem eigenen Hut und kommen nur bei Stille heraus.",
    "fuss": 61,
    "groesse": 0.08,
-   "mass": 30
+   "mass": 30,
+   "buehne": 0.684,
+   "buehneFuss": 61
   },
   {
    "id": "kristallschnecke",
@@ -1060,7 +1148,9 @@
    "info": "Ausgedacht: Ihr Haus wächst aus Kristall und leuchtet, wenn es ruhig ist.",
    "fuss": 60,
    "groesse": 0.05,
-   "mass": 32
+   "mass": 32,
+   "buehne": 0.401,
+   "buehneFuss": 60
   },
   {
    "id": "feendrache",
@@ -1071,7 +1161,9 @@
    "fuss": 54,
    "fliegt": true,
    "groesse": 0.07,
-   "mass": 38
+   "mass": 38,
+   "buehne": 0.473,
+   "buehneFuss": 57
   },
   {
    "id": "wolkenschaf",
@@ -1092,7 +1184,9 @@
    "info": "Ausgedacht: Ein Moosling sieht aus wie ein Mooshügel – bis er blinzelt.",
    "fuss": 60,
    "groesse": 0.07,
-   "mass": 28
+   "mass": 28,
+   "buehne": 0.641,
+   "buehneFuss": 60
   },
   {
    "id": "elwedritsche",
@@ -1102,7 +1196,9 @@
    "info": "Ein Fabelvogel aus der Pfalz: halb Huhn, halb Ente, mit Geweih – man fängt ihn nur nachts mit Sack und Laterne.",
    "fuss": 60,
    "groesse": 0.1,
-   "mass": 39
+   "mass": 39,
+   "buehne": 0.658,
+   "buehneFuss": 60
   },
   {
    "id": "gartenschildkroete",

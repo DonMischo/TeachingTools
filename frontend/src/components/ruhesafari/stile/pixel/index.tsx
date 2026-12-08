@@ -21,7 +21,7 @@ import { URZEIT_PIXEL } from "./urzeit";
 import { FANTASIE_PIXEL } from "./fantasie";
 import { SAGEN_PIXEL } from "../sagen";
 import { bogenPixel, figurFuer, kreaturBildJetzt, KreaturStandbild, type KreaturFigur } from "../kreatur";
-import { bildOrt, kreaturBild, KREATUR_SEITE } from "@/lib/pixel/kreaturen";
+import { bildOrt, kreaturBild, kreaturBuehne, KREATUR_SEITE } from "@/lib/pixel/kreaturen";
 
 const SAETZE: Record<string, PixelSzene> = {
   savanne: SAVANNE_PIXEL,
@@ -240,7 +240,9 @@ function PixelBuehne(props: BuehnenProps) {
       };
       // Fabelwesen aus einem Bogen (64 × 64 je Bild, Figurpixel = Bühnenpixel)
       const maleBogen = (s: Sichtung, fliehend: boolean, id: string, fig: KreaturFigur) => {
-        const quelle = ladeBild(kreaturBild(id));
+        // kleine Wesen: eigener, klein gezeichneter Bühnenbogen 1 : 1
+        const klein = fig.buehne != null;
+        const quelle = ladeBild(klein ? kreaturBuehne(id) : kreaturBild(id));
         if (!quelle) return;
         const alter = jetzt - s.seit;
         if (fliehend && !flucht.current.has(s.nr)) flucht.current.set(s.nr, jetzt);
@@ -249,11 +251,12 @@ function PixelBuehne(props: BuehnenProps) {
         const o = bildOrt(k);
         // Größe aus der Szene; Fliegendes oben gilt als mittlere Tiefe statt als weit weg
         const hoch = (nachTier.get(s.tierId)?.groesse ?? 0.24) * PH * (0.45 + 0.65 * Math.max(s.y, 0.7)) * aufl;
-        const px = bogenPixel(fig, hoch) / aufl;
+        const px = (klein ? 1 : bogenPixel(fig, hoch)) / aufl;
+        const mass = fig.mass * (fig.buehne ?? 1);
         const b = KREATUR_SEITE * px;
         const rund = (v: number) => Math.round(v * aufl) / aufl;
         let x = s.x * PB - b / 2;
-        let y = s.y * PH - (fig.fuss + 1 + dy) * px;
+        let y = s.y * PH - ((klein ? fig.buehneFuss : fig.fuss) + 1 + dy) * px;
         let alpha = ruhig ? 1 : Math.min(1, alter / 1200);
         if (fliehend) {
           const fp = fluchtMs / 1800;
@@ -262,7 +265,7 @@ function PixelBuehne(props: BuehnenProps) {
         }
         ctx.globalAlpha = alpha * 0.2;
         ctx.fillStyle = "#000";
-        if (!fliehend && !fig.fliegt) ctx.fillRect(rund(s.x * PB - fig.mass * px * 0.3), rund(s.y * PH), rund(fig.mass * px * 0.6), 2 / aufl);
+        if (!fliehend && !fig.fliegt) ctx.fillRect(rund(s.x * PB - mass * px * 0.3), rund(s.y * PH), rund(mass * px * 0.6), 2 / aufl);
         ctx.globalAlpha = alpha;
         ctx.save();
         ctx.translate(rund(x) + (s.gespiegelt ? b : 0), rund(y));

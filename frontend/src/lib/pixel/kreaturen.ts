@@ -22,6 +22,10 @@ export interface Kreatur {
   mass: number;
   /** Größe auf der Ruhe-Safari-Bühne als Anteil der Bühnenhöhe (Irrlicht 0,05 … Drache 0,36) */
   groesse: number;
+  /** < 1: eigener, kleiner gezeichneter Bühnenbogen (kreaturBuehne), Figur um diesen Faktor kleiner */
+  buehne?: number;
+  /** Fußzeile im Bühnenbogen */
+  buehneFuss?: number;
 }
 
 export const KREATUR_SEITE = 64;
@@ -33,6 +37,8 @@ export const KREATUR_ZEILEN = DATEN.zeilen as string[];
 export const ZEILEN_MS = [260, 120, 150, 420];
 
 export const kreaturBild = (id: string) => `/pixel/kreaturen/${id}.png`;
+/** Bühnenbogen: gleiches Raster, Figur kleiner gezeichnet (nur wenn Kreatur.buehne gesetzt ist) */
+export const kreaturBuehne = (id: string) => `/pixel/kreaturen/buehne/${id}.png`;
 export const kreaturMit = (id: string) => KREATUREN.find(k => k.id === id);
 
 /** Bild k (0–15) im Bogen: Spalte, Zeile */

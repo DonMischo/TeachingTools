@@ -227,12 +227,16 @@ def funke(teil, x, y, f=(255, 240, 170)):
 
 # ── Bogen bauen ───────────────────────────────────────────────────────────
 
-def bogen(wesen):
-    """wesen: dict mit teile, posen(zeile, bild) -> (lage, punkte)"""
+def bogen(wesen, skala=1.0):
+    """wesen: dict mit teile, posen(zeile, bild) -> (lage, punkte); skala < 1 zeichnet
+    die Figur gleich klein (um den Fußpunkt), statt sie später zu verkleinern"""
     b = np.zeros((N * 4, N * 4, 4), np.uint8)
     for r in range(4):
         for c in range(4):
             lage, punkte = wesen["posen"](r, c)
+            if skala != 1:
+                dx, dy, rot, sx, sy = lage.get("*", (0, 0, 0, 1, 1))
+                lage = {**lage, "*": (dx * skala, dy * skala, rot, sx * skala, sy * skala)}
             b[r * N:(r + 1) * N, c * N:(c + 1) * N] = zeichne(wesen["teile"], lage, punkte)
     return Image.fromarray(b, "RGBA")
 
@@ -302,51 +306,74 @@ def laternenfrosch():
 
 @wesen
 def greif():
-    fell, feder, fl, gelb = "#d9a860", "#f2ead8", "#8a5a3a", "#f2b84a"
-    kg = (40, 34)
+    fell, fell2, feder, braun, braun2, braun3, gold = "#d9a860", "#b8874a", "#f6f0e6", "#6e4630", "#8a5a3a", "#b07c4e", "#f2b84a"
+    kg = (40, 40)
+    fg = (27, 41)
     teile = [
-        kap("schwanz", fell, 0, (14, 44), (6, 32), 2),
-        ell("quaste", fl, 0, 5, 30, 3, 3, gelenk=(14, 44)),
-        kap("beinHH", "#c49450", 1, (18, 48), (17, 60), 3),
-        kap("beinVH", "#ded2bc", 1, (38, 48), (39, 60), 2.5),
-        ell("koerper", fell, 2, 26, 45, 15, 9),
-        kap("beinHV", fell, 3, (23, 48), (24, 60), 3),
-        ell("fluegel", "#6e4630", 4, 15, 26, 4, 13, -42, gelenk=(27, 38)),
-        ell("fluegelmitte", fl, 4.3, 19, 23, 4.5, 14, -22, gelenk=(27, 38)),
-        ell("fluegelfeder", "#b07c4e", 4.6, 24, 25, 4.5, 12, -4, gelenk=(27, 38)),
-        ell("brust", feder, 5, 38, 41, 7, 9),
-        kap("beinVV", feder, 6, (41, 48), (43, 60), 2.5),
-        ell("kopf", feder, 7, 44, 29, 7, 6.5, gelenk=kg),
-        eck("schnabel", gelb, 8, [(49, 26), (57, 30), (50, 33)], gelenk=kg),
+        ell("fluegelHinten", braun, 0, 24, 27, 4, 10, -18, gelenk=fg),
+        kap("schwanz", fell, 0.5, (16, 47), (9, 41), 1.8, gelenk=(16, 47)),
+        kap("schwanz2", fell, 0.5, (9, 41), (7, 33), 1.6, gelenk=(16, 47)),
+        ell("quaste", braun2, 0.6, 7, 30.5, 3.2, 3.8, gelenk=(16, 47)),
+        kap("beinHH", fell2, 1, (21, 50), (20, 59), 2.6),
+        ell("pfoteHH", fell2, 1, 21, 60, 3.2, 1.8, gelenk=(21, 50)),
+        kap("beinVH", gold, 1, (35, 50), (35, 59), 1.9),
+        ell("krallenVH", gold, 1, 36.5, 60, 2.8, 1.5, gelenk=(35, 50)),
+        ell("koerper", fell, 2, 28, 48, 12, 8),
+        ell("keule", fell, 3, 21, 49, 6, 7),
+        kap("beinHV", fell, 3, (21, 52), (22, 59), 2.8),
+        ell("pfoteHV", fell, 3, 23, 60, 3.4, 2, gelenk=(21, 52)),
+        ell("brust", feder, 4, 37, 44, 8, 9),
+        ell("hose", feder, 5, 39, 50, 4.5, 3.5),
+        kap("beinVV", gold, 6, (39, 51), (40, 59), 2.1),
+        ell("krallenVV", gold, 6, 41.5, 60, 3, 1.6, gelenk=(39, 51)),
+        ell("schwinge1", braun, 6.5, 18, 32, 4.2, 12, -42, gelenk=fg),
+        ell("schwinge2", braun2, 6.7, 22, 31, 4.5, 11.5, -26, gelenk=fg),
+        ell("schwinge3", braun3, 6.9, 26, 33, 4.5, 10, -10, gelenk=fg),
+        ell("schulter", braun3, 7, 28, 41, 7.5, 4.5, -20, gelenk=fg),
+        ell("schopf1", feder, 7.5, 35, 27, 3.5, 1.8, 25, gelenk=kg),
+        ell("schopf2", feder, 7.5, 35, 31, 3.2, 1.6, 10, gelenk=kg),
+        ell("kopf", feder, 8, 43, 31, 8.5, 8, gelenk=kg),
+        eck("schnabel", gold, 9, [(49, 28), (54, 28.5), (57.5, 31), (57.5, 35), (55, 33.5), (50, 35)], gelenk=kg),
     ]
+    fluegel = ("fluegelHinten", "schwinge1", "schwinge2", "schwinge3", "schulter")
+    kopf = ("kopf", "schnabel", "schopf1", "schopf2")
+    schwanz = ("schwanz", "schwanz2", "quaste")
+
+    def setze(lage, namen, w):
+        for n in namen:
+            lage[n] = w
 
     def posen(r, c):
         lage, pkt, offen = {}, [], True
         if r == 0:
             a = [0, 1, 0, -1][c]
             lage["koerper"] = L(0, 0, 0, 1, 1 + 0.03 * a)
-            lage["fluegel"] = lage["fluegelmitte"] = lage["fluegelfeder"] = L(0, 0, 2 * a)
-            lage["schwanz"] = lage["quaste"] = L(0, 0, 6 * a)
+            setze(lage, fluegel, L(0, 0, 2 * a))
+            setze(lage, schwanz, L(0, 0, 6 * a))
+            setze(lage, kopf, L(0, -0.5 * (a > 0), 0))
             offen = c != 2
         elif r == 1:
             w = [1, 0, -1, 0][c] * 14
-            lage["beinHH"] = lage["beinVV"] = L(0, 0, w)
-            lage["beinHV"] = lage["beinVH"] = L(0, 0, -w)
+            setze(lage, ("beinHH", "pfoteHH", "beinVV", "krallenVV"), L(0, 0, w))
+            setze(lage, ("beinHV", "pfoteHV", "beinVH", "krallenVH"), L(0, 0, -w))
             lage["*"] = L(0, -(c % 2), 0)
-            lage["schwanz"] = lage["quaste"] = L(0, 0, 8 * [1, 0, -1, 0][c])
+            setze(lage, schwanz, L(0, 0, 8 * [1, 0, -1, 0][c]))
+            setze(lage, kopf, L(0, -(c % 2) * 0.5, 0))
         elif r == 2:
-            f = [0, 25, 45, 15][c]
-            lage["fluegel"] = lage["fluegelmitte"] = lage["fluegelfeder"] = L(0, 0, f)
-            lage["kopf"] = lage["schnabel"] = L(0, -1 * (c in (1, 2)), -8 * (c in (1, 2)))
+            f = [0, -14, -26, -8][c]
+            setze(lage, fluegel, L(0, -1 * (c == 2), f))
+            lage["fluegelHinten"] = L(0, 0, -f * 0.6)
+            setze(lage, kopf, L(0, -1 * (c in (1, 2)), -8 * (c in (1, 2))))
             if c == 2:
-                pkt += [("schnabel", 58 + i, 28 - i, (255, 240, 170)) for i in range(3)]
+                pkt += funke("kopf", 54, 22)
         else:
-            lage["*"] = L(0, 0, 0, 1.03, 0.82)
-            for b in ("beinHH", "beinVH", "beinHV", "beinVV"):
-                lage[b] = L(0, 0, 0, 1, 0.45)
-            lage["kopf"] = lage["schnabel"] = L(0, 3, 10)
+            lage["*"] = L(0, 0, 0, 1.03, 0.84)
+            setze(lage, ("beinHH", "pfoteHH", "beinVH", "krallenVH", "beinHV", "pfoteHV", "beinVV", "krallenVV"), L(0, 0, 0, 1, 0.45))
+            setze(lage, kopf, L(0, 3, 10))
             offen = False
-        pkt += auge("kopf", 45, 27, not offen) + wange("kopf", 47, 32)
+        pkt += auge("kopf", 45, 29, not offen) + wange("kopf", 46, 34)
+        if offen:
+            pkt += [("kopf", 44, 28, (90, 60, 40)), ("kopf", 45, 28, (90, 60, 40)), ("kopf", 46, 28, (90, 60, 40))]
         return lage, pkt
     return {"teile": teile, "posen": posen}
 

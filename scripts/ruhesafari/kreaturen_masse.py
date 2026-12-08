@@ -4,18 +4,27 @@ mass:    Figurgröße in Bogenpixeln aus den Ruhe-Bildern (Zeile 0): die Höhe, 
          Wesen (Drache, Wal) mindestens 0,7 × Breite, damit sie nicht ausufern
 groesse: dieses Maß auf der Ruhe-Safari-Bühne als Anteil der Bühnenhöhe, damit ein
          Irrlicht winzig und ein Drache riesig aussieht
+buehne:  Faktor < 1, wenn das Wesen auf der Bühne kleiner als sein Bogen sein muss. Dann
+         liegt ein eigener Bühnenbogen in public/pixel/kreaturen/buehne/<id>.png (gleiches
+         Raster, Figur kleiner), denn Pixel-Art lässt sich nicht sauber im Browser verkleinern:
+         eigene Wesen werden kleiner neu gezeichnet, KI-Bögen gemittelt, auf ihre Palette
+         gesetzt und neu umrandet. buehneFuss: Fußzeile darin.
 
 Nach kreaturen.py oder kreaturen_zeichnen.py aufrufen:
     python scripts/ruhesafari/kreaturen_masse.py
 """
 import json
 import os
+import sys
 
 import numpy as np
 from PIL import Image
 
 WURZEL = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PNG_ORDNER = os.path.join(WURZEL, "frontend", "public", "pixel", "kreaturen")
+BUEHNE_ORDNER = os.path.join(PNG_ORDNER, "buehne")
+# Bühne der Ruhe-Safari: 270 Bildschirmpixel hoch (480 × 270), mittlere Tiefe
+BUEHNE_H, TIEFE, SCHWELLE = 270, 0.95, 0.9
 JSON_DATEI = os.path.join(WURZEL, "frontend", "src", "lib", "pixel", "kreaturen.json")
 
 # Größenklassen (Anteil der Bühnenhöhe)
@@ -63,7 +72,58 @@ def mass_von(datei):
     return int(max(hoehe, round(0.7 * breite)))
 
 
+def verkleinern(datei, f, fuss):
+    """KI-Bogen kleiner: je Bild gemittelt (mit Deckkraft gewichtet), auf die Palette des
+    Bogens gesetzt, Rand in der häufigsten Umrissfarbe neu gezogen. Fußpunkt bleibt."""
+    src = np.array(Image.open(datei).convert("RGBA")).astype(float) / 255
+    deckt = src[:, :, 3] > 0.5
+    farben = np.unique((src[deckt][:, :3] * 255).round().astype(int), axis=0)
+    rand_farben = []
+    for r in range(4):
+        for c in range(4):
+            m = deckt[r * 64:(r + 1) * 64, c * 64:(c + 1) * 64]
+            innen = m.copy()
+            innen[1:, :] &= m[:-1, :]; innen[:-1, :] &= m[1:, :]; innen[:, 1:] &= m[:, :-1]; innen[:, :-1] &= m[:, 1:]
+            rand = m & ~innen
+            px = (src[r * 64:(r + 1) * 64, c * 64:(c + 1) * 64][rand][:, :3] * 255).round().astype(int)
+            rand_farben += [tuple(v) for v in px]
+    werte, anz = np.unique(np.array(rand_farben), axis=0, return_counts=True)
+    umriss = werte[anz.argmax()]
+    S = max(4, round(64 * f))
+    g = S / 64
+    ox = round(32 - 32 * g)
+    oy = round(fuss + 1 - (fuss + 1) * g)
+    aus = np.zeros((256, 256, 4), np.uint8)
+    for r in range(4):
+        for c in range(4):
+            bild = src[r * 64:(r + 1) * 64, c * 64:(c + 1) * 64]
+            vor = bild.copy()
+            vor[:, :, :3] *= vor[:, :, 3:4]
+            klein = np.array(Image.fromarray((vor * 255).round().astype(np.uint8), "RGBA").resize((S, S), Image.BOX)).astype(float) / 255
+            a = klein[:, :, 3]
+            maske = a > 0.42
+            rgb = np.where(a[:, :, None] > 0, klein[:, :, :3] / np.maximum(a[:, :, None], 1e-6), 0) * 255
+            d = ((rgb[:, :, None, :] - farben[None, None, :, :]) ** 2).sum(-1)
+            q = farben[d.argmin(-1)]
+            innen = maske.copy()
+            innen[1:, :] &= maske[:-1, :]; innen[:-1, :] &= maske[1:, :]; innen[:, 1:] &= maske[:, :-1]; innen[:, :-1] &= maske[:, 1:]
+            q[maske & ~innen] = umriss
+            for y, x in zip(*np.nonzero(maske)):
+                yy, xx = r * 64 + oy + y, c * 64 + ox + x
+                if 0 <= oy + y < 64 and 0 <= ox + x < 64:
+                    aus[yy, xx] = (*q[y, x], 255)
+    return Image.fromarray(aus, "RGBA")
+
+
+def fuss_von(b):
+    a = np.array(b)[:64, :, 3]
+    return int(max(np.nonzero(a[:, c * 64:(c + 1) * 64].any(axis=1))[0].max() for c in range(4)))
+
+
 if __name__ == "__main__":
+    sys.path.insert(0, os.path.dirname(__file__))
+    import kreaturen_zeichnen as kz
+    os.makedirs(BUEHNE_ORDNER, exist_ok=True)
     with open(JSON_DATEI, encoding="utf-8") as f:
         d = json.load(f)
     fehlt = []
@@ -73,6 +133,20 @@ if __name__ == "__main__":
         if e["id"] not in GROESSE:
             fehlt.append(e["id"])
         e["groesse"] = GROESSE.get(e["id"], MENSCH)
+        f = e["groesse"] * BUEHNE_H * TIEFE / e["mass"]
+        ziel = os.path.join(BUEHNE_ORDNER, e["id"] + ".png")
+        e.pop("buehne", None)
+        e.pop("buehneFuss", None)
+        if f < SCHWELLE:
+            if e["id"] in kz.WESEN:
+                b = kz.bogen(kz.WESEN[e["id"]](), f)
+            else:
+                b = verkleinern(os.path.join(PNG_ORDNER, e["id"] + ".png"), f, e["fuss"])
+            kz.als_index(b).save(ziel, optimize=True, transparency=0)
+            e["buehne"] = round(f, 3)
+            e["buehneFuss"] = fuss_von(b)
+        elif os.path.exists(ziel):
+            os.remove(ziel)
     with open(JSON_DATEI, "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=1)
     print(len(d["kreaturen"]), "Kreaturen vermessen", "– ohne Größe:" if fehlt else "", " ".join(fehlt))
