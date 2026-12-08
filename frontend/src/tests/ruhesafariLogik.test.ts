@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  anteil, beenden, flaeche, fortsetzen, pausieren, plane, restMs, schritt, starten, verlaengern, waehleTier, wuerfleStufe,
+  anteil, beenden, chancenNachRuhe, flaeche, fortsetzen, pausieren, plane, restMs, schritt, starten, verlaengern, waehleTier, wuerfleStufe,
   zusammenfassen, type Plan, type Zustand,
 } from "@/lib/ruhesafari/logik";
 import { standard } from "@/lib/ruhesafari/einstellungen";
@@ -24,6 +24,32 @@ function aufbau(mehr: Partial<Einstellungen> = {}, zufall = () => 0) {
   const plan = plane({ ...standard(), minuten: null, ...mehr });
   return { plan, z: starten(plan, 0, zufall) };
 }
+
+describe("Ruhe-Safari: lange Ruhe lockt Seltenes", () => {
+  const c = { ungewoehnlich: 0.25, selten: 0.08, episch: 0.02 };
+  it("am Anfang wie eingestellt, nach 10 min doppelt, nach 20 min dreifach, dann nicht mehr", () => {
+    expect(chancenNachRuhe(c, 0)).toEqual(c);
+    expect(chancenNachRuhe(c, 10 * 60_000).episch).toBeCloseTo(0.04, 9);
+    expect(chancenNachRuhe({ ungewoehnlich: 0.1, selten: 0.05, episch: 0.01 }, 20 * 60_000).selten).toBeCloseTo(0.15, 9);
+    // Standardwerte stoßen dreifach an die Obergrenze: Häufiges bleibt bei 10 %
+    const s3 = chancenNachRuhe(c, 20 * 60_000);
+    expect(s3.ungewoehnlich + s3.selten + s3.episch).toBeCloseTo(0.9, 9);
+    expect(chancenNachRuhe(c, 60 * 60_000)).toEqual(chancenNachRuhe(c, 20 * 60_000));
+    expect(chancenNachRuhe(c, 5 * 60_000).ungewoehnlich).toBeGreaterThan(c.ungewoehnlich);
+  });
+  it("Häufiges bleibt möglich, das Verhältnis der Stufen bleibt", () => {
+    const hoch = { ungewoehnlich: 0.6, selten: 0.3, episch: 0.1 };
+    const r = chancenNachRuhe(hoch, 30 * 60_000);
+    expect(r.ungewoehnlich + r.selten + r.episch).toBeCloseTo(0.9, 9);
+    expect(r.selten / r.episch).toBeCloseTo(3, 9);
+  });
+  it("nach »zu laut« beginnt die Serie neu, also auch der Bonus", () => {
+    const { plan, z } = aufbau();
+    const ruhig = laufe(z, plan, 120_000, LEISE);
+    expect(ruhig.serieMs).toBeGreaterThan(100_000);
+    expect(laufe(ruhig, plan, 140_000, LAUT).serieMs).toBe(0);
+  });
+});
 
 describe("Ruhe-Safari: Platz in der Szene", () => {
   it("Tiere stehen nie übereinander; ist der Lebensraum voll, kommt ein anderes Tier", () => {

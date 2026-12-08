@@ -175,6 +175,24 @@ export function wuerfleStufe(chancen: Chancen, wurf: number): Seltenheit {
   return "haeufig";
 }
 
+/** Wie lange ununterbrochene Ruhe die selteneren Chancen verdoppelt; höchstens dreifach */
+export const RUHE_BONUS_MS = 10 * 60_000;
+export const RUHE_BONUS_MAX = 3;
+
+/**
+ * Je länger es am Stück ruhig ist (serieMs, beginnt nach »zu laut« neu), desto öfter kommt
+ * Seltenes: ungewöhnlich, selten und episch steigen gleichmäßig, nach 10 min aufs Doppelte,
+ * nach 20 min aufs Dreifache. Häufiges bleibt immer mindestens 10 %.
+ */
+export function chancenNachRuhe(chancen: Chancen, serieMs: number): Chancen {
+  const f = Math.min(RUHE_BONUS_MAX, 1 + Math.max(0, serieMs) / RUHE_BONUS_MS);
+  const roh = { ungewoehnlich: chancen.ungewoehnlich * f, selten: chancen.selten * f, episch: chancen.episch * f };
+  const summe = roh.ungewoehnlich + roh.selten + roh.episch;
+  if (summe <= 0.9) return roh;
+  const k = 0.9 / summe;
+  return { ungewoehnlich: roh.ungewoehnlich * k, selten: roh.selten * k, episch: roh.episch * k };
+}
+
 /**
  * Wählt das nächste Tier: die Stufe wird gewürfelt. Steht von dieser Stufe
  * schon jedes Tier in der Szene, kommt eins der nächst häufigeren (danach der
@@ -317,7 +335,7 @@ export function schritt(z: Zustand, m: Messung, plan: Plan, szene: Szene, zufall
       n.laengsteSerieMs = Math.max(n.laengsteSerieMs, n.serieMs);
       n.tierRuheMs += dt;
       if (n.tierRuheMs >= n.naechstesTierMs) {
-        const tier = waehleTier(szene, n, plan.chancen, zufall);
+        const tier = waehleTier(szene, n, chancenNachRuhe(plan.chancen, n.serieMs), zufall);
         const wahl = tier && mitPlatz(szene, n, tier, zufall);
         if (wahl) n = setzeTier(n, wahl.tier, wahl.x, wahl.y, m.jetzt, zufall);
         n = { ...n, tierRuheMs: 0, naechstesTierMs: plan.tierAbstandMs };

@@ -101,7 +101,7 @@ export function EinstellungenPanel({ cfg, aendern, onTon }: { cfg: Einstellungen
             min
           </div>
         </Zeile>
-        <Zeile titel="Seltenheit" hilfe="Chance je neues Tier; der Rest ist häufig.">
+        <Zeile titel="Seltenheit" hilfe="Chance je neues Tier; der Rest ist häufig. Je länger es am Stück ruhig ist, desto öfter kommt Seltenes (nach 10 min doppelt, nach 20 min dreifach so oft).">
           {([["ungewoehnlich", "◆ ungewöhnlich", 60], ["selten", "✨ selten", 30], ["episch", "🌟 episch", 10]] as const).map(([k, text, max]) => (
             <div key={k} className="flex items-center gap-2 text-sm">
               <span className="w-28 shrink-0">{text}</span>
