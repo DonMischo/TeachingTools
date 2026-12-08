@@ -67,3 +67,19 @@ export function gegnerDeck(region: string, kern: string | null, hueter = false):
   }
   return out;
 }
+
+/** Kampfkraft einer Karte: Schnitt ihrer drei besten Werte (man legt sie meist dort, wo sie stark ist); Legende +2. */
+export function kampfKraft(id: string, legende = false): number {
+  const k = karteMit(id);
+  if (!k) return 0;
+  const w = [k.werte.phy, k.werte.mag, k.werte.int, k.werte.elu, k.werte.soc].sort((a, b) => b - a);
+  return (w[0] + w[1] + w[2]) / 3 + (legende ? 2 : 0);
+}
+
+export const deckKraft = (ids: string[], legende?: string) => ids.reduce((n, id) => n + kampfKraft(id, id === legende), 0);
+
+/** Wie stark das Gegnerdeck im Vergleich zum eigenen ist: 1 deutlich schwächer … 3 ebenbürtig … 5 deutlich stärker. */
+export function gegnerStufe(gegner: string[], eigen: string[], legende?: string): 1 | 2 | 3 | 4 | 5 {
+  const r = deckKraft(gegner, legende) / Math.max(1, deckKraft(eigen));
+  return r < 0.85 ? 1 : r < 0.95 ? 2 : r <= 1.05 ? 3 : r <= 1.2 ? 4 : 5;
+}

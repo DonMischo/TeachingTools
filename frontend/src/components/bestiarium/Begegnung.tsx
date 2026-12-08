@@ -57,10 +57,12 @@ function Sprechblase({ karte, text, sprache, zeile = 0 }: { karte: Karte; text: 
   );
 }
 
-export function Begegnung({ karte, text, art, tasche, sprache, onGewonnen, onSchliessen, onDuell }: {
+export function Begegnung({ karte, text, art, tasche, sprache, onGewonnen, onSchliessen, onDuell, staerke }: {
   karte: Karte; text: WesenText; art: Art; tasche: string[]; sprache: Sprache;
   /** Duell starten; null = kein spielbares Deck */
   onDuell: (() => void) | null;
+  /** Anzeige, wie stark der Duellgegner ist */
+  staerke?: ReactNode;
   /** gewonnen; `abgegeben` = Gegenstand, der aus der Tasche geht */
   onGewonnen(abgegeben?: string): void; onSchliessen(): void;
 }) {
@@ -137,6 +139,7 @@ export function Begegnung({ karte, text, art, tasche, sprache, onGewonnen, onSch
       <>
         <Sprechblase karte={karte} text={`${t(text.gruss, sprache)} ${tx(L.duell, sprache)}`} sprache={sprache} zeile={2} />
         {art === "legendary_duel" && <p className="text-sm font-semibold">⚡ {tx(L.legende, sprache)}</p>}
+        {staerke && <p>{staerke}</p>}
         {!onDuell && <p className="text-sm text-bad">{tx(L.keinDeck, sprache)}</p>}
         <div className="flex justify-end gap-2">
           <button className="btn-secondary" onClick={onSchliessen}>{tx(L.spaeter, sprache)}</button>

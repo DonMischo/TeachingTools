@@ -3,9 +3,10 @@
  * Kartenduell »Drei Orte« gegen den Computer (Regeln: lib/bestiarium/duell.ts).
  * Karte auf der Hand wählen, dann einen Ort; Volk-Karten dürfen danach eine eigene Karte versetzen.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type FocusEvent, type MouseEvent } from "react";
 import { KLASSEN, WERTE, karteMit, t, type Sprache } from "@/lib/bestiarium/daten";
 import { computerZug, kniffe, legen, neuesDuell, ORTE, passen, rundenStand, summe, wertAn, type Duell, type SeiteNr, type Stufe } from "@/lib/bestiarium/duell";
+import { gegnerStufe } from "@/lib/bestiarium/deck";
 import { WesenBild } from "./WesenBild";
 
 const DUELL_CSS = `
@@ -32,8 +33,56 @@ const L = {
 };
 const tx = (x: { de: string; en: string }, s: Sprache) => x[s];
 
-function BrettKarte({ d, ort, seite, i, sprache, waehlbar, gewaehlt, onClick }: {
+const STUFEN = [
+  { de: "deutlich schwächer", en: "much weaker", farbe: "#16a34a" }, { de: "etwas schwächer", en: "a bit weaker", farbe: "#65a30d" },
+  { de: "ebenbürtig", en: "even", farbe: "#ca8a04" }, { de: "etwas stärker", en: "a bit stronger", farbe: "#ea580c" },
+  { de: "deutlich stärker", en: "much stronger", farbe: "#dc2626" },
+];
+const KI = { leicht: { de: "leicht", en: "easy" }, mittel: { de: "mittel", en: "medium" }, schwer: { de: "schwer", en: "hard" } };
+
+/** Wie stark der Gegner ist: Deck im Vergleich zum eigenen (5 Stufen) und wie klug der Computer spielt. */
+export function GegnerStaerke({ gegner, eigen, legende, stufe, sprache }: { gegner: string[]; eigen: string[]; legende?: string; stufe: Stufe; sprache: Sprache }) {
+  const n = gegnerStufe(gegner, eigen, legende);
+  const st = STUFEN[n - 1];
+  const de = sprache === "de";
+  return (
+    <span className="inline-flex flex-wrap items-center gap-x-2 text-xs"
+      title={de ? "Verglichen wird die Kampfkraft beider Decks: je Karte der Schnitt ihrer drei besten Werte." : "Compares both decks: for each card, the average of its three best stats."}>
+      <span>{de ? "Gegnerdeck" : "Enemy deck"}</span>
+      <span aria-hidden className="tracking-tighter">{[1, 2, 3, 4, 5].map(i => <span key={i} style={{ color: i <= n ? st.farbe : undefined }} className={i <= n ? "" : "opacity-25"}>◆</span>)}</span>
+      <b style={{ color: st.farbe }}>{st[sprache]}</b>
+      <span className="text-muted">· 🧠 {de ? "spielt" : "plays"} {tx(KI[stufe], sprache)}</span>
+    </span>
+  );
+}
+
+type Tipp = { id: string; x: number; y: number };
+/** Maus- und Fokus-Handler, die den Tooltip über einer Karte öffnen. */
+const tippVon = (id: string, setTipp: (t: Tipp | null) => void) => {
+  const auf = (e: MouseEvent<HTMLElement> | FocusEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    setTipp({ id, x: r.left + r.width / 2, y: r.top });
+  };
+  return { onMouseEnter: auf, onFocus: auf, onMouseLeave: () => setTipp(null), onBlur: () => setTipp(null) };
+};
+
+function KartenTipp({ tipp, d, sprache }: { tipp: Tipp; d: Duell; sprache: Sprache }) {
+  const k = karteMit(tipp.id);
+  if (!k) return null;
+  const kl = KLASSEN[k.klasse];
+  return (
+    <div role="tooltip" className="pointer-events-none fixed z-50 w-64 -translate-x-1/2 -translate-y-full rounded-xl border-2 bg-surface p-2 text-xs shadow-xl"
+      style={{ left: Math.max(136, Math.min(tipp.x, window.innerWidth - 136)), top: tipp.y - 6, borderColor: kl.farbe }}>
+      <p className="font-bold">{t(k.name, sprache)} <span style={{ color: "#f59e0b" }}>{"★".repeat(k.sterne)}</span></p>
+      <p className="mt-1"><span style={{ color: kl.farbe }}>{kl.icon} <b>{t(kl.name, sprache)} · {t(kl.faehigkeit, sprache)}</b></span>: {t(kl.regel, sprache)}</p>
+      {tipp.id === d.legende && <p className="mt-1 font-semibold">⚡ {sprache === "de" ? "Legende: +2 an jedem Ort." : "Legend: +2 at every place."}</p>}
+    </div>
+  );
+}
+
+function BrettKarte({ d, ort, seite, i, sprache, waehlbar, gewaehlt, onClick, tipp }: {
   d: Duell; ort: number; seite: SeiteNr; i: number; sprache: Sprache; waehlbar?: boolean; gewaehlt?: boolean; onClick?: () => void;
+  tipp: ReturnType<typeof tippVon>;
 }) {
   const g = d.feld[ort][seite][i];
   const k = karteMit(g.id)!;
@@ -42,8 +91,8 @@ function BrettKarte({ d, ort, seite, i, sprache, waehlbar, gewaehlt, onClick }: 
   const bonus = w - basis;
   const kl = KLASSEN[k.klasse];
   return (
-    <button type="button" disabled={!waehlbar} onClick={onClick} title={`${t(k.name, sprache)} · ${t(kl.faehigkeit, sprache)}`}
-      className={`be-legen ${g.fluch ? "be-fluch" : ""} relative flex items-center gap-1 rounded-lg bg-surface border-2 px-1 py-0.5 w-full text-left ${gewaehlt ? "ring-2 ring-accent" : ""} ${waehlbar ? "cursor-pointer hover:-translate-y-0.5 transition-transform" : ""}`}
+    <button type="button" aria-disabled={!waehlbar} onClick={() => waehlbar && onClick?.()} {...tipp} aria-label={`${t(k.name, sprache)} · ${t(kl.faehigkeit, sprache)}`}
+      className={`be-legen ${g.fluch ? "be-fluch" : ""} relative flex flex-wrap items-center gap-x-1 rounded-lg bg-surface border-2 px-1 py-0.5 w-full text-left ${gewaehlt ? "ring-2 ring-accent" : ""} ${waehlbar ? "cursor-pointer hover:-translate-y-0.5 transition-transform" : ""}`}
       style={{ borderColor: kl.farbe }}>
       <span className="shrink-0"><WesenBild karte={k} groesse={34} /></span>
       <span className="flex-1 min-w-0 text-[11px] leading-tight">
@@ -51,15 +100,23 @@ function BrettKarte({ d, ort, seite, i, sprache, waehlbar, gewaehlt, onClick }: 
         <span className="text-muted">{kl.icon} {basis}{bonus ? <b style={{ color: bonus > 0 ? "#16a34a" : "#dc2626" }}> {bonus > 0 ? "+" : "−"}{Math.abs(bonus)}</b> : null}</span>
       </span>
       <span className="text-lg font-black tabular-nums">{w}</span>
+      <span className="grid w-full grid-cols-5 text-center text-[10px] leading-none pb-0.5">
+        {WERTE.map(x => {
+          const hier = ORTE[d.orte[ort]].wert === x.key;
+          const anOrt = d.orte.some(o => ORTE[o].wert === x.key);
+          return <span key={x.key} title={t(x.name, sprache)} className={hier ? "font-black rounded" : anOrt ? "font-semibold" : "text-muted opacity-50"}
+            style={hier ? { background: `${kl.farbe}33` } : undefined}>{x.icon}{k.werte[x.key]}</span>;
+        })}
+      </span>
     </button>
   );
 }
 
-function HandKarte({ id, d, sprache, gewaehlt, onClick, aus }: { id: string; d: Duell; sprache: Sprache; gewaehlt: boolean; onClick(): void; aus: boolean }) {
+function HandKarte({ id, d, sprache, gewaehlt, onClick, aus, tipp }: { id: string; d: Duell; sprache: Sprache; gewaehlt: boolean; onClick(): void; aus: boolean; tipp: ReturnType<typeof tippVon> }) {
   const k = karteMit(id)!;
   const kl = KLASSEN[k.klasse];
   return (
-    <button type="button" onClick={onClick} disabled={aus} aria-pressed={gewaehlt}
+    <button type="button" onClick={() => !aus && onClick()} aria-disabled={aus} aria-pressed={gewaehlt} {...tipp}
       className={`relative w-[112px] shrink-0 rounded-xl border-2 bg-surface p-1 text-left transition-transform ${gewaehlt ? "-translate-y-3 shadow-xl ring-2 ring-accent" : "hover:-translate-y-1"} ${aus ? "opacity-60" : ""}`}
       style={{ borderColor: kl.farbe }}>
       <div className="flex items-center justify-between text-[10px]"><span className="truncate font-bold">{t(k.name, sprache)}</span><span style={{ color: "#f59e0b" }}>{"★".repeat(k.sterne)}</span></div>
@@ -85,6 +142,7 @@ export default function DuellBrett({ deck, gegnerDeck, gegnerName, legende, stuf
   const [kniffVon, setKniffVon] = useState<{ von: number; i: number } | null>(null);
   const [banner, setBanner] = useState<string | null>(null);
   const [regeln, setRegeln] = useState(false);
+  const [tipp, setTipp] = useState<Tipp | null>(null);
   const de = sprache === "de";
 
   // Computer zieht mit kurzer Pause
@@ -140,6 +198,7 @@ export default function DuellBrett({ deck, gegnerDeck, gegnerName, legende, stuf
       {/* Gegner */}
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <b>{gegnerName}</b> {punkte(gegnerPunkte)}
+        <GegnerStaerke gegner={gegnerDeck} eigen={deck} legende={legende} stufe={stufe} sprache={sprache} />
         <span className="text-muted" title={tx(L.hand, sprache)}>✋ {d.seiten[1].hand.length} · 🂠 {d.seiten[1].stapel.length}</span>
         {d.seiten[1].passt && !d.ende && d.amZug === 0 && <span className="chip">{tx(L.passt, sprache)}</span>}
         {!d.ende && d.amZug === 1 && <span className="text-muted animate-pulse">{tx(L.denkt, sprache)}</span>}
@@ -168,11 +227,15 @@ export default function DuellBrett({ deck, gegnerDeck, gegnerName, legende, stuf
               onKeyDown={e => { if (ziel && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); ortKlick(ort); } }}
               className={`flex flex-col gap-1 rounded-xl border-2 p-1.5 min-h-[260px] transition-colors ${ziel ? "border-accent bg-accent/10 cursor-pointer" : "border-line bg-surface/70"}`}>
               <div className="flex flex-col gap-1 min-h-[86px]">
-                {d.feld[ort][1].map((_, i) => <BrettKarte key={`${d.runde}-1-${i}-${d.feld[ort][1][i].id}`} d={d} ort={ort} seite={1} i={i} sprache={sprache} />)}
+                {d.feld[ort][1].map((_, i) => <BrettKarte key={`${d.runde}-1-${i}-${d.feld[ort][1][i].id}`} d={d} ort={ort} seite={1} i={i} sprache={sprache} tipp={tippVon(d.feld[ort][1][i].id, setTipp)} />)}
               </div>
               <div className="text-center py-1 rounded-lg" style={{ background: "color-mix(in srgb, var(--color-surface) 70%, transparent)" }}>
                 <div className="text-xs font-semibold">{ORTE[o].icon} {t(ORTE[o].name, sprache)} {ort === d.heim && <span title={tx(L.heim, sprache)}>🏠</span>}</div>
                 <div className="text-[11px] text-muted">{WERTE.find(w => w.key === ORTE[o].wert)?.icon} {t(WERTE.find(w => w.key === ORTE[o].wert)?.name, sprache)}</div>
+                {ziel && kniffVon && (() => {
+                  const mk = karteMit(d.feld[kniffVon.von][0][kniffVon.i]?.id ?? "");
+                  return mk ? <div className="text-[11px] font-semibold text-accent">→ {t(mk.name, sprache)}: {mk.werte[ORTE[o].wert]}</div> : null;
+                })()}
                 <div className="flex items-center justify-center gap-2 text-lg font-black tabular-nums">
                   <span className={vorn === 1 ? "text-bad" : "text-muted"}>{b}</span><span className="text-xs text-muted">:</span><span className={vorn === 0 ? "text-ok" : "text-muted"}>{a}</span>
                 </div>
@@ -181,7 +244,7 @@ export default function DuellBrett({ deck, gegnerDeck, gegnerName, legende, stuf
                 {d.feld[ort][0].map((_, i) => (
                   <BrettKarte key={`${d.runde}-0-${i}-${d.feld[ort][0][i].id}`} d={d} ort={ort} seite={0} i={i} sprache={sprache}
                     waehlbar={kniffOrt !== null && meinZug} gewaehlt={kniffVon?.von === ort && kniffVon.i === i}
-                    onClick={() => setKniffVon({ von: ort, i })} />
+                    onClick={() => setKniffVon({ von: ort, i })} tipp={tippVon(d.feld[ort][0][i].id, setTipp)} />
                 ))}
               </div>
             </div>
@@ -204,11 +267,12 @@ export default function DuellBrett({ deck, gegnerDeck, gegnerName, legende, stuf
       </div>
       <div className="flex gap-2 overflow-x-auto pt-3 pb-1">
         {d.seiten[0].hand.map(id => (
-          <HandKarte key={id} id={id} d={d} sprache={sprache} gewaehlt={wahl === id} aus={!meinZug || kniffOrt !== null}
+          <HandKarte key={id} id={id} d={d} sprache={sprache} gewaehlt={wahl === id} aus={!meinZug || kniffOrt !== null} tipp={tippVon(id, setTipp)}
             onClick={() => setWahl(w => (w === id ? null : id))} />
         ))}
       </div>
 
+      {tipp && <KartenTipp tipp={tipp} d={d} sprache={sprache} />}
       {banner && !d.ende && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
           <div className="be-banner rounded-2xl bg-surface px-6 py-3 text-xl font-black shadow-2xl">{banner}</div>

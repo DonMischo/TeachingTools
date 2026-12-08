@@ -17,7 +17,7 @@ import Welt, { type WeltObjekt } from "./Welt";
 import Sammelbuch from "./Sammelbuch";
 import { Begegnung, Fenster } from "./Begegnung";
 import { KARTEN_CSS } from "./WesenKarte";
-import DuellBrett from "./DuellBrett";
+import DuellBrett, { GegnerStaerke } from "./DuellBrett";
 import DeckWahl from "./DeckWahl";
 import { aktuellesDeck, gegnerDeck, startkarten } from "@/lib/bestiarium/deck";
 import type { Stufe } from "@/lib/bestiarium/duell";
@@ -41,6 +41,9 @@ export function spielbar(k: Karte, text?: WesenText): boolean {
 }
 
 const npcBild = (figur: string) => `/challenge/pixel/npcs/${figur}_idle_1.png`;
+
+/** Wie klug der Computer im Duell spielt: Legenden und Drei-Stern-Wesen schwer, zwei Sterne mittel. */
+const kiStufe = (k: Karte, art: Art): Stufe => (art === "legendary_duel" || k.sterne === 3 ? "schwer" : k.sterne === 2 ? "mittel" : "leicht");
 
 export default function Bestiarium({ action }: { action?: ReactNode }) {
   usePerson();
@@ -235,6 +238,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         <Fenster titel={gespraech.wer} onSchliessen={() => setGespraech(null)}>
           <h2 className="font-bold">{gespraech.wer}</h2>
           {gespraech.zeilen.map((z, i) => <p key={i} className="text-sm">{z}</p>)}
+          {gespraech.hueter && aktuellesDeck(stand) && <p><GegnerStaerke gegner={gegnerDeck(region, null, true)} eigen={aktuellesDeck(stand)!} stufe="schwer" sprache={sprache} /></p>}
           {gespraech.karte && <p className="text-xs text-muted">📖 {de ? "Neues Gerücht im Sammelbuch" : "New rumour in your collection"}</p>}
           <div className="flex justify-end gap-2">
             {gespraech.hueter && (
@@ -252,11 +256,15 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       {begegnung && texte[begegnung.karte.id] && (
         <Begegnung karte={begegnung.karte} text={texte[begegnung.karte.id]} art={begegnung.art} tasche={stand.tasche} sprache={sprache}
           onSchliessen={() => setBegegnung(null)}
+          staerke={aktuellesDeck(stand) && (begegnung.art === "duel" || begegnung.art === "legendary_duel") ? (
+            <GegnerStaerke gegner={gegnerDeck(region, begegnung.karte.id)} eigen={aktuellesDeck(stand)!} sprache={sprache}
+              legende={begegnung.art === "legendary_duel" ? begegnung.karte.id : undefined} stufe={kiStufe(begegnung.karte, begegnung.art)} />
+          ) : undefined}
           onDuell={aktuellesDeck(stand) ? () => {
             const k = begegnung.karte;
             const legendaer = begegnung.art === "legendary_duel";
             setKampf({ gegner: t(k.name, sprache) || k.id, deck: aktuellesDeck(stand)!, wesen: k, legende: legendaer ? k.id : undefined,
-              stufe: legendaer || k.sterne === 3 ? "schwer" : k.sterne === 2 ? "mittel" : "leicht" });
+              stufe: kiStufe(k, begegnung.art) });
             setBegegnung(null);
           } : null}
           onGewonnen={abgegeben => {
