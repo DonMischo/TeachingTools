@@ -28,7 +28,7 @@ BUEHNE_ORDNER = os.path.join(PNG_ORDNER, "buehne")
 BUEHNE_H, TIEFE, SCHWELLE = 270, 0.95, 0.9
 JSON_DATEI = os.path.join(WURZEL, "frontend", "src", "lib", "pixel", "kreaturen.json")
 
-# Größenklassen (Anteil der Bühnenhöhe)
+# Größenklassen (natürliche Größe als Anteil der Bühnenhöhe; auf_buehne() staucht die großen)
 WINZIG, KLEIN, MITTEL, MENSCH, GROSS, RIESIG = 0.06, 0.1, 0.14, 0.2, 0.27, 0.36
 
 GROESSE = {
@@ -61,6 +61,15 @@ GROESSE = {
     "jabberwock": 0.34, "roc": 0.34, "wolkendrache": 0.34, "drache": RIESIG, "feuerdrache": RIESIG,
     "eisdrache": RIESIG, "baumriese": 0.4, "joetunn": 0.4,
 }
+
+
+
+
+def auf_buehne(g):
+    """Größenklasse -> Anteil der Bühnenhöhe. Kleines bleibt, ab KLEIN wird es bis MENSCH
+    gleitend kleiner und darüber um 28 % (sonst überragen Elfen und Riesen die Landschaft)."""
+    t = min(1.0, max(0.0, (g - KLEIN) / (MENSCH - KLEIN)))
+    return round(g * (1 - 0.28 * t), 3)
 
 
 # Bögen, deren Figur nach links schaut (alle anderen schauen nach rechts oder nach vorn)
@@ -137,7 +146,7 @@ if __name__ == "__main__":
         e["mass"] = mass_von(os.path.join(PNG_ORDNER, e["id"] + ".png"))
         if e["id"] not in GROESSE:
             fehlt.append(e["id"])
-        e["groesse"] = GROESSE.get(e["id"], MENSCH)
+        e["groesse"] = auf_buehne(GROESSE.get(e["id"], MENSCH))
         e.pop("links", None)
         if e["id"] in BLICK_LINKS:
             e["links"] = True

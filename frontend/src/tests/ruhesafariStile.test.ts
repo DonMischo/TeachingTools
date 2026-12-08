@@ -84,6 +84,15 @@ describe("Ruhe-Safari: Szenen und Stile", () => {
     const g = (id: string) => fantasie.tiere.find(t => t.id === id)!.groesse;
     expect(g("irrlicht")).toBeLessThan(g("einhorn"));
     expect(g("einhorn")).toBeLessThan(g("drache"));
+    // gleiche Größe wie der Bogen (sonst passt der Bühnenbogen nicht)
+    for (const t of fantasie.tiere) expect(t.groesse, t.id).toBe(KREATUREN.find(k => k.id === boegen[t.id])!.groesse);
+    // Menschengroßes überragt die Landschaft nicht, Kleines bleibt klein
+    const kg = (id: string) => KREATUREN.find(k => k.id === id)!.groesse;
+    expect(kg("elf")).toBeLessThanOrEqual(0.15);
+    expect(kg("irrlicht")).toBe(0.05);
+    expect(kg("wichtel")).toBeLessThan(kg("goblin"));
+    expect(kg("goblin")).toBeLessThan(kg("elf"));
+    expect(kg("elf")).toBeLessThan(kg("baumriese"));
     for (const k of KREATUREN) {
       expect(k.mass, k.id).toBeGreaterThan(10);
       expect(k.groesse, k.id).toBeGreaterThan(0);

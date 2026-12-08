@@ -135,8 +135,8 @@
    "info": "In griechischen Sagen lebt in jedem Baum eine Dryade.",
    "fuss": 61,
    "mass": 57,
-   "groesse": 0.2,
-   "buehne": 0.9,
+   "groesse": 0.144,
+   "buehne": 0.648,
    "buehneFuss": 61
   },
   {
@@ -147,7 +147,9 @@
    "info": "Ausgedacht: halb Reh, halb Baumgeist, mit Blüten im Geweih.",
    "fuss": 61,
    "mass": 62,
-   "groesse": 0.22
+   "groesse": 0.158,
+   "buehne": 0.654,
+   "buehneFuss": 61
   },
   {
    "id": "elf",
@@ -157,7 +159,9 @@
    "info": "Elfen stammen aus nordischen und englischen Sagen; heute kennt man sie aus Fantasy-Büchern.",
    "fuss": 61,
    "mass": 53,
-   "groesse": 0.2
+   "groesse": 0.144,
+   "buehne": 0.697,
+   "buehneFuss": 61
   },
   {
    "id": "dunkelelf",
@@ -167,7 +171,9 @@
    "info": "Die nordische Sage kennt Licht- und Dunkelelfen, die unter der Erde wohnen.",
    "fuss": 61,
    "mass": 56,
-   "groesse": 0.2
+   "groesse": 0.144,
+   "buehne": 0.66,
+   "buehneFuss": 61
   },
   {
    "id": "goblin",
@@ -177,8 +183,8 @@
    "info": "Goblins sind freche Unholde aus englischen Volksmärchen.",
    "fuss": 61,
    "mass": 46,
-   "groesse": 0.12,
-   "buehne": 0.669,
+   "groesse": 0.113,
+   "buehne": 0.63,
    "buehneFuss": 61
   },
   {
@@ -189,8 +195,8 @@
    "info": "Der Faun mit Bocksbeinen ist ein Waldgeist aus der römischen Sage.",
    "fuss": 61,
    "mass": 57,
-   "groesse": 0.2,
-   "buehne": 0.9,
+   "groesse": 0.144,
+   "buehne": 0.648,
    "buehneFuss": 61
   },
   {
@@ -201,7 +207,9 @@
    "info": "Halb Eule, halb Bär: ein Wesen aus Fantasy-Rollenspielen.",
    "fuss": 61,
    "mass": 54,
-   "groesse": 0.2
+   "groesse": 0.144,
+   "buehne": 0.684,
+   "buehneFuss": 61
   },
   {
    "id": "menehune",
@@ -235,7 +243,9 @@
    "info": "Halb Mensch, halb Pferd: Der Zentaur Chiron war in der griechischen Sage ein weiser Lehrer.",
    "fuss": 61,
    "mass": 56,
-   "groesse": 0.27
+   "groesse": 0.194,
+   "buehne": 0.889,
+   "buehneFuss": 61
   },
   {
    "id": "waldhirsch",
@@ -245,7 +255,9 @@
    "info": "Ausgedacht: Auf seinem Geweih wachsen Moos und Zweige.",
    "fuss": 61,
    "mass": 57,
-   "groesse": 0.25
+   "groesse": 0.18,
+   "buehne": 0.81,
+   "buehneFuss": 61
   },
   {
    "id": "baumriese",
@@ -255,7 +267,7 @@
    "info": "Wandelnde Bäume gibt es in vielen Sagen – sie bewegen sich nur ganz langsam.",
    "fuss": 61,
    "mass": 58,
-   "groesse": 0.4
+   "groesse": 0.288
   },
   {
    "id": "hobgoblin",
@@ -265,8 +277,8 @@
    "info": "Der Hobgoblin ist der größere, meist gutmütige Vetter des Goblins.",
    "fuss": 61,
    "mass": 56,
-   "groesse": 0.16,
-   "buehne": 0.733,
+   "groesse": 0.133,
+   "buehne": 0.609,
    "buehneFuss": 61
   },
   {
@@ -277,8 +289,8 @@
    "info": "In Japan bekommt ein Fuchs alle hundert Jahre einen weiteren Schwanz – bis zu neun.",
    "fuss": 61,
    "mass": 52,
-   "groesse": 0.14,
-   "buehne": 0.691,
+   "groesse": 0.124,
+   "buehne": 0.612,
    "buehneFuss": 61
   },
   {
@@ -289,7 +301,7 @@
    "info": "Das Einhorn ist das Wappentier Schottlands.",
    "fuss": 61,
    "mass": 46,
-   "groesse": 0.24
+   "groesse": 0.173
   },
   {
    "id": "erlkoenig",
@@ -299,7 +311,9 @@
    "info": "Goethes Ballade »Erlkönig« erzählt von einem unheimlichen Herrscher des Waldes.",
    "fuss": 61,
    "mass": 58,
-   "groesse": 0.22
+   "groesse": 0.158,
+   "buehne": 0.699,
+   "buehneFuss": 61
   },
   {
    "id": "flauschling",
@@ -361,7 +375,9 @@
    "fuss": 61,
    "fliegt": true,
    "mass": 53,
-   "groesse": 0.22
+   "groesse": 0.158,
+   "buehne": 0.765,
+   "buehneFuss": 62
   },
   {
    "id": "pegasus",
@@ -372,7 +388,7 @@
    "fuss": 61,
    "fliegt": true,
    "mass": 48,
-   "groesse": 0.25
+   "groesse": 0.18
   },
   {
    "id": "hippogreif",
@@ -383,7 +399,7 @@
    "fuss": 61,
    "fliegt": true,
    "mass": 51,
-   "groesse": 0.26
+   "groesse": 0.187
   },
   {
    "id": "roc",
@@ -394,7 +410,7 @@
    "fuss": 61,
    "fliegt": true,
    "mass": 54,
-   "groesse": 0.34
+   "groesse": 0.245
   },
   {
    "id": "donnervogel",
@@ -405,7 +421,7 @@
    "fuss": 61,
    "fliegt": true,
    "mass": 48,
-   "groesse": 0.3
+   "groesse": 0.216
   },
   {
    "id": "qilin",
@@ -415,7 +431,9 @@
    "info": "Das chinesische Glückstier zeigt sich nur in friedlichen Zeiten.",
    "fuss": 61,
    "mass": 54,
-   "groesse": 0.25
+   "groesse": 0.18,
+   "buehne": 0.855,
+   "buehneFuss": 61
   },
   {
    "id": "phoenix",
@@ -426,9 +444,9 @@
    "fuss": 61,
    "fliegt": true,
    "mass": 59,
-   "groesse": 0.18,
-   "buehne": 0.783,
-   "buehneFuss": 62
+   "groesse": 0.14,
+   "buehne": 0.609,
+   "buehneFuss": 61
   },
   {
    "id": "fenghuang",
@@ -439,7 +457,9 @@
    "fuss": 61,
    "fliegt": true,
    "mass": 51,
-   "groesse": 0.2
+   "groesse": 0.144,
+   "buehne": 0.724,
+   "buehneFuss": 61
   },
   {
    "id": "wolkendrache",
@@ -450,7 +470,7 @@
    "fuss": 61,
    "fliegt": true,
    "mass": 55,
-   "groesse": 0.34
+   "groesse": 0.245
   },
   {
    "id": "zwerg",
@@ -460,8 +480,8 @@
    "info": "Zwerge schmieden in nordischen Sagen Schätze tief im Berg.",
    "fuss": 61,
    "mass": 51,
-   "groesse": 0.14,
-   "buehne": 0.704,
+   "groesse": 0.124,
+   "buehne": 0.624,
    "buehneFuss": 61
   },
   {
@@ -472,8 +492,8 @@
    "info": "Ein Erdelementar aus Fels und Moos.",
    "fuss": 61,
    "mass": 50,
-   "groesse": 0.12,
-   "buehne": 0.616,
+   "groesse": 0.113,
+   "buehne": 0.58,
    "buehneFuss": 61
   },
   {
@@ -484,8 +504,8 @@
    "info": "Ein Feuerelementar; Paracelsus nannte Feuergeister »Salamander«.",
    "fuss": 61,
    "mass": 59,
-   "groesse": 0.14,
-   "buehne": 0.609,
+   "groesse": 0.124,
+   "buehne": 0.539,
    "buehneFuss": 61
   },
   {
@@ -497,8 +517,8 @@
    "fuss": 61,
    "fliegt": true,
    "mass": 52,
-   "groesse": 0.13,
-   "buehne": 0.641,
+   "groesse": 0.119,
+   "buehne": 0.587,
    "buehneFuss": 61
   },
   {
@@ -509,7 +529,9 @@
    "info": "Orks wurden durch die Bücher von J. R. R. Tolkien bekannt.",
    "fuss": 61,
    "mass": 53,
-   "groesse": 0.22
+   "groesse": 0.158,
+   "buehne": 0.765,
+   "buehneFuss": 62
   },
   {
    "id": "zyklop",
@@ -519,7 +541,7 @@
    "info": "Der einäugige Riese Polyphem sperrte in der Odyssee Odysseus in seine Höhle.",
    "fuss": 61,
    "mass": 55,
-   "groesse": 0.32
+   "groesse": 0.23
   },
   {
    "id": "oger",
@@ -529,7 +551,7 @@
    "info": "Oger sind Menschenfresser-Riesen aus französischen Märchen – meist ziemlich dumm.",
    "fuss": 61,
    "mass": 56,
-   "groesse": 0.3
+   "groesse": 0.216
   },
   {
    "id": "kokatrix",
@@ -540,9 +562,9 @@
    "fuss": 61,
    "fliegt": true,
    "mass": 51,
-   "groesse": 0.13,
+   "groesse": 0.119,
    "links": true,
-   "buehne": 0.654,
+   "buehne": 0.598,
    "buehneFuss": 61
   },
   {
@@ -553,7 +575,9 @@
    "info": "Ausgedacht: ein Drachenjunges, das noch Milch statt Feuer spuckt.",
    "fuss": 61,
    "mass": 50,
-   "groesse": 0.2
+   "groesse": 0.144,
+   "buehne": 0.739,
+   "buehneFuss": 61
   },
   {
    "id": "minotaurus",
@@ -563,7 +587,7 @@
    "info": "Der Stiermensch lebte im Labyrinth von Kreta, bis Theseus ihn besiegte.",
    "fuss": 61,
    "mass": 57,
-   "groesse": 0.28
+   "groesse": 0.202
   },
   {
    "id": "mantikor",
@@ -574,7 +598,7 @@
    "fuss": 61,
    "fliegt": true,
    "mass": 50,
-   "groesse": 0.27
+   "groesse": 0.194
   },
   {
    "id": "kerberos",
@@ -584,7 +608,7 @@
    "info": "Der dreiköpfige Hund bewachte in der griechischen Sage den Eingang zur Unterwelt.",
    "fuss": 61,
    "mass": 48,
-   "groesse": 0.27
+   "groesse": 0.194
   },
   {
    "id": "drache",
@@ -595,7 +619,7 @@
    "fuss": 61,
    "fliegt": true,
    "mass": 38,
-   "groesse": 0.36
+   "groesse": 0.259
   },
   {
    "id": "feuerdrache",
@@ -605,7 +629,7 @@
    "info": "Europäische Drachen speien Feuer und hüten Schätze.",
    "fuss": 61,
    "mass": 49,
-   "groesse": 0.36
+   "groesse": 0.259
   },
   {
    "id": "jabberwock",
@@ -616,7 +640,7 @@
    "fuss": 61,
    "fliegt": true,
    "mass": 53,
-   "groesse": 0.34
+   "groesse": 0.245
   },
   {
    "id": "kappa",
@@ -638,10 +662,10 @@
    "info": "Ein schottischer Bachgeist, dessen Muschelmantel bei jedem Schritt klappert.",
    "fuss": 61,
    "mass": 41,
-   "groesse": 0.13,
+   "groesse": 0.119,
    "links": true,
-   "buehne": 0.813,
-   "buehneFuss": 61
+   "buehne": 0.744,
+   "buehneFuss": 62
   },
   {
    "id": "asrai",
@@ -651,8 +675,8 @@
    "info": "Englische Wasserfeen, die im Sonnenlicht zu Wasser zerfließen.",
    "fuss": 61,
    "mass": 54,
-   "groesse": 0.12,
-   "buehne": 0.57,
+   "groesse": 0.113,
+   "buehne": 0.537,
    "buehneFuss": 61
   },
   {
@@ -663,8 +687,8 @@
    "info": "Ein Wasserelementar; Paracelsus nannte Wassergeister »Undinen«.",
    "fuss": 61,
    "mass": 60,
-   "groesse": 0.14,
-   "buehne": 0.599,
+   "groesse": 0.124,
+   "buehne": 0.53,
    "buehneFuss": 61
   },
   {
@@ -675,8 +699,8 @@
    "info": "Selkies sind Robben, die an Land ihr Fell ablegen – eine Sage von den schottischen Inseln.",
    "fuss": 61,
    "mass": 57,
-   "groesse": 0.16,
-   "buehne": 0.72,
+   "groesse": 0.133,
+   "buehne": 0.599,
    "buehneFuss": 61
   },
   {
@@ -687,9 +711,9 @@
    "info": "Chinesische Meerleute, deren Tränen zu Perlen werden.",
    "fuss": 61,
    "mass": 58,
-   "groesse": 0.18,
-   "buehne": 0.796,
-   "buehneFuss": 62
+   "groesse": 0.14,
+   "buehne": 0.619,
+   "buehneFuss": 61
   },
   {
    "id": "blaue_maenner",
@@ -699,7 +723,9 @@
    "info": "Sturmgeister vor Schottland, die Seeleute mit Reimrätseln prüfen.",
    "fuss": 61,
    "mass": 56,
-   "groesse": 0.2
+   "groesse": 0.144,
+   "buehne": 0.66,
+   "buehneFuss": 61
   },
   {
    "id": "kelpie",
@@ -709,7 +735,9 @@
    "info": "Das schottische Wasserpferd lockt Reiter ins Wasser.",
    "fuss": 61,
    "mass": 59,
-   "groesse": 0.25
+   "groesse": 0.18,
+   "buehne": 0.783,
+   "buehneFuss": 62
   },
   {
    "id": "nessie",
@@ -719,7 +747,7 @@
    "info": "Das Ungeheuer von Loch Ness: oft gesucht, nie gefunden.",
    "fuss": 61,
    "mass": 40,
-   "groesse": 0.3
+   "groesse": 0.216
   },
   {
    "id": "seeschlange",
@@ -729,7 +757,7 @@
    "info": "Seeschlangen stehen auf alten Seekarten in den unbekannten Meeren.",
    "fuss": 61,
    "mass": 39,
-   "groesse": 0.3
+   "groesse": 0.216
   },
   {
    "id": "eisgeist",
@@ -739,8 +767,8 @@
    "info": "Ein Eiselementar aus Splittern und Schneeflocken.",
    "fuss": 61,
    "mass": 55,
-   "groesse": 0.12,
-   "buehne": 0.56,
+   "groesse": 0.113,
+   "buehne": 0.527,
    "buehneFuss": 61
   },
   {
@@ -751,8 +779,8 @@
    "info": "Ein Wiedergänger aus isländischen Sagas, der Grabhügel bewacht.",
    "fuss": 61,
    "mass": 57,
-   "groesse": 0.2,
-   "buehne": 0.9,
+   "groesse": 0.144,
+   "buehne": 0.648,
    "buehneFuss": 61
   },
   {
@@ -763,7 +791,9 @@
    "info": "Der Waldmensch Nordamerikas – angebliche Fußspuren gibt es viele, Beweise keine.",
    "fuss": 61,
    "mass": 58,
-   "groesse": 0.28
+   "groesse": 0.202,
+   "buehne": 0.893,
+   "buehneFuss": 61
   },
   {
    "id": "troll",
@@ -773,7 +803,7 @@
    "info": "Norwegische Trolle werden im Sonnenlicht zu Stein.",
    "fuss": 61,
    "mass": 53,
-   "groesse": 0.3
+   "groesse": 0.216
   },
   {
    "id": "yeti",
@@ -783,7 +813,7 @@
    "info": "Der »Schneemensch« des Himalaya; vermutete Spuren stammten meist von Bären.",
    "fuss": 61,
    "mass": 51,
-   "groesse": 0.3
+   "groesse": 0.216
   },
   {
    "id": "werwolf",
@@ -793,7 +823,9 @@
    "info": "Mensch bei Tag, Wolf bei Vollmond – eine Sage aus ganz Europa.",
    "fuss": 61,
    "mass": 58,
-   "groesse": 0.24
+   "groesse": 0.173,
+   "buehne": 0.765,
+   "buehneFuss": 62
   },
   {
    "id": "wendigo",
@@ -803,7 +835,9 @@
    "info": "Ein Wintergeist aus Sagen der Algonkin-Völker Nordamerikas, Sinnbild für Hunger und Kälte.",
    "fuss": 61,
    "mass": 61,
-   "groesse": 0.27
+   "groesse": 0.194,
+   "buehne": 0.816,
+   "buehneFuss": 61
   },
   {
    "id": "yuki_onna",
@@ -813,7 +847,9 @@
    "info": "Die japanische Schneefrau erscheint in Schneestürmen.",
    "fuss": 61,
    "mass": 56,
-   "groesse": 0.2
+   "groesse": 0.144,
+   "buehne": 0.66,
+   "buehneFuss": 61
   },
   {
    "id": "joetunn",
@@ -823,7 +859,7 @@
    "info": "Die Riesen der nordischen Sage wohnen in Jötunheim.",
    "fuss": 61,
    "mass": 60,
-   "groesse": 0.4
+   "groesse": 0.288
   },
   {
    "id": "eisdrache",
@@ -834,7 +870,7 @@
    "fuss": 61,
    "fliegt": true,
    "mass": 47,
-   "groesse": 0.36
+   "groesse": 0.259
   },
   {
    "id": "teufelchen",
@@ -882,9 +918,9 @@
    "fuss": 61,
    "fliegt": true,
    "mass": 53,
-   "groesse": 0.14,
-   "buehne": 0.678,
-   "buehneFuss": 60
+   "groesse": 0.124,
+   "buehne": 0.6,
+   "buehneFuss": 61
   },
   {
    "id": "ghul",
@@ -894,7 +930,9 @@
    "info": "Ghule stammen aus arabischen Sagen und treiben sich auf Friedhöfen herum.",
    "fuss": 61,
    "mass": 53,
-   "groesse": 0.19
+   "groesse": 0.142,
+   "buehne": 0.687,
+   "buehneFuss": 61
   },
   {
    "id": "banshee",
@@ -905,7 +943,9 @@
    "fuss": 61,
    "fliegt": true,
    "mass": 55,
-   "groesse": 0.2
+   "groesse": 0.144,
+   "buehne": 0.672,
+   "buehneFuss": 61
   },
   {
    "id": "kirke",
@@ -915,7 +955,9 @@
    "info": "Die Zauberin Kirke verwandelte in der Odyssee die Gefährten des Odysseus in Schweine.",
    "fuss": 61,
    "mass": 53,
-   "groesse": 0.2
+   "groesse": 0.144,
+   "buehne": 0.697,
+   "buehneFuss": 61
   },
   {
    "id": "oni",
@@ -925,7 +967,9 @@
    "info": "Japanische Oger mit Hörnern und Keule; beim Fest Setsubun vertreibt man sie mit Bohnen.",
    "fuss": 61,
    "mass": 54,
-   "groesse": 0.24
+   "groesse": 0.173,
+   "buehne": 0.822,
+   "buehneFuss": 61
   },
   {
    "id": "dullahan",
@@ -935,7 +979,9 @@
    "info": "Der irische kopflose Reiter trägt seinen Kopf unter dem Arm.",
    "fuss": 61,
    "mass": 57,
-   "groesse": 0.22
+   "groesse": 0.158,
+   "buehne": 0.711,
+   "buehneFuss": 61
   },
   {
    "id": "lich",
@@ -945,7 +991,9 @@
    "info": "Ein untoter Zauberer aus Fantasy-Spielen.",
    "fuss": 61,
    "mass": 59,
-   "groesse": 0.21
+   "groesse": 0.151,
+   "buehne": 0.656,
+   "buehneFuss": 61
   },
   {
    "id": "yaksha",
@@ -955,7 +1003,9 @@
    "info": "Yakshas sind Naturgeister aus Indien, die Schätze unter der Erde hüten.",
    "fuss": 61,
    "mass": 55,
-   "groesse": 0.24
+   "groesse": 0.173,
+   "buehne": 0.807,
+   "buehneFuss": 61
   },
   {
    "id": "mephisto",
@@ -965,7 +1015,9 @@
    "info": "Der Teufel aus Goethes »Faust« – der Gelehrte Faust schließt mit ihm eine Wette ab.",
    "fuss": 61,
    "mass": 58,
-   "groesse": 0.21
+   "groesse": 0.151,
+   "buehne": 0.668,
+   "buehneFuss": 61
   },
   {
    "id": "abaddon",
@@ -975,7 +1027,7 @@
    "info": "Abaddon ist in alten Schriften der Name eines Engels des Abgrunds.",
    "fuss": 61,
    "mass": 52,
-   "groesse": 0.26
+   "groesse": 0.187
   },
   {
    "id": "baal",
@@ -985,7 +1037,7 @@
    "info": "Baal war ein Gott im alten Syrien; spätere Sagen machten einen Dämonenfürsten daraus.",
    "fuss": 61,
    "mass": 53,
-   "groesse": 0.28
+   "groesse": 0.202
   },
   {
    "id": "aziza",
@@ -1007,7 +1059,9 @@
    "info": "Im alten Ägypten wurden Tote einbalsamiert und in Leinenbinden gewickelt.",
    "fuss": 61,
    "mass": 54,
-   "groesse": 0.2
+   "groesse": 0.144,
+   "buehne": 0.684,
+   "buehneFuss": 61
   },
   {
    "id": "kaffeegeist",
@@ -1030,8 +1084,8 @@
    "info": "Der Basilisk, »kleiner König« der Schlangen, sollte mit seinem Blick versteinern.",
    "fuss": 61,
    "mass": 47,
-   "groesse": 0.12,
-   "buehne": 0.655,
+   "groesse": 0.113,
+   "buehne": 0.617,
    "buehneFuss": 61
   },
   {
@@ -1043,7 +1097,9 @@
    "fuss": 61,
    "fliegt": true,
    "mass": 57,
-   "groesse": 0.24
+   "groesse": 0.173,
+   "buehne": 0.778,
+   "buehneFuss": 62
   },
   {
    "id": "naga",
@@ -1053,7 +1109,9 @@
    "info": "Nagas sind Schlangenwesen aus Indien und Südostasien, oft Hüter von Wasser.",
    "fuss": 61,
    "mass": 53,
-   "groesse": 0.22
+   "groesse": 0.158,
+   "buehne": 0.765,
+   "buehneFuss": 62
   },
   {
    "id": "ifrit",
@@ -1063,7 +1121,9 @@
    "info": "Ein besonders mächtiger Feuer-Dschinn aus »Tausendundeine Nacht«.",
    "fuss": 61,
    "mass": 59,
-   "groesse": 0.26
+   "groesse": 0.187,
+   "buehne": 0.813,
+   "buehneFuss": 61
   },
   {
    "id": "marid",
@@ -1074,7 +1134,9 @@
    "fuss": 61,
    "fliegt": true,
    "mass": 58,
-   "groesse": 0.26
+   "groesse": 0.187,
+   "buehne": 0.827,
+   "buehneFuss": 61
   },
   {
    "id": "airavata",
@@ -1084,7 +1146,7 @@
    "info": "Der weiße Elefant trägt in indischen Sagen den Gewittergott Indra.",
    "fuss": 61,
    "mass": 43,
-   "groesse": 0.32
+   "groesse": 0.23
   },
   {
    "id": "sphinx",
@@ -1094,7 +1156,7 @@
    "info": "Die Sphinx von Gizeh ist über 4500 Jahre alt; die griechische Sphinx stellte Rätsel.",
    "fuss": 61,
    "mass": 50,
-   "groesse": 0.28
+   "groesse": 0.202
   },
   {
    "id": "wolpertinger",
@@ -1127,7 +1189,7 @@
    "seltenheit": "ungewoehnlich",
    "info": "Halb Adler, halb Löwe: Der Greif bewacht in Sagen Gold und Schätze.",
    "fuss": 61,
-   "groesse": 0.24,
+   "groesse": 0.173,
    "mass": 45
   },
   {
@@ -1174,9 +1236,11 @@
    "seltenheit": "haeufig",
    "info": "Ausgedacht: Sein Fell ist so leicht, dass es über die Wiese schwebt.",
    "fuss": 54,
-   "groesse": 0.11,
+   "groesse": 0.107,
    "mass": 31,
-   "fliegt": true
+   "fliegt": true,
+   "buehne": 0.885,
+   "buehneFuss": 55
   },
   {
    "id": "moosling",
@@ -1209,7 +1273,7 @@
    "seltenheit": "ungewoehnlich",
    "info": "Ausgedacht: Sie ist so langsam, dass auf ihrem Panzer ein kleiner Garten wächst.",
    "fuss": 60,
-   "groesse": 0.14,
+   "groesse": 0.124,
    "mass": 33
   },
   {
@@ -1219,8 +1283,10 @@
    "seltenheit": "selten",
    "info": "Ausgedacht: Sein Fell trägt ein Sternbild, und das Geweih glitzert wie Eis.",
    "fuss": 61,
-   "groesse": 0.26,
-   "mass": 60
+   "groesse": 0.187,
+   "mass": 60,
+   "buehne": 0.799,
+   "buehneFuss": 61
   },
   {
    "id": "himmelswal",
@@ -1229,7 +1295,7 @@
    "seltenheit": "episch",
    "info": "Ausgedacht: Er schwimmt durch die Wolken und singt so tief, dass man es nur im Bauch spürt.",
    "fuss": 51,
-   "groesse": 0.3,
+   "groesse": 0.216,
    "mass": 43,
    "fliegt": true
   }

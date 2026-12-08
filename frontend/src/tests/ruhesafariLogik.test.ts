@@ -27,21 +27,26 @@ function aufbau(mehr: Partial<Einstellungen> = {}, zufall = () => 0) {
 
 describe("Ruhe-Safari: Platz in der Szene", () => {
   it("Tiere stehen nie übereinander; ist der Lebensraum voll, kommt ein anderes Tier", () => {
-    // fester Zufall: ohne Ausweichen landeten alle Wiesentiere auf demselben Fleck
-    let saat = 7;
-    const zufall = () => ((saat = (saat * 16807) % 2147483647) / 2147483647);
-    const plan = plane({ ...standard(), minuten: null, tierAbstandS: 10, ersteTierMinS: 1, ersteTierMaxS: 1 });
-    let z = starten(plan, 0, zufall);
-    for (let t = TAKT; t <= 400_000; t += TAKT) z = schritt(z, { jetzt: t, pegel: LEISE }, plan, FANTASIE, zufall);
-    // fast alle finden Platz; wer keinen findet, kommt erst gar nicht
-    expect(z.tiere.length).toBeGreaterThanOrEqual(FANTASIE.tiere.length - 3);
-    const k = z.tiere.map(s => flaeche(FANTASIE.tiere.find(t => t.id === s.tierId)!, s.x, s.y));
-    let paare = 0;
-    for (let i = 0; i < k.length; i++) for (let j = i + 1; j < k.length; j++) {
-      const a = k[i], b = k[j];
-      if (Math.min(a.r, b.r) > Math.max(a.l, b.l) && Math.min(a.u, b.u) > Math.max(a.o, b.o)) paare++;
+    // fester Zufall (zehn Saaten): ohne Ausweichen landeten alle Wiesentiere auf demselben Fleck
+    let summe = 0;
+    for (let s0 = 1; s0 <= 10; s0++) {
+      let saat = s0;
+      const zufall = () => ((saat = (saat * 16807) % 2147483647) / 2147483647);
+      const plan = plane({ ...standard(), minuten: null, tierAbstandS: 10, ersteTierMinS: 1, ersteTierMaxS: 1 });
+      let z = starten(plan, 0, zufall);
+      for (let t = TAKT; t <= 400_000; t += TAKT) z = schritt(z, { jetzt: t, pegel: LEISE }, plan, FANTASIE, zufall);
+      summe += z.tiere.length;
+      const k = z.tiere.map(s => flaeche(FANTASIE.tiere.find(t => t.id === s.tierId)!, s.x, s.y));
+      let paare = 0;
+      for (let i = 0; i < k.length; i++) for (let j = i + 1; j < k.length; j++) {
+        const a = k[i], b = k[j];
+        if (Math.min(a.r, b.r) > Math.max(a.l, b.l) && Math.min(a.u, b.u) > Math.max(a.o, b.o)) paare++;
+      }
+      expect(paare, `Saat ${s0}`).toBe(0);
+      expect(z.tiere.length, `Saat ${s0}`).toBeGreaterThanOrEqual(FANTASIE.tiere.length - 6);
     }
-    expect(paare).toBe(0);
+    // im Mittel finden fast alle Platz; wer keinen findet (Wiese voll), kommt erst gar nicht
+    expect(summe / 10).toBeGreaterThanOrEqual(FANTASIE.tiere.length - 3.5);
   });
 });
 
