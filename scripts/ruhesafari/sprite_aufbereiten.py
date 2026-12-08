@@ -34,9 +34,18 @@ ZEILEN = ["sitzen", "huepfen", "fliegen", "ruhen"]
 
 
 def hintergrund_maske(zelle):
-    """True = Hintergrund: Flutfüllung vom Rand über fast weiße Pixel."""
+    """True = Hintergrund.
+
+    1. Flutfüllung vom Rand über fast weiße Pixel.
+    2. Eingeschlossene Inseln (z. B. zwischen Stab und Mantel): reinweiß, ohne Farbstich
+       und groß genug; weißes Fell ist getönt und bleibt.
+    3. Saum: zwei Pixel weiter in helle, graue JPEG-Ränder hinein, außen wie um die Inseln
+       (sonst bleiben weiße Punkte am Umriss).
+    """
     h, w, _ = zelle.shape
-    hell = (zelle.min(axis=2) > 232) & (zelle.max(axis=2) - zelle.min(axis=2) < 18)
+    mn = zelle.min(axis=2).astype(int)
+    sat = zelle.max(axis=2).astype(int) - mn
+    hell = (mn > 228) & (sat < 20)
     weg = np.zeros((h, w), bool)
     q = deque([(y, x) for y in range(h) for x in (0, w - 1)] + [(y, x) for x in range(w) for y in (0, h - 1)])
     while q:
@@ -44,6 +53,29 @@ def hintergrund_maske(zelle):
         if 0 <= y < h and 0 <= x < w and hell[y, x] and not weg[y, x]:
             weg[y, x] = True
             q.extend(((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)))
+    rest = (mn > 244) & (sat < 8) & ~weg
+    gesehen = np.zeros((h, w), bool)
+    for y0, x0 in zip(*np.nonzero(rest)):
+        if gesehen[y0, x0]:
+            continue
+        insel = []
+        q = deque([(y0, x0)])
+        gesehen[y0, x0] = True
+        while q:
+            y, x = q.popleft()
+            insel.append((y, x))
+            for yy, xx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= yy < h and 0 <= xx < w and rest[yy, xx] and not gesehen[yy, xx]:
+                    gesehen[yy, xx] = True
+                    q.append((yy, xx))
+        ys, xs = np.array(insel).T
+        if len(insel) >= 40 and sat[ys, xs].mean() < 3.5 and mn[ys, xs].mean() >= 248:
+            weg[ys, xs] = True
+    saum = (mn > 200) & (sat < 25)
+    for _ in range(2):
+        d = weg.copy()
+        d[1:] |= weg[:-1]; d[:-1] |= weg[1:]; d[:, 1:] |= weg[:, :-1]; d[:, :-1] |= weg[:, 1:]
+        weg |= d & saum
     return weg
 
 
