@@ -27,6 +27,8 @@ import { Menueleiste, Panel, type Eintrag, type Menue } from "./Menue";
 import { ExportFenster } from "./ExportFenster";
 import { LospecFenster } from "./LospecFenster";
 import { lageLesen, lageMerken, Werkzeugkasten, WERKZEUGE, type Werkzeug } from "./Werkzeugkasten";
+import { FarbKorrekturFeld } from "./FarbKorrektur";
+import { korrigierePalette, NEUTRAL as KORR_NEUTRAL, type Korrektur } from "@/lib/pixel/farbkorrektur";
 import { KartenFenster } from "./KartenFenster";
 import { AUTO_BILDER, randKacheln } from "@/lib/pixel/karte";
 import { pruefen, type Befund } from "@/lib/pixel/pruefen";
@@ -118,6 +120,9 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   useEffect(() => { if (window.innerWidth < 1024) setDock(false); }, []);
   const [zeitOffen, setZeitOffen] = useState(true);
   const [bilderZu, setBilderZu] = useState(false);
+  // Farben anpassen: Vorschau ändert die Palette nur vorläufig; offen sperrt Malen, Kürzel und Speichern
+  const [korr, setKorr0] = useState<{ alt: string[]; k: Korrektur; vorher: boolean } | null>(null);
+  const korrOffen = useRef(false);
   const [kastenLage, setKastenLage0] = useState(lageLesen);
   const setKastenLage = (l: typeof kastenLage) => { setKastenLage0(l); lageMerken(l); };
   const [bewegungOffen, setBewegungOffen] = useState(false);
@@ -160,6 +165,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     setStatus("ungespeichert");
   }, [aufnehmen]);
   const rueckgaengig = useCallback((vor: boolean) => {
+    if (korrOffen.current) return;
     aufnehmen();
     const von = vor ? redo.current : undo.current, nach = vor ? undo.current : redo.current;
     const q = von.pop();
@@ -172,7 +178,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
 
   // ---- Speichern (verzögert, nach jeder Änderung)
   useEffect(() => {
-    if (nurLesen || status !== "ungespeichert") return;
+    if (nurLesen || status !== "ungespeichert" || korr) return;
     const t = setTimeout(async () => {
       setStatus("speichert");
       try {
@@ -183,7 +189,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       } catch (e) { setStatus("fehler"); setFehler(meldung(e)); }
     }, 1200);
     return () => clearTimeout(t);
-  }, [ver, name, status, id, nurLesen, zugang]);
+  }, [ver, name, status, id, nurLesen, zugang, korr]);
 
   // ---- Ansicht einpassen
   const einpassen = useCallback(() => {
@@ -419,6 +425,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
 
   function runter(e: RPointerEvent<HTMLCanvasElement>) {
     e.preventDefault();
+    if (korrOffen.current) return;
     canvas.current!.setPointerCapture(e.pointerId);
     const pt = pixelBei(e);
     zeiger.current = pt;
@@ -658,6 +665,21 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
 
   // ---- Befehle
   const aendern = (f: () => void) => { if (nurLesen) return; merke(); f(); neu(); };
+  const korrSetzen = (n: typeof korr) => {
+    korrOffen.current = !!n;
+    setKorr0(n);
+    if (n) pRef.current.palette = n.vorher ? [...n.alt] : korrigierePalette(n.alt, n.k);
+    neu();
+  };
+  const korrAbbrechen = useRef(() => {});
+  korrAbbrechen.current = () => { if (korr) { pRef.current.palette = [...korr.alt]; korrSetzen(null); } };
+  const korrUebernehmen = () => {
+    if (!korr) return;
+    pRef.current.palette = [...korr.alt];
+    const neuePalette = korrigierePalette(korr.alt, korr.k);
+    korrSetzen(null);
+    aendern(() => { pRef.current.palette = neuePalette; });
+  };
   /** Bild als Stempel: auf die Palette abgebildet, Halbtransparentes unter 50 % bleibt frei, höchstens Leinwandgröße */
   const stempelLaden = (f: File) => {
     bildDateiLesen(f, Math.max(p.breite, p.hoehe)).then(({ rgba, w, h }) => {
@@ -705,6 +727,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       // nur Texteingaben sperren die Kürzel – Häkchen und Regler nicht
       const typ = t instanceof HTMLInputElement ? t.type : "";
       if (t && ((t.tagName === "INPUT" && !["checkbox", "range", "button", "color"].includes(typ)) || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+      if (korrOffen.current) { if (e.key === "Escape") korrAbbrechen.current(); return; }
       const strg = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
       if (e.key === " ") { leertaste.current = true; e.preventDefault(); return; }
       if (strg && k === "z") { e.preventDefault(); rueckgaengig(e.shiftKey); return; }
@@ -822,7 +845,8 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       { text: "✂️ Auswahl → neue Ebene", aus: !auswahl.current || p.ebenen.length >= MAX_EBENEN, tun: () => auswahlAufEbene("Auswahl") },
     ] as Eintrag[] },
     { titel: "Bild", eintraege: bildEintraege({ dlg, p, farbe, aendern, zelle, ebene: ebeneOk, bild: bildOk, einpassen, meldung: setFehler,
-      neuesProjekt: (n, q) => kopieren(n, zuDaten(q)).catch(e => setFehler(meldung(e))), name, format: () => setFormatOffen([p.breite, p.hoehe]) }) }] : []),
+      neuesProjekt: (n, q) => kopieren(n, zuDaten(q)).catch(e => setFehler(meldung(e))), name, format: () => setFormatOffen([p.breite, p.hoehe]),
+      farbenAnpassen: () => korrSetzen({ alt: [...p.palette], k: KORR_NEUTRAL, vorher: false }) }) }] : []),
     { titel: "Ansicht", eintraege: [
       { text: "Vergrößern", taste: "+", tun: () => zoomen(1) },
       { text: "Verkleinern", taste: "−", tun: () => zoomen(-1) },
@@ -953,6 +977,8 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
               onPointerLeave={() => { if (!zug.current) { zeiger.current = null; zeichne(); } }}
               onContextMenu={e => e.preventDefault()} onWheel={rad} />
             {referenz && <ReferenzLeiste r={referenz} setze={setReferenz} />}
+            {korr && <FarbKorrekturFeld k={korr.k} setze={k => korrSetzen({ ...korr, k })} vorher={korr.vorher} setVorher={v => korrSetzen({ ...korr, vorher: v })}
+              palette={{ alt: korr.alt, neu: korrigierePalette(korr.alt, korr.k) }} uebernehmen={korrUebernehmen} abbrechen={() => korrAbbrechen.current()} />}
             {pruefung && <PruefFeld befunde={pruefung} marke={pruefMarke} setMarke={setPruefMarke} neu={pruefenJetzt} zu={() => setPruefung(null)} />}
             {fehler && <p role="alert" className="absolute top-2 left-1/2 -translate-x-1/2 max-w-[90%] card px-3 py-1.5 text-sm text-bad shadow-lg">{fehler} <button className="underline ml-1" onClick={() => setFehler("")}>ok</button></p>}
           </div>
@@ -1396,15 +1422,16 @@ function Vorschau({ p, ver, bild, bereich, abspielen, setAbspielen, kachel3 }: {
 }
 
 /** Menü »Bild«: Befehle für das aktuelle Bild, alle Bilder der Ebene und das ganze Projekt */
-function bildEintraege({ dlg, p, farbe, aendern, zelle, ebene, bild, einpassen, meldung: melde, neuesProjekt, name, format }: {
+function bildEintraege({ dlg, p, farbe, aendern, zelle, ebene, bild, einpassen, meldung: melde, neuesProjekt, name, format, farbenAnpassen }: {
   dlg: Dlg; p: Projekt; farbe: [number, number]; aendern: (f: () => void) => void; zelle: () => Uint8Array; ebene: string; bild: number;
-  einpassen: () => void; meldung: (t: string) => void; neuesProjekt: (name: string, q: Projekt) => void; name: string; format: () => void;
+  einpassen: () => void; meldung: (t: string) => void; neuesProjekt: (name: string, q: Projekt) => void; name: string; format: () => void; farbenAnpassen: () => void;
 }): Eintrag[] {
   const zellen = (alle: boolean, f: (z: Uint8Array) => Uint8Array) => aendern(() => {
     if (alle) p.zellen[ebene] = p.zellen[ebene].map(f);
     else p.zellen[ebene][bild] = f(zelle());
   });
   return [
+    { text: "🎨 Farben anpassen …", titel: "Helligkeit, Kontrast, Gamma, Sättigung, Farbton, Farbbalance R/G/B, Graustufen, Negativ — mit Vorschau auf der Leinwand", tun: farbenAnpassen },
     { kopf: "Aktive Ebene, dieses Bild" },
     { text: "⇆ Spiegeln (links/rechts)", tun: () => zellen(false, z => spiegelnH(z, p.breite, p.hoehe)) },
     { text: "⇅ Spiegeln (oben/unten)", tun: () => zellen(false, z => spiegelnV(z, p.breite, p.hoehe)) },

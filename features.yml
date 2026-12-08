@@ -779,6 +779,7 @@ simulationen:
       - Kachelkarte – Bilder als Kacheln zu einem Level zusammensetzen (bis 64×64 Felder, Füllen, PNG oder neues Projekt), Gelände mit Auto-Tiling aus 16 Randkacheln, die sich aus einer Kachel erzeugen lassen
       - Klassen-Challenge: Thema mit Größe und Farbregeln, je ein Bild einreichen, anonyme Abstimmung (eine Stimme, nicht fürs eigene Bild), Ergebnis mit Namen und Medaillen
       - Werkzeugkasten wie in GIMP: Werkzeuggruppen mit Ausklappmenü (Dreieck, Rechtsklick, langes Drücken), Malhilfen Symmetrie und Dither im Kasten, als Leiste oder schwebendes Fenster; Bilderreihe einklappbar
+      - Farben anpassen wie in IrfanView: Helligkeit, Kontrast, Gamma, Sättigung, Farbton, Farbbalance R/G/B, Graustufen, Negativ mit Live-Vorschau auf der Leinwand; erst »Übernehmen« speichert
       - Bildbefehle – Spiegeln, Umriss, Schatten, Farbe ersetzen, Drehen, Leinwandgröße/Format, Skalieren, Bild importieren (auf die Palette abgebildet)
       - Export als PNG, animiertes GIF (eigener Kodierer), Sprite-Sheet mit JSON (Lage, Dauer, Tags) und Projektdatei
       - Bibliothek am Konto mit automatischem Speichern und Vorschaubildern; Lehrkräfte teilen Vorlagen, Schüler·innen bearbeiten Kopien; Gäste speichern über den Sitzungscode
