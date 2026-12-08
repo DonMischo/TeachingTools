@@ -174,6 +174,8 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
   const [buchOffen, setBuchOffen] = useState(false);
   const buchSchluessel = sammlungSchluessel(konto, wahl?.sitzung?.code);
   const [buch, setBuch] = useState<SammlungStand>({});
+  // Sammlung in der Szene: zugeklappt ein Symbol, aufgeklappt die ganze Liste
+  const [sammlungAuf, setSammlungAuf] = useState(false);
   useEffect(() => { setBuch(ladeSammlung(buchSchluessel)); }, [buchSchluessel]);
   const gezaehlt = useRef(0);
   const zaehler = z?.zaehler ?? 0;
@@ -303,7 +305,7 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
       onZuruecksetzen={() => { speichereSammlung(buchSchluessel, {}); setBuch({}); }} />
   );
   const pegelInSzene = z && cfg.pegelAnzeige && z.lage !== "fertig" && (
-    <div className="absolute bottom-[4.5rem] left-1/2 -translate-x-1/2 w-[min(40%,26rem)] rounded-full bg-black/35 p-1.5 backdrop-blur-sm pointer-events-none">
+    <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[min(40%,26rem)] rounded-full bg-black/35 p-1.5 backdrop-blur-sm pointer-events-none">
       <Pegelmesser pegel={pegelJetzt == null ? null : pegelJetzt + cfg.empfindlichkeit} grenze={grenzeJetzt} hell />
     </div>
   );
@@ -329,9 +331,10 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
       )}
       {pegelInSzene}
       {cfg.sammlung && (
-        <button type="button" className="absolute bottom-3 left-3 block" onClick={() => setBuchOffen(true)} title="Tiersammlung öffnen">
-          <Sammlung szene={szene} gesehen={z.gesehen} stil={stil} groesse={vollbild ? 56 : 40} />
-        </button>
+        <div className="absolute bottom-3 left-3">
+          <Sammlung szene={szene} gesehen={z.gesehen} stil={stil} groesse={vollbild ? 56 : 40} zuletzt={z.tiere.at(-1)?.tierId}
+            offen={sammlungAuf} onUmschalten={() => setSammlungAuf(a => !a)} onBuch={() => setBuchOffen(true)} />
+        </div>
       )}
     </>
   );
