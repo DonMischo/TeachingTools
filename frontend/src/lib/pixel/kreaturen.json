@@ -6,7 +6,8 @@
   "nebelsee": "Nebelsee",
   "nordland": "Nordland",
   "geisterburg": "Geisterburg",
-  "oase": "Wüstenoase"
+  "oase": "Wüstenoase",
+  "fantasie": "Fantasie"
  },
  "zeilen": [
   "ruhig",
@@ -21,7 +22,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "haeufig",
    "info": "Wichtel sind kleine Hausgeister aus Sagen im ganzen deutschsprachigen Raum.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.09,
+   "mass": 55
   },
   {
    "id": "keimling",
@@ -29,7 +32,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "haeufig",
    "info": "Ausgedacht: Ein Keimling wächst nur dort, wo es lange still ist.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.06,
+   "mass": 50
   },
   {
    "id": "irrlicht",
@@ -38,7 +43,9 @@
    "seltenheit": "haeufig",
    "info": "Irrlichter tanzen über Mooren; man erklärt sie heute mit brennendem Sumpfgas.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.05,
+   "mass": 37
   },
   {
    "id": "fee",
@@ -47,7 +54,9 @@
    "seltenheit": "haeufig",
    "info": "Feen kommen in Märchen aus ganz Europa vor – mal hilfsbereit, mal frech.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.07,
+   "mass": 46
   },
   {
    "id": "pixie",
@@ -56,7 +65,9 @@
    "seltenheit": "haeufig",
    "info": "Pixies sind Kobolde aus Cornwall in England, berühmt für ihre Streiche.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.06,
+   "mass": 50
   },
   {
    "id": "heinzelmaennchen",
@@ -64,7 +75,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "haeufig",
    "info": "Die Kölner Heinzelmännchen erledigten nachts heimlich die Arbeit der Leute.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.09,
+   "mass": 53
   },
   {
    "id": "brownie",
@@ -72,7 +85,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "haeufig",
    "info": "Ein schottischer Hausgeist, der nachts putzt – Lohn: eine Schale Milch.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.1,
+   "mass": 56
   },
   {
    "id": "leprechaun",
@@ -80,7 +95,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "haeufig",
    "info": "Der irische Schuster-Kobold versteckt seinen Goldtopf am Ende des Regenbogens.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.1,
+   "mass": 53
   },
   {
    "id": "blaetterwicht",
@@ -88,7 +105,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "haeufig",
    "info": "Ausgedacht: Er sieht aus wie ein Laubhaufen, bis er sich bewegt.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.1,
+   "mass": 57
   },
   {
    "id": "dryade",
@@ -96,7 +115,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "ungewoehnlich",
    "info": "In griechischen Sagen lebt in jedem Baum eine Dryade.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.2,
+   "mass": 57
   },
   {
    "id": "hirschdryade",
@@ -104,7 +125,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "ungewoehnlich",
    "info": "Ausgedacht: halb Reh, halb Baumgeist, mit Blüten im Geweih.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.22,
+   "mass": 62
   },
   {
    "id": "elf",
@@ -112,7 +135,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "ungewoehnlich",
    "info": "Elfen stammen aus nordischen und englischen Sagen; heute kennt man sie aus Fantasy-Büchern.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.2,
+   "mass": 53
   },
   {
    "id": "dunkelelf",
@@ -120,7 +145,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "ungewoehnlich",
    "info": "Die nordische Sage kennt Licht- und Dunkelelfen, die unter der Erde wohnen.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.2,
+   "mass": 56
   },
   {
    "id": "goblin",
@@ -128,7 +155,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "ungewoehnlich",
    "info": "Goblins sind freche Unholde aus englischen Volksmärchen.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.12,
+   "mass": 46
   },
   {
    "id": "faun",
@@ -136,7 +165,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "ungewoehnlich",
    "info": "Der Faun mit Bocksbeinen ist ein Waldgeist aus der römischen Sage.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.2,
+   "mass": 57
   },
   {
    "id": "eulenbaer",
@@ -144,7 +175,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "ungewoehnlich",
    "info": "Halb Eule, halb Bär: ein Wesen aus Fantasy-Rollenspielen.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.2,
+   "mass": 54
   },
   {
    "id": "menehune",
@@ -152,7 +185,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "ungewoehnlich",
    "info": "Menehune sind kleine Baumeister aus Sagen von Hawaii, die nur nachts arbeiten.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.1,
+   "mass": 50
   },
   {
    "id": "alraune",
@@ -160,7 +195,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "ungewoehnlich",
    "info": "Die Alraune ist eine echte Pflanze; ihre Wurzel sieht aus wie ein kleiner Mensch.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.08,
+   "mass": 61
   },
   {
    "id": "zentaur",
@@ -168,7 +205,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "selten",
    "info": "Halb Mensch, halb Pferd: Der Zentaur Chiron war in der griechischen Sage ein weiser Lehrer.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.27,
+   "mass": 57
   },
   {
    "id": "waldhirsch",
@@ -176,7 +215,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "selten",
    "info": "Ausgedacht: Auf seinem Geweih wachsen Moos und Zweige.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.25,
+   "mass": 57
   },
   {
    "id": "baumriese",
@@ -184,7 +225,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "selten",
    "info": "Wandelnde Bäume gibt es in vielen Sagen – sie bewegen sich nur ganz langsam.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.4,
+   "mass": 58
   },
   {
    "id": "hobgoblin",
@@ -192,7 +235,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "selten",
    "info": "Der Hobgoblin ist der größere, meist gutmütige Vetter des Goblins.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.16,
+   "mass": 56
   },
   {
    "id": "kitsune",
@@ -200,7 +245,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "selten",
    "info": "In Japan bekommt ein Fuchs alle hundert Jahre einen weiteren Schwanz – bis zu neun.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.14,
+   "mass": 52
   },
   {
    "id": "einhorn",
@@ -208,7 +255,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "episch",
    "info": "Das Einhorn ist das Wappentier Schottlands.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.24,
+   "mass": 46
   },
   {
    "id": "erlkoenig",
@@ -216,7 +265,9 @@
    "gruppe": "sagenwald",
    "seltenheit": "episch",
    "info": "Goethes Ballade »Erlkönig« erzählt von einem unheimlichen Herrscher des Waldes.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.22,
+   "mass": 58
   },
   {
    "id": "flauschling",
@@ -225,7 +276,9 @@
    "seltenheit": "haeufig",
    "info": "Ausgedacht: so leicht wie eine Wolke und am liebsten im Halbschlaf.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.07,
+   "mass": 48
   },
   {
    "id": "mondhase",
@@ -233,7 +286,9 @@
    "gruppe": "wolkenreich",
    "seltenheit": "haeufig",
    "info": "In Ostasien erzählt man, im Mondgesicht sei ein Hase zu sehen, der Reiskuchen stampft.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.09,
+   "mass": 58
   },
   {
    "id": "sylphe",
@@ -242,7 +297,9 @@
    "seltenheit": "haeufig",
    "info": "Sylphen sind Luftgeister, die sich der Arzt Paracelsus vor 500 Jahren ausgedacht hat.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.1,
+   "mass": 53
   },
   {
    "id": "windgeist",
@@ -251,7 +308,9 @@
    "seltenheit": "haeufig",
    "info": "Ein Luftelementar: Die Antike zählte Luft zu den vier Elementen.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.1,
+   "mass": 49
   },
   {
    "id": "engel",
@@ -260,7 +319,9 @@
    "seltenheit": "ungewoehnlich",
    "info": "Engel sind in vielen Religionen Boten zwischen Himmel und Erde.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.22,
+   "mass": 53
   },
   {
    "id": "pegasus",
@@ -269,7 +330,9 @@
    "seltenheit": "ungewoehnlich",
    "info": "Das geflügelte Pferd Pegasus ist auch ein Sternbild am Herbsthimmel.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.25,
+   "mass": 48
   },
   {
    "id": "hippogreif",
@@ -278,7 +341,9 @@
    "seltenheit": "ungewoehnlich",
    "info": "Vorne Adler, hinten Pferd – erfunden vom italienischen Dichter Ariosto.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.26,
+   "mass": 51
   },
   {
    "id": "roc",
@@ -287,7 +352,9 @@
    "seltenheit": "selten",
    "info": "In »Tausendundeine Nacht« trägt der Riesenvogel Roch Elefanten durch die Luft.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.34,
+   "mass": 55
   },
   {
    "id": "donnervogel",
@@ -296,7 +363,9 @@
    "seltenheit": "selten",
    "info": "Bei vielen indigenen Völkern Nordamerikas macht der Donnervogel mit seinen Flügeln das Gewitter.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.3,
+   "mass": 48
   },
   {
    "id": "qilin",
@@ -304,7 +373,9 @@
    "gruppe": "wolkenreich",
    "seltenheit": "selten",
    "info": "Das chinesische Glückstier zeigt sich nur in friedlichen Zeiten.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.25,
+   "mass": 55
   },
   {
    "id": "phoenix",
@@ -313,7 +384,9 @@
    "seltenheit": "episch",
    "info": "Der Phönix verbrennt am Ende seines Lebens und steigt aus der Asche neu empor.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.18,
+   "mass": 59
   },
   {
    "id": "fenghuang",
@@ -322,7 +395,9 @@
    "seltenheit": "episch",
    "info": "Der chinesische Glücksvogel steht für Harmonie – oft zusammen mit dem Drachen.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.2,
+   "mass": 51
   },
   {
    "id": "wolkendrache",
@@ -331,7 +406,9 @@
    "seltenheit": "episch",
    "info": "Ostasiatische Drachen haben keine Flügel und bringen den Regen.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.34,
+   "mass": 56
   },
   {
    "id": "zwerg",
@@ -339,7 +416,9 @@
    "gruppe": "drachenberge",
    "seltenheit": "haeufig",
    "info": "Zwerge schmieden in nordischen Sagen Schätze tief im Berg.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.14,
+   "mass": 51
   },
   {
    "id": "erdgeist",
@@ -347,7 +426,9 @@
    "gruppe": "drachenberge",
    "seltenheit": "haeufig",
    "info": "Ein Erdelementar aus Fels und Moos.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.12,
+   "mass": 50
   },
   {
    "id": "feuergeist",
@@ -355,7 +436,9 @@
    "gruppe": "drachenberge",
    "seltenheit": "haeufig",
    "info": "Ein Feuerelementar; Paracelsus nannte Feuergeister »Salamander«.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.14,
+   "mass": 59
   },
   {
    "id": "wasserspeier",
@@ -364,7 +447,9 @@
    "seltenheit": "haeufig",
    "info": "Wasserspeier an Kirchen leiten Regenwasser ab – und sollen böse Geister fernhalten.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.13,
+   "mass": 52
   },
   {
    "id": "ork",
@@ -372,7 +457,9 @@
    "gruppe": "drachenberge",
    "seltenheit": "haeufig",
    "info": "Orks wurden durch die Bücher von J. R. R. Tolkien bekannt.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.22,
+   "mass": 53
   },
   {
    "id": "zyklop",
@@ -380,7 +467,9 @@
    "gruppe": "drachenberge",
    "seltenheit": "ungewoehnlich",
    "info": "Der einäugige Riese Polyphem sperrte in der Odyssee Odysseus in seine Höhle.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.32,
+   "mass": 55
   },
   {
    "id": "oger",
@@ -388,7 +477,9 @@
    "gruppe": "drachenberge",
    "seltenheit": "ungewoehnlich",
    "info": "Oger sind Menschenfresser-Riesen aus französischen Märchen – meist ziemlich dumm.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.3,
+   "mass": 57
   },
   {
    "id": "kokatrix",
@@ -397,7 +488,9 @@
    "seltenheit": "ungewoehnlich",
    "info": "Halb Hahn, halb Drache: Nach mittelalterlichen Sagen schlüpft sie aus einem Hahnenei.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.13,
+   "mass": 51
   },
   {
    "id": "milchdrache",
@@ -405,7 +498,9 @@
    "gruppe": "drachenberge",
    "seltenheit": "ungewoehnlich",
    "info": "Ausgedacht: ein Drachenjunges, das noch Milch statt Feuer spuckt.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.2,
+   "mass": 50
   },
   {
    "id": "minotaurus",
@@ -413,7 +508,9 @@
    "gruppe": "drachenberge",
    "seltenheit": "selten",
    "info": "Der Stiermensch lebte im Labyrinth von Kreta, bis Theseus ihn besiegte.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.28,
+   "mass": 57
   },
   {
    "id": "mantikor",
@@ -422,7 +519,9 @@
    "seltenheit": "selten",
    "info": "Löwenleib, Flügel, Stachelschwanz: ein persisches Fabelwesen.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.27,
+   "mass": 50
   },
   {
    "id": "kerberos",
@@ -430,7 +529,9 @@
    "gruppe": "drachenberge",
    "seltenheit": "selten",
    "info": "Der dreiköpfige Hund bewachte in der griechischen Sage den Eingang zur Unterwelt.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.27,
+   "mass": 49
   },
   {
    "id": "drache",
@@ -439,7 +540,9 @@
    "seltenheit": "episch",
    "info": "Ein roter Drache ist das Wappentier von Wales.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.36,
+   "mass": 38
   },
   {
    "id": "feuerdrache",
@@ -447,7 +550,9 @@
    "gruppe": "drachenberge",
    "seltenheit": "episch",
    "info": "Europäische Drachen speien Feuer und hüten Schätze.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.36,
+   "mass": 49
   },
   {
    "id": "jabberwock",
@@ -456,7 +561,9 @@
    "seltenheit": "episch",
    "info": "Ein Ungeheuer aus einem Unsinnsgedicht von Lewis Carroll (»Alice hinter den Spiegeln«).",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.34,
+   "mass": 53
   },
   {
    "id": "kappa",
@@ -464,7 +571,9 @@
    "gruppe": "nebelsee",
    "seltenheit": "haeufig",
    "info": "Japanischer Wassergeist mit einer Wasserschale auf dem Kopf – verbeugt er sich, verliert er seine Kraft.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.1,
+   "mass": 48
   },
   {
    "id": "shellycoat",
@@ -472,7 +581,9 @@
    "gruppe": "nebelsee",
    "seltenheit": "haeufig",
    "info": "Ein schottischer Bachgeist, dessen Muschelmantel bei jedem Schritt klappert.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.13,
+   "mass": 41
   },
   {
    "id": "asrai",
@@ -480,7 +591,9 @@
    "gruppe": "nebelsee",
    "seltenheit": "haeufig",
    "info": "Englische Wasserfeen, die im Sonnenlicht zu Wasser zerfließen.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.12,
+   "mass": 55
   },
   {
    "id": "wassergeist",
@@ -488,7 +601,9 @@
    "gruppe": "nebelsee",
    "seltenheit": "haeufig",
    "info": "Ein Wasserelementar; Paracelsus nannte Wassergeister »Undinen«.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.14,
+   "mass": 60
   },
   {
    "id": "selkie",
@@ -496,7 +611,9 @@
    "gruppe": "nebelsee",
    "seltenheit": "ungewoehnlich",
    "info": "Selkies sind Robben, die an Land ihr Fell ablegen – eine Sage von den schottischen Inseln.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.16,
+   "mass": 57
   },
   {
    "id": "jiaoren",
@@ -504,7 +621,9 @@
    "gruppe": "nebelsee",
    "seltenheit": "ungewoehnlich",
    "info": "Chinesische Meerleute, deren Tränen zu Perlen werden.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.18,
+   "mass": 58
   },
   {
    "id": "blaue_maenner",
@@ -512,7 +631,9 @@
    "gruppe": "nebelsee",
    "seltenheit": "ungewoehnlich",
    "info": "Sturmgeister vor Schottland, die Seeleute mit Reimrätseln prüfen.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.2,
+   "mass": 56
   },
   {
    "id": "kelpie",
@@ -520,7 +641,9 @@
    "gruppe": "nebelsee",
    "seltenheit": "selten",
    "info": "Das schottische Wasserpferd lockt Reiter ins Wasser.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.25,
+   "mass": 59
   },
   {
    "id": "nessie",
@@ -528,7 +651,9 @@
    "gruppe": "nebelsee",
    "seltenheit": "episch",
    "info": "Das Ungeheuer von Loch Ness: oft gesucht, nie gefunden.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.3,
+   "mass": 40
   },
   {
    "id": "seeschlange",
@@ -536,7 +661,9 @@
    "gruppe": "nebelsee",
    "seltenheit": "episch",
    "info": "Seeschlangen stehen auf alten Seekarten in den unbekannten Meeren.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.3,
+   "mass": 39
   },
   {
    "id": "eisgeist",
@@ -544,7 +671,9 @@
    "gruppe": "nordland",
    "seltenheit": "haeufig",
    "info": "Ein Eiselementar aus Splittern und Schneeflocken.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.12,
+   "mass": 56
   },
   {
    "id": "draugr",
@@ -552,7 +681,9 @@
    "gruppe": "nordland",
    "seltenheit": "haeufig",
    "info": "Ein Wiedergänger aus isländischen Sagas, der Grabhügel bewacht.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.2,
+   "mass": 57
   },
   {
    "id": "bigfoot",
@@ -560,7 +691,9 @@
    "gruppe": "nordland",
    "seltenheit": "haeufig",
    "info": "Der Waldmensch Nordamerikas – angebliche Fußspuren gibt es viele, Beweise keine.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.28,
+   "mass": 58
   },
   {
    "id": "troll",
@@ -568,7 +701,9 @@
    "gruppe": "nordland",
    "seltenheit": "ungewoehnlich",
    "info": "Norwegische Trolle werden im Sonnenlicht zu Stein.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.3,
+   "mass": 53
   },
   {
    "id": "yeti",
@@ -576,7 +711,9 @@
    "gruppe": "nordland",
    "seltenheit": "ungewoehnlich",
    "info": "Der »Schneemensch« des Himalaya; vermutete Spuren stammten meist von Bären.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.3,
+   "mass": 51
   },
   {
    "id": "werwolf",
@@ -584,7 +721,9 @@
    "gruppe": "nordland",
    "seltenheit": "ungewoehnlich",
    "info": "Mensch bei Tag, Wolf bei Vollmond – eine Sage aus ganz Europa.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.24,
+   "mass": 58
   },
   {
    "id": "wendigo",
@@ -592,7 +731,9 @@
    "gruppe": "nordland",
    "seltenheit": "ungewoehnlich",
    "info": "Ein Wintergeist aus Sagen der Algonkin-Völker Nordamerikas, Sinnbild für Hunger und Kälte.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.27,
+   "mass": 61
   },
   {
    "id": "yuki_onna",
@@ -600,7 +741,9 @@
    "gruppe": "nordland",
    "seltenheit": "selten",
    "info": "Die japanische Schneefrau erscheint in Schneestürmen.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.2,
+   "mass": 56
   },
   {
    "id": "joetunn",
@@ -608,7 +751,9 @@
    "gruppe": "nordland",
    "seltenheit": "selten",
    "info": "Die Riesen der nordischen Sage wohnen in Jötunheim.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.4,
+   "mass": 60
   },
   {
    "id": "eisdrache",
@@ -617,7 +762,9 @@
    "seltenheit": "episch",
    "info": "Ausgedacht nach alten Drachensagen: Sein Atem friert alles ein.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.36,
+   "mass": 47
   },
   {
    "id": "teufelchen",
@@ -625,7 +772,9 @@
    "gruppe": "geisterburg",
    "seltenheit": "haeufig",
    "info": "Kleine Teufel sind Spaßfiguren im Kasperltheater.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.09,
+   "mass": 50
   },
   {
    "id": "imp",
@@ -633,7 +782,9 @@
    "gruppe": "geisterburg",
    "seltenheit": "haeufig",
    "info": "Imps sind kleine, lästige Kobolde aus englischen Sagen.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.1,
+   "mass": 48
   },
   {
    "id": "rauchgeist",
@@ -642,7 +793,9 @@
    "seltenheit": "haeufig",
    "info": "Der japanische Enenra besteht aus Rauch und zeigt sich nur reinen Herzen.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.1,
+   "mass": 54
   },
   {
    "id": "schemen",
@@ -651,7 +804,9 @@
    "seltenheit": "haeufig",
    "info": "Ein Schemen ist ein Schattenbild – man sieht ihn nur aus dem Augenwinkel.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.14,
+   "mass": 53
   },
   {
    "id": "ghul",
@@ -659,7 +814,9 @@
    "gruppe": "geisterburg",
    "seltenheit": "haeufig",
    "info": "Ghule stammen aus arabischen Sagen und treiben sich auf Friedhöfen herum.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.19,
+   "mass": 53
   },
   {
    "id": "banshee",
@@ -668,7 +825,9 @@
    "seltenheit": "ungewoehnlich",
    "info": "Die irische Banshee klagt laut – eine Ruhe-Safari ist nichts für sie.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.2,
+   "mass": 55
   },
   {
    "id": "kirke",
@@ -676,7 +835,9 @@
    "gruppe": "geisterburg",
    "seltenheit": "ungewoehnlich",
    "info": "Die Zauberin Kirke verwandelte in der Odyssee die Gefährten des Odysseus in Schweine.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.2,
+   "mass": 53
   },
   {
    "id": "oni",
@@ -684,7 +845,9 @@
    "gruppe": "geisterburg",
    "seltenheit": "ungewoehnlich",
    "info": "Japanische Oger mit Hörnern und Keule; beim Fest Setsubun vertreibt man sie mit Bohnen.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.24,
+   "mass": 54
   },
   {
    "id": "dullahan",
@@ -692,7 +855,9 @@
    "gruppe": "geisterburg",
    "seltenheit": "selten",
    "info": "Der irische kopflose Reiter trägt seinen Kopf unter dem Arm.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.22,
+   "mass": 57
   },
   {
    "id": "lich",
@@ -700,7 +865,9 @@
    "gruppe": "geisterburg",
    "seltenheit": "selten",
    "info": "Ein untoter Zauberer aus Fantasy-Spielen.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.21,
+   "mass": 59
   },
   {
    "id": "yaksha",
@@ -708,7 +875,9 @@
    "gruppe": "geisterburg",
    "seltenheit": "selten",
    "info": "Yakshas sind Naturgeister aus Indien, die Schätze unter der Erde hüten.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.24,
+   "mass": 55
   },
   {
    "id": "mephisto",
@@ -716,7 +885,9 @@
    "gruppe": "geisterburg",
    "seltenheit": "selten",
    "info": "Der Teufel aus Goethes »Faust« – der Gelehrte Faust schließt mit ihm eine Wette ab.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.21,
+   "mass": 58
   },
   {
    "id": "abaddon",
@@ -724,7 +895,9 @@
    "gruppe": "geisterburg",
    "seltenheit": "episch",
    "info": "Abaddon ist in alten Schriften der Name eines Engels des Abgrunds.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.26,
+   "mass": 52
   },
   {
    "id": "baal",
@@ -732,7 +905,9 @@
    "gruppe": "geisterburg",
    "seltenheit": "episch",
    "info": "Baal war ein Gott im alten Syrien; spätere Sagen machten einen Dämonenfürsten daraus.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.28,
+   "mass": 54
   },
   {
    "id": "aziza",
@@ -740,7 +915,9 @@
    "gruppe": "oase",
    "seltenheit": "haeufig",
    "info": "Aziza sind hilfreiche Waldgeister aus Westafrika, die Jägern Wissen schenken.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.08,
+   "mass": 56
   },
   {
    "id": "mumie",
@@ -748,7 +925,9 @@
    "gruppe": "oase",
    "seltenheit": "haeufig",
    "info": "Im alten Ägypten wurden Tote einbalsamiert und in Leinenbinden gewickelt.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.2,
+   "mass": 54
   },
   {
    "id": "kaffeegeist",
@@ -757,7 +936,9 @@
    "seltenheit": "haeufig",
    "info": "Ausgedacht: Er duftet nach Kardamom – Kaffee kam einst über Arabien in die Welt.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.08,
+   "mass": 57
   },
   {
    "id": "basilisk",
@@ -765,7 +946,9 @@
    "gruppe": "oase",
    "seltenheit": "haeufig",
    "info": "Der Basilisk, »kleiner König« der Schlangen, sollte mit seinem Blick versteinern.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.12,
+   "mass": 47
   },
   {
    "id": "dschinn",
@@ -774,7 +957,9 @@
    "seltenheit": "ungewoehnlich",
    "info": "Dschinn sind Geister aus arabischen Sagen – der Flaschengeist aus Aladin ist einer.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.24,
+   "mass": 57
   },
   {
    "id": "naga",
@@ -782,7 +967,9 @@
    "gruppe": "oase",
    "seltenheit": "ungewoehnlich",
    "info": "Nagas sind Schlangenwesen aus Indien und Südostasien, oft Hüter von Wasser.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.22,
+   "mass": 54
   },
   {
    "id": "ifrit",
@@ -790,7 +977,9 @@
    "gruppe": "oase",
    "seltenheit": "selten",
    "info": "Ein besonders mächtiger Feuer-Dschinn aus »Tausendundeine Nacht«.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.26,
+   "mass": 59
   },
   {
    "id": "marid",
@@ -799,7 +988,9 @@
    "seltenheit": "selten",
    "info": "Marids sind die stolzesten Dschinn und wohnen im Meer.",
    "fuss": 61,
-   "fliegt": true
+   "fliegt": true,
+   "groesse": 0.26,
+   "mass": 58
   },
   {
    "id": "airavata",
@@ -807,7 +998,9 @@
    "gruppe": "oase",
    "seltenheit": "selten",
    "info": "Der weiße Elefant trägt in indischen Sagen den Gewittergott Indra.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.32,
+   "mass": 45
   },
   {
    "id": "sphinx",
@@ -815,7 +1008,9 @@
    "gruppe": "oase",
    "seltenheit": "episch",
    "info": "Die Sphinx von Gizeh ist über 4500 Jahre alt; die griechische Sphinx stellte Rätsel.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.28,
+   "mass": 50
   },
   {
    "id": "wolpertinger",
@@ -823,7 +1018,122 @@
    "gruppe": null,
    "seltenheit": "ungewoehnlich",
    "info": "Ein bayerisches Fabeltier aus Hase, Ente und Reh – mit Geweih und Flügeln.",
-   "fuss": 61
+   "fuss": 61,
+   "groesse": 0.1,
+   "mass": 56
+  },
+  {
+   "id": "laternenfrosch",
+   "name": "Laternenfrosch",
+   "gruppe": "fantasie",
+   "seltenheit": "haeufig",
+   "info": "Ausgedacht: Seine Kehle leuchtet wie eine Laterne, wenn er leise quakt.",
+   "fuss": 60,
+   "groesse": 0.05,
+   "mass": 35
+  },
+  {
+   "id": "greif",
+   "name": "Greif",
+   "gruppe": "fantasie",
+   "seltenheit": "ungewoehnlich",
+   "info": "Halb Adler, halb Löwe: Der Greif bewacht in Sagen Gold und Schätze.",
+   "fuss": 62,
+   "groesse": 0.24,
+   "mass": 54
+  },
+  {
+   "id": "pilzwichtel",
+   "name": "Pilzwichtel",
+   "gruppe": "fantasie",
+   "seltenheit": "haeufig",
+   "info": "Ausgedacht: Pilzwichtel wohnen unter ihrem eigenen Hut und kommen nur bei Stille heraus.",
+   "fuss": 61,
+   "groesse": 0.08,
+   "mass": 30
+  },
+  {
+   "id": "kristallschnecke",
+   "name": "Kristallschnecke",
+   "gruppe": "fantasie",
+   "seltenheit": "haeufig",
+   "info": "Ausgedacht: Ihr Haus wächst aus Kristall und leuchtet, wenn es ruhig ist.",
+   "fuss": 60,
+   "groesse": 0.05,
+   "mass": 32
+  },
+  {
+   "id": "feendrache",
+   "name": "Feendrache",
+   "gruppe": "fantasie",
+   "seltenheit": "haeufig",
+   "info": "Ausgedacht: so klein wie eine Libelle und harmlos – er pustet nur Funken statt Feuer.",
+   "fuss": 54,
+   "fliegt": true,
+   "groesse": 0.07,
+   "mass": 38
+  },
+  {
+   "id": "wolkenschaf",
+   "name": "Wolkenschaf",
+   "gruppe": "fantasie",
+   "seltenheit": "haeufig",
+   "info": "Ausgedacht: Sein Fell ist so leicht, dass es über die Wiese schwebt.",
+   "fuss": 57,
+   "fliegt": true,
+   "groesse": 0.11,
+   "mass": 30
+  },
+  {
+   "id": "moosling",
+   "name": "Moosling",
+   "gruppe": "fantasie",
+   "seltenheit": "haeufig",
+   "info": "Ausgedacht: Ein Moosling sieht aus wie ein Mooshügel – bis er blinzelt.",
+   "fuss": 60,
+   "groesse": 0.07,
+   "mass": 28
+  },
+  {
+   "id": "elwedritsche",
+   "name": "Elwedritsche",
+   "gruppe": "fantasie",
+   "seltenheit": "ungewoehnlich",
+   "info": "Ein Fabelvogel aus der Pfalz: halb Huhn, halb Ente, mit Geweih – man fängt ihn nur nachts mit Sack und Laterne.",
+   "fuss": 60,
+   "groesse": 0.1,
+   "mass": 39
+  },
+  {
+   "id": "gartenschildkroete",
+   "name": "Gartenschildkröte",
+   "gruppe": "fantasie",
+   "seltenheit": "ungewoehnlich",
+   "info": "Ausgedacht: Sie ist so langsam, dass auf ihrem Panzer ein kleiner Garten wächst.",
+   "fuss": 60,
+   "groesse": 0.14,
+   "mass": 33
+  },
+  {
+   "id": "sternenhirsch",
+   "name": "Sternenhirsch",
+   "gruppe": "fantasie",
+   "seltenheit": "selten",
+   "info": "Ausgedacht: Sein Fell trägt ein Sternbild, und das Geweih glitzert wie Eis.",
+   "fuss": 61,
+   "groesse": 0.26,
+   "mass": 60
+  },
+  {
+   "id": "himmelswal",
+   "name": "Himmelswal",
+   "gruppe": "fantasie",
+   "seltenheit": "episch",
+   "info": "Ausgedacht: Er schwimmt durch die Wolken und singt so tief, dass man es nur im Bauch spürt.",
+   "fuss": 54,
+   "fliegt": true,
+   "groesse": 0.3,
+   "mass": 41
   }
  ]
 }

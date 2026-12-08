@@ -54,10 +54,24 @@ describe("Ruhe-Safari: Szenen und Stile", () => {
     const { existsSync } = await import("node:fs");
     const ids = SZENEN.filter(s => SAGEN_IDS.includes(s.id)).flatMap(s => s.tiere.map(t => t.id));
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids.sort()).toEqual(KREATUREN.filter(k => k.gruppe).map(k => k.id).sort());
+    expect(ids.sort()).toEqual(KREATUREN.filter(k => k.gruppe && SAGEN_IDS.includes(k.gruppe)).map(k => k.id).sort());
     for (const k of KREATUREN) expect(existsSync(`public/pixel/kreaturen/${k.id}.png`), k.id).toBe(true);
     for (const id of SAGEN_IDS) for (const d of [`${id}-tag.webp`, `${id}-nacht.webp`, `${id}-pixel-tag.png`, `${id}-pixel-nacht.png`])
       expect(existsSync(`public/ruhesafari/${d}`), d).toBe(true);
+  });
+
+  it("Fantasie: alle Wesen als Bogen, nach Größe gestaffelt", () => {
+    const fantasie = SZENEN.find(s => s.id === "fantasie")!;
+    const boegen = PIXEL_SAETZE.fantasie.boegen ?? {};
+    for (const t of fantasie.tiere) expect(boegen[t.id], t.id).toBeTruthy();
+    for (const k of KREATUREN.filter(k => k.gruppe === "fantasie")) expect(fantasie.tiere.some(t => t.id === k.id), k.id).toBe(true);
+    const g = (id: string) => fantasie.tiere.find(t => t.id === id)!.groesse;
+    expect(g("irrlicht")).toBeLessThan(g("einhorn"));
+    expect(g("einhorn")).toBeLessThan(g("drache"));
+    for (const k of KREATUREN) {
+      expect(k.mass, k.id).toBeGreaterThan(10);
+      expect(k.groesse, k.id).toBeGreaterThan(0);
+    }
   });
 
   it("Bögen in klassischen Szenen: Ziel existiert, Szene ist fein genug, kein altes Sprite daneben", () => {

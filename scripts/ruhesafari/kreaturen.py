@@ -287,8 +287,21 @@ if __name__ == "__main__":
             e["fliegt"] = True
         eintraege.append(e)
         print(kid, os.path.basename(datei)[:60], len(palette), "Farben")
+    # selbst gezeichnete Wesen (kreaturen_zeichnen.py) und Maße (kreaturen_masse.py) behalten
+    gruppen = dict(GRUPPEN)
+    if os.path.exists(JSON_DATEI):
+        with open(JSON_DATEI, encoding="utf-8") as f:
+            bisher = json.load(f)
+        gruppen = {**bisher.get("gruppen", {}), **GRUPPEN}
+        alt_je_id = {e["id"]: e for e in bisher["kreaturen"]}
+        for e in eintraege:
+            for feld in ("mass", "groesse"):
+                if feld in alt_je_id.get(e["id"], {}):
+                    e[feld] = alt_je_id[e["id"]][feld]
+        ids = {e["id"] for e in eintraege}
+        eintraege += [e for e in bisher["kreaturen"] if e["id"] not in ids]
     with open(JSON_DATEI, "w", encoding="utf-8") as f:
-        json.dump({"gruppen": GRUPPEN, "zeilen": ["ruhig", "bewegen", "aktion", "ausruhen"], "kreaturen": eintraege},
+        json.dump({"gruppen": gruppen, "zeilen": ["ruhig", "bewegen", "aktion", "ausruhen"], "kreaturen": eintraege},
                   f, ensure_ascii=False, indent=1)
     if len(sys.argv) > 2:
         sp = 8

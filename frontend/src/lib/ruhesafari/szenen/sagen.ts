@@ -52,7 +52,7 @@ export const SAGEN_SZENEN: Szene[] = WELTEN.map(w => ({
     name: k.name,
     seltenheit: k.seltenheit,
     ort: k.fliegt ? w.himmel : w.wasser && IM_WASSER.has(k.id) ? w.wasser : w.boden,
-    groesse: 0.24,
+    groesse: k.groesse,
     ruhe: k.fliegt ? "schweben" : "atmen",
     info: k.info,
   })),

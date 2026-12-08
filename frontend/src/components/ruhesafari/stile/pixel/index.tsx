@@ -20,7 +20,7 @@ import { DSCHUNGEL_PIXEL } from "./dschungel";
 import { URZEIT_PIXEL } from "./urzeit";
 import { FANTASIE_PIXEL } from "./fantasie";
 import { SAGEN_PIXEL } from "../sagen";
-import { figurFuer, kreaturBildJetzt, KreaturStandbild, type KreaturFigur } from "../kreatur";
+import { bogenPixel, figurFuer, kreaturBildJetzt, KreaturStandbild, type KreaturFigur } from "../kreatur";
 import { bildOrt, kreaturBild, KREATUR_SEITE } from "@/lib/pixel/kreaturen";
 
 const SAETZE: Record<string, PixelSzene> = {
@@ -247,10 +247,13 @@ function PixelBuehne(props: BuehnenProps) {
         const fluchtMs = fliehend ? jetzt - flucht.current.get(s.nr)! : 0;
         const { k, dy } = kreaturBildJetzt(fig, alter, s.nr * 7919, fliehend, fluchtMs, ruhig);
         const o = bildOrt(k);
-        const b = KREATUR_SEITE / aufl;
+        // Größe aus der Szene; Fliegendes oben gilt als mittlere Tiefe statt als weit weg
+        const hoch = (nachTier.get(s.tierId)?.groesse ?? 0.24) * PH * (0.45 + 0.65 * Math.max(s.y, 0.7)) * aufl;
+        const px = bogenPixel(fig, hoch) / aufl;
+        const b = KREATUR_SEITE * px;
         const rund = (v: number) => Math.round(v * aufl) / aufl;
         let x = s.x * PB - b / 2;
-        let y = s.y * PH - (fig.fuss + 1 + dy) / aufl;
+        let y = s.y * PH - (fig.fuss + 1 + dy) * px;
         let alpha = ruhig ? 1 : Math.min(1, alter / 1200);
         if (fliehend) {
           const fp = fluchtMs / 1800;
@@ -259,7 +262,7 @@ function PixelBuehne(props: BuehnenProps) {
         }
         ctx.globalAlpha = alpha * 0.2;
         ctx.fillStyle = "#000";
-        if (!fliehend) ctx.fillRect(rund(s.x * PB - b * 0.25), rund(s.y * PH), rund(b * 0.5), 2 / aufl);
+        if (!fliehend && !fig.fliegt) ctx.fillRect(rund(s.x * PB - fig.mass * px * 0.3), rund(s.y * PH), rund(fig.mass * px * 0.6), 2 / aufl);
         ctx.globalAlpha = alpha;
         ctx.save();
         ctx.translate(rund(x) + (s.gespiegelt ? b : 0), rund(y));

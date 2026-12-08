@@ -33,4 +33,10 @@
   (`public/pixel/kreaturen/*.png`, Liste `lib/pixel/kreaturen.json`). Ausgelassen:
   Blut, freizügige Fassungen, Figuren fremder Marken und religiös heikle Figuren.
 
+- Fantasie-Eigenerfindungen (Greif, Pilzwichtel, Kristallschnecke, Feendrache,
+  Laternenfrosch, Wolkenschaf, Moosling, Elwedritsche, Gartenschildkröte, Sternenhirsch,
+  Himmelswal): eigene Bögen im gleichen Stil, aus Formteilen gezeichnet mit
+  `scripts/ruhesafari/kreaturen_zeichnen.py`. Größen aller Bögen:
+  `scripts/ruhesafari/kreaturen_masse.py`.
+
 Wer etwas Fremdes hinzufügt (Bild, Ton), trägt hier Quelle, Urheber und Lizenz ein.

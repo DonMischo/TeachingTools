@@ -17,6 +17,8 @@ export function kreaturFigur(k: Kreatur) {
   const schweben = (i: number) => (k.fliegt ? [0, 2, 3, 2][i] : 0);
   return {
     fuss: k.fuss,
+    mass: k.mass,
+    fliegt: !!k.fliegt,
     animationen: {
       huepfen: reihe(1, ZEILEN_MS[1], schweben),
       sitzen: reihe(0, ZEILEN_MS[0], schweben),
@@ -44,7 +46,16 @@ export function kreaturBildJetzt(f: KreaturFigur, alterMs: number, versatz: numb
   return { k: Number(bild), dy };
 }
 
-/** Bewegtes Fabelwesen im 100 × 100-Kasten des Vektor-Stils (Fußpunkt 50 | 100). */
+/**
+ * Wie viele Bildschirmpixel ein Bogenpixel bekommt, damit die Figur hoch Bildschirmpixel misst:
+ * ganzzahlig beim Vergrößern, 1/n beim Verkleinern – so bleibt das Pixelraster gleichmäßig.
+ */
+export function bogenPixel(f: KreaturFigur, hoch: number) {
+  const p = hoch / f.mass;
+  return p >= 1 ? Math.round(p) : 1 / Math.max(1, Math.round(1 / p));
+}
+
+/** Bewegtes Fabelwesen im 100 × 100-Kasten des Vektor-Stils (Fußpunkt 50 | 100, Figur 100 hoch). */
 export function KreaturSvg({ id, flucht }: { id: string; flucht?: boolean }) {
   const f = figurFuer(id);
   const [start] = useState(() => Date.now());
@@ -59,9 +70,9 @@ export function KreaturSvg({ id, flucht }: { id: string; flucht?: boolean }) {
   if (!f) return null;
   const { k, dy } = kreaturBildJetzt(f, jetzt - start, start % 7919, !!flucht, fluchtSeit == null ? 0 : jetzt - fluchtSeit, false);
   const { x, y } = bildOrt(k);
-  const s = 100 / KREATUR_SEITE;
+  const s = 100 / f.mass;
   return (
-    <svg x="0" y={100 - (f.fuss + 1 + dy) * s} width="100" height="100" viewBox={`${x} ${y} ${KREATUR_SEITE} ${KREATUR_SEITE}`} overflow="hidden">
+    <svg x={50 - (KREATUR_SEITE / 2) * s} y={100 - (f.fuss + 1 + dy) * s} width={KREATUR_SEITE * s} height={KREATUR_SEITE * s} viewBox={`${x} ${y} ${KREATUR_SEITE} ${KREATUR_SEITE}`} overflow="hidden">
       <image href={kreaturBild(id)} width={KREATUR_SEITE * 4} height={KREATUR_SEITE * 4} style={{ imageRendering: "pixelated" }} />
     </svg>
   );
