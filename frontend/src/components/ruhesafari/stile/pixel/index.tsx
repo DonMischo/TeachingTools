@@ -114,12 +114,16 @@ function PixelBuehne(props: BuehnenProps) {
     const ctx = roh.getContext("2d", { willReadFrequently: true });
     if (!c || !ctx || !sicht) return;
     const zeigen = () => {
-      const f = aktuell.current.aufloesung ?? 4;
-      if (c.width !== PB * f) { c.width = PB * f; c.height = PH * f; }
-      const daten = ctx.getImageData(0, 0, PB, PH);
+      const rb = roh.width;
+      const rh = roh.height;
+      // feine Bühnen (480 × 270) höchstens noch verdoppeln
+      const wunsch = aktuell.current.aufloesung ?? 4;
+      const f: 1 | 2 | 4 = rb > PB ? (wunsch === 1 ? 1 : 2) : wunsch;
+      if (c.width !== rb * f || c.height !== rh * f) { c.width = rb * f; c.height = rh * f; }
+      const daten = ctx.getImageData(0, 0, rb, rh);
       if (f === 1) { sicht.putImageData(daten, 0, 0); return; }
-      const gross = hochskalieren(new Uint32Array(daten.data.buffer), PB, PH, f);
-      sicht.putImageData(new ImageData(new Uint8ClampedArray(gross.buffer as ArrayBuffer), PB * f, PH * f), 0, 0);
+      const gross = hochskalieren(new Uint32Array(daten.data.buffer), rb, rh, f);
+      sicht.putImageData(new ImageData(new Uint8ClampedArray(gross.buffer as ArrayBuffer), rb * f, rh * f), 0, 0);
     };
     let land: { key: string; bild: HTMLCanvasElement } | null = null;
     let laeuft = true;
@@ -128,6 +132,11 @@ function PixelBuehne(props: BuehnenProps) {
     const zeichne = (t: number) => {
       const { szene, tiere, geflohen, nacht, himmel, ruhig } = aktuell.current;
       const satz = SAETZE[szene.id] ?? SAVANNE_PIXEL;
+      // Auflösung der Szene: Fläche anpassen, gezeichnet wird in 160 × 90-Koordinaten
+      const a = satz.aufloesung ?? 1;
+      if (roh.width !== PB * a) { roh.width = PB * a; roh.height = PH * a; land = null; }
+      ctx.setTransform(a, 0, 0, a, 0, 0);
+      ctx.imageSmoothingEnabled = false;
       const jetzt = Date.now();
       if (aktuell.current.trueb !== trueb.current.wert) trueb.current = { wert: aktuell.current.trueb, seit: jetzt };
       const tp = Math.min(1, (jetzt - trueb.current.seit) / 2500);
@@ -166,22 +175,27 @@ function PixelBuehne(props: BuehnenProps) {
       const key = `${szene.id}:${nacht}`;
       if (!land || land.key !== key) {
         const bild = document.createElement("canvas");
-        bild.width = PB;
-        bild.height = PH;
+        bild.width = roh.width;
+        bild.height = roh.height;
         const bctx = bild.getContext("2d")!;
         let fertig = true;
         if (satz.bild) {
           const vorlage = ladeBild(nacht ? satz.bild.nacht : satz.bild.tag);
           if (vorlage) {
-            bctx.imageSmoothingEnabled = true;
+            // fertige Pixel-Art (genau 160 × 90) bleibt scharf, größere Bilder werden weich verkleinert
+            const passt = vorlage.naturalWidth === bild.width && vorlage.naturalHeight === bild.height;
+            bctx.imageSmoothingEnabled = !passt;
             bctx.imageSmoothingQuality = "high";
-            bctx.drawImage(vorlage, 0, 0, PB, PH);
+            bctx.drawImage(vorlage, 0, 0, bild.width, bild.height);
           } else fertig = false;
-        } else satz.hintergrund?.(bctx, nacht);
+        } else {
+          bctx.setTransform(bild.width / PB, 0, 0, bild.width / PB, 0, 0);
+          satz.hintergrund?.(bctx, nacht);
+        }
         if (fertig) land = { key, bild };
-        else ctx.drawImage(bild, 0, 0);
+        else ctx.drawImage(bild, 0, 0, PB, PH);
       }
-      if (land) ctx.drawImage(land.bild, 0, 0);
+      if (land) ctx.drawImage(land.bild, 0, 0, PB, PH);
 
       // Tiere, hinten zuerst
       const nachTier = new Map(szene.tiere.map(x => [x.id, x]));

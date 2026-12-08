@@ -1,6 +1,6 @@
 /**
- * Fantasie im Pixel-Stil: Landschaft ist derselbe Blender-Render wie im
- * Vektor-Stil, auf 160 × 90 verkleinert (danach Scale2x). Fabelwesen als Sprites.
+ * Fantasie im Pixel-Stil: feinere Bühne (480 × 270). Die Landschaft ist eine Pixel-Art-
+ * Fassung des Blender-Renders (48 Farben, harte Kanten); Fabelwesen als Sprites, 3-fach.
  */
 import type { PixelSzene } from "./typen";
 
@@ -14,7 +14,10 @@ export const FANTASIE_PIXEL: PixelSzene = {
   palette: PAL,
   himmel: { tag: ["#7ab4ec", "#d4e8fb"], nacht: ["#0e1638", "#2e2a5e"] },
   bogen: { rand: 43, scheitel: 11 },
-  bild: { tag: "/ruhesafari/fantasie-tag.webp", nacht: "/ruhesafari/fantasie-nacht.webp" },
+  // feinere Pixelbühne: 480 × 270; Landschaft ist die Pixel-Art-Fassung des Blender-Renders
+  // (scripts/ruhesafari/pixel_hintergrund.py, Breite 480, 48 Farben)
+  aufloesung: 3,
+  bild: { tag: "/ruhesafari/fantasie-pixel-tag.png", nacht: "/ruhesafari/fantasie-pixel-nacht.png" },
   wolke: "#7a7090",
   tiere: {
     irrlicht: [
