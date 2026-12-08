@@ -14,4 +14,8 @@
   eigener Gestaltung; Pilzwichtel, Kristallschnecke, Feendrache, Laternenfrosch,
   Wolkenschaf, Moosling, Gartenschildkröte, Sternenhirsch und Himmelswal sind eigene Erfindungen.
 
+- Fantasie-Hintergrund: Aufbau (Schneeberge, Gletscher, Schloss, Wasserfall, Wüste,
+  Vulkan, Kristallhöhle) nach einer Bildvorlage, die die Lehrkraft am 2026-12-08
+  geliefert hat; vereinfacht und als eigener Code neu gezeichnet, keine Pixel übernommen.
+
 Wer etwas Fremdes hinzufügt (Bild, Ton), trägt hier Quelle, Urheber und Lizenz ein.
