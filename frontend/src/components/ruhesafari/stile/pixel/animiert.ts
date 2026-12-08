@@ -26,7 +26,7 @@ export interface AnimFigur {
 export const ablaufDauer = (a: Ablauf) => a.ms.reduce((s, m) => s + m, 0);
 
 /** Welches Bild nach `zeit` ms läuft (in Schleife, oder auf dem letzten stehen bleiben). */
-export function bildImAblauf(f: AnimFigur, name: string, zeit: number, schleife = true): { bild: string; dy: number } {
+export function bildImAblauf(f: Pick<AnimFigur, "animationen">, name: string, zeit: number, schleife = true): { bild: string; dy: number } {
   const a = f.animationen[name] ?? Object.values(f.animationen)[0];
   const gesamt = ablaufDauer(a);
   let rest = schleife ? ((zeit % gesamt) + gesamt) % gesamt : Math.min(Math.max(0, zeit), gesamt - 1);
@@ -43,7 +43,7 @@ export function bildImAblauf(f: AnimFigur, name: string, zeit: number, schleife 
  * Umschauen, Blinzeln), zwischendurch Ruhen; beim Weglaufen Fliegen.
  * `versatz` (z. B. aus der Sichtungsnummer) verhindert, dass alle im Gleichtakt dösen.
  */
-export function ablaufFuer(f: AnimFigur, alterMs: number, versatz: number, fliehend: boolean, fluchtMs = 0): { name: string; zeit: number } {
+export function ablaufFuer(f: Pick<AnimFigur, "animationen">, alterMs: number, versatz: number, fliehend: boolean, fluchtMs = 0): { name: string; zeit: number } {
   if (fliehend) return { name: "fliegen", zeit: fluchtMs };
   const hupf = f.animationen.huepfen ? ablaufDauer(f.animationen.huepfen) * 2 : 0;
   if (alterMs < hupf) return { name: "huepfen", zeit: alterMs };

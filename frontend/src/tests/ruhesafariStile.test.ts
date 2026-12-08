@@ -2,15 +2,24 @@ import { describe, expect, it } from "vitest";
 import { SZENEN } from "@/lib/ruhesafari/szenen";
 import { STILE } from "@/components/ruhesafari/stile";
 import { PIXEL_SAETZE } from "@/components/ruhesafari/stile/pixel";
+import { SAGEN_IDS } from "@/lib/ruhesafari/szenen/sagen";
+import { SELTENHEITEN } from "@/lib/ruhesafari/typen";
+import { KREATUREN } from "@/lib/pixel/kreaturen";
 
 describe("Ruhe-Safari: Szenen und Stile", () => {
   it("jede Szene hat 5 häufige, 3 ungewöhnliche, 1 seltenes, 1 episches Tier je Zehnerreihe – mit gültigem Ort", () => {
-    expect(SZENEN.map(s => s.id)).toEqual(["savanne", "riff", "wald", "arktis", "dschungel", "urzeit", "fantasie"]);
+    expect(SZENEN.map(s => s.id)).toEqual(["savanne", "riff", "wald", "arktis", "dschungel", "urzeit", "fantasie", ...SAGEN_IDS]);
     for (const s of SZENEN) {
       const zahl = (st: string) => s.tiere.filter(t => t.seltenheit === st).length;
-      const reihen = s.tiere.length / 10;
-      expect(Number.isInteger(reihen), s.id).toBe(true);
-      expect([zahl("haeufig"), zahl("ungewoehnlich"), zahl("selten"), zahl("episch")], s.id).toEqual([5, 3, 1, 1].map(n => n * reihen));
+      if (SAGEN_IDS.includes(s.id)) {
+        // Sagenwelten: so viele Wesen, wie es Bögen gibt – jede Stufe kommt vor, Häufige sind die größte Gruppe
+        expect(SELTENHEITEN.every(st => zahl(st) > 0), s.id).toBe(true);
+        expect(zahl("haeufig"), s.id).toBeGreaterThanOrEqual(Math.max(zahl("selten"), zahl("episch")));
+      } else {
+        const reihen = s.tiere.length / 10;
+        expect(Number.isInteger(reihen), s.id).toBe(true);
+        expect([zahl("haeufig"), zahl("ungewoehnlich"), zahl("selten"), zahl("episch")], s.id).toEqual([5, 3, 1, 1].map(n => n * reihen));
+      }
       expect(new Set(s.tiere.map(t => t.id)).size).toBe(s.tiere.length);
       for (const t of s.tiere) {
         for (const [a, b] of [t.ort.x, t.ort.y]) {
@@ -39,5 +48,15 @@ describe("Ruhe-Safari: Szenen und Stile", () => {
         expect(Object.keys(satz.palette).length).toBeLessThanOrEqual(20);
       }
     }
+  });
+
+  it("jedes Fabelwesen mit Gruppe steht in genau einer Sagenwelt, jedes hat seinen Bogen", async () => {
+    const { existsSync } = await import("node:fs");
+    const ids = SZENEN.filter(s => SAGEN_IDS.includes(s.id)).flatMap(s => s.tiere.map(t => t.id));
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.sort()).toEqual(KREATUREN.filter(k => k.gruppe).map(k => k.id).sort());
+    for (const k of KREATUREN) expect(existsSync(`public/pixel/kreaturen/${k.id}.png`), k.id).toBe(true);
+    for (const id of SAGEN_IDS) for (const d of [`${id}-tag.webp`, `${id}-nacht.webp`, `${id}-pixel-tag.png`, `${id}-pixel-nacht.png`])
+      expect(existsSync(`public/ruhesafari/${d}`), d).toBe(true);
   });
 });

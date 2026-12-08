@@ -13,6 +13,8 @@ import { ARKTIS_SVG } from "./arktis";
 import { DSCHUNGEL_SVG } from "./dschungel";
 import { URZEIT_SVG } from "./urzeit";
 import { FANTASIE_SVG } from "./fantasie";
+import { SAGEN_SVG } from "../sagen";
+import { figurFuer, KreaturStandbild } from "../kreatur";
 
 const SAETZE: Record<string, SvgSzene> = {
   savanne: SAVANNE_SVG,
@@ -22,6 +24,7 @@ const SAETZE: Record<string, SvgSzene> = {
   dschungel: DSCHUNGEL_SVG,
   urzeit: URZEIT_SVG,
   fantasie: FANTASIE_SVG,
+  ...SAGEN_SVG,
 };
 
 const B = 1600;
@@ -72,7 +75,7 @@ const TRUEBUNG = Array.from({ length: 70 }, (_, i) => ({
   x: (i * 211.3) % B, y: (i * 127.9) % H, r: 2 + (i % 4) * 1.5, d: (i % 9) * 0.6,
 }));
 
-function TierG({ s, tier, Bild, flucht }: { s: Sichtung; tier: Tier; Bild: React.FC; flucht?: boolean }) {
+function TierG({ s, tier, Bild, flucht }: { s: Sichtung; tier: Tier; Bild: React.FC<{ flucht?: boolean }>; flucht?: boolean }) {
   // leichte Tiefe: weiter hinten (kleineres y) etwas kleiner
   const h = tier.groesse * H * (0.45 + 0.65 * s.y);
   const k = h / 100;
@@ -85,7 +88,7 @@ function TierG({ s, tier, Bild, flucht }: { s: Sichtung; tier: Tier; Bild: React
         <g transform={s.gespiegelt ? "translate(100 0) scale(-1 1)" : undefined}>
           <g className={`rs-i rs-${tier.ruhe}`} style={{ animationDelay: `${-(s.nr * 1.37) % 5}s` }}>
             <ellipse cx="50" cy="99" rx="30" ry="3" fill="#000" opacity="0.12" />
-            <Bild />
+            <Bild flucht={flucht} />
           </g>
         </g>
       </g>
@@ -177,6 +180,7 @@ function SvgBuehne({ szene, tiere, geflohen, trueb, nacht, himmel, ruhig }: Bueh
 }
 
 function TierBild({ szene, tier, groesse }: { szene: string; tier: string; groesse: number }) {
+  if (SAGEN_SVG[szene] && figurFuer(tier)) return <KreaturStandbild id={tier} groesse={groesse} />;
   const Bild = SAETZE[szene]?.tiere[tier];
   return (
     <svg viewBox="-5 -5 110 110" width={groesse} height={groesse} aria-hidden>

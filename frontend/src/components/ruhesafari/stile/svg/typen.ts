@@ -22,5 +22,6 @@ export interface SvgSzene {
   unterWasser?: boolean;
   /** Farbe der Wolken, wenn es zu laut wird */
   wolke: string;
-  tiere: Record<string, FC>;
+  /** je Tier ein Bild; `flucht` bekommen Bilder, die beim Weglaufen anders aussehen (Fabelwesen-Bögen) */
+  tiere: Record<string, FC<{ flucht?: boolean }>>;
 }

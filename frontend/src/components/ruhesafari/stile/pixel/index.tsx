@@ -19,6 +19,9 @@ import { ARKTIS_PIXEL } from "./arktis";
 import { DSCHUNGEL_PIXEL } from "./dschungel";
 import { URZEIT_PIXEL } from "./urzeit";
 import { FANTASIE_PIXEL } from "./fantasie";
+import { SAGEN_PIXEL } from "../sagen";
+import { figurFuer, kreaturBildJetzt, KreaturStandbild, type KreaturFigur } from "../kreatur";
+import { bildOrt, kreaturBild, KREATUR_SEITE } from "@/lib/pixel/kreaturen";
 
 const SAETZE: Record<string, PixelSzene> = {
   savanne: SAVANNE_PIXEL,
@@ -28,6 +31,7 @@ const SAETZE: Record<string, PixelSzene> = {
   dschungel: DSCHUNGEL_PIXEL,
   urzeit: URZEIT_PIXEL,
   fantasie: FANTASIE_PIXEL,
+  ...SAGEN_PIXEL,
 };
 
 // ── Sprites vorbereiten ────────────────────────────────────────────────────
@@ -228,9 +232,41 @@ function PixelBuehne(props: BuehnenProps) {
         ctx.drawImage(cv, rund(x), rund(y), b, h);
         ctx.globalAlpha = 1;
       };
+      // Fabelwesen aus einem Bogen (64 × 64 je Bild, Figurpixel = Bühnenpixel)
+      const maleBogen = (s: Sichtung, fliehend: boolean, fig: KreaturFigur) => {
+        const quelle = ladeBild(kreaturBild(s.tierId));
+        if (!quelle) return;
+        const alter = jetzt - s.seit;
+        if (fliehend && !flucht.current.has(s.nr)) flucht.current.set(s.nr, jetzt);
+        const fluchtMs = fliehend ? jetzt - flucht.current.get(s.nr)! : 0;
+        const { k, dy } = kreaturBildJetzt(fig, alter, s.nr * 7919, fliehend, fluchtMs, ruhig);
+        const o = bildOrt(k);
+        const b = KREATUR_SEITE / aufl;
+        const rund = (v: number) => Math.round(v * aufl) / aufl;
+        let x = s.x * PB - b / 2;
+        let y = s.y * PH - (fig.fuss + 1 + dy) / aufl;
+        let alpha = ruhig ? 1 : Math.min(1, alter / 1200);
+        if (fliehend) {
+          const fp = fluchtMs / 1800;
+          x += fp * fp * 200 * (s.gespiegelt ? -1 : 1);
+          alpha = Math.max(0, 1 - fp * 0.8);
+        }
+        ctx.globalAlpha = alpha * 0.2;
+        ctx.fillStyle = "#000";
+        if (!fliehend) ctx.fillRect(rund(s.x * PB - b * 0.25), rund(s.y * PH), rund(b * 0.5), 2 / aufl);
+        ctx.globalAlpha = alpha;
+        ctx.save();
+        ctx.translate(rund(x) + (s.gespiegelt ? b : 0), rund(y));
+        if (s.gespiegelt) ctx.scale(-1, 1);
+        ctx.drawImage(quelle, o.x, o.y, KREATUR_SEITE, KREATUR_SEITE, 0, 0, b, b);
+        ctx.restore();
+        ctx.globalAlpha = 1;
+      };
       const male = (s: Sichtung, fliehend: boolean) => {
         const fig = satz.animiert?.[s.tierId];
         if (fig) { maleAnimiert(s, fliehend, fig); return; }
+        const bogen = SAGEN_PIXEL[szene.id] ? figurFuer(s.tierId) : null;
+        if (bogen) { maleBogen(s, fliehend, bogen); return; }
         const zeilen = satz.tiere[s.tierId];
         const tier = nachTier.get(s.tierId);
         if (!zeilen || !tier) return;
@@ -307,6 +343,11 @@ function PixelBuehne(props: BuehnenProps) {
 }
 
 function TierBild({ szene, tier, groesse }: { szene: string; tier: string; groesse: number }) {
+  if (SAGEN_PIXEL[szene] && figurFuer(tier)) return <KreaturStandbild id={tier} groesse={groesse} />;
+  return <SpriteBild szene={szene} tier={tier} groesse={groesse} />;
+}
+
+function SpriteBild({ szene, tier, groesse }: { szene: string; tier: string; groesse: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const satz = SAETZE[szene];
   const fig = satz?.animiert?.[tier];
@@ -330,7 +371,7 @@ export const PIXEL_STIL: StilDef = {
   name: "Pixel",
   Buehne: PixelBuehne,
   TierBild,
-  hatTier: (szene, tier) => !!(SAETZE[szene]?.tiere[tier] || SAETZE[szene]?.animiert?.[tier]),
+  hatTier: (szene, tier) => !!(SAETZE[szene]?.tiere[tier] || SAETZE[szene]?.animiert?.[tier] || (SAGEN_PIXEL[szene] && figurFuer(tier))),
 };
 
 /** Für Tests: alle Sätze mit Palette, um Zeichen ohne Farbe zu finden. */

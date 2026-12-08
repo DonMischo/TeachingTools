@@ -25,4 +25,12 @@
   mit `scripts/ruhesafari/sprite_aufbereiten.py` (Raster, Palette, Ausrichtung,
   Zwischenbilder). Liegt als `lib/pixel/wolpertinger.json`, auch im Pixel-Studio.
 
+- Sagenwelten (Sagenwald, Wolkenreich, Drachenberge, Nebelsee, Nordland, Geisterburg,
+  Wüstenoase): Landschaften als eigene Blender-Szenen aus Code (wie Fantasie), Tag und
+  Nacht, Pixel-Fassung mit `scripts/ruhesafari/pixel_hintergrund.py`.
+  Fabelwesen: 4×4-Tilesheets, die die Lehrkraft selbst mit einem Bildgenerator erzeugt
+  und am 2026-12-08 geliefert hat; aufbereitet mit `scripts/ruhesafari/kreaturen.py`
+  (`public/pixel/kreaturen/*.png`, Liste `lib/pixel/kreaturen.json`). Ausgelassen:
+  Blut, freizügige Fassungen, Figuren fremder Marken und religiös heikle Figuren.
+
 Wer etwas Fremdes hinzufügt (Bild, Ton), trägt hier Quelle, Urheber und Lizenz ein.

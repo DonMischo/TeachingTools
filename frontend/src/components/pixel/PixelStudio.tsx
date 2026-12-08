@@ -14,6 +14,8 @@ import { useAuth } from "@/contexts/AuthContext";
 import { ausDaten, MAX_SEITE, neuesProjekt, PALETTEN, zuDaten, type PixelDaten } from "@/lib/pixel/dokument";
 import { gifLesen, gifZuProjekt } from "@/lib/pixel/gifLesen";
 import { BEISPIELE } from "@/lib/pixel/beispiele";
+import { KREATUR_GRUPPEN, KREATUREN, kreaturBild, ladeKreaturProjekt } from "@/lib/pixel/kreaturen";
+import { SELTENHEIT_NAME, SELTENHEIT_ZEICHEN } from "@/lib/ruhesafari/typen";
 import { vorschauPng } from "./leinwand";
 import Editor from "./Editor";
 import ImportDialog from "./ImportDialog";
@@ -68,6 +70,7 @@ function Bibliothek({ action, zugang, oeffne, lehrkraft }: {
   const dlg = useDialog();
   // Vorschaubilder der Beispiele brauchen ein Canvas: erst im Browser bauen
   const [beispielBilder, setBeispielBilder] = useState<Record<string, string>>({});
+  const [reiter, setReiter] = useState<"beispiele" | "kreaturen">("beispiele");
   useEffect(() => { setBeispielBilder(Object.fromEntries(BEISPIELE.map(b => [b.id, vorschauPng(b.bauen())]))); }, []);
 
   const laden = useCallback(() => {
@@ -144,22 +147,30 @@ function Bibliothek({ action, zugang, oeffne, lehrkraft }: {
       </section>
 
       <section className="flex flex-col gap-2">
-        <h2 className="font-bold">🌟 Beispiele</h2>
-        <p className="text-muted text-sm">Zum Ansehen und Abspielen; »Als Kopie bearbeiten« legt eins in deine Projekte, dann kannst du alles darin ändern.</p>
-        <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))" }}>
-          {BEISPIELE.map((b, k) => (
-            <button key={b.id} className="card p-2 flex gap-3 items-center text-left hover:border-line-active"
-              onClick={() => oeffne({ id: -1 - k, name: b.name, daten: zuDaten(b.bauen()), geteilt: false, fremd: true })}>
-              <span className="w-20 h-20 shrink-0 rounded-lg flex items-center justify-center" style={SCHACH}>
-                {beispielBilder[b.id] && <img src={beispielBilder[b.id]} alt="" style={{ imageRendering: "pixelated", width: "88%", height: "88%", objectFit: "contain" }} />}
-              </span>
-              <span className="flex flex-col gap-0.5 min-w-0">
-                <span className="font-semibold text-sm">{b.name}</span>
-                <span className="text-xs text-muted">{b.text}</span>
-              </span>
-            </button>
-          ))}
+        <div className="flex flex-wrap gap-2 items-center" role="tablist">
+          <button role="tab" aria-selected={reiter === "beispiele"} className={reiter === "beispiele" ? "chip chip-on" : "chip"} onClick={() => setReiter("beispiele")}>🌟 Beispiele</button>
+          <button role="tab" aria-selected={reiter === "kreaturen"} className={reiter === "kreaturen" ? "chip chip-on" : "chip"} onClick={() => setReiter("kreaturen")}>🐉 Kreaturen ({KREATUREN.length})</button>
         </div>
+        {reiter === "beispiele" ? <>
+          <p className="text-muted text-sm">Zum Ansehen und Abspielen; »Als Kopie bearbeiten« legt eins in deine Projekte, dann kannst du alles darin ändern.</p>
+          <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))" }}>
+            {BEISPIELE.map((b, k) => (
+              <button key={b.id} className="card p-2 flex gap-3 items-center text-left hover:border-line-active"
+                onClick={() => oeffne({ id: -1 - k, name: b.name, daten: zuDaten(b.bauen()), geteilt: false, fremd: true })}>
+                <span className="w-20 h-20 shrink-0 rounded-lg flex items-center justify-center" style={SCHACH}>
+                  {beispielBilder[b.id] && <img src={beispielBilder[b.id]} alt="" style={{ imageRendering: "pixelated", width: "88%", height: "88%", objectFit: "contain" }} />}
+                </span>
+                <span className="flex flex-col gap-0.5 min-w-0">
+                  <span className="font-semibold text-sm">{b.name}</span>
+                  <span className="text-xs text-muted">{b.text}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </> : <Kreaturen oeffnen={async (k, i) => {
+          try { oeffne({ id: -1000 - i, name: k.name, daten: zuDaten(await ladeKreaturProjekt(k)), geteilt: false, fremd: true }); }
+          catch (e) { setFehler(meldung(e)); }
+        }} />}
       </section>
 
       {lehrkraft && <LehrkraftVorschlaege geaendert={laden}
@@ -229,6 +240,33 @@ function Raster({ liste, oeffnen, loeschen, vorschlagen, unten }: {
       ))}
     </div>
   );
+}
+
+/** Fabelwesen-Bögen (je 16 Bilder, vier Tags), nach Lebensraum gefiltert */
+function Kreaturen({ oeffnen }: { oeffnen: (k: (typeof KREATUREN)[number], i: number) => void }) {
+  const [gruppe, setGruppe] = useState<string>("alle");
+  const liste = KREATUREN.map((k, i) => ({ k, i })).filter(({ k }) => gruppe === "alle" || (gruppe === "andere" ? !k.gruppe : k.gruppe === gruppe));
+  return <>
+    <p className="text-muted text-sm">Animierte Fabelwesen, je 16 Bilder mit den Tags »ruhig«, »bewegen«, »aktion« und »ausruhen«. Sie laufen auch in der Ruhe-Safari. »Als Kopie bearbeiten« legt eins in deine Projekte.</p>
+    <div className="flex flex-wrap gap-1">
+      {[["alle", "Alle"], ...Object.entries(KREATUR_GRUPPEN), ["andere", "Weitere"]].map(([id, name]) => (
+        <button key={id} className={gruppe === id ? "chip chip-on" : "chip"} onClick={() => setGruppe(id)}>{name}</button>
+      ))}
+    </div>
+    <div className="grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(112px, 1fr))" }}>
+      {liste.map(({ k, i }) => (
+        <button key={k.id} className="card p-2 flex flex-col gap-1 items-center text-center hover:border-line-active" title={k.info} onClick={() => oeffnen(k, i)}>
+          <span className="w-20 h-20 rounded-lg" style={SCHACH}>
+            {/* erstes Bild des Bogens (oben links) */}
+            <span className="block w-full h-full" role="img" aria-label={k.name}
+              style={{ backgroundImage: `url(${kreaturBild(k.id)})`, backgroundSize: "400% 400%", imageRendering: "pixelated" }} />
+          </span>
+          <span className="font-semibold text-xs">{k.name}</span>
+          <span className="text-[11px] text-muted">{SELTENHEIT_ZEICHEN[k.seltenheit]} {SELTENHEIT_NAME[k.seltenheit]}</span>
+        </button>
+      ))}
+    </div>
+  </>;
 }
 
 /** Schachbrett für durchsichtige Pixel */
