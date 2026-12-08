@@ -28,6 +28,7 @@ import { ExportFenster } from "./ExportFenster";
 import { LospecFenster } from "./LospecFenster";
 import { lageLesen, lageMerken, standardLesen, standardMerken, Werkzeugkasten, WERKZEUGE, type Werkzeug } from "./Werkzeugkasten";
 import { FarbKorrekturFeld } from "./FarbKorrektur";
+import { HitboxHilfe } from "./HitboxHilfe";
 import { korrigierePalette, NEUTRAL as KORR_NEUTRAL, type Korrektur } from "@/lib/pixel/farbkorrektur";
 import { KartenFenster } from "./KartenFenster";
 import { AUTO_BILDER, randKacheln } from "@/lib/pixel/karte";
@@ -120,6 +121,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   useEffect(() => { if (window.innerWidth < 1024) setDock(false); }, []);
   const [zeitOffen, setZeitOffen] = useState(true);
   const [bilderZu, setBilderZu] = useState(false);
+  const [boxHilfe, setBoxHilfe] = useState(false);
   // Esc wechselt zum Standardwerkzeug (Strg+Klick im Werkzeugkasten legt es fest)
   const [standard, setStandard0] = useState(standardLesen);
   const standardRef = useRef(standard);
@@ -903,7 +905,8 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       "-",
       { text: "🔍 Pixel-Prüfung", titel: "sucht typische Fehler im aktuellen Bild: Einzelpixel, unruhige Treppen, Banding, Kissen-Schattierung, ähnliche Farben", tun: pruefenJetzt },
     ] },
-    { titel: "Hilfe", eintraege: [{ text: "⌨️ Tasten und Maus …", tun: () => setHilfe(true) }] },
+    { titel: "Hilfe", eintraege: [{ text: "⌨️ Tasten und Maus …", tun: () => setHilfe(true) },
+      { text: "🎯 Hitboxen und Anker erklärt …", tun: () => setBoxHilfe(true) }] },
   ];
 
   return (
@@ -1160,6 +1163,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       {exportOffen && <ExportFenster p={p} name={name} bild={bildOk} melde={melde} schliessen={() => setExportOffen(false)} />}
       {lospecOffen && <LospecFenster zugang={zugang} schliessen={() => setLospecOffen(false)} ersetzen={paletteLaden}
         anhaengen={farben => aendern(() => { const q = pRef.current; q.palette.push(...farben.filter(c => !q.palette.includes(c)).slice(0, MAX_FARBEN - q.palette.length)); })} />}
+      {boxHilfe && <HitboxHilfe schliessen={() => setBoxHilfe(false)} />}
       {zeitraffer && <ZeitrafferFenster daten={zeitraffer} name={name} schliessen={() => setZeitraffer(null)} />}
       <input ref={referenzEingabe} type="file" accept="image/*" hidden aria-label="Referenzbild laden" onChange={e => {
         const f = e.target.files?.[0]; e.target.value = "";
@@ -1205,6 +1209,7 @@ const TASTEN_HILFE = [
 /** Werkzeugoptionen Hitbox: Art (Körper, Treffer, Anker), Übernehmen aus dem vorigen Bild, auf alle Bilder */
 function BoxFeld({ p, bild, art, setArt, aendern }: { p: Projekt; bild: number; art: BoxArt | "anker"; setArt: (a: BoxArt | "anker") => void; aendern: (f: () => void) => void }) {
   const b = p.bilder[bild];
+  const [hilfe, setHilfe] = useState(false);
   return <>
     <div className="flex gap-0.5" role="group" aria-label="Art">
       {BOX_ARTEN.map(a => <button key={a.id} title={a.text} aria-pressed={art === a.id} className={`chip py-0 ${art === a.id ? "chip-on" : ""}`} onClick={() => setArt(a.id)}>
@@ -1215,6 +1220,8 @@ function BoxFeld({ p, bild, art, setArt, aendern }: { p: Projekt; bild: number; 
     <button className="chip py-0" disabled={bild === 0} title="Boxen und Anker des vorigen Bildes übernehmen" onClick={() => aendern(() => { const z = bildZusatz(p.bilder[bild - 1]); delete b.boxen; delete b.anker; Object.assign(b, z); })}>⇢ vom vorigen</button>
     <button className="chip py-0" title="Boxen und Anker dieses Bildes in alle Bilder kopieren" onClick={() => aendern(() => { for (const x of p.bilder) if (x !== b) { delete x.boxen; delete x.anker; Object.assign(x, bildZusatz(b)); } })}>⇉ auf alle Bilder</button>
     <button className="chip py-0" disabled={!b.boxen && !b.anker} title="Boxen und Anker dieses Bildes löschen" onClick={() => aendern(() => { delete b.boxen; delete b.anker; })}>🗑</button>
+    <button className="chip py-0" title="Was sind Hitboxen, wie liest ein Spiel sie, wie kommen sie nach Scratch?" onClick={() => setHilfe(true)}>❓ Wie geht das?</button>
+    {hilfe && <HitboxHilfe schliessen={() => setHilfe(false)} />}
   </>;
 }
 

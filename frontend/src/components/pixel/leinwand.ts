@@ -4,6 +4,8 @@
  */
 import { zusammensetzen, type Projekt } from "@/lib/pixel/dokument";
 import { spriteSheet } from "@/lib/pixel/export";
+import { BOX_ARTEN } from "@/lib/pixel/boxen";
+import { kostuemNamen, SCRATCH_AUFLOESUNG, sprite3, folgeSkript, type Kostuem } from "@/lib/pixel/scratch";
 
 export function rgbaCanvas(rgba: Uint8ClampedArray, w: number, h: number): HTMLCanvasElement {
   const c = document.createElement("canvas");
@@ -51,6 +53,43 @@ export function sheetPng(p: Projekt, spalten: number, zoom = 1): { png: string; 
     ...(b.anker ? { anker: [b.anker[0] * zoom + Math.floor(zoom / 2), b.anker[1] * zoom + Math.floor(zoom / 2)] } : {}),
   })) };
   return { png: c.toDataURL("image/png"), json: JSON.stringify(json, null, 1) };
+}
+
+/** Canvas → PNG-Bytes (für ZIP-Dateien wie .sprite3) */
+async function pngBytes(c: HTMLCanvasElement): Promise<Uint8Array> {
+  const b = await new Promise<Blob | null>(ok => c.toBlob(ok, "image/png"));
+  if (!b) throw new Error("Bild ließ sich nicht erzeugen.");
+  return new Uint8Array(await b.arrayBuffer());
+}
+
+/**
+ * Scratch-Figuren: die Figur selbst und je Boxart mit Boxen eine Hitbox-Figur (siehe lib/pixel/scratch.ts).
+ * `schritt` = Scratch-Schritte je Pixel; gespeichert wird doppelt so fein (bitmapResolution 2).
+ */
+export async function scratchFiguren(p: Projekt, name: string, schritt: number): Promise<{ datei: string; daten: Uint8Array }[]> {
+  const z = schritt * SCRATCH_AUFLOESUNG, namen = kostuemNamen(p.bilder.length, p.tags);
+  const figur = name.trim().slice(0, 40) || "Figur";
+  const mitte = (k: number): [number, number] => {
+    const a = p.bilder[k].anker;
+    return a ? [Math.round((a[0] + 0.5) * z), Math.round((a[1] + 0.5) * z)] : [Math.round(p.breite * z / 2), Math.round(p.hoehe * z / 2)];
+  };
+  const kostueme = async (bild: (k: number) => HTMLCanvasElement): Promise<Kostuem[]> =>
+    Promise.all(p.bilder.map(async (_, k) => { const [mitteX, mitteY] = mitte(k); return { name: namen[k], png: await pngBytes(bild(k)), mitteX, mitteY }; }));
+  const aus = [{ datei: `${figur}.sprite3`, daten: sprite3(figur, await kostueme(k => bildCanvas(p, k, z))) }];
+  for (const art of BOX_ARTEN) {
+    if (!p.bilder.some(b => b.boxen?.some(x => x.art === art.id))) continue;
+    const boxName = `${figur} ${art.label}`;
+    const leer = (k: number) => {
+      const c = document.createElement("canvas");
+      c.width = p.breite * z; c.height = p.hoehe * z;
+      const ctx = c.getContext("2d");
+      if (ctx) { ctx.fillStyle = art.farbe; for (const b of p.bilder[k].boxen ?? []) if (b.art === art.id) ctx.fillRect(b.x * z, b.y * z, b.w * z, b.h * z); }
+      return c;
+    };
+    const hinweis = `${art.label}-Boxen von »${figur}« (${art.text}). Das Skript macht diese Figur unsichtbar und lässt sie »${figur}« folgen: Ort, Richtung, Größe, Kostümnummer. Im Spiel z. B. in der Gegner-Figur: falls <wird [${boxName}] berührt?>. Zum Ansehen den Geist-Block abziehen. Wichtig: »${figur}« darf nicht umbenannt werden.`;
+    aus.push({ datei: `${boxName}.sprite3`, daten: sprite3(boxName, await kostueme(leer), folgeSkript(figur), hinweis) });
+  }
+  return aus;
 }
 
 export function herunterladen(name: string, inhalt: string | Blob) {
