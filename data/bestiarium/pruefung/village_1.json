@@ -1,0 +1,1886 @@
+{
+  "elwetritsche": {
+    "name": {
+      "de": "Elwetritsche",
+      "en": "Elwetritsch"
+    },
+    "hintergrund": {
+      "de": "Pfälzisches Fabeltier, hühnerartig, manchmal mit Geweih. Man jagt es nachts mit Sack und Laterne – und fängt nie eins.",
+      "en": "Fabled bird of the Palatinate, chicken-like, sometimes antlered. Hunted at night with sack and lantern, and never caught."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Elwetritsche ist ein erfundenes, vogelähnliches Wesen aus der Pfalz. Man erzählt, dass man es nachts mit einem Sack jagen kann.",
+        "origin_and_history": "Der Glaube an die Elwetritsche gehört zur Pfalz im Südwesten Deutschlands. Mit Auswanderern kam er im 18. Jahrhundert nach Pennsylvania und im 19. Jahrhundert nach Brasilien. Der Name soll von einem alten Alptraumgeist, der »Albdrude«, abstammen. Das ist nur eine Deutung, sicher ist es nicht.",
+        "stories_and_traits": "Die Elwetritsche sieht aus wie ein Huhn, fliegt nicht und hat oft einen langen Schnabel. Manche Bilder geben ihr ein Geweih oder sechs Beine. Bei der Jagd wartet ein Mensch mit Sack und Laterne auf einer Lichtung. Gefangen wird nie eine, denn es gibt keine.",
+        "today": "Neustadt an der Weinstraße nennt sich die Hauptstadt der Elwetritsche. In Dahn gibt es einen Elwetritsche-Brunnen, einen Wanderweg und einen Karnevalsverein. Auch in Zoos und im Museum von Bad Dürkheim findet man Nachbildungen.",
+        "think_about_it": "Warum spielt man neuen Leuten gern so einen Streich wie die Elwetritsche-Jagd, und wann ist ein Streich nicht mehr lustig?"
+      },
+      "en": {
+        "summary": "The Elwetritsch is an imaginary bird-like creature from the Palatinate in Germany. It is said to be hunted at night with a sack.",
+        "origin_and_history": "The belief belongs to the Palatinate in south-western Germany. Emigrants took it to Pennsylvania in the 18th century and to Brazil in the 19th century. The name is said to come from an old nightmare spirit, the \"Albdrude\". That is only one explanation and not certain.",
+        "stories_and_traits": "The Elwetritsch looks like a chicken, cannot fly and often has a long beak. Some pictures give it antlers or six legs. For the hunt, a person waits in a clearing with a sack and a lantern. No one ever catches one, because there are none.",
+        "today": "Neustadt an der Weinstraße calls itself the creature's capital. Dahn has an Elwetritsch fountain, a hiking trail and a carnival club. You can also find models in zoos and in the museum in Bad Dürkheim.",
+        "think_about_it": "Why do people like to play a prank like the Elwetritsch hunt on newcomers, and when does a prank stop being funny?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Elwetritsche"
+    ],
+    "korrekturen": "Entwurf: »Geweih und Schwimmfüße« stimmt nicht als feste Beschreibung. Belegt sind hühnerartig, flugunfähig, oft langer Schnabel, manchmal Geweih oder sechs Beine; Schwimmfüße nicht belegt. Die Jagd mit Sack und Laterne ist belegt (seit etwa dem 17. Jahrhundert vermutet). Die Herkunft aus dem Alptraumgeist »Albdrude« ist nur eine Theorie (Wikipedia stützt sie auf eine einzelne Arbeit), daher mit »soll« formuliert. Nur eine Quelle gelesen (die Wikipedia-Seite ist als überarbeitungsbedürftig markiert).",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was muss ein Mensch bei der Elwetritsche-Jagd bei sich haben?",
+          "en": "What does a person need to have on an Elwetritsch hunt?"
+        },
+        "antworten": {
+          "de": [
+            "Einen Sack und eine Laterne",
+            "Ein Netz und eine Angel",
+            "Pfeil und Bogen"
+          ],
+          "en": [
+            "A sack and a lantern",
+            "A net and a fishing rod",
+            "A bow and arrows"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Welche Stadt nennt sich die »Hauptstadt« der Elwetritsche?",
+          "en": "Which town calls itself the \"capital\" of the Elwetritsch?"
+        },
+        "antworten": {
+          "de": [
+            "Neustadt an der Weinstraße",
+            "Kaiserslautern",
+            "Heidelberg"
+          ],
+          "en": [
+            "Neustadt an der Weinstraße",
+            "Kaiserslautern",
+            "Heidelberg"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Bei der Weinstraße soll nachts ein Huhn mit Geweih herumlaufen, aber noch nie hat es jemand in den Sack bekommen.",
+      "en": "They say a chicken with antlers runs around by the wine road at night, but nobody has ever got it into the sack."
+    },
+    "gruss": {
+      "de": "Gack! Wer läuft denn da mit einem Sack durch die Nacht?",
+      "en": "Cluck! Who is that wandering through the night with a sack?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe einen Hals, aber keinen Kopf, und einen Bauch, aber ich esse nie. Was bin ich?",
+        "en": "I have a neck but no head, and a belly but I never eat. What am I?"
+      },
+      "antworten": {
+        "de": [
+          "Eine Flasche",
+          "Eine Gans",
+          "Ein Schneemann"
+        ],
+        "en": [
+          "A bottle",
+          "A goose",
+          "A snowman"
+        ]
+      },
+      "geloest": {
+        "de": "Gack, richtig! Eine Flasche – von denen gibt es in der Pfalz reichlich.",
+        "en": "Cluck, correct! A bottle – the Palatinate has plenty of those."
+      },
+      "falsch": {
+        "de": "Gack, daneben! Husch, ich verstecke mich im Gebüsch.",
+        "en": "Cluck, wrong! Shoo, I am hiding in the bushes."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "mahr-alp-drude": {
+    "name": {
+      "de": "Mahr / Alp / Drude",
+      "en": "Mare / Alp / Drude"
+    },
+    "hintergrund": {
+      "de": "Nachtgeister, die sich Schlafenden auf die Brust setzen und Albträume bringen.",
+      "en": "Night spirits that sit on sleepers' chests and bring nightmares."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Mahr, Alp und Drude sind Nachtgeister aus dem Volksglauben. Sie sollen sich Schlafenden auf die Brust setzen und Albträume bringen.",
+        "origin_and_history": "Der Glaube ist aus germanischen und slawischen Ländern bekannt. Schon im Altenglischen und Altnordischen gab es ein Wort dafür (mære, mara). Später wurden Mahr, Alp und Drude oft vermischt.",
+        "stories_and_traits": "Man erzählte, der Geist sitze nachts auf der Brust, sodass man schwer atmet und sich nicht bewegen kann. Er kann sich in Tiere verwandeln, reitet Pferde müde und verknotet Haare zu »Mahrzöpfen«. Zum Schutz stellte man ihm Brot mit Butter hin oder stopfte das Loch, durch das er kam.",
+        "today": "Das englische Wort »nightmare« und das deutsche »Albtraum« erinnern noch an diese Geister. Das Gemälde »Der Nachtmahr« von Henry Fuseli (1781) zeigt einen Alb auf einer schlafenden Frau. Heute weiß man, dass man im Halbschlaf manchmal kurz gelähmt ist, die sogenannte Schlaflähmung.",
+        "think_about_it": "Wie erklärst du dir heute, dass man sich im Halbschlaf manchmal nicht bewegen kann?"
+      },
+      "en": {
+        "summary": "Mare, Alp and Drude are night spirits from folk belief. They are said to sit on sleepers' chests and bring nightmares.",
+        "origin_and_history": "The belief is known from Germanic and Slavic lands. Old English and Old Norse already had a word for it (mære, mara). Later, the Mare, the Alp and the Drude were often mixed together.",
+        "stories_and_traits": "People said the spirit sits on the chest at night, so that you breathe heavily and cannot move. It can change into animals, rides horses until they are tired and ties hair into \"marelocks\". For protection, people put out bread and butter for it or plugged the hole it came through.",
+        "today": "The English word \"nightmare\" and the German \"Albtraum\" still remind us of these spirits. Henry Fuseli's painting \"The Nightmare\" (1781) shows an alp on a sleeping woman. Today we know that people are sometimes briefly unable to move while half asleep, called sleep paralysis.",
+        "think_about_it": "How would you explain today why people sometimes cannot move when they are half asleep?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Mara_(folklore)",
+      "https://en.wikipedia.org/wiki/Sleep_paralysis"
+    ],
+    "korrekturen": "Entwurf im Kern richtig. Präzisiert: Mahr, Alp und Drude sind verwandte, aber nicht gleiche Gestalten, die im Spätmittelalter oft vermischt wurden. »Nightmare« stammt von altenglisch mære (Mahr), nicht von »Alb«. Der Zusammenhang mit der Schlaflähmung ist eine moderne Erklärung, kein Teil des alten Glaubens. Incubus-Bezüge weggelassen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was zeigt das Gemälde von Henry Fuseli aus dem Jahr 1781?",
+          "en": "What does Henry Fuseli's painting from 1781 show?"
+        },
+        "antworten": {
+          "de": [
+            "Einen Alb, der auf einer Schlafenden hockt",
+            "Ein Pferd auf einer Wiese",
+            "Ein Mädchen mit einer Katze"
+          ],
+          "en": [
+            "An alp crouching on a sleeping woman",
+            "A horse in a meadow",
+            "A girl with a cat"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was stellte man dem Geist zum Schutz hin?",
+          "en": "What did people put out for the spirit as protection?"
+        },
+        "antworten": {
+          "de": [
+            "Brot mit Butter",
+            "Einen Krug Wein",
+            "Eine brennende Kerze"
+          ],
+          "en": [
+            "Bread and butter",
+            "A jug of wine",
+            "A burning candle"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Seit mein Bruder so schlecht schläft, stehen seine Pantoffeln verkehrt herum vor dem Bett – gegen etwas, das nachts auf der Brust sitzt.",
+      "en": "Since my brother sleeps so badly, his slippers stand upside down by his bed – against something that sits on your chest at night."
+    },
+    "gruss": {
+      "de": "Psst … schläfst du schon? Dann setze ich mich gleich zu dir.",
+      "en": "Psst … are you asleep yet? Then I will sit down with you."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "p-is": {
+    "name": {
+      "de": "Pūķis",
+      "en": "Pūķis"
+    },
+    "hintergrund": {
+      "de": "Lettischer Hausdrache, der seinem Besitzer Korn und Reichtum bringt, aber gefüttert werden will.",
+      "en": "Latvian household dragon that brings its owner grain and riches, but wants to be fed."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Pūķis ist ein Drache aus dem lettischen Volksglauben. Er soll seinem Besitzer Korn und andere Schätze bringen.",
+        "origin_and_history": "Der Glaube gehört zu den Geschichten über Zauberer. Sie entstanden vor allem, nachdem das Christentum nach Lettland kam, und Zauberer galten nun als Diener des Bösen. »Pūķis« ist das lettische Wort für Drache.",
+        "stories_and_traits": "Es heißt, der Pūķis gehöre einem Zauberer, der ihn wie ein Haustier hält. Er stiehlt Korn und Reichtum und bringt es nach Hause. Er wohnt in einem eigenen Raum, den niemand ohne Erlaubnis betreten darf, und bekommt den ersten Bissen jeder Mahlzeit. Fühlt er sich nicht genug geehrt, soll er das Haus anzünden.",
+        "today": "Der Pūķis ist ein bekanntes Wesen der lettischen Sagen. Man kennt ihn aus Märchenbüchern und Sammlungen von Volksglauben.",
+        "think_about_it": "Der Pūķis bringt Glück, aber nur auf Kosten anderer. Wie fändest du es, wenn dein Nachbar so reich würde?"
+      },
+      "en": {
+        "summary": "The pūķis is a dragon from Latvian folk belief. It is said to bring its owner grain and other treasure.",
+        "origin_and_history": "The belief is part of the stories about sorcerers. They arose mostly after Christianity came to Latvia, when sorcerers were seen as servants of evil. \"Pūķis\" is the Latvian word for dragon.",
+        "stories_and_traits": "It is said that the pūķis belongs to a sorcerer who keeps it like a pet. It steals grain and riches and brings them home. It lives in a room of its own that no one may enter without permission, and it gets the first bite of every meal. If it feels it is not honoured enough, it is said to set the house on fire.",
+        "today": "The pūķis is a well-known creature of Latvian legends. You can find it in storybooks and collections of folk belief.",
+        "think_about_it": "The pūķis brings luck, but only at others' expense. How would you feel if your neighbour became rich this way?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/P%C5%AB%C4%B7is"
+    ],
+    "korrekturen": "Entwurf: »feurig« – belegt ist nur, dass er das Haus anzündet, wenn er nicht genug geehrt wird. Die Deutung als Meteor oder Komet ist nicht belegt (keine Quelle gelesen) und wurde weggelassen. Die Wikipedia-Seite beschreibt das Aussehen nicht; es wurde nichts erfunden. Lettische Sammlungen konnten nicht geprüft werden, daher nur eine dünne Quelle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was bekommt der Pūķis von jeder Mahlzeit?",
+          "en": "What does the pūķis get from every meal?"
+        },
+        "antworten": {
+          "de": [
+            "Den ersten Bissen",
+            "Den letzten Rest",
+            "Einen ganzen Topf"
+          ],
+          "en": [
+            "The first bite",
+            "The last leftovers",
+            "A whole pot"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was soll der Pūķis tun, wenn er sich nicht genug geehrt fühlt?",
+          "en": "What is the pūķis said to do if it feels it is not honoured enough?"
+        },
+        "antworten": {
+          "de": [
+            "Das Haus anzünden",
+            "Davonfliegen",
+            "Das Korn verstecken"
+          ],
+          "en": [
+            "Set the house on fire",
+            "Fly away",
+            "Hide the grain"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Beim Nachbarn ist der Speicher immer voll, und in seinem Haus gibt es ein Zimmer, das niemand betreten darf.",
+      "en": "The neighbour's barn is always full, and in his house there is a room nobody is allowed to enter."
+    },
+    "gruss": {
+      "de": "Sss … wer wagt es, an meiner Tür zu rütteln? Hast du etwas Warmes für mich?",
+      "en": "Sss … who dares rattle at my door? Have you got something warm for me?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Je mehr man davon wegnimmt, desto größer wird es. Was ist das?",
+        "en": "The more you take away from it, the bigger it gets. What is it?"
+      },
+      "antworten": {
+        "de": [
+          "Ein Loch",
+          "Ein Kornhaufen",
+          "Ein Schatten"
+        ],
+        "en": [
+          "A hole",
+          "A pile of grain",
+          "A shadow"
+        ]
+      },
+      "geloest": {
+        "de": "Sss, klug! Ein Loch – so wie in meinem Speicher, wenn ich Korn hole.",
+        "en": "Sss, clever! A hole – like the one in my barn when I fetch grain."
+      },
+      "falsch": {
+        "de": "Sss, falsch! Mein Feuer glimmt schon …",
+        "en": "Sss, wrong! My fire is already glowing …"
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "kresnik-krsnik": {
+    "name": {
+      "de": "Kresnik / Krsnik",
+      "en": "Kresnik / Krsnik"
+    },
+    "hintergrund": {
+      "de": "Slowenischer und kroatischer Schutzgeist-Held. Sein Geist kämpft nachts gegen das Böse und sorgt für gute Ernten.",
+      "en": "Slovenian and Croatian hero. His spirit fights evil at night and is said to bring good harvests."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Krsnik oder Kresnik ist ein guter Held aus dem slowenischen und kroatischen Volksglauben. Er kämpft gegen den bösen Kudlak.",
+        "origin_and_history": "Der Krsnik kommt aus dem Volksglauben der Slowenen und Kroaten. Unklar ist, was davon aus der slawischen Mythologie stammt und was aus einer eigenen Tradition von Heilern und Geisterkämpfern. Ähnliche Gestalten gibt es rund um die nördliche Adria, zum Beispiel die Benandanti in Friaul. Der Name könnte von »krst« (Kreuz) kommen, sicher ist das nicht.",
+        "stories_and_traits": "Sein Geist verlässt nachts den Körper und kämpft gegen das Böse. Er erscheint als weißes Tier und kämpft gegen den Kudlak, der schwarz ist. Von Feen soll er Zauberkunst gelernt haben und kann Menschen und Vieh heilen. Er gilt als Freund der Armen und soll für gute Ernten, Gesundheit und Glück sorgen.",
+        "today": "Der Krsnik lebt in Sagen und Büchern weiter. Der Name Kresnik taucht auch in Slowenien auf, dort heißt zum Beispiel ein Literaturpreis so.",
+        "think_about_it": "Der Krsnik kämpft für andere, ohne dass sie es sehen. Wer hilft in deinem Alltag, ohne dass man es merkt?"
+      },
+      "en": {
+        "summary": "The Krsnik or Kresnik is a good hero from Slovenian and Croatian folk belief. He fights the evil kudlak.",
+        "origin_and_history": "The Krsnik comes from the folk belief of the Slovenes and Croats. It is unclear how much comes from Slavic mythology and how much from a separate tradition of healers and spirit fighters. Similar figures exist around the northern Adriatic, such as the Benandanti in Friuli. The name may come from \"krst\" (cross), but this is not certain.",
+        "stories_and_traits": "His spirit leaves the body at night and fights evil. He appears as a white animal and fights the kudlak, which is black. He is said to have learned magic from fairies and can heal people and cattle. He is seen as a friend of the poor and is said to bring good harvests, health and happiness.",
+        "today": "The Krsnik lives on in legends and books. The name Kresnik also appears in Slovenia today, for example as the name of a literary award.",
+        "think_about_it": "The Krsnik fights for others without them seeing it. Who helps in your daily life without being noticed?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Krsnik",
+      "https://en.wikipedia.org/wiki/Kresnik_(deity)"
+    ],
+    "korrekturen": "Entwurf: »kämpfen gegen Hexen und Vampire« – belegt ist der Kampf gegen den Kudlak (vampirartig); Hexen werden in der gelesenen Quelle nicht genannt. Die Herleitung des Namens aus Feuer/Sonne ist umstritten: Es gibt auch einen Gott »Kresnik« (Feuer, Sonnenwende), der vielleicht aus einer ganz anderen Überlieferung stammt als der Krsnik-Vampirjäger; die Sonnenhelden-Deutung bleibt Rekonstruktion und wurde nicht übernommen. Das Geborensein mit Glückshaube ist in den gelesenen Quellen nicht belegt und fehlt daher.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": {
+          "de": "In welcher Gestalt erscheint der Krsnik beim nächtlichen Kampf?",
+          "en": "In what form does the Krsnik appear in the night-time fight?"
+        },
+        "antworten": {
+          "de": [
+            "Als weißes Tier",
+            "Als schwarzer Rabe",
+            "Als alter Mann mit Stock"
+          ],
+          "en": [
+            "As a white animal",
+            "As a black raven",
+            "As an old man with a stick"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Von wem soll der Krsnik Zauberkunst gelernt haben?",
+          "en": "From whom is the Krsnik said to have learned magic?"
+        },
+        "antworten": {
+          "de": [
+            "Von Feen (Vilen)",
+            "Von Zwergen",
+            "Von Mönchen"
+          ],
+          "en": [
+            "From fairies (vile)",
+            "From dwarfs",
+            "From monks"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Der Alte vom Hügel soll nachts im Schlaf ein weißes Tier sein und für unsere Ernte kämpfen.",
+      "en": "They say the old man from the hill becomes a white animal in his sleep and fights for our harvest."
+    },
+    "gruss": {
+      "de": "Friede dem Haus. Ich komme von einem langen Kampf in der Nacht.",
+      "en": "Peace to this house. I come from a long fight in the night."
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "kraeuter",
+      "bitte": {
+        "de": "Mein Vieh im Stall ist krank. Hast du Heilkräuter für mich?",
+        "en": "The cattle in my barn are sick. Do you have healing herbs for me?"
+      },
+      "dank": {
+        "de": "Danke, Freund. Mögen deine Felder immer reich tragen.",
+        "en": "Thank you, friend. May your fields always bear richly."
+      }
+    },
+    "gespraech": null
+  },
+  "monaciello": {
+    "name": {
+      "de": "Monaciello",
+      "en": "Monaciello"
+    },
+    "hintergrund": {
+      "de": "Kleiner Hausgeist aus Neapel in langer Kutte mit Kapuze. Bringt Schätze oder Unfug, je nach Laune.",
+      "en": "Little house spirit from Naples in a long hooded robe. Brings treasure or mischief, depending on his mood."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Monaciello (»Mönchlein«) ist ein kleiner Hausgeist aus Neapel. Er kann Glück bringen oder Streiche spielen.",
+        "origin_and_history": "Der Name bedeutet auf Neapolitanisch »kleiner Mönch«. Man sagte, er sei der Hüter der unterirdischen Wasserleitungen und Brunnen von Neapel. Manche vermuten, dass die Geschichte von den Brunnenwärtern, den »pozzari«, kommt. Das ist eine Vermutung und nicht bewiesen.",
+        "stories_and_traits": "Er ist klein und stämmig und trägt eine lange Kutte mit breiter Kapuze. Meist ist er freundlich, aber er ist auch verspielt: Er ärgert Hausfrauen und nimmt Dinge weg. Wird ihm Essen oder Wein verweigert, kann er böse werden. Nachts soll er Menschen in großer Not zu versteckten Schätzen führen.",
+        "today": "In Neapel sagt man noch: »Vielleicht hat er den Monaciello im Haus«, wenn jemand unerwartet Glück hat. Man soll mit seinem Glück nicht angeben, sonst ist der Schatz vielleicht weg.",
+        "think_about_it": "Warum glauben Menschen gern, dass plötzliches Glück von einem Geist kommt?"
+      },
+      "en": {
+        "summary": "The Monaciello (\"little monk\") is a small house spirit from Naples. He can bring luck or play tricks.",
+        "origin_and_history": "The name means \"little monk\" in Neapolitan. People said he was the keeper of Naples' underground water channels and wells. Some think the story comes from the well keepers, the \"pozzari\". That is a guess and not proven.",
+        "stories_and_traits": "He is short and stocky and wears a long robe with a broad hood. He is mostly friendly, but also playful: he teases housewives and takes things away. If he is refused food or wine, he can turn spiteful. At night he is said to lead people in great need to hidden treasure.",
+        "today": "In Naples people still say \"perhaps he has the Monaciello in the house\" when someone has unexpected luck. You should not boast about your luck, or the treasure may vanish.",
+        "think_about_it": "Why do people like to believe that sudden luck comes from a spirit?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Monaciello"
+    ],
+    "korrekturen": "Entwurf im Kern richtig. Die Herleitung von den pozzari (Brunnenwärtern) ist nur eine Ähnlichkeit/Vermutung, keine bestätigte Herkunft. Nur eine Quelle gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was bedeutet der Name »Monaciello«?",
+          "en": "What does the name \"Monaciello\" mean?"
+        },
+        "antworten": {
+          "de": [
+            "Kleiner Mönch",
+            "Kleiner Schatz",
+            "Kleiner Brunnen"
+          ],
+          "en": [
+            "Little monk",
+            "Little treasure",
+            "Little well"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Worum soll der Monaciello sich in Neapel gekümmert haben?",
+          "en": "What is the Monaciello said to have looked after in Naples?"
+        },
+        "antworten": {
+          "de": [
+            "Die unterirdischen Wasserleitungen und Brunnen",
+            "Die Fischerboote im Hafen",
+            "Die Kirchenglocken"
+          ],
+          "en": [
+            "The underground water channels and wells",
+            "The fishing boats in the harbour",
+            "The church bells"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Wer in Neapel plötzlich reich wird, prahlt besser nicht – es heißt, ein Mönchlein aus dem Brunnen sei im Haus gewesen.",
+      "en": "In Naples, anyone who suddenly gets rich had better not boast – they say a little monk from the well has been in the house."
+    },
+    "gruss": {
+      "de": "Hihi, die Tür war offen! Gibt es hier etwas zu essen?",
+      "en": "Hehe, the door was open! Is there anything to eat here?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Was wird beim Trocknen nass?",
+        "en": "What gets wet while drying?"
+      },
+      "antworten": {
+        "de": [
+          "Ein Handtuch",
+          "Ein Eimer",
+          "Ein Brunnen"
+        ],
+        "en": [
+          "A towel",
+          "A bucket",
+          "A well"
+        ]
+      },
+      "geloest": {
+        "de": "Hihi, schlau! Ein Handtuch. Dafür darfst du dir etwas wünschen.",
+        "en": "Hehe, clever! A towel. For that you may wish for something."
+      },
+      "falsch": {
+        "de": "Hihi, falsch! Dein Geldbeutel wird wohl ein wenig leichter …",
+        "en": "Hehe, wrong! Your purse may get a little lighter …"
+      }
+    },
+    "hilfe": {
+      "gegenstand": "brot",
+      "bitte": {
+        "de": "Ich habe Hunger, und in meinen Brunnen ist es so dunkel. Hast du ein Stück Brot für mich?",
+        "en": "I am hungry, and it is so dark down in my well. Have you got a piece of bread for me?"
+      },
+      "dank": {
+        "de": "Hihi, danke! Dafür verrate ich dir, wo es glitzert.",
+        "en": "Hehe, thank you! In return I will tell you where something glitters."
+      }
+    },
+    "gespraech": null
+  },
+  "orisnitsi": {
+    "name": {
+      "de": "Orisnitsi",
+      "en": "Orisnitsi"
+    },
+    "hintergrund": {
+      "de": "Bulgarische Schicksalsgeister. Etwa drei Tage nach der Geburt bestimmen sie das Leben eines Kindes.",
+      "en": "Bulgarian fate spirits. About three days after a child's birth they decide its life."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Orisnitsi sind Schicksalsgeister aus dem bulgarischen Volksglauben. Sie sollen entscheiden, wie das Leben eines Neugeborenen verläuft.",
+        "origin_and_history": "Ähnliche Schicksalsgeister kannten viele slawische Völker, zum Beispiel unter den Namen Rozhanitsy oder Sudzhenitsy. In Bulgarien heißen sie unter anderem Orisnici oder Urisnici, das Wort kommt aus dem Griechischen und bedeutet etwa »Bestimmerinnen«. Später riefen die Menschen oft Maria und Heilige an.",
+        "stories_and_traits": "Meist sind es drei unsichtbare Frauen, manchmal bis zu neun. Etwa drei Tage nach der Geburt kommen sie um Mitternacht an die Wiege und sagen voraus, ob das Leben gut oder schwer wird. Man erzählt auch, dass die jüngste spinnt, die zweite misst und die dritte den Lebensfaden abschneidet.",
+        "today": "Heute sind die Orisnitsi Teil der Volkskunde und der Märchen. Alte Bräuche wie ein festlicher Tisch für die Gäste in der Nacht erinnern an sie.",
+        "think_about_it": "Glaubst du, dass das Schicksal feststeht, oder kann man es selbst gestalten?"
+      },
+      "en": {
+        "summary": "The Orisnitsi are fate spirits from Bulgarian folk belief. They are said to decide how a newborn's life will go.",
+        "origin_and_history": "Many Slavic peoples knew similar fate spirits, for example as Rozhanitsy or Sudzhenitsy. In Bulgaria they are called Orisnici or Urisnici, among other names. The word comes from Greek and means roughly \"those who decide\". Later, people often called on Mary and the saints.",
+        "stories_and_traits": "There are usually three invisible women, sometimes up to nine. About three days after the birth they come to the cradle at midnight and foretell whether the life will be good or hard. It is also told that the youngest spins, the second measures and the third cuts the thread of life.",
+        "today": "Today the Orisnitsi are part of folklore and fairy tales. Old customs such as a festive table for the visitors at night remind us of them.",
+        "think_about_it": "Do you think fate is fixed, or can you shape it yourself?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Deities_and_fairies_of_fate_in_Slavic_mythology"
+    ],
+    "korrekturen": "Entwurf: »in der dritten Nacht« – die Quelle sagt etwa drei Tage nach der Geburt, um Mitternacht (nicht genau die dritte Nacht). Opfergaben: belegt sind ein gedeckter Tisch (Brot, Honig, Käse, Grütze) bzw. bei Bulgaren ein Abendessen; Haaropfer und Kerzen/Wein bei Slowenen und Kroaten. Namensformen und Herkunft des Wortes aus dem Griechischen stehen in der Quelle. Eine eigene Seite nur zu den Orisnitsi gab es nicht; Quelle ist der allgemeine Artikel über Schicksalsgöttinnen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wann kommen die Schicksalsgeister zum Kind?",
+          "en": "When do the fate spirits come to the child?"
+        },
+        "antworten": {
+          "de": [
+            "Etwa drei Tage nach der Geburt, um Mitternacht",
+            "Am ersten Geburtstag am Morgen",
+            "Bei der Taufe am Mittag"
+          ],
+          "en": [
+            "About three days after birth, at midnight",
+            "On the first birthday in the morning",
+            "At the christening at noon"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was tut die dritte der Schicksalsfrauen mit dem Lebensfaden?",
+          "en": "What does the third fate woman do with the thread of life?"
+        },
+        "antworten": {
+          "de": [
+            "Sie schneidet ihn ab",
+            "Sie spinnt ihn",
+            "Sie misst ihn"
+          ],
+          "en": [
+            "She cuts it off",
+            "She spins it",
+            "She measures it"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Wenn ein Kind zur Welt kommt, deckt man am dritten Abend den Tisch für Gäste, die niemand sieht.",
+      "en": "When a baby is born, people set the table on the third evening for guests that nobody sees."
+    },
+    "gruss": {
+      "de": "Wir haben schon einen Faden für dich gesponnen. Magst du ihn sehen?",
+      "en": "We have already spun a thread for you. Would you like to see it?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Zwei Väter und zwei Söhne gehen jagen. Jeder schießt einen Hasen, und zusammen haben sie nur drei. Wie geht das?",
+        "en": "Two fathers and two sons go hunting. Each shoots one hare, and together they have only three. How is that possible?"
+      },
+      "antworten": {
+        "de": [
+          "Es sind Großvater, Vater und Sohn",
+          "Einer hat danebengeschossen",
+          "Ein Hase wurde geteilt"
+        ],
+        "en": [
+          "They are a grandfather, a father and a son",
+          "One of them missed",
+          "One hare was shared"
+        ]
+      },
+      "geloest": {
+        "de": "Richtig. Drei Männer, zwei Väter, zwei Söhne. Dein Faden ist klug gesponnen.",
+        "en": "Correct. Three men, two fathers, two sons. Your thread is spun wisely."
+      },
+      "falsch": {
+        "de": "Nicht ganz. Denk an die Generationen, dann findest du es.",
+        "en": "Not quite. Think of the generations and you will find it."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "la-befana": {
+    "name": {
+      "de": "La Befana",
+      "en": "La Befana"
+    },
+    "hintergrund": {
+      "de": "Italienische alte Frau auf dem Besen, die am Vorabend des Dreikönigstags Geschenke bringt.",
+      "en": "Italian old woman on a broomstick who brings gifts on the eve of Epiphany."
+    },
+    "wiki": {
+      "de": {
+        "summary": "La Befana ist eine alte Frau aus dem italienischen Volksglauben. In der Nacht vom 5. auf den 6. Januar bringt sie den Kindern Geschenke.",
+        "origin_and_history": "Woher sie kommt, ist unklar. Manche sehen in ihr eine christliche Gestalt, andere ein altes heidnisches Wesen, manche eine Mischung aus beidem. Auch Verbindungen zur römischen Strenia oder zu deutschen Gestalten wie Perchta und Frau Holle werden vermutet.",
+        "stories_and_traits": "Sie fliegt auf einem Besen, trägt ein schwarzes Tuch und ist vom Ruß der Kamine schwarz. Brave Kinder bekommen Süßes oder Spielzeug, freche Kinder Kohle, heute oft aus Zuckerwerk. Die Legende erzählt, die Heiligen Drei Könige hätten sie nach dem Weg gefragt und sie habe nicht geholfen. Später bereute sie es und sucht seither das Jesuskind.",
+        "today": "Am 5. Januar ziehen Gruppen von Männern, die »Befanotti«, singend von Tür zu Tür. In vielen Orten gibt es Feuer und Feste, zum Beispiel in Urbania und auf der Piazza Navona in Rom. Familien stellen Essen und Wein für sie hin.",
+        "think_about_it": "Die Befana hat einmal nicht geholfen und das später bereut. Was würdest du tun, wenn du eine Chance verpasst hast, jemandem zu helfen?"
+      },
+      "en": {
+        "summary": "La Befana is an old woman from Italian folk belief. On the night of 5 to 6 January she brings gifts to children.",
+        "origin_and_history": "Where she comes from is unclear. Some see her as a Christian figure, others as an old pagan being, some as a mix of both. Links to the Roman Strenia or to German figures such as Perchta and Frau Holle are also suggested.",
+        "stories_and_traits": "She flies on a broomstick, wears a black shawl and is covered in soot from chimneys. Good children get sweets or toys, naughty children get coal, today often made of sugar. The legend says the Three Kings asked her the way and she did not help. She later regretted it and has been searching for the baby Jesus ever since.",
+        "today": "On 5 January groups of men called \"befanotti\" go from door to door singing. Many places have fires and festivals, for example Urbania and Piazza Navona in Rome. Families put out food and wine for her.",
+        "think_about_it": "The Befana once did not help and later regretted it. What would you do if you had missed a chance to help someone?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Befana"
+    ],
+    "korrekturen": "Entwurf: »verpasste die Reise der Weisen« – die Legende sagt genauer, sie lehnte ab, als die Weisen sie nach dem Weg fragten, und bereute es später. Herkunft ist unklar (christlich, heidnisch oder Mischung); Verbindungen zu Strenia, Perchta und Holle sind nur vermutet. Der Feiertag wurde 1977 abgeschafft und 1985 wieder eingeführt (nicht übernommen, nur Hinweis).",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was bekommen freche Kinder von der Befana?",
+          "en": "What do naughty children get from the Befana?"
+        },
+        "antworten": {
+          "de": [
+            "Kohle",
+            "Gar nichts",
+            "Einen Besen"
+          ],
+          "en": [
+            "Coal",
+            "Nothing at all",
+            "A broom"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wie heißen die Männer, die am 5. Januar singend von Tür zu Tür ziehen?",
+          "en": "What are the men called who go from door to door singing on 5 January?"
+        },
+        "antworten": {
+          "de": [
+            "Befanotti",
+            "Sternsinger",
+            "Pastori"
+          ],
+          "en": [
+            "Befanotti",
+            "Star singers",
+            "Pastori"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Am Vorabend der Heiligen Drei Könige stellt man in Italien Wein und Essen hin, für eine alte Frau, die durch den Kamin kommt.",
+      "en": "On the eve of the Three Kings people in Italy put out wine and food for an old woman who comes down the chimney."
+    },
+    "gruss": {
+      "de": "Buona sera, mein Kind! Hast du ein Licht für mich? Ich suche noch immer.",
+      "en": "Buona sera, my child! Have you got a light for me? I am still searching."
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "laterne",
+      "bitte": {
+        "de": "Es ist dunkel, und ich suche das Kind schon so lange. Hast du eine Laterne für mich?",
+        "en": "It is dark, and I have been looking for the child for so long. Have you got a lantern for me?"
+      },
+      "dank": {
+        "de": "Grazie! Dafür bekommst du die süßesten Bonbons aus meinem Sack.",
+        "en": "Grazie! For this you get the sweetest sweets from my sack."
+      }
+    },
+    "gespraech": null
+  },
+  "ovinnik": {
+    "name": {
+      "de": "Ovinnik",
+      "en": "Ovinnik"
+    },
+    "hintergrund": {
+      "de": "Slawischer Geist der Korndarre. Man besänftigte ihn mit Hahn und Pfannkuchen, damit er die Scheune nicht anzündet.",
+      "en": "Slavic spirit of the grain-drying barn. People calmed him with a rooster and pancakes so he would not set the barn on fire."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Ovinnik ist ein Geist aus dem slawischen Volksglauben, der in der Korndarre wohnt. Er gilt als gefährlich, weil er die Scheune anzünden kann.",
+        "origin_and_history": "Der Name kommt von »owin«, dem Wort für die Scheune, in der Korn getrocknet und gedroschen wurde. Dort war immer Feuerhitze im Spiel. Der Geist gibt der Brandgefahr ein Gesicht.",
+        "stories_and_traits": "Man sagte, der Ovinnik könne die Scheune niederbrennen, indem er das Korn anzündet. Er ist ein finsterer Geist. Um ihn zu besänftigen, opferte man ihm einen Hahn und Pfannkuchen (Bliny). In der Silvesternacht sollte seine Berührung das nächste Jahr vorhersagen: Warm bedeutete Glück, kalt bedeutete Unglück.",
+        "today": "Heute kennt man den Ovinnik vor allem aus Sammlungen russischer Sagen und aus Bildern, zum Beispiel von dem Maler Ivan Bilibin.",
+        "think_about_it": "Warum geben Menschen einer Gefahr wie einem Scheunenbrand einen Namen und ein Gesicht?"
+      },
+      "en": {
+        "summary": "The Ovinnik is a spirit from Slavic folk belief who lives in the grain-drying barn. He is seen as dangerous because he can set the barn on fire.",
+        "origin_and_history": "The name comes from \"ovin\", the word for the barn where grain was dried and threshed. Fire and heat were always part of the work there. The spirit gives the danger of fire a face.",
+        "stories_and_traits": "People said the Ovinnik could burn down the barn by setting the grain on fire. He is a hostile spirit. To calm him, people offered him a rooster and pancakes (bliny). On New Year's Eve his touch was said to foretell the coming year: warm meant luck, cold meant misfortune.",
+        "today": "Today the Ovinnik is mostly known from collections of Russian legends and from pictures, for example by the painter Ivan Bilibin.",
+        "think_about_it": "Why do people give a danger such as a barn fire a name and a face?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Ovinnik"
+    ],
+    "korrekturen": "Entwurf: »erscheint oft als schwarze Katze oder Mann mit Feueraugen« – in der gelesenen Quelle steht keine Beschreibung des Aussehens, daher weggelassen (Katzen- und Feueraugen-Aussehen aus anderen Büchern üblich, hier nicht geprüft). Opfergaben belegt: Hahn und Bliny. Die Deutung »Brandgefahr« ist eine Interpretation. Nur eine knappe Quelle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was opferte man dem Ovinnik, um ihn zu besänftigen?",
+          "en": "What did people offer the Ovinnik to calm him?"
+        },
+        "antworten": {
+          "de": [
+            "Einen Hahn und Pfannkuchen",
+            "Eine Kerze und Honig",
+            "Ein Lamm und Brot"
+          ],
+          "en": [
+            "A rooster and pancakes",
+            "A candle and honey",
+            "A lamb and bread"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was bedeutete es, wenn die Berührung des Ovinnik an Silvester warm war?",
+          "en": "What did it mean if the Ovinnik's touch on New Year's Eve was warm?"
+        },
+        "antworten": {
+          "de": [
+            "Glück im nächsten Jahr",
+            "Ein Brand in der Scheune",
+            "Eine schlechte Ernte"
+          ],
+          "en": [
+            "Luck in the coming year",
+            "A fire in the barn",
+            "A bad harvest"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Wenn die Scheune zum Dreschen geheizt wird, stellt der Bauer einen Teller Pfannkuchen in die Ecke.",
+      "en": "When the barn is heated for threshing, the farmer puts a plate of pancakes in the corner."
+    },
+    "gruss": {
+      "de": "Hrrm. Es riecht nach Rauch. Wer stört mich in meiner Darre?",
+      "en": "Hrrm. It smells of smoke. Who disturbs me in my drying barn?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Was hat Zähne, aber beißt nicht?",
+        "en": "What has teeth but does not bite?"
+      },
+      "antworten": {
+        "de": [
+          "Ein Kamm",
+          "Ein Hund",
+          "Ein Löffel"
+        ],
+        "en": [
+          "A comb",
+          "A dog",
+          "A spoon"
+        ]
+      },
+      "geloest": {
+        "de": "Hrrm, richtig. Ein Kamm. Du bist klüger, als du aussiehst.",
+        "en": "Hrrm, correct. A comb. You are cleverer than you look."
+      },
+      "falsch": {
+        "de": "Hrrm, falsch. Pass auf, dass es nicht warm wird hier drin.",
+        "en": "Hrrm, wrong. Be careful that it does not get warm in here."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "dybbuk": {
+    "name": {
+      "de": "Dybbuk",
+      "en": "Dybbuk"
+    },
+    "hintergrund": {
+      "de": "Ruheloser Totengeist aus dem jüdischen Volksglauben, der sich an einen Lebenden klammert.",
+      "en": "Restless spirit of a dead person from Jewish folk belief, said to cling to a living one."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Dybbuk ist im jüdischen Volksglauben der Geist eines Toten, der keine Ruhe findet und sich an einen Lebenden klammert.",
+        "origin_and_history": "Das Wort kommt vom hebräischen »dibbuk« und bedeutet »Anhaften«. Es taucht ab dem 16. Jahrhundert in Schriften auf, besonders in Safed in Galiläa. Die Vorstellung hängt mit der Lehre von der Seelenwanderung zusammen.",
+        "stories_and_traits": "Man erzählte, der Geist sei eine Seele, die wegen einer Sünde oder einer unerledigten Pflicht nicht zur Ruhe kam. Er sollte aus dem betroffenen Menschen sprechen. Um ihn zu vertreiben, versuchten Fachleute, den Geist zu befragen und herauszufinden, was ihn festhielt. Dann forderten sie ihn auf zu gehen, mit Gebeten, Schriftworten und Schofar-Klang.",
+        "today": "Bekannt wurde der Dybbuk auch durch das Theaterstück »Der Dybbuk« von S. An-ski, das im 20. Jahrhundert Erfolg hatte. Heute kennt man ihn aus Büchern, Filmen und Geschichten.",
+        "think_about_it": "Warum erzählten sich Menschen Geschichten von Geistern, die etwas Unerledigtes mit sich herumtragen?"
+      },
+      "en": {
+        "summary": "In Jewish folk belief the dybbuk is the spirit of a dead person who finds no rest and clings to a living one.",
+        "origin_and_history": "The word comes from the Hebrew \"dibbuk\" and means \"attachment\". It appears in writings from the 16th century, especially in Safed in Galilee. The idea is linked to the teaching of the migration of souls.",
+        "stories_and_traits": "People told that the spirit was a soul that found no rest because of a sin or an unfinished duty. It was said to speak out of the affected person. To drive it away, specialists tried to question the spirit and find out what held it. Then they ordered it to leave, with prayers, scripture and the sound of the shofar.",
+        "today": "The dybbuk also became known through the play \"The Dybbuk\" by S. An-sky, which was a success in the 20th century. Today it is known from books, films and stories.",
+        "think_about_it": "Why did people tell stories of spirits who carry something unfinished with them?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Dybbuk"
+    ],
+    "korrekturen": "Begegnung geändert von duel auf riddle: Der Dybbuk gehört zum Glauben einer heute gelebten Religion und ist kein heiliges Wesen. Entwurf: die Deutung als Symbol für »vereitelte Liebe« im Stück und als Volkserklärung für psychische Krankheit habe ich nicht belegt gefunden und weggelassen. Das Jahr des Stücks: die gelesene Quelle nennt 1920 (Uraufführung); in anderen Quellen oft 1914 für die Entstehung, daher nur »im 20. Jahrhundert«. Die Entwicklung des Begriffs ab Mitte des 16. Jahrhunderts (Safed) ist belegt. Die Austreibungsrituale knapp dargestellt, ohne Details.",
+    "fsk": 12,
+    "fsk_grund": "Es geht um den Totengeist, der sich in einem Menschen festsetzt, und um dessen Austreibung.",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was bedeutet das hebräische Wort »dibbuk«?",
+          "en": "What does the Hebrew word \"dibbuk\" mean?"
+        },
+        "antworten": {
+          "de": [
+            "Anhaften",
+            "Wandern",
+            "Flüstern"
+          ],
+          "en": [
+            "Attachment",
+            "Wandering",
+            "Whispering"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Womit versuchte man in alten Berichten, den Geist zum Gehen zu bringen?",
+          "en": "What did old accounts use to try to make the spirit leave?"
+        },
+        "antworten": {
+          "de": [
+            "Gebete, Schriftworte und Schofar-Klang",
+            "Rauch und Knoblauch",
+            "Salz und Eisen"
+          ],
+          "en": [
+            "Prayers, scripture and the sound of the shofar",
+            "Smoke and garlic",
+            "Salt and iron"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "In Safed erzählt man von einem Jungen, der nachts mit fremder Stimme sprach, bis man herausfand, was ihn quälte.",
+      "en": "In Safed they tell of a boy who spoke with a strange voice at night, until people found out what troubled him."
+    },
+    "gruss": {
+      "de": "Ich habe noch etwas zu klären … kannst du mir zuhören?",
+      "en": "I still have something to settle … can you listen to me?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich spreche ohne Mund und höre ohne Ohren. Ich habe keinen Körper, aber der Wind erweckt mich. Was bin ich?",
+        "en": "I speak without a mouth and hear without ears. I have no body, but the wind brings me to life. What am I?"
+      },
+      "antworten": {
+        "de": [
+          "Ein Echo",
+          "Ein Schatten",
+          "Ein Papagei"
+        ],
+        "en": [
+          "An echo",
+          "A shadow",
+          "A parrot"
+        ]
+      },
+      "geloest": {
+        "de": "Ja, ein Echo. Danke, dass du dir die Zeit genommen hast.",
+        "en": "Yes, an echo. Thank you for taking the time."
+      },
+      "falsch": {
+        "de": "Nein, nicht ganz. Denk an einen Ruf, der zurückkommt.",
+        "en": "No, not quite. Think of a call that comes back."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "kamadhenu": {
+    "name": {
+      "de": "Kamadhenu",
+      "en": "Kamadhenu"
+    },
+    "hintergrund": {
+      "de": "Heilige Wunschkuh des Hinduismus, Mutter aller Kühe. Sie gibt Milch und Fülle im Überfluss.",
+      "en": "Sacred wish-granting cow of Hinduism, mother of all cows. She gives milk and plenty in abundance."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Kamadhenu, auch Surabhi genannt, ist im Hinduismus die göttliche Kuh, die Wünsche erfüllt. Sie gilt als Mutter aller Kühe.",
+        "origin_and_history": "Nach dem Mahabharata entstand sie beim Quirlen des Urozeans. Andere Texte erzählen es anders: Sie sei die Tochter von Daksha oder aus dem Atem eines Schöpfergottes entstanden. Sie wird nicht als eigene Göttin angebetet. Gläubige verehren die Kühe als ihre irdischen Gestalten.",
+        "stories_and_traits": "Kamadhenu liefert Milch und Butterschmalz für Opferfeuer und schenkt Fülle. Im Ramayana gehört sie dem Weisen Vasishtha. Als der König Vishvamitra sie wegnehmen wollte, rief sie Krieger herbei, die sein Heer besiegten. Seither sind die beiden Weisen Rivalen.",
+        "today": "Bilder zeigen Kamadhenu oft als weiße Kuh mit einem Frauenkopf, Vogelflügeln und einem Pfauenschwanz. Manchmal tragen ihr Körper viele Götter. Für viele Hindus ist die Kuh ein Zeichen für Fürsorge und Nahrung.",
+        "think_about_it": "Warum ist für viele Menschen ein Tier, das Milch und Nahrung gibt, so wertvoll, dass es als heilig gilt?"
+      },
+      "en": {
+        "summary": "Kamadhenu, also called Surabhi, is the divine cow of Hinduism who fulfils wishes. She is seen as the mother of all cows.",
+        "origin_and_history": "According to the Mahabharata she arose when the cosmic ocean was churned. Other texts tell it differently: that she is a daughter of Daksha or came from the breath of a creator god. She is not worshipped as a separate goddess. Believers honour cows as her earthly forms.",
+        "stories_and_traits": "Kamadhenu provides milk and ghee for ritual fires and gives plenty. In the Ramayana she belongs to the sage Vasishtha. When King Vishvamitra tried to take her, she called up warriors who defeated his army. Since then the two sages have been rivals.",
+        "today": "Pictures often show Kamadhenu as a white cow with a woman's head, bird wings and a peacock's tail. Sometimes her body holds many gods. For many Hindus the cow is a sign of care and nourishment.",
+        "think_about_it": "Why is an animal that gives milk and food so valuable to many people that it is seen as sacred?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Kamadhenu"
+    ],
+    "korrekturen": "Entwurf: Entstehung beim Quirlen des Ozeans ist nur die Version des Mahabharata; andere Texte erzählen anders. Sie wird nicht selbst angebetet, die Kühe gelten als ihre irdischen Gestalten. Die Geschichte vom Raub (Vishvamitra/Vasishtha) steht im Ramayana. Hinduismus ist eine gelebte Religion: Kamadhenu als heiliges Wesen, daher talk mit einer Hüterin der Tradition.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "talk",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wie verteidigte Kamadhenu im Ramayana den Weisen Vasishtha?",
+          "en": "How did Kamadhenu defend the sage Vasishtha in the Ramayana?"
+        },
+        "antworten": {
+          "de": [
+            "Sie rief Krieger herbei, die das Heer besiegten",
+            "Sie lief mit ihm davon",
+            "Sie versteckte ihn im Wald"
+          ],
+          "en": [
+            "She called up warriors who defeated the army",
+            "She ran away with him",
+            "She hid him in the forest"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wie zeigen Bilder Kamadhenu oft?",
+          "en": "How do pictures often show Kamadhenu?"
+        },
+        "antworten": {
+          "de": [
+            "Als weiße Kuh mit Frauenkopf, Flügeln und Pfauenschwanz",
+            "Als schwarzer Stier mit Hörnern",
+            "Als Kuh mit Flossen und Fischschwanz"
+          ],
+          "en": [
+            "As a white cow with a woman's head, wings and a peacock's tail",
+            "As a black bull with horns",
+            "As a cow with fins and a fish tail"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Im Dorf sagt man, in jeder Kuh wohne ein Funke von der Mutter aller Kühe, die Wünsche erfüllt.",
+      "en": "In the village they say every cow holds a spark of the mother of all cows, who grants wishes."
+    },
+    "gruss": {
+      "de": "Namaste. Ich bin eine Hüterin der Kühe und erzähle gern von Kamadhenu.",
+      "en": "Namaste. I am a keeper of cows and gladly tell of Kamadhenu."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": {
+      "saetze": [
+        {
+          "de": "Namaste. In meiner Tradition ist Kamadhenu die göttliche Kuh, die Mutter aller Kühe.",
+          "en": "Namaste. In my tradition Kamadhenu is the divine cow, the mother of all cows."
+        },
+        {
+          "de": "Wir beten nicht zu einer einzelnen Kuh, sondern ehren jede Kuh als ihre irdische Gestalt.",
+          "en": "We do not pray to a single cow, but honour every cow as her earthly form."
+        },
+        {
+          "de": "Sie steht für Nahrung, Fürsorge und Fülle. Frag mich, was du wissen möchtest.",
+          "en": "She stands for food, care and plenty. Ask me what you would like to know."
+        }
+      ],
+      "dank": {
+        "de": "Danke für dein Interesse. Mögest du immer genug zu essen und gute Freunde haben.",
+        "en": "Thank you for your interest. May you always have enough to eat and good friends."
+      }
+    }
+  },
+  "nekomata-bakeneko": {
+    "name": {
+      "de": "Nekomata / Bakeneko",
+      "en": "Nekomata / Bakeneko"
+    },
+    "hintergrund": {
+      "de": "Japanische Katzen-Yōkai. Alte Katzen sollen sprechen, sich verwandeln und einen gespaltenen Schwanz bekommen.",
+      "en": "Japanese cat yōkai. Old cats are said to speak, shapeshift and grow a split tail."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Bakeneko und Nekomata sind Katzen aus der japanischen Sagenwelt, die mit dem Alter übernatürliche Kräfte bekommen.",
+        "origin_and_history": "Man glaubte, dass sehr alte Katzen zu Bakeneko werden, je nach Gegend nach sieben oder zwölf Jahren. Die Nekomata hat zwei Schwänze, die Bakeneko nur einen. Katzen wirkten geheimnisvoll, weil sie nachts sehen, leise gehen und kaum zu berechnen sind. In der Edo-Zeit wurden Geschichten über sie in Büchern und Theaterstücken beliebt.",
+        "stories_and_traits": "Es heißt, sie können sprechen, sich in Menschen verwandeln, meist in alte Frauen, und mit einem Tuch auf dem Kopf tanzen. Schon im alten Glauben leckten Katzen gern Lampenöl, das galt als schlechtes Zeichen. Eine bekannte Geschichte ist die der Nabeshima-Katze, die einen Fürsten plagte, bis ein treuer Diener sie vertrieb.",
+        "today": "Bakeneko und Nekomata kommen heute in Manga, Anime und Spielen vor. Sie zeigen die geheimnisvolle Seite unserer Haustiere.",
+        "think_about_it": "Was findest du an Katzen geheimnisvoll, und was kann dafür eine ganz einfache Erklärung sein?"
+      },
+      "en": {
+        "summary": "Bakeneko and nekomata are cats from Japanese legend who gain supernatural powers with age.",
+        "origin_and_history": "People believed that very old cats become bakeneko, after seven or twelve years depending on the region. The nekomata has two tails, the bakeneko only one. Cats seemed mysterious because they see at night, walk silently and are hard to predict. In the Edo period, stories about them became popular in books and plays.",
+        "stories_and_traits": "They are said to speak, to change into people, mostly old women, and to dance with a cloth on their heads. Even in old belief cats liked to lick lamp oil, which was seen as a bad sign. A well-known story is that of the Nabeshima cat, which troubled a lord until a loyal servant drove it away.",
+        "today": "Bakeneko and nekomata appear today in manga, anime and games. They show the mysterious side of our pets.",
+        "think_about_it": "What do you find mysterious about cats, and what could be a very simple explanation?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Bakeneko"
+    ],
+    "korrekturen": "Entwurf: »gespaltener Schwanz« gilt für die Nekomata (zwei Schwänze); die Bakeneko hat nur einen. Die Deutung der Kabuki-Katzenstücke als Stellvertreter für Frauen oder Diener ist in der gelesenen Quelle nicht belegt und weggelassen. Die Nabeshima-Geschichte (Hintergrund: Tod einer Frau, Machtkampf) nur grob und ohne Gewaltdetails erzählt. Nekomata ist in der Quelle nur knapp behandelt.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wie viele Schwänze hat die Nekomata?",
+          "en": "How many tails does the nekomata have?"
+        },
+        "antworten": {
+          "de": [
+            "Zwei",
+            "Einen",
+            "Drei"
+          ],
+          "en": [
+            "Two",
+            "One",
+            "Three"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was soll eine Bakeneko zum Tanzen auf dem Kopf tragen?",
+          "en": "What is a bakeneko said to wear on its head when dancing?"
+        },
+        "antworten": {
+          "de": [
+            "Ein Tuch",
+            "Einen Hut",
+            "Eine Maske"
+          ],
+          "en": [
+            "A cloth",
+            "A hat",
+            "A mask"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Die alte Katze im Haus nebenan hat schon zwölf Jahre auf dem Buckel, und nachts hört man jemanden tanzen.",
+      "en": "The old cat next door is already twelve years old, and at night you can hear someone dancing."
+    },
+    "gruss": {
+      "de": "Miau … oder soll ich lieber sprechen? Schön, dass du gekommen bist.",
+      "en": "Meow … or should I rather speak? How nice that you came."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Was gehört dir, wird aber meistens von anderen benutzt?",
+        "en": "What belongs to you but is mostly used by others?"
+      },
+      "antworten": {
+        "de": [
+          "Dein Name",
+          "Dein Schatten",
+          "Deine Mütze"
+        ],
+        "en": [
+          "Your name",
+          "Your shadow",
+          "Your hat"
+        ]
+      },
+      "geloest": {
+        "de": "Genau, dein Name. Du bist klug, schnurr.",
+        "en": "Exactly, your name. You are clever, purr."
+      },
+      "falsch": {
+        "de": "Miau, nein. Denk noch einmal nach.",
+        "en": "Meow, no. Think again."
+      }
+    },
+    "hilfe": {
+      "gegenstand": "fisch",
+      "bitte": {
+        "de": "Ich habe seit Tagen nichts Rechtes gefressen. Hast du einen Fisch für mich?",
+        "en": "I have not had a proper meal for days. Have you got a fish for me?"
+      },
+      "dank": {
+        "de": "Schnurr! Dafür bin ich dir nun wohlgesinnt.",
+        "en": "Purr! For this I am now kindly disposed towards you."
+      }
+    },
+    "gespraech": null
+  },
+  "baku": {
+    "name": {
+      "de": "Baku",
+      "en": "Baku"
+    },
+    "hintergrund": {
+      "de": "Japanisches Mischwesen mit Elefantenrüssel, das Albträume frisst und Kinder schützt.",
+      "en": "Japanese chimera with an elephant's trunk that eats nightmares and protects children."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Baku ist ein Wesen aus Japan, das Albträume frisst. Er soll Kinder im Schlaf beschützen.",
+        "origin_and_history": "Der Baku kommt ursprünglich aus China, wo er »Mo« heißt. In Japan kannte man ihn schon in der Muromachi-Zeit (14. bis 15. Jahrhundert). Ein Buch aus dem frühen 17. Jahrhundert beschreibt ihn als scheues Mischwesen.",
+        "stories_and_traits": "Er hat den Rüssel und die Stoßzähne eines Elefanten, die Ohren eines Nashorns, den Schwanz eines Rindes, den Körper eines Bären und die Pfoten eines Tigers. Hat ein Kind einen bösen Traum, ruft es dreimal nach dem Baku, damit er ihn frisst. Hat der Baku danach noch Hunger, soll er dem Träumer auch Hoffnungen und Wünsche nehmen.",
+        "today": "Um 1910 hatten viele japanische Kinder einen Baku-Glücksbringer am Bett. Heute kommt der Baku in Manga und Anime vor, oft in neuer Gestalt.",
+        "think_about_it": "Was hilft dir, wenn du nach einem bösen Traum nicht wieder einschlafen kannst?"
+      },
+      "en": {
+        "summary": "The baku is a creature from Japan that eats nightmares. It is said to protect children while they sleep.",
+        "origin_and_history": "The baku comes originally from China, where it is called \"mo\". In Japan it was known as early as the Muromachi period (14th to 15th century). A book from the early 17th century describes it as a shy chimera.",
+        "stories_and_traits": "It has the trunk and tusks of an elephant, the ears of a rhinoceros, the tail of an ox, the body of a bear and the paws of a tiger. When a child has a bad dream, it calls three times for the baku to eat it. If the baku is still hungry afterwards, it is said to take the dreamer's hopes and wishes as well.",
+        "today": "Around 1910 many Japanese children kept a baku charm by their bed. Today the baku appears in manga and anime, often in a new shape.",
+        "think_about_it": "What helps you when you cannot fall asleep again after a bad dream?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Baku_(mythology)"
+    ],
+    "korrekturen": "Entwurf: »tapirartig« steht in der gelesenen Quelle nicht; belegt ist die Beschreibung mit Elefantenrüssel und -zähnen, Nashornohren, Rinderschwanz, Bärenkörper, Tigerpfoten. »Kissen als Glücksbringer« nicht belegt (nur Bett-Talisman um 1910). Der Ursprung in China (Mo) ist belegt. Dreimaliges Rufen und das Nehmen der Hoffnungen stehen in der Quelle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wie oft ruft ein Kind nach dem Baku, damit er den Albtraum frisst?",
+          "en": "How many times does a child call for the baku to eat the nightmare?"
+        },
+        "antworten": {
+          "de": [
+            "Dreimal",
+            "Einmal",
+            "Siebenmal"
+          ],
+          "en": [
+            "Three times",
+            "Once",
+            "Seven times"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Aus welchem Land stammt der Baku ursprünglich?",
+          "en": "From which country does the baku originally come?"
+        },
+        "antworten": {
+          "de": [
+            "Aus China",
+            "Aus Indien",
+            "Aus Korea"
+          ],
+          "en": [
+            "From China",
+            "From India",
+            "From Korea"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Bei den Kindern im Ort hängt über dem Bett ein Bild von einem seltsamen Tier mit langem Rüssel.",
+      "en": "In the children's beds in town there hangs a picture of a strange animal with a long trunk."
+    },
+    "gruss": {
+      "de": "Schschh … hab keine Angst. Ich esse nur schlechte Träume.",
+      "en": "Shhh … do not be afraid. I only eat bad dreams."
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "kerze",
+      "bitte": {
+        "de": "In dem Zimmer da drüben ist es so dunkel, dass die Träume schlimm werden. Hast du eine Kerze für mich?",
+        "en": "In the room over there it is so dark that dreams turn bad. Have you got a candle for me?"
+      },
+      "dank": {
+        "de": "Danke! Mit ihrem Licht schlafen die Kinder ruhig.",
+        "en": "Thank you! With its light the children will sleep soundly."
+      }
+    },
+    "gespraech": null
+  },
+  "koropokkuru": {
+    "name": {
+      "de": "Koropokkuru",
+      "en": "Koropokkuru"
+    },
+    "hintergrund": {
+      "de": "Kleine Leute der Ainu unter Pestwurz-Blättern, die nachts Fisch und Wild vor die Tür legen und sich nie zeigen.",
+      "en": "Little people of Ainu lore under butterbur leaves, who leave fish and game at doors at night and never show themselves."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Koropokkuru sind kleine Leute aus dem Volksglauben der Ainu im Norden Japans. Sie sind scheu und zeigen sich nicht.",
+        "origin_and_history": "Der Name wird oft als »Menschen unter dem Pestwurz« erklärt. Der Forscher John Batchelor meinte dagegen, er heiße »Leute, die unten wohnen« und sage nichts über die Größe. Im 19. und 20. Jahrhundert glaubten einige Forscher, die Koropokkuru seien ein Volk, das vor den Ainu lebte. Das beruhte auf falsch gedeuteten Funden und gilt als widerlegt.",
+        "stories_and_traits": "Nach der Erzählung wohnten sie in Erdgruben, die mit Pestwurz-Blättern gedeckt waren. Nachts legten sie Wild und Fisch vor die Türen und ließen sich nicht sehen. Als ein junger Mann einen von ihnen packte, waren sie beleidigt und verschwanden. Zurück blieben nur Gruben, Töpfe und Steinwerkzeuge.",
+        "today": "Die Geschichte der Koropokkuru zeigt, wie Menschen sich scheue, hilfreiche Wesen vorstellten. Andere Forscher meinen heute, sie erinnere an die Erdgruben, die auch die Ainu selbst bauten.",
+        "think_about_it": "Warum helfen manche Menschen gern, ohne dass jemand es erfährt?"
+      },
+      "en": {
+        "summary": "The Koropokkuru are little people from the folklore of the Ainu in northern Japan. They are shy and do not show themselves.",
+        "origin_and_history": "The name is often explained as \"people under the butterbur\". The researcher John Batchelor argued instead that it means \"people who live below\" and says nothing about size. In the 19th and 20th centuries some researchers believed the Koropokkuru were a people who lived before the Ainu. This rested on misread finds and is considered disproved.",
+        "stories_and_traits": "In the tale they lived in pit dwellings roofed with butterbur leaves. At night they left game and fish at people's doors and stayed out of sight. When a young man grabbed one of them, they were offended and vanished. All that was left were pits, pots and stone tools.",
+        "today": "The Koropokkuru tale shows how people imagined shy, helpful beings. Other researchers today think it recalls the pit dwellings that the Ainu themselves built.",
+        "think_about_it": "Why do some people like to help without anyone finding out?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Koro-pok-guru"
+    ],
+    "korrekturen": "Entwurf: »Geschenke an Fenstern« – belegt sind Geschenke an Türen/nachts, nicht ausdrücklich Fenster. Name: »unter Pestwurz« ist die häufige Erklärung, aber umstritten (Batchelor). Die Vor-Ainu-Theorie ist widerlegt (Wikipedia). Die Seite ist nicht von Ainu selbst geschrieben; eine Ainu-zentrierte Quelle fehlt noch.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Womit waren die Erdgruben der Koropokkuru gedeckt?",
+          "en": "What were the Koropokkuru's pit dwellings roofed with?"
+        },
+        "antworten": {
+          "de": [
+            "Mit Pestwurz-Blättern",
+            "Mit Stroh",
+            "Mit Fellen"
+          ],
+          "en": [
+            "With butterbur leaves",
+            "With straw",
+            "With furs"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was legten die Koropokkuru nachts vor die Türen?",
+          "en": "What did the Koropokkuru leave at doors at night?"
+        },
+        "antworten": {
+          "de": [
+            "Wild und Fisch",
+            "Blumen und Beeren",
+            "Münzen und Perlen"
+          ],
+          "en": [
+            "Game and fish",
+            "Flowers and berries",
+            "Coins and pearls"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Morgens liegt manchmal ein frischer Fisch vor der Tür, und niemand weiß, wer ihn gebracht hat.",
+      "en": "Sometimes a fresh fish lies at the door in the morning, and nobody knows who brought it."
+    },
+    "gruss": {
+      "de": "Psst … nicht umdrehen! Ich bin ganz klein und sehr schüchtern.",
+      "en": "Psst … do not turn around! I am very small and very shy."
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "holz",
+      "bitte": {
+        "de": "Unsere Grube ist kalt. Stell uns etwas Feuerholz vor die Tür, aber schau bitte nicht hin.",
+        "en": "Our pit is cold. Put some firewood at the door for us, but please do not look."
+      },
+      "dank": {
+        "de": "Danke, du hast nicht geschaut. Morgen liegt etwas für dich vor der Tür.",
+        "en": "Thank you, you did not look. Tomorrow there will be something for you at the door."
+      }
+    },
+    "gespraech": null
+  },
+  "toyol": {
+    "name": {
+      "de": "Toyol",
+      "en": "Toyol"
+    },
+    "hintergrund": {
+      "de": "Kindergeist aus dem malaiischen und indonesischen Volksglauben, der heimlich Geld und Dinge für seinen Besitzer stiehlt.",
+      "en": "Child spirit from Malay and Indonesian folk belief that secretly steals money and things for its owner."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Toyol ist ein Geist in der Gestalt eines kleinen Kindes aus dem malaiischen und indonesischen Volksglauben. Er soll für seinen Besitzer stehlen.",
+        "origin_and_history": "Man erzählt, dass Zauberer oder Heiler den Geist als Helfer rufen. Der Besitzer muss ihn zähmen. Ähnliche Wesen gibt es auch in anderen Ländern Südostasiens. Der Glaube hängt mit der Vorstellung zusammen, dass jedes Wesen eine Seele hat.",
+        "stories_and_traits": "Der Toyol sieht aus wie ein fast nacktes Kleinkind, in neuen Bildern oft mit grüner Haut und spitzen Ohren. Er spielt wie ein Kind und mag Süßigkeiten, Spielzeug und Kleidung. Er soll nur die Hälfte der Wertsachen eines Menschen stehlen. Dem Besitzer geht es danach gut, dem Opfer schlecht.",
+        "today": "Heute spielt der Toyol vor allem in Geistergeschichten, Filmen und Gesprächen eine Rolle. Manchmal wird jemand verdächtigt, einen Toyol zu haben, wenn er schnell reich wird.",
+        "think_about_it": "Warum glauben Menschen manchmal lieber an Magie als an harte Arbeit, wenn jemand plötzlich reich wird?"
+      },
+      "en": {
+        "summary": "The toyol is a spirit in the shape of a small child from Malay and Indonesian folk belief. It is said to steal for its owner.",
+        "origin_and_history": "It is told that sorcerers or healers call the spirit as a helper. The owner must tame it. Similar beings exist in other parts of Southeast Asia too. The belief is linked to the idea that every being has a soul.",
+        "stories_and_traits": "The toyol looks like an almost naked toddler, in newer pictures often with green skin and pointed ears. It plays like a child and likes sweets, toys and clothes. It is said to steal only half of a person's valuables. The owner then does well, the victim does badly.",
+        "today": "Today the toyol plays a role mainly in ghost stories, films and gossip. Sometimes someone is suspected of having a toyol when they get rich quickly.",
+        "think_about_it": "Why do people sometimes prefer to believe in magic rather than hard work when someone suddenly gets rich?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Toyol"
+    ],
+    "korrekturen": "Entwurf: »Geist eines toten Kindes« – die Quelle spricht von einem untoten Säugling/Kleinkind; die genaue Herkunft wird knapp und ohne Details wiedergegeben. »Geld und Dinge stehlen« belegt (nur die Hälfte). Fütterung und Abwehr stehen in der gelesenen Quelle nicht. Die Deutung als Ausdruck von Misstrauen gegenüber plötzlichem Reichtum ist belegt als Erklärung der Forschung. Ein Toyol ist Teil von Schwarzmagie-Geschichten, kein religiöses Wesen; daher bleibt duel. Nur Wikipedia gelesen, keine malaiische Quelle.",
+    "fsk": 12,
+    "fsk_grund": "Es geht um den Geist eines Kindes, der für Magie missbraucht wird.",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wie viel von den Wertsachen soll der Toyol stehlen?",
+          "en": "How much of a person's valuables is the toyol said to steal?"
+        },
+        "antworten": {
+          "de": [
+            "Nur die Hälfte",
+            "Alles",
+            "Nur das Silber"
+          ],
+          "en": [
+            "Only half",
+            "Everything",
+            "Only the silver"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was mag der Toyol so gern wie ein Kind?",
+          "en": "What does the toyol like, just like a child?"
+        },
+        "antworten": {
+          "de": [
+            "Süßigkeiten, Spielzeug und Kleidung",
+            "Bücher und Rätsel",
+            "Fisch und Reis"
+          ],
+          "en": [
+            "Sweets, toys and clothes",
+            "Books and puzzles",
+            "Fish and rice"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Beim neuen Händler wird das Geld mehr und mehr, aber seine Nachbarn vermissen ständig kleine Dinge.",
+      "en": "The new trader's money keeps growing, but his neighbours keep missing little things."
+    },
+    "gruss": {
+      "de": "Hihi! Hast du etwas Süßes? Dann verrate ich vielleicht nichts.",
+      "en": "Hehe! Have you got something sweet? Then maybe I will not tell."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "zar": {
+    "name": {
+      "de": "Zar",
+      "en": "Zar"
+    },
+    "hintergrund": {
+      "de": "Geister, die nach altem Glauben vor allem Frauen befallen und bei Musik- und Tanzfesten besänftigt werden.",
+      "en": "Spirits that, in old belief, mostly affect women and are soothed at music and dance ceremonies."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Zar ist der Glaube an Geister, die Menschen, meist Frauen, krank machen oder beunruhigen. Man versöhnt sich mit ihnen durch ein Fest mit Musik und Tanz.",
+        "origin_and_history": "Der Glaube ist in Ostafrika, zum Beispiel in Äthiopien, im Sudan und in Ägypten, und in Teilen Arabiens und Irans bekannt. In Somalia heißt er »saar«. Je nach Land sieht er anders aus. In Südiran gilt Zar auch als schädlicher Wind.",
+        "stories_and_traits": "Beim Zar-Fest spielt eine Gruppe Trommeln und die sechssaitige Leier Tanbura. Jeder Geist hat seine eigenen Lieder, Kleider und Tänze. Die Feste dauern drei bis sieben Nächte und enden in wildem Tanz. Das Ziel ist nicht, den Geist zu vertreiben, sondern sich mit ihm zu verstehen.",
+        "today": "Forschende sehen in Zar-Gruppen oft ein Netz, in dem Frauen Hilfe, Rat und Gemeinschaft finden. In manchen Ländern ist die Praxis umstritten, zum Beispiel haben Regierungen im Sudan sie angegriffen.",
+        "think_about_it": "Wie können Musik und Gemeinschaft Menschen helfen, wenn es ihnen nicht gut geht?"
+      },
+      "en": {
+        "summary": "Zar is the belief in spirits that make people, mostly women, ill or uneasy. People make peace with them through a ceremony with music and dance.",
+        "origin_and_history": "The belief is known in East Africa, for example in Ethiopia, Sudan and Egypt, and in parts of Arabia and Iran. In Somalia it is called \"saar\". It looks different in each country. In southern Iran zar is also seen as a harmful wind.",
+        "stories_and_traits": "At a zar ceremony a group plays drums and the six-string lyre called the tanbura. Each spirit has its own songs, clothes and dances. The ceremonies last three to seven nights and end in ecstatic dancing. The aim is not to drive the spirit out but to come to terms with it.",
+        "today": "Researchers often see zar groups as a network in which women find help, advice and community. In some countries the practice is disputed, for example governments in Sudan have attacked it.",
+        "think_about_it": "How can music and community help people when they are not doing well?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Z%C4%81r"
+    ],
+    "korrekturen": "Entwurf: »besänftigt« stimmt; genauer: Man versöhnt sich mit dem Geist statt ihn auszutreiben, und »Zar« als Austreibung zu bezeichnen ist falsch. Verbreitung ist größer als im Entwurf (auch Somalia, Iran, Oman, Jemen). Praktiken unterscheiden sich je nach Land; hier nur ein Überblick. Der Teil der Wikipedia-Seite wurde nur bis etwa zur Hälfte gelesen; Opposition religiöser Autoritäten nur knapp belegt (Regierungen im Sudan). Zar ist eine gelebte Praxis: kein Duell.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wie lange dauern Zar-Feste meist?",
+          "en": "How long do zar ceremonies usually last?"
+        },
+        "antworten": {
+          "de": [
+            "Drei bis sieben Nächte",
+            "Eine Stunde",
+            "Einen Monat"
+          ],
+          "en": [
+            "Three to seven nights",
+            "One hour",
+            "One month"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was ist das Ziel eines Zar-Festes?",
+          "en": "What is the aim of a zar ceremony?"
+        },
+        "antworten": {
+          "de": [
+            "Sich mit dem Geist zu versöhnen",
+            "Den Geist zu vertreiben",
+            "Den Geist einzusperren"
+          ],
+          "en": [
+            "To come to terms with the spirit",
+            "To drive the spirit away",
+            "To lock the spirit up"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "In der Nachbarschaft trommelt es drei Nächte lang, wenn eine Frau von einem unsichtbaren Gast heimgesucht wird.",
+      "en": "In the neighbourhood drums sound for three nights when a woman is visited by an unseen guest."
+    },
+    "gruss": {
+      "de": "Hör den Rhythmus. Jeder Geist hat seinen eigenen Klang.",
+      "en": "Listen to the rhythm. Every spirit has its own sound."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Was hat Tasten, aber öffnet keine Tür?",
+        "en": "What has keys but opens no door?"
+      },
+      "antworten": {
+        "de": [
+          "Ein Klavier",
+          "Ein Schlüsselbund",
+          "Ein Schloss"
+        ],
+        "en": [
+          "A piano",
+          "A bunch of keys",
+          "A lock"
+        ]
+      },
+      "geloest": {
+        "de": "Richtig, ein Klavier! Musik öffnet manchmal mehr als eine Tür.",
+        "en": "Correct, a piano! Music sometimes opens more than a door."
+      },
+      "falsch": {
+        "de": "Nicht ganz. Hör noch einmal auf die Musik.",
+        "en": "Not quite. Listen to the music once more."
+      }
+    },
+    "hilfe": {
+      "gegenstand": "glocke",
+      "bitte": {
+        "de": "Für das Fest fehlt uns noch ein heller Klang. Hast du eine Glocke für uns?",
+        "en": "We still need a bright sound for the ceremony. Have you got a bell for us?"
+      },
+      "dank": {
+        "de": "Danke! Nun klingt unser Fest vollständig.",
+        "en": "Thank you! Now our ceremony sounds complete."
+      }
+    },
+    "gespraech": null
+  },
+  "alux": {
+    "name": {
+      "de": "Alux",
+      "en": "Alux"
+    },
+    "hintergrund": {
+      "de": "Knielange Feld- und Hauswächter der Maya auf Yucatán. Sie verlangen Gaben, und manche Bauleute ehren sie noch heute.",
+      "en": "Knee-high guardians of fields and homes in Maya belief on the Yucatán. They want offerings, and some builders still honour them today."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Alux (Mehrzahl Aluxo'ob) ist ein kleines Wesen aus dem Glauben der Maya auf der Halbinsel Yucatán. Er wacht über Felder und Häuser.",
+        "origin_and_history": "Der Glaube ist auf Yucatán, in Belize und Guatemala bekannt. Nach der Überlieferung haben die Götter den Alux aus Lehm, Blättern und göttlichem Atem gemacht. Ob der Glaube schon vor der Ankunft der Spanier bestand, ist nicht belegt.",
+        "stories_and_traits": "Ein Alux ist etwa knielang und sieht aus wie ein kleiner Maya in traditioneller Kleidung. Meist ist er unsichtbar. Wenn ein Bauer ein kleines Haus in seinem Maisfeld baut, soll ein Alux einziehen. Er hilft sieben Jahre, ruft Regen und vertreibt Diebe mit Pfeifen. Danach muss das Haus verschlossen werden, sonst spielt er Streiche. Wer ihm Gaben verweigert, bekommt Ärger.",
+        "today": "Manche Maya sehen Wegschreine als »Häuser der Aluxo'ob«. Einige Baufirmen auf Yucatán halten Zeremonien ab, damit die Wesen nicht verärgert werden.",
+        "think_about_it": "Warum bedankt man sich bei einem Feld oder einem Ort, bevor man dort etwas baut?"
+      },
+      "en": {
+        "summary": "The alux (plural aluxo'ob) is a small being from the belief of the Maya on the Yucatán Peninsula. It watches over fields and homes.",
+        "origin_and_history": "The belief is known in Yucatán, Belize and Guatemala. According to tradition the gods made the alux from mud, leaves and divine breath. Whether the belief existed before the Spanish arrived is not proven.",
+        "stories_and_traits": "An alux is about knee-high and looks like a small Maya in traditional clothes. It is mostly invisible. When a farmer builds a small house in his maize field, an alux is said to move in. It helps for seven years, calls rain and scares thieves away by whistling. After that the house must be sealed, or it plays tricks. Anyone who refuses it offerings gets trouble.",
+        "today": "Some Maya see roadside shrines as \"houses of the aluxo'ob\". Some building companies in Yucatán hold ceremonies so that the beings are not angered.",
+        "think_about_it": "Why do people thank a field or a place before they build something there?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Alux"
+    ],
+    "korrekturen": "Entwurf im Kern richtig. Ergänzt: Der Glaube ist nicht auf Yucatán beschränkt (Belize, Guatemala); die sieben Jahre gelten nach dem Glauben »einiger Maya«; ob der Glaube vorspanisch ist, ist unbelegt. Eine Maya-Ethnografie wurde nicht gelesen, nur Wikipedia.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wie lange hilft ein Alux nach dem Glauben dem Bauern auf dem Feld?",
+          "en": "How long does an alux help the farmer in the field, according to belief?"
+        },
+        "antworten": {
+          "de": [
+            "Sieben Jahre",
+            "Ein Jahr",
+            "Zwölf Jahre"
+          ],
+          "en": [
+            "Seven years",
+            "One year",
+            "Twelve years"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Woraus sollen die Götter den Alux gemacht haben?",
+          "en": "What are the gods said to have made the alux from?"
+        },
+        "antworten": {
+          "de": [
+            "Aus Lehm, Blättern und göttlichem Atem",
+            "Aus Stein und Feuer",
+            "Aus Mais und Wasser"
+          ],
+          "en": [
+            "From mud, leaves and divine breath",
+            "From stone and fire",
+            "From maize and water"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Wenn auf dem Feld ein Pfeifen zu hören ist, aber niemand da ist, hat der Bauer wohl ein kleines Haus für den Wächter gebaut.",
+      "en": "If you hear whistling in the field but nobody is there, the farmer has probably built a small house for the guardian."
+    },
+    "gruss": {
+      "de": "Pst! Sag meinen Namen nicht laut. Ich passe auf das Feld auf.",
+      "en": "Psst! Do not say my name aloud. I am watching the field."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe Flüsse ohne Wasser, Städte ohne Häuser und Berge ohne Steine. Was bin ich?",
+        "en": "I have rivers without water, cities without houses and mountains without stones. What am I?"
+      },
+      "antworten": {
+        "de": [
+          "Eine Landkarte",
+          "Ein Traum",
+          "Ein Buch"
+        ],
+        "en": [
+          "A map",
+          "A dream",
+          "A book"
+        ]
+      },
+      "geloest": {
+        "de": "Richtig, eine Landkarte! Du darfst am Feld vorbei.",
+        "en": "Correct, a map! You may pass the field."
+      },
+      "falsch": {
+        "de": "Falsch! Ich pfeife dich lieber vom Feld.",
+        "en": "Wrong! I will whistle you off the field."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "ole-higue": {
+    "name": {
+      "de": "Ole Higue",
+      "en": "Ole Higue"
+    },
+    "hintergrund": {
+      "de": "Karibische alte Frau, die nachts ihre Haut ablegt. Verstreuten Reis muss sie Korn für Korn zählen.",
+      "en": "Caribbean old woman who sheds her skin at night. She must pick up scattered rice grain by grain."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Ole Higue ist ein Wesen aus dem karibischen Volksglauben. Tagsüber ist sie eine alte Frau, nachts schleicht sie als Geist umher.",
+        "origin_and_history": "Der Glaube kommt aus Guyana, Jamaika und Belize. In anderen Ländern heißt sie Soucouyant oder ähnlich. Manche Fachleute vermuten, dass sich französische Geschichten mit afrikanischen Vorstellungen vermischt haben.",
+        "stories_and_traits": "Tagsüber lebt sie zurückgezogen. Nachts legt sie ihre faltige Haut ab, legt sie in einen Mörser und schleicht als Feuerball durch kleine Spalten ins Haus. Sie plagt Schlafende. Wer Reis um das Haus streut, fängt sie: Sie muss die Körner Stück für Stück einsammeln.",
+        "today": "Ole Higue ist eine bekannte Figur in karibischen Schauergeschichten. Die Erzählungen unterscheiden sich je nach Insel, und die Gestalt ist nicht überall weiblich oder alt.",
+        "think_about_it": "Warum steckt in vielen Geschichten ein Trick, mit dem man das Monster besiegen kann?"
+      },
+      "en": {
+        "summary": "Ole Higue is a being from Caribbean folk belief. By day she is an old woman, by night she creeps about as a spirit.",
+        "origin_and_history": "The belief comes from Guyana, Jamaica and Belize. In other countries she is called Soucouyant or similar. Some scholars think that French stories mixed with African ideas.",
+        "stories_and_traits": "By day she lives withdrawn. At night she takes off her wrinkled skin, puts it into a mortar and slips into houses as a ball of fire through tiny gaps. She torments sleepers. Anyone who scatters rice around the house catches her: she must pick up the grains one by one.",
+        "today": "Ole Higue is a well-known figure in Caribbean ghost stories. The tales differ from island to island, and the figure is not everywhere female or old.",
+        "think_about_it": "Why do so many stories contain a trick for beating the monster?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Soucouyant"
+    ],
+    "korrekturen": "Entwurf: »saugt Blut« – abgemildert zu »plagt Schlafende«. Belegt: Hautablegen, Mörser, Feuerball, Reis wird Korn für Korn eingesammelt; Namen Ol' Higue/Ole Haig (Guyana, Belize, Jamaika), im Artikel »Soucouyant«. Die Eigenschaften unterscheiden sich je nach Insel (Alter, Geschlecht). Die Quelle ist ein allgemeiner Artikel zu Soucouyant, nicht zu Ole Higue allein; Details einzelner Inseln bleiben unklar. Die Seite über Duppies nannte »Ol' Hige« nur beiläufig.",
+    "fsk": 12,
+    "fsk_grund": "Eine nächtliche Hexe, die Schlafende plagt; mild erzählt.",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was legt Ole Higue nachts ab?",
+          "en": "What does Ole Higue take off at night?"
+        },
+        "antworten": {
+          "de": [
+            "Ihre Haut",
+            "Ihren Hut",
+            "Ihre Schuhe"
+          ],
+          "en": [
+            "Her skin",
+            "Her hat",
+            "Her shoes"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was muss sie tun, wenn Reis um das Haus gestreut wurde?",
+          "en": "What must she do if rice has been scattered around the house?"
+        },
+        "antworten": {
+          "de": [
+            "Die Körner Stück für Stück einsammeln",
+            "Den Reis verbrennen",
+            "Weglaufen und nie wiederkommen"
+          ],
+          "en": [
+            "Pick up the grains one by one",
+            "Burn the rice",
+            "Run away and never come back"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Manche streuen abends eine Handvoll Reis vor die Tür, damit eine alte Frau nachts nicht ins Haus schleicht.",
+      "en": "Some people scatter a handful of rice by the door in the evening so an old woman does not creep into the house at night."
+    },
+    "gruss": {
+      "de": "Hehehe … so spät noch wach? Das trifft sich gut.",
+      "en": "Hehehe … still awake so late? How convenient."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "easter-bunny": {
+    "name": {
+      "de": "Osterhase",
+      "en": "Easter Bunny"
+    },
+    "hintergrund": {
+      "de": "Hase, der zu Ostern bunte Eier versteckt. Deutsche Siedler brachten den Brauch nach Amerika.",
+      "en": "Hare that hides coloured eggs at Easter. German settlers took the custom to America."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Osterhase ist der Hase, der zu Ostern Eier bringt und versteckt. Er stammt aus Deutschland.",
+        "origin_and_history": "Die erste bekannte schriftliche Erwähnung des Osterhasen stammt aus dem späten 17. Jahrhundert, je nach Quelle von 1678 oder 1682. Anfangs war er eine Gestalt in Deutschland, die beurteilte, ob Kinder brav waren. Im 18. Jahrhundert brachten deutsche Siedler den Brauch nach Pennsylvania.",
+        "stories_and_traits": "Der Hase versteckt bunte Eier in Gärten und Gebüschen, und die Kinder suchen sie. Brave Kinder bekamen Eier in Nestern, die sie aus Mützen bauten. Ein alter Glaube meinte, Hasen legten Eier. Das könnte den Brauch erklären, sicher ist es nicht. Die Verbindung zur Göttin Ostara oder Eostre ist nicht belegt.",
+        "today": "Im 19. Jahrhundert machten Osterkarten, Spielzeug und Bücher den Osterhasen in ganz Europa bekannt. Heute gibt es Eiersuchen und Schokoladenhasen in vielen Ländern.",
+        "think_about_it": "Welche Frühlingsbräuche gibt es in deiner Familie oder deinem Ort?"
+      },
+      "en": {
+        "summary": "The Easter Bunny is the hare that brings and hides eggs at Easter. It comes from Germany.",
+        "origin_and_history": "The first known written mention of the Easter hare dates from the late 17th century, either 1678 or 1682 depending on the source. At first it was a figure in Germany who judged whether children had been good. In the 18th century German settlers took the custom to Pennsylvania.",
+        "stories_and_traits": "The hare hides coloured eggs in gardens and bushes, and children look for them. Good children got eggs in nests they made from their caps. An old belief said that hares laid eggs. That may help explain the custom, but it is not certain. The link to the goddess Ostara or Eostre is not proven.",
+        "today": "In the 19th century Easter cards, toys and books made the Easter Bunny known across Europe. Today there are egg hunts and chocolate bunnies in many countries.",
+        "think_about_it": "Which spring customs does your family or town have?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Easter_Bunny"
+    ],
+    "korrekturen": "Entwurf nannte 1682 für die erste Erwähnung; die gelesene Quelle gibt 1678 oder 1682 an, daher beides genannt. Der Eostre-Bezug ist laut Oxford Dictionary of English Folklore ohne Beleg. Ursprünglich beurteilte der Hase, ob Kinder brav waren. Die im Entwurf genannte LiveScience-Seite wurde nicht gelesen und daher nicht als Quelle eingetragen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was beurteilte der Osterhase ursprünglich?",
+          "en": "What did the Easter hare originally judge?"
+        },
+        "antworten": {
+          "de": [
+            "Ob Kinder brav waren",
+            "Wie gut das Wetter wird",
+            "Wer die meisten Eier findet"
+          ],
+          "en": [
+            "Whether children had been good",
+            "How good the weather would be",
+            "Who finds the most eggs"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wohin brachten deutsche Siedler im 18. Jahrhundert den Brauch?",
+          "en": "Where did German settlers take the custom in the 18th century?"
+        },
+        "antworten": {
+          "de": [
+            "Nach Pennsylvania",
+            "Nach Kanada",
+            "Nach Brasilien"
+          ],
+          "en": [
+            "To Pennsylvania",
+            "To Canada",
+            "To Brazil"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Im Frühling soll in den Gärten ein Hase Nester aus Mützen bauen und bunte Eier darin verstecken.",
+      "en": "In spring a hare is said to build nests from caps in the gardens and hide coloured eggs in them."
+    },
+    "gruss": {
+      "de": "Hoppla! Gut, dass du da bist, ich habe heute viel zu verstecken.",
+      "en": "Oops! Good that you are here, I have a lot to hide today."
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "ei",
+      "bitte": {
+        "de": "Mir sind die Eier ausgegangen, und die Kinder warten. Hast du ein Ei für mich?",
+        "en": "I have run out of eggs, and the children are waiting. Have you got an egg for me?"
+      },
+      "dank": {
+        "de": "Danke! Ich verstecke es an einem besonders schönen Platz.",
+        "en": "Thank you! I will hide it in an especially nice spot."
+      }
+    },
+    "gespraech": null
+  },
+  "poltergeist": {
+    "name": {
+      "de": "Poltergeist",
+      "en": "Poltergeist"
+    },
+    "hintergrund": {
+      "de": "Unsichtbarer »Klopfgeist«, dem man Poltern und fliegende Dinge zuschreibt. Untersuchungen fanden meist natürliche Ursachen.",
+      "en": "Unseen \"noisy ghost\" blamed for bangs and flying objects. Investigations mostly found natural causes."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Ein Poltergeist ist ein unsichtbarer »Klopfgeist«, dem man Poltern, bewegte Gegenstände und andere Störungen zuschreibt.",
+        "origin_and_history": "Das Wort ist deutsch: »poltern« heißt dröhnen oder rumpeln, »Geist« heißt Gespenst oder Seele. Berichte über solche Vorfälle gibt es seit vielen Jahrhunderten, zum Beispiel in England aus den Jahren 1662 und 1716. Früher machte man oft böse Geister dafür verantwortlich.",
+        "stories_and_traits": "Berichtet werden Knalle, fliegende Gegenstände und umgestürzte Möbel. Oft steht ein Jugendlicher im Mittelpunkt. Untersuchungen fanden Streiche, Täuschungen und natürliche Ursachen. In einem Fall waren Schmuggler die Ursache. Beweisen konnte man einen Geist nie.",
+        "today": "Poltergeister gibt es in Horrorfilmen und Geisterjäger-Sendungen. Ihre Beweise haben einer Prüfung bisher nicht standgehalten.",
+        "think_about_it": "Wenn bei dir zu Hause plötzlich Dinge herumfliegen würden, welche Erklärungen würdest du zuerst prüfen?"
+      },
+      "en": {
+        "summary": "A poltergeist is an unseen \"noisy ghost\" blamed for bangs, moving objects and other disturbances.",
+        "origin_and_history": "The word is German: \"poltern\" means to rumble and \"Geist\" means spirit. Reports of such events go back many centuries, for example in England in 1662 and 1716. In the past evil spirits were often blamed.",
+        "stories_and_traits": "Reports tell of bangs, flying objects and overturned furniture. Often a teenager is at the centre. Investigations found pranks, tricks and natural causes. In one case smugglers were the cause. A ghost was never proven.",
+        "today": "Poltergeists appear in horror films and ghost-hunter shows. Their evidence has so far not held up to testing.",
+        "think_about_it": "If things suddenly flew around in your home, which explanations would you test first?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Poltergeist"
+    ],
+    "korrekturen": "Entwurf/Vorhandenes Wiki im Kern richtig. Ergänzt: Jugendliche stehen oft im Mittelpunkt (Skeptiker sehen Streiche), ein Fall (Sampford Peverell) wurde auf Schmuggler zurückgeführt. Die Wikipedia-Seite nennt Fälle ab dem 17. Jahrhundert; vom »1. Jahrhundert« als frühestem Fall nicht übernommen. Natürliche Erklärungen (Wasser, Erdbeben, Kugelblitz) sind unbestätigt.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was bedeutet das deutsche Wort »poltern«?",
+          "en": "What does the German word \"poltern\" mean?"
+        },
+        "antworten": {
+          "de": [
+            "Dröhnen oder rumpeln",
+            "Flüstern oder wispern",
+            "Fliegen oder schweben"
+          ],
+          "en": [
+            "To rumble or bang",
+            "To whisper",
+            "To fly or float"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wer steht bei vielen Poltergeist-Fällen oft im Mittelpunkt?",
+          "en": "Who is often at the centre of many poltergeist cases?"
+        },
+        "antworten": {
+          "de": [
+            "Ein Jugendlicher im Haushalt",
+            "Ein alter Hausmeister",
+            "Ein Haustier"
+          ],
+          "en": [
+            "A teenager in the household",
+            "An old caretaker",
+            "A pet"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Im alten Haus am Dorfrand knallt es nachts, und am Morgen liegen die Stühle auf dem Rücken.",
+      "en": "In the old house at the edge of the village there are bangs at night, and in the morning the chairs lie on their backs."
+    },
+    "gruss": {
+      "de": "Rumms! Du hast mich erschreckt, dabei sollte ich dich erschrecken!",
+      "en": "Bang! You startled me, and I was supposed to startle you!"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  }
+}

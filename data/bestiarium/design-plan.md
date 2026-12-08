@@ -1,0 +1,201 @@
+# Creature Game: Design Plan
+
+Dec 3, 2026 · @DonMischo
+
+## The game in short
+
+Players of about 12 explore a tile map, meet creatures where they live, earn their cards and use them in short duels. The story ties it together: the pages of a great bestiary have scattered, and each creature you get to know restores one.
+
+- **Explore:** walk a region and follow tracks.
+- **Meet:** talk, help, solve a riddle or duel, depending on the creature.
+- **Collect:** the card opens first, its wiki page after you study it.
+- **Duel:** build a 12-card deck and beat each region's Keeper to travel on.
+
+## Exploring the map
+
+Fifteen regions with 37 sub-areas cover the creatures' habitats, and our stats decide how each one is found and won. I assume your engine is the top-down tile world in TeachingTools, with its rule-built maps and Overworld, cave and indoor tiles.
+
+| Region | Sub-areas | Cards | Legendary | Sacred |
+| --- | --- | --- | --- | --- |
+| Village and farm | houses, farms, workshops and taverns | 110 | 0 | 4 |
+| Castles and ruins | halls, towers, old ruins | 33 | 1 | 0 |
+| Graveyards and underworld | graveyards, night roads, underworld | 74 | 3 | 4 |
+| Forest | woodland, old forest | 58 | 1 | 2 |
+| Mythic forest | fairy mounds, sacred groves | 18 | 0 | 2 |
+| Dark forest | misty wood, deep thicket | 9 | 1 | 0 |
+| Rainforest and jungle | canopy, bamboo and wetland jungle | 37 | 1 | 5 |
+| Moor and marsh | marsh, stone circles | 26 | 3 | 0 |
+| Rivers and lakes | rivers and ponds, deep lakes | 65 | 5 | 8 |
+| Sea and coast | rocky coast, open sea and islands, ships and harbours | 50 | 8 | 8 |
+| Mountains | peaks, slopes and passes | 74 | 16 | 6 |
+| Caves and mines | mines, deep caves, labyrinth | 28 | 3 | 1 |
+| Snow and ice | snowfields, glaciers, tundra | 22 | 1 | 0 |
+| Desert and temples | desert, savanna, temples and tombs | 36 | 4 | 7 |
+| Sky and heavens | clouds, heavens and moon | 27 | 6 | 5 |
+
+Every creature now has one region and sub-area in the data file. This is a first placement by habitat, so move any that feel wrong. Rainforest and dark forest are thin and are good places for your next creatures.
+
+**How stats shape an encounter**
+
+| Stat or flag | Effect on the map |
+| --- | --- |
+| Sacred (52 beings) | Won by talking: listen, ask, answer. Never a fight |
+| Legendary beast (53) | Won in a duel with your own cards against a computer opponent |
+| Good/Evil, everyone else | +2 and up: help with a small task. -1 to +1: solve a riddle. -2 and down: duel it |
+| Elusiveness | 8 or 9: rare, visible only as a rustle or shimmer until you follow it |
+| Sociability | High: walks up to you. Low: you have to search |
+| Intellect | How hard the riddle or conversation is |
+
+Creatures with a variable alignment, such as jinn, roll it fresh at each meeting. Night, weather and season can gate a few of them, for example the will-o'-the-wisp on the moor after dusk.
+
+## Story and collection
+
+**The Scattered Bestiary** (working title): a gust tears the pages out of the library's great book of creatures. Lexi, the TeachingTools librarian, sends you to bring them back. Each region is a chapter with its own small mystery.
+
+A chapter ends with a duel against a Keeper. Winning opens neighbouring regions, so with fifteen of them the map can branch instead of forming one long line. Villagers tell rumours that hint at where rarer creatures appear.
+
+| Card state | How you reach it | What you see |
+| --- | --- | --- |
+| Rumour | Hear of it or find a track | Silhouette and a hint |
+| Met | Win the encounter | Card with stats and short background, usable in decks |
+| Studied | Answer two questions about it | Full wiki page and a golden frame |
+
+Studying gives no extra battle strength, so reading is rewarded without making fast readers unbeatable. Merged names such as djinn or sasquatch can appear as alternative card art.
+
+**Sacred beings are won by talking.** A short dialogue asks players to listen and answer with care, using facts from the wiki. A wrong answer ends nothing: they can come back and try again. In the full list of 667 cards, 52 are sacred. I picked them by rule: gods and goddesses, celestial beings, and ancestral or place spirits that are worshipped in a living tradition. Please check this list, because it needs care.
+
+Players start with 12 simple cards. Your Elemon game already has join codes and duels, which are worth reusing for matches between students.
+
+## Playing together and legendary battles
+
+**Shared world.** Two to four players join with a code, as in Elemon, and see each other on the map. Whoever takes part in an encounter gets the card. For a school setting I suggest preset phrases and emotes instead of free chat. Live positions need a steady server connection; I have not checked whether your current server can carry that.
+
+**Legendary battle, alone.** The normal duel rules apply. The beast starts in the computer's hand and counts +2 on its place. Losing costs nothing and you can try again.
+
+**Legendary battle, co-op.** Two partners each bring 6 cards worth at most 12 stars, keep their own hands (4 each, then 1 more each before rounds two and three) and share the board. The beast loses its +2.
+
+| Mode | Win rate of the computer-run player side |
+| --- | --- |
+| Alone | 44 % |
+| Co-op | 49 % |
+
+So co-op is a little easier, before counting that two heads and two collections help. The test played the team as one hand and used a one-move-ahead player, so check both numbers with students.
+
+## Cards: stats, stars and classes
+
+Each card shows five numbers, a star level and one class ability. Your 18 categories fold into six classes, so there are only six abilities to learn.
+
+| Class | Categories | Ability | Cards |
+| --- | --- | --- | --- |
+| Beast | beast, hybrid, cryptid | **Pack:** +2 if you have another Beast at the same place | 180 |
+| Wild | fae, nature spirit, elemental, plant | **Home ground:** +2 at the home place | 186 |
+| Folk | humanoid, caster, giant, folk figure, shapeshifter | **Trick:** when played, you may move one of your other cards | 116 |
+| Spirit | ghost, undead | **Haunt:** once per round, a Spirit at a place you lost returns to your hand | 100 |
+| Shadow | demon, jinn | **Curse:** when played, the strongest enemy card there gets -2 | 47 |
+| Divine | deity, celestial | **Blessing:** your other cards there get +1 | 38 |
+
+Star level comes from the sum of Strength, Magic, Wits, Stealth and Charm:
+
+| Stars | Sum | Cards |
+| --- | --- | --- |
+| 1 | up to 22 | 324 |
+| 2 | 23 to 27 | 222 |
+| 3 | 28 and more | 121 |
+
+The card counts cover the 667 creatures that are not flagged 16, which I recommend as the pool for 12-year-olds. The five numbers are your stats under friendlier names: Strength (physical), Magic, Wits (intellect), Stealth (elusiveness) and Charm (sociability). Good/Evil is used on the map and in the story, not in duels.
+
+## Duel rules: Three Places
+
+Play cards onto three places and hold more of them than your opponent. Each place counts a different number on the card, so every creature is strong somewhere and weak somewhere else.
+
+&#91;embedded content: The duel board: three places, two slots per player at each\]
+
+**Setup**
+
+1. Each player builds a deck of 12 cards worth at most 24 stars.
+2. Draw three of five places: Arena (Strength), Magic Circle (Magic), Riddle Stone (Wits), Misty Path (Stealth), Market Square (Charm).
+3. Mark one of the three as the home place.
+4. Each player draws 8 cards. A coin flip decides who starts.
+
+**A turn:** play one card to a place, or pass. You may have at most 2 cards at each place. After passing you stay out until the round ends.
+
+**Winning a round:** at each place the higher sum wins. Whoever wins more places takes the round. If that is level, the higher total of all three places decides. If still level, both get a point.
+
+**Winning the duel:** first to two rounds; if both get there together, it is a draw. Played cards are discarded after each round. Draw 2 cards before rounds two and three; the loser of the last round starts.
+
+**The strategy:** your 12 cards must last all three rounds. Giving up a round early can win the next two, much like Gwent.
+
+**Example turn.** Places are Arena, Riddle Stone and Magic Circle. It is your move.
+
+| Place | You | Opponent | Leader |
+| --- | --- | --- | --- |
+| Arena | Cerberos 9+2, Wolpertinger 2+2 = 15 | Troll 8 | You |
+| Riddle Stone | Sphinx 9-2 = 7 | Thoth 9, Imp 5+1 = 15 | Opponent |
+| Magic Circle | empty | empty | nobody |
+
+One place each. If you now play the Phoenix (Magic 8) to the Magic Circle, you lead two places to one.
+
+## What the test games show
+
+In simulated games with your real stats, the rules are fair and choices matter, though no child has played them yet. Computer players of three levels played thousands of duels with random legal decks.
+
+| Question | Result |
+| --- | --- |
+| Does the starting player have an edge? | No: the starter won 47 to 50 % |
+| Does thinking beat random play? | Yes: about 95 % wins |
+| Does reading the board beat "play the biggest number"? | Yes: 58 to 40, rest draws |
+| Draws between equal players | About 2 % |
+| Length | About 2.5 rounds, 23 cards played in total |
+
+| Class | Win rate of decks, per card included |
+| --- | --- |
+| Spirit | 54 % |
+| Shadow | 52 % |
+| Beast | 50 % |
+| Divine | 50 % |
+| Wild | 49 % |
+| Folk | 47 % |
+
+With all 667 cards, single cards ranged from about 41 % (Wechselbalg, Jangseung) to 59 % (Champ, Guabancex), and the three star levels came out even at about 50 %. Haunt was first too strong at 56 % for Spirits, so it now returns only one card per round, and only from a lost place.
+
+**Limits:** the computer looks only one move ahead. It also showed no gain from giving up rounds early, so the Gwent-like tension is still unproven and is the first thing to watch in a paper test.
+
+## Languages and pictures
+
+**English and German from the start.** Every text a player sees gets both: names, card backgrounds, wiki pages, quizzes and dialogue. Region names are already in both; the creature texts are English only so far.
+
+**Pictures, cheapest first**
+
+1. Freely licensed pictures from Wikimedia Commons. I could not download from my workspace, so the data file holds search links for 148 creatures (licences not checked), and `fetch_cc_images.py` does the download on your computer and writes `attributions.json`.
+2. ComfyUI for the gaps, one region at a time as it gets built. For large batches, a script sending jobs to ComfyUI should cost far less AI usage than asking for each picture in a chat over MCP.
+3. A silhouette placeholder until then.
+
+Review every downloaded picture before students see it: searches return wrong subjects, and classical art can show nudity or gore. For sacred beings from living traditions, such as kachina, a respectful museum photo or symbol is safer than a generated picture.
+
+## Next steps and open decisions
+
+**Data to add to the creature file**
+
+- Done: `class`, `stars`, region and sub-area, encounter type, picture search links
+- German names and texts
+- `quiz`: two questions with answers per wiki entry, also used in sacred dialogues
+- One checked picture per creature
+
+**Build order**
+
+1. Print about 40 cards and play on paper with a few students.
+2. Program the duel against a computer player, including legendary battles.
+3. Build one region in both languages with encounters, story and Keeper.
+4. Add the collection book, quizzes and sacred dialogues.
+5. Add the shared world, co-op battles and duels between students.
+6. Add the other regions.
+
+**To decide**
+
+- [x] Languages: English and German
+- [x] Title: The Scattered Bestiary
+- [x] Sacred beings are won by talking
+- [ ] Is the TeachingTools tile world the engine you meant?
+- [ ] Are the lists of 52 sacred beings and 53 legendary beasts right?
+- [ ] May sacred beings' cards be played in duels, or are they collection only?
+- [ ] Should figures from living religions that are not in the sacred list, such as Iblis or the devil, still be duelled?

@@ -70,6 +70,14 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#16a34a",
   },
   {
+    slug: "bestiarium",
+    href: "/aktivitaeten/bestiarium",
+    icon: "📖",
+    title: "Das zerstreute Bestiarium",
+    description: "Fabelwesen aus aller Welt auf einer Pixelkarte treffen: helfen, Rätsel lösen, zuhören. Jede Begegnung bringt eine animierte Karte, Studieren holt die geprüfte Wiki-Seite (mit Quellen) zurück. Deutsch und Englisch.",
+    color: "#7c3aed",
+  },
+  {
     slug: "uebung",
     href: "/simulationen/uebung",
     icon: "📚",

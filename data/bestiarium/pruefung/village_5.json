@@ -1,0 +1,681 @@
+{
+ "bilwis-bilwiz": {
+  "name": { "de": "Bilwis", "en": "Bilwis" },
+  "hintergrund": { "de": "Ein Felddämon mit Sicheln an den Füßen, der Schneisen durchs Getreide schneidet.", "en": "A field demon with sickles on its feet that cuts paths through the grain." },
+  "wiki": {
+   "de": {
+    "summary": "Der Bilwis (auch Bilwiz) ist ein Feldgeist aus dem deutschsprachigen Aberglauben. Er soll mit Sicheln an den Füßen durchs Getreide laufen.",
+    "origin_and_history": "Der Name kommt in vielen Schreibweisen vor, schon im Mittelalter verstand man das Wort nicht mehr genau. Jacob Grimm wies darauf hin. Woher es stammt, ist unter Forschern umstritten.",
+    "stories_and_traits": "Wo ein Streifen im Kornfeld niedergetreten war, hieß es: Hier ist der Bilwis gelaufen. Solche Schneisen stammen wohl eher von Hasen und Rotwild. Kindern erzählte man, er verletze Füße, damit sie nicht barfuß im Feld spielten. In Thüringen kannte man auch den „Bilmesschnitter“, einen Menschen, dem man Schadenszauber zuschrieb.",
+    "today": "Der Bilwis ist heute fast vergessen und taucht höchstens in Sagenbüchern auf. Manchmal wird er mit „Kobold“ gleichgesetzt, was nicht ganz stimmt.",
+    "think_about_it": "Welche Dinge in der Natur erklärst du dir selbst manchmal mit einer Geschichte?"
+   },
+   "en": {
+    "summary": "The Bilwis (also Bilwiz) is a field spirit from German-speaking folk belief. It was said to run through grain fields with sickles on its feet.",
+    "origin_and_history": "The name appears in many spellings, and even in the Middle Ages people no longer understood the word well. Jacob Grimm pointed this out. Scholars still disagree about where it comes from.",
+    "stories_and_traits": "When a strip of grain lay flattened in a field, people said: the Bilwis was here. Such paths were probably made by hares and deer. Children were told he hurt feet, so they would not play barefoot in the fields. In Thuringia people also knew the \"Bilmesschnitter\", a person suspected of harmful magic.",
+    "today": "The Bilwis is almost forgotten today and mostly appears in collections of legends. Sometimes he is equated with a \"goblin\", which is not quite right.",
+    "think_about_it": "What things in nature do you sometimes explain to yourself with a story?"
+   }
+  },
+  "quellen": ["https://de.wikipedia.org/wiki/Bilwis"],
+  "korrekturen": "Entwurf: »schneidet Streifen mit Sicheln« ist belegt, aber die Streifen stammen laut Beitl von Hasen und Rotwild. Hexen-/Schadenszauber-Bezug nur für Thüringer »Bilmesschnitter« und spätmittelalterliche Wortverwendung belegt, nicht als allgemeine Hexenverfolgung. Herkunft des Namens ungeklärt (slawisch? germanisch?).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   { "frage": { "de": "Wozu erzählte man Kindern vom Bilwis?", "en": "Why were children told about the Bilwis?" }, "antworten": { "de": ["Damit sie nicht barfuß im Getreidefeld spielten", "Damit sie früher ins Bett gingen", "Damit sie die Ernte nicht stahlen"], "en": ["So they would not play barefoot in grain fields", "So they would go to bed earlier", "So they would not steal the harvest"] } },
+   { "frage": { "de": "Was sind die wahrscheinlichen Verursacher der Schneisen im Kornfeld?", "en": "What probably made the paths in grain fields?" }, "antworten": { "de": ["Hasen und Rotwild", "Wildschweine und Wölfe", "Wanderer mit Sicheln"], "en": ["Hares and deer", "Wild boars and wolves", "Travelers with sickles"] } }
+  ],
+  "spur": { "de": "Im Kornfeld liegt ein breiter Streifen platt, als wäre jemand mit Sicheln an den Füßen durchgelaufen, sagt der Bauer.", "en": "A wide strip of the grain field lies flat, as if someone ran through with sickles on their feet, the farmer says." },
+  "gruss": { "de": "Zisch! Wer steht da in meinem Feld?", "en": "Swish! Who is standing in my field?" },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "kratt": {
+  "name": { "de": "Kratt", "en": "Kratt" },
+  "hintergrund": { "de": "Estnischer Dienstgeist aus Heu und Hausrat, der Schätze herbeiholt und beschäftigt werden muss.", "en": "Estonian servant spirit made of hay and household things; it fetches treasure and must be kept busy." },
+  "wiki": {
+   "de": {
+    "summary": "Der Kratt ist ein Diener aus der estnischen Volkssage, gebaut aus Heu oder altem Hausrat. Er bringt seinem Herrn Besitz herbei.",
+    "origin_and_history": "Nach der Sage baut ein Meister den Kratt und muss dem Teufel drei Tropfen Blut geben, damit er lebendig wird. Der Kratt gehorcht jedem Befehl und kann fliegen.",
+    "stories_and_traits": "Er muss ständig arbeiten, sonst kann er für seinen Herrn gefährlich werden. Wer ihn loswerden wollte, gab ihm unmögliche Aufgaben, etwa eine Leiter aus Brot zu bauen. Dann verbrannte der Kratt. Eine Sternschnuppe galt als wütender Kratt.",
+    "today": "In Estland steht „Kratt“ heute als Bild für künstliche Intelligenz. Ein Gesetz über die Haftung von Algorithmen wird scherzhaft „Kratt-Gesetz“ genannt.",
+    "think_about_it": "Was haben ein Kratt und ein Computerprogramm gemeinsam, und was nicht?"
+   },
+   "en": {
+    "summary": "The kratt is a servant from Estonian folk tales, built from hay or old household things. It brings its master goods and treasure.",
+    "origin_and_history": "In the tales a master builds the kratt and must give the devil three drops of blood to bring it to life. The kratt obeys every order and can fly.",
+    "stories_and_traits": "It must work constantly, or it can become dangerous to its master. Anyone who wanted to get rid of it gave it impossible jobs, such as building a ladder out of bread. Then the kratt burned up. A shooting star was seen as an angry kratt.",
+    "today": "In Estonia \"kratt\" is now a picture for artificial intelligence. A law about the responsibility for algorithms is jokingly called the \"Kratt law\".",
+    "think_about_it": "What do a kratt and a computer program have in common, and what not?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Kratt"],
+  "korrekturen": "Entwurf ergänzt: Der Kratt ist aus Heu/Hausrat, das Blut (drei Tropfen) gibt man dem Teufel; Ende durch unmögliche Aufgabe (Leiter aus Brot) und Verbrennen. Wegen der Teufel-Rolle ist die Figur eine Sagenfigur (kein heiliges Wesen), Begegnung riddle wie im Entwurf.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   { "frage": { "de": "Welche unmögliche Aufgabe gab man einem Kratt, um ihn loszuwerden?", "en": "What impossible job was given to a kratt to get rid of it?" }, "antworten": { "de": ["Eine Leiter aus Brot bauen", "Wasser in einem Sieb tragen", "Den Mond herunterholen"], "en": ["Build a ladder out of bread", "Carry water in a sieve", "Bring down the moon"] } },
+   { "frage": { "de": "Wofür steht „Kratt“ in Estland heute?", "en": "What does \"kratt\" stand for in Estonia today?" }, "antworten": { "de": ["Für künstliche Intelligenz", "Für ein Neujahrsfest", "Für einen Fußballverein"], "en": ["Artificial intelligence", "A New Year festival", "A football club"] } }
+  ],
+  "spur": { "de": "In der Werkstatt hat jemand eine Strohpuppe gebaut, die Nacht für Nacht Dinge herbeibringt, sagt der Schmied.", "en": "Somebody built a hay figure in the workshop that brings things home night after night, the smith says." },
+  "gruss": { "de": "Befehl? Gib mir Arbeit, sonst wird mir langweilig!", "en": "An order? Give me work, or I will get bored!" },
+  "raetsel": {
+   "frage": { "de": "Was wird nasser, je mehr es trocknet?", "en": "What gets wetter the more it dries?" },
+   "antworten": { "de": ["Ein Handtuch", "Ein Schwamm", "Ein Regenschirm"], "en": ["A towel", "A sponge", "An umbrella"] },
+   "geloest": { "de": "Richtig! Gib mir gleich noch eine Aufgabe.", "en": "Correct! Give me another job right away." },
+   "falsch": { "de": "Falsch! Denk an das, was Wasser aufnimmt, um dich zu trocknen.", "en": "Wrong! Think of what takes up water to dry you." }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "likho": {
+  "name": { "de": "Likho", "en": "Likho" },
+  "hintergrund": { "de": "Einäugige Verkörperung des Unglücks aus slawischen Märchen.", "en": "One-eyed embodiment of bad luck from Slavic fairy tales." },
+  "wiki": {
+   "de": {
+    "summary": "Likho ist in slawischen Märchen das Unglück in Person. Es wird einäugig beschrieben.",
+    "origin_and_history": "Likho gehört nicht zum Kern des slawischen Glaubens, sondern kommt vor allem in Märchen vor. Das Wort bedeutet im modernen Russisch und Ukrainisch einfach Pech. Eine Schöpfungsgeschichte gibt es nicht.",
+    "stories_and_traits": "Likho zeigt sich oft als dünne alte Frau in Schwarz oder als böser Waldgeist. In Märchen reitet es einem Menschen im Nacken oder wird mit einem Geschenk an jemand anderen weitergegeben. Kleinen Kindern drohte man damit, Likho komme und fresse sie.",
+    "today": "Das Sprichwort „Wecke das Unglück nicht, solange es ruhig ist“ kennt man in Russland und der Ukraine bis heute. Es heißt: Such keinen Ärger.",
+    "think_about_it": "Wann ist es klüger, ein Problem ruhen zu lassen, und wann nicht?"
+   },
+   "en": {
+    "summary": "Likho is bad luck in person in Slavic fairy tales. It is described as having only one eye.",
+    "origin_and_history": "Likho is not part of the core of Slavic belief but appears mostly in fairy tales. In modern Russian and Ukrainian the word simply means bad luck. There is no story of how it came to be.",
+    "stories_and_traits": "Likho often appears as a thin old woman in black or as an evil forest spirit. In tales it rides on a person's neck or is passed on to somebody else with a gift. Small children were threatened that Likho would come and eat them.",
+    "today": "The proverb \"Do not wake Likho while it is quiet\" is still known in Russia and Ukraine. It means: do not look for trouble.",
+    "think_about_it": "When is it wiser to leave a problem alone, and when not?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Likho"],
+  "korrekturen": "Entwurf stimmt im Kern. Ergänzt: Likho ist vor allem Märchenfigur (kein Kern des slawischen Glaubens), erscheint oft als alte Frau in Schwarz; Sprichwort »Не буди лихо, пока оно тихо« (russisch/ukrainisch), polnisch ähnlich »Cicho! Licho nie śpi«. Ursprungsmythos fehlt in der Quelle.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   { "frage": { "de": "Was rät das Sprichwort über Likho?", "en": "What does the proverb about Likho advise?" }, "antworten": { "de": ["Es nicht zu wecken, solange es ruhig ist", "Es mit Brot zu füttern", "Es laut zu verjagen"], "en": ["Not to wake it while it is quiet", "To feed it bread", "To chase it away loudly"] } },
+   { "frage": { "de": "Wie wird Likho in Märchen oft dargestellt?", "en": "How is Likho often shown in tales?" }, "antworten": { "de": ["Als dünne alte Frau in Schwarz mit einem Auge", "Als riesiger Hirsch mit goldenem Geweih", "Als Kind mit Flügeln"], "en": ["As a thin old woman in black with one eye", "As a giant stag with golden antlers", "As a child with wings"] } }
+  ],
+  "spur": { "de": "Seit die Magd im Stall alles falsch macht, flüstert man: Das Unglück sitzt ihr im Nacken, sagt die Bäuerin.", "en": "Ever since the maid started getting everything wrong in the stable, people whisper: bad luck sits on her neck, the farmer's wife says." },
+  "gruss": { "de": "Mit meinem einen Auge sehe ich genau, wo es dir schiefgeht.", "en": "With my one eye I can see exactly where things will go wrong for you." },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "lange-wapper": {
+  "name": { "de": "Lange Wapper", "en": "Lange Wapper" },
+  "hintergrund": { "de": "Riesiger Gestaltwandler und Schelm aus Antwerpen, der Betrunkene erschreckt.", "en": "A giant shape-shifting trickster from Antwerp who scares drunkards." },
+  "wiki": {
+   "de": {
+    "summary": "Lange Wapper ist ein Riese und Schelm aus flämischen Sagen. Er ist vor allem in Antwerpen bekannt.",
+    "origin_and_history": "Nach der Sage fand ein Bauer in einem Kohlkopf ein Baby, und eine Antwerper Familie nahm es auf. Der Junge wuchs zu einem starken, hilfsbereiten Mann heran. Als er eine alte Frau aus der Schelde rettete, schenkte sie ihm die Gabe, seine Größe zu verändern.",
+    "stories_and_traits": "Meist zeigte er sich als Riese, daher sein Name. Er erschreckte Betrunkene, foppte Kinder beim Spiel und lachte mit einem meckernden Lachen. Manche Leute nannten ihn deshalb „Wasserteufel“.",
+    "today": "In Antwerpen steht eine Statue von ihm vor der Burg Het Steen. Auch eine geplante Brücke trug seinen Namen. Er kommt sogar in einem Comic von „Spike und Suzy“ vor.",
+    "think_about_it": "Ist ein Schelm, der Betrunkene erschreckt, ein Held oder ein Störenfried?"
+   },
+   "en": {
+    "summary": "Lange Wapper is a giant and trickster from Flemish tales. He is best known in Antwerp.",
+    "origin_and_history": "In the story a farmer found a baby inside a cabbage, and a family in Antwerp took it in. The boy grew into a strong, helpful man. When he saved an old woman from drowning in the Scheldt, she gave him the power to change his size.",
+    "stories_and_traits": "He mostly appeared as a giant, hence his name. He frightened drunkards, teased children at their games and laughed with a bleating laugh. Some people therefore called him a \"water devil\".",
+    "today": "A statue of him stands in Antwerp in front of the castle Het Steen. A planned bridge also carried his name. He even appears in a \"Spike and Suzy\" comic album.",
+    "think_about_it": "Is a trickster who scares drunkards a hero or a nuisance?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Lange_Wapper"],
+  "korrekturen": "Entwurf: »Antwerp shape-shifting giant who tricks the townsfolk« stimmt. Die Deutung als Volksheld der Arbeiterklasse bzw. Spanische-Besatzungs-Lesart fand ich in der Quelle NICHT, daher weggelassen. Ergänzt: Findelkind im Kohlkopf, Rettung der alten Frau, Statue vor Het Steen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   { "frage": { "de": "Wie bekam Lange Wapper die Gabe, seine Größe zu ändern?", "en": "How did Lange Wapper get the power to change his size?" }, "antworten": { "de": ["Er rettete eine alte Frau aus der Schelde", "Er aß einen Zauberkohl", "Er fand einen magischen Ring"], "en": ["He saved an old woman from the Scheldt", "He ate a magic cabbage", "He found a magic ring"] } },
+   { "frage": { "de": "Wo wurde das Baby der Sage gefunden?", "en": "Where was the baby of the tale found?" }, "antworten": { "de": ["In einem Kohlkopf", "In einem Fischernetz", "In einem Brunnen"], "en": ["Inside a cabbage", "In a fishing net", "In a well"] } }
+  ],
+  "spur": { "de": "Am Hafen soll nachts ein Riese stehen, der Betrunkene heimschickt, erzählt ein Fischer.", "en": "At the harbour a giant is said to stand at night and send drunkards home, a fisherman says." },
+  "gruss": { "de": "Hihi, so klein und schon so mutig? Dann schau mal hoch!", "en": "Hehe, so small and already so brave? Then look up!" },
+  "raetsel": {
+   "frage": { "de": "Was kann man brechen, ohne es anzufassen?", "en": "What can you break without touching it?" },
+   "antworten": { "de": ["Ein Versprechen", "Einen Stein", "Ein Glas"], "en": ["A promise", "A stone", "A glass"] },
+   "geloest": { "de": "Gut gedacht! Du bist klüger, als du aussiehst.", "en": "Well thought! You are smarter than you look." },
+   "falsch": { "de": "Falsch! Denk an etwas, das man gibt und nicht halten kann.", "en": "Wrong! Think of something you give and can fail to keep." }
+  },
+  "hilfe": {
+   "gegenstand": "fisch",
+   "bitte": { "de": "Ich bin hungrig vom Wandern an der Schelde. Hast du einen Fisch für mich?", "en": "I am hungry from walking along the Scheldt. Do you have a fish for me?" },
+   "dank": { "de": "Danke! Dafür lasse ich dich heute in Ruhe durch die Gassen gehen.", "en": "Thanks! For that I will let you walk the alleys in peace today." }
+  },
+  "gespraech": null
+ },
+ "zmora": {
+  "name": { "de": "Zmora", "en": "Zmora" },
+  "hintergrund": { "de": "Slawischer Nachtgeist, der sich Schlafenden auf die Brust setzt und Albträume bringt.", "en": "A Slavic night spirit that sits on sleepers' chests and brings nightmares." },
+  "wiki": {
+   "de": {
+    "summary": "Die Zmora ist ein Nachtgeist aus polnischem und slawischem Volksglauben. Sie sitzt nachts auf der Brust Schlafender und bringt Albträume.",
+    "origin_and_history": "Sie gehört zur Familie der Mahr-Wesen, die es in vielen Ländern gibt, etwa die Mora oder die deutsche Mahr. Das Wort „Mahr“ hängt wohl mit einem alten Wort für „drücken“ zusammen. Man erklärte so Atemnot und Albträume.",
+    "stories_and_traits": "In Polen hieß es, man erkenne sie an zusammengewachsenen Augenbrauen. Sie könne sich in einen Falter oder eine Mücke verwandeln und raube Menschen und Tieren die Kraft. Zum Schutz zeichnete man ein Kreuz aufs Kopfkissen, stellte einen Besen verkehrt an die Tür oder änderte die Schlafposition.",
+    "today": "Das Wort „Albtraum“ erinnert noch an diese Wesen. Heute weiß man, dass Schlaflähmung solche Erlebnisse erklären kann.",
+    "think_about_it": "Warum sind Träume in der Nacht oft so beängstigend, obwohl nichts passiert?"
+   },
+   "en": {
+    "summary": "The zmora is a night spirit from Polish and Slavic folk belief. It sits on the chests of sleepers and brings nightmares.",
+    "origin_and_history": "It belongs to the family of mare spirits found in many countries, such as the mora or the German Mahr. The word \"mare\" probably goes back to an old word for \"press\". People used these beings to explain a tight chest and bad dreams.",
+    "stories_and_traits": "In Poland it was said you could recognize one by eyebrows that grew together. It could turn into a moth or a mosquito and drain strength from people and animals. For protection people drew a cross on the pillow, put a broom upside down by the door or changed their sleeping position.",
+    "today": "The word \"nightmare\" still reminds us of these beings. Today we know that sleep paralysis can explain such experiences.",
+    "think_about_it": "Why are night dreams often so scary even though nothing really happens?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Mara_(folklore)"],
+  "korrekturen": "Entwurf stimmt im Kern. Ergänzt: Zmora/Mora gehört zur großen Mahr-Familie (germanisch + slawisch), Erkennungszeichen und Schutzmittel aus polnischer Überlieferung; Verbindung zur Schlaflähmung ist eine moderne Deutung.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   { "frage": { "de": "Woran erkennt man laut polnischem Glauben eine Zmora?", "en": "How could you recognize a zmora according to Polish belief?" }, "antworten": { "de": ["An zusammengewachsenen Augenbrauen", "An einem roten Mantel", "An einem Hahnenfuß"], "en": ["By eyebrows that grew together", "By a red cloak", "By a rooster's foot"] } },
+   { "frage": { "de": "Was war ein Schutz gegen die Zmora?", "en": "What was a protection against the zmora?" }, "antworten": { "de": ["Ein Besen, verkehrt an die Tür gestellt", "Ein offenes Fenster", "Ein Kissen aus Federn"], "en": ["A broom placed upside down by the door", "An open window", "A pillow of feathers"] } }
+  ],
+  "spur": { "de": "Seit dem Winter schlafen alle im Haus schlecht und wachen mit schwerer Brust auf, klagt die Großmutter.", "en": "Since winter everybody in the house sleeps badly and wakes up with a heavy chest, grandmother complains." },
+  "gruss": { "de": "Schhh... schlaf ruhig, ich setze mich nur ganz leicht.", "en": "Shhh... sleep well, I will only sit down very lightly." },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "lares": {
+  "name": { "de": "Lares", "en": "Lares" },
+  "hintergrund": { "de": "Schutzgeister von Haus, Familie und Wegkreuzungen im alten Rom, geehrt an kleinen Hausaltären.", "en": "Guardian spirits of home, family and crossroads in ancient Rome, honored at small house shrines." },
+  "wiki": {
+   "de": {
+    "summary": "Die Lares waren Schutzgötter im alten Rom. Sie wachten über Haus, Familie, Felder und Wege.",
+    "origin_and_history": "Woher sie kommen, ist nicht sicher. Vielleicht waren sie verehrte Vorfahren oder Hüter von Herd und Feld. Jede Familie hatte einen eigenen Hausgott, den Lar familiaris, der in der Familie weitergegeben wurde.",
+    "stories_and_traits": "Im Haus gab es einen kleinen Altar, das Lararium. Dort stellte man Figuren der Lares auf und opferte Getreide, Honigkuchen, Obst oder Wein. Auch an Straßenkreuzungen gab es Schreine, die jedes Jahr beim Fest Compitalia gefeiert wurden.",
+    "today": "Die Lares werden nicht mehr verehrt, aber man findet ihre Altäre und Bilder in Pompeji. Sie zeigen, wie wichtig den Römern der Schutz der Familie war.",
+    "think_about_it": "Welche Dinge oder Orte schützen heute dein Zuhause, auch wenn man sie nicht sieht?"
+   },
+   "en": {
+    "summary": "The Lares were guardian gods in ancient Rome. They watched over house, family, fields and roads.",
+    "origin_and_history": "Where they come from is not certain. They may have been honored ancestors or guardians of hearth and field. Every family had its own household god, the Lar familiaris, who was passed down in the family.",
+    "stories_and_traits": "In the house there was a small shrine, the lararium. There people set up figures of the Lares and offered grain, honey cakes, fruit or wine. There were also shrines at street crossings, celebrated each year at the festival Compitalia.",
+    "today": "The Lares are no longer worshipped, but their shrines and paintings can be seen in Pompeii. They show how important the protection of the family was to the Romans.",
+    "think_about_it": "What things or places protect your home today, even if you cannot see them?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Lares"],
+  "korrekturen": "Entwurf stimmt im Kern. Präzisiert: Herkunft unsicher (Ahnen, Herd/Feld-Hüter, evtl. etruskisch »Herr«); Opfer: Getreide, Honigkuchen, Obst, Wein, Weihrauch; »täglich Essen und Wein« in dieser Form nicht belegt. Kategorie »fae« im Spiel ist eine Spielzuordnung.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   { "frage": { "de": "Wie heißt der kleine Hausaltar der Römer für die Lares?", "en": "What is the Romans' small house shrine for the Lares called?" }, "antworten": { "de": ["Lararium", "Atrium", "Forum"], "en": ["Lararium", "Atrium", "Forum"] } },
+   { "frage": { "de": "Wie heißt das Fest an den Straßenkreuzungen?", "en": "What is the festival at the crossroads called?" }, "antworten": { "de": ["Compitalia", "Saturnalia", "Lupercalia"], "en": ["Compitalia", "Saturnalia", "Lupercalia"] } }
+  ],
+  "spur": { "de": "In einer Mauernische hinterm Herd steht eine kleine Figur, der man immer ein Stück Brot hinlegt, sagt die Magd.", "en": "In a niche behind the hearth stands a little figure that always gets a bit of bread, the maid says." },
+  "gruss": { "de": "Salve! Dieses Haus steht unter meinem Schutz.", "en": "Salve! This house is under my protection." },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "honig",
+   "bitte": { "de": "Bei uns Lares ist es Brauch, am Herd eine kleine Gabe hinzustellen. Hast du ein bisschen Honig für mich?", "en": "Among us Lares it is the custom to leave a small gift by the hearth. Do you have a little honey for me?" },
+   "dank": { "de": "Danke! Mögen Haus und Familie gesund bleiben.", "en": "Thank you! May house and family stay well." }
+  },
+  "gespraech": null
+ },
+ "succubus": {
+  "name": { "de": "Succubus / Incubus", "en": "Succubus / Incubus" },
+  "hintergrund": { "de": "Nachtgeister des mittelalterlichen Europas, die Menschen im Schlaf quälen.", "en": "Night spirits of medieval Europe that torment people in their sleep." },
+  "wiki": {
+   "de": {
+    "summary": "Succubus und Incubus sind Nachtgeister aus dem mittelalterlichen Europa. Man glaubte, sie quälten Menschen im Schlaf.",
+    "origin_and_history": "Das Wort Incubus kommt aus dem Lateinischen und bedeutet „auf etwas liegen“. Ähnliche Nachtgeister gab es schon im alten Mesopotamien. Im Mittelalter schrieben Gelehrte über diese Dämonen, und auch Mittel dagegen standen in Büchern: Gebete, das Kreuzzeichen oder ein Ortswechsel.",
+    "stories_and_traits": "Hinter dem Glauben standen vor allem unheimliche Erfahrungen in der Nacht, etwa Albträume und Schlaflähmung. Dabei fühlt man Druck auf der Brust und kann sich nicht bewegen. Das konnte wie ein Wesen wirken, das einen festhält.",
+    "today": "In moderner Fantasy sind diese Figuren oft verführerische Gestalten. Mit den alten Erfahrungen hat das wenig zu tun.",
+    "think_about_it": "Welche nächtlichen Erlebnisse erklärt man sich heute mit Wissenschaft statt mit Geistern?"
+   },
+   "en": {
+    "summary": "The succubus and the incubus are night spirits from medieval Europe. People believed they tormented sleepers.",
+    "origin_and_history": "The word incubus comes from Latin and means \"to lie upon\". Similar night spirits already existed in ancient Mesopotamia. In the Middle Ages scholars wrote about these demons, and books also listed remedies: prayers, the sign of the cross or moving to another place.",
+    "stories_and_traits": "The belief grew mostly from frightening experiences at night, such as nightmares and sleep paralysis. Then you feel pressure on your chest and cannot move. This could feel like a being holding you down.",
+    "today": "In modern fantasy these figures are often charming tempters. That has little to do with the old experiences.",
+    "think_about_it": "Which night-time experiences do we explain with science today instead of with spirits?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Incubus"],
+  "korrekturen": "Entwurf: »visit sleepers in sexual form« ersetzt durch jugendgerechte Fassung (Nachtgeist, der Menschen im Schlaf quält). Ergänzt: Wortherkunft (lat. incubare), mesopotamische Vorläufer, Mittel laut Malleus Maleficarum, Erklärung über Schlaflähmung. Wiki-Entwurf in spiel.wiki überarbeitet.",
+  "fsk": 12,
+  "fsk_grund": "Nachtgeist, unheimliche Träume (Wesen ohne diese Inhalte nicht erklärbar)",
+  "begegnung": "duel",
+  "quiz": [
+   { "frage": { "de": "Was bedeutet das lateinische Wort Incubus ungefähr?", "en": "What does the Latin word incubus roughly mean?" }, "antworten": { "de": ["Auf etwas liegen", "Nachts wandern", "Schatten werfen"], "en": ["To lie upon", "To walk at night", "To cast a shadow"] } },
+   { "frage": { "de": "Welche nächtliche Erfahrung steckt wohl hinter dem Glauben an diese Geister?", "en": "Which night-time experience probably lies behind the belief in these spirits?" }, "antworten": { "de": ["Schlaflähmung und Albträume", "Sternschnuppen", "Nachtfrost"], "en": ["Sleep paralysis and nightmares", "Shooting stars", "Night frost"] } }
+  ],
+  "spur": { "de": "In manchen Häusern schlafen die Leute schlecht und träumen schwer, ohne zu wissen warum, sagt der Pfarrer.", "en": "In some houses people sleep badly and dream heavily without knowing why, the priest says." },
+  "gruss": { "de": "Schlaf nur, Kleine·r... ich warte, bis es dunkel wird.", "en": "Just sleep, little one... I will wait until it gets dark." },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "qareen": {
+  "name": { "de": "Qarin", "en": "Qareen" },
+  "hintergrund": { "de": "Ein Begleiter aus den Dschinn, der nach islamischer Überlieferung jedem Menschen zur Seite steht und flüstert.", "en": "A companion from the jinn who, in Islamic tradition, is with every person and whispers." },
+  "wiki": {
+   "de": {
+    "summary": "Der Qarin ist in der islamischen Überlieferung ein ständiger Begleiter, der jedem Menschen zugeordnet ist. Er flüstert Menschen ein, was sie tun sollen.",
+    "origin_and_history": "Das Wort heißt „Begleiter“ und kommt schon im Koran in dieser Bedeutung vor. Die Vorstellung vom persönlichen Begleiter aus den Dschinn stammt vor allem aus Hadithen, also Überlieferungen über den Propheten Mohammed. Schon in vorislamischer arabischer Dichtung gab es ähnliche Gedanken.",
+    "stories_and_traits": "Nach einer Überlieferung hat jeder Mensch einen Begleiter aus den Dschinn. Meist wird er mit schlechtem Flüstern verbunden. Gläubige sollen erkennen, woher ein innerer Gedanke kommt, für Gutes danken und bei schlechten Gedanken bei Gott Schutz suchen.",
+    "today": "Viele Muslime sehen darin ein Bild für den inneren Kampf mit den eigenen Wünschen. Andere denken an eine Art Gewissen.",
+    "think_about_it": "Woran merkst du, ob ein Gedanke in dir ein guter oder schlechter Ratgeber ist?"
+   },
+   "en": {
+    "summary": "The qareen is, in Islamic tradition, a constant companion assigned to every person. It whispers to people what to do.",
+    "origin_and_history": "The word means \"companion\" and appears in the Quran in that meaning. The idea of a personal companion from the jinn comes mainly from hadith, reports about the Prophet Muhammad. Similar ideas existed in pre-Islamic Arabic poetry.",
+    "stories_and_traits": "According to one report every person has a companion from the jinn. Mostly it is linked with bad whispering. Believers are advised to notice where an inner thought comes from, to give thanks for good ones and to seek God's protection from bad ones.",
+    "today": "Many Muslims see in it a picture for the inner struggle with one's own desires. Others think of a kind of conscience.",
+    "think_about_it": "How can you tell whether a thought inside you is a good or a bad adviser?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Qareen"],
+  "korrekturen": "Begegnung geändert: duel -> riddle (Figur einer heute gelebten Religion, kein heiliges Wesen). Entwurf präzisiert: Qarin kann nach der Quelle auch ein Engel sein, meist aber mit Versuchung verbunden; Herkunft des persönlichen Doppelgängers aus Hadithen, nicht aus dem Koran; vorislamische Bezüge nur als mögliche Parallelen. Name im Deutschen als »Qarin«.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   { "frage": { "de": "Was bedeutet das Wort Qarin?", "en": "What does the word qareen mean?" }, "antworten": { "de": ["Begleiter", "Flüsterer", "Wächter"], "en": ["Companion", "Whisperer", "Guard"] } },
+   { "frage": { "de": "Woher stammt die Idee des persönlichen Begleiters vor allem?", "en": "Where does the idea of the personal companion mainly come from?" }, "antworten": { "de": ["Aus den Hadithen", "Aus griechischen Epen", "Aus Reiseberichten"], "en": ["From the hadith", "From Greek epics", "From travel accounts"] } }
+  ],
+  "spur": { "de": "Manchmal flüstert etwas im Kopf, ich solle faul sein, sagt der Händler. Man müsse nur lernen, nein zu sagen.", "en": "Sometimes something whispers in my head that I should be lazy, the merchant says. You just have to learn to say no." },
+  "gruss": { "de": "Psst... Ich weiß, was du dir gerade wünschst.", "en": "Psst... I know what you wish for right now." },
+  "raetsel": {
+   "frage": { "de": "Je mehr man davon nimmt, desto mehr lässt man zurück. Was ist das?", "en": "The more of them you take, the more you leave behind. What are they?" },
+   "antworten": { "de": ["Schritte", "Äpfel", "Wasser"], "en": ["Steps", "Apples", "Water"] },
+   "geloest": { "de": "Gut geflüstert! Du hörst genau hin.", "en": "Well whispered! You listen closely." },
+   "falsch": { "de": "Falsch! Denk an einen Spaziergang im Sand.", "en": "Wrong! Think of a walk in the sand." }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "albasty": {
+  "name": { "de": "Albasty", "en": "Albasty" },
+  "hintergrund": { "de": "Ein weiblicher Geist aus Zentralasien, der Gebärende und Neugeborene bedroht; Eisen schützt.", "en": "A female spirit from Central Asia that threatens mothers and newborns; iron protects." },
+  "wiki": {
+   "de": {
+    "summary": "Albasty (auch Al, Almasti) ist ein weiblicher Geist, der in Zentralasien, im Kaukasus und im Iran bekannt war. Er bedroht Frauen bei der Geburt und ihre Neugeborenen.",
+    "origin_and_history": "In Geschichten aus der Region gilt er als Geist der Geburt und der Gefahren dabei. Eine Volkserzählung sagt, Gott habe ihn als erste Gefährtin Adams erschaffen. Der Name Albasty ist die turksprachige Form des Namens Al, den man auch aus Armenien und dem Iran kennt.",
+    "stories_and_traits": "Er wird als dünne oder behaarte alte Frau beschrieben. Man erzählte, er versuche zu fliehen, sobald er Wasser erreicht. Früher schützte man sich mit Eisen, Zwiebeln, Knoblauch und Gebeten und sorgte dafür, dass jemand wachsam blieb.",
+    "today": "Albasty ist heute eine Figur der Volkskunde und der Märchen. Die Geschichten zeigen, wie gefährlich eine Geburt früher war.",
+    "think_about_it": "Wie hat sich die Sicherheit bei Geburten durch die Medizin verändert?"
+   },
+   "en": {
+    "summary": "Albasty (also Al, Almasti) is a female spirit known in Central Asia, the Caucasus and Iran. It threatens women at childbirth and their newborns.",
+    "origin_and_history": "In stories from the region it is the spirit of birth and its dangers. A folk tale says God created it as Adam's first companion. The name Albasty is the Turkic form of the name Al, also known in Armenia and Iran.",
+    "stories_and_traits": "It is described as a thin or hairy old woman. It was said to try to flee once it reached water. In the past people protected themselves with iron, onions, garlic and prayers, and made sure somebody stayed watchful.",
+    "today": "Albasty is now a figure of folklore studies and tales. The stories show how dangerous birth used to be.",
+    "think_about_it": "How has medicine made birth safer?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Al_(folklore)"],
+  "korrekturen": "Entwurf: »Turkic (Kazakh, Kyrgyz and others)« zu eng: Quelle nennt Kaukasus, Armenien, Iran, Zentralasien (Albasty/Almasti = turksprachige Form von Al). Schutz mit Eisen, Zwiebel, Knoblauch, Gebeten und Wasser-Barriere belegt; »wachsame Familienmitglieder« NICHT in der Quelle (nur sinngemäß gelassen, unbelegt). Die Seite Albasty selbst leitet nur auf »Almas« weiter. Ethnographische Detailquellen (Epen) nicht geprüft. Gewaltdetails (Organraub) bewusst weggelassen.",
+  "fsk": 12,
+  "fsk_grund": "Geburtsgefahr, bedrohlicher Geist",
+  "begegnung": "duel",
+  "quiz": [
+   { "frage": { "de": "Wozu nutzte man laut Überlieferung Eisen, Zwiebeln und Knoblauch?", "en": "According to tradition, what were iron, onions and garlic used for?" }, "antworten": { "de": ["Als Schutz gegen Albasty", "Als Opfergabe für Albasty", "Als Wetterzauber"], "en": ["As protection against Albasty", "As an offering to Albasty", "As weather magic"] } },
+   { "frage": { "de": "Was soll Albasty tun, sobald sie Wasser erreicht?", "en": "What was Albasty said to do once she reached water?" }, "antworten": { "de": ["Fliehen", "Schlafen", "Singen"], "en": ["Flee", "Sleep", "Sing"] } }
+  ],
+  "spur": { "de": "Bei jeder Geburt im Dorf legt man ein Messer unter das Kissen, murmelt die Hebamme.", "en": "At every birth in the village a knife is put under the pillow, the midwife mutters." },
+  "gruss": { "de": "Wo ein Kind kommt, bin ich nicht weit...", "en": "Where a child is about to come, I am never far..." },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "kitsune-human-form": {
+  "name": { "de": "Kitsune in Menschengestalt", "en": "Kitsune in Human Form" },
+  "hintergrund": { "de": "Fuchsgeist in Menschengestalt, oft als Ehefrau oder Verführerin; ein Schwanz kann ihn verraten.", "en": "A fox spirit in human shape, often a wife or beguiler; a tail can give it away." },
+  "wiki": {
+   "de": {
+    "summary": "Kitsune sind Fuchsgeister der japanischen Sagenwelt. Mit den Jahren können sie sich in Menschen verwandeln.",
+    "origin_and_history": "Füchse gewinnen mit dem Alter Schwänze, und nach etwa hundert Jahren, manchmal fünfzig, können sie Menschengestalt annehmen. Gute Füchse, die Zenko, dienen der Reisgöttin Inari. Wilde Füchse, Yako genannt, gelten als Streichespieler.",
+    "stories_and_traits": "Zur Verwandlung legen sie ein Blatt oder Schilf auf den Kopf. Sie erscheinen als schöne Frau, alter Mann oder Kind. Verraten können sie ein Schwanz, ein Fuchsschatten, ein Spiegelbild oder Angst vor Hunden. Eine alte Geschichte erzählt von einer Fuchsfrau, die ihr Mann erst durch einen Hund erkennt.",
+    "today": "Kitsune sind Lieblingsfiguren in Manga, Anime und Spielen. In der Vergangenheit sagte man auch, Menschen seien von einem Fuchs „besessen“. Das war eine Erklärung für Krankheit und brachte Familien oft in Verruf.",
+    "think_about_it": "Auf welchen Hinweis würdest du zuerst achten, um einen Fuchs in Menschengestalt zu erkennen?"
+   },
+   "en": {
+    "summary": "Kitsune are fox spirits from Japanese legend. With age they can turn into people.",
+    "origin_and_history": "Foxes gain tails with age, and after about a hundred years, sometimes fifty, they can take human shape. Good foxes, the zenko, serve the rice goddess Inari. Wild foxes, called yako, are seen as pranksters.",
+    "stories_and_traits": "To transform, they place a leaf or reeds on their head. They appear as a beautiful woman, an old man or a child. A tail, a fox-shaped shadow, a reflection or fear of dogs can give them away. An old tale tells of a fox wife whom her husband recognizes only because of a dog.",
+    "today": "Kitsune are favorite characters in manga, anime and games. In the past people also said that humans were \"possessed\" by a fox. That was an explanation for illness and often damaged the reputation of families.",
+    "think_about_it": "Which clue would you look for first to spot a fox in human shape?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Kitsune"],
+  "korrekturen": "Entwurf stimmt im Kern. Korrigiert/präzisiert: Verwandlung nach ca. 100 Jahren (in manchen Erzählungen 50); Blatt/Schilf (oder Totenkopf, weggelassen) auf dem Kopf; Zenko dienen Inari (Reisgottheit); Hearn bezweifelte die strikte Zenko/Yako-Trennung. Quelle: Seite nur zu etwa der Hälfte gelesen (erste 100000 Zeichen), Rest nicht geprüft.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   { "frage": { "de": "Welcher Gottheit dienen die guten Füchse (Zenko)?", "en": "Which deity do the good foxes (zenko) serve?" }, "antworten": { "de": ["Inari, der Reisgottheit", "Amaterasu, der Sonnengöttin", "Raijin, dem Donnergott"], "en": ["Inari, the rice deity", "Amaterasu, the sun goddess", "Raijin, the thunder god"] } },
+   { "frage": { "de": "Was kann einen Fuchs in Menschengestalt verraten?", "en": "What can give away a fox in human form?" }, "antworten": { "de": ["Angst vor Hunden", "Ein lauter Husten", "Ein roter Schal"], "en": ["Fear of dogs", "A loud cough", "A red scarf"] } }
+  ],
+  "spur": { "de": "Eine fremde Frau im Dorf hat nie einen Schatten gezeigt, wenn der Mond scheint, flüstert die Nachbarin.", "en": "A stranger in the village never showed a proper shadow when the moon shone, the neighbor whispers." },
+  "gruss": { "de": "Guten Tag! Findest du nicht, dass es hier nach Reis duftet?", "en": "Good day! Don't you think it smells of rice here?" },
+  "raetsel": {
+   "frage": { "de": "Ich habe Städte, aber keine Häuser, Berge, aber keine Bäume, und Wasser, aber keine Fische. Was bin ich?", "en": "I have cities but no houses, mountains but no trees, and water but no fish. What am I?" },
+   "antworten": { "de": ["Eine Landkarte", "Ein Märchenbuch", "Ein Modelldorf"], "en": ["A map", "A storybook", "A model village"] },
+   "geloest": { "de": "Klug! Du siehst durch jede Verkleidung.", "en": "Clever! You see through every disguise." },
+   "falsch": { "de": "Nicht ganz! Denk an etwas, das man auf Reisen aufklappt.", "en": "Not quite! Think of something you unfold when you travel." }
+  },
+  "hilfe": {
+   "gegenstand": "korn",
+   "bitte": { "de": "Ich bringe Inari jedes Jahr eine Gabe vom Feld. Hast du einen Sack Korn für mich?", "en": "Every year I bring Inari a gift from the field. Do you have a sack of grain for me?" },
+   "dank": { "de": "Danke! Inari wird sich freuen, und ich merke mir dein Gesicht.", "en": "Thank you! Inari will be pleased, and I will remember your face." }
+  },
+  "gespraech": null
+ },
+ "futakuchi-onna": {
+  "name": { "de": "Futakuchi-onna", "en": "Futakuchi-onna" },
+  "hintergrund": { "de": "Frau mit einem zweiten Mund am Hinterkopf, der unersättlich isst.", "en": "A woman with a second mouth on the back of her head that eats hungrily." },
+  "wiki": {
+   "de": {
+    "summary": "Die Futakuchi-onna, „die Frau mit den zwei Mündern“, ist ein Yokai aus Japan. Sie hat einen normalen Mund im Gesicht und einen zweiten unter den Haaren am Hinterkopf.",
+    "origin_and_history": "In einer Version isst die Frau selbst kaum etwas, und der zweite Mund verlangt dafür Essen. In anderen Versionen entsteht der Mund, weil ein Stiefkind hungern musste, oder aus einer Wunde, die nicht heilte. Ein Bild von ihr stammt aus einem alten japanischen Buch über Spukgeschichten.",
+    "stories_and_traits": "Ein geiziger Mann heiratet eine schöne Frau, die nie isst. Sein Reis verschwindet trotzdem, also beobachtet er sie heimlich und entdeckt den zweiten Mund. Er flieht erschrocken. Ihr Haar bewegt sich dabei wie Schlangen, um den Mund zu füttern.",
+    "today": "Die Figur kommt in japanischen Gruselgeschichten, Manga und Büchern über Yokai vor. Sie warnt, dass Geiz und Härte gegenüber anderen oft auf einen selbst zurückfallen.",
+    "think_about_it": "Warum können Geschichten über Hunger und Geiz uns auch heute noch etwas lehren?"
+   },
+   "en": {
+    "summary": "The futakuchi-onna, \"the two-mouthed woman\", is a yokai from Japan. She has a normal mouth in her face and a second one under the hair at the back of her head.",
+    "origin_and_history": "In one version the woman herself hardly eats, and the second mouth demands food instead. In other versions the mouth appears because a stepchild was left hungry, or from a wound that never healed. One picture of her comes from an old Japanese book of ghost stories.",
+    "stories_and_traits": "A miserly man marries a beautiful woman who never eats. His rice disappears anyway, so he secretly watches her and discovers the second mouth. He flees in fear. Her hair moves like snakes to feed the mouth.",
+    "today": "The figure appears in Japanese horror stories, manga and books about yokai. She warns that greed and harshness toward others often come back to the one who shows them.",
+    "think_about_it": "Why can stories about hunger and greed still teach us something today?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Futakuchi-onna"],
+  "korrekturen": "Entwurf: Die Deutung »geiziges Weib hungert Stiefkind aus, das versteckte Maul fordert Vergeltung« ist nur eine von mehreren Versionen (Quelle nennt außerdem: Frau isst fast nichts, ungeheilte Wunde). »Symbol verdrängten Hungers« in der Quelle nicht belegt, weggelassen. Die Seite ist knapp und beruht laut eigenem Hinweis auf einer Quelle; Edo-Texte nicht geprüft.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   { "frage": { "de": "Wo sitzt der zweite Mund der Futakuchi-onna?", "en": "Where is the second mouth of the futakuchi-onna?" }, "antworten": { "de": ["Am Hinterkopf unter den Haaren", "Auf dem Rücken unter dem Mantel", "In der Handfläche"], "en": ["On the back of the head under the hair", "On the back under the coat", "In the palm of the hand"] } },
+   { "frage": { "de": "Warum entdeckt der Mann in der Geschichte den zweiten Mund?", "en": "Why does the man in the story discover the second mouth?" }, "antworten": { "de": ["Sein Reis verschwindet, obwohl seine Frau nie isst", "Er hört nachts ein Flüstern", "Ein Nachbar warnt ihn"], "en": ["His rice disappears although his wife never eats", "He hears whispering at night", "A neighbor warns him"] } }
+  ],
+  "spur": { "de": "Im Haus des Reisbauern verschwindet jede Nacht der Reis, obwohl seine Frau nie isst, erzählt ein Knecht.", "en": "In the rice farmer's house the rice vanishes every night, although his wife never eats, a farmhand tells." },
+  "gruss": { "de": "Ich habe doch gar keinen Hunger... na ja, nur ein bisschen.", "en": "I am not hungry at all... well, only a little." },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "dokkaebi": {
+  "name": { "de": "Dokkaebi", "en": "Dokkaebi" },
+  "hintergrund": { "de": "Koboldwesen Koreas mit Zauberkeule, die Ringkämpfe und Streiche lieben und Gute belohnen.", "en": "Goblin-like beings of Korea with magic clubs who love wrestling and pranks and reward the kind." },
+  "wiki": {
+   "de": {
+    "summary": "Dokkaebi sind koboldartige Wesen aus der koreanischen Sagenwelt. Sie sind stark, haben Zauberkeulen und spielen gern Streiche.",
+    "origin_and_history": "Anders als Totengeister (Gwishin) stammen sie nicht von Toten. Sie entstehen, wenn ein Geist in einen Gegenstand fährt, etwa in einen alten, weggeworfenen Besen oder einen Gegenstand mit Menschenblut. Man kennt ihr Bild von alten Dachziegeln.",
+    "stories_and_traits": "Mit der Keule können sie Dinge herbeizaubern, und ein Hut macht sie unsichtbar. Manche fordern Reisende zum Ringkampf, den man gewinnen kann, wenn man ihre rechte Seite ausnutzt. In Geschichten helfen sie Menschen und bringen gute Ernten oder bestrafen Böses.",
+    "today": "Dokkaebi tauchen in koreanischen Serien, Spielen und Liedern auf, zum Beispiel in „Guardian: The Lonely and Great God“. Auch in K-Pop spielen sie eine Rolle.",
+    "think_about_it": "Warum erzählen wir uns Geschichten, in denen die Guten belohnt werden?"
+   },
+   "en": {
+    "summary": "Dokkaebi are goblin-like beings from Korean legend. They are strong, carry magic clubs and love playing pranks.",
+    "origin_and_history": "Unlike ghosts of the dead (gwishin), they do not come from dead people. They arise when a spirit takes over an object, such as an old, discarded broom or an object with human blood on it. Their image is known from old roof tiles.",
+    "stories_and_traits": "With the club they can summon things, and a hat makes them invisible. Some challenge travelers to a wrestling match that you can win by using their right side. In tales they help people and bring good harvests, or punish wrongdoing.",
+    "today": "Dokkaebi appear in Korean series, games and songs, for example in \"Guardian: The Lonely and Great God\". They also play a part in K-pop.",
+    "think_about_it": "Why do we tell stories in which good people are rewarded?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Dokkaebi"],
+  "korrekturen": "Entwurf: »aus alten Gegenständen mit starker menschlicher Energie« präzisiert: Quelle nennt besessene Gegenstände (alter Besen, Gegenstand mit Blut). Die Verwechslung mit dem japanischen Oni unter der Besatzung konnte die Quelle nicht bestätigen (Seite spricht nicht über Oni), deshalb weggelassen. Fest-Vorliebe nicht belegt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   { "frage": { "de": "Wie entsteht ein Dokkaebi laut Sage?", "en": "How does a dokkaebi come into being according to the tales?" }, "antworten": { "de": ["Ein Geist fährt in einen Gegenstand wie einen alten Besen", "Er wächst aus einem Baum", "Er wird aus einem Toten geboren"], "en": ["A spirit enters an object such as an old broom", "He grows from a tree", "He is born from a dead person"] } },
+   { "frage": { "de": "Was bewirkt der Hut des Dokkaebi?", "en": "What does the dokkaebi's hat do?" }, "antworten": { "de": ["Er macht unsichtbar", "Er macht stark", "Er macht schnell"], "en": ["It makes him invisible", "It makes him strong", "It makes him fast"] } }
+  ],
+  "spur": { "de": "Ein Wanderer sagt, am Waldweg habe ihn jemand zum Ringkampf gefordert, den er nie zu sehen bekam.", "en": "A traveler says someone at the forest path challenged him to a wrestling match, and he never saw who." },
+  "gruss": { "de": "Ha! Du siehst stark aus. Wollen wir ringen?", "en": "Ha! You look strong. Shall we wrestle?" },
+  "raetsel": {
+   "frage": { "de": "Ich bin leichter als eine Feder, aber selbst der Stärkste kann mich nicht lange halten. Was bin ich?", "en": "I am lighter than a feather, yet even the strongest cannot hold me for long. What am I?" },
+   "antworten": { "de": ["Der Atem", "Der Schatten", "Der Sand"], "en": ["Breath", "A shadow", "Sand"] },
+   "geloest": { "de": "Ha, gut gemacht! Du denkst fast so schlau wie ich.", "en": "Ha, well done! You think almost as cleverly as I do." },
+   "falsch": { "de": "Falsch! Versuch mal, den Atem anzuhalten, dann weißt du es.", "en": "Wrong! Try holding your breath, then you will know." }
+  },
+  "hilfe": {
+   "gegenstand": "brot",
+   "bitte": { "de": "Ringen macht hungrig! Hast du ein Stück Brot für mich?", "en": "Wrestling makes you hungry! Do you have a piece of bread for me?" },
+   "dank": { "de": "Danke! Wer teilt, dem bringe ich Glück.", "en": "Thanks! To those who share, I bring luck." }
+  },
+  "gespraech": null
+ },
+ "jangseung": {
+  "name": { "de": "Jangseung", "en": "Jangseung" },
+  "hintergrund": { "de": "Geschnitzte Pfähle an Dorfeingängen Koreas, die das Dorf bewachen und Grenzen markieren.", "en": "Carved posts at village entrances in Korea that guard the village and mark its borders." },
+  "wiki": {
+   "de": {
+    "summary": "Jangseung sind Pfähle, meist aus Holz geschnitzt, die in Korea ein Dorf beschützen. Sie stehen am Dorfrand.",
+    "origin_and_history": "Sie markieren die Grenze des Dorfes und sollen böse Geister fernhalten. Man verehrte sie auch als Schutzgeister des Dorfes. Es gibt sie als Dorfwächter, an Tempeln und als Wegmarken an Straßen und Toren.",
+    "stories_and_traits": "Die männlichen Figuren tragen die Aufschrift „Großer General unter dem Himmel“, die weiblichen sind schlichter und gelten als Generale der Unterwelt. In manchen Gegenden gibt es sie aus Stein, und sie ähneln den Dol Hareubang der Insel Jeju. Meist stehen sie in Paaren.",
+    "today": "Jangseung findet man bis heute in Korea und Japan als Zeichen des Schutzes. In Seoul erinnert ein Stadtteil mit dem Namen Jangseungbaegi an sie.",
+    "think_about_it": "Welche Zeichen oder Gegenstände schützen bei uns einen Ort, auch ohne dass jemand daran glaubt?"
+   },
+   "en": {
+    "summary": "Jangseung are posts, mostly carved from wood, that protect a village in Korea. They stand at the edge of the village.",
+    "origin_and_history": "They mark the border of the village and are meant to keep evil spirits away. People also worshipped them as guardian spirits of the village. They exist as village guardians, at temples and as markers on roads and gates.",
+    "stories_and_traits": "The male figures bear the inscription \"Great General of All Under Heaven\", the female ones are plainer and are called generals of the underworld. In some regions they are made of stone and resemble the dol hareubang of Jeju Island. They usually stand in pairs.",
+    "today": "Jangseung can still be found in Korea and Japan as signs of protection. In Seoul a district named Jangseungbaegi recalls them.",
+    "think_about_it": "Which signs or objects protect a place where you live, even if nobody believes in them?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Jangseung"],
+  "korrekturen": "Entwurf stimmt im Kern. Ergänzt: Aufschrift »Großer General«, männliche/weibliche Form, Stein im Süden (Jeolla), ähnliche Pfähle in Japan (Shōgunhyō). Ein Fest oder Ritual stand nicht in der Quelle, daher nicht aufgenommen. Lebendige Volkstradition: respektvoll beschrieben, Begegnung help wie im Entwurf.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   { "frage": { "de": "Wo standen die Jangseung meist?", "en": "Where did jangseung usually stand?" }, "antworten": { "de": ["Am Rand des Dorfes", "Auf dem Marktplatz", "Neben dem Brunnen"], "en": ["At the edge of the village", "On the market square", "Next to the well"] } },
+   { "frage": { "de": "Was steht auf den männlichen Figuren?", "en": "What is written on the male figures?" }, "antworten": { "de": ["Großer General unter dem Himmel", "Weiser Hüter des Dorfes", "König der Berge"], "en": ["Great General of All Under Heaven", "Wise Keeper of the Village", "King of the Mountains"] } }
+  ],
+  "spur": { "de": "Am Feldrand stehen zwei geschnitzte Gesichter, die nachts angeblich auf die Straße blicken, sagt ein Bauer.", "en": "At the edge of the field stand two carved faces that supposedly watch the road at night, a farmer says." },
+  "gruss": { "de": "Ich stehe hier am Tor und achte auf jeden, der kommt.", "en": "I stand here at the gate and watch everyone who comes." },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "werkzeug",
+   "bitte": { "de": "Mein Holz ist an einer Stelle rissig geworden. Kannst du mir einen Hammer bringen, damit man mich ausbessert?", "en": "My wood has cracked in one place. Can you bring me a hammer so I can be mended?" },
+   "dank": { "de": "Danke! Nun kann ich wieder gut über das Dorf wachen.", "en": "Thank you! Now I can watch over the village well again." }
+  },
+  "gespraech": null
+ },
+ "anansi-ananse": {
+  "name": { "de": "Anansi", "en": "Anansi" },
+  "hintergrund": { "de": "Spinnen-Schelm der Akan aus Ghana, der dem Himmelsgott die Geschichten abgewann.", "en": "The Akan spider trickster from Ghana who won all stories from the sky god." },
+  "wiki": {
+   "de": {
+    "summary": "Anansi ist ein Schelm der Akan aus dem Süden Ghanas, meist als Spinne dargestellt. Er steht für Geschichten, Klugheit und List.",
+    "origin_and_history": "Sein Name kommt vom Akan-Wort für Spinne. Die Geschichten gelten als Ursprung der Spinnengeschichten in ganz Westafrika. Manche Akan sehen in ihm auch eine kleine Gottheit der Weisheit.",
+    "stories_and_traits": "Am bekanntesten ist die Geschichte, wie er vom Himmelsgott Nyame dessen Geschichten holt. Dafür muss er vier Aufgaben lösen und fängt die Python Onini, die Hornissen, den Leoparden Osebo und den Zwerg Mmoatia. In einer anderen Geschichte verteilt sich die Weisheit in der Welt, weil er seinen Topf zerbricht.",
+    "today": "Durch den Sklavenhandel kamen die Geschichten in die Karibik und nach Amerika, wo er Nancy oder Aunt Nancy heißt. Versklavte Menschen schätzten seine Klugheit, die dem Schwächeren hilft. Die Geschichten heißen bei den Akan Anansesem.",
+    "think_about_it": "Warum mögen wir Geschichten, in denen die Kleinen die Großen überlisten?"
+   },
+   "en": {
+    "summary": "Anansi is a trickster of the Akan in southern Ghana, usually shown as a spider. He stands for stories, wisdom and cunning.",
+    "origin_and_history": "His name comes from the Akan word for spider. The stories are seen as the source of spider tales across West Africa. Some Akan also see him as a minor deity of wisdom.",
+    "stories_and_traits": "The best-known tale tells how he gets the sky god Nyame's stories. To do so he must solve four tasks and catches the python Onini, the hornets, the leopard Osebo and the dwarf Mmoatia. In another tale wisdom spreads across the world because he breaks his pot.",
+    "today": "Through the slave trade the tales came to the Caribbean and the Americas, where he is called Nancy or Aunt Nancy. Enslaved people valued his cleverness, which helps the weaker. The Akan call the stories Anansesem.",
+    "think_about_it": "Why do we like stories in which the small outwit the big?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Anansi"],
+  "korrekturen": "Entwurf: »gained all stories ... by outwitting him« stimmt, aber er kauft sie laut Quelle nicht, sondern löst vier Aufgaben (Onini, Hornissen, Osebo, Mmoatia). Symbol des Widerstands in Karibik/Amerika: Quelle sagt, versklavte Menschen schätzten seine Klugheit; ich habe es vorsichtig formuliert. Quelle nur etwa zur Hälfte gelesen (erste 100000 Zeichen).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   { "frage": { "de": "Wie nennen die Akan die Geschichten über Anansi?", "en": "What do the Akan call the stories about Anansi?" }, "antworten": { "de": ["Anansesem", "Ashanti-Lieder", "Nyame-Sagen"], "en": ["Anansesem", "Ashanti songs", "Nyame tales"] } },
+   { "frage": { "de": "Was musste Anansi tun, um die Geschichten des Himmelsgottes zu bekommen?", "en": "What did Anansi have to do to get the sky god's stories?" }, "antworten": { "de": ["Vier Aufgaben lösen und Tiere fangen", "Einen Berg versetzen", "Ihm ein Lied vorsingen"], "en": ["Solve four tasks and catch animals", "Move a mountain", "Sing him a song"] } }
+  ],
+  "spur": { "de": "Auf dem Markt erzählt jemand Geschichten, die so klug sind, dass man sie weiter erzählen muss, schwärmt eine Händlerin.", "en": "At the market somebody tells stories so clever that you have to pass them on, a trader raves." },
+  "gruss": { "de": "Komm näher, kleiner Freund, ich habe eine Geschichte und eine Frage für dich!", "en": "Come closer, little friend, I have a story and a question for you!" },
+  "raetsel": {
+   "frage": { "de": "Ich bin so zerbrechlich, dass ich schon kaputtgehe, wenn man meinen Namen sagt. Was bin ich?", "en": "I am so fragile that I break as soon as you say my name. What am I?" },
+   "antworten": { "de": ["Die Stille", "Das Eis", "Das Glas"], "en": ["Silence", "Ice", "Glass"] },
+   "geloest": { "de": "Richtig! Schlau wie eine Spinne.", "en": "Correct! Clever as a spider." },
+   "falsch": { "de": "Falsch! Sag das Wort leise vor dich hin, dann ist es weg.", "en": "Wrong! Say the word quietly, and it is gone." }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "majini": {
+  "name": { "de": "Majini", "en": "Majini" },
+  "hintergrund": { "de": "Geister der Swahili-Küste, die Dschinn des Islam mit älteren Geisterglauben verbinden.", "en": "Spirits of the Swahili coast that blend the jinn of Islam with older spirit beliefs." },
+  "wiki": {
+   "de": {
+    "summary": "Majini (Mehrzahl von Jini) sind Geister der Swahili-Küste in Ostafrika. Sie sind mit den Dschinn des Islam verwandt.",
+    "origin_and_history": "Die Dschinn kommen im Islam vor und sind nach dem Koran aus rauchlosem Feuer geschaffen. Wie Menschen sind sie für ihr Tun verantwortlich. Der Islam hat vielerorts ältere Geisterglauben aufgenommen, statt sie zu verbieten.",
+    "stories_and_traits": "Man erzählt, Dschinn und ähnliche Geister könnten Menschen in schwachen Zeiten beeinflussen. Gegen Krankheit und Unglück helfen bis heute Gebete und Schutzamulette. Wie ein Majini im Alltag erlebt wird, hängt von Ort und Familie ab.",
+    "today": "Der Glaube an Dschinn ist unter Muslimen weit verbreitet, wenn auch in verschiedenen Ländern unterschiedlich stark. Die Geschichten zeigen, wie Menschen Krankheit und Pech erklären.",
+    "think_about_it": "Wie erklären Menschen in deinem Umfeld, wenn etwas Unerwartetes und Unglückliches passiert?"
+   },
+   "en": {
+    "summary": "Majini (plural of jini) are spirits of the Swahili coast in East Africa. They are related to the jinn of Islam.",
+    "origin_and_history": "The jinn appear in Islam and, according to the Quran, are created from smokeless fire. Like humans they are responsible for their actions. In many places Islam took in older spirit beliefs instead of forbidding them.",
+    "stories_and_traits": "People say jinn and similar spirits can influence humans in times of weakness. Against illness and bad luck, prayers and protective amulets still help. How a majini is experienced in daily life depends on place and family.",
+    "today": "Belief in jinn is widespread among Muslims, though its strength varies from country to country. The stories show how people explain illness and bad luck.",
+    "think_about_it": "How do people around you explain it when something unexpected and unlucky happens?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Jinn"],
+  "korrekturen": "Unklar geblieben: Zu Majini speziell (Swahili-Küste, Besessenheit, »pepo«) fand ich keine verlässliche Seite (en.wikipedia »Majini« ist ein Ort in Simbabwe, die Seite Jinn enthielt dazu nichts Spezifisches im gelesenen Teil). Daher nur allgemeine Dschinn-Fakten belegt; Swahili-Ethnographie bleibt ungeprüft. Entwurf »causing possession and illness« deshalb nur vorsichtig als »man erzählt« formuliert. Begegnung bleibt by_alignment_roll (kein duel).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   { "frage": { "de": "Woraus sind die Dschinn nach dem Koran geschaffen?", "en": "What are the jinn created from according to the Quran?" }, "antworten": { "de": ["Aus rauchlosem Feuer", "Aus Wasser", "Aus Wind"], "en": ["Smokeless fire", "Water", "Wind"] } },
+   { "frage": { "de": "Was tat der Islam oft mit älteren Geisterglauben?", "en": "What did Islam often do with older spirit beliefs?" }, "antworten": { "de": ["Er nahm sie in sich auf", "Er verbot sie sofort", "Er vergaß sie"], "en": ["It took them in", "It banned them at once", "It forgot them"] } }
+  ],
+  "spur": { "de": "Der Fischer sagt, an manchen Abenden am Strand höre man Stimmen, wenn kein Mensch da ist.", "en": "The fisherman says that on some evenings at the beach you hear voices when nobody is there." },
+  "gruss": { "de": "Salama! Hast du mich gerufen oder bin ich zufällig vorbeigekommen?", "en": "Salama! Did you call me or did I just happen to pass by?" },
+  "raetsel": {
+   "frage": { "de": "Was geht um die ganze Welt und bleibt doch in der Ecke?", "en": "What travels all around the world but stays in the corner?" },
+   "antworten": { "de": ["Eine Briefmarke", "Ein Kompass", "Ein Schatten"], "en": ["A stamp", "A compass", "A shadow"] },
+   "geloest": { "de": "Richtig! Du hast gute Gedanken.", "en": "Correct! You have good thoughts." },
+   "falsch": { "de": "Nicht ganz! Denk an etwas, das auf einem Brief klebt.", "en": "Not quite! Think of something stuck on a letter." }
+  },
+  "hilfe": {
+   "gegenstand": "kerze",
+   "bitte": { "de": "Am Abend wird es dunkel am Strand. Hast du eine Kerze für mich?", "en": "In the evening it gets dark on the beach. Do you have a candle for me?" },
+   "dank": { "de": "Danke! Ein Licht ist immer willkommen.", "en": "Thank you! A light is always welcome." }
+  },
+  "gespraech": null
+ },
+ "cuca": {
+  "name": { "de": "Cuca", "en": "Cuca" },
+  "hintergrund": { "de": "Hexe mit Alligatorkopf aus einem brasilianischen Schlaflied, die Kinder holen soll, die nicht schlafen.", "en": "Witch with an alligator head from a Brazilian lullaby, said to take children who will not sleep." },
+  "wiki": {
+   "de": {
+    "summary": "Cuca ist eine Schreckgestalt aus Brasilien, die Kindern droht, die nicht schlafen wollen. Sie wird meist als Frau mit Alligatorkopf gezeichnet.",
+    "origin_and_history": "Der Schreckmann „Coco“ kommt aus Nordportugal und Galicien, Cuca ist seine weibliche Form. Beide Wörter bedeuten dort auch „Kopf“. Das Alligatorbild ist neuer: Es stammt vor allem aus der Fernsehserie „Sítio do Pica-pau Amarelo“ von 1952.",
+    "stories_and_traits": "Eltern singen Schlaflieder, in denen Cuca kommt, um Babys zu holen. Der Schriftsteller Monteiro Lobato machte sie 1921 zu einer bösen Hexe in seinen Kinderbüchern, beschrieb ihr Aussehen aber nur grob. Ein anderer Schreckmann in Brasilien ist der „Bicho Papão“.",
+    "today": "Cuca ist heute eine bekannte Figur in Büchern, Serien und Festen. Für viele Kinder in Brasilien ist sie eine Gruselfigur, über die man auch lachen kann.",
+    "think_about_it": "Warum erfinden Eltern Gruselgestalten, und ist das eine gute Idee?"
+   },
+   "en": {
+    "summary": "Cuca is a bogey figure from Brazil that threatens children who will not sleep. She is usually drawn as a woman with an alligator head.",
+    "origin_and_history": "The bogeyman \"Coco\" comes from northern Portugal and Galicia, and Cuca is his female form. Both words there also mean \"head\". The alligator look is newer: it comes mostly from the 1952 TV series \"Sítio do Pica-pau Amarelo\".",
+    "stories_and_traits": "Parents sing lullabies in which Cuca comes to take babies away. The writer Monteiro Lobato made her an evil witch in his children's books in 1921, but described her looks only roughly. Another bogeyman in Brazil is the \"Bicho Papão\".",
+    "today": "Cuca is now a well-known figure in books, series and festivals. For many children in Brazil she is a scary figure you can also laugh about.",
+    "think_about_it": "Why do parents invent scary figures, and is that a good idea?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Cuca_(folklore)"],
+  "korrekturen": "Entwurf korrigiert: Cuca wird NICHT auf portugiesisch »coca« (Drache) zurückgeführt, sondern auf den Schreckmann Coco (Nordportugal/Galicien). Das Alligator-Aussehen stammt aus der TV-Serie von 1952; Lobato (1921, »O Saci«) beschrieb nur »Alligatorgesicht« und Klauen. Lobato machte sie zur Hexe der Kinderbücher.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   { "frage": { "de": "Woher stammt der Schreckmann, aus dem Cuca entstand?", "en": "Where does the bogeyman come from that Cuca grew out of?" }, "antworten": { "de": ["Aus Nordportugal und Galicien", "Aus dem Amazonas", "Aus Spanien und Mexiko"], "en": ["Northern Portugal and Galicia", "The Amazon", "Spain and Mexico"] } },
+   { "frage": { "de": "Woher kommt vor allem das Alligatorbild der Cuca?", "en": "Where does Cuca's alligator look mainly come from?" }, "antworten": { "de": ["Aus einer Fernsehserie von 1952", "Aus alten Höhlenmalereien", "Aus einem Märchen der Maya"], "en": ["From a TV series of 1952", "From old cave paintings", "From a Maya tale"] } }
+  ],
+  "spur": { "de": "Wenn Kinder nicht schlafen wollen, singt man ihnen ein Lied von einer Alligatorfrau vor, lacht eine Mutter.", "en": "When children will not sleep, you sing them a song about an alligator woman, a mother laughs." },
+  "gruss": { "de": "Schläfst du noch nicht? Dann komme ich dich holen!", "en": "You are not asleep yet? Then I will come for you!" },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "christmas-elf": {
+  "name": { "de": "Weihnachtself", "en": "Christmas Elf" },
+  "hintergrund": { "de": "Helfer des Weihnachtsmanns, die ältere Hausgeister mit viktorianischen Feenbildern verbinden.", "en": "Santa's helpers, blending older house spirits with Victorian fairy images." },
+  "wiki": {
+   "de": {
+    "summary": "Weihnachtselfen sind die kleinen Helfer des Weihnachtsmanns, die in seiner Werkstatt Spielzeug bauen.",
+    "origin_and_history": "Das Wort Elf kommt aus dem Nordischen, und Elfen gibt es in Sagen seit Jahrhunderten. Im Mittelalter galten sie oft als gefährlich. Das Gedicht „A Visit from St. Nicholas“ von 1823 nennt den Weihnachtsmann selbst einen „Elf“, und ein Titelbild von 1873 zeigte Elfen mit Spielzeug.",
+    "stories_and_traits": "Heute stellt man sie fröhlich und fleißig dar, meist in Grün oder Rot mit spitzem Hut. In Skandinavien verschmolz der Wichtel Tomte (Nisse), ein Hofgeist, mit dem Weihnachtsmann. Der Wichtel Julenisse in Dänemark trägt rot.",
+    "today": "Weihnachtselfen sind fester Bestandteil von Filmen, Deko und Spielen, etwa im Film „Elf“. Als Figur sind sie jung und kommen nicht aus alten Volkssagen.",
+    "think_about_it": "Warum könnten gefährliche Elfen im Lauf der Zeit zu freundlichen Helfern geworden sein?"
+   },
+   "en": {
+    "summary": "Christmas elves are Santa Claus's little helpers who make toys in his workshop.",
+    "origin_and_history": "The word elf comes from Norse, and elves have been in legends for centuries. In the Middle Ages they were often seen as dangerous. The 1823 poem \"A Visit from St. Nicholas\" calls Santa himself an \"elf\", and a magazine cover of 1873 showed elves with toys.",
+    "stories_and_traits": "Today they are shown as cheerful and hardworking, mostly in green or red with a pointed hat. In Scandinavia the tomte (nisse), a farm spirit, merged with Santa. In Denmark the nisse wears red.",
+    "today": "Christmas elves are a fixture of films, decorations and games, for example the film \"Elf\". As a figure they are young and do not come from old folk legends.",
+    "think_about_it": "Why might dangerous elves have turned into friendly helpers over time?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Christmas_elf"],
+  "korrekturen": "Entwurf/Wiki stimmt im Kern. Präzisiert: Die Werkstatt-Elfen sind neuzeitlich (19. Jh.), nicht aus alter Volkssage; 1823-Gedicht nennt Santa einen »elf«, Godey's Lady's Book 1873 zeigt Elfen mit Spielzeug. Tomte/Nisse als verwandter Hofgeist, der mit dem Weihnachtsmann verschmolz. Hinweis: »Julenisse in Dänemark trägt rot« stützt sich auf »Nordic countries ... nisser, usually red«.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   { "frage": { "de": "Welches Gedicht von 1823 nennt den Weihnachtsmann einen Elf?", "en": "Which poem from 1823 calls Santa an elf?" }, "antworten": { "de": ["A Visit from St. Nicholas", "Der Nussknacker", "Winter Wonderland"], "en": ["A Visit from St. Nicholas", "The Nutcracker", "Winter Wonderland"] } },
+   { "frage": { "de": "Welcher Hofgeist verschmolz in Skandinavien mit dem Weihnachtsmann?", "en": "Which farm spirit merged with Santa in Scandinavia?" }, "antworten": { "de": ["Der Tomte (Nisse)", "Der Kobold", "Der Hausdrache"], "en": ["The tomte (nisse)", "The goblin", "The house dragon"] } }
+  ],
+  "spur": { "de": "In der Werkstatt klopft und hämmert es bis spät in die Nacht, obwohl keiner mehr da ist, sagt der Schreiner.", "en": "In the workshop there is knocking and hammering late into the night, although nobody is there, the carpenter says." },
+  "gruss": { "de": "Hallo! Ich habe heute noch hundert Spielzeuge zu bauen!", "en": "Hello! I still have a hundred toys to build today!" },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "milch",
+   "bitte": { "de": "Beim Spielzeugbauen werde ich durstig. Hast du eine Kanne Milch für mich?", "en": "Making toys makes me thirsty. Do you have a jug of milk for me?" },
+   "dank": { "de": "Danke! Jetzt geht die Arbeit gleich noch schneller!", "en": "Thank you! Now the work will go even faster!" }
+  },
+  "gespraech": null
+ },
+ "minotaurin": {
+  "name": { "de": "Minotaurin", "en": "Minotaurin" },
+  "hintergrund": { "de": "Sanfte weibliche Version des Minotaurus, eine moderne Fantasie-Figur.", "en": "A gentle female version of the minotaur, a modern fantasy figure." },
+  "wiki": {
+   "de": {
+    "summary": "Die Minotaurin ist die weibliche Form des Minotaurus. In diesem Spiel ist sie ein sanftes Wesen mit Hörnern und Kuhschwanz.",
+    "origin_and_history": "Im griechischen Mythos gibt es nur den Minotaurus, ein Wesen mit Menschenkörper und Stierkopf, das König Minos im Labyrinth von Kreta einsperrte. Einen weiblichen Minotaurus gibt es dort nicht. Die Minotaurin ist eine moderne Erfindung.",
+    "stories_and_traits": "In diesem Spiel ist sie friedlich und freundlich und hat nichts mit dem Schrecken des Labyrinths zu tun. Sie zeigt, wie man ein altes Monster in eine freundliche Figur verwandeln kann.",
+    "today": "Ähnliche Figuren gibt es in Fantasy-Spielen und Fan-Bildern. Auch der Minotaurus selbst wird in Kunst und Büchern oft neu erzählt, etwa bei Dürrenmatt und Borges.",
+    "think_about_it": "Wie verändert sich ein Wesen, wenn man einen alten Mythos freundlicher erzählt?"
+   },
+   "en": {
+    "summary": "The Minotaurin is the female form of the minotaur. In this game she is a gentle being with horns and a cow's tail.",
+    "origin_and_history": "In Greek myth there is only the Minotaur, a being with a human body and a bull's head, whom King Minos locked in the Labyrinth of Crete. There is no female minotaur there. The Minotaurin is a modern invention.",
+    "stories_and_traits": "In this game she is peaceful and friendly and has nothing to do with the terror of the labyrinth. She shows how an old monster can be turned into a friendly figure.",
+    "today": "Similar characters appear in fantasy games and fan art. The Minotaur himself is also often retold in art and books, for example by Dürrenmatt and Borges.",
+    "think_about_it": "How does a being change when an old myth is told in a friendlier way?"
+   }
+  },
+  "quellen": ["https://de.wikipedia.org/wiki/Minotaurus"],
+  "korrekturen": "Entwurf stimmt: Minotaurin ist keine antike Figur; in der gelesenen Seite (de.wikipedia Minotaurus) kommt kein weiblicher Minotaurus im Mythos oder in der Moderne vor. Moderne Fantasy-/Fanart-Figuren selbst nicht belegt, nur als Aussage aus dem Entwurf übernommen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   { "frage": { "de": "Wer sperrte im griechischen Mythos den Minotaurus ins Labyrinth?", "en": "Who locked the Minotaur in the labyrinth in Greek myth?" }, "antworten": { "de": ["König Minos von Kreta", "Der Held Theseus", "Der Gott Poseidon"], "en": ["King Minos of Crete", "The hero Theseus", "The god Poseidon"] } },
+   { "frage": { "de": "Was ist die Minotaurin im Gegensatz zum Minotaurus?", "en": "What is the Minotaurin in contrast to the Minotaur?" }, "antworten": { "de": ["Eine moderne Erfindung", "Eine Figur aus Homers Epen", "Seine Mutter im Mythos"], "en": ["A modern invention", "A figure from Homer's epics", "His mother in the myth"] } }
+  ],
+  "spur": { "de": "Am Stallrand steht eine große freundliche Gestalt mit Hörnern, die keiner Fliege etwas tut, erzählt die Magd.", "en": "At the edge of the barn stands a big friendly figure with horns who would not hurt a fly, the maid says." },
+  "gruss": { "de": "Muuh... entschuldige, ich wollte dich nicht erschrecken.", "en": "Moo... sorry, I did not mean to scare you." },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "korn",
+   "bitte": { "de": "Meine Kühe-Freunde haben Hunger. Hast du einen Sack Korn für uns?", "en": "My cow friends are hungry. Do you have a sack of grain for us?" },
+   "dank": { "de": "Danke! Das ist wirklich lieb von dir.", "en": "Thank you! That is really kind of you." }
+  },
+  "gespraech": null
+ }
+}

@@ -1,0 +1,1844 @@
+{
+ "h-tchen-h-dekin": {
+  "name": {
+   "de": "Hütchen (Hödeken)",
+   "en": "Hütchen (Hödeken)"
+  },
+  "hintergrund": {
+   "de": "Zwergenhafter Geist mit Filzhut aus dem Leinebergland: hilft treu, kann aber auch Streiche spielen und Rache nehmen.",
+   "en": "A dwarf-like spirit in a felt hat from Lower Saxony: loyal helper, but also a prankster who can take revenge."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Hütchen, auch Hödeken oder Hödekin genannt, ist eine Kobold-Gestalt aus dem Leinebergland in Niedersachsen. Er soll einen kleinen Filzhut tragen, daher sein Name.",
+    "origin_and_history": "Die Sagen erzählen von der Winzenburg und vom Bischof von Hildesheim. Hödeken soll Nachrichten zwischen beiden Orten überbracht haben. Als der letzte Graf von Winzenburg starb, eilte er mit der Nachricht über den Weg, der heute Rennstieg heißt. Die Brüder Grimm schrieben seine Geschichten 1816 in ihrer Sagensammlung auf.",
+    "stories_and_traits": "Beim Bischof hält er die Nachtwächter wach, gibt Ratschläge und warnt vor Gefahr. Auch anderen Hildesheimern hilft er. Er hat aber auch eine gefährliche Seite: Wer ihn ärgert, bekommt es mit ihm zu tun. Feste Regeln, wie man ihn behandeln muss, nennen die Sagen kaum.",
+    "today": "Der Rennstieg im Sackwald ist heute ein Wanderweg, der teilweise mit seiner Figur geschmückt ist. Hödeken ist im Wappen von Woltershausen zu sehen. Siegfried Wagner schrieb 1917 sogar eine Oper über ihn: »An allem ist Hütchen schuld!«.",
+    "think_about_it": "Warum erzählen Sagen von Geistern, die helfen, aber auch Rache nehmen können?"
+   },
+   "en": {
+    "summary": "Hütchen, also called Hödeken or Hödekin, is a goblin-like figure from the Leinebergland in Lower Saxony. He is said to wear a small felt hat, which gave him his name.",
+    "origin_and_history": "The legends tell of Winzenburg castle and the bishop of Hildesheim. Hödeken is said to have carried messages between the two places. When the last Count of Winzenburg died, he rushed the news along the path now called the Rennstieg. The Brothers Grimm wrote down his stories in their 1816 collection of legends.",
+    "stories_and_traits": "At the bishop's court he keeps the night watchmen awake, gives advice and warns of danger. He also helps other people in Hildesheim. But he has a dangerous side too: those who annoy him get into trouble. The legends hardly name fixed rules for how to treat him.",
+    "today": "The Rennstieg in the Sackwald is now a hiking trail, partly decorated with his figure. Hödeken appears in the coat of arms of Woltershausen. Siegfried Wagner even wrote an opera about him in 1917: »An allem ist Hütchen schuld!« (Hütchen is to blame for everything!).",
+    "think_about_it": "Why do legends tell of spirits that help but can also take revenge?"
+   }
+  },
+  "quellen": [
+   "https://de.wikipedia.org/wiki/H%C3%B6deken"
+  ],
+  "korrekturen": "Entwurf »Hütchen / Hödekin« stimmt im Kern (Niedersachsen, Filzhut, hilfreich und rachsüchtig). Genauer: Heimat ist das Leinebergland (Winzenburg, Hildesheim); der Filzhut stammt aus den Grimmschen Sagen von 1816. Feste Regeln für den Umgang mit ihm sind nicht belegt. Die Gewalt-Episode der Sage wurde bewusst weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was trägt Hütchen der Sage nach auf dem Kopf?",
+     "en": "What does Hütchen wear on his head, according to the legend?"
+    },
+    "antworten": {
+     "de": [
+      "Einen kleinen Filzhut",
+      "Einen Strohhut",
+      "Eine Lederkappe"
+     ],
+     "en": [
+      "A small felt hat",
+      "A straw hat",
+      "A leather cap"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie heißt der Weg im Sackwald, über den er mit der Nachricht eilte?",
+     "en": "What is the path in the Sackwald called along which he rushed with the news?"
+    },
+    "antworten": {
+     "de": [
+      "Rennstieg",
+      "Botenweg",
+      "Hutpfad"
+     ],
+     "en": [
+      "Rennstieg",
+      "Messenger Way",
+      "Hat Path"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf dem Weg im Sackwald soll nachts jemand mit kleinem Hut vorbeigehuscht sein, schneller als jeder Bote.",
+   "en": "They say someone in a little hat flitted along the forest path at night, faster than any messenger."
+  },
+  "gruss": {
+   "de": "Psst! Hast du den Hut gesehen? Ich trage ihn nicht aus Eitelkeit, und ärgern solltest du mich lieber nicht.",
+   "en": "Psst! Did you notice the hat? I do not wear it out of vanity, and you had better not annoy me."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe Städte, aber keine Häuser. Ich habe Berge, aber keine Bäume. Ich habe Wasser, aber keine Fische. Was bin ich?",
+    "en": "I have cities but no houses. I have mountains but no trees. I have water but no fish. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Landkarte",
+     "Ein Traum",
+     "Ein Spielzeugdorf"
+    ],
+    "en": [
+     "A map",
+     "A dream",
+     "A toy village"
+    ]
+   },
+   "geloest": {
+    "de": "Klug! Eine Landkarte natürlich. Die kenne ich gut, ich laufe ja ständig zwischen Burg und Bischofssitz.",
+    "en": "Clever! A map, of course. I know them well, since I am always running between castle and bishop's seat."
+   },
+   "falsch": {
+    "de": "Nein, nein! Denk an etwas, das man aufklappt, wenn man den Weg sucht.",
+    "en": "No, no! Think of something you unfold when you look for the way."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "laterne",
+   "bitte": {
+    "de": "Ich halte nachts Wache und warne vor Gefahr. Leih mir bitte eine Laterne, damit ich im Dunkeln den Weg finde.",
+    "en": "I keep watch at night and warn of danger. Please lend me a lantern so I can find my way in the dark."
+   },
+   "dank": {
+    "de": "Das ist freundlich von dir! Mit dem Licht erkenne ich jede Gefahr früher. Ich vergesse das nicht.",
+    "en": "That is kind of you! With the light I will spot every danger sooner. I will not forget it."
+   }
+  },
+  "gespraech": null
+ },
+ "boggart-hob": {
+  "name": {
+   "de": "Boggart / Hob",
+   "en": "Boggart / Hob"
+  },
+  "hintergrund": {
+   "de": "Hausgeist aus Nordengland, der nachts Laken wegzieht. Sein Anführer heißt Owd Hob. Nenne ihn nie beim Namen!",
+   "en": "A household spirit from northern England that tugs off bedsheets at night. Its leader is Owd Hob. Never name it!"
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Boggart ist ein Geist aus dem Volksglauben Nordenglands, vor allem aus Lancashire. Meist gilt er als Unruhestifter. »Hob« ist ein verwandter Name.",
+    "origin_and_history": "Das Wort kommt vom mittelenglischen »bugge« für einen Geist oder ein Schreckgespenst. »Boggart« ist die Form aus dem Lancashire-Dialekt und mit Wörtern wie »Bogeyman« verwandt. Der Glaube reichte bis nach Cheshire, Derbyshire, Lincolnshire und Teile von Yorkshire.",
+    "stories_and_traits": "Boggarts krabbeln nachts ins Bett und ziehen die Laken weg. Ein Hausboggart soll der Familie sogar folgen, wenn sie umzieht. In Lancashire hieß es, man dürfe ihn nie beim Namen nennen. Als Anführer der Boggarts gilt »Owd Hob«. In einer Geschichte aus Lincolnshire überlistet ein Bauer einen Boggart.",
+    "today": "In Manchester gibt es noch das Tal »Boggart Hole Clough«. In Fantasy-Büchern wie bei J. K. Rowling kommen Boggarts vor, oft anders als im alten Volksglauben.",
+    "think_about_it": "Warum glaubten Menschen früher, dass ein Geist Streiche spielt, wenn nachts im Haus etwas passierte?"
+   },
+   "en": {
+    "summary": "The boggart is a spirit from the folk belief of northern England, especially Lancashire. Usually it is seen as a troublemaker. »Hob« is a related name.",
+    "origin_and_history": "The word comes from Middle English »bugge«, meaning a spirit or bogey. »Boggart« is the Lancashire dialect form and is related to words like »bogeyman«. The belief reached into Cheshire, Derbyshire, Lincolnshire and parts of Yorkshire.",
+    "stories_and_traits": "Boggarts creep into beds at night and pull off the sheets. A household boggart was even said to follow the family when they move. In Lancashire people said you must never call it by its name. The leader of the boggarts is called »Owd Hob«. In a tale from Lincolnshire, a farmer outwits a boggart.",
+    "today": "Manchester still has a valley called Boggart Hole Clough. Boggarts appear in fantasy books such as those by J. K. Rowling, often different from the old folk belief.",
+    "think_about_it": "Why did people in the past think a spirit was playing tricks when something odd happened in the house at night?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Boggart"
+  ],
+  "korrekturen": "Entwurf: »spiteful when offended or helpful when treated well« ist so nicht belegt. Laut Quelle gelten Boggarts in der Überlieferung meist von Anfang an als bösartig; Kobolde, die erst durch Kränkung böse werden, sind eine moderne Fantasy-Vorstellung. Die Regel »Kleidung vertreibt den Hob wie den Brownie« steht in der gelesenen Quelle nicht. Gelesen wurde nur der Boggart-Artikel; Hob als eigene hilfreiche Gestalt blieb ungeprüft.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was darf man in Lancashire dem Glauben nach nie mit einem Boggart tun?",
+     "en": "What must you never do with a boggart, according to the Lancashire belief?"
+    },
+    "antworten": {
+     "de": [
+      "Ihn beim Namen nennen",
+      "Ihm den Rücken zudrehen",
+      "Ihm Milch hinstellen"
+     ],
+     "en": [
+      "Call it by its name",
+      "Turn your back on it",
+      "Put out milk for it"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie heißt der Anführer der Boggarts in Lancashire?",
+     "en": "What is the leader of the boggarts in Lancashire called?"
+    },
+    "antworten": {
+     "de": [
+      "Owd Hob",
+      "Owd Bogle",
+      "Old Tom"
+     ],
+     "en": [
+      "Owd Hob",
+      "Owd Bogle",
+      "Old Tom"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Bei den Nachbarn ziehen sich nachts die Bettlaken von selbst weg, und niemand wagt zu sagen, wer es war.",
+   "en": "At the neighbours' house the bedsheets slide off by themselves at night, and nobody dares say who did it."
+  },
+  "gruss": {
+   "de": "Hehe, du bist wach? Schade. Mir macht es mehr Spaß, wenn alle schlafen.",
+   "en": "Hehe, you are awake? Pity. It is more fun for me when everyone sleeps."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr du davon nimmst, desto mehr lässt du hinter dir. Was ist es?",
+    "en": "The more of them you take, the more you leave behind. What are they?"
+   },
+   "antworten": {
+    "de": [
+     "Schritte",
+     "Brotkrumen",
+     "Wolle"
+    ],
+    "en": [
+     "Steps",
+     "Breadcrumbs",
+     "Wool"
+    ]
+   },
+   "geloest": {
+    "de": "Ha! Schritte. Gut aufgepasst. Ich höre sie nachts schon von weitem.",
+    "en": "Ha! Steps. Well spotted. I can hear them from far away at night."
+   },
+   "falsch": {
+    "de": "Knapp daneben! Denk an deine Füße im Schlamm.",
+    "en": "Close, but no! Think of your feet in the mud."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "brei",
+   "bitte": {
+    "de": "Mein Magen knurrt lauter als der Wind im Kamin. Stell mir eine Schüssel Brei hin, dann lasse ich dein Laken heute in Ruhe.",
+    "en": "My stomach growls louder than the wind in the chimney. Put out a bowl of porridge and I will leave your sheet alone tonight."
+   },
+   "dank": {
+    "de": "Hmpf, der Brei ist gar nicht schlecht. Dann schlaf mal gut!",
+    "en": "Hmph, the porridge is not bad at all. Sleep well, then!"
+   }
+  },
+  "gespraech": null
+ },
+ "domovoi": {
+  "name": {
+   "de": "Domovoi",
+   "en": "Domovoi"
+  },
+  "hintergrund": {
+   "de": "Slawischer Hausgeist, oft ein Vorfahr der Familie. Er beschützt Kinder und Tiere, wird aber bei Fluchen zornig.",
+   "en": "A Slavic household spirit, often seen as a family ancestor. He guards children and animals but gets angry at swearing."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Domovoi ist ein slawischer Hausgeist, der zu einer bestimmten Familie gehört. Er beschützt das Haus und seine Bewohner.",
+    "origin_and_history": "Er gilt als Schutzgeist der Sippe und kann auch als verstorbener Vorfahr erscheinen. Kleine Figuren des Hausgeistes standen in Nischen neben der Tür, später auf dem Sims über dem Ofen. Der Chronist Cosmas von Prag erzählt, wie der Gründer Čech Hausfiguren in sein neues Land trug.",
+    "stories_and_traits": "Meist wird der Domovoi als alter Mann mit grauem Haar und hellen Augen beschrieben. Er kann sich auch in eine Katze, einen Hund oder einen Bären verwandeln. Er beschützt Kinder und Tiere und warnt vor Unglück. Wer schlecht redet oder flucht, macht ihn zornig. Man besänftigte ihn mit Resten des Abendessens und mit Brot, das mit Salz bestreut und in ein weißes Tuch gewickelt war.",
+    "today": "Manche englischsprachigen Autoren übersetzen »Domovoi« als »Hauself«. Als Hausgeist, der zur Familie gehört, lebt er in Märchen und Fantasybüchern weiter.",
+    "think_about_it": "Warum soll ein Hausgeist wütend werden, wenn die Menschen im Haus schlecht miteinander umgehen?"
+   },
+   "en": {
+    "summary": "The domovoi is a Slavic household spirit that belongs to one particular family. He protects the house and its people.",
+    "origin_and_history": "He is seen as the guardian spirit of the kin and can also appear as a dead ancestor. Small figures of the house spirit stood in niches near the door, later on the mantel above the oven. The chronicler Cosmas of Prague tells how the founder Čech carried household figures to his new land.",
+    "stories_and_traits": "Most often the domovoi is described as an old man with gray hair and bright eyes. He can also turn into a cat, a dog or a bear. He protects children and animals and warns of misfortune. Bad language and swearing make him angry. He was calmed with leftovers from the evening meal and with bread sprinkled with salt and wrapped in a white cloth.",
+    "today": "Some English-language writers translate »domovoy« as »house elf«. As a house spirit who belongs to the family he lives on in fairy tales and fantasy books.",
+    "think_about_it": "Why might a house spirit become angry when the people in the house treat each other badly?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Domovoy"
+  ],
+  "korrekturen": "Entwurf: »must be bribed with milk and bread« — Milch steht in der gelesenen Quelle nicht; belegt sind Reste des Abendessens und Salzbrot im weißen Tuch. »Lebt hinter dem Ofen« und »Kohlen vom alten Herd beim Umzug« sind in der Quelle nicht belegt (belegt: Figuren in Türnischen, später über dem Ofen; beim Einzug wurde er mit Gaben und einem Spruch eingeladen). Er ist kein Bestechungs-Empfänger, sondern ein Schutzgeist.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Womit besänftigte man den Domovoi laut Wiki?",
+     "en": "How was the domovoi calmed, according to the wiki?"
+    },
+    "antworten": {
+     "de": [
+      "Mit Resten vom Abendessen und Salzbrot im weißen Tuch",
+      "Mit Honig in einer Silberschale",
+      "Mit einem Lied am Morgen"
+     ],
+     "en": [
+      "With leftovers from supper and salted bread in a white cloth",
+      "With honey in a silver bowl",
+      "With a song in the morning"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie wird der Domovoi meist beschrieben?",
+     "en": "How is the domovoi most often described?"
+    },
+    "antworten": {
+     "de": [
+      "Als alter Mann mit grauem Haar und hellen Augen",
+      "Als junger Mann mit rotem Bart",
+      "Als kleines Mädchen in Weiß"
+     ],
+     "en": [
+      "As an old man with gray hair and bright eyes",
+      "As a young man with a red beard",
+      "As a little girl in white"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im alten Haus am Dorfrand bleibt jeden Abend ein Stück Brot auf dem Tisch, und am Morgen ist es manchmal fort.",
+   "en": "In the old house at the edge of the village a piece of bread stays on the table every evening, and some mornings it is gone."
+  },
+  "gruss": {
+   "de": "Guten Abend, Gast. In diesem Haus wird nicht geflucht, merk dir das.",
+   "en": "Good evening, guest. We do not swear in this house, remember that."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe ein Gesicht und zwei Hände, aber keine Arme und keine Beine. Was bin ich?",
+    "en": "I have a face and two hands, but no arms and no legs. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Uhr",
+     "Ein Schneemann",
+     "Eine Vogelscheuche"
+    ],
+    "en": [
+     "A clock",
+     "A snowman",
+     "A scarecrow"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, eine Uhr! Sie tickt neben dem Ofen, und ich habe sie fast so lieb wie die Familie.",
+    "en": "Correct, a clock! It ticks beside the stove, and I like it almost as much as the family."
+   },
+   "falsch": {
+    "de": "Hm, nicht ganz. Es hängt in vielen Stuben an der Wand und tickt.",
+    "en": "Hm, not quite. It hangs on the wall in many rooms and ticks."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "lid-rc": {
+  "name": {
+   "de": "Lidérc",
+   "en": "Lidérc"
+  },
+  "hintergrund": {
+   "de": "Ungarischer Gestaltwandler: Wunderhühnchen, Irrlicht, Albtraumgeist. Bringt Gold, aber macht schwach.",
+   "en": "A Hungarian shape-shifter: miracle chick, will-o'-the-wisp, nightmare spirit. Brings gold but makes you weak."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Lidérc ist ein Wesen aus der ungarischen Volkserzählung mit drei Gestalten: Wunderhühnchen, winziger Teufel und nächtliches Feuerwesen.",
+    "origin_and_history": "Das ungarische Wort für Albtraum, »lidércnyomás«, kommt von diesem Wesen, das Schlafende niederdrücken soll. Die Erzählungen kommen aus Ungarn und sind je nach Gegend verschieden.",
+    "stories_and_traits": "Das Wunderhühnchen schlüpft aus dem ersten Ei einer schwarzen Henne, das man unter dem Arm warm hält. Es bringt Gold und macht reich, schwächt aber seinen Besitzer. Man wird es los, indem man ihm eine unmögliche Aufgabe stellt, zum Beispiel Sand mit einem Seil zu tragen. Als winziger Teufel wird er in Lumpen oder alten Taschen gefunden; wer ihn besitzt, wird reich, soll aber seine Seele verpfändet haben. In der dritten Gestalt fliegt er nachts als Feuer oder Irrlicht. Weihrauch und Birkenzweige halten ihn fern, und beim ersten Hahnenschrei muss er verschwinden.",
+    "today": "Der Lidérc taucht in Büchern auf, zum Beispiel in Umberto Ecos »Der Name der Rose«, und in der Fernsehserie »Lost Girl«.",
+    "think_about_it": "Warum erzählt man sich von Reichtum, der den Besitzer krank macht?"
+   },
+   "en": {
+    "summary": "The lidérc is a being from Hungarian folk tales with three forms: miracle chick, tiny devil and nightly fire creature.",
+    "origin_and_history": "The Hungarian word for nightmare, »lidércnyomás«, comes from this being, which is said to press down on sleepers. The tales come from Hungary and differ from region to region.",
+    "stories_and_traits": "The miracle chick hatches from the first egg of a black hen, kept warm under a person's arm. It brings gold and wealth, but weakens its owner. You get rid of it by giving it an impossible task, such as carrying sand with a rope. As a tiny devil it is found in rags or old pockets; its owner becomes rich but is said to have pledged his soul. In the third form it flies at night as fire or will-o'-the-wisp. Incense and birch twigs keep it away, and at the first rooster crow it must vanish.",
+    "today": "The lidérc appears in books, for example in Umberto Eco's »The Name of the Rose«, and in the TV series »Lost Girl«.",
+    "think_about_it": "Why do people tell stories about riches that make the owner sick?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Lid%C3%A9rc"
+  ],
+  "korrekturen": "Entwurf nennt »a fiery hen, a lover or a household fiend«. Die Quelle kennt drei Formen: Wunderhühnchen (aus dem Ei einer schwarzen Henne), winziges Teufelchen und nächtlicher Feuergeist. Die Liebhaber-Form (Incubus/Succubus-Art) wurde wie gefordert weggelassen und als »Nachtgeist, der Menschen im Schlaf quält« umschrieben.",
+  "fsk": 12,
+  "fsk_grund": "Albtraum- und Seelenhandel-Motive (Gruselthema), ohne Gewaltdetails.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Aus welchem Ei schlüpft das Wunderhühnchen des Lidérc?",
+     "en": "From which egg does the lidérc's miracle chick hatch?"
+    },
+    "antworten": {
+     "de": [
+      "Aus dem ersten Ei einer schwarzen Henne",
+      "Aus dem letzten Ei einer weißen Henne",
+      "Aus einem Gänseei im Schnee"
+     ],
+     "en": [
+      "From the first egg of a black hen",
+      "From the last egg of a white hen",
+      "From a goose egg in the snow"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie wird man das Wunderhühnchen laut Wiki wieder los?",
+     "en": "How do you get rid of the miracle chick, according to the wiki?"
+    },
+    "antworten": {
+     "de": [
+      "Man gibt ihm eine unmögliche Aufgabe, etwa Sand mit einem Seil zu tragen",
+      "Man läutet eine Glocke",
+      "Man gibt ihm Gold zurück"
+     ],
+     "en": [
+      "You give it an impossible task, such as carrying sand with a rope",
+      "You ring a bell",
+      "You give the gold back"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Bauer sagt, ein kleines Huhn habe sein ganzes Gold herbeigeschafft, und seitdem sei er blass und müde.",
+   "en": "A farmer says a little chick brought him all his gold, and since then he has been pale and tired."
+  },
+  "gruss": {
+   "de": "Glaub nicht, was du siehst. Ich war eben noch ein Küken. Jetzt bin ich ein Feuer.",
+   "en": "Do not believe what you see. A moment ago I was a chick. Now I am a flame."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "gwrach-y-rhibyn": {
+  "name": {
+   "de": "Gwrach y Rhibyn",
+   "en": "Gwrach y Rhibyn"
+  },
+  "hintergrund": {
+   "de": "Geflügelte Hexe des Nebels aus Wales: Sie wehklagt Namen an Fenstern und Bächen. Ihr Ruf gilt als Vorzeichen.",
+   "en": "The winged hag of the mist from Wales: she wails names at windows and streams. Her cry is seen as an omen."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Gwrach y Rhibyn, »Hexe des Nebels«, ist ein Geist aus der walisischen Volkskunde: eine hässliche, geflügelte Alte.",
+    "origin_and_history": "Man kennt sie aus walisischen Sagen, die unter anderem Elias Owen und Wirt Sikes (»British Goblins«, 1880) gesammelt haben. Manche vermuten, sie sei einst eine Wassergöttin gewesen.",
+    "stories_and_traits": "Sie hat Flügel wie dünnes Leder und lange schwarze Zähne. Sie wehklagt Namen, oft »Fy ngŵr«, »mein Mann«, an Fenstern, an Bächen und an Wegkreuzungen. Sie wird oft mit dem Geist Cyhyraeth verwechselt, einer Stimme ohne Körper, die man vor einem Todesfall hört. Beide ähneln der irischen Banshee.",
+    "today": "Sie lebt vor allem in Sammlungen walisischer Sagen weiter und gilt heute als Gruselfigur der Folklore.",
+    "think_about_it": "Warum erzählten Menschen von Geistern, die ein Unglück schon vorher ankündigen?"
+   },
+   "en": {
+    "summary": "Gwrach y Rhibyn, the »hag of the mist«, is a spirit from Welsh folklore: an ugly, winged old woman.",
+    "origin_and_history": "She is known from Welsh legends collected by, among others, Elias Owen and Wirt Sikes (»British Goblins«, 1880). Some guess she was once a water goddess.",
+    "stories_and_traits": "She has wings like thin leather and long black teeth. She wails names, often »Fy ngŵr«, »my husband«, at windows, at streams and at crossroads. She is often confused with the spirit Cyhyraeth, a voice without a body that people hear before a death. Both resemble the Irish banshee.",
+    "today": "She lives on mostly in collections of Welsh legends and is now a spooky figure of folklore.",
+    "think_about_it": "Why did people tell of spirits that announce misfortune before it happens?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Gwrach_y_Rhibyn"
+  ],
+  "korrekturen": "Die abgerufene Seite war der Artikel zur Cyhyraeth, in dem Gwrach y Rhibyn nur als verwandte Gestalt beschrieben ist. Entwurf »shrieks the name of someone about to die«: belegt ist, dass sie Namen wehklagt; dass ihr Ruf einen Tod ankündigt, wird dort vor allem für die Cyhyraeth gesagt, das Todesvorzeichen ist daher als »gilt als« formuliert. »Banshee-Gegenstück« ist belegt für die Cyhyraeth, nicht eindeutig für die Gwrach. Quelle dünn.",
+  "fsk": 12,
+  "fsk_grund": "Gruselfigur und Todesvorzeichen. Entwurf hatte keine Einstufung.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet »Gwrach y Rhibyn«?",
+     "en": "What does »Gwrach y Rhibyn« mean?"
+    },
+    "antworten": {
+     "de": [
+      "Hexe des Nebels",
+      "Hexe der Nacht",
+      "Hexe des Moores"
+     ],
+     "en": [
+      "Hag of the mist",
+      "Hag of the night",
+      "Hag of the bog"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Mit welchem Geist wird sie oft verwechselt?",
+     "en": "Which spirit is she often confused with?"
+    },
+    "antworten": {
+     "de": [
+      "Cyhyraeth",
+      "Pwca",
+      "Bwbach"
+     ],
+     "en": [
+      "Cyhyraeth",
+      "Pwca",
+      "Bwbach"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Bach hat eine Frau mit Flügeln einen Namen gerufen, und am nächsten Morgen sprach das ganze Dorf davon.",
+   "en": "A woman with wings called out a name by the stream, and the next morning the whole village talked about it."
+  },
+  "gruss": {
+   "de": "Hörst du mich rufen? Ich rufe nur Namen, wenn der Nebel kommt.",
+   "en": "Do you hear me calling? I only call out names when the mist comes in."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "coca": {
+  "name": {
+   "de": "Coca",
+   "en": "Coca"
+  },
+  "hintergrund": {
+   "de": "Drache aus Portugal und Galicien: Bei Fronleichnams-Festen kämpft er gegen den heiligen Georg.",
+   "en": "A dragon from Portugal and Galicia: at Corpus Christi festivals he fights Saint George."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Coca ist ein Drache aus Portugal und Galicien. Sie tritt bei Festen zu Fronleichnam auf und kämpft gegen den heiligen Georg.",
+    "origin_and_history": "In Redondela in Galicien feiert man die Coca seit 1482. Damals wurde der Fronleichnamsdonnerstag im Bistum Tui zum Feiertag. Stadt und Zünfte stifteten Bilder, Tänze und Aufführungen. Bis heute geblieben ist der Kampf zwischen dem heiligen Georg und dem Drachen.",
+    "stories_and_traits": "In Redondela erzählt die Legende von einem Drachen, der im Wasser um die Insel San Simón lebte und junge Mädchen raubte. Am Fronleichnamstag flieht er vor der Jungfrau »A Gabacha«. In Monção in Nordportugal ist die Coca ein grüner Drache mit beweglichem Kopf, offenem Maul und Rauch aus den Ohren. Etwa sechs Gemeindearbeiter schieben ihn. Der heilige Georg reitet auf einem weißen Pferd. Glaubt man dem Volksglauben, bringt sein Sieg ein gutes Erntejahr.",
+    "today": "Die Coca ist das Wahrzeichen von Monção. Das Fest und der Kampf locken jedes Jahr viele Besucher an. In Redondela folgt auf den Umzug ein Schwerttanz.",
+    "think_about_it": "Warum feiern Menschen jedes Jahr den Sieg des Guten über einen Drachen, obwohl der Ausgang feststeht?"
+   },
+   "en": {
+    "summary": "The Coca is a dragon from Portugal and Galicia. She appears at Corpus Christi festivals and fights Saint George.",
+    "origin_and_history": "In Redondela in Galicia the Coca has been celebrated since 1482. That year Corpus Christi Thursday became a holiday in the diocese of Tui. The town and its guilds contributed images, dances and performances. What has survived to this day is the fight between Saint George and the dragon.",
+    "stories_and_traits": "In Redondela a legend tells of a dragon that lived in the waters around the island of San Simón and carried off young girls. On Corpus Christi day it flees from the Virgin »A Gabacha«. In Monção in northern Portugal the Coca is a green dragon with a movable head, open jaws and smoke from its ears. About six municipal workers push it. Saint George rides a white horse. According to folk belief, his victory brings a good harvest year.",
+    "today": "The Coca is the emblem of Monção. The festival and the fight draw many visitors every year. In Redondela the parade is followed by a sword dance.",
+    "think_about_it": "Why do people celebrate the victory of good over a dragon every year, even though the outcome is fixed?"
+   }
+  },
+  "quellen": [
+   "https://turismoriasbaixas.com/en/descubre/rias-baixas-culture/experience-our-festivities/coca-festival",
+   "https://www.rtp.pt/noticias/pais/s-jorge-e-o-dragao-coca-combatem-quinta-feira-para-se-saber-da-sorte-das-colheitas_n45410"
+  ],
+  "korrekturen": "Entwurf stimmt im Kern (Drache beim Festumzug in Monção). Ergänzt: Fronleichnam, Kampf gegen den heiligen Georg, Erntevorzeichen (Quelle: RTP), galicisches Gegenstück in Redondela mit Legende seit 1482 (Quelle: Turismo Rías Baixas). Die Coca ist eine Festfigur, kein verehrtes Wesen. Ihre Herkunft in Monção ist in den gelesenen Seiten nicht erklärt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet in Monção ein Sieg des heiligen Georg über die Coca laut Volksglauben?",
+     "en": "In Monção, what does Saint George's victory over the Coca mean according to folk belief?"
+    },
+    "antworten": {
+     "de": [
+      "Ein gutes Erntejahr",
+      "Einen langen Winter",
+      "Viel Regen im Sommer"
+     ],
+     "en": [
+      "A good harvest year",
+      "A long winter",
+      "A lot of rain in summer"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Seit welchem Jahr gibt es die Coca laut Legende in Redondela?",
+     "en": "Since which year does the legend say the Coca has existed in Redondela?"
+    },
+    "antworten": {
+     "de": [
+      "1482",
+      "1282",
+      "1682"
+     ],
+     "en": [
+      "1482",
+      "1282",
+      "1682"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Zum Fest schieben sie einen grünen Drachen durch die Straßen, und das ganze Dorf wettet, wer gewinnt.",
+   "en": "At the festival they push a green dragon through the streets, and the whole village bets on who will win."
+  },
+  "gruss": {
+   "de": "Roaaar! Keine Angst, ich spucke nur Rauch. Und ich verliere immer gegen den Mann auf dem Pferd.",
+   "en": "Roaaar! Do not be afraid, I only breathe smoke. And I always lose against the man on the horse."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was wird nass, während es trocknet?",
+    "en": "What gets wet while it dries?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Handtuch",
+     "Eine Wäscheleine",
+     "Ein Regenmantel"
+    ],
+    "en": [
+     "A towel",
+     "A clothesline",
+     "A raincoat"
+    ]
+   },
+   "geloest": {
+    "de": "Genau, ein Handtuch! Ich bräuchte eins, so viel Rauch, wie ich schwitze.",
+    "en": "Exactly, a towel! I could use one, with all the smoke I sweat out."
+   },
+   "falsch": {
+    "de": "Nein. Es hängt im Bad und wird bei jedem Abtrocknen nass.",
+    "en": "No. It hangs in the bathroom and gets wet every time you dry yourself."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "kobold": {
+  "name": {
+   "de": "Kobold",
+   "en": "Kobold"
+  },
+  "hintergrund": {
+   "de": "Deutscher Hausgeist: schützt das Haus, neckt gern und freut sich über eine Schüssel Milch.",
+   "en": "A German house spirit: guards the house, loves to tease and enjoys a bowl of milk."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Kobold ist ein Hausgeist aus dem deutschen Volksglauben. Er schützt das Haus, neckt die Bewohner aber gern.",
+    "origin_and_history": "Das Wort kommt vom mittelhochdeutschen »kobolt«. Es setzt sich wohl aus »Kobe« (Hütte, Stall) und »hold« oder »walten« zusammen, also etwa »Hüter des Hauses«. Das Metall Kobalt ist nach dem Kobold benannt. Altenglisch hießen solche Wesen »cofgodas«, »Zimmergötter«; sie sind mit dem slawischen Domovoi verwandt.",
+    "stories_and_traits": "Ein Kobold gehört meist zu einem Haus oder einer Familie. Er neckt, zum Beispiel mit einer Feder auf der Nase eines Schlafenden, richtet aber keinen echten Schaden an. Im Erzgebirge erscheint er tagsüber als schwarze Katze und nachts als drachenähnliches Wesen aus dem Schornstein und bringt Geld. Man stellte ihm eine Schüssel Milch hin. Der Kobold auf Schiffen heißt Klabautermann.",
+    "today": "Koboldfiguren kennt man aus Pumuckl, aus Fantasy-Büchern und aus Rollenspielen. Dort sind sie oft kleine Schelme oder Höhlenbewohner.",
+    "think_about_it": "Warum erzählte man Geschichten von Hausgeistern, die necken, aber nicht schaden?"
+   },
+   "en": {
+    "summary": "The kobold is a house spirit from German folk belief. He guards the house but likes to tease its people.",
+    "origin_and_history": "The word comes from Middle High German »kobolt«. It probably combines »Kobe« (hut, stall) with »hold« or »walten«, so roughly »keeper of the house«. The metal cobalt is named after the kobold. In Old English such beings were called »cofgodas«, »room gods«; they are related to the Slavic domovoi.",
+    "stories_and_traits": "A kobold usually belongs to one house or family. He teases, for example with a feather on a sleeper's nose, but does no real harm. In the Erzgebirge he appears by day as a black cat and by night as a dragon-like creature from the chimney, bringing money. People put out a bowl of milk for him. The kobold on ships is called Klabautermann.",
+    "today": "Kobold figures are known from Pumuckl, from fantasy books and from role-playing games. There they are often small tricksters or cave dwellers.",
+    "think_about_it": "Why did people tell stories about house spirits that tease but do not harm?"
+   }
+  },
+  "quellen": [
+   "https://de.wikipedia.org/wiki/Kobold"
+  ],
+  "korrekturen": "Entwurf »household or mine spirit«: der Bergwerks-Kobold steht in der gelesenen Quelle nicht (dort nur in der Videospiel-Rubrik), daher nicht als Volksglaube übernommen. »Cobalt und Goblin«: Kobalt leitet sich vom Kobold ab (belegt); der Goblin ist das französische Gegenstück. Der Kobold ist nicht immer hilfsbereit wie die Heinzelmännchen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Als was erscheint der Kobold im Erzgebirge tagsüber?",
+     "en": "As what does the kobold appear by day in the Erzgebirge?"
+    },
+    "antworten": {
+     "de": [
+      "Als schwarze Katze",
+      "Als weißer Hund",
+      "Als Rabe"
+     ],
+     "en": [
+      "As a black cat",
+      "As a white dog",
+      "As a raven"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie heißt der Kobold auf Schiffen?",
+     "en": "What is the kobold on ships called?"
+    },
+    "antworten": {
+     "de": [
+      "Klabautermann",
+      "Wassermann",
+      "Seeteufel"
+     ],
+     "en": [
+      "Klabautermann",
+      "Merman",
+      "Sea devil"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In der Backstube fällt nachts manchmal eine Feder auf die Nase des Bäckers, und er niest sich wach.",
+   "en": "In the bakery a feather sometimes lands on the baker's nose at night, and he sneezes himself awake."
+  },
+  "gruss": {
+   "de": "Ha, erwischt! Ich wollte dir gerade ein Federchen auf die Nase legen.",
+   "en": "Ha, caught! I was just about to put a little feather on your nose."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Es gehört dir, aber andere benutzen es öfter als du. Was ist es?",
+    "en": "It belongs to you, but other people use it more often than you do. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Name",
+     "Dein Schatten",
+     "Dein Fahrrad"
+    ],
+    "en": [
+     "Your name",
+     "Your shadow",
+     "Your bicycle"
+    ]
+   },
+   "geloest": {
+    "de": "Dein Name, richtig! Meinen kennt jedes Kind, aber benutzt hat ihn bei mir noch keiner.",
+    "en": "Your name, correct! Every child knows mine, but nobody ever uses it around me."
+   },
+   "falsch": {
+    "de": "Nein, nein. Denk an etwas, das andere ständig rufen.",
+    "en": "No, no. Think of something other people keep calling out."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "milch",
+   "bitte": {
+    "de": "Ein Kobold ohne Milch ist ein trauriger Kobold. Stell mir eine Kanne Milch hin, dann beschütze ich dein Haus.",
+    "en": "A kobold without milk is a sad kobold. Put out a jug of milk and I will guard your house."
+   },
+   "dank": {
+    "de": "Mmh, frische Milch! Dein Haus ist bei mir in guten Händen.",
+    "en": "Mmm, fresh milk! Your house is in good hands with me."
+   }
+  },
+  "gespraech": null
+ },
+ "polevik": {
+  "name": {
+   "de": "Polevik",
+   "en": "Polevik"
+  },
+  "hintergrund": {
+   "de": "Slawischer Feldgeist mit Gras statt Haar. Er führt Reisende vom Weg ab und erscheint mittags oder abends.",
+   "en": "A Slavic field spirit with grass for hair. He leads travellers astray and appears at noon or at sunset."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Polevik (»Feldgeist«) ist ein Feldgeist aus der slawischen Mythologie. Er soll Reisende in die Irre führen.",
+    "origin_and_history": "Der Polevik stammt aus dem Volksglauben der slawischen Völker, besonders aus Russland. Er gehört zu den Geistern, die für einen bestimmten Ort zuständig sind, hier das Feld. Schriftliche Quellen dazu sind knapp.",
+    "stories_and_traits": "Er sieht seltsam aus: Seine Augen haben verschiedene Farben, und statt Haaren wächst Gras auf dem Kopf, manchmal grünes. Er erscheint mittags oder bei Sonnenuntergang, ganz in Schwarz oder ganz in Weiß. Er führt Reisende vom Weg ab und kann krank machen. Um ihn zu besänftigen, legte man heimlich Gaben wie Eier in einen Graben. Eine Verwandte ist die Poludniza, die »Frau Mittag«, eine große schöne Frau in Weiß, die Arbeitenden am Mittag an den Haaren zieht.",
+    "today": "Heute lebt der Polevik vor allem in Sammlungen slawischer Sagen und in Fantasy-Spielen weiter.",
+    "think_about_it": "Warum sind Geschichten von Mittagsgeistern vielleicht auch eine Warnung, bei Hitze nicht zu lange auf dem Feld zu bleiben?"
+   },
+   "en": {
+    "summary": "The polevik (»field spirit«) is a field spirit from Slavic mythology. He is said to lead travellers astray.",
+    "origin_and_history": "The polevik comes from the folk belief of the Slavic peoples, especially Russia. He belongs to the spirits responsible for one particular place, here the field. Written sources about him are scarce.",
+    "stories_and_traits": "He looks strange: his eyes have different colors, and instead of hair, grass grows on his head, sometimes green. He appears at noon or at sunset, dressed all in black or all in white. He leads travellers off the path and can make people ill. To calm him, people secretly left gifts such as eggs in a ditch. A relative is the poludnitsa, »Lady Midday«, a tall beautiful woman in white who pulls the hair of people working at noon.",
+    "today": "Today the polevik lives on mostly in collections of Slavic legends and in fantasy games.",
+    "think_about_it": "Why might stories about midday spirits also be a warning not to stay too long in the field in the heat?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Polevik"
+  ],
+  "korrekturen": "Entwurf: »Often read as a way to enforce rest at midday or on holy days« ist in der gelesenen Quelle nicht belegt; die Deutung steht nur als Denkfrage im Text. »Confuse or punish those who sleep or work at wrong times«: belegt ist das Irreführen von Reisenden und Krankmachen; »bei der Arbeit einschlafen« wurde abgeschwächt. Die Quelle ist kurz, Herkunft und Namensdeutung blieben ungeprüft. Tieropfer (Hahn, Kröte, Krähe) wurden im Text weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was wächst dem Polevik laut Wiki statt Haaren auf dem Kopf?",
+     "en": "According to the wiki, what grows on the polevik's head instead of hair?"
+    },
+    "antworten": {
+     "de": [
+      "Gras",
+      "Stroh",
+      "Moos"
+     ],
+     "en": [
+      "Grass",
+      "Straw",
+      "Moss"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wann erscheint der Polevik?",
+     "en": "When does the polevik appear?"
+    },
+    "antworten": {
+     "de": [
+      "Mittags oder bei Sonnenuntergang",
+      "Nur bei Vollmond",
+      "Im Morgengrauen"
+     ],
+     "en": [
+      "At noon or at sunset",
+      "Only at full moon",
+      "At dawn"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Bauer ging am Mittag aufs Feld und fand abends nicht mehr heim, obwohl er den Weg seit Jahren kannte.",
+   "en": "A farmer went into the field at noon and could not find his way home by evening, though he had known the path for years."
+  },
+  "gruss": {
+   "de": "Schau nicht so auf mein grünes Haar. Du bist hier auf meinem Feld.",
+   "en": "Do not stare at my green hair. You are standing in my field."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe eine Wurzel, die nach oben wächst, und im Sommer bin ich verschwunden. Was bin ich?",
+    "en": "I have a root that grows upwards, and in summer I am gone. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Eiszapfen",
+     "Ein Pilz",
+     "Ein Rettich"
+    ],
+    "en": [
+     "An icicle",
+     "A mushroom",
+     "A radish"
+    ]
+   },
+   "geloest": {
+    "de": "Ein Eiszapfen! Das weiß ich vom Winterfeld, wenn kein Gras mehr auf meinem Kopf wächst.",
+    "en": "An icicle! I know that from the winter field, when no grass grows on my head."
+   },
+   "falsch": {
+    "de": "Nein. Denk an Winter, Dach und Tropfen.",
+    "en": "No. Think of winter, roof and drops."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "ali": {
+  "name": {
+   "de": "Ali (Al)",
+   "en": "Ali (Al)"
+  },
+  "hintergrund": {
+   "de": "Geburtsdämon aus dem Kaukasus und Iran: bedroht Mütter und Neugeborene. Schutz bieten Eisen, Zwiebeln und Gebete.",
+   "en": "A childbirth demon from the Caucasus and Iran: threatens mothers and newborns. Iron, onions and prayers protect."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ali (armenisch Al, persisch Āl) ist ein Geburtsdämon aus der Volkserzählung des Kaukasus, Armeniens, Irans und Zentralasiens.",
+    "origin_and_history": "Der Name ist je nach Sprache verschieden: georgisch Ali, armenisch Al oder Alk, persisch Āl. In europäischen Büchern taucht sie erst Mitte des 19. Jahrhunderts auf. Eine Erzählung sagt, Gott habe eine Al als erste Gefährtin Adams geschaffen. Adam, aus Erde gemacht, passte aber nicht zu ihrer feurigen Natur, und so wurde sie zur Feindin von Eva und deren Töchtern.",
+    "stories_and_traits": "In armenischen Erzählungen gibt es männliche und weibliche Als mit Nasen aus Ton und feurigen Augen. Im Iran ist sie eine dünne, knochige Alte mit Tonnase und einem Korb auf der Schulter. Sie bedroht Schwangere, Frauen bei der Geburt und Neugeborene in den ersten vierzig Tagen. Sie versucht, die nächste Wasserstelle zu erreichen. Als Schutz galten Gebete, Eisen, Zwiebeln und Knoblauch.",
+    "today": "In manchen Gegenden wird noch von ihr erzählt. Man kann sie als Ausdruck der großen Sorge verstehen, die Geburten früher mit sich brachten.",
+    "think_about_it": "Wie haben Menschen früher versucht, mit Angst vor Krankheit und Gefahr bei der Geburt umzugehen?"
+   },
+   "en": {
+    "summary": "Ali (Armenian Al, Persian Āl) is a childbirth demon from the folklore of the Caucasus, Armenia, Iran and Central Asia.",
+    "origin_and_history": "The name differs by language: Georgian Ali, Armenian Al or Alk, Persian Āl. She appears in European books only in the mid-19th century. One tale says God made an Al as Adam's first companion. But Adam, made of earth, did not suit her fiery nature, so she became the enemy of Eve and her daughters.",
+    "stories_and_traits": "In Armenian tales there are male and female Als with noses of clay and fiery eyes. In Iran she is a thin, bony old woman with a clay nose and a basket on her shoulder. She threatens pregnant women, women giving birth and newborns in their first forty days. She tries to reach the nearest source of water. Prayers, iron, onions and garlic were used as protection.",
+    "today": "In some places she is still talked about. She can be understood as an expression of the great worry that childbirth brought in the past.",
+    "think_about_it": "How did people in the past try to cope with fear of illness and danger at birth?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Al_(folklore)"
+  ],
+  "korrekturen": "Entwurf: »Female spirit« — armenische Als sind männlich und weiblich. »Similar to Turkic albasty« steht in der gelesenen Quelle nicht (unbelegt, weggelassen). Die georgische Ali ist eine von mehreren Namensformen derselben Wesensklasse. Grausame Einzelheiten (Raub von Organen) wurden bewusst weggelassen. Georgische Einzelquellen blieben ungelesen.",
+  "fsk": 12,
+  "fsk_grund": "Thema Geburtsgefahr und Dämon, ohne Details.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was gilt laut Wiki als Schutz gegen die Al?",
+     "en": "What counts as protection against the Al, according to the wiki?"
+    },
+    "antworten": {
+     "de": [
+      "Gebete, Eisen, Zwiebeln und Knoblauch",
+      "Silber, Salz und Rosmarin",
+      "Rote Bänder und Glocken"
+     ],
+     "en": [
+      "Prayers, iron, onions and garlic",
+      "Silver, salt and rosemary",
+      "Red ribbons and bells"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie sieht die Al im Iran aus?",
+     "en": "What does the Al look like in Iran?"
+    },
+    "antworten": {
+     "de": [
+      "Eine dünne, knochige Alte mit Tonnase und Korb",
+      "Ein dicker Mann mit Feuerbart",
+      "Ein Mädchen mit Flügeln"
+     ],
+     "en": [
+      "A thin, bony old woman with a clay nose and a basket",
+      "A fat man with a fiery beard",
+      "A girl with wings"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Alte Frauen im Dorf binden Zwiebeln ans Fenster, wenn ein Kind erwartet wird, und sagen nicht, warum.",
+   "en": "Old women in the village hang onions at the window when a baby is due, and will not say why."
+  },
+  "gruss": {
+   "de": "Ich habe Hunger nach Ruhe. Wo ist das Wasser hier?",
+   "en": "I hunger for quiet. Where is the water around here?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "mamo": {
+  "name": {
+   "de": "Mamo",
+   "en": "Mamo"
+  },
+  "hintergrund": {
+   "de": "Zornige weibliche Wesen im tibetischen Buddhismus: Sie tragen Krankheiten, gehören aber zum Gefolge der Schützerinnen.",
+   "en": "Wrathful female beings in Tibetan Buddhism: they carry disease, but belong to the retinue of the protectresses."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Mamo (tibetisch »ma mo«) sind eine große Gruppe zorniger weiblicher Wesen im tibetischen Buddhismus. Sie werden mit Krankheiten in Verbindung gebracht.",
+    "origin_and_history": "Man sagt, sie seien älter als der Buddhismus. Ihr Sanskrit-Name ist »mātṛkā«. Sie gehören zum Gefolge der Ekadzati und bilden das Gefolge der großen Schutzgöttinnen der Lehre.",
+    "stories_and_traits": "Sie werden als schwarze Göttinnen dargestellt, die Naturkräfte verkörpern. Diese Kräfte werden zerstörerisch, wenn man sie stört. Man sagt, sie reagierten auf falsches Verhalten und auf die Zerstörung der Umwelt mit Hindernissen und Krankheiten, und sie tragen Säcke voller Krankheitskeime. Es gibt drei Arten: Mamo der Weisheit, Mamo mit besonderem Karma und weltliche Mamo.",
+    "today": "Wie die Mamo gedeutet und angerufen werden, hängt von der Schule und der Gemeinschaft ab. Für viele Tibeterinnen und Tibeter gehören sie zu einer lebendigen Religion und verdienen Respekt.",
+    "think_about_it": "Was kann die Vorstellung bedeuten, dass die Natur auf Missbrauch mit Krankheit antwortet?"
+   },
+   "en": {
+    "summary": "The mamo (Tibetan »ma mo«) are a large group of wrathful female beings in Tibetan Buddhism. They are linked with disease.",
+    "origin_and_history": "They are said to be older than Buddhism. Their Sanskrit name is »mātṛkā«. They belong to the entourage of Ekadzati and form the retinue of the great Dharma protectresses.",
+    "stories_and_traits": "They are shown as black goddesses who embody forces of nature. These forces turn destructive when disturbed. They are said to answer wrong behavior and the misuse of the environment with obstacles and disease, and to carry bags full of disease germs. There are three kinds: mamo of wisdom, mamo with special karma, and worldly mamo.",
+    "today": "How the mamo are understood and invoked depends on the school and the community. For many Tibetans they belong to a living religion and deserve respect.",
+    "think_about_it": "What can the idea mean that nature answers misuse with illness?"
+   }
+  },
+  "quellen": [
+   "https://www.tibetanbuddhistencyclopedia.com/en/wiki/Ma_mo"
+  ],
+  "korrekturen": "Begegnung geändert: duel -> riddle, weil die Mamo Gestalten einer heute gelebten Religion sind. Entwurf »tied to epidemics, some turned into Buddhist protectors«: belegt ist die Verbindung zu Krankheit und das Gefolge der Schutzgöttinnen; wie die Mamo gezähmt oder bekehrt wurden (z. B. durch Padmasambhava), steht in der gelesenen Quelle nicht, daher nicht im Text. Es wurde nur ein kurzer Lexikoneintrag gelesen; Ritualpraxis und Schulunterschiede bleiben ungeprüft.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was tragen die Mamo der Überlieferung nach bei sich?",
+     "en": "According to tradition, what do the mamo carry with them?"
+    },
+    "antworten": {
+     "de": [
+      "Säcke voller Krankheitskeime",
+      "Körbe voller Getreide",
+      "Netze voller Fische"
+     ],
+     "en": [
+      "Bags full of disease germs",
+      "Baskets full of grain",
+      "Nets full of fish"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie viele Arten von Mamo unterscheidet die Wiki-Seite?",
+     "en": "How many kinds of mamo does the wiki page tell apart?"
+    },
+    "antworten": {
+     "de": [
+      "Drei",
+      "Zwei",
+      "Vier"
+     ],
+     "en": [
+      "Three",
+      "Two",
+      "Four"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Bergdorf sagt man, wer den Bach verschmutzt, den holt bald das Fieber, und es sei nicht der Zufall.",
+   "en": "In the mountain village they say that whoever fouls the stream will soon catch a fever, and that it is no accident."
+  },
+  "gruss": {
+   "de": "Ich bin nicht aus Zorn gekommen. Doch sag mir, wie behandelst du die Welt um dich?",
+   "en": "I have not come out of anger. But tell me, how do you treat the world around you?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr davon da ist, desto weniger siehst du. Was ist es?",
+    "en": "The more of it there is, the less you see. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Dunkelheit",
+     "Nebel im Tal",
+     "Rauch"
+    ],
+    "en": [
+     "Darkness",
+     "Mist in the valley",
+     "Smoke"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, die Dunkelheit. Wer sie versteht, hat vor ihr weniger Angst.",
+    "en": "Correct, darkness. Whoever understands it is less afraid of it."
+   },
+   "falsch": {
+    "de": "Nicht ganz. Denk an etwas, das jede Nacht kommt.",
+    "en": "Not quite. Think of something that comes every night."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "karakasa-obake": {
+  "name": {
+   "de": "Karakasa-obake",
+   "en": "Karakasa-obake"
+  },
+  "hintergrund": {
+   "de": "Japanischer Regenschirm-Geist mit einem Auge und einem Bein. Er leckt Leute mit riesiger Zunge ab, aber nur zum Spaß.",
+   "en": "A Japanese umbrella spirit with one eye and one leg. It licks people with a huge tongue, but only for fun."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Karakasa-obake (auch Kasa-obake) ist ein Yōkai aus Japan: ein Regenschirm mit einem Auge, der auf einem Bein hüpft.",
+    "origin_and_history": "Eine Bildrolle aus der Muromachi-Zeit zeigt noch eine menschliche Gestalt mit einem Schirm auf dem Kopf. Die einäugige, einbeinige Form gibt es erst seit der Edo-Zeit, zum Beispiel auf Spielkarten und in einem Brettspiel. Manche Bücher zählen ihn zu den Tsukumogami, Gegenständen, die nach etwa 100 Jahren zum Geist werden. Alte Texte bestätigen das aber nicht. Eine Theorie sagt, Erzähler haben ihn für Gruselabende erfunden.",
+    "stories_and_traits": "Er hüpft auf einem Bein, manche Bilder geben ihm zwei Arme oder zwei Augen. Er schleicht sich an Menschen heran und leckt sie mit seiner riesigen Zunge ab. Das erschreckt, tut aber nicht weh. Er ist eher ein Spaßvogel als ein böser Geist.",
+    "today": "Nach dem Zweiten Weltkrieg wurde er zu einem der bekanntesten Spukwesen und kommt oft in Anime, Manga und Filmen vor.",
+    "think_about_it": "Warum sind Geschichten über Spukgeister, die niemanden verletzen, bei Kindern so beliebt?"
+   },
+   "en": {
+    "summary": "Karakasa-obake (also kasa-obake) is a yōkai from Japan: an umbrella with one eye that hops on one leg.",
+    "origin_and_history": "A scroll from the Muromachi period still shows a human figure with an umbrella on its head. The one-eyed, one-legged form exists only since the Edo period, for example on playing cards and in a board game. Some books count it among the tsukumogami, objects that become spirits after about 100 years. But old texts do not confirm that. One theory says storytellers invented it for ghost-story evenings.",
+    "stories_and_traits": "It hops on one leg, and some pictures give it two arms or two eyes. It sneaks up on people and licks them with its huge tongue. That startles but does not hurt. It is more of a joker than an evil spirit.",
+    "today": "After the Second World War it became one of the best-known spooks and often appears in anime, manga and films.",
+    "think_about_it": "Why are stories about spooks that hurt nobody so popular with children?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Kasa-obake"
+  ],
+  "korrekturen": "Entwurf: »the best-known tsukumogami« — die Einordnung als Tsukumogami ist unsicher: die Quelle sagt, alte Texte bestätigen sie nicht. Dazu kommt: keine Augenzeugenberichte und keine Volkserzählungen, vermutlich eine Erfindung von Geschichtenerzählern der Edo-Zeit. »Best-known« ist nur für die Zeit nach dem Zweiten Weltkrieg belegt (Spukfigur in Anime und Filmen).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Womit erschreckt der Karakasa-obake die Menschen?",
+     "en": "How does the karakasa-obake startle people?"
+    },
+    "antworten": {
+     "de": [
+      "Er leckt sie mit einer riesigen Zunge ab",
+      "Er heult laut",
+      "Er spritzt Wasser"
+     ],
+     "en": [
+      "It licks them with a huge tongue",
+      "It howls loudly",
+      "It squirts water"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Seit wann gibt es die einäugige, einbeinige Form auf Bildern?",
+     "en": "Since when has the one-eyed, one-legged form appeared in pictures?"
+    },
+    "antworten": {
+     "de": [
+      "Seit der Edo-Zeit",
+      "Seit der Muromachi-Zeit",
+      "Seit der Meiji-Zeit"
+     ],
+     "en": [
+      "Since the Edo period",
+      "Since the Muromachi period",
+      "Since the Meiji period"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf dem Heimweg im Regen hüpft manchmal ein alter Schirm hinter einem her, und dann leckt etwas über den Nacken.",
+   "en": "On the way home in the rain an old umbrella sometimes hops after you, and then something licks the back of your neck."
+  },
+  "gruss": {
+   "de": "Buh! Ich bin nur ein alter Schirm. Aber hüpf mal eine Stunde auf einem Bein!",
+   "en": "Boo! I am only an old umbrella. But try hopping for an hour on one leg!"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe Rippen, aber keine Knochen. Wenn es regnet, öffne ich mich. Was bin ich?",
+    "en": "I have ribs but no bones. When it rains, I open up. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Regenschirm",
+     "Ein Fächer",
+     "Ein Zelt"
+    ],
+    "en": [
+     "An umbrella",
+     "A fan",
+     "A tent"
+    ]
+   },
+   "geloest": {
+    "de": "Hihi, richtig! Das war leicht für mich, ich bin selbst einer.",
+    "en": "Hehe, correct! That was easy for me, I am one myself."
+   },
+   "falsch": {
+    "de": "Falsch! Denk daran, was man bei Regen über den Kopf hält.",
+    "en": "Wrong! Think of what you hold over your head when it rains."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "nurarihyon": {
+  "name": {
+   "de": "Nurarihyon",
+   "en": "Nurarihyon"
+  },
+  "hintergrund": {
+   "de": "Glitschiger Yōkai aus Edo-zeitlichen Bildrollen. Die Rolle als Hausherr der Yōkai ist erst modern.",
+   "en": "A slippery yōkai from Edo-period scrolls. His role as the yōkai chief is only modern."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Nurarihyon ist ein Yōkai aus Japan. Auf Bildrollen der Edo-Zeit ist er ein kahler alter Mann mit langgezogenem Kopf.",
+    "origin_and_history": "Der Name besteht aus »nurari« (entwischen) und »hyon« (aufschweben, mit dem Zeichen für Kürbis geschrieben). Bilder gibt es zum Beispiel im Hyakkai Zukan (1737) und im Hyakki Yagyō Emaki (1832). Toriyama Sekien malte einen, der in einer Sänfte hängt. Ohne erklärenden Text ist oft unklar, was er genau sein soll. In Edo-Schriften bedeutet das Wort auch »glitschig« oder »schwer zu greifen«.",
+    "stories_and_traits": "In Büchern des 20. Jahrhunderts schleicht er sich in Häuser, gibt sich als Hausherr aus und wird zum »Oberbefehlshaber der Yōkai«. Forscher finden dafür keine Grundlage im alten Volksglauben. Es geht auf eine Bildunterschrift von Morihiko Fujisawa von 1929 zurück. Mizuki Shigeru und Satō Arifumi verbreiteten die Vorstellung. In Okayama erzählt man von einem runden Meereswesen mit demselben Namen, in Akita von einem Hügel, auf dem sich Yōkai treffen.",
+    "today": "Durch Mizukis Anime »GeGeGe no Kitarō« (1985) wurde er als großer Gegenspieler bekannt. Das Bild des Anführers ist also viel jünger als der Name.",
+    "think_about_it": "Warum können sich Figuren aus alten Geschichten durch Bücher und Filme so stark verändern?"
+   },
+   "en": {
+    "summary": "Nurarihyon is a yōkai from Japan. On Edo-period scrolls he is a bald old man with an elongated head.",
+    "origin_and_history": "The name is made of »nurari« (to slip away) and »hyon« (to float up, written with the character for gourd). Pictures appear for example in the Hyakkai Zukan (1737) and the Hyakki Yagyō Emaki (1832). Toriyama Sekien drew one hanging from a palanquin. Without explanatory text it is often unclear what he is meant to be. In Edo writings the word also means »slippery« or »hard to pin down«.",
+    "stories_and_traits": "In books of the 20th century he sneaks into houses, poses as the master of the house and becomes the »supreme commander of the yōkai«. Researchers find no basis for this in old folk belief. It goes back to a caption by Morihiko Fujisawa from 1929. Mizuki Shigeru and Satō Arifumi spread the idea. In Okayama people tell of a round sea creature with the same name, in Akita of a hill where yōkai gather.",
+    "today": "Through Mizuki's anime »GeGeGe no Kitarō« (1985) he became known as the great opponent. So the picture of the leader is much younger than the name.",
+    "think_about_it": "Why can figures from old stories change so much through books and films?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Nurarihyon"
+  ],
+  "korrekturen": "Entwurf stimmt im Kern. Genauer: Die Rolle »Oberbefehlshaber der Yōkai, der in Häuser eindringt« fehlt im alten Volksglauben; die gelesene Quelle führt sie auf eine Bildunterschrift von 1929 (Fujisawa) und auf Bücher von Mizuki und Satō zurück. Die Entwurfsangabe »Mizukis Manga 1967 / Anime 1968« wurde nicht bestätigt; die Quelle nennt den Anime von 1985. Auch »Ende der Shōwa-Zeit« ist ungenau: Bücher der Shōwa- und Heisei-Zeit werden genannt. Nur Wikipedia wurde erneut gelesen; die anderen Quellen des Entwurfs (Hyakumonogatari.com, National Geographic) nicht.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie sieht Nurarihyon auf Bildrollen der Edo-Zeit aus?",
+     "en": "What does Nurarihyon look like on Edo-period scrolls?"
+    },
+    "antworten": {
+     "de": [
+      "Wie ein kahler alter Mann mit langgezogenem Kopf",
+      "Wie ein Riese mit Hörnern",
+      "Wie ein Fuchs im Kimono"
+     ],
+     "en": [
+      "Like a bald old man with an elongated head",
+      "Like a giant with horns",
+      "Like a fox in a kimono"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Woher kommt laut Forschern die Vorstellung, er sei der Oberbefehlshaber der Yōkai?",
+     "en": "According to researchers, where does the idea come from that he is the supreme commander of the yōkai?"
+    },
+    "antworten": {
+     "de": [
+      "Aus dem 20. Jahrhundert, nicht aus altem Volksglauben",
+      "Aus einem alten Tempel-Gesetz",
+      "Aus Märchen der Heian-Zeit"
+     ],
+     "en": [
+      "From the 20th century, not from old folk belief",
+      "From an old temple law",
+      "From tales of the Heian period"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Beim Teetrinken sitzt plötzlich ein alter Gast am Tisch, den keiner hereingelassen hat, und alle halten ihn für den Hausherrn.",
+   "en": "During tea a strange old guest suddenly sits at the table whom nobody let in, and everyone takes him for the master of the house."
+  },
+  "gruss": {
+   "de": "Ach, entschuldige, ich dachte, dies sei mein Haus. Ist es nicht egal, wem es gehört?",
+   "en": "Oh, forgive me, I thought this was my house. Does it matter who owns it?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ein Mann zeigt auf ein Bild und sagt: »Ich habe keine Geschwister, aber der Vater dieses Mannes ist der Sohn meines Vaters.« Wer ist auf dem Bild?",
+    "en": "A man points to a picture and says: »I have no brothers or sisters, but that man's father is my father's son.« Who is in the picture?"
+   },
+   "antworten": {
+    "de": [
+     "Sein eigener Sohn",
+     "Er selbst",
+     "Sein Vater"
+    ],
+    "en": [
+     "His own son",
+     "Himself",
+     "His father"
+    ]
+   },
+   "geloest": {
+    "de": "Ho ho, sein Sohn! Du bist flink im Kopf. Fast so glatt wie ich.",
+    "en": "Ho ho, his son! You are quick-witted. Almost as slippery as I am."
+   },
+   "falsch": {
+    "de": "Zu glatt gedacht! Der Sohn deines Vaters ohne Geschwister kannst nur du selbst sein.",
+    "en": "Too slippery! The son of your father, with no siblings, can only be you yourself."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "kerze",
+   "bitte": {
+    "de": "Hier im Haus ist es so dunkel, dass ich nicht einmal meine eigene Glatze sehe. Zünde mir eine Kerze an.",
+    "en": "It is so dark in this house that I cannot even see my own bald head. Light a candle for me."
+   },
+   "dank": {
+    "de": "Ah, schönes Licht. Jetzt kann ich besser entwischen, nein, ich meine bleiben!",
+    "en": "Ah, lovely light. Now I can slip away more easily, no, I mean stay!"
+   }
+  },
+  "gespraech": null
+ },
+ "mabui": {
+  "name": {
+   "de": "Mabui",
+   "en": "Mabui"
+  },
+  "hintergrund": {
+   "de": "Die Seele eines Menschen auf Okinawa. Nach einem Schreck kann sie sich lösen und wird in einem Ritual zurückgerufen.",
+   "en": "A person's soul in Okinawa. After a fright it can come loose and is called back in a ritual."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Mabui ist auf Okinawa und den Ryūkyū-Inseln der Wesenskern eines Menschen, ähnlich einer Seele. Sie kann sich nach einem Schreck vom Körper lösen.",
+    "origin_and_history": "Die Mabui gilt als unsterblich und für jeden Menschen einzigartig. Sie kann durch Berührung weitergegeben werden, und auch ein Bild kann sie tragen. Bei Kindern sitzt sie nicht so fest im Körper wie bei Erwachsenen.",
+    "stories_and_traits": "Nach Schreck, Stress oder Einsamkeit kann die Mabui »verloren gehen«. Erst werden Menschen traurig oder ängstlich, dann müde oder krank. Gleich nach einem Schreck sagt man »Mabuya, mabuya, utikuyou«. Im Alltag helfen vertraute Dinge wie der Lieblingsstuhl oder das eigene Bett. Bei der Zeremonie »Mabui-gumi« geht die älteste Frau der Familie zum Ort des Schrecks, bringt den Ahnen Früchte und Weihrauch und bindet drei Steine in die Kleidung. Zu Hause gibt es Reisbällchen für die Ahnen. In schweren Fällen hilft eine Yuta, eine Frau mit besonderer Gabe.",
+    "today": "Diese Bräuche gehören für viele Familien auf Okinawa zum Glauben und Alltag. Bei echter Krankheit gehört natürlich auch der Arzt dazu.",
+    "think_about_it": "Was hilft dir selbst, wenn du dich sehr erschrocken hast und dich wieder wie du selbst fühlen willst?"
+   },
+   "en": {
+    "summary": "On Okinawa and the Ryūkyū Islands, the mabui is the core of a person, similar to a soul. After a fright it can come loose from the body.",
+    "origin_and_history": "The mabui is seen as immortal and unique to each person. It can pass on by touch, and even a picture can carry it. In children it is not as firmly attached to the body as in adults.",
+    "stories_and_traits": "After a fright, stress or loneliness the mabui can be »lost«. First people become sad or anxious, then tired or ill. Right after a fright people say »Mabuya, mabuya, utikuyou«. In everyday life familiar things such as a favorite chair or one's own bed help. In the »mabui-gumi« ceremony the oldest woman of the family goes to the place of the fright, brings fruit and incense to the ancestors and ties three stones into the clothing. At home there are rice balls for the ancestors. In serious cases a yuta, a woman with a special gift, helps.",
+    "today": "For many families on Okinawa these customs are part of belief and everyday life. For real illness, of course, a doctor belongs to it too.",
+    "think_about_it": "What helps you when you have had a big fright and want to feel like yourself again?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Mabui"
+  ],
+  "korrekturen": "Entwurf: »Healers perform a rite to bring the mabui back«. Genauer: Das Standardritual (Mabui-gumi) führt die älteste Frau der Familie aus; eine Yuta (Schamanin) hilft nur in schweren Fällen. Nur die ersten 100 000 Zeichen der langen Seite wurden gelesen. Regionale Unterschiede der Bräuche blieben ungeprüft.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer führt die Zeremonie Mabui-gumi in der Familie durch?",
+     "en": "Who performs the mabui-gumi ceremony in the family?"
+    },
+    "antworten": {
+     "de": [
+      "Die älteste Frau der Familie",
+      "Der Dorfvorsteher",
+      "Der Arzt"
+     ],
+     "en": [
+      "The oldest woman of the family",
+      "The village head",
+      "The doctor"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie viele Steine bindet sie dabei in die Kleidung?",
+     "en": "How many stones does she tie into the clothing?"
+    },
+    "antworten": {
+     "de": [
+      "Drei",
+      "Einen",
+      "Fünf"
+     ],
+     "en": [
+      "Three",
+      "One",
+      "Five"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Seit dem Sturz der Enkelin ist sie so still, sagt eine Oma, man müsse ihr etwas zurückholen.",
+   "en": "Since her granddaughter's fall she has been so quiet, says a grandmother, that you have to bring something back to her."
+  },
+  "gruss": {
+   "de": "Entschuldige, ich habe mich so erschrocken, dass ich mich nicht mehr zurückfinde.",
+   "en": "Excuse me, I was so frightened that I cannot find my way back."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "apfel",
+   "bitte": {
+    "de": "Bring mir bitte eine Frucht, so wie man sie den Ahnen opfert. Das hilft mir, wieder nach Hause zu finden.",
+    "en": "Please bring me a piece of fruit, like the ones offered to the ancestors. It helps me find my way home."
+   },
+   "dank": {
+    "de": "Danke. Ich spüre, wie ich wieder bei mir ankomme. Du hast ein gutes Herz.",
+    "en": "Thank you. I feel myself arriving back at myself. You have a kind heart."
+   }
+  },
+  "gespraech": null
+ },
+ "neak-ta": {
+  "name": {
+   "de": "Neak Ta",
+   "en": "Neak Ta"
+  },
+  "hintergrund": {
+   "de": "Schützende Geister Kambodschas für Dorf, Feld und Weg. Man ehrt sie an kleinen Geisterhäuschen unter großen Bäumen.",
+   "en": "Guardian spirits of Cambodia for village, field and road. People honor them at small spirit houses under big trees."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Neak Ta sind Geister in Kambodscha, die Menschen und Orte beschützen, wenn man sie respektvoll behandelt. Oft werden sie als Paar gedacht.",
+    "origin_and_history": "Ihr Glaube ist älter als Hinduismus und Buddhismus in Kambodscha und wuchs wohl aus der Verehrung der Natur. Vor dem 19. Jahrhundert galt das Land als Besitz der Neak Ta. Später wollten die französische Schutzmacht und die Roten Khmer sie verdrängen, aber der Glaube blieb.",
+    "stories_and_traits": "Die Menschen bauen kleine Geisterhäuschen, oft bei großen Bäumen, und stellen Essen, Blumen und Räucherstäbchen hin. Der Achar leitet als Ritualmeister die Feste, ein Kru Khmer ist ein Heiler, der geistige Ursachen für Leiden sucht. Mönche sprechen Gebete, leiten die Rituale aber nicht. Die Neak Ta schützen Reisfelder, Gesundheit und Reisende. Früher schwor man sogar vor ihnen Eide vor Gericht.",
+    "today": "Seit den 1960er Jahren verliert der Glaube an Einfluss, auch durch Abholzung und den Wandel der Dörfer. Vor dem Gericht für die Khmer-Rouge-Verbrechen steht eine Statue des Lok Ta Dambon-daek, »Eiserne Stange«.",
+    "think_about_it": "Wie kann der Respekt vor einem Ort, an dem ein Schutzgeist wohnt, auch die Natur schützen?"
+   },
+   "en": {
+    "summary": "Neak ta are spirits in Cambodia that protect people and places if they are treated with respect. They are often imagined as a couple.",
+    "origin_and_history": "Their belief is older than Hinduism and Buddhism in Cambodia and probably grew out of the veneration of nature. Before the 19th century the land was seen as belonging to the neak ta. Later the French protectorate and the Khmer Rouge wanted to push them aside, but the belief stayed.",
+    "stories_and_traits": "People build small spirit houses, often near big trees, and set out food, flowers and incense. The achar is the ritual master who leads the ceremonies; a kru khmer is a healer who looks for spiritual causes of suffering. Monks recite prayers but do not lead the rituals. The neak ta protect rice fields, health and travellers. In the past people even swore oaths before them in court.",
+    "today": "Since the 1960s the belief has lost influence, also through deforestation and the change in villages. Outside the court for the Khmer Rouge crimes stands a statue of Lok Ta Dambon-daek, »Iron Rod«.",
+    "think_about_it": "How can respect for a place where a guardian spirit lives also protect nature?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Neak_ta"
+  ],
+  "korrekturen": "Entwurf stimmt im Kern. Genauer: Neak Ta sind Schutzgeister, nicht nur Ahnen, und oft als Paar gedacht. Der Glaube läuft nicht nur »neben« dem Buddhismus; laut Quelle arbeiten Neak-Ta-Kult und Mönche als einander ergänzende Systeme. Alkohol als Opfergabe sowie frühere Tieropfer wurden im Text weggelassen. Khmer-Ethnografien selbst wurden nicht gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was stellen Menschen laut Wiki an den Geisterhäuschen der Neak Ta hin?",
+     "en": "According to the wiki, what do people set out at the spirit houses of the neak ta?"
+    },
+    "antworten": {
+     "de": [
+      "Essen, Blumen und Räucherstäbchen",
+      "Münzen und Spiegel",
+      "Lampen und Muscheln"
+     ],
+     "en": [
+      "Food, flowers and incense",
+      "Coins and mirrors",
+      "Lamps and shells"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie heißt der Ritualmeister, der die Feste der Neak Ta leitet?",
+     "en": "What is the ritual master who leads the neak ta ceremonies called?"
+    },
+    "antworten": {
+     "de": [
+      "Achar",
+      "Sangha",
+      "Rup"
+     ],
+     "en": [
+      "Achar",
+      "Sangha",
+      "Rup"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Unter dem großen Baum am Feldrand stellt jemand jeden Morgen Blumen hin und sagt, das Feld habe einen Hüter.",
+   "en": "Under the big tree at the edge of the field someone sets out flowers every morning and says the field has a guardian."
+  },
+  "gruss": {
+   "de": "Sei gegrüßt, Reisender. Hier ist guter Boden, und er wird beschützt.",
+   "en": "Greetings, traveller. This is good soil, and it is protected."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich bin ein Achar, ein Ritualmeister dieses Dorfes. Wir ehren den Neak Ta, der unser Land und unsere Reisfelder beschützt.",
+     "en": "I am an achar, a ritual master of this village. We honor the neak ta, who protects our land and our rice fields."
+    },
+    {
+     "de": "An seinem Geisterhäuschen unter dem großen Baum stellen wir Essen, Blumen und Räucherstäbchen hin.",
+     "en": "At his spirit house under the big tree we set out food, flowers and incense."
+    }
+   ],
+   "dank": {
+    "de": "Danke, dass du zugehört hast. Gehe achtsam durch unser Land.",
+    "en": "Thank you for listening. Walk carefully through our land."
+   }
+  }
+ },
+ "chi-wara-tyi-wara": {
+  "name": {
+   "de": "Chi Wara (Tyi Wara)",
+   "en": "Chi Wara (Tyi Wara)"
+  },
+  "hintergrund": {
+   "de": "Halb Antilope, halb Mensch: Er lehrte laut Mythos der Bamana in Mali den Ackerbau. Man ehrt ihn im Tanz.",
+   "en": "Half antelope, half human: in Bamana myth in Mali he taught farming. He is honored in dance."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Chi Wara (auch Ci Wara oder Tyi Wara) ist in Mali ein Wesen halb Antilope, halb Mensch. Es soll den Menschen den Ackerbau beigebracht haben.",
+    "origin_and_history": "Die Bambara (Bamana) in Mali erzählen von dem Helden Chi Wara. Man ehrt ihn bei Aussaat- und Erntefesten. Die Chi-Wara-Gesellschaft, die »chi wara ton«, versammelt junge Männer, die gemeinsam auf den Feldern arbeiten. Mit Masken, Tänzen und Ritualen lernen sie Werte und Anbaumethoden. Sie ist bei den großen Bambara-Gesellschaften ungewöhnlich, weil auch Frauen beteiligt sind.",
+    "stories_and_traits": "Beim Tanz trägt der Tänzer die geschnitzte Figur auf dem Kopf, der Körper ist mit Raffiabast bedeckt. Die Figuren erscheinen als Paar, männlich und weiblich. Die männliche hat gebogene Hörner, die weibliche gerade Hörner und ein Antilopenjunges. Der männliche Tänzer springt und kratzt mit einem Stab die Erde auf. Es gibt waagerechte, senkrechte und abstrakte Stile, je nach Gegend.",
+    "today": "Künstler wie Picasso und Braque bewunderten die abstrakten Formen, und die Figuren sind in großen Museen zu sehen. Dass Chi Wara ein Symbol Malis sei, steht in der gelesenen Quelle nicht.",
+    "think_about_it": "Warum zeigt der Tanz Männchen und Weibchen immer als Paar bei der Arbeit auf dem Feld?"
+   },
+   "en": {
+    "summary": "Chi Wara (also Ci Wara or Tyi Wara) is a being in Mali, half antelope and half human. He is said to have taught people farming.",
+    "origin_and_history": "The Bambara (Bamana) of Mali tell of the hero Chi Wara. He is honored at sowing and harvest festivals. The Chi Wara society, the »chi wara ton«, gathers young men who work the fields together. Through masks, dances and rituals they learn values and farming methods. It is unusual among the great Bambara societies because women take part too.",
+    "stories_and_traits": "In the dance the dancer wears the carved figure on his head, and his body is covered in raffia. The figures appear as a pair, male and female. The male has bent horns, the female straight horns and a baby antelope. The male dancer leaps and scratches the earth with a staff. There are horizontal, vertical and abstract styles, depending on the region.",
+    "today": "Artists such as Picasso and Braque admired the abstract forms, and the figures are shown in major museums. That Chi Wara is a symbol of Mali is not stated in the source read.",
+    "think_about_it": "Why does the dance always show male and female together at work in the field?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Chiwara"
+  ],
+  "korrekturen": "Entwurf »symbol of Mali's artistic heritage« steht in der gelesenen Quelle nicht und wurde nicht als Tatsache übernommen. »Paired headdresses reflect balance and fertility« ist eine Deutung, die nicht belegt ist; belegt ist das Paar aus männlicher und weiblicher Figur und die Gesellschaft, an der beide Geschlechter beteiligt sind. »Partnership of men and women in work« deshalb vorsichtiger formuliert. Nur eine Seite gelesen, kein Bamana-Primärtext.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Womit ist der Körper des Tänzers beim Chi-Wara-Tanz bedeckt?",
+     "en": "What covers the dancer's body in the Chi Wara dance?"
+    },
+    "antworten": {
+     "de": [
+      "Mit Raffiabast",
+      "Mit Fell",
+      "Mit Leder"
+     ],
+     "en": [
+      "Raffia",
+      "Fur",
+      "Leather"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Woran erkennt man die weibliche Chi-Wara-Figur?",
+     "en": "How can you recognize the female Chi Wara figure?"
+    },
+    "antworten": {
+     "de": [
+      "Gerade Hörner und ein Antilopenjunges",
+      "Gebogene Hörner und ein Stab",
+      "Keine Hörner und ein Korb"
+     ],
+     "en": [
+      "Straight horns and a baby antelope",
+      "Bent horns and a staff",
+      "No horns and a basket"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Zur Aussaat tanzen junge Leute mit geschnitzten Antilopen auf dem Kopf, und die Hirse wächst danach besser, heißt es.",
+   "en": "At sowing time young people dance with carved antelopes on their heads, and the millet grows better afterwards, they say."
+  },
+  "gruss": {
+   "de": "Ich komme leicht über das Feld, wie die Antilope. Schau, wie die Erde atmet.",
+   "en": "I cross the field lightly, like the antelope. See how the earth breathes."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich bin ein Ältester der Chi-Wara-Gesellschaft. Wir erzählen, dass Chi Wara, halb Antilope und halb Mensch, unsere Vorfahren den Ackerbau lehrte.",
+     "en": "I am an elder of the Chi Wara society. We tell that Chi Wara, half antelope and half human, taught our ancestors farming."
+    },
+    {
+     "de": "Bei Aussaat und Ernte tanzen wir mit den geschnitzten Figuren auf dem Kopf, immer als Paar, männlich und weiblich.",
+     "en": "At sowing and harvest we dance with the carved figures on our heads, always as a pair, male and female."
+    }
+   ],
+   "dank": {
+    "de": "Danke fürs Zuhören. Wer die Erde achtet, wird gut ernten.",
+    "en": "Thank you for listening. Whoever respects the earth will harvest well."
+   }
+  }
+ },
+ "luz-mala": {
+  "name": {
+   "de": "Luz Mala",
+   "en": "Luz Mala"
+  },
+  "hintergrund": {
+   "de": "Geisterlicht über Feldern in Argentinien und Uruguay: mal Schatz-Anzeiger, mal ruhelose Seele.",
+   "en": "Ghost light over fields in Argentina and Uruguay: sometimes a treasure marker, sometimes a restless soul."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Luz Mala (»böses Licht«) ist eine Legende aus Argentinien und Uruguay: ein helles Licht, das nachts nah am Boden schwebt.",
+    "origin_and_history": "Die Sage ist vor allem auf dem Land bekannt, besonders im Nordwesten Argentiniens und in den Provinzen San Juan und Mendoza. Auch Lastwagenfahrer auf Bergstraßen berichten davon. Das Licht kann stillstehen, sich bewegen oder in manchen Erzählungen jemanden verfolgen.",
+    "stories_and_traits": "Oft hält man es für die Seele eines Toten, der nicht christlich beerdigt wurde. Der Rat: ein Gebet sprechen und auf die Messerscheide beißen. Im Nordwesten heißt eine Erscheinung »farol de Mandinga« und zeigt vergrabenes Gold oder Silber an. Ein weißes Licht gilt als gut und kann einen Schatz markieren, ein rotes als Versuchung des Teufels, die man meiden soll. Meist stört man solche Orte nicht.",
+    "today": "Meist erklärt man das Phänomen mit Irrlicht (»fuego fatuo«), einem Leuchten aus faulenden organischen Stoffen im Boden. Auch Kugelblitze oder Mondlicht auf Tierknochen kommen in Frage. Wer zum Licht ging, fand oft ein totes Tier.",
+    "think_about_it": "Wie kann man ein unheimliches Licht erklären, ohne dass man gleich an Geister glauben muss?"
+   },
+   "en": {
+    "summary": "The Luz Mala (»bad light«) is a legend from Argentina and Uruguay: a bright light that floats close to the ground at night.",
+    "origin_and_history": "The legend is known mostly in the countryside, especially in northwest Argentina and in the provinces of San Juan and Mendoza. Truck drivers on mountain roads also report it. The light can stand still, move or, in some tales, chase someone.",
+    "stories_and_traits": "It is often thought to be the soul of a dead person who was not buried in a Christian way. The advice: say a prayer and bite the sheath of your knife. In the northwest one appearance is called »farol de Mandinga« and shows buried gold or silver. A white light counts as good and may mark a treasure, a red one as a temptation of the devil to be avoided. People usually do not disturb such places.",
+    "today": "Usually the phenomenon is explained as will-o'-the-wisp (»fuego fatuo«), a glow from rotting organic matter in the ground. Ball lightning or moonlight on animal bones are also possible. Those who walked up to the light often found a dead animal.",
+    "think_about_it": "How can you explain an eerie light without having to believe in ghosts right away?"
+   }
+  },
+  "quellen": [
+   "https://es.wikipedia.org/wiki/Luz_mala"
+  ],
+  "korrekturen": "Entwurf stimmt im Kern. Genauer: »marsh gas« ist hier »fuego fatuo« (Phosphoreszenz aus verwesenden organischen Stoffen); dazu Kugelblitz und Mondlicht auf Knochen. Knochen-Leuchten ist keine allein gültige Erklärung. Uruguay wird in der spanischen Seite nur im Einleitungssatz genannt; Einzelheiten stammen vor allem aus Argentinien. Die Teufel-Rolle und das Datum 26. Juni wurden weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was soll man laut Legende tun, wenn man die Luz Mala sieht?",
+     "en": "What should you do when you see the Luz Mala, according to the legend?"
+    },
+    "antworten": {
+     "de": [
+      "Ein Gebet sprechen und auf die Messerscheide beißen",
+      "Laut schreien und weglaufen",
+      "Eine Kerze anzünden"
+     ],
+     "en": [
+      "Say a prayer and bite the knife sheath",
+      "Scream and run away",
+      "Light a candle"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was bedeutet ein rotes Licht laut Wiki?",
+     "en": "What does a red light mean, according to the wiki?"
+    },
+    "antworten": {
+     "de": [
+      "Eine Versuchung des Teufels, die man meiden soll",
+      "Einen Schatz",
+      "Eine freundliche Seele"
+     ],
+     "en": [
+      "A temptation of the devil to be avoided",
+      "A treasure",
+      "A friendly soul"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Fahrer erzählen von einem Licht am Wegrand, das erst stillsteht und dann mit ihnen mitzieht.",
+   "en": "Drivers tell of a light by the roadside that first stands still and then moves along with them."
+  },
+  "gruss": {
+   "de": "Folge mir nicht zu weit. Hinter mir ist der Boden weich.",
+   "en": "Do not follow me too far. The ground behind me is soft."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was folgt dir überall hin, verschwindet aber im Dunkeln?",
+    "en": "What follows you everywhere but vanishes in the dark?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Schatten",
+     "Dein Echo",
+     "Dein Atem"
+    ],
+    "en": [
+     "Your shadow",
+     "Your echo",
+     "Your breath"
+    ]
+   },
+   "geloest": {
+    "de": "Dein Schatten! Meinen siehst du nie, ich bin ja selbst das Licht.",
+    "en": "Your shadow! You never see mine, since I am the light myself."
+   },
+   "falsch": {
+    "de": "Nein. Es braucht Licht, um zu erscheinen.",
+    "en": "No. It needs light to appear."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "beer-spirit": {
+  "name": {
+   "de": "Bierwesen (Beer Spirit)",
+   "en": "Beer Spirit"
+  },
+  "hintergrund": {
+   "de": "Ausgedachtes Fest-Wesen. Altes Vorbild: der Bieresel, ein eselartiger Kobold aus Sachsen und Thüringen.",
+   "en": "An invented festival creature. Old model: the Bieresel, a donkey-like kobold from Saxony and Thuringia."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Das Bierwesen ist eine ausgedachte Figur für dieses Spiel: ein fröhlicher, runder Geist, der für gute Laune steht. Ein altes Vorbild ist der Bieresel.",
+    "origin_and_history": "Die Figur selbst ist erfunden. Der Bieresel (auch Biersal, »Bier-Esel«) ist ein koboldartiger Hausgeist aus der deutschen Volkserzählung. Das Buch »Die gestriegelte Rockenphilosophie« von Johann Georg Schmidt (zuerst 1705) beschreibt ihn als Teufel oder Kobold in Eselsgestalt, der nachts Bier trinkt. Als Schimpfwort ist das Wort schon 1597 belegt.",
+    "stories_and_traits": "Der Bieresel ist eselartig, manchmal hat er nur drei Beine. In Ruhla sprang er Gästen auf den Rücken, die sich dann bis nach Hause tragen lassen mussten. In Grochwitz erledigte er Hausarbeit und wollte jeden Abend ein Glas Bier, sonst ging etwas kaputt. Im Vogtland mischte er sich harmlos unter die Wirtshausgäste. Unser Bierwesen dagegen ist freundlich, gut gekleidet und lacht herzlich.",
+    "today": "Das Bierwesen aus dem Spiel ist nur ausgedacht. Bier ist ein Getränk für Erwachsene, und die Figur steht für Geselligkeit, nicht für Alkohol.",
+    "think_about_it": "Warum denken sich Menschen Geister für Küche, Keller und Mühle aus?"
+   },
+   "en": {
+    "summary": "The Beer Spirit is an invented figure for this game: a cheerful, round spirit that stands for good cheer. An old model is the Bieresel.",
+    "origin_and_history": "The figure itself is invented. The Bieresel (also Biersal, »beer donkey«) is a kobold-like house spirit from German folklore. The book »Die gestriegelte Rockenphilosophie« by Johann Georg Schmidt (first published in 1705) describes it as a devil or kobold in the shape of a donkey that drinks beer at night. As an insult the word is already recorded in 1597.",
+    "stories_and_traits": "The Bieresel looks donkey-like, sometimes with only three legs. In Ruhla it jumped onto guests' backs, and they then had to carry it all the way home. In Grochwitz it did household chores and wanted a glass of beer every evening, or something would break. In the Vogtland it mingled harmlessly with the pub guests. Our Beer Spirit, in contrast, is friendly, well dressed and laughs heartily.",
+    "today": "The Beer Spirit in the game is only made up. Beer is a drink for adults, and the figure stands for being together, not for alcohol.",
+    "think_about_it": "Why do people invent spirits for the kitchen, the cellar and the mill?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Bieresel"
+  ],
+  "korrekturen": "Der vorhandene Wiki-Entwurf behauptet, der Biersal sei ein Brauerei-Geist, der Gefäße reinigt und bei ausbleibendem Bier Unfug treibt. Die Bieresel-Seite nennt das nur als möglicherweise unzuverlässig; sicher belegt ist der eselartige Bieresel (1705, 1597, Ruhla, Grochwitz, Vogtland). Der Clurichaun-Link wurde nicht gelesen und deshalb nicht als Quelle eingetragen und nicht im Text behandelt. Die Figur bleibt als erfunden gekennzeichnet.",
+  "fsk": 12,
+  "fsk_grund": "Thema Bier und Alkohol, im Text als Erwachsenengetränk eingeordnet.",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welche Gestalt hat der Bieresel laut Wiki?",
+     "en": "What shape does the Bieresel have, according to the wiki?"
+    },
+    "antworten": {
+     "de": [
+      "Er sieht eselartig aus, manchmal mit nur drei Beinen",
+      "Er sieht wie eine Katze mit Hut aus",
+      "Er ist ein Fass mit Armen"
+     ],
+     "en": [
+      "It looks donkey-like, sometimes with only three legs",
+      "It looks like a cat with a hat",
+      "It is a barrel with arms"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "In welchem Buch von 1705 wird der Bieresel beschrieben?",
+     "en": "In which book from 1705 is the Bieresel described?"
+    },
+    "antworten": {
+     "de": [
+      "»Die gestriegelte Rockenphilosophie«",
+      "»Der Brauerspiegel«",
+      "»Das Kellerbuch«"
+     ],
+     "en": [
+      "»Die gestriegelte Rockenphilosophie«",
+      "»The Brewer's Mirror«",
+      "»The Cellar Book«"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Gasthof soll ein Wesen mit großen Ohren nachts aus dem Keller kommen und fragen, wo das Fest ist.",
+   "en": "In the inn a creature with big ears is said to come up from the cellar at night and ask where the party is."
+  },
+  "gruss": {
+   "de": "Hallo, Freund! Wo Menschen lachen, da bin ich gern dabei.",
+   "en": "Hello, friend! I like to be wherever people laugh."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "korn",
+   "bitte": {
+    "de": "Für das nächste Fest braucht die Brauerei Getreide. Bringst du mir einen Sack Korn?",
+    "en": "For the next festival the brewery needs grain. Will you bring me a sack of corn?"
+   },
+   "dank": {
+    "de": "Wunderbar, ein voller Sack! Das wird ein fröhliches Fest, und du bist eingeladen.",
+    "en": "Wonderful, a full sack! That will be a merry festival, and you are invited."
+   }
+  },
+  "gespraech": null
+ },
+ "mangkukulam": {
+  "name": {
+   "de": "Mangkukulam",
+   "en": "Mangkukulam"
+  },
+  "hintergrund": {
+   "de": "Auf den Philippinen jemand, der laut Glauben mit Fluch (Kulam) schadet. Heiler wehren ihn mit Gegenzauber ab.",
+   "en": "In the Philippines someone said to harm with curses (kulam). Healers fend this off with counter-spells."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Mangkukulam ist auf den Philippinen jemand, der laut Glauben mit Flüchen, dem »Kulam«, anderen schadet.",
+    "origin_and_history": "Hexerei gab es auf den Philippinen schon vor der spanischen Eroberung. Sie gehörte zu alten Volksreligionen, in denen Schamaninnen und Schamanen gegen Hexen halfen. In der Kolonialzeit wurden diese Schamanen verteufelt. Beschuldigungen entstanden oft aus Panik und Angst und ähnelten den Hexenverfolgungen in Europa. Der Spanier Francisco Combés schrieb im 17. Jahrhundert darüber.",
+    "stories_and_traits": "Kulam gilt als schädliche Zauberei über Ähnlichkeit: Eine Puppe, ein Käfer oder ein kochender Topf steht für das Opfer und ist durch Haar oder Nagelschnipsel mit ihm verbunden. Dazu kommen Sprüche, Kerzen und Tränke. Kräuterheiler, die »Albularyo«, behandeln Krankheiten und wehren Flüche mit Gegenzauber, dem »Sumbalik«, ab.",
+    "today": "Manche Menschen, vor allem auf dem Land, schieben Krankheiten noch auf Kulam und gehen zum traditionellen Heiler. Bei echter Krankheit sollte man zum Arzt gehen.",
+    "think_about_it": "Wie kann die Angst vor Flüchen unschuldige Nachbarn in Gefahr bringen?"
+   },
+   "en": {
+    "summary": "A mangkukulam is a person in the Philippines said to harm others with curses, called »kulam«.",
+    "origin_and_history": "Witchcraft existed in the Philippines even before the Spanish conquest. It belonged to old folk religions in which shamans helped against witches. In colonial times these shamans were demonized. Accusations often came from panic and fear and resembled the witch hunts in Europe. The Spaniard Francisco Combés wrote about it in the 17th century.",
+    "stories_and_traits": "Kulam counts as harmful magic through likeness: a doll, a beetle or a boiling pot stands for the victim and is linked to him through hair or nail clippings. Chants, candles and potions are added. Herbal healers, called »albularyo«, treat illnesses and fend off curses with a counter-spell called »sumbalik«.",
+    "today": "Some people, mostly in the countryside, still blame illnesses on kulam and go to a traditional healer. For real illness you should see a doctor.",
+    "think_about_it": "How can fear of curses put innocent neighbours in danger?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Witchcraft_in_the_Philippines"
+  ],
+  "korrekturen": "Begegnung geändert: duel -> riddle, weil der Glaube an Kulam heute noch gelebt wird. Entwurf »curses with dolls, pins and spells, often out of revenge«: Puppe und Nadel als Rache-Mittel sind belegt, dazu Käfer, Topf und Haar oder Nagelschnipsel als Verbindung. Die Tötungen bei Hexenverfolgungen wurden im Text nur als Verteufelung und Beschuldigung beschrieben. Der vorhandene Rohtext (spiel.wiki) wurde als Grundlage genommen und erweitert.",
+  "fsk": 12,
+  "fsk_grund": "Thema Flüche und Hexenverfolgung, ohne Gewaltdetails. Entwurf hatte keine Einstufung.",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie heißen die Kräuterheiler, die Flüche abwehren?",
+     "en": "What are the herbal healers who fend off curses called?"
+    },
+    "antworten": {
+     "de": [
+      "Albularyo",
+      "Mangkukulam",
+      "Yuta"
+     ],
+     "en": [
+      "Albularyo",
+      "Mangkukulam",
+      "Yuta"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Womit wird die Puppe oder der Topf mit dem Opfer verbunden?",
+     "en": "What links the doll or pot to the victim?"
+    },
+    "antworten": {
+     "de": [
+      "Mit Haar oder Nagelschnipseln",
+      "Mit einem Namensschild",
+      "Mit einem Stück Brot"
+     ],
+     "en": [
+      "With hair or nail clippings",
+      "With a name tag",
+      "With a piece of bread"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wenn im Nachbardorf jemand krank wird, flüstert man, jemand habe wohl eine Puppe mit seinem Haar gebastelt.",
+   "en": "When someone falls ill in the next village, people whisper that someone must have made a doll with his hair."
+  },
+  "gruss": {
+   "de": "Ich bin nicht das Gerücht, das du kennst. Willst du mir erst zuhören?",
+   "en": "I am not the rumor you know. Will you listen to me first?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was geht kaputt, wenn man es ausspricht?",
+    "en": "What breaks when you say its name?"
+   },
+   "antworten": {
+    "de": [
+     "Das Schweigen",
+     "Ein Glas",
+     "Ein Fluch"
+    ],
+    "en": [
+     "Silence",
+     "A glass",
+     "A curse"
+    ]
+   },
+   "geloest": {
+    "de": "Das Schweigen! Du bist klug, und ein kluger Gast hat von mir nichts zu fürchten.",
+    "en": "Silence! You are clever, and a clever guest has nothing to fear from me."
+   },
+   "falsch": {
+    "de": "Nein. Denk an etwas, das in einer stillen Stunde herrscht.",
+    "en": "No. Think of something that reigns in a quiet hour."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ }
+}

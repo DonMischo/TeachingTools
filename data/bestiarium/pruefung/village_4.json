@@ -1,0 +1,1769 @@
+{
+ "butzemann": {
+  "name": {
+   "de": "Butzemann",
+   "en": "Butzemann"
+  },
+  "hintergrund": {
+   "de": "Ein Schreckgespenst aus Süddeutschland und der Schweiz. Heute vor allem ein Kinderschreck.",
+   "en": "A scary figure from southern Germany and Switzerland. Today mostly a bogeyman for children."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Butzemann ist ein Sammelname für unheimliche Geister und kobold- oder zwergenartige Wesen. Heute kennt man ihn vor allem als Kinderschreck.",
+    "origin_and_history": "Er ist vor allem in Süddeutschland und der Schweiz bekannt, kommt aber auch im Norden Deutschlands und in Skandinavien vor. Der Name könnte vom mittelhochdeutschen Wort »bôzen« kommen, das »schlagen« oder »klopfen« bedeutet. Es gibt viele regionale Namen, zum Beispiel Buhmann, Putz oder Böögg.",
+    "stories_and_traits": "Der Butzemann ist keine einzelne feste Figur, sondern ein Name für viele gruselige Wesen. Ursprünglich war er nicht nur ein Kinderschreck. Verwandt sind zum Beispiel der friesische Puk und der Hutzelmann aus Süddeutschland.",
+    "today": "Im bekannten Kinderlied wird aus dem Schreckgespenst ein fröhlicher Zwerg, der braven Kindern Äpfel schenkt. Auch in Fantasybüchern und Filmen taucht er auf.",
+    "think_about_it": "Warum erzählen Erwachsene Kindern wohl Geschichten von Schreckgestalten, und ist das eine gute Idee?"
+   },
+   "en": {
+    "summary": "The Butzemann is a collective name for frightening spirits and goblin- or dwarf-like beings. Today it is mainly known as a bogeyman for children.",
+    "origin_and_history": "It is best known in southern Germany and Switzerland, but also appears in northern Germany and Scandinavia. The name may come from the Middle High German word 'bôzen', meaning 'to strike' or 'to knock'. There are many regional names, such as Buhmann, Putz or Böögg.",
+    "stories_and_traits": "The Butzemann is not one fixed figure but a name for many spooky beings. Originally it was not only a scare figure for children. Related figures include the Frisian Puk and the Hutzelmann of southern Germany.",
+    "today": "In a well-known children's song the scary figure turns into a cheerful dwarf who gives apples to well-behaved children. He also appears in fantasy books and films.",
+    "think_about_it": "Why do adults tell children stories about scary figures, and is that a good idea?"
+   }
+  },
+  "quellen": [
+   "https://de.wikipedia.org/wiki/Butzemann"
+  ],
+  "korrekturen": "Entwurf »Haus- oder Gartenschreck, um Kinder aus Gärten und Kellern fernzuhalten« nicht belegt: die Quelle nennt ihn einen Sammelnamen für Spukgestalten, nur heute vor allem Kinderschreck (ursprünglich nicht). Herkunft des Namens mit »vermutlich« gekennzeichnet.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was macht der Butzemann im bekannten Kinderlied?",
+     "en": "What does the Butzemann do in the well-known children's song?"
+    },
+    "antworten": {
+     "de": [
+      "Er schenkt braven Kindern Äpfel.",
+      "Er versteckt die Schuhe der Kinder.",
+      "Er fegt nachts die Straßen."
+     ],
+     "en": [
+      "He gives apples to well-behaved children.",
+      "He hides the children's shoes.",
+      "He sweeps the streets at night."
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Woher könnte der Name Butzemann kommen?",
+     "en": "Where might the name Butzemann come from?"
+    },
+    "antworten": {
+     "de": [
+      "Von einem alten Wort für »schlagen« oder »klopfen«.",
+      "Von einem Wort für »Brot backen«.",
+      "Von einem Wort für »Wald«."
+     ],
+     "en": [
+      "From an old word meaning 'to strike' or 'to knock'.",
+      "From a word meaning 'to bake bread'.",
+      "From a word meaning 'forest'."
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wenn es im Garten klopft und niemand da ist, sagen die Alten, der Butz sei wieder unterwegs.",
+   "en": "When something knocks in the garden and nobody is there, the old folk say the Butz is out and about again."
+  },
+  "gruss": {
+   "de": "Huhu! Keine Angst, ich will nur sehen, ob du kluge Köpfchen hast.",
+   "en": "Boo! Don't be scared, I only want to see if you have a clever head."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe einen Hals, aber keinen Kopf. Was bin ich?",
+    "en": "I have a neck but no head. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Flasche",
+     "Ein Schal",
+     "Ein Pullover"
+    ],
+    "en": [
+     "A bottle",
+     "A scarf",
+     "A sweater"
+    ]
+   },
+   "geloest": {
+    "de": "Huch, richtig! Du bist schlauer als du aussiehst.",
+    "en": "Oh my, right! You are cleverer than you look."
+   },
+   "falsch": {
+    "de": "Hihi, falsch geraten! Dann husch ich weiter.",
+    "en": "Hehe, wrong guess! Then I'll scurry off."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "tomte": {
+  "name": {
+   "de": "Tomte / Nisse",
+   "en": "Tomte / Nisse"
+  },
+  "hintergrund": {
+   "de": "Kleiner Hofgeist des Nordens. Er will zu Weihnachten Brei mit Butter und ist schnell beleidigt.",
+   "en": "Small farm spirit of the North. He wants porridge with butter at Christmas and is easily offended."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Tomte, in Norwegen und Dänemark Nisse genannt, ist ein kleiner Hausgeist aus dem Norden Europas. Er hilft auf dem Hof und beschützt die Tiere.",
+    "origin_and_history": "Er ist ein kleines, menschenähnliches Wesen in grauer Kleidung und roter Mütze. Er gehört zum Hof, nicht zur Familie. Woher sein Name kommt, ist unter Forschenden umstritten.",
+    "stories_and_traits": "Der Tomte ist klein, aber stark, und er hat ein kurzes Temperament. Zu Weihnachten erwartet er eine Schüssel Brei, am liebsten mit einem Stück Butter obendrauf. Wird er beleidigt oder vergessen, verdirbt er die Milch, verknotet die Mähnen der Pferde oder verlässt den Hof und nimmt das Glück mit.",
+    "today": "Im 19. Jahrhundert wurde aus dem Hofgeist der Weihnachtsmann-Bringer Julenisse oder Jultomte. Die Bilder der Malerin Jenny Nyström haben sein Aussehen in Schweden geprägt. Auch der Gartenzwerg erinnert an ihn.",
+    "think_about_it": "Warum ist es wichtig, sich bei denen zu bedanken, die leise im Hintergrund helfen?"
+   },
+   "en": {
+    "summary": "The tomte, called nisse in Norway and Denmark, is a small household spirit from northern Europe. He helps on the farm and protects the animals.",
+    "origin_and_history": "He is a small, human-like being in grey clothes and a red cap. He belongs to the farm, not to the family. Where his name comes from is debated among scholars.",
+    "stories_and_traits": "The tomte is small but strong, and he has a short temper. At Christmas he expects a bowl of porridge, best with a pat of butter on top. If he is insulted or forgotten, he spoils the milk, tangles the horses' manes, or leaves the farm and takes its luck with him.",
+    "today": "In the 19th century the farm spirit became the Christmas gift-bringer Julenisse or Jultomte. Paintings by Jenny Nyström shaped his look in Sweden. The garden gnome also resembles him.",
+    "think_about_it": "Why is it important to thank those who quietly help in the background?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Nisse_(folklore)"
+  ],
+  "korrekturen": "Entwurf »bestraft Respektlosigkeit« zu streng: er verübt Streiche und kann gehen. »Weihnachtsbrei mit Butter« belegt. Zusatz: er gehört zum Hof, nicht zur Familie. Das Entwurfs-Wiki nannte nur die Quelle, Namensherkunft ergänzt als umstritten.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was erwartet der Tomte an Weihnachten?",
+     "en": "What does the tomte expect at Christmas?"
+    },
+    "antworten": {
+     "de": [
+      "Eine Schüssel Brei, am liebsten mit Butter.",
+      "Einen gebratenen Fisch.",
+      "Einen warmen Wollmantel."
+     ],
+     "en": [
+      "A bowl of porridge, best with butter.",
+      "A fried fish.",
+      "A warm woollen coat."
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was wurde im 19. Jahrhundert aus dem Tomte?",
+     "en": "What did the tomte become in the 19th century?"
+    },
+    "antworten": {
+     "de": [
+      "Ein Geschenkebringer zu Weihnachten, der Jultomte.",
+      "Ein Wächter der Fischerboote.",
+      "Ein Sommergeist der Wiesen."
+     ],
+     "en": [
+      "A Christmas gift-bringer, the Jultomte.",
+      "A guardian of fishing boats.",
+      "A summer spirit of the meadows."
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf manchem Hof steht am Heiligabend eine Schüssel Brei in der Scheune, und keiner traut sich, sie selbst zu essen.",
+   "en": "On some farms a bowl of porridge stands in the barn on Christmas Eve, and nobody dares to eat it."
+  },
+  "gruss": {
+   "de": "Psst! Ich wache über diesen Hof, und ich habe eine kleine Bitte an dich.",
+   "en": "Psst! I watch over this farm, and I have a small request for you."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "brei",
+   "bitte": {
+    "de": "Es ist bald Weihnachten. Hast du eine Schüssel Brei für mich, mit einem Stück Butter obendrauf?",
+    "en": "Christmas is near. Do you have a bowl of porridge for me, with a pat of butter on top?"
+   },
+   "dank": {
+    "de": "Wunderbar, mit Butter! Dein Hof hat von nun an meinen Schutz.",
+    "en": "Wonderful, with butter! From now on your farm has my protection."
+   }
+  },
+  "gespraech": null
+ },
+ "kikimora": {
+  "name": {
+   "de": "Kikimora",
+   "en": "Kikimora"
+  },
+  "hintergrund": {
+   "de": "Weiblicher Hausgeist der Slawen. Hilft im ordentlichen Haus, stört nachts im unordentlichen.",
+   "en": "Female house spirit of the Slavs. Helps in a tidy house, makes noise at night in an untidy one."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Kikimora ist ein weiblicher Hausgeist aus dem slawischen Volksglauben. Sie kann helfen, aber auch Unruhe stiften.",
+    "origin_and_history": "Der Glaube entstand wohl zwischen dem 8. und 13. Jahrhundert, als der alte slawische Glaube nach und nach vom Christentum verdrängt wurde. Er blieb danach noch lange lebendig und mischte sich mit christlichen Vorstellungen.",
+    "stories_and_traits": "Sie kann viele Gestalten annehmen: mal hat sie Tierzüge wie eine Hundeschnauze oder einen Hühnerschnabel, mal sieht sie aus wie eine alte Frau oder ein Mädchen. In einem ordentlichen Haus kümmert sie sich um die Hühner und hilft im Haushalt. Wird das Haus vernachlässigt, pfeift sie, zerbricht Geschirr und lärmt in der Nacht. Auch spinnen soll sie nach Einbruch der Dunkelheit.",
+    "today": "Die Kikimora kommt heute noch in Märchenbüchern, Fantasygeschichten und Spielen vor. Ihre Geschichten erinnern ein bisschen daran, dass ein Zuhause Pflege braucht.",
+    "think_about_it": "Warum erzählt man wohl, dass ein Hausgeist nur in unordentlichen Häusern Lärm macht?"
+   },
+   "en": {
+    "summary": "The kikimora is a female house spirit from Slavic folk belief. She can help, but also cause trouble.",
+    "origin_and_history": "The belief seems to have arisen between the 8th and 13th centuries, as the old Slavic faith was gradually pushed back by Christianity. It lived on for a long time afterwards and mixed with Christian ideas.",
+    "stories_and_traits": "She can take many shapes: sometimes she has animal features like a dog's snout or a chicken's beak, sometimes she looks like an old woman or a girl. In a tidy house she looks after the chickens and helps with the housework. If the house is neglected, she whistles, breaks dishes and makes noise at night. She is also said to spin thread after dark.",
+    "today": "The kikimora still appears in storybooks, fantasy tales and games. Her stories remind us a little that a home needs care.",
+    "think_about_it": "Why might people say a house spirit only makes noise in untidy houses?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Kikimora"
+  ],
+  "korrekturen": "Entwurf nur »bringt Unordnung«: laut Quelle hilft sie in einem ordentlichen Haus und stört erst bei Vernachlässigung; Sumpf-Kikimora (Gefahr für Reisende) als eigene Form bewusst weggelassen. Das Wiki fehlte, neu geschrieben.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was tut die Kikimora in einem ordentlichen Haus?",
+     "en": "What does the kikimora do in a tidy house?"
+    },
+    "antworten": {
+     "de": [
+      "Sie kümmert sich um die Hühner und hilft im Haushalt.",
+      "Sie versteckt alle Löffel.",
+      "Sie schläft den ganzen Tag im Keller."
+     ],
+     "en": [
+      "She looks after the chickens and helps with housework.",
+      "She hides all the spoons.",
+      "She sleeps in the cellar all day."
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was macht sie in einem vernachlässigten Haus nachts?",
+     "en": "What does she do at night in a neglected house?"
+    },
+    "antworten": {
+     "de": [
+      "Sie pfeift, zerbricht Geschirr und lärmt.",
+      "Sie backt heimlich Brot.",
+      "Sie räumt alles auf."
+     ],
+     "en": [
+      "She whistles, breaks dishes and makes noise.",
+      "She secretly bakes bread.",
+      "She tidies everything up."
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In manchem Haus hört man nachts ein Surren wie von einem Spinnrad, obwohl niemand spinnt.",
+   "en": "In some houses you hear a whirring at night like a spinning wheel, although nobody is spinning."
+  },
+  "gruss": {
+   "de": "Was für eine Unordnung! Hier muss mal jemand aufräumen, und ich zeige dir, wie.",
+   "en": "What a mess! Someone has to tidy up here, and I'll show you how."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "t-ltos": {
+  "name": {
+   "de": "Táltos",
+   "en": "Táltos"
+  },
+  "hintergrund": {
+   "de": "Ungarische Heilerfigur, die mit Zähnen oder einem Extra-Finger geboren sein soll.",
+   "en": "Hungarian healer figure said to be born with teeth or an extra finger."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Táltos ist eine Gestalt der ungarischen Überlieferung, die zwischen den Menschen und der Geisterwelt vermittelt. Man vergleicht ihn oft mit einem Schamanen.",
+    "origin_and_history": "Als auserwählt galten Menschen, die mit Zähnen, einem sechsten Finger, zusätzlichen Knochen oder in einer Glückshaube geboren wurden. Ging der Extraknochen vor dem siebten Lebensjahr verloren, war die Gabe weg. Woher das Wort kommt, ist nicht sicher geklärt.",
+    "stories_and_traits": "Seine wichtigste Fähigkeit war eine Art Trance, in der er Kranke heilen und verborgene Wahrheiten erfahren konnte. Es hieß auch, er warne das Land vor Angriffen. In einer Aussage aus dem Jahr 1725 heißt es, Táltos kämpften für Ungarn »im Himmel«.",
+    "today": "Táltos tauchen heute in Büchern und Fernsehserien auf. Ob die Gestalt direkt auf einen vorchristlichen Schamanenglauben zurückgeht, diskutieren Forschende noch.",
+    "think_about_it": "Warum waren Heilerinnen und Heiler für ein Dorf wohl so wichtig?"
+   },
+   "en": {
+    "summary": "The táltos is a figure of Hungarian tradition who acts as a go-between between people and the spirit world. He is often compared to a shaman.",
+    "origin_and_history": "People born with teeth, a sixth finger, extra bones or in a caul were seen as chosen. If the extra bone was lost before the age of seven, the gift was gone. Where the word comes from is not settled.",
+    "stories_and_traits": "His main power was a kind of trance in which he could heal the sick and learn hidden truths. He was also said to warn the land of attacks. A statement from 1725 says that táltos fought for Hungary 'in heaven'.",
+    "today": "Táltos appear in books and TV series today. Whether the figure goes back directly to a pre-Christian shaman belief is still debated by scholars.",
+    "think_about_it": "Why were healers so important for a village?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/T%C3%A1ltos"
+  ],
+  "korrekturen": "»Kämpft im Himmel gegen Drachen« nicht belegt: die Quelle nennt nur Kämpfe für Ungarn »im Himmel« (Aussage von 1725); Drachen weggelassen. »Mit Zähnen geboren« belegt, ergänzt um sechsten Finger und Glückshaube. Link zum vorchristlichen Schamanismus bleibt umstritten.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Woran erkannte man, dass jemand ein Táltos werden sollte?",
+     "en": "How could you tell someone was meant to become a táltos?"
+    },
+    "antworten": {
+     "de": [
+      "Er wurde zum Beispiel mit Zähnen oder einem sechsten Finger geboren.",
+      "Er konnte schon als Baby sprechen.",
+      "Er hatte rote Haare."
+     ],
+     "en": [
+      "He was born with, for example, teeth or a sixth finger.",
+      "He could talk as a baby.",
+      "He had red hair."
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was geschah, wenn der Extraknochen vor dem siebten Lebensjahr verloren ging?",
+     "en": "What happened if the extra bone was lost before the age of seven?"
+    },
+    "antworten": {
+     "de": [
+      "Die besondere Gabe war verloren.",
+      "Die Gabe wurde doppelt so stark.",
+      "Das Kind musste in die Stadt ziehen."
+     ],
+     "en": [
+      "The special gift was lost.",
+      "The gift became twice as strong.",
+      "The child had to move to the city."
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt von einem Heiler, der Fieber vertreibt, wenn er in eine Art tiefen Schlaf fällt.",
+   "en": "People tell of a healer who drives away fevers when he falls into a kind of deep trance."
+  },
+  "gruss": {
+   "de": "Sei gegrüßt, Kind. Mein Kräuterkorb ist fast leer, kannst du mir helfen?",
+   "en": "Greetings, child. My herb basket is almost empty. Can you help me?"
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "kraeuter",
+   "bitte": {
+    "de": "Ein Kranker im Dorf braucht Heilkräuter. Hast du welche für mich?",
+    "en": "Someone in the village is ill and needs healing herbs. Do you have some for me?"
+   },
+   "dank": {
+    "de": "Danke. Damit kann ich den Menschen helfen. Möge es dir gut ergehen.",
+    "en": "Thank you. With these I can help the people. May you fare well."
+   }
+  },
+  "gespraech": null
+ },
+ "fenodyree": {
+  "name": {
+   "de": "Fenodyree",
+   "en": "Fenodyree"
+  },
+  "hintergrund": {
+   "de": "Behaarter Helfer von der Isle of Man. Er arbeitet hart und geht, wenn man ihm Kleidung schenkt.",
+   "en": "Hairy helper from the Isle of Man. He works hard and leaves if given clothes."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Fenodyree ist ein behaarter Naturgeist von der Isle of Man, ähnlich dem schottischen und englischen Brownie. Er hilft Bauern und Fischern bei schwerer Arbeit.",
+    "origin_and_history": "Der Name bedeutet vielleicht »der Behaarte«, ganz sicher ist das aber nicht. Er hat am ganzen Körper Haare und geht meist nackt. Die Berichte über seine Größe gehen weit auseinander: Mal ist er ein Riese, mal nur etwa zwei Fuß groß.",
+    "stories_and_traits": "Er treibt Schafe bei Sturm zusammen, mäht Wiesen sehr schnell, schleppt schwere Steine und hilft beim Dreschen und Netzeflicken. Als Lohn bekommt er einfache Speisen wie Reste oder Sahne. Wird er kritisiert, kann er zornig werden. Schenkt man ihm Kleidung, fühlt er sich beleidigt und verschwindet, oft nach Glen Rushen.",
+    "today": "Man erzählt sich, sein Klagen sei im Wind der Berge zu hören. Als Figur aus der Volkskunde ist er ein Beispiel dafür, dass ein Dank auch falsch gemeint sein kann.",
+    "think_about_it": "Wie kann ein Geschenk gut gemeint sein und trotzdem verletzen?"
+   },
+   "en": {
+    "summary": "The fenodyree is a hairy nature spirit from the Isle of Man, similar to the brownie of Scotland and England. He helps farmers and fishermen with hard work.",
+    "origin_and_history": "The name may mean 'the hairy one', but this is not certain. He has hair all over his body and usually goes naked. Accounts of his size differ widely: sometimes he is a giant, sometimes only about two feet tall.",
+    "stories_and_traits": "He herds sheep in storms, mows meadows very quickly, hauls heavy stones, and helps with threshing and mending nets. As payment he gets simple food such as leftovers or cream. If he is criticised, he can become angry. If he is given clothes, he feels insulted and vanishes, often to Glen Rushen.",
+    "today": "It is said his lament can be heard in the mountain winds. As a folklore figure he shows that a thank-you can be meant wrongly.",
+    "think_about_it": "How can a gift be well meant and still hurt someone?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Fenodyree"
+  ],
+  "korrekturen": "»Stark« belegt, aber nicht nur: Hilfe bei Weide, Fischerei, Steinen. Entwurf bleibt im Kern richtig (Kleidung vertreibt ihn). Namensherleitung als unsicher gekennzeichnet; »wie der Brownie« ist ein Vergleich der Quelle.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was passiert, wenn man dem Fenodyree Kleidung schenkt?",
+     "en": "What happens if you give the fenodyree clothes?"
+    },
+    "antworten": {
+     "de": [
+      "Er fühlt sich beleidigt und verschwindet.",
+      "Er wird noch fleißiger.",
+      "Er wird dadurch unsichtbar."
+     ],
+     "en": [
+      "He feels insulted and disappears.",
+      "He becomes even more hard-working.",
+      "It makes him invisible."
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Womit wurde er für seine Arbeit belohnt?",
+     "en": "How was he rewarded for his work?"
+    },
+    "antworten": {
+     "de": [
+      "Mit einfachem Essen wie Sahne oder Resten.",
+      "Mit Gold und Silber.",
+      "Mit einem eigenen Haus."
+     ],
+     "en": [
+      "With simple food like cream or leftovers.",
+      "With gold and silver.",
+      "With a house of his own."
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In den Bergen sollen über Nacht riesige Steine an einen neuen Platz gerückt worden sein, und keiner hat jemanden gesehen.",
+   "en": "In the mountains huge stones are said to have been moved overnight, and nobody saw anyone."
+  },
+  "gruss": {
+   "de": "Hrrm. Hier gibt es viel zu tun, und ich bin dabei. Aber bring mir keine Kleider!",
+   "en": "Hrrm. There's much to do here and I'm on it. But don't bring me clothes!"
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "milch",
+   "bitte": {
+    "de": "Ich habe die ganze Nacht Heu gemäht. Hast du eine Kanne Milch oder Sahne für mich?",
+    "en": "I have been mowing hay all night. Do you have a jug of milk or cream for me?"
+   },
+   "dank": {
+    "de": "Ahh, das tut gut! Dein Feld wird morgen gemäht sein, versprochen.",
+    "en": "Ahh, that hits the spot! Your field will be mown by morning, I promise."
+   }
+  },
+  "gespraech": null
+ },
+ "mazzamurreddu": {
+  "name": {
+   "de": "Mazzamurreddu",
+   "en": "Mazzamurreddu"
+  },
+  "hintergrund": {
+   "de": "Kleiner Hausgeist aus Süditalien, der nachts klopft und Geräusche macht. Er gilt als Bote.",
+   "en": "Small house spirit from southern Italy that knocks and makes noises at night. Seen as a messenger."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Mazzamurreddu (italienisch Mazzamurello) ist ein kleiner koboldartiger Hausgeist aus der italienischen Volkskunde. Er macht nachts Geräusche im Haus.",
+    "origin_and_history": "Man kennt ihn von den Marken bis nach Sizilien, auf Sardinien heißt er Mazzamureddu. Der Name hängt vielleicht mit »mazza« (Schlag) und »murello« (Mauern) zusammen, weil er an die Wände klopft. Der italienische Dichter D'Annunzio beschreibt ihn als kleinen Wicht mit schwarzer oder roter Mütze.",
+    "stories_and_traits": "Er kündigt sich mit Klopfen und anderen Geräuschen an, meistens nachts. Es heißt, das könne auf einen Schatz in der Nähe hinweisen, auf eine Gefahr oder auf eine Nachricht eines verstorbenen Verwandten. In den Sibillinischen Bergen gilt er als Bote zwischen der Alltagswelt und der Anderswelt.",
+    "today": "Er gehört zu den vielen Hausgeistern Europas. Heute kennt ihn fast nur noch, wer sich für Volksglauben interessiert.",
+    "think_about_it": "Warum denken Menschen bei unerklärlichen Geräuschen im Haus gleich an Geister?"
+   },
+   "en": {
+    "summary": "The mazzamurreddu (Italian mazzamurello) is a small goblin-like house spirit from Italian folklore. He makes noises in the house at night.",
+    "origin_and_history": "He is known from the Marche all the way to Sicily, and in Sardinia he is called mazzamureddu. The name may come from 'mazza' (blow) and 'murello' (walls), because he knocks on the walls. The Italian poet D'Annunzio describes him as a little fellow with a black or red cap.",
+    "stories_and_traits": "He announces himself with knocking and other noises, mostly at night. It is said this can point to treasure nearby, to danger, or to a message from a dead relative. In the Sibylline Mountains he is seen as a messenger between the everyday world and the otherworld.",
+    "today": "He is one of the many house spirits of Europe. Today mostly people interested in folk belief know him.",
+    "think_about_it": "Why do people think of ghosts when they hear unexplained noises in the house?"
+   }
+  },
+  "quellen": [
+   "https://it.wikipedia.org/wiki/Mazzamurello"
+  ],
+  "korrekturen": "Entwurf »hilft oder neckt die Familie« nicht belegt: die Quelle beschreibt ihn als nächtlichen Klopfgeist, der Nachrichten oder Gefahr ankündigt. Sizilien-spezifisch nur bedingt: die Quelle nennt ihn von den Marken bis Sizilien, sardisch Mazzamureddu. Nur eine Quelle gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie macht der Mazzamurreddu auf sich aufmerksam?",
+     "en": "How does the mazzamurreddu get attention?"
+    },
+    "antworten": {
+     "de": [
+      "Er klopft und macht nachts Geräusche.",
+      "Er singt laut Lieder.",
+      "Er löscht alle Lichter."
+     ],
+     "en": [
+      "He knocks and makes noises at night.",
+      "He sings loud songs.",
+      "He puts out all the lights."
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wofür kann sein Klopfen laut dem Volksglauben ein Zeichen sein?",
+     "en": "According to folk belief, what can his knocking be a sign of?"
+    },
+    "antworten": {
+     "de": [
+      "Für einen Schatz, eine Gefahr oder eine Nachricht eines Verstorbenen.",
+      "Für gutes Wetter.",
+      "Für einen nahen Besuch."
+     ],
+     "en": [
+      "Treasure, danger or a message from someone who has died.",
+      "Good weather.",
+      "An approaching visitor."
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wenn es nachts in der Wand klopft, sagt die Nonna, jemand wolle uns etwas mitteilen.",
+   "en": "When something knocks in the wall at night, grandma says someone wants to tell us something."
+  },
+  "gruss": {
+   "de": "Klopf, klopf! Hast du mich gehört? Dann kannst du auch mein Rätsel hören.",
+   "en": "Knock, knock! Did you hear me? Then you can hear my riddle too."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe Städte, aber keine Häuser, Berge, aber keine Bäume, und Wasser, aber keine Fische. Was bin ich?",
+    "en": "I have cities but no houses, mountains but no trees, and water but no fish. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Landkarte",
+     "Ein Spiegel",
+     "Ein Traum"
+    ],
+    "en": [
+     "A map",
+     "A mirror",
+     "A dream"
+    ]
+   },
+   "geloest": {
+    "de": "Klopf, klopf, genau! Du hast einen klaren Kopf.",
+    "en": "Knock, knock, exactly! You have a clear head."
+   },
+   "falsch": {
+    "de": "Knack! Nein, nicht ganz. Horch genauer hin.",
+    "en": "Knack! No, not quite. Listen more closely."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "incubus": {
+  "name": {
+   "de": "Incubus / Succubus",
+   "en": "Incubus / Succubus"
+  },
+  "hintergrund": {
+   "de": "Ein Nachtgeist aus altem europäischem Glauben, der Menschen im Schlaf quält.",
+   "en": "A night spirit from old European belief that torments people in their sleep."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Incubus ist ein Nachtgeist aus dem alten europäischen Glauben, der Menschen im Schlaf quält. Sein weibliches Gegenstück heißt Succubus.",
+    "origin_and_history": "Das Wort stammt aus dem Lateinischen und bedeutet etwa »was auf einem liegt, während man schläft«. Schon in sehr alten Texten aus Mesopotamien gibt es ähnliche Nachtgeister. Im Mittelalter erklärten Menschen damit Albträume und beängstigende Nächte.",
+    "stories_and_traits": "Menschen berichteten, sie könnten sich nicht bewegen, spürten einen Druck auf der Brust und fühlten eine Anwesenheit im Zimmer. Gegen solche Wesen riet man damals zum Beispiel zu Beichte und Kreuzzeichen.",
+    "today": "Heute weiß man: Das kann bei einer Schlaflähmung passieren, wenn der Kopf wach ist, der Körper aber noch schläft. Das ist ziemlich häufig und geht meist schnell vorbei. Wer oft darunter leidet, kann mit einer Ärztin oder einem Arzt sprechen.",
+    "think_about_it": "Wie verändert eine wissenschaftliche Erklärung eine gruselige Geschichte?"
+   },
+   "en": {
+    "summary": "An incubus is a night spirit from old European belief that torments people in their sleep. Its female counterpart is called a succubus.",
+    "origin_and_history": "The word comes from Latin and means roughly 'what lies on you while you sleep'. Very old texts from Mesopotamia already have similar night spirits. In the Middle Ages people used such beings to explain nightmares and frightening nights.",
+    "stories_and_traits": "People reported that they could not move, felt a pressure on the chest and sensed a presence in the room. Against such beings people then advised, for example, confession and the sign of the cross.",
+    "today": "Today we know this can happen in sleep paralysis, when the mind is awake but the body still sleeps. It is quite common and usually passes quickly. Anyone who often suffers from it can talk to a doctor.",
+    "think_about_it": "How does a scientific explanation change a scary story?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Incubus"
+  ],
+  "korrekturen": "Entwurf »Dämonen, die Schläfer in sexueller Gestalt besuchen« nicht übernommen (Kindertext). Das Wiki aus dem Entwurf (Quelle LiveScience) blieb inhaltlich erhalten, die englische Wikipedia bestätigt Namensherkunft und Zusammenhang mit Schlaflähmung. Nur eine Quelle gelesen, LiveScience nicht selbst gelesen und nicht eingetragen.",
+  "fsk": 12,
+  "fsk_grund": "Albtraum- und Schlafdämon; Beschreibung beängstigender Nächte, ohne Details",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was erklärt man heute mit dem Glauben an den Incubus?",
+     "en": "What do we explain today using the belief in the incubus?"
+    },
+    "antworten": {
+     "de": [
+      "Eine Schlaflähmung, bei der der Kopf wach ist, der Körper aber nicht.",
+      "Ein Gewitter in der Nacht.",
+      "Das Schnarchen im Schlaf."
+     ],
+     "en": [
+      "Sleep paralysis, where the mind is awake but the body is not.",
+      "A thunderstorm at night.",
+      "Snoring in sleep."
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was bedeutet das lateinische Wort ungefähr?",
+     "en": "Roughly what does the Latin word mean?"
+    },
+    "antworten": {
+     "de": [
+      "Was auf einem liegt, während man schläft.",
+      "Der Wächter der Nacht.",
+      "Ein Schatten an der Wand."
+     ],
+     "en": [
+      "What lies on you while you sleep.",
+      "The guardian of the night.",
+      "A shadow on the wall."
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Manche erzählen, dass nachts etwas auf der Brust sitzt und man sich nicht rühren kann, bis der Morgen kommt.",
+   "en": "Some say that at night something sits on the chest and you cannot move until morning."
+  },
+  "gruss": {
+   "de": "Schlaf ruhig, kleines Menschlein. Ich bin ja nur ein Schatten in deinem Traum.",
+   "en": "Sleep well, little human. I am only a shadow in your dream."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "chort": {
+  "name": {
+   "de": "Čort / Chort",
+   "en": "Chort"
+  },
+  "hintergrund": {
+   "de": "Der Volksteufel der Slawen. Oft ein Schelm, den schlaue Bauern übertölpeln.",
+   "en": "The folk devil of the Slavs. Often a trickster that clever peasants outwit."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Chort (russisch Tschort, tschechisch Čert) ist ein teufelähnlicher Geist aus dem slawischen Volksglauben. In Märchen ist er oft ein Gauner, der überlistet wird.",
+    "origin_and_history": "Das Wort kommt in vielen slawischen Sprachen vor, seine Herkunft ist ungeklärt. Man stellt ihn meist mit Hörnern, Hufen und Schwanz dar, wie den christlichen Teufel. Im Volksglauben gilt er als niederer Diener des Teufels.",
+    "stories_and_traits": "Er kann sich verwandeln, etwa in einen schönen jungen Mann, und versteckt seine Hörner oder Hufe. Erkennen kann man ihn an den verborgenen Hörnern oder einem einzelnen Huf. In tschechischen und slowakischen Märchen versucht er Menschen zu überreden, und oft wird er von einem klugen Helden überlistet. Manchmal muss er dann sogar eine riesige Arbeit leisten, etwa eine Mauer an einem Tag bauen.",
+    "today": "In ukrainischen Erzählungen ist er manchmal ein »gescheiterter Dämon«, den man für Alltagsdinge wie Schnaps und Tabak verantwortlich macht. In vielen Märchen ist er eher komisch als wirklich furchterregend.",
+    "think_about_it": "Warum lachen Menschen gern über Geschichten, in denen etwas Furchterregendes überlistet wird?"
+   },
+   "en": {
+    "summary": "The chort (Russian chort, Czech čert) is a devil-like spirit from Slavic folk belief. In tales he is often a rogue who gets outwitted.",
+    "origin_and_history": "The word occurs in many Slavic languages, and its origin is unsettled. He is usually drawn with horns, hooves and a tail, like the Christian devil. In folk belief he is a lesser servant of the devil.",
+    "stories_and_traits": "He can change shape, for example into a handsome young man, and hides his horns or hooves. You can recognise him by hidden horns or a single hoof. In Czech and Slovak tales he tries to talk people into bargains, and often a clever hero outwits him. Sometimes he even has to do huge work, such as building a wall in one day.",
+    "today": "In Ukrainian tales he is sometimes a 'failed demon' blamed for everyday things like liquor and tobacco. In many tales he is more comic than truly frightening.",
+    "think_about_it": "Why do people enjoy stories in which something frightening gets outwitted?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Chort"
+  ],
+  "korrekturen": "Begegnung duel -> riddle (Teufelsfigur des gelebten Christentums). Entwurf »Schelm, den Bauern überlisten« passt für tschechisch/slowakische Märchen; die russische Vorstellung ist ernster (er nimmt Seelen). Das Entwurfs-Fehlen des Wikis ergänzt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Woran kann man laut Märchen einen verwandelten Čert erkennen?",
+     "en": "According to the tales, how can you recognise a disguised čert?"
+    },
+    "antworten": {
+     "de": [
+      "An versteckten Hörnern oder einem einzelnen Huf.",
+      "An einem roten Mantel.",
+      "An seiner lauten Stimme."
+     ],
+     "en": [
+      "By hidden horns or a single hoof.",
+      "By a red coat.",
+      "By his loud voice."
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was geschieht in tschechischen und slowakischen Märchen oft mit dem Čert?",
+     "en": "What often happens to the čert in Czech and Slovak tales?"
+    },
+    "antworten": {
+     "de": [
+      "Ein kluger Held überlistet ihn.",
+      "Er wird zum König gekrönt.",
+      "Er zieht in eine Stadt."
+     ],
+     "en": [
+      "A clever hero outwits him.",
+      "He is crowned king.",
+      "He moves to a city."
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Die Alten sagen, ein Fremder in feiner Kleidung mit seltsamem Gang sei schon einmal im Dorf gewesen und habe sich verraten.",
+   "en": "The old folk say a stranger in fine clothes with an odd walk was in the village once and gave himself away."
+  },
+  "gruss": {
+   "de": "Ha! Ein kluger Kopf? Dann zeig, was du kannst. Ich liebe Wetten!",
+   "en": "Ha! A clever head? Then show what you've got. I love a bet!"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was wird nasser, je mehr es trocknet?",
+    "en": "What gets wetter the more it dries?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Handtuch",
+     "Ein Schwamm",
+     "Ein Regenschirm"
+    ],
+    "en": [
+     "A towel",
+     "A sponge",
+     "An umbrella"
+    ]
+   },
+   "geloest": {
+    "de": "Verflixt, getroffen! Du hast mich schon wieder überlistet.",
+    "en": "Drat, you got it! You outwitted me again."
+   },
+   "falsch": {
+    "de": "Hihi, reingefallen! Das war nicht die richtige Antwort.",
+    "en": "Hehe, fooled you! That wasn't the right answer."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "alk": {
+  "name": {
+   "de": "Al / Alk",
+   "en": "Al / Alk"
+  },
+  "hintergrund": {
+   "de": "Böser Geist aus Armenien und dem Kaukasus, der Müttern und Neugeborenen schaden soll.",
+   "en": "Evil spirit from Armenia and the Caucasus said to harm mothers and newborns."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Al (im Armenischen auch Alk) ist ein böser Geist aus dem Volksglauben des Kaukasus, Armeniens und Irans. Man fürchtete ihn rund um Geburten.",
+    "origin_and_history": "In Armenien stellte man sich Als als hässliche alte Wesen vor, mit einer Nase aus Lehm, feurigen Augen und Eisenzähnen. In Iran beschreibt man sie als knochig, mit rotem Gesicht und einem Korb auf der Schulter. Der Glaube ist sehr alt und in vielen Ländern verbreitet.",
+    "stories_and_traits": "Er soll Frauen vor, bei und nach der Geburt bedrohen und Neugeborenen schaden. Man hielt ihn deshalb von Mutter und Kind fern. Schutz sollten Eisen, Zwiebeln, Knoblauch, Amulette und Gebete bieten. Wichtig war auch, dass der Al kein Wasser erreicht.",
+    "today": "Der Glaube zeigt, wie groß früher die Angst vor Geburten war, als es noch keine moderne Medizin gab. Heute helfen Hebammen und Ärztinnen.",
+    "think_about_it": "Was hat sich verändert, seit es Hebammen und Krankenhäuser gibt?"
+   },
+   "en": {
+    "summary": "The Al (also Alk in Armenian) is an evil spirit from the folk belief of the Caucasus, Armenia and Iran. People feared it around childbirth.",
+    "origin_and_history": "In Armenia Als were imagined as ugly old beings with a clay nose, fiery eyes and iron teeth. In Iran they are described as bony, with a red face and a basket on the shoulder. The belief is very old and widespread across many countries.",
+    "stories_and_traits": "It was said to threaten women before, during and after birth and to harm newborns. So people kept it away from mother and child. Iron, onions, garlic, charms and prayers were meant to protect. It was also important that the Al did not reach water.",
+    "today": "The belief shows how great the fear of childbirth used to be before modern medicine. Today midwives and doctors help.",
+    "think_about_it": "What has changed since there are midwives and hospitals?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Al_(folklore)"
+  ],
+  "korrekturen": "Name: die Quelle führt das Wesen als Al (armenisch Als), »Alk« als Schreibweise nicht eigens belegt. Entwurf »Armenian Alk, Caucasus-wide set« ist breiter: der Glaube ist armenisch, iranisch, zentralasiatisch. Schilderung der Organraub-Einzelheiten weggelassen. Georgische und ossetische Sammlungen nicht gelesen.",
+  "fsk": 12,
+  "fsk_grund": "Bedrohung von Müttern und Neugeborenen, gruseliger Geist",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was sollte laut Volksglauben vor dem Al schützen?",
+     "en": "According to folk belief, what was meant to protect against the Al?"
+    },
+    "antworten": {
+     "de": [
+      "Zum Beispiel Eisen, Zwiebeln oder Knoblauch.",
+      "Ein lauter Trommelschlag.",
+      "Ein rotes Tuch vor der Tür."
+     ],
+     "en": [
+      "For example iron, onions or garlic.",
+      "A loud drumbeat.",
+      "A red cloth at the door."
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was durfte der Al laut Glauben nicht erreichen?",
+     "en": "What was the Al not allowed to reach, according to belief?"
+    },
+    "antworten": {
+     "de": [
+      "Wasser",
+      "Eine Straße",
+      "Einen Hügel"
+     ],
+     "en": [
+      "Water",
+      "A road",
+      "A hill"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt, dass in manchen Dörfern ein Messer unter dem Kopfkissen der jungen Mutter liegt.",
+   "en": "People say that in some villages a knife lies under a young mother's pillow."
+  },
+  "gruss": {
+   "de": "Hrrr! Ich rieche frische Milch und neues Leben. Aus dem Weg, kleiner Mensch!",
+   "en": "Hrrr! I smell fresh milk and new life. Out of my way, little human!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "kitsune-fox-form": {
+  "name": {
+   "de": "Kitsune",
+   "en": "Kitsune"
+  },
+  "hintergrund": {
+   "de": "Fuchsgeist Japans: mehr Schweife mit dem Alter, Bote der Reisgöttin Inari oder Trickser.",
+   "en": "Japan's fox spirit: more tails with age, a messenger of rice deity Inari or a trickster."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Kitsune ist ein Fuchs mit übernatürlichen Kräften aus der japanischen Volkskunde. Je älter er wird, desto mächtiger ist er.",
+    "origin_and_history": "Füchse haben in Japan eine lange Geschichte im Volksglauben, viele Züge kamen auch aus chinesischen Geschichten. Kitsune dienen als Boten von Inari, der Gottheit des Reises. Weiße Füchse gelten als gutes Zeichen, und Fuchsfiguren bewachen Inari-Schreine wie den Fushimi Inari in Kyoto.",
+    "stories_and_traits": "Mit dem Alter bekommt ein Fuchs mehr Schweife, am häufigsten erzählt man von einem, fünf, sieben oder neun. Nach etwa 100 Jahren kann er menschliche Gestalt annehmen, oft als schöne Frau. Verraten können ihn sein Schweif, Angst vor Hunden oder Trunkenheit. Gute Füchse (Zenko) dienen Inari, wilde (Yako) sind Schelme, die Reisende in die Irre führen. Die Quelle sagt, diese strenge Trennung wurde wohl von Gelehrten betont, nicht vom einfachen Volk.",
+    "today": "Fuchsfiguren stehen an Schreinen, und der Kitsune ist in Filmen, Anime und Spielen beliebt, zum Beispiel als neunschwänziger Fuchs in »Naruto«.",
+    "think_about_it": "Warum gilt der Fuchs wohl in so vielen Kulturen als klug?"
+   },
+   "en": {
+    "summary": "The kitsune is a fox with supernatural powers in Japanese folklore. The older it gets, the more powerful it is.",
+    "origin_and_history": "Foxes have a long place in Japanese folk belief, and many traits also came from Chinese stories. Kitsune serve as messengers of Inari, the deity of rice. White foxes count as a good sign, and fox statues guard Inari shrines such as Fushimi Inari in Kyoto.",
+    "stories_and_traits": "With age a fox gains more tails; one, five, seven or nine are told most often. After about 100 years it can take human form, often as a beautiful woman. Its tail, fear of dogs or drunkenness can give it away. Good foxes (zenko) serve Inari, wild ones (yako) are tricksters who lead travellers astray. The source says this strict split was probably stressed by scholars, not by ordinary people.",
+    "today": "Fox statues stand at shrines, and the kitsune is popular in films, anime and games, for example as the nine-tailed fox in 'Naruto'.",
+    "think_about_it": "Why is the fox seen as clever in so many cultures?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Kitsune"
+  ],
+  "korrekturen": "Entwurf im Kern bestätigt. Neun Schweife stammen laut Quelle weitgehend aus chinesischen Klassikern. Zenko/Yako-Trennung vermutlich eher von Gelehrten betont. Fuchsbesessenheit (kitsunetsuki) im Kindertext weggelassen. Nur den ersten Teil der sehr langen Seite gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wem dienen die guten Füchse (Zenko)?",
+     "en": "Whom do the good foxes (zenko) serve?"
+    },
+    "antworten": {
+     "de": [
+      "Inari, der Gottheit des Reises.",
+      "Dem Mondgott.",
+      "Dem Kaiser von Japan."
+     ],
+     "en": [
+      "Inari, the deity of rice.",
+      "The moon god.",
+      "The emperor of Japan."
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wodurch kann man einen Fuchs in Menschengestalt verraten?",
+     "en": "What can give away a fox in human form?"
+    },
+    "antworten": {
+     "de": [
+      "Durch seinen Schweif, Angst vor Hunden oder Trunkenheit.",
+      "Durch seine blauen Augen.",
+      "Durch seinen Hunger auf Fisch."
+     ],
+     "en": [
+      "Its tail, fear of dogs or drunkenness.",
+      "Its blue eyes.",
+      "Its hunger for fish."
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Waldrand soll eine fremde Frau stehen, die sich vor jedem Hund fürchtet.",
+   "en": "A strange woman is said to stand at the forest edge who is afraid of every dog."
+  },
+  "gruss": {
+   "de": "Ach, ein Besuch. Ich habe neun Schweife und eine Frage. Magst du spielen?",
+   "en": "Ah, a visitor. I have nine tails and a question. Care to play?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich spreche ohne Mund und höre ohne Ohren. Ich habe keinen Körper, aber ich lebe, wenn der Wind weht. Was bin ich?",
+    "en": "I speak without a mouth and hear without ears. I have no body, but I live when the wind blows. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Echo",
+     "Ein Schatten",
+     "Ein Traum"
+    ],
+    "en": [
+     "An echo",
+     "A shadow",
+     "A dream"
+    ]
+   },
+   "geloest": {
+    "de": "Sehr klug. Du hörst wie ein Fuchs. Geh in Frieden.",
+    "en": "Very clever. You listen like a fox. Go in peace."
+   },
+   "falsch": {
+    "de": "Ach, nicht ganz. Aber nimm es leicht, es war nur ein Spiel.",
+    "en": "Ah, not quite. But take it lightly, it was only a game."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "korn",
+   "bitte": {
+    "de": "Für den Schrein von Inari fehlt noch ein Sack Reis oder Korn. Kannst du mir einen bringen?",
+    "en": "The shrine of Inari still lacks a sack of rice or grain. Can you bring me one?"
+   },
+   "dank": {
+    "de": "Inari wird zufrieden sein. Mögen deine Felder reich tragen.",
+    "en": "Inari will be pleased. May your fields bear richly."
+   }
+  },
+  "gespraech": null
+ },
+ "zashiki-warashi": {
+  "name": {
+   "de": "Zashiki-warashi",
+   "en": "Zashiki-warashi"
+  },
+  "hintergrund": {
+   "de": "Kindergeist alter Häuser im Norden Japans. Er bringt Glück, und wenn er geht, wendet es sich.",
+   "en": "Child spirit of old houses in northern Japan. He brings luck, and when he leaves, fortune turns."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Zashiki-warashi sind kindliche Hausgeister aus der japanischen Volkskunde. Man erzählt von ihnen vor allem in Iwate und anderen Teilen des Tōhoku im Norden Japans.",
+    "origin_and_history": "Meldungen gibt es aus Iwate, Aomori, Miyagi und Akita. Woher der Glaube kommt, ist umstritten. Es gibt mehrere Deutungen, zum Beispiel als schützende Kindgestalt aus dem Buddhismus oder als verwandelte Wasserwesen.",
+    "stories_and_traits": "Sie sehen aus wie Kinder von etwa 3 bis 15 Jahren, oft mit rotem Gesicht und kurzen Haaren. Sie sind verspielt und necken: Sie hinterlassen Fußspuren in Asche, machen Geräusche wie ein Spinnrad und drehen Kissen um. Manchmal spielen sie mit den Kindern des Hauses.",
+    "today": "In einem Haus mit einem Zashiki-warashi soll es der Familie gut gehen. Zieht er aus, heißt es, geht es bergab. Manche stellen ihm Gaben wie Reis mit roten Bohnen hin.",
+    "think_about_it": "Warum glauben Menschen wohl gern, dass das Glück an einem Ort oder einem Wesen hängt?"
+   },
+   "en": {
+    "summary": "Zashiki-warashi are child-like house spirits from Japanese folklore. They are mostly told about in Iwate and other parts of Tōhoku in northern Japan.",
+    "origin_and_history": "Reports come from Iwate, Aomori, Miyagi and Akita. Where the belief comes from is debated. There are several explanations, for example as a protective child figure from Buddhism or as transformed water beings.",
+    "stories_and_traits": "They look like children of about 3 to 15 years, often with a red face and short hair. They are playful and tease: they leave footprints in ash, make sounds like a spinning wheel and turn pillows over. Sometimes they play with the children of the house.",
+    "today": "A house with a zashiki-warashi is said to prosper. If he moves out, they say things go downhill. Some leave offerings for him such as rice with red beans.",
+    "think_about_it": "Why do people like to believe that luck depends on a place or a being?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Zashiki-warashi"
+  ],
+  "korrekturen": "Entwurf bestätigt (Glück im Haus, Niedergang beim Weggehen). Die im Entwurf genannte Deutung als Geist getöteter Kinder (mabiki) ist laut Quelle eine von mehreren, umstritten, und im Kindertext weggelassen. Nur eine Quelle gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was soll geschehen, wenn ein Zashiki-warashi ein Haus verlässt?",
+     "en": "What is said to happen when a zashiki-warashi leaves a house?"
+    },
+    "antworten": {
+     "de": [
+      "Es geht der Familie schlechter.",
+      "Das Haus wird größer.",
+      "Es kommt ein neuer Geist."
+     ],
+     "en": [
+      "The family does worse.",
+      "The house gets bigger.",
+      "A new spirit comes."
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wo erzählt man vor allem von den Zashiki-warashi?",
+     "en": "Where are the zashiki-warashi mostly told about?"
+    },
+    "antworten": {
+     "de": [
+      "In Iwate und im Norden Japans (Tōhoku).",
+      "Auf der Insel Okinawa.",
+      "In der Stadt Tokio."
+     ],
+     "en": [
+      "In Iwate and northern Japan (Tōhoku).",
+      "On the island of Okinawa.",
+      "In the city of Tokyo."
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In einem alten Haus soll morgens ein kleiner Fußabdruck in der Asche gewesen sein, obwohl alle Kinder noch schliefen.",
+   "en": "In an old house a small footprint is said to have been in the ash in the morning although all the children were still asleep."
+  },
+  "gruss": {
+   "de": "Hihi! Du hast mich gesehen. Hast du etwas Leckeres für mich?",
+   "en": "Hehe! You saw me. Do you have something tasty for me?"
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "brei",
+   "bitte": {
+    "de": "Ich habe Hunger. Hast du eine Schüssel warmen Brei für mich?",
+    "en": "I am hungry. Do you have a bowl of warm porridge for me?"
+   },
+   "dank": {
+    "de": "Lecker! Ich bleibe bei dir, solange es dir gut geht. Hihi.",
+    "en": "Yummy! I'll stay with you as long as things go well. Hehe."
+   }
+  },
+  "gespraech": null
+ },
+ "hitotsume-koz": {
+  "name": {
+   "de": "Hitotsume-kozō",
+   "en": "Hitotsume-kozō"
+  },
+  "hintergrund": {
+   "de": "Ein Junge mit einem einzigen Auge mitten auf der Stirn, der Leute erschreckt.",
+   "en": "A boy with a single eye in the middle of his forehead who startles people."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Hitotsume-kozō ist ein harmloser Yōkai aus Japan. Er sieht aus wie ein kahler Junge mit einem einzigen Auge mitten auf der Stirn.",
+    "origin_and_history": "Er trägt die Kleidung eines jungen Mönchs in Ausbildung. Wo er herkommt, ist unklar. Eine Theorie bringt ihn mit einem einäugigen Priester vom Berg Hiei in Verbindung. Der Volkskundler Kunio Yanagita meinte, Yōkai seien gefallene Götter, und der Hitotsume-kozō ein gefallener Berggott.",
+    "stories_and_traits": "Er taucht plötzlich auf, um Menschen zu erschrecken, und richtet kaum Schaden an. In einer bekannten Geschichte rollt er eine hängende Bildrolle auf und ab und zeigt, wenn man ihn stellt, sein eines Auge. Weil er so harmlos ist, wird er oft niedlich oder lustig gezeichnet.",
+    "today": "Er kommt in Karten- und Brettspielen vor, und auf der Mizuki-Shigeru-Straße steht eine Statue von ihm.",
+    "think_about_it": "Warum macht ein kleiner Schreck manchmal Spaß, wenn man weiß, dass nichts passiert?"
+   },
+   "en": {
+    "summary": "The hitotsume-kozō is a harmless yōkai from Japan. He looks like a bald boy with a single eye in the middle of his forehead.",
+    "origin_and_history": "He wears the clothes of a young trainee monk. Where he comes from is unclear. One theory links him to a one-eyed priest from Mount Hiei. The folklorist Kunio Yanagita thought yōkai were fallen gods, and the hitotsume-kozō a fallen mountain god.",
+    "stories_and_traits": "He appears suddenly to startle people and does hardly any harm. In a well-known story he rolls a hanging scroll up and down and, when confronted, shows his one eye. Because he is so harmless, he is often drawn cute or funny.",
+    "today": "He appears in card and board games, and a statue of him stands on Mizuki Shigeru Road.",
+    "think_about_it": "Why is a small scare sometimes fun when you know nothing will happen?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Hitotsume-kozo"
+  ],
+  "korrekturen": "Entwurf (einäugiger Junge, erschreckt Leute, harmlos) bestätigt. »Diener eines Berggotts« ist nur eine Theorie von Yanagita (gefallener Berggott), kein belegter Fakt: als Theorie gekennzeichnet. Deutung als Geburtsfehler im Kindertext weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was tut der Hitotsume-kozō in der bekannten Geschichte mit der Bildrolle?",
+     "en": "What does the hitotsume-kozō do with the scroll in the well-known story?"
+    },
+    "antworten": {
+     "de": [
+      "Er rollt sie auf und ab und zeigt dann sein Auge.",
+      "Er malt ein Bild darauf.",
+      "Er versteckt sie im Schrank."
+     ],
+     "en": [
+      "He rolls it up and down and then shows his eye.",
+      "He paints a picture on it.",
+      "He hides it in a cupboard."
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie sieht der Hitotsume-kozō aus?",
+     "en": "What does the hitotsume-kozō look like?"
+    },
+    "antworten": {
+     "de": [
+      "Wie ein kahler Junge mit einem Auge auf der Stirn.",
+      "Wie ein Hund mit zwei Köpfen.",
+      "Wie ein Vogel mit Flügeln aus Papier."
+     ],
+     "en": [
+      "Like a bald boy with one eye on his forehead.",
+      "Like a dog with two heads.",
+      "Like a bird with paper wings."
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf dem Heimweg im Dunkeln soll einmal ein Junge mit nur einem Auge aus dem Gebüsch geschaut haben.",
+   "en": "On the way home in the dark a boy with only one eye is said to have peeked out of the bushes once."
+  },
+  "gruss": {
+   "de": "Buh! Hast du dich erschreckt? Hihi, ich will dir nichts tun.",
+   "en": "Boo! Did I scare you? Hehe, I don't want to hurt you."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "laterne",
+   "bitte": {
+    "de": "Der Weg ist so dunkel, und ich sehe mit meinem einen Auge nicht gut. Hast du eine Laterne für mich?",
+    "en": "The path is so dark, and I can't see well with my one eye. Do you have a lantern for me?"
+   },
+   "dank": {
+    "de": "Jetzt sehe ich alles. Danke, ich erschrecke dich nie wieder, na ja, fast nie.",
+    "en": "Now I can see everything. Thanks, I'll never scare you again. Well, almost never."
+   }
+  },
+  "gespraech": null
+ },
+ "ma-x": {
+  "name": {
+   "de": "Ma Xó",
+   "en": "Ma Xó"
+  },
+  "hintergrund": {
+   "de": "Ein Geist, der sich in den Ecken des Zimmers verstecken soll. Quellenlage dünn.",
+   "en": "A ghost said to hide in the corners of a room. Sources are thin."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ma Xó ist ein Geist aus der vietnamesischen Volkssprache, der sich in Zimmerecken verstecken soll. Zuverlässige Quellen dazu haben wir nicht gefunden.",
+    "origin_and_history": "Der Name bedeutet etwa »Geist der Ecke«. Wie alt der Glaube ist und woher er kommt, ist uns unklar.",
+    "stories_and_traits": "Es heißt, er lauere in dunklen Ecken von Räumen. Was er tut, wird nicht genau überliefert. Das Gefühl, dass sich etwas in einer Ecke verbirgt, kennen viele Menschen.",
+    "today": "Wir wissen nicht, wie bekannt die Figur heute noch ist. Wer mehr über sie wissen will, sollte vietnamesische Quellen fragen.",
+    "think_about_it": "Warum wirken dunkle Ecken im Zimmer manchmal unheimlich, obwohl nichts darin ist?"
+   },
+   "en": {
+    "summary": "Ma Xó is a ghost from Vietnamese everyday language said to hide in the corners of rooms. We found no reliable sources about it.",
+    "origin_and_history": "The name means roughly 'ghost of the corner'. How old the belief is and where it comes from is unclear to us.",
+    "stories_and_traits": "It is said to lurk in dark corners of rooms. What it does is not clearly handed down. Many people know the feeling that something is hiding in a corner.",
+    "today": "We do not know how well known the figure is today. Anyone who wants to know more should ask Vietnamese sources.",
+    "think_about_it": "Why do dark corners in a room sometimes feel spooky even when nothing is in them?"
+   }
+  },
+  "quellen": [],
+  "korrekturen": "Keine verlässliche Quelle gefunden (en.wikipedia Ma_Xó und Vietnamese_folklore: Seite nicht vorhanden). Name »Geist der Ecke« aus dem Entwurf abgeleitet, nicht belegt. Alles Weitere unbelegt: nicht gedeutet (kein »steht für Unbehagen«). Quiz nur zum Text.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wo soll Ma Xó sich verstecken?",
+     "en": "Where is Ma Xó said to hide?"
+    },
+    "antworten": {
+     "de": [
+      "In den Ecken von Zimmern.",
+      "Auf dem Dachboden.",
+      "Im Brunnen."
+     ],
+     "en": [
+      "In the corners of rooms.",
+      "In the attic.",
+      "In the well."
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie viel weiß man laut Text sicher über Ma Xó?",
+     "en": "According to the text, how much is known for sure about Ma Xó?"
+    },
+    "antworten": {
+     "de": [
+      "Nur wenig, die Quellen sind dünn.",
+      "Alles, es gibt viele Bücher.",
+      "Man weiß genau, wann er entstand."
+     ],
+     "en": [
+      "Only little, the sources are thin.",
+      "Everything, there are many books.",
+      "We know exactly when he arose."
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Manche sagen, in der dunkelsten Zimmerecke sei jemand, der nur zusieht.",
+   "en": "Some say that in the darkest corner of the room someone is there who only watches."
+  },
+  "gruss": {
+   "de": "Psst. Ich sitze in der Ecke. Keine Angst, ich schaue nur zu.",
+   "en": "Psst. I sit in the corner. Don't worry, I'm only watching."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich stehe in einer Ecke, aber reise um die ganze Welt. Was bin ich?",
+    "en": "I stay in a corner but travel all around the world. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Briefmarke",
+     "Ein Besen",
+     "Ein Schrank"
+    ],
+    "en": [
+     "A stamp",
+     "A broom",
+     "A cupboard"
+    ]
+   },
+   "geloest": {
+    "de": "Genau. Du bist aufmerksam. Das gefällt mir.",
+    "en": "Exactly. You are attentive. I like that."
+   },
+   "falsch": {
+    "de": "Nein, das war es nicht. Schau noch einmal genau hin.",
+    "en": "No, that wasn't it. Look again closely."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "mae-nak": {
+  "name": {
+   "de": "Mae Nak",
+   "en": "Mae Nak"
+  },
+  "hintergrund": {
+   "de": "Thailändische Geistergeschichte aus Bangkok: Eine verstorbene Mutter bleibt bei ihrem Mann.",
+   "en": "Thai ghost story from Bangkok: a mother who died stays with her husband."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Mae Nak ist ein bekannter Geist aus Thailand. Ihre Geschichte spielt im Bangkok des 19. Jahrhunderts.",
+    "origin_and_history": "Nak stirbt bei der Geburt ihres Kindes, während ihr Mann Mak im Krieg ist. Als Mak zurückkehrt, lebt er mit ihr und dem Kind zusammen, ohne zu wissen, dass beide gestorben sind. Als ihr Arm sich unmöglich weit streckt, um eine Limette zu holen, versteht er, dass sie ein Geist ist, und flieht.",
+    "stories_and_traits": "Mak rettet sich in den Tempel Wat Mahabut, den Geister nicht betreten können. Die Geschichte endet in verschiedenen Fassungen unterschiedlich: Mal bannt ein Mönch Naks Geist in ein Gefäß, mal überredet er sie zu gehen. Sie steht für ewige Liebe und Treue.",
+    "today": "Im Tempel am Phra-Khanong-Kanal gibt es einen Schrein mit einer Statue von Nak und ihrem Kind. Menschen bitten dort zum Beispiel um eine leichte Geburt und bringen Stoffe, Früchte und Lotosblüten. Die Geschichte wurde oft verfilmt, zum Beispiel in »Nang Nak« (1999).",
+    "think_about_it": "Ist Mae Naks Liebe schön, traurig oder beides?"
+   },
+   "en": {
+    "summary": "Mae Nak is a well-known ghost from Thailand. Her story is set in 19th-century Bangkok.",
+    "origin_and_history": "Nak dies in childbirth while her husband Mak is away at war. When Mak returns, he lives with her and the child without knowing that both have died. When her arm stretches impossibly far to pick up a lime, he realises she is a ghost and flees.",
+    "stories_and_traits": "Mak saves himself in the temple Wat Mahabut, which ghosts cannot enter. The story ends differently in different versions: sometimes a monk traps Nak's spirit in a jar, sometimes he persuades her to leave. She stands for eternal love and devotion.",
+    "today": "At the temple on the Phra Khanong canal there is a shrine with a statue of Nak and her child. People ask there, for example, for an easy birth, and bring cloth, fruit and lotuses. The story has often been filmed, for example in 'Nang Nak' (1999).",
+    "think_about_it": "Is Mae Nak's love beautiful, sad or both?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Mae_Nak_Phra_Khanong"
+  ],
+  "korrekturen": "Entwurf bestätigt; der Hinweis »lebte mit ihrem Mann weiter« ergänzt (er wusste es nicht, Auslöser Armstrecken). Schrein 1997 an anderen Ort versetzt (Suan Luang), im Kindertext nicht nötig.",
+  "fsk": 12,
+  "fsk_grund": "Tod von Mutter und Kind bei der Geburt, Geistergeschichte",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Woran merkt Mak, dass Nak ein Geist ist?",
+     "en": "How does Mak notice that Nak is a ghost?"
+    },
+    "antworten": {
+     "de": [
+      "Ihr Arm streckt sich unmöglich weit, um eine Limette zu holen.",
+      "Sie kann nicht kochen.",
+      "Sie spricht in einer fremden Sprache."
+     ],
+     "en": [
+      "Her arm stretches impossibly far to pick up a lime.",
+      "She cannot cook.",
+      "She speaks in a foreign language."
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wohin flieht Mak, weil Geister dort nicht hinein können?",
+     "en": "Where does Mak flee because ghosts cannot enter?"
+    },
+    "antworten": {
+     "de": [
+      "In den Tempel Wat Mahabut.",
+      "In einen Wald.",
+      "Auf ein Boot."
+     ],
+     "en": [
+      "Into the temple Wat Mahabut.",
+      "Into a forest.",
+      "Onto a boat."
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "An einem Kanal in Bangkok soll eine Frau bis heute auf ihren Mann warten.",
+   "en": "At a canal in Bangkok a woman is said to be waiting for her husband to this day."
+  },
+  "gruss": {
+   "de": "Komm näher, ich tue dir nichts. Ich habe nur ein Rätsel für dich.",
+   "en": "Come closer, I won't hurt you. I just have a riddle for you."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was gehört dir, wird aber meistens von anderen benutzt?",
+    "en": "What belongs to you but is mostly used by others?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Name",
+     "Dein Bett",
+     "Dein Schuh"
+    ],
+    "en": [
+     "Your name",
+     "Your bed",
+     "Your shoe"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, dein Name. Klug und still wie der Mond.",
+    "en": "Yes, your name. Clever and quiet like the moon."
+   },
+   "falsch": {
+    "de": "Nein. Denk nach, was andere öfter sagen als du.",
+    "en": "No. Think about what others say more often than you do."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "ngozi": {
+  "name": {
+   "de": "Ngozi",
+   "en": "Ngozi"
+  },
+  "hintergrund": {
+   "de": "Rachegeist der Shona in Simbabwe: Der Geist eines Menschen, dem Unrecht geschah.",
+   "en": "Avenging spirit of the Shona in Zimbabwe: the spirit of someone who was wronged."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ngozi ist ein Rachegeist im Glauben der Shona in Simbabwe. Der Geist eines Menschen, dem Unrecht geschah, soll Wiedergutmachung verlangen.",
+    "origin_and_history": "Das Wort ngozi wird in einer Quelle als »rächender Geist« beschrieben. Die Shona glauben auch an Ahnengeister, die zwischen den Lebenden und Gott vermitteln können. Menschen, die ein Unrecht begangen haben, sollen vom Geist des Betroffenen verfolgt werden.",
+    "stories_and_traits": "Laut der Überlieferung, auf die sich dieser Text stützt, plagt ein Ngozi die Familie, die am Unrecht schuld ist, so lange, bis der Fehler wiedergutgemacht ist. Wiedergutmachung heißt dabei Ausgleich und Versöhnung. Damit ist der Glaube eine Mahnung, Unrecht nicht zu verstecken.",
+    "today": "Der Glaube lebt in Teilen Simbabwes bis heute. Er zeigt, wie wichtig es ist, Fehler offen zuzugeben und Gerechtigkeit herzustellen.",
+    "think_about_it": "Warum ist es wichtig, Unrecht wiedergutzumachen, auch wenn es lange her ist?"
+   },
+   "en": {
+    "summary": "Ngozi is an avenging spirit in the belief of the Shona in Zimbabwe. The spirit of a person who was wronged is said to demand redress.",
+    "origin_and_history": "The word ngozi is described in one source as an 'avenging spirit'. The Shona also believe in ancestral spirits that can mediate between the living and God. People who committed a wrong are said to be pursued by the spirit of the person affected.",
+    "stories_and_traits": "According to the tradition this text relies on, an ngozi torments the family responsible for the wrong until the wrong is put right. Putting right means compensation and reconciliation. So the belief is a reminder not to hide wrongdoing.",
+    "today": "The belief lives on in parts of Zimbabwe today. It shows how important it is to admit mistakes openly and to make things just.",
+    "think_about_it": "Why is it important to make up for a wrong, even if it was a long time ago?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Shona_people"
+  ],
+  "korrekturen": "Nur dünn belegt: die gelesene Seite (Shona people) nennt ngozi nur als »avenging spirit« (Rachegeist). Das Ausgleichs- und Versöhnungsmotiv und die Heimsuchung der schuldigen Familie stammen aus dem Entwurf und sind nicht geprüft. Begegnung duel -> riddle (Figur einer heute gelebten Tradition, kein heiliges Wesen). Shona-Quellen fehlen noch.",
+  "fsk": 12,
+  "fsk_grund": "Rachegeist, Thema Unrecht und Tod",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie wird ngozi in der gelesenen Quelle beschrieben?",
+     "en": "How is ngozi described in the source that was read?"
+    },
+    "antworten": {
+     "de": [
+      "Als rächender Geist.",
+      "Als Schutzgeist der Ernte.",
+      "Als Wettergeist."
+     ],
+     "en": [
+      "As an avenging spirit.",
+      "As a harvest protector.",
+      "As a weather spirit."
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wann soll ein Ngozi laut Überlieferung aufhören, die Familie zu plagen?",
+     "en": "When is an ngozi said to stop tormenting the family?"
+    },
+    "antworten": {
+     "de": [
+      "Wenn das Unrecht wiedergutgemacht wird.",
+      "Wenn es regnet.",
+      "Wenn die Familie wegzieht."
+     ],
+     "en": [
+      "When the wrong is put right.",
+      "When it rains.",
+      "When the family moves away."
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man sagt, wer einem anderen Unrecht tut, höre vielleicht noch lange eine Stimme, die Gerechtigkeit will.",
+   "en": "People say someone who wrongs another may long hear a voice that wants justice."
+  },
+  "gruss": {
+   "de": "Ich suche Gerechtigkeit. Ich stelle dir ein Rätsel, und du antwortest ehrlich.",
+   "en": "I seek justice. I will set you a riddle, and you answer honestly."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr du davon nimmst, desto mehr bleibt zurück. Was ist es?",
+    "en": "The more you take of it, the more you leave behind. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Schritte",
+     "Äpfel",
+     "Wasser"
+    ],
+    "en": [
+     "Steps",
+     "Apples",
+     "Water"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Man hinterlässt seine Spuren. Geh mit gutem Gewissen.",
+    "en": "Right. One leaves one's traces behind. Go with a clear conscience."
+   },
+   "falsch": {
+    "de": "Nein. Denk daran, was du hinterlässt, wenn du gehst.",
+    "en": "No. Think about what you leave behind when you go."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "saci": {
+  "name": {
+   "de": "Saci",
+   "en": "Saci"
+  },
+  "hintergrund": {
+   "de": "Einbeiniger Schelm Brasiliens mit roter Mütze, der im Wirbelwind kommt und Streiche spielt.",
+   "en": "One-legged trickster of Brazil with a red cap, who comes in a whirlwind and plays pranks."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Saci ist ein einbeiniger Schelm aus der brasilianischen Volkskunde. Er geht auf die Tupi und Guarani zurück und vermischte sich später mit afrikanischen und europäischen Erzählungen.",
+    "origin_and_history": "Der Name kommt vielleicht aus der Tupi-Sprache. Der Saci-Pererê war ursprünglich ein Vogel aus der Familie der Kuckucke, und manche meinen, daraus wurde die einbeinige Gestalt. 1917 sammelte der Schriftsteller Monteiro Lobato Geschichten über den Saci bei Lesern in São Paulo. Sein Kinderbuch von 1921 machte die Figur sehr bekannt.",
+    "stories_and_traits": "Meist ist er ein Junge mit einem Bein, einer Pfeife und einer roten Mütze, die ihm seine Kräfte gibt. Er kommt in einem Wirbelwind und spielt Streiche: Er lässt Milch sauer werden, verknotet Pferdemähnen und versteckt kleine Dinge. Wasser mag er nicht. Man kann ihn in einer Flasche fangen, und wer seine Mütze stiehlt, hat Macht über ihn.",
+    "today": "Im Bundesstaat São Paulo wurde der 31. Oktober 2004 zum Saci-Tag erklärt, als Gegenstück zu Halloween, in ganz Brasilien 2010. Gefeiert wird er aber nur selten.",
+    "think_about_it": "Wie verändert sich eine alte Sage, wenn sie in einem Buch aufgeschrieben wird?"
+   },
+   "en": {
+    "summary": "Saci is a one-legged trickster from Brazilian folklore. He goes back to the Tupi and Guarani and later mixed with African and European stories.",
+    "origin_and_history": "The name may come from the Tupi language. The saci-pererê was originally a bird of the cuckoo family, and some think the one-legged figure grew out of it. In 1917 the writer Monteiro Lobato collected stories about Saci from readers in São Paulo. His children's book of 1921 made the figure very famous.",
+    "stories_and_traits": "Usually he is a boy with one leg, a pipe and a red cap that gives him his powers. He arrives in a whirlwind and plays pranks: he sours milk, tangles horses' manes and hides small things. He dislikes water. He can be caught in a bottle, and whoever steals his cap gains power over him.",
+    "today": "In the state of São Paulo, 31 October was made Saci Day in 2004 as an alternative to Halloween, and across Brazil in 2010. But few people celebrate it.",
+    "think_about_it": "How does an old tale change when it is written down in a book?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Saci_(folklore)"
+  ],
+  "korrekturen": "Entwurf im Kern bestätigt. Ursprung: Tupi/Guarani, später Mischung mit afrikanischen und europäischen Elementen. Lobato: Umfrage 1917, Buch 1921. Saci-Tag 31. Oktober: São Paulo 2004, landesweit 2010, aber kaum gefeiert. Weitere Studien nicht gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was gibt dem Saci seine Kräfte?",
+     "en": "What gives Saci his powers?"
+    },
+    "antworten": {
+     "de": [
+      "Seine rote Mütze.",
+      "Seine Pfeife.",
+      "Sein Wirbelwind."
+     ],
+     "en": [
+      "His red cap.",
+      "His pipe.",
+      "His whirlwind."
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welcher Schriftsteller machte den Saci mit einem Kinderbuch bekannt?",
+     "en": "Which writer made Saci famous with a children's book?"
+    },
+    "antworten": {
+     "de": [
+      "Monteiro Lobato.",
+      "Paulo Coelho.",
+      "Jorge Amado."
+     ],
+     "en": [
+      "Monteiro Lobato.",
+      "Paulo Coelho.",
+      "Jorge Amado."
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wenn auf dem Feld plötzlich ein kleiner Wirbelwind tanzt, soll jemand mit nur einem Bein darin stecken.",
+   "en": "When a little whirlwind suddenly dances in the field, someone with only one leg is said to be inside."
+  },
+  "gruss": {
+   "de": "Hihihi! Wirbel, Wirbel! Hast du meine Mütze gesehen? Nein? Gut!",
+   "en": "Hehehe! Whirl, whirl! Have you seen my cap? No? Good!"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was kann man fangen, aber nicht werfen?",
+    "en": "What can you catch but not throw?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Erkältung",
+     "Einen Ball",
+     "Einen Stein"
+    ],
+    "en": [
+     "A cold",
+     "A ball",
+     "A stone"
+    ]
+   },
+   "geloest": {
+    "de": "Hihi, richtig! Hatschi! Du bist schneller als mein Wirbelwind.",
+    "en": "Hehe, right! Achoo! You are faster than my whirlwind."
+   },
+   "falsch": {
+    "de": "Hihi, falsch! Ich verschwinde im Wirbelwind.",
+    "en": "Hehe, wrong! I vanish in the whirlwind."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "changeling": {
+  "name": {
+   "de": "Wechselbalg",
+   "en": "Changeling"
+  },
+  "hintergrund": {
+   "de": "Ein Wesen, das Feen angeblich statt eines geraubten Kindes zurückließen. Eine Geschichte mit ernstem Hintergrund.",
+   "en": "A being fairies were said to leave in place of a stolen child. A story with a serious background."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Wechselbalg ist ein Wesen, das Feen, Trolle oder andere Wesen in der europäischen Volkssage statt eines geraubten Kindes zurückgelassen haben sollen.",
+    "origin_and_history": "Der Glaube war in ganz Europa verbreitet. Viele Fachleute meinen, er sollte teilweise erklären, warum Kinder krank oder anders waren, etwa wegen einer Behinderung. Von dem alten Wort für Wechselbalg kommt auch das englische Wort »oaf«.",
+    "stories_and_traits": "Ein Wechselbalg galt als kränklich, wuchs schlecht oder wirkte seltsam klug. Man legte Eisen wie Scheren oder Messer an die Wiege, drehte Jacken um, band rote Bänder an oder hielt ein Feuer am Brennen. Manchmal soll der Ersatz auch ein geschnitzter Holzklotz gewesen sein.",
+    "today": "Der Glaube hatte schlimme Folgen: Kinder und Erwachsene wurden misshandelt oder getötet, weil Menschen sie für Wechselbälger hielten. Heute taucht das Wort oft in Fantasygeschichten auf. Die Sage mahnt, dass man Menschen nicht ausgrenzen darf, weil sie anders sind.",
+    "think_about_it": "Warum ist es gefährlich zu sagen, jemand, der anders ist, gehöre nicht wirklich zu uns?"
+   },
+   "en": {
+    "summary": "A changeling is a being that fairies, trolls or other creatures were said, in European folk tales, to leave in place of a stolen child.",
+    "origin_and_history": "The belief was widespread across Europe. Many scholars think it was partly meant to explain why children were ill or different, for example because of a disability. The English word 'oaf' also comes from the old word for changeling.",
+    "stories_and_traits": "A changeling was thought to be sickly, grow poorly or seem strangely wise. People put iron such as scissors or knives near the cradle, turned coats inside out, tied on red ribbons or kept a fire burning. Sometimes the substitute is also said to have been a carved log.",
+    "today": "The belief had terrible consequences: children and adults were mistreated or killed because people thought they were changelings. Today the word often appears in fantasy stories. The tale warns that people must not be shut out for being different.",
+    "think_about_it": "Why is it dangerous to say that someone who is different does not really belong to us?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Changeling"
+  ],
+  "korrekturen": "Entwurf bestätigt (steht schon mit Quelle). Ergänzt: Schutzmittel (Eisen, Jacken umdrehen, rotes Band, Feuer), Holzklotz-Variante, Herkunft von »oaf«. Konkrete Gewaltfälle (Namen, Todesarten) im Kindertext weggelassen, nur allgemein erwähnt. Nur die ersten 100000 von 121000 Zeichen gelesen.",
+  "fsk": 12,
+  "fsk_grund": "Misshandlung und Tötung von Kindern und Erwachsenen werden genannt, ohne Details",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wovor sollte Eisen an der Wiege schützen?",
+     "en": "What was iron at the cradle meant to protect against?"
+    },
+    "antworten": {
+     "de": [
+      "Davor, dass Feen das Kind austauschen.",
+      "Vor Mäusen im Haus.",
+      "Vor Blitzen im Gewitter."
+     ],
+     "en": [
+      "Against fairies swapping the child.",
+      "Against mice in the house.",
+      "Against lightning in a storm."
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wovon kommt das englische Wort »oaf«?",
+     "en": "Where does the English word 'oaf' come from?"
+    },
+    "antworten": {
+     "de": [
+      "Vom alten Wort für Wechselbalg.",
+      "Von einem Wort für Hafer.",
+      "Von einem Wort für Ofen."
+     ],
+     "en": [
+      "From the old word for changeling.",
+      "From a word for oats.",
+      "From a word for oven."
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein altes Kindermädchen soll einmal erzählt haben, in der Wiege liege seit einer Nacht ein ganz anderes Kind.",
+   "en": "An old nanny is said to have once told that since one night a very different child lay in the cradle."
+  },
+  "gruss": {
+   "de": "Ich bin nicht der, für den du mich hältst. Willst du mein Rätsel hören?",
+   "en": "I am not who you think I am. Do you want to hear my riddle?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich werde größer, wenn man mir etwas wegnimmt. Was bin ich?",
+    "en": "I get bigger when something is taken away from me. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Loch",
+     "Ein Berg",
+     "Ein Haufen"
+    ],
+    "en": [
+     "A hole",
+     "A mountain",
+     "A heap"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, ein Loch! Du denkst um die Ecke. Das mag ich.",
+    "en": "Yes, a hole! You think around the corner. I like that."
+   },
+   "falsch": {
+    "de": "Nein, nicht ganz. Denk einmal andersherum.",
+    "en": "No, not quite. Try thinking the other way round."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "mausebaer": {
+  "name": {
+   "de": "Mausebär",
+   "en": "Mausebär"
+  },
+  "hintergrund": {
+   "de": "Ein ausgedachtes flauschiges Hüterwesen. Es kommt in keiner alten Sage vor.",
+   "en": "An invented fluffy guardian creature. It appears in no old legend."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Mausebär ist ein erfundenes Wesen: ein süßer, flauschiger Hüter, der Häuser bewacht. Er gehört zu keiner Sage oder Mythologie.",
+    "origin_and_history": "Der Mausebär wurde für dieses Spiel ausgedacht. Es gibt keine alte Überlieferung über ihn, und deshalb auch keine Quellen.",
+    "stories_and_traits": "Er hat weiches Fell, einen verzaubernden Blick und einen Feenschweif. Er wirkt luftig und märchenhaft und schaut spielerisch oder friedlich drein. Als kleiner Hüter passt er auf das Zuhause auf.",
+    "today": "Man kann sich ausdenken, was er alles bewacht. Erfundene Wesen zeigen, wie neue Sagen entstehen: Jemand erzählt sie, andere erzählen sie weiter.",
+    "think_about_it": "Welches eigene Wesen würdest du erfinden, und was sollte es beschützen?"
+   },
+   "en": {
+    "summary": "The Mausebär is an invented creature: a cute, fluffy guardian that watches over homes. It belongs to no legend or mythology.",
+    "origin_and_history": "The Mausebär was made up for this game. There is no old tradition about him, and so no sources either.",
+    "stories_and_traits": "He has soft fur, an enchanting gaze and a fairy tail. He seems airy and fairy-tale-like and looks playful or peaceful. As a small guardian he looks after the home.",
+    "today": "You can make up what he guards. Invented creatures show how new legends arise: someone tells them, others tell them on.",
+    "think_about_it": "Which creature of your own would you invent, and what should it protect?"
+   }
+  },
+  "quellen": [],
+  "korrekturen": "Erfundenes Wesen, keine Quelle vorhanden und keine nötig. Entwurfstexte nur sprachlich geglättet; »today« und »think_about_it« ergänzt (waren leer).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Woher kommt der Mausebär?",
+     "en": "Where does the Mausebär come from?"
+    },
+    "antworten": {
+     "de": [
+      "Er ist erfunden und kommt in keiner alten Sage vor.",
+      "Aus einer alten deutschen Sage.",
+      "Aus einem Märchen der Brüder Grimm."
+     ],
+     "en": [
+      "He is invented and appears in no old legend.",
+      "From an old German legend.",
+      "From a Grimm fairy tale."
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was macht der Mausebär laut Wiki?",
+     "en": "According to the wiki, what does the Mausebär do?"
+    },
+    "antworten": {
+     "de": [
+      "Er bewacht als kleiner Hüter das Zuhause.",
+      "Er fängt Mäuse im Keller.",
+      "Er sammelt Regenwasser."
+     ],
+     "en": [
+      "As a small guardian he watches over the home.",
+      "He catches mice in the cellar.",
+      "He collects rainwater."
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein kleines Flauschwesen soll nachts über das Haus wachen, aber niemand weiß, woher es kam.",
+   "en": "A little fluffy creature is said to watch over the house at night, but nobody knows where it came from."
+  },
+  "gruss": {
+   "de": "Brumm, brumm! Ich bin der Mausebär. Mein Fell ist weich, mein Herz noch weicher.",
+   "en": "Hum, hum! I am the Mausebär. My fur is soft, my heart even softer."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "honig",
+   "bitte": {
+    "de": "Ich hätte so gern einen Löffel Honig für meinen Schlaf. Hast du welchen?",
+    "en": "I would love a spoonful of honey for my sleep. Do you have some?"
+   },
+   "dank": {
+    "de": "Mmh, süß! Ich passe gut auf dein Zuhause auf, versprochen.",
+    "en": "Mmm, sweet! I'll look after your home well, I promise."
+   }
+  },
+  "gespraech": null
+ }
+}

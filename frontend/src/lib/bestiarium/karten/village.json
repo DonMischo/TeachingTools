@@ -1,0 +1,153 @@
+{
+ "breite": 56,
+ "hoehe": 40,
+ "raster": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT.TTT.TT.T.TTTT.TTTTTT~~TTTTTT.TTTT..T.TT.T",
+  "TT.T.............T.......T.TTT.T...~~.........TT.....TTT",
+  "TT.................................~~.................TT",
+  "TT..HHHHH..HHHHH..HHHHH...LLLL.....~~...fffffffff.MMM.TT",
+  "T...HHHHH..HHHHH..HHHHH...LLLL.....~~...fffffffff.MMM..T",
+  "TT..HHHHH..HHHHH..HHHHH...LLLL.T...~~...fffffffff.MMMTTT",
+  "TTT.HHHHH..HHHHH..HHHHH....,.......~~...fffffffff.MMM.TT",
+  "TTT...,......,......,......,.......~~...fffffffff....TTT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,bb,,,fffffffff....T.T",
+  "TTT........................,.......~~..,..............TT",
+  "TTT.......................www......~~..,||||||||||||||.T",
+  "TT..HHHHH..HHHHH..HHHHH...www.......~~.,......|......TTT",
+  "TT..HHHHH..HHHHH..HHHHH....,........~~..ffffff|.fffff.TT",
+  "TTT.HHHHH..HHHHHT.HHHHH....,........~~..ffffff|.fffff.TT",
+  "TTT.HHHHH..HHHHH..HHHHH....,........~~..ffffff|.fffff..T",
+  "T.....,......,......,......,........~~..ffffff|.fffff.TT",
+  "TT.,,,,,,,,,,,,,,,,,,,,,,,,,........~~..ffffff|.fffff..T",
+  "TT.........................,........~~..ffffff|.fffff..T",
+  "T...HHHHH..HHHHH...........,........~~..ffffff|.fffff..T",
+  "TT..HHHHH..HHHHH...........,....T...~~..ffffff|.fffff.TT",
+  "TT..HHHHH..HHHHH...........,........~~..ffffff|.......TT",
+  "T...HHHHH..HHHHH...........,........~~.................T",
+  "T.....,......,.............,.......~~.................TT",
+  "TT....,......,.............,.......~~...............T..T",
+  "T..,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,bb,,,,,,,,,,,,,,,,..T",
+  "TT........,........,.......,.......~~...SSSSS..........T",
+  "T.........,........,.......,.......~~...SSSSS........T.T",
+  "TT........,........,.......,.......~~...SSSSS..~~~~...TT",
+  "TT...WWWWW,..WWWWW.,.WWWWW.,SSSSS..~~...SSSSS..~~~~...TT",
+  "TTT..WWWWW,..WWWWW.,.WWWWW.,SSSSS..~~.....,,...~~~~....T",
+  "TT...WWWWW,..WWWWW.,.WWWWW.,SSSSS..~~.....,,...~~~~...TT",
+  "TT...WWWWW,..WWWWW.,.WWWWW.,SSSSS..~~.....,,.........TTT",
+  "T......,..,....,...,...,...,..,....~~......,T..........T",
+  "TT........,,,,,,,,,,,,,,,,,,.......~~......,..........TT",
+  "TT.......................T.........~~......,..........TT",
+  "TT.................................~~................T.T",
+  "TT........T.TT.T.......T...........~~...........TT.T.TTT",
+  "T..T.TT..T.TT..TTTTTT.TTTTTTTT...TT~~TTT..TT.T.TTTTT.T.T",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTT"
+ ],
+ "gebiete": {
+  "homes": [
+   1,
+   1,
+   34,
+   26
+  ],
+  "workshops": [
+   1,
+   27,
+   34,
+   38
+  ],
+  "farm": [
+   37,
+   1,
+   54,
+   38
+  ]
+ },
+ "objekte": [
+  {
+   "art": "haus",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "art": "haus",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "art": "haus",
+   "x": 18,
+   "y": 4
+  },
+  {
+   "art": "haus",
+   "x": 4,
+   "y": 12
+  },
+  {
+   "art": "haus",
+   "x": 11,
+   "y": 12
+  },
+  {
+   "art": "haus",
+   "x": 18,
+   "y": 12
+  },
+  {
+   "art": "haus",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "art": "haus",
+   "x": 11,
+   "y": 19
+  },
+  {
+   "art": "bibliothek",
+   "x": 26,
+   "y": 4
+  },
+  {
+   "art": "brunnen",
+   "x": 26,
+   "y": 11
+  },
+  {
+   "art": "stand",
+   "x": 5,
+   "y": 29
+  },
+  {
+   "art": "stand",
+   "x": 13,
+   "y": 29
+  },
+  {
+   "art": "stand",
+   "x": 21,
+   "y": 29
+  },
+  {
+   "art": "hof",
+   "x": 28,
+   "y": 29
+  },
+  {
+   "art": "hof",
+   "x": 40,
+   "y": 26
+  },
+  {
+   "art": "muehle",
+   "x": 50,
+   "y": 4
+  }
+ ],
+ "start": [
+  27,
+  8
+ ],
+ "bild": "/bestiarium/karten/village.png"
+}

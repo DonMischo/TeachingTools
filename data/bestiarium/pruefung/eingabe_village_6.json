@@ -1,0 +1,784 @@
+[
+ {
+  "id": "roggenmuhme-kornmutter",
+  "eintrag": {
+   "name": "Roggenmuhme / Kornmutter",
+   "native": null,
+   "culture": null,
+   "category": "field spirit",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "'Rye aunt' or grain mother, a cornfield spirit that keeps children out of ripening grain.",
+   "stands_for": "Protection of crops and children.",
+   "interpretations": [
+    "Warned children away from tall grain, where they could get lost, overheated or trample the crop.",
+    "Part of the wider European corn-spirit tradition tied to the last sheaf."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "roggenmuhme-kornmutter",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 6,
+    "ali": -2,
+    "int": 4,
+    "soc": 2
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "'Rye aunt' or grain mother, a cornfield spirit that keeps children out of ripening grain.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "aitvaras",
+  "eintrag": {
+   "name": "Aitvaras",
+   "native": null,
+   "culture": null,
+   "category": "household spirit",
+   "region_group": "Europe",
+   "region": "baltic_finnic",
+   "description": "Lithuanian spirit that looks like a rooster or fiery serpent and brings stolen wealth.",
+   "stands_for": "Wealth gained by shady means.",
+   "interpretations": [
+    "A sudden rise in fortune could lead neighbors to suspect a household of keeping one, so it also voices envy."
+   ],
+   "sources": [],
+   "research_note": "Forms and wealth-link should be checked against Lithuanian folklore collections."
+  },
+  "spiel": {
+   "creature_sim_id": "aitvaras",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 8,
+    "ali": -1,
+    "int": 6,
+    "soc": 4,
+    "ali_range": [
+     -3,
+     1
+    ]
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Lithuanian spirit that looks like a rooster or fiery serpent and brings stolen wealth.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "poludnitsa",
+  "eintrag": {
+   "name": "Poludnitsa",
+   "native": null,
+   "culture": null,
+   "category": "field spirit",
+   "region_group": "Europe",
+   "region": "slavic_eastern_europe",
+   "description": "'Lady Midday', who punishes people working in the noon heat.",
+   "stands_for": "The dangers of midday sun and overwork.",
+   "interpretations": [
+    "Heatstroke and sudden illness in the fields were attributed to her.",
+    "Enforced a midday rest."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "poludnitsa",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 6,
+    "ali": -2,
+    "int": 5,
+    "soc": 2
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "'Lady Midday', who punishes people working in the noon heat.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "trasgu",
+  "eintrag": {
+   "name": "Trasgu",
+   "native": null,
+   "culture": null,
+   "category": "household spirit",
+   "region_group": "Europe",
+   "region": "southern_europe",
+   "description": "Asturian house goblin who moves objects and is placated with food.",
+   "stands_for": "Domestic order and bargaining with the unseen.",
+   "interpretations": [
+    "Has counterparts across Iberia, such as the duende."
+   ],
+   "sources": [],
+   "research_note": "Asturian details written from memory; check Asturian collections."
+  },
+  "spiel": {
+   "creature_sim_id": "trasgu",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 7,
+    "ali": 0,
+    "int": 5,
+    "soc": 4
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Asturian house goblin who moves objects and is placated with food.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "karakondzhul",
+  "eintrag": {
+   "name": "Karakondzhul",
+   "native": null,
+   "culture": "Bulgarian",
+   "category": "winter demon",
+   "region_group": "Europe",
+   "region": "czech_polish_ukrainian_bulgarian_albanian",
+   "description": "Winter demon that roams in the twelve days after Christmas.",
+   "stands_for": "Liminal winter danger.",
+   "interpretations": [
+    "Part of the wider belief in unruly spirits at the turn of the year."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "karakondzhul",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 5,
+    "elu": 4,
+    "ali": -3,
+    "int": 2,
+    "soc": 2
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Winter demon that roams in the twelve days after Christmas.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "brownie",
+  "eintrag": {
+   "name": "Brownie",
+   "native": null,
+   "culture": "Scotland and northern England",
+   "category": "household spirit",
+   "region_group": "Europe",
+   "region": "celtic_british",
+   "description": "Small helpful household spirit who works at night for a bowl of cream and leaves if given clothes.",
+   "stands_for": "Reciprocity in the household.",
+   "interpretations": [
+    "Offering clothes as payment breaks the arrangement, a motif shared with other helpers."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "brownie",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 8,
+    "ali": 3,
+    "int": 4,
+    "soc": 5
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Does chores at night; leaves for good if offered clothes or insulted.",
+   "wiki": {
+    "summary": "A brownie is a helpful household spirit of Scotland and northern England who does chores while people sleep.",
+    "origin_and_history": "Brownies belong to British rural folklore and resemble house spirits elsewhere in Europe.",
+    "stories_and_traits": "A bowl of porridge or cream left by the hearth keeps a brownie content. It dislikes being watched or criticised. Give it clothes and it leaves for good. An angry brownie may turn into a troublesome boggart.",
+    "today": "The youngest Girl Guides are called Brownies, after Juliana Ewing's 1865 story about helpful children. The brownie is also a possible inspiration for the house-elves of Harry Potter.",
+    "think_about_it": "Why might a reward that is too big or too direct offend a helper?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Brownie_(folklore)"
+    ]
+   },
+   "see_also": [
+    "house-elf"
+   ],
+   "cat": "fae"
+  }
+ },
+ {
+  "id": "bannik",
+  "eintrag": {
+   "name": "Bannik",
+   "native": "Банник",
+   "culture": null,
+   "category": "household spirit",
+   "region_group": "Russia and Siberia",
+   "region": "russia",
+   "description": "Bathhouse spirit who is dangerous if disturbed after the third steam; leave water and a broom for him.",
+   "stands_for": "A threshold space of birth, cleansing and divination.",
+   "interpretations": [
+    "Bathhouses were used for births and fortune-telling, so the bannik guards a sacred, impure place."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "bannik",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 6,
+    "ali": -1,
+    "int": 4,
+    "soc": 3,
+    "ali_range": [
+     -3,
+     1
+    ]
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Bathhouse spirit who is dangerous if disturbed after the third steam; leave water and a broom for him.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "golem",
+  "eintrag": {
+   "name": "Golem",
+   "native": null,
+   "culture": "Jewish (Ashkenazi)",
+   "category": "created being",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Clay figure brought to life by sacred words; in the best-known tale, a rabbi of Prague makes one to protect the community.",
+   "stands_for": "Creation, control and responsibility.",
+   "interpretations": [
+    "The Prague tale was attached to the 16th-century Rabbi Loew in later centuries.",
+    "Often compared to Frankenstein and to modern debates about artificial intelligence."
+   ],
+   "sources": [],
+   "research_note": "Prague-Rabbi-Loew attribution is a later tradition; check."
+  },
+  "spiel": {
+   "creature_sim_id": "golem",
+   "class": "folk",
+   "cat": "folk_figure",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 9,
+    "elu": 2,
+    "ali": 0,
+    "int": 1,
+    "soc": 1
+   },
+   "map": {
+    "region": "village",
+    "area": "workshops"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Clay figure brought to life by sacred words; in the best-known tale, a rabbi of Prague makes one to protect the community.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kuttichathan",
+  "eintrag": {
+   "name": "Kuttichathan",
+   "native": "കുട്ടിച്ചാത്തൻ",
+   "culture": null,
+   "category": "household sprite",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "Mischievous Kerala spirit often appearing as a child who can serve a household or cause trouble.",
+   "stands_for": "Power that needs respect.",
+   "interpretations": [
+    "Folk magic and ritual theater (such as in Theyyam) show how spirits are both feared and propitiated."
+   ],
+   "sources": [],
+   "research_note": "Check Kerala sources."
+  },
+  "spiel": {
+   "creature_sim_id": "kuttichathan",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 7,
+    "ali": -1,
+    "int": 5,
+    "soc": 5,
+    "ali_range": [
+     -3,
+     1
+    ]
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Mischievous Kerala spirit often appearing as a child who can serve a household or cause trouble.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "rokurokubi",
+  "eintrag": {
+   "name": "Rokurokubi",
+   "native": null,
+   "culture": null,
+   "category": "human-form yokai",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Woman whose neck stretches at night, or whose head detaches and flies.",
+   "stands_for": "Hidden nature and secret double life.",
+   "interpretations": [
+    "Edo-era sideshows made it a spectacle; underlying theme is the secret self that emerges when asleep.",
+    "Sometimes read as a projection of male anxieties about women's autonomy and desire."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "rokurokubi",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 3,
+    "elu": 6,
+    "ali": -1,
+    "int": 4,
+    "soc": 4,
+    "ali_range": [
+     -3,
+     1
+    ]
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Woman whose neck stretches at night, or whose head detaches and flies.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "onry",
+  "eintrag": {
+   "name": "Onryō",
+   "native": null,
+   "culture": null,
+   "category": "vengeful ghost",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Spirit of someone who died with powerful resentment, bringing plague, storms or death.",
+   "stands_for": "Injustice demanding resolution.",
+   "interpretations": [
+    "Heian nobles built shrines to appease figures like Sugawara no Michizane, shaping the practice of turning vengeful dead into deities (goryō worship).",
+    "Underpins later ghost stories such as Yotsuya Kaidan and modern J-horror."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "onry",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 2,
+   "stats": {
+    "mag": 8,
+    "phy": 4,
+    "elu": 6,
+    "ali": -5,
+    "int": 5,
+    "soc": 1
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Spirit of someone who died with powerful resentment, bringing plague, storms or death.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "cheonyeo-gwishin",
+  "eintrag": {
+   "name": "Cheonyeo gwishin",
+   "native": null,
+   "culture": "처녀귀신 (Korea)",
+   "category": "ghost",
+   "region_group": "East Asia",
+   "region": "korea",
+   "description": "Ghost of an unmarried woman, with long black hair and white clothing, who cannot rest after a death with unresolved sorrow.",
+   "stands_for": "Han, a deep unresolved grief and resentment.",
+   "interpretations": [
+    "Often read as a comment on the pressures on women and the cost of an unfulfilled life under strict marriage norms.",
+    "A staple of Korean horror films."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "cheonyeo-gwishin",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 6,
+    "ali": -2,
+    "int": 3,
+    "soc": 2
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Ghost of an unmarried woman, with long black hair and white clothing, who cannot rest after a death with unresolved sorrow.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "penanggalan-krasue-ahp",
+  "eintrag": {
+   "name": "Penanggalan / Krasue / Ahp",
+   "native": null,
+   "culture": "Malay, Thai, Khmer",
+   "category": "floating head",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia",
+   "description": "Woman whose head and trailing organs detach and fly at night, seeking blood or flesh.",
+   "stands_for": "Hidden transgression and impurity.",
+   "interpretations": [
+    "In Thai tales the krasue is often a cursed or disgraced woman, which reads as social punishment of women.",
+    "Households use thorny plants and ritual protections to repel them."
+   ],
+   "sources": [],
+   "research_note": "Verify across Malay, Thai and Khmer sources."
+  },
+  "spiel": {
+   "creature_sim_id": "penanggalan-krasue-ahp",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 5,
+    "elu": 6,
+    "ali": -5,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Woman whose head and trailing organs detach and fly at night, seeking blood or flesh.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "abiku-ogbanje",
+  "eintrag": {
+   "name": "Abiku / Ogbanje",
+   "native": null,
+   "culture": "Yoruba (Abiku), Igbo (Ogbanje)",
+   "category": "spirit child",
+   "region_group": "Africa",
+   "region": "west_africa",
+   "description": "Child born again and again to the same mother who keeps dying young, caught in a cycle between the spirit and human worlds.",
+   "stands_for": "Infant death and the pain of repeated loss.",
+   "interpretations": [
+    "Gave families an explanation and ritual response to high child mortality; protective rituals and marks were used to anchor the child.",
+    "Some researchers have noted overlap with the effects of sickle-cell disease.",
+    "Reworked in literature, such as Soyinka's poem 'Abiku' and Ben Okri's The Famished Road."
+   ],
+   "sources": [],
+   "research_note": "Sickle-cell link is a proposal; check Yoruba and Igbo sources."
+  },
+  "spiel": {
+   "creature_sim_id": "abiku-ogbanje",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 1,
+    "elu": 6,
+    "ali": -1,
+    "int": 4,
+    "soc": 2
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Child born again and again to the same mother who keeps dying young, caught in a cycle between the spirit and human worlds.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "bes",
+  "eintrag": {
+   "name": "Bes",
+   "native": null,
+   "culture": "Ancient Egypt",
+   "category": "protective deity",
+   "region_group": "Africa",
+   "region": "africa_additional",
+   "description": "Dwarf-like, lion-featured figure protecting households, mothers and children.",
+   "stands_for": "Protection through the grotesque.",
+   "interpretations": [
+    "Fierce, comic imagery was thought to scare away evil, appearing on beds and mirrors."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "bes",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 5,
+    "elu": 3,
+    "ali": 5,
+    "int": 4,
+    "soc": 6
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Dwarf-like, lion-featured figure protecting households, mothers and children.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "soucouyant",
+  "eintrag": {
+   "name": "Soucouyant",
+   "native": null,
+   "culture": "Trinidad, Grenada, Guyana",
+   "category": "skin-shedding witch",
+   "region_group": "Caribbean",
+   "region": "caribbean",
+   "description": "Old woman who sheds her skin at night and flies as a fireball to drink blood; salt or rice is used to stop her.",
+   "stands_for": "Suspicion of neighbors and hidden harm.",
+   "interpretations": [
+    "Often compared with West African and French Caribbean vampire-witch beliefs."
+   ],
+   "sources": [],
+   "research_note": "Local variants differ island by island; details written from memory. Check regional folklore collections."
+  },
+  "spiel": {
+   "creature_sim_id": "soucouyant",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 7,
+    "ali": -4,
+    "int": 4,
+    "soc": 2
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Old woman who sheds her skin at night and flies as a fireball to drink blood; salt or rice is used to stop her.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "coffee_spirit",
+  "eintrag": {
+   "name": "Coffee Spirit",
+   "native": null,
+   "culture": "Invented",
+   "category": "invented creature",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Made-up spirit of coffee: warmth, comfort and alertness.",
+   "stands_for": "The small lift of a hot drink.",
+   "interpretations": [
+    "Invented for this project."
+   ],
+   "sources": [],
+   "research_note": "Invented entry from the author's own list."
+  },
+  "spiel": {
+   "creature_sim_id": "coffee_spirit",
+   "class": "folk",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 1,
+    "elu": 5,
+    "ali": 3,
+    "int": 5,
+    "soc": 9
+   },
+   "map": {
+    "region": "village",
+    "area": "workshops"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Made-up spirit of coffee: warmth, comfort and alertness.",
+   "wiki": {
+    "summary": "The Coffee Spirit is an invented being that embodies the essence of coffee.",
+    "origin_and_history": "This is a made-up creature, not part of any known myth or folklore.",
+    "stories_and_traits": "It is a transparent, ethereal figure of human-like form among swirls of steam, with the aroma of freshly brewed coffee and eyes that shimmer like coffee beans. It stands for energy, inspiration, warmth and cosy mornings, and spreads comfort and alertness. It may rise from a coffee cup or wear a barista apron, and is at home in cafés, kitchens and bars.",
+    "today": "",
+    "think_about_it": "",
+    "sources": []
+   },
+   "cat": "folk_figure"
+  }
+ },
+ {
+  "id": "obambo",
+  "eintrag": {
+   "name": "Obambo",
+   "native": null,
+   "culture": "Myene (Gabon)",
+   "category": "spirit of the dead",
+   "region_group": "Africa",
+   "region": "central_africa",
+   "description": "Spirit that may possess and sicken, or ask for a house to be built for it.",
+   "stands_for": "The nearness of the ancestors.",
+   "interpretations": [
+    "Written about by outsiders; details of living belief may differ."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Obambo"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "obambo",
+   "class": "spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 1,
+    "elu": 8,
+    "ali": -2,
+    "ali_range": [
+     -4,
+     1
+    ],
+    "int": 4,
+    "soc": 7
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Spirit that may possess and sicken, or ask for a house to be built for it.",
+   "wiki": {
+    "summary": "The obambo (obambou) is a spirit in the beliefs of some peoples of Gabon in Central Africa.",
+    "origin_and_history": "Reports name the Mpongwe and Commi (Nkomi). These accounts are old and partly written by outsiders.",
+    "stories_and_traits": "It may enter a person and cause illness, and the community tries to drive it out with noise and dancing. A spirit not properly buried may ask a relative for a house, and a small hut is built for it.",
+    "today": "It is little known outside the region.",
+    "think_about_it": "What do funeral customs tell us about how people care for their dead?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Obambo"
+    ]
+   },
+   "cat": "ghost"
+  }
+ }
+]

@@ -269,6 +269,15 @@ aktivitaeten:
       - Eigenständig ohne Werbung und Käufe; Free und erspielbares Pro (mehr Energie, schnellere Heilung, Goldkäfige)
       - Eigene Orte als QR-Karte (Name, Elemon, Stufen), entdeckte Orte in der Kartei
       - Item-Karten mit Multiplikator (Trank, Käfig, Goldkäfig, Beleber), je Karte eine Sperre für die ganze Sitzung, bis zu 10 Karten je Item
+  - id: bestiarium
+    name: Das zerstreute Bestiarium
+    faehigkeiten: {use: [true, true]}
+    kann:
+      - Fabelwesen aus aller Welt auf einer begehbaren Pixelkarte treffen (erste Region Dorf und Hof, 110 Wesen)
+      - Begegnungen je Gesinnung — Hilfe (Gegenstand bringen), Rätsel, Gespräch bei heiligen Wesen; Duelle folgen mit dem Kartenspiel
+      - Animierte Sammelkarten mit Klasse, Sternen und fünf Werten; Gerücht, getroffen, studiert (goldener Rahmen)
+      - Wiki-Seite je Wesen, geprüft gegen Quellen, Deutsch und Englisch, Studieren mit zwei Fragen
+      - Dorfleute erzählen Gerüchte, scheue Wesen zeigen sich erst aus der Nähe
 simulationen:
   - id: gleichungswaage
     name: Gleichungswaage

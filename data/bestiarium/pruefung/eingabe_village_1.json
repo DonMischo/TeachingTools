@@ -1,0 +1,805 @@
+[
+ {
+  "id": "elwetritsche",
+  "eintrag": {
+   "name": "Elwetritsche",
+   "native": null,
+   "culture": null,
+   "category": "hybrid beast",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Palatinate bird-like creature with antlers and webbed feet, hunted in nighttime snipe hunts with a sack.",
+   "stands_for": "Community humor and an initiation prank.",
+   "interpretations": [
+    "The 'snipe hunt' with a sack tests newcomers and bonds the village.",
+    "Palatinate towns celebrate it with fountains, festivals and a hunting society."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "elwetritsche",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 2,
+    "elu": 7,
+    "ali": 0,
+    "int": 2,
+    "soc": 2
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Palatinate bird-like creature with antlers and webbed feet, hunted in nighttime snipe hunts with a sack.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mahr-alp-drude",
+  "eintrag": {
+   "name": "Mahr / Alp / Drude",
+   "native": null,
+   "culture": null,
+   "category": "night spirit",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Night spirits that sit on sleepers' chests and cause nightmares.",
+   "stands_for": "Nightmares and sleep paralysis.",
+   "interpretations": [
+    "The pressure on the chest matches sleep paralysis experiences.",
+    "The English word 'nightmare' comes from the same root, and Fuseli's painting 'The Nightmare' pictures it."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "mahr-alp-drude",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 2,
+    "elu": 7,
+    "ali": -3,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Night spirits that sit on sleepers' chests and cause nightmares.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "p-is",
+  "eintrag": {
+   "name": "Pūķis",
+   "native": null,
+   "culture": null,
+   "category": "household dragon",
+   "region_group": "Europe",
+   "region": "baltic_finnic",
+   "description": "Latvian fiery household dragon that brings grain and gold to its owner.",
+   "stands_for": "Household luck at a neighbor's expense.",
+   "interpretations": [
+    "Fiery trails in the sky may have been read as pūķis flying home, linking the tale to meteors or lights."
+   ],
+   "sources": [],
+   "research_note": "Comet/lightning reading is an interpretation; check Latvian collections."
+  },
+  "spiel": {
+   "creature_sim_id": "p-is",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 3,
+    "elu": 7,
+    "ali": 1,
+    "int": 5,
+    "soc": 5
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Latvian fiery household dragon that brings grain and gold to its owner.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kresnik-krsnik",
+  "eintrag": {
+   "name": "Kresnik / Krsnik",
+   "native": null,
+   "culture": null,
+   "category": "hero",
+   "region_group": "Europe",
+   "region": "slavic_eastern_europe",
+   "description": "Slovenian and Croatian heroes who fight witches and vampires.",
+   "stands_for": "Good against witchcraft and vampires.",
+   "interpretations": [
+    "Some link the name to fire or the sun, suggesting a pagan solar hero, which is speculative."
+   ],
+   "sources": [],
+   "research_note": "Solar-hero etymology is speculative."
+  },
+  "spiel": {
+   "creature_sim_id": "kresnik-krsnik",
+   "class": "folk",
+   "cat": "humanoid",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 7,
+    "elu": 4,
+    "ali": 4,
+    "int": 7,
+    "soc": 3
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Slovenian and Croatian heroes who fight witches and vampires.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "monaciello",
+  "eintrag": {
+   "name": "Monaciello",
+   "native": null,
+   "culture": null,
+   "category": "household spirit",
+   "region_group": "Europe",
+   "region": "southern_europe",
+   "description": "Hooded Neapolitan house spirit who brings gold or mischief.",
+   "stands_for": "Fortune and ambiguity.",
+   "interpretations": [
+    "Some link him to the pozzari, Naples workers who maintained cisterns and wore hooded clothing."
+   ],
+   "sources": [],
+   "research_note": "Pozzari origin theory is a hypothesis."
+  },
+  "spiel": {
+   "creature_sim_id": "monaciello",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 7,
+    "ali": 0,
+    "int": 5,
+    "soc": 5,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Hooded Neapolitan house spirit who brings gold or mischief.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "orisnitsi",
+  "eintrag": {
+   "name": "Orisnitsi",
+   "native": null,
+   "culture": "Bulgarian",
+   "category": "fate spirits",
+   "region_group": "Europe",
+   "region": "czech_polish_ukrainian_bulgarian_albanian",
+   "description": "Fate spirits who decide a child's destiny on the third night after birth.",
+   "stands_for": "Fate.",
+   "interpretations": [
+    "Offerings were left to win a good fortune for the baby."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "orisnitsi",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 8,
+    "phy": 1,
+    "elu": 7,
+    "ali": 1,
+    "int": 8,
+    "soc": 3
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Fate spirits who decide a child's destiny on the third night after birth.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "la-befana",
+  "eintrag": {
+   "name": "La Befana",
+   "native": null,
+   "culture": "Italian",
+   "category": "gift-giver",
+   "region_group": "Europe",
+   "region": "germanic_alpine_more",
+   "description": "Old woman who delivers gifts on the eve of Epiphany.",
+   "stands_for": "Gift-giving and the turn of the year.",
+   "interpretations": [
+    "Folk tale says she missed the Magi's journey and hands out gifts as she searches."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "la-befana",
+   "class": "folk",
+   "cat": "folk_figure",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 2,
+    "elu": 5,
+    "ali": 4,
+    "int": 4,
+    "soc": 7
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Old woman who delivers gifts on the eve of Epiphany.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "ovinnik",
+  "eintrag": {
+   "name": "Ovinnik",
+   "native": "Овинник",
+   "culture": null,
+   "category": "household spirit",
+   "region_group": "Russia and Siberia",
+   "region": "russia",
+   "description": "Spirit of the grain-drying barn, often seen as a black cat or a man with fiery eyes.",
+   "stands_for": "The fire hazard of drying barns.",
+   "interpretations": [
+    "Offerings were left so it would not burn the barn; a way to give a name to a recurrent danger."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "ovinnik",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 3,
+    "elu": 6,
+    "ali": -1,
+    "int": 3,
+    "soc": 2
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Spirit of the grain-drying barn, often seen as a black cat or a man with fiery eyes.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "dybbuk",
+  "eintrag": {
+   "name": "Dybbuk",
+   "native": null,
+   "culture": "Jewish (Ashkenazi)",
+   "category": "possessing spirit",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Wandering soul of a dead person that clings to and speaks through a living one.",
+   "stands_for": "Unfinished business and thwarted love.",
+   "interpretations": [
+    "S. An-sky's play 'The Dybbuk' made it a symbol of love defeated by social rules.",
+    "Read by some as a folk explanation for mental illness and repression."
+   ],
+   "sources": [],
+   "research_note": "Verify historical development of the term."
+  },
+  "spiel": {
+   "creature_sim_id": "dybbuk",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 8,
+    "ali": -3,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Wandering soul of a dead person that clings to and speaks through a living one.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "kamadhenu",
+  "eintrag": {
+   "name": "Kamadhenu",
+   "native": "कामधेनु",
+   "culture": null,
+   "category": "divine cow",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "Wish-granting cow born at the churning of the ocean, mother of cattle.",
+   "stands_for": "Abundance and nourishment.",
+   "interpretations": [
+    "Underpins the cow's sacred status as a giver of life; stories of its theft show the clash between sages and kings."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "kamadhenu",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 8,
+    "phy": 3,
+    "elu": 4,
+    "ali": 5,
+    "int": 6,
+    "soc": 4
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Wish-granting cow born at the churning of the ocean, mother of cattle.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "nekomata-bakeneko",
+  "eintrag": {
+   "name": "Nekomata / Bakeneko",
+   "native": null,
+   "culture": null,
+   "category": "animal yokai",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Cats that gain a forked tail or the ability to change shape and speak after living long.",
+   "stands_for": "The uncanny side of familiar companions and aging.",
+   "interpretations": [
+    "Expresses unease about domestic animals who watch humans at night and might be more than they seem.",
+    "Kabuki 'cat monster' plays turned vengeful cats into stand-ins for wronged women or servants."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "nekomata-bakeneko",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 4,
+    "elu": 7,
+    "ali": -1,
+    "int": 6,
+    "soc": 3,
+    "ali_range": [
+     -3,
+     1
+    ]
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Cats that gain a forked tail or the ability to change shape and speak after living long.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "baku",
+  "eintrag": {
+   "name": "Baku",
+   "native": null,
+   "culture": null,
+   "category": "protective spirit",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Tapir-like chimera that eats nightmares.",
+   "stands_for": "Protection in sleep.",
+   "interpretations": [
+    "Pictures and pillows of the baku were used as charms; a rare example of a benevolent creature from Chinese-influenced lore."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "baku",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 3,
+    "elu": 5,
+    "ali": 5,
+    "int": 5,
+    "soc": 4
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Tapir-like chimera that eats nightmares.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "koropokkuru",
+  "eintrag": {
+   "name": "Koropokkuru",
+   "native": null,
+   "culture": "Ainu",
+   "category": "little people",
+   "region_group": "East Asia",
+   "region": "ainu_and_okinawa",
+   "description": "Little people who live under butterbur leaves and, in some tales, secretly leave gifts of food or game at villagers' windows while staying out of sight.",
+   "stands_for": "Small, shy, hidden helpers.",
+   "interpretations": [
+    "Early Japanese anthropologists proposed a pre-Ainu 'Koropokkur' people, a theory since discredited.",
+    "The gift-giving tales stress shyness and reciprocity."
+   ],
+   "sources": [],
+   "research_note": "The pre-Ainu theory and gift-giving details need Ainu-centered sources."
+  },
+  "spiel": {
+   "creature_sim_id": "koropokkuru",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 1,
+    "elu": 8,
+    "ali": 5,
+    "int": 5,
+    "soc": 4
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Little people who live under butterbur leaves and, in some tales, secretly leave gifts of food or game at villagers' windows while staying out of sight.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "toyol",
+  "eintrag": {
+   "name": "Toyol",
+   "native": null,
+   "culture": "Malay world",
+   "category": "child spirit",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia",
+   "description": "Spirit of a dead child kept by a person to steal money and goods for them.",
+   "stands_for": "Greed and suspicion of sudden wealth.",
+   "interpretations": [
+    "Accusations of keeping a toyol are often a way to express suspicion about neighbors who become rich quickly."
+   ],
+   "sources": [],
+   "research_note": "Verify Malay sources."
+  },
+  "spiel": {
+   "creature_sim_id": "toyol",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 1,
+    "elu": 6,
+    "ali": -3,
+    "int": 3,
+    "soc": 4
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Spirit of a dead child kept by a person to steal money and goods for them.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "zar",
+  "eintrag": {
+   "name": "Zar",
+   "native": null,
+   "culture": "Ethiopia, Sudan, Egypt and the Red Sea region",
+   "category": "possession spirit",
+   "region_group": "Africa",
+   "region": "africa_additional",
+   "description": "Class of spirits believed to possess people, mostly women, and be appeased through music and dance ceremonies.",
+   "stands_for": "Illness, desire and social voice.",
+   "interpretations": [
+    "Scholars read zar communities as support networks that give women status and care.",
+    "Some religious authorities oppose the practice."
+   ],
+   "sources": [],
+   "research_note": "Check regional ethnographies; practices vary."
+  },
+  "spiel": {
+   "creature_sim_id": "zar",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 2,
+    "elu": 7,
+    "ali": 0,
+    "int": 5,
+    "soc": 3,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Class of spirits believed to possess people, mostly women, and be appeased through music and dance ceremonies.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "alux",
+  "eintrag": {
+   "name": "Alux",
+   "native": null,
+   "culture": "Yucatec Maya",
+   "category": "guardian sprite",
+   "region_group": "Americas",
+   "region": "americas",
+   "description": "Small beings who guard fields and homes and need offerings; builders still leave gifts for them.",
+   "stands_for": "Respect for land and reciprocity.",
+   "interpretations": [
+    "Show how agricultural life ties people to unseen guardians of the milpa."
+   ],
+   "sources": [],
+   "research_note": "Check Yucatec Maya ethnography."
+  },
+  "spiel": {
+   "creature_sim_id": "alux",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 8,
+    "ali": 1,
+    "int": 5,
+    "soc": 4
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Small beings who guard fields and homes and need offerings; builders still leave gifts for them.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "ole-higue",
+  "eintrag": {
+   "name": "Ole Higue",
+   "native": null,
+   "culture": "Guyana and Jamaica",
+   "category": "skin-shedding witch",
+   "region_group": "Caribbean",
+   "region": "caribbean",
+   "description": "Old hag who sheds her skin to suck blood; she must count scattered grains of rice.",
+   "stands_for": "Hidden malice in the community.",
+   "interpretations": [
+    "The counting rule shows how folk magic builds in a way to defeat a monster."
+   ],
+   "sources": [],
+   "research_note": "Local variants differ island by island; details written from memory. Check regional folklore collections."
+  },
+  "spiel": {
+   "creature_sim_id": "ole-higue",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 7,
+    "ali": -4,
+    "int": 4,
+    "soc": 2
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Old hag who sheds her skin to suck blood; she must count scattered grains of rice.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "easter-bunny",
+  "eintrag": {
+   "name": "Easter Bunny",
+   "native": "Osterhase",
+   "culture": "German",
+   "category": "folk figure",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Egg-bringing hare carried to America by German settlers.",
+   "stands_for": "Spring and new life.",
+   "interpretations": [
+    "Recorded in Germany in the 1600s; the hare is an old symbol of fertility.",
+    "The link to a goddess \"Eostre\" is much discussed and not proven."
+   ],
+   "sources": [
+    "https://www.livescience.com/62184-easter-bunny-osterhase-origins-eggs.html"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "easter-bunny",
+   "class": "folk",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 2,
+    "elu": 9,
+    "ali": 5,
+    "int": 4,
+    "soc": 6
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Egg-bringing hare carried to America by German settlers.",
+   "wiki": {
+    "summary": "The Easter Bunny is the hare or rabbit said to bring and hide eggs at Easter.",
+    "origin_and_history": "An early written mention of the German Osterhase (Easter hare) dates from 1682. German settlers took the custom to Pennsylvania.",
+    "stories_and_traits": "The hare hides coloured eggs for children to find. Nests built for it developed into Easter baskets. Eggs and hares are old signs of new life, though how the custom began is uncertain.",
+    "today": "Egg hunts and chocolate bunnies are popular in many countries.",
+    "think_about_it": "Which spring customs does your family or town have?",
+    "sources": [
+     "https://www.livescience.com/62184-easter-bunny-osterhase-origins-eggs.html"
+    ]
+   },
+   "cat": "folk_figure"
+  }
+ },
+ {
+  "id": "poltergeist",
+  "eintrag": {
+   "name": "Poltergeist",
+   "native": "Poltergeist",
+   "culture": "German",
+   "category": "noisy ghost",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Unseen cause of knocks and thrown objects.",
+   "stands_for": "Unexplained knocks and moving objects.",
+   "interpretations": [
+    "German for \"noisy spirit\"; many cases have been tied to a household member, often an adolescent."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Poltergeist"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "poltergeist",
+   "class": "spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 9,
+    "ali": -2,
+    "int": 2,
+    "soc": 7
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Unseen cause of knocks and thrown objects.",
+   "wiki": {
+    "summary": "A poltergeist is an unseen 'noisy ghost' blamed for knocks and moving objects.",
+    "origin_and_history": "The word is German: poltern means to rumble and Geist means spirit.",
+    "stories_and_traits": "Reports tell of bangs, flying objects and overturned furniture. Investigators have found tricks, mistaken observation and physical causes, and the claims have not held up to testing.",
+    "today": "Poltergeists are common in horror films.",
+    "think_about_it": "If things moved in your house, which explanations would you test first?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Poltergeist"
+    ]
+   },
+   "cat": "ghost"
+  }
+ }
+]

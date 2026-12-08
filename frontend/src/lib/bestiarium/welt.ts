@@ -1,0 +1,154 @@
+/**
+ * Regionskarte des Bestiariums: Raster (karten/<region>.json, von scripts/bestiarium/*_raster.py),
+ * Wegfindung und wo Wesen, Gegenstände und Dorfleute stehen. Alles reproduzierbar je Region,
+ * damit man sich sagen kann »der Kobold steht bei der Mühle«.
+ */
+import DORF from "./karten/village.json";
+import type { Karte, WesenText } from "./daten";
+import type { Stand } from "./stand";
+
+export type Punkt = [number, number];
+export interface RegionKarte {
+  breite: number;
+  hoehe: number;
+  raster: string[];
+  /** Gebiet → Rechteck [x0, y0, x1, y1] einschließlich */
+  gebiete: Record<string, [number, number, number, number]>;
+  objekte: { art: string; x: number; y: number }[];
+  start: Punkt;
+  bild: string;
+}
+
+export const KARTEN_DER_REGIONEN: Record<string, RegionKarte> = { village: DORF as unknown as RegionKarte };
+
+const BEGEHBAR = new Set([".", ",", "b", "f"]);
+export const begehbar = (k: RegionKarte, [x, y]: Punkt) => BEGEHBAR.has(k.raster[y]?.[x] ?? "T");
+
+export function gebietVon(k: RegionKarte, [x, y]: Punkt): string | undefined {
+  for (const [g, [x0, y0, x1, y1]] of Object.entries(k.gebiete)) if (x >= x0 && x <= x1 && y >= y0 && y <= y1) return g;
+  return undefined;
+}
+
+const N4: Punkt[] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+
+/**
+ * Kürzester Weg über begehbare Felder (Breitensuche), ohne Startfeld. `ziel` darf besetzt sein
+ * (ein Wesen): dann endet der Weg davor. Kein Weg: leere Liste.
+ */
+export function weg(k: RegionKarte, von: Punkt, ziel: Punkt, besetzt?: Set<string>): Punkt[] {
+  const key = (p: Punkt) => `${p[0]},${p[1]}`;
+  const zk = key(ziel);
+  const vor = new Map<string, string | null>([[key(von), null]]);
+  const q: Punkt[] = [von];
+  let ende: string | null = null;
+  while (q.length) {
+    const p = q.shift()!;
+    const pk = key(p);
+    if (pk === zk) { ende = pk; break; }
+    for (const [dx, dy] of N4) {
+      const n: Punkt = [p[0] + dx, p[1] + dy];
+      const nk = key(n);
+      if (vor.has(nk)) continue;
+      if (nk === zk && besetzt?.has(nk)) { vor.set(nk, pk); ende = pk; q.length = 0; break; }
+      if (!begehbar(k, n) || besetzt?.has(nk)) continue;
+      vor.set(nk, pk);
+      q.push(n);
+    }
+  }
+  if (ende === null) return [];
+  const pfad: Punkt[] = [];
+  for (let c: string | null = ende; c && c !== key(von); c = vor.get(c) ?? null) {
+    const [x, y] = c.split(",").map(Number);
+    pfad.unshift([x, y]);
+  }
+  return pfad;
+}
+
+/** Kleiner fester Zufall (mulberry32) aus einem Text. */
+export function zufallAus(text: string): () => number {
+  let a = 0;
+  for (let i = 0; i < text.length; i++) a = (Math.imul(a, 31) + text.charCodeAt(i)) | 0;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const abstand = (a: Punkt, b: Punkt) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
+
+/** Freie Felder für Figuren: Gras oder Feld, nicht auf Wegen/Brücken, nicht am Start, frei nach unten (Figur steht davor). */
+function plaetze(k: RegionKarte, gebiet?: string): Punkt[] {
+  const r: Punkt[] = [];
+  for (let y = 1; y < k.hoehe - 1; y++) for (let x = 1; x < k.breite - 1; x++) {
+    const z = k.raster[y][x];
+    if (z !== "." && z !== "f") continue;
+    if (abstand([x, y], k.start) < 3) continue;
+    if (gebiet && gebietVon(k, [x, y]) !== gebiet) continue;
+    // mindestens zwei begehbare Nachbarn, sonst steht es in einer Sackgasse am Waldrand
+    if (N4.filter(([dx, dy]) => begehbar(k, [x + dx, y + dy])).length < 3) continue;
+    r.push([x, y]);
+  }
+  return r;
+}
+
+/** Fester Platz jedes Wesens der Region in seinem Gebiet (keine zwei direkt nebeneinander). */
+export function wesenPlaetze(k: RegionKarte, region: string, wesen: Karte[]): Map<string, Punkt> {
+  const rnd = zufallAus(region + ":wesen");
+  const belegt: Punkt[] = [];
+  const out = new Map<string, Punkt>();
+  const freiVon = (p: Punkt) => belegt.every(b => abstand(b, p) > 1);
+  for (const w of [...wesen].sort((a, b) => a.id.localeCompare(b.id))) {
+    const kandidaten = plaetze(k, w.gebiet).filter(freiVon);
+    const pool = kandidaten.length ? kandidaten : plaetze(k).filter(freiVon);
+    if (!pool.length) continue;
+    const p = pool[Math.floor(rnd() * pool.length)];
+    belegt.push(p);
+    out.set(w.id, p);
+  }
+  return out;
+}
+
+/** Wie viele Wesen gleichzeitig unterwegs sind: man soll suchen, nicht in einer Menge stehen. */
+export const UNTERWEGS = 12;
+
+/**
+ * Welche Wesen sind gerade auf der Karte? Noch nicht getroffene, deren Begegnung schon spielbar ist,
+ * Gerüchte zuerst, sonst in fester Reihenfolge. Wer getroffen ist, macht Platz für das nächste.
+ */
+export function unterwegs(region: string, wesen: Karte[], s: Stand, spielbar: (k: Karte) => boolean, n = UNTERWEGS): Karte[] {
+  const rnd = zufallAus(region + ":reihe");
+  const reihe = [...wesen].sort((a, b) => a.id.localeCompare(b.id)).map(w => ({ w, r: rnd() }));
+  const offen = reihe.filter(({ w }) => spielbar(w) && !(s.karten[w.id] === "getroffen" || s.karten[w.id] === "studiert"));
+  offen.sort((a, b) => Number(s.karten[b.w.id] === "geruecht") - Number(s.karten[a.w.id] === "geruecht") || a.r - b.r);
+  return offen.slice(0, n).map(x => x.w);
+}
+
+/** Gegenstände für die Bitten der Wesen: je Wesen mit `hilfe` einer, weit weg von ihm. */
+export function gegenstandPlaetze(k: RegionKarte, region: string, texte: Record<string, WesenText>, wesenOrt: Map<string, Punkt>): { schluessel: string; gegenstand: string; p: Punkt }[] {
+  const rnd = zufallAus(region + ":dinge");
+  const frei = plaetze(k).filter(p => [...wesenOrt.values()].every(w => abstand(w, p) > 1));
+  const out: { schluessel: string; gegenstand: string; p: Punkt }[] = [];
+  for (const id of Object.keys(texte).sort()) {
+    const h = texte[id].hilfe;
+    const w = wesenOrt.get(id);
+    if (!h || !w) continue;
+    const weit = frei.filter(p => abstand(p, w) >= 8 && out.every(o => abstand(o.p, p) > 1));
+    const pool = weit.length ? weit : frei;
+    if (!pool.length) continue;
+    out.push({ schluessel: `${region}:${id}`, gegenstand: h.gegenstand, p: pool[Math.floor(rnd() * pool.length)] });
+  }
+  return out;
+}
+
+/** Dorfleute, die Gerüchte erzählen: feste Figuren an Wegen. */
+export const DORFLEUTE: Record<string, { id: string; figur: string; p: Punkt; name: { de: string; en: string } }[]> = {
+  village: [
+    { id: "lexi", figur: "mage", p: [29, 7], name: { de: "Lexi, die Bibliothekarin", en: "Lexi, the librarian" } },
+    { id: "baeckerin", figur: "townsfolk_f", p: [8, 10], name: { de: "Bäckerin Ruth", en: "Ruth the baker" } },
+    { id: "schmied", figur: "townsfolk_m", p: [17, 26], name: { de: "Schmied Anton", en: "Anton the smith" } },
+    { id: "haendler", figur: "merchant", p: [24, 33], name: { de: "Händler Kemal", en: "Kemal the trader" } },
+    { id: "baeuerin", figur: "alchemist", p: [44, 24], name: { de: "Bäuerin Grete", en: "Grete the farmer" } },
+  ],
+};

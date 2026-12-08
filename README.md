@@ -59,6 +59,7 @@ Details, Workshop-Instanz und Gestaltungsregeln: [Wiki → Setup](https://github
 - **[Karten](https://github.com/DonMischo/TeachingTools/wiki/Karten)** — selbst gehostete Atlaskarten, Kartensätze, Arbeitsblätter und Kartenquiz
 - **[Übung](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#übung)** — generierte Matheaufgaben Kl. 1–7 mit mitwachsender Schwierigkeit
 - **[Elemon](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#elemon)** — Monster-Sammelspiel mit QR-Karten, Arenen und Duellen
+- **Das zerstreute Bestiarium** — Fabelwesen aus aller Welt auf einer Pixelkarte treffen, animierte Karten sammeln, geprüfte Wiki-Seiten (DE/EN) studieren
 
 ### 🔬 Simulationen
 

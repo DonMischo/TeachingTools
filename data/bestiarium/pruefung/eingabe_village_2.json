@@ -1,0 +1,881 @@
+[
+ {
+  "id": "heinzelmaennchen",
+  "eintrag": {
+   "name": "Heinzelmännchen",
+   "native": null,
+   "culture": null,
+   "category": "household spirit",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Tiny helpers of Cologne who did the townspeople's work overnight until a tailor's wife's curiosity drove them away (in the popular ballad version she scatters peas).",
+   "stands_for": "Lost help and the cost of curiosity.",
+   "interpretations": [
+    "Wikipedia says the legend was first written down in 1826 by the Cologne teacher Ernst Weyden (Cöln's Vorzeit), who presents it as oral tradition; the story's earlier history is unknown.",
+    "Thomas Keightley's English translation appeared in The Fairy Mythology (Wikipedia gives 1828).",
+    "August Kopisch's 1836 ballad made it famous; folklorist Marianne Rumpf argued Weyden's material was essentially Kopisch's only source.",
+    "A fountain honoring the Heinzelmännchen was erected in Cologne in 1899 for Kopisch's 100th birthday.",
+    "Wikipedia compares them to Scottish brownies and classes the name as a 'literary name' type of kobold."
+   ],
+   "sources": [
+    {
+     "title": "Heinzelmännchen (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Heinzelm%C3%A4nnchen",
+     "type": "encyclopedia",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "Heinzelmännchenbrunnen in der Kölner Altstadt (KuLaDig, LVR)",
+     "url": "https://www.kuladig.de/Objektansicht/Drucken/KLD-308575",
+     "type": "regional heritage portal",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "Die Heinzelmännchen Fountain (Historical Marker Database)",
+     "url": "https://www.hmdb.org/m.asp?m=264963",
+     "type": "marker transcription",
+     "accessed": "2026-12-05"
+    }
+   ],
+   "research_note": "Checked: first written down in 1826 (Weyden) and made famous by Kopisch's 1836 ballad; earlier origins are unknown."
+  },
+  "spiel": {
+   "creature_sim_id": "heinzelmaennchen",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 9,
+    "ali": 4,
+    "int": 5,
+    "soc": 4
+   },
+   "map": {
+    "region": "village",
+    "area": "workshops"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Night workers who vanished after a curious woman tried to spy on them.",
+   "wiki": {
+    "summary": "The Heinzelmännchen are the helpful little night workers of Cologne, who finished the townspeople's work while they slept.",
+    "origin_and_history": "Ernst Weyden wrote the legend down in 1826. August Kopisch's popular poem of 1836 made it famous across Germany. Helpful house spirits are known in many places, such as the Scottish brownie and the Scandinavian tomte.",
+    "stories_and_traits": "Bakers, tailors and others could take life easy because the work was done by morning. A curious tailor's wife wanted to see the helpers and scattered peas so that they would slip. Offended, they left for good, and people had to do their own work again.",
+    "today": "A fountain in Cologne, built between 1897 and 1900, shows the story. In German, 'Heinzelmännchen' still describes an unseen helper.",
+    "think_about_it": "Is the story about curiosity, gratitude or laziness? Give reasons.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Heinzelm%C3%A4nnchen"
+    ]
+   },
+   "cat": "fae"
+  }
+ },
+ {
+  "id": "wechselbalg",
+  "eintrag": {
+   "name": "Wechselbalg",
+   "native": null,
+   "culture": null,
+   "category": "changeling",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Fairy or demon child swapped in for a human baby.",
+   "stands_for": "Explaining illness, disability and infant failure.",
+   "interpretations": [
+    "Children with illness or developmental differences were sometimes labeled changelings, with tragic consequences.",
+    "The tale also voices parents' fear of losing a child."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "wechselbalg",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 1,
+    "elu": 6,
+    "ali": -1,
+    "int": 3,
+    "soc": 2
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Fairy or demon child swapped in for a human baby.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "haltija",
+  "eintrag": {
+   "name": "Haltija",
+   "native": null,
+   "culture": null,
+   "category": "guardian spirit",
+   "region_group": "Europe",
+   "region": "baltic_finnic",
+   "description": "Finnish guardian spirit of a place, home or person.",
+   "stands_for": "The bond between people and place.",
+   "interpretations": [
+    "A Finnic animist idea where each house, forest and water has a guardian.",
+    "Related to the word 'hallita' meaning to rule."
+   ],
+   "sources": [],
+   "research_note": "Etymology and scope written from memory; check Finnish folklore sources."
+  },
+  "spiel": {
+   "creature_sim_id": "haltija",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 8,
+    "ali": 3,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Finnish guardian spirit of a place, home or person.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kurent",
+  "eintrag": {
+   "name": "Kurent",
+   "native": null,
+   "culture": null,
+   "category": "masked figure",
+   "region_group": "Europe",
+   "region": "slavic_eastern_europe",
+   "description": "Slovenian masked winter-chasing figure in sheepskins.",
+   "stands_for": "Driving out winter and bringing fertility.",
+   "interpretations": [
+    "The door-to-door rounds of the Kurents were inscribed on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity in 2017.",
+    "The Slovenian Ministry of Culture calls the origins of the Kurent and the Kurentovanje festivities obscure, possibly stemming from earlier Slavic, Celtic or Illyrian customs.",
+    "Kurents wear sheepskin costumes, and the rounds are tied to the end of winter and the pre-Lent season; the Ptuj carnival Kurentovanje was first organised in 1960.",
+    "The folk reading that the bells and noise scare winter away is the traditional explanation, not a documented ritual text."
+   ],
+   "sources": [
+    {
+     "title": "Kurentovanje (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Kurentovanje",
+     "type": "encyclopedia",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "Kurentovanje (Slovenian Ministry of Culture)",
+     "url": "https://culture.gov.si/en/Kurentovanje",
+     "type": "government",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "UNESCO recognition (Kurentovanje official site)",
+     "url": "https://kurentovanje.net/eng/unesco/",
+     "type": "festival organiser",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "Kurent: traditional Slovenian carnival character (slovenia.si)",
+     "url": "https://slovenia.si/art-and-cultural-heritage/kurent-traditional-slovenian-carnival-character",
+     "type": "national tourism/culture",
+     "accessed": "2026-12-05"
+    }
+   ],
+   "research_note": "UNESCO listing verified. Origins of the figure are described as obscure by the Slovenian Ministry of Culture."
+  },
+  "spiel": {
+   "creature_sim_id": "kurent",
+   "class": "folk",
+   "cat": "folk_figure",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 3,
+    "elu": 4,
+    "ali": 3,
+    "int": 3,
+    "soc": 7
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Slovenian masked winter-chasing figure in sheepskins.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kallikantzaroi",
+  "eintrag": {
+   "name": "Kallikantzaroi",
+   "native": null,
+   "culture": null,
+   "category": "goblin",
+   "region_group": "Europe",
+   "region": "southern_europe",
+   "description": "Goblins of Greece and the Balkans who emerge in the twelve days of Christmas.",
+   "stands_for": "Danger at the turn of the year.",
+   "interpretations": [
+    "Appear in the twelve days before Epiphany, a liminal time like those of Perchta and the Wild Hunt.",
+    "The blessing of waters at Epiphany drives them away."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "kallikantzaroi",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 4,
+    "elu": 4,
+    "ali": -3,
+    "int": 2,
+    "soc": 3
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Goblins of Greece and the Balkans who emerge in the twelve days of Christmas.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "shtriga",
+  "eintrag": {
+   "name": "Shtriga",
+   "native": null,
+   "culture": "Albanian",
+   "category": "witch-vampire",
+   "region_group": "Europe",
+   "region": "czech_polish_ukrainian_bulgarian_albanian",
+   "description": "Witch that drains infants at night and can be hurt with certain charms.",
+   "stands_for": "Infant mortality fears.",
+   "interpretations": [
+    "A way to explain sudden infant illness."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "shtriga",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 7,
+    "ali": -4,
+    "int": 5,
+    "soc": 1
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Witch that drains infants at night and can be hurt with certain charms.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "knecht-ruprecht",
+  "eintrag": {
+   "name": "Knecht Ruprecht",
+   "native": null,
+   "culture": "German",
+   "category": "winter figure",
+   "region_group": "Europe",
+   "region": "germanic_alpine_more",
+   "description": "Dark helper of St. Nicholas who carries a switch or sack.",
+   "stands_for": "Reward and discipline.",
+   "interpretations": [
+    "Regional counterpart to Krampus and Black Peter."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "knecht-ruprecht",
+   "class": "folk",
+   "cat": "folk_figure",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 4,
+    "elu": 4,
+    "ali": 1,
+    "int": 4,
+    "soc": 4
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Dark helper of St. Nicholas who carries a switch or sack.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "dvorovoi",
+  "eintrag": {
+   "name": "Dvorovoi",
+   "native": "Дворовой",
+   "culture": null,
+   "category": "household spirit",
+   "region_group": "Russia and Siberia",
+   "region": "russia",
+   "description": "Yard spirit who guards animals; may favor some livestock and torment others.",
+   "stands_for": "Farm luck and animal welfare.",
+   "interpretations": [
+    "Reflects peasants' view that the success of livestock rests on unseen goodwill."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "dvorovoi",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 4,
+    "elu": 6,
+    "ali": 0,
+    "int": 4,
+    "soc": 3,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Yard spirit who guards animals; may favor some livestock and torment others.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "lamashtu",
+  "eintrag": {
+   "name": "Lamashtu",
+   "native": null,
+   "culture": "Mesopotamia",
+   "category": "demoness",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Lion-headed, donkey-toothed demoness said to harm pregnant women and infants.",
+   "stands_for": "Infant mortality and childbirth danger.",
+   "interpretations": [
+    "Amulets and rituals were used against her, often invoking Pazuzu."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "lamashtu",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 5,
+    "elu": 5,
+    "ali": -5,
+    "int": 5,
+    "soc": 1
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Lion-headed, donkey-toothed demoness said to harm pregnant women and infants.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "sanni-yakuma",
+  "eintrag": {
+   "name": "Sanni Yakuma",
+   "native": null,
+   "culture": "Sri Lanka (Sinhalese)",
+   "category": "disease demon",
+   "region_group": "South Asia",
+   "region": "south_asia_additional",
+   "description": "Demon of eighteen diseases invoked and driven out in a masked healing ritual called Sanni Yakuma.",
+   "stands_for": "Illness personified.",
+   "interpretations": [
+    "Masks and dance act as healing theater."
+   ],
+   "sources": [],
+   "research_note": "Check Sri Lankan ritual studies."
+  },
+  "spiel": {
+   "creature_sim_id": "sanni-yakuma",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 5,
+    "ali": -3,
+    "int": 4,
+    "soc": 2
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Demon of eighteen diseases invoked and driven out in a masked healing ritual called Sanni Yakuma.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "tsukumogami",
+  "eintrag": {
+   "name": "Tsukumogami",
+   "native": null,
+   "culture": null,
+   "category": "object spirit",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Everyday objects that come alive after about a hundred years, such as umbrellas, lanterns and sandals.",
+   "stands_for": "Respect for objects and consequences of neglect.",
+   "interpretations": [
+    "Comes from animistic belief that things hold spirit; discarded tools are said to take revenge.",
+    "Often paired with the idea of mottainai (not wasting) and the practice of memorial services for needles and dolls.",
+    "The Hyakki Yagyō scrolls show them parading at night, a playful image of cast-offs rebelling."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "tsukumogami",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 3,
+    "elu": 5,
+    "ali": 0,
+    "int": 3,
+    "soc": 4,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Everyday objects that come alive after about a hundred years, such as umbrellas, lanterns and sandals.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "akaname",
+  "eintrag": {
+   "name": "Akaname",
+   "native": null,
+   "culture": null,
+   "category": "household yokai",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Creature that licks dirt from neglected bathrooms.",
+   "stands_for": "Cleanliness and domestic neglect.",
+   "interpretations": [
+    "Likely a playful nudge to keep the bath clean; more a fear of filth than of a monster."
+   ],
+   "sources": [],
+   "research_note": "May be an Edo-era invention; verify."
+  },
+  "spiel": {
+   "creature_sim_id": "akaname",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 2,
+    "elu": 6,
+    "ali": 1,
+    "int": 2,
+    "soc": 4
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Creature that licks dirt from neglected bathrooms.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "sh-s",
+  "eintrag": {
+   "name": "Shīsā",
+   "native": null,
+   "culture": "Okinawa",
+   "category": "guardian lion-dog",
+   "region_group": "East Asia",
+   "region": "ainu_and_okinawa",
+   "description": "Lion-dog statues, often in pairs, on roofs and gates.",
+   "stands_for": "Protection from evil.",
+   "interpretations": [
+    "Derived from Chinese guardian lions and adapted locally."
+   ],
+   "sources": [],
+   "research_note": "Verify origin details."
+  },
+  "spiel": {
+   "creature_sim_id": "sh-s",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 5,
+    "elu": 3,
+    "ali": 5,
+    "int": 4,
+    "soc": 4
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Lion-dog statues, often in pairs, on roofs and gates.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "phi-pob",
+  "eintrag": {
+   "name": "Phi Pob",
+   "native": null,
+   "culture": "Laos and northeast Thailand",
+   "category": "ghost",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia_additional",
+   "description": "Spirit that possesses a living person and eats entrails.",
+   "stands_for": "Suspicion and social conflict.",
+   "interpretations": [
+    "Accusations of being a phi pob have led to ostracism or harm."
+   ],
+   "sources": [],
+   "research_note": "Check Lao and Isan ethnography."
+  },
+  "spiel": {
+   "creature_sim_id": "phi-pob",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 6,
+    "ali": -4,
+    "int": 3,
+    "soc": 2
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Spirit that possesses a living person and eats entrails.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "dodo",
+  "eintrag": {
+   "name": "Dodo",
+   "native": null,
+   "culture": "Hausa (West Africa)",
+   "category": "bogeyman",
+   "region_group": "Africa",
+   "region": "africa_additional",
+   "description": "Night-time bogey used to frighten children into obedience.",
+   "stands_for": "Parental authority and fear of the dark.",
+   "interpretations": [
+    "Much like bogeymen elsewhere, it enforces bedtime and safety rules."
+   ],
+   "sources": [],
+   "research_note": "Thin; verify Hausa sources."
+  },
+  "spiel": {
+   "creature_sim_id": "dodo",
+   "class": "folk",
+   "cat": "folk_figure",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 3,
+    "elu": 6,
+    "ali": -2,
+    "int": 1,
+    "soc": 1
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Night-time bogey used to frighten children into obedience.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "chupacabra",
+  "eintrag": {
+   "name": "Chupacabra",
+   "native": null,
+   "culture": "Puerto Rico and the Americas",
+   "category": "modern legend",
+   "region_group": "Americas",
+   "region": "americas",
+   "description": "Creature said to drain the blood of livestock, reported from the mid-1990s.",
+   "stands_for": "Rural fear and media-spread rumors.",
+   "interpretations": [
+    "Sightings are often explained as mangy coyotes or dogs; first description was influenced by a 1995 film image."
+   ],
+   "sources": [],
+   "research_note": "Check 1995 reports and later explanations."
+  },
+  "spiel": {
+   "creature_sim_id": "chupacabra",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 5,
+    "elu": 8,
+    "ali": -2,
+    "int": 2,
+    "soc": 2
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "fsk_reason": "attacks on animals, drained of blood",
+   "background": "Blamed for drained livestock; many alleged carcasses proved to be mangy canids.",
+   "wiki": {
+    "summary": "The chupacabra, Spanish for 'goat-sucker', is a legendary animal blamed for attacks on farm animals.",
+    "origin_and_history": "Widely publicised reports began in Puerto Rico in 1995. The legend then spread through the Americas.",
+    "stories_and_traits": "Early accounts describe a creature with spines on its back. Later reports from the southern United States describe a hairless dog-like animal. Many such animals proved to be coyotes or dogs with mange, a skin disease.",
+    "today": "The chupacabra is a popular monster in television and merchandise. Researcher Benjamin Radford argued that the first detailed description was influenced by the film Species.",
+    "think_about_it": "How might a film change what someone believes they saw?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Chupacabra"
+    ]
+   },
+   "cat": "cryptid"
+  }
+ },
+ {
+  "id": "bloody-mary",
+  "eintrag": {
+   "name": "Bloody Mary",
+   "native": null,
+   "culture": "Anglo-American",
+   "category": "mirror legend",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Ghost summoned by chanting her name in a mirror in the dark.",
+   "stands_for": "Rites of passage and adolescent fear.",
+   "interpretations": [
+    "Folklorists link it to mirror divination games."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "bloody-mary",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 6,
+    "ali": -4,
+    "int": 4,
+    "soc": 3
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Ghost summoned by chanting her name in a mirror in the dark.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "hobgoblin",
+  "eintrag": {
+   "name": "Hobgoblin",
+   "native": null,
+   "culture": "English",
+   "category": "household spirit",
+   "region_group": "Europe",
+   "region": "british_isles",
+   "description": "Originally a hearth sprite like Puck; the big war-goblin is from games.",
+   "stands_for": "Mischief with a friendly face.",
+   "interpretations": [
+    "\"Hob\" was a pet form of Robert; later the word came to mean any mischievous goblin."
+   ],
+   "sources": [
+    "https://www.wikiwand.com/en/articles/Hobgoblin"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "hobgoblin",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 3,
+    "phy": 4,
+    "elu": 6,
+    "ali": 0,
+    "ali_range": [
+     -3,
+     2
+    ],
+    "int": 4,
+    "soc": 6
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Originally a hearth sprite like Puck; the big war-goblin is from games.",
+   "wiki": {
+    "summary": "A hobgoblin is a household spirit of English folklore, helpful but fond of tricks.",
+    "origin_and_history": "The word is recorded from about 1530. 'Hob' was a name for such spirits.",
+    "stories_and_traits": "Hobgoblins did chores at night in return for food. Like brownies, they might leave if given clothes. Some could change shape.",
+    "today": "Games often turn the hobgoblin into a large warrior goblin, a very different figure.",
+    "think_about_it": "How did a household helper turn into a warrior in games?",
+    "sources": [
+     "https://www.wikiwand.com/en/articles/Hobgoblin"
+    ]
+   },
+   "cat": "fae"
+  }
+ },
+ {
+  "id": "witch",
+  "eintrag": {
+   "name": "Witch",
+   "native": null,
+   "culture": "Worldwide",
+   "category": "witch",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Magic worker, feared or sought; healer or curser.",
+   "stands_for": "Fear of the knowledgeable outsider.",
+   "interpretations": [
+    "Historians connect witch trials with social tension, not with real magic.",
+    "Wise women and healers were sometimes accused."
+   ],
+   "sources": [
+    "https://www.britannica.com/topic/witchcraft"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "witch",
+   "class": "folk",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 2,
+    "elu": 5,
+    "ali": 0,
+    "ali_range": [
+     -4,
+     4
+    ],
+    "int": 7,
+    "soc": 6
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": 12,
+   "fsk_reason": "witch hunts and their victims",
+   "background": "Magic worker, feared or sought; healer or curser.",
+   "wiki": {
+    "summary": "A witch is a person believed to work magic.",
+    "origin_and_history": "Ideas about witches differ greatly between cultures. In Europe, witch hunts took place from about the 14th to the 18th century.",
+    "stories_and_traits": "The accused were victims. They included people of all ages and sexes, not only old women.",
+    "today": "Witches are story characters, and some people today follow Wicca, a modern religion.",
+    "think_about_it": "How do rumours turn neighbours into suspects?",
+    "sources": [
+     "https://www.britannica.com/topic/witchcraft"
+    ]
+   },
+   "cat": "caster"
+  }
+ }
+]

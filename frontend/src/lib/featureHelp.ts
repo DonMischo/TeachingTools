@@ -355,6 +355,17 @@ export const FEATURE_HELP: Record<string, FeatureHelp> = {
       { label: "📱 Mitmachen", text: "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet, Länge stellt der Admin ein)." },
     ],
   },
+  bestiarium: {
+    title: "Das zerstreute Bestiarium",
+    intro: "Ein Windstoß hat die Seiten aus Lexis großem Buch der Fabelwesen gerissen. Wer Wesen trifft, gewinnt ihre Karten und holt die Seiten zurück. Deutsch und Englisch (Schalter oben).",
+    sections: [
+      { label: "🗺️ Welt", text: "Pfeile/WASD oder Klick auf ein Feld bewegen die Figur, Enter/E spricht an, was daneben steht. Dorfleute erzählen Gerüchte über Wesen und wo sie sich zeigen. Es sind immer nur einige Wesen unterwegs; wer getroffen ist, macht Platz für das nächste. Scheue Wesen (Tarnung 8–9) funkeln nur, bis man nah herankommt. Gegenstände hebt man im Vorbeigehen auf." },
+      { label: "🤝 Begegnungen", text: "Gute Wesen bitten um Hilfe (den richtigen Gegenstand bringen), neutrale stellen ein Rätsel (je klüger, desto schwerer), heilige Wesen aus gelebten Traditionen gewinnt man durch Zuhören und zwei Fragen. Wesen mit wechselnder Gesinnung würfeln bei jeder Begegnung neu. Falsche Antworten kosten nichts, man versucht es später wieder. Duelle kommen mit dem Kartenspiel »Drei Orte«." },
+      { label: "📖 Sammelbuch", text: "Alle Karten nach Region: Rückseite (unbekannt), Umriss mit Gerücht, Karte mit Werten (Stärke, Magie, Köpfchen, Tarnung, Charme), Sternen und Klassenfähigkeit. »Studieren« zeigt die Wiki-Seite und stellt zwei Fragen; beide richtig gibt den goldenen Rahmen und die ganze Seite mit Quellen." },
+      { label: "🔎 Inhalte", text: "Die Wesen des Dorfs sind gegen Wikipedia und volkskundliche Quellen geprüft, Unbelegtes ist gekennzeichnet oder weggelassen. Texte mit Gewalt oder Sexuellem sind entschärft, Wesen mit FSK 16 fehlen. Figuren gelebter Religionen werden nicht bekämpft, sondern mit Rätsel oder Gespräch getroffen." },
+      { label: "🔒 Daten", text: "Der Sammelstand bleibt im Browser je Konto bzw. Gast. Mit Code gehen nur Zähler (Karten, Gerüchte, studiert) und der Verlauf an die Sitzung." },
+    ],
+  },
   koerper: {
     title: "Körper",
     intro: "Körper für Klasse 5–10 — drehbar in 3D mit Formeln, Netzen, besonderen Linien, zusammengesetzten Körpern, Übungen, Sachaufgaben und einem Spiel.",

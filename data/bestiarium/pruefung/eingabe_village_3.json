@@ -1,0 +1,791 @@
+[
+ {
+  "id": "h-tchen-h-dekin",
+  "eintrag": {
+   "name": "Hütchen / Hödekin",
+   "native": null,
+   "culture": null,
+   "category": "household spirit",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Felt-hatted goblin of Lower Saxony, either a loyal helper or a vengeful trickster.",
+   "stands_for": "Reciprocity and respect between households and spirits.",
+   "interpretations": [
+    "Loyal to those who treat him well and vengeful to those who break trust, so the tales teach fair dealing."
+   ],
+   "sources": [],
+   "research_note": "Verify Lower Saxony sources."
+  },
+  "spiel": {
+   "creature_sim_id": "h-tchen-h-dekin",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 6,
+    "ali": 0,
+    "int": 5,
+    "soc": 4,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Felt-hatted goblin of Lower Saxony, either a loyal helper or a vengeful trickster.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "boggart-hob",
+  "eintrag": {
+   "name": "Boggart / Hob",
+   "native": null,
+   "culture": null,
+   "category": "household spirit",
+   "region_group": "Europe",
+   "region": "british_isles",
+   "description": "Household spirits that turn spiteful when offended or helpful when treated well.",
+   "stands_for": "Household harmony and the cost of offense.",
+   "interpretations": [
+    "Gives a name to poltergeist-like disturbances.",
+    "Giving clothes to a helpful hob drives it away, as with brownies."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "boggart-hob",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 6,
+    "ali": -1,
+    "int": 4,
+    "soc": 3,
+    "ali_range": [
+     -3,
+     1
+    ]
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Household spirits that turn spiteful when offended or helpful when treated well.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "domovoi",
+  "eintrag": {
+   "name": "Domovoi",
+   "native": null,
+   "culture": null,
+   "category": "household spirit",
+   "region_group": "Europe",
+   "region": "slavic_eastern_europe",
+   "description": "Household spirit who must be bribed with milk and bread.",
+   "stands_for": "Household continuity and ancestors.",
+   "interpretations": [
+    "Often thought to be an ancestral spirit living behind the stove.",
+    "Moving house traditionally meant inviting him along, sometimes with coals from the old hearth."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "domovoi",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 7,
+    "ali": 1,
+    "int": 6,
+    "soc": 5
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Household spirit who must be bribed with milk and bread.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "lid-rc",
+  "eintrag": {
+   "name": "Lidérc",
+   "native": null,
+   "culture": null,
+   "category": "shapeshifter",
+   "region_group": "Europe",
+   "region": "hungary_romania",
+   "description": "Hungarian shape-shifting spirit: a fiery hen, a lover or a household fiend.",
+   "stands_for": "Obsession, desire and the cost of wealth.",
+   "interpretations": [
+    "A night-time visitor draining health matches folk explanations of wasting illness and troubling dreams.",
+    "Can also bring treasure, so it is both gift and curse."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "lid-rc",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 7,
+    "ali": -3,
+    "int": 5,
+    "soc": 4
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Hungarian shape-shifting spirit: a fiery hen, a lover or a household fiend.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "gwrach-y-rhibyn",
+  "eintrag": {
+   "name": "Gwrach y Rhibyn",
+   "native": null,
+   "culture": "Wales",
+   "category": "death omen",
+   "region_group": "Europe",
+   "region": "wales_cornwall_man_shetland",
+   "description": "Winged hag who shrieks the name of someone about to die.",
+   "stands_for": "Foretold death.",
+   "interpretations": [
+    "A Welsh counterpart to the banshee."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "gwrach-y-rhibyn",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 4,
+    "elu": 5,
+    "ali": -2,
+    "int": 5,
+    "soc": 2
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Winged hag who shrieks the name of someone about to die.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "coca",
+  "eintrag": {
+   "name": "Coca",
+   "native": null,
+   "culture": "Portugal and Galicia",
+   "category": "dragon",
+   "region_group": "Europe",
+   "region": "portugal_sardinia_sicily",
+   "description": "Dragon-like beast that appears in festival processions, such as at Monção.",
+   "stands_for": "Civic ritual and the defeat of evil.",
+   "interpretations": [
+    "Lives on as a festival figure."
+   ],
+   "sources": [],
+   "research_note": "Verify festival details at Monção and the Galician parallels."
+  },
+  "spiel": {
+   "creature_sim_id": "coca",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 7,
+    "elu": 3,
+    "ali": 1,
+    "int": 2,
+    "soc": 5
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Dragon-like beast that appears in festival processions, such as at Monção.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kobold",
+  "eintrag": {
+   "name": "Kobold",
+   "native": null,
+   "culture": "German",
+   "category": "household spirit",
+   "region_group": "Europe",
+   "region": "germanic_alpine_more",
+   "description": "Household or mine spirit that can help or play nasty tricks.",
+   "stands_for": "Domestic and underground luck.",
+   "interpretations": [
+    "The word is connected with 'cobalt' and 'goblin'."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "kobold",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 6,
+    "ali": 0,
+    "int": 5,
+    "soc": 4,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Household or mine spirit that can help or play nasty tricks.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "polevik",
+  "eintrag": {
+   "name": "Polevik",
+   "native": "Полевик",
+   "culture": null,
+   "category": "field spirit",
+   "region_group": "Russia and Siberia",
+   "region": "russia",
+   "description": "Field spirit who may confuse or punish those who sleep or work in the fields at wrong times.",
+   "stands_for": "The risk of exposure and fatigue in the fields.",
+   "interpretations": [
+    "Often read as a way to enforce rest and avoid work at midday or on holy days."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "polevik",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 6,
+    "ali": -1,
+    "int": 4,
+    "soc": 2
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Field spirit who may confuse or punish those who sleep or work in the fields at wrong times.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "ali",
+  "eintrag": {
+   "name": "Ali",
+   "native": null,
+   "culture": "Georgian",
+   "category": "birth demon",
+   "region_group": "Caucasus",
+   "region": "caucasus",
+   "description": "Female spirit that harms women in childbirth.",
+   "stands_for": "Childbirth danger.",
+   "interpretations": [
+    "Similar to the Turkic albasty and the Armenian alk."
+   ],
+   "sources": [],
+   "research_note": "Thin sourcing in my entry; details written from memory. Check Georgian, Armenian and Ossetian folklore collections and ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "ali",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 6,
+    "ali": -4,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Female spirit that harms women in childbirth.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "mamo",
+  "eintrag": {
+   "name": "Mamo",
+   "native": null,
+   "culture": "Tibetan",
+   "category": "disease spirits",
+   "region_group": "Himalaya and Tibet",
+   "region": "tibet_nepal_bhutan",
+   "description": "Wrathful female spirits tied to epidemics, some turned into Buddhist protectors.",
+   "stands_for": "Disease and its control.",
+   "interpretations": [
+    "Ritual practice turns a threat into a protector."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory; terms and practices vary by school and community. Check ritual literature and ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "mamo",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 4,
+    "elu": 5,
+    "ali": -3,
+    "int": 5,
+    "soc": 1
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Wrathful female spirits tied to epidemics, some turned into Buddhist protectors.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "karakasa-obake",
+  "eintrag": {
+   "name": "Karakasa-obake",
+   "native": null,
+   "culture": null,
+   "category": "object spirit",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "One-eyed, one-legged umbrella with a long tongue, the best-known tsukumogami.",
+   "stands_for": "Harmless mischief of discarded things.",
+   "interpretations": [
+    "Mostly comic; reflects affection toward worn-out everyday items."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "karakasa-obake",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 3,
+    "elu": 5,
+    "ali": 1,
+    "int": 2,
+    "soc": 6
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "One-eyed, one-legged umbrella with a long tongue, the best-known tsukumogami.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "nurarihyon",
+  "eintrag": {
+   "name": "Nurarihyon",
+   "native": null,
+   "culture": null,
+   "category": "household yokai",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Elusive, slippery yokai known from Edo-period picture scrolls and Toriyama Sekien's catalogue; modern popular lore makes him a house-intruding 'supreme commander' of yokai.",
+   "stands_for": "Slipperiness and elusiveness; in modern lore, an uninvited authority figure.",
+   "interpretations": [
+    "Wikipedia says the figure is considered a monster that cannot be caught and appears in Edo-period yokai picture scrolls; Sekien's Gazu Hyakki Yagyō shows one hanging from a palanquin.",
+    "Edo-period texts also use the word for something slippery and hard to pin down.",
+    "Toward the end of the Shōwa period, an interpretation based on a caption (Fujisawa's) spread by Mizuki Shigeru and Satō Arifumi turned him into a house-entering 'supreme commander of yokai'.",
+    "Mizuki's 1967 manga and 1968 anime popularized that role; scholars note it lacks a traditional basis."
+   ],
+   "sources": [
+    {
+     "title": "Nurarihyon (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Nurarihyon",
+     "type": "encyclopedia",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "Nurarihyon: the slippery gourd (Hyakumonogatari.com)",
+     "url": "https://hyakumonogatari.com/2014/11",
+     "type": "translator's blog (secondary)",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "Nurarihyon (National Geographic)",
+     "url": "https://www.nationalgeographic.com/history/article/nurarihyon-yokai-japanese-folklore-demon-slayer",
+     "type": "magazine",
+     "accessed": "2026-12-05"
+    }
+   ],
+   "research_note": "Checked: the name and image are Edo-period, but the 'house-intruder' and 'supreme commander' roles are modern (late Shōwa, spread by Mizuki Shigeru and Satō Arifumi)."
+  },
+  "spiel": {
+   "creature_sim_id": "nurarihyon",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 3,
+   "stats": {
+    "mag": 6,
+    "phy": 3,
+    "elu": 8,
+    "ali": 0,
+    "int": 8,
+    "soc": 5,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Elusive, slippery yokai known from Edo-period picture scrolls and Toriyama Sekien's catalogue; modern popular lore makes him a house-intruding 'supreme commander' of yokai.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mabui",
+  "eintrag": {
+   "name": "Mabui",
+   "native": null,
+   "culture": "Okinawa",
+   "category": "soul",
+   "region_group": "East Asia",
+   "region": "ainu_and_okinawa",
+   "description": "Soul that can fall out of the body after a shock, requiring a ritual to restore it.",
+   "stands_for": "Spiritual health.",
+   "interpretations": [
+    "Healers perform a rite to bring the mabui back."
+   ],
+   "sources": [],
+   "research_note": "Check Okinawan sources."
+  },
+  "spiel": {
+   "creature_sim_id": "mabui",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 0,
+    "elu": 6,
+    "ali": 3,
+    "int": 3,
+    "soc": 3
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Soul that can fall out of the body after a shock, requiring a ritual to restore it.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "neak-ta",
+  "eintrag": {
+   "name": "Neak Ta",
+   "native": null,
+   "culture": "Cambodia",
+   "category": "guardian spirit",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia_additional",
+   "description": "Ancestral or place guardian spirits honored with shrines.",
+   "stands_for": "Land and community protection.",
+   "interpretations": [
+    "Folk belief that runs alongside Buddhism."
+   ],
+   "sources": [],
+   "research_note": "Check Khmer ethnography."
+  },
+  "spiel": {
+   "creature_sim_id": "neak-ta",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 5,
+    "ali": 4,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Ancestral or place guardian spirits honored with shrines.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "chi-wara-tyi-wara",
+  "eintrag": {
+   "name": "Chi Wara (Tyi Wara)",
+   "native": null,
+   "culture": "Bamana (Mali)",
+   "category": "agricultural spirit",
+   "region_group": "Africa",
+   "region": "africa_additional",
+   "description": "Half-antelope, half-human being said to have taught farming, honored with carved headdresses in dance.",
+   "stands_for": "Farming skill and the partnership of men and women in work.",
+   "interpretations": [
+    "Paired male and female headdresses reflect balance and fertility.",
+    "A famous symbol of Mali's artistic heritage."
+   ],
+   "sources": [],
+   "research_note": "Check Bamana sources."
+  },
+  "spiel": {
+   "creature_sim_id": "chi-wara-tyi-wara",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 4,
+    "elu": 5,
+    "ali": 5,
+    "int": 6,
+    "soc": 4
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Half-antelope, half-human being said to have taught farming, honored with carved headdresses in dance.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "luz-mala",
+  "eintrag": {
+   "name": "Luz Mala",
+   "native": null,
+   "culture": "Argentina and Uruguay",
+   "category": "ghost light",
+   "region_group": "Americas",
+   "region": "rio_de_la_plata",
+   "description": "Glowing light over fields said to mark buried treasure or a restless soul.",
+   "stands_for": "Greed and the unquiet dead.",
+   "interpretations": [
+    "Often explained as marsh gas or bone phosphorescence."
+   ],
+   "sources": [],
+   "research_note": "Verify Argentine and Uruguayan sources."
+  },
+  "spiel": {
+   "creature_sim_id": "luz-mala",
+   "class": "wild",
+   "cat": "elemental",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 0,
+    "elu": 8,
+    "ali": -1,
+    "int": 2,
+    "soc": 2
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Glowing light over fields said to mark buried treasure or a restless soul.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "beer-spirit",
+  "eintrag": {
+   "name": "Beer Spirit",
+   "native": null,
+   "culture": "Invented",
+   "category": "invented creature",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Made-up jolly host of good cheer, with folklore relatives such as the German Biersal.",
+   "stands_for": "Good cheer, and what too much of it can cost.",
+   "interpretations": [
+    "Invented for this project; older spirits of the cellar and the brewery are known in folklore."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bieresel",
+    "https://en.wikipedia.org/wiki/Clurichaun"
+   ],
+   "research_note": "Invented entry from the author's own list."
+  },
+  "spiel": {
+   "creature_sim_id": "beer-spirit",
+   "class": "folk",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 2,
+    "elu": 5,
+    "ali": 2,
+    "int": 4,
+    "soc": 9
+   },
+   "map": {
+    "region": "village",
+    "area": "workshops"
+   },
+   "encounter": "help",
+   "fsk": 12,
+   "fsk_reason": "alcohol",
+   "background": "Made-up jolly host of good cheer, with folklore relatives such as the German Biersal.",
+   "wiki": {
+    "summary": "The Beer Spirit is a made-up character for this sim: a jolly, round, ghostly host of good cheer. Older folklore does know spirits connected with beer.",
+    "origin_and_history": "This particular figure is invented. A real relative is the German Bieresel or Biersal, a kobold-like house spirit; a book first published in 1705 already mentions it. Ireland has the clurichaun, a solitary fairy who haunts cellars. The German word 'Weingeist' (spirit of wine) is an old name for alcohol, not a creature.",
+    "stories_and_traits": "Our Beer Spirit is a friendly, well-dressed, ethereal brewer or bartender with an overflowing tankard, floating foam bubbles, a twinkle in the eye and a hearty laugh. The Biersal of Saxony was said to clean vessels in return for beer and to cause mischief if unpaid.",
+    "today": "",
+    "think_about_it": "",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Bieresel",
+     "https://en.wikipedia.org/wiki/Clurichaun"
+    ]
+   },
+   "cat": "folk_figure"
+  }
+ },
+ {
+  "id": "mangkukulam",
+  "eintrag": {
+   "name": "Mangkukulam",
+   "native": null,
+   "culture": "Philippine",
+   "category": "witch",
+   "region_group": "Southeast Asia",
+   "region": "philippines_more",
+   "description": "Witch who curses with dolls, pins and spells, often out of revenge.",
+   "stands_for": "Hidden harm and suspicion between neighbours.",
+   "interpretations": [
+    "The curse is called kulam; belief in it is still found."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Witchcraft_in_the_Philippines"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "mangkukulam",
+   "class": "folk",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 2,
+    "elu": 6,
+    "ali": -3,
+    "int": 6,
+    "soc": 6
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Witch who curses with dolls, pins and spells, often out of revenge.",
+   "wiki": {
+    "summary": "A mangkukulam is a person in Philippine belief who works curses called kulam.",
+    "origin_and_history": "Such beliefs are older than Spanish rule. In colonial times, suspicion and panic led to people being accused and harmed.",
+    "stories_and_traits": "A curse might use a doll linked to the victim, pins or boiling pots. Some say a curse cannot touch an innocent person.",
+    "today": "Some people still blame illness on kulam and consult a traditional healer. For real illness, see a doctor.",
+    "think_about_it": "How can fear of curses put innocent neighbours in danger?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Witchcraft_in_the_Philippines"
+    ]
+   },
+   "cat": "caster"
+  }
+ }
+]

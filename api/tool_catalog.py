@@ -114,6 +114,7 @@ CATALOG: list[CatalogTool] = [
     CatalogTool("klikk", "📱 Klikk", "📱", "simulationen", {"use": _cap(True, True)}),
     CatalogTool("medien", "📜 Geschichte der Medien", "📜", "simulationen", {"use": _cap(True, True)}),
     CatalogTool("elemon", "🐾 Elemon", "🐾", "aktivitaeten", {"use": _cap(True, True)}),
+    CatalogTool("bestiarium", "📖 Das zerstreute Bestiarium", "📖", "aktivitaeten", {"use": _cap(True, True)}),
     CatalogTool("groessen", "🪜 Größen & Einheiten", "🪜", "simulationen", {
         "use": _cap(True, True),
     }),

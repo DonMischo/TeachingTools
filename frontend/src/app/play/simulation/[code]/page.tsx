@@ -9,6 +9,7 @@
  * Gäste hereingelassen hat.
  */
 import { useAnwesenheit } from "@/hooks/useAnwesenheit";
+import Bestiarium from "@/components/bestiarium/Bestiarium";
 import { useEffect, useState, type ReactNode } from "react";
 import { useParams } from "next/navigation";
 import { api, type ToolSessionOut } from "@/lib/api";
@@ -120,6 +121,8 @@ const TOOLS: Record<string, { title: string; icon: string; node: React.ReactNode
   klikk: { title: "Klikk", icon: "📱", node: null },
   // Duelle brauchen Code und Gast-Token
   elemon: { title: "Elemon", icon: "🐾", node: null },
+  // Sammelstand im Browser je Person, Fortschritt über den Code
+  bestiarium: { title: "Das zerstreute Bestiarium", icon: "📖", node: <Bestiarium /> },
   kueste: { title: "Küstendynamik", icon: "🌊", node: <Kueste /> },
   erdaufbau: { title: "Aufbau der Erde", icon: "🌍", node: <ErdAufbau /> },
   wilson: { title: "Wilson-Zyklus", icon: "🌋", node: <WilsonZyklus /> },

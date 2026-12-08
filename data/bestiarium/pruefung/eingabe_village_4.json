@@ -1,0 +1,781 @@
+[
+ {
+  "id": "butzemann",
+  "eintrag": {
+   "name": "Butzemann",
+   "native": null,
+   "culture": null,
+   "category": "bogeyman",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Household or garden bogeyman used to scare children.",
+   "stands_for": "Parental discipline and fear of the unknown.",
+   "interpretations": [
+    "A bogeyman used to keep children out of gardens, cellars and dark corners."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "butzemann",
+   "class": "folk",
+   "cat": "folk_figure",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 2,
+    "elu": 5,
+    "ali": -1,
+    "int": 2,
+    "soc": 2
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Household or garden bogeyman used to scare children.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "tomte",
+  "eintrag": {
+   "name": "Tomte / Nisse",
+   "native": null,
+   "culture": null,
+   "category": "household spirit",
+   "region_group": "Europe",
+   "region": "scandinavia_iceland",
+   "description": "Farm guardian who punishes disrespect.",
+   "stands_for": "Farm prosperity and respect for the unseen.",
+   "interpretations": [
+    "Christmas porridge with butter keeps him content.",
+    "In the 19th century he became a gift-bringing Christmas figure."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "tomte",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 5,
+    "elu": 8,
+    "ali": 3,
+    "int": 5,
+    "soc": 4
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Farm guardian who expects porridge at Yule and takes offence if ignored.",
+   "wiki": {
+    "summary": "The tomte, called nisse in Norway and Denmark, is a small household guardian of Nordic folklore.",
+    "origin_and_history": "Farm families believed such a being lived with them and watched over house and animals.",
+    "stories_and_traits": "He is strong, hard-working and quick to take offence. He expects a bowl of porridge at Christmas, ideally with butter. If neglected he may play tricks or leave.",
+    "today": "In the 19th century he became a Christmas gift-bringer, the jultomte.",
+    "think_about_it": "Why is it important to thank those who help quietly?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Nisse_(folklore)"
+    ]
+   },
+   "cat": "fae"
+  }
+ },
+ {
+  "id": "kikimora",
+  "eintrag": {
+   "name": "Kikimora",
+   "native": null,
+   "culture": null,
+   "category": "household spirit",
+   "region_group": "Europe",
+   "region": "slavic_eastern_europe",
+   "description": "House spirit who spins at night and brings disorder.",
+   "stands_for": "Domestic neglect and disorder.",
+   "interpretations": [
+    "Said to bring trouble to untidy houses, so she doubles as a housekeeping warning."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "kikimora",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 2,
+    "elu": 7,
+    "ali": -2,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "House spirit who spins at night and brings disorder.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "t-ltos",
+  "eintrag": {
+   "name": "Táltos",
+   "native": null,
+   "culture": null,
+   "category": "shaman",
+   "region_group": "Europe",
+   "region": "hungary_romania",
+   "description": "Hungarian shamanic figure born with extra teeth, who battles dragons in the sky.",
+   "stands_for": "The community shaman-healer.",
+   "interpretations": [
+    "Often seen as a link to pre-Christian Hungarian shamanism, though scholars debate how direct the link is."
+   ],
+   "sources": [],
+   "research_note": "Link to pre-Christian shamanism is debated."
+  },
+  "spiel": {
+   "creature_sim_id": "t-ltos",
+   "class": "folk",
+   "cat": "caster",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 5,
+    "elu": 5,
+    "ali": 3,
+    "int": 8,
+    "soc": 4
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Hungarian shamanic figure born with extra teeth, who battles dragons in the sky.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "fenodyree",
+  "eintrag": {
+   "name": "Fenodyree",
+   "native": null,
+   "culture": "Isle of Man",
+   "category": "farm helper",
+   "region_group": "Europe",
+   "region": "wales_cornwall_man_shetland",
+   "description": "Strong, hairy helper who worked on farms until offered clothes.",
+   "stands_for": "Reciprocity and the limits of gratitude.",
+   "interpretations": [
+    "Like the brownie, he leaves when given clothing."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "fenodyree",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 8,
+    "elu": 5,
+    "ali": 3,
+    "int": 3,
+    "soc": 3
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Strong, hairy helper who worked on farms until offered clothes.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mazzamurreddu",
+  "eintrag": {
+   "name": "Mazzamurreddu",
+   "native": null,
+   "culture": "Sicily",
+   "category": "household spirit",
+   "region_group": "Europe",
+   "region": "portugal_sardinia_sicily",
+   "description": "Small house spirit that can help or tease the family.",
+   "stands_for": "Domestic luck.",
+   "interpretations": [
+    "Parallels other household spirits in Europe."
+   ],
+   "sources": [],
+   "research_note": "Thin; verify against Sicilian sources."
+  },
+  "spiel": {
+   "creature_sim_id": "mazzamurreddu",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 2,
+    "elu": 7,
+    "ali": 1,
+    "int": 4,
+    "soc": 5
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Small house spirit that can help or tease the family.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "incubus",
+  "eintrag": {
+   "name": "Succubus / Incubus",
+   "native": null,
+   "culture": "Medieval Christian Europe",
+   "category": "demon",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Demons that visit sleepers in sexual form.",
+   "stands_for": "Temptation and guilt.",
+   "interpretations": [
+    "Often read as an explanation for nightmares and sleep paralysis."
+   ],
+   "sources": [],
+   "research_note": "Check medieval demonology sources."
+  },
+  "spiel": {
+   "creature_sim_id": "incubus",
+   "class": "shadow",
+   "stars": 3,
+   "stats": {
+    "mag": 6,
+    "phy": 5,
+    "elu": 8,
+    "ali": -4,
+    "int": 7,
+    "soc": 8
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "fsk_reason": "night demon, frightening experiences",
+   "background": "Male night demon, used to explain nightmares and sleep paralysis.",
+   "wiki": {
+    "summary": "An incubus is a night demon of old European belief, said to press down on sleepers. Its female counterpart is the succubus.",
+    "origin_and_history": "People in earlier times used such demons to explain frightening experiences at night.",
+    "stories_and_traits": "Sleepers described being unable to move, feeling a weight on the chest and sensing a presence. Today we know this can happen in sleep paralysis, when the mind wakes before the body can move.",
+    "today": "Sleep paralysis is fairly common and usually passes quickly. Anyone troubled by it often can talk to a doctor.",
+    "think_about_it": "How does a scientific explanation change a frightening story?",
+    "sources": [
+     "https://www.livescience.com/61227-incubus-phenomenon.html"
+    ]
+   },
+   "cat": "demon"
+  }
+ },
+ {
+  "id": "chort",
+  "eintrag": {
+   "name": "Chort",
+   "native": "Чёрт",
+   "culture": null,
+   "category": "devil",
+   "region_group": "Russia and Siberia",
+   "region": "russia",
+   "description": "Folk devil, often a petty trickster that peasants outwit.",
+   "stands_for": "Temptation and human cunning.",
+   "interpretations": [
+    "Folk versions are comic compared with the church devil, showing popular humor undermining authority."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "chort",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 3,
+    "elu": 6,
+    "ali": -2,
+    "int": 5,
+    "soc": 5
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Folk devil, often a petty trickster that peasants outwit.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "alk",
+  "eintrag": {
+   "name": "Alk",
+   "native": null,
+   "culture": "Armenian",
+   "category": "birth demon",
+   "region_group": "Caucasus",
+   "region": "caucasus",
+   "description": "Female spirit that harms women in childbirth and newborns.",
+   "stands_for": "Childbirth danger.",
+   "interpretations": [
+    "Part of a Caucasus-wide set of birth-demon beliefs."
+   ],
+   "sources": [],
+   "research_note": "Thin sourcing in my entry; details written from memory. Check Georgian, Armenian and Ossetian folklore collections and ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "alk",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 6,
+    "ali": -4,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Female spirit that harms women in childbirth and newborns.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "kitsune-fox-form",
+  "eintrag": {
+   "name": "Kitsune",
+   "native": null,
+   "culture": null,
+   "category": "shapeshifting animal",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Fox spirit that gains more tails (up to nine) with age and can take human form.",
+   "stands_for": "Duality of blessing and deception.",
+   "interpretations": [
+    "Zenko (benevolent) foxes serve the rice deity Inari, linking the animal to harvest and prosperity.",
+    "Yako (wild) foxes bewitch and trick people, voicing fear of seductive strangers.",
+    "In wife-fox tales, the fox bride's departure when her nature is revealed explores trust, secrecy and belonging.",
+    "Fox possession (kitsunetsuki) was historically used to explain mental illness and to stigmatize families."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "kitsune-fox-form",
+   "class": "folk",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 8,
+    "ali": 1,
+    "ali_range": [
+     -3,
+     4
+    ],
+    "int": 8,
+    "soc": 6
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Fox gaining power and tails with age; Inari's messengers or wild tricksters.",
+   "wiki": {
+    "summary": "A kitsune is a fox with supernatural powers in Japanese folklore.",
+    "origin_and_history": "Foxes have a long place in Japanese belief and are known as messengers of Inari, the deity of rice.",
+    "stories_and_traits": "A kitsune grows in power with age, shown by more tails, up to nine. Some are helpful guardians, others tricksters. They can change shape and cast illusions.",
+    "today": "Fox statues stand at Inari shrines, and kitsune are popular in anime and games.",
+    "think_about_it": "Why do you think the fox is seen as clever in so many cultures?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kitsune"
+    ]
+   },
+   "cat": "shapeshifter"
+  }
+ },
+ {
+  "id": "zashiki-warashi",
+  "eintrag": {
+   "name": "Zashiki-warashi",
+   "native": null,
+   "culture": null,
+   "category": "household spirit",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Child spirit of old houses in northern Japan (Tōhoku) who brings fortune; if it leaves, the family declines.",
+   "stands_for": "Household luck and the fragility of prosperity.",
+   "interpretations": [
+    "Some scholars link it to the memory of infanticide (mabiki) during famine, as a spirit of lost children.",
+    "Others read it as an explanation for sudden family rise and fall in rural communities."
+   ],
+   "sources": [],
+   "research_note": "The infanticide (mabiki) interpretation is debated."
+  },
+  "spiel": {
+   "creature_sim_id": "zashiki-warashi",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 1,
+    "elu": 8,
+    "ali": 4,
+    "int": 4,
+    "soc": 5
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Child spirit of old houses in northern Japan (Tōhoku) who brings fortune; if it leaves, the family declines.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "hitotsume-koz",
+  "eintrag": {
+   "name": "Hitotsume-kozō",
+   "native": null,
+   "culture": null,
+   "category": "minor yokai",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "One-eyed boy who startles people.",
+   "stands_for": "Harmless fright.",
+   "interpretations": [
+    "Sometimes connected to a mountain deity's attendant; mostly a comic scare."
+   ],
+   "sources": [],
+   "research_note": "Verify."
+  },
+  "spiel": {
+   "creature_sim_id": "hitotsume-koz",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 2,
+    "elu": 6,
+    "ali": 4,
+    "int": 2,
+    "soc": 5
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "One-eyed boy who startles people.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "ma-x",
+  "eintrag": {
+   "name": "Ma Xó",
+   "native": null,
+   "culture": "Vietnam",
+   "category": "corner ghost",
+   "region_group": "East Asia",
+   "region": "vietnam",
+   "description": "Ghost said to lurk in corners of rooms.",
+   "stands_for": "Household unease.",
+   "interpretations": [
+    "Explains vague feelings of a presence at home."
+   ],
+   "sources": [],
+   "research_note": "Thin; verify."
+  },
+  "spiel": {
+   "creature_sim_id": "ma-x",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 1,
+    "elu": 7,
+    "ali": 0,
+    "int": 2,
+    "soc": 2
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Ghost said to lurk in corners of rooms.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mae-nak",
+  "eintrag": {
+   "name": "Mae Nak",
+   "native": null,
+   "culture": "Thailand",
+   "category": "ghost",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia_additional",
+   "description": "Ghost of a woman who died in childbirth and kept living with her husband.",
+   "stands_for": "Love beyond death and its cost.",
+   "interpretations": [
+    "One of Thailand's best-known ghost stories, with a shrine in Bangkok."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "mae-nak",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 3,
+    "elu": 6,
+    "ali": -1,
+    "int": 4,
+    "soc": 7
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Ghost of a woman who died in childbirth and kept living with her husband.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "ngozi",
+  "eintrag": {
+   "name": "Ngozi",
+   "native": null,
+   "culture": "Shona (Zimbabwe)",
+   "category": "vengeful spirit",
+   "region_group": "Africa",
+   "region": "africa_additional",
+   "description": "Spirit of a person who was murdered or wronged and torments the guilty family until redress is made.",
+   "stands_for": "Justice and restitution.",
+   "interpretations": [
+    "Gives moral weight to compensation and reconciliation in families and communities."
+   ],
+   "sources": [],
+   "research_note": "Check Shona sources."
+  },
+  "spiel": {
+   "creature_sim_id": "ngozi",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 3,
+    "elu": 6,
+    "ali": -3,
+    "int": 5,
+    "soc": 1
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Spirit of a person who was murdered or wronged and torments the guilty family until redress is made.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "saci",
+  "eintrag": {
+   "name": "Saci",
+   "native": null,
+   "culture": "Brazil",
+   "category": "trickster",
+   "region_group": "Americas",
+   "region": "brazil",
+   "description": "One-legged boy with a red cap and a pipe who rides whirlwinds and plays pranks.",
+   "stands_for": "Mischief and cultural blending.",
+   "interpretations": [
+    "A mix of Indigenous, African and European influences.",
+    "Monteiro Lobato's writing popularized him; Saci Day on 31 October is an alternative to Halloween."
+   ],
+   "sources": [],
+   "research_note": "Check Brazilian folklore studies and Lobato's role."
+  },
+  "spiel": {
+   "creature_sim_id": "saci",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 7,
+    "ali": 0,
+    "int": 5,
+    "soc": 5
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "One-legged boy with a red cap and a pipe who rides whirlwinds and plays pranks.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "changeling",
+  "eintrag": {
+   "name": "Changeling",
+   "native": null,
+   "culture": "European (Irish, British, Scandinavian)",
+   "category": "changeling",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Fairy or troll substitute left in place of a stolen child.",
+   "stands_for": "An unexplained illness or a child who seems different.",
+   "interpretations": [
+    "Historians think the stories gave a reason for sickly, disabled or very different children.",
+    "Some cases led to real harm, which makes it a story to treat carefully."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Changeling"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "changeling",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 1,
+    "elu": 8,
+    "ali": -1,
+    "int": 6,
+    "soc": 8
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "riddle",
+   "fsk": 12,
+   "fsk_reason": "mistreatment and killing of children and adults",
+   "background": "Fairy or troll substitute left in place of a stolen child.",
+   "wiki": {
+    "summary": "A changeling is a being that fairies or other creatures were said to leave behind when they secretly took a human child.",
+    "origin_and_history": "The belief was widespread in European folklore. Many scholars think it was partly an attempt to explain illness, disability or differences in how a child developed.",
+    "stories_and_traits": "A changeling might seem sickly, fail to grow or act strangely wise. People tried to protect cradles with iron or other charms.",
+    "today": "The belief had real and sad consequences: some children and adults were badly mistreated or killed because others thought they were changelings. Today the word often appears in fantasy stories.",
+    "think_about_it": "Why is it dangerous to decide that someone who is different is not 'really' one of us?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Changeling"
+    ]
+   },
+   "cat": "fae"
+  }
+ },
+ {
+  "id": "mausebaer",
+  "eintrag": {
+   "name": "Mausebär",
+   "native": null,
+   "culture": "Invented",
+   "category": "invented creature",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Made-up furry, enchanting guardian spirit.",
+   "stands_for": "A small guardian for the home.",
+   "interpretations": [
+    "Invented for this project."
+   ],
+   "sources": [],
+   "research_note": "Invented entry from the author's own list."
+  },
+  "spiel": {
+   "creature_sim_id": "mausebaer",
+   "class": "wild",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 1,
+    "elu": 7,
+    "ali": 4,
+    "int": 4,
+    "soc": 6
+   },
+   "map": {
+    "region": "village",
+    "area": "workshops"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Made-up furry, enchanting guardian spirit.",
+   "wiki": {
+    "summary": "Mausebaer is an invented creature: a cute, furry, enchanting guardian spirit.",
+    "origin_and_history": "This is a made-up creature, not part of any known myth or folklore.",
+    "stories_and_traits": "It is a cute, furry, fuzzy creature with an alluring gaze and a fairy tail. It is ethereal, fantastic and enchanting, a guardian spirit with a playful or serene expression.",
+    "today": "",
+    "think_about_it": "",
+    "sources": []
+   },
+   "cat": "fae"
+  }
+ }
+]

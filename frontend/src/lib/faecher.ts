@@ -81,6 +81,7 @@ export const STANDARD_FAECHER: Record<string, string[]> = {
   klikk: ["Informatik", "Sozialkunde"],
   medien: ["Geschichte", "Informatik", "Deutsch"],
   elemon: ["Informatik", "Sozialkunde"],
+  bestiarium: ["Deutsch", "Geschichte", "Ethik", "Englisch"],
 };
 
 /** Die gültigen Fächer eines Werkzeugs: von Hand gesetzt, sonst Voreinstellung. */

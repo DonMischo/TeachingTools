@@ -1,0 +1,785 @@
+[
+ {
+  "id": "bilwis-bilwiz",
+  "eintrag": {
+   "name": "Bilwis / Bilwiz",
+   "native": null,
+   "culture": null,
+   "category": "field demon",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Field demon with sickles on its feet that cuts crops in strips as it passes.",
+   "stands_for": "Crop damage explained and witchcraft suspicion.",
+   "interpretations": [
+    "Strips of flattened grain were attributed to a sickle-footed demon, though wind or hail may be the cause.",
+    "Human 'Bilwis cutters' were accused of sorcery in late medieval witch beliefs."
+   ],
+   "sources": [],
+   "research_note": "Verify medieval references."
+  },
+  "spiel": {
+   "creature_sim_id": "bilwis-bilwiz",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 6,
+    "ali": -3,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Field demon with sickles on its feet that cuts crops in strips as it passes.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kratt",
+  "eintrag": {
+   "name": "Kratt",
+   "native": null,
+   "culture": null,
+   "category": "servant spirit",
+   "region_group": "Europe",
+   "region": "baltic_finnic",
+   "description": "Estonian treasure-fetching servant built from household items and brought to life by a pact with the devil.",
+   "stands_for": "Greed and the dangers of bargains for wealth.",
+   "interpretations": [
+    "Must be kept busy, or it turns on its owner.",
+    "'Kratt' is now used in Estonia in debates about AI and automation."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "kratt",
+   "class": "folk",
+   "cat": "folk_figure",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 4,
+    "elu": 4,
+    "ali": 0,
+    "int": 2,
+    "soc": 3
+   },
+   "map": {
+    "region": "village",
+    "area": "workshops"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Estonian treasure-fetching servant built from household items and brought to life by a pact with the devil.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "likho",
+  "eintrag": {
+   "name": "Likho",
+   "native": null,
+   "culture": null,
+   "category": "personified misfortune",
+   "region_group": "Europe",
+   "region": "slavic_eastern_europe",
+   "description": "One-eyed personification of ill fortune.",
+   "stands_for": "Misfortune as a personified force.",
+   "interpretations": [
+    "A Russian proverb advises not to wake sleeping Likho, meaning not to invite trouble."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "likho",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 5,
+    "ali": -4,
+    "int": 2,
+    "soc": 1
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "One-eyed personification of ill fortune.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "lange-wapper",
+  "eintrag": {
+   "name": "Lange Wapper",
+   "native": null,
+   "culture": null,
+   "category": "shapeshifter",
+   "region_group": "Europe",
+   "region": "france_low_countries",
+   "description": "Antwerp shape-shifting giant who tricks the townsfolk.",
+   "stands_for": "City tensions between rich and poor.",
+   "interpretations": [
+    "Often portrayed as a trickster who punishes arrogance and a folk hero of the working class."
+   ],
+   "sources": [],
+   "research_note": "Folk-hero reading is generalized; check Antwerp sources."
+  },
+  "spiel": {
+   "creature_sim_id": "lange-wapper",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 3,
+   "stats": {
+    "mag": 6,
+    "phy": 6,
+    "elu": 7,
+    "ali": -1,
+    "int": 6,
+    "soc": 4,
+    "ali_range": [
+     -3,
+     1
+    ]
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Antwerp shape-shifting giant who tricks the townsfolk.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "zmora",
+  "eintrag": {
+   "name": "Zmora",
+   "native": null,
+   "culture": "Slavic",
+   "category": "night spirit",
+   "region_group": "Europe",
+   "region": "czech_polish_ukrainian_bulgarian_albanian",
+   "description": "Night spirit that sits on sleepers' chests.",
+   "stands_for": "Nightmares and sleep paralysis.",
+   "interpretations": [
+    "Parallels the German Mahr."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "zmora",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 2,
+    "elu": 7,
+    "ali": -3,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Night spirit that sits on sleepers' chests.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "lares",
+  "eintrag": {
+   "name": "Lares",
+   "native": null,
+   "culture": "Roman",
+   "category": "household spirits",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Guardian spirits of the household and crossroads, honored at small shrines.",
+   "stands_for": "Family continuity and protection.",
+   "interpretations": [
+    "Possibly linked to ancestral spirits; households offered food and wine daily."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "lares",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 6,
+    "ali": 4,
+    "int": 5,
+    "soc": 4
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Guardian spirits of the household and crossroads, honored at small shrines.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "succubus",
+  "eintrag": {
+   "name": "Succubus / Incubus",
+   "native": null,
+   "culture": "Medieval Christian Europe",
+   "category": "demon",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Demons that visit sleepers in sexual form.",
+   "stands_for": "Temptation and guilt.",
+   "interpretations": [
+    "Often read as an explanation for nightmares and sleep paralysis."
+   ],
+   "sources": [],
+   "research_note": "Check medieval demonology sources."
+  },
+  "spiel": {
+   "creature_sim_id": "succubus",
+   "class": "shadow",
+   "stars": 3,
+   "stats": {
+    "mag": 6,
+    "phy": 4,
+    "elu": 8,
+    "ali": -4,
+    "int": 7,
+    "soc": 8
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "fsk_reason": "night demon, disturbing dreams",
+   "background": "Female counterpart of the incubus.",
+   "wiki": {
+    "summary": "A succubus is a female night demon of old European belief, the counterpart of the incubus.",
+    "origin_and_history": "The name comes from Latin. People in earlier times used such demons to explain disturbing dreams and nights.",
+    "stories_and_traits": "It was said to visit sleepers and weaken them. Experiences such as sleep paralysis help explain why people believed this.",
+    "today": "Modern fiction often turns the succubus into a charming temptress.",
+    "think_about_it": "Which other night-time experiences might once have been blamed on demons?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Succubus"
+    ]
+   },
+   "cat": "demon"
+  }
+ },
+ {
+  "id": "qareen",
+  "eintrag": {
+   "name": "Qareen",
+   "native": null,
+   "culture": "Arabic and Islamic tradition",
+   "category": "companion spirit",
+   "region_group": "Middle East",
+   "region": "persia_and_arab_world",
+   "description": "A jinn companion assigned to every person who whispers temptation.",
+   "stands_for": "The inner voice of temptation.",
+   "interpretations": [
+    "Often read as an externalized conscience or impulse; tradition says each person has one, and that it can be resisted."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "qareen",
+   "class": "shadow",
+   "cat": "jinn",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 1,
+    "elu": 9,
+    "ali": -3,
+    "int": 6,
+    "soc": 5
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "A jinn companion assigned to every person who whispers temptation.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "albasty",
+  "eintrag": {
+   "name": "Albasty",
+   "native": null,
+   "culture": "Turkic (Kazakh, Kyrgyz and others)",
+   "category": "birth demon",
+   "region_group": "Central Asia and Mongolia",
+   "region": "central_asia_turkic_mongolia",
+   "description": "Female spirit that attacks women in childbirth and newborns.",
+   "stands_for": "Childbirth danger.",
+   "interpretations": [
+    "Iron objects and watchful family members were used as protection."
+   ],
+   "sources": [],
+   "research_note": "Thin sourcing in my entry; names and spellings vary across languages. Check epic traditions and ethnographic studies."
+  },
+  "spiel": {
+   "creature_sim_id": "albasty",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 6,
+    "ali": -4,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Female spirit that attacks women in childbirth and newborns.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "kitsune-human-form",
+  "eintrag": {
+   "name": "Kitsune",
+   "native": null,
+   "culture": null,
+   "category": "shapeshifting animal",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Fox spirit that gains more tails (up to nine) with age and can take human form.",
+   "stands_for": "Duality of blessing and deception.",
+   "interpretations": [
+    "Zenko (benevolent) foxes serve the rice deity Inari, linking the animal to harvest and prosperity.",
+    "Yako (wild) foxes bewitch and trick people, voicing fear of seductive strangers.",
+    "In wife-fox tales, the fox bride's departure when her nature is revealed explores trust, secrecy and belonging.",
+    "Fox possession (kitsunetsuki) was historically used to explain mental illness and to stigmatize families."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "kitsune-human-form",
+   "class": "folk",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 9,
+    "ali": 1,
+    "ali_range": [
+     -3,
+     4
+    ],
+    "int": 8,
+    "soc": 8
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Fox in human guise, often a wife or beguiler; a tail may give it away.",
+   "wiki": {
+    "summary": "In human form a kitsune is a fox spirit disguised as a person.",
+    "origin_and_history": "Japanese tales say a fox usually learns this after many years, often a hundred.",
+    "stories_and_traits": "It may place leaves or reeds on its head to transform. It can appear as a young woman, an old man or a child. A tail, a fox-shaped shadow, a reflection or a fear of dogs may give it away.",
+    "today": "Disguised foxes are favourite characters in manga and animation.",
+    "think_about_it": "Which clue would you look for first?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kitsune"
+    ]
+   },
+   "cat": "shapeshifter"
+  }
+ },
+ {
+  "id": "futakuchi-onna",
+  "eintrag": {
+   "name": "Futakuchi-onna",
+   "native": null,
+   "culture": null,
+   "category": "human-form yokai",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Woman with a second mouth on the back of her head that eats voraciously.",
+   "stands_for": "Stinginess and its karmic result.",
+   "interpretations": [
+    "In several versions, a miserly wife starved a stepchild and her hidden mouth demands food in retribution, a moral tale about cruelty.",
+    "Also read as a symbol of repressed hunger."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "futakuchi-onna",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 4,
+    "elu": 5,
+    "ali": -2,
+    "int": 3,
+    "soc": 2
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Woman with a second mouth on the back of her head that eats voraciously.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "dokkaebi",
+  "eintrag": {
+   "name": "Dokkaebi",
+   "native": null,
+   "culture": "도깨비 (Korea)",
+   "category": "goblin",
+   "region_group": "East Asia",
+   "region": "korea",
+   "description": "Goblin-like beings with magic clubs who love wrestling, feasts and pranks; they can enrich or ruin people.",
+   "stands_for": "Luck, mischief and the reward or punishment of character.",
+   "interpretations": [
+    "Often rewards kind or honest people and tricks the greedy.",
+    "Said to arise from old objects that carry strong human energy, echoing animist ideas.",
+    "Under Japanese rule the figure was sometimes conflated with oni, a mix that later Korean scholars have worked to untangle."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "dokkaebi",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 3,
+   "stats": {
+    "mag": 6,
+    "phy": 6,
+    "elu": 5,
+    "ali": 0,
+    "int": 5,
+    "soc": 6,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Goblin-like beings with magic clubs who love wrestling, feasts and pranks; they can enrich or ruin people.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "jangseung",
+  "eintrag": {
+   "name": "Jangseung",
+   "native": null,
+   "culture": "Korea",
+   "category": "guardian post",
+   "region_group": "East Asia",
+   "region": "korea_more",
+   "description": "Carved wooden or stone posts that mark and protect villages.",
+   "stands_for": "Village protection.",
+   "interpretations": [
+    "Shows how guardian spirits are placed in physical form."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "jangseung",
+   "class": "folk",
+   "cat": "folk_figure",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 5,
+    "elu": 2,
+    "ali": 3,
+    "int": 3,
+    "soc": 3
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Carved wooden or stone posts that mark and protect villages.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "anansi-ananse",
+  "eintrag": {
+   "name": "Anansi (Ananse)",
+   "native": null,
+   "culture": "Akan (Ghana)",
+   "category": "trickster",
+   "region_group": "Africa",
+   "region": "west_africa",
+   "description": "Spider trickster who gained all stories from the sky god by outwitting him; stars of countless tales.",
+   "stands_for": "Wit, greed and the survival of the weak against the powerful.",
+   "interpretations": [
+    "Stories are told as 'Anansesem' with a lesson on the limits of cunning.",
+    "In the Caribbean and Americas, Anansi became a symbol of resistance and cultural continuity under slavery."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "anansi-ananse",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 1,
+    "elu": 8,
+    "ali": 1,
+    "int": 9,
+    "soc": 6
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Spider trickster who gained all stories from the sky god by outwitting him; stars of countless tales.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "majini",
+  "eintrag": {
+   "name": "Majini",
+   "native": null,
+   "culture": "Swahili coast",
+   "category": "jinn",
+   "region_group": "Africa",
+   "region": "africa_additional",
+   "description": "Local jinn blended with Islamic belief, said to cause possession and illness.",
+   "stands_for": "Unseen forces behind misfortune.",
+   "interpretations": [
+    "Shows the mix of Islamic and pre-Islamic spirit belief on the coast."
+   ],
+   "sources": [],
+   "research_note": "Verify Swahili possession ethnography."
+  },
+  "spiel": {
+   "creature_sim_id": "majini",
+   "class": "shadow",
+   "cat": "jinn",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 7,
+    "ali": -2,
+    "int": 4,
+    "soc": 2,
+    "ali_range": [
+     -4,
+     0
+    ]
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Local jinn blended with Islamic belief, said to cause possession and illness.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "cuca",
+  "eintrag": {
+   "name": "Cuca",
+   "native": null,
+   "culture": "Brazil",
+   "category": "witch",
+   "region_group": "Americas",
+   "region": "brazil",
+   "description": "Witch with an alligator head from a well-known lullaby that threatens children who do not sleep.",
+   "stands_for": "Bedtime discipline.",
+   "interpretations": [
+    "Traced to the Portuguese 'coca' and popularized by Monteiro Lobato."
+   ],
+   "sources": [],
+   "research_note": "Check origin as 'coca' and Lobato's role."
+  },
+  "spiel": {
+   "creature_sim_id": "cuca",
+   "class": "folk",
+   "cat": "caster",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 5,
+    "elu": 4,
+    "ali": -4,
+    "int": 3,
+    "soc": 2
+   },
+   "map": {
+    "region": "village",
+    "area": "homes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Witch with an alligator head from a well-known lullaby that threatens children who do not sleep.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "christmas-elf",
+  "eintrag": {
+   "name": "Christmas Elf",
+   "native": null,
+   "culture": "19th-century American and British Christmas writing",
+   "category": "gift-giver helper",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Santa's helpers, blending older house spirits with Victorian fairy imagery.",
+   "stands_for": "Cheerful work in the service of giving.",
+   "interpretations": [
+    "The elves of Santa's workshop come from 1800s Christmas stories and poems, not from older folklore."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Christmas_elf"
+   ],
+   "research_note": "Literary or modern figure, not traditional folklore."
+  },
+  "spiel": {
+   "creature_sim_id": "christmas-elf",
+   "class": "folk",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 2,
+    "elu": 7,
+    "ali": 4,
+    "int": 5,
+    "soc": 6
+   },
+   "map": {
+    "region": "village",
+    "area": "workshops"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Santa's helpers, blending older house spirits with Victorian fairy imagery.",
+   "wiki": {
+    "summary": "Christmas elves are Santa Claus's small helpers who make toys at the North Pole.",
+    "origin_and_history": "They grew from older ideas about elves and house spirits. The 1823 poem 'A Visit from St. Nicholas' calls Santa himself an elf. An 1873 magazine cover of Godey's Lady's Book helped spread the picture of elves in a workshop.",
+    "stories_and_traits": "They are cheerful, hardworking and often dressed in green or red with pointed hats. In Scandinavia the related figure is the tomte or nisse.",
+    "today": "They are a fixture of Christmas films, decorations and games.",
+    "think_about_it": "Old elves could be dangerous. Why might they have become so friendly?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Christmas_elf"
+    ]
+   },
+   "cat": "folk_figure"
+  }
+ },
+ {
+  "id": "minotaurin",
+  "eintrag": {
+   "name": "Minotaurin",
+   "native": null,
+   "culture": "Modern",
+   "category": "hybrid",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Gentle female variant of the minotaur.",
+   "stands_for": "A gentle take on a classic monster.",
+   "interpretations": [
+    "A modern reinvention of the Minotaur, not an ancient figure."
+   ],
+   "sources": [],
+   "research_note": "Literary or modern figure, not traditional folklore."
+  },
+  "spiel": {
+   "creature_sim_id": "minotaurin",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 6,
+    "elu": 2,
+    "ali": 3,
+    "int": 5,
+    "soc": 7
+   },
+   "map": {
+    "region": "village",
+    "area": "farm"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Gentle female variant of the minotaur.",
+   "wiki": {
+    "summary": "A minotaurin is a female version of the minotaur. Here she is a gentle being with horns and a cow's tail.",
+    "origin_and_history": "'Minotaurin' is the German form for a female minotaur. This friendly figure is a modern fantasy idea; the Greek myth has only one Minotaur, and he is male.",
+    "stories_and_traits": "In this sim she is peaceful and friendly.",
+    "today": "Similar characters appear in modern games and fan art.",
+    "think_about_it": "How does a creature change when a fierce myth is retold as a friendly one?",
+    "sources": []
+   },
+   "cat": "hybrid"
+  }
+ }
+]

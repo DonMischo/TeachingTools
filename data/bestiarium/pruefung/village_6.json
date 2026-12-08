@@ -1,0 +1,1768 @@
+{
+ "roggenmuhme-kornmutter": {
+  "name": {
+   "de": "Roggenmuhme / Kornmutter",
+   "en": "Roggenmuhme / Kornmutter"
+  },
+  "hintergrund": {
+   "de": "Ein Kornfeld-Geist der Sage, der Kinder aus dem reifen Getreide fernhalten soll.",
+   "en": "A grain spirit of German legend, used to keep children out of the ripe grain."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Roggenmuhme (auch Kornmutter oder Kornmuhme) ist ein weiblicher Korngeist aus deutschen Sagen. Sie lebt im Getreidefeld und wurde Kindern als Schreckgestalt beschrieben.",
+    "origin_and_history": "Sie gehört zu den vielen Korndämonen, die man in Getreidefeldern vermutete. Die Namen sind von Gegend zu Gegend verschieden. Wo man \"Korn\" sagte, war oft Roggen gemeint.",
+    "stories_and_traits": "Es heißt, sie sei sehr groß, ganz schwarz oder schneeweiß, mit langen Armen und Eisenkrallen. Sie soll Kinder angelockt haben, die Kornblumen pflückten. Wenn der Wind durchs Korn ging, hieß es, die Roggenmuhme laufe durchs Feld. Beim Ernten flüchtete sie in die letzte Garbe, und die Bauern ließen etwas Korn stehen, um sie milde zu stimmen.",
+    "today": "Die Roggenmuhme steckt noch in Kinderbüchern und Gedichten. Sie zeigt, wie Eltern früher versuchten, Kinder von gefährlichen Orten fernzuhalten.",
+    "think_about_it": "Warum erfinden Menschen Gestalten, vor denen Kinder sich fürchten sollen, und was ist daran gut oder schlecht?"
+   },
+   "en": {
+    "summary": "The Roggenmuhme (also Kornmutter or Kornmuhme, 'rye aunt') is a female grain spirit from German legends. She lives in the grain fields and was described to children as a scary figure.",
+    "origin_and_history": "She is one of many grain spirits people imagined in fields. Her names differ from region to region. Where people said 'Korn', they often meant rye.",
+    "stories_and_traits": "She is said to be very tall, all black or snow-white, with long arms and iron claws. She was said to lure children who picked cornflowers. When wind moved through the grain, people said the Roggenmuhme was passing through. At harvest she fled into the last sheaf, and farmers left some grain standing to keep her friendly.",
+    "today": "The Roggenmuhme lives on in children's books and poems. She shows how parents once tried to keep children away from dangerous places.",
+    "think_about_it": "Why do people invent frightening figures for children, and what is good or bad about that?"
+   }
+  },
+  "quellen": [
+   "https://de.wikipedia.org/wiki/Roggenmuhme",
+   "https://de.wikipedia.org/wiki/Roggenmuhme_(Korndämon)"
+  ],
+  "korrekturen": "Entwurf blieb im Kern richtig (Kornmutter, Kinder fernhalten). Ergänzt: Name stammt aus verschiedenen Dialekten, Flucht in die letzte Garbe. Der Entwurf-Satz, sie halte Kinder wegen Hitze/Verirren fern, ist eine spätere Deutung und nicht belegt; die Quelle nennt nur Warnungen und Schreckbilder.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wohin flieht die Roggenmuhme beim Ernten, heißt es?",
+     "en": "Where is the Roggenmuhme said to flee at harvest time?"
+    },
+    "antworten": {
+     "de": [
+      "In die letzte Garbe",
+      "In die Scheune",
+      "In den Brunnen"
+     ],
+     "en": [
+      "Into the last sheaf",
+      "Into the barn",
+      "Into the well"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welche Blumen sollten Kinder nach der Sage nicht pflücken?",
+     "en": "Which flowers were children not supposed to pick, according to the legend?"
+    },
+    "antworten": {
+     "de": [
+      "Kornblumen",
+      "Rosen",
+      "Veilchen"
+     ],
+     "en": [
+      "Cornflowers",
+      "Roses",
+      "Violets"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Geh nicht ins hohe Korn, sagt die Oma, da läuft eine Alte mit Eisenkrallen herum.",
+   "en": "Don't go into the tall grain, Grandma says, an old woman with iron claws walks there."
+  },
+  "gruss": {
+   "de": "Psst, geh nicht weiter. Das Korn ist noch nicht reif.",
+   "en": "Psst, come no closer. The grain is not ripe yet."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "aitvaras": {
+  "name": {
+   "de": "Aitvaras",
+   "en": "Aitvaras"
+  },
+  "hintergrund": {
+   "de": "Litauischer Hausgeist: ein Hahn mit feurigem Schweif, der Korn und Gold ins Haus trägt.",
+   "en": "Lithuanian house spirit: a rooster with a fiery tail that brings grain and gold."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Aitvaras ist ein Geist aus der litauischen Mythologie. Meist erscheint er als weißer oder schwarzer Hahn mit feurigem Schweif.",
+    "origin_and_history": "Er wird auch Pūkis oder Spirukas genannt, in Lettland heißt er Pūķis. Er soll aus dem Ei eines Hahns schlüpfen, der neun bis fünfzehn Jahre alt ist. Stirbt er, wird er zu einem Funken.",
+    "stories_and_traits": "Er sucht sich ein Haus und will meist nicht mehr gehen. Für seine Familie stiehlt er Gold und Korn. Das bringt aber oft Ärger, denn er bringt Glück und Unglück zugleich. Draußen sieht man ihn auch als Vogel mit drachenartigem Aussehen.",
+    "today": "Der Aitvaras ist eine bekannte Figur litauischer Volksmärchen. Wer plötzlich reich wurde, den verdächtigten Nachbarn manchmal, einen zu besitzen.",
+    "think_about_it": "Warum glauben Menschen manchmal, dass Reichtum, den sie nicht erklären können, nicht ehrlich verdient ist?"
+   },
+   "en": {
+    "summary": "The Aitvaras is a spirit from Lithuanian mythology. It usually appears as a white or black rooster with a fiery tail.",
+    "origin_and_history": "It is also called Pūkis or Spirukas, and in Latvia it is the Pūķis. It is said to hatch from an egg laid by a rooster that is nine to fifteen years old. When it dies, it becomes a spark.",
+    "stories_and_traits": "It picks a house and mostly refuses to leave. It steals gold and grain for its family, but this often brings trouble, since it brings both good and bad luck. Outdoors it is also described as a bird that looks like a dragon.",
+    "today": "The Aitvaras is a well-known figure in Lithuanian folk tales. When someone suddenly became rich, neighbors sometimes suspected they kept one.",
+    "think_about_it": "Why do people sometimes think that wealth they cannot explain was not earned honestly?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Aitvaras"
+  ],
+  "korrekturen": "Entwurf richtig bei Hahn/feuriger Schlange (Quelle nennt Hahn mit feurigem Schweif, draußen Vogel mit Drachenaussehen; Schlange selbst nicht belegt). Ergänzt: Ei eines alten Hahns, Funke beim Tod. Der Neid der Nachbarn ist eine Deutung des Entwurfs und stand nicht in der Quelle; als \"manchmal\" formuliert. Bei Zuordnung in die Region baltic_finnic: Litauisch ist baltisch, nicht finnisch (Regionsfeld im Entwurf ungenau).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Woraus soll ein Aitvaras schlüpfen?",
+     "en": "What is an Aitvaras said to hatch from?"
+    },
+    "antworten": {
+     "de": [
+      "Aus dem Ei eines sehr alten Hahns",
+      "Aus einer Schlangenhaut",
+      "Aus einem Feuerstein"
+     ],
+     "en": [
+      "From the egg of a very old rooster",
+      "From a snake skin",
+      "From a flint"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was wird aus dem Aitvaras, wenn er stirbt?",
+     "en": "What does the Aitvaras become when it dies?"
+    },
+    "antworten": {
+     "de": [
+      "Ein Funke",
+      "Ein Stein",
+      "Ein Schmetterling"
+     ],
+     "en": [
+      "A spark",
+      "A stone",
+      "A butterfly"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Seit der Nachbar so reich ist, sieht man nachts einen Feuerstreif über seinem Dach.",
+   "en": "Since the neighbor got so rich, people see a streak of fire over his roof at night."
+  },
+  "gruss": {
+   "de": "Kikeriki! Schön warm habt ihr es hier, da bleibe ich.",
+   "en": "Cock-a-doodle-doo! It is nice and warm here, I think I will stay."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr du davon nimmst, desto mehr lässt du hinter dir. Was ist es?",
+    "en": "The more of them you take, the more you leave behind. What are they?"
+   },
+   "antworten": {
+    "de": [
+     "Schritte",
+     "Äpfel",
+     "Münzen"
+    ],
+    "en": [
+     "Steps",
+     "Apples",
+     "Coins"
+    ]
+   },
+   "geloest": {
+    "de": "Kluges Kind! Du darfst ein Körnchen von meinem Schatz behalten.",
+    "en": "Clever child! You may keep a grain of my treasure."
+   },
+   "falsch": {
+    "de": "Falsch! Der Hahn kräht über dich, und der Schatz bleibt bei mir.",
+    "en": "Wrong! The rooster crows at you, and the treasure stays with me."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "ei",
+   "bitte": {
+    "de": "Ich stamme aus einem Hahnenei. Bring mir eines in den Stall, dann bin ich freundlich zu dir.",
+    "en": "I come from a rooster's egg. Bring me one in the barn and I will be kind to you."
+   },
+   "dank": {
+    "de": "Ein Ei! Du bist anständig. Nimm den Glanz meines Schweifs als Gruß.",
+    "en": "An egg! You are decent. Take the glow of my tail as a greeting."
+   }
+  },
+  "gespraech": null
+ },
+ "poludnitsa": {
+  "name": {
+   "de": "Poludnitsa",
+   "en": "Poludnitsa"
+  },
+  "hintergrund": {
+   "de": "Die »Mittagsfrau« der slawischen Sagen: Sie taucht in der Mittagshitze auf den Feldern auf.",
+   "en": "The 'Lady Midday' of Slavic legend: she appears in the fields in the noon heat."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Poludnitsa (\"Mittagsfrau\") ist ein Mittagsdämon aus der slawischen Mythologie in Osteuropa. Sie zeigt sich nur in der heißesten Zeit des Tages.",
+    "origin_and_history": "Ihr Name kommt wohl von Wörtern für \"Mittag\" oder \"halber Tag\". Sie heißt in Polen Południca, in Tschechien Polednice und in der deutschsprachigen Lausitz Mittagsfrau. Ähnliche Geister gibt es auch in Deutschland, zum Beispiel die Roggenmuhme in Brandenburg.",
+    "stories_and_traits": "Meist ist sie eine junge Frau in Weiß, manchmal auch eine alte Frau oder ein zwölfjähriges Mädchen. Oft kommt sie als Staubwirbel und trägt eine Sichel oder Schere. Sie hält Menschen bei der Feldarbeit auf und stellt schwere Fragen. Wer nicht antworten kann, bekommt Hitzschlag oder Nackenschmerzen. Mädchen soll sie gern zum Tanzen gebracht haben.",
+    "today": "Die Poludnitsa erinnert daran, wie gefährlich Mittagshitze sein kann. Man sagt, sie wurde auch benutzt, um Kinder von wertvollen Feldern fernzuhalten.",
+    "think_about_it": "Warum ist es klug, in der Mittagshitze Pause zu machen, und wie erklärte man sich das früher?"
+   },
+   "en": {
+    "summary": "The Poludnitsa ('Lady Midday') is a noon demon from Slavic mythology in Eastern Europe. She shows herself only in the hottest part of the day.",
+    "origin_and_history": "Her name probably comes from words for 'midday' or 'half-day'. She is called Południca in Poland, Polednice in the Czech lands and Mittagsfrau in German-speaking Lusatia. Similar spirits exist in parts of Germany too, such as the Roggenmuhme in Brandenburg.",
+    "stories_and_traits": "She is usually a young woman in white, sometimes an old woman or a twelve-year-old girl. She often comes as a whirl of dust and carries a sickle or shears. She stops people working in the fields and asks hard questions. Those who cannot answer get heatstroke or a stiff neck. She is also said to make girls dance.",
+    "today": "The Poludnitsa reminds us how dangerous noon heat can be. She was also used to keep children away from valuable fields.",
+    "think_about_it": "Why is it wise to rest in the midday heat, and how did people explain it long ago?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Poludnitsa"
+  ],
+  "korrekturen": "Entwurf stimmt (Mittagshitze, Hitzschlag). Ergänzt: Aussehen (Frau in Weiß, Staubwirbel, Sichel), Fragen als Prüfung, Tanz. Gewaltdetail der Quelle (Köpfen) bewusst weggelassen. »Erzwungene Mittagsruhe« im Entwurf ist eine Deutung, nicht als Fakt übernommen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wann zeigt sich die Poludnitsa?",
+     "en": "When does the Poludnitsa appear?"
+    },
+    "antworten": {
+     "de": [
+      "In der heißesten Zeit des Tages",
+      "Bei Vollmond",
+      "Im Winter"
+     ],
+     "en": [
+      "In the hottest part of the day",
+      "At full moon",
+      "In winter"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "In welcher Gestalt kommt sie oft?",
+     "en": "In which form does she often come?"
+    },
+    "antworten": {
+     "de": [
+      "Als Staubwirbel",
+      "Als Schwarm Krähen",
+      "Als Nebelbank"
+     ],
+     "en": [
+      "As a whirl of dust",
+      "As a flock of crows",
+      "As a bank of fog"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Mittags, wenn die Luft flimmert, steht manchmal eine Frau in Weiß am Feldrand und fragt etwas.",
+   "en": "At noon, when the air shimmers, a woman in white sometimes stands at the field edge and asks a question."
+  },
+  "gruss": {
+   "de": "Ihr arbeitet in der Mittagssonne? Das gefällt mir nicht, Kleine.",
+   "en": "You work in the noon sun? I don't like that, little one."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "trasgu": {
+  "name": {
+   "de": "Trasgu",
+   "en": "Trasgu"
+  },
+  "hintergrund": {
+   "de": "Kobold aus Nordspanien: Er verräumt Dinge im Haus und lässt sich mit Aufgaben austricksen.",
+   "en": "A goblin from northern Spain: he moves things around and can be tricked with tasks."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Trasgu (auch Trasgo oder Trasno) ist ein neckischer Hauskobold aus Nordspanien und Nordportugal. Er lebt vor allem in Galicien, Asturien und Kantabrien.",
+    "origin_and_history": "Man sagt, er habe keltische Wurzeln. Ähnliche Gestalten gibt es in ganz Europa, etwa Gnome und Kobolde. Aus Portugal kamen verwandte Geschichten nach Brasilien, dort heißt der Kobold Saci.",
+    "stories_and_traits": "Meist ist er ein winziger Mann mit Hinkebein, roter Kleidung und spitzer roter Mütze. Nachts macht er Lärm und verräumt Dinge. Wenn man ihn ärgert, wirft er Geschirr um und erschreckt das Vieh, am Morgen ist aber alles wieder wie vorher. Wird er gut behandelt, hilft er nachts bei der Arbeit. Er folgt seiner Familie sogar beim Umzug. Man wird ihn los, wenn man ihm eine unmögliche Aufgabe gibt, zum Beispiel Wasser im Korb aus dem Meer zu holen.",
+    "today": "Der Trasgu lebt in Sagen und Geschichten Nordspaniens weiter. Er zeigt, wie man sich unerklärliche Geräusche im Haus erklärte.",
+    "think_about_it": "Warum fällt der Trasgu auf eine Aufgabe herein, die man gar nicht schaffen kann?"
+   },
+   "en": {
+    "summary": "The Trasgu (also Trasgo or Trasno) is a mischievous house goblin from northern Spain and northern Portugal. He lives mostly in Galicia, Asturias and Cantabria.",
+    "origin_and_history": "He is said to have Celtic roots. Similar figures exist across Europe, such as gnomes and kobolds. Related tales travelled from Portugal to Brazil, where the goblin is called Saci.",
+    "stories_and_traits": "He is usually a tiny man with a limp, red clothes and a pointed red hat. At night he makes noise and moves things around. If angered, he knocks over dishes and frightens the cattle, but in the morning everything is as before. If treated well, he helps with chores at night. He even follows a family when it moves house. You get rid of him by giving him an impossible task, such as carrying water from the sea in a basket.",
+    "today": "The Trasgu lives on in the legends and stories of northern Spain. He shows how people explained strange noises in the house.",
+    "think_about_it": "Why does the Trasgu fall for a task that cannot be done at all?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Trasgu"
+  ],
+  "korrekturen": "Entwurf: »mit Essen besänftigt« ist in der Quelle nicht belegt (Quelle: gut behandeln, unmögliche Aufgaben). Ergänzt: Aussehen, Verbreitung (Galicien, Asturien, Kantabrien, Trás-os-Montes), Brasilien/Saci. Begriff »duende« als Gegenstück nicht in der Quelle gelesen, weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie wird man den Trasgu laut Sage los?",
+     "en": "How do people get rid of the Trasgu, according to the legends?"
+    },
+    "antworten": {
+     "de": [
+      "Mit einer unmöglichen Aufgabe",
+      "Mit einer Kerze",
+      "Mit einem Lied"
+     ],
+     "en": [
+      "With an impossible task",
+      "With a candle",
+      "With a song"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was trägt der Trasgu auf dem Kopf?",
+     "en": "What does the Trasgu wear on his head?"
+    },
+    "antworten": {
+     "de": [
+      "Eine spitze rote Mütze",
+      "Einen grünen Strohhut",
+      "Einen blauen Helm"
+     ],
+     "en": [
+      "A pointed red cap",
+      "A green straw hat",
+      "A blue helmet"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Bei uns steht morgens oft der Kochlöffel woanders, und niemand hat ihn angefasst.",
+   "en": "In our house the wooden spoon is often somewhere else in the morning, and nobody touched it."
+  },
+  "gruss": {
+   "de": "Hihi, wo habt ihr denn eure Töpfe? Ich habe sie nur ein bisschen verräumt!",
+   "en": "Hee hee, where are your pots? I only moved them around a little!"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr man davon wegnimmt, desto größer wird es. Was ist das?",
+    "en": "The more you take away from it, the bigger it gets. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Loch",
+     "Ein Schneeball",
+     "Ein Schatten"
+    ],
+    "en": [
+     "A hole",
+     "A snowball",
+     "A shadow"
+    ]
+   },
+   "geloest": {
+    "de": "Ha, du bist schlau! Das Loch war die Lösung. Ich lasse deine Töpfe heute in Ruhe.",
+    "en": "Ha, you are clever! The hole was the answer. I will leave your pots alone today."
+   },
+   "falsch": {
+    "de": "Falsch! Hihi, dann räume ich heute Nacht wieder um.",
+    "en": "Wrong! Hee hee, then I will move things around again tonight."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "karakondzhul": {
+  "name": {
+   "de": "Karakondzhul",
+   "en": "Karakondzhul"
+  },
+  "hintergrund": {
+   "de": "Winterkobold Südosteuropas: In den zwölf Tagen nach Weihnachten kommt er hoch und stiftet Unfug.",
+   "en": "A winter goblin of southeastern Europe: in the twelve days after Christmas he comes up and makes trouble."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Karakondžula (griechisch Kallikantzaros) ist ein Kobold aus Südosteuropa. Er ist nur in den zwölf Tagen um Weihnachten unterwegs.",
+    "origin_and_history": "Man kennt ihn in Griechenland, Bulgarien, Serbien, Nordmazedonien, der Türkei, Zypern und Albanien. In Serbien hießen diese Tage \"ungetaufte Tage\". Seine Gestalt ist von Ort zu Ort verschieden.",
+    "stories_and_traits": "Meist stellt man ihn sich schwarz, haarig und mit roten Augen vor, manchmal mit Ziegenohren. Er lebt unter der Erde und versucht das Jahr über, den Baum durchzusägen, der die Erde trägt. An Weihnachten kommt er herauf, verdirbt Essen und Trinken und zerbricht Möbel. Am 6. Januar muss er zurück, und der Baum ist wieder heil. Man schützte sich, indem man das Herdfeuer anließ oder ein Sieb aufhängte, denn er kann nur bis drei zählen.",
+    "today": "Der Karakondžula lebt in Bräuchen und Weihnachtsgeschichten weiter. Er zeigt, wie man sich die dunkle Zeit um den Jahreswechsel erklärte.",
+    "think_about_it": "Warum erzählt man sich gerade in der dunklen Winterzeit gern Geschichten von unheimlichen Wesen?"
+   },
+   "en": {
+    "summary": "The Karakondzhul (Greek Kallikantzaros) is a goblin from southeastern Europe. He is only about during the twelve days around Christmas.",
+    "origin_and_history": "He is known in Greece, Bulgaria, Serbia, North Macedonia, Turkey, Cyprus and Albania. In Serbia these days were called the 'unbaptized days'. His shape differs from place to place.",
+    "stories_and_traits": "He is usually imagined as black, hairy and red-eyed, sometimes with goat ears. He lives underground and spends the year trying to saw through the tree that holds up the earth. At Christmas he comes up, spoils food and drink and breaks furniture. On 6 January he must return, and the tree has healed. People protected themselves by keeping the hearth fire burning or hanging up a sieve, since he can only count to three.",
+    "today": "The Karakondzhul lives on in customs and Christmas stories. He shows how people explained the dark time around the new year.",
+    "think_about_it": "Why do people like telling stories of spooky creatures especially in the dark winter time?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Karakondžula"
+  ],
+  "korrekturen": "Entwurf »winter demon« im Kern richtig. Quelle beschreibt ihn als Kobold, nicht als Dämon; Region ist breiter als nur Bulgarien (Griechenland, Serbien, Türkei u. a.). Ergänzt: Baum-Sägen, Sieb, Rückkehr am 6. Januar. Die Seite war nur über die Weiterleitung auf den Kallikantzaros-Artikel zu lesen, bulgarische Einzelheiten nicht gesondert geprüft.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was versucht der Karakondžula das ganze Jahr unter der Erde?",
+     "en": "What does the Karakondzhul try to do underground all year?"
+    },
+    "antworten": {
+     "de": [
+      "Den Baum durchsägen, der die Erde trägt",
+      "Schätze vergraben",
+      "Eine Höhle bauen"
+     ],
+     "en": [
+      "Saw through the tree that holds up the earth",
+      "Bury treasure",
+      "Build a cave"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Bis zu welcher Zahl kann er laut Sage nur zählen?",
+     "en": "Up to which number can he count, according to the legend?"
+    },
+    "antworten": {
+     "de": [
+      "Drei",
+      "Zehn",
+      "Sieben"
+     ],
+     "en": [
+      "Three",
+      "Ten",
+      "Seven"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Zwischen Weihnachten und Dreikönig lässt man bei uns das Feuer nie ausgehen, sonst kommt es vom Schornstein.",
+   "en": "Between Christmas and Epiphany we never let the fire die, or something comes down the chimney."
+  },
+  "gruss": {
+   "de": "Grrr! Ich habe das ganze Jahr gesägt, jetzt will ich Weihnachtsbraten!",
+   "en": "Grrr! I sawed all year long, now I want Christmas roast!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "brownie": {
+  "name": {
+   "de": "Brownie",
+   "en": "Brownie"
+  },
+  "hintergrund": {
+   "de": "Kleiner Hausgeist aus Schottland, der nachts putzt. Schenkt man ihm Kleidung, ist er für immer weg.",
+   "en": "A small house spirit from Scotland that does chores at night. Give it clothes and it leaves for good."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Brownie ist ein hilfsbereiter Hausgeist aus der schottischen Volkssage, den es auch in England und Irland gibt. Er arbeitet nachts, während die Familie schläft.",
+    "origin_and_history": "Er wird mit den römischen Hausgöttern, den Laren, verglichen und ähnelt Hausgeistern in ganz Europa. Das früheste englische Zeugnis steht in einem Buch von Reginald Scot aus dem Jahr 1584. Er ist meist an einen Ort in der Nähe gebunden, etwa eine Höhle oder einen Bach.",
+    "stories_and_traits": "Man stellt sich ihn braun, haarig und eher hässlich vor, in Lumpen oder nackt. Für Milch, Sahne, Brei oder einen kleinen Kuchen am Herd hilft er im Haus. Er mag es nicht, beobachtet oder ausgelacht zu werden. Schenkt man ihm Kleidung, fühlt er sich beleidigt und geht für immer. Ein gekränkter Brownie kann zum bösartigen Boggart werden.",
+    "today": "Die jüngste Gruppe der Pfadfinderinnen heißt Brownies, nach einer Geschichte von Juliana Ewing. George Eastman nannte eine billige Kamera \"Brownie\". Die Hauselfen aus Harry Potter, die durch ein Kleidungsstück frei werden, erinnern an ihn.",
+    "think_about_it": "Warum kann ein Dank, der zu groß oder zu direkt ist, einen Helfer beleidigen?"
+   },
+   "en": {
+    "summary": "A brownie is a helpful house spirit from Scottish folklore, also found in England and Ireland. It works at night while the family sleeps.",
+    "origin_and_history": "It is compared to the Roman household gods, the Lares, and resembles house spirits across Europe. The earliest English mention is in a book by Reginald Scot from 1584. It is usually tied to a nearby place, such as a cave or stream.",
+    "stories_and_traits": "It is imagined as brown, hairy and rather ugly, in rags or naked. For milk, cream, porridge or a small cake at the hearth, it helps around the house. It dislikes being watched or laughed at. If given clothes, it feels insulted and leaves for good. A brownie that is mistreated can turn into a nasty boggart.",
+    "today": "The youngest branch of the Girl Guides is called Brownies, after a story by Juliana Ewing. George Eastman named a cheap camera the 'Brownie'. The house-elves of Harry Potter, freed by a piece of clothing, recall it.",
+    "think_about_it": "Why can a thank-you that is too big or too direct insult a helper?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Brownie_(folklore)"
+  ],
+  "korrekturen": "Entwurf (»Schale Sahne«, Kleidung vertreibt) bestätigt. Ergänzt/geändert: Opfergabe auch Milch, Brei oder Kuchen; ursprünglich meist ein Wesen von Menschengröße, später klein; Boggart-Wandlung nach Katharine Briggs. Nicht belegt: Girl-Guides-Jahr 1865 im Wiki-Entwurf (Quelle nennt 1919 für die Brownies-Gruppe, 1865 für die Geschichte nicht gelesen), deshalb im Text ohne Jahr. Hinweis fürs Spiel: Keine Kleidung als Geschenk.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was passiert, wenn man einem Brownie Kleidung schenkt?",
+     "en": "What happens if you give a brownie clothes?"
+    },
+    "antworten": {
+     "de": [
+      "Er fühlt sich beleidigt und verschwindet für immer",
+      "Er wird noch fleißiger",
+      "Er wird unsichtbar"
+     ],
+     "en": [
+      "He feels insulted and leaves for good",
+      "He works even harder",
+      "He turns invisible"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wozu kann ein schlecht behandelter Brownie werden?",
+     "en": "What can a mistreated brownie turn into?"
+    },
+    "antworten": {
+     "de": [
+      "Zu einem Boggart",
+      "Zu einem Drachen",
+      "Zu einem Wolf"
+     ],
+     "en": [
+      "A boggart",
+      "A dragon",
+      "A wolf"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wenn wir abends Brei am Herd lassen, ist morgens die Küche geputzt, aber wir haben niemanden gesehen.",
+   "en": "When we leave porridge by the hearth at night, the kitchen is cleaned by morning, but we never see anyone."
+  },
+  "gruss": {
+   "de": "Schsch! Nicht hersehen, ich arbeite gerade.",
+   "en": "Shh! Don't look, I am working."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "brei",
+   "bitte": {
+    "de": "Mein Bauch knurrt, und der Herd ist kalt. Hättest du eine Schüssel Brei für mich?",
+    "en": "My tummy rumbles and the hearth is cold. Do you have a bowl of porridge for me?"
+   },
+   "dank": {
+    "de": "Brei! Das nenne ich anständig. Dafür fege ich dir heute Nacht das ganze Haus.",
+    "en": "Porridge! That is decent. For this I will sweep your whole house tonight."
+   }
+  },
+  "gespraech": null
+ },
+ "bannik": {
+  "name": {
+   "de": "Bannik",
+   "en": "Bannik"
+  },
+  "hintergrund": {
+   "de": "Badstubengeist der Slawen: Der dritte Aufguss gehört ihm. Lass ihm Wasser und Zweige da.",
+   "en": "Bathhouse spirit of the Slavs: the third steaming belongs to him. Leave him water and twigs."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Bannik (Банник) ist ein Badestubengeist der slawischen Sagen. Er wacht über die russische Banja, die Dampfbadstube.",
+    "origin_and_history": "Früher fanden die meisten Geburten in der Badestube statt. Man hielt sie deshalb für einen Ort, an dem Gutes und Gefährliches nah beieinander liegen. Auch die Zukunft wurde dort befragt.",
+    "stories_and_traits": "Man stellt sich ihn als kleinen, nackten alten Mann mit langem Bart vor, oft mit Birkenblättern bedeckt. Er kann sich auch in einen bekannten Menschen oder einen Stein im Ofen verwandeln. Der dritte Aufguss gehört ihm. Wer ihn beim Baden stört, wird bestraft. Zum Dank ließ man ihm Wasser, Seife und Tannenzweige da. Streichelte er einer Frau sanft den Rücken, bedeutete das Glück, Krallen dagegen Ärger.",
+    "today": "Die Banja ist in Russland bis heute beliebt. Der Bannik zeigt, wie Menschen einen Ort voller Hitze und Dampf mit Regeln und Respekt verbanden.",
+    "think_about_it": "Warum gibt es für Orte wie Saunen oder Badestuben oft besondere Regeln, wann man hineingehen darf?"
+   },
+   "en": {
+    "summary": "The Bannik (Банник) is a bathhouse spirit from Slavic legends. He watches over the Russian banya, the steam bathhouse.",
+    "origin_and_history": "Long ago, most births took place in the bathhouse. People therefore saw it as a place where good and danger lie close together. The future was also asked about there.",
+    "stories_and_traits": "He is imagined as a small, naked old man with a long beard, often covered in birch leaves. He can also turn into a known person or a stone in the oven. The third steaming belongs to him. Anyone who disturbs him while he bathes is punished. As thanks, people left him water, soap and fir branches. If he gently stroked a woman's back it meant luck, claws meant trouble.",
+    "today": "The banya is still popular in Russia. The Bannik shows how people linked a place full of heat and steam with rules and respect.",
+    "think_about_it": "Why are there often special rules about when you may enter places like saunas or bathhouses?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Bannik"
+  ],
+  "korrekturen": "Entwurf stimmt im Kern. Quelle: dritte (manchmal vierte) Feuerung gehört ihm; Gaben waren Wasser, Seife und Tannenzweige, nicht Besen (Besen im Entwurf nicht belegt). Ergänzt: Gestalt, Geburten/Weissagung. Gewaltdetails (Verbrühen, Würgen) weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welcher Aufguss gehört dem Bannik?",
+     "en": "Which steaming belongs to the Bannik?"
+    },
+    "antworten": {
+     "de": [
+      "Der dritte",
+      "Der erste",
+      "Der letzte am Abend"
+     ],
+     "en": [
+      "The third",
+      "The first",
+      "The last one of the evening"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was ließ man ihm zum Dank in der Badestube?",
+     "en": "What was left for him as thanks in the bathhouse?"
+    },
+    "antworten": {
+     "de": [
+      "Wasser, Seife und Tannenzweige",
+      "Brot und Salz",
+      "Eine brennende Kerze"
+     ],
+     "en": [
+      "Water, soap and fir branches",
+      "Bread and salt",
+      "A burning candle"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Nach dem dritten Aufguss geht man bei uns nicht mehr in die Badestube. Da badet ein anderer.",
+   "en": "After the third steaming, nobody here goes into the bathhouse any more. Someone else bathes then."
+  },
+  "gruss": {
+   "de": "Wer stört mich im Dampf? Setz dich still hin.",
+   "en": "Who disturbs me in the steam? Sit down quietly."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr es trocknet, desto nasser wird es. Was ist das?",
+    "en": "The more it dries, the wetter it gets. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Handtuch",
+     "Ein Schwamm",
+     "Ein Stück Seife"
+    ],
+    "en": [
+     "A towel",
+     "A sponge",
+     "A bar of soap"
+    ]
+   },
+   "geloest": {
+    "de": "Genau! Du darfst in meinem Dampf bleiben, aber leise.",
+    "en": "Exactly! You may stay in my steam, but quietly."
+   },
+   "falsch": {
+    "de": "Falsch! Raus mit dir, der Dampf ist heiß.",
+    "en": "Wrong! Out with you, the steam is hot."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "holz",
+   "bitte": {
+    "de": "Mein Ofen wird kalt. Bring mir Holz für die Feuerung, dann gehört dir mein bester Dampf.",
+    "en": "My stove is going cold. Bring me wood for the fire and my best steam is yours."
+   },
+   "dank": {
+    "de": "Gutes Holz! Du hast Anstand. Ich lasse dich in Ruhe baden.",
+    "en": "Good wood! You have manners. I will let you bathe in peace."
+   }
+  },
+  "gespraech": null
+ },
+ "golem": {
+  "name": {
+   "de": "Golem",
+   "en": "Golem"
+  },
+  "hintergrund": {
+   "de": "Eine Lehmfigur, die durch heilige Worte lebt; in der Prager Sage soll ein Rabbi sie zum Schutz gebaut haben.",
+   "en": "A clay figure brought to life by sacred words; in the Prague tale a rabbi builds one for protection."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Golem ist in jüdischen Überlieferungen eine Figur aus Lehm, die durch heilige Worte zum Leben erwacht. Am bekanntesten ist die Sage vom Golem von Prag.",
+    "origin_and_history": "Das Wort \"Golem\" steht einmal in der Bibel (Psalm 139) und meint etwas noch Ungeformtes. Im Talmud wird Adams Körper vor der Belebung so genannt. Im Mittelalter schrieben jüdische Gelehrte, etwa Eleasar von Worms, wie man einen Golem machen könnte. Dazu diente ein Zettel mit einem Gottesnamen im Mund oder auf der Stirn.",
+    "stories_and_traits": "In der Prager Geschichte soll Rabbi Löw, der Maharal, im 16. Jahrhundert einen Golem zum Schutz des Viertels gebaut haben. Das Wort \"emet\" (Wahrheit) auf der Stirn belebte ihn, löschte man den ersten Buchstaben, stand dort \"met\" (tot). Vor dem Sabbat musste der Golem ruhen. Als der Rabbi das einmal vergaß, geriet er außer Kontrolle.",
+    "today": "Historiker halten die Prager Sage für eine Erfindung des frühen 19. Jahrhunderts. In den Quellen des 16. bis 18. Jahrhunderts steht davon nichts. Der Golem lebt in Romanen, Filmen und Spielen weiter und wird oft mit Robotern verglichen.",
+    "think_about_it": "Was sollte jemand bedenken, der etwas erschafft, das ihm selbst gehorchen soll?"
+   },
+   "en": {
+    "summary": "In Jewish tradition, a golem is a clay figure that comes alive through sacred words. The best-known story is that of the Golem of Prague.",
+    "origin_and_history": "The word 'golem' appears once in the Bible (Psalm 139) and means something still unformed. In the Talmud, Adam's body before he was given life is called this. In the Middle Ages, Jewish scholars such as Eleazar of Worms wrote how one might make a golem, using a paper with a name of God in its mouth or on its forehead.",
+    "stories_and_traits": "In the Prague story, Rabbi Loew, the Maharal, built a golem in the 16th century to protect the quarter. The word 'emet' (truth) on its forehead brought it to life; erasing the first letter left 'met' (dead). Before the Sabbath the golem had to rest. When the rabbi once forgot, it ran out of control.",
+    "today": "Historians think the Prague tale was invented in the early 19th century. Sources from the 16th to 18th century do not mention it. The golem lives on in novels, films and games and is often compared to robots.",
+    "think_about_it": "What should someone keep in mind who creates something meant to obey them?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Golem"
+  ],
+  "korrekturen": "Entwurf bestätigt: Die Zuschreibung an Rabbi Löw (Maharal, 16. Jh.) ist eine spätere Erzählung, belegt erst seit den 1830er/40er Jahren; Yudl Rosenbergs Buch von 1909 hat sie verbreitet. Ergänzt: Wortbedeutung, emet/met, Talmud, mittelalterliche Anleitungen. Die Quelle nennt Frankenstein nicht; Roboter-Vergleich (Čapek) ist belegt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welches Wort auf der Stirn belebte den Golem, und welches Wort blieb nach dem Löschen eines Buchstabens?",
+     "en": "Which word on its forehead brought the golem to life, and which word remained after erasing a letter?"
+    },
+    "antworten": {
+     "de": [
+      "Emet (Wahrheit), dann met (tot)",
+      "Shalom (Frieden), dann lom",
+      "Adam, dann dam"
+     ],
+     "en": [
+      "Emet (truth), then met (dead)",
+      "Shalom (peace), then lom",
+      "Adam, then dam"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wann halten Historiker die Prager Golem-Sage für entstanden?",
+     "en": "When do historians think the Prague golem tale arose?"
+    },
+    "antworten": {
+     "de": [
+      "Im frühen 19. Jahrhundert",
+      "Zur Zeit des Rabbis im 16. Jahrhundert",
+      "Im Mittelalter"
+     ],
+     "en": [
+      "In the early 19th century",
+      "In the rabbi's own time, the 16th century",
+      "In the Middle Ages"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In einer Dachkammer der alten Synagoge soll noch ein großer Lehmklumpen liegen, heißt es.",
+   "en": "They say a big lump of clay still lies in the attic of the old synagogue."
+  },
+  "gruss": {
+   "de": "Ich... bin... aus... Lehm. Rätsel... magst du?",
+   "en": "I... am... made... of... clay. Do... you... like... riddles?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe ein Gesicht und zwei Hände, aber keine Arme und keine Beine. Was bin ich?",
+    "en": "I have a face and two hands, but no arms and no legs. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Uhr",
+     "Eine Puppe",
+     "Ein Spiegel"
+    ],
+    "en": [
+     "A clock",
+     "A doll",
+     "A mirror"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Du bist... klug. Ich lasse dich vorbei.",
+    "en": "Correct. You are... clever. I let you pass."
+   },
+   "falsch": {
+    "de": "Falsch. Denk... noch... einmal... nach.",
+    "en": "Wrong. Think... again."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "kuttichathan": {
+  "name": {
+   "de": "Kuttichathan",
+   "en": "Kuttichathan"
+  },
+  "hintergrund": {
+   "de": "Schelmischer Geist aus Kerala, oft ein Junge, der Streiche spielt und Respekt verlangt.",
+   "en": "A mischievous spirit from Kerala, often a boy, who plays tricks and asks for respect."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Kuttichathan ist eine Gestalt aus dem Volksglauben der Malabarküste in Kerala, Indien. Man beschreibt ihn als Schutzgeist, der gern Streiche spielt.",
+    "origin_and_history": "In der Überlieferung gilt er als Kshetrapala, also als Wächter eines Ortes. Vishnumaya Chathan, eine Form von ihm, soll Wohlstand bringen und Täuschungen erschaffen. Für ihn gibt es auch einen eigenen Theyyam-Tanz, eine rituelle Aufführung.",
+    "stories_and_traits": "Er wird oft als rundlicher Junge gezeigt, manchmal mit Haarknoten, oder als Junge auf einem Büffel. Seine Streiche sind lästig, aber nie wirklich schlimm: Er wirft Steine, versengt Kleider oder verwandelt ein Bett in ein Dornenbett. Es heißt, er verlangt Essen und lässt dann von der Plage ab.",
+    "today": "Kuttichathan gehört zu lebendigen religiösen Traditionen in Kerala. Er wird mit Respekt behandelt, wie die Quelle selbst schreibt: Die Darstellung stammt aus der Außensicht.",
+    "think_about_it": "Warum kann ein Wesen, das Streiche spielt, trotzdem als Beschützer verehrt werden?"
+   },
+   "en": {
+    "summary": "Kuttichathan is a figure from the folk belief of the Malabar coast in Kerala, India. He is described as a guardian spirit who likes to play tricks.",
+    "origin_and_history": "In tradition he counts as a kshetrapala, a guardian of a place. Vishnumaya Chathan, one form of him, is said to bring prosperity and create illusions. There is also a Theyyam dance for him, a ritual performance.",
+    "stories_and_traits": "He is often shown as a chubby boy, sometimes with a topknot, or as a boy riding a buffalo. His tricks are annoying but never truly serious: he throws stones, scorches clothes or turns a bed into a bed of thorns. It is said he asks for food and then stops the trouble.",
+    "today": "Kuttichathan belongs to living religious traditions in Kerala. He is treated with respect, and the description here comes from an outside view.",
+    "think_about_it": "Why can a being who plays tricks still be honoured as a protector?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Kuttichathan"
+  ],
+  "korrekturen": "Entwurf »household sprite« ungenau: Quelle nennt ihn Kshetrapala (Ortswächter) der Malabar-Tradition, heute lebendiger Glaube. Theyyam nur als Verweis belegt, Einzelheiten nicht gelesen. Tieropfer (Hahn) der Quelle bewusst weggelassen. Die Einordnung als »Sohn von Shiva und Parvati« ist in der Quelle genannt, aber hier ausgelassen, weil Deutungen regional wechseln. Begegnung bleibt by_alignment_roll (kein Duell).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie wird Kuttichathan oft dargestellt?",
+     "en": "How is Kuttichathan often shown?"
+    },
+    "antworten": {
+     "de": [
+      "Als rundlicher Junge",
+      "Als alter Mann mit Stab",
+      "Als großer Vogel"
+     ],
+     "en": [
+      "As a chubby boy",
+      "As an old man with a staff",
+      "As a large bird"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was geschieht laut der Überlieferung, wenn man ihm Essen gibt?",
+     "en": "According to the tradition, what happens when you give him food?"
+    },
+    "antworten": {
+     "de": [
+      "Er lässt von seinen Streichen ab",
+      "Er wird noch frecher",
+      "Er wird unsichtbar"
+     ],
+     "en": [
+      "He stops his tricks",
+      "He becomes even cheekier",
+      "He turns invisible"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Bei uns brennt manchmal ein Kleid an, ohne dass ein Feuer da ist, sagt die Nachbarin.",
+   "en": "Sometimes a dress scorches in our village without any fire, the neighbour says."
+  },
+  "gruss": {
+   "de": "Hihi, schau mal, dein Bett ist voller Dornen! Nur ein Spaß!",
+   "en": "Hee hee, look, your bed is full of thorns! Just a joke!"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was kann man brechen, ohne es zu berühren?",
+    "en": "What can you break without touching it?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Versprechen",
+     "Ein Ei",
+     "Einen Stein"
+    ],
+    "en": [
+     "A promise",
+     "An egg",
+     "A stone"
+    ]
+   },
+   "geloest": {
+    "de": "Gut gemacht! Heute lasse ich deine Kleider heil.",
+    "en": "Well done! Today I will leave your clothes unharmed."
+   },
+   "falsch": {
+    "de": "Falsch! Hihi, dann wird dein Bett wieder stachelig.",
+    "en": "Wrong! Hee hee, then your bed gets prickly again."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "brot",
+   "bitte": {
+    "de": "Ich habe großen Hunger. Bring mir etwas Brot, dann höre ich mit den Streichen auf.",
+    "en": "I am very hungry. Bring me some bread and I will stop my tricks."
+   },
+   "dank": {
+    "de": "Brot! Danke. Ich passe heute auf dein Haus auf.",
+    "en": "Bread! Thank you. I will watch over your house today."
+   }
+  },
+  "gespraech": null
+ },
+ "rokurokubi": {
+  "name": {
+   "de": "Rokurokubi",
+   "en": "Rokurokubi"
+  },
+  "hintergrund": {
+   "de": "Japanisches Yōkai: eine Frau, deren Hals nachts wächst oder deren Kopf davonschwebt.",
+   "en": "A Japanese yokai: a woman whose neck grows at night or whose head floats away."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Rokurokubi sind Yōkai, also Wesen der japanischen Volkssage, die fast wie Menschen aussehen. Meist sind es Frauen, deren Hals sich nachts dehnt.",
+    "origin_and_history": "Es gibt zwei Arten. Beim Rokurokubi wird der Hals lang, beim Nukekubi löst sich der Kopf und schwebt umher. Die Kopf-Version kam wohl später aus China nach Japan. In der Edo-Zeit hielt man das Dehnen manchmal für eine Krankheit oder für eine Seele, die im Schlaf wandert.",
+    "stories_and_traits": "Bei Tag leben sie wie alle anderen. Man erzählte, dass sie nachts Reisende erschrecken. Bei den Nukekubi hieß es, sie könnten nicht zurück, wenn der schlafende Körper bewegt wird. Manche Geschichten zeigen sie auch als Leidende unter einem Fluch. Lafcadio Hearn hat eine bekannte Fassung aufgeschrieben.",
+    "today": "In der Edo-Zeit traten Schausteller als Rokurokubi auf Jahrmärkten auf. Später zeigte man, dass es ein Trick mit Vorhang, Puppe und Seil war. Heute kommen sie in Mangas, Filmen und Spielen vor.",
+    "think_about_it": "Warum sind Menschen fasziniert von Wesen, die nur nachts ihr Geheimnis zeigen?"
+   },
+   "en": {
+    "summary": "Rokurokubi are yokai, creatures of Japanese folklore, that look almost human. They are usually women whose neck stretches at night.",
+    "origin_and_history": "There are two kinds. The rokurokubi's neck grows long, while the nukekubi's head detaches and floats around. The head version probably came to Japan from China later. In the Edo period the stretching was sometimes seen as an illness or as a soul wandering during sleep.",
+    "stories_and_traits": "By day they live like everyone else. Tales say they startle travellers at night. For the nukekubi it was said they could not return if the sleeping body was moved. Some stories show them as people suffering under a curse. Lafcadio Hearn wrote down a well-known version.",
+    "today": "In the Edo period, performers acted as rokurokubi at fairs. Later it was shown to be a trick with a curtain, a doll and a rope. Today they appear in manga, films and games.",
+    "think_about_it": "Why are people fascinated by beings that show their secret only at night?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Rokurokubi"
+  ],
+  "korrekturen": "Entwurf (Hals dehnt sich oder Kopf löst sich) stimmt, aber es sind zwei Typen (Rokurokubi / Nukekubi), die später getrennt wurden. Blutsaugen/Töten der Quelle weggelassen. Die Deutung »männliche Ängste vor weiblicher Selbstbestimmung« aus dem Entwurf ist nicht in der Quelle belegt und wurde nicht übernommen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie heißt die Art, bei der sich der Kopf vom Körper löst?",
+     "en": "What is the type called where the head detaches from the body?"
+    },
+    "antworten": {
+     "de": [
+      "Nukekubi",
+      "Kappa",
+      "Tengu"
+     ],
+     "en": [
+      "Nukekubi",
+      "Kappa",
+      "Tengu"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie zeigte man in der Edo-Zeit auf Jahrmärkten angeblich einen Rokurokubi?",
+     "en": "How was a rokurokubi supposedly shown at fairs in the Edo period?"
+    },
+    "antworten": {
+     "de": [
+      "Mit einem Trick aus Vorhang, Puppe und Seil",
+      "Mit einer echten Giraffe",
+      "Mit einem Schattenspiel"
+     ],
+     "en": [
+      "With a trick using a curtain, doll and rope",
+      "With a real giraffe",
+      "With a shadow play"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Die freundliche Frau vom Gasthaus schläft immer hinter einem Vorhang, und niemand darf nachts hineinsehen.",
+   "en": "The friendly woman at the inn always sleeps behind a curtain, and nobody may look in at night."
+  },
+  "gruss": {
+   "de": "Oh, ein Gast so spät? Entschuldige, mein Hals ist heute etwas lang.",
+   "en": "Oh, a guest so late? Excuse me, my neck is a little long today."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was hat einen Hals, aber keinen Kopf?",
+    "en": "What has a neck but no head?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Flasche",
+     "Eine Giraffe",
+     "Ein Schneemann"
+    ],
+    "en": [
+     "A bottle",
+     "A giraffe",
+     "A snowman"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Du bist freundlich, ich auch. Gute Nacht.",
+    "en": "Correct! You are kind, and so am I. Good night."
+   },
+   "falsch": {
+    "de": "Falsch! Schade, dann bleibst du heute Nacht lieber im Zimmer.",
+    "en": "Wrong! Too bad, you had better stay in your room tonight."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "laterne",
+   "bitte": {
+    "de": "Nachts finde ich im Dunkeln den Weg kaum. Hast du eine Laterne für mich?",
+    "en": "At night I hardly find my way in the dark. Do you have a lantern for me?"
+   },
+   "dank": {
+    "de": "Ein Licht! Wie freundlich. Jetzt finde ich heim, und du hast eine Freundin.",
+    "en": "A light! How kind. Now I can find my way home, and you have a friend."
+   }
+  },
+  "gespraech": null
+ },
+ "onry": {
+  "name": {
+   "de": "Onryō",
+   "en": "Onryō"
+  },
+  "hintergrund": {
+   "de": "Geist eines Menschen, der ungerecht starb und Rache will; man besänftigte ihn mit Schreinen.",
+   "en": "The ghost of someone who was wronged and wants revenge; people calmed it with shrines."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Onryō (\"rachsüchtiger Geist\") ist in Japan der Geist eines Menschen, dem großes Unrecht geschah. Er soll Unglück über die bringen, die schuld sind.",
+    "origin_and_history": "Der Glaube ist seit dem 8. Jahrhundert belegt. Der Prinz Sawara soll nach seiner Verbannung die Herrschenden verflucht haben. Man sagt, der Hof zog auch deshalb von Nagaoka nach Kyoto um. Verehrt und beruhigt wurden solche Geister als Goryō.",
+    "stories_and_traits": "Man glaubte, sehr großer Hass löse einen Geist vom Körper. Sugawara no Michizane starb nach einer ungerechten Verbannung. Danach gab es Blitze und Unglück am Hof, und der Kaiser gab ihm seine Würde zurück. Er wurde als Gott Tenjin in Schreinen verehrt. Helfen sollten Schreine, Ehrentitel und Gebete.",
+    "today": "Tenjin-Schreine gibt es bis heute, viele Schülerinnen und Schüler beten dort vor Prüfungen. Der Onryō ist ein Vorbild für Geister in Theater, Filmen und Spielen.",
+    "think_about_it": "Warum wollte man einen \"rachsüchtigen\" Geist lieber ehren als bekämpfen?"
+   },
+   "en": {
+    "summary": "An onryō ('vengeful spirit') is, in Japan, the ghost of someone who suffered a great wrong. It is said to bring misfortune on those to blame.",
+    "origin_and_history": "The belief is recorded since the 8th century. Prince Sawara is said to have cursed the rulers after his exile. It is said the court moved from Nagaoka to Kyoto partly because of this. Such spirits were honoured and calmed as goryō.",
+    "stories_and_traits": "People believed very strong hatred could loosen a spirit from the body. Sugawara no Michizane died after an unjust exile. Afterwards there was lightning and misfortune at court, and the emperor restored his rank. He was honoured as the god Tenjin in shrines. Shrines, honorary titles and prayers were meant to help.",
+    "today": "Tenjin shrines still exist, and many students pray there before exams. The onryō is a model for ghosts in theatre, films and games.",
+    "think_about_it": "Why did people prefer to honour a 'vengeful' spirit rather than fight it?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Onry%C5%8D"
+  ],
+  "korrekturen": "Entwurf stimmt (Goryō-Verehrung, Michizane). Der Entwurf nannte Pest/Stürme als Wirkung; Quelle nennt Tod der Feinde und Katastrophen (Blitze). Ergänzt: Prinz Sawara, Nagaoka-Kyoto, Tenjin. Das Beten der Schüler vor Prüfungen ist allgemein bekannt, aber nicht in der gelesenen Quelle; als Hinweis stehen gelassen. Yotsuya Kaidan und J-Horror (Ring) sind nur namentlich genannt.",
+  "fsk": 12,
+  "fsk_grund": "Rachegeist, Unglück und Tod kommen in der Beschreibung vor, aber ohne Gewaltdetails.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie wurde Sugawara no Michizane nach seinem Tod verehrt?",
+     "en": "How was Sugawara no Michizane honoured after his death?"
+    },
+    "antworten": {
+     "de": [
+      "Als Gott Tenjin in Schreinen",
+      "Als Kriegsheld mit Standbildern",
+      "Gar nicht, man vergaß ihn"
+     ],
+     "en": [
+      "As the god Tenjin in shrines",
+      "As a war hero with statues",
+      "Not at all, he was forgotten"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie nennt man die Verehrung rachsüchtiger Geister als Götter?",
+     "en": "What is the worship of vengeful spirits as gods called?"
+    },
+    "antworten": {
+     "de": [
+      "Goryō-Verehrung",
+      "Ahnenfest",
+      "Teezeremonie"
+     ],
+     "en": [
+      "Goryō worship",
+      "Ancestor festival",
+      "Tea ceremony"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Hof gab es nach der Verbannung des Prinzen lauter Unglück, heißt es, bis man einen Schrein baute.",
+   "en": "After the prince's exile there was nothing but misfortune at court, they say, until a shrine was built."
+  },
+  "gruss": {
+   "de": "Man hat mir Unrecht getan. Wer hört mir zu?",
+   "en": "I was wronged. Who will listen to me?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "cheonyeo-gwishin": {
+  "name": {
+   "de": "Cheonyeo gwishin",
+   "en": "Cheonyeo gwishin"
+  },
+  "hintergrund": {
+   "de": "Koreanischer Geist einer unverheiratet gestorbenen Frau, mit langem schwarzem Haar und weißem Kleid.",
+   "en": "Korean ghost of a woman who died unmarried, with long black hair and a white dress."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Cheonyeo gwishin (\"Jungfrauen-Geist\") ist ein Geist aus dem koreanischen Volksglauben. Sie ist der Geist einer Frau, die unverheiratet starb.",
+    "origin_and_history": "Gwishin sind Geister von Verstorbenen. Nach dem Volksglauben bleibt ein Mensch auf der Erde, wenn noch etwas Ungelöstes ihn an die Lebenden bindet, etwa Rache oder Sorge um einen Menschen. Ist die Aufgabe erledigt, geht er in die Unterwelt.",
+    "stories_and_traits": "Meist trägt sie ein weißes Hanbok, wie man es bei Beerdigungen anzog, und langes herabhängendes schwarzes Haar. Manchmal hat sie kein Gesicht. Gwishin schweben und haben oft keine Beine. Zum Schutz hängte man ein Sieb über das Haus oder verbrannte ein Haar und streute die Asche in den Hof.",
+    "today": "Geister wie sie kommen in koreanischen Filmen und Serien vor, zum Beispiel im Schulfilm \"Whispering Corridors\" von 1998.",
+    "think_about_it": "Was könnte man tun, damit ein Mensch seine Sorgen loslässt, statt sie mit sich herumzutragen?"
+   },
+   "en": {
+    "summary": "The cheonyeo gwishin ('virgin ghost') is a ghost from Korean folk belief. She is the ghost of a woman who died unmarried.",
+    "origin_and_history": "Gwishin are ghosts of the dead. In folk belief, a person stays on earth when something unresolved ties them to the living, such as revenge or worry for someone. Once the task is done, they go to the underworld.",
+    "stories_and_traits": "She usually wears a white hanbok, the clothing worn at funerals, and long, hanging black hair. Sometimes she has no face. Gwishin float and often have no legs. For protection people hung a sieve above the house or burned a hair and scattered the ashes in the courtyard.",
+    "today": "Ghosts like her appear in Korean films and series, for example in the school film 'Whispering Corridors' from 1998.",
+    "think_about_it": "What could someone do to let go of their worries rather than carry them around?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Gwishin"
+  ],
+  "korrekturen": "Entwurf stimmt bei Aussehen (weißes Hanbok, langes schwarzes Haar). Quelle nennt als Grund unerledigte Bindung an die Lebenden (Rache, Fürsorge). »Han« kam in der gelesenen Quelle nicht vor und wurde weggelassen; die Deutung als Kritik an Heiratszwängen ist nicht belegt. Wiki-Seite sagt nur, Gwishin werden mit Aufgabenerfüllung erlöst, Rituale zur Besänftigung nicht beschrieben.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was trägt die Cheonyeo gwishin meistens?",
+     "en": "What does the cheonyeo gwishin usually wear?"
+    },
+    "antworten": {
+     "de": [
+      "Ein weißes Hanbok",
+      "Einen roten Mantel",
+      "Eine schwarze Maske"
+     ],
+     "en": [
+      "A white hanbok",
+      "A red cloak",
+      "A black mask"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was hängte man zum Schutz über das Haus?",
+     "en": "What did people hang above the house for protection?"
+    },
+    "antworten": {
+     "de": [
+      "Ein Sieb",
+      "Eine Glocke",
+      "Einen Spiegel"
+     ],
+     "en": [
+      "A sieve",
+      "A bell",
+      "A mirror"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Dorfrand sieht man abends manchmal eine Frau in Weiß, die nie ihre Füße zeigt.",
+   "en": "At the edge of the village people sometimes see a woman in white in the evening, who never shows her feet."
+  },
+  "gruss": {
+   "de": "Ich habe noch etwas zu erledigen... Geh nicht fort.",
+   "en": "I still have something to settle... Do not go away."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "penanggalan-krasue-ahp": {
+  "name": {
+   "de": "Penanggalan / Krasue / Ahp",
+   "en": "Penanggalan / Krasue / Ahp"
+  },
+  "hintergrund": {
+   "de": "Südostasiatisches Nachtwesen: ein schwebender Frauenkopf, der nachts mit leuchtendem Schweif umgeht.",
+   "en": "A Southeast Asian night creature: a floating woman's head that roams at night, glowing."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Penanggalan (Malaysia), Krasue (Thailand) und Ahp (Kambodscha) sind verwandte nächtliche Geisterwesen. Man stellt sich einen schwebenden Frauenkopf vor, an dem Innereien hängen.",
+    "origin_and_history": "In Malaysia soll es eine lebende Frau sein, die schwarze Magie übt. Ihr Name kommt von \"tanggal\", das heißt ablösen. In Thailand gilt die Krasue als Mensch, der wegen früherer Sünden verflucht wurde. In Kambodscha heißt es, die Ahp sei halb Geist, halb Mensch.",
+    "stories_and_traits": "Bei Tag sehen sie wie normale Frauen aus, nachts löst sich der Kopf und schwebt, oft mit einem Leuchten. Man sagt, sie jagen Schwangere, Neugeborene und Kinder. Zum Schutz stellte man Dornenzweige vor Fenster und Türen, denn man sagte, ihre Innereien verfangen sich darin. Auch Scheren unter dem Kopfkissen und Wachhunde sollten helfen.",
+    "today": "Die drei Wesen sind in Filmen und Geschichten bekannt und haben Verwandte in anderen Ländern, etwa die Manananggal auf den Philippinen. Man erzählt auch heute noch Geschichten davon.",
+    "think_about_it": "Warum gelten in vielen Geschichten gerade Frauen, die anders sind oder ausgegrenzt werden, als unheimlich?"
+   },
+   "en": {
+    "summary": "The penanggalan (Malaysia), krasue (Thailand) and ahp (Cambodia) are related night spirits. They are imagined as a floating woman's head with organs hanging beneath it.",
+    "origin_and_history": "In Malaysia it is said to be a living woman who practises black magic. Its name comes from 'tanggal', meaning to take off. In Thailand the krasue is a person cursed for earlier sins. In Cambodia the ahp is said to be half spirit, half human.",
+    "stories_and_traits": "By day they look like ordinary women; at night the head detaches and floats, often with a glow. They are said to hunt pregnant women, newborns and small children. For protection, people put thorny branches at windows and doors, since the organs are said to get caught in them. Scissors under the pillow and guard dogs were meant to help too.",
+    "today": "The three creatures are well known in films and stories and have relatives elsewhere, such as the manananggal in the Philippines. People still tell stories about them today.",
+    "think_about_it": "Why do so many stories make women who are different or left out seem scary?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Penanggalan",
+   "https://en.wikipedia.org/wiki/Krasue"
+  ],
+  "korrekturen": "Entwurf stimmt (schwebender Kopf, Dornen). Unterschiede: Penanggalan = lebende Frau mit schwarzer Magie (Essig-Bad), Krasue = Fluch/Sünden früherer Leben, Ahp = halb Geist, halb Mensch. Die »soziale Strafe« für Frauen ist laut Quelle nur teils belegt (verfluchte Frau); Gewaltdetails (Blut, Fleisch, Wunden) stark entschärft, Zerstörungsmethoden weggelassen. Khmer/Thai-Quellen nur über die englische Wikipedia geprüft.",
+  "fsk": 12,
+  "fsk_grund": "Schwebender Kopf mit Innereien und Jagd auf Kinder sind gruselig, daher bei 12 belassen.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was stellte man zum Schutz vor Fenster und Türen?",
+     "en": "What was put at windows and doors for protection?"
+    },
+    "antworten": {
+     "de": [
+      "Dornenzweige",
+      "Salzkörner",
+      "Spiegel"
+     ],
+     "en": [
+      "Thorny branches",
+      "Grains of salt",
+      "Mirrors"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was bedeutet das Wort \"tanggal\", von dem der Name Penanggalan kommt?",
+     "en": "What does the word 'tanggal', from which the name penanggalan comes, mean?"
+    },
+    "antworten": {
+     "de": [
+      "Ablösen, abnehmen",
+      "Fliegen",
+      "Nachts"
+     ],
+     "en": [
+      "To take off, to remove",
+      "To fly",
+      "At night"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wenn eine Frau im Haus ein Kind erwartet, legt man Dornenzweige ans Fenster, erzählt man sich.",
+   "en": "When a woman in the house expects a baby, they put thorny branches by the window, so people say."
+  },
+  "gruss": {
+   "de": "Pssst... ich schwebe nur ein bisschen durch die Nacht. Hab keine Angst.",
+   "en": "Pssst... I only float a little through the night. Do not be afraid."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "abiku-ogbanje": {
+  "name": {
+   "de": "Abiku / Ogbanje",
+   "en": "Abiku / Ogbanje"
+  },
+  "hintergrund": {
+   "de": "Westafrikanisches Geisterkind: Es wird immer wieder geboren und stirbt früh, bis es bleibt.",
+   "en": "A West African spirit child: it is born again and again and dies young, until it stays."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Abiku (Yoruba) und Ogbanje (Igbo) sind Geisterkinder aus Westafrika. Abiku heißt \"zum Sterben geboren\", Ogbanje \"Kinder, die kommen und gehen\".",
+    "origin_and_history": "Man glaubte, ein Geisterkind sterbe früh und werde in derselben Familie wieder geboren. In Nigeria glaubten noch 2004 mehr als die Hälfte der befragten Frauen in zwei Bundesstaaten an Abiku-Kinder. Manche Forscher vermuten, die Erzählungen hätten mit erblichen Krankheiten wie Sichelzellanämie zu tun.",
+    "stories_and_traits": "Bei den Yoruba gibt es oft Namen wie \"Kokumo\" (\"stirbt nicht mehr\"), um das Kind festzuhalten, dazu Glöckchen und Eisenreifen. Familien fragten Wahrsager um Rat. Bei den Igbo heißt es, das Geisterkind verstecke einen Stein, den Iyi-uwa. Wird er gefunden, endet der Kreislauf.",
+    "today": "Die Geschichte erscheint in Büchern wie \"The Famished Road\" von Ben Okri und \"Things Fall Apart\" von Chinua Achebe und in Gedichten von Wole Soyinka und J. P. Clark.",
+    "think_about_it": "Warum suchen Menschen nach Erklärungen und Ritualen, wenn etwas Trauriges immer wieder geschieht?"
+   },
+   "en": {
+    "summary": "Abiku (Yoruba) and ogbanje (Igbo) are spirit children from West Africa. Abiku means 'born to die', ogbanje 'children who come and go'.",
+    "origin_and_history": "People believed a spirit child would die young and be born again in the same family. In 2004, more than half the women surveyed in two Nigerian states still believed in abiku children. Some researchers suggest the stories may relate to inherited illnesses such as sickle cell disease.",
+    "stories_and_traits": "Among the Yoruba there are names such as 'Kokumo' ('will not die again') to keep the child alive, plus little bells and iron bangles. Families asked diviners for advice. Among the Igbo it is said the spirit child hides a stone, the iyi-uwa. If it is found, the cycle ends.",
+    "today": "The story appears in books such as 'The Famished Road' by Ben Okri and 'Things Fall Apart' by Chinua Achebe, and in poems by Wole Soyinka and J. P. Clark.",
+    "think_about_it": "Why do people look for explanations and rituals when something sad keeps happening again and again?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Abiku",
+   "https://en.wikipedia.org/wiki/Ogbanje"
+  ],
+  "korrekturen": "Entwurf stimmt im Kern (Kreislauf zwischen Geister- und Menschenwelt). Sichelzell-Verbindung ist nur eine Vermutung und als solche formuliert. Soyinkas Gedicht (und J. P. Clark) und Okris Roman bestätigt; Achebes »Things Fall Apart« zusätzlich genannt. Gewaltsame Praktiken (Verstümmelung, verweigerte Beerdigung) der Quellen weggelassen. Thema Kindstod: sensibel formuliert, FSK von null auf 12 angehoben. Die Yoruba-/Igbo-Quellen nur über die englische Wikipedia geprüft.",
+  "fsk": 12,
+  "fsk_grund": "Thema früher Kindstod, behutsam beschrieben.",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet das Wort \"Abiku\" auf Yoruba?",
+     "en": "What does the word 'abiku' mean in Yoruba?"
+    },
+    "antworten": {
+     "de": [
+      "Zum Sterben geboren",
+      "Das glückliche Kind",
+      "Kind des Windes"
+     ],
+     "en": [
+      "Born to die",
+      "The happy child",
+      "Child of the wind"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was versteckt laut Igbo-Glauben das Geisterkind, damit es zurückkehren kann?",
+     "en": "According to Igbo belief, what does the spirit child hide so it can return?"
+    },
+    "antworten": {
+     "de": [
+      "Einen Stein, den Iyi-uwa",
+      "Ein Glöckchen",
+      "Eine Feder"
+     ],
+     "en": [
+      "A stone, the iyi-uwa",
+      "A little bell",
+      "A feather"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Manche Mütter geben ihrem Kind einen besonderen Namen, damit es diesmal bleibt, erzählt jemand leise.",
+   "en": "Some mothers give their child a special name so that it will stay this time, someone says quietly."
+  },
+  "gruss": {
+   "de": "Ich komme und gehe... aber heute bleibe ich ein bisschen bei dir.",
+   "en": "I come and go... but today I will stay with you a little while."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was kommt einmal in einer Minute, zweimal in einem Moment und nie in tausend Jahren vor?",
+    "en": "What comes once in a minute, twice in a moment and never in a thousand years?"
+   },
+   "antworten": {
+    "de": [
+     "Der Buchstabe M",
+     "Der Buchstabe E",
+     "Die Zahl Eins"
+    ],
+    "en": [
+     "The letter M",
+     "The letter E",
+     "The number one"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Du hast gut aufgepasst. Danke fürs Spielen mit mir.",
+    "en": "Correct! You paid close attention. Thank you for playing with me."
+   },
+   "falsch": {
+    "de": "Nicht ganz. Denk an die Wörter selbst, nicht an die Zeit.",
+    "en": "Not quite. Think of the words themselves, not the time."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "bes": {
+  "name": {
+   "de": "Bes",
+   "en": "Bes"
+  },
+  "hintergrund": {
+   "de": "Altägyptischer Schutzgott: zwergenhaft, mit Löwenzügen, wacht über Haus, Mütter und Kinder.",
+   "en": "Ancient Egyptian protective god: dwarf-like with lion features, guarding home, mothers and children."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Bes war ein Schutzgott des alten Ägypten für Haus, Mütter und Kinder. Er wird zwergenhaft mit Löwenzügen dargestellt.",
+    "origin_and_history": "Wahrscheinlich kam er aus Nubien. Schon früh gibt es Figuren, die ihm gleichen, sein Name steht in den Pyramidentexten. Am bekanntesten war er im Mittleren Reich, sein Kult verbreitete sich am Beginn des Neuen Reiches. Bis nach Syrien und Ibiza reichte seine Verehrung. Das jüngste Zeugnis ist ein Krug aus dem 10. Jahrhundert n. Chr.",
+    "stories_and_traits": "Anders als die meisten ägyptischen Götter wird er von vorn gezeigt. Er hat eine Federkrone und manchmal blaue Haut. Er vertrieb böse Geister und Schlangen, wachte über Kinder und half Frauen bei der Geburt, oft zusammen mit Taweret. Er stand später für den Schutz alles Guten, auch für Musik und Tanz.",
+    "today": "Bilder von Bes fand man auf Fläschchen für Babys, Spiegeln, Möbeln und kleinen Amuletten. Heute sieht man ihn in Museen und in Büchern über Ägypten.",
+    "think_about_it": "Warum ist das Gesicht eines Schutzgottes so furchterregend gestaltet, obwohl er freundlich ist?"
+   },
+   "en": {
+    "summary": "Bes was a protective god of ancient Egypt for homes, mothers and children. He is shown dwarf-like with lion features.",
+    "origin_and_history": "He probably came from Nubia. Figures resembling him appear early, and his name is in the Pyramid Texts. He was best known in the Middle Kingdom, and his cult spread at the start of the New Kingdom. His worship reached as far as Syria and Ibiza. The latest evidence is a jug from the 10th century AD.",
+    "stories_and_traits": "Unlike most Egyptian gods, he is shown from the front. He has a feathered crown and sometimes blue skin. He drove off evil spirits and snakes, watched over children and helped women in labour, often together with Taweret. Later he stood for the protection of all good things, also music and dance.",
+    "today": "Images of Bes were found on baby bottles, mirrors, furniture and small amulets. Today you can see him in museums and in books about Egypt.",
+    "think_about_it": "Why is the face of a protective god made so fierce even though he is friendly?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Bes"
+  ],
+  "korrekturen": "Entwurf stimmt (zwergenhaft, löwenhaft, Haus, Mütter, Kinder). Löwenmerkmale sind laut Quelle »feline«, mit Federkrone und evtl. Nubien-Herkunft. Ergänzt: Zeit (Mittleres Reich, Neues Reich), Verbreitung. Die Quelle nennt auch Musik und Tanz sowie eine Darstellung mit Geschlechtsmerkmal; Letzteres bewusst weggelassen. Da Bes nicht mehr verehrt wird, spricht eine Hausmutter aus der Zeit, nicht der Gott selbst. Die Idee »Schutz durch Groteskes« aus dem Entwurf ist im gelesenen Teil nicht ausdrücklich belegt; als Frage stehen gelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie wird Bes im Gegensatz zu den meisten ägyptischen Göttern gezeigt?",
+     "en": "How is Bes shown, unlike most Egyptian gods?"
+    },
+    "antworten": {
+     "de": [
+      "Von vorn",
+      "Im Profil",
+      "Nur als Schatten"
+     ],
+     "en": [
+      "From the front",
+      "In profile",
+      "Only as a shadow"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Woher kam Bes wahrscheinlich?",
+     "en": "Where did Bes probably come from?"
+    },
+    "antworten": {
+     "de": [
+      "Aus Nubien",
+      "Aus Griechenland",
+      "Aus Mesopotamien"
+     ],
+     "en": [
+      "From Nubia",
+      "From Greece",
+      "From Mesopotamia"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Über dem Bett vieler Familien hängt ein Bild eines zwergenhaften Wesens mit Löwengesicht, das böse Träume verjagt.",
+   "en": "Over the bed of many families hangs a picture of a dwarf-like being with a lion's face that chases bad dreams away."
+  },
+  "gruss": {
+   "de": "Sei gegrüßt, Kind! Wer bei uns zu Hause ist, ist sicher.",
+   "en": "Greetings, child! Whoever is at home with us is safe."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich bin eine Hausmutter aus dem alten Ägypten, und bei uns wacht Bes über das Haus.",
+     "en": "I am a house mother from ancient Egypt, and in our home Bes watches over the house."
+    },
+    {
+     "de": "Sein Bild steht an Betten, Spiegeln und Fläschchen für Babys. Er soll böse Geister und Schlangen vertreiben.",
+     "en": "His image stands on beds, mirrors and baby bottles. He is said to drive away evil spirits and snakes."
+    },
+    {
+     "de": "Er steht auch Frauen bei der Geburt bei und beschützt die Kinder. Frag mich, was du wissen willst.",
+     "en": "He also stands by women in childbirth and protects the children. Ask me what you wish to know."
+    }
+   ],
+   "dank": {
+    "de": "Danke für deine Neugier. Möge dein Haus immer sicher sein.",
+    "en": "Thank you for your curiosity. May your home always be safe."
+   }
+  }
+ },
+ "soucouyant": {
+  "name": {
+   "de": "Soucouyant",
+   "en": "Soucouyant"
+  },
+  "hintergrund": {
+   "de": "Karibisches Schauermärchen: Eine alte Frau streift nachts ihre Haut ab und fliegt als Feuerball.",
+   "en": "A Caribbean scary tale: an old woman sheds her skin at night and flies as a fireball."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Soucouyant ist eine Gestalt aus karibischen Volksgeschichten. Am Tag ist sie eine zurückgezogene alte Frau, nachts soll sie als Feuerball herumfliegen.",
+    "origin_and_history": "Man kennt sie auf Trinidad, Grenada, St. Lucia und anderswo, in Guyana und Jamaika heißt sie Ol' Higue, in Suriname Asema. Ihr Name Loogaroo geht vielleicht auf das französische \"loup-garou\" (Werwolf) zurück. Manche vermuten eine Mischung aus europäischen Vampirsagen und Glauben versklavter Afrikaner.",
+    "stories_and_traits": "Es heißt, sie lasse ihre Haut im Mörser zurück und schlüpfe durch jede Ritze ins Haus. Schläfer sollen sie nachts verletzen. Schützen kann man sich mit Reis, den man ausstreut, denn sie muss jedes Korn aufsammeln. Auch grobes Salz in der Haut soll helfen, weil sie sie dann nicht mehr anziehen kann.",
+    "today": "Die Soucouyant ist noch heute eine bekannte Gestalt in Geschichten, die Eltern ihren Kindern erzählen. Sie zeigt, wie Misstrauen gegenüber Nachbarn zu Gruselgeschichten werden konnte.",
+    "think_about_it": "Warum wurden einsam lebende alte Menschen in solchen Geschichten oft zu Unholden?"
+   },
+   "en": {
+    "summary": "The soucouyant is a figure from Caribbean folk stories. By day she is a reclusive old woman; at night she is said to fly around as a fireball.",
+    "origin_and_history": "She is known in Trinidad, Grenada, St. Lucia and elsewhere; in Guyana and Jamaica she is called Ol' Higue, in Suriname Asema. Her name Loogaroo may come from the French 'loup-garou' (werewolf). Some think she is a blend of European vampire tales and the beliefs of enslaved Africans.",
+    "stories_and_traits": "She is said to leave her skin in a mortar and slip into a house through any crack. She is said to hurt sleepers at night. You can protect yourself by scattering rice, since she must pick up every grain. Coarse salt in the skin is also said to help, as she can no longer put it on.",
+    "today": "The soucouyant is still a well-known figure in stories parents tell their children. She shows how distrust of neighbours could turn into scary tales.",
+    "think_about_it": "Why were old people who lived alone so often turned into villains in such stories?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Soucouyant"
+  ],
+  "korrekturen": "Entwurf stimmt (Haut abstreifen, Feuerball, Salz/Reis). Details: Salz kommt in den Mörser zur Haut, Reis wird ausgestreut. Ergänzt: Namen je Land, Herkunftsvermutung. Der Bezug zum Yoruba-Wort Aje ist in der Quelle als nicht belegt gekennzeichnet und wurde weggelassen. Bluttrinken und Dämonenpakt entschärft. »Misstrauen unter Nachbarn« als Deutung des Entwurfs ist in der Quelle nicht ausdrücklich belegt, wurde aber vorsichtig als Hinweis übernommen.",
+  "fsk": 12,
+  "fsk_grund": "Gruselgestalt, die nachts Menschen verletzt; behutsam beschrieben.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was soll man laut Geschichte ausstreuen, damit die Soucouyant jedes Korn aufsammeln muss?",
+     "en": "According to the stories, what do you scatter so that the soucouyant must pick up every grain?"
+    },
+    "antworten": {
+     "de": [
+      "Reis",
+      "Zucker",
+      "Sand"
+     ],
+     "en": [
+      "Rice",
+      "Sugar",
+      "Sand"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wo lässt die Soucouyant ihre Haut zurück?",
+     "en": "Where does the soucouyant leave her skin?"
+    },
+    "antworten": {
+     "de": [
+      "In einem Mörser",
+      "In einem Schrank",
+      "Unter einem Baum"
+     ],
+     "en": [
+      "In a mortar",
+      "In a cupboard",
+      "Under a tree"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Die alte Frau am Dorfrand sieht man nie bei Tag, aber nachts flackert ein Licht über den Palmen.",
+   "en": "Nobody ever sees the old woman at the edge of the village by day, but at night a light flickers over the palms."
+  },
+  "gruss": {
+   "de": "Nachts bin ich anders, mein Kind. Hast du Reis dabei?",
+   "en": "At night I am different, my child. Did you bring any rice?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "coffee_spirit": {
+  "name": {
+   "de": "Kaffeegeist",
+   "en": "Coffee Spirit"
+  },
+  "hintergrund": {
+   "de": "Ausgedachter Geist des Kaffees: Wärme, Trost und Wachsein. Er steigt aus dem Dampf einer Tasse.",
+   "en": "An invented spirit of coffee: warmth, comfort and alertness. It rises from the steam of a cup."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Kaffeegeist ist ein ausgedachtes Wesen. Er steht für Wärme, Wachsein und einen gemütlichen Morgen.",
+    "origin_and_history": "Er stammt aus keiner alten Sage, sondern wurde für dieses Spiel erfunden. Deshalb gibt es keine Quelle über ihn, nur die Idee einer Kaffeetasse als Zuhause eines Geistes.",
+    "stories_and_traits": "Er ist durchsichtig und menschenähnlich, schwebt in Dampfwolken und riecht nach frisch gebrühtem Kaffee. Seine Augen glänzen wie Kaffeebohnen. Manchmal steigt er aus einer Tasse auf oder trägt eine Barista-Schürze. Er fühlt sich in Cafés, Küchen und Bars wohl und verteilt Trost und Munterkeit.",
+    "today": "Viele Menschen denken bei Kaffee an Gemütlichkeit und Gespräche. Ein Geist aus Dampf zeigt, wie man sich selbst kleine Geschichten für den Alltag ausdenken kann.",
+    "think_about_it": "Welchen Geist würdest du dir für dein Lieblingsgetränk oder deinen Lieblingsort ausdenken?"
+   },
+   "en": {
+    "summary": "The Coffee Spirit is an invented being. It stands for warmth, alertness and a cosy morning.",
+    "origin_and_history": "It comes from no old legend but was made up for this game. That is why there is no source about it, only the idea of a coffee cup as the home of a spirit.",
+    "stories_and_traits": "It is see-through and human-like, floats in clouds of steam and smells of freshly brewed coffee. Its eyes shine like coffee beans. Sometimes it rises from a cup or wears a barista apron. It feels at home in cafés, kitchens and bars and spreads comfort and cheerfulness.",
+    "today": "Many people think of coziness and conversation when they think of coffee. A spirit made of steam shows how you can invent small stories for everyday life.",
+    "think_about_it": "Which spirit would you invent for your favourite drink or your favourite place?"
+   }
+  },
+  "quellen": [],
+  "korrekturen": "Erfundene Figur ohne Quelle; Wiki-Entwurf aus spiel.wiki übernommen, today und think_about_it ergänzt. Hinweis im Text, dass sie erfunden ist. Ein Kaffeegeist, der Kindern Kaffee anbietet, wäre ungeeignet; Hilfe daher mit Milch (Gegenstand milch) als Bitte, nicht Kaffee.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Woher stammt der Kaffeegeist?",
+     "en": "Where does the Coffee Spirit come from?"
+    },
+    "antworten": {
+     "de": [
+      "Er wurde für dieses Spiel erfunden",
+      "Aus einer alten türkischen Sage",
+      "Aus einem italienischen Märchen"
+     ],
+     "en": [
+      "It was invented for this game",
+      "From an old Turkish legend",
+      "From an Italian fairy tale"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wonach riecht der Kaffeegeist?",
+     "en": "What does the Coffee Spirit smell of?"
+    },
+    "antworten": {
+     "de": [
+      "Nach frisch gebrühtem Kaffee",
+      "Nach Kakao",
+      "Nach Tee"
+     ],
+     "en": [
+      "Freshly brewed coffee",
+      "Cocoa",
+      "Tea"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In der alten Kaffeeküche steigt morgens Dampf auf, der aussieht wie ein kleines Gesicht.",
+   "en": "In the old coffee kitchen steam rises in the morning that looks like a little face."
+  },
+  "gruss": {
+   "de": "Guten Morgen! Mmh, es duftet schon, nicht wahr?",
+   "en": "Good morning! Mmm, it smells lovely already, doesn't it?"
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "milch",
+   "bitte": {
+    "de": "Mein Dampf wird zu dünn. Hast du eine Kanne warme Milch für mich?",
+    "en": "My steam is getting too thin. Do you have a jug of warm milk for me?"
+   },
+   "dank": {
+    "de": "Wunderbar! Jetzt bin ich wieder ganz cremig und munter. Danke!",
+    "en": "Wonderful! Now I am nice and creamy and cheerful again. Thank you!"
+   }
+  },
+  "gespraech": null
+ },
+ "obambo": {
+  "name": {
+   "de": "Obambo",
+   "en": "Obambo"
+  },
+  "hintergrund": {
+   "de": "Geist aus Gabun: kann Menschen krank machen oder ein kleines Haus von der Familie verlangen.",
+   "en": "A spirit from Gabon: it may make people ill or ask the family for a small house."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Obambo (auch Obambou) ist ein Geist im Glauben einiger Völker Zentralafrikas, zum Beispiel in Gabun. Er gilt meist als gefährlich, kann aber auch Gutes tun.",
+    "origin_and_history": "Genannt werden die Mpongwe und die Commi (Nkomi). Die Berichte sind alt und stammen teils von Reisenden von außerhalb. Wie der heutige Glaube aussieht, kann deshalb anders sein.",
+    "stories_and_traits": "Es heißt, er könne in einen Menschen fahren und krank oder verwirrt machen. Dann versammeln sich Familie und Nachbarn und versuchen ihn mit Lärm, Singen und Tanzen zu vertreiben. Ein nicht richtig begrabener Verstorbener kann sich einem Verwandten zeigen und ein Haus nahe dem seinen verlangen. Dann wird ein kleines Häuschen für ihn gebaut.",
+    "today": "Der Obambo ist außerhalb der Region kaum bekannt. Die Quelle nennt kaum neue Berichte.",
+    "think_about_it": "Was sagen Beerdigungsbräuche darüber, wie Menschen für ihre Verstorbenen sorgen?"
+   },
+   "en": {
+    "summary": "The obambo (also obambou) is a spirit in the belief of some peoples of Central Africa, for example in Gabon. It is mostly seen as dangerous but can also do good.",
+    "origin_and_history": "The Mpongwe and the Commi (Nkomi) are named. The reports are old and partly written by outside travellers. How the belief looks today may therefore differ.",
+    "stories_and_traits": "It is said it can enter a person and make them ill or confused. Then family and neighbours gather and try to drive it out with noise, singing and dancing. A dead person not properly buried may appear to a relative and ask for a house near theirs. Then a small hut is built for it.",
+    "today": "The obambo is hardly known outside the region. The source gives few recent reports.",
+    "think_about_it": "What do funeral customs tell us about how people care for their dead?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Obambo"
+  ],
+  "korrekturen": "Entwurf stimmt. Quelle ist ein kurzer Artikel, der sich auf Reise- und Völkerberichte des 19. Jahrhunderts stützt; heutiger Glaube kann abweichen und wurde so gekennzeichnet. Ergänzt: Peoples (Commi, M'pongwe), Hütte mit Bahre und weißem Tuch (Einzelheiten weggelassen). Das Wort »Teufel« einiger Stämme weggelassen. Begegnung bleibt by_alignment_roll.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie versucht man laut Bericht, einen Obambo aus einem Menschen zu vertreiben?",
+     "en": "According to the reports, how do people try to drive an obambo out of a person?"
+    },
+    "antworten": {
+     "de": [
+      "Mit Lärm, Singen und Tanzen",
+      "Mit Wasser und Seife",
+      "Mit einer Reise ins Ausland"
+     ],
+     "en": [
+      "With noise, singing and dancing",
+      "With water and soap",
+      "With a journey abroad"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was wird für einen Obambo gebaut, der nicht richtig begraben wurde?",
+     "en": "What is built for an obambo that was not properly buried?"
+    },
+    "antworten": {
+     "de": [
+      "Ein kleines Häuschen nahe beim Verwandten",
+      "Ein hoher Turm",
+      "Ein Zaun ums Dorf"
+     ],
+     "en": [
+      "A small hut near the relative's house",
+      "A tall tower",
+      "A fence around the village"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wer nicht ordentlich begraben wurde, erscheint manchmal seiner Familie und will ein Haus haben, heißt es.",
+   "en": "They say someone who was not buried properly sometimes appears to his family and wants a house."
+  },
+  "gruss": {
+   "de": "Ich habe lange gewartet. Hörst du mich?",
+   "en": "I have waited a long time. Can you hear me?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich bin leichter als eine Feder, doch kein Mensch kann mich lange halten. Was bin ich?",
+    "en": "I am lighter than a feather, yet no one can hold me for long. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Der Atem",
+     "Der Schatten",
+     "Der Staub"
+    ],
+    "en": [
+     "Breath",
+     "A shadow",
+     "Dust"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, der Atem. Du bist klug und freundlich zu den Toten.",
+    "en": "Yes, breath. You are clever and kind to the dead."
+   },
+   "falsch": {
+    "de": "Nein. Denk daran, was du eben getan hast.",
+    "en": "No. Think of what you just did."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "holz",
+   "bitte": {
+    "de": "Ich möchte ein kleines Haus nahe bei meiner Familie. Bring mir Holz, damit man es bauen kann.",
+    "en": "I would like a small house near my family. Bring me wood so that it can be built."
+   },
+   "dank": {
+    "de": "Holz für mein Haus! Nun habe ich Ruhe. Danke, dass du an mich gedacht hast.",
+    "en": "Wood for my house! Now I have rest. Thank you for thinking of me."
+   }
+  },
+  "gespraech": null
+ }
+}

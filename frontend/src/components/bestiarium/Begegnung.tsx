@@ -1,0 +1,159 @@
+"use client";
+/**
+ * Begegnung mit einem Wesen und das Studieren einer Karte.
+ * Hilfe: gesuchten Gegenstand abgeben. Rätsel: drei Antworten. Gespräch (heilige Wesen): zuhören, dann zwei Fragen.
+ * Duelle kommen mit dem Kartenspiel; bis dahin sagt das Wesen das nur an. Falsche Antworten kosten nichts.
+ */
+import { useMemo, useState, type ReactNode } from "react";
+import { GEGENSTAENDE, liste, t, type Frage, type Karte, type Sprache, type WesenText } from "@/lib/bestiarium/daten";
+import { mischen, type Art } from "@/lib/bestiarium/stand";
+import { WesenBild } from "./WesenBild";
+import { WesenKarte } from "./WesenKarte";
+
+const L = {
+  weiter: { de: "Weiter", en: "Next" }, schliessen: { de: "Schließen", en: "Close" },
+  geben: { de: "Geben", en: "Give" }, suchen: { de: "Ich halte die Augen offen", en: "I'll keep an eye out" },
+  falsch: { de: "Nicht ganz. Komm später wieder, dann versuchen wir es noch einmal.", en: "Not quite. Come back later and we'll try again." },
+  gewonnen: { de: "Karte gewonnen!", en: "Card won!" },
+  duell: { de: "Dieses Wesen will sich mit dir im Kartenduell messen. Das Kartenspiel »Drei Orte« kommt bald, dann kannst du es herausfordern.",
+    en: "This creature wants to test you in a card duel. The card game “Three Places” is coming soon; then you can challenge it." },
+  richtig: { de: "Richtig!", en: "Correct!" }, studiert: { de: "Studiert: goldener Rahmen!", en: "Studied: golden frame!" },
+  frage: { de: "Frage", en: "Question" },
+};
+const tx = (x: { de: string; en: string }, s: Sprache) => x[s];
+
+export function Fenster({ children, onSchliessen, titel }: { children: ReactNode; onSchliessen(): void; titel: string }) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3" role="dialog" aria-modal aria-label={titel}
+      onKeyDown={e => { if (e.key === "Escape") onSchliessen(); e.stopPropagation(); }}>
+      <div className="card w-full max-w-xl max-h-[90vh] overflow-y-auto p-4 flex flex-col gap-3">{children}</div>
+    </div>
+  );
+}
+
+/** Mehrfachwahl, erste Antwort im Datensatz ist richtig; gemischt bei jedem Öffnen. */
+function Auswahl({ frage, sprache, onAntwort }: { frage: Frage; sprache: Sprache; onAntwort(ok: boolean): void }) {
+  const { liste: antworten, richtig } = useMemo(() => mischen(liste(frage.antworten, sprache)), [frage, sprache]);
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="font-semibold">{t(frage.frage, sprache)}</p>
+      {antworten.map((a, i) => (
+        <button key={i} type="button" className="btn-secondary text-left" onClick={() => onAntwort(i === richtig)}>{a}</button>
+      ))}
+    </div>
+  );
+}
+
+function Sprechblase({ karte, text, sprache, zeile = 0 }: { karte: Karte; text: string; sprache: Sprache; zeile?: number }) {
+  return (
+    <div className="flex items-end gap-3">
+      <div className="shrink-0 rounded-xl bg-surface-hover p-1"><WesenBild karte={karte} groesse={96} zeile={zeile} /></div>
+      <div className="relative rounded-xl border border-line bg-surface px-3 py-2 text-sm leading-snug" lang={sprache}>{text}</div>
+    </div>
+  );
+}
+
+export function Begegnung({ karte, text, art, tasche, sprache, onGewonnen, onSchliessen }: {
+  karte: Karte; text: WesenText; art: Art; tasche: string[]; sprache: Sprache;
+  /** gewonnen; `abgegeben` = Gegenstand, der aus der Tasche geht */
+  onGewonnen(abgegeben?: string): void; onSchliessen(): void;
+}) {
+  const [schritt, setSchritt] = useState(0);
+  const [ende, setEnde] = useState<"gewonnen" | "falsch" | null>(null);
+  const [satz, setSatz] = useState<string | null>(null);
+  const name = t(karte.name, sprache) || karte.id;
+
+  const gewinnen = (danke: string, abgegeben?: string) => { setSatz(danke); setEnde("gewonnen"); onGewonnen(abgegeben); };
+  const verlieren = (s?: string) => { setSatz(s ?? null); setEnde("falsch"); };
+
+  let inhalt: ReactNode;
+  if (ende === "gewonnen") {
+    inhalt = (
+      <>
+        {satz && <Sprechblase karte={karte} text={satz} sprache={sprache} zeile={2} />}
+        <p className="text-center font-bold text-lg">🎉 {tx(L.gewonnen, sprache)}</p>
+        <div className="flex justify-center"><WesenKarte karte={karte} stufe="getroffen" sprache={sprache} hintergrund={text.hintergrund} gross neu /></div>
+      </>
+    );
+  } else if (ende === "falsch") {
+    inhalt = <Sprechblase karte={karte} text={`${satz ? satz + " " : ""}${tx(L.falsch, sprache)}`} sprache={sprache} />;
+  } else if (art === "help" && text.hilfe) {
+    const h = text.hilfe;
+    const g = GEGENSTAENDE[h.gegenstand];
+    const hat = tasche.includes(h.gegenstand);
+    inhalt = (
+      <>
+        <Sprechblase karte={karte} text={`${t(text.gruss, sprache)} ${t(h.bitte, sprache)}`} sprache={sprache} />
+        <div className="flex flex-wrap gap-2 justify-end">
+          {hat
+            ? <button className="btn-primary" onClick={() => gewinnen(t(h.dank, sprache), h.gegenstand)}>{g?.icon} {t(g?.name, sprache)} {tx(L.geben, sprache).toLowerCase()}</button>
+            : <span className="text-sm text-muted self-center">{sprache === "de" ? "Gesucht" : "Wanted"}: {g?.icon} {t(g?.name, sprache)}</span>}
+          <button className="btn-secondary" onClick={onSchliessen}>{tx(L.suchen, sprache)}</button>
+        </div>
+      </>
+    );
+  } else if (art === "riddle" && text.raetsel) {
+    const r = text.raetsel;
+    inhalt = (
+      <>
+        <Sprechblase karte={karte} text={t(text.gruss, sprache)} sprache={sprache} />
+        <Auswahl frage={r} sprache={sprache} onAntwort={ok => (ok ? gewinnen(t(r.geloest, sprache)) : verlieren(t(r.falsch, sprache)))} />
+      </>
+    );
+  } else if (art === "talk" && text.gespraech) {
+    const g = text.gespraech;
+    // Erst stellt sich die Tradition vor, dann erzählt sie, was auf der Wiki-Seite steht: danach kommen die Fragen.
+    const w = text.wiki[sprache] ?? text.wiki.en;
+    const erzaehlt = [...g.saetze.map(x => t(x, sprache)), ...(w ? [w.origin_and_history, w.stories_and_traits, w.today] : [])];
+    const saetze = erzaehlt.length;
+    if (schritt < saetze) {
+      inhalt = (
+        <>
+          <Sprechblase karte={karte} text={erzaehlt[schritt]} sprache={sprache} />
+          <div className="flex justify-end"><button className="btn-primary" onClick={() => setSchritt(schritt + 1)}>{tx(L.weiter, sprache)}</button></div>
+        </>
+      );
+    } else {
+      const q = schritt - saetze;
+      inhalt = (
+        <>
+          <p className="text-sm text-muted">{tx(L.frage, sprache)} {q + 1}/{text.quiz.length}</p>
+          <Auswahl key={q} frage={text.quiz[q]} sprache={sprache} onAntwort={ok => {
+            if (!ok) return verlieren();
+            if (q + 1 < text.quiz.length) setSchritt(schritt + 1);
+            else gewinnen(t(g.dank, sprache));
+          }} />
+        </>
+      );
+    }
+  } else {
+    inhalt = <Sprechblase karte={karte} text={`${t(text.gruss, sprache)} ${tx(L.duell, sprache)}`} sprache={sprache} zeile={2} />;
+  }
+
+  return (
+    <Fenster titel={name} onSchliessen={onSchliessen}>
+      <h2 className="text-xl font-bold">{ende === "gewonnen" || art === "talk" ? name : sprache === "de" ? "Ein Wesen!" : "A creature!"}</h2>
+      {inhalt}
+      {(ende || art === "duel" || art === "legendary_duel") && (
+        <div className="flex justify-end"><button className="btn-primary" autoFocus onClick={onSchliessen}>{tx(L.schliessen, sprache)}</button></div>
+      )}
+    </Fenster>
+  );
+}
+
+/** Zwei Fragen zur Wiki-Seite; beide richtig → studiert. */
+export function Studieren({ text, sprache, onFertig }: { text: WesenText; sprache: Sprache; onFertig(ok: boolean): void }) {
+  const [i, setI] = useState(0);
+  const [aus, setAus] = useState<boolean | null>(null);
+  if (aus !== null) return <p className={`font-semibold ${aus ? "text-ok" : "text-bad"}`}>{aus ? `⭐ ${tx(L.studiert, sprache)}` : tx(L.falsch, sprache)}</p>;
+  return (
+    <div className="flex flex-col gap-1">
+      <p className="text-sm text-muted">{tx(L.frage, sprache)} {i + 1}/{text.quiz.length}</p>
+      <Auswahl key={i} frage={text.quiz[i]} sprache={sprache} onAntwort={ok => {
+        if (!ok) { setAus(false); onFertig(false); return; }
+        if (i + 1 < text.quiz.length) setI(i + 1);
+        else { setAus(true); onFertig(true); }
+      }} />
+    </div>
+  );
+}

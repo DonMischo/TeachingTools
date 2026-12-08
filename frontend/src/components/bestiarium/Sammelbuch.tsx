@@ -1,0 +1,113 @@
+"use client";
+/** Das Sammelbuch: alle Karten einer Region, Wiki-Seite der getroffenen, Studieren für den goldenen Rahmen. */
+import { useEffect, useMemo, useState } from "react";
+import { KARTEN, REGIONEN, SPIELBARE_REGIONEN, t, texteLaden, type Karte, type Sprache, type WesenText } from "@/lib/bestiarium/daten";
+import { zaehlen, type Stand } from "@/lib/bestiarium/stand";
+import { WesenKarte } from "./WesenKarte";
+import { Fenster, Studieren } from "./Begegnung";
+
+const ABSCHNITTE: { key: "origin_and_history" | "stories_and_traits" | "today"; de: string; en: string }[] = [
+  { key: "origin_and_history", de: "Herkunft und Geschichte", en: "Origin and history" },
+  { key: "stories_and_traits", de: "Geschichten und Eigenschaften", en: "Stories and traits" },
+  { key: "today", de: "Heute", en: "Today" },
+];
+type Filter = "alle" | "gesammelt" | "geruechte" | "offen";
+
+export default function Sammelbuch({ stand, sprache, onStudiert, neu }: {
+  stand: Stand; sprache: Sprache; onStudiert(id: string): void; neu?: string | null;
+}) {
+  const [region, setRegion] = useState<string>(stand.region);
+  const [filter, setFilter] = useState<Filter>("alle");
+  const [texte, setTexte] = useState<Record<string, WesenText>>({});
+  const [offen, setOffen] = useState<Karte | null>(null);
+  const [lernt, setLernt] = useState(false);
+  useEffect(() => { let an = true; texteLaden(region).then(x => an && setTexte(x)); return () => { an = false; }; }, [region]);
+
+  const karten = useMemo(() => KARTEN.filter(k => k.region === region)
+    .filter(k => {
+      const s = stand.karten[k.id];
+      if (filter === "gesammelt") return s === "getroffen" || s === "studiert";
+      if (filter === "geruechte") return s === "geruecht";
+      if (filter === "offen") return !s;
+      return true;
+    })
+    .sort((a, b) => (stand.karten[a.id] ? 0 : 1) - (stand.karten[b.id] ? 0 : 1) || t(a.name, sprache).localeCompare(t(b.name, sprache))),
+  [region, filter, stand.karten, sprache]);
+  const z = zaehlen(stand, region);
+  const de = sprache === "de";
+  const text = offen ? texte[offen.id] : undefined;
+  const seite = text?.wiki[sprache] ?? text?.wiki.en;
+  const stufeOffen = offen ? stand.karten[offen.id] : undefined;
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap gap-1.5">
+        {Object.entries(REGIONEN).map(([rk, r]) => {
+          const spielbar = (SPIELBARE_REGIONEN as readonly string[]).includes(rk);
+          return (
+            <button key={rk} type="button" className={`chip ${region === rk ? "chip-on" : ""}`} onClick={() => setRegion(rk)}
+              title={spielbar ? undefined : de ? "Diese Region kommt noch" : "This region is coming"}>
+              {spielbar ? "" : "🔒 "}{t(r.name, sprache)}
+            </button>
+          );
+        })}
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <p className="text-sm">
+          <b>{z.getroffen}</b>/{z.gesamt} {de ? "gesammelt" : "collected"} · <b>{z.studiert}</b> {de ? "studiert" : "studied"} · <b>{z.geruecht}</b> {de ? "Gerüchte" : "rumours"}
+        </p>
+        <div className="inline-flex rounded-xl border border-line p-1 bg-surface text-sm">
+          {(["alle", "gesammelt", "geruechte", "offen"] as Filter[]).map(f => (
+            <button key={f} type="button" onClick={() => setFilter(f)} className={`px-2.5 py-1 rounded-lg ${filter === f ? "bg-accent text-accent-fg" : ""}`}>
+              {de ? { alle: "Alle", gesammelt: "Gesammelt", geruechte: "Gerüchte", offen: "Unbekannt" }[f] : { alle: "All", gesammelt: "Collected", geruechte: "Rumours", offen: "Unknown" }[f]}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="grid gap-3 justify-items-center" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(176px, 1fr))" }}>
+        {karten.map(k => (
+          <WesenKarte key={k.id} karte={k} stufe={stand.karten[k.id]} sprache={sprache} spur={texte[k.id]?.spur} neu={neu === k.id}
+            onClick={stand.karten[k.id] ? () => { setOffen(k); setLernt(false); } : undefined} />
+        ))}
+      </div>
+
+      {offen && (
+        <Fenster titel={t(offen.name, sprache)} onSchliessen={() => setOffen(null)}>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex justify-center"><WesenKarte karte={offen} stufe={stufeOffen} sprache={sprache} hintergrund={text?.hintergrund} spur={text?.spur} gross /></div>
+            <div className="flex-1 min-w-0 flex flex-col gap-2 text-sm">
+              {stufeOffen === "geruecht" ? (
+                <p className="text-muted">{de ? "Du hast nur Gerüchte gehört. Finde das Wesen, um seine Seite im Bestiarium zurückzuholen." : "You have only heard rumours. Find the creature to bring back its page."}</p>
+              ) : !seite ? (
+                <p className="text-muted">{de ? "Diese Seite wird noch geprüft." : "This page is still being checked."}</p>
+              ) : stufeOffen === "studiert" || lernt === false ? (
+                <>
+                  <p className="font-semibold">{seite.summary}</p>
+                  {stufeOffen === "studiert" ? ABSCHNITTE.map(a => (
+                    <div key={a.key}><h3 className="font-bold">{a[sprache]}</h3><p>{seite[a.key]}</p></div>
+                  )) : <p className="text-muted">{de ? "Studiere die Karte, um die ganze Seite zu lesen: Lies die Kurzfassung und beantworte zwei Fragen." : "Study the card to read the whole page: read the summary and answer two questions."}</p>}
+                  {stufeOffen === "studiert" && <p className="italic">🤔 {seite.think_about_it}</p>}
+                  {stufeOffen === "getroffen" && (
+                    <button className="btn-primary self-start" onClick={() => setLernt(true)}>⭐ {de ? "Studieren" : "Study"}</button>
+                  )}
+                </>
+              ) : (
+                <>
+                  {ABSCHNITTE.map(a => <div key={a.key}><h3 className="font-bold">{a[sprache]}</h3><p>{seite[a.key]}</p></div>)}
+                  {text && <Studieren text={text} sprache={sprache} onFertig={ok => ok && onStudiert(offen.id)} />}
+                </>
+              )}
+              {text && text.quellen.length > 0 && stufeOffen !== "geruecht" && (
+                <details className="text-xs text-muted">
+                  <summary>{de ? "Quellen" : "Sources"}</summary>
+                  <ul className="list-disc pl-4">{text.quellen.map(q => <li key={q}><a className="underline break-all" href={q} target="_blank" rel="noreferrer">{q}</a></li>)}</ul>
+                </details>
+              )}
+            </div>
+          </div>
+          <div className="flex justify-end"><button className="btn-secondary" onClick={() => setOffen(null)}>{de ? "Schließen" : "Close"}</button></div>
+        </Fenster>
+      )}
+    </div>
+  );
+}

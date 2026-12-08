@@ -1,0 +1,1863 @@
+{
+ "heinzelmaennchen": {
+  "name": {
+   "de": "Heinzelmännchen",
+   "en": "Heinzelmännchen"
+  },
+  "hintergrund": {
+   "de": "Kleine Helfer aus Köln, die nachts die Arbeit erledigten, bis eine neugierige Frau sie vertrieb.",
+   "en": "Little helpers of Cologne who did the work at night, until a curious woman drove them away."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Heinzelmännchen sind kleine, hilfsbereite Hausgeister aus einer Kölner Sage. Sie erledigten nachts die Arbeit der Bewohner.",
+    "origin_and_history": "Der Kölner Lehrer Ernst Weyden schrieb die Sage 1826 als früheste bekannte Fassung auf. Thomas Keightley übersetzte sie 1828 ins Englische. Berühmt wurde sie durch das Gedicht von August Kopisch aus dem Jahr 1836. Wo die Geschichte davor herkam, weiß man nicht.",
+    "stories_and_traits": "Weil die Heinzelmännchen alles über Nacht fertig machten, konnten die Kölner es sich tagsüber gemütlich machen. Die neugierige Frau eines Schneiders wollte die Helfer sehen und streute Erbsen auf die Treppe. Die Männchen rutschten aus, wurden böse und verschwanden für immer. Seitdem müssen die Leute ihre Arbeit selbst machen. Die Sage wird traditionell zur Weihnachtszeit erzählt.",
+    "today": "Am Hof in Köln steht der Heinzelmännchenbrunnen, der zwischen 1897 und 1900 gebaut wurde und die Geschichte zeigt. Auf Kölner Weihnachtsmärkten tauchen die Männchen als Figuren auf. Das Wort »Heinzelmännchen« nennt man noch heute für unsichtbare Helfer.",
+    "think_about_it": "Geht es in der Geschichte um Neugier, um Dankbarkeit oder um Faulheit? Begründe deine Meinung."
+   },
+   "en": {
+    "summary": "The Heinzelmännchen are small, helpful house spirits from a legend of Cologne. They did the townspeople's work at night.",
+    "origin_and_history": "The Cologne teacher Ernst Weyden wrote down the earliest known version in 1826. Thomas Keightley translated it into English in 1828. It became famous through August Kopisch's poem of 1836. Where the story came from before that is not known.",
+    "stories_and_traits": "Because the Heinzelmännchen finished everything overnight, the people of Cologne could take life easy during the day. A tailor's curious wife wanted to see the helpers and scattered peas on the stairs. The little men slipped, grew angry and vanished for good. Since then people have had to do their own work. The legend is traditionally told at Christmastime.",
+    "today": "In Cologne, the Heinzelmännchen fountain at Am Hof, built between 1897 and 1900, shows the story. Christmas markets in Cologne feature figures of the little helpers. In German, people still use the word for an unseen helper.",
+    "think_about_it": "Is the story about curiosity, gratitude or laziness? Give reasons."
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Heinzelm%C3%A4nnchen"
+  ],
+  "korrekturen": "Entwurf im Kern bestätigt. Erbsen sind laut Wikipedia die Version der bekannten Ballade; Brunnen 1897–1900 gebaut. Frühere Herkunft der Sage ist unbekannt (nur 1826 belegt).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer schrieb die Sage von den Heinzelmännchen 1826 als Erster auf?",
+     "en": "Who was the first to write down the Heinzelmännchen legend in 1826?"
+    },
+    "antworten": {
+     "de": [
+      "Der Kölner Lehrer Ernst Weyden",
+      "Der Dichter August Kopisch",
+      "Ein Schneider aus Eilenburg"
+     ],
+     "en": [
+      "The Cologne teacher Ernst Weyden",
+      "The poet August Kopisch",
+      "A tailor from Eilenburg"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was streute die Frau des Schneiders aus, um die Heinzelmännchen zu sehen?",
+     "en": "What did the tailor's wife scatter to get a look at the Heinzelmännchen?"
+    },
+    "antworten": {
+     "de": [
+      "Erbsen",
+      "Mehl",
+      "Sand"
+     ],
+     "en": [
+      "Peas",
+      "Flour",
+      "Sand"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Früher, so sagt man, war morgens alles fertig, und niemand wusste wie. Dann wollte eine Frau es genau wissen.",
+   "en": "They say that once everything was finished by morning and nobody knew how. Then a woman wanted to know exactly."
+  },
+  "gruss": {
+   "de": "Pst! Nicht so laut, ich bin gerade mitten in der Arbeit.",
+   "en": "Psst! Not so loud, I'm right in the middle of my work."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "brei",
+   "bitte": {
+    "de": "Wir arbeiten die ganze Nacht und haben Hunger. Hast du eine Schüssel Brei für uns?",
+    "en": "We work all night and we are hungry. Do you have a bowl of porridge for us?"
+   },
+   "dank": {
+    "de": "Wunderbar! Dafür räumen wir leise hinter dir auf, ganz ohne Erbsen.",
+    "en": "Wonderful! In return we'll quietly tidy up behind you, no peas needed."
+   }
+  },
+  "gespraech": null
+ },
+ "wechselbalg": {
+  "name": {
+   "de": "Wechselbalg",
+   "en": "Changeling"
+  },
+  "hintergrund": {
+   "de": "Ein Kind, das in der Sage heimlich gegen ein Menschenkind getauscht wurde.",
+   "en": "A child who, in the legends, was secretly swapped for a human baby."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Wechselbalg ist in europäischen Sagen ein Wesen, das gegen ein Menschenkind ausgetauscht wurde. Man dachte, Feen, Zwerge oder andere Wesen hätten das echte Kind geraubt.",
+    "origin_and_history": "In Deutschland hieß es auch Wechselkind, Kielkopf oder Dickkopf. Als Täter galten Teufel, Zwerge, Wassergeister oder die Roggenmuhme. Manchmal soll statt eines Wesens nur ein Holzklotz zurückgeblieben sein.",
+    "stories_and_traits": "Ein Wechselbalg sollte kränklich sein, nicht richtig wachsen und seltsam aussehen. Es sollte auch ungewöhnlich schlau sein, wenn es sich unbeobachtet glaubte. Um es zu entlarven, kochte man Wasser in Eierschalen, damit es zu sprechen beginnt. Traurigerweise wurden Kinder, die man für Wechselbälger hielt, früher oft schlecht behandelt.",
+    "today": "Heute sehen Forschende in den Geschichten den Versuch, Krankheiten und Behinderungen zu erklären. Der englische Begriff »oaf« geht auf ein altes Wort für Wechselbalg zurück. Manche Menschen, die sich anders fühlen, erkennen sich in der Figur wieder.",
+    "think_about_it": "Warum suchen Menschen nach Erklärungen, wenn sie etwas nicht verstehen, und was kann dabei schiefgehen?"
+   },
+   "en": {
+    "summary": "In European legends, a changeling is a being that was swapped for a human child. People thought fairies, dwarfs or other beings had stolen the real child.",
+    "origin_and_history": "In Germany it was also called Wechselkind, Kielkopf or Dickkopf. The blamed culprits included the devil, dwarfs, water spirits and the Rye Aunt (Roggenmuhme). Sometimes only a wooden log was said to be left behind.",
+    "stories_and_traits": "A changeling was said to look sickly, grow poorly and have odd features. It was also said to be unusually clever when it thought nobody was watching. To expose it, people brewed water in eggshells, hoping to make it speak. Sadly, children suspected of being changelings were often treated badly in the past.",
+    "today": "Today, scholars see the stories as an attempt to explain illness and disability. The English word 'oaf' comes from an old word for changeling. Some people who feel different recognise themselves in the figure.",
+    "think_about_it": "Why do people look for explanations when they do not understand something, and what can go wrong?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Changeling"
+  ],
+  "korrekturen": "Entwurf »Fee oder Dämon tauscht Baby« bestätigt, ergänzt um deutsche Namen und Täter (Teufel, Zwerge, Wassergeister, Roggenmuhme). Gewaltvolle Prüfmethoden bewusst weggelassen.",
+  "fsk": 12,
+  "fsk_grund": "Es geht (ohne Details) darum, dass kranke Kinder früher zu Unrecht verdächtigt und schlecht behandelt wurden.",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie nannte man Wechselbälger in Deutschland noch?",
+     "en": "What else were changelings called in Germany?"
+    },
+    "antworten": {
+     "de": [
+      "Kielkopf oder Dickkopf",
+      "Nachtkopf oder Spitzohr",
+      "Moosmann oder Ruhekind"
+     ],
+     "en": [
+      "Kielkopf or Dickkopf",
+      "Nachtkopf or Spitzohr",
+      "Moosmann or Ruhekind"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was vermuten Forschende heute hinter den Wechselbalg-Geschichten?",
+     "en": "What do scholars suspect behind the changeling stories today?"
+    },
+    "antworten": {
+     "de": [
+      "Ein Versuch, Krankheiten und Behinderungen zu erklären",
+      "Ein Brauch zum Neujahrsfest",
+      "Eine Anleitung zum Brotbacken"
+     ],
+     "en": [
+      "An attempt to explain illness and disability",
+      "A custom for the new year festival",
+      "A guide to baking bread"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Manche Eltern sagten früher: Über Nacht war ihr Kind plötzlich ganz anders.",
+   "en": "Some parents used to say that overnight their child had suddenly become quite different."
+  },
+  "gruss": {
+   "de": "Na, wer bin ich wohl? Rate mal, ich bin gut im Verwechseln.",
+   "en": "Well, who am I, do you think? Guess, I'm good at swapping things around."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was hat Zähne, kann aber nicht beißen?",
+    "en": "What has teeth but cannot bite?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Kamm",
+     "Ein Löffel",
+     "Ein Kissen"
+    ],
+    "en": [
+     "A comb",
+     "A spoon",
+     "A pillow"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Ein Kamm, schön gerade gezogen.",
+    "en": "Correct! A comb, nicely straight."
+   },
+   "falsch": {
+    "de": "Nein, nein. Ein Kamm hat Zähne, die nicht beißen. Vertausch das nicht!",
+    "en": "No, no. A comb has teeth that don't bite. Don't mix that up!"
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "haltija": {
+  "name": {
+   "de": "Haltija",
+   "en": "Haltija"
+  },
+  "hintergrund": {
+   "de": "Finnischer Hüter eines Ortes: eines Hauses, eines Sees oder eines Waldes.",
+   "en": "A Finnish guardian of a place: a home, a lake or a forest."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Haltija ist in der finnischen Mythologie ein Schutzgeist. Er wohnt in einer unsichtbaren Welt, kann sich Menschen aber zeigen.",
+    "origin_and_history": "Das Wort heißt im heutigen Finnisch Besitzer oder Inhaber. Es kommt vielleicht von einem alten Wort für »halten« oder vom Verb »hallita«, herrschen. Der Forscher Risto Pulkkinen unterschied Götter, die über etwas Großes herrschen, von Haltijas, die ein kleines Gebiet wie einen einzelnen See betreuen.",
+    "stories_and_traits": "Es gab Haltijas für Haus, Hof, Sauna, Mühle, Wald und Wasser. Ein Waldhaltija konnte helfen oder strafen, je nachdem, wie man mit dem Wald umging. Wer ein neues Grundstück bezog, brachte dem Haltija Gaben wie Brot, Wasser oder Münzen. Auch eine gut behandelte Stallkatze sollte den Haltija des Stalls freuen.",
+    "today": "Als Wort für Besitzer wird »haltija« in Finnland noch immer benutzt. In Märchen und Fantasy steht der Name für Fabelwesen. Seit 2013 gelten die Schreibweisen »haltija« und »haltia« als gleich richtig.",
+    "think_about_it": "Wie würdest du dich verhalten, wenn jeder Ort einen unsichtbaren Hüter hätte?"
+   },
+   "en": {
+    "summary": "A haltija is a guardian spirit in Finnish mythology. It lives in an unseen world but can show itself to humans.",
+    "origin_and_history": "In modern Finnish the word means owner or holder. It may come from an old word for 'hold' or from the verb 'hallita', to rule. The researcher Risto Pulkkinen distinguished gods, who rule over something large, from haltijas, who look after a small area such as a single lake.",
+    "stories_and_traits": "There were haltijas for the house, farm, sauna, mill, forest and water. A forest haltija could help or punish, depending on how people treated the forest. People moving onto a new plot brought gifts such as bread, water or coins. A well-treated barn cat was also said to please the barn's haltija.",
+    "today": "In Finland the word 'haltija' is still used for an owner. In fairy tales and fantasy it names magical beings. Since 2013 the spellings 'haltija' and 'haltia' have both counted as correct.",
+    "think_about_it": "How would you behave if every place had an unseen guardian?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Haltija"
+  ],
+  "korrekturen": "Herkunft des Wortes ist unsicher: »hallita« (herrschen) ist eine von mehreren Deutungen, auch alte Wurzel »halten« oder baltische Herkunft werden genannt. Haltijas gelten nicht nur für Häuser, sondern auch für Wald, Wasser und Personen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bringt man dem Haltija, wenn man ein neues Grundstück bezieht?",
+     "en": "What did people bring to a haltija when moving onto a new plot?"
+    },
+    "antworten": {
+     "de": [
+      "Gaben wie Brot, Wasser oder Münzen",
+      "Eine Maske aus Birkenrinde",
+      "Ein Lied von zehn Strophen"
+     ],
+     "en": [
+      "Gifts such as bread, water or coins",
+      "A mask of birch bark",
+      "A song of ten verses"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was bedeutet das Wort »haltija« im heutigen Finnisch?",
+     "en": "What does the word 'haltija' mean in modern Finnish?"
+    },
+    "antworten": {
+     "de": [
+      "Besitzer oder Inhaber",
+      "Wanderer",
+      "Winterkälte"
+     ],
+     "en": [
+      "Owner or holder",
+      "Wanderer",
+      "Winter cold"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Norden heißt es, jedes Haus und jeder See habe einen stillen Hüter.",
+   "en": "In the north they say every house and every lake has a quiet guardian."
+  },
+  "gruss": {
+   "de": "Ich wache hier schon lange. Du bist willkommen, wenn du höflich bist.",
+   "en": "I have watched over this place for a long time. You are welcome if you are polite."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "brot",
+   "bitte": {
+    "de": "Wer ein neues Zuhause bezieht, bringt mir ein Stück Brot. Hast du eins für mich?",
+    "en": "Whoever moves into a new home brings me a piece of bread. Do you have one for me?"
+   },
+   "dank": {
+    "de": "Danke dir. Dieses Haus bleibt unter meinem Schutz.",
+    "en": "Thank you. This house stays under my protection."
+   }
+  },
+  "gespraech": null
+ },
+ "kurent": {
+  "name": {
+   "de": "Kurent",
+   "en": "Kurent"
+  },
+  "hintergrund": {
+   "de": "Slowenische Maskenfigur im Schaffell, die mit Glocken den Winter vertreiben soll.",
+   "en": "Slovenian masked figure in sheepskin whose bells are said to chase winter away."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Kurent (auch Korant) ist eine slowenische Maskenfigur im Schaffell. Er ist die Hauptfigur des Faschingsfestes Kurentovanje in Ptuj.",
+    "origin_and_history": "Woher die Figur kommt, ist unklar. Das slowenische Kulturministerium nennt den Ursprung dunkel; vielleicht gibt es Verbindungen zu älteren slawischen, keltischen oder illyrischen Bräuchen. Der Name könnte »Bote« oder »Läufer« bedeuten. Die Behauptung, Kurent sei ein slawischer Gott der Lust gewesen, stimmt laut Wikipedia nicht.",
+    "stories_and_traits": "Ein Kurent trägt ein dickes Schaffell, eine Maske mit langer roter Zunge, eine hohe Mütze mit Bändern und eine Kette mit großen Glocken. Mit einem Holzstock, in dem Igelfelle stecken, läuft er von Haus zu Haus. Man sagt, der Lärm vertreibe den Winter, und die Besuche gelten als Glücksbringer für das Frühjahr. Früher durften nur unverheiratete Männer die Tracht tragen.",
+    "today": "Das Kurentovanje in Ptuj wurde 1960 zum ersten Mal organisiert und dauert heute rund elf Tage. Seit 2017 steht der Hausbesuch der Kurenten auf der UNESCO-Liste des immateriellen Kulturerbes. Heute machen auch Frauen, Kinder und verheiratete Männer mit.",
+    "think_about_it": "Warum machen Menschen so viel Lärm, wenn sie den Winter vertreiben wollen? Was gefällt dir an Bräuchen, die jedes Jahr wiederkehren?"
+   },
+   "en": {
+    "summary": "The Kurent (also Korant) is a Slovenian masked figure in sheepskin. It is the main figure of the Kurentovanje carnival in Ptuj.",
+    "origin_and_history": "Where the figure comes from is unclear. The Slovenian Ministry of Culture calls the origin obscure, perhaps linked to older Slavic, Celtic or Illyrian customs. The name may mean 'messenger' or 'runner'. The claim that Kurent was a Slavic god of pleasure is wrong, according to Wikipedia.",
+    "stories_and_traits": "A Kurent wears a thick sheepskin, a mask with a long red tongue, a tall hat with ribbons and a chain of large bells. With a wooden club studded with hedgehog skins, it goes from house to house. People say the noise chases away winter, and the visits are thought to bring luck for spring. In the past only unmarried men could wear the costume.",
+    "today": "The Kurentovanje in Ptuj was first organised in 1960 and now lasts about eleven days. Since 2017 the Kurents' door-to-door rounds have been on the UNESCO list of intangible cultural heritage. Today women, children and married men also take part.",
+    "think_about_it": "Why do people make so much noise when they want to chase winter away? What do you like about customs that return every year?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Kurentovanje"
+  ],
+  "korrekturen": "Entwurf bestätigt, UNESCO 2017 bestätigt. Der Ursprung ist laut Ministerium unklar; »Lärm vertreibt den Winter« ist die überlieferte Deutung, kein belegtes Ritual. Es ist eine Maskenfigur der Menschen, kein Wesen im engeren Sinn.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wann kam der Hausbesuch der Kurenten auf die UNESCO-Liste?",
+     "en": "When were the Kurents' door-to-door rounds added to the UNESCO list?"
+    },
+    "antworten": {
+     "de": [
+      "2017",
+      "1960",
+      "1899"
+     ],
+     "en": [
+      "2017",
+      "1960",
+      "1899"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was steckt im Holzstock, den der Kurent trägt?",
+     "en": "What is attached to the wooden club the Kurent carries?"
+    },
+    "antworten": {
+     "de": [
+      "Igelfelle",
+      "Eichenblätter",
+      "Glasperlen"
+     ],
+     "en": [
+      "Hedgehog skins",
+      "Oak leaves",
+      "Glass beads"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wenn im Winter laut Glocken durchs Dorf rasseln, heißt es, der Frühling sei nicht mehr weit.",
+   "en": "When loud bells jangle through the village in winter, they say spring is not far off."
+  },
+  "gruss": {
+   "de": "Klingeling! Macht Platz, der Winter muss weichen!",
+   "en": "Ding-a-ling! Make way, winter has to go!"
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "glocke",
+   "bitte": {
+    "de": "Eine meiner Glocken ist verstummt. Hast du eine Glocke für mich, damit der Winter mich hört?",
+    "en": "One of my bells has gone silent. Do you have a bell for me, so winter can hear me?"
+   },
+   "dank": {
+    "de": "Hört ihr das? Jetzt klingt es wieder! Der Frühling dankt dir.",
+    "en": "Can you hear that? It rings again! Spring thanks you."
+   }
+  },
+  "gespraech": null
+ },
+ "kallikantzaroi": {
+  "name": {
+   "de": "Kallikantzaroi",
+   "en": "Kallikantzaroi"
+  },
+  "hintergrund": {
+   "de": "Wichte aus Griechenland und vom Balkan, die in den zwölf Weihnachtstagen Unfug treiben.",
+   "en": "Goblins from Greece and the Balkans who make mischief in the twelve days of Christmas."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Kallikantzaroi sind schelmische Wichte der griechischen Volkssage. Verwandte Gestalten gibt es auch in Bulgarien, Serbien, Albanien und der Türkei.",
+    "origin_and_history": "Woher der Name kommt, ist umstritten. Vorgeschlagen werden unter anderem das Wort für »Zentaur« und ein türkischer Ausdruck. Manche Forschende sehen eine Verbindung zu alten Umzügen mit Masken zur Winterzeit.",
+    "stories_and_traits": "Das ganze Jahr sollen sie unter der Erde am Weltenbaum sägen. Zwischen Weihnachten und dem 6. Januar kommen sie nach oben, steigen durch den Schornstein und stellen Unsinn an: Sie verderben Essen, zerbrechen Möbel und essen den Weihnachtsbraten. Man schützt sich mit einem Feuer, das die ganze Nacht brennt, mit Salz oder alten Schuhen im Feuer oder einem Sieb, denn ein Kallikantzaros bleibt beim Löcherzählen hängen. Am 6. Januar müssen sie zurück und finden den Baum wieder geheilt.",
+    "today": "Auf Zypern streut man am letzten Tag der Festzeit Pfannkuchen auf die Dächer. Das Fest am 6. Januar mit dem Segnen des Wassers soll sie vertreiben. Heute erzählt man die Geschichten vor allem als Weihnachtsgrusel.",
+    "think_about_it": "Warum erfinden Menschen Geschichten über die dunkelste Zeit des Jahres?"
+   },
+   "en": {
+    "summary": "The Kallikantzaroi are mischievous goblins of Greek folklore. Related figures exist in Bulgaria, Serbia, Albania and Turkey.",
+    "origin_and_history": "Where the name comes from is disputed. Suggestions include the word for 'centaur' and a Turkish expression. Some researchers see a link to old masked winter processions.",
+    "stories_and_traits": "All year they are said to saw at the world tree underground. Between Christmas and 6 January they come up, climb down chimneys and make trouble: they spoil food, break furniture and eat the Christmas roast. People protect themselves with a fire that burns all night, salt or old shoes thrown into the fire, or a sieve, because a Kallikantzaros gets stuck counting the holes. On 6 January they must return and find the tree healed again.",
+    "today": "On Cyprus, pancakes are scattered on rooftops on the last day of the season. The blessing of the waters on 6 January is said to drive them away. Today the stories are mostly told as Christmas spookiness.",
+    "think_about_it": "Why do people invent stories about the darkest time of the year?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Kallikantzaros"
+  ],
+  "korrekturen": "Entwurf bestätigt (zwölf Tage bis Epiphanias, Wasserweihe). Schreibung ist unterschiedlich (Kallikantzaros/-oi); Aussehen ist je nach Region verschieden, daher nicht festgelegt. Anstößige Details bewusst weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was tun die Kallikantzaroi laut Sage das ganze Jahr unter der Erde?",
+     "en": "According to the legend, what do the Kallikantzaroi do underground all year?"
+    },
+    "antworten": {
+     "de": [
+      "Sie sägen am Baum, der die Erde trägt",
+      "Sie backen Brot für den Winter",
+      "Sie spinnen Wolle"
+     ],
+     "en": [
+      "They saw at the tree that holds up the earth",
+      "They bake bread for winter",
+      "They spin wool"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie kann man sich mit einem Sieb schützen?",
+     "en": "How can a sieve protect you?"
+    },
+    "antworten": {
+     "de": [
+      "Der Wicht bleibt beim Zählen der Löcher hängen",
+      "Er fällt hindurch",
+      "Er hat Angst vor dem Klang"
+     ],
+     "en": [
+      "The goblin gets stuck counting the holes",
+      "He falls through it",
+      "He is afraid of the sound"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Zwischen Weihnachten und dem Dreikönigstag, sagt man, soll man das Feuer nie ausgehen lassen.",
+   "en": "Between Christmas and Epiphany, they say, you should never let the fire go out."
+  },
+  "gruss": {
+   "de": "Hihi! Der Schornstein war eng, aber jetzt bin ich da!",
+   "en": "Hehe! The chimney was narrow, but now I'm here!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "shtriga": {
+  "name": {
+   "de": "Shtriga",
+   "en": "Shtriga"
+  },
+  "hintergrund": {
+   "de": "Eine Hexe aus der albanischen Sage, die nachts Säuglingen schaden soll.",
+   "en": "A witch from Albanian folklore who is said to harm babies at night."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Shtriga (albanisch »shtrigë«) ist eine Hexe aus der albanischen Volkssage. Sie soll nachts kleinen Kindern schaden. Im Alltag nennt man auch eine boshafte alte Frau so.",
+    "origin_and_history": "Das Wort kommt vom lateinischen »strīga« (Unglücksgeist, Hexe). Verwandte Wörter gibt es im Italienischen, Rumänischen und Polnischen. Im Norden Albaniens glaubte man, eine Frau werde erst zur Hexe, oft aus Neid oder Kinderlosigkeit.",
+    "stories_and_traits": "Man stellte sie sich als alte oder mittelalte Frau mit hellen Augen vor. Sie soll sich in ein fliegendes Insekt wie eine Motte oder Biene verwandeln können. Nur die Shtriga selbst kann ein Kind heilen, dem sie geschadet hat. Zum Schutz benutzte man Knoblauch, Salz im Feuer oder Segenssprüche für Neugeborene.",
+    "today": "Die Shtriga taucht in albanischen Märchen und in modernen Serien und Spielen auf. Die Geschichten zeigen, wie früher die Angst um kranke Säuglinge erklärt wurde.",
+    "think_about_it": "Warum suchten Familien früher jemanden, dem sie die Schuld geben konnten, wenn ein Baby krank wurde?"
+   },
+   "en": {
+    "summary": "The shtriga (Albanian 'shtrigë') is a witch of Albanian folklore. She is said to harm small children at night. In everyday speech the word can also mean a spiteful old woman.",
+    "origin_and_history": "The word comes from Latin 'strīga' (evil spirit, witch). Related words exist in Italian, Romanian and Polish. In northern Albania people believed a woman became a witch rather than being born one, often out of envy or childlessness.",
+    "stories_and_traits": "She was imagined as an old or middle-aged woman with pale eyes. She was said to turn into a flying insect such as a moth or a bee. Only the shtriga herself can cure a child she has harmed. For protection people used garlic, salt thrown into the fire, or blessings for newborns.",
+    "today": "The shtriga appears in Albanian tales and in modern shows and games. The stories show how people once explained their fear for sick babies.",
+    "think_about_it": "Why did families in the past look for someone to blame when a baby fell ill?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Shtriga"
+  ],
+  "korrekturen": "Entwurf »Hexe, die Säuglinge aussaugt« abgemildert: Wikipedia beschreibt sie als vampirische Hexe, die Säuglinge nachts schädigt; »verletzbar durch bestimmte Zauber« ist nicht belegt, belegt sind Schutzmittel (Salz, Knoblauch, Segen). Kategorie »Witch-Vampire« nicht übernommen.",
+  "fsk": 12,
+  "fsk_grund": "Es geht um die Angst vor Schaden an Säuglingen.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Von welchem lateinischen Wort stammt »Shtriga« ab?",
+     "en": "From which Latin word does 'shtriga' come?"
+    },
+    "antworten": {
+     "de": [
+      "strīga (Unglücksgeist, Hexe)",
+      "stella (Stern)",
+      "strata (Straße)"
+     ],
+     "en": [
+      "strīga (evil spirit, witch)",
+      "stella (star)",
+      "strata (road)"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "In welches Tier kann sich die Shtriga laut Sage verwandeln?",
+     "en": "Into which animal can the shtriga change, according to legend?"
+    },
+    "antworten": {
+     "de": [
+      "In ein fliegendes Insekt wie eine Motte",
+      "In einen Wolf",
+      "In eine Schlange"
+     ],
+     "en": [
+      "Into a flying insect such as a moth",
+      "Into a wolf",
+      "Into a snake"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Manche Mütter in den Bergen salzen die Kinderwiege, wenn nachts etwas flattert.",
+   "en": "Some mothers in the mountains sprinkle salt on the cradle when something flutters at night."
+  },
+  "gruss": {
+   "de": "Flatter, flatter... Du hast mich bemerkt, wie schade.",
+   "en": "Flutter, flutter... You noticed me, what a pity."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "knecht-ruprecht": {
+  "name": {
+   "de": "Knecht Ruprecht",
+   "en": "Knecht Ruprecht"
+  },
+  "hintergrund": {
+   "de": "Dunkler Begleiter des Nikolaus mit Rute und Sack, der prüft, ob Kinder brav waren.",
+   "en": "Dark companion of St. Nicholas with a switch and sack who checks whether children were good."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Knecht Ruprecht ist ein Begleiter des heiligen Nikolaus in der deutschen Volkstradition. Er kommt vor allem in Deutschland, Österreich und der Schweiz vor.",
+    "origin_and_history": "Zum ersten Mal wird er im 17. Jahrhundert erwähnt, in einem Weihnachtsumzug in Nürnberg. »Ruprecht« war auch ein Name für den Teufel, und Jacob Grimm verband ihn mit dem Hausgeist Kobold. Die Geschichten über seine Herkunft sind verschieden: Mal ist er ein Knecht, mal ein Findelkind, das der Nikolaus aufzog.",
+    "stories_and_traits": "Meist trägt er eine dunkle Kutte mit spitzer Kapuze, einen langen Stab und einen Sack mit Asche. Der Nikolaus belohnt brave Kinder. Ruprecht fragt, ob die Kinder beten können: Wer es kann, bekommt Obst, Nüsse und Lebkuchen, wer nicht, bekommt Asche oder eine Rute. In der Schweiz heißt er Schmutzli, in Mecklenburg Rû Clås.",
+    "today": "Robert Schumann nannte 1848 ein Klavierstück im »Album für die Jugend« nach ihm, und Theodor Storm schrieb 1862 ein Gedicht über ihn. Außerhalb Deutschlands ist er kaum bekannt. Heute wirkt er eher als lustiger Nikolausbegleiter als als Schreckgestalt.",
+    "think_about_it": "Sind Belohnung und Drohung eine gute Art, Kinder zu erziehen? Was wäre eine Alternative?"
+   },
+   "en": {
+    "summary": "Knecht Ruprecht is a companion of Saint Nicholas in German folk tradition. He is found mainly in Germany, Austria and Switzerland.",
+    "origin_and_history": "He is first mentioned in the 17th century, in a Christmas procession in Nuremberg. 'Ruprecht' was also a name for the devil, and Jacob Grimm linked him to the household sprite, the kobold. Stories of his origin differ: sometimes he is a farmhand, sometimes a foundling raised by Saint Nicholas.",
+    "stories_and_traits": "He usually wears a dark robe with a pointed hood, a long staff and a bag of ashes. Saint Nicholas rewards good children. Ruprecht asks whether the children can pray: those who can get fruit, nuts and gingerbread, those who cannot get ashes or a switch. In Switzerland he is called Schmutzli, in Mecklenburg Rû Clås.",
+    "today": "In 1848 Robert Schumann named a piece in his 'Album for the Young' after him, and Theodor Storm wrote a poem about him in 1862. Outside Germany he is almost unknown. Today he seems more like a funny helper of St. Nicholas than a frightening figure.",
+    "think_about_it": "Are rewards and threats a good way to bring up children? What would be an alternative?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Knecht_Ruprecht"
+  ],
+  "korrekturen": "Entwurf »Gegenstück zu Krampus und Schwarzem Peter« nur grob bestätigt (regionale Entsprechungen wie Schmutzli, Rû Clås; Krampus tritt in Alpendörfern neben ihm auf). Sack enthält laut Quelle meist Asche; Rute teils im Schuh versteckt. Erste Erwähnung 17. Jahrhundert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wo wird Knecht Ruprecht zum ersten Mal erwähnt?",
+     "en": "Where is Knecht Ruprecht first mentioned?"
+    },
+    "antworten": {
+     "de": [
+      "In einem Weihnachtsumzug in Nürnberg im 17. Jahrhundert",
+      "In einem Kölner Märchenbuch von 1826",
+      "In einem Lied aus dem Mittelalter"
+     ],
+     "en": [
+      "In a Christmas procession in Nuremberg in the 17th century",
+      "In a Cologne fairy tale book of 1826",
+      "In a song from the Middle Ages"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie heißt Knecht Ruprecht in der Schweiz?",
+     "en": "What is Knecht Ruprecht called in Switzerland?"
+    },
+    "antworten": {
+     "de": [
+      "Schmutzli",
+      "Rû Clås",
+      "Bullerclås"
+     ],
+     "en": [
+      "Schmutzli",
+      "Rû Clås",
+      "Bullerclås"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Nikolausabend, so sagt man, geht jemand mit einem Sack durchs Dorf und fragt die Kinder nach einem Gebet.",
+   "en": "On St. Nicholas Eve, they say, somebody walks through the village with a sack and asks the children for a prayer."
+  },
+  "gruss": {
+   "de": "Hohoho, noch einer? Dann wollen wir mal sehen, ob du auch klug bist.",
+   "en": "Hohoho, another one? Then let's see whether you are clever too."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr du davon nimmst, desto mehr lässt du zurück. Was ist es?",
+    "en": "The more of them you take, the more you leave behind. What are they?"
+   },
+   "antworten": {
+    "de": [
+     "Schritte",
+     "Äpfel",
+     "Nüsse"
+    ],
+    "en": [
+     "Footsteps",
+     "Apples",
+     "Nuts"
+    ]
+   },
+   "geloest": {
+    "de": "Genau, Schritte im Schnee! Du hast eine gute Spur gelegt.",
+    "en": "Exactly, footsteps in the snow! You left a good trail."
+   },
+   "falsch": {
+    "de": "Nein. Schau auf den Schnee hinter dir: Da sind es Schritte.",
+    "en": "No. Look at the snow behind you: those are footsteps."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "dvorovoi": {
+  "name": {
+   "de": "Dvorovoi",
+   "en": "Dvorovoi"
+  },
+  "hintergrund": {
+   "de": "Hofgeist der slawischen Sagen, der über Stall und Hof wacht und nicht immer freundlich ist.",
+   "en": "Yard spirit of Slavic folklore who watches over barn and yard and is not always friendly."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Dvorovoi (auch Dvorovoy) ist ein Geist des Hofes in der slawischen Volkssage. Er gehört zu Hof, Viehstall und Pferdestall.",
+    "origin_and_history": "Er ist eng mit dem Hausgeist Domovoi verwandt, gilt aber als weniger freundlich. Die Quelle nennt kaum Genaues darüber, woher der Glaube kommt; er stammt aus russischen und slawischen Sammlungen von Volksglauben.",
+    "stories_and_traits": "Der Dvorovoi gilt als gefährlich für das Vieh, besonders für Tiere mit hellem Fell. Er soll manche Tiere bevorzugen und anderen schaden. Wie die Menschen ihn besänftigten, steht in dieser Quelle nicht.",
+    "today": "Heute kennt man den Dvorovoi vor allem aus Büchern über slawische Mythen. In der Volkskunde zeigt er, wie sehr Bauern vom Glück ihrer Tiere abhingen.",
+    "think_about_it": "Wie könnte man früher erklärt haben, dass manche Tiere gesund blieben und andere nicht?"
+   },
+   "en": {
+    "summary": "The dvorovoi (also dvorovoy) is a spirit of the yard in Slavic folklore. It belongs to the farmyard, cattle shed and stable.",
+    "origin_and_history": "It is closely related to the house spirit domovoi but is considered less friendly. The source says little about where the belief comes from; it appears in Russian and Slavic collections of folk belief.",
+    "stories_and_traits": "The dvorovoi is considered dangerous to livestock, especially animals with white fur. It is said to favour some animals and harm others. How people soothed it is not stated in this source.",
+    "today": "Today the dvorovoi is mostly known from books about Slavic myths. For folklorists it shows how much farmers depended on the luck of their animals.",
+    "think_about_it": "How might people in the past have explained why some animals stayed healthy and others did not?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Dvorovoi"
+  ],
+  "korrekturen": "Entwurf »bevorzugt manche Tiere, quält andere« nur teilweise belegt: Wikipedia nennt nur Gefährlichkeit fürs Vieh (besonders weißes) und die Nähe zum Domovoi. Wie man ihn besänftigte, blieb ungeprüft. Bedeutung »Glück und Tierwohl« ist Deutung, kein Beleg.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Mit welchem Geist ist der Dvorovoi eng verwandt?",
+     "en": "Which spirit is the dvorovoi closely related to?"
+    },
+    "antworten": {
+     "de": [
+      "Mit dem Hausgeist Domovoi",
+      "Mit dem Waldgeist Leschi",
+      "Mit der Meerjungfrau Rusalka"
+     ],
+     "en": [
+      "The house spirit domovoi",
+      "The forest spirit leshy",
+      "The mermaid rusalka"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Für welche Tiere gilt der Dvorovoi besonders als gefährlich?",
+     "en": "For which animals is the dvorovoi considered especially dangerous?"
+    },
+    "antworten": {
+     "de": [
+      "Für Tiere mit hellem Fell",
+      "Für Tiere mit Hörnern",
+      "Für Tiere, die nachts schlafen"
+     ],
+     "en": [
+      "Animals with white fur",
+      "Animals with horns",
+      "Animals that sleep at night"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Manche Bauern sagen, ihr weißes Kalb sei im Stall nie sicher gewesen.",
+   "en": "Some farmers say their white calf was never safe in the barn."
+  },
+  "gruss": {
+   "de": "Das ist mein Hof, mein Stall. Was willst du hier?",
+   "en": "This is my yard, my barn. What do you want here?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich bin immer vor dir, aber du kannst mich nie sehen. Was bin ich?",
+    "en": "I am always ahead of you, but you can never see me. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Die Zukunft",
+     "Dein Schatten",
+     "Der Wind"
+    ],
+    "en": [
+     "The future",
+     "Your shadow",
+     "The wind"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, die Zukunft. Klug bist du, das gefällt mir.",
+    "en": "Right, the future. You are clever, I like that."
+   },
+   "falsch": {
+    "de": "Falsch. Deinen Schatten siehst du ja. Die Zukunft nicht.",
+    "en": "Wrong. You can see your shadow. The future you cannot."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "korn",
+   "bitte": {
+    "de": "Meine Tiere haben Hunger. Bring mir einen Sack Korn, dann bin ich dir wohlgesonnen.",
+    "en": "My animals are hungry. Bring me a sack of grain and I will be kind to you."
+   },
+   "dank": {
+    "de": "Gut gemacht. Meine Tiere werden dich in Ruhe lassen.",
+    "en": "Well done. My animals will leave you in peace."
+   }
+  },
+  "gespraech": null
+ },
+ "lamashtu": {
+  "name": {
+   "de": "Lamaštu",
+   "en": "Lamashtu"
+  },
+  "hintergrund": {
+   "de": "Löwenköpfige Dämonin des alten Mesopotamien, gegen die man Amulette trug.",
+   "en": "Lion-headed demoness of ancient Mesopotamia, against whom people wore amulets."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Lamaštu (Lamashtu) ist eine Dämonin aus der Mythologie Mesopotamiens, im Gebiet des heutigen Irak. Man machte sie für Fehlgeburten und den Tod kleiner Kinder verantwortlich.",
+    "origin_and_history": "Ihr Name steht schon in altassyrischen Texten. Ihr sumerischer Name ist Dimme. Die berühmtesten Amulette stammen aus der Zeit des neuassyrischen Reiches im 1. Jahrtausend v. Chr. Sie gilt als Tochter des Himmelsgottes Anu.",
+    "stories_and_traits": "In den Texten hat sie den Kopf einer Löwin und die Zähne eines Esels, manchmal Krallen und Flügel. Anders als viele Dämonen handelte sie auf eigene Faust und nicht im Auftrag der Götter. Gegen sie halfen Amulette, Beschwörungen und der Dämon Pazuzu, der sie auf Plaketten vertreibt. Auf späten Bildern hält sie Schlangen und steht auf einem Esel.",
+    "today": "Die Plaketten stehen in Museen, zum Beispiel im Louvre in Paris. Sie zeigen, wie die Menschen vor Tausenden Jahren versuchten, sich gegen Gefahren bei Geburt und Kindheit zu wehren. Heute verehrt sie niemand mehr.",
+    "think_about_it": "Warum benutzten Menschen früher Amulette, und was gibt uns heute Sicherheit?"
+   },
+   "en": {
+    "summary": "Lamashtu is a demoness from the mythology of Mesopotamia, in what is now Iraq. People blamed her for miscarriages and the deaths of small children.",
+    "origin_and_history": "Her name already appears in Old Assyrian texts. Her Sumerian name is Dimme. The best-known amulets date from the Neo-Assyrian period in the 1st millennium BCE. She is called a daughter of the sky god Anu.",
+    "stories_and_traits": "The texts describe her with a lion's head and a donkey's teeth, sometimes with talons and wings. Unlike many demons, she acted on her own and not on the gods' orders. Amulets, incantations and the demon Pazuzu, who drives her away on plaques, protected people from her. On late images she holds serpents and stands on a donkey.",
+    "today": "The plaques are in museums such as the Louvre in Paris. They show how people thousands of years ago tried to protect themselves from dangers of birth and childhood. Nobody worships her today.",
+    "think_about_it": "Why did people in the past use amulets, and what gives us a feeling of safety today?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Lamashtu"
+  ],
+  "korrekturen": "Entwurf bestätigt (Löwenkopf, Eselszähne, Pazuzu). Ergänzt: Tochter des Anu, handelte laut Ritualtexten ohne göttlichen Auftrag; Pazuzu steht nicht in ihren Ritualtexten, sondern auf Bildern. Nicht mehr verehrte Mythenfigur, daher Duell beibehalten. Anstößige Bilddetails weggelassen.",
+  "fsk": 12,
+  "fsk_grund": "Es geht um Fehlgeburten und den Tod kleiner Kinder (nicht bildhaft beschrieben).",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welche Zähne hat Lamaštu laut den Texten?",
+     "en": "What teeth does Lamashtu have according to the texts?"
+    },
+    "antworten": {
+     "de": [
+      "Die Zähne eines Esels",
+      "Die Zähne eines Wolfs",
+      "Die Zähne eines Krokodils"
+     ],
+     "en": [
+      "A donkey's teeth",
+      "A wolf's teeth",
+      "A crocodile's teeth"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welcher Dämon wurde als Beschützer gegen sie angerufen?",
+     "en": "Which demon was called on as a protector against her?"
+    },
+    "antworten": {
+     "de": [
+      "Pazuzu",
+      "Anu",
+      "Dimme"
+     ],
+     "en": [
+      "Pazuzu",
+      "Anu",
+      "Dimme"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In alten Tontafeln, heißt es, trugen Mütter kleine Amulette um den Hals, um sie fernzuhalten.",
+   "en": "On old clay tablets, they say, mothers wore small amulets to keep her away."
+  },
+  "gruss": {
+   "de": "Ich brauche keinen Befehl von den Göttern. Ich komme, wann ich will.",
+   "en": "I need no order from the gods. I come whenever I like."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "sanni-yakuma": {
+  "name": {
+   "de": "Sanni Yakuma",
+   "en": "Sanni Yakuma"
+  },
+  "hintergrund": {
+   "de": "Krankheitsdämonen aus einem singhalesischen Heilritual mit Masken und Tanz.",
+   "en": "Disease demons from a Sinhalese healing ritual with masks and dance."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Sanni Yakuma (auch Daha Ata Sanniya) ist ein traditionelles Heilritual der Singhalesen in Sri Lanka. In 18 Maskentänzen steht jeder Tanz für eine Krankheit.",
+    "origin_and_history": "Die Geschichte verbindet die 18 Dämonen mit der Zeit des Buddha. Eine Erzählung handelt von dem Dämon Kola Sanniya, den der Buddha zähmt. Wann das Ritual entstand, ist unklar; es könnte sehr alt sein.",
+    "stories_and_traits": "Man glaubt, Krankheiten kämen von Dämonen. Im Ritual treten sie nacheinander mit Masken auf, zuerst erschreckend und dann durch komische Szenen verspottet. Zum Schluss verspricht Kola Sanniya, Menschen nicht mehr zu schaden. Leiter ist der Yakadura, der den Kranken untersucht und das Ritual für die Nacht ansetzt. Beispiele sind Kana Sanniya für Blindheit und Amukku Sanniya für Bauchweh.",
+    "today": "Das Ritual wird noch aufgeführt, vor allem an der Südküste, heute eher als Kulturvorführung als zum Heilen. Es ist selten, weil es lang und teuer ist. Eine Auszeichnung wie UNESCO-Kulturerbe nennt die Quelle nicht.",
+    "think_about_it": "Wie kann Lachen helfen, Angst vor Krankheit zu verlieren?"
+   },
+   "en": {
+    "summary": "Sanni Yakuma (also Daha Ata Sanniya) is a traditional healing ritual of the Sinhalese in Sri Lanka. It consists of 18 masked dances, each standing for an illness.",
+    "origin_and_history": "The story links the 18 demons to the time of the Buddha. One tale is about the demon Kola Sanniya, whom the Buddha tames. When the ritual began is unclear; it may be very old.",
+    "stories_and_traits": "People believe that illness is caused by demons. In the ritual they appear one after another in masks, first frightening and then mocked in comic scenes. At the end Kola Sanniya promises to stop harming people. The leader is the yakadura, who examines the patient and schedules the ritual for the night. Examples are Kana Sanniya for blindness and Amukku Sanniya for stomach trouble.",
+    "today": "The ritual is still performed, mainly on the south coast, now more as a cultural show than as healing. It is rare because it is long and costly. The source mentions no honour such as UNESCO heritage status.",
+    "think_about_it": "How can laughter help to lose the fear of illness?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Sanni_Yakuma"
+  ],
+  "korrekturen": "Entwurf bestätigt (Maskentänze, 18 Krankheiten). Klarstellung: Sanni Yakuma ist der Name des Rituals; die Dämonen heißen »Sanni« und sind 18 (nicht ein einziger Dämon). Das Ritual wird heute noch gelebt, deshalb Begegnung von duel auf riddle geändert. Die UNESCO-Listung ist nicht belegt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie viele Maskentänze gehören zum Ritual Daha Ata Sanniya?",
+     "en": "How many masked dances belong to the Daha Ata Sanniya ritual?"
+    },
+    "antworten": {
+     "de": [
+      "Achtzehn",
+      "Sieben",
+      "Hundert"
+     ],
+     "en": [
+      "Eighteen",
+      "Seven",
+      "One hundred"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was verspricht der letzte Dämon Kola Sanniya am Ende?",
+     "en": "What does the last demon Kola Sanniya promise at the end?"
+    },
+    "antworten": {
+     "de": [
+      "Menschen nicht mehr zu schaden",
+      "Dem Buddha zu dienen und im Tempel zu leben",
+      "Ein Jahr lang zu schweigen"
+     ],
+     "en": [
+      "To stop harming people",
+      "To serve the Buddha and live in a temple",
+      "To stay silent for a year"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "An der Südküste, heißt es, tanzen manchmal Männer mit furchterregenden Masken die ganze Nacht, damit ein Kranker gesund wird.",
+   "en": "On the south coast, they say, men sometimes dance all night in fearsome masks so that a sick person gets well."
+  },
+  "gruss": {
+   "de": "Hu! Habe ich dich erschreckt? Dann lach ruhig, so soll es sein.",
+   "en": "Boo! Did I frighten you? Then go ahead and laugh, that is how it should be."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was kommt einmal in einer Minute vor, zweimal in einem Moment, aber nie in tausend Jahren?",
+    "en": "What comes once in a minute, twice in a moment, but never in a thousand years?"
+   },
+   "antworten": {
+    "de": [
+     "Der Buchstabe M",
+     "Der Buchstabe T",
+     "Die Zahl Eins"
+    ],
+    "en": [
+     "The letter M",
+     "The letter T",
+     "The number one"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, das M! Du hast genau hingeschaut.",
+    "en": "Right, the M! You looked closely."
+   },
+   "falsch": {
+    "de": "Nein. Zähl die Buchstaben in den Wörtern nach: Es ist das M.",
+    "en": "No. Count the letters in the words: it is the M."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "tsukumogami": {
+  "name": {
+   "de": "Tsukumogami",
+   "en": "Tsukumogami"
+  },
+  "hintergrund": {
+   "de": "Alltagsdinge wie Schirm oder Laterne, die nach langer Zeit zum Leben erwachen sollen.",
+   "en": "Everyday things such as umbrellas or lanterns that are said to come alive after a long time."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Tsukumogami sind in der japanischen Volkssage Gegenstände, die nach langer Zeit ein Eigenleben bekommen. Bekannt sind der Schirm Kasa-obake und die Papierlaterne Chōchin-obake.",
+    "origin_and_history": "Der Begriff geht auf das Wort »tsukumo« zurück und wurde mit der Zahl 99 verbunden. Eine Bilderrolle, das Tsukumogami Emaki, sagt, ein Werkzeug bekomme nach 100 Jahren einen Geist. Aus der Muromachi-Zeit stammen auch die Bilderrollen vom nächtlichen Umzug der hundert Dämonen (Hyakki Yagyō). Forschende halten die Zahlen für symbolisch: gemeint ist »sehr alt«.",
+    "stories_and_traits": "Meist sind die Tsukumogami harmlos und verspielt. Wer Dinge achtlos wegwirft, soll sie aber ärgern, sodass sie sich rächen. Deshalb räumte man zum Jahresende aus (susu-harai) und warf alte Sachen weg, bevor sie zum Geist werden konnten. Dahinter steht der Gedanke von »mottainai«: nichts verschwenden.",
+    "today": "Heute gelten fast alle Gegenstände mit Eigenleben als Tsukumogami. Sie tauchen in Comics, Filmen und Spielen auf. Die ursprünglichen buddhistischen Wurzeln sind weitgehend vergessen.",
+    "think_about_it": "Was bedeutet es, mit Dingen sorgsam umzugehen? Welcher Gegenstand bei dir zu Hause hätte viel zu erzählen?"
+   },
+   "en": {
+    "summary": "In Japanese folklore, tsukumogami are objects that come alive after a long time. Well known are the umbrella Kasa-obake and the paper lantern Chōchin-obake.",
+    "origin_and_history": "The term goes back to the word 'tsukumo' and became linked to the number 99. A picture scroll, the Tsukumogami Emaki, says a tool gains a spirit after 100 years. The picture scrolls of the night parade of a hundred demons (Hyakki Yagyō) also date from the Muromachi period. Scholars think the numbers are symbolic: they mean 'very old'.",
+    "stories_and_traits": "Usually tsukumogami are harmless and playful. But people who throw things away carelessly are said to annoy them, so that they take revenge. That is why people cleaned house at year's end (susu-harai) and discarded old things before they could turn into spirits. Behind this is the idea of 'mottainai': do not waste.",
+    "today": "Today almost any object with a life of its own is called a tsukumogami. They appear in comics, films and games. The original Buddhist roots are largely forgotten.",
+    "think_about_it": "What does it mean to treat things with care? Which object at home would have a lot to tell?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Tsukumogami"
+  ],
+  "korrekturen": "Entwurf »nach etwa hundert Jahren« bestätigt, aber laut Wikipedia sind die Zahlen (99/100) wohl symbolisch. »Rache« ist nur die eine Seite: meist harmlos und verspielt. Gedenkfeiern für Nadeln und Puppen und Details der Hyakki-Yagyō-Rollen (Entwurf) in diesem Text nicht geprüft und weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie wurde die Zahl 99 mit den Tsukumogami verbunden?",
+     "en": "How did the number 99 become linked to tsukumogami?"
+    },
+    "antworten": {
+     "de": [
+      "Über das Wort »tsukumo«, das als »alt« gelesen wurde",
+      "Weil sie 99 Beine haben",
+      "Weil sie nur am 99. Tag erscheinen"
+     ],
+     "en": [
+      "Through the word 'tsukumo', read as 'old'",
+      "Because they have 99 legs",
+      "Because they appear only on the 99th day"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was tat man zum Jahresende, damit Dinge nicht zu Tsukumogami werden?",
+     "en": "What did people do at year's end so objects would not become tsukumogami?"
+    },
+    "antworten": {
+     "de": [
+      "Alte Sachen wegwerfen (susu-harai)",
+      "Alle Laternen anzünden",
+      "Schirme bunt anmalen"
+     ],
+     "en": [
+      "Discard old things (susu-harai)",
+      "Light all the lanterns",
+      "Paint umbrellas in bright colours"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In alten Häusern, erzählt man, hüpft nachts manchmal ein Regenschirm auf einem Bein durch den Flur.",
+   "en": "In old houses, they say, an umbrella sometimes hops down the hall on one leg at night."
+  },
+  "gruss": {
+   "de": "Hallo! Ich bin schon ewig hier und niemand hat mich je gefragt, wie es mir geht.",
+   "en": "Hello! I've been here forever and nobody ever asked how I am."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe einen Hals, aber keinen Kopf, und einen Bauch, aber keine Beine. Was bin ich?",
+    "en": "I have a neck but no head, and a belly but no legs. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Flasche",
+     "Ein Schuh",
+     "Ein Besen"
+    ],
+    "en": [
+     "A bottle",
+     "A shoe",
+     "A broom"
+    ]
+   },
+   "geloest": {
+    "de": "Eine Flasche, genau! Gut gemerkt.",
+    "en": "A bottle, exactly! Well spotted."
+   },
+   "falsch": {
+    "de": "Nicht ganz. Denk an etwas, in das man Flüssigkeit füllt.",
+    "en": "Not quite. Think of something you pour liquid into."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "laterne",
+   "bitte": {
+    "de": "Meine Papierlaterne ist erloschen. Kannst du mir eine Laterne bringen, die wieder leuchtet?",
+    "en": "My paper lantern has gone out. Can you bring me a lantern that shines again?"
+   },
+   "dank": {
+    "de": "Wie schön sie leuchtet! Wer Dinge achtet, dem tun wir nichts.",
+    "en": "How nicely it glows! Whoever respects things, we do no harm."
+   }
+  },
+  "gespraech": null
+ },
+ "akaname": {
+  "name": {
+   "de": "Akaname",
+   "en": "Akaname"
+  },
+  "hintergrund": {
+   "de": "Ein Yōkai aus Japan, der Schmutz in ungepflegten Bädern ableckt.",
+   "en": "A Japanese yōkai that licks the grime from neglected bathrooms."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Akaname ist ein Yōkai aus Japan. Sein Name bedeutet etwa »Schmutzlecker«.",
+    "origin_and_history": "Der Maler Toriyama Sekien nahm ihn 1776 in sein Bilderbuch Gazu Hyakki Yagyō auf, aber ohne Text. Die früheste bekannte Erwähnung stammt von 1686. Spätere Bilder aus der Edo-Zeit zeigen ein kindgroßes Wesen mit langer Zunge und Krallenfüßen. Heute malt man ihn oft rot, weil »aka« auch »rot« bedeuten kann.",
+    "stories_and_traits": "Er soll in alten Badehäusern und verlassenen Gebäuden den Schmutz von Wanne und Wänden lecken. Man sagt, er entstehe aus angesammeltem Dreck und fresse nur Schmutz. Wer sein Bad sauber hielt, musste sich vor ihm nicht fürchten.",
+    "today": "Der Akaname erscheint in Spielen, Comics und Produkten, und das Pokémon Schlurp soll auf ihm beruhen. Gesehen hat ihn angeblich nie jemand. Er wird eher als Erinnerung gesehen, das Bad sauber zu halten.",
+    "think_about_it": "Warum erfindet man ein Wesen, damit Kinder das Putzen nicht vergessen?"
+   },
+   "en": {
+    "summary": "The akaname is a yōkai from Japan. Its name means roughly 'filth licker'.",
+    "origin_and_history": "The artist Toriyama Sekien included it in his picture book Gazu Hyakki Yagyō in 1776, but without text. The earliest known mention dates from 1686. Later Edo-period pictures show a child-sized creature with a long tongue and clawed feet. Today it is often painted red, partly because 'aka' can also mean 'red'.",
+    "stories_and_traits": "It is said to lick the grime from tubs and walls in old bathhouses and abandoned buildings. People say it arises from built-up dirt and eats only dirt. Anyone who kept the bath clean had nothing to fear from it.",
+    "today": "The akaname appears in games, comics and products, and the Pokémon Lickitung is said to be based on it. Nobody is said to have actually seen one. It is mostly seen as a reminder to keep the bath clean.",
+    "think_about_it": "Why invent a creature to make children remember to clean?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Akaname"
+  ],
+  "korrekturen": "Entwurf bestätigt (leckt Schmutz im Bad). Ergänzt: dokumentierte Volksvorstellung der Edo-Zeit, früheste Erwähnung 1686 (Namensform »akaneburi«), Sekiens Bild 1776 ohne Beschreibung. Ob es mehr als ein Buchwesen war, bleibt offen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet der Name Akaname ungefähr?",
+     "en": "Roughly what does the name Akaname mean?"
+    },
+    "antworten": {
+     "de": [
+      "Schmutzlecker",
+      "Badewächter",
+      "Seifenmeister"
+     ],
+     "en": [
+      "Filth licker",
+      "Bath guard",
+      "Soap master"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "In welchem Jahr nahm Toriyama Sekien den Akaname in sein Bilderbuch auf?",
+     "en": "In which year did Toriyama Sekien include the akaname in his picture book?"
+    },
+    "antworten": {
+     "de": [
+      "1776",
+      "1686",
+      "1858"
+     ],
+     "en": [
+      "1776",
+      "1686",
+      "1858"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wer sein Bad lange nicht putzt, hört nachts manchmal ein leises Schlecken, sagt man.",
+   "en": "Whoever hasn't cleaned the bath for a long time sometimes hears quiet licking at night, they say."
+  },
+  "gruss": {
+   "de": "Schlürf! Entschuldige, ich bin nur wegen des Schmutzes da.",
+   "en": "Slurp! Sorry, I'm only here for the grime."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was wird nasser, je mehr es trocknet?",
+    "en": "What gets wetter the more it dries?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Handtuch",
+     "Ein Schwamm",
+     "Ein Schwimmbecken"
+    ],
+    "en": [
+     "A towel",
+     "A sponge",
+     "A swimming pool"
+    ]
+   },
+   "geloest": {
+    "de": "Ein Handtuch! Ich mag Sauberes.",
+    "en": "A towel! I like things clean."
+   },
+   "falsch": {
+    "de": "Nein. Denk ans Baden: Was nimmst du zum Abtrocknen?",
+    "en": "No. Think of bathing: what do you use to dry off?"
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "sh-s": {
+  "name": {
+   "de": "Shīsā",
+   "en": "Shisa"
+  },
+  "hintergrund": {
+   "de": "Löwenhund-Wächter aus Okinawa, meist als Paar auf Dächern und an Toren.",
+   "en": "Lion-dog guardians from Okinawa, usually in pairs on roofs and at gates."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Shīsā sind Wächterfiguren der Ryūkyū-Inseln in Okinawa. Sie sehen aus wie eine Mischung aus Löwe und Hund und stehen meist als Paar auf Dächern oder neben Toren.",
+    "origin_and_history": "Sie stammen von den chinesischen Wächterlöwen ab, ähnlich wie die japanischen Komainu. Der Name Shisa kommt vom Wort »Shishi-Komainu«. Hier wurde die Form auf Okinawa weiterentwickelt.",
+    "stories_and_traits": "Meist hat die linke Figur den Mund geschlossen und die rechte offen. Der offene Mund soll böse Geister abwehren, der geschlossene gute Geister im Haus halten. Wer männlich und wer weiblich ist, wird je nach Ort unterschiedlich erzählt. Eine Sage berichtet von einem Seedrachen, der ein Dorf bedrohte, bis eine Shisa-Figur ihn mit einem Brüllen besiegte.",
+    "today": "Shisa stehen heute überall in Okinawa an Häusern und Geschäften. Man sieht sie auch auf Automaten und im Logo eines Forschungsinstituts. Sie gelten als Glücksbringer.",
+    "think_about_it": "Was sollten Wächterfiguren an deiner Haustür beschützen?"
+   },
+   "en": {
+    "summary": "Shisa are guardian figures of the Ryukyu Islands in Okinawa. They look like a cross between a lion and a dog and usually stand in pairs on roofs or beside gates.",
+    "origin_and_history": "They descend from Chinese guardian lions, like the Japanese komainu. The name Shisa comes from the word 'Shishi-Komainu'. The form was developed further in Okinawa.",
+    "stories_and_traits": "Usually the left figure has a closed mouth and the right an open one. The open mouth is said to ward off evil spirits, the closed one to keep good spirits in the house. Which one is male and which female is told differently from place to place. One legend tells of a sea dragon threatening a village until a shisa figure defeated it with a roar.",
+    "today": "Shisa now stand everywhere in Okinawa on houses and shops. They also appear on vending machines and in the logo of a research institute. They are seen as lucky charms.",
+    "think_about_it": "What should guardian figures at your front door protect?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Shisa"
+  ],
+  "korrekturen": "Entwurf »abgeleitet von chinesischen Wächterlöwen« bestätigt. Ergänzt: Paar mit offenem und geschlossenem Mund, Sage vom Seedrachen. Ein Datum für die Herkunft nennt die Quelle nicht.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wofür soll der offene Mund eines Shisa stehen?",
+     "en": "What is a shisa's open mouth said to do?"
+    },
+    "antworten": {
+     "de": [
+      "Böse Geister abwehren",
+      "Gute Geister rufen",
+      "Regen anlocken"
+     ],
+     "en": [
+      "Ward off evil spirits",
+      "Call good spirits",
+      "Attract rain"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Von welchen Figuren stammen die Shisa ab?",
+     "en": "From which figures do shisa descend?"
+    },
+    "antworten": {
+     "de": [
+      "Von chinesischen Wächterlöwen",
+      "Von japanischen Füchsen",
+      "Von indischen Elefanten"
+     ],
+     "en": [
+      "Chinese guardian lions",
+      "Japanese foxes",
+      "Indian elephants"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf Okinawa heißt es: Wer über seinem Tor ein Löwenpaar hat, dem tut kein böser Geist etwas.",
+   "en": "In Okinawa they say: whoever has a pair of lions above the gate comes to no harm from evil spirits."
+  },
+  "gruss": {
+   "de": "Wuff... äh, Brüll! Ich bin der Wächter dieses Hauses.",
+   "en": "Woof... er, roar! I am the guardian of this house."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "blume",
+   "bitte": {
+    "de": "Mein Platz auf dem Dach ist kahl. Bring mir eine Blume, damit ich mich freue.",
+    "en": "My place on the roof is bare. Bring me a flower so I can be happy."
+   },
+   "dank": {
+    "de": "Wie schön! Jetzt halte ich noch besser Wache.",
+    "en": "How lovely! Now I will keep watch even better."
+   }
+  },
+  "gespraech": null
+ },
+ "phi-pob": {
+  "name": {
+   "de": "Phi Pop",
+   "en": "Phi Pob"
+  },
+  "hintergrund": {
+   "de": "Ein Geist aus Thailand und Laos, der nachts Menschen krank machen soll; wer beschuldigt wird, leidet.",
+   "en": "A spirit of Thailand and Laos said to make people ill at night; those accused of it suffer."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Phi Pop (auch Pob) ist ein Geist aus der thailändischen und laotischen Volkssage. Man glaubt, er lebe in einer Person und mache nachts andere Menschen krank.",
+    "origin_and_history": "Der Glaube ist vor allem in Isan, dem Nordosten Thailands, verbreitet. Es gibt auch Berichte aus Laos. Fachleute beschreiben ihn als »sozialen Vorgang«: Er trifft oft Menschen, die am Rand der Dorfgemeinschaft stehen.",
+    "stories_and_traits": "Der Geist soll nachts den Körper seiner Gastgeberin verlassen. Er kann auch als schwarzer Hund erscheinen. Plötzliche Krankheiten oder Todesfälle werden manchmal ihm zugeschrieben. Es gab Fälle, in denen alte oder kranke Menschen verdächtigt und aus ihrem Dorf vertrieben wurden.",
+    "today": "Phi Pop kommt in thailändischen Filmen und Fernsehserien vor, oft als Gruselkomödie. In der Wirklichkeit zeigt der Glaube, wie Angst Menschen dazu bringt, Unschuldige auszuschließen.",
+    "think_about_it": "Was kannst du tun, wenn jemand in deiner Klasse zu Unrecht verdächtigt wird?"
+   },
+   "en": {
+    "summary": "Phi Pop (also Pob) is a spirit from Thai and Lao folklore. People believe it lives inside a person and makes others ill at night.",
+    "origin_and_history": "The belief is strongest in Isan, the northeast of Thailand. There are also reports from Laos. Experts describe it as a 'social process': it often affects people at the edge of the village community.",
+    "stories_and_traits": "The spirit is said to leave its host's body at night. It can also appear as a black dog. Sudden illnesses or deaths are sometimes blamed on it. There have been cases in which old or sick people were suspected and driven out of their village.",
+    "today": "Phi Pop appears in Thai films and TV series, often as horror-comedy. In real life the belief shows how fear can lead people to shut out innocent people.",
+    "think_about_it": "What can you do when someone in your class is wrongly suspected?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Phi_Pop"
+  ],
+  "korrekturen": "Name auf »Phi Pop« (übliche Schreibung) geändert. Entwurf »besitzt eine lebende Person und frisst Eingeweide« so nicht übernommen: Laut Quelle lebt der Geist in einer Person und soll nachts Organe verzehren (hier gewaltfrei umschrieben). Belegt sind Isan/Zentralthailand mit Hinweisen auf Laos; Laos-Berichte teils ohne Beleg. Der Glaube ist heute noch lebendig, deshalb Begegnung von duel auf riddle geändert. Eigene Quelle zu Lao-Ethnografie wurde nicht gelesen.",
+  "fsk": 12,
+  "fsk_grund": "Es geht um Verdächtigungen und Ausgrenzung von Menschen, nicht um Details von Gewalt.",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welcher Gegend ist der Glaube an Phi Pop besonders stark?",
+     "en": "In which area is the belief in Phi Pop especially strong?"
+    },
+    "antworten": {
+     "de": [
+      "In Isan, im Nordosten Thailands",
+      "Auf den Südinseln Thailands",
+      "In den Bergen von Nepal"
+     ],
+     "en": [
+      "In Isan, in northeast Thailand",
+      "On the southern islands of Thailand",
+      "In the mountains of Nepal"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "In welcher Tiergestalt kann Phi Pop erscheinen?",
+     "en": "In which animal form can Phi Pop appear?"
+    },
+    "antworten": {
+     "de": [
+      "Als schwarzer Hund",
+      "Als weißer Reiher",
+      "Als roter Fuchs"
+     ],
+     "en": [
+      "As a black dog",
+      "As a white heron",
+      "As a red fox"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In manchen Dörfern flüstert man, eine Nachbarin sei nicht ganz geheuer. Dabei ist sie nur alt und allein.",
+   "en": "In some villages people whisper that a neighbour is not quite right. In truth she is just old and alone."
+  },
+  "gruss": {
+   "de": "Warum starrt ihr mich alle an? Ich habe nichts getan.",
+   "en": "Why are you all staring at me? I have done nothing."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Es folgt dir überallhin, hat aber keine Füße. Im Dunkeln ist es weg. Was ist es?",
+    "en": "It follows you everywhere but has no feet. In the dark it is gone. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Schatten",
+     "Dein Echo",
+     "Der Nebel"
+    ],
+    "en": [
+     "Your shadow",
+     "Your echo",
+     "The fog"
+    ]
+   },
+   "geloest": {
+    "de": "Dein Schatten, genau. Nicht alles, was dir folgt, ist gefährlich.",
+    "en": "Your shadow, exactly. Not everything that follows you is dangerous."
+   },
+   "falsch": {
+    "de": "Nein. Es braucht Licht, damit es da ist. Es ist dein Schatten.",
+    "en": "No. It needs light to be there. It is your shadow."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "dodo": {
+  "name": {
+   "de": "Dodo",
+   "en": "Dodo"
+  },
+  "hintergrund": {
+   "de": "Eine Schreckgestalt der Hausa in Westafrika, mit der man Kindern abends Angst machen soll.",
+   "en": "A Hausa bogeyman of West Africa, said to be used to scare children in the evening."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Dodo soll eine nächtliche Schreckgestalt der Hausa in Westafrika sein. Ich konnte dazu keine verlässliche Seite finden. Daher gilt hier nur: »es heißt«.",
+    "origin_and_history": "Über die Herkunft von Dodo konnte ich nichts Belegtes finden. Schreckgestalten für Kinder gibt es in vielen Kulturen. Der englische »Bogeyman« kommt wohl von einem mittelenglischen Wort für ein Gespenst oder eine Vogelscheuche.",
+    "stories_and_traits": "Solche Gestalten werden meist von Eltern genannt, um Kinder zum Gehorsam zu bringen. Sie haben oft Krallen oder scharfe Zähne und sind meistens Geister. Wie genau Dodo aussieht, ist hier nicht belegt.",
+    "today": "Weil es kaum geprüfte Quellen gibt, ist Dodo schwer zu erforschen. Wer mehr wissen will, sollte Hausa-Märchen und Bücher zur Volkskunde Westafrikas lesen.",
+    "think_about_it": "Warum benutzen Erwachsene Schreckgestalten, und gibt es bessere Wege, Kinder zu schützen?"
+   },
+   "en": {
+    "summary": "Dodo is said to be a night-time bogeyman of the Hausa in West Africa. I could not find a reliable page about it, so everything here is only 'they say'.",
+    "origin_and_history": "I could find nothing verified about where Dodo comes from. Bogeymen for children exist in many cultures. The English 'bogeyman' probably comes from a Middle English word for a ghost or scarecrow.",
+    "stories_and_traits": "Such figures are usually named by parents to make children behave. They often have claws or sharp teeth and are mostly spirits. How exactly Dodo looks is not verified here.",
+    "today": "Because there are few checked sources, Dodo is hard to research. Anyone who wants to know more should read Hausa tales and books on West African folklore.",
+    "think_about_it": "Why do adults use frightening figures, and are there better ways to keep children safe?"
+   }
+  },
+  "quellen": [],
+  "korrekturen": "Keine verlässliche Quelle gefunden (Wikipedia-Seite »Bogeyman« nennt Dodo/Hausa nicht; eine eigene Seite zu Dodo gibt es nicht). Herkunft, Aussehen und Gebrauch bei den Hausa sind ungeprüft; der Text bleibt allgemein und mit »es heißt« gekennzeichnet. Nur allgemeine Aussagen zu Kinderschreckgestalten stammen aus der Seite »Bogeyman«, die diese Gestalt nicht nennt. Bitte mit Hausa-Quellen prüfen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wozu werden Schreckgestalten wie Dodo laut Wiki-Seite benutzt?",
+     "en": "According to the wiki page, what are frightening figures like Dodo used for?"
+    },
+    "antworten": {
+     "de": [
+      "Um Kinder zum Gehorsam zu bringen",
+      "Um Gäste zu begrüßen",
+      "Um Ernten zu schützen"
+     ],
+     "en": [
+      "To make children behave",
+      "To welcome guests",
+      "To protect harvests"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Warum ist Dodo schwer zu erforschen?",
+     "en": "Why is Dodo hard to research?"
+    },
+    "antworten": {
+     "de": [
+      "Es gibt kaum geprüfte Quellen",
+      "Er wurde nie erzählt",
+      "Er lebt nur im Meer"
+     ],
+     "en": [
+      "There are few checked sources",
+      "He was never told about",
+      "He lives only in the sea"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Manche Eltern sagen abends leise: Geh schlafen, sonst kommt Dodo.",
+   "en": "Some parents say quietly in the evening: go to sleep, or Dodo will come."
+  },
+  "gruss": {
+   "de": "Huuuu! Du bist noch wach? Das gehört sich nicht!",
+   "en": "Boooo! Are you still awake? That is not allowed!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "chupacabra": {
+  "name": {
+   "de": "Chupacabra",
+   "en": "Chupacabra"
+  },
+  "hintergrund": {
+   "de": "Gruselwesen der Neuzeit, das Nutztiere angreifen soll. Viele Funde waren kranke Kojoten.",
+   "en": "A modern monster said to attack farm animals. Many finds turned out to be sick coyotes."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Chupacabra (spanisch »Ziegensauger«) ist ein Fabeltier aus Amerika. Man gibt ihm die Schuld, wenn Nutztiere tot gefunden werden.",
+    "origin_and_history": "Der Name stammt von dem puertoricanischen Komiker Silverio Pérez, der ihn 1995 im Radio benutzte. In diesem Jahr begannen in Puerto Rico die bekannten Berichte. Madelyne Tolentino beschrieb ein stacheliges, echsenartiges Tier. Der Forscher Benjamin Radford meint, ihre Beschreibung ähnele sehr der Figur aus dem Film »Species«, den sie kurz zuvor gesehen hatte.",
+    "stories_and_traits": "Später meldeten Menschen aus Mexiko, den Südstaaten der USA, Chile und Argentinien das Wesen. Die Beschreibungen reichten von echsenartig bis hundeähnlich und haarlos. Meistens waren die Tiere Kojoten oder Hunde mit Räude, einer Hautkrankheit. Manche Fachleute vermuten, dass Dürre hungrige Raubtiere zu Nutztieren trieb.",
+    "today": "Beweise für den Chupacabra gibt es nicht. Er ist aber eine beliebte Figur in Fernsehen, Comics und auf Spielzeug.",
+    "think_about_it": "Wie kann ein Film verändern, was jemand glaubt, gesehen zu haben?"
+   },
+   "en": {
+    "summary": "The chupacabra (Spanish for 'goat-sucker') is a legendary animal from the Americas. It gets the blame when farm animals are found dead.",
+    "origin_and_history": "The name comes from the Puerto Rican comedian Silverio Pérez, who used it on the radio in 1995. That year the well-known reports began in Puerto Rico. Madelyne Tolentino described a spiny, reptile-like animal. The researcher Benjamin Radford argues that her description closely matches the creature in the film 'Species', which she had seen shortly before.",
+    "stories_and_traits": "Later, people in Mexico, the southern United States, Chile and Argentina reported the creature. Descriptions ranged from reptile-like to dog-like and hairless. Most of the animals turned out to be coyotes or dogs with mange, a skin disease. Some experts suspect that drought drove hungry predators to farm animals.",
+    "today": "There is no proof that the chupacabra exists. But it is a popular figure on television, in comics and on toys.",
+    "think_about_it": "How can a film change what someone believes they saw?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Chupacabra"
+  ],
+  "korrekturen": "Entwurf bestätigt (1995, Puerto Rico, Film als Einfluss: »Species«, Radford, Kojoten mit Räude). Ergänzt: Namensgeber Silverio Pérez und die Zeugin Madelyne Tolentino. FSK von 12 auf null gesenkt, weil der Text die Entzauberung betont und nichts Drastisches schildert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer prägte den Namen »Chupacabra« im Jahr 1995?",
+     "en": "Who coined the name 'chupacabra' in 1995?"
+    },
+    "antworten": {
+     "de": [
+      "Der Komiker Silverio Pérez im Radio",
+      "Der Forscher Benjamin Radford",
+      "Die Zeugin Madelyne Tolentino"
+     ],
+     "en": [
+      "The comedian Silverio Pérez on the radio",
+      "The researcher Benjamin Radford",
+      "The witness Madelyne Tolentino"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was waren die angeblichen Chupacabras meistens in Wirklichkeit?",
+     "en": "What were the supposed chupacabras usually in reality?"
+    },
+    "antworten": {
+     "de": [
+      "Kojoten oder Hunde mit Räude",
+      "Zwerghirsche",
+      "Große Fledermäuse"
+     ],
+     "en": [
+      "Coyotes or dogs with mange",
+      "Dwarf deer",
+      "Large bats"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf manchen Farmen heißt es, nachts hätten fremde Pfoten im Stallhof gestanden.",
+   "en": "On some farms they say strange paw prints were seen in the barnyard at night."
+  },
+  "gruss": {
+   "de": "Grrr... Ich bin nur ein hungriger Kojote, ehrlich! Oder etwa nicht?",
+   "en": "Grrr... I'm just a hungry coyote, honestly! Or am I?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "bloody-mary": {
+  "name": {
+   "de": "Bloody Mary",
+   "en": "Bloody Mary"
+  },
+  "hintergrund": {
+   "de": "Spiegelgeist aus einer Mutprobe: Man ruft ihren Namen im Dunkeln vor dem Spiegel.",
+   "en": "A mirror ghost from a dare: you call her name in the dark in front of a mirror."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Bloody Mary ist eine Gruselgeschichte über einen Geist, der erscheint, wenn man im Dunkeln seinen Namen vor einem Spiegel ruft. Meist ist das Ganze eine Mutprobe.",
+    "origin_and_history": "Als Spiel entstand es in den späten 1960er Jahren. Älter ist ein Brauch, bei dem junge Frauen mit Kerze und Handspiegel rückwärts eine dunkle Treppe hinaufgingen. Sie hofften, das Gesicht ihres zukünftigen Mannes zu sehen. Ob eine wirkliche Person dahintersteht, ist umstritten; genannt werden Königin Maria I. von England und eine »Mary Worth«.",
+    "stories_and_traits": "Meist ruft man ihren Namen dreimal, oft im Badezimmer. Je nach Version soll sie erschrecken, verfluchen oder sogar zeigen, was kommt. Meistens spielen es Gruppen von Kindern. Ähnlich ist die japanische Legende von Hanako-san.",
+    "today": "Der Folklorist Alan Dundes deutete das Spiel als Ausdruck von Ängsten vor der Pubertät. Man gruselt sich in der Gruppe gemeinsam, das macht den Spaß aus. Wer es spielt, tut es freiwillig und kann jederzeit aufhören.",
+    "think_about_it": "Warum machen Gruselspiele in der Gruppe mehr Spaß als allein?"
+   },
+   "en": {
+    "summary": "Bloody Mary is a spooky story about a ghost who appears when you call her name in front of a mirror in the dark. Usually it is a dare.",
+    "origin_and_history": "As a game it took shape in the late 1960s. Older is a custom in which young women walked backward up a dark staircase with a candle and a hand mirror. They hoped to see the face of their future husband. Whether a real person lies behind it is debated; Queen Mary I of England and a 'Mary Worth' are named.",
+    "stories_and_traits": "Usually you call her name three times, often in a bathroom. Depending on the version she is said to frighten, curse or even show what is to come. Mostly groups of children play it. Similar is the Japanese legend of Hanako-san.",
+    "today": "The folklorist Alan Dundes read the game as an expression of fears about growing up. People get scared together in the group, and that is the fun. Players do it by choice and can stop at any time.",
+    "think_about_it": "Why are scary games more fun in a group than alone?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Bloody_Mary_(folklore)"
+  ],
+  "korrekturen": "Entwurf »im Spiegel im Dunkeln herbeigerufen« bestätigt. Ergänzt: Älterer Brauch mit Treppe und Handspiegel (Wahrsagespiel), Ursprung ungeklärt, »Mary Worth« und Maria I. nur als mögliche Deutungen. Gewaltvolle Varianten weggelassen. Die Quelle nennt Übernachtungspartys nicht.",
+  "fsk": 12,
+  "fsk_grund": "Gruselgeschichte mit Schreckmoment; ohne Details.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was taten junge Frauen im älteren Spiegelbrauch, um ihren künftigen Mann zu sehen?",
+     "en": "In the older mirror custom, what did young women do to see their future husband?"
+    },
+    "antworten": {
+     "de": [
+      "Mit Kerze und Handspiegel rückwärts eine dunkle Treppe hinaufgehen",
+      "Drei Tage nicht schlafen",
+      "Einen Brief an den Mond schreiben"
+     ],
+     "en": [
+      "Walk backward up a dark staircase with a candle and hand mirror",
+      "Stay awake for three days",
+      "Write a letter to the moon"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welche japanische Legende ähnelt Bloody Mary?",
+     "en": "Which Japanese legend is similar to Bloody Mary?"
+    },
+    "antworten": {
+     "de": [
+      "Hanako-san",
+      "Akaname",
+      "Kasa-obake"
+     ],
+     "en": [
+      "Hanako-san",
+      "Akaname",
+      "Kasa-obake"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf Schulhöfen flüstert man, im dunklen Bad habe jemand dreimal einen Namen in den Spiegel gesagt.",
+   "en": "On school yards they whisper that someone said a name three times into the mirror in a dark bathroom."
+  },
+  "gruss": {
+   "de": "Du hast mich gerufen. Nun schau mir in die Augen.",
+   "en": "You called me. Now look me in the eyes."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "hobgoblin": {
+  "name": {
+   "de": "Hobgoblin",
+   "en": "Hobgoblin"
+  },
+  "hintergrund": {
+   "de": "Ursprünglich ein englischer Hausgeist, hilfsbereit und schelmisch. Der große Krieger stammt aus Spielen.",
+   "en": "Originally an English house spirit, helpful and mischievous. The big warrior comes from games."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Hobgoblin ist ein Hausgeist der englischen Volkssage. Früher galt er als hilfreich, später eher als schelmisch.",
+    "origin_and_history": "Das Wort ist seit etwa 1530 belegt. »Hob« ist ein freundlicher Name für einen Landwicht und wohl eine Kurzform von Robert, also von Robin Goodfellow. Möglich ist auch eine Verbindung zum »Hob«, dem Sims neben dem Kamin. Shakespeare nennt Puck aus dem »Sommernachtstraum« einen Hobgoblin.",
+    "stories_and_traits": "Wie der Brownie lebte der Hobgoblin im Haus und erledigte nachts Hausarbeit, meist gegen Essen. Er spielte gern Streiche, war schnell gekränkt und manchmal gefährlich. Geschenke aus Kleidung konnten ihn vertreiben. Puck kann laut seinen Reden die Gestalt wechseln.",
+    "today": "In Spielen wie Dungeons & Dragons ist ein Hobgoblin ein großer Krieger in einem kriegerischen Stamm. Das ist etwas ganz anderes als der alte Hausgeist.",
+    "think_about_it": "Wie wurde aus einem Helfer im Haus ein Krieger in Spielen?"
+   },
+   "en": {
+    "summary": "The hobgoblin is a house spirit of English folklore. It was once seen as helpful and later more as mischievous.",
+    "origin_and_history": "The word is recorded from about 1530. 'Hob' is a friendly name for a country goblin and probably a short form of Robert, that is, of Robin Goodfellow. A link to the 'hob', the shelf beside the fireplace, is also possible. Shakespeare calls Puck in 'A Midsummer Night's Dream' a hobgoblin.",
+    "stories_and_traits": "Like the brownie, the hobgoblin lived in the house and did chores at night, usually for food. It liked pranks, was easily offended and sometimes dangerous. Gifts of clothing could drive it away. Puck can change shape, according to his speeches.",
+    "today": "In games such as Dungeons & Dragons, a hobgoblin is a large warrior in a militaristic tribe. That is quite different from the old house spirit.",
+    "think_about_it": "How did a helper in the house become a warrior in games?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Hobgoblin"
+  ],
+  "korrekturen": "Entwurf bestätigt. Ergänzt: Wort seit ca. 1530 belegt, Shakespeares Puck als Hobgoblin, Kleidung als Geschenk vertreibt ihn. »Hob« als Kurzform von Robert ist eine Erklärung, kein Beweis. Ältere Quelle aus Entwurf (Wikiwand) nicht erneut gelesen; stattdessen Wikipedia.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welche Figur aus Shakespeares »Sommernachtstraum« nennt der Text einen Hobgoblin?",
+     "en": "Which character from Shakespeare's 'A Midsummer Night's Dream' does the text call a hobgoblin?"
+    },
+    "antworten": {
+     "de": [
+      "Puck",
+      "Oberon",
+      "Zettel"
+     ],
+     "en": [
+      "Puck",
+      "Oberon",
+      "Bottom"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was konnte einen Hobgoblin laut Überlieferung vertreiben?",
+     "en": "What could drive a hobgoblin away, according to tradition?"
+    },
+    "antworten": {
+     "de": [
+      "Geschenke aus Kleidung",
+      "Ein Glockenspiel",
+      "Frisches Brot"
+     ],
+     "en": [
+      "Gifts of clothing",
+      "A chime",
+      "Fresh bread"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In manchen Küchen, heißt es, war morgens das Geschirr schon sauber, aber dafür war die Milch verschwunden.",
+   "en": "In some kitchens, they say, the dishes were already clean by morning, but the milk had vanished."
+  },
+  "gruss": {
+   "de": "Ha! Du bist spät dran. Ich habe schon alles aufgeräumt, naja, fast.",
+   "en": "Ha! You're late. I've already tidied everything, well, almost."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was gehört dir, wird aber meistens von anderen benutzt?",
+    "en": "What belongs to you but is mostly used by others?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Name",
+     "Dein Bett",
+     "Dein Hut"
+    ],
+    "en": [
+     "Your name",
+     "Your bed",
+     "Your hat"
+    ]
+   },
+   "geloest": {
+    "de": "Dein Name! Ha, klug wie ein Puck.",
+    "en": "Your name! Ha, clever as a Puck."
+   },
+   "falsch": {
+    "de": "Falsch! Wer ruft dich ständig, ohne dass du es merkst?",
+    "en": "Wrong! Who calls you all the time without you noticing?"
+   }
+  },
+  "hilfe": {
+   "gegenstand": "milch",
+   "bitte": {
+    "de": "Für die Arbeit in der Nacht möchte ich eine Kanne Milch. Gibst du sie mir?",
+    "en": "For my night work I would like a jug of milk. Will you give me some?"
+   },
+   "dank": {
+    "de": "Ha, gut so! Dafür spiele ich dir heute keinen Streich. Fast sicher.",
+    "en": "Ha, good! For that I won't play a prank on you today. Almost certainly."
+   }
+  },
+  "gespraech": null
+ },
+ "witch": {
+  "name": {
+   "de": "Hexe",
+   "en": "Witch"
+  },
+  "hintergrund": {
+   "de": "Figur, der man Zauberkräfte zuschrieb; viele Menschen wurden zu Unrecht verfolgt.",
+   "en": "A figure credited with magic powers; many people were wrongly persecuted."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Eine Hexe ist eine Person, der man Zauberkräfte zuschrieb. Was man darunter verstand, war in jeder Kultur anders.",
+    "origin_and_history": "In Europa gab es Hexenverfolgungen vom Jahr 1400 bis etwa 1775, mit einem Höhepunkt zwischen 1560 und 1630. Man schätzt, dass rund 100.000 Menschen vor Gericht standen und 40.000 bis 60.000 hingerichtet wurden, fast alle in Europa. Der Schwerpunkt lag im Heiligen Römischen Reich. Die Zahl von 9 Millionen, die man früher nannte, ist falsch.",
+    "stories_and_traits": "Etwa 80 Prozent der Verurteilten waren Frauen, meist über 40. Es traf aber alle Schichten, auch Kinder und Männer; in Island, Finnland, Estland und Russland waren es mehrheitlich Männer. Meistens beschuldigten Nachbarn einander. Als Ursachen nennt man Glaubenskämpfe, Missernten, Krieg und Angst, aber auch Folter, die Menschen dazu brachte, andere zu nennen.",
+    "today": "Heute sind sich Fachleute einig: Die meisten Beschuldigten waren unschuldig. In Märchen und Filmen sind Hexen Spielfiguren, und manche Menschen folgen heute Wicca, einer neuen Religion. Das Ende der Prozesse kam durch Zweifel von Juristen und neue Gesetze, zum Beispiel 1735 in England.",
+    "think_about_it": "Wie werden Nachbarn zu Verdächtigen, und was hilft dagegen?"
+   },
+   "en": {
+    "summary": "A witch is a person who was credited with magic powers. What that meant was different in every culture.",
+    "origin_and_history": "In Europe there were witch trials from about 1400 to 1775, with a peak between 1560 and 1630. It is estimated that around 100,000 people were put on trial and 40,000 to 60,000 executed, almost all in Europe. The Holy Roman Empire was hit hardest. The figure of 9 million once quoted is wrong.",
+    "stories_and_traits": "About 80 percent of those convicted were women, mostly over 40. But it affected all classes, including children and men; in Iceland, Finland, Estonia and Russia most of the accused were men. Usually neighbours accused each other. Causes named include religious conflict, crop failure, war and fear, but also torture, which made people name others.",
+    "today": "Today experts agree: most of the accused were innocent. In fairy tales and films witches are story characters, and some people today follow Wicca, a modern religion. The trials ended through doubts among jurists and new laws, such as in England in 1735.",
+    "think_about_it": "How do neighbours become suspects, and what helps against it?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Witch_trials_in_the_early_modern_period"
+  ],
+  "korrekturen": "Entwurf bestätigt (Prozesse, Opfer waren Nachbarn und Unschuldige). Geschichte der Verfolgung geprüft; Zahlen aus Wikipedia (Seite »Witch trials in the early modern period«). Die im Entwurf genannte Britannica-Seite wurde nicht gelesen. Die Entwurfsangabe »14. bis 18. Jahrhundert« wird zu »1400 bis ca. 1775« präzisiert. »Heiler und Heilerinnen wurden manchmal beschuldigt« stimmt, war aber eine Minderheit. Gewalt und Foltermethoden bewusst nicht beschrieben.",
+  "fsk": 12,
+  "fsk_grund": "Es geht um Hexenverfolgung und ihre Opfer (ohne Einzelheiten).",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie viele der Verurteilten waren laut Text ungefähr Frauen?",
+     "en": "According to the text, roughly how many of those convicted were women?"
+    },
+    "antworten": {
+     "de": [
+      "Etwa 80 Prozent",
+      "Etwa 20 Prozent",
+      "Fast alle, also 99 Prozent"
+     ],
+     "en": [
+      "About 80 percent",
+      "About 20 percent",
+      "Almost all, 99 percent"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wodurch endeten die Hexenprozesse laut Text?",
+     "en": "According to the text, how did the witch trials end?"
+    },
+    "antworten": {
+     "de": [
+      "Zweifel von Juristen und neue Gesetze",
+      "Ein Befehl des Papstes im Jahr 1500",
+      "Ein Sieg im Krieg"
+     ],
+     "en": [
+      "Doubts among jurists and new laws",
+      "A papal order in the year 1500",
+      "A victory in war"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Alte Frauen am Dorfrand, sagt man, kannten Kräuter, und deswegen redeten die Nachbarn über sie.",
+   "en": "Old women at the edge of the village, they say, knew herbs, and that is why the neighbours talked about them."
+  },
+  "gruss": {
+   "de": "Setz dich, mein Kind. Ich weiß mehr über Kräuter als über Zauberei.",
+   "en": "Sit down, child. I know more about herbs than about magic."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Wenn du mich nennst, bin ich weg. Was bin ich?",
+    "en": "If you say my name, I am gone. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Das Schweigen",
+     "Das Echo",
+     "Der Schatten"
+    ],
+    "en": [
+     "Silence",
+     "An echo",
+     "A shadow"
+    ]
+   },
+   "geloest": {
+    "de": "Das Schweigen, genau. Du hast einen klaren Kopf.",
+    "en": "Silence, exactly. You have a clear head."
+   },
+   "falsch": {
+    "de": "Nein. Was ist weg, sobald du etwas sagst?",
+    "en": "No. What is gone as soon as you say something?"
+   }
+  },
+  "hilfe": {
+   "gegenstand": "kraeuter",
+   "bitte": {
+    "de": "Mir fehlen Heilkräuter für einen kranken Nachbarn. Hast du welche?",
+    "en": "I'm missing healing herbs for a sick neighbour. Do you have some?"
+   },
+   "dank": {
+    "de": "Danke dir. Damit kann ich ihm helfen, ohne Zauberei.",
+    "en": "Thank you. With these I can help him, no magic needed."
+   }
+  },
+  "gespraech": null
+ }
+}
