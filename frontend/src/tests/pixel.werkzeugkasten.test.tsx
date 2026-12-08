@@ -6,7 +6,7 @@ const lage = { schwebend: false, x: 10, y: 10 };
 const hilfen: Malhilfen = { spiegelX: false, spiegelY: false, dither: false };
 
 function kasten(over: Partial<Parameters<typeof Werkzeugkasten>[0]> = {}) {
-  const p = { wz: "stift" as Werkzeug, setWz: vi.fn(), hilfen, setHilfen: vi.fn(), lage, setLage: vi.fn(), farben: null, ...over };
+  const p = { wz: "stift" as Werkzeug, setWz: vi.fn(), standard: "hand" as Werkzeug, setStandard: vi.fn(), hilfen, setHilfen: vi.fn(), lage, setLage: vi.fn(), farben: null, ...over };
   return { ...render(<Werkzeugkasten {...p} />), p };
 }
 
@@ -44,5 +44,13 @@ describe("Werkzeugkasten", () => {
     const b = kasten({ lage: { ...lage, schwebend: true } });
     fireEvent.click(screen.getByTitle(/andocken/));
     expect(b.p.setLage).toHaveBeenCalledWith({ ...lage, schwebend: false });
+  });
+  it("Strg+Klick macht ein Werkzeug zum Standard für Esc", () => {
+    const { p } = kasten();
+    fireEvent.click(screen.getByRole("button", { name: "Füllen" }), { ctrlKey: true });
+    expect(p.setStandard).toHaveBeenCalledWith("fuellen");
+    expect(p.setWz).toHaveBeenCalledWith("fuellen");
+    fireEvent.click(screen.getByRole("button", { name: "Radierer" }));
+    expect(p.setStandard).toHaveBeenCalledTimes(1);
   });
 });

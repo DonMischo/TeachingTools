@@ -26,7 +26,7 @@ import { FormatWahl } from "./FormatWahl";
 import { Menueleiste, Panel, type Eintrag, type Menue } from "./Menue";
 import { ExportFenster } from "./ExportFenster";
 import { LospecFenster } from "./LospecFenster";
-import { lageLesen, lageMerken, Werkzeugkasten, WERKZEUGE, type Werkzeug } from "./Werkzeugkasten";
+import { lageLesen, lageMerken, standardLesen, standardMerken, Werkzeugkasten, WERKZEUGE, type Werkzeug } from "./Werkzeugkasten";
 import { FarbKorrekturFeld } from "./FarbKorrektur";
 import { korrigierePalette, NEUTRAL as KORR_NEUTRAL, type Korrektur } from "@/lib/pixel/farbkorrektur";
 import { KartenFenster } from "./KartenFenster";
@@ -120,6 +120,20 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   useEffect(() => { if (window.innerWidth < 1024) setDock(false); }, []);
   const [zeitOffen, setZeitOffen] = useState(true);
   const [bilderZu, setBilderZu] = useState(false);
+  // Esc wechselt zum Standardwerkzeug (Strg+Klick im Werkzeugkasten legt es fest)
+  const [standard, setStandard0] = useState(standardLesen);
+  const standardRef = useRef(standard);
+  const setStandard = (w: Werkzeug) => { standardRef.current = w; setStandard0(w); standardMerken(w); };
+  // Werkzeugeinstellungen als schwebendes Feld; ✕ blendet es für dieses Werkzeug aus, bis es neu gewählt wird
+  const [optZu, setOptZu] = useState<Werkzeug | null>(null);
+  const [optLage, setOptLage0] = useState<{ x: number; y: number }>(() => {
+    try { const o = JSON.parse(localStorage.getItem("hp_pixel_werkzeugoptionen") ?? ""); if (typeof o?.x === "number") return o; } catch { /* Standard */ }
+    return { x: 112, y: 8 };
+  });
+  const setOptLage = (l: { x: number; y: number }) => { setOptLage0(l); try { localStorage.setItem("hp_pixel_werkzeugoptionen", JSON.stringify(l)); } catch { /* nur für jetzt */ } };
+  const optZiehen = useRef<{ dx: number; dy: number } | null>(null);
+  const optBox = useRef<HTMLDivElement>(null);
+  const waehleWz = (w: Werkzeug) => { setWz(w); setOptZu(null); };
   // Farben anpassen: Vorschau ändert die Palette nur vorläufig; offen sperrt Malen, Kürzel und Speichern
   const [korr, setKorr0] = useState<{ alt: string[]; k: Korrektur; vorher: boolean } | null>(null);
   const korrOffen = useRef(false);
@@ -429,7 +443,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     canvas.current!.setPointerCapture(e.pointerId);
     const pt = pixelBei(e);
     zeiger.current = pt;
-    if (e.button === 1 || leertaste.current || nurLesen) {
+    if (e.button === 1 || leertaste.current || nurLesen || wz === "hand") {
       zug.current = { art: "pan", sx: e.clientX, sy: e.clientY, ox: ansicht.ox, oy: ansicht.oy };
       return;
     }
@@ -741,9 +755,10 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); auswahlLeeren(); return; }
       if (e.key === "Enter" && trafoAn) { e.preventDefault(); trafoAnwenden(); return; }
       if (e.key === "Escape" && trafoAn) { setTrafo(t => ({ ...t, winkel: 0, v: verformNull(t.v) })); return; }
-      if (e.key === "Escape") { auswahl.current = null; setAuswahlVer(v => v + 1); zeichne(); return; }
+      // Esc: erst eine Auswahl aufheben, sonst zum Standardwerkzeug
+      if (e.key === "Escape") { if (auswahl.current) { auswahl.current = null; setAuswahlVer(v => v + 1); zeichne(); } else setWz(standardRef.current); return; }
       const w = WERKZEUGE.find(x => x.taste.toLowerCase() === k);
-      if (w) { setWz(w.id); return; }
+      if (w) { setWz(w.id); setOptZu(null); return; }
       if (e.altKey && e.key.startsWith("Arrow")) {
         e.preventDefault();
         const d: Record<string, Punkt> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
@@ -910,53 +925,10 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         <button className={`px-2 py-1 rounded text-sm ${dock ? "bg-surface-hover" : "hover:bg-surface-hover"}`} title="Felder rechts: Vorschau, Farben, Ebenen (Tab)" onClick={() => setDock(!dock)}>▥</button>
       </header>
 
-      {/* Werkzeugoptionen */}
-      {!nurLesen && (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 py-1 min-h-9 border-b border-line bg-surface text-sm shrink-0">
-          <span className="font-bold whitespace-nowrap">{wzInfo.icon} {wzInfo.label}</span>
-          <span className="w-px self-stretch bg-line" />
-          {wz === "abtoenen" && <span className="text-xs text-muted" title="gewählt wird die nächste Farbe der Palette, die wirklich dunkler bzw. heller ist — der Farbton wandert dabei Richtung Blau bzw. Gelb">Linke Maustaste: dunkler · rechte: heller · jedes Pixel einmal je Strich</span>}
-          {(wz === "stift" || wz === "radierer" || wz === "abtoenen") && <>
-            {(opt.form !== "stempel" || wz === "abtoenen") && <label className="flex items-center gap-1" title="Pinselgröße ([ und ], Strg+Mausrad)">Größe
-              <input type="range" min={1} max={MAX_PINSEL} value={opt.groesse} onChange={e => setOpt({ ...opt, groesse: +e.target.value })} className="w-20" />
-              <span className="text-xs w-5">{opt.groesse}</span></label>}
-            <div className="flex gap-0.5" role="group" aria-label="Pinselform" title="Pinselform (Strg+Shift+Mausrad)">
-              {PINSEL_FORMEN.filter(f => wz !== "abtoenen" || (f.id !== "muster" && f.id !== "stempel")).map(f => <button key={f.id} title={f.label} aria-pressed={opt.form === f.id} onClick={() => setOpt({ ...opt, form: f.id })}
-                className={`rounded px-1.5 py-0.5 ${opt.form === f.id ? "bg-accent text-accent-fg" : "hover:bg-surface-hover"}`}>{f.icon}</button>)}
-            </div>
-            {opt.form === "spray" && <label className="flex items-center gap-1" title="wie dicht ein Strich deckt">Dichte
-              <input type="range" min={2} max={100} value={opt.dichte} onChange={e => setOpt({ ...opt, dichte: +e.target.value })} className="w-20" />
-              <span className="text-xs">{opt.dichte} %</span></label>}
-            {opt.form === "muster" && wz !== "abtoenen" && <div className="flex items-center gap-1">
-              <select className="input text-xs py-0.5" aria-label="Muster" title="»a« malt die gewählte Farbe, »b« die andere" value={opt.muster} onChange={e => setOpt({ ...opt, muster: e.target.value })}>
-                {MUSTER.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
-                {eigeneMuster.length > 0 && <optgroup label="Eigene">{eigeneMuster.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}</optgroup>}
-              </select>
-              {eigeneMuster.some(m => m.id === opt.muster) && <button className="chip px-1" title="eigenes Muster bearbeiten" onClick={() => setMusterEdit(eigeneMuster.find(m => m.id === opt.muster)!)}>✏️</button>}
-              <button className="chip px-1" title="eigenes Muster zeichnen (wird für dich gemerkt)" onClick={() => setMusterEdit("neu")}>＋ eigenes</button>
-            </div>}
-            {opt.form === "stempel" && wz !== "abtoenen" && <>
-              <button className="chip" title="Auswahl (oder ganzes Bild) dieser Ebene wird der Stempel" onClick={() => { kopiereAuswahl(false); setAblageVer(v => v + 1); zeichne(); }}>📋 aus Auswahl</button>
-              <button className="chip" title="ein Bild (PNG) als Stempel laden: Farben auf die Palette, durchsichtige Stellen bleiben frei; höchstens so groß wie die Leinwand" onClick={() => pngStempel.current?.click()}>🖼️ PNG laden</button>
-              <input ref={pngStempel} type="file" accept="image/png,image/gif,image/webp,image/jpeg" className="hidden" aria-label="Bild als Stempel laden" onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) stempelLaden(f); }} />
-              <span className="text-xs text-muted" data-ver={ablageVer}>{ablage.current ? `Stempel ${ablage.current.w}×${ablage.current.h}` : "Ablage leer"}</span>
-            </>}
-          </>}
-          {wz === "stift" && opt.groesse === 1 && <Haken an={opt.pixelgenau} setze={v => setOpt({ ...opt, pixelgenau: v })} titel="Striche ohne dicke Ecken: an Knicken bleibt kein zusätzliches Pixel stehen">◢ pixelgenau</Haken>}
-          {(wz === "rechteck" || wz === "ellipse") && <span className="text-xs text-muted" title="mit Dither wird das Innere gerastert">Rand: gewählte Farbe · innen: die andere (durchsichtig = leer)</span>}
-          {(wz === "fuellen" || wz === "zauberstab") && <Haken an={opt.global} setze={v => setOpt({ ...opt, global: v })} titel="alle Pixel dieser Farbe, nicht nur zusammenhängende">überall</Haken>}
-          {wz === "lasso" && <Haken an={opt.magnet} setze={v => setOpt({ ...opt, magnet: v })} titel="rastet an Umrissen und Farbgrenzen der aktiven Ebene ein und folgt ihnen">🧲 magnetisch</Haken>}
-          {(wz === "auswahl" || wz === "lasso" || wz === "zauberstab") && <span className="text-xs text-muted">Shift: dazu · Alt: weg · Esc: aufheben</span>}
-          {wz === "box" && <BoxFeld p={p} bild={bildOk} art={opt.boxArt} setArt={a => setOpt({ ...opt, boxArt: a })} aendern={aendern} />}
-          {(wz === "drehen" || wz === "verformen") && <TrafoFeld wz={wz} t={trafo} setze={setTrafo} an={trafoAn} anwenden={() => trafoAnwenden()} auswahl={!!auswahl.current} bilder={p.bilder.length} bild={bildOk} />}
-          {(opt.spiegelX || opt.spiegelY || opt.dither) && <span className="ml-auto text-xs text-muted" title="Malhilfen im Werkzeugkasten">{opt.spiegelX ? "⇆ " : ""}{opt.spiegelY ? "⇅ " : ""}{opt.dither ? "▚ Dither" : ""}</span>}
-        </div>
-      )}
-
       <div className="flex flex-1 min-h-0 relative">
         {/* Werkzeugleiste */}
         {!nurLesen && (
-          <Werkzeugkasten wz={wz} setWz={setWz} lage={kastenLage} setLage={setKastenLage}
+          <Werkzeugkasten wz={wz} setWz={waehleWz} standard={standard} setStandard={setStandard} lage={kastenLage} setLage={setKastenLage}
             hilfen={{ spiegelX: opt.spiegelX, spiegelY: opt.spiegelY, dither: opt.dither }} setHilfen={h => setOpt(o => ({ ...o, ...h }))}
             farben={<>
               <div className="relative w-10 h-10 shrink-0" title="linke und rechte Farbe (X tauscht)">
@@ -972,10 +944,68 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
           <div ref={box} className="relative flex-1 min-h-0 bg-surface-hover/40 overflow-hidden touch-none"
             onPointerDownCapture={() => { if (dock && window.innerWidth < 1024) setDock(false); }}>
             <canvas ref={canvas} className="absolute inset-0 w-full h-full"
-              style={{ cursor: nurLesen ? "grab" : wz === "verschieben" ? "move" : wz === "pipette" ? "copy" : "crosshair" }}
+              style={{ cursor: nurLesen || wz === "hand" ? "grab" : wz === "verschieben" ? "move" : wz === "pipette" ? "copy" : "crosshair" }}
               onPointerDown={runter} onPointerMove={bewegen} onPointerUp={hoch} onPointerCancel={hoch}
               onPointerLeave={() => { if (!zug.current) { zeiger.current = null; zeichne(); } }}
               onContextMenu={e => e.preventDefault()} onWheel={rad} />
+            {/* Werkzeugeinstellungen: schwebendes Feld, an der Titelzeile verschiebbar */}
+            {!nurLesen && optZu !== wz && MIT_OPTIONEN.has(wz) && (
+              <div ref={optBox} role="dialog" aria-label={`Einstellungen: ${wzInfo.label}`}
+                className="absolute z-20 card shadow-xl text-sm flex flex-col w-max max-w-[min(46rem,calc(100%-1rem))] max-h-[calc(100%-1rem)] overflow-auto"
+                style={{ left: optLage.x, top: optLage.y }}>
+                <div className="flex items-center gap-2 pl-2 pr-1 py-0.5 border-b border-line cursor-move select-none touch-none bg-surface-hover/50"
+                  title="ziehen zum Verschieben"
+                  onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); optZiehen.current = { dx: e.clientX - optLage.x, dy: e.clientY - optLage.y }; }}
+                  onPointerMove={e => {
+                    if (!optZiehen.current) return;
+                    const el = optBox.current, par = box.current;
+                    const x = e.clientX - optZiehen.current.dx, y = e.clientY - optZiehen.current.dy;
+                    setOptLage(el && par ? { x: Math.max(0, Math.min(par.clientWidth - el.offsetWidth, x)), y: Math.max(0, Math.min(par.clientHeight - el.offsetHeight, y)) } : { x, y });
+                  }}
+                  onPointerUp={() => { optZiehen.current = null; }}>
+                  <span className="font-bold whitespace-nowrap text-xs">{wzInfo.icon} {wzInfo.label}</span>
+                  <span className="flex-1" />
+                  <button className="px-1.5 text-muted hover:text-fg" title="Einstellungen schließen (das Werkzeug bleibt gewählt; Klick auf das Werkzeug öffnet sie wieder)"
+                    aria-label="Einstellungen schließen" onPointerDown={e => e.stopPropagation()} onClick={() => setOptZu(wz)}>✕</button>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 py-1.5">
+                  {wz === "abtoenen" && <span className="text-xs text-muted" title="gewählt wird die nächste Farbe der Palette, die wirklich dunkler bzw. heller ist — der Farbton wandert dabei Richtung Blau bzw. Gelb">Linke Maustaste: dunkler · rechte: heller · jedes Pixel einmal je Strich</span>}
+                  {(wz === "stift" || wz === "radierer" || wz === "abtoenen") && <>
+                    {(opt.form !== "stempel" || wz === "abtoenen") && <label className="flex items-center gap-1" title="Pinselgröße ([ und ], Strg+Mausrad)">Größe
+                      <input type="range" min={1} max={MAX_PINSEL} value={opt.groesse} onChange={e => setOpt({ ...opt, groesse: +e.target.value })} className="w-20" />
+                      <span className="text-xs w-5">{opt.groesse}</span></label>}
+                    <div className="flex gap-0.5" role="group" aria-label="Pinselform" title="Pinselform (Strg+Shift+Mausrad)">
+                      {PINSEL_FORMEN.filter(f => wz !== "abtoenen" || (f.id !== "muster" && f.id !== "stempel")).map(f => <button key={f.id} title={f.label} aria-pressed={opt.form === f.id} onClick={() => setOpt({ ...opt, form: f.id })}
+                        className={`rounded px-1.5 py-0.5 ${opt.form === f.id ? "bg-accent text-accent-fg" : "hover:bg-surface-hover"}`}>{f.icon}</button>)}
+                    </div>
+                    {opt.form === "spray" && <label className="flex items-center gap-1" title="wie dicht ein Strich deckt">Dichte
+                      <input type="range" min={2} max={100} value={opt.dichte} onChange={e => setOpt({ ...opt, dichte: +e.target.value })} className="w-20" />
+                      <span className="text-xs">{opt.dichte} %</span></label>}
+                    {opt.form === "muster" && wz !== "abtoenen" && <div className="flex items-center gap-1">
+                      <select className="input text-xs py-0.5" aria-label="Muster" title="»a« malt die gewählte Farbe, »b« die andere" value={opt.muster} onChange={e => setOpt({ ...opt, muster: e.target.value })}>
+                        {MUSTER.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
+                        {eigeneMuster.length > 0 && <optgroup label="Eigene">{eigeneMuster.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}</optgroup>}
+                      </select>
+                      {eigeneMuster.some(m => m.id === opt.muster) && <button className="chip px-1" title="eigenes Muster bearbeiten" onClick={() => setMusterEdit(eigeneMuster.find(m => m.id === opt.muster)!)}>✏️</button>}
+                      <button className="chip px-1" title="eigenes Muster zeichnen (wird für dich gemerkt)" onClick={() => setMusterEdit("neu")}>＋ eigenes</button>
+                    </div>}
+                    {opt.form === "stempel" && wz !== "abtoenen" && <>
+                      <button className="chip" title="Auswahl (oder ganzes Bild) dieser Ebene wird der Stempel" onClick={() => { kopiereAuswahl(false); setAblageVer(v => v + 1); zeichne(); }}>📋 aus Auswahl</button>
+                      <button className="chip" title="ein Bild (PNG) als Stempel laden: Farben auf die Palette, durchsichtige Stellen bleiben frei; höchstens so groß wie die Leinwand" onClick={() => pngStempel.current?.click()}>🖼️ PNG laden</button>
+                      <input ref={pngStempel} type="file" accept="image/png,image/gif,image/webp,image/jpeg" className="hidden" aria-label="Bild als Stempel laden" onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) stempelLaden(f); }} />
+                      <span className="text-xs text-muted" data-ver={ablageVer}>{ablage.current ? `Stempel ${ablage.current.w}×${ablage.current.h}` : "Ablage leer"}</span>
+                    </>}
+                  </>}
+                  {wz === "stift" && opt.groesse === 1 && <Haken an={opt.pixelgenau} setze={v => setOpt({ ...opt, pixelgenau: v })} titel="Striche ohne dicke Ecken: an Knicken bleibt kein zusätzliches Pixel stehen">◢ pixelgenau</Haken>}
+                  {(wz === "rechteck" || wz === "ellipse") && <span className="text-xs text-muted" title="mit Dither wird das Innere gerastert">Rand: gewählte Farbe · innen: die andere (durchsichtig = leer)</span>}
+                  {(wz === "fuellen" || wz === "zauberstab") && <Haken an={opt.global} setze={v => setOpt({ ...opt, global: v })} titel="alle Pixel dieser Farbe, nicht nur zusammenhängende">überall</Haken>}
+                  {wz === "lasso" && <Haken an={opt.magnet} setze={v => setOpt({ ...opt, magnet: v })} titel="rastet an Umrissen und Farbgrenzen der aktiven Ebene ein und folgt ihnen">🧲 magnetisch</Haken>}
+                  {(wz === "auswahl" || wz === "lasso" || wz === "zauberstab") && <span className="text-xs text-muted">Shift: dazu · Alt: weg · Esc: aufheben</span>}
+                  {wz === "box" && <BoxFeld p={p} bild={bildOk} art={opt.boxArt} setArt={a => setOpt({ ...opt, boxArt: a })} aendern={aendern} />}
+                  {(wz === "drehen" || wz === "verformen") && <TrafoFeld wz={wz} t={trafo} setze={setTrafo} an={trafoAn} anwenden={() => trafoAnwenden()} auswahl={!!auswahl.current} bilder={p.bilder.length} bild={bildOk} />}
+                </div>
+              </div>
+            )}
             {referenz && <ReferenzLeiste r={referenz} setze={setReferenz} />}
             {korr && <FarbKorrekturFeld k={korr.k} setze={k => korrSetzen({ ...korr, k })} vorher={korr.vorher} setVorher={v => korrSetzen({ ...korr, vorher: v })}
               palette={{ alt: korr.alt, neu: korrigierePalette(korr.alt, korr.k) }} uebernehmen={korrUebernehmen} abbrechen={() => korrAbbrechen.current()} />}
@@ -1298,6 +1328,9 @@ function schneide(r: Rahmen, q: Projekt): Rahmen | null {
   const x = Math.max(0, r.x), y = Math.max(0, r.y), x2 = Math.min(q.breite, r.x + r.w), y2 = Math.min(q.hoehe, r.y + r.h);
   return x2 > x && y2 > y ? { x, y, w: x2 - x, h: y2 - y } : null;
 }
+
+/** Werkzeuge mit Einstellungen (die übrigen öffnen kein Feld) */
+const MIT_OPTIONEN = new Set<Werkzeug>(["stift", "radierer", "abtoenen", "fuellen", "rechteck", "ellipse", "auswahl", "lasso", "zauberstab", "box", "drehen", "verformen"]);
 
 function Haken({ an, setze, titel, children }: { an: boolean; setze: (v: boolean) => void; titel?: string; children: ReactNode }) {
   return <label className="flex items-center gap-1 cursor-pointer" title={titel}><input type="checkbox" checked={an} onChange={e => setze(e.target.checked)} />{children}</label>;

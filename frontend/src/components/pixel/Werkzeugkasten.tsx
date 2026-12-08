@@ -3,11 +3,12 @@
  * Pixel-Studio: Werkzeugkasten wie in GIMP. Verwandte Werkzeuge liegen in Gruppen; der Knopf einer Gruppe zeigt
  * das zuletzt benutzte, die übrigen öffnet das Dreieck, ein Rechtsklick oder langes Drücken (Tablet). Darunter
  * die Malhilfen (Symmetrie, Dither) und die beiden Farben. Der Kasten steht links als Leiste oder schwebt als
- * verschiebbares Fenster über der Leinwand.
+ * verschiebbares Fenster über der Leinwand. Esc wechselt zum Standardwerkzeug (anfangs die Hand zum Verschieben
+ * der Ansicht); Strg+Klick auf ein Werkzeug macht es zum Standard.
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-export type Werkzeug = "stift" | "radierer" | "abtoenen" | "fuellen" | "linie" | "rechteck" | "ellipse" | "pipette" | "auswahl" | "lasso" | "zauberstab" | "verschieben" | "drehen" | "verformen" | "box";
+export type Werkzeug = "hand" | "stift" | "radierer" | "abtoenen" | "fuellen" | "linie" | "rechteck" | "ellipse" | "pipette" | "auswahl" | "lasso" | "zauberstab" | "verschieben" | "drehen" | "verformen" | "box";
 
 /** Pipette als Bild: Gummiball, Glasröhrchen mit Farbe und ein Tropfen (kein passendes Emoji vorhanden) */
 export function PipetteIcon() {
@@ -25,6 +26,7 @@ export function PipetteIcon() {
 }
 
 export const WERKZEUGE: { id: Werkzeug; icon: ReactNode; label: string; taste: string }[] = [
+  { id: "hand", icon: "🖐️", label: "Hand (Ansicht verschieben)", taste: "N" },
   { id: "stift", icon: "✏️", label: "Stift", taste: "B" },
   { id: "radierer", icon: "🧽", label: "Radierer", taste: "E" },
   { id: "abtoenen", icon: "🌗", label: "Abtönen", taste: "U" },
@@ -36,13 +38,14 @@ export const WERKZEUGE: { id: Werkzeug; icon: ReactNode; label: string; taste: s
   { id: "auswahl", icon: "⬚", label: "Auswahl", taste: "M" },
   { id: "lasso", icon: "➰", label: "Lasso", taste: "Q" },
   { id: "zauberstab", icon: "🪄", label: "Zauberstab", taste: "W" },
-  { id: "verschieben", icon: "✋", label: "Verschieben", taste: "V" },
+  { id: "verschieben", icon: "✥", label: "Verschieben", taste: "V" },
   { id: "drehen", icon: "🔄", label: "Drehen", taste: "T" },
   { id: "verformen", icon: "🌀", label: "Verformen", taste: "D" },
   { id: "box", icon: "🎯", label: "Hitbox und Anker", taste: "H" },
 ];
 
 export const GRUPPEN: { id: string; label: string; werkzeuge: Werkzeug[] }[] = [
+  { id: "hand", label: "Ansicht", werkzeuge: ["hand"] },
   { id: "auswahl", label: "Auswählen", werkzeuge: ["auswahl", "lasso", "zauberstab"] },
   { id: "trafo", label: "Verschieben und Umformen", werkzeuge: ["verschieben", "drehen", "verformen"] },
   { id: "malen", label: "Malen", werkzeuge: ["stift", "abtoenen"] },
@@ -66,8 +69,15 @@ export function lageLesen(): Lage {
 }
 export function lageMerken(l: Lage) { try { localStorage.setItem(MERK, JSON.stringify(l)); } catch { /* nur für jetzt */ } }
 
-export function Werkzeugkasten({ wz, setWz, hilfen, setHilfen, lage, setLage, farben }: {
-  wz: Werkzeug; setWz: (w: Werkzeug) => void; hilfen: Malhilfen; setHilfen: (h: Malhilfen) => void;
+const STANDARD = "hp_pixel_standardwerkzeug";
+export function standardLesen(): Werkzeug {
+  try { const w = localStorage.getItem(STANDARD); if (WERKZEUGE.some(x => x.id === w)) return w as Werkzeug; } catch { /* Standard */ }
+  return "hand";
+}
+export function standardMerken(w: Werkzeug) { try { localStorage.setItem(STANDARD, w); } catch { /* nur für jetzt */ } }
+
+export function Werkzeugkasten({ wz, setWz, standard, setStandard, hilfen, setHilfen, lage, setLage, farben }: {
+  wz: Werkzeug; setWz: (w: Werkzeug) => void; standard: Werkzeug; setStandard: (w: Werkzeug) => void; hilfen: Malhilfen; setHilfen: (h: Malhilfen) => void;
   lage: Lage; setLage: (l: Lage) => void; farben: ReactNode;
 }) {
   // je Gruppe das zuletzt benutzte Werkzeug (abgeleiteter Zustand, beim Rendern nachgeführt)
@@ -95,9 +105,9 @@ export function Werkzeugkasten({ wz, setWz, hilfen, setHilfen, lage, setLage, fa
     const i = werkzeugInfo(w), mehr = g.werkzeuge.length > 1, aktiv = g.werkzeuge.includes(wz);
     return (
       <div key={g.id} className="relative">
-        <button title={`${i.label} (${i.taste})${mehr ? ` · ${g.label}: Dreieck, Rechtsklick oder lange drücken für die anderen` : ""}`}
+        <button title={`${i.label} (${i.taste})${w === standard ? " · Standard (Esc)" : " · Strg+Klick: als Standard für Esc"}${mehr ? ` · ${g.label}: Dreieck, Rechtsklick oder lange drücken für die anderen` : ""}`}
           aria-label={i.label} aria-pressed={aktiv}
-          onClick={e => { if (lang.current?.ausgeloest) { e.preventDefault(); return; } setWz(w); }}
+          onClick={e => { if (lang.current?.ausgeloest) { e.preventDefault(); return; } if (e.ctrlKey || e.metaKey) setStandard(w); setWz(w); }}
           onContextMenu={e => { e.preventDefault(); if (mehr) oeffne(g.id, e.currentTarget); }}
           onPointerDown={e => {
             if (!mehr) return;
@@ -107,6 +117,7 @@ export function Werkzeugkasten({ wz, setWz, hilfen, setHilfen, lage, setLage, fa
           onPointerUp={() => { if (lang.current) window.clearTimeout(lang.current.t); window.setTimeout(() => { lang.current = null; }, 0); }}
           onPointerLeave={() => { if (lang.current && !lang.current.ausgeloest) { window.clearTimeout(lang.current.t); lang.current = null; } }}
           className={`w-9 h-8 shrink-0 rounded-md text-base flex items-center justify-center ${aktiv ? "bg-accent text-accent-fg" : "hover:bg-surface-hover"}`}>{i.icon}</button>
+        {g.werkzeuge.includes(standard) && <span className="absolute left-0.5 top-0.5 w-1.5 h-1.5 rounded-full bg-amber-400 pointer-events-none" title="Standardwerkzeug (Esc)" />}
         {mehr && <button aria-label={`${g.label}: weitere Werkzeuge`} title={`${g.label}: ${g.werkzeuge.map(x => werkzeugInfo(x).label).join(", ")}`}
           onClick={e => oeffne(g.id, e.currentTarget.parentElement!)}
           className="absolute right-0 bottom-0 w-3.5 h-3.5 flex items-end justify-end p-px">
@@ -138,9 +149,9 @@ export function Werkzeugkasten({ wz, setWz, hilfen, setHilfen, lage, setLage, fa
     <div data-flyout role="menu" aria-label={flyout.label} className="fixed z-[75] card p-1 shadow-xl min-w-44" style={{ left: offen.x, top: offen.y }}>
       <p className="px-2 py-0.5 text-[11px] uppercase tracking-wide text-muted">{flyout.label}</p>
       {flyout.werkzeuge.map(x => { const i = werkzeugInfo(x); return (
-        <button key={x} role="menuitemradio" aria-checked={wz === x} onClick={() => { setWz(x); setOffen(null); }}
+        <button key={x} role="menuitemradio" aria-checked={wz === x} title="Strg+Klick: als Standard für Esc" onClick={e => { if (e.ctrlKey || e.metaKey) setStandard(x); setWz(x); setOffen(null); }}
           className={`w-full flex items-center gap-2 px-2 py-1 rounded text-sm text-left ${wz === x ? "bg-accent text-accent-fg" : "hover:bg-surface-hover"}`}>
-          <span className="w-5 text-center">{i.icon}</span><span className="flex-1">{i.label}</span><span className="text-xs opacity-70">{i.taste}</span>
+          <span className="w-5 text-center">{i.icon}</span><span className="flex-1">{i.label}{x === standard && <span className="ml-1 text-amber-500" title="Standard (Esc)">●</span>}</span><span className="text-xs opacity-70">{i.taste}</span>
         </button>); })}
     </div>
   );
