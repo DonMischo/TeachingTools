@@ -65,6 +65,23 @@ describe("Drei Orte: Regeln", () => {
     expect(d.amZug).toBe(1); // die Verliererseite beginnt
   });
 
+  it("Passen gibt nur den Zug ab, erst zwei Pässe in Folge enden die Runde", () => {
+    let d = brett(["golem", "cerberos", "troll", "brownie"], ["banshee", "dryad", "imp", "thoth"]);
+    d = passen(d); // Seite 0 passt
+    expect(d.amZug).toBe(1);
+    d = legen(d, { karte: "banshee", ort: 0 }); // Seite 1 legt: kein zweiter Pass in Folge
+    expect(d.amZug).toBe(0);
+    d = legen(d, { karte: "golem", ort: 0 }); // Seite 0 darf wieder legen
+    expect(d.seiten[0].passt).toBe(false);
+    d = passen(d); // Seite 1 passt
+    d = legen(d, { karte: "cerberos", ort: 1 });
+    expect(d.runde).toBe(1);
+    d = passen(d); // Seite 1 passt
+    expect(d.runde).toBe(1);
+    d = passen(d); // Seite 0 passt gleich danach: zwei in Folge
+    expect(d.runde).toBe(2);
+  });
+
   it("Deckregel: 12 Karten, höchstens 24 Sterne", () => {
     const einStern = KARTEN.filter(k => k.sterne === 1).slice(0, 12).map(k => k.id);
     expect(deckGueltig(einStern)).toBe(true);

@@ -21,6 +21,7 @@ const DUELL_CSS = `
 const L = {
   du: { de: "Du", en: "You" }, dran: { de: "Du bist dran: Karte wählen, dann einen Ort.", en: "Your turn: pick a card, then a place." },
   denkt: { de: "überlegt …", en: "is thinking …" }, passt: { de: "hat gepasst", en: "has passed" },
+  endet: { de: "Passt du jetzt auch, endet die Runde.", en: "If you pass now too, the round ends." },
   passen: { de: "Passen", en: "Pass" }, runde: { de: "Runde", en: "Round" },
   kniff: { de: "Kniff: Wähle eine deiner Karten auf dem Brett und dann ihren neuen Ort.", en: "Trick: pick one of your cards on the board, then its new place." },
   ohneKniff: { de: "Ohne Kniff legen", en: "Play without trick" }, heim: { de: "Heimatort", en: "Home place" },
@@ -109,7 +110,7 @@ export default function DuellBrett({ deck, gegnerDeck, gegnerName, legende, stuf
     return () => clearTimeout(t);
   }, [runden]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const meinZug = !d.ende && d.amZug === 0 && !d.seiten[0].passt;
+  const meinZug = !d.ende && d.amZug === 0;
   const stand = useMemo(() => rundenStand(d), [d]);
   const kniffMoeglich = useMemo(() => kniffe(d, 0), [d]);
 
@@ -140,16 +141,16 @@ export default function DuellBrett({ deck, gegnerDeck, gegnerName, legende, stuf
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <b>{gegnerName}</b> {punkte(gegnerPunkte)}
         <span className="text-muted" title={tx(L.hand, sprache)}>✋ {d.seiten[1].hand.length} · 🂠 {d.seiten[1].stapel.length}</span>
-        {d.seiten[1].passt && !d.ende && <span className="chip">{tx(L.passt, sprache)}</span>}
-        {!d.ende && d.amZug === 1 && !d.seiten[1].passt && <span className="text-muted animate-pulse">{tx(L.denkt, sprache)}</span>}
+        {d.seiten[1].passt && !d.ende && d.amZug === 0 && <span className="chip">{tx(L.passt, sprache)}</span>}
+        {!d.ende && d.amZug === 1 && <span className="text-muted animate-pulse">{tx(L.denkt, sprache)}</span>}
         <span className="ml-auto text-muted">{tx(L.runde, sprache)} {d.runde}/3</span>
         <button type="button" className="btn-secondary text-xs" onClick={() => setRegeln(r => !r)}>📜 {tx(L.regeln, sprache)}</button>
       </div>
       {regeln && (
         <div className="card p-3 text-xs leading-relaxed">
           {de
-            ? <p>Lege pro Zug eine Karte an einen Ort (höchstens zwei je Ort) oder passe. Jeder Ort zählt einen anderen Wert. Wer an mehr Orten vorn liegt, gewinnt die Runde; wer zuerst zwei Runden hat, das Duell. Deine 12 Karten müssen für alle Runden reichen: Eine Runde aufzugeben kann die nächsten zwei gewinnen.</p>
-            : <p>Each turn, play one card to a place (two per place at most) or pass. Each place counts a different stat. Lead more places to win the round; two rounds win the duel. Your 12 cards must last all rounds: giving up a round can win the next two.</p>}
+            ? <p>Lege pro Zug eine Karte an einen Ort (höchstens zwei je Ort) oder passe. Passen gibt nur den Zug ab, danach darfst du wieder legen; erst wenn beide direkt nacheinander passen, endet die Runde. Jeder Ort zählt einen anderen Wert. Wer an mehr Orten vorn liegt, gewinnt die Runde; wer zuerst zwei Runden hat, das Duell. Deine 12 Karten müssen für alle Runden reichen: Eine Runde aufzugeben kann die nächsten zwei gewinnen.</p>
+            : <p>Each turn, play one card to a place (two per place at most) or pass. Passing only hands over the turn, you may play again later; the round ends when both pass in a row. Each place counts a different stat. Lead more places to win the round; two rounds win the duel. Your 12 cards must last all rounds: giving up a round can win the next two.</p>}
           <ul className="mt-1 grid sm:grid-cols-2 gap-x-4">
             {Object.values(KLASSEN).map(k => <li key={k.icon}><span style={{ color: k.farbe }}>{k.icon} <b>{t(k.faehigkeit, sprache)}</b></span>: {t(k.regel, sprache)}</li>)}
           </ul>
@@ -192,8 +193,9 @@ export default function DuellBrett({ deck, gegnerDeck, gegnerName, legende, stuf
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <b>{tx(L.du, sprache)}</b> {punkte(meinePunkte)}
         <span className="text-muted">{tx(L.hand, sprache)}: {d.seiten[0].hand.length} · 🂠 {d.seiten[0].stapel.length}</span>
-        {d.seiten[0].passt && !d.ende && <span className="chip">{de ? "Du hast gepasst" : "You passed"}</span>}
+        {d.seiten[0].passt && !d.ende && !meinZug && <span className="chip">{de ? "Du hast gepasst" : "You passed"}</span>}
         {meinZug && <span className="text-muted">{kniffOrt !== null ? tx(L.kniff, sprache) : tx(L.dran, sprache)}</span>}
+        {meinZug && kniffOrt === null && d.seiten[1].passt && <span className="font-semibold">{tx(L.endet, sprache)}</span>}
         <span className="ml-auto flex gap-2">
           {kniffOrt !== null && <button className="btn-secondary" onClick={() => spiele(kniffOrt)}>{tx(L.ohneKniff, sprache)}</button>}
           <button className="btn-primary" disabled={!meinZug} onClick={() => { setWahl(null); setKniffOrt(null); setD(alt => passen(alt)); }}>✋ {tx(L.passen, sprache)}</button>

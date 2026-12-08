@@ -3,7 +3,8 @@
  *
  * Aufbau: je 12 Karten (höchstens 24 Sterne), drei von fünf Orten, einer davon Heimatort, je 8 auf die Hand
  * (wer beginnt, 9: sonst gewinnt die andere Seite mit dem letzten Wort zu oft, siehe Test »wer beginnt«).
- * Zug: eine Karte an einen Ort legen (höchstens 2 je Seite und Ort) oder passen; wer passt, ist bis Rundenende raus.
+ * Zug: eine Karte an einen Ort legen (höchstens 2 je Seite und Ort) oder passen. Passen gibt nur den Zug ab;
+ * passen beide nacheinander (zwei Pässe in Folge), endet die Runde. Wer nicht legen kann, passt von selbst.
  * Runde: an jedem Ort gewinnt die höhere Summe, wer mehr Orte hält, gewinnt; sonst entscheidet die Gesamtsumme,
  * sonst bekommen beide einen Punkt. Duell: wer zuerst 2 Punkte hat; beide zugleich = unentschieden.
  * Vor Runde 2 und 3 zieht jede Seite 2, die Verliererseite beginnt.
@@ -137,7 +138,7 @@ export type Zug = { karte: string; ort: number; kniff?: { von: number; i: number
 export const freieOrte = (d: Duell, seite: SeiteNr) => [0, 1, 2].filter(o => d.feld[o][seite].length < PRO_ORT);
 
 export function kannZiehen(d: Duell, seite: SeiteNr): boolean {
-  return !d.ende && !d.seiten[seite].passt && d.seiten[seite].hand.length > 0 && freieOrte(d, seite).length > 0;
+  return !d.ende && d.seiten[seite].hand.length > 0 && freieOrte(d, seite).length > 0;
 }
 
 /** Mögliche Versetzungen für den Kniff (Volk) nach dem Legen an `ort`: eigene andere Karte an einen Ort mit Platz. */
@@ -164,10 +165,11 @@ const kopie = (d: Duell): Duell => ({
 export function legen(alt: Duell, zug: Zug): Duell {
   const seite = alt.amZug;
   const s0 = alt.seiten[seite];
-  if (alt.ende || s0.passt || !s0.hand.includes(zug.karte) || alt.feld[zug.ort][seite].length >= PRO_ORT) throw new Error("Ungültiger Zug");
+  if (alt.ende || !s0.hand.includes(zug.karte) || alt.feld[zug.ort][seite].length >= PRO_ORT) throw new Error("Ungültiger Zug");
   const d = kopie(alt);
   const s = d.seiten[seite];
   const karte = k(zug.karte);
+  s.passt = false;
   // Kniff zuerst auf dem alten Feld auswerten, damit `i` eindeutig ist
   let versetzt: Gelegt | undefined;
   if (zug.kniff && karte.klasse === "folk") {
@@ -208,15 +210,19 @@ export function passen(alt: Duell): Duell {
   return weiter(d);
 }
 
-/** Nächste Seite am Zug; wer nicht mehr legen kann, passt von selbst; passen beide, endet die Runde. */
+/**
+ * Gibt den Zug weiter. `passt` heißt »hat zuletzt gepasst« (Legen löscht es); stehen beide auf `passt`,
+ * waren das zwei Pässe in Folge und die Runde endet. Wer nicht legen kann, passt von selbst.
+ */
 function weiter(d: Duell, wechseln = true): Duell {
-  for (const sn of [0, 1] as SeiteNr[]) if (!d.seiten[sn].passt && !kannZiehen(d, sn)) {
-    d.seiten[sn].passt = true;
-    d.log.push({ art: "passt", seite: sn });
-  }
   if (d.seiten[0].passt && d.seiten[1].passt) return rundeEnde(d);
-  const andere = (1 - d.amZug) as SeiteNr;
-  if (d.seiten[d.amZug].passt || (wechseln && !d.seiten[andere].passt)) d.amZug = andere;
+  if (wechseln) d.amZug = (1 - d.amZug) as SeiteNr;
+  for (let i = 0; i < 2 && !kannZiehen(d, d.amZug); i++) {
+    d.seiten[d.amZug].passt = true;
+    d.log.push({ art: "passt", seite: d.amZug });
+    if (d.seiten[0].passt && d.seiten[1].passt) return rundeEnde(d);
+    d.amZug = (1 - d.amZug) as SeiteNr;
+  }
   return d;
 }
 
@@ -302,7 +308,7 @@ export function computerZug(d: Duell, stufe: Stufe = "mittel", zufall: () => num
 
   const jetzt = rundenStand(d);
   const gegnerRaus = d.seiten[gegner].passt;
-  // Runde schon gewonnen und der Gegner kann nichts mehr tun: Karten sparen
+  // Der Gegner hat gepasst und ich führe: mein Pass beendet die Runde, Karten sparen
   if (gegnerRaus && jetzt.sieger === seite) return null;
 
   const meinePunkte = d.seiten[seite].punkte, seinePunkte = d.seiten[gegner].punkte;
@@ -320,7 +326,7 @@ export function computerZug(d: Duell, stufe: Stufe = "mittel", zufall: () => num
   }
   if (!best) return null;
   if (gegnerRaus) {
-    // Der Gegner ist raus: nur legen, wenn es die Runde dreht; sonst die Runde aufgeben und Karten sparen
+    // Der Gegner hat gepasst: nur legen, wenn es die Runde dreht; sonst mitpassen (Runde abgeben) und Karten sparen
     const nach = legen({ ...d, log: [] }, best);
     const dreht = rundenStand(nach).sieger === seite || (nach.rundenSieger.at(-1) === seite);
     if (!dreht && d.runde < 3 && stufe !== "leicht") return null;
