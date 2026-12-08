@@ -1,0 +1,48 @@
+import { describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { GRUPPEN, WERKZEUGE, Werkzeugkasten, type Malhilfen, type Werkzeug } from "@/components/pixel/Werkzeugkasten";
+
+const lage = { schwebend: false, x: 10, y: 10 };
+const hilfen: Malhilfen = { spiegelX: false, spiegelY: false, dither: false };
+
+function kasten(over: Partial<Parameters<typeof Werkzeugkasten>[0]> = {}) {
+  const p = { wz: "stift" as Werkzeug, setWz: vi.fn(), hilfen, setHilfen: vi.fn(), lage, setLage: vi.fn(), farben: null, ...over };
+  return { ...render(<Werkzeugkasten {...p} />), p };
+}
+
+describe("Werkzeugkasten", () => {
+  it("jedes Werkzeug steht in genau einer Gruppe", () => {
+    const alle = GRUPPEN.flatMap(g => g.werkzeuge);
+    expect([...alle].sort()).toEqual(WERKZEUGE.map(w => w.id).sort());
+  });
+
+  it("Rechtsklick öffnet die Gruppe, ein Eintrag wählt das Werkzeug", () => {
+    const { p } = kasten({ wz: "auswahl" });
+    fireEvent.contextMenu(screen.getByRole("button", { name: "Auswahl" }));
+    fireEvent.click(screen.getByRole("menuitemradio", { name: /Zauberstab/ }));
+    expect(p.setWz).toHaveBeenCalledWith("zauberstab");
+  });
+
+  it("die Gruppe zeigt das aktive Werkzeug, das Dreieck öffnet die anderen", () => {
+    kasten({ wz: "ellipse" });
+    expect(screen.queryByRole("button", { name: "Linie" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Formen: weitere Werkzeuge" }));
+    expect(screen.getAllByRole("menuitemradio").map(b => b.textContent)).toEqual(["📏LinieL", "⬜RechteckR", "⭕EllipseO"]);
+  });
+
+  it("Malhilfen schalten Symmetrie und Dither", () => {
+    const { p } = kasten();
+    fireEvent.click(screen.getByRole("button", { name: /Dither/ }));
+    expect(p.setHilfen).toHaveBeenCalledWith({ ...hilfen, dither: true });
+  });
+
+  it("lässt sich lösen und wieder andocken", () => {
+    const { p, unmount } = kasten();
+    fireEvent.click(screen.getByTitle(/schwebendes Fenster/));
+    expect(p.setLage).toHaveBeenCalledWith({ ...lage, schwebend: true });
+    unmount();
+    const b = kasten({ lage: { ...lage, schwebend: true } });
+    fireEvent.click(screen.getByTitle(/andocken/));
+    expect(b.p.setLage).toHaveBeenCalledWith({ ...lage, schwebend: false });
+  });
+});

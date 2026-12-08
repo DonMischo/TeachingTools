@@ -26,6 +26,7 @@ import { FormatWahl } from "./FormatWahl";
 import { Menueleiste, Panel, type Eintrag, type Menue } from "./Menue";
 import { ExportFenster } from "./ExportFenster";
 import { LospecFenster } from "./LospecFenster";
+import { lageLesen, lageMerken, Werkzeugkasten, WERKZEUGE, type Werkzeug } from "./Werkzeugkasten";
 import { KartenFenster } from "./KartenFenster";
 import { AUTO_BILDER, randKacheln } from "@/lib/pixel/karte";
 import { pruefen, type Befund } from "@/lib/pixel/pruefen";
@@ -42,24 +43,6 @@ import { MusterEditor } from "./MusterEditor";
 
 type Dlg = ReturnType<typeof useDialog>;
 
-type Werkzeug = "stift" | "radierer" | "abtoenen" | "fuellen" | "linie" | "rechteck" | "ellipse" | "pipette" | "auswahl" | "lasso" | "zauberstab" | "verschieben" | "drehen" | "verformen" | "box";
-const WERKZEUGE: { id: Werkzeug; icon: string; label: string; taste: string }[] = [
-  { id: "stift", icon: "✏️", label: "Stift", taste: "B" },
-  { id: "radierer", icon: "🧽", label: "Radierer", taste: "E" },
-  { id: "abtoenen", icon: "🌗", label: "Abtönen", taste: "U" },
-  { id: "fuellen", icon: "🪣", label: "Füllen", taste: "G" },
-  { id: "linie", icon: "📏", label: "Linie", taste: "L" },
-  { id: "rechteck", icon: "⬜", label: "Rechteck", taste: "R" },
-  { id: "ellipse", icon: "⭕", label: "Ellipse", taste: "O" },
-  { id: "pipette", icon: "💧", label: "Pipette", taste: "I" },
-  { id: "auswahl", icon: "⬚", label: "Auswahl", taste: "M" },
-  { id: "lasso", icon: "➰", label: "Lasso", taste: "Q" },
-  { id: "zauberstab", icon: "🪄", label: "Zauberstab", taste: "W" },
-  { id: "verschieben", icon: "✋", label: "Verschieben", taste: "V" },
-  { id: "drehen", icon: "🔄", label: "Drehen", taste: "T" },
-  { id: "verformen", icon: "🌀", label: "Verformen", taste: "D" },
-  { id: "box", icon: "🎯", label: "Hitbox und Anker", taste: "H" },
-];
 const ZOOMS = [1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64];
 /** Rückgängig-Liste: höchstens so viele Pixel insgesamt */
 const UNDO_PIXEL = 24_000_000;
@@ -134,6 +117,9 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const [dock, setDock] = useState(true);
   useEffect(() => { if (window.innerWidth < 1024) setDock(false); }, []);
   const [zeitOffen, setZeitOffen] = useState(true);
+  const [bilderZu, setBilderZu] = useState(false);
+  const [kastenLage, setKastenLage0] = useState(lageLesen);
+  const setKastenLage = (l: typeof kastenLage) => { setKastenLage0(l); lageMerken(l); };
   const [bewegungOffen, setBewegungOffen] = useState(false);
   const [formatOffen, setFormatOffen] = useState<[number, number] | null>(null);
   const [hilfe, setHilfe] = useState(false);
@@ -854,6 +840,8 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       "-",
       { text: "Felder rechts", an: dock, taste: "Tab", tun: () => setDock(d => !d) },
       { text: "Zeitleiste", an: zeitOffen, tun: () => setZeitOffen(z => !z) },
+      { text: "Bilderreihe eingeklappt", an: bilderZu, aus: !zeitOffen, titel: "nur die Knopfzeile der Zeitleiste zeigen — mehr Platz für die Leinwand", tun: () => setBilderZu(z => !z) },
+      { text: "Werkzeugkasten schwebend", an: kastenLage.schwebend, aus: nurLesen, titel: "als verschiebbares Fenster über der Leinwand statt als Leiste links", tun: () => setKastenLage({ ...kastenLage, schwebend: !kastenLage.schwebend }) },
     ] },
     { titel: "Animation", eintraege: [
       { text: abspielen ? "⏸ Anhalten" : "▶ Abspielen", aus: p.bilder.length < 2, tun: () => setAbspielen(!abspielen) },
@@ -937,27 +925,22 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
           {(wz === "auswahl" || wz === "lasso" || wz === "zauberstab") && <span className="text-xs text-muted">Shift: dazu · Alt: weg · Esc: aufheben</span>}
           {wz === "box" && <BoxFeld p={p} bild={bildOk} art={opt.boxArt} setArt={a => setOpt({ ...opt, boxArt: a })} aendern={aendern} />}
           {(wz === "drehen" || wz === "verformen") && <TrafoFeld wz={wz} t={trafo} setze={setTrafo} an={trafoAn} anwenden={() => trafoAnwenden()} auswahl={!!auswahl.current} bilder={p.bilder.length} bild={bildOk} />}
-          <span className="flex-1" />
-          <Haken an={opt.spiegelX} setze={v => setOpt({ ...opt, spiegelX: v })} titel="Symmetrie links/rechts">⇆</Haken>
-          <Haken an={opt.spiegelY} setze={v => setOpt({ ...opt, spiegelY: v })} titel="Symmetrie oben/unten">⇅</Haken>
-          <Haken an={opt.dither} setze={v => setOpt({ ...opt, dither: v })} titel="nur jedes zweite Pixel (Schachbrett) – für Verläufe">▚ Dither</Haken>
+          {(opt.spiegelX || opt.spiegelY || opt.dither) && <span className="ml-auto text-xs text-muted" title="Malhilfen im Werkzeugkasten">{opt.spiegelX ? "⇆ " : ""}{opt.spiegelY ? "⇅ " : ""}{opt.dither ? "▚ Dither" : ""}</span>}
         </div>
       )}
 
       <div className="flex flex-1 min-h-0 relative">
         {/* Werkzeugleiste */}
         {!nurLesen && (
-          <nav aria-label="Werkzeuge" className="w-12 shrink-0 border-r border-line bg-surface flex flex-col items-center gap-0.5 py-1 overflow-y-auto">
-            {WERKZEUGE.map(w => (
-              <button key={w.id} title={`${w.label} (${w.taste})`} aria-label={w.label} aria-pressed={wz === w.id} onClick={() => setWz(w.id)}
-                className={`w-9 h-8 shrink-0 rounded-md text-base ${wz === w.id ? "bg-accent text-accent-fg" : "hover:bg-surface-hover"}`}>{w.icon}</button>
-            ))}
-            <div className="mt-2 relative w-10 h-10 shrink-0" title="linke und rechte Farbe (X tauscht)">
-              <span className="absolute right-0 bottom-0"><Feld wert={farbe[1]} p={p} titel="rechte Farbe" /></span>
-              <span className="absolute left-0 top-0 z-10"><Feld wert={farbe[0]} p={p} titel="linke Farbe" /></span>
-            </div>
-            <button className="text-xs text-muted shrink-0" title="Farben tauschen (X)" onClick={() => setFarbe([farbe[1], farbe[0]])}>⇄</button>
-          </nav>
+          <Werkzeugkasten wz={wz} setWz={setWz} lage={kastenLage} setLage={setKastenLage}
+            hilfen={{ spiegelX: opt.spiegelX, spiegelY: opt.spiegelY, dither: opt.dither }} setHilfen={h => setOpt(o => ({ ...o, ...h }))}
+            farben={<>
+              <div className="relative w-10 h-10 shrink-0" title="linke und rechte Farbe (X tauscht)">
+                <span className="absolute right-0 bottom-0"><Feld wert={farbe[1]} p={p} titel="rechte Farbe" /></span>
+                <span className="absolute left-0 top-0 z-10"><Feld wert={farbe[0]} p={p} titel="linke Farbe" /></span>
+              </div>
+              <button className="text-xs text-muted shrink-0" title="Farben tauschen (X)" onClick={() => setFarbe([farbe[1], farbe[0]])}>⇄</button>
+            </>} />
         )}
 
         {/* Leinwand + Zeitleiste */}
@@ -973,7 +956,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
             {pruefung && <PruefFeld befunde={pruefung} marke={pruefMarke} setMarke={setPruefMarke} neu={pruefenJetzt} zu={() => setPruefung(null)} />}
             {fehler && <p role="alert" className="absolute top-2 left-1/2 -translate-x-1/2 max-w-[90%] card px-3 py-1.5 text-sm text-bad shadow-lg">{fehler} <button className="underline ml-1" onClick={() => setFehler("")}>ok</button></p>}
           </div>
-          {zeitOffen && <Zeitleiste dlg={dlg} p={p} ver={ver} bild={bildOk} setBild={setBild} bereich={bereich} setBereich={setBereich} nurLesen={nurLesen}
+          {zeitOffen && <Zeitleiste zu={bilderZu} setZu={setBilderZu} dlg={dlg} p={p} ver={ver} bild={bildOk} setBild={setBild} bereich={bereich} setBereich={setBereich} nurLesen={nurLesen}
             aendern={aendern} bewegungOeffnen={() => setBewegungOffen(true)} />}
           {/* Statusleiste */}
           <footer className="flex items-center gap-3 px-2 h-7 border-t border-line bg-surface text-xs text-muted shrink-0 whitespace-nowrap overflow-hidden">
@@ -1319,15 +1302,17 @@ function EbenenBild({ p, ver, ebene, bild }: { p: Projekt; ver: number; ebene: s
   return <MiniBild zeichne={z} ver={ver} groesse={24} />;
 }
 
-function Zeitleiste({ dlg, p, ver, bild, setBild, bereich, setBereich, nurLesen, aendern, bewegungOeffnen }: {
-  dlg: Dlg; p: Projekt; ver: number; bild: number; setBild: (k: number) => void; bereich: [number, number]; setBereich: (b: [number, number]) => void;
+function Zeitleiste({ zu, setZu, dlg, p, ver, bild, setBild, bereich, setBereich, nurLesen, aendern, bewegungOeffnen }: {
+  zu: boolean; setZu: (z: boolean) => void; dlg: Dlg; p: Projekt; ver: number; bild: number; setBild: (k: number) => void; bereich: [number, number]; setBereich: (b: [number, number]) => void;
   nurLesen: boolean; aendern: (f: () => void) => void; bewegungOeffnen: () => void;
 }) {
   const [a, b] = [Math.min(...bereich), Math.max(...bereich)];
   return (
     <section className="border-t border-line bg-surface px-2 py-1 flex flex-col gap-1 shrink-0" aria-label="Zeitleiste">
       <div className="flex flex-wrap items-center gap-1 text-xs">
-        <span className="font-bold mr-1">🎞️ Bilder</span>
+        <button className="font-bold mr-1 flex items-center gap-1 hover:text-accent" aria-expanded={!zu} title={zu ? "Bilderreihe zeigen" : "Bilderreihe einklappen (mehr Platz für die Leinwand)"} onClick={() => setZu(!zu)}>
+          <span className="w-3 text-muted">{zu ? "▸" : "▾"}</span>🎞️ Bilder{zu && <span className="font-normal text-muted">{bild + 1}/{p.bilder.length}</span>}
+        </button>
         {!nurLesen && <>
           <button className="chip" disabled={p.bilder.length >= MAX_BILDER} title="leeres Bild dahinter" onClick={() => { aendern(() => bildEinfuegen(p, bild, false)); setBild(bild + 1); setBereich([bild + 1, bild + 1]); }}>＋ leer</button>
           <button className="chip" disabled={p.bilder.length >= MAX_BILDER} title="Bild verdoppeln" onClick={() => { aendern(() => bildEinfuegen(p, bild, true)); setBild(bild + 1); setBereich([bild + 1, bild + 1]); }}>⧉ Kopie</button>
@@ -1352,7 +1337,7 @@ function Zeitleiste({ dlg, p, ver, bild, setBild, bereich, setBereich, nurLesen,
           if (n) aendern(() => { p.tags.push({ name: n.slice(0, 30), von: a, bis: b }); });
         }}>＋ Tag {a + 1}–{b + 1}</button>}
       </div>
-      <div className="flex gap-1 overflow-x-auto pb-0.5">
+      {!zu && <div className="flex gap-1 overflow-x-auto pb-0.5">
         {p.bilder.map((_, k) => (
           <button key={k} onClick={e => { setBild(k); setBereich(e.shiftKey ? [bild, k] : [k, k]); }}
             title="Klick: Bild wählen · Shift+Klick: Bereich (für Tags und Vorschau)"
@@ -1361,7 +1346,7 @@ function Zeitleiste({ dlg, p, ver, bild, setBild, bereich, setBereich, nurLesen,
             <span className="text-[10px] text-muted">{k + 1}</span>
           </button>
         ))}
-      </div>
+      </div>}
     </section>
   );
 }
