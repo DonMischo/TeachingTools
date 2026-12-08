@@ -52,15 +52,20 @@ function zufallMit(saat: number) {
   };
 }
 
+/** Abklingzeit der Spezialaktion: so lange (von–bis, ms) kommt sie nach einem Mal nicht wieder */
+export const ABKLINGEN_MS: [number, number] = [12000, 25000];
+
 export class Wandel {
   private zufall: () => number;
   private jetztAb: Abschnitt;
   private rechts: boolean;
   private grenzen: [number, number];
   private tempo: number;
+  /** frühester Beginn der nächsten Spezialaktion (Abklingzeit) */
+  private spezialAb = 0;
 
   /**
-   * nr: Sichtungsnummer (Saat); x: Platz; spezialMs: Dauer einer Aktionsfolge;
+   * nr: Sichtungsnummer (Saat); x: Platz; spezialMs: Dauer einer Aktionsfolge (läuft einmal);
    * Fliegendes (nach tier.ruhe) hat mehr Spielraum, ist flotter und treibt auf und ab;
    * rechts: Blickrichtung am Anfang
    */
@@ -87,14 +92,18 @@ export class Wandel {
     const x = a.x1;
     const w = z();
     // nach dem Ausruhen erst einmal wach dastehen
-    const tun: Tun = a.tun === "ausruhen" ? "ruhig" : w < 0.4 ? "ruhig" : w < 0.72 ? "laufen" : w < 0.86 ? "spezial" : "ausruhen";
+    let tun: Tun = a.tun === "ausruhen" ? "ruhig" : w < 0.4 ? "ruhig" : w < 0.72 ? "laufen" : w < 0.86 ? "spezial" : "ausruhen";
+    // die Spezialaktion braucht nach jedem Mal eine Weile, bis sie wieder dran ist
+    if (tun === "spezial" && start < this.spezialAb) tun = "ruhig";
     if (tun === "laufen") {
       const [lo, hi] = this.grenzen;
       const ziel = lo + z() * (hi - lo);
       if (Math.abs(ziel - x) < 0.004) return { tun: "ruhig", start, dauer: 2000, x0: x, x1: x };
       return { tun, start, dauer: (Math.abs(ziel - x) / this.tempo) * 1000, x0: x, x1: ziel };
     }
-    const dauer = tun === "ruhig" ? 2500 + z() * 3500 : tun === "spezial" ? this.spezialMs * (1 + Math.floor(z() * 2)) : 4000 + z() * 5000;
+    // Spezialaktion einmal, danach kurz stehen; dann zählt die Abklingzeit
+    const dauer = tun === "ruhig" ? 2500 + z() * 3500 : tun === "spezial" ? this.spezialMs + 1500 + z() * 1500 : 4000 + z() * 5000;
+    if (tun === "spezial") this.spezialAb = start + dauer + ABKLINGEN_MS[0] + z() * (ABKLINGEN_MS[1] - ABKLINGEN_MS[0]);
     return { tun, start, dauer, x0: x, x1: x };
   }
 

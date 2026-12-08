@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { spielraum, Wandel, ZEILE, type Tun } from "@/lib/ruhesafari/verhalten";
+import { ABKLINGEN_MS, spielraum, Wandel, ZEILE, type Tun } from "@/lib/ruhesafari/verhalten";
 import { kreaturBildJetzt, figurFuer, spiegeln } from "@/components/ruhesafari/stile/kreatur";
+import { ZEILEN_MS } from "@/lib/pixel/kreaturen";
 
 const BODEN = { ort: { x: [0.3, 0.7] as [number, number], y: [0.85, 0.95] as [number, number] }, groesse: 0.2, ruhe: "atmen" as const };
 const LUFT = { ...BODEN, ruhe: "schweben" as const };
@@ -57,6 +58,31 @@ describe("Ruhe-Safari: was Fabelwesen tun", () => {
       expect(Math.floor(k / 4)).toBe(ZEILE[tun]);
     }
     expect(Math.floor(kreaturBildJetzt(f, null, true, 500).k / 4)).toBe(1);
+  });
+
+  it("Spezialaktion, Ruhen und Stehen laufen einmal durch, nur Bewegung in Schleife", () => {
+    const f = figurFuer("einhorn")!;
+    const bild = (tun: Tun, zeit: number) => kreaturBildJetzt(f, { tun, zeit, dx: 0, dy: 0, rechts: true }, false, 0).k;
+    const nachEinmal = (tun: Tun) => 4 * ZEILEN_MS[ZEILE[tun]] + 10;
+    expect(bild("spezial", nachEinmal("spezial") - 20)).toBe(ZEILE.spezial * 4 + 3);
+    expect(bild("spezial", nachEinmal("spezial"))).toBe(0); // steht dann still
+    expect(bild("ruhig", nachEinmal("ruhig"))).toBe(0);
+    expect(bild("ausruhen", nachEinmal("ausruhen") * 3)).toBe(ZEILE.ausruhen * 4 + 3); // bleibt liegen
+    expect(bild("laufen", nachEinmal("laufen"))).toBe(ZEILE.laufen * 4); // läuft weiter
+    // Schwebendes bewegt die Flügel auch im Stehen weiter
+    const luft = figurFuer("phoenix")!;
+    expect(kreaturBildJetzt(luft, { tun: "ruhig", zeit: 4 * ZEILEN_MS[0] + 10, dx: 0, dy: 0, rechts: true }, false, 0).k).toBe(0);
+    expect(kreaturBildJetzt(luft, { tun: "ruhig", zeit: 5 * ZEILEN_MS[0] + 10, dx: 0, dy: 0, rechts: true }, false, 0).k).toBe(1);
+  });
+
+  it("nach einer Spezialaktion dauert es, bis die nächste kommt", () => {
+    for (const nr of [1, 2, 3, 5, 8, 13]) {
+      const v = verlauf(new Wandel(nr, BODEN, 0.5, 600, true), 900_000, 100);
+      const starts: number[] = [];
+      v.forEach((s, i) => { if (s.tun === "spezial" && (i === 0 || v[i - 1].tun !== "spezial" || s.zeit < v[i - 1].zeit)) starts.push(i * 100); });
+      expect(starts.length).toBeGreaterThan(1);
+      for (let i = 1; i < starts.length; i++) expect(starts[i] - starts[i - 1]).toBeGreaterThanOrEqual(ABKLINGEN_MS[0]);
+    }
   });
 
   it("Bögen mit Blick nach links werden zum Rechtslaufen gespiegelt", () => {

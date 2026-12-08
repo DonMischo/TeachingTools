@@ -33,7 +33,7 @@ export function figurFuer(id: string): KreaturFigur | null {
 }
 
 /** Dauer einer Aktionsfolge (Zeile 2 einmal durch) */
-const SPEZIAL_MS = 4 * ZEILEN_MS[2] * 2;
+const SPEZIAL_MS = 4 * ZEILEN_MS[2];
 
 /** Ablauf einer Sichtung: was das Wesen tut und wohin es läuft */
 export const neuerWandel = (s: Sichtung, tier: Pick<Tier, "ort" | "groesse" | "ruhe">) =>
@@ -42,12 +42,22 @@ export const neuerWandel = (s: Sichtung, tier: Pick<Tier, "ort" | "groesse" | "r
 /**
  * Welches Bild (0–15) samt Hüpfer dran ist: Zeile nach Tätigkeit (ruhig, laufen/fliegen,
  * Spezialaktion, ausruhen), auf der Flucht bewegen im Eiltempo, ohne Stand Bild 0.
+ * Nur Bewegung läuft in Schleife (laufen, fliegen, Flucht, Schweben in der Luft); alles andere
+ * spielt seine Zeile einmal und steht dann still bis zur nächsten Tätigkeit – wer ausruht,
+ * bleibt im letzten Bild liegen.
  */
 export function kreaturBildJetzt(f: KreaturFigur, stand: Stand | null, fliehend: boolean, fluchtMs: number) {
   const zeile = fliehend ? 1 : stand ? ZEILE[stand.tun] : 0;
   const ms = fliehend ? 80 : ZEILEN_MS[zeile];
   const zeit = fliehend ? fluchtMs : (stand?.zeit ?? 0);
-  const i = stand || fliehend ? Math.floor(zeit / ms) % 4 : 0;
+  let i = 0;
+  if (fliehend || stand) {
+    const n = Math.floor(zeit / ms);
+    const schleife = fliehend || stand!.tun === "laufen" || (stand!.tun === "ruhig" && f.fliegt);
+    if (schleife || n < 4) i = n % 4;
+    else if (stand!.tun === "ausruhen") i = 3;
+    else return { k: 0, dy: 0 };
+  }
   return { k: zeile * 4 + i, dy: f.fliegt ? [0, 2, 3, 2][i] : 0 };
 }
 
