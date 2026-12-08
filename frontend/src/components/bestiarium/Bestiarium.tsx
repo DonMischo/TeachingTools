@@ -17,10 +17,15 @@ import Welt, { type WeltObjekt } from "./Welt";
 import Sammelbuch from "./Sammelbuch";
 import { Begegnung, Fenster } from "./Begegnung";
 import { KARTEN_CSS } from "./WesenKarte";
+import DuellBrett from "./DuellBrett";
+import DeckWahl from "./DeckWahl";
+import { aktuellesDeck, gegnerDeck, startkarten } from "@/lib/bestiarium/deck";
+import type { Stufe } from "@/lib/bestiarium/duell";
 import { WesenBild } from "./WesenBild";
 
-type Reiter = "welt" | "buch";
-type Gespraech = { wer: string; zeilen: string[]; karte?: Karte };
+type Reiter = "welt" | "buch" | "deck";
+type Kampf = { gegner: string; deck: string[]; legende?: string; stufe: Stufe; wesen?: Karte; hueter?: boolean };
+type Gespraech = { wer: string; zeilen: string[]; karte?: Karte; hueter?: boolean };
 
 /** Lässt sich die Begegnung schon spielen? (Duelle kommen mit dem Kartenspiel.) */
 export function spielbar(k: Karte, text?: WesenText): boolean {
@@ -30,6 +35,7 @@ export function spielbar(k: Karte, text?: WesenText): boolean {
     case "riddle": return !!text.raetsel;
     case "talk": return !!text.gespraech;
     case "by_alignment_roll": return !!text.hilfe || !!text.raetsel;
+    case "duel": case "legendary_duel": return true;
     default: return false;
   }
 }
@@ -47,12 +53,21 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const [gespraech, setGespraech] = useState<Gespraech | null>(null);
   const [neu, setNeu] = useState<string | null>(null);
   const [meldung, setMeldung] = useState<string | null>(null);
+  const [kampf, setKampf] = useState<Kampf | null>(null);
   const { melden } = useStandMelden("bestiarium");
   const region = stand.region;
   const karte = KARTEN_DER_REGIONEN[region];
   const de = sprache === "de";
 
   useEffect(() => { let an = true; texteLaden(region).then(x => an && setTexte(x)); return () => { an = false; }; }, [region]);
+  // Startkarten: die zwölf Seiten, die im Buch geblieben sind (auch für alle, die vor dem Duell angefangen haben)
+  useEffect(() => {
+    if (stand.intro && !stand.startkarten) setStand(s => {
+      let n: Stand = { ...s, startkarten: true };
+      for (const id of startkarten("village")) n = mitStufe(n, id, "getroffen");
+      return n;
+    });
+  }, [stand.intro, stand.startkarten, setStand]);
   useEffect(() => { if (!meldung) return; const t = setTimeout(() => setMeldung(null), 2600); return () => clearTimeout(t); }, [meldung]);
 
   const wesen = useMemo(() => KARTEN.filter(k => k.region === region), [region]);
@@ -95,6 +110,13 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       const n = (DORFLEUTE[region] ?? []).find(x => x.id === rest);
       if (!n) return;
       if (n.id === "lexi") { setGespraech(lexi()); return; }
+      if (n.id === "hueter") {
+        const deck = aktuellesDeck(stand);
+        if (stand.hueter?.includes(region)) { setGespraech({ wer: n.name[sprache], zeilen: [de ? "Du hast mich schon besiegt. Das nächste Kapitel wartet, sobald die Seiten der anderen Regionen geprüft sind." : "You have beaten me already. The next chapter opens once the pages of the other regions are checked."] }); return; }
+        if (!deck) { setGespraech({ wer: n.name[sprache], zeilen: [de ? "Komm wieder, wenn du ein Deck aus 12 Karten hast." : "Come back when you have a 12-card deck."] }); return; }
+        setGespraech({ wer: n.name[sprache], zeilen: [de ? "Ich hüte dieses Kapitel. Schlag mich im Duell mit meinen stärksten Karten, dann ist das Dorf geschafft." : "I keep this chapter. Beat my strongest cards in a duel and the village is done."], hueter: true });
+        return;
+      }
       // Gerücht über ein noch unbekanntes Wesen, das man schon finden kann
       const kandidaten = aktiv.filter(k => !stand.karten[k.id]);
       const rnd = zufallAus(`${n.id}:${Object.keys(stand.karten).length}`);
@@ -129,7 +151,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   };
 
   const z = zaehlen(stand, region);
-  const fenster = !!begegnung || !!gespraech || !stand.intro;
+  const fenster = !!begegnung || !!gespraech || !stand.intro || !!kampf;
 
   return (
     <div className="max-w-[var(--seite-breite)] mx-auto p-4 flex flex-col gap-4">
@@ -148,7 +170,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
 
       <div className="flex flex-wrap items-center gap-3">
         <div className="inline-flex rounded-xl border border-line p-1 bg-surface">
-          {([["welt", de ? "🗺️ Welt" : "🗺️ World"], ["buch", de ? "📖 Sammelbuch" : "📖 Collection"]] as [Reiter, string][]).map(([r, l]) => (
+          {([["welt", de ? "🗺️ Welt" : "🗺️ World"], ["buch", de ? "📖 Sammelbuch" : "📖 Collection"], ["deck", "🃏 Deck"]] as [Reiter, string][]).map(([r, l]) => (
             <button key={r} type="button" onClick={() => setReiter(r)} className={`px-3 py-1.5 rounded-lg text-sm ${reiter === r ? "bg-accent text-accent-fg" : ""}`}>{l}</button>
           ))}
         </div>
@@ -160,9 +182,28 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         </span>
       </div>
 
-      {reiter === "welt" ? (
+      {kampf ? (
+        <DuellBrett key={kampf.gegner + (kampf.wesen?.id ?? "")} deck={kampf.deck} gegnerDeck={kampf.hueter ? gegnerDeck(region, null, true) : gegnerDeck(region, kampf.wesen?.id ?? null)}
+          gegnerName={kampf.gegner} legende={kampf.legende} stufe={kampf.stufe} sprache={sprache}
+          onEnde={ende => {
+            const k = kampf.wesen;
+            if (ende === "sieg0" && k) {
+              setStand(s => mitStufe(s, k.id, "getroffen"));
+              setNeu(k.id);
+              melden.erkundet(`Duell gewonnen: ${t(k.name, "de")}`, "karten");
+              setMeldung(`🏆 ${t(k.name, sprache)}: ${de ? "Karte gewonnen!" : "card won!"}`);
+            } else if (ende === "sieg0" && kampf.hueter) {
+              setStand(s => ({ ...s, hueter: [...new Set([...(s.hueter ?? []), region])] }));
+              melden.erkundet(`Hüter besiegt: ${t(REGIONEN[region]?.name, "de")}`, "hueter");
+              setGespraech({ wer: kampf.gegner, zeilen: [de ? "Gut gespielt! Das Kapitel »Dorf und Hof« ist geschafft. Die nächsten Regionen öffnen sich, sobald ihre Seiten geprüft sind." : "Well played! The chapter “Village and farm” is done. The next regions open once their pages are checked."] });
+            }
+            setKampf(null);
+          }} />
+      ) : reiter === "deck" ? (
+        <DeckWahl stand={stand} sprache={sprache} setDeck={deck => setStand(s => ({ ...s, deck }))} />
+      ) : reiter === "welt" ? (
         <div className="relative">
-          <Welt karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} onPos={setPos} />
+          <Welt karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? undefined} onPos={setPos} />
           {meldung && <div className="absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-surface px-3 py-1 text-sm font-semibold shadow" role="status">{meldung}</div>}
         </div>
       ) : (
@@ -195,13 +236,29 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
           <h2 className="font-bold">{gespraech.wer}</h2>
           {gespraech.zeilen.map((z, i) => <p key={i} className="text-sm">{z}</p>)}
           {gespraech.karte && <p className="text-xs text-muted">📖 {de ? "Neues Gerücht im Sammelbuch" : "New rumour in your collection"}</p>}
-          <div className="flex justify-end"><button className="btn-primary" autoFocus onClick={() => setGespraech(null)}>{de ? "Danke!" : "Thanks!"}</button></div>
+          <div className="flex justify-end gap-2">
+            {gespraech.hueter && (
+              <button className="btn-primary" onClick={() => {
+                const deck = aktuellesDeck(stand);
+                if (deck) setKampf({ gegner: gespraech.wer, deck, stufe: "schwer", hueter: true });
+                setGespraech(null);
+              }}>⚔️ {de ? "Duell annehmen" : "Accept the duel"}</button>
+            )}
+            <button className={gespraech.hueter ? "btn-secondary" : "btn-primary"} autoFocus onClick={() => setGespraech(null)}>{gespraech.hueter ? (de ? "Später" : "Later") : de ? "Danke!" : "Thanks!"}</button>
+          </div>
         </Fenster>
       )}
 
       {begegnung && texte[begegnung.karte.id] && (
         <Begegnung karte={begegnung.karte} text={texte[begegnung.karte.id]} art={begegnung.art} tasche={stand.tasche} sprache={sprache}
           onSchliessen={() => setBegegnung(null)}
+          onDuell={aktuellesDeck(stand) ? () => {
+            const k = begegnung.karte;
+            const legendaer = begegnung.art === "legendary_duel";
+            setKampf({ gegner: t(k.name, sprache) || k.id, deck: aktuellesDeck(stand)!, wesen: k, legende: legendaer ? k.id : undefined,
+              stufe: legendaer || k.sterne === 3 ? "schwer" : k.sterne === 2 ? "mittel" : "leicht" });
+            setBegegnung(null);
+          } : null}
           onGewonnen={abgegeben => {
             const k = begegnung.karte;
             setStand(s => mitStufe(abgegeben ? abgeben(s, abgegeben) : s, k.id, "getroffen"));

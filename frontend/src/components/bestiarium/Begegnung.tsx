@@ -15,8 +15,12 @@ const L = {
   geben: { de: "Geben", en: "Give" }, suchen: { de: "Ich halte die Augen offen", en: "I'll keep an eye out" },
   falsch: { de: "Nicht ganz. Komm später wieder, dann versuchen wir es noch einmal.", en: "Not quite. Come back later and we'll try again." },
   gewonnen: { de: "Karte gewonnen!", en: "Card won!" },
-  duell: { de: "Dieses Wesen will sich mit dir im Kartenduell messen. Das Kartenspiel »Drei Orte« kommt bald, dann kannst du es herausfordern.",
-    en: "This creature wants to test you in a card duel. The card game “Three Places” is coming soon; then you can challenge it." },
+  duell: { de: "Es fordert dich zum Kartenduell »Drei Orte« heraus. Gewinnst du, bekommst du seine Karte.",
+    en: "It challenges you to a “Three Places” card duel. Win, and its card is yours." },
+  legende: { de: "Ein legendäres Wesen! Es liegt von Anfang an auf der Hand deines Gegners und zählt an seinem Ort +2.",
+    en: "A legendary creature! It starts in your opponent's hand and counts +2 at its place." },
+  antreten: { de: "Duell annehmen", en: "Accept the duel" }, spaeter: { de: "Später", en: "Later" },
+  keinDeck: { de: "Dafür brauchst du 12 Karten. Lexi hat dir Startkarten gegeben, sieh im Reiter »Deck« nach.", en: "You need 12 cards for that. Check the “Deck” tab." },
   richtig: { de: "Richtig!", en: "Correct!" }, studiert: { de: "Studiert: goldener Rahmen!", en: "Studied: golden frame!" },
   frage: { de: "Frage", en: "Question" },
 };
@@ -53,8 +57,10 @@ function Sprechblase({ karte, text, sprache, zeile = 0 }: { karte: Karte; text: 
   );
 }
 
-export function Begegnung({ karte, text, art, tasche, sprache, onGewonnen, onSchliessen }: {
+export function Begegnung({ karte, text, art, tasche, sprache, onGewonnen, onSchliessen, onDuell }: {
   karte: Karte; text: WesenText; art: Art; tasche: string[]; sprache: Sprache;
+  /** Duell starten; null = kein spielbares Deck */
+  onDuell: (() => void) | null;
   /** gewonnen; `abgegeben` = Gegenstand, der aus der Tasche geht */
   onGewonnen(abgegeben?: string): void; onSchliessen(): void;
 }) {
@@ -127,14 +133,24 @@ export function Begegnung({ karte, text, art, tasche, sprache, onGewonnen, onSch
       );
     }
   } else {
-    inhalt = <Sprechblase karte={karte} text={`${t(text.gruss, sprache)} ${tx(L.duell, sprache)}`} sprache={sprache} zeile={2} />;
+    inhalt = (
+      <>
+        <Sprechblase karte={karte} text={`${t(text.gruss, sprache)} ${tx(L.duell, sprache)}`} sprache={sprache} zeile={2} />
+        {art === "legendary_duel" && <p className="text-sm font-semibold">⚡ {tx(L.legende, sprache)}</p>}
+        {!onDuell && <p className="text-sm text-bad">{tx(L.keinDeck, sprache)}</p>}
+        <div className="flex justify-end gap-2">
+          <button className="btn-secondary" onClick={onSchliessen}>{tx(L.spaeter, sprache)}</button>
+          <button className="btn-primary" autoFocus disabled={!onDuell} onClick={() => onDuell?.()}>⚔️ {tx(L.antreten, sprache)}</button>
+        </div>
+      </>
+    );
   }
 
   return (
     <Fenster titel={name} onSchliessen={onSchliessen}>
       <h2 className="text-xl font-bold">{ende === "gewonnen" || art === "talk" ? name : sprache === "de" ? "Ein Wesen!" : "A creature!"}</h2>
       {inhalt}
-      {(ende || art === "duel" || art === "legendary_duel") && (
+      {ende && (
         <div className="flex justify-end"><button className="btn-primary" autoFocus onClick={onSchliessen}>{tx(L.schliessen, sprache)}</button></div>
       )}
     </Fenster>

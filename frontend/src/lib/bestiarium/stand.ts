@@ -19,6 +19,12 @@ export interface Stand {
   region: string;
   /** Lexis Auftrag schon gehört */
   intro?: boolean;
+  /** Startkarten schon bekommen */
+  startkarten?: boolean;
+  /** eigenes Duell-Deck (12 Karten, höchstens 24 Sterne); fehlt es, baut das Spiel eins */
+  deck?: string[];
+  /** Regionen, deren Hüter besiegt ist */
+  hueter?: string[];
 }
 
 export const leererStand = (): Stand => ({ v: 1, karten: {}, tasche: [], aufgehoben: [], region: "village" });

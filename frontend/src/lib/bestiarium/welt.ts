@@ -150,5 +150,6 @@ export const DORFLEUTE: Record<string, { id: string; figur: string; p: Punkt; na
     { id: "schmied", figur: "townsfolk_m", p: [17, 26], name: { de: "Schmied Anton", en: "Anton the smith" } },
     { id: "haendler", figur: "merchant", p: [24, 33], name: { de: "Händler Kemal", en: "Kemal the trader" } },
     { id: "baeuerin", figur: "alchemist", p: [44, 24], name: { de: "Bäuerin Grete", en: "Grete the farmer" } },
+    { id: "hueter", figur: "king", p: [31, 27], name: { de: "Dorfhüter Barnabas", en: "Barnabas, keeper of the village" } },
   ],
 };

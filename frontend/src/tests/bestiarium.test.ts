@@ -73,12 +73,11 @@ describe("Dorfkarte", () => {
     expect(dinge.length).toBe(mitHilfe);
     for (const d of dinge) expect(weg(dorf, dorf.start, d.p).length).toBeGreaterThan(0);
   });
-  it("unterwegs sind höchstens 12 spielbare, ungetroffene Wesen, Gerüchte zuerst", () => {
+  it("unterwegs sind höchstens 12 ungetroffene Wesen, Gerüchte zuerst", () => {
     const gerucht = dorfWesen.filter(k => spielbar(k, texte[k.id])).at(-1)!;
     const s = mitStufe(leererStand(), gerucht.id, "geruecht");
     const u = unterwegs("village", dorfWesen, s, k => spielbar(k, texte[k.id]));
     expect(u.length).toBe(12);
     expect(u[0].id).toBe(gerucht.id);
-    expect(u.every(k => k.begegnung !== "duel" && k.begegnung !== "legendary_duel")).toBe(true);
   });
 });

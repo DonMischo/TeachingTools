@@ -274,10 +274,11 @@ aktivitaeten:
     faehigkeiten: {use: [true, true]}
     kann:
       - Fabelwesen aus aller Welt auf einer begehbaren Pixelkarte treffen (erste Region Dorf und Hof, 110 Wesen)
-      - Begegnungen je Gesinnung — Hilfe (Gegenstand bringen), Rätsel, Gespräch bei heiligen Wesen; Duelle folgen mit dem Kartenspiel
+      - Begegnungen je Gesinnung — Hilfe (Gegenstand bringen), Rätsel, Gespräch bei heiligen Wesen, Kartenduell bei bösen Wesen und Legenden
       - Animierte Sammelkarten mit Klasse, Sternen und fünf Werten; Gerücht, getroffen, studiert (goldener Rahmen)
       - Wiki-Seite je Wesen, geprüft gegen Quellen, Deutsch und Englisch, Studieren mit zwei Fragen
       - Dorfleute erzählen Gerüchte, scheue Wesen zeigen sich erst aus der Nähe
+      - Kartenduell »Drei Orte« gegen den Computer (drei Stufen), sechs Klassenfähigkeiten, Deck mit 12 Karten/24 Sternen, Dorfhüter als Kapitel-Abschluss
 simulationen:
   - id: gleichungswaage
     name: Gleichungswaage
