@@ -32,6 +32,8 @@ export interface PixelSzene {
   tiere: Record<string, string[]>;
   /** animierte Figuren (eigene Palette, Abläufe); in voller Bühnenauflösung gezeichnet */
   animiert?: Record<string, AnimFigur>;
+  /** Tier-id → Fabelwesen-Bogen aus lib/pixel/kreaturen (animiert, ersetzt das Sprite; braucht aufloesung 3) */
+  boegen?: Record<string, string>;
   /** Zeilen eines Sprites unterhalb der Füße (Schwanz hängt unter den Ast) */
   fuss?: Record<string, number>;
 }

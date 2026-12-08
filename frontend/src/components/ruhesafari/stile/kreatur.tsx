@@ -32,7 +32,7 @@ const FIGUREN = new Map<string, KreaturFigur | null>();
 export function figurFuer(id: string): KreaturFigur | null {
   if (!FIGUREN.has(id)) {
     const k = kreaturMit(id);
-    FIGUREN.set(id, k && k.gruppe ? kreaturFigur(k) : null);
+    FIGUREN.set(id, k ? kreaturFigur(k) : null);
   }
   return FIGUREN.get(id)!;
 }

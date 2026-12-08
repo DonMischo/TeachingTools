@@ -34,6 +34,12 @@ const SAETZE: Record<string, PixelSzene> = {
   ...SAGEN_PIXEL,
 };
 
+/** Welcher Fabelwesen-Bogen ein Tier zeichnet: in Sagenwelten das Tier selbst, sonst laut `boegen` der Szene */
+function bogenVon(szene: string, tier: string): string | null {
+  const id = SAGEN_PIXEL[szene] ? tier : SAETZE[szene]?.boegen?.[tier];
+  return id && figurFuer(id) ? id : null;
+}
+
 // ── Sprites vorbereiten ────────────────────────────────────────────────────
 
 const spriteCache = new Map<string, HTMLCanvasElement>();
@@ -233,8 +239,8 @@ function PixelBuehne(props: BuehnenProps) {
         ctx.globalAlpha = 1;
       };
       // Fabelwesen aus einem Bogen (64 × 64 je Bild, Figurpixel = Bühnenpixel)
-      const maleBogen = (s: Sichtung, fliehend: boolean, fig: KreaturFigur) => {
-        const quelle = ladeBild(kreaturBild(s.tierId));
+      const maleBogen = (s: Sichtung, fliehend: boolean, id: string, fig: KreaturFigur) => {
+        const quelle = ladeBild(kreaturBild(id));
         if (!quelle) return;
         const alter = jetzt - s.seit;
         if (fliehend && !flucht.current.has(s.nr)) flucht.current.set(s.nr, jetzt);
@@ -265,8 +271,8 @@ function PixelBuehne(props: BuehnenProps) {
       const male = (s: Sichtung, fliehend: boolean) => {
         const fig = satz.animiert?.[s.tierId];
         if (fig) { maleAnimiert(s, fliehend, fig); return; }
-        const bogen = SAGEN_PIXEL[szene.id] ? figurFuer(s.tierId) : null;
-        if (bogen) { maleBogen(s, fliehend, bogen); return; }
+        const bogen = bogenVon(szene.id, s.tierId);
+        if (bogen) { maleBogen(s, fliehend, bogen, figurFuer(bogen)!); return; }
         const zeilen = satz.tiere[s.tierId];
         const tier = nachTier.get(s.tierId);
         if (!zeilen || !tier) return;
@@ -343,7 +349,8 @@ function PixelBuehne(props: BuehnenProps) {
 }
 
 function TierBild({ szene, tier, groesse }: { szene: string; tier: string; groesse: number }) {
-  if (SAGEN_PIXEL[szene] && figurFuer(tier)) return <KreaturStandbild id={tier} groesse={groesse} />;
+  const bogen = bogenVon(szene, tier);
+  if (bogen) return <KreaturStandbild id={bogen} groesse={groesse} />;
   return <SpriteBild szene={szene} tier={tier} groesse={groesse} />;
 }
 
@@ -371,7 +378,7 @@ export const PIXEL_STIL: StilDef = {
   name: "Pixel",
   Buehne: PixelBuehne,
   TierBild,
-  hatTier: (szene, tier) => !!(SAETZE[szene]?.tiere[tier] || SAETZE[szene]?.animiert?.[tier] || (SAGEN_PIXEL[szene] && figurFuer(tier))),
+  hatTier: (szene, tier) => !!(SAETZE[szene]?.tiere[tier] || SAETZE[szene]?.animiert?.[tier] || bogenVon(szene, tier)),
 };
 
 /** Für Tests: alle Sätze mit Palette, um Zeichen ohne Farbe zu finden. */

@@ -59,4 +59,16 @@ describe("Ruhe-Safari: Szenen und Stile", () => {
     for (const id of SAGEN_IDS) for (const d of [`${id}-tag.webp`, `${id}-nacht.webp`, `${id}-pixel-tag.png`, `${id}-pixel-nacht.png`])
       expect(existsSync(`public/ruhesafari/${d}`), d).toBe(true);
   });
+
+  it("Bögen in klassischen Szenen: Ziel existiert, Szene ist fein genug, kein altes Sprite daneben", () => {
+    for (const [id, satz] of Object.entries(PIXEL_SAETZE)) {
+      for (const [tier, bogen] of Object.entries(satz.boegen ?? {})) {
+        expect(KREATUREN.some(k => k.id === bogen), `${id}/${tier} → ${bogen}`).toBe(true);
+        expect(satz.aufloesung, id).toBe(3);
+        expect(satz.tiere[tier], `${id}/${tier}`).toBeUndefined();
+      }
+    }
+    expect(Object.keys(PIXEL_SAETZE.fantasie.boegen ?? {})).toContain("einhorn");
+  });
 });
+
