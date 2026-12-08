@@ -33,13 +33,34 @@ ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
 ZEILEN = ["sitzen", "huepfen", "fliegen", "ruhen"]
 
 
+def flaechen(maske):
+    """Zusammenhängende Flächen (4er-Nachbarschaft) als (ys, xs)-Arrays."""
+    h, w = maske.shape
+    gesehen = np.zeros((h, w), bool)
+    for y0, x0 in zip(*np.nonzero(maske)):
+        if gesehen[y0, x0]:
+            continue
+        teil = []
+        q = deque([(y0, x0)])
+        gesehen[y0, x0] = True
+        while q:
+            y, x = q.popleft()
+            teil.append((y, x))
+            for yy, xx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= yy < h and 0 <= xx < w and maske[yy, xx] and not gesehen[yy, xx]:
+                    gesehen[yy, xx] = True
+                    q.append((yy, xx))
+        ys, xs = np.array(teil).T
+        yield ys, xs
+
+
 def hintergrund_maske(zelle):
     """True = Hintergrund.
 
     1. Flutfüllung vom Rand über fast weiße Pixel.
-    2. Eingeschlossene Inseln (z. B. zwischen Stab und Mantel): reinweiß, ohne Farbstich
-       groß genug und von dunklerer Figur umgeben; weißes Fell ist getönt, Leuchtkerne
-       liegen in hellem Schein – beides bleibt.
+    2. Eingeschlossene Inseln: große reinweiße in dunklerer Figur (zwischen Stab und Mantel)
+       und kleinere, kaum getönte Lücken nah am Außenraum in dunkler Umgebung (Geweih).
+       Weißes Fell und Kodamas sind getönt, Leuchtkerne liegen in hellem Schein – das bleibt.
     3. Saum: zwei Pixel weiter in helle, graue JPEG-Ränder hinein, außen wie um die Inseln
        (sonst bleiben weiße Punkte am Umriss).
     """
@@ -54,26 +75,18 @@ def hintergrund_maske(zelle):
         if 0 <= y < h and 0 <= x < w and hell[y, x] and not weg[y, x]:
             weg[y, x] = True
             q.extend(((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)))
-    rest = (mn > 244) & (sat < 8) & ~weg
-    gesehen = np.zeros((h, w), bool)
-    for y0, x0 in zip(*np.nonzero(rest)):
-        if gesehen[y0, x0]:
-            continue
-        insel = []
-        q = deque([(y0, x0)])
-        gesehen[y0, x0] = True
-        while q:
-            y, x = q.popleft()
-            insel.append((y, x))
-            for yy, xx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
-                if 0 <= yy < h and 0 <= xx < w and rest[yy, xx] and not gesehen[yy, xx]:
-                    gesehen[yy, xx] = True
-                    q.append((yy, xx))
-        ys, xs = np.array(insel).T
-        if len(insel) < 40 or sat[ys, xs].mean() >= 3.5 or mn[ys, xs].mean() < 248:
-            continue
-        # Umgebung (3 px Ring): Löcher sitzen in der Figur, Leuchtkerne (Irrlicht,
-        # Sylphe, Wolken) in hellem Schein – die bleiben
+    # Nähe zum Außenraum (8 px): kleine Lücken dort (zwischen Geweihästen) sind Hintergrund,
+    # Lichtpunkte im Auge liegen tiefer in der Figur
+    # (größere Lücken ab 24 px dürfen tiefer liegen: 14 px)
+    nah = weg.copy()
+    for i in range(14):
+        e = nah.copy()
+        e[1:] |= nah[:-1]; e[:-1] |= nah[1:]; e[:, 1:] |= nah[:, :-1]; e[:, :-1] |= nah[:, 1:]
+        nah = e
+        if i == 7:
+            nah8 = nah.copy()
+    def ring_hell(ys, xs):
+        """mittlere Helligkeit (min) im 3-px-Ring um die Fläche"""
         sel = np.zeros((h, w), bool)
         sel[ys, xs] = True
         d = sel.copy()
@@ -81,7 +94,19 @@ def hintergrund_maske(zelle):
             e = d.copy()
             e[1:] |= d[:-1]; e[:-1] |= d[1:]; e[:, 1:] |= d[:, :-1]; e[:, :-1] |= d[:, 1:]
             d = e
-        if mn[d & ~sel].mean() < 215:
+        return mn[d & ~sel].mean()
+
+    # a) große Inseln, reinweiß; Leuchtkerne (Irrlicht, Sylphe, Wolken) liegen in hellem
+    #    Schein und bleiben
+    for ys, xs in flaechen((mn > 244) & (sat < 8) & ~weg):
+        if len(ys) >= 40 and sat[ys, xs].mean() < 3.5 and mn[ys, xs].mean() >= 248 and ring_hell(ys, xs) < 215:
+            weg[ys, xs] = True
+    # b) kleinere Lücken am Rand (zwischen Geweihästen): JPEG färbt sie etwas nach den
+    #    Nachbarn, darum weniger streng – aber nur in dunkler Umgebung (nicht in weißem Fell)
+    #    und fast weiß (Kodamas und Cremetöne sind deutlich getönt: min < 242, sat > 10)
+    for ys, xs in flaechen((mn > 228) & (sat < 20) & ~weg):
+        if (6 <= len(ys) <= 250 and (nah if len(ys) >= 24 else nah8)[ys, xs].any() and sat[ys, xs].mean() < 10
+                and mn[ys, xs].mean() >= 242 and ring_hell(ys, xs) < 160):
             weg[ys, xs] = True
     saum = (mn > 200) & (sat < 25)
     for _ in range(2):
