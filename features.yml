@@ -1239,7 +1239,7 @@ tools:
       - Lautstärke-Balken mit Grenze in den Einstellungen, auf Wunsch auch in der Szene (oben mittig)
       - Störgeräusche - Grundrauschen (Lüfter, Mikrofonrauschen) wird laufend abgezogen, Filter »nur Sprache« oder »Brummen weg«, optional Rauschunterdrückung des Browsers
       - Einstellungen als Schublade, auch während der Safari und im Tafelorganizer; Änderungen gelten sofort
-      - Tiersammlung über alle Safaris (je Klasse, wenn verknüpft) - je Szene häufig/selten, wie oft gesehen, Steckbrief; Unentdeckte als Schattenriss; in der Szene zugeklappt ein Symbol (zuletzt gekommenes Tier, Zähler), aufklappbar zur ganzen Liste
+      - Tiersammlung über alle Safaris (je Klasse, wenn verknüpft) - je Szene häufig/selten, wie oft gesehen, Steckbrief; Unentdeckte als Schattenriss; in der Szene zugeklappt ein Symbol (zuletzt gekommenes Tier, Zähler aller je katalogisierten Tiere der Szene), aufklappbar zur ganzen Liste
       - Zeit 5–45 min, eigene Dauer oder ohne Limit, Phasen mit eigenem Ziel und Vorlagen, geplanter Start
       - Karenz, Erholung, Takt, Nachsicht für Ausrutscher, Zeit nur im Ruhebereich zählen
       - Pause, +5 min, Tasten Leertaste/+/−/F, Vollbild, Beamer-Modus, sanfter Abschluss mit Zusammenfassung

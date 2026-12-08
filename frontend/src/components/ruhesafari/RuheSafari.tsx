@@ -29,7 +29,7 @@ import { MIKRO_MELDUNG, useMikrofon } from "./useMikrofon";
 import { MikrofonBlock, Pegelmesser } from "./Mikrofon";
 import { Schublade } from "@/components/sitzung/Schublade";
 import { Tiersammlung } from "./Tiersammlung";
-import { ladeSammlung, sammlungSchluessel, speichereSammlung, zaehle, type SammlungStand } from "@/lib/ruhesafari/sammlung";
+import { gesehenAnzahl, ladeSammlung, sammlungSchluessel, speichereSammlung, zaehle, type SammlungStand } from "@/lib/ruhesafari/sammlung";
 
 const TAKT_MS = 200;
 const KALIBRIER_MS = 10_000;
@@ -177,6 +177,11 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
   // Sammlung in der Szene: zugeklappt ein Symbol, aufgeklappt die ganze Liste
   const [sammlungAuf, setSammlungAuf] = useState(false);
   useEffect(() => { setBuch(ladeSammlung(buchSchluessel)); }, [buchSchluessel]);
+  // Sammlung in der Szene zählt alles, was je katalogisiert wurde (über alle Safaris)
+  const katalog = useMemo(
+    () => Object.fromEntries(szene.tiere.map(t => [t.id, gesehenAnzahl(buch, szene.id, t.id)])),
+    [buch, szene],
+  );
   const gezaehlt = useRef(0);
   const zaehler = z?.zaehler ?? 0;
   useEffect(() => {
@@ -332,7 +337,7 @@ export default function RuheSafari({ leiste, konto, wahl, teacherId, hintergrund
       {pegelInSzene}
       {cfg.sammlung && (
         <div className="absolute bottom-3 left-3">
-          <Sammlung szene={szene} gesehen={z.gesehen} stil={stil} groesse={vollbild ? 56 : 40} zuletzt={z.tiere.at(-1)?.tierId}
+          <Sammlung szene={szene} gesehen={katalog} stil={stil} groesse={vollbild ? 56 : 40} zuletzt={z.tiere.at(-1)?.tierId}
             offen={sammlungAuf} onUmschalten={() => setSammlungAuf(a => !a)} onBuch={() => setBuchOffen(true)} />
         </div>
       )}
