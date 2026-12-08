@@ -1433,20 +1433,20 @@ function TagLeiste({ p, waehle, loeschen }: { p: Projekt; waehle: (t: Tag) => vo
     return () => window.removeEventListener("pointerdown", zu, true);
   }, [offen]);
   const chip = (t: Tag, i: number) => (
-    <span key={i} className="chip flex items-center gap-1 py-0 shrink-0">
+    <span key={i} className="chip flex items-center gap-1 py-0 shrink-0 whitespace-nowrap">
       <button onClick={() => { waehle(t); setOffen(false); }}>🏷️ {t.name} ({t.von + 1}–{t.bis + 1})</button>
       {loeschen && <button className="text-muted hover:text-bad" title="Tag löschen (die Bilder bleiben)" onClick={() => loeschen(i)}>×</button>}
     </span>
   );
   return (
-    <div ref={platz} className="relative flex-1 min-w-0 flex items-center gap-1">
+    <div ref={platz} className="relative flex-1 min-w-[9.5rem] flex items-center gap-1">
       <span className="text-muted shrink-0">Tags:</span>
       {/* unsichtbare Messzeile: passen alle Chips nebeneinander? */}
       <div ref={mass} aria-hidden className="absolute invisible pointer-events-none flex gap-1 whitespace-nowrap left-0 top-0">
         <span className="text-muted">Tags:</span>{p.tags.map((t, i) => <span key={i} className="chip py-0">🏷️ {t.name} ({t.von + 1}–{t.bis + 1}) ×</span>)}
       </div>
       {!eng ? p.tags.map(chip) : <>
-        <button className="chip py-0" aria-expanded={offen} onClick={() => setOffen(!offen)}>🏷️ {p.tags.length} Tags ▾</button>
+        <button className="chip py-0 shrink-0 whitespace-nowrap" aria-expanded={offen} onClick={() => setOffen(!offen)}>🏷️ {p.tags.length} Tags ▾</button>
         {offen && <div role="menu" className="absolute bottom-full left-0 mb-1 z-30 card p-1 shadow-xl flex flex-col gap-0.5 max-h-60 overflow-y-auto min-w-48">
           {p.tags.map(chip)}
         </div>}
