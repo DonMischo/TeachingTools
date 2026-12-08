@@ -780,20 +780,21 @@ def sternenhirsch():
 @wesen
 def himmelswal():
     blau, dunkel, bauch, wolke = "#5b8fd6", "#4a78c0", "#e6eef8", "#ffffff"
-    sg = (16, 38)
+    sg = (18, 38)
     teile = [
-        kap("schwanz", blau, 1, (18, 38), (8, 32), 4.2, gelenk=sg),
-        kap("schwanz2", blau, 1, (8, 32), (4, 25), 2.6, gelenk=sg),
-        ell("fluke1", dunkel, 0.8, 1.5, 22, 2.4, 5.5, 55, gelenk=sg),
-        ell("fluke2", dunkel, 0.8, 6.5, 19.5, 2.4, 5.5, -25, gelenk=sg),
+        kap("schwanz", blau, 1, (19, 38), (11, 31), 4.2, gelenk=sg),
+        kap("schwanz2", blau, 1, (11, 31), (8.5, 23), 2.6, gelenk=sg),
+        # Fluke als Walschwanz: zwei Flügel mit Kerbe, sitzt auf der Schwanzspitze
+        eck("fluke", blau, 1.2, [(8.5, 25), (4, 22), (0.5, 17), (4.5, 16.5), (8.5, 19.5), (12.5, 16.5), (16.5, 17), (13, 22)], gelenk=sg),
         ell("kopf", blau, 2, 39, 35, 22, 13.5, -4),
         ell("bauch", bauch, 3, 42, 44, 17, 5, -4, kante=False),
-        ell("flosse", dunkel, 4, 40, 50, 6.5, 2.6, 30, gelenk=(37, 47)),
+        # Brustflosse an der Flanke, knapp über der Bauchkante
+        ell("flosse", dunkel, 4, 36, 46.5, 6.5, 2.6, -28, gelenk=(41, 43)),
         ell("wolkeA", wolke, 0.5, 18, 47, 5, 3.5),
         ell("wolkeB", wolke, 0.5, 24, 48.5, 5, 3),
         ell("wolkeC", wolke, 0.5, 12.5, 48.5, 3.5, 2.5),
     ]
-    schwanz = ("schwanz", "schwanz2", "fluke1", "fluke2")
+    schwanz = ("schwanz", "schwanz2", "fluke")
 
     def posen(r, c):
         lage, pkt, offen = {}, [], True
