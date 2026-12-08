@@ -1231,7 +1231,7 @@ tools:
     kann:
       - Lautstärke-Begleiter für den Beamer, Mikrofon nur im Browser (nichts wird aufgenommen oder verschickt)
       - Scheue Tiere zeigen sich in der Stille, bei Lärm zieht die Szene zu; keine Punkte, keine Nadel, keine Ampel
-      - Sieben Szenen (Savanne, Korallenriff, Wald, Arktis, Dschungel, Urzeit, Fantasie) mit je 10 Tieren, Fantasie mit 20 Fabelwesen – im Pixel-Stil alle als animierte Bögen, nach Größe gestaffelt (Irrlicht winzig, Drache riesig) und in ihrem Lebensraum (Fliegendes am Himmel, Frosch am See, Hirsch im Schnee, Drache in der Wüste)
+      - Sieben Szenen (Savanne, Korallenriff, Wald, Arktis, Dschungel, Urzeit, Fantasie) mit je 10 Tieren, Fantasie mit 20 Fabelwesen – im Pixel-Stil alle als animierte Bögen, nach Größe gestaffelt (Irrlicht winzig, Drache riesig) und in ihrem Lebensraum (Fliegendes am Himmel, Frosch am See, Hirsch im Schnee, Drache in der Wüste); Tiere stehen nie übereinander – ist ihr Lebensraum voll, kommt ein anderes
       - Sieben Sagenwelten (Sagenwald, Wolkenreich, Drachenberge, Nebelsee, Nordland, Geisterburg, Wüstenoase) mit 97 animierten Fabelwesen aus dem Pixel-Studio, Landschaften als Blender-Render; Vektor- und Pixel-Stil (Pixel-Auflösung grob/mittel/fein per Scale2x), Tag und Nacht (Polarlicht, Glühwürmchen)
       - Vier Seltenheitsstufen (häufig, ungewöhnlich, selten, episch) mit einstellbarer Chance je Stufe
       - Unter Wasser kein Himmel: Lichtfleck an der Oberfläche zeigt die Zeit, bei Lärm wird das Wasser trüb

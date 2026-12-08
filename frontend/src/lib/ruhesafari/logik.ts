@@ -197,10 +197,61 @@ export function waehleTier(szene: Szene, z: Zustand, chancen: Chancen, zufall: Z
   return topf[Math.min(topf.length - 1, Math.floor(zufall() * topf.length))];
 }
 
-function setzeTier(z: Zustand, tier: Tier, jetzt: number, zufall: Zufall): Zustand {
-  const zwischen = ([a, b]: [number, number]) => a + zufall() * (b - a);
+/**
+ * Fläche, die ein Tier an (x | y) etwa einnimmt, als Anteil der Bühne (Fußpunkt unten Mitte).
+ * Höhe wie bei den Stilen (weiter hinten kleiner, Fliegendes als mittlere Tiefe),
+ * Breite für das 16 : 9-Bild umgerechnet, etwas breiter als hoch.
+ */
+export function flaeche(tier: Tier, x: number, y: number) {
+  const h = tier.groesse * (0.45 + 0.65 * Math.max(y, 0.7));
+  const b = h * (9 / 16) * 1.2;
+  return { l: x - b / 2, r: x + b / 2, o: y - h, u: y };
+}
+
+type Kasten = ReturnType<typeof flaeche>;
+const ueberlapp = (a: Kasten, b: Kasten) =>
+  Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)) * Math.max(0, Math.min(a.u, b.u) - Math.max(a.o, b.o));
+
+/** Platz suchen: bis zu 40 Würfe im Lebensraum; der erste ohne Überlappung gewinnt (ueber = 0), sonst der mit der kleinsten. */
+const VERSUCHE = 40;
+function platz(szene: Szene, z: Zustand, tier: Tier, zufall: Zufall) {
+  // Wurf i um den goldenen Schnitt versetzt: streut die Versuche auch bei schlechtem Zufall
+  const zwischen = ([a, b]: [number, number], i: number, g: number) => a + ((zufall() + i * g) % 1) * (b - a);
+  const nachId = new Map(szene.tiere.map(t => [t.id, t]));
+  const andere = z.tiere.flatMap(s => {
+    const t = nachId.get(s.tierId);
+    return t ? [flaeche(t, s.x, s.y)] : [];
+  });
+  let best = { x: 0, y: 0, ueber: Infinity };
+  for (let i = 0; i < VERSUCHE && best.ueber > 0; i++) {
+    const x = zwischen(tier.ort.x, i, 0.618034);
+    const y = zwischen(tier.ort.y, i, 0.381966);
+    const k = flaeche(tier, x, y);
+    const ueber = andere.reduce((summe, a) => summe + ueberlapp(k, a), 0);
+    if (ueber < best.ueber) best = { x, y, ueber };
+  }
+  return best;
+}
+
+/**
+ * Gewähltes Tier mit freiem Platz; hat es keinen, kommt ein anderes, das noch Platz
+ * findet (noch nie gesehene zuerst). Ist alles voll, kommt diesmal keins.
+ */
+function mitPlatz(szene: Szene, z: Zustand, tier: Tier, zufall: Zufall) {
+  const p = platz(szene, z, tier, zufall);
+  if (p.ueber === 0) return { tier, ...p };
+  const da = new Set(z.tiere.map(s => s.tierId));
+  const rest = szene.tiere.filter(t => t !== tier && !da.has(t.id));
+  for (const t of [...rest.filter(t => !z.gesehen[t.id]), ...rest.filter(t => z.gesehen[t.id])]) {
+    const q = platz(szene, z, t, zufall);
+    if (q.ueber === 0) return { tier: t, ...q };
+  }
+  return null;
+}
+
+function setzeTier(z: Zustand, tier: Tier, x: number, y: number, jetzt: number, zufall: Zufall): Zustand {
   const s: Sichtung = {
-    nr: z.zaehler + 1, tierId: tier.id, x: zwischen(tier.ort.x), y: zwischen(tier.ort.y),
+    nr: z.zaehler + 1, tierId: tier.id, x, y,
     gespiegelt: zufall() < 0.5, seit: jetzt,
   };
   return {
@@ -263,7 +314,8 @@ export function schritt(z: Zustand, m: Messung, plan: Plan, szene: Szene, zufall
       n.tierRuheMs += dt;
       if (n.tierRuheMs >= n.naechstesTierMs) {
         const tier = waehleTier(szene, n, plan.chancen, zufall);
-        if (tier) n = setzeTier(n, tier, m.jetzt, zufall);
+        const wahl = tier && mitPlatz(szene, n, tier, zufall);
+        if (wahl) n = setzeTier(n, wahl.tier, wahl.x, wahl.y, m.jetzt, zufall);
         n = { ...n, tierRuheMs: 0, naechstesTierMs: plan.tierAbstandMs };
       }
     }

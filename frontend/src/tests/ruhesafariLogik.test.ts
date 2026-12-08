@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
-  anteil, beenden, fortsetzen, pausieren, plane, restMs, schritt, starten, verlaengern, waehleTier, wuerfleStufe,
+  anteil, beenden, flaeche, fortsetzen, pausieren, plane, restMs, schritt, starten, verlaengern, waehleTier, wuerfleStufe,
   zusammenfassen, type Plan, type Zustand,
 } from "@/lib/ruhesafari/logik";
 import { standard } from "@/lib/ruhesafari/einstellungen";
 import { SAVANNE } from "@/lib/ruhesafari/szenen/savanne";
+import { FANTASIE } from "@/lib/ruhesafari/szenen/fantasie";
 import type { Einstellungen } from "@/lib/ruhesafari/typen";
 
 const LEISE = 30;
@@ -23,6 +24,26 @@ function aufbau(mehr: Partial<Einstellungen> = {}, zufall = () => 0) {
   const plan = plane({ ...standard(), minuten: null, ...mehr });
   return { plan, z: starten(plan, 0, zufall) };
 }
+
+describe("Ruhe-Safari: Platz in der Szene", () => {
+  it("Tiere stehen nie übereinander; ist der Lebensraum voll, kommt ein anderes Tier", () => {
+    // fester Zufall: ohne Ausweichen landeten alle Wiesentiere auf demselben Fleck
+    let saat = 7;
+    const zufall = () => ((saat = (saat * 16807) % 2147483647) / 2147483647);
+    const plan = plane({ ...standard(), minuten: null, tierAbstandS: 10, ersteTierMinS: 1, ersteTierMaxS: 1 });
+    let z = starten(plan, 0, zufall);
+    for (let t = TAKT; t <= 400_000; t += TAKT) z = schritt(z, { jetzt: t, pegel: LEISE }, plan, FANTASIE, zufall);
+    // fast alle finden Platz; wer keinen findet, kommt erst gar nicht
+    expect(z.tiere.length).toBeGreaterThanOrEqual(FANTASIE.tiere.length - 3);
+    const k = z.tiere.map(s => flaeche(FANTASIE.tiere.find(t => t.id === s.tierId)!, s.x, s.y));
+    let paare = 0;
+    for (let i = 0; i < k.length; i++) for (let j = i + 1; j < k.length; j++) {
+      const a = k[i], b = k[j];
+      if (Math.min(a.r, b.r) > Math.max(a.l, b.l) && Math.min(a.u, b.u) > Math.max(a.o, b.o)) paare++;
+    }
+    expect(paare).toBe(0);
+  });
+});
 
 describe("Ruhe-Safari: erstes Tier und Takt", () => {
   it("das erste Tier kommt nach 10 s Ruhe, wenn der Zufall klein ist", () => {
