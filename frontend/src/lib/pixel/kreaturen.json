@@ -541,6 +541,7 @@
    "fliegt": true,
    "groesse": 0.13,
    "mass": 51,
+   "links": true,
    "buehne": 0.654,
    "buehneFuss": 61
   },
@@ -638,6 +639,7 @@
    "fuss": 61,
    "groesse": 0.13,
    "mass": 41,
+   "links": true,
    "buehne": 0.813,
    "buehneFuss": 61
   },

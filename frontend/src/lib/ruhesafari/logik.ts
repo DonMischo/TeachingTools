@@ -10,6 +10,7 @@
  * dazu: in der Pause bleibt alles stehen.
  */
 import { grenzeFuer } from "./laut";
+import { fliegendesTier, spielraum } from "./verhalten";
 import { SELTENHEITEN, type Chancen, type Einstellungen, type Seltenheit, type Sichtung, type Szene, type Tier } from "./typen";
 
 export type Lage = "idle" | "ruhig" | "zuLaut" | "erholung" | "fertig";
@@ -200,12 +201,15 @@ export function waehleTier(szene: Szene, z: Zustand, chancen: Chancen, zufall: Z
 /**
  * Fläche, die ein Tier an (x | y) etwa einnimmt, als Anteil der Bühne (Fußpunkt unten Mitte).
  * Höhe wie bei den Stilen (weiter hinten kleiner, Fliegendes als mittlere Tiefe),
- * Breite für das 16 : 9-Bild umgerechnet, etwas breiter als hoch.
+ * Breite für das 16 : 9-Bild umgerechnet, etwas breiter als hoch, plus Laufweg.
  */
 export function flaeche(tier: Tier, x: number, y: number) {
   const h = tier.groesse * (0.45 + 0.65 * Math.max(y, 0.7));
-  const b = h * (9 / 16) * 1.2;
-  return { l: x - b / 2, r: x + b / 2, o: y - h, u: y };
+  // dazu der Spielraum, in dem das Wesen herumläuft bzw. -fliegt (verhalten.ts)
+  const fliegt = fliegendesTier(tier);
+  const b = h * (9 / 16) * 1.2 + 2 * spielraum(fliegt);
+  const auf = fliegt ? 0.012 : 0;
+  return { l: x - b / 2, r: x + b / 2, o: y - h - auf, u: y + auf };
 }
 
 type Kasten = ReturnType<typeof flaeche>;

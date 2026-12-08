@@ -5,7 +5,7 @@
  */
 import type { Sichtung, Tier } from "@/lib/ruhesafari/typen";
 import type { BuehnenProps, StilDef } from "../typen";
-import type { SvgSzene } from "./typen";
+import type { SvgSzene, TierBildProps } from "./typen";
 import { SAVANNE_SVG } from "./savanne";
 import { RIFF_SVG } from "./riff";
 import { WALD_SVG } from "./wald";
@@ -75,7 +75,7 @@ const TRUEBUNG = Array.from({ length: 70 }, (_, i) => ({
   x: (i * 211.3) % B, y: (i * 127.9) % H, r: 2 + (i % 4) * 1.5, d: (i % 9) * 0.6,
 }));
 
-function TierG({ s, tier, Bild, flucht }: { s: Sichtung; tier: Tier; Bild: React.FC<{ flucht?: boolean }>; flucht?: boolean }) {
+function TierG({ s, tier, Bild, flucht }: { s: Sichtung; tier: Tier; Bild: React.FC<TierBildProps>; flucht?: boolean }) {
   // leichte Tiefe: weiter hinten (kleineres y) etwas kleiner
   const h = tier.groesse * H * (0.45 + 0.65 * s.y);
   const k = h / 100;
@@ -88,7 +88,7 @@ function TierG({ s, tier, Bild, flucht }: { s: Sichtung; tier: Tier; Bild: React
         <g transform={s.gespiegelt ? "translate(100 0) scale(-1 1)" : undefined}>
           <g className={`rs-i rs-${tier.ruhe}`} style={{ animationDelay: `${-(s.nr * 1.37) % 5}s` }}>
             <ellipse cx="50" cy="99" rx="30" ry="3" fill="#000" opacity="0.12" />
-            <Bild flucht={flucht} />
+            <Bild flucht={flucht} s={s} tier={tier} breite={B / k} />
           </g>
         </g>
       </g>

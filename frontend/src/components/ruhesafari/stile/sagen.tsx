@@ -7,7 +7,7 @@
 import { KREATUREN } from "@/lib/pixel/kreaturen";
 import { SAGEN_IDS } from "@/lib/ruhesafari/szenen/sagen";
 import type { PixelSzene } from "./pixel/typen";
-import type { SvgSzene } from "./svg/typen";
+import type { SvgSzene, TierBildProps } from "./svg/typen";
 import { KreaturSvg } from "./kreatur";
 
 const LOOK: Record<string, { himmel: PixelSzene["himmel"]; wolke: string }> = {
@@ -37,5 +37,5 @@ export const SAGEN_SVG: Record<string, SvgSzene> = Object.fromEntries(SAGEN_IDS.
   bogen: { rand: 430, scheitel: 110 },
   bild: { tag: `/ruhesafari/${id}-tag.webp`, nacht: `/ruhesafari/${id}-nacht.webp` },
   wolke: LOOK[id].wolke,
-  tiere: Object.fromEntries(tiereVon(id).map(k => [k.id, ({ flucht }: { flucht?: boolean }) => <KreaturSvg id={k.id} flucht={flucht} />])),
+  tiere: Object.fromEntries(tiereVon(id).map(k => [k.id, (p: TierBildProps) => <KreaturSvg id={k.id} {...p} />])),
 } satisfies SvgSzene]));

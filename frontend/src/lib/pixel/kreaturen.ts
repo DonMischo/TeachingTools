@@ -18,6 +18,8 @@ export interface Kreatur {
   /** Zeile der Fußlinie im 64er-Bild */
   fuss: number;
   fliegt?: boolean;
+  /** Figur schaut im Bogen nach links (sonst nach rechts oder nach vorn) */
+  links?: boolean;
   /** Figurgröße in Bogenpixeln (Höhe, bei langen Wesen 0,7 × Breite) */
   mass: number;
   /** Größe auf der Ruhe-Safari-Bühne als Anteil der Bühnenhöhe (Irrlicht 0,05 … Drache 0,36) */

@@ -4,6 +4,7 @@ mass:    Figurgröße in Bogenpixeln aus den Ruhe-Bildern (Zeile 0): die Höhe, 
          Wesen (Drache, Wal) mindestens 0,7 × Breite, damit sie nicht ausufern
 groesse: dieses Maß auf der Ruhe-Safari-Bühne als Anteil der Bühnenhöhe, damit ein
          Irrlicht winzig und ein Drache riesig aussieht
+links:   true, wenn die Figur im Bogen nach links schaut
 buehne:  Faktor < 1, wenn das Wesen auf der Bühne kleiner als sein Bogen sein muss. Dann
          liegt ein eigener Bühnenbogen in public/pixel/kreaturen/buehne/<id>.png (gleiches
          Raster, Figur kleiner), denn Pixel-Art lässt sich nicht sauber im Browser verkleinern:
@@ -60,6 +61,10 @@ GROESSE = {
     "jabberwock": 0.34, "roc": 0.34, "wolkendrache": 0.34, "drache": RIESIG, "feuerdrache": RIESIG,
     "eisdrache": RIESIG, "baumriese": 0.4, "joetunn": 0.4,
 }
+
+
+# Bögen, deren Figur nach links schaut (alle anderen schauen nach rechts oder nach vorn)
+BLICK_LINKS = {"kokatrix", "shellycoat"}
 
 
 def mass_von(datei):
@@ -133,6 +138,9 @@ if __name__ == "__main__":
         if e["id"] not in GROESSE:
             fehlt.append(e["id"])
         e["groesse"] = GROESSE.get(e["id"], MENSCH)
+        e.pop("links", None)
+        if e["id"] in BLICK_LINKS:
+            e["links"] = True
         f = e["groesse"] * BUEHNE_H * TIEFE / e["mass"]
         ziel = os.path.join(BUEHNE_ORDNER, e["id"] + ".png")
         e.pop("buehne", None)

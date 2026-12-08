@@ -4,29 +4,20 @@
  * Stile, ein bewegtes SVG-Bild und ein kleines Standbild für die Tiersammlung.
  * Zeilen eines Bogens: 0 ruhig, 1 bewegen, 2 Aktion, 3 ausruhen.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { bildOrt, kreaturBild, kreaturMit, KREATUR_SEITE, ZEILEN_MS, type Kreatur } from "@/lib/pixel/kreaturen";
-import { ablaufFuer, bildImAblauf, type Ablauf } from "./pixel/animiert";
+import { Wandel, ZEILE, type Stand } from "@/lib/ruhesafari/verhalten";
+import type { Sichtung, Tier } from "@/lib/ruhesafari/typen";
 
-const reihe = (z: number, ms: number, dy: (i: number) => number = () => 0): Ablauf => ({
-  bilder: [0, 1, 2, 3].map(i => String(z * 4 + i)), ms: [ms, ms, ms, ms], dy: [0, 1, 2, 3].map(dy),
-});
-
-/** Abläufe unter den Namen, die ablaufFuer kennt: ankommen = bewegen, bleiben = ruhig, zwischendurch ausruhen, Flucht = bewegen schnell */
 export function kreaturFigur(k: Kreatur) {
-  const schweben = (i: number) => (k.fliegt ? [0, 2, 3, 2][i] : 0);
   return {
     fuss: k.fuss,
     mass: k.mass,
     fliegt: !!k.fliegt,
+    /** Figur schaut im Bogen nach links */
+    links: !!k.links,
     buehne: k.buehne,
     buehneFuss: k.buehneFuss ?? k.fuss,
-    animationen: {
-      huepfen: reihe(1, ZEILEN_MS[1], schweben),
-      sitzen: reihe(0, ZEILEN_MS[0], schweben),
-      ruhen: reihe(3, ZEILEN_MS[3], schweben),
-      fliegen: reihe(1, 80, schweben),
-    } as Record<string, Ablauf>,
   };
 }
 
@@ -41,12 +32,27 @@ export function figurFuer(id: string): KreaturFigur | null {
   return FIGUREN.get(id)!;
 }
 
-/** Welches Bild (0–15) samt Versatz gerade dran ist. */
-export function kreaturBildJetzt(f: KreaturFigur, alterMs: number, versatz: number, fliehend: boolean, fluchtMs: number, ruhig: boolean) {
-  const { name, zeit } = ruhig ? { name: "sitzen", zeit: 0 } : ablaufFuer(f, alterMs, versatz, fliehend, fluchtMs);
-  const { bild, dy } = bildImAblauf(f, name, zeit);
-  return { k: Number(bild), dy };
+/** Dauer einer Aktionsfolge (Zeile 2 einmal durch) */
+const SPEZIAL_MS = 4 * ZEILEN_MS[2] * 2;
+
+/** Ablauf einer Sichtung: was das Wesen tut und wohin es läuft */
+export const neuerWandel = (s: Sichtung, tier: Pick<Tier, "ort" | "groesse" | "ruhe">) =>
+  new Wandel(s.nr, tier, s.x, SPEZIAL_MS, !s.gespiegelt);
+
+/**
+ * Welches Bild (0–15) samt Hüpfer dran ist: Zeile nach Tätigkeit (ruhig, laufen/fliegen,
+ * Spezialaktion, ausruhen), auf der Flucht bewegen im Eiltempo, ohne Stand Bild 0.
+ */
+export function kreaturBildJetzt(f: KreaturFigur, stand: Stand | null, fliehend: boolean, fluchtMs: number) {
+  const zeile = fliehend ? 1 : stand ? ZEILE[stand.tun] : 0;
+  const ms = fliehend ? 80 : ZEILEN_MS[zeile];
+  const zeit = fliehend ? fluchtMs : (stand?.zeit ?? 0);
+  const i = stand || fliehend ? Math.floor(zeit / ms) % 4 : 0;
+  return { k: zeile * 4 + i, dy: f.fliegt ? [0, 2, 3, 2][i] : 0 };
 }
+
+/** Bogen spiegeln, damit die Figur nach rechts (bzw. links) schaut */
+export const spiegeln = (f: KreaturFigur, rechts: boolean) => rechts === f.links;
 
 /**
  * Wie viele Bildschirmpixel ein Bogenpixel bekommt, damit die Figur etwa hoch Bildschirmpixel misst.
@@ -58,26 +64,40 @@ export function bogenPixel(f: KreaturFigur, hoch: number) {
   return p < 1.75 ? 1 : Math.round(p);
 }
 
-/** Bewegtes Fabelwesen im 100 × 100-Kasten des Vektor-Stils (Fußpunkt 50 | 100, Figur 100 hoch). */
-export function KreaturSvg({ id, flucht }: { id: string; flucht?: boolean }) {
+/**
+ * Bewegtes Fabelwesen im 100 × 100-Kasten des Vektor-Stils (Fußpunkt 50 | 100, Figur 100 hoch).
+ * Mit Sichtung und Tier läuft es herum; breite = Bühnenbreite in Kasteneinheiten.
+ */
+export function KreaturSvg({ id, flucht, s, tier, breite }: { id: string; flucht?: boolean; s?: Sichtung; tier?: Tier; breite?: number }) {
   const f = figurFuer(id);
-  const [start] = useState(() => Date.now());
+  const [start] = useState(() => s?.seit ?? Date.now());
   const [jetzt, setJetzt] = useState(start);
   const [fluchtSeit, setFluchtSeit] = useState<number | null>(null);
+  const [bewegt] = useState(() => !(typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches));
+  const wandel = useRef<Wandel | null>(null);
   useEffect(() => {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    if (!bewegt) return;
     const t = setInterval(() => setJetzt(Date.now()), 80);
     return () => clearInterval(t);
-  }, []);
+  }, [bewegt]);
   useEffect(() => { if (flucht && fluchtSeit == null) setFluchtSeit(Date.now()); }, [flucht, fluchtSeit]);
   if (!f) return null;
-  const { k, dy } = kreaturBildJetzt(f, jetzt - start, start % 7919, !!flucht, fluchtSeit == null ? 0 : jetzt - fluchtSeit, false);
+  if (!wandel.current && s && tier && bewegt) wandel.current = neuerWandel(s, tier);
+  const stand = wandel.current && !flucht ? wandel.current.stand(Math.max(0, jetzt - start)) : null;
+  const { k, dy } = kreaturBildJetzt(f, stand, !!flucht, fluchtSeit == null ? 0 : jetzt - fluchtSeit);
   const { x, y } = bildOrt(k);
-  const s = 100 / f.mass;
+  const g = 100 / f.mass;
+  // der Kasten ist schon gespiegelt, wenn die Sichtung es ist: nur die Abweichung davon
+  const rechts = stand?.rechts ?? !s?.gespiegelt;
+  const extra = s ? spiegeln(f, rechts) !== !!s.gespiegelt : false;
+  const ox = stand && breite ? stand.dx * breite * (s?.gespiegelt ? -1 : 1) : 0;
+  const oy = stand && breite ? stand.dy * breite * (9 / 16) : 0;
   return (
-    <svg x={50 - (KREATUR_SEITE / 2) * s} y={100 - (f.fuss + 1 + dy) * s} width={KREATUR_SEITE * s} height={KREATUR_SEITE * s} viewBox={`${x} ${y} ${KREATUR_SEITE} ${KREATUR_SEITE}`} overflow="hidden">
-      <image href={kreaturBild(id)} width={KREATUR_SEITE * 4} height={KREATUR_SEITE * 4} style={{ imageRendering: "pixelated" }} />
-    </svg>
+    <g transform={`translate(${ox} ${oy})${extra ? " translate(100 0) scale(-1 1)" : ""}`}>
+      <svg x={50 - (KREATUR_SEITE / 2) * g} y={100 - (f.fuss + 1 + dy) * g} width={KREATUR_SEITE * g} height={KREATUR_SEITE * g} viewBox={`${x} ${y} ${KREATUR_SEITE} ${KREATUR_SEITE}`} overflow="hidden">
+        <image href={kreaturBild(id)} width={KREATUR_SEITE * 4} height={KREATUR_SEITE * 4} style={{ imageRendering: "pixelated" }} />
+      </svg>
+    </g>
   );
 }
 

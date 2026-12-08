@@ -1,4 +1,5 @@
 import type { FC } from "react";
+import type { Sichtung, Tier } from "@/lib/ruhesafari/typen";
 
 /**
  * Bildersatz einer Szene im Vektor-Stil.
@@ -22,6 +23,15 @@ export interface SvgSzene {
   unterWasser?: boolean;
   /** Farbe der Wolken, wenn es zu laut wird */
   wolke: string;
-  /** je Tier ein Bild; `flucht` bekommen Bilder, die beim Weglaufen anders aussehen (Fabelwesen-Bögen) */
-  tiere: Record<string, FC<{ flucht?: boolean }>>;
+  /** je Tier ein Bild; `flucht` bekommen Bilder, die beim Weglaufen anders aussehen (Fabelwesen-Bögen);
+   *  Sichtung, Tier und Bühnenbreite im Kasten brauchen Bilder, die selbst herumlaufen */
+  tiere: Record<string, FC<TierBildProps>>;
+}
+
+export interface TierBildProps {
+  flucht?: boolean;
+  s?: Sichtung;
+  tier?: Tier;
+  /** Bühnenbreite in Kasteneinheiten */
+  breite?: number;
 }

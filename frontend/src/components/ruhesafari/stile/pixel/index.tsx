@@ -20,7 +20,8 @@ import { DSCHUNGEL_PIXEL } from "./dschungel";
 import { URZEIT_PIXEL } from "./urzeit";
 import { FANTASIE_PIXEL } from "./fantasie";
 import { SAGEN_PIXEL } from "../sagen";
-import { bogenPixel, figurFuer, kreaturBildJetzt, KreaturStandbild, type KreaturFigur } from "../kreatur";
+import { bogenPixel, figurFuer, kreaturBildJetzt, KreaturStandbild, neuerWandel, spiegeln, type KreaturFigur } from "../kreatur";
+import type { Stand, Wandel } from "@/lib/ruhesafari/verhalten";
 import { bildOrt, kreaturBild, kreaturBuehne, KREATUR_SEITE } from "@/lib/pixel/kreaturen";
 
 const SAETZE: Record<string, PixelSzene> = {
@@ -113,6 +114,9 @@ function PixelBuehne(props: BuehnenProps) {
   aktuell.current = props;
   const trueb = useRef({ wert: props.trueb, seit: 0 });
   const flucht = useRef(new Map<number, number>());
+  // Fabelwesen: Ablauf je Sichtung (was es tut, wohin es läuft) und Stand beim Fliehen
+  const wandel = useRef(new Map<number, Wandel>());
+  const fluchtStand = useRef(new Map<number, Stand>());
 
   useEffect(() => {
     // Gezeichnet wird auf 160 × 90 Pixel; die sichtbare Fläche bekommt das Bild
@@ -243,33 +247,46 @@ function PixelBuehne(props: BuehnenProps) {
         // kleine Wesen: eigener, klein gezeichneter Bühnenbogen 1 : 1
         const klein = fig.buehne != null;
         const quelle = ladeBild(klein ? kreaturBuehne(id) : kreaturBild(id));
-        if (!quelle) return;
+        const tier = nachTier.get(s.tierId);
+        if (!quelle || !tier) return;
         const alter = jetzt - s.seit;
         if (fliehend && !flucht.current.has(s.nr)) flucht.current.set(s.nr, jetzt);
         const fluchtMs = fliehend ? jetzt - flucht.current.get(s.nr)! : 0;
-        const { k, dy } = kreaturBildJetzt(fig, alter, s.nr * 7919, fliehend, fluchtMs, ruhig);
+        // was es gerade tut; beim Fliehen bleibt der letzte Stand und es rennt in Blickrichtung
+        let w = wandel.current.get(s.nr);
+        if (!w) { w = neuerWandel(s, tier); wandel.current.set(s.nr, w); }
+        let stand: Stand | null = null;
+        if (!ruhig) {
+          stand = fliehend ? (fluchtStand.current.get(s.nr) ?? w.stand(alter)) : w.stand(alter);
+          if (fliehend) fluchtStand.current.set(s.nr, stand);
+        }
+        const { k, dy } = kreaturBildJetzt(fig, stand, fliehend && !ruhig, fluchtMs);
         const o = bildOrt(k);
         // Größe aus der Szene; Fliegendes oben gilt als mittlere Tiefe statt als weit weg
-        const hoch = (nachTier.get(s.tierId)?.groesse ?? 0.24) * PH * (0.45 + 0.65 * Math.max(s.y, 0.7)) * aufl;
+        const hoch = tier.groesse * PH * (0.45 + 0.65 * Math.max(s.y, 0.7)) * aufl;
         const px = (klein ? 1 : bogenPixel(fig, hoch)) / aufl;
         const mass = fig.mass * (fig.buehne ?? 1);
         const b = KREATUR_SEITE * px;
         const rund = (v: number) => Math.round(v * aufl) / aufl;
-        let x = s.x * PB - b / 2;
-        let y = s.y * PH - ((klein ? fig.buehneFuss : fig.fuss) + 1 + dy) * px;
+        const rechts = stand?.rechts ?? !s.gespiegelt;
+        const fussX = (s.x + (stand?.dx ?? 0)) * PB;
+        const fussY = (s.y + (stand?.dy ?? 0)) * PH;
+        let x = fussX - b / 2;
+        const y = fussY - ((klein ? fig.buehneFuss : fig.fuss) + 1 + dy) * px;
         let alpha = ruhig ? 1 : Math.min(1, alter / 1200);
         if (fliehend) {
           const fp = fluchtMs / 1800;
-          x += fp * fp * 200 * (s.gespiegelt ? -1 : 1);
+          x += fp * fp * 200 * (rechts ? 1 : -1);
           alpha = Math.max(0, 1 - fp * 0.8);
         }
         ctx.globalAlpha = alpha * 0.2;
         ctx.fillStyle = "#000";
-        if (!fliehend && !fig.fliegt) ctx.fillRect(rund(s.x * PB - mass * px * 0.3), rund(s.y * PH), rund(mass * px * 0.6), 2 / aufl);
+        if (!fliehend && !fig.fliegt) ctx.fillRect(rund(fussX - mass * px * 0.3), rund(s.y * PH), rund(mass * px * 0.6), 2 / aufl);
         ctx.globalAlpha = alpha;
+        const gespiegelt = spiegeln(fig, rechts);
         ctx.save();
-        ctx.translate(rund(x) + (s.gespiegelt ? b : 0), rund(y));
-        if (s.gespiegelt) ctx.scale(-1, 1);
+        ctx.translate(rund(x) + (gespiegelt ? b : 0), rund(y));
+        if (gespiegelt) ctx.scale(-1, 1);
         ctx.drawImage(quelle, o.x, o.y, KREATUR_SEITE, KREATUR_SEITE, 0, 0, b, b);
         ctx.restore();
         ctx.globalAlpha = 1;
@@ -303,7 +320,12 @@ function PixelBuehne(props: BuehnenProps) {
       };
       [...tiere].sort((a, b) => a.y - b.y).forEach(s => male(s, false));
       geflohen.forEach(s => male(s, true));
-      if (geflohen.length === 0) flucht.current.clear();
+      if (geflohen.length === 0) {
+        flucht.current.clear();
+        fluchtStand.current.clear();
+        const da = new Set(tiere.map(s => s.nr));
+        for (const nr of wandel.current.keys()) if (!da.has(nr)) wandel.current.delete(nr);
+      }
 
       satz.vordergrund?.(ctx, nacht);
       if (nacht) {
