@@ -222,6 +222,7 @@ def wange(teil, x, y):
 
 
 def funke(teil, x, y, f=(255, 240, 170)):
+    f = (*f[:3], 255)  # deckend: darf auch neben der Figur stehen
     return [(teil, x, y, f), (teil, x - 1, y, f), (teil, x + 1, y, f), (teil, x, y - 1, f), (teil, x, y + 1, f)]
 
 
@@ -514,48 +515,59 @@ def feendrache():
 
 @wesen
 def wolkenschaf():
-    wolle, gesicht, bein = "#f4f2fa", "#9a8aa8", "#5a4a6a"
-    kg = (44, 42)
+    hell, weich, schatten, gesicht, ohr, bein = "#f8f6ff", "#ebe8fa", "#d8d4f0", "#f2dcc8", "#e2bfa6", "#4a3e5a"
+    kg = (44, 40)
     teile = [
-        kap("bein1", bein, 0, (22, 50), (22, 56), 1.6),
-        kap("bein2", bein, 0, (28, 51), (28, 57), 1.6),
-        kap("bein3", bein, 0, (36, 51), (36, 57), 1.6),
-        kap("bein4", bein, 0, (42, 50), (42, 56), 1.6),
-        ell("w1", wolle, 2, 23, 42, 9, 8),
-        ell("w2", wolle, 2, 33, 37, 10, 9),
-        ell("w3", wolle, 2, 41, 43, 8, 7),
-        ell("w4", wolle, 2, 31, 47, 12, 6),
-        ell("ohr", gesicht, 3, 43, 36, 3.2, 1.6, -25, gelenk=kg),
-        ell("kopf", gesicht, 4, 47, 41, 5, 5.5, gelenk=kg),
-        ell("schopf", wolle, 5, 46, 36, 3.5, 2.5, gelenk=kg),
+        kap("bein1", bein, 0, (25, 47), (25, 53), 1.5),
+        kap("bein2", bein, 0, (31, 48), (31, 54), 1.5),
+        kap("bein3", bein, 0, (37, 48), (37, 54), 1.5),
+        kap("bein4", bein, 0, (42, 46), (42, 52), 1.5),
+        ell("puschel", schatten, 1.5, 16, 41, 4.5, 4),
+        ell("w1", hell, 2, 22, 37, 8, 7),
+        ell("w2", weich, 2.1, 31, 32, 9, 8),
+        ell("w3", hell, 2.2, 40, 35, 8, 7),
+        ell("w4", weich, 2.3, 26, 44, 9, 6),
+        ell("w5", hell, 2.4, 36, 44, 9, 6),
+        ell("ohr", ohr, 3, 42, 35, 3.6, 1.6, -30, gelenk=kg),
+        ell("kopf", gesicht, 4, 47.5, 39, 5.5, 6, gelenk=kg),
+        ell("schopf", weich, 5, 46, 33, 4.2, 3, gelenk=kg),
     ]
     beine = ("bein1", "bein2", "bein3", "bein4")
+    wolle = ("w1", "w2", "w3", "w4", "w5", "puschel")
+    kopf = ("kopf", "ohr", "schopf")
 
     def posen(r, c):
         lage, pkt, offen = {}, [], True
         if r == 0:
             a = [0, 1, 0, -1][c]
-            for i, n in enumerate(("w1", "w2", "w3", "w4")):
-                lage[n] = L(0, 0, 0, 1 + 0.03 * a * (-1) ** i, 1 + 0.03 * a * (-1) ** (i + 1))
+            for i, n in enumerate(wolle):
+                g = 1 + 0.035 * a * (1 if i % 2 else -1)
+                lage[n] = L(0, 0, 0, g, 2 - g)
             offen = c != 3
         elif r == 1:
-            w = [1, 0, -1, 0][c] * 25
+            w = [1, 0, -1, 0][c] * 28
             for i, n in enumerate(beine):
                 lage[n] = L(0, 0, w if i % 2 else -w)
-            for n in ("kopf", "ohr", "schopf"):
-                lage[n] = L(0, 0, [2, 0, -2, 0][c])
+            for n in kopf:
+                lage[n] = L(0, 0, [3, 0, -3, 0][c])
+            lage["puschel"] = L(0, 0, [8, 0, -8, 0][c])
         elif r == 2:
             g = [1, 1.06, 1.1, 1.04][c]
-            lage["*"] = L(0, 0, 0, g, g)
+            for n in wolle:
+                lage[n] = L(0, 0, 0, g, g)
+            for n in kopf:
+                lage[n] = L(0, -1 * (c in (1, 2)), -8 * (c in (1, 2)))
             if c >= 1:
-                pkt += funke("w2", [20, 14, 10][c - 1], [30, 26, 22][c - 1], (255, 255, 255))
+                pkt += funke("w2", [26, 21, 17][c - 1], [24, 21, 18][c - 1], (255, 255, 255))
         else:
             for n in beine:
                 lage[n] = L(0, 0, 0, 1, 0.3)
-            for n in ("kopf", "ohr", "schopf"):
-                lage[n] = L(0, 2, 15)
+            for n in kopf:
+                lage[n] = L(-1, 2, 15)
             offen = False
-        pkt += auge("kopf", 48, 40, not offen) + wange("kopf", 49, 44)
+        pkt += auge("kopf", 48, 37, not offen) + wange("kopf", 50, 41)
+        pkt += [("kopf", 52, 40, (230, 140, 150)), ("kopf", 52, 41, (230, 140, 150))]
+        pkt += [(n, x, 53 + (n in ("bein2", "bein3")), (40, 30, 50)) for n, x in (("bein1", 25), ("bein2", 31), ("bein3", 37), ("bein4", 42))]
         return lage, pkt
     return {"teile": teile, "posen": posen}
 
@@ -767,41 +779,52 @@ def sternenhirsch():
 
 @wesen
 def himmelswal():
-    blau, bauch, wolke = "#6a9ad8", "#dbe8f5", "#ffffff"
-    sg = (9, 40)
+    blau, dunkel, bauch, wolke = "#5b8fd6", "#4a78c0", "#e6eef8", "#ffffff"
+    sg = (16, 38)
     teile = [
-        ell("wolkeA", wolke, 1, 27, 28, 6, 3.5),
-        ell("wolkeB", wolke, 1, 34, 27, 4.5, 3),
-        ell("fluke1", blau, 1, 3.5, 32, 2.2, 5.5, 35, gelenk=sg),
-        ell("fluke2", blau, 1, 3.5, 47, 2.2, 5.5, -35, gelenk=sg),
-        kap("schwanz", blau, 1.5, (12, 40), (4, 39), 3.5, gelenk=sg),
-        ell("koerper", blau, 2, 33, 40, 25, 12.5),
-        ell("bauch", bauch, 3, 35, 47.5, 19, 5, kante=False),
-        ell("flosse", blau, 4, 35, 51, 6.5, 2.5, 25, gelenk=(31, 49)),
+        kap("schwanz", blau, 1, (18, 38), (8, 32), 4.2, gelenk=sg),
+        kap("schwanz2", blau, 1, (8, 32), (4, 25), 2.6, gelenk=sg),
+        ell("fluke1", dunkel, 0.8, 1.5, 22, 2.4, 5.5, 55, gelenk=sg),
+        ell("fluke2", dunkel, 0.8, 6.5, 19.5, 2.4, 5.5, -25, gelenk=sg),
+        ell("kopf", blau, 2, 39, 35, 22, 13.5, -4),
+        ell("bauch", bauch, 3, 42, 44, 17, 5, -4, kante=False),
+        ell("flosse", dunkel, 4, 40, 50, 6.5, 2.6, 30, gelenk=(37, 47)),
+        ell("wolkeA", wolke, 0.5, 18, 47, 5, 3.5),
+        ell("wolkeB", wolke, 0.5, 24, 48.5, 5, 3),
+        ell("wolkeC", wolke, 0.5, 12.5, 48.5, 3.5, 2.5),
     ]
+    schwanz = ("schwanz", "schwanz2", "fluke1", "fluke2")
 
     def posen(r, c):
         lage, pkt, offen = {}, [], True
         if r == 0:
             a = [0, 1, 0, -1][c]
-            lage["koerper"] = L(0, 0, 0, 1, 1 + 0.02 * a)
-            for n in ("schwanz", "fluke1", "fluke2"):
+            lage["kopf"] = L(0, 0, 0, 1, 1 + 0.015 * a)
+            for n in schwanz:
                 lage[n] = L(0, 0, 4 * a)
             offen = c != 3
         elif r == 1:
-            for n in ("schwanz", "fluke1", "fluke2"):
-                lage[n] = L(0, 0, [12, 0, -12, 0][c])
-            lage["flosse"] = L(0, 0, [-15, 0, 15, 0][c])
+            for n in schwanz:
+                lage[n] = L(0, 0, [14, 0, -14, 0][c])
+            lage["flosse"] = L(0, 0, [-18, 0, 18, 0][c])
+            for n in ("wolkeA", "wolkeB", "wolkeC"):
+                lage[n] = L(-[0, 2, 4, 6][c], 0)
         elif r == 2:
             hoch = [0, 4, 8, 11][c]
             if c:
-                pkt += [("koerper", 40 + dx, 27 - hoch + dy, (200, 236, 255)) for dx, dy in ((0, 0), (0, 1), (0, 2), (-1, 0), (1, 0), (-2, -1), (2, -1))]
+                f = (200, 236, 255, 255)
+                # Fontäne wächst aus dem Blasloch, oben sprüht sie zur Seite
+                pkt += [("kopf", 44, 22 - d, f) for d in range(hoch + 1)]
+                pkt += [("kopf", 44 + dx, 21 - hoch + dy, f) for dx, dy in ((-1, -1), (1, -1), (-2, -2), (2, -2), (-3, -1), (3, -1))]
             offen = c != 2
         else:
             lage["*"] = L(0, 0, 0, 1.01, 0.97)
             offen = False
-        pkt += auge("koerper", 47, 39, not offen) + wange("koerper", 49, 43)
-        pkt += [("koerper", 50 + i, 45, (60, 90, 140)) for i in range(5)]
+        # Furchen am Bauch, Auge, Wange, Lächeln
+        furche = (150, 175, 215)
+        pkt += [("bauch", x, y, furche) for y, x0, x1 in ((44, 34, 50), (46, 37, 49)) for x in range(x0, x1)]
+        pkt += auge("kopf", 51, 32, not offen) + wange("kopf", 53, 36)
+        pkt += [("kopf", 54 + i, 39 - (i == 3), (40, 60, 110)) for i in range(4)]
         return lage, pkt
     return {"teile": teile, "posen": posen}
 
