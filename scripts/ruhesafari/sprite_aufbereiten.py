@@ -38,7 +38,8 @@ def hintergrund_maske(zelle):
 
     1. Flutfüllung vom Rand über fast weiße Pixel.
     2. Eingeschlossene Inseln (z. B. zwischen Stab und Mantel): reinweiß, ohne Farbstich
-       und groß genug; weißes Fell ist getönt und bleibt.
+       groß genug und von dunklerer Figur umgeben; weißes Fell ist getönt, Leuchtkerne
+       liegen in hellem Schein – beides bleibt.
     3. Saum: zwei Pixel weiter in helle, graue JPEG-Ränder hinein, außen wie um die Inseln
        (sonst bleiben weiße Punkte am Umriss).
     """
@@ -69,7 +70,18 @@ def hintergrund_maske(zelle):
                     gesehen[yy, xx] = True
                     q.append((yy, xx))
         ys, xs = np.array(insel).T
-        if len(insel) >= 40 and sat[ys, xs].mean() < 3.5 and mn[ys, xs].mean() >= 248:
+        if len(insel) < 40 or sat[ys, xs].mean() >= 3.5 or mn[ys, xs].mean() < 248:
+            continue
+        # Umgebung (3 px Ring): Löcher sitzen in der Figur, Leuchtkerne (Irrlicht,
+        # Sylphe, Wolken) in hellem Schein – die bleiben
+        sel = np.zeros((h, w), bool)
+        sel[ys, xs] = True
+        d = sel.copy()
+        for _ in range(3):
+            e = d.copy()
+            e[1:] |= d[:-1]; e[:-1] |= d[1:]; e[:, 1:] |= d[:, :-1]; e[:, :-1] |= d[:, 1:]
+            d = e
+        if mn[d & ~sel].mean() < 215:
             weg[ys, xs] = True
     saum = (mn > 200) & (sat < 25)
     for _ in range(2):
