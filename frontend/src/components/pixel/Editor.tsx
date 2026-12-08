@@ -972,7 +972,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
             {/* Werkzeugeinstellungen: schwebendes Feld, an der Titelzeile verschiebbar */}
             {!nurLesen && optZu !== wz && (MIT_OPTIONEN.has(wz) || gruppeVon(wz).werkzeuge.length > 1) && (
               <div ref={optBox} role="dialog" aria-label={`Einstellungen: ${wzInfo.label}`}
-                className="absolute z-20 card shadow-xl text-sm flex flex-col w-max max-w-[min(46rem,calc(100%-1rem))] max-h-[calc(100%-1rem)] overflow-auto"
+                className="absolute z-20 card shadow-xl text-sm flex flex-col w-max max-w-[min(21rem,calc(100%-1rem))] max-h-[calc(100%-1rem)] overflow-auto"
                 style={{ left: optLage.x, top: optLage.y }}>
                 <div className="flex items-center gap-2 pl-2 pr-1 py-0.5 border-b border-line cursor-move select-none touch-none bg-surface-hover/50"
                   title="ziehen zum Verschieben"
@@ -1748,37 +1748,40 @@ function TrafoFeld({ wz, t, setze, an, anwenden, auswahl, bilder, bild }: {
   wz: "drehen" | "verformen"; t: Trafo; setze: (f: (t: Trafo) => Trafo) => void; an: boolean; anwenden: () => void; auswahl: boolean; bilder: number; bild: number;
 }) {
   const v = t.v, kippen = v.art === "kippen", grenze = kippen ? 80 : 64;
-  const zahl = (wert: number, min: number, max: number, neu: (x: number) => void, einheit: string) => (
-    <label className="flex items-center gap-1 text-xs">
-      <input type="range" className="w-24" min={min} max={max} value={wert} onChange={e => neu(+e.target.value)} />
-      <input type="number" className="input w-14 py-0 text-xs" min={min} max={max} value={wert}
-        onChange={e => neu(Math.max(min, Math.min(max, Math.round(+e.target.value) || 0)))} />{einheit}
+  // je Regler eine Zeile im Raster: Beschriftung | Regler | Zahl mit Einheit
+  const zahl = (wert: number, min: number, max: number, neu: (x: number) => void, einheit: string, label = "", titel?: string) => (
+    <label className="contents text-xs" title={titel}>
+      <span className="whitespace-nowrap">{label}</span>
+      <input type="range" className="w-full min-w-0" min={min} max={max} value={wert} onChange={e => neu(+e.target.value)} />
+      <span className="flex items-center gap-0.5 whitespace-nowrap">
+        <input type="number" className="input w-14 py-0 text-xs" min={min} max={max} value={wert}
+          onChange={e => neu(Math.max(min, Math.min(max, Math.round(+e.target.value) || 0)))} />{einheit}</span>
     </label>
   );
+  const raster = "grid grid-cols-[auto_1fr_auto] items-center gap-x-2 gap-y-1 w-full";
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+    <div className="flex flex-col gap-1.5 text-xs w-full">
       <span className="text-muted" title={kippen ? "Ziehen: waagrecht um y, senkrecht um x. Art oder Achse wechseln übernimmt das Bisherige." : "Ziehen ändert die Stärke; Shift beim Drehen: 15°-Schritte"}>{auswahl ? "auf die Auswahl" : "auf die ganze Ebene"} ⓘ</span>
       {wz === "drehen" ? <>
-        {zahl(t.winkel, -180, 180, w => setze(x => ({ ...x, winkel: w })), "°")}
+        <div className={raster}>{zahl(t.winkel, -180, 180, w => setze(x => ({ ...x, winkel: w })), "°", "Winkel")}</div>
         <div className="flex flex-wrap gap-0.5">
           {[-90, -45, -15, 15, 45, 90].map(d => <button key={d} className="chip px-1" onClick={() => setze(x => ({ ...x, winkel: ((x.winkel + d + 540) % 360) - 180 }))}>{d > 0 ? "+" : ""}{d}</button>)}
         </div>
         <Haken an={t.glatt} setze={g => setze(x => ({ ...x, glatt: g }))} titel="RotSprite: erst 8-fach mit Scale2x vergrößern, dann drehen — Kanten bleiben sauber">glatt</Haken>
       </> : <>
         {/* Art oder Achse wechseln schreibt die offene Verformung erst fest, die nächste wirkt auf das Ergebnis */}
-        <select className="input text-xs py-0.5" aria-label="Art der Verformung" value={v.art}
+        <select className="input text-xs py-0.5 w-full" aria-label="Art der Verformung" value={v.art}
           onChange={e => { const art = e.target.value as VerformOptionen["art"]; if (an) anwenden(); setze(x => ({ ...x, v: { ...verformNull(x.v), art } })); }}>
           <option value="kippen">3D drehen (Perspektive)</option>
           <option value="bogen">Bogen</option>
           <option value="welle">Welle</option>
         </select>
         {kippen ? <>
-          <span title="um die senkrechte Achse (wie eine Tür)">↕ um y</span>
-          {zahl(v.wert, -grenze, grenze, w => setze(x => ({ ...x, v: { ...x.v, wert: w } })), "°")}
-          <span title="um die waagrechte Achse (nach vorn/hinten kippen)">↔ um x</span>
-          {zahl(v.kippX, -grenze, grenze, w => setze(x => ({ ...x, v: { ...x.v, kippX: w } })), "°")}
-          <span title="in der Bildebene, vor dem Kippen">⟳ in der Ebene</span>
-          {zahl(v.kippZ, -180, 180, w => setze(x => ({ ...x, v: { ...x.v, kippZ: w } })), "°")}
+          <div className={raster}>
+            {zahl(v.wert, -grenze, grenze, w => setze(x => ({ ...x, v: { ...x.v, wert: w } })), "°", "↕ um y", "um die senkrechte Achse (wie eine Tür)")}
+            {zahl(v.kippX, -grenze, grenze, w => setze(x => ({ ...x, v: { ...x.v, kippX: w } })), "°", "↔ um x", "um die waagrechte Achse (nach vorn/hinten kippen)")}
+            {zahl(v.kippZ, -180, 180, w => setze(x => ({ ...x, v: { ...x.v, kippZ: w } })), "°", "⟳ Ebene", "in der Bildebene, vor dem Kippen")}
+          </div>
           <KoerperWahl wert={v.koerper} setze={k => setze(x => ({ ...x, v: { ...x.v, koerper: k } }))}
             bilder={bilder} bild={bild} seite={t.seite} setzeSeite={s => setze(x => ({ ...x, seite: s }))} />
         </> : <>
@@ -1787,16 +1790,17 @@ function TrafoFeld({ wz, t, setze, an, anwenden, auswahl, bilder, bild }: {
               title={a === "y" ? "die senkrechte Achse biegen (Zeilen wandern seitlich)" : "die waagrechte Achse biegen (Spalten wandern auf und ab)"}
               onClick={() => { if (a === v.achse) return; if (an) anwenden(); setze(x => ({ ...x, v: { ...verformNull(x.v), achse: a } })); }}>{a === "y" ? "↕ y" : "↔ x"}</button>)}
           </div>
-          {zahl(v.wert, -grenze, grenze, w => setze(x => ({ ...x, v: { ...x.v, wert: w } })), "px")}
+          <div className={raster}>{zahl(v.wert, -grenze, grenze, w => setze(x => ({ ...x, v: { ...x.v, wert: w } })), "px", "Stärke")}</div>
         </>}
         {v.art === "welle" && <label className="flex items-center gap-1">Wellen
           <input type="number" className="input w-12 py-0 text-xs" min={0.5} max={8} step={0.5} value={v.wellen}
             onChange={e => setze(x => ({ ...x, v: { ...x.v, wellen: Math.max(0.5, Math.min(8, +e.target.value || 1)) } }))} /></label>}
       </>}
-      <Haken an={t.alleBilder} setze={g => setze(x => ({ ...x, alleBilder: g }))} titel="dieselbe Änderung in jedem Bild der aktiven Ebene">alle Bilder</Haken>
-      <div className="flex gap-1">
+      <div className="flex items-center gap-2 pt-1 border-t border-line">
+        <Haken an={t.alleBilder} setze={g => setze(x => ({ ...x, alleBilder: g }))} titel="dieselbe Änderung in jedem Bild der aktiven Ebene">alle Bilder</Haken>
+        <span className="flex-1" />
+        <button className="chip" disabled={!an} title="zurücksetzen (Esc)" onClick={() => setze(x => ({ ...x, winkel: 0, v: verformNull(x.v) }))}>↺</button>
         <button className="btn-primary py-0.5 px-2 text-xs" disabled={!an} onClick={anwenden} title="Enter">✔ Anwenden</button>
-        <button className="chip" disabled={!an} title="Esc" onClick={() => setze(x => ({ ...x, winkel: 0, v: verformNull(x.v) }))}>↺</button>
       </div>
     </div>
   );
