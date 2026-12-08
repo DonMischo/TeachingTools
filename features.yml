@@ -781,6 +781,7 @@ simulationen:
       - Werkzeugkasten wie in GIMP: Werkzeuggruppen mit Ausklappmenü (Dreieck, Rechtsklick, langes Drücken), Einstellungen als schwebendes Feld mit ✕, Esc → Standardwerkzeug (Hand, per Strg+Klick wählbar), Malhilfen Symmetrie und Dither im Kasten, als Leiste oder schwebendes Fenster; Bilderreihe einklappbar
       - Farben anpassen wie in IrfanView: Helligkeit, Kontrast, Gamma, Sättigung, Farbton, Farbbalance R/G/B, Graustufen, Negativ mit Live-Vorschau auf der Leinwand; erst »Übernehmen« speichert
       - Export als Scratch-Figur (.sprite3): Bilder als Kostüme mit Anker als Drehpunkt, Hitboxen als unsichtbare Begleitfiguren mit fertigem Folge-Skript; Erklärfenster zu Hitboxen (Daten statt Pixel, JSON, Überschneidungstest, Scratch)
+      - Weitere Formen: Dreieck, Raute, Vieleck mit wählbaren Ecken, Stern mit Zacken und Tiefe, Herz, Pfeil, Kreuz, abgerundetes Rechteck (drehbar) und 3D-Körper (Würfel/Quader, Pyramide, Kugel, Zylinder, Kegel) mit Schattierung aus der Palette; Werkzeugwechsel im Einstellungsfeld; Tags als Ausklappliste, wenn die Zeile voll ist
       - Bildbefehle – Spiegeln, Umriss, Schatten, Farbe ersetzen, Drehen, Leinwandgröße/Format, Skalieren, Bild importieren (auf die Palette abgebildet)
       - Export als PNG, animiertes GIF (eigener Kodierer), Sprite-Sheet mit JSON (Lage, Dauer, Tags) und Projektdatei
       - Bibliothek am Konto mit automatischem Speichern und Vorschaubildern; Lehrkräfte teilen Vorlagen, Schüler·innen bearbeiten Kopien; Gäste speichern über den Sitzungscode

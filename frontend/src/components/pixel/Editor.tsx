@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointer
 import { api, type MausZugang } from "@/lib/api";
 import {
   ausDaten, groesse, hexZuRgb, klonen, leereZelle, MAX_BILDER, MAX_EBENEN, MAX_FARBEN, naechsteFarbe, neueId, PALETTEN,
-  MAX_SEITE, zuDaten, zusammensetzen, zusammensetzenIndex, type Ebene, type PixelDaten, type Projekt,
+  MAX_SEITE, zuDaten, zusammensetzen, zusammensetzenIndex, type Ebene, type PixelDaten, type Projekt, type Tag,
 } from "@/lib/pixel/dokument";
 import {
   alleZellen, bildEinfuegen, bildLoeschen, bildVerschieben, ditherAn, drehenProjekt, ebeneVerschmelzen, einsetzen,
@@ -26,7 +26,7 @@ import { FormatWahl } from "./FormatWahl";
 import { Menueleiste, Panel, type Eintrag, type Menue } from "./Menue";
 import { ExportFenster } from "./ExportFenster";
 import { LospecFenster } from "./LospecFenster";
-import { lageLesen, lageMerken, standardLesen, standardMerken, Werkzeugkasten, WERKZEUGE, type Werkzeug } from "./Werkzeugkasten";
+import { gruppeVon, lageLesen, lageMerken, standardLesen, standardMerken, Werkzeugkasten, WERKZEUGE, werkzeugInfo, type Werkzeug } from "./Werkzeugkasten";
 import { FarbKorrekturFeld } from "./FarbKorrektur";
 import { HitboxHilfe } from "./HitboxHilfe";
 import { korrigierePalette, NEUTRAL as KORR_NEUTRAL, type Korrektur } from "@/lib/pixel/farbkorrektur";
@@ -35,6 +35,7 @@ import { AUTO_BILDER, randKacheln } from "@/lib/pixel/karte";
 import { pruefen, type Befund } from "@/lib/pixel/pruefen";
 import { BOX_ARTEN, bildZusatz, boxBei, boxUm, kappen, type BoxArt } from "@/lib/pixel/boxen";
 import { abtoenTabelle, farbUmriss, randAbdunkeln } from "@/lib/pixel/abtoenen";
+import { form2d, FORM_EINST, FORMEN_2D, koerper3d, KOERPER as KOERPER_3D, type Form2D, type Koerper as Koerper3D } from "@/lib/pixel/formen";
 import { unterschied, zeitrafferBilder, zeitrafferProjekt, type Schritt } from "@/lib/pixel/zeitraffer";
 import { drehenTeil, KOERPER, STANDARD_VERFORMEN, type Koerper, verformAktiv, verformen, verformNull, type Teil, type VerformOptionen } from "@/lib/pixel/verformen";
 import { ausMaske, ausschnittAuswahl, einrasten, kanten, kantenPixel, kantenWeg, kombinieren, lasso, leeren, zauberstab, zuMaske, type Auswahl } from "@/lib/pixel/auswahl";
@@ -95,7 +96,8 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const alleMuster = [...MUSTER, ...eigeneMuster];
   const [ablageVer, setAblageVer] = useState(0);
   const pngStempel = useRef<HTMLInputElement>(null);
-  const [opt, setOpt] = useState({ form: "quadrat" as PinselForm, muster: MUSTER[0].id, pixelgenau: true, spiegelX: false, spiegelY: false, dither: false, magnet: true, groesse: 1, dichte: 25, global: false, raster: true, zwiebel: false, kachel3: false, boxen: false, boxArt: "koerper" as BoxArt | "anker" });
+  const [opt, setOpt] = useState({ form: "quadrat" as PinselForm, muster: MUSTER[0].id, pixelgenau: true, spiegelX: false, spiegelY: false, dither: false, magnet: true, groesse: 1, dichte: 25, global: false, raster: true, zwiebel: false, kachel3: false, boxen: false, boxArt: "koerper" as BoxArt | "anker",
+    formArt: "stern" as Form2D, koerperArt: "quader" as Koerper3D, ...FORM_EINST });
   const [ansicht, setAnsicht] = useState({ zoom: 8, ox: 0, oy: 0 });
   const [abspielen, setAbspielen] = useState(false);
   const [name, setName] = useState(name0);
@@ -394,6 +396,22 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   function formSetzen(zl: Uint8Array, q: Projekt, z: { start: Punkt; ende: Punkt; wert: number; wert2: number }) {
     const dm = opt.dither ? ditherAn : undefined;
     const gespiegelt = (pts: Punkt[]) => pts.flatMap(pt => spiegelpunkte(pt, q.breite, q.hoehe, opt.spiegelX, opt.spiegelY));
+    if (wz === "vieleck" || wz === "koerper") {
+      // Rand in der gewählten Farbe; Flächen in der anderen, je Tonstufe entlang der Palette heller oder dunkler
+      const [[x0, y0], [x1, y1]] = [z.start, z.ende];
+      const e = wz === "vieleck" ? form2d(opt.formArt, x0, y0, x1, y1, opt) : koerper3d(opt.koerperArt, x0, y0, x1, y1);
+      if (z.wert2) {
+        const dunkler = abtoenTabelle(q.palette, -1), heller = abtoenTabelle(q.palette, 1), je = new Map<number, Punkt[]>();
+        for (const [pt, t] of e.flaechen) {
+          let v = z.wert2;
+          for (let k = 0; k < Math.abs(t); k++) v = (t > 0 ? dunkler : heller)[v];
+          (je.get(v) ?? je.set(v, []).get(v)!).push(pt);
+        }
+        for (const [v, pts] of je) setze(zl, q.breite, q.hoehe, gespiegelt(pts), v, dm);
+        setze(zl, q.breite, q.hoehe, gespiegelt(e.rand), z.wert);
+      } else setze(zl, q.breite, q.hoehe, gespiegelt(e.rand), z.wert, dm);
+      return;
+    }
     if (wz !== "linie" && z.wert2) {
       const rand = formPunkte(z, wz, false), aufRand = new Set(rand.map(([x, y]) => `${x},${y}`));
       const innen = formPunkte(z, wz, true).filter(([x, y]) => !aufRand.has(`${x},${y}`));
@@ -451,7 +469,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     }
     const slot = e.button === 2 ? 1 : 0, wert = wz === "radierer" ? 0 : farbe[slot];
     const ebeneObj = p.ebenen.find(x => x.id === ebeneOk)!;
-    if (!ebeneObj.sichtbar && ["stift", "radierer", "abtoenen", "fuellen", "linie", "rechteck", "ellipse", "verschieben", "drehen", "verformen"].includes(wz)) {
+    if (!ebeneObj.sichtbar && ["stift", "radierer", "abtoenen", "fuellen", "linie", "rechteck", "ellipse", "vieleck", "koerper", "verschieben", "drehen", "verformen"].includes(wz)) {
       setFehler("Diese Ebene ist ausgeblendet — erst einblenden (👁), dann zeichnen."); return;
     }
     switch (wz) {
@@ -476,7 +494,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         merke();
         for (const [x, y] of spiegelpunkte(pt, p.breite, p.hoehe, opt.spiegelX, opt.spiegelY)) fuellen(zelle(), p.breite, p.hoehe, x, y, wert, opt.global, opt.dither ? ditherAn : undefined);
         neu(); break;
-      case "linie": case "rechteck": case "ellipse":
+      case "linie": case "rechteck": case "ellipse": case "vieleck": case "koerper":
         zug.current = { art: "form", start: pt, ende: pt, wert, wert2: farbe[1 - slot] }; zeichne(); break;
       case "pipette":
         if (innen(pt)) nimmFarbe(pt, slot);
@@ -952,7 +970,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
               onPointerLeave={() => { if (!zug.current) { zeiger.current = null; zeichne(); } }}
               onContextMenu={e => e.preventDefault()} onWheel={rad} />
             {/* Werkzeugeinstellungen: schwebendes Feld, an der Titelzeile verschiebbar */}
-            {!nurLesen && optZu !== wz && MIT_OPTIONEN.has(wz) && (
+            {!nurLesen && optZu !== wz && (MIT_OPTIONEN.has(wz) || gruppeVon(wz).werkzeuge.length > 1) && (
               <div ref={optBox} role="dialog" aria-label={`Einstellungen: ${wzInfo.label}`}
                 className="absolute z-20 card shadow-xl text-sm flex flex-col w-max max-w-[min(46rem,calc(100%-1rem))] max-h-[calc(100%-1rem)] overflow-auto"
                 style={{ left: optLage.x, top: optLage.y }}>
@@ -971,6 +989,14 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
                   <button className="px-1.5 text-muted hover:text-fg" title="Einstellungen schließen (das Werkzeug bleibt gewählt; Klick auf das Werkzeug öffnet sie wieder)"
                     aria-label="Einstellungen schließen" onPointerDown={e => e.stopPropagation()} onClick={() => setOptZu(wz)}>✕</button>
                 </div>
+                {gruppeVon(wz).werkzeuge.length > 1 && (
+                  <div className="flex flex-wrap items-center gap-0.5 px-1.5 pt-1" role="group" aria-label={`${gruppeVon(wz).label}: Werkzeug wechseln`}>
+                    {gruppeVon(wz).werkzeuge.map(x => { const i = werkzeugInfo(x); return (
+                      <button key={x} title={`${i.label} (${i.taste})`} aria-pressed={wz === x} onClick={() => waehleWz(x)}
+                        className={`flex items-center gap-1 rounded px-1.5 py-0.5 text-xs ${wz === x ? "bg-accent text-accent-fg" : "hover:bg-surface-hover"}`}>
+                        <span className="text-sm leading-none">{i.icon}</span>{i.label.replace(/ \(.*\)$/, "")}</button>); })}
+                  </div>
+                )}
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 py-1.5">
                   {wz === "abtoenen" && <span className="text-xs text-muted" title="gewählt wird die nächste Farbe der Palette, die wirklich dunkler bzw. heller ist — der Farbton wandert dabei Richtung Blau bzw. Gelb">Linke Maustaste: dunkler · rechte: heller · jedes Pixel einmal je Strich</span>}
                   {(wz === "stift" || wz === "radierer" || wz === "abtoenen") && <>
@@ -1000,6 +1026,26 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
                     </>}
                   </>}
                   {wz === "stift" && opt.groesse === 1 && <Haken an={opt.pixelgenau} setze={v => setOpt({ ...opt, pixelgenau: v })} titel="Striche ohne dicke Ecken: an Knicken bleibt kein zusätzliches Pixel stehen">◢ pixelgenau</Haken>}
+                  {wz === "vieleck" && <>
+                    <div className="flex gap-0.5" role="group" aria-label="Form">
+                      {FORMEN_2D.map(f => <button key={f.id} title={f.label} aria-label={f.label} aria-pressed={opt.formArt === f.id} onClick={() => setOpt({ ...opt, formArt: f.id })}
+                        className={`rounded px-1.5 py-0.5 text-base leading-none ${opt.formArt === f.id ? "bg-accent text-accent-fg" : "hover:bg-surface-hover"}`}>{f.icon}</button>)}
+                    </div>
+                    {(opt.formArt === "vieleck" || opt.formArt === "stern") && <label className="flex items-center gap-1" title={opt.formArt === "stern" ? "Anzahl der Zacken" : "Anzahl der Ecken"}>{opt.formArt === "stern" ? "Zacken" : "Ecken"}
+                      <input type="number" className="input w-14 py-0 text-xs" min={3} max={32} value={opt.ecken} onChange={e => setOpt({ ...opt, ecken: Math.max(3, Math.min(32, Math.round(+e.target.value) || 3)) })} /></label>}
+                    {opt.formArt === "stern" && <label className="flex items-center gap-1" title="wie tief die Zacken eingeschnitten sind">Innen
+                      <input type="range" className="w-20" min={10} max={90} value={opt.innen} onChange={e => setOpt({ ...opt, innen: +e.target.value })} /><span className="text-xs w-8">{opt.innen} %</span></label>}
+                    {!["herz", "abgerundet"].includes(opt.formArt) && <label className="flex items-center gap-1" title="Drehung (Doppelklick: 0°)">↻
+                      <input type="range" className="w-20" min={-180} max={180} step={15} value={opt.drehung} onDoubleClick={() => setOpt({ ...opt, drehung: 0 })} onChange={e => setOpt({ ...opt, drehung: +e.target.value })} /><span className="text-xs w-9">{opt.drehung}°</span></label>}
+                    <span className="text-xs text-muted">Rand: gewählte Farbe · innen: die andere · Shift: gleich hoch wie breit</span>
+                  </>}
+                  {wz === "koerper" && <>
+                    <div className="flex gap-0.5" role="group" aria-label="Körper">
+                      {KOERPER_3D.map(f => <button key={f.id} title={f.label} aria-label={f.label} aria-pressed={opt.koerperArt === f.id} onClick={() => setOpt({ ...opt, koerperArt: f.id })}
+                        className={`rounded px-1.5 py-0.5 text-base leading-none ${opt.koerperArt === f.id ? "bg-accent text-accent-fg" : "hover:bg-surface-hover"}`}>{f.icon}</button>)}
+                    </div>
+                    <span className="text-xs text-muted" title="die Tonstufen sucht das Studio in der Palette — eine Palette mit Farbverläufen (Rampen) sieht am besten aus; Bild → Farbrampe hilft">Kanten: gewählte Farbe · Flächen: die andere, schattiert (Licht von oben links) · Shift: Würfel/Kugel</span>
+                  </>}
                   {(wz === "rechteck" || wz === "ellipse") && <span className="text-xs text-muted" title="mit Dither wird das Innere gerastert">Rand: gewählte Farbe · innen: die andere (durchsichtig = leer)</span>}
                   {(wz === "fuellen" || wz === "zauberstab") && <Haken an={opt.global} setze={v => setOpt({ ...opt, global: v })} titel="alle Pixel dieser Farbe, nicht nur zusammenhängende">überall</Haken>}
                   {wz === "lasso" && <Haken an={opt.magnet} setze={v => setOpt({ ...opt, magnet: v })} titel="rastet an Umrissen und Farbgrenzen der aktiven Ebene ein und folgt ihnen">🧲 magnetisch</Haken>}
@@ -1337,7 +1383,7 @@ function schneide(r: Rahmen, q: Projekt): Rahmen | null {
 }
 
 /** Werkzeuge mit Einstellungen (die übrigen öffnen kein Feld) */
-const MIT_OPTIONEN = new Set<Werkzeug>(["stift", "radierer", "abtoenen", "fuellen", "rechteck", "ellipse", "auswahl", "lasso", "zauberstab", "box", "drehen", "verformen"]);
+const MIT_OPTIONEN = new Set<Werkzeug>(["stift", "radierer", "abtoenen", "fuellen", "rechteck", "ellipse", "vieleck", "koerper", "auswahl", "lasso", "zauberstab", "box", "drehen", "verformen"]);
 
 function Haken({ an, setze, titel, children }: { an: boolean; setze: (v: boolean) => void; titel?: string; children: ReactNode }) {
   return <label className="flex items-center gap-1 cursor-pointer" title={titel}><input type="checkbox" checked={an} onChange={e => setze(e.target.checked)} />{children}</label>;
@@ -1368,6 +1414,47 @@ function EbenenBild({ p, ver, ebene, bild }: { p: Projekt; ver: number; ebene: s
   return <MiniBild zeichne={z} ver={ver} groesse={24} />;
 }
 
+/** Tags der Zeitleiste: als Chips, solange sie in die Zeile passen, sonst als Ausklappliste */
+function TagLeiste({ p, waehle, loeschen }: { p: Projekt; waehle: (t: Tag) => void; loeschen?: (i: number) => void }) {
+  const platz = useRef<HTMLDivElement>(null), mass = useRef<HTMLDivElement>(null);
+  const [eng, setEng] = useState(false);
+  const [offen, setOffen] = useState(false);
+  useEffect(() => {
+    const pruefe = () => { if (platz.current && mass.current) setEng(mass.current.scrollWidth > platz.current.clientWidth); };
+    pruefe();
+    const ro = new ResizeObserver(pruefe);
+    if (platz.current) ro.observe(platz.current);
+    return () => ro.disconnect();
+  }, [p.tags.length, p.tags.map(t => `${t.name}${t.von}${t.bis}`).join()]);
+  useEffect(() => {
+    if (!offen) return;
+    const zu = (e: PointerEvent) => { if (!platz.current?.contains(e.target as Node)) setOffen(false); };
+    window.addEventListener("pointerdown", zu, true);
+    return () => window.removeEventListener("pointerdown", zu, true);
+  }, [offen]);
+  const chip = (t: Tag, i: number) => (
+    <span key={i} className="chip flex items-center gap-1 py-0 shrink-0">
+      <button onClick={() => { waehle(t); setOffen(false); }}>🏷️ {t.name} ({t.von + 1}–{t.bis + 1})</button>
+      {loeschen && <button className="text-muted hover:text-bad" title="Tag löschen (die Bilder bleiben)" onClick={() => loeschen(i)}>×</button>}
+    </span>
+  );
+  return (
+    <div ref={platz} className="relative flex-1 min-w-0 flex items-center gap-1">
+      <span className="text-muted shrink-0">Tags:</span>
+      {/* unsichtbare Messzeile: passen alle Chips nebeneinander? */}
+      <div ref={mass} aria-hidden className="absolute invisible pointer-events-none flex gap-1 whitespace-nowrap left-0 top-0">
+        <span className="text-muted">Tags:</span>{p.tags.map((t, i) => <span key={i} className="chip py-0">🏷️ {t.name} ({t.von + 1}–{t.bis + 1}) ×</span>)}
+      </div>
+      {!eng ? p.tags.map(chip) : <>
+        <button className="chip py-0" aria-expanded={offen} onClick={() => setOffen(!offen)}>🏷️ {p.tags.length} Tags ▾</button>
+        {offen && <div role="menu" className="absolute bottom-full left-0 mb-1 z-30 card p-1 shadow-xl flex flex-col gap-0.5 max-h-60 overflow-y-auto min-w-48">
+          {p.tags.map(chip)}
+        </div>}
+      </>}
+    </div>
+  );
+}
+
 function Zeitleiste({ zu, setZu, dlg, p, ver, bild, setBild, bereich, setBereich, nurLesen, aendern, bewegungOeffnen }: {
   zu: boolean; setZu: (z: boolean) => void; dlg: Dlg; p: Projekt; ver: number; bild: number; setBild: (k: number) => void; bereich: [number, number]; setBereich: (b: [number, number]) => void;
   nurLesen: boolean; aendern: (f: () => void) => void; bewegungOeffnen: () => void;
@@ -1391,13 +1478,7 @@ function Zeitleiste({ zu, setZu, dlg, p, ver, bild, setBild, bereich, setBereich
         </>}
         {!nurLesen && <button className="chip" title="aus diesem Bild eine Animation erzeugen" onClick={bewegungOeffnen}>🎬 Bewegung …</button>}
         <span className="w-px self-stretch bg-line mx-1" />
-        <span className="text-muted">Tags:</span>
-        {p.tags.map((t, i) => (
-          <span key={i} className="chip flex items-center gap-1 py-0">
-            <button onClick={() => { setBereich([t.von, t.bis]); setBild(t.von); }}>🏷️ {t.name} ({t.von + 1}–{t.bis + 1})</button>
-            {!nurLesen && <button className="text-muted hover:text-bad" onClick={() => aendern(() => { p.tags.splice(i, 1); })}>×</button>}
-          </span>
-        ))}
+        <TagLeiste p={p} waehle={t => { setBereich([t.von, t.bis]); setBild(t.von); }} loeschen={nurLesen ? undefined : i => aendern(() => { p.tags.splice(i, 1); })} />
         {!nurLesen && <button className="chip py-0" title="Bereich mit Shift+Klick wählen, dann benennen (z. B. »laufen«)" onClick={async () => {
           const n = await dlg.eingabe("Tag anlegen", `Name für die Bilder ${a + 1}–${b + 1}`, "", "z. B. laufen, springen, angreifen");
           if (n) aendern(() => { p.tags.push({ name: n.slice(0, 30), von: a, bis: b }); });

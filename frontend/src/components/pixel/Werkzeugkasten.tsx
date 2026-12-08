@@ -8,7 +8,7 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-export type Werkzeug = "hand" | "stift" | "radierer" | "abtoenen" | "fuellen" | "linie" | "rechteck" | "ellipse" | "pipette" | "auswahl" | "lasso" | "zauberstab" | "verschieben" | "drehen" | "verformen" | "box";
+export type Werkzeug = "hand" | "vieleck" | "koerper" | "stift" | "radierer" | "abtoenen" | "fuellen" | "linie" | "rechteck" | "ellipse" | "pipette" | "auswahl" | "lasso" | "zauberstab" | "verschieben" | "drehen" | "verformen" | "box";
 
 /** Pipette als Bild: Gummiball, Glasröhrchen mit Farbe und ein Tropfen (kein passendes Emoji vorhanden) */
 export function PipetteIcon() {
@@ -34,6 +34,8 @@ export const WERKZEUGE: { id: Werkzeug; icon: ReactNode; label: string; taste: s
   { id: "linie", icon: "📏", label: "Linie", taste: "L" },
   { id: "rechteck", icon: "⬜", label: "Rechteck", taste: "R" },
   { id: "ellipse", icon: "⭕", label: "Ellipse", taste: "O" },
+  { id: "vieleck", icon: "⭐", label: "Formen (Stern, Vieleck, Herz …)", taste: "P" },
+  { id: "koerper", icon: "🧊", label: "3D-Körper (Würfel, Kugel …)", taste: "K" },
   { id: "pipette", icon: <PipetteIcon />, label: "Pipette", taste: "I" },
   { id: "auswahl", icon: "⬚", label: "Auswahl", taste: "M" },
   { id: "lasso", icon: "➰", label: "Lasso", taste: "Q" },
@@ -51,7 +53,7 @@ export const GRUPPEN: { id: string; label: string; werkzeuge: Werkzeug[] }[] = [
   { id: "malen", label: "Malen", werkzeuge: ["stift", "abtoenen"] },
   { id: "radierer", label: "Radieren", werkzeuge: ["radierer"] },
   { id: "fuellen", label: "Füllen", werkzeuge: ["fuellen"] },
-  { id: "formen", label: "Formen", werkzeuge: ["linie", "rechteck", "ellipse"] },
+  { id: "formen", label: "Formen", werkzeuge: ["linie", "rechteck", "ellipse", "vieleck", "koerper"] },
   { id: "pipette", label: "Farbe aufnehmen", werkzeuge: ["pipette"] },
   { id: "spiel", label: "Für Spiele", werkzeuge: ["box"] },
 ];

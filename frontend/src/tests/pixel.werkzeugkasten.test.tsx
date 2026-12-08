@@ -27,7 +27,7 @@ describe("Werkzeugkasten", () => {
     kasten({ wz: "ellipse" });
     expect(screen.queryByRole("button", { name: "Linie" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Formen: weitere Werkzeuge" }));
-    expect(screen.getAllByRole("menuitemradio").map(b => b.textContent)).toEqual(["📏LinieL", "⬜RechteckR", "⭕EllipseO"]);
+    expect(screen.getAllByRole("menuitemradio").map(b => b.textContent)).toEqual(["📏LinieL", "⬜RechteckR", "⭕EllipseO", "⭐Formen (Stern, Vieleck, Herz …)P", "🧊3D-Körper (Würfel, Kugel …)K"]);
   });
 
   it("Malhilfen schalten Symmetrie und Dither", () => {
