@@ -11,6 +11,7 @@ import type { BuehnenProps, StilDef } from "../typen";
 import { PB, PH, type Palette, type PixelSzene } from "./typen";
 import { kreis, mische, verlauf } from "./werkzeug";
 import { hochskalieren } from "./scale2x";
+import { ablaufFuer, bildImAblauf, paletteVon, type AnimFigur } from "./animiert";
 import { SAVANNE_PIXEL } from "./savanne";
 import { RIFF_PIXEL } from "./riff";
 import { WALD_PIXEL } from "./wald";
@@ -199,7 +200,37 @@ function PixelBuehne(props: BuehnenProps) {
 
       // Tiere, hinten zuerst
       const nachTier = new Map(szene.tiere.map(x => [x.id, x]));
+      const aufl = satz.aufloesung ?? 1;
+      const maleAnimiert = (s: Sichtung, fliehend: boolean, fig: AnimFigur) => {
+        const alter = jetzt - s.seit;
+        if (fliehend && !flucht.current.has(s.nr)) flucht.current.set(s.nr, jetzt);
+        const fluchtMs = fliehend ? jetzt - flucht.current.get(s.nr)! : 0;
+        const { name, zeit } = ruhig ? { name: "sitzen", zeit: 0 } : ablaufFuer(fig, alter, s.nr * 7919, fliehend, fluchtMs);
+        const { bild, dy } = bildImAblauf(fig, name, zeit);
+        const cv = spriteCanvas(fig.bilder[bild], paletteVon(fig), s.gespiegelt, `${szene.id}:${s.tierId}:${bild}`);
+        // Figurpixel = Bühnenpixel: in 160 × 90-Koordinaten durch die Auflösung teilen
+        const b = cv.width / aufl;
+        const h = cv.height / aufl;
+        const rund = (v: number) => Math.round(v * aufl) / aufl;
+        let x = s.x * PB - b / 2;
+        let y = s.y * PH - (fig.fuss + 1) / aufl - dy / aufl;
+        let alpha = ruhig ? 1 : Math.min(1, alter / 1200);
+        if (fliehend) {
+          const fp = fluchtMs / 1800;
+          x += fp * fp * 200 * (s.gespiegelt ? -1 : 1);
+          y -= fp * fp * 40;
+          alpha = Math.max(0, 1 - fp * 0.8);
+        }
+        ctx.globalAlpha = alpha * 0.2;
+        ctx.fillStyle = "#000";
+        if (!fliehend) ctx.fillRect(rund(s.x * PB - b * 0.28), rund(s.y * PH), rund(b * 0.56), 1 / aufl * 2);
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(cv, rund(x), rund(y), b, h);
+        ctx.globalAlpha = 1;
+      };
       const male = (s: Sichtung, fliehend: boolean) => {
+        const fig = satz.animiert?.[s.tierId];
+        if (fig) { maleAnimiert(s, fliehend, fig); return; }
         const zeilen = satz.tiere[s.tierId];
         const tier = nachTier.get(s.tierId);
         if (!zeilen || !tier) return;
@@ -278,11 +309,12 @@ function PixelBuehne(props: BuehnenProps) {
 function TierBild({ szene, tier, groesse }: { szene: string; tier: string; groesse: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const satz = SAETZE[szene];
-  const zeilen = satz?.tiere[tier];
+  const fig = satz?.animiert?.[tier];
+  const zeilen = fig ? fig.bilder[fig.animationen.sitzen?.bilder[0] ?? Object.keys(fig.bilder)[0]] : satz?.tiere[tier];
   useEffect(() => {
     const c = ref.current;
     if (!c || !zeilen || !satz) return;
-    const bild = spriteCanvas(zeilen, satz.palette, false, `${szene}:${tier}`);
+    const bild = spriteCanvas(zeilen, fig ? paletteVon(fig) : satz.palette, false, `${szene}:${tier}:bild`);
     c.width = bild.width;
     c.height = bild.height;
     c.getContext("2d")!.drawImage(bild, 0, 0);
@@ -298,7 +330,7 @@ export const PIXEL_STIL: StilDef = {
   name: "Pixel",
   Buehne: PixelBuehne,
   TierBild,
-  hatTier: (szene, tier) => !!SAETZE[szene]?.tiere[tier],
+  hatTier: (szene, tier) => !!(SAETZE[szene]?.tiere[tier] || SAETZE[szene]?.animiert?.[tier]),
 };
 
 /** Für Tests: alle Sätze mit Palette, um Zeichen ohne Farbe zu finden. */

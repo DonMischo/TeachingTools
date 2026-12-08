@@ -20,4 +20,9 @@
   und Nachtbild mit durchsichtigem Himmel gerendert: `public/ruhesafari/fantasie-*.webp`.
   Keine fremden Modelle oder Texturen, keine Pixel aus der Vorlage.
 
+- Wolpertinger (Pixel-Stil, animiert): aus einem 4×4-Tilesheet, das die Lehrkraft
+  selbst mit einem Bildgenerator erzeugt und am 2026-12-08 geliefert hat; aufbereitet
+  mit `scripts/ruhesafari/sprite_aufbereiten.py` (Raster, Palette, Ausrichtung,
+  Zwischenbilder). Liegt als `lib/pixel/wolpertinger.json`, auch im Pixel-Studio.
+
 Wer etwas Fremdes hinzufügt (Bild, Ton), trägt hier Quelle, Urheber und Lizenz ein.

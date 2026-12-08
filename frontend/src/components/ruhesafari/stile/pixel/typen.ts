@@ -5,6 +5,8 @@
  * Sprites: Zeilen aus Zeichen, je Zeichen eine Farbe der Szenen-Palette,
  * ».« = durchsichtig. Blick nach rechts, Fußpunkt unten in der Mitte.
  */
+import type { AnimFigur } from "./animiert";
+
 export type Palette = Record<string, string>;
 
 export interface PixelSzene {
@@ -28,6 +30,8 @@ export interface PixelSzene {
   unterWasser?: boolean;
   wolke: string;
   tiere: Record<string, string[]>;
+  /** animierte Figuren (eigene Palette, Abläufe); in voller Bühnenauflösung gezeichnet */
+  animiert?: Record<string, AnimFigur>;
   /** Zeilen eines Sprites unterhalb der Füße (Schwanz hängt unter den Ast) */
   fuss?: Record<string, number>;
 }

@@ -7,6 +7,7 @@ import { neuesProjekt, neueId, type Projekt } from "./dokument";
 import { bewegungEinfuegen, STANDARD_BEWEGUNG } from "./animation";
 import { bildEinfuegen } from "./werkzeuge";
 import BIBLIOTHEKARIN from "./bibliothekarin.json";
+import WOLPERTINGER from "./wolpertinger.json";
 import SPRITE from "@/lib/begleiterinSprite.json";
 
 /** Zeichenraster → Zelle; Zeichen laut `farben` (Zeichen → Palettenwert), alles andere durchsichtig */
@@ -128,8 +129,33 @@ function bibliothekarin(): Projekt {
   return p;
 }
 
+/**
+ * Wolpertinger aus einem KI-Tilesheet, aufbereitet von scripts/ruhesafari/sprite_aufbereiten.py:
+ * 64 × 64 je Bild, Fläche 64 × 80 (Platz für Sprünge), je Ablauf ein Tag. Der Bogen-Versatz
+ * (dy) ist in die Bilder eingerechnet, Dauer je Bild aus dem Ablauf.
+ */
+function wolpertinger(): Projekt {
+  const W = WOLPERTINGER as { breite: number; hoehe: number; palette: string[]; alphabet: string; bilder: Record<string, string[]>; animationen: Record<string, { bilder: string[]; ms: number[]; dy: number[] }> };
+  const extra = 16;
+  const p = neuesProjekt(W.breite, W.hoehe + extra, W.palette);
+  const id = p.ebenen[0].id;
+  p.ebenen[0].name = "Wolpertinger";
+  const wert = Object.fromEntries([...W.alphabet].map((z, i) => [z, i + 1]));
+  p.bilder = []; p.zellen[id] = []; p.tags = [];
+  for (const [tag, a] of Object.entries(W.animationen)) {
+    p.tags.push({ name: tag, von: p.bilder.length, bis: p.bilder.length + a.bilder.length - 1 });
+    a.bilder.forEach((b, i) => {
+      const oben = Array(Math.max(0, extra - (a.dy[i] ?? 0))).fill("");
+      p.bilder.push({ dauer: a.ms[i] });
+      p.zellen[id].push(raster([...oben, ...W.bilder[b]], W.breite, W.hoehe + extra, wert));
+    });
+  }
+  return p;
+}
+
 export const BEISPIELE: { id: string; name: string; text: string; bauen: () => Projekt }[] = [
   { id: "bibliothekarin", name: "Lexi, unsere Bibliothekarin", text: "Die Begleiterin unten rechts: 64×64, Tags »idle«, »reden« und »blaettern«. Als Kopie bearbeiten und ihr ein neues Outfit malen!", bauen: bibliothekarin },
+  { id: "wolpertinger", name: "Wolpertinger", text: "Aus einem 4×4-Tilesheet aufbereitet: Tags »sitzen«, »huepfen«, »fliegen«, »ruhen« mit eigener Dauer je Bild und Sprungbogen. Läuft auch in der Ruhe-Safari (Fantasie, Pixel-Stil).", bauen: wolpertinger },
   { id: "schleim", name: "Schleim", text: "Zwei Ebenen (Figur und halbdurchsichtiger Schatten), Tags »stehen« und »hüpfen«, Umriss als Modifier.", bauen: schleim },
   { id: "feuer", name: "Lagerfeuer", text: "Farbzyklus: Rot, Orange und Gelb wandern im Kreis — die Flamme flackert, ohne dass ein Pixel sich bewegt.", bauen: feuer },
   { id: "wasser", name: "Wasser-Kachel", text: "Nahtlose 16×16-Kachel (Kachel 3×3 in der Vorschau), die per Verschieben mit Umlauf strömt.", bauen: wasser },

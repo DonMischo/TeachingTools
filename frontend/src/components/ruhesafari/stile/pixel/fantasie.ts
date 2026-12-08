@@ -3,6 +3,8 @@
  * Fassung des Blender-Renders (48 Farben, harte Kanten); Fabelwesen als Sprites, 3-fach.
  */
 import type { PixelSzene } from "./typen";
+import type { AnimFigur } from "./animiert";
+import WOLPERTINGER from "@/lib/pixel/wolpertinger.json";
 
 const PAL = {
   w: "#ffffff", W: "#e4e0ea", k: "#222222", i: "#ecfdff", I: "#9fe6ff", f: "#ffe0c8", F: "#f2b84a",
@@ -17,6 +19,8 @@ export const FANTASIE_PIXEL: PixelSzene = {
   // feinere Pixelbühne: 480 × 270; Landschaft ist die Pixel-Art-Fassung des Blender-Renders
   // (scripts/ruhesafari/pixel_hintergrund.py, Breite 480, 48 Farben)
   aufloesung: 3,
+  // aus einem Tilesheet aufbereitet (scripts/ruhesafari/sprite_aufbereiten.py): sitzen, hüpfen, fliegen, ruhen
+  animiert: { wolpertinger: WOLPERTINGER as AnimFigur },
   bild: { tag: "/ruhesafari/fantasie-pixel-tag.png", nacht: "/ruhesafari/fantasie-pixel-nacht.png" },
   wolke: "#7a7090",
   tiere: {
@@ -91,16 +95,6 @@ export const FANTASIE_PIXEL: PixelSzene = {
       "...H.H....y.y...",
       "...H.H....y.y...",
       "...h.h....y.y...",
-    ],
-    wolpertinger: [
-      ".....h.h..",
-      "......hh..",
-      ".....HHHH.",
-      "P...HHkHyy",
-      "PP.HHHHH..",
-      ".HHHHHHH..",
-      "HHHHHHH...",
-      ".y....y...",
     ],
     phoenix: [
       "......y.......",
