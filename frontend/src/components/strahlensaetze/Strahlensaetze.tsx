@@ -1,15 +1,23 @@
 "use client";
 /**
- * Strahlensätze: Entdecken (Figur zum Ziehen, V und X, Parallele lösbar),
- * Vorführen (Schatten, Daumensprung, Lochkamera Schritt für Schritt) und Üben.
+ * Strahlensätze in drei Blättern:
+ *   🔎 Entdecken   Figur zum Ziehen (V und X), Verhältnisse live, Parallele lösbar (Umkehrung), Erklärkarten
+ *   🎬 Vorführen   Baumhöhe per Schatten, Daumensprung, Lochkamera als Bruchgleichung Schritt für Schritt
+ *   ✍️ Üben        1. und 2. Strahlensatz mit Skizze, Sachaufgaben, Rechenweg mit Brüchen
  */
 import { useRef, useState, type ReactNode } from "react";
-import { abstand, gleichesVerhaeltnis, strecke, STRAHL_ARTEN, type P } from "@/lib/aehnlichkeit";
+import { abstand, strecke, type P } from "@/lib/aehnlichkeit";
+import { gleichesVerhaeltnis, STRAHL_ARTEN, strahlAufgabe, type StrahlArt, type StrahlAufgabe } from "@/lib/strahlensaetze/aufgaben";
 import { Chips } from "@/components/prozent/ui";
-import { Blatt, sx, sy } from "./Blatt";
+import { Blatt, sx, sy } from "@/components/aehnlichkeit/Blatt";
+import Ueben from "@/components/aehnlichkeit/Ueben";
+import { SimKopf } from "@/components/SimKopf";
+import { MatheStandGeben } from "@/components/mathe/MatheStand";
+import { wahl, type Vorgabe } from "@/lib/vorgabe";
+import type { MausZugang } from "@/lib/api";
 import { Boegen, normaleWeg, type BogenDaten } from "./Bogen";
-import StrahlAnwendungen from "./StrahlAnwendungen";
-import Ueben from "./Ueben";
+import { StrahlFigur } from "./StrahlFigur";
+import Vorfuehren from "./Vorfuehren";
 
 const de = (x: number, s = 2) => x.toLocaleString("de-DE", { maximumFractionDigits: s });
 const BLAU = "#2563eb", ORANGE = "#ea580c", GRUEN = "#16a34a";
@@ -26,17 +34,34 @@ const SAETZE: { id: Satz; label: string }[] = [
   { id: "s2", label: "2. Strahlensatz" },
 ];
 
-export default function Strahlensaetze() {
-  const [teil, setTeil] = useState<"entdecken" | "vorfuehren" | "ueben">("entdecken");
+const BLAETTER = [
+  { id: "entdecken", icon: "🔎", label: "Entdecken" },
+  { id: "vorfuehren", icon: "🎬", label: "Vorführen" },
+  { id: "ueben", icon: "✍️", label: "Üben" },
+] as const;
+type BlattId = (typeof BLAETTER)[number]["id"];
+
+export default function Strahlensaetze({ action, vorgabe, zugang }: { action?: ReactNode; vorgabe?: Vorgabe; zugang?: MausZugang }) {
+  const festerReiter = wahl(vorgabe, "reiter", BLAETTER.map(b => b.id));
+  const [blatt, setBlatt] = useState<BlattId>(festerReiter ?? "entdecken");
+  const aktiv = BLAETTER.find(x => x.id === blatt);
   return (
-    <div className="flex flex-col gap-4">
-      <Chips wahl={teil} setze={setTeil} optionen={[
-        { id: "entdecken", label: "🔎 Entdecken" }, { id: "vorfuehren", label: "🎬 Vorführen" }, { id: "ueben", label: "✍️ Üben" },
-      ]} />
-      {teil === "entdecken" && <><Entdecken /><Erklaerung /></>}
-      {teil === "vorfuehren" && <StrahlAnwendungen />}
-      {teil === "ueben" && <Ueben arten={STRAHL_ARTEN} />}
+    <MatheStandGeben slug="strahlensaetze" aktuell={aktiv ? `${aktiv.icon} ${aktiv.label}` : null} zugang={zugang}>
+    <div className="page">
+      <SimKopf titel="📏 Strahlensätze" action={action}>V- und X-Figur zum Ziehen mit live gemessenen Verhältnissen, vorgeführt an Baumschatten, Daumensprung und Lochkamera — mit Übungen und Rechenweg als Bruchgleichung.</SimKopf>
+      {!festerReiter && <div className="inline-flex flex-wrap self-start rounded-xl border border-line p-1 bg-surface">
+        {BLAETTER.map(b => (
+          <button key={b.id} onClick={() => setBlatt(b.id)}
+            className={`px-3 py-1.5 rounded-lg text-sm font-bold transition-colors ${blatt === b.id ? "bg-accent text-accent-fg" : "text-muted hover:text-fg"}`}>
+            {b.icon} {b.label}
+          </button>
+        ))}
+      </div>}
+      {blatt === "entdecken" && <><Entdecken /><Erklaerung /></>}
+      {blatt === "vorfuehren" && <Vorfuehren />}
+      {blatt === "ueben" && <Ueben<StrahlAufgabe> arten={STRAHL_ARTEN} erzeuge={id => strahlAufgabe(id as StrahlArt)} bild={a => <StrahlFigur f={a.figur} />} />}
     </div>
+    </MatheStandGeben>
   );
 }
 

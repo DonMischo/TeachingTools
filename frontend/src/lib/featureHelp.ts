@@ -504,14 +504,23 @@ export const FEATURE_HELP: Record<string, FeatureHelp> = {
   },
   aehnlichkeit: {
     title: "Ähnlichkeit und Maßstab",
-    intro: "Ähnlichkeit, zentrische Streckung, Strahlensätze und Maßstab (Kl. 6–9) in sechs Blättern.",
+    intro: "Ähnlichkeit, zentrische Streckung und Maßstab (Kl. 6–9) in fünf Blättern. Die Strahlensätze sind eine eigene Simulation.",
     sections: [
       { label: "🔍 Zentrische Streckung", text: "Figur wählen (Dreieck, Haus, Pfeil, Drachen), das grüne Zentrum Z ziehen und k von −3 bis 3 einstellen. Gestrichelte Strahlen führen von Z durch jede Ecke zur Bildecke. Die Tabelle zeigt Seiten von Original und Bild mit ihrem Verhältnis, dazu Winkel (bleiben), Umfang (mal |k|) und Fläche (mal k²). Negatives k spiegelt zusätzlich am Zentrum." },
       { label: "📐 Ähnliche Figuren", text: "Was ähnlich heißt und die Ähnlichkeitssätze WW, SSS, SWS, SsW. Ein blaues 3-4-5-Dreieck und ein zweites Dreieck mit drei Reglern: grün, sobald es ähnlich ist, mit Faktor k, Seitenverhältnissen und Winkeln." },
-      { label: "📏 Strahlensätze", text: "Entdecken: Strahlensatzfigur auf Karopapier, Z, A, B und die Parallele A'B' ziehbar; über Z hinaus wird aus der V- eine X-Figur. Gewählter Satz (1. Strahlensatz, 1. mit Abschnitten, 2. Strahlensatz) färbt die Strecken und rechnet die Verhältnisse live. »parallel einrasten« aus: B' einzeln ziehen, Verhältnisse brechen — und die Umkehrung des 1. Strahlensatzes ausprobieren. Darunter Erklärkarten (Figur, beide Sätze, Warum, Umkehrung, Rechenweg). Vorführen: Baumhöhe per Schatten, Daumensprung, Lochkamera Schritt für Schritt mit hervorgehobener Skizze, gerechnet als Bruchgleichung mit Rechenweg wie bei der Gleichungswaage (| · 1,5 m). Bögen zeigen die benutzten Strecken; ihre Länge erscheint beim Überfahren oder Antippen. Üben: 1. und 2. Strahlensatz (V und X, mit Skizze, Falle ZA' = ZA + AA') und Sachaufgaben." },
       { label: "🗺️ Maßstab", text: "Maßstab Bild : Wirklichkeit wählen (Wanderkarte 1 : 25 000 bis Mikroskop 100 : 1) oder eintippen, Länge in mm/cm/m/km umrechnen — in beide Richtungen mit Rechnung. Daneben zu jedem Maßstab ein eigenes Beispielbild zum Nachmessen: Wanderkarte, Straßenkarte, Atlas Deutschland (Berlin → München), Modelleisenbahn H0, Bauplan eines Hauses (Zimmer, Tür), Lageplan Schulgelände (100-m-Bahn), Ameise unter der Lupe, Zwiebelzellen im Mikroskop — Strecke antippen (auf Karten auch zwei Orte), Bildlänge in cm und Umrechnung, mit Maßstabsleiste." },
-      { label: "✍️ Üben", text: "Neun Aufgabenarten: Streckfaktor, fehlende Seite ähnlicher Dreiecke, Fläche nach Streckung, Karte → Wirklichkeit, Wirklichkeit → Plan, Maßstab bestimmen, 1. und 2. Strahlensatz, Strahlensatz im Alltag. Rechenweg zum Aufklappen, Zähler." },
+      { label: "✍️ Üben", text: "Sechs Aufgabenarten: Streckfaktor, fehlende Seite ähnlicher Dreiecke, Fläche nach Streckung, Karte → Wirklichkeit, Wirklichkeit → Plan, Maßstab bestimmen. Rechenweg mit Brüchen zum Aufklappen, Zähler." },
       { label: "🎯 Zoom-Treffer", text: "Spiel: Die blaue Figur soll mit dem orangen Bild genau auf dem gestrichelten Ziel landen — Zentrum Z setzen und k einstellen. Fünf Runden, bis 100 Punkte je Runde nach Genauigkeit; Stufe 3 mit negativen k. Rekord bleibt im Browser." },
+      { label: "📱 Mitmachen", text: "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet, Länge stellt der Admin ein)." },
+    ],
+  },
+  strahlensaetze: {
+    title: "Strahlensätze",
+    intro: "Die Strahlensätze (Kl. 8–9) in drei Blättern: entdecken, vorgeführt sehen, üben.",
+    sections: [
+      { label: "🔎 Entdecken", text: "Strahlensatzfigur auf Karopapier, Z, A, B und die Parallele A'B' ziehbar; über Z hinaus wird aus der V- eine X-Figur. Gewählter Satz (1. Strahlensatz, 1. mit Abschnitten, 2. Strahlensatz) färbt die Strecken und rechnet die Verhältnisse live. »parallel einrasten« aus: B' einzeln ziehen, Verhältnisse brechen — und die Umkehrung des 1. Strahlensatzes ausprobieren. Darunter Erklärkarten (Figur, beide Sätze, Warum, Umkehrung, Rechenweg). »Längen zeigen« blendet alle Längen an den Bögen ein." },
+      { label: "🎬 Vorführen", text: "Baumhöhe per Schatten, Daumensprung, Lochkamera Schritt für Schritt mit hervorgehobener Skizze, gerechnet als Bruchgleichung mit Rechenweg wie bei der Gleichungswaage (| · 1,5 m). Bögen zeigen die benutzten Strecken; ihre Länge erscheint beim Überfahren oder Antippen." },
+      { label: "✍️ Üben", text: "1. und 2. Strahlensatz (V und X, mit Skizze, Falle ZA' = ZA + AA') und Sachaufgaben. Rechenweg mit Brüchen zum Aufklappen, Zähler; die Skizze zeigt alle Längen." },
       { label: "📱 Mitmachen", text: "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet, Länge stellt der Admin ein)." },
     ],
   },

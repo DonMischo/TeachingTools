@@ -157,6 +157,9 @@ CATALOG: list[CatalogTool] = [
     CatalogTool("aehnlichkeit", "🔍 Ähnlichkeit und Maßstab", "🔍", "simulationen", {
         "use": _cap(True, True),
     }),
+    CatalogTool("strahlensaetze", "📏 Strahlensätze", "📏", "simulationen", {
+        "use": _cap(True, True),
+    }),
     CatalogTool("schriftlich", "✏️ Schriftliche Rechenverfahren", "✏️", "simulationen", {
         "use": _cap(True, True),
     }),

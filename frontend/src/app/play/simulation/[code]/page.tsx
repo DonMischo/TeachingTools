@@ -39,6 +39,7 @@ import Koerper from "@/components/koerper/Koerper";
 import Stellenwert from "@/components/stellenwert/Stellenwert";
 import Schriftlich from "@/components/schriftlich/Schriftlich";
 import Aehnlichkeit from "@/components/aehnlichkeit/Aehnlichkeit";
+import Strahlensaetze from "@/components/strahlensaetze/Strahlensaetze";
 import Lgs from "@/components/lgs/Lgs";
 import Brueche from "@/components/brueche/Brueche";
 import Zahlenbereiche from "@/components/zahlenbereiche/Zahlenbereiche";
@@ -109,6 +110,7 @@ const TOOLS: Record<string, { title: string; icon: string; node: React.ReactNode
   farbmodelle: { title: "Digitale Bilder", icon: "🖼️", node: <DigitaleBilder start="farben" /> },
   schriftlich: { title: "Schriftliche Rechenverfahren", icon: "✏️", node: <Schriftlich /> },
   aehnlichkeit: { title: "Ähnlichkeit und Maßstab", icon: "🔍", node: <Aehnlichkeit /> },
+  strahlensaetze: { title: "Strahlensätze", icon: "📏", node: <Strahlensaetze /> },
   lgs: { title: "Lineare Gleichungssysteme", icon: "🔀", node: <Lgs /> },
   brueche: { title: "Brüche", icon: "🍕", node: <Brueche /> },
   zahlenbereiche: { title: "Zahlenbereiche", icon: "🪆", node: <Zahlenbereiche /> },

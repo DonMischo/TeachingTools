@@ -69,6 +69,7 @@ export const STANDARD_FAECHER: Record<string, string[]> = {
   stellenwert: ["Mathematik", "Informatik"],
   schriftlich: ["Mathematik"],
   aehnlichkeit: ["Mathematik", "Geografie"],
+  strahlensaetze: ["Mathematik", "Physik"],
   lgs: ["Mathematik", "Wirtschaft und Recht"],
   brueche: ["Mathematik"],
   zahlenbereiche: ["Mathematik"],

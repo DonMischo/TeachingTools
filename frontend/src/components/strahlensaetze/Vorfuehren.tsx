@@ -145,7 +145,7 @@ const SZENEN: Szene[] = [
   },
 ];
 
-export default function StrahlAnwendungen() {
+export default function Vorfuehren() {
   const [id, setId] = useState(SZENEN[0].id);
   const [n, setN] = useState(0);
   const [laengen, setLaengen] = useState(false);

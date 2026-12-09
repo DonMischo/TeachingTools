@@ -1,7 +1,8 @@
 "use client";
 /** Skizze einer Strahlensatzfigur (V oder X) mit beschrifteten Strecken; die gesuchte in Akzentfarbe. */
 import { Boegen, normaleWeg, type BogenDaten } from "./Bogen";
-import { strahlPunkte, type P, type Strecke, type StrahlFigurDaten } from "@/lib/aehnlichkeit";
+import type { P } from "@/lib/aehnlichkeit";
+import { strahlPunkte, type Strecke, type StrahlFigurDaten } from "@/lib/strahlensaetze/aufgaben";
 
 const W = 460, H = 290, RAND = 64;
 

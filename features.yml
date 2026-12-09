@@ -1166,11 +1166,20 @@ simulationen:
     kann:
       - "Zentrische Streckung mit ziehbarem Zentrum, k von −3 bis 3, Strahlen, Seitenverhältnisse, Umfang und Fläche"
       - "Ähnlichkeitssätze und Dreieck zum Selberbauen mit Ähnlichkeitsprüfung"
-      - "Strahlensätze: V- und X-Figur zum Ziehen mit live gemessenen Verhältnissen, Parallele lösbar (Umkehrung), Erklärkarten, Vorführen an Baumschatten, Daumensprung und Lochkamera"
       - "Maßstab umrechnen in beide Richtungen, Verkleinerung und Vergrößerung, Beispielbild je Maßstab zum Nachmessen (Karten, Modellbahn, Bauplan, Lageplan, Lupe, Mikroskop)"
-      - "Übungen: Streckfaktor, fehlende Seite, Fläche, Karte, Plan, Maßstab bestimmen, 1. und 2. Strahlensatz (mit Skizze), Strahlensatz im Alltag"
+      - "Übungen: Streckfaktor, fehlende Seite, Fläche, Karte, Plan, Maßstab bestimmen"
       - "Spiel Zoom-Treffer: Zentrum und Streckfaktor finden, fünf Runden, drei Stufen"
       - "Sitzungsstand fürs Dashboard: Übungen je Art (Matrix, richtig/geprüft), Zoom-Treffer-Runden und Bestwert; Verlauf je Person"
+  - id: strahlensaetze
+    name: Strahlensätze
+    faehigkeiten: {use: [true, true]}
+    kann:
+      - "V- und X-Figur zum Ziehen (Zentrum, Strahlen, Parallele), Bögen markieren die benutzten Strecken, Längen per Überfahren oder Schalter"
+      - "1. Strahlensatz (auch mit Abschnitten) und 2. Strahlensatz mit live gemessenen Verhältnissen; Parallele lösbar für die Umkehrung"
+      - "Erklärkarten: Figur, beide Sätze, Zusammenhang mit der zentrischen Streckung, Umkehrung, Rechenweg"
+      - "Vorführen: Baumhöhe per Schatten, Daumensprung, Lochkamera als Bruchgleichung Schritt für Schritt, Rechenweg wie die Gleichungswaage"
+      - "Übungen: 1. und 2. Strahlensatz (V und X, mit Skizze), Strahlensatz im Alltag; Rechenweg mit Brüchen"
+      - "Sitzungsstand fürs Dashboard: Übungen je Art (Matrix, richtig/geprüft); Verlauf je Person"
   - id: schriftlich
     name: Schriftliche Rechenverfahren
     faehigkeiten: {use: [true, true]}
