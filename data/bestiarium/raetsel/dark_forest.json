@@ -1,0 +1,102 @@
+{
+  "schrat-waldschrat": {
+    "frage": {
+      "de": "Ich trage einen Hut, aber ich habe keinen Kopf. Ich stehe auf einem Bein, aber ich trage keinen Schuh. Nach dem Regen stehe ich plötzlich im Moos. Was bin ich?",
+      "en": "I wear a cap but have no head. I stand on one leg but wear no shoe. After the rain I suddenly stand in the moss. What am I?"
+    },
+    "antworten": {
+      "de": ["Ein Pilz", "Ein Baumstumpf", "Eine Eichel"],
+      "en": ["A mushroom", "A tree stump", "An acorn"]
+    },
+    "geloest": {
+      "de": "Hrmpf! Stimmt. Aber tritt mir ja nicht drauf.",
+      "en": "Hrmph! Correct. But mind you do not step on them."
+    },
+    "falsch": {
+      "de": "Hrmpf! Falsch. Raus aus meinem Dickicht, bis dir etwas Besseres einfällt.",
+      "en": "Hrmph! Wrong. Out of my thicket until you think of something better."
+    }
+  },
+  "skogsr": {
+    "frage": {
+      "de": "Vier hängen, vier gehen, zwei weisen den Weg, zwei wehren die Hunde ab, und einer baumelt hinterher. Was ist das?",
+      "en": "Four hang, four walk, two point the way, two ward off the dogs, and one dangles behind. What is it?"
+    },
+    "antworten": {
+      "de": ["Eine Kuh", "Ein Wagen mit zwei Pferden", "Eine Spinne"],
+      "en": ["A cow", "A cart with two horses", "A spider"]
+    },
+    "geloest": {
+      "de": "Klug. Und was bei mir hinterherbaumelt, das behältst du für dich, Wanderer.",
+      "en": "Clever. And whatever dangles behind me, you will keep to yourself, wanderer."
+    },
+    "falsch": {
+      "de": "Nein. Bleib, wo ich dich sehen kann, und denk noch einmal nach.",
+      "en": "No. Stay where I can see you, and think again."
+    },
+    "herkunft": {
+      "de": "Altnordisches Rätsel aus der isländischen Heiðreks saga (13. Jahrhundert)",
+      "en": "Old Norse riddle from the Icelandic Heiðreks saga (13th century)"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Riddle"
+  },
+  "wisp": {
+    "frage": {
+      "de": "Die kleine Nancy trägt ein weißes Röckchen und hat eine rote Nase. Je länger sie steht, desto kürzer wird sie. Wer ist sie?",
+      "en": "Little Nancy Etticoat, in a white petticoat and a red nose: the longer she stands, the shorter she grows. Who is she?"
+    },
+    "antworten": {
+      "de": ["Eine Kerze", "Ein Fliegenpilz", "Ein Glühwürmchen"],
+      "en": ["A candle", "A toadstool", "A glow-worm"]
+    },
+    "geloest": {
+      "de": "Flick! Richtig. Eine kleine Schwester von mir, nur viel braver.",
+      "en": "Flick! Correct. A little sister of mine, only far better behaved."
+    },
+    "falsch": {
+      "de": "Flack! Falsch. Dann führe ich dich eben noch ein Stück im Kreis.",
+      "en": "Flack! Wrong. Then I shall lead you round in a circle a little longer."
+    },
+    "herkunft": {
+      "de": "Altes englisches Kinderreim-Rätsel",
+      "en": "Traditional English nursery-rhyme riddle"
+    },
+    "quelle": "https://www.rhymes.org.uk/a52-little-nancy-etticote.htm"
+  },
+  "wendigo": {
+    "frage": {
+      "de": "Je mehr man mir gibt, desto mehr will ich haben. Satt werde ich nie. Ich wohne nicht im Bauch, sondern im Herzen. Was bin ich?",
+      "en": "The more I am given, the more I want. I am never full. I do not live in the belly but in the heart. What am I?"
+    },
+    "antworten": {
+      "de": ["Die Gier", "Der Hunger", "Das Feuer"],
+      "en": ["Greed", "Hunger", "Fire"]
+    },
+    "geloest": {
+      "de": "Ja. Wer sie erkennt und lieber teilt, den verschont der lange Winter.",
+      "en": "Yes. Whoever recognises it and chooses to share is spared by the long winter."
+    },
+    "falsch": {
+      "de": "Nein. Der Winter ist lang, du hast Zeit, noch einmal nachzudenken.",
+      "en": "No. Winter is long; you have time to think again."
+    }
+  },
+  "bigfoot": {
+    "frage": {
+      "de": "Du machst mich bei jedem Schritt und kannst mich doch nicht mitnehmen. Im Schlamm und im Schnee verrate ich, wer hier war. Was bin ich?",
+      "en": "You make me with every step, yet you cannot take me with you. In mud and snow I give away who was here. What am I?"
+    },
+    "antworten": {
+      "de": ["Eine Fußspur", "Ein Geräusch", "Ein Atemhauch"],
+      "en": ["A footprint", "A sound", "A puff of breath"]
+    },
+    "geloest": {
+      "de": "Huuh! Richtig. Von meinen gibt es Gipsabdrücke, aber mich hat noch keiner erwischt.",
+      "en": "Hooo! Correct. People have plaster casts of mine, but nobody has caught me yet."
+    },
+    "falsch": {
+      "de": "Huh-uh. Nicht ganz, ich verstecke mich so lange und warte.",
+      "en": "Huh-uh. Not quite; I will hide for a while and wait."
+    }
+  }
+}

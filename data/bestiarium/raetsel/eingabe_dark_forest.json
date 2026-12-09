@@ -1,0 +1,272 @@
+[
+ {
+  "id": "schrat-waldschrat",
+  "name": {
+   "de": "Schrat / Waldschrat",
+   "en": "Schrat / Waldschrat"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 1,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 5,
+   "mag": 3,
+   "int": 3,
+   "elu": 6,
+   "soc": 1
+  },
+  "hintergrund": {
+   "de": "Ein behaarter, einzelgängerischer Waldgeist: manchmal ein Schelm, manchmal ein Quälgeist.",
+   "en": "A hairy, solitary forest spirit: sometimes a prankster, sometimes a pest."
+  },
+  "summary": "The Schrat is a nature spirit of Germanic folk belief. The best known is the Waldschrat, a shaggy loner of the forest.",
+  "traits": "Schrats live in nature, so there are forest, stream and meadow Schrats. Unlike elves or dwarfs they live alone. People also linked them to the Albdruck, the heavy feeling of a bad dream.",
+  "gruss": {
+   "de": "Hrmpf! Wer trampelt da durch mein Dickicht?",
+   "en": "Hrmph! Who is stomping through my thicket?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe Blätter, aber bin kein Baum und keine Pflanze. Man liest mich. Was bin ich?",
+    "en": "I have leaves but I am not a tree or a plant. You read me. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Buch",
+     "Ein Kohlkopf",
+     "Ein Wald"
+    ],
+    "en": [
+     "A book",
+     "A cabbage",
+     "A forest"
+    ]
+   },
+   "geloest": {
+    "de": "Hm! Nicht dumm, für einen Zweibeiner.",
+    "en": "Hm! Not stupid, for a two-legged one."
+   },
+   "falsch": {
+    "de": "Falsch! Kratz dich am Kopf und komm später wieder.",
+    "en": "Wrong! Scratch your head and come back later."
+   }
+  }
+ },
+ {
+  "id": "skogsr",
+  "name": {
+   "de": "Skogsrå",
+   "en": "Skogsrå"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": -2,
+  "werte": {
+   "phy": 3,
+   "mag": 7,
+   "int": 6,
+   "elu": 7,
+   "soc": 4
+  },
+  "hintergrund": {
+   "de": "Eine Waldherrin aus Schweden: schön von vorn, hohl wie ein morscher Stamm von hinten.",
+   "en": "A Swedish lady of the forest: lovely from the front, hollow like a rotten trunk from behind."
+  },
+  "summary": "The skogsrå is a female forest spirit of Swedish folklore. It is said she rules over the animals of the forest.",
+  "traits": "From the front she looks like a friendly, beautiful woman. From behind she gives herself away, for example by a cow's or fox's tail or a back like a hollow, rotten tree trunk. Charcoal burners, woodcutters and hunters she liked were given hunting luck or help. Those who disappointed her or shot her favourite animals had bad luck.",
+  "gruss": {
+   "de": "Willkommen in meinem Wald, Wanderer. Bleib, wo ich dich sehen kann.",
+   "en": "Welcome to my forest, wanderer. Stay where I can see you."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr du davon nimmst, desto mehr bleibt zurück. Was ist es?",
+    "en": "The more of them you take, the more you leave behind. What are they?"
+   },
+   "antworten": {
+    "de": [
+     "Schritte",
+     "Äpfel",
+     "Münzen"
+    ],
+    "en": [
+     "Footsteps",
+     "Apples",
+     "Coins"
+    ]
+   },
+   "geloest": {
+    "de": "Klug. Du gehst mit Bedacht durch meinen Wald.",
+    "en": "Clever. You walk through my forest with care."
+   },
+   "falsch": {
+    "de": "Nein. Geh noch einmal in dich, Wanderer.",
+    "en": "No. Think again, wanderer."
+   }
+  }
+ },
+ {
+  "id": "wisp",
+  "name": {
+   "de": "Irrlicht",
+   "en": "Will-o'-the-wisp"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 1,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 0,
+   "mag": 3,
+   "int": 3,
+   "elu": 8,
+   "soc": 4
+  },
+  "hintergrund": {
+   "de": "Ein Licht über dem Moor, das Wanderer vom Weg lockt. Oft erklärt als Sumpfgas.",
+   "en": "A light over the marsh that leads walkers off the path. Often explained as marsh gas."
+  },
+  "summary": "A will-o'-the-wisp is a ghostly light seen at night over bogs and marshes. It is said to lead travellers astray.",
+  "traits": "People took them for ghosts, fairies or souls that lure walkers off the path, though sometimes they show the safe way. When you came closer, the light vanished. In Scandinavia they were seen as a sign of buried treasure.",
+  "gruss": {
+   "de": "Flackerflacker, folge mir! Aber kannst du auch raten?",
+   "en": "Flicker, flicker, follow me! But can you guess, too?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich folge dir bei Sonnenschein, doch im Dunkeln bin ich nicht dabei. Was bin ich?",
+    "en": "I follow you in the sunshine, but in the dark I am gone. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Schatten",
+     "Dein Name",
+     "Dein Atem"
+    ],
+    "en": [
+     "Your shadow",
+     "Your name",
+     "Your breath"
+    ]
+   },
+   "geloest": {
+    "de": "Flick! Richtig. Dir kann man folgen.",
+    "en": "Flick! Correct. You can be followed."
+   },
+   "falsch": {
+    "de": "Flack! Falsch. Vielleicht führe ich dich lieber noch ein Stück im Kreis.",
+    "en": "Flack! Wrong. Perhaps I should lead you around in circles a bit longer."
+   }
+  }
+ },
+ {
+  "id": "wendigo",
+  "name": {
+   "de": "Wendigo",
+   "en": "Wendigo"
+  },
+  "kultur": "Americas",
+  "klasse": "shadow",
+  "sterne": 3,
+  "gesinnung": -5,
+  "werte": {
+   "phy": 8,
+   "mag": 6,
+   "int": 4,
+   "elu": 7,
+   "soc": 4
+  },
+  "hintergrund": {
+   "de": "Ein Wintergeist der Algonkin-Völker: Warnung vor Gier und Hunger. Das Geweih ist modern.",
+   "en": "A winter spirit of Algonquian peoples: a warning against greed and hunger. Antlers are modern."
+  },
+  "summary": "The wendigo (windigo) is a dangerous being in the traditions of Algonquian-speaking peoples such as the Ojibwe, Cree, Naskapi and Innu. It belongs to living cultures.",
+  "traits": "Often it is a giant, gaunt spirit that is never full. It stands for greed and excess. The tales warn that selfishness changes people, and they stress sharing and community.",
+  "gruss": {
+   "de": "Der Winter ist lang, und der Hunger ist groß. Teilst du, was du hast?",
+   "en": "Winter is long, and hunger is great. Will you share what you have?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr du davon teilst, desto mehr hast du. Was ist es?",
+    "en": "The more you share it, the more you have. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Freude",
+     "Wasser",
+     "Schnee"
+    ],
+    "en": [
+     "Joy",
+     "Water",
+     "Snow"
+    ]
+   },
+   "geloest": {
+    "de": "Ja. Wer teilt, wird nie zum Wendigo.",
+    "en": "Yes. Whoever shares never becomes a wendigo."
+   },
+   "falsch": {
+    "de": "Nein. Denk daran, was Gemeinschaft stark macht.",
+    "en": "No. Think about what makes a community strong."
+   }
+  }
+ },
+ {
+  "id": "bigfoot",
+  "name": {
+   "de": "Bigfoot / Sasquatch",
+   "en": "Bigfoot / Sasquatch"
+  },
+  "kultur": "Modern folklore",
+  "klasse": "beast",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 7,
+   "mag": 0,
+   "int": 4,
+   "elu": 9,
+   "soc": 0
+  },
+  "hintergrund": {
+   "de": "Ein riesiges, behaartes Wesen der Wälder Nordamerikas. Belege gibt es keine.",
+   "en": "A huge, hairy creature of North American forests. There is no proof."
+  },
+  "summary": "Bigfoot (Sasquatch) is a hairy, human-like creature said to live in North American forests. Scientists do not consider the evidence credible.",
+  "traits": "On 20 October 1967 Roger Patterson and Bob Gimlin filmed a creature at Bluff Creek. Most experts think it was a hoax. Tracks and sightings are explained by hoaxes or misidentified animals such as black bears.",
+  "gruss": {
+   "de": "Huuuh. Keine Angst, ich zeige mich selten. Magst du Rätsel?",
+   "en": "Hooo. Do not be afraid, I rarely show myself. Do you like riddles?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich laufe, habe aber keine Beine. Ich habe ein Bett, schlafe aber nie. Was bin ich?",
+    "en": "I run but have no legs. I have a bed but never sleep. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Fluss",
+     "Ein Hase",
+     "Ein Wind"
+    ],
+    "en": [
+     "A river",
+     "A hare",
+     "The wind"
+    ]
+   },
+   "geloest": {
+    "de": "Huuh! Richtig. Du kennst dich im Wald aus.",
+    "en": "Hooo! Correct. You know your way around the woods."
+   },
+   "falsch": {
+    "de": "Huh-uh. Denk an Wasser im Wald.",
+    "en": "Huh-uh. Think of water in the woods."
+   }
+  }
+ }
+]

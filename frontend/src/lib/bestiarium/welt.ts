@@ -10,10 +10,18 @@ import FINSTER from "./karten/dark_forest.json";
 import BURG from "./karten/castle.json";
 import FRIEDHOF from "./karten/graveyard.json";
 import GEWAESSER from "./karten/waters.json";
-import { SPIELBARE_REGIONEN, type Karte, type WesenText } from "./daten";
+import MOOR from "./karten/moor.json";
+import HOEHLEN from "./karten/caves.json";
+import STADT_KARTE from "./karten/city.json";
+import INNEN from "./karten/innen.json";
+import { SPIELBARE_REGIONEN, type Karte, type Text, type WesenText } from "./daten";
 import type { Stand } from "./stand";
 
 export type Punkt = [number, number];
+/** Feld vor einer Tür: wer darauf tritt, wechselt nach `ziel` (Innenraum oder zurück nach draußen auf `an`). */
+export interface Tuer { p: Punkt; ziel: string; an?: Punkt; name?: Text; /** Treppe in ein anderes Geschoss desselben Hauses */ treppe?: "auf" | "ab" }
+/** Randfeld eines Weges in die Nachbarregion; man kommt dort auf `an` heraus. */
+export interface Ausgang { p: Punkt; ziel: string; an: Punkt }
 export interface RegionKarte {
   breite: number;
   hoehe: number;
@@ -23,6 +31,17 @@ export interface RegionKarte {
   objekte: { art: string; x: number; y: number }[];
   start: Punkt;
   bild: string;
+  /** Teleportstein der Karte */
+  stein?: Punkt;
+  ausgaenge?: Ausgang[];
+  tueren?: Tuer[];
+  /** nur Innenräume: zu welcher Region und welchem Gebiet sie gehören, wie sie heißen */
+  innen?: unknown;
+  region?: string;
+  gebiet?: string;
+  name?: Text;
+  /** Karte mit Umland (umland.ts): Rechteck des handgebauten Kerns [x, y, Breite, Höhe] */
+  kern?: [number, number, number, number];
 }
 
 export const KARTEN_DER_REGIONEN: Record<string, RegionKarte> = {
@@ -33,7 +52,22 @@ export const KARTEN_DER_REGIONEN: Record<string, RegionKarte> = {
   castle: BURG as unknown as RegionKarte,
   graveyard: FRIEDHOF as unknown as RegionKarte,
   waters: GEWAESSER as unknown as RegionKarte,
+  moor: MOOR as unknown as RegionKarte,
+  caves: HOEHLEN as unknown as RegionKarte,
 };
+
+/** Die Hauptstadt: Knotenpunkt aller Teleportsteine, kein eigenes Kapitel. */
+export const STADT = "city";
+export const STADT_NAME: Text = { de: "Aldermark, die Hauptstadt", en: "Aldermark, the capital" };
+/** Alle Karten, auf denen man stehen kann: Regionen, Hauptstadt, Innenräume. */
+export const ORTE: Record<string, RegionKarte> = {
+  ...KARTEN_DER_REGIONEN,
+  [STADT]: STADT_KARTE as unknown as RegionKarte,
+  ...(INNEN as unknown as Record<string, RegionKarte>),
+};
+/** Region, zu der ein Ort gehört (ein Innenraum zählt zu seiner Region). */
+export const regionVon = (ort: string) => ORTE[ort]?.region ?? ort;
+export const ortName = (ort: string): Text | undefined => (ort === STADT ? STADT_NAME : ORTE[ort]?.name);
 
 // s Pflaster, x/y Knochen, u Höhlenboden
 const BEGEHBAR = new Set([".", ",", "b", "f", ":", "*", "s", "x", "y", "u"]);
@@ -91,17 +125,41 @@ export function zufallAus(text: string): () => number {
   };
 }
 
+const ERREICHBAR = new WeakMap<RegionKarte, Uint8Array>();
+/** Felder, die man vom Start der Karte aus zu Fuß erreicht (1 = erreichbar), als Feld y·Breite + x */
+export function erreichbar(k: RegionKarte): Uint8Array {
+  let da = ERREICHBAR.get(k);
+  if (da) return da;
+  da = new Uint8Array(k.breite * k.hoehe);
+  const q = [k.start[1] * k.breite + k.start[0]];
+  da[q[0]] = 1;
+  for (let n = 0; n < q.length; n++) {
+    const x = q[n] % k.breite, y = (q[n] - x) / k.breite;
+    for (const [dx, dy] of N4) {
+      const nx = x + dx, ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= k.breite || ny >= k.hoehe || da[ny * k.breite + nx] || !begehbar(k, [nx, ny])) continue;
+      da[ny * k.breite + nx] = 1;
+      q.push(ny * k.breite + nx);
+    }
+  }
+  ERREICHBAR.set(k, da);
+  return da;
+}
+
 const abstand = (a: Punkt, b: Punkt) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
 
 /** Freie Felder für Figuren: Gras oder Feld, nicht auf Wegen/Brücken, nicht am Start, frei nach unten (Figur steht davor). */
 /** Boden, auf dem Wesen und Gegenstände stehen dürfen (keine Wege und Brücken). */
 const STELLPLATZ = new Set([".", "f", ":", "*", "s", "u"]);
-function plaetze(k: RegionKarte, gebiet?: string): Punkt[] {
+export function plaetze(k: RegionKarte, gebiet?: string): Punkt[] {
   const r: Punkt[] = [];
+  const da = erreichbar(k);
   for (let y = 1; y < k.hoehe - 1; y++) for (let x = 1; x < k.breite - 1; x++) {
     const z = k.raster[y][x];
-    if (!STELLPLATZ.has(z)) continue;
+    if (!STELLPLATZ.has(z) || !da[y * k.breite + x]) continue;
     if (abstand([x, y], k.start) < 3) continue;
+    if (k.stein && abstand([x, y], k.stein) < 2) continue;
+    if (k.tueren?.some(t => abstand([x, y], t.p) < 2) || k.ausgaenge?.some(a => abstand([x, y], a.an) < 2)) continue;
     if (gebiet && gebietVon(k, [x, y]) !== gebiet) continue;
     // mindestens zwei begehbare Nachbarn, sonst steht es in einer Sackgasse am Waldrand
     if (N4.filter(([dx, dy]) => begehbar(k, [x + dx, y + dy])).length < 3) continue;
@@ -110,21 +168,72 @@ function plaetze(k: RegionKarte, gebiet?: string): Punkt[] {
   return r;
 }
 
-/** Fester Platz jedes Wesens der Region in seinem Gebiet (keine zwei direkt nebeneinander). */
-export function wesenPlaetze(k: RegionKarte, region: string, wesen: Karte[]): Map<string, Punkt> {
+const weite = (a: Punkt, b: Punkt) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+
+/**
+ * Poisson-Scheiben-Streuung: Ein neuer Platz hält zu allem schon Belegten einen Mindestabstand; findet sich keiner,
+ * wird der Abstand schrittweise kleiner. So stehen Wesen, Leute und Gegenstände locker verteilt statt aufeinander.
+ */
+export function streue(kandidaten: Punkt[], belegt: Punkt[], rnd: () => number, radien: number[]): Punkt | undefined {
+  for (const r of radien) {
+    const pool = kandidaten.filter(p => belegt.every(b => weite(b, p) >= r));
+    if (pool.length) return pool[Math.floor(rnd() * pool.length)];
+  }
+  return undefined;
+}
+
+/** Wo auf dieser Karte Leute stehen (dort liegt nichts und steht kein Wesen) */
+const leuteAuf = (ort: string): Punkt[] => (DORFLEUTE[ort] ?? []).map(n => n.p);
+
+/** Fester Platz jedes Wesens der Region in seinem Gebiet, locker gestreut und mit Abstand zu den Dorfleuten. */
+export function wesenPlaetze(k: RegionKarte, region: string, wesen: Karte[], leute: Punkt[] = leuteAuf(region)): Map<string, Punkt> {
   const rnd = zufallAus(region + ":wesen");
-  const belegt: Punkt[] = [];
+  const belegt: Punkt[] = [...leute];
   const out = new Map<string, Punkt>();
-  const freiVon = (p: Punkt) => belegt.every(b => abstand(b, p) > 1);
+  const alle = plaetze(k);
   for (const w of [...wesen].sort((a, b) => a.id.localeCompare(b.id))) {
-    const kandidaten = plaetze(k, w.gebiet).filter(freiVon);
-    const pool = kandidaten.length ? kandidaten : plaetze(k).filter(freiVon);
-    if (!pool.length) continue;
-    const p = pool[Math.floor(rnd() * pool.length)];
+    const imGebiet = alle.filter(p => gebietVon(k, p) === w.gebiet);
+    const p = streue(imGebiet, belegt, rnd, [4, 3, 2.3, 1.5]) ?? streue(alle, belegt, rnd, [3, 2, 1.5]);
+    if (!p) continue;
     belegt.push(p);
     out.set(w.id, p);
   }
   return out;
+}
+
+/** Wie viele Wesen höchstens in einem Innenraum wohnen. */
+const JE_RAUM = 2;
+
+/**
+ * Wo steht jedes Wesen der Region: draußen (wesenPlaetze) oder in einem Haus seines Gebiets?
+ * Je Innenraum ziehen bis zu zwei Wesen des passenden Gebiets ein — Hausgeister wohnen im Haus.
+ */
+export function wesenOrte(region: string, wesen: Karte[]): Map<string, { ort: string; p: Punkt }> {
+  const out = new Map<string, { ort: string; p: Punkt }>();
+  const k = KARTEN_DER_REGIONEN[region];
+  if (!k) return out;
+  for (const [id, p] of wesenPlaetze(k, region, wesen)) out.set(id, { ort: region, p });
+  const rnd = zufallAus(region + ":innen");
+  const raeume = Object.entries(ORTE).filter(([, r]) => r.region === region && r.gebiet).sort(([a], [b]) => a.localeCompare(b));
+  for (const [ort, raum] of raeume) {
+    const draussen = wesen.filter(w => w.gebiet === raum.gebiet && out.get(w.id)?.ort === region).sort((a, b) => a.id.localeCompare(b.id));
+    const frei = plaetze(raum).filter(p => leuteAuf(ort).every(n => weite(n, p) >= 2));
+    for (let i = 0; i < JE_RAUM && draussen.length && frei.length; i++) {
+      const w = draussen.splice(Math.floor(rnd() * draussen.length), 1)[0];
+      const j = Math.floor(rnd() * frei.length);
+      const p = frei[j];
+      for (let n = frei.length - 1; n >= 0; n--) if (abstand(frei[n], p) <= 1) frei.splice(n, 1);
+      out.set(w.id, { ort, p });
+    }
+  }
+  return out;
+}
+
+/** Feld neben dem Teleportstein, auf dem man ankommt. */
+export function ankunftAmStein(k: RegionKarte): Punkt {
+  if (!k.stein) return k.start;
+  const [x, y] = k.stein;
+  return ([[x, y + 1], [x + 1, y], [x - 1, y], [x, y - 1]] as Punkt[]).find(p => begehbar(k, p)) ?? k.start;
 }
 
 /** Wie viele Wesen gleichzeitig unterwegs sind: man soll suchen, nicht in einer Menge stehen. */
@@ -143,29 +252,52 @@ export function unterwegs(region: string, wesen: Karte[], s: Stand, spielbar: (k
 }
 
 /** Gegenstände für die Bitten der Wesen: je Wesen mit `hilfe` einer, weit weg von ihm. */
-export function gegenstandPlaetze(k: RegionKarte, region: string, texte: Record<string, WesenText>, wesenOrt: Map<string, Punkt>): { schluessel: string; gegenstand: string; p: Punkt }[] {
+export function gegenstandPlaetze(k: RegionKarte, region: string, texte: Record<string, WesenText>, wesenOrt: Map<string, Punkt>, leute: Punkt[] = leuteAuf(region)): { schluessel: string; gegenstand: string; p: Punkt }[] {
   const rnd = zufallAus(region + ":dinge");
-  const frei = plaetze(k).filter(p => [...wesenOrt.values()].every(w => abstand(w, p) > 1));
+  // nichts liegt auf oder neben Leuten und Wesen; untereinander halten die Gegenstände Abstand (Poisson-Scheiben)
+  const belegt: Punkt[] = [...leute, ...wesenOrt.values()];
+  const frei = plaetze(k);
   const out: { schluessel: string; gegenstand: string; p: Punkt }[] = [];
   for (const id of Object.keys(texte).sort()) {
     const h = texte[id].hilfe;
     const w = wesenOrt.get(id);
     if (!h || !w) continue;
-    const weit = frei.filter(p => abstand(p, w) >= 8 && out.every(o => abstand(o.p, p) > 1));
-    const pool = weit.length ? weit : frei;
-    if (!pool.length) continue;
-    out.push({ schluessel: `${region}:${id}`, gegenstand: h.gegenstand, p: pool[Math.floor(rnd() * pool.length)] });
+    const weit = frei.filter(p => abstand(p, w) >= 8);
+    const p = streue(weit, belegt, rnd, [4, 3, 2.3]) ?? streue(frei, belegt, rnd, [3, 2.3, 1.5]);
+    if (!p) continue;
+    belegt.push(p);
+    out.push({ schluessel: `${region}:${id}`, gegenstand: h.gegenstand, p });
   }
   return out;
 }
 
 /** Dorfleute, die Gerüchte erzählen: feste Figuren an Wegen. */
-export const DORFLEUTE: Record<string, { id: string; figur: string; p: Punkt; name: { de: string; en: string } }[]> = {
+export const DORFLEUTE: Record<string, { id: string; figur: string; p: Punkt; name: { de: string; en: string }; satz?: { de: string; en: string }; /** führt einen Laden */ laden?: "waren" | "ausruestung" | "schaetze" }[]> = {
+  city: [
+    { id: "wache", figur: "townsfolk_m", p: [36, 45], name: { de: "Torwächter Hartmut", en: "Hartmut the gate guard" },
+      satz: { de: "Durch das Südtor kommst du ins Dorf. Jede Region hat einen blauen Stein: Berühr ihn, dann bringt er dich jederzeit hierher zurück.", en: "The south gate leads to the village. Every region has a blue stone: touch it, and it will bring you back here any time." } },
+    { id: "marktfrau", figur: "townsfolk_f", p: [35, 29], name: { de: "Marktfrau Jorinde", en: "Jorinde the market woman" }, laden: "waren",
+      satz: { de: "Die Große Bibliothek steht drüben, östlich vom Kanal, unter der grünen Kuppel. Oben im Norden thront die Burg. Lexi wartet dort auf die verlorenen Seiten.", en: "The Great Library stands east of the canal, under the green dome. Lexi is waiting there for the lost pages." } },
+    { id: "spielmann", figur: "merchant", p: [40, 29], name: { de: "Bänkelsänger Veit", en: "Veit the ballad singer" },
+      satz: { de: "Hinter jedem Tor liegt ein anderes Land: Wälder, Burgen, stille Seen. Wer den Hüter einer Gegend schlägt, dem öffnen sich ihre Wege.", en: "Beyond every gate lies another land: forests, castles, quiet lakes. Beat the keeper of a region and its roads open to you." } },
+    { id: "vogt", figur: "king", p: [40, 16], name: { de: "Burgvogt Leuthold", en: "Leuthold the castle steward" },
+      satz: { de: "Willkommen auf der Burg Aldermark. Im Rittersaal hängen die Banner aller Gegenden, in denen Seiten des Bestiariums verstreut liegen.", en: "Welcome to Aldermark Castle. In the great hall hang the banners of every land where pages of the bestiary lie scattered." } },
+  ],
+  "city-burg0": [],
+  "city-gildenhaus0": [
+    { id: "gildenmeister", figur: "king", p: [9, 7], name: { de: "Gildenmeister Ortwin", en: "Ortwin the guild master" }, laden: "schaetze" },
+  ],
+  "city-schmiede0": [
+    { id: "ruestmeisterin", figur: "townsfolk_f", p: [9, 7], name: { de: "Rüstmeisterin Brunhild", en: "Brunhild the armourer" }, laden: "ausruestung" },
+  ],
+  "city-bibliothek0": [
+    { id: "lexi", figur: "mage", p: [11, 6], name: { de: "Lexi, die Bibliothekarin", en: "Lexi, the librarian" } },
+  ],
   village: [
-    { id: "lexi", figur: "mage", p: [29, 7], name: { de: "Lexi, die Bibliothekarin", en: "Lexi, the librarian" } },
+    { id: "lexi", figur: "townsfolk_m", p: [29, 7], name: { de: "Theo, der Dorfbibliothekar", en: "Theo, the village librarian" } },
     { id: "baeckerin", figur: "townsfolk_f", p: [8, 10], name: { de: "Bäckerin Ruth", en: "Ruth the baker" } },
     { id: "schmied", figur: "townsfolk_m", p: [17, 26], name: { de: "Schmied Anton", en: "Anton the smith" } },
-    { id: "haendler", figur: "merchant", p: [24, 33], name: { de: "Händler Kemal", en: "Kemal the trader" } },
+    { id: "haendler", figur: "merchant", p: [24, 33], name: { de: "Händler Kemal", en: "Kemal the trader" }, laden: "waren" },
     { id: "baeuerin", figur: "alchemist", p: [44, 24], name: { de: "Bäuerin Grete", en: "Grete the farmer" } },
     { id: "hueter", figur: "king", p: [31, 27], name: { de: "Dorfhüter Barnabas", en: "Barnabas, keeper of the village" } },
   ],
@@ -209,13 +341,28 @@ export const DORFLEUTE: Record<string, { id: string; figur: string; p: Punkt; na
     { id: "angler", figur: "townsfolk_m", p: [8, 22], name: { de: "Angler Ole", en: "Ole the angler" } },
     { id: "hueter", figur: "king", p: [38, 14], name: { de: "Seehüterin Wilma", en: "Wilma, keeper of the lake" } },
   ],
+  moor: [
+    { id: "schaeferin", figur: "townsfolk_f", p: [6, 17], name: { de: "Schäferin Imke", en: "Imke the shepherd" } },
+    { id: "steinkundiger", figur: "mage", p: [13, 12], name: { de: "Steinkundiger Alrik", en: "Alrik, reader of stones" } },
+    { id: "torfstecher", figur: "townsfolk_m", p: [30, 17], name: { de: "Torfstecher Hein", en: "Hein the peat cutter" } },
+    { id: "kraeuterfrau", figur: "alchemist", p: [41, 27], name: { de: "Moorhexe Gesche", en: "Gesche of the marsh" } },
+    { id: "hueter", figur: "king", p: [47, 17], name: { de: "Moorhüter Fokko", en: "Fokko, keeper of the moor" } },
+  ],
+  caves: [
+    { id: "steigerin", figur: "townsfolk_f", p: [4, 17], name: { de: "Steigerin Barbara", en: "Barbara the pit boss" } },
+    { id: "hauer", figur: "townsfolk_m", p: [13, 17], name: { de: "Hauer Jost", en: "Jost the miner" } },
+    { id: "hoehlenforscherin", figur: "alchemist", p: [29, 8], name: { de: "Höhlenforscherin Runa", en: "Runa the caver" } },
+    { id: "lampentraeger", figur: "merchant", p: [33, 31], name: { de: "Lampenträger Till", en: "Till the lamp bearer" } },
+    { id: "hueter", figur: "king", p: [47, 17], name: { de: "Berghüterin Skadi", en: "Skadi, keeper of the mountain" } },
+  ],
 };
 
 /**
- * Reisen: Wer den Hüter einer Region besiegt, dem öffnen sich ihre Nachbarregionen (Design-Plan »Story«).
- * Der Wegweiser steht in jeder spielbaren Region nahe dem Eingang.
+ * Reisen: Wer den Hüter einer Region besiegt, dem öffnen sich die Wege am Kartenrand in ihre Nachbarregionen
+ * (Design-Plan »Story«). In jeder Region steht nahe dem Eingang ein Teleportstein (früher der Wegweiser):
+ * Wer ihn berührt hat, kann von jedem anderen Stein dorthin springen; die Hauptstadt ist immer erreichbar.
  */
-export const WEGWEISER: Record<string, Punkt> = { village: [2, 24], forest: [2, 19], mythic_forest: [2, 13], dark_forest: [2, 15], castle: [2, 15], graveyard: [2, 17], waters: [2, 16] };
+export const WEGWEISER: Record<string, Punkt> = Object.fromEntries(Object.entries(KARTEN_DER_REGIONEN).map(([r, k]) => [r, k.stein ?? k.start]));
 export const NACHBARN: Record<string, string[]> = {
   village: ["forest", "castle", "graveyard", "waters"],
   forest: ["village", "mythic_forest", "dark_forest", "moor", "mountains"],
@@ -224,7 +371,21 @@ export const NACHBARN: Record<string, string[]> = {
   waters: ["village", "sea", "moor"],
   mythic_forest: ["forest", "dark_forest"],
   dark_forest: ["forest", "mythic_forest", "caves"],
+  moor: ["forest", "waters"],
+  caves: ["graveyard", "dark_forest"],
 };
+
+/** Darf man den Weg am Kartenrand von `hier` nach `ziel` schon gehen? Hauptstadt und Dorf sind immer verbunden. */
+export function wegOffen(s: Stand, hier: string, ziel: string): boolean {
+  if (hier === STADT || ziel === STADT) return true;
+  return reiseZiele(s, hier).some(z => z.region === ziel && z.offen && z.gebaut);
+}
+
+/** Ziele eines Teleportsteins: die Hauptstadt immer, Regionen, sobald man ihren Stein berührt hat. */
+export function steinZiele(s: Stand, hier: string): { ort: string; aktiv: boolean }[] {
+  const aktiv = new Set([STADT, ...(s.steine ?? [])]);
+  return [STADT, ...SPIELBARE_REGIONEN].filter(o => o !== hier).map(ort => ({ ort, aktiv: aktiv.has(ort) }));
+}
 
 /** Ein Reiseziel: offen (Hüter einer Nachbarregion besiegt), schon gebaut (Seiten geprüft) und von hier aus erreichbar. */
 export function reiseZiele(s: Stand, hier: string): { region: string; offen: boolean; gebaut: boolean; ueber?: string }[] {

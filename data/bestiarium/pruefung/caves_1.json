@@ -1,0 +1,966 @@
+{
+ "berggeist": {
+  "name": {
+   "de": "Berggeist",
+   "en": "Berggeist"
+  },
+  "hintergrund": {
+   "de": "Ein Geist der Bergwerke, der das Erz hütet. Fleißige und Ehrliche belohnt er, Habgierige bestraft er.",
+   "en": "A spirit of the mines who guards the ore. He rewards honest, hard workers and punishes the greedy."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Berggeist ist ein Sammelname für Geister, die in Bergwerken und im Gebirge wohnen sollen. Man nannte sie auch Bergmännlein oder Bergmönch.",
+    "origin_and_history": "Die Sagen stammen von Bergleuten, zum Beispiel aus dem Harz, dem Erzgebirge und Sachsen. Das Wort »Bergmännlein« ist schon 1487 als Name einer Grube in Schneeberg belegt. Der Gelehrte Georgius Agricola unterschied im 16. Jahrhundert böse Bergteufel und milde Bergmännlein. Der Arzt Paracelsus nannte solche Wesen Gnome.",
+    "stories_and_traits": "Oft erscheint der Berggeist als altes Männlein in Bergmannskleidung mit Kapuze, manchmal auch als riesiger Mönch. Er zeigt Bergleuten neue Erzadern, belohnt Fleiß und Ehrlichkeit und bestraft Habgier und gebrochene Versprechen. Es heißt, die Bergleute ließen ihm Essen und ein Grubenlicht da. Wer ihn auslachte oder beschimpfte, musste mit Unglück im Stollen rechnen.",
+    "today": "Zwei Metalle tragen bis heute Namen von Berggeistern: Nickel und Kobalt. Bergleute glaubten, der Geist Nickel und die Kobolde hätten gutes Erz verhext oder gestohlen, weil sich aus diesen Erzen weder Kupfer noch Silber gewinnen ließ.",
+    "think_about_it": "Warum erzählten sich gerade Bergleute von Geistern, die belohnen und strafen?"
+   },
+   "en": {
+    "summary": "Berggeist, “mountain spirit”, is a general name for spirits said to live in mines and mountains. They were also called Bergmännlein (little mine men) or Bergmönch (mine monk).",
+    "origin_and_history": "The tales come from miners, for example in the Harz mountains, the Ore Mountains and Saxony. The word “Bergmännlein” is recorded as early as 1487 as the name of a mine in Schneeberg. In the 16th century the scholar Georgius Agricola told evil mine devils apart from gentle little mine men. The physician Paracelsus called such beings gnomes.",
+    "stories_and_traits": "The Berggeist often appears as a little old man in hooded miner's clothing, sometimes as a giant monk. He shows miners new veins of ore, rewards hard work and honesty, and punishes greed and broken promises. Miners are said to have left him food and a mine lamp. Anyone who laughed at him or insulted him could expect bad luck in the tunnel.",
+    "today": "Two metals still carry the names of mine spirits: nickel and cobalt. Miners believed the spirit Nickel and the kobolds had bewitched or stolen good ore, because no copper or silver could be won from these ores.",
+    "think_about_it": "Why did miners in particular tell of spirits that reward and punish?"
+   }
+  },
+  "quellen": [
+   "https://de.wikipedia.org/wiki/Berggeist"
+  ],
+  "korrekturen": "Entwurf: »warnt manchmal Bergleute«. Der gelesene Artikel nennt Belohnen, Strafen und das Zeigen neuer Erzadern, aber kein ausdrückliches Warnen; deshalb steht das Warnen nicht im Text. Die Deutung, die Sagen seien eine Art gewesen, über Einstürze und schlechte Luft zu reden, ist dort nicht belegt und wurde weggelassen. Die Herkunft von Kobalt und Nickel aus Geisternamen ist bestätigt. Kultur ergänzt: deutschsprachige Bergbaugebiete (Harz, Erzgebirge, Sachsen).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welche zwei Metalle tragen Namen von Berggeistern?",
+     "en": "Which two metals carry the names of mine spirits?"
+    },
+    "antworten": {
+     "de": [
+      "Nickel und Kobalt",
+      "Eisen und Zinn",
+      "Gold und Blei"
+     ],
+     "en": [
+      "Nickel and cobalt",
+      "Iron and tin",
+      "Gold and lead"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welche zwei Arten von Berggeistern unterschied Georgius Agricola?",
+     "en": "Which two kinds of mine spirits did Georgius Agricola tell apart?"
+    },
+    "antworten": {
+     "de": [
+      "Böse Bergteufel und milde Bergmännlein",
+      "Feuergeister und Wassergeister",
+      "Riesen und Zwerge"
+     ],
+     "en": [
+      "Evil mine devils and gentle little mine men",
+      "Fire spirits and water spirits",
+      "Giants and dwarfs"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im alten Stollen soll ein Männlein mit Kapuze umgehen, das den Fleißigen die besten Erzadern zeigt.",
+   "en": "They say a little hooded man walks the old tunnel and shows the best veins of ore to those who work hard."
+  },
+  "gruss": {
+   "de": "Wer klopft da an meinem Berg? Wer ehrlich schürft, hat von mir nichts zu fürchten.",
+   "en": "Who is knocking at my mountain? Those who dig honestly have nothing to fear from me."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr man von mir wegnimmt, desto größer werde ich. Was bin ich?",
+    "en": "The more you take away from me, the bigger I get. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Loch",
+     "Ein Berg",
+     "Ein Schatz"
+    ],
+    "en": [
+     "A hole",
+     "A mountain",
+     "A treasure"
+    ]
+   },
+   "geloest": {
+    "de": "Recht so! Du denkst wie ein Bergmann.",
+    "en": "Well done! You think like a miner."
+   },
+   "falsch": {
+    "de": "Falsch. Denk an den Stollen: Je mehr man herausholt, desto größer wird das Loch.",
+    "en": "Wrong. Think of the tunnel: the more you dig out, the bigger the hole gets."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "laurin": {
+  "name": {
+   "de": "Laurin",
+   "en": "Laurin"
+  },
+  "hintergrund": {
+   "de": "Zwergenkönig aus Südtirol mit Tarnkappe und Zaubergürtel. Sein Rosengarten erklärt in der Sage das Alpenglühen.",
+   "en": "Dwarf king of South Tyrol with a cloak of invisibility and a magic belt. His rose garden explains the alpenglow."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Laurin ist ein Zwergenkönig aus der Sagenwelt Südtirols. Ihm gehört ein Rosengarten in den Bergen der Dolomiten.",
+    "origin_and_history": "Die älteste Fassung ist ein mittelhochdeutsches Gedicht über den Helden Dietrich von Bern. Es entstand vermutlich um 1230 im Raum Südtirol; wer es schrieb, weiß man nicht. Bis etwa 1600 wurde es oft gedruckt. Im 19. und 20. Jahrhundert machte der Sagenforscher Karl Felix Wolff die Volkssage neu bekannt.",
+    "stories_and_traits": "Laurins Rosengarten ist nur von einem Faden umspannt, und wer ihn zerreißt, muss gegen den König kämpfen. Laurin hat eine Tarnkappe, die unsichtbar macht, und einen Gürtel mit der Kraft von zwölf Männern; trotzdem besiegt ihn Dietrich von Bern. In der Volkssage verflucht Laurin danach seinen Garten: Weder bei Tag noch bei Nacht soll ihn jemand sehen. Die Dämmerung vergaß er, und darum leuchten die Berge bei Sonnenaufgang und Sonnenuntergang rot.",
+    "today": "Ein Bergmassiv in den Dolomiten heißt Rosengarten. In Bozen steht ein Laurin-Brunnen aus dem Jahr 1907, der Dietrich und Laurin im Ringkampf zeigt. 2016 kam ein Film über König Laurin heraus.",
+    "think_about_it": "Die Sage erklärt, warum Berge am Abend rot leuchten. Welche Naturerscheinung würdest du mit einer Geschichte erklären?"
+   },
+   "en": {
+    "summary": "Laurin is a dwarf king from the legends of South Tyrol. He owns a rose garden in the Dolomite mountains.",
+    "origin_and_history": "The oldest version is a Middle High German poem about the hero Dietrich von Bern. It was probably written around 1230 in the South Tyrol area; nobody knows who wrote it. It was printed often until about 1600. In the 19th and 20th centuries the legend collector Karl Felix Wolff made the folk legend well known again.",
+    "stories_and_traits": "Laurin's rose garden is fenced only by a thread, and whoever breaks it must fight the king. Laurin has a cloak that makes him invisible and a belt with the strength of twelve men; even so, Dietrich von Bern defeats him. In the folk legend Laurin then curses his garden: nobody shall see it by day or by night. He forgot the twilight, and that is why the mountains glow red at sunrise and sunset.",
+    "today": "A mountain group in the Dolomites is called Rosengarten, “rose garden”. In Bolzano there is a Laurin fountain from 1907 that shows Dietrich and Laurin wrestling. A film about King Laurin came out in 2016.",
+    "think_about_it": "The legend explains why mountains glow red in the evening. Which natural event would you explain with a story?"
+   }
+  },
+  "quellen": [
+   "https://de.wikipedia.org/wiki/König_Laurins_Rosengarten",
+   "https://de.wikipedia.org/wiki/König_Laurin"
+  ],
+  "korrekturen": "Entwurf: »invisibility cap«. Die Quelle nennt eine Tarnkappe; im Englischen besser »cloak of invisibility«. Das Wort »Enrosadira« kommt im gelesenen Artikel nicht vor und steht deshalb nicht im Text; das Alpenglühen als Erklärung der Sage ist bestätigt. Ergänzt: Die Fluch-Sage ist die jüngere Volkssage (19./20. Jh.), das mittelalterliche Gedicht (um 1230) erzählt vom Kampf mit Dietrich von Bern. »Steht für Stolz« ist nicht belegt. Kultur ergänzt: Südtirol, deutschsprachige Heldendichtung.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welche Tageszeit vergaß Laurin bei seinem Fluch?",
+     "en": "Which time of day did Laurin forget in his curse?"
+    },
+    "antworten": {
+     "de": [
+      "Die Dämmerung",
+      "Die Mitternacht",
+      "Den Mittag"
+     ],
+     "en": [
+      "The twilight",
+      "Midnight",
+      "Noon"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Womit ist Laurins Rosengarten umspannt?",
+     "en": "What is Laurin's rose garden fenced with?"
+    },
+    "antworten": {
+     "de": [
+      "Mit einem Faden",
+      "Mit einer hohen Mauer",
+      "Mit einem Wassergraben"
+     ],
+     "en": [
+      "With a thread",
+      "With a high wall",
+      "With a moat"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wenn die Felsen am Abend rot glühen, sagen die Alten, sehe man für einen Augenblick einen verwunschenen Garten.",
+   "en": "When the rocks glow red in the evening, the old people say, you can see an enchanted garden for a moment."
+  },
+  "gruss": {
+   "de": "Halt! Wer den Faden um meine Rosen zerreißt, bekommt es mit mir zu tun.",
+   "en": "Stop! Whoever breaks the thread around my roses will have to deal with me."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Fünf Brüder sind zur gleichen Zeit geboren. Zwei tragen einen Bart, zwei haben keinen, und der fünfte hat nur einen halben. Wer sind sie?",
+    "en": "Five brothers are born at the same time. Two have beards, two have none, and the fifth has only half a beard. Who are they?"
+   },
+   "antworten": {
+    "de": [
+     "Die fünf grünen Kelchblätter einer Rose",
+     "Die fünf Finger einer Hand",
+     "Die fünf Zacken eines Sterns"
+    ],
+    "en": [
+     "The five green sepals of a rose",
+     "The five fingers of a hand",
+     "The five points of a star"
+    ]
+   },
+   "geloest": {
+    "de": "Du kennst die Rose gut. Du darfst meinen Garten ansehen.",
+    "en": "You know the rose well. You may look at my garden."
+   },
+   "falsch": {
+    "de": "Nein. Schau dir die fünf grünen Blättchen unter einer Rosenblüte einmal genau an.",
+    "en": "No. Take a close look at the five little green leaves under a rose bloom."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "cu-lebre": {
+  "name": {
+   "de": "Cuélebre",
+   "en": "Cuélebre"
+  },
+  "hintergrund": {
+   "de": "Geflügelte Riesenschlange aus Asturien und Kantabrien. Sie haust in Höhlen und bewacht Schätze.",
+   "en": "A giant winged serpent from Asturias and Cantabria. It lives in caves and guards treasure."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Cuélebre ist eine riesige geflügelte Schlange aus den Sagen Nordspaniens. Er lebt in Höhlen und bewacht Schätze.",
+    "origin_and_history": "Die Geschichten stammen aus Asturien und Kantabrien im Norden Spaniens. In Kantabrien nennt man das Wesen Culebre. Dort heißt es auch, in der Bartholomäusnacht sei es besonders mächtig.",
+    "stories_and_traits": "Je älter der Cuélebre wird, desto härter werden seine Schuppen, und ihm wachsen Flügel wie bei einer Fledermaus. Er bewegt sich selten, bewacht einen Schatz und hält Xanas gefangen, feenhafte Wesen. In der Johannisnacht zur Sommersonnenwende wird sein Zauber schwächer; dann können Mutige ihn herausfordern. Sehr alte Cuélebres fliegen, so heißt es, über das Meer in ein Sagenland namens Mar Cuajada.",
+    "today": "Der Cuélebre hat viel mit Drachen aus anderen Ländern gemeinsam: die Höhle, den Schatz und die gefangene Fee. Eine Besonderheit ist sein Speichel, aus dem ein Zauberstein entstehen soll, der Krankheiten heilt.",
+    "think_about_it": "Warum bewachen Drachen in so vielen Ländern einen Schatz in einer Höhle?"
+   },
+   "en": {
+    "summary": "The Cuélebre is a giant winged serpent from the legends of northern Spain. It lives in caves and guards treasure.",
+    "origin_and_history": "The stories come from Asturias and Cantabria in the north of Spain. In Cantabria the creature is called Culebre. There it is also said to be especially powerful on Saint Bartholomew's night.",
+    "stories_and_traits": "The older the Cuélebre gets, the harder its scales become, and it grows wings like a bat's. It rarely moves, guards a treasure and keeps xanas captive, which are fairy-like beings. On Saint John's night at midsummer its spells grow weaker; then brave people can challenge it. Very old Cuélebres are said to fly across the sea to a legendary land called Mar Cuajada.",
+    "today": "The Cuélebre has a lot in common with dragons from other countries: the cave, the treasure and the captive fairy. One special feature is its spit, which is said to turn into a magic stone that heals illnesses.",
+    "think_about_it": "Why do dragons in so many countries guard a treasure in a cave?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Cuélebre"
+  ],
+  "korrekturen": "Entwurf: »Hüter verborgener Schätze und Quellen«. Der gelesene Artikel nennt nur Höhlen und Schätze, keine Quellen; die Quellen wurden weggelassen. Die Verbindung zur Xana ist bestätigt (er hält Xanas gefangen). Ergänzt: Kantabrien neben Asturien, Johannisnacht, Mar Cuajada. Wie der Cuélebre in den Sagen getötet wird, wurde als Gewaltdetail weggelassen. Asturische Sammlungen wurden nicht gelesen; alles beruht auf einem Wikipedia-Artikel.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welcher Nacht wird der Zauber des Cuélebre schwächer?",
+     "en": "On which night do the Cuélebre's spells grow weaker?"
+    },
+    "antworten": {
+     "de": [
+      "In der Johannisnacht",
+      "In der Bartholomäusnacht",
+      "In der Neujahrsnacht"
+     ],
+     "en": [
+      "On Saint John's night",
+      "On Saint Bartholomew's night",
+      "On New Year's night"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was geschieht mit dem Cuélebre, wenn er älter wird?",
+     "en": "What happens to the Cuélebre as it gets older?"
+    },
+    "antworten": {
+     "de": [
+      "Seine Schuppen werden härter und ihm wachsen Flügel",
+      "Er wird kleiner und verliert seine Schuppen",
+      "Er verwandelt sich in einen Menschen"
+     ],
+     "en": [
+      "Its scales get harder and it grows wings",
+      "It gets smaller and loses its scales",
+      "It turns into a human"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In der Höhle über dem Dorf soll etwas Geschupptes auf einem Schatz liegen und sich seit Jahren kaum rühren.",
+   "en": "They say something scaly lies on a treasure in the cave above the village and has hardly moved for years."
+  },
+  "gruss": {
+   "de": "Sssso, ein Besucher. Meinen Schatz bekommt niemand.",
+   "en": "Sssso, a visitor. Nobody gets my treasure."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "mari": {
+  "name": {
+   "de": "Mari",
+   "en": "Mari"
+  },
+  "hintergrund": {
+   "de": "Baskische Göttin der Erde und des Wetters. Sie wohnt in Berghöhlen und bestraft Lüge, Diebstahl und Hochmut.",
+   "en": "Basque goddess of the earth and the weather. She lives in mountain caves and punishes lying, theft and pride."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Mari ist die wichtigste Göttin der alten baskischen Mythologie. Sie gilt als Herrin der Erde, der Berge und des Wetters.",
+    "origin_and_history": "Die Basken leben in Nordspanien und Südwestfrankreich. Die Sagen über Mari wurden erst in christlicher Zeit aufgeschrieben, unter anderem von den Forschern Resurrección María de Azkue und José Miguel de Barandiarán. Weil das Baskenland spät christlich wurde, vermuten manche, dass in Mari viel ältere Vorstellungen weiterleben. Wie alt sie wirklich sind, bleibt offen.",
+    "stories_and_traits": "Maris wichtigste Wohnung ist eine Höhle nahe dem Gipfel des Berges Anboto; alle sieben Jahre, so heißt es, zieht sie in einem feurigen Wagen zu einem anderen Berg. Meist erscheint sie als schöne Frau mit langem Haar, das sie mit einem goldenen Kamm kämmt. Sie lenkt das Wetter: Besucht sie ihr Gefährte Sugaar, gibt es Gewitter. Mari bestraft Lüge, Diebstahl und Hochmut, und wer leugnet, etwas zu besitzen, dem nimmt sie es weg.",
+    "today": "Viele Berge und Höhlen im Baskenland sind bis heute mit Mari verbunden, vor allem der Anboto. Sammeln sich Wolken um seinen Gipfel, sagt man, Mari sei zu Hause. Auch Künstlerinnen und Künstler von heute stellen sie dar.",
+    "think_about_it": "Mari bestraft Lügen und Diebstahl. Warum verbinden Menschen Naturgewalten wie Gewitter oft mit Gerechtigkeit?"
+   },
+   "en": {
+    "summary": "Mari is the most important goddess of old Basque mythology. She is seen as the lady of the earth, the mountains and the weather.",
+    "origin_and_history": "The Basques live in northern Spain and south-western France. The legends about Mari were only written down in Christian times, among others by the researchers Resurrección María de Azkue and José Miguel de Barandiarán. Because the Basque Country became Christian late, some people think much older ideas live on in Mari. How old they really are remains an open question.",
+    "stories_and_traits": "Mari's main home is a cave near the top of Mount Anboto; every seven years, it is said, she travels to another mountain in a fiery chariot. She usually appears as a beautiful woman with long hair, which she combs with a golden comb. She rules the weather: when her companion Sugaar visits her, there are thunderstorms. Mari punishes lying, theft and pride, and if someone denies owning a thing, she takes it away.",
+    "today": "Many mountains and caves in the Basque Country are still linked with Mari, above all Anboto. When clouds gather around its peak, people say Mari is at home. Artists of today also portray her.",
+    "think_about_it": "Mari punishes lies and theft. Why do people often connect forces of nature such as thunderstorms with justice?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Mari_(goddess)",
+   "https://es.wikipedia.org/wiki/Mari_(diosa)"
+  ],
+  "korrekturen": "Entwurf bestätigt: Höhlen, Wetter, bestraft Lügen (dazu Diebstahl und Hochmut laut spanischer Wikipedia). Die Aussage, Mari sei ein Überrest vorchristlichen Glaubens, ist umstritten: Die Sagen wurden erst in christlicher Zeit aufgezeichnet; der Text lässt das Alter offen. Der englische Artikel trägt Warnhinweise zu Genauigkeit und Belegen und wurde deshalb mit dem spanischen abgeglichen. Die Verbindung zur Marienverehrung wurde wegen der unsicheren Belege weggelassen. Kultur ergänzt: baskisch.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Auf welchem Berg liegt Maris wichtigste Höhle?",
+     "en": "On which mountain is Mari's main cave?"
+    },
+    "antworten": {
+     "de": [
+      "Auf dem Anboto",
+      "Auf dem Montserrat",
+      "Auf dem Olymp"
+     ],
+     "en": [
+      "On Anboto",
+      "On Montserrat",
+      "On Olympus"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was geschieht nach der Sage, wenn Sugaar Mari besucht?",
+     "en": "According to the legend, what happens when Sugaar visits Mari?"
+    },
+    "antworten": {
+     "de": [
+      "Es gibt Gewitter",
+      "Es fällt Schnee",
+      "Die Sonne scheint sieben Tage lang"
+     ],
+     "en": [
+      "There are thunderstorms",
+      "Snow falls",
+      "The sun shines for seven days"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Hängt eine Wolke um den Gipfel, sagen die Hirten, die Herrin des Berges sei daheim, und dann lügt man besser nicht.",
+   "en": "When a cloud hangs around the peak, the shepherds say the lady of the mountain is at home, and then it is better not to lie."
+  },
+  "gruss": {
+   "de": "Guten Tag, Wanderer. Ich bin Hirtin hier am Anboto und erzähle dir gern von der Herrin des Berges.",
+   "en": "Good day, traveller. I am a shepherd here on Anboto, and I will gladly tell you about the lady of the mountain."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Meine Großmutter sagte: Hoch oben in der Höhle wohnt Mari, die Herrin der Erde und des Wetters.",
+     "en": "My grandmother used to say: high up in the cave lives Mari, the lady of the earth and the weather."
+    },
+    {
+     "de": "Wer zu ihr geht, setzt sich nicht hin und verlässt die Höhle so, wie er hineingegangen ist.",
+     "en": "Whoever visits her does not sit down and leaves the cave the same way they came in."
+    },
+    {
+     "de": "Wer ehrlich ist, hat von ihr nichts zu fürchten, denn sie nimmt nur denen etwas weg, die lügen.",
+     "en": "Honest people have nothing to fear from her, because she only takes things from those who lie."
+    }
+   ],
+   "dank": {
+    "de": "Danke, dass du zugehört hast. Erzähl die Geschichte weiter, dann bleibt sie lebendig.",
+    "en": "Thank you for listening. Pass the story on, and it will stay alive."
+   }
+  }
+ },
+ "tartalo": {
+  "name": {
+   "de": "Tartalo",
+   "en": "Tartalo"
+  },
+  "hintergrund": {
+   "de": "Einäugiger Riese aus baskischen Sagen. Er wohnt in einer Berghöhle und wird von einem klugen Jungen überlistet.",
+   "en": "One-eyed giant of Basque legend. He lives in a mountain cave and is outwitted by a clever boy."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Tartalo ist ein riesenstarker, einäugiger Riese aus der baskischen Sagenwelt. Er ähnelt dem Kyklopen Polyphem aus der griechischen Odyssee.",
+    "origin_and_history": "Die Sagen stammen aus dem Baskenland. Je nach Gegend heißt der Riese auch Tartaro oder Torto. Im 19. Jahrhundert schrieben Sammler wie Jean-François Cerquand und Wentworth Webster die Erzählungen auf, später auch José Miguel de Barandiarán. Woher der Name kommt, ist umstritten.",
+    "stories_and_traits": "Tartalo wohnt in einer Berghöhle, hält Schafe und fängt Menschen, die bei ihm Schutz suchen. In der bekanntesten Sage geraten zwei Brüder bei einem Unwetter in seine Höhle. Der jüngere nimmt dem schlafenden Riesen einen Ring ab, blendet ihn und entkommt unter einem Schafsfell. Doch der Ring ruft laut »Hier bin ich!« und verrät den Jungen, bis er ihn über eine Klippe wirft und der Riese hinterherstürzt.",
+    "today": "Forscher vergleichen die Sage mit Odysseus und Polyphem, aber auch mit Erzählungen aus Irland und Schottland. Ob die Basken sie von Homer übernahmen, ist nicht sicher. In einem Freizeitpark in Mungia im Baskenland steht heute eine Tartalo-Figur.",
+    "think_about_it": "Ähnliche Riesensagen gibt es in Griechenland, Irland und im Baskenland. Wie könnte eine Geschichte so weit wandern?"
+   },
+   "en": {
+    "summary": "Tartalo is a hugely strong, one-eyed giant of Basque legend. He resembles the Cyclops Polyphemus from the Greek Odyssey.",
+    "origin_and_history": "The legends come from the Basque Country. Depending on the area, the giant is also called Tartaro or Torto. In the 19th century collectors such as Jean-François Cerquand and Wentworth Webster wrote the tales down, and later José Miguel de Barandiarán did too. Where the name comes from is disputed.",
+    "stories_and_traits": "Tartalo lives in a mountain cave, keeps sheep and catches people who look for shelter with him. In the best-known tale two brothers end up in his cave during a storm. The younger one takes a ring from the sleeping giant, blinds him and escapes under a sheepskin. But the ring calls out “Here I am!” and gives the boy away, until he throws it over a cliff and the giant tumbles after it.",
+    "today": "Researchers compare the tale with Odysseus and Polyphemus, but also with stories from Ireland and Scotland. It is not certain that the Basques took it from Homer. A Tartalo figure stands today in an amusement park in Mungia in the Basque Country.",
+    "think_about_it": "Similar giant tales exist in Greece, Ireland and the Basque Country. How could a story travel so far?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Tartalo"
+  ],
+  "korrekturen": "Entwurf bestätigt (einäugiger baskischer Riese, Blendung wie bei Polyphem). Einschränkung: Laut Artikel muss die Sage nicht direkt von Homer stammen; ähnliche Motive gibt es in Irland und Schottland. Ergänzt: Namensformen Tartaro und Torto, Sammler, die Sage vom rufenden Ring. Dass der Riese Menschen frisst und wie der Junge den Ring loswird, wurde als Gewaltdetail weggelassen bzw. abgemildert. Kultur ergänzt: baskisch.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was verrät den Jungen auf seiner Flucht vor Tartalo?",
+     "en": "What gives the boy away as he flees from Tartalo?"
+    },
+    "antworten": {
+     "de": [
+      "Ein Ring, der laut ruft",
+      "Das Blöken der Schafe",
+      "Eine Glocke am Schafsfell"
+     ],
+     "en": [
+      "A ring that calls out loud",
+      "The bleating of the sheep",
+      "A bell on the sheepskin"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Mit welcher Gestalt der griechischen Sage wird Tartalo verglichen?",
+     "en": "Which figure of Greek myth is Tartalo compared with?"
+    },
+    "antworten": {
+     "de": [
+      "Mit dem Kyklopen Polyphem",
+      "Mit dem Riesen Atlas",
+      "Mit dem Minotaurus"
+     ],
+     "en": [
+      "With the Cyclops Polyphemus",
+      "With the giant Atlas",
+      "With the Minotaur"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In den Bergen soll ein Schafhirte hausen, so groß wie ein Baum, mit nur einem Auge mitten auf der Stirn.",
+   "en": "They say a shepherd as tall as a tree lives in the mountains, with a single eye in the middle of his forehead."
+  },
+  "gruss": {
+   "de": "Wer wagt sich in meine Höhle? Hier kommt keiner so leicht wieder hinaus!",
+   "en": "Who dares to enter my cave? Nobody gets out of here so easily!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "knockers": {
+  "name": {
+   "de": "Knocker",
+   "en": "Knockers"
+  },
+  "hintergrund": {
+   "de": "Kleine Klopfgeister aus den Zinnminen Cornwalls. Ihr Klopfen führt zu Erz oder warnt vor einem Einsturz.",
+   "en": "Small knocking spirits of Cornwall's tin mines. Their knocking leads to ore or warns of a cave-in."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Knocker sind kleine Geister, die nach dem Volksglauben in den Bergwerken von Cornwall und Devon im Südwesten Englands leben. Ihr Name kommt vom englischen Wort für »klopfen«.",
+    "origin_and_history": "Die Sagen stammen von den Bergleuten der Zinnminen. In Wales heißt ein ähnliches Wesen Coblyn. Im 19. Jahrhundert nahmen ausgewanderte Bergleute aus Cornwall und Wales den Glauben mit nach Amerika, wo man die Geister Tommyknockers nennt. Manche hielten sie für die Geister von Menschen, die im Bergwerk ums Leben gekommen waren.",
+    "stories_and_traits": "Knocker sollen etwa 60 Zentimeter groß sein, mit großem Kopf, langen Armen, faltiger Haut und weißem Backenbart, und sie tragen winzige Bergmannskleidung. Meist sind sie freundlich, treiben aber Schabernack: Sie verstecken Werkzeug und löschen Kerzen. Zuerst hieß es, ihr Klopfen führe zu reichen Zinnadern; später galt es als Warnung vor einem Einsturz. Die Bergleute ließen ihnen den letzten Bissen ihrer Pastete im Stollen.",
+    "today": "In Amerika glaubten manche Bergleute noch im 20. Jahrhundert an die Tommyknockers. 1956 sollen Bergleute sogar verlangt haben, die Geister aus einer verschlossenen Mine freizulassen. Der Schriftsteller Stephen King nannte einen Roman nach ihnen.",
+    "think_about_it": "Welche natürlichen Geräusche könnten Bergleute unter Tage für das Klopfen von Geistern gehalten haben?"
+   },
+   "en": {
+    "summary": "Knockers are small spirits that, according to folk belief, live in the mines of Cornwall and Devon in the south-west of England. They are named after their knocking.",
+    "origin_and_history": "The tales come from the miners of the tin mines. In Wales a similar being is called a coblyn. In the 19th century miners who emigrated from Cornwall and Wales took the belief with them to America, where the spirits are called tommyknockers. Some people thought they were the spirits of people who had lost their lives in the mine.",
+    "stories_and_traits": "Knockers are said to be about two feet tall, with a large head, long arms, wrinkled skin and white whiskers, and they wear tiny miners' clothes. They are mostly friendly but play tricks: they hide tools and blow out candles. At first people said their knocking led to rich veins of tin; later it was taken as a warning of a cave-in. The miners left them the last bite of their pasty in the tunnel.",
+    "today": "In America some miners still believed in tommyknockers in the 20th century. In 1956 miners are even said to have asked for the spirits to be let out of a sealed mine. The writer Stephen King named a novel after them.",
+    "think_about_it": "Which natural sounds underground might miners have taken for the knocking of spirits?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Knocker_(folklore)"
+  ],
+  "korrekturen": "Entwurf bestätigt (Zinnminen in Cornwall und Devon, Klopfen führt oder warnt, Pastete). Genauer: Die Quelle nennt den letzten Bissen der Pastete, nicht ausdrücklich die Kruste; das Klopfen galt zuerst als Wegweiser zum Erz und erst später als Warnung. Die Deutung »Bergwerksgeräusche wurden zu Stimmen« steht nicht im gelesenen Artikel und ist nur als offene Frage formuliert. Eine im Artikel genannte Herkunftssage, die die Geister einer Religionsgruppe zuschreibt, wurde bewusst weggelassen, weil sie ohne Einordnung Vorurteile weitergeben könnte.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was ließen die Bergleute den Knockern im Stollen?",
+     "en": "What did the miners leave for the knockers in the tunnel?"
+    },
+    "antworten": {
+     "de": [
+      "Den letzten Bissen ihrer Pastete",
+      "Eine Münze aus Zinn",
+      "Eine brennende Kerze"
+     ],
+     "en": [
+      "The last bite of their pasty",
+      "A coin made of tin",
+      "A burning candle"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie nennt man die Knocker in Amerika?",
+     "en": "What are knockers called in America?"
+    },
+    "antworten": {
+     "de": [
+      "Tommyknockers",
+      "Coblyns",
+      "Kobolde"
+     ],
+     "en": [
+      "Tommyknockers",
+      "Coblyns",
+      "Kobolds"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Tief im alten Zinnstollen klopft es manchmal, obwohl dort längst niemand mehr arbeitet.",
+   "en": "Deep in the old tin tunnel there is sometimes a knocking, although nobody has worked there for a long time."
+  },
+  "gruss": {
+   "de": "Tock, tock, tock! Hörst du uns? Wir meinen es gut mit dir.",
+   "en": "Knock, knock, knock! Can you hear us? We mean you well."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "brot",
+   "bitte": {
+    "de": "Hast du einen Bissen Brot für uns? Früher ließen uns die Bergleute immer den letzten Happen da.",
+    "en": "Do you have a bite of bread for us? The miners always used to leave us the last morsel."
+   },
+   "dank": {
+    "de": "Danke! Dafür klopfen wir für dich, wenn im Stollen Gefahr droht.",
+    "en": "Thank you! In return we will knock for you when there is danger in the tunnel."
+   }
+  },
+  "gespraech": null
+ },
+ "skarbnik": {
+  "name": {
+   "de": "Skarbnik",
+   "en": "Skarbnik"
+  },
+  "hintergrund": {
+   "de": "Bergwerksgeist aus Polen und Schlesien. Als alter Bergmann mit Lampe hütet er Schätze und warnt vor Gefahr.",
+   "en": "Mine spirit from Poland and Silesia. As an old miner with a lamp he guards treasure and warns of danger."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Skarbnik ist ein Geist, der nach slawischem Volksglauben unter der Erde lebt, vor allem in Bergwerken. Er hütet die Bodenschätze und vergrabene Schätze.",
+    "origin_and_history": "Der Name kommt vom polnischen Wort »skarb«, das Schatz bedeutet; »skarbnik« heißt eigentlich Schatzmeister. Besonders bekannt ist er bei den Bergleuten in Oberschlesien. Er gehört zur großen Familie der Berggeister, von denen Bergleute in vielen Gegenden erzählten.",
+    "stories_and_traits": "Meist zeigt er sich als alter, bärtiger Bergmann mit einer Lampe. Er kann aber auch als Maus, Frosch, Pferd oder Hund erscheinen oder unsichtbar bleiben; dann hört man nur ein Klopfen. Zu den meisten Bergleuten ist er freundlich und warnt sie vor Einsturz, Wasser und Feuer. Streng ist er zu denen, die faul, leichtsinnig oder geizig sind oder fluchen.",
+    "today": "Figuren des Skarbnik stehen heute im Bergwerk Guido in Zabrze und im Salzbergwerk Wieliczka. In Katowice erinnert eine Figur namens Skarbek an ihn.",
+    "think_about_it": "Der Skarbnik mag keine leichtsinnigen Bergleute. Wie könnten solche Geschichten geholfen haben, unter Tage vorsichtig zu sein?"
+   },
+   "en": {
+    "summary": "The Skarbnik is a spirit that, in Slavic folk belief, lives underground, above all in mines. He guards the riches of the earth and buried treasure.",
+    "origin_and_history": "The name comes from the Polish word “skarb”, which means treasure; “skarbnik” really means treasurer. He is especially well known among the miners of Upper Silesia. He belongs to the large family of mine spirits that miners in many regions told of.",
+    "stories_and_traits": "He mostly shows himself as an old, bearded miner with a lamp. But he can also appear as a mouse, frog, horse or dog, or stay invisible; then only a tapping is heard. He is friendly to most miners and warns them of cave-ins, water and fire. He is strict with those who are lazy, careless or stingy, or who swear.",
+    "today": "Figures of the Skarbnik stand today in the Guido mine in Zabrze and in the Wieliczka salt mine. In Katowice a figure called Skarbek recalls him.",
+    "think_about_it": "The Skarbnik does not like careless miners. How might such stories have helped people to be careful underground?"
+   }
+  },
+  "quellen": [
+   "https://pl.wikipedia.org/wiki/Skarbnik_(demon)",
+   "https://de.wikipedia.org/wiki/Berggeist",
+   "https://en.wiktionary.org/wiki/skarbnik"
+  ],
+  "korrekturen": "Entwurf: »prüft und belohnt manchmal Bergleute«. Belegt sind Warnen, Freundlichkeit und Strenge gegenüber Faulen, Leichtsinnigen, Geizigen und Fluchenden; ein ausdrückliches Prüfen oder Belohnen steht nicht in den gelesenen Seiten und wurde weggelassen. Die polnische Wikipedia nennt ihn einen Geist des slawischen Volksglaubens, die deutsche (Artikel Berggeist) ordnet ihn Oberschlesien zu und beschreibt ihn dort als eher bösartig; der Text folgt der polnischen Darstellung. Eigene Artikel in der deutschen und englischen Wikipedia wurden nicht gefunden. Das Motiv, dass er die Seelen verunglückter Bergleute zu sich nimmt, wurde weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet das polnische Wort »skarb«?",
+     "en": "What does the Polish word “skarb” mean?"
+    },
+    "antworten": {
+     "de": [
+      "Schatz",
+      "Lampe",
+      "Stollen"
+     ],
+     "en": [
+      "Treasure",
+      "Lamp",
+      "Tunnel"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wovor warnt der Skarbnik die Bergleute?",
+     "en": "What does the Skarbnik warn miners about?"
+    },
+    "antworten": {
+     "de": [
+      "Vor Einsturz, Wasser und Feuer",
+      "Vor Wölfen und Bären",
+      "Vor Dieben und Räubern"
+     ],
+     "en": [
+      "Cave-ins, water and fire",
+      "Wolves and bears",
+      "Thieves and robbers"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Mein Großvater schwor, ein alter Bergmann mit Lampe habe ihn aus dem Stollen gewinkt, kurz bevor die Decke herunterkam.",
+   "en": "My grandfather swore that an old miner with a lamp waved him out of the tunnel just before the roof came down."
+  },
+  "gruss": {
+   "de": "Sei gegrüßt, Kumpel. Ich sehe genau, wer hier unten sorgfältig arbeitet.",
+   "en": "Greetings, mate. I can see exactly who works carefully down here."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Schwarz holt man mich aus der Erde, rot glühe ich im Ofen, grau bleibe ich am Ende zurück. Was bin ich?",
+    "en": "Black I am taken from the earth, red I glow in the stove, grey I am left at the end. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Die Kohle",
+     "Das Gold",
+     "Der Rauch"
+    ],
+    "en": [
+     "Coal",
+     "Gold",
+     "Smoke"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Du kennst, was die Erde hergibt. Geh mit Glück.",
+    "en": "Correct. You know what the earth gives. Go with good luck."
+   },
+   "falsch": {
+    "de": "Nein. Es ist die Kohle: schwarz im Berg, rot im Feuer, grau als Asche.",
+    "en": "No. It is coal: black in the mountain, red in the fire, grey as ash."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "minotaur": {
+  "name": {
+   "de": "Minotaurus",
+   "en": "Minotaur"
+  },
+  "hintergrund": {
+   "de": "Wesen mit Menschenkörper und Stierkopf aus Kreta. Es lebte im Labyrinth, bis der Held Theseus es besiegte.",
+   "en": "A creature of Crete with a man's body and a bull's head. It lived in the Labyrinth until the hero Theseus defeated it."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Minotaurus ist ein Wesen der griechischen Mythologie mit dem Körper eines Menschen und dem Kopf eines Stiers. Sein Name bedeutet »Stier des Minos«.",
+    "origin_and_history": "Die Sage spielt auf der Insel Kreta. König Minos sollte dem Meeresgott Poseidon einen schneeweißen Stier opfern, behielt ihn aber für sich. Zur Strafe sorgte Poseidon dafür, dass Königin Pasiphaë ein Kind bekam, das halb Mensch und halb Stier war. Auf Kreta nannte man es auch Asterion.",
+    "stories_and_traits": "Minos ließ den Baumeister Daidalos ein Labyrinth bauen und sperrte den Minotaurus darin ein. Die Stadt Athen musste immer wieder sieben junge Männer und sieben junge Frauen als Tribut nach Kreta schicken. Der Königssohn Theseus fuhr freiwillig mit und tötete den Minotaurus. Mit einem Faden, den ihm die Königstochter Ariadne gab, fand er wieder aus dem Labyrinth hinaus.",
+    "today": "Der Kampf war schon auf griechischen Vasen ein beliebtes Bild. Der Dichter Dante ließ den Minotaurus in seinem »Inferno« auftreten, und der Schriftsteller Jorge Luis Borges erzählte die Geschichte neu. Heute kommen Minotauren in Filmen und Spielen vor.",
+    "think_about_it": "Hat sich der Minotaurus ausgesucht, ein Ungeheuer zu sein? Wie würde er selbst seine Geschichte erzählen?"
+   },
+   "en": {
+    "summary": "The Minotaur is a creature of Greek mythology with the body of a man and the head of a bull. Its name means “Bull of Minos”.",
+    "origin_and_history": "The myth is set on the island of Crete. King Minos was supposed to sacrifice a snow-white bull to the sea god Poseidon, but kept it for himself. As a punishment Poseidon made Queen Pasiphaë have a child that was half human and half bull. On Crete it was also called Asterion.",
+    "stories_and_traits": "Minos had the master builder Daedalus build a labyrinth and shut the Minotaur inside. The city of Athens had to send seven young men and seven young women to Crete as tribute again and again. The king's son Theseus went along of his own free will and killed the Minotaur. With a thread given to him by the king's daughter Ariadne, he found his way out of the labyrinth again.",
+    "today": "The fight was already a favourite picture on Greek vases. The poet Dante put the Minotaur into his “Inferno”, and the writer Jorge Luis Borges retold the story. Today minotaurs appear in films and games.",
+    "think_about_it": "Did the Minotaur choose to be a monster? How would he tell his own story?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Minotaur"
+  ],
+  "korrekturen": "Vorhandener Wiki-Text im Kern bestätigt (Pasiphaë, Asterion, Daidalos, Theseus, Ariadne). Die Deutung im Entwurf, die Sage hänge mit minoischen Stierbildern in Knossos zusammen, wurde weggelassen: Der gelesene Artikel nennt die Knossos-Deutungen weitgehend überholt und erwähnt das Stierspringen nicht. Die Lesart »Athen befreit sich von Kreta« erscheint dort nur als Theorie des 19. Jahrhunderts und steht nicht im Text. Die Herkunft des Minotaurus ist ohne Einzelheiten erzählt; »wurde mit Athenern gefüttert« ist zu »Tribut« abgemildert. Die Quelle des Entwurfs (worldhistory.org) wurde nicht gelesen und ist deshalb nicht aufgeführt. FSK von 16 auf 12 gesenkt.",
+  "fsk": 12,
+  "fsk_grund": "Junge Menschen werden einem Ungeheuer als Tribut geschickt, und der Minotaurus wird getötet; beides ist ohne Einzelheiten erzählt.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer baute das Labyrinth für den Minotaurus?",
+     "en": "Who built the labyrinth for the Minotaur?"
+    },
+    "antworten": {
+     "de": [
+      "Daidalos",
+      "Theseus",
+      "Poseidon"
+     ],
+     "en": [
+      "Daedalus",
+      "Theseus",
+      "Poseidon"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was bedeutet der Name Minotaurus?",
+     "en": "What does the name Minotaur mean?"
+    },
+    "antworten": {
+     "de": [
+      "Stier des Minos",
+      "Herr des Labyrinths",
+      "Sohn des Meeres"
+     ],
+     "en": [
+      "Bull of Minos",
+      "Lord of the labyrinth",
+      "Son of the sea"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Aus den Gängen unter dem Hügel hört man manchmal ein Schnauben, und wer hineingeht, findet angeblich nicht mehr heraus.",
+   "en": "Sometimes a snorting is heard from the passages under the hill, and they say whoever goes in never finds the way out."
+  },
+  "gruss": {
+   "de": "Du hast den Weg zu mir gefunden. Findest du auch wieder hinaus?",
+   "en": "You have found the way to me. Will you find the way out again too?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "medusa": {
+  "name": {
+   "de": "Medusa",
+   "en": "Medusa"
+  },
+  "hintergrund": {
+   "de": "Eine der drei Gorgonen mit Schlangenhaar. Wer sie ansah, wurde zu Stein. Der Held Perseus besiegte sie.",
+   "en": "One of the three Gorgons, with snakes for hair. Whoever looked at her turned to stone. The hero Perseus defeated her."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Medusa ist eine der drei Gorgonen der griechischen Mythologie. Sie hat Schlangen statt Haaren, und wer sie ansieht, wird zu Stein.",
+    "origin_and_history": "Ihre Schwestern Stheno und Euryale waren unsterblich, nur Medusa war es nicht. Beim griechischen Dichter Hesiod ist sie ein Ungeheuer. Der römische Dichter Ovid erzählt es anders: Medusa sei ein schönes Mädchen gewesen, dem der Gott Poseidon Unrecht tat, und die Göttin Athene habe ihr Haar zur Strafe in Schlangen verwandelt.",
+    "stories_and_traits": "König Polydektes schickte den Helden Perseus aus, Medusas Kopf zu holen. Die Götter halfen ihm: Athene gab ihm einen spiegelnden Schild, Hermes geflügelte Sandalen, und eine Kappe machte ihn unsichtbar. Perseus sah nur auf das Spiegelbild im Schild und schlug ihr so den Kopf ab. Aus ihrem Körper sprang das geflügelte Pferd Pegasos, und den Kopf trug später Athene als Schutzzeichen.",
+    "today": "Schon in der Antike sollte das Bild des Medusenkopfes, das Gorgoneion, Böses abwehren. Heute ist der Kopf auf der Flagge Siziliens und im Zeichen des Modehauses Versace zu sehen. Seit den 1970er-Jahren sehen viele Menschen in Medusa auch ein Sinnbild für den Zorn von Frauen, denen Unrecht geschah.",
+    "think_about_it": "Ist Medusa ein Ungeheuer, ein Opfer oder beides? Begründe deine Meinung."
+   },
+   "en": {
+    "summary": "Medusa is one of the three Gorgons of Greek mythology. She has snakes instead of hair, and whoever looks at her turns to stone.",
+    "origin_and_history": "Her sisters Stheno and Euryale were immortal; only Medusa was not. In the Greek poet Hesiod she is a monster. The Roman poet Ovid tells it differently: Medusa was a beautiful maiden who was wronged by the god Poseidon, and the goddess Athena punished her by turning her hair into snakes.",
+    "stories_and_traits": "King Polydectes sent the hero Perseus to fetch Medusa's head. The gods helped him: Athena gave him a mirrored shield, Hermes winged sandals, and a cap made him invisible. Perseus looked only at the reflection in the shield and cut off her head that way. The winged horse Pegasus sprang from her body, and later Athena wore the head as a sign of protection.",
+    "today": "Already in ancient times the image of Medusa's head, the Gorgoneion, was meant to ward off evil. Today the head can be seen on the flag of Sicily and in the logo of the fashion house Versace. Since the 1970s many people have also seen Medusa as a symbol of the anger of women who were wronged.",
+    "think_about_it": "Is Medusa a monster, a victim or both? Give your reasons."
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Medusa"
+  ],
+  "korrekturen": "Vorhandener Wiki-Text bestätigt (sterbliche Gorgone, Hesiod und Ovid, Perseus mit dem Spiegelschild, Schutzbild). »Während sie schlief« steht nicht in dem Teil des Artikels, der gelesen wurde, und wurde weggelassen. Ovids Fassung ist nur als »Unrecht« umschrieben. Ergänzt: Namen der Schwestern, Polydektes, Pegasos, Sizilien und Versace. Die Quelle des Entwurfs (worldhistory.org) wurde nicht gelesen und ist deshalb nicht aufgeführt. FSK von 16 auf 12 gesenkt.",
+  "fsk": 12,
+  "fsk_grund": "Die Enthauptung wird kurz genannt; das Unrecht, das Medusa bei Ovid geschieht, ist nur angedeutet.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie vermied Perseus den Blick der Medusa?",
+     "en": "How did Perseus avoid Medusa's gaze?"
+    },
+    "antworten": {
+     "de": [
+      "Er sah nur auf das Spiegelbild in seinem Schild",
+      "Er verband sich die Augen",
+      "Er kämpfte in völliger Dunkelheit"
+     ],
+     "en": [
+      "He looked only at the reflection in his shield",
+      "He blindfolded himself",
+      "He fought in complete darkness"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie heißt das Bild des Medusenkopfes, das Böses abwehren sollte?",
+     "en": "What is the image of Medusa's head called that was meant to ward off evil?"
+    },
+    "antworten": {
+     "de": [
+      "Gorgoneion",
+      "Pegasos",
+      "Euryale"
+     ],
+     "en": [
+      "Gorgoneion",
+      "Pegasus",
+      "Euryale"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In der Höhle am Meer stehen lauter Steinfiguren, die aussehen, als wären sie mitten im Schritt erstarrt.",
+   "en": "In the cave by the sea there are many stone figures that look as if they froze in mid-step."
+  },
+  "gruss": {
+   "de": "Sieh mich nicht an, Fremder. Schon viele haben es bereut.",
+   "en": "Do not look at me, stranger. Many have regretted it."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "cyclope": {
+  "name": {
+   "de": "Kyklopen",
+   "en": "Cyclopes"
+  },
+  "hintergrund": {
+   "de": "Einäugige Riesen der Griechen: bei Hesiod Schmiede für Zeus' Donnerkeil, bei Homer wilde Hirten wie Polyphem.",
+   "en": "One-eyed giants of the Greeks: in Hesiod smiths of Zeus's thunderbolt, in Homer wild shepherds like Polyphemus."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Kyklop ist ein Riese mit einem einzigen runden Auge mitten auf der Stirn. Der Name bedeutet »Rundauge«.",
+    "origin_and_history": "Die griechischen Dichter kennen verschiedene Kyklopen. Bei Hesiod sind es die drei Brüder Brontes, Steropes und Arges, die für Zeus den Donnerkeil schmieden. In Homers Odyssee sind es wilde Hirten ohne Gesetze, die in Höhlen leben. Außerdem hieß es, Kyklopen hätten die gewaltigen Mauern von Mykene und Tiryns gebaut, weil sie für Menschen zu groß schienen.",
+    "stories_and_traits": "Der bekannteste Kyklop ist Polyphem, ein Sohn des Poseidon. Er sperrt Odysseus und seine Gefährten in seiner Höhle ein. Odysseus behauptet, er heiße »Niemand«, und blendet den schlafenden Riesen. Als Polyphem ruft, »Niemand« habe ihm wehgetan, kommt ihm keiner zu Hilfe, und die Männer entkommen, unter die Schafe gebunden.",
+    "today": "1914 vermutete der Forscher Othenio Abel, Schädel ausgestorbener Zwergelefanten auf Sizilien hätten die Sage angeregt, weil ihr großes Nasenloch in der Mitte wie eine Augenhöhle aussieht. Andere Forschende halten das für nicht beweisbar. Kyklopen kommen heute in vielen Filmen, Spielen und Comics vor.",
+    "think_about_it": "Wie könnte man ein Fossil für die Reste eines Riesen halten? Und warum lässt sich so eine Vermutung schwer überprüfen?"
+   },
+   "en": {
+    "summary": "A Cyclops is a giant with a single round eye in the middle of the forehead. The name means “round-eye”; the plural is Cyclopes.",
+    "origin_and_history": "The Greek poets know different kinds of Cyclopes. In Hesiod they are the three brothers Brontes, Steropes and Arges, who forge the thunderbolt for Zeus. In Homer's Odyssey they are wild shepherds without laws who live in caves. People also said that Cyclopes built the mighty walls of Mycenae and Tiryns, because these seemed too big for humans.",
+    "stories_and_traits": "The best-known Cyclops is Polyphemus, a son of Poseidon. He shuts Odysseus and his companions in his cave. Odysseus claims his name is “Nobody” and blinds the sleeping giant. When Polyphemus shouts that “Nobody” has hurt him, no one comes to help, and the men escape tied beneath the sheep.",
+    "today": "In 1914 the researcher Othenio Abel suggested that skulls of extinct dwarf elephants on Sicily inspired the myth, because their large nose opening in the middle looks like an eye socket. Other researchers say this cannot be proven. Today Cyclopes appear in many films, games and comics.",
+    "think_about_it": "How could a fossil be mistaken for the remains of a giant? And why is such an idea hard to test?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Cyclopes",
+   "https://en.wikipedia.org/wiki/Polyphemus"
+  ],
+  "korrekturen": "Entwurf und vorhandener Wiki-Text bestätigt (Hesiods Schmiede, Homers Hirten, Polyphem, Kyklopenmauern). Ergänzt: Bedeutung des Namens, Namen der drei Brüder, die List mit dem Namen »Niemand«. Die Fossil-Theorie ist genauer gefasst (Othenio Abel, 1914) und als umstritten gekennzeichnet; Kritiker nennen sie nicht überprüfbar. Dass Polyphem Gefährten des Odysseus frisst, wurde weggelassen. Die Quelle des Entwurfs (thecollector.com) wurde nicht gelesen und ist deshalb nicht aufgeführt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welchen Namen nennt Odysseus dem Polyphem?",
+     "en": "What name does Odysseus give to Polyphemus?"
+    },
+    "antworten": {
+     "de": [
+      "Niemand",
+      "Jedermann",
+      "Brontes"
+     ],
+     "en": [
+      "Nobody",
+      "Everyman",
+      "Brontes"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was schmieden die Kyklopen bei Hesiod für Zeus?",
+     "en": "What do the Cyclopes forge for Zeus in Hesiod?"
+    },
+    "antworten": {
+     "de": [
+      "Den Donnerkeil",
+      "Einen goldenen Thron",
+      "Ein Schwert aus Bronze"
+     ],
+     "en": [
+      "The thunderbolt",
+      "A golden throne",
+      "A sword of bronze"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Aus der Schmiede im Berg dröhnen Hammerschläge, und der Schmied soll nur ein einziges Auge haben.",
+   "en": "Hammer blows boom from the forge in the mountain, and the smith is said to have just one eye."
+  },
+  "gruss": {
+   "de": "Wer da? Mein eines Auge sieht dich ganz genau!",
+   "en": "Who goes there? My one eye sees you very well!"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Füttere mich, und ich lebe. Gib mir zu trinken, und ich sterbe. Was bin ich?",
+    "en": "Feed me and I live. Give me a drink and I die. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Das Feuer",
+     "Der Wind",
+     "Der Schatten"
+    ],
+    "en": [
+     "Fire",
+     "The wind",
+     "A shadow"
+    ]
+   },
+   "geloest": {
+    "de": "Ha! Richtig. Ohne Feuer gibt es keine Schmiede.",
+    "en": "Ha! Correct. Without fire there is no forge."
+   },
+   "falsch": {
+    "de": "Falsch! Es ist das Feuer in meiner Schmiede: Holz hält es am Leben, Wasser löscht es.",
+    "en": "Wrong! It is the fire in my forge: wood keeps it alive, water puts it out."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "werkzeug",
+   "bitte": {
+    "de": "Mein Hammer ist zerbrochen, und Zeus wartet auf seinen Donnerkeil. Hast du einen Hammer für mich?",
+    "en": "My hammer is broken, and Zeus is waiting for his thunderbolt. Do you have a hammer for me?"
+   },
+   "dank": {
+    "de": "Danke, kleiner Mensch! Wenn es das nächste Mal donnert, war dein Hammer dabei.",
+    "en": "Thank you, little human! The next time it thunders, your hammer had a part in it."
+   }
+  },
+  "gespraech": null
+ }
+}

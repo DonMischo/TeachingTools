@@ -1,0 +1,689 @@
+{
+  "ankou": {
+    "frage": {
+      "de": "Vier Brüder tragen dieselbe Last und laufen einander nach. Sie drehen sich und drehen sich und holen sich doch nie ein. Wer sind sie?",
+      "en": "Four brothers carry the same load and run after one another. They turn and turn, yet they never catch each other. Who are they?"
+    },
+    "antworten": {
+      "de": ["Die vier Räder eines Wagens", "Die vier Beine eines Pferdes", "Die vier Jahreszeiten"],
+      "en": ["The four wheels of a cart", "The four legs of a horse", "The four seasons"]
+    },
+    "geloest": {
+      "de": "Richtig! Und meine vier quietschen heute ohne dich weiter.",
+      "en": "Correct! And my four will squeak on without you today."
+    },
+    "falsch": {
+      "de": "Nein. Lass dir Zeit, davon habe ich mehr als jeder andere.",
+      "en": "No. Take your time; I have more of it than anyone."
+    }
+  },
+  "c-n-annwn": {
+    "frage": {
+      "de": "Rate, wer es ist: ein starkes Wesen, älter als die Sintflut, ohne Fleisch und ohne Knochen, ohne Kopf und ohne Füße. Niemand hat es je gesehen.",
+      "en": "Guess who it is: a strong creature, older than the Flood, without flesh and without bone, without head and without feet. No one has ever seen it."
+    },
+    "antworten": {
+      "de": ["Der Wind", "Der Fluss", "Der Berg"],
+      "en": ["The wind", "The river", "The mountain"]
+    },
+    "geloest": {
+      "de": "Wuff! Der Wind. Er trägt unser Geheul über die Hügel.",
+      "en": "Woof! The wind. It carries our baying over the hills."
+    },
+    "falsch": {
+      "de": "Winsel ... nein. Wir kommen näher und fragen dich noch einmal.",
+      "en": "Whine ... no. We will come closer and ask you again."
+    },
+    "herkunft": {
+      "de": "Altes walisisches Rätselgedicht »Lied vom Wind« aus dem Buch von Taliesin",
+      "en": "Old Welsh riddle poem 'Song of the Wind' from the Book of Taliesin"
+    },
+    "quelle": "https://www.maryjones.us/ctexts/t17.html"
+  },
+  "garm": {
+    "frage": {
+      "de": "Wer ist der Große, der über die Erde zieht und Wasser und Wald verschlingt? Den Wind fürchtet er, die Menschen nicht, und mit der Sonne liegt er im Streit.",
+      "en": "Who is the great one that glides over the earth and swallows both waters and woods? He fears the wind but no man, and he quarrels with the sun."
+    },
+    "antworten": {
+      "de": ["Der Nebel", "Das Feuer", "Der Winter"],
+      "en": ["Fog", "Fire", "Winter"]
+    },
+    "geloest": {
+      "de": "Wuff. Der Nebel. Geh vorbei, heute bleibt meine Kette ganz.",
+      "en": "Woof. Fog. Walk on by; my chain holds today."
+    },
+    "falsch": {
+      "de": "Grrr ... falsch! Bleib meiner Höhle fern, bis du es weißt.",
+      "en": "Grrr ... wrong! Keep away from my cave until you know it."
+    },
+    "herkunft": {
+      "de": "Altnordisches Rätsel des Gestumblindi aus der isländischen Hervarar saga",
+      "en": "Old Norse riddle of Gestumblindi from the Icelandic Hervarar saga"
+    },
+    "quelle": "https://sacred-texts.com/neu/onp/onp17.htm"
+  },
+  "ghost": {
+    "frage": {
+      "de": "Ein Wunder geschah auf der Welle: Wasser wurde zu Knochen. Was ist da entstanden?",
+      "en": "A wonder happened on the wave: water turned to bone. What had it become?"
+    },
+    "antworten": {
+      "de": ["Eis", "Eine Muschel", "Salz"],
+      "en": ["Ice", "A seashell", "Salt"]
+    },
+    "geloest": {
+      "de": "Richtig, Eis! Mir ist ganz leicht, und ich schwebe davon.",
+      "en": "Correct, ice! I feel quite light now, and away I float."
+    },
+    "falsch": {
+      "de": "Buhuu ... nein. Denk noch einmal nach, ich warte.",
+      "en": "Boooo ... no. Think again; I will wait."
+    },
+    "herkunft": {
+      "de": "Altenglisches Rätsel aus dem Exeter-Buch",
+      "en": "Old English riddle from the Exeter Book"
+    },
+    "quelle": "https://theriddleages.com/riddles/post/exeter-riddles-68-and-69"
+  },
+  "lilith": {
+    "frage": {
+      "de": "Es gibt ein Haus: Blind geht man hinein, sehend kommt man heraus. Was ist das für ein Haus?",
+      "en": "There is a house: you enter it blind and you leave it seeing. What house is it?"
+    },
+    "antworten": {
+      "de": ["Die Schule", "Die Höhle", "Das Gasthaus"],
+      "en": ["A school", "A cave", "An inn"]
+    },
+    "geloest": {
+      "de": "Die Schule, ja. Dieses Rätsel ist fast so alt wie ich, und du hast es gelöst.",
+      "en": "A school, yes. That riddle is almost as old as I am, and you have solved it."
+    },
+    "falsch": {
+      "de": "Nein. Aber die Nacht gehört mir, und sie ist lang genug für einen zweiten Versuch.",
+      "en": "No. But the night is mine, and it is long enough for a second try."
+    },
+    "herkunft": {
+      "de": "Sumerisches Rätsel aus dem alten Mesopotamien",
+      "en": "Sumerian riddle from ancient Mesopotamia"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Riddle"
+  },
+  "vetala": {
+    "frage": {
+      "de": "Hör zu: Ein Zauber heilt den Ehemann und den Bruder einer Frau, vertauscht dabei aber ihre Köpfe. Welcher von beiden ist nun ihr Ehemann?",
+      "en": "Listen: a spell heals a woman's husband and her brother, but swaps their heads. Which of the two is now her husband?"
+    },
+    "antworten": {
+      "de": ["Der mit dem Kopf des Ehemanns", "Der mit dem Körper des Ehemanns", "Keiner von beiden"],
+      "en": ["The one with the husband's head", "The one with the husband's body", "Neither of them"]
+    },
+    "geloest": {
+      "de": "Klug wie ein König: Am Kopf erkennt man den Menschen, und ich fliege zufrieden zum Baum zurück.",
+      "en": "Wise as a king: we know a person by the head, and I fly back to my tree content."
+    },
+    "falsch": {
+      "de": "Nein! Der König wusste es, und ich hänge mich wieder an meinen Ast, bis auch du es weißt.",
+      "en": "No! The king knew it, and I shall hang from my branch again until you know it too."
+    },
+    "herkunft": {
+      "de": "Aus den indischen Vetala-Erzählungen (Vetalapanchavimshati), überliefert im Kathasaritsagara",
+      "en": "From the Indian Vetala tales (Vetala Panchavimshati), as told in the Kathasaritsagara"
+    },
+    "quelle": "https://www.wisdomlib.org/hinduism/book/the-ocean-of-story-volume-6/d/doc118784.html"
+  },
+  "pishacha": {
+    "frage": {
+      "de": "Mich sieht man nicht, und doch mache ich die Knie weich. Im Dunkeln werde ich groß, im Licht ganz klein. Was bin ich?",
+      "en": "No one can see me, yet I make knees go weak. In the dark I grow large, in the light quite small. What am I?"
+    },
+    "antworten": {
+      "de": ["Die Angst", "Die Müdigkeit", "Die Kälte"],
+      "en": ["Fear", "Tiredness", "The cold"]
+    },
+    "geloest": {
+      "de": "Ah, richtig. Wer sie beim Namen nennt, den kann ich nicht erschrecken.",
+      "en": "Ah, correct. I cannot frighten anyone who can call it by its name."
+    },
+    "falsch": {
+      "de": "Falsch! Hihi. Trau dich und versuch es gleich noch einmal.",
+      "en": "Wrong! Hee hee. Be brave and try again."
+    }
+  },
+  "preta": {
+    "frage": {
+      "de": "Alle Flüsse trinke ich, Tag und Nacht, und doch werde ich nie voll. Wer aus mir trinkt, bleibt durstig. Was bin ich?",
+      "en": "I drink every river, day and night, and yet I am never full. Whoever drinks from me stays thirsty. What am I?"
+    },
+    "antworten": {
+      "de": ["Das Meer", "Die Wüste", "Der Brunnen"],
+      "en": ["The sea", "The desert", "The well"]
+    },
+    "geloest": {
+      "de": "Ja ... das Meer. So durstig wie ich und doch so voll; danke, dass du geblieben bist.",
+      "en": "Yes ... the sea. As thirsty as I am and yet so full; thank you for staying."
+    },
+    "falsch": {
+      "de": "Nein ... aber ich warte gern, das Warten bin ich gewohnt.",
+      "en": "No ... but I do not mind waiting; I am used to it."
+    }
+  },
+  "churel": {
+    "frage": {
+      "de": "Ich zeige dir jedes Gesicht, doch verkehrt herum: Hebst du die rechte Hand, hebe ich die linke. Ich lüge nie und schmeichle nie. Was bin ich?",
+      "en": "I show you every face, but the wrong way round: raise your right hand and I raise my left. I never lie and never flatter. What am I?"
+    },
+    "antworten": {
+      "de": ["Ein Spiegel", "Ein Gemälde", "Ein Zwilling"],
+      "en": ["A mirror", "A painting", "A twin"]
+    },
+    "geloest": {
+      "de": "Richtig. In einem Spiegel sähest du mich, wie ich wirklich bin, geh also lieber deinen Weg.",
+      "en": "Correct. In a mirror you would see me as I really am, so you had better go your way."
+    },
+    "falsch": {
+      "de": "Nein. Komm ruhig näher und überleg noch einmal ... nur schau nicht auf meine Füße.",
+      "en": "No. Come closer and think again ... just do not look at my feet."
+    }
+  },
+  "daayan-dakini": {
+    "frage": {
+      "de": "Ich habe zwei Seiten, und du siehst nie beide zugleich. Eine zeigt einen Kopf, doch denken kann ich nicht. Ich wandere von Hand zu Hand. Was bin ich?",
+      "en": "I have two sides, and you never see both at once. One shows a head, yet I cannot think. I wander from hand to hand. What am I?"
+    },
+    "antworten": {
+      "de": ["Eine Münze", "Ein Würfel", "Ein Brief"],
+      "en": ["A coin", "A die", "A letter"]
+    },
+    "geloest": {
+      "de": "Eine Münze, ja. Auch ich habe zwei Seiten, und du hast nicht zu schnell geurteilt.",
+      "en": "A coin, yes. I too have two sides, and you did not judge too quickly."
+    },
+    "falsch": {
+      "de": "Noch nicht. Sieh ein zweites Mal hin, bevor du antwortest.",
+      "en": "Not yet. Look a second time before you answer."
+    }
+  },
+  "mahasona": {
+    "frage": {
+      "de": "Ich bin riesig und stark. Doch einer wirft mich jeden Abend um, ohne mich anzufassen. Wer ist stärker als ich?",
+      "en": "I am huge and strong. Yet someone knocks me down every evening without touching me. Who is stronger than I am?"
+    },
+    "antworten": {
+      "de": ["Der Schlaf", "Der Sturm", "Der Elefant"],
+      "en": ["Sleep", "The storm", "The elephant"]
+    },
+    "geloest": {
+      "de": "Hm. Der Schlaf. Geh vorbei, du Schlauer, ich bin sowieso müde.",
+      "en": "Hm. Sleep. Walk on, clever one; I am tired anyway."
+    },
+    "falsch": {
+      "de": "Falsch! Hrrr. Bleib weg von meinem Revier, bis du es weißt.",
+      "en": "Wrong! Hrrr. Stay off my territory until you know it."
+    }
+  },
+  "rolang": {
+    "frage": {
+      "de": "(Stumm deutet die Gestalt auf ein niedriges Haus. Du errätst ihre Frage:) Was steht in jedem Haus, geht nie hinein und nie hinaus, und doch gehen alle hindurch?",
+      "en": "(Silently the figure points at a low house. You guess its question:) What stands in every house, never goes in and never goes out, and yet everyone passes through it?"
+    },
+    "antworten": {
+      "de": ["Die Tür", "Das Fenster", "Der Herd"],
+      "en": ["The door", "The window", "The hearth"]
+    },
+    "geloest": {
+      "de": "Die Gestalt schwankt, kippt steif nach hinten und bleibt still liegen.",
+      "en": "The figure sways, topples stiffly backwards and lies still."
+    },
+    "falsch": {
+      "de": "Die Gestalt wedelt mit der Zunge und rührt sich nicht vom Fleck.",
+      "en": "The figure wags its tongue and does not move from the spot."
+    }
+  },
+  "noppera-b": {
+    "frage": {
+      "de": "Ich habe Augen und sehe nichts, einen Mund und sage nichts. Wer mich trägt, den erkennt niemand mehr. Was bin ich?",
+      "en": "I have eyes but see nothing, a mouth but say nothing. Whoever wears me can no longer be recognised. What am I?"
+    },
+    "antworten": {
+      "de": ["Eine Maske", "Eine Puppe", "Ein Hut"],
+      "en": ["A mask", "A doll", "A hat"]
+    },
+    "geloest": {
+      "de": "Richtig, eine Maske. Ich selbst brauche keine, wie du gleich sehen wirst.",
+      "en": "Correct, a mask. I need none myself, as you are about to see."
+    },
+    "falsch": {
+      "de": "Nein, nein. Sieh mich ruhig noch einmal genau an, Reisender.",
+      "en": "No, no. Do take another close look at me, traveller."
+    }
+  },
+  "ubume": {
+    "frage": {
+      "de": "Ich bin leichter als ein Blatt, und doch kann mich selbst der stärkste Ringer nur einen Augenblick lang halten. Was bin ich?",
+      "en": "I am lighter than a leaf, yet even the strongest wrestler can hold me only for a moment. What am I?"
+    },
+    "antworten": {
+      "de": ["Der Atem", "Ein Sandkorn", "Eine Feder"],
+      "en": ["Your breath", "A grain of sand", "A feather"]
+    },
+    "geloest": {
+      "de": "Der Atem, ja. Danke, dass du so lange bei mir stehen geblieben bist.",
+      "en": "Your breath, yes. Thank you for stopping with me so long."
+    },
+    "falsch": {
+      "de": "Nicht ganz. Bitte bleib noch ein wenig und versuch es wieder.",
+      "en": "Not quite. Please stay a little longer and try again."
+    }
+  },
+  "heibai-wuchang": {
+    "frage": {
+      "de": "Gehe ich hinaus, bin ich dick und rund. Komme ich heim, bin ich dünn wie ein Gerippe. Dann stellt man mich in die Ecke, und meine Tränen fließen. Was bin ich?",
+      "en": "When I go out, I am round and fat. When I come home, I am thin as a skeleton. Then I am stood in a corner, and my tears flow. What am I?"
+    },
+    "antworten": {
+      "de": ["Ein Regenschirm", "Eine Kerze", "Ein Wassereimer"],
+      "en": ["An umbrella", "A candle", "A water bucket"]
+    },
+    "geloest": {
+      "de": "Ein Regenschirm. Gut erkannt; geh nur, deine Zeit ist noch nicht gekommen.",
+      "en": "An umbrella. Well spotted; go on, your time has not yet come."
+    },
+    "falsch": {
+      "de": "Nein. Wir haben Zeit, und du hast sie vorerst auch.",
+      "en": "No. We have time, and so, for now, do you."
+    },
+    "herkunft": {
+      "de": "Chinesisches Volksrätsel",
+      "en": "Chinese folk riddle"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Chinese_riddles"
+  },
+  "jeoseung-saja": {
+    "frage": {
+      "de": "Es hat keine Beine und reist doch jeden Tag um die ganze Welt. Was ist das?",
+      "en": "It has no legs, and yet it travels around the whole world every day. What is it?"
+    },
+    "antworten": {
+      "de": ["Die Sonne", "Der Fluss", "Der Schnee"],
+      "en": ["The sun", "The river", "The snow"]
+    },
+    "geloest": {
+      "de": "Die Sonne. Sie kommt zu allen, zu Guten wie zu Bösen, genau wie wir.",
+      "en": "The sun. It comes to everyone, good and bad alike, just as we do."
+    },
+    "falsch": {
+      "de": "Falsch. Aber dein Name steht noch nicht auf unserer Liste, du hast Zeit für einen neuen Versuch.",
+      "en": "Wrong. But your name is not on our list yet; you have time for another try."
+    },
+    "herkunft": {
+      "de": "Überliefertes Rätsel aus Korea",
+      "en": "Traditional riddle from Korea"
+    },
+    "quelle": "https://mufl.edu.mm/images/pdf/Research2019/2019WaiNuSan-150-158.pdf"
+  },
+  "gaki": {
+    "frage": {
+      "de": "Ich habe zwei Bäuche und einen ganz dünnen Hals. Was ich oben schlucke, rieselt unten wieder heraus. Satt werde ich nie, aber ich zeige dir die Zeit. Was bin ich?",
+      "en": "I have two bellies and a very thin neck. Whatever I swallow above trickles out again below. I am never full, but I show you the time. What am I?"
+    },
+    "antworten": {
+      "de": ["Die Sanduhr", "Die Flasche", "Der Trichter"],
+      "en": ["The hourglass", "The bottle", "The funnel"]
+    },
+    "geloest": {
+      "de": "Eine Sanduhr, ja. Ihr Hals ist so eng wie meiner; danke, dass du mir zugehört hast.",
+      "en": "An hourglass, yes. Its neck is as narrow as mine; thank you for listening to me."
+    },
+    "falsch": {
+      "de": "Nein ... Versuch es später noch einmal, ich laufe nicht weg.",
+      "en": "No ... Try again later; I am not going anywhere."
+    }
+  },
+  "dalgyal-gwishin": {
+    "frage": {
+      "de": "Von außen ist es ein Vollmond, innen stecken lauter Halbmonde. Was ist das?",
+      "en": "On the outside it is a full moon; inside there are half-moons. What is it?"
+    },
+    "antworten": {
+      "de": ["Eine Orange", "Ein Ei", "Eine Laterne"],
+      "en": ["An orange", "An egg", "A lantern"]
+    },
+    "geloest": {
+      "de": "Eine Orange, richtig. Rund und glatt, fast so hübsch wie ich.",
+      "en": "An orange, correct. Round and smooth, almost as pretty as I am."
+    },
+    "falsch": {
+      "de": "Nein. Ich würde ja die Stirn runzeln, aber ich habe keine.",
+      "en": "No. I would frown at you, but I have no brow to frown with."
+    },
+    "herkunft": {
+      "de": "Überliefertes Rätsel aus Korea",
+      "en": "Traditional riddle from Korea"
+    },
+    "quelle": "https://mufl.edu.mm/images/pdf/Research2019/2019WaiNuSan-150-158.pdf"
+  },
+  "nightmarchers-huaka-i-p": {
+    "frage": {
+      "de": "Zwei kleine Kiesel, und doch überschauen sie die ganze Erde. Was ist das?",
+      "en": "Two small pebbles, and yet they take in the whole earth. What are they?"
+    },
+    "antworten": {
+      "de": ["Die Augen", "Die Füße", "Die Ohren"],
+      "en": ["The eyes", "The feet", "The ears"]
+    },
+    "geloest": {
+      "de": "Die Augen. Du weißt, wozu sie da sind und wann man sie senkt; zieh in Frieden.",
+      "en": "The eyes. You know what they are for and when to lower them; go in peace."
+    },
+    "falsch": {
+      "de": "Nein. Bleib still liegen, bis wir vorüber sind, und denk nach.",
+      "en": "No. Lie still until we have passed, and think."
+    },
+    "herkunft": {
+      "de": "Überliefertes hawaiisches Rätsel (nane)",
+      "en": "Traditional Hawaiian riddle (nane)"
+    },
+    "quelle": "https://kawaiola.news/moomeheu/moolelo/riddle-me-this-again/"
+  },
+  "umkhovu": {
+    "frage": {
+      "de": "Ich habe Arme und Beine, doch ich bewege sie nicht selbst. Ich tanze nur, wenn ein anderer an meinen Fäden zieht. Was bin ich?",
+      "en": "I have arms and legs, but I do not move them myself. I dance only when someone else pulls my strings. What am I?"
+    },
+    "antworten": {
+      "de": ["Eine Marionette", "Eine Vogelscheuche", "Ein Drachen im Wind"],
+      "en": ["A puppet on strings", "A scarecrow", "A kite in the wind"]
+    },
+    "geloest": {
+      "de": "Ja ... eine Marionette. Für einen Augenblick spüre ich meine Fäden nicht mehr; geh in Frieden.",
+      "en": "Yes ... a puppet. For a moment I cannot feel my own strings; go in peace."
+    },
+    "falsch": {
+      "de": "Nein ... Mein Herr sagt, ich soll dich aufhalten, versuch es also noch einmal.",
+      "en": "No ... My master says I must stop you, so try again."
+    }
+  },
+  "ghoul": {
+    "frage": {
+      "de": "Es hat nur ein Bein und hat doch den Fluss durchquert. Was ist das?",
+      "en": "It has only one leg, and yet it crossed the river. What is it?"
+    },
+    "antworten": {
+      "de": ["Ein Wanderstab", "Ein Storch", "Ein Fisch"],
+      "en": ["A walking stick", "A stork", "A fish"]
+    },
+    "geloest": {
+      "de": "Klug! Ein Wanderstab. Nimm deinen und geh, bevor ich es mir anders überlege.",
+      "en": "Clever! A walking stick. Take yours and go, before I change my mind."
+    },
+    "falsch": {
+      "de": "Falsch. Du bist müde, Reisender, setz dich doch ein wenig zu mir ...",
+      "en": "Wrong. You are tired, traveller; do sit with me a while ..."
+    },
+    "herkunft": {
+      "de": "Arabisches Volksrätsel aus Marokko",
+      "en": "Arabic folk riddle from Morocco"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Riddles_(Arabic)"
+  },
+  "cadejo": {
+    "frage": {
+      "de": "Klein wie eine Maus, und doch bewacht es das Haus wie ein Löwe. Was ist das?",
+      "en": "Small as a mouse, yet it guards the house like a lion. What is it?"
+    },
+    "antworten": {
+      "de": ["Ein Vorhängeschloss", "Ein Wachhund", "Eine Katze"],
+      "en": ["A padlock", "A watchdog", "A cat"]
+    },
+    "geloest": {
+      "de": "*wedelt* Richtig. Ein guter Wächter muss nicht groß sein; komm, ich begleite dich.",
+      "en": "*wags tail* Correct. A good guard need not be big; come, I will walk with you."
+    },
+    "falsch": {
+      "de": "*knurrt leise* Nein. Die Straße ist lang, denk unterwegs noch einmal nach.",
+      "en": "*soft growl* No. The road is long; think again as you go."
+    }
+  },
+  "chonch-n": {
+    "frage": {
+      "de": "Ich fliege ohne Flügel von Mund zu Ohr. Je weiter ich komme, desto größer werde ich, und kaum einer weiß, woher ich stamme. Was bin ich?",
+      "en": "I fly without wings from mouth to ear. The further I travel, the bigger I grow, and hardly anyone knows where I came from. What am I?"
+    },
+    "antworten": {
+      "de": ["Ein Gerücht", "Eine Eule", "Ein Lied"],
+      "en": ["A rumour", "An owl", "A song"]
+    },
+    "geloest": {
+      "de": "Tue-tue! Ein Gerücht, genau. Du bist schlau, flieg heil nach Hause.",
+      "en": "Tue-tue! A rumour, exactly. You are clever; fly safely home."
+    },
+    "falsch": {
+      "de": "Tue-tue-tue! Nein. Spitz die Ohren und versuch es später wieder.",
+      "en": "Tue-tue-tue! No. Prick up your ears and try again later."
+    }
+  },
+  "duppy": {
+    "frage": {
+      "de": "Mein Vater hat eine Lampe, die über die ganze Welt scheint. Was ist das?",
+      "en": "My father has a lamp that shines over the whole world. What is it?"
+    },
+    "antworten": {
+      "de": ["Der Mond", "Der Leuchtturm", "Das Herdfeuer"],
+      "en": ["The moon", "The lighthouse", "The hearth fire"]
+    },
+    "geloest": {
+      "de": "Ja, der Mond! In seinem Licht gehe ich am liebsten ums Haus, und dir tue ich nichts.",
+      "en": "Yes, the moon! By its light I like best to walk around the house, and I will do you no harm."
+    },
+    "falsch": {
+      "de": "Hm. Das war es nicht. Ich gehe noch eine Runde ums Haus, versuch es dann wieder.",
+      "en": "Hm. That was not it. I will take another turn around the house; then try again."
+    },
+    "herkunft": {
+      "de": "Überliefertes Rätsel aus Jamaika, gesammelt von Martha Warren Beckwith (»Jamaica Anansi Stories«)",
+      "en": "Traditional riddle from Jamaica, collected by Martha Warren Beckwith (Jamaica Anansi Stories)"
+    },
+    "quelle": "https://gutenberg.org/cache/epub/72735/pg72735-images.html"
+  },
+  "zombi": {
+    "frage": {
+      "de": "Was zieht sich weiß an, nur um zu Hause zu bleiben?",
+      "en": "What dresses in white only to stay at home?"
+    },
+    "antworten": {
+      "de": ["Das Bett", "Die Braut", "Die Wolke"],
+      "en": ["The bed", "The bride", "The cloud"]
+    },
+    "geloest": {
+      "de": "... Ja. Das Bett. ... Ich würde auch gern wieder ruhen.",
+      "en": "... Yes. The bed. ... I too would like to rest again."
+    },
+    "falsch": {
+      "de": "... Nein. ... Ich habe Befehl zu warten. Versuch es noch einmal.",
+      "en": "... No. ... I have orders to wait. Try again."
+    },
+    "herkunft": {
+      "de": "Überliefertes Rätsel aus Haiti (Rätselspiel »Tim-tim? – Bwa chèch!«)",
+      "en": "Traditional riddle from Haiti (the riddle game 'Tim-tim? – Bwa chèch!')"
+    },
+    "quelle": "https://www.buala.org/en/to-read/krik-krak-the-art-of-short-stories-in-haiti"
+  },
+  "op-a": {
+    "frage": {
+      "de": "Am Tag hänge ich kopfüber und schlafe. In der Nacht fliege ich aus und nasche süße Früchte. Ich sehe mit den Ohren. Wer bin ich?",
+      "en": "By day I hang upside down and sleep. At night I fly out and nibble sweet fruit. I see with my ears. Who am I?"
+    },
+    "antworten": {
+      "de": ["Die Fledermaus", "Die Eule", "Der Nachtfalter"],
+      "en": ["The bat", "The owl", "The moth"]
+    },
+    "geloest": {
+      "de": "Richtig, die Fledermaus! Sie teilt sich die Guaven mit uns Seelen, geh in Frieden.",
+      "en": "Correct, the bat! She shares the guavas with us spirits; go in peace."
+    },
+    "falsch": {
+      "de": "Nein, nicht ganz. Ich esse inzwischen meine Guave auf, versuch es dann noch einmal.",
+      "en": "No, not quite. I will finish my guava meanwhile; then try again."
+    }
+  },
+  "the-vanishing-hitchhiker": {
+    "frage": {
+      "de": "Ich führe von Ort zu Ort und bewege mich doch nie von der Stelle. Was bin ich?",
+      "en": "I lead from town to town, yet I never move from the spot. What am I?"
+    },
+    "antworten": {
+      "de": ["Die Straße", "Der Fluss", "Der Postbote"],
+      "en": ["The road", "The river", "The postman"]
+    },
+    "geloest": {
+      "de": "Richtig! Dann bringt Ihr mich gewiss noch bis zur nächsten Kurve?",
+      "en": "Correct! Then surely you will take me as far as the next bend?"
+    },
+    "falsch": {
+      "de": "Nein … dreht Euch nur kurz um, und schon bin ich fort.",
+      "en": "No … turn round for just a moment, and I am already gone."
+    }
+  },
+  "abaddon": {
+    "frage": {
+      "de": "Wir kommen als dunkle Wolke und bringen doch keinen Regen. Wo wir uns niederlassen, wird das grüne Feld kahl. Wer sind wir?",
+      "en": "We come as a dark cloud, yet we bring no rain. Where we settle, the green field turns bare. Who are we?"
+    },
+    "antworten": {
+      "de": ["Ein Heuschreckenschwarm", "Ein Gewitter", "Der Herbst"],
+      "en": ["A swarm of locusts", "A thunderstorm", "Autumn"]
+    },
+    "geloest": {
+      "de": "Genau. Du erkennst mein Heer, noch ehe es den Himmel verdunkelt, Wanderer.",
+      "en": "Exactly. You know my army before it darkens the sky, wanderer."
+    },
+    "falsch": {
+      "de": "Nein. Denk noch einmal nach, ich bin geduldiger, als mein Name vermuten lässt.",
+      "en": "No. Think again; I am more patient than my name suggests."
+    }
+  },
+  "belial": {
+    "frage": {
+      "de": "Ich habe die lauteste Stimme im ganzen Festzug, und doch ist in mir nichts als Luft. Je fester man mich schlägt, desto prächtiger klinge ich. Was bin ich?",
+      "en": "I have the loudest voice in the whole parade, and yet there is nothing inside me but air. The harder I am struck, the grander I sound. What am I?"
+    },
+    "antworten": {
+      "de": ["Eine Trommel", "Eine Flöte", "Ein Amboss"],
+      "en": ["A drum", "A flute", "An anvil"]
+    },
+    "geloest": {
+      "de": "Richtig. Hohl und laut: Hüte dich vor allem, was so klingt, auch vor mir.",
+      "en": "Correct. Hollow and loud: beware of everything that sounds like that, me included."
+    },
+    "falsch": {
+      "de": "Falsch. Ein hübsches Wort war das, aber kein richtiges.",
+      "en": "Wrong. That was a pretty word, but not the right one."
+    }
+  },
+  "bhuta": {
+    "frage": {
+      "de": "Geht die Sonne unter, ist es ein Garten voller Blumen. Schaust du nach der Morgendämmerung hin, ist der Garten leer. Was ist das?",
+      "en": "When the sun sets, it is a garden full of flowers. Look at it after dawn, and the garden is empty. What is it?"
+    },
+    "antworten": {
+      "de": ["Der Himmel", "Der Marktplatz", "Der Teich"],
+      "en": ["The sky", "The marketplace", "The pond"]
+    },
+    "geloest": {
+      "de": "Ja! Der Himmel. So viele Lichter dort oben, und eines davon leuchtet nun auch mir.",
+      "en": "Yes! The sky. So many lights up there, and now one of them shines for me too."
+    },
+    "falsch": {
+      "de": "Nein. Bleib nicht stehen, Kind, und versuch es später noch einmal.",
+      "en": "No. Do not stand still, child, and try again later."
+    },
+    "herkunft": {
+      "de": "Tamilisches Volksrätsel aus Jaffna (Sri Lanka), mündlich überliefert",
+      "en": "Tamil folk riddle from Jaffna (Sri Lanka), from oral tradition"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Riddles_(South_Asia)"
+  },
+  "death": {
+    "frage": {
+      "de": "Ein Vater hat zwölf Kinder. Jedes hat zweimal dreißig Töchter, die einen hell, die anderen dunkel. Sie sind unsterblich, und doch vergehen sie alle. Wer ist der Vater?",
+      "en": "One father has twelve children. Each has twice thirty daughters, some bright and some dark. They are immortal, and yet they all pass away. Who is the father?"
+    },
+    "antworten": {
+      "de": ["Das Jahr", "Der Baum", "Der Sternenhimmel"],
+      "en": ["The year", "The tree", "The starry sky"]
+    },
+    "geloest": {
+      "de": "Richtig. Jahr um Jahr zähle ich sie, und keines gleicht dem anderen.",
+      "en": "Correct. Year after year I count them, and no two are alike."
+    },
+    "falsch": {
+      "de": "Nein. Aber keine Angst, zum Nachdenken bleibt dir noch viel Zeit.",
+      "en": "No. But do not be afraid; you still have plenty of time to think."
+    },
+    "herkunft": {
+      "de": "Antikes griechisches Rätsel, dem Weisen Kleobulos zugeschrieben",
+      "en": "Ancient Greek riddle attributed to the sage Cleobulus"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Greek_riddles"
+  },
+  "devil": {
+    "frage": {
+      "de": "Was ist lauter als das Horn, und was ist schärfer als der Dorn?",
+      "en": "What is louder than the horn, and what is sharper than the thorn?"
+    },
+    "antworten": {
+      "de": ["Der Donner und der Hunger", "Die Flöte und der Grashalm", "Die Grille und die Feder"],
+      "en": ["Thunder and hunger", "A flute and a blade of grass", "A cricket and a feather"]
+    },
+    "geloest": {
+      "de": "Richtig. So hat schon einmal ein kluges Mädchen geantwortet, und ich ging leer aus.",
+      "en": "Correct. A clever girl once answered just so, and I went away empty-handed."
+    },
+    "falsch": {
+      "de": "Nein. Wie schade für dich, wie schön für mich; noch ein Spiel?",
+      "en": "No. What a pity for you, how nice for me; another game?"
+    },
+    "herkunft": {
+      "de": "Aus der alten englisch-schottischen Ballade »Riddles Wisely Expounded« (früheste Fassung um 1450), in der der Teufel einem Mädchen Rätsel stellt",
+      "en": "From the old English and Scottish ballad 'Riddles Wisely Expounded' (earliest version c. 1450), in which the Devil asks a girl riddles"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Riddles_Wisely_Expounded"
+  },
+  "iblis": {
+    "frage": {
+      "de": "Ich bin leiser als jedes Wort und komme doch ganz nah an dein Ohr. Wer mich laut ausspricht, hat mich schon zerstört. Was bin ich?",
+      "en": "I am softer than any word, yet I come very close to your ear. Say me out loud and you have already destroyed me. What am I?"
+    },
+    "antworten": {
+      "de": ["Ein Flüstern", "Ein Gedanke", "Ein Windhauch"],
+      "en": ["A whisper", "A thought", "A breeze"]
+    },
+    "geloest": {
+      "de": "Richtig. Du hast das Flüstern erkannt, und ob du darauf hörst, entscheidest du allein.",
+      "en": "Correct. You have recognised the whisper, and whether you listen to it is for you alone to decide."
+    },
+    "falsch": {
+      "de": "Nein. Aber die Wahl, es noch einmal zu versuchen, liegt bei dir, Reisender.",
+      "en": "No. But the choice to try again is yours, traveller."
+    }
+  },
+  "semi-ghost": {
+    "frage": {
+      "de": "Du siehst mich nur mit geschlossenen Augen. Ich bin da und doch nicht wirklich hier, und am Morgen hast du mich fast vergessen. Was bin ich?",
+      "en": "You see me only with your eyes closed. I am there and yet not really here, and by morning you have almost forgotten me. What am I?"
+    },
+    "antworten": {
+      "de": ["Ein Traum", "Ein Stern", "Eine Erinnerung"],
+      "en": ["A dream", "A star", "A memory"]
+    },
+    "geloest": {
+      "de": "Richtig. Ein Traum ist auch nur halb hier, genau wie ich.",
+      "en": "Correct. A dream is only half here too, just like me."
+    },
+    "falsch": {
+      "de": "Nein … fast. Oder habe ich mich geirrt? Versuch es noch einmal.",
+      "en": "No … nearly. Or was it I who got it wrong? Try again."
+    }
+  }
+}

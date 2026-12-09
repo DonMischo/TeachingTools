@@ -1,0 +1,542 @@
+[
+ {
+  "id": "wei-e-frau",
+  "name": {
+   "de": "Weiße Frau",
+   "en": "White Lady"
+  },
+  "kultur": "Europe",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 1,
+   "mag": 5,
+   "int": 4,
+   "elu": 6,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Ein Schlossgeist, der vor Todesfällen in Adelsfamilien erscheint, etwa bei den Hohenzollern.",
+   "en": "A castle ghost said to appear before deaths in noble families, such as the Hohenzollerns."
+  },
+  "summary": "The White Lady is a ghost said to haunt the castles of European noble families. When she appears, it foretells a death or misfortune in the family.",
+  "traits": "The best-known tale is the Hohenzollern one: Kunigunde of Orlamünde is said to have done a terrible wrong at Plassenburg out of love for a burgrave's son, and later became an abbess. Afterwards the White Lady warned the Hohenzollerns of deaths. She was first reported in the Berlin Palace in 1598. She is usually harmless unless provoked.",
+  "gruss": {
+   "de": "Ich wandle durch diese Säle, seit sich niemand mehr erinnert. Löse mein Rätsel, wenn du bleiben willst.",
+   "en": "I have walked these halls since no one can remember. Solve my riddle if you wish to stay."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr du davon nimmst, desto mehr lässt du zurück. Was ist das?",
+    "en": "The more of them you take, the more you leave behind. What are they?"
+   },
+   "antworten": {
+    "de": [
+     "Schritte",
+     "Münzen",
+     "Kerzen"
+    ],
+    "en": [
+     "Footsteps",
+     "Coins",
+     "Candles"
+    ]
+   },
+   "geloest": {
+    "de": "Gut erkannt. Du gehst leise, junger Gast.",
+    "en": "Well guessed. You walk softly, young guest."
+   },
+   "falsch": {
+    "de": "Nein. Geh noch einmal durch den Saal und denk nach.",
+    "en": "No. Walk through the hall again and think."
+   }
+  }
+ },
+ {
+  "id": "enfield",
+  "name": {
+   "de": "Enfield",
+   "en": "Enfield"
+  },
+  "kultur": "Europe",
+  "klasse": "beast",
+  "sterne": 1,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 6,
+   "mag": 1,
+   "int": 2,
+   "elu": 5,
+   "soc": 1
+  },
+  "hintergrund": {
+   "de": "Ein erfundenes Wappentier mit Fuchskopf, Adlerkrallen und Wolfshinterteil, Wappen der irischen O'Kellys.",
+   "en": "An invented heraldic beast with a fox's head, eagle's talons and wolf's hindquarters, the crest of the Irish O'Kellys."
+  },
+  "summary": "The enfield is an invented heraldic creature. It has a fox's head, eagle's talons as forelegs, a greyhound's chest, a lion's body, and the hindquarters and tail of a wolf.",
+  "traits": "According to tradition, the O'Kellys have carried the beast since Tadhg Mór Ua Cellaigh fell for Brian Boru at the Battle of Clontarf in 1014. The beast is said to have risen from the sea and guarded his body until relatives could bury him. In the 19th century the fox was read as cunning, the eagle as nobility and hard work, and the wolf as fierceness.",
+  "gruss": {
+   "de": "Betrachte mich genau: ein bisschen Fuchs, ein bisschen Adler, ein bisschen Wolf. Und ich habe ein Rätsel.",
+   "en": "Look at me closely: a bit of fox, a bit of eagle, a bit of wolf. And I have a riddle."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was hat Zähne, kann aber nicht beißen?",
+    "en": "What has teeth but cannot bite?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Kamm",
+     "Ein Hund",
+     "Ein Kissen"
+    ],
+    "en": [
+     "A comb",
+     "A dog",
+     "A pillow"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Du bist klug wie ein Fuchs.",
+    "en": "Right! You are as clever as a fox."
+   },
+   "falsch": {
+    "de": "Nein. Denk an etwas, das man durch die Haare zieht.",
+    "en": "No. Think of something you pull through your hair."
+   }
+  }
+ },
+ {
+  "id": "leprechaun",
+  "name": {
+   "de": "Leprechaun",
+   "en": "Leprechaun"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 2,
+   "mag": 5,
+   "int": 7,
+   "elu": 9,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Ein kleiner, schlauer Schuhmacher-Geist aus Irland mit verstecktem Gold; früher meist in Rot gekleidet.",
+   "en": "A small, clever shoemaker spirit of Ireland with hidden gold; earlier usually dressed in red."
+  },
+  "summary": "A leprechaun is a small, solitary being of Irish folklore. He is clever and mischievous and mends shoes.",
+  "traits": "Whoever catches a leprechaun can force him to give up his hidden wealth, such as \"treasure-crocks\", wrote the poet Yeats. Before the 20th century he was usually described in red, not green, with a coat or cocked hat, depending on the region.",
+  "gruss": {
+   "de": "Hihi! Du hast mich gefunden, aber hast du mich auch gefangen? Mein Rätsel zuerst!",
+   "en": "Hee hee! You have found me, but have you caught me? My riddle first!"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich gehöre dir, aber andere benutzen mich öfter als du. Was bin ich?",
+    "en": "I belong to you, but others use me more than you do. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Name",
+     "Dein Schatten",
+     "Dein Geld"
+    ],
+    "en": [
+     "Your name",
+     "Your shadow",
+     "Your money"
+    ]
+   },
+   "geloest": {
+    "de": "Schlau! Du kannst meinen Namen gern behalten.",
+    "en": "Clever! You may keep my name, too."
+   },
+   "falsch": {
+    "de": "Hihi, nein! Denk an das, womit dich alle rufen.",
+    "en": "Hee hee, no! Think of what everybody calls you by."
+   }
+  }
+ },
+ {
+  "id": "gargoyle",
+  "name": {
+   "de": "Gargoyle (Wasserspeier)",
+   "en": "Gargoyle"
+  },
+  "kultur": "Europe",
+  "klasse": "beast",
+  "sterne": 1,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 7,
+   "mag": 3,
+   "int": 3,
+   "elu": 6,
+   "soc": 1
+  },
+  "hintergrund": {
+   "de": "Ein Wasserspeier an Dächern, der Regen vom Mauerwerk wegleitet; die Geschichten machten ein Wesen daraus.",
+   "en": "A carved waterspout that drains rain from roofs; stories turned it into a creature."
+  },
+  "summary": "A gargoyle is a carved figure with a spout that throws rainwater off the roof and away from the walls. Stories also turned it into a creature.",
+  "traits": "In Rouen it is told that Bishop Romanus (about 631 to 641) overcame a fire-breathing dragon called the Gargouille. Its head would not burn and was set on the church as protection against evil. Scholars disagree about what the figures were for: showing sin, warding off evil, warning, mocking the clergy or simply decoration.",
+  "gruss": {
+   "de": "Seit Jahrhunderten sitze ich hier oben. Ich sehe alles, aber ich sage nur wenig.",
+   "en": "I have sat up here for centuries. I see everything, but I say little."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was fällt, steht aber nie wieder auf?",
+    "en": "What falls but never gets up again?"
+   },
+   "antworten": {
+    "de": [
+     "Regen",
+     "Sonne",
+     "Mauer"
+    ],
+    "en": [
+     "Rain",
+     "The sun",
+     "A wall"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Regen kenne ich gut, er läuft durch mich hindurch.",
+    "en": "Right. I know rain well, it runs right through me."
+   },
+   "falsch": {
+    "de": "Nein. Hör genau hin, was gerade von meinem Dach tropft.",
+    "en": "No. Listen closely to what is dripping from my roof right now."
+   }
+  }
+ },
+ {
+  "id": "shedim",
+  "name": {
+   "de": "Schedim",
+   "en": "Shedim"
+  },
+  "kultur": "Middle East",
+  "klasse": "shadow",
+  "sterne": 1,
+  "gesinnung": -3,
+  "werte": {
+   "phy": 3,
+   "mag": 5,
+   "int": 5,
+   "elu": 6,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Geister und Dämonen in Bibel und Talmud, die Unglück bringen können, aber Grenzen haben.",
+   "en": "Spirits and demons in the Bible and Talmud that can bring misfortune but have limits."
+  },
+  "summary": "Shedim (Hebrew שֵׁדִים, singular \"shed\") are spirits or demons in the Bible and Jewish tradition. Originally they were not seen as evil in the Christian sense.",
+  "traits": "There are many traditions about their origin: from serpents, from Lilith and men, or from the builders of the Tower of Babel. The Talmud (Hagigah 16a) says they resemble angels in three ways (wings, fast travel, knowledge of the future) and humans in three others. Rashi describes them as having human form but no human body. They can bring sickness and misfortune, and some are even seen as helpful.",
+  "gruss": {
+   "de": "Ich bin kein Schatten und kein Mensch. Beantworte mir eine Frage, und ich lasse dich vorbei.",
+   "en": "I am neither a shadow nor a human. Answer one question and I will let you pass."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was hat ein Gesicht und zwei Hände, aber keine Arme und Beine?",
+    "en": "What has a face and two hands, but no arms or legs?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Uhr",
+     "Ein Spiegel",
+     "Eine Münze"
+    ],
+    "en": [
+     "A clock",
+     "A mirror",
+     "A coin"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Du verstehst es, die Zeit zu lesen.",
+    "en": "Right. You know how to read the time."
+   },
+   "falsch": {
+    "de": "Nein. Überleg, was an der Wand hängt und tickt.",
+    "en": "No. Think of what hangs on the wall and ticks."
+   }
+  }
+ },
+ {
+  "id": "rakshasa",
+  "name": {
+   "de": "Rakshasa",
+   "en": "Rakshasa"
+  },
+  "kultur": "South Asia",
+  "klasse": "shadow",
+  "sterne": 3,
+  "gesinnung": -4,
+  "werte": {
+   "phy": 7,
+   "mag": 7,
+   "int": 6,
+   "elu": 6,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Gestaltwandler aus indischen Epen, meist gefährlich. Ravana ist ihr bekanntester König, Vibhishana ein gerechter Rakshasa.",
+   "en": "Shape-shifters from Indian epics, mostly dangerous. Ravana is their best-known king; Vibhishana is a righteous one."
+  },
+  "summary": "Rakshasas are beings from Hinduism that also appear in Buddhism and Jainism. They are mostly described as dangerous and can change shape.",
+  "traits": "Rakshasas are drawn as large, with fangs and claws. With \"maya\", meaning magic, they change shape, fly, vanish or alter their size. In the epics they fight on both sides. In the Ramayana, Ravana is king of the Rakshasas of Lanka and kidnaps Sita until Rama defeats him. His brother Vibhishana, however, is righteous and helps Rama.",
+  "gruss": {
+   "de": "Wer wagt es, in der Nacht mein Reich zu betreten? Ich habe viele Gesichter, und du kennst nur eines davon.",
+   "en": "Who dares enter my realm at night? I have many faces, and you know only one of them."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe Städte, aber keine Häuser, Wälder, aber keine Bäume, und Wasser, aber keine Fische. Was bin ich?",
+    "en": "I have cities but no houses, forests but no trees, and water but no fish. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Landkarte",
+     "Ein Traum",
+     "Ein Gemälde"
+    ],
+    "en": [
+     "A map",
+     "A dream",
+     "A painting"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, eine Landkarte! Du siehst schärfer, als ich dachte, Wanderer.",
+    "en": "Correct, a map! You see more sharply than I thought, traveller."
+   },
+   "falsch": {
+    "de": "Falsch! Wie schnell du dich von einem Trugbild täuschen lässt.",
+    "en": "Wrong! How quickly you let an illusion fool you."
+   }
+  }
+ },
+ {
+  "id": "brahmarakshasa",
+  "name": {
+   "de": "Brahmarakshasa",
+   "en": "Brahmarakshasa"
+  },
+  "kultur": "South Asia",
+  "klasse": "spirit",
+  "sterne": 2,
+  "gesinnung": -3,
+  "werte": {
+   "phy": 6,
+   "mag": 7,
+   "int": 8,
+   "elu": 5,
+   "soc": 1
+  },
+  "hintergrund": {
+   "de": "Geist eines gelehrten Brahmanen, der Unrechtes tat. Er haust in Bäumen und kann nur durch besondere Wege erlöst werden.",
+   "en": "Ghost of a learned Brahmin who did wrong. He haunts trees and can be freed only in special ways."
+  },
+  "summary": "In Hinduism a brahmarakshasa is the ghost of a Brahmin, a scholar and priest, who did wrong. After death he becomes a kind of rakshasa.",
+  "traits": "He is drawn as huge and fearsome, with horns and a Brahmin's topknot. He often hangs upside down in trees. If pleased, he is said to grant wishes and give wealth. The poet Mayurabhatta is said to have driven one off by speaking his verses through his nose, and then to have written the poem Surya Sataka.",
+  "gruss": {
+   "de": "Ich wusste einmal alles. Nur das Wichtigste habe ich vergessen. Weißt du es?",
+   "en": "I once knew everything. Only the most important thing I forgot. Do you know it?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ein Mann zeigt auf ein Bild und sagt: »Ich habe keine Geschwister, aber der Vater dieses Mannes ist der Sohn meines Vaters.« Wen zeigt er?",
+    "en": "A man points to a picture and says: \"I have no brothers or sisters, but that man's father is my father's son.\" Who is in the picture?"
+   },
+   "antworten": {
+    "de": [
+     "Seinen Sohn",
+     "Sich selbst",
+     "Seinen Vater"
+    ],
+    "en": [
+     "His son",
+     "Himself",
+     "His father"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, seinen Sohn. Das Wissen ist bei dir in guten Händen.",
+    "en": "Correct, his son. Knowledge is in good hands with you."
+   },
+   "falsch": {
+    "de": "Falsch. Denk noch einmal nach: Wer ist der Sohn seines Vaters, wenn er keine Geschwister hat?",
+    "en": "Wrong. Think again: who is his father's son if he has no siblings?"
+   }
+  }
+ },
+ {
+  "id": "dragonborn",
+  "name": {
+   "de": "Dragonborn",
+   "en": "Dragonborn"
+  },
+  "kultur": "Modern folklore",
+  "klasse": "folk",
+  "sterne": 2,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 7,
+   "mag": 4,
+   "int": 6,
+   "elu": 2,
+   "soc": 6
+  },
+  "hintergrund": {
+   "de": "Drachenähnliche Menschen aus Fantasy-Spielen, stolz auf ihre Drachenahnen und ihren Clan.",
+   "en": "Dragon-like folk from fantasy games, proud of their dragon ancestors and their clan."
+  },
+  "summary": "Dragonborn are upright, dragon-like people from fantasy games. They belong to no old folk belief.",
+  "traits": "In 5th Edition they are tall with fine scales, and have no wings or tail. Each dragonborn chooses a type of dragon as ancestor, and their breath depends on it, for example a cone of fire for red. The clan matters more to them than almost anything, even the gods. They strive for skill and hate to fail.",
+  "gruss": {
+   "de": "Ehre dem, der mir begegnet. Mein Clan sieht zu, also zeig, was du kannst.",
+   "en": "Honour to whoever meets me. My clan is watching, so show what you can do."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was gehört dir, wird aber von anderen öfter benutzt als von dir?",
+    "en": "What belongs to you, but is used by others more than by you?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Name",
+     "Dein Mantel",
+     "Dein Schatten"
+    ],
+    "en": [
+     "Your name",
+     "Your coat",
+     "Your shadow"
+    ]
+   },
+   "geloest": {
+    "de": "Gut gedacht! Dein Name. Du machst deinem Clan Ehre.",
+    "en": "Well thought! Your name. You do honour to your clan."
+   },
+   "falsch": {
+    "de": "Nein. Ein Dragonborn gibt nicht auf. Denk noch einmal nach, später.",
+    "en": "No. A dragonborn does not give up. Think again later."
+   }
+  }
+ },
+ {
+  "id": "mephisto",
+  "name": {
+   "de": "Mephistopheles",
+   "en": "Mephistopheles"
+  },
+  "kultur": "Europe",
+  "klasse": "shadow",
+  "sterne": 3,
+  "gesinnung": -4,
+  "werte": {
+   "phy": 4,
+   "mag": 8,
+   "int": 9,
+   "elu": 7,
+   "soc": 9
+  },
+  "hintergrund": {
+   "de": "Witziger Teufel der Faust-Sage, der um Fausts Seele handelt. Erstmals 1587 gedruckt, durch Goethe weltberühmt.",
+   "en": "Witty devil of the Faust legend who bargains for Faust's soul. First printed in 1587, made world-famous by Goethe."
+  },
+  "summary": "Mephistopheles is the devil who makes a bargain with the scholar Faust in the Faust legend.",
+  "traits": "He is a negotiator and trickster who offers knowledge and service in return for a soul. In Goethe he is cool, witty and ironic and describes himself as the spirit that always denies. He can change shape and seems charming, which makes him all the more dangerous.",
+  "gruss": {
+   "de": "Guten Abend. Ich biete nur an, was du dir längst wünschst. Und du? Wie schlau bist du?",
+   "en": "Good evening. I only offer what you have long wished for. And you? How clever are you?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Du siehst mich nie, doch ich bin immer vor dir. Was bin ich?",
+    "en": "You never see me, yet I am always ahead of you. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Die Zukunft",
+     "Die Luft",
+     "Der Wind"
+    ],
+    "en": [
+     "The future",
+     "The air",
+     "The wind"
+    ]
+   },
+   "geloest": {
+    "de": "Scharf erkannt! Die Zukunft, die verkaufe ich am liebsten.",
+    "en": "Sharply seen! The future, that is what I like to sell best."
+   },
+   "falsch": {
+    "de": "Falsch. Aber keine Sorge, wer irrt, hat noch alles vor sich.",
+    "en": "Wrong. But do not worry, whoever errs still has everything ahead."
+   }
+  }
+ },
+ {
+  "id": "quinametzin",
+  "name": {
+   "de": "Quinametzin",
+   "en": "Quinametzin"
+  },
+  "kultur": "Americas",
+  "klasse": "folk",
+  "sterne": 1,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 9,
+   "mag": 3,
+   "int": 4,
+   "elu": 1,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Riesen eines früheren Weltzeitalters in der aztekischen Überlieferung, denen man große Bauwerke zuschreibt.",
+   "en": "Giants of an earlier world age in Aztec tradition, credited with great buildings."
+  },
+  "summary": "The Quinametzin are giants from Aztec mythology. They lived in an earlier age of the world.",
+  "traits": "They are credited with great buildings: the Pyramid of Cholula, said to have been built by the giant Xelhua, and the city of Teotihuacan. Tenoch is said to have founded Tenochtitlan. The gods punished the giants for not honouring them and sent great disasters that ended the age.",
+  "gruss": {
+   "de": "Hmm-hm. Wer ist dieser Kleine? Ich bin älter als eure Städte.",
+   "en": "Hmm-hm. Who is this little one? I am older than your cities."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich bin nicht lebendig, aber ich wachse. Ich habe keine Lunge, aber ich brauche Luft. Wasser tötet mich. Was bin ich?",
+    "en": "I am not alive, but I grow. I have no lungs, but I need air. Water kills me. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Feuer",
+     "Eine Pflanze",
+     "Ein Stein"
+    ],
+    "en": [
+     "Fire",
+     "A plant",
+     "A stone"
+    ]
+   },
+   "geloest": {
+    "de": "Hmm-hm, richtig. Feuer. Klug für so einen Kleinen.",
+    "en": "Hmm-hm, correct. Fire. Clever for such a small one."
+   },
+   "falsch": {
+    "de": "Hmm-hm, falsch. Denk an etwas, das man auch auf dem Gipfel einer Pyramide anzündet.",
+    "en": "Hmm-hm, wrong. Think of something you can light even at the top of a pyramid."
+   }
+  }
+ }
+]

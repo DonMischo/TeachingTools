@@ -2,7 +2,7 @@
  "breite": 44,
  "hoehe": 32,
  "raster": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT,TTTTTTTTTTTTTT",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT:TTTTTTTTTTTTTT",
   "TT:::T:TTTT::T::TTTT:::T:TTT::TTT:TTTTTTTTTT",
   "TT:::::::TT::::::TTT:T:::::T:::T::TTDDDTDDDT",
@@ -21,7 +21,7 @@
   "T,,,,,,T:TRR::,:T:T:::::,::::D,,,,,,,,,,,TTT",
   "TT::::::::::::,,,,,,,,,,,:::DD,D:DDD:DDD::TT",
   "T::::::TTT::::,::::::::::::DDD,DDDDTDDTD:TTT",
-  "TT::RR:RR:TT::,:T::TTTT::DTDDD,DDDDDD:D::TTT",
+  ",,::RR:RR:TT::,:T::TTTT::DTDDD,DDDDDD:D::TTT",
   "TTT:RR:RR:::::,::T:TT:::DDTDDD,DDD::T:T::TTT",
   "TTTT::T:::::::,::RR::T:::::DDD,D::::::::::TT",
   "TTT::::UU::::::::RR:T::::::T::,,,,,O:O::::TT",
@@ -33,7 +33,7 @@
   "TT::T::T::TT:::::T:TT::RR::::::::T:ODODTTDTT",
   "TTT::TTTTTTTT:TT:::TTTTTTTTTTTTT:T:TDDDDDDTT",
   "TTTTTTTTTTTTTTTT:TTTTTTTTTTTTTTT:T:TTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTT,TTTTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "gebiete": {
   "mist": [
@@ -140,5 +140,57 @@
   2,
   16
  ],
- "bild": "/bestiarium/karten/dark_forest.png"
+ "bild": "/bestiarium/karten/dark_forest.png",
+ "stein": [
+  2,
+  15
+ ],
+ "ausgaenge": [
+  {
+   "p": [
+    0,
+    19
+   ],
+   "ziel": "forest",
+   "an": [
+    54,
+    2
+   ]
+  },
+  {
+   "p": [
+    29,
+    0
+   ],
+   "ziel": "mythic_forest",
+   "an": [
+    37,
+    30
+   ]
+  },
+  {
+   "p": [
+    16,
+    31
+   ],
+   "ziel": "caves",
+   "an": [
+    9,
+    1
+   ]
+  }
+ ],
+ "tueren": [
+  {
+   "p": [
+    11,
+    8
+   ],
+   "ziel": "dark_forest-hof0",
+   "name": {
+    "de": "Hütte",
+    "en": "Hut"
+   }
+  }
+ ]
 }

@@ -12,6 +12,10 @@
  * Klassen: Tier +2 mit weiterem Tier am Ort · Wildnis +2 am Heimatort · Volk versetzt beim Ausspielen
  * eine eigene Karte · Geist kehrt einmal je Runde von einem verlorenen Ort auf die Hand zurück ·
  * Schatten gibt beim Ausspielen der stärksten Gegnerkarte dort −2 · Göttlich gibt den anderen eigenen Karten dort +1.
+ *
+ * Ortsregeln (ein oder zwei Orte je Duell): ein zweiter Wert zählt zur Hälfte mit, ein Wert stört (ein Drittel
+ * wird abgezogen), Stille (keine Klassenfähigkeiten) oder Enge (kleine Wesen +1, Drei-Stern-Wesen −2).
+ * Studierte Karten der Spielerin zählen an dem Ort ihres höchsten Werts +1.
  */
 import { karteMit, type Karte, type Text, type Wert } from "./daten";
 
@@ -24,6 +28,45 @@ export const ORTE: Record<OrtArt, { wert: Wert; name: Text; icon: string }> = {
   markt: { wert: "soc", name: { de: "Marktplatz", en: "Market Square" }, icon: "🏪" },
 };
 const ALLE_ORTE = Object.keys(ORTE) as OrtArt[];
+
+/** Besonderheit eines Ortes in diesem Duell */
+export type Regel = { art: "dazu"; wert: Wert } | { art: "abzug"; wert: Wert } | { art: "still" } | { art: "eng" };
+const WERT_ICON: Record<Wert, string> = { phy: "💪", mag: "✨", int: "🧠", elu: "🌫️", soc: "💬" };
+const WERT_NAME: Record<Wert, Text> = { phy: { de: "Stärke", en: "Strength" }, mag: { de: "Magie", en: "Magic" }, int: { de: "Köpfchen", en: "Wits" }, elu: { de: "Tarnung", en: "Stealth" }, soc: { de: "Charme", en: "Charm" } };
+/** Kurzname und Erklärung einer Ortsregel */
+export function regelText(r: Regel): { kurz: string; name: Text; regel: Text } {
+  switch (r.art) {
+    case "dazu": return { kurz: `+½ ${WERT_ICON[r.wert]}`, name: { de: "Rückenwind", en: "Tailwind" },
+      regel: { de: `Hier zählt zusätzlich die halbe ${WERT_NAME[r.wert].de} jeder Karte (abgerundet).`, en: `Half of each card's ${WERT_NAME[r.wert].en} also counts here (rounded down).` } };
+    case "abzug": return { kurz: `−⅓ ${WERT_ICON[r.wert]}`, name: { de: "Gegenwind", en: "Headwind" },
+      regel: { de: `Hier stört ${WERT_NAME[r.wert].de}: Ein Drittel davon wird jeder Karte abgezogen (abgerundet).`, en: `${WERT_NAME[r.wert].en} gets in the way here: each card loses a third of it (rounded down).` } };
+    case "still": return { kurz: "🔇", name: { de: "Stille", en: "Silence" },
+      regel: { de: "Hier wirken keine Klassenfähigkeiten: kein Rudel, Heimvorteil, Segen oder Fluch.", en: "Class abilities do not work here: no Pack, Home ground, Blessing or Curse." } };
+    case "eng": return { kurz: "↔️", name: { de: "Enge", en: "Tight spot" },
+      regel: { de: "Hier ist es eng: Ein-Stern-Karten +1, Drei-Stern-Karten −2.", en: "It is tight here: one-star cards +1, three-star cards −2." } };
+  }
+}
+/** Würfelt die Ortsregeln eines Duells: ein Ort bekommt sicher eine, ein zweiter in vier von zehn Duellen. */
+export function wuerfleRegeln(orte: [OrtArt, OrtArt, OrtArt], zufall: () => number = Math.random): (Regel | null)[] {
+  const out: (Regel | null)[] = [null, null, null];
+  const anzahl = zufall() < 0.4 ? 2 : 1;
+  const frei = [0, 1, 2];
+  for (let n = 0; n < anzahl; n++) {
+    const ort = frei.splice(Math.floor(zufall() * frei.length), 1)[0];
+    const andere = (Object.keys(WERT_ICON) as Wert[]).filter(w => w !== ORTE[orte[ort]].wert);
+    const w = zufall();
+    out[ort] = w < 0.4 ? { art: "dazu", wert: andere[Math.floor(zufall() * andere.length)] }
+      : w < 0.65 ? { art: "abzug", wert: andere[Math.floor(zufall() * andere.length)] }
+      : w < 0.83 ? { art: "eng" } : { art: "still" };
+  }
+  return out;
+}
+/** Der höchste Wert einer Karte (bei Gleichstand der erste in der Reihenfolge der Werte): Dort zählt Studieren +1. */
+export function besterWert(karte: Karte): Wert {
+  let best: Wert = "phy";
+  for (const w of ["phy", "mag", "int", "elu", "soc"] as Wert[]) if (karte.werte[w] > karte.werte[best]) best = w;
+  return best;
+}
 
 export const DECK_KARTEN = 12;
 export const DECK_STERNE = 24;
@@ -52,9 +95,26 @@ export interface Duell {
   rundenSieger: (SeiteNr | -1)[];
   /** legendäres Wesen der Seite 1: +2 an seinem Ort */
   legende?: string;
+  /** Ausrüstung der Seite 0: zählt an diesem Ort dazu, sobald dort eine eigene Karte liegt */
+  bonus?: Partial<Record<OrtArt, number>>;
+  /** Ortsregel je Ort (null = keine) */
+  regeln?: (Regel | null)[];
+  /** studierte Karten der Seite 0: +1 am Ort ihres höchsten Werts */
+  studiert?: string[];
+  /** das Brett am Ende der letzten Runde, zum Ansehen, bevor es weitergeht */
+  letzte?: Rundenbild;
   ende?: "sieg0" | "sieg1" | "remis";
   /** kurze Meldungen fürs Protokoll (neueste zuletzt) */
   log: Ereignis[];
+}
+export interface Rundenbild {
+  runde: number;
+  sieger: SeiteNr | -1;
+  orte: (SeiteNr | -1)[];
+  /** feld[ort][seite]: Karten mit ihrem Endwert */
+  feld: [{ id: string; fluch: number; wert: number }[], { id: string; fluch: number; wert: number }[]][];
+  /** summen[ort] = [Seite 0, Seite 1] */
+  summen: [number, number][];
 }
 export type Ereignis =
   | { art: "gelegt"; seite: SeiteNr; id: string; ort: number }
@@ -70,9 +130,9 @@ const k = (id: string): Karte => {
   return x;
 };
 
-export function deckGueltig(ids: string[]): boolean {
+export function deckGueltig(ids: string[], sterne = DECK_STERNE): boolean {
   return ids.length === DECK_KARTEN && new Set(ids).size === ids.length
-    && ids.reduce((n, id) => n + (karteMit(id)?.sterne ?? 99), 0) <= DECK_STERNE;
+    && ids.reduce((n, id) => n + (karteMit(id)?.sterne ?? 99), 0) <= sterne;
 }
 
 function mischen<T>(xs: T[], zufall: () => number): T[] {
@@ -86,7 +146,7 @@ function mischen<T>(xs: T[], zufall: () => number): T[] {
 
 const leereSeite = (deck: string[]): Seite => ({ hand: deck.slice(0, 8), stapel: deck.slice(8), ablage: [], passt: false, punkte: 0 });
 
-export function neuesDuell(deck0: string[], deck1: string[], zufall: () => number = Math.random, opt: { legende?: string; orte?: [OrtArt, OrtArt, OrtArt]; heim?: 0 | 1 | 2; beginnt?: SeiteNr } = {}): Duell {
+export function neuesDuell(deck0: string[], deck1: string[], zufall: () => number = Math.random, opt: { legende?: string; orte?: [OrtArt, OrtArt, OrtArt]; heim?: 0 | 1 | 2; beginnt?: SeiteNr; bonus?: Partial<Record<OrtArt, number>>; regeln?: (Regel | null)[]; studiert?: string[] } = {}): Duell {
   const d0 = mischen(deck0, zufall);
   let d1 = mischen(deck1, zufall);
   if (opt.legende && d1.includes(opt.legende)) d1 = [opt.legende, ...d1.filter(x => x !== opt.legende)];
@@ -98,7 +158,7 @@ export function neuesDuell(deck0: string[], deck1: string[], zufall: () => numbe
   seiten[beginnt].hand.push(...seiten[beginnt].stapel.splice(0, 1));
   return {
     orte, heim, seiten, feld: [[[], []], [[], []], [[], []]],
-    amZug: beginnt, begonnen: beginnt, runde: 1, rundenSieger: [], legende: opt.legende, log: [],
+    amZug: beginnt, begonnen: beginnt, runde: 1, rundenSieger: [], legende: opt.legende, bonus: opt.bonus, regeln: opt.regeln, studiert: opt.studiert, log: [],
   };
 }
 
@@ -107,15 +167,25 @@ export function wertAn(d: Duell, ort: number, seite: SeiteNr, i: number): number
   const reihe = d.feld[ort][seite];
   const g = reihe[i];
   const karte = k(g.id);
-  let w = karte.werte[ORTE[d.orte[ort]].wert] + g.fluch;
-  if (karte.klasse === "beast" && reihe.some((x, j) => j !== i && k(x.id).klasse === "beast")) w += 2;
-  if (karte.klasse === "wild" && ort === d.heim) w += 2;
-  w += reihe.filter((x, j) => j !== i && k(x.id).klasse === "divine").length;
+  const ortWert = ORTE[d.orte[ort]].wert;
+  const regel = d.regeln?.[ort];
+  let w = karte.werte[ortWert] + g.fluch;
+  if (regel?.art === "dazu") w += Math.floor(karte.werte[regel.wert] / 2);
+  if (regel?.art === "abzug") w -= Math.floor(karte.werte[regel.wert] / 3);
+  if (regel?.art === "eng") w += karte.sterne === 1 ? 1 : karte.sterne === 3 ? -2 : 0;
+  if (regel?.art !== "still") {
+    if (karte.klasse === "beast" && reihe.some((x, j) => j !== i && k(x.id).klasse === "beast")) w += 2;
+    if (karte.klasse === "wild" && ort === d.heim) w += 2;
+    w += reihe.filter((x, j) => j !== i && k(x.id).klasse === "divine").length;
+  }
   if (seite === 1 && g.id === d.legende) w += 2;
+  if (seite === 0 && d.studiert?.includes(g.id) && besterWert(karte) === ortWert) w += 1;
   return w;
 }
 
-export const summe = (d: Duell, ort: number, seite: SeiteNr) => d.feld[ort][seite].reduce((n, _, i) => n + wertAn(d, ort, seite, i), 0);
+/** Bonus der Ausrüstung an einem Ort: nur für Seite 0 und nur, wenn dort eine eigene Karte liegt */
+export const ausruestungAn = (d: Duell, ort: number, seite: SeiteNr) => (seite === 0 && d.feld[ort][0].length ? d.bonus?.[d.orte[ort]] ?? 0 : 0);
+export const summe = (d: Duell, ort: number, seite: SeiteNr) => d.feld[ort][seite].reduce((n, _, i) => n + wertAn(d, ort, seite, i), 0) + ausruestungAn(d, ort, seite);
 
 /** Wer führt an einem Ort: 0, 1 oder −1 (gleich, auch leer). */
 export function fuehrt(d: Duell, ort: number): SeiteNr | -1 {
@@ -189,7 +259,7 @@ export function legen(alt: Duell, zug: Zug): Duell {
   s.hand.splice(s.hand.indexOf(zug.karte), 1);
   d.feld[zug.ort][seite].push({ id: zug.karte, fluch: 0 });
   d.log.push({ art: "gelegt", seite, id: zug.karte, ort: zug.ort });
-  if (karte.klasse === "shadow") {
+  if (karte.klasse === "shadow" && d.regeln?.[zug.ort]?.art !== "still") {
     const gegner = (1 - seite) as SeiteNr;
     const reihe = d.feld[zug.ort][gegner];
     if (reihe.length) {
@@ -229,6 +299,11 @@ function weiter(d: Duell, wechseln = true): Duell {
 function rundeEnde(d: Duell): Duell {
   const { orte, sieger } = rundenStand(d);
   d.log.push({ art: "runde", runde: d.runde, sieger, orte });
+  d.letzte = {
+    runde: d.runde, sieger, orte,
+    feld: d.feld.map((o, ort) => ([0, 1] as SeiteNr[]).map(sn => o[sn].map((g, i) => ({ id: g.id, fluch: g.fluch, wert: wertAn(d, ort, sn, i) })))) as Rundenbild["feld"],
+    summen: [0, 1, 2].map(o => [summe(d, o, 0), summe(d, o, 1)] as [number, number]),
+  };
   d.rundenSieger.push(sieger);
   if (sieger === -1) { d.seiten[0].punkte++; d.seiten[1].punkte++; }
   else d.seiten[sieger].punkte++;

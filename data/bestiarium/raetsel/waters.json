@@ -1,0 +1,728 @@
+{
+  "wassermann-n-ck": {
+    "frage": {
+      "de": "Du kannst mich hören, aber nicht sehen. Du kannst mich behalten, aber nicht festhalten. Und gibst du mich weiter, hast du mich immer noch. Was bin ich?",
+      "en": "You can hear me but not see me. You can keep me but not hold me. And if you pass me on, you still have me. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Eine Melodie",
+        "Ein Echo",
+        "Der Wind"
+      ],
+      "en": [
+        "A melody",
+        "An echo",
+        "The wind"
+      ]
+    },
+    "geloest": {
+      "de": "Richtig. Nun summst du sie schon, und sie lässt dich nicht mehr los.",
+      "en": "Right. Now you are humming it already, and it will not let you go."
+    },
+    "falsch": {
+      "de": "Falsch. Lausche noch einmal, das Wasser hat Geduld.",
+      "en": "Wrong. Listen once more; the water is patient."
+    }
+  },
+  "mummelsee-nixen": {
+    "frage": {
+      "de": "Nachts liege ich mitten im See und werde doch nicht nass. Wirf einen Stein nach mir, und ich zerspringe. Warte ein wenig, und ich bin wieder heil. Was bin ich?",
+      "en": "At night I lie in the middle of the lake, yet I never get wet. Throw a stone at me and I shatter. Wait a little and I am whole again. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Das Spiegelbild des Mondes",
+        "Eine Seerose",
+        "Eine Eisscholle"
+      ],
+      "en": [
+        "The moon’s reflection",
+        "A water lily",
+        "A sheet of ice"
+      ]
+    },
+    "geloest": {
+      "de": "Schön geraten! In klaren Nächten tanzen wir Nixen um ihn herum.",
+      "en": "Well guessed! On clear nights we nixies dance around it."
+    },
+    "falsch": {
+      "de": "Nein, noch nicht. Komm in einer klaren Nacht ans Ufer und schau genau hin.",
+      "en": "No, not yet. Come to the shore on a clear night and look closely."
+    }
+  },
+  "bean-nighe": {
+    "frage": {
+      "de": "Ich komme aus dem Auge und bin doch kein Blick. Ich schmecke nach Meer und habe es nie gesehen. Kummer ruft mich, große Freude manchmal auch. Was bin ich?",
+      "en": "I come from the eye, yet I am no glance. I taste of the sea, yet I have never seen it. Sorrow calls me, and sometimes great joy. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Eine Träne",
+        "Ein Regentropfen",
+        "Ein Traum"
+      ],
+      "en": [
+        "A tear",
+        "A raindrop",
+        "A dream"
+      ]
+    },
+    "geloest": {
+      "de": "Richtig. Du hast ein gutes Herz. Geh ruhig über die Furt.",
+      "en": "Right. You have a kind heart. Cross the ford in peace."
+    },
+    "falsch": {
+      "de": "Nein. Ich wasche weiter, und du denkst weiter nach.",
+      "en": "No. I will keep washing, and you keep thinking."
+    }
+  },
+  "n-cken-n-kk-fossegrim": {
+    "frage": {
+      "de": "Wer sind die Mädchen, die zu vielen zusammen ziehen? Weißes Haar haben sie und weiße Hauben, und keine von ihnen hat einen Mann.",
+      "en": "Who are the maidens who go many together? White hair they have and white bonnets, and none of them has a husband."
+    },
+    "antworten": {
+      "de": [
+        "Die Wellen",
+        "Die Möwen",
+        "Die Birken am Ufer"
+      ],
+      "en": [
+        "The waves",
+        "The seagulls",
+        "The birch trees on the shore"
+      ]
+    },
+    "geloest": {
+      "de": "Richtig. Du hörst dem Wasser zu, also kannst du auch von ihm lernen.",
+      "en": "Right. You listen to the water, so you can learn from it too."
+    },
+    "falsch": {
+      "de": "Nein. Setz dich ans Wasser und hör länger zu.",
+      "en": "No. Sit by the water and listen a while longer."
+    },
+    "herkunft": {
+      "de": "Altnordisches Rätsel des Gestumblindi aus der isländischen Hervarar saga",
+      "en": "Old Norse riddle of Gestumblindi from the Icelandic Hervarar saga"
+    },
+    "quelle": "https://www.germanicmythology.com/FORNALDARSAGAS/HervararSagaTunstall.html"
+  },
+  "nuggle": {
+    "frage": {
+      "de": "Vier hängen, vier gehen, zwei stehen zum Himmel, zwei zeigen den Weg aufs Feld, und einer kommt wackelnd hinterher. Was ist das?",
+      "en": "Four hang, four walk, two stand skyward, two show the way to the field, and one comes shaking behind. What is it?"
+    },
+    "antworten": {
+      "de": [
+        "Eine Kuh",
+        "Ein Pferdewagen",
+        "Ein Fischerboot"
+      ],
+      "en": [
+        "A cow",
+        "A horse and cart",
+        "A fishing boat"
+      ]
+    },
+    "geloest": {
+      "de": "Hihi, eine Kuh! Euter, Beine, Hörner, Augen und hinten der Schwanz. Meinen zeige ich dir trotzdem nicht!",
+      "en": "Hee hee, a cow! Udder, legs, horns, eyes, and the tail behind. I still will not show you mine!"
+    },
+    "falsch": {
+      "de": "Hihi, falsch! Zähl noch einmal nach, Reiter.",
+      "en": "Hee hee, wrong! Count again, rider."
+    },
+    "herkunft": {
+      "de": "Altes Rätsel (»guddick«) in der Sprache Norn von der Shetlandinsel Unst, aufgezeichnet von Jakob Jakobsen in den 1890er-Jahren",
+      "en": "Old riddle (\"guddick\") in the Norn language from the Shetland island of Unst, recorded by Jakob Jakobsen in the 1890s"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Norn_language"
+  },
+  "mouras-encantadas": {
+    "frage": {
+      "de": "Außen bin ich ein Beutel aus weichem, dunklem Leder, innen trage ich hundert winzige goldene Körner. Kein Händler nimmt sie als Geld, aber jeder isst sie gern. Was bin ich?",
+      "en": "Outside I am a purse of soft, dark leather; inside I carry a hundred tiny golden grains. No merchant takes them as money, but everyone likes to eat them. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Eine Feige",
+        "Ein Granatapfel",
+        "Ein Geldbeutel"
+      ],
+      "en": [
+        "A fig",
+        "A pomegranate",
+        "A purse"
+      ]
+    },
+    "geloest": {
+      "de": "Richtig. Mein Gold sieht manchmal genau so aus. Wer das erkennt, dem bin ich wohlgesinnt.",
+      "en": "Right. My gold sometimes looks just like that. I am well disposed to those who recognise it."
+    },
+    "falsch": {
+      "de": "Nein, das war es nicht. Schau genauer hin, nicht alles Kostbare glänzt.",
+      "en": "No, that was not it. Look more closely; not everything precious glitters."
+    }
+  },
+  "yer-su": {
+    "frage": {
+      "de": "Die weiße Jurte hat keinen Eingang. Was ist das?",
+      "en": "The white yurt has no opening. What is it?"
+    },
+    "antworten": {
+      "de": [
+        "Ein Ei",
+        "Ein Schneeberg",
+        "Eine Wolke"
+      ],
+      "en": [
+        "An egg",
+        "A snowy mountain",
+        "A cloud"
+      ]
+    },
+    "geloest": {
+      "de": "Gut gelöst! Auch das Kleinste ist ein Zuhause. Achte es wie Land und Wasser.",
+      "en": "Well solved! Even the smallest thing is a home. Respect it as you respect land and water."
+    },
+    "falsch": {
+      "de": "Nicht ganz. Denk in Ruhe nach und komm wieder.",
+      "en": "Not quite. Think it over calmly and come back."
+    },
+    "herkunft": {
+      "de": "Kumanisches (turksprachiges) Rätsel aus dem Codex Cumanicus, 14. Jahrhundert",
+      "en": "Cuman (Turkic) riddle from the Codex Cumanicus, 14th century"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Codex_Cumanicus"
+  },
+  "lus": {
+    "frage": {
+      "de": "Ich bin klar, solange man mich achtet. Wirfst du Schmutz in mich, trage ich ihn zu allen, die unter dir wohnen. Ich komme vom Berg und kehre nie zurück. Was bin ich?",
+      "en": "I am clear as long as I am respected. Throw dirt into me and I carry it to everyone who lives below you. I come from the mountain and never return. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Ein Fluss",
+        "Der Wind",
+        "Eine Straße"
+      ],
+      "en": [
+        "A river",
+        "The wind",
+        "A road"
+      ]
+    },
+    "geloest": {
+      "de": "Gut gedacht. Wer das weiß, hält das Wasser rein. Nun erzähle ich dir von ihm.",
+      "en": "Well reasoned. Whoever knows this keeps the water clean. Now I will tell you about it."
+    },
+    "falsch": {
+      "de": "Nein. Sei geduldig und denk noch einmal nach.",
+      "en": "No. Be patient and think again."
+    }
+  },
+  "lu": {
+    "frage": {
+      "de": "Ich trinke aus dem See und habe keinen Mund. Ich wandere über die höchsten Berge und habe keine Füße. Wenn ich weine, wird das Land grün. Was bin ich?",
+      "en": "I drink from the lake but have no mouth. I travel over the highest mountains but have no feet. When I weep, the land turns green. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Eine Wolke",
+        "Ein Gletscher",
+        "Ein Adler"
+      ],
+      "en": [
+        "A cloud",
+        "A glacier",
+        "An eagle"
+      ]
+    },
+    "geloest": {
+      "de": "Ja, die Wolke. Sie trägt das Wasser zurück zu den Quellen. Du verstehst es.",
+      "en": "Yes, the cloud. It carries the water back to the springs. You understand."
+    },
+    "falsch": {
+      "de": "Nein. Sei freundlich zum Wasser und denk noch einmal nach.",
+      "en": "No. Be kind to water and think once more."
+    }
+  },
+  "kappa": {
+    "frage": {
+      "de": "Unten ein großes Feuer, oben eine Überschwemmung. Was ist das?",
+      "en": "Below, a great fire; above, a flood. What is it?"
+    },
+    "antworten": {
+      "de": [
+        "Ein heißes Bad im Zuber über dem Feuer",
+        "Ein Gewitter über dem Meer",
+        "Ein brennendes Schiff"
+      ],
+      "en": [
+        "A hot bath in a tub over the fire",
+        "A thunderstorm over the sea",
+        "A burning ship"
+      ]
+    },
+    "geloest": {
+      "de": "Richtig! So badete man früher in Japan. Ich trage mein Wasser lieber oben auf dem Kopf.",
+      "en": "Right! That is how people used to bathe in Japan. I prefer to carry my water on top of my head."
+    },
+    "falsch": {
+      "de": "Falsch! Verbeuge dich und versuch es höflich noch einmal.",
+      "en": "Wrong! Take a bow and politely try again."
+    },
+    "herkunft": {
+      "de": "Klassisches japanisches Rätsel (Nazonazo)",
+      "en": "Classic Japanese riddle (nazonazo)"
+    },
+    "quelle": "https://bunshun.jp/articles/-/55?page=2"
+  },
+  "imugi": {
+    "frage": {
+      "de": "Ich beginne als Sandkorn, das wehtut. In einer dunklen Schale warte ich viele Jahre. Wer mich am Ende findet, hält einen Schatz in der Hand. Was bin ich?",
+      "en": "I begin as a grain of sand that hurts. In a dark shell I wait for many years. Whoever finds me in the end holds a treasure. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Eine Perle",
+        "Ein Diamant",
+        "Ein Samenkorn"
+      ],
+      "en": [
+        "A pearl",
+        "A diamond",
+        "A seed"
+      ]
+    },
+    "geloest": {
+      "de": "Richtig. Geduld macht aus Kleinem etwas Großes. Darauf warte auch ich.",
+      "en": "Right. Patience turns small things into great ones. That is what I am waiting for, too."
+    },
+    "falsch": {
+      "de": "Nein. Aber ich habe Zeit. Versuch es später noch einmal.",
+      "en": "No. But I have time. Try again later."
+    }
+  },
+  "taniwha": {
+    "frage": {
+      "de": "Zweimal am Tag komme ich, zweimal gehe ich, und keiner hält mich auf. Ich decke den Strand zu und gebe ihn wieder frei. Der Mond zieht mich. Was bin ich?",
+      "en": "Twice a day I come and twice I go, and no one can stop me. I cover the shore and uncover it again. The moon pulls me. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Ebbe und Flut",
+        "Der Nebel",
+        "Die Sonne"
+      ],
+      "en": [
+        "The tide",
+        "The fog",
+        "The sun"
+      ]
+    },
+    "geloest": {
+      "de": "Ja. Wer das Wasser kennt, achtet es. Du darfst weitergehen.",
+      "en": "Yes. Whoever knows the water respects it. You may pass."
+    },
+    "falsch": {
+      "de": "Nein. Schau dem Wasser länger zu, bevor du antwortest.",
+      "en": "No. Watch the water longer before you answer."
+    }
+  },
+  "mo-o": {
+    "frage": {
+      "de": "Meine Quelle hängt hoch oben in der Luft. Was ist das?",
+      "en": "My spring of water hangs high up in the air. What is it?"
+    },
+    "antworten": {
+      "de": [
+        "Eine Kokosnuss",
+        "Ein Wasserfall",
+        "Ein Fischteich auf dem Berg"
+      ],
+      "en": [
+        "A coconut",
+        "A waterfall",
+        "A fishpond on the mountain"
+      ]
+    },
+    "geloest": {
+      "de": "Die Kokosnuss, ja. Süßes Wasser, hoch oben in der Palme. Du kennst die Inseln gut.",
+      "en": "The coconut, yes. Sweet water, high up in the palm. You know the islands well."
+    },
+    "falsch": {
+      "de": "Nein, kleiner Gast. Sei still und denk noch einmal nach.",
+      "en": "No, little guest. Be quiet and think again."
+    },
+    "herkunft": {
+      "de": "Hawaiisches Rätsel (nane), aufgezeichnet von Martha Beckwith (1922)",
+      "en": "Hawaiian riddle (nane), recorded by Martha Beckwith (1922)"
+    },
+    "quelle": "https://trussel2-haw-mirror.pages.dev/m/HAW/riddles.htm"
+  },
+  "mokele-mbembe": {
+    "frage": {
+      "de": "Früher stand ich aufrecht und trug Blätter. Jetzt liege ich im Fluss und schwimme ohne Flossen. Mancher zeigt auf mich und ruft: Ein Ungeheuer! Was bin ich?",
+      "en": "Once I stood upright and wore leaves. Now I lie in the river and swim without fins. Some people point at me and shout: A monster! What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Ein treibender Baumstamm",
+        "Ein Krokodil",
+        "Ein Flusspferd"
+      ],
+      "en": [
+        "A floating log",
+        "A crocodile",
+        "A hippopotamus"
+      ]
+    },
+    "geloest": {
+      "de": "Platsch, richtig! Mit so einem verwechselt man mich ständig. Na gut, ich zeige mich kurz.",
+      "en": "Splash, right! People mix me up with one of those all the time. All right, I will show myself for a moment."
+    },
+    "falsch": {
+      "de": "Platsch! Falsch. Ich tauche lieber wieder ab.",
+      "en": "Splash! Wrong. I think I will duck under again."
+    }
+  },
+  "tokoloshe": {
+    "frage": {
+      "de": "Rate: Viele Männer stehen in einer Reihe. Sie tanzen den Hochzeitstanz und tragen weiße Lendenschurze. Wer sind sie?",
+      "en": "Guess: some men who are many and form a row. They dance the wedding dance, adorned in white hip-dresses. Who are they?"
+    },
+    "antworten": {
+      "de": [
+        "Die Zähne",
+        "Die Finger",
+        "Die Sterne"
+      ],
+      "en": [
+        "The teeth",
+        "The fingers",
+        "The stars"
+      ]
+    },
+    "geloest": {
+      "de": "Hihi, richtig! Jetzt zeigst du sie mir alle, weil du grinst.",
+      "en": "Hee hee, right! Now you are showing me all of them, because you are grinning."
+    },
+    "falsch": {
+      "de": "Hihi, falsch! Komm ruhig näher und rate noch einmal.",
+      "en": "Hee hee, wrong! Come closer, if you like, and guess again."
+    },
+    "herkunft": {
+      "de": "Rätsel der Zulu, aufgezeichnet von Henry Callaway",
+      "en": "Zulu riddle, recorded by Henry Callaway"
+    },
+    "quelle": "https://en.wikisource.org/wiki/Page:Primitive_Culture_Vol_1.djvu/109"
+  },
+  "inkanyamba": {
+    "frage": {
+      "de": "Weißt du, was sich vom Gipfel des Berges stürzt, ohne zu zerbrechen?",
+      "en": "Do you know what throws itself from the mountain top without being broken?"
+    },
+    "antworten": {
+      "de": [
+        "Ein Wasserfall",
+        "Ein Felsbrocken",
+        "Eine Lawine"
+      ],
+      "en": [
+        "A waterfall",
+        "A boulder",
+        "An avalanche"
+      ]
+    },
+    "geloest": {
+      "de": "Grrr. Richtig. Unter so einem liegt mein Becken. Heute bleibt der Himmel ruhig.",
+      "en": "Grrr. Right. My pool lies beneath one of those. Today the sky stays calm."
+    },
+    "falsch": {
+      "de": "Grrr! Falsch. Reize mich nicht, sonst zieht ein Sturm auf.",
+      "en": "Grrr! Wrong. Do not provoke me, or a storm will rise."
+    },
+    "herkunft": {
+      "de": "Rätsel der Basotho im südlichen Afrika, aufgezeichnet von Eugène Casalis",
+      "en": "Riddle of the Basotho of southern Africa, recorded by Eugène Casalis"
+    },
+    "quelle": "https://en.wikisource.org/wiki/Page:Primitive_Culture_Vol_1.djvu/109"
+  },
+  "mamlambo": {
+    "frage": {
+      "de": "Je mehr du mir gibst, desto hungriger werde ich. Ich wohne im Herzen, nicht im Bauch, und satt war ich noch nie. Was bin ich?",
+      "en": "The more you give me, the hungrier I get. I live in the heart, not in the belly, and I have never been full. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Die Gier",
+        "Der Hunger",
+        "Das Feuer"
+      ],
+      "en": [
+        "Greed",
+        "Hunger",
+        "Fire"
+      ]
+    },
+    "geloest": {
+      "de": "Zisch! Richtig. Wer sie kennt, fällt nicht auf meine Schätze herein.",
+      "en": "Hiss! Right. Whoever knows it will not fall for my treasures."
+    },
+    "falsch": {
+      "de": "Zisch! Falsch. Mein Fluss, meine Regeln: Denk noch einmal nach.",
+      "en": "Hiss! Wrong. My river, my rules: think again."
+    }
+  },
+  "mishipeshu-underwater-panther": {
+    "frage": {
+      "de": "Ich schlafe tief im Fels und glänze rot wie die Abendsonne. Lässt man mich lange an der Luft, werde ich grün, doch ein Blatt bin ich nicht. Was bin ich?",
+      "en": "I sleep deep in the rock and shine red like the evening sun. Left long in the open air I turn green, yet I am no leaf. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Kupfer",
+        "Gold",
+        "Eisen"
+      ],
+      "en": [
+        "Copper",
+        "Gold",
+        "Iron"
+      ]
+    },
+    "geloest": {
+      "de": "Gut. Du weißt, was ich hüte. Lass es, wo es liegt, und fahr in Frieden.",
+      "en": "Good. You know what I guard. Leave it where it lies, and travel in peace."
+    },
+    "falsch": {
+      "de": "Nein. Wer an meinem Wasser steht, sollte genauer hinsehen.",
+      "en": "No. Whoever stands at my water should look more closely."
+    }
+  },
+  "amaru": {
+    "frage": {
+      "de": "Eine Brücke aus sieben Farben, ohne Pfeiler und ohne Nägel. Sonne und Regen bauen sie gemeinsam, und keiner kann sie betreten. Was ist das?",
+      "en": "A bridge of seven colours, without pillars and without nails. Sun and rain build it together, and no one can walk on it. What is it?"
+    },
+    "antworten": {
+      "de": [
+        "Der Regenbogen",
+        "Die Milchstraße",
+        "Das Abendrot"
+      ],
+      "en": [
+        "The rainbow",
+        "The Milky Way",
+        "The sunset glow"
+      ]
+    },
+    "geloest": {
+      "de": "Sss... richtig. Er verbindet die Welten, so wie ich. Geh in Frieden.",
+      "en": "Sss... right. It links the worlds, as I do. Go in peace."
+    },
+    "falsch": {
+      "de": "Sss... nein. Zwei Köpfe sehen mehr als einer. Denk noch einmal nach.",
+      "en": "Sss... no. Two heads see more than one. Think again."
+    }
+  },
+  "boto": {
+    "frage": {
+      "de": "Mit der Öffnung nach unten bin ich voll, mit der Öffnung nach oben bin ich leer. Was bin ich?",
+      "en": "With my opening facing down I am full; with my opening facing up I am empty. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Ein Hut",
+        "Ein Eimer",
+        "Eine Glocke"
+      ],
+      "en": [
+        "A hat",
+        "A bucket",
+        "A bell"
+      ]
+    },
+    "geloest": {
+      "de": "Richtig! Und meiner bleibt voll, also auf dem Kopf. Gute Nacht!",
+      "en": "Right! And mine stays full, that is, on my head. Good night!"
+    },
+    "falsch": {
+      "de": "Falsch geraten! Aber keine Sorge, der Abend ist noch jung.",
+      "en": "Wrong guess! But do not worry, the evening is still young."
+    },
+    "herkunft": {
+      "de": "Brasilianisches Volksrätsel (adivinha)",
+      "en": "Brazilian folk riddle (adivinha)"
+    },
+    "quelle": "https://www.todamateria.com.br/adivinhas/"
+  },
+  "el-moh-n": {
+    "frage": {
+      "de": "Ich bin ansteckend und doch keine Krankheit. Ich bin laut, schüttle deinen Bauch und mache dich froh. Was bin ich?",
+      "en": "I am catching, yet I am no illness. I am loud, I shake your belly and I make you glad. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Das Lachen",
+        "Der Schluckauf",
+        "Das Gähnen"
+      ],
+      "en": [
+        "Laughter",
+        "Hiccups",
+        "Yawning"
+      ]
+    },
+    "geloest": {
+      "de": "Hahaha! Richtig! Davon habe ich mehr als der Fluss Wasser. Du darfst vorbei.",
+      "en": "Hahaha! Right! I have more of it than the river has water. You may pass."
+    },
+    "falsch": {
+      "de": "Ho ho! Falsch, kleiner Mensch! Versuch es noch einmal.",
+      "en": "Ho ho! Wrong, little human! Try again."
+    }
+  },
+  "ogopogo": {
+    "frage": {
+      "de": "Oben trage ich den Himmel und die Wolken. Je tiefer du in mich tauchst, desto dunkler und kälter werde ich. Boote ritzen mich, doch mir bleibt keine Narbe. Was bin ich?",
+      "en": "On top I carry the sky and the clouds. The deeper you dive into me, the darker and colder I get. Boats scratch me, yet I never keep a scar. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Ein See",
+        "Ein Spiegel",
+        "Die Nacht"
+      ],
+      "en": [
+        "A lake",
+        "A mirror",
+        "The night"
+      ]
+    },
+    "geloest": {
+      "de": "Blubb, genau! Und irgendwo da unten bin ich. Vielleicht.",
+      "en": "Blub, exactly! And somewhere down there is me. Maybe."
+    },
+    "falsch": {
+      "de": "Blubb! Falsch. Tauch noch einmal in deine Gedanken.",
+      "en": "Blub! Wrong. Dive into your thoughts once more."
+    }
+  },
+  "champ": {
+    "frage": {
+      "de": "Ich halte einen Augenblick für immer fest. Ich zeige, was war, und bewege mich nie. Ob ich die Wahrheit sage, weiß nur, wer dabei war. Was bin ich?",
+      "en": "I hold a single moment forever. I show what was, and I never move. Whether I tell the truth, only those who were there can know. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Ein Foto",
+        "Ein Spiegel",
+        "Ein Schatten"
+      ],
+      "en": [
+        "A photograph",
+        "A mirror",
+        "A shadow"
+      ]
+    },
+    "geloest": {
+      "de": "Plitsch, genau! Von mir gibt es ein berühmtes. Oder war das doch nur ein Baumstamm?",
+      "en": "Splash, exactly! There is a famous one of me. Or was that just a log after all?"
+    },
+    "falsch": {
+      "de": "Plitsch! Falsch. Vielleicht gibt es die richtige Antwort ja gar nicht ... oder doch?",
+      "en": "Splash! Wrong. Maybe the right answer does not exist at all ... or does it?"
+    }
+  },
+  "asrai": {
+    "frage": {
+      "de": "Ein Wunder geschah auf der Welle: Wasser wurde zu Knochen. Was ist das?",
+      "en": "There was a wonder on the wave: water turned to bone. What is it?"
+    },
+    "antworten": {
+      "de": [
+        "Eis",
+        "Eine Muschel",
+        "Treibholz"
+      ],
+      "en": [
+        "Ice",
+        "A seashell",
+        "Driftwood"
+      ]
+    },
+    "geloest": {
+      "de": "Ja, das Eis. In der Sonne schmilzt es zur Pfütze, genau wie ich. Nun lass mich im Mondlicht.",
+      "en": "Yes, ice. In the sun it melts into a puddle, just as I do. Now leave me in the moonlight."
+    },
+    "falsch": {
+      "de": "Nein ... aber sprich leise und versuch es noch einmal.",
+      "en": "No ... but speak softly and try again."
+    },
+    "herkunft": {
+      "de": "Altenglisches Rätsel aus dem Exeter-Buch (Rätsel 69)",
+      "en": "Old English riddle from the Exeter Book (Riddle 69)"
+    },
+    "quelle": "https://theriddleages.com/riddles/post/exeter-riddles-68-and-69/"
+  },
+  "dragon-human-form": {
+    "frage": {
+      "de": "Waschen macht es immer schmutziger; ohne Waschen bleibt es sauberer. Was ist das?",
+      "en": "Washing makes it more and more dirty; it is cleaner without washing. What is it?"
+    },
+    "antworten": {
+      "de": [
+        "Wasser",
+        "Ein Hemd",
+        "Ein Spiegel"
+      ],
+      "en": [
+        "Water",
+        "A shirt",
+        "A mirror"
+      ]
+    },
+    "geloest": {
+      "de": "Gut gedacht! Wer das Wasser versteht, dem schicke ich Regen zur rechten Zeit.",
+      "en": "Well reasoned! To those who understand water, I send rain at the right time."
+    },
+    "falsch": {
+      "de": "Nicht ganz, Wanderer. Teil dein Brot mit mir und denk noch einmal nach.",
+      "en": "Not quite, wanderer. Share your bread with me and think again."
+    },
+    "herkunft": {
+      "de": "Chinesisches Volksrätsel, im 20. Jahrhundert gesammelt von Richard C. Rudolph",
+      "en": "Chinese folk riddle, collected in the 20th century by Richard C. Rudolph"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Chinese_riddles"
+  },
+  "shellycoat": {
+    "frage": {
+      "de": "Mein Haus ist aus Kalk und hat zwei Türen, aber kein Schloss. Klopfst du an, mache ich fest zu. Das Meer wirft mein leeres Haus an den Strand. Wer bin ich?",
+      "en": "My house is made of lime and has two doors but no lock. Knock, and I shut tight. The sea throws my empty house onto the beach. Who am I?"
+    },
+    "antworten": {
+      "de": [
+        "Eine Muschel",
+        "Eine Schnecke",
+        "Eine Schildkröte"
+      ],
+      "en": [
+        "A mussel",
+        "A snail",
+        "A turtle"
+      ]
+    },
+    "geloest": {
+      "de": "Klipper-klapper! Richtig! Aus solchen Häusern ist mein ganzer Mantel.",
+      "en": "Clitter-clatter! Right! My whole coat is made of houses like that."
+    },
+    "falsch": {
+      "de": "Hihi, falsch! Klipper-klapper, versuch es noch einmal.",
+      "en": "Hehe, wrong! Clitter-clatter, try again."
+    }
+  }
+}

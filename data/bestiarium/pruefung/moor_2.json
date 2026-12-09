@@ -1,0 +1,880 @@
+{
+ "shishiga": {
+  "name": { "de": "Schischiga", "en": "Shishiga" },
+  "hintergrund": {
+   "de": "Ein zerzauster Geist aus russischen Sagen, der in Sumpf, Wald oder Badehaus haust und Menschen ärgert.",
+   "en": "A tousled spirit from Russian folk tales that lives in swamps, forests or bathhouses and pesters people."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Schischiga ist ein Geist aus dem russischen Volksglauben. Meist ist sie eine weibliche Gestalt, die im Sumpf oder im Wald lebt und Menschen ärgert.",
+    "origin_and_history": "Das Wort kommt aus russischen Mundarten, zum Beispiel aus den Gegenden um Wladimir und Iwanowo. Dort nannte man verschiedene »unreine« Geister so, die hinter dem Ofen, im Badehaus, in der Scheune, im Wald oder im Sumpf wohnen sollten. Auch an der oberen Kama, bei den Komi, kennt man die Schischiga, dort als Wasserwesen.",
+    "stories_and_traits": "Es heißt, sie sei bleich und habe zerzaustes Haar. Sie soll Menschen necken und besonders Betrunkenen Unglück bringen. Eine Geschichte von der Kama erzählt: Ein Fischer fand eine Schischiga, die am Ufer ihr Haar flocht. Sie floh und ließ ihren Kamm liegen; in der Nacht kam sie an seine Tür und bat so lange, bis er ihn zurückgab.",
+    "today": "In manchen Gegenden nennt man einen langsamen, unordentlichen Menschen im Scherz »Schischiga«. Auch ein bekannter russischer Geländelastwagen, der GAZ-66, trägt diesen Spitznamen.",
+    "think_about_it": "Die Schischiga wohnt je nach Gegend an ganz verschiedenen Orten. Warum verändert sich eine Sagengestalt, wenn sie von Dorf zu Dorf weitererzählt wird?"
+   },
+   "en": {
+    "summary": "The Shishiga is a spirit from Russian folk belief. Most often she is a female figure who lives in the swamp or the forest and pesters people.",
+    "origin_and_history": "The word comes from Russian dialects, for example from the areas around Vladimir and Ivanovo. There it was a name for various »unclean« spirits said to live behind the stove, in the bathhouse, in the barn, in the forest or in the swamp. The Shishiga is also known on the upper Kama River, among the Komi, where she is a water being.",
+    "stories_and_traits": "She is said to be pale with tousled hair. She teases people and is said to bring bad luck to drunkards in particular. A story from the Kama tells of a fisherman who found a Shishiga braiding her hair on the shore. She fled and left her comb behind; that night she came to his door and begged until he gave it back.",
+    "today": "In some areas a slow, untidy person is jokingly called a »shishiga«. A well-known Russian off-road truck, the GAZ-66, has the same nickname.",
+    "think_about_it": "The Shishiga lives in very different places depending on the region. Why does a legendary figure change as it is retold from village to village?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Shishiga",
+   "https://ru.wikipedia.org/wiki/Шишига"
+  ],
+  "korrekturen": "Entwurf: »nordrussisch«, »bleiche Wanderin, die Menschen anlockt«, »Hexenfigur« und »erscheint in der Dämmerung« sind in den gelesenen Quellen nicht belegt und wurden weggelassen. Belegt: weiblicher Sumpf- oder Waldgeist, bleich und zerzaust, ärgert Menschen (englische Wikipedia); Sammelname für unreine Geister in Mundarten um Wladimir und Iwanowo, Wasserwesen an der oberen Kama, Kamm-Geschichte (russische Wikipedia). Die Angabe, wer sie sehe, sterbe bald, wurde nicht übernommen. Beide Artikel sind kurz und schwach belegt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": { "de": "Was ließ die Schischiga in der Geschichte vom Fischer am Ufer zurück?", "en": "What did the Shishiga leave behind on the shore in the fisherman's story?" },
+    "antworten": {
+     "de": ["Ihren Kamm", "Ihren Schuh", "Ihren Ring"],
+     "en": ["Her comb", "Her shoe", "Her ring"]
+    }
+   },
+   {
+    "frage": { "de": "Was trägt heute den Spitznamen »Schischiga«?", "en": "What has the nickname »Shishiga« today?" },
+    "antworten": {
+     "de": ["Ein russischer Geländelastwagen", "Ein russisches Fischerboot", "Ein Schneesturm im Ural"],
+     "en": ["A Russian off-road truck", "A Russian fishing boat", "A snowstorm in the Urals"]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Schilf soll nachts jemand sitzen und sich das zerzauste Haar kämmen – geh lieber nicht hin, um nachzusehen.",
+   "en": "They say someone sits by the reeds at night combing tousled hair – better not go and look."
+  },
+  "gruss": {
+   "de": "Was starrst du so? Hast du etwa meinen Kamm genommen?",
+   "en": "What are you staring at? Did you take my comb, by any chance?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "behemoth": {
+  "name": { "de": "Behemoth", "en": "Behemoth" },
+  "hintergrund": {
+   "de": "Ein riesiges Landtier aus dem Buch Hiob in der Bibel. Es frisst Gras wie ein Rind und ist stärker als jeder Mensch.",
+   "en": "A giant land animal from the Book of Job in the Bible. It eats grass like an ox and is stronger than any human."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Behemoth ist ein gewaltiges Landtier aus der Bibel. Er wird nur an einer einzigen Stelle beschrieben, im Buch Hiob.",
+    "origin_and_history": "Im Buch Hiob (Kapitel 40, Verse 15–24) spricht Gott über den Behemoth. Das hebräische Wort ist wahrscheinlich eine Steigerungsform von »behemah«, Tier, und bedeutet etwa »großes Tier«. Viele Forschende denken dabei an ein Nilpferd, andere an einen Elefanten, einen Wasserbüffel oder an ein reines Fabelwesen.",
+    "stories_and_traits": "Der Text sagt, der Behemoth fresse Gras wie ein Rind, seine Knochen seien wie Röhren aus Bronze, und er liege im Schilf und im Sumpf. Selbst wenn der Fluss Jordan anschwillt, bleibt er ruhig. Er heißt »das erste von Gottes Werken«, und nur sein Schöpfer kann ihn bezwingen. Oft wird er zusammen mit dem Meeresungeheuer Leviathan genannt.",
+    "today": "Eine jüdische Legende erzählt, sein Brüllen zur Sommersonnenwende mache die wilden Tiere ein Jahr lang zahmer. Heute nennt man etwas besonders Großes oder Mächtiges einen »Behemoth«. Im Russischen heißt das Nilpferd »begemot«.",
+    "think_about_it": "Im Buch Hiob zeigt der Behemoth, dass die Natur größer ist als der Mensch. Wo hast du schon einmal gespürt, wie klein Menschen neben der Natur sind?"
+   },
+   "en": {
+    "summary": "Behemoth is a mighty land animal from the Bible. It is described in only one place, in the Book of Job.",
+    "origin_and_history": "In the Book of Job (chapter 40, verses 15–24) God speaks about Behemoth. The Hebrew word is probably an intensified form of »behemah«, beast, and means something like »great beast«. Many scholars think of a hippopotamus, others of an elephant, a water buffalo or a purely mythical creature.",
+    "stories_and_traits": "The text says Behemoth eats grass like an ox, its bones are like tubes of bronze, and it lies among the reeds in the marsh. Even when the River Jordan swells, it stays calm. It is called »the first of God's works«, and only its Maker can overcome it. It is often named together with the sea monster Leviathan.",
+    "today": "A Jewish legend says its roar at the summer solstice makes the wild animals tamer for a year. Today people call anything especially huge or powerful a »behemoth«. In Russian, the hippopotamus is called »begemot«.",
+    "think_about_it": "In the Book of Job, Behemoth shows that nature is greater than humans. Where have you felt how small people are next to nature?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Behemoth",
+   "https://www.biblegateway.com/passage/?search=Job+40%3A15-24&version=NIV"
+  ],
+  "korrekturen": "Entwurf stimmt. Ergänzt: Stelle Hiob 40,15–24, Deutungen (am häufigsten Nilpferd, auch Elefant, Wasserbüffel oder reines Fabelwesen), Schilf und Sumpf als Lagerplatz. Begegnung von legendary_duel auf riddle geändert: Der Behemoth ist eine Gestalt der jüdischen und christlichen Bibel, also heute gelebter Religionen, und der Text selbst sagt, nur sein Schöpfer könne ihn bezwingen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "In welchem Buch der Bibel wird der Behemoth beschrieben?", "en": "In which book of the Bible is Behemoth described?" },
+    "antworten": {
+     "de": ["Im Buch Hiob", "Im Buch Jona", "Im Buch Daniel"],
+     "en": ["In the Book of Job", "In the Book of Jonah", "In the Book of Daniel"]
+    }
+   },
+   {
+    "frage": { "de": "An welches Tier denken viele Forschende beim Behemoth?", "en": "Which animal do many scholars think of when they read about Behemoth?" },
+    "antworten": {
+     "de": ["An ein Nilpferd", "An einen Löwen", "An ein Kamel"],
+     "en": ["A hippopotamus", "A lion", "A camel"]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Schilf soll etwas grasen, das so groß ist, dass der Boden unter seinen Schritten zittert.",
+   "en": "They say something is grazing in the reeds that is so big the ground trembles under its steps."
+  },
+  "gruss": {
+   "de": "Hrrm. Tritt ruhig näher, Kleines – ich fresse nur Gras.",
+   "en": "Hrrm. Come closer, little one – I only eat grass."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was hat ein Bett und schläft nie, läuft immer und hat doch keine Beine?",
+    "en": "What has a bed but never sleeps, and always runs but has no legs?"
+   },
+   "antworten": {
+    "de": ["Ein Fluss", "Eine Uhr", "Der Wind"],
+    "en": ["A river", "A clock", "The wind"]
+   },
+   "geloest": {
+    "de": "Richtig. Der Fluss und ich, wir kennen uns schon sehr lange.",
+    "en": "Correct. The river and I have known each other for a very long time."
+   },
+   "falsch": {
+    "de": "Nein. Geh ans Ufer und schau dir an, was dort fließt.",
+    "en": "No. Go to the bank and look at what is flowing there."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "kamaitachi": {
+  "name": { "de": "Kamaitachi", "en": "Kamaitachi" },
+  "hintergrund": {
+   "de": "Ein Wiesel-Yōkai aus Japan, das auf Wirbelwinden reitet und feine Schnitte hinterlässt, die zuerst gar nicht wehtun.",
+   "en": "A weasel yōkai from Japan that rides whirlwinds and leaves fine cuts that do not even hurt at first."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Das Kamaitachi ist ein Yōkai, ein Wesen aus japanischen Volkserzählungen. Es sieht aus wie ein Wiesel mit Krallen so scharf wie Sicheln und reitet auf Wirbelwinden.",
+    "origin_and_history": "Die Geschichten stammen vor allem aus der bergigen Region Kōshin'etsu mit den Präfekturen Yamanashi, Nagano und Niigata; ähnliche gibt es in ganz Japan. Der Name setzt sich aus »kama« (Sichel) und »itachi« (Wiesel) zusammen. Manche meinen, er sei ursprünglich ein Wortspiel mit »kamae tachi«, einer Haltung beim Schwertkampf.",
+    "stories_and_traits": "Es heißt, das Kamaitachi sei so schnell, dass man es nicht sehen kann. Plötzlich hat jemand einen feinen Schnitt in der Haut, der zuerst gar nicht wehtut. Oft erzählt man von dreien: Das erste wirft den Menschen um, das zweite schneidet, und das dritte streicht gleich Heilsalbe auf die Wunde. In der Gegend von Hida sind es statt Wieseln drei Götter.",
+    "today": "Mit dem Kamaitachi erklärten sich Menschen kleine Wunden, die scheinbar aus dem Nichts kamen. Ein alter Text bringt sie mit kalten Nordwinden in Verbindung. In Niigata zählt das Kamaitachi zu den »sieben Rätseln von Echigo«.",
+    "think_about_it": "Das dritte Kamaitachi heilt die Wunde gleich wieder. Warum haben die Erzähler wohl diesen freundlichen Teil hinzugefügt?"
+   },
+   "en": {
+    "summary": "The Kamaitachi is a yōkai, a being from Japanese folk tales. It looks like a weasel with claws as sharp as sickles and rides on whirlwinds.",
+    "origin_and_history": "The stories come mainly from the mountainous Kōshin'etsu region with the prefectures of Yamanashi, Nagano and Niigata; similar ones are told all over Japan. The name is made of »kama« (sickle) and »itachi« (weasel). Some think it began as a play on »kamae tachi«, a stance in sword fighting.",
+    "stories_and_traits": "The Kamaitachi is said to be so fast that it cannot be seen. Suddenly someone has a fine cut in the skin that does not even hurt at first. Often people tell of three: the first knocks the person over, the second cuts, and the third at once puts healing salve on the wound. Around Hida they are three gods instead of weasels.",
+    "today": "With the Kamaitachi, people explained small wounds that seemed to come out of nowhere. An old text links them to cold north winds. In Niigata the Kamaitachi counts among the »seven mysteries of Echigo«.",
+    "think_about_it": "The third Kamaitachi heals the wound straight away. Why do you think storytellers added this kind part?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Kamaitachi",
+   "https://yokai.com/kamaitachi/"
+  ],
+  "korrekturen": "Entwurf im Kern richtig. Die moderne Erklärung »Schnitte durch kalten, trockenen Wind oder Druckunterschiede« steht in den gelesenen Quellen nicht; belegt ist nur ein alter Text, der die Wunden mit kalten Nordwinden verbindet. Ergänzt: Region Kōshin'etsu, Namensherkunft, Dreiergruppe (yokai.com: drei Wiesel; Wikipedia für Hida: drei Götter).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": { "de": "Was tut das dritte Kamaitachi in der Geschichte?", "en": "What does the third Kamaitachi do in the story?" },
+    "antworten": {
+     "de": ["Es streicht Heilsalbe auf die Wunde", "Es stiehlt dem Menschen den Hut", "Es bläst den Wirbelwind davon"],
+     "en": ["It puts healing salve on the wound", "It steals the person's hat", "It blows the whirlwind away"]
+    }
+   },
+   {
+    "frage": { "de": "Was bedeutet das japanische Wort »itachi«?", "en": "What does the Japanese word »itachi« mean?" },
+    "antworten": {
+     "de": ["Wiesel", "Wind", "Sichel"],
+     "en": ["Weasel", "Wind", "Sickle"]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf dem Moorweg fegt manchmal ein kleiner Wirbelwind vorbei, und danach hat man einen Kratzer am Bein, ohne etwas gespürt zu haben.",
+   "en": "On the moor path a little whirlwind sometimes sweeps past, and afterwards you have a scratch on your leg without having felt a thing."
+  },
+  "gruss": {
+   "de": "Zisch! Hast du mich gesehen? Natürlich nicht.",
+   "en": "Whoosh! Did you see me? Of course you didn't."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "xiangliu": {
+  "name": { "de": "Xiangliu", "en": "Xiangliu" },
+  "hintergrund": {
+   "de": "Eine neunköpfige Schlange aus chinesischen Mythen. Wo sie rastet, wird das Land zu bitterem Sumpf.",
+   "en": "A nine-headed serpent from Chinese myth. Wherever it rests, the land turns into bitter swamp."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Xiangliu ist ein Schlangenungeheuer mit neun Köpfen aus der chinesischen Mythologie. Es bringt Überschwemmungen und macht das Land giftig.",
+    "origin_and_history": "Die wichtigste Quelle ist das alte »Buch der Berge und Meere« (Shanhaijing), in dem das Wesen Xiangyao heißt. Xiangliu war ein Diener des Wassergottes Gonggong. Die Geschichte gehört zu den chinesischen Sagen von der großen Flut.",
+    "stories_and_traits": "Xiangliu war sehr gefräßig, alle neun Köpfe fraßen gleichzeitig. Wo er rastete, wurde der Boden zu giftigem, bitterem Sumpf, in dem weder Menschen noch Tiere leben konnten. In manchen Fassungen besiegt ihn der Held Yu der Große, der die Flut bändigte, in anderen die Göttin Nüwa. Selbst danach wuchs auf dem Land kein Korn mehr, bis Yu das Wasser in einem Teich einschloss.",
+    "today": "Auf alten Holzschnitten sitzen die neun Köpfe dicht an einem Hals, auf neueren Bildern hat jeder Kopf einen eigenen Hals wie bei der Hydra. Noch 1983 wurde in der Provinz Sichuan eine mündlich erzählte Fassung der Sage aufgeschrieben.",
+    "think_about_it": "Die Sage erzählt von bitterem Wasser und verdorbenem Boden. Welche Sorgen der Menschen von damals stecken wohl in diesem Ungeheuer?"
+   },
+   "en": {
+    "summary": "Xiangliu is a serpent monster with nine heads from Chinese mythology. It brings floods and makes the land poisonous.",
+    "origin_and_history": "The main source is the ancient »Classic of Mountains and Seas« (Shanhaijing), where the being is called Xiangyao. Xiangliu was a servant of the water god Gonggong. The story belongs to the Chinese legends of the Great Flood.",
+    "stories_and_traits": "Xiangliu was very greedy, and all nine heads fed at the same time. Wherever he rested, the ground became a poisonous, bitter bog where neither people nor animals could live. In some versions the hero Yu the Great, who tamed the flood, defeats him; in others it is the goddess Nüwa. Even afterwards no grain would grow on the land until Yu shut the water in a pond.",
+    "today": "In old woodcuts the nine heads sit close together on one neck; in newer pictures each head has its own neck, like the Hydra. As late as 1983 an orally told version of the legend was written down in Sichuan province.",
+    "think_about_it": "The legend tells of bitter water and spoiled soil. Which worries of people long ago might be hidden in this monster?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Xiangliu"
+  ],
+  "korrekturen": "Entwurf weitgehend richtig. Ergänzt: Nicht in allen Fassungen besiegt Yu der Große Xiangliu, in manchen ist es Nüwa; im Shanhaijing heißt das Wesen Xiangyao. Das »giftige Blut« wurde ohne Einzelheiten umschrieben.",
+  "fsk": 12,
+  "fsk_grund": "Giftiges Ungeheuer, das Land verdirbt und im Mythos besiegt wird (ohne Einzelheiten erzählt).",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": { "de": "Wessen Diener war Xiangliu?", "en": "Whose servant was Xiangliu?" },
+    "antworten": {
+     "de": ["Des Wassergottes Gonggong", "Des Helden Yu des Großen", "Der Göttin Nüwa"],
+     "en": ["The water god Gonggong", "The hero Yu the Great", "The goddess Nüwa"]
+    }
+   },
+   {
+    "frage": { "de": "Wie heißt das Wesen im »Buch der Berge und Meere«?", "en": "What is the being called in the »Classic of Mountains and Seas«?" },
+    "antworten": {
+     "de": ["Xiangyao", "Gonggong", "Hydra"],
+     "en": ["Xiangyao", "Gonggong", "Hydra"]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Hinter dem Schilf ist das Wasser so bitter geworden, dass dort nicht einmal mehr Frösche leben.",
+   "en": "Behind the reeds the water has turned so bitter that not even frogs live there any more."
+  },
+  "gruss": {
+   "de": "Neun Köpfe, neun Mäuler, neunmal Hunger. Was suchst du in meinem Sumpf?",
+   "en": "Nine heads, nine mouths, nine times the hunger. What are you looking for in my swamp?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "ma-tr-i": {
+  "name": { "de": "Ma Trơi", "en": "Ma Trơi" },
+  "hintergrund": {
+   "de": "Schwache, flackernde Lichter, die in Vietnam nachts über Gräbern und Feldern gesehen werden.",
+   "en": "Faint, flickering lights seen at night over graves and fields in Vietnam."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ma Trơi ist das vietnamesische Wort für Irrlicht. Gemeint sind schwache, bläulich flackernde Lichter, die nachts vor allem bei Friedhöfen zu sehen sein sollen.",
+    "origin_and_history": "Irrlichter kennt man in vielen Ländern, und überall erzählen die Menschen etwas anderes darüber. In Vietnam sieht man sie nach dem Volksglauben vor allem auf dem Land und in den Bergen: über Gräbern, leeren Feldern und alten Schlachtfeldern.",
+    "stories_and_traits": "Viele Menschen glauben, die Lichter seien ruhelose Seelen, etwa von Soldaten, die nie richtig begraben wurden. Es heißt, sie scheuten das Licht und zeigten sich deshalb nur nachts. Die Flämmchen gelten als harmlos, scheinen aber manchmal Menschen zu verfolgen.",
+    "today": "Heute erklärt man die Lichter naturwissenschaftlich: Im Boden entstehen phosphorhaltige Gase, die sich an der Luft von selbst entzünden. Wer erschrocken wegrennt, zieht Luft hinter sich her, und das Flämmchen folgt diesem Luftzug.",
+    "think_about_it": "Wer wegrennt, wird vom Licht »verfolgt«. Wie verändert eine natürliche Erklärung eine unheimliche Geschichte?"
+   },
+   "en": {
+    "summary": "Ma Trơi is the Vietnamese word for will-o'-the-wisp. It means faint, bluish, flickering lights said to be seen at night, mostly near graveyards.",
+    "origin_and_history": "Will-o'-the-wisps are known in many countries, and people everywhere tell different things about them. In Vietnam, folk belief places them mainly in the countryside and the mountains: over graves, empty fields and old battlefields.",
+    "stories_and_traits": "Many people believe the lights are restless souls, for example of soldiers who were never properly buried. They are said to shy away from light and so appear only at night. The little flames count as harmless, but sometimes seem to chase people.",
+    "today": "Today the lights are explained by science: gases containing phosphorus form in the ground and catch fire by themselves when they meet the air. Anyone who runs away in fright pulls air along behind them, and the little flame follows that draught.",
+    "think_about_it": "If you run away, the light »chases« you. How does a natural explanation change a spooky story?"
+   }
+  },
+  "quellen": [
+   "https://vi.wikipedia.org/wiki/Ma_trơi"
+  ],
+  "korrekturen": "Entwurf bestätigt (Lichter über Feldern und Gräbern, ruhelose Tote). Die gelesene vietnamesische Wikipedia-Seite erklärt die Lichter mit phosphorhaltigen Gasen (Phosphin, Diphosphin); »Sumpfgas« (Methan) und »Knochenleuchten« stehen dort nicht im Text und wurden weggelassen. Die Seite ist schwach belegt und nennt außer dem Glauben an Soldatenseelen kaum vietnamesische Sagen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Warum scheint das Licht einen Menschen zu verfolgen, der wegrennt?", "en": "Why does the light seem to chase a person who runs away?" },
+    "antworten": {
+     "de": ["Weil der Luftzug das Flämmchen mitzieht", "Weil es dem Geräusch der Schritte folgt", "Weil es von der Körperwärme angezogen wird"],
+     "en": ["Because the draught pulls the little flame along", "Because it follows the sound of footsteps", "Because it is drawn to body heat"]
+    }
+   },
+   {
+    "frage": { "de": "Wofür halten viele Menschen in Vietnam die Lichter?", "en": "What do many people in Vietnam believe the lights are?" },
+    "antworten": {
+     "de": ["Für ruhelose Seelen, etwa von Soldaten", "Für Laternen von Sumpfgeistern", "Für Sterne, die vom Himmel gefallen sind"],
+     "en": ["Restless souls, for example of soldiers", "Lanterns carried by swamp spirits", "Stars that have fallen from the sky"]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Nachts tanzt über dem Sumpf ein blaues Flämmchen, und wer davor wegläuft, dem läuft es hinterher.",
+   "en": "At night a little blue flame dances over the swamp, and if you run from it, it runs after you."
+  },
+  "gruss": {
+   "de": "Psst … hier drüben. Nein, hier. Siehst du mich flackern?",
+   "en": "Psst … over here. No, here. Can you see me flicker?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe keinen Mund und fresse doch. Gibst du mir Wasser, so sterbe ich. Was bin ich?",
+    "en": "I have no mouth, yet I eat. Give me water and I die. What am I?"
+   },
+   "antworten": {
+    "de": ["Das Feuer", "Der Wind", "Der Schatten"],
+    "en": ["Fire", "The wind", "A shadow"]
+   },
+   "geloest": {
+    "de": "Richtig … so hell denkt hier draußen selten jemand. Geh in Frieden.",
+    "en": "Correct … few think so brightly out here. Go in peace."
+   },
+   "falsch": {
+    "de": "Nein … und lauf mir nicht nach, sonst verirrst du dich.",
+    "en": "No … and do not follow me, or you will lose your way."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "bunyip": {
+  "name": { "de": "Bunyip", "en": "Bunyip" },
+  "hintergrund": {
+   "de": "Ein Wasserwesen aus Überlieferungen der Aborigines im Südosten Australiens. Es haust in Sümpfen und Wasserlöchern.",
+   "en": "A water being from Aboriginal traditions of south-eastern Australia. It lives in swamps and waterholes."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Bunyip ist ein Wasserwesen aus den Überlieferungen der Aborigines im Südosten Australiens. Er soll in Sümpfen, Bächen, Wasserlöchern und Billabongs (stillen Flussarmen) leben.",
+    "origin_and_history": "Das Wort stammt aus der Sprache der Wemba-Wemba oder der Wergaia im heutigen Bundesstaat Victoria. Es gibt mindestens neun verschiedene regionale Überlieferungen. Die Ngarrindjeri kennen den Wassergeist Mulyawonk, der Menschen bestraft, die mehr Fische nehmen, als ihnen zusteht. Europäische Siedler übernahmen das Wort; 1845 stand es wohl zum ersten Mal in einer Zeitung.",
+    "stories_and_traits": "Die Beschreibungen sind sehr unterschiedlich: Viele erinnern an eine Robbe oder einen schwimmenden Hund, andere an ein Tier mit langem Hals und kleinem Kopf. Der Bunyip gilt als scheu, ist nachts unterwegs und hat einen lauten, dröhnenden Ruf. Manche Geschichten warnen, er sei gefährlich für Menschen, die dem Wasser zu nahe kommen.",
+    "today": "Forschende vermuten hinter manchen Berichten Robben, die weit die Flüsse hinaufschwammen, oder die Rohrdommel, einen Vogel mit dröhnendem Ruf, der in Australien auch »Bunyip-Vogel« heißt. Ob Erinnerungen an ausgestorbene Riesenbeuteltiere mitspielen, ist nur eine Vermutung. Heute kommt der Bunyip in australischen Kinderbüchern vor, zum Beispiel in »The Bunyip of Berkeley's Creek« (1973).",
+    "think_about_it": "Der Mulyawonk bestraft, wer zu viele Fische nimmt. Was kann eine solche Geschichte über den Umgang mit der Natur lehren?"
+   },
+   "en": {
+    "summary": "The Bunyip is a water being from the traditions of Aboriginal peoples in south-eastern Australia. It is said to live in swamps, creeks, waterholes and billabongs (quiet river backwaters).",
+    "origin_and_history": "The word comes from the language of the Wemba-Wemba or the Wergaia in what is now the state of Victoria. There are at least nine different regional traditions. The Ngarrindjeri know the water spirit Mulyawonk, who punishes people who take more fish than their share. European settlers took over the word; in 1845 it probably appeared in a newspaper for the first time.",
+    "stories_and_traits": "The descriptions differ widely: many sound like a seal or a swimming dog, others like an animal with a long neck and a small head. The Bunyip is said to be shy, active at night and to have a loud, booming call. Some stories warn that it is dangerous for people who come too close to the water.",
+    "today": "Researchers suspect that some reports were seals that swam far up the rivers, or the bittern, a bird with a booming call that is also called the »bunyip bird« in Australia. Whether memories of extinct giant marsupials play a part is only a guess. Today the Bunyip appears in Australian children's books such as »The Bunyip of Berkeley's Creek« (1973).",
+    "think_about_it": "The Mulyawonk punishes those who take too many fish. What can a story like this teach about how to treat nature?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Bunyip"
+  ],
+  "korrekturen": "Entwurf bestätigt (Wort aus Wemba-Wemba oder Wergaia, sehr unterschiedliche Beschreibungen, Siedlerberichte im 19. Jahrhundert, Megafauna-These nur Vermutung). Ergänzt: Mulyawonk der Ngarrindjeri, Erklärungen durch Robben und Rohrdommel. Die Angabe, er fresse Menschen, wurde abgemildert. Begegnung von duel auf riddle geändert, weil der Bunyip zu heute gelebten Überlieferungen der Aborigines gehört. Gelesen wurde nur Wikipedia, keine Quelle aus den Gemeinschaften selbst; Einzelheiten unterscheiden sich je nach Gemeinschaft.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Wen bestraft der Wassergeist Mulyawonk der Ngarrindjeri?", "en": "Whom does Mulyawonk, the water spirit of the Ngarrindjeri, punish?" },
+    "antworten": {
+     "de": ["Menschen, die mehr Fische nehmen, als ihnen zusteht", "Menschen, die nachts am Ufer Feuer machen", "Menschen, die im Fluss ihre Wäsche waschen"],
+     "en": ["People who take more fish than their share", "People who light fires on the bank at night", "People who wash their clothes in the river"]
+    }
+   },
+   {
+    "frage": { "de": "Welcher Vogel heißt in Australien auch »Bunyip-Vogel«?", "en": "Which bird is also called the »bunyip bird« in Australia?" },
+    "antworten": {
+     "de": ["Die Rohrdommel", "Der Emu", "Der Kookaburra"],
+     "en": ["The bittern", "The emu", "The kookaburra"]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Aus dem Wasserloch dröhnt nachts ein Ruf, tiefer als von jedem Tier, das wir hier kennen.",
+   "en": "At night a call booms from the waterhole, deeper than that of any animal we know here."
+  },
+  "gruss": {
+   "de": "Wer kommt da so nah an mein Wasser? Nimm nicht mehr, als du brauchst.",
+   "en": "Who comes so close to my water? Take no more than you need."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr du davon wegnimmst, desto größer wird es. Was ist das?",
+    "en": "The more you take away from it, the bigger it gets. What is it?"
+   },
+   "antworten": {
+    "de": ["Ein Loch", "Ein Schatten", "Ein Berg"],
+    "en": ["A hole", "A shadow", "A mountain"]
+   },
+   "geloest": {
+    "de": "Richtig. Wer erst nachdenkt und dann handelt, darf an mein Wasser.",
+    "en": "Correct. Those who think before they act may come to my water."
+   },
+   "falsch": {
+    "de": "Falsch. Denk daran, wenn du das nächste Mal an einem Wasserloch stehst.",
+    "en": "Wrong. Think of it the next time you stand at a waterhole."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "ninki-nanka": {
+  "name": { "de": "Ninki Nanka", "en": "Ninki Nanka" },
+  "hintergrund": {
+   "de": "Ein drachenartiges Sumpfwesen aus Gambia in Westafrika. Wer es sieht, dem soll großes Unglück drohen.",
+   "en": "A dragon-like swamp creature from the Gambia in West Africa. Seeing it is said to bring great misfortune."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Ninki Nanka ist ein Sagenwesen aus Westafrika, besonders vom Unterlauf des Flusses Gambia. Er soll in sumpfigen Wäldern und Höhlen leben.",
+    "origin_and_history": "Die Geschichten gehören vor allem zum Volk der Mandinka. Schon 1906 schrieb ein britischer Kolonialbeamter in einem Bericht über das Wesen. Eine Autorin nannte es später den am meisten gefürchteten Geist am unteren Gambia.",
+    "stories_and_traits": "Wie er aussieht, erzählt jeder anders: wie eine riesige Schlange, wie ein Tier mit Krokodilkopf und Eselskörper oder wie ein neun Meter langes Wesen mit langem Hals, Pferdekopf und drei Hörnern. Seine Schuppen sollen wie Spiegel schimmern. Es heißt, schon sein Anblick bringe schwere Krankheit oder den Tod, deshalb mieden die Menschen manche Sümpfe und Bäche. Manche raten, einen Spiegel bei sich zu tragen, um seinen Blick abzulenken.",
+    "today": "2006 reiste eine Gruppe britischer »Drachenjäger« nach Gambia und sammelte Berichte; sie hörte vor allem Erzählungen aus zweiter Hand. Die senegalesische Band Touré Kunda hat ein Lied namens »Ninki Nanka« (1984), und das Wesen kommt in neuen Kinder- und Jugendbüchern vor.",
+    "think_about_it": "Die Angst vor dem Ninki Nanka hielt Menschen von gefährlichen Sümpfen fern. War die Geschichte also auch nützlich?"
+   },
+   "en": {
+    "summary": "The Ninki Nanka is a legendary creature from West Africa, especially from the lower reaches of the Gambia River. It is said to live in swampy forests and caves.",
+    "origin_and_history": "The stories belong mainly to the Mandinka people. As early as 1906 a British colonial official wrote about the creature in a report. A later author called it the most feared spirit on the lower Gambia.",
+    "stories_and_traits": "Everyone describes it differently: as a huge snake, as an animal with a crocodile's head and a donkey's body, or as a nine-metre creature with a long neck, a horse's head and three horns. Its scales are said to shimmer like mirrors. Merely seeing it is said to bring serious illness or death, so people kept away from certain swamps and creeks. Some advise carrying a mirror to turn its gaze aside.",
+    "today": "In 2006 a group of British »dragon hunters« travelled to the Gambia and collected reports; they mostly heard second-hand accounts. The Senegalese band Touré Kunda has a song called »Ninki Nanka« (1984), and the creature appears in recent books for children and young readers.",
+    "think_about_it": "Fear of the Ninki Nanka kept people away from dangerous swamps. So was the story useful, too?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Ninki_Nanka"
+  ],
+  "korrekturen": "Entwurf: »lang, gehörnt, schlangenartig« ist nur eine von mehreren Beschreibungen (auch Krokodilkopf mit Eselskörper oder langer Hals mit Pferdekopf und drei Hörnern). Belegt: Mandinka, unterer Gambia, Anblick bringt Krankheit oder Tod. Die Deutung, ältere Tabus um heilige Gewässer steckten dahinter, steht nicht in der Quelle und wurde weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": { "de": "Was soll man bei sich tragen, um den Blick des Ninki Nanka abzulenken?", "en": "What should you carry to turn the Ninki Nanka's gaze aside?" },
+    "antworten": {
+     "de": ["Einen Spiegel", "Eine Glocke", "Ein Bündel Kräuter"],
+     "en": ["A mirror", "A bell", "A bundle of herbs"]
+    }
+   },
+   {
+    "frage": { "de": "Zu welchem Volk gehören die Geschichten vom Ninki Nanka vor allem?", "en": "To which people do the Ninki Nanka stories mainly belong?" },
+    "antworten": {
+     "de": ["Zu den Mandinka", "Zu den Kaonde", "Zu den Zulu"],
+     "en": ["The Mandinka", "The Kaonde", "The Zulu"]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Sumpfwald soll etwas mit Schuppen wie Spiegel liegen – die Alten sagen, man dürfe es auf keinen Fall ansehen.",
+   "en": "They say something with scales like mirrors lies in the swamp forest – the elders say you must never look at it."
+  },
+  "gruss": {
+   "de": "Sieh mich nicht an, kleiner Mensch. Das hat noch niemandem Glück gebracht.",
+   "en": "Do not look at me, little human. It has never brought anyone luck."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "kongamato": {
+  "name": { "de": "Kongamato", "en": "Kongamato" },
+  "hintergrund": {
+   "de": "Ein fliegendes Wesen aus den Sümpfen Sambias, das Boote umwerfen soll. Sein Name heißt »Überwältiger der Boote«.",
+   "en": "A flying creature from Zambia's swamps said to tip over boats. Its name means »overwhelmer of boats«."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Kongamato ist ein fliegendes Wesen, von dem man in Sambia, Angola und im Kongo erzählt. Beweise, dass es ihn wirklich gibt, wurden nie gefunden.",
+    "origin_and_history": "Bekannt wurde er durch den Briten Frank Melland, der 1923 in seinem Buch »In Witch-Bound Africa« über die Jiundu-Sümpfe im Westen Sambias schrieb. Der Name bedeutet »Überwältiger der Boote«. Als Menschen vom Volk der Kaonde in einem Buch das Bild eines Flugsauriers sahen, sagten sie, so sehe der Kongamato aus.",
+    "stories_and_traits": "Er soll keine Federn haben, sondern glatte, meist rötliche Haut, einen Schnabel mit Zähnen und Flügel mit einer Spannweite von etwa 1,2 bis 2,1 Metern. Es heißt, er greife Boote auf dem Wasser an. Melland schrieb, niemand habe ihn je aus der Nähe gesehen und danach davon erzählen können.",
+    "today": "Fachleute halten den Kongamato für eine Verwechslung mit bekannten Tieren. Infrage kommen große Störche wie der Sattelstorch, die ihr Nest verteidigen, oder große Flughunde. Flugsaurier sind seit vielen Millionen Jahren ausgestorben.",
+    "think_about_it": "Die Menschen erkannten ihr Wesen in einem Bild wieder, das ein Fremder mitgebracht hatte. Wie kann ein solches Bild eine Antwort beeinflussen?"
+   },
+   "en": {
+    "summary": "The Kongamato is a flying creature told of in Zambia, Angola and the Congo. No proof that it really exists has ever been found.",
+    "origin_and_history": "It became known through the Briton Frank Melland, who wrote about the Jiundu swamps in western Zambia in his 1923 book »In Witch-Bound Africa«. The name means »overwhelmer of boats«. When people of the Kaonde saw a picture of a pterosaur in a book, they said that was what the Kongamato looked like.",
+    "stories_and_traits": "It is said to have no feathers but smooth, mostly reddish skin, a beak with teeth and wings spanning about 1.2 to 2.1 metres. It is said to attack boats on the water. Melland wrote that nobody had ever seen it up close and been able to tell the tale afterwards.",
+    "today": "Experts think the Kongamato is a mix-up with known animals. Possible candidates are large storks such as the saddle-billed stork defending their nests, or large fruit bats. Pterosaurs have been extinct for many millions of years.",
+    "think_about_it": "People recognised their creature in a picture that a stranger had brought along. How can such a picture influence an answer?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Kongamato"
+  ],
+  "korrekturen": "Entwurf bestätigt (Name, Region, Flugsaurier-Vergleich seit den 1920er-Jahren, keine wissenschaftlichen Belege). Ergänzt: Frank Melland 1923, Kaonde, Jiundu-Sümpfe, Störche und Flughunde als Erklärung.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": { "de": "Was bedeutet der Name »Kongamato«?", "en": "What does the name »Kongamato« mean?" },
+    "antworten": {
+     "de": ["Überwältiger der Boote", "Herr des Sumpfes", "Roter Flügel"],
+     "en": ["Overwhelmer of boats", "Lord of the swamp", "Red wing"]
+    }
+   },
+   {
+    "frage": { "de": "Welchen Vogel halten Fachleute für eine mögliche Erklärung?", "en": "Which bird do experts consider a possible explanation?" },
+    "antworten": {
+     "de": ["Den Sattelstorch", "Den Flamingo", "Den Strauß"],
+     "en": ["The saddle-billed stork", "The flamingo", "The ostrich"]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Die Fischer meiden den hinteren Sumpf, seit etwas Rotes ohne Federn dicht über ihre Boote hinweggefegt ist.",
+   "en": "The fishermen avoid the far swamp since something red and featherless swept low over their boats."
+  },
+  "gruss": {
+   "de": "Kraah! Das ist mein Sumpf. Hast du etwa ein Boot dabei?",
+   "en": "Kraah! This is my swamp. Have you brought a boat, by any chance?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "rougarou": {
+  "name": { "de": "Rougarou", "en": "Rougarou" },
+  "hintergrund": {
+   "de": "Ein Werwolf-Wesen aus den Sümpfen Louisianas. Mit ihm ermahnten Erwachsene Kinder, brav zu sein.",
+   "en": "A werewolf-like creature from Louisiana's swamps. Adults used it to warn children to behave."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Rougarou ist ein Gestaltwandler aus den Erzählungen der Cajuns und Kreolen im US-Bundesstaat Louisiana. Er ist halb Mensch, halb Tier und soll nachts durch die Sümpfe streifen.",
+    "origin_and_history": "Der Name ist eine Abwandlung des französischen »loup-garou«, Werwolf. Französischsprachige Siedler brachten die Sage nach Nordamerika, wo sie sich veränderte. Auch die Métis in Kanada erzählen vom Rougarou, und bei den Ojibwe heißt ein behaarter Waldmensch »Rugaru«.",
+    "stories_and_traits": "Meist hat er einen Menschenkörper und den Kopf eines Wolfs oder Hundes. Ältere warnten Kinder: Wer nicht hört oder zu spät heimkommt, den holt der Rougarou. Eine Fassung sagt, er jage Katholiken, die sich nicht an die Fastenregeln halten. Es heißt auch, er könne nur bis zwölf zählen – darum legt man dreizehn kleine Dinge vor die Tür, an denen er hängen bleibt.",
+    "today": "In der Stadt Houma gibt es vor Halloween das Rougarou Fest. Dort gilt er als Beschützer der Küste, und das Fest sammelt Geld für ein Zentrum, das über die bedrohten Sumpfgebiete aufklärt. Auch eine Achterbahn und mehrere Sportmannschaften tragen seinen Namen.",
+    "think_about_it": "Früher machte der Rougarou Kindern Angst, heute gilt er als Beschützer der Sümpfe. Wie kann aus einer Schreckgestalt ein Maskottchen werden?"
+   },
+   "en": {
+    "summary": "The Rougarou is a shape-shifter from the tales of the Cajuns and Creoles in the US state of Louisiana. It is half human, half beast and is said to roam the swamps at night.",
+    "origin_and_history": "The name is a variation of the French »loup-garou«, werewolf. French-speaking settlers brought the legend to North America, where it changed. The Métis in Canada also tell of the Rougarou, and among the Ojibwe a hairy man of the woods is called »Rugaru«.",
+    "stories_and_traits": "Usually it has a human body and the head of a wolf or dog. Elders warned children that the Rougarou would catch those who disobey or come home too late. One version says it hunts Catholics who do not keep the rules of Lent. It is also said that it can only count to twelve – so people put thirteen small things by the door, and it gets stuck counting them.",
+    "today": "In the town of Houma there is a Rougarou Fest before Halloween. There it counts as a protector of the coast, and the festival raises money for a centre that teaches about the threatened wetlands. A roller coaster and several sports teams are named after it as well.",
+    "think_about_it": "The Rougarou used to frighten children; today it counts as a protector of the swamps. How can a scary figure turn into a mascot?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Rougarou",
+   "https://64parishes.org/entry/rougarou"
+  ],
+  "korrekturen": "Entwurf: Die Fasten-Einzelheit (wer jahrelang die Fastenzeit nicht hält, wird selbst zum Rougarou) ist in der englischen Wikipedia als unbelegt markiert und steht bei 64 Parishes gar nicht. Belegt ist nur die Fassung, er jage Katholiken, die die Fastenregeln nicht halten, und dass Erzähler den Fluch mit vernachlässigten religiösen oder sozialen Pflichten verbinden; so steht es jetzt im Text. Die Regionszuordnung »north_america_indigenous« passt nur halb: Der Rougarou ist vor allem eine Cajun- und Kreolen-Sage französischer Herkunft, daneben gibt es ihn bei Métis und Ojibwe. Die Weitergabe des Fluchs durch Blut wurde weggelassen.",
+  "fsk": 12,
+  "fsk_grund": "Werwolf-Gestalt mit Fluch, als Kinderschreck erzählt.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": { "de": "Wie viele kleine Dinge legt man vor die Tür, um den Rougarou fernzuhalten?", "en": "How many small things do people put by the door to keep the Rougarou away?" },
+    "antworten": {
+     "de": ["Dreizehn", "Sieben", "Zwölf"],
+     "en": ["Thirteen", "Seven", "Twelve"]
+    }
+   },
+   {
+    "frage": { "de": "Als was gilt der Rougarou heute beim Fest in Houma?", "en": "What does the Rougarou count as today at the festival in Houma?" },
+    "antworten": {
+     "de": ["Als Beschützer der Küste", "Als König des Karnevals", "Als Schutzgeist der Fischer"],
+     "en": ["A protector of the coast", "The king of carnival", "A guardian spirit of fishermen"]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Leg dreizehn Bohnen vor deine Tür, sagt die alte Nachbarin, dann zählt er bis zum Morgen und kommt nicht herein.",
+   "en": "Put thirteen beans by your door, the old neighbour says, then he will count until morning and not come in."
+  },
+  "gruss": {
+   "de": "Grrr … eins, zwei, drei … halt still, ich zähle gerade!",
+   "en": "Grrr … one, two, three … hold still, I'm counting!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "skunk-ape": {
+  "name": { "de": "Skunk Ape", "en": "Skunk Ape" },
+  "hintergrund": {
+   "de": "Ein behaartes, übel riechendes Affenwesen, das in den Sümpfen Floridas gesehen worden sein soll.",
+   "en": "A hairy, foul-smelling ape-like creature said to have been seen in Florida's swamps."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Skunk Ape (»Stinktier-Affe«) ist ein affenähnliches Wesen, das in den Sümpfen Floridas leben soll. Seinen Namen hat er von seinem üblen Geruch. Beweise für ihn gibt es nicht.",
+    "origin_and_history": "Die Berichte kommen vor allem aus den Everglades und dem Schutzgebiet Big Cypress in Florida, einige auch aus Georgia und Alabama. Schon 1818 schrieb eine Zeitung von einem »menschengroßen Affen«, der Vorräte plünderte. Besonders viele Meldungen gab es in den 1970er-Jahren.",
+    "stories_and_traits": "Er soll auf zwei Beinen gehen, 1,5 bis 2,1 Meter groß sein und rotbraunes, fleckiges Fell haben. Damit wäre er kleiner als der Bigfoot aus dem Norden. 1977 wurde in Florida sogar ein Gesetz zu seinem Schutz vorgeschlagen, aber nicht beschlossen. Im Jahr 2000 bekam ein Sheriffbüro zwei Fotos ohne Absender, die ihn zeigen sollen.",
+    "today": "Die US-Nationalparkbehörde hält den Skunk Ape für einen Schwindel. Fachleute vermuten hinter manchen Sichtungen Schwarzbären; andere Berichte seien erfunden. In Florida ist er trotzdem ein beliebtes Maskottchen auf Schildern und in der Werbung.",
+    "think_about_it": "Zwei Fotos ohne Absender: Warum reicht das nicht als Beweis für ein unbekanntes Tier?"
+   },
+   "en": {
+    "summary": "The Skunk Ape is an ape-like creature said to live in Florida's swamps. It is named after its foul smell, like that of a skunk. There is no proof that it exists.",
+    "origin_and_history": "Reports come mainly from the Everglades and the Big Cypress preserve in Florida, a few also from Georgia and Alabama. As early as 1818 a newspaper wrote of a »man-sized monkey« raiding food stores. There were especially many reports in the 1970s.",
+    "stories_and_traits": "It is said to walk on two legs, stand 1.5 to 2.1 metres tall and have mottled reddish-brown hair. That would make it smaller than the Bigfoot of the north. In 1977 a law to protect it was even proposed in Florida, but it did not pass. In 2000 a sheriff's office received two anonymous photos said to show it.",
+    "today": "The US National Park Service considers the Skunk Ape a hoax. Experts suspect black bears behind some sightings; other reports are thought to be made up. In Florida it is still a popular mascot on signs and in advertising.",
+    "think_about_it": "Two photos with no sender: why is that not enough to prove an unknown animal exists?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Skunk_ape"
+  ],
+  "korrekturen": "Entwurf bestätigt. Ergänzt: Berichte auch aus Georgia und Alabama; die US-Nationalparkbehörde hält ihn für einen Schwindel, als Erklärung gelten unter anderem Schwarzbären.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Welches Tier steckt laut Fachleuten hinter manchen Sichtungen?", "en": "Which animal do experts suspect behind some sightings?" },
+    "antworten": {
+     "de": ["Ein Schwarzbär", "Ein Alligator", "Ein Waschbär"],
+     "en": ["A black bear", "An alligator", "A raccoon"]
+    }
+   },
+   {
+    "frage": { "de": "Was geschah 1977 in Florida?", "en": "What happened in Florida in 1977?" },
+    "antworten": {
+     "de": ["Ein Schutzgesetz für das Wesen wurde vorgeschlagen, aber nicht beschlossen", "Ein Skunk Ape wurde gefangen und wieder freigelassen", "Ein Museum für den Skunk Ape wurde eröffnet"],
+     "en": ["A law to protect the creature was proposed but did not pass", "A Skunk Ape was caught and released again", "A museum for the Skunk Ape was opened"]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Sumpfrand stinkt es seit Tagen fürchterlich, und im Schlamm sind Abdrücke von sehr großen Füßen.",
+   "en": "It has stunk terribly at the edge of the swamp for days, and there are prints of very large feet in the mud."
+  },
+  "gruss": {
+   "de": "Schnüff … du riechst aber komisch. Nach Seife.",
+   "en": "Sniff … you smell funny. Like soap."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr du davon machst, desto mehr lässt du hinter dir zurück. Was ist das?",
+    "en": "The more of them you take, the more you leave behind. What are they?"
+   },
+   "antworten": {
+    "de": ["Schritte", "Atemzüge", "Schatten"],
+    "en": ["Footsteps", "Breaths", "Shadows"]
+   },
+   "geloest": {
+    "de": "Hmpf. Stimmt. Du darfst weitergehen – halt dir ruhig die Nase zu.",
+    "en": "Hmph. True. You may go on – feel free to hold your nose."
+   },
+   "falsch": {
+    "de": "Falsch. Schau mal hinter dich in den Schlamm.",
+    "en": "Wrong. Take a look at the mud behind you."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "alraune": {
+  "name": { "de": "Alraune", "en": "Alraune" },
+  "hintergrund": {
+   "de": "Eine Wurzel in Menschengestalt, die als Glücksbringer galt. Ein Roman machte später eine geheimnisvolle Frau daraus.",
+   "en": "A human-shaped root once kept as a lucky charm. A later novel turned it into a mysterious woman."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Alraune ist das deutsche Wort für die Mandragora, eine Pflanze, deren gegabelte Wurzel wie ein kleiner Mensch aussehen kann. In Sagen wurde daraus ein Glücksmännchen, in einem Roman später eine geheimnisvolle junge Frau.",
+    "origin_and_history": "Das Wort kommt vom althochdeutschen »alrūna«. Im deutschen Volksglauben hieß die Wurzel auch Galgenmännlein, weil sie angeblich unter dem Galgen wuchs; schon um 1500 nannte ein Arzt das falsch. Weil die echte Pflanze in Deutschland nicht wächst, wurden oft Wurzeln der Zaunrübe als Alraunen verkauft.",
+    "stories_and_traits": "Ein Alraun im Haus sollte Glück und Reichtum bringen und vor bösem Zauber schützen. Es hieß, ein Geldstück, das man zu ihm legt, verdopple sich. 1911 schrieb Hanns Heinz Ewers den Roman »Alraune« über ein Mädchen, das aus dem Versuch eines Wissenschaftlers hervorgeht. Das düstere Buch fragt, ob Herkunft oder Erziehung einen Menschen prägt.",
+    "today": "Der Roman wurde mehrmals verfilmt, 1928 und 1930 mit Brigitte Helm, 1952 mit Hildegard Knef. Auch in »Harry Potter« kommen Alraunen vor. Die echte Pflanze ist giftig.",
+    "think_about_it": "Herkunft oder Erziehung: Was macht deiner Meinung nach einen Menschen zu dem, der er ist?"
+   },
+   "en": {
+    "summary": "Alraune is the German word for the mandrake, a plant whose forked root can look like a small person. In legends it became a lucky little root man, and later, in a novel, a mysterious young woman.",
+    "origin_and_history": "The word comes from Old High German »alrūna«. In German folk belief the root was also called Galgenmännlein, »little gallows man«, because it supposedly grew beneath the gallows; as early as 1500 a physician called that false. Because the real plant does not grow in Germany, bryony roots were often sold as Alraune.",
+    "stories_and_traits": "An Alraune root in the house was said to bring luck and wealth and to protect against evil magic. People said a coin laid beside it would double. In 1911 Hanns Heinz Ewers wrote the novel »Alraune« about a girl who is the result of a scientist's experiment. The dark book asks whether origin or upbringing shapes a person.",
+    "today": "The novel was filmed several times, in 1928 and 1930 with Brigitte Helm and in 1952 with Hildegard Knef. Mandrakes also appear in »Harry Potter«. The real plant is poisonous.",
+    "think_about_it": "Origin or upbringing: what do you think makes a person who they are?"
+   }
+  },
+  "quellen": [
+   "https://de.wikipedia.org/wiki/Alraune_(Kulturgeschichte)",
+   "https://en.wikipedia.org/wiki/Alraune",
+   "https://en.wikipedia.org/wiki/Mandrake"
+  ],
+  "korrekturen": "Entwurf weitgehend bestätigt. »Liebe oder Kinder« als Wirkung der Wurzel wurde weggelassen (nicht kindgerecht); belegt sind Glück, Reichtum, Geldverdoppeln und Schutz. Die Galgensage ist belegt, wurde aber schon um 1500 (Brunschwig) als falsch bezeichnet; ihre Einzelheiten wurden weggelassen. Dass Fantasy-Kunst Alraune als Pflanzenfrau zeigt, steht in den gelesenen Quellen nicht und wurde durch den belegten Harry-Potter-Hinweis ersetzt. Ergänzt: Wortherkunft, Fälschungen aus Zaunrübe, Verfilmungen 1930 und 1952.",
+  "fsk": 12,
+  "fsk_grund": "Galgensage und düsterer Roman, beides nur angedeutet.",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": { "de": "Was sollte mit einem Geldstück geschehen, das man zum Alraun legt?", "en": "What was said to happen to a coin laid beside the Alraune root?" },
+    "antworten": {
+     "de": ["Es verdoppelt sich", "Es wird zu Gold", "Es verschwindet über Nacht"],
+     "en": ["It doubles", "It turns to gold", "It vanishes overnight"]
+    }
+   },
+   {
+    "frage": { "de": "Welche Wurzel wurde in Deutschland oft als falsche Alraune verkauft?", "en": "Which root was often sold as a fake Alraune in Germany?" },
+    "antworten": {
+     "de": ["Die Wurzel der Zaunrübe", "Die Wurzel des Löwenzahns", "Die Wurzel der Eiche"],
+     "en": ["Bryony root", "Dandelion root", "Oak root"]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Jemand im Dorf hütet eine Wurzel, die wie ein kleines Männchen aussieht, und schwört, dass sie Glück ins Haus bringt.",
+   "en": "Someone in the village guards a root that looks like a little man and swears it brings luck to the house."
+  },
+  "gruss": {
+   "de": "Tritt leise auf, Mensch. Unter deinen Füßen hören Wurzeln zu.",
+   "en": "Tread softly, human. Roots are listening beneath your feet."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Erst weiß wie Schnee, dann grün wie Klee, dann rot wie Blut, schmeckt allen Kindern gut. Was ist das?",
+    "en": "First white as snow, then green as clover, then red as blood, and children love it all over. What is it?"
+   },
+   "antworten": {
+    "de": ["Die Kirsche", "Die Tomate", "Die Pflaume"],
+    "en": ["A cherry", "A tomato", "A plum"]
+   },
+   "geloest": {
+    "de": "Richtig geraten. Wer Pflanzen so gut kennt, dem bringe ich Glück.",
+    "en": "Well guessed. To those who know plants so well, I bring luck."
+   },
+   "falsch": {
+    "de": "Falsch. Du musst den Bäumen im Frühling besser zusehen.",
+    "en": "Wrong. You must watch the trees more closely in spring."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "muenze",
+   "bitte": {
+    "de": "Leg mir eine Münze hin, nur eine einzige. Man sagt, bei mir werden aus einer zwei.",
+    "en": "Lay a coin beside me, just one. They say that with me, one becomes two."
+   },
+   "dank": {
+    "de": "Danke. Sieh morgen wieder nach – vielleicht liegen dann zwei da.",
+    "en": "Thank you. Look again tomorrow – perhaps there will be two."
+   }
+  },
+  "gespraech": null
+ },
+ "mandrake": {
+  "name": { "de": "Mandragora", "en": "Mandrake" },
+  "hintergrund": {
+   "de": "Eine echte Giftpflanze, deren Wurzel wie ein Mensch aussieht. In Sagen schreit sie, wenn man sie aus der Erde zieht.",
+   "en": "A real poisonous plant with a human-shaped root. In legend it screams when pulled out of the ground."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Mandragora ist eine echte, giftige Pflanze. Ihre dicke Wurzel kann aussehen wie ein kleiner Mensch, und deshalb ranken sich viele Sagen um sie.",
+    "origin_and_history": "Die Pflanze wächst in Südeuropa, im Nahen Osten und in Nordafrika. Schon der griechische Arzt Dioskurides beschrieb, dass man Kranken vor einer Operation einen Trank aus Mandragora gab, damit sie schliefen. Im Mittelalter war sie eine der wichtigsten Heil- und Zauberpflanzen Europas.",
+    "stories_and_traits": "Es hieß, die Wurzel schreie, wenn man sie aus der Erde zieht, und der Schrei sei tödlich. Darum sollte man einen Hund an die Pflanze binden und ihn ziehen lassen. Den Hund erwähnt schon der antike Schriftsteller Josephus; den Schrei erzählte man erst im Mittelalter dazu. Aus der Wurzel machte man auch Amulette, die Glück bringen sollten.",
+    "today": "In »Harry Potter« kommen Alraunen vor, wie die Mandragora auf Deutsch auch heißt; dort verwandeln sie Verzauberte zurück. Die echte Pflanze enthält starke Gifte und darf auf keinen Fall gegessen werden.",
+    "think_about_it": "Wie kann die Form einer Pflanze beeinflussen, was Menschen ihr zutrauen?"
+   },
+   "en": {
+    "summary": "The mandrake is a real, poisonous plant. Its thick root can look like a little person, which is why many legends have grown around it.",
+    "origin_and_history": "The plant grows in southern Europe, the Middle East and North Africa. The Greek physician Dioscorides already described giving patients a mandrake drink before an operation to make them sleep. In the Middle Ages it was one of Europe's most important plants for medicine and magic.",
+    "stories_and_traits": "People said the root screamed when pulled from the ground and that the scream was deadly. So you were supposed to tie a dog to the plant and let the dog pull. The dog is already mentioned by the ancient writer Josephus; the scream was added to the story only in the Middle Ages. The root was also made into amulets that were meant to bring luck.",
+    "today": "Mandrakes appear in »Harry Potter«, where they turn enchanted people back to normal. The real plant contains strong poisons and must never be eaten.",
+    "think_about_it": "How can the shape of a plant influence what people believe it can do?"
+   }
+  },
+  "quellen": [
+   "https://www.fs.usda.gov/wildflowers/ethnobotany/Mind_and_Spirit/mandrake.shtml",
+   "https://en.wikipedia.org/wiki/Mandrake",
+   "https://de.wikipedia.org/wiki/Alraune_(Kulturgeschichte)"
+  ],
+  "korrekturen": "Entwurf bestätigt. Ergänzt: Der Hund steht schon bei Josephus, der tödliche Schrei ist eine spätere mittelalterliche Zutat. Der Harry-Potter-Hinweis ist über die deutsche Wikipedia (Alraune, Kulturgeschichte) belegt, nicht über die USDA-Seite. Deutscher Name »Mandragora« statt »Alraune«, damit das Wesen nicht mit dem Eintrag »alraune« verwechselt wird.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Welches Tier sollte die Wurzel der Sage nach aus der Erde ziehen?", "en": "According to legend, which animal was supposed to pull the root out of the ground?" },
+    "antworten": {
+     "de": ["Ein Hund", "Ein Esel", "Ein Schwein"],
+     "en": ["A dog", "A donkey", "A pig"]
+    }
+   },
+   {
+    "frage": { "de": "Wozu nutzten Ärzte der Antike die Mandragora?", "en": "What did ancient physicians use the mandrake for?" },
+    "antworten": {
+     "de": ["Als Schlaftrunk vor Operationen", "Als Mittel gegen Haarausfall", "Als Farbe zum Färben von Stoffen"],
+     "en": ["As a sleeping drink before operations", "As a remedy for hair loss", "As a dye for colouring cloth"]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Moor wächst ein Kraut, bei dem sich die Leute die Ohren zuhalten, bevor sie es ausgraben.",
+   "en": "A herb grows on the moor, and people cover their ears before they dig it up."
+  },
+  "gruss": {
+   "de": "Psst! Nicht ziehen! Ich schlafe hier unten.",
+   "en": "Psst! Don't pull! I'm sleeping down here."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich lebe unter der Erde, habe viele Augen und kann doch nicht sehen. Was bin ich?",
+    "en": "I live under the ground and have many eyes, yet I cannot see. What am I?"
+   },
+   "antworten": {
+    "de": ["Eine Kartoffel", "Ein Maulwurf", "Ein Regenwurm"],
+    "en": ["A potato", "A mole", "An earthworm"]
+   },
+   "geloest": {
+    "de": "Mmmh … richtig. Und jetzt lass mich bitte in der Erde, ja?",
+    "en": "Mmmh … correct. Now please leave me in the ground, will you?"
+   },
+   "falsch": {
+    "de": "Nein. Aber zieh bloß nicht an mir, sonst schreie ich!",
+    "en": "No. But don't you dare pull me, or I'll scream!"
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "cumacanga": {
+  "name": { "de": "Cumacanga", "en": "Cumacanga" },
+  "hintergrund": {
+   "de": "Ein leuchtender Kopf aus brasilianischen Sagen, der in Freitagnächten als Feuerkugel durch die Luft fliegt.",
+   "en": "A glowing head from Brazilian folk tales that flies through the air as a ball of fire on Friday nights."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Cumacanga ist ein leuchtender Kopf aus der brasilianischen Volkserzählung, der nachts wie eine Feuerkugel durch die Luft fliegt.",
+    "origin_and_history": "Man erzählt von ihr im Bundesstaat Pará; in Maranhão heißt dasselbe Wesen Curacanga. Woher der Name genau kommt, ist unsicher. Er enthält aber das Wort »akanga«, das in der Tupi-Sprache »Kopf« bedeutet.",
+    "stories_and_traits": "Die Cumacanga ist immer eine Frau. In der Freitagnacht bleibt ihr Körper zu Hause, während ihr Kopf allein als Feuerkugel umherfliegt. Eine Überlieferung sagt, die siebte Tochter einer Familie werde zur Cumacanga. Das lasse sich verhindern, wenn die älteste Schwester Patin der jüngsten wird.",
+    "today": "Leuchtende Köpfe kommen in vielen Mythen vor, oft zusammen mit Feuer, Verzauberung oder verborgenem Gold. Die Kaxinawá im Bundesstaat Acre erzählen zum Beispiel, der Mond sei ein Kopf, der in den Himmel gestiegen ist.",
+    "think_about_it": "Die Sage kennt einen Weg, die jüngste Schwester zu schützen. Was sagt das darüber, wie Familien füreinander sorgen?"
+   },
+   "en": {
+    "summary": "The Cumacanga is a glowing head from Brazilian folklore that flies through the night air like a ball of fire.",
+    "origin_and_history": "It is told of in the state of Pará; in Maranhão the same being is called Curacanga. Where exactly the name comes from is uncertain. It does contain the word »akanga«, which means »head« in the Tupi language.",
+    "stories_and_traits": "The Cumacanga is always a woman. On Friday night her body stays at home while her head flies about alone as a ball of fire. One tradition says the seventh daughter of a family becomes a Cumacanga. This can be prevented if the eldest sister becomes godmother to the youngest.",
+    "today": "Glowing heads appear in many myths, often together with fire, enchantment or hidden gold. The Kaxinawá in the state of Acre, for example, tell that the Moon is a head that rose into the sky.",
+    "think_about_it": "The legend knows a way to protect the youngest sister. What does that say about how families look after each other?"
+   }
+  },
+  "quellen": [
+   "https://pt.wikipedia.org/wiki/Cumacanga"
+  ],
+  "korrekturen": "Entwurf bestätigt (Pará, Curacanga in Maranhão, Freitagnacht, siebte Tochter, Patenschaft der ältesten Schwester). Die zweite Herkunft laut Quelle (Geliebte eines Priesters) wurde als nicht kindgerecht weggelassen. Die Verwandtschaft mit der »Cabeça Satânica« ließ sich beim Lesen der Seite nicht bestätigen und wurde gestrichen; ergänzt wurden das Tupi-Wort »akanga« und die Mondsage der Kaxinawá.",
+  "fsk": 12,
+  "fsk_grund": "Gruselmotiv: Ein Kopf löst sich vom Körper und fliegt umher.",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Was bedeutet das Tupi-Wort »akanga«, das im Namen steckt?", "en": "What does the Tupi word »akanga« in the name mean?" },
+    "antworten": {
+     "de": ["Kopf", "Feuer", "Nacht"],
+     "en": ["Head", "Fire", "Night"]
+    }
+   },
+   {
+    "frage": { "de": "Wie lässt sich laut der Sage verhindern, dass die siebte Tochter zur Cumacanga wird?", "en": "According to the legend, how can the seventh daughter be kept from becoming a Cumacanga?" },
+    "antworten": {
+     "de": ["Die älteste Schwester wird ihre Patin", "Sie bekommt eine geweihte Kerze geschenkt", "Sie bleibt freitags im Haus"],
+     "en": ["The eldest sister becomes her godmother", "She is given a blessed candle", "She stays indoors on Fridays"]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Freitags fliegt eine Feuerkugel über den Sumpf, und die Leute sagen, es sei die jüngste von sieben Schwestern.",
+   "en": "On Fridays a ball of fire flies over the swamp, and people say it is the youngest of seven sisters."
+  },
+  "gruss": {
+   "de": "Hab keine Angst vor meinem Licht. Es ist Freitagnacht, da muss ich fliegen.",
+   "en": "Do not be afraid of my light. It is Friday night, and so I must fly."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Eine Mutter hat sieben Töchter, und jede Tochter hat einen Bruder. Wie viele Kinder hat die Mutter?",
+    "en": "A mother has seven daughters, and each daughter has one brother. How many children does the mother have?"
+   },
+   "antworten": {
+    "de": ["Acht", "Vierzehn", "Sieben"],
+    "en": ["Eight", "Fourteen", "Seven"]
+   },
+   "geloest": {
+    "de": "Richtig gezählt! Du hast einen hellen Kopf – fast so hell wie meiner.",
+    "en": "Well counted! You have a bright head – almost as bright as mine."
+   },
+   "falsch": {
+    "de": "Falsch. Zähl noch einmal nach: Alle Schwestern teilen sich denselben Bruder.",
+    "en": "Wrong. Count again: all the sisters share the same brother."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ }
+}

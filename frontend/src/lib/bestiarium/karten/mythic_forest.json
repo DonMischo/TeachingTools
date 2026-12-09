@@ -13,7 +13,7 @@
   "TTT....*****...RR.....T.*.RR...FF...RR.TTTTT",
   "TT......O.O...*.........T.................TT",
   "TT.T*..........T.TO*O........RR...RR......TT",
-  "TTT......,...T...*****...T...RR...RR......*T",
+  "TTT......,...T...*****...T...RR...RR......*,",
   "TT.......,......O*****O.................*..T",
   "TT.......,.......*****...T......,........TTT",
   "TTT......,........O.O...T.......,....*T*.*TT",
@@ -33,7 +33,7 @@
   "TTTT...T..T.RR*.T..T..*...T.....RR...*.**TTT",
   "TTTTT...T..*..T..T......TTTT.*T*TTTT....TTTT",
   "TTTTT*TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...TTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT,TTTTTT"
  ],
  "gebiete": {
   "fairy_mounds": [
@@ -170,5 +170,34 @@
   2,
   15
  ],
- "bild": "/bestiarium/karten/mythic_forest.png"
+ "bild": "/bestiarium/karten/mythic_forest.png",
+ "stein": [
+  3,
+  12
+ ],
+ "ausgaenge": [
+  {
+   "p": [
+    43,
+    11
+   ],
+   "ziel": "forest",
+   "an": [
+    1,
+    30
+   ]
+  },
+  {
+   "p": [
+    37,
+    31
+   ],
+   "ziel": "dark_forest",
+   "an": [
+    29,
+    1
+   ]
+  }
+ ],
+ "tueren": []
 }

@@ -1,0 +1,396 @@
+{
+  "p-ca": {
+    "frage": {
+      "de": "Ein Springer über Gräben, ein Schneider im Korn, ein strammer kleiner Kerl mit zwei ledernen Hörnern. Wer ist das?",
+      "en": "A leaper of ditches, a cutter of corn, a tight little fellow with two leather horns. Who is it?"
+    },
+    "antworten": {
+      "de": [
+        "Ein Hase",
+        "Ein Ziegenbock",
+        "Ein Grashüpfer"
+      ],
+      "en": [
+        "A hare",
+        "A billy goat",
+        "A grasshopper"
+      ]
+    },
+    "geloest": {
+      "de": "Schlau! In dieser Gestalt laufe ich auch gern herum. Steig ruhig auf.",
+      "en": "Clever! I like to run about in that shape myself. Go on, climb up."
+    },
+    "falsch": {
+      "de": "Falsch! Dafür drehen wir noch eine Runde durch die Nacht.",
+      "en": "Wrong! For that, we shall take another turn through the night."
+    },
+    "herkunft": {
+      "de": "Irisches Volksrätsel aus der Schools’ Collection (Grafschaft Mayo)",
+      "en": "Irish folk riddle from the Schools’ Collection (County Mayo)"
+    },
+    "quelle": "https://www.duchas.ie/en/cbes/4428079/4375871/4450141"
+  },
+  "meluz-na": {
+    "frage": {
+      "de": "Ich stehe auf dem Dach und habe einen langen Hals. Ich atme Rauch aus, und wenn der Wind in mich fährt, heule ich. Was bin ich?",
+      "en": "I stand on the roof and have a long neck. I breathe out smoke, and when the wind rushes into me, I howl. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Der Schornstein",
+        "Der Wetterhahn",
+        "Der Drache"
+      ],
+      "en": [
+        "The chimney",
+        "The weathercock",
+        "The dragon"
+      ]
+    },
+    "geloest": {
+      "de": "Huuuh … richtig. Durch ihn singe ich am liebsten. Heute Nacht singe ich leiser.",
+      "en": "Whoooo … right. That is where I like best to sing. Tonight I shall sing more softly."
+    },
+    "falsch": {
+      "de": "Huuuh … nein. Horch noch einmal, wenn es dunkel wird.",
+      "en": "Whoooo … no. Listen once more when it grows dark."
+    }
+  },
+  "banshee": {
+    "frage": {
+      "de": "Rate, rate, was ist das: über dem Kopf und unter dem Hut?",
+      "en": "Riddle me, riddle me, what is that: over the head and under the hat?"
+    },
+    "antworten": {
+      "de": [
+        "Das Haar",
+        "Die Stirn",
+        "Ein Gedanke"
+      ],
+      "en": [
+        "The hair",
+        "The forehead",
+        "A thought"
+      ]
+    },
+    "geloest": {
+      "de": "Ja, das Haar. Ich kämme meines jede Nacht. Fürchte dich nicht.",
+      "en": "Yes, the hair. I comb mine every night. Do not be afraid."
+    },
+    "falsch": {
+      "de": "Nein. Sei nicht traurig, versuch es noch einmal.",
+      "en": "No. Do not be sad; try again."
+    },
+    "herkunft": {
+      "de": "Irisches Volksrätsel aus der Schools’ Collection (Grafschaft Donegal)",
+      "en": "Irish folk riddle from the Schools’ Collection (County Donegal)"
+    },
+    "quelle": "https://duchas.ie/en/cbes/4428298/4392853/4476086"
+  },
+  "cat-s-th": {
+    "frage": {
+      "de": "Hast du mich, möchtest du mich teilen. Teilst du mich, hast du mich nicht mehr. Was bin ich?",
+      "en": "If you have me, you want to share me. If you share me, you no longer have me. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Ein Geheimnis",
+        "Ein Stück Kuchen",
+        "Ein Witz"
+      ],
+      "en": [
+        "A secret",
+        "A piece of cake",
+        "A joke"
+      ]
+    },
+    "geloest": {
+      "de": "Miau. Richtig. Und meines behältst du für dich, nicht wahr?",
+      "en": "Meow. Right. And you will keep mine to yourself, will you not?"
+    },
+    "falsch": {
+      "de": "Falsch. Und was du gesehen hast, vergisst du am besten gleich mit.",
+      "en": "Wrong. And you had best forget what you saw as well."
+    }
+  },
+  "c-s-th": {
+    "frage": {
+      "de": "Erst siehst du meinen Bruder aufblitzen, dann hörst du mich grollen. Zähl die Sekunden dazwischen, und du weißt, wie nah ich bin. Wer bin ich?",
+      "en": "First you see my brother flash, then you hear me growl. Count the seconds in between and you know how close I am. Who am I?"
+    },
+    "antworten": {
+      "de": [
+        "Der Donner",
+        "Der Wolf",
+        "Der Sturmwind"
+      ],
+      "en": [
+        "Thunder",
+        "The wolf",
+        "The gale"
+      ]
+    },
+    "geloest": {
+      "de": "Richtig. Der ist fast so laut wie ich. Geh in Frieden, heute belle ich nicht weiter.",
+      "en": "Right. It is almost as loud as I am. Go in peace; I will bark no more today."
+    },
+    "falsch": {
+      "de": "Wuff. … Das war das zweite Bellen. Rate schnell noch einmal.",
+      "en": "Woof. … That was the second bark. Guess again, quickly."
+    }
+  },
+  "pwca": {
+    "frage": {
+      "de": "Ich laufe von Dorf zu Dorf und rühre mich doch nicht vom Fleck. Wer mir folgt, kommt an. Wer mich verlässt, verirrt sich leicht. Was bin ich?",
+      "en": "I run from village to village, yet I never move from the spot. Follow me and you arrive. Leave me and you easily get lost. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Der Weg",
+        "Der Bach",
+        "Der Wind"
+      ],
+      "en": [
+        "The path",
+        "The stream",
+        "The wind"
+      ]
+    },
+    "geloest": {
+      "de": "Hihi, richtig! Dafür leuchte ich dir heute ausnahmsweise den richtigen.",
+      "en": "Hee hee, right! For that, just this once, my lantern will show you the right one."
+    },
+    "falsch": {
+      "de": "Hihi, falsch! Folge nur meiner Laterne …",
+      "en": "Hee hee, wrong! Just follow my lantern …"
+    }
+  },
+  "pixie": {
+    "frage": {
+      "de": "Dreißig weiße Pferde auf einem roten Hügel: Mal stampfen sie, mal kauen sie, mal stehen sie still. Was ist das?",
+      "en": "Thirty white horses upon a red hill: now they tramp, now they champ, now they stand still. What are they?"
+    },
+    "antworten": {
+      "de": [
+        "Die Zähne",
+        "Die Wolken im Abendrot",
+        "Die Schafe auf der Heide"
+      ],
+      "en": [
+        "The teeth",
+        "The clouds at sunset",
+        "The sheep on the heath"
+      ]
+    },
+    "geloest": {
+      "de": "Hihi, erraten! Wir reiten zwar lieber echte Ponys, aber du hast Biss.",
+      "en": "Hee hee, you got it! We would rather ride real ponies, but you have bite."
+    },
+    "falsch": {
+      "de": "Falsch, falsch! Dreh deinen Mantel um und versuch es noch einmal.",
+      "en": "Wrong, wrong! Turn your coat inside out and try again."
+    },
+    "herkunft": {
+      "de": "Überlieferter englischer Rätselreim, gesammelt von James Orchard Halliwell (»The Nursery Rhymes of England«)",
+      "en": "Traditional English riddle rhyme, collected by James Orchard Halliwell (\"The Nursery Rhymes of England\")"
+    },
+    "quelle": "https://www.gutenberg.org/files/32415/32415-h/32415-h.htm"
+  },
+  "behemoth": {
+    "frage": {
+      "de": "Vom Fresser kam etwas zu essen, vom Starken kam etwas Süßes. Was ist gemeint?",
+      "en": "Out of the eater came something to eat, and out of the strong came something sweet. What is meant?"
+    },
+    "antworten": {
+      "de": [
+        "Honig aus einem Löwen",
+        "Wasser aus einem Felsen",
+        "Brot aus einem Ofen"
+      ],
+      "en": [
+        "Honey out of a lion",
+        "Water out of a rock",
+        "Bread out of an oven"
+      ]
+    },
+    "geloest": {
+      "de": "Hrrm. Richtig. Bienen hatten in einem toten Löwen ihr Nest gebaut. So wird es von Simson erzählt.",
+      "en": "Hrrm. Right. Bees had built their nest in a dead lion. So it is told of Samson."
+    },
+    "falsch": {
+      "de": "Hrrm. Nein, Kleines. Kau noch ein wenig darauf herum, so wie ich auf meinem Gras.",
+      "en": "Hrrm. No, little one. Chew on it a little longer, as I do on my grass."
+    },
+    "herkunft": {
+      "de": "Simsons Rätsel aus der Bibel (Buch der Richter 14,14)",
+      "en": "Samson’s riddle from the Bible (Book of Judges 14:14)"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Samson%27s_riddle"
+  },
+  "ma-tr-i": {
+    "frage": {
+      "de": "Nur so groß wie ein Mandarinenkern, und am Hinterteil trägt es eine Perle. Welches Tier ist das?",
+      "en": "Only as big as a tangerine seed, and at its tail end it carries a pearl. What creature is it?"
+    },
+    "antworten": {
+      "de": [
+        "Das Glühwürmchen",
+        "Die Schnecke",
+        "Die Biene"
+      ],
+      "en": [
+        "The firefly",
+        "The snail",
+        "The bee"
+      ]
+    },
+    "geloest": {
+      "de": "Richtig … so hell denkt hier draußen selten jemand. Es flackert wie ich, nur freundlicher.",
+      "en": "Right … few out here think so brightly. It flickers as I do, only more kindly."
+    },
+    "falsch": {
+      "de": "Nein … und lauf mir nicht nach, sonst verirrst du dich.",
+      "en": "No … and do not run after me, or you will lose your way."
+    },
+    "herkunft": {
+      "de": "Rätsel aus Vietnam (câu đố)",
+      "en": "Riddle from Vietnam (câu đố)"
+    },
+    "quelle": "https://quantrimang.com/cau-do-ve-con-vat-171091"
+  },
+  "bunyip": {
+    "frage": {
+      "de": "Alle Tiere kommen zu mir, um zu trinken. Ich selbst trinke nur Regen und fließe nirgendwohin. In der Dürre schrumpfe ich zu Schlamm. Was bin ich?",
+      "en": "All the animals come to me to drink. I myself drink only rain, and I flow nowhere. In a drought I shrink to mud. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Ein Wasserloch",
+        "Ein Fluss",
+        "Eine Wolke"
+      ],
+      "en": [
+        "A waterhole",
+        "A river",
+        "A cloud"
+      ]
+    },
+    "geloest": {
+      "de": "Richtig. Wer erst nachdenkt und nur nimmt, was er braucht, darf an mein Wasser.",
+      "en": "Right. Whoever thinks first and takes only what they need may come to my water."
+    },
+    "falsch": {
+      "de": "Falsch. Bleib vom Ufer weg, bis du es weißt.",
+      "en": "Wrong. Stay back from the bank until you know."
+    }
+  },
+  "skunk-ape": {
+    "frage": {
+      "de": "Du siehst mich nicht und hörst mich nicht, und doch bemerkst du mich sofort. Ich komme vor meinem Besitzer an und bleibe, wenn er längst gegangen ist. Was bin ich?",
+      "en": "You cannot see me or hear me, yet you notice me at once. I arrive before my owner and linger long after he has gone. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Ein Geruch",
+        "Ein Schatten",
+        "Ein Fußabdruck"
+      ],
+      "en": [
+        "A smell",
+        "A shadow",
+        "A footprint"
+      ]
+    },
+    "geloest": {
+      "de": "Schnüff. Stimmt. Meiner ist besonders gut. Du darfst weitergehen, halt dir ruhig die Nase zu.",
+      "en": "Sniff. Correct. Mine is especially good. You may go on; hold your nose if you like."
+    },
+    "falsch": {
+      "de": "Hmpf. Falsch. Denk noch mal nach, Seifenmensch.",
+      "en": "Hmpf. Wrong. Think again, soap person."
+    }
+  },
+  "alraune": {
+    "frage": {
+      "de": "Ich wachse in der Erde und trage sieben Häute. Ich beiße alle Leute, und wer mich auszieht, muss weinen. Was bin ich?",
+      "en": "I grow in the earth and wear seven skins. I bite everyone, and whoever undresses me must weep. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Eine Zwiebel",
+        "Eine Kartoffel",
+        "Eine Brennnessel"
+      ],
+      "en": [
+        "An onion",
+        "A potato",
+        "A stinging nettle"
+      ]
+    },
+    "geloest": {
+      "de": "Richtig geraten. Wer Wurzeln und Knollen so gut kennt, dem bringe ich Glück.",
+      "en": "Rightly guessed. To those who know roots and bulbs so well, I bring luck."
+    },
+    "falsch": {
+      "de": "Falsch. Tritt leise auf und denk noch einmal nach.",
+      "en": "Wrong. Tread softly and think again."
+    }
+  },
+  "mandrake": {
+    "frage": {
+      "de": "Ich trinke ohne Mund und halte fest ohne Hände. Je höher mein Baum wächst, desto tiefer grabe ich. Was bin ich?",
+      "en": "I drink without a mouth and hold on without hands. The higher my tree grows, the deeper I dig. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Die Wurzel",
+        "Der Maulwurf",
+        "Der Regenwurm"
+      ],
+      "en": [
+        "The root",
+        "The mole",
+        "The earthworm"
+      ]
+    },
+    "geloest": {
+      "de": "Mmmh … richtig. Und jetzt lass mich bitte weiterschlafen, ja?",
+      "en": "Mmmh … right. And now please let me go back to sleep, will you?"
+    },
+    "falsch": {
+      "de": "Nein. Aber zieh bloß nicht an mir, sonst schreie ich!",
+      "en": "No. But do not pull on me, or I will scream!"
+    }
+  },
+  "cumacanga": {
+    "frage": {
+      "de": "Es fällt im Stehen und läuft im Liegen. Was ist das?",
+      "en": "It falls standing up and runs lying down. What is it?"
+    },
+    "antworten": {
+      "de": [
+        "Der Regen",
+        "Ein Baum",
+        "Eine Sternschnuppe"
+      ],
+      "en": [
+        "The rain",
+        "A tree",
+        "A shooting star"
+      ]
+    },
+    "geloest": {
+      "de": "Richtig! Du hast einen hellen Kopf. Bei Regen bleibe sogar ich lieber zu Hause.",
+      "en": "Right! You have a bright head. When it rains, even I prefer to stay at home."
+    },
+    "falsch": {
+      "de": "Falsch. Die Nacht ist noch lang, rate noch einmal.",
+      "en": "Wrong. The night is still long; guess again."
+    },
+    "herkunft": {
+      "de": "Brasilianisches Volksrätsel (adivinha)",
+      "en": "Brazilian folk riddle (adivinha)"
+    },
+    "quelle": "https://www.todamateria.com.br/adivinhas/"
+  }
+}

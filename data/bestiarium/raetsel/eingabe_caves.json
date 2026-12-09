@@ -1,0 +1,758 @@
+[
+ {
+  "id": "berggeist",
+  "name": {
+   "de": "Berggeist",
+   "en": "Berggeist"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 5,
+   "mag": 6,
+   "int": 6,
+   "elu": 6,
+   "soc": 4
+  },
+  "hintergrund": {
+   "de": "Ein Geist der Bergwerke, der das Erz hütet. Fleißige und Ehrliche belohnt er, Habgierige bestraft er.",
+   "en": "A spirit of the mines who guards the ore. He rewards honest, hard workers and punishes the greedy."
+  },
+  "summary": "Berggeist, “mountain spirit”, is a general name for spirits said to live in mines and mountains. They were also called Bergmännlein (little mine men) or Bergmönch (mine monk).",
+  "traits": "The Berggeist often appears as a little old man in hooded miner's clothing, sometimes as a giant monk. He shows miners new veins of ore, rewards hard work and honesty, and punishes greed and broken promises. Miners are said to have left him food and a mine lamp. Anyone who laughed at him or insulted him could expect bad luck in the tunnel.",
+  "gruss": {
+   "de": "Wer klopft da an meinem Berg? Wer ehrlich schürft, hat von mir nichts zu fürchten.",
+   "en": "Who is knocking at my mountain? Those who dig honestly have nothing to fear from me."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr man von mir wegnimmt, desto größer werde ich. Was bin ich?",
+    "en": "The more you take away from me, the bigger I get. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Loch",
+     "Ein Berg",
+     "Ein Schatz"
+    ],
+    "en": [
+     "A hole",
+     "A mountain",
+     "A treasure"
+    ]
+   },
+   "geloest": {
+    "de": "Recht so! Du denkst wie ein Bergmann.",
+    "en": "Well done! You think like a miner."
+   },
+   "falsch": {
+    "de": "Falsch. Denk an den Stollen: Je mehr man herausholt, desto größer wird das Loch.",
+    "en": "Wrong. Think of the tunnel: the more you dig out, the bigger the hole gets."
+   }
+  }
+ },
+ {
+  "id": "laurin",
+  "name": {
+   "de": "Laurin",
+   "en": "Laurin"
+  },
+  "kultur": "Europe",
+  "klasse": "folk",
+  "sterne": 3,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 4,
+   "mag": 7,
+   "int": 8,
+   "elu": 6,
+   "soc": 4
+  },
+  "hintergrund": {
+   "de": "Zwergenkönig aus Südtirol mit Tarnkappe und Zaubergürtel. Sein Rosengarten erklärt in der Sage das Alpenglühen.",
+   "en": "Dwarf king of South Tyrol with a cloak of invisibility and a magic belt. His rose garden explains the alpenglow."
+  },
+  "summary": "Laurin is a dwarf king from the legends of South Tyrol. He owns a rose garden in the Dolomite mountains.",
+  "traits": "Laurin's rose garden is fenced only by a thread, and whoever breaks it must fight the king. Laurin has a cloak that makes him invisible and a belt with the strength of twelve men; even so, Dietrich von Bern defeats him. In the folk legend Laurin then curses his garden: nobody shall see it by day or by night. He forgot the twilight, and that is why the mountains glow red at sunrise and sunset.",
+  "gruss": {
+   "de": "Halt! Wer den Faden um meine Rosen zerreißt, bekommt es mit mir zu tun.",
+   "en": "Stop! Whoever breaks the thread around my roses will have to deal with me."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Fünf Brüder sind zur gleichen Zeit geboren. Zwei tragen einen Bart, zwei haben keinen, und der fünfte hat nur einen halben. Wer sind sie?",
+    "en": "Five brothers are born at the same time. Two have beards, two have none, and the fifth has only half a beard. Who are they?"
+   },
+   "antworten": {
+    "de": [
+     "Die fünf grünen Kelchblätter einer Rose",
+     "Die fünf Finger einer Hand",
+     "Die fünf Zacken eines Sterns"
+    ],
+    "en": [
+     "The five green sepals of a rose",
+     "The five fingers of a hand",
+     "The five points of a star"
+    ]
+   },
+   "geloest": {
+    "de": "Du kennst die Rose gut. Du darfst meinen Garten ansehen.",
+    "en": "You know the rose well. You may look at my garden."
+   },
+   "falsch": {
+    "de": "Nein. Schau dir die fünf grünen Blättchen unter einer Rosenblüte einmal genau an.",
+    "en": "No. Take a close look at the five little green leaves under a rose bloom."
+   }
+  }
+ },
+ {
+  "id": "skarbnik",
+  "name": {
+   "de": "Skarbnik",
+   "en": "Skarbnik"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 5,
+   "mag": 6,
+   "int": 6,
+   "elu": 6,
+   "soc": 4
+  },
+  "hintergrund": {
+   "de": "Bergwerksgeist aus Polen und Schlesien. Als alter Bergmann mit Lampe hütet er Schätze und warnt vor Gefahr.",
+   "en": "Mine spirit from Poland and Silesia. As an old miner with a lamp he guards treasure and warns of danger."
+  },
+  "summary": "The Skarbnik is a spirit that, in Slavic folk belief, lives underground, above all in mines. He guards the riches of the earth and buried treasure.",
+  "traits": "He mostly shows himself as an old, bearded miner with a lamp. But he can also appear as a mouse, frog, horse or dog, or stay invisible; then only a tapping is heard. He is friendly to most miners and warns them of cave-ins, water and fire. He is strict with those who are lazy, careless or stingy, or who swear.",
+  "gruss": {
+   "de": "Sei gegrüßt, Kumpel. Ich sehe genau, wer hier unten sorgfältig arbeitet.",
+   "en": "Greetings, mate. I can see exactly who works carefully down here."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Schwarz holt man mich aus der Erde, rot glühe ich im Ofen, grau bleibe ich am Ende zurück. Was bin ich?",
+    "en": "Black I am taken from the earth, red I glow in the stove, grey I am left at the end. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Die Kohle",
+     "Das Gold",
+     "Der Rauch"
+    ],
+    "en": [
+     "Coal",
+     "Gold",
+     "Smoke"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Du kennst, was die Erde hergibt. Geh mit Glück.",
+    "en": "Correct. You know what the earth gives. Go with good luck."
+   },
+   "falsch": {
+    "de": "Nein. Es ist die Kohle: schwarz im Berg, rot im Feuer, grau als Asche.",
+    "en": "No. It is coal: black in the mountain, red in the fire, grey as ash."
+   }
+  }
+ },
+ {
+  "id": "cyclope",
+  "name": {
+   "de": "Kyklopen",
+   "en": "Cyclopes"
+  },
+  "kultur": "Europe",
+  "klasse": "folk",
+  "sterne": 1,
+  "gesinnung": -2,
+  "werte": {
+   "phy": 9,
+   "mag": 2,
+   "int": 3,
+   "elu": 1,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Einäugige Riesen der Griechen: bei Hesiod Schmiede für Zeus' Donnerkeil, bei Homer wilde Hirten wie Polyphem.",
+   "en": "One-eyed giants of the Greeks: in Hesiod smiths of Zeus's thunderbolt, in Homer wild shepherds like Polyphemus."
+  },
+  "summary": "A Cyclops is a giant with a single round eye in the middle of the forehead. The name means “round-eye”; the plural is Cyclopes.",
+  "traits": "The best-known Cyclops is Polyphemus, a son of Poseidon. He shuts Odysseus and his companions in his cave. Odysseus claims his name is “Nobody” and blinds the sleeping giant. When Polyphemus shouts that “Nobody” has hurt him, no one comes to help, and the men escape tied beneath the sheep.",
+  "gruss": {
+   "de": "Wer da? Mein eines Auge sieht dich ganz genau!",
+   "en": "Who goes there? My one eye sees you very well!"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Füttere mich, und ich lebe. Gib mir zu trinken, und ich sterbe. Was bin ich?",
+    "en": "Feed me and I live. Give me a drink and I die. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Das Feuer",
+     "Der Wind",
+     "Der Schatten"
+    ],
+    "en": [
+     "Fire",
+     "The wind",
+     "A shadow"
+    ]
+   },
+   "geloest": {
+    "de": "Ha! Richtig. Ohne Feuer gibt es keine Schmiede.",
+    "en": "Ha! Correct. Without fire there is no forge."
+   },
+   "falsch": {
+    "de": "Falsch! Es ist das Feuer in meiner Schmiede: Holz hält es am Leben, Wasser löscht es.",
+    "en": "Wrong! It is the fire in my forge: wood keeps it alive, water puts it out."
+   }
+  }
+ },
+ {
+  "id": "dvergar",
+  "name": {
+   "de": "Dvergar",
+   "en": "Dvergar"
+  },
+  "kultur": "Europe",
+  "klasse": "folk",
+  "sterne": 3,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 6,
+   "mag": 6,
+   "int": 8,
+   "elu": 5,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Die Zwerge der nordischen Mythen. Sie wohnen in Felsen und schmiedeten die Schätze der Götter, auch Thors Hammer.",
+   "en": "The dwarfs of Norse myth. They live in rocks and forged the treasures of the gods, including Thor's hammer."
+  },
+  "summary": "Dvergar is the Old Norse word for dwarfs. In Norse myth they are skilful smiths who live in rocks and stones.",
+  "traits": "The brothers Brokkr and Sindri forged Thor's hammer Mjölnir, the gold ring Draupnir and a golden boar. The sons of Ivaldi made Odin's spear Gungnir, the ship Skidbladnir and golden hair for the goddess Sif. The dwarf Alvíss turned to stone because Thor kept him busy with questions until the sun rose.",
+  "gruss": {
+   "de": "Du störst mich am Amboss. Löse mein Rätsel, dann höre ich dir zu.",
+   "en": "You are disturbing me at the anvil. Solve my riddle and I will listen to you."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Wer es macht, der sagt es nicht. Wer es nimmt, der kennt es nicht. Wer es kennt, der nimmt es nicht. Was ist es?",
+    "en": "Whoever makes it does not tell. Whoever takes it does not know. Whoever knows it does not take it. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Falschgeld",
+     "Ein Geschenk",
+     "Ein Geheimnis"
+    ],
+    "en": [
+     "Fake money",
+     "A present",
+     "A secret"
+    ]
+   },
+   "geloest": {
+    "de": "Gut gedacht! Du erkennst echtes Gold, wenn du es siehst.",
+    "en": "Well thought! You know real gold when you see it."
+   },
+   "falsch": {
+    "de": "Falsch. An deinem Verstand muss noch geschmiedet werden.",
+    "en": "Wrong. Your wits still need some work at the forge."
+   }
+  }
+ },
+ {
+  "id": "dwarf",
+  "name": {
+   "de": "Zwerg",
+   "en": "Dwarf"
+  },
+  "kultur": "Europe",
+  "klasse": "folk",
+  "sterne": 2,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 6,
+   "mag": 4,
+   "int": 7,
+   "elu": 5,
+   "soc": 4
+  },
+  "hintergrund": {
+   "de": "Meisterschmiede im Berg, die Thors Hammer schufen. Die bärtigen Bergmännlein mit Zipfelmütze stammen aus späteren Sagen.",
+   "en": "Master smiths in the mountain who made Thor's hammer. The bearded little miners with pointed caps come from later tales."
+  },
+  "summary": "Dwarfs are skilful beings from the legends of the Germanic and Norse peoples. They mostly live under mountains or in caves and count as master smiths.",
+  "traits": "Dwarfs forged Thor's hammer Mjölnir and other treasures of the gods. In German legends they are mostly old, bearded little men with pointed caps who help in the mine or in the house. They can be generous, but they take revenge when someone insults them or is stingy. With a cap of invisibility they can make themselves unseen.",
+  "gruss": {
+   "de": "Glück auf! Was suchst du in meinem Stollen?",
+   "en": "Glück auf! That is how miners say hello. What are you looking for in my tunnel?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr man davon wegnimmt, desto größer wird es. Was ist das?",
+    "en": "The more you take away from it, the bigger it gets. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Loch",
+     "Ein Schatten",
+     "Ein Berg"
+    ],
+    "en": [
+     "A hole",
+     "A shadow",
+     "A mountain"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Du denkst wie ein Bergmann.",
+    "en": "Right! You think like a miner."
+   },
+   "falsch": {
+    "de": "Falsch. Grab noch einmal tiefer in deinem Kopf.",
+    "en": "Wrong. Dig a little deeper in your head."
+   }
+  }
+ },
+ {
+  "id": "ifrit",
+  "name": {
+   "de": "Ifrit / Marid",
+   "en": "Ifrit / Marid"
+  },
+  "kultur": "Middle East",
+  "klasse": "shadow",
+  "sterne": 3,
+  "gesinnung": -3,
+  "werte": {
+   "phy": 8,
+   "mag": 8,
+   "int": 7,
+   "elu": 5,
+   "soc": 4
+  },
+  "hintergrund": {
+   "de": "Mächtige Wesen unter den Dschinn, mit Rauch und Feuer verbunden. In den Geschichten überlistet sie oft ein kluger Mensch.",
+   "en": "Powerful beings among the jinn, linked with smoke and fire. In the tales a clever human often outwits them."
+  },
+  "summary": "Ifrit and marid are names for especially powerful beings among the jinn in Arabic and Islamic tradition. They are linked with smoke, fire and the underworld.",
+  "traits": "In folk tales ifrits are mostly dangerous and cunning, but they do not count as evil through and through, and their power is always less than God's. Marids count as defiant but are easier to trick. In the tale of the Fisherman and the Jinni from the Thousand and One Nights, a fisherman frees a spirit from a sealed jar and lures it back inside with a trick.",
+  "gruss": {
+   "de": "Ich bin aus Rauch und Feuer. Zeig mir, ob dein Verstand so hell brennt wie ich.",
+   "en": "I am made of smoke and fire. Show me whether your mind burns as brightly as I do."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich lebe nicht und wachse doch. Ich habe keine Lunge und brauche doch Luft. Ich habe keinen Mund, und doch löscht mich das Wasser aus. Was bin ich?",
+    "en": "I am not alive, yet I grow. I have no lungs, yet I need air. I have no mouth, yet water puts me out. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Das Feuer",
+     "Eine Wolke",
+     "Der Rost"
+    ],
+    "en": [
+     "Fire",
+     "A cloud",
+     "Rust"
+    ]
+   },
+   "geloest": {
+    "de": "Du hast mich erkannt. Kluge Menschen lasse ich in Frieden ziehen.",
+    "en": "You have recognised me. I let clever people go in peace."
+   },
+   "falsch": {
+    "de": "Nein. Denk an das, was vor dir flackert, und versuch es noch einmal.",
+    "en": "No. Think of what is flickering in front of you and try again."
+   }
+  }
+ },
+ {
+  "id": "oni",
+  "name": {
+   "de": "Oni",
+   "en": "Oni"
+  },
+  "kultur": "East Asia",
+  "klasse": "shadow",
+  "sterne": 2,
+  "gesinnung": -3,
+  "werte": {
+   "phy": 9,
+   "mag": 5,
+   "int": 4,
+   "elu": 4,
+   "soc": 4
+  },
+  "hintergrund": {
+   "de": "Gehörnte Riesen aus Japan mit Eisenkeule. Beim Setsubun-Fest vertreibt man sie mit Bohnen; manche gelten als Beschützer.",
+   "en": "Horned ogres from Japan with iron clubs. At Setsubun people drive them out with beans; some count as protectors."
+  },
+  "summary": "Oni are horned, ogre-like beings from the folk tales of Japan. They are said to live in caves and deep in the mountains and are known for their enormous strength.",
+  "traits": "Oni often have red or blue skin, horns and large teeth. They wear a loincloth of tiger skin and carry an iron club. At the Setsubun festival in February people throw roasted soybeans and shout: 'Oni wa soto! Fuku wa uchi!' – 'Oni out! Good luck in!' There are friendly oni too: roof tiles with oni faces are meant to protect houses from bad luck.",
+  "gruss": {
+   "de": "Hoho! Du hast doch hoffentlich keine Bohnen in der Tasche?",
+   "en": "Ho ho! I hope you have no beans in your pocket?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich rede ohne Mund und höre ohne Ohren. Ich wohne in den Bergen und antworte nur, wenn du rufst. Wer bin ich?",
+    "en": "I speak without a mouth and hear without ears. I live in the mountains and answer only when you call. Who am I?"
+   },
+   "antworten": {
+    "de": [
+     "Das Echo",
+     "Der Schatten",
+     "Der Bergbach"
+    ],
+    "en": [
+     "The echo",
+     "The shadow",
+     "The mountain stream"
+    ]
+   },
+   "geloest": {
+    "de": "Hoho, richtig! Du hast gute Ohren für die Berge.",
+    "en": "Ho ho, right! You have good ears for the mountains."
+   },
+   "falsch": {
+    "de": "Falsch! Ruf einmal laut in die Höhle hinein, dann weißt du es.",
+    "en": "Wrong! Shout loudly into the cave once, then you will know."
+   }
+  }
+ },
+ {
+  "id": "bulgasari",
+  "name": {
+   "de": "Bulgasari",
+   "en": "Bulgasari"
+  },
+  "kultur": "East Asia",
+  "klasse": "beast",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 8,
+   "mag": 3,
+   "int": 1,
+   "elu": 4,
+   "soc": 0
+  },
+  "hintergrund": {
+   "de": "Ein Ungeheuer aus Korea, das Metall frisst und dabei immer größer wird. Der Sage nach begann es als Figur aus Reiskörnern.",
+   "en": "A monster from Korea that eats metal and keeps growing. Legend says it began as a small figure made of rice grains."
+  },
+  "summary": "The Bulgasari is a monster from Korean legend that eats metal. The more it eats, the bigger it grows.",
+  "traits": "It is said that a monk on the run shaped a small figure from grains of rice and fed it needles. It grew and grew and in the end even ate the soldiers' weapons. The creature is described with a bear's body, an elephant's trunk, a rhinoceros's eyes, a tiger's claws and a bull's tail. How the story ends is told in different ways.",
+  "gruss": {
+   "de": "Knirsch, knack ... hast du etwas aus Eisen dabei?",
+   "en": "Crunch, crack ... have you got anything made of iron?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe einen Kopf, aber keine Augen und keinen Mund. Man schlägt mich, und ich beklage mich nie. Was bin ich?",
+    "en": "I have a head but no eyes and no mouth. People hit me, and I never complain. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Nagel",
+     "Ein Schlüssel",
+     "Eine Glocke"
+    ],
+    "en": [
+     "A nail",
+     "A key",
+     "A bell"
+    ]
+   },
+   "geloest": {
+    "de": "Ein Nagel, richtig! Die schmecken mir am besten. Geh nur weiter.",
+    "en": "A nail, that's right! Those are my favourite. Go on, then."
+   },
+   "falsch": {
+    "de": "Nein. Ein Nagel wäre es gewesen. Mmh, Nägel.",
+    "en": "No. It would have been a nail. Mmm, nails."
+   }
+  }
+ },
+ {
+  "id": "camazotz",
+  "name": {
+   "de": "Camazotz",
+   "en": "Camazotz"
+  },
+  "kultur": "Americas",
+  "klasse": "beast",
+  "sterne": 2,
+  "gesinnung": -5,
+  "werte": {
+   "phy": 8,
+   "mag": 6,
+   "int": 4,
+   "elu": 6,
+   "soc": 0
+  },
+  "hintergrund": {
+   "de": "Die »Todesfledermaus« aus dem Popol Vuh der K'iche'-Maya. Im Haus der Fledermäuse stellt sie die Heldenzwillinge auf die Probe.",
+   "en": "The 'death bat' of the K'iche' Maya Popol Vuh. In the House of Bats it puts the Hero Twins to the test."
+  },
+  "summary": "Camazotz is a bat spirit from the Popol Vuh, an old narrative of the K'iche' Maya. Its name means 'death bat'.",
+  "traits": "The Hero Twins Hunahpu and Xbalanque have to pass several tests in Xibalba. They spend one night in the House of Bats and hide inside their blowguns. When Hunahpu looks out to see whether it is getting light, Camazotz makes him lose his head. His brother replaces it with a squash, wins the real head back with a trick during the ballgame, and in the end the twins defeat the lords of the underworld.",
+  "gruss": {
+   "de": "In meinem Haus ist jede Nacht eine Prüfung. Bist du bereit für deine?",
+   "en": "In my house every night is a test. Are you ready for yours?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Bei Tag folge ich dir auf Schritt und Tritt. In meinem dunklen Haus aber findest du mich nicht mehr. Was bin ich?",
+    "en": "By day I follow your every step. But in my dark house you cannot find me any more. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Schatten",
+     "Dein Echo",
+     "Der Wind"
+    ],
+    "en": [
+     "Your shadow",
+     "Your echo",
+     "The wind"
+    ]
+   },
+   "geloest": {
+    "de": "Dein Schatten, ja. Du denkst nach, bevor du den Kopf hinausstreckst. Geh.",
+    "en": "Your shadow, yes. You think before you stick your head out. Go."
+   },
+   "falsch": {
+    "de": "Nein. Es ist dein Schatten. Im Dunkeln lässt er dich allein.",
+    "en": "No. It is your shadow. In the dark it leaves you alone."
+   }
+  }
+ },
+ {
+  "id": "supay",
+  "name": {
+   "de": "Supay",
+   "en": "Supay"
+  },
+  "kultur": "Americas",
+  "klasse": "shadow",
+  "sterne": 2,
+  "gesinnung": -2,
+  "werte": {
+   "phy": 5,
+   "mag": 7,
+   "int": 6,
+   "elu": 5,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Geist der Unterwelt in den Anden, später mit dem Teufel gleichgesetzt. Bergleute in Bolivien nennen ihn »Tío« und bitten um Schutz.",
+   "en": "Andean spirit of the underworld, later equated with the devil. Miners in Bolivia call him 'Tío' and ask him for protection."
+  },
+  "summary": "In the Andes, Supay is a spirit of the underworld. In the mines of Bolivia the miners call him 'Tío', which means uncle.",
+  "traits": "Supay was seen as the lord of Uku Pacha, the world below the earth, and is linked with shadow, night and the dead. In the mines, for example in the Cerro Rico near Potosí, there are figures of the Tío with horns and big eyes. The miners bring him gifts and ask for protection, because he counts as the owner of everything that lies underground. It is said that he can protect but can also send misfortune.",
+  "gruss": {
+   "de": "Hier unten gehört alles mir, das Erz und die Dunkelheit. Nenn mich Tío.",
+   "en": "Down here everything is mine, the ore and the dark. Call me Tío."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr man von mir wegnimmt, desto größer werde ich. Was bin ich?",
+    "en": "The more you take away from me, the bigger I get. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Loch",
+     "Ein Berg",
+     "Ein Schatten"
+    ],
+    "en": [
+     "A hole",
+     "A mountain",
+     "A shadow"
+    ]
+   },
+   "geloest": {
+    "de": "Ein Loch, richtig. Du verstehst etwas vom Berg. Geh in Frieden durch meine Stollen.",
+    "en": "A hole, correct. You understand the mountain. Go through my tunnels in peace."
+   },
+   "falsch": {
+    "de": "Falsch. Es ist das Loch. Jeder Bergmann weiß das.",
+    "en": "Wrong. It is a hole. Every miner knows that."
+   }
+  }
+ },
+ {
+  "id": "dark-elf",
+  "name": {
+   "de": "Dunkelelf",
+   "en": "Dark Elf"
+  },
+  "kultur": "Europe",
+  "klasse": "folk",
+  "sterne": 3,
+  "gesinnung": -2,
+  "werte": {
+   "phy": 5,
+   "mag": 6,
+   "int": 7,
+   "elu": 7,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Die nordischen Quellen nennen Dunkelelfen nur kurz. Ihr Reich aus Höhlenstädten stammt aus modernen Spielen und Romanen.",
+   "en": "Norse sources mention dark elves only briefly. Their realm of cave cities comes from modern games and novels."
+  },
+  "summary": "Dark elves are elves linked with darkness and the world below the earth. The name comes from Norse mythology, the image we know today almost entirely from modern fantasy.",
+  "traits": "The old texts tell us nothing more about dark elves. From 1977 on, the game Dungeons & Dragons introduced the drow: elves who live in cave cities in the 'Underdark', a huge network of tunnels below the surface. The word drow comes from 'trow', a sprite in the folklore of the Orkney and Shetland islands. The drow Drizzt Do'Urden from R. A. Salvatore's novels became famous; he turns away from the evil in his people.",
+  "gruss": {
+   "de": "Du hast dich weit unter die Erde gewagt. Ob ich Freund oder Feind bin, hängt auch von dir ab.",
+   "en": "You have come a long way below the earth. Whether I am friend or foe depends on you as well."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich spreche ohne Mund und höre ohne Ohren. Ich habe keinen Körper, doch dein Ruf weckt mich in jeder Höhle. Was bin ich?",
+    "en": "I speak without a mouth and hear without ears. I have no body, but your call wakes me in every cave. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Das Echo",
+     "Der Wind",
+     "Der Schatten"
+    ],
+    "en": [
+     "An echo",
+     "The wind",
+     "A shadow"
+    ]
+   },
+   "geloest": {
+    "de": "Das Echo. Du hörst gut zu, das schätzen wir hier unten. Du darfst weitergehen.",
+    "en": "An echo. You listen well, and we value that down here. You may go on."
+   },
+   "falsch": {
+    "de": "Nein, es ist das Echo. Ruf einmal in den Gang, dann hörst du die Antwort.",
+    "en": "No, it is an echo. Call into the tunnel once and you will hear the answer."
+   }
+  }
+ },
+ {
+  "id": "enenra",
+  "name": {
+   "de": "Enenra",
+   "en": "Enenra"
+  },
+  "kultur": "East Asia",
+  "klasse": "wild",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 0,
+   "mag": 3,
+   "int": 2,
+   "elu": 9,
+   "soc": 1
+  },
+  "hintergrund": {
+   "de": "Ein japanischer Yōkai aus Rauch. In den Schwaden eines Feuers sollen Gesichter erscheinen und wieder verschwinden.",
+   "en": "A Japanese yōkai made of smoke. Faces are said to appear and vanish again in the drifting smoke of a fire."
+  },
+  "summary": "Enenra is a Japanese yōkai made of smoke. Human-like faces are said to appear and vanish again in the drifting smoke of a fire.",
+  "traits": "Enenra rises from fires, for example from the bonfires in which farmers burn what is left after the harvest. The smoke drifts in the wind as delicately as silk. It is said that only calm people with a pure heart can see Enenra.",
+  "gruss": {
+   "de": "Fffhh ... du siehst mich? Dann hast du wohl ein ruhiges Herz.",
+   "en": "Fffhh ... you can see me? Then you must have a calm heart."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Gibst du mir zu essen, lebe ich. Gibst du mir zu trinken, sterbe ich. Was bin ich?",
+    "en": "Feed me and I live. Give me a drink and I die. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Das Feuer",
+     "Eine Blume",
+     "Der Schnee"
+    ],
+    "en": [
+     "Fire",
+     "A flower",
+     "Snow"
+    ]
+   },
+   "geloest": {
+    "de": "Das Feuer, ja. Ohne Feuer gäbe es mich nicht. Geh nur, ich wehe dir aus dem Weg.",
+    "en": "Fire, yes. Without fire there would be no me. Go on, I will drift out of your way."
+   },
+   "falsch": {
+    "de": "Nein, es ist das Feuer. Sieh ihm einmal in Ruhe zu, dann siehst du auch mich.",
+    "en": "No, it is fire. Watch it calmly for a while and you will see me too."
+   }
+  }
+ },
+ {
+  "id": "kalku",
+  "name": {
+   "de": "Kalku",
+   "en": "Kalku"
+  },
+  "kultur": "Americas",
+  "klasse": "folk",
+  "sterne": 3,
+  "gesinnung": -4,
+  "werte": {
+   "phy": 3,
+   "mag": 7,
+   "int": 7,
+   "elu": 6,
+   "soc": 5
+  },
+  "hintergrund": {
+   "de": "In der Überlieferung der Mapuche jemand, der mit schädlicher Magie arbeitet. Gegenstück zur heilenden Machi.",
+   "en": "In Mapuche tradition, someone who works harmful magic. The counterpart of the healing machi."
+  },
+  "summary": "In the tradition of the Mapuche of Chile and Argentina, a kalku is a sorcerer or sorceress who works with harmful powers.",
+  "traits": "It is said that a kalku works with wekufe, harmful spirits. Its servants include the Anchimayen and the Chonchon; the Chonchon counts as the magical form of an especially powerful kalku. The role is usually inherited. But a machi can also become a kalku by ignoring the admapu, the rules of the Mapuche.",
+  "gruss": {
+   "de": "Du suchst mich? Die meisten gehen mir lieber aus dem Weg.",
+   "en": "You are looking for me? Most people would rather keep out of my way."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Es gehört dir ganz allein, und doch benutzen es andere viel öfter als du. Was ist es?",
+    "en": "It belongs to you alone, and yet others use it far more often than you do. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Name",
+     "Dein Schatten",
+     "Dein Spiegelbild"
+    ],
+    "en": [
+     "Your name",
+     "Your shadow",
+     "Your reflection"
+    ]
+   },
+   "geloest": {
+    "de": "Dein Name, so ist es. Du bist klüger, als ich dachte. Geh, und behalte ihn gut.",
+    "en": "Your name, quite so. You are cleverer than I thought. Go, and keep it safe."
+   },
+   "falsch": {
+    "de": "Nein. Es ist dein Name. Denk darüber nach, wem du ihn nennst.",
+    "en": "No. It is your name. Think about who you give it to."
+   }
+  }
+ }
+]

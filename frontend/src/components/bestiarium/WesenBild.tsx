@@ -1,12 +1,17 @@
 "use client";
 /**
- * Bild eines Wesens: animierter Pixel-Bogen aus der Ruhe-Safari (Zeile 0 »ruhig«, auf Wunsch Zeile 2 »Aktion«)
- * oder, solange es noch keinen gibt, eine Schattenfigur mit dem Klassenzeichen.
+ * Bild eines Wesens: animierter Pixel-Bogen aus der Ruhe-Safari (Zeile 0 »ruhig«, auf Wunsch Zeile 2 »Aktion«),
+ * sonst ein durchgesehenes Kartenbild (public/bestiarium/wesen/<id>.webp, Kennung in lib/bestiarium/bilder.json)
+ * oder, solange es noch keines gibt, eine Schattenfigur mit dem Klassenzeichen.
  * `schatten` zeigt nur den Umriss (Gerücht).
  */
 import { Sprite } from "@/components/challenge/pixel/Sprite";
 import { KLASSEN, type Karte } from "@/lib/bestiarium/daten";
 import { bildOrt, kreaturBild, KREATUR_SEITE, ZEILEN_MS } from "@/lib/pixel/kreaturen";
+import BILDER from "@/lib/bestiarium/bilder.json";
+
+/** Wesen mit durchgesehenem Kartenbild (scripts/bestiarium/wesen_bilder.py; erst nach der Durchsicht eintragen) */
+const MIT_BILD = new Set(BILDER as string[]);
 
 export function WesenBild({ karte, groesse = 96, zeile = 0, schatten = false, spiegeln = false }: {
   karte: Karte; groesse?: number; zeile?: number; schatten?: boolean; spiegeln?: boolean;
@@ -22,6 +27,13 @@ export function WesenBild({ karte, groesse = 96, zeile = 0, schatten = false, sp
     );
   }
   const k = KLASSEN[karte.klasse];
+  if (MIT_BILD.has(karte.id)) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={`/bestiarium/wesen/${karte.id}.webp`} alt="" width={groesse} height={groesse} loading="lazy" draggable={false}
+        className="inline-block rounded-xl object-cover" style={{ width: groesse, height: groesse, filter, transform: spiegeln ? "scaleX(-1)" : undefined, boxShadow: `0 0 0 2px ${k.farbe}` }} />
+    );
+  }
   // Platzhalter: weicher Umriss in Klassenfarbe, Zeichen darin; atmet leicht
   return (
     <span className="relative inline-flex items-center justify-center be-atmen" aria-hidden

@@ -1,9 +1,12 @@
+import { weltFuer } from "@/lib/bestiarium/weltbau";
 import { describe, expect, it } from "vitest";
 import { KARTEN, karteMit, type Karte } from "@/lib/bestiarium/daten";
 import { abgeben, aufheben, begegnungsArt, leererStand, mischen, mitStufe, zaehlen } from "@/lib/bestiarium/stand";
-import { begehbar, DORFLEUTE, gebietVon, gegenstandPlaetze, KARTEN_DER_REGIONEN, reiseZiele, unterwegs, weg, WEGWEISER, wesenPlaetze } from "@/lib/bestiarium/welt";
+import { ankunftAmStein, begehbar, DORFLEUTE, gebietVon, gegenstandPlaetze, KARTEN_DER_REGIONEN, ORTE, regionVon, reiseZiele, STADT, steinZiele, unterwegs, weg, wegOffen, WEGWEISER, wesenOrte, wesenPlaetze } from "@/lib/bestiarium/welt";
 import TEXTE from "@/lib/bestiarium/texte/village.json";
 import { spielbar } from "@/components/bestiarium/Bestiarium";
+import { plaetze } from "@/components/bestiarium/drei/szene";
+import { stueckFuer } from "@/lib/bestiarium/klang";
 
 const dorf = KARTEN_DER_REGIONEN.village;
 const dorfWesen = KARTEN.filter(k => k.region === "village");
@@ -114,5 +117,175 @@ describe("Regionen und Reisen", () => {
     expect(reiseZiele(nach, "forest").find(z => z.region === "village")).toMatchObject({ offen: true, gebaut: true });
     // Nachbarn des Waldes erst nach der Waldhüterin
     expect(reiseZiele(nach, "forest").find(z => z.region === "dark_forest")?.offen).toBe(false);
+  });
+});
+
+describe("Welt aus einem Stück: Hauptstadt, Wege, Steine, Innenräume", () => {
+  it("neue Spielstände beginnen bei Lexi in der Großen Bibliothek", () => {
+    const s = leererStand();
+    expect(ORTE[s.ort!]).toBeTruthy();
+    expect(regionVon(s.ort!)).toBe(STADT);
+    expect(DORFLEUTE[s.ort!]?.some(n => n.id === "lexi")).toBe(true);
+  });
+
+  it("jeder Ausgang ist vom Start erreichbar und führt auf ein begehbares Feld der Nachbarkarte, von dem es zurückgeht", () => {
+    for (const [ort, k] of Object.entries(ORTE)) {
+      for (const a of k.ausgaenge ?? []) {
+        expect(weg(k, k.start, a.p).length, `${ort} → ${a.ziel}`).toBeGreaterThan(0);
+        const drueben = ORTE[a.ziel];
+        expect(begehbar(drueben, a.an), `${ort} → ${a.ziel} Ankunft`).toBe(true);
+        expect(drueben.ausgaenge?.some(z => z.ziel === ort), `${a.ziel} → ${ort}`).toBe(true);
+        expect(weg(drueben, a.an, drueben.start).length, `${a.ziel}: vom Eingang zum Start`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("jede Region und die Hauptstadt haben einen erreichbaren Teleportstein mit Ankunftsfeld", () => {
+    for (const ort of [STADT, ...Object.keys(KARTEN_DER_REGIONEN)]) {
+      const k = ORTE[ort];
+      expect(k.stein, ort).toBeTruthy();
+      const an = ankunftAmStein(k);
+      expect(begehbar(k, an), ort).toBe(true);
+      if (an.join() !== k.start.join()) expect(weg(k, k.start, an).length, ort).toBeGreaterThan(0);
+    }
+  });
+
+  it("Steine: die Hauptstadt geht immer, Regionen erst nach dem Berühren", () => {
+    const s = leererStand();
+    expect(steinZiele(s, "village").find(z => z.ort === STADT)?.aktiv).toBe(true);
+    expect(steinZiele(s, STADT).find(z => z.ort === "village")?.aktiv).toBe(false);
+    expect(steinZiele({ ...s, steine: ["village"] }, STADT).find(z => z.ort === "village")?.aktiv).toBe(true);
+  });
+
+  it("Wege: Stadt und Dorf sind immer verbunden, der Wald erst nach dem Dorfhüter", () => {
+    const s = leererStand();
+    expect(wegOffen(s, STADT, "village")).toBe(true);
+    expect(wegOffen(s, "village", STADT)).toBe(true);
+    expect(wegOffen(s, "village", "forest")).toBe(false);
+    expect(wegOffen({ ...s, hueter: ["village"] }, "village", "forest")).toBe(true);
+  });
+
+  it("jede Tür ist erreichbar, führt in einen Raum mit begehbarem Start und wieder hinaus", () => {
+    let raeume = 0;
+    for (const [ort, k] of Object.entries(ORTE)) {
+      if (k.innen) continue;
+      for (const tu of k.tueren ?? []) {
+        raeume++;
+        expect(weg(k, k.start, tu.p).length, `${ort}: Tür ${tu.ziel}`).toBeGreaterThan(0);
+        const raum = ORTE[tu.ziel];
+        expect(raum?.innen, tu.ziel).toBeTruthy();
+        expect(begehbar(raum, raum.start), tu.ziel).toBe(true);
+        const hinaus = raum.tueren![0];
+        expect(hinaus.ziel).toBe(ort);
+        expect(weg(raum, raum.start, hinaus.p).length, `${tu.ziel}: hinaus`).toBeGreaterThan(0);
+        expect(begehbar(k, hinaus.an!), `${tu.ziel}: Ankunft draußen`).toBe(true);
+      }
+    }
+    expect(raeume).toBeGreaterThan(20);
+  });
+
+  it("auch ohne über ein Türfeld zu laufen, kommt man in jeder Karte vom Start zum Stein (kein ungewolltes Betreten)", () => {
+    for (const ort of [STADT, ...Object.keys(KARTEN_DER_REGIONEN)]) {
+      const k = ORTE[ort];
+      const tueren = new Set((k.tueren ?? []).map(tu => tu.p.join(",")));
+      const an = ankunftAmStein(k);
+      if (an.join() === k.start.join() || tueren.has(k.start.join(","))) continue;
+      const pfad = weg(k, k.start, an, tueren);
+      expect(pfad.length, ort).toBeGreaterThan(0);
+      for (const p of pfad) expect(tueren.has(p.join(",")), `${ort} ${p}`).toBe(false);
+    }
+  });
+
+  it("Stockwerke: jede Treppe führt ins Nachbargeschoss und von dort zurück; hohe Häuser haben mehr Geschosse", () => {
+    let treppen = 0;
+    for (const [ort, k] of Object.entries(ORTE)) {
+      if (!k.innen) continue;
+      expect(begehbar(k, k.start), ort).toBe(true);
+      for (const tu of k.tueren ?? []) {
+        if (!tu.treppe) continue;
+        treppen++;
+        const drueben = ORTE[tu.ziel];
+        expect(drueben?.innen, `${ort} → ${tu.ziel}`).toBeTruthy();
+        expect(drueben.region).toBe(k.region);
+        expect(begehbar(drueben, tu.an!), `${ort} → ${tu.ziel} Ankunft`).toBe(true);
+        expect(drueben.tueren?.some(z => z.ziel === ort && z.treppe === (tu.treppe === "auf" ? "ab" : "auf")), `${tu.ziel} → ${ort}`).toBe(true);
+        if (tu.p.join() !== k.start.join()) expect(weg(k, k.start, tu.p).length, `${ort}: zur Treppe`).toBeGreaterThan(0);
+      }
+    }
+    expect(treppen).toBeGreaterThan(60);
+    // ein vierstöckiges Fachwerkhaus der Stadt hat drei Obergeschosse, ein zweistöckiges eins
+    const stadt = ORTE[STADT].objekte as { art: string; stock?: number; innen?: string }[];
+    const hoch = stadt.filter(o => o.innen === "wohnhaus" && o.stock === 4).length;
+    if (hoch) expect(Object.keys(ORTE).filter(o => /^city-wohnhaus\d+-og3$/.test(o)).length).toBe(hoch);
+  });
+
+  it("Leute in Stadt und Innenräumen stehen erreichbar", () => {
+    for (const [ort, leute] of Object.entries(DORFLEUTE)) {
+      const k = ORTE[ort];
+      expect(k, ort).toBeTruthy();
+      for (const n of leute) expect(weg(k, k.start, n.p).length, `${ort} ${n.id}`).toBeGreaterThan(0);
+    }
+  });
+
+  it("Wesen wohnen draußen oder in einem Haus ihres Gebiets, jedes an einem eigenen erreichbaren Platz", () => {
+    for (const region of Object.keys(KARTEN_DER_REGIONEN)) {
+      const ws = KARTEN.filter(w => w.region === region);
+      const orte = wesenOrte(region, ws);
+      expect(orte.size, region).toBe(ws.length);
+      const belegt = new Set<string>();
+      for (const w of ws) {
+        const o = orte.get(w.id)!;
+        const k = ORTE[o.ort];
+        const schluessel = `${o.ort}:${o.p}`;
+        expect(belegt.has(schluessel), schluessel).toBe(false);
+        belegt.add(schluessel);
+        expect(begehbar(k, o.p), `${w.id} in ${o.ort}`).toBe(true);
+        expect(weg(k, k.start, o.p).length, `${w.id} in ${o.ort}`).toBeGreaterThan(0);
+        if (o.ort !== region) expect(k.gebiet, `${w.id} in ${o.ort}`).toBe(w.gebiet);
+      }
+    }
+    const dorf = wesenOrte("village", KARTEN.filter(w => w.region === "village"));
+    expect([...dorf.values()].filter(o => o.ort !== "village").length).toBeGreaterThan(8);
+  });
+});
+
+describe("3D-Ansicht und Klang", () => {
+  // Namen aus scripts/bestiarium/modelle/baue.py (alles())
+  const BAUSATZ = new Set(["rund1", "rund2", "rund3", "schlank1", "schlank2", "weide1", "tanne1", "tanne2", "tanne3", "tot1", "tot2", "busch1", "busch2", "fels1", "fels2",
+    ...[3, 4, 5].flatMap(b => [`markise${b}`, ...[2, 3, 4].flatMap(st => [0, 1].map(g => `fw${b}${st}${g}`))]),
+    "kathedrale", "bibliothek", "rathaus", "gildenhaus", "stadttor", "mauer", "turm", "ruine", "scheune", "muehle", "steinhaus", "brunnen", "stand", "stein",
+    "fass", "kiste", "sack", "grab1", "grab2", "gruft", "falltuer", "statue", "zaun", "stumpf", "stamm", "bruecke", "brueckenkopf",
+    "m_tisch", "m_tafel", "m_stuhl", "m_thron", "m_bett", "m_schrank", "m_kommode", "m_regal", "m_theke", "m_kamin", "m_ofen", "m_pflanze", "m_saeule",
+    "m_pult", "m_altar", "m_kirchenbank", "m_sarkophag", "m_muehlstein", "m_bogen", "m_kerze", "m_buecher", "m_geschirr", "m_leuchter", "m_treppe", "m_treppe_ab",
+    // Verstecke im Umland, Truhen, Burgstadt
+    "uralt", "baumhoehle", "wurzelhoehle", "hohlstamm", "hoehleneingang", "felsnadel", "steinkreis", "pilzring", "quelle", "dickicht", "ruinenbogen", "kristall", "tropfstein",
+    "truhe", "mimik", "burg", "wehrturm", "fahne", "laterne", "karren", "heu", "kornfeld", "kai"]);
+
+  it("jeder Ort setzt nur Modelle aus dem Bausatz, und nichts Hohes steht auf einem begehbaren Feld", () => {
+    for (const [ort, k] of [...Object.entries(ORTE), ...Object.entries(weltFuer("probe").orte)]) {
+      const liste = plaetze(ort, k, 1);
+      expect(liste.length, ort).toBeGreaterThan(0);
+      for (const p of liste) {
+        expect(BAUSATZ.has(p.modell), `${ort}: ${p.modell}`).toBe(true);
+        if (/^(rund|schlank|weide|tanne|tot|fw|scheune|muehle|steinhaus|turm|m_)/.test(p.modell) && !/^m_(bogen|kerze|buecher|geschirr|leuchter|treppe)/.test(p.modell)) {
+          expect(begehbar(k, [Math.floor(p.x), Math.floor(p.z)]), `${ort}: ${p.modell} bei ${p.x},${p.z}`).toBe(false);
+        }
+      }
+    }
+  });
+
+  it("sparsam setzt weniger Bäume als fein, aber dieselben Gebäude", () => {
+    const fein = plaetze("forest", ORTE.forest, 1), sparsam = plaetze("forest", ORTE.forest, 0);
+    expect(sparsam.length).toBeLessThan(fein.length);
+    const haeuser = (l: typeof fein) => l.filter(p => /^(fw|scheune)/.test(p.modell)).length;
+    expect(haeuser(sparsam)).toBe(haeuser(fein));
+  });
+
+  it("die Musik folgt dem Ort", () => {
+    expect(stueckFuer("city")).toBe("aldermark");
+    expect(stueckFuer("city-bibliothek0")).toBe("aldermark");
+    expect(stueckFuer("forest")).toBe("wiesen");
+    expect(stueckFuer("graveyard")).toBe("nachtwege");
+    expect(stueckFuer("graveyard-gruft0")).toBe("nachtwege");
   });
 });

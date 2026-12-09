@@ -1,0 +1,1244 @@
+[
+ {
+  "id": "wolpertinger",
+  "name": {
+   "de": "Wolpertinger",
+   "en": "Wolpertinger"
+  },
+  "kultur": "Europe",
+  "klasse": "beast",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 2,
+   "mag": 1,
+   "int": 3,
+   "elu": 9,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Bayerisches Scherztier mit Hasenkopf, Geweih und Flügeln. Meist ein Präparat, das Touristen zum Staunen bringt.",
+   "en": "Bavarian joke animal with a hare's head, antlers and wings. Usually a stuffed prank made to amaze tourists."
+  },
+  "summary": "The Wolpertinger is a joke animal from Bavaria. It is put together from parts of several animals, usually with a hare's head, antlers and wings.",
+  "traits": "It usually has a horned hare's head, wings instead of front legs and feet like a water bird. What it looks like is up to the taxidermist. It is said to be very shy and to be catchable only with salt on its tail.",
+  "gruss": {
+   "de": "Psst! Hast du Salz dabei? Dann schau lieber nicht auf meinen Schwanz.",
+   "en": "Psst! Have you got salt? Then better not look at my tail."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe Zähne, aber ich beiße nie. Was bin ich?",
+    "en": "I have teeth, but I never bite. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Kamm",
+     "Ein Hase",
+     "Ein Apfel"
+    ],
+    "en": [
+     "A comb",
+     "A hare",
+     "An apple"
+    ]
+   },
+   "geloest": {
+    "de": "Haha, richtig! Du bist schlauer als die Touristen.",
+    "en": "Haha, right! You are smarter than the tourists."
+   },
+   "falsch": {
+    "de": "Falsch! Aber ich verrate es nicht: Es ist ein Kamm.",
+    "en": "Wrong! But I will not tell you: it is a comb."
+   }
+  }
+ },
+ {
+  "id": "rasselbock",
+  "name": {
+   "de": "Rasselbock",
+   "en": "Rasselbock"
+  },
+  "kultur": "Europe",
+  "klasse": "beast",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 3,
+   "mag": 1,
+   "int": 2,
+   "elu": 7,
+   "soc": 1
+  },
+  "hintergrund": {
+   "de": "Hasenkopf mit Rehbock-Geweih, bekannt aus dem Thüringer Wald und aus Jagdhütten. Scheu, aber mit großem Geweih.",
+   "en": "A hare's head with roebuck antlers, known from the Thuringian Forest and hunting lodges. Shy, but with big antlers."
+  },
+  "summary": "The Rasselbock is a fable animal with a hare's head and roebuck antlers. It is best known from the Thuringian Forest.",
+  "traits": "The Rasselbock is said to live very secluded and to be shy. Its large antlers are said to make it dangerous. Strange tracks in the snow are often named as proof. The female form is called Rasselgeiß and has smaller horns.",
+  "gruss": {
+   "de": "Klapper, klapper! Pass auf mein Geweih auf, kleiner Wanderer.",
+   "en": "Rattle, rattle! Mind my antlers, little wanderer."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr es trocknet, desto nasser wird es. Was ist das?",
+    "en": "The more it dries, the wetter it gets. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Handtuch",
+     "Ein Schwamm",
+     "Ein Regenschirm"
+    ],
+    "en": [
+     "A towel",
+     "A sponge",
+     "An umbrella"
+    ]
+   },
+   "geloest": {
+    "de": "Klapper! Du hast ein trockenes Köpfchen.",
+    "en": "Rattle! You have a dry wit."
+   },
+   "falsch": {
+    "de": "Nein, nein. Es ist ein Handtuch.",
+    "en": "No, no. It is a towel."
+   }
+  }
+ },
+ {
+  "id": "wildmandli",
+  "name": {
+   "de": "Wildmandli",
+   "en": "Wildmandli"
+  },
+  "kultur": "Europe",
+  "klasse": "folk",
+  "sterne": 1,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 4,
+   "mag": 2,
+   "int": 4,
+   "elu": 7,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Wilde Leute der Alpen: behaart, scheu, kennen die Natur. Manchmal helfen sie den Menschen, manchmal ärgern sie sie.",
+   "en": "Wild folk of the Alps: hairy, shy, knowing nature. Sometimes they help people, sometimes they annoy them."
+  },
+  "summary": "Wildmandli (or Wildmannli) are wild men from Alpine tales. They live in the forest and in the mountains.",
+  "traits": "In Alpine tales they can be dangerous but also helpful: they are said to have shown people how to make cheese and butter. They protected the chamois, and hunters who broke their rules fared badly.",
+  "gruss": {
+   "de": "Hoi! Du bist weit oben, Wanderer. Bist du auch so schlau wie die Gämsen?",
+   "en": "Hoi! You are high up, wanderer. Are you as clever as the chamois?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe Städte, aber keine Häuser, Berge, aber keine Bäume, und Wasser, aber keine Fische. Was bin ich?",
+    "en": "I have cities but no houses, mountains but no trees, and water but no fish. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Landkarte",
+     "Ein Traum",
+     "Ein Buch"
+    ],
+    "en": [
+     "A map",
+     "A dream",
+     "A book"
+    ]
+   },
+   "geloest": {
+    "de": "Hoi, gut gemacht! Du kennst dich in den Bergen aus.",
+    "en": "Hoi, well done! You know your way around the mountains."
+   },
+   "falsch": {
+    "de": "Nicht ganz. Es ist eine Landkarte.",
+    "en": "Not quite. It is a map."
+   }
+  }
+ },
+ {
+  "id": "huldra",
+  "name": {
+   "de": "Huldra",
+   "en": "Huldra"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 3,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 6,
+   "mag": 5,
+   "int": 6,
+   "elu": 7,
+   "soc": 7
+  },
+  "hintergrund": {
+   "de": "Schöne Waldfrau Skandinaviens mit verstecktem Kuh- oder Fuchsschwanz. Sie kann freundlich zu Köhlern sein.",
+   "en": "Beautiful forest woman of Scandinavia with a hidden cow's or fox's tail. She can be kind to charcoal burners."
+  },
+  "summary": "The huldra is a forest woman of Scandinavian folklore. She looks human but hides animal features.",
+  "traits": "She looks beautiful but has hairy legs and a tail like a cow's or a fox's. Her back can look like a hollow tree. She hides this under long clothing. She is said to be kind to charcoal burners: she watched their kilns while the men slept and was left food in return.",
+  "gruss": {
+   "de": "Guten Abend, Wanderer. Verzeih, wenn ich mich nicht umdrehe, mein Rock ist lang.",
+   "en": "Good evening, wanderer. Forgive me if I do not turn around, my skirt is long."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr du davon nimmst, desto mehr lässt du zurück. Was ist es?",
+    "en": "The more of them you take, the more you leave behind. What are they?"
+   },
+   "antworten": {
+    "de": [
+     "Schritte",
+     "Äpfel",
+     "Münzen"
+    ],
+    "en": [
+     "Footsteps",
+     "Apples",
+     "Coins"
+    ]
+   },
+   "geloest": {
+    "de": "Klug! Dann wirst du dich nie im Wald verlaufen.",
+    "en": "Clever! Then you will never get lost in the forest."
+   },
+   "falsch": {
+    "de": "Nein. Es sind Schritte, Wanderer.",
+    "en": "No. It is footsteps, wanderer."
+   }
+  }
+ },
+ {
+  "id": "laum",
+  "name": {
+   "de": "Laumė",
+   "en": "Laumė"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 2,
+   "mag": 6,
+   "int": 6,
+   "elu": 6,
+   "soc": 4
+  },
+  "hintergrund": {
+   "de": "Baltische Fee, Spinnerin und Weberin. Sie kommt als Schützerin von Waisen und kann Wetter machen.",
+   "en": "Baltic fairy, spinner and weaver. A protector of orphans who can make weather."
+  },
+  "summary": "The Laumė (Latvian Lauma) is a fairy-like spirit from Lithuanian and Latvian folk belief. She is seen as a guardian of orphans.",
+  "traits": "She can turn into an animal, such as a mare or goat, and fears iron. She is famous as a spinner and weaver: the rainbow was called her lost ribbon, and in Latvia Lauma spins the \"cloth of life\" for a child. A tale tells of a child in a field that the Laumės look after, rewarding the mother.",
+  "gruss": {
+   "de": "Ich spinne und webe, Menschenkind. Komm, bleib stehen, ich habe eine Frage.",
+   "en": "I spin and weave, human child. Come, stand still, I have a question."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe ein Auge, aber ich kann nicht sehen. Was bin ich?",
+    "en": "I have an eye, but I cannot see. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Nadel",
+     "Ein Stein",
+     "Eine Eule"
+    ],
+    "en": [
+     "A needle",
+     "A stone",
+     "An owl"
+    ]
+   },
+   "geloest": {
+    "de": "Fein gewebt! Der Faden deines Gedankens ist stark.",
+    "en": "Finely woven! The thread of your thought is strong."
+   },
+   "falsch": {
+    "de": "Der Faden reißt: Es ist eine Nadel.",
+    "en": "The thread snaps: it is a needle."
+   }
+  }
+ },
+ {
+  "id": "leshy",
+  "name": {
+   "de": "Leshy",
+   "en": "Leshy"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 3,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 6,
+   "mag": 7,
+   "int": 6,
+   "elu": 8,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Slawischer Waldgeist, Hüter der Tiere. Er führt Reisende in die Irre, hilft aber auch Verirrten.",
+   "en": "Slavic forest spirit, guardian of the animals. He leads travellers astray but also helps the lost."
+  },
+  "summary": "The Leshy is a forest spirit from Slavic tradition. He guards the forest and its animals.",
+  "traits": "He lures people off the path with false calls, even in the voices of friends. Some later find out they were nearly home. Whoever behaves badly in the forest is punished by him. He also shows lost people the way or where mushrooms and berries grow. Putting your clothes on inside out was said to break his spell.",
+  "gruss": {
+   "de": "Hehe! Wohin des Weges, Menschlein? Hier im Wald bestimme ich den Weg.",
+   "en": "Hehe! Where to, little human? Here in the forest I decide the path."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was hat Wurzeln, die niemand sieht, ist höher als alle Bäume und wächst doch nie?",
+    "en": "What has roots nobody sees, is taller than trees and yet never grows?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Berg",
+     "Ein Pilz",
+     "Ein Turm"
+    ],
+    "en": [
+     "A mountain",
+     "A mushroom",
+     "A tower"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Dann findest du vielleicht heraus aus meinem Wald.",
+    "en": "Right! Then maybe you will find your way out of my forest."
+   },
+   "falsch": {
+    "de": "Falsch gedacht. Es ist ein Berg, und jetzt geh im Kreis.",
+    "en": "Wrong thought. It is a mountain, and now walk in circles."
+   }
+  }
+ },
+ {
+  "id": "mavka",
+  "name": {
+   "de": "Mavka",
+   "en": "Mavka"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 2,
+   "mag": 5,
+   "int": 5,
+   "elu": 7,
+   "soc": 5
+  },
+  "hintergrund": {
+   "de": "Ukrainischer Waldgeist: schöne junge Frau ohne Schatten und Spiegelbild. Lesja Ukrajinka machte sie berühmt.",
+   "en": "Ukrainian forest spirit: a beautiful young woman with no shadow or reflection. Lesya Ukrainka made her famous."
+  },
+  "summary": "The Mavka is a forest spirit from Ukrainian folk tradition. She is described as a beautiful young woman with long hair.",
+  "traits": "Mavkas cast no shadow and no reflection. They live in groups in forests and caves, spin flax and dance at Pentecost. It is said they lure young men into the forest. Other tales say they tended cattle and kept wild animals away.",
+  "gruss": {
+   "de": "Hörst du den Wald singen? Er singt nur für den, der still ist.",
+   "en": "Do you hear the forest sing? It sings only for those who are quiet."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe keine Stimme, doch ich antworte dir. Was bin ich?",
+    "en": "I have no voice, yet I answer you. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Echo",
+     "Ein Vogel",
+     "Ein Fluss"
+    ],
+    "en": [
+     "An echo",
+     "A bird",
+     "A river"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, das Echo. Der Wald antwortet dir immer.",
+    "en": "Yes, the echo. The forest always answers you."
+   },
+   "falsch": {
+    "de": "Nein, es ist das Echo. Hör noch einmal hin.",
+    "en": "No, it is the echo. Listen again."
+   }
+  }
+ },
+ {
+  "id": "centaur",
+  "name": {
+   "de": "Zentauren",
+   "en": "Centaurs"
+  },
+  "kultur": "Europe",
+  "klasse": "beast",
+  "sterne": 2,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 8,
+   "mag": 2,
+   "int": 6,
+   "elu": 3,
+   "soc": 4
+  },
+  "hintergrund": {
+   "de": "Wesen mit Menschenoberkörper und Pferdeleib. Die meisten sind wild, Chiron ist weise und lehrt Helden.",
+   "en": "Beings with a human upper body and a horse's body. Most are wild, Chiron is wise and teaches heroes."
+  },
+  "summary": "A centaur has the upper body of a human and the body of a horse. It comes from Greek myth.",
+  "traits": "Most centaurs are wild. At the wedding of the Lapith king Pirithous they tried to carry off the women, and Theseus helped the Lapiths drive them off. The battle can be seen on the Parthenon. Chiron is different: a teacher, wise and gentle.",
+  "gruss": {
+   "de": "Halt, Wanderer! Hier ist unser Land. Bist du Freund oder Feind?",
+   "en": "Halt, wanderer! This is our land. Are you friend or foe?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Am Morgen geht es auf vier Beinen, mittags auf zwei, abends auf drei. Was ist das?",
+    "en": "In the morning it goes on four legs, at noon on two, in the evening on three. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Der Mensch",
+     "Ein Pferd",
+     "Eine Spinne"
+    ],
+    "en": [
+     "A human",
+     "A horse",
+     "A spider"
+    ]
+   },
+   "geloest": {
+    "de": "Weise! Chiron wäre stolz auf dich.",
+    "en": "Wise! Chiron would be proud of you."
+   },
+   "falsch": {
+    "de": "Nein, es ist der Mensch: Krabbelkind, Erwachsener, Greis mit Stock.",
+    "en": "No, it is a human: crawling child, adult, elder with a stick."
+   }
+  }
+ },
+ {
+  "id": "baba-yaga",
+  "name": {
+   "de": "Baba Jaga",
+   "en": "Baba Yaga"
+  },
+  "kultur": "Russia and Siberia",
+  "klasse": "folk",
+  "sterne": 3,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 5,
+   "mag": 9,
+   "int": 9,
+   "elu": 5,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Alte Frau im Wald mit Hütte auf Hühnerbeinen und Mörser zum Fliegen. Mal hilft sie, mal wird sie gefährlich.",
+   "en": "Old woman in the forest with a hut on chicken legs and a flying mortar. Sometimes she helps, sometimes she is dangerous."
+  },
+  "summary": "Baba Yaga is a witch-like figure from Slavic fairy tales. She can be a threat or a helper to heroes.",
+  "traits": "She lives deep in the forest in a hut on chicken legs that turns. She flies in a wooden mortar, steering with the pestle and sweeping away her tracks with a broom. In some tales she is a frightening old woman, in others she helps the hero. In \"Vasilisa the Beautiful\" the heroine has to serve her.",
+  "gruss": {
+   "de": "Hüttchen, Hüttchen, dreh dich um! Wer kommt da? Ein Kind mit Mut oder ein Kind mit Dummheit?",
+   "en": "Little hut, little hut, turn around! Who comes there? A child with courage or a child with foolishness?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was kommt einmal in der Minute, zweimal im Moment und nie in tausend Jahren vor?",
+    "en": "What comes once in a minute, twice in a moment and never in a thousand years?"
+   },
+   "antworten": {
+    "de": [
+     "Der Buchstabe M",
+     "Der Buchstabe T",
+     "Eine Sternschnuppe"
+    ],
+    "en": [
+     "The letter M",
+     "The letter T",
+     "A shooting star"
+    ]
+   },
+   "geloest": {
+    "de": "Hm! Dein Kopf ist schärfer als mein Messer. Du darfst gehen.",
+    "en": "Hm! Your head is sharper than my knife. You may go."
+   },
+   "falsch": {
+    "de": "Hihi! Es ist der Buchstabe M. Und jetzt hilf mir mit dem Feuer.",
+    "en": "Hehe! It is the letter M. And now help me with the fire."
+   }
+  }
+ },
+ {
+  "id": "sirin",
+  "name": {
+   "de": "Sirin",
+   "en": "Sirin"
+  },
+  "kultur": "Russia and Siberia",
+  "klasse": "beast",
+  "sterne": 2,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 2,
+   "mag": 7,
+   "int": 6,
+   "elu": 7,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Vogel mit Frauenkopf aus der russischen Überlieferung. Wer sein Lied hört, vergisst alles um sich herum.",
+   "en": "Bird with a woman's head from Russian lore. Whoever hears its song forgets everything around them."
+  },
+  "summary": "The Sirin is a creature of Russian folklore with a woman's head and a bird's body. Its song is said to be so beautiful that listeners forget everything else.",
+  "traits": "Whoever hears its song is said to forget everything earthly, follow it and die. People tried to drive it off with cannons, bells or loud noises. Unlike the Greek sirens, its voice sometimes rewards the virtuous. It is often named together with the joy bird Alkonost, but that pairing is disputed.",
+  "gruss": {
+   "de": "Hör zu, Wanderer. Mein Lied vergisst man nicht so schnell.",
+   "en": "Listen, traveller. My song is not easily forgotten."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was wird nasser, je mehr es trocknet?",
+    "en": "What gets wetter the more it dries?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Handtuch",
+     "Ein Schwamm",
+     "Ein Regenschirm"
+    ],
+    "en": [
+     "A towel",
+     "A sponge",
+     "An umbrella"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Du hast gut zugehört und gut nachgedacht.",
+    "en": "Right! You listened well and thought well."
+   },
+   "falsch": {
+    "de": "Nein. Vergiss nicht, was du hörst, und denk noch einmal nach.",
+    "en": "No. Do not forget what you hear, and think again."
+   }
+  }
+ },
+ {
+  "id": "ochokochi",
+  "name": {
+   "de": "Otschokotschi (Ochokochi)",
+   "en": "Ochokochi"
+  },
+  "kultur": "Caucasus",
+  "klasse": "folk",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 6,
+   "mag": 2,
+   "int": 3,
+   "elu": 7,
+   "soc": 1
+  },
+  "hintergrund": {
+   "de": "Behaarter Ziegenmensch aus Mingrelien in Georgien. Er jagt der Waldkönigin Tkaschi-Mapa nach.",
+   "en": "Hairy goat-man from Mingrelia in Georgia. He chases the forest queen Tkashi-Mapa."
+  },
+  "summary": "Ochokochi is a forest figure from the lore of the Mingrelians in Georgia. The name means roughly \"goat-man\".",
+  "traits": "Ochokochi is hairy. Where a person has chest hair, he is said to have a bony spike. He ambushes travellers in the forest and is regarded as dangerous. He is in love with Tkashi-Mapa, the queen of the forest, and chases her. But hunters who visit her forest often foil this.",
+  "gruss": {
+   "de": "Mäh-hä! Hast du die Königin des Waldes gesehen?",
+   "en": "Meh-heh! Have you seen the queen of the forest?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was hat Beine, kann aber nicht laufen?",
+    "en": "What has legs but cannot walk?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Tisch",
+     "Ein Fisch",
+     "Eine Schlange"
+    ],
+    "en": [
+     "A table",
+     "A fish",
+     "A snake"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, genau! Du hast einen klugen Kopf.",
+    "en": "Yes, exactly! You have a clever head."
+   },
+   "falsch": {
+    "de": "Nein, nein. Denk an etwas im Haus.",
+    "en": "No, no. Think of something in the house."
+   }
+  }
+ },
+ {
+  "id": "huli-jing",
+  "name": {
+   "de": "Huli jing (Fuchsgeist)",
+   "en": "Huli jing (fox spirit)"
+  },
+  "kultur": "East Asia",
+  "klasse": "folk",
+  "sterne": 3,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 3,
+   "mag": 8,
+   "int": 8,
+   "elu": 8,
+   "soc": 6
+  },
+  "hintergrund": {
+   "de": "Chinesischer Fuchsgeist, der Menschengestalt annimmt und ein Freund oder Gegner sein kann.",
+   "en": "Chinese fox spirit that takes human form and can be a friend or a foe."
+  },
+  "summary": "Huli jing are fox spirits of Chinese lore that can change shape. They are often, though not always, female, and can be good or evil.",
+  "traits": "Fox spirits are said to seduce and bewilder scholars. In Pu Songling's Liaozhai tales fox women often fall in love with young men. In the novel \"Fengshen Yanyi\" a nine-tailed fox takes over the consort of King Di Xin, the last ruler of the Shang dynasty, and helps bring about its fall. That women were often blamed is one interpretation.",
+  "gruss": {
+   "de": "Ein kluges Kind, wie ich sehe. Dann lass uns sehen, wie klug du wirklich bist.",
+   "en": "A clever child, I see. Then let us see how clever you really are."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr du davon nimmst, desto mehr lässt du zurück. Was ist es?",
+    "en": "The more of them you take, the more you leave behind. What are they?"
+   },
+   "antworten": {
+    "de": [
+     "Schritte",
+     "Äpfel",
+     "Münzen"
+    ],
+    "en": [
+     "Footsteps",
+     "Apples",
+     "Coins"
+    ]
+   },
+   "geloest": {
+    "de": "Gut gedacht! Du bist klüger, als du aussiehst.",
+    "en": "Well thought! You are cleverer than you look."
+   },
+   "falsch": {
+    "de": "Hihi, so leicht fällst du nicht herein – aber noch lange nicht richtig.",
+    "en": "Hee hee, you do not fall for it so easily – but that is still not right."
+   }
+  }
+ },
+ {
+  "id": "yeren",
+  "name": {
+   "de": "Yeren (Wilder Mensch)",
+   "en": "Yeren (wild man)"
+  },
+  "kultur": "East Asia",
+  "klasse": "beast",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 8,
+   "mag": 1,
+   "int": 3,
+   "elu": 8,
+   "soc": 1
+  },
+  "hintergrund": {
+   "de": "Behaarter, aufrecht gehender »Wildmensch«, von dem aus den Wäldern Chinas erzählt wird. Beweise fehlen.",
+   "en": "Hairy upright \"wild man\" reported from China's forests. Proof is missing."
+  },
+  "summary": "The Yeren (\"wild man\") is a legendary hairy creature from China's mountain forests. Witnesses describe it walking upright, over two metres tall and covered in reddish-brown hair.",
+  "traits": "In the 1970s and 80s there was a real \"Yeren fever\" with expeditions by the Chinese Academy of Sciences. Footprints, hair and sightings were found, but they could be traced to bears, monkeys and gibbons. Science therefore does not regard the Yeren as real.",
+  "gruss": {
+   "de": "Hu-hu! Wer stört die Ruhe im Bergwald?",
+   "en": "Hoo-hoo! Who disturbs the peace of the mountain forest?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was hat Zähne, beißt aber nicht?",
+    "en": "What has teeth but does not bite?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Kamm",
+     "Ein Hund",
+     "Eine Zange"
+    ],
+    "en": [
+     "A comb",
+     "A dog",
+     "A pair of pliers"
+    ]
+   },
+   "geloest": {
+    "de": "Hu! Richtig, mein Haar hat es nötig.",
+    "en": "Hoo! Right, my hair could use one."
+   },
+   "falsch": {
+    "de": "Hu-hu, nein. Denk an Haare.",
+    "en": "Hoo-hoo, no. Think of hair."
+   }
+  }
+ },
+ {
+  "id": "gumiho",
+  "name": {
+   "de": "Gumiho (Neunschwänziger Fuchs)",
+   "en": "Gumiho (nine-tailed fox)"
+  },
+  "kultur": "East Asia",
+  "klasse": "folk",
+  "sterne": 3,
+  "gesinnung": -3,
+  "werte": {
+   "phy": 4,
+   "mag": 8,
+   "int": 8,
+   "elu": 8,
+   "soc": 5
+  },
+  "hintergrund": {
+   "de": "Neunschwänziger Fuchs aus Korea, der ein schönes Mädchen oder einen Mönch spielt. Er möchte oft Mensch werden.",
+   "en": "Nine-tailed fox of Korea that appears as a beautiful girl or a monk. It often wants to become human."
+  },
+  "summary": "The gumiho is a nine-tailed fox spirit of Korean lore. It can turn into beautiful women or monks and is seen as cunning.",
+  "traits": "In old tales the fox is mostly deceiving or dangerous: it wants to harm people and steal their life force. A fox wishes to become human and, according to one story, can only do so after receiving a poem from a human. The gumiho is the enemy of the dragon, which is a protector in Korea. It often carries a \"fox marble\" that holds its power.",
+  "gruss": {
+   "de": "Guten Abend, kleiner Wanderer. Du siehst klug aus. Ich liebe kluge Gäste.",
+   "en": "Good evening, little wanderer. You look clever. I love clever guests."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich spreche ohne Mund und höre ohne Ohren. Ich habe keinen Körper, doch ich lebe mit dem Wind. Was bin ich?",
+    "en": "I speak without a mouth and hear without ears. I have no body, but I come alive with the wind. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Echo",
+     "Ein Schatten",
+     "Ein Traum"
+    ],
+    "en": [
+     "An echo",
+     "A shadow",
+     "A dream"
+    ]
+   },
+   "geloest": {
+    "de": "Wunderbar. Du hörst gut hin.",
+    "en": "Wonderful. You listen well."
+   },
+   "falsch": {
+    "de": "Schade. Hör noch einmal ganz genau hin.",
+    "en": "Too bad. Listen again, very carefully."
+   }
+  }
+ },
+ {
+  "id": "bifang",
+  "name": {
+   "de": "Bifang",
+   "en": "Bifang"
+  },
+  "kultur": "East Asia",
+  "klasse": "beast",
+  "sterne": 1,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 3,
+   "mag": 6,
+   "int": 4,
+   "elu": 6,
+   "soc": 1
+  },
+  "hintergrund": {
+   "de": "Einbeiniger kranichähnlicher Vogel, laut dem Shanhaijing ein Vorbote von Feuer.",
+   "en": "One-legged crane-like bird that, according to the Shanhaijing, foretells fire."
+  },
+  "summary": "The Bifang is a one-legged bird of Chinese mythology. It looks like a crane, with green plumage with red markings and a white beak.",
+  "traits": "In the Hanfeizi from the 3rd century BCE it accompanies the Yellow Emperor as a good sign. The Shanhaijing, however, says it is an omen of fire wherever it appears. So the sources see it differently.",
+  "gruss": {
+   "de": "Bi-fang! Bi-fang! Hör gut zu, ich habe eine Frage.",
+   "en": "Bi-fang! Bi-fang! Listen well, I have a question."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe Städte, aber keine Häuser, Berge, aber keine Bäume, und Wasser, aber keine Fische. Was bin ich?",
+    "en": "I have cities but no houses, mountains but no trees, and water but no fish. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Landkarte",
+     "Ein Traum",
+     "Ein Spielzeug"
+    ],
+    "en": [
+     "A map",
+     "A dream",
+     "A toy"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Eine kluge Antwort.",
+    "en": "Right! A clever answer."
+   },
+   "falsch": {
+    "de": "Falsch! Denk an etwas, das man aufklappt.",
+    "en": "Wrong! Think of something you unfold."
+   }
+  }
+ },
+ {
+  "id": "nang-tani",
+  "name": {
+   "de": "Nang Tani",
+   "en": "Nang Tani"
+  },
+  "kultur": "Southeast Asia",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 1,
+   "mag": 4,
+   "int": 3,
+   "elu": 7,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Geist einer jungen Frau, der in wilden Bananenstauden wohnt. Meist sanft, aber wer ihre Bäume fällt, hat Pech.",
+   "en": "Spirit of a young woman living in wild banana clumps. Mostly gentle, but cutting her trees brings bad luck."
+  },
+  "summary": "Nang Tani (\"Lady of Tani\") is a female tree spirit from Thai folklore. She lives in clumps of wild banana trees.",
+  "traits": "She is usually shown as a beautiful young woman in green traditional dress with long black hair. She floats above the ground and is mostly seen on full-moon nights. She is thought to be gentle, but she is said to harm men who have wronged women. Cutting trees from her clump brings bad luck.",
+  "gruss": {
+   "de": "Guten Abend, Reisender. Der Mond ist hell, aber meine Fragen sind heller.",
+   "en": "Good evening, traveler. The moon is bright, but my questions are brighter."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe Blätter und bin doch keine Pflanze. Man liest mich, und ich erzähle dir Geschichten. Was bin ich?",
+    "en": "I have leaves, yet I am no plant. You read me, and I tell you stories. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Buch",
+     "Ein Baum",
+     "Ein Fächer"
+    ],
+    "en": [
+     "A book",
+     "A tree",
+     "A fan"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Du bist klug. Geh in Frieden.",
+    "en": "Correct. You are clever. Go in peace."
+   },
+   "falsch": {
+    "de": "Nein, denk noch einmal nach. Der Mond wartet nicht ewig.",
+    "en": "No, think again. The moon does not wait forever."
+   }
+  }
+ },
+ {
+  "id": "wewe-gombel",
+  "name": {
+   "de": "Wewe Gombel",
+   "en": "Wewe Gombel"
+  },
+  "kultur": "Southeast Asia",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 3,
+   "mag": 5,
+   "int": 5,
+   "elu": 6,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Geist aus Java, der vernachlässigte Kinder zu sich nimmt und sie zurückgibt, wenn die Eltern es bereuen.",
+   "en": "Javanese ghost who takes neglected children and returns them once their parents truly regret it."
+  },
+  "summary": "Wewe Gombel is a female ghost from Javanese folklore. She takes children whom nobody looks after well enough.",
+  "traits": "She cares for the children she takes like a grandmother and does not harm them. These children are said to have been mistreated or neglected at home. When their parents regret it, she gives the children back.",
+  "gruss": {
+   "de": "Pssst. Kinder sollen nachts im Haus sein. Und du, bist du auch ein Kind?",
+   "en": "Shhh. Children should be indoors at night. And you, are you a child, too?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Man muss mich erst zerbrechen, bevor man mich benutzen kann. Was bin ich?",
+    "en": "You have to break me before you can use me. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Ei",
+     "Ein Spiegel",
+     "Ein Versprechen"
+    ],
+    "en": [
+     "An egg",
+     "A mirror",
+     "A promise"
+    ]
+   },
+   "geloest": {
+    "de": "Gut gemacht. Ein kluges Köpfchen.",
+    "en": "Well done. A clever little head."
+   },
+   "falsch": {
+    "de": "Hmm, nicht ganz. Denk an die Küche.",
+    "en": "Hmm, not quite. Think of the kitchen."
+   }
+  }
+ },
+ {
+  "id": "patupaiarehe",
+  "name": {
+   "de": "Patupaiarehe",
+   "en": "Patupaiarehe"
+  },
+  "kultur": "Oceania",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 2,
+   "mag": 6,
+   "int": 6,
+   "elu": 7,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Helle, feenartige Wesen aus Nebel und Bergwald der Māori. Sie spielen Flöte und meiden Feuer und Dampf.",
+   "en": "Pale fairy-like beings of the Māori from mist and mountain forest. They play flutes and avoid fire and steam."
+  },
+  "summary": "The patupaiarehe are supernatural beings from Māori tradition in New Zealand, often translated as \"fairy folk\". They live in the forests and mists of the hills.",
+  "traits": "They are described as pale, with fair or red hair, and come mostly at night or on misty days. Their flutes and songs can be heard in the fog. They dislike fire and steam. Some stories tell of them helping people, for example pulling fishing nets or teaching weaving, and others tell of danger.",
+  "gruss": {
+   "de": "Der Nebel trägt dich zu uns. Bleib ein wenig und hör zu.",
+   "en": "The mist has carried you to us. Stay a while and listen."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr du von mir nimmst, desto mehr lässt du hinter dir zurück. Was bin ich?",
+    "en": "The more of me you take, the more you leave behind. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Schritte",
+     "Zeit",
+     "Nebel"
+    ],
+    "en": [
+     "Footsteps",
+     "Time",
+     "Fog"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, Schritte. Gut aufgepasst.",
+    "en": "Yes, footsteps. Well noticed."
+   },
+   "falsch": {
+    "de": "Nein. Schau auf den Weg hinter dir.",
+    "en": "No. Look at the path behind you."
+   }
+  }
+ },
+ {
+  "id": "aitu",
+  "name": {
+   "de": "Aitu",
+   "en": "Aitu"
+  },
+  "kultur": "Oceania",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 3,
+   "mag": 5,
+   "int": 4,
+   "elu": 6,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Geister aus Samoa und Polynesien. Meist als gefährlich gedacht, manche schützen aber ein Dorf oder eine Familie.",
+   "en": "Spirits from Samoa and Polynesia. Mostly thought dangerous, but some protect a village or a family."
+  },
+  "summary": "Aitu are spirits in the belief of many Polynesian peoples. In most languages the word means \"spirit\" or \"ghost\".",
+  "traits": "Aitu are mostly thought dangerous and sometimes cruel. In Tonga, however, they are also lesser gods who protect a village or a family. They often show themselves as a plant or an animal.",
+  "gruss": {
+   "de": "Wer geht dort? Ich sehe dich, auch wenn du mich nicht siehst.",
+   "en": "Who goes there? I see you, even if you cannot see me."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich spreche ohne Mund und höre ohne Ohren. Ich habe keinen Körper, aber wenn der Wind weht, antworte ich dir. Was bin ich?",
+    "en": "I speak without a mouth and hear without ears. I have no body, but when you call, I answer. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Echo",
+     "Ein Schatten",
+     "Ein Traum"
+    ],
+    "en": [
+     "An echo",
+     "A shadow",
+     "A dream"
+    ]
+   },
+   "geloest": {
+    "de": "Ein Echo, genau. Du hast ein gutes Gehör.",
+    "en": "An echo, exactly. You have good hearing."
+   },
+   "falsch": {
+    "de": "Nein. Ruf einmal laut in die Berge und lausche.",
+    "en": "No. Call out loud into the hills and listen."
+   }
+  }
+ },
+ {
+  "id": "drop-bear",
+  "name": {
+   "de": "Drop Bear",
+   "en": "Drop Bear"
+  },
+  "kultur": "Oceania",
+  "klasse": "beast",
+  "sterne": 1,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 4,
+   "mag": 0,
+   "int": 1,
+   "elu": 8,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Scherz aus Australien: ein raubtierhafter »Koala«, der sich angeblich von Bäumen auf Touristen fallen lässt.",
+   "en": "Australian joke: a predatory \"koala\" that supposedly drops from trees onto tourists."
+  },
+  "summary": "The drop bear is a joke from Australia: a meat-eating koala that drops from trees onto people. It is not a real animal.",
+  "traits": "The story is told to visitors to give them a scare. Supposed protections include forks in your hair or Vegemite behind your ears, which is of course a joke. The Australian Museum even published a tongue-in-cheek entry about the animal.",
+  "gruss": {
+   "de": "Pssst! Schau nicht hoch. Okay, schau doch hoch, hihi!",
+   "en": "Psst! Don't look up. Okay, look up, hehe!"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe einen Kopf und einen Schwanz, aber keinen Körper. Was bin ich?",
+    "en": "I have a head and a tail but no body. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Münze",
+     "Ein Fisch",
+     "Ein Kamm"
+    ],
+    "en": [
+     "A coin",
+     "A fish",
+     "A comb"
+    ]
+   },
+   "geloest": {
+    "de": "Genau! Eine Münze. Die kriegst du von mir nicht.",
+    "en": "Right! A coin. You won't get one from me."
+   },
+   "falsch": {
+    "de": "Nope. Schau in dein Portemonnaie, du Tourist!",
+    "en": "Nope. Look in your wallet, tourist!"
+   }
+  }
+ },
+ {
+  "id": "pombero",
+  "name": {
+   "de": "Pombero",
+   "en": "Pombero"
+  },
+  "kultur": "Americas",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 3,
+   "mag": 5,
+   "int": 5,
+   "elu": 8,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Behaarter Nachtgeist der Guaraní. Er beschützt Vögel, treibt Schabernack und mag Honig und Zigarren.",
+   "en": "Hairy night spirit of the Guaraní. He protects birds, plays tricks and likes honey and cigars."
+  },
+  "summary": "The Pombero (Guaraní: Karai Pyhare) is a small, hairy night spirit of the Guaraní. He is best known in Paraguay but also in Argentina and southern Brazil.",
+  "traits": "He is small with hairy hands and feet, which let him walk without a sound. He can copy bird calls and become invisible. He is blamed for tricks: he is said to steal eggs and honey or frighten horses. But he protects birds, especially from children with slingshots. Leaving honey, cigars or rum for him can keep him friendly.",
+  "gruss": {
+   "de": "Psst, nicht so laut. Die Nacht gehört mir, und die Vögel schlafen.",
+   "en": "Shh, not so loud. The night is mine, and the birds are asleep."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe viele Zähne, kann aber nicht beißen. Was bin ich?",
+    "en": "I have many teeth but cannot bite. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Kamm",
+     "Eine Säge im Regen",
+     "Ein Rechen aus Holz"
+    ],
+    "en": [
+     "A comb",
+     "A saw in the rain",
+     "A wooden rake"
+    ]
+   },
+   "geloest": {
+    "de": "Ein Kamm, ja! Bei meinem Fell wäre ich froh über einen.",
+    "en": "A comb, yes! With my fur I would be glad of one."
+   },
+   "falsch": {
+    "de": "Nein. Denk an etwas, das man durch die Haare zieht.",
+    "en": "No. Think of something you pull through your hair."
+   }
+  }
+ },
+ {
+  "id": "chickcharney",
+  "name": {
+   "de": "Chickcharney",
+   "en": "Chickcharney"
+  },
+  "kultur": "Caribbean",
+  "klasse": "wild",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 2,
+   "mag": 4,
+   "int": 5,
+   "elu": 8,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Dreizehiges, eulenartiges Wesen der Insel Andros (Bahamas). Es bringt Glück oder Unglück, je nach Behandlung.",
+   "en": "Three-toed, owl-like being of Andros island (Bahamas). It brings luck or bad luck, depending on how it is treated."
+  },
+  "summary": "The chickcharney is a being from the folklore of Andros island in the Bahamas. It is linked to the island's pine forests.",
+  "traits": "It has red eyes, three toes on each foot, a long grasping tail and a head that can turn all the way around. It builds its nests by tying pine tops together. Those who treat it well are lucky, while those who annoy it meet bad luck.",
+  "gruss": {
+   "de": "Hu-hu! Schau mich an, ich schaue dich an, und zwar von allen Seiten.",
+   "en": "Hoo-hoo! Look at me, I am looking at you, and from every side."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe ein Auge, kann aber nicht sehen. Was bin ich?",
+    "en": "I have one eye but cannot see. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Nadel",
+     "Eine Eule im Schlaf",
+     "Ein Kompass"
+    ],
+    "en": [
+     "A needle",
+     "An owl asleep",
+     "A compass"
+    ]
+   },
+   "geloest": {
+    "de": "Hu-hu! Eine Nadel. Scharfsinnig!",
+    "en": "Hoo-hoo! A needle. Sharp thinking!"
+   },
+   "falsch": {
+    "de": "Nein, nein. Denk an etwas zum Nähen.",
+    "en": "No, no. Think of something for sewing."
+   }
+  }
+ },
+ {
+  "id": "faun",
+  "name": {
+   "de": "Faun",
+   "en": "Faun"
+  },
+  "kultur": "Europe",
+  "klasse": "beast",
+  "sterne": 2,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 4,
+   "mag": 4,
+   "int": 5,
+   "elu": 6,
+   "soc": 6
+  },
+  "hintergrund": {
+   "de": "Waldgeist der römischen Sagen: oben Mensch, unten Ziege. Er ist ein Gefährte der Hirten und ihrer Herden.",
+   "en": "Woodland spirit of Roman myth: human above, goat below. A companion of shepherds and their herds."
+  },
+  "summary": "A faun is a being from Roman myth, half human and half goat. He belongs to the woods, fields and herds.",
+  "traits": "Later, fauns were modeled on the Greek satyrs. Fauns were seen as rather foolish, satyrs as sly. In the Renaissance the faun got the horns, legs and tail of a goat but the head and upper body of a human. Fauns stood for peace and fertility.",
+  "gruss": {
+   "de": "Willkommen, Wanderer! Setz dich, die Flöte ist gestimmt, und ich habe ein Rätsel für dich.",
+   "en": "Welcome, wanderer! Sit down, the flute is tuned, and I have a riddle for you."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe einen Mund, der nie spricht, und ein Bett, in dem ich nie schlafe. Was bin ich?",
+    "en": "I have a mouth that never speaks and a bed in which I never sleep. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Fluss",
+     "Ein Berg",
+     "Eine Flöte"
+    ],
+    "en": [
+     "A river",
+     "A mountain",
+     "A flute"
+    ]
+   },
+   "geloest": {
+    "de": "Ein Fluss, wunderbar! Spiel mir ein Lied, wenn du mich wiedersiehst.",
+    "en": "A river, wonderful! Play me a song when you see me again."
+   },
+   "falsch": {
+    "de": "Nicht ganz. Denk ans Wasser, das ins Tal fließt.",
+    "en": "Not quite. Think of the water flowing into the valley."
+   }
+  }
+ }
+]

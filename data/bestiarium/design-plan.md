@@ -195,7 +195,60 @@ Review every downloaded picture before students see it: searches return wrong su
 - [x] Languages: English and German
 - [x] Title: The Scattered Bestiary
 - [x] Sacred beings are won by talking
-- [ ] Is the TeachingTools tile world the engine you meant?
+- [x] Engine: one shared world data set with two renderers, a 3D stage and the tile map (see “World and look” below)
 - [ ] Are the lists of 52 sacred beings and 53 legendary beasts right?
 - [ ] May sacred beings' cards be played in duels, or are they collection only?
 - [ ] Should figures from living religions that are not in the sacred list, such as Iblis or the devil, still be duelled?
+
+## World and look (Dec 9, 2026)
+
+Decided with @DonMischo; built the same day.
+
+**One world, two renderers.** Every map is a raster plus an object list (`frontend/src/lib/bestiarium/karten`). Walking, talking and picking up live in `components/bestiarium/lauf.ts` and are shared, so both looks play the same.
+
+| Look | For | How it is made |
+| --- | --- | --- |
+| 3D stage, storybook style (look B of the style samples) | default | painted ground texture, Blender kit `scripts/bestiarium/modelle/baue.py`, instanced in `components/bestiarium/drei/szene.ts`; detail “fine” or “light” |
+| Tile map | calm alternative for neurodivergent students | `scripts/bestiarium/karte_malen.py` paints soft shores, road borders and nine tree species in four sizes from the CC0 tileset; a second layer hides the player behind crowns and roofs |
+
+**Navigation like Diablo 2, no action combat.** Fixed camera above the player, click to walk, a teleport stone in every region, the capital Aldermark as hub. Encounters stay as designed above. The player always stands on a grid cell and only the drawing glides, so nobody gets stuck in a wall; free movement and real-time combat can replace this later without touching the map data.
+
+**Aldermark.** Walled capital with market square, cathedral, Great Library (Lexi, start of the game), town hall, guild hall, inn, half-timbered streets, canal and south gate to the village. Fields, forest and rivers lie around it, no swamp.
+
+**Roads and stones.** Regions connect through paths at the map edge (`welt_verbinden.py`). A path opens when the keeper of the region is beaten, as before. A stone works once touched; the capital is always reachable.
+
+**Buildings.** 36 interiors from templates that follow real floor plans (cathedral with nave, aisles, pillar rows and choir; library with shelf aisles; great hall with long tables). Up to two creatures of the matching sub-area live in each house.
+
+**It should feel real.** Buildings keep real proportions and parts, then get taller and more colourful. The kit bevels large edges so shapes catch light instead of looking like blocks.
+
+**Known faults of the old 3D worlds, and what prevents them here**
+
+| Fault | Prevention |
+| --- | --- |
+| Stuck in a wall | grid-based position; a test checks that no tall model stands on a walkable cell |
+| Seeing through walls | camera fixed outside all geometry; interiors are open at the front like a doll's house |
+| Flickering overlapping textures | no two surfaces in one plane (water, surroundings and shadows have their own heights), narrow depth range |
+
+**Sound and reading.** Three looping pieces set in REAPER (`scripts/bestiarium/musik/komponiere.py`), off until the music button is pressed. A speaker button next to dialogue, questions and wiki pages uses the browser's speech output.
+
+**Pictures.** `wesen_bilder.py` generates card art locally with ComfyUI and the Comic Magic LoRA; a picture shows in the game only after its id is entered in `lib/bestiarium/bilder.json`. `cc_bilder_suchen.py` collects freely licensed depictions from Wikimedia Commons as candidates for review (metadata only, nothing is downloaded). Sacred beings get no generated picture.
+
+**Build order of the map files:** `<region>_raster.py` or `stadt_raster.py` → `welt_verbinden.py` → `karte_malen.py alle` (tiles, ground textures, interiors).
+
+**Added the same day after play-testing**
+
+- **Free movement:** the player is a circle that slides along blocked cells; hold the mouse button to walk towards the pointer, click to path-find, Shift sneaks (shy creatures let a sneaking player come closer). Doors and exits fire only when the player stands on them, and planned routes avoid them.
+- **Look B, second pass:** procedural surface detail in the shader (roof tiles, masonry, wood, plaster, foliage), baked ambient occlusion in the kit, warm low sun, a miniature tilt-shift blur with colour grading on “fine”, crooked half-timbered houses with flower boxes, shutters and lanterns. The camera never shows the area outside the map.
+- **Occlusion:** a dithered see-through circle follows the player; hidden creatures and items further away appear as dark silhouettes with a thin outline. Villagers are 3D figures (TaskCrawler avatars); Lexi has her own model built from her pixel portrait.
+- **Storeys:** houses have as many floors as their height suggests, connected by stairs (79 rooms in 37 houses).
+- **Items:** five rarities (common, uncommon, magical, epic, legendary), stacking bag, thalers, four vendors, gear with a place bonus in “Three Places” (at most three pieces, at most +3 per place, only where one of your cards lies), finds scattered by Poisson-disc sampling away from people and creatures, a companion creature that fetches items within a range set by its rarity.
+- **Regions:** Moor and marsh (26 creatures) and Caves and mines (30) are reviewed against sources and playable.
+- **Pictures:** the first batch (Comic Magic LoRA) was too creepy for students and is withdrawn (`data/bestiarium/bilder_verworfen_comic`). New pictures use the Magic Academy LoRA at strength 0.8 with a prompt that only says what should be visible (Flux has no negative prompt). The workflow lives in `data/bestiarium/wesen_workflow.json` and can be edited in ComfyUI.
+
+**Still open**
+
+- [ ] Devices: check “light” on a real school tablet
+- [ ] Castle map: still a flat ground plan; it deserves a keep with real rooms
+- [ ] Review calls made by the text reviewers: Camazotz, Kalku, Behemoth and Bunyip were changed from duel to riddle (living traditions); Ifrit likewise
+- [ ] Creatures in 3D are flat pictures above the stage; a 3D figure per creature is not planned
+- [ ] Better instruments for the music (REAPER has only its own synth installed)

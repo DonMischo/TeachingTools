@@ -1,0 +1,1533 @@
+{
+ "breite": 76,
+ "hoehe": 58,
+ "raster": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTT",
+  "T.TTTT..TTTTTT.TT..*..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~..TTTT.TT*.TTTT.TTTT",
+  "T..*...*fffffffffffff.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~..ffffffffff.*....*T",
+  "TT.T.*..fffffffffffff.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~..ffffffffff.T....TT",
+  "T..*..*.fffffffffffff..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~**ffffffffff.......T",
+  "TT...YYT..T..o..YY.......TYYTTTTTTTTTTTTTTTTTTTTYYTTTT~~YY....o*..T..YY.*.TT",
+  "TT..TYY#########YY########YY####################YY####~~YY###########YY...TT",
+  "TTT*..#TTgTTggggTTTTgTTgTTT#TgTgHHHHHHHHHHHHTTTg#gggTg~~ggggTTgTTTggT#.....T",
+  "TTfffT#TTgTgTggTTTTTTgTgTgT#gTTgHHHHHHHHHHHHTggT#gggTT~~gTTTgTgTTgggg#.fffTT",
+  "T.fff.#TgTgTTTgTgggTTggTggg#ggggHHHHHHHHHHHHTTgg#TTgTg~~TTTTggTTgTTgT#.fff.T",
+  "TTfff.#TTggTTgTTgTTTTggggTT#TggTHHHHHHHHHHHHggTg#TTgTg~~TTgggTTTggggg#.fff.T",
+  "TTfff.#ggTggTgggTgTTggTTTgT#ggggHHHHHHHHHHHHgTTT#gTTTg~~gTTggTTggggTg#offfTT",
+  "T*fffo#TgTHHHHHHHHHHHgTHHHH#ggTTHHHHHHHHHHHHgTTT#TTggg~~ggHHHHHHHHHHg#.fffTT",
+  "T.fff.#gggHHHHHHHHHHHgTHHHH#gTggHHHHHHHHHHHHTTTT#gggTT~~ggHHHHHHHHHHg#.fffTT",
+  "TTfff.#gggHHHHHHHHHHHgsssss#TTTTHHHHHHHHHHHHgggg#TTgTT~~sssssssssssss#.fffTT",
+  "T.fff.#ggTHHHHHHHHHHHgsssss#sssossssosssosssosss#TTggg~~sssssossssoss#.fff.T",
+  "TT*...#TgTHHHHHHHHHHHgsTTTg#osssssssssssssssssss#ggTTT~~ssggggggggggg#....TT",
+  "TT.T.YYTTgHHHHHHHHHHHgsTTTg#ooosssssssssssssssss#TgTgg~~ssTggggggTgggYY..TTT",
+  "T....YYTggHHHHHHHHHHHTsgTTg#sssssossossossosssss#gTTgg~~ssggTggggggggYY...TT",
+  "TTfff.#TTTHHHHHHHHHHHTsTTgYY#########ss#########YYgggT~~ssgHHHHHHHHHg#.fffTT",
+  "T.fffT#gsssssosssosssssgggYYgTgggTgg#ss#ggggggggYYgTgg~~soTHHHHHHHHHg#.fffTT",
+  "T.fff.#gTssssssssssssTsgggggHHHHHHHH#ss#HHHHHHTTggTTgT~~ssgHHHHHHHHHg#.fffTT",
+  "T.fff.#gTssssssssssssTsHHHHHHHHHHHHH#ss#HHHHHHHHHHHHHH~~ssTHHHHHHHHHg#offfTT",
+  "TTfffo#TsssssssssssssssHHHHHHHHHHHHH#ss#HHHHHHHHHHHHHH~~ssTHHHHHHHHHg#.fffTT",
+  "TTfff.#sssssssssssssssssssssssssssssssssssssssssssssssbbsssssssssssss#*fffTT",
+  "TTfff.#ssosssssosssssosssssossssssssssssssssssssssssssbbsssssssssssss#*fff.T",
+  "TTfff*#TggggTggggsgggggggggggssssssosssosssssssTososss~~ssTsssssssTss#.fffTT",
+  "T.fffT#ggggggggggsggggTgTggggsWWWWWswwwssWWWWWsTssssss~~ssTssosssoTss#....TT",
+  "T....YYHHHHHHHHHHsHHHHHHHHHHHsWWWWWswwwssWWWWWsTssssos~~ssggggggggggsYYT...T",
+  "TT...YYHHHHHHHHHHsHHHHHHHHHHHsWWWWWssssssWWWWWsTssssss~~ssggggggggggsYYT.*.T",
+  "TT..*.#sssssssssssssssssssssssWWWWWssssssWWWWWssssssss~~ssHHHHHHHHHHs#.fffTT",
+  "TTfff*#sssossssssssssssssssssssssssosssossooosssssssss~~ssHHHHHHHHHHs#.fffTT",
+  "TTfff*#gggggggggggggggsggggggggggssgggggggTggsggggss~~~~sssssssssssss#.fff.T",
+  "TTfff.#ggggggggggggTggsgggggggTggssggggggggggsggggss~~~~ssssossssssss#.fffTT",
+  "T.fffo#HHHHHHHHHHHHHHHsHHHHHHHHHHssHHHHHHHHHHsHHHHss~~ssssggggggggggs#TfffTT",
+  "TTfff.#HHHHHHHHHHHHHHHsHHHHHHHHHHssHHHHHHHHHHsHHHHss~~ssssggggggggggs#offfTT",
+  "T.fff.#sssssssssssssssssssssssssssssssssssssssssssss~~ssHHHHHHHHHHHHs#.fff.T",
+  "T.fff.#sosswwwsssssssssssssossssssssssssosssssssosss~~ssHHHHHHHHHHHHs#*fffTT",
+  "TTfff.#ggsswwwsggTggggggsggggggggssgggggggggsgTgggss~~sssssssssssssss#*fff*T",
+  "T....YYgTssssssggTggggggsggggTgggsogggTgggggsgggggss~~sssssssosssssosYY...TT",
+  "TT.*.YYHHHHHsHHHHHHHHHHHsHHHHHHHHssHHHHHHHHHsHHHHHso~~ssggggTgTggggTsYYT...T",
+  "T.....#HHHHHsHHHHHHHHHHHsHHHHHHHHssHHHHHHHHHsHHHHHss~~osgTgTgggggggTs#....TT",
+  "TTfff.#sssssssssssssssssssssssssssssssssssssssssssss~~ssHHHHHHHHHHHHs#.fff*T",
+  "TTfff.#sssossssssssosssssssossssssssssssssssssssssss~~ssHHHHHHHHHHHHs#.fff.T",
+  "T*fff*#ggggggg,,gggggggsgggggggggsssssssssogggggggssbbsssssssssssssss#.fff.T",
+  "TTfffo#T,,,,,,,,,,,,,,TsgggggggggsTsssssooogggggggssbbssssssosssssoss#.fffTT",
+  "T.fff.#T,.~~~~TT**T*.,,sHHHHHHHHHsTsossosssHHHHHHHss~~ssTTTTTggggTTTg#offfTT",
+  "TTfff.#T,T~~~~*.***.T,TsHHHHHHHHHosssssssssHHHHHHHss~~ssTgTTggTgTTTgg#*fffTT",
+  "TTfffT#T,,,,,,,,,,,,,,Tsssssssssssssssssssssssssssss~~ssTTgTTTTTggggg#.fff.T",
+  "TT.T.T#TTTTTTTTTTTTTTTTssssssossssHHHssHHHssssosssss~~ssTgggTTTgTTTgg#...*TT",
+  "TTT.*YY#########YY########YY######HHHssHHH########YY~~YY######YY#####YY...TT",
+  "TT...YY....T...TYY.T.....TYY...*..ggg,,ggg.*......YY~~YY..T..*YY.....YY...TT",
+  "TT.......*...*........o.............o,,o...ooo......~~......o............TTT",
+  "TT...***,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,bb,,,,,,,,,,,,,,*.....*T",
+  "T.*T....fffffffffffff..ffffffffffff..,,..fffffffff..~~..ffffffffffff*.....TT",
+  "T.T.....fffffffffffffT.ffffffffffff..,,..fffffffff.T~~..ffffffffffff..**..TT",
+  "T.T..T.TfffffffffffffTTffffffffffff.T,,.TfffffffffTT~~TTffffffffffffTTT*TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "gebiete": {},
+ "objekte": [
+  {
+   "art": "bau",
+   "typ": "burg",
+   "x": 32,
+   "y": 7,
+   "b": 12,
+   "saat": 18462,
+   "innen": "rittersaal",
+   "kennung": "burg",
+   "name": {
+    "de": "Burg Aldermark: Rittersaal",
+    "en": "Aldermark Castle: great hall"
+   },
+   "t": 8
+  },
+  {
+   "art": "bau",
+   "typ": "kathedrale",
+   "x": 10,
+   "y": 18,
+   "b": 11,
+   "saat": 423683,
+   "innen": "kathedrale",
+   "name": {
+    "de": "Kathedrale",
+    "en": "Cathedral"
+   }
+  },
+  {
+   "art": "bau",
+   "typ": "rathaus",
+   "x": 28,
+   "y": 22,
+   "b": 8,
+   "saat": 692524,
+   "innen": "rathaus",
+   "name": {
+    "de": "Rathaus",
+    "en": "Town hall"
+   }
+  },
+  {
+   "art": "bau",
+   "typ": "gildenhaus",
+   "x": 40,
+   "y": 22,
+   "b": 6,
+   "saat": 454175,
+   "dach": "violett",
+   "innen": "gildenhaus",
+   "name": {
+    "de": "Gildenhaus",
+    "en": "Guild hall"
+   }
+  },
+  {
+   "art": "bau",
+   "typ": "bibliothek",
+   "x": 59,
+   "y": 22,
+   "b": 9,
+   "saat": 901888,
+   "innen": "bibliothek",
+   "name": {
+    "de": "Große Bibliothek",
+    "en": "Great Library"
+   }
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 28,
+   "y": 40,
+   "b": 5,
+   "saat": 915015,
+   "stock": 3,
+   "dach": "rot",
+   "giebel": false,
+   "laden": [
+    "#e0a020",
+    "#f8f0e0"
+   ],
+   "innen": "wirtshaus",
+   "name": {
+    "de": "Wirtshaus »Zum goldenen Greif«",
+    "en": "The Golden Griffin inn"
+   }
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 35,
+   "y": 40,
+   "b": 4,
+   "saat": 718526,
+   "stock": 2,
+   "dach": "schiefer",
+   "giebel": true,
+   "innen": "schmiede",
+   "name": {
+    "de": "Schmiede",
+    "en": "Smithy"
+   }
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 23,
+   "y": 22,
+   "b": 5,
+   "saat": 272323,
+   "stock": 3,
+   "dach": "orange",
+   "giebel": true,
+   "laden": [
+    "#d83030",
+    "#f8f0e0"
+   ],
+   "innen": "backstube",
+   "name": {
+    "de": "Bäckerei",
+    "en": "Bakery"
+   }
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 23,
+   "y": 12,
+   "b": 4,
+   "saat": 577694,
+   "stock": 3,
+   "dach": "rot",
+   "giebel": true
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 46,
+   "y": 22,
+   "b": 4,
+   "saat": 493652,
+   "stock": 3,
+   "dach": "gruen",
+   "giebel": true,
+   "innen": "wohnhaus",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 50,
+   "y": 22,
+   "b": 4,
+   "saat": 599148,
+   "stock": 4,
+   "dach": "gruen",
+   "giebel": true,
+   "laden": [
+    "#2a7ad0",
+    "#f8f0e0"
+   ]
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 7,
+   "y": 28,
+   "b": 3,
+   "saat": 902665,
+   "stock": 3,
+   "dach": "rot",
+   "giebel": true
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 10,
+   "y": 28,
+   "b": 4,
+   "saat": 372882,
+   "stock": 2,
+   "dach": "rot",
+   "giebel": true
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 14,
+   "y": 28,
+   "b": 3,
+   "saat": 306175,
+   "stock": 4,
+   "dach": "rot",
+   "giebel": true,
+   "laden": [
+    "#30a060",
+    "#f8f0e0"
+   ]
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 18,
+   "y": 28,
+   "b": 3,
+   "saat": 868408,
+   "stock": 3,
+   "dach": "schiefer",
+   "giebel": true,
+   "innen": "wohnhaus",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 21,
+   "y": 28,
+   "b": 3,
+   "saat": 303874,
+   "stock": 3,
+   "dach": "rot",
+   "giebel": false
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 24,
+   "y": 28,
+   "b": 5,
+   "saat": 131996,
+   "stock": 3,
+   "dach": "rot",
+   "giebel": false,
+   "laden": [
+    "#d83030",
+    "#f8f0e0"
+   ]
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 7,
+   "y": 34,
+   "b": 5,
+   "saat": 179922,
+   "stock": 2,
+   "dach": "rot",
+   "giebel": true
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 12,
+   "y": 34,
+   "b": 4,
+   "saat": 939465,
+   "stock": 3,
+   "dach": "blau",
+   "giebel": true
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 16,
+   "y": 34,
+   "b": 3,
+   "saat": 416118,
+   "stock": 3,
+   "dach": "rot",
+   "giebel": true,
+   "innen": "wohnhaus",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 19,
+   "y": 34,
+   "b": 3,
+   "saat": 436278,
+   "stock": 2,
+   "dach": "orange",
+   "giebel": true,
+   "laden": [
+    "#2a7ad0",
+    "#f8f0e0"
+   ]
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 23,
+   "y": 34,
+   "b": 3,
+   "saat": 262184,
+   "stock": 3,
+   "dach": "rot",
+   "giebel": false
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 26,
+   "y": 34,
+   "b": 4,
+   "saat": 527221,
+   "stock": 3,
+   "dach": "orange",
+   "giebel": false,
+   "laden": [
+    "#2a7ad0",
+    "#f8f0e0"
+   ]
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 30,
+   "y": 34,
+   "b": 3,
+   "saat": 751465,
+   "stock": 3,
+   "dach": "gruen",
+   "giebel": true
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 35,
+   "y": 34,
+   "b": 3,
+   "saat": 330022,
+   "stock": 3,
+   "dach": "rot",
+   "giebel": false,
+   "innen": "wohnhaus",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 38,
+   "y": 34,
+   "b": 3,
+   "saat": 394526,
+   "stock": 3,
+   "dach": "rot",
+   "giebel": true,
+   "laden": [
+    "#e0a020",
+    "#f8f0e0"
+   ]
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 41,
+   "y": 34,
+   "b": 4,
+   "saat": 866866,
+   "stock": 3,
+   "dach": "rot",
+   "giebel": false,
+   "laden": [
+    "#2a7ad0",
+    "#f8f0e0"
+   ]
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 46,
+   "y": 34,
+   "b": 4,
+   "saat": 151071,
+   "stock": 3,
+   "dach": "rot",
+   "giebel": true
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 7,
+   "y": 40,
+   "b": 5,
+   "saat": 200830,
+   "stock": 2,
+   "dach": "rot",
+   "giebel": false
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 13,
+   "y": 40,
+   "b": 3,
+   "saat": 789850,
+   "stock": 2,
+   "dach": "rot",
+   "giebel": false,
+   "innen": "wohnhaus",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 16,
+   "y": 40,
+   "b": 3,
+   "saat": 360943,
+   "stock": 3,
+   "dach": "rot",
+   "giebel": true
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 19,
+   "y": 40,
+   "b": 5,
+   "saat": 504722,
+   "stock": 2,
+   "dach": "rot",
+   "giebel": false
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 25,
+   "y": 40,
+   "b": 3,
+   "saat": 732236,
+   "stock": 4,
+   "dach": "orange",
+   "giebel": true,
+   "laden": [
+    "#2a7ad0",
+    "#f8f0e0"
+   ]
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 39,
+   "y": 40,
+   "b": 5,
+   "saat": 555633,
+   "stock": 3,
+   "dach": "rot",
+   "giebel": false
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 45,
+   "y": 40,
+   "b": 5,
+   "saat": 915671,
+   "stock": 3,
+   "dach": "orange",
+   "giebel": false,
+   "innen": "wohnhaus",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 24,
+   "y": 46,
+   "b": 3,
+   "saat": 113407,
+   "stock": 3,
+   "dach": "rot",
+   "giebel": false
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 27,
+   "y": 46,
+   "b": 3,
+   "saat": 991603,
+   "stock": 3,
+   "dach": "rot",
+   "giebel": true
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 30,
+   "y": 46,
+   "b": 3,
+   "saat": 365503,
+   "stock": 2,
+   "dach": "rot",
+   "giebel": false
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 43,
+   "y": 46,
+   "b": 4,
+   "saat": 385834,
+   "stock": 2,
+   "dach": "orange",
+   "giebel": true
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 47,
+   "y": 46,
+   "b": 3,
+   "saat": 446744,
+   "stock": 2,
+   "dach": "gruen",
+   "giebel": false,
+   "innen": "wohnhaus",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 58,
+   "y": 12,
+   "b": 5,
+   "saat": 363746,
+   "stock": 4,
+   "dach": "rot",
+   "giebel": true
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 63,
+   "y": 12,
+   "b": 5,
+   "saat": 665924,
+   "stock": 4,
+   "dach": "rot",
+   "giebel": false
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 58,
+   "y": 30,
+   "b": 4,
+   "saat": 987031,
+   "stock": 3,
+   "dach": "rot",
+   "giebel": false,
+   "laden": [
+    "#2a7ad0",
+    "#f8f0e0"
+   ]
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 62,
+   "y": 30,
+   "b": 3,
+   "saat": 379330,
+   "stock": 4,
+   "dach": "rot",
+   "giebel": true
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 65,
+   "y": 30,
+   "b": 3,
+   "saat": 5824,
+   "stock": 3,
+   "dach": "orange",
+   "giebel": false,
+   "innen": "wohnhaus",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 56,
+   "y": 36,
+   "b": 5,
+   "saat": 514739,
+   "stock": 2,
+   "dach": "orange",
+   "giebel": false,
+   "laden": [
+    "#2a7ad0",
+    "#f8f0e0"
+   ]
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 61,
+   "y": 36,
+   "b": 3,
+   "saat": 438354,
+   "stock": 3,
+   "dach": "orange",
+   "giebel": false
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 64,
+   "y": 36,
+   "b": 4,
+   "saat": 392896,
+   "stock": 3,
+   "dach": "blau",
+   "giebel": false
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 56,
+   "y": 42,
+   "b": 4,
+   "saat": 616946,
+   "stock": 3,
+   "dach": "rot",
+   "giebel": false
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 60,
+   "y": 42,
+   "b": 4,
+   "saat": 646936,
+   "stock": 2,
+   "dach": "orange",
+   "giebel": false,
+   "innen": "wohnhaus",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "art": "bau",
+   "typ": "fachwerk",
+   "x": 64,
+   "y": 42,
+   "b": 4,
+   "saat": 315767,
+   "stock": 2,
+   "dach": "rot",
+   "giebel": true
+  },
+  {
+   "art": "bau",
+   "typ": "stadttor",
+   "x": 34,
+   "y": 49,
+   "b": 8,
+   "saat": 7,
+   "tor": true
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 5,
+   "y": 5,
+   "b": 2,
+   "t": 2,
+   "saat": 943278
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 16,
+   "y": 5,
+   "b": 2,
+   "t": 2,
+   "saat": 921417
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 26,
+   "y": 5,
+   "b": 2,
+   "t": 2,
+   "saat": 358771
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 48,
+   "y": 5,
+   "b": 2,
+   "t": 2,
+   "saat": 299671
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 56,
+   "y": 5,
+   "b": 2,
+   "t": 2,
+   "saat": 482583
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 69,
+   "y": 5,
+   "b": 2,
+   "t": 2,
+   "saat": 886887
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 5,
+   "y": 50,
+   "b": 2,
+   "t": 2,
+   "saat": 722283
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 16,
+   "y": 50,
+   "b": 2,
+   "t": 2,
+   "saat": 359491
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 26,
+   "y": 50,
+   "b": 2,
+   "t": 2,
+   "saat": 441094
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 50,
+   "y": 50,
+   "b": 2,
+   "t": 2,
+   "saat": 729127
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 54,
+   "y": 50,
+   "b": 2,
+   "t": 2,
+   "saat": 861603
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 62,
+   "y": 50,
+   "b": 2,
+   "t": 2,
+   "saat": 259441
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 69,
+   "y": 50,
+   "b": 2,
+   "t": 2,
+   "saat": 185542
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 5,
+   "y": 17,
+   "b": 2,
+   "t": 2,
+   "saat": 445258
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 5,
+   "y": 28,
+   "b": 2,
+   "t": 2,
+   "saat": 74604
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 5,
+   "y": 39,
+   "b": 2,
+   "t": 2,
+   "saat": 262694
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 69,
+   "y": 17,
+   "b": 2,
+   "t": 2,
+   "saat": 443266
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 69,
+   "y": 28,
+   "b": 2,
+   "t": 2,
+   "saat": 837908
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 69,
+   "y": 39,
+   "b": 2,
+   "t": 2,
+   "saat": 1887
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 26,
+   "y": 19,
+   "b": 2,
+   "t": 2,
+   "saat": 387277
+  },
+  {
+   "art": "bau",
+   "typ": "wehrturm",
+   "x": 48,
+   "y": 19,
+   "b": 2,
+   "t": 2,
+   "saat": 662384
+  },
+  {
+   "art": "brunnen",
+   "x": 36,
+   "y": 27
+  },
+  {
+   "art": "stand",
+   "x": 30,
+   "y": 27
+  },
+  {
+   "art": "stand",
+   "x": 41,
+   "y": 27
+  },
+  {
+   "art": "brunnen",
+   "x": 11,
+   "y": 37
+  },
+  {
+   "art": "laterne",
+   "x": 9,
+   "y": 25
+  },
+  {
+   "art": "laterne",
+   "x": 15,
+   "y": 25
+  },
+  {
+   "art": "laterne",
+   "x": 21,
+   "y": 25
+  },
+  {
+   "art": "laterne",
+   "x": 27,
+   "y": 25
+  },
+  {
+   "art": "laterne",
+   "x": 10,
+   "y": 31
+  },
+  {
+   "art": "laterne",
+   "x": 8,
+   "y": 37
+  },
+  {
+   "art": "laterne",
+   "x": 27,
+   "y": 37
+  },
+  {
+   "art": "laterne",
+   "x": 40,
+   "y": 37
+  },
+  {
+   "art": "laterne",
+   "x": 48,
+   "y": 37
+  },
+  {
+   "art": "laterne",
+   "x": 10,
+   "y": 43
+  },
+  {
+   "art": "laterne",
+   "x": 19,
+   "y": 43
+  },
+  {
+   "art": "laterne",
+   "x": 27,
+   "y": 43
+  },
+  {
+   "art": "laterne",
+   "x": 29,
+   "y": 49
+  },
+  {
+   "art": "laterne",
+   "x": 46,
+   "y": 49
+  },
+  {
+   "art": "laterne",
+   "x": 60,
+   "y": 33
+  },
+  {
+   "art": "laterne",
+   "x": 61,
+   "y": 39
+  },
+  {
+   "art": "laterne",
+   "x": 67,
+   "y": 39
+  },
+  {
+   "art": "laterne",
+   "x": 60,
+   "y": 45
+  },
+  {
+   "art": "laterne",
+   "x": 66,
+   "y": 45
+  },
+  {
+   "art": "laterne",
+   "x": 61,
+   "y": 15
+  },
+  {
+   "art": "laterne",
+   "x": 66,
+   "y": 15
+  },
+  {
+   "art": "laterne",
+   "x": 35,
+   "y": 26
+  },
+  {
+   "art": "laterne",
+   "x": 39,
+   "y": 26
+  },
+  {
+   "art": "laterne",
+   "x": 35,
+   "y": 31
+  },
+  {
+   "art": "laterne",
+   "x": 39,
+   "y": 31
+  },
+  {
+   "art": "laterne",
+   "x": 48,
+   "y": 26
+  },
+  {
+   "art": "laterne",
+   "x": 50,
+   "y": 26
+  },
+  {
+   "art": "laterne",
+   "x": 31,
+   "y": 15
+  },
+  {
+   "art": "laterne",
+   "x": 44,
+   "y": 15
+  },
+  {
+   "art": "laterne",
+   "x": 33,
+   "y": 18
+  },
+  {
+   "art": "laterne",
+   "x": 42,
+   "y": 18
+  },
+  {
+   "art": "laterne",
+   "x": 13,
+   "y": 20
+  },
+  {
+   "art": "laterne",
+   "x": 17,
+   "y": 20
+  },
+  {
+   "art": "laterne",
+   "x": 61,
+   "y": 27
+  },
+  {
+   "art": "laterne",
+   "x": 65,
+   "y": 27
+  },
+  {
+   "art": "laterne",
+   "x": 34,
+   "y": 39
+  },
+  {
+   "art": "laterne",
+   "x": 33,
+   "y": 47
+  },
+  {
+   "art": "laterne",
+   "x": 42,
+   "y": 44
+  },
+  {
+   "art": "laterne",
+   "x": 52,
+   "y": 28
+  },
+  {
+   "art": "laterne",
+   "x": 51,
+   "y": 40
+  },
+  {
+   "art": "laterne",
+   "x": 54,
+   "y": 41
+  },
+  {
+   "art": "laterne",
+   "x": 57,
+   "y": 20
+  },
+  {
+   "art": "fahne",
+   "x": 36,
+   "y": 15
+  },
+  {
+   "art": "fahne",
+   "x": 40,
+   "y": 15
+  },
+  {
+   "art": "fahne",
+   "x": 36,
+   "y": 18
+  },
+  {
+   "art": "fahne",
+   "x": 39,
+   "y": 18
+  },
+  {
+   "art": "fahne",
+   "x": 36,
+   "y": 46
+  },
+  {
+   "art": "fahne",
+   "x": 39,
+   "y": 46
+  },
+  {
+   "art": "fahne",
+   "x": 36,
+   "y": 52
+  },
+  {
+   "art": "fahne",
+   "x": 39,
+   "y": 52
+  },
+  {
+   "art": "karren",
+   "x": 42,
+   "y": 31
+  },
+  {
+   "art": "heu",
+   "x": 44,
+   "y": 31
+  },
+  {
+   "art": "karren",
+   "x": 29,
+   "y": 17
+  },
+  {
+   "art": "heu",
+   "x": 28,
+   "y": 16
+  },
+  {
+   "art": "heu",
+   "x": 28,
+   "y": 17
+  },
+  {
+   "art": "karren",
+   "x": 40,
+   "y": 45
+  },
+  {
+   "art": "heu",
+   "x": 42,
+   "y": 45
+  },
+  {
+   "art": "karren",
+   "x": 43,
+   "y": 52
+  },
+  {
+   "art": "heu",
+   "x": 45,
+   "y": 52
+  },
+  {
+   "art": "heu",
+   "x": 5,
+   "y": 12
+  },
+  {
+   "art": "heu",
+   "x": 5,
+   "y": 23
+  },
+  {
+   "art": "heu",
+   "x": 5,
+   "y": 34
+  },
+  {
+   "art": "heu",
+   "x": 5,
+   "y": 45
+  },
+  {
+   "art": "heu",
+   "x": 70,
+   "y": 11
+  },
+  {
+   "art": "heu",
+   "x": 70,
+   "y": 22
+  },
+  {
+   "art": "heu",
+   "x": 70,
+   "y": 35
+  },
+  {
+   "art": "heu",
+   "x": 70,
+   "y": 46
+  },
+  {
+   "art": "heu",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "art": "heu",
+   "x": 62,
+   "y": 5
+  },
+  {
+   "art": "heu",
+   "x": 22,
+   "y": 52
+  },
+  {
+   "art": "heu",
+   "x": 60,
+   "y": 52
+  }
+ ],
+ "start": [
+  37,
+  30
+ ],
+ "stein": [
+  49,
+  27
+ ],
+ "bild": "/bestiarium/karten/city.png",
+ "ausgaenge": [
+  {
+   "p": [
+    37,
+    57
+   ],
+   "ziel": "village",
+   "an": [
+    1,
+    16
+   ]
+  }
+ ],
+ "tueren": [
+  {
+   "p": [
+    38,
+    15
+   ],
+   "ziel": "city-burg0",
+   "name": {
+    "de": "Burg Aldermark: Rittersaal",
+    "en": "Aldermark Castle: great hall"
+   }
+  },
+  {
+   "p": [
+    15,
+    20
+   ],
+   "ziel": "city-kathedrale0",
+   "name": {
+    "de": "Kathedrale",
+    "en": "Cathedral"
+   }
+  },
+  {
+   "p": [
+    32,
+    24
+   ],
+   "ziel": "city-rathaus0",
+   "name": {
+    "de": "Rathaus",
+    "en": "Town hall"
+   }
+  },
+  {
+   "p": [
+    43,
+    24
+   ],
+   "ziel": "city-gildenhaus0",
+   "name": {
+    "de": "Gildenhaus",
+    "en": "Guild hall"
+   }
+  },
+  {
+   "p": [
+    63,
+    24
+   ],
+   "ziel": "city-bibliothek0",
+   "name": {
+    "de": "Große Bibliothek",
+    "en": "Great Library"
+   }
+  },
+  {
+   "p": [
+    30,
+    42
+   ],
+   "ziel": "city-wirtshaus0",
+   "name": {
+    "de": "Wirtshaus »Zum goldenen Greif«",
+    "en": "The Golden Griffin inn"
+   }
+  },
+  {
+   "p": [
+    37,
+    42
+   ],
+   "ziel": "city-schmiede0",
+   "name": {
+    "de": "Schmiede",
+    "en": "Smithy"
+   }
+  },
+  {
+   "p": [
+    25,
+    24
+   ],
+   "ziel": "city-backstube0",
+   "name": {
+    "de": "Bäckerei",
+    "en": "Bakery"
+   }
+  },
+  {
+   "p": [
+    48,
+    24
+   ],
+   "ziel": "city-wohnhaus0",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "p": [
+    19,
+    30
+   ],
+   "ziel": "city-wohnhaus1",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "p": [
+    17,
+    36
+   ],
+   "ziel": "city-wohnhaus2",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "p": [
+    36,
+    36
+   ],
+   "ziel": "city-wohnhaus3",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "p": [
+    14,
+    42
+   ],
+   "ziel": "city-wohnhaus4",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "p": [
+    47,
+    42
+   ],
+   "ziel": "city-wohnhaus5",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "p": [
+    48,
+    48
+   ],
+   "ziel": "city-wohnhaus6",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "p": [
+    66,
+    32
+   ],
+   "ziel": "city-wohnhaus7",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "p": [
+    62,
+    44
+   ],
+   "ziel": "city-wohnhaus8",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  }
+ ]
+}

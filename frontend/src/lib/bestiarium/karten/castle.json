@@ -33,9 +33,9 @@
   "TT...O...%T.T..x#################YYYO.......YYYT",
   "TT.......x.......................YYY........YYYT",
   "TT...............................YYY########YYYT",
-  "TT.........T..x................................T",
+  "TT.........T..x................................,",
   "TTTTT...TTTTTTTTTTTTTT..TT.T..TTTTTTTTTTTTT..T.T",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTTTT,TTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "gebiete": {
   "ruins": [
@@ -163,5 +163,90 @@
   2,
   17
  ],
- "bild": "/bestiarium/karten/castle.png"
+ "bild": "/bestiarium/karten/castle.png",
+ "stein": [
+  2,
+  15
+ ],
+ "ausgaenge": [
+  {
+   "p": [
+    22,
+    33
+   ],
+   "ziel": "village",
+   "an": [
+    14,
+    1
+   ]
+  },
+  {
+   "p": [
+    47,
+    31
+   ],
+   "ziel": "graveyard",
+   "an": [
+    1,
+    19
+   ]
+  }
+ ],
+ "tueren": [
+  {
+   "p": [
+    34,
+    6
+   ],
+   "ziel": "castle-turm0",
+   "name": {
+    "de": "Turm",
+    "en": "Tower"
+   }
+  },
+  {
+   "p": [
+    45,
+    6
+   ],
+   "ziel": "castle-turm1",
+   "name": {
+    "de": "Turm",
+    "en": "Tower"
+   }
+  },
+  {
+   "p": [
+    34,
+    31
+   ],
+   "ziel": "castle-turm2",
+   "name": {
+    "de": "Rittersaal",
+    "en": "Great hall"
+   }
+  },
+  {
+   "p": [
+    45,
+    31
+   ],
+   "ziel": "castle-turm3",
+   "name": {
+    "de": "Turm",
+    "en": "Tower"
+   }
+  },
+  {
+   "p": [
+    45,
+    19
+   ],
+   "ziel": "castle-turm4",
+   "name": {
+    "de": "Turm",
+    "en": "Tower"
+   }
+  }
+ ]
 }

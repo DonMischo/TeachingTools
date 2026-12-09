@@ -20,7 +20,7 @@
   "TTTT.....,..~~~.....,.....,.T.~~~~~.....~~~~~~~~~TTT",
   "TT.......,..~~~.*...,.....,...~~~~~~~.~~~~~~~~~~~TTT",
   "TT.......,.~~~......,.....,*..~~~~~~~~~~~~~~~~~~~TTT",
-  "T,,,,,,,,,,bbb,,,,,,,,,,,,,,,~~~~~~~~~~~~~~~~~~~~~TT",
+  ",,,,,,,,,,,bbb,,,,,,,,,,,,,,,~~~~~~~~~~~~~~~~~~~~~TT",
   "T........,.~~~...T.**.T*..,...~~~~~~~~~~~~~~~~~~~..T",
   "TT*......,T~~~.......O....,..T~~~~~~~~~~~~~~~~~~~.TT",
   "TT.......,.~~~.MMM.....RR.,.*.~~~~~~~~~~~~~~~~~~~.TT",
@@ -36,8 +36,8 @@
   "TT.....~......T..~~~.~~~~~,..*..T*.....~..........TT",
   "TT.....*........T~~~...~..,.....T.T...........*...TT",
   "TTT.T*.T........T~~~......,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  "TTTTTT.TTT.TT.TT~~~TTTTTTTTTTTTTTTOTTTTTTTTT.TTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTT.TTT.TT.TT~~~TTTTTTT,TTTTTTTOTTTTTTTTT.TTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTT,TTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "gebiete": {
   "rivers": [
@@ -114,5 +114,57 @@
   2,
   18
  ],
- "bild": "/bestiarium/karten/waters.png"
+ "bild": "/bestiarium/karten/waters.png",
+ "stein": [
+  3,
+  16
+ ],
+ "ausgaenge": [
+  {
+   "p": [
+    0,
+    18
+   ],
+   "ziel": "village",
+   "an": [
+    54,
+    15
+   ]
+  },
+  {
+   "p": [
+    26,
+    35
+   ],
+   "ziel": "moor",
+   "an": [
+    12,
+    1
+   ]
+  }
+ ],
+ "tueren": [
+  {
+   "p": [
+    18,
+    24
+   ],
+   "ziel": "waters-muehle0",
+   "name": {
+    "de": "Mühle",
+    "en": "Mill"
+   }
+  },
+  {
+   "p": [
+    43,
+    4
+   ],
+   "ziel": "waters-hof0",
+   "name": {
+    "de": "Hütte",
+    "en": "Hut"
+   }
+  }
+ ]
 }

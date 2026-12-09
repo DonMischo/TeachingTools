@@ -1,0 +1,289 @@
+{
+  "berggeist": {
+    "frage": {
+      "de": "Je mehr von mir da ist, desto weniger siehst du. Ein einziges Grubenlicht vertreibt mich, und doch wohne ich seit jeher im Berg. Was bin ich?",
+      "en": "The more of me there is, the less you see. A single miner's lamp drives me away, and yet I have always lived in the mountain. What am I?"
+    },
+    "antworten": {
+      "de": ["Die Dunkelheit", "Der Nebel", "Das Gestein"],
+      "en": ["Darkness", "Fog", "Rock"]
+    },
+    "geloest": {
+      "de": "Recht so! Wer das Dunkel kennt, achtet gut auf sein Licht.",
+      "en": "Quite right! Whoever knows the dark takes good care of their light."
+    },
+    "falsch": {
+      "de": "Falsch. Aber wer ehrlich nachdenkt, darf wiederkommen.",
+      "en": "Wrong. But whoever thinks honestly may come back."
+    }
+  },
+  "laurin": {
+    "frage": {
+      "de": "Ich komme jeden Tag zweimal und bleibe nur kurz. Ich bin nicht Tag und bin nicht Nacht. In meinem Licht glühen die Berge rot. Was bin ich?",
+      "en": "I come twice every day and stay only a short while. I am not day and I am not night. In my light the mountains glow red. What am I?"
+    },
+    "antworten": {
+      "de": ["Die Dämmerung", "Der Vollmond", "Das Gewitter"],
+      "en": ["Twilight", "The full moon", "A thunderstorm"]
+    },
+    "geloest": {
+      "de": "Du hast gefunden, was ich einst vergaß, und darfst meinen Garten leuchten sehen.",
+      "en": "You have found what I once forgot, and you may watch my garden glow."
+    },
+    "falsch": {
+      "de": "Nein. Rühr den Faden nicht an und denk noch einmal nach.",
+      "en": "No. Do not touch the thread, and think again."
+    }
+  },
+  "skarbnik": {
+    "frage": {
+      "de": "Aus dem Berg holt man mich, weiß wie Schnee. In jeder Suppe bin ich, doch niemand sieht mich. Wasser lässt mich verschwinden. Was bin ich?",
+      "en": "I am dug from the mountain, white as snow. I am in every soup, yet nobody sees me. Water makes me vanish. What am I?"
+    },
+    "antworten": {
+      "de": ["Salz", "Silber", "Kreide"],
+      "en": ["Salt", "Silver", "Chalk"]
+    },
+    "geloest": {
+      "de": "Richtig, Kumpel. Du weißt, was die Erde hergibt, geh mit Glück.",
+      "en": "Right, mate. You know what the earth gives; good luck go with you."
+    },
+    "falsch": {
+      "de": "Nein, Kumpel. Wer sorgfältig arbeitet, denkt auch sorgfältig nach.",
+      "en": "No, mate. Those who work carefully also think carefully."
+    }
+  },
+  "cyclope": {
+    "frage": {
+      "de": "Ich bin das schwarze Kind eines hellen Vaters. Ein Vogel ohne Flügel, steige ich bis zu den Wolken. Wer mir begegnet, dem tränen die Augen. Wer bin ich?",
+      "en": "I am the black child of a bright father. A bird without wings, I rise up to the clouds. Whoever meets me gets tears in their eyes. Who am I?"
+    },
+    "antworten": {
+      "de": ["Der Rauch", "Die Krähe", "Die Gewitterwolke"],
+      "en": ["Smoke", "The crow", "The thundercloud"]
+    },
+    "geloest": {
+      "de": "Ha! Richtig. Der Rauch aus meiner Schmiede beißt mir jeden Tag ins Auge.",
+      "en": "Ha! Right. The smoke from my forge stings my eye every day."
+    },
+    "falsch": {
+      "de": "Falsch! Mein eines Auge sieht genau, dass du geraten hast.",
+      "en": "Wrong! My one eye can see perfectly well that you guessed."
+    },
+    "herkunft": {
+      "de": "Antikes griechisches Rätsel aus der Anthologia Graeca (Buch 14)",
+      "en": "Ancient Greek riddle from the Greek Anthology (Book 14)"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Greek_riddles"
+  },
+  "dvergar": {
+    "frage": {
+      "de": "Hell klingt er und geht harte Wege, die er schon oft gegangen ist. Zwei Münder hat er und küsst sehr fest, und nur auf Gold tritt er. Wer ist das?",
+      "en": "Harshly he clangs and treads hard paths he has trodden before. He has two mouths and kisses mightily, and on gold alone he walks. Who is he?"
+    },
+    "antworten": {
+      "de": ["Der Hammer des Goldschmieds", "Der Ring am Finger", "Der Amboss"],
+      "en": ["The goldsmith's hammer", "The ring on a finger", "The anvil"]
+    },
+    "geloest": {
+      "de": "Gut gedacht! Nun höre ich dir zu, aber fass dich kurz.",
+      "en": "Well thought! Now I will listen to you, but keep it short."
+    },
+    "falsch": {
+      "de": "Falsch. Geh, mein Eisen wird kalt, während du rätst.",
+      "en": "Wrong. Off you go; my iron grows cold while you guess."
+    },
+    "herkunft": {
+      "de": "Altnordisches Rätsel des Gestumblindi aus der isländischen Hervarar saga",
+      "en": "Old Norse riddle of Gestumblindi from the Icelandic Hervarar saga"
+    },
+    "quelle": "https://sacred-texts.com/neu/onp/onp17.htm"
+  },
+  "dwarf": {
+    "frage": {
+      "de": "Ich bestehe aus lauter Löchern, Loch an Loch, und halte doch fest. Aus Eisen bin ich geschmiedet. Was bin ich?",
+      "en": "I am made of nothing but holes, hole after hole, and yet I hold fast. I am forged from iron. What am I?"
+    },
+    "antworten": {
+      "de": ["Eine Kette", "Ein Seil", "Ein Schloss"],
+      "en": ["A chain", "A rope", "A lock"]
+    },
+    "geloest": {
+      "de": "Glück auf, richtig! Du hast das Zeug zum Schmied.",
+      "en": "Correct! You have the makings of a smith."
+    },
+    "falsch": {
+      "de": "Falsch. Schürf noch ein wenig weiter, die Antwort liegt tiefer.",
+      "en": "Wrong. Dig a little further; the answer lies deeper."
+    }
+  },
+  "ifrit": {
+    "frage": {
+      "de": "Zwei Könige teilen sich einen Thron. Ist der eine fort, so ist der andere da. Wer sind die beiden?",
+      "en": "Two kings share one throne. When one is away, the other is there. Who are they?"
+    },
+    "antworten": {
+      "de": ["Sonne und Mond", "Feuer und Rauch", "Blitz und Donner"],
+      "en": ["Sun and moon", "Fire and smoke", "Lightning and thunder"]
+    },
+    "geloest": {
+      "de": "Du hast sie erkannt. Dein Verstand brennt hell, zieh in Frieden.",
+      "en": "You have recognised them. Your mind burns brightly; go in peace."
+    },
+    "falsch": {
+      "de": "Nein. Dein Verstand flackert noch, versuch es später wieder.",
+      "en": "No. Your mind is still flickering; try again later."
+    },
+    "herkunft": {
+      "de": "Arabisches Volksrätsel aus dem Sudan",
+      "en": "Arabic folk riddle from Sudan"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Riddles_(Arabic)"
+  },
+  "oni": {
+    "frage": {
+      "de": "Unten ein großes Feuer, oben eine Überschwemmung. Was ist das?",
+      "en": "Below, a great fire; above, a flood. What is it?"
+    },
+    "antworten": {
+      "de": ["Ein heißes Bad", "Ein Vulkan", "Ein Gewitter"],
+      "en": ["A hot bath", "A volcano", "A thunderstorm"]
+    },
+    "geloest": {
+      "de": "Hoho, richtig! In Japan heizt man den Badezuber von unten, und das mag sogar ein Oni.",
+      "en": "Ho ho, correct! In Japan the bathtub is heated from below, and even an oni likes that."
+    },
+    "falsch": {
+      "de": "Hoho, falsch! Und lass ja die Bohnen in der Tasche.",
+      "en": "Ho ho, wrong! And mind you leave those beans in your pocket."
+    },
+    "herkunft": {
+      "de": "Klassisches japanisches Rätsel (Nazonazo)",
+      "en": "Classic Japanese riddle (nazonazo)"
+    },
+    "quelle": "https://bunshun.jp/articles/-/55?page=2"
+  },
+  "bulgasari": {
+    "frage": {
+      "de": "Welche kleine Schlange kriecht über Hügel um Hügel und zieht einen Faden hinter sich her?",
+      "en": "What little snake crawls over hill after hill, pulling a thread behind it?"
+    },
+    "antworten": {
+      "de": ["Eine Nähnadel", "Eine Spinne", "Ein Fluss"],
+      "en": ["A sewing needle", "A spider", "A river"]
+    },
+    "geloest": {
+      "de": "Knirsch, richtig! Mit Nadeln hat man mich gefüttert, als ich noch klein war.",
+      "en": "Crunch, correct! Needles are what I was fed when I was still small."
+    },
+    "falsch": {
+      "de": "Knack ... nein. Komm wieder, wenn du es weißt, und bring etwas aus Eisen mit.",
+      "en": "Crack ... no. Come back when you know it, and bring something made of iron."
+    },
+    "herkunft": {
+      "de": "Überliefertes Rätsel aus Korea",
+      "en": "Traditional riddle from Korea"
+    },
+    "quelle": "https://mufl.edu.mm/images/pdf/Research2019/2019WaiNuSan-150-158.pdf"
+  },
+  "camazotz": {
+    "frage": {
+      "de": "Ein einziger Kürbis, und sieben Löcher darin. Was ist das?",
+      "en": "A single gourd, and seven holes in it. What is it?"
+    },
+    "antworten": {
+      "de": ["Dein Kopf", "Ein Wasserkrug", "Eine Rassel"],
+      "en": ["Your head", "A water jar", "A rattle"]
+    },
+    "geloest": {
+      "de": "Dein Kopf, ja. Behalte ihn gut auf den Schultern, du darfst gehen.",
+      "en": "Your head, yes. Keep it firmly on your shoulders; you may go."
+    },
+    "falsch": {
+      "de": "Nein. Die Nacht in meinem Haus ist lang, denk nach und komm wieder.",
+      "en": "No. The night in my house is long; think, and come back."
+    },
+    "herkunft": {
+      "de": "Überliefertes Rätsel der Maya",
+      "en": "Traditional Maya riddle"
+    },
+    "quelle": "https://www.lifeder.com/adivinanzas-en-maya/"
+  },
+  "supay": {
+    "frage": {
+      "de": "Was mag das sein? Solange du lebst, arbeite ich fleißig. Wenn du stirbst, gehe ich mit dir.",
+      "en": "What can it be? As long as you live, I work hard. When you die, I go with you."
+    },
+    "antworten": {
+      "de": ["Dein Herz", "Deine Lampe", "Dein Lohn"],
+      "en": ["Your heart", "Your lamp", "Your wages"]
+    },
+    "geloest": {
+      "de": "Dein Herz, richtig. Solange es schlägt, schütze ich dich in meinen Stollen.",
+      "en": "Your heart, correct. As long as it beats, I will protect you in my tunnels."
+    },
+    "falsch": {
+      "de": "Falsch. Hier unten gehört alles mir, auch die Antwort, also komm wieder.",
+      "en": "Wrong. Down here everything is mine, the answer too, so come back later."
+    },
+    "herkunft": {
+      "de": "Überliefertes Rätsel der Quechua aus den Anden Perus",
+      "en": "Traditional Quechua riddle from the Andes of Peru"
+    },
+    "quelle": "https://www.lifeder.com/adivinanzas-en-quechua/"
+  },
+  "dark-elf": {
+    "frage": {
+      "de": "Ich webe ohne Webstuhl und spinne ohne Spinnrad. Mein Haus ist zugleich meine Falle. Wer bin ich?",
+      "en": "I weave without a loom and spin without a wheel. My house is also my trap. Who am I?"
+    },
+    "antworten": {
+      "de": ["Die Spinne", "Die Seidenraupe", "Der Maulwurf"],
+      "en": ["The spider", "The silkworm", "The mole"]
+    },
+    "geloest": {
+      "de": "Die Spinne. Du siehst die Fäden, bevor du hineinläufst, und das schätzen wir hier unten.",
+      "en": "The spider. You see the threads before you walk into them, and we value that down here."
+    },
+    "falsch": {
+      "de": "Nein. Ob ich Freund oder Feind bin, zeigt sich vielleicht beim nächsten Versuch.",
+      "en": "No. Whether I am friend or foe may show at your next attempt."
+    }
+  },
+  "enenra": {
+    "frage": {
+      "de": "Gestern war ich ein Baum, heute Nacht war ich Glut. Jetzt bin ich grau und leicht, und ein Hauch trägt mich fort. Was bin ich?",
+      "en": "Yesterday I was a tree, last night I was embers. Now I am grey and light, and a breath carries me away. What am I?"
+    },
+    "antworten": {
+      "de": ["Asche", "Nebel", "Staub"],
+      "en": ["Ash", "Mist", "Dust"]
+    },
+    "geloest": {
+      "de": "Fffhh ... ja, Asche. Wir kommen aus demselben Feuer, sie und ich.",
+      "en": "Fffhh ... yes, ash. We come from the same fire, ash and I."
+    },
+    "falsch": {
+      "de": "Fffhh ... nein. Werde ruhig, dann siehst du klarer.",
+      "en": "Fffhh ... no. Grow calm, and you will see more clearly."
+    }
+  },
+  "kalku": {
+    "frage": {
+      "de": "Wer mich hat, möchte mich teilen. Doch wer mich teilt, hat mich nicht mehr. Was bin ich?",
+      "en": "If you have me, you want to share me. But once you share me, you no longer have me. What am I?"
+    },
+    "antworten": {
+      "de": ["Ein Geheimnis", "Ein Brot", "Ein Feuer"],
+      "en": ["A secret", "A loaf of bread", "A fire"]
+    },
+    "geloest": {
+      "de": "Ein Geheimnis, so ist es. Meine behalte ich für mich, und du darfst gehen.",
+      "en": "A secret, that is right. Mine I keep to myself, and you may go."
+    },
+    "falsch": {
+      "de": "Nein. Jetzt verstehst du, warum mir die meisten lieber aus dem Weg gehen.",
+      "en": "No. Now you see why most people would rather keep out of my way."
+    }
+  }
+}

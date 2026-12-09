@@ -1,0 +1,758 @@
+[
+ {
+  "id": "p-ca",
+  "name": {
+   "de": "Púca",
+   "en": "Púca"
+  },
+  "kultur": "Europe",
+  "klasse": "folk",
+  "sterne": 2,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 4,
+   "mag": 6,
+   "int": 6,
+   "elu": 7,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Irischer Gestaltwandler, oft ein schwarzes Pferd mit goldenen Augen. Er kann helfen oder Streiche spielen.",
+   "en": "Irish shape-shifter, often a black horse with golden eyes. It may help people or play tricks on them."
+  },
+  "summary": "The púca is a shape-shifter from Irish folklore. It can bring good or bad luck, and it enjoys helping people just as much as frightening them.",
+  "traits": "Most often it appears as a sleek black horse with golden eyes, but also as a goat, a hare, a dog or a human with animal ears. It likes to tempt travellers onto its back, race with them through the night and set them down where they got on. It is said to spoil the blackberries at the start of November; in some places farmers left it a small part of the harvest, the 'púca's share'. Only the High King Brian Boru is said to have ridden it, using a bridle made from three hairs of the púca's tail.",
+  "gruss": {
+   "de": "Na, müde Beine? Steig auf, ich bringe dich … irgendwohin.",
+   "en": "Tired legs? Climb on, I will take you … somewhere."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich bin rot, solange ich noch grün bin, und erst wenn ich schwarz bin, bin ich reif. Was bin ich?",
+    "en": "I am red while I am still green, and only when I am black am I ripe. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Brombeere",
+     "Eine Tomate",
+     "Eine Erdbeere"
+    ],
+    "en": [
+     "A blackberry",
+     "A tomato",
+     "A strawberry"
+    ]
+   },
+   "geloest": {
+    "de": "Schlau! Dann lass dir die Brombeeren schmecken – aber pflück sie vor November.",
+    "en": "Clever! Enjoy your blackberries then – but pick them before November."
+   },
+   "falsch": {
+    "de": "Falsch! Es ist die Brombeere. Und die gehört ab November mir.",
+    "en": "Wrong! It is the blackberry. And from November on it belongs to me."
+   }
+  }
+ },
+ {
+  "id": "meluz-na",
+  "name": {
+   "de": "Meluzína",
+   "en": "Meluzína"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 2,
+   "mag": 6,
+   "int": 5,
+   "elu": 7,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "In Tschechien heißt der heulende Wind Meluzína. Man warf ihr Mehl oder Salz aus dem Fenster, um sie zu besänftigen.",
+   "en": "In the Czech lands the howling wind is called Meluzína. People threw flour or salt out of the window to calm her."
+  },
+  "summary": "In the Czech lands, Meluzína is the name of the wind that howls around the houses. Behind it stands the legend of the fairy Melusine, who had to leave her castle wailing.",
+  "traits": "In Bohemia and Moravia the fairy became a wind spirit: her wailing is heard when the wind whistles through cracks, trees and rocks. When Meluzína howled, people threw a handful of flour or salt out of the window. This was meant to calm her, and she could use it to cook porridge for her little sons. She is said to haunt Velké Losiny Castle in Moravia.",
+  "gruss": {
+   "de": "Huuuh … hörst du mich an deinem Fenster?",
+   "en": "Whoooo … can you hear me at your window?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich fliege ohne Flügel, ich heule ohne Mund, ich rüttle an der Tür ohne Hände. Wer bin ich?",
+    "en": "I fly without wings, I howl without a mouth, I rattle the door without hands. Who am I?"
+   },
+   "antworten": {
+    "de": [
+     "Der Wind",
+     "Der Regen",
+     "Der Schatten"
+    ],
+    "en": [
+     "The wind",
+     "The rain",
+     "A shadow"
+    ]
+   },
+   "geloest": {
+    "de": "Huuuh … du kennst mich. Dann will ich heute Nacht leiser singen.",
+    "en": "Whoooo … you know me. Then I will sing more softly tonight."
+   },
+   "falsch": {
+    "de": "Huuuh … nein. Der Wind bin ich. Horch nur am Fensterspalt.",
+    "en": "Whoooo … no. I am the wind. Just listen at the gap in your window."
+   }
+  }
+ },
+ {
+  "id": "banshee",
+  "name": {
+   "de": "Banshee",
+   "en": "Banshee"
+  },
+  "kultur": "Europe",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 1,
+   "mag": 5,
+   "int": 5,
+   "elu": 8,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Frau aus den Feenhügeln Irlands. Ihr Klagelied kündigt einen Todesfall an – sie warnt, aber sie schadet nicht.",
+   "en": "Woman of the fairy mounds whose keening foretells a death; she warns rather than kills."
+  },
+  "summary": "The banshee is a spirit woman of Irish folklore whose crying announces that someone in a family is about to die. She does not cause the death; she mourns it in advance.",
+  "traits": "Descriptions differ. She may be old or young, often with long flowing hair that she combs, a grey cloak, and eyes red from weeping. Her cry is linked to keening (caoineadh), a real mourning lament that women sang at Irish funerals. Tradition held that she followed certain old Irish families, especially those with names beginning with Ó or Mac.",
+  "gruss": {
+   "de": "Fürchte dich nicht. Ich bringe kein Unglück, ich beweine es nur.",
+   "en": "Do not be afraid. I bring no misfortune, I only weep for it."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Sobald du meinen Namen aussprichst, bin ich verschwunden. Was bin ich?",
+    "en": "As soon as you say my name, I am gone. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Die Stille",
+     "Das Echo",
+     "Der Nebel"
+    ],
+    "en": [
+     "Silence",
+     "An echo",
+     "The mist"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, die Stille. Solange ich schweige, ist alles gut.",
+    "en": "Yes, silence. As long as I am silent, all is well."
+   },
+   "falsch": {
+    "de": "Nein. Es ist die Stille. Hör einmal hin, wie selten sie ist.",
+    "en": "No. It is silence. Listen for once to how rare it is."
+   }
+  }
+ },
+ {
+  "id": "cat-s-th",
+  "name": {
+   "de": "Cat Sìth",
+   "en": "Cat Sìth"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 3,
+   "mag": 5,
+   "int": 5,
+   "elu": 8,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Schwarze Feenkatze der schottischen Highlands, groß wie ein Hund, mit einem weißen Fleck auf der Brust.",
+   "en": "Black fairy cat of the Scottish Highlands, as big as a dog, with a white spot on its chest."
+  },
+  "summary": "The Cat Sìth is a fairy cat from the folklore of the Scottish Highlands. It is black with a white spot on its chest, as big as a dog, and walks on its hind legs when it thinks nobody is watching.",
+  "traits": "People believed the cat could steal the soul of someone who had died before the burial. So they kept watch over the dead and distracted the cat with music, games and catnip. No fire was lit in the room, because warmth attracts it. At Samhain people put out a saucer of milk for it: that brought good luck, and the cows of those who forgot were said to give no more milk.",
+  "gruss": {
+   "de": "Du hast gesehen, dass ich auf zwei Beinen gehe? Das behältst du besser für dich.",
+   "en": "You saw me walking on two legs? You had better keep that to yourself."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr du davon machst, desto mehr lässt du hinter dir zurück. Was ist es?",
+    "en": "The more of them you take, the more you leave behind. What are they?"
+   },
+   "antworten": {
+    "de": [
+     "Schritte",
+     "Atemzüge",
+     "Versprechen"
+    ],
+    "en": [
+     "Footsteps",
+     "Breaths",
+     "Promises"
+    ]
+   },
+   "geloest": {
+    "de": "Miau. Leise Schritte, kluger Kopf. Du darfst vorbei.",
+    "en": "Miaow. Soft steps, clever head. You may pass."
+   },
+   "falsch": {
+    "de": "Falsch. Schritte sind es – nur meine hört man nie.",
+    "en": "Wrong. Footsteps – though mine are never heard."
+   }
+  }
+ },
+ {
+  "id": "c-s-th",
+  "name": {
+   "de": "Cù Sìth",
+   "en": "Cù Sìth"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 1,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 6,
+   "mag": 4,
+   "int": 4,
+   "elu": 7,
+   "soc": 1
+  },
+  "hintergrund": {
+   "de": "Zottiger grüner Feenhund der Highlands, groß wie ein kleines Rind. Er bellt genau dreimal, meilenweit zu hören.",
+   "en": "Shaggy green fairy hound of the Highlands, as big as a small cow. It barks exactly three times, heard for miles."
+  },
+  "summary": "The Cù Sìth is a fairy hound from the folklore of the Scottish Highlands. It has a shaggy dark green coat and is said to be as big as a small cow.",
+  "traits": "The Cù Sìth is said to live in clefts in the rocks and roam the moors of the Highlands. Its paw prints are as wide as a hand with spread fingers, and its long tail lies coiled or plaited on its back. It usually hunts silently, but sometimes it gives exactly three barks, so loud that they can be heard for miles, even out at sea. Anyone who hears them must reach safety before the third bark or be overcome by terror.",
+  "gruss": {
+   "de": "Wuff. … Das war das erste Bellen.",
+   "en": "Woof. … That was the first bark."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Du rufst, und ich antworte. Ich habe keinen Mund und wohne zwischen den Felsen. Wer bin ich?",
+    "en": "You call and I answer. I have no mouth, and I live among the rocks. Who am I?"
+   },
+   "antworten": {
+    "de": [
+     "Das Echo",
+     "Der Donner",
+     "Eine Eule"
+    ],
+    "en": [
+     "An echo",
+     "Thunder",
+     "An owl"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, das Echo. Geh in Frieden – heute belle ich nicht weiter.",
+    "en": "Right, an echo. Go in peace – I will bark no more today."
+   },
+   "falsch": {
+    "de": "Falsch. Das Echo ist es. Hör gut hin: Es trägt mein Bellen meilenweit.",
+    "en": "Wrong. It is an echo. Listen well: it carries my bark for miles."
+   }
+  }
+ },
+ {
+  "id": "pwca",
+  "name": {
+   "de": "Pwca",
+   "en": "Pwca"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 3,
+   "mag": 5,
+   "int": 5,
+   "elu": 7,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Walisischer Kobold und Gestaltwandler. Mit seiner Laterne lockt er Wanderer nachts meilenweit in die Irre.",
+   "en": "Welsh goblin and shape-shifter. With his lantern he leads night travellers astray for miles."
+  },
+  "summary": "The pwca is a goblin from Welsh folklore, a relative of the Irish púca and the English Puck. He can change his shape and likes to lead travellers astray at night.",
+  "traits": "In the usual story a farmer at night follows a light that a small dusky figure carries above its head. After many miles he suddenly stands at the edge of a precipice; the goblin leaps across, laughs, blows out the lantern and vanishes. At Trwyn farm a servant girl put out a bowl of milk and a slice of white bread for 'Master Pwca'. When she once ate the gift herself and left only water and crusts, she soon felt his anger.",
+  "gruss": {
+   "de": "Hihi! Suchst du den Weg? Folge einfach meiner Laterne.",
+   "en": "Hee hee! Looking for the way? Just follow my lantern."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Gibst du mir zu essen, so lebe ich. Gibst du mir zu trinken, so sterbe ich. Was bin ich?",
+    "en": "Feed me and I live. Give me a drink and I die. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Das Feuer",
+     "Der Schnee",
+     "Eine Sandburg"
+    ],
+    "en": [
+     "Fire",
+     "Snow",
+     "A sandcastle"
+    ]
+   },
+   "geloest": {
+    "de": "Hihi, richtig! Dafür leuchte ich dir heute den richtigen Weg.",
+    "en": "Hee hee, correct! For that I will light the right way for you tonight."
+   },
+   "falsch": {
+    "de": "Hihi, falsch! Das Feuer ist es. Folge nur meinem Licht …",
+    "en": "Hee hee, wrong! It is fire. Just follow my light …"
+   }
+  }
+ },
+ {
+  "id": "pixie",
+  "name": {
+   "de": "Pixie",
+   "en": "Pixie"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 1,
+   "mag": 5,
+   "int": 4,
+   "elu": 8,
+   "soc": 6
+  },
+  "hintergrund": {
+   "de": "Kleines Volk aus Cornwall und Devon. Pixies führen Wanderer in die Irre; die Jacke auf links drehen bricht den Zauber.",
+   "en": "Little folk of Cornwall and Devon who lead travellers astray; turning your coat inside out breaks the spell."
+  },
+  "summary": "Pixies are small, playful fairy folk from the south-west of England. They are cheeky rather than wicked.",
+  "traits": "Pixies lead travellers astray, which is called being pixy-led. Turning your coat inside out breaks the spell. They love to dance and wrestle all night, and they ride ponies and twist their manes into ringlets. On Dartmoor they were said to help poor widows with the housework.",
+  "gruss": {
+   "de": "Verlaufen? Ach was, wir haben den Weg nur ein bisschen verlegt!",
+   "en": "Lost? Not at all, we only moved the path a little!"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe einen Hals, aber keinen Kopf, und zwei Arme, aber keine Hände. Drehst du mich auf links, ist unser Zauber dahin. Was bin ich?",
+    "en": "I have a neck but no head, and two arms but no hands. Turn me inside out and our spell is gone. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Mantel",
+     "Eine Flasche",
+     "Ein Fluss"
+    ],
+    "en": [
+     "A coat",
+     "A bottle",
+     "A river"
+    ]
+   },
+   "geloest": {
+    "de": "Hihi, erraten! Du kennst unseren Trick – dich führen wir heute nicht im Kreis.",
+    "en": "Hee hee, you guessed it! You know our trick – we will not lead you in circles today."
+   },
+   "falsch": {
+    "de": "Falsch, falsch! Ein Mantel ist es. Und jetzt viel Spaß beim Heimweg-Suchen!",
+    "en": "Wrong, wrong! It is a coat. Now have fun finding your way home!"
+   }
+  }
+ },
+ {
+  "id": "behemoth",
+  "name": {
+   "de": "Behemoth",
+   "en": "Behemoth"
+  },
+  "kultur": "Middle East",
+  "klasse": "beast",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 9,
+   "mag": 3,
+   "int": 2,
+   "elu": 2,
+   "soc": 0
+  },
+  "hintergrund": {
+   "de": "Ein riesiges Landtier aus dem Buch Hiob in der Bibel. Es frisst Gras wie ein Rind und ist stärker als jeder Mensch.",
+   "en": "A giant land animal from the Book of Job in the Bible. It eats grass like an ox and is stronger than any human."
+  },
+  "summary": "Behemoth is a mighty land animal from the Bible. It is described in only one place, in the Book of Job.",
+  "traits": "The text says Behemoth eats grass like an ox, its bones are like tubes of bronze, and it lies among the reeds in the marsh. Even when the River Jordan swells, it stays calm. It is called »the first of God's works«, and only its Maker can overcome it. It is often named together with the sea monster Leviathan.",
+  "gruss": {
+   "de": "Hrrm. Tritt ruhig näher, Kleines – ich fresse nur Gras.",
+   "en": "Hrrm. Come closer, little one – I only eat grass."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was hat ein Bett und schläft nie, läuft immer und hat doch keine Beine?",
+    "en": "What has a bed but never sleeps, and always runs but has no legs?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Fluss",
+     "Eine Uhr",
+     "Der Wind"
+    ],
+    "en": [
+     "A river",
+     "A clock",
+     "The wind"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Der Fluss und ich, wir kennen uns schon sehr lange.",
+    "en": "Correct. The river and I have known each other for a very long time."
+   },
+   "falsch": {
+    "de": "Nein. Geh ans Ufer und schau dir an, was dort fließt.",
+    "en": "No. Go to the bank and look at what is flowing there."
+   }
+  }
+ },
+ {
+  "id": "ma-tr-i",
+  "name": {
+   "de": "Ma Trơi",
+   "en": "Ma Trơi"
+  },
+  "kultur": "East Asia",
+  "klasse": "wild",
+  "sterne": 1,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 0,
+   "mag": 2,
+   "int": 1,
+   "elu": 8,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Schwache, flackernde Lichter, die in Vietnam nachts über Gräbern und Feldern gesehen werden.",
+   "en": "Faint, flickering lights seen at night over graves and fields in Vietnam."
+  },
+  "summary": "Ma Trơi is the Vietnamese word for will-o'-the-wisp. It means faint, bluish, flickering lights said to be seen at night, mostly near graveyards.",
+  "traits": "Many people believe the lights are restless souls, for example of soldiers who were never properly buried. They are said to shy away from light and so appear only at night. The little flames count as harmless, but sometimes seem to chase people.",
+  "gruss": {
+   "de": "Psst … hier drüben. Nein, hier. Siehst du mich flackern?",
+   "en": "Psst … over here. No, here. Can you see me flicker?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe keinen Mund und fresse doch. Gibst du mir Wasser, so sterbe ich. Was bin ich?",
+    "en": "I have no mouth, yet I eat. Give me water and I die. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Das Feuer",
+     "Der Wind",
+     "Der Schatten"
+    ],
+    "en": [
+     "Fire",
+     "The wind",
+     "A shadow"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig … so hell denkt hier draußen selten jemand. Geh in Frieden.",
+    "en": "Correct … few think so brightly out here. Go in peace."
+   },
+   "falsch": {
+    "de": "Nein … und lauf mir nicht nach, sonst verirrst du dich.",
+    "en": "No … and do not follow me, or you will lose your way."
+   }
+  }
+ },
+ {
+  "id": "bunyip",
+  "name": {
+   "de": "Bunyip",
+   "en": "Bunyip"
+  },
+  "kultur": "Oceania",
+  "klasse": "beast",
+  "sterne": 1,
+  "gesinnung": -2,
+  "werte": {
+   "phy": 7,
+   "mag": 2,
+   "int": 2,
+   "elu": 7,
+   "soc": 0
+  },
+  "hintergrund": {
+   "de": "Ein Wasserwesen aus Überlieferungen der Aborigines im Südosten Australiens. Es haust in Sümpfen und Wasserlöchern.",
+   "en": "A water being from Aboriginal traditions of south-eastern Australia. It lives in swamps and waterholes."
+  },
+  "summary": "The Bunyip is a water being from the traditions of Aboriginal peoples in south-eastern Australia. It is said to live in swamps, creeks, waterholes and billabongs (quiet river backwaters).",
+  "traits": "The descriptions differ widely: many sound like a seal or a swimming dog, others like an animal with a long neck and a small head. The Bunyip is said to be shy, active at night and to have a loud, booming call. Some stories warn that it is dangerous for people who come too close to the water.",
+  "gruss": {
+   "de": "Wer kommt da so nah an mein Wasser? Nimm nicht mehr, als du brauchst.",
+   "en": "Who comes so close to my water? Take no more than you need."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr du davon wegnimmst, desto größer wird es. Was ist das?",
+    "en": "The more you take away from it, the bigger it gets. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Loch",
+     "Ein Schatten",
+     "Ein Berg"
+    ],
+    "en": [
+     "A hole",
+     "A shadow",
+     "A mountain"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Wer erst nachdenkt und dann handelt, darf an mein Wasser.",
+    "en": "Correct. Those who think before they act may come to my water."
+   },
+   "falsch": {
+    "de": "Falsch. Denk daran, wenn du das nächste Mal an einem Wasserloch stehst.",
+    "en": "Wrong. Think of it the next time you stand at a waterhole."
+   }
+  }
+ },
+ {
+  "id": "skunk-ape",
+  "name": {
+   "de": "Skunk Ape",
+   "en": "Skunk Ape"
+  },
+  "kultur": "Modern folklore",
+  "klasse": "beast",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 8,
+   "mag": 1,
+   "int": 3,
+   "elu": 8,
+   "soc": 1
+  },
+  "hintergrund": {
+   "de": "Ein behaartes, übel riechendes Affenwesen, das in den Sümpfen Floridas gesehen worden sein soll.",
+   "en": "A hairy, foul-smelling ape-like creature said to have been seen in Florida's swamps."
+  },
+  "summary": "The Skunk Ape is an ape-like creature said to live in Florida's swamps. It is named after its foul smell, like that of a skunk. There is no proof that it exists.",
+  "traits": "It is said to walk on two legs, stand 1.5 to 2.1 metres tall and have mottled reddish-brown hair. That would make it smaller than the Bigfoot of the north. In 1977 a law to protect it was even proposed in Florida, but it did not pass. In 2000 a sheriff's office received two anonymous photos said to show it.",
+  "gruss": {
+   "de": "Schnüff … du riechst aber komisch. Nach Seife.",
+   "en": "Sniff … you smell funny. Like soap."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr du davon machst, desto mehr lässt du hinter dir zurück. Was ist das?",
+    "en": "The more of them you take, the more you leave behind. What are they?"
+   },
+   "antworten": {
+    "de": [
+     "Schritte",
+     "Atemzüge",
+     "Schatten"
+    ],
+    "en": [
+     "Footsteps",
+     "Breaths",
+     "Shadows"
+    ]
+   },
+   "geloest": {
+    "de": "Hmpf. Stimmt. Du darfst weitergehen – halt dir ruhig die Nase zu.",
+    "en": "Hmph. True. You may go on – feel free to hold your nose."
+   },
+   "falsch": {
+    "de": "Falsch. Schau mal hinter dich in den Schlamm.",
+    "en": "Wrong. Take a look at the mud behind you."
+   }
+  }
+ },
+ {
+  "id": "alraune",
+  "name": {
+   "de": "Alraune",
+   "en": "Alraune"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 3,
+   "mag": 6,
+   "int": 5,
+   "elu": 5,
+   "soc": 5
+  },
+  "hintergrund": {
+   "de": "Eine Wurzel in Menschengestalt, die als Glücksbringer galt. Ein Roman machte später eine geheimnisvolle Frau daraus.",
+   "en": "A human-shaped root once kept as a lucky charm. A later novel turned it into a mysterious woman."
+  },
+  "summary": "Alraune is the German word for the mandrake, a plant whose forked root can look like a small person. In legends it became a lucky little root man, and later, in a novel, a mysterious young woman.",
+  "traits": "An Alraune root in the house was said to bring luck and wealth and to protect against evil magic. People said a coin laid beside it would double. In 1911 Hanns Heinz Ewers wrote the novel »Alraune« about a girl who is the result of a scientist's experiment. The dark book asks whether origin or upbringing shapes a person.",
+  "gruss": {
+   "de": "Tritt leise auf, Mensch. Unter deinen Füßen hören Wurzeln zu.",
+   "en": "Tread softly, human. Roots are listening beneath your feet."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Erst weiß wie Schnee, dann grün wie Klee, dann rot wie Blut, schmeckt allen Kindern gut. Was ist das?",
+    "en": "First white as snow, then green as clover, then red as blood, and children love it all over. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Die Kirsche",
+     "Die Tomate",
+     "Die Pflaume"
+    ],
+    "en": [
+     "A cherry",
+     "A tomato",
+     "A plum"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig geraten. Wer Pflanzen so gut kennt, dem bringe ich Glück.",
+    "en": "Well guessed. To those who know plants so well, I bring luck."
+   },
+   "falsch": {
+    "de": "Falsch. Du musst den Bäumen im Frühling besser zusehen.",
+    "en": "Wrong. You must watch the trees more closely in spring."
+   }
+  }
+ },
+ {
+  "id": "mandrake",
+  "name": {
+   "de": "Mandragora",
+   "en": "Mandrake"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 0,
+   "mag": 5,
+   "int": 0,
+   "elu": 4,
+   "soc": 0
+  },
+  "hintergrund": {
+   "de": "Eine echte Giftpflanze, deren Wurzel wie ein Mensch aussieht. In Sagen schreit sie, wenn man sie aus der Erde zieht.",
+   "en": "A real poisonous plant with a human-shaped root. In legend it screams when pulled out of the ground."
+  },
+  "summary": "The mandrake is a real, poisonous plant. Its thick root can look like a little person, which is why many legends have grown around it.",
+  "traits": "People said the root screamed when pulled from the ground and that the scream was deadly. So you were supposed to tie a dog to the plant and let the dog pull. The dog is already mentioned by the ancient writer Josephus; the scream was added to the story only in the Middle Ages. The root was also made into amulets that were meant to bring luck.",
+  "gruss": {
+   "de": "Psst! Nicht ziehen! Ich schlafe hier unten.",
+   "en": "Psst! Don't pull! I'm sleeping down here."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich lebe unter der Erde, habe viele Augen und kann doch nicht sehen. Was bin ich?",
+    "en": "I live under the ground and have many eyes, yet I cannot see. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Kartoffel",
+     "Ein Maulwurf",
+     "Ein Regenwurm"
+    ],
+    "en": [
+     "A potato",
+     "A mole",
+     "An earthworm"
+    ]
+   },
+   "geloest": {
+    "de": "Mmmh … richtig. Und jetzt lass mich bitte in der Erde, ja?",
+    "en": "Mmmh … correct. Now please leave me in the ground, will you?"
+   },
+   "falsch": {
+    "de": "Nein. Aber zieh bloß nicht an mir, sonst schreie ich!",
+    "en": "No. But don't you dare pull me, or I'll scream!"
+   }
+  }
+ },
+ {
+  "id": "cumacanga",
+  "name": {
+   "de": "Cumacanga",
+   "en": "Cumacanga"
+  },
+  "kultur": "Americas",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 2,
+   "mag": 5,
+   "int": 3,
+   "elu": 6,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Ein leuchtender Kopf aus brasilianischen Sagen, der in Freitagnächten als Feuerkugel durch die Luft fliegt.",
+   "en": "A glowing head from Brazilian folk tales that flies through the air as a ball of fire on Friday nights."
+  },
+  "summary": "The Cumacanga is a glowing head from Brazilian folklore that flies through the night air like a ball of fire.",
+  "traits": "The Cumacanga is always a woman. On Friday night her body stays at home while her head flies about alone as a ball of fire. One tradition says the seventh daughter of a family becomes a Cumacanga. This can be prevented if the eldest sister becomes godmother to the youngest.",
+  "gruss": {
+   "de": "Hab keine Angst vor meinem Licht. Es ist Freitagnacht, da muss ich fliegen.",
+   "en": "Do not be afraid of my light. It is Friday night, and so I must fly."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Eine Mutter hat sieben Töchter, und jede Tochter hat einen Bruder. Wie viele Kinder hat die Mutter?",
+    "en": "A mother has seven daughters, and each daughter has one brother. How many children does the mother have?"
+   },
+   "antworten": {
+    "de": [
+     "Acht",
+     "Vierzehn",
+     "Sieben"
+    ],
+    "en": [
+     "Eight",
+     "Fourteen",
+     "Seven"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig gezählt! Du hast einen hellen Kopf – fast so hell wie meiner.",
+    "en": "Well counted! You have a bright head – almost as bright as mine."
+   },
+   "falsch": {
+    "de": "Falsch. Zähl noch einmal nach: Alle Schwestern teilen sich denselben Bruder.",
+    "en": "Wrong. Count again: all the sisters share the same brother."
+   }
+  }
+ }
+]

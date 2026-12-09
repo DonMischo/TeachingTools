@@ -9,6 +9,7 @@ import { GEGENSTAENDE, liste, t, type Frage, type Karte, type Sprache, type Wese
 import { mischen, type Art } from "@/lib/bestiarium/stand";
 import { WesenBild } from "./WesenBild";
 import { WesenKarte } from "./WesenKarte";
+import { Vorlesen } from "./Vorlesen";
 
 const L = {
   weiter: { de: "Weiter", en: "Next" }, schliessen: { de: "Schließen", en: "Close" },
@@ -40,7 +41,10 @@ function Auswahl({ frage, sprache, onAntwort }: { frage: Frage; sprache: Sprache
   const { liste: antworten, richtig } = useMemo(() => mischen(liste(frage.antworten, sprache)), [frage, sprache]);
   return (
     <div className="flex flex-col gap-2">
-      <p className="font-semibold">{t(frage.frage, sprache)}</p>
+      <div className="flex items-start gap-2">
+        <p className="font-semibold flex-1">{t(frage.frage, sprache)}</p>
+        <Vorlesen text={[t(frage.frage, sprache), ...antworten.map((a, i) => `${i + 1}: ${a}.`)]} sprache={sprache} />
+      </div>
       {antworten.map((a, i) => (
         <button key={i} type="button" className="btn-secondary text-left" onClick={() => onAntwort(i === richtig)}>{a}</button>
       ))}
@@ -53,6 +57,7 @@ function Sprechblase({ karte, text, sprache, zeile = 0 }: { karte: Karte; text: 
     <div className="flex items-end gap-3">
       <div className="shrink-0 rounded-xl bg-surface-hover p-1"><WesenBild karte={karte} groesse={96} zeile={zeile} /></div>
       <div className="relative rounded-xl border border-line bg-surface px-3 py-2 text-sm leading-snug" lang={sprache}>{text}</div>
+      <Vorlesen text={text} sprache={sprache} className="self-start" />
     </div>
   );
 }
@@ -106,6 +111,11 @@ export function Begegnung({ karte, text, art, tasche, sprache, onGewonnen, onSch
       <>
         <Sprechblase karte={karte} text={t(text.gruss, sprache)} sprache={sprache} />
         <Auswahl frage={r} sprache={sprache} onAntwort={ok => (ok ? gewinnen(t(r.geloest, sprache)) : verlieren(t(r.falsch, sprache)))} />
+        {r.herkunft && (
+          <p className="text-xs text-muted">📜 {t(r.herkunft, sprache)}
+            {r.quelle && <> · <a className="underline" href={r.quelle} target="_blank" rel="noreferrer">{sprache === "de" ? "Quelle" : "source"}</a></>}
+          </p>
+        )}
       </>
     );
   } else if (art === "talk" && text.gespraech) {

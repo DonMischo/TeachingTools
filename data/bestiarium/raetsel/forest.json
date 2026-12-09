@@ -1,0 +1,670 @@
+{
+  "wolpertinger": {
+    "frage": {
+      "de": "Wie weit kann ein Hase in den Wald hineinlaufen?",
+      "en": "How far can a hare run into the forest?"
+    },
+    "antworten": {
+      "de": [
+        "Bis zur Mitte, danach läuft er wieder hinaus",
+        "Bis zum anderen Ende",
+        "So weit ihn seine Beine tragen"
+      ],
+      "en": [
+        "To the middle; after that he is running out again",
+        "To the far end",
+        "As far as his legs will carry him"
+      ]
+    },
+    "geloest": {
+      "de": "Haha, richtig! Dich legt man nicht so leicht herein wie die Touristen.",
+      "en": "Haha, right! You are not fooled as easily as the tourists."
+    },
+    "falsch": {
+      "de": "Psst, falsch! Reingefallen. Denk noch einmal um die Ecke.",
+      "en": "Psst, wrong! Got you. Think around the corner once more."
+    }
+  },
+  "rasselbock": {
+    "frage": {
+      "de": "Es kam ein Vogel federlos, saß auf dem Baume blattlos. Da kam die Jungfer mundlos und fraß den Vogel federlos. Wer ist der Vogel?",
+      "en": "There came a bird without feathers and sat on a tree without leaves. Then came a maiden without a mouth and ate the featherless bird. Who is the bird?"
+    },
+    "antworten": {
+      "de": [
+        "Der Schnee",
+        "Eine Fledermaus",
+        "Ein welkes Blatt"
+      ],
+      "en": [
+        "The snow",
+        "A bat",
+        "A withered leaf"
+      ]
+    },
+    "geloest": {
+      "de": "Klapper, klapper! Richtig. Und die Jungfer ist die Sonne, die ihn wegschmilzt, samt meinen Spuren.",
+      "en": "Rattle, rattle! Right. And the maiden is the sun, who melts it away, my tracks and all."
+    },
+    "falsch": {
+      "de": "Klapper! Nein, nein. Rate weiter, kleiner Wanderer.",
+      "en": "Rattle! No, no. Keep guessing, little wanderer."
+    },
+    "herkunft": {
+      "de": "Altes deutsches Volksrätsel; die älteste Fassung steht auf Latein in einer Reichenauer Handschrift des 10. Jahrhunderts",
+      "en": "Old German folk riddle; the oldest version, in Latin, is in a 10th-century manuscript from Reichenau Abbey"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Featherless_bird-riddle"
+  },
+  "wildmandli": {
+    "frage": {
+      "de": "Zweibein saß auf Dreibein und aß Einbein. Da kam Vierbein und nahm Zweibein das Einbein weg. Wer sind die vier?",
+      "en": "Two-legs sat on Three-legs and ate One-leg. Then Four-legs came and took One-leg away from Two-legs. Who are the four?"
+    },
+    "antworten": {
+      "de": [
+        "Ein Mensch, ein Schemel, eine Keule und ein Hund",
+        "Eine Katze, ein Stuhl, ein Fisch und ein Vogel",
+        "Ein Mensch, ein Tisch, eine Wurst und eine Schlange"
+      ],
+      "en": [
+        "A person, a stool, a leg of ham and a dog",
+        "A cat, a chair, a fish and a bird",
+        "A person, a table, a sausage and a snake"
+      ]
+    },
+    "geloest": {
+      "de": "Hoi, gut gezählt! Auf so einem Dreibein sitzen wir beim Melken.",
+      "en": "Hoi, well counted! We sit on a three-legs like that when we milk."
+    },
+    "falsch": {
+      "de": "Hoi, nein. Zähl die Beine noch einmal nach, Wanderer.",
+      "en": "Hoi, no. Count the legs once more, wanderer."
+    },
+    "herkunft": {
+      "de": "Deutsches Volksrätsel",
+      "en": "German folk riddle"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Riddle"
+  },
+  "huldra": {
+    "frage": {
+      "de": "Wer ist der Einsame, der im Herd schläft und allein aus dem Stein stammt? Er hat weder Vater noch Mutter und leuchtet doch so gern.",
+      "en": "Who is the lone one who sleeps in the hearth and comes from stone alone? He has neither father nor mother, yet he so loves to shine."
+    },
+    "antworten": {
+      "de": [
+        "Das Feuer",
+        "Das Gold",
+        "Ein Glühwürmchen"
+      ],
+      "en": [
+        "Fire",
+        "Gold",
+        "A glow-worm"
+      ]
+    },
+    "geloest": {
+      "de": "Klug, Wanderer. Aus dem Feuerstein geschlagen, in der Glut verborgen. Ich habe es oft gehütet, wenn die Köhler schliefen.",
+      "en": "Clever, wanderer. Struck from flint, hidden in the embers. I have often watched over it while the charcoal burners slept."
+    },
+    "falsch": {
+      "de": "Nein, Wanderer. Denk noch einmal nach, ich drehe mich solange nicht um.",
+      "en": "No, wanderer. Think again; I will not turn around in the meantime."
+    },
+    "herkunft": {
+      "de": "Altnordisches Rätsel des Gestumblindi aus der isländischen Hervarar saga",
+      "en": "Old Norse riddle of Gestumblindi from the Icelandic Hervarar saga"
+    },
+    "quelle": "https://www.germanicmythology.com/FORNALDARSAGAS/HervararSagaTunstall.html"
+  },
+  "laum": {
+    "frage": {
+      "de": "Ich ging bei Nacht und verlor meine Schnalle. Der Mond fand sie, doch die Sonne nahm sie fort. Was ist das?",
+      "en": "I went out at night and lost my buckle. The moon found it, but the sun took it away. What is it?"
+    },
+    "antworten": {
+      "de": [
+        "Der Tau",
+        "Eine Sternschnuppe",
+        "Der Schatten"
+      ],
+      "en": [
+        "The dew",
+        "A shooting star",
+        "The shadow"
+      ]
+    },
+    "geloest": {
+      "de": "Fein gesponnen! Meine Perlen im Gras hast du erkannt.",
+      "en": "Finely spun! You have recognised my pearls in the grass."
+    },
+    "falsch": {
+      "de": "Der Faden reißt, Menschenkind. Knüpf ihn neu und rate noch einmal.",
+      "en": "The thread has snapped, human child. Tie it again and guess once more."
+    },
+    "herkunft": {
+      "de": "Litauisches Volksrätsel",
+      "en": "Lithuanian folk riddle"
+    },
+    "quelle": "https://old.lituanus.org/1999/99_1_04.htm"
+  },
+  "leshy": {
+    "frage": {
+      "de": "Graue Wildschweine haben das ganze Feld bedeckt. Was ist das?",
+      "en": "Grey boars have covered the whole field. What is it?"
+    },
+    "antworten": {
+      "de": [
+        "Der Nebel",
+        "Die Maulwurfshügel",
+        "Die Regenwolken"
+      ],
+      "en": [
+        "The fog",
+        "The molehills",
+        "The rain clouds"
+      ]
+    },
+    "geloest": {
+      "de": "Hehe, richtig! In dem verstecke ich die Wege am liebsten. Dich lasse ich heute durch.",
+      "en": "Hehe, right! That is where I like best to hide the paths. Today I will let you through."
+    },
+    "falsch": {
+      "de": "Hehe, falsch! Geh noch eine Runde im Kreis und denk nach.",
+      "en": "Hehe, wrong! Walk another circle and think."
+    },
+    "herkunft": {
+      "de": "Altes russisches Volksrätsel",
+      "en": "Old Russian folk riddle"
+    },
+    "quelle": "https://www.gw2ru.com/education/253594-12-old-russian-riddles"
+  },
+  "mavka": {
+    "frage": {
+      "de": "Im Feld blühe ich blau. Dann rauft man mich aus, schlägt mich, kämmt mich und dreht mich. Am Ende trägst du mich auf der Haut. Was bin ich?",
+      "en": "In the field I bloom blue. Then I am pulled up, beaten, combed and twisted. In the end you wear me on your skin. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Der Flachs, aus dem Leinen wird",
+        "Die Schafwolle",
+        "Das Stroh"
+      ],
+      "en": [
+        "Flax, which becomes linen",
+        "Sheep’s wool",
+        "Straw"
+      ]
+    },
+    "geloest": {
+      "de": "Ja. Wir spinnen ihn in den Höhlen, wenn der Wald still ist.",
+      "en": "Yes. We spin it in the caves when the forest is quiet."
+    },
+    "falsch": {
+      "de": "Nein. Sei still und hör dem Wald noch einmal zu.",
+      "en": "No. Be quiet and listen to the forest once more."
+    }
+  },
+  "centaur": {
+    "frage": {
+      "de": "Ein Vater hat zwölf Kinder. Jedes von ihnen hat zweimal dreißig Töchter, die einen weiß, die anderen schwarz. Sie sind unsterblich, und doch vergehen sie alle. Wer ist der Vater?",
+      "en": "There is one father with twelve children. Each of them has twice thirty daughters, some white and some black. They are immortal, and yet they all fade away. Who is the father?"
+    },
+    "antworten": {
+      "de": [
+        "Das Jahr",
+        "Der Sternenhimmel",
+        "Das Schachbrett"
+      ],
+      "en": [
+        "The year",
+        "The starry sky",
+        "The chessboard"
+      ]
+    },
+    "geloest": {
+      "de": "Weise! Zwölf Monate, helle Tage, dunkle Nächte. Chiron wäre stolz auf dich.",
+      "en": "Wise! Twelve months, bright days, dark nights. Chiron would be proud of you."
+    },
+    "falsch": {
+      "de": "Halt! Das war falsch. Rechne noch einmal nach, Wanderer.",
+      "en": "Halt! That was wrong. Work it out again, wanderer."
+    },
+    "herkunft": {
+      "de": "Altgriechisches Rätsel, dem weisen Kleobulos zugeschrieben (überliefert in der Anthologia Graeca)",
+      "en": "Ancient Greek riddle attributed to the sage Cleobulus (preserved in the Greek Anthology)"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Year-riddle"
+  },
+  "baba-yaga": {
+    "frage": {
+      "de": "Aus Wasser wird es geboren, durch Feuer wächst es, und im Wasser stirbt es. Was ist das?",
+      "en": "It is born of water, grows by fire, and dies by water. What is it?"
+    },
+    "antworten": {
+      "de": [
+        "Das Salz",
+        "Der Dampf",
+        "Das Eis"
+      ],
+      "en": [
+        "Salt",
+        "Steam",
+        "Ice"
+      ]
+    },
+    "geloest": {
+      "de": "Hm! Richtig. Dein Kopf ist nicht so leer wie mein Suppentopf. Du darfst gehen.",
+      "en": "Hm! Right. Your head is not as empty as my soup pot. You may go."
+    },
+    "falsch": {
+      "de": "Hihi! Falsch. Feg mir erst den Hof, dann rate noch einmal.",
+      "en": "Hee hee! Wrong. Sweep my yard first, then guess again."
+    },
+    "herkunft": {
+      "de": "Altes russisches Volksrätsel",
+      "en": "Old Russian folk riddle"
+    },
+    "quelle": "https://www.gw2ru.com/education/253594-12-old-russian-riddles"
+  },
+  "sirin": {
+    "frage": {
+      "de": "Du siehst es an und musst weinen, und doch gibt es nichts Schöneres auf der Welt. Was ist das?",
+      "en": "You look at it and you weep, yet there is nothing more beautiful in the world. What is it?"
+    },
+    "antworten": {
+      "de": [
+        "Die Sonne",
+        "Eine Zwiebel",
+        "Der Regenbogen"
+      ],
+      "en": [
+        "The sun",
+        "An onion",
+        "The rainbow"
+      ]
+    },
+    "geloest": {
+      "de": "Richtig. Du hast gut zugehört. Manche Schönheit blendet, das weiß ich wohl.",
+      "en": "Right. You listened well. Some beauty dazzles, as I know only too well."
+    },
+    "falsch": {
+      "de": "Nein. Vergiss nicht, was du gehört hast, und denk noch einmal nach.",
+      "en": "No. Do not forget what you heard, and think once more."
+    },
+    "herkunft": {
+      "de": "Altes russisches Volksrätsel",
+      "en": "Old Russian folk riddle"
+    },
+    "quelle": "https://www.gw2ru.com/education/253594-12-old-russian-riddles"
+  },
+  "ochokochi": {
+    "frage": {
+      "de": "Vier Brüder laufen den ganzen Tag. Zwei rennen vorn, zwei jagen hinterher, und doch holen sie die vorderen niemals ein. Wer sind sie?",
+      "en": "Four brothers run all day long. Two race ahead, two chase behind, and yet they never catch the ones in front. Who are they?"
+    },
+    "antworten": {
+      "de": [
+        "Die Räder eines Wagens",
+        "Die vier Jahreszeiten",
+        "Die Zeiger einer Uhr"
+      ],
+      "en": [
+        "The wheels of a cart",
+        "The four seasons",
+        "The hands of a clock"
+      ]
+    },
+    "geloest": {
+      "de": "Mäh-hä! Richtig. Genau so geht es mir mit der Königin des Waldes.",
+      "en": "Meh-heh! Right. That is exactly how it goes with me and the queen of the forest."
+    },
+    "falsch": {
+      "de": "Mäh-hä, falsch! Lauf nicht weg, rate noch einmal.",
+      "en": "Meh-heh, wrong! Do not run off, guess again."
+    }
+  },
+  "huli-jing": {
+    "frage": {
+      "de": "Da ist ein großer Hahn. Sobald er jemanden sieht, macht er eine Verbeugung. Was ist das?",
+      "en": "There is a big rooster. When it sees someone, it makes a bow. What is it?"
+    },
+    "antworten": {
+      "de": [
+        "Eine Teekanne",
+        "Eine Laterne",
+        "Ein Fächer"
+      ],
+      "en": [
+        "A teapot",
+        "A lantern",
+        "A fan"
+      ]
+    },
+    "geloest": {
+      "de": "Gut gedacht! Dann setz dich, kluges Kind. Ich schenke dir eine Tasse ein.",
+      "en": "Well reasoned! Then sit down, clever child. I shall pour you a cup."
+    },
+    "falsch": {
+      "de": "Hihi, so klug also doch nicht. Versuch es noch einmal, ich warte gern.",
+      "en": "Hee hee, not quite so clever after all. Try again; I am happy to wait."
+    },
+    "herkunft": {
+      "de": "Chinesisches Volksrätsel, im 20. Jahrhundert gesammelt von Richard C. Rudolph",
+      "en": "Chinese folk riddle, collected in the 20th century by Richard C. Rudolph"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Chinese_riddles"
+  },
+  "yeren": {
+    "frage": {
+      "de": "Ich bin ein Gras und werde doch hoch wie ein Baum. Innen bin ich hohl, außen hart. Ein schwarz-weißer Bär frisst mich am liebsten. Was bin ich?",
+      "en": "I am a grass, yet I grow as tall as a tree. Inside I am hollow, outside I am hard. A black-and-white bear likes me best of all. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Der Bambus",
+        "Das Zuckerrohr",
+        "Eine Kiefer"
+      ],
+      "en": [
+        "Bamboo",
+        "Sugar cane",
+        "A pine tree"
+      ]
+    },
+    "geloest": {
+      "de": "Hu-hu! Richtig. Darin kann sich sogar einer wie ich verstecken.",
+      "en": "Hoo-hoo! Right. Even someone like me can hide in it."
+    },
+    "falsch": {
+      "de": "Hu-hu, nein! Geh leise und denk noch einmal nach.",
+      "en": "Hoo-hoo, no! Walk softly and think again."
+    }
+  },
+  "gumiho": {
+    "frage": {
+      "de": "Ich habe ein Gesicht, aber es ist nicht meines. Ich lächle, auch wenn der weint, der mich trägt. Nimmst du mich ab, siehst du die Wahrheit. Was bin ich?",
+      "en": "I have a face, but it is not my own. I smile even when the one who wears me weeps. Take me off and you see the truth. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Eine Maske",
+        "Ein Spiegel",
+        "Ein Hut"
+      ],
+      "en": [
+        "A mask",
+        "A mirror",
+        "A hat"
+      ]
+    },
+    "geloest": {
+      "de": "Wunderbar. Du schaust genau hin. Bei mir solltest du das auch tun.",
+      "en": "Wonderful. You look closely. With me, you had better do the same."
+    },
+    "falsch": {
+      "de": "Schade, kluger Gast. Schau noch einmal ganz genau hin.",
+      "en": "A pity, clever guest. Look very closely once more."
+    }
+  },
+  "bifang": {
+    "frage": {
+      "de": "Gehe ich aus, bin ich dick und rund. Komme ich heim, bin ich dünn wie ein Gerippe, stehe in der Ecke und weine. Was bin ich?",
+      "en": "When I go out, I am thick and fat. When I come home, I am thin as a skeleton, stand in the corner and weep. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Ein Regenschirm",
+        "Eine Kerze",
+        "Eine Regenwolke"
+      ],
+      "en": [
+        "An umbrella",
+        "A candle",
+        "A rain cloud"
+      ]
+    },
+    "geloest": {
+      "de": "Bi-fang! Richtig! Er steht auf einem Bein, genau wie ich.",
+      "en": "Bi-fang! Right! It stands on one leg, just as I do."
+    },
+    "falsch": {
+      "de": "Bi-fang! Falsch! Hör noch einmal gut zu.",
+      "en": "Bi-fang! Wrong! Listen well once more."
+    },
+    "herkunft": {
+      "de": "Chinesisches Volksrätsel, im 20. Jahrhundert gesammelt von Richard C. Rudolph",
+      "en": "Chinese folk riddle, collected in the 20th century by Richard C. Rudolph"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Chinese_riddles"
+  },
+  "nang-tani": {
+    "frage": {
+      "de": "Der Stamm so dick wie ein Bein, das Blatt eine Armspanne lang. Was ist das?",
+      "en": "A trunk as thick as a leg, a leaf one arm-span long. What is it?"
+    },
+    "antworten": {
+      "de": [
+        "Eine Bananenstaude",
+        "Ein Reishalm",
+        "Eine Kokospalme"
+      ],
+      "en": [
+        "A banana plant",
+        "A rice stalk",
+        "A coconut palm"
+      ]
+    },
+    "geloest": {
+      "de": "Richtig. Du kennst mein Zuhause. Geh in Frieden.",
+      "en": "Right. You know my home. Go in peace."
+    },
+    "falsch": {
+      "de": "Nein, denk noch einmal nach. Der Mond wartet nicht ewig.",
+      "en": "No, think once more. The moon will not wait forever."
+    },
+    "herkunft": {
+      "de": "Rätsel aus Thailand (»Arai oei?«, »Was ist das?«)",
+      "en": "Riddle from Thailand (\"Arai oei?\", \"What is it?\")"
+    },
+    "quelle": "https://www.trueplookpanya.com/knowledge/content/58118"
+  },
+  "wewe-gombel": {
+    "frage": {
+      "de": "Es hat keine Zähne und kann doch beißen. Was ist das?",
+      "en": "It has no teeth, yet it can bite. What is it?"
+    },
+    "antworten": {
+      "de": [
+        "Eine Chilischote",
+        "Ein Löffel",
+        "Eine Banane"
+      ],
+      "en": [
+        "A chilli pepper",
+        "A spoon",
+        "A banana"
+      ]
+    },
+    "geloest": {
+      "de": "Gut gemacht, kluges Köpfchen. Und nun ab ins Haus, es ist spät.",
+      "en": "Well done, clever little head. And now off indoors; it is late."
+    },
+    "falsch": {
+      "de": "Hmm, nicht ganz. Denk in Ruhe nach, mein Kind.",
+      "en": "Hmm, not quite. Think it over calmly, my child."
+    },
+    "herkunft": {
+      "de": "Javanisches Rätsel (cangkriman)",
+      "en": "Javanese riddle (cangkriman)"
+    },
+    "quelle": "https://mamikos.com/info/contoh-cangkriman-teka-teki-pljr/?halaman=all"
+  },
+  "patupaiarehe": {
+    "frage": {
+      "de": "Ich bin aus lauter Löchern geknüpft und halte doch fest. Das Wasser lasse ich laufen, den Fang behalte ich. Was bin ich?",
+      "en": "I am knotted from nothing but holes, and yet I hold fast. I let the water run and keep the catch. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Ein Fischernetz",
+        "Ein Eimer",
+        "Ein Kanu"
+      ],
+      "en": [
+        "A fishing net",
+        "A bucket",
+        "A canoe"
+      ]
+    },
+    "geloest": {
+      "de": "Ja. Manchmal ziehen wir es im Nebel für die Menschen ein. Gut aufgepasst.",
+      "en": "Yes. Sometimes we haul it in for people in the mist. Well noticed."
+    },
+    "falsch": {
+      "de": "Nein. Bleib noch ein wenig und hör zu.",
+      "en": "No. Stay a little longer and listen."
+    }
+  },
+  "aitu": {
+    "frage": {
+      "de": "Da ist ein Mann, der ruft ohne Unterlass, bei Tag und bei Nacht. Wer ist das?",
+      "en": "There is a man who calls out continually, day and night. Who is he?"
+    },
+    "antworten": {
+      "de": [
+        "Die Brandung am Riff",
+        "Der Hahn",
+        "Der Donner"
+      ],
+      "en": [
+        "The surf on the reef",
+        "The rooster",
+        "The thunder"
+      ]
+    },
+    "geloest": {
+      "de": "Die Brandung, ja. Sie ruht nie, und ich höre ihr immer zu.",
+      "en": "The surf, yes. It never rests, and I am always listening to it."
+    },
+    "falsch": {
+      "de": "Nein. Ich sehe dich. Lausche und rate noch einmal.",
+      "en": "No. I see you. Listen, and guess again."
+    },
+    "herkunft": {
+      "de": "Altes Rätsel aus Samoa, aufgezeichnet von George Turner (1884)",
+      "en": "Old riddle from Samoa, recorded by George Turner (1884)"
+    },
+    "quelle": "https://gutenberg.org/cache/epub/14224/pg14224-images.html"
+  },
+  "drop-bear": {
+    "frage": {
+      "de": "Dein Rucksack ist viel zu schwer. Was kannst du hineintun, damit er leichter wird?",
+      "en": "Your backpack is far too heavy. What can you put into it to make it lighter?"
+    },
+    "antworten": {
+      "de": [
+        "Ein Loch",
+        "Eine Feder",
+        "Eine leere Flasche"
+      ],
+      "en": [
+        "A hole",
+        "A feather",
+        "An empty bottle"
+      ]
+    },
+    "geloest": {
+      "de": "Hihi, genau! Dann fällt alles raus. Und jetzt schau lieber wieder nach oben.",
+      "en": "Hehe, exactly! Then everything falls out. And now you had better look up again."
+    },
+    "falsch": {
+      "de": "Nope! Reingefallen, du Tourist. Rate noch mal!",
+      "en": "Nope! Fell for it, tourist. Guess again!"
+    }
+  },
+  "pombero": {
+    "frage": {
+      "de": "Tausend kleine Köchinnen kochen mich ohne Feuer und ohne Topf. Ich bin golden und doch kein Gold, und wer mich stiehlt, wird gestochen. Was bin ich?",
+      "en": "A thousand tiny cooks make me without fire and without a pot. I am golden but not gold, and whoever steals me gets stung. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Der Honig",
+        "Der Bernstein",
+        "Die Butter"
+      ],
+      "en": [
+        "Honey",
+        "Amber",
+        "Butter"
+      ]
+    },
+    "geloest": {
+      "de": "Psst, richtig! Stell mir ein Schälchen davon vors Haus, dann bleiben wir Freunde.",
+      "en": "Shh, right! Leave a little bowl of it outside for me and we shall stay friends."
+    },
+    "falsch": {
+      "de": "Psst, falsch. Nicht so laut, rate leise noch einmal.",
+      "en": "Shh, wrong. Not so loud; guess again, quietly."
+    }
+  },
+  "chickcharney": {
+    "frage": {
+      "de": "Ich stehe auf einem Bein hoch oben auf dem Dach. Ich drehe den Kopf, wohin der Wind will, und mir wird nie schwindlig. Was bin ich?",
+      "en": "I stand on one leg, high up on the roof. I turn my head wherever the wind wants, and I never get dizzy. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Ein Wetterhahn",
+        "Ein Schornstein",
+        "Eine Eule"
+      ],
+      "en": [
+        "A weathercock",
+        "A chimney",
+        "An owl"
+      ]
+    },
+    "geloest": {
+      "de": "Hu-hu! Richtig! Der dreht sich fast so gut wie mein Kopf. Das bringt dir Glück.",
+      "en": "Hoo-hoo! Right! It turns almost as well as my head does. That brings you luck."
+    },
+    "falsch": {
+      "de": "Hu-hu! Nein, nein. Schau die Sache von allen Seiten an.",
+      "en": "Hoo-hoo! No, no. Look at the matter from every side."
+    }
+  },
+  "faun": {
+    "frage": {
+      "de": "Süße Freundin des Ufers, dem tiefen Wasser immer nah: Für die Musen singe ich lieblich. Mit schwarzer Farbe getränkt, bin ich die Botin der Zunge. Was bin ich?",
+      "en": "Sweet darling of the riverbank, always close to the deep water: I sing sweetly for the Muses. Drenched in black, I am the tongue’s messenger. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Das Schilfrohr",
+        "Die Nachtigall",
+        "Die Gänsefeder"
+      ],
+      "en": [
+        "The reed",
+        "The nightingale",
+        "The goose feather"
+      ]
+    },
+    "geloest": {
+      "de": "Wunderbar! Als Flöte singt es, als Schreibrohr trägt es Worte. Hör nur, meine ist schon gestimmt.",
+      "en": "Wonderful! As a flute it sings, as a pen it carries words. Listen, mine is already tuned."
+    },
+    "falsch": {
+      "de": "Nicht ganz, Wanderer. Setz dich und denk noch einmal nach.",
+      "en": "Not quite, wanderer. Sit down and think again."
+    },
+    "herkunft": {
+      "de": "Lateinisches Rätsel des Dichters Symphosius (Spätantike, wohl um 400 n. Chr.)",
+      "en": "Latin riddle by the poet Symphosius (late antiquity, probably around AD 400)"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Symphosius"
+  }
+}

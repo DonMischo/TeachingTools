@@ -273,7 +273,17 @@ aktivitaeten:
     name: Das zerstreute Bestiarium
     faehigkeiten: {use: [true, true]}
     kann:
-      - Fabelwesen aus aller Welt auf einer begehbaren Pixelkarte treffen (Dorf und Hof mit 110 Wesen, Wald mit Gehölz und Altem Wald, Mythischer Wald mit Feenhügeln und heiligen Hainen, Finsterwald mit Nebel und Dickicht, Burg mit Ruinen, Hof und Türmen, Friedhof mit nächtlichen Wegen und Unterwelt, Flüsse und Seen mit Teichen, Mühle und Seeinsel; weitere Regionen per Wegweiser nach dem Hüter-Duell)
+      - Fabelwesen aus aller Welt in einer zusammenhängenden Welt treffen (Dorf und Hof mit 110 Wesen, Wald, Mythischer Wald, Finsterwald, Burg, Friedhof mit Unterwelt, Flüsse und Seen, Moor und Marsch, Höhlen und Minen); die Regionen sind über Wege am Kartenrand verbunden, die sich nach dem Hüter-Duell öffnen
+      - Hauptstadt Aldermark als Knotenpunkt (Marktplatz, Kathedrale, Große Bibliothek mit Lexi, Rathaus, Gildenhaus, Fachwerkgassen, Kanal, Südtor zum Dorf); in jeder Region ein Teleportstein, der in die Stadt und zu allen berührten Steinen führt
+      - Gebäude betreten — 37 Häuser mit 79 Räumen, hohe Häuser mit Treppen und Stockwerken passend zur Höhe (Wohnhäuser, Backstube, Schmiede, Wirtshaus, Bibliothek, Kathedrale, Rathaus, Scheune, Mühle, Turm, Rittersaal, Kapelle, Gruft); Hausgeister wohnen im Haus
+      - Prozedurales Umland um jede Region mit Verstecken (Saat = Sitzungscode, alle teilen dieselbe Karte); Wesen je Versteck, seltene erst nach einem Gerücht; scheue Wesen fliehen; Begleiter mit Spürsinn; Truhen und die Mimik
+      - Duell mit Ortsregeln, Rundenpause, Lernbonus für studierte Karten und wachsender Sternengrenze; Karten sortieren und filtern; 188 zum Wesen passende Rätsel, 92 davon überliefert mit Quelle
+      - Hauptstadt als Burgstadt mit Burg, Wehrtürmen, Markt, Kanal und Feldern vor der Mauer
+      - Freies Laufen wie in Diablo (Tasten in acht Richtungen, Maustaste halten oder klicken), Schleichen mit Umschalt; Durchsicht um die Figur und Schemen für Verdecktes in der 3D-Ansicht
+      - Gegenstände in fünf Seltenheiten, gestapelte Tasche, Taler, vier Händler; Ausrüstung (16 Stücke, drei Plätze) mit Bonus an einem Ort des Kartenduells; Begleiter aus den gesammelten Wesen, der Gegenstände holt (Reichweite nach Seltenheit)
+      - Zwei Darstellungen, je Person gemerkt — 3D-Bühne im Bilderbuch-Stil (gemalter Boden, Modelle aus Blender, bewegtes Wasser, Schatten; »fein« oder »sparsam« für Tablets) und ruhige Kachelkarte (runde Ufer, Wegsäume, neun Baumarten in vier Größen, Figur verschwindet hinter Kronen und Dächern)
+      - Vorlese-Knopf neben Gesprächen, Fragen und Wiki-Seiten (Sprachausgabe des Browsers, Deutsch und Englisch)
+      - Musik je Gegend (drei Stücke, aus REAPER) und leise Klänge, mit einem Knopf ein- und auszuschalten; zu Beginn aus
       - Begegnungen je Gesinnung — Hilfe (Gegenstand bringen), Rätsel, Gespräch bei heiligen Wesen, Kartenduell bei bösen Wesen und Legenden
       - Animierte Sammelkarten mit Klasse, Sternen und fünf Werten; Gerücht, getroffen, studiert (goldener Rahmen)
       - Wiki-Seite je Wesen, geprüft gegen Quellen, Deutsch und Englisch, Studieren mit zwei Fragen

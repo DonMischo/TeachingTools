@@ -1,41 +1,79 @@
 """Malt eine Regionskarte des Bestiariums aus ihrem Raster mit dem CC0-Tileset »Zelda-like« (ArMM1998).
 
 Eingabe:  frontend/src/lib/bestiarium/karten/<region>.json   (von dorf_raster.py u. a.)
-Ausgabe:  frontend/public/bestiarium/karten/<region>.png    (16 px je Feld, im Spiel ×2 gezeigt)
+Ausgabe:  frontend/public/bestiarium/karten/<region>.png       Boden und alles, was auf versperrten Feldern steht
+          frontend/public/bestiarium/karten/<region>_oben.png  Kronen, Dächer, Nebel: liegt über der Spielfigur
 
-Aufruf: python scripts/bestiarium/karte_malen.py village
+32 px je Feld (Kacheln des Tilesets doppelt so groß). Das Raster bleibt, wie es ist — es entscheidet weiter,
+wo man gehen kann. Gemalt wird aber nicht Feld für Feld: Wasser, Wege, Felder und Höhlenboden werden als weiche
+Masken gelegt (weichzeichnen, leicht verziehen, Schwelle), so entstehen runde Ufer mit Sandstreifen und Schaumlinie,
+Wege mit Saum und geschwungene Kanten. Bäume kommen aus pflanzen.py: mehrere Arten und Größen, in Beständen.
+
+Aufruf: python scripts/bestiarium/karte_malen.py village      (oder »alle«)
 """
 import json
 import os
 import random
 import sys
 
-from PIL import Image
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+import bauten
+import pflanzen
 
 WURZEL = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-TILESET = os.path.join(WURZEL, "frontend", "public", "challenge", "pixel", "gfx", "Overworld.png")
-HOEHLE = os.path.join(WURZEL, "frontend", "public", "challenge", "pixel", "gfx", "cave.png")
-# Kachelnummern ab HB liegen im Höhlenbogen (cave.png, ebenfalls 40 Spalten)
-HB = 10000
-T, SPALTEN = 16, 40
+GFX = os.path.join(WURZEL, "frontend", "public", "challenge", "pixel", "gfx")
+ZIEL = os.path.join(WURZEL, "frontend", "public", "bestiarium", "karten")
+KARTEN = os.path.join(WURZEL, "frontend", "src", "lib", "bestiarium", "karten")
+REGIONEN = ["village", "forest", "mythic_forest", "dark_forest", "castle", "graveyard", "waters", "moor", "caves", "city"]
+# Kachelnummern ab HB liegen im Höhlenbogen (cave.png), ab IB im Innenraumbogen (Inner.png), je 40 Spalten
+HB, IB = 10000, 20000
+T, F, SPALTEN = 16, 2, 40
+S = T * F
 
-# Kachel-Nummern im Overworld-Bogen je Rasterzeichen (mehrere = zufällige Abwechslung)
-BODEN = {".": [0], ",": [1201], "b": [653], "f": [1360, 1361], "~": [97, 98, 137, 138],
-         ":": [1177, 1178, 1217, 1218], "*": [0], "D": [1177, 1218],
-         "s": [63], "u": [HB + 127], "y": [HB + 127], "V": [HB + 42], "%": [0], "l": [97, 98, 137, 138]}
-DECKE = {"T": [562], "|": [761], "*": [482, 483], "D": [562], "O": [207, 208],
-         "%": [181, 221], "x": [67, 107, 108, 109, 147, 149], "y": [67, 107, 108, 109, 147, 149], "l": [2, 3]}
-# Mauer »#«: Vorderseite, wo darunter keine Mauer liegt, sonst Mauerkrone (dunkle Mauersteine)
+# Wie welt.ts: Felder, auf denen man gehen kann
+BEGEHBAR = set(".,bf:*sxyu")
+GRAS = [0, 0, 0, 0, 360, 361, 400]
+DUNKELGRAS = [1177, 1178, 1217, 1218]
+KACHELN = {"weg": [1201], "feld": [1360, 1361], "pflaster": [63], "hoehle": [HB + 127], "fels": [HB + 42],
+           "wasser": [97, 98, 137, 138, 124, 125, 164], "bruecke": [653]}
+KNOCHEN = [67, 107, 108, 109, 147, 149]
 MAUER_FRONT, MAUER_KRONE = 183, [181, 221]
 # Ab dieser Spalte dunkler Boden und Abdunklung (Alter Wald); Dickicht »D« noch dunkler
-DUNKEL_AB = {"forest": 30, "dark_forest": 0, "graveyard": 0}
+DUNKEL_AB = {"forest": 30, "dark_forest": 0, "graveyard": 0, "moor": 26}
 # Nebelschwaden bis zu dieser Spalte (Finsterwald: Nebelwald im Westen)
-NEBEL_BIS = {"dark_forest": 24, "graveyard": (21, 37)}
+NEBEL_BIS = {"dark_forest": 24, "graveyard": (21, 37), "moor": (27, 52)}
 # Feenlichter: so viele leuchtende Punkte (Mythischer Wald)
 LICHTER = {"mythic_forest": 70}
 # Nachtfärbung (Faktoren je Farbkanal)
-NACHT = {"graveyard": (0.78, 0.84, 1.0)}
+NACHT = {"graveyard": (0.66, 0.71, 0.85), "caves": (0.86, 0.82, 0.94)}
 ABDUNKELN, DICKICHT = 0.8, 0.62
+# Ab dieser Spalte nackte Erde statt Gras (Friedhof): graubraun, dürre Grasflecken, feuchte Erde um die Gräber
+ERDBODEN = {"graveyard": 0}
+ERDE = {"grund": (128, 112, 100), "dunkel": (104, 90, 82), "hell": (152, 136, 118), "kiesel": (196, 190, 178), "glanz": (232, 228, 216),
+        "halm": (176, 170, 96), "halm_hell": (214, 204, 124), "halm_dunkel": (112, 118, 70)}
+# Tönung auf Erdboden: feuchte Erde, ihr Rand, Weg (festgetreten, heller), Wegrand außen; Saum und Kiesel des Wegs als Farben
+ERDTON = {"feucht": (0.70, 0.68, 0.76), "feucht_rand": (0.56, 0.54, 0.64), "duerr": (0.98, 1.06, 0.88), "weg": (1.17, 1.19, 1.27), "weg_rand": (1.10, 1.09, 1.06),
+          "saum": (88, 74, 70), "wegkiesel": (190, 180, 162)}
+# Um diese Objekte liegt feuchte Erde: Rand in px links/rechts, oben, unten um das Bild des Objekts
+FEUCHT_UM = {"grab": (2, -14, 12), "grab2": (2, -14, 12), "gruft": (8, -6, 12), "fels": (14, 4, 10)}
+# Ufer: Sand im Hellen, Schlamm im Dunkeln (Streifen, Sprenkel, Graskante)
+SAND = ((214, 226, 132), (232, 240, 160), (120, 150, 70))
+SCHLAMM = ((104, 92, 66), (128, 112, 78), (60, 84, 58))
+# Baumarten je Region: (hell, dunkel) als Gewichte; Bestände entstehen über ein Rauschfeld
+ARTEN = {
+    "village": ({"eiche": 4, "linde": 4, "birke": 2, "tanne": 1, "herbst": 0.4}, {}),
+    "city": ({"linde": 5, "eiche": 3, "birke": 2, "kirsche": 1}, {}),
+    "waters": ({"weide": 3, "birke": 3, "linde": 3, "eiche": 2, "tanne": 1}, {}),
+    "castle": ({"eiche": 4, "tanne": 3, "linde": 2, "birke": 1, "tot": 0.5}, {}),
+    "forest": ({"eiche": 4, "linde": 3, "birke": 2, "tanne": 3, "herbst": 0.6}, {"dunkeltanne": 5, "eiche": 3, "dunkel": 3, "tot": 0.6}),
+    "mythic_forest": ({"silber": 3, "kirsche": 3, "linde": 3, "birke": 2, "eiche": 2}, {}),
+    "dark_forest": ({}, {"dunkeltanne": 6, "dunkel": 4, "tot": 2}),
+    "graveyard": ({}, {"dunkeltanne": 4, "dunkel": 3, "tot": 3}),
+    "moor": ({"birke": 4, "eiche": 1, "herbst": 1, "tanne": 1}, {"tot": 4, "weide": 3, "birke": 2, "dunkel": 2}),
+    "caves": ({"tanne": 3, "birke": 1}, {}),
+}
 # Objekte: Ausschnitt im Bogen (x, y, w, h in px) und Überstand in Feldern nach oben
 OBJEKTE = {
     "haus": ((96, 0, 80, 80), 1),
@@ -44,7 +82,6 @@ OBJEKTE = {
     "stand": ((288, 352, 80, 80), 1),
     "brunnen": ((352, 144, 48, 48), 1),
     "muehle": ((48, 352, 48, 80), 1),
-    "baum": ((80, 256, 32, 32), 0),
     "stumpf": ((496, 48, 32, 32), 0),
     "fels": ((144, 160, 32, 32), 0),
     "stamm": ((48, 80, 48, 16), 0),
@@ -60,107 +97,834 @@ OBJEKTE = {
 }
 
 
-def kachel(bogen, nr, hoehle=None):
-    if nr >= HB:
-        bogen, nr = hoehle, nr - HB
-    x, y = (nr % SPALTEN) * T, (nr // SPALTEN) * T
-    return bogen.crop((x, y, x + T, y + T))
+def erdkacheln():
+    """Friedhofserde als nahtlose 16×16-Kacheln im Stil des Tilesets (das selbst keine graubraune Erde hat):
+    »kahl« (3), »kiesel« (1, mit hellem Stein), »gras« (2, mit dürren Büscheln). Immer dieselben Bilder."""
+    def krume(px, rnd, n_dunkel, n_hell):
+        for _ in range(n_dunkel):       # kleine Erdkrumen: dunkel unten rechts, Licht oben links
+            x, y = rnd.randrange(T), rnd.randrange(T)
+            px[x, y] = px[(x + 1) % T, y] = ERDE["dunkel"] + (255,)
+            if rnd.random() < 0.5:
+                px[x, (y - 1) % T] = ERDE["hell"] + (255,)
+        for _ in range(n_hell):
+            px[rnd.randrange(T), rnd.randrange(T)] = ERDE["hell"] + (255,)
+
+    def neu(saat, n_dunkel=5, n_hell=4):
+        bild = Image.new("RGBA", (T, T), ERDE["grund"] + (255,))
+        rnd = random.Random(f"erde{saat}")
+        krume(bild.load(), rnd, n_dunkel, n_hell)
+        return bild, bild.load(), rnd
+
+    aus = {"kahl": [neu(i)[0] for i in range(3)], "kiesel": [], "gras": []}
+    bild, px, rnd = neu(7, 3, 3)
+    for x, y in ((4, 9), (11, 4)):      # zwei Kiesel: heller Stein, Glanzpunkt, Schatten
+        px[x, y] = px[x + 1, y] = px[x, y + 1] = px[x + 1, y + 1] = ERDE["kiesel"] + (255,)
+        px[x, y] = ERDE["glanz"] + (255,)
+        px[x + 2, y + 1] = px[x + 1, y + 2] = px[x + 2, y + 2] = ERDE["dunkel"] + (255,)
+        if x == 4:
+            px[x + 2, y] = ERDE["kiesel"] + (255,)
+    aus["kiesel"].append(bild)
+    for i, bueschel in enumerate([((3, 6), (10, 12), (12, 4)), ((5, 12), (11, 7))]):
+        bild, px, rnd = neu(20 + i, 3, 2)
+        for x, y in bueschel:           # dürres Büschel: drei Halme, die auseinanderfallen
+            px[x, y] = px[x - 1, y] = px[x + 1, y] = ERDE["halm_dunkel"] + (255,)
+            px[x, y - 1] = px[x, y - 2] = px[x - 2, y - 1] = px[x + 2, y - 1] = ERDE["halm"] + (255,)
+            px[x - 3, y - 2] = px[x, y - 3] = ERDE["halm_hell"] + (255,)
+            px[x + 3, y - 2] = ERDE["halm"] + (255,)
+        aus["gras"].append(bild)
+    return aus
 
 
-def abdunkeln(bild, karte, ab):
-    """Alter Wald: alles ab Spalte `ab` dunkler, Dickicht noch einmal."""
-    px = bild.load()
-    for y in range(bild.height):
-        for x in range(ab * T, bild.width):
-            r, g, b, a = px[x, y]
-            f = DICKICHT if karte["raster"][y // T][x // T] == "D" else ABDUNKELN
-            px[x, y] = (int(r * f), int(g * f), int(b * f * 1.05), a)
+class Maler:
+    def __init__(self, region, karte=None):
+        self.region = region
+        self.K = karte or json.load(open(os.path.join(KARTEN, f"{region}.json"), encoding="utf-8"))
+        self.R, self.B, self.H = self.K["raster"], self.K["breite"], self.K["hoehe"]
+        self.PW, self.PH = self.B * S, self.H * S
+        self.rnd = random.Random(region)
+        self.nr = np.random.default_rng(sum(map(ord, region)))
+        self.bogen = {"": Image.open(os.path.join(GFX, "Overworld.png")).convert("RGBA"),
+                      "hoehle": Image.open(os.path.join(GFX, "cave.png")).convert("RGBA"),
+                      "innen": Image.open(os.path.join(GFX, "Inner.png")).convert("RGBA")}
+        self.stuecke = []  # (Fußpunkt y, Bild, (x, y)) — alles Hohe, nach y sortiert gemalt
+        self.schatten = Image.new("RGBA", (self.PW, self.PH), (0, 0, 0, 0))
+        self.ds = ImageDraw.Draw(self.schatten)
+
+    # --- Bausteine ---
+    def z(self, x, y, aussen="T"):
+        return self.R[y][x] if 0 <= x < self.B and 0 <= y < self.H else aussen
+
+    def kachel(self, nr):
+        b = self.bogen["innen" if nr >= IB else "hoehle" if nr >= HB else ""]
+        nr %= HB
+        x, y = (nr % SPALTEN) * T, (nr // SPALTEN) * T
+        return b.crop((x, y, x + T, y + T)).resize((S, S), Image.NEAREST)
+
+    def ausschnitt(self, x, y, w, h, quelle=""):
+        return self.bogen[quelle].crop((x, y, x + w, y + h)).resize((w * F, h * F), Image.NEAREST)
+
+    def rauschen(self, zellen, staerke=1.0):
+        k = Image.fromarray((self.nr.random((max(2, self.PH // zellen + 2), max(2, self.PW // zellen + 2))) * 255).astype("uint8"))
+        return (np.asarray(k.resize((self.PW, self.PH), Image.BICUBIC)).astype("float32") / 255 - 0.5) * staerke
+
+    def feldmaske(self, test):
+        return np.array([[bool(test(x, y)) for x in range(self.B)] for y in range(self.H)])
+
+    def weich(self, felder, rund=7, wackel=0.0, verzug=0, erweitern=0.0):
+        """Feldmaske → Pixelmaske mit runden Ecken: weichzeichnen, verrauschen, verziehen, Schwelle."""
+        g = Image.fromarray((felder * 255).astype("uint8")).resize((self.PW, self.PH), Image.NEAREST)
+        a = np.asarray(g.filter(ImageFilter.GaussianBlur(rund))).astype("float32") / 255
+        if wackel:
+            a = a + self.rauschen(24, wackel) + self.rauschen(10, wackel * 0.6)
+        if verzug:
+            dx = np.rint(self.rauschen(56, 2 * verzug)).astype(int)
+            dy = np.rint(self.rauschen(56, 2 * verzug)).astype(int)
+            yy, xx = np.indices(a.shape)
+            a = a[np.clip(yy + dy, 0, self.PH - 1), np.clip(xx + dx, 0, self.PW - 1)]
+        return a > (0.5 - erweitern)
+
+    def trocken(self):
+        """Felder, die trocken bleiben müssen: begehbare Felder neben einem Brückenfeld. Als weiche Maske (0..1)."""
+        R = self.R
+        neben = self.feldmaske(lambda x, y: R[y][x] in BEGEHBAR and R[y][x] != "b" and any(self.z(x + dx, y + dy, ".") == "b" for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))))
+        g = Image.fromarray((neben * 255).astype("uint8")).resize((self.PW, self.PH), Image.NEAREST).filter(ImageFilter.GaussianBlur(3))
+        return np.asarray(g).astype("float32") / 255
+
+    def fuelle(self, nummern):
+        bild = Image.new("RGBA", (self.PW, self.PH))
+        for y in range(self.H):
+            for x in range(self.B):
+                bild.paste(self.kachel(self.rnd.choice(nummern)), (x * S, y * S))
+        return bild
+
+    @staticmethod
+    def toene(bild, faktor):
+        a = np.asarray(bild).astype("float32")
+        f = np.asarray(faktor, dtype="float32")
+        a[..., :3] = np.clip(a[..., :3] * (f[..., None] if f.ndim == 2 else f), 0, 255)
+        return Image.fromarray(a.astype("uint8"), "RGBA")
+
+    @staticmethod
+    def lege(basis, schicht, m):
+        return Image.composite(schicht, basis, Image.fromarray((m * 255).astype("uint8")))
+
+    def farbe(self, rgb):
+        return Image.new("RGBA", (self.PW, self.PH), tuple(rgb) + (255,))
+
+    @staticmethod
+    def innen(m, breite):
+        """Band der Breite px innen entlang der Kante."""
+        k = np.asarray(Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.MinFilter(2 * breite + 1))) > 127
+        return m & ~k
+
+    @staticmethod
+    def aussen(m, breite):
+        g = np.asarray(Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.MaxFilter(2 * breite + 1))) > 127
+        return g & ~m
+
+    # --- Boden ---
+    def boden(self):
+        R, B, H, rnd = self.R, self.B, self.H, self.rnd
+        # Pflaster und Höhlenboden setzen sich unter Dingen fort, die darauf stehen
+        art = [[{"s": "s", "u": "u", "y": "u", "V": "V", "f": "f", "~": "~", "l": "~", ",": ",", "b": "b"}.get(z, "g") for z in zeile] for zeile in R]
+        for _ in range(6):
+            for y in range(H):
+                for x in range(B):
+                    if art[y][x] == "g" and R[y][x] not in ".:*TDg~l":
+                        for b in "su":
+                            if any(0 <= xx < B and 0 <= yy < H and art[yy][xx] == b for xx, yy in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))):
+                                art[y][x] = b
+                                break
+        self.art = art
+        ist = lambda zeichen: self.feldmaske(lambda x, y: art[y][x] in zeichen)
+
+        bild = self.fuelle(GRAS)
+        fleck = self.rauschen(70, 1.0) + self.rauschen(30, 0.5)
+        bild = self.lege(bild, self.toene(bild, (0.90, 0.95, 0.90)), fleck < -0.22)
+        bild = self.lege(bild, self.toene(bild, (1.06, 1.05, 0.95)), fleck > 0.25)
+
+        ab = DUNKEL_AB.get(self.region)
+        self.dunkel = np.zeros((self.PH, self.PW), dtype=bool)
+        if ab is not None:
+            self.dunkel = self.weich(self.feldmaske(lambda x, y: x >= ab), rund=14, wackel=0.5) if ab else np.ones((self.PH, self.PW), dtype=bool)
+            dbild = self.fuelle(DUNKELGRAS)
+            dbild = self.lege(dbild, self.toene(dbild, (0.88, 0.92, 0.92)), fleck < -0.2)
+            bild = self.lege(bild, dbild, self.dunkel)
+        self.ufer = SCHLAMM if ab == 0 else SAND
+
+        erd = ERDBODEN.get(self.region)
+        self.erde = erde = np.zeros((self.PH, self.PW), dtype=bool)
+        if erd is not None:
+            self.erde = erde = self.weich(self.feldmaske(lambda x, y: x >= erd), rund=14, wackel=0.5) if erd else np.ones((self.PH, self.PW), dtype=bool)
+            bild = self.lege(bild, self.erdboden(fleck), erde)
+
+        feld = self.weich(ist("f"), rund=3)
+        if feld.any():
+            bild = self.lege(bild, self.farbe((92, 70, 48)), self.aussen(feld, 2))
+            bild = self.lege(bild, self.fuelle(KACHELN["feld"]), feld)
+            bild = self.lege(bild, self.farbe((104, 78, 52)), self.innen(feld, 2))
+
+        fels = self.weich(ist("V"), rund=8, wackel=0.3)
+        hoehle = self.weich(ist("u"), rund=8, wackel=0.3, verzug=5)
+        if fels.any() or hoehle.any():
+            bild = self.lege(bild, self.fuelle(KACHELN["fels"]), fels | hoehle)
+            hb = self.fuelle(KACHELN["hoehle"])
+            hb = self.lege(hb, self.toene(hb, (0.86, 0.86, 0.9)), fleck < -0.15)
+            bild = self.lege(bild, hb, hoehle)
+            bild = self.lege(bild, self.farbe((44, 30, 44)), self.innen(hoehle, 3))
+            bild = self.lege(bild, self.farbe((112, 88, 96)), self.innen(hoehle, 5) & ~self.innen(hoehle, 3) & (self.rauschen(5) > 0.05))
+            bild = self.lege(bild, self.farbe((26, 18, 30)), self.aussen(fels & ~hoehle, 3) & ~hoehle)
+
+        pflaster = self.weich(ist("s"), rund=3)
+        if pflaster.any():
+            bild = self.lege(bild, self.farbe((96, 110, 84)), self.aussen(pflaster, 2))
+            bild = self.lege(bild, self.fuelle(KACHELN["pflaster"]), pflaster)
+            bild = self.lege(bild, self.farbe((138, 142, 150)), self.innen(pflaster, 2))
+
+        wasserfelder = ist("~") | self.feldmaske(lambda x, y: R[y][x] == "b" and any(self.z(x + dx, y + dy, ".") in "~l" for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))))
+        wasser = self.weich(wasserfelder, rund=12, wackel=0.30, verzug=4, erweitern=0.06) & ~(self.trocken() > 0.45)
+        weg = self.weich(ist(",b"), rund=6, wackel=0.10, verzug=5, erweitern=0.04) & ~wasser
+        self.wasser, self.weg = wasser, weg
+
+        # Weg: trockener Grasrand, Füllung, dunkler Saum, helle Kiesel am Rand
+        # Auf Erdboden: festgetretene, etwas hellere Erde mit kühlerem Saum
+        wegrand = self.aussen(weg, 3) & ~pflaster & ~hoehle & ~fels
+        bild = self.lege(bild, self.toene(bild, (1.08, 1.02, 0.72)), wegrand & ~erde)
+        bild = self.lege(bild, self.toene(bild, ERDTON["weg_rand"]), wegrand & erde)
+        wb = self.fuelle(KACHELN["weg"])
+        wb = self.lege(wb, self.toene(wb, (0.93, 0.93, 0.93)), self.rauschen(40) > 0.12)
+        wb = self.lege(wb, self.toene(wb, ERDTON["weg"]), erde)
+        bild = self.lege(bild, wb, weg)
+        saum, kies = self.innen(weg, 2), self.innen(weg, 4) & ~self.innen(weg, 2) & (self.rauschen(4) > 0.18)
+        bild = self.lege(bild, self.farbe((108, 78, 52)), saum & ~erde)
+        bild = self.lege(bild, self.farbe(ERDTON["saum"]), saum & erde)
+        bild = self.lege(bild, self.farbe((176, 138, 96)), kies & ~erde)
+        bild = self.lege(bild, self.farbe(ERDTON["wegkiesel"]), kies & erde)
+
+        # Ufer: Sandstreifen, Graskante, Wasser, tiefes Wasser, Schaumlinie
+        if wasser.any():
+            streifen = self.aussen(wasser, 5)
+            bild = self.lege(bild, self.farbe(self.ufer[0]), streifen)
+            bild = self.lege(bild, self.farbe(self.ufer[1]), streifen & (self.rauschen(5) > 0.1))
+            bild = self.lege(bild, self.farbe(self.ufer[2]), self.aussen(wasser, 7) & ~self.aussen(wasser, 5))
+            wbild = self.fuelle(KACHELN["wasser"])
+            tief = np.asarray(Image.fromarray((wasser * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(26))).astype("float32") / 255
+            wbild = self.lege(wbild, self.toene(wbild, (0.86, 0.90, 0.96)), tief > 0.90)
+            wbild = self.lege(wbild, self.toene(wbild, (0.74, 0.80, 0.92)), tief > 0.985)
+            bild = self.lege(bild, wbild, wasser)
+            bild = self.lege(bild, self.farbe((120, 196, 232)), self.innen(wasser, 5) & ~self.innen(wasser, 3))
+            bild = self.lege(bild, self.farbe((240, 250, 255)), self.innen(wasser, 3) & ~self.innen(wasser, 1))
+            bild = self.lege(bild, self.farbe((24, 92, 150)), self.innen(wasser, 1))
+            self.tief = tief
+        self.bild = bild
+        self.d = ImageDraw.Draw(bild)
+        self.bruecken()
+
+    def feuchtfeld(self, rund=5):
+        """Feuchte Erde um Gräber, Gruft und Hügelgräber (FEUCHT_UM) als weiche Maske 0..1."""
+        g = Image.new("L", (self.PW, self.PH), 0)
+        dg = ImageDraw.Draw(g)
+        for o in self.K["objekte"]:
+            if o["art"] in FEUCHT_UM:
+                (_, _, w, h), ueber = OBJEKTE[o["art"]][:2]
+                seite, oben, unten = FEUCHT_UM[o["art"]]
+                x0, y0 = o["x"] * S, (o["y"] - ueber) * S
+                dg.rectangle((x0 - seite, y0 - oben, x0 + w * F + seite, y0 + h * F + unten), fill=255)
+        return np.asarray(g.filter(ImageFilter.GaussianBlur(rund))).astype("float32") / 255
+
+    def erdboden(self, fleck):
+        """Friedhofserde: nackte graubraune Erde, Flecken mit dürrem Gras, feuchte dunkle Erde um die Gräber, helle Kiesel.
+        Mit eigenem Zufall, damit alles Übrige der Karte (Wege, Bäume) bleibt, wie es ohne Erdboden wäre."""
+        nr, self.nr = self.nr, np.random.default_rng(sum(map(ord, self.region)) + 7)
+        rnd = random.Random(self.region + "/erde")
+        kacheln = {art: [k.resize((S, S), Image.NEAREST) for k in ks] for art, ks in erdkacheln().items()}
+        duerr = self.rauschen(64) + self.rauschen(26, 0.5)
+        bild = Image.new("RGBA", (self.PW, self.PH))
+        for y in range(self.H):
+            for x in range(self.B):
+                n = duerr[y * S + 16, x * S + 16]
+                p = 0.85 if n > 0.16 else 0.35 if n > 0.04 else 0.03
+                art = "gras" if rnd.random() < p else "kiesel" if rnd.random() < 0.07 else "kahl"
+                bild.paste(rnd.choice(kacheln[art]), (x * S, y * S))
+        bild = self.lege(bild, self.toene(bild, ERDTON["duerr"]), duerr + self.rauschen(6, 0.12) > 0.14)
+        bild = self.lege(bild, self.toene(bild, (0.90, 0.90, 0.94)), fleck < -0.22)
+        bild = self.lege(bild, self.toene(bild, (1.07, 1.06, 1.02)), fleck > 0.25)
+        feucht = (self.feuchtfeld() + self.rauschen(12, 0.3)) > 0.5
+        roh = bild
+        bild = self.lege(bild, self.toene(roh, ERDTON["feucht"]), feucht)
+        bild = self.lege(bild, self.toene(roh, ERDTON["feucht_rand"]), self.innen(feucht, 2))
+        # lose Kiesel, nicht im Kachelraster
+        d = ImageDraw.Draw(bild)
+        for _ in range(self.B * self.H // 16):
+            px, py = rnd.randrange(0, self.PW - 8, 2), rnd.randrange(0, self.PH - 8, 2)
+            d.rectangle((px + 2, py + 2, px + 5, py + 5), fill=ERDE["dunkel"] + (255,))
+            d.rectangle((px, py, px + 3, py + 3), fill=ERDE["kiesel"] + (255,))
+            d.rectangle((px, py, px + 1, py + 1), fill=ERDE["glanz"] + (255,))
+        self.nr = nr
+        return bild
+
+    def bruecken(self):
+        R, d = self.R, self.d
+        for y in range(self.H):
+            for x in range(self.B):
+                if R[y][x] != "b":
+                    continue
+                self.bild.alpha_composite(self.kachel(KACHELN["bruecke"][0]), (x * S, y * S))
+        for y in range(self.H):
+            for x in range(self.B):
+                if R[y][x] != "b":
+                    continue
+                quer = self.z(x - 1, y) in ",b.:s" or self.z(x + 1, y) in ",b.:s"
+                holz, licht = (70, 46, 34, 255), (150, 104, 66, 255)
+                if quer and self.z(x, y - 1) in "~l" or quer and self.z(x, y + 1) in "~l":
+                    for yy in (y * S - 3, y * S + S - 3):
+                        d.rectangle((x * S, yy, x * S + S - 1, yy + 5), fill=holz)
+                        d.line((x * S, yy + 1, x * S + S - 1, yy + 1), fill=licht)
+                        d.rectangle((x * S + 13, yy - 3, x * S + 18, yy + 6), fill=holz)
+                else:
+                    for xx in (x * S - 2, x * S + S - 3):
+                        d.rectangle((xx, y * S, xx + 4, y * S + S - 1), fill=holz)
+                        d.line((xx + 1, y * S, xx + 1, y * S + S - 1), fill=licht)
+
+    # --- Niedriges: Schilf, Seerosen, Blumen, Gras, Pilze, Knochen (alles begehbar bzw. im Wasser) ---
+    def kleines(self):
+        R, rnd, d, bild = self.R, self.rnd, self.d, self.bild
+        PW, PH = self.PW, self.PH
+        wasser, weg = self.wasser, self.weg
+        if wasser.any():
+            zone = self.aussen(wasser, 4) | self.innen(wasser, 6)
+            dichte = self.rauschen(40)
+            for _ in range(self.B * self.H * 2):
+                px, py = rnd.randrange(PW), rnd.randrange(PH)
+                if not zone[py, px] or dichte[py, px] < 0.05 or weg[py, px] or R[py // S][px // S] in "b,":
+                    continue
+                h = rnd.randint(8, 16)
+                g = rnd.choice([(44, 120, 52), (58, 140, 60), (36, 100, 60)])
+                d.line((px, py, px + rnd.choice((-1, 0, 0, 1)), py - h), fill=g + (255,), width=2)
+                if rnd.random() < 0.45:
+                    d.rectangle((px - 1, py - h - 3, px, py - h + 2), fill=(112, 72, 44, 255))
+            ruhig = wasser & ~self.innen(wasser, 10)
+            for y in range(self.H):
+                for x in range(self.B):
+                    if R[y][x] == "l":
+                        bild.alpha_composite(self.kachel(rnd.choice([2, 3])), (x * S + rnd.randint(-6, 6), y * S + rnd.randint(-6, 6)))
+            for _ in range(self.B * self.H // 30):
+                px, py = rnd.randrange(PW - S), rnd.randrange(PH - S)
+                if ruhig[py + 16, px + 16] and self.tief[py + 16, px + 16] < 0.97 and rnd.random() < 0.5:
+                    bild.alpha_composite(self.kachel(rnd.choice([2, 2, 3])), (px, py))
+            for _ in range(self.B * self.H // 70):
+                px, py = rnd.randrange(PW - 2 * S), rnd.randrange(PH - S)
+                if all(ruhig[py + 20, px + dx] for dx in (4, 30, 58)) and R[(py + 16) // S][(px + 32) // S] != "b":
+                    bild.alpha_composite(self.ausschnitt(11 * T, 10 * T, 32, 16), (px, py))
+
+        wiese = self.weich(self.feldmaske(lambda x, y: R[y][x] in ".:*"), rund=3) & ~wasser & ~weg & ~self.aussen(wasser, 9)
+        blumen = self.rauschen(55) + self.rauschen(20, 0.4)
+        grasig = self.rauschen(45)
+        magisch = self.region == "mythic_forest"
+        for _ in range(self.B * self.H * 3):
+            px, py = rnd.randrange(PW - S), rnd.randrange(PH - S)
+            if not wiese[py + 16, px + 16]:
+                continue
+            dunkel = self.dunkel[py + 16, px + 16]
+            if dunkel:
+                if grasig[py, px] > 0.15 and rnd.random() < 0.3:
+                    f = pflanzen.farn(rnd, True)
+                    bild.alpha_composite(f.resize((f.width * F, f.height * F), Image.NEAREST), (px + 6, py + 12))
+                elif blumen[py, px] > 0.3 and rnd.random() < 0.25:
+                    p = pflanzen.pilz(rnd)
+                    bild.alpha_composite(p.resize((p.width * F, p.height * F), Image.NEAREST), (px + 10, py + 14))
+            elif blumen[py, px] > 0.24 and rnd.random() < 0.55:
+                bild.alpha_composite(self.kachel(rnd.choice([320, 321, 482, 483, 443])), (px, py))
+            elif magisch and blumen[py, px] < -0.3 and rnd.random() < 0.2:
+                p = pflanzen.pilz(rnd, True)
+                bild.alpha_composite(p.resize((p.width * F, p.height * F), Image.NEAREST), (px + 10, py + 14))
+            elif grasig[py, px] > 0.2 and rnd.random() < 0.5:
+                g = rnd.choice([(40, 150, 48), (30, 128, 44), (70, 176, 60)])
+                for i in range(3):
+                    d.line((px + 10 + i * 5, py + 22, px + 8 + i * 6, py + 22 - rnd.randint(5, 10)), fill=g + (255,), width=2)
+            elif rnd.random() < 0.012:
+                d.ellipse((px + 12, py + 18, px + 18, py + 22), fill=(150, 150, 150, 255))
+                d.point((px + 14, py + 19), fill=(205, 205, 205, 255))
+        for y in range(self.H):
+            for x in range(self.B):
+                z = R[y][x]
+                if z == "*":
+                    bild.alpha_composite(self.kachel(rnd.choice([482, 483])), (x * S, y * S))
+                elif z in "xy":
+                    bild.alpha_composite(self.kachel(rnd.choice(KNOCHEN)), (x * S, y * S))
+
+    # --- Hohes: Mauern, Zäune, Steine, Bäume, Gebäude ---
+    def schattenfleck(self, cx, fy, rx, ry, staerke=85):
+        self.ds.ellipse((cx - rx, fy - ry, cx + rx, fy + ry * 0.5), fill=(8, 30, 20, staerke))
+
+    def pflanze(self, bild, cx, fy):
+        """Setzt ein Pflanzenbild (in Tileset-Auflösung) mit Fußpunkt (cx, fy)."""
+        b = bild.resize((bild.width * F, bild.height * F), Image.NEAREST)
+        self.schattenfleck(cx, fy - 2, b.width * 0.42, max(5, b.width * 0.16))
+        self.stuecke.append((fy, b, (cx - b.width // 2, fy - b.height)))
+
+    def baumart(self, x, y, dunkel):
+        hell, dkl = ARTEN.get(self.region, ARTEN["village"])
+        wahl = (dkl or hell) if dunkel else (hell or dkl)
+        namen = list(wahl)
+        gesamt = sum(wahl.values())
+        u = (float(self.artfeld[min(self.PH - 1, y * S), min(self.PW - 1, x * S)]) + 0.5) * 0.75 + self.rnd.random() * 0.25
+        u = min(0.999, max(0.0, u)) * gesamt
+        for n in namen:
+            u -= wahl[n]
+            if u <= 0:
+                return n
+        return namen[-1]
+
+    def hohes(self):
+        R, rnd, bild = self.R, self.rnd, self.bild
+        self.artfeld = self.rauschen(110) + self.rauschen(50, 0.5)
+        zu = lambda x, y: self.z(x, y) not in BEGEHBAR
+        nah_wasser = lambda x, y: any(self.z(x + dx, y + dy, ".") in "~l" for dx in range(-2, 3) for dy in range(-2, 3))
+        # dunkler Waldboden unter dichtem Wald, damit keine Wiese durchscheint
+        dicht = lambda x, y: R[y][x] in "TD" and sum(self.z(x + dx, y + dy) in "TD" for dx in (-1, 0, 1) for dy in (-1, 0, 1)) >= 6
+        wald = self.weich(self.feldmaske(dicht), rund=9, wackel=0.2) & ~self.wasser
+        self.bild = bild = self.lege(bild, self.toene(bild, (0.62, 0.80, 0.66)), wald)
+        self.d = ImageDraw.Draw(bild)
+        for y in range(self.H):
+            for x in range(self.B):
+                z = R[y][x]
+                cx, fy = x * S + 16, y * S + 30
+                dunkel = bool(self.dunkel[min(self.PH - 1, y * S + 16), min(self.PW - 1, x * S + 16)])
+                if z == "#":
+                    unten = self.z(x, y + 1, ".") == "#"
+                    bild.alpha_composite(self.kachel(rnd.choice(MAUER_KRONE) if unten else MAUER_FRONT), (x * S, y * S))
+                    if not unten:
+                        self.ds.rectangle((x * S, y * S + S, x * S + S - 1, y * S + S + 7), fill=(10, 20, 30, 90))
+                elif z == "%":
+                    self.schattenfleck(cx, fy, 15, 6, 70)
+                    bild.alpha_composite(self.kachel(rnd.choice(MAUER_KRONE)), (x * S, y * S))
+                elif z == "|":
+                    bild.alpha_composite(self.kachel(761), (x * S, y * S))
+                elif z == "O":
+                    self.schattenfleck(cx, fy - 2, 13, 5, 70)
+                    bild.alpha_composite(self.kachel(rnd.choice([207, 208, 209])), (x * S, y * S))
+                elif z == "T":
+                    rundum = sum(self.z(x + dx, y + dy) in "TD" for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+                    art = self.baumart(x, y, dunkel)
+                    if art in ("weide",) and not nah_wasser(x, y):
+                        art = "linde"
+                    oben1, oben2 = zu(x, y - 1), zu(x, y - 1) and zu(x, y - 2)
+                    jx, jy = rnd.randint(-7, 7), rnd.randint(-5, 3)
+                    if rundum >= 8:
+                        g = rnd.choice(["m", "l", "l", "xl"] if oben2 else ["m", "l"])
+                    elif rundum >= 5:
+                        g = rnd.choice(["m", "m", "l"] if oben1 else ["s", "m"])
+                    else:
+                        g = rnd.choice(["s", "m"] if oben1 else ["s", "s", "busch", "busch"])
+                    if g == "busch":
+                        farbton = "dunkel" if dunkel else rnd.choice(["linde", "eiche"])
+                        self.pflanze(pflanzen.busch(farbton, rnd, rnd.choice([None, None, "#e83838", "#f8f8f8", "#f0c040"])), cx + jx, fy + jy)
+                    else:
+                        self.pflanze(pflanzen.baum(art, g, rnd), cx + jx, fy + jy)
+                        if rundum < 8 and rnd.random() < 0.3:
+                            self.pflanze(pflanzen.busch("dunkel" if dunkel else "linde", rnd), cx + jx + rnd.choice((-17, 17)), fy + jy + 3)
+                elif z == "g":
+                    w = rnd.random()
+                    if w < 0.10:
+                        self.pflanze(pflanzen.busch(rnd.choice(["linde", "eiche"]), rnd, rnd.choice([None, "#e83838", "#f8f8f8", "#f0c040"])), cx + rnd.randint(-6, 6), fy + rnd.randint(-6, 2))
+                    elif w < 0.14:
+                        self.pflanze(pflanzen.baum(self.baumart(x, y, False), rnd.choice(["s", "m"]), rnd), cx, fy)
+                    elif w < 0.24:
+                        bild.alpha_composite(self.kachel(rnd.choice([320, 321, 482, 483, 443])), (x * S, y * S))
+                elif z == "D":
+                    self.pflanze(pflanzen.busch("dunkel", rnd), cx + rnd.randint(-6, 6), fy + rnd.randint(-8, 0))
+                    self.pflanze(pflanzen.baum(rnd.choice(["dunkeltanne", "dunkel", "dunkeltanne"]), rnd.choice(["s", "m", "m", "l"]), rnd), cx + rnd.randint(-8, 8), fy + rnd.randint(-2, 3))
+        for o in self.K["objekte"]:
+            if o["art"] == "baum":   # 2×2-Baum: mal alt und mächtig, mal die runde Krone aus dem Tileset
+                cx, fy = o["x"] * S + S, o["y"] * S + 2 * S - 4
+                dunkel = bool(self.dunkel[min(self.PH - 1, fy), min(self.PW - 1, cx)])
+                art = self.baumart(o["x"], o["y"], dunkel)
+                if art == "weide" and not nah_wasser(o["x"], o["y"]):
+                    art = "eiche"
+                if not dunkel and art in ("eiche", "linde") and rnd.random() < 0.4:
+                    b = self.ausschnitt(80, 256, 32, 32)
+                    self.schattenfleck(cx, fy - 2, 26, 9)
+                    self.stuecke.append((fy, b, (cx - 32, fy - 60)))
+                else:
+                    self.pflanze(pflanzen.baum(art, rnd.choice(["l", "xl", "xl"]), rnd), cx, fy)
+                continue
+            if o["art"] == "bau":    # Stadtgebäude aus bauten.py: Unterkante auf der Vorderkante des Grundrisses
+                mehr = {k: (tuple(v) if isinstance(v, list) else v) for k, v in o.items() if k in ("stock", "dach", "giebel", "laden", "t")}
+                b = bauten.bau(o["typ"], o["b"], random.Random(o["saat"]), **mehr)
+                b = b.resize((b.width * F, b.height * F), Image.NEAREST)
+                x0, fy = o["x"] * S + (o["b"] * S - b.width) // 2, (o["y"] + o.get("t", 2)) * S   # Grundriss b × t (sonst b × 2)
+                self.ds.rectangle((x0 + 4, fy - 6, x0 + b.width + 10, fy + 8), fill=(8, 20, 30, 80))
+                self.stuecke.append((fy, b, (x0, fy - b.height)))
+                continue
+            if o["art"] in bauten.KLEIN:   # Straßenmöbel (Laterne, Fahne, Heu, Karren): steht auf seinem Feld
+                b = bauten.klein(o["art"], random.Random(o["x"] * 131 + o["y"] * 17))
+                b = b.resize((b.width * F, b.height * F), Image.NEAREST)
+                cx, fy = o["x"] * S + bauten.KLEIN[o["art"]] * S // 2, (o["y"] + 1) * S - 3
+                self.schattenfleck(cx + 2, fy - 1, b.width * 0.42, 5, 70)
+                self.stuecke.append((fy, b, (cx - b.width // 2, fy - b.height)))
+                continue
+            (sx, sy, w, h), ueber, *quelle = OBJEKTE[o["art"]]
+            b = self.ausschnitt(sx, sy, w, h, quelle[0] if quelle else "")
+            x0, y0 = o["x"] * S, (o["y"] - ueber) * S
+            self.ds.ellipse((x0 + 2, y0 + h * F - 16, x0 + w * F + 8, y0 + h * F + 6), fill=(8, 30, 20, 70))
+            self.stuecke.append((y0 + h * F, b, (x0, y0)))
+
+    def stein(self):
+        """Teleportstein und kleine Wegweiser an den Ausgängen."""
+        if self.K.get("stein"):
+            x, y = self.K["stein"]
+            b = bauten.teleportstein()
+            b = b.resize((b.width * F, b.height * F), Image.NEAREST)
+            self.schattenfleck(x * S + 16, y * S + 32, 34, 10, 70)
+            self.stuecke.append((y * S + 33, b, (x * S + 16 - b.width // 2, y * S + 38 - b.height)))
+
+    # --- Zusammensetzen ---
+    def fertig(self):
+        region, rnd = self.region, self.rnd
+        bild = Image.alpha_composite(self.bild, self.schatten.filter(ImageFilter.GaussianBlur(3)))
+        hoch = Image.new("RGBA", (self.PW, self.PH), (0, 0, 0, 0))
+        for _, b, p in sorted(self.stuecke, key=lambda s: s[0]):
+            hoch.alpha_composite(b, p) if p[0] >= 0 and p[1] >= 0 else hoch.alpha_composite(
+                b.crop((max(0, -p[0]), max(0, -p[1]), b.width, b.height)), (max(0, p[0]), max(0, p[1])))
+        frei = np.asarray(Image.fromarray((self.feldmaske(lambda x, y: self.R[y][x] in BEGEHBAR) * 255).astype("uint8")).resize((self.PW, self.PH), Image.NEAREST)) > 127
+        a = np.asarray(hoch).copy()
+        unten, oben = a.copy(), a.copy()
+        unten[frei, 3] = 0
+        oben[~frei, 3] = 0
+        bild = Image.alpha_composite(bild, Image.fromarray(unten, "RGBA"))
+        oben = Image.fromarray(oben, "RGBA")
+
+        if region in DUNKEL_AB:   # Alter Wald: dunkler, Dickicht noch einmal
+            dick = self.weich(self.feldmaske(lambda x, y: self.R[y][x] == "D"), rund=6)
+            f = np.where(dick, DICKICHT, np.where(self.dunkel, ABDUNKELN, 1.0)).astype("float32")
+            bild, oben = self.toene(bild, f), self.toene(oben, f)
+        if region in NACHT:
+            bild, oben = self.toene(bild, NACHT[region]), self.toene(oben, NACHT[region])
+        if region in NEBEL_BIS:
+            oben = Image.alpha_composite(oben, self.nebel(NEBEL_BIS[region]))
+        if region in LICHTER:
+            oben = Image.alpha_composite(oben, self.lichter(LICHTER[region]))
+        return bild, oben
+
+    def nebel(self, bis):
+        """Weiche, halbdurchsichtige Schwaden."""
+        schicht = Image.new("RGBA", (self.PW, self.PH), (0, 0, 0, 0))
+        d = ImageDraw.Draw(schicht)
+        von, bis = bis if isinstance(bis, tuple) else (0, bis)
+        for _ in range(int((bis - von) * self.H / 6)):
+            cx, cy = self.rnd.uniform(von * S, bis * S), self.rnd.uniform(0, self.PH)
+            w, h = self.rnd.uniform(80, 220), self.rnd.uniform(28, 60)
+            d.ellipse((cx - w, cy - h, cx + w, cy + h), fill=(215, 225, 235, self.rnd.randint(40, 80)))
+        return schicht.filter(ImageFilter.GaussianBlur(20))
+
+    def lichter(self, n):
+        """Feenlichter: weich leuchtende Punkte über begehbarem Boden, mit hellem Kern."""
+        glanz = Image.new("RGBA", (self.PW, self.PH), (0, 0, 0, 0))
+        kern = Image.new("RGBA", (self.PW, self.PH), (0, 0, 0, 0))
+        dg, dk = ImageDraw.Draw(glanz), ImageDraw.Draw(kern)
+        farben = [(255, 236, 140), (170, 255, 230), (230, 190, 255)]
+        gesetzt = 0
+        while gesetzt < n:
+            x, y = self.rnd.randrange(self.B), self.rnd.randrange(self.H)
+            if self.R[y][x] not in ".*,":
+                continue
+            px, py = x * S + self.rnd.randrange(S), y * S + self.rnd.randrange(S)
+            dg.ellipse((px - 14, py - 14, px + 14, py + 14), fill=self.rnd.choice(farben) + (150,))
+            dk.ellipse((px - 2, py - 2, px + 2, py + 2), fill=(255, 255, 255, 255))
+            gesetzt += 1
+        return Image.alpha_composite(glanz.filter(ImageFilter.GaussianBlur(8)), kern)
 
 
-def nebel(bild, bis, rnd):
-    """Weiche, halbdurchsichtige Schwaden über dem Westteil."""
-    from PIL import ImageDraw, ImageFilter
-    schicht = Image.new("RGBA", bild.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(schicht)
-    von, bis = bis if isinstance(bis, tuple) else (0, bis)
-    for _ in range(int((bis - von) * bild.height / T / 6)):
-        cx, cy = rnd.uniform(von * T, bis * T), rnd.uniform(0, bild.height)
-        w, h = rnd.uniform(40, 110), rnd.uniform(14, 30)
-        d.ellipse((cx - w, cy - h, cx + w, cy + h), fill=(215, 225, 235, rnd.randint(40, 80)))
-    schicht = schicht.filter(ImageFilter.GaussianBlur(10))
-    return Image.alpha_composite(bild, schicht)
+# Möbel: Bogen, Ausschnitt in Kacheln (x, y, b, h). Das Bild steht mit der Unterkante auf dem Grundriss.
+MOEBEL = {
+    "tisch": ("innen", 10, 1, 3, 3), "altar": ("innen", 13, 1, 3, 3), "bett": ("innen", 16, 1, 1, 3), "stuhl": ("innen", 13, 4, 1, 2),
+    "thron": ("innen", 15, 4, 1, 2), "schrank": ("innen", 6, 9, 3, 3), "kommode": ("innen", 0, 12, 3, 3), "regal": ("innen", 3, 12, 3, 2),
+    "theke": ("innen", 10, 7, 3, 3), "kamin": ("innen", 12, 10, 2, 3), "ofen": ("innen", 10, 12, 2, 1), "pflanze": ("innen", 8, 12, 1, 2),
+    "saeule": ("innen", 5, 9, 1, 3), "tafel": ("innen", 14, 7, 3, 2), "fass": ("", 33, 0, 1, 2), "kiste": ("", 30, 0, 1, 2),
+    "sack": ("", 32, 0, 1, 1), "muehlstein": ("", 35, 5, 2, 2), "kirchenbank": ("", 28, 4, 3, 2), "sarkophag": ("", 31, 5, 2, 2),
+}
+WANDSCHMUCK = {"fenster": ("innen", 9, 4, 2, 2), "bild": ("innen", 9, 0, 1, 2), "fackel": ("innen", 4, 15, 1, 2), "banner": ("", 5, 27, 1, 2)}
+BODEN_INNEN = {"holz": [IB + 120, IB + 160], "stein": [IB + 0], "ziegel": [IB + 40]}
 
 
-def lichter(bild, karte, n, rnd):
-    """Feenlichter: weich leuchtende Punkte über begehbarem Boden, mit hellem Kern."""
-    from PIL import ImageDraw, ImageFilter
-    glanz = Image.new("RGBA", bild.size, (0, 0, 0, 0))
-    kern = Image.new("RGBA", bild.size, (0, 0, 0, 0))
-    dg, dk = ImageDraw.Draw(glanz), ImageDraw.Draw(kern)
-    farben = [(255, 236, 140), (170, 255, 230), (230, 190, 255)]
-    gesetzt = 0
-    while gesetzt < n:
-        x, y = rnd.randrange(karte["breite"]), rnd.randrange(karte["hoehe"])
-        if karte["raster"][y][x] not in ".*,":
+def male_innen(kennung, karte):
+    """Innenraum: Dielen oder Steinboden, zwei Felder hohe Rückwand, Möbel aus Inner.png, Licht aus den Fenstern."""
+    m = Maler(kennung, karte)
+    I, R, rnd = karte["innen"], karte["raster"], m.rnd
+    ox, oy, b, h = I["raum"]
+    bild = Image.new("RGBA", (m.PW, m.PH), (16, 12, 20, 255))
+    d = ImageDraw.Draw(bild)
+    stein = I["wand"] == "stein"
+    for y in range(oy, oy + h):
+        for x in range(ox, ox + b):
+            bild.paste(m.kachel(rnd.choice(BODEN_INNEN[I["boden"]])), (x * S, y * S))
+    # Rückwand (zwei Felder hoch), Seitenwände und Vorderwand als Mauerkronen
+    wx0, wx1, wy = (ox - 1) * S, (ox + b + 1) * S, (oy - 2) * S
+    if stein:
+        for x in range(ox - 1, ox + b + 1):
+            bild.paste(m.kachel(IB + 245 + (x % 3)), (x * S, wy))
+            bild.paste(m.kachel(IB + 285 + (x % 3)), (x * S, wy + S))
+    else:
+        holz = I["wand"] == "holz"
+        d.rectangle((wx0, wy, wx1 - 1, wy + 2 * S - 1), fill=(150, 108, 72) if holz else (236, 226, 198))
+        for x in range(wx0, wx1, S if holz else 2 * S):
+            d.rectangle((x, wy, x + 5, wy + 2 * S - 1), fill=(74, 50, 38))
+        if holz:
+            for y in range(wy + 10, wy + 2 * S, 12):
+                d.line((wx0, y, wx1, y), fill=(112, 78, 52), width=2)
+        d.rectangle((wx0, wy, wx1 - 1, wy + 5), fill=(74, 50, 38))
+        d.rectangle((wx0, wy + 2 * S - 8, wx1 - 1, wy + 2 * S - 1), fill=(96, 66, 46))
+    krone, kante = ((84, 86, 96), (132, 134, 146)) if stein else ((58, 40, 32), (104, 74, 54))
+    for y in range(m.H):
+        for x in range(m.B):
+            if R[y][x] == "#" and not (oy - 2 <= y < oy and ox - 1 <= x <= ox + b):
+                d.rectangle((x * S, y * S, x * S + S - 1, y * S + S - 1), fill=krone)
+                d.rectangle((x * S, y * S, x * S + S - 1, y * S + 5), fill=kante)
+    d.rectangle((wx0, wy, wx0 + S - 1, wy + 2 * S - 1), fill=krone)
+    d.rectangle((wx1 - S, wy, wx1 - 1, wy + 2 * S - 1), fill=krone)
+    d.rectangle(((ox - 1) * S, (oy - 2) * S - 6, (ox + b + 1) * S - 1, (oy - 2) * S - 1), fill=kante)
+    # Schwelle (Obergeschosse haben keine)
+    for tuer in karte["tueren"]:
+        if "treppe" in tuer:
             continue
-        px, py = x * T + rnd.randrange(T), y * T + rnd.randrange(T)
-        f = rnd.choice(farben)
-        dg.ellipse((px - 7, py - 7, px + 7, py + 7), fill=f + (150,))
-        dk.ellipse((px - 1, py - 1, px + 1, py + 1), fill=(255, 255, 255, 255))
-        gesetzt += 1
-    return Image.alpha_composite(Image.alpha_composite(bild, glanz.filter(ImageFilter.GaussianBlur(4))), kern)
+        tx, ty = tuer["p"]
+        d.rectangle((tx * S, ty * S, tx * S + S - 1, ty * S + S - 1), fill=(120, 84, 56))
+        d.rectangle((tx * S + 4, ty * S + 4, tx * S + S - 5, ty * S + S - 1), fill=(178, 60, 50))
+        d.rectangle((tx * S + 8, ty * S + 8, tx * S + S - 9, ty * S + S - 1), fill=(214, 96, 70))
+    licht = Image.new("RGBA", (m.PW, m.PH), (0, 0, 0, 0))
+    dl = ImageDraw.Draw(licht)
+    for art, x in I["wand_deko"]:
+        px, py = x * S, (oy - 2) * S + 12
+        if art in ("buntglas", "rosette"):
+            klein = Image.new("RGBA", (24, 26), (0, 0, 0, 0))
+            dk = ImageDraw.Draw(klein)
+            if art == "rosette":
+                dk.ellipse((1, 1, 22, 22), fill=bauten.STEIN[0])
+                for i in range(140):
+                    w, r = rnd.uniform(0, 6.283), rnd.uniform(1, 9.5)
+                    dk.point((11.5 + np.cos(w) * r, 11.5 + np.sin(w) * r), fill=rnd.choice(bauten.BUNTGLAS))
+                dk.ellipse((9, 9, 14, 14), fill="#f8e8a0")
+            else:
+                bauten._spitzfenster(dk, 7, 1, 9, 24, rnd)
+            gross = klein.resize((klein.width * F, klein.height * F), Image.NEAREST)
+            bild.alpha_composite(gross, (px + 16 - gross.width // 2, (oy - 2) * S + 6))
+            farbe = rnd.choice([(255, 120, 120), (255, 220, 120), (120, 190, 255), (150, 240, 170)])
+            dl.polygon([(px + 2, oy * S), (px + 30, oy * S), (px + 62, oy * S + 3 * S), (px + 20, oy * S + 3 * S)], fill=farbe + (70,))
+            continue
+        q, sx, sy, w, hh = WANDSCHMUCK[art]
+        bild.alpha_composite(m.ausschnitt(sx * T, sy * T, w * T, hh * T, q), (px, py - (8 if art != "fenster" else 0)))
+        if art == "fenster":
+            dl.polygon([(px + 4, oy * S), (px + 60, oy * S), (px + 92, oy * S + 2 * S + 16), (px + 26, oy * S + 2 * S + 16)], fill=(255, 240, 180, 60))
+        if art == "fackel":
+            dl.ellipse((px - 40, py - 30, px + 72, py + 80), fill=(255, 190, 110, 50))
+    for art, x, y in I["boden_deko"]:
+        if art == "teppich":
+            bild.alpha_composite(m.ausschnitt(0, 7 * T, 3 * T, 3 * T, "innen"), (x * S, y * S))
+        elif art == "laeufer":
+            d.rectangle((x * S + 4, y * S, x * S + S - 5, (oy + h) * S - 1), fill=(150, 40, 48))
+            d.rectangle((x * S + 8, y * S, x * S + S - 9, (oy + h) * S - 1), fill=(196, 64, 60))
+            d.line((x * S + 6, y * S, x * S + 6, (oy + h) * S - 1), fill=(236, 190, 90))
+            d.line((x * S + S - 7, y * S, x * S + S - 7, (oy + h) * S - 1), fill=(236, 190, 90))
+        elif art == "knochen":
+            bild.alpha_composite(m.kachel(rnd.choice(KNOCHEN)), (x * S, y * S))
+        elif art == "treppe_auf":      # Stufen an der Rückwand hinauf
+            st = m.ausschnitt(2 * T, 15 * T, 2 * T, 3 * T, "innen").resize((S, S + S // 2), Image.NEAREST)
+            bild.alpha_composite(st, (x * S, y * S - S // 2))
+        elif art == "treppe_ab":       # Luke mit Stufen hinab
+            st = m.ausschnitt(0, 15 * T, 2 * T, 2 * T, "innen").resize((S, S), Image.NEAREST)
+            bild.alpha_composite(st, (x * S, y * S))
+    bild = Image.alpha_composite(bild, licht.filter(ImageFilter.GaussianBlur(6)))
+    m.bild, m.d = bild, ImageDraw.Draw(bild)
+    from welt_verbinden import MASS
+    for o in karte["objekte"]:
+        w, t = MASS[o["art"]]
+        fy = (o["y"] + t) * S
+        if o["art"] == "pult":
+            st = Image.new("RGBA", (S, 2 * S), (0, 0, 0, 0))
+            dp = ImageDraw.Draw(st)
+            dp.rectangle((8, 26, 23, 61), fill=(120, 82, 52), outline=(58, 40, 32))
+            dp.polygon([(2, 30), (30, 30), (26, 14), (6, 14)], fill=(150, 104, 66), outline=(58, 40, 32))
+            st.alpha_composite(m.ausschnitt(13 * T, 9 * T, T, T, "innen"), (0, 2))
+            m.stuecke.append((fy, st, (o["x"] * S, fy - 2 * S)))
+            continue
+        q, sx, sy, bw, bh = MOEBEL[o["art"]]
+        st = m.ausschnitt(sx * T, sy * T, bw * T, bh * T, q)
+        m.ds.rectangle((o["x"] * S + 2, fy - 8, o["x"] * S + bw * S + 4, fy + 4), fill=(0, 0, 0, 60))
+        m.stuecke.append((fy, st, (o["x"] * S, fy - st.height)))
+    m.dunkel = np.zeros((m.PH, m.PW), dtype=bool)
+    unten, oben = m.fertig()
+    warm = (1.0, 0.96, 0.9)
+    return m.toene(unten, warm), m.toene(oben, warm)
+
+
+# ── Boden für die 3D-Ansicht: gemalt statt gekachelt, weiche Übergänge, kräftige Farben ──
+B3 = {"gras": (128, 196, 84), "gras_hell": (170, 216, 98), "gras_dunkel": (94, 166, 70), "nacht": (62, 114, 78), "wald": (66, 124, 60),
+      "weg": (224, 192, 142), "weg_rand": (184, 148, 100), "pflaster": (206, 200, 188), "fuge": (168, 160, 148), "feld": (234, 188, 64),
+      "feld_streifen": (208, 156, 44), "hoehle": (142, 110, 98), "fels": (30, 24, 36), "sand": (240, 224, 164), "ufer": (120, 150, 84),
+      "wasser": (70, 198, 208), "tief": (28, 134, 176), "schaum": (220, 248, 242),
+      # Friedhofserde: gedeckt und kühl, aber nicht schwarz — die Szene ist wie bei Mondlicht beleuchtet
+      "erde": (132, 120, 114), "erde_hell": (158, 144, 130), "erde_dunkel": (106, 96, 98), "erde_feucht": (80, 70, 78),
+      "trockengras": (154, 156, 102), "kiesel": (210, 206, 196), "erdweg": (192, 176, 152), "erdweg_rand": (96, 86, 88), "erdwald": (72, 94, 72),
+      "holz": (178, 130, 86), "holz_fuge": (128, 88, 58), "stein": (190, 184, 174), "stein_fuge": (150, 144, 136), "ziegel": (180, 114, 86), "ziegel_fuge": (140, 84, 62)}
+
+
+def _mische(bild, farbe, a):
+    return bild * (1 - a[..., None]) + np.asarray(farbe, dtype="float32") * a[..., None]
+
+
+def _muster(m, schritt, versatz=True, breit=2):
+    """Fugenmuster (Pflaster, Dielen, Ziegel) als Maske 0..1"""
+    yy, xx = np.indices((m.PH, m.PW))
+    reihe = yy // schritt[1]
+    x = xx + (reihe % 2) * (schritt[0] // 2 if versatz else 0)
+    return (((x % schritt[0]) < breit) | ((yy % schritt[1]) < breit)).astype("float32")
+
+
+def male_boden(ort, karte=None):
+    """Bodenbild und Wassermaske für Welt3D. Gleiche Masken wie im Kachelbild, aber als weiche Farbflächen."""
+    m = Maler(ort, karte)
+    R, K = m.R, m.K
+    ist = lambda zeichen: m.feldmaske(lambda x, y: R[y][x] in zeichen)
+    weich = lambda felder, **mehr: np.asarray(Image.fromarray((m.weich(felder, **mehr) * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(3))).astype("float32") / 255
+    wasser = np.zeros((m.PH, m.PW), dtype="float32")
+    if K.get("innen"):
+        I = K["innen"]
+        ox, oy, b, h = I["raum"]
+        bild = np.zeros((m.PH, m.PW, 3), dtype="float32") + np.asarray((18, 14, 22), dtype="float32")
+        raum = np.zeros((m.PH, m.PW), dtype="float32")
+        raum[(oy - 2) * S:(oy + h + 1) * S, (ox - 1) * S:(ox + b + 1) * S] = 1
+        art = I["boden"]
+        bild = _mische(bild, B3[art], raum)
+        fuge = _muster(m, {"holz": (160, 20), "stein": (48, 48), "ziegel": (32, 16)}[art], versatz=art != "stein")
+        bild = _mische(bild, B3[art + "_fuge"], fuge * raum * 0.7)
+        bild *= (1 + m.rauschen(60, 0.10) + m.rauschen(9, 0.05))[..., None]
+        for a, x, y in I["boden_deko"]:
+            if a == "teppich":
+                bild[y * S + 6:(y + 3) * S - 6, x * S + 6:(x + 3) * S - 6] = (118, 168, 110)
+                bild[y * S + 14:(y + 3) * S - 14, x * S + 14:(x + 3) * S - 14] = (150, 196, 132)
+            elif a == "laeufer":
+                bild[y * S:(oy + h) * S, x * S + 3:x * S + S - 3] = (156, 44, 52)
+                bild[y * S:(oy + h) * S, x * S + 8:x * S + S - 8] = (204, 70, 64)
+        for tuer in K["tueren"]:
+            if "treppe" not in tuer:
+                tx, ty = tuer["p"]
+                bild[ty * S:(ty + 1) * S, tx * S + 3:(tx + 1) * S - 3] = (204, 70, 64)
+    else:
+        art = [[{"s": "s", "u": "u", "y": "u", "V": "V", "f": "f"}.get(z, "g") for z in zeile] for zeile in R]
+        for _ in range(6):   # Pflaster und Höhlenboden unter Dingen fortsetzen
+            for y in range(m.H):
+                for x in range(m.B):
+                    if art[y][x] == "g" and R[y][x] not in ".:*TDg~l,b":
+                        for bb in "su":
+                            if any(0 <= xx < m.B and 0 <= yy < m.H and art[yy][xx] == bb for xx, yy in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))):
+                                art[y][x] = bb
+                                break
+        von = lambda zeichen: m.feldmaske(lambda x, y: art[y][x] in zeichen)
+        fleck = m.rauschen(90, 1.0) + m.rauschen(36, 0.5)
+        bild = np.zeros((m.PH, m.PW, 3), dtype="float32") + np.asarray(B3["gras"], dtype="float32")
+        bild = _mische(bild, B3["gras_hell"], np.clip(fleck * 2.2, 0, 1) * 0.8)
+        bild = _mische(bild, B3["gras_dunkel"], np.clip(-fleck * 2.2, 0, 1) * 0.8)
+        ab = DUNKEL_AB.get(ort)
+        if ab is not None:
+            dunkel = weich(m.feldmaske(lambda x, y: x >= ab), rund=14, wackel=0.5) if ab else np.ones((m.PH, m.PW), dtype="float32")
+            bild = _mische(bild, B3["nacht"], dunkel * 0.85)
+        erd = ERDBODEN.get(ort)
+        erde = np.zeros((m.PH, m.PW), dtype="float32")
+        if erd is not None:   # Friedhofserde statt Gras: Flecken, dürres Gras, feuchte Erde um die Gräber, Kiesel
+            erde = weich(m.feldmaske(lambda x, y: x >= erd), rund=14, wackel=0.5) if erd else np.ones((m.PH, m.PW), dtype="float32")
+            nr, m.nr = m.nr, np.random.default_rng(sum(map(ord, ort)) + 7)   # eigener Zufall, der Rest bleibt wie ohne Erdboden
+            e = np.zeros((m.PH, m.PW, 3), dtype="float32") + np.asarray(B3["erde"], dtype="float32")
+            e = _mische(e, B3["erde_hell"], np.clip(fleck * 2.2, 0, 1) * 0.75)
+            e = _mische(e, B3["erde_dunkel"], np.clip(-fleck * 2.2, 0, 1) * 0.75)
+            duerr = m.rauschen(64) + m.rauschen(26, 0.5)
+            halme = np.clip((duerr - 0.04) * 5, 0, 1) * (0.35 + 0.65 * np.clip(m.rauschen(3, 3.0) + 0.3, 0, 1))
+            e = _mische(e, B3["trockengras"], halme * 0.55)
+            e = _mische(e, B3["erde_feucht"], np.clip(m.feuchtfeld(8) * 1.7 + m.rauschen(14, 0.25), 0, 1) * 0.85)
+            steine = Image.fromarray(((m.nr.random((m.PH, m.PW)) > 0.99982) * 255).astype("uint8")).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(0.9))
+            e = _mische(e, B3["kiesel"], np.asarray(steine).astype("float32") / 255 * 0.75)
+            m.nr = nr
+            bild = bild * (1 - erde[..., None]) + e * erde[..., None]
+        bodenfarbe = lambda gras, erdig: np.asarray(B3[gras], dtype="float32") * (1 - erde[..., None]) + np.asarray(B3[erdig], dtype="float32") * erde[..., None]
+        dicht = lambda x, y: R[y][x] in "TD" and sum(m.z(x + dx, y + dy) in "TD" for dx in (-1, 0, 1) for dy in (-1, 0, 1)) >= 6
+        bild = _mische(bild, bodenfarbe("wald", "erdwald"), weich(m.feldmaske(dicht), rund=10, wackel=0.2) * 0.8)
+        # Blumen auf den Wiesen
+        wiese = weich(ist(".*g"), rund=4)
+        punkte = (m.nr.random((m.PH, m.PW)) > 0.9965) & (wiese > 0.9) & ((m.rauschen(55) > 0.12) | (weich(ist("*"), rund=3) > 0.5))
+        tupfer = np.asarray(Image.fromarray((punkte * 255).astype("uint8")).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(0.8))).astype("float32") / 255
+        farbwahl = m.rauschen(14)
+        for grenze, farbe in ((-0.5, (255, 250, 240)), (-0.1, (255, 226, 96)), (0.12, (250, 160, 200)), (0.3, (190, 150, 240))):
+            bild = _mische(bild, farbe, tupfer * (farbwahl > grenze))
+        feld = weich(von("f"), rund=3)
+        if feld.max() > 0:
+            yy = np.indices((m.PH, m.PW))[0]
+            bild = _mische(bild, B3["feld"], feld)
+            bild = _mische(bild, B3["feld_streifen"], feld * ((yy % 10) < 3) * 0.7)
+        fels, hoehle = weich(von("V"), rund=8, wackel=0.3), weich(von("u"), rund=8, wackel=0.3, verzug=5)
+        bild = _mische(bild, B3["fels"], np.maximum(fels, hoehle))
+        bild = _mische(bild, B3["hoehle"], hoehle)
+        pfl = weich(von("s"), rund=3)
+        if pfl.max() > 0:
+            bild = _mische(bild, B3["pflaster"], pfl)
+            bild = _mische(bild, B3["fuge"], pfl * _muster(m, (22, 14), breit=2) * 0.55)
+            bild = _mische(bild, (226, 220, 206), pfl * np.clip(m.rauschen(26, 1.6), 0, 1) * 0.35)
+        wasserfelder = ist("~l") | m.feldmaske(lambda x, y: R[y][x] == "b" and any(m.z(x + dx, y + dy, ".") in "~l" for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))))
+        hart = m.weich(wasserfelder, rund=12, wackel=0.30, verzug=4, erweitern=0.06) & ~(m.trocken() > 0.45)
+        wasser = np.asarray(Image.fromarray((hart * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(2))).astype("float32") / 255
+        wegm = weich(ist(",b"), rund=6, wackel=0.10, verzug=5, erweitern=0.04) * (1 - wasser)
+        rand = np.asarray(Image.fromarray((wegm * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(5))).astype("float32") / 255
+        bild = _mische(bild, bodenfarbe("weg_rand", "erdweg_rand"), np.clip(rand * 1.6, 0, 1) * 0.55)
+        bild = _mische(bild, bodenfarbe("weg", "erdweg"), np.clip((wegm - 0.35) * 2.2, 0, 1))
+        if hart.any():
+            ufer = np.asarray(Image.fromarray((hart * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(9))).astype("float32") / 255
+            bild = _mische(bild, B3["ufer"], np.clip(ufer * 2.4, 0, 1) * 0.6)
+            bild = _mische(bild, SCHLAMM[1] if ab == 0 else B3["sand"], np.clip((ufer - 0.22) * 4, 0, 1))
+            tief = np.asarray(Image.fromarray((hart * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(24))).astype("float32") / 255
+            w = np.zeros_like(bild) + np.asarray(B3["wasser"], dtype="float32")
+            w = _mische(w, B3["tief"], np.clip((tief - 0.72) * 3.4, 0, 1))
+            w = _mische(w, B3["schaum"], np.clip(1 - np.abs(ufer - 0.62) * 14, 0, 1) * 0.8)
+            bild = bild * (1 - wasser[..., None]) + w * wasser[..., None]
+        bild *= (1 + m.rauschen(48, 0.12) + m.rauschen(7, 0.07))[..., None]
+    aus = Image.fromarray(np.clip(bild, 0, 255).astype("uint8"), "RGB").filter(ImageFilter.GaussianBlur(0.7))
+    maske = Image.fromarray((wasser * 255).astype("uint8")).resize((m.B * 8, m.H * 8), Image.BILINEAR)
+    return aus, maske
+
+
+def male(region, karte=None):
+    m = Maler(region, karte)
+    m.boden()
+    m.kleines()
+    m.hohes()
+    m.stein()
+    return m.fertig()
 
 
 def main(region):
-    karte = json.load(open(os.path.join(WURZEL, "frontend", "src", "lib", "bestiarium", "karten", f"{region}.json"), encoding="utf-8"))
-    bogen = Image.open(TILESET).convert("RGBA")
-    hoehle = Image.open(HOEHLE).convert("RGBA")
-    bogen_von = {"hoehle": hoehle}
-    R = karte["raster"]
-    B, H = karte["breite"], karte["hoehe"]
-    bild = Image.new("RGBA", (B * T, H * T))
-    rnd = random.Random(region)
-    for y, zeile in enumerate(karte["raster"]):
-        for x, z in enumerate(zeile):
-            dunkel = x >= DUNKEL_AB.get(region, 10 ** 6)
-            boden = BODEN.get(z) if z in BODEN and z not in DECKE else BODEN[":" if dunkel else "."]
-            if z == "y":  # Knochen in der Höhle
-                boden = BODEN["u"]
-            if z == "l":  # Seerosen auf dem Teich
-                boden = BODEN["l"]
-            if z == "#":
-                unten = y + 1 < H and R[y + 1][x] == "#"
-                bild.alpha_composite(kachel(bogen, rnd.choice(MAUER_KRONE) if unten else MAUER_FRONT), (x * T, y * T))
-                continue
-            if z not in BODEN:
-                # unter Objekten den Boden der Nachbarschaft fortsetzen (Pflaster, Höhle)
-                nachbarn = {R[yy][xx] for xx, yy in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)) if 0 <= xx < B and 0 <= yy < H}
-                for b in "su":
-                    if b in nachbarn:
-                        boden = BODEN[b]
-                        break
-            bild.alpha_composite(kachel(bogen, rnd.choice(boden), hoehle), (x * T, y * T))
-            if z in DECKE:
-                bild.alpha_composite(kachel(bogen, rnd.choice(DECKE[z]), hoehle), (x * T, y * T))
-    for o in sorted(karte["objekte"], key=lambda o: o["y"]):
-        (sx, sy, w, h), ueber, *quelle = OBJEKTE[o["art"]]
-        b = bogen_von[quelle[0]] if quelle else bogen
-        bild.alpha_composite(b.crop((sx, sy, sx + w, sy + h)), (o["x"] * T, (o["y"] - ueber) * T))
-    if region in DUNKEL_AB:
-        abdunkeln(bild, karte, DUNKEL_AB[region])
-    if region in NEBEL_BIS:
-        bild = nebel(bild, NEBEL_BIS[region], rnd)
-    if region in NACHT:
-        f = NACHT[region]
-        kanaele = [k.point(lambda v, m=m: int(v * m * 0.85)) for k, m in zip(bild.split()[:3], f)]
-        bild = Image.merge("RGBA", (*kanaele, bild.split()[3]))
-    if region in LICHTER:
-        bild = lichter(bild, karte, LICHTER[region], rnd)
-    ziel = os.path.join(WURZEL, "frontend", "public", "bestiarium", "karten", f"{region}.png")
-    os.makedirs(os.path.dirname(ziel), exist_ok=True)
-    bild.save(ziel, optimize=True)
-    print(ziel, bild.size)
+    bild, oben = male(region)
+    os.makedirs(ZIEL, exist_ok=True)
+    for b, name in ((bild.convert("RGB"), f"{region}.png"), (oben, f"{region}_oben.png")):
+        b.save(os.path.join(ZIEL, name), optimize=True)
+        print(name, b.size, os.path.getsize(os.path.join(ZIEL, name)) // 1024, "KB")
+    boden, wasser = male_boden(region)
+    boden.save(os.path.join(ZIEL, f"{region}_boden.jpg"), quality=86)
+    wasser.save(os.path.join(ZIEL, f"{region}_wasser.png"), optimize=True)
+
+
+def innen_malen():
+    alle = json.load(open(os.path.join(KARTEN, "innen.json"), encoding="utf-8"))
+    os.makedirs(os.path.join(ZIEL, "innen"), exist_ok=True)
+    for kennung, karte in alle.items():
+        bild, oben = male_innen(kennung, karte)
+        bild.convert("RGB").save(os.path.join(ZIEL, "innen", f"{kennung}.png"), optimize=True)
+        oben.save(os.path.join(ZIEL, "innen", f"{kennung}_oben.png"), optimize=True)
+        male_boden(kennung, karte)[0].save(os.path.join(ZIEL, "innen", f"{kennung}_boden.jpg"), quality=86)
+    print(len(alle), "Innenräume gemalt")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "village")
+    wahl = sys.argv[1] if len(sys.argv) > 1 else "village"
+    if wahl in ("innen", "alle"):
+        innen_malen()
+    for r in (REGIONEN if wahl == "alle" else [wahl]):
+        if r != "innen" and os.path.exists(os.path.join(KARTEN, f"{r}.json")):
+            main(r)

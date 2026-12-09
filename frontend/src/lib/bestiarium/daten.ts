@@ -34,7 +34,8 @@ export interface Karte {
 export interface WikiSeite { summary: string; origin_and_history: string; stories_and_traits: string; today: string; think_about_it: string }
 /** Erste Antwort ist die richtige; das Spiel mischt. */
 export interface Frage { frage: Text; antworten: { de?: string[]; en?: string[] } }
-export interface Raetsel extends Frage { geloest: Text; falsch: Text }
+/** `herkunft`: überliefertes Rätsel aus der Kultur des Wesens (mit `quelle`), sonst eigens für das Wesen geschrieben */
+export interface Raetsel extends Frage { geloest: Text; falsch: Text; herkunft?: Text; quelle?: string }
 export interface Hilfe { gegenstand: string; bitte: Text; dank: Text }
 export interface Gespraech { saetze: Text[]; dank: Text }
 
@@ -58,7 +59,7 @@ const NACH_ID = new Map(KARTEN.map(k => [k.id, k]));
 export const karteMit = (id: string) => NACH_ID.get(id);
 
 /** Regionen, die schon begehbar sind (Karte + geprüfte Texte). */
-export const SPIELBARE_REGIONEN = ["village", "forest", "mythic_forest", "dark_forest", "castle", "graveyard", "waters"] as const;
+export const SPIELBARE_REGIONEN = ["village", "forest", "mythic_forest", "dark_forest", "castle", "graveyard", "waters", "moor", "caves"] as const;
 
 export const t = (x: Text | undefined, s: Sprache) => (x ? x[s] ?? x.en ?? x.de ?? "" : "");
 export const liste = <T,>(x: { de?: T[]; en?: T[] } | undefined, s: Sprache): T[] => (x ? x[s] ?? x.en ?? x.de ?? [] : []);
@@ -73,6 +74,8 @@ export async function texteLaden(region: string): Promise<Record<string, WesenTe
     case "castle": return (await import("./texte/castle.json")).default as unknown as Record<string, WesenText>;
     case "graveyard": return (await import("./texte/graveyard.json")).default as unknown as Record<string, WesenText>;
     case "waters": return (await import("./texte/waters.json")).default as unknown as Record<string, WesenText>;
+    case "moor": return (await import("./texte/moor.json")).default as unknown as Record<string, WesenText>;
+    case "caves": return (await import("./texte/caves.json")).default as unknown as Record<string, WesenText>;
     default: return {};
   }
 }

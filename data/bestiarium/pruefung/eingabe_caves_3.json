@@ -1,0 +1,459 @@
+[
+ {
+  "id": "taotie",
+  "eintrag": {
+   "name": "Taotie",
+   "native": "饕餮",
+   "culture": null,
+   "category": "glutton monster",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Monster with a huge mouth and no body, said to devour endlessly; name later used for the mask motif on Shang bronzes.",
+   "stands_for": "Greed and excess.",
+   "interpretations": [
+    "In later texts it warns rulers and feasters against gluttony and covetousness.",
+    "What the bronze masks originally meant is debated; the connection to the greedy beast appears in later writings."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "taotie",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 8,
+    "elu": 3,
+    "ali": -4,
+    "int": 1,
+    "soc": 0
+   },
+   "map": {
+    "region": "caves",
+    "area": "deep_caves"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Monster with a huge mouth and no body, said to devour endlessly; name later used for the mask motif on Shang bronzes.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "bulgasari",
+  "eintrag": {
+   "name": "Bulgasari",
+   "native": null,
+   "culture": "불가사리 (Korea)",
+   "category": "iron-eating monster",
+   "region_group": "East Asia",
+   "region": "korea",
+   "description": "Legendary creature that eats iron and grows larger the more it eats.",
+   "stands_for": "Ravenous growth, or in some versions the anger of the oppressed.",
+   "interpretations": [
+    "The folklore is sparse and mostly late; the best-known version is the 1985 North Korean film, which casts it as a rebellion symbol.",
+    "Also read as a warning against rulers who hoard metal and resources."
+   ],
+   "sources": [],
+   "research_note": "Folklore is sparse; the best-known form comes from a 1985 film."
+  },
+  "spiel": {
+   "creature_sim_id": "bulgasari",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 8,
+    "elu": 4,
+    "ali": 0,
+    "int": 1,
+    "soc": 0
+   },
+   "map": {
+    "region": "caves",
+    "area": "mines"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Legendary creature that eats iron and grows larger the more it eats.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "tsuchigumo",
+  "eintrag": {
+   "name": "Tsuchigumo",
+   "native": null,
+   "culture": "Japan",
+   "category": "giant spider",
+   "region_group": "East Asia",
+   "region": "more_japan",
+   "description": "Giant earth spider slain by the warrior Minamoto no Raikō.",
+   "stands_for": "Defeated rebels and monsters.",
+   "interpretations": [
+    "The name was historically applied to local groups who resisted the Yamato court."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "tsuchigumo",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 8,
+    "elu": 5,
+    "ali": -5,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "caves",
+    "area": "deep_caves"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Giant earth spider slain by the warrior Minamoto no Raikō.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "grootslang",
+  "eintrag": {
+   "name": "Grootslang",
+   "native": null,
+   "culture": "Afrikaans folklore (Richtersveld, South Africa)",
+   "category": "cave monster",
+   "region_group": "Africa",
+   "region": "southern_africa",
+   "description": "'Great snake' with an elephant's head, said to live in a cave filled with diamonds.",
+   "stands_for": "Treasure with a deadly guard.",
+   "interpretations": [
+    "A colonial-era tale that mixes local ideas with the greed of diamond and mineral rushes."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "grootslang",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 9,
+    "elu": 4,
+    "ali": -3,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "caves",
+    "area": "deep_caves"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "'Great snake' with an elephant's head, said to live in a cave filled with diamonds.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "camazotz",
+  "eintrag": {
+   "name": "Camazotz",
+   "native": null,
+   "culture": "K'iche' Maya",
+   "category": "death bat",
+   "region_group": "Americas",
+   "region": "americas",
+   "description": "Bat god of the underworld in the Popol Vuh who beheads the hero twin Hunahpu.",
+   "stands_for": "Night and death.",
+   "interpretations": [
+    "A test in the underworld trials, shows death as a challenge the heroes must outwit."
+   ],
+   "sources": [],
+   "research_note": "Check Popol Vuh translations."
+  },
+  "spiel": {
+   "creature_sim_id": "camazotz",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 8,
+    "elu": 6,
+    "ali": -5,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "caves",
+    "area": "deep_caves"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Bat god of the underworld in the Popol Vuh who beheads the hero twin Hunahpu.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "supay",
+  "eintrag": {
+   "name": "Supay",
+   "native": null,
+   "culture": "Quechua",
+   "category": "underworld spirit",
+   "region_group": "Americas",
+   "region": "andes",
+   "description": "Spirit of the underworld, later equated with the Christian devil; miners honor a version called Tío.",
+   "stands_for": "The dangers and wealth of the mine.",
+   "interpretations": [
+    "Offerings to Tío show a blend of Indigenous and Catholic belief."
+   ],
+   "sources": [],
+   "research_note": "Check Quechua sources on pre- and post-colonial meanings."
+  },
+  "spiel": {
+   "creature_sim_id": "supay",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 5,
+    "elu": 5,
+    "ali": -2,
+    "int": 6,
+    "soc": 3,
+    "ali_range": [
+     -4,
+     0
+    ]
+   },
+   "map": {
+    "region": "caves",
+    "area": "mines"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Spirit of the underworld, later equated with the Christian devil; miners honor a version called Tío.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "dark-elf",
+  "eintrag": {
+   "name": "Dark Elf",
+   "native": "dökkálfar",
+   "culture": "Norse name, modern fantasy image",
+   "category": "elves",
+   "region_group": "Europe",
+   "region": "norse",
+   "description": "Norse sources say little; the underground scheming society is a game-era creation.",
+   "stands_for": "The shadow side of the elves.",
+   "interpretations": [
+    "Snorri Sturluson writes of \"dark elves\" who live underground; what he means is debated.",
+    "The drow of Dungeons & Dragons are a modern creation."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dark_elf"
+   ],
+   "research_note": "Literary or modern figure, not traditional folklore."
+  },
+  "spiel": {
+   "creature_sim_id": "dark-elf",
+   "class": "folk",
+   "stars": 3,
+   "stats": {
+    "mag": 6,
+    "phy": 5,
+    "elu": 7,
+    "ali": -2,
+    "ali_range": [
+     -4,
+     2
+    ],
+    "int": 7,
+    "soc": 3
+   },
+   "map": {
+    "region": "caves",
+    "area": "deep_caves"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Norse sources say little; the underground scheming society is a game-era creation.",
+   "wiki": {
+    "summary": "Dark elves are elves linked with shadow or the underground. The popular image today comes mostly from modern fantasy.",
+    "origin_and_history": "Norse mythology names dökkálfar (dark elves) and svartálfar (black elves), but says little about how they lived.",
+    "stories_and_traits": "Modern settings give them detailed cultures, for example the drow of Dungeons & Dragons, often living in vast caverns. Whether they are villains depends on the story.",
+    "today": "They are popular characters in novels, tabletop and video games.",
+    "think_about_it": "Should a whole people in a story be evil by birth? What would make them more interesting?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Dark_elf"
+    ]
+   },
+   "cat": "humanoid"
+  }
+ },
+ {
+  "id": "enenra",
+  "eintrag": {
+   "name": "Enenra",
+   "native": "煙々羅",
+   "culture": "Japanese",
+   "category": "smoke yokai",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Face or shape seen in drifting smoke.",
+   "stands_for": "Smoke taking shape, and the unease of a fire.",
+   "interpretations": [
+    "Drawn by Toriyama Sekien in the 1770s; the old picture is nearly all we know of it."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Enenra"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "enenra",
+   "class": "wild",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 0,
+    "elu": 9,
+    "ali": 0,
+    "int": 2,
+    "soc": 1
+   },
+   "map": {
+    "region": "caves",
+    "area": "deep_caves"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Face or shape seen in drifting smoke.",
+   "wiki": {
+    "summary": "Enenra is a Japanese yokai made of smoke.",
+    "origin_and_history": "It appears in Toriyama Sekien's illustrated book Konjaku Hyakki Shui, from around 1781.",
+    "stories_and_traits": "It lives in bonfires and takes a human-like shape in the rising smoke. It is said that only people with a pure heart can see it.",
+    "today": "It appears in collections of yokai art and in games.",
+    "think_about_it": "What shapes have you seen in smoke or clouds?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Enenra"
+    ]
+   },
+   "cat": "elemental"
+  }
+ },
+ {
+  "id": "gorgon",
+  "eintrag": {
+   "name": "Gorgons",
+   "native": "Γοργώ",
+   "culture": "Greek",
+   "category": "gorgon",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Three sisters, Stheno, Euryale and Medusa; the first two immortal.",
+   "stands_for": "A look that paralyses with fear.",
+   "interpretations": [
+    "The Gorgoneion face was used on shields and doors to ward off harm."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gorgon"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "gorgon",
+   "class": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 8,
+    "phy": 6,
+    "elu": 4,
+    "ali": -3,
+    "int": 5,
+    "soc": 1
+   },
+   "map": {
+    "region": "caves",
+    "area": "deep_caves"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "fsk_reason": "beheading",
+   "background": "Three sisters, Stheno, Euryale and Medusa; the first two immortal.",
+   "wiki": {
+    "summary": "The Gorgons were three monstrous sisters of Greek mythology: Stheno, Euryale and Medusa.",
+    "origin_and_history": "Poets such as Hesiod name them. Stheno and Euryale were immortal, Medusa was not.",
+    "stories_and_traits": "They had snakes for hair, and whoever looked at them turned to stone. The hero Perseus beheaded Medusa. A Gorgon's face was used as a protective sign on armour and buildings.",
+    "today": "Early art shows them as frightening; later art often as beautiful. Medusa is now seen by some as a sympathetic figure.",
+    "think_about_it": "Why would people put a frightening face on something to protect it?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Gorgon"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ },
+ {
+  "id": "kalku",
+  "eintrag": {
+   "name": "Kalku",
+   "native": null,
+   "culture": "Mapuche",
+   "category": "sorcerer",
+   "region_group": "Americas",
+   "region": "chile",
+   "description": "Practitioner of harmful magic, counterpart to the healing machi.",
+   "stands_for": "Hidden harm among neighbours.",
+   "interpretations": [
+    "Illness and bad luck were sometimes blamed on kalku, which could lead to violence."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kalku"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "kalku",
+   "class": "folk",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 6,
+    "ali": -4,
+    "int": 7,
+    "soc": 5
+   },
+   "map": {
+    "region": "caves",
+    "area": "deep_caves"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Practitioner of harmful magic, counterpart to the healing machi.",
+   "wiki": {
+    "summary": "A kalku is a sorcerer who works harmful magic in Mapuche tradition of Chile and Argentina.",
+    "origin_and_history": "The idea belongs to the culture of the Mapuche people. The kalku is the opposite of the machi, a healer.",
+    "stories_and_traits": "Kalku work with harmful spirits called wekufe. The role is usually inherited, but a healer who breaks the rules may also become one.",
+    "today": "A kalku is the villain of the animated film Nahuel and the Magic Book.",
+    "think_about_it": "The same knowledge can heal or harm. Can you think of a modern example?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kalku"
+    ]
+   },
+   "cat": "caster"
+  }
+ }
+]

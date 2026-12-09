@@ -25,9 +25,29 @@ export interface Stand {
   deck?: string[];
   /** Regionen, deren Hüter besiegt ist */
   hueter?: string[];
+  /** Karte, auf der man gerade steht, wenn es nicht die Regionskarte ist: Hauptstadt oder ein Innenraum */
+  ort?: string;
+  /** Regionen, deren Teleportstein man berührt hat */
+  steine?: string[];
+  /** Taler: für gewonnene Duelle und verkaufte Fundstücke */
+  taler?: number;
+  /** angelegte Ausrüstung (höchstens drei Stücke aus der Tasche) */
+  ausruestung?: string[];
+  /** Begleiter: ein gesammeltes Wesen, das mitläuft und Gegenstände holt */
+  begleiter?: string;
+  /** wo man zuletzt stand (Feld auf der Karte `ort`): Nach dem Neuladen geht es dort weiter */
+  platz?: { ort: string; p: [number, number] };
+  /** gewonnene Duelle (für mehr Sterne im Deck) */
+  siege?: number;
+  /** Taler, die die Mimik einem abgenommen hat und in ihrer Truhe hortet */
+  mimikSchatz?: number;
+  /** geöffnete Truhen: "<ort>:<nr>" */
+  truhen?: string[];
 }
 
-export const leererStand = (): Stand => ({ v: 1, karten: {}, tasche: [], aufgehoben: [], region: "village" });
+/** Neue Spielerinnen und Spieler beginnen bei Lexi in der Großen Bibliothek der Hauptstadt; das erste Kapitel ist das Dorf. */
+export const START_ORT = "city-bibliothek0";
+export const leererStand = (): Stand => ({ v: 1, karten: {}, tasche: [], aufgehoben: [], region: "village", ort: START_ORT });
 
 export const stufe = (s: Stand, id: string): Stufe | undefined => s.karten[id];
 
@@ -85,4 +105,20 @@ export function mischen<T>(xs: T[], zufall: () => number = Math.random): { liste
     [idx[i], idx[j]] = [idx[j], idx[i]];
   }
   return { liste: idx.map(i => xs[i]), richtig: idx.indexOf(0) };
+}
+
+/**
+ * Wie weit ein Begleiter Gegenstände holt (in Feldern): je seltener das Wesen, desto weiter.
+ * Ein Stern 2, zwei Sterne 3,2, drei Sterne 4,5; legendäre Wesen 6.
+ */
+export function begleiterRadius(k: Karte): number {
+  if (k.begegnung === "legendary_duel") return 6;
+  return [2, 3.2, 4.5][k.sterne - 1] ?? 2;
+}
+
+/** Wählt ein gesammeltes Wesen als Begleiter (noch einmal gewählt: es bleibt zu Hause). */
+export function begleiterWaehlen(s: Stand, id: string): Stand {
+  if (s.begleiter === id) return { ...s, begleiter: undefined };
+  const st = s.karten[id];
+  return st === "getroffen" || st === "studiert" ? { ...s, begleiter: id } : s;
 }

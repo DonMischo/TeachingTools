@@ -24,8 +24,29 @@ export function startkarten(region: string): string[] {
 /** Karten, die man fürs Deck nutzen darf: getroffen oder studiert. */
 export const eigeneKarten = (s: Stand) => Object.entries(s.karten).filter(([, st]) => st === "getroffen" || st === "studiert").map(([id]) => id);
 
+/** Höchstens so viele Sterne mehr als am Anfang */
+export const STERNE_MEHR = 16;
+
+/**
+ * Wie viele Sterne das eigene Deck haben darf. Am Anfang 24; mehr gibt es für Fortschritt:
+ * +2 je besiegtem Hüter, +1 je 5 gewonnenen Duellen, +1 je 6 studierten Karten, +1 je 20 gesammelten Karten.
+ * `teile` zeigt, woher die Sterne kommen und wie weit es bis zum nächsten ist.
+ */
+export function deckSterne(s: Stand): { max: number; teile: { art: "hueter" | "siege" | "studiert" | "gesammelt"; sterne: number; hat: number; je: number }[] } {
+  const stufen = Object.values(s.karten);
+  const gesammelt = stufen.filter(x => x === "getroffen" || x === "studiert").length;
+  const studiert = stufen.filter(x => x === "studiert").length;
+  const teile = [
+    { art: "hueter" as const, sterne: 2 * (s.hueter?.length ?? 0), hat: s.hueter?.length ?? 0, je: 1 },
+    { art: "siege" as const, sterne: Math.floor((s.siege ?? 0) / 5), hat: s.siege ?? 0, je: 5 },
+    { art: "studiert" as const, sterne: Math.floor(studiert / 6), hat: studiert, je: 6 },
+    { art: "gesammelt" as const, sterne: Math.floor(gesammelt / 20), hat: gesammelt, je: 20 },
+  ];
+  return { max: DECK_STERNE + Math.min(STERNE_MEHR, teile.reduce((n, t) => n + t.sterne, 0)), teile };
+}
+
 /** Stärkstes gültiges Deck aus einer Auswahl (gierig nach Kraft, Sterne im Rahmen); `muss` kommt sicher hinein. */
-export function besteDeck(ids: string[], muss?: string): string[] {
+export function besteDeck(ids: string[], muss?: string, sterneMax = DECK_STERNE): string[] {
   const ks = ids.map(karteMit).filter((k): k is Karte => !!k).sort((a, b) => kraft(b) / b.sterne - kraft(a) / a.sterne || a.id.localeCompare(b.id));
   const out: Karte[] = muss && karteMit(muss) ? [karteMit(muss)!] : [];
   let sterne = out.reduce((n, k) => n + k.sterne, 0);
@@ -33,8 +54,24 @@ export function besteDeck(ids: string[], muss?: string): string[] {
     if (out.length >= DECK_KARTEN) break;
     if (out.includes(k)) continue;
     const rest = DECK_KARTEN - out.length - 1; // jede weitere Karte braucht mindestens einen Stern
-    if (sterne + k.sterne + rest > DECK_STERNE) continue;
+    if (sterne + k.sterne + rest > sterneMax) continue;
     out.push(k); sterne += k.sterne;
+  }
+  // Übrige Sterne nutzen: schwache Karten gegen stärkere tauschen, solange die Sterne reichen (bester Zugewinn zuerst)
+  for (let runde = 0; runde < 40 && out.length === DECK_KARTEN; runde++) {
+    let best: { raus: number; rein: Karte; gewinn: number } | null = null;
+    for (const rein of ks) {
+      if (out.includes(rein)) continue;
+      out.forEach((alt, i) => {
+        if (alt.id === muss || sterne - alt.sterne + rein.sterne > sterneMax) return;
+        const gewinn = kraft(rein) - kraft(alt);
+        if (gewinn > 0 && (!best || gewinn > best.gewinn)) best = { raus: i, rein, gewinn };
+      });
+    }
+    if (!best) break;
+    const tausch: { raus: number; rein: Karte } = best;
+    sterne += tausch.rein.sterne - out[tausch.raus].sterne;
+    out[tausch.raus] = tausch.rein;
   }
   return out.map(k => k.id);
 }
@@ -42,9 +79,10 @@ export function besteDeck(ids: string[], muss?: string): string[] {
 /** Das Deck, mit dem man spielt: das eigene, wenn es gültig und vollständig besessen ist, sonst das beste. */
 export function aktuellesDeck(s: Stand): string[] | null {
   const eigen = new Set(eigeneKarten(s));
-  if (s.deck && deckGueltig(s.deck) && s.deck.every(id => eigen.has(id))) return s.deck;
-  const d = besteDeck([...eigen]);
-  return deckGueltig(d) ? d : null;
+  const max = deckSterne(s).max;
+  if (s.deck && deckGueltig(s.deck, max) && s.deck.every(id => eigen.has(id))) return s.deck;
+  const d = besteDeck([...eigen], undefined, max);
+  return deckGueltig(d, max) ? d : null;
 }
 
 /**

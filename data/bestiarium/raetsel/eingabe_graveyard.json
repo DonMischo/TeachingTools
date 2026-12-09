@@ -1,0 +1,1838 @@
+[
+ {
+  "id": "ankou",
+  "name": {
+   "de": "Ankou",
+   "en": "Ankou"
+  },
+  "kultur": "Europe",
+  "klasse": "spirit",
+  "sterne": 2,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 5,
+   "mag": 6,
+   "int": 6,
+   "elu": 6,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Gerippe-Gestalt der Bretagne, die mit ihrem Karren die Toten holt.",
+   "en": "Skeletal figure of Brittany who collects the dead with his cart."
+  },
+  "summary": "The Ankou is the servant of death in Breton, Cornish and Welsh tradition.",
+  "traits": "He appears as a man or skeleton in a black cloak and wide hat, sometimes only as a shadow. He drives a creaking cart or a black coach. The Ankou is a role: the last person to die in a parish during the year becomes its Ankou for the next year.",
+  "gruss": {
+   "de": "Mein Karren quietscht, nicht wahr? Ich halte nur kurz an, um dir ein Rätsel zu stellen.",
+   "en": "My cart squeaks, doesn't it? I only stop for a moment to ask you a riddle."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe Städte, aber keine Häuser, Wälder, aber keine Bäume, und Wasser, aber keine Fische. Was bin ich?",
+    "en": "I have cities but no houses, forests but no trees, and water but no fish. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Landkarte",
+     "Ein Traum",
+     "Ein Spiegel"
+    ],
+    "en": [
+     "A map",
+     "A dream",
+     "A mirror"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Mein Karren fährt heute ohne dich weiter.",
+    "en": "Correct! My cart drives on without you today."
+   },
+   "falsch": {
+    "de": "Nicht ganz. Denk nach, ich habe Zeit. Ich habe immer Zeit.",
+    "en": "Not quite. Think again, I have time. I always have time."
+   }
+  }
+ },
+ {
+  "id": "c-n-annwn",
+  "name": {
+   "de": "Cŵn Annwn",
+   "en": "Cŵn Annwn"
+  },
+  "kultur": "Europe",
+  "klasse": "spirit",
+  "sterne": 2,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 6,
+   "mag": 6,
+   "int": 4,
+   "elu": 6,
+   "soc": 1
+  },
+  "hintergrund": {
+   "de": "Geisterhunde der Walisischen Anderswelt Annwn; ihr Bellen gilt als Todesvorzeichen.",
+   "en": "Spectral hounds of the Welsh otherworld Annwn; their baying is an omen of death."
+  },
+  "summary": "The Cŵn Annwn are spectral hounds of Welsh legend. They belong to Annwn, the otherworld.",
+  "traits": "Their growling is loudest at a distance and gets softer as they approach. In Wales people compared it with the night calls of migrating geese. The hounds chase wrongdoers and escort souls to the otherworld, and their appearance is seen as a death omen. Related are the English Gabriel Hounds of the Wild Hunt.",
+  "gruss": {
+   "de": "Hörst du uns? Wir sind nah, auch wenn wir leise klingen.",
+   "en": "Do you hear us? We are near, even if we sound quiet."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe Zähne, aber ich beiße nie. Du brauchst mich jeden Morgen. Was bin ich?",
+    "en": "I have teeth but I never bite. You use me every morning. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Kamm",
+     "Ein Schlüsselbund",
+     "Ein Schal"
+    ],
+    "en": [
+     "A comb",
+     "A bunch of keys",
+     "A scarf"
+    ]
+   },
+   "geloest": {
+    "de": "Wuff! Richtig. Du darfst weiter.",
+    "en": "Woof! Correct. You may pass."
+   },
+   "falsch": {
+    "de": "Winsel... das stimmt nicht ganz. Versuch es noch einmal.",
+    "en": "Whine... not quite right. Try again."
+   }
+  }
+ },
+ {
+  "id": "garm",
+  "name": {
+   "de": "Garm",
+   "en": "Garm"
+  },
+  "kultur": "Europe",
+  "klasse": "beast",
+  "sterne": 1,
+  "gesinnung": -3,
+  "werte": {
+   "phy": 8,
+   "mag": 3,
+   "int": 4,
+   "elu": 3,
+   "soc": 0
+  },
+  "hintergrund": {
+   "de": "Wilder Hund vor der Höhle Gnipahellir, der beim Weltende frei kommt und gegen Tyr kämpft.",
+   "en": "Wild hound before the cave Gnipahellir, who breaks free at the end of the world and fights Tyr."
+  },
+  "summary": "Garm is a huge hound of Norse mythology who is tied before the cave Gnipahellir and breaks free at Ragnarök.",
+  "traits": "In the Völuspá he howls before the cave as his chains break. At Ragnarök he fights the god Tyr, and each kills the other. He is often compared with the Greek Cerberus. Scholars disagree whether the two are related. In one poem a blood-stained dog comes out on the road to Hel; only sometimes is that dog identified with Garm.",
+  "gruss": {
+   "de": "Grrr ... Wer kommt an meiner Höhle vorbei?",
+   "en": "Grrr ... who comes past my cave?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe Städte, aber keine Häuser, Wälder, aber keine Bäume, und Flüsse, aber kein Wasser. Was bin ich?",
+    "en": "I have cities but no houses, forests but no trees, and rivers but no water. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Landkarte",
+     "Ein Traum",
+     "Ein Spiegel"
+    ],
+    "en": [
+     "A map",
+     "A dream",
+     "A mirror"
+    ]
+   },
+   "geloest": {
+    "de": "Wuff. Du denkst klug. Geh vorbei, ich beiße heute nicht.",
+    "en": "Woof. You think well. Pass on, I will not bite today."
+   },
+   "falsch": {
+    "de": "Falsch! Ich knurre noch ein bisschen – versuch es später wieder.",
+    "en": "Wrong! I will growl a little longer. Try again later."
+   }
+  }
+ },
+ {
+  "id": "ghost",
+  "name": {
+   "de": "Geist",
+   "en": "Ghost"
+  },
+  "kultur": "Europe",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 1,
+   "mag": 4,
+   "int": 3,
+   "elu": 6,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Seele eines Toten, die unter den Lebenden bleibt, oft wegen unerledigter Dinge.",
+   "en": "Spirit of a dead person that stays among the living, often because of unfinished business."
+  },
+  "summary": "In folklore and stories a ghost is the spirit of a dead person who appears to some of the living.",
+  "traits": "Typical are misty or see-through figures, a link to a sad death, and unfinished business. Ghosts are often seen as omens, and stories such as the White Lady or ghost ships exist everywhere. Many cultures distinguish restless ghosts from friendly ancestral spirits.",
+  "gruss": {
+   "de": "Buhuu ... keine Angst. Ich habe nur eine Frage.",
+   "en": "Boooo ... do not be afraid. I only have a question."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was wird nasser, je mehr es trocknet?",
+    "en": "What gets wetter the more it dries?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Handtuch",
+     "Ein Schwamm",
+     "Ein Regenschirm"
+    ],
+    "en": [
+     "A towel",
+     "A sponge",
+     "An umbrella"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Ich bin ganz erleichtert und schwebe davon.",
+    "en": "Correct! I feel so relieved and float away."
+   },
+   "falsch": {
+    "de": "Nein, nein ... denk noch einmal nach, ich warte.",
+    "en": "No, no ... think again, I will wait."
+   }
+  }
+ },
+ {
+  "id": "lilith",
+  "name": {
+   "de": "Lilith",
+   "en": "Lilith"
+  },
+  "kultur": "Middle East",
+  "klasse": "shadow",
+  "sterne": 3,
+  "gesinnung": -2,
+  "werte": {
+   "phy": 5,
+   "mag": 8,
+   "int": 8,
+   "elu": 7,
+   "soc": 6
+  },
+  "hintergrund": {
+   "de": "Nachtgeist aus dem Alten Orient. Im Mittelalter hieß sie in einer Erzählung Adams erste Frau.",
+   "en": "Night spirit of the ancient Near East. In a medieval tale she became Adam's first wife."
+  },
+  "summary": "Lilith is a night spirit of ancient Near Eastern and Jewish tradition. For a long time people feared her as a danger to newborns.",
+  "traits": "In that tale she refused to be below Adam and left Paradise. Against the lilin, her followers, there were protective amulets with the names of angels that were given to newborns. Ancient magic bowls from Mesopotamia also served as protection.",
+  "gruss": {
+   "de": "Die Nacht gehört mir. Aber sprich, ich höre zu.",
+   "en": "The night is mine. But speak, I am listening."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was kommt einmal in einer Minute, zweimal in einem Moment, aber nie in tausend Jahren?",
+    "en": "What comes once in a minute, twice in a moment, but never in a thousand years?"
+   },
+   "antworten": {
+    "de": [
+     "Der Buchstabe M",
+     "Der Mond",
+     "Ein Schatten"
+    ],
+    "en": [
+     "The letter M",
+     "The moon",
+     "A shadow"
+    ]
+   },
+   "geloest": {
+    "de": "Scharf gedacht. Du hast einen Platz an meinem Feuer verdient.",
+    "en": "Sharply thought. You have earned a place at my fire."
+   },
+   "falsch": {
+    "de": "Nein. Die Nacht ist lang, du darfst es noch einmal versuchen.",
+    "en": "No. The night is long, you may try again."
+   }
+  }
+ },
+ {
+  "id": "vetala",
+  "name": {
+   "de": "Vetala (Betaal)",
+   "en": "Vetala (Betaal)"
+  },
+  "kultur": "South Asia",
+  "klasse": "spirit",
+  "sterne": 3,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 4,
+   "mag": 7,
+   "int": 9,
+   "elu": 7,
+   "soc": 6
+  },
+  "hintergrund": {
+   "de": "Geist, der Tote besetzt. In den Vikram-und-Betaal-Geschichten stellt er dem König harte Fragen.",
+   "en": "Spirit that takes over dead bodies. In the Vikram and Betaal tales he asks the king hard questions."
+  },
+  "summary": "In Indian tradition a vetala is a spirit that takes over dead bodies. It is famous from the stories about King Vikramaditya.",
+  "traits": "A sorcerer asks King Vikramaditya to fetch a body hanging from a tree at a cremation ground. A vetala lives in it and tells stories on the way that always end with a hard question. When the king answers, the vetala flies back to the tree. This happens 24 times. The king cannot answer the 25th question; the vetala is impressed and warns him about the sorcerer's plan.",
+  "gruss": {
+   "de": "Hör, König ... oder wer du auch bist. Ich habe eine Geschichte und am Ende eine Frage.",
+   "en": "Listen, King ... or whoever you are. I have a story, and at the end a question."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ein Mann zeigt auf ein Bild und sagt: »Ich habe keine Geschwister, aber der Vater dieses Mannes ist der Sohn meines Vaters.« Wer ist auf dem Bild?",
+    "en": "A man points at a picture and says: \"I have no brothers or sisters, but that man's father is my father's son.\" Who is in the picture?"
+   },
+   "antworten": {
+    "de": [
+     "Sein Sohn",
+     "Er selbst",
+     "Sein Vater"
+    ],
+    "en": [
+     "His son",
+     "Himself",
+     "His father"
+    ]
+   },
+   "geloest": {
+    "de": "Klug wie ein König! Ich fliege zufrieden zum Baum zurück.",
+    "en": "Wise as a king! I fly back to my tree, satisfied."
+   },
+   "falsch": {
+    "de": "Nein! Und weil du schweigst, hänge ich mich wieder an meinen Ast ... denk nach.",
+    "en": "No! And since you are stuck, I hang back on my branch ... think again."
+   }
+  }
+ },
+ {
+  "id": "pishacha",
+  "name": {
+   "de": "Pishacha (Pischatscha)",
+   "en": "Pishacha"
+  },
+  "kultur": "South Asia",
+  "klasse": "shadow",
+  "sterne": 1,
+  "gesinnung": -4,
+  "werte": {
+   "phy": 4,
+   "mag": 4,
+   "int": 3,
+   "elu": 6,
+   "soc": 1
+  },
+  "hintergrund": {
+   "de": "Gespenstisches Wesen der indischen Überlieferung; haust an Verbrennungsplätzen und fährt in Schwache.",
+   "en": "Ghostly being of Indian tradition; haunts cremation grounds and enters weak people."
+  },
+  "summary": "In Hindu and Buddhist traditions pishachas are eerie beings said to haunt dark places and cremation grounds.",
+  "traits": "They are said to change shape, turn invisible and take hold of people so that these become ill or confused. People drive them away with spells and offerings. It is also said that someone who is not buried properly could become a pishacha, blind, hungry and suffering.",
+  "gruss": {
+   "de": "Pssst ... hast du Zeit? Ich habe eine Frage an dich.",
+   "en": "Psst ... do you have a moment? I have a question for you."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was gehört dir, wird aber meist von anderen benutzt?",
+    "en": "What belongs to you but is mostly used by others?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Name",
+     "Dein Schatten",
+     "Dein Schuh"
+    ],
+    "en": [
+     "Your name",
+     "Your shadow",
+     "Your shoe"
+    ]
+   },
+   "geloest": {
+    "de": "Ah, richtig. Du bist nicht dumm. Geh ruhig weiter.",
+    "en": "Ah, right. You are not foolish. Go on your way."
+   },
+   "falsch": {
+    "de": "Falsch! Hihi. Versuch es gleich noch einmal.",
+    "en": "Wrong! Hehe. Try again in a moment."
+   }
+  }
+ },
+ {
+  "id": "preta",
+  "name": {
+   "de": "Preta (hungriger Geist)",
+   "en": "Preta (hungry ghost)"
+  },
+  "kultur": "South Asia",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": -2,
+  "werte": {
+   "phy": 2,
+   "mag": 2,
+   "int": 2,
+   "elu": 5,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Hungriger Geist mit dünnem Hals und großem Bauch. Gaben und Feste der Lebenden sollen ihn erleichtern.",
+   "en": "Hungry ghost with a thin neck and a big belly. Offerings and festivals of the living are meant to ease it."
+  },
+  "summary": "In Hindu and Buddhist belief a preta (\"hungry ghost\") is a being that is never satisfied.",
+  "traits": "They are shown with a long, thin neck and a huge belly, a picture of greed that can never be satisfied. Ordinary water looks like filth to them. Most people cannot see them.",
+  "gruss": {
+   "de": "So hungrig ... und so durstig ... kannst du mir helfen?",
+   "en": "So hungry ... and so thirsty ... can you help me?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was hat einen Mund, kann aber nicht essen, und ein Bett, schläft aber nie?",
+    "en": "What has a mouth but cannot eat, and a bed but never sleeps?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Fluss",
+     "Ein Berg",
+     "Ein Brunnen"
+    ],
+    "en": [
+     "A river",
+     "A mountain",
+     "A well"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, ein Fluss. Danke, dass du dir die Zeit genommen hast.",
+    "en": "Yes, a river. Thank you for taking the time."
+   },
+   "falsch": {
+    "de": "Nein ... aber ich warte gern, ich habe viel Zeit.",
+    "en": "No ... but I am glad to wait, I have plenty of time."
+   }
+  }
+ },
+ {
+  "id": "churel",
+  "name": {
+   "de": "Churel (Tschurail)",
+   "en": "Churel"
+  },
+  "kultur": "South Asia",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": -4,
+  "werte": {
+   "phy": 3,
+   "mag": 5,
+   "int": 4,
+   "elu": 6,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Geist einer Frau, die unglücklich gestorben ist; mit rückwärts gedrehten Füßen, lockt Männer in den Wald.",
+   "en": "Ghost of a woman who died unhappily; with backward-turned feet, said to lure men into the woods."
+  },
+  "summary": "The churel is a ghost being in South Asia (and parts of the Caribbean) said to be the ghost of a woman who died unhappily.",
+  "traits": "She is said to be ugly but can appear as a beautiful woman and lure men into the woods. Her feet are turned backward. Families are said to have sometimes taken protective measures for the dead, such as scattering mustard seed on the grave.",
+  "gruss": {
+   "de": "Komm doch näher, Wanderer ... aber schau mir nicht auf die Füße.",
+   "en": "Come closer, traveller ... but do not look at my feet."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr man davon wegnimmt, desto größer wird es. Was ist es?",
+    "en": "The more you take away from it, the bigger it gets. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Loch",
+     "Ein Berg",
+     "Ein Teich"
+    ],
+    "en": [
+     "A hole",
+     "A mountain",
+     "A pond"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Du denkst klar. Geh deinen Weg, Wanderer.",
+    "en": "Right. You think clearly. Go your way, traveller."
+   },
+   "falsch": {
+    "de": "Nein. Komm, überleg noch einmal. Ich habe Zeit.",
+    "en": "No. Come, think again. I have time."
+   }
+  }
+ },
+ {
+  "id": "daayan-dakini",
+  "name": {
+   "de": "Dayan / Dakini",
+   "en": "Dayan / Dakini"
+  },
+  "kultur": "South Asia",
+  "klasse": "folk",
+  "sterne": 2,
+  "gesinnung": -2,
+  "werte": {
+   "phy": 2,
+   "mag": 6,
+   "int": 6,
+   "elu": 6,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Zwei Gesichter einer Figur: Dayan, der gefürchtete Geist, und Dakini, die Himmelsgängerin im tibetischen Buddhismus.",
+   "en": "Two faces of one figure: the dayan, a feared spirit, and the dakini, the sky-goer of Tibetan Buddhism."
+  },
+  "summary": "Dayan and dakini are related words for very different things: a feared spirit in folk belief and a sky-goer in Tibetan Buddhism.",
+  "traits": "The dayan is said to have a long braid like an extra hand, long black nails and backward feet; her evil eye brings bad luck. The Buddhist dakini on the other hand may look fierce or be a woman far along the spiritual path. She helps practitioners on their way and is seen as wild, wise and unpredictable.",
+  "gruss": {
+   "de": "Sieh mich an, aber urteile nicht zu schnell.",
+   "en": "Look at me, but do not judge too quickly."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich spreche ohne Mund und höre ohne Ohren. Ich habe keinen Körper, aber ich lebe mit dem Wind. Was bin ich?",
+    "en": "I speak without a mouth and hear without ears. I have no body, but I come alive with the wind. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Echo",
+     "Ein Schatten",
+     "Ein Traum"
+    ],
+    "en": [
+     "An echo",
+     "A shadow",
+     "A dream"
+    ]
+   },
+   "geloest": {
+    "de": "Ein Echo, ja. Du hörst gut zu, das ist selten.",
+    "en": "An echo, yes. You listen well, and that is rare."
+   },
+   "falsch": {
+    "de": "Noch nicht. Lausche noch einmal, ich warte.",
+    "en": "Not yet. Listen once more, I will wait."
+   }
+  }
+ },
+ {
+  "id": "mahasona",
+  "name": {
+   "de": "Mahasona (Maha Sohona)",
+   "en": "Mahasona (Maha Sohona)"
+  },
+  "kultur": "South Asia",
+  "klasse": "shadow",
+  "sterne": 1,
+  "gesinnung": -4,
+  "werte": {
+   "phy": 9,
+   "mag": 5,
+   "int": 3,
+   "elu": 3,
+   "soc": 0
+  },
+  "hintergrund": {
+   "de": "Riesiger Friedhofsdämon in singhalesischen Geschichten. Gegen Dämonen gibt es dort Heilrituale.",
+   "en": "Giant graveyard demon in Sinhalese stories. Healing rituals against demons exist there."
+  },
+  "summary": "Mahasona (also Maha Sohona) is a demon of Sinhalese folk belief in Sri Lanka, associated with graveyards.",
+  "traits": "It is said that he is huge and lives in graveyards. Sri Lanka's demons are generally described as dark-skinned with long white teeth; whether that applies to him is not confirmed. Against demons there are healing rituals such as the Sanni Yakuma.",
+  "gruss": {
+   "de": "Hrrr ... wer wagt sich an mein Revier?",
+   "en": "Hrrr ... who dares enter my territory?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was hat einen Hals, aber keinen Kopf?",
+    "en": "What has a neck but no head?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Flasche",
+     "Ein Berg",
+     "Ein Baum"
+    ],
+    "en": [
+     "A bottle",
+     "A mountain",
+     "A tree"
+    ]
+   },
+   "geloest": {
+    "de": "Hm. Das war leicht. Geh vorbei, du Schlauer.",
+    "en": "Hm. That was easy. Pass on, clever one."
+   },
+   "falsch": {
+    "de": "Falsch! Ich knurre. Versuch es noch einmal.",
+    "en": "Wrong! I growl. Try again."
+   }
+  }
+ },
+ {
+  "id": "rolang",
+  "name": {
+   "de": "Ro-langs (Rolang)",
+   "en": "Ro-langs (Rolang)"
+  },
+  "kultur": "Himalaya and Tibet",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": -4,
+  "werte": {
+   "phy": 6,
+   "mag": 4,
+   "int": 2,
+   "elu": 4,
+   "soc": 0
+  },
+  "hintergrund": {
+   "de": "Wiederaufstehende Tote der tibetischen Volkserzählung: steif, stumm, doch mit unheimlicher Ausdauer.",
+   "en": "Risen dead of Tibetan folk tales: stiff, silent, yet with eerie stamina."
+  },
+  "summary": "Ro-langs are the dead who rise again in Tibetan folk tales. The name means roughly \"risen corpse\".",
+  "traits": "Ro-langs can neither speak nor bend. They move stiffly and wag their tongues to point out victims. They cannot be killed because they are already dead, but they can be made to \"fall over\". Some Tibetan buildings had low doorways to keep them out.",
+  "gruss": {
+   "de": "... (schweigt und wedelt mit der Zunge) ...",
+   "en": "... (silent, wagging its tongue) ..."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was hat Hände, kann aber nicht klatschen?",
+    "en": "What has hands but cannot clap?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Uhr",
+     "Eine Statue",
+     "Ein Handschuh"
+    ],
+    "en": [
+     "A clock",
+     "A statue",
+     "A glove"
+    ]
+   },
+   "geloest": {
+    "de": "Die Gestalt kippt langsam um und bleibt still liegen.",
+    "en": "The figure slowly tips over and lies still."
+   },
+   "falsch": {
+    "de": "Die Gestalt wackelt mit der Zunge. Versuch es noch einmal.",
+    "en": "The figure wags its tongue. Try again."
+   }
+  }
+ },
+ {
+  "id": "noppera-b",
+  "name": {
+   "de": "Noppera-bō",
+   "en": "Noppera-bō"
+  },
+  "kultur": "East Asia",
+  "klasse": "folk",
+  "sterne": 1,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 2,
+   "mag": 3,
+   "int": 3,
+   "elu": 7,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Gesichtsloser Yōkai: Er sieht aus wie ein Mensch, bis er sich umdreht und sein Gesicht glatt und leer ist.",
+   "en": "Faceless yōkai: it looks like a person until it turns around and its face is smooth and blank."
+  },
+  "summary": "The noppera-bō is a faceless yōkai from Japanese folk tales. It appears as an ordinary person and then frightens with its blank face.",
+  "traits": "Best known is Lafcadio Hearn's story 'Mujina' (1904): a man meets a weeping woman on a hill who shows her face, and he runs to a noodle seller. The seller turns around, and his face is blank too. Hearn, however, calls the being a mujina, a shapeshifting badger, not a noppera-bō. The noppera-bō is mostly just creepy, not dangerous. Often the scare happens twice.",
+  "gruss": {
+   "de": "Guten Abend, Reisender. Erkennst du mich nicht? Sieh mich ruhig genau an.",
+   "en": "Good evening, traveller. Don't you recognise me? Go on, look at me closely."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe ein Gesicht und zwei Hände, aber keine Arme und keine Beine. Was bin ich?",
+    "en": "I have a face and two hands, but no arms and no legs. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Uhr",
+     "Ein Schneemann",
+     "Eine Vogelscheuche"
+    ],
+    "en": [
+     "A clock",
+     "A snowman",
+     "A scarecrow"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, eine Uhr. Ein Gesicht hast du zumindest schnell erkannt.",
+    "en": "Right, a clock. At least you spotted a face quickly."
+   },
+   "falsch": {
+    "de": "Nein, nein. Ein Gesicht und zwei Hände, aber keine Arme: eine Uhr.",
+    "en": "No, no. A face and two hands but no arms: a clock."
+   }
+  }
+ },
+ {
+  "id": "ubume",
+  "name": {
+   "de": "Ubume",
+   "en": "Ubume"
+  },
+  "kultur": "East Asia",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 1,
+   "mag": 4,
+   "int": 4,
+   "elu": 6,
+   "soc": 4
+  },
+  "hintergrund": {
+   "de": "Geist einer Frau, die bei der Geburt starb. Sie bittet Vorbeikommende, ihr Kind zu halten, und es wird immer schwerer.",
+   "en": "Ghost of a woman who died in childbirth. She asks passers-by to hold her baby, and it grows heavier and heavier."
+  },
+  "summary": "The ubume are yōkai of Japanese tradition: ghosts of women who died in childbirth. They often appear carrying a baby.",
+  "traits": "In many tales she looks like an ordinary woman and asks a passer-by to hold her baby for a moment. The child grows heavier and heavier and turns into a stone, a Jizō statue or a bundle of leaves. Refusing may bring a fever. Whoever holds on is said to gain great strength; one man supposedly became a sumo wrestler this way. There are regional names such as obo, ugume and ubametori.",
+  "gruss": {
+   "de": "Bitte, bleib kurz stehen. Ich suche jemanden, der mir etwas halten kann.",
+   "en": "Please stop for a moment. I am looking for someone who can hold something for me."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr du davon nimmst, desto mehr lässt du hinter dir. Was ist es?",
+    "en": "The more of them you take, the more you leave behind. What are they?"
+   },
+   "antworten": {
+    "de": [
+     "Schritte",
+     "Zeit",
+     "Steine"
+    ],
+    "en": [
+     "Footsteps",
+     "Time",
+     "Stones"
+    ]
+   },
+   "geloest": {
+    "de": "Schritte, genau. Danke, dass du dir die Zeit genommen hast.",
+    "en": "Footsteps, exactly. Thank you for taking the time."
+   },
+   "falsch": {
+    "de": "Nicht ganz. Die Antwort sind Schritte: Je mehr du machst, desto mehr bleibt hinter dir.",
+    "en": "Not quite. The answer is footsteps: the more you take, the more stay behind you."
+   }
+  }
+ },
+ {
+  "id": "heibai-wuchang",
+  "name": {
+   "de": "Heibai Wuchang",
+   "en": "Heibai Wuchang"
+  },
+  "kultur": "East Asia",
+  "klasse": "spirit",
+  "sterne": 2,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 5,
+   "mag": 7,
+   "int": 6,
+   "elu": 5,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Schwarz und Weiß, die Wandelbaren: zwei Gestalten des chinesischen Volksglaubens, die Seelen in die Unterwelt begleiten.",
+   "en": "Black and White Impermanence: two figures of Chinese folk religion who escort souls to the underworld."
+  },
+  "summary": "Heibai Wuchang, 'Black and White Impermanence', are two deities of Chinese folk religion who escort the souls of the dead to the underworld. They are still venerated today.",
+  "traits": "The white one is fair-skinned, wears a white robe and a tall hat inscribed 'Become lucky upon encountering me'. The black one wears black and carries a sign that good is rewarded and evil punished. Both escort souls. Sometimes they appear as a single figure.",
+  "gruss": {
+   "de": "Wir sind Schwarz und Weiß. Wir kommen, wenn die Zeit gekommen ist, und kennen deinen Namen.",
+   "en": "We are Black and White. We come when the time has come, and we know your name."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was kommt einmal in jeder Minute vor, zweimal in jedem Moment, aber nie in tausend Jahren?",
+    "en": "What comes once in a minute, twice in a moment, but never in a thousand years?"
+   },
+   "antworten": {
+    "de": [
+     "Der Buchstabe M",
+     "Der Buchstabe T",
+     "Ein Neuanfang"
+    ],
+    "en": [
+     "The letter M",
+     "The letter T",
+     "A new beginning"
+    ]
+   },
+   "geloest": {
+    "de": "Der Buchstabe M. Du denkst scharf, merk dir das.",
+    "en": "The letter M. You think sharply, remember that."
+   },
+   "falsch": {
+    "de": "Nein. Zähle die M in »Minute«, »Moment« und »tausend Jahren«.",
+    "en": "No. Count the Ms in 'minute', 'moment' and 'a thousand years'."
+   }
+  }
+ },
+ {
+  "id": "jeoseung-saja",
+  "name": {
+   "de": "Jeoseung Saja",
+   "en": "Jeoseung Saja"
+  },
+  "kultur": "East Asia",
+  "klasse": "spirit",
+  "sterne": 2,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 6,
+   "mag": 6,
+   "int": 5,
+   "elu": 5,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Boten der Unterwelt in Korea: streng und schwarz gekleidet, holen sie die Seelen der Verstorbenen ab, gute wie böse.",
+   "en": "Messengers of the underworld in Korea: stern and dressed in black, they collect the souls of the dead, good and bad alike."
+  },
+  "summary": "The Jeoseung Saja ('emissaries of the netherworld') guide the dead to the underworld in Korean mythology.",
+  "traits": "They collect everyone, good or evil, when their time comes. In shamanic belief they are usually seen as soldiers. One of their best-known names, Gangnim Doryeong, leads souls to the entrance of the underworld. He carries the Jeokpaeji, a red cloth listing the dead. When he calls a name three times, the soul leaves the body and follows him.",
+  "gruss": {
+   "de": "Wir tun nur, was uns aufgetragen ist. Dein Name steht nicht auf unserer Liste, noch nicht.",
+   "en": "We only do what we are told. Your name is not on our list, not yet."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe Städte, aber keine Häuser, Berge, aber keine Bäume, und Wasser, aber keine Fische. Was bin ich?",
+    "en": "I have cities but no houses, mountains but no trees, and water but no fish. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Landkarte",
+     "Ein Traum",
+     "Ein Gemälde"
+    ],
+    "en": [
+     "A map",
+     "A dream",
+     "A painting"
+    ]
+   },
+   "geloest": {
+    "de": "Eine Landkarte. Gut, wer den Weg kennt, verirrt sich nicht.",
+    "en": "A map. Good, whoever knows the way does not get lost."
+   },
+   "falsch": {
+    "de": "Falsch. Es ist eine Landkarte: Städte ohne Häuser, Wasser ohne Fische.",
+    "en": "Wrong. It is a map: cities without houses, water without fish."
+   }
+  }
+ },
+ {
+  "id": "gaki",
+  "name": {
+   "de": "Gaki",
+   "en": "Gaki"
+  },
+  "kultur": "East Asia",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": -2,
+  "werte": {
+   "phy": 3,
+   "mag": 2,
+   "int": 1,
+   "elu": 4,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Hungergeist des Buddhismus mit riesigem Bauch und winzigem Hals, ewig hungrig. Mitte August bringt man ihm Opfer dar.",
+   "en": "Hungry ghost of Buddhism with a huge belly and tiny neck, always starving. Offerings are made in mid-August."
+  },
+  "summary": "Gaki, 'hungry ghosts', are beings of Japanese Buddhism. They have a huge belly and a very thin neck and are never satisfied.",
+  "traits": "Gaki look emaciated, with a long neck, thin limbs and a swollen belly. The big belly stands for the huge hunger, the thin neck for the hardly existing way to satisfy it. In the scroll Gaki-zōshi they drink spilled water or are tormented.",
+  "gruss": {
+   "de": "Hast du etwas zu essen? Irgendetwas? Ich habe so großen Hunger.",
+   "en": "Have you got anything to eat? Anything? I am so hungry."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was wird größer, je mehr man davon wegnimmt?",
+    "en": "What gets bigger the more you take away from it?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Loch",
+     "Ein Berg",
+     "Ein Teller Reis"
+    ],
+    "en": [
+     "A hole",
+     "A mountain",
+     "A plate of rice"
+    ]
+   },
+   "geloest": {
+    "de": "Ein Loch. Wie der Hunger in meinem Bauch.",
+    "en": "A hole. Like the hunger in my belly."
+   },
+   "falsch": {
+    "de": "Nein, ein Loch. Je mehr man herausnimmt, desto größer wird es.",
+    "en": "No, a hole. The more you take out, the bigger it gets."
+   }
+  }
+ },
+ {
+  "id": "dalgyal-gwishin",
+  "name": {
+   "de": "Dalgyal Gwishin",
+   "en": "Dalgyal Gwishin"
+  },
+  "kultur": "East Asia",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 1,
+   "mag": 3,
+   "int": 2,
+   "elu": 6,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Koreanischer »Eiergeist«: ein glattes, eiförmiges Wesen ohne Gesicht und Gliedmaßen. Wer es sieht, dem droht Unheil.",
+   "en": "Korean 'egg ghost': a smooth, egg-shaped being with no face or limbs. Seeing one is said to bring misfortune."
+  },
+  "summary": "The dalgyal gwishin ('egg ghost') is a ghost of Korean tradition. It is egg-shaped, with no arms, legs, head, eyes, nose or mouth.",
+  "traits": "It is named for its egg shape. Seeing one is said to bring misfortune. Rumours say some become less friendly over time, and that they can hide as an egg and come out when they please.",
+  "gruss": {
+   "de": "Hallo? Ich habe keinen Mund, aber hörst du mich trotzdem?",
+   "en": "Hello? I have no mouth, but can you hear me anyway?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe weder Tür noch Fenster, doch im Inneren wohnt etwas Gelbes. Was bin ich?",
+    "en": "I have no door and no window, but something yellow lives inside. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Ei",
+     "Ein Kürbis",
+     "Eine Truhe"
+    ],
+    "en": [
+     "An egg",
+     "A pumpkin",
+     "A chest"
+    ]
+   },
+   "geloest": {
+    "de": "Ein Ei, richtig. Ein bisschen wie ich.",
+    "en": "An egg, correct. A little like me."
+   },
+   "falsch": {
+    "de": "Nein, ein Ei: kein Fenster, keine Tür, aber innen ein gelber Dotter.",
+    "en": "No, an egg: no window, no door, but a yellow yolk inside."
+   }
+  }
+ },
+ {
+  "id": "nightmarchers-huaka-i-p",
+  "name": {
+   "de": "Nachtmarschierer (Huaka'i pō)",
+   "en": "Nightmarchers (Huaka'i pō)"
+  },
+  "kultur": "Oceania",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": -3,
+  "werte": {
+   "phy": 6,
+   "mag": 7,
+   "int": 4,
+   "elu": 5,
+   "soc": 0
+  },
+  "hintergrund": {
+   "de": "Geisterzug der Ahnen Hawaiis mit Fackeln und Trommeln. Man legt sich respektvoll still auf den Boden.",
+   "en": "Ghostly procession of Hawaiian ancestors with torches and drums. People lie still on the ground, out of respect."
+  },
+  "summary": "The Huaka'i pō (\"night procession\") are, in Hawaiian tradition, ghosts of past warriors. They march through the night as the escort of a sacred chief.",
+  "traits": "Signs are drums, conch shells, chanting, torchlight and a musky smell. The march follows the leader's taste: a leader who loved music is honoured with drums, one who loved quiet is escorted in silence. It is said that you should not look at them but lie still, face down. If an ancestor recognizes a descendant, he can call \"Na'u!\" (\"Mine!\") and protect them. Tī plants around a house are said to keep them away.",
+  "gruss": {
+   "de": "Wir ziehen unseres Weges. Wer ehrfürchtig ist, hat nichts zu fürchten.",
+   "en": "We follow our path. Those who show respect have nothing to fear."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr du davon nimmst, desto mehr lässt du hinter dir zurück. Was ist es?",
+    "en": "The more of them you take, the more you leave behind you. What are they?"
+   },
+   "antworten": {
+    "de": [
+     "Schritte",
+     "Fackeln",
+     "Muscheln"
+    ],
+    "en": [
+     "Steps",
+     "Torches",
+     "Shells"
+    ]
+   },
+   "geloest": {
+    "de": "Gut gedacht, wer geht, hinterlässt seine Spuren. Zieh in Frieden.",
+    "en": "Well thought: whoever walks leaves traces. Go in peace."
+   },
+   "falsch": {
+    "de": "Nein. Denk an unseren Marsch und an das, was bleibt.",
+    "en": "No. Think of our march and of what remains."
+   }
+  }
+ },
+ {
+  "id": "umkhovu",
+  "name": {
+   "de": "Umkhovu",
+   "en": "Umkhovu"
+  },
+  "kultur": "Africa",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": -5,
+  "werte": {
+   "phy": 6,
+   "mag": 4,
+   "int": 2,
+   "elu": 3,
+   "soc": 0
+  },
+  "hintergrund": {
+   "de": "Wesen aus dem Glauben der Zulu: ein Mensch, den ein Zauberer in seine Gewalt gebracht hat und für sich arbeiten lässt.",
+   "en": "Being from Zulu belief: a person brought under a sorcerer's power and made to serve him."
+  },
+  "summary": "The Umkhovu is a being from folk belief in southern Africa, especially among the Zulu. The stories tell of a person controlled by a sorcerer who must serve him.",
+  "traits": "The Umkhovu has no will of its own and carries out its master's orders. It is described as strong but not clever. Because of such stories, graves and mourning customs are seen as something one must not disturb.",
+  "gruss": {
+   "de": "Mein Herr hat gesagt, ich soll dich aufhalten.",
+   "en": "My master told me to stop you."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich folge dir auf Schritt und Tritt, aber wenn es dunkel wird, bin ich fort. Was bin ich?",
+    "en": "I follow you wherever you go, but when it gets dark, I am gone. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Schatten",
+     "Dein Echo",
+     "Dein Hund"
+    ],
+    "en": [
+     "Your shadow",
+     "Your echo",
+     "Your dog"
+    ]
+   },
+   "geloest": {
+    "de": "Ja ... der Schatten. Danke, dass du dir Zeit für mich genommen hast. Geh in Frieden.",
+    "en": "Yes ... the shadow. Thank you for taking time for me. Go in peace."
+   },
+   "falsch": {
+    "de": "Nein ... Ich kann nicht klar denken. Versuch es ruhig noch einmal.",
+    "en": "No ... I cannot think clearly. Please try again."
+   }
+  }
+ },
+ {
+  "id": "ghoul",
+  "name": {
+   "de": "Ghul (Ghoul)",
+   "en": "Ghoul (Ghul)"
+  },
+  "kultur": "Africa",
+  "klasse": "spirit",
+  "sterne": 2,
+  "gesinnung": -4,
+  "werte": {
+   "phy": 6,
+   "mag": 3,
+   "int": 4,
+   "elu": 6,
+   "soc": 5
+  },
+  "hintergrund": {
+   "de": "Gestaltwandler der arabischen Wüste, der Reisende vom Weg lockt. Das Friedhofsbild kam erst durch europäische Übersetzungen.",
+   "en": "Shape-shifter of the Arabian desert that lures travellers off their path. The graveyard image came from European translations."
+  },
+  "summary": "The ghoul is a shape-shifter of Arabian tradition that lurks in lonely places and graveyards. It belongs to the jinn-like beings.",
+  "traits": "It is mostly told as a female shape-shifter who poses as a lost relative or an old woman to lure travellers into the desert or into her home. It is also said to meddle with the dead. Women of the family are said to see through the disguise and warn. Reciting the call to prayer can help a traveller escape.",
+  "gruss": {
+   "de": "Du siehst müde aus, Reisender. Komm, ruh dich aus, mein Haus ist nah.",
+   "en": "You look tired, traveller. Come and rest, my house is near."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe Städte ohne Häuser, Berge ohne Bäume und Wasser ohne Fische. Was bin ich?",
+    "en": "I have cities without houses, mountains without trees and water without fish. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Landkarte",
+     "Ein Traum",
+     "Eine Oase"
+    ],
+    "en": [
+     "A map",
+     "A dream",
+     "An oasis"
+    ]
+   },
+   "geloest": {
+    "de": "Klug! Wer eine Karte lesen kann, verirrt sich nicht so leicht. Geh deines Weges.",
+    "en": "Clever! Whoever can read a map does not get lost so easily. Go on your way."
+   },
+   "falsch": {
+    "de": "Falsch. Aber du bist noch jung, bleib doch ein bisschen bei mir ...",
+    "en": "Wrong. But you are still young, stay with me a little ..."
+   }
+  }
+ },
+ {
+  "id": "cadejo",
+  "name": {
+   "de": "Cadejo",
+   "en": "Cadejo"
+  },
+  "kultur": "Americas",
+  "klasse": "spirit",
+  "sterne": 2,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 6,
+   "mag": 5,
+   "int": 4,
+   "elu": 6,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Geisterhund Mittelamerikas mit glühenden Augen: der weiße beschützt Reisende bei Nacht, der schwarze bedroht sie.",
+   "en": "Spectral dog of Central America with glowing eyes: the white one protects night travellers, the black one threatens them."
+  },
+  "summary": "The Cadejo is a spectral dog from Central America. The white one protects travellers, the black one is considered dangerous.",
+  "traits": "It is a large, shaggy dog with glowing eyes, red when hostile and blue when calm. Sometimes it has goat hooves and drags clanking chains. In Guatemala and El Salvador the white Cadejo guards drunk people from robbers. In Honduras certain phrases are said to drive the black one away.",
+  "gruss": {
+   "de": "*leises Knurren* Die Straße ist lang und dunkel. Wohin gehst du?",
+   "en": "*soft growl* The road is long and dark. Where are you going?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe vier Beine, aber keinen Tisch. Ich bewache dein Haus, aber nur nachts sehe ich meinen Weg gut. Was bin ich?",
+    "en": "I have four legs but no table. I guard your house, and I see my way best at night. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Hund",
+     "Ein Stuhl",
+     "Eine Katze"
+    ],
+    "en": [
+     "A dog",
+     "A chair",
+     "A cat"
+    ]
+   },
+   "geloest": {
+    "de": "*wedelt* Richtig. Du bist ein guter Gefährte. Komm, ich begleite dich.",
+    "en": "*wags tail* Right. You are a good companion. Come, I will walk with you."
+   },
+   "falsch": {
+    "de": "*knurrt* Nein. Denk noch mal nach, die Nacht ist lang.",
+    "en": "*growls* No. Think again, the night is long."
+   }
+  }
+ },
+ {
+  "id": "chonch-n",
+  "name": {
+   "de": "Chonchón",
+   "en": "Chonchón"
+  },
+  "kultur": "Americas",
+  "klasse": "folk",
+  "sterne": 1,
+  "gesinnung": -3,
+  "werte": {
+   "phy": 2,
+   "mag": 6,
+   "int": 4,
+   "elu": 7,
+   "soc": 1
+  },
+  "hintergrund": {
+   "de": "Fliegender Kopf aus der Mapuche-Überlieferung, dessen große Ohren Flügel sind. Sein Ruf »tue-tue« gilt als Unglückszeichen.",
+   "en": "Flying head from Mapuche tradition whose big ears are wings. Its cry \"tue-tue\" is an omen of bad news."
+  },
+  "summary": "The Chonchón (also Tue-Tué) is a flying head from Mapuche belief in Chile and Argentina. It is said to fly at night, using its big ears as wings.",
+  "traits": "The Chonchón has a human head with feathers and talons and flies on moonless nights. Only sorcerers and people seeking magical power are said to be able to see it. Its cry \"tue-tue-tue\" is an omen, often of a death in the family.",
+  "gruss": {
+   "de": "Tue-tue-tue! Wer läuft da so spät noch durch die Nacht?",
+   "en": "Tue-tue-tue! Who is walking through the night so late?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich fliege ohne Flügel und weine ohne Augen. Was bin ich?",
+    "en": "I fly without wings and cry without eyes. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Wolke",
+     "Ein Schatten",
+     "Der Wind"
+    ],
+    "en": [
+     "A cloud",
+     "A shadow",
+     "The wind"
+    ]
+   },
+   "geloest": {
+    "de": "Tue-tue! Die Wolke, genau. Du bist schlau. Flieg heil nach Hause.",
+    "en": "Tue-tue! The cloud, exactly. You are clever. Get home safely."
+   },
+   "falsch": {
+    "de": "Tue-tue-tue! Nein. Denk an den Himmel, nicht an die Erde.",
+    "en": "Tue-tue-tue! No. Think of the sky, not the ground."
+   }
+  }
+ },
+ {
+  "id": "duppy",
+  "name": {
+   "de": "Duppy",
+   "en": "Duppy"
+  },
+  "kultur": "Caribbean",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 3,
+   "mag": 5,
+   "int": 4,
+   "elu": 6,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Totengeist aus Jamaika und der Karibik: manche warnen vor Gefahr, manche sind liebe Verwandte. Viele Arten, viele Namen.",
+   "en": "Spirit of the dead from Jamaica and the Caribbean: some bring harm, some are dear relatives. Many types, many names."
+  },
+  "summary": "\"Duppy\" is a word of West African origin for a ghost or spirit of the dead, used in Jamaica, the Bahamas and Barbados. In the Lesser Antilles people often say \"jumbie\".",
+  "traits": "A duppy is a restless soul that roams its familiar surroundings. Good duppies are often dead relatives who give advice in dreams. Bad ones can cause harm, especially at night. Eating salt or wearing clothes inside out are said to chase one away.",
+  "gruss": {
+   "de": "Nicht erschrecken. Ich gehe nur noch ein bisschen im Haus um.",
+   "en": "Don't be afraid. I am only walking around the house a little longer."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was kommt jede Nacht, ohne gerufen zu werden, und geht am Morgen, ohne dass man es schickt?",
+    "en": "What comes every night without being called and goes in the morning without being sent?"
+   },
+   "antworten": {
+    "de": [
+     "Die Dunkelheit",
+     "Der Regen",
+     "Der Hunger"
+    ],
+    "en": [
+     "The darkness",
+     "The rain",
+     "Hunger"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, die Nacht! Du bist wach im Kopf. Ich tue dir nichts.",
+    "en": "Yes, the night! You are sharp. I will not trouble you."
+   },
+   "falsch": {
+    "de": "Hm. Das war es nicht. Mir ist unwohl, wenn du es nicht weißt.",
+    "en": "Hm. That wasn't it. It makes me uneasy if you don't know."
+   }
+  }
+ },
+ {
+  "id": "zombi",
+  "name": {
+   "de": "Zombi",
+   "en": "Zombi"
+  },
+  "kultur": "Caribbean",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": -3,
+  "werte": {
+   "phy": 6,
+   "mag": 2,
+   "int": 1,
+   "elu": 3,
+   "soc": 0
+  },
+  "hintergrund": {
+   "de": "Aus Haiti: ein Mensch oder eine Seele, die ein Zauberer, ein Bokor, beherrscht. Eine Geschichte über verlorene Freiheit.",
+   "en": "From Haiti: a person or soul controlled by a sorcerer, a bokor. A story about lost freedom."
+  },
+  "summary": "The zombi comes from the folklore of Haiti. A sorcerer, the bokor, is said to control a dead person or a soul so that it serves him without a will of its own.",
+  "traits": "A zombi has no will of its own. It is said that eating salt can save one. The researcher Wade Davis suggested in 1983 that powders from pufferfish poison and plants produced a death-like state. Other researchers consider this overly credulous.",
+  "gruss": {
+   "de": "... ... Ich habe Befehl. ... Ich darf nicht sprechen.",
+   "en": "... ... I have orders. ... I am not allowed to speak."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was kann man brechen, ohne es anzufassen?",
+    "en": "What can you break without touching it?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Versprechen",
+     "Einen Spiegel",
+     "Ein Ei"
+    ],
+    "en": [
+     "A promise",
+     "A mirror",
+     "An egg"
+    ]
+   },
+   "geloest": {
+    "de": "Ja ... ein Versprechen. Danke. Es tut gut, wieder selbst zu denken.",
+    "en": "Yes ... a promise. Thank you. It feels good to think for myself again."
+   },
+   "falsch": {
+    "de": "Nein ... Ich habe lange nicht nachgedacht. Versuch es mit mir noch einmal.",
+    "en": "No ... I have not thought for a long time. Try again with me."
+   }
+  }
+ },
+ {
+  "id": "op-a",
+  "name": {
+   "de": "Opía (Hupia)",
+   "en": "Opía (Hupia)"
+  },
+  "kultur": "Caribbean",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 2,
+   "mag": 4,
+   "int": 3,
+   "elu": 7,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Tote Seelen im Glauben der Taíno, die nachts umgehen. Sie sehen aus wie Lebende und fressen angeblich Guaven.",
+   "en": "Spirits of the dead in Taíno belief that roam at night. They look like living people and are said to eat guavas."
+  },
+  "summary": "The opía (also hupia) was, in Taíno belief, the spirit of a person who has died. The spirit of a living person was called goeiza.",
+  "traits": "Opías could take many forms, including that of a dead relative. Those in human form could be recognised by having no navel. They were said to roam mostly at night and appear only to individuals, so people walked in groups after dark. They were linked with bats, which hide by day and eat guava fruit at night.",
+  "gruss": {
+   "de": "Fürchte dich nicht. Ich esse nur eine Guave. Willst du ein Rätsel hören?",
+   "en": "Do not be afraid. I am only eating a guava. Would you like to hear a riddle?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Tags sieht man mich nie, nachts sind viele von mir da, und ich habe keine Flügel. Was bin ich?",
+    "en": "By day you never see me, at night there are many of me, and I have no wings. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Die Sterne",
+     "Die Fledermäuse",
+     "Die Schatten"
+    ],
+    "en": [
+     "The stars",
+     "The bats",
+     "The shadows"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, die Sterne! Schau hinauf, sie leuchten auch für uns Seelen. Geh in Frieden.",
+    "en": "Right, the stars! Look up, they shine for us spirits too. Go in peace."
+   },
+   "falsch": {
+    "de": "Nein, nicht ganz. Denk an den Himmel in der Nacht.",
+    "en": "No, not quite. Think of the sky at night."
+   }
+  }
+ },
+ {
+  "id": "the-vanishing-hitchhiker",
+  "name": {
+   "de": "Die verschwundene Anhalterin",
+   "en": "The Vanishing Hitchhiker"
+  },
+  "kultur": "Modern folklore",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 1,
+   "mag": 4,
+   "int": 4,
+   "elu": 7,
+   "soc": 5
+  },
+  "hintergrund": {
+   "de": "Eine Anhalterin steigt ins Auto, nennt eine Adresse – und ist plötzlich weg. Dort erfährt der Fahrer, dass sie längst gestorben ist.",
+   "en": "A passenger gets in, gives an address and suddenly vanishes. At the house the driver learns she died long ago."
+  },
+  "summary": "The Vanishing Hitchhiker is a modern ghost story: a driver gives someone a lift and the passenger suddenly disappears without a trace.",
+  "traits": "Usually a young woman asks to be taken to an address and vanishes from the car on the way. The driver later learns that she died in an accident, often on that very anniversary. Sometimes an object such as a borrowed coat is left behind and is later found on her grave. In a Hawaiian version the hitchhiker is the goddess Pele, who rewards kind people.",
+  "gruss": {
+   "de": "Entschuldigung, nehmt Ihr mich mit? Es ist nicht weit, nur bis zur nächsten Kurve.",
+   "en": "Excuse me, will you give me a lift? It is not far, only to the next bend."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was kommt einmal in einer Minute, zweimal in einem Moment, aber nie in tausend Jahren vor?",
+    "en": "What comes once in a minute, twice in a moment, but never in a thousand years?"
+   },
+   "antworten": {
+    "de": [
+     "Der Buchstabe M",
+     "Ein Glockenschlag",
+     "Ein vorbeifahrendes Auto"
+    ],
+    "en": [
+     "The letter M",
+     "A chime of a bell",
+     "A passing car"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Dann könnt Ihr mich ja bis zur Kurve bringen.",
+    "en": "Correct! Then you can take me as far as the bend."
+   },
+   "falsch": {
+    "de": "Nein … und schon bin ich nicht mehr da.",
+    "en": "No … and already I am gone."
+   }
+  }
+ },
+ {
+  "id": "abaddon",
+  "name": {
+   "de": "Abaddon",
+   "en": "Abaddon"
+  },
+  "kultur": "Middle East",
+  "klasse": "shadow",
+  "sterne": 3,
+  "gesinnung": -4,
+  "werte": {
+   "phy": 7,
+   "mag": 9,
+   "int": 7,
+   "elu": 6,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Hebräisch für »Zerstörung«: erst ein Name für das Reich der Toten, später der Engel des Abgrunds in der Offenbarung.",
+   "en": "Hebrew for 'destruction': first a name for the realm of the dead, later the angel of the abyss in Revelation."
+  },
+  "summary": "Abaddon is a name from the Bible. It first meant a place of destruction and later also became the name of an angel of the abyss.",
+  "traits": "In Revelation he is king of an army of locust-like beings. Readers have never agreed about who he is: some see an evil figure, others a messenger of God who carries out a judgement.",
+  "gruss": {
+   "de": "Ich bin ein Name, der erst einen Ort bezeichnete. Willst du mein Rätsel hören?",
+   "en": "I am a name that first meant a place. Do you want to hear my riddle?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Brüder und Schwestern habe ich keine, aber der Vater dieses Mannes ist der Sohn meines Vaters. Wer ist dieser Mann?",
+    "en": "I have no brothers or sisters, but that man's father is my father's son. Who is that man?"
+   },
+   "antworten": {
+    "de": [
+     "Mein Sohn",
+     "Ich selbst",
+     "Mein Vater"
+    ],
+    "en": [
+     "My son",
+     "Myself",
+     "My father"
+    ]
+   },
+   "geloest": {
+    "de": "Genau. Klug gedacht, Wanderer.",
+    "en": "Exactly. Clever thinking, wanderer."
+   },
+   "falsch": {
+    "de": "Nein. Denk noch einmal über die Verwandtschaft nach.",
+    "en": "No. Think about the family again."
+   }
+  }
+ },
+ {
+  "id": "belial",
+  "name": {
+   "de": "Belial",
+   "en": "Belial"
+  },
+  "kultur": "Middle East",
+  "klasse": "shadow",
+  "sterne": 3,
+  "gesinnung": -5,
+  "werte": {
+   "phy": 6,
+   "mag": 8,
+   "int": 9,
+   "elu": 6,
+   "soc": 7
+  },
+  "hintergrund": {
+   "de": "Ein Wort für »Wertlosigkeit«, das später zum Namen eines Fürsten der Finsternis wurde.",
+   "en": "A word for 'worthlessness' that later became the name of a prince of darkness."
+  },
+  "summary": "Belial is a name from Jewish and Christian writings. It first meant 'worthlessness' and later became a figure of evil.",
+  "traits": "In the Dead Sea Scrolls Belial leads the Sons of Darkness against the Sons of Light in the text called the War Scroll. In the New Testament the name appears only once, in 2 Corinthians; most manuscripts read 'Beliar' there. In John Milton's Paradise Lost (1667) Belial is a graceful, persuasive speaker whose words are hollow.",
+  "gruss": {
+   "de": "Ein hübsches Wort ist schnell gesagt. Ein gutes Rätsel ist schwerer.",
+   "en": "A pretty word is quickly said. A good riddle is harder."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Zwei Väter und zwei Söhne gehen jagen. Jeder erlegt einen Hasen, zusammen sind es aber nur drei Hasen. Wie geht das?",
+    "en": "Two fathers and two sons go hunting. Each shoots one hare, yet together there are only three hares. How is that possible?"
+   },
+   "antworten": {
+    "de": [
+     "Es sind nur drei Männer: Großvater, Vater und Sohn",
+     "Einer hat danebengeschossen",
+     "Sie teilen sich einen Hasen"
+    ],
+    "en": [
+     "There are only three men: grandfather, father and son",
+     "One of them missed",
+     "They share one hare"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Das war nicht dumm gedacht.",
+    "en": "Right. That was not badly thought."
+   },
+   "falsch": {
+    "de": "Falsch. Zähl die Männer noch einmal.",
+    "en": "Wrong. Count the men again."
+   }
+  }
+ },
+ {
+  "id": "bhuta",
+  "name": {
+   "de": "Bhuta",
+   "en": "Bhuta"
+  },
+  "kultur": "South Asia",
+  "klasse": "spirit",
+  "sterne": 2,
+  "gesinnung": -2,
+  "werte": {
+   "phy": 2,
+   "mag": 5,
+   "int": 5,
+   "elu": 7,
+   "soc": 6
+  },
+  "hintergrund": {
+   "de": "Ruheloser Geist nach einem plötzlichen Tod oder fehlendem Abschied. In Karnataka sind Bhutas auch verehrte Schutzgeister.",
+   "en": "Restless spirit after a sudden death or a missing farewell. In Karnataka, bhutas are also venerated guardian spirits."
+  },
+  "summary": "A bhuta or bhoot is, in South Asia, usually the spirit of a dead person that has not found rest. In some regions bhutas are also guardian spirits who are venerated.",
+  "traits": "Bhoots are said to have feet that point backwards, to cast no shadow and to speak through the nose. Water, iron and burnt turmeric are said to protect against them. A ritual for the soul's peace can help: the family promises to help the spirit to rest.",
+  "gruss": {
+   "de": "Bleib nicht stehen, Kind … hast du ein Licht für mich?",
+   "en": "Do not stand still, child … do you have a light for me?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich laufe dir bei Sonne nach, doch im Dunkeln bin ich fort. Was bin ich?",
+    "en": "I follow you in the sun, but in the dark I am gone. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Schatten",
+     "Dein Echo",
+     "Dein Spiegelbild"
+    ],
+    "en": [
+     "Your shadow",
+     "Your echo",
+     "Your reflection"
+    ]
+   },
+   "geloest": {
+    "de": "Ja! Ich habe keinen Schatten, aber du hast deinen gefunden.",
+    "en": "Yes! I have no shadow, but you have found yours."
+   },
+   "falsch": {
+    "de": "Nein. Schau auf den Boden bei Sonnenschein.",
+    "en": "No. Look at the ground in the sunshine."
+   }
+  }
+ },
+ {
+  "id": "death",
+  "name": {
+   "de": "Der Tod",
+   "en": "Death"
+  },
+  "kultur": "Europe",
+  "klasse": "divine",
+  "sterne": 3,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 5,
+   "mag": 9,
+   "int": 8,
+   "elu": 9,
+   "soc": 5
+  },
+  "hintergrund": {
+   "de": "Das Ende des Lebens als Gestalt. Das Skelett mit Sense verbreitete sich nach der Pestzeit.",
+   "en": "The end of life as a figure. The skeleton with a scythe spread after the age of the plague."
+  },
+  "summary": "In many cultures death is pictured as a person. In Europe the best known is the Grim Reaper, a skeleton with a scythe.",
+  "traits": "The scythe recalls a farmer harvesting grain. In the 'Dance of Death' of the 15th century, skeletons lead rich and poor alike to the grave, showing that everyone is equal in the end. In some languages death is a woman, in others a man.",
+  "gruss": {
+   "de": "Keine Angst. Ich bin nur ein Gast, der am Ende jedes Weges steht. Ein Rätsel?",
+   "en": "Do not be afraid. I am only a guest who stands at the end of every road. A riddle?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich bin so zerbrechlich, dass du mich schon zerstörst, wenn du meinen Namen sagst. Was bin ich?",
+    "en": "I am so fragile that you break me merely by saying my name. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Die Stille",
+     "Ein Glas",
+     "Ein Traum"
+    ],
+    "en": [
+     "Silence",
+     "A glass",
+     "A dream"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Gut gelauscht.",
+    "en": "Correct. Well listened."
+   },
+   "falsch": {
+    "de": "Nein. Denk an etwas, das man hört, wenn man nichts hört.",
+    "en": "No. Think of what you hear when you hear nothing."
+   }
+  }
+ },
+ {
+  "id": "devil",
+  "name": {
+   "de": "Der Teufel",
+   "en": "The Devil"
+  },
+  "kultur": "Middle East",
+  "klasse": "shadow",
+  "sterne": 3,
+  "gesinnung": -5,
+  "werte": {
+   "phy": 6,
+   "mag": 9,
+   "int": 9,
+   "elu": 8,
+   "soc": 9
+  },
+  "hintergrund": {
+   "de": "Der Widersacher und Versucher. Rote Haut und Hörner sind spätere Bildtradition.",
+   "en": "The adversary and tempter. Red skin and horns are later artistic tradition."
+  },
+  "summary": "The Devil is the chief figure of evil in Christianity. Related figures exist in other religions, such as Shaytan in Islam.",
+  "traits": "He is above all a tempter and deceiver. The Gospels tell how he tempts Jesus in the wilderness. In the early Middle Ages he became a folk figure: in stories he makes deals for souls but is often outwitted and even made comic.",
+  "gruss": {
+   "de": "Ein Spiel? Ein Rätsel für dich, wenn du magst.",
+   "en": "A game? A riddle for you, if you like."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich spreche, ohne einen Mund zu haben, und höre, ohne Ohren zu haben. Ich habe keinen Körper, doch ich antworte dir. Was bin ich?",
+    "en": "I speak without a mouth and hear without ears. I have no body, yet I answer you. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Echo",
+     "Ein Papagei",
+     "Der Wind"
+    ],
+    "en": [
+     "An echo",
+     "A parrot",
+     "The wind"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Du hast gut zugehört.",
+    "en": "Correct. You listened well."
+   },
+   "falsch": {
+    "de": "Nein. Hör noch einmal hin.",
+    "en": "No. Listen again."
+   }
+  }
+ },
+ {
+  "id": "iblis",
+  "name": {
+   "de": "Iblis",
+   "en": "Iblis"
+  },
+  "kultur": "Middle East",
+  "klasse": "shadow",
+  "sterne": 3,
+  "gesinnung": -5,
+  "werte": {
+   "phy": 5,
+   "mag": 9,
+   "int": 9,
+   "elu": 9,
+   "soc": 8
+  },
+  "hintergrund": {
+   "de": "Weigerte sich, sich vor Adam zu verneigen; flüstert den Menschen Versuchungen ein.",
+   "en": "Refused to bow before Adam; whispers temptations to humans."
+  },
+  "summary": "Iblis is, in Islam, the chief of the devils (shayatin). He is also called Shaytan.",
+  "traits": "Iblis asked to be allowed to mislead Adam's descendants, and God granted it. Muslim scholars disagree whether he was an angel or a jinn. He whispers and tempts, but every person remains responsible for his or her own choices.",
+  "gruss": {
+   "de": "Frieden sei mit dir, Reisender. Ich habe ein Rätsel für dich.",
+   "en": "Peace be with you, traveller. I have a riddle for you."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich bin leichter als eine Feder, aber selbst der stärkste Mensch kann mich nicht lange halten. Was bin ich?",
+    "en": "I am lighter than a feather, yet even the strongest person cannot hold me for long. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Der Atem",
+     "Ein Schatten",
+     "Ein Duft"
+    ],
+    "en": [
+     "Breath",
+     "A shadow",
+     "A scent"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Du hast ihn ganz ruhig gehalten.",
+    "en": "Correct. You held it quite calmly."
+   },
+   "falsch": {
+    "de": "Nein. Halte die Luft an und denk nach.",
+    "en": "No. Hold your breath and think."
+   }
+  }
+ },
+ {
+  "id": "semi-ghost",
+  "name": {
+   "de": "Halbgeist",
+   "en": "Semi-ghost"
+  },
+  "kultur": "Modern folklore",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 1,
+   "mag": 4,
+   "int": 5,
+   "elu": 7,
+   "soc": 5
+  },
+  "hintergrund": {
+   "de": "Eine halb gegangene Seele zwischen den Welten.",
+   "en": "A half-departed soul between the worlds."
+  },
+  "summary": "The semi-ghost is a game creature: a half-departed soul between the world of the living and the dead.",
+  "traits": "It is said to look translucent and unfinished, with a faint glow and a human face. Nothing more is recorded.",
+  "gruss": {
+   "de": "Ich bin … nicht ganz hier. Und du?",
+   "en": "I am … not quite here. And you?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr du davon wegnimmst, desto größer wird es. Was ist das?",
+    "en": "The more you take away from it, the bigger it gets. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Loch",
+     "Ein Haufen Sand",
+     "Ein Schatten"
+    ],
+    "en": [
+     "A hole",
+     "A pile of sand",
+     "A shadow"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Du denkst gut um die Ecke.",
+    "en": "Correct. You think around corners well."
+   },
+   "falsch": {
+    "de": "Nein. Denk an eine Grube.",
+    "en": "No. Think of digging."
+   }
+  }
+ }
+]
