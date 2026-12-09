@@ -1,0 +1,565 @@
+[
+ {
+  "id": "shishiga",
+  "eintrag": {
+   "name": "Shishiga",
+   "native": "Шишига",
+   "culture": null,
+   "category": "forest spirit",
+   "region_group": "Russia and Siberia",
+   "region": "russia",
+   "description": "Northern Russian forest or swamp spirit, sometimes a pale wanderer who lures people, sometimes a witch figure.",
+   "stands_for": "The edge of settled land.",
+   "interpretations": [
+    "Regional term whose meaning varies; in some regions linked to evil spirits that appear at dusk."
+   ],
+   "sources": [],
+   "research_note": "Regional term; meaning varies."
+  },
+  "spiel": {
+   "creature_sim_id": "shishiga",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 4,
+    "elu": 7,
+    "ali": -2,
+    "int": 5,
+    "soc": 2
+   },
+   "map": {
+    "region": "moor",
+    "area": "marsh"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Northern Russian forest or swamp spirit, sometimes a pale wanderer who lures people, sometimes a witch figure.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "behemoth",
+  "eintrag": {
+   "name": "Behemoth",
+   "native": null,
+   "culture": "Hebrew Bible",
+   "category": "land beast",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Massive land creature described in the Book of Job.",
+   "stands_for": "Nature's strength beyond human control.",
+   "interpretations": [
+    "Often compared to a hippopotamus or an ox, though the text is poetic and symbolic."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "behemoth",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 9,
+    "elu": 2,
+    "ali": 0,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "moor",
+    "area": "marsh"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Massive land creature described in the Book of Job.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kamaitachi",
+  "eintrag": {
+   "name": "Kamaitachi",
+   "native": null,
+   "culture": null,
+   "category": "weather yokai",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Weasel-like being wielding sickles that cuts skin painlessly as it rides whirlwinds.",
+   "stands_for": "Unexplained injuries from the wind.",
+   "interpretations": [
+    "Likely an explanation for sudden cuts caused by cold, dry wind or pressure changes; a good example of yokai naming a natural puzzle."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "kamaitachi",
+   "class": "wild",
+   "cat": "elemental",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 4,
+    "elu": 8,
+    "ali": -2,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "moor",
+    "area": "moorland"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Weasel-like being wielding sickles that cuts skin painlessly as it rides whirlwinds.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "xiangliu",
+  "eintrag": {
+   "name": "Xiangliu",
+   "native": "相柳",
+   "culture": null,
+   "category": "serpent monster",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Nine-headed serpent minister of Gonggong whose poisonous blood ruins the land; slain by Yu the Great.",
+   "stands_for": "Floods and poisoned waters.",
+   "interpretations": [
+    "Tied to the flood-control myth: taming rivers is a precondition for civilization and rule.",
+    "Shows up in Shan Hai Jing as a hazard of the northern wilds."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "xiangliu",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 9,
+    "elu": 3,
+    "ali": -5,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "moor",
+    "area": "marsh"
+   },
+   "encounter": "legendary_duel",
+   "fsk": 12,
+   "background": "Nine-headed serpent minister of Gonggong whose poisonous blood ruins the land; slain by Yu the Great.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "ma-tr-i",
+  "eintrag": {
+   "name": "Ma Trơi",
+   "native": null,
+   "culture": "Vietnam",
+   "category": "ghost fire",
+   "region_group": "East Asia",
+   "region": "vietnam",
+   "description": "Ghostly lights over fields and graves.",
+   "stands_for": "The restless dead.",
+   "interpretations": [
+    "Often explained as marsh gas or bone phosphorescence."
+   ],
+   "sources": [],
+   "research_note": "Verify."
+  },
+  "spiel": {
+   "creature_sim_id": "ma-tr-i",
+   "class": "wild",
+   "cat": "elemental",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 0,
+    "elu": 8,
+    "ali": -1,
+    "int": 1,
+    "soc": 2
+   },
+   "map": {
+    "region": "moor",
+    "area": "marsh"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Ghostly lights over fields and graves.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "bunyip",
+  "eintrag": {
+   "name": "Bunyip",
+   "native": null,
+   "culture": "Aboriginal Australian (name from Wemba-Wemba), widely used by settlers",
+   "category": "water creature",
+   "region_group": "Oceania",
+   "region": "oceania",
+   "description": "Creature of swamps, billabongs and waterholes with varied descriptions.",
+   "stands_for": "The danger of water and the unknown.",
+   "interpretations": [
+    "Reports multiplied in the 19th century among settlers; some suggest memory of extinct megafauna, which is speculative."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "bunyip",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 7,
+    "elu": 7,
+    "ali": -2,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "moor",
+    "area": "marsh"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Creature of swamps, billabongs and waterholes with varied descriptions.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "ninki-nanka",
+  "eintrag": {
+   "name": "Ninki Nanka",
+   "native": null,
+   "culture": "The Gambia and neighboring areas",
+   "category": "swamp creature (reported)",
+   "region_group": "Africa",
+   "region": "west_africa",
+   "description": "Long, horned, serpent-like creature said to lurk in swamps and rivers; seeing it is thought to bring death or ill luck.",
+   "stands_for": "The peril of marshland and the sacred and feared.",
+   "interpretations": [
+    "Part local tradition, part modern cryptid story; taboos around sacred water may be the older layer."
+   ],
+   "sources": [],
+   "research_note": "Mix of local tradition and modern cryptid story; verify."
+  },
+  "spiel": {
+   "creature_sim_id": "ninki-nanka",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 8,
+    "elu": 7,
+    "ali": -2,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "moor",
+    "area": "marsh"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Long, horned, serpent-like creature said to lurk in swamps and rivers; seeing it is thought to bring death or ill luck.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kongamato",
+  "eintrag": {
+   "name": "Kongamato",
+   "native": null,
+   "culture": "Zambia, Angola and DR Congo borderlands",
+   "category": "cryptid",
+   "region_group": "Africa",
+   "region": "africa_additional",
+   "description": "'Overwhelmer of boats,' a flying creature said to attack canoes in swamps.",
+   "stands_for": "Dangers of the swamp.",
+   "interpretations": [
+    "Described as pterosaur-like since the 1920s, but no scientific evidence exists; large bats or birds are likelier explanations."
+   ],
+   "sources": [],
+   "research_note": "Cryptid; early 1920s accounts need checking."
+  },
+  "spiel": {
+   "creature_sim_id": "kongamato",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 6,
+    "elu": 8,
+    "ali": -3,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "moor",
+    "area": "marsh"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "'Overwhelmer of boats,' a flying creature said to attack canoes in swamps.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "rougarou",
+  "eintrag": {
+   "name": "Rougarou",
+   "native": null,
+   "culture": "French Louisiana",
+   "category": "werewolf",
+   "region_group": "Americas",
+   "region": "north_america_indigenous",
+   "description": "Cajun werewolf-like creature, said to be someone who failed to keep Lent for years.",
+   "stands_for": "Religious discipline.",
+   "interpretations": [
+    "From the French loup-garou, shaped by Catholic observance."
+   ],
+   "sources": [],
+   "research_note": "Verify the Lenten-rule detail."
+  },
+  "spiel": {
+   "creature_sim_id": "rougarou",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 8,
+    "elu": 5,
+    "ali": -4,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "moor",
+    "area": "marsh"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Cajun werewolf-like creature, said to be someone who failed to keep Lent for years.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "skunk-ape",
+  "eintrag": {
+   "name": "Skunk Ape",
+   "native": null,
+   "culture": "Florida",
+   "category": "cryptid",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Foul-smelling ape-like creature reported in the Everglades.",
+   "stands_for": "Swamp wilderness.",
+   "interpretations": [
+    "Often compared to Bigfoot with a regional twist."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "skunk-ape",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 8,
+    "elu": 8,
+    "ali": 0,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "moor",
+    "area": "marsh"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Foul-smelling ape-like creature reported in the Everglades.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "alraune",
+  "eintrag": {
+   "name": "Alraune",
+   "native": "Alraune",
+   "culture": "German",
+   "category": "plant spirit",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Mandrake spirit or root charm bringing luck at a price; the seductive plant woman is a later image.",
+   "stands_for": "The power and danger of a plant that looks human.",
+   "interpretations": [
+    "The forked mandrake root looks like a small person.",
+    "The gallows legend and the 1911 novel Alraune by H. H. Ewers shaped the modern image."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Alraune"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "alraune",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 3,
+    "elu": 5,
+    "ali": -1,
+    "ali_range": [
+     -3,
+     2
+    ],
+    "int": 5,
+    "soc": 5
+   },
+   "map": {
+    "region": "moor",
+    "area": "moorland"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": 12,
+   "fsk_reason": "gallows legend; dark novel",
+   "background": "Mandrake spirit or root charm bringing luck at a price; the seductive plant woman is a later image.",
+   "wiki": {
+    "summary": "Alraune is the German word for the mandrake, a plant whose forked root can look like a small person. In stories it also became a mysterious plant-born woman.",
+    "origin_and_history": "Medieval German belief said the root grew beneath the gallows. It was prized as a charm. In 1911 Hanns Heinz Ewers wrote the novel Alraune, about a girl created in a scientist's experiment and named after the plant.",
+    "stories_and_traits": "The root charm was said to bring luck, love or children. Ewers turned the old legend into a dark story about whether people are shaped by inheritance or by upbringing.",
+    "today": "The novel was filmed several times, notably in 1928 with Brigitte Helm. Fantasy art shows Alraune as a woman of leaves and roots. The real mandrake is poisonous.",
+    "think_about_it": "Nature or upbringing: what do you think makes a person who they are?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Alraune"
+    ]
+   },
+   "cat": "plant"
+  }
+ },
+ {
+  "id": "mandrake",
+  "eintrag": {
+   "name": "Mandrake",
+   "native": null,
+   "culture": "Mediterranean and medieval European",
+   "category": "plant",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Human-shaped root whose scream kills; a real toxic plant.",
+   "stands_for": "The strange power of a poisonous plant.",
+   "interpretations": [
+    "A real plant with a forked root; tales say it screams when pulled from the ground."
+   ],
+   "sources": [
+    "https://www.fs.usda.gov/wildflowers/ethnobotany/Mind_and_Spirit/mandrake.shtml"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "mandrake",
+   "class": "wild",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 0,
+    "elu": 4,
+    "ali": 0,
+    "int": 0,
+    "soc": 0
+   },
+   "map": {
+    "region": "moor",
+    "area": "moorland"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Human-shaped root whose scream kills; a real toxic plant.",
+   "wiki": {
+    "summary": "The mandrake is a real, poisonous plant whose root can look like a little person.",
+    "origin_and_history": "It grows around the Mediterranean. Ancient doctors used it against pain, and legends grew around its human shape.",
+    "stories_and_traits": "People believed it screamed when pulled up and that the scream could kill. Some said to tie a dog to the plant and let the dog pull it out.",
+    "today": "Mandrakes appear in fantasy such as Harry Potter. The real plant is dangerous and must never be eaten.",
+    "think_about_it": "How might a plant's shape have shaped what people believed it could do?",
+    "sources": [
+     "https://www.fs.usda.gov/wildflowers/ethnobotany/Mind_and_Spirit/mandrake.shtml"
+    ]
+   },
+   "cat": "plant"
+  }
+ },
+ {
+  "id": "cumacanga",
+  "eintrag": {
+   "name": "Cumacanga",
+   "native": null,
+   "culture": "Brazilian",
+   "category": "flying head",
+   "region_group": "Americas",
+   "region": "brazil",
+   "description": "A woman's head that leaves her body on Friday nights and flies as a ball of fire.",
+   "stands_for": "Night fears and strange lights.",
+   "interpretations": [
+    "Told in Brazilian regional folklore; sources are few."
+   ],
+   "sources": [
+    "https://pt.wikipedia.org/wiki/Cumacanga"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "cumacanga",
+   "class": "spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 6,
+    "ali": -1,
+    "int": 3,
+    "soc": 3
+   },
+   "map": {
+    "region": "moor",
+    "area": "marsh"
+   },
+   "encounter": "riddle",
+   "fsk": 12,
+   "fsk_reason": "horror: head leaves the body",
+   "background": "A woman's head that leaves her body on Friday nights and flies as a ball of fire.",
+   "wiki": {
+    "summary": "The Cumacanga is a glowing head from Brazilian folklore that flies through the night like a ball of fire.",
+    "origin_and_history": "It is told in the state of Pará. In Maranhão the same being is called Curacanga.",
+    "stories_and_traits": "The Cumacanga is always a woman. On Friday nights her body stays at home while her head flies out over the fields, frightening anyone who meets it. One tradition says the seventh daughter in a family may become one, and that this can be prevented if the eldest sister becomes her godmother.",
+    "today": "It is related to the Cabeça Satânica, another Brazilian story of a head without a body.",
+    "think_about_it": "The story offers a way to protect the youngest sister. What does that say about families looking after each other?",
+    "sources": [
+     "https://pt.wikipedia.org/wiki/Cumacanga"
+    ]
+   },
+   "cat": "ghost"
+  }
+ }
+]

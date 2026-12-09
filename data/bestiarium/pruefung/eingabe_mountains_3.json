@@ -1,0 +1,613 @@
+[
+ {
+  "id": "tugarin-zmeyevich",
+  "eintrag": {
+   "name": "Tugarin Zmeyevich",
+   "native": "Тугарин Змеевич",
+   "culture": null,
+   "category": "monster foe",
+   "region_group": "Russia and Siberia",
+   "region": "russia",
+   "description": "Dragon-like warrior in the byliny, defeated by Alyosha Popovich.",
+   "stands_for": "Foreign invasion and arrogance.",
+   "interpretations": [
+    "Commonly linked to steppe peoples such as the Cumans, with a dragon form making a historical enemy mythic."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "tugarin-zmeyevich",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 8,
+    "elu": 4,
+    "ali": -4,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Dragon-like warrior in the byliny, defeated by Alyosha Popovich.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "simurgh",
+  "eintrag": {
+   "name": "Simurgh",
+   "native": null,
+   "culture": "سیمرغ (Persia)",
+   "category": "benevolent bird",
+   "region_group": "Middle East",
+   "region": "persia_and_arab_world",
+   "description": "Giant, wise bird that raised the hero Zal and healed Rostam in the Shahnameh.",
+   "stands_for": "Wisdom, healing and divine unity.",
+   "interpretations": [
+    "In Attar's Conference of the Birds, thirty birds find the Simurgh is themselves, a Persian pun (si morgh means thirty birds)."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "simurgh",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 6,
+    "elu": 6,
+    "ali": 5,
+    "int": 9,
+    "soc": 2
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Giant, wise bird that raised the hero Zal and healed Rostam in the Shahnameh.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "diw",
+  "eintrag": {
+   "name": "Div",
+   "native": null,
+   "culture": "دیو (Persia)",
+   "category": "demon",
+   "region_group": "Middle East",
+   "region": "persia_and_arab_world",
+   "description": "Demons and giants of Persian lore; the White Div is defeated by Rostam in the Shahnameh.",
+   "stands_for": "Chaos and evil in the Zoroastrian worldview.",
+   "interpretations": [
+    "Related to the old Indo-Iranian word for gods (deva); in Iran the term turned negative, while in India deva stayed divine."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "diw",
+   "class": "shadow",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 8,
+    "elu": 4,
+    "ali": -4,
+    "int": 5,
+    "soc": 4
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Huge demonic beings and sorcerers, foes of Rostam.",
+   "wiki": {
+    "summary": "A div (or diw) is a huge demonic being of Persian and neighbouring traditions.",
+    "origin_and_history": "The word is related to the old Indian deva, 'god', but in Persian religion these beings came to be seen as demons.",
+    "stories_and_traits": "Divs are often shown as horned giants with tusks, who use sorcery and do the opposite of what they are told. In Ferdowsi's epic Shahnameh the hero Rostam fights them, including the White Div.",
+    "today": "They are favourite figures in Persian manuscript painting and storytelling.",
+    "think_about_it": "If someone always does the opposite of what you ask, how could a clever hero use that?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Div_(mythology)"
+    ]
+   },
+   "cat": "demon"
+  }
+ },
+ {
+  "id": "anzu",
+  "eintrag": {
+   "name": "Anzu",
+   "native": null,
+   "culture": "Mesopotamia",
+   "category": "storm bird",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Lion-headed eagle that steals the Tablet of Destinies and is defeated by the hero-god Ninurta.",
+   "stands_for": "Storm chaos against divine order.",
+   "interpretations": [
+    "The tablet represents the authority to decree fates, so the tale asserts rightful rule."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "anzu",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 8,
+    "elu": 4,
+    "ali": -3,
+    "int": 5,
+    "soc": 0
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Lion-headed eagle that steals the Tablet of Destinies and is defeated by the hero-god Ninurta.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "tepeg-z",
+  "eintrag": {
+   "name": "Tepegöz",
+   "native": null,
+   "culture": "Turkic (Book of Dede Korkut)",
+   "category": "one-eyed giant",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "One-eyed man-eating giant defeated by the hero Basat.",
+   "stands_for": "Brute strength beaten by courage.",
+   "interpretations": [
+    "Parallels the Greek Cyclops; the blinding scene is a widespread folktale motif."
+   ],
+   "sources": [],
+   "research_note": "Verify the Dede Korkut text."
+  },
+  "spiel": {
+   "creature_sim_id": "tepeg-z",
+   "class": "folk",
+   "cat": "giant",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 9,
+    "elu": 3,
+    "ali": -4,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "One-eyed man-eating giant defeated by the hero Basat.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "suchi",
+  "eintrag": {
+   "name": "Suchi",
+   "native": null,
+   "culture": "Kalasha (Chitral, Pakistan)",
+   "category": "mountain spirit",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Fairy-like spirits of high pastures and peaks, tied to purity rules in Kalasha religion.",
+   "stands_for": "Purity and the mountain's authority.",
+   "interpretations": [
+    "Kalasha ritual life keeps the high pastures pure; the beliefs are part of a living religion."
+   ],
+   "sources": [],
+   "research_note": "Check Kalasha ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "suchi",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 1,
+    "elu": 7,
+    "ali": 4,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Fairy-like spirits of high pastures and peaks, tied to purity rules in Kalasha religion.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "pichal-peri",
+  "eintrag": {
+   "name": "Pichal Peri",
+   "native": null,
+   "culture": "Punjab (Pakistan and India)",
+   "category": "female ghost",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Witch-like female spirit with backward-turned feet who lures travelers.",
+   "stands_for": "Dangerous strangers and untimely death.",
+   "interpretations": [
+    "Backward feet are a widespread mark of spirits, from the churel to the Curupira."
+   ],
+   "sources": [],
+   "research_note": "Verify regional sources."
+  },
+  "spiel": {
+   "creature_sim_id": "pichal-peri",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 6,
+    "ali": -4,
+    "int": 4,
+    "soc": 2
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Witch-like female spirit with backward-turned feet who lures travelers.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "dali",
+  "eintrag": {
+   "name": "Dali",
+   "native": null,
+   "culture": "Svan (Georgia)",
+   "category": "hunting goddess",
+   "region_group": "Caucasus",
+   "region": "caucasus",
+   "description": "Golden-haired spirit of the mountains who protects game and punishes overhunting.",
+   "stands_for": "Conservation and hunters' taboo.",
+   "interpretations": [
+    "A form of hunting ethics: take only what she allows."
+   ],
+   "sources": [],
+   "research_note": "Thin sourcing in my entry; details written from memory. Check Georgian, Armenian and Ossetian folklore collections and ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "dali",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 4,
+    "elu": 6,
+    "ali": 3,
+    "int": 7,
+    "soc": 3
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Golden-haired spirit of the mountains who protects game and punishes overhunting.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "vishap",
+  "eintrag": {
+   "name": "Vishap",
+   "native": null,
+   "culture": "Armenian",
+   "category": "dragon",
+   "region_group": "Caucasus",
+   "region": "caucasus",
+   "description": "Dragon or serpent linked to water; ancient stone steles called vishapakar mark mountain springs.",
+   "stands_for": "Water control and drought.",
+   "interpretations": [
+    "The steles show an ancient water cult, with carved fish or animals."
+   ],
+   "sources": [],
+   "research_note": "Thin sourcing in my entry; details written from memory. Check Georgian, Armenian and Ossetian folklore collections and ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "vishap",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 9,
+    "elu": 3,
+    "ali": 0,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Dragon or serpent linked to water; ancient stone steles called vishapakar mark mountain springs.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "aralez",
+  "eintrag": {
+   "name": "Aralez",
+   "native": null,
+   "culture": "Armenian",
+   "category": "dog spirits",
+   "region_group": "Caucasus",
+   "region": "caucasus",
+   "description": "Dog-like spirits that lick the wounds of fallen heroes to restore life.",
+   "stands_for": "Healing and resurrection.",
+   "interpretations": [
+    "Appears in the legend of Ara the Beautiful and Semiramis."
+   ],
+   "sources": [],
+   "research_note": "Thin sourcing in my entry; details written from memory. Check Georgian, Armenian and Ossetian folklore collections and ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "aralez",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 4,
+    "elu": 6,
+    "ali": 4,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Dog-like spirits that lick the wounds of fallen heroes to restore life.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "azhdaha",
+  "eintrag": {
+   "name": "Azhdaha",
+   "native": null,
+   "culture": "Azerbaijani and Persian",
+   "category": "dragon",
+   "region_group": "Caucasus",
+   "region": "caucasus",
+   "description": "Dragon that guards water or treasure and is slain by a hero.",
+   "stands_for": "Drought and chaos.",
+   "interpretations": [
+    "Often a rain myth; shares roots with the Persian Zahhak."
+   ],
+   "sources": [],
+   "research_note": "Thin sourcing in my entry; details written from memory. Check Georgian, Armenian and Ossetian folklore collections and ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "azhdaha",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 9,
+    "elu": 3,
+    "ali": -3,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Dragon that guards water or treasure and is slain by a hero.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "abnauayu-almasty",
+  "eintrag": {
+   "name": "Abnauayu / Almasty",
+   "native": null,
+   "culture": "Abkhazia and the Caucasus",
+   "category": "wild man (cryptid)",
+   "region_group": "Caucasus",
+   "region": "caucasus",
+   "description": "Hairy wild man reported in Caucasus forests and mountains.",
+   "stands_for": "The wild edge.",
+   "interpretations": [
+    "Expeditions in the 20th century found no confirmed evidence."
+   ],
+   "sources": [],
+   "research_note": "Thin sourcing in my entry; details written from memory. Check Georgian, Armenian and Ossetian folklore collections and ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "abnauayu-almasty",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 8,
+    "elu": 8,
+    "ali": 0,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Hairy wild man reported in Caucasus forests and mountains.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "almas",
+  "eintrag": {
+   "name": "Almas",
+   "native": null,
+   "culture": "Mongolia and Central Asia",
+   "category": "wild man (cryptid)",
+   "region_group": "Central Asia and Mongolia",
+   "region": "central_asia_turkic_mongolia",
+   "description": "Hairy 'wild man' reported in Mongolian and Central Asian mountains.",
+   "stands_for": "The unknown wilderness.",
+   "interpretations": [
+    "Soviet-era researchers proposed relict hominids, but no evidence has been found."
+   ],
+   "sources": [],
+   "research_note": "Thin sourcing in my entry; names and spellings vary across languages. Check epic traditions and ethnographic studies."
+  },
+  "spiel": {
+   "creature_sim_id": "almas",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 8,
+    "elu": 8,
+    "ali": 0,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Hairy 'wild man' reported in Mongolian and Central Asian mountains.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "zhalmauyz-kempir",
+  "eintrag": {
+   "name": "Zhalmauyz Kempir",
+   "native": null,
+   "culture": "Kazakh and Kyrgyz",
+   "category": "ogress",
+   "region_group": "Central Asia and Mongolia",
+   "region": "central_asia_turkic_mongolia",
+   "description": "Seven-headed hag in folk tales who devours people and is tricked or beaten.",
+   "stands_for": "Monstrous danger and cunning.",
+   "interpretations": [
+    "Compared to Baba Yaga and the many-headed monsters of Mongolian epics."
+   ],
+   "sources": [],
+   "research_note": "Thin sourcing in my entry; names and spellings vary across languages. Check epic traditions and ethnographic studies."
+  },
+  "spiel": {
+   "creature_sim_id": "zhalmauyz-kempir",
+   "class": "folk",
+   "cat": "giant",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 7,
+    "elu": 3,
+    "ali": -4,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Seven-headed hag in folk tales who devours people and is tricked or beaten.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "mangus",
+  "eintrag": {
+   "name": "Mangus",
+   "native": null,
+   "culture": "Mongolian",
+   "category": "multi-headed monster",
+   "region_group": "Central Asia and Mongolia",
+   "region": "central_asia_turkic_mongolia",
+   "description": "Many-headed monster that threatens people in epics, defeated by heroes.",
+   "stands_for": "External threat and chaos.",
+   "interpretations": [
+    "Appears in epics such as Geser and Jangar."
+   ],
+   "sources": [],
+   "research_note": "Thin sourcing in my entry; names and spellings vary across languages. Check epic traditions and ethnographic studies."
+  },
+  "spiel": {
+   "creature_sim_id": "mangus",
+   "class": "folk",
+   "cat": "giant",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 8,
+    "elu": 3,
+    "ali": -4,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Many-headed monster that threatens people in epics, defeated by heroes.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ }
+]

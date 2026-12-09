@@ -1,0 +1,1308 @@
+{
+ "baobhan-sith": {
+  "name": {
+   "de": "Baobhan Sith",
+   "en": "Baobhan Sith"
+  },
+  "hintergrund": {
+   "de": "Eine Feenfrau der Highlands. Jäger erzählen von ihr; Eisen hält sie fern.",
+   "en": "A fairy woman of the Highlands. Hunters tell of her; iron keeps her away."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Baobhan Sith ist eine weibliche Fee aus der Volkserzählung der schottischen Highlands. Ihr Name bedeutet etwa »Feen-Hexe«.",
+    "origin_and_history": "Die Geschichten über sie wurden vor allem um 1900 aufgeschrieben, zum Beispiel von John Gregorson Campbell (1900) und später von Mackenzie (1935). Ein genaues Alter der Sage kennt man nicht. Dass sie ein »Vampir« sei, ist eine spätere Deutung.",
+    "stories_and_traits": "Meist geht es um Jäger, die nachts in einer Hütte oder Höhle Schutz suchen. Sie wünschen sich Gesellschaft, und kurz darauf treten schöne Frauen ein. In einer Geschichte verraten Hirschhufe unter den Röcken, wer die Frauen wirklich sind. Ein Jäger rettet sich zu den Pferden, deren Eisenhufeisen die Wesen fernhalten.",
+    "today": "Heute taucht sie in Fantasyromanen auf, etwa bei Mark Chadbourn und Raymond Feist. Ein Film wie »Under the Skin« soll lose an die Sage anknüpfen, das ist aber nicht klar belegt.",
+    "think_about_it": "Die Geschichten sagen, ein Wunsch, den man nachts ausspricht, könne schlimm in Erfüllung gehen. Was wollten die Erzähler den Jägern damit beibringen?"
+   },
+   "en": {
+    "summary": "The baobhan sith is a female fairy from the folklore of the Scottish Highlands. Her name means roughly 'fairy witch'.",
+    "origin_and_history": "The tales about her were written down mostly around 1900, for example by John Gregorson Campbell (1900) and later by Mackenzie (1935). The true age of the legend is unknown. Calling her a 'vampire' is a later interpretation.",
+    "stories_and_traits": "Most tales are about hunters who shelter in a hut or cave at night. They wish for company, and soon after, beautiful women step in. In one story, deer hooves under the skirts reveal who the women really are. One hunter escapes to the horses, whose iron horseshoes keep the beings away.",
+    "today": "Today she appears in fantasy novels, for example by Mark Chadbourn and Raymond Feist. A film like 'Under the Skin' is said to be loosely based on the legend, but this is not clearly documented.",
+    "think_about_it": "The stories say a wish made at night can come true in a terrible way. What did the storytellers want to teach the hunters?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Baobhan_sith"
+  ],
+  "korrekturen": "Entwurf nannte sie »vampire-spirit«. Die gelesene Seite beschreibt sie als weibliche Fee der Highlands, die Jäger angreift; von Blut oder Vampirismus steht dort nichts (Vergleich mit dem Succubus bleibt unerwähnt). Herkunftszeit ist unbelegt, daher nur die frühen Aufzeichnungen genannt.",
+  "fsk": 12,
+  "fsk_grund": "Sie tötet in den Geschichten Jäger (nur angedeutet, keine Details).",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was hält die Baobhan Sith laut den Geschichten fern?",
+     "en": "What keeps the baobhan sith away according to the tales?"
+    },
+    "antworten": {
+     "de": [
+      "Eisen",
+      "Knoblauch",
+      "Salz"
+     ],
+     "en": [
+      "Iron",
+      "Garlic",
+      "Salt"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Woran erkennt ein Jäger in einer Geschichte, wer die Frauen wirklich sind?",
+     "en": "In one story, how does a hunter recognise who the women really are?"
+    },
+    "antworten": {
+     "de": [
+      "An Hirschhufen",
+      "An roten Augen",
+      "An einem langen Schwanz"
+     ],
+     "en": [
+      "By deer hooves",
+      "By red eyes",
+      "By a long tail"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Jäger erzählt, in der Hütte hinter dem Moor habe er nachts Tanzschritte gehört, obwohl niemand dort war.",
+   "en": "A hunter says he heard dancing steps at night in the hut behind the moor, though nobody was there."
+  },
+  "gruss": {
+   "de": "Ihr sitzt so allein im Moor … wollt ihr nicht ein wenig mit uns tanzen?",
+   "en": "You sit so alone out on the moor ... will you not dance with us a little?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "p-ca": {
+  "name": {
+   "de": "Púca",
+   "en": "Púca"
+  },
+  "hintergrund": {
+   "de": "Ein Gestaltwandler aus Irland, oft ein dunkles Pferd. Mal hilft er, mal narrt er.",
+   "en": "An Irish shape-shifter, often a dark horse. Sometimes he helps, sometimes he tricks."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Púca ist ein Gestaltwandler aus der Volkserzählung Irlands, Wales' und Englands. Sie ist mal schelmisch, mal hilfreich.",
+    "origin_and_history": "Ihr Name hängt mit dem mittelenglischen Wort »puck« zusammen. Ähnliche Wesen gibt es im ganzen keltischen und germanischen Nordwesteuropa. Mit dem 1. November, dem Beginn des Winters, wird sie besonders verbunden.",
+    "stories_and_traits": "Am liebsten erscheint sie als schwarzes Pferd mit goldenen Augen, aber auch als Hase, Ziege, Hund oder Rabe. Sie lockt Wanderer auf ihren Rücken, jagt mit ihnen davon und setzt sie am Ausgangsort wieder ab. In manchen Geschichten mahlt sie nachts heimlich das Korn eines Bauern. Nach dem 1. November soll sie wilde Brombeeren verderben, deshalb aß man sie dann nicht mehr.",
+    "today": "Die Púca kommt im Film »Harvey« als unsichtbarer Hase vor und in der Serie »Hilda«. 2022 wurde in der irischen Grafschaft Clare eine Bronzestatue von ihr aufgestellt.",
+    "think_about_it": "Warum erklärten sich Menschen verdorbene Früchte mit einem Wesen, das man nicht sehen kann?"
+   },
+   "en": {
+    "summary": "The púca is a shape-shifter from the folklore of Ireland, Wales and England. Sometimes she is mischievous, sometimes helpful.",
+    "origin_and_history": "Her name is related to the Middle English word 'puck'. Similar beings are found across Celtic and Germanic north-west Europe. She is linked especially with 1 November, the start of winter.",
+    "stories_and_traits": "She most often appears as a black horse with golden eyes, but also as a hare, goat, dog or raven. She lures travellers onto her back, rushes off with them and sets them down where they began. In some tales she secretly grinds a farmer's grain at night. After 1 November she is said to spoil wild blackberries, so people stopped eating them then.",
+    "today": "The púca appears in the film 'Harvey' as an invisible rabbit and in the series 'Hilda'. In 2022 a bronze statue of her was put up in County Clare in Ireland.",
+    "think_about_it": "Why did people explain spoiled fruit with a being nobody can see?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/P%C3%BAca"
+  ],
+  "korrekturen": "Entwurf nannte nur Irland und Pferd/Ziege/Hase; die Seite nennt auch Wales, England und die Kanalinseln, außerdem Katze, Hund, Rabe. Die Brombeer-Geschichte gilt nur für manche Gegenden (»in some places«).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welche Gestalt verwandelt sich die Púca am häufigsten?",
+     "en": "Which shape does the púca take most often?"
+    },
+    "antworten": {
+     "de": [
+      "In ein schwarzes Pferd",
+      "In einen weißen Hirsch",
+      "In einen grauen Wolf"
+     ],
+     "en": [
+      "A black horse",
+      "A white stag",
+      "A grey wolf"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was soll die Púca nach dem 1. November mit wilden Brombeeren machen?",
+     "en": "What is the púca said to do to wild blackberries after 1 November?"
+    },
+    "antworten": {
+     "de": [
+      "Sie verderben",
+      "Sie süßer machen",
+      "Sie einsammeln"
+     ],
+     "en": [
+      "Spoil them",
+      "Make them sweeter",
+      "Gather them"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Eine Bäuerin sagt, nach dem ersten November sei ihr Feld über Nacht wie verdorben gewesen.",
+   "en": "A farmer's wife says that after the first of November her field seemed spoiled overnight."
+  },
+  "gruss": {
+   "de": "Heute ein Pferd, morgen ein Hase – wer weiß schon, wen du da vor dir hast?",
+   "en": "A horse today, a hare tomorrow – who knows whom you are looking at?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe Tasten, aber öffne keine Türen. Ich habe Buchstaben, aber ich bin kein Alphabetbuch. Was bin ich?",
+    "en": "I have keys but open no doors. I have letters but I am no alphabet book. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Tastatur",
+     "Ein Schlüsselbund",
+     "Ein Klavier aus Holz"
+    ],
+    "en": [
+     "A keyboard",
+     "A bunch of keys",
+     "A wooden piano"
+    ]
+   },
+   "geloest": {
+    "de": "Hihi, richtig! Dann darfst du ein Stück auf meinem Rücken reiten.",
+    "en": "Hihi, richtig! Then you may ride a bit on my back."
+   },
+   "falsch": {
+    "de": "Falsch getippt! Vielleicht schnaubst du lieber mal selbst.",
+    "en": "Wrong guess! Maybe you should snort a little yourself."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "korn",
+   "bitte": {
+    "de": "Meine Mühle steht still, und das Korn liegt noch im Sack. Bringst du mir einen Sack zum Mahlen?",
+    "en": "My mill stands still and the grain is still in the sack. Will you bring me a sack to grind?"
+   },
+   "dank": {
+    "de": "Hihi, das mahle ich heimlich in der Nacht. Danke dir!",
+    "en": "Hee-hee, I will grind that in secret tonight. Thank you!"
+   }
+  },
+  "gespraech": null
+ },
+ "iele": {
+  "name": {
+   "de": "Iele",
+   "en": "Iele"
+  },
+  "hintergrund": {
+   "de": "Rumänische Feenwesen, die nachts tanzen. Wer sie stört, wird bestraft; ihren Namen spricht man nicht aus.",
+   "en": "Romanian fairy beings who dance by night. Those who disturb them are punished; their name is not spoken."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Iele sind schöne weibliche Feenwesen aus der rumänischen Volkserzählung. Man nennt sie meist nur »die Anderen«, ihr wahrer Name gilt als geheim.",
+    "origin_and_history": "Woher der Glaube stammt, ist unbekannt. Der Gelehrte Dimitrie Cantemir beschrieb sie 1714 als »Nymphen der Luft«. Das Wort »iele« klingt wie das rumänische »sie« in der weiblichen Mehrzahl, also fast wie »die Fremden dort«.",
+    "stories_and_traits": "Es heißt, sie tanzen nachts im Mondlicht an Quellen, Wegkreuzungen und abgelegenen Orten. Ihr Gesang und ihr Tanz verzaubern. Sie sind nicht nur böse, sondern rächen sich, wenn man sie beleidigt, ihren Tanz nachmacht oder ihren Platz stört. Wo sie getanzt haben, soll das Gras verfärbt nachwachsen. Schutz boten Knoblauch und Beifuß am Körper; auch der Tanz der Căluș-Tänzer gilt in der Überlieferung als wichtiges Mittel.",
+    "today": "Der Glaube an die Iele und der Căluș-Tanz leben in Rumänien weiter. Die Iele tauchen auch in Fernsehsendungen über geheimnisvolle Orte auf.",
+    "think_about_it": "Warum spricht man vom Gefährlichen oft nur mit Umschreibungen statt mit dem echten Namen?"
+   },
+   "en": {
+    "summary": "The iele are beautiful female fairy beings from Romanian folklore. They are usually called just 'the Others'; their true name is held secret.",
+    "origin_and_history": "Where the belief comes from is unknown. The scholar Dimitrie Cantemir described them in 1714 as 'nymphs of the air'. The word 'iele' sounds like the Romanian 'they' in the feminine plural, almost 'those women over there'.",
+    "stories_and_traits": "They are said to dance at night in the moonlight at springs, crossroads and remote places. Their singing and dance enchant people. They are not only evil, but take revenge if insulted, copied in their dance or disturbed on their ground. Where they danced, the grass is said to grow back discoloured. Garlic and mugwort worn on the body protected people; the dance of the Căluș dancers is also said in tradition to be an important remedy.",
+    "today": "The belief in the iele and the Căluș dance live on in Romania. The iele also show up in TV shows about mysterious places.",
+    "think_about_it": "Why do we often speak of dangerous things only in roundabout ways instead of with their real name?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Iele"
+  ],
+  "korrekturen": "Begegnung duel -> riddle: Der Glaube an die Iele ist in Rumänien lebendiger Volksglaube, und der Căluș-Tanz ist eine lebende Tradition. Entwurf »curse trespassers« ist zu eng: die Seite sagt, sie rächen sich bei Kränkung (Tanz verweigern/nachahmen, Ort stören). Căluș als Schutz steht auf der Seite, die selbst fehlende Belege anmahnt; daher als »gilt in der Überlieferung« formuliert.",
+  "fsk": 12,
+  "fsk_grund": "Tanz bis zur Erschöpfung/Tod nur angedeutet; Rache der Feen.",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie nennt man die Iele meist, statt ihren wahren Namen auszusprechen?",
+     "en": "What are the iele usually called instead of using their true name?"
+    },
+    "antworten": {
+     "de": [
+      "Die Anderen",
+      "Die Weißen",
+      "Die Stillen"
+     ],
+     "en": [
+      "The Others",
+      "The White Ones",
+      "The Silent Ones"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was soll zum Schutz vor den Iele getragen werden?",
+     "en": "What was worn for protection against the iele?"
+    },
+    "antworten": {
+     "de": [
+      "Knoblauch und Beifuß",
+      "Rosen und Klee",
+      "Eichenlaub und Salz"
+     ],
+     "en": [
+      "Garlic and mugwort",
+      "Roses and clover",
+      "Oak leaves and salt"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Eine alte Frau sagt, wo im Moor das Gras gelb und fremd wächst, sollte man nachts nicht pfeifen.",
+   "en": "An old woman says where the grass grows yellow and strange out on the moor, you should not whistle at night."
+  },
+  "gruss": {
+   "de": "Tanz mit uns, Wanderer … aber sprich nicht unseren Namen aus.",
+   "en": "Dance with us, wanderer ... but do not speak our name."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe einen Rücken, aber keine Beine. Ich erzähle, ohne zu sprechen. Was bin ich?",
+    "en": "I have a spine but no legs. I tell stories without speaking. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Buch",
+     "Ein Pferd",
+     "Ein Stuhl"
+    ],
+    "en": [
+     "A book",
+     "A horse",
+     "A chair"
+    ]
+   },
+   "geloest": {
+    "de": "Gut erraten! Dafür lassen wir dich ziehen.",
+    "en": "Well guessed! For that we let you go your way."
+   },
+   "falsch": {
+    "de": "Falsch … dann dreh dich noch eine Runde mit uns.",
+    "en": "Wrong ... then spin one more round with us."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "witte-wieven": {
+  "name": {
+   "de": "Witte Wieven",
+   "en": "Witte Wieven"
+  },
+  "hintergrund": {
+   "de": "Weiße Frauen der Niederlande: Geister weiser Frauen, die als Nebel an Hügelgräbern erscheinen.",
+   "en": "White Women of the Low Countries: spirits of wise women who appear as mist at burial mounds."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Witte Wieven (»Weiße Frauen«) sind Geister aus der niederländischen und niedersächsischen Volkserzählung. Man nennt sie auch »weise Frauen«.",
+    "origin_and_history": "Die Sage soll bis in die Zeit vor dem Christentum zurückreichen und war in den Niederlanden, Belgien und Teilen Frankreichs bekannt. »Witte« wird oft als »weise« gedeutet, nicht nur als »weiß«, sicher ist das nicht. Manche Forscher denken, es waren einst geehrte Heilerinnen, deren Gräber zu Opferstätten wurden. Andere verbinden sie mit germanischen Schicksalsfrauen; das ist umstritten.",
+    "stories_and_traits": "Zu Lebzeiten sollen diese Frauen Krankheiten geheilt und die Zukunft gesehen haben. Nach ihrem Tod blieben ihre Geister bei den Hügelgräbern. Nebel über einem Grab galt als ihr Erscheinen, und Menschen brachten Gaben und baten um Hilfe. In frühen Geschichten sind sie auch Schelme, die Reisende necken. Später erklärte die Kirche sie zu Nebelgeistern, die man meiden sollte.",
+    "today": "Bei Eefde in den Niederlanden soll am Wittewievenbult an Heiligabend getanzt werden. Bei Barchem erzählt man von der Wittewijvenkuil, wo drei weiße Frauen gelebt haben sollen.",
+    "think_about_it": "Warum suchten Menschen früher Hilfe bei den Gräbern weiser Frauen?"
+   },
+   "en": {
+    "summary": "The Witte Wieven ('White Women') are spirits from Dutch and Low Saxon folklore. They are also called 'wise women'.",
+    "origin_and_history": "The legend is said to reach back to before Christianity and was known in the Netherlands, Belgium and parts of France. 'Witte' is often read as 'wise', not only 'white', but this is not certain. Some scholars think they were once honoured healers whose graves became places of offering. Others link them to Germanic fate women; this is disputed.",
+    "stories_and_traits": "In life these women were said to heal illnesses and foresee the future. After death their spirits stayed at the burial mounds. Mist over a grave was taken as their appearing, and people brought gifts and asked for help. Early tales also show them as pranksters who tease travellers. Later the Church recast them as mist ghosts to be avoided.",
+    "today": "Near Eefde in the Netherlands the Wittewievenbult is where they are said to dance on Christmas Eve. Near Barchem people tell of the Wittewijvenkuil, where three white women are said to have lived.",
+    "think_about_it": "Why did people once ask for help at the graves of wise women?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Witte_Wieven"
+  ],
+  "korrekturen": "Entwurf »elf-like beings who live in mists and bogs«: die Seite nennt Hügelgräber und Nebel, Moore stehen dort nicht. »Medieval clergy condemned belief« steht nicht direkt auf der Seite; sie sagt nur, die spätere christliche Lehre habe sie zu bösen Nebelgeistern umgedeutet (Abschnitt umstritten). Verbindung zu germanischen Disen/idisi ist umstritten, nur so gekennzeichnet. Gegenüber dem Entwurf »region france_low_countries«: eher Niederlande, Belgien, Nordfrankreich (Dames Blanches). Kein Fall (b): Die Wesen gehen auf mögliche reale Heilerinnen zurück, werden aber nur als Sage behandelt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wo soll sich der Geist einer Witte Wieve oft aufhalten?",
+     "en": "Where do the spirits of the Witte Wieven often stay?"
+    },
+    "antworten": {
+     "de": [
+      "Bei Hügelgräbern",
+      "In hohlen Eichen",
+      "In Wassermühlen"
+     ],
+     "en": [
+      "At burial mounds",
+      "In hollow oaks",
+      "In watermills"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was galt als Zeichen, dass eine Witte Wieve erschien?",
+     "en": "What was taken as a sign that a Witte Wieve appeared?"
+    },
+    "antworten": {
+     "de": [
+      "Nebel über einem Grab",
+      "Ein roter Mond",
+      "Läutende Glocken"
+     ],
+     "en": [
+      "Mist over a grave",
+      "A red moon",
+      "Ringing bells"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Schäfer erzählt, bei Nebel über dem alten Hügel habe er einmal leise eine Frauenstimme summen hören.",
+   "en": "A shepherd says that once, in mist over the old mound, he heard a woman's voice humming softly."
+  },
+  "gruss": {
+   "de": "Komm näher, Wanderer. Der Nebel ist kalt, und manche Wunden heilen nicht von selbst.",
+   "en": "Come closer, wanderer. The mist is cold, and some ills do not heal on their own."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "kraeuter",
+   "bitte": {
+    "de": "Ich kenne die alte Heilkunst, doch mein Kräuterbündel ist aufgebraucht. Hast du Heilkräuter für mich?",
+    "en": "I know the old healing arts, but my bundle of herbs has run out. Do you have healing herbs for me?"
+   },
+   "dank": {
+    "de": "Danke. Wer mir hilft, dem helfe auch ich, solange der Nebel steht.",
+    "en": "Thank you. Whoever helps me, I will help too, as long as the mist stands."
+   }
+  },
+  "gespraech": null
+ },
+ "meluz-na": {
+  "name": {
+   "de": "Meluzína",
+   "en": "Meluzína"
+  },
+  "hintergrund": {
+   "de": "Ein tschechischer Windgeist, dessen Klagen im Winter zu hören sei. Der Name erinnert an die Fee Melusine.",
+   "en": "A Czech wind spirit whose wail is said to be heard in winter. Her name recalls the fairy Melusine."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Meluzína ist in Böhmen ein weibliches Wesen, das man mit dem Heulen des Windes verbindet. Der Name erinnert an die Fee Melusine aus der französischen Sage.",
+    "origin_and_history": "Die berühmteste Fassung der Melusine-Geschichte schrieb Jean d'Arras 1393 auf. Zum böhmischen Windgeist fand ich keine verlässliche Seite; belegt ist hier nur die Melusine-Sage. Dass man ihr Klagen im Winterwind hört, wird tschechisch erzählt, ließ sich aber hier nicht richtig belegen.",
+    "stories_and_traits": "In der Melusine-Sage ist die Fee zum Teil eine Schlange, jeden Samstag ab der Hüfte abwärts. Als ihr Mann sie so sieht, verlässt sie ihn mit einem lauten Klagen. In der Erzählung soll sie auch klagen, wenn jemand aus ihrer Familie stirbt.",
+    "today": "In Tschechien erinnert man sich an Meluzína vor allem, wenn der Wind im Schornstein heult. Sie ist heute meist eine Gestalt aus Kinderliedern und Erzählungen.",
+    "think_about_it": "Warum gibt man unheimlichen Geräuschen wie dem Wind gern eine Stimme und einen Namen?"
+   },
+   "en": {
+    "summary": "Meluzína is a female figure in Bohemia linked with the howling of the wind. Her name recalls the fairy Melusine of French legend.",
+    "origin_and_history": "The best-known version of the Melusine story was written down by Jean d'Arras in 1393. I found no reliable page on the Bohemian wind spirit itself; only the Melusine legend is documented here. That her wail is heard in the winter wind is told in Czech lands, but I could not properly confirm it.",
+    "stories_and_traits": "In the Melusine legend the fairy is partly a serpent below the waist every Saturday. When her husband sees her like that, she leaves with a loud cry of lament. In the tale she also laments when someone in her family dies.",
+    "today": "In Czech lands people think of Meluzína mostly when the wind howls in the chimney. She is mostly a figure of children's songs and stories today.",
+    "think_about_it": "Why do we like to give strange noises like the wind a voice and a name?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Melusine"
+  ],
+  "korrekturen": "Die englische Wikipedia-Seite »Meluzína« betrifft einen Berg im Erzgebirge, nicht den Windgeist. Der Windgeist selbst wurde in keiner gelesenen Quelle belegt (nur eine Suche deutete einen Zusammenhang mit Melusine, Schornstein-Heulen und einem Kinderlied an, das wurde nicht selbst gelesen). Die Texte sind deshalb vorsichtig (»es heißt«) formuliert. Belegt ist nur die Melusine-Sage (Jean d'Arras 1393, Schlange am Samstag, Klagen). Bitte tschechische Volkskunde prüfen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer schrieb 1393 die berühmteste Fassung der Melusine-Sage auf?",
+     "en": "Who wrote down the best-known version of the Melusine legend in 1393?"
+    },
+    "antworten": {
+     "de": [
+      "Jean d'Arras",
+      "Jacob Grimm",
+      "Dimitrie Cantemir"
+     ],
+     "en": [
+      "Jean d'Arras",
+      "Jacob Grimm",
+      "Dimitrie Cantemir"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was geschieht mit Melusine jeden Samstag?",
+     "en": "What happens to Melusine every Saturday?"
+    },
+    "antworten": {
+     "de": [
+      "Sie wird ab der Hüfte zur Schlange",
+      "Sie wird zu Stein",
+      "Sie verschwindet im Nebel"
+     ],
+     "en": [
+      "She becomes a serpent below the waist",
+      "She turns to stone",
+      "She vanishes in the mist"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Hirte erzählt, an Winterabenden heule es im Schornstein, als weine dort jemand leise.",
+   "en": "A shepherd says that on winter evenings it howls in the chimney as if someone were crying softly."
+  },
+  "gruss": {
+   "de": "Huu … hörst du mich? Ich komme, wohin der Wind mich trägt.",
+   "en": "Whooo ... can you hear me? I go wherever the wind carries me."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich pfeife durch jede Ritze, habe aber keinen Mund. Ich fege Blätter fort, habe aber keinen Besen. Was bin ich?",
+    "en": "I whistle through every crack but have no mouth. I sweep leaves away but have no broom. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Der Wind",
+     "Ein Vogel",
+     "Ein Uhu"
+    ],
+    "en": [
+     "The wind",
+     "A bird",
+     "An owl"
+    ]
+   },
+   "geloest": {
+    "de": "Huuu, richtig! Du hast gut zugehört.",
+    "en": "Whooo, right! You listened well."
+   },
+   "falsch": {
+    "de": "Huuu, nein … vielleicht hörst du beim nächsten Mal genauer hin.",
+    "en": "Whooo, no ... maybe you will listen more closely next time."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "hydra": {
+  "name": {
+   "de": "Hydra",
+   "en": "Hydra"
+  },
+  "hintergrund": {
+   "de": "Die vielköpfige Wasserschlange von Lerna. Wird ein Kopf abgeschlagen, wachsen neue nach.",
+   "en": "The many-headed water serpent of Lerna. When a head is cut off, new ones grow."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Lernäische Hydra ist eine vielköpfige Schlange aus der griechischen und römischen Sage. Sie lebte im See von Lerna.",
+    "origin_and_history": "Die älteste Erzählung steht in Hesiods »Theogonie«; dort sind Typhon und Echidna ihre Eltern. Die frühesten Bilder sind Bronzenadeln aus der Zeit um 700 v. Chr. Lerna war ein heiliger Ort, älter als das mykenische Argos, und galt als Eingang zur Unterwelt.",
+    "stories_and_traits": "Wie viele Köpfe sie hatte, sagen die Dichter verschieden: bei Alkaios neun, bei Simonides fünfzig. Später kam dazu, dass für jeden abgeschlagenen Kopf zwei nachwachsen. Herakles sollte sie als zweite Aufgabe besiegen. Sein Neffe Iolaos brannte die Halsstümpfe mit Feuer aus, damit nichts nachwuchs. Der eine unsterbliche Kopf wurde unter einem Felsen begraben.",
+    "today": "Die Hydra ist auch ein Sternbild. Der Ausdruck, man schlage der Hydra einen Kopf ab, steht für eine Aufgabe, die immer größer wird.",
+    "think_about_it": "Welches heutige Problem wird größer, wenn man es nur an einer Stelle bekämpft?"
+   },
+   "en": {
+    "summary": "The Lernaean Hydra is a many-headed serpent from Greek and Roman myth. She lived in the lake of Lerna.",
+    "origin_and_history": "The oldest account is in Hesiod's 'Theogony', where Typhon and Echidna are her parents. The earliest images are bronze brooches from about 700 BC. Lerna was a sacred place, older than Mycenaean Argos, and was thought to be an entrance to the Underworld.",
+    "stories_and_traits": "Poets disagree about how many heads she had: nine in Alcaeus, fifty in Simonides. Later it was added that for every head cut off, two grow back. Heracles was to defeat her as his second labour. His nephew Iolaus burned the neck stumps with fire so nothing could grow back. The one immortal head was buried under a rock.",
+    "today": "The Hydra is also a constellation. The phrase 'cutting off a hydra' stands for a task that keeps growing.",
+    "think_about_it": "Which problem today gets bigger if you only fight it in one place?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Lernaean_Hydra"
+  ],
+  "korrekturen": "Entwurf »Lerna's marshy springs were drained« ist auf der gelesenen Seite nicht belegt und wurde weggelassen; stattdessen: Quelle der Amymone, heiliger Ort, Eingang zur Unterwelt. Das Nachwachsen von zwei Köpfen kam erst später (ab Euripides). Kopfzahl schwankt je nach Dichter. Nur die Zuordnung der Eltern (Typhon/Echidna) ist bei Hesiod bezeugt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer half Herakles, die Hydra zu besiegen?",
+     "en": "Who helped Heracles defeat the Hydra?"
+    },
+    "antworten": {
+     "de": [
+      "Sein Neffe Iolaos",
+      "Sein Bruder Theseus",
+      "Der Gott Hermes"
+     ],
+     "en": [
+      "His nephew Iolaus",
+      "His brother Theseus",
+      "The god Hermes"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welche Eltern nennt Hesiod für die Hydra?",
+     "en": "Which parents does Hesiod name for the Hydra?"
+    },
+    "antworten": {
+     "de": [
+      "Typhon und Echidna",
+      "Poseidon und Medusa",
+      "Kronos und Rhea"
+     ],
+     "en": [
+      "Typhon and Echidna",
+      "Poseidon and Medusa",
+      "Cronus and Rhea"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Fischer erzählt, in einer Moorhöhle zische es manchmal, als würden viele Münder gleichzeitig atmen.",
+   "en": "A fisherman says that in a cave in the marsh there is sometimes a hissing as if many mouths were breathing at once."
+  },
+  "gruss": {
+   "de": "Sssschlag nur zu … für jeden Kopf, den du nimmst, sssind es bald zwei.",
+   "en": "Sssstrike if you like ... for every head you take, there will soon be two."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "banshee": {
+  "name": {
+   "de": "Banshee",
+   "en": "Banshee"
+  },
+  "hintergrund": {
+   "de": "Die Frau der Feenhügel. Ihr Klagen kündigt einen Todesfall an; sie warnt, statt zu töten.",
+   "en": "The woman of the fairy mounds. Her keening foretells a death; she warns rather than kills."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Banshee ist ein weiblicher Geist der irischen Volkserzählung, dessen Klagen ankündigt, dass jemand in einer Familie bald sterben wird. Sie verursacht den Tod nicht, sie trauert im Voraus.",
+    "origin_and_history": "Ihr Name kommt vom altirischen »ben síde«, »Frau des Feenhügels«. Die síde sind die alten Hügel in der irischen Landschaft. Berichte über solche Totenboten reichen bis etwa 1380 zurück. Eine Deutung vermutet auch den dumpfen Ruf der Rohrdommel.",
+    "stories_and_traits": "Wie sie aussieht, wird verschieden erzählt: oft mit langem, wehendem Haar, grauem Mantel über grünem Kleid und vom Weinen roten Augen. Sie gilt als klein, mal alt, mal jung. Traditionell klagt sie nur um alte irische Familien, deren Namen oft mit Ó oder Mac beginnen. Mehrere Banshees zugleich künden den Tod eines großen oder heiligen Menschen an.",
+    "today": "In Filmen und Spielen ist sie oft ein Monster mit einem gefährlichen Schrei. Die ältere Gestalt ist eher eine Trauernde.",
+    "think_about_it": "Warum finden manche Menschen Trost darin, dass schon jemand um ihre Familie trauert?"
+   },
+   "en": {
+    "summary": "The banshee is a female spirit of Irish folklore whose crying announces that someone in a family will soon die. She does not cause the death; she mourns it in advance.",
+    "origin_and_history": "Her name comes from Old Irish 'ben síde', 'woman of the fairy mound'. The síde are the old mounds in the Irish landscape. Accounts of such death messengers go back to about 1380. One theory also suggests the booming call of the bittern.",
+    "stories_and_traits": "Her looks are told in different ways: often with long streaming hair, a grey cloak over a green dress and eyes red from weeping. She is said to be short, sometimes old, sometimes young. Traditionally she keens only for old Irish families, whose names often begin with Ó or Mac. Several banshees together foretell the death of a great or holy person.",
+    "today": "In films and games she is often a monster with a dangerous scream. The older figure is closer to a mourner.",
+    "think_about_it": "Why might some people find comfort in the idea that someone is already grieving for their family?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Banshee"
+  ],
+  "korrekturen": "Der vorhandene englische Wiki-Text stimmte weitgehend. Ergänzt/geändert: »bean sí« → altirisch »ben síde«, Rohrdommel-Deutung, Aussehen nach der gelesenen Seite, Familienbezug (ur-irisch, Ó/Mac).",
+  "fsk": 12,
+  "fsk_grund": "Thema Tod und Trauer (nur angedeutet).",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet der Name Banshee?",
+     "en": "What does the name banshee mean?"
+    },
+    "antworten": {
+     "de": [
+      "Frau des Feenhügels",
+      "Weiße Frau",
+      "Frau der Nacht"
+     ],
+     "en": [
+      "Woman of the fairy mound",
+      "White woman",
+      "Woman of the night"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Um welche Familien klagt die Banshee traditionell?",
+     "en": "For which families does the banshee traditionally keen?"
+    },
+    "antworten": {
+     "de": [
+      "Alte irische Familien",
+      "Fischerfamilien",
+      "Königsfamilien"
+     ],
+     "en": [
+      "Old Irish families",
+      "Fishing families",
+      "Royal families"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Eine Frau am Torfstich erzählt, in der Nacht vor dem Todesfall bei den Nachbarn habe sie ein leises Klagen gehört.",
+   "en": "A woman at the peat bog says that the night before a death next door she heard a soft keening."
+  },
+  "gruss": {
+   "de": "Ich weine nicht um dich, Wanderer. Aber löse mir ein Rätsel, dann sage ich dir, wer es ist.",
+   "en": "I do not weep for you, wanderer. But solve a riddle for me, and I will tell you for whom."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was wird zerbrochen, sobald man es ausspricht?",
+    "en": "What gets broken as soon as you speak it?"
+   },
+   "antworten": {
+    "de": [
+     "Das Schweigen",
+     "Ein Versprechen",
+     "Ein Spiegel"
+    ],
+    "en": [
+     "Silence",
+     "A promise",
+     "A mirror"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, still ist es oft am besten. Du hast mir gut zugehört.",
+    "en": "Yes, silence is often best. You listened to me well."
+   },
+   "falsch": {
+    "de": "Nein … dann bleibt dir nur, still zuzuhören.",
+    "en": "No ... then all that is left is to listen in silence."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "cat-s-th": {
+  "name": {
+   "de": "Cat Sìth",
+   "en": "Cat Sìth"
+  },
+  "hintergrund": {
+   "de": "Eine große schwarze Katze mit weißem Brustfleck: Fee oder verwandelte Hexe, heißt es.",
+   "en": "A large black cat with a white chest spot: a fairy or a transformed witch, it is said."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Cat Sìth ist eine Feenkatze aus der Volkserzählung Schottlands und Irlands, vor allem der Highlands. Manche sagten auch, er sei eine Hexe, die neunmal die Katzengestalt annehmen kann.",
+    "origin_and_history": "Sein Name heißt etwa »Feenkatze«. Er wurde vielleicht durch die schottische Wildkatze oder die Kellas-Katze angeregt. Eine sichere Herkunft nennt die gelesene Seite nicht.",
+    "stories_and_traits": "Er ist ganz schwarz bis auf einen weißen Fleck auf der Brust und etwa so groß wie ein Hund. Um Samhain stellte man ihm eine Untertasse Milch hin, das sollte Glück bringen. Vergaß man sie, soll er die Kühe trockenlegen. Bei Totenwachen glaubte man, er könne die Seele eines Verstorbenen stehlen, deshalb hielt man eine Wache mit Musik und Spielen.",
+    "today": "Heute ist er vor allem in Fantasy und Spielen bekannt. Auch eine Figur in einem Videospiel trägt seinen Namen, das ist aber eine Erfindung.",
+    "think_about_it": "Warum trauen Menschen schwarzen Katzen seit jeher ein Geheimnis zu?"
+   },
+   "en": {
+    "summary": "The Cat Sìth is a fairy cat from the folklore of Scotland and Ireland, mostly the Highlands. Some also said he was a witch who can take cat shape nine times.",
+    "origin_and_history": "His name means roughly 'fairy cat'. He may have been inspired by the Scottish wildcat or the Kellas cat. The page I read gives no certain origin.",
+    "stories_and_traits": "He is all black except for a white spot on the chest and about the size of a dog. Around Samhain a saucer of milk was left out for him, which was said to bring luck. If it was forgotten, he was said to dry up the cows. At wakes people believed he could steal the soul of the dead, so a vigil with music and games was held.",
+    "today": "Today he is mostly known from fantasy and games. A character in a video game shares his name, but that is an invention.",
+    "think_about_it": "Why have people always credited black cats with some kind of secret?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Cat-s%C3%ACth"
+  ],
+  "korrekturen": "Entwurf stimmte weitgehend. Ergänzt: Milch an Samhain, Totenwache (Fèill Fhadalach), Hexe-Deutung. Der Name Cait Sith in einem Videospiel ist eine Anspielung auf das Wesen, aber das Wesen selbst ist reiner Volksglaube; das Wesen ist keine Figur eines geschützten Werks.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was stellte man dem Cat Sìth um Samhain hin?",
+     "en": "What was left out for the Cat Sìth around Samhain?"
+    },
+    "antworten": {
+     "de": [
+      "Eine Untertasse Milch",
+      "Ein Stück Brot",
+      "Eine Kerze"
+     ],
+     "en": [
+      "A saucer of milk",
+      "A piece of bread",
+      "A candle"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie sieht der Cat Sìth aus?",
+     "en": "What does the Cat Sìth look like?"
+    },
+    "antworten": {
+     "de": [
+      "Schwarz mit weißem Brustfleck",
+      "Grau mit grünen Augen",
+      "Weiß mit schwarzer Schwanzspitze"
+     ],
+     "en": [
+      "Black with a white chest spot",
+      "Grey with green eyes",
+      "White with a black tail tip"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Eine Frau erzählt, an Samhain habe eine große schwarze Katze neben dem Milchtopf gesessen und sie genau angesehen.",
+   "en": "A woman says that at Samhain a big black cat sat by the milk pail and watched her closely."
+  },
+  "gruss": {
+   "de": "Miau … Hast du Milch für mich? Ich habe sehr, sehr großen Durst.",
+   "en": "Meow ... have you any milk for me? I am very, very thirsty."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr davon da ist, desto weniger sieht man. Was ist das?",
+    "en": "The more of it there is, the less you can see. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Dunkelheit",
+     "Nebel aus Wasser",
+     "Staub"
+    ],
+    "en": [
+     "Darkness",
+     "Water mist",
+     "Dust"
+    ]
+   },
+   "geloest": {
+    "de": "Schnurr! Das hast du fein gemerkt.",
+    "en": "Purr! You worked that out nicely."
+   },
+   "falsch": {
+    "de": "Fffft! Nicht ganz … aber ich bin gnädig.",
+    "en": "Hsss! Not quite ... but I am merciful."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "milch",
+   "bitte": {
+    "de": "Ich habe einen weiten Weg hinter mir. Hast du eine Kanne Milch für mich?",
+    "en": "I have come a long way. Have you a jug of milk for me?"
+   },
+   "dank": {
+    "de": "Schnurr. Dafür behalte ich dich im Blick – im Guten.",
+    "en": "Purr. In return I will keep an eye on you – a friendly one."
+   }
+  },
+  "gespraech": null
+ },
+ "c-s-th": {
+  "name": {
+   "de": "Cù Sìth",
+   "en": "Cù Sìth"
+  },
+  "hintergrund": {
+   "de": "Ein riesiger grüner Feenhund. Sein Bellen hört man dreimal, als Vorzeichen.",
+   "en": "A huge green fairy hound. Its bark is heard three times, as an omen."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Cù Sìth ist ein Feenhund aus der schottischen und irischen Volkserzählung. Er soll in Felsspalten der Highlands hausen.",
+    "origin_and_history": "Er ähnelt den Cŵn Annwn aus Wales. Aufgeschrieben wurden die Geschichten über ihn vor allem von Sammlern der Volkskunde. Ein bestimmtes Alter der Sage nennt die gelesene Seite nicht.",
+    "stories_and_traits": "Sein zottiges Fell ist dunkelgrün, die Pfoten sind gelblicher, und er ist etwa so groß wie eine kleine Kuh. Er jagt lautlos, nur selten bellt er dreimal, nie öfter. Man hört es meilenweit. Wer es hört, sollte vor dem dritten Bellen in Sicherheit sein, sonst erschrickt er zu Tode. Wenn er nicht jagt, ist er der Wachhund der Feen.",
+    "today": "Heute taucht er in Fantasyromanen auf, etwa in Ivory MacIntyres »Chalice«-Trilogie.",
+    "think_about_it": "Warum glaubten Menschen, dass ein Bellen etwas ankündigen kann?"
+   },
+   "en": {
+    "summary": "The Cù Sìth is a fairy hound from Scottish and Irish folklore. It is said to live in rock clefts in the Highlands.",
+    "origin_and_history": "It resembles the Welsh Cŵn Annwn. The tales about it were written down mostly by folklore collectors. The page I read gives no particular age for the legend.",
+    "stories_and_traits": "Its shaggy coat is dark green, its paws more yellowish, and it is about the size of a small cow. It hunts silently and only rarely barks three times, never more. It can be heard for miles. Whoever hears it should be safe before the third bark, or be overcome with fright. When not hunting, it is the fairies' watchdog.",
+    "today": "Today it appears in fantasy novels, for example in Ivory MacIntyre's 'Chalice' trilogy.",
+    "think_about_it": "Why did people believe a bark could announce something?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Cu_sidhe"
+  ],
+  "korrekturen": "Entwurf stimmte. »Bellen dreimal als Vorzeichen« bestätigt. Ergänzt: Größe, Farbe, Tod aus Schreck wurde nur als »erschrickt zu Tode« angedeutet. Entwurf »parallels spectral dogs«: die Seite nennt als Ähnlichkeit nur die walisischen Cŵn Annwn.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie oft bellt der Cù Sìth, wenn er bellt?",
+     "en": "How often does the Cù Sìth bark when it does bark?"
+    },
+    "antworten": {
+     "de": [
+      "Dreimal",
+      "Zweimal",
+      "Siebenmal"
+     ],
+     "en": [
+      "Three times",
+      "Twice",
+      "Seven times"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welche Farbe hat sein Fell?",
+     "en": "What colour is its coat?"
+    },
+    "antworten": {
+     "de": [
+      "Dunkelgrün",
+      "Silbergrau",
+      "Feuerrot"
+     ],
+     "en": [
+      "Dark green",
+      "Silver grey",
+      "Fire red"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Hirte erzählt, nachts habe es dreimal in den Bergen gebellt, aber keiner seiner Hunde habe geantwortet.",
+   "en": "A shepherd says that at night something barked three times in the hills, but none of his dogs answered."
+  },
+  "gruss": {
+   "de": "Wuff. Kein weiterer Laut, Wanderer. Löse mein Rätsel, dann lasse ich dich in Ruhe.",
+   "en": "Woof. Not another sound, wanderer. Solve my riddle and I will leave you in peace."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was gehört dir, aber andere benutzen es öfter als du?",
+    "en": "What belongs to you, but others use it more often than you do?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Name",
+     "Dein Hut",
+     "Dein Stock"
+    ],
+    "en": [
+     "Your name",
+     "Your hat",
+     "Your stick"
+    ]
+   },
+   "geloest": {
+    "de": "Wuff! Gut gedacht. Du darfst weiterziehen.",
+    "en": "Woof! Well thought. You may go on."
+   },
+   "falsch": {
+    "de": "Grr. Das war nichts … aber ich bin müde vom Bellen.",
+    "en": "Grr. That was nothing ... but I am tired of barking."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "pwca": {
+  "name": {
+   "de": "Pwca",
+   "en": "Pwca"
+  },
+  "hintergrund": {
+   "de": "Der walisische Verwandte der Púca: ein Gestaltwandler, der Wanderer narrt.",
+   "en": "The Welsh relative of the púca: a shape-shifter who tricks travellers."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Pwca ist ein walisischer Gestaltwandler, der als Verwandter der irischen Púca gilt. Er ist mal Schelm, mal Helfer.",
+    "origin_and_history": "Der Name ist mit dem englischen »puck« und der irischen Púca verwandt; ähnliche Wesen kennt man im kornischen und im nordischen Raum. Shakespeares »Puck« in »Ein Sommernachtstraum« wird als eine Version dieses Wesens gesehen.",
+    "stories_and_traits": "Er kann sich in ein dunkles Pferd, eine Ziege, eine Katze, einen Hund oder einen Hasen verwandeln und sprechen. Er lockt Reisende zu einem wilden Ritt und setzt sie dort ab, wo sie begonnen haben. In einer Geschichte der Púca mahlt er heimlich das Korn eines Bauern, bis dessen Sohn ihm Kleidung schenkt und er verschwindet. Scharfe Sporen aus Eisen sollen vor ihm schützen.",
+    "today": "Heute taucht er in Fantasybüchern und Spielen auf. Auch der Puck bei Shakespeare lebt in Schultheatern weiter.",
+    "think_about_it": "Warum lieben wir Geschichten von Wesen, die einen Streich spielen und dabei trotzdem helfen?"
+   },
+   "en": {
+    "summary": "The pwca is a Welsh shape-shifter regarded as a relative of the Irish púca. Sometimes he is a trickster, sometimes a helper.",
+    "origin_and_history": "The name is related to English 'puck' and the Irish púca; similar beings are known in Cornwall and the Nordic region. Shakespeare's 'Puck' in 'A Midsummer Night's Dream' is seen as a version of this being.",
+    "stories_and_traits": "He can turn into a dark horse, a goat, a cat, a dog or a hare, and can speak. He lures travellers on a wild ride and sets them down where they started. In one tale of the púca he grinds a farmer's grain in secret until the farmer's son gives him clothes and he vanishes. Sharp iron spurs are said to protect against him.",
+    "today": "Today he appears in fantasy books and games. Shakespeare's Puck also lives on in school plays.",
+    "think_about_it": "Why do we love stories of beings who play tricks and still help?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Pwca"
+  ],
+  "korrekturen": "Die englische Seite »Pwca« führt auf die Púca-Seite; speziell walisische Überlieferungen wurden dort nicht ausführlich gelesen. Texte stützen sich daher auf die Púca/Pwca-Seite (Gestalten, wilder Ritt, Mahlen, Puck). Der Entwurf »leads travelers astray« wurde zum »wilden Ritt, der am Ausgangsort endet« präzisiert. Hinweis: Wer ihm Kleidung schenkt, vertreibt ihn; deshalb keine Kleidung als Hilfe-Gegenstand.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wo setzt der Pwca Reisende nach dem wilden Ritt ab?",
+     "en": "Where does the pwca set travellers down after the wild ride?"
+    },
+    "antworten": {
+     "de": [
+      "Dort, wo sie begonnen haben",
+      "Auf einem Berggipfel",
+      "Am Ufer eines Sees"
+     ],
+     "en": [
+      "Where they started",
+      "On a mountain top",
+      "On a lake shore"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wen aus einem berühmten Theaterstück sieht man als Version des Pwca?",
+     "en": "Who from a famous play is seen as a version of the pwca?"
+    },
+    "antworten": {
+     "de": [
+      "Puck aus dem »Sommernachtstraum«",
+      "Hamlet",
+      "Romeo"
+     ],
+     "en": [
+      "Puck from 'A Midsummer Night's Dream'",
+      "Hamlet",
+      "Romeo"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Reisender erzählt, er sei nach einem langen Ritt im Dunkeln wieder an derselben Stelle abgesetzt worden.",
+   "en": "A traveller says that after a long ride in the dark he was set down again in exactly the same spot."
+  },
+  "gruss": {
+   "de": "Hihi, nicht schon wieder hier, Wanderer? Ich glaube, wir sind im Kreis geritten.",
+   "en": "Hee-hee, not here again, wanderer? I think we rode in circles."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was kann man brechen, ohne es zu berühren?",
+    "en": "What can you break without touching it?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Versprechen",
+     "Ein Glas",
+     "Ein Ei"
+    ],
+    "en": [
+     "A promise",
+     "A glass",
+     "An egg"
+    ]
+   },
+   "geloest": {
+    "de": "Hihi, richtig! Diesmal reiten wir nicht im Kreis.",
+    "en": "Hee-hee, right! This time we will not ride in circles."
+   },
+   "falsch": {
+    "de": "Hihi, falsch! Dann reiten wir eben noch eine Runde.",
+    "en": "Hee-hee, wrong! Then we ride one more round."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "laterne",
+   "bitte": {
+    "de": "Ich habe mich im Nebel verlaufen. Hast du eine Laterne, die mir den Weg leuchtet?",
+    "en": "I have lost my way in the fog. Do you have a lantern to light my path?"
+   },
+   "dank": {
+    "de": "Hihi, nun finde ich zurück. Das hast du gut gemacht!",
+    "en": "Hee-hee, now I can find my way back. Well done!"
+   }
+  },
+  "gespraech": null
+ },
+ "pixie": {
+  "name": {
+   "de": "Piskies (Pixies)",
+   "en": "Piskies (Pixies)"
+  },
+  "hintergrund": {
+   "de": "Kleine, schelmische Wesen aus Cornwall und Devon. Wer den Mantel auf links dreht, bricht ihren Bann.",
+   "en": "Small, mischievous beings from Cornwall and Devon. Turn your coat inside out to break their spell."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Pixies sind kleine, verspielte Feenwesen aus Südwestengland, besonders aus Cornwall und Devon. Dort heißen sie auch »Piskies«.",
+    "origin_and_history": "Man verbindet sie mit den Hochmooren und mit uralten Steinstätten wie Steinkreisen und Hügelgräbern. Woher das Wort kommt, ist unklar: Vorgeschlagen wurde ein schwedisches Dialektwort für »kleine Fee«, andere denken an keltische Wurzeln. Der Glaube könnte älter sein als das Christentum.",
+    "stories_and_traits": "Meist sind sie harmlos, aber schelmisch, klein wie Kinder und tanzen nachts im Freien. Sie belohnen Freundlichkeit und strafen Nachlässigkeit. Wer sich in vertrauter Gegend verirrt, ist »pixy-led«, von ihnen in die Irre geführt; der Mantel auf links soll den Bann brechen. Außerdem verfitzen sie angeblich die Mähnen von Pferden.",
+    "today": "Heute stellt man sie mit spitzen Ohren, grüner Kleidung und spitzen Hüten dar. Schräge Augen sind erst im 19. Jahrhundert dazugekommen. In Ottery St Mary in Devon gibt es jeden Juni einen Pixie Day.",
+    "think_about_it": "Hast du dich schon einmal an einem bekannten Ort verirrt? Welche Geschichte könnte das erklären?"
+   },
+   "en": {
+    "summary": "Pixies are small, playful fairy folk of south-west England, especially Cornwall and Devon. There they are also called 'piskies'.",
+    "origin_and_history": "They are linked with the high moors and with ancient stone sites such as stone circles and burial mounds. Where the word comes from is unclear: a Swedish dialect word for 'small fairy' was suggested, others think of Celtic roots. The belief may be older than Christianity.",
+    "stories_and_traits": "They are mostly harmless but mischievous, small like children, and dance outdoors at night. They reward kindness and punish neglect. Someone who gets lost in familiar country is 'pixy-led', led astray by them; turning your coat inside out is said to break the spell. They are also said to tangle the manes of horses.",
+    "today": "Today they are shown with pointed ears, green clothes and pointed hats. Slanting eyes were only added in the 19th century. In Ottery St Mary in Devon a Pixie Day is held every June.",
+    "think_about_it": "Have you ever got lost in a place you knew? What story could explain it?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Pixie"
+  ],
+  "korrekturen": "Vorhandener Wiki-Entwurf stimmte weitgehend. Korrigiert: »ride ponies, help with housework« wurde durch die gelesene Seite nicht bestätigt (stattdessen Pferdemähnen verfitzen, belohnen/strafen); Pixie Day heißt in Ottery St Mary im Juni. Spitze Ohren/Hüte sind modern, schräge Augen viktorianisch.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie nennt man es, wenn Pixies einen in die Irre führen?",
+     "en": "What is it called when pixies lead someone astray?"
+    },
+    "antworten": {
+     "de": [
+      "Pixy-led",
+      "Moorgebunden",
+      "Piskie-bound"
+     ],
+     "en": [
+      "Pixy-led",
+      "Moor-bound",
+      "Piskie-bound"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was soll den Bann der Pixies brechen?",
+     "en": "What is said to break the pixies' spell?"
+    },
+    "antworten": {
+     "de": [
+      "Den Mantel auf links drehen",
+      "Dreimal rückwärts gehen",
+      "Eine Münze ins Wasser werfen"
+     ],
+     "en": [
+      "Turning your coat inside out",
+      "Walking backwards three times",
+      "Throwing a coin into water"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Eine Wanderin erzählt, sie habe sich im Moor an einer vertrauten Stelle verirrt, bis sie ihren Mantel umdrehte.",
+   "en": "A hiker says she got lost on the moor at a familiar spot until she turned her coat inside out."
+  },
+  "gruss": {
+   "de": "Hier lang, hier lang! Oder doch dort? Hihi!",
+   "en": "This way, this way! Or that way? Hee-hee!"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe Zähne, aber ich beiße nicht. Ich bringe Ordnung in dein Haar. Was bin ich?",
+    "en": "I have teeth but do not bite. I bring order to your hair. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Kamm",
+     "Eine Bürste",
+     "Eine Säge"
+    ],
+    "en": [
+     "A comb",
+     "A brush",
+     "A saw"
+    ]
+   },
+   "geloest": {
+    "de": "Hihi, richtig! Du bist fast so klug wie wir.",
+    "en": "Hee-hee, right! You are almost as clever as we are."
+   },
+   "falsch": {
+    "de": "Hihi, falsch! Dein Haar sieht aber auch ohne Kamm hübsch aus.",
+    "en": "Hee-hee, wrong! Your hair looks pretty without a comb too."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "will-o-the-wisp": {
+  "name": {
+   "de": "Irrlicht (Will-o'-the-wisp)",
+   "en": "Will-o'-the-wisp"
+  },
+  "hintergrund": {
+   "de": "Ein flackerndes Licht über Mooren, das Reisende in die Irre führt. Oft als Sumpfgas erklärt.",
+   "en": "A flickering light over marshes that leads travellers astray. Often explained by marsh gas."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Irrlicht (englisch »will-o'-the-wisp«) ist ein flackerndes Licht, das nachts über Mooren und Sümpfen gesehen wird.",
+    "origin_and_history": "Der lateinische Name »ignis fatuus« bedeutet »törichtes Feuer«. Im Deutschen heißt es Irrlicht, im Französischen »feu follet«, im Niederländischen »dwaallicht«; auch »Jack-o'-lantern« ist ein Name dafür. Viele Kulturen haben eigene Namen.",
+    "stories_and_traits": "Das Licht scheint zurückzuweichen, wenn man ihm folgt, und soll Wanderer in gefährliches Gelände locken. In Europa hieß es oft, es seien ungetaufte Kinder, anderswo zeigte es Schätze an. Meist erklärt man es heute mit Gasen aus faulenden Pflanzen (Phosphin, Methan), die schwach leuchten können. Weitere Ideen sind leuchtende Pilze oder Insekten; 2025 schlug eine Studie »Mikroblitze« zwischen Methanbläschen vor.",
+    "today": "Das Irrlicht kommt in Goethes Märchen und im Film »Merida« (»Brave«) vor. Ähnliche »Geisterlichter« gibt es als Marfa Lights in Texas oder Min-Min-Licht in Australien.",
+    "think_about_it": "Wie könntest du prüfen, ob wirklich Sumpfgas ein Licht erzeugt?"
+   },
+   "en": {
+    "summary": "A will-o'-the-wisp is a flickering light seen at night over bogs and marshes.",
+    "origin_and_history": "Its Latin name 'ignis fatuus' means 'foolish fire'. In German it is Irrlicht, in French 'feu follet', in Dutch 'dwaallicht'; 'jack-o'-lantern' is also a name for it. Many cultures have their own names.",
+    "stories_and_traits": "The light seems to retreat when followed and is said to lure travellers into dangerous ground. In Europe it was often said to be unbaptised children; elsewhere it marked treasure. Today it is mostly explained by gases from rotting plants (phosphine, methane) that can glow faintly. Other ideas are glowing fungi or insects; in 2025 a study proposed 'microlightning' between methane bubbles.",
+    "today": "The will-o'-the-wisp appears in Goethe's fairy tale and in the film 'Brave'. Similar 'ghost lights' are the Marfa lights in Texas or the Min Min light in Australia.",
+    "think_about_it": "How would you test whether marsh gas can really make a light?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Will-o%27-the-wisp"
+  ],
+  "korrekturen": "Der vorhandene Wiki-Text sagte, Sichtungen seien selten, weil Moore entwässert wurden; das steht auf der gelesenen Seite nicht und wurde weggelassen. Ergänzt: Namen, Volksglaube (ungetaufte Kinder, Schätze), Forschungsstand (Phosphin, Methan, Mikroblitze 2025). Kein Fall (a)/(b).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet der lateinische Name »ignis fatuus«?",
+     "en": "What does the Latin name 'ignis fatuus' mean?"
+    },
+    "antworten": {
+     "de": [
+      "Törichtes Feuer",
+      "Weißes Licht",
+      "Sumpfflamme"
+     ],
+     "en": [
+      "Foolish fire",
+      "White light",
+      "Marsh flame"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welche Gase werden heute meist als Erklärung genannt?",
+     "en": "Which gases are mostly named as an explanation today?"
+    },
+    "antworten": {
+     "de": [
+      "Phosphin und Methan",
+      "Sauerstoff und Helium",
+      "Wasserstoff und Neon"
+     ],
+     "en": [
+      "Phosphine and methane",
+      "Oxygen and helium",
+      "Hydrogen and neon"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Torfstecher erzählt, nachts sei ein Licht vor ihm im Moor davongetanzt, je näher er kam.",
+   "en": "A peat-cutter says that at night a light danced away from him over the moor the closer he got."
+  },
+  "gruss": {
+   "de": "Folge mir, folge mir … ich kenne den Weg. Wirklich!",
+   "en": "Follow me, follow me ... I know the way. Truly!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "bolotnik": {
+  "name": {
+   "de": "Bolotnik",
+   "en": "Bolotnik"
+  },
+  "hintergrund": {
+   "de": "Ein Sumpfgeist der slawischen Sage, der Wanderer ins Moor lockt. Er warnt vor Wegen abseits der Pfade.",
+   "en": "A swamp spirit from Slavic folklore who lures travellers into the bog. A warning against leaving the safe paths."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Bolotnik ist ein männlicher Sumpfgeist der slawischen Volkserzählung. Sein Name kommt von »boloto«, dem Wort für Sumpf.",
+    "origin_and_history": "Die Nordslawen hielten Sümpfe für gefährlich und unrein, Wohnorte böser Geister. Eine Rechtsschrift aus Nowgorod im 13. Jahrhundert erwähnt Opfer an Dämonen, Sümpfe und Brunnen. Die Volkssage macht den Bolotnik zu einem gefallenen Engel oder zu einem Geschöpf des Teufels.",
+    "stories_and_traits": "Er erscheint oft als alter Mann mit froschartigen Augen, grünem Bart und langem Haar, bedeckt mit Schlamm, Algen und Fischschuppen. Er lockt Menschen und Tiere zum Wasser, besonders wer nachts auf der Sopelka-Flöte spielt, und ahmt dazu Tierlaute nach. Er lässt blasse Lichter über dem Sumpf entstehen. Wird der Sumpf trockengelegt oder gefriert er, soll der Bolotnik sterben.",
+    "today": "Heute spielt kaum jemand noch die Sopelka. In Belarus erzählt man aber weiter von einem Bolotnik, der Wanderer in einen Scheinpalast lockt: Beim Aufwachen sitzen sie im Sumpf und halten Müll in der Hand.",
+    "think_about_it": "Warum war es für Menschen früher wichtig, Geschichten über gefährliche Orte weiterzuerzählen?"
+   },
+   "en": {
+    "summary": "The bolotnik is a male swamp spirit of Slavic folklore. His name comes from 'boloto', the word for swamp.",
+    "origin_and_history": "The northern Slavs held swamps to be dangerous and unclean, homes of evil spirits. A 13th-century legal text from Novgorod mentions sacrifices to demons, swamps and wells. Folk tales make the bolotnik a fallen angel or a creature of the Devil.",
+    "stories_and_traits": "He often appears as an old man with frog-like eyes, a green beard and long hair, covered in mud, algae and fish scales. He lures people and animals toward the water, especially anyone who plays the sopelka flute at night, and imitates animal sounds to do so. He makes pale lights over the swamp. If the swamp is drained or freezes, the bolotnik is said to die.",
+    "today": "Today hardly anyone plays the sopelka. But in Belarus people still tell of a bolotnik who lures travellers into an illusory palace: when they wake, they are sitting in the swamp holding rubbish.",
+    "think_about_it": "Why was it important for people long ago to keep telling stories about dangerous places?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Bolotnik"
+  ],
+  "korrekturen": "Entwurf »leads travelers into bogs« stimmt. Ergänzt: Aussehen, Sopelka-Flöte, Scheinpalast. Die Herleitung des Namens aus »boloto« (Sumpf) steht nicht ausdrücklich auf der gelesenen Seite, ist aber aus dem Wort selbst ersichtlich. Das Ziehen ins Wasser wird nur angedeutet, daher FSK 12 (Entwurf: null).",
+  "fsk": 12,
+  "fsk_grund": "Er zieht Menschen ins Wasser (Ertrinken nur angedeutet).",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie sieht der Bolotnik oft aus?",
+     "en": "What does the bolotnik often look like?"
+    },
+    "antworten": {
+     "de": [
+      "Alter Mann mit grünem Bart und froschartigen Augen",
+      "Weißer Hirsch mit goldenem Geweih",
+      "Junges Mädchen im roten Kleid"
+     ],
+     "en": [
+      "Old man with a green beard and frog-like eyes",
+      "White stag with golden antlers",
+      "Young girl in a red dress"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wer wird vom Bolotnik besonders gern gelockt?",
+     "en": "Whom does the bolotnik especially like to lure?"
+    },
+    "antworten": {
+     "de": [
+      "Wer nachts die Sopelka-Flöte spielt",
+      "Wer Honig bei sich trägt",
+      "Wer zu laut singt"
+     ],
+     "en": [
+      "Anyone who plays the sopelka flute at night",
+      "Anyone carrying honey",
+      "Anyone singing too loudly"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Torfstecher erzählt, nachts habe er im Sumpf Enten schnattern gehört, obwohl keine Enten zu sehen waren.",
+   "en": "A peat-cutter says that at night he heard ducks quacking in the swamp, though there were no ducks to see."
+  },
+  "gruss": {
+   "de": "Hierher, hierher … hier ist der Boden fest. Ganz bestimmt.",
+   "en": "This way, this way ... the ground is firm here. Quite certainly."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ }
+}

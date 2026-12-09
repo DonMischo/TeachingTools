@@ -27,14 +27,18 @@ DECKE = {"T": [562], "|": [761], "*": [482, 483], "D": [562], "O": [207, 208],
          "%": [181, 221], "x": [67, 107, 108, 109, 147, 149], "y": [67, 107, 108, 109, 147, 149], "l": [2, 3]}
 # Mauer »#«: Vorderseite, wo darunter keine Mauer liegt, sonst Mauerkrone (dunkle Mauersteine)
 MAUER_FRONT, MAUER_KRONE = 183, [181, 221]
+# Gebirgsfels »V« (nur in diesen Regionen; sonst Höhlenfels): Felsfläche, unten Felswand
+FELS_REGIONEN, FELS_FLAECHE, FELS_WAND = {"mountains"}, [532, 572], [608, 609]
 # Ab dieser Spalte dunkler Boden und Abdunklung (Alter Wald); Dickicht »D« noch dunkler
 DUNKEL_AB = {"forest": 30, "dark_forest": 0, "graveyard": 0}
 # Nebelschwaden bis zu dieser Spalte (Finsterwald: Nebelwald im Westen)
-NEBEL_BIS = {"dark_forest": 24, "graveyard": (21, 37)}
+NEBEL_BIS = {"dark_forest": 24, "graveyard": (21, 37), "moor": 26}
 # Feenlichter: so viele leuchtende Punkte (Mythischer Wald)
 LICHTER = {"mythic_forest": 70}
 # Nachtfärbung (Faktoren je Farbkanal)
 NACHT = {"graveyard": (0.78, 0.84, 1.0)}
+# Färbung ab Spalte: Faktoren je Kanal und Anteil Weiß (Heide bräunlich, Gipfel mit Schneeschimmer)
+FAERBUNG = {"moor": (25, (1.0, 1.0, 1.0), 0.0, ((205, 150, 120), 0.45)), "mountains": (26, (0.95, 0.98, 1.05), 0.18)}
 ABDUNKELN, DICKICHT = 0.8, 0.62
 # Objekte: Ausschnitt im Bogen (x, y, w, h in px) und Überstand in Feldern nach oben
 OBJEKTE = {
@@ -65,6 +69,17 @@ def kachel(bogen, nr, hoehle=None):
         bogen, nr = hoehle, nr - HB
     x, y = (nr % SPALTEN) * T, (nr // SPALTEN) * T
     return bogen.crop((x, y, x + T, y + T))
+
+
+def grau(k, anteil=0.65):
+    """Felsgrau statt Erdbraun, damit Fels sich von Wegen abhebt."""
+    px = k.load()
+    for y in range(k.height):
+        for x in range(k.width):
+            r, g, b, a = px[x, y]
+            l = (r * 30 + g * 59 + b * 11) // 100
+            px[x, y] = (int(r + (l - r) * anteil), int(g + (l - g) * anteil), int(b + (l * 1.08 - b) * anteil), a)
+    return k
 
 
 def abdunkeln(bild, karte, ab):
@@ -128,6 +143,12 @@ def main(region):
                 boden = BODEN["u"]
             if z == "l":  # Seerosen auf dem Teich
                 boden = BODEN["l"]
+            if z == "V" and region in FELS_REGIONEN:
+                unten = y + 1 < H and R[y + 1][x] == "V"
+                nr = rnd.choice(FELS_FLAECHE) if unten else FELS_WAND[x % 2]
+                bild.alpha_composite(kachel(bogen, BODEN["u"][0], hoehle), (x * T, y * T))
+                bild.alpha_composite(grau(kachel(bogen, nr)), (x * T, y * T))
+                continue
             if z == "#":
                 unten = y + 1 < H and R[y + 1][x] == "#"
                 bild.alpha_composite(kachel(bogen, rnd.choice(MAUER_KRONE) if unten else MAUER_FRONT), (x * T, y * T))
@@ -146,6 +167,17 @@ def main(region):
         (sx, sy, w, h), ueber, *quelle = OBJEKTE[o["art"]]
         b = bogen_von[quelle[0]] if quelle else bogen
         bild.alpha_composite(b.crop((sx, sy, sx + w, sy + h)), (o["x"] * T, (o["y"] - ueber) * T))
+    if region in FAERBUNG:
+        ab, f, weiss, *misch = FAERBUNG[region]
+        ton, anteil = misch[0] if misch else ((0, 0, 0), 0.0)  # Farbton nach Helligkeit einmischen
+        px = bild.load()
+        for y in range(bild.height):
+            for x in range((ab - 2) * T, bild.width):
+                w = min(1.0, (x - (ab - 2) * T) / (4 * T))  # weicher Übergang über vier Felder
+                r_, g_, b_, a_ = px[x, y]
+                l = (r_ * 30 + g_ * 59 + b_ * 11) / 100 / 160
+                px[x, y] = tuple(min(255, int(v + ((v * m * (1 - weiss) + 255 * weiss) * (1 - anteil) + t * l * anteil - v) * w))
+                                 for v, m, t in zip((r_, g_, b_), f, ton)) + (a_,)
     if region in DUNKEL_AB:
         abdunkeln(bild, karte, DUNKEL_AB[region])
     if region in NEBEL_BIS:

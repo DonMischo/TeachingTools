@@ -1,0 +1,670 @@
+[
+ {
+  "id": "drangue",
+  "eintrag": {
+   "name": "Drangue",
+   "native": null,
+   "culture": "Albanian",
+   "category": "hero-spirit",
+   "region_group": "Europe",
+   "region": "czech_polish_ukrainian_bulgarian_albanian",
+   "description": "Winged heroes born with special marks who battle the kulshedra.",
+   "stands_for": "Protection of the community.",
+   "interpretations": [
+    "Similar to the Balkan zduhać."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "drangue",
+   "class": "folk",
+   "cat": "humanoid",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 8,
+    "elu": 4,
+    "ali": 5,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Winged heroes born with special marks who battle the kulshedra.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "zana",
+  "eintrag": {
+   "name": "Zana",
+   "native": null,
+   "culture": "Albanian",
+   "category": "fairy",
+   "region_group": "Europe",
+   "region": "czech_polish_ukrainian_bulgarian_albanian",
+   "description": "Mountain fairies that can aid or punish people.",
+   "stands_for": "Nature's aid and caution.",
+   "interpretations": [
+    "Reflect a tradition of respectful dealings with nature."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "zana",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 4,
+    "elu": 6,
+    "ali": 1,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Mountain fairies that can aid or punish people.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "chimera",
+  "eintrag": {
+   "name": "Chimera",
+   "native": null,
+   "culture": "Greek (Lycia)",
+   "category": "hybrid monster",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Fire-breathing hybrid of lion, goat and serpent killed by Bellerophon.",
+   "stands_for": "Chaos and unnatural mixture.",
+   "interpretations": [
+    "Often linked to the natural flames at Yanartaş in Turkey, a Lycian site."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "chimera",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 8,
+    "elu": 2,
+    "ali": -4,
+    "int": 2,
+    "soc": 1
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Fire-breathing lion, goat and serpent monster slain by Bellerophon riding Pegasus.",
+   "wiki": {
+    "summary": "The Chimera is a fire-breathing monster of Greek mythology made of lion, goat and serpent.",
+    "origin_and_history": "Homer already describes it. It was said to live in Lycia, in today's Turkey. Natural gas flames that burn from the ground there have been linked with the story since ancient times.",
+    "stories_and_traits": "It usually has a lion's body, a goat's head rising from its back and a snake for a tail. The hero Bellerophon defeated it, in many versions from the back of the winged horse Pegasus.",
+    "today": "'Chimera' now means any mix of different parts, including in biology, or a wild fancy.",
+    "think_about_it": "Which three animals would you combine, and what would each part stand for?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Chimera_(mythology)"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ },
+ {
+  "id": "harpy",
+  "eintrag": {
+   "name": "Harpies",
+   "native": null,
+   "culture": "Greek",
+   "category": "winged spirits",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Winged women who snatch food and people, notably tormenting Phineus.",
+   "stands_for": "Sudden loss and winds that carry things away.",
+   "interpretations": [
+    "The name means 'snatchers'; early versions are closer to storm winds."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "harpy",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 5,
+    "elu": 4,
+    "ali": -3,
+    "int": 4,
+    "soc": 5
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Wind snatchers who tormented the seer Phineus.",
+   "wiki": {
+    "summary": "Harpies are winged beings of Greek mythology, part woman and part bird.",
+    "origin_and_history": "They stood for sudden storm winds and were called the hounds of Zeus. People blamed them when things or people vanished.",
+    "stories_and_traits": "They tormented King Phineus by snatching or spoiling his food until the Argonauts drove them away. Early accounts call them beautiful; later ones give them claws and a fierce look.",
+    "today": "The harpy eagle is named after them. 'Harpy' is also used as an insult for a woman, which is worth questioning.",
+    "think_about_it": "How would you explain a sudden gust that snatches something away?",
+    "sources": [
+     "https://www.worldhistory.org/Harpy/"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ },
+ {
+  "id": "satyr",
+  "eintrag": {
+   "name": "Satyrs",
+   "native": null,
+   "culture": "Greek",
+   "category": "wild folk",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Goat- or horse-featured followers of Dionysus, known for wine, music and lust.",
+   "stands_for": "Wild, unrestrained appetite.",
+   "interpretations": [
+    "Satyr plays were comic dramas that followed tragedies."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "satyr",
+   "class": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 3,
+    "phy": 5,
+    "elu": 5,
+    "ali": 0,
+    "int": 4,
+    "soc": 7
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Companions of Dionysus; early art shows horse traits, goat legs come later.",
+   "wiki": {
+    "summary": "Satyrs are wild, playful companions of the Greek god Dionysus.",
+    "origin_and_history": "Early Greek art gave them horse tails and ears. Goat legs became common later.",
+    "stories_and_traits": "They love music and merrymaking. In Athens, a comic 'satyr play' with a chorus of satyrs followed three tragedies.",
+    "today": "The friendly goat-legged faun of fantasy is a relative.",
+    "think_about_it": "Why might a theatre follow three sad plays with a silly one?",
+    "sources": [
+     "https://www.britannica.com/topic/Satyr"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ },
+ {
+  "id": "cailleach",
+  "eintrag": {
+   "name": "Cailleach",
+   "native": null,
+   "culture": "Scottish and Irish",
+   "category": "hag of winter",
+   "region_group": "Europe",
+   "region": "celtic_british",
+   "description": "Old woman associated with winter, storms and the shaping of the landscape.",
+   "stands_for": "Winter and the land's age.",
+   "interpretations": [
+    "In Scottish tradition she turns to stone as spring begins."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "cailleach",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 7,
+    "elu": 5,
+    "ali": 0,
+    "int": 8,
+    "soc": 2
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Old woman associated with winter, storms and the shaping of the landscape.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "krampus",
+  "eintrag": {
+   "name": "Krampus",
+   "native": null,
+   "culture": "Alpine (Austria, Bavaria, South Tyrol)",
+   "category": "winter figure",
+   "region_group": "Europe",
+   "region": "germanic_alpine_more",
+   "description": "Horned, furry companion of St. Nicholas who punishes naughty children.",
+   "stands_for": "Discipline and winter fear.",
+   "interpretations": [
+    "Krampuslauf parades continue each December; pre-Christian roots are often claimed but are unproven."
+   ],
+   "sources": [],
+   "research_note": "Pre-Christian roots are claimed but unproven."
+  },
+  "spiel": {
+   "creature_sim_id": "krampus",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 6,
+    "elu": 4,
+    "ali": -3,
+    "int": 3,
+    "soc": 3
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Horned, furry companion of St. Nicholas who punishes naughty children.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "frau-holle",
+  "eintrag": {
+   "name": "Frau Holle",
+   "native": null,
+   "culture": "German",
+   "category": "winter figure",
+   "region_group": "Europe",
+   "region": "germanic_alpine_more",
+   "description": "Old woman who shakes her bed to make snow and rewards or punishes spinners.",
+   "stands_for": "Household virtue and snow.",
+   "interpretations": [
+    "Grimm's tale made her famous; some link her to older goddess figures, which is debated."
+   ],
+   "sources": [],
+   "research_note": "Goddess link is debated."
+  },
+  "spiel": {
+   "creature_sim_id": "frau-holle",
+   "class": "folk",
+   "cat": "folk_figure",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 5,
+    "ali": 1,
+    "int": 7,
+    "soc": 4,
+    "ali_range": [
+     -1,
+     3
+    ]
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Old woman who shakes her bed to make snow and rewards or punishes spinners.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "dragon-european",
+  "eintrag": {
+   "name": "Dragon (European)",
+   "native": null,
+   "culture": "European",
+   "category": "dragon",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Winged, fire-breathing reptile that guards a hoard or terrorizes a town.",
+   "stands_for": "Evil, greed and chaos.",
+   "interpretations": [
+    "Saint George and Beowulf type stories show hero-versus-dragon as a moral frame; fossil discoveries may have fed the legends, a popular but unproven idea."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "dragon-european",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 9,
+    "elu": 3,
+    "ali": -3,
+    "int": 6,
+    "soc": 0
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Winged, fire-breathing reptile that guards a hoard or terrorizes a town.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "troll",
+  "eintrag": {
+   "name": "Troll",
+   "native": null,
+   "culture": "Scandinavian",
+   "category": "giants",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Big, strong, often dim beings in mountains who turn to stone in sunlight.",
+   "stands_for": "Wild nature.",
+   "interpretations": [
+    "The 'turns to stone' motif explains rock formations; the term changed from dangerous giants to comic figures."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "troll",
+   "class": "folk",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 8,
+    "elu": 5,
+    "ali": -2,
+    "ali_range": [
+     -4,
+     1
+    ],
+    "int": 3,
+    "soc": 3
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Wild folk of the hills; some turn to stone in sunlight.",
+   "wiki": {
+    "summary": "Trolls are strong beings of Scandinavian folklore who live in mountains, rocks and forests.",
+    "origin_and_history": "They appear in Old Norse sources and in later folk tales.",
+    "stories_and_traits": "Some are huge and slow-witted, others look much like people. Many turn to stone in sunlight, and unusual rocks are explained that way.",
+    "today": "Trolls appear in fantasy, films and as toy dolls.",
+    "think_about_it": "Find a strange rock or hill near you and invent a story for it.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Troll"
+    ]
+   },
+   "cat": "giant"
+  }
+ },
+ {
+  "id": "giant",
+  "eintrag": {
+   "name": "Giant",
+   "native": null,
+   "culture": "European",
+   "category": "giants",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Huge beings who shape landscapes and fight heroes.",
+   "stands_for": "Primeval power.",
+   "interpretations": [
+    "Many landforms and megaliths are said to be their handiwork."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "giant",
+   "class": "folk",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 9,
+    "elu": 1,
+    "ali": 0,
+    "ali_range": [
+     -4,
+     3
+    ],
+    "int": 4,
+    "soc": 3
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Huge beings often credited with shaping landscapes.",
+   "wiki": {
+    "summary": "Giants are enormous human-like beings found in stories all over the world.",
+    "origin_and_history": "The English word goes back to the Greek Gigantes, children of Gaia, the Earth.",
+    "stories_and_traits": "In Greek myth the Giants fought the gods and could only be defeated with a mortal's help, that of Heracles. One of them, Enceladus, was said to lie buried under Mount Etna. In other traditions giants may be builders, brutes or friends.",
+    "today": "Roald Dahl's The BFG shows a gentle giant.",
+    "think_about_it": "Which landscape near you could a giant have made, and how?",
+    "sources": [
+     "https://www.worldhistory.org/Giants/"
+    ]
+   },
+   "cat": "giant"
+  }
+ },
+ {
+  "id": "griffin",
+  "eintrag": {
+   "name": "Griffin",
+   "native": null,
+   "culture": "Near Eastern and Greek",
+   "category": "hybrid guardian",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Lion-bodied creature with an eagle's head and wings that guards gold.",
+   "stands_for": "Guardianship and nobility.",
+   "interpretations": [
+    "Folklorist Adrienne Mayor proposed that Protoceratops fossils inspired it; this idea is debated."
+   ],
+   "sources": [],
+   "research_note": "The Protoceratops theory is debated."
+  },
+  "spiel": {
+   "creature_sim_id": "griffin",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 8,
+    "elu": 4,
+    "ali": 2,
+    "int": 5,
+    "soc": 1
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Lion-bodied creature with an eagle's head and wings that guards gold.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "wyvern",
+  "eintrag": {
+   "name": "Wyvern",
+   "native": null,
+   "culture": "European heraldry",
+   "category": "heraldic dragon",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Two-legged winged dragon in heraldry.",
+   "stands_for": "Strength.",
+   "interpretations": [
+    "A heraldic form that was later popularized in fantasy."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "wyvern",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 8,
+    "elu": 4,
+    "ali": -3,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Two-legged winged dragon in heraldry.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "hippogriff",
+  "eintrag": {
+   "name": "Hippogriff",
+   "native": null,
+   "culture": "Italian Renaissance (Ariosto)",
+   "category": "hybrid",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Half-horse, half-griffin steed from Orlando Furioso (1516).",
+   "stands_for": "Impossible love and quests.",
+   "interpretations": [
+    "A literary invention built on the proverb that griffins and horses are enemies."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "hippogriff",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 7,
+    "elu": 5,
+    "ali": 1,
+    "int": 4,
+    "soc": 3
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Offspring of griffin and mare; a rideable flying mount.",
+   "wiki": {
+    "summary": "A hippogriff has the front of an eagle and the back of a horse.",
+    "origin_and_history": "The Italian poet Ludovico Ariosto described it in Orlando Furioso in the early 16th century, as the child of a mare and a griffin, something thought impossible.",
+    "stories_and_traits": "It is extremely fast. In the poem heroes ride it on great journeys, one of which helps lead to the Moon.",
+    "today": "Buckbeak in Harry Potter is a famous hippogriff.",
+    "think_about_it": "Where would you fly first?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Hippogriff"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ },
+ {
+  "id": "zmey-gorynych",
+  "eintrag": {
+   "name": "Zmey Gorynych",
+   "native": "Змей Горыныч",
+   "culture": null,
+   "category": "dragon",
+   "region_group": "Russia and Siberia",
+   "region": "russia",
+   "description": "Three-headed fire-breathing dragon defeated by heroes such as Dobrynya Nikitich.",
+   "stands_for": "Chaos and invasion.",
+   "interpretations": [
+    "In byliny it often reads as a stand-in for steppe raiders menacing the Rus lands.",
+    "The mountain name may link it to mythic mountain or storm serpents."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "zmey-gorynych",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 9,
+    "elu": 3,
+    "ali": -4,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Three-headed fire-breathing dragon defeated by heroes such as Dobrynya Nikitich.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ }
+]

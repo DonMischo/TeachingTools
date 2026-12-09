@@ -1,0 +1,1534 @@
+{
+ "gandaberunda": {
+  "name": {
+   "de": "Gandaberunda",
+   "en": "Gandaberunda"
+  },
+  "hintergrund": {
+   "de": "Ein mächtiger zweiköpfiger Adler. Er ist das Wappentier der Herrscher von Mysore und heute ein Symbol von Karnataka.",
+   "en": "A mighty two-headed eagle. It was the emblem of the rulers of Mysore and is a symbol of Karnataka today."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Gandaberunda ist ein zweiköpfiger Adler aus der indischen Überlieferung. Im Vishnuismus gilt sie als eine Gestalt des Gottes Vishnu.",
+    "origin_and_history": "Nach vishnuitischen Autoren nahm Vishnu in seiner Gestalt als Narasimha (Mensch-Löwe) diese Vogelform an, um Sharabha zu bezwingen. Die Herrscher von Mysore aus der Familie Wodeyar übernahmen den Vogel als Wappen. Goldmünzen von Achyuta Deva Raya trugen ihn als erste.",
+    "stories_and_traits": "Meist wird der Vogel mit zwei Köpfen gezeigt, der in Krallen und Schnäbeln zwei Elefanten hält. Manche Bilder zeigen eine Schlange im Schnabel oder lange Schwanzfedern wie bei einem Pfau. Er steht für ungeheure Kraft.",
+    "today": "Die Gandaberunda ist ein Staatssymbol von Karnataka. Man sieht sie zum Beispiel auf Bushaltestellen und Fahrkarten der staatlichen Busgesellschaft und auf Wappen indischer Marineschiffe.",
+    "think_about_it": "Warum wählen Herrscher und Staaten gern mächtige Fabeltiere als Wappen?"
+   },
+   "en": {
+    "summary": "The Gandaberunda is a two-headed eagle from Indian tradition. In Vaishnavism it is regarded as a form of the god Vishnu.",
+    "origin_and_history": "According to Vaishnava authors, Vishnu took this bird form, as Narasimha (the man-lion), to subdue Sharabha. The Wodeyar rulers of Mysore adopted the bird as their emblem. Gold coins of Achyuta Deva Raya were the first to carry it.",
+    "stories_and_traits": "It is usually shown as a double-headed eagle holding two elephants in its claws and beaks. Some pictures show a snake in its beak or long peacock-like tail feathers. It stands for immense power.",
+    "today": "The Gandaberunda is a state symbol of Karnataka. You can see it on bus terminals and tickets of the state bus service and on the crests of Indian Navy ships.",
+    "think_about_it": "Why do rulers and states like to choose mighty mythical animals as emblems?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Gandaberunda"
+  ],
+  "korrekturen": "Entwurf im Kern richtig. Präzisiert: Sie gilt nur in der vishnuitischen Überlieferung als Vishnu-Form, die Sharabha überwältigt; die Shaiva-Seite erzählt es umgekehrt (siehe Sharabha). Sie ist eine heilige Gestalt einer heute gelebten Religion (Hinduismus); Begegnung bleibt help wie im Entwurf, könnte aber auch talk sein. Entscheidung bei dir.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was hält die Gandaberunda meist in Krallen und Schnäbeln?",
+     "en": "What does the Gandaberunda usually hold in its claws and beaks?"
+    },
+    "antworten": {
+     "de": [
+      "Zwei Elefanten",
+      "Zwei Schlangen",
+      "Zwei Fische"
+     ],
+     "en": [
+      "Two elephants",
+      "Two snakes",
+      "Two fish"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welche Herrscherfamilie nahm die Gandaberunda als Wappen?",
+     "en": "Which ruling family took the Gandaberunda as its emblem?"
+    },
+    "antworten": {
+     "de": [
+      "Die Wodeyar von Mysore",
+      "Die Moguln von Delhi",
+      "Die Könige von Nepal"
+     ],
+     "en": [
+      "The Wodeyars of Mysore",
+      "The Mughals of Delhi",
+      "The kings of Nepal"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf den Bussen unseres Staates sitzt ein Vogel mit zwei Köpfen. Er schaut nach beiden Seiten zugleich.",
+   "en": "On the buses of our state sits a bird with two heads. It looks both ways at once."
+  },
+  "gruss": {
+   "de": "Zwei Köpfe sehen mehr als einer. Ich habe dich schon zweimal bemerkt.",
+   "en": "Two heads see more than one. I have noticed you twice already."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "korn",
+   "bitte": {
+    "de": "Auf dem Pass haben Vögel einen Kornsack verstreut. Bringst du mir einen neuen für das Nest?",
+    "en": "Birds scattered a sack of grain on the pass. Will you bring me a new one for the nest?"
+   },
+   "dank": {
+    "de": "Zwei Schnäbel danken dir. Mein Nest wird satt.",
+    "en": "Two beaks thank you. My nest will be full."
+   }
+  },
+  "gespraech": null
+ },
+ "sharabha": {
+  "name": {
+   "de": "Sharabha",
+   "en": "Sharabha"
+  },
+  "hintergrund": {
+   "de": "Löwe und Vogel in einem. Nach Shiva-Erzählungen ist er eine Gestalt Shivas, die den wilden Narasimha besänftigt.",
+   "en": "Part lion, part bird. In Shaiva tales he is a form of Shiva who calms the fierce Narasimha."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Sharabha ist ein Wesen halb Löwe, halb Vogel aus dem Hinduismus. Die Texte beschreiben es als stärker als Löwe und Elefant.",
+    "origin_and_history": "Frühe Texte zeigen Sharabha als wildes Tier, das durch Berge und Wälder brüllt. Das Mahabharata nennt ihn ein achtbeiniges Wesen, das Löwen töten kann. In Jataka-Erzählungen der Buddhisten ist er ein früheres Leben des Buddha, ein achtbeiniger Hirsch, der einen König aus einer Schlucht rettet.",
+    "stories_and_traits": "Nach der Shaiva-Überlieferung nahm Shiva diese Gestalt an, um Narasimha, die Mensch-Löwe-Gestalt Vishnus, zu beruhigen. Die Vishnu-Anhänger lehnen das ab. Manche erzählen stattdessen, die Gandaberunda habe Sharabha überwunden. Andere lesen Sharabha als einen Namen Vishnus.",
+    "today": "Sharabha bleibt ein Zeichen für Kraft und Würde. Die Regierung von Karnataka, die Universität Mysore und ein Seifenhersteller haben ihn in ihren Wappen, ein wenig abgewandelt.",
+    "think_about_it": "Warum erzählen zwei Glaubensrichtungen dieselbe Geschichte so, dass jeweils der eigene Gott gewinnt?"
+   },
+   "en": {
+    "summary": "Sharabha is a part-lion, part-bird being from Hinduism. The texts describe it as stronger than a lion or an elephant.",
+    "origin_and_history": "Early texts show Sharabha as a wild beast that roared through hills and forests. The Mahabharata calls it an eight-legged creature able to kill lions. In Buddhist Jataka tales it is an earlier life of the Buddha, an eight-legged deer who rescues a king from a gorge.",
+    "stories_and_traits": "In the Shaiva tradition, Shiva took this form to calm Narasimha, Vishnu's man-lion form. Followers of Vishnu reject this. Some tell instead that the Gandaberunda overcame Sharabha. Others read Sharabha as a name of Vishnu.",
+    "today": "Sharabha remains a symbol of power and majesty. The Government of Karnataka, the University of Mysore and a soap company have it in their emblems, slightly changed.",
+    "think_about_it": "Why do two traditions tell the same story so that their own god wins?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Sharabha"
+  ],
+  "korrekturen": "Entwurf richtig, aber einseitig: Dass Sharabha Narasimha besänftigt, ist nur die Shaiva-Fassung; Vishnu-Anhänger lehnen sie ab. Gewalt (Häuten Narasimhas) bewusst weggelassen. Sharabha ist Gestalt eines Gottes einer heute gelebten Religion: Begegnung legendary_duel geändert zu riddle.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie viele Beine hat Sharabha im Mahabharata?",
+     "en": "How many legs does Sharabha have in the Mahabharata?"
+    },
+    "antworten": {
+     "de": [
+      "Acht",
+      "Vier",
+      "Sechs"
+     ],
+     "en": [
+      "Eight",
+      "Four",
+      "Six"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wen soll Sharabha nach der Shaiva-Überlieferung besänftigen?",
+     "en": "Whom is Sharabha said to calm in the Shaiva tradition?"
+    },
+    "antworten": {
+     "de": [
+      "Narasimha",
+      "Hanuman",
+      "Ganesha"
+     ],
+     "en": [
+      "Narasimha",
+      "Hanuman",
+      "Ganesha"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf der Spitze soll etwas brüllen, das Flügel hat und doch wie ein Löwe klingt.",
+   "en": "They say something roars on the summit that has wings but sounds like a lion."
+  },
+  "gruss": {
+   "de": "Wer so weit hinaufsteigt, darf mir ein Rätsel lösen.",
+   "en": "Whoever climbs this high may solve a riddle for me."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was steigt jedes Jahr, kommt aber nie wieder herunter?",
+    "en": "What rises every year but never comes back down?"
+   },
+   "antworten": {
+    "de": [
+     "Das Alter",
+     "Der Berg",
+     "Der Nebel"
+    ],
+    "en": [
+     "Age",
+     "The mountain",
+     "The fog"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Du bist klüger, als du aussiehst.",
+    "en": "Correct. You are wiser than you look."
+   },
+   "falsch": {
+    "de": "Nein. Steige noch einmal hinauf und denke nach.",
+    "en": "No. Climb up once more and think."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "tsen": {
+  "name": {
+   "de": "Tsen",
+   "en": "Tsen"
+  },
+  "hintergrund": {
+   "de": "Rote, männliche Geister der Felsen in Tibet. Gezähmt werden sie zu Wächtern von Klöstern.",
+   "en": "Red, male spirits of the rocks in Tibet. Once tamed, they become guardians of monasteries."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Tsen sind Geister aus dem tibetischen Volksglauben. Sie gelten als rot, männlich und als Bewohner von Felsen.",
+    "origin_and_history": "Nach einer tibetischen Enzyklopädie sind die Tsen die Geister von Mönchen, die früher vom Weg abkamen. Andere Quellen beschreiben sie als kriegerische, zornige Geister. Was genau gemeint ist, unterscheidet sich je nach Schule und Gegend.",
+    "stories_and_traits": "Man sagt, die Tsen spuken an Felsen. Bezwingt ein großer Lehrer sie, werden sie oft zu Hütern von Tempeln, Schreinen und Klöstern. Für sie bringt man rote Gaben dar.",
+    "today": "Der Glaube an Berg- und Felsgeister gehört für viele Menschen im Himalaya noch zum Leben. Er mahnt, die Natur zu achten und Orte nicht gedankenlos zu stören.",
+    "think_about_it": "Wie zeigt man heute Respekt vor einem Ort, ohne an Geister zu glauben?"
+   },
+   "en": {
+    "summary": "Tsen are spirits from Tibetan folk belief. They are said to be red, male and to dwell in rocks.",
+    "origin_and_history": "According to a Tibetan encyclopedia, the tsen are the spirits of monks who strayed from the path long ago. Other sources describe them as warlike, wrathful spirits. What exactly is meant differs by school and region.",
+    "stories_and_traits": "The tsen are said to haunt rocks. When a great teacher subdues them, they often become guardians of temples, shrines and monasteries. Red offerings are made to them.",
+    "today": "For many people in the Himalaya, belief in mountain and rock spirits is still part of life. It reminds us to respect nature and not to disturb places carelessly.",
+    "think_about_it": "How can you show respect for a place today without believing in spirits?"
+   }
+  },
+  "quellen": [
+   "https://tibetanbuddhistencyclopedia.com/en/index.php/Spirits_and_local_Deities"
+  ],
+  "korrekturen": "Entwurf: »verursachen Krankheit, wenn gestört«. In der gelesenen Quelle nicht belegt, daher weggelassen. Belegt: rot, männlich, an Felsen, Geister früherer Mönche, werden bezwungen zu Wächtern, rote Gaben. Die Quelle ist eine Enzyklopädie des tibetischen Buddhismus; eine Wikipedia-Seite gab es nicht. Tsen gehören zu einem lebendigen Volksglauben: Begegnung duel geändert zu riddle.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welche Farbe haben Tsen nach der Überlieferung?",
+     "en": "What colour are tsen said to be?"
+    },
+    "antworten": {
+     "de": [
+      "Rot",
+      "Schwarz",
+      "Weiß"
+     ],
+     "en": [
+      "Red",
+      "Black",
+      "White"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was werden gezähmte Tsen oft?",
+     "en": "What do tamed tsen often become?"
+    },
+    "antworten": {
+     "de": [
+      "Wächter von Klöstern",
+      "Bergführer für Reisende",
+      "Wettergeister"
+     ],
+     "en": [
+      "Guardians of monasteries",
+      "Mountain guides for travellers",
+      "Weather spirits"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "An der roten Felswand sollte man nicht laut sein, sonst wird es ungemütlich.",
+   "en": "At the red rock face you should not be loud, or things get uncomfortable."
+  },
+  "gruss": {
+   "de": "Still. Dies ist mein Fels.",
+   "en": "Quiet. This is my rock."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe einen Mund, aber esse nie, ein Bett, aber schlafe nie, und laufe, ohne Beine zu haben. Was bin ich?",
+    "en": "I have a mouth but never eat, a bed but never sleep, and I run without legs. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Bach",
+     "Ein Hund",
+     "Ein Zug"
+    ],
+    "en": [
+     "A stream",
+     "A dog",
+     "A train"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, ein Bach. Du darfst weiter.",
+    "en": "Right, a stream. You may pass."
+   },
+   "falsch": {
+    "de": "Nein. Denk an Wasser im Tal.",
+    "en": "No. Think of water in a valley."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "sadak": {
+  "name": {
+   "de": "Sadak",
+   "en": "Sadak"
+  },
+  "hintergrund": {
+   "de": "Die Herren der Erde im tibetischen Glauben. Vor dem Graben oder Bauen bittet man sie mit Gaben um Erlaubnis.",
+   "en": "The lords of the earth in Tibetan belief. Before digging or building, people ask their permission with offerings."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Sadak (Tibetisch: sa bdag) sind Erdgeister im tibetischen Glauben. Ihr Name bedeutet etwa Herren der Erde.",
+    "origin_and_history": "Sie gelten als Bewohner der Erde und werden in der tibetischen Sterndeutung beschrieben. Ihre Tätigkeit folgt Kreisläufen aus Jahr, Monat und Tag. Verschiedene Lehrer ordnen sie unterschiedlich ein.",
+    "stories_and_traits": "Es heißt, sie werden unruhig, wenn man die Erde aufreißt, etwa beim Hausbau oder Brunnenbau. Kalender zeigen, an welchen Tagen man das besser lässt. Vor dem Bau eines Hauses oder Tempels bringt man Gaben dar und bittet um Erlaubnis.",
+    "today": "Solche Bräuche sind bei vielen Tibeterinnen und Tibetern noch lebendig. Sie drücken aus, dass Land nicht nur dem Menschen gehört.",
+    "think_about_it": "Was würde sich ändern, wenn wir vor jedem Bau erst um Erlaubnis bitten müssten?"
+   },
+   "en": {
+    "summary": "The sadak (Tibetan: sa bdag) are earth spirits in Tibetan belief. Their name means roughly lords of the earth.",
+    "origin_and_history": "They are said to live in the earth and are described in Tibetan astrology. Their activity follows cycles of year, month and day. Different teachers classify them differently.",
+    "stories_and_traits": "They are said to become restless when the earth is torn open, for example when building a house or digging a well. Calendars show on which days it is better to wait. Before a house or temple is built, offerings are made and permission is asked.",
+    "today": "Such customs are still alive for many Tibetans. They express that land does not belong to people alone.",
+    "think_about_it": "What would change if we had to ask permission before every building project?"
+   }
+  },
+  "quellen": [
+   "https://tibetanbuddhistencyclopedia.com/en/index.php/Spirits_and_local_Deities",
+   "https://tibetanbuddhistencyclopedia.com/en/index.php/Sadak"
+  ],
+  "korrekturen": "Entwurf im Kern bestätigt. Ergänzt: Kalender nennen ungünstige Tage, Sadak sind in der Sterndeutung beschrieben, Gestalt je nach Quelle verschieden (meist geschlechtslos, ihr König Se rot). Lebendiger Volksglaube; Begegnung blieb riddle wie im Entwurf.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was tut man, bevor man ein Haus oder einen Tempel baut?",
+     "en": "What do people do before building a house or temple?"
+    },
+    "antworten": {
+     "de": [
+      "Man bringt Gaben dar und bittet um Erlaubnis",
+      "Man schlachtet ein Tier",
+      "Man baut nur nachts"
+     ],
+     "en": [
+      "They make offerings and ask permission",
+      "They sacrifice an animal",
+      "They only build at night"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was zeigen die tibetischen Kalender zu den Sadak?",
+     "en": "What do Tibetan calendars show about the sadak?"
+    },
+    "antworten": {
+     "de": [
+      "Tage, an denen man nicht graben sollte",
+      "Tage, an denen sie schlafen",
+      "Tage, an denen sie Gäste empfangen"
+     ],
+     "en": [
+      "Days when one should not dig",
+      "Days when they sleep",
+      "Days when they receive guests"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wer hier einen Graben ziehen will, soll vorher fragen, heißt es, und zwar nicht nur den Nachbarn.",
+   "en": "They say whoever wants to dig a ditch here should ask first, and not only the neighbour."
+  },
+  "gruss": {
+   "de": "Du gehst über meinen Boden. Sag mir, ob du es verdienst.",
+   "en": "You walk on my ground. Tell me whether you deserve it."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr man von mir wegnimmt, desto größer werde ich. Ich liege im Boden. Was bin ich?",
+    "en": "The more you take away from me, the bigger I get. I am in the ground. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Grube",
+     "Ein Hügel",
+     "Ein Baum"
+    ],
+    "en": [
+     "A pit",
+     "A hill",
+     "A tree"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, eine Grube. Du darfst weiter.",
+    "en": "Right, a pit. You may pass."
+   },
+   "falsch": {
+    "de": "Nein. Denk ans Graben.",
+    "en": "No. Think of digging."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "d-d": {
+  "name": {
+   "de": "Düd",
+   "en": "Düd"
+  },
+  "hintergrund": {
+   "de": "Dunkle Hindernis-Geister im tibetischen Buddhismus. Sie stehen für Ablenkung auf dem Weg und verwandt mit Mara.",
+   "en": "Dark obstacle spirits in Tibetan Buddhism. They stand for distraction on the path and are related to Mara."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Düd (Tibetisch: bdud) sind schwarze, feindliche Geister im tibetischen Buddhismus. Das Wort wird auch für Mara verwendet, das Hindernis auf dem Weg zur Erleuchtung.",
+    "origin_and_history": "Nach einer tibetischen Enzyklopädie haben sich die Düd schon in früheren Leben gegen die Lehre des Buddha gestellt. Sie machen es denen schwer, die üben und meditieren. Mara ist im Buddhismus jede Kraft, die diesen Weg behindert.",
+    "stories_and_traits": "Man beschreibt Mara in vier Formen: als Gefühle wie Gier, Hass und Verwirrung, als Tod, als das Leben im Ganzen und als ein Himmelswesen, das den Buddha am Erwachen hindern wollte. Auf Bildern sind die Düd schwarz. Viele lesen sie als äußere Dämonen und zugleich als innere Hindernisse.",
+    "today": "Im tibetischen Buddhismus sind die Düd bis heute ein Teil der Lehre. Das Bild hilft, Ablenkung und Angst als Hindernisse zu erkennen.",
+    "think_about_it": "Was lenkt dich ab, wenn du dich konzentrieren möchtest?"
+   },
+   "en": {
+    "summary": "The düd (Tibetan: bdud) are black, hostile spirits in Tibetan Buddhism. The word is also used for Mara, the obstacle on the path to enlightenment.",
+    "origin_and_history": "According to a Tibetan encyclopedia, the düd opposed the teaching of the Buddha already in past lives. They make life hard for those who practise and meditate. In Buddhism, Mara is any force that hinders this path.",
+    "stories_and_traits": "Mara is described in four forms: as feelings like greed, hatred and confusion, as death, as conditioned life as a whole, and as a heavenly being who tried to stop the Buddha's awakening. In pictures the düd are black. Many read them as outer demons and at the same time as inner obstacles.",
+    "today": "In Tibetan Buddhism the düd are still part of the teaching. The image helps people see distraction and fear as obstacles.",
+    "think_about_it": "What distracts you when you want to concentrate?"
+   }
+  },
+  "quellen": [
+   "https://tibetanbuddhistencyclopedia.com/en/index.php/Spirits_and_local_Deities",
+   "https://en.wikipedia.org/wiki/Mara_(Buddhism)"
+  ],
+  "korrekturen": "Entwurf bestätigt (Bezug zu Mara, Hindernisse, innere und äußere Deutung). Aus der Quelle ausgelassen: Fressen von Menschenfleisch (nicht kindgerecht). Eigene Wikipedia-Seite zu Düd gab es nicht. Figur einer heute gelebten Religion: Begegnung duel geändert zu riddle.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welche Farbe haben die Düd auf Bildern?",
+     "en": "What colour are the düd in pictures?"
+    },
+    "antworten": {
+     "de": [
+      "Schwarz",
+      "Rot",
+      "Gelb"
+     ],
+     "en": [
+      "Black",
+      "Red",
+      "Yellow"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welches Wort verwendet der tibetische Buddhismus auch für Mara?",
+     "en": "Which word does Tibetan Buddhism also use for Mara?"
+    },
+    "antworten": {
+     "de": [
+      "Düd",
+      "Tsen",
+      "Sadak"
+     ],
+     "en": [
+      "Düd",
+      "Tsen",
+      "Sadak"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wenn dich auf dem Pfad plötzlich alles andere mehr interessiert als das Ziel, soll jemand nachgeholfen haben.",
+   "en": "If on the path everything suddenly interests you more than the goal, someone is said to have helped."
+  },
+  "gruss": {
+   "de": "Willst du wirklich weitergehen? Bleib doch noch ein wenig.",
+   "en": "Do you really want to go on? Stay a little longer."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe Städte, aber keine Häuser, Wälder, aber keine Bäume, Wasser, aber keine Fische – und passe auf einen Tisch. Was bin ich?",
+    "en": "I have cities but no houses, forests but no trees, water but no fish, and I fit on a table. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Globus",
+     "Ein Aquarium",
+     "Ein Bild"
+    ],
+    "en": [
+     "A globe",
+     "An aquarium",
+     "A picture"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, ein Globus. Du darfst weiter.",
+    "en": "Right, a globe. You may pass."
+   },
+   "falsch": {
+    "de": "Nein. Denk an den Erdkundeunterricht.",
+    "en": "No. Think of geography class."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "khyung": {
+  "name": {
+   "de": "Khyung",
+   "en": "Khyung"
+  },
+  "hintergrund": {
+   "de": "Der tibetische Himmelsvogel, verwandt mit dem Garuda. In der Bön-Religion ist er ein wichtiges Schutzwesen.",
+   "en": "The Tibetan sky bird, related to Garuda. In the Bon religion it is an important protector."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Khyung ist ein riesiger Himmelsvogel aus Tibet, der mit dem indischen Garuda verschmolzen ist. Er spielt in der Bön-Religion und im tibetischen Buddhismus eine Rolle.",
+    "origin_and_history": "Der Name taucht im alten Reich Zhangzhung auf. Dessen Burg im Khyunglung (Tal des Khyung) heißt auf Deutsch Silberpalast im Garuda-Tal. Nach Suchergebnissen zu tibetischen Fachquellen wurde der indische Garuda später mit dem Khyung verschmolzen, so dass man ihn mit dem Namen Khyung kennt.",
+    "stories_and_traits": "Es heißt, Bön-Priester trugen früher Gewänder und Hüte aus Khyung-Federn. Der Khyung gilt als Reittier vieler Schutzgottheiten des Buddhismus und der Bön-Religion. Auf Bildern trägt er oft eine Krone in Form von Vogelhörnern.",
+    "today": "Bis heute folgt das Dorf neben Kyunglung der Bön-Religion. Der Khyung steht für die Weite des Himmels und für Schutz.",
+    "think_about_it": "Warum sind Vögel in vielen Kulturen Zeichen für Freiheit und Schutz?"
+   },
+   "en": {
+    "summary": "The khyung is a giant sky bird from Tibet that has merged with the Indian Garuda. It plays a role in the Bon religion and in Tibetan Buddhism.",
+    "origin_and_history": "The name appears in the ancient kingdom of Zhangzhung. Its castle in Khyunglung (Valley of the Khyung) is translated as Silver Palace of Garuda Valley. According to search summaries of Tibetan studies sources, the Indian Garuda was later merged with the khyung, so it became known by the name khyung.",
+    "stories_and_traits": "It is said that Bon priests once wore robes and hats of khyung feathers. The khyung is regarded as the mount of many protective deities of Buddhism and Bon. In pictures it often wears a crown shaped like bird horns.",
+    "today": "The village near Kyunglung still follows the Bon religion. The khyung stands for the vastness of the sky and for protection.",
+    "think_about_it": "Why are birds a sign of freedom and protection in many cultures?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Kyunglung"
+  ],
+  "korrekturen": "Entwurf: »besonders wichtig in Bön als Beschützer«. Bestätigt, aber nur teilweise selbst gelesen: Die Wikipedia-Seite Kyunglung belegt nur den Namen (Silberpalast im Garuda-Tal), Zhangzhung und das lebendige Bön im Nachbardorf. Die Verschmelzung mit Garuda, die Federgewänder der Priester und das Reittier-Motiv stammen aus Suchergebnissen (Rangjung Yeshe Wörterbuch, Tibet-Archäologie), die Seiten selbst wurden nicht gelesen. Eine eigene Wikipedia-Seite zu Khyung gab es nicht. Heilige Gestalt lebendiger Religionen (Bön, Buddhismus): Begegnung legendary_duel geändert zu riddle.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie heißt die Burg von Zhangzhung auf Deutsch?",
+     "en": "What is the castle of Zhangzhung called in English?"
+    },
+    "antworten": {
+     "de": [
+      "Silberpalast im Garuda-Tal",
+      "Goldener Adlerhorst",
+      "Burg der Winde"
+     ],
+     "en": [
+      "Silver Palace of Garuda Valley",
+      "Golden Eagle's Nest",
+      "Castle of the Winds"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Woraus trugen Bön-Priester der Überlieferung nach Gewänder und Hüte?",
+     "en": "What did Bon priests wear robes and hats made of, according to tradition?"
+    },
+    "antworten": {
+     "de": [
+      "Aus Khyung-Federn",
+      "Aus Yakfell",
+      "Aus Seide"
+     ],
+     "en": [
+      "Of khyung feathers",
+      "Of yak fur",
+      "Of silk"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Hoch über dem Pass kreist ein Schatten, der viel zu groß für jeden Adler ist.",
+   "en": "High above the pass a shadow circles that is far too big for any eagle."
+  },
+  "gruss": {
+   "de": "Ich sehe von hier oben alle Wege. Welchen wählst du?",
+   "en": "From up here I see all the paths. Which one do you choose?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr du davon hast, desto weniger siehst du. Was ist es?",
+    "en": "The more of it you have, the less you see. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Dunkelheit",
+     "Licht",
+     "Wind"
+    ],
+    "en": [
+     "Darkness",
+     "Light",
+     "Wind"
+    ]
+   },
+   "geloest": {
+    "de": "Scharf gedacht. Der Himmel ist dir offen.",
+    "en": "Sharply thought. The sky is open to you."
+   },
+   "falsch": {
+    "de": "Nein. Denk an die Nacht.",
+    "en": "No. Think of the night."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "tulpa-sprul-pa": {
+  "name": {
+   "de": "Tulpa (Sprul-pa)",
+   "en": "Tulpa (Sprul-pa)"
+  },
+  "hintergrund": {
+   "de": "Tibetisch eine Erscheinung, die der Geist hervorbringt. Im Westen wurde daraus die Idee der Gedankenform.",
+   "en": "In Tibetan, an appearance produced by the mind. In the West this became the idea of a thought-form."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Das tibetische Wort sprul pa bedeutet unter anderem Erscheinung oder Trugbild. Im Westen entstand daraus die Vorstellung vom Tulpa als einem Wesen, das ein Mensch durch Gedanken erschafft.",
+    "origin_and_history": "Die westlichen Ideen vom Tulpa wurden unabhängig von europäischen Autoren entwickelt und stammen nicht aus alter tibetischer Übung. Die Forscherin Alexandra David-Néel schrieb im 20. Jahrhundert, sie habe in Tibet Übungen zur Tulpa-Erschaffung beobachtet. Sie nannte Tulpas magische Gebilde aus gebündeltem Denken. Theosophen verbanden den Begriff mit dem tibetischen Tulku und der Gedankenform.",
+    "stories_and_traits": "David-Néel erzählte, sie habe einen fröhlichen Mönch nach dem Vorbild des Bruder Tuck erschaffen. Er habe eigene Gedanken entwickelt und sie habe ihn wieder auflösen müssen. Sie räumte selbst ein, es könnte eine Täuschung ihrer Sinne gewesen sein.",
+    "today": "Im Internet nennen manche Gruppen einen selbst ausgedachten Gefährten Tulpa. Die meisten sehen darin ein Spiel der Psyche und nichts Übernatürliches. Mit dem tibetischen Begriff hat das wenig zu tun.",
+    "think_about_it": "Wie unterscheidet man etwas, das man sich ausdenkt, von etwas, das wirklich da ist?"
+   },
+   "en": {
+    "summary": "The Tibetan word sprul pa means among other things phantom or apparition. In the West it grew into the idea of the tulpa as a being a person creates by thought.",
+    "origin_and_history": "Western ideas of tulpas were developed independently by European writers and are not drawn from old Tibetan practice. The researcher Alexandra David-Néel wrote in the 20th century that she had seen tulpa-making practices in Tibet. She called tulpas magic formations of concentrated thought. Theosophists linked the term with the Tibetan tulku and with thought-forms.",
+    "stories_and_traits": "David-Néel told how she created a jolly monk like Friar Tuck. He developed thoughts of his own and she had to dissolve him again. She admitted herself that it might have been a trick of her senses.",
+    "today": "On the internet some groups call an imagined companion a tulpa. Most see it as a psychological game and nothing supernatural. It has little to do with the Tibetan term.",
+    "think_about_it": "How do you tell something you imagine from something that is really there?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Tulpa"
+  ],
+  "korrekturen": "Entwurf bestätigt (David-Néel, 1920er; der Entwurf nennt das Jahrzehnt, die gelesene Seite nur das 20. Jh.). Wichtig: westliche Tulpa-Vorstellung ≠ tibetischer Begriff. Weggelassen: Details zu Online-Gemeinschaften (Fandom, Einsamkeit) wegen des Alters. Begegnung riddle bleibt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer machte den Tulpa im Westen bekannt?",
+     "en": "Who made the tulpa known in the West?"
+    },
+    "antworten": {
+     "de": [
+      "Alexandra David-Néel",
+      "Marco Polo",
+      "Sven Hedin"
+     ],
+     "en": [
+      "Alexandra David-Néel",
+      "Marco Polo",
+      "Sven Hedin"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Nach wem sah der Mönch aus, den David-Néel erschuf?",
+     "en": "Whom did the monk that David-Néel created resemble?"
+    },
+    "antworten": {
+     "de": [
+      "Nach Bruder Tuck",
+      "Nach dem Dalai Lama",
+      "Nach Robin Hood"
+     ],
+     "en": [
+      "Friar Tuck",
+      "The Dalai Lama",
+      "Robin Hood"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Manche erzählen, am Hang stehe ein Wanderer, den niemand kommen sah und der niemandem gehört.",
+   "en": "Some tell of a walker standing on the slope whom nobody saw come and who belongs to nobody."
+  },
+  "gruss": {
+   "de": "Bin ich da? Oder denkst du mich nur?",
+   "en": "Am I here? Or are you only thinking me?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich bin da, wenn du die Augen schließt, und weg, wenn du aufwachst. Was bin ich?",
+    "en": "I am there when you close your eyes and gone when you wake. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Traum",
+     "Ein Kissen",
+     "Die Nacht"
+    ],
+    "en": [
+     "A dream",
+     "A pillow",
+     "The night"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, ein Traum. Du darfst weiter.",
+    "en": "Right, a dream. You may pass."
+   },
+   "falsch": {
+    "de": "Nein. Denk an den Schlaf.",
+    "en": "No. Think of sleep."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "druk": {
+  "name": {
+   "de": "Druk",
+   "en": "Druk"
+  },
+  "hintergrund": {
+   "de": "Der Donnerdrache auf der Flagge Bhutans. Bhutan heißt auf Dzongkha Druk Yul, Land des Drachen.",
+   "en": "The thunder dragon on Bhutan's flag. Bhutan is called Druk Yul in Dzongkha, Land of the Dragon."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Druk ist der Donnerdrache der tibetischen und bhutanischen Überlieferung und ein Nationalsymbol von Bhutan. Sein Brüllen soll der Donner sein.",
+    "origin_and_history": "Der Name hängt mit der Drukpa-Linie des Buddhismus zusammen. Ihr Gründer Tsangpa Gyare baute das Kloster Ralung während eines heftigen Sturms. Er verstand das als Zeichen und nannte es Drug-Ralung. Seine Anhänger hießen danach die vom Donner.",
+    "stories_and_traits": "Auf der Flagge Bhutans hält der Drache Juwelen in den Klauen, die für Reichtum stehen. Bhutan heißt auf Dzongkha Druk Yul, Land des Druk. Die Könige heißen Druk Gyalpo, Donnerdrachenkönige.",
+    "today": "Der Druk ist auf der Flagge und im Namen des Landes. Er steht für die Eigenheit und den Schutz Bhutans.",
+    "think_about_it": "Was sagt das Tier auf einer Flagge über ein Land aus?"
+   },
+   "en": {
+    "summary": "The druk is the thunder dragon of Tibetan and Bhutanese tradition and a national symbol of Bhutan. Its roar is said to be thunder.",
+    "origin_and_history": "The name is linked to the Drukpa lineage of Buddhism. Its founder Tsangpa Gyare built Ralung monastery during a violent storm. He took it as an omen and named it Drug-Ralung. His followers became known as those of the thunder.",
+    "stories_and_traits": "On Bhutan's flag the dragon holds jewels in its claws, which stand for wealth. Bhutan is called Druk Yul in Dzongkha, Land of the Druk. Its kings are called Druk Gyalpo, Thunder Dragon Kings.",
+    "today": "The druk is on the flag and in the name of the country. It stands for the identity and protection of Bhutan.",
+    "think_about_it": "What does the animal on a flag say about a country?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Druk"
+  ],
+  "korrekturen": "Entwurf: »Drukpa Kagyu«. Die gelesene Seite spricht von der Drukpa-Linie (Drukpa Lineage), nicht von Drukpa Kagyu. Sonst bestätigt. Nationalsymbol und mit lebendigem Buddhismus verbunden: Begegnung legendary_duel geändert zu riddle.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was hält der Drache auf der Flagge Bhutans in den Klauen?",
+     "en": "What does the dragon on Bhutan's flag hold in its claws?"
+    },
+    "antworten": {
+     "de": [
+      "Juwelen",
+      "Blitze",
+      "Ein Schwert"
+     ],
+     "en": [
+      "Jewels",
+      "Lightning bolts",
+      "A sword"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was bedeutet Druk Yul?",
+     "en": "What does Druk Yul mean?"
+    },
+    "antworten": {
+     "de": [
+      "Land des Donnerdrachen",
+      "Dach der Welt",
+      "Berg der Götter"
+     ],
+     "en": [
+      "Land of the Thunder Dragon",
+      "Roof of the World",
+      "Mountain of the Gods"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wenn es im Tal grollt, sagen die Alten, der Drache habe gerufen und nicht der Himmel.",
+   "en": "When it rumbles in the valley, the old ones say the dragon called, not the sky."
+  },
+  "gruss": {
+   "de": "Hörst du das Grollen? Das bin ich.",
+   "en": "Do you hear the rumble? That is me."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Der Blitz ist mein Bruder, doch ich komme immer zu spät. Wer bin ich?",
+    "en": "Lightning is my brother, yet I always arrive late. Who am I?"
+   },
+   "antworten": {
+    "de": [
+     "Der Donner",
+     "Der Regen",
+     "Der Nebel"
+    ],
+    "en": [
+     "Thunder",
+     "Rain",
+     "Fog"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, ich grolle zufrieden. Du bist klug.",
+    "en": "Yes, I rumble contentedly. You are clever."
+   },
+   "falsch": {
+    "de": "Nein. Du hörst mich, nachdem du den Blitz siehst.",
+    "en": "No. You hear me after you see the lightning."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "tengu": {
+  "name": {
+   "de": "Tengu",
+   "en": "Tengu"
+  },
+  "hintergrund": {
+   "de": "Geflügelte Berggeister Japans mit Schnabel oder langer Nase. Oft tragen sie die Kleidung von Bergmönchen.",
+   "en": "Winged mountain spirits of Japan with a beak or long nose. They often wear the clothes of mountain monks."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Tengu sind Wesen aus Japan, halb Vogel, halb Mensch. Sie leben in den Bergen und sind oft rotgesichtig.",
+    "origin_and_history": "Der Name kommt vielleicht vom chinesischen Tiāngǒu, einem kometenartigen Hundeungeheuer. Die älteste japanische Erwähnung steht im Nihon Shoki von 720. Anfangs sahen Tengu wie Greifvögel mit Flügeln und Schnabel aus, die lange Nase kam erst um das 14. Jahrhundert dazu.",
+    "stories_and_traits": "In frühen buddhistischen Geschichten stören Tengu Mönche. Man hielt sie für Geister stolzer Priester, darum heißt tengu ni naru (zum Tengu werden), eingebildet zu sein. Später wurden sie zu Beschützern der Berge, doch noch gefährlich. In Volksmärchen sind sie oft tölpelhaft und lassen sich überlisten. Ab dem 13. Jahrhundert sieht man sie mit den Yamabushi, den Bergasketen des Shugendō. Es heißt, sie lehrten Krieger wie Minamoto no Yoshitsune das Schwertkämpfen.",
+    "today": "Tengu begegnen uns in Filmen, Comics und Spielen. Ihre Masken gehören noch zu manchen Dorffesten.",
+    "think_about_it": "Warum wurde ein Wesen, das Stolz bestrafte, zum Beschützer der Berge?"
+   },
+   "en": {
+    "summary": "Tengu are beings from Japan, part bird, part human. They live in the mountains and often have red faces.",
+    "origin_and_history": "The name may come from the Chinese tiāngǒu, a comet-like dog monster. The earliest Japanese mention is in the Nihon Shoki of 720. At first tengu looked like kite-like birds with wings and a beak; the long nose came around the 14th century.",
+    "stories_and_traits": "In early Buddhist tales tengu trouble monks. They were thought to be the ghosts of proud priests, so tengu ni naru (to become a tengu) means to be conceited. Later they became protectors of the mountains, though still dangerous. In folk tales they are often foolish and easily tricked. From the 13th century they are shown with the yamabushi, the mountain ascetics of Shugendō. It is said they taught warriors like Minamoto no Yoshitsune swordsmanship.",
+    "today": "Tengu appear in films, comics and games. Their masks still belong to some village festivals.",
+    "think_about_it": "Why did a being that punished pride become a protector of the mountains?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Tengu"
+  ],
+  "korrekturen": "Entwurf im Kern bestätigt (Stolz, Yamabushi, Schwertlehrer, Bedeutung der Redewendung). Ergänzt: Name vermutlich chinesisch, älteste Erwähnung 720, lange Nase erst ca. 14. Jh., Volksmärchen mit tölpelhaften Tengu. Die Deutung als Spannung zwischen Tempeln und Shugendō wurde in der gelesenen Quelle nicht gefunden und weggelassen. Es wurde nur der erste Teil der Seite gelesen (Rest: 100000 Zeichen später). Begegnung by_alignment_roll unverändert (Volksgestalt, kein Duell).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet die Redewendung tengu ni naru?",
+     "en": "What does the phrase tengu ni naru mean?"
+    },
+    "antworten": {
+     "de": [
+      "Eingebildet werden",
+      "Sehr schnell laufen",
+      "In die Berge ziehen"
+     ],
+     "en": [
+      "To become conceited",
+      "To run very fast",
+      "To move to the mountains"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Mit welchen Bergasketen werden Tengu seit dem 13. Jahrhundert gezeigt?",
+     "en": "With which mountain ascetics have tengu been shown since the 13th century?"
+    },
+    "antworten": {
+     "de": [
+      "Mit den Yamabushi",
+      "Mit den Samurai",
+      "Mit den Ninja"
+     ],
+     "en": [
+      "With the yamabushi",
+      "With the samurai",
+      "With the ninja"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wer auf dem Gipfel prahlt, soll sich nicht wundern, wenn jemand Gefiedertes lacht.",
+   "en": "Whoever boasts on the summit should not be surprised if someone feathered laughs."
+  },
+  "gruss": {
+   "de": "Ho! Wer kommt da so stolz den Berg herauf?",
+   "en": "Ho! Who comes up the mountain so proudly?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was geht um die ganze Welt, bleibt aber in der Ecke?",
+    "en": "What goes around the whole world but stays in the corner?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Briefmarke",
+     "Ein Kompass",
+     "Eine Landschaft"
+    ],
+    "en": [
+     "A stamp",
+     "A compass",
+     "A landscape"
+    ]
+   },
+   "geloest": {
+    "de": "Ha, gut. Deine Nase ist kürzer als meine, dein Kopf nicht.",
+    "en": "Ha, good. Your nose is shorter than mine, your mind is not."
+   },
+   "falsch": {
+    "de": "Falsch. Es klebt in einer Ecke.",
+    "en": "Wrong. It sticks in a corner."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "glocke",
+   "bitte": {
+    "de": "Der Bergpfad ist im Nebel kaum zu finden. Hänge bitte eine Glocke auf, damit Wanderer ihn hören.",
+    "en": "The mountain path is hard to find in the fog. Please hang a bell so walkers can hear it."
+   },
+   "dank": {
+    "de": "Schön klingt das. Mögen alle Pilger sicher ankommen.",
+    "en": "That sounds fine. May all pilgrims arrive safely."
+   }
+  },
+  "gespraech": null
+ },
+ "shuten-d-ji": {
+  "name": {
+   "de": "Shuten-dōji",
+   "en": "Shuten-dōji"
+  },
+  "hintergrund": {
+   "de": "Der Anführer der Oni am Berg Ōe. Nach der Sage wird er mit vergiftetem Sake überlistet.",
+   "en": "Chief of the oni on Mount Ōe. In the legend he is tricked with poisoned sake."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Shuten-dōji ist ein sagenhafter Anführer der Oni, der japanischen Dämonen. Sein Name bedeutet etwa Sake trinkender Junge.",
+    "origin_and_history": "Der älteste bekannte Text ist die Ōeyama Ekotoba aus dem 14. Jahrhundert. Darin verschleppt er junge Frauen aus Kyoto. In der Version Otogi Bunko liegt sein Versteck am Berg Ōe nordwestlich von Kyoto, andere Fassungen nennen den Berg Ibuki in Shiga.",
+    "stories_and_traits": "Der Held Minamoto no Yorimitsu, auch Raikō genannt, kommt mit seinen Gefährten als Bergmönch verkleidet. Die Götter geben ihnen einen Sake, der Dämonen betäubt. Der Oni trinkt, schläft ein und wird besiegt. Der Sake ist das Kennzeichen der Geschichte.",
+    "today": "Im Tempel Nariaiji bei Kyoto bewahrt man eine Flasche und einen Becher auf, die den Sake enthalten haben sollen. Am Hang Oi-no-Saka gibt es einen Schrein, an dem man Sake verspritzt. Einige Schwerter der Sage stehen in Schreinen und Museen.",
+    "think_about_it": "Warum erzählt man gern Geschichten, in denen ein Starker durch List verliert?"
+   },
+   "en": {
+    "summary": "Shuten-dōji is a legendary chief of the oni, Japanese demons. His name means roughly sake-drinking boy.",
+    "origin_and_history": "The oldest known text is the Ōeyama Ekotoba from the 14th century. In it he carries off young women from Kyoto. In the Otogi Bunko version his lair is on Mount Ōe northwest of Kyoto; other versions name Mount Ibuki in Shiga.",
+    "stories_and_traits": "The hero Minamoto no Yorimitsu, also called Raikō, arrives with his companions disguised as mountain monks. The gods give them a sake that stuns demons. The oni drinks, falls asleep and is defeated. Sake is the hallmark of the story.",
+    "today": "The temple Nariaiji near Kyoto keeps a bottle and cup said to have held the sake. At the slope Oi-no-Saka there is a shrine where people sprinkle sake. Some swords of the legend are kept in shrines and museums.",
+    "think_about_it": "Why do people like stories in which a strong one loses to a trick?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Shuten-d%C5%8Dji"
+  ],
+  "korrekturen": "Entwurf im Kern bestätigt. Ergänzt: Name = Sake trinkender Junge; der Berg ist je nach Fassung Ōe oder Ibuki; älteste Fassung 14. Jh. Die Deutungen als Erinnerung an Bergräuber oder Randgruppen wurden in der gelesenen Quelle nicht gefunden und weggelassen. Gewalt abgemildert (der Schluss mit der Enthauptung nur als besiegt). Reale Figur Minamoto no Yorimitsu (Raikō) kommt vor. Begegnung duel bleibt (nicht mehr verehrte Sagenfigur).",
+  "fsk": 12,
+  "fsk_grund": "Entführung und Kampf werden erwähnt; Gewalt nur angedeutet.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie überlisten Raikō und seine Gefährten den Oni?",
+     "en": "How do Raikō and his companions trick the oni?"
+    },
+    "antworten": {
+     "de": [
+      "Mit Sake, der Dämonen betäubt",
+      "Mit einem Zauberspiegel",
+      "Mit lauter Musik"
+     ],
+     "en": [
+      "With sake that stuns demons",
+      "With a magic mirror",
+      "With loud music"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Als wer verkleidet sich Raikō mit seinen Gefährten?",
+     "en": "As whom do Raikō and his companions disguise themselves?"
+    },
+    "antworten": {
+     "de": [
+      "Als Bergmönche",
+      "Als Händler",
+      "Als Bauern"
+     ],
+     "en": [
+      "As mountain monks",
+      "As merchants",
+      "As farmers"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Berg im Nordwesten soll ein Riese hausen, der nichts so liebt wie einen guten Trunk.",
+   "en": "On the mountain in the northwest a giant is said to live who loves nothing like a good drink."
+  },
+  "gruss": {
+   "de": "Ein Gast! Setz dich, trink mit mir, solange du kannst.",
+   "en": "A guest! Sit down, drink with me while you can."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "yamauba": {
+  "name": {
+   "de": "Yamauba",
+   "en": "Yamauba"
+  },
+  "hintergrund": {
+   "de": "Eine alte Frau tief in den Bergen. Sie kann Reisende bedrohen oder reich beschenken.",
+   "en": "An old woman deep in the mountains. She may threaten travellers or reward them richly."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Yamauba ist ein Yōkai, ein Wesen aus der japanischen Volkserzählung. Meist ist sie eine alte Frau im Gebirge, die gefährlich oder gütig sein kann.",
+    "origin_and_history": "Man sagt, sie sieht aus wie eine Alte mit wirrem, goldweißem Haar. Betroffen sind in den Geschichten vor allem Reisende und Händler auf Bergpfaden. Wie sie gesehen wird, ist von Gegend zu Gegend verschieden.",
+    "stories_and_traits": "In manchen Märchen belohnt sie ein freundliches Mädchen mit Schätzen und bestraft dessen gemeine Schwester. In anderen Geschichten jagt sie Reisende. Sie gehört auch zur Sage von Kintarō, dem starken Jungen: Einmal zieht sie ihn auf, und er wird später der Krieger Sakata no Kintoki.",
+    "today": "In der Gegend von Kōchi heißt es, eine Yamauba im Haus bringe Reichtum, und manche Familien verehren sie. In Spielen und Büchern kommt sie bis heute vor.",
+    "think_about_it": "Warum zeigen Geschichten dieselbe Gestalt einmal hilfreich und einmal furchterregend?"
+   },
+   "en": {
+    "summary": "The yamauba is a yōkai, a being from Japanese folk tales. Usually she is an old woman in the mountains who can be dangerous or kind.",
+    "origin_and_history": "She is said to look like an old woman with wild, golden-white hair. In the stories those affected are mostly travellers and traders on mountain paths. How she is seen differs from place to place.",
+    "stories_and_traits": "In some tales she rewards a kind girl with treasure and punishes her mean sister. In other stories she chases travellers. She is also part of the legend of Kintarō, the strong boy: in one version she raises him, and he later becomes the warrior Sakata no Kintoki.",
+    "today": "In the Kōchi area it is said that a yamauba in the house brings wealth, and some families worship her. She still appears in games and books.",
+    "think_about_it": "Why do stories show the same figure once as helpful and once as frightening?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Yama-uba"
+  ],
+  "korrekturen": "Entwurf: »Mutter Kintarōs«. Belegt ist nur: in einer Fassung zieht sie ihn auf, in einer anderen will sie ihn fressen. Die Deutungen mit ubasute und feministischen Lesarten wurden in der gelesenen Quelle nicht gefunden und weggelassen. Das Fressen von Menschen nur als Gefahr angedeutet. In Kōchi wird sie teils als Schutzgottheit verehrt; da die Begegnung kein Duell ist, bleibt by_alignment_roll.",
+  "fsk": 12,
+  "fsk_grund": "Sie soll Reisende bedrohen; Gewalt nur angedeutet.",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer wurde nach manchen Geschichten von der Yamauba aufgezogen?",
+     "en": "Who was raised by the yamauba in some stories?"
+    },
+    "antworten": {
+     "de": [
+      "Kintarō",
+      "Momotarō",
+      "Urashima Tarō"
+     ],
+     "en": [
+      "Kintarō",
+      "Momotarō",
+      "Urashima Tarō"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was soll nach dem Glauben in Kōchi eine Yamauba im Haus bringen?",
+     "en": "What is a yamauba in the house said to bring in Kōchi?"
+    },
+    "antworten": {
+     "de": [
+      "Reichtum",
+      "Regen",
+      "Krankheit"
+     ],
+     "en": [
+      "Wealth",
+      "Rain",
+      "Illness"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im tiefen Gebirge brennt bei Nacht ein Licht in einer Hütte. Wer klopft, hat entweder Glück oder Pech.",
+   "en": "In the deep mountains a light burns at night in a hut. Whoever knocks has either luck or bad luck."
+  },
+  "gruss": {
+   "de": "Komm herein, Kind. Es ist kalt, und ich habe lange niemanden gesehen.",
+   "en": "Come in, child. It is cold, and I have not seen anyone for a long time."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was hat Blätter, ist aber kein Baum?",
+    "en": "What has leaves but is not a tree?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Buch",
+     "Ein Strauch",
+     "Ein Blumenstrauß"
+    ],
+    "en": [
+     "A book",
+     "A bush",
+     "A bouquet"
+    ]
+   },
+   "geloest": {
+    "de": "Klug. Ich habe lange keines mehr gelesen.",
+    "en": "Clever. I have not read one for a long time."
+   },
+   "falsch": {
+    "de": "Nein, nein. Denk an etwas, das man liest.",
+    "en": "No, no. Think of something you read."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "wolle",
+   "bitte": {
+    "de": "Meine Finger sind steif, und ich möchte spinnen. Bringst du mir ein Wollknäuel?",
+    "en": "My fingers are stiff and I want to spin. Will you bring me a ball of wool?"
+   },
+   "dank": {
+    "de": "Ein gutes Knäuel. Geh mit Glück, Kind.",
+    "en": "A good ball of wool. Go with luck, child."
+   }
+  },
+  "gespraech": null
+ },
+ "satori": {
+  "name": {
+   "de": "Satori",
+   "en": "Satori"
+  },
+  "hintergrund": {
+   "de": "Ein affenartiges Bergwesen, das Gedanken liest. Es ist schneller, als man denken kann.",
+   "en": "A monkey-like mountain creature that reads thoughts. It is faster than you can think."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Satori sind affenähnliche Yōkai aus den Bergen von Hida und Mino, dem heutigen Gifu. Sie lesen Gedanken.",
+    "origin_and_history": "Sie sprechen aus, was ein Mensch denkt, schneller, als er es selbst kann. Der Maler Toriyama Sekien zeichnete sie im Buch Konjaku Gazu Zoku Hyakki nach dem Vorbild des Yamako. Der Name stammt vom Wort satoru, Gedanken lesen.",
+    "stories_and_traits": "Manchen Erzählungen nach wollen sie Menschen fressen oder töten, fliehen aber, wenn sie erschrecken. Andere sagen, sie täten den Menschen in den Bergen nichts. Eine bekannte Nacherzählung lässt einen Holzfäller sie durch einen zufällig wegfliegenden Axtkopf erschrecken.",
+    "today": "Heute tauchen Satori in Spielen und Comics auf. Auch einige Namen sind nach ihnen benannt.",
+    "think_about_it": "Wie reagiert man auf etwas, das man nicht vorhersagen konnte, wenn man sonst alles vorhersagt?"
+   },
+   "en": {
+    "summary": "The satori are monkey-like yōkai from the mountains of Hida and Mino, now Gifu. They read thoughts.",
+    "origin_and_history": "They speak aloud what a person is thinking, faster than the person can. The artist Toriyama Sekien drew them in Konjaku Gazu Zoku Hyakki, modelled on the yamako. The name comes from the verb satoru, to read minds.",
+    "stories_and_traits": "In some accounts they try to eat or kill people but flee when startled. Others say they do no harm to those who work in the mountains. A well-known retelling has a woodcutter startle one by an axe head that flies off by accident.",
+    "today": "Today satori appear in games and comics. Some names are also based on them.",
+    "think_about_it": "How do you react to something unpredictable if you can usually predict everything?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Satori_(folklore)"
+  ],
+  "korrekturen": "Entwurf: »besiegt, wenn Axtkopf zufällig wegfliegt«. Die gelesene Seite nennt weder Holzfäller noch Axt, nur dass Satori fliehen, wenn man sie erschreckt; die Axt-Geschichte wird daher als »bekannte Nacherzählung« gekennzeichnet (unbelegt in der Quelle). Die Zen-Deutung des Entwurfs wurde weggelassen. Begegnung by_alignment_roll unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wo leben die Satori nach der Überlieferung?",
+     "en": "Where do the satori live, according to tradition?"
+    },
+    "antworten": {
+     "de": [
+      "In den Bergen von Hida und Mino",
+      "Auf Inseln im Meer",
+      "In den Wäldern von Hokkaido"
+     ],
+     "en": [
+      "In the mountains of Hida and Mino",
+      "On islands in the sea",
+      "In the forests of Hokkaido"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Woher kommt der Name Satori?",
+     "en": "Where does the name satori come from?"
+    },
+    "antworten": {
+     "de": [
+      "Vom Wort für Gedanken lesen",
+      "Vom Wort für Berg",
+      "Vom Wort für Affe"
+     ],
+     "en": [
+      "From the word for reading minds",
+      "From the word for mountain",
+      "From the word for monkey"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Bergwald soll jemand deine Gedanken sagen, noch bevor du sie ganz gedacht hast.",
+   "en": "In the mountain forest someone is said to speak your thoughts before you have finished thinking them."
+  },
+  "gruss": {
+   "de": "Du willst fragen, wie ich heiße. Satori.",
+   "en": "You want to ask my name. Satori."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Wenn du mich nennst, bin ich weg. Wer bin ich?",
+    "en": "When you say my name, I am gone. Who am I?"
+   },
+   "antworten": {
+    "de": [
+     "Das Schweigen",
+     "Der Wind",
+     "Die Angst"
+    ],
+    "en": [
+     "Silence",
+     "The wind",
+     "Fear"
+    ]
+   },
+   "geloest": {
+    "de": "Hm. Das habe ich nicht kommen sehen.",
+    "en": "Hm. I did not see that coming."
+   },
+   "falsch": {
+    "de": "Falsch. Das wusste ich schon, bevor du es sagtest.",
+    "en": "Wrong. I knew that before you said it."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "holz",
+   "bitte": {
+    "de": "Ein Holzfäller war hier und ließ mich erschrocken zurück. Bringst du mir Feuerholz für die Nacht?",
+    "en": "A woodcutter was here and left me startled. Will you bring me firewood for the night?"
+   },
+   "dank": {
+    "de": "Ich wusste es. Danke trotzdem.",
+    "en": "I knew it. Thank you anyway."
+   }
+  },
+  "gespraech": null
+ },
+ "nian": {
+  "name": {
+   "de": "Nian",
+   "en": "Nian"
+  },
+  "hintergrund": {
+   "de": "Ein Ungeheuer, das zu Neujahr aus Bergen oder Meer kommt. Rot, Feuer und Lärm vertreiben es.",
+   "en": "A beast said to come from mountains or sea at New Year. Red, fire and noise drive it away."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Nian ist ein Ungeheuer aus der chinesischen Überlieferung. Es soll im Meer oder in den Bergen leben und zum Neujahr in die Dörfer kommen.",
+    "origin_and_history": "Die ältesten Texte, die den Nian als Tier beschreiben, stammen erst aus dem frühen 20. Jahrhundert. Ob es ein alter Volksglaube oder eine örtliche Erzählung ist, bleibt unklar. Alte Bücher beschreiben Neujahrsbräuche, nennen aber kein Wesen namens Nian.",
+    "stories_and_traits": "Der Nian soll sich vor Lärm, Feuer und der Farbe Rot fürchten. Darum hängt man rote Laternen und Sprüche auf, trägt Rot und macht mit Trommeln, Töpfen und Feuerwerk Lärm. In einer Fassung gibt ein alter Besucher den Dorfbewohnern den Rat. In einer anderen fängt ein Mönch den Nian und macht ihn zu seinem Reittier.",
+    "today": "Das Neujahrsfest heißt Guo Nian, den Nian überwinden. Rote Dekoration und Feuerwerk erinnern bis heute an die Geschichte.",
+    "think_about_it": "Warum erklären Menschen Bräuche gern mit einer Geschichte?"
+   },
+   "en": {
+    "summary": "The Nian is a beast from Chinese tradition. It is said to live in the sea or the mountains and to come to the villages at New Year.",
+    "origin_and_history": "The earliest texts that describe the Nian as a creature date only from the early 20th century. Whether it is old folk belief or a local tale is unclear. Old books describe New Year customs but name no creature called Nian.",
+    "stories_and_traits": "The Nian is said to fear loud noise, fire and the colour red. That is why people hang red lanterns and couplets, wear red, and make noise with drums, pots and fireworks. In one version an old visitor advises the villagers. In another, a monk captures the Nian and makes it his mount.",
+    "today": "The New Year festival is called Guo Nian, to overcome the Nian. Red decorations and fireworks still recall the story.",
+    "think_about_it": "Why do people like to explain customs with a story?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Nian_(monster)"
+  ],
+  "korrekturen": "Entwurf bestätigt. Betont: älteste schriftliche Belege erst frühes 20. Jh., alte Texte kennen keinen Nian; Gestalt je nach Fassung verschieden (löwenartig bis größer als ein Elefant). Das Fressen von Menschen weggelassen (nur Dorf besucht). Die Fassung »alter Mann überlistet« erscheint als alter Besucher, der Rat gibt. Begegnung duel bleibt (Brauchtumsfigur, kein Gott).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wovor soll sich der Nian fürchten?",
+     "en": "What is the Nian said to fear?"
+    },
+    "antworten": {
+     "de": [
+      "Lärm, Feuer und Rot",
+      "Wasser und Kälte",
+      "Musik und Blumen"
+     ],
+     "en": [
+      "Noise, fire and red",
+      "Water and cold",
+      "Music and flowers"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie heißt das chinesische Neujahrsfest, in dem der Nian steckt?",
+     "en": "What is the Chinese New Year festival called that contains the Nian?"
+    },
+    "antworten": {
+     "de": [
+      "Guo Nian",
+      "Qing Ming",
+      "Zhong Qiu"
+     ],
+     "en": [
+      "Guo Nian",
+      "Qing Ming",
+      "Zhong Qiu"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wenn das Jahr zu Ende geht, wird das Dorf rot und laut. Das hat einen guten Grund.",
+   "en": "When the year ends, the village turns red and loud. There is a good reason."
+  },
+  "gruss": {
+   "de": "Grrr! Ist es schon Neujahr? Ich habe Hunger!",
+   "en": "Grrr! Is it New Year yet? I am hungry!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "baigujing": {
+  "name": {
+   "de": "Baigujing",
+   "en": "Baigujing"
+  },
+  "hintergrund": {
+   "de": "Der Weiße-Knochen-Geist aus der Reise nach Westen. Er verkleidet sich dreimal, um den Mönch Tang Sanzang zu täuschen.",
+   "en": "The White Bone Spirit of Journey to the West. She disguises herself three times to trick the monk Tang Sanzang."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Baigujing ist ein gestaltwandelnder Dämon im chinesischen Roman Die Reise nach Westen aus dem 16. Jahrhundert. Sie will den Mönch Tang Sanzang überlisten.",
+    "origin_and_history": "In Kapitel 27 des Romans, der Wu Cheng'en zugeschrieben wird, trifft die Reisegruppe auf sie. Der Name wird in einer englischen Übersetzung als White Bone Spirit wiedergegeben.",
+    "stories_and_traits": "Sie erscheint nacheinander als Mädchen aus dem Dorf, als alte Frau und als alter Mann. Nur Sun Wukong, der Affenkönig, durchschaut sie. Tang Sanzang glaubt ihm nicht und schickt ihn fort, bis die Gefährten zu spät merken, wen sie vor sich hatten. Am Ende zeigt sich ein Skelett.",
+    "today": "Die Geschichte wird in Opern, Filmen und Serien erzählt. Sie lehrt, dass man hinter den Schein schauen soll.",
+    "think_about_it": "Wann hast du schon einmal jemandem nicht geglaubt, der recht hatte?"
+   },
+   "en": {
+    "summary": "Baigujing is a shape-shifting demon in the Chinese novel Journey to the West from the 16th century. She tries to trick the monk Tang Sanzang.",
+    "origin_and_history": "She is met by the travelling group in chapter 27 of the novel, which is credited to Wu Cheng'en. In one English translation the name is rendered as White Bone Spirit.",
+    "stories_and_traits": "She appears in turn as a village girl, an old woman and an old man. Only Sun Wukong, the Monkey King, sees through her. Tang Sanzang does not believe him and sends him away, until the companions realise too late who they faced. In the end a skeleton is revealed.",
+    "today": "The story is told in operas, films and series. It teaches that you should look beyond appearances.",
+    "think_about_it": "When did you last fail to believe someone who was right?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/White_Bone_Demon"
+  ],
+  "korrekturen": "Entwurf bestätigt (dreimal verkleidet, Sun Wukong, Tang Sanzang). Ergänzt: drei Verkleidungen (Mädchen, alte Frau, alter Mann), Kapitel 27, Roman 16. Jh. Gewalt (Töten der Verkleideten, Fressen des Fleisches) nur angedeutet. Die Wikipedia-Seite sagt zur Romanherkunft wenig. Die Deutungen des Entwurfs (Wahrnehmung, Buddhismus) wurden nicht belegt und sind als Lehre allgemein formuliert.",
+  "fsk": 12,
+  "fsk_grund": "Gestalt, die Menschen fressen will; Gewalt nur angedeutet.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welchen drei Gestalten tritt Baigujing auf?",
+     "en": "In which three forms does Baigujing appear?"
+    },
+    "antworten": {
+     "de": [
+      "Mädchen, alte Frau, alter Mann",
+      "Fuchs, Katze, Hund",
+      "Mönch, Händler, Soldat"
+     ],
+     "en": [
+      "Girl, old woman, old man",
+      "Fox, cat, dog",
+      "Monk, merchant, soldier"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wer durchschaut Baigujing als Einziger?",
+     "en": "Who alone sees through Baigujing?"
+    },
+    "antworten": {
+     "de": [
+      "Sun Wukong",
+      "Zhu Bajie",
+      "Tang Sanzang"
+     ],
+     "en": [
+      "Sun Wukong",
+      "Zhu Bajie",
+      "Tang Sanzang"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wer am Hang ein freundliches Mädchen mit Früchten trifft, sollte zweimal hinsehen.",
+   "en": "Whoever meets a friendly girl with fruit on the slope should look twice."
+  },
+  "gruss": {
+   "de": "Reisender, möchtest du nicht von meinen Früchten kosten?",
+   "en": "Traveller, would you not like to taste my fruit?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "pixiu": {
+  "name": {
+   "de": "Pixiu",
+   "en": "Pixiu"
+  },
+  "hintergrund": {
+   "de": "Ein geflügeltes Mischwesen, das Gold und Schätze frisst und sie behält. Heute ein beliebter Glücksbringer.",
+   "en": "A winged hybrid that eats gold and treasure and keeps it. Today a popular lucky charm."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Pixiu ist ein chinesisches Mischwesen mit Drachenkopf, Löwenkörper und Federflügeln. Man hält ihn für ein Glückszeichen für Reichtum.",
+    "origin_and_history": "Die Han-Zeit (206 v. Chr. bis 220 n. Chr.) kennt ihn schon, im Buch der Han heißt er Taobo. Er stand für militärische Stärke und zierte Kriegsbanner. Kaiser Wu soll ihn Schatz des Kaisers genannt haben, und bis zum Ende der Qing-Zeit gehörte er nur dem Hof. Statuen bewachten Gräber und Dächer wichtiger Gebäude.",
+    "stories_and_traits": "Männliche Pixiu haben ein Geweih, weibliche (Bixie) zwei, doch heute zeigt man meist nur eines. Eine Volkserzählung sagt, der Jadekaiser habe den Pixiu bestraft und ihn so verschlossen, dass er Schätze nur aufnehmen und nie abgeben kann. Das Bild steht für Reichtum, den man erwirbt und behält.",
+    "today": "In Geschäften und im Feng Shui stellt man gern Pixiu-Figuren auf, um Reichtum anzuziehen.",
+    "think_about_it": "Ist Reichtum behalten wirklich dasselbe wie Glück?"
+   },
+   "en": {
+    "summary": "The pixiu is a Chinese hybrid with a dragon's head, a lion's body and feathered wings. It is seen as a lucky sign for wealth.",
+    "origin_and_history": "The Han period (206 BC to 220 AD) already knows it; in the Book of Han it is called Taobo. It stood for military strength and decorated battle banners. Emperor Wu is said to have called it the Treasure of the Emperor, and until the end of the Qing period it belonged only to the court. Statues guarded tombs and the roofs of important buildings.",
+    "stories_and_traits": "Male pixiu have one antler and female ones (bixie) two, but today usually only one is shown. A folk tale says the Jade Emperor punished the pixiu so that it can only take in treasure and never give it up. The image stands for wealth that is gained and kept.",
+    "today": "In shops and in feng shui people like to set up pixiu figures to attract wealth.",
+    "think_about_it": "Is keeping wealth really the same as being happy?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Pixiu"
+  ],
+  "korrekturen": "Entwurf: »Löwen-Wesen mit Flügeln, frisst Gold und Silber«. Genauer: Drachenkopf, Löwenkörper, Flügel; Gold und Schätze. Der Teil mit dem fehlenden Ausgang ist eine Volkserzählung (Jadekaiser bestraft ihn), kein alter Beleg; im Text kindgerecht ohne Körperdetails gefasst. Han-Zeit, Taobo, militärischer Bezug und Kaiser Wu bestätigt. Begegnung help unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Aus welchen Tieren besteht der Pixiu hauptsächlich?",
+     "en": "Which animals mainly make up the pixiu?"
+    },
+    "antworten": {
+     "de": [
+      "Drache und Löwe",
+      "Wolf und Adler",
+      "Stier und Schlange"
+     ],
+     "en": [
+      "Dragon and lion",
+      "Wolf and eagle",
+      "Bull and snake"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wofür stand der Pixiu in der Han-Zeit?",
+     "en": "What did the pixiu stand for in the Han period?"
+    },
+    "antworten": {
+     "de": [
+      "Für militärische Stärke",
+      "Für gute Ernte",
+      "Für Reisen"
+     ],
+     "en": [
+      "Military strength",
+      "A good harvest",
+      "Travel"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wer eine Münze am Weg findet, sollte sie einem geflügelten Löwen zeigen, sagt man.",
+   "en": "They say whoever finds a coin on the road should show it to a winged lion."
+  },
+  "gruss": {
+   "de": "Hast du etwas Glänzendes für mich? Ich behalte es gut.",
+   "en": "Do you have something shiny for me? I will keep it well."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "muenze",
+   "bitte": {
+    "de": "Ich bewache den Pass und habe seit Tagen nichts Glänzendes gesehen. Schenkst du mir eine Münze?",
+    "en": "I guard the pass and have seen nothing shiny for days. Will you give me a coin?"
+   },
+   "dank": {
+    "de": "Die behalte ich für dich. Dein Weg bleibt reich an Glück.",
+    "en": "I will keep this for you. Your path will stay rich in luck."
+   }
+  },
+  "gespraech": null
+ }
+}

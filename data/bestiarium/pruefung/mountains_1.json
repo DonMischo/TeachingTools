@@ -1,0 +1,571 @@
+{
+ "tatzelwurm": {
+  "name": {"de": "Tatzelwurm", "en": "Tatzelwurm"},
+  "hintergrund": {"de": "Schlangenartiges Wesen mit Katzengesicht und kurzen Beinen, von dem Hirten und Jäger in den Alpen erzählen.", "en": "A snake-like creature with a cat's face and stubby legs, told of by herders and hunters in the Alps."},
+  "wiki": {
+   "de": {
+    "summary": "Der Tatzelwurm ist ein drachenartiges Wesen aus der Alpensage. Er soll ein Katzengesicht, einen Schlangenkörper und kurze Beine haben.",
+    "origin_and_history": "Erzählungen vom Tatzelwurm gibt es in Bayern, Österreich, der Schweiz, Italien und Frankreich. In der Schweiz hieß er oft Stollenwurm. Schon 1723 zeichnete der Gelehrte Johann Jakob Scheuchzer Alpendrachen, die danach als »Scheuchzers Drachen« bekannt wurden. Im 19. Jahrhundert glaubte der Forscher Dalla Torre, dahinter stünden nur bekannte Eidechsen und Schlangen.",
+    "stories_and_traits": "Man beschreibt den Tatzelwurm als ein bis zwei Meter lang, mit zwei oder vier kurzen Beinen. Er soll zischen oder pfeifen und giftig sein. Der Forscher Samuel Studer schrieb, er zeige sich bei feuchtem, wechselhaftem Wetter, und setzte eine Belohnung für ein echtes Tier aus. Gefunden wurde nie eines.",
+    "today": "Heute gilt der Tatzelwurm als Sage und als Fall für die Kryptozoologie, die Suche nach unbewiesenen Tieren. Manche Fachleute meinen, Berichte könnten auf Salamander, Eidechsen oder Fischotter zurückgehen. In Gaststätten und auf Souvenirs ist er ein beliebtes Alpen-Maskottchen.",
+    "think_about_it": "Warum erfinden Menschen in unwegsamen Bergen gern seltsame Tiere?"
+   },
+   "en": {
+    "summary": "The Tatzelwurm is a dragon-like creature from Alpine folklore. It is said to have a cat's face, a serpent's body and short legs.",
+    "origin_and_history": "Stories of the Tatzelwurm are told in Bavaria, Austria, Switzerland, Italy and France. In Switzerland it was often called the Stollenwurm. As early as 1723 the scholar Johann Jakob Scheuchzer drew Alpine dragons, later known as Scheuchzer's dragons. In the 1800s the researcher Dalla Torre argued that the reports came from known lizards and snakes.",
+    "stories_and_traits": "The Tatzelwurm is described as one to two metres long, with two or four short legs. It is said to hiss or whistle and to be poisonous. The researcher Samuel Studer wrote that it appears in damp, changeable weather, and offered a reward for a real specimen. None was ever found.",
+    "today": "Today the Tatzelwurm counts as a legend and a case for cryptozoology, the search for unproven animals. Some experts think the reports may come from salamanders, lizards or otters. In inns and on souvenirs it is a popular Alpine mascot.",
+    "think_about_it": "Why do people like to invent strange animals in remote mountains?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Tatzelwurm"],
+  "korrekturen": "Entwurf sagte „Hirten berichten“; belegt sind Berichte ab dem 17./18. Jh. (Wagner 1680, Scheuchzer 1723) und Dalla Torres Deutung 1887. Alter „18./19. Jh.“ erweitert. Begegnung riddle und FSK unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {"frage": {"de": "Wie hieß der Tatzelwurm in der Schweiz oft?", "en": "What was the Tatzelwurm often called in Switzerland?"}, "antworten": {"de": ["Stollenwurm", "Bergstier", "Felsdrache"], "en": ["Stollenwurm", "Mountain bull", "Rock dragon"]}},
+   {"frage": {"de": "Welches Gesicht soll der Tatzelwurm haben?", "en": "What kind of face is the Tatzelwurm said to have?"}, "antworten": {"de": ["Ein Katzengesicht", "Ein Hundegesicht", "Ein Adlergesicht"], "en": ["A cat's face", "A dog's face", "An eagle's face"]}}
+  ],
+  "spur": {"de": "Der Senner sagt, im Nebel habe etwas gezischt, mit einem Gesicht wie eine Katze und einem Körper wie eine dicke Schlange.", "en": "The herder says something hissed in the fog, with a face like a cat and a body like a fat snake."},
+  "gruss": {"de": "Pfffft! Wer stört mich hier auf meinem Stein?", "en": "Pfffft! Who disturbs me on my rock?"},
+  "raetsel": {
+   "frage": {"de": "Ich habe viele Zähne und beiße doch nie. Was bin ich?", "en": "I have many teeth and yet I never bite. What am I?"},
+   "antworten": {"de": ["Ein Kamm", "Eine Säge im Schrank", "Ein Zahnrad ohne Uhr"], "en": ["A comb", "A saw in a cupboard", "A cog without a clock"]},
+   "geloest": {"de": "Pfff, richtig! Du bist klüger, als du aussiehst.", "en": "Pfff, right! You are cleverer than you look."},
+   "falsch": {"de": "Falsch! Ich fauche und verstecke mich wieder im Nebel.", "en": "Wrong! I hiss and hide in the fog again."}
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "r-bezahl": {
+  "name": {"de": "Rübezahl", "en": "Rübezahl"},
+  "hintergrund": {"de": "Launischer Berggeist des Riesengebirges: schenkt den Guten, narrt die Hochmütigen und macht das Wetter.", "en": "Moody mountain spirit of the Giant Mountains: gifts the kind, tricks the arrogant and makes the weather."},
+  "wiki": {
+   "de": {
+    "summary": "Rübezahl ist ein Berggeist des Riesengebirges an der Grenze von Tschechien und Polen. Auf Tschechisch heißt er Krakonoš.",
+    "origin_and_history": "Die Geschichten gelten als sehr alt. Zum ersten Mal erwähnt wird er 1565 in einem Gedicht, und Johannes Praetorius sammelte 1662 viele Erzählungen über ihn. Woher sein Name kommt, ist unklar: Eine Erklärung nennt die Rübe, eine andere ein altes Wort für Schwanz. Später schrieben Musäus, Hauptmann und Otfried Preußler über ihn.",
+    "stories_and_traits": "Rübezahl kann ein Riese, ein Zwerg oder ein Wanderer sein und wechselt schnell die Laune. Er soll plötzlichen Nebel, Sturm und Schnee schicken. Freundliche Menschen beschenkt er mit Gaben und Heilwissen. Wer ihn verspottet, besonders mit dem Namen Rübezahl, dem spielt er Streiche. In tschechischen Geschichten beschützt er die Armen.",
+    "today": "Heute ist Rübezahl das Maskottchen der Region. In Görlitz gibt es seit 2005 ein Rübezahl-Museum. In Tschechien gibt es eine Kinderserie und ein Bier namens Krakonoš. Er steckt in Opern, Filmen und Kinderbüchern.",
+    "think_about_it": "Warum behandelt Rübezahl Menschen so verschieden, je nachdem, wie sie sich ihm gegenüber benehmen?"
+   },
+   "en": {
+    "summary": "Rübezahl is a mountain spirit of the Giant Mountains on the border of the Czech Republic and Poland. In Czech he is called Krakonoš.",
+    "origin_and_history": "The stories are considered very old. He is first mentioned in a poem of 1565, and Johannes Praetorius collected many tales about him in 1662. Where his name comes from is unclear: one explanation points to the turnip, another to an old word for tail. Later, Musäus, Hauptmann and Otfried Preußler wrote about him.",
+    "stories_and_traits": "Rübezahl can appear as a giant, a dwarf or a wanderer, and his mood changes quickly. He is said to send sudden fog, storms and snow. He rewards kind people with gifts and healing knowledge. Those who mock him, especially by calling him Rübezahl, get tricks played on them. In Czech tales he protects the poor.",
+    "today": "Today Rübezahl is the mascot of the region. There has been a Rübezahl museum in Görlitz since 2005. In the Czech Republic there is a children's TV series and a beer called Krakonoš. He appears in operas, films and children's books.",
+    "think_about_it": "Why does Rübezahl treat people so differently depending on how they behave towards him?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Rübezahl"],
+  "korrekturen": "Entwurf nannte ihn „Herr des Riesengebirges, der das Wetter lenkt“; belegt ist die enge Wetter-Verbindung (Nebel, Sturm, Schnee). Der Spott über seinen Namen als Auslöser seines Zorns ergänzt. Begegnung by_alignment_roll und FSK unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {"frage": {"de": "Wie heißt Rübezahl auf Tschechisch?", "en": "What is Rübezahl called in Czech?"}, "antworten": {"de": ["Krakonoš", "Sněžka", "Hrádek"], "en": ["Krakonoš", "Sněžka", "Hrádek"]}},
+   {"frage": {"de": "Was ärgert Rübezahl besonders?", "en": "What especially annoys Rübezahl?"}, "antworten": {"de": ["Wenn man ihn mit seinem Namen Rübezahl verspottet", "Wenn man im Wald singt", "Wenn man Pilze sammelt"], "en": ["Being mocked by the name Rübezahl", "Singing in the forest", "Picking mushrooms"]}}
+  ],
+  "spur": {"de": "Der Holzfäller flüstert, plötzlich sei Nebel aufgezogen, und der Pfad habe sich vor ihm im Kreis gedreht.", "en": "The woodcutter whispers that fog rolled in suddenly and the path turned in circles in front of him."},
+  "gruss": {"de": "Wer wandert da auf meinem Berg? Sag mir zuerst, wie du mich nennst.", "en": "Who wanders on my mountain? First tell me what you call me."},
+  "raetsel": {
+   "frage": {"de": "Was gehört dir, wird aber viel öfter von anderen benutzt als von dir?", "en": "What belongs to you, but is used by others far more often than by you?"},
+   "antworten": {"de": ["Dein Name", "Dein Mantel", "Dein Stock"], "en": ["Your name", "Your coat", "Your stick"]},
+   "geloest": {"de": "Ha, gut gedacht! Du darfst weitergehen, ohne dass es nebelt.", "en": "Ha, well thought! You may walk on without any fog."},
+   "falsch": {"de": "Nein! Jetzt zieht Nebel auf, und du suchst den Weg alleine.", "en": "No! Now fog rolls in and you must find your own way."}
+  },
+  "hilfe": {
+   "gegenstand": "laterne",
+   "bitte": {"de": "Der Nebel verschluckt meine Pfade. Leihst du mir eine Laterne, damit die Wanderer nicht verloren gehen?", "en": "The fog swallows my paths. Will you lend me a lantern so the wanderers do not get lost?"},
+   "dank": {"de": "Das war freundlich. Nimm meinen Segen mit auf den Weg.", "en": "That was kind. Take my blessing with you on your way."}
+  },
+  "gespraech": null
+ },
+ "perchta": {
+  "name": {"de": "Perchta", "en": "Perchta"},
+  "hintergrund": {"de": "Alpine Winterfigur der Rauhnächte: belohnt Fleißige, mahnt Faule. Die Perchtenläufe gibt es bis heute.", "en": "Alpine winter figure of the Twelve Nights: rewards the diligent, warns the lazy. Perchten runs still take place today."},
+  "wiki": {
+   "de": {
+    "summary": "Perchta ist eine Gestalt aus der Alpensage in Süddeutschland, Österreich und Slowenien. Sie zieht in den Rauhnächten zwischen Weihnachten und dem Dreikönigstag umher.",
+    "origin_and_history": "Zum ersten Mal ist sie im 13. Jahrhundert belegt. Man hat sie früher oft als alte Göttin gedeutet, das halten heutige Forschende aber für umstritten. Der Name könnte vom Dreikönigsabend stammen oder von einem alten Wort für »die Glänzende«. Sie wird oft mit Frau Holle verglichen.",
+    "stories_and_traits": "Perchta wacht über das Spinnen. In den Rauhnächten sollte die Arbeit am Spinnrocken fertig sein. Wer fleißig war, wird belohnt, wer faul war, bekommt Ärger. In sehr alten, grimmigen Erzählungen wurden strenge Strafen angedroht, vor allem bei gebrochenem Fasten. Mehr als eine Drohung für Kinder war das wohl nicht.",
+    "today": "Im Salzburger Land finden bis heute Perchtenläufe statt, meist am 6. Januar. Dabei ziehen Menschen mit Masken durch die Dörfer, die schönen und die schiachen (hässlichen) Perchten. Die schiachen tragen Hörner und Fellkleidung. Manche Skiorte zeigen die Läufe auch für Gäste.",
+    "think_about_it": "Wozu dienen Bräuche, die Kindern ein bisschen Angst machen, damit sie fleißig bleiben?"
+   },
+   "en": {
+    "summary": "Perchta is a figure from Alpine folklore in southern Germany, Austria and Slovenia. She roams during the Twelve Nights between Christmas and Epiphany.",
+    "origin_and_history": "She is first recorded in the 13th century. She was often read as an old goddess, but today's scholars regard that as disputed. Her name may come from Epiphany eve or from an old word meaning 'the bright one'. She is often compared with Frau Holle.",
+    "stories_and_traits": "Perchta watches over spinning. In the Twelve Nights the work at the distaff was supposed to be finished. The diligent are rewarded, the lazy get trouble. Very old, grim tales threatened harsh punishments, above all for breaking a fast. It was probably little more than a warning for children.",
+    "today": "In the Salzburg region Perchten runs still take place, mostly on 6 January. People in masks walk through the villages, the beautiful and the 'schiach' (ugly) Perchten. The ugly ones wear horns and furs. Some ski resorts also stage the runs for visitors.",
+    "think_about_it": "What is the use of customs that frighten children a little so that they stay hard-working?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Perchta"],
+  "korrekturen": "Entwurf betonte den „Bauchaufschlitzer“-Ruf; hier nur als alte Strafdrohung angedeutet, keine Gewaltdetails. Göttin-Herkunft als umstritten gekennzeichnet. FSK von 12 auf null gesenkt, da der geschriebene Text nichts Verstörendes enthält. Begegnung unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {"frage": {"de": "In welcher Zeit zieht Perchta umher?", "en": "During which time does Perchta roam?"}, "antworten": {"de": ["In den Rauhnächten zwischen Weihnachten und Dreikönig", "Im Hochsommer", "Zu Ostern"], "en": ["In the Twelve Nights between Christmas and Epiphany", "In high summer", "At Easter"]}},
+   {"frage": {"de": "Worüber wacht Perchta besonders?", "en": "What does Perchta especially watch over?"}, "antworten": {"de": ["Über das Spinnen", "Über die Ernte von Äpfeln", "Über das Bierbrauen"], "en": ["Spinning", "The apple harvest", "Beer brewing"]}}
+  ],
+  "spur": {"de": "Die Bäuerin sagt, sie lasse die Spinnerei bis zum Dreikönigstag nicht liegen, sonst gäbe es in der Nacht Ärger.", "en": "The farmer's wife says she never leaves her spinning undone before Epiphany, or there would be trouble in the night."},
+  "gruss": {"de": "Ist der Rocken fertig gesponnen? Ich schaue gern nach, was getan ist.", "en": "Is the distaff spun clean? I like to check what has been done."},
+  "raetsel": {
+   "frage": {"de": "Ich habe ein Auge und sehe doch nichts. Ich ziehe einen Schwanz hinter mir her. Was bin ich?", "en": "I have one eye and yet I see nothing. I pull a tail behind me. What am I?"},
+   "antworten": {"de": ["Eine Nadel", "Eine Spindel", "Eine Schere"], "en": ["A needle", "A spindle", "A pair of scissors"]},
+   "geloest": {"de": "Gut gesponnen, kluges Kind! Das war eine feine Antwort.", "en": "Well spun, clever child! That was a fine answer."},
+   "falsch": {"de": "Hm, nicht ganz. Gib dir beim nächsten Mal mehr Mühe.", "en": "Hm, not quite. Try harder next time."}
+  },
+  "hilfe": {
+   "gegenstand": "wolle",
+   "bitte": {"de": "Mein Spinnrocken ist leer, und die Nächte sind lang. Hast du ein Wollknäuel für mich?", "en": "My distaff is empty, and the nights are long. Do you have a ball of wool for me?"},
+   "dank": {"de": "Fleißig und hilfsbereit. Das gefällt mir. Das Jahr wird dir freundlich sein.", "en": "Hard-working and helpful. I like that. The year will be kind to you."}
+  },
+  "gespraech": null
+ },
+ "salige-frauen": {
+  "name": {"de": "Salige Frauen", "en": "Salige Frauen"},
+  "hintergrund": {"de": "Scheue, weise Frauen aus Höhlen der Alpen, die armen Bauern helfen und Lärm nicht mögen.", "en": "Shy, wise women from Alpine caves who help poor farmers and dislike noise."},
+  "wiki": {
+   "de": {
+    "summary": "Die Saligen Frauen sind scheue, hilfsbereite und weise Frauen aus der Alpensage. Man nennt sie auch Salkweiber oder weiße Frauen.",
+    "origin_and_history": "Das Wort »salig« bedeutet etwa »selig«. Die Sagen kommen vor allem aus Tirol, Kärnten und anderen Alpengegenden. Man sagt, sie lebten in Felsen- oder Gletscherhöhlen oder an Flussufern, zum Beispiel an der Drau. Manche sehen in ihnen die Erinnerung an kluge Frauen im Dorf.",
+    "stories_and_traits": "Die Saligen meiden Menschen, helfen aber armen Bauern und Besuchern, die sie überraschend finden. Sie mögen keinen Lärm. Wer ihnen in einer hellen Mondnacht begegnet, soll laut sein, damit sie sich nicht ärgern. In einer Sage aus dem Vinschgau bringen sie in einer Dürre den Buchweizen ins Tal. Am Weißensee gilt eine Salige als Heilerin und Sängerin.",
+    "today": "Die Salige Frau lebt vor allem in Sagenbüchern, Liedern und Romanen weiter. In manchen Orten erinnern Namen von Höhlen und Felsen an sie. Man sagt außerdem, sie beschützten das Wild, besonders die Gämsen.",
+    "think_about_it": "Was verraten uns Sagen über Menschen, die ruhig und hilfsbereit zu anderen sind?"
+   },
+   "en": {
+    "summary": "The Salige Frauen are shy, helpful and wise women from Alpine legend. They are also called Salkweiber or white women.",
+    "origin_and_history": "The word 'salig' means roughly 'blessed'. The legends come mainly from Tyrol, Carinthia and other Alpine areas. They are said to live in rock or glacier caves or on riverbanks, for example by the Drava. Some see in them a memory of wise women in the village.",
+    "stories_and_traits": "The Salige avoid people, but help poor farmers and visitors who find them by surprise. They do not like noise. Anyone meeting them on a bright moonlit night should be loud, so that they do not take offence. In a legend from the Vinschgau they bring buckwheat to the valley during a drought. At Lake Weissensee, one Salige is a healer and singer.",
+    "today": "The Salige Frau lives on mainly in legend books, songs and novels. In some places, names of caves and rocks recall her. It is also said that they protect game, especially chamois.",
+    "think_about_it": "What do legends tell us about people who are quiet and helpful to others?"
+   }
+  },
+  "quellen": ["https://de.wikipedia.org/wiki/Salige_Frau"],
+  "korrekturen": "Entwurf: „weiß gekleidete Frauen der Almwiesen, die Kräuter- und Wetterwissen teilen“. Belegt sind Höhlen/Flussufer, Hilfe für arme Bauern und die Lärm-Regel; Kräuter- und Wetterwissen nicht belegt, Buchweizen und Heilerin am Weißensee dafür ergänzt. Der Sagenteil mit der Liebschaft eines Bauern bewusst weggelassen. Begegnung help und FSK unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {"frage": {"de": "Was mögen die Saligen Frauen nicht?", "en": "What do the Salige Frauen dislike?"}, "antworten": {"de": ["Lärm", "Regen", "Blumen"], "en": ["Noise", "Rain", "Flowers"]}},
+   {"frage": {"de": "Was bringen sie in einer Sage aus dem Vinschgau ins Tal?", "en": "What do they bring to the valley in a legend from the Vinschgau?"}, "antworten": {"de": ["Buchweizen", "Kartoffeln", "Salz"], "en": ["Buckwheat", "Potatoes", "Salt"]}}
+  ],
+  "spur": {"de": "Die Sennerin sagt, in hellen Mondnächten wolle sie lieber laut singen, wenn sie an der Höhle vorbeigeht.", "en": "The dairymaid says that on bright moonlit nights she prefers to sing loudly when passing the cave."},
+  "gruss": {"de": "Leise, leise, Kind. Komm näher, ich tue dir nichts.", "en": "Softly, softly, child. Come closer, I will not harm you."},
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "milch",
+   "bitte": {"de": "Ein armer Hirte war bei uns zu Gast und ist durstig weitergezogen. Hast du eine Kanne Milch für ihn?", "en": "A poor shepherd visited us and went on thirsty. Do you have a jug of milk for him?"},
+   "dank": {"de": "Du hast ein gutes Herz. Wir vergessen es nicht.", "en": "You have a good heart. We shall not forget it."}
+  },
+  "gespraech": null
+ },
+ "fanggen": {
+  "name": {"de": "Fanggen", "en": "Fänggen"},
+  "hintergrund": {"de": "Behaarte Waldfrauen aus Tirol, so groß wie Bäume. Jede gehört zu einem alten Baum.", "en": "Hairy woodland women of Tyrol, tall as trees. Each belongs to an old tree."},
+  "wiki": {
+   "de": {
+    "summary": "Die Fanggen (Fänggen) sind weibliche Waldgeister aus den Alpen, vor allem aus Tirol. Meist sind sie riesig und behaart.",
+    "origin_and_history": "Sie gehören zur europäischen Sagenwelt der wilden Leute. Man findet sie in den Alpen, in Teilen von Bayern, Liechtenstein, der Schweiz und Österreich. Einzelne Fänggen hatten Namen wie Stutzamutza oder Hoachrinta, oft mit Bezug auf Bäume. Manche Sagen kennen kleinere, zwergenhafte Fänggen.",
+    "stories_and_traits": "Eine Fängge soll so groß wie ein Baum sein, mit dunklem Zottelhaar. Sie trägt eine Jacke aus Baumrinde und einen Rock aus Fell. Jede ist an einen alten Baum gebunden. Wird er gefällt, stirbt sie, und wird ein ganzer Wald gerodet, verschwinden die Fänggen. In einer Sage arbeitet eine Fängge als Magd auf einem Hof, und ein kluger Bauer täuscht sie mit dem Namen »Selber-getan«.",
+    "today": "Früher warnte man Kinder mit den Fänggen, abends im Haus zu bleiben. Heute erscheinen sie in Sagenbüchern, in Fastnachtsmasken und als Tiroler Sagenfiguren.",
+    "think_about_it": "Was sagt die Sage über die Verbindung zwischen Menschen und alten Bäumen?"
+   },
+   "en": {
+    "summary": "The Fänggen are female woodland spirits from the Alps, above all from Tyrol. Mostly they are huge and hairy.",
+    "origin_and_history": "They belong to Europe's wider tradition of wild folk. They are found in the Alps and in parts of Bavaria, Liechtenstein, Switzerland and Austria. Individual Fänggen had names such as Stutzamutza or Hoachrinta, often referring to trees. Some legends know smaller, dwarf-like Fänggen.",
+    "stories_and_traits": "A Fängge is said to be as tall as a tree, with dark, shaggy hair. She wears a jacket of bark and a skirt of fur. Each is bound to an old tree. If it is cut down, she dies, and if a whole forest is cleared, the Fänggen vanish. In one tale a Fängge works as a maid on a farm, and a clever farmer tricks her with the name 'Did-it-myself'.",
+    "today": "In the past, children were warned with the Fänggen to stay indoors in the evening. Today they appear in legend books and as Tyrolean folk figures.",
+    "think_about_it": "What does the legend say about the bond between people and old trees?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/F%C3%A4nggen"],
+  "korrekturen": "Entwurf: „behaarte wilde Frauen, mal hilfreich, mal gefährlich; verschwinden bei Verrat“. Belegt: Baumbindung (sie verschwinden, wenn der Wald gerodet wird, nicht bei Verrat), Magd-Sage. Weitergabe von Wissen nicht belegt, weggelassen. Begegnung by_alignment_roll und FSK unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {"frage": {"de": "Woraus besteht die Jacke einer Fängge?", "en": "What is a Fängge's jacket made of?"}, "antworten": {"de": ["Aus Baumrinde", "Aus Schafwolle", "Aus Leder"], "en": ["Bark", "Sheep's wool", "Leather"]}},
+   {"frage": {"de": "Was passiert mit einer Fängge, wenn ihr Baum gefällt wird?", "en": "What happens to a Fängge if her tree is cut down?"}, "antworten": {"de": ["Sie stirbt", "Sie sucht einen neuen Baum", "Sie wird zu einem Vogel"], "en": ["She dies", "She looks for a new tree", "She turns into a bird"]}}
+  ],
+  "spur": {"de": "Der Holzknecht erzählt, an der alten Fichte am Hang habe er niemals Axt oder Säge angelegt.", "en": "The woodcutter says he has never laid an axe or a saw to the old spruce on the slope."},
+  "gruss": {"de": "Hrrr! Du riechst nach Harz. Hast du etwa an meinem Baum gekratzt?", "en": "Hrrr! You smell of resin. Have you been scratching my tree?"},
+  "raetsel": {
+   "frage": {"de": "Im Sommer trage ich ein grünes Kleid, im Herbst werfe ich es ab, im Winter stehe ich nackt da. Was bin ich?", "en": "In summer I wear a green dress, in autumn I throw it off, in winter I stand bare. What am I?"},
+   "antworten": {"de": ["Ein Laubbaum", "Ein Fels", "Ein Bach"], "en": ["A deciduous tree", "A rock", "A stream"]},
+   "geloest": {"de": "Hrr, ja! Die Bäume sind meine Familie.", "en": "Hrr, yes! The trees are my family."},
+   "falsch": {"de": "Falsch! Geh mir aus den Augen, bevor ich böse werde.", "en": "Wrong! Get out of my sight before I get cross."}
+  },
+  "hilfe": {
+   "gegenstand": "apfel",
+   "bitte": {"de": "Mir knurrt der Magen, und im Wald sind die Äpfel noch hart. Hast du einen für mich?", "en": "My stomach is rumbling, and the apples in the wood are still hard. Do you have one for me?"},
+   "dank": {"de": "Süß und saftig! Ich merke mir dich, Kind.", "en": "Sweet and juicy! I will remember you, child."}
+  },
+  "gespraech": null
+ },
+ "lindwurm": {
+  "name": {"de": "Lindwurm", "en": "Lindworm"},
+  "hintergrund": {"de": "Der Lindwurm von Klagenfurt: ein Drache, dessen Sage der Stadt ihr berühmtes Denkmal brachte.", "en": "The Lindworm of Klagenfurt: a dragon whose legend gave the city its famous monument."},
+  "wiki": {
+   "de": {
+    "summary": "Der Lindwurm von Klagenfurt ist ein Drache aus einer Stadtsage in Kärnten, Österreich. Er steht als Statue auf dem Lindwurmbrunnen.",
+    "origin_and_history": "Nach der Sage aus dem 13. Jahrhundert richtete ein Lindwurm bei der Stadt Schaden an. Ein Herzog versprach Belohnung, und junge Männer fingen ihn mit einem Stier an einer Kette. Der Lindwurm verschluckte den Stier und blieb am Haken hängen. 1335 fand man in einem Steinbruch einen Schädel, der lange als Drachenschädel galt. Er stammt von einem Wollnashorn.",
+    "stories_and_traits": "Lindwürmer sind riesige schlangenartige Ungeheuer aus der Sagenwelt Nord- und Mitteleuropas. Manche sind ohne Beine, andere haben Vorderbeine. Wo sie liegen, soll der Schatz mit ihnen wachsen. Manche Geschichten erzählen von verzauberten Prinzen.",
+    "today": "Der Lindwurmbrunnen aus dem 16. Jahrhundert ist das Wahrzeichen von Klagenfurt. Der Kopf des Drachen wurde nach dem Nashornschädel geformt. Das gilt als eine der ersten Nachbildungen eines ausgestorbenen Tieres. Der Schädel liegt heute im Landesmuseum Kärnten.",
+    "think_about_it": "Wie kann ein Knochenfund zu einer Drachensage werden?"
+   },
+   "en": {
+    "summary": "The Klagenfurt Lindworm is a dragon from a town legend in Carinthia, Austria. It stands as a statue on the Lindwurm Fountain.",
+    "origin_and_history": "According to a legend from the 13th century, a lindworm caused trouble near the town. A duke promised a reward, and young men caught it with a bull on a chain. The lindworm swallowed the bull and was caught on the hook. In 1335 a skull was found in a quarry that was long thought to be a dragon's. It comes from a woolly rhinoceros.",
+    "stories_and_traits": "Lindworms are huge serpent-like monsters from the legends of northern and central Europe. Some have no legs, others have forelegs. Where they lie, a treasure is said to grow along with them. Some stories tell of enchanted princes.",
+    "today": "The Lindwurm Fountain from the 16th century is the landmark of Klagenfurt. The dragon's head was modelled on the rhinoceros skull. That is counted as one of the earliest reconstructions of an extinct animal. The skull is kept today in the Carinthian State Museum.",
+    "think_about_it": "How can a find of bones turn into a dragon legend?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Lindworm"],
+  "korrekturen": "Entwurf stimmt im Kern (Schädelfund 1335, Wollnashorn). Brunnendatum (um 1582 bis 1590er) nur über die Eintragsnotiz, nicht in der gelesenen Seite geprüft, daher im Text nur »16. Jahrhundert«. Ob die Statue Flügel hat, widersprach sich zwischen Quelle und Entwurf, deshalb nicht erwähnt. Begegnung legendary_duel und FSK unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {"frage": {"de": "Wovon stammt der Schädel, der lange als Drachenschädel galt?", "en": "What animal did the skull that was long taken for a dragon's belong to?"}, "antworten": {"de": ["Von einem Wollnashorn", "Von einem Bären", "Von einem Mammut"], "en": ["A woolly rhinoceros", "A bear", "A mammoth"]}},
+   {"frage": {"de": "Womit fingen die jungen Männer den Lindwurm der Sage?", "en": "What did the young men use to catch the lindworm in the legend?"}, "antworten": {"de": ["Mit einem Stier an einer Kette", "Mit einem großen Netz", "Mit einer Falle voll Honig"], "en": ["A bull on a chain", "A big net", "A trap full of honey"]}}
+  ],
+  "spur": {"de": "Der Steinmetz sagt, in der alten Grube habe man einmal einen riesigen Kopf gefunden, so groß wie ein Fass.", "en": "The stonemason says that a giant head, as big as a barrel, was once found in the old pit."},
+  "gruss": {"de": "Wer wagt es, den Wächter der Stadt zu wecken?", "en": "Who dares to wake the guardian of the town?"},
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "fachan": {
+  "name": {"de": "Fachan", "en": "Fachan"},
+  "hintergrund": {"de": "Schottisches Ungeheuer mit einem Auge, einem Arm aus der Brust und einem Bein. Steht für die fremde Wildnis.", "en": "Scottish monster with one eye, one arm from its chest and one leg. Stands for the strange wilderness."},
+  "wiki": {
+   "de": {
+    "summary": "Der Fachan ist ein Ungeheuer oder Riese aus der schottischen Sagenwelt. Er hat von allem nur eines.",
+    "origin_and_history": "John Francis Campbell beschrieb ihn 1862 in seiner Sammlung schottischer Märchen. Er nennt ihn auch »Zwerg von Glen Etive«. Der Dichter Douglas Hyde fand 1890 ein ähnliches Wesen in einer irischen Handschrift und meinte, beide stammten aus derselben gälischen Überlieferung. Das Wort könnte mit dem gälischen Wort für »Riese« verwandt sein.",
+    "stories_and_traits": "Der Fachan hat ein Auge, eine Hand, die aus der Brust wächst, ein Bein und einen einzigen Haarbüschel auf dem Kopf. Campbell schrieb, man könne eher einen Berg ausreißen, als diesen Büschel zu biegen. Das Wesen der irischen Handschrift trägt außerdem einen Dreschflegel als Waffe. Eigene Geschichten über ihn sind kaum überliefert.",
+    "today": "Der Fachan ist heute vor allem in Büchern über Fabelwesen bekannt. Er taucht in Spielen und Kinderbüchern auf. Campbell verglich ihn mit halben Wesen aus arabischen Geschichten.",
+    "think_about_it": "Warum wirkt ein Wesen, das aus halben Teilen besteht, so unheimlich?"
+   },
+   "en": {
+    "summary": "The Fachan is a monster or giant from Scottish folklore. It has only one of everything.",
+    "origin_and_history": "John Francis Campbell described it in 1862 in his collection of Scottish tales. He also calls it the 'dwarf of Glen Etive'. The writer Douglas Hyde found a similar being in an Irish manuscript in 1890 and thought both came from the same Gaelic tradition. The word may be related to the Gaelic word for 'giant'.",
+    "stories_and_traits": "The Fachan has one eye, one hand growing from its chest, one leg and a single tuft of hair on its head. Campbell wrote that it would be easier to uproot a mountain than to bend that tuft. The being of the Irish manuscript also carries a flail as a weapon. Few stories of its own survive.",
+    "today": "Today the Fachan is known mainly from books about fabled creatures. It turns up in games and children's books. Campbell compared it to half-beings in Arabic stories.",
+    "think_about_it": "Why does a being made of half parts seem so uncanny?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Fachan"],
+  "korrekturen": "Entwurf: „einbeinig, einarmig, einäugig“; belegt ist die Hand, die aus der Brust wächst, sowie der einzelne Haarbüschel. Herkunft ist Schottland, nicht allgemein Highlands: Campbells Sammlung. Wenige Quellen, keine eigenen Erzählungen belegt. Begegnung duel und FSK unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {"frage": {"de": "Wo wächst die Hand des Fachan?", "en": "Where does the Fachan's hand grow?"}, "antworten": {"de": ["Aus der Brust", "Aus dem Rücken", "Aus dem Kopf"], "en": ["From its chest", "From its back", "From its head"]}},
+   {"frage": {"de": "Wer beschrieb den Fachan 1862 in einer Sammlung schottischer Märchen?", "en": "Who described the Fachan in 1862 in a collection of Scottish tales?"}, "antworten": {"de": ["John Francis Campbell", "Walter Scott", "Douglas Hyde"], "en": ["John Francis Campbell", "Walter Scott", "Douglas Hyde"]}}
+  ],
+  "spur": {"de": "Der Schafhirte erzählt von Hüpfspuren im Moos, nur eine pro Schritt, und von einem einzelnen Auge in der Dämmerung.", "en": "The shepherd tells of hopping tracks in the moss, only one per step, and of a single eye in the dusk."},
+  "gruss": {"de": "Ein Auge sieht dich, ein Bein trägt mich, und eine Hand reicht für dich!", "en": "One eye sees you, one leg carries me, and one hand is enough for you!"},
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "gr-la": {
+  "name": {"de": "Grýla", "en": "Grýla"},
+  "hintergrund": {"de": "Isländische Trollfrau, Mutter der Weihnachtsburschen. Mit ihr drohte man unartigen Kindern.", "en": "Icelandic troll woman, mother of the Yule Lads. Naughty children were warned with her."},
+  "wiki": {
+   "de": {
+    "summary": "Grýla ist eine Trollfrau aus der isländischen Sagenwelt. Sie lebt in der Wildnis und ist die Mutter der Weihnachtsburschen.",
+    "origin_and_history": "Ihr Name steht schon im Mittelalter in Quellen, etwa in der Prosa-Edda als Wort für Trollfrauen. Mit Weihnachten wird sie erst im 17. Jahrhundert verbunden. Das älteste bekannte Gedicht dazu, das Grýlukvæði, entstand wohl um 1640. In älteren Quellen ist nicht klar, ob sie weiblich ist.",
+    "stories_and_traits": "In Gedichten des 17. Jahrhunderts ist sie eine hässliche, gierige alte Trollfrau, die von Hof zu Hof zieht und nach unartigen Kindern fragt. Ihr Mann Leppalúði ist faul. Ihre Söhne sind die Jólasveinar, die Weihnachtsburschen. Eltern nutzten sie früher, um Kinder zum Gehorsam zu bringen.",
+    "today": "Heute wird Grýla für kleine Kinder meist harmloser erzählt. Zu Weihnachten gehört sie in Island zu den Figuren, die Kinder aus Büchern und Liedern kennen. Auch in ausländischen Serien und Spielen taucht sie auf.",
+    "think_about_it": "Ist es richtig, Kindern mit Schreckgestalten zu drohen? Was ist ein besserer Weg?"
+   },
+   "en": {
+    "summary": "Grýla is a troll woman from Icelandic folklore. She lives in the wilderness and is the mother of the Yule Lads.",
+    "origin_and_history": "Her name appears in sources as early as the Middle Ages, for example in the Prose Edda as a word for troll women. She is linked with Christmas only in the 17th century. The oldest known poem about it, the Grýlukvæði, was probably written around 1640. In older sources it is not clear whether she is female.",
+    "stories_and_traits": "In 17th-century poems she is an ugly, greedy old troll woman who goes from farm to farm asking for naughty children. Her husband Leppalúði is lazy. Her sons are the Jólasveinar, the Yule Lads. Parents used her in the past to make children behave.",
+    "today": "Today Grýla is mostly told in a milder way for small children. At Christmas in Iceland she is one of the figures children know from books and songs. She also turns up in foreign series and games.",
+    "think_about_it": "Is it right to threaten children with scary figures? What is a better way?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Gr%C3%BDla"],
+  "korrekturen": "Entwurf: „frisst unartige Kinder“; so in den Quellen nicht belegt, nur dass sie nach unartigen Kindern fragt. Ich habe es abgeschwächt. Entscheidend sind Datierung (Name mittelalterlich, Weihnachts-Bezug ab 17. Jh.) und offene Geschlechterfrage. Urheberrechts-Hinweis: moderne Auftritte (Spiele, Filme) nicht übernommen. Begegnung duel unverändert, FSK 12 bleibt wegen der Drohung mit Kindern als Beute.",
+  "fsk": 12,
+  "fsk_grund": "Troll, mit dem man Kindern drohte; nur angedeutet, aber ein bedrohliches Thema.",
+  "begegnung": "duel",
+  "quiz": [
+   {"frage": {"de": "Wie heißen Grýlas Söhne?", "en": "What are Grýla's sons called?"}, "antworten": {"de": ["Jólasveinar (Weihnachtsburschen)", "Nissen", "Heinzelmännchen"], "en": ["Jólasveinar (Yule Lads)", "Nisser", "Brownies"]}},
+   {"frage": {"de": "In welchem Jahrhundert wird Grýla mit Weihnachten verbunden?", "en": "In which century is Grýla linked with Christmas?"}, "antworten": {"de": ["Im 17. Jahrhundert", "Im 11. Jahrhundert", "Im 20. Jahrhundert"], "en": ["The 17th century", "The 11th century", "The 20th century"]}}
+  ],
+  "spur": {"de": "Die Großmutter sagt, wer im Dezember nicht artig sei, höre bald Schritte aus dem Gebirge.", "en": "The grandmother says that anyone who is not well-behaved in December will soon hear steps from the mountains."},
+  "gruss": {"de": "Hö hö hö! Ich rieche kleine Besucher. Sind sie artig oder nicht?", "en": "Heh heh heh! I smell small visitors. Are they well-behaved or not?"},
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "zduha-stuha": {
+  "name": {"de": "Zduhać / Stuhać", "en": "Zduhać / Stuhać"},
+  "hintergrund": {"de": "Balkanische Beschützer, mit Glückshaube geboren, deren Seelen im Schlaf Sturmgeister bekämpfen.", "en": "Balkan protectors born with a caul whose souls fight storm spirits in sleep."},
+  "wiki": {
+   "de": {
+    "summary": "Zduhaće sind Männer aus dem Volksglauben des Balkans, die ihr Land vor Hagel und Sturm schützen sollen. Man sagt, sie seien mit einer Glückshaube geboren.",
+    "origin_and_history": "Der Name kommt vielleicht von einem alten Wort für »die Elemente«. Andere leiten ihn von einem albanischen Wort für »Sturm« ab. Der Glaube ist aus Montenegro, der Herzegowina, Teilen Bosniens und dem Sandschak belegt, dazu gibt es andere Namen in Serbien, Bulgarien und Mazedonien, etwa Vetrovnjak oder Drachenmann.",
+    "stories_and_traits": "Man glaubte, die Seele eines Zduhać verlasse im Schlaf den Körper und kämpfe gegen Dämonen, die Hagelwolken über die Felder führen. Danach wache er erschöpft auf. Die Haube, mit der er geboren wurde, trocknete die Mutter und nähte sie in ein Kleidungsstück. Geht sie verloren, geht auch die Kraft verloren. Man soll einen schlafenden Zduhać nicht wecken oder bewegen.",
+    "today": "Der Glaube ist heute Folklore und wird in Büchern über den Balkan beschrieben. Vergleichbare Gestalten gibt es in Europa auch anderswo, zum Beispiel die Benandanti in Friaul, die der Forscher Carlo Ginzburg untersucht hat. Ob sie mit den Zduhaćen wirklich verwandt sind, ist eine Deutung.",
+    "think_about_it": "Warum wollten Menschen jemanden haben, der sie vor Unwettern beschützt?"
+   },
+   "en": {
+    "summary": "The Zduhaće are men from Balkan folk belief who are said to protect their land from hail and storms. They are said to have been born with a caul.",
+    "origin_and_history": "The name may come from an old word for 'the elements'. Others derive it from an Albanian word for 'storm'. The belief is recorded in Montenegro, Herzegovina, parts of Bosnia and the Sandžak, and there are other names in Serbia, Bulgaria and Macedonia, such as Vetrovnjak or 'dragon man'.",
+    "stories_and_traits": "It was believed that a Zduhać's soul leaves his body in sleep and fights demons that lead hail clouds over the fields. Afterwards he wakes up exhausted. The caul he was born with was dried by his mother and sewn into a piece of clothing. If it is lost, the power is lost too. A sleeping Zduhać must not be woken or moved.",
+    "today": "Today the belief is folklore, described in books about the Balkans. Similar figures exist elsewhere in Europe, for example the Benandanti in Friuli, studied by Carlo Ginzburg. Whether they are really related to the Zduhaće is an interpretation.",
+    "think_about_it": "Why did people want someone to protect them from storms?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Zduha%C4%87"],
+  "korrekturen": "Entwurf: „Beschützer mit Glückshaube, die Sturmdämonen bekämpfen“, belegt. Der Benandanti-Vergleich stammt aus der Entwurfsnotiz und wurde in der gelesenen Quelle nicht bestätigt; deshalb nur als Deutung genannt. Die Quelle sagt, ein Zduhać im Bund mit dem Teufel könne zum Vampir werden; weggelassen. Begegnung help und FSK unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {"frage": {"de": "Was soll die Seele eines Zduhać im Schlaf tun?", "en": "What is a Zduhać's soul said to do in sleep?"}, "antworten": {"de": ["Gegen Sturmdämonen kämpfen", "Auf einem Berg wachen", "Wolken malen"], "en": ["Fight storm demons", "Keep watch on a mountain", "Paint clouds"]}},
+   {"frage": {"de": "Was geschah mit der Glückshaube, mit der er geboren wurde?", "en": "What was done with the caul he was born with?"}, "antworten": {"de": ["Sie wurde getrocknet und in ein Kleidungsstück genäht", "Sie wurde vergraben", "Sie wurde ins Wasser geworfen"], "en": ["It was dried and sewn into a piece of clothing", "It was buried", "It was thrown into the water"]}}
+  ],
+  "spur": {"de": "Die Bäuerin sagt, ihr Nachbar schlafe so tief wie ein Stein, doch bei Gewitterwolken sei sein Gesicht erschöpft.", "en": "The farmer's wife says her neighbour sleeps as deeply as a stone, but when thunderclouds gather his face looks worn out."},
+  "gruss": {"de": "Leise! Ich bin müde vom letzten Sturm. Was brauchst du?", "en": "Quiet! I am tired from the last storm. What do you need?"},
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "korn",
+   "bitte": {"de": "Vor dem Hagel muss die Ernte gerettet werden. Kannst du mir einen Sack Korn zum Speicher bringen?", "en": "The harvest must be saved before the hail. Can you carry a sack of grain to the barn for me?"},
+   "dank": {"de": "Das Korn ist in Sicherheit. Der Sturm kann kommen, ich passe auf.", "en": "The grain is safe. Let the storm come, I will keep watch."}
+  },
+  "gespraech": null
+ },
+ "vila": {
+  "name": {"de": "Vila", "en": "Vila"},
+  "hintergrund": {"de": "Südslawische Berg- und Wolkenfeen: schön, singend, Heilerinnen und Freundinnen der Helden.", "en": "South Slavic mountain and cloud fairies: beautiful, singing, healers and friends of heroes."},
+  "wiki": {
+   "de": {
+    "summary": "Die Vila ist eine weibliche Fee aus der süd- und westslawischen Sagenwelt, ähnlich einer Nymphe. Es gibt Luft-, Wasser- und Berg-Vilen.",
+    "origin_and_history": "Woher das Wort kommt, ist umstritten. Die älteste Erwähnung steht in einem bulgarischen Dokument des 13. Jahrhunderts. Eine Deutung sieht in den Vilen Seelen von Mädchen, die jung gestorben sind. In der Slowakei und in Polen bedeutet das Wort etwas anderes.",
+    "stories_and_traits": "Vilen sind schön, haben helles Haar und tragen feine Kleider. Sie lieben Gesang und Reigentanz. Gegenüber Menschen sind sie zwiespältig: Sie helfen Helden, bestrafen aber auch Menschen, die sie ärgern. Sie sind Heilerinnen, können Stürme rufen und sich in Schwäne, Wölfe oder Falken verwandeln.",
+    "today": "In serbischen und kroatischen Heldenliedern ist die Vila oft die Wahlschwester des Helden. Marko Kraljević wurde nach den Liedern von einer Vila gestillt, die ihm große Kraft gab. In Europa inspirierte sie Dichter, das Ballett Giselle und Fantasy-Bücher.",
+    "think_about_it": "Warum helfen Feen in Geschichten manchmal und strafen manchmal?"
+   },
+   "en": {
+    "summary": "The Vila is a female fairy from South and West Slavic folklore, similar to a nymph. There are air, water and mountain vilas.",
+    "origin_and_history": "Where the word comes from is disputed. The oldest mention is in a Bulgarian document of the 13th century. One reading sees the vilas as souls of girls who died young. In Slovakia and Poland the word means something different.",
+    "stories_and_traits": "Vilas are beautiful, have light hair and wear fine clothes. They love song and round dances. Towards humans they are ambivalent: they help heroes, but also punish people who anger them. They are healers, can call storms and can turn into swans, wolves or falcons.",
+    "today": "In Serbian and Croatian heroic songs the vila is often the hero's sworn sister. According to the songs, Marko Kraljević was suckled by a vila who gave him great strength. In Europe she inspired poets, the ballet Giselle and fantasy books.",
+    "think_about_it": "Why do fairies in stories sometimes help and sometimes punish?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Vila_(fairy)"],
+  "korrekturen": "Entwurf: „Kriegerinnen und Heilerinnen“; Heilerinnen belegt, Kriegerinnen nur indirekt (Wahlschwester von Helden). Wahrsage-Rolle in der Quelle nicht gelesen, weggelassen. Seite nur zu zwei Dritteln gelesen. Urheberrechtlich: Veela in Harry Potter nur als Einfluss genannt. Begegnung by_alignment_roll und FSK unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {"frage": {"de": "In welche Tiere können sich Vilen verwandeln?", "en": "Which animals can vilas turn into?"}, "antworten": {"de": ["Schwäne, Wölfe oder Falken", "Bären, Hirsche oder Eulen", "Fische, Frösche oder Katzen"], "en": ["Swans, wolves or falcons", "Bears, deer or owls", "Fish, frogs or cats"]}},
+   {"frage": {"de": "Wer wurde nach den Heldenliedern von einer Vila gestillt?", "en": "Who, according to the heroic songs, was suckled by a vila?"}, "antworten": {"de": ["Marko Kraljević", "Wilhelm Tell", "Siegfried"], "en": ["Marko Kraljević", "William Tell", "Siegfried"]}}
+  ],
+  "spur": {"de": "Der Hirte sagt, auf der Bergwiese habe er in Vollmondnächten Gesang gehört und Kreise im Gras gefunden.", "en": "The herder says he heard singing on the mountain meadow on full-moon nights and found circles in the grass."},
+  "gruss": {"de": "Hörst du den Wind singen? Das sind wir. Sei willkommen oder geh.", "en": "Do you hear the wind sing? That is us. Be welcome, or go."},
+  "raetsel": {
+   "frage": {"de": "Was kann man brechen, ohne es je zu berühren?", "en": "What can you break without ever touching it?"},
+   "antworten": {"de": ["Ein Versprechen", "Ein Stein", "Ein Eisblock"], "en": ["A promise", "A stone", "A block of ice"]},
+   "geloest": {"de": "Klug! Ein Versprechen ist leichter zerbrochen als gehalten.", "en": "Clever! A promise is easier broken than kept."},
+   "falsch": {"de": "Nein. Der Wind trägt dich nun den Berg hinunter.", "en": "No. The wind will now carry you down the mountain."}
+  },
+  "hilfe": {
+   "gegenstand": "blume",
+   "bitte": {"de": "Zu unserem Reigen gehört ein Kranz. Hast du eine Blume für mein Haar?", "en": "A garland belongs to our round dance. Do you have a flower for my hair?"},
+   "dank": {"de": "Wie schön sie duftet! Wir tanzen heute für dich.", "en": "How sweetly it smells! We shall dance for you today."}
+  },
+  "gespraech": null
+ },
+ "solomonari": {
+  "name": {"de": "Solomonari", "en": "Solomonari"},
+  "hintergrund": {"de": "Rumänische Wetterzauberer, die auf Drachen reiten und Hagel bringen können. Gelernt haben sie in der Scholomance.", "en": "Romanian weather wizards who ride dragons and can bring hail. They learned at the Scholomance."},
+  "wiki": {
+   "de": {
+    "summary": "Die Solomonari sind Wetterzauberer aus der rumänischen Volksüberlieferung. Sie sollen auf einem Drachen reiten und Regen, Donner oder Hagel bringen.",
+    "origin_and_history": "Der Name wird meist mit König Salomo verbunden, doch das gilt als Volksetymologie. Man sagt, sie würden in der Scholomance ausgebildet, einer Schule, die mit dem Teufel zu tun habe, und sie lebten dort sieben Jahre fern vom Sonnenlicht. Gesammelt wurden die Erzählungen im 19. Jahrhundert, vor allem in Siebenbürgen, etwa von Emily Gerard und Simion Florea Marian.",
+    "stories_and_traits": "Ein Solomonar ist groß und rothaarig und trägt zerrissene weiße Bauernkleider. Oft bettelt er verkleidet. In seiner Tasche liegen eine Eisenaxt, Zügel aus Birkenrinde und ein Weisheitsbuch, aus dem seine Macht stammt. Wie die Bauern ihn behandelten, bestimmte, welche Felder der Hagel traf. Man konnte einen Gegen-Solomonar anheuern.",
+    "today": "Heute sind die Solomonari Teil der rumänischen Folklore und der Fantasy. Die Scholomance kennt man aus Büchern, auch aus Dracula. Ob Bram Stoker sie wirklich von Gerard übernahm, ist hier nicht geprüft.",
+    "think_about_it": "Warum suchten Menschen eine Person, der sie die Schuld am Unwetter geben konnten?"
+   },
+   "en": {
+    "summary": "The Solomonari are weather wizards from Romanian folk tradition. They are said to ride a dragon and to bring rain, thunder or hail.",
+    "origin_and_history": "The name is usually linked to King Solomon, but that is considered folk etymology. They are said to be trained at the Scholomance, a school connected with the Devil, spending seven years away from sunlight. The stories were collected in the 19th century, mainly in Transylvania, for example by Emily Gerard and Simion Florea Marian.",
+    "stories_and_traits": "A Solomonar is tall and red-haired and wears ragged white peasant clothes. Often he begs in disguise. In his bag are an iron axe, reins of birch bark and a book of wisdom that is the source of his power. How peasants treated him decided which fields the hail struck. One could hire a counter-Solomonar.",
+    "today": "Today the Solomonari are part of Romanian folklore and fantasy. The Scholomance is known from books, including Dracula. Whether Bram Stoker really took it from Gerard has not been checked here.",
+    "think_about_it": "Why did people look for someone to blame for bad weather?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Solomonari"],
+  "korrekturen": "Entwurf: „Scholomance, die Bram Stoker für Dracula borgte“; die Verbindung zu Stoker steht in der gelesenen Quelle nicht, deshalb nur als ungeprüft genannt. Hinweis (a): Dracula/Stoker ist gemeinfrei, kein Problem. Begegnung riddle und FSK unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {"frage": {"de": "Wie heißt die Schule der Solomonari?", "en": "What is the school of the Solomonari called?"}, "antworten": {"de": ["Scholomance", "Solomonarium", "Draconia"], "en": ["Scholomance", "Solomonarium", "Draconia"]}},
+   {"frage": {"de": "Woraus sind die Zügel in der Tasche eines Solomonars?", "en": "What are the reins in a Solomonar's bag made of?"}, "antworten": {"de": ["Aus Birkenrinde", "Aus Leder", "Aus Gold"], "en": ["Birch bark", "Leather", "Gold"]}}
+  ],
+  "spur": {"de": "Die Bäuerin sagt, ein zerlumpter Bettler sei gestern bei ihr gewesen, und seitdem schaue sie lieber nach den Wolken.", "en": "The farmer's wife says a ragged beggar visited her yesterday, and since then she prefers to watch the clouds."},
+  "gruss": {"de": "Die Wolken gehorchen mir. Doch heute möchte ich dich prüfen.", "en": "The clouds obey me. But today I wish to test you."},
+  "raetsel": {
+   "frage": {"de": "Was wird mehr, wenn du es teilst?", "en": "What grows when you share it?"},
+   "antworten": {"de": ["Wissen", "Brot", "Geld"], "en": ["Knowledge", "Bread", "Money"]},
+   "geloest": {"de": "Richtig. Wer Wissen teilt, wird nie ärmer. Geh in Frieden.", "en": "Right. Who shares knowledge never grows poorer. Go in peace."},
+   "falsch": {"de": "Falsch! Bei so wenig Weisheit schicke ich dir lieber einen Schauer.", "en": "Wrong! With so little wisdom, I will rather send you a shower."}
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "balaur": {
+  "name": {"de": "Balaur", "en": "Balaur"},
+  "hintergrund": {"de": "Vielköpfiger Drache der rumänischen Märchen, der Helden prüft und gegen den sie bestehen müssen.", "en": "Many-headed dragon of Romanian tales who tests heroes and must be faced by them."},
+  "wiki": {
+   "de": {
+    "summary": "Der Balaur ist ein vielköpfiger Drache oder eine riesige Schlange aus der rumänischen Volkserzählung. Manchmal hat er Flügel.",
+    "origin_and_history": "Das Wort gibt es im Rumänischen und im Aromunischen. Woher es kommt, ist unklar; man hat es mit albanischen oder thrakisch-illyrischen Wörtern für Schlange oder Ungeheuer verglichen. Der Forscher Tudor Pamfile unterschied Wasser-, Land- und Luft-Drachen. Ein Zusammenhang mit der dakischen Drachenfahne ist nicht belegt.",
+    "stories_and_traits": "Meist hat der Balaur drei Köpfe, in manchen Sagen sieben oder zwölf. In Märchen raubt er Mädchen oder Königstöchter wie Ileana Cosânzeana. Helden wie Făt-Frumos oder der heilige Georg besiegen ihn. Luft-Balauren sind mit dem Wetter verbunden, aus ihrem Speichel sollen Edelsteine entstehen.",
+    "today": "Der Balaur ist heute eine Märchenfigur und ein beliebtes Symbol. Ein kleiner Dinosaurier aus Rumänien, Balaur bondoc, ist nach ihm benannt. Manche Sagen verbinden ihn mit den Solomonari, die auf Balauren reiten sollen.",
+    "think_about_it": "Wofür steht der Drache in einem Märchen, das ein junger Held bestehen muss?"
+   },
+   "en": {
+    "summary": "The Balaur is a many-headed dragon or giant serpent from Romanian folk tales. Sometimes it has wings.",
+    "origin_and_history": "The word exists in Romanian and Aromanian. Where it comes from is unclear; it has been compared with Albanian or Thracian-Illyrian words for snake or monster. The researcher Tudor Pamfile distinguished water, land and air dragons. A link with the Dacian dragon standard is not proven.",
+    "stories_and_traits": "Usually the Balaur has three heads, in some tales seven or twelve. In fairy tales it carries off girls or princesses such as Ileana Cosânzeana. Heroes such as Făt-Frumos or Saint George defeat it. Air balauri are linked with the weather, and precious stones are said to come from their saliva.",
+    "today": "The Balaur is today a fairy-tale figure and a popular symbol. A small dinosaur from Romania, Balaur bondoc, is named after it. Some legends link it with the Solomonari, who are said to ride balauri.",
+    "think_about_it": "What does the dragon stand for in a fairy tale that a young hero must face?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Balaur"],
+  "korrekturen": "Entwurf: „vielköpfig“ stimmt; meistens drei Köpfe. Der Dakische-Drache-Bezug steht nicht in der gelesenen Quelle, nur als unbelegt genannt. Begegnung legendary_duel und FSK unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {"frage": {"de": "Wie viele Köpfe hat ein Balaur meistens?", "en": "How many heads does a Balaur usually have?"}, "antworten": {"de": ["Drei", "Zwei", "Neun"], "en": ["Three", "Two", "Nine"]}},
+   {"frage": {"de": "Welcher kleine Dinosaurier ist nach dem Balaur benannt?", "en": "Which small dinosaur is named after the Balaur?"}, "antworten": {"de": ["Balaur bondoc", "Balaur rex", "Draco minor"], "en": ["Balaur bondoc", "Balaur rex", "Draco minor"]}}
+  ],
+  "spur": {"de": "Der Hirte sagt, am Gipfel liege manchmal etwas Großes, und der Wind rieche nach Schwefel.", "en": "The herder says something big sometimes lies on the summit, and the wind smells of sulphur."},
+  "gruss": {"de": "Drei Köpfe sehen dich, und keiner ist freundlich!", "en": "Three heads see you, and not one is friendly!"},
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "dahu": {
+  "name": {"de": "Dahu", "en": "Dahu"},
+  "hintergrund": {"de": "Scherzwesen der Alpen mit kürzeren Beinen auf einer Seite. Mit der Dahu-Jagd narrt man Neulinge.", "en": "Joke creature of the Alps with shorter legs on one side. The dahu hunt is a prank on newcomers."},
+  "wiki": {
+   "de": {
+    "summary": "Der Dahu ist ein erfundenes Tier der Alpen, das aussieht wie eine Gämse. Er hat auf einer Seite kürzere Beine als auf der anderen.",
+    "origin_and_history": "Er wurde im späten 19. Jahrhundert bekannt, als reiche Städter in die Berge reisten. Jäger und Führer erzählten ihnen vom Dahu und führten sie zum Spaß auf eine Jagd. Vorbild könnten Gämse oder Steinbock sein. Der Dahu ist in Frankreich, der Westschweiz und im Aostatal bekannt, mit vielen Namen wie Dahut oder Tamarou.",
+    "stories_and_traits": "Wegen der ungleichen Beine kann der Dahu an Steilhängen laufen, aber nur in einer Richtung rund um den Berg. Es gibt rechts- und linksdrehende Dahus. Bei der Dahu-Jagd bleibt das Opfer nachts allein am Hang, mit einem Sack in der Hand, und wartet vergeblich. Das ist ein Streich, ähnlich der Schnepfenjagd.",
+    "today": "Heute ist der Dahu ein Scherz und Maskottchen. Im Museum in Aosta gibt es eine Ausstellung über ihn. 1967 erklärte der Präfekt von Haute-Savoie bei Reignier ein »Dahu-Schutzgebiet«. Für Feriencamps ist die Dahu-Jagd ein beliebter Streich.",
+    "think_about_it": "Wann ist ein Streich lustig, und wann wird er unfreundlich?"
+   },
+   "en": {
+    "summary": "The dahu is an invented animal of the Alps that looks like a chamois. Its legs on one side are shorter than on the other.",
+    "origin_and_history": "It became known in the late 19th century, when rich city folk travelled to the mountains. Hunters and guides told them of the dahu and took them on a joking hunt. The model may be the chamois or the ibex. The dahu is known in France, western Switzerland and the Aosta Valley, with many names such as dahut or tamarou.",
+    "stories_and_traits": "Because of its uneven legs the dahu can run on steep slopes, but only one way around the mountain. There are right-turning and left-turning dahus. In the dahu hunt the victim stays alone on the slope at night, holding a bag, and waits in vain. It is a prank, similar to the snipe hunt.",
+    "today": "Today the dahu is a joke and a mascot. A museum in Aosta has an exhibit about it. In 1967 the prefect of Haute-Savoie declared a 'dahu sanctuary' near Reignier. At holiday camps the dahu hunt is a popular prank.",
+    "think_about_it": "When is a prank funny, and when does it become unkind?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Dahu"],
+  "korrekturen": "Entwurf: „Streich auf Außenstehende“ stimmt; Herkunft aus dem späten 19. Jh. (Tourismus) ergänzt. Es ist ein Scherz, kein geglaubtes Wesen. Begegnung riddle und FSK unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {"frage": {"de": "Was ist beim Dahu auf einer Seite kürzer?", "en": "What is shorter on one side of the dahu?"}, "antworten": {"de": ["Die Beine", "Die Hörner", "Der Schwanz"], "en": ["The legs", "The horns", "The tail"]}},
+   {"frage": {"de": "Was passiert bei der Dahu-Jagd mit dem Opfer des Streichs?", "en": "What happens to the victim of the prank in the dahu hunt?"}, "antworten": {"de": ["Es wartet nachts allein am Hang", "Es bekommt einen Preis", "Es wird zum Jäger ernannt"], "en": ["It waits alone on the slope at night", "It gets a prize", "It is named a hunter"]}}
+  ],
+  "spur": {"de": "Der Wirt grinst und sagt, wer den Dahu fangen wolle, solle bei Mondschein mit einem Sack am Hang warten.", "en": "The innkeeper grins and says whoever wants to catch the dahu should wait on the slope in the moonlight with a sack."},
+  "gruss": {"de": "Psst! Ich laufe nur linksherum. Und du? Kannst du auch schief laufen?", "en": "Psst! I only run to the left. And you? Can you walk on a slant too?"},
+  "raetsel": {
+   "frage": {"de": "Es hat vier Beine, steht immer fest und trägt doch niemanden fort. Man isst an ihm. Was ist das?", "en": "It has four legs, stands firmly and yet carries nobody away. One eats at it. What is it?"},
+   "antworten": {"de": ["Ein Tisch", "Ein Pferd", "Eine Gämse"], "en": ["A table", "A horse", "A chamois"]},
+   "geloest": {"de": "Genau! Mit gleich langen Beinen, nicht wie ich.", "en": "Exactly! With legs of equal length, unlike me."},
+   "falsch": {"de": "Nein! Ich hopse weg, und du bleibst am Hang stehen.", "en": "No! I hop away and you are left standing on the slope."}
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "nuberu": {
+  "name": {"de": "Nuberu", "en": "Nuberu"},
+  "hintergrund": {"de": "Wettergeist aus Asturien, der Gewitter, Hagel und Wolken macht. Sein Name heißt etwa »Wolkenmacher«.", "en": "Weather spirit from Asturias who makes storms, hail and clouds. His name means roughly 'cloud-maker'."},
+  "wiki": {
+   "de": {
+    "summary": "Der Nuberu ist ein Wettergeist aus der Volkssage von Asturien, Kantabrien, Galicien und León in Spanien. Sein Name bedeutet etwa »Wolkenmacher«.",
+    "origin_and_history": "In Asturien gilt er als Gott der Wolken und Stürme. Forschende haben ihn mit dem keltischen Donnergott Taranis oder mit nordischen und germanischen Göttern verglichen. Die genaue Herkunft ist nicht sicher.",
+    "stories_and_traits": "Meist stellt man ihn sich als alten, dunklen, bärtigen Mann mit Flügeln, Tierfellen und großem Hut vor, mal mit einem Wolfsgespann. In Kantabrien sind es kleine, pummelige Wesen mit schwarzen Flügeln. In einer Geschichte fällt er von einer Wolke und findet bei einem Bauern Unterkunft. Zum Dank lässt er dessen Felder regnen. Um ihn zu vertreiben, läutete man die Kirchenglocken.",
+    "today": "Der Nuberu lebt in Sagen und Büchern über Asturien weiter. Fischer machten ihn für plötzliche Winde auf dem Meer verantwortlich. Er erinnert daran, wie sehr Bauern früher vom Wetter abhingen.",
+    "think_about_it": "Warum gaben Menschen dem Wetter früher ein Gesicht und einen Namen?"
+   },
+   "en": {
+    "summary": "The Nuberu is a weather spirit from the folklore of Asturias, Cantabria, Galicia and León in Spain. His name means roughly 'cloud-maker'.",
+    "origin_and_history": "In Asturias he is regarded as the god of clouds and storms. Researchers have compared him with the Celtic thunder god Taranis or with Norse and Germanic gods. His exact origin is not certain.",
+    "stories_and_traits": "Usually he is pictured as an old, dark, bearded man with wings, animal skins and a big hat, sometimes with a wolf-drawn chariot. In Cantabria they are small, chubby creatures with black wings. In one story he falls from a cloud and finds shelter with a farmer. In thanks he lets rain fall on the farmer's fields. To drive him away, church bells were rung.",
+    "today": "The Nuberu lives on in legends and books about Asturias. Fishermen blamed him for sudden winds at sea. He reminds us how much farmers once depended on the weather.",
+    "think_about_it": "Why did people in the past give the weather a face and a name?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Nuberu"],
+  "korrekturen": "Entwurf: „Asturischer Wetterzauberer, der Stürme bringt“; er ist auch Wohltäter (Regen-Geschichte) und kommt in mehreren Regionen vor. Entwurfsnotiz verlangte Prüfung asturischer Sammlungen; nur eine Enzyklopädie gelesen. Begegnung duel und FSK unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {"frage": {"de": "Was bedeutet der Name Nuberu ungefähr?", "en": "What does the name Nuberu roughly mean?"}, "antworten": {"de": ["Wolkenmacher", "Donnerkönig", "Windreiter"], "en": ["Cloud-maker", "Thunder king", "Wind rider"]}},
+   {"frage": {"de": "Was tat man, um den Nuberu zu vertreiben?", "en": "What did people do to drive the Nuberu away?"}, "antworten": {"de": ["Man läutete die Glocken", "Man zündete große Feuer", "Man sang ihm ein Lied"], "en": ["They rang the bells", "They lit big fires", "They sang him a song"]}}
+  ],
+  "spur": {"de": "Der Fischer sagt, an klaren Tagen sei plötzlich dunkles Wetter über die Berge gekommen, begleitet von einem kräftigen Wind.", "en": "The fisherman says that on clear days dark weather suddenly rolled over the mountains, with a strong wind."},
+  "gruss": {"de": "Ich bringe die Wolken, wohin ich will. Wer stellt sich mir in den Weg?", "en": "I bring the clouds wherever I like. Who stands in my way?"},
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "kulshedra": {
+  "name": {"de": "Kulshedra", "en": "Kulshedra"},
+  "hintergrund": {"de": "Vielköpfige Drachenfrau der albanischen Sagen, die Dürre und Unwetter bringt. Der Drangue besiegt sie.", "en": "Many-headed dragon woman of Albanian legends who brings drought and storms. The drangue defeats her."},
+  "wiki": {
+   "de": {
+    "summary": "Die Kulshedra ist ein Drachen- oder Schlangenwesen aus der albanischen Sagenwelt, meist mit vielen Köpfen. Sie steht für Dürre, Stürme und Überschwemmungen.",
+    "origin_and_history": "Sie ist das Gegenstück zum Drangue, einem geflügelten Helden, der die Menschen beschützt. Ihr Kampf gilt als das bekannteste Bild für den Streit zwischen Gut und Böse in der albanischen Überlieferung. Auch Heilige wie der heilige Georg und der heilige Elias besiegen sie in den Geschichten.",
+    "stories_and_traits": "Man stellt sie sich mit sieben bis zwölf Köpfen, rotem Zottelhaar und langem Schwanz vor, Feuer speiend. Im Süden heißt es, sie fordere regelmäßig junge Dorfbewohner als Opfer, damit Unglück ausbleibt. Im Norden soll sie Sonne und Mond packen können, und man vertrieb sie mit Lärm und Glocken. Vorher ist sie eine Schlange und später eine Bolla.",
+    "today": "Heute lebt die Kulshedra in Sagen, Büchern und der Wissenschaft über albanische Volkskunde weiter. Eine Studie von 2015 verbindet den Kampf mit den Sonne-und-Mond-Zeichen der traditionellen albanischen Tätowierung.",
+    "think_about_it": "Warum erzählte man sich, dass ein Gewitter der Kampf zwischen zwei Wesen sei?"
+   },
+   "en": {
+    "summary": "The Kulshedra is a dragon or serpent being from Albanian mythology, usually with many heads. She stands for drought, storms and floods.",
+    "origin_and_history": "She is the counterpart of the drangue, a winged hero who protects people. Their battle is regarded as the best-known picture of the struggle between good and evil in Albanian tradition. In the stories saints such as Saint George and Saint Elias also defeat her.",
+    "stories_and_traits": "She is pictured with seven to twelve heads, red shaggy hair and a long tail, spitting fire. In the south it is said that she demanded young villagers regularly as sacrifices to delay disaster. In the north she is said to be able to seize the sun and moon, and she was driven off with noise and bells. Before that she is a snake and later a bolla.",
+    "today": "Today the Kulshedra lives on in legends, books and the study of Albanian folklore. A 2015 study links the fight with the sun and moon marks of traditional Albanian tattooing.",
+    "think_about_it": "Why did people tell each other that a thunderstorm was a fight between two beings?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Kulshedra"],
+  "korrekturen": "Entwurf: „fordert Wasser“; belegt ist stattdessen, dass sie in südlichen Sagen Opfer verlangt und mit Dürre, Stürmen und Überschwemmungen verbunden ist. Die Opfer-Erzählung nur angedeutet. Ihr Entwicklungsweg (Schlange, Bolla, Kulshedra) ergänzt. Region im Entwurf (tschechisch-polnisch-…) passt nicht, die Quelle ist albanisch. Begegnung legendary_duel und FSK unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {"frage": {"de": "Wie heißt der geflügelte Held, der gegen die Kulshedra kämpft?", "en": "What is the winged hero who fights the Kulshedra called?"}, "antworten": {"de": ["Drangue", "Bolla", "Shlligë"], "en": ["Drangue", "Bolla", "Shlligë"]}},
+   {"frage": {"de": "Wie vertrieb man die Kulshedra im Norden, wenn sie Sonne und Mond packte?", "en": "How was the Kulshedra driven off in the north when she seized the sun and moon?"}, "antworten": {"de": ["Mit Lärm und Glocken", "Mit Honig und Brot", "Mit Feuer und Rauch"], "en": ["With noise and bells", "With honey and bread", "With fire and smoke"]}}
+  ],
+  "spur": {"de": "Die Großmutter sagt, ein Gewitter sei der Kampf zweier Mächte hoch über den Gipfeln.", "en": "The grandmother says a thunderstorm is the fight between two powers high above the peaks."},
+  "gruss": {"de": "Sieben Köpfe, sieben Feuer! Wer wagt es, mich zu stören?", "en": "Seven heads, seven fires! Who dares to disturb me?"},
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ }
+}

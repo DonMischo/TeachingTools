@@ -10,6 +10,8 @@ import FINSTER from "./karten/dark_forest.json";
 import BURG from "./karten/castle.json";
 import FRIEDHOF from "./karten/graveyard.json";
 import GEWAESSER from "./karten/waters.json";
+import MOOR from "./karten/moor.json";
+import GEBIRGE from "./karten/mountains.json";
 import { SPIELBARE_REGIONEN, type Karte, type WesenText } from "./daten";
 import type { Stand } from "./stand";
 
@@ -33,6 +35,8 @@ export const KARTEN_DER_REGIONEN: Record<string, RegionKarte> = {
   castle: BURG as unknown as RegionKarte,
   graveyard: FRIEDHOF as unknown as RegionKarte,
   waters: GEWAESSER as unknown as RegionKarte,
+  moor: MOOR as unknown as RegionKarte,
+  mountains: GEBIRGE as unknown as RegionKarte,
 };
 
 // s Pflaster, x/y Knochen, u Höhlenboden
@@ -209,13 +213,26 @@ export const DORFLEUTE: Record<string, { id: string; figur: string; p: Punkt; na
     { id: "angler", figur: "townsfolk_m", p: [8, 22], name: { de: "Angler Ole", en: "Ole the angler" } },
     { id: "hueter", figur: "king", p: [38, 14], name: { de: "Seehüterin Wilma", en: "Wilma, keeper of the lake" } },
   ],
+  moor: [
+    { id: "torfstecherin", figur: "townsfolk_f", p: [10, 17], name: { de: "Torfstecherin Gesa", en: "Gesa the peat cutter" } },
+    { id: "vogelkundler", figur: "mage", p: [20, 9], name: { de: "Vogelkundler Hinnerk", en: "Hinnerk the birdwatcher" } },
+    { id: "schaefer", figur: "townsfolk_m", p: [44, 20], name: { de: "Schäfer Jost", en: "Jost the shepherd" } },
+    { id: "hueter", figur: "king", p: [37, 11], name: { de: "Steinkreishüterin Brigid", en: "Brigid, keeper of the stones" } },
+  ],
+  mountains: [
+    { id: "hirtin", figur: "townsfolk_f", p: [4, 8], name: { de: "Hirtin Vroni", en: "Vroni the herder" } },
+    { id: "saeumer", figur: "merchant", p: [15, 10], name: { de: "Säumer Florian", en: "Florian the muleteer" } },
+    { id: "bergfuehrer", figur: "townsfolk_m", p: [25, 15], name: { de: "Bergführer Toni", en: "Toni the mountain guide" } },
+    { id: "kristallsucherin", figur: "alchemist", p: [30, 20], name: { de: "Kristallsucherin Afra", en: "Afra the crystal seeker" } },
+    { id: "hueter", figur: "king", p: [43, 13], name: { de: "Gipfelhüter Ragnar", en: "Ragnar, keeper of the peaks" } },
+  ],
 };
 
 /**
  * Reisen: Wer den Hüter einer Region besiegt, dem öffnen sich ihre Nachbarregionen (Design-Plan »Story«).
  * Der Wegweiser steht in jeder spielbaren Region nahe dem Eingang.
  */
-export const WEGWEISER: Record<string, Punkt> = { village: [2, 24], forest: [2, 19], mythic_forest: [2, 13], dark_forest: [2, 15], castle: [2, 15], graveyard: [2, 17], waters: [2, 16] };
+export const WEGWEISER: Record<string, Punkt> = { village: [2, 24], forest: [2, 19], mythic_forest: [2, 13], dark_forest: [2, 15], castle: [2, 15], graveyard: [2, 17], waters: [2, 16], moor: [2, 17], mountains: [2, 17] };
 export const NACHBARN: Record<string, string[]> = {
   village: ["forest", "castle", "graveyard", "waters"],
   forest: ["village", "mythic_forest", "dark_forest", "moor", "mountains"],
@@ -224,6 +241,8 @@ export const NACHBARN: Record<string, string[]> = {
   waters: ["village", "sea", "moor"],
   mythic_forest: ["forest", "dark_forest"],
   dark_forest: ["forest", "mythic_forest", "caves"],
+  moor: ["forest", "waters"],
+  mountains: ["forest", "castle", "caves", "ice"],
 };
 
 /** Ein Reiseziel: offen (Hüter einer Nachbarregion besiegt), schon gebaut (Seiten geprüft) und von hier aus erreichbar. */

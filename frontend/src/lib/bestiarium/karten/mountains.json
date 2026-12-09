@@ -1,0 +1,78 @@
+{
+ "breite": 52,
+ "hoehe": 36,
+ "raster": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTVVVVVVVVVVVVVVVVVVVVVVVVVV",
+  "TTTTTTTTT.TTT.TT.TVVTTTTTTuVVuVVVVVVVVVVuVVVVVVuVVVV",
+  "TTTTTTVV..........VV.*....uuuuuuuVuuuuuuuuuuuuuuuuVV",
+  "THHHHHVV...*......VVT.....uuuuVVVVVVVuuuuuuuuuVuuuVV",
+  "THHHHHVV......T.T.VV.....*uuVVVVVVVVVVuuuuuuVVVVVuuV",
+  "THHHHHVV.........OVV......uuuVVVVVVVVVuuuuuuVVVVVuVV",
+  "THHHHHVV..........VV..T...uuVVVVVVVVVVVuuuuVVVVVVVVV",
+  "T.....VV..........VV......uuuVVVVVVVVVuuuuuVVVVVVVVV",
+  "TT....VV..,,,,,,,.VV.,,,,,uuuVVVVVVVVVuuuuuVVVVVVVVV",
+  "TT.....V..,....T,.VV.,....uuuuVVVVVVVuuuuuVVVVVVVVVV",
+  "TT....VV..,.....,.V..,....uuuuuuuVuuuuuuuuuVVVVVVVVV",
+  "TT..O.VV..,O..O.,.VVO,T...uuuuVuuuuuuuuuuuuVVVVVVVVV",
+  "TT....VV..,.VV..,.VV.,.VV.uuuuuuuuuuuuuuuuuVVVVVVVVV",
+  "TT.T..VVT.,..V..,.VV.,.VV.uuuuFFuuuuuuuVuuuuVVVVVuVV",
+  "TT....VVO.,.VV..,.VV.,TVV.uuuuFFuuuuuuuuVuuuVVVVVuVV",
+  "TT...TVV..,.VV..,.VVO,.VV.uuuuuuuuuuuuuuVuuuuuVuuuVV",
+  "TT....VV..,.VV..,.VV.,.VV.uuuuVuuuuuuuuVVVuuuuuuuuuV",
+  "TT*...VV..,.VV..,.VV.,.VV.uuuuuuuuuuuuuuuuuuuuuuuuuV",
+  "T,,,,.VV..,.VVO.,.VV.,.VV.uuuuuuuuuuuuuVVVuuuuuuuuVV",
+  "TT..,.VV..,..V..,.VV.,.VV.uuuuuuVuuuuuVuVuuVuuuuuuVV",
+  "TT..,.VV..,..V.T,.VV.,.VV.uuuuuuuuuuuuuuuuuuVuuuuuVV",
+  "T..T,.VV..,.VV..,.VV.,.VV.uuuuuuuuuuuuuuuuVuuVVuuuVV",
+  "TT..,TVV..,.VV..,.VV.,..V.uuuuuuVuuuVuuuuuuuFFuuuuuV",
+  "T...,.VV..,.VV..,.VV.,.VV.uuuuuuuVVVVVVVuuuuFFuuuuVV",
+  "TT..,..TO.,.VO..,....,.VV.uuuuuVVVVVVVVVVuuuuuuVuuVV",
+  "TT..,.T...,.VO..,....,.VV.uuuuuVVVVVVVVVVVuuuuVVVVVV",
+  "TT..,.....,.VV..,....,..V.uuuuuVVVVVVVVVVVuuuVVVVVVV",
+  "T..*,.....,.VVO.,....,.V..uuuuVVVVVVVVVVVVVuuVVVVVVV",
+  "TT.T,,,,,,,.VV.T,,,,,,.VV.uuVuuVVVVVVVVVVVuuVVVVVVVV",
+  "T...........VV....T.....V.uuuuuVVVVVVVVVVVuuuVVVVVVV",
+  "T...........VV...O.....VV.uuuuuuVVVVVVVVVuuuuVVVVVVV",
+  "TTT....T....VV....T....VV.uuuuuuuVVVVVVVuuuuuuVVVuuV",
+  "T...........VV....TT...T..uuuuuuuuuuuuuuuuuuuuuVuuVV",
+  "TT...*......VV.......*.VV.uuuuuuuuuVuuuuuuuuuuuuuuVV",
+  "TTTT.TTTTT.TVVT.TO.TTT.VVTVuVVVVVVVuuVVuVVVVVVVuVVVV",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTVVVVVVVVVVVVVVVVVVVVVVVVVV"
+ ],
+ "gebiete": {
+  "slopes": [
+   1,
+   1,
+   25,
+   34
+  ],
+  "peaks": [
+   26,
+   1,
+   50,
+   34
+  ]
+ },
+ "objekte": [
+  {
+   "art": "haus",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "art": "fels",
+   "x": 30,
+   "y": 13
+  },
+  {
+   "art": "fels",
+   "x": 44,
+   "y": 22
+  }
+ ],
+ "start": [
+  2,
+  18
+ ],
+ "bild": "/bestiarium/karten/mountains.png"
+}

@@ -1,0 +1,566 @@
+[
+ {
+  "id": "baobhan-sith",
+  "eintrag": {
+   "name": "Baobhan Sith",
+   "native": null,
+   "culture": null,
+   "category": "vampiric spirit",
+   "region_group": "Europe",
+   "region": "british_isles",
+   "description": "Scottish female vampire-spirit who lures hunters.",
+   "stands_for": "The risk of lonely nights and charming strangers.",
+   "interpretations": [
+    "The vampire framing is likely a later gloss on an older fairy-woman tale."
+   ],
+   "sources": [],
+   "research_note": "Vampire framing is probably late; check earliest sources."
+  },
+  "spiel": {
+   "creature_sim_id": "baobhan-sith",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 5,
+    "elu": 6,
+    "ali": -4,
+    "int": 5,
+    "soc": 4
+   },
+   "map": {
+    "region": "moor",
+    "area": "moorland"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Scottish female vampire-spirit who lures hunters.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "p-ca",
+  "eintrag": {
+   "name": "Púca",
+   "native": null,
+   "culture": null,
+   "category": "shapeshifter",
+   "region_group": "Europe",
+   "region": "british_isles",
+   "description": "Irish shape-shifter, a dark horse, goat or hare who can help or harass.",
+   "stands_for": "Unpredictable luck and the uncanny countryside.",
+   "interpretations": [
+    "Said to spoil blackberries after 1 November, tying it to the turning of the season."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "p-ca",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 4,
+    "elu": 7,
+    "ali": 0,
+    "int": 6,
+    "soc": 3,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "moor",
+    "area": "moorland"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Irish shape-shifter, a dark horse, goat or hare who can help or harass.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "iele",
+  "eintrag": {
+   "name": "Iele",
+   "native": null,
+   "culture": null,
+   "category": "fairy",
+   "region_group": "Europe",
+   "region": "hungary_romania",
+   "description": "Dangerous dancing Romanian fairies who curse trespassers.",
+   "stands_for": "The danger of the night forest and its dances.",
+   "interpretations": [
+    "Called 'the Ones' as a euphemism, since naming them is dangerous.",
+    "The Căluș ritual dance is said to protect against them."
+   ],
+   "sources": [],
+   "research_note": "Protective role of the Căluș ritual needs checking against Romanian ethnography."
+  },
+  "spiel": {
+   "creature_sim_id": "iele",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 7,
+    "ali": -3,
+    "int": 6,
+    "soc": 2
+   },
+   "map": {
+    "region": "moor",
+    "area": "moorland"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Dangerous dancing Romanian fairies who curse trespassers.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "witte-wieven",
+  "eintrag": {
+   "name": "Witte Wieven",
+   "native": null,
+   "culture": null,
+   "category": "fairy",
+   "region_group": "Europe",
+   "region": "france_low_countries",
+   "description": "White women of the Low Countries, elf-like beings who live in mists and bogs.",
+   "stands_for": "Earlier female spirits and ancestor figures.",
+   "interpretations": [
+    "Medieval clergy condemned belief in them.",
+    "Sometimes linked to Germanic fate women, a debated connection."
+   ],
+   "sources": [],
+   "research_note": "Link to Germanic idisi is speculative."
+  },
+  "spiel": {
+   "creature_sim_id": "witte-wieven",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 1,
+    "elu": 7,
+    "ali": 2,
+    "int": 7,
+    "soc": 3
+   },
+   "map": {
+    "region": "moor",
+    "area": "marsh"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "White women of the Low Countries, elf-like beings who live in mists and bogs.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "meluz-na",
+  "eintrag": {
+   "name": "Meluzína",
+   "native": null,
+   "culture": "Czech",
+   "category": "wind spirit",
+   "region_group": "Europe",
+   "region": "czech_polish_ukrainian_bulgarian_albanian",
+   "description": "Female wind spirit whose wail is heard on winter nights.",
+   "stands_for": "Winter wind and loss.",
+   "interpretations": [
+    "Gives voice to an eerie natural sound."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "meluz-na",
+   "class": "wild",
+   "cat": "elemental",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 2,
+    "elu": 7,
+    "ali": 0,
+    "int": 5,
+    "soc": 2
+   },
+   "map": {
+    "region": "moor",
+    "area": "moorland"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Female wind spirit whose wail is heard on winter nights.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "hydra",
+  "eintrag": {
+   "name": "Hydra",
+   "native": null,
+   "culture": "Greek",
+   "category": "serpent monster",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Many-headed water serpent of Lerna whose heads regrow when cut off.",
+   "stands_for": "A problem that multiplies when attacked.",
+   "interpretations": [
+    "Possibly linked to the marshy springs of Lerna that were drained.",
+    "Heracles and Iolaus beat it by cauterizing the stumps."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "hydra",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 9,
+    "elu": 3,
+    "ali": -4,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "moor",
+    "area": "marsh"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Many-headed water serpent of Lerna whose heads regrow when cut off.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "banshee",
+  "eintrag": {
+   "name": "Banshee",
+   "native": null,
+   "culture": "Irish",
+   "category": "death omen",
+   "region_group": "Europe",
+   "region": "celtic_british",
+   "description": "Female spirit whose wail foretells a death in certain families.",
+   "stands_for": "Mourning and foretold death.",
+   "interpretations": [
+    "Possibly derived from keening women; the name is bean sídhe, 'woman of the fairy mound'."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "banshee",
+   "class": "spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 1,
+    "elu": 8,
+    "ali": 0,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "moor",
+    "area": "marsh"
+   },
+   "encounter": "riddle",
+   "fsk": 12,
+   "fsk_reason": "theme of death and mourning",
+   "background": "Woman of the fairy mounds whose keening foretells a death; she warns rather than kills.",
+   "wiki": {
+    "summary": "The banshee is a spirit woman of Irish folklore whose crying announces that someone in a family is about to die. She does not cause the death. She mourns it in advance.",
+    "origin_and_history": "Her Irish name, bean sí, means 'woman of the fairy mound'. The sí were the old burial mounds in the landscape, thought to be home to the Otherworld folk. Accounts of such death messengers reach back to the Middle Ages, around 1380.",
+    "stories_and_traits": "Descriptions differ. She may be old or young, often with long flowing hair that she combs, a grey cloak, and eyes red from weeping. Her cry is linked to keening (caoineadh), a real mourning lament that women performed at Irish funerals. Tradition held that she followed certain old Gaelic families, especially those with names beginning with Ó or Mac.",
+    "today": "In films and games she often appears as a monster with a damaging scream. The older figure is closer to a mourner than an attacker.",
+    "think_about_it": "Why might people find comfort, as well as fear, in the idea that someone is already grieving for their family?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Banshee"
+    ]
+   },
+   "cat": "ghost"
+  }
+ },
+ {
+  "id": "cat-s-th",
+  "eintrag": {
+   "name": "Cat Sìth",
+   "native": null,
+   "culture": "Scottish Highlands",
+   "category": "fairy cat",
+   "region_group": "Europe",
+   "region": "celtic_british",
+   "description": "Large black cat with a white chest spot said to be a fairy or a witch in disguise.",
+   "stands_for": "Uncanny animals and the soul.",
+   "interpretations": [
+    "Stories of wakes warn that it might steal a soul unless guarded."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "cat-s-th",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 8,
+    "ali": -1,
+    "int": 5,
+    "soc": 2,
+    "ali_range": [
+     -3,
+     1
+    ]
+   },
+   "map": {
+    "region": "moor",
+    "area": "moorland"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Large black cat with a white chest spot said to be a fairy or a witch in disguise.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "c-s-th",
+  "eintrag": {
+   "name": "Cù Sìth",
+   "native": null,
+   "culture": "Scottish Highlands",
+   "category": "fairy hound",
+   "region_group": "Europe",
+   "region": "celtic_british",
+   "description": "Large green hound whose bark is heard three times as an omen.",
+   "stands_for": "Omens and fairy power.",
+   "interpretations": [
+    "Parallels the spectral dogs of other British traditions."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "c-s-th",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 6,
+    "elu": 7,
+    "ali": -1,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "moor",
+    "area": "moorland"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Large green hound whose bark is heard three times as an omen.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "pwca",
+  "eintrag": {
+   "name": "Pwca",
+   "native": null,
+   "culture": "Wales",
+   "category": "trickster",
+   "region_group": "Europe",
+   "region": "celtic_british",
+   "description": "Shape-shifting trickster who leads travelers astray.",
+   "stands_for": "Mischief in the countryside.",
+   "interpretations": [
+    "Close relative of the Irish púca and the Shakespearean Puck."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "pwca",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 7,
+    "ali": 0,
+    "int": 5,
+    "soc": 3,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "moor",
+    "area": "moorland"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Shape-shifting trickster who leads travelers astray.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "pixie",
+  "eintrag": {
+   "name": "Piskies (Pixies)",
+   "native": null,
+   "culture": "Cornwall and Devon",
+   "category": "little people",
+   "region_group": "Europe",
+   "region": "celtic_british",
+   "description": "Small, mischievous beings who lead travelers astray and dance in rings.",
+   "stands_for": "Playfulness and the pull of the wild.",
+   "interpretations": [
+    "Turning your coat inside out was said to break their spell."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "pixie",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 1,
+    "elu": 8,
+    "ali": 0,
+    "int": 4,
+    "soc": 6
+   },
+   "map": {
+    "region": "moor",
+    "area": "moorland"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Lead travellers astray; turning your coat inside out breaks the spell.",
+   "wiki": {
+    "summary": "Pixies are small, playful fairy folk of south-west England.",
+    "origin_and_history": "They are linked with the moors of Cornwall and Devon and with ancient stone sites. The origin of the name is uncertain.",
+    "stories_and_traits": "They lead travellers astray, which is called being pixy-led; turning your coat inside out breaks the spell. They also dance, ride ponies and sometimes help with housework.",
+    "today": "Pointed ears and hats are now typical, and a town in Devon holds a Pixie Day.",
+    "think_about_it": "Have you ever lost your way in a familiar place? What story could explain it?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Pixie"
+    ]
+   },
+   "cat": "fae"
+  }
+ },
+ {
+  "id": "will-o-the-wisp",
+  "eintrag": {
+   "name": "Will-o'-the-wisp",
+   "native": null,
+   "culture": "European",
+   "category": "ghost light",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Floating light over marshes that leads travelers astray.",
+   "stands_for": "False guidance.",
+   "interpretations": [
+    "Often explained as marsh gas; known by many local names such as Jack-o'-lantern."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "will-o-the-wisp",
+   "class": "wild",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 0,
+    "elu": 9,
+    "ali": -2,
+    "int": 2,
+    "soc": 6
+   },
+   "map": {
+    "region": "moor",
+    "area": "marsh"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Night lights leading travellers astray; often explained by marsh gases.",
+   "wiki": {
+    "summary": "A will-o'-the-wisp is a flickering light seen at night over marshes.",
+    "origin_and_history": "Its Latin name, ignis fatuus, means 'foolish fire'. Many cultures have their own names for it.",
+    "stories_and_traits": "The light seems to retreat when followed and may lead travellers into bogs. Gases from rotting plants are a likely explanation, though researchers still study it.",
+    "today": "Sightings are rare now, probably because many marshes have been drained.",
+    "think_about_it": "How would you design an experiment to test the marsh gas idea?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Will-o%27-the-wisp"
+    ]
+   },
+   "cat": "elemental"
+  }
+ },
+ {
+  "id": "bolotnik",
+  "eintrag": {
+   "name": "Bolotnik",
+   "native": "Болотник",
+   "culture": null,
+   "category": "swamp spirit",
+   "region_group": "Russia and Siberia",
+   "region": "russia",
+   "description": "Swamp spirit who leads travelers into bogs.",
+   "stands_for": "The danger of marshes.",
+   "interpretations": [
+    "Warns against straying off safe paths in wetlands."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "bolotnik",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 5,
+    "elu": 6,
+    "ali": -3,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "moor",
+    "area": "marsh"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Swamp spirit who leads travelers into bogs.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ }
+]
