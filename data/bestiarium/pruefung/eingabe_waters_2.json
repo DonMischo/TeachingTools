@@ -1,0 +1,726 @@
+[
+ {
+  "id": "bereginia",
+  "eintrag": {
+   "name": "Bereginia",
+   "native": null,
+   "culture": "Slavic (Ukrainian)",
+   "category": "protective spirit",
+   "region_group": "Europe",
+   "region": "czech_polish_ukrainian_bulgarian_albanian",
+   "description": "Female protector figure associated with water and home.",
+   "stands_for": "Protection.",
+   "interpretations": [
+    "Scholars debate how old the figure is."
+   ],
+   "sources": [],
+   "research_note": "Scholars debate how old the figure is."
+  },
+  "spiel": {
+   "creature_sim_id": "bereginia",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 2,
+    "elu": 6,
+    "ali": 4,
+    "int": 6,
+    "soc": 4
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Female protector figure associated with water and home.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mouras-encantadas",
+  "eintrag": {
+   "name": "Mouras encantadas",
+   "native": null,
+   "culture": "Portugal",
+   "category": "enchanted women",
+   "region_group": "Europe",
+   "region": "portugal_sardinia_sicily",
+   "description": "Enchanted Moorish women who guard treasure and springs.",
+   "stands_for": "Memory of the Moorish past and hidden wealth.",
+   "interpretations": [
+    "Often tied to ruins and wells; stories of breaking the spell are common."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "mouras-encantadas",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 1,
+    "elu": 7,
+    "ali": 1,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Enchanted Moorish women who guard treasure and springs.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "nessie",
+  "eintrag": {
+   "name": "Loch Ness Monster",
+   "native": null,
+   "culture": "Scotland",
+   "category": "lake monster (cryptid)",
+   "region_group": "Europe",
+   "region": "celtic_british",
+   "description": "Large creature reported in Loch Ness, popularized from 1933.",
+   "stands_for": "Mystery and tourism.",
+   "interpretations": [
+    "Earlier Gaelic water-beast stories exist, but the modern monster is a 20th-century phenomenon; the 1934 'surgeon's photo' was a hoax."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "nessie",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 0,
+    "phy": 7,
+    "elu": 9,
+    "ali": 0,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "waters",
+    "area": "lakes"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Long-necked lake monster; an early St Columba story is often linked to it.",
+   "wiki": {
+    "summary": "Nessie is the monster said to live in Loch Ness in Scotland, often pictured with a long neck.",
+    "origin_and_history": "A life of Saint Columba tells of a beast in the River Ness. The modern craze began with a newspaper report in 1933.",
+    "stories_and_traits": "The best-known photo, from 1934, was a hoax made with a model on a toy submarine. No search has proved that the monster exists.",
+    "today": "Nessie is a Scottish mascot and draws many visitors.",
+    "think_about_it": "How would you check whether a photo of a monster is real?",
+    "sources": [
+     "https://www.nationalgeographic.com/history/article/loch-ness-monster-legend"
+    ]
+   },
+   "cat": "cryptid"
+  }
+ },
+ {
+  "id": "lorelei",
+  "eintrag": {
+   "name": "Lorelei",
+   "native": null,
+   "culture": "German (Rhine)",
+   "category": "siren figure",
+   "region_group": "Europe",
+   "region": "germanic_alpine_more",
+   "description": "Maiden on a cliff above the Rhine whose song lures sailors to their deaths.",
+   "stands_for": "Dangerous beauty and river hazard.",
+   "interpretations": [
+    "The legend was created by the poet Clemens Brentano in 1801 and popularized by Heine."
+   ],
+   "sources": [],
+   "research_note": "Check the Brentano and Heine origins."
+  },
+  "spiel": {
+   "creature_sim_id": "lorelei",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 2,
+    "elu": 6,
+    "ali": -3,
+    "int": 5,
+    "soc": 6
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Maiden on a cliff above the Rhine whose song lures sailors to their deaths.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "nhang",
+  "eintrag": {
+   "name": "Nhang",
+   "native": null,
+   "culture": "Armenian",
+   "category": "water monster",
+   "region_group": "Caucasus",
+   "region": "caucasus",
+   "description": "River monster that drags victims under the water.",
+   "stands_for": "Dangerous rivers.",
+   "interpretations": [
+    "A water-safety figure, as in many cultures."
+   ],
+   "sources": [],
+   "research_note": "Thin sourcing in my entry; details written from memory. Check Georgian, Armenian and Ossetian folklore collections and ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "nhang",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 6,
+    "elu": 5,
+    "ali": -4,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "River monster that drags victims under the water.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "yer-su",
+  "eintrag": {
+   "name": "Yer-su",
+   "native": null,
+   "culture": "Turkic",
+   "category": "land and water spirits",
+   "region_group": "Central Asia and Mongolia",
+   "region": "central_asia_turkic_mongolia",
+   "description": "Spirits of land and water that must be honored.",
+   "stands_for": "Respect for nature.",
+   "interpretations": [
+    "Part of Tengrist worldviews that treat land and water as owned by spirits."
+   ],
+   "sources": [],
+   "research_note": "Thin sourcing in my entry; names and spellings vary across languages. Check epic traditions and ethnographic studies."
+  },
+  "spiel": {
+   "creature_sim_id": "yer-su",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 2,
+    "elu": 7,
+    "ali": 1,
+    "int": 6,
+    "soc": 2
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Spirits of land and water that must be honored.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "lus",
+  "eintrag": {
+   "name": "Lus",
+   "native": null,
+   "culture": "Mongolian",
+   "category": "water serpent spirits",
+   "region_group": "Central Asia and Mongolia",
+   "region": "central_asia_turkic_mongolia",
+   "description": "Serpent-like lords of earth and water, linked to rain and springs, who punish pollution.",
+   "stands_for": "Water's sacred power.",
+   "interpretations": [
+    "Related to the Indian naga; taboos protect springs and rivers."
+   ],
+   "sources": [],
+   "research_note": "Thin sourcing in my entry; names and spellings vary across languages. Check epic traditions and ethnographic studies."
+  },
+  "spiel": {
+   "creature_sim_id": "lus",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 5,
+    "elu": 6,
+    "ali": 0,
+    "int": 6,
+    "soc": 2
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Serpent-like lords of earth and water, linked to rain and springs, who punish pollution.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "naga",
+  "eintrag": {
+   "name": "Naga",
+   "native": "नाग",
+   "culture": null,
+   "category": "serpent being",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "Semi-divine serpent beings who live in water and underworld realms (Patala), sometimes with human faces or bodies.",
+   "stands_for": "Water, rain, fertility and hidden wealth.",
+   "interpretations": [
+    "Both guardians (the naga Mucalinda shelters the Buddha) and dangerous when offended.",
+    "Rooted in pre-Vedic snake worship, still seen in Nag Panchami; spread through Southeast Asia."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "naga",
+   "class": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 7,
+    "elu": 6,
+    "ali": 1,
+    "ali_range": [
+     -3,
+     4
+    ],
+    "int": 7,
+    "soc": 4
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Serpent beings guarding water and treasure; Mucalinda sheltered the Buddha.",
+   "wiki": {
+    "summary": "Nagas are serpent beings of Hindu and Buddhist tradition, often with several heads.",
+    "origin_and_history": "In Sanskrit, naga first meant a cobra. The stories are part of living religions in South and Southeast Asia.",
+    "stories_and_traits": "Nagas guard rivers, lakes and treasures and can bring rain or drought. The naga king Mucalinda sheltered the Buddha with his hoods.",
+    "today": "Naga festivals and images are found in India, Nepal, Cambodia and Thailand.",
+    "think_about_it": "Why might water guardians punish people who harm nature?",
+    "sources": [
+     "https://www.newworldencyclopedia.org/entry/Naga"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ },
+ {
+  "id": "makara",
+  "eintrag": {
+   "name": "Makara",
+   "native": "मकर",
+   "culture": null,
+   "category": "sea hybrid",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "Crocodile-like hybrid with elephant or fish features; vehicle of the river goddess Ganga and sea god Varuna.",
+   "stands_for": "Water, fertility and guarded thresholds.",
+   "interpretations": [
+    "Carved at temple gateways as a guardian and as a symbol of the life-giving, dangerous nature of rivers."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "makara",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 8,
+    "elu": 4,
+    "ali": 2,
+    "int": 5,
+    "soc": 1
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Crocodile-like hybrid with elephant or fish features; vehicle of the river goddess Ganga and sea god Varuna.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "lu",
+  "eintrag": {
+   "name": "Lu",
+   "native": null,
+   "culture": "Tibetan",
+   "category": "water spirit",
+   "region_group": "Himalaya and Tibet",
+   "region": "tibet_nepal_bhutan",
+   "description": "Water spirits similar to nagas, who cause disease when waters are polluted.",
+   "stands_for": "Water purity.",
+   "interpretations": [
+    "An environmental ethic framed as spirit protection."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory; terms and practices vary by school and community. Check ritual literature and ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "lu",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 4,
+    "elu": 6,
+    "ali": 0,
+    "int": 5,
+    "soc": 2
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Water spirits similar to nagas, who cause disease when waters are polluted.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kappa",
+  "eintrag": {
+   "name": "Kappa",
+   "native": null,
+   "culture": null,
+   "category": "water spirit",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "River creature with a water-filled dish on its head, a turtle-like shell and a love of cucumbers; drags people and livestock underwater.",
+   "stands_for": "The danger of rivers and ponds.",
+   "interpretations": [
+    "A warning to children to stay away from deep water.",
+    "The bow trick (it bows back and spills its dish water) reflects an ideal of courtesy being reciprocal, even with monsters.",
+    "Possibly a degraded water deity (suijin) reduced to a monster after the rise of Buddhism.",
+    "Cucumber offerings tie it to agricultural water rites."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "kappa",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 3,
+    "phy": 6,
+    "elu": 6,
+    "ali": -2,
+    "ali_range": [
+     -4,
+     2
+    ],
+    "int": 5,
+    "soc": 5
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Loses strength if the water in its head dish spills; keeps promises; loves cucumber.",
+   "wiki": {
+    "summary": "The kappa is a water creature from Japan, about the size of a child, with a shell, a beak and a hollow dish on its head filled with water.",
+    "origin_and_history": "A water spirit in the Nihon Shoki, an 8th-century chronicle, may be an early relative. The kappa became widely known in the Edo period (1603-1867) through theatre, paintings and woodblock prints.",
+    "stories_and_traits": "Kappa range from pranksters to real dangers who pull people into the water. They enjoy sumo wrestling and love cucumbers. Their weak point is politeness: if you bow, the kappa bows back, spills the water from its dish and loses its strength. A kappa that is helped or defeated may serve a person or share knowledge.",
+    "today": "Today the kappa is often a cute mascot. The cucumber sushi roll, kappamaki, is generally thought to be named after it.",
+    "think_about_it": "Stories about kappa can warn children about rivers. Which warnings from your own childhood came as stories?",
+    "sources": [
+     "https://www.worldhistory.org/kappa/"
+    ]
+   },
+   "cat": "nature_spirit"
+  }
+ },
+ {
+  "id": "hashihime",
+  "eintrag": {
+   "name": "Hashihime",
+   "native": null,
+   "culture": null,
+   "category": "ghost / demoness",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "'Bridge princess' who is consumed by jealousy and turns into a demon, linked to the Uji Bridge.",
+   "stands_for": "Jealousy and the haunted nature of bridges.",
+   "interpretations": [
+    "Bridges are boundary places in folk belief, so intense emotion lingers there.",
+    "Associated with the 'ushi no koku' curse ritual in Noh and later tales."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "hashihime",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 6,
+    "ali": -4,
+    "int": 5,
+    "soc": 2
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "'Bridge princess' who is consumed by jealousy and turns into a demon, linked to the Uji Bridge.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "yamata-no-orochi",
+  "eintrag": {
+   "name": "Yamata no Orochi",
+   "native": null,
+   "culture": null,
+   "category": "serpent / myth monster",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Eight-headed, eight-tailed serpent slain by the storm god Susanoo in the Kojiki.",
+   "stands_for": "Destructive floods and the taming of rivers.",
+   "interpretations": [
+    "The eight heads and tails may represent river branches; killing it is a metaphor for flood control.",
+    "The sword found in its tail ties the story to imperial regalia and political legitimacy."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "yamata-no-orochi",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 9,
+    "elu": 3,
+    "ali": -4,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Eight-headed, eight-tailed serpent slain by the storm god Susanoo in the Kojiki.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "shuigui",
+  "eintrag": {
+   "name": "Shuigui",
+   "native": "水鬼",
+   "culture": null,
+   "category": "water ghost",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Ghost of a drowned person that cannot be reborn until it drags another victim to take its place.",
+   "stands_for": "Dangerous water and the burden of an unfinished death.",
+   "interpretations": [
+    "Warns children against swimming alone.",
+    "Some tales treat the ghost as compassionate and refusing to take a replacement, earning rebirth as a deity."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "shuigui",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 4,
+    "elu": 6,
+    "ali": -4,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Ghost of a drowned person that cannot be reborn until it drags another victim to take its place.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "imugi",
+  "eintrag": {
+   "name": "Imugi",
+   "native": null,
+   "culture": "이무기 (Korea)",
+   "category": "proto-dragon",
+   "region_group": "East Asia",
+   "region": "korea",
+   "description": "Giant serpent that may become a dragon after a thousand years if it earns the right.",
+   "stands_for": "Ambition and unfulfilled potential.",
+   "interpretations": [
+    "Often tells of perseverance and chance: a creature that failed to ascend can be bitter and dangerous."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "imugi",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 7,
+    "elu": 5,
+    "ali": 1,
+    "int": 5,
+    "soc": 0
+   },
+   "map": {
+    "region": "waters",
+    "area": "lakes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Giant serpent that may become a dragon after a thousand years if it earns the right.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "wakka-ush-kamuy",
+  "eintrag": {
+   "name": "Wakka-Ush-Kamuy",
+   "native": null,
+   "culture": "Ainu",
+   "category": "water goddess",
+   "region_group": "East Asia",
+   "region": "ainu_and_okinawa",
+   "description": "Goddess of water, honored when drawing from springs and rivers.",
+   "stands_for": "Water's sacredness.",
+   "interpretations": [
+    "Daily acts of respect for water."
+   ],
+   "sources": [],
+   "research_note": "Check Ainu-authored sources."
+  },
+  "spiel": {
+   "creature_sim_id": "wakka-ush-kamuy",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 2,
+   "stats": {
+    "mag": 8,
+    "phy": 1,
+    "elu": 5,
+    "ali": 5,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Goddess of water, honored when drawing from springs and rivers.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "thu-ng-lu-ng",
+  "eintrag": {
+   "name": "Thuồng Luồng",
+   "native": null,
+   "culture": "Vietnam",
+   "category": "river serpent",
+   "region_group": "East Asia",
+   "region": "vietnam",
+   "description": "Dragon-like river and sea serpent that swallows people.",
+   "stands_for": "Dangerous waters.",
+   "interpretations": [
+    "Tattoos were said to ward it off in old traditions."
+   ],
+   "sources": [],
+   "research_note": "Tattoo-protection claim needs checking."
+  },
+  "spiel": {
+   "creature_sim_id": "thu-ng-lu-ng",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 8,
+    "elu": 6,
+    "ali": -3,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Dragon-like river and sea serpent that swallows people.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ }
+]

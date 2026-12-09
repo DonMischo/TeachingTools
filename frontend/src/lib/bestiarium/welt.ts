@@ -9,6 +9,7 @@ import MYTHISCH from "./karten/mythic_forest.json";
 import FINSTER from "./karten/dark_forest.json";
 import BURG from "./karten/castle.json";
 import FRIEDHOF from "./karten/graveyard.json";
+import GEWAESSER from "./karten/waters.json";
 import { SPIELBARE_REGIONEN, type Karte, type WesenText } from "./daten";
 import type { Stand } from "./stand";
 
@@ -31,6 +32,7 @@ export const KARTEN_DER_REGIONEN: Record<string, RegionKarte> = {
   dark_forest: FINSTER as unknown as RegionKarte,
   castle: BURG as unknown as RegionKarte,
   graveyard: FRIEDHOF as unknown as RegionKarte,
+  waters: GEWAESSER as unknown as RegionKarte,
 };
 
 // s Pflaster, x/y Knochen, u Höhlenboden
@@ -200,13 +202,20 @@ export const DORFLEUTE: Record<string, { id: string; figur: string; p: Punkt; na
     { id: "faehrmann", figur: "merchant", p: [35, 20], name: { de: "Fährmann Kasimir", en: "Kasimir the ferryman" } },
     { id: "hueter", figur: "king", p: [47, 27], name: { de: "Schwellenhüter Ansgar", en: "Ansgar, keeper of the threshold" } },
   ],
+  waters: [
+    { id: "fischerin", figur: "townsfolk_f", p: [43, 4], name: { de: "Fischerin Marit", en: "Marit the fisher" } },
+    { id: "mueller", figur: "merchant", p: [19, 22], name: { de: "Müller Bendix", en: "Bendix the miller" } },
+    { id: "faehrfrau", figur: "alchemist", p: [27, 12], name: { de: "Fährfrau Lene", en: "Lene the ferrywoman" } },
+    { id: "angler", figur: "townsfolk_m", p: [8, 22], name: { de: "Angler Ole", en: "Ole the angler" } },
+    { id: "hueter", figur: "king", p: [38, 14], name: { de: "Seehüterin Wilma", en: "Wilma, keeper of the lake" } },
+  ],
 };
 
 /**
  * Reisen: Wer den Hüter einer Region besiegt, dem öffnen sich ihre Nachbarregionen (Design-Plan »Story«).
  * Der Wegweiser steht in jeder spielbaren Region nahe dem Eingang.
  */
-export const WEGWEISER: Record<string, Punkt> = { village: [2, 24], forest: [2, 19], mythic_forest: [2, 13], dark_forest: [2, 15], castle: [2, 15], graveyard: [2, 17] };
+export const WEGWEISER: Record<string, Punkt> = { village: [2, 24], forest: [2, 19], mythic_forest: [2, 13], dark_forest: [2, 15], castle: [2, 15], graveyard: [2, 17], waters: [2, 16] };
 export const NACHBARN: Record<string, string[]> = {
   village: ["forest", "castle", "graveyard", "waters"],
   forest: ["village", "mythic_forest", "dark_forest", "moor", "mountains"],

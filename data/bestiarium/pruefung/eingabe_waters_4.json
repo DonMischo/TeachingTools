@@ -1,0 +1,620 @@
+[
+ {
+  "id": "sobek",
+  "eintrag": {
+   "name": "Sobek",
+   "native": null,
+   "culture": "Ancient Egypt",
+   "category": "crocodile god",
+   "region_group": "Africa",
+   "region": "egypt_additional",
+   "description": "Crocodile-headed god tied to the Nile, fertility and royal power.",
+   "stands_for": "The Nile's danger and bounty.",
+   "interpretations": [
+    "Temples such as Kom Ombo kept sacred crocodiles."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "sobek",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 9,
+    "elu": 4,
+    "ali": 0,
+    "int": 5,
+    "soc": 2
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Crocodile-headed god tied to the Nile, fertility and royal power.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mishipeshu-underwater-panther",
+  "eintrag": {
+   "name": "Mishipeshu (Underwater panther)",
+   "native": null,
+   "culture": "Anishinaabe",
+   "category": "water being",
+   "region_group": "Americas",
+   "region": "americas",
+   "description": "Horned, scaled cat-like being that lives in lakes and guards copper; shown in rock art.",
+   "stands_for": "The power and danger of water.",
+   "interpretations": [
+    "Its link to copper shows respect owed to resources; travelers made offerings to cross dangerous water safely."
+   ],
+   "sources": [],
+   "research_note": "Check Anishinaabe-authored sources."
+  },
+  "spiel": {
+   "creature_sim_id": "mishipeshu-underwater-panther",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 7,
+    "elu": 6,
+    "ali": -2,
+    "int": 5,
+    "soc": 1,
+    "ali_range": [
+     -4,
+     0
+    ]
+   },
+   "map": {
+    "region": "waters",
+    "area": "lakes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Horned, scaled cat-like being that lives in lakes and guards copper; shown in rock art.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "la-llorona",
+  "eintrag": {
+   "name": "La Llorona",
+   "native": null,
+   "culture": "Mexico and Latin America (Spanish and Indigenous roots)",
+   "category": "ghost",
+   "region_group": "Americas",
+   "region": "americas",
+   "description": "Weeping woman who drowned her children and wanders by water seeking them.",
+   "stands_for": "Maternal grief, guilt and the dangers of water at night.",
+   "interpretations": [
+    "Some link her to Aztec omens and the goddess Cihuacoatl, though this connection is debated.",
+    "Also read through the figure of La Malinche and as a warning to children and to wayward men."
+   ],
+   "sources": [],
+   "research_note": "Cihuacoatl link is debated."
+  },
+  "spiel": {
+   "creature_sim_id": "la-llorona",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 2,
+    "elu": 6,
+    "ali": -3,
+    "int": 4,
+    "soc": 4
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Weeping woman who drowned her children and wanders by water seeking them.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "iara",
+  "eintrag": {
+   "name": "Iara",
+   "native": null,
+   "culture": "Brazil (Tupi roots, European influence)",
+   "category": "water spirit",
+   "region_group": "Americas",
+   "region": "americas",
+   "description": "River woman who lures men to the water.",
+   "stands_for": "Alluring and fatal rivers.",
+   "interpretations": [
+    "The best-known form was shaped in the 19th century by writers combining Indigenous and European mermaid ideas."
+   ],
+   "sources": [],
+   "research_note": "19th-century literary shaping; check sources."
+  },
+  "spiel": {
+   "creature_sim_id": "iara",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 2,
+    "elu": 6,
+    "ali": -2,
+    "int": 5,
+    "soc": 6
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "River woman who lures men to the water.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "amaru",
+  "eintrag": {
+   "name": "Amaru",
+   "native": null,
+   "culture": "Andes",
+   "category": "serpent",
+   "region_group": "Americas",
+   "region": "andes",
+   "description": "Two-headed serpent linked to water and the underground, connecting worlds.",
+   "stands_for": "Water, earth and cosmic order.",
+   "interpretations": [
+    "The name Túpac Amaru shows the figure's political power."
+   ],
+   "sources": [],
+   "research_note": "Verify Andean sources."
+  },
+  "spiel": {
+   "creature_sim_id": "amaru",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 8,
+    "elu": 4,
+    "ali": 0,
+    "int": 7,
+    "soc": 1
+   },
+   "map": {
+    "region": "waters",
+    "area": "lakes"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Two-headed serpent linked to water and the underground, connecting worlds.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "boto",
+  "eintrag": {
+   "name": "Boto",
+   "native": null,
+   "culture": "Amazon",
+   "category": "shapeshifter",
+   "region_group": "Americas",
+   "region": "brazil",
+   "description": "Pink river dolphin that becomes a handsome man in white to seduce women.",
+   "stands_for": "Unexplained pregnancy and river mystery.",
+   "interpretations": [
+    "Used to explain paternity and cover up uncomfortable truths."
+   ],
+   "sources": [],
+   "research_note": "Check Amazonian studies."
+  },
+  "spiel": {
+   "creature_sim_id": "boto",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 3,
+   "stats": {
+    "mag": 6,
+    "phy": 4,
+    "elu": 7,
+    "ali": 0,
+    "int": 6,
+    "soc": 6
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Pink river dolphin that becomes a handsome man in white to seduce women.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "el-moh-n",
+  "eintrag": {
+   "name": "El Mohán",
+   "native": null,
+   "culture": "Colombia (Magdalena River)",
+   "category": "river spirit",
+   "region_group": "Americas",
+   "region": "colombia_venezuela",
+   "description": "Hairy river man who protects the river and lures fishermen.",
+   "stands_for": "The power of rivers and the taboo of overfishing.",
+   "interpretations": [
+    "Often connected to Indigenous river traditions, though details vary."
+   ],
+   "sources": [],
+   "research_note": "Muisca link is uncertain."
+  },
+  "spiel": {
+   "creature_sim_id": "el-moh-n",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 5,
+    "elu": 6,
+    "ali": -1,
+    "int": 5,
+    "soc": 3,
+    "ali_range": [
+     -3,
+     1
+    ]
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Hairy river man who protects the river and lures fishermen.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mama-dlo-maman-de-l-eau",
+  "eintrag": {
+   "name": "Mama Dlo (Maman de l'Eau)",
+   "native": null,
+   "culture": "Trinidad and the French Caribbean",
+   "category": "water guardian",
+   "region_group": "Caribbean",
+   "region": "caribbean",
+   "description": "Half-woman, half-snake guardian of rivers who punishes polluters and poachers.",
+   "stands_for": "Protection of rivers.",
+   "interpretations": [
+    "Often paired with Papa Bois as guardians of forest and water."
+   ],
+   "sources": [],
+   "research_note": "Local variants differ island by island; details written from memory. Check regional folklore collections."
+  },
+  "spiel": {
+   "creature_sim_id": "mama-dlo-maman-de-l-eau",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 4,
+    "elu": 6,
+    "ali": 2,
+    "int": 7,
+    "soc": 3
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Half-woman, half-snake guardian of rivers who punishes polluters and poachers.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "ogopogo",
+  "eintrag": {
+   "name": "Ogopogo",
+   "native": null,
+   "culture": "Okanagan Lake, Canada",
+   "category": "lake monster",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Serpent-like creature of Okanagan Lake, tied to Syilx stories of a lake spirit.",
+   "stands_for": "Local water mystery and tourism.",
+   "interpretations": [
+    "Modern sightings overlay older Indigenous traditions."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "ogopogo",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 8,
+    "elu": 7,
+    "ali": 0,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "waters",
+    "area": "lakes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Serpent-like creature of Okanagan Lake, tied to Syilx stories of a lake spirit.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "champ",
+  "eintrag": {
+   "name": "Champ",
+   "native": null,
+   "culture": "Lake Champlain",
+   "category": "lake monster",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Lake creature reported on Lake Champlain.",
+   "stands_for": "Regional identity.",
+   "interpretations": [
+    "Photos and sonar claims are unverified."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "champ",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 8,
+    "elu": 8,
+    "ali": 0,
+    "int": 2,
+    "soc": 1
+   },
+   "map": {
+    "region": "waters",
+    "area": "lakes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Lake creature reported on Lake Champlain.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "asrai",
+  "eintrag": {
+   "name": "Asrai",
+   "native": null,
+   "culture": "English (Cheshire, Shropshire)",
+   "category": "water fairy",
+   "region_group": "Europe",
+   "region": "british_isles",
+   "description": "Shy water fairy that melts into a pool if caught and exposed to sunlight.",
+   "stands_for": "The fragility of wild things taken out of their place.",
+   "interpretations": [
+    "Told in a few English tales; some of the best-known versions are from the 1800s."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Asrai"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "asrai",
+   "class": "wild",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 1,
+    "elu": 8,
+    "ali": 1,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "waters",
+    "area": "lakes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Shy water fairy that melts into a pool if caught and exposed to sunlight.",
+   "wiki": {
+    "summary": "The asrai is a shy water fairy who cannot survive capture or sunlight.",
+    "origin_and_history": "This is a surprisingly young legend. Its oldest known appearance in print is Robert Buchanan's poem 'The Asrai' of 1872. Ruth Tongue later told asrai tales as folklore from the English-Welsh border, but her reliability is disputed.",
+    "stories_and_traits": "In the best-known tale a fisherman catches an asrai to take her ashore. She pleads in a language he does not understand, and by the time he lands only a pool of water is left.",
+    "today": "The asrai is popular in fantasy books and art. Some scholars see it as an example of a modern myth growing between literature and storytelling.",
+    "think_about_it": "Does a story have to be old to count as folklore?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Asrai"
+    ]
+   },
+   "cat": "fae"
+  }
+ },
+ {
+  "id": "dragon-human-form",
+  "eintrag": {
+   "name": "Dragon in human form",
+   "native": null,
+   "culture": "Chinese, Japanese and Korean",
+   "category": "shapeshifting dragon",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Dragons, such as the Dragon Kings and their daughters, taking human shape.",
+   "stands_for": "Power that hides behind an ordinary face.",
+   "interpretations": [
+    "East Asian dragon kings often take human shape to deal with people."
+   ],
+   "sources": [
+    "https://www.britannica.com/topic/long"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "dragon-human-form",
+   "class": "folk",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 7,
+    "elu": 7,
+    "ali": 1,
+    "ali_range": [
+     -3,
+     4
+    ],
+    "int": 8,
+    "soc": 5
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Dragons, such as the Dragon Kings and their daughters, taking human shape.",
+   "wiki": {
+    "summary": "In East Asian stories and modern fantasy, some dragons can appear as humans.",
+    "origin_and_history": "Chinese dragons (long) are heavenly beings linked with rain. The Dragon Kings are gods of the four seas who bring rain and protect sailors.",
+    "stories_and_traits": "In tales, a dragon or a dragon's daughter may take human shape, live among people or reward someone who helped them. (This part comes from general knowledge, not from the source listed.)",
+    "today": "Dragons in human form are frequent heroes in animation and games.",
+    "think_about_it": "How is a rain-bringing Chinese dragon different from the dragon a knight fights?",
+    "sources": [
+     "https://www.britannica.com/topic/long"
+    ]
+   },
+   "cat": "shapeshifter"
+  }
+ },
+ {
+  "id": "shellycoat",
+  "eintrag": {
+   "name": "Shellycoat",
+   "native": null,
+   "culture": "Scottish",
+   "category": "water bogle",
+   "region_group": "Europe",
+   "region": "british_isles",
+   "description": "Water bogle in a rattling coat of shells that misleads travellers for fun.",
+   "stands_for": "The dangers of a stream.",
+   "interpretations": [
+    "The name comes from a coat of shells that rattles; he is a nuisance rather than a killer."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Shellycoat"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "shellycoat",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 3,
+    "phy": 3,
+    "elu": 7,
+    "ali": -1,
+    "int": 4,
+    "soc": 6
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Water bogle in a rattling coat of shells that misleads travellers for fun.",
+   "wiki": {
+    "summary": "A shellycoat is a water bogle from Scotland and northern England.",
+    "origin_and_history": "It is named after its coat of shells, which rattles as it moves.",
+    "stories_and_traits": "It likes pranks, such as calling out as if drowning and then laughing at whoever comes running. It means no real harm.",
+    "today": "It is little known today outside collections of folklore.",
+    "think_about_it": "Why is pretending to need help a risky joke?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Shellycoat"
+    ]
+   },
+   "cat": "nature_spirit"
+  }
+ },
+ {
+  "id": "undine",
+  "eintrag": {
+   "name": "Undine",
+   "native": null,
+   "culture": "Paracelsus; Fouqué's Undine (1811)",
+   "category": "water spirit",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Water elemental who can gain a soul by marrying a human.",
+   "stands_for": "Longing between two worlds.",
+   "interpretations": [
+    "A water spirit who gains a soul by marrying a human; the story of Fouqué inspired later mermaid tales."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Undine"
+   ],
+   "research_note": "Literary or modern figure, not traditional folklore."
+  },
+  "spiel": {
+   "creature_sim_id": "undine",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 7,
+    "ali": 2,
+    "int": 5,
+    "soc": 5
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Water elemental who can gain a soul by marrying a human.",
+   "wiki": {
+    "summary": "An undine is a water spirit that can look like a woman.",
+    "origin_and_history": "The scholar Paracelsus described undines as the elemental beings of water. Fouque's story Undine (1811) made them famous.",
+    "stories_and_traits": "An undine has no immortal soul but can gain one by marrying a human.",
+    "today": "Fouque's tale influenced Andersen's The Little Mermaid, as well as music and ballet.",
+    "think_about_it": "What would you say makes someone have a 'soul'?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Undine"
+    ]
+   },
+   "cat": "elemental"
+  }
+ }
+]

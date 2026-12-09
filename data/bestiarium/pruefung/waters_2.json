@@ -1,0 +1,1620 @@
+{
+ "bereginia": {
+  "name": {
+   "de": "Bereginia",
+   "en": "Bereginia"
+  },
+  "hintergrund": {
+   "de": "Eine Beschützerin am Flussufer. Ihr Name hängt wohl mit »bereg« (Ufer) und »bereči« (schützen) zusammen.",
+   "en": "A protector at the riverbank. Her name seems linked to Slavic »bereg« (bank) and »berech« (to protect)."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Bereginia ist ein Wesen aus der slawischen Überlieferung, auch Berehynia genannt. Man deutet sie meist als freundliche Wassergeistin am Ufer.",
+    "origin_and_history": "Der Name taucht schon in einem alten Text über heidnische Götter auf, der in einer Handschrift des 15. Jahrhunderts erhalten ist. Dort steht nur, dass die Slawen früher »Vampire und Bereginias« verehrten, Näheres wird nicht erzählt. Der Forscher Boris Rybakow brachte den Namen mit dem Wort für Flussufer zusammen und hielt sie für gütige Wassergeister, anders als die Rusalken.",
+    "stories_and_traits": "Weil die alten Texte so wenig sagen, sind fast alle Geschichten über sie spätere Deutungen. Wie alt die Figur wirklich ist, ist unter Fachleuten umstritten. Meist stellt man sie sich als Hüterin von Ufer und Haus vor.",
+    "today": "Nach Rybakows Arbeiten machten Anhänger neuer slawischer Naturglauben aus ihr eine mächtige »Göttin«. In der Ukraine ist die Berehynia heute ein Sinnbild für Schutz und Heimat. Auf dem Unabhängigkeitsdenkmal in Kiew steht eine Frauenfigur, die so genannt wird.",
+    "think_about_it": "Warum braucht ein Dorf am Fluss wohl eine Geschichte von einer Beschützerin des Ufers?"
+   },
+   "en": {
+    "summary": "The bereginya is a being from Slavic tradition, also called berehynia. She is usually understood as a kindly water spirit of the riverbank.",
+    "origin_and_history": "The name appears in an old text about pagan gods, preserved in a 15th-century manuscript. It only says that the Slavs once worshipped \"vampires and bereginyas\" and gives no details. The scholar Boris Rybakov linked the name to the word for riverbank and thought they were benevolent water spirits, unlike the rusalkas.",
+    "stories_and_traits": "Because the old texts say so little, almost all stories about her are later interpretations. How old the figure really is is debated among scholars. People usually picture her as a guardian of the bank and the home.",
+    "today": "After Rybakov's work, followers of new Slavic nature beliefs made her a powerful \"goddess\". In Ukraine today the Berehynia is a symbol of protection and home. A woman figure on the Independence Monument in Kyiv is called by this name.",
+    "think_about_it": "Why might a village by a river want a story about a protector of the bank?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Slavic_fairies"
+  ],
+  "korrekturen": "Entwurf nannte sie »Beschützerin von Haus und Wasser« und ukrainisch; belegt ist nur der Name in einem alten Text ohne Beschreibung (Rybakows Deutung als Wassergeist ist umstritten, »Göttin« ist eine moderne Deutung). Die Herkunft »Ukraine« wurde zu »slawisch« geweitet. Unbelegtes zur Rolle im Haus wurde als Deutung gekennzeichnet; Quellenlage dünn (nur eine Wikipedia-Seite gelesen).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wovon leitet man den Namen Bereginia ab?",
+     "en": "What is the name Bereginia thought to come from?"
+    },
+    "antworten": {
+     "de": [
+      "Vom Wort für Flussufer und vom Wort für schützen",
+      "Vom Wort für Wald",
+      "Vom Wort für Hochzeit"
+     ],
+     "en": [
+      "From the word for riverbank and the word for protect",
+      "From the word for forest",
+      "From the word for wedding"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was sagt der alte Text aus dem 15. Jahrhundert über die Bereginias?",
+     "en": "What does the old 15th-century text say about the bereginyas?"
+    },
+    "antworten": {
+     "de": [
+      "Nur, dass die Slawen sie früher verehrten, mehr nicht",
+      "Dass sie Kinder aus dem Fluss retteten",
+      "Dass sie im Winter Schiffe versenkten"
+     ],
+     "en": [
+      "Only that the Slavs once worshipped them, nothing more",
+      "That they rescued children from the river",
+      "That they sank ships in winter"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Ufer soll jemand wachen, der nie gesehen wird, aber gern ein kleines Zeichen der Dankbarkeit annimmt.",
+   "en": "They say someone watches over the riverbank who is never seen, yet likes a small sign of thanks."
+  },
+  "gruss": {
+   "de": "Ich hüte Ufer und Haus. Wer freundlich zu ihnen ist, dem bin ich freundlich.",
+   "en": "I guard the bank and the home. If you are kind to them, I am kind to you."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "brot",
+   "bitte": {
+    "de": "Leg ein Stück Brot ans Ufer, damit das Haus am Wasser gesegnet bleibt.",
+    "en": "Leave a piece of bread at the bank so the house by the water stays blessed."
+   },
+   "dank": {
+    "de": "Danke! Dein Brot soll nie ausgehen.",
+    "en": "Thank you! May your bread never run out."
+   }
+  },
+  "gespraech": null
+ },
+ "mouras-encantadas": {
+  "name": {
+   "de": "Mouras encantadas",
+   "en": "Mouras encantadas"
+  },
+  "hintergrund": {
+   "de": "Verzauberte schöne Frauen aus Portugal und Galicien, die Quellen, Brunnen und Schätze hüten.",
+   "en": "Enchanted beautiful women from Portugal and Galicia who guard springs, wells and treasure."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Mouras encantadas (verzauberte Mouras) sind Frauengestalten aus der Überlieferung Portugals und Galiciens. Sie hüten Quellen, Brunnen, Flüsse, Burgen und verborgene Schätze.",
+    "origin_and_history": "Der Name erinnert an »Mauren«, doch die Forschung ist sich nicht sicher. Er könnte auch von einem keltischen Wort kommen, und manche Geschichten sind vermutlich älter als die Römerzeit. Es gibt Deutungen, dass sie an alte keltische Wassergöttinnen anknüpfen.",
+    "stories_and_traits": "Die Moura ist sehr schön, singt gern und kämmt ihr langes Haar mit einem goldenen Kamm. Ihr Gold zeigt sich manchmal in Gestalt von Feigen oder Garn. Um den Bann zu lösen, soll man ihr zum Beispiel ungesalzenes Brot, Milch oder ein bestimmtes Wort bringen. Scheitert man, wird der Zauber noch stärker. Am Johannistag, zur Sommersonnenwende, sollen sie mit ihren Schätzen erscheinen.",
+    "today": "Es gibt viele Spielarten, etwa Mouras, die in Steinen wohnen oder in Wäschertrögen waschen, und Mouras, die als Schlange erscheinen. Man erzählt sich die Geschichten in Portugal und Galicien bis heute.",
+    "think_about_it": "Warum gibt es in so vielen Geschichten Schätze, die man nur mit Geduld und Freundlichkeit gewinnt?"
+   },
+   "en": {
+    "summary": "The mouras encantadas (enchanted mouras) are women from Portuguese and Galician folklore. They watch over springs, wells, rivers, castles and hidden treasure.",
+    "origin_and_history": "The name recalls \"Moors\", but scholars are not sure. It might also come from a Celtic word, and some stories are probably older than Roman times. Some interpretations link them to ancient Celtic water goddesses.",
+    "stories_and_traits": "The moura is very beautiful, likes to sing and combs her long hair with a golden comb. Her gold sometimes shows up as figs or yarn. To break the spell you might bring her unsalted bread, milk or a particular word. If you fail, the spell grows stronger. On St John's Day, at midsummer, they are said to appear with their treasures.",
+    "today": "There are many kinds, such as mouras who live in stones or wash laundry, and mouras who appear as snakes. The stories are still told in Portugal and Galicia today.",
+    "think_about_it": "Why do so many stories have treasures that you win only with patience and kindness?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Moura_Encantada"
+  ],
+  "korrekturen": "Entwurf: »verzauberte maurische Frauen«, Erinnerung an die maurische Vergangenheit. Quelle: Herkunft des Namens unsicher (keltisch oder Latein maurus); die Verbindung zu den Mauren ist nur eine mögliche Deutung. Galicien ergänzt. | Hauptsitzung: Rätsel ersetzt, weil es in der Region doppelt vorkam.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was kann eine Moura laut den Geschichten verlangen, um den Zauber zu lösen?",
+     "en": "What might a moura ask for, according to the stories, to break her spell?"
+    },
+    "antworten": {
+     "de": [
+      "Ungesalzenes Brot, Milch oder ein bestimmtes Wort",
+      "Einen Sack Salz",
+      "Ein Schiff"
+     ],
+     "en": [
+      "Unsalted bread, milk or a particular word",
+      "A sack of salt",
+      "A ship"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "An welchem Tag sollen die Mouras mit ihren Schätzen erscheinen?",
+     "en": "On which day are the mouras said to appear with their treasures?"
+    },
+    "antworten": {
+     "de": [
+      "Am Johannistag zur Sommersonnenwende",
+      "An Silvester",
+      "Am ersten Schultag"
+     ],
+     "en": [
+      "On St John's Day at midsummer",
+      "On New Year's Eve",
+      "On the first day of school"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Bei der alten Quelle soll nachts eine schöne Frau kämmen, und wer ihr Gold sieht, hat noch nie Glück gehabt.",
+   "en": "They say a beautiful woman combs her hair at the old spring at night, and gold seen there has never brought anyone luck."
+  },
+  "gruss": {
+   "de": "Schön, dass du da bist. Ein Rätsel für dich, dann sehen wir weiter.",
+   "en": "Welcome. A riddle for you, and then we will see."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe viele Tasten, öffne aber keine Tür. Was bin ich?",
+    "en": "I have many keys but open no door. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Klavier",
+     "Ein Schlüsselbund",
+     "Ein Schloss"
+    ],
+    "en": [
+     "A piano",
+     "A bunch of keys",
+     "A lock"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Du hast klare Augen. Geh weiter, der Bann ist dir wohlgesinnt.",
+    "en": "Right! You have sharp eyes. Go on, the spell favours you."
+   },
+   "falsch": {
+    "de": "Nein, das war es nicht. Denk an etwas, das Musik macht.",
+    "en": "No, that was not it. Think of something that makes music."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "nessie": {
+  "name": {
+   "de": "Loch Ness Monster",
+   "en": "Loch Ness Monster"
+  },
+  "hintergrund": {
+   "de": "Das Ungeheuer von Loch Ness in Schottland. Seit 1933 weltberühmt, bewiesen ist es nie.",
+   "en": "The monster of Loch Ness in Scotland. World-famous since 1933, but never proven."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Nessie ist das Ungeheuer, das im schottischen See Loch Ness leben soll, oft mit langem Hals gezeichnet. Bewiesen ist es nie.",
+    "origin_and_history": "Die älteste Geschichte steht im Leben des heiligen Columba aus dem 7. Jahrhundert, das von einem Wasserwesen im Fluss Ness erzählt. Es gibt viele solche Wassertier-Geschichten in alten Heiligenleben. Die moderne Berühmtheit begann 1933 mit einem Zeitungsbericht: Ein Ehepaar wollte ein walähnliches Tier im See gesehen haben.",
+    "stories_and_traits": "Das bekannteste Foto, das »Foto des Chirurgen« von 1934, war ein Schwindel: Ein Spielzeug-U-Boot mit Kopf und Hals aus Holzkitt wurde fotografiert. Der Erbauer des Modells gab das 1991 zu. Spätere Suchen mit Sonar und Booten fanden kein großes Tier. Eine Untersuchung der Erbgut-Spuren im Wasser 2018 fand viele Aale, aber keine Spur eines Ungeheuers.",
+    "today": "Manche Forscher meinen, große Aale könnten manche Sichtungen erklären. Nessie ist heute ein schottisches Maskottchen und lockt viele Besucher an.",
+    "think_about_it": "Wie könntest du prüfen, ob ein Foto von einem Ungeheuer echt ist?"
+   },
+   "en": {
+    "summary": "Nessie is the monster said to live in Loch Ness in Scotland, often drawn with a long neck. It has never been proven.",
+    "origin_and_history": "The oldest story is in the 7th-century Life of Saint Columba, which tells of a water beast in the River Ness. Stories of water beasts are common in old saints' lives. The modern fame began in 1933 with a newspaper report: a couple said they saw a whale-like animal in the loch.",
+    "stories_and_traits": "The best-known photo, the \"surgeon's photograph\" of 1934, was a hoax: a toy submarine with a head and neck of wood putty was photographed. The man who built the model admitted it in 1991. Later searches with sonar and boats found no large animal. A 2018 survey of DNA traces in the water found a lot of eel DNA but no sign of a monster.",
+    "today": "Some scientists think giant eels may explain some sightings. Today Nessie is a Scottish mascot and draws many visitors.",
+    "think_about_it": "How could you check whether a photo of a monster is real?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Loch_Ness_Monster"
+  ],
+  "korrekturen": "Entwurf: »Foto des Chirurgen« 1934 als Schwindel stimmt; Quelle ergänzt: Columba-Geschichte spielt im Fluss Ness, nicht im See (7. Jh., Adomnán). Der Entwurf-Quellenverweis (National Geographic) wurde durch Wikipedia ersetzt, weil nur diese gelesen wurde. Aal-DNA 2018 ergänzt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Woraus bestand der Kopf des Ungeheuers auf dem »Foto des Chirurgen«?",
+     "en": "What was the monster's head made of in the \"surgeon's photograph\"?"
+    },
+    "antworten": {
+     "de": [
+      "Aus Holzkitt auf einem Spielzeug-U-Boot",
+      "Aus Stein",
+      "Aus einem echten Seehund"
+     ],
+     "en": [
+      "Wood putty on a toy submarine",
+      "Stone",
+      "A real seal"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was fand die Untersuchung der Erbgut-Spuren im See 2018 besonders viel?",
+     "en": "What did the 2018 DNA survey of the loch find a lot of?"
+    },
+    "antworten": {
+     "de": [
+      "Aale",
+      "Krokodile",
+      "Haie"
+     ],
+     "en": [
+      "Eels",
+      "Crocodiles",
+      "Sharks"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am dunklen See soll manchmal etwas Langes durch das Wasser pflügen, aber meistens ist es nur der Nebel.",
+   "en": "They say something long sometimes ploughs through the water of the dark lake, but mostly it is only the mist."
+  },
+  "gruss": {
+   "de": "Platsch! Du wolltest mich sehen? Dann musst du dich erst bewähren!",
+   "en": "Splash! You wanted to see me? Then you must prove yourself first!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "lorelei": {
+  "name": {
+   "de": "Lorelei",
+   "en": "Lorelei"
+  },
+  "hintergrund": {
+   "de": "Eine Sängerin auf dem Felsen am Rhein, die Schiffer ablenkt. Der Dichter Brentano erfand sie 1801.",
+   "en": "A singer on the Rhine cliff who distracts boatmen. The poet Brentano invented her in 1801."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Loreley ist die Sagengestalt auf dem gleichnamigen Felsen am Rhein bei Sankt Goarshausen. Sie wird als schöne Frau beschrieben, deren Gesang Schiffer ablenkt.",
+    "origin_and_history": "Die Gestalt ist nicht uralt: Der Dichter Clemens Brentano erfand sie 1801 in einer Ballade (»Lore Lay«) in seinem Roman »Godwi«. Seine Lore Lay ist eine Zauberin, die Männern den Kopf verdreht und am Ende von dem Felsen springt. Der Name Loreley kommt wohl von »Ley« (Fels), die Herkunft von »Lore« ist unklar, vielleicht von dem Echo des Felsens.",
+    "stories_and_traits": "Der Dichter Heinrich Heine schrieb 1824 sein Gedicht »Die Lore-Ley«. Friedrich Silcher machte es 1837 zu einem bekannten Lied. Der Felsen ist etwa 132 Meter hoch, und an dieser engen Stelle des Rheins gab es früher gefährliche Strömung und Felsen im Wasser.",
+    "today": "Der Loreleyfelsen gehört zum UNESCO-Welterbe Oberes Mittelrheintal und ist ein bekanntes Ausflugsziel.",
+    "think_about_it": "Warum erzählt man sich Geschichten über gefährliche Stellen in einem Fluss?"
+   },
+   "en": {
+    "summary": "The Loreley is the legendary figure on the rock of the same name on the Rhine near Sankt Goarshausen. She is described as a beautiful woman whose singing distracts boatmen.",
+    "origin_and_history": "The figure is not ancient: the poet Clemens Brentano invented her in 1801 in a ballad (\"Lore Lay\") in his novel \"Godwi\". His Lore Lay is a sorceress who turns men's heads and in the end leaps from the rock. The name Loreley probably comes from \"Ley\" (rock); the origin of \"Lore\" is unclear, perhaps from the rock's echo.",
+    "stories_and_traits": "The poet Heinrich Heine wrote his poem \"Die Lore-Ley\" in 1824. Friedrich Silcher turned it into a well-known song in 1837. The rock is about 132 metres high, and this narrow stretch of the Rhine once had dangerous currents and rocks in the water.",
+    "today": "The Loreley rock is part of the UNESCO World Heritage Upper Middle Rhine Valley and a popular place to visit.",
+    "think_about_it": "Why do people tell stories about dangerous spots in a river?"
+   }
+  },
+  "quellen": [
+   "https://de.wikipedia.org/wiki/Loreley"
+  ],
+  "korrekturen": "Entwurf: Brentano 1801 stimmt (Ballade »Lore Lay«, Roman »Godwi«); Heine 1824 und Silcher 1837 ergänzt. Ob die Figur alte Wurzeln hat, sagt die Quelle nicht; Loreley ist in der heutigen Form eine Dichtererfindung. Entwurf »lockt Schiffer in den Tod« abgeschwächt (bei Brentano ist sie eine Zauberin, die Männer ins Unglück stürzt).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer erfand die Gestalt der Lore Lay 1801?",
+     "en": "Who invented the figure of Lore Lay in 1801?"
+    },
+    "antworten": {
+     "de": [
+      "Der Dichter Clemens Brentano",
+      "Der Dichter Heinrich Heine",
+      "Die Brüder Grimm"
+     ],
+     "en": [
+      "The poet Clemens Brentano",
+      "The poet Heinrich Heine",
+      "The Brothers Grimm"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie hoch ist der Loreleyfelsen ungefähr?",
+     "en": "About how high is the Loreley rock?"
+    },
+    "antworten": {
+     "de": [
+      "132 Meter",
+      "32 Meter",
+      "532 Meter"
+     ],
+     "en": [
+      "132 metres",
+      "32 metres",
+      "532 metres"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am engen Stück des Rheins soll ein Lied vom Felsen so schön sein, dass die Schiffer das Steuer vergessen.",
+   "en": "They say a song from the rock at the narrow bend of the Rhine is so beautiful that boatmen forget their steering."
+  },
+  "gruss": {
+   "de": "Hörst du mein Lied? Dann pass auf, dass du nicht vom Weg abkommst!",
+   "en": "Do you hear my song? Then take care not to wander off your path!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "nhang": {
+  "name": {
+   "de": "Nhang",
+   "en": "Nhang"
+  },
+  "hintergrund": {
+   "de": "Ein Wassergeist aus armenischem Volksglauben, der Schwimmer ins Wasser zieht und als Frau oder Robbe erscheint.",
+   "en": "A water spirit from Armenian folk belief that pulls swimmers under and appears as a woman or a seal."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Nhang ist ein Wassergeist aus dem armenischen Volksglauben. Er lebt in Flüssen und zieht Schwimmer in die Tiefe.",
+    "origin_and_history": "Das Wort kommt aus dem Persischen, wo es Krokodil bedeutet. Aufgeschrieben wurde es in Nachschlagewerken zur Volkskunde, zum Beispiel im Standardwörterbuch von Funk & Wagnalls (1984).",
+    "stories_and_traits": "Der Nhang kann die Gestalt einer Frau oder einer Robbe annehmen. Er gilt als böser Geist, der Schwimmer auf den Grund des Flusses zieht. Mehr als diese Angaben findet man in den gelesenen Quellen nicht.",
+    "today": "Solche Geschichten dienten wohl dazu, Kinder vor gefährlichen Flüssen zu warnen. Heute kennen ihn vor allem Sammlungen von Fabelwesen.",
+    "think_about_it": "Warum haben so viele Kulturen Wassergeister erfunden, die vor Flüssen warnen?"
+   },
+   "en": {
+    "summary": "The nhang is a water spirit from Armenian folk belief. It lives in rivers and drags swimmers into the depths.",
+    "origin_and_history": "The word comes from Persian, where it means crocodile. It was written down in folklore reference works, for example the Funk & Wagnalls Standard Dictionary (1984).",
+    "stories_and_traits": "The nhang can take the shape of a woman or a seal. It is regarded as an evil spirit that drags swimmers to the bottom of the river. The sources read give little more than this.",
+    "today": "Such stories probably served to warn children about dangerous rivers. Today it is known mainly from collections of mythical creatures.",
+    "think_about_it": "Why did so many cultures invent water spirits that warn people about rivers?"
+   }
+  },
+  "quellen": [
+   "https://pantheon.org/articles/n/nhang.html"
+  ],
+  "korrekturen": "Entwurf: »Armenisch«, Flussmonster, zieht unter Wasser stimmt. Ergänzt: Gestalt Frau oder Robbe, persisches Wort für Krokodil. Georgische und ossetische Sammlungen wurden nicht gefunden; Quellenlage dünn (nur ein Lexikoneintrag, der sich auf ein Wörterbuch von 1984 beruft). Weitere Angaben dieses Eintrags (Gewalt, Sexuelles) wurden wegen Altersgerechtigkeit weggelassen. Angaben zur Verwandtschaft mit dem Vishap stammen nur aus einer Suche und sind nicht übernommen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welcher Gestalt kann der Nhang erscheinen?",
+     "en": "In which shapes can the nhang appear?"
+    },
+    "antworten": {
+     "de": [
+      "Als Frau oder als Robbe",
+      "Als Adler oder Wolf",
+      "Als Hirsch oder Bär"
+     ],
+     "en": [
+      "As a woman or a seal",
+      "As an eagle or a wolf",
+      "As a deer or a bear"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was bedeutet das persische Wort, von dem der Name kommt?",
+     "en": "What does the Persian word the name comes from mean?"
+    },
+    "antworten": {
+     "de": [
+      "Krokodil",
+      "Fluss",
+      "Schlange"
+     ],
+     "en": [
+      "Crocodile",
+      "River",
+      "Snake"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am armenischen Fluss soll etwas im Wasser lauern, das mal wie eine Frau und mal wie eine Robbe aussieht.",
+   "en": "They say something lurks in the Armenian river that looks sometimes like a woman and sometimes like a seal."
+  },
+  "gruss": {
+   "de": "Komm näher ans Wasser. Ich tue dir auch nichts. Oder doch?",
+   "en": "Come closer to the water. I will not hurt you. Or will I?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "yer-su": {
+  "name": {
+   "de": "Yer-su",
+   "en": "Yer-su"
+  },
+  "hintergrund": {
+   "de": "Yer-su heißt »Erde-Wasser«: Geister von Land und Wasser in den Glaubenswelten der Turkvölker.",
+   "en": "Yer-su means \"earth-water\": spirits of land and water in the belief worlds of the Turkic peoples."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Yer-su bedeutet »Erde-Wasser« und meint in den Glaubenswelten der Turkvölker die Geister von Land und Wasser. Gleichzeitig heißt es auch die Heimat, auf der ein Stamm lebt.",
+    "origin_and_history": "Sie gehören zum Tengrismus, dem Glauben vieler Turk- und Mongolenvölker, etwa der Göktürken. Im Tengrismus haben Dinge wie Berge, Bäume und Flüsse einen Geist, den man achtet. Der Glaube kennt Schutzgeister für bestimmte Orte im Gebiet einer Sippe.",
+    "stories_and_traits": "Für das Wasser gibt es den Wassergeist Su iyesi (»Herr des Wassers«), der als Su Ana (Wassermutter) oder Su Ata (Wasservater) erscheint. Man soll ihm zum Beispiel ein ganzes Brot ins Wasser werfen. Er soll Menschen nicht mögen, die das Wasser verschmutzen, und kann bei Zorn Dämme und Mühlen wegreißen.",
+    "today": "Seit den 1990er-Jahren wird der Tengrismus zum Beispiel in Kasachstan, Kirgisistan und der Mongolei neu belebt. Die Achtung vor Land und Wasser passt gut zum heutigen Umweltschutz.",
+    "think_about_it": "Was könnte man heute tun, um Land und Wasser zu achten, ohne an Geister zu glauben?"
+   },
+   "en": {
+    "summary": "Yer-su means \"earth-water\" and in Turkic belief worlds refers to the spirits of land and water. It also means the homeland on which a tribe lives.",
+    "origin_and_history": "They belong to Tengrism, the faith of many Turkic and Mongolic peoples, such as the Göktürks. In Tengrism things like mountains, trees and rivers have a spirit that people respect. The faith knows guardian spirits for particular places in a clan's territory.",
+    "stories_and_traits": "For water there is the water spirit Su iyesi (\"master of the water\"), who appears as Su Ana (water mother) or Su Ata (water father). People are said to please him by throwing a whole loaf of bread into the water. He is said to dislike people who pollute water, and when angry he can wash away dams and mills.",
+    "today": "Since the 1990s Tengrism has been revived in places such as Kazakhstan, Kyrgyzstan and Mongolia. Respect for land and water fits well with environmental protection today.",
+    "think_about_it": "What could people do today to respect land and water without believing in spirits?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Tengrism",
+   "https://en.wikipedia.org/wiki/Su_iyesi",
+   "https://en.wikipedia.org/wiki/Yer_iyesi"
+  ],
+  "korrekturen": "Entwurf: Tengrismus und Land-Wasser-Geister stimmt. Quelle nennt »Erde-Wasser« (Yer-su) nur knapp; Angaben zu Su iyesi stammen von einer Seite mit Hinweis »mehr Belege nötig«, daher vorsichtig formuliert (»soll«). Schreibweise variiert (Yer-sub, Zher-su). Quellenlage dünn.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet »Yer-su« wörtlich?",
+     "en": "What does \"yer-su\" literally mean?"
+    },
+    "antworten": {
+     "de": [
+      "Erde-Wasser",
+      "Himmel-Feuer",
+      "Berg-Wind"
+     ],
+     "en": [
+      "Earth-water",
+      "Sky-fire",
+      "Mountain-wind"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was wirft man dem Wassergeist Su iyesi der Überlieferung nach ins Wasser, um ihn zu erfreuen?",
+     "en": "According to tradition, what do people throw into the water to please the water spirit Su iyesi?"
+    },
+    "antworten": {
+     "de": [
+      "Ein ganzes Brot",
+      "Einen Silberring",
+      "Einen Stein"
+     ],
+     "en": [
+      "A whole loaf of bread",
+      "A silver ring",
+      "A stone"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wer am Fluss das Wasser verschmutzt, soll Unglück haben, sagen die Hirten der weiten Steppe.",
+   "en": "The herders of the wide steppe say whoever fouls the river will have bad luck."
+  },
+  "gruss": {
+   "de": "Land und Wasser gehören zusammen. Ein Rätsel für die, die sie achten.",
+   "en": "Land and water belong together. A riddle for those who respect them."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr du davon nimmst, desto mehr bleibt hinter dir zurück. Was ist es?",
+    "en": "The more of them you take, the more you leave behind. What are they?"
+   },
+   "antworten": {
+    "de": [
+     "Fußspuren",
+     "Münzen",
+     "Schatten"
+    ],
+    "en": [
+     "Footsteps",
+     "Coins",
+     "Shadows"
+    ]
+   },
+   "geloest": {
+    "de": "Gut gelöst! Geh achtsam, so hinterlässt du nur Spuren.",
+    "en": "Well solved! Walk with care and you leave only footprints."
+   },
+   "falsch": {
+    "de": "Nicht ganz. Denk an den Weg, den du gegangen bist.",
+    "en": "Not quite. Think of the path you have walked."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "lus": {
+  "name": {
+   "de": "Lus",
+   "en": "Lus"
+  },
+  "hintergrund": {
+   "de": "Wassergeister der Mongolen, die zusammen mit den Landgeistern Savdag das Wasser hüten und Verschmutzung übel nehmen.",
+   "en": "Mongolian water spirits who, with the land spirits Savdag, guard the water and resent pollution."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Lus sind Wassergeister im mongolischen Glauben. Man nennt sie meist zusammen mit den Landgeistern, den Savdag.",
+    "origin_and_history": "Land und Wasser gelten in der mongolischen Überlieferung als untrennbar. Unter dem Einfluss des Buddhismus bekamen die Wassergeister den Namen Lus, die Landgeister den Namen Savdag. In der Forschung heißt es, dass auch Schlangen und Drachen (Luu) eng damit verbunden sind.",
+    "stories_and_traits": "Schamanen sagten, dass Lus und Savdag Menschen strafen, die ihre Orte schlecht behandeln. Dürre, Überschwemmung oder Krankheit konnten als ihre Antwort gelten. Man soll das Wasser nicht mit Milch, Schmutz, Haaren oder Abfall verunreinigen und kein Feuer an der Quelle eines Flusses machen. Als Opfergabe nennen Berichte weiße Stutenmilch und andere Milchprodukte.",
+    "today": "In ländlichen Gegenden werden Wassergeister bei Ritualen bis heute geehrt. Die Regeln schützen Quellen und Flüsse.",
+    "think_about_it": "Welche Regeln zum Schutz von Wasser kennst du aus deinem eigenen Alltag?"
+   },
+   "en": {
+    "summary": "Lus are water spirits in Mongolian belief. They are usually named together with the land spirits, the Savdag.",
+    "origin_and_history": "In Mongolian tradition land and water are seen as inseparable. Under the influence of Buddhism the water spirits came to be called Lus and the land spirits Savdag. Researchers say that snakes and dragons (Luu) are also closely connected with them.",
+    "stories_and_traits": "Shamans said that Lus and Savdag punish people who mistreat their places. Drought, flood or disease could count as their answer. People are not to pollute water with milk, dirt, hair or rubbish, and not to make a fire at a river's source. Reports name white mare's milk and other dairy products as offerings.",
+    "today": "In rural areas water spirits are still honoured in rituals today. The rules protect springs and rivers.",
+    "think_about_it": "Which rules for protecting water do you know from your own daily life?"
+   }
+  },
+  "quellen": [
+   "https://mongolianstore.com/?p=65835"
+  ],
+  "korrekturen": "Entwurf: »schlangenartige Herren von Erde und Wasser«, mit Naga verwandt. Die gelesene Quelle nennt keine Schlangengestalt; der Schlangen- und Drachen-Bezug (Luu) stammt nur aus einer Suche und steht daher als Hinweis der Forschung. Verwandtschaft mit Naga nicht belegt, weggelassen. Quelle ist eine Verkaufsseite, daher dünn.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie nennt man die Landgeister, die meist zusammen mit den Lus genannt werden?",
+     "en": "What are the land spirits called that are usually named together with the Lus?"
+    },
+    "antworten": {
+     "de": [
+      "Savdag",
+      "Ongon",
+      "Ovoo"
+     ],
+     "en": [
+      "Savdag",
+      "Ongon",
+      "Ovoo"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welche Opfergabe nennen Berichte für die Lus?",
+     "en": "Which offering do reports name for the Lus?"
+    },
+    "antworten": {
+     "de": [
+      "Weiße Stutenmilch und Milchprodukte",
+      "Gebratenes Fleisch",
+      "Frische Fische"
+     ],
+     "en": [
+      "White mare's milk and dairy products",
+      "Roast meat",
+      "Fresh fish"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In der Steppe soll man kein Feuer an der Quelle machen, sonst werden die Herren des Wassers zornig.",
+   "en": "On the steppe you are not to light a fire at a spring, or the lords of the water get angry."
+  },
+  "gruss": {
+   "de": "Wasser ist mehr als Wasser. Beantworte mir etwas, dann erzähle ich dir von ihm.",
+   "en": "Water is more than water. Answer something for me and I will tell you about it."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich bin voller Löcher und kann doch Wasser halten. Was bin ich?",
+    "en": "I am full of holes and yet I can hold water. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Schwamm",
+     "Ein Sieb",
+     "Ein Eimer"
+    ],
+    "en": [
+     "A sponge",
+     "A sieve",
+     "A bucket"
+    ]
+   },
+   "geloest": {
+    "de": "Gut gedacht! Wer das weiß, achtet auch das Wasser.",
+    "en": "Well thought! Whoever knows that respects water too."
+   },
+   "falsch": {
+    "de": "Nein, ein Sieb hält das Wasser nicht. Denk noch einmal nach.",
+    "en": "No, a sieve does not hold the water. Think again."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "naga": {
+  "name": {
+   "de": "Naga",
+   "en": "Naga"
+  },
+  "hintergrund": {
+   "de": "Schlangenwesen aus hinduistischer und buddhistischer Überlieferung. Der Nagakönig Mucalinda schützte den Buddha.",
+   "en": "Serpent beings from Hindu and Buddhist tradition. The naga king Mucalinda sheltered the Buddha."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Nagas sind halbgöttliche Schlangenwesen aus hinduistischer und buddhistischer Überlieferung. Das Sanskritwort naga bedeutet meist »Schlange«, oft die Kobra.",
+    "origin_and_history": "Nagas leben in Wasser und Unterwelt (Patala), einem schatzreichen Reich, das mit Flüssen, Seen und Meeren verbunden wird. Sie können Menschengestalt annehmen. Ein Naga-König heißt Nagaraja, wie Vasuki oder Mucalinda. Die Geschichten gehören zu lebenden Religionen in Süd- und Südostasien.",
+    "stories_and_traits": "Nach dem Mucalinda-Sutra beschützte der Naga-König Mucalinda den Buddha kurz nach seiner Erleuchtung sieben Tage lang vor einem Sturm. Er wickelte sich um ihn und hielt seine Hauben schützend über ihn. Danach nahm er Menschengestalt an und verbeugte sich. In Kambodscha stehen siebenköpfige Nagas an den Zugängen von Angkor Wat. Im Hinduismus ist Vasuki das Seil beim Quirlen des Milchozeans.",
+    "today": "Zum Fest Nag Panchami im Juli oder August ehren Gläubige in Indien und Nepal die Schlangen mit Milch und Gebet. In Thailand sieht man Nagas als Wasserhüter und in Laos als Schützer von Vientiane.",
+    "think_about_it": "Warum könnten Menschen Geschichten über Wesen erzählen, die Wasser und Schätze behüten?"
+   },
+   "en": {
+    "summary": "Nagas are semi-divine serpent beings from Hindu and Buddhist tradition. The Sanskrit word naga usually means \"snake\", often the cobra.",
+    "origin_and_history": "Nagas live in water and the underworld (Patala), a realm rich in treasure that is linked with rivers, lakes and seas. They can take human form. A naga king is called a nagaraja, such as Vasuki or Mucalinda. The stories belong to living religions in South and Southeast Asia.",
+    "stories_and_traits": "According to the Mucalinda Sutta the naga king Mucalinda sheltered the Buddha from a storm for seven days soon after his enlightenment. He coiled around him and held his hoods over him. Afterwards he took human form and bowed. In Cambodia seven-headed nagas line the approaches to Angkor Wat. In Hinduism Vasuki is the rope when the ocean of milk is churned.",
+    "today": "At the festival Nag Panchami in July or August believers in India and Nepal honour snakes with milk and prayers. In Thailand nagas are seen as water patrons and in Laos as protectors of Vientiane.",
+    "think_about_it": "Why might people tell stories about beings that guard water and treasure?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/N%C4%81ga",
+   "https://en.wikipedia.org/wiki/Mucalinda",
+   "https://en.wikipedia.org/wiki/Nag_Panchami"
+  ],
+  "korrekturen": "Entwurf: »vorvedische Schlangenverehrung« wurde nicht übernommen (in den gelesenen Quellen nicht belegt). Mucalinda, Patala, Nag Panchami, Kambodscha, Thailand, Laos belegt. Lebende Religion: Begegnung bleibt talk, mit Gespräch einer Hüterin der Tradition.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer beschützte den Buddha vor einem Sturm?",
+     "en": "Who sheltered the Buddha from a storm?"
+    },
+    "antworten": {
+     "de": [
+      "Der Naga-König Mucalinda",
+      "Der Gott Varuna",
+      "Der Affenkönig Hanuman"
+     ],
+     "en": [
+      "The naga king Mucalinda",
+      "The god Varuna",
+      "The monkey king Hanuman"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie heißt die schatzreiche Welt der Nagas unter dem Wasser?",
+     "en": "What is the treasure-rich world of the nagas under the water called?"
+    },
+    "antworten": {
+     "de": [
+      "Patala",
+      "Ayodhya",
+      "Lanka"
+     ],
+     "en": [
+      "Patala",
+      "Ayodhya",
+      "Lanka"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wer eine Schlange nicht stört, den stört sie nicht, sagt man im Tempeldorf am Fluss.",
+   "en": "In the temple village by the river they say a snake leaves alone those who leave it alone."
+  },
+  "gruss": {
+   "de": "Willkommen. Ich bin Hüterin eines Naga-Schreins und erzähle dir gern, wie wir die Nagas sehen.",
+   "en": "Welcome. I am keeper of a naga shrine and gladly tell you how we see the nagas."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Für uns sind die Nagas Hüter von Wasser und verborgenen Schätzen.",
+     "en": "For us the nagas are guardians of water and hidden treasures."
+    },
+    {
+     "de": "Wir erzählen, wie der Naga-König Mucalinda den Buddha im Sturm mit seinen Hauben beschützte.",
+     "en": "We tell how the naga king Mucalinda sheltered the Buddha in the storm with his hoods."
+    },
+    {
+     "de": "Am Fest Nag Panchami ehren wir die Schlangen mit Milch und Gebet.",
+     "en": "At Nag Panchami we honour the snakes with milk and prayer."
+    }
+   ],
+   "dank": {
+    "de": "Danke, dass du zugehört hast. Achte das Wasser und die Tiere.",
+    "en": "Thank you for listening. Respect the water and the animals."
+   }
+  }
+ },
+ "makara": {
+  "name": {
+   "de": "Makara",
+   "en": "Makara"
+  },
+  "hintergrund": {
+   "de": "Wasserwesen aus Indien mit Vorderkörper eines Landtiers und Fischschwanz, Reittier der Flussgöttin Ganga.",
+   "en": "A water creature from India with a land animal's front and a fish tail; the mount of the river goddess Ganga."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Makara ist ein Wesen des Wassers im Hinduismus. Er hat vorne den Körper eines Landtiers wie Elefant oder Hirsch und hinten einen Fisch- oder Schlangenschwanz. Er ist zugleich das Sternbild Steinbock im indischen Tierkreis.",
+    "origin_and_history": "Der Name deutet auf ein Meerestier oder Krokodil. Makara-Bilder gibt es seit alter Zeit, zum Beispiel an den Toren des buddhistischen Stupas von Sanchi in Indien. Auf Java und in Kambodscha findet man sie an Tempeln wie Borobudur und Prambanan.",
+    "stories_and_traits": "Er trägt die Flussgöttin Ganga, die Flussgöttin Narmada und den Meeresgott Varuna. Er gilt als Wächter von Toren und Schwellen und steht an Eingängen von Tempeln und Thronsälen. Manche Götter tragen Ohrringe in Makara-Form, und der Liebesgott Kamadeva hat ihn als Zeichen.",
+    "today": "Makara sind eines der häufigsten Tiere in der Tempelkunst, oft als Wasserspeier oder Brunnenmund. Im tibetischen Buddhismus tauchen Makara-Köpfe auf Ritualgegenständen auf.",
+    "think_about_it": "Warum stellt man Wächter wohl an Türen und Tore?"
+   },
+   "en": {
+    "summary": "The makara is a water creature in Hinduism. Its front is a land animal such as an elephant or deer and its back is a fish or serpent tail. It is also the Indian zodiac sign for Capricorn.",
+    "origin_and_history": "The name points to a sea creature or crocodile. Makara images have been made since ancient times, for example on the gateways of the Buddhist stupa of Sanchi in India. In Java and Cambodia they are found on temples such as Borobudur and Prambanan.",
+    "stories_and_traits": "It carries the river goddess Ganga, the river goddess Narmada and the sea god Varuna. It is regarded as a guardian of gateways and thresholds and stands at the entrances of temples and throne rooms. Some gods wear earrings in the shape of a makara, and the god of love Kamadeva has it as his emblem.",
+    "today": "Makaras are among the most common creatures in temple art, often as gargoyles or fountain spouts. In Tibetan Buddhism makara heads appear on ritual objects.",
+    "think_about_it": "Why do people put guardians at doors and gates?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Makara_(Hindu_mythology)"
+  ],
+  "korrekturen": "Entwurf stimmt im Kern (Ganga, Varuna, Torwächter). Ergänzt: Narmada, Steinbock im Tierkreis, Sanchi, Java, Kambodscha; Aussehen schwankt (Elefant, Hirsch, Fisch, Schlange). »Krokodilartig« nur als Namensherkunft belegt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welches Sternbild entspricht dem Makara im indischen Tierkreis?",
+     "en": "Which zodiac sign does the makara match in the Indian zodiac?"
+    },
+    "antworten": {
+     "de": [
+      "Der Steinbock",
+      "Der Skorpion",
+      "Die Waage"
+     ],
+     "en": [
+      "Capricorn",
+      "Scorpio",
+      "Libra"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wen trägt der Makara als Reittier?",
+     "en": "Whom does the makara carry as a mount?"
+    },
+    "antworten": {
+     "de": [
+      "Die Flussgöttin Ganga und den Meeresgott Varuna",
+      "Den Affengott Hanuman",
+      "Den Kriegsgott Skanda auf dem Pfau"
+     ],
+     "en": [
+      "The river goddess Ganga and the sea god Varuna",
+      "The monkey god Hanuman",
+      "The war god Skanda on the peacock"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Tor des alten Tempels soll ein steinernes Wassertier mit Fischschwanz wachen.",
+   "en": "They say a stone water creature with a fish tail guards the gate of the old temple."
+  },
+  "gruss": {
+   "de": "Ich wache an Toren und trage die Flüsse. Hilfst du mir bei einer kleinen Sache?",
+   "en": "I guard gateways and carry the rivers. Will you help me with a small thing?"
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "blume",
+   "bitte": {
+    "de": "Leg eine Blume ans Ufer für die Flussgöttin, die ich trage.",
+    "en": "Lay a flower at the bank for the river goddess I carry."
+   },
+   "dank": {
+    "de": "Danke! Möge der Fluss dich auf deinem Weg tragen.",
+    "en": "Thank you! May the river carry you on your way."
+   }
+  },
+  "gespraech": null
+ },
+ "lu": {
+  "name": {
+   "de": "Lu",
+   "en": "Lu"
+  },
+  "hintergrund": {
+   "de": "Wasser- und Erdgeister der Tibeter, mit den Nagas verwandt. Wer sie kränkt, wird krank.",
+   "en": "Water and earth spirits of the Tibetans, related to nagas. Those who offend them fall ill."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Lu (tibetisch klu) sind schlangenartige Geister in Tibet, die den indischen Nagas entsprechen. Sie leben unter der Erde oder im Wasser und besitzen Reichtümer und Zauberkräfte.",
+    "origin_and_history": "Der Glaube verbindet indische buddhistische, Bön- und örtliche tibetische Elemente. Im Bön gibt es eigene Ritualtexte für die Lu, mit denen man sie gnädig stimmt, damit es regnet und keine Dürre kommt. Ihr Anführer in der buddhistischen Vorstellung ist der Wächterkönig Virupaksha des Westens.",
+    "stories_and_traits": "Kränkt man die Lu durch Unachtsamkeit gegenüber der Natur, rächen sie sich. Ihr Unmut zeigt sich zum Beispiel als Hautkrankheiten (»klu'i nad«). Man baut kleine Häuser für sie, hält ihren Wohnort sauber und opfert Milch und Wasser. In Kaschmir ist an manchen Quellen das Fischen verboten.",
+    "today": "In Tibet, Ladakh und Bhutan werden die Lu bis heute geehrt. Die Regeln schützen Quellen und Boden.",
+    "think_about_it": "Warum könnte der Glaube, dass Quellen jemandem gehören, helfen, das Wasser sauber zu halten?"
+   },
+   "en": {
+    "summary": "Lu (Tibetan klu) are serpent-like spirits in Tibet that correspond to the Indian nagas. They live under the earth or in water and possess riches and magic powers.",
+    "origin_and_history": "The belief blends Indian Buddhist, Bon and local Tibetan elements. In Bon there are special ritual texts for the lu, used to win their favour so that rain comes and drought stays away. In the Buddhist view their leader is Virupaksha, guardian king of the West.",
+    "stories_and_traits": "If people offend the lu through carelessness toward nature, they take revenge. Their displeasure shows up, for example, as skin diseases (\"klu'i nad\"). People build little houses for them, keep their homes clean and offer milk and water. In Kashmir fishing is forbidden at some springs.",
+    "today": "In Tibet, Ladakh and Bhutan the lu are still honoured today. The rules protect springs and soil.",
+    "think_about_it": "Why might the belief that springs belong to someone help keep water clean?"
+   }
+  },
+  "quellen": [
+   "https://www.tibetanbuddhistencyclopedia.com/en/wiki/Water_spirits"
+  ],
+  "korrekturen": "Entwurf: »verursachen Krankheit bei verschmutztem Wasser« wurde abgeschwächt: Die gelesene Quelle nennt Krankheiten als Folge von Unachtsamkeit gegenüber der Natur, aber nicht ausdrücklich Wasserverschmutzung. Praktiken unterscheiden sich je nach Schule und Gegend; Angaben zu Bön, Ladakh und Bhutan stammen aus einer Suche, nicht aus der gelesenen Seite. Fischverbot gilt für Kaschmir (Naga-Quellen), nicht für Tibet. | Hauptsitzung: Rätsel ersetzt, weil es in der Region doppelt vorkam.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welchem indischen Wesen entsprechen die tibetischen Lu?",
+     "en": "Which Indian beings do the Tibetan lu correspond to?"
+    },
+    "antworten": {
+     "de": [
+      "Den Nagas",
+      "Den Garudas",
+      "Den Yakshas"
+     ],
+     "en": [
+      "The nagas",
+      "The garudas",
+      "The yakshas"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie zeigt sich der Unmut der Lu laut der Quelle zum Beispiel?",
+     "en": "According to the source, how does the displeasure of the lu show up, for example?"
+    },
+    "antworten": {
+     "de": [
+      "Als Hautkrankheiten",
+      "Als Schneestürme",
+      "Als Erdbeben"
+     ],
+     "en": [
+      "As skin diseases",
+      "As snowstorms",
+      "As earthquakes"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In den Bergen soll man an manchen Quellen leise sein, denn dort wohnt jemand, der Unfug bestraft.",
+   "en": "In the mountains you are to be quiet at some springs, for someone lives there who punishes mischief."
+  },
+  "gruss": {
+   "de": "Sei freundlich zum Wasser. Beantworte mir dies, und ich zeige dir, dass du es verstehst.",
+   "en": "Be kind to water. Answer this and I will see that you understand."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was fällt immer wieder, tut sich aber nie weh?",
+    "en": "What falls again and again but never gets hurt?"
+   },
+   "antworten": {
+    "de": [
+     "Der Regen",
+     "Ein Stein",
+     "Ein Blatt"
+    ],
+    "en": [
+     "The rain",
+     "A stone",
+     "A leaf"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, der Regen! Er füllt Quellen und Seen. Geh weiter.",
+    "en": "Yes, the rain! It fills springs and lakes. Go on."
+   },
+   "falsch": {
+    "de": "Nein. Denk an das, was aus den Wolken kommt.",
+    "en": "No. Think of what comes from the clouds."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "kappa": {
+  "name": {
+   "de": "Kappa",
+   "en": "Kappa"
+  },
+  "hintergrund": {
+   "de": "Japanischer Wassergeist mit Wasserschale auf dem Kopf. Er ist höflich: Verbeugt man sich, verbeugt er sich zurück.",
+   "en": "Japanese water spirit with a water dish on its head. It is polite: bow and it bows back."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Kappa ist ein Wasserwesen aus Japan, etwa so groß wie ein Kind, mit Schildkrötenpanzer, Schnabel und einer wassergefüllten Mulde auf dem Kopf.",
+    "origin_and_history": "Vor dem 18. Jahrhundert stellte man Kappa oft affenartig und pelzig dar. Seit Mitte des 18. Jahrhunderts, in der Edo-Zeit, wurden sie frosch- oder schildkrötenartig gemalt, und ihr Bild wurde mit der Zeit eher lustig. Vielleicht stammt der Kappa von Wassergöttern (Suijin) ab. Eine andere Bezeichnung ist Kawataro.",
+    "stories_and_traits": "Solange die Mulde (Sara) voll ist, ist der Kappa stark. Verschüttet er das Wasser, verliert er seine Kraft. Er ist höflich: Verbeugt man sich tief, verbeugt er sich zurück und das Wasser läuft aus. Kappa mögen Gurken und Sumo-Ringen. Man warnte Kinder mit Kappa-Geschichten vor tiefem Wasser. In manchen Erzählungen lehrt ein Kappa die Heilkunde für Knochenbrüche.",
+    "today": "Heute ist der Kappa oft ein niedliches Maskottchen. Gurken legte man in der Edo-Zeit als Opfergabe in Flüsse.",
+    "think_about_it": "Welche Warnungen aus deiner Kindheit kamen als Geschichten?"
+   },
+   "en": {
+    "summary": "The kappa is a water creature from Japan, about the size of a child, with a turtle shell, a beak and a water-filled hollow on its head.",
+    "origin_and_history": "Before the 18th century kappa were often shown as ape-like and furry. From the mid-18th century, in the Edo period, they were painted as frog- or turtle-like, and their image became more comical over time. The kappa may descend from water gods (suijin). Another name is kawataro.",
+    "stories_and_traits": "As long as the dish (sara) is full, the kappa is strong. If it spills the water it loses its strength. It is polite: if you bow deeply, the kappa bows back and the water runs out. Kappa like cucumbers and sumo wrestling. Children were warned about deep water with kappa stories. In some tales a kappa teaches the healing of broken bones.",
+    "today": "Today the kappa is often a cute mascot. In the Edo period cucumbers were floated down rivers as offerings.",
+    "think_about_it": "Which warnings from your own childhood came as stories?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Kappa_(folklore)"
+  ],
+  "korrekturen": "Entwurf (Wiki): Nihon Shoki als frühe Verwandte und der Name der Gurkenrolle (Kappamaki) wurden nicht übernommen, in der gelesenen Seite nicht belegt. Verbeugungs-Zug stimmt. Ergänzt: Edo-Wandel des Bildes, Suijin, Kawataro, Heilkunde. Für Kinder ungeeignete Einzelheiten der Quelle weggelassen. Hilfe-Gegenstand: Gurke steht nicht auf der Liste, daher Kräuter. | Hauptsitzung: Rätsel ersetzt, weil es in der Region doppelt vorkam.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was passiert, wenn man sich vor dem Kappa tief verbeugt?",
+     "en": "What happens if you bow deeply to the kappa?"
+    },
+    "antworten": {
+     "de": [
+      "Er verbeugt sich zurück und verschüttet sein Wasser",
+      "Er läuft schnell davon",
+      "Er wird noch stärker"
+     ],
+     "en": [
+      "He bows back and spills his water",
+      "He runs away quickly",
+      "He grows even stronger"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welches Essen mögen Kappa der Überlieferung nach besonders?",
+     "en": "Which food do kappa especially like, according to tradition?"
+    },
+    "antworten": {
+     "de": [
+      "Gurken",
+      "Reiskuchen",
+      "Pilze"
+     ],
+     "en": [
+      "Cucumbers",
+      "Rice cakes",
+      "Mushrooms"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Fluss soll etwas Kleines, Grünes sitzen, das sich sehr korrekt verhält, außer wenn man ihm zu nahe kommt.",
+   "en": "They say something small and green sits by the river and behaves very correctly, unless you get too close."
+  },
+  "gruss": {
+   "de": "Guten Tag! Du bist höflich, das gefällt mir. Mal sehen, ob du auch klug bist.",
+   "en": "Good day! You are polite, I like that. Let us see if you are clever too."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was hat einen Kopf und einen Schwanz, aber keinen Körper?",
+    "en": "What has a head and a tail but no body?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Münze",
+     "Ein Wurm",
+     "Ein Komet"
+    ],
+    "en": [
+     "A coin",
+     "A worm",
+     "A comet"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Dafür bekommst du mein Wohlwollen.",
+    "en": "Right! For that you win my good will."
+   },
+   "falsch": {
+    "de": "Falsch! Denk an etwas, das man im Geldbeutel trägt.",
+    "en": "Wrong! Think of something you carry in your purse."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "kraeuter",
+   "bitte": {
+    "de": "Keine Gurke zur Hand? Dann bring mir frische Kräuter aus dem Garten, ich mag es knackig-grün.",
+    "en": "No cucumber at hand? Then bring me fresh herbs from the garden, I like things crisp and green."
+   },
+   "dank": {
+    "de": "Danke! Dafür zeige ich dir einen Weg am Fluss, wo es sicher ist.",
+    "en": "Thank you! For that I will show you a safe path along the river."
+   }
+  },
+  "gespraech": null
+ },
+ "hashihime": {
+  "name": {
+   "de": "Hashihime",
+   "en": "Hashihime"
+  },
+  "hintergrund": {
+   "de": "Die »Brückenprinzessin«, die vor Eifersucht zur Dämonin wird, verbunden mit der Brücke von Uji.",
+   "en": "The \"Bridge Princess\" who turns into a demon from jealousy, tied to the Uji Bridge."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Hashihime (»Brückenprinzessin«) ist eine Gestalt der japanischen Volkskunde und Dichtung, vor allem mit der Brücke von Uji bei Kyoto verbunden.",
+    "origin_and_history": "In der Heian-Zeit taucht sie zuerst als einsame Frau auf, die auf ihren Liebsten wartet, zum Beispiel in einem Gedicht im Kokin Wakashu (um 905). Später wurde sie zur Schutzgeistin der Brücken oder zu einer eifersüchtigen Dämonin. Ihr Name kann auch ein Wortspiel mit »hashi« (Brücke, lieb) sein.",
+    "stories_and_traits": "In einer Fassung des Heike-Epos betet eine eifersüchtige Adlige am Kifune-Schrein und wird, nachdem sie im Uji-Fluss gebadet hat, zur Dämonin. Der Krieger Watanabe no Tsuna schlägt ihr den Arm ab, und der Zauberer Abe no Seimei versiegelt ihn. Im Noh-Stück »Kanawa« verflucht eine Frau ihren Mann. Man sagt, Brautpaare sollten die Brücke von Uji nicht gemeinsam überqueren.",
+    "today": "Das 45. Kapitel des »Genji Monogatari« heißt »Hashihime«. Der Schrein von Uji ehrt eigentlich eine Reinigungsgöttin, gilt aber im Volksmund als Ort, an dem man Verbindungen löst.",
+    "think_about_it": "Warum sind Brücken in vielen Geschichten Orte, an denen Besonderes geschieht?"
+   },
+   "en": {
+    "summary": "Hashihime (\"Bridge Princess\") is a figure of Japanese folklore and literature, most closely tied to the Uji Bridge near Kyoto.",
+    "origin_and_history": "In the Heian period she first appears as a lonely woman waiting for her beloved, for example in a poem in the Kokin Wakashu (around 905). Later she became either a guardian spirit of bridges or a jealous demoness. Her name may also be a pun on \"hashi\" (bridge, beloved).",
+    "stories_and_traits": "In one version of the Heike epic a jealous noblewoman prays at the Kifune Shrine and becomes a demon after bathing in the Uji River. The warrior Watanabe no Tsuna cuts off her arm, and the sorcerer Abe no Seimei seals it. In the Noh play \"Kanawa\" a wife curses her husband. It is said newlyweds should not cross the Uji Bridge together.",
+    "today": "The 45th chapter of the \"Tale of Genji\" is called \"Hashihime\". The shrine at Uji actually honours a purification goddess but is popularly seen as a place for cutting ties.",
+    "think_about_it": "Why are bridges places where special things happen in so many stories?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Hashihime"
+  ],
+  "korrekturen": "Entwurf: Eifersucht, Uji-Brücke und Noh stimmen. »Ushi no koku« (Fluchritual) bewusst nicht erklärt (altersgerecht). Ergänzt: Heian-Gedicht, Heike-Fassung, Genji-Kapitel. FSK 12 wegen Dämonin, Fluch und Armabschlagen beibehalten.",
+  "fsk": 12,
+  "fsk_grund": "Eifersucht, Fluch und eine Dämonin in der Geschichte",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Mit welcher Brücke ist Hashihime vor allem verbunden?",
+     "en": "Which bridge is Hashihime most closely tied to?"
+    },
+    "antworten": {
+     "de": [
+      "Der Brücke von Uji",
+      "Der Nihonbashi in Tokio",
+      "Der Brücke von Hiroshima"
+     ],
+     "en": [
+      "The Uji Bridge",
+      "The Nihonbashi in Tokyo",
+      "The bridge of Hiroshima"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie heißt das 45. Kapitel des »Genji Monogatari«?",
+     "en": "What is the 45th chapter of the \"Tale of Genji\" called?"
+    },
+    "antworten": {
+     "de": [
+      "Hashihime",
+      "Kappa",
+      "Oni"
+     ],
+     "en": [
+      "Hashihime",
+      "Kappa",
+      "Oni"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Brautpaare sollen die lange Brücke über den Fluss lieber nicht gemeinsam überqueren, heißt es.",
+   "en": "It is said newlyweds had better not cross the long bridge over the river together."
+  },
+  "gruss": {
+   "de": "Wer geht über meine Brücke? Zeig mir, dass du keine Angst hast.",
+   "en": "Who walks on my bridge? Show me you are not afraid."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "yamata-no-orochi": {
+  "name": {
+   "de": "Yamata no Orochi",
+   "en": "Yamata no Orochi"
+  },
+  "hintergrund": {
+   "de": "Die achtköpfige Riesenschlange, die Susanoo im Kojiki besiegt. Im Schwanz findet er ein Schwert.",
+   "en": "The eight-headed giant serpent that Susanoo defeats in the Kojiki. In its tail he finds a sword."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Yamata no Orochi ist eine riesige Schlange mit acht Köpfen und acht Schwänzen aus der japanischen Mythologie.",
+    "origin_and_history": "Die älteste Aufzeichnung ist das Kojiki von 712, das Nihon Shoki von 720 erzählt Abweichungen. Der Sturmgott Susanoo kommt nach Izumo und trifft ein altes Paar mit der Tochter Kushinada-hime. Die Schlange hat schon acht andere Töchter geholt, jedes Jahr eine.",
+    "stories_and_traits": "Susanoo verspricht zu helfen und verwandelt Kushinada-hime in einen Kamm in seinem Haar. Das Paar stellt acht Fässer starken Reisweins an acht Tore. Die Schlange trinkt, schläft ein, und Susanoo besiegt sie. In ihrem Schwanz findet er das Schwert Kusanagi, das später zu den drei Reichsinsignien Japans gehört.",
+    "today": "Viele Forscher sehen in der Schlange den oft überschwemmenden Fluss Hi. Andere denken an die Eisengewinnung in Izumo. Örtlich hieß es, die Schlange lebe weiter und werde als Ibuki Daimyojin verehrt. Der Mythos ist in Shimane wichtig und kommt im Kagura-Tanz vor.",
+    "think_about_it": "Warum erzählen Menschen vom Zähmen eines Flusses als vom Kampf mit einem Ungeheuer?"
+   },
+   "en": {
+    "summary": "Yamata no Orochi is a giant serpent with eight heads and eight tails from Japanese mythology.",
+    "origin_and_history": "The oldest record is the Kojiki of 712; the Nihon Shoki of 720 tells variants. The storm god Susanoo comes to Izumo and meets an old couple with their daughter Kushinada-hime. The serpent has already taken eight other daughters, one each year.",
+    "stories_and_traits": "Susanoo promises to help and turns Kushinada-hime into a comb in his hair. The couple set out eight vats of strong rice wine at eight gates. The serpent drinks, falls asleep, and Susanoo defeats it. In its tail he finds the sword Kusanagi, which later counts among Japan's three imperial regalia.",
+    "today": "Many scholars see the serpent as the often-flooding Hi River. Others think of iron-making in Izumo. Locally it was said the serpent lived on and was worshipped as Ibuki Daimyojin. The myth is important in Shimane and appears in Kagura dance.",
+    "think_about_it": "Why do people tell of taming a river as a fight with a monster?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Yamata_no_Orochi"
+  ],
+  "korrekturen": "Entwurf stimmt (Kojiki, Susanoo, Schwert, Flussdeutung). Ergänzt: Sake-List, Nihon Shoki, Eisendeutung, örtliche Verehrung als Ibuki Daimyojin. Grenzfall: Der Mythos gehört zur Shinto-Überlieferung (Kojiki); die Schlange selbst wird nur örtlich verehrt. Begegnung unverändert (legendary_duel), bitte prüfen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was findet Susanoo im Schwanz der Schlange?",
+     "en": "What does Susanoo find in the serpent's tail?"
+    },
+    "antworten": {
+     "de": [
+      "Das Schwert Kusanagi",
+      "Eine Perle",
+      "Einen Spiegel"
+     ],
+     "en": [
+      "The sword Kusanagi",
+      "A pearl",
+      "A mirror"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie bringt man die Schlange laut der Geschichte zum Einschlafen?",
+     "en": "How does the story get the serpent to fall asleep?"
+    },
+    "antworten": {
+     "de": [
+      "Mit acht Fässern starkem Reiswein",
+      "Mit einem Lied",
+      "Mit Fisch und Reis"
+     ],
+     "en": [
+      "With eight vats of strong rice wine",
+      "With a song",
+      "With fish and rice"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Fluss in Izumo soll es früher ein Ungeheuer gegeben haben, das niemand sah, bis der Sturmgott kam.",
+   "en": "They say there once was a monster by the river in Izumo that nobody saw until the storm god came."
+  },
+  "gruss": {
+   "de": "Zisch! Acht Köpfe sehen dich. Hast du Mut oder bist du nur laut?",
+   "en": "Hiss! Eight heads see you. Do you have courage or are you just loud?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "shuigui": {
+  "name": {
+   "de": "Shuigui",
+   "en": "Shuigui"
+  },
+  "hintergrund": {
+   "de": "Wassergeist aus China: Er soll vom Ertrinken eines Menschen stammen und bleibt am Ort des Unglücks.",
+   "en": "A water ghost from China: said to be the spirit of someone who drowned, bound to the place of the accident."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Shuigui (»Wassergeist«) ist ein Geist aus der chinesischen Volkstradition. Er soll der Geist eines Menschen sein, der ertrunken ist.",
+    "origin_and_history": "Nach dem Volksglauben kann so ein Geist nicht wiedergeboren werden und bleibt am Ort seines Todes. Er wird auch »Wasseraffe« genannt und für unerklärliche Unglücksfälle am Wasser verantwortlich gemacht. Die Vorstellung, dass er Ersatz sucht, nennt man »Tishen« (Körpertausch).",
+    "stories_and_traits": "Nach der Erzählung soll er Menschen ins Wasser ziehen, damit er selbst wieder leben kann. Mit solchen Geschichten warnte man Kinder, nicht allein zu schwimmen. Amulette sollten vor ihm schützen. Beim Geisterfest meidet man Gewässer.",
+    "today": "Manche Forscher denken, dass der Wasseraffe ein Vorfahre des japanischen Kappa ist. Heute kennt man den Shuigui aus Geschichten und Filmen.",
+    "think_about_it": "Welche Warnungen sollen Kinder vor Gefahren am Wasser schützen?"
+   },
+   "en": {
+    "summary": "The shuigui (\"water ghost\") is a ghost from Chinese folk tradition. It is said to be the spirit of a person who drowned.",
+    "origin_and_history": "According to folk belief such a ghost cannot be reborn and stays where it died. It is also called a \"water monkey\" and blamed for unexplained accidents at the water. The idea that it looks for a replacement is called \"tishen\" (body swap).",
+    "stories_and_traits": "In the tale it pulls people into the water so that it can live again itself. Stories like this warned children not to swim alone. Amulets were meant to protect against it. During the Ghost Festival people avoid bodies of water.",
+    "today": "Some scholars think the water monkey is an ancestor of the Japanese kappa. Today the shuigui is known from stories and films.",
+    "think_about_it": "Which warnings are meant to keep children safe near water?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Shui_gui",
+   "https://en.wikipedia.org/wiki/Chinese_ghosts"
+  ],
+  "korrekturen": "Entwurf: Tishen stimmt. Die Erzählung »mitfühlender Geist wird zum Gott« wurde in den gelesenen Quellen nicht gefunden und weggelassen. Ertrinken nur angedeutet. Amulette und Kappa-Verwandtschaft stammen aus einer Suche, nicht aus den gelesenen Seiten. FSK 12 beibehalten (Geist eines Ertrunkenen). Volksglaube, keine heilige Gestalt: bleibt duel.",
+  "fsk": 12,
+  "fsk_grund": "Der Geist eines Ertrunkenen, der andere ins Wasser zieht",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie nennt man den Shuigui auch?",
+     "en": "What is the shuigui also called?"
+    },
+    "antworten": {
+     "de": [
+      "Wasseraffe",
+      "Wasserdrache",
+      "Wasserfrosch"
+     ],
+     "en": [
+      "Water monkey",
+      "Water dragon",
+      "Water frog"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was bedeutet »Tishen«?",
+     "en": "What does \"tishen\" mean?"
+    },
+    "antworten": {
+     "de": [
+      "Körpertausch, also Ersatz für den Ertrunkenen",
+      "Wasserreinigung",
+      "Geisterfest"
+     ],
+     "en": [
+      "Body swap, a replacement for the drowned",
+      "Water cleansing",
+      "Ghost festival"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wer allein am tiefen Teich schwimmt, soll jemanden sehen, der im Wasser steht und wartet.",
+   "en": "They say whoever swims alone in the deep pond sees someone standing in the water, waiting."
+  },
+  "gruss": {
+   "de": "Kein Wort! Komm nicht näher ans Wasser, wenn du nicht weißt, wie man darin besteht.",
+   "en": "Not a word! Do not come closer to the water unless you know how to stand your ground."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "imugi": {
+  "name": {
+   "de": "Imugi",
+   "en": "Imugi"
+  },
+  "hintergrund": {
+   "de": "Koreanische Riesenschlange, aus der ein Drache werden kann, wenn sie die Wunschperle bekommt oder lange genug lebt.",
+   "en": "A Korean giant serpent that may become a dragon if it gets the wish-granting pearl or lives long enough."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Imugi ist ein riesiges schlangenartiges Wesen aus dem koreanischen Volksglauben. Nach dem Volksglauben begannen die meisten Drachen als Imugi.",
+    "origin_and_history": "Wie er zum Drachen wird, wird verschieden erzählt: durch das Fangen einer Wunschperle (Yeouiju) vom Himmel, durch das Überleben von 1000 Jahren, oder er bleibt ohne Hörner für immer ein Imugi. Er hat viele andere Namen, etwa Ishimi oder Miri.",
+    "stories_and_traits": "Meist gilt der Imugi als gütig und pythonähnlich und lebt in Wasser oder Höhlen. Ihn zu sehen, bringt Glück. Der Imugi, der es nicht schafft aufzusteigen, wird erst in neueren Fernsehserien als bitter und gefährlich dargestellt.",
+    "today": "In dem Film »D-War« (2007) streiten ein guter und ein böser Imugi um die Wunschperle. Auch in Fernsehserien taucht er auf.",
+    "think_about_it": "Warum erzählen wir gern von Wesen, die auf etwas hinarbeiten, das sie vielleicht nie erreichen?"
+   },
+   "en": {
+    "summary": "The imugi is a huge serpent-like creature from Korean folk belief. According to folk belief most dragons began as imugi.",
+    "origin_and_history": "How it becomes a dragon is told in different ways: by catching a wish-granting pearl (yeouiju) fallen from heaven, by surviving 1,000 years, or it stays hornless and an imugi forever. It has many other names, such as ishimi or miri.",
+    "stories_and_traits": "The imugi is generally regarded as kindly and python-like and lives in water or caves. Seeing one brings good luck. The imugi that fails to rise is shown as bitter and dangerous only in newer TV dramas.",
+    "today": "In the film \"D-War\" (2007) a good and an evil imugi compete for the wish-granting pearl. It also appears in TV dramas.",
+    "think_about_it": "Why do we like stories about creatures that work toward something they may never reach?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Imugi"
+  ],
+  "korrekturen": "Entwurf: »nach tausend Jahren Drache, wenn er es verdient« ist nur eine von drei Versionen; ergänzt: Wunschperle, ohne Hörner. Die Aussage »bitter und gefährlich« stammt aus neuer Fiktion, nicht aus der Überlieferung; dort meist gütig und Glücksbringer. Hinweis: D-War ist ein Film, der den Imugi aufgreift, die Figur selbst ist Volksglaube. | Hauptsitzung: Rätsel ersetzt, weil es in der Region doppelt vorkam.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie wird der Imugi in einer Version zum Drachen?",
+     "en": "How does the imugi become a dragon in one version?"
+    },
+    "antworten": {
+     "de": [
+      "Er fängt eine Wunschperle vom Himmel",
+      "Er verschluckt einen Stein",
+      "Er badet im Meer"
+     ],
+     "en": [
+      "He catches a wish-granting pearl from heaven",
+      "He swallows a stone",
+      "He bathes in the sea"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was bringt es laut Volksglauben, einen Imugi zu sehen?",
+     "en": "According to folk belief, what does seeing an imugi bring?"
+    },
+    "antworten": {
+     "de": [
+      "Glück",
+      "Regen",
+      "Pech"
+     ],
+     "en": [
+      "Good luck",
+      "Rain",
+      "Bad luck"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im tiefen Teich soll ein sehr altes Wesen warten, das noch etwas zu erreichen hofft.",
+   "en": "They say a very old creature waits in the deep pond that still hopes to achieve something."
+  },
+  "gruss": {
+   "de": "Ich warte schon lange. Beantworte mir etwas, dann hast du mir die Zeit versüßt.",
+   "en": "I have waited long. Answer something for me and you will have sweetened my time."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je länger ich stehe, desto kürzer werde ich. Was bin ich?",
+    "en": "The longer I stand, the shorter I grow. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Kerze",
+     "Ein Baum",
+     "Ein Schatten"
+    ],
+    "en": [
+     "A candle",
+     "A tree",
+     "A shadow"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Du bist schlau. Vielleicht wirst du ja auch einmal ein Drache.",
+    "en": "Right! You are clever. Maybe you will become a dragon someday."
+   },
+   "falsch": {
+    "de": "Nein. Es leuchtet und schmilzt dabei langsam.",
+    "en": "No. It gives light and slowly melts."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "wakka-ush-kamuy": {
+  "name": {
+   "de": "Wakka-us Kamuy",
+   "en": "Wakka-us Kamuy"
+  },
+  "hintergrund": {
+   "de": "Die Ainu-Kamuy des Süßwassers, eine Frau, die alle Flüsse hütet und bei anderen Kamuy für Menschen spricht.",
+   "en": "The Ainu kamuy of fresh water, a woman who oversees all rivers and speaks for people to other kamuy."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Wakka-us Kamuy ist im Glauben der Ainu die Kamuy (Gottheit) des Süßwassers. Sie wird auch »Frau der Wasserstelle« (Petorush Mat) genannt.",
+    "origin_and_history": "Der Ainu-Glaube nimmt an, dass alles in der Natur ein Kamuy, einen Geist, in sich hat. Die Ainu lebten vor allem in Flusstälern, deshalb ist die Kamuy des Wassers wichtig. Sie ist für alles Süßwasser zuständig und den Menschen gewogen.",
+    "stories_and_traits": "In einer Erzählung hilft sie dem Kulturheld Okikurmi in einer Hungersnot. Sie veranstaltet ein Fest für die anderen Kamuy und erfährt dabei, dass die Fisch- und Wild-Kamuy Lachs und Hirsche zurückhalten, weil Menschen die Rituale vergessen hatten. Danach erklärt sie Okikurmi im Traum, was richtig zu tun ist.",
+    "today": "Die Ainu sind ein indigenes Volk Nordjapans und Russlands. Ihre Traditionen werden heute gepflegt, viele Ainu haben aber eine andere Religion oder keine.",
+    "think_about_it": "Warum ist es wichtig, die Bräuche eines Volkes so zu erzählen, wie es sie selbst erzählt?"
+   },
+   "en": {
+    "summary": "Wakka-us Kamuy is, in Ainu belief, the kamuy (deity) of fresh water. She is also called \"Woman of the Watering Place\" (Petorush Mat).",
+    "origin_and_history": "Ainu belief holds that everything in nature has a kamuy, a spirit, within it. The Ainu lived mainly in river valleys, so the kamuy of water matters a great deal. She is responsible for all fresh water and is kindly toward people.",
+    "stories_and_traits": "In one tale she helps the culture hero Okikurmi during a famine. She holds a feast for the other kamuy and learns that the fish and game kamuy are holding back salmon and deer because people had forgotten the rituals. Afterwards she explains in a dream to Okikurmi what must be done.",
+    "today": "The Ainu are an indigenous people of northern Japan and Russia. Their traditions are kept alive today, though many Ainu follow another religion or none.",
+    "think_about_it": "Why is it important to tell a people's traditions the way they tell them themselves?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Wakka-us-kamuy",
+   "https://en.wikipedia.org/wiki/Ainu_religion"
+  ],
+  "korrekturen": "Entwurf: »Göttin des Wassers, geehrt an Quellen« stimmt im Kern; Quelle belegt Fluss- und Süßwasserbezug, Fest für die Kamuy, Okikurmi. »Tägliche Achtung vor Wasser« nicht belegt, weggelassen. Schreibweise »Wakka-us Kamuy«. Ainu-Quellen (von Ainu geschrieben) standen nicht zur Verfügung; bitte prüfen. Lebende Tradition: Begegnung talk, es spricht eine Hüterin der Tradition.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wofür ist Wakka-us Kamuy zuständig?",
+     "en": "What is Wakka-us Kamuy responsible for?"
+    },
+    "antworten": {
+     "de": [
+      "Für alles Süßwasser",
+      "Für das Meer",
+      "Für den Wind"
+     ],
+     "en": [
+      "All fresh water",
+      "The sea",
+      "The wind"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Warum hielten die Fisch- und Wild-Kamuy in der Erzählung Lachs und Hirsche zurück?",
+     "en": "Why did the fish and game kamuy hold back salmon and deer in the tale?"
+    },
+    "antworten": {
+     "de": [
+      "Weil die Menschen die Rituale vergessen hatten",
+      "Weil es zu kalt war",
+      "Weil sie umgezogen waren"
+     ],
+     "en": [
+      "Because people had forgotten the rituals",
+      "Because it was too cold",
+      "Because they had moved away"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Flusstal soll man vor dem Wasserholen kurz innehalten und danken, hört man von den Ainu.",
+   "en": "In the river valley you are said to pause and give thanks before drawing water, one hears from the Ainu."
+  },
+  "gruss": {
+   "de": "Willkommen am Wasser. Ich spreche als Hüterin der Ainu-Überlieferung.",
+   "en": "Welcome to the water. I speak as a keeper of Ainu tradition."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "In unserem Glauben hat alles in der Natur ein Kamuy, auch das Wasser.",
+     "en": "In our belief everything in nature has a kamuy, water too."
+    },
+    {
+     "de": "Wakka-us Kamuy wacht über alles Süßwasser in den Tälern, in denen wir leben.",
+     "en": "Wakka-us Kamuy watches over all fresh water in the valleys where we live."
+    },
+    {
+     "de": "Sie hilft uns, wenn wir die Rituale achten und den Fluss respektieren.",
+     "en": "She helps us when we keep the rituals and respect the river."
+    }
+   ],
+   "dank": {
+    "de": "Danke fürs Zuhören. Achte das Wasser, wo immer du bist.",
+    "en": "Thank you for listening. Respect water wherever you are."
+   }
+  }
+ },
+ "thu-ng-lu-ng": {
+  "name": {
+   "de": "Thuồng Luồng",
+   "en": "Thuồng Luồng"
+  },
+  "hintergrund": {
+   "de": "Drachenartige Schlange der Flüsse in Vietnam, früher als Krokodil verehrt und gefürchtet.",
+   "en": "Dragon-like river serpent of Vietnam, once venerated as a crocodile and feared."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Thuồng Luồng ist ein drachen- oder schlangenartiges Wasserwesen aus Vietnam. Der Name steht auch für das Krokodil.",
+    "origin_and_history": "Die Menschen in Vietnam lebten an Flüssen und verehrten Krokodile als Thuồng Luồng oder Giao Long. Die Quelle nennt das die »erste Art des vietnamesischen Drachen«. Der Drachenkönig Lạc Long Quân, verheiratet mit der Fee Âu Cơ, ist der Sage nach der Vater der ersten Hùng-Könige.",
+    "stories_and_traits": "Die Geschichten über Thuồng Luồng erzählen eher von einem gefährlichen Wassertier als von einem Freund. Es ist ein warnendes Bild für gefährliche Flüsse und tiefe Gewässer.",
+    "today": "Drachen begegnen einem in der vietnamesischen Kultur bis heute an vielen Orten. Ein bekanntes Sprichwort lautet »Kinder des Drachen, Enkel der Fee«.",
+    "think_about_it": "Warum sind Drachen und Schlangen in so vielen Kulturen mit Wasser verbunden?"
+   },
+   "en": {
+    "summary": "Thuồng Luồng is a dragon- or serpent-like water creature from Vietnam. The name also stands for the crocodile.",
+    "origin_and_history": "People in Vietnam lived by rivers and venerated crocodiles as Thuồng Luồng or Giao Long. The source calls this \"the first kind of Vietnamese dragon\". The dragon king Lạc Long Quân, married to the fairy Âu Cơ, is in legend the father of the first Hùng kings.",
+    "stories_and_traits": "Stories about Thuồng Luồng tell of a dangerous water animal more than a friend. It is a warning image for dangerous rivers and deep water.",
+    "today": "Dragons are still met in many places in Vietnamese culture. A well-known saying goes \"children of the dragon, grandchildren of the fairy\".",
+    "think_about_it": "Why are dragons and serpents tied to water in so many cultures?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Vietnamese_dragon"
+  ],
+  "korrekturen": "Entwurf: »Tattoos wehren es ab« konnte nicht bestätigt werden (in der gelesenen Quelle nicht erwähnt; nur eine Suche nennt eine Hochschulschrift); weggelassen. Belegt: Verehrung des Krokodils als Thuồng Luồng/Giao Long, Lạc Long Quân. »Verschlingt Menschen« nur als allgemeines Gefahrenbild. Quellenlage dünn.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Als welches Tier verehrten die Menschen Thuồng Luồng nach der Quelle?",
+     "en": "As which animal did people venerate Thuồng Luồng according to the source?"
+    },
+    "antworten": {
+     "de": [
+      "Als Krokodil",
+      "Als Tiger",
+      "Als Elefant"
+     ],
+     "en": [
+      "As a crocodile",
+      "As a tiger",
+      "As an elephant"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie heißt der Drachenkönig, der Âu Cơ heiratete?",
+     "en": "What is the name of the dragon king who married Âu Cơ?"
+    },
+    "antworten": {
+     "de": [
+      "Lạc Long Quân",
+      "Thủy Tinh",
+      "Sơn Tinh"
+     ],
+     "en": [
+      "Lạc Long Quân",
+      "Thủy Tinh",
+      "Sơn Tinh"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am breiten Fluss soll etwas Langes unter der Wasseroberfläche gleiten, und die Fischer halten Abstand.",
+   "en": "They say something long glides under the surface of the wide river, and the fishermen keep their distance."
+  },
+  "gruss": {
+   "de": "Grrr! Du bist mutig, so nah ans Wasser zu kommen. Mal sehen, wie weit dein Mut reicht!",
+   "en": "Grrr! You are brave to come so close to the water. Let us see how far your courage goes!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ }
+}

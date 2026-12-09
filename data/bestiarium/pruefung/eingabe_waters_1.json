@@ -1,0 +1,709 @@
+[
+ {
+  "id": "hakenmann",
+  "eintrag": {
+   "name": "Hakenmann",
+   "native": null,
+   "culture": null,
+   "category": "water spirit",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Water ghost with hooked fingers who pulls children into rivers and lakes.",
+   "stands_for": "The danger of water for children.",
+   "interpretations": [
+    "A safety figure to keep children away from riverbanks and lakes."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "hakenmann",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 4,
+    "elu": 7,
+    "ali": -4,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Water ghost with hooked fingers who pulls children into rivers and lakes.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "wassermann-n-ck",
+  "eintrag": {
+   "name": "Wassermann / Nöck",
+   "native": null,
+   "culture": null,
+   "category": "water spirit",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Male water spirit, often a tempting musician or collector of drowned souls.",
+   "stands_for": "The seductive danger of water and music.",
+   "interpretations": [
+    "His singing lures people to drown, linking beauty to peril.",
+    "German Romantic poets, such as Goethe in 'Der Fischer', used the figure for longing and death."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "wassermann-n-ck",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 3,
+   "stats": {
+    "mag": 6,
+    "phy": 5,
+    "elu": 7,
+    "ali": -1,
+    "int": 6,
+    "soc": 5,
+    "ali_range": [
+     -3,
+     1
+    ]
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Male water spirit, often a tempting musician or collector of drowned souls.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mummelsee-nixen",
+  "eintrag": {
+   "name": "Mummelsee Nixen",
+   "native": null,
+   "culture": null,
+   "category": "water spirit",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Water maidens of the Black Forest's Mummelsee lake.",
+   "stands_for": "The awe and fear of deep mountain lakes.",
+   "interpretations": [
+    "The dark Black Forest lake inspired tales that throwing stones summons storms.",
+    "Now a major tourist site built on the legend."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "mummelsee-nixen",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 6,
+    "ali": 1,
+    "int": 5,
+    "soc": 5
+   },
+   "map": {
+    "region": "waters",
+    "area": "lakes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Water maidens of the Black Forest's Mummelsee lake.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kelpie",
+  "eintrag": {
+   "name": "Kelpie / Each-uisge",
+   "native": null,
+   "culture": null,
+   "category": "water horse",
+   "region_group": "Europe",
+   "region": "british_isles",
+   "description": "Shape-shifting water horses that drown riders; the each-uisge is the deadlier sea and loch version.",
+   "stands_for": "The danger of rivers and the lure of the unknown.",
+   "interpretations": [
+    "Warned children and travelers away from deep water.",
+    "The horse that sticks to its rider is an image of being trapped by desire."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "kelpie",
+   "class": "folk",
+   "stars": 3,
+   "stats": {
+    "mag": 5,
+    "phy": 7,
+    "elu": 7,
+    "ali": -4,
+    "int": 5,
+    "soc": 7
+   },
+   "map": {
+    "region": "waters",
+    "area": "lakes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "fsk_reason": "drags riders into deep water",
+   "background": "Water horse that drags riders under; a bridle can control it.",
+   "wiki": {
+    "summary": "The kelpie is a shape-changing water spirit of Scotland that usually appears as a handsome horse beside a river or pool.",
+    "origin_and_history": "It belongs to Scottish oral tradition, with relatives in other water horses around northern Europe.",
+    "stories_and_traits": "The horse seems tame and invites a rider, but whoever climbs on cannot get off and is carried into deep water. Its bridle holds its power: a person who takes it can control the creature. A kelpie may also appear as a young man, given away by water weeds in his hair. The tales warned children away from dangerous water and young people about charming strangers.",
+    "today": "Near Falkirk stand The Kelpies, two horse-head sculptures 30 metres high by Andy Scott, which also honour the working horses of Scotland's industry.",
+    "think_about_it": "Which real danger is hidden inside this story?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kelpie"
+    ]
+   },
+   "cat": "shapeshifter"
+  }
+ },
+ {
+  "id": "bean-nighe",
+  "eintrag": {
+   "name": "Bean Nighe",
+   "native": null,
+   "culture": null,
+   "category": "omen spirit",
+   "region_group": "Europe",
+   "region": "british_isles",
+   "description": "Washerwoman spirit who cleans the burial shrouds of those about to die.",
+   "stands_for": "Foretold death.",
+   "interpretations": [
+    "Said to be a woman who died in childbirth, washing shrouds until her due date.",
+    "Related to the Irish banshee and the Breton night-washerwomen."
+   ],
+   "sources": [],
+   "research_note": "Childbirth-death detail varies by source."
+  },
+  "spiel": {
+   "creature_sim_id": "bean-nighe",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 1,
+    "elu": 6,
+    "ali": 0,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Washerwoman spirit who cleans the burial shrouds of those about to die.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "jenny-greenteeth",
+  "eintrag": {
+   "name": "Jenny Greenteeth",
+   "native": null,
+   "culture": null,
+   "category": "water hag",
+   "region_group": "Europe",
+   "region": "british_isles",
+   "description": "River hag who lurks under weeds to drown children.",
+   "stands_for": "The dangers of weedy ponds.",
+   "interpretations": [
+    "Duckweed makes ponds look like solid ground, so the hag is a safety warning."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "jenny-greenteeth",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 5,
+    "elu": 6,
+    "ali": -4,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "River hag who lurks under weeds to drown children.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "knucker",
+  "eintrag": {
+   "name": "Knucker",
+   "native": null,
+   "culture": null,
+   "category": "water dragon",
+   "region_group": "Europe",
+   "region": "british_isles",
+   "description": "Sussex water-dragon living in bottomless pools.",
+   "stands_for": "Bottomless pools and local flooding.",
+   "interpretations": [
+    "The Knucker Hole at Lyminster is a spring-fed pool, and its dragon is a local legend of peril overcome."
+   ],
+   "sources": [],
+   "research_note": "Verify Lyminster legend details."
+  },
+  "spiel": {
+   "creature_sim_id": "knucker",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 7,
+    "elu": 5,
+    "ali": -3,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "waters",
+    "area": "lakes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Sussex water-dragon living in bottomless pools.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "n-cken-n-kk-fossegrim",
+  "eintrag": {
+   "name": "Näcken / Nøkk / Fossegrim",
+   "native": null,
+   "culture": null,
+   "category": "water spirit",
+   "region_group": "Europe",
+   "region": "scandinavia_iceland",
+   "description": "Water musicians who teach music in exchange for payment.",
+   "stands_for": "Seduction by music and the cost of artistic skill.",
+   "interpretations": [
+    "Folk fiddlers were said to learn from him, and payment came in sacrifice."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "n-cken-n-kk-fossegrim",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 3,
+    "elu": 6,
+    "ali": 0,
+    "int": 7,
+    "soc": 5,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Water musicians who teach music in exchange for payment.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "vodyanoy-rusalka",
+  "eintrag": {
+   "name": "Vodyanoy / Rusalka",
+   "native": null,
+   "culture": null,
+   "category": "water spirit",
+   "region_group": "Europe",
+   "region": "slavic_eastern_europe",
+   "description": "Male water spirit and drowned-girl water spirit.",
+   "stands_for": "Drowning and the tragic deaths of young women.",
+   "interpretations": [
+    "Rusalki were drowned maidens honored in a spring festival week.",
+    "Dvořák's opera 'Rusalka' turned the figure romantic."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "vodyanoy-rusalka",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 6,
+    "elu": 6,
+    "ali": -3,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Male water spirit and drowned-girl water spirit.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "bukavac",
+  "eintrag": {
+   "name": "Bukavac",
+   "native": null,
+   "culture": null,
+   "category": "lake monster",
+   "region_group": "Europe",
+   "region": "slavic_eastern_europe",
+   "description": "Horned lake monster of the Balkans.",
+   "stands_for": "The danger and noise of lakes.",
+   "interpretations": [
+    "The name comes from the Slavic word for noise, tying the monster to roaring sounds."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "bukavac",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 7,
+    "elu": 5,
+    "ali": -3,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "waters",
+    "area": "lakes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Horned lake monster of the Balkans.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "tarasque",
+  "eintrag": {
+   "name": "Tarasque",
+   "native": null,
+   "culture": null,
+   "category": "dragon-like beast",
+   "region_group": "Europe",
+   "region": "france_low_countries",
+   "description": "Beast of Provence tamed by Saint Martha.",
+   "stands_for": "Civic ritual and the triumph of faith over chaos.",
+   "interpretations": [
+    "Tarascon holds an annual procession with a Tarasque float, listed as processional heritage."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "tarasque",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 9,
+    "elu": 3,
+    "ali": -4,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Beast of Provence tamed by Saint Martha.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "xana",
+  "eintrag": {
+   "name": "Xana",
+   "native": null,
+   "culture": null,
+   "category": "water fairy",
+   "region_group": "Europe",
+   "region": "southern_europe",
+   "description": "Asturian water fairy who guards springs and enchants travelers.",
+   "stands_for": "Guardian of springs and enchanted places.",
+   "interpretations": [
+    "Combing her hair with a golden comb at a spring is the classic image.",
+    "Often tied to treasure and to the loss of enchantment when a human intrudes."
+   ],
+   "sources": [],
+   "research_note": "Asturian details written from memory; check Asturian collections."
+  },
+  "spiel": {
+   "creature_sim_id": "xana",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 2,
+    "elu": 6,
+    "ali": 2,
+    "int": 6,
+    "soc": 5
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Asturian water fairy who guards springs and enchants travelers.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "aquane",
+  "eintrag": {
+   "name": "Aquane",
+   "native": null,
+   "culture": null,
+   "category": "water spirit",
+   "region_group": "Europe",
+   "region": "southern_europe",
+   "description": "Dolomite water maidens with duck or goose feet.",
+   "stands_for": "Watery pastoral charm.",
+   "interpretations": [
+    "Their hidden webbed feet echo the Huldra's tail and other 'hidden mark' motifs.",
+    "Benevolent unless betrayed."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "aquane",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 2,
+    "elu": 6,
+    "ali": 3,
+    "int": 6,
+    "soc": 4
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Dolomite water maidens with duck or goose feet.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "afanc",
+  "eintrag": {
+   "name": "Afanc",
+   "native": null,
+   "culture": "Wales",
+   "category": "lake monster",
+   "region_group": "Europe",
+   "region": "wales_cornwall_man_shetland",
+   "description": "Lake creature, beaver- or crocodile-like, dragged from its lake by oxen in Welsh tales.",
+   "stands_for": "Floods and unruly waters.",
+   "interpretations": [
+    "Often read as a myth of flood control."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "afanc",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 8,
+    "elu": 6,
+    "ali": -2,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "waters",
+    "area": "lakes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Lake creature, beaver- or crocodile-like, dragged from its lake by oxen in Welsh tales.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "nuggle",
+  "eintrag": {
+   "name": "Nuggle",
+   "native": null,
+   "culture": "Shetland",
+   "category": "water horse",
+   "region_group": "Europe",
+   "region": "wales_cornwall_man_shetland",
+   "description": "Water-horse that tempts riders into the water, said to be harmless on dry land.",
+   "stands_for": "The lure of water.",
+   "interpretations": [
+    "A variation of the water-horse theme."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "nuggle",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 5,
+    "elu": 5,
+    "ali": -1,
+    "int": 3,
+    "soc": 2
+   },
+   "map": {
+    "region": "waters",
+    "area": "lakes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Water-horse that tempts riders into the water, said to be harmless on dry land.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "vodn-k",
+  "eintrag": {
+   "name": "Vodník",
+   "native": null,
+   "culture": "Czech",
+   "category": "water spirit",
+   "region_group": "Europe",
+   "region": "czech_polish_ukrainian_bulgarian_albanian",
+   "description": "Green water-man who keeps drowned souls under upturned pots.",
+   "stands_for": "The danger of ponds and rivers.",
+   "interpretations": [
+    "A popular figure in Czech literature and children's tales."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "vodn-k",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 5,
+    "elu": 6,
+    "ali": -2,
+    "int": 6,
+    "soc": 4
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Green water-man who keeps drowned souls under upturned pots.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "utopiec",
+  "eintrag": {
+   "name": "Utopiec",
+   "native": null,
+   "culture": "Polish",
+   "category": "water spirit",
+   "region_group": "Europe",
+   "region": "czech_polish_ukrainian_bulgarian_albanian",
+   "description": "Spirit of a drowned person that drags others under.",
+   "stands_for": "Water danger.",
+   "interpretations": [
+    "Warns against swimming alone."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "utopiec",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 5,
+    "elu": 5,
+    "ali": -4,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Spirit of a drowned person that drags others under.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ }
+]

@@ -22,9 +22,9 @@ T, SPALTEN = 16, 40
 # Kachel-Nummern im Overworld-Bogen je Rasterzeichen (mehrere = zufällige Abwechslung)
 BODEN = {".": [0], ",": [1201], "b": [653], "f": [1360, 1361], "~": [97, 98, 137, 138],
          ":": [1177, 1178, 1217, 1218], "*": [0], "D": [1177, 1218],
-         "s": [63], "u": [HB + 127], "y": [HB + 127], "V": [HB + 42], "%": [0]}
+         "s": [63], "u": [HB + 127], "y": [HB + 127], "V": [HB + 42], "%": [0], "l": [97, 98, 137, 138]}
 DECKE = {"T": [562], "|": [761], "*": [482, 483], "D": [562], "O": [207, 208],
-         "%": [181, 221], "x": [67, 107, 108, 109, 147, 149], "y": [67, 107, 108, 109, 147, 149]}
+         "%": [181, 221], "x": [67, 107, 108, 109, 147, 149], "y": [67, 107, 108, 109, 147, 149], "l": [2, 3]}
 # Mauer »#«: Vorderseite, wo darunter keine Mauer liegt, sonst Mauerkrone (dunkle Mauersteine)
 MAUER_FRONT, MAUER_KRONE = 183, [181, 221]
 # Ab dieser Spalte dunkler Boden und Abdunklung (Alter Wald); Dickicht »D« noch dunkler
@@ -126,6 +126,8 @@ def main(region):
             boden = BODEN.get(z) if z in BODEN and z not in DECKE else BODEN[":" if dunkel else "."]
             if z == "y":  # Knochen in der Höhle
                 boden = BODEN["u"]
+            if z == "l":  # Seerosen auf dem Teich
+                boden = BODEN["l"]
             if z == "#":
                 unten = y + 1 < H and R[y + 1][x] == "#"
                 bild.alpha_composite(kachel(bogen, rnd.choice(MAUER_KRONE) if unten else MAUER_FRONT), (x * T, y * T))

@@ -1,0 +1,727 @@
+[
+ {
+  "id": "kim-quy",
+  "eintrag": {
+   "name": "Kim Quy",
+   "native": null,
+   "culture": "Vietnam",
+   "category": "golden turtle god",
+   "region_group": "East Asia",
+   "region": "vietnam",
+   "description": "Golden Turtle god who helped build a citadel and later took back a magic sword at Hoàn Kiếm Lake.",
+   "stands_for": "Independence and protection.",
+   "interpretations": [
+    "The legend explains the lake's name, 'Lake of the Returned Sword'."
+   ],
+   "sources": [],
+   "research_note": "Verify legend details."
+  },
+  "spiel": {
+   "creature_sim_id": "kim-quy",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 5,
+    "elu": 5,
+    "ali": 5,
+    "int": 8,
+    "soc": 3
+   },
+   "map": {
+    "region": "waters",
+    "area": "lakes"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Golden Turtle god who helped build a citadel and later took back a magic sword at Hoàn Kiếm Lake.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "ma-da",
+  "eintrag": {
+   "name": "Ma da",
+   "native": null,
+   "culture": "Vietnam",
+   "category": "water ghost",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia",
+   "description": "Ghost of a drowned person that drags victims into water to find a replacement.",
+   "stands_for": "Dangerous waters and unsettled death.",
+   "interpretations": [
+    "A close cousin of the Chinese shuigui, reflecting shared belief across river regions."
+   ],
+   "sources": [],
+   "research_note": "Verify."
+  },
+  "spiel": {
+   "creature_sim_id": "ma-da",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 4,
+    "elu": 6,
+    "ali": -4,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Ghost of a drowned person that drags victims into water to find a replacement.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "bang-fai-phaya-nak",
+  "eintrag": {
+   "name": "Bang Fai Phaya Nak",
+   "native": null,
+   "culture": "Mekong (Laos, Thailand)",
+   "category": "naga fireballs",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia_additional",
+   "description": "Fireballs rising from the Mekong at the end of Buddhist Lent, credited to the naga.",
+   "stands_for": "Wonder and faith.",
+   "interpretations": [
+    "Explanations range from natural gas to human-made; festivals draw crowds."
+   ],
+   "sources": [],
+   "research_note": "Verify festival details and explanations."
+  },
+  "spiel": {
+   "creature_sim_id": "bang-fai-phaya-nak",
+   "class": "wild",
+   "cat": "elemental",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 1,
+    "elu": 5,
+    "ali": 3,
+    "int": 1,
+    "soc": 2
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Fireballs rising from the Mekong at the end of Buddhist Lent, credited to the naga.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "taniwha",
+  "eintrag": {
+   "name": "Taniwha",
+   "native": null,
+   "culture": "Māori (Aotearoa New Zealand)",
+   "category": "guardian or monster",
+   "region_group": "Oceania",
+   "region": "oceania",
+   "description": "Powerful beings of rivers, sea and caves who can guard a tribe or endanger travelers.",
+   "stands_for": "Protection and respect for water and place.",
+   "interpretations": [
+    "Taniwha beliefs have been taken seriously in modern planning and road disputes, showing how tradition shapes land use."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "taniwha",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 8,
+    "elu": 5,
+    "ali": 0,
+    "int": 7,
+    "soc": 1,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Powerful beings of rivers, sea and caves who can guard a tribe or endanger travelers.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "rainbow-serpent",
+  "eintrag": {
+   "name": "Rainbow Serpent",
+   "native": null,
+   "culture": "Many Aboriginal nations (Australia)",
+   "category": "creator being",
+   "region_group": "Oceania",
+   "region": "oceania",
+   "description": "Powerful being, with different names in different nations, linked to creation, waterholes and rain.",
+   "stands_for": "Water, life and the shaping of the land.",
+   "interpretations": [
+    "Not a single story but many, and some are sacred or restricted.",
+    "Often a link between the Dreaming and the present landscape, with law and consequences for breaking it."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "rainbow-serpent",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 7,
+    "elu": 4,
+    "ali": 0,
+    "int": 9,
+    "soc": 1
+   },
+   "map": {
+    "region": "waters",
+    "area": "lakes"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Powerful being, with different names in different nations, linked to creation, waterholes and rain.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mo-o",
+  "eintrag": {
+   "name": "Mo'o",
+   "native": null,
+   "culture": "Hawaii",
+   "category": "water guardian",
+   "region_group": "Oceania",
+   "region": "oceania",
+   "description": "Large lizard-like beings that guard pools and fishponds; some are revered as goddesses.",
+   "stands_for": "The guardianship and danger of fresh water.",
+   "interpretations": [
+    "Respect for freshwater sources is linked to the belief in mo'o guardians."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "mo-o",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 6,
+    "elu": 5,
+    "ali": 1,
+    "int": 5,
+    "soc": 2
+   },
+   "map": {
+    "region": "waters",
+    "area": "lakes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Large lizard-like beings that guard pools and fishponds; some are revered as goddesses.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mami-wata",
+  "eintrag": {
+   "name": "Mami Wata",
+   "native": null,
+   "culture": "Pan-West and Central African; also in the diaspora",
+   "category": "water spirit",
+   "region_group": "Africa",
+   "region": "west_africa",
+   "description": "Water spirit portrayed as a beautiful woman with a fish tail or snake, who can bring wealth, beauty and fertility or drown and bewitch.",
+   "stands_for": "Wealth, desire and the ambiguity of the foreign and the water world.",
+   "interpretations": [
+    "Her popular image draws on a late-19th-century European chromolithograph of a snake charmer, showing how global trade reshaped local belief.",
+    "Often read as a spirit of money and modernity: fortune is offered at a cost.",
+    "Worshipped by devotees, with links to Vodun and Caribbean spirits such as La Sirène."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "mami-wata",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 3,
+    "elu": 6,
+    "ali": 0,
+    "int": 8,
+    "soc": 5
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Water spirit portrayed as a beautiful woman with a fish tail or snake, who can bring wealth, beauty and fertility or drown and bewitch.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "nommo",
+  "eintrag": {
+   "name": "Nommo",
+   "native": null,
+   "culture": "Dogon (Mali)",
+   "category": "ancestral spirit",
+   "region_group": "Africa",
+   "region": "west_africa",
+   "description": "Primordial ancestral spirits in Dogon religion and cosmogony, said to be the first creatures made by the sky god Amma; in the accounts recorded by Griaule and Dieterlen they are water-linked beings.",
+   "stands_for": "Origin, balance and cosmic order.",
+   "interpretations": [
+    "In Dogon cosmogony the first Nommo was created by the sky god Amma and multiplied into four pairs of twins.",
+    "The claim that the Dogon knew secret facts about Sirius comes from French anthropologists Marcel Griaule and Germaine Dieterlen (1940s) and was popularized by Robert Temple's 1976 book The Sirius Mystery, which Wikipedia classes as pseudoarchaeology.",
+    "Walter van Beek's 1991 restudy in Current Anthropology could not corroborate Griaule's findings; Geneviève Calame-Griaule and Luc de Heusch criticized his dismissal.",
+    "Skeptics such as Ian Ridpath and Pesch attribute the apparent astronomy to over-interpretation or cultural contact."
+   ],
+   "sources": [
+    {
+     "title": "Nommo (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Nommo",
+     "type": "encyclopedia",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "The Sirius Mystery (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/The_Sirius_Mystery",
+     "type": "encyclopedia",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "van Beek, 'Dogon restudied' (Current Anthropology, 1991; HRAF abstract)",
+     "url": "https://ehrafworldcultures.yale.edu/cultures/fa16/documents/031",
+     "type": "peer-reviewed article (abstract)",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "van Beek, 'Haunting Griaule' (History in Africa, 2004; Leiden repository)",
+     "url": "https://scholarlypublications.universiteitleiden.nl/access/item%3A2888658/download",
+     "type": "peer-reviewed article",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "Sirius Matters: alien contact (Chandra X-ray Center)",
+     "url": "https://www.chandra.si.edu/chronicle/0400/sirius_part2.html",
+     "type": "science outreach",
+     "accessed": "2026-12-05"
+    }
+   ],
+   "research_note": "Checked. The Sirius claim traces to Griaule and Dieterlen and is contested; the 'amphibious' detail comes from that strand and Temple's book."
+  },
+  "spiel": {
+   "creature_sim_id": "nommo",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 3,
+    "elu": 5,
+    "ali": 4,
+    "int": 9,
+    "soc": 3
+   },
+   "map": {
+    "region": "waters",
+    "area": "lakes"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Primordial ancestral spirits in Dogon religion and cosmogony, said to be the first creatures made by the sky god Amma; in the accounts recorded by Griaule and Dieterlen they are water-linked beings.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mokele-mbembe",
+  "eintrag": {
+   "name": "Mokele-mbembe",
+   "native": null,
+   "culture": "Likouala region, Republic of the Congo",
+   "category": "cryptid",
+   "region_group": "Africa",
+   "region": "central_africa",
+   "description": "Large river creature whose name is said to mean 'one who stops the flow of rivers'; popularly pictured as a sauropod-like animal.",
+   "stands_for": "The hidden depths of the Congo Basin.",
+   "interpretations": [
+    "Little scientific evidence exists; sauropod claims largely come from Western cryptozoology.",
+    "May reflect local accounts of dangerous river animals such as hippos or large reptiles."
+   ],
+   "sources": [],
+   "research_note": "Cryptid; sauropod claims come from outside cryptozoology."
+  },
+  "spiel": {
+   "creature_sim_id": "mokele-mbembe",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 9,
+    "elu": 8,
+    "ali": 0,
+    "int": 1,
+    "soc": 0
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Large river creature whose name is said to mean 'one who stops the flow of rivers'; popularly pictured as a sauropod-like animal.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "lukwata",
+  "eintrag": {
+   "name": "Lukwata",
+   "native": null,
+   "culture": "Ganda (Uganda)",
+   "category": "lake monster",
+   "region_group": "Africa",
+   "region": "east_africa",
+   "description": "Giant serpent-like creature said to live in Lake Victoria.",
+   "stands_for": "The mystery of the great lake.",
+   "interpretations": [
+    "Lakes are sacred or dangerous in many traditions, and big-water stories explain drownings and storms."
+   ],
+   "sources": [],
+   "research_note": "Verify Ganda sources."
+  },
+  "spiel": {
+   "creature_sim_id": "lukwata",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 8,
+    "elu": 8,
+    "ali": -2,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "waters",
+    "area": "lakes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Giant serpent-like creature said to live in Lake Victoria.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "tokoloshe",
+  "eintrag": {
+   "name": "Tokoloshe",
+   "native": null,
+   "culture": "Zulu and Xhosa",
+   "category": "water sprite",
+   "region_group": "Africa",
+   "region": "southern_africa",
+   "description": "Small, hairy sprite sent by a witch to harm people at night; beds are raised on bricks for protection.",
+   "stands_for": "Hidden malice and nighttime fear.",
+   "interpretations": [
+    "A way to explain unexpected nighttime illness or death, and tied to witchcraft fears.",
+    "Became part of urban South African folk belief and popular culture."
+   ],
+   "sources": [],
+   "research_note": "Check Zulu and Xhosa sources; urban versions differ."
+  },
+  "spiel": {
+   "creature_sim_id": "tokoloshe",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 7,
+    "ali": -3,
+    "int": 4,
+    "soc": 2
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Small, hairy sprite sent by a witch to harm people at night; beds are raised on bricks for protection.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "inkanyamba",
+  "eintrag": {
+   "name": "Inkanyamba",
+   "native": null,
+   "culture": "Zulu",
+   "category": "water serpent",
+   "region_group": "Africa",
+   "region": "southern_africa",
+   "description": "Giant eel-like serpent said to live in the pool below Howick Falls and cause storms and floods.",
+   "stands_for": "The link between water and violent weather.",
+   "interpretations": [
+    "Storm and tornado season is tied to its movements, a way to explain dramatic weather and drownings."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "inkanyamba",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 8,
+    "elu": 5,
+    "ali": -2,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Giant eel-like serpent said to live in the pool below Howick Falls and cause storms and floods.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mamlambo",
+  "eintrag": {
+   "name": "Mamlambo",
+   "native": null,
+   "culture": "Mpondo and Zulu (Eastern Cape)",
+   "category": "river monster",
+   "region_group": "Africa",
+   "region": "southern_africa",
+   "description": "Snake-bodied river creature with a horse-like head, said to be controlled by witches and to drown people in rivers.",
+   "stands_for": "Dangerous rivers and malicious influence.",
+   "interpretations": [
+    "Also appears as a modern urban legend of a witch's familiar that brings wealth at a terrible price."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "mamlambo",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 7,
+    "elu": 6,
+    "ali": -3,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Snake-bodied river creature with a horse-like head, said to be controlled by witches and to drown people in rivers.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "bida",
+  "eintrag": {
+   "name": "Bida",
+   "native": null,
+   "culture": "Soninke (Wagadu)",
+   "category": "guardian serpent",
+   "region_group": "Africa",
+   "region": "africa_additional",
+   "description": "Serpent guardian of Wagadu that gave rain and gold in return for a yearly maiden, until a hero defied it.",
+   "stands_for": "Wealth bought with sacrifice.",
+   "interpretations": [
+    "Some link the legend to the decline of the early Ghana Empire.",
+    "Celebrates the individual who refuses an unjust bargain."
+   ],
+   "sources": [],
+   "research_note": "Link to the decline of Wagadu is speculative."
+  },
+  "spiel": {
+   "creature_sim_id": "bida",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 8,
+    "elu": 4,
+    "ali": -2,
+    "int": 5,
+    "soc": 1
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Serpent guardian of Wagadu that gave rain and gold in return for a yearly maiden, until a hero defied it.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "njuzu",
+  "eintrag": {
+   "name": "Njuzu",
+   "native": null,
+   "culture": "Shona",
+   "category": "water spirit",
+   "region_group": "Africa",
+   "region": "africa_additional",
+   "description": "Mermaid-like water spirits that may take a chosen person to their pool and return them as a healer.",
+   "stands_for": "Healing initiation and respect for pools.",
+   "interpretations": [
+    "Sacred pools are protected by taboos, a form of conservation."
+   ],
+   "sources": [],
+   "research_note": "Check Shona sources."
+  },
+  "spiel": {
+   "creature_sim_id": "njuzu",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 2,
+    "elu": 6,
+    "ali": 2,
+    "int": 7,
+    "soc": 4
+   },
+   "map": {
+    "region": "waters",
+    "area": "lakes"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Mermaid-like water spirits that may take a chosen person to their pool and return them as a healer.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "zazavavindrano",
+  "eintrag": {
+   "name": "Zazavavindrano",
+   "native": null,
+   "culture": "Malagasy",
+   "category": "water spirit",
+   "region_group": "Africa",
+   "region": "africa_additional",
+   "description": "Water 'daughters' that appear at pools and rivers, benign if taboos are kept.",
+   "stands_for": "Reverence for water.",
+   "interpretations": [
+    "Accounts vary by region; taboos at sacred pools shape local behavior."
+   ],
+   "sources": [],
+   "research_note": "Check Malagasy sources; accounts vary."
+  },
+  "spiel": {
+   "creature_sim_id": "zazavavindrano",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 6,
+    "ali": 3,
+    "int": 5,
+    "soc": 4
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Water 'daughters' that appear at pools and rivers, benign if taboos are kept.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "taweret",
+  "eintrag": {
+   "name": "Taweret",
+   "native": null,
+   "culture": "Ancient Egypt",
+   "category": "protective deity",
+   "region_group": "Africa",
+   "region": "egypt_additional",
+   "description": "Hippopotamus-bodied goddess who protects pregnant women and childbirth.",
+   "stands_for": "Protection in childbirth.",
+   "interpretations": [
+    "Fierce animal form used to ward off danger."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "taweret",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 6,
+    "elu": 3,
+    "ali": 5,
+    "int": 5,
+    "soc": 4
+   },
+   "map": {
+    "region": "waters",
+    "area": "rivers"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Hippopotamus-bodied goddess who protects pregnant women and childbirth.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ }
+]

@@ -1,0 +1,1564 @@
+{
+ "hakenmann": {
+  "name": {
+   "de": "Hakenmann",
+   "en": "Hakenmann"
+  },
+  "hintergrund": {
+   "de": "Ein Wassergeist mit Haken, der Menschen ins Wasser ziehen soll. Mit ihm warnte man Kinder vor tiefem Wasser.",
+   "en": "A water spirit with a hook said to pull people into the water. Children were warned away from deep water with him."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Hakenmann ist ein Wassergeist aus der germanischen Volkserzählung. Sein Name kommt vom Haken, mit dem er seine Opfer ins Wasser ziehen soll.",
+    "origin_and_history": "Er stammt aus dem deutschsprachigen Raum und gilt als bösartiger Wassergeist. Eine alte, ausführliche Sage zu ihm ist in den gelesenen Quellen nicht überliefert; er wird vor allem in Lexika der Volkskunde genannt.",
+    "stories_and_traits": "Es heißt, er trage einen Haken und lauere im Wasser. Wer zu nah ans Ufer kommt, soll von ihm hinabgezogen werden. Mehr als den Haken verraten die Quellen über sein Aussehen nicht.",
+    "today": "Heute kennt man den Hakenmann kaum noch. Wasserwesen wie er erinnern aber daran, wie gefährlich tiefes Wasser für Kinder sein kann.",
+    "think_about_it": "Warum erfanden Menschen Schreckgestalten, die am Wasser lauern?"
+   },
+   "en": {
+    "summary": "The Hakenmann is a water spirit from Germanic folklore. His name comes from the hook he is said to use to pull victims into the water.",
+    "origin_and_history": "He comes from the German-speaking world and counts as a malevolent water spirit. The sources I read give no long old tale about him; he is mostly listed in dictionaries of folklore.",
+    "stories_and_traits": "He is said to carry a hook and lurk in the water. Anyone who comes too close to the bank is said to be pulled down by him. The sources say nothing more about his looks than the hook.",
+    "today": "Today hardly anyone knows the Hakenmann. Water spirits like him still remind us how dangerous deep water can be for children.",
+    "think_about_it": "Why did people invent scary figures that wait by the water?"
+   }
+  },
+  "quellen": [
+   "https://pantheon.org/articles/h/hakenmann.html"
+  ],
+  "korrekturen": "Entwurf: »zieht Kinder in Flüsse und Seen«. Die gelesene Quelle (Pantheon, nach Bonnerjea 1920 und Rose 1998) nennt nur Haken, Wasser und Opfer allgemein, keine Kinder, keine Fingerhaken. Die Quellenlage ist dünn, eine Wikipedia-Seite wurde nicht gefunden; eine Suche deutete an, dass der Hakenmann (Schweiz: Haggäma) als Schreckfigur für Kinder genannt wird, das wurde aber nicht selbst gelesen und steht deshalb nicht im Text.",
+  "fsk": 12,
+  "fsk_grund": "Das Wesen zieht Menschen ins Wasser (Ertrinken nur angedeutet).",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Woher hat der Hakenmann seinen Namen?",
+     "en": "Where does the Hakenmann get his name?"
+    },
+    "antworten": {
+     "de": [
+      "Von dem Haken, den er trägt",
+      "Von seinem krummen Rücken",
+      "Von der Angel, mit der er Fische fängt"
+     ],
+     "en": [
+      "From the hook he carries",
+      "From his bent back",
+      "From the fishing rod he uses to catch fish"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wo soll der Hakenmann nach der Sage lauern?",
+     "en": "Where is the Hakenmann said to lurk?"
+    },
+    "antworten": {
+     "de": [
+      "Im Wasser",
+      "Im Wald",
+      "In dunklen Kellern"
+     ],
+     "en": [
+      "In the water",
+      "In the forest",
+      "In dark cellars"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Hört man ein Plätschern am Ufer, heißt es, sei es besser, ein Stück zurückzutreten.",
+   "en": "They say if you hear splashing at the bank, you had better step back."
+  },
+  "gruss": {
+   "de": "Komm nur näher ans Wasser, näher, näher …",
+   "en": "Come closer to the water, closer, closer ..."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "wassermann-n-ck": {
+  "name": {
+   "de": "Wassermann / Nöck",
+   "en": "Wassermann / Nix"
+  },
+  "hintergrund": {
+   "de": "Ein männlicher Wassergeist, der Menschen mit Musik und Gestalt täuscht. Oft ein Schreckbild für Kinder am Wasser.",
+   "en": "A male water spirit who fools people with music and shape-changing. Often a bogeyman keeping children from the water."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Wassermann, auch Nix oder Nöck, ist ein Wassergeist aus der germanischen Volkserzählung. Er kann seine Gestalt wechseln und ist oft ein Musiker.",
+    "origin_and_history": "Der Name Nix wird meist auf eine alte germanische Wurzel für »waschen« zurückgeführt, ganz sicher ist das aber nicht. Das Wesen ist in ganz Nordeuropa bekannt, am meisten aus Skandinavien. Das Nibelungenlied (um 1200) erwähnt einen Nix an der Donau.",
+    "stories_and_traits": "Er zeigt sich als Mann, mal hässlich, mal schlank und jung, oder als Tier, oft als weißes Pferd. Seine Musik soll Menschen ans Wasser locken. Eltern nutzten ihn als Schreckfigur, damit Kinder nicht allein ans Wasser gingen. Manche Geschichten zeigen ihn aber auch harmlos.",
+    "today": "Goethes Gedicht »Der Fischer« (1779) handelt von einer weiblichen Wasserfrau, einer Nixe, die einen Fischer ins Wasser lockt. Es zeigt, wie Dichter der Romantik die Gestalt aufgriffen.",
+    "think_about_it": "Warum passt Musik so gut zu einem Wesen, das Menschen ans Wasser lockt?"
+   },
+   "en": {
+    "summary": "The Wassermann, also called Nix or Nöck, is a water spirit from Germanic folklore. He can change shape and is often a musician.",
+    "origin_and_history": "The name Nix is mostly traced to an old Germanic root meaning »to wash«, though this is not certain. The being is known across northern Europe, most of all in Scandinavia. The Nibelungenlied (around 1200) mentions a nix on the Danube.",
+    "stories_and_traits": "He appears as a man, sometimes ugly, sometimes slim and young, or as an animal, often a white horse. His music is said to draw people to the water. Parents used him as a bogeyman so children would not go to the water alone. Some stories, though, show him as harmless.",
+    "today": "Goethe's poem »Der Fischer« (1779) is about a female water being, a Nixe, who lures a fisherman into the water. It shows how Romantic poets took up the figure.",
+    "think_about_it": "Why does music suit a being who lures people to the water so well?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Nixie_(folklore)",
+   "https://de.wikipedia.org/wiki/Nixe"
+  ],
+  "korrekturen": "Entwurf nannte Goethes »Der Fischer« als Beispiel für den Wassermann; im Gedicht lockt eine weibliche Nixe. »Sammler ertrunkener Seelen« gehört eher zum tschechischen Vodník und wurde gestrichen. Die Sexualisierung (Entführung von Frauen) in der deutschen Wikipedia wurde bewusst weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer lockt in Goethes Gedicht »Der Fischer« den Fischer ins Wasser?",
+     "en": "Who lures the fisherman into the water in Goethe's poem »Der Fischer«?"
+    },
+    "antworten": {
+     "de": [
+      "Eine weibliche Nixe",
+      "Ein alter Wassermann mit Geige",
+      "Ein weißes Wasserpferd"
+     ],
+     "en": [
+      "A female Nixe",
+      "An old Wassermann with a fiddle",
+      "A white water horse"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Warum erzählten Eltern von dem Nix?",
+     "en": "Why did parents tell stories about the Nix?"
+    },
+    "antworten": {
+     "de": [
+      "Damit Kinder nicht allein ans Wasser gingen",
+      "Damit Kinder Geige lernten",
+      "Damit Kinder früh ins Bett gingen"
+     ],
+     "en": [
+      "So children would not go to the water alone",
+      "So children would learn the fiddle",
+      "So children would go to bed early"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Manche sagen, am Mühlenteich spiele nachts jemand Musik, die man nicht vergisst.",
+   "en": "Some say someone plays music by the mill pond at night that you never forget."
+  },
+  "gruss": {
+   "de": "Hörst du das? Meine Melodie kennt kein Ufer.",
+   "en": "Do you hear that? My melody knows no shore."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Man hört mich, doch man sieht mich nicht. Ich antworte nur, wenn du rufst, und wiederhole nur deine Worte. Was bin ich?",
+    "en": "You hear me, but you cannot see me. I answer only when you call, and I only repeat your words. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Das Echo",
+     "Der Wind",
+     "Der Nebel"
+    ],
+    "en": [
+     "The echo",
+     "The wind",
+     "The fog"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Du hörst gut hin.",
+    "en": "Right! You listen well."
+   },
+   "falsch": {
+    "de": "Falsch. Hör noch einmal genau hin.",
+    "en": "Wrong. Listen once more, closely."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "laterne",
+   "bitte": {
+    "de": "Mein Ufer ist dunkel. Stell mir eine Laterne ans Wasser, dann spiele ich dir etwas vor.",
+    "en": "My bank is dark. Set a lantern by the water and I will play you a tune."
+   },
+   "dank": {
+    "de": "Danke. Dein Licht ist ein guter Lohn.",
+    "en": "Thank you. Your light is a fine reward."
+   }
+  },
+  "gespraech": null
+ },
+ "mummelsee-nixen": {
+  "name": {
+   "de": "Mummelsee-Nixe",
+   "en": "Mummelsee Nixie"
+  },
+  "hintergrund": {
+   "de": "Eine Nixe im Mummelsee im Schwarzwald, die nachts Menschen half, sang und tanzte.",
+   "en": "A nixie of the Mummelsee in the Black Forest who helped people at night, sang and danced."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Im Mummelsee im nördlichen Schwarzwald soll eine Nixe leben. Dazu gibt es viele Sagen und Gedichte.",
+    "origin_and_history": "Der Mummelsee ist ein See in einer Mulde am Berg Hornisgrinde, 1028 Meter hoch, 3,7 Hektar groß und 18 Meter tief. Der Name kommt vielleicht von den weißen Seerosen, die hier »Mummeln« heißen, vielleicht auch von den Nixen (»Mümmlein«).",
+    "stories_and_traits": "Nach einer Sage half die Nixe nachts den Menschen, tanzte, sang und spielte mit ihnen. In Grimmelshausens Roman »Simplicissimus« tragen Wasserwesen den Helden durch den See bis zum Erdmittelpunkt. Von einem König des Sees ist die Rede, Genaues weiß man dazu aus den gelesenen Quellen nicht.",
+    "today": "Der See liegt an der Schwarzwaldhochstraße und gehört zu den meistbesuchten Seen Baden-Württembergs. Es gibt Hotel, Restaurants und Tretboote. Dichter wie Eduard Mörike und August Schnezler schrieben Gedichte über ihn, Carl Loewe vertonte eines.",
+    "think_about_it": "Was verändert sich an einem See, wenn sehr viele Menschen ihn besuchen?"
+   },
+   "en": {
+    "summary": "A nixie is said to live in the Mummelsee in the northern Black Forest. Many legends and poems tell of her.",
+    "origin_and_history": "The Mummelsee is a lake in a hollow on the Hornisgrinde mountain, 1,028 metres high, 3.7 hectares in size and 18 metres deep. The name may come from the white water lilies, locally called »Mummeln«, or from the nixies (»Mümmlein«).",
+    "stories_and_traits": "In one legend the nixie helped people at night, danced, sang and played with them. In Grimmelshausen's novel »Simplicissimus«, water beings carry the hero through the lake to the centre of the Earth. A king of the lake is mentioned, but the sources I read give no details.",
+    "today": "The lake lies on the Black Forest High Road and is one of the most visited lakes in Baden-Württemberg. There are a hotel, restaurants and pedal boats. Poets such as Eduard Mörike and August Schnezler wrote poems about it, and Carl Loewe set one to music.",
+    "think_about_it": "What changes at a lake when very many people visit it?"
+   }
+  },
+  "quellen": [
+   "https://de.wikipedia.org/wiki/Mummelsee",
+   "https://en.wikipedia.org/wiki/Mummelsee"
+  ],
+  "korrekturen": "Entwurf: »Wasserjungfern« (Mehrzahl) und Sturm beim Steinewerfen. Die gelesenen Quellen sprechen von einer Nixe und einem König des Sees; Steinewurf und Sturm sind dort nicht belegt und wurden gestrichen (die Sage ist aus anderen Erzählungen bekannt, aber hier nicht geprüft).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie tief ist der Mummelsee?",
+     "en": "How deep is the Mummelsee?"
+    },
+    "antworten": {
+     "de": [
+      "18 Meter",
+      "180 Meter",
+      "3 Meter"
+     ],
+     "en": [
+      "18 metres",
+      "180 metres",
+      "3 metres"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wovon könnte der Name »Mummelsee« kommen?",
+     "en": "Where might the name »Mummelsee« come from?"
+    },
+    "antworten": {
+     "de": [
+      "Von den weißen Seerosen, den »Mummeln«",
+      "Von den Mümmelmännern, den Hasen",
+      "Von einem Bauern namens Mummel"
+     ],
+     "en": [
+      "From the white water lilies, the »Mummeln«",
+      "From the hares, called »Mümmelmann«",
+      "From a farmer named Mummel"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Schwarzwald, auf dem Berg, soll in einem See eine singende Frau wohnen.",
+   "en": "They say a singing woman lives in a lake high up in the Black Forest."
+  },
+  "gruss": {
+   "de": "Willkommen am Mummelsee. Löst du mein Rätsel?",
+   "en": "Welcome to the Mummelsee. Can you solve my riddle?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe Städte, aber keine Häuser. Ich habe Meere, aber kein Wasser, und Berge, aber keine Bäume. Was bin ich?",
+    "en": "I have cities but no houses. I have seas but no water, and mountains but no trees. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Landkarte",
+     "Ein Traum",
+     "Ein Spiegel"
+    ],
+    "en": [
+     "A map",
+     "A dream",
+     "A mirror"
+    ]
+   },
+   "geloest": {
+    "de": "Gut gemacht! Die Karte kennt jeden See.",
+    "en": "Well done! The map knows every lake."
+   },
+   "falsch": {
+    "de": "Nein, such weiter. Die Antwort hängt oft an der Wand.",
+    "en": "No, keep looking. The answer often hangs on a wall."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "kelpie": {
+  "name": {
+   "de": "Kelpie / Each-uisge",
+   "en": "Kelpie / Each-uisge"
+  },
+  "hintergrund": {
+   "de": "Ein Wasserpferd, das Reiter ins tiefe Wasser trägt. Wer ihm das Zaumzeug abnimmt, kann es beherrschen.",
+   "en": "A water horse that carries riders into deep water. Whoever takes its bridle can control it."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Kelpie ist ein Gestaltwandler aus Schottland. Meist erscheint er als schönes Pferd an einem Fluss oder Teich.",
+    "origin_and_history": "Er gehört zur schottischen mündlichen Überlieferung; das Wort ist zuerst bei dem Dichter William Collins vor 1759 belegt. Manche Forscher unterscheiden den Kelpie als Flussgeist vom Each-uisge am Seeufer, andere tun das nicht.",
+    "stories_and_traits": "Meist ist er ein kräftiges, schwarzes Pferd, manchmal grau oder weiß, und seine Hufe sind verkehrt herum. Wer aufsteigt, kann nicht mehr absteigen und wird ins tiefe Wasser getragen. Sein Zaumzeug ist magisch: Wer es ihm abnimmt, kann ihn beherrschen. Als Mann verraten ihn Wasserpflanzen im Haar. Die Geschichten warnten Kinder vor gefährlichem Wasser.",
+    "today": "Bei Falkirk stehen »The Kelpies«, zwei Pferdeköpfe aus Stahl, 30 Meter hoch, von Andy Scott. Sie wurden 2013 fertig und ehren die Arbeitspferde der schottischen Industrie.",
+    "think_about_it": "Welche echte Gefahr steckt in dieser Geschichte?"
+   },
+   "en": {
+    "summary": "The kelpie is a shape-changer from Scotland. Usually he appears as a beautiful horse beside a river or pool.",
+    "origin_and_history": "He belongs to Scottish oral tradition; the word is first recorded in a poem by William Collins before 1759. Some folklorists separate the kelpie as a river spirit from the each-uisge of the loch shore, others do not.",
+    "stories_and_traits": "Usually he is a powerful black horse, sometimes grey or white, with reversed hooves. Whoever climbs on cannot get off and is carried into deep water. His bridle is magical: whoever takes it can control him. As a man he is given away by water weeds in his hair. The tales warned children away from dangerous water.",
+    "today": "Near Falkirk stand »The Kelpies«, two steel horse heads, 30 metres high, by Andy Scott. They were finished in 2013 and honour the working horses of Scotland's industry.",
+    "think_about_it": "Which real danger is hidden inside this story?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Kelpie"
+  ],
+  "korrekturen": "Entwurf vermischt Kelpie und Each-uisge; die Quelle sagt, die Abgrenzung ist unter Forschern umstritten. Nicht übernommen: »the horse that sticks to its rider is an image of trapped by desire« (Deutung ohne Beleg). Die Verbindung der verkehrten Hufe zu Satan wurde weggelassen.",
+  "fsk": 12,
+  "fsk_grund": "Das Wesen trägt Reiter ins tiefe Wasser (Ertrinken nur angedeutet).",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie hoch sind die Pferdeköpfe »The Kelpies« bei Falkirk?",
+     "en": "How tall are the horse heads »The Kelpies« near Falkirk?"
+    },
+    "antworten": {
+     "de": [
+      "30 Meter",
+      "3 Meter",
+      "300 Meter"
+     ],
+     "en": [
+      "30 metres",
+      "3 metres",
+      "300 metres"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Woran erkennt man einen Kelpie, der als Mann auftritt?",
+     "en": "How can you recognise a kelpie in the shape of a man?"
+    },
+    "antworten": {
+     "de": [
+      "An Wasserpflanzen in seinem Haar",
+      "An einem roten Hut",
+      "An seinen goldenen Schuhen"
+     ],
+     "en": [
+      "By water weeds in his hair",
+      "By a red hat",
+      "By his golden shoes"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Fluss steht manchmal ein braves Pferd ohne Reiter und ohne Sattel.",
+   "en": "Sometimes a gentle horse stands by the river with no rider and no saddle."
+  },
+  "gruss": {
+   "de": "Komm, steig auf. Ich trag dich weit, bis tief hinein.",
+   "en": "Come, climb on. I will carry you far, deep in."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "bean-nighe": {
+  "name": {
+   "de": "Bean Nighe",
+   "en": "Bean Nighe"
+  },
+  "hintergrund": {
+   "de": "Eine Waschfrau am Bach, die die Kleider derer wäscht, die bald sterben werden. Ein Todesvorzeichen aus Schottland.",
+   "en": "A washerwoman at a stream who washes the clothes of those about to die. An omen spirit from Scotland."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Bean Nighe ist ein Geist aus Schottland und bedeutet »Waschfrau«. Sie gilt als Art Banshee und kündigt einen Tod an.",
+    "origin_and_history": "Der Name kommt aus dem Gälischen und geht auf ein altes irisches Wort für »Feenfrau« zurück. In Frankreich gibt es ähnliche nächtliche Wäscherinnen, »Les Lavandières«. Ihre Geschichten wurden auch von Alexander Carmichael gesammelt.",
+    "stories_and_traits": "Sie erscheint an einsamen Bächen und Furten und wäscht Kleider von Menschen, die bald sterben. Je nach Gegend ist sie klein und rund, trägt Grün oder hat rote Schwimmhäute. Manchmal singt sie ein trauriges Lied. Wer sie überrascht, kann Macht über sie gewinnen und so Unglück abwenden. Es heißt, sie sei eine Frau, die zu früh starb und waschen muss, bis ihre Lebenszeit vorbei wäre.",
+    "today": "Die Bean Nighe lebt vor allem in Büchern und Sagensammlungen weiter. Aus Schottland sind viele regionale Erzählungen überliefert.",
+    "think_about_it": "Warum glauben Menschen gern an Zeichen, die ein Unglück vorher anzeigen?"
+   },
+   "en": {
+    "summary": "The Bean Nighe is a spirit from Scotland; the name means »washerwoman«. She counts as a kind of banshee and foretells a death.",
+    "origin_and_history": "The name comes from Gaelic and goes back to an old Irish word for »fairy woman«. In France there are similar night washerwomen, »Les Lavandières«. Alexander Carmichael also collected tales about her.",
+    "stories_and_traits": "She appears at lonely streams and fords and washes the clothes of people who will soon die. Depending on the region she is small and round, wears green, or has red webbed feet. Sometimes she sings a mournful song. Whoever surprises her can gain power over her and turn away misfortune. It is said she is a woman who died too young and must wash until her natural life would have ended.",
+    "today": "The Bean Nighe lives on mostly in books and collections of legends. Many regional tales have been recorded in Scotland.",
+    "think_about_it": "Why do people like to believe in signs that announce misfortune?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Bean_nighe"
+  ],
+  "korrekturen": "Entwurf: Sterben im Kindbett als feste Erklärung; laut Quelle gilt das nur für die Mehrzahl »mnathan-nighe« (Frauen, die vor ihrer Zeit starben), und sie waschen bis zum Ende ihrer natürlichen Lebenszeit. Im Text nur als »zu früh gestorben« formuliert. Banshee-Verwandtschaft ist belegt; die Breton-Verbindung wurde als »Les Lavandières« (Frankreich) präzisiert. Körperbeschreibungen mit Brüsten wurden weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet der Name »Bean Nighe«?",
+     "en": "What does the name »Bean Nighe« mean?"
+    },
+    "antworten": {
+     "de": [
+      "Waschfrau",
+      "Nachtvogel",
+      "Bachgeist"
+     ],
+     "en": [
+      "Washerwoman",
+      "Night bird",
+      "Stream spirit"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was wäscht die Bean Nighe?",
+     "en": "What does the Bean Nighe wash?"
+    },
+    "antworten": {
+     "de": [
+      "Kleider von Menschen, die bald sterben",
+      "Die Steine im Bach",
+      "Die Wolle der Schafe"
+     ],
+     "en": [
+      "Clothes of people who will soon die",
+      "The stones in the stream",
+      "The wool of the sheep"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wer nachts am Bach ein Plätschern hört, sollte nicht zu genau hinsehen.",
+   "en": "If you hear splashing by a stream at night, you had better not look too closely."
+  },
+  "gruss": {
+   "de": "Ich wasche, ich wasche. Beantworte erst meine Frage.",
+   "en": "I wash and I wash. First answer my question."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was wird nasser, je mehr es trocknet?",
+    "en": "What gets wetter the more it dries?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Handtuch",
+     "Ein Schwamm",
+     "Ein Stein"
+    ],
+    "en": [
+     "A towel",
+     "A sponge",
+     "A stone"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Du wärst eine gute Wäscherin.",
+    "en": "Right. You would make a fine washerwoman."
+   },
+   "falsch": {
+    "de": "Nein. Denk an etwas, das du nach dem Waschen brauchst.",
+    "en": "No. Think of something you need after washing."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "jenny-greenteeth": {
+  "name": {
+   "de": "Jenny Greenteeth",
+   "en": "Jenny Greenteeth"
+  },
+  "hintergrund": {
+   "de": "Eine grüne Wasserhexe aus England, die unter Entengrütze lauert. Eine Warnfigur für Kinder am Teich.",
+   "en": "A green river hag from England who lurks under duckweed. A warning figure for children at ponds."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Jenny Greenteeth ist eine Fluss- und Teichhexe aus der englischen Volkserzählung. Sie hat grüne Haut und spitze Zähne.",
+    "origin_and_history": "Man kennt sie vor allem aus Lancashire, Cheshire und Shropshire. Ihr Name hängt wohl mit dem Grindylow zusammen, einem anderen Wassergeist. Man vermutet, dass sie erfunden wurde, um Kinder von gefährlichem Wasser fernzuhalten.",
+    "stories_and_traits": "Sie soll unter der Wasseroberfläche lauern und Kinder oder alte Menschen ins Wasser ziehen. Mit »Jinny Greenteeth« bezeichnet man dort auch die grüne Entengrütze oder Wasserpest auf stillem Wasser. Sie sieht wie fester Boden aus und ist für Kinder tückisch.",
+    "today": "Jenny taucht in Büchern und Spielen auf, zum Beispiel kurz in Terry Pratchetts »The Wee Free Men«. Die Hexe Meg Mucklebones im Film »Legend« (1985) wurde von ihr angeregt.",
+    "think_about_it": "Warum sieht ein Teich mit Entengrütze für Kinder so harmlos aus?"
+   },
+   "en": {
+    "summary": "Jenny Greenteeth is a river and pond hag from English folklore. She has green skin and sharp teeth.",
+    "origin_and_history": "She is best known from Lancashire, Cheshire and Shropshire. Her name probably relates to the grindylow, another water spirit. She was probably invented to keep children away from dangerous water.",
+    "stories_and_traits": "She is said to lurk beneath the surface and pull children or old people into the water. »Jinny Greenteeth« is also the local name for the green duckweed or pondweed on still water. It looks like solid ground and is treacherous for children.",
+    "today": "Jenny turns up in books and games, for example briefly in Terry Pratchett's »The Wee Free Men«. The hag Meg Mucklebones in the film »Legend« (1985) was inspired by her.",
+    "think_about_it": "Why does a pond with duckweed look so harmless to children?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Jenny_Greenteeth"
+  ],
+  "korrekturen": "Entwurf im Kern bestätigt (Entengrütze als Warnbild). Ergänzt: Verbreitungsgebiet, Herkunft des Namens, moderne Erwähnungen. Hinweis: Auftritte in Pratchett und Film »Legend« sind nur Erwähnungen, die Volksfigur selbst ist nicht urheberrechtlich geschützt.",
+  "fsk": 12,
+  "fsk_grund": "Das Wesen zieht Kinder ins Wasser (Ertrinken nur angedeutet).",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was ist »Jinny Greenteeth« außer einer Hexe noch?",
+     "en": "Besides a hag, what is »Jinny Greenteeth« also a name for?"
+    },
+    "antworten": {
+     "de": [
+      "Die grüne Entengrütze auf einem Teich",
+      "Eine Art Fisch",
+      "Ein Spiel mit grünen Zähnen"
+     ],
+     "en": [
+      "The green duckweed on a pond",
+      "A kind of fish",
+      "A game with green teeth"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wozu wurde die Geschichte von Jenny wahrscheinlich erfunden?",
+     "en": "What was the story of Jenny probably invented for?"
+    },
+    "antworten": {
+     "de": [
+      "Um Kinder von gefährlichem Wasser fernzuhalten",
+      "Um Fischer zum Angeln zu bringen",
+      "Um Gäste ins Dorf zu locken"
+     ],
+     "en": [
+      "To keep children away from dangerous water",
+      "To get fishermen to go angling",
+      "To attract visitors to the village"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Unter dem grünen Teppich am Dorfteich soll jemand wohnen, der nicht gern Besuch hat.",
+   "en": "They say someone lives under the green carpet on the village pond who does not like visitors."
+  },
+  "gruss": {
+   "de": "Wie schön grün der Teich ist, nicht wahr? Tritt nur drauf.",
+   "en": "What a lovely green pond, isn't it? Go on, step on it."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "knucker": {
+  "name": {
+   "de": "Knucker",
+   "en": "Knucker"
+  },
+  "hintergrund": {
+   "de": "Ein Wasserdrache aus Sussex, der in bodenlosen Teichen lebt. In Lyminster wurde er der Sage nach besiegt.",
+   "en": "A water dragon from Sussex said to live in bottomless pools. In Lyminster he was defeated, so the legend goes."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Knucker ist ein Wasserdrache aus Sussex im Süden Englands. Er soll in tiefen, runden Teichen leben, den Knucker Holes.",
+    "origin_and_history": "Das Wort geht auf das altenglische »nicor« zurück, »Wasserungeheuer«, das auch im Beowulf vorkommt. Das bekannteste Knucker Hole liegt in Lyminster. Es ist etwa 9 Meter tief, doch die Sage sagt, die Dorfbewohner hätten die sechs Glockenseile des Kirchturms zusammengebunden und den Grund nicht erreicht.",
+    "stories_and_traits": "Der Drache von Lyminster fraß Vieh und bedrohte das Dorf. In einer Fassung besiegt ihn ein fahrender Ritter und heiratet die Königstochter. In einer anderen Fassung backt der Bauernjunge Jim Puttock eine vergiftete Pastete, die der Drache frisst, und besiegt ihn damit. Der Name des Jungen ist je nach Erzählung verschieden.",
+    "today": "In Lyminster erinnert man sich bis heute an die Sage; ein Grabstein in der Kirche soll dem Drachentöter gehören. Auch in anderen Orten in Sussex, etwa Lancing oder Shoreham, soll es Knucker Holes gegeben haben.",
+    "think_about_it": "Warum erzählt man sich Drachengeschichten gerade über tiefe Teiche?"
+   },
+   "en": {
+    "summary": "The knucker is a water dragon from Sussex in southern England. He is said to live in deep round pools called knucker holes.",
+    "origin_and_history": "The word goes back to the Old English »nicor«, »water monster«, which also appears in Beowulf. The best-known knucker hole is at Lyminster. It is about 9 metres deep, yet the legend says villagers tied together the six bell ropes of the church tower and still could not reach the bottom.",
+    "stories_and_traits": "The Lyminster dragon ate livestock and threatened the village. In one version a knight-errant defeats him and marries the king's daughter. In another the farm boy Jim Puttock bakes a poisoned pie that the dragon eats, and so he defeats him. The boy's name differs from telling to telling.",
+    "today": "In Lyminster the legend is remembered to this day; a gravestone in the church is said to belong to the dragon slayer. Other Sussex places such as Lancing or Shoreham are also said to have had knucker holes.",
+    "think_about_it": "Why do people tell dragon stories about deep pools?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Knucker"
+  ],
+  "korrekturen": "Entwurf bestätigt (Lyminster, bodenloser Teich); Lyminster-Sage verifiziert und um beide Fassungen (Ritter, Bauernjunge) ergänzt. Der Entwurf-Zusatz »lokale Überschwemmungen« ist nicht belegt und wurde weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie besiegt der Bauernjunge in einer Fassung den Knucker?",
+     "en": "How does the farm boy defeat the knucker in one version?"
+    },
+    "antworten": {
+     "de": [
+      "Mit einer vergifteten Pastete",
+      "Mit einem Schwert aus Silber",
+      "Mit Glockenläuten"
+     ],
+     "en": [
+      "With a poisoned pie",
+      "With a silver sword",
+      "By ringing bells"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was bedeutet das altenglische Wort »nicor«, von dem der Name stammt?",
+     "en": "What does the Old English word »nicor«, the source of the name, mean?"
+    },
+    "antworten": {
+     "de": [
+      "Wasserungeheuer",
+      "Feuerdrache",
+      "Berggeist"
+     ],
+     "en": [
+      "Water monster",
+      "Fire dragon",
+      "Mountain spirit"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Teich bei der Kirche soll etwas wohnen, das schon mal ein Pferd samt Wagen gefressen hat.",
+   "en": "They say something lives in the pond by the church that once ate a horse and cart."
+  },
+  "gruss": {
+   "de": "Wer weckt mich da? Ich habe Hunger!",
+   "en": "Who wakes me? I am hungry!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "n-cken-n-kk-fossegrim": {
+  "name": {
+   "de": "Näcken / Nøkk / Fossegrim",
+   "en": "Näcken / Nøkk / Fossegrim"
+  },
+  "hintergrund": {
+   "de": "Nordische Wassermusiker, die einem Geiger ihre Kunst beibringen. Nicht jeder überstand die Lehrstunde.",
+   "en": "Nordic water musicians who teach a fiddler their art. Not everyone survived the lesson."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Näcken, Nøkk und Fossegrim sind männliche Wassergeister aus Skandinavien. Sie spielen so verzaubernd Geige, dass Stühle und Tische tanzen.",
+    "origin_and_history": "Sie gehören zur Familie der Nixe und sind vor allem in Schweden, Norwegen, Dänemark, Finnland und Island bekannt. Der Fossegrim lebt in Wasserfällen. Die Namen unterscheiden sich je nach Land, die Geschichten ähneln sich.",
+    "stories_and_traits": "Meist zeigt sich der Geist als schlanker Mann, manchmal alt und bärtig, oder als schwarzes oder weißes Pferd. Wer seine Kunst lernen will, soll drei Donnerstagnächte nacheinander an einem Bach spielen; in der dritten erscheint er. Als Gabe nennt man je nach Erzählung ein schwarzes Tier, Tropfen Blut oder Schnaps. Ein Messer im Boden vor dem Baden schützt.",
+    "today": "Der Fossegrim wird noch heute gern als Sagengestalt erzählt. Er zeigt, wie sehr Menschen Musik als etwas Geheimnisvolles empfanden.",
+    "think_about_it": "Warum glaubten Menschen früher, ein Meister der Musik müsse seine Kunst von einem Geist gelernt haben?"
+   },
+   "en": {
+    "summary": "Näcken, Nøkk and Fossegrim are male water spirits from Scandinavia. They play the fiddle so enchantingly that chairs and tables dance.",
+    "origin_and_history": "They belong to the family of nixies and are best known in Sweden, Norway, Denmark, Finland and Iceland. The Fossegrim lives in waterfalls. The names differ from country to country, the stories are similar.",
+    "stories_and_traits": "Most often the spirit shows himself as a slim man, sometimes old and bearded, or as a black or white horse. Whoever wants to learn his art should play at a stream on three Thursday nights in a row; on the third he appears. Depending on the tale, offerings are a black animal, drops of blood or spirits. A knife stuck in the ground before swimming protects you.",
+    "today": "The Fossegrim is still told about as a legendary figure. He shows how mysterious people found music.",
+    "think_about_it": "Why did people once believe a master of music must have learned his art from a spirit?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/N%C3%B8kken"
+  ],
+  "korrekturen": "Entwurf: »payment came in sacrifice« unscharf; belegt sind Gaben wie ein schwarzes Tier, Blut oder Schnaps (je nach Erzählung); im Text so formuliert und kindgerecht gekürzt. Die Lehre bei Näcken/Fossegrim und die Drei-Donnerstags-Regel sind in der Quelle belegt. In der Hilfe-Bitte wird bewusst nur ein Fisch (aus der Spiel-Liste) verlangt, das ist kein Beleg aus der Quelle.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "An wie vielen Nächten hintereinander soll man am Bach Geige spielen, damit der Näcken erscheint?",
+     "en": "On how many nights in a row should you play the fiddle at the stream for Näcken to appear?"
+    },
+    "antworten": {
+     "de": [
+      "Drei Donnerstagnächte",
+      "Sieben Nächte",
+      "Eine Vollmondnacht"
+     ],
+     "en": [
+      "Three Thursday nights",
+      "Seven nights",
+      "One full-moon night"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wo lebt der norwegische Fossegrim?",
+     "en": "Where does the Norwegian Fossegrim live?"
+    },
+    "antworten": {
+     "de": [
+      "In Wasserfällen",
+      "In Bergwerken",
+      "In Wäldern"
+     ],
+     "en": [
+      "In waterfalls",
+      "In mines",
+      "In forests"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Wasserfall soll jemand Geige spielen, dass sogar die Bäume tanzen wollen.",
+   "en": "They say someone plays the fiddle by the waterfall so well that even the trees want to dance."
+  },
+  "gruss": {
+   "de": "Willst du lernen? Dann hör gut zu, denn ich zeige es nicht jedem.",
+   "en": "Do you want to learn? Then listen well, for I do not show it to everyone."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich bin leicht wie eine Feder, und doch kann selbst der stärkste Mann mich nicht lange halten. Was bin ich?",
+    "en": "I am light as a feather, yet even the strongest man cannot hold me for long. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Der Atem",
+     "Der Schatten",
+     "Der Staub"
+    ],
+    "en": [
+     "Breath",
+     "A shadow",
+     "Dust"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Wer Atem hat, kann auch Musik machen.",
+    "en": "Right. Whoever has breath can make music too."
+   },
+   "falsch": {
+    "de": "Nein. Denk an etwas, das Flötenspieler brauchen.",
+    "en": "No. Think of something flute players need."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "fisch",
+   "bitte": {
+    "de": "Ich habe heute noch nichts gegessen. Bring mir einen Fisch, dann spiele ich dir vor.",
+    "en": "I have eaten nothing today. Bring me a fish and I will play for you."
+   },
+   "dank": {
+    "de": "Danke dir! Hier, ein kleines Lied für dich.",
+    "en": "Thank you! Here, a little tune for you."
+   }
+  },
+  "gespraech": null
+ },
+ "vodyanoy-rusalka": {
+  "name": {
+   "de": "Wodjanoj / Rusalka",
+   "en": "Vodyanoy / Rusalka"
+  },
+  "hintergrund": {
+   "de": "Slawische Wassergeister: der Wodjanoj, ein Wassermann, und die Rusalka, ein Wassergeist in Mädchengestalt.",
+   "en": "Slavic water spirits: the vodyanoy, a water man, and the rusalka, a water spirit in the shape of a girl."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Wodjanoj ist ein männlicher Wassergeist, die Rusalka ein weiblicher Wassergeist der slawischen Volkserzählung. Beide leben in Flüssen, Seen und Teichen.",
+    "origin_and_history": "Der Name Rusalka kommt wohl vom lateinischen »Rosalia«, einem Wort für Pfingsten. Fachleute meinen, das Wesen sei älter als das Christentum. Im 19. Jahrhundert galt die Rusalka als Geist eines jungen Mädchens, das im Wasser gestorben war.",
+    "stories_and_traits": "Der Wodjanoj ist oft ein alter Mann mit Schuppen, Schlamm und grünem Bart und reitet auf einem Wels. Wütend bricht er Dämme und zerstört Mühlen; Fischer opferten ihm Butter. Rusalki haben lange, oft grüne Haare und locken Menschen in die Tiefe. In der Rusalka-Woche im Juni vor Pfingsten war Baden verboten.",
+    "today": "Antonín Dvořák machte aus der Rusalka 1901 eine Oper, aus dem Wassermann 1896 eine Tondichtung. Die Rusalka-Woche wurde in Russland, Belarus und der Ukraine bis in die 1930er-Jahre begangen.",
+    "think_about_it": "Warum war das Baden in der Rusalka-Woche besonders verboten?"
+   },
+   "en": {
+    "summary": "The vodyanoy is a male water spirit, the rusalka a female one, in Slavic folklore. Both live in rivers, lakes and ponds.",
+    "origin_and_history": "The name rusalka probably comes from the Latin »Rosalia«, a word for Pentecost. Experts think the being is older than Christianity. In the 19th century the rusalka was seen as the spirit of a young girl who died in the water.",
+    "stories_and_traits": "The vodyanoy is often an old man with scales, slime and a green beard, who rides a wels catfish. Angry, he breaks dams and wrecks mills; fishermen offered him butter. Rusalki have long, often green hair and lure people into the depths. During rusalka week in early June, around Pentecost, swimming was forbidden.",
+    "today": "In 1901 Antonín Dvořák made the rusalka into an opera, and in 1896 the water man into a tone poem. Rusalka week was kept in Russia, Belarus and Ukraine until the 1930s.",
+    "think_about_it": "Why was swimming especially forbidden in rusalka week?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Vodyanoy",
+   "https://en.wikipedia.org/wiki/Rusalka"
+  ],
+  "korrekturen": "Entwurf: »Rusalki feierte man in einer Frühlingswoche« ist ungenau: die Rusalka-Woche (um Pfingsten, Juni) war eine gefährliche Zeit mit Badeverbot und Vertreibungsritual. Dvořáks Rusalka: Uraufführung 1901. Die Sage vom Tod in Ehe/Schwangerschaft und die Kitzel-Details wurden kindgerecht weggelassen. Zwei Wesen in einem Eintrag, daher zusammengefasst.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Auf welchem Tier reitet der Wodjanoj?",
+     "en": "On which animal does the vodyanoy ride?"
+    },
+    "antworten": {
+     "de": [
+      "Auf einem Wels",
+      "Auf einem Hecht",
+      "Auf einem Otter"
+     ],
+     "en": [
+      "On a wels catfish",
+      "On a pike",
+      "On an otter"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was war in der Rusalka-Woche verboten?",
+     "en": "What was forbidden during rusalka week?"
+    },
+    "antworten": {
+     "de": [
+      "Das Baden",
+      "Das Singen",
+      "Das Fischen mit Netzen"
+     ],
+     "en": [
+      "Swimming",
+      "Singing",
+      "Fishing with nets"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Mühlteich soll ein alter Mann mit grünem Bart sitzen und eine Frau mit langem Haar singen.",
+   "en": "They say an old man with a green beard sits at the mill pond and a woman with long hair sings."
+  },
+  "gruss": {
+   "de": "Wer stört mein Wasser? Hier herrsche ich!",
+   "en": "Who disturbs my water? Here I rule!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "bukavac": {
+  "name": {
+   "de": "Bukavac",
+   "en": "Bukavac"
+  },
+  "hintergrund": {
+   "de": "Ein gehörntes Seeungeheuer aus dem Balkan, das nachts lärmend aus dem Wasser kommt.",
+   "en": "A horned lake monster of the Balkans that comes out of the water at night, making a racket."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Bukavac ist ein Wesen aus der slawischen Sagenwelt, das in Seen und Teichen wohnen soll. Man kennt den Glauben an ihn unter anderem aus Syrmien.",
+    "origin_and_history": "Der Name hängt mit dem serbischen Wort »buka« zusammen, das »Lärm« bedeutet. Er soll sich auf den Krach beziehen, den das Wesen nachts macht. Sehr viel mehr hält die gelesene Quelle zu seiner Herkunft nicht fest.",
+    "stories_and_traits": "Man stellte sich ihn als Ungeheuer mit sechs Beinen, knorrigen Hörnern und leuchtend blauen Augen vor. Nachts kommt er aus dem Wasser und macht großen Lärm. Er soll Menschen und Tiere anspringen und ihnen gefährlich werden.",
+    "today": "Der Bukavac ist heute vor allem aus Büchern über Fabelwesen und dem Balkan bekannt.",
+    "think_about_it": "Warum klingen Seen in der Nacht für Menschen so unheimlich?"
+   },
+   "en": {
+    "summary": "The Bukavac is a being from Slavic myth said to live in lakes and ponds. The belief in him is known, among other places, from Syrmia.",
+    "origin_and_history": "The name is tied to the Serbian word »buka«, meaning »noise«. It refers to the din the creature makes at night. The source I read records little more about his origin.",
+    "stories_and_traits": "He was pictured as a monster with six legs, gnarled horns and bright blue eyes. At night he comes out of the water and makes a great racket. He is said to leap on people and animals and endanger them.",
+    "today": "Today the Bukavac is mostly known from books about mythical beings and the Balkans.",
+    "think_about_it": "Why do lakes sound so eerie to people at night?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Bukavac"
+  ],
+  "korrekturen": "Entwurf: »horned lake monster of the Balkans« im Kern bestätigt (Syrmien, Hörner, Lärm). Ergänzt: sechs Beine, blaue Augen. Quellenlage dünn (eine kurze Wikipedia-Seite).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet das serbische Wort »buka«, von dem der Name kommt?",
+     "en": "What does the Serbian word »buka«, the source of the name, mean?"
+    },
+    "antworten": {
+     "de": [
+      "Lärm",
+      "See",
+      "Horn"
+     ],
+     "en": [
+      "Noise",
+      "Lake",
+      "Horn"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie viele Beine hat der Bukavac in der Beschreibung?",
+     "en": "How many legs does the Bukavac have in the description?"
+    },
+    "antworten": {
+     "de": [
+      "Sechs",
+      "Vier",
+      "Acht"
+     ],
+     "en": [
+      "Six",
+      "Four",
+      "Eight"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Nachts am See soll es lauter sein als am Tag, so laut, dass keiner sich traut hinauszugehen.",
+   "en": "They say the lake is louder at night than by day, so loud that no one dares go out."
+  },
+  "gruss": {
+   "de": "BUUUH! Wer wagt sich an meinen See?",
+   "en": "BOOO! Who dares come to my lake?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "tarasque": {
+  "name": {
+   "de": "Tarasque",
+   "en": "Tarasque"
+  },
+  "hintergrund": {
+   "de": "Ein Drachenwesen der Rhône in der Provence, nach der Legende von der heiligen Martha gebändigt.",
+   "en": "A dragon-like beast of the Rhône in Provence, tamed by Saint Martha according to legend."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Tarasque ist ein Fabelwesen aus der Provence in Frankreich. In der Legende lebte sie in der Rhône bei Tarascon und versenkte Boote.",
+    "origin_and_history": "Die »Goldene Legende« beschreibt sie mit Löwenkopf, Schildkrötenpanzer, sechs Klauenfüßen und Schlangenschwanz. Die Bewohner baten die heilige Martha um Hilfe. Sie besänftigte das Tier mit Weihwasser und einem Kreuz und band ihm ihren Gürtel um den Hals.",
+    "stories_and_traits": "Die Geschichte gehört zur christlichen Heiligenlegende: Der Glaube an die Kraft der heiligen Martha bändigt das Ungeheuer. Mittelalterliche Bilder zeigen Martha oft mit Weihwasser neben dem Tier. Die Legende ist ein altes Bild dafür, wie Menschen Angst vor einem gefährlichen Fluss bewältigten.",
+    "today": "In Tarascon feiert man das Tarasque-Fest, nach der Überlieferung seit 1474 durch René von Anjou. Heute findet es am letzten Juni-Wochenende statt. Die Figur steht auf einem Wagen und wird von den »Tarascaïres« gezogen. 2005 nahm die UNESCO sie in die Liste »Processional Giants and Dragons in Belgium and France« auf.",
+    "think_about_it": "Warum feiern Städte noch heute Feste für Ungeheuer aus alten Legenden?"
+   },
+   "en": {
+    "summary": "The Tarasque is a mythical beast from Provence in France. In the legend it lived in the Rhône near Tarascon and sank boats.",
+    "origin_and_history": "The »Golden Legend« describes it with a lion's head, a turtle's shell, six clawed feet and a serpent's tail. The townspeople asked Saint Martha for help. She calmed the beast with holy water and a cross and tied her girdle around its neck.",
+    "stories_and_traits": "The story belongs to the Christian legends of saints: faith in Saint Martha's power tames the monster. Medieval pictures often show Martha with holy water beside the beast. The legend is an old image of how people dealt with fear of a dangerous river.",
+    "today": "In Tarascon the Tarasque festival is celebrated, according to tradition since 1474 by René of Anjou. Today it takes place on the last weekend of June. The figure stands on a cart pulled by the »Tarascaïres«. In 2005 UNESCO included it in the listing »Processional Giants and Dragons in Belgium and France«.",
+    "think_about_it": "Why do towns still hold festivals for monsters from old legends?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Tarasque"
+  ],
+  "korrekturen": "Entwurf bestätigt. Präzisiert: Martha bändigt das Tier mit Weihwasser und Kreuz; dann tötet es die Bevölkerung (hier weggelassen). Die Tarasque ist ein Fabelwesen und keine Figur einer gelebten Religion; die heilige Martha ist eine Heilige der katholischen Tradition und wird respektvoll als Teil der Legende erwähnt. Begegnung bleibt legendary_duel. Nicht gelesen: Etymologie des Namens (laut Quelle unklar).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welchem Fluss lebte die Tarasque der Legende nach?",
+     "en": "In which river did the Tarasque live, according to the legend?"
+    },
+    "antworten": {
+     "de": [
+      "In der Rhône",
+      "In der Seine",
+      "In der Loire"
+     ],
+     "en": [
+      "In the Rhône",
+      "In the Seine",
+      "In the Loire"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wann findet das Tarasque-Fest heute statt?",
+     "en": "When does the Tarasque festival take place today?"
+    },
+    "antworten": {
+     "de": [
+      "Am letzten Juni-Wochenende",
+      "Zu Weihnachten",
+      "Im Januar"
+     ],
+     "en": [
+      "On the last weekend of June",
+      "At Christmas",
+      "In January"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Zu Pfingsten, heißt es, zieht in Tarascon ein Drache durch die Gassen, und niemand hat Angst.",
+   "en": "They say that at Pentecost a dragon walks through the lanes of Tarascon, and nobody is afraid."
+  },
+  "gruss": {
+   "de": "Grrrr! Die Rhône gehört mir!",
+   "en": "Grrrr! The Rhône is mine!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "xana": {
+  "name": {
+   "de": "Xana",
+   "en": "Xana"
+  },
+  "hintergrund": {
+   "de": "Eine schöne Quellfee aus Asturien, die an Quellen, Flüssen und in Höhlen wohnt und Schätze versprechen kann.",
+   "en": "A beautiful spring fairy from Asturias who lives at springs, rivers and in caves and can promise treasure."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Xana ist ein sehr schönes weibliches Wesen aus der Sagenwelt Asturiens in Nordspanien. Sie lebt an Quellen, Flüssen, Wasserfällen, in Wäldern mit reinem Wasser und in Höhlen.",
+    "origin_and_history": "Der Name kommt vielleicht vom lateinischen Namen der Göttin Diana, sicher ist das aber nicht. Die Geschichten über die Xanas lassen sich in vier Gruppen teilen: Xanas mit Kindern, verzauberte Xanas, Xanas mit Schätzen und böse Xanas.",
+    "stories_and_traits": "Xanas versprechen Reichtum und können »entzaubert« werden. Eine freundliche Xana schenkt Wanderern »Liebeswasser« oder belohnt würdige Menschen mit Gold und Silber. Ihr Gesang in Sommernächten gibt reinen Seelen Frieden. Es heißt, sie tauschen Menschenbabys gegen eigene Kinder, die Xaninos. Eine Mutter kann das Tauschkind entlarven, wenn sie Töpfe und Eierschalen ans Feuer stellt.",
+    "today": "Die Xana kommt heute in Romanen und in Erzählungen aus Asturien vor und steht für Quellen und geheimnisvolle Orte.",
+    "think_about_it": "Warum sollte man mit einer Quelle besonders achtsam umgehen, wenn eine Fee darin wohnt?"
+   },
+   "en": {
+    "summary": "The xana is a very beautiful female being from the legends of Asturias in northern Spain. She lives at springs, rivers and waterfalls, in forests with pure water and in caves.",
+    "origin_and_history": "The name may come from the Latin name of the goddess Diana, but this is not certain. Tales of the xanas fall into four groups: xanas with children, enchanted xanas, xanas with treasure, and malicious xanas.",
+    "stories_and_traits": "Xanas promise riches and can be »disenchanted«. A friendly xana gives travellers »love water« or rewards worthy people with gold and silver. Her singing on summer nights brings peace to pure souls. It is said they swap human babies for their own children, the xaninos. A mother can expose the changeling by setting pots and eggshells by the fire.",
+    "today": "The xana appears today in novels and tales from Asturias and stands for springs and mysterious places.",
+    "think_about_it": "Why would you treat a spring with special care if a fairy lives in it?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Xana"
+  ],
+  "korrekturen": "Entwurf: »goldener Kamm an der Quelle« und »Verlust des Zaubers, wenn ein Mensch eindringt« sind in der gelesenen Quelle nicht belegt und wurden weggelassen (der Kamm ist aus anderen Erzählungen bekannt, hier aber nicht geprüft). Belegt: Quellen, Höhlen, Schätze, Entzauberung, Gesang, Wechselbälger. Der Entwurf-Hinweis auf asturische Sammlungen wurde nicht geprüft.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welcher Region Spaniens kennt man die Xana?",
+     "en": "In which region of Spain is the xana known?"
+    },
+    "antworten": {
+     "de": [
+      "In Asturien",
+      "In Andalusien",
+      "In Katalonien"
+     ],
+     "en": [
+      "In Asturias",
+      "In Andalusia",
+      "In Catalonia"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie kann eine Mutter ein Tauschkind der Xana entlarven?",
+     "en": "How can a mother expose a xana's changeling?"
+    },
+    "antworten": {
+     "de": [
+      "Mit Töpfen und Eierschalen am Feuer",
+      "Mit Gold und Silber",
+      "Mit einem Lied am Wasser"
+     ],
+     "en": [
+      "With pots and eggshells by the fire",
+      "With gold and silver",
+      "With a song by the water"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wer in Asturien an einer klaren Quelle vorbeigeht, soll leise sein, denn jemand hört zu.",
+   "en": "Whoever passes a clear spring in Asturias should be quiet, for someone is listening."
+  },
+  "gruss": {
+   "de": "Pst, das Wasser ist rein. Hilfst du mir?",
+   "en": "Shh, the water is pure. Will you help me?"
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "blume",
+   "bitte": {
+    "de": "Ich möchte meine Quelle schmücken. Bring mir bitte eine Blume.",
+    "en": "I would like to decorate my spring. Please bring me a flower."
+   },
+   "dank": {
+    "de": "Wie schön! Die Quelle dankt dir. Nimm mein Wasser mit.",
+    "en": "How lovely! The spring thanks you. Take some of my water."
+   }
+  },
+  "gespraech": null
+ },
+ "aquane": {
+  "name": {
+   "de": "Aquane (Anguane)",
+   "en": "Aquane (Anguane)"
+  },
+  "hintergrund": {
+   "de": "Wasserfrauen der Dolomiten mit gespaltenen Füßen, die an Seen wohnen und Wanderern begegnen.",
+   "en": "Water women of the Dolomites with cloven feet who live at lakes and meet travellers."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Anguane (auch Aquane) sind Wasserwesen aus der ladinischen Sagenwelt in Norditalien. Sie gelten als Wassernymphen mit schönen Gesichtern.",
+    "origin_and_history": "Die Anguane gehören zur Volkserzählung der Ladiner, einem Bergvolk der Dolomiten. Sie sollen in oder an Seen gelebt haben. Der Name wird in der gelesenen Quelle nicht erklärt.",
+    "stories_and_traits": "Man stellte sie sich mit gespaltenen Füßen vor, ähnlich wie bei Hufen. Mütter trugen ihre Kinder in Körben auf dem Rücken. Wanderern konnten sie gefährlich werden, es heißt aber auch, dass sie Menschen halfen. Ob sie gut oder böse sind, hängt von der Erzählung ab.",
+    "today": "Die ladinischen Sagen wurden im 20. Jahrhundert vor allem von Karl Felix Wolff gesammelt. Heute kennt man sie als Teil der Märchen und Legenden der Dolomiten.",
+    "think_about_it": "Warum haben Wesen der Berge oft ein verstecktes Merkmal wie besondere Füße?"
+   },
+   "en": {
+    "summary": "The Anguane (also Aquane) are water beings from Ladin folklore in northern Italy. They count as water nymphs with beautiful faces.",
+    "origin_and_history": "The Anguane belong to the folklore of the Ladins, a mountain people of the Dolomites. They are said to have lived in or beside lakes. The source I read does not explain the name.",
+    "stories_and_traits": "They were pictured with cloven feet, like hooves. Mothers carried their children in baskets on their backs. They could be dangerous to travellers, but it is also said that they helped people. Whether they are good or bad depends on the tale.",
+    "today": "The Ladin legends were collected in the 20th century above all by Karl Felix Wolff. Today they are known as part of the fairy tales and legends of the Dolomites.",
+    "think_about_it": "Why do beings of the mountains often have a hidden mark such as special feet?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Anguane"
+  ],
+  "korrekturen": "Entwurf: »Enten- oder Gänsefüße«. In der gelesenen Quelle (englische Wikipedia »Anguane«) steht »gespaltene Füße«; Entenfüße sind nicht belegt und wurden gestrichen. Namensschreibung üblicher: Anguane (Aquane als Variante). Das Wort »Wolff 1913« stammt aus einer Suche, nicht aus der gelesenen Seite; im Text nur allgemein als »20. Jahrhundert« genannt. »Gutartig, wenn man sie nicht verrät« ist unbelegt und wurde zu »hängt von der Erzählung ab«. Die Beschreibung mit Brüsten wurde weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Zu welcher Volkserzählung gehören die Anguane?",
+     "en": "Which folklore do the Anguane belong to?"
+    },
+    "antworten": {
+     "de": [
+      "Der ladinischen in den Dolomiten",
+      "Der baskischen in den Pyrenäen",
+      "Der keltischen in Bretagne"
+     ],
+     "en": [
+      "Ladin folklore in the Dolomites",
+      "Basque folklore in the Pyrenees",
+      "Celtic folklore in Brittany"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was ist an den Füßen der Anguane besonders?",
+     "en": "What is special about the feet of the Anguane?"
+    },
+    "antworten": {
+     "de": [
+      "Sie sind gespalten wie Hufe",
+      "Sie sind aus Gold",
+      "Sie haben Flossen"
+     ],
+     "en": [
+      "They are cloven like hooves",
+      "They are made of gold",
+      "They have fins"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In den Dolomiten soll es am Bergsee Frauen geben, die man nur an ihren Füßen erkennt.",
+   "en": "In the Dolomites they say there are women at the mountain lake whom you can only recognise by their feet."
+  },
+  "gruss": {
+   "de": "Grüß dich, Wanderer. Keine Angst, setz dich an mein Ufer.",
+   "en": "Greetings, wanderer. Do not be afraid, sit down at my shore."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "kraeuter",
+   "bitte": {
+    "de": "Meine Kinder sind erkältet. Bring mir bitte Heilkräuter vom Berg.",
+    "en": "My children have colds. Please bring me healing herbs from the mountain."
+   },
+   "dank": {
+    "de": "Danke! Der Berg vergisst deine Hilfe nicht.",
+    "en": "Thank you! The mountain will not forget your help."
+   }
+  },
+  "gespraech": null
+ },
+ "afanc": {
+  "name": {
+   "de": "Afanc",
+   "en": "Afanc"
+  },
+  "hintergrund": {
+   "de": "Ein Seeungeheuer aus Wales, krokodil- oder biberähnlich, das nur aus dem Wasser gezogen besiegt werden kann.",
+   "en": "A lake monster from Wales, crocodile- or beaver-like, that can only be beaten once dragged out of the water."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Afanc ist ein Seeungeheuer aus der walisischen Sagenwelt. Er wird als krokodil-, biber- oder zwergenähnlich beschrieben.",
+    "origin_and_history": "Das mittelwalisische Wort »avanc« heißt heute auf Walisisch »Biber«. Der Name Llyn yr Afanc, ein Teich am Fluss Conwy bei Betws-y-coed, erinnert an ihn. Die Geschichte vom »Addanc« steht in der Erzählung »Peredur« im Mabinogion.",
+    "stories_and_traits": "Im 18. Jahrhundert erzählte Iolo Morganwg, die Ochsen von Hu Gadarn hätten den Afanc aus dem See Llyn Llion gezogen; an Land sei er machtlos. In »Peredur« bekommt der Held von einer Jungfrau einen Stein, der das unsichtbare Tier sichtbar macht, und besiegt es. Iolo Morganwg erzählt auch, das Wüten des Afanc habe eine große Flut ausgelöst.",
+    "today": "Der Afanc ist heute vor allem in Büchern über walisische Mythen bekannt. Mehrere Seen in Wales tragen mit ihm verbundene Namen.",
+    "think_about_it": "Warum sind Ungeheuer, die Fluten verursachen, in so vielen Kulturen zu finden?"
+   },
+   "en": {
+    "summary": "The afanc is a lake monster from Welsh mythology. He is described as crocodile-, beaver- or dwarf-like.",
+    "origin_and_history": "The Middle Welsh word »avanc« now means »beaver« in Welsh. The name Llyn yr Afanc, a pool on the River Conwy near Betws-y-coed, recalls him. The tale of the »addanc« is in the story »Peredur« in the Mabinogion.",
+    "stories_and_traits": "In the 18th century Iolo Morganwg told that the oxen of Hu Gadarn dragged the afanc out of Llyn Llion; on land he is powerless. In »Peredur« the hero receives a stone from a maiden that makes the invisible creature visible, and defeats it. Iolo Morganwg also tells that the afanc's thrashing caused a great flood.",
+    "today": "Today the afanc is mostly known from books about Welsh myths. Several lakes in Wales have names linked to him.",
+    "think_about_it": "Why are monsters that cause floods found in so many cultures?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Afanc"
+  ],
+  "korrekturen": "Entwurf bestätigt (Ochsen, See, Flutmotiv). Präzisiert: die Ochsenversion und das Flutmotiv stammen von Iolo Morganwg (18. Jh., als Quelle umstritten); die ältere Quelle ist »Peredur« im Mabinogion. Die Quelle merkt an, dass einige Angaben unbelegt sind. »Krokodil/Biber« ist belegt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet das walisische Wort »afanc« heute?",
+     "en": "What does the Welsh word »afanc« mean today?"
+    },
+    "antworten": {
+     "de": [
+      "Biber",
+      "Drache",
+      "Hecht"
+     ],
+     "en": [
+      "Beaver",
+      "Dragon",
+      "Pike"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wer zog den Afanc in einer Fassung aus dem See Llyn Llion?",
+     "en": "Who dragged the afanc out of Llyn Llion in one version?"
+    },
+    "antworten": {
+     "de": [
+      "Die Ochsen des Hu Gadarn",
+      "Ein Rudel Wölfe",
+      "Zwei Ritter mit Seilen"
+     ],
+     "en": [
+      "The oxen of Hu Gadarn",
+      "A pack of wolves",
+      "Two knights with ropes"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Bergsee soll etwas sitzen, das so schwer ist, dass nur ein Gespann Ochsen es herausziehen kann.",
+   "en": "They say something sits in the mountain lake that is so heavy only a team of oxen can pull it out."
+  },
+  "gruss": {
+   "de": "Wer stört mich im See? Zieh mich nicht ans Ufer!",
+   "en": "Who disturbs me in the lake? Do not pull me to the shore!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "nuggle": {
+  "name": {
+   "de": "Nuggle",
+   "en": "Nuggle"
+  },
+  "hintergrund": {
+   "de": "Ein Wasserpferd von den Shetlandinseln, das Reiter ins Wasser lockt, mehr Schalk als Gefahr.",
+   "en": "A water horse from the Shetland Islands that lures riders into the water, more prankster than peril."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Nuggle ist ein Wasserpferd aus der Sagenwelt der Shetlandinseln. Er heißt manchmal auch Shoopiltee.",
+    "origin_and_history": "Er lebt in Flüssen, Bächen, kleinen Seen und an Wassermühlen. Er zeigt sich meist abends oder nachts und nie als Mensch, immer als Pferd.",
+    "stories_and_traits": "Er sieht aus wie ein hübsches Shetlandpony mit bläulichgrauem bis weißem Fell. Sein Schwanz ist wie ein Rad, und er versucht, ihn zwischen den Hinterbeinen zu verstecken. Er tut zahm und lockt Vorbeikommende zum Aufsteigen, dann rennt er ins tiefe Wasser. Anders als der Each-uisge ist er eher ein Schelm und nicht sehr mutig.",
+    "today": "Der Nuggle ist heute vor allem in Sagenbüchern über Schottland zu finden. Er zeigt, dass es viele Geschichten über Wasserpferde gibt.",
+    "think_about_it": "Wie unterscheidet sich ein Streiche spielender Geist von einem gefährlichen?"
+   },
+   "en": {
+    "summary": "The nuggle is a water horse from the folklore of the Shetland Islands. He is sometimes also called shoopiltee.",
+    "origin_and_history": "He lives in rivers, streams, small lochs and by watermills. He shows himself mostly at dusk or at night and never as a human, always as a horse.",
+    "stories_and_traits": "He looks like a handsome Shetland pony with a bluish-grey to white coat. His tail is like a wheel, and he tries to hide it between his hind legs. He pretends to be tame and lures passers-by to mount, then dashes into deep water. Unlike the each-uisge he is more of a prankster and not very brave.",
+    "today": "The nuggle is mostly found today in books of Scottish legends. He shows that there are many stories about water horses.",
+    "think_about_it": "How does a prank-playing spirit differ from a dangerous one?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Nuggle"
+  ],
+  "korrekturen": "Entwurf: »harmlos an Land« ist in der Quelle nicht belegt; belegt: er tut zahm, lockt Reiter ins tiefe Wasser, ist aber eher Schelm als Mörder. Stattdessen im Text: »nicht sehr mutig«. Nur Finns (magische Wesen) können ihn ungestraft reiten.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was ist am Schwanz des Nuggle besonders?",
+     "en": "What is special about the nuggle's tail?"
+    },
+    "antworten": {
+     "de": [
+      "Er ist wie ein Rad",
+      "Er ist aus Gold",
+      "Er ist besonders lang"
+     ],
+     "en": [
+      "It is like a wheel",
+      "It is made of gold",
+      "It is especially long"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "In welcher Gestalt erscheint der Nuggle?",
+     "en": "In which shape does the nuggle appear?"
+    },
+    "antworten": {
+     "de": [
+      "Immer als Pferd",
+      "Als Mann und als Pferd",
+      "Als Fisch"
+     ],
+     "en": [
+      "Always as a horse",
+      "As a man and as a horse",
+      "As a fish"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Mühlbach soll ein Pony stehen, das niemand reiten will.",
+   "en": "They say a pony stands by the mill stream that nobody wants to ride."
+  },
+  "gruss": {
+   "de": "Hihi! Ein Rätsel für dich, Reiter!",
+   "en": "Hee hee! A riddle for you, rider!"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich laufe, doch ich habe keine Beine. Ich habe ein Bett, doch ich schlafe nie. Was bin ich?",
+    "en": "I run, but I have no legs. I have a bed, but I never sleep. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Fluss",
+     "Ein Hund",
+     "Ein Zug"
+    ],
+    "en": [
+     "A river",
+     "A dog",
+     "A train"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, ein Fluss! Das ist mein Zuhause.",
+    "en": "Yes, a river! That is my home."
+   },
+   "falsch": {
+    "de": "Nein, hihi. Denk an meinen Bach.",
+    "en": "No, hee hee. Think of my stream."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "vodn-k": {
+  "name": {
+   "de": "Vodník",
+   "en": "Vodník"
+  },
+  "hintergrund": {
+   "de": "Ein grüner Wassermann aus Tschechien, der in Töpfen die Seelen Ertrunkener hält.",
+   "en": "A green water man from Czechia who keeps the souls of the drowned in pots."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Vodník ist ein Wassergeist aus Tschechien und der Slowakei. Er lebt in Flüssen und Teichen und gilt als Herr des Wassers.",
+    "origin_and_history": "Er gehört zur slawischen Volkserzählung und ist mit dem russischen Wodjanoj verwandt. Der Dichter Karel Jaromír Erben schrieb ein Gedicht über ihn, das Dvořák 1896 als Tondichtung vertonte.",
+    "stories_and_traits": "Er wird oft als grüner Mann beschrieben, mit grünem Haar und tropfendem Mantel, dessen linker Zipfel immer nass ist. Unter Wasser hat er Kristallpaläste und bewahrt die Seelen der Ertrunkenen in Töpfen. Als Händler lockt er Menschen mit bunten Bändern. Freigelassene Seelen können in den Himmel steigen.",
+    "today": "Miloš Urbans Roman »Hastrman« (2001) erzählt vom Leben eines alten Vodník und wurde 2018 verfilmt. »Hastrman« ist ein eingedeutschter Name für ihn.",
+    "think_about_it": "Warum sollten Seelen in Töpfen eine gute Geschichte für Kinder am Teich sein?"
+   },
+   "en": {
+    "summary": "The vodník is a water spirit from Czechia and Slovakia. He lives in rivers and ponds and counts as lord of the water.",
+    "origin_and_history": "He belongs to Slavic folklore and is related to the Russian vodyanoy. The poet Karel Jaromír Erben wrote a poem about him, which Dvořák set as a tone poem in 1896.",
+    "stories_and_traits": "He is often described as a green man, with green hair and a dripping coat whose left tip is always wet. Under water he has crystal palaces and keeps the souls of the drowned in pots. As a peddler he lures people with coloured ribbons. Freed souls can rise to heaven.",
+    "today": "Miloš Urban's novel »Hastrman« (2001) tells of the life of an aging vodník and was filmed in 2018. »Hastrman« is a Germanised name for him.",
+    "think_about_it": "Why would souls in pots make a good story for children at a pond?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Vodn%C3%ADk"
+  ],
+  "korrekturen": "Entwurf: »Seelen unter umgedrehten Töpfen« – die Quelle nennt nur Töpfe; »umgedreht« wurde weggelassen. »Beliebte Figur in Kinderbüchern« ist grob richtig (Erben, Urban, Film), als Aussage präzisiert. Der Mantelzipfel ist belegt; die im Quellentext erwähnte fehlende Daumenspitze wurde nicht übernommen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wo bewahrt der Vodník die Seelen der Ertrunkenen auf?",
+     "en": "Where does the vodník keep the souls of the drowned?"
+    },
+    "antworten": {
+     "de": [
+      "In Töpfen",
+      "In Flaschen",
+      "In Muscheln"
+     ],
+     "en": [
+      "In pots",
+      "In bottles",
+      "In shells"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Woran erkennt man den Vodník, wenn er als Mensch auftritt?",
+     "en": "How can you recognise the vodník when he appears as a human?"
+    },
+    "antworten": {
+     "de": [
+      "Sein linker Mantelzipfel ist nass",
+      "Er hat einen roten Hut",
+      "Er hat drei Finger"
+     ],
+     "en": [
+      "His left coat tip is wet",
+      "He wears a red hat",
+      "He has three fingers"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Beim Einkaufen am Markt soll manchmal ein Mann mit nassem Mantel stehen, dem die Händler gern etwas verkaufen.",
+   "en": "They say at the market sometimes stands a man with a wet coat whom the merchants are happy to sell to."
+  },
+  "gruss": {
+   "de": "Ich bin der Herr dieses Teichs. Wer hier schwimmt, fragt mich!",
+   "en": "I am lord of this pond. Whoever swims here asks me!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "utopiec": {
+  "name": {
+   "de": "Utopiec",
+   "en": "Utopiec"
+  },
+  "hintergrund": {
+   "de": "Der Geist eines Ertrunkenen aus Polen, der im Wasser bleibt und Menschen hineinziehen soll.",
+   "en": "The spirit of a drowned person from Poland who stays in the water and is said to pull people in."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Utopiec (auch Topielec) ist ein Wassergeist aus der polnischen Volkserzählung. Er ist der Geist eines Menschen, der im Wasser gestorben ist.",
+    "origin_and_history": "Er gehört zu den slawischen Wassergeistern und wird manchmal mit dem Vodník gleichgesetzt. Die gelesene Quelle schreibt wenig über seine Herkunft; er bleibt in dem Gewässer, in dem der Mensch starb.",
+    "stories_and_traits": "Es heißt, er ziehe Menschen in Sümpfe und Seen und gefährde Tiere, die zu nah an stilles Wasser kommen. Die weibliche Form heißt Topielica. Wie er aussieht, verrät die Quelle nicht. Die Geschichten warnten davor, allein am Wasser zu sein.",
+    "today": "Der Topielica begegnet man im Roman »Chłopi« von Reymont und in einem polnischen Comic. In Minecraft heißt die Zombie-Art »Drowned« auf Polnisch Utopiec.",
+    "think_about_it": "Warum sollte man nicht allein schwimmen gehen?"
+   },
+   "en": {
+    "summary": "The utopiec (also topielec) is a water spirit from Polish folklore. He is the spirit of a person who died in the water.",
+    "origin_and_history": "He belongs to the Slavic water spirits and is sometimes equated with the vodník. The source I read says little about his origin; he stays in the water where the person died.",
+    "stories_and_traits": "It is said he pulls people into swamps and lakes and endangers animals that come too near still water. The female form is called topielica. The source does not say what he looks like. The tales warned against being alone by the water.",
+    "today": "The topielica appears in Reymont's novel »Chłopi« and in a Polish comic. In Minecraft the mob »Drowned« is called Utopiec in Polish.",
+    "think_about_it": "Why should you not go swimming alone?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Topielec"
+  ],
+  "korrekturen": "Entwurf im Kern bestätigt. Quelle dünn (eine kurze Wikipedia-Seite, ohne Beschreibung des Aussehens); Aussehen daher nicht beschrieben. »Warnt vor dem Alleinschwimmen« ist Deutung, im Text als »warnten davor« formuliert. Minecraft-Name nur als Erwähnung (Spiel, nicht die Figur).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wessen Geist ist der Utopiec der Überlieferung nach?",
+     "en": "Whose spirit is the utopiec, according to tradition?"
+    },
+    "antworten": {
+     "de": [
+      "Eines Menschen, der im Wasser gestorben ist",
+      "Eines Fischers, der zu viel fing",
+      "Eines Müllers"
+     ],
+     "en": [
+      "A person who died in the water",
+      "A fisherman who caught too much",
+      "A miller"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie heißt die weibliche Form?",
+     "en": "What is the female form called?"
+    },
+    "antworten": {
+     "de": [
+      "Topielica",
+      "Rusalka",
+      "Xana"
+     ],
+     "en": [
+      "Topielica",
+      "Rusalka",
+      "Xana"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im polnischen Dorf soll man am Teich nicht allein stehen, sonst hört man jemanden nach einem rufen.",
+   "en": "In the Polish village they say you should not stand alone by the pond, or you will hear someone calling you."
+  },
+  "gruss": {
+   "de": "Bleib doch, bleib bei mir am Wasser …",
+   "en": "Stay, stay with me by the water ..."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ }
+}

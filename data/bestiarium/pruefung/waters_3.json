@@ -1,0 +1,1682 @@
+{
+ "kim-quy": {
+  "name": {
+   "de": "Kim Quy",
+   "en": "Kim Quy"
+  },
+  "hintergrund": {
+   "de": "Die Goldene Schildkröte, die dem Herrscher eine Kralle schenkte und am Hoàn-Kiếm-See ein Zauberschwert zurückholte.",
+   "en": "The Golden Turtle who gave a ruler a claw and took back a magic sword at Hoàn Kiếm Lake."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Kim Quy, die Goldene Schildkröte, ist ein göttliches Wesen in mehreren vietnamesischen Legenden. Sie hilft Herrschern, fordert aber auch zurück, was ihr gehört.",
+    "origin_and_history": "In der Sage um den Herrscher An Dương Vương schenkte Kim Quy ihm eine ihrer goldenen Krallen. Sie diente als Auslöser einer Zauberarmbrust, die mit einem Schuss 300 Feinde töten konnte. Später kam es zu einer List, der Auslöser wurde ausgetauscht, und die Waffe verlor ihre Kraft.",
+    "stories_and_traits": "In der zweiten Legende führte Lê Lợi den Aufstand von Lam Sơn gegen die chinesische Ming-Dynastie an. Der Drachenkönig hatte ihm das Zauberschwert Thuận Thiên geliehen. Nach dem Sieg tauchte Kim Quy aus dem See auf, Lê Lợi gab das Schwert zurück, und die Schildkröte verschwand im Wasser.",
+    "today": "Der See in Hanoi heißt seitdem Hoàn Kiếm, »See des zurückgegebenen Schwertes«. Auf einer Insel steht der Schildkrötenturm zur Erinnerung. Im See lebte lange eine große Schildkröte, die letzte starb um 2016.",
+    "think_about_it": "Warum erzählt eine Stadt bis heute die Geschichte eines Schwertes, das zurückgegeben wurde?"
+   },
+   "en": {
+    "summary": "Kim Quy, also called the Golden Turtle, is a godlike being in several Vietnamese legends. She helps rulers, but she also takes back what belongs to her.",
+    "origin_and_history": "In the legend of the ruler An Dương Vương, Kim Quy gave him one of her golden claws. It served as the trigger of a magic crossbow that could kill 300 enemies with one shot. Later a trick was played, the trigger was swapped, and the weapon lost its power.",
+    "stories_and_traits": "In the second legend, Lê Lợi led the Lam Sơn uprising against the Chinese Ming dynasty. The Dragon King had lent him the magic sword Thuận Thiên. After the victory, Kim Quy rose from the lake, Lê Lợi returned the sword, and the turtle vanished into the water.",
+    "today": "Since then the lake in Hanoi has been called Hoàn Kiếm, the Lake of the Returned Sword. A Turtle Tower on an island recalls the story. A large turtle lived in the lake for a long time; the last one died around 2016.",
+    "think_about_it": "Why does a city still tell the story of a sword that was given back?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Kim_Quy"
+  ],
+  "korrekturen": "Der Entwurf nannte, Kim Quy habe beim Bau einer Zitadelle geholfen. Die gelesene Quelle erwähnt keine Zitadelle, sondern die Kralle für die Zauberarmbrust; das wurde ersetzt. Der Name des Sees und das zurückgegebene Schwert sind belegt. Die Herkunft der Gestalt wird in der Quelle nicht erklärt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was schenkte Kim Quy dem Herrscher An Dương Vương?",
+     "en": "What did Kim Quy give the ruler An Dương Vương?"
+    },
+    "antworten": {
+     "de": [
+      "Eine goldene Kralle als Auslöser einer Zauberarmbrust",
+      "Ein goldenes Schwert",
+      "Einen Schild aus Perlmutt"
+     ],
+     "en": [
+      "A golden claw as the trigger of a magic crossbow",
+      "A golden sword",
+      "A shield of mother-of-pearl"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Warum heißt der See in Hanoi »See des zurückgegebenen Schwertes«?",
+     "en": "Why is the lake in Hanoi called the Lake of the Returned Sword?"
+    },
+    "antworten": {
+     "de": [
+      "Lê Lợi gab das Zauberschwert dort an die Schildkröte zurück",
+      "Ein Fischer verlor dort sein Schwert",
+      "Dort wurde das Schwert geschmiedet"
+     ],
+     "en": [
+      "Lê Lợi gave the magic sword back to the turtle there",
+      "A fisherman lost his sword there",
+      "The sword was forged there"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am See in der Hauptstadt soll einmal ein Schwert zurückgegeben worden sein.",
+   "en": "They say a sword was once given back at the lake in the capital."
+  },
+  "gruss": {
+   "de": "Ich bin Kim Quy. Was geliehen ist, kehrt zurück, so wie das Schwert in den See.",
+   "en": "I am Kim Quy. What is borrowed comes home again, like the sword to the lake."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich bin eine Hüterin der Geschichte vom Hoàn-Kiếm-See in Hanoi. Hier lebte nach der Legende die Goldene Schildkröte, Kim Quy.",
+     "en": "I am a keeper of the story of Hoàn Kiếm Lake in Hanoi. According to the legend, the Golden Turtle, Kim Quy, lived here."
+    },
+    {
+     "de": "Sie gab einem Herrscher eine Kralle für seine Armbrust, und sie holte das Zauberschwert des Königs Lê Lợi zurück zum Drachenkönig.",
+     "en": "She gave a ruler a claw for his crossbow, and she took King Lê Lợi's magic sword back to the Dragon King."
+    },
+    {
+     "de": "Darum heißt der See der See des zurückgegebenen Schwertes. Aber nun frage ich dich.",
+     "en": "That is why the lake is called the Lake of the Returned Sword. But now let me ask you."
+    }
+   ],
+   "dank": {
+    "de": "Danke fürs Zuhören. Die Geschichte lebt weiter, wenn man sie erzählt.",
+    "en": "Thank you for listening. The story lives on when it is told."
+   }
+  }
+ },
+ "ma-da": {
+  "name": {
+   "de": "Ma da",
+   "en": "Ma da"
+  },
+  "hintergrund": {
+   "de": "Geist eines Ertrunkenen aus vietnamesischen Erzählungen, der in Flüssen und Seen lauert und andere ins Wasser zieht.",
+   "en": "Ghost of a drowned person from Vietnamese tales who lurks in rivers and lakes and pulls others under."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ma da ist in Vietnam der Geist eines Menschen, der im Wasser ums Leben kam. Er gilt als eines der bekanntesten Gespenster des Landes.",
+    "origin_and_history": "Ma da gehört zur vietnamesischen Geisterwelt, in der Seelen ohne ein Begräbnis ruhelos umherirren. Als Ma da lauert der Geist in Seen und Flüssen.",
+    "stories_and_traits": "Man stellt sich den Ma da als aufgedunsene Leiche mit Haaren aus Wasserpflanzen vor. Es heißt, er könne nur wiedergeboren werden, wenn ein anderer Mensch seinen Platz einnimmt, und deshalb versuche er, ahnungslose Schwimmer unter Wasser zu ziehen.",
+    "today": "Kinder an Flüssen lernen, sich vor dem Ma da zu fürchten. Wahrscheinlich sollen die Geschichten vor gefährlichen Strömungen warnen, denn Badeunfälle sind in Vietnam häufig. Ein Film von 2024 erzählt die Sage neu.",
+    "think_about_it": "Warum erzählen Menschen Kindern Geistergeschichten, um sie vor echten Gefahren zu schützen?"
+   },
+   "en": {
+    "summary": "Ma da is the ghost of a person who lost their life in the water, in Vietnamese belief. It is one of the best-known ghosts of the country.",
+    "origin_and_history": "Ma da belongs to Vietnam's world of ghosts, where souls without a proper burial are said to wander restlessly. As a ma da, the spirit lurks in lakes and rivers.",
+    "stories_and_traits": "People picture the ma da as a bloated corpse with hair made of water weeds. It is said to be reborn only if another person takes its place, so it tries to pull unsuspecting swimmers under.",
+    "today": "Children by rivers learn to fear the ma da. The stories were probably meant to warn about dangerous currents, since swimming accidents are common in Vietnam. A 2024 film retells the legend.",
+    "think_about_it": "Why do people tell children ghost stories to protect them from real dangers?"
+   }
+  },
+  "quellen": [
+   "https://thesmartlocal.com/vietnam/vietnamese-ghosts-demons/",
+   "https://en.wikipedia.org/wiki/Ghost_in_Vietnam"
+  ],
+  "korrekturen": "Der Entwurf nannte den Ma da einen engen Verwandten des chinesischen Shuigui; das ließ sich in den gelesenen Quellen nicht belegen und entfiel. Die Quellen sind eine populäre Übersicht und die Wikipedia-Seite zu Geistern in Vietnam (ohne eigenen Abschnitt zum Ma da), keine volkskundliche Fachquelle. Begegnung bleibt duel, da es ein Volksgeist ist und keine Figur einer Religion.",
+  "fsk": 12,
+  "fsk_grund": "Ertrunkener Geist, der Menschen ins Wasser zieht; nur angedeutet, keine Details.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wann kann ein Ma da der Sage nach wiedergeboren werden?",
+     "en": "According to the legend, when can a ma da be reborn?"
+    },
+    "antworten": {
+     "de": [
+      "Wenn ein anderer Mensch seinen Platz einnimmt",
+      "Wenn es einmal im Jahr regnet",
+      "Wenn es drei Nächte unter dem Mond schwimmt"
+     ],
+     "en": [
+      "When another person takes its place",
+      "When it rains once a year",
+      "When it swims three nights under the moon"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie stellt man sich den Ma da vor?",
+     "en": "How do people picture the ma da?"
+    },
+    "antworten": {
+     "de": [
+      "Aufgedunsen, mit Haaren aus Wasserpflanzen",
+      "Mit glänzenden Fischschuppen und Flossen",
+      "Als Wolke aus Nebel ohne Gesicht"
+     ],
+     "en": [
+      "Bloated, with hair made of water weeds",
+      "With shiny fish scales and fins",
+      "As a cloud of mist without a face"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Fluss wird gewarnt: Schwimm nie allein, sonst holt dich etwas aus dem Wasser.",
+   "en": "At the river they warn: never swim alone, or something will take you from the water."
+  },
+  "gruss": {
+   "de": "Das Wasser ist kalt und ich bin es auch. Komm näher, wenn du dich traust.",
+   "en": "The water is cold, and so am I. Come closer if you dare."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "bang-fai-phaya-nak": {
+  "name": {
+   "de": "Bang Fai Phaya Nak",
+   "en": "Bang Fai Phaya Nak"
+  },
+  "hintergrund": {
+   "de": "Rötliche Feuerkugeln, die am Mekong aus dem Wasser steigen und nach dem Glauben der Menschen von der Nāga-Schlange kommen.",
+   "en": "Reddish fireballs rising from the Mekong, which locals say come from the naga serpent."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Bang Fai Phaya Nak sind rötliche Lichtkugeln, die am Mekong in Thailand und Laos aus dem Wasser steigen. Der Name heißt etwa »Feuerkugeln des Nāga-Königs«.",
+    "origin_and_history": "Jedes Jahr werden die Kugeln auf etwa 250 Kilometern des Mekong gemeldet, vor allem rund um die Stadt Phon Phisai. Bis in die Mitte der 1980er Jahre nannte man sie »Geisterlichter«. Dann benannte ein örtlicher Rat sie offiziell nach der Schlange Phaya Nak.",
+    "stories_and_traits": "Die Menschen vor Ort erklären die Lichter mit dem Phaya Nak, einer riesigen Schlange (Nāga), die im Mekong lebt. Besonders oft gemeldet werden sie um Wan Ok Phansa, das Ende der buddhistischen Fastenzeit, im Oktober. Die Kugeln steigen bis einige hundert Meter hoch.",
+    "today": "Das Phayanak-Fest lockt jedes Jahr viele Besucher an. Forscher haben Erklärungen geprüft: Leuchtspur oder Signalpistolen vom anderen Ufer, Sumpfgas oder Plasmakugeln. Keine ist sicher bewiesen, und die Streitfrage bleibt offen.",
+    "think_about_it": "Muss ein Wunder unerklärlich sein, damit man sich darüber freuen kann?"
+   },
+   "en": {
+    "summary": "Bang Fai Phaya Nak are reddish balls of light that rise from the Mekong River in Thailand and Laos. The name means roughly \"fireballs of the naga king\".",
+    "origin_and_history": "Every year the balls are reported along about 250 kilometres of the Mekong, mostly around the town of Phon Phisai. Until the mid-1980s they were called \"ghost lights\". Then a local council officially renamed them after the serpent Phaya Nak.",
+    "stories_and_traits": "Local people explain the lights with the Phaya Nak, a giant serpent (naga) said to live in the Mekong. They are reported most often around Wan Ok Phansa, the end of the Buddhist rains retreat, in October. The balls rise up to a few hundred metres.",
+    "today": "The Phayanak Festival draws many visitors each year. Researchers have tested explanations: tracer rounds or flare guns from the far bank, marsh gas, or plasma balls. None is proven for certain, and the question stays open.",
+    "think_about_it": "Does a wonder have to be unexplained for you to enjoy it?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Naga_fireball"
+  ],
+  "korrekturen": "Die Einbindung ins Ende der buddhistischen Fastenzeit ist belegt (Wan Ok Phansa, meist Oktober). Der Entwurf nannte Erklärungen nur allgemein (»von natürlichem Gas bis menschengemacht«); belegt sind Leuchtspur/Signalpistolen, Sumpfgas (von Skeptikern als unwahrscheinlich gesehen) und Plasmakugeln. Die ältere Bezeichnung »Geisterlichter« bis Mitte der 1980er wurde ergänzt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wem schreiben die Menschen vor Ort die Lichter zu?",
+     "en": "Whom do local people credit for the lights?"
+    },
+    "antworten": {
+     "de": [
+      "Dem Phaya Nak, einer riesigen Schlange im Mekong",
+      "Einem Fischer mit Laternen",
+      "Dem Mond, der sich im Wasser spiegelt"
+     ],
+     "en": [
+      "The Phaya Nak, a giant serpent in the Mekong",
+      "A fisherman with lanterns",
+      "The moon reflected in the water"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie nannte man die Lichter bis Mitte der 1980er Jahre?",
+     "en": "What were the lights called until the mid-1980s?"
+    },
+    "antworten": {
+     "de": [
+      "Geisterlichter",
+      "Drachenfeuer",
+      "Sternschnuppen"
+     ],
+     "en": [
+      "Ghost lights",
+      "Dragon fire",
+      "Shooting stars"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am großen Fluss steigen in manchen Nächten rote Lichter aus dem Wasser, und niemand weiß, woher sie kommen.",
+   "en": "On some nights by the great river, red lights rise from the water and nobody knows where they come from."
+  },
+  "gruss": {
+   "de": "Pssst! Ich glimme nur, wenn alle ruhig sind. Hast du ein Licht für mich?",
+   "en": "Psst! I only glow when everyone is quiet. Do you have a light for me?"
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "kerze",
+   "bitte": {
+    "de": "Zünde am Ufer eine Kerze an, damit die Nacht über dem Fluss nicht ganz dunkel bleibt.",
+    "en": "Light a candle on the bank so the night over the river is not completely dark."
+   },
+   "dank": {
+    "de": "Danke! Dein Licht tanzt auf dem Wasser, fast wie meines.",
+    "en": "Thank you! Your light dances on the water, almost like mine."
+   }
+  },
+  "gespraech": null
+ },
+ "taniwha": {
+  "name": {
+   "de": "Taniwha",
+   "en": "Taniwha"
+  },
+  "hintergrund": {
+   "de": "Mächtige Wesen der Māori in tiefen Flusspools, Höhlen und im Meer, die einen Stamm schützen oder Reisende gefährden können.",
+   "en": "Powerful beings of Māori tradition in deep river pools, caves and the sea, who can guard a tribe or endanger travellers."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Taniwha sind große übernatürliche Wesen in der Māori-Überlieferung. Sie leben in tiefen Flusspools, dunklen Höhlen oder im Meer, besonders dort, wo die Strömung gefährlich ist.",
+    "origin_and_history": "Viele Taniwha gehören zu bestimmten Stämmen, manche kamen mit den Ahnenkanus nach Aotearoa. Vom Meer heißt es, sie erschienen oft als Wale oder große Haie. Im Landesinneren können sie wie Geckos oder Tuatara aussehen, oder wie ein treibender Baumstamm.",
+    "stories_and_traits": "Wer sie achtete, wurde gewarnt, wenn Feinde nahten, und manchmal vor dem Ertrinken gerettet. Als Opfergabe brachte man grüne Zweige oder die ersten Früchte der Ernte. Für Fremde, die das Tapu nicht kannten, konnten Taniwha gefährlich sein. In manchen Geschichten besiegen Menschen einen Taniwha; manche Geschichten erzählen auch von Taniwha, die Häfen und Seen geformt haben.",
+    "today": "Taniwha sind in Aotearoa Neuseeland bis heute wichtig. 2002 erreichte der Stamm Ngāti Naho, dass eine Straße bei Meremere verlegt wurde, um einen Taniwha zu schützen. Manche sehen Taniwha heute auch als Hinweis auf Naturgefahren an bestimmten Orten.",
+    "think_about_it": "Was kann es bedeuten, wenn Menschen einem Ort zuliebe eine Straße verlegen?"
+   },
+   "en": {
+    "summary": "Taniwha are large supernatural beings in Māori tradition. They live in deep river pools, dark caves or the sea, especially where the current is dangerous.",
+    "origin_and_history": "Many taniwha belong to particular tribes, and some arrived on the ancestral canoes to Aotearoa. At sea they often appear as whales or big sharks. Inland they can look like geckos or tuatara, or like a floating log.",
+    "stories_and_traits": "People who respected them were warned when enemies drew near and were sometimes saved from drowning. Offerings were green twigs or the first fruits of the harvest. For outsiders who did not know the tapu, taniwha could be dangerous. In some stories humans defeat a taniwha; other stories say taniwha shaped harbours and lakes.",
+    "today": "Taniwha still matter in Aotearoa New Zealand. In 2002 the tribe Ngāti Naho won a rerouting of a road near Meremere to protect a taniwha. Some people today also read taniwha as a sign of natural hazards in certain places.",
+    "think_about_it": "What can it mean when people move a road out of respect for a place?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Taniwha"
+  ],
+  "korrekturen": "Nur Wikipedia gelesen, keine von Māori verfasste oder gemeinschaftlich gehaltene Quelle; Geschichten unterscheiden sich je nach Stamm, manches ist tapu und wird hier bewusst nicht erzählt. Der Entwurf blieb im Kern richtig (Fluss, Meer, Höhlen, Beschützer oder Gefahr); ergänzt wurden Gestalten, Opfergaben und das Beispiel Meremere 2002. Die Wikipedia-Seite erwähnt keinen Streit um die Waikato-Schnellstraße. Der Begriff kann auch einen Häuptling bezeichnen. | Hauptsitzung: Rätsel ersetzt, weil es in der Region doppelt vorkam.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie können Taniwha im Landesinneren aussehen?",
+     "en": "How can taniwha look inland?"
+    },
+    "antworten": {
+     "de": [
+      "Wie Geckos, Tuatara oder ein treibender Baumstamm",
+      "Wie große Hirsche",
+      "Wie weiße Schwäne"
+     ],
+     "en": [
+      "Like geckos, tuatara or a floating log",
+      "Like large deer",
+      "Like white swans"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was erreichte der Stamm Ngāti Naho im Jahr 2002?",
+     "en": "What did the tribe Ngāti Naho achieve in 2002?"
+    },
+    "antworten": {
+     "de": [
+      "Eine Straße bei Meremere wurde verlegt, um einen Taniwha zu schützen",
+      "Eine Brücke wurde nach einem Taniwha benannt",
+      "Ein Taniwha wurde im Museum ausgestellt"
+     ],
+     "en": [
+      "A road near Meremere was rerouted to protect a taniwha",
+      "A bridge was named after a taniwha",
+      "A taniwha was put on show in a museum"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im tiefen Pool am Fluss soll etwas wohnen, das den Weg kennt und die Reisenden prüft.",
+   "en": "They say something lives in the deep pool by the river that knows the way and tests travellers."
+  },
+  "gruss": {
+   "de": "Ich wache über diesen Ort. Zeig mir, ob du ihn achtest.",
+   "en": "I watch over this place. Show me whether you respect it."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was wird kleiner, je öfter man es wäscht?",
+    "en": "What gets smaller the more you wash it?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Stück Seife",
+     "Ein Hemd",
+     "Ein Stein"
+    ],
+    "en": [
+     "A bar of soap",
+     "A shirt",
+     "A stone"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, die Seife. Du denkst klar, du darfst weiter.",
+    "en": "Yes, soap. You think clearly, so you may pass."
+   },
+   "falsch": {
+    "de": "Nein. Denk an etwas, das beim Händewaschen schäumt.",
+    "en": "No. Think of something that foams when you wash your hands."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "kraeuter",
+   "bitte": {
+    "de": "Bring mir einen grünen Zweig, wie es die Menschen früher taten, damit ich sehe, dass du diesen Ort achtest.",
+    "en": "Bring me a green twig, as people did long ago, so I can see you respect this place."
+   },
+   "dank": {
+    "de": "Gut. Wer das Wasser achtet, dem tue ich nichts.",
+    "en": "Good. I do no harm to those who respect the water."
+   }
+  },
+  "gespraech": null
+ },
+ "rainbow-serpent": {
+  "name": {
+   "de": "Regenbogenschlange",
+   "en": "Rainbow Serpent"
+  },
+  "hintergrund": {
+   "de": "Mächtiges Wesen vieler Aboriginal-Völker Australiens, verbunden mit Schöpfung, Wasserlöchern und Regen.",
+   "en": "Powerful being of many Aboriginal nations of Australia, linked to creation, waterholes and rain."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Regenbogenschlange ist ein Wesen der Schöpfung in Kunst und Glauben vieler Aboriginal-Völker. Sie hat bei jedem Volk andere Namen und Geschichten.",
+    "origin_and_history": "Verbreitete Namen sind zum Beispiel Yurlunggur (Yolngu), Wagyl (Noongar), Ngalyod (Kunwinjku) und Goorialla (Lardil). Nicht jede Version ist eine Schlange, und nicht jede hat mit einem Regenbogen zu tun. Fast immer geht es aber um Wasser und Regen.",
+    "stories_and_traits": "In den Geschichten der Traumzeit steigt sie aus dem Boden und formt Hügel, Schluchten und Flusstäler in einem leeren Land. Sie lebt in tiefen Wasserlöchern, die auch in der Trockenzeit nicht versiegen. Ein Regenbogen am Himmel gilt als ihr Weg von einem Wasserloch zum nächsten. Wird sie zornig, schickt sie Gewitter und Stürme.",
+    "today": "Aboriginal-Künstlerinnen und -Künstler malen die Regenbogenschlange bis heute. Der Name taucht auch in Büchern und bei einem Festival in Victoria auf. Manche Teile der Überlieferung sind heilig und nur für bestimmte Menschen bestimmt. Hier werden sie nicht erzählt.",
+    "think_about_it": "Warum sind manche Geschichten nur für bestimmte Menschen gedacht, und wie zeigt man Respekt davor?"
+   },
+   "en": {
+    "summary": "The Rainbow Serpent is a creator being in the art and belief of many Aboriginal nations. Each nation has its own names and stories.",
+    "origin_and_history": "Known names include Yurlunggur (Yolngu), Wagyl (Noongar), Ngalyod (Kunwinjku) and Goorialla (Lardil). Not every version is a snake, and not every version has to do with a rainbow. Almost always, though, it is about water and rain.",
+    "stories_and_traits": "In Dreaming stories it rises from the ground and shapes hills, gorges and river valleys in an empty land. It lives in deep waterholes that do not dry up even in the dry season. A rainbow in the sky is seen as its path from one waterhole to the next. When it grows angry, it sends thunderstorms and storms.",
+    "today": "Aboriginal artists still paint the Rainbow Serpent today. The name also turns up in books and at a festival in Victoria. Some parts of the tradition are sacred and meant only for certain people. They are not told here.",
+    "think_about_it": "Why are some stories meant only for certain people, and how do you show respect for that?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Rainbow_Serpent"
+  ],
+  "korrekturen": "Nur Wikipedia gelesen (englisch, ca. 100.000 Zeichen); keine von Aboriginal-Gemeinschaften verfasste Quelle. Der Entwurf stimmt im Kern (viele Namen, Wasser, Regen, Landschaft). Ergänzt: Nicht jede Version ist eine Schlange oder hat einen Regenbogen. Heilige oder eingeschränkte Inhalte (Rituale) wurden weggelassen. Das Gespräch führt eine Älteste, nicht das Wesen selbst.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wo lebt die Regenbogenschlange der Überlieferung nach?",
+     "en": "Where does the Rainbow Serpent live, according to the tradition?"
+    },
+    "antworten": {
+     "de": [
+      "In tiefen Wasserlöchern, die nicht versiegen",
+      "In hohen Bergspitzen",
+      "In trockenen Höhlen in der Wüste"
+     ],
+     "en": [
+      "In deep waterholes that do not dry up",
+      "On high mountain peaks",
+      "In dry caves in the desert"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie heißt die Regenbogenschlange bei den Noongar?",
+     "en": "What is the Rainbow Serpent called among the Noongar?"
+    },
+    "antworten": {
+     "de": [
+      "Wagyl",
+      "Ngalyod",
+      "Goorialla"
+     ],
+     "en": [
+      "Wagyl",
+      "Ngalyod",
+      "Goorialla"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wo das Wasserloch nie versiegt, soll etwas Altes wohnen, das die Täler geformt hat.",
+   "en": "They say where the waterhole never runs dry, something ancient lives that shaped the valleys."
+  },
+  "gruss": {
+   "de": "Ich bin eine Älteste und spreche mit Respekt von der Regenbogenschlange.",
+   "en": "I am an Elder and I speak with respect about the Rainbow Serpent."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich bin eine Älteste und spreche mit Respekt von der Regenbogenschlange. Jedes Volk hat eigene Namen und Geschichten für sie.",
+     "en": "I am an Elder and I speak with respect about the Rainbow Serpent. Each nation has its own names and stories for her."
+    },
+    {
+     "de": "Sie gilt als Schöpferin, die das Land formte, und als Hüterin des Wassers in den tiefen Wasserlöchern.",
+     "en": "She is known as a creator who shaped the land and as keeper of the water in the deep waterholes."
+    },
+    {
+     "de": "Manche Geschichten gehören nur bestimmten Menschen. Die erzähle ich dir nicht, aber ich frage dich etwas.",
+     "en": "Some stories belong only to certain people. I will not tell you those, but I will ask you something."
+    }
+   ],
+   "dank": {
+    "de": "Danke, dass du zugehört hast. Achte das Wasser und das Land.",
+    "en": "Thank you for listening. Respect the water and the land."
+   }
+  }
+ },
+ "mo-o": {
+  "name": {
+   "de": "Moʻo",
+   "en": "Moʻo"
+  },
+  "hintergrund": {
+   "de": "Gestaltwandelnde, echsenartige Geister Hawaiis, die Teiche und Fischteiche bewachen; manche werden als Göttinnen verehrt.",
+   "en": "Shape-shifting, lizard-like spirits of Hawaii that guard pools and fishponds; some are revered as goddesses."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Moʻo sind gestaltwandelnde, echsenartige Geister in der hawaiianischen Überlieferung. Viele wurden als ʻaumakua, als Schutzgeister einer Familie, verehrt.",
+    "origin_and_history": "Ein Moʻo kann als riesige Echse, als winziger Gecko oder als Mensch erscheinen. Die meisten gelten als weiblich. Es heißt, sie beherrschen Wetter und Wasser und seien Wesen von Land und Wasser zugleich.",
+    "stories_and_traits": "Viele hawaiianische Fischteiche galten als Wohnort eines Moʻo. Hauwahine bewacht das Kawainui-Moor, und Kihawahine soll bei Mokuhinia und am Violet Lake wohnen. Wenn ein Moʻo stirbt, wird sein versteinerter Körper zu einem Teil der Landschaft. Einige Moʻo sind auch Gegenspielerinnen der Göttin Hiʻiaka, der Schwester der Vulkangöttin Pele.",
+    "today": "Moʻo gehören zur lebendigen hawaiianischen Kultur. Manche Geschichten gelten als Teil einer religiösen Überlieferung. Auch in Spielen und Filmen tauchen Echsenwesen auf, die davon inspiriert sein könnten.",
+    "think_about_it": "Was verbindet den Respekt vor einem Moʻo mit dem Schutz von Süßwasserquellen?"
+   },
+   "en": {
+    "summary": "Moʻo are shape-shifting, lizard-like spirits in Hawaiian tradition. Many were honoured as ʻaumakua, family guardian spirits.",
+    "origin_and_history": "A moʻo can appear as a huge lizard, a tiny gecko or a human. Most are thought to be female. They are said to control weather and water and to belong to land and water alike.",
+    "stories_and_traits": "Many Hawaiian fishponds were thought to be home to a moʻo. Hauwahine guards Kawainui Marsh, and Kihawahine is said to live at Mokuhinia and Violet Lake. When a moʻo dies, its petrified body becomes part of the landscape. Some moʻo also oppose the goddess Hiʻiaka, sister of the volcano goddess Pele.",
+    "today": "Moʻo are part of living Hawaiian culture. Some stories are part of religious tradition. Lizard creatures that may be inspired by them also turn up in games and films.",
+    "think_about_it": "What links respect for a moʻo with protecting sources of fresh water?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Mo%CA%BBo"
+  ],
+  "korrekturen": "Nur Wikipedia gelesen, keine hawaiianisch verfasste Quelle. Der Entwurf stimmt im Kern (Echsenwesen, Wächter von Teichen, manche als Göttinnen verehrt). Ergänzt wurden die ʻaumakua-Verehrung, die Gestalten und die Beispiele Hauwahine/Kihawahine. Gewalt gegen Menschen (z. B. Kikipua) wurde weggelassen. Die Begegnung bleibt riddle wie vorgegeben. | Hauptsitzung: Rätsel ersetzt, weil es in der Region doppelt vorkam.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Als was wurde ein Moʻo in Hawaii oft verehrt?",
+     "en": "As what was a moʻo often revered in Hawaii?"
+    },
+    "antworten": {
+     "de": [
+      "Als ʻaumakua, Schutzgeist der Familie",
+      "Als Wettergott",
+      "Als Priester"
+     ],
+     "en": [
+      "Als ʻaumakua, Schutzgeist der Familie",
+      "Als Wettergott",
+      "Als Priester"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "In welchen Gestalten kann ein Moʻo erscheinen?",
+     "en": "In what forms can a moʻo appear?"
+    },
+    "antworten": {
+     "de": [
+      "Als riesige Echse, winziger Gecko oder Mensch",
+      "Als Adler, Wolke oder Wal",
+      "Als Baum, Stein oder Flamme"
+     ],
+     "en": [
+      "As a huge lizard, tiny gecko or human",
+      "As an eagle, cloud or whale",
+      "As a tree, stone or flame"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am stillen Fischteich soll eine große Echse wohnen, die jeden fragt, bevor er Wasser holt.",
+   "en": "They say a great lizard lives at the still fishpond and asks everyone before they fetch water."
+  },
+  "gruss": {
+   "de": "Still, kleiner Gast. Dieser Teich gehört mir. Beantworte mir erst eine Frage.",
+   "en": "Quiet, little guest. This pond is mine. First answer one question."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Man sieht mich nicht, und doch bewege ich die Bäume. Was bin ich?",
+    "en": "You cannot see me, yet I move the trees. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Der Wind",
+     "Der Schatten",
+     "Die Sonne"
+    ],
+    "en": [
+     "The wind",
+     "The shadow",
+     "The sun"
+    ]
+   },
+   "geloest": {
+    "de": "Der Wind, ja. Du kennst die Welt gut.",
+    "en": "The wind, yes. You know the world well."
+   },
+   "falsch": {
+    "de": "Nein. Denk an etwas, das Wellen über das Wasser treibt.",
+    "en": "No. Think of what drives waves across the water."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "mami-wata": {
+  "name": {
+   "de": "Mami Wata",
+   "en": "Mami Wata"
+  },
+  "hintergrund": {
+   "de": "Wassergeist und Göttin in vielen Teilen Afrikas, oft als Frau mit Fischschwanz oder Schlange gezeigt; steht für Reichtum und Schönheit.",
+   "en": "Water spirit and goddess in many parts of Africa, often shown as a woman with a fish tail or snake; linked to wealth and beauty."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Mami Wata ist ein Wassergeist, eine Meerjungfrau und Göttin in der Überlieferung West-, Zentral-, Ost- und Südafrikas. Ihr Name kommt von den englischen Wörtern für »Mutter« und »Wasser«, die in Kreolsprachen wie Krio benutzt werden.",
+    "origin_and_history": "Forschende sehen ihre Wurzeln in Begegnungen zwischen Europäern und Westafrikanern ab dem 15. Jahrhundert, bei denen Bilder europäischer Meerjungfrauen eine Rolle spielten. Später wurde sie Teil afrikanischer Götterwelten. In den 1880er Jahren wurde in Hamburg ein Farbdruck der Schlangenbeschwörerin Nala Damajanti gedruckt. Das Bild ist in vielen Gegenden zum Bild der Mami Wata geworden.",
+    "stories_and_traits": "Sie steht für Reichtum, Fruchtbarkeit, Heilung, Weisheit und Schönheit. Man sagt, sie beherrsche Flüsse und Meere und könne ihre Gestalt wechseln. Wer einen Pakt mit ihr schließt, bekommt Reichtum, aber nicht ohne einen Preis. Auf ihren Schreinen liegen oft Spiegel, denn sie soll eitel sein.",
+    "today": "Mami Wata wird in Teilen Afrikas und in der Karibik und Südamerika bis heute verehrt. Dort gibt es verwandte Wassergeister wie Lasirèn. In manchen christlichen und muslimischen Gemeinschaften wird sie dagegen abgelehnt.",
+    "think_about_it": "Warum ist ein Bild aus Europa in Afrika zum Gesicht einer Wassergöttin geworden?"
+   },
+   "en": {
+    "summary": "Mami Wata is a mermaid, water spirit and goddess in the folklore of West, Central, East and Southern Africa. Her name comes from the English words for \"mother\" and \"water\", used in creole languages such as Krio.",
+    "origin_and_history": "Scholars trace her roots to encounters between Europeans and West Africans from the 15th century on, in which pictures of European mermaids played a part. Later she became part of African pantheons. In the 1880s a colour print of the snake charmer Nala Damajanti was printed in Hamburg. In many places that picture has become the image of Mami Wata.",
+    "stories_and_traits": "She stands for wealth, fertility, healing, wisdom and beauty. She is said to rule rivers and seas and to change shape. Whoever makes a pact with her gets wealth, but not without a price. Mirrors are often left at her shrines because she is said to be vain.",
+    "today": "Mami Wata is still honoured in parts of Africa and in the Caribbean and South America, where related water spirits such as Lasirèn exist. Some Christian and Muslim communities, on the other hand, reject her.",
+    "think_about_it": "Why did a picture from Europe become the face of an African water goddess?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Mami_Wata"
+  ],
+  "korrekturen": "Der Entwurf nannte sie »pan-west- und zentralafrikanisch«; laut Quelle gibt es sie auch in Ost- und Südafrika. Die Verbindung zu Vodun ist in der gelesenen Quelle nicht belegt und entfiel; belegt sind Lasirèn und verwandte Geister in der Diaspora. Der Entwurf-Satz »ertränken und verzaubern« wurde entschärft und durch den Pakt mit Preis ersetzt. Sie wird heute noch verehrt, daher bleibt die Begegnung talk und das Gespräch führt eine Anhängerin.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welches Bild wurde in vielen Gegenden zum Bild der Mami Wata?",
+     "en": "Which picture became the image of Mami Wata in many places?"
+    },
+    "antworten": {
+     "de": [
+      "Ein Farbdruck einer Schlangenbeschwörerin, in Hamburg gedruckt",
+      "Ein Gemälde einer Königin",
+      "Eine Zeichnung eines Fischers"
+     ],
+     "en": [
+      "A colour print of a snake charmer, printed in Hamburg",
+      "A painting of a queen",
+      "A drawing of a fisherman"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was legt man oft auf die Schreine der Mami Wata, weil sie eitel sein soll?",
+     "en": "What is often left at Mami Wata's shrines because she is said to be vain?"
+    },
+    "antworten": {
+     "de": [
+      "Spiegel",
+      "Steine",
+      "Federn"
+     ],
+     "en": [
+      "Mirrors",
+      "Stones",
+      "Feathers"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Flussufer liegen manchmal Spiegel, als hätte jemand etwas Schönes im Wasser begrüßt.",
+   "en": "Sometimes mirrors lie on the riverbank, as if someone were greeting something beautiful in the water."
+  },
+  "gruss": {
+   "de": "Ich bin Mami Wata, Mutter des Wassers. Zeig mir, dass du das Wasser achtest.",
+   "en": "I am Mami Wata, mother of the water. Show me you respect the water."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich bin eine Anhängerin der Mami Wata. Für uns ist sie die Mutter des Wassers, die Reichtum, Heilung und Schönheit bringen kann.",
+     "en": "I am a follower of Mami Wata. To us she is the mother of the water, who can bring wealth, healing and beauty."
+    },
+    {
+     "de": "Man sagt, sie liebt Spiegel und schöne Dinge. Wer mit ihr einen Pakt schließt, bekommt Glück, aber nicht ohne Preis.",
+     "en": "It is said she loves mirrors and beautiful things. Whoever makes a pact with her gets luck, but not without a price."
+    },
+    {
+     "de": "Ihr Bild kennen viele Menschen auf der Welt. Nun frage ich dich etwas.",
+     "en": "Many people around the world know her image. Now let me ask you something."
+    }
+   ],
+   "dank": {
+    "de": "Danke, dass du zuhörst. Achte das Wasser, es gibt und es nimmt.",
+    "en": "Thank you for listening. Respect the water: it gives and it takes."
+   }
+  }
+ },
+ "nommo": {
+  "name": {
+   "de": "Nommo",
+   "en": "Nommo"
+  },
+  "hintergrund": {
+   "de": "Ahnengeister der Dogon in Mali; nach ihrer Überlieferung die ersten Wesen, die der Himmelsgott Amma erschuf, mit dem Wasser verbunden.",
+   "en": "Ancestral spirits of the Dogon in Mali; in their tradition the first beings made by the sky god Amma, linked to water."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Nommo (auch Nummo) sind Urahnengeister in der Religion und Weltentstehungsgeschichte der Dogon in Mali. Man beschreibt sie meist als Wesen, die an Land und im Wasser leben, ähnlich wie Fische.",
+    "origin_and_history": "Nach der Dogon-Überlieferung war Nommo das erste Lebewesen, das der Himmelsgott Amma schuf. Es teilte sich in vier Zwillingspaare. Als ein Zwilling gegen die Weltordnung aufbegehrte, opferte Amma einen anderen. Aus dessen Körperteilen entstanden die Binu-Schreine im Land der Dogon.",
+    "stories_and_traits": "Nommo braucht Wasser, und sein Körper nährte der Überlieferung nach die Menschen. Er gilt auch als Ursprung des ersten Hogon, des geistlichen Oberhaupts. Berichte der französischen Forscher Marcel Griaule und Germaine Dieterlen aus den 1940er Jahren erzählen, die Nommo seien von einem Stern bei Sirius gekommen.",
+    "today": "Diese Sirius-Geschichte ist umstritten. Der Forscher Walter van Beek fand keine Belege für altes Dogon-Wissen über Sirius und meinte, die Fragen der Forscher hätten die Geschichten mit geformt. Für die Dogon bleibt Nommo ein Teil ihrer lebendigen Überlieferung.",
+    "think_about_it": "Wie kann man eine Geschichte erforschen, ohne sie durch die eigenen Fragen zu verändern?"
+   },
+   "en": {
+    "summary": "Nommo (also Nummo) are primordial ancestral spirits in the religion and creation story of the Dogon of Mali. They are usually described as beings that live on land and in water, a little like fish.",
+    "origin_and_history": "In Dogon tradition Nommo was the first living creature made by the sky god Amma. It split into four pairs of twins. When one twin rebelled against the order of the world, Amma sacrificed another. From its body parts came the Binu shrines across Dogon country.",
+    "stories_and_traits": "Nommo needs water, and according to the tradition its body fed humankind. It is also seen as the origin of the first Hogon, the spiritual leader. Accounts by the French researchers Marcel Griaule and Germaine Dieterlen from the 1940s say the Nommo came from a star near Sirius.",
+    "today": "That Sirius story is disputed. The researcher Walter van Beek found no evidence of older Dogon knowledge about Sirius and argued that the researchers' questions helped shape the stories. For the Dogon, Nommo remains part of a living tradition.",
+    "think_about_it": "How can you study a story without changing it through your own questions?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Nommo"
+  ],
+  "korrekturen": "Die Eintragsnotizen (Sirius-Streit, van Beek, Griaule und Dieterlen) wurden mit der Wikipedia-Seite zu Nommo abgeglichen und stimmen. Die weiteren im Entwurf genannten Quellen (Sirius Mystery, HRAF, Chandra) wurden nicht erneut gelesen und daher nicht übernommen. Die Sirius-Geschichte steht nur als umstrittene Forscheraussage. Dogon-Religion lebt heute, deshalb bleibt es ein Gespräch mit einer Hüterin der Tradition.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer erschuf laut der Dogon-Überlieferung das erste Nommo?",
+     "en": "Who created the first Nommo, according to Dogon tradition?"
+    },
+    "antworten": {
+     "de": [
+      "Der Himmelsgott Amma",
+      "Der Flussgott Niger",
+      "Die Sonnenmutter Yasigi"
+     ],
+     "en": [
+      "The sky god Amma",
+      "The river god Niger",
+      "The sun mother Yasigi"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "In wie viele Zwillingspaare teilte sich das erste Nommo?",
+     "en": "Into how many pairs of twins did the first Nommo split?"
+    },
+    "antworten": {
+     "de": [
+      "Vier",
+      "Zwei",
+      "Sieben"
+     ],
+     "en": [
+      "Four",
+      "Two",
+      "Seven"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In Mali erzählt man von Wesen aus dem Wasser, die schon da waren, als die Welt noch jung war.",
+   "en": "In Mali they tell of beings of the water who were already there when the world was young."
+  },
+  "gruss": {
+   "de": "Ich spreche als Hüterin der Dogon-Überlieferung von den Nommo, den ersten Wesen des Wassers.",
+   "en": "I speak as a keeper of Dogon tradition about the Nommo, the first beings of the water."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich bin eine Hüterin der Dogon-Überlieferung. Die Nommo sind unsere Urahnen, die ersten Wesen, die der Himmelsgott Amma erschuf.",
+     "en": "I am a keeper of Dogon tradition. The Nommo are our primordial ancestors, the first beings that the sky god Amma made."
+    },
+    {
+     "de": "Das erste Nommo teilte sich in vier Zwillingspaare. Es braucht das Wasser, und sein Körper nährt die Menschen.",
+     "en": "The first Nommo split into four pairs of twins. It needs the water, and its body feeds the people."
+    },
+    {
+     "de": "Fremde Forscher haben viele Dinge dazu erzählt, über die man streitet. Nun frage ich dich etwas.",
+     "en": "Outside researchers have said many things about it that people argue about. Now let me ask you something."
+    }
+   ],
+   "dank": {
+    "de": "Danke fürs Zuhören. Achte das Wasser, es ist das Leben.",
+    "en": "Thank you for listening. Respect the water; it is life."
+   }
+  }
+ },
+ "mokele-mbembe": {
+  "name": {
+   "de": "Mokele-mbembe",
+   "en": "Mokele-mbembe"
+  },
+  "hintergrund": {
+   "de": "Geheimnisvolles Wassertier aus dem Kongobecken; wird oft wie ein Dinosaurier mit langem Hals gezeichnet, ohne dass es Beweise gibt.",
+   "en": "Mysterious water creature of the Congo Basin; often drawn like a long-necked dinosaur, though there is no proof it exists."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Mokele-mbembe ist ein Wesen, das in den Flüssen und Sümpfen des Kongobeckens leben soll, vor allem in der Republik Kongo. Es kommt in Erzählungen verschiedener Bantu-Völker vor.",
+    "origin_and_history": "Die Berichte unterscheiden sich stark. Man nennt es ein Reptil, einen Geist oder einen überlebenden Dinosaurier. Der deutsche Offizier Ludwig von Stein hielt 1913 Erzählungen der Einheimischen fest. In den 1980er Jahren suchten Henry Powell und Roy Mackal nach dem Tier und prägten das heutige Bild.",
+    "stories_and_traits": "Beschrieben wird ein Tier wie halb Elefant, halb Drache, mit langem Hals, Schwanz und krallenbewehrten Füßen. Gefunden wurde nie etwas. Ein Foto erwies sich wohl als treibender Baumstamm, und Angehörige der Biaka nannten in einer BBC-Dokumentation 2001 ein Nashorn als Vorbild.",
+    "today": "Die meisten Fachleute glauben nicht an ein Dinosaurier-Tier. Am häufigsten wird das Spitzmaulnashorn als Ursprung vermutet. Eine dänische Expedition fand 2018 kein Tier, aber eine neue Art grüner Algen.",
+    "think_about_it": "Warum sind Geschichten von verborgenen Tieren so beliebt, auch wenn niemand Beweise findet?"
+   },
+   "en": {
+    "summary": "Mokele-mbembe is a creature said to live in the rivers and swamps of the Congo Basin, mainly in the Republic of the Congo. It appears in stories of several Bantu peoples.",
+    "origin_and_history": "The reports differ a lot. It is called a reptile, a spirit or a surviving dinosaur. The German officer Ludwig von Stein recorded local accounts in 1913. In the 1980s Henry Powell and Roy Mackal searched for the animal and shaped today's image of it.",
+    "stories_and_traits": "It is described as half elephant, half dragon, with a long neck, a tail and clawed feet. Nothing was ever found. One photo was probably a floating log, and in a 2001 BBC documentary Biaka people named a rhinoceros as the model.",
+    "today": "Most experts do not believe in a dinosaur. The most common suggestion for its origin is the black rhinoceros. A Danish expedition in 2018 found no animal, but did find a new species of green algae.",
+    "think_about_it": "Why are stories of hidden animals so popular, even when nobody finds proof?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Mokele-mbembe"
+  ],
+  "korrekturen": "Der Entwurf nannte die Namensbedeutung »der, der den Fluss anhält«; die gelesene Quelle erklärt den Namen nicht, daher entfiel das. Auch die Gegend »Likouala« steht nicht in der Quelle (belegt: Republik Kongo, Kongobecken). Belegt sind Von Stein 1913, Powell und Mackal, die dänische Expedition 2018 und das Nashorn als wahrscheinlichster Ursprung. Dinosaurier-Vorstellung stammt laut Entwurf und Quelle eher aus westlicher Spekulation.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was gilt als wahrscheinlichster Ursprung der Geschichte?",
+     "en": "What is seen as the most likely origin of the story?"
+    },
+    "antworten": {
+     "de": [
+      "Das Spitzmaulnashorn",
+      "Ein ausgestorbener Dinosaurier",
+      "Ein Flusspferd mit Flügeln"
+     ],
+     "en": [
+      "The black rhinoceros",
+      "A surviving dinosaur",
+      "A hippo with wings"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was fand die dänische Expedition 2018?",
+     "en": "What did the Danish expedition find in 2018?"
+    },
+    "antworten": {
+     "de": [
+      "Kein Tier, aber eine neue Art grüner Algen",
+      "Riesige Fußspuren",
+      "Einen versteinerten Schädel"
+     ],
+     "en": [
+      "No animal, but a new species of green algae",
+      "Giant footprints",
+      "A fossilised skull"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im großen Fluss soll etwas Riesiges leben, das noch niemand deutlich gesehen hat.",
+   "en": "They say something huge lives in the great river that nobody has seen clearly."
+  },
+  "gruss": {
+   "de": "Platsch! Ich bin groß und schüchtern. Löse mein Rätsel, dann zeige ich mich.",
+   "en": "Splash! I am big and shy. Solve my riddle and I will show myself."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was hat einen Hals, aber keinen Kopf?",
+    "en": "What has a neck but no head?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Flasche",
+     "Ein Fluss",
+     "Ein Stein"
+    ],
+    "en": [
+     "A bottle",
+     "A river",
+     "A stone"
+    ]
+   },
+   "geloest": {
+    "de": "Eine Flasche, genau! Mein Hals ist länger, aber das Rätsel ist gelöst.",
+    "en": "A bottle, exactly! My neck is longer, but the riddle is solved."
+   },
+   "falsch": {
+    "de": "Nein. Denk an etwas, aus dem man trinkt.",
+    "en": "No. Think of something you drink from."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "lukwata": {
+  "name": {
+   "de": "Lukwata",
+   "en": "Lukwata"
+  },
+  "hintergrund": {
+   "de": "Riesige schlangenartige Wassertier-Sage aus dem Volk der Baganda; es soll im Viktoriasee Fischer und Boote angreifen.",
+   "en": "Legend of a giant serpent-like water creature from the Baganda; it is said to attack fishermen and boats on Lake Victoria."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Lukwata ist ein sagenhaftes Wasserwesen in den Erzählungen der Baganda in Uganda. Sein Name ist Luganda und bedeutet »Seeschlange«; er kommt von »kukwata«, »packen«.",
+    "origin_and_history": "Er soll im Viktoriasee leben, zumindest im ugandischen Teil. Man beschreibt ihn als sechs bis neun Meter lang, mit dunkler, glatter Haut und rundem Kopf. 1913 berichtete der britische Kolonialbeamte C. W. Hobley von ähnlichen Geschichten an beiden Ufern des Sees. Er fragte sich, ob große Pythons oder ein unbekanntes Tier dahinterstecken könnten.",
+    "stories_and_traits": "In den Geschichten greift der Lukwata Fischer und Boote an. Es heißt, seine Erzählungen könnten mit Geistern und Gottheiten zu tun haben, die zu Kanus und Fischfang gehören. Reste des Wesens sollen magische Kräfte gehabt haben und als Reliquien verehrt worden sein.",
+    "today": "Wissenschaftlich gibt es keinen Beweis, dass es den Lukwata gibt. Heute sieht man ihn vor allem als Teil der Kultur der Baganda und als Erbe Ugandas.",
+    "think_about_it": "Was könnten Geschichten über Ungeheuer im See über das Leben der Menschen am See erzählen?"
+   },
+   "en": {
+    "summary": "The Lukwata is a legendary water creature in the stories of the Baganda in Uganda. Its name is Luganda and means \"sea serpent\"; it comes from \"kukwata\", \"to seize\".",
+    "origin_and_history": "It is said to live in Lake Victoria, at least in the Ugandan part. It is described as six to nine metres long, with dark, smooth skin and a round head. In 1913 the British colonial official C. W. Hobley reported similar stories on both sides of the lake. He wondered whether large pythons or an unknown animal might be behind them.",
+    "stories_and_traits": "In the stories the Lukwata attacks fishermen and boats. It is said the tales may be connected with spirits and deities that belong to canoes and fishing. Remains of the creature were thought to have magic powers and were revered as relics.",
+    "today": "There is no scientific evidence that the Lukwata exists. Today it is seen mainly as part of Baganda culture and as part of Uganda's heritage.",
+    "think_about_it": "What could stories of monsters in a lake tell us about the life of people at the lake?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Lukwata"
+  ],
+  "korrekturen": "Der Entwurf nannte »Riesenschlange im Viktoriasee«; belegt, ergänzt um Namensbedeutung (Luganda), Größe und die Berichte von Hobley 1913. Die Größenangabe der Quelle (20 bis 30 Fuß) wurde in Meter umgerechnet. Die Quelle erwähnt keine Könige oder Götter wie Mukasa.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet der Name Lukwata auf Luganda?",
+     "en": "What does the name Lukwata mean in Luganda?"
+    },
+    "antworten": {
+     "de": [
+      "Seeschlange",
+      "Nilhecht",
+      "Wassergeist"
+     ],
+     "en": [
+      "Sea serpent",
+      "Nile perch",
+      "Water spirit"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie lang soll der Lukwata sein?",
+     "en": "How long is the Lukwata said to be?"
+    },
+    "antworten": {
+     "de": [
+      "Sechs bis neun Meter",
+      "Etwa einen Meter",
+      "Über dreißig Meter"
+     ],
+     "en": [
+      "Six to nine metres",
+      "About one metre",
+      "More than thirty metres"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Die Fischer am großen See sprechen leise über etwas Langes, Dunkles unter den Booten.",
+   "en": "The fishermen at the great lake speak quietly about something long and dark beneath the boats."
+  },
+  "gruss": {
+   "de": "Fischer, Fischer, bleib am Ufer! Hier unten bin ich Herr.",
+   "en": "Fisherman, fisherman, stay on the shore! Down here I am the master."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "tokoloshe": {
+  "name": {
+   "de": "Tokoloshe",
+   "en": "Tokoloshe"
+  },
+  "hintergrund": {
+   "de": "Kleiner, haariger Geist aus dem Glauben der Zulu und Xhosa, der Menschen nachts erschrecken soll; Betten stellt man auf Ziegel.",
+   "en": "Small, hairy spirit from Zulu and Xhosa belief, said to frighten people at night; people put their beds on bricks."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Tokoloshe ist ein kleiner, boshafter Geist im Glauben der Nguni-Völker, zu denen Zulu und Xhosa gehören. Man nennt ihn einen zwergenhaften Wassergeist.",
+    "origin_and_history": "Eine Erklärung sagt, die Geschichten seien entstanden, weil Menschen in Rundhütten im Hochland nachts im Schlaf starben. Als Ursache vermutet man heute Rauch und Gas von Feuern im Haus, das sich nah am Boden sammelt.",
+    "stories_and_traits": "Man beschreibt den Tokoloshe als kleines, haariges Wesen, etwa hüfthoch. Er kann unsichtbar werden, wenn er Wasser trinkt oder einen Stein schluckt. Schutz bietet ein höheres Bett, deshalb stellt man die Bettbeine auf Ziegel. Der Sage nach schickt ein Mensch mit bösen Absichten ihn zu einem Gegner; Heilerinnen und Heiler (Sangomas) sollen ihn vertreiben können.",
+    "today": "Der Tokoloshe taucht in südafrikanischen Comics, Liedern, Filmen und Serien auf. Oft wird er genutzt, um Aberglauben mit Humor zu hinterfragen. Der Glaube an ihn ist in Südafrika bis heute lebendig.",
+    "think_about_it": "Wie kann eine Geschichte helfen, ein Unglück zu erklären, dessen Ursache man nicht kennt?"
+   },
+   "en": {
+    "summary": "The tokoloshe is a small, mischievous spirit in the belief of the Nguni peoples, which include the Zulu and Xhosa. It is called a dwarf-like water spirit.",
+    "origin_and_history": "One explanation says the stories began because people in round huts on the highveld died in their sleep at night. Today the cause is thought to be smoke and gas from fires inside the house, which settles close to the floor.",
+    "stories_and_traits": "The tokoloshe is described as a small, hairy creature, about hip-high. It can become invisible by drinking water or swallowing a stone. A higher bed gives protection, so people put the bed legs on bricks. According to the tales, a person with bad intentions sends it against an enemy; healers (sangomas) are said to be able to drive it away.",
+    "today": "The tokoloshe appears in South African comics, songs, films and series. It is often used to poke fun at superstition. Belief in it is still alive in South Africa today.",
+    "think_about_it": "How can a story help explain a misfortune whose cause nobody knows?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Tokoloshe"
+  ],
+  "korrekturen": "Der Entwurf stimmt im Kern (kleiner, haariger Geist, Ziegel unter dem Bett, von Bösen geschickt). Ergänzt: Wassergeist, wird durch Wasser oder einen Stein unsichtbar, mögliche natürliche Ursache (Rauch im Haus). Die Behauptung »Hexe schickt ihn« wurde zu »Mensch mit bösen Absichten«. Details zu Opfergaben wurden weggelassen. Städtische Versionen unterscheiden sich; die Quelle sagt dazu nichts. Der Glaube lebt, ist aber keine Religion, deshalb bleibt duel. Der Tokoloshe gehört zum heute gelebten Glauben der Zulu und Xhosa, und an ihn hängen reale Hexereivorwürfe. Deshalb riddle statt duel (gleiche Regel wie bei Umkhovu); das Rätsel ist harmlos und ohne Bezug zu Vorwürfen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie schützt man sich der Überlieferung nach vor dem Tokoloshe?",
+     "en": "How do people protect themselves from the tokoloshe, according to tradition?"
+    },
+    "antworten": {
+     "de": [
+      "Man stellt die Bettbeine auf Ziegel",
+      "Man schläft draußen am Fluss",
+      "Man hängt Glöckchen ans Fenster"
+     ],
+     "en": [
+      "They put the bed legs on bricks",
+      "They sleep outside by the river",
+      "They hang little bells at the window"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie wird der Tokoloshe unsichtbar?",
+     "en": "How does the tokoloshe become invisible?"
+    },
+    "antworten": {
+     "de": [
+      "Er trinkt Wasser oder schluckt einen Stein",
+      "Er versteckt sich unter einem Hut",
+      "Er singt ein Lied rückwärts"
+     ],
+     "en": [
+      "He drinks water or swallows a stone",
+      "He hides under a hat",
+      "He sings a song backwards"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In manchen Häusern stehen die Betten auf Ziegeln, und keiner will erzählen, warum.",
+   "en": "In some houses the beds stand on bricks, and nobody wants to say why."
+  },
+  "gruss": {
+   "de": "Hihi! Du siehst mich nicht, aber ich sehe dich. Komm ruhig näher.",
+   "en": "Hee hee! You cannot see me, but I see you. Come closer, if you like."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was kann man geben und trotzdem behalten?",
+    "en": "What can you give and still keep?"
+   },
+   "antworten": {
+    "de": [
+     "Sein Wort",
+     "Einen Stein",
+     "Ein Lied"
+    ],
+    "en": [
+     "Your word",
+     "A stone",
+     "A song"
+    ]
+   },
+   "geloest": {
+    "de": "Hihi, richtig! Dein Wort gehört dir, auch wenn du es gegeben hast.",
+    "en": "Hee hee, right! Your word is yours, even once you have given it."
+   },
+   "falsch": {
+    "de": "Nein! Denk an etwas, das man versprechen kann.",
+    "en": "No! Think of something you can promise."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "inkanyamba": {
+  "name": {
+   "de": "Inkanyamba",
+   "en": "Inkanyamba"
+  },
+  "hintergrund": {
+   "de": "Riesige Schlange mit Pferdekopf aus südafrikanischen Sagen, die im Becken der Howick-Fälle wohnen und Stürme herbeirufen soll.",
+   "en": "Giant serpent with a horse-like head from South African legend, said to live in the pool of Howick Falls and call up storms."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Inkanyamba ist ein schlangenartiges Wesen in südafrikanischen Sagen, besonders bei den Zulu. Der Name wird oft mit »Schlangenwolke« übersetzt, ein Hinweis auf Wirbelstürme.",
+    "origin_and_history": "Die Geschichten stammen vor allem aus den Flusssystemen Umgeni und Umkomazi in KwaZulu-Natal. Man sagt, die Inkanyamba lebe im Becken der Howick-Fälle, das »Howie« genannt wird. Berichte gibt es auch aus Hogsback.",
+    "stories_and_traits": "Meist wird sie mit Schlangenkörper und pferde- oder drachenartigem Kopf beschrieben. Die Version bei den Howick-Fällen soll sieben Köpfe haben. Sie wird mit Tornados, Stürmen und Hagel verbunden und ist im Sommer am aktivsten. Glänzende Wellblechdächer sollen sie anziehen, und ihr Zorn soll die Sommerstürme auslösen. Wer sie besänftigt, bekommt der Sage nach Regen und Fruchtbarkeit.",
+    "today": "Seit 1962 gibt es Berichte von Menschen, die sie gesehen haben wollen. Skeptiker meinen, es seien Krokodile, Aale oder Scherze gewesen. Als Sage bleibt die Inkanyamba ein Bild für die Kraft von Wasser und Wetter.",
+    "think_about_it": "Warum wurden gefährliche Sommerstürme mit einem Wesen im Wasser verbunden?"
+   },
+   "en": {
+    "summary": "The Inkanyamba is a serpent-like creature in South African legend, especially among the Zulu. Its name is often translated \"snake cloud\", a reference to tornadoes.",
+    "origin_and_history": "The stories come mainly from the Umgeni and Umkomazi river systems in KwaZulu-Natal. It is said to live in the pool of Howick Falls, nicknamed \"Howie\". Reports also exist from Hogsback.",
+    "stories_and_traits": "It is mostly described with a snake body and a horse-like or dragon-like head. The Howick Falls version is said to have seven heads. It is linked to tornadoes, storms and hail and is most active in summer. Shiny corrugated metal roofs are said to attract it, and its anger is said to cause the summer storms. If it is calmed, the tales say, rain and fertility follow.",
+    "today": "Since 1962 there have been reports from people who say they saw it. Skeptics think they were crocodiles, eels or jokes. As a legend, the Inkanyamba remains a picture of the power of water and weather.",
+    "think_about_it": "Why were dangerous summer storms linked to a creature in the water?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Inkanyamba"
+  ],
+  "korrekturen": "Der Entwurf nannte ein »riesiges aalartiges« Wesen; die Quelle beschreibt Schlangenkörper mit pferde- oder drachenartigem Kopf. »Fluten« als Wirkung steht nicht in der Quelle und entfiel; belegt sind Tornados, Stürme, Hagel. Der Name »Schlangenwolke« stammt laut Quelle aus dem Xhosa. Ergänzt: sieben Köpfe, glänzende Wellblechdächer, Berichte seit 1962. Die Inkanyamba gehört zum heute gelebten Glauben (Zulu), deshalb riddle statt duel (gleiche Regel wie bei Umkhovu). INT 3: leichtes Rätsel.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet der Name Inkanyamba oft übersetzt?",
+     "en": "How is the name Inkanyamba often translated?"
+    },
+    "antworten": {
+     "de": [
+      "Schlangenwolke",
+      "Flussmutter",
+      "Donnerfisch"
+     ],
+     "en": [
+      "Snake cloud",
+      "River mother",
+      "Thunder fish"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was soll die Inkanyamba der Sage nach anziehen?",
+     "en": "What is the Inkanyamba said to be attracted by?"
+    },
+    "antworten": {
+     "de": [
+      "Glänzende Wellblechdächer",
+      "Rote Tücher",
+      "Laute Trommeln"
+     ],
+     "en": [
+      "Shiny corrugated metal roofs",
+      "Red cloths",
+      "Loud drums"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Bei den Wasserfällen wird es vor Sommergewittern ganz still, so als hielte etwas den Atem an.",
+   "en": "At the waterfalls it goes very quiet before summer thunderstorms, as if something were holding its breath."
+  },
+  "gruss": {
+   "de": "Grrr! Das Wetter gehorcht mir. Wage dich nicht zu nah an mein Becken.",
+   "en": "Grrr! The weather obeys me. Do not come too near my pool."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was hat Blätter, ist aber kein Baum?",
+    "en": "What has leaves but is not a tree?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Buch",
+     "Ein Strauch",
+     "Ein Regenschirm"
+    ],
+    "en": [
+     "A book",
+     "A bush",
+     "An umbrella"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Du liest gut, sogar das Wetter.",
+    "en": "Right! You read well, even the weather."
+   },
+   "falsch": {
+    "de": "Nein. Denk an etwas mit Seiten, das man aufschlägt.",
+    "en": "No. Think of something with pages that you open."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "mamlambo": {
+  "name": {
+   "de": "Mamlambo",
+   "en": "Mamlambo"
+  },
+  "hintergrund": {
+   "de": "Riesiges schlangenartiges Flusswesen mit Pferdekopf aus Südafrika; 1997 machten Dorfbewohner es für Todesfälle im Fluss verantwortlich.",
+   "en": "Giant snake-like river creature with a horse head from South Africa; in 1997 villagers blamed it for deaths in the river."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Mamlambo ist ein riesiges, schlangenartiges Flusswesen aus der südafrikanischen Überlieferung. Er wird auch als Flussgöttin bezeichnet und ist mit den Zulu verbunden.",
+    "origin_and_history": "Bekannt wurde er 1997 durch Berichte aus dem Mzintlava-Fluss bei Mount Ayliff im Osten Südafrikas. Zeitungen berichteten von einem »riesigen Reptil«. Dorfbewohner beschrieben ein Wesen von etwa 20 Metern Länge mit Pferdekopf, Fischkörper, kurzen Beinen und Schlangenhals, das nachts grün leuchte.",
+    "stories_and_traits": "Mehrere Menschen starben damals im Fluss, und die Dorfbewohner machten den Mamlambo dafür verantwortlich. Die Polizei hatte eine andere, natürliche Erklärung. Die Forscherin Felicity Wood sieht im Mamlambo ein Bild für Reichtum und westlichen Materialismus, für verlorene Dorfgemeinschaft und Ungleichheit.",
+    "today": "Sie vergleicht ihn mit Mami Wata: ein Wesen, das Reichtum verspricht, aber Unglück bringen kann. Der Mamlambo tauchte auch in Fernsehsendungen auf. Eine Expedition fand keinen Hinweis auf ein solches Tier.",
+    "think_about_it": "Was können Geschichten über Flusswesen über Sorgen von Menschen erzählen, die wenig Geld haben?"
+   },
+   "en": {
+    "summary": "The Mamlambo is a giant, snake-like river creature from South African tradition. It is also called a river goddess and is linked to the Zulu.",
+    "origin_and_history": "It became known in 1997 through reports from the Mzintlava River near Mount Ayliff in the east of South Africa. Newspapers wrote about a \"giant reptile\". Villagers described a creature about 20 metres long with a horse's head, a fish's body, short legs and a snake's neck that glowed green at night.",
+    "stories_and_traits": "Several people died in the river at that time, and villagers blamed the Mamlambo. The police had a different, natural explanation. The researcher Felicity Wood reads the Mamlambo as a picture of wealth and Western materialism, of lost village community and inequality.",
+    "today": "She compares it to Mami Wata: a being that promises wealth but can bring ruin. The Mamlambo has also appeared in television shows. An expedition found no sign of such an animal.",
+    "think_about_it": "What can stories about river creatures tell us about the worries of people who have little money?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Mamlambo"
+  ],
+  "korrekturen": "Der Entwurf behauptete, Hexen steuerten den Mamlambo; das steht in der gelesenen Quelle nicht und entfiel. Belegt: Mzintlava 1997, Größe 20 m, Pferdekopf, grünes Leuchten, Deutung durch Felicity Wood. Der Entwurf nannte »Mpondo und Zulu (Eastern Cape)«; die Quelle nennt Zulu und Südafrika und den Fluss bei Mount Ayliff. Die Ursachen der Todesfälle wurden bewusst nur als »andere Erklärung der Polizei« genannt. Der Mamlambo gehört zum heute gelebten Glauben (Zulu), deshalb riddle statt duel (gleiche Regel wie bei Umkhovu). INT 2: leichtes Rätsel.",
+  "fsk": 12,
+  "fsk_grund": "Berichte über Todesfälle im Fluss (1997), nur knapp angedeutet.",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welchem Fluss wurde der Mamlambo 1997 gemeldet?",
+     "en": "In which river was the Mamlambo reported in 1997?"
+    },
+    "antworten": {
+     "de": [
+      "Mzintlava",
+      "Limpopo",
+      "Umgeni"
+     ],
+     "en": [
+      "Mzintlava",
+      "Limpopo",
+      "Umgeni"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie lang soll der Mamlambo nach den Berichten sein?",
+     "en": "How long is the Mamlambo said to be, according to the reports?"
+    },
+    "antworten": {
+     "de": [
+      "Etwa 20 Meter",
+      "Etwa 2 Meter",
+      "Etwa 200 Meter"
+     ],
+     "en": [
+      "About 20 metres",
+      "About 2 metres",
+      "About 200 metres"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Seit dem Jahr, in dem sich im Dorf alle am Fluss unsicher fühlten, wird dort nur noch leise gesprochen.",
+   "en": "Since the year everyone in the village felt uneasy by the river, people only speak quietly there."
+  },
+  "gruss": {
+   "de": "Zisch! Mein Fluss, meine Regeln. Wer mir Wohlstand verspricht, der kommt nicht leicht davon.",
+   "en": "Hiss! My river, my rules. Whoever promises me wealth does not get off lightly."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was kann man fangen, aber nicht werfen?",
+    "en": "What can you catch but not throw?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Erkältung",
+     "Einen Fisch",
+     "Einen Ball"
+    ],
+    "en": [
+     "A cold",
+     "A fish",
+     "A ball"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Pass auf dich auf, wenn du nass wirst.",
+    "en": "Right! Look after yourself when you get wet."
+   },
+   "falsch": {
+    "de": "Nein. Denk an etwas, das man sich im Regen holen kann.",
+    "en": "No. Think of something you can get in the rain."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "bida": {
+  "name": {
+   "de": "Bida",
+   "en": "Bida"
+  },
+  "hintergrund": {
+   "de": "Schlangengeist von Wagadu, der Regen und Gold gab, wenn man ihm jedes Jahr ein Mädchen überließ, bis ein Adliger ihn tötete.",
+   "en": "Serpent spirit of Wagadu that gave rain and gold if a girl was given each year, until a noble killed it."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Bida ist ein Schlangengeist in der mündlichen Überlieferung der Soninke. Er gilt als Beschützer, der mit dem Regen der Jahreszeiten verbunden ist.",
+    "origin_and_history": "Der Urahn Dinga kam der Sage nach aus dem Osten. Um die Macht zu gewinnen, tötete er Bida. Nach manchen Versionen schloss er mit Bida einen Pakt: Jedes Jahr wurde ein junges Mädchen hergegeben, dafür fiel Regen. Andere Versionen nennen zusätzlich Gold.",
+    "stories_and_traits": "Später gründete Dinges Sohn Dyabe das Reich Wagadu. Am Ende der Sage tötet ein Adliger Bida, um ein Mädchen zu retten, gegen deren Willen. Das löst einen Fluch aus: sieben Jahre Dürre und Hunger. Manche Versionen verbinden das mit dem Fund von Gold bei Bure und weniger Gold in Bambuk.",
+    "today": "Die Überlebenden nahmen den Familiennamen Gumané an. Die Sage wird bis heute bei den Soninke erzählt. Ob sie mit dem Niedergang des alten Wagadu-Reiches zu tun hat, ist Deutung und nicht belegt.",
+    "think_about_it": "Was passiert, wenn man eine Bedrohung beseitigt, aber nicht versteht, was sie der Gemeinschaft gegeben hat?"
+   },
+   "en": {
+    "summary": "Bida is a serpent spirit in the oral tradition of the Soninke. It is seen as a protector linked to the rains of the seasons.",
+    "origin_and_history": "According to the tale, the ancestor Dinga came from the east. To win power he killed Bida. In some versions he made a pact with Bida: each year a young girl was handed over, and in return rain fell. Other versions add gold.",
+    "stories_and_traits": "Later Dinga's son Dyabe founded the realm of Wagadu. At the end of the tale a noble kills Bida to save a girl, against her wishes. This brings a curse: seven years of drought and hunger. Some versions link this to the discovery of gold at Bure and less gold at Bambuk.",
+    "today": "The survivors took the family name Gumané. The story is still told among the Soninke. Whether it has to do with the decline of the old Wagadu realm is interpretation and not proven.",
+    "think_about_it": "What happens when you remove a threat but do not understand what it gave the community?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Wagadu"
+  ],
+  "korrekturen": "Der Entwurf nannte einen »Helden«, der sich dem Pakt widersetzt; laut Quelle ist es ein namenloser Adliger, der Bida gegen den Willen des Mädchens tötet und damit einen Fluch auslöst. Ergänzt: Dinga tötet Bida zuerst, sieben Jahre Dürre, Gumané. Gold ist nur in manchen Versionen Teil des Pakts. Die Verbindung zum Niedergang von Wagadu bleibt Deutung. FSK 12, weil ein jährliches Opfer erwähnt wird; nur kurz.",
+  "fsk": 12,
+  "fsk_grund": "Jährliches Opfer eines Mädchens in der Sage und Tötung des Wesens; nur angedeutet.",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie lange dauerte der Fluch nach Bidas Tod?",
+     "en": "How long did the curse last after Bida's death?"
+    },
+    "antworten": {
+     "de": [
+      "Sieben Jahre Dürre",
+      "Ein Jahr Überschwemmung",
+      "Zwanzig Jahre Dunkelheit"
+     ],
+     "en": [
+      "Seven years of drought",
+      "One year of floods",
+      "Twenty years of darkness"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was bekam das Volk im Pakt mit Bida dafür, dass ihm jedes Jahr ein Mädchen überlassen wurde?",
+     "en": "What did the people get in the pact with Bida for giving up a girl each year?"
+    },
+    "antworten": {
+     "de": [
+      "Regen",
+      "Eine Armee",
+      "Ewiges Leben"
+     ],
+     "en": [
+      "Rain",
+      "An army",
+      "Eternal life"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im alten Reich erzählt man von einer Schlange, die den Regen schenkte und einen schweren Preis forderte.",
+   "en": "In the old realm they tell of a serpent that gave the rain and demanded a heavy price."
+  },
+  "gruss": {
+   "de": "Ich bin Bida, Hüter des Regens. Wer mich fordert, steht für das ganze Land ein.",
+   "en": "I am Bida, keeper of the rains. Whoever challenges me answers for the whole land."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "njuzu": {
+  "name": {
+   "de": "Njuzu",
+   "en": "Njuzu"
+  },
+  "hintergrund": {
+   "de": "Meerjungfrauen-Geister der Shona in Simbabwe; wen sie ins Wasser holen, kehrt oft als Heiler oder Heilerin zurück.",
+   "en": "Mermaid-like spirits of the Shona in Zimbabwe; those they take into the water often return as healers."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Njuzu sind Wassergeister der Shona in Simbabwe. Man stellt sie sich als Frauen vor, halb Mensch, halb Fisch, ähnlich wie Meerjungfrauen.",
+    "origin_and_history": "Nach der Überlieferung leben die Njuzu in tiefen Gewässern und Höhlen unter dem Wasser. Dort liegt eine eigene Welt, in die sie Menschen mitnehmen können.",
+    "stories_and_traits": "Wer die Fähigkeit zum Heilen hat, kann am Fluss verschwinden und nach einer Zeit in der Wasserwelt als Heilerin oder Heiler zurückkehren. Die Familie soll dabei nicht weinen, sondern eine traditionelle Heilerin um Rat fragen. Njuzu sollen Hunde und die Farbe Rot nicht mögen. Man sagt auch, dass die Begegnung gefährlich sein und Menschen verwirren kann.",
+    "today": "Für viele Shona ist der Glaube an die Njuzu bis heute lebendig. Orte mit Wasser, Quellen und Staudämmen gelten manchmal als heilig. Dort gelten Regeln, wo man sich aufhalten darf.",
+    "think_about_it": "Warum schützen Regeln für heilige Orte oft auch die Natur?"
+   },
+   "en": {
+    "summary": "Njuzu are water spirits of the Shona in Zimbabwe. They are imagined as women, half human and half fish, much like mermaids.",
+    "origin_and_history": "According to tradition the njuzu live in deep waters and caves beneath the water. There lies a world of their own, into which they can take people.",
+    "stories_and_traits": "A person with the gift of healing may vanish at a river and return after a time in the water world as a healer. The family should not weep, but ask a traditional healer for advice. Njuzu are said to dislike dogs and the colour red. It is also said that meeting them can be dangerous and confuse people.",
+    "today": "For many Shona, belief in the njuzu is still alive. Places with water, springs and dams are sometimes seen as sacred. There are rules about where people may go.",
+    "think_about_it": "Why do rules for sacred places often protect nature too?"
+   }
+  },
+  "quellen": [
+   "https://mg.co.za/africa/2020-02-06-chasing-mermaids-in-zimbabwe"
+  ],
+  "korrekturen": "Nur ein Zeitungsartikel (Mail & Guardian) gelesen; keine volkskundliche Fachquelle gefunden, die sich abrufen ließ. Der Entwurf stimmt im Kern (Meerjungfrauen-Geister, Heilung nach dem Verschwinden im Wasser). Die Aussage »heilige Teiche schützen die Natur« ist nur eine Deutung und wurde als Frage formuliert. Ergänzt: Hunde und die Farbe Rot, Verhalten der Familie. Die Weiterleitung auf eine Wikipedia-Seite schlug fehl (404). Lebendiger Glaube, deshalb help statt duel.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was geschieht mit Menschen, die ein Njuzu mitnimmt, wenn sie zum Heilen berufen sind?",
+     "en": "What happens to people a njuzu takes if they are called to heal?"
+    },
+    "antworten": {
+     "de": [
+      "Sie kehren nach einer Zeit als Heilerin oder Heiler zurück",
+      "Sie werden selbst zum Fisch",
+      "Sie vergessen ihre Sprache"
+     ],
+     "en": [
+      "They return after a time as healers",
+      "They turn into fish themselves",
+      "They forget their language"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was sollen Njuzu nicht mögen?",
+     "en": "What are njuzu said to dislike?"
+    },
+    "antworten": {
+     "de": [
+      "Hunde und die Farbe Rot",
+      "Gesang und die Farbe Blau",
+      "Fische und Kerzen"
+     ],
+     "en": [
+      "Dogs and the colour red",
+      "Singing and the colour blue",
+      "Fish and candles"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am tiefen Teich soll jemand verschwunden und später mit dem Wissen um Heilkräuter zurückgekehrt sein.",
+   "en": "They say someone vanished at the deep pool and came back later with knowledge of healing herbs."
+  },
+  "gruss": {
+   "de": "Sei leise am Wasser. Ich hüte Heilwissen, und ich brauche etwas von dir.",
+   "en": "Be quiet at the water. I keep healing knowledge, and I need something from you."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "kraeuter",
+   "bitte": {
+    "de": "Bring mir Heilkräuter vom Ufer, aber ohne Hund und ohne rotes Tuch.",
+    "en": "Bring me healing herbs from the bank, but without a dog and without a red cloth."
+   },
+   "dank": {
+    "de": "Danke. Wer das Wasser achtet, dem hilft das Wasser.",
+    "en": "Thank you. Whoever respects the water is helped by the water."
+   }
+  },
+  "gespraech": null
+ },
+ "zazavavindrano": {
+  "name": {
+   "de": "Zazavavindrano",
+   "en": "Zazavavindrano"
+  },
+  "hintergrund": {
+   "de": "Wassertöchter der madagassischen Überlieferung, zu denen die Ranoro gehört; sie schützen, wer ihre Tabus achtet.",
+   "en": "Water daughters of Malagasy tradition, including Ranoro; they protect those who respect their taboos."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Zazavavindrano sind die »Töchter des Wassers« in der madagassischen Überlieferung. Sie gehören in die Zeit der Vazimba, der ältesten Bewohner Madagaskars.",
+    "origin_and_history": "Eine der bekanntesten ist Ranoro, die Tochter von Andriantsira, dem »Herrn des Salzes«. Sie lebte am Grund des Flusses mit den anderen Wassergeistern. Die Geschichten unterscheiden sich je nach Gegend.",
+    "stories_and_traits": "Ranoro heiratete einen Mann vom Volk der Betsileo namens Andriambodilova unter einer Bedingung: Er durfte nie das Wort »Salz« sagen. Als er es im Zorn doch tat, sprang sie in den Fluss Mamba und kehrte nicht zurück. Danach erschien sie den Menschen im Traum und versprach denen Schutz, die sich an ihre guten Taten erinnern.",
+    "today": "Orte wie das Dorf Andranoro, die Höhle am Fluss und der heilige Felsen von Ranoro gelten als fady, also als tabu oder heilig. Der Fels soll noch heute Wünsche erfüllen. Die Tabus prägen bis heute das Verhalten an diesen Orten.",
+    "think_about_it": "Was könnte eine Geschichte lehren, in der ein einziges Wort ein Versprechen bricht?"
+   },
+   "en": {
+    "summary": "The Zazavavindrano are the \"daughters of the water\" in Malagasy tradition. They belong to the time of the Vazimba, the oldest inhabitants of Madagascar.",
+    "origin_and_history": "One of the best known is Ranoro, daughter of Andriantsira, the \"Lord of the Salt\". She lived at the bottom of the river with the other water spirits. The stories differ from region to region.",
+    "stories_and_traits": "Ranoro married a Betsileo man named Andriambodilova on one condition: he must never say the word \"salt\". When he said it in anger, she jumped into the Mamba River and did not return. Afterwards she appeared to people in dreams and promised protection to those who remember her good deeds.",
+    "today": "Places such as the village of Andranoro, the cave by the river and the holy rock of Ranoro are fady, meaning taboo or sacred. The rock is said to still grant wishes. The taboos still shape behaviour at these places.",
+    "think_about_it": "What could a story teach in which a single word breaks a promise?"
+   }
+  },
+  "quellen": [
+   "https://www.madamagazine.com/en/?p=7721"
+  ],
+  "korrekturen": "Nur ein Magazinartikel (Madama) mit der Ranoro-Geschichte gelesen; die Websuche brachte Blogs und Wörterbuch-Einträge, keine volkskundliche Fachquelle. Der Entwurf sagte »erscheinen an Teichen und Flüssen«; die Quelle nennt Flussgrund und Höhle, keine Teiche. »Gütig, wenn Tabus gehalten werden« ist als Deutung nicht belegt; belegt ist der Schutz für die, die sich erinnern. Die Namensübersetzungen (Töchter des Wassers) stehen so in Quelle und Suche; Beschreibungen mit grünem Haar stammen nur aus einem Blog und wurden nicht übernommen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welches Wort durfte Ranoros Mann nie sagen?",
+     "en": "Which word was Ranoro's husband never allowed to say?"
+    },
+    "antworten": {
+     "de": [
+      "Salz",
+      "Wasser",
+      "Fluss"
+     ],
+     "en": [
+      "Salt",
+      "Water",
+      "River"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wessen Tochter war Ranoro?",
+     "en": "Whose daughter was Ranoro?"
+    },
+    "antworten": {
+     "de": [
+      "Andriantsira, des Herrn des Salzes",
+      "Andriambodilova, eines Betsileo-Mannes",
+      "Eines Königs der Vazimba"
+     ],
+     "en": [
+      "Andriantsira, the Lord of the Salt",
+      "Andriambodilova, a Betsileo man",
+      "A king of the Vazimba"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Fluss soll es einen Felsen geben, der Wünsche erfüllt, wenn man vorsichtig mit Worten ist.",
+   "en": "They say there is a rock by the river that grants wishes if you are careful with your words."
+  },
+  "gruss": {
+   "de": "Schhh, nicht so laut am Ufer. Manche Wörter sind hier fady, und ich habe eine Bitte.",
+   "en": "Shh, not so loud on the bank. Some words are fady here, and I have a request."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "blume",
+   "bitte": {
+    "de": "Leg eine Blume ans Ufer, zur Erinnerung an die Wassertöchter, und sprich sanft.",
+    "en": "Lay a flower on the bank in memory of the water daughters, and speak gently."
+   },
+   "dank": {
+    "de": "Danke. Wer sich an uns erinnert, den behüten wir.",
+    "en": "Thank you. Whoever remembers us, we watch over."
+   }
+  },
+  "gespraech": null
+ },
+ "taweret": {
+  "name": {
+   "de": "Taweret",
+   "en": "Taweret"
+  },
+  "hintergrund": {
+   "de": "Altägyptische Schutzgöttin mit Nilpferdkörper, die Mütter und Neugeborene bei der Geburt behütet.",
+   "en": "Ancient Egyptian protective goddess with a hippo body who watches over mothers and newborn babies at birth."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Taweret war eine altägyptische Schutzgöttin für Geburt und Fruchtbarkeit. Ihr Name bedeutet etwa »die Große« und sollte sie beruhigen. Man verehrte sie in den Häusern in ganz Ägypten.",
+    "origin_and_history": "Sie hat den Körper eines Nilpferds mit Löwenbeinen und Rücken und Schwanz eines Krokodils. In den Händen hält sie oft das Sa-Zeichen für Schutz. Schon aus der Zeit vor den Pharaonen sind Amulette mit ihrem Bild bekannt, und sie blieben bis in die griechisch-römische Zeit beliebt.",
+    "stories_and_traits": "Elfenbeinstäbe und Messer mit ihrem Bild wurden wohl bei Geburten benutzt, um Mutter und Kind zu schützen. Man fand sie auch auf Trinkbechern für Kinder. Im Neuen Reich nannte man sie »Herrin des reinen Wassers«, weil Gefäße in ihrer Form wohl Flüssigkeiten reinigten. Später steht sie auch auf Tempelwänden, um das Böse abzuwehren.",
+    "today": "Taweret gehört zu einer Gruppe von Nilpferd-Göttinnen. Anders als die gefährliche Ammit schützt sie. Ihr Kult kam bis nach Kreta und Nubien. Heute ist sie in Museen zu sehen. Der Glaube an sie wird heute nicht mehr gelebt.",
+    "think_about_it": "Warum hat man im alten Ägypten ausgerechnet ein furchterregendes Tier als Beschützerin gewählt?"
+   },
+   "en": {
+    "summary": "Taweret was an ancient Egyptian protective goddess of birth and fertility. Her name means roughly \"the great one\" and was meant to soothe her. She was worshipped in homes across Egypt.",
+    "origin_and_history": "She has the body of a hippo with lion's limbs and the back and tail of a crocodile. In her hands she often holds the sa sign for protection. Amulets with her image are known from before the pharaohs and stayed popular into Greek and Roman times.",
+    "stories_and_traits": "Ivory wands and knives with her image were probably used at births to protect mother and child. She also appears on children's drinking cups. In the New Kingdom she was called \"Mistress of Pure Water\" because vessels in her shape probably purified liquids. Later she is also seen on temple walls to ward off evil.",
+    "today": "Taweret belongs to a group of hippo goddesses. Unlike the dangerous Ammit, she protects. Her cult reached as far as Crete and Nubia. Today she can be seen in museums. Belief in her is not practised today.",
+    "think_about_it": "Why did the ancient Egyptians choose a fearsome animal as a protector?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Taweret"
+  ],
+  "korrekturen": "Der Entwurf stimmt im Kern (Nilpferd, Schutz bei Geburt). Ergänzt aus der Quelle: Löwenbeine, Krokodilrücken, Sa-Zeichen, Amulette seit der Vorzeit, Zauberstäbe, Trinkbecher, »Herrin des reinen Wassers«. Anatomische Einzelheiten und die Verbindung zu Seth wurden weggelassen. Sie wird nicht mehr verehrt, ein Gespräch mit einer Schreiberin des alten Ägypten passt als Spiel.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wen schützte Taweret?",
+     "en": "Whom did Taweret protect?"
+    },
+    "antworten": {
+     "de": [
+      "Mütter und Neugeborene bei der Geburt",
+      "Fischer auf dem Nil",
+      "Soldaten im Krieg"
+     ],
+     "en": [
+      "Mothers and newborns at birth",
+      "Fishermen on the Nile",
+      "Soldiers in war"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welches Zeichen hält Taweret oft in den Händen?",
+     "en": "Which sign does Taweret often hold in her hands?"
+    },
+    "antworten": {
+     "de": [
+      "Das Sa-Zeichen für Schutz",
+      "Das Anch-Zeichen für Gold",
+      "Eine Waage für Gerechtigkeit"
+     ],
+     "en": [
+      "The sa sign for protection",
+      "The ankh sign for gold",
+      "A scale for justice"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf alten Wänden in Ägypten steht ein Nilpferd, das auf Mütter und Kinder aufpasst.",
+   "en": "On old walls in Egypt stands a hippo that looks after mothers and children."
+  },
+  "gruss": {
+   "de": "Ich bin Taweret, die Große. Wer zu mir kommt, braucht keine Angst zu haben.",
+   "en": "I am Taweret, the Great One. Whoever comes to me need not be afraid."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich bin eine Schreiberin im alten Ägypten und spreche von Taweret, der Großen. Sie hat den Körper eines Nilpferds, so schützt sie.",
+     "en": "I am a scribe in ancient Egypt and I speak of Taweret, the Great One. She has the body of a hippo, and so she protects."
+    },
+    {
+     "de": "Bei Geburten benutzt man Stäbe und Amulette mit ihrem Bild, damit Mutter und Kind gesund bleiben.",
+     "en": "At births, people use wands and amulets with her image so that mother and child stay well."
+    },
+    {
+     "de": "Ihr Name soll sie beruhigen, denn sie ist stark. Nun möchte ich etwas von dir wissen.",
+     "en": "Her name is meant to soothe her, for she is strong. Now I would like to know something from you."
+    }
+   ],
+   "dank": {
+    "de": "Danke. Schutz ist ein gutes Geschenk, gib ihn weiter.",
+    "en": "Thank you. Protection is a good gift; pass it on."
+   }
+  }
+ }
+}

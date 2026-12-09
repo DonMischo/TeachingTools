@@ -1,0 +1,1447 @@
+{
+ "sobek": {
+  "name": {
+   "de": "Sobek",
+   "en": "Sobek"
+  },
+  "hintergrund": {
+   "de": "Altägyptischer Krokodilgott des Nils. Er stand für Kraft, Fruchtbarkeit und den Schutz vor den Gefahren des Flusses.",
+   "en": "Ancient Egyptian crocodile god of the Nile, linked to strength, fertility and protection from the river's dangers."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Sobek war ein altägyptischer Gott in Gestalt eines Krokodils oder eines Mannes mit Krokodilkopf. Er gehörte zum Nil und stand für Stärke, Fruchtbarkeit und die Macht des Pharaos.",
+    "origin_and_history": "Sobek ist schon in den Pyramidentexten des Alten Reiches belegt und wurde bis in die römische Zeit verehrt. Sein wichtigstes Gebiet war das Fajum, das »Land des Sees«, mit der Stadt Krokodilopolis (Schedet). Im Süden war Kom Ombo sein größter Kultort; der Tempel hieß dort »Haus des Sobek«.",
+    "stories_and_traits": "Die Ägypter sahen in ihm einen Beschützer vor den Gefahren des Nils. In den Tempeln hielt man lebende Krokodile als Verkörperung des Gottes und mumifizierte sie nach ihrem Tod. Im Mittleren Reich verschmolz er mit Horus; als Sobek-Re bekam er außerdem eine Rolle als Sonnengott. Nach dem Buch vom Fajum stieg er als Schöpfer aus dem Wasser des Sees empor.",
+    "today": "Die Religion des alten Ägypten wird nicht mehr gelebt. Heute kann man die Tempel, die Statuen und viele Krokodilmumien in Museen sehen. Der Tempel von Kom Ombo ist eine bekannte Sehenswürdigkeit.",
+    "think_about_it": "Warum verehrten die Menschen ein Tier, vor dem sie sich eigentlich fürchteten?"
+   },
+   "en": {
+    "summary": "Sobek was an ancient Egyptian god shown as a crocodile or as a man with a crocodile head. He belonged to the Nile and stood for strength, fertility and the power of the pharaoh.",
+    "origin_and_history": "Sobek already appears in the Pyramid Texts of the Old Kingdom and was worshipped into Roman times. His main region was the Faiyum, the 'Land of the Lake', with the city of Crocodilopolis (Shedet). In the south, Kom Ombo was his biggest cult place; the temple there was called 'House of Sobek'.",
+    "stories_and_traits": "The Egyptians saw him as a protector from the dangers of the Nile. In the temples, living crocodiles were kept as embodiments of the god and mummified after they died. In the Middle Kingdom he merged with Horus; as Sobek-Ra he also gained a role as a sun god. According to the Book of the Faiyum, he rose from the waters of the lake as a creator.",
+    "today": "The religion of ancient Egypt is no longer practised. Today you can see the temples, the statues and many crocodile mummies in museums. The temple of Kom Ombo is a well-known sight.",
+    "think_about_it": "Why did people worship an animal that they were actually afraid of?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Sobek"
+  ],
+  "korrekturen": "Entwurf sagte nur 'Krokodilkopf-Gott, Fruchtbarkeit, Kom Ombo'. Ergänzt: Hauptgebiet Fajum/Krokodilopolis, Verschmelzung mit Horus und Re, Buch vom Fajum. Im Entwurf kam kein Hinweis auf die Gefährlichkeit vor, Schutzrolle ist belegt. Quelle wurde nur bis etwa Zeichen 100000 gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie hieß der Tempel von Sobek in Kom Ombo?",
+     "en": "What was Sobek's temple at Kom Ombo called?"
+    },
+    "antworten": {
+     "de": [
+      "Haus des Sobek",
+      "Land des Sees",
+      "Tor des Nils"
+     ],
+     "en": [
+      "House of Sobek",
+      "Land of the Lake",
+      "Gate of the Nile"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was geschah mit den heiligen Krokodilen, wenn sie gestorben waren?",
+     "en": "What happened to the sacred crocodiles after they died?"
+    },
+    "antworten": {
+     "de": [
+      "Sie wurden mumifiziert",
+      "Sie wurden im Nil freigelassen",
+      "Sie wurden an den Pharao verschenkt"
+     ],
+     "en": [
+      "They were mummified",
+      "They were released into the Nile",
+      "They were given to the pharaoh"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Fluss sollen früher Priester Krokodile wie kleine Götter gepflegt haben.",
+   "en": "They say priests by the river once cared for crocodiles as if they were little gods."
+  },
+  "gruss": {
+   "de": "Friede sei mit dir, Reisende. Ich diene im Haus des Sobek und erzähle dir gern von unserem Herrn des Wassers.",
+   "en": "Peace be with you, traveller. I serve in the House of Sobek and gladly tell you about our lord of the waters."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich bin Priesterin am Tempel Per-Sobek in Kom Ombo, dem Haus des Sobek.",
+     "en": "I am a priestess at the temple of Per-Sobek in Kom Ombo, the House of Sobek."
+    },
+    {
+     "de": "Wir sehen in Sobek einen starken Beschützer, der uns vor den Gefahren des Nils bewahrt.",
+     "en": "We see Sobek as a strong protector who guards us from the dangers of the Nile."
+    },
+    {
+     "de": "Hör gut zu, dann stelle ich dir zwei Fragen über ihn.",
+     "en": "Listen well, and I will ask you two questions about him."
+    }
+   ],
+   "dank": {
+    "de": "Der Nil sei dir gnädig. Du hast gut zugehört.",
+    "en": "May the Nile be kind to you. You listened well."
+   }
+  }
+ },
+ "mishipeshu-underwater-panther": {
+  "name": {
+   "de": "Mishipeshu (Unterwasserpanther)",
+   "en": "Mishipeshu (Underwater panther)"
+  },
+  "hintergrund": {
+   "de": "Gehörntes Wasserwesen der Anishinaabe mit Katzenkörper und Schuppen. Es bewacht das Kupfer in den Tiefen der Seen.",
+   "en": "Horned water being of the Anishinaabe with a cat's body and scales. It guards the copper in the depths of the lakes."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Mishipeshu, oft als »Große Luchskatze« übersetzt, ist ein mächtiges Wasserwesen in der Tradition der Anishinaabe und Ojibwe. Es lebt in tiefen Seen und Flüssen.",
+    "origin_and_history": "Das Wesen kommt in den Überlieferungen mehrerer Völker rund um die Großen Seen vor, zum Beispiel bei Ojibwe, Odawa und Potawatomi. Man stellt es mit Katzenkörper, Hörnern, Schuppen auf dem Rücken und sehr langem Schwanz dar. Felsbilder am Agawa Rock im Lake Superior Provincial Park zeigen es zusammen mit Schlangen und einem Kanu.",
+    "stories_and_traits": "Mishipeshu kann Stürme und Strömungen auslösen und Kanus kentern lassen. Es gilt als Gegenspieler des Donnervogels, des Herrn der Luft. Es bewacht das Kupfer des Oberen Sees; Kupfer aus seinem Gebiet zu nehmen galt als Tabu. Wer einen See überqueren wollte, versuchte, das Wesen mit einer Gabe gnädig zu stimmen. Manche Überlieferungen sehen es auch als Beschützer.",
+    "today": "Mishipeshu lebt in Kunst und Erzählung weiter, etwa in den Bildern des Ojibwe-Malers Norval Morrisseau. Das Canadian Museum of History hat es in seinem Wappen. Für die Anishinaabe ist es Teil ihrer lebendigen Überlieferung und verdient Respekt.",
+    "think_about_it": "Warum könnte ein Volk, das von Seen lebt, ein Wesen erfinden, das die Gewässer bewacht?"
+   },
+   "en": {
+    "summary": "Mishipeshu, often translated as 'Great Lynx', is a powerful water being in Anishinaabe and Ojibwe tradition. It lives in deep lakes and rivers.",
+    "origin_and_history": "The being appears in the traditions of several peoples around the Great Lakes, for example the Ojibwe, Odawa and Potawatomi. It is shown with a cat's body, horns, scales on its back and a very long tail. Rock paintings at Agawa Rock in Lake Superior Provincial Park show it together with serpents and a canoe.",
+    "stories_and_traits": "Mishipeshu can stir up storms and currents and tip over canoes. It is seen as the rival of the Thunderbird, the master of the air. It guards the copper of Lake Superior; taking copper from its territory was taboo. Anyone who wanted to cross a lake tried to calm the being with an offering. Some traditions also see it as a protector.",
+    "today": "Mishipeshu lives on in art and storytelling, for example in the paintings of the Ojibwe artist Norval Morrisseau. The Canadian Museum of History has it in its coat of arms. For the Anishinaabe it is part of a living tradition and deserves respect.",
+    "think_about_it": "Why might a people who live by lakes tell of a being that guards the waters?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Mishipeshu"
+  ],
+  "korrekturen": "Entwurf: 'guards copper, offerings' stimmt. Ergänzt: Gegenspieler des Donnervogels, Agawa Rock, Sturm und Strömung. Wikipedia nennt als Opfergaben Tabak und Hunde (Irokesen); das wurde wegen Altersstufe nicht ausgeführt. Hinweis aus dem Entwurf 'Check Anishinaabe-authored sources' bleibt offen: es wurde keine von Anishinaabe verfasste Quelle gelesen. Lebende Tradition: Begegnung bleibt by_alignment_roll (kein Duell).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bewacht Mishipeshu der Überlieferung nach?",
+     "en": "What does Mishipeshu guard, according to the tradition?"
+    },
+    "antworten": {
+     "de": [
+      "Das Kupfer des Oberen Sees",
+      "Das Gold der Flüsse",
+      "Die Fische der Teiche"
+     ],
+     "en": [
+      "The copper of Lake Superior",
+      "The gold of the rivers",
+      "The fish of the ponds"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wer gilt als Gegenspieler von Mishipeshu?",
+     "en": "Who is seen as Mishipeshu's rival?"
+    },
+    "antworten": {
+     "de": [
+      "Der Donnervogel",
+      "Der Schwarzbär",
+      "Der Weiße Büffel"
+     ],
+     "en": [
+      "The Thunderbird",
+      "The black bear",
+      "The white buffalo"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In den Seen im Norden soll etwas Gehörntes unter dem Wasser wachen, das Kupfer niemals hergibt.",
+   "en": "They say something horned watches beneath the northern lakes and never gives up its copper."
+  },
+  "gruss": {
+   "de": "Du stehst an meinem Wasser, Fremde. Zeig mir, dass du Respekt hast.",
+   "en": "You stand at my water, stranger. Show me that you have respect."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe Zähne, aber ich beiße nie. Was bin ich?",
+    "en": "I have teeth but I never bite. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Kamm",
+     "Ein Zaun",
+     "Ein Stein"
+    ],
+    "en": [
+     "A comb",
+     "A fence",
+     "A stone"
+    ]
+   },
+   "geloest": {
+    "de": "Gut. Du kennst die Dinge am Ufer. Fahr in Frieden.",
+    "en": "Good. You know the things on the shore. Travel in peace."
+   },
+   "falsch": {
+    "de": "Nein. Das Wasser vergisst solche Antworten nicht.",
+    "en": "No. The water does not forget such answers."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "muenze",
+   "bitte": {
+    "de": "Wer von meinem Kupfer nimmt, soll etwas zurückgeben. Lege eine Kupfermünze ans Ufer.",
+    "en": "Whoever takes from my copper should give something back. Lay a copper coin on the shore."
+   },
+   "dank": {
+    "de": "Das ist recht. Die Wellen bleiben heute ruhig für dich.",
+    "en": "That is right. The waves will stay calm for you today."
+   }
+  },
+  "gespraech": null
+ },
+ "la-llorona": {
+  "name": {
+   "de": "La Llorona",
+   "en": "La Llorona"
+  },
+  "hintergrund": {
+   "de": "Die »Weinende«: ein Geist, der nachts am Wasser klagt und seine verlorenen Kinder sucht. Sie warnt vor gefährlichen Ufern.",
+   "en": "The 'Weeping Woman': a ghost who cries by the water at night, searching for her lost children. She warns of dangerous shores."
+  },
+  "wiki": {
+   "de": {
+    "summary": "La Llorona, »die Weinende«, ist ein Geist aus den Sagen Mexikos und Lateinamerikas. Sie geht nachts an Flüssen und Seen entlang und klagt um ihre verlorenen Kinder.",
+    "origin_and_history": "Die bekannteste Fassung erzählt von einer Frau, die ihre Kinder in tiefer Trauer und Schuld verloren hat und nun keine Ruhe findet. Forscher sehen Verbindungen zu aztekischen Vorzeichen, etwa einer weinenden Frau im Florentiner Codex, und zur Göttin Cihuacóatl, doch das ist umstritten. Es gibt auch europäische Gespenster mit ähnlichen Zügen, zum Beispiel die Weiße Frau. In der Kolonialzeit wurde sie mit La Malinche verknüpft.",
+    "stories_and_traits": "Wer ihr Weinen hört, soll Unglück erleben. Eltern nutzten die Sage, um Kinder nachts vom gefährlichen Wasser fernzuhalten. Je nach Land erzählt man sie anders: In Kolumbien heißt sie in manchen Gegenden María Pardo, in Ecuador soll sie Menschen den kleinen Finger nehmen.",
+    "today": "La Llorona kommt in Liedern, Büchern und Filmen vor, zum Beispiel im Lied »La Llorona« im Film »Coco«. Manche Künstlerinnen sehen in ihr heute auch eine Beschützerin des Wassers.",
+    "think_about_it": "Warum erzählen sich Menschen Geschichten, die Kindern ein bisschen Angst machen sollen?"
+   },
+   "en": {
+    "summary": "La Llorona, 'the Weeping Woman', is a ghost from the legends of Mexico and Latin America. She walks along rivers and lakes at night, mourning her lost children.",
+    "origin_and_history": "The best-known version tells of a woman who lost her children in deep grief and guilt and now cannot rest. Scholars see links to Aztec omens, such as a weeping woman in the Florentine Codex, and to the goddess Cihuacóatl, but this is debated. Europe has similar ghosts too, for example the White Lady. In colonial times she was linked with La Malinche.",
+    "stories_and_traits": "Whoever hears her weeping is said to meet misfortune. Parents used the tale to keep children away from dangerous water at night. Every country tells it differently: in parts of Colombia she is called María Pardo, and in Ecuador she is said to take the little finger of those she meets.",
+    "today": "La Llorona appears in songs, books and films, for example the song 'La Llorona' in the film 'Coco'. Some artists today also see her as a protector of water.",
+    "think_about_it": "Why do people tell stories that are meant to frighten children a little?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/La_Llorona"
+  ],
+  "korrekturen": "Entwurf 'ertränkte ihre Kinder' wurde im Text nur angedeutet (Verlust der Kinder). Der Entwurf sprach von 'Aztec omens und Cihuacoatl' - belegt ist der Zusammenhang als Forschungsmeinung (Sahagún, Florentiner Codex), bleibt umstritten. Andere Motive (Untreue, Scham) wurden aus Altersgründen nicht ausgeführt. Quelle nur bis etwa Zeichen 100000 gelesen. Film 'Coco' enthält das Lied, nicht die Figur.",
+  "fsk": 12,
+  "fsk_grund": "Trauer um verlorene Kinder und Gefahr am Wasser, nur angedeutet",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wozu erzählten Eltern die Sage von La Llorona oft?",
+     "en": "What did parents often use the La Llorona tale for?"
+    },
+    "antworten": {
+     "de": [
+      "Um Kinder nachts vom gefährlichen Wasser fernzuhalten",
+      "Um Kindern das Schwimmen beizubringen",
+      "Um zu erklären, woher der Regen kommt"
+     ],
+     "en": [
+      "To keep children away from dangerous water at night",
+      "To teach children how to swim",
+      "To explain where rain comes from"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Mit welcher aztekischen Göttin wird La Llorona manchmal in Verbindung gebracht?",
+     "en": "With which Aztec goddess is La Llorona sometimes linked?"
+    },
+    "antworten": {
+     "de": [
+      "Cihuacóatl",
+      "Quetzalcóatl",
+      "Coatlicue"
+     ],
+     "en": [
+      "Cihuacóatl",
+      "Quetzalcoatl",
+      "Coatlicue"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Nachts am Ufer soll man manchmal jemanden weinen hören, den man nie zu Gesicht bekommt.",
+   "en": "At night by the shore you can sometimes hear someone crying whom you never get to see."
+  },
+  "gruss": {
+   "de": "Ayyy... meine Kinder... Hast du sie gesehen? Geh nicht zu nah ans Wasser!",
+   "en": "Ayyy... my children... Have you seen them? Do not go too near the water!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "iara": {
+  "name": {
+   "de": "Iara",
+   "en": "Iara"
+  },
+  "hintergrund": {
+   "de": "Brasilianische »Mutter der Wasser«. Mit ihrem Gesang soll sie Männer ans Ufer locken und in die Tiefe ziehen.",
+   "en": "Brazilian 'Mother of the Waters'. With her singing she is said to lure men to the shore and pull them into the depths."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Iara, auch Mãe das Águas (»Mutter der Wasser«) genannt, ist eine Wasserfrau aus Brasilien. Sie lockt Menschen mit ihrem Gesang ans Wasser.",
+    "origin_and_history": "Sie beruht auf Glaubensvorstellungen der Tupi und Guaraní und könnte aus Ipupiara, einem Wassermonster der Indigenen, entstanden sein. Ihr Name stammt aus dem Nheengatu und heißt etwa »Frau des Wassers«. Später vermischte sie sich mit europäischen Bildern von Sirenen und Meerjungfrauen.",
+    "stories_and_traits": "Frühe Berichte beschreiben Iara mit dunklem Haar und dunkler Haut. Dichter des 19. Jahrhunderts gaben ihr blondes oder grünes Haar. Es heißt, sie lockt Männer mit ihrem Gesang und zieht sie in ihr Reich unter Wasser; manche kehrten verwirrt zurück. Eine Erzählung berichtet von einer Kriegerin, die von eifersüchtigen Brüdern verstoßen und in eine Wasserfrau verwandelt wurde.",
+    "today": "Iara oder Yara ist in Brasilien ein beliebter Mädchenname. Sie kommt in Filmen und Serien vor, und eine Bronzestatue von ihr steht am Palácio da Alvorada in Brasília.",
+    "think_about_it": "Wie verändert sich eine Sage, wenn Dichter sie neu erzählen?"
+   },
+   "en": {
+    "summary": "Iara, also called Mãe das Águas ('Mother of the Waters'), is a water woman from Brazil. She lures people to the water with her singing.",
+    "origin_and_history": "She is based on beliefs of the Tupi and Guaraní and may have grown out of Ipupiara, an Indigenous water monster. Her name comes from Nheengatu and means roughly 'lady of the water'. Later she mixed with European images of sirens and mermaids.",
+    "stories_and_traits": "Early accounts describe Iara with dark hair and dark skin. Poets of the 19th century gave her blonde or green hair. It is said she lures men with her singing and pulls them into her home underwater; some came back confused. One tale tells of a warrior maiden who was cast out by jealous brothers and turned into a water woman.",
+    "today": "Iara or Yara is a popular girl's name in Brazil. She appears in films and series, and a bronze statue of her stands at the Palácio da Alvorada in Brasília.",
+    "think_about_it": "How does a legend change when poets tell it anew?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Iara_(mythology)"
+  ],
+  "korrekturen": "Entwurf 'River woman who lures men' stimmt, aber Aussehen (blond/grün) ist literarisch (19. Jh.), Original dunkel. Name = Nheengatu. Entwurf-Zusatz 'Beschützerin der Flüsse' ist NICHT belegt (nur in einem Comic von 2021) und wurde weggelassen. Die Rache-Geschichte der Kriegerin wurde entschärft.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Woher stammt der Name Iara?",
+     "en": "Where does the name Iara come from?"
+    },
+    "antworten": {
+     "de": [
+      "Aus dem Nheengatu, etwa »Frau des Wassers«",
+      "Aus dem Spanischen, »die Singende«",
+      "Aus dem Portugiesischen, »Königin des Meeres«"
+     ],
+     "en": [
+      "From Nheengatu, roughly 'lady of the water'",
+      "From Spanish, 'the singer'",
+      "From Portuguese, 'queen of the sea'"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wer gab Iara im 19. Jahrhundert blondes oder grünes Haar?",
+     "en": "Who gave Iara blonde or green hair in the 19th century?"
+    },
+    "antworten": {
+     "de": [
+      "Dichter und Schriftsteller",
+      "Die Tupi in ihren ältesten Geschichten",
+      "Händler aus Europa"
+     ],
+     "en": [
+      "Poets and writers",
+      "The Tupi in their oldest stories",
+      "Traders from Europe"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wer am Fluss einen wunderschönen Gesang hört, sollte lieber nicht nachsehen, woher er kommt.",
+   "en": "If you hear a beautiful song by the river, better not go and see where it comes from."
+  },
+  "gruss": {
+   "de": "Komm näher, Wanderer. Mein Lied ist süß, und das Wasser ist so kühl...",
+   "en": "Come closer, wanderer. My song is sweet, and the water is so cool..."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "amaru": {
+  "name": {
+   "de": "Amaru",
+   "en": "Amaru"
+  },
+  "hintergrund": {
+   "de": "Riesige Schlange der Anden, oft zweiköpfig, die tief unten in Seen und Flüssen lebt und Welten verbindet.",
+   "en": "Giant serpent of the Andes, often two-headed, living deep in lakes and rivers and linking worlds."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Amaru ist eine riesige Schlange oder ein Drache aus der Mythologie der Anden. Auf Aymara heißt er auch Katari und wird die »kosmische Schlange« genannt.",
+    "origin_and_history": "Im Glauben der Inka war der Amaru eine mächtige, doppelköpfige Schlange, die unter der Erde und auf dem Grund von Seen und Flüssen lebt. Er verbindet die Welt der Menschen mit der Geisterwelt und der Unterwelt. In Tiwanaku zeigt das Sonnentor einen Amaru mit Vogel- und Pumaköpfen.",
+    "stories_and_traits": "Er gehört zu Regenbogen, Sturm, Hagel und dem Wasser, das die Felder bewässert, und gilt meist als wohlwollend, aber nicht immer. Bei den Huanca im Mantaro-Tal erzählt man, dass der Gott Wiracocha zwei Amarus erschuf, einen dunklen und einen weißen. Nach ihrem Kampf wurden die sterbenden Schlangen zu zwei Gebirgsketten. Bei Gewittern wedeln Bauern mit ihren Hüten, damit Helden den Amaru vertreiben, wenn er Hagel auf die Felder werfen will.",
+    "today": "Der Amaru gehört bis heute zum kulturellen Erbe der Anden. Der Name taucht auch in der Geschichte auf, doch die gelesene Quelle erklärt das nicht näher.",
+    "think_about_it": "Warum kann dasselbe Wesen im Glauben der Anden Wasser bringen und gleichzeitig Hagel schicken?"
+   },
+   "en": {
+    "summary": "The Amaru is a giant serpent or dragon from the mythology of the Andes. In Aymara it is also called Katari and is known as the 'cosmic serpent'.",
+    "origin_and_history": "In Inca belief, the Amaru was a mighty, double-headed serpent living underground and at the bottom of lakes and rivers. It links the human world with the spirit world and the underworld. At Tiwanaku, the Gateway of the Sun shows an Amaru with bird and puma heads.",
+    "stories_and_traits": "It is tied to rainbows, storms, hail and the water that irrigates the fields, and is usually seen as kindly, but not always. Among the Huanca of the Mantaro Valley it is told that the god Wiracocha made two Amarus, one dark and one white. After their battle, the dying serpents became two mountain ranges. During thunderstorms, farmers wave their hats so that heroes will drive the Amaru away when it tries to scatter hail on the crops.",
+    "today": "The Amaru is still part of the cultural heritage of the Andes. The name also appears in history, but the source I read does not explain this further.",
+    "think_about_it": "Why can the same being bring water and send hail in Andean belief?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Amaru_(mythology)"
+  ],
+  "korrekturen": "Entwurf 'Túpac Amaru zeigt politische Macht' ist in der gelesenen Quelle nicht belegt und wurde weggelassen. Ergänzt: Regenbogen/Hagel, Huanca-Legende, Gestalt je nach Quelle verschieden. Die Quelle selbst fordert mehr Belege. Andische Quellen nicht geprüft (Entwurf: 'Verify Andean sources'). Teile der Überlieferung sind in den Anden lebendig. Begegnung von legendary_duel auf riddle geändert (Entscheidung der Leitung): verehrte Gestalt einer heute lebendigen andinen Tradition, daher kein Duell.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was taten Bauern bei Gewittern, damit Helden den Amaru vertreiben?",
+     "en": "What did farmers do during thunderstorms so that heroes would drive away the Amaru?"
+    },
+    "antworten": {
+     "de": [
+      "Sie wedelten mit ihren Hüten",
+      "Sie schlugen auf Trommeln",
+      "Sie zündeten Feuer an"
+     ],
+     "en": [
+      "They waved their hats",
+      "They beat drums",
+      "They lit fires"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wozu wurden die beiden kämpfenden Amarus der Huanca-Sage am Ende?",
+     "en": "What did the two fighting Amarus of the Huanca legend become in the end?"
+    },
+    "antworten": {
+     "de": [
+      "Zu zwei Gebirgsketten",
+      "Zu zwei Seen",
+      "Zu zwei Flüssen"
+     ],
+     "en": [
+      "Two mountain ranges",
+      "Two lakes",
+      "Two rivers"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Hochlandsee soll tief unten etwas Riesiges liegen, das bei Gewitter erwacht.",
+   "en": "They say something huge lies deep down in the highland lake and wakes in thunderstorms."
+  },
+  "gruss": {
+   "de": "Sss... Zwei Köpfe sehen mehr als einer. Was suchst du an meinem Wasser?",
+   "en": "Sss... Two heads see more than one. What do you seek at my water?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich lebe, wenn man mich füttert, und sterbe, wenn man mir Wasser gibt. Was bin ich?",
+    "en": "I live when you feed me, and I die when you give me water. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Feuer",
+     "Eine Pflanze",
+     "Eine Schlange"
+    ],
+    "en": [
+     "A fire",
+     "A plant",
+     "A snake"
+    ]
+   },
+   "geloest": {
+    "de": "Sss... Ein Feuer, ja. Selbst ich, Herr des Wassers, muss es achten. Geh in Frieden.",
+    "en": "Sss... A fire, yes. Even I, lord of the waters, must respect it. Go in peace."
+   },
+   "falsch": {
+    "de": "Sss... Nein. Mein Wasser würde es löschen. Denk noch einmal nach.",
+    "en": "Sss... No. My water would put it out. Think again."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "boto": {
+  "name": {
+   "de": "Boto",
+   "en": "Boto"
+  },
+  "hintergrund": {
+   "de": "Der rosa Amazonas-Flussdelfin, der sich der Sage nach als Mann mit Hut an Land verwandelt.",
+   "en": "The pink Amazon river dolphin, which in legend turns into a man with a hat on land."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Boto ist ein rosa Flussdelfin aus dem Amazonas. In den Sagen Nordbrasiliens kann er sich in einen Menschen verwandeln und an Land kommen.",
+    "origin_and_history": "Der Name Boto stammt aus der Sprache der Menschen am Amazonas. Auf Portugiesisch heißt er auch »Boto cor-de-rosa«, rosa Boto. Die Sage erzählt, er verwandle sich in einen Mann und werbe um junge Frauen.",
+    "stories_and_traits": "Nach der Überlieferung trägt der verwandelte Boto einen Hut, um das Loch auf seinem Kopf zu verbergen, durch das er atmet. Die Sage spricht auch von der Encante, einer goldenen Stadt unter Wasser, die er beherrschen soll. Der Boto gilt als verzaubert, und man erzählt sich manchmal, ein Kind habe einen Boto als Vater.",
+    "today": "Der Boto ist in Gefahr, weil Menschen ihn jagen, etwa als Köder für Fische, oder er sich in Fischernetzen verfängt. Man vermutet, dass sein Ruf als Zauberwesen die Tiere lange geschützt hat. Männchen können rosa sein; die Farbe kommt vermutlich von Narben.",
+    "think_about_it": "Warum könnte der Glaube an ein Zauberwesen ein echtes Tier schützen?"
+   },
+   "en": {
+    "summary": "The boto is a pink river dolphin from the Amazon. In the legends of northern Brazil it can turn into a human and come ashore.",
+    "origin_and_history": "The name boto comes from the languages of the people along the Amazon. In Portuguese it is also called 'boto cor-de-rosa', pink boto. The legend says it turns into a man and courts young women.",
+    "stories_and_traits": "According to tradition, the transformed boto wears a hat to hide the hole on its head through which it breathes. The legend also speaks of the Encante, a golden city under water that it is said to rule. The boto is seen as enchanted, and people sometimes say a child had a boto for a father.",
+    "today": "The boto is in danger because people hunt it, for example for fishing bait, or it gets caught in fishing nets. It is thought that its reputation as a magical being long protected the animals. Males can be pink; the colour probably comes from scars.",
+    "think_about_it": "Why might belief in a magical being protect a real animal?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Boto",
+   "https://www.nationalgeographic.com/animals/mammals/facts/amazon-river-dolphin"
+  ],
+  "korrekturen": "Entwurf: 'handsome man in white to seduce women' - Wikipedia sagt nur: Menschengestalt oder Meermann, wirbt um Frauen; weiße Kleidung ist in den gelesenen Quellen nicht belegt, daher weggelassen. Hut gegen das Blasloch und Encante laut National Geographic. 'Uncomfortable truths/Vaterschaft' nur als vorsichtiger Hinweis, die Deutung stand in keiner gelesenen Quelle. Die Seite 'Boto (folklore)' gibt es nicht (404); die Quelle ist die Seite zum Tier. Gefährdungsstatus nicht belegt, nur Bedrohung durch Jagd. Die Sage berichtet von Schwängerung, im Text weggelassen (Altersstufe).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Warum trägt der Boto in der Sage einen Hut?",
+     "en": "Why does the boto wear a hat in the legend?"
+    },
+    "antworten": {
+     "de": [
+      "Um das Atemloch auf seinem Kopf zu verbergen",
+      "Um sich vor der Sonne zu schützen",
+      "Um wie ein Fischer auszusehen"
+     ],
+     "en": [
+      "To hide the hole on its head that it breathes through",
+      "To protect itself from the sun",
+      "To look like a fisherman"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie heißt die goldene Stadt unter Wasser, über die der Boto herrschen soll?",
+     "en": "What is the golden city under water called that the boto is said to rule?"
+    },
+    "antworten": {
+     "de": [
+      "Encante",
+      "Manaus",
+      "El Dorado"
+     ],
+     "en": [
+      "Encante",
+      "Manaus",
+      "El Dorado"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Fremder mit Hut soll beim Fest am Fluss aufgetaucht sein, der nie seinen Hut abnahm.",
+   "en": "A stranger who never took off his hat is said to have appeared at the festival by the river."
+  },
+  "gruss": {
+   "de": "Guten Abend! Ja, der Hut bleibt auf. Das ist so Mode bei mir. Wollen wir ein Rätsel versuchen?",
+   "en": "Good evening! Yes, the hat stays on. That is simply my style. Shall we try a riddle?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was gehört dir, wird aber von anderen öfter benutzt als von dir?",
+    "en": "What belongs to you but is used by others more than by you?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Name",
+     "Dein Hut",
+     "Dein Schatten"
+    ],
+    "en": [
+     "Your name",
+     "Your hat",
+     "Your shadow"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Dein Name. Meinen verrate ich dir nicht, aber du hast mich ertappt. Gute Nacht!",
+    "en": "Right! Your name. I will not tell you mine, but you have caught me out. Good night!"
+   },
+   "falsch": {
+    "de": "Falsch geraten! Aber der Fluss trägt dich nicht fort, keine Angst.",
+    "en": "Wrong guess! But the river will not carry you off, do not worry."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "el-moh-n": {
+  "name": {
+   "de": "El Mohán",
+   "en": "El Mohán"
+  },
+  "hintergrund": {
+   "de": "Behaarter Flussmann Kolumbiens, der in Höhlen am Ufer haust und Fischer und Bootsleute erschreckt.",
+   "en": "Hairy river man of Colombia who lives in caves by the bank and scares fishermen and boatmen."
+  },
+  "wiki": {
+   "de": {
+    "summary": "El Mohán ist ein Wesen aus der Sagenwelt Kolumbiens, vor allem aus dem Gebiet von Tolima und Huila am Fluss Magdalena. Er gilt als Herr der Gewässer.",
+    "origin_and_history": "Man beschreibt ihn meist als riesigen, behaarten Mann mit langem, zotteligem Haar. Manche Berichte erwähnen auch glühende Augen und lange, scharfe Nägel. Er soll in Höhlen nahe an Bächen, Flüssen und Lagunen leben und nachts am Fluss zu sehen sein.",
+    "stories_and_traits": "Er erschreckt Menschen, die am Fluss arbeiten, mit lautem Rufen und Lachen: Fischer, Bootsleute und Wäscherinnen. Die Geschichten unterscheiden sich je nach Gegend. In Cundinamarca spielt er auf der Gitarre oder Flöte, in Tolima fährt er auf einem Floß und raucht Tabak gegen die Mücken.",
+    "today": "El Mohán ist vor allem als Geschichte aus der Volkskultur bekannt. Manche sehen in ihm eine Mahnung, den Fluss zu achten und nicht zu viel zu fischen, doch das ist eine Deutung von heute.",
+    "think_about_it": "Warum denkt sich eine Gemeinschaft ein Wesen aus, das am Fluss aufpasst?"
+   },
+   "en": {
+    "summary": "El Mohán is a being from the legends of Colombia, mostly from the Tolima and Huila area on the Magdalena River. He is seen as lord of the waters.",
+    "origin_and_history": "He is usually described as a huge, hairy man with long, shaggy hair. Some accounts also mention glowing eyes and long, sharp nails. He is said to live in caves near streams, rivers and lagoons and to be seen at the river at night.",
+    "stories_and_traits": "He scares people who work at the river with loud shouting and laughter: fishermen, boatmen and washerwomen. The stories differ from place to place. In Cundinamarca he plays the guitar or flute, in Tolima he travels on a raft and smokes tobacco against the mosquitoes.",
+    "today": "El Mohán is mainly known as a story from folk culture. Some see in him a reminder to respect the river and not to overfish, but that is a reading of today.",
+    "think_about_it": "Why does a community invent a being who watches over the river?"
+   }
+  },
+  "quellen": [
+   "https://es.wikipedia.org/wiki/Moh%C3%A1n"
+  ],
+  "korrekturen": "Entwurf 'protects the river and lures fishermen' ist so nicht belegt: die Quelle beschreibt ihn als Schreck der Flussarbeiter, nicht als Schützer; Schutz/Überfischung ist eine moderne Deutung und so gekennzeichnet. Muisca-Verbindung nicht belegt, weggelassen. Heimat in der Quelle: Tolima/Huila, in Varianten Cundinamarca und Córdoba. Nur spanische Wikipedia gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wo soll El Mohán der Sage nach wohnen?",
+     "en": "Where is El Mohán said to live?"
+    },
+    "antworten": {
+     "de": [
+      "In Höhlen nahe an Bächen, Flüssen und Lagunen",
+      "In den Wipfeln der Urwaldbäume",
+      "In einem Haus aus Schilf mitten im Meer"
+     ],
+     "en": [
+      "In caves near streams, rivers and lagoons",
+      "In the treetops of the rainforest",
+      "In a reed house in the middle of the sea"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was raucht El Mohán in Tolima der Sage nach gegen die Mücken?",
+     "en": "According to the Tolima tales, what does El Mohán smoke against mosquitoes?"
+    },
+    "antworten": {
+     "de": [
+      "Tabak",
+      "Kräuter",
+      "Pfeifenkraut"
+     ],
+     "en": [
+      "Tobacco",
+      "Herbs",
+      "Pipe grass"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Nachts am Magdalena soll jemand lachen, dessen Haare bis zum Boden hängen.",
+   "en": "At night on the Magdalena someone is said to laugh whose hair hangs down to the ground."
+  },
+  "gruss": {
+   "de": "Hahaha! Haben dich meine Haare erschreckt? Das ist mein Fluss, kleiner Mensch!",
+   "en": "Hahaha! Did my hair frighten you? This is my river, little human!"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr davon da ist, desto weniger siehst du. Was ist es?",
+    "en": "The more of it there is, the less you can see. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Dunkelheit",
+     "Hunger",
+     "Wissen"
+    ],
+    "en": [
+     "Darkness",
+     "Hunger",
+     "Knowledge"
+    ]
+   },
+   "geloest": {
+    "de": "Ho ho, du bist ein Kluger! In der Nacht am Fluss weiß ich das gut. Ich lasse dich passieren.",
+    "en": "Ho ho, you are a clever one! At the river by night I know that well. I will let you pass."
+   },
+   "falsch": {
+    "de": "Hahaha! Falsch! Aber ich bin heute gnädig.",
+    "en": "Hahaha! Wrong! But I am merciful today."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "fisch",
+   "bitte": {
+    "de": "Die Fischer nehmen zu viel! Bring mir einen Fisch, den ich zurück in den Fluss setzen kann.",
+    "en": "The fishermen take too much! Bring me a fish that I can put back into the river."
+   },
+   "dank": {
+    "de": "So ist es recht: Der Fluss muss voll bleiben. Du bist mir willkommen.",
+    "en": "That is as it should be: the river must stay full. You are welcome here."
+   }
+  },
+  "gespraech": null
+ },
+ "mama-dlo-maman-de-l-eau": {
+  "name": {
+   "de": "Mama Dlo (Maman de l'Eau)",
+   "en": "Mama Dlo (Maman de l'Eau)"
+  },
+  "hintergrund": {
+   "de": "Halb Frau, halb Schlange: die Beschützerin der Flüsse und ihrer Tiere in der Karibik.",
+   "en": "Half woman, half snake: the protector of the rivers and their animals in the Caribbean."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Mama Dlo oder Mama D'Leau ist eine Gestalt aus den Sagen von Trinidad und Tobago, Saint Lucia und Dominica. Sie gilt als Beschützerin und Heilerin aller Flusstiere.",
+    "origin_and_history": "Ihr Name kommt aus dem Französischen: »Maman de l'eau«, Mutter des Flusses. Man zeichnet sie meist als schöne Frau mit langem Haar, deren Körper ab der Hüfte eine Schlange ist. Sie hat eine gespaltene Zunge und kämmt ihr Schlangenhaar mit einem goldenen Kamm.",
+    "stories_and_traits": "Sie wacht über die Flüsse und ihre Tiere. Es heißt, wer das Wasser stört oder Tiere verletzt, bekommt es mit ihr zu tun. Ihr Gegenstück ist Papa Bois, der Hüter des Waldes, der ebenfalls Jäger tief in den Wald lockt, bis sie sich verirren. Die beiden gelten in manchen Erzählungen als Paar.",
+    "today": "Mama Dlo wird in der Karibik gern erzählt, wenn es um den Schutz von Natur und Wasser geht. Je nach Insel sieht sie ein wenig anders aus.",
+    "think_about_it": "Was könnte Mama Dlo heute zu Menschen sagen, die Flüsse verschmutzen?"
+   },
+   "en": {
+    "summary": "Mama Dlo or Mama D'Leau is a figure from the legends of Trinidad and Tobago, Saint Lucia and Dominica. She is seen as protector and healer of all river animals.",
+    "origin_and_history": "Her name comes from French: 'maman de l'eau', mother of the river. She is usually shown as a beautiful woman with long hair whose body from the waist down is a snake. She has a forked tongue and combs her snake hair with a golden comb.",
+    "stories_and_traits": "She watches over the rivers and their animals. It is said that whoever disturbs the water or hurts animals will have to deal with her. Her counterpart is Papa Bois, keeper of the forest, who also lures hunters deep into the woods until they are lost. In some tales the two are a couple.",
+    "today": "Mama Dlo is still told about in the Caribbean when it comes to protecting nature and water. She looks a little different from island to island.",
+    "think_about_it": "What might Mama Dlo say today to people who pollute rivers?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Mama_D%27Leau",
+   "https://en.wikipedia.org/wiki/Papa_Bois"
+  ],
+  "korrekturen": "Entwurf 'punishes polluters and poachers' ist als Verschmutzer-Bestrafung nicht belegt (Verschmutzung ist moderne Deutung) und wurde als »es heißt« auf 'Wasser stören / Tiere verletzen' abgeschwächt; diese Bestrafungsrolle stand nur in einer Suchzusammenfassung, nicht in einer gelesenen Seite. Gelesen: Mama D'Leau und Papa Bois (Wikipedia). 'Trinidad and French Caribbean' präzisiert zu Trinidad und Tobago, Saint Lucia, Dominica. Mögliche Verbindung zu Mami Wata/Yemanjá wird in Quellen genannt, nicht ausgeführt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was ist Mama Dlo ab der Hüfte abwärts?",
+     "en": "What is Mama Dlo from the waist down?"
+    },
+    "antworten": {
+     "de": [
+      "Eine Schlange",
+      "Ein Fischschwanz",
+      "Ein Krokodil"
+     ],
+     "en": [
+      "A snake",
+      "A fish tail",
+      "A crocodile"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie heißt Mama Dlos Gegenstück, der Hüter des Waldes?",
+     "en": "What is the name of Mama Dlo's counterpart, the keeper of the forest?"
+    },
+    "antworten": {
+     "de": [
+      "Papa Bois",
+      "Papa Legba",
+      "Papa Doc"
+     ],
+     "en": [
+      "Papa Bois",
+      "Papa Legba",
+      "Papa Doc"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Oben in den Bergen soll an einem stillen Becken eine Frau mit goldenem Kamm sitzen, die jedes Tier am Fluss kennt.",
+   "en": "High in the mountains, a woman with a golden comb is said to sit by a still pool, knowing every animal on the river."
+  },
+  "gruss": {
+   "de": "Sei gegrüßt, kleiner Gast. Du kommst zu meinem Fluss. Hilfst du mir, ihn gesund zu halten?",
+   "en": "Greetings, little guest. You have come to my river. Will you help me keep it healthy?"
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "kraeuter",
+   "bitte": {
+    "de": "Ein Tier am Ufer ist verletzt. Bring mir Heilkräuter, damit ich es versorgen kann.",
+    "en": "An animal on the bank is hurt. Bring me healing herbs so that I can tend to it."
+   },
+   "dank": {
+    "de": "Danke. Der Fluss dankt dir, und ich erinnere mich an dich.",
+    "en": "Thank you. The river thanks you, and I will remember you."
+   }
+  },
+  "gespraech": null
+ },
+ "ogopogo": {
+  "name": {
+   "de": "Ogopogo",
+   "en": "Ogopogo"
+  },
+  "hintergrund": {
+   "de": "Schlangenartiges Seeungeheuer im Okanagan Lake in Kanada, das die Syilx als Wassergeist n'ha-a-itk kennen.",
+   "en": "Serpent-like lake monster in Okanagan Lake, Canada, known to the Syilx as the water spirit n'ha-a-itk."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Ogopogo ist ein angebliches Seeungeheuer im Okanagan Lake in British Columbia, Kanada. Man beschreibt ihn als bis zu 15 Meter lange, dunkle Schlange.",
+    "origin_and_history": "Die Syilx und Secwepemc kennen das Wesen schon lange als n'ha-a-itk. Nach manchen Berichten ist es ein gefährlicher Wassergeist, nach Angaben der Syilx ein heiliger, schützender Geist, den man achten soll. Den Namen Ogopogo bekam es erst im frühen 20. Jahrhundert, wohl nach einem englischen Varieté-Lied von 1924.",
+    "stories_and_traits": "Zeugen berichten von dunkler, glatter Haut und einem sich windenden Körper. Der älteste genannte Bericht stammt von Susan Allison aus dem Jahr 1872. Forschende vermuten, dass hinter vielen Sichtungen Otter, Wasservögel, Biber, treibende Baumstämme oder Wasserhosen stecken. Suchaktionen mit Sonar und Unterwasserkameras fanden keinen Beweis.",
+    "today": "Der Ogopogo ist Teil der Tourismuswerbung der Region und taucht in Serien und Spielen auf. Für die Syilx ist n'ha-a-itk ein Teil ihrer Überlieferung und verdient Respekt.",
+    "think_about_it": "Warum sind Seen so gute Orte für Geschichten über Ungeheuer?"
+   },
+   "en": {
+    "summary": "The Ogopogo is an alleged lake monster in Okanagan Lake in British Columbia, Canada. It is described as a dark serpent up to 15 metres long.",
+    "origin_and_history": "The Syilx and Secwepemc have long known the being as n'ha-a-itk. In some accounts it is a dangerous water spirit; according to the Syilx it is a sacred, protective spirit to be respected. The name Ogopogo only came in the early 20th century, probably from an English music-hall song of 1924.",
+    "stories_and_traits": "Witnesses report dark, smooth skin and a body that undulates. The oldest account cited is from Susan Allison in 1872. Researchers think many sightings are otters, waterfowl, beavers, floating logs or waterspouts. Searches with sonar and underwater cameras found no proof.",
+    "today": "The Ogopogo is part of the region's tourism advertising and appears in series and games. For the Syilx, n'ha-a-itk is part of their tradition and deserves respect.",
+    "think_about_it": "Why are lakes such good places for stories about monsters?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Ogopogo"
+  ],
+  "korrekturen": "Entwurf 'tied to Syilx stories of a lake spirit' stimmt, aber Berichte sind uneins (gefährlich vs. heilig und schützend); Name Ogopogo stammt vom Varieté-Lied. Sichtungen sind nicht bewiesen. Ogopogo ist ein angebliches Tier (Cryptid) und zugleich ein Wesen der Syilx-Tradition.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie nennen die Syilx das Wesen im Okanagan Lake?",
+     "en": "What do the Syilx call the being in Okanagan Lake?"
+    },
+    "antworten": {
+     "de": [
+      "n'ha-a-itk",
+      "Ogopogo",
+      "Wendigo"
+     ],
+     "en": [
+      "n'ha-a-itk",
+      "Ogopogo",
+      "Wendigo"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Woher stammt wohl der Name Ogopogo?",
+     "en": "Where does the name Ogopogo probably come from?"
+    },
+    "antworten": {
+     "de": [
+      "Von einem englischen Varieté-Lied",
+      "Von einem Fischer namens Ogo",
+      "Aus der Sprache der Syilx"
+     ],
+     "en": [
+      "From an English music-hall song",
+      "From a fisherman named Ogo",
+      "From the language of the Syilx"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf dem großen See im Westen soll sich manchmal ein langer, dunkler Rücken durchs Wasser wellen.",
+   "en": "On the big lake in the west a long dark back is said to ripple through the water at times."
+  },
+  "gruss": {
+   "de": "Blubb... Der See ist tief, und ich bin lang. Magst du ein Rätsel?",
+   "en": "Blub... The lake is deep, and I am long. Do you like a riddle?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was geht um die ganze Welt, bleibt aber immer in seiner Ecke?",
+    "en": "What travels all around the world but always stays in its corner?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Briefmarke",
+     "Ein Kompass",
+     "Ein Globus"
+    ],
+    "en": [
+     "A stamp",
+     "A compass",
+     "A globe"
+    ]
+   },
+   "geloest": {
+    "de": "Genau! Ich selbst bleibe im See, aber meine Geschichte reist weit.",
+    "en": "Exactly! I stay in my lake, but my story travels far."
+   },
+   "falsch": {
+    "de": "Blubb! Falsch. Die Briefmarke klebt in ihrer Ecke und lacht.",
+    "en": "Blub! Wrong. The stamp sits in its corner and laughs."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "champ": {
+  "name": {
+   "de": "Champ",
+   "en": "Champ"
+  },
+  "hintergrund": {
+   "de": "Angebliches Seeungeheuer im Lake Champlain zwischen den USA und Kanada. Beweise gibt es bis heute keine.",
+   "en": "Alleged lake monster in Lake Champlain between the USA and Canada. There is still no proof."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Champ ist ein angebliches Seeungeheuer im Lake Champlain, der zwischen New York, Vermont und Québec liegt. Bewiesen ist seine Existenz nicht.",
+    "origin_and_history": "Die Geschichte wird mit Legenden von Mohawk und Irokesen über Riesenschlangen verbunden. Oft heißt es, Samuel de Champlain habe 1609 das Wesen gesehen, aber dafür gibt es keinen Beleg; die Behauptung taucht erst 1970 in einem Zeitschriftenartikel auf. Champlain beschrieb vermutlich einen großen Fisch, den Langnasen-Knochenhecht. Berichte über eine Seeschlange gibt es seit 1819, und 1883 meldete ein Sheriff eine Wasserschlange.",
+    "stories_and_traits": "Der Schausteller P. T. Barnum setzte 1873 und 1887 Belohnungen für den Fang aus. Das berühmteste Foto machte 1977 Sandra Mansi: Es zeigt ein Tier mit langem Hals, doch das Negativ ging verloren und der Ort ist unklar; vielleicht ist es ein Baumstamm. Unterwasseraufnahmen von 2003 klangen nach Delfinen oder Belugas, die im See nicht vorkommen.",
+    "today": "Champ ist ein Aushängeschild der Gegend. In Port Henry gibt es jeden August den »Champ Day«, und das Maskottchen eines Baseballteams in Vermont heißt Champ.",
+    "think_about_it": "Wann ist ein Foto ein Beweis, und wann nicht?"
+   },
+   "en": {
+    "summary": "Champ is an alleged lake monster in Lake Champlain, which lies between New York, Vermont and Québec. Its existence is not proven.",
+    "origin_and_history": "The story is tied to Mohawk and Iroquois legends of giant serpents. It is often said that Samuel de Champlain saw the creature in 1609, but there is no evidence for this; the claim first appears in a magazine article in 1970. Champlain probably described a large fish, the longnose gar. Reports of a lake serpent go back to 1819, and in 1883 a sheriff reported a water serpent.",
+    "stories_and_traits": "The showman P. T. Barnum offered rewards for catching it in 1873 and 1887. The most famous photo was taken by Sandra Mansi in 1977: it shows an animal with a long neck, but the negative was lost and the place is unclear; it may be a log. Underwater recordings from 2003 sounded like dolphins or belugas, which do not live in the lake.",
+    "today": "Champ is a trademark of the region. In Port Henry there is a 'Champ Day' every August, and the mascot of a Vermont baseball team is called Champ.",
+    "think_about_it": "When is a photo proof, and when is it not?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Champ_(folklore)"
+  ],
+  "korrekturen": "Entwurf 'Photos and sonar claims are unverified': Sonar steht nicht in der Quelle, dort sind es Tonaufnahmen von 2003. Die Champlain-Sichtung von 1609 ist nicht belegt. Champ ist ein angebliches Tier (Cryptid), kein überliefertes Wesen. Neuere Drohnenaufnahmen (2024+) wurden nicht erwähnt. | Hauptsitzung: Rätsel ersetzt, weil es in der Region doppelt vorkam.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welches berühmte Foto zeigt angeblich Champ?",
+     "en": "Which famous photo supposedly shows Champ?"
+    },
+    "antworten": {
+     "de": [
+      "Das Foto von Sandra Mansi von 1977",
+      "Das Foto von P. T. Barnum von 1873",
+      "Das Foto von Samuel de Champlain von 1609"
+     ],
+     "en": [
+      "Sandra Mansi's photo from 1977",
+      "P. T. Barnum's photo from 1873",
+      "Samuel de Champlain's photo from 1609"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was beschrieb Samuel de Champlain wahrscheinlich in seinem Tagebuch?",
+     "en": "What did Samuel de Champlain probably describe in his journal?"
+    },
+    "antworten": {
+     "de": [
+      "Einen großen Fisch, den Langnasen-Knochenhecht",
+      "Eine Seeschlange",
+      "Einen Wal"
+     ],
+     "en": [
+      "A large fish, the longnose gar",
+      "A sea serpent",
+      "A whale"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf dem See an der Grenze soll schon vor langer Zeit jemand einen langen Hals aus dem Wasser ragen gesehen haben.",
+   "en": "On the lake on the border, someone long ago is said to have seen a long neck rise from the water."
+  },
+  "gruss": {
+   "de": "Plitsch! Siehst du mich? Nein? Dann gibt es mich vielleicht gar nicht... oder doch?",
+   "en": "Splash! Can you see me? No? Then maybe I do not exist... or do I?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was hat ein Auge, kann aber nicht sehen?",
+    "en": "What has an eye but cannot see?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Nadel",
+     "Ein Fisch",
+     "Eine Kartoffel"
+    ],
+    "en": [
+     "A needle",
+     "A fish",
+     "A potato"
+    ]
+   },
+   "geloest": {
+    "de": "Genau! Du hast scharfe Augen. Plitsch!",
+    "en": "Exactly! You have sharp eyes. Splash!"
+   },
+   "falsch": {
+    "de": "Nein! Denk ans Nähen.",
+    "en": "No! Think of sewing."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "asrai": {
+  "name": {
+   "de": "Asrai",
+   "en": "Asrai"
+  },
+  "hintergrund": {
+   "de": "Scheue Wasserfee, die in der Sonne zu einer Pfütze zerfließt. Ihre Geschichte ist erst etwa 150 Jahre alt.",
+   "en": "Shy water fairy that melts into a puddle in sunlight. Her story is only about 150 years old."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Asrai ist eine scheue Wasserfee, die Gefangenschaft und Sonnenlicht nicht überlebt. Sie gehört zu den jungen Sagengestalten Englands.",
+    "origin_and_history": "Die älteste gedruckte Erwähnung ist das Gedicht »The Asrai« von Robert Williams Buchanan vom April 1872. Bei ihm sind die Asrai blasse, sanfte, uralte Wesen unter einem See, die das Licht meiden. Im 20. Jahrhundert erzählte die Geschichtenerzählerin Ruth Tongue, es seien Volkssagen aus Cheshire, Shropshire und dem walisischen Grenzland. Ihre Zuverlässigkeit als Sammlerin ist aber umstritten.",
+    "stories_and_traits": "Nach Tongue sind Asrai sehr schön, mit Schwimmhäuten und grünem Haar. Sie tauchen nur alle hundert Jahre auf, um im Mondlicht zu baden. In der bekanntesten Geschichte fängt ein Fischer eine Asrai. Ihre kalte, nasse Berührung hinterlässt eine bleibende Narbe, und im Sonnenlicht zerfließt sie zu einer Pfütze in seinem Boot.",
+    "today": "Die Asrai ist beliebt in Fantasybüchern und Kunst. Eine Forscherin sieht in ihr eine moderne Sage, die zwischen Literatur und Volkserzählung gewachsen ist.",
+    "think_about_it": "Muss eine Geschichte alt sein, damit sie als Volkssage zählt?"
+   },
+   "en": {
+    "summary": "The asrai is a shy water fairy that cannot survive capture or sunlight. She is one of the young legendary figures of England.",
+    "origin_and_history": "The oldest printed mention is the poem 'The Asrai' by Robert Williams Buchanan from April 1872. In his version, asrai are pale, gentle, ancient beings under a lake who shun the light. In the 20th century the storyteller Ruth Tongue said they were folk tales from Cheshire, Shropshire and the Welsh border. Her reliability as a collector is disputed, though.",
+    "stories_and_traits": "According to Tongue, asrai are very beautiful, with webbed feet and green hair. They surface only once every hundred years to bathe in moonlight. In the best-known story a fisherman catches an asrai. Her cold, wet touch leaves a lasting scar, and in sunlight she melts into a puddle in his boat.",
+    "today": "The asrai is popular in fantasy books and art. One scholar sees her as a modern myth that grew between literature and folk-style storytelling.",
+    "think_about_it": "Does a story have to be old to count as folklore?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Asrai"
+  ],
+  "korrekturen": "Entwurf/vorhandenes wiki: 'Fisherman catches her... pleads in a language' - Tongue's Version: die Berührung hinterlässt eine Narbe und die Asrai schmilzt in der Sonne zur Pfütze; Bitten in unverständlicher Sprache steht nicht in der gelesenen Quelle und wurde gestrichen. Hinweis 'jung (1872), vermutlich literarische Erfindung' beibehalten.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wo wurde die Asrai zum ersten Mal gedruckt erwähnt?",
+     "en": "Where was the asrai first mentioned in print?"
+    },
+    "antworten": {
+     "de": [
+      "In einem Gedicht von Robert Buchanan von 1872",
+      "In einem Märchen der Brüder Grimm",
+      "In einem mittelalterlichen Kräuterbuch"
+     ],
+     "en": [
+      "In a poem by Robert Buchanan from 1872",
+      "In a fairy tale by the Brothers Grimm",
+      "In a medieval herbal"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was geschieht in der bekanntesten Geschichte mit der gefangenen Asrai im Sonnenlicht?",
+     "en": "In the best-known story, what happens to the captured asrai in sunlight?"
+    },
+    "antworten": {
+     "de": [
+      "Sie zerfließt zu einer Pfütze",
+      "Sie wird zu einem Fisch",
+      "Sie schwimmt davon"
+     ],
+     "en": [
+      "She melts into a puddle",
+      "She turns into a fish",
+      "She swims away"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Bei Vollmond soll manchmal etwas Zartes auf einem Teich auftauchen und verschwinden, sobald es hell wird.",
+   "en": "At full moon something delicate is said to rise on a pond and vanish as soon as it gets light."
+  },
+  "gruss": {
+   "de": "Psst... leise, bitte. Ich mag das Licht nicht. Magst du ein Rätsel im Mondschein?",
+   "en": "Shh... quietly, please. I do not like the light. Would you like a riddle in the moonlight?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich werde größer, je mehr du von mir wegnimmst. Was bin ich?",
+    "en": "I get bigger the more you take away from me. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Loch",
+     "Ein Schatten",
+     "Ein Teich"
+    ],
+    "en": [
+     "A hole",
+     "A shadow",
+     "A pond"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, ein Loch! Du bist klug. Nun lass mich im Dunkeln.",
+    "en": "Yes, a hole! You are clever. Now leave me in the dark."
+   },
+   "falsch": {
+    "de": "Nein... aber ich verzeihe dir. Sprich leise.",
+    "en": "No... but I forgive you. Speak softly."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "dragon-human-form": {
+  "name": {
+   "de": "Drache in Menschengestalt",
+   "en": "Dragon in human form"
+  },
+  "hintergrund": {
+   "de": "Chinesische Drachen und Drachenkönige der Meere, die Regen bringen und sich in Erzählungen auch als Menschen zeigen können.",
+   "en": "Chinese dragons and Dragon Kings of the seas, who bring rain and in tales may also appear as people."
+  },
+  "wiki": {
+   "de": {
+    "summary": "In Ostasien sind Drachen Wasser- und Wettergötter. Die Drachenkönige der vier Meere werden oft menschenähnlich dargestellt, und in Erzählungen und Fantasy können Drachen auch als Menschen auftreten.",
+    "origin_and_history": "Chinesische Drachen (long) sind himmlische Wesen und mit Regen verbunden. Es gibt vier Drachenkönige für das Ost-, Süd-, West- und Nordmeer, etwa Ao Guang für das Ostmeer. Der Gedanke der Drachenkönige kam über den Buddhismus aus Indien nach China. In Korea heißt der Drachenkönig Yongwang und wird vor allem in Fischerdörfern geehrt.",
+    "stories_and_traits": "Bei Dürre oder Überschwemmung brachte man dem Drachengott Gaben und bat um Regen oder darum, dass er aufhört. In Bildern trägt der Drachenkönig oft das Gewand eines Königs, aber einen Drachenkopf. Es heißt in Erzählungen auch, dass Drachen Menschengestalt annehmen. Eine Drachentochter, Longnü, kommt in einem buddhistischen Text vor und wird dort zur Erleuchteten.",
+    "today": "Drachen in Menschengestalt sind heute häufige Figuren in Zeichentrickfilmen und Spielen. In Ostasien sind Drachen weiterhin ein Zeichen für Glück und Regen.",
+    "think_about_it": "Wie unterscheidet sich ein regenbringender chinesischer Drache vom Drachen, gegen den ein Ritter kämpft?"
+   },
+   "en": {
+    "summary": "In East Asia, dragons are gods of water and weather. The Dragon Kings of the four seas are often shown in human-like form, and in tales and fantasy dragons can also appear as people.",
+    "origin_and_history": "Chinese dragons (long) are heavenly beings tied to rain. There are four Dragon Kings for the East, South, West and North Seas, for example Ao Guang for the East Sea. The idea of Dragon Kings came to China from India through Buddhism. In Korea the Dragon King is called Yongwang and is honoured mostly in fishing villages.",
+    "stories_and_traits": "In times of drought or flood, people brought offerings to the dragon god and asked for rain or for it to stop. In pictures the Dragon King often wears a king's robe, but has a dragon's head. Tales also say that dragons take human shape. A dragon's daughter, Longnü, appears in a Buddhist text, where she attains enlightenment.",
+    "today": "Dragons in human form are common figures in animation and games today. In East Asia dragons are still a sign of luck and rain.",
+    "think_about_it": "How is a rain-bringing Chinese dragon different from the dragon a knight fights?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Chinese_dragon",
+   "https://en.wikipedia.org/wiki/Dragon_King"
+  ],
+  "korrekturen": "Der Entwurf zitierte Britannica; diese Seite wurde nicht gelesen, stattdessen Wikipedia (Chinese dragon, Dragon King). Die Gestaltwandlung in Menschen ist in den gelesenen Seiten NICHT belegt (die Seite nennt nur menschenähnliche Darstellung des Drachenkönigs mit Drachenkopf und Verwandlung in Seidenraupen); sie stammt aus Allgemeinwissen und ist als 'es heißt' formuliert. Der Eintrag fasst chinesische, japanische und koreanische Traditionen zusammen. Longnü stammt aus einem buddhistischen Text (lebende Religion), im Text sachlich behandelt. Begegnung bleibt by_alignment_roll.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Für welche Gewässer gibt es der Überlieferung nach vier Drachenkönige?",
+     "en": "For which waters are there four Dragon Kings in the tradition?"
+    },
+    "antworten": {
+     "de": [
+      "Für das Ost-, Süd-, West- und Nordmeer",
+      "Für die vier großen Flüsse Chinas",
+      "Für die vier Jahreszeiten"
+     ],
+     "en": [
+      "For the East, South, West and North Seas",
+      "For the four great rivers of China",
+      "For the four seasons"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie wird der Drachenkönig in Bildern oft dargestellt?",
+     "en": "How is the Dragon King often shown in pictures?"
+    },
+    "antworten": {
+     "de": [
+      "Im Gewand eines Königs, aber mit Drachenkopf",
+      "Als riesiger Fisch mit Flügeln",
+      "Als kleiner Junge mit Perle"
+     ],
+     "en": [
+      "In a king's robe, but with a dragon's head",
+      "As a giant fish with wings",
+      "As a small boy with a pearl"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Fremder am Fluss, der sich auffällig für das Wetter interessiert, soll mehr sein, als er scheint.",
+   "en": "A stranger at the river who takes an odd interest in the weather is said to be more than he seems."
+  },
+  "gruss": {
+   "de": "Sei gegrüßt, Wanderer. Ich bin nur ein einfacher Reisender, nicht wahr? Reich mir ein wenig Brot, und wir sehen weiter.",
+   "en": "Greetings, wanderer. I am just a simple traveller, am I not? Share a little bread, and we will see."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ein Mann schaut auf ein Bild und sagt: »Geschwister habe ich keine, aber der Vater dieses Mannes ist der Sohn meines Vaters.« Wer ist auf dem Bild?",
+    "en": "A man looks at a picture and says: 'Brothers and sisters I have none, but that man's father is my father's son.' Who is in the picture?"
+   },
+   "antworten": {
+    "de": [
+     "Sein eigener Sohn",
+     "Er selbst",
+     "Sein Vater"
+    ],
+    "en": [
+     "His own son",
+     "Himself",
+     "His father"
+    ]
+   },
+   "geloest": {
+    "de": "Gut gedacht! Du siehst klarer als ein Fluss im Frühling.",
+    "en": "Well thought! You see more clearly than a river in spring."
+   },
+   "falsch": {
+    "de": "Nicht ganz. Denk noch einmal: Wer ist der Sohn deines Vaters, wenn du keine Geschwister hast?",
+    "en": "Not quite. Think again: who is your father's son if you have no siblings?"
+   }
+  },
+  "hilfe": {
+   "gegenstand": "brot",
+   "bitte": {
+    "de": "Ich bin hungrig und müde von der Reise. Hast du ein Stück Brot für mich?",
+    "en": "I am hungry and tired from my journey. Do you have a piece of bread for me?"
+   },
+   "dank": {
+    "de": "Freundlichkeit wird belohnt. Der Regen wird deine Felder finden.",
+    "en": "Kindness is rewarded. The rain will find your fields."
+   }
+  },
+  "gespraech": null
+ },
+ "shellycoat": {
+  "name": {
+   "de": "Shellycoat",
+   "en": "Shellycoat"
+  },
+  "hintergrund": {
+   "de": "Schottischer Bachgeist im klappernden Muschelmantel, der Wanderer zum Spaß in die Irre führt.",
+   "en": "Scottish stream spirit in a rattling coat of shells that leads travellers astray for fun."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Shellycoat ist ein neckischer Wassergeist aus Schottland und Nordengland. Er spukt an Flüssen und Bächen, vor allem an Schottlands Ostküste.",
+    "origin_and_history": "Er hat langes Haar, das den Körper bedeckt, und Schwimmhäute. In seinem Haar hängen Muscheln und Strandgut, die klappern, wenn er sich bewegt. Jacob Grimm brachte den Namen mit dem deutschen »Schellenrock« in Verbindung. Thomas Keightley zählte ihn zu den Brownies.",
+    "stories_and_traits": "Er ist im Vergleich zum Kelpie eher harmlos. Er führt Wanderer in die Irre, vor allem wenn sie sich unbefugt auf seinem Gebiet bewegen. Ein bekannter Streich: Er ruft, als würde er ertrinken, und lacht dann wie ein Pferd, wenn jemand zu Hilfe eilt. Wird er nicht respektiert, kann er auch einen Streit anfangen. Es heißt, er kann fließendes Wasser nicht überqueren und lässt Frauen mit Kindern in Ruhe.",
+    "today": "Der Shellycoat ist außerhalb von Sagensammlungen kaum bekannt. In Leith wurde der Felsen, mit dem er verbunden war, Anfang des 20. Jahrhunderts beim Bau der Docks zerstört.",
+    "think_about_it": "Warum ist es ein riskanter Scherz, so zu tun, als brauche man Hilfe?"
+   },
+   "en": {
+    "summary": "The shellycoat is a mischievous water spirit from Scotland and northern England. It haunts rivers and streams, mostly on Scotland's east coast.",
+    "origin_and_history": "It has long hair covering its body and webbed feet. Shells and beach debris hang in its hair and rattle when it moves. Jacob Grimm linked the name with the German 'Schellenrock' (bell coat). Thomas Keightley counted it among the brownies.",
+    "stories_and_traits": "Compared with the kelpie it is rather harmless. It leads travellers astray, especially if they trespass in its territory. A well-known prank: it cries out as if drowning, then laughs like a horse when someone rushes to help. If it is not respected, it may start a fight. It is said that it cannot cross running water and leaves women with children alone.",
+    "today": "The shellycoat is hardly known outside collections of folklore. In Leith, the rock connected with it was destroyed in the early 20th century during the building of the docks.",
+    "think_about_it": "Why is pretending to need help a risky joke?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Shellycoat"
+  ],
+  "korrekturen": "Entwurf 'misleads travellers for fun' stimmt; 'nuisance rather than a killer' - die Quelle erwähnt aber auch ältere Erzählungen vom Shellycoat von Leith als gefährlicherem Geist; diese Details wurden aus Altersgründen weggelassen. 'Northern England' belegt, Schwerpunkt Ostküste Schottlands. Muschelmantel: in der Quelle sind es Muscheln im Haar.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welchen Streich spielt der Shellycoat gern?",
+     "en": "What prank does the shellycoat like to play?"
+    },
+    "antworten": {
+     "de": [
+      "Er ruft, als würde er ertrinken, und lacht dann",
+      "Er versteckt die Schuhe der Wanderer",
+      "Er löscht nachts die Laternen"
+     ],
+     "en": [
+      "He cries out as if drowning and then laughs",
+      "He hides travellers' shoes",
+      "He puts out the lanterns at night"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was kann der Shellycoat der Überlieferung nach nicht überqueren?",
+     "en": "What is the shellycoat said to be unable to cross?"
+    },
+    "antworten": {
+     "de": [
+      "Fließendes Wasser",
+      "Eine Steinbrücke",
+      "Ein Feld"
+     ],
+     "en": [
+      "Running water",
+      "A stone bridge",
+      "A field"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Bach soll es klappern wie von hundert Muscheln, obwohl niemand zu sehen ist.",
+   "en": "By the stream something rattles as if from a hundred shells, though nobody is in sight."
+  },
+  "gruss": {
+   "de": "Klipper-klapper! Hihi, erschrocken? Ich rufe nur mal: Hilfe, Hilfe! ... Nein, war ein Scherz!",
+   "en": "Clitter-clatter! Hehe, startled? I only shout: help, help! ... No, just a joke!"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe Hände, aber ich kann nicht klatschen. Was bin ich?",
+    "en": "I have hands but I cannot clap. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Uhr",
+     "Eine Glocke",
+     "Ein Schuh"
+    ],
+    "en": [
+     "A clock",
+     "A bell",
+     "A shoe"
+    ]
+   },
+   "geloest": {
+    "de": "Eine Uhr! Tick-tack, du hast mich ertappt. Klipper-klapper!",
+    "en": "A clock! Tick-tock, you have caught me. Clitter-clatter!"
+   },
+   "falsch": {
+    "de": "Hihi, falsch! Klipper-klapper, versuch es noch einmal.",
+    "en": "Hehe, wrong! Clitter-clatter, try again."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "undine": {
+  "name": {
+   "de": "Undine",
+   "en": "Undine"
+  },
+  "hintergrund": {
+   "de": "Wassergeist, der nach Paracelsus eine Seele erhält, wenn er einen Menschen heiratet. Fouqués Märchen machte sie berühmt.",
+   "en": "Water spirit who, according to Paracelsus, gains a soul by marrying a human. Fouqué's tale made her famous."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Eine Undine ist ein Wassergeist, der wie ein Mensch aussieht, aber keine unsterbliche Seele hat. Heirat mit einem Menschen kann ihr eine Seele geben.",
+    "origin_and_history": "Das Wort taucht in den alchemistischen Schriften des Paracelsus auf, die 1566 nach seinem Tod gedruckt wurden. Es kommt wohl vom lateinischen »unda«, die Welle. Friedrich de la Motte Fouqué machte die Undine 1811 mit seiner Erzählung »Undine« berühmt.",
+    "stories_and_traits": "Nach Paracelsus erhält eine Undine durch die Heirat mit einem Menschen Anteil an der Unsterblichkeit, ihre Kinder bekommen eine menschliche Seele. Die Ehe verkürzt aber ihr Leben auf der Erde. Wird der Mann ihr am Wasser untreu, kehrt sie in ihr Element zurück, doch die Ehe bleibt gültig.",
+    "today": "Fouqués Erzählung beeinflusste Andersens »Kleine Meerjungfrau« (1837). Jean Giraudoux schrieb 1939 das Stück »Ondine«. Von ihm kommt auch der medizinische Name »Undine-Syndrom« für eine seltene Atemstörung.",
+    "think_about_it": "Was macht für dich einen Menschen mit »Seele« aus?"
+   },
+   "en": {
+    "summary": "An undine is a water spirit that looks like a human but has no immortal soul. Marrying a human can give her a soul.",
+    "origin_and_history": "The word appears in the alchemical writings of Paracelsus, printed in 1566 after his death. It probably comes from the Latin 'unda', the wave. Friedrich de la Motte Fouqué made the undine famous in 1811 with his tale 'Undine'.",
+    "stories_and_traits": "According to Paracelsus, an undine gains a share of immortality by marrying a human, and her children receive a human soul. But the marriage shortens her life on earth. If her husband wrongs her near water, she returns to her element, but the marriage remains valid.",
+    "today": "Fouqué's tale influenced Andersen's 'The Little Mermaid' (1837). Jean Giraudoux wrote the play 'Ondine' in 1939; the medical name 'Ondine's curse' for a rare breathing disorder comes from it.",
+    "think_about_it": "What makes someone a person with a 'soul', in your view?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Undine"
+  ],
+  "korrekturen": "Entwurf: 'Fouque 1811' mit Namensschreibung korrigiert zu Fouqué. Paracelsus ist 1566 posthum gedruckt (Entstehung früher). Literarische/gelehrte Gestalt, keine überlieferte Volkssage. Die Aussage 'Wasserelementar' stimmt; Dvořák (Rusalka) steht nicht in der Quelle und fehlt. 'Weddings' sachlich dargestellt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was kann eine Undine nach Paracelsus durch die Heirat mit einem Menschen bekommen?",
+     "en": "According to Paracelsus, what can an undine gain by marrying a human?"
+    },
+    "antworten": {
+     "de": [
+      "Eine unsterbliche Seele",
+      "Ewige Jugend",
+      "Zauberkraft über den Fluss"
+     ],
+     "en": [
+      "An immortal soul",
+      "Eternal youth",
+      "Magic power over the river"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welches berühmte Märchen wurde von Fouqués »Undine« beeinflusst?",
+     "en": "Which famous tale was influenced by Fouqué's 'Undine'?"
+    },
+    "antworten": {
+     "de": [
+      "»Die kleine Meerjungfrau« von Andersen",
+      "»Der Froschkönig« der Brüder Grimm",
+      "»Schneewittchen« der Brüder Grimm"
+     ],
+     "en": [
+      "'The Little Mermaid' by Andersen",
+      "'The Frog Prince' by the Brothers Grimm",
+      "'Snow White' by the Brothers Grimm"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Bach soll manchmal eine junge Frau sitzen, deren Kleid nie ganz trocken ist.",
+   "en": "By the stream a young woman is said to sit at times whose dress is never quite dry."
+  },
+  "gruss": {
+   "de": "Guten Tag, du Landbewohner! Das Wasser erzählt mir, dass du freundlich bist. Hilfst du mir ein wenig?",
+   "en": "Good day, you land-dweller! The water tells me you are kind. Will you help me a little?"
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "blume",
+   "bitte": {
+    "de": "Ich möchte wissen, wie eure Blumen vom Ufer duften. Bringst du mir eine?",
+    "en": "I would like to know how your flowers from the bank smell. Will you bring me one?"
+   },
+   "dank": {
+    "de": "Wie schön! Dafür verrate ich dir, wo das Wasser am klarsten ist.",
+    "en": "How lovely! In return I will tell you where the water is clearest."
+   }
+  },
+  "gespraech": null
+ }
+}
