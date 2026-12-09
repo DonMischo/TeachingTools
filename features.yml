@@ -138,6 +138,7 @@ aktivitaeten:
       - Werkzeuge (Simulationen) an Aufgaben und auch an Erklärung/Beispiel zum Ausprobieren
       - "Szene statt Bild an Folie (media kind szene) und Aufgabe (task.szene): Geometrie-Skizze, Funktionsgraph, Küste, Periodensystem, Diagramm, PC-Bauteile, Vulkan oder eigenes Bild mit Klickflächen, Antwort per Klick in die Szene"
       - Serverseitige Fuzzy-Anpassung der Schwierigkeit (Hinweise, Zeitlimits, leichtere Aufgaben)
+      - Richtzeit bis zum Hinweis sinkt mit jedem Hinweis, um den nach abgelaufener Richtzeit gebeten wird, um ein Viertel (bis 10 s, je Durchgang)
       - Aufgaben aus Generatoren, eingebettete Lückentexte und Zeitstrahlen
       - Import als .json/.zip, Vorlage mit allen Bausteinen
       - Bearbeiten per Formular: Folien, Aufgaben, Codeschnipsel, Hinweise, Objekte, Werkzeuge, Bilder direkt hochladen

@@ -176,12 +176,13 @@ export function MediaView({ media, exitgameId }: {
 // ── Single task widget ───────────────────────────────────────────────────
 
 function SingleTaskWidget({
-  task, taskIndex, slideId, hints, attemptId, alreadySolved, level, extraExample, info, onSolved, onAttemptChange,
+  task, taskIndex, slideId, hints, attemptId, alreadySolved, level, extraExample, info, onSolved, onAttemptChange, onHint,
 }: {
   task: ExitGameTask; taskIndex: number; slideId: string; hints: string[]; attemptId: number; alreadySolved: boolean;
   level: DdaLevel | null; extraExample?: string; info?: string;
   onSolved: (attempt: ExitGameAttemptSummary, fragments: ExitGameFragment[]) => void;
   onAttemptChange: (attempts: number, hintsShown: number, adaptation: DdaAdaptation | null) => void;
+  onHint: (adaptation: DdaAdaptation | null) => void;
 }) {
   const [activeTask, setActiveTask] = useState(task);
   const [variant, setVariant] = useState<"normal" | "easier">("normal");
@@ -234,9 +235,13 @@ function SingleTaskWidget({
     },
   });
 
+  // Ein Hinweis, um den nach abgelaufener Richtzeit gebeten wird, verkürzt
+  // die Richtzeit der folgenden Aufgaben (Server zählt mit, Boden 10 s).
+  const nachRichtzeit = timeUp && attempts <= hintsShown;
   const hintMut = useMutation({
-    mutationFn: (hintIndex: number) => api.exitgame.attempts.postEvent(attemptId, slideId, "hint", { hint_index: hintIndex }),
-    onSuccess: () => setHintsShown(h => h + 1),
+    mutationFn: (v: { hintIndex: number; nachRichtzeit: boolean }) =>
+      api.exitgame.attempts.postEvent(attemptId, slideId, "hint", { hint_index: v.hintIndex, nach_richtzeit: v.nachRichtzeit }),
+    onSuccess: (res) => { setHintsShown(h => h + 1); onHint(res.adaptation); },
   });
 
   // Die Begleiterin bietet den freigegebenen Hinweis an (DDA: Hinweis-Budget,
@@ -244,11 +249,11 @@ function SingleTaskWidget({
   useHilfeAngebot({
     wann: hinweisFrei && !solved && !hintMut.isPending,
     schluessel: `${slideId}-${taskIndex}-${variant}-hinweis-${hintsShown}`,
-    text: timeUp && attempts <= hintsShown
+    text: nachRichtzeit
       ? "Die Richtzeit ist um. Soll ich dir einen Hinweis geben?"
       : "Das war noch nicht richtig. Soll ich dir einen Hinweis geben?",
     ja: `💡 Ja, Hinweis ${hintsShown + 1}/${hintBudget}`,
-    onJa: () => hintMut.mutate(hintsShown),
+    onJa: () => hintMut.mutate({ hintIndex: hintsShown, nachRichtzeit }),
   });
   const { bereit: begleiterinBereit, sage, verstumme } = useBegleiterin();
   useEffect(() => {
@@ -430,7 +435,7 @@ function SingleTaskWidget({
       )}
 
       {hinweisFrei && (
-        <button onClick={() => hintMut.mutate(hintsShown)} disabled={hintMut.isPending}
+        <button onClick={() => hintMut.mutate({ hintIndex: hintsShown, nachRichtzeit })} disabled={hintMut.isPending}
           className="text-xs text-accent hover:underline self-start">
           💡 Hinweis anzeigen ({hintsShown}/{hintBudget})
         </button>
@@ -528,7 +533,7 @@ function DoorCodePanel({
 // ── Task area (a task/door slide, possibly a worksheet of several tasks) ──
 
 export function TaskArea({
-  slide, attemptId, solvedSlideIds, variantChoices, level, fragments, info, onSlideSolved, onAdaptation, onReview,
+  slide, attemptId, solvedSlideIds, variantChoices, level, fragments, info, onSlideSolved, onAdaptation, onHintAdaptation, onReview,
 }: {
   slide: ExitGameSlide; attemptId: number; solvedSlideIds: string[];
   /** letzter Erklärtext (letzteInfo) — bei falscher Antwort zum Nachlesen eingeblendet */
@@ -536,6 +541,8 @@ export function TaskArea({
   variantChoices: Record<string, number>; level: DdaLevel | null; fragments: ExitGameFragment[];
   onSlideSolved: (attempt: ExitGameAttemptSummary, fragments: ExitGameFragment[]) => void;
   onAdaptation: (adaptation: DdaAdaptation | null) => void;
+  /** neue Stufe nach einem Hinweis (kürzere Richtzeit) — anders als onAdaptation keine falsche Antwort */
+  onHintAdaptation?: (adaptation: DdaAdaptation | null) => void;
   onReview: (targetSlideId: string) => void;
 }) {
   const rawTasks = slide.tasks ?? (slide.task ? [slide.task] : []);
@@ -560,6 +567,7 @@ export function TaskArea({
             if (solvedIndices.size + 1 >= tasks.length) onSlideSolved(attempt, frags);
           }}
           onAttemptChange={(_a, _h, adaptation) => { setTotalAttempts(a => a + 1); onAdaptation(adaptation); }}
+          onHint={(adaptation) => onHintAdaptation?.(adaptation)}
         />
       ))}
 

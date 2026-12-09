@@ -588,6 +588,44 @@ def test_hint_budget_respects_authored_levels(client, db, teacher_token, klass):
     assert r.status_code == 409
 
 
+def test_hinweis_wartezeit_sinkt_stufenweise_bis_10_s():
+    assert dda_engine.hint_wait_seconds(60, 0) == 60
+    assert dda_engine.hint_wait_seconds(60, 1) == 45
+    assert dda_engine.hint_wait_seconds(60, 2) == 34
+    waits = [dda_engine.hint_wait_seconds(120, n) for n in range(20)]
+    assert waits == sorted(waits, reverse=True)
+    assert min(waits) == 10 and waits[-1] == 10
+    # Eine kürzere Richtzeit als 10 s wird nicht verlängert.
+    assert dda_engine.hint_wait_seconds(8, 3) == 8
+
+
+def _richtzeit(adaptation) -> int:
+    return adaptation["contentParams"]["scaffolding_level"]["timeLimitSeconds"]
+
+
+def test_hinweis_nach_richtzeit_verkuerzt_die_wartezeit(client, db, teacher_token, klass):
+    """Wer nach abgelaufener Richtzeit um einen Hinweis bittet, wartet bei den
+    folgenden Aufgaben kürzer — die Stufe bleibt nach Neuladen erhalten."""
+    game = {**SIMPLE_GAME, "dda": DDA_CFG}
+    student_token, s, aid = _start_attempt(client, db, teacher_token, klass, game)
+    client.cookies.clear()
+    start = client.post(f"/api/exitgame-sessions/{s['join_code']}/attempts", headers=_auth(student_token)).json()
+    vorher = _richtzeit(start["adaptation"])
+    assert vorher == 120  # mittlere Stufe bei neutralem Start
+
+    # Hinweis nach falscher Antwort (nicht wegen der Zeit): keine Verkürzung.
+    r = _event(client, student_token, aid, "aufgabe-1", "hint", {"hint_index": 0})
+    assert _richtzeit(r.json()["adaptation"]) == 120
+
+    r = _event(client, student_token, aid, "aufgabe-1", "hint", {"hint_index": 1, "nach_richtzeit": True})
+    assert r.status_code == 200
+    assert _richtzeit(r.json()["adaptation"]) == 90
+
+    client.cookies.clear()
+    neu = client.post(f"/api/exitgame-sessions/{s['join_code']}/attempts", headers=_auth(student_token)).json()
+    assert _richtzeit(neu["adaptation"]) == 90
+
+
 # ---------------------------------------------------------------------------
 # Türcodes aus Codeschnipseln, Überspringen, serverseitige Zeitmessung
 # ---------------------------------------------------------------------------
