@@ -1035,6 +1035,8 @@ export function mahlzeit(alt: Spielstand, m: Mahlzeit): Ergebnis {
 function beiDenEltern(s: Spielstand, m: Mahlzeit) {
   const kcal = Math.round(s.kcalBedarf * { fruehstueck: 0.25, mittag: 0.35, abend: 0.35, snack: 0.1 }[m]);
   s.heute.kcal += kcal; s.heute.protein += kcal / 35; s.heute.obstGemuese += kcal / 450; s.heute.zucker += kcal / 60;
+  // Gemeinsam am Tisch: das Abendessen mit der Familie zählt am meisten
+  if (s.wohnung.form === "eltern") s.beduerfnisse.sozial = begrenzen(s.beduerfnisse.sozial + { fruehstueck: 5, mittag: 8, abend: 15, snack: 0 }[m]);
   const was = s.wohnung.form === "eltern"
     ? { fruehstueck: "Frühstück zu Hause", mittag: "Mittag zu Hause", abend: "Abendessen mit der Familie", snack: "Snack aus dem Kühlschrank" }[m]
     : { fruehstueck: "Frühstück (Verpflegung)", mittag: "Mittagessen (Verpflegung)", abend: "Abendessen (Verpflegung)", snack: "Snack" }[m];

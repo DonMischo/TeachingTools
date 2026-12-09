@@ -80,6 +80,8 @@ describe("Rock your Life — Motor", () => {
     s.bewerbungen.push({ uid: 999, beruf: "industriemechaniker", betrieb: "Maschinenbau Erfurt-Nord AG", tag: 0, status: "zusage", naechsterTag: 20, qualitaet: 0.7, startTag: tagVon(2026, 8, 1) });
     s = zusageAnnehmen(s, 999).stand;
     s = vertragAbschliessen(s, "dticket").stand;
+    // Training Di + Do hält die Gesundheit oben (früher kam das erst über das Ereignis »einsam«)
+    s = vertragAbschliessen(s, "sportverein").stand;
     let umgezogen = false;
     let letzteWoche = -1;
     let schutz = 0;
