@@ -1,0 +1,1634 @@
+{
+ "furies-erinyes": {
+  "name": {
+   "de": "Erinyen (Furien)",
+   "en": "Erinyes (Furies)"
+  },
+  "hintergrund": {
+   "de": "Göttinnen der Rache im alten Griechenland. Sie jagen Menschen, die Eltern, Eide oder Gäste verletzt haben.",
+   "en": "Goddesses of vengeance in ancient Greece. They hunt those who wronged parents, oaths or guests."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Erinyen sind Rachegöttinnen der griechischen Antike, die schwere Verbrechen verfolgen. In Athen verehrte man sie unter dem Namen »die Ehrwürdigen« und »die Wohlwollenden«.",
+    "origin_and_history": "Nach Hesiod entstanden sie aus dem Blut des Urgottes Uranos, das auf die Erde fiel. Andere Erzählungen machen sie zu Töchtern der Nacht oder der Unterweltherrscher. Ihre Zahl bleibt meist offen; der römische Dichter Vergil nennt drei: Alekto, Megaira und Tisiphone.",
+    "stories_and_traits": "Sie bestrafen Menschen, die Eltern missachtet, Eide gebrochen oder Gästen Unrecht getan haben, und lassen sie nicht mehr zur Ruhe kommen. Sie werden oft in schwarzen Gewändern und mit Schlangen im Haar gezeigt. In Aischylos' Stück »Eumeniden« verfolgen sie Orestes, der seine Mutter getötet hat. Die Göttin Athene lässt in Athen ein Gericht entscheiden, und am Ende bietet sie den Erinyen einen neuen Platz als Hüterinnen des Rechts an.",
+    "today": "In Athen gab es unter dem Areopag-Hügel ein Heiligtum für sie. Heute leben sie in Theaterstücken, Büchern und Spielen weiter; das Wort »Furie« nennt einen wütenden Menschen.",
+    "think_about_it": "Aus Rache wird in dem Stück ein Gericht. Warum ist es besser, wenn eine Gemeinschaft Regeln für Streit hat, statt dass jeder selbst Rache übt?"
+   },
+   "en": {
+    "summary": "The Erinyes are goddesses of vengeance in ancient Greece who pursue serious wrongdoers. In Athens they were honoured under the names \"the August Ones\" and \"the Gracious Ones\".",
+    "origin_and_history": "According to Hesiod they were born from the blood of the primeval god Uranus that fell on the earth. Other tales make them daughters of Night or of the rulers of the underworld. Their number is usually left open; the Roman poet Virgil names three: Alecto, Megaera and Tisiphone.",
+    "stories_and_traits": "They punish people who dishonoured parents, broke oaths or wronged guests, and give them no rest. They are often shown in black robes with snakes in their hair. In Aeschylus' play the Eumenides they hunt Orestes, who killed his mother. The goddess Athena has a court decide in Athens, and in the end she offers the Erinyes a new place as guardians of justice.",
+    "today": "In Athens there was a sanctuary for them under the Areopagus hill. Today they live on in plays, books and games; the word \"fury\" means an angry person.",
+    "think_about_it": "In the play, revenge turns into a court. Why is it better for a community to have rules for conflicts instead of everyone taking revenge on their own?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Erinyes"
+  ],
+  "korrekturen": "Entwurf passte im Kern. Ergänzt: Ihre Zahl ist in den Quellen offen (drei nur bei Vergil); neuer Name in Athen »Semnai« (Ehrwürdige) bzw. »Eumeniden« (Wohlwollende); Kult am Areopag belegt. Bei Aischylos haben sie Schlangen im Haar.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welchen neuen Namen bekamen die Erinyen in Athen, nachdem Athene ihnen einen Platz als Hüterinnen des Rechts angeboten hatte?",
+     "en": "What new name did the Erinyes receive in Athens after Athena offered them a place as guardians of justice?"
+    },
+    "antworten": {
+     "de": [
+      "Die Wohlwollenden (Eumeniden)",
+      "Die Schnellen (Okypeten)",
+      "Die Wächterinnen (Phylakes)"
+     ],
+     "en": [
+      "The Gracious Ones (Eumenides)",
+      "The Swift Ones (Ocypetes)",
+      "The Watchers (Phylakes)"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wer wurde in Aischylos' Stück von den Erinyen verfolgt?",
+     "en": "Who was pursued by the Erinyes in Aeschylus' play?"
+    },
+    "antworten": {
+     "de": [
+      "Orestes",
+      "Odysseus",
+      "Perseus"
+     ],
+     "en": [
+      "Orestes",
+      "Odysseus",
+      "Perseus"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Nachts, heißt es, folgt jedem, der einen Eid gebrochen hat, ein leises Flüstern mit schwarzen Schatten im Rücken.",
+   "en": "They say that anyone who has broken an oath is followed at night by a soft whisper and dark shadows behind them."
+  },
+  "gruss": {
+   "de": "Wir vergessen nicht, Sterbliche. Sprich – und sag die Wahrheit.",
+   "en": "We do not forget, mortal. Speak, and tell the truth."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich diene im alten Heiligtum unter dem Areopag, wo man die Ehrwürdigen mit Opfern ehrte.",
+     "en": "I serve in the old sanctuary beneath the Areopagus, where people honoured the August Ones with offerings."
+    },
+    {
+     "de": "Man erzählt, sie wachen darüber, dass Eide gehalten und Eltern geachtet werden.",
+     "en": "They say the Erinyes watch over oaths being kept and parents being respected."
+    },
+    {
+     "de": "Seit dem Gericht der Athene heißen sie auch die Wohlwollenden: Aus Rache wurde Recht.",
+     "en": "Since Athena's court they are also called the Gracious Ones: vengeance became justice."
+    }
+   ],
+   "dank": {
+    "de": "Gut, dass du zuhörst. Wer Recht ehrt, braucht uns nicht zu fürchten.",
+    "en": "Good that you listen. Whoever honours justice need not fear them."
+   }
+  }
+ },
+ "lemures": {
+  "name": {
+   "de": "Lemuren",
+   "en": "Lemures"
+  },
+  "hintergrund": {
+   "de": "Unruhige Totengeister Roms. Zum Fest Lemuria warf man ihnen Bohnen hin, damit sie Ruhe geben.",
+   "en": "Restless dead spirits of Rome. At the Lemuria festival people threw beans to them so they would rest."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Lemuren sind im alten Rom die ruhelosen Geister Verstorbener, die in der Nacht durchs Haus wandern können. Man beruhigte sie beim Fest Lemuria.",
+    "origin_and_history": "Der Dichter Horaz benutzt das Wort als Erster, Ovid beschreibt in seinem Kalenderwerk »Fasti« das Fest. Vielleicht waren es die Geister von Menschen, die nicht ordentlich bestattet worden waren. Spätere Schriftsteller wie Augustinus setzen Lemuren und »Larven« (»Masken«) fast gleich.",
+    "stories_and_traits": "Das Fest Lemuria fand am 9., 11. und 13. Mai statt. Um Mitternacht stand das Familienoberhaupt auf und warf schwarze Bohnen über die Schulter, ohne sich umzudrehen. Man glaubte, die Geister sammelten sie ein. Zum Schluss schlug man auf Bronzetöpfe, um sie zu vertreiben.",
+    "today": "Das Fest Lemuria gibt es nicht mehr. Der Name lebt in Büchern und Fantasy-Spielen weiter.",
+    "think_about_it": "Warum wollten die Römer die Toten nicht einfach vergessen, sondern lieber mit einem Ritual beruhigen?"
+   },
+   "en": {
+    "summary": "In ancient Rome the lemures are the restless spirits of the dead who might wander through the house at night. People calmed them at the festival of Lemuria.",
+    "origin_and_history": "The poet Horace was the first to use the word, and Ovid describes the festival in his calendar poem the Fasti. They may have been the ghosts of people who had not received a proper burial. Later writers like Augustine treat lemures and \"larvae\" (\"masks\") almost as the same thing.",
+    "stories_and_traits": "The Lemuria took place on 9, 11 and 13 May. At midnight the head of the household got up, threw black beans over his shoulder without looking back, and people believed the spirits picked them up. At the end they banged bronze pots to drive the spirits away.",
+    "today": "The Lemuria festival no longer exists. The name lives on in books and fantasy games.",
+    "think_about_it": "Why did the Romans not simply forget the dead, but calm them with a ritual instead?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Lemures"
+  ],
+  "korrekturen": "Entwurf stimmte im Kern. Ergänzt: Daten des Festes (9., 11., 13. Mai), schwarze Bohnen über die Schulter, Bronzetöpfe. Unbelegte Zusätze (Mai als Unglücksmonat für Hochzeiten, Barfuß-Detail) weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was warf das Familienoberhaupt beim Fest Lemuria über die Schulter?",
+     "en": "What did the head of the household throw over his shoulder at the Lemuria festival?"
+    },
+    "antworten": {
+     "de": [
+      "Schwarze Bohnen",
+      "Weizenkörner",
+      "Salz"
+     ],
+     "en": [
+      "Black beans",
+      "Grains of wheat",
+      "Salt"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "In welchem Monat feierte man das Fest Lemuria?",
+     "en": "In which month was the Lemuria festival held?"
+    },
+    "antworten": {
+     "de": [
+      "Im Mai",
+      "Im Januar",
+      "Im Oktober"
+     ],
+     "en": [
+      "In May",
+      "In January",
+      "In October"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Mai, heißt es, sammelt sich um Mitternacht etwas Leises am Hoftor und wartet auf die Bohnen.",
+   "en": "They say that in May at midnight something quiet gathers at the gate and waits for the beans."
+  },
+  "gruss": {
+   "de": "Hast du Bohnen? Ich habe so lange keine Ruhe gefunden ...",
+   "en": "Do you have beans? I have found no rest for so long ..."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "nidhoggr": {
+  "name": {
+   "de": "Níðhöggr",
+   "en": "Níðhöggr"
+  },
+  "hintergrund": {
+   "de": "Drache, der an den Wurzeln des Weltenbaums nagt und die Toten der Unterwelt quält.",
+   "en": "Dragon that gnaws at the roots of the world tree and torments the dead of the underworld."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Níðhöggr ist ein Drache oder eine Schlange der nordischen Mythologie, die an einer der Wurzeln des Weltenbaums Yggdrasil nagt.",
+    "origin_and_history": "Er kommt in der Älteren Edda (Grímnismál, Völuspá) und in Snorris Jüngerer Edda vor. Der zweite Teil des Namens heißt »Hauer« oder »Beißer«; der erste Teil ist unklar und kann »unten«, »Bosheit« oder »Dunkelheit« bedeuten.",
+    "stories_and_traits": "Er nagt von unten an der Wurzel, die über Niflheim liegt, dem kalten Reich der Toten. Die Edda sagt, er quält dort Menschen, die Eide gebrochen oder schwere Untaten begangen haben. Das Eichhörnchen Ratatoskr läuft den Baum auf und ab und trägt neidische Worte zwischen ihm und dem Adler in der Krone hin und her. Am Ende der Völuspá fliegt ein Drache, wahrscheinlich er, mit Toten aus den Bergen, ein ernstes Zeichen für Ragnarök.",
+    "today": "Er ist ein Klassiker in Fantasy-Büchern und Spielen. Sein Nagen steht dafür, dass auch große Dinge langsam verfallen können.",
+    "think_about_it": "Der Baum wird von etwas bedroht, das an ihm nagt, und trotzdem steht er. Was sagt das über die Welt in den alten Geschichten?"
+   },
+   "en": {
+    "summary": "Níðhöggr is a dragon or serpent in Norse mythology that gnaws at one of the roots of the world tree Yggdrasil.",
+    "origin_and_history": "He appears in the Poetic Edda (Grímnismál, Völuspá) and in Snorri's Prose Edda. The second part of the name means \"hewer\" or \"biter\"; the first part is unclear and may mean \"below\", \"malice\" or \"darkness\".",
+    "stories_and_traits": "He gnaws from below at the root that lies over Niflheim, the cold realm of the dead. The Edda says he torments people there who broke oaths or did terrible deeds. The squirrel Ratatoskr runs up and down the tree and carries envious words between him and the eagle at the top. At the end of the Völuspá a dragon, probably him, flies out of the mountains carrying the dead, a serious sign of Ragnarök.",
+    "today": "He is a classic of fantasy books and games. His gnawing stands for the idea that even great things slowly wear away.",
+    "think_about_it": "The tree is threatened by something that gnaws at it, and yet it stands. What does that say about the world in the old stories?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/N%C3%AD%C3%B0h%C3%B6ggr"
+  ],
+  "korrekturen": "Entwurf stimmte im Kern. Unsicher/ergänzt: Name-Deutung ist umstritten (»Bosheit-Beißer« nur eine Möglichkeit); Völuspá-Schluss ist nur wahrscheinlich Níðhöggr; Ratatoskr trägt »neidische Worte« (statt »Beleidigungen«). FSK 12 behalten, Text bewusst ohne Leichendetails.",
+  "fsk": 12,
+  "fsk_grund": "Drache, der im Totenreich Verstorbene quält; nur angedeutet, ohne Details.",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welches Tier trägt neidische Worte zwischen Níðhöggr und dem Adler hin und her?",
+     "en": "Which animal carries envious words between Níðhöggr and the eagle?"
+    },
+    "antworten": {
+     "de": [
+      "Das Eichhörnchen Ratatoskr",
+      "Der Rabe Hugin",
+      "Der Hirsch Dáinn"
+     ],
+     "en": [
+      "The squirrel Ratatoskr",
+      "The raven Huginn",
+      "The stag Dáinn"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Über welchem Reich liegt die Wurzel, an der Níðhöggr nagt?",
+     "en": "Over which realm does the root lie that Níðhöggr gnaws?"
+    },
+    "antworten": {
+     "de": [
+      "Niflheim",
+      "Asgard",
+      "Muspelheim"
+     ],
+     "en": [
+      "Niflheim",
+      "Asgard",
+      "Muspelheim"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Tief unter dem alten Baum, erzählt man, kratzt und schabt es Tag und Nacht, und der Baum zittert manchmal.",
+   "en": "They say that deep below the old tree something scrapes and gnaws day and night, and sometimes the tree trembles."
+  },
+  "gruss": {
+   "de": "Wer stört mein Nagen? Die Wurzel wartet nicht.",
+   "en": "Who disturbs my gnawing? The root does not wait."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "garm": {
+  "name": {
+   "de": "Garm",
+   "en": "Garm"
+  },
+  "hintergrund": {
+   "de": "Wilder Hund vor der Höhle Gnipahellir, der beim Weltende frei kommt und gegen Tyr kämpft.",
+   "en": "Wild hound before the cave Gnipahellir, who breaks free at the end of the world and fights Tyr."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Garm ist ein gewaltiger Hund der nordischen Mythologie, der vor der Höhle Gnipahellir angebunden ist und bei Ragnarök frei kommt.",
+    "origin_and_history": "Er kommt in der Älteren Edda (Grímnismál, Völuspá, Baldrs draumar) und in Snorris Edda vor. Dort heißt es, er sei vor Gnipahellir gefesselt, bis die Welt endet.",
+    "stories_and_traits": "In der Völuspá heult er vor der Höhle, während seine Fesseln reißen. Bei Ragnarök kämpft er gegen den Gott Tyr, und beide töten einander. Er wird oft mit dem griechischen Kerberos verglichen. Ob die beiden verwandt sind, ist unter Forschern umstritten. In einem Lied bricht ein blutbefleckter Hund aus dem Weg nach Hel hervor; nur manchmal wird dieser Hund mit Garm gleichgesetzt.",
+    "today": "Garm taucht in Fantasy-Spielen und -Büchern auf. Der Hund, der die Grenze zum Totenreich bewacht, kehrt in vielen Geschichten wieder.",
+    "think_about_it": "Im alten Griechenland und im Norden gibt es einen Hund am Tor der Toten. Haben sich die Menschen die Idee geteilt oder unabhängig erfunden?"
+   },
+   "en": {
+    "summary": "Garm is a huge hound of Norse mythology who is tied before the cave Gnipahellir and breaks free at Ragnarök.",
+    "origin_and_history": "He appears in the Poetic Edda (Grímnismál, Völuspá, Baldrs draumar) and in Snorri's Edda. There it says he is bound before Gnipahellir until the world ends.",
+    "stories_and_traits": "In the Völuspá he howls before the cave as his chains break. At Ragnarök he fights the god Tyr, and each kills the other. He is often compared with the Greek Cerberus. Scholars disagree whether the two are related. In one poem a blood-stained dog comes out on the road to Hel; only sometimes is that dog identified with Garm.",
+    "today": "Garm appears in fantasy games and books. The dog guarding the border to the land of the dead returns in many stories.",
+    "think_about_it": "Ancient Greece and the North both have a hound at the gate of the dead. Did people share the idea or invent it separately?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Garmr"
+  ],
+  "korrekturen": "Entwurf nannte Garm Wächter von Hels Tor; die Quellen stützen das nicht eindeutig: Er ist vor Gnipahellir gebunden, ein blutiger Hund auf dem Weg nach Hel (Baldrs draumar) wird nur manchmal mit ihm gleichgesetzt. Verwandtschaft mit Kerberos umstritten (Lincoln dafür, Ogden dagegen). Hintergrundtext angepasst.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Vor welcher Höhle ist Garm gefesselt?",
+     "en": "Before which cave is Garm bound?"
+    },
+    "antworten": {
+     "de": [
+      "Gnipahellir",
+      "Fafnirs Höhle",
+      "Hvergelmir"
+     ],
+     "en": [
+      "Gnipahellir",
+      "Fafnir's cave",
+      "Hvergelmir"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Gegen welchen Gott kämpft Garm bei Ragnarök?",
+     "en": "Which god does Garm fight at Ragnarök?"
+    },
+    "antworten": {
+     "de": [
+      "Tyr",
+      "Thor",
+      "Baldr"
+     ],
+     "en": [
+      "Tyr",
+      "Thor",
+      "Baldr"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Wind, sagt man, hört man manchmal ein Heulen vom Fuß der Berge, das nicht von einem gewöhnlichen Hund stammt.",
+   "en": "They say that sometimes in the wind you can hear a howl from the foot of the mountains that does not come from an ordinary dog."
+  },
+  "gruss": {
+   "de": "Grrr ... Wer kommt an meiner Höhle vorbei?",
+   "en": "Grrr ... who comes past my cave?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe Städte, aber keine Häuser, Wälder, aber keine Bäume, und Flüsse, aber kein Wasser. Was bin ich?",
+    "en": "I have cities but no houses, forests but no trees, and rivers but no water. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Landkarte",
+     "Ein Traum",
+     "Ein Spiegel"
+    ],
+    "en": [
+     "A map",
+     "A dream",
+     "A mirror"
+    ]
+   },
+   "geloest": {
+    "de": "Wuff. Du denkst klug. Geh vorbei, ich beiße heute nicht.",
+    "en": "Woof. You think well. Pass on, I will not bite today."
+   },
+   "falsch": {
+    "de": "Falsch! Ich knurre noch ein bisschen – versuch es später wieder.",
+    "en": "Wrong! I will growl a little longer. Try again later."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "brot",
+   "bitte": {
+    "de": "Ich bin hungrig, so lange hier angebunden. Hast du ein Stück Brot für mich?",
+    "en": "I am hungry, tied up here for so long. Do you have a piece of bread for me?"
+   },
+   "dank": {
+    "de": "Wuff! Das hat gut getan. Du darfst an mir vorbei.",
+    "en": "Woof! That did me good. You may pass me."
+   }
+  },
+  "gespraech": null
+ },
+ "spring-heeled-jack": {
+  "name": {
+   "de": "Spring-heeled Jack (Sprungfeder-Jack)",
+   "en": "Spring-heeled Jack"
+  },
+  "hintergrund": {
+   "de": "Springende Schreckgestalt, die ab 1837 in London gemeldet wurde, mit Feueraugen und Krallen.",
+   "en": "Leaping bogeyman reported in London from 1837, with fiery eyes and claws."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Spring-heeled Jack ist eine Schreckgestalt der viktorianischen Zeit in England. Er soll mit riesigen Sprüngen Menschen erschreckt haben.",
+    "origin_and_history": "Die ersten Meldungen stammen von 1837 aus London. Im Januar 1838 verlas der Lord Mayor einen Brief, der behauptete, jemand verkleide sich, um Leute zu erschrecken. Im Februar 1838 berichtete Jane Alsop, ein Mann habe sie an der Tür erschreckt. Später kamen Meldungen aus ganz England.",
+    "stories_and_traits": "Zeugen beschrieben eine große, dünne Gestalt mit Krallenhänden, Augen »wie rote Feuerbälle«, Umhang und Helm. Er soll Flammen gespuckt und sehr hoch gesprungen sein. Manche erzählten, ein Adliger habe mit einem Streich gewettet. Gesichert ist das nicht.",
+    "today": "Zeitungen und Groschenhefte machten ihn berühmt, mal als Schurke, mal als Held im Kostüm. Manche sehen in ihm einen Vorläufer von Superhelden. Forschende erklären die Geschichte mit Gerüchten, Streichen und Zeitungsberichten.",
+    "think_about_it": "Warum glauben Menschen so schnell an eine Geschichte, wenn sie viele Leute erzählen und in der Zeitung steht?"
+   },
+   "en": {
+    "summary": "Spring-heeled Jack is a bogeyman of Victorian England who was said to frighten people with huge leaps.",
+    "origin_and_history": "The first reports date from 1837 in London. In January 1838 the Lord Mayor read out a letter claiming that someone was dressing up to scare people. In February 1838 Jane Alsop reported that a man had frightened her at her door. Later reports came from all over England.",
+    "stories_and_traits": "Witnesses described a tall, thin figure with clawed hands, eyes \"like balls of fire\", a cloak and a helmet. He was said to spit flames and leap very high. Some said a nobleman made a bet to play a prank. That is not confirmed.",
+    "today": "Newspapers and cheap serials made him famous, sometimes as a villain, sometimes as a costumed hero. Some see him as a forerunner of superheroes. Researchers explain the story with rumours, pranks and newspaper reports.",
+    "think_about_it": "Why do people so quickly believe a story when many tell it and it is in the newspaper?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Spring-heeled_Jack"
+  ],
+  "korrekturen": "Entwurf »1830er« präzisiert: erste Meldung 1837 (spätere Berichte darüber erst viel später aufgeschrieben). Feuerspucken, Sprünge und Adligen-Wette sind nur Zeugenaussagen bzw. Gerüchte (»es heißt«). Dass Zeitungen und Groschenhefte die Figur verbreiteten, ist belegt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welchem Jahr wurde Spring-heeled Jack zum ersten Mal gemeldet?",
+     "en": "In which year was Spring-heeled Jack first reported?"
+    },
+    "antworten": {
+     "de": [
+      "1837",
+      "1688",
+      "1888"
+     ],
+     "en": [
+      "1837",
+      "1688",
+      "1888"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie wurden seine Augen von Zeugen beschrieben?",
+     "en": "How did witnesses describe his eyes?"
+    },
+    "antworten": {
+     "de": [
+      "Wie rote Feuerbälle",
+      "Wie grüne Smaragde",
+      "Wie schwarze Löcher"
+     ],
+     "en": [
+      "Like balls of fire",
+      "Like green emeralds",
+      "Like black holes"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In dunklen Londoner Gassen, flüstert man, hat jemand über die Mauer gesprungen, so hoch wie ein Haus.",
+   "en": "They whisper that in dark London alleys someone leapt over a wall, as high as a house."
+  },
+  "gruss": {
+   "de": "Hihi! Schau nur, wie hoch ich springen kann!",
+   "en": "Hehe! Just look how high I can leap!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "ghost": {
+  "name": {
+   "de": "Geist",
+   "en": "Ghost"
+  },
+  "hintergrund": {
+   "de": "Seele eines Toten, die unter den Lebenden bleibt, oft wegen unerledigter Dinge.",
+   "en": "Spirit of a dead person that stays among the living, often because of unfinished business."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Geist ist in Volksglauben und Geschichten die Seele eines verstorbenen Menschen, die manchen Lebenden erscheint.",
+    "origin_and_history": "Der Glaube an Geister der Toten ist sehr alt und kommt in vielen frühen Kulturen vor. Schon alte Texte aus Mesopotamien und Ägypten sprechen von Geistern, die Opfergaben brauchen, und griechische und römische Autoren erzählen von Spukhäusern. Im Mittelalter unterschieden Menschen in Europa zurückkehrende Seelen und böse Wesen.",
+    "stories_and_traits": "Typisch sind nebelige oder durchsichtige Gestalten, ein Bezug zu einem traurigen Tod und eine unerledigte Sache. Geister gelten oft als Vorzeichen, und Geschichten wie die Weiße Frau oder Geisterschiffe gibt es überall. Viele Kulturen unterscheiden unruhige Geister von freundlichen Ahnengeistern.",
+    "today": "Feste wie Allerseelen, der Mexikanische Tag der Toten oder das chinesische Geisterfest ehren die Toten. Die Wissenschaft hat keinen Beleg für Geister gefunden; Berichte erklärt man mit Müdigkeit, Licht, Schatten und Fantasie.",
+    "think_about_it": "Geistergeschichten erzählen oft von Trauer und Erinnerung. Was könnte eine Gemeinschaft damit verarbeiten?"
+   },
+   "en": {
+    "summary": "In folklore and stories a ghost is the spirit of a dead person who appears to some of the living.",
+    "origin_and_history": "Belief in spirits of the dead is very old and appears in many early cultures. Ancient texts from Mesopotamia and Egypt speak of ghosts that needed offerings, and Greek and Roman authors tell of haunted houses. In the Middle Ages people in Europe distinguished returning souls from evil beings.",
+    "stories_and_traits": "Typical are misty or see-through figures, a link to a sad death, and unfinished business. Ghosts are often seen as omens, and stories such as the White Lady or ghost ships exist everywhere. Many cultures distinguish restless ghosts from friendly ancestral spirits.",
+    "today": "Festivals such as All Souls' Day, the Mexican Day of the Dead and the Chinese Ghost Festival honour the dead. Science has found no proof of ghosts; reports are explained by tiredness, light, shadows and imagination.",
+    "think_about_it": "Ghost stories are often about grief and memory. What might a community work through with them?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Ghost"
+  ],
+  "korrekturen": "Entwurf stimmte im Kern. Ergänzt: Geisterglaube ist nicht nur europäisch (Name »Worldwide«), und die Wissenschaft sieht keinen Beleg. Es gibt kein »das« Geisterwesen; der Eintrag beschreibt den allgemeinen Volksglauben.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie unterscheiden viele Kulturen Geister laut dem Wiki-Text?",
+     "en": "According to the wiki text, how do many cultures distinguish ghosts?"
+    },
+    "antworten": {
+     "de": [
+      "Unruhige Geister und freundliche Ahnengeister",
+      "Tag- und Nachtgeister",
+      "Stadt- und Landgeister"
+     ],
+     "en": [
+      "Restless ghosts and friendly ancestral spirits",
+      "Day and night ghosts",
+      "City and country ghosts"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welche Geistergeschichte wird als Beispiel genannt?",
+     "en": "Which ghost story is named as an example?"
+    },
+    "antworten": {
+     "de": [
+      "Die Weiße Frau",
+      "Der Rattenfänger",
+      "Der Schneemann"
+     ],
+     "en": [
+      "The White Lady",
+      "The Pied Piper",
+      "The Snowman"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im alten Haus am Rand des Dorfes, heißt es, geht manchmal nachts eine Tür auf, obwohl niemand da ist.",
+   "en": "They say that in the old house at the edge of the village a door sometimes opens at night, though no one is there."
+  },
+  "gruss": {
+   "de": "Buhuu ... keine Angst. Ich habe nur eine Frage.",
+   "en": "Boooo ... do not be afraid. I only have a question."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was wird nasser, je mehr es trocknet?",
+    "en": "What gets wetter the more it dries?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Handtuch",
+     "Ein Schwamm",
+     "Ein Regenschirm"
+    ],
+    "en": [
+     "A towel",
+     "A sponge",
+     "An umbrella"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Ich bin ganz erleichtert und schwebe davon.",
+    "en": "Correct! I feel so relieved and float away."
+   },
+   "falsch": {
+    "de": "Nein, nein ... denk noch einmal nach, ich warte.",
+    "en": "No, no ... think again, I will wait."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "viy": {
+  "name": {
+   "de": "Wij",
+   "en": "Viy"
+  },
+  "hintergrund": {
+   "de": "In Gogols Novelle der Anführer der Gnome, mit schweren Lidern und einem Blick, den niemand überlebt.",
+   "en": "In Gogol's novella the chief of the gnomes, with heavy eyelids and a gaze nobody survives."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Wij ist eine Schreckgestalt aus Nikolai Gogols Gruselnovelle »Wij« von 1835. Gogol schrieb, die Figur stamme aus ukrainischer Volkssage; die meisten Forschenden halten sie aber für seine Erfindung.",
+    "origin_and_history": "Die Novelle erschien 1835 in der Sammlung »Mirgorod«. In einer Anmerkung nennt Gogol Wij den »Obersten der Gnome«. In der Volkskunde ist das Wort kaum zu finden, deshalb gilt die Figur meist als erfunden. Ein Aufsatz von 2023 meint dagegen, es gebe ukrainische Volksglauben mit ähnlichen Dämonen. Die Frage ist also umstritten.",
+    "stories_and_traits": "In der Geschichte soll der Seminarist Choma Brut drei Nächte in einer Kirche am Sarg eines Mädchens beten. Er schützt sich mit einem Kreidekreis, bis in der dritten Nacht Wij gerufen wird. Dessen Lider sind so schwer, dass man sie anheben muss, damit sein Blick fallen kann. Die Handlung gehört zu einem alten Märchentyp, »Die Prinzessin im Sarg«.",
+    "today": "Gogols Novelle wurde mehrfach verfilmt und ist ein Klassiker der Schauergeschichte. Wij taucht in Spielen und Fantasy auf.",
+    "think_about_it": "Wenn ein Autor behauptet, eine Figur stamme aus alter Volkssage, woran könnte man prüfen, ob das stimmt?"
+   },
+   "en": {
+    "summary": "Viy is a scary figure from Nikolai Gogol's horror novella \"Viy\" of 1835. Gogol wrote that the figure came from Ukrainian folk legend, but most scholars think he invented it.",
+    "origin_and_history": "The novella appeared in 1835 in the collection \"Mirgorod\". In an author's note Gogol calls Viy the \"chief of the gnomes\". The word is hardly found in folklore records, so the figure is usually considered invented. A 2023 article argues instead that Ukrainian folk beliefs contain similar demons. So the question is disputed.",
+    "stories_and_traits": "In the story the seminary student Khoma Brut has to pray for three nights in a church beside a girl's coffin. He protects himself with a chalk circle until on the third night Viy is summoned. His eyelids are so heavy that they must be lifted for his gaze to fall. The plot belongs to an old tale type, \"The Princess in the Coffin\".",
+    "today": "Gogol's novella has been filmed several times and is a classic of horror fiction. Viy appears in games and fantasy.",
+    "think_about_it": "If an author claims a figure comes from old folk legend, how could one check whether that is true?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Viy_(story)"
+  ],
+  "korrekturen": "Entwurf verlangte »eiserne Gesichtsmaske«: nicht aus der gelesenen Quelle belegt, weggelassen. Gelesen wurde nur die englische Wikipedia; die anderen Quellen aus dem Entwurf (MDPI 2023, journal.fi) wurden nicht geöffnet und daher nicht übernommen, die 2023-Behauptung stammt aus dem Entwurf. Kreidekreis und Märchentyp-Hinweis (ATU 307) stammen aus Entwurf und Allgemeinwissen, nicht aus der gelesenen Seite. Wichtig: Wij ist wahrscheinlich Gogols Erfindung (Konsens), kein belegtes Volkswesen.",
+  "fsk": 12,
+  "fsk_grund": "Gruselgeschichte mit Totenwache und tödlichem Blick; ohne Gewaltdetails erzählt.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welcher Sammlung erschien Gogols Novelle »Wij«?",
+     "en": "In which collection did Gogol's novella \"Viy\" appear?"
+    },
+    "antworten": {
+     "de": [
+      "Mirgorod",
+      "Abende auf dem Weiler bei Dikanka",
+      "Tote Seelen"
+     ],
+     "en": [
+      "Mirgorod",
+      "Evenings on a Farm near Dikanka",
+      "Dead Souls"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie nennt Gogol Wij in seiner Anmerkung?",
+     "en": "What does Gogol call Viy in his author's note?"
+    },
+    "antworten": {
+     "de": [
+      "Den Obersten der Gnome",
+      "Den König der Wölfe",
+      "Den Herrn der Hexen"
+     ],
+     "en": [
+      "The chief of the gnomes",
+      "The king of wolves",
+      "The lord of witches"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In der alten Dorfkirche, sagt man, sitzt etwas mit müden, schweren Augen und wartet auf jemanden, der hinsieht.",
+   "en": "They say that in the old village church something sits with tired, heavy eyes and waits for someone to look."
+  },
+  "gruss": {
+   "de": "Hebt mir die Lider ... Ich will dich sehen.",
+   "en": "Lift my eyelids ... I want to see you."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "lilith": {
+  "name": {
+   "de": "Lilith",
+   "en": "Lilith"
+  },
+  "hintergrund": {
+   "de": "Nachtgeist aus dem Alten Orient. Im Mittelalter hieß sie in einer Erzählung Adams erste Frau.",
+   "en": "Night spirit of the ancient Near East. In a medieval tale she became Adam's first wife."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Lilith ist ein Nachtgeist der altorientalischen und jüdischen Überlieferung. Menschen fürchteten sie lange als Gefahr für Neugeborene.",
+    "origin_and_history": "Ihr Name geht auf mesopotamische Geister namens lilītu zurück. In der Bibel kommt das hebräische Wort »lilit« nur einmal vor, bei Jesaja 34,14, und seine Bedeutung ist umstritten: Man übersetzt es als Eule oder als Nachtwesen. Das mittelalterliche »Alphabet des Ben Sira« (etwa 8. bis 10. Jahrhundert) macht sie zu Adams erster Frau.",
+    "stories_and_traits": "In dieser Erzählung wollte sie Adam nicht untergeordnet sein und verließ das Paradies. Gegen die Lilin, ihre Gefolgschaft, gab es Schutzamulette mit den Namen von Engeln, die man Neugeborenen mitgab. Auch alte Zauberschalen aus Mesopotamien dienten dem Schutz.",
+    "today": "Manche heutige Leserinnen und Leser sehen in ihr ein Sinnbild für Selbstständigkeit und starke Frauen. Für andere bleibt sie ein Schreckbild.",
+    "think_about_it": "Wie kann dieselbe Figur für die einen ein Schreckbild und für andere ein Vorbild sein?"
+   },
+   "en": {
+    "summary": "Lilith is a night spirit of ancient Near Eastern and Jewish tradition. For a long time people feared her as a danger to newborns.",
+    "origin_and_history": "Her name goes back to Mesopotamian spirits called lilītu. In the Bible the Hebrew word \"lilit\" occurs only once, in Isaiah 34:14, and its meaning is disputed: it is translated as owl or as night creature. The medieval \"Alphabet of Ben Sira\" (about the 8th to 10th century) makes her Adam's first wife.",
+    "stories_and_traits": "In that tale she refused to be below Adam and left Paradise. Against the lilin, her followers, there were protective amulets with the names of angels that were given to newborns. Ancient magic bowls from Mesopotamia also served as protection.",
+    "today": "Some readers today see her as a symbol of independence and strong women. For others she remains a bogey figure.",
+    "think_about_it": "How can the same figure be a bogey to some and a role model to others?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Lilith"
+  ],
+  "korrekturen": "Entwurf stimmte im Kern. Ergänzt: Jesaja 34,14 und Alphabet des Ben Sira (8.–10. Jh.), Zauberschalen. Die Quelle jwa.org lieferte HTTP 403 und wurde nicht gelesen, deshalb nicht aufgeführt; die Aussage zum Frauenbild stützt sich auf Wikipedia (»einige moderne Sichtweisen«). Die Behauptung zu einer jüdisch-feministischen Zeitschrift gleichen Namens wurde nicht belegt und entfällt. FSK von 16 auf 12 gesenkt: Der Text beschreibt nur die Furcht vor Gefahr für Neugeborene, ohne Details. Lilith ist eine Sagenfigur, kein heiliges Wesen; Begegnung bleibt wie im Entwurf.",
+  "fsk": 12,
+  "fsk_grund": "Nachtgeist, vor dem man Neugeborene schützen wollte; nur angedeutet.",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welchem mittelalterlichen Text wird Lilith zu Adams erster Frau?",
+     "en": "In which medieval text does Lilith become Adam's first wife?"
+    },
+    "antworten": {
+     "de": [
+      "Im Alphabet des Ben Sira",
+      "In der Edda",
+      "Im Gilgamesch-Epos"
+     ],
+     "en": [
+      "In the Alphabet of Ben Sira",
+      "In the Edda",
+      "In the Epic of Gilgamesh"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wo kommt das hebräische Wort »lilit« in der Bibel vor?",
+     "en": "Where does the Hebrew word \"lilit\" occur in the Bible?"
+    },
+    "antworten": {
+     "de": [
+      "Nur einmal, bei Jesaja 34,14",
+      "In jeder Geschichte von Adam und Eva",
+      "Im Buch der Psalmen"
+     ],
+     "en": [
+      "Only once, in Isaiah 34:14",
+      "In every story of Adam and Eve",
+      "In the Book of Psalms"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt, in mondlosen Nächten fliege etwas Leises über die Wege und lege den Kindern Amulette ans Bett.",
+   "en": "They tell of something quiet flying over the paths on moonless nights, and of amulets placed at children's beds."
+  },
+  "gruss": {
+   "de": "Die Nacht gehört mir. Aber sprich, ich höre zu.",
+   "en": "The night is mine. But speak, I am listening."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was kommt einmal in einer Minute, zweimal in einem Moment, aber nie in tausend Jahren?",
+    "en": "What comes once in a minute, twice in a moment, but never in a thousand years?"
+   },
+   "antworten": {
+    "de": [
+     "Der Buchstabe M",
+     "Der Mond",
+     "Ein Schatten"
+    ],
+    "en": [
+     "The letter M",
+     "The moon",
+     "A shadow"
+    ]
+   },
+   "geloest": {
+    "de": "Scharf gedacht. Du hast einen Platz an meinem Feuer verdient.",
+    "en": "Sharply thought. You have earned a place at my fire."
+   },
+   "falsch": {
+    "de": "Nein. Die Nacht ist lang, du darfst es noch einmal versuchen.",
+    "en": "No. The night is long, you may try again."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "kerze",
+   "bitte": {
+    "de": "Die Nacht ist schwarz, und mein Weg ist weit. Hast du eine Kerze für mich?",
+    "en": "The night is black and my road is long. Do you have a candle for me?"
+   },
+   "dank": {
+    "de": "Ein kleines Licht in der Nacht. Ich vergesse es nicht.",
+    "en": "A small light in the night. I will not forget it."
+   }
+  },
+  "gespraech": null
+ },
+ "erlik": {
+  "name": {
+   "de": "Erlik",
+   "en": "Erlik"
+  },
+  "hintergrund": {
+   "de": "Herr der Unterwelt in türkischen und altaischen Überlieferungen; er nimmt die Seelen der Toten auf.",
+   "en": "Lord of the underworld in Turkic and Altaic traditions; he receives the souls of the dead."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Erlik (auch Erlig oder Erlik Khan) ist in turkischen und mongolischen Überlieferungen der Herr der Unterwelt und des Todes. Sein Name ist von »er« oder »yer«, Erde, abgeleitet.",
+    "origin_and_history": "Er wird schon in alten türkischen Orchon-Inschriften erwähnt. Es gibt keine einheitliche heilige Schrift der Tengri-Glaubenstraditionen, deshalb erzählen Völker wie die Altaier, Chakassen, Dolganen und Burjaten verschiedene Geschichten über ihn.",
+    "stories_and_traits": "In Schöpfungserzählungen ist er Bruder von Ülgen und hilft bei der Erschaffung der Menschen. Eine Geschichte erzählt, dass er danach ein Land mit gleichem Rang wollte und in die neunte Erdschicht gesperrt wurde. Bei den Chakassen wohnt er in einem Kupferpalast in der tiefsten Unterwelt. Nach manchen Erzählungen ringen beim Tod ein Geist von ihm und ein himmlischer Geist um die Seele.",
+    "today": "Fachleute sind sich nicht einig, ob er ein Gegenspieler des Himmelsgottes oder ein Richter der Toten ist. Manche Gruppen in Sibirien und Zentralasien pflegen die alten Bräuche weiter. Die Quellen sind teils nur schwer überprüfbar, deshalb gilt manches als »es heißt«.",
+    "think_about_it": "Warum kennt fast jede Kultur ein Reich der Toten und einen, der dort herrscht?"
+   },
+   "en": {
+    "summary": "Erlik (also Erlig or Erlik Khan) is the lord of the underworld and of death in Turkic and Mongolic traditions. His name comes from \"er\" or \"yer\", earth.",
+    "origin_and_history": "He is mentioned in the old Turkic Orkhon inscriptions. The Tengri-related traditions have no single holy scripture, so peoples such as the Altai, Khakas, Dolgans and Buryats tell different stories about him.",
+    "stories_and_traits": "In creation tales he is the brother of Ülgen and helps make the first humans. One story tells that he then wanted a land of equal rank and was locked in the ninth layer of the earth. Among the Khakas he lives in a copper palace in the deepest underworld. In some tales a spirit of his and a heavenly spirit compete for the soul when someone dies.",
+    "today": "Experts disagree whether he is a rival of the sky god or a judge of the dead. Some groups in Siberia and Central Asia keep the old customs alive. Some sources are hard to check, so parts are marked \"it is said\".",
+    "think_about_it": "Why does almost every culture know a realm of the dead and someone who rules there?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Erlik"
+  ],
+  "korrekturen": "Der Entwurf nannte Erlik pauschal Herrn der Unterwelt, der die Toten richtet: Die Quelle beschreibt ihn teils als Gegenspieler des Himmelsgottes, teils als Richter; das ist unter Fachleuten umstritten. Namen und Schreibweisen variieren (Erlik, Erlig, Erleg). Mehrere Angaben der Wikipedia sind selbst als »Beleg fehlt« markiert (z. B. neun Söhne) und wurden weggelassen. Lebendige Tradition (Altai, Chakassen u. a.): respektvoll, Begegnung talk mit Erzählerin.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie heißt Erliks Bruder in den Schöpfungserzählungen?",
+     "en": "What is the name of Erlik's brother in the creation tales?"
+    },
+    "antworten": {
+     "de": [
+      "Ülgen",
+      "Tengri",
+      "Kayra"
+     ],
+     "en": [
+      "Ülgen",
+      "Tengri",
+      "Kayra"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wo wohnt Erlik nach den Erzählungen der Chakassen?",
+     "en": "Where does Erlik live according to the Khakas?"
+    },
+    "antworten": {
+     "de": [
+      "In einem Kupferpalast in der tiefsten Unterwelt",
+      "In einer Eishöhle am Nordpol",
+      "Auf dem höchsten Berg des Altai"
+     ],
+     "en": [
+      "In a copper palace in the deepest underworld",
+      "In an ice cave at the North Pole",
+      "On the highest mountain of the Altai"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Die Alten in den Bergen erzählen, tief in der Erde gebe es einen Palast, dessen Wände aus Kupfer sind.",
+   "en": "The elders in the mountains say that deep in the earth there is a palace whose walls are made of copper."
+  },
+  "gruss": {
+   "de": "Tritt näher, Wanderer. Hier unten ist es still.",
+   "en": "Come closer, traveller. It is quiet down here."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich bin eine Erzählerin aus den Bergen des Altai. Bei uns erzählt man seit Langem von Erlik, dem Herrn der Unterwelt.",
+     "en": "I am a storyteller from the Altai mountains. In our tradition people have told of Erlik, the lord of the underworld, for a long time."
+    },
+    {
+     "de": "Nicht alle erzählen dasselbe: Für manche ist er ein Bruder des Himmelsgottes, für andere ein Gegenspieler.",
+     "en": "Not everyone tells the same story: for some he is a brother of the sky god, for others a rival."
+    },
+    {
+     "de": "Hör gut zu, dann wirst du auf die Fragen antworten können.",
+     "en": "Listen well, and you will be able to answer the questions."
+    }
+   ],
+   "dank": {
+    "de": "Danke, dass du den Geschichten zugehört hast. Sie leben, weil wir sie weitergeben.",
+    "en": "Thank you for listening to the stories. They live because we pass them on."
+   }
+  }
+ },
+ "vetala": {
+  "name": {
+   "de": "Vetala (Betaal)",
+   "en": "Vetala (Betaal)"
+  },
+  "hintergrund": {
+   "de": "Geist, der Tote besetzt. In den Vikram-und-Betaal-Geschichten stellt er dem König harte Fragen.",
+   "en": "Spirit that takes over dead bodies. In the Vikram and Betaal tales he asks the king hard questions."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Vetala ist in indischen Überlieferungen ein Geist, der Leichen besetzt. Berühmt ist er aus den Geschichten um König Vikramaditya.",
+    "origin_and_history": "Die Erzählreihe »Vetala Panchavimshati« (25 Geschichten des Vetala) ist in der Sammlung Kathasaritsagara enthalten, die spätestens im 11. Jahrhundert entstand. Vetalas gelten als ruhelose Geister, die zwischen Leben und Tod festhängen. Sie sollen die Vergangenheit, Gegenwart und Zukunft kennen.",
+    "stories_and_traits": "Ein Zauberer bittet König Vikramaditya, eine Leiche von einem Baum auf einem Verbrennungsplatz zu holen. In ihr wohnt ein Vetala, der auf dem Weg Geschichten erzählt, die immer mit einer schwierigen Frage enden. Antwortet der König, fliegt der Vetala zurück zum Baum. So geht es 24 Mal. Die 25. Frage kann der König nicht beantworten; der Vetala ist beeindruckt und warnt ihn vor dem Plan des Zauberers.",
+    "today": "Vikram und Betaal gibt es als Film, Fernsehserie und Zeichentrick. Die Geschichten sind in Indien sehr bekannt.",
+    "think_about_it": "Denk dir selbst eine kurze Geschichte aus, die mit einer schweren Frage endet. Was wäre deine Frage?"
+   },
+   "en": {
+    "summary": "In Indian tradition a vetala is a spirit that takes over dead bodies. It is famous from the stories about King Vikramaditya.",
+    "origin_and_history": "The story series \"Vetala Panchavimshati\" (twenty-five tales of the vetala) is part of the collection Kathasaritsagara, put together by the 11th century at the latest. Vetalas are seen as restless spirits stuck between life and the afterlife. They are said to know the past, present and future.",
+    "stories_and_traits": "A sorcerer asks King Vikramaditya to fetch a body hanging from a tree at a cremation ground. A vetala lives in it and tells stories on the way that always end with a hard question. When the king answers, the vetala flies back to the tree. This happens 24 times. The king cannot answer the 25th question; the vetala is impressed and warns him about the sorcerer's plan.",
+    "today": "Vikram and Betaal exist as a film, TV series and cartoon. The stories are very well known in India.",
+    "think_about_it": "Make up a short story that ends with a hard question. What would your question be?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Vetala"
+  ],
+  "korrekturen": "Entwurf stimmte im Kern. Genauer: Die Sammlung Kathasaritsagara stammt spätestens aus dem 11. Jh. (nicht »tausend Jahre alt«); 24 Fragen beantwortet, die 25. nicht. Ein Schweigegebot nennt die gelesene Seite nicht, deshalb nicht übernommen. Der Hinweis auf tantrische Verbrennungsplatz-Traditionen wurde nicht geprüft und entfällt. FSK 12 behalten: Leichen und Verbrennungsplatz erwähnt, ohne Details.",
+  "fsk": 12,
+  "fsk_grund": "Geist, der Verstorbene besetzt; Verbrennungsplatz nur erwähnt, ohne Details.",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie oft kann der König die Frage des Vetala beantworten?",
+     "en": "How many of the vetala's questions can the king answer?"
+    },
+    "antworten": {
+     "de": [
+      "24 Mal, die 25. nicht",
+      "Alle 25",
+      "Keine einzige"
+     ],
+     "en": [
+      "24 times, but not the 25th",
+      "All 25",
+      "Not a single one"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was tut der Vetala am Ende der Geschichte?",
+     "en": "What does the vetala do at the end of the story?"
+    },
+    "antworten": {
+     "de": [
+      "Er warnt den König vor dem Zauberer",
+      "Er verschwindet für immer",
+      "Er wird selbst zum König"
+     ],
+     "en": [
+      "He warns the king about the sorcerer",
+      "He vanishes forever",
+      "He becomes king himself"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Baum am Rande des alten Platzes, so heißt es, hängt etwas und wartet auf jemanden, der klug genug ist, ihm zu antworten.",
+   "en": "They say that in the tree at the edge of the old grounds something hangs and waits for someone clever enough to answer it."
+  },
+  "gruss": {
+   "de": "Hör, König ... oder wer du auch bist. Ich habe eine Geschichte und am Ende eine Frage.",
+   "en": "Listen, King ... or whoever you are. I have a story, and at the end a question."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ein Mann zeigt auf ein Bild und sagt: »Ich habe keine Geschwister, aber der Vater dieses Mannes ist der Sohn meines Vaters.« Wer ist auf dem Bild?",
+    "en": "A man points at a picture and says: \"I have no brothers or sisters, but that man's father is my father's son.\" Who is in the picture?"
+   },
+   "antworten": {
+    "de": [
+     "Sein Sohn",
+     "Er selbst",
+     "Sein Vater"
+    ],
+    "en": [
+     "His son",
+     "Himself",
+     "His father"
+    ]
+   },
+   "geloest": {
+    "de": "Klug wie ein König! Ich fliege zufrieden zum Baum zurück.",
+    "en": "Wise as a king! I fly back to my tree, satisfied."
+   },
+   "falsch": {
+    "de": "Nein! Und weil du schweigst, hänge ich mich wieder an meinen Ast ... denk nach.",
+    "en": "No! And since you are stuck, I hang back on my branch ... think again."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "pishacha": {
+  "name": {
+   "de": "Pishacha (Pischatscha)",
+   "en": "Pishacha"
+  },
+  "hintergrund": {
+   "de": "Gespenstisches Wesen der indischen Überlieferung; haust an Verbrennungsplätzen und fährt in Schwache.",
+   "en": "Ghostly being of Indian tradition; haunts cremation grounds and enters weak people."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Pishachas sind in hinduistischen und buddhistischen Überlieferungen unheimliche Wesen, die im Dunkeln und an Verbrennungsplätzen spuken sollen.",
+    "origin_and_history": "Im Epos Mahabharata heißt es, Brahma habe die ersten Pishachas erschaffen; andere Erzählungen machen sie zu Kindern des Zorns. Eine ihnen zugeschriebene Sprache heißt Paishachi, so nennt man auch eine Gruppe von Sprachen im Nordwesten.",
+    "stories_and_traits": "Sie sollen Gestalt wechseln und unsichtbar werden können und Menschen in Besitz nehmen, sodass diese krank oder verwirrt werden. Man vertreibt sie mit Zaubersprüchen und Opfergaben. Es heißt auch, wer nicht ordentlich bestattet wird, könne zu einem Pishacha werden, blind, hungrig und leidend.",
+    "today": "Pishachas gibt es in Epen, Tempelbildern und Volkserzählungen. In Thailand heißt das Wort »pisat« einfach Geist. Hinduistische Totenbräuche sollen den Verstorbenen helfen, sicher weiterzuziehen.",
+    "think_about_it": "Warum erklärten sich Menschen früher Krankheiten mit Geistern? Was erklären wir heute anders?"
+   },
+   "en": {
+    "summary": "In Hindu and Buddhist traditions pishachas are eerie beings said to haunt dark places and cremation grounds.",
+    "origin_and_history": "In the epic Mahabharata Brahma is said to have created the first pishachas; other tales make them children of anger. A language attributed to them is called Paishachi, which is also the name of a group of languages in the north-west.",
+    "stories_and_traits": "They are said to change shape, turn invisible and take hold of people so that these become ill or confused. People drive them away with spells and offerings. It is also said that someone who is not buried properly could become a pishacha, blind, hungry and suffering.",
+    "today": "Pishachas appear in epics, temple paintings and folk tales. In Thailand the word \"pisat\" simply means ghost. Hindu funeral customs are meant to help the dead move on safely.",
+    "think_about_it": "Why did people in the past explain illnesses with spirits? What do we explain differently today?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Pishacha"
+  ],
+  "korrekturen": "Entwurf: »Unterste Stufe der Geisterhierarchie« und »tief an rituelle Unreinheit gebunden« stehen nicht in der gelesenen Quelle und entfallen. »Fleischfresser« abgeschwächt. Heute gelebte Religion (Hinduismus/Buddhismus), kein heiliges Wesen: Begegnung von duel auf riddle geändert.",
+  "fsk": 12,
+  "fsk_grund": "Gespenstisches Wesen, das Menschen besetzt; ohne Details.",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie heißt die Sprache, die den Pishachas zugeschrieben wird?",
+     "en": "What is the language attributed to the pishachas called?"
+    },
+    "antworten": {
+     "de": [
+      "Paishachi",
+      "Sanskrit",
+      "Pali"
+     ],
+     "en": [
+      "Paishachi",
+      "Sanskrit",
+      "Pali"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wer soll im Epos Mahabharata die ersten Pishachas erschaffen haben?",
+     "en": "Who is said to have created the first pishachas in the Mahabharata?"
+    },
+    "antworten": {
+     "de": [
+      "Brahma",
+      "Vishnu",
+      "Ganesha"
+     ],
+     "en": [
+      "Brahma",
+      "Vishnu",
+      "Ganesha"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wer nachts am Verbrennungsplatz vorbeigeht, hört es manchmal wispern, in einer Sprache, die niemand kennt.",
+   "en": "They say anyone passing the cremation grounds at night sometimes hears whispering in a language nobody knows."
+  },
+  "gruss": {
+   "de": "Pssst ... hast du Zeit? Ich habe eine Frage an dich.",
+   "en": "Psst ... do you have a moment? I have a question for you."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was gehört dir, wird aber meist von anderen benutzt?",
+    "en": "What belongs to you but is mostly used by others?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Name",
+     "Dein Schatten",
+     "Dein Schuh"
+    ],
+    "en": [
+     "Your name",
+     "Your shadow",
+     "Your shoe"
+    ]
+   },
+   "geloest": {
+    "de": "Ah, richtig. Du bist nicht dumm. Geh ruhig weiter.",
+    "en": "Ah, right. You are not foolish. Go on your way."
+   },
+   "falsch": {
+    "de": "Falsch! Hihi. Versuch es gleich noch einmal.",
+    "en": "Wrong! Hehe. Try again in a moment."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "preta": {
+  "name": {
+   "de": "Preta (hungriger Geist)",
+   "en": "Preta (hungry ghost)"
+  },
+  "hintergrund": {
+   "de": "Hungriger Geist mit dünnem Hals und großem Bauch. Gaben und Feste der Lebenden sollen ihn erleichtern.",
+   "en": "Hungry ghost with a thin neck and a big belly. Offerings and festivals of the living are meant to ease it."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Preta (»hungriger Geist«) ist in hinduistischen und buddhistischen Vorstellungen ein Wesen, das nie satt wird.",
+    "origin_and_history": "Im Buddhismus ist das Preta-Reich eines der sechs Daseinsbereiche, in denen man wiedergeboren werden kann. Als Grund nennen Texte oft Gier, Neid oder Unehrlichkeit in einem früheren Leben. Im Hinduismus bestehen Pretas nur aus Luft und Äther und können deshalb weder essen noch trinken.",
+    "stories_and_traits": "Sie werden mit langem, dünnem Hals und riesigem Bauch dargestellt, ein Bild für Gier, die nie gestillt wird. Normales Wasser erscheint ihnen wie Schmutz. Die meisten Menschen können sie nicht sehen.",
+    "today": "Im Hinduismus begleiten Familien ihre Verstorbenen ein Jahr lang mit Ritualen und Reisbällchen. In China, Japan, Thailand und anderen Ländern gibt es Geisterfeste. In China fällt es auf den 15. Tag des siebten Mondmonats, man opfert Essen und verbrennt Papiergeld.",
+    "think_about_it": "Das Bild vom Preta zeigt Gier, die nie satt wird. Wo sehen wir heute etwas Ähnliches?"
+   },
+   "en": {
+    "summary": "In Hindu and Buddhist belief a preta (\"hungry ghost\") is a being that is never satisfied.",
+    "origin_and_history": "In Buddhism the preta realm is one of the six realms in which one can be reborn. Texts often give greed, envy or dishonesty in a past life as the reason. In Hinduism pretas consist only of air and aether and so can neither eat nor drink.",
+    "stories_and_traits": "They are shown with a long, thin neck and a huge belly, a picture of greed that can never be satisfied. Ordinary water looks like filth to them. Most people cannot see them.",
+    "today": "In Hinduism families accompany their dead for a year with rituals and rice balls. In China, Japan, Thailand and other countries there are ghost festivals. In China it falls on the 15th day of the seventh lunar month; people offer food and burn paper money.",
+    "think_about_it": "The picture of the preta shows greed that is never satisfied. Where do we see something similar today?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Preta"
+  ],
+  "korrekturen": "Entwurf stimmte im Kern. Ergänzt: Hinduismus (Reisbälle, Rituale über ein Jahr) und Buddhismus (Daseinsbereich, Geisterfest). Der Begriff »pinda-daan« und die Idee der unvollständigen Bestattung als Grund stehen nicht in der gelesenen Seite und entfallen. Heute gelebte Religion, kein heiliges Wesen: Begegnung von duel auf riddle geändert; respektvoll formuliert, weil Totenbräuche und Feste gelebt werden.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie werden Pretas dargestellt?",
+     "en": "How are pretas depicted?"
+    },
+    "antworten": {
+     "de": [
+      "Mit langem dünnem Hals und riesigem Bauch",
+      "Mit drei Köpfen",
+      "Mit Flügeln und Krallen"
+     ],
+     "en": [
+      "With a long thin neck and a huge belly",
+      "With three heads",
+      "With wings and claws"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wann fällt das chinesische Geisterfest?",
+     "en": "When does the Chinese Ghost Festival fall?"
+    },
+    "antworten": {
+     "de": [
+      "Am 15. Tag des siebten Mondmonats",
+      "Am 1. Januar",
+      "Am 21. Dezember"
+     ],
+     "en": [
+      "On the 15th day of the seventh lunar month",
+      "On 1 January",
+      "On 21 December"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Manche stellen im Sommer Essen vor die Tür, für jemanden, der nie satt wird.",
+   "en": "Some people put food outside the door in summer, for someone who is never full."
+  },
+  "gruss": {
+   "de": "So hungrig ... und so durstig ... kannst du mir helfen?",
+   "en": "So hungry ... and so thirsty ... can you help me?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was hat einen Mund, kann aber nicht essen, und ein Bett, schläft aber nie?",
+    "en": "What has a mouth but cannot eat, and a bed but never sleeps?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Fluss",
+     "Ein Berg",
+     "Ein Brunnen"
+    ],
+    "en": [
+     "A river",
+     "A mountain",
+     "A well"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, ein Fluss. Danke, dass du dir die Zeit genommen hast.",
+    "en": "Yes, a river. Thank you for taking the time."
+   },
+   "falsch": {
+    "de": "Nein ... aber ich warte gern, ich habe viel Zeit.",
+    "en": "No ... but I am glad to wait, I have plenty of time."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "churel": {
+  "name": {
+   "de": "Churel (Tschurail)",
+   "en": "Churel"
+  },
+  "hintergrund": {
+   "de": "Geist einer Frau, die unglücklich gestorben ist; mit rückwärts gedrehten Füßen, lockt Männer in den Wald.",
+   "en": "Ghost of a woman who died unhappily; with backward-turned feet, said to lure men into the woods."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Churel ist in Südasien (und in Teilen der Karibik) ein Geisterwesen, das als Geist einer unglücklich gestorbenen Frau gilt.",
+    "origin_and_history": "Zur Churel soll werden, wer grausam oder unnatürlich starb, zum Beispiel bei der Geburt oder in einer Zeit, die als rituell »unrein« galt. Verbreitet sind Geschichten in Indien, Bangladesch, Nepal, Pakistan, Guyana, Suriname und Trinidad. Andere Namen sind Petni oder Pichal Peri; in Malaysia ähnelt ihr die Pontianak.",
+    "stories_and_traits": "Sie gilt als hässlich, kann aber als schöne Frau erscheinen und Männer in den Wald locken. Ihre Füße sind nach hinten gedreht. Familien sollen früher manchmal Schutz für die Toten getroffen haben, etwa Senfkörner auf das Grab gestreut.",
+    "today": "Die Geschichten erzählen auch von Angst vor den Gefahren der Geburt und von Unrecht an Frauen. Der Film »Bulbbul« (2020) erzählt sie neu und macht sie nicht zur Bösen.",
+    "think_about_it": "Warum erzählen Geistergeschichten oft von Frauen, denen Unrecht geschah?"
+   },
+   "en": {
+    "summary": "The churel is a ghost being in South Asia (and parts of the Caribbean) said to be the ghost of a woman who died unhappily.",
+    "origin_and_history": "Someone who died cruelly or unnaturally, for example in childbirth or during a time seen as ritually \"impure\", is said to become a churel. Stories are common in India, Bangladesh, Nepal, Pakistan, Guyana, Suriname and Trinidad. Other names are Petni or Pichal Peri; in Malaysia the Pontianak is similar.",
+    "stories_and_traits": "She is said to be ugly but can appear as a beautiful woman and lure men into the woods. Her feet are turned backward. Families are said to have sometimes taken protective measures for the dead, such as scattering mustard seed on the grave.",
+    "today": "The stories also speak of fear of the dangers of childbirth and of wrongs done to women. The film \"Bulbbul\" (2020) retells her and does not make her the villain.",
+    "think_about_it": "Why do ghost stories so often tell of women who were wronged?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Churel"
+  ],
+  "korrekturen": "Entwurf stimmte im Kern. Regionale Varianten laut Wikipedia: Petni, Pichal Peri, Pontianak (Malaysia). Das Hindi-Wort im Entwurf (चुड़ैल) steht nicht in der gelesenen Quelle und wurde nicht geprüft. Schutzbräuche nur vorsichtig als »sollen« beschrieben; Bestattungsbräuche (Dornen, Steine) bewusst ausgelassen. Heute gelebter Volksglaube: Begegnung von duel auf riddle geändert.",
+  "fsk": 12,
+  "fsk_grund": "Geist einer unglücklich gestorbenen Frau; Gruselgeschichte ohne Details.",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Woran erkennt man eine Churel in den Geschichten?",
+     "en": "How can you recognise a churel in the stories?"
+    },
+    "antworten": {
+     "de": [
+      "An ihren nach hinten gedrehten Füßen",
+      "An ihrem roten Hut",
+      "An ihrem lauten Lachen"
+     ],
+     "en": [
+      "By her feet turned backward",
+      "By her red hat",
+      "By her loud laughter"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welcher Film erzählt die Churel neu, ohne sie zur Bösen zu machen?",
+     "en": "Which film retells the churel without making her the villain?"
+    },
+    "antworten": {
+     "de": [
+      "Bulbbul",
+      "Ghostbusters",
+      "Coco"
+     ],
+     "en": [
+      "Bulbbul",
+      "Ghostbusters",
+      "Coco"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wer abends am Waldrand eine schöne Frau winken sieht, sollte, so sagt man, zuerst auf ihre Füße schauen.",
+   "en": "They say that if you see a beautiful woman beckoning at the edge of the woods in the evening, you should look at her feet first."
+  },
+  "gruss": {
+   "de": "Komm doch näher, Wanderer ... aber schau mir nicht auf die Füße.",
+   "en": "Come closer, traveller ... but do not look at my feet."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr man davon wegnimmt, desto größer wird es. Was ist es?",
+    "en": "The more you take away from it, the bigger it gets. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Loch",
+     "Ein Berg",
+     "Ein Teich"
+    ],
+    "en": [
+     "A hole",
+     "A mountain",
+     "A pond"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Du denkst klar. Geh deinen Weg, Wanderer.",
+    "en": "Right. You think clearly. Go your way, traveller."
+   },
+   "falsch": {
+    "de": "Nein. Komm, überleg noch einmal. Ich habe Zeit.",
+    "en": "No. Come, think again. I have time."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "daayan-dakini": {
+  "name": {
+   "de": "Dayan / Dakini",
+   "en": "Dayan / Dakini"
+  },
+  "hintergrund": {
+   "de": "Zwei Gesichter einer Figur: Dayan, der gefürchtete Geist, und Dakini, die Himmelsgängerin im tibetischen Buddhismus.",
+   "en": "Two faces of one figure: the dayan, a feared spirit, and the dakini, the sky-goer of Tibetan Buddhism."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Dayan und Dakini sind verwandte Wörter für sehr verschiedene Dinge: ein gefürchteter Geist in der Volkssage und eine Himmelsgängerin im tibetischen Buddhismus.",
+    "origin_and_history": "Die Dayan gilt in Indien als rachsüchtiger Geist einer Frau, die leidvoll starb. Sie wird oft als »Hexe« übersetzt, ist aber ein Geistwesen. Ihr Name hängt mit dem Sanskrit-Wort »dakini« zusammen. In älteren Texten sind Dakinis Dienerinnen der Göttin Kali, im tantrischen Buddhismus Tibets heißen sie »khandroma«, »Himmelsgängerinnen«.",
+    "stories_and_traits": "Von der Dayan heißt es, sie habe einen langen Zopf wie eine zusätzliche Hand, lange schwarze Nägel und rückwärtsgedrehte Füße; ihr böser Blick bringe Unglück. Die buddhistische Dakini dagegen kann furchteinflößend aussehen oder eine Frau sein, die weit auf dem spirituellen Weg ist. Sie hilft Übenden bei ihrem Weg und gilt als wild, weise und unberechenbar.",
+    "today": "In manchen Dörfern in Indien werden Frauen, vor allem Witwen und alte Frauen, noch heute fälschlich als »Dayan« bezichtigt und ausgegrenzt oder verletzt. Das ist Unrecht. Der tibetische Buddhismus ehrt Dakinis weiter, etwa Vajrayogini.",
+    "think_about_it": "Dasselbe Wort kann Angst machen oder Weisheit meinen. Was zeigt das darüber, wie wir Fremdes bewerten?"
+   },
+   "en": {
+    "summary": "Dayan and dakini are related words for very different things: a feared spirit in folk belief and a sky-goer in Tibetan Buddhism.",
+    "origin_and_history": "In India the dayan is seen as the vengeful ghost of a woman who died in suffering. She is often translated as \"witch\" but is a spirit being. Her name is linked to the Sanskrit word \"dakini\". In older texts dakinis are servants of the goddess Kali; in tantric Tibetan Buddhism they are called \"khandroma\", \"sky-goers\".",
+    "stories_and_traits": "The dayan is said to have a long braid like an extra hand, long black nails and backward feet; her evil eye brings bad luck. The Buddhist dakini on the other hand may look fierce or be a woman far along the spiritual path. She helps practitioners on their way and is seen as wild, wise and unpredictable.",
+    "today": "In some villages in India women, especially widows and old women, are still wrongly accused of being a \"dayan\" and shunned or harmed. That is an injustice. Tibetan Buddhism continues to honour dakinis, for example Vajrayogini.",
+    "think_about_it": "The same word can cause fear or mean wisdom. What does that show about how we judge the unfamiliar?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Dayan_(witch)",
+   "https://en.wikipedia.org/wiki/Dakini",
+   "https://en.wikipedia.org/wiki/Witchcraft_in_India"
+  ],
+  "korrekturen": "Entwurf nannte Daayan eine Hexe/Zauberin. Laut Wikipedia ist sie ein Geist (oft als »Hexe« übersetzt), nicht eine lebende Zaubernde; der Begriff wird aber zum Anschuldigen lebender Frauen missbraucht. »Dakini als erleuchteter Geist« präzisiert: tibetisch »khandroma«, Himmelsgängerin; ältere Texte sehen sie als Dienerin Kalis. Gesetze gegen Hexenjagd werden nicht genannt, die gelesenen Seiten nennen keine. Gelebte Religionen: respektvoll, Begegnung bleibt by_alignment_roll, da die Dakini heilig sein kann.",
+  "fsk": 12,
+  "fsk_grund": "Behandelt Hexenvorwürfe gegen Frauen als Unrecht; ohne Details.",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet das tibetische Wort »khandroma« ungefähr?",
+     "en": "Roughly what does the Tibetan word \"khandroma\" mean?"
+    },
+    "antworten": {
+     "de": [
+      "Himmelsgängerin",
+      "Wächterin des Wassers",
+      "Hüterin des Feuers"
+     ],
+     "en": [
+      "Sky-goer",
+      "Guardian of water",
+      "Keeper of fire"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was ist die Dayan laut dem Wiki-Text eigentlich?",
+     "en": "According to the wiki text, what is the dayan really?"
+    },
+    "antworten": {
+     "de": [
+      "Ein Geist, nicht eine lebende Zauberin",
+      "Eine Göttin des Regens",
+      "Eine Priesterin"
+     ],
+     "en": [
+      "A spirit, not a living sorceress",
+      "A goddess of rain",
+      "A priestess"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf den Bergpfaden, heißt es, sieht man manchmal eine Frau im Wind tanzen, die über dem Boden schwebt.",
+   "en": "They say that on the mountain paths you sometimes see a woman dancing in the wind, floating above the ground."
+  },
+  "gruss": {
+   "de": "Sieh mich an, aber urteile nicht zu schnell.",
+   "en": "Look at me, but do not judge too quickly."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich spreche ohne Mund und höre ohne Ohren. Ich habe keinen Körper, aber ich lebe mit dem Wind. Was bin ich?",
+    "en": "I speak without a mouth and hear without ears. I have no body, but I come alive with the wind. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Echo",
+     "Ein Schatten",
+     "Ein Traum"
+    ],
+    "en": [
+     "An echo",
+     "A shadow",
+     "A dream"
+    ]
+   },
+   "geloest": {
+    "de": "Ein Echo, ja. Du hörst gut zu, das ist selten.",
+    "en": "An echo, yes. You listen well, and that is rare."
+   },
+   "falsch": {
+    "de": "Noch nicht. Lausche noch einmal, ich warte.",
+    "en": "Not yet. Listen once more, I will wait."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "kraeuter",
+   "bitte": {
+    "de": "In meinem Dorf sind viele krank. Hast du Heilkräuter für mich?",
+    "en": "Many in my village are ill. Do you have healing herbs for me?"
+   },
+   "dank": {
+    "de": "Möge es dir gut gehen. Du hast ein freundliches Herz.",
+    "en": "May you be well. You have a kind heart."
+   }
+  },
+  "gespraech": null
+ },
+ "mahasona": {
+  "name": {
+   "de": "Mahasona (Maha Sohona)",
+   "en": "Mahasona (Maha Sohona)"
+  },
+  "hintergrund": {
+   "de": "Riesiger Friedhofsdämon in singhalesischen Geschichten. Gegen Dämonen gibt es dort Heilrituale.",
+   "en": "Giant graveyard demon in Sinhalese stories. Healing rituals against demons exist there."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Mahasona (auch Maha Sohona) ist ein Dämon der singhalesischen Volksglauben aus Sri Lanka, der mit Friedhöfen in Verbindung gebracht wird.",
+    "origin_and_history": "Nach der gelesenen Quelle wurde er von einem Gott wiederbelebt, nachdem er getötet worden war, und kehrte als Dämon aus dem Tod zurück. Weitere Quellen konnte ich nicht belegen; Einzelheiten sind je nach Dorf und Erzähler verschieden.",
+    "stories_and_traits": "Es heißt, er sei riesig und hause auf Friedhöfen. Sri Lankas Dämonen gelten allgemein als dunkelhäutig mit langen weißen Zähnen; ob das auf ihn zutrifft, ist unbelegt. Gegen Dämonen gibt es Heilrituale wie die Sanni Yakuma.",
+    "today": "Heilrituale wie die Sanni Yakuma gibt es in Sri Lanka noch. Die Geschichten zeigen, wie Menschen mit Angst und Krankheit umgingen.",
+    "think_about_it": "Warum erzählen Menschen Geschichten über Wesen, die sie fürchten?"
+   },
+   "en": {
+    "summary": "Mahasona (also Maha Sohona) is a demon of Sinhalese folk belief in Sri Lanka, associated with graveyards.",
+    "origin_and_history": "According to the source I read, he was revived by a god after being killed and returned from death as a demon. I could not confirm more; details differ by village and storyteller.",
+    "stories_and_traits": "It is said that he is huge and lives in graveyards. Sri Lanka's demons are generally described as dark-skinned with long white teeth; whether that applies to him is not confirmed. Against demons there are healing rituals such as the Sanni Yakuma.",
+    "today": "Healing rituals such as the Sanni Yakuma still exist in Sri Lanka. The stories show how people dealt with fear and illness.",
+    "think_about_it": "Why do people tell stories about beings they fear?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Demons_of_Sri_Lanka"
+  ],
+  "korrekturen": "Dünne Quelle: Die englische Wikipedia hat nur einen Satz zu Maha Sohona (von einem Gott wiederbelebt, kehrte als Dämon zurück). Dass er mit Friedhöfen zusammenhängt, ist im Entwurf, aber in der gelesenen Quelle nicht belegt; deshalb »es heißt«. Singhalesische Fachquellen nicht gefunden (englische Wikipedia-Seiten Mahasona/Mahasohon: 404). Gelebter Volksglaube/Heilritual: Begegnung von duel auf riddle geändert.",
+  "fsk": 12,
+  "fsk_grund": "Dämon auf Friedhöfen; Gruselfigur ohne Details.",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie wurde Maha Sohona laut der gelesenen Quelle zum Dämon?",
+     "en": "According to the source read, how did Maha Sohona become a demon?"
+    },
+    "antworten": {
+     "de": [
+      "Ein Gott belebte ihn wieder, und er kehrte als Dämon zurück",
+      "Er wurde von einem Zauberer verwandelt",
+      "Er wurde als Dämon geboren"
+     ],
+     "en": [
+      "A god revived him and he returned as a demon",
+      "A sorcerer transformed him",
+      "He was born a demon"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie heißt ein bekanntes Ritual gegen Dämonen in Sri Lanka?",
+     "en": "What is a well-known ritual against demons in Sri Lanka called?"
+    },
+    "antworten": {
+     "de": [
+      "Sanni Yakuma",
+      "Holi",
+      "Vesak"
+     ],
+     "en": [
+      "Sanni Yakuma",
+      "Holi",
+      "Vesak"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt, nachts gehe etwas Riesiges zwischen den Gräbern umher, und die Dörfler halten dann die Fenster zu.",
+   "en": "They tell of something huge walking among the graves at night, and the villagers keep their windows shut."
+  },
+  "gruss": {
+   "de": "Hrrr ... wer wagt sich an mein Revier?",
+   "en": "Hrrr ... who dares enter my territory?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was hat einen Hals, aber keinen Kopf?",
+    "en": "What has a neck but no head?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Flasche",
+     "Ein Berg",
+     "Ein Baum"
+    ],
+    "en": [
+     "A bottle",
+     "A mountain",
+     "A tree"
+    ]
+   },
+   "geloest": {
+    "de": "Hm. Das war leicht. Geh vorbei, du Schlauer.",
+    "en": "Hm. That was easy. Pass on, clever one."
+   },
+   "falsch": {
+    "de": "Falsch! Ich knurre. Versuch es noch einmal.",
+    "en": "Wrong! I growl. Try again."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "rolang": {
+  "name": {
+   "de": "Ro-langs (Rolang)",
+   "en": "Ro-langs (Rolang)"
+  },
+  "hintergrund": {
+   "de": "Wiederaufstehende Tote der tibetischen Volkserzählung: steif, stumm, doch mit unheimlicher Ausdauer.",
+   "en": "Risen dead of Tibetan folk tales: stiff, silent, yet with eerie stamina."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ro-langs sind in tibetischen Volkserzählungen Tote, die wieder aufstehen. Der Name heißt etwa »aufgestandener Leichnam«.",
+    "origin_and_history": "Es heißt, ein Geist namens »gdon« oder ein Zauberer erwecke sie. Man unterscheidet zwei Arten: Die einen werden durch ein Ritual für einen persönlichen Zweck geweckt, die anderen von einem bösen Geist und sollen Unheil bringen. Der Forscher Turrell Wylie fand drei Erzählformen: sehr alte Legenden, Geschichten von einer Nacht mit vielen Betroffenen und neuere Berichte, in denen der »Tote« vielleicht nur aus einem Koma erwachte.",
+    "stories_and_traits": "Ro-langs können weder sprechen noch sich biegen. Sie bewegen sich steif und wedeln mit der Zunge, um Opfer anzuzeigen. Man kann sie nicht töten, weil sie schon tot sind, aber man kann sie »umfallen lassen«. Manche tibetischen Häuser hatten niedrige Türen, um sie fernzuhalten.",
+    "today": "Ro-langs gehören zur tibetischen Volkskultur und tauchen heute in Büchern und Spielen als Untote auf.",
+    "think_about_it": "Der Forscher meint, manche »Tote« seien vielleicht aus einem Koma erwacht. Wie können Geschichten entstehen, wenn Menschen etwas nicht erklären können?"
+   },
+   "en": {
+    "summary": "Ro-langs are the dead who rise again in Tibetan folk tales. The name means roughly \"risen corpse\".",
+    "origin_and_history": "It is said that a spirit called a \"gdon\" or a sorcerer wakes them. Two kinds are described: some are raised by a ritual for a personal purpose, others by an evil spirit and are said to bring trouble. The researcher Turrell Wylie found three storytelling forms: very old legends, tales of one night with many affected, and newer reports in which the \"dead\" person may only have woken from a coma.",
+    "stories_and_traits": "Ro-langs can neither speak nor bend. They move stiffly and wag their tongues to point out victims. They cannot be killed because they are already dead, but they can be made to \"fall over\". Some Tibetan buildings had low doorways to keep them out.",
+    "today": "Ro-langs belong to Tibetan folk culture and appear today in books and games as undead.",
+    "think_about_it": "The researcher thinks some \"dead\" people may have woken from a coma. How can stories arise when people cannot explain something?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Ro-langs"
+  ],
+  "korrekturen": "Entwurf nannte Vergleich mit Vetala: in der gelesenen Quelle nicht erwähnt, weggelassen. Gdon/Zauberer als Erwecker, zwei Arten und Wylies drei Erzählformen aus Wikipedia. Heute gelebter Volksglaube: Begegnung von duel auf riddle geändert.",
+  "fsk": 12,
+  "fsk_grund": "Untote, die Lebende bedrohen; ohne Gewaltdetails erzählt.",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Woran signalisieren Ro-langs ihren Opfern laut dem Text?",
+     "en": "According to the text, how do ro-langs point out their victims?"
+    },
+    "antworten": {
+     "de": [
+      "Sie wedeln mit der Zunge",
+      "Sie pfeifen",
+      "Sie klopfen an die Tür"
+     ],
+     "en": [
+      "They wag their tongues",
+      "They whistle",
+      "They knock on the door"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wozu dienten manche niedrigen Türen in tibetischen Häusern, laut den Erzählungen?",
+     "en": "According to the tales, what were some low doorways in Tibetan buildings for?"
+    },
+    "antworten": {
+     "de": [
+      "Um Ro-langs fernzuhalten",
+      "Um Wärme zu sparen",
+      "Um Tiere draußen zu halten"
+     ],
+     "en": [
+      "To keep ro-langs out",
+      "To save warmth",
+      "To keep animals out"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Bei den hohen Pässen, so sagt man, steht manchmal eine steife Gestalt und winkt mit der Zunge. Deshalb haben die Häuser niedrige Türen.",
+   "en": "They say that on the high passes a stiff figure sometimes stands and waves its tongue. That is why the houses have low doorways."
+  },
+  "gruss": {
+   "de": "... (schweigt und wedelt mit der Zunge) ...",
+   "en": "... (silent, wagging its tongue) ..."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was hat Hände, kann aber nicht klatschen?",
+    "en": "What has hands but cannot clap?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Uhr",
+     "Eine Statue",
+     "Ein Handschuh"
+    ],
+    "en": [
+     "A clock",
+     "A statue",
+     "A glove"
+    ]
+   },
+   "geloest": {
+    "de": "Die Gestalt kippt langsam um und bleibt still liegen.",
+    "en": "The figure slowly tips over and lies still."
+   },
+   "falsch": {
+    "de": "Die Gestalt wackelt mit der Zunge. Versuch es noch einmal.",
+    "en": "The figure wags its tongue. Try again."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ }
+}

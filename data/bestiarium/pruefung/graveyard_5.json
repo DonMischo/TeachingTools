@@ -1,0 +1,1289 @@
+{
+  "the-vanishing-hitchhiker": {
+    "name": {
+      "de": "Die verschwundene Anhalterin",
+      "en": "The Vanishing Hitchhiker"
+    },
+    "hintergrund": {
+      "de": "Eine Anhalterin steigt ins Auto, nennt eine Adresse – und ist plötzlich weg. Dort erfährt der Fahrer, dass sie längst gestorben ist.",
+      "en": "A passenger gets in, gives an address and suddenly vanishes. At the house the driver learns she died long ago."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die verschwundene Anhalterin ist eine moderne Spukgeschichte: Ein Fahrer nimmt jemanden mit, und der Fahrgast ist plötzlich spurlos weg.",
+        "origin_and_history": "Solche Geschichten gibt es in vielen Ländern, zum Beispiel in England, Frankreich, Südafrika und Korea. Der Forscher Jan Harold Brunvand machte sie 1981 in einem Buch bekannt und vermutete, dass sie schon aus den 1870er Jahren stammt. Eine ähnliche Erzählung aus Schweden schrieb ein Pfarrer für das Jahr 1602 auf.",
+        "stories_and_traits": "Meist bittet eine junge Frau darum, zu einer Adresse gebracht zu werden, und verschwindet unterwegs aus dem Auto. Später erfährt der Fahrer, dass sie bei einem Unfall ums Leben kam, oft genau an diesem Jahrestag. Manchmal bleibt ein Gegenstand wie ein geliehener Mantel zurück, den man später auf ihrem Grab findet. In einer hawaiianischen Fassung ist die Anhalterin die Göttin Pele, die freundliche Menschen belohnt.",
+        "today": "Die Geschichte gilt als moderne Sage und wird immer wieder neu erzählt. Forscher sagen, für echte Geister dahinter gebe es keine verlässlichen Belege, wohl aber viele Erzählungen und Gerüchte.",
+        "think_about_it": "Warum erzählen sich Menschen so gern Gruselgeschichten von dunklen Straßen, die sie selbst kennen?"
+      },
+      "en": {
+        "summary": "The Vanishing Hitchhiker is a modern ghost story: a driver gives someone a lift and the passenger suddenly disappears without a trace.",
+        "origin_and_history": "Similar stories are told in many countries, for example England, France, South Africa and Korea. The researcher Jan Harold Brunvand made it widely known in a 1981 book and suggested it may date back to the 1870s. A similar tale from Sweden was written down by a priest for the year 1602.",
+        "stories_and_traits": "Usually a young woman asks to be taken to an address and vanishes from the car on the way. The driver later learns that she died in an accident, often on that very anniversary. Sometimes an object such as a borrowed coat is left behind and is later found on her grave. In a Hawaiian version the hitchhiker is the goddess Pele, who rewards kind people.",
+        "today": "The story counts as a modern legend and is retold again and again. Researchers say there is no reliable proof of real ghosts behind it, only many tales and rumours.",
+        "think_about_it": "Why do people enjoy telling scary stories about dark roads that they know themselves?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Vanishing_hitchhiker"
+    ],
+    "korrekturen": "Entwurf (Geist, der nach Nennen einer Heimatadresse verschwindet) stimmt als häufigste Fassung; ergänzt: es gibt auch Fassungen ohne Geist (Pele, Prophezeiungen). Älteste bekannte Fassung: Schweden 1602. Unfalltod nur genannt, keine Details. Nur eine Quelle gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was lässt die Anhalterin in manchen Fassungen zurück?",
+          "en": "What does the hitchhiker leave behind in some versions?"
+        },
+        "antworten": {
+          "de": [
+            "Einen geliehenen Mantel, den man später auf ihrem Grab findet",
+            "Einen Regenschirm im Kofferraum",
+            "Einen Brief an den Fahrer"
+          ],
+          "en": [
+            "A borrowed coat that is later found on her grave",
+            "An umbrella in the boot",
+            "A letter to the driver"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Welche Göttin ist in einer hawaiianischen Fassung die Anhalterin?",
+          "en": "Which goddess is the hitchhiker in a Hawaiian version?"
+        },
+        "antworten": {
+          "de": [
+            "Pele",
+            "Hina",
+            "Athene"
+          ],
+          "en": [
+            "Pele",
+            "Hina",
+            "Athena"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Auf der Landstraße am Friedhof soll nachts manchmal eine junge Frau stehen und winken, damit jemand sie mitnimmt.",
+      "en": "They say a young woman sometimes stands on the road by the cemetery at night, waving for a lift."
+    },
+    "gruss": {
+      "de": "Entschuldigung, nehmt Ihr mich mit? Es ist nicht weit, nur bis zur nächsten Kurve.",
+      "en": "Excuse me, will you give me a lift? It is not far, only to the next bend."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Was kommt einmal in einer Minute, zweimal in einem Moment, aber nie in tausend Jahren vor?",
+        "en": "What comes once in a minute, twice in a moment, but never in a thousand years?"
+      },
+      "antworten": {
+        "de": [
+          "Der Buchstabe M",
+          "Ein Glockenschlag",
+          "Ein vorbeifahrendes Auto"
+        ],
+        "en": [
+          "The letter M",
+          "A chime of a bell",
+          "A passing car"
+        ]
+      },
+      "geloest": {
+        "de": "Richtig! Dann könnt Ihr mich ja bis zur Kurve bringen.",
+        "en": "Correct! Then you can take me as far as the bend."
+      },
+      "falsch": {
+        "de": "Nein … und schon bin ich nicht mehr da.",
+        "en": "No … and already I am gone."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "abaddon": {
+    "name": {
+      "de": "Abaddon",
+      "en": "Abaddon"
+    },
+    "hintergrund": {
+      "de": "Hebräisch für »Zerstörung«: erst ein Name für das Reich der Toten, später der Engel des Abgrunds in der Offenbarung.",
+      "en": "Hebrew for 'destruction': first a name for the realm of the dead, later the angel of the abyss in Revelation."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Abaddon ist ein Name aus der Bibel. Er bedeutete zuerst einen Ort der Zerstörung und wurde später auch der Name eines Engels des Abgrunds.",
+        "origin_and_history": "Das hebräische Wort bedeutet ungefähr »Zerstörung« oder »Untergang«. In der Hebräischen Bibel steht es sechsmal, meist neben Scheol, dem Reich der Toten, zum Beispiel in Hiob, Psalmen und Sprüchen. Erst im letzten Buch des Neuen Testaments, der Offenbarung, wird Abaddon eine Person: der Engel des Abgrunds. Auf Griechisch heißt er Apollyon, »der Zerstörer«.",
+        "stories_and_traits": "In der Offenbarung ist er der König eines Heeres heuschreckenartiger Wesen. Die Leser waren sich nie einig, wer er ist: Manche sehen in ihm eine böse Gestalt, andere einen Boten Gottes, der ein Urteil ausführt.",
+        "today": "Als Apollyon kämpft er in John Bunyans Buch »Die Pilgerreise« (1678) gegen den Pilger Christian. Moderne Fantasy-Romane und Spiele machen Abaddon oft zu einem Dämonenfürsten. Für Gläubige ist er eine Gestalt der Heiligen Schrift, mit Respekt zu behandeln.",
+        "think_about_it": "Wie kann ein Wort für einen Ort zum Namen einer Person werden?"
+      },
+      "en": {
+        "summary": "Abaddon is a name from the Bible. It first meant a place of destruction and later also became the name of an angel of the abyss.",
+        "origin_and_history": "The Hebrew word means roughly 'destruction' or 'doom'. In the Hebrew Bible it appears six times, mostly beside Sheol, the realm of the dead, for example in Job, Psalms and Proverbs. Only in the last book of the New Testament, Revelation, does Abaddon become a person: the angel of the abyss. In Greek he is called Apollyon, 'the Destroyer'.",
+        "stories_and_traits": "In Revelation he is king of an army of locust-like beings. Readers have never agreed about who he is: some see an evil figure, others a messenger of God who carries out a judgement.",
+        "today": "As Apollyon he fights the pilgrim Christian in John Bunyan's The Pilgrim's Progress (1678). Modern fantasy books and games often turn Abaddon into a demon lord. For believers he is a figure from scripture and deserves respect.",
+        "think_about_it": "How can a word for a place turn into the name of a person?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Abaddon"
+    ],
+    "korrekturen": "Duell geändert zu riddle: biblische Gestalt einer heute gelebten Religion (kein heiliges Wesen). Entwurf stimmt: Ort neben Scheol, erst in Offb 9,11 Person. Unter den Deutungen (Böses / Bote Gottes) ist die Rolle in der Offenbarung umstritten; als offen gekennzeichnet. Nur eine Quelle gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Neben welchem Ort steht Abaddon in der Hebräischen Bibel meist?",
+          "en": "Beside which place does Abaddon usually stand in the Hebrew Bible?"
+        },
+        "antworten": {
+          "de": [
+            "Scheol, dem Reich der Toten",
+            "Zion, dem Tempelberg",
+            "Eden, dem Garten"
+          ],
+          "en": [
+            "Sheol, the realm of the dead",
+            "Zion, the temple mount",
+            "Eden, the garden"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wie heißt Abaddon auf Griechisch?",
+          "en": "What is Abaddon called in Greek?"
+        },
+        "antworten": {
+          "de": [
+            "Apollyon, der Zerstörer",
+            "Apollon, der Sonnengott",
+            "Abraxas, der Wächter"
+          ],
+          "en": [
+            "Apollyon, the Destroyer",
+            "Apollo, the sun god",
+            "Abraxas, the guardian"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Tief unter den Gräbern soll es einen Ort geben, dessen Name nur »Untergang« heißt.",
+      "en": "They say deep below the graves lies a place whose name simply means 'doom'."
+    },
+    "gruss": {
+      "de": "Ich bin ein Name, der erst einen Ort bezeichnete. Willst du mein Rätsel hören?",
+      "en": "I am a name that first meant a place. Do you want to hear my riddle?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Brüder und Schwestern habe ich keine, aber der Vater dieses Mannes ist der Sohn meines Vaters. Wer ist dieser Mann?",
+        "en": "I have no brothers or sisters, but that man's father is my father's son. Who is that man?"
+      },
+      "antworten": {
+        "de": [
+          "Mein Sohn",
+          "Ich selbst",
+          "Mein Vater"
+        ],
+        "en": [
+          "My son",
+          "Myself",
+          "My father"
+        ]
+      },
+      "geloest": {
+        "de": "Genau. Klug gedacht, Wanderer.",
+        "en": "Exactly. Clever thinking, wanderer."
+      },
+      "falsch": {
+        "de": "Nein. Denk noch einmal über die Verwandtschaft nach.",
+        "en": "No. Think about the family again."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "belial": {
+    "name": {
+      "de": "Belial",
+      "en": "Belial"
+    },
+    "hintergrund": {
+      "de": "Ein Wort für »Wertlosigkeit«, das später zum Namen eines Fürsten der Finsternis wurde.",
+      "en": "A word for 'worthlessness' that later became the name of a prince of darkness."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Belial ist ein Name aus jüdischen und christlichen Schriften. Er bedeutete erst »Wertlosigkeit« und wurde später zu einer Gestalt des Bösen.",
+        "origin_and_history": "Das hebräische Wort kommt in der Hebräischen Bibel 27-mal vor, meist in der Wendung »Söhne Belials« für böse oder wertlose Menschen. Damals war es noch kein Name. Erst später wurde Belial als eigene Gestalt gedacht.",
+        "stories_and_traits": "In den Schriftrollen vom Toten Meer führt Belial im »Kriegsrolle« genannten Text die Söhne der Finsternis an, die gegen die Söhne des Lichts kämpfen. Im Neuen Testament steht der Name nur einmal, im 2. Korintherbrief; die meisten Handschriften lesen dort »Beliar«. In John Miltons Gedicht »Das verlorene Paradies« (1667) ist Belial ein gewandter, überzeugender Redner, dessen Worte aber leer sind.",
+        "today": "In Fantasy-Büchern und Spielen taucht Belial als Dämon auf. Für Gläubige ist er eine Gestalt der Schrift, mit Respekt zu behandeln.",
+        "think_about_it": "Warum kann ein kluger Redner ein größeres Problem sein als ein starker Kämpfer?"
+      },
+      "en": {
+        "summary": "Belial is a name from Jewish and Christian writings. It first meant 'worthlessness' and later became a figure of evil.",
+        "origin_and_history": "The Hebrew word appears 27 times in the Hebrew Bible, mostly in the phrase 'sons of Belial' for wicked or worthless people. At that time it was not yet a name. Only later was Belial thought of as a figure of his own.",
+        "stories_and_traits": "In the Dead Sea Scrolls Belial leads the Sons of Darkness against the Sons of Light in the text called the War Scroll. In the New Testament the name appears only once, in 2 Corinthians; most manuscripts read 'Beliar' there. In John Milton's Paradise Lost (1667) Belial is a graceful, persuasive speaker whose words are hollow.",
+        "today": "In fantasy books and games Belial appears as a demon. For believers he is a figure from scripture and deserves respect.",
+        "think_about_it": "Why can a clever speaker be a bigger problem than a strong fighter?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Belial"
+    ],
+    "korrekturen": "Duell geändert zu riddle: Gestalt einer heute gelebten Religion. Entwurf stimmt (»wertlos«, Schriftrollen vom Toten Meer). Draft-Quelle Britannica nicht gelesen, stattdessen Wikipedia. Milton: »Prince of darkness and lies« ist zu stark; belegt ist: gewandter Redner mit leeren Worten.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was bedeutet das hebräische Wort Belial ursprünglich?",
+          "en": "What does the Hebrew word Belial originally mean?"
+        },
+        "antworten": {
+          "de": [
+            "Wertlosigkeit",
+            "Finsternis",
+            "Rache"
+          ],
+          "en": [
+            "Worthlessness",
+            "Darkness",
+            "Revenge"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wie heißt der Name Belials in den meisten Handschriften des Neuen Testaments?",
+          "en": "What is Belial's name in most manuscripts of the New Testament?"
+        },
+        "antworten": {
+          "de": [
+            "Beliar",
+            "Baal",
+            "Belsazar"
+          ],
+          "en": [
+            "Beliar",
+            "Baal",
+            "Belshazzar"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Man sagt, ein Redner ohne Gesicht habe am Rand des Friedhofs schon viele überzeugt, und keiner wisse mehr, wovon.",
+      "en": "They say a faceless speaker at the edge of the cemetery has convinced many people, and nobody remembers of what."
+    },
+    "gruss": {
+      "de": "Ein hübsches Wort ist schnell gesagt. Ein gutes Rätsel ist schwerer.",
+      "en": "A pretty word is quickly said. A good riddle is harder."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Zwei Väter und zwei Söhne gehen jagen. Jeder erlegt einen Hasen, zusammen sind es aber nur drei Hasen. Wie geht das?",
+        "en": "Two fathers and two sons go hunting. Each shoots one hare, yet together there are only three hares. How is that possible?"
+      },
+      "antworten": {
+        "de": [
+          "Es sind nur drei Männer: Großvater, Vater und Sohn",
+          "Einer hat danebengeschossen",
+          "Sie teilen sich einen Hasen"
+        ],
+        "en": [
+          "There are only three men: grandfather, father and son",
+          "One of them missed",
+          "They share one hare"
+        ]
+      },
+      "geloest": {
+        "de": "Richtig. Das war nicht dumm gedacht.",
+        "en": "Right. That was not badly thought."
+      },
+      "falsch": {
+        "de": "Falsch. Zähl die Männer noch einmal.",
+        "en": "Wrong. Count the men again."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "bhuta": {
+    "name": {
+      "de": "Bhuta",
+      "en": "Bhuta"
+    },
+    "hintergrund": {
+      "de": "Ruheloser Geist nach einem plötzlichen Tod oder fehlendem Abschied. In Karnataka sind Bhutas auch verehrte Schutzgeister.",
+      "en": "Restless spirit after a sudden death or a missing farewell. In Karnataka, bhutas are also venerated guardian spirits."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Ein Bhuta oder Bhoot ist in Südasien meist der Geist eines Verstorbenen, der noch keine Ruhe gefunden hat. In manchen Gegenden sind Bhutas aber auch Schutzgeister, die man verehrt.",
+        "origin_and_history": "Das Wort kommt aus dem Sanskrit und hängt mit Ideen von »Vergangenem« und »Sein« zusammen. Wie Bhootas entstehen, wird je nach Region verschieden erzählt: Als Gründe nennt man oft einen plötzlichen Tod, unerledigte Dinge oder fehlende Bestattungsriten. Bei den Tulu im Süden Indiens verehren Gläubige Bhutas (Daivas) im Fest Bhuta Kola als Hüter von Dorf, Feld und Wald.",
+        "stories_and_traits": "Bhoots sollen Füße haben, die nach hinten zeigen, keinen Schatten werfen und mit Nasenstimme sprechen. Als Schutz gelten Wasser, Eisen oder gebrannter Kurkuma. Ein Ritual für den Frieden der Seele kann helfen: Die Familie verspricht, dem Geist zur Ruhe zu verhelfen.",
+        "today": "Bhoot-Geschichten sind in Filmen, Serien und im Erzählen in Südasien beliebt, gruselig und lustig. Bhuta Kola wird heute noch jedes Jahr gefeiert und ist ein Teil einer lebendigen Religion.",
+        "think_about_it": "Viele Kulturen sagen, die Toten brauchen einen guten Abschied. Warum ist das den Lebenden wichtig?"
+      },
+      "en": {
+        "summary": "A bhuta or bhoot is, in South Asia, usually the spirit of a dead person that has not found rest. In some regions bhutas are also guardian spirits who are venerated.",
+        "origin_and_history": "The word comes from Sanskrit and is linked to ideas of 'what has been' and 'being'. How bhootas arise is told differently from region to region: common reasons are a sudden death, unfinished business or missing funeral rites. Among the Tulu of southern India believers honour bhutas (daivas) in the festival Bhuta Kola as guardians of village, field and forest.",
+        "stories_and_traits": "Bhoots are said to have feet that point backwards, to cast no shadow and to speak through the nose. Water, iron and burnt turmeric are said to protect against them. A ritual for the soul's peace can help: the family promises to help the spirit to rest.",
+        "today": "Bhoot stories are popular in films, series and storytelling across South Asia, both scary and funny. Bhuta Kola is still celebrated every year and is part of a living religion.",
+        "think_about_it": "Many cultures say the dead need a proper farewell. Why is that important to the living?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Bhoota_(ghost)",
+      "https://en.wikipedia.org/wiki/Bhuta_Kola"
+    ],
+    "korrekturen": "Entwurf stimmt im Kern. Präzisiert: Die Seite »Bhoota (ghost)« trennt Bhootas (ruhelose Tote) von Bhutas (Schutzgeister, verehrt); die Verehrung als Daivas bei Bhuta Kola gehört zu den Tulu (Tulu Nadu, Südwest-Karnataka, Nordkerala). Begegnung bleibt by_alignment_roll. Als Teil einer gelebten Religion respektvoll formuliert. FSK 12 bleibt, aber nur wegen Geisterthema (Entwurfsgrund »gewaltsamer Tod« nicht mehr im Text).",
+    "fsk": 12,
+    "fsk_grund": "Geistergeschichte, Thema Tod",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Woran erkennt man laut Erzählungen einen Bhoot?",
+          "en": "How can you recognise a bhoot, according to the stories?"
+        },
+        "antworten": {
+          "de": [
+            "An nach hinten zeigenden Füßen und fehlendem Schatten",
+            "An glühenden roten Augen",
+            "An einem lauten Lachen"
+          ],
+          "en": [
+            "By backward-pointing feet and no shadow",
+            "By glowing red eyes",
+            "By loud laughter"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wie heißt das Fest, in dem bei den Tulu Bhutas als Hüter verehrt werden?",
+          "en": "What is the festival called in which the Tulu honour bhutas as guardians?"
+        },
+        "antworten": {
+          "de": [
+            "Bhuta Kola",
+            "Diwali",
+            "Holi"
+          ],
+          "en": [
+            "Bhuta Kola",
+            "Diwali",
+            "Holi"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Am alten Baum vor dem Friedhof soll nachts jemand in Weiß stehen, der keinen Schatten wirft.",
+      "en": "They say someone in white stands by the old tree outside the cemetery at night, casting no shadow."
+    },
+    "gruss": {
+      "de": "Bleib nicht stehen, Kind … hast du ein Licht für mich?",
+      "en": "Do not stand still, child … do you have a light for me?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich laufe dir bei Sonne nach, doch im Dunkeln bin ich fort. Was bin ich?",
+        "en": "I follow you in the sun, but in the dark I am gone. What am I?"
+      },
+      "antworten": {
+        "de": [
+          "Dein Schatten",
+          "Dein Echo",
+          "Dein Spiegelbild"
+        ],
+        "en": [
+          "Your shadow",
+          "Your echo",
+          "Your reflection"
+        ]
+      },
+      "geloest": {
+        "de": "Ja! Ich habe keinen Schatten, aber du hast deinen gefunden.",
+        "en": "Yes! I have no shadow, but you have found yours."
+      },
+      "falsch": {
+        "de": "Nein. Schau auf den Boden bei Sonnenschein.",
+        "en": "No. Look at the ground in the sunshine."
+      }
+    },
+    "hilfe": {
+      "gegenstand": "kerze",
+      "bitte": {
+        "de": "Zündest du mir eine Kerze an, damit ich meinen Weg finde?",
+        "en": "Will you light a candle for me so that I can find my way?"
+      },
+      "dank": {
+        "de": "Danke. Nun ist es nicht mehr so dunkel.",
+        "en": "Thank you. It is not so dark any more."
+      }
+    },
+    "gespraech": null
+  },
+  "cabeca-satanica": {
+    "name": {
+      "de": "Cabeça Satânica",
+      "en": "Cabeça Satânica"
+    },
+    "hintergrund": {
+      "de": "Ein Kopf mit langem schwarzem Haar rollt oder hüpft lachend hinter Wanderern her. Die Flammen gehören zur verwandten Cumacanga.",
+      "en": "A head with long black hair rolls or hops after walkers, laughing. The flames belong to the related Cumacanga."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Cabeça Satânica (»satanischer Kopf«) ist ein Spukwesen aus Brasilien. Sie macht Menschen nachts Angst.",
+        "origin_and_history": "Man erzählt sie vor allem im Nordosten Brasiliens und in abgelegenen Gegenden. Woher sie kommt, weiß niemand: Man weiß weder, wer sie war, noch, was sie entstehen lässt.",
+        "stories_and_traits": "Zuerst sieht sie aus wie ein gewöhnlicher Mensch, den man von hinten im Dämmerlicht sieht. Kommt jemand näher, fällt die Verkleidung in sich zusammen und ein Kopf mit langem schwarzem Haar und großem Grinsen rollt oder hüpft lachend über den Boden. Bleibt sie vor einem Haus, so sagt man, dass der Pfarrer eine Messe lesen muss und die Bewohner Gebete sprechen müssen. Verwandt ist die Cumacanga aus Pará, ein fliegender Feuerkopf.",
+        "today": "In abgelegenen Gegenden fürchten Menschen sie angeblich noch heute. Die Quellen im Netz sind dünn: Es ist eine regionale Volkserzählung.",
+        "think_about_it": "Warum sind so viele Gruselgeschichten an dunklen, einsamen Wegen angesiedelt?"
+      },
+      "en": {
+        "summary": "The Cabeça Satânica ('satanic head') is a ghost from Brazilian folklore. It frightens people at night.",
+        "origin_and_history": "It is told mostly in the north-east of Brazil and in remote areas. Nobody knows where it comes from: no one knows who it was or what makes it.",
+        "stories_and_traits": "At first it looks like an ordinary person seen from behind in the dim light. When someone comes close, the disguise falls apart and a head with long black hair and a big grin rolls or hops across the ground, laughing. If it stops at a house, it is said that a priest must hold a mass and the residents must say prayers. A related figure is the Cumacanga of Pará, a flying head of fire.",
+        "today": "In remote areas people are said to fear it still today. Sources online are thin: it is a regional folk tale.",
+        "think_about_it": "Why are so many scary stories set on dark, lonely paths?"
+      }
+    },
+    "quellen": [
+      "https://www.portalsaofrancisco.com.br/folclore/cabeca-satanica",
+      "https://pt.wikipedia.org/wiki/Cumacanga"
+    ],
+    "korrekturen": "Entwurf: »Körper schmilzt weg« so nicht belegt; belegt ist: Verkleidung fällt zusammen, Kopf rollt/hüpft lachend. Flammen nur bei der Cumacanga (die laut pt.Wikipedia ein Feuerkopf einer Frau aus Pará ist; die Seite nennt die Cabeça Satânica nicht). Keine Herkunft belegt. FSK 16 -> 12, weil der Text die Körper-/Kopf-Details weglässt (keine Gewalt, nur Spuk).",
+    "fsk": 12,
+    "fsk_grund": "Spuk, rollender Kopf, Angst",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wo erzählt man die Cabeça Satânica vor allem?",
+          "en": "Where is the Cabeça Satânica mostly told about?"
+        },
+        "antworten": {
+          "de": [
+            "Im Nordosten Brasiliens",
+            "Im Süden Argentiniens",
+            "In den Anden"
+          ],
+          "en": [
+            "In the north-east of Brazil",
+            "In the south of Argentina",
+            "In the Andes"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wie heißt die verwandte Gestalt aus Pará, die ein Feuerkopf ist?",
+          "en": "What is the related figure from Pará called that is a head of fire?"
+        },
+        "antworten": {
+          "de": [
+            "Cumacanga",
+            "Curupira",
+            "Boitatá"
+          ],
+          "en": [
+            "Cumacanga",
+            "Curupira",
+            "Boitatá"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Auf dem Pfad hinter dem Friedhof soll nachts ein Mensch von hinten stehen, der beim Näherkommen in sich zusammenfällt.",
+      "en": "They say a figure stands with its back to you on the path behind the cemetery at night, and falls apart when you come close."
+    },
+    "gruss": {
+      "de": "Hihihi … bleib doch stehen, Wanderer, ich will nur spielen!",
+      "en": "Hehehe … do stop, wanderer, I only want to play!"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "death": {
+    "name": {
+      "de": "Der Tod",
+      "en": "Death"
+    },
+    "hintergrund": {
+      "de": "Das Ende des Lebens als Gestalt. Das Skelett mit Sense verbreitete sich nach der Pestzeit.",
+      "en": "The end of life as a figure. The skeleton with a scythe spread after the age of the plague."
+    },
+    "wiki": {
+      "de": {
+        "summary": "In vielen Kulturen stellt man sich den Tod als Person vor. In Europa kennt man am besten den Sensenmann, ein Skelett mit Sense.",
+        "origin_and_history": "Die Bilder entstanden im 14. Jahrhundert, besonders im Schatten der Pest, dem »Schwarzen Tod«. Der Sensenmann mit schwarzer Kapuze und Sense wurde aber erst in der Mitte des 19. Jahrhunderts üblich, und der Name tauchte in den 1840er Jahren zum ersten Mal in englischen Drucken auf.",
+        "stories_and_traits": "Die Sense erinnert an einen Bauern, der Getreide erntet. Im »Totentanz« des 15. Jahrhunderts führen Skelette Arm und Reich zum Grab und zeigen, dass am Ende alle gleich sind. In manchen Sprachen ist der Tod eine Frau, in anderen ein Mann.",
+        "today": "Der Tod kommt als Figur in Filmen und Büchern vor, mal ernst, mal freundlich oder komisch, wie in Terry Pratchetts Scheibenwelt-Romanen.",
+        "think_about_it": "Warum geben Menschen etwas so Großem wie dem Tod ein Gesicht?"
+      },
+      "en": {
+        "summary": "In many cultures death is pictured as a person. In Europe the best known is the Grim Reaper, a skeleton with a scythe.",
+        "origin_and_history": "The images arose in the 14th century, especially in the shadow of the plague, the 'Black Death'. The Reaper with a black hood and scythe only became usual in the middle of the 19th century, and the name first appeared in English print in the 1840s.",
+        "stories_and_traits": "The scythe recalls a farmer harvesting grain. In the 'Dance of Death' of the 15th century, skeletons lead rich and poor alike to the grave, showing that everyone is equal in the end. In some languages death is a woman, in others a man.",
+        "today": "Death appears as a character in films and books, sometimes serious, sometimes kind or funny, as in Terry Pratchett's Discworld novels.",
+        "think_about_it": "Why do people give something as large as death a face?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Grim_Reaper"
+    ],
+    "korrekturen": "Entwurf stimmt; ergänzt: Name erst 1840er im Englischen. Draft: »Kapuze vor allem 19. Jh.« bestätigt. Nur eine Quelle gelesen. Spätmittelalterliche Bilder: Vorsicht, Pest nur sachlich erwähnt. Begegnung riddle, int 8 -> schweres Rätsel.",
+    "fsk": 12,
+    "fsk_grund": "Thema Tod und Pest",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Woran erinnert die Sense des Sensenmanns?",
+          "en": "What does the Grim Reaper's scythe recall?"
+        },
+        "antworten": {
+          "de": [
+            "An einen Bauern, der Getreide erntet",
+            "An einen Fischer mit Netz",
+            "An einen Ritter im Turnier"
+          ],
+          "en": [
+            "A farmer harvesting grain",
+            "A fisherman with a net",
+            "A knight at a tournament"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was zeigt der Totentanz des 15. Jahrhunderts?",
+          "en": "What does the Dance of Death of the 15th century show?"
+        },
+        "antworten": {
+          "de": [
+            "Dass am Ende alle Menschen gleich sind",
+            "Dass Reiche länger leben",
+            "Dass man den Tod besiegen kann"
+          ],
+          "en": [
+            "That in the end all people are equal",
+            "That the rich live longer",
+            "That death can be beaten"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Am Wegkreuz hinter der Friedhofsmauer soll nachts jemand mit einer Sense stehen und warten – freundlich, heißt es.",
+      "en": "They say someone with a scythe waits at the wayside cross behind the cemetery wall at night – a friendly one, it is said."
+    },
+    "gruss": {
+      "de": "Keine Angst. Ich bin nur ein Gast, der am Ende jedes Weges steht. Ein Rätsel?",
+      "en": "Do not be afraid. I am only a guest who stands at the end of every road. A riddle?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich bin so zerbrechlich, dass du mich schon zerstörst, wenn du meinen Namen sagst. Was bin ich?",
+        "en": "I am so fragile that you break me merely by saying my name. What am I?"
+      },
+      "antworten": {
+        "de": [
+          "Die Stille",
+          "Ein Glas",
+          "Ein Traum"
+        ],
+        "en": [
+          "Silence",
+          "A glass",
+          "A dream"
+        ]
+      },
+      "geloest": {
+        "de": "Richtig. Gut gelauscht.",
+        "en": "Correct. Well listened."
+      },
+      "falsch": {
+        "de": "Nein. Denk an etwas, das man hört, wenn man nichts hört.",
+        "en": "No. Think of what you hear when you hear nothing."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "dementor": {
+    "name": {
+      "de": "Dementor",
+      "en": "Dementor"
+    },
+    "hintergrund": {
+      "de": "Vermummte Wesen, die Glück aus Menschen saugen und die Seele nehmen können.",
+      "en": "Hooded beings that drain happiness from people and can take the soul."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Dementoren sind vermummte Wesen aus J. K. Rowlings Harry-Potter-Büchern, die den Menschen das Glück rauben.",
+        "origin_and_history": "Sie sind eine moderne Erfindung der Autorin und tauchen im dritten Band, »Harry Potter und der Gefangene von Askaban« (1999), zum ersten Mal auf. Rowling hat gesagt, sie seien von ihrer eigenen Erfahrung mit Depression inspiriert.",
+        "stories_and_traits": "Sie sind groß, tragen schwarze Umhänge und bringen Kälte und Mutlosigkeit mit. Sie bewachen das Zauberergefängnis Askaban. Der Patronus-Zauber, den eine glückliche Erinnerung antreibt, vertreibt sie.",
+        "today": "Viele Leser benutzen den Dementor als Bild für schlechte Stimmung. Wer sich lange traurig fühlt, sollte mit einem vertrauten Menschen reden und sich Hilfe holen.",
+        "think_about_it": "Welche Erinnerung würde dein Patronus-Zauber nutzen?"
+      },
+      "en": {
+        "summary": "Dementors are hooded beings from J. K. Rowling's Harry Potter books that drain people's happiness.",
+        "origin_and_history": "They are a modern invention of the author and first appear in the third book, Harry Potter and the Prisoner of Azkaban (1999). Rowling has said they were inspired by her own experience of depression.",
+        "stories_and_traits": "They are tall, wear black cloaks and bring cold and despair. They guard the wizard prison of Azkaban. The Patronus Charm, powered by a happy memory, drives them away.",
+        "today": "Many readers use the Dementor as a picture for low moods. If you feel sad for a long time, talk to a trusted person and get help.",
+        "think_about_it": "Which memory would power your Patronus Charm?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Dementor"
+    ],
+    "korrekturen": "Entwurf-Quelle (time.com) nicht gelesen, stattdessen Wikipedia »Dementor«; Rowlings Aussage über Depression dort belegt. Erscheinungsjahr 1999 aus dem Wissen über den dritten Band ergänzt, auf der gelesenen Seite nicht ausdrücklich genannt. FSK 12 bleibt: Spukwesen, Verzweiflung, Hinweis auf Hilfe bei Traurigkeit.",
+    "fsk": 12,
+    "fsk_grund": "Verzweiflung, Seelenraub, Thema Depression",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Welches Gefängnis bewachen die Dementoren?",
+          "en": "Which prison do the Dementors guard?"
+        },
+        "antworten": {
+          "de": [
+            "Askaban",
+            "Gringotts",
+            "Nurmengard"
+          ],
+          "en": [
+            "Azkaban",
+            "Gringotts",
+            "Nurmengard"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was vertreibt die Dementoren?",
+          "en": "What drives Dementors away?"
+        },
+        "antworten": {
+          "de": [
+            "Der Patronus-Zauber, den eine glückliche Erinnerung antreibt",
+            "Ein lauter Knall",
+            "Ein Feuer"
+          ],
+          "en": [
+            "The Patronus Charm, powered by a happy memory",
+            "A loud bang",
+            "A fire"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Am Friedhofstor soll es plötzlich kalt werden, und alle Lieder verstummen, wenn ein vermummtes Wesen näher kommt.",
+      "en": "They say it suddenly turns cold at the cemetery gate and all songs fall silent when a hooded being comes close."
+    },
+    "gruss": {
+      "de": "Kälte … Stille … gib mir dein Lachen.",
+      "en": "Cold … silence … give me your laughter."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "demon": {
+    "name": {
+      "de": "Dämon",
+      "en": "Demon"
+    },
+    "hintergrund": {
+      "de": "Heute meist ein böser Geist. Das griechische Wort daimon war einmal viel neutraler.",
+      "en": "Today usually an evil spirit. The Greek word daimon was once much more neutral."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Ein Dämon ist heute meist ein böser Geist. Das alte griechische Wort bedeutete aber etwas viel Neutraleres.",
+        "origin_and_history": "Das griechische Wort daimōn bedeutete einen Geist oder eine göttliche Kraft. Es war nicht von Natur aus böse. Erst in der griechischen Übersetzung der Hebräischen Bibel bekam es einen negativen Klang, den das Neue Testament übernahm.",
+        "stories_and_traits": "Frühe Christen sahen hinter den griechischen und römischen Göttern feindliche Mächte und nannten sie Dämonen. Der Philosoph Platon beschreibt, wie eine göttliche Eingebung Sokrates leitete, das daimonion. Die Vorstellungen von Dämonen sind je nach Kultur und Religion sehr verschieden.",
+        "today": "In Fantasy-Geschichten sind Dämonen häufig. Die Schreibweise »Daimon« benutzt man für die ältere griechische Vorstellung.",
+        "think_about_it": "Wie kann sich die Bedeutung eines Wortes ins Gegenteil drehen? Kennst du ein anderes Beispiel?"
+      },
+      "en": {
+        "summary": "A demon is today usually an evil spirit. The old Greek word, however, meant something much more neutral.",
+        "origin_and_history": "The Greek word daimōn meant a spirit or divine power. It was not evil by nature. Only in the Greek translation of the Hebrew Bible did it gain a negative sense, which the New Testament took over.",
+        "stories_and_traits": "Early Christians saw hostile powers behind the Greek and Roman gods and called them demons. The philosopher Plato describes how a divine inspiration guided Socrates, the daimonion. Ideas about demons differ widely between cultures and religions.",
+        "today": "Demons are frequent in fantasy stories. The spelling 'daimon' is used for the older Greek idea.",
+        "think_about_it": "How can a word's meaning turn into its opposite? Can you think of another example?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Demon"
+    ],
+    "korrekturen": "Draft-Quelle (etymonline) nicht gelesen, stattdessen Wikipedia »Demon« (nur die ersten 100.000 Zeichen). Begegnung bleibt duel: allgemeine Wortklasse, keine einzelne Figur einer Religion. Entwurf stimmt (daimon neutral -> negativ).",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was bedeutete das griechische Wort daimōn ursprünglich?",
+          "en": "What did the Greek word daimōn originally mean?"
+        },
+        "antworten": {
+          "de": [
+            "Einen Geist oder eine göttliche Kraft",
+            "Einen bösen Dämon",
+            "Einen Totengräber"
+          ],
+          "en": [
+            "A spirit or divine power",
+            "An evil demon",
+            "A gravedigger"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wo bekam das Wort seinen negativen Klang laut Wiki?",
+          "en": "Where did the word gain its negative sense, according to the wiki?"
+        },
+        "antworten": {
+          "de": [
+            "In der griechischen Übersetzung der Hebräischen Bibel",
+            "In den Gedichten Homers",
+            "In römischen Gesetzen"
+          ],
+          "en": [
+            "In the Greek translation of the Hebrew Bible",
+            "In Homer's poems",
+            "In Roman laws"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Tief im Grabgewölbe soll ein Geist hausen, den man früher gar nicht fürchtete.",
+      "en": "They say a spirit lives deep in the burial vault, one people once did not fear at all."
+    },
+    "gruss": {
+      "de": "Ich war einmal ein Gefährte, kein Schrecken. Nun, Wanderer, was willst du von mir?",
+      "en": "I was once a companion, not a terror. Now, wanderer, what do you want from me?"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "devil": {
+    "name": {
+      "de": "Der Teufel",
+      "en": "The Devil"
+    },
+    "hintergrund": {
+      "de": "Der Widersacher und Versucher. Rote Haut und Hörner sind spätere Bildtradition.",
+      "en": "The adversary and tempter. Red skin and horns are later artistic tradition."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Teufel ist im Christentum die oberste Gestalt des Bösen. Verwandte Gestalten gibt es in anderen Religionen, etwa Schaitan im Islam.",
+        "origin_and_history": "»Satan« kommt von einem hebräischen Wort für einen Gegner oder Ankläger. In der Hebräischen Bibel ist er zuerst ein Ankläger, der Gott untersteht. Später verbanden Christen ihn mit der Schlange aus dem Garten Eden. Im Neuen Testament ist er eine klare Person.",
+        "stories_and_traits": "Er ist vor allem ein Versucher und Verführer. Die Evangelien erzählen, wie er Jesus in der Wüste versucht. Im Frühmittelalter wurde er zur volkstümlichen Gestalt: In Geschichten schließt er Handel um Seelen, wird aber oft überlistet und sogar komisch.",
+        "today": "Der Teufel kommt in Literatur, Theater und Film vor. Er ist eine Gestalt einer lebenden Religion, daher geht man respektvoll mit ihr um.",
+        "think_about_it": "Woher stammen unsere Bilder vom Teufel: aus religiösen Texten, aus der Kunst oder aus beidem?"
+      },
+      "en": {
+        "summary": "The Devil is the chief figure of evil in Christianity. Related figures exist in other religions, such as Shaytan in Islam.",
+        "origin_and_history": "'Satan' comes from a Hebrew word for an adversary or accuser. In the Hebrew Bible he is first an accuser who serves under God. Later Christians linked him with the serpent of Eden. In the New Testament he is a clear person.",
+        "stories_and_traits": "He is above all a tempter and deceiver. The Gospels tell how he tempts Jesus in the wilderness. In the early Middle Ages he became a folk figure: in stories he makes deals for souls but is often outwitted and even made comic.",
+        "today": "The Devil appears in literature, theatre and film. He is a figure of a living religion, so he is treated respectfully.",
+        "think_about_it": "Where do our pictures of the Devil come from: religious texts, art or both?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Devil_in_Christianity"
+    ],
+    "korrekturen": "Duell geändert zu riddle: Figur einer heute gelebten Religion (Teufel). Entwurf: Hörner/Hufe aus Pan-Vorbild und Hexenprozesse auf der gelesenen Seite nicht belegt (nur die ersten 100.000 Zeichen gelesen), daher weggelassen; Dantes Inferno nicht belegt, weggelassen. FSK 12 -> null, weil der Text keinen Schrecken, Hölle oder Hexenverfolgung mehr enthält. Draft-Quelle history.com nicht gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was bedeutet das hebräische Wort satan ursprünglich?",
+          "en": "What does the Hebrew word satan originally mean?"
+        },
+        "antworten": {
+          "de": [
+            "Gegner oder Ankläger",
+            "Lügner",
+            "Herrscher"
+          ],
+          "en": [
+            "Adversary or accuser",
+            "Liar",
+            "Ruler"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wen versucht der Teufel laut den Evangelien in der Wüste?",
+          "en": "Whom does the Devil tempt in the wilderness according to the Gospels?"
+        },
+        "antworten": {
+          "de": [
+            "Jesus",
+            "Mose",
+            "Petrus"
+          ],
+          "en": [
+            "Jesus",
+            "Moses",
+            "Peter"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Am Kreuzweg bei den Gräbern soll man nachts ein Angebot hören, das zu schön ist, um wahr zu sein.",
+      "en": "They say at the crossroads by the graves you hear an offer at night that is too good to be true."
+    },
+    "gruss": {
+      "de": "Ein Spiel? Ein Rätsel für dich, wenn du magst.",
+      "en": "A game? A riddle for you, if you like."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich spreche, ohne einen Mund zu haben, und höre, ohne Ohren zu haben. Ich habe keinen Körper, doch ich antworte dir. Was bin ich?",
+        "en": "I speak without a mouth and hear without ears. I have no body, yet I answer you. What am I?"
+      },
+      "antworten": {
+        "de": [
+          "Ein Echo",
+          "Ein Papagei",
+          "Der Wind"
+        ],
+        "en": [
+          "An echo",
+          "A parrot",
+          "The wind"
+        ]
+      },
+      "geloest": {
+        "de": "Richtig. Du hast gut zugehört.",
+        "en": "Correct. You listened well."
+      },
+      "falsch": {
+        "de": "Nein. Hör noch einmal hin.",
+        "en": "No. Listen again."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "diablo": {
+    "name": {
+      "de": "Diablo",
+      "en": "Diablo"
+    },
+    "hintergrund": {
+      "de": "Der Herr des Schreckens in der Spielreihe von Blizzard. Das Wort ist spanisch für »Teufel«.",
+      "en": "The Lord of Terror in Blizzard's game series. The word is Spanish for 'devil'."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Diablo, der Herr des Schreckens, ist der Hauptgegner in Blizzards Diablo-Videospielen. »Diablo« ist auch das spanische Wort für Teufel.",
+        "origin_and_history": "Das erste Spiel erschien im Januar 1997 für Windows, entwickelt von Blizzard North. Diablo ist eine erfundene Spielfigur und kein Wesen der Volkssagen.",
+        "stories_and_traits": "In der Geschichte des ersten Spiels sperrten Menschen Diablo in einen Seelenstein, der unter einem Kloster vergraben wurde. Später befreit er sich. Der Held steigt durch Verliese unter dem Städtchen Tristram, um ihn zu besiegen.",
+        "today": "Die Reihe hat mehrere Fortsetzungen und ist unter Spielern von Action-Rollenspielen bekannt.",
+        "think_about_it": "Warum borgen sich so viele Spiele Namen und Bilder aus alten religiösen Vorstellungen?"
+      },
+      "en": {
+        "summary": "Diablo, the Lord of Terror, is the main villain of Blizzard's Diablo video games. 'Diablo' is also the Spanish word for devil.",
+        "origin_and_history": "The first game appeared in January 1997 for Windows, developed by Blizzard North. Diablo is an invented game character and not a figure of folklore.",
+        "stories_and_traits": "In the story of the first game, people seal Diablo in a soulstone buried under a monastery. Later he frees himself. The hero descends through dungeons below the little town of Tristram to defeat him.",
+        "today": "The series has had several sequels and is well known among players of action role-playing games.",
+        "think_about_it": "Why do so many games borrow names and images from old religious ideas?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Diablo_(video_game)"
+    ],
+    "korrekturen": "Entwurf-Quellen (Britannica, dictionary.com) nicht gelesen, stattdessen Wikipedia »Diablo (video game)« (die ersten 100.000 Zeichen). Entwurf stimmt (1997, Tristram). Das Spiel selbst ist deutlich brutaler; der Text beschreibt nur die Rahmenhandlung, daher FSK null.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "In welchem Jahr erschien das erste Diablo-Spiel?",
+          "en": "In which year did the first Diablo game appear?"
+        },
+        "antworten": {
+          "de": [
+            "1997",
+            "1985",
+            "2005"
+          ],
+          "en": [
+            "1997",
+            "1985",
+            "2005"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Unter welchem Städtchen steigt der Held in die Verliese hinab?",
+          "en": "Below which little town does the hero descend into the dungeons?"
+        },
+        "antworten": {
+          "de": [
+            "Tristram",
+            "Camelot",
+            "Sanctuary"
+          ],
+          "en": [
+            "Tristram",
+            "Camelot",
+            "Sanctuary"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Unter der Kirche beim Friedhof soll ein alter Stein vergraben sein, der etwas Furchtbares festhält.",
+      "en": "They say an old stone is buried beneath the church by the cemetery, holding something terrible."
+    },
+    "gruss": {
+      "de": "Frisches Fleisch! Äh, ich meine: Willkommen, Held.",
+      "en": "Fresh meat! Er, I mean: welcome, hero."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "iblis": {
+    "name": {
+      "de": "Iblis",
+      "en": "Iblis"
+    },
+    "hintergrund": {
+      "de": "Weigerte sich, sich vor Adam zu verneigen; flüstert den Menschen Versuchungen ein.",
+      "en": "Refused to bow before Adam; whispers temptations to humans."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Iblis ist im Islam der Anführer der Teufel (Schayatin). Er wird auch Schaitan genannt.",
+        "origin_and_history": "Der Koran erzählt, dass Gott den Engeln befahl, sich vor dem neuen Menschen Adam zu verneigen. Alle taten es außer Iblis. Er sagte, er sei aus Feuer und besser als Adam aus Lehm. Gott verbannte ihn.",
+        "stories_and_traits": "Iblis bat darum, die Nachkommen Adams in die Irre führen zu dürfen, und Gott gewährte es. Muslimische Gelehrte streiten, ob er ein Engel oder ein Dschinn war. Er flüstert und verführt, aber jeder Mensch bleibt für seine Entscheidungen selbst verantwortlich.",
+        "today": "Iblis gehört zu einer lebenden Religion und wird mit Respekt behandelt. Seine Geschichte warnt vor Stolz und Ungehorsam.",
+        "think_about_it": "Er hielt sich für besser. Wo macht solcher Stolz heute Ärger?"
+      },
+      "en": {
+        "summary": "Iblis is, in Islam, the chief of the devils (shayatin). He is also called Shaytan.",
+        "origin_and_history": "The Quran tells that God commanded the angels to bow before the newly created Adam. All did so except Iblis. He said that he, made of fire, was better than Adam, made of clay. God banished him.",
+        "stories_and_traits": "Iblis asked to be allowed to mislead Adam's descendants, and God granted it. Muslim scholars disagree whether he was an angel or a jinn. He whispers and tempts, but every person remains responsible for his or her own choices.",
+        "today": "Iblis belongs to a living faith and is treated with respect. His story warns against pride and disobedience.",
+        "think_about_it": "He thought he was better. Where does that kind of pride cause trouble today?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Iblis"
+    ],
+    "korrekturen": "Duell geändert zu riddle: Figur einer heute gelebten Religion (Iblis). Entwurf stimmt. Ergänzt: Deutungsstreit Engel/Dschinn, nach der gelesenen Seite; Iblis gilt im Mainstream nicht als Ursprung des Bösen. Nur die ersten 100.000 Zeichen der Seite gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Woraus war Iblis laut dem Koran gemacht?",
+          "en": "What was Iblis made of according to the Quran?"
+        },
+        "antworten": {
+          "de": [
+            "Aus Feuer",
+            "Aus Licht",
+            "Aus Wasser"
+          ],
+          "en": [
+            "Of fire",
+            "Of light",
+            "Of water"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Worüber streiten muslimische Gelehrte bei Iblis?",
+          "en": "What do Muslim scholars disagree about regarding Iblis?"
+        },
+        "antworten": {
+          "de": [
+            "Ob er ein Engel oder ein Dschinn war",
+            "Ob er ein Mensch war",
+            "Ob er ein Prophet war"
+          ],
+          "en": [
+            "Whether he was an angel or a jinn",
+            "Whether he was a human",
+            "Whether he was a prophet"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Man erzählt, wer nachts am Friedhofsweg stolz wird, höre eine Stimme, die ihm schmeichelt.",
+      "en": "They say anyone who feels proud on the cemetery path at night hears a voice that flatters."
+    },
+    "gruss": {
+      "de": "Frieden sei mit dir, Reisender. Ich habe ein Rätsel für dich.",
+      "en": "Peace be with you, traveller. I have a riddle for you."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich bin leichter als eine Feder, aber selbst der stärkste Mensch kann mich nicht lange halten. Was bin ich?",
+        "en": "I am lighter than a feather, yet even the strongest person cannot hold me for long. What am I?"
+      },
+      "antworten": {
+        "de": [
+          "Der Atem",
+          "Ein Schatten",
+          "Ein Duft"
+        ],
+        "en": [
+          "Breath",
+          "A shadow",
+          "A scent"
+        ]
+      },
+      "geloest": {
+        "de": "Richtig. Du hast ihn ganz ruhig gehalten.",
+        "en": "Correct. You held it quite calmly."
+      },
+      "falsch": {
+        "de": "Nein. Halte die Luft an und denk nach.",
+        "en": "No. Hold your breath and think."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "semi-ghost": {
+    "name": {
+      "de": "Halbgeist",
+      "en": "Semi-ghost"
+    },
+    "hintergrund": {
+      "de": "Eine halb gegangene Seele zwischen den Welten.",
+      "en": "A half-departed soul between the worlds."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Halbgeist ist ein Wesen aus dem Spiel: eine halb gegangene Seele zwischen der Welt der Lebenden und der Toten.",
+        "origin_and_history": "Eine verlässliche Quelle konnte nicht gefunden werden. Es ist unklar, ob der Halbgeist aus einer echten Überlieferung stammt oder erfunden ist.",
+        "stories_and_traits": "Er soll durchscheinend und unfertig wirken, mit einem schwachen Leuchten und einem menschlichen Gesicht. Mehr ist nicht überliefert.",
+        "today": "Als Spielfigur steht er für den Raum zwischen Leben und Tod.",
+        "think_about_it": "Was könnte ein Wesen brauchen, um ganz in der einen oder anderen Welt anzukommen?"
+      },
+      "en": {
+        "summary": "The semi-ghost is a game creature: a half-departed soul between the world of the living and the dead.",
+        "origin_and_history": "No reliable source could be found. It is unclear whether the semi-ghost comes from a real tradition or is invented.",
+        "stories_and_traits": "It is said to look translucent and unfinished, with a faint glow and a human face. Nothing more is recorded.",
+        "today": "As a game character it stands for the space between life and death.",
+        "think_about_it": "What might a being need to arrive fully in one world or the other?"
+      }
+    },
+    "quellen": [],
+    "korrekturen": "Keine Quelle im Entwurf; keine verlässliche gefunden (nicht gezielt nach einer Quelle gesucht, da der Entwurf selbst nur Quellen »noch hinzuzufügen« nennt). Alle Angaben unbelegt, daher als Spielfigur formuliert. Begegnung by_alignment_roll behalten.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wie sieht der Halbgeist aus?",
+          "en": "What does the semi-ghost look like?"
+        },
+        "antworten": {
+          "de": [
+            "Durchscheinend, mit schwachem Leuchten und menschlichem Gesicht",
+            "Wie ein dunkler Schatten ohne Gesicht",
+            "Wie ein riesiger Vogel"
+          ],
+          "en": [
+            "Translucent, with a faint glow and a human face",
+            "Like a dark shadow with no face",
+            "Like a giant bird"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Zwischen welchen Welten befindet sich der Halbgeist?",
+          "en": "Between which worlds is the semi-ghost?"
+        },
+        "antworten": {
+          "de": [
+            "Zwischen der Welt der Lebenden und der Toten",
+            "Zwischen Land und Meer",
+            "Zwischen Tag und Nacht"
+          ],
+          "en": [
+            "Between the world of the living and the dead",
+            "Between land and sea",
+            "Between day and night"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Am Gräberfeld soll nachts ein matter Schimmer schweben, halb Mensch, halb Nebel.",
+      "en": "They say a faint glimmer floats over the graves at night, half human, half mist."
+    },
+    "gruss": {
+      "de": "Ich bin … nicht ganz hier. Und du?",
+      "en": "I am … not quite here. And you?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Je mehr du davon wegnimmst, desto größer wird es. Was ist das?",
+        "en": "The more you take away from it, the bigger it gets. What is it?"
+      },
+      "antworten": {
+        "de": [
+          "Ein Loch",
+          "Ein Haufen Sand",
+          "Ein Schatten"
+        ],
+        "en": [
+          "A hole",
+          "A pile of sand",
+          "A shadow"
+        ]
+      },
+      "geloest": {
+        "de": "Richtig. Du denkst gut um die Ecke.",
+        "en": "Correct. You think around corners well."
+      },
+      "falsch": {
+        "de": "Nein. Denk an eine Grube.",
+        "en": "No. Think of digging."
+      }
+    },
+    "hilfe": {
+      "gegenstand": "laterne",
+      "bitte": {
+        "de": "Würdest du mir eine Laterne leihen, damit ich mich nicht verliere?",
+        "en": "Would you lend me a lantern so that I do not lose myself?"
+      },
+      "dank": {
+        "de": "Danke, nun sehe ich meinen Weg ein wenig besser.",
+        "en": "Thank you, now I can see my way a little better."
+      }
+    },
+    "gespraech": null
+  },
+  "wraith": {
+    "name": {
+      "de": "Wraith",
+      "en": "Wraith"
+    },
+    "hintergrund": {
+      "de": "Erscheinung eines Menschen kurz vor dem Tod. Der feindliche Schatten kommt aus der Fantasy.",
+      "en": "Apparition of a person shortly before death. The hostile shadow comes from fantasy."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Wraith ist ein schottisches Wort für eine geisterhafte Erscheinung.",
+        "origin_and_history": "Das Wort stammt aus Schottland. Die älteste Form, »wrath«, ist für das Jahr 1513 belegt und bedeutet Gespenst oder Doppelgänger. In der Schreibweise »wraith« ist es seit dem Jahr 1712 in Schriften zu finden.",
+        "stories_and_traits": "Meist ist ein Wraith der Doppelgänger eines lebenden Menschen und gilt als Vorzeichen dafür, dass dieser bald stirbt. Dazu gibt es Wörter wie »wraith-bell«, eine Glocke, die vor einem Tod läutet, und »wraith-light«, ein Licht über jemandem, der bald stirbt. Der Wraith kann aber auch der Geist eines Verstorbenen sein oder ein Wassergeist an Flüssen.",
+        "today": "In Fantasy-Geschichten und Spielen sind Wraiths meist feindliche Schatten, etwa die Ringgeister Tolkiens (Nazgûl).",
+        "think_about_it": "Wie hat sich die Bedeutung des Wortes verändert?"
+      },
+      "en": {
+        "summary": "Wraith is a Scots word for a ghostly apparition.",
+        "origin_and_history": "The word comes from Scotland. The older form 'wrath' is recorded for the year 1513 and means phantom or double. In the spelling 'wraith' it appears in writing since 1712.",
+        "stories_and_traits": "Usually a wraith is the double of a living person and counts as an omen that the person will soon die. There are words such as 'wraith-bell', a bell heard tolling before a death, and 'wraith-light', a light over someone about to die. A wraith can also be the ghost of someone dead or a water spirit in rivers.",
+        "today": "In fantasy stories and games wraiths are usually hostile shadows, such as Tolkien's Ringwraiths (Nazgûl).",
+        "think_about_it": "How has the meaning of the word changed?"
+      }
+    },
+    "quellen": [
+      "https://www.dsl.ac.uk/entry/snd00087174",
+      "https://en.wikipedia.org/wiki/Wraith_(disambiguation)"
+    ],
+    "korrekturen": "Entwurf stimmt (Doppelgänger vor dem Tod); ergänzt: wraith-bell, wraith-light, Wassergeist, ältere Form 1513/1712 nach dem Scots Dictionary (DSL). Die feindlichen Wraiths sind Fantasy (Tolkiens Nazgûl, laut Wikipedia-Begriffsklärung).",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was ist laut dem schottischen Wörterbuch meist ein Wraith?",
+          "en": "What is a wraith most often, according to the Scots dictionary?"
+        },
+        "antworten": {
+          "de": [
+            "Der Doppelgänger eines Lebenden, ein Vorzeichen für dessen Tod",
+            "Ein freundlicher Hausgeist",
+            "Ein Geist, der nur Tiere erschreckt"
+          ],
+          "en": [
+            "The double of a living person, an omen of that person's death",
+            "A friendly house spirit",
+            "A ghost that only scares animals"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was ist ein »wraith-bell«?",
+          "en": "What is a 'wraith-bell'?"
+        },
+        "antworten": {
+          "de": [
+            "Eine Glocke, die vor einem Tod läutet",
+            "Eine Glocke an einer Kirche",
+            "Eine Glocke für Schafe"
+          ],
+          "en": [
+            "A bell heard tolling before a death",
+            "A church bell",
+            "A sheep bell"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Auf dem Heimweg soll man manchmal sich selbst im Nebel vor sich gehen sehen, und das gilt als schlechtes Zeichen.",
+      "en": "They say on the way home you may sometimes see yourself walking ahead in the mist, which is a bad sign."
+    },
+    "gruss": {
+      "de": "Du? Hier? Dann gehöre ich wohl bald zu dir …",
+      "en": "You? Here? Then I suppose I will soon belong to you …"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  }
+}

@@ -273,7 +273,7 @@ aktivitaeten:
     name: Das zerstreute Bestiarium
     faehigkeiten: {use: [true, true]}
     kann:
-      - Fabelwesen aus aller Welt auf einer begehbaren Pixelkarte treffen (Dorf und Hof mit 110 Wesen, Wald mit Gehölz und Altem Wald, Mythischer Wald mit Feenhügeln und heiligen Hainen, Finsterwald mit Nebel und Dickicht; weitere Regionen per Wegweiser nach dem Hüter-Duell)
+      - Fabelwesen aus aller Welt auf einer begehbaren Pixelkarte treffen (Dorf und Hof mit 110 Wesen, Wald mit Gehölz und Altem Wald, Mythischer Wald mit Feenhügeln und heiligen Hainen, Finsterwald mit Nebel und Dickicht, Burg mit Ruinen, Hof und Türmen, Friedhof mit nächtlichen Wegen und Unterwelt; weitere Regionen per Wegweiser nach dem Hüter-Duell)
       - Begegnungen je Gesinnung — Hilfe (Gegenstand bringen), Rätsel, Gespräch bei heiligen Wesen, Kartenduell bei bösen Wesen und Legenden
       - Animierte Sammelkarten mit Klasse, Sternen und fünf Werten; Gerücht, getroffen, studiert (goldener Rahmen)
       - Wiki-Seite je Wesen, geprüft gegen Quellen, Deutsch und Englisch, Studieren mit zwei Fragen

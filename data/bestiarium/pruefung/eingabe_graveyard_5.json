@@ -1,0 +1,673 @@
+[
+ {
+  "id": "the-vanishing-hitchhiker",
+  "eintrag": {
+   "name": "The Vanishing Hitchhiker",
+   "native": null,
+   "culture": "Worldwide",
+   "category": "urban legend",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Ghost of a passenger who vanishes from the car, often after giving a home address.",
+   "stands_for": "Roads, grief and the stranger.",
+   "interpretations": [
+    "Appears in many countries with local variations."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "the-vanishing-hitchhiker",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 1,
+    "elu": 7,
+    "ali": 1,
+    "int": 4,
+    "soc": 5
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Ghost of a passenger who vanishes from the car, often after giving a home address.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "abaddon",
+  "eintrag": {
+   "name": "Abaddon",
+   "native": "אֲבַדּוֹן",
+   "culture": "Hebrew and Christian",
+   "category": "angel of destruction",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Hebrew for destruction; first a name for the realm of the dead, later the angel of the abyss in Revelation.",
+   "stands_for": "Destruction and the place of the dead.",
+   "interpretations": [
+    "In the Hebrew Bible the name means \"destruction\" and first names a place.",
+    "Revelation 9 makes him an angel of the bottomless pit."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Abaddon"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "abaddon",
+   "class": "shadow",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 7,
+    "elu": 6,
+    "ali": -4,
+    "int": 7,
+    "soc": 2
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "underworld"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Hebrew for destruction; first a name for the realm of the dead, later the angel of the abyss in Revelation.",
+   "wiki": {
+    "summary": "Abaddon is a name from the Bible that first meant a place of destruction and later also a powerful angel of the abyss.",
+    "origin_and_history": "The Hebrew word means roughly 'destruction' or 'doom'. In books such as Job and Proverbs it stands beside Sheol, the realm of the dead. In the Book of Revelation it becomes a person: the angel of the abyss, called Apollyon ('Destroyer') in Greek.",
+    "stories_and_traits": "In Revelation he is king of an army of locust-like beings. Readers have disagreed about him: some see a figure of evil, others an angel who carries out God's judgment.",
+    "today": "As Apollyon he appears in John Bunyan's The Pilgrim's Progress (1678). Modern games and fantasy books often use Abaddon as a demon lord.",
+    "think_about_it": "How can a word for a place turn into the name of a person?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Abaddon"
+    ]
+   },
+   "cat": "demon"
+  }
+ },
+ {
+  "id": "belial",
+  "eintrag": {
+   "name": "Belial",
+   "native": "בְּלִיַּעַל",
+   "culture": "Hebrew Bible and later demonology",
+   "category": "demon",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Word for worthlessness that became a prince of darkness and lies.",
+   "stands_for": "Worthlessness and lawlessness.",
+   "interpretations": [
+    "The Hebrew word means something like \"worthless\"; only later did it become a name for a demon.",
+    "The Dead Sea Scrolls use Belial as the leader of the forces of darkness."
+   ],
+   "sources": [
+    "https://www.britannica.com/topic/Belial"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "belial",
+   "class": "shadow",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 6,
+    "elu": 6,
+    "ali": -5,
+    "int": 9,
+    "soc": 7
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "underworld"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Word for worthlessness that became a prince of darkness and lies.",
+   "wiki": {
+    "summary": "Belial is a name from Jewish and Christian writing that came to stand for a spirit of wickedness.",
+    "origin_and_history": "The Hebrew word probably meant something like 'worthlessness'. The Old Testament speaks of 'sons of Belial' for wicked people. Later writings treat Belial as a person, a name for the devil.",
+    "stories_and_traits": "In the Dead Sea Scrolls Belial leads the forces of darkness. In John Milton's Paradise Lost (1667) he is a smooth-talking fallen angel.",
+    "today": "He appears as a demon in fantasy books and games.",
+    "think_about_it": "Why might a clever speaker be a more worrying villain than a strong one?",
+    "sources": [
+     "https://www.britannica.com/topic/Belial"
+    ]
+   },
+   "cat": "demon"
+  }
+ },
+ {
+  "id": "bhuta",
+  "eintrag": {
+   "name": "Bhuta",
+   "native": "भूत",
+   "culture": "Hindu and wider Indian belief",
+   "category": "ghost",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "Restless spirit after an untimely or unritualised death. In coastal Karnataka, bhutas are also venerated guardians.",
+   "stands_for": "Unfinished business after death.",
+   "interpretations": [
+    "The word bhuta can also mean simply \"that which has been\".",
+    "Rituals for the dead aim to prevent a death from turning into a restless spirit."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bhoota_(ghost)"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "bhuta",
+   "class": "spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 7,
+    "ali": -2,
+    "ali_range": [
+     -4,
+     2
+    ],
+    "int": 5,
+    "soc": 6
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": 12,
+   "fsk_reason": "violent death",
+   "background": "Restless spirit after an untimely or unritualised death. In coastal Karnataka, bhutas are also venerated guardians.",
+   "wiki": {
+    "summary": "A bhuta or bhoot is, in Indian belief, usually the spirit of a dead person that has not found rest.",
+    "origin_and_history": "The idea is widespread in South Asia. A violent death, unfinished business or missing funeral rites are common reasons given. In some regions bhutas are also honoured as protective beings.",
+    "stories_and_traits": "Bhoots are said to have backward-facing feet, to cast no shadow and to speak through the nose. Iron and water are said to keep them away. Rites for the dead can bring the spirit peace.",
+    "today": "Bhoot stories are popular in Indian films and storytelling, both scary and funny.",
+    "think_about_it": "Many cultures say the dead need proper farewells. Why might that be important to the living?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Bhoota_(ghost)"
+    ]
+   },
+   "cat": "ghost"
+  }
+ },
+ {
+  "id": "cabeca-satanica",
+  "eintrag": {
+   "name": "Cabeça Satânica",
+   "native": "Cabeça Satânica",
+   "culture": "Brazilian",
+   "category": "flying head",
+   "region_group": "Americas",
+   "region": "brazil",
+   "description": "A stranger's body melts away, leaving a grinning long-haired head that rolls or hops after lone walkers. Flames belong to the related Cumacanga.",
+   "stands_for": "Fear of the dark road and the unexplained light.",
+   "interpretations": [
+    "Told as a regional ghost story; sources in print are few."
+   ],
+   "sources": [
+    "https://www.portalsaofrancisco.com.br/folclore/cabeca-satanica",
+    "https://pt.wikipedia.org/wiki/Cumacanga"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "cabeca-satanica",
+   "class": "spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 2,
+    "elu": 6,
+    "ali": -3,
+    "int": 3,
+    "soc": 7
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": 16,
+   "fsk_reason": "horror: a body collapses and its severed head gives chase",
+   "background": "A stranger's body melts away, leaving a grinning long-haired head that rolls or hops after lone walkers. Flames belong to the related Cumacanga.",
+   "wiki": {
+    "summary": "The Cabeça Satânica ('satanic head') is a ghostly head from Brazilian folklore that chases people at night.",
+    "origin_and_history": "It is told especially in the north-east of Brazil. The account used here gives no historical origin: nobody knows whose head it was.",
+    "stories_and_traits": "It may first look like an ordinary man seen from behind in a dim place. When someone comes near, the figure collapses and a laughing head with long black hair rolls or hops after them. It is feared as a sign of death. A related figure, the Cumacanga of Pará, is a head of fire that flies through the night.",
+    "today": "In remote areas people are said to avoid speaking its name.",
+    "think_about_it": "Why are so many frightening stories set on dark, lonely roads?",
+    "sources": [
+     "https://www.portalsaofrancisco.com.br/folclore/cabeca-satanica",
+     "https://pt.wikipedia.org/wiki/Cumacanga"
+    ]
+   },
+   "cat": "ghost"
+  }
+ },
+ {
+  "id": "death",
+  "eintrag": {
+   "name": "Death",
+   "native": null,
+   "culture": "Many cultures; Europe for the skeleton reaper",
+   "category": "death figure",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Personified end of life; the scythe-bearing skeleton spread after the plague era.",
+   "stands_for": "Mortality, and how people give it a face.",
+   "interpretations": [
+    "The skeleton with a scythe took shape in late medieval Europe, after the plague.",
+    "Other cultures picture death as a goddess, a messenger or a ferryman."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Grim_Reaper"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "death",
+   "class": "divine",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 5,
+    "elu": 9,
+    "ali": 0,
+    "int": 8,
+    "soc": 5
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "riddle",
+   "fsk": 12,
+   "fsk_reason": "theme of death and plague",
+   "background": "Personified end of life; the scythe-bearing skeleton spread after the plague era.",
+   "wiki": {
+    "summary": "In many cultures death is pictured as a person. In Europe the best known is the Grim Reaper, a skeleton with a scythe.",
+    "origin_and_history": "The skeletal image grew in late medieval Europe, in the shadow of the plague. The black hooded robe became typical mainly in the 19th century.",
+    "stories_and_traits": "The scythe suggests a farmer harvesting grain. In the 'Dance of Death' skeletons lead rich and poor alike, showing that everyone is equal in the end. Some languages picture death as a woman, others as a man.",
+    "today": "Death appears as a character in films and books, sometimes serious and sometimes kind or funny, as in Terry Pratchett's Discworld.",
+    "think_about_it": "Why might people give something as large as death a face?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Grim_Reaper"
+    ]
+   },
+   "cat": "deity"
+  }
+ },
+ {
+  "id": "dementor",
+  "eintrag": {
+   "name": "Dementor",
+   "native": null,
+   "culture": "J. K. Rowling, Harry Potter",
+   "category": "undead",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Hooded beings that feed on happiness and can take the soul.",
+   "stands_for": "Depression, and the fear of feeling nothing.",
+   "interpretations": [
+    "Rowling has said they stand for depression.",
+    "A modern literary being, kept only as an image for the game."
+   ],
+   "sources": [
+    "https://time.com/4217718/jk-rowling-depression-harry-potter/"
+   ],
+   "research_note": "Literary or modern figure, not traditional folklore."
+  },
+  "spiel": {
+   "creature_sim_id": "dementor",
+   "class": "spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 8,
+    "phy": 3,
+    "elu": 6,
+    "ali": -5,
+    "int": 3,
+    "soc": 6
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "underworld"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "fsk_reason": "despair, taking the soul; mentions depression",
+   "background": "Hooded beings that feed on happiness and can take the soul.",
+   "wiki": {
+    "summary": "Dementors are hooded beings from J. K. Rowling's Harry Potter books that drain people's happiness.",
+    "origin_and_history": "They are modern literary creations, first appearing in Harry Potter and the Prisoner of Azkaban (1999). Rowling has connected them with her own experience of depression.",
+    "stories_and_traits": "They bring cold and despair and guard the prison of Azkaban. The Patronus charm, powered by a happy memory, drives them away.",
+    "today": "Many readers use the Dementor as a picture for low moods. Real low moods that last deserve real help, such as talking to a trusted person.",
+    "think_about_it": "What would your Patronus memory be?",
+    "sources": [
+     "https://time.com/4217718/jk-rowling-depression-harry-potter/"
+    ]
+   },
+   "cat": "undead"
+  }
+ },
+ {
+  "id": "demon",
+  "eintrag": {
+   "name": "Demon",
+   "native": null,
+   "culture": "Greek daimon; later Christian",
+   "category": "demon",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "General class of malevolent spirits; use as a base template for specific demons.",
+   "stands_for": "Forces people feel as outside themselves.",
+   "interpretations": [
+    "Greek daimon first meant a neutral spirit or fate; only later did it come to mean something evil."
+   ],
+   "sources": [
+    "https://www.etymonline.com/word/demon"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "demon",
+   "class": "shadow",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 6,
+    "elu": 6,
+    "ali": -4,
+    "int": 6,
+    "soc": 7
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "underworld"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "General class of malevolent spirits; use as a base template for specific demons.",
+   "wiki": {
+    "summary": "A demon is, in common use today, an evil spirit. The word once meant something much more neutral.",
+    "origin_and_history": "Greek daimon could mean a divine power, a guiding spirit or a person's fortune. Jewish and Christian writers writing in Greek used it for unclean spirits, and the negative sense took over.",
+    "stories_and_traits": "Ideas about demons differ widely between cultures and religions: tempters, causes of illness or rebellious spirits. Socrates spoke of an inner voice, his daimonion, that guided him.",
+    "today": "Demons are frequent in fantasy, and the spelling 'daimon' is used for the older Greek idea.",
+    "think_about_it": "How can a word's meaning turn around over time? Can you find another example?",
+    "sources": [
+     "https://www.etymonline.com/word/demon"
+    ]
+   },
+   "cat": "demon"
+  }
+ },
+ {
+  "id": "devil",
+  "eintrag": {
+   "name": "The Devil",
+   "native": null,
+   "culture": "Jewish and Christian",
+   "category": "devil",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Adversary and tempter; red skin and horns are later artistic convention.",
+   "stands_for": "Evil as a person to be named and resisted.",
+   "interpretations": [
+    "\"Satan\" first means \"accuser\" in the Hebrew Bible.",
+    "Images with horns and hooves are medieval and borrow from older nature gods such as Pan."
+   ],
+   "sources": [
+    "https://www.history.com/articles/history-of-the-devil"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "devil",
+   "class": "shadow",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 6,
+    "elu": 8,
+    "ali": -5,
+    "int": 9,
+    "soc": 9
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "underworld"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "fsk_reason": "temptation, hell, witch trials",
+   "background": "Adversary and tempter; red skin and horns are later artistic convention.",
+   "wiki": {
+    "summary": "The Devil is the chief spirit of evil in Christianity, with related figures in other religions, such as Shaytan in Islam.",
+    "origin_and_history": "'Satan' comes from a Hebrew word for an adversary. Later readers identified the serpent of Eden with him. In the New Testament he tempts Jesus.",
+    "stories_and_traits": "He is above all a tempter and deceiver. The horns, hooves, tail and trident became common in medieval art. Dante's Divine Comedy shaped how people imagined him in hell.",
+    "today": "He appears in literature, theatre and film. Fear of the Devil also played a part in cruel witch trials.",
+    "think_about_it": "Where do our pictures of the Devil come from: religious texts, art or both?",
+    "sources": [
+     "https://www.history.com/articles/history-of-the-devil"
+    ]
+   },
+   "cat": "demon"
+  }
+ },
+ {
+  "id": "diablo",
+  "eintrag": {
+   "name": "Diablo",
+   "native": null,
+   "culture": "Spanish for devil; Blizzard's Diablo games",
+   "category": "devil",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Lord of Terror in the game series.",
+   "stands_for": "The devil as a game boss.",
+   "interpretations": [
+    "The word is everyday Spanish; the figure here follows the video-game image only loosely."
+   ],
+   "sources": [
+    "https://www.britannica.com/topic/Diablo",
+    "https://www.dictionary.com/browse/diablo"
+   ],
+   "research_note": "Literary or modern figure, not traditional folklore."
+  },
+  "spiel": {
+   "creature_sim_id": "diablo",
+   "class": "shadow",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 9,
+    "elu": 3,
+    "ali": -5,
+    "int": 7,
+    "soc": 6
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "underworld"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Lord of Terror in the game series.",
+   "wiki": {
+    "summary": "Diablo, the Lord of Terror, is the main villain of Blizzard's Diablo video games. 'Diablo' is also the everyday Spanish word for devil.",
+    "origin_and_history": "The first game appeared in 1997. It is a modern fictional character, not a figure of folklore.",
+    "stories_and_traits": "In the first game the heroes descend through dungeons beneath the town of Tristram to face him.",
+    "today": "The series has had several sequels and is well known among players of action role-playing games.",
+    "think_about_it": "Why do so many games borrow names and images from old religious ideas?",
+    "sources": [
+     "https://www.britannica.com/topic/Diablo",
+     "https://www.dictionary.com/browse/diablo"
+    ]
+   },
+   "cat": "demon"
+  }
+ },
+ {
+  "id": "iblis",
+  "eintrag": {
+   "name": "Iblis",
+   "native": "إبليس",
+   "culture": "Islamic",
+   "category": "jinn",
+   "region_group": "Middle East",
+   "region": "persia_and_arab_world",
+   "description": "Refused to bow to Adam; whispers temptation until the Day of Judgement.",
+   "stands_for": "Pride and refusal to obey.",
+   "interpretations": [
+    "In the Quran he refuses to bow to Adam; scholars have argued whether he is an angel or a jinn."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Iblis"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "iblis",
+   "class": "shadow",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 5,
+    "elu": 9,
+    "ali": -5,
+    "int": 9,
+    "soc": 8
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "underworld"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Refused to bow to Adam; whispers temptation until the Day of Judgement.",
+   "wiki": {
+    "summary": "Iblis is the chief of the devils in Islamic tradition, also called Shaytan.",
+    "origin_and_history": "The Quran tells that God commanded him to bow before Adam. He refused, saying that he, made of fire, was better than Adam, made of clay.",
+    "stories_and_traits": "He was cast out and asked to be allowed to tempt humans. Scholars have discussed whether he was an angel or of the jinn. His role is to whisper and tempt; people remain responsible for their choices.",
+    "today": "He belongs to a living faith and should be treated with care.",
+    "think_about_it": "His refusal was based on thinking he was better. Where does that kind of pride cause trouble today?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Iblis"
+    ]
+   },
+   "cat": "jinn"
+  }
+ },
+ {
+  "id": "semi-ghost",
+  "eintrag": {
+   "name": "Semi-ghost",
+   "native": null,
+   "culture": "Source not yet identified",
+   "category": "ghost",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Half-departed soul between worlds.",
+   "stands_for": "The space between life and death.",
+   "interpretations": [
+    "The author says it has real sources; they still have to be added."
+   ],
+   "sources": [],
+   "research_note": "Author says real sources exist; to be added."
+  },
+  "spiel": {
+   "creature_sim_id": "semi-ghost",
+   "class": "spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 1,
+    "elu": 7,
+    "ali": 0,
+    "ali_range": [
+     -3,
+     3
+    ],
+    "int": 5,
+    "soc": 5
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Half-departed soul between worlds.",
+   "wiki": {
+    "summary": "A semi-ghost is a half-departed soul between the world of the living and the dead.",
+    "origin_and_history": "The traditional source of this creature still has to be added.",
+    "stories_and_traits": "It looks translucent and unfinished, with a faint glow and a human face.",
+    "today": "",
+    "think_about_it": "",
+    "sources": []
+   },
+   "cat": "ghost"
+  }
+ },
+ {
+  "id": "wraith",
+  "eintrag": {
+   "name": "Wraith",
+   "native": null,
+   "culture": "Scots",
+   "category": "ghost",
+   "region_group": "Europe",
+   "region": "british_isles",
+   "description": "Apparition of a person near death; the hostile specter is from fantasy.",
+   "stands_for": "A warning that someone is about to die.",
+   "interpretations": [
+    "In Scottish belief a wraith is an apparition of a person soon to die."
+   ],
+   "sources": [
+    "https://www.dsl.ac.uk/entry/snd00087174"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "wraith",
+   "class": "spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 8,
+    "ali": -3,
+    "int": 4,
+    "soc": 3
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Apparition of a person near death; the hostile specter is from fantasy.",
+   "wiki": {
+    "summary": "A wraith is a ghostly apparition.",
+    "origin_and_history": "It is a Scots word.",
+    "stories_and_traits": "Often it is the double of a living person, seen as a sign that the person will soon die. It can also mean the ghost of the dead.",
+    "today": "Fantasy stories and games usually make wraiths hostile shadows.",
+    "think_about_it": "How has the meaning of the word changed?",
+    "sources": [
+     "https://www.dsl.ac.uk/entry/snd00087174"
+    ]
+   },
+   "cat": "ghost"
+  }
+ }
+]

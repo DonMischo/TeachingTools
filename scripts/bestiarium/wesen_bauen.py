@@ -32,6 +32,12 @@ SPRITE = {
 }
 
 
+# Nicht ins Bestiarium: keine Fabelwesen, sondern reale Menschengruppen oder Rollen
+# ramanga: bei Frazer (Golden Bough, Kap. XXI.4) Diener der Betsileo-Adligen in Madagaskar, kein Wesen
+# Nicht ins Bestiarium: Figuren aus geschützten Werken (Diablo: Blizzard; Dementor, Hauself: J. K. Rowling)
+AUSGESCHLOSSEN = {"ramanga", "diablo", "dementor", "house-elf"}
+
+
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")
 
@@ -57,6 +63,8 @@ def main():
     for c in welt["creatures"]:
         for e in c["game_entries"]:
             wid = e["creature_sim_id"]
+            if wid in AUSGESCHLOSSEN:
+                continue
             g = geprueft.get(wid, (None, None))[1]
             fsk = g["fsk"] if g else e["fsk"]
             if fsk == 16:

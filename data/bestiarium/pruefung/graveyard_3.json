@@ -1,0 +1,1480 @@
+{
+ "noppera-b": {
+  "name": {
+   "de": "Noppera-bō",
+   "en": "Noppera-bō"
+  },
+  "hintergrund": {
+   "de": "Gesichtsloser Yōkai: Er sieht aus wie ein Mensch, bis er sich umdreht und sein Gesicht glatt und leer ist.",
+   "en": "Faceless yōkai: it looks like a person until it turns around and its face is smooth and blank."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Noppera-bō ist ein gesichtsloser Yōkai der japanischen Volkserzählungen. Er erscheint als gewöhnlicher Mensch und erschreckt dann mit seinem leeren Gesicht.",
+    "origin_and_history": "Der Name kommt wohl von »nopperi«, flachgesichtig. Eine frühe Erzählung steht im Kaneyama-ki und beschreibt ein Gesicht wie ein weißer Kürbis ohne Augen und Nase. Manche Forscher sehen Verbindungen zu chinesischen Geschichten. Viele regionale Fassungen wurden vielleicht erst nach Lafcadio Hearn aufgeschrieben, ihr Alter ist deshalb unsicher.",
+    "stories_and_traits": "Am bekanntesten ist die Geschichte »Mujina« von Lafcadio Hearn (1904): Ein Mann trifft auf einem Hügel eine weinende Frau, die ihr Gesicht zeigt, und flieht zu einem Nudelverkäufer. Der dreht sich um, und auch sein Gesicht ist leer. Hearn nennt das Wesen allerdings Mujina, einen gestaltwandelnden Dachs, nicht Noppera-bō. Der Noppera-bō ist meist nur gruselig, nicht gefährlich. Oft wird der Schreck gleich zweimal erlebt.",
+    "today": "In Sakaiminato steht eine Bronzestatue an der Mizuki-Shigeru-Straße. Die Figur Kaonashi (No-Face) im Film »Chihiros Reise ins Zauberland« erinnert an ihn.",
+    "think_about_it": "Warum erschreckt uns ein Gesicht ohne Augen und Mund so sehr, obwohl nichts passiert?"
+   },
+   "en": {
+    "summary": "The noppera-bō is a faceless yōkai from Japanese folk tales. It appears as an ordinary person and then frightens with its blank face.",
+    "origin_and_history": "The name probably comes from 'nopperi', flat-faced. An early tale in the Kaneyama-ki describes a face like a white gourd with no eyes or nose. Some scholars see links to Chinese stories. Many regional versions may have been written down only after Lafcadio Hearn, so their age is uncertain.",
+    "stories_and_traits": "Best known is Lafcadio Hearn's story 'Mujina' (1904): a man meets a weeping woman on a hill who shows her face, and he runs to a noodle seller. The seller turns around, and his face is blank too. Hearn, however, calls the being a mujina, a shapeshifting badger, not a noppera-bō. The noppera-bō is mostly just creepy, not dangerous. Often the scare happens twice.",
+    "today": "A bronze statue stands on Mizuki Shigeru Road in Sakaiminato. The character No-Face in the film 'Spirited Away' is reminiscent of it.",
+    "think_about_it": "Why does a face without eyes and mouth scare us so much, even though nothing actually happens?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Noppera-b%C5%8D"
+  ],
+  "korrekturen": "Entwurf: »Auch Mujina in Hearns Geschichte« ist verkürzt. Hearn nennt das Wesen Mujina (gestaltwandelnder Dachs); das ist nicht dasselbe wie Noppera-bō, daher getrennt dargestellt. Füchse/Dachse als Verursacher sind belegt (Wikipedia), die Deutung »Verlust der Identität« ist nur eine moderne Lesart und weggelassen. Älteste genannte Quelle: Kaneyama-ki. Nur eine Quelle gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welcher Geschichte von Lafcadio Hearn begegnet man dem Gesichtslosen auf dem Hügel?",
+     "en": "In which Lafcadio Hearn story does a man meet the faceless being on the hill?"
+    },
+    "antworten": {
+     "de": [
+      "Mujina",
+      "Kwaidan Nr. 1",
+      "Der Nudelhügel"
+     ],
+     "en": [
+      "Mujina",
+      "Kwaidan No. 1",
+      "The Noodle Hill"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welche Filmfigur erinnert an den Noppera-bō?",
+     "en": "Which film character is reminiscent of the noppera-bō?"
+    },
+    "antworten": {
+     "de": [
+      "Kaonashi (No-Face) aus Chihiros Reise ins Zauberland",
+      "Totoro",
+      "Der Drache Haku"
+     ],
+     "en": [
+      "No-Face from Spirited Away",
+      "Totoro",
+      "The dragon Haku"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Wanderer erzählt, auf dem nächtlichen Weg habe ihn ein Mann angesprochen, und als der sich umdrehte, sei da gar kein Gesicht gewesen.",
+   "en": "A traveller says a man spoke to him on the night road, and when he turned around there was no face at all."
+  },
+  "gruss": {
+   "de": "Guten Abend, Reisender. Erkennst du mich nicht? Sieh mich ruhig genau an.",
+   "en": "Good evening, traveller. Don't you recognise me? Go on, look at me closely."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe ein Gesicht und zwei Hände, aber keine Arme und keine Beine. Was bin ich?",
+    "en": "I have a face and two hands, but no arms and no legs. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Uhr",
+     "Ein Schneemann",
+     "Eine Vogelscheuche"
+    ],
+    "en": [
+     "A clock",
+     "A snowman",
+     "A scarecrow"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, eine Uhr. Ein Gesicht hast du zumindest schnell erkannt.",
+    "en": "Right, a clock. At least you spotted a face quickly."
+   },
+   "falsch": {
+    "de": "Nein, nein. Ein Gesicht und zwei Hände, aber keine Arme: eine Uhr.",
+    "en": "No, no. A face and two hands but no arms: a clock."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "kuchisake-onna": {
+  "name": {
+   "de": "Kuchisake-onna",
+   "en": "Kuchisake-onna"
+  },
+  "hintergrund": {
+   "de": "Maskierte Frau aus einer Stadtlegende von 1979: Sie fragt Kinder, ob sie schön sei. Dahinter steckte Angst um den Schulweg.",
+   "en": "Masked woman from a 1979 urban legend: she asks children if she is pretty. Behind it lay worry about the walk home from school."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Kuchisake-onna, die »Schlitzmund-Frau«, ist ein Geist aus einer modernen japanischen Stadtlegende. Sie trägt eine Maske und fragt Passanten, ob sie schön sei.",
+    "origin_and_history": "Manche Quellen verbinden sie mit der Edo-Zeit, ein Literaturprofessor datiert sie aber in die 1970er-Jahre. Als gesichert gilt ein Gerücht in der Präfektur Gifu 1978. Anfang 1979 berichteten eine Zeitung und zwei Wochenzeitschriften darüber.",
+    "stories_and_traits": "In der Legende trägt sie einen Mundschutz und fragt: »Watashi, kirei?« (Bin ich schön?). Von der Antwort hängt ab, wie die Begegnung ausgeht. Die Kinder erzählten sich Tricks, wie man ihr entkommt: sie »durchschnittlich« nennen, ihr Bonbons zuwerfen oder dreimal das Wort »Pomade« sagen.",
+    "today": "Die Gerüchte verbreiteten sich 1979 im ganzen Land. Manche Schulen ließen Kinder von Eltern und Freiwilligen nach Hause begleiten. Heute kommt sie in Filmen, Manga, Anime und Computerspielen vor.",
+    "think_about_it": "Warum verbreiten sich gruselige Gerüchte unter Kindern so schnell, und wie kann man prüfen, ob etwas stimmt?"
+   },
+   "en": {
+    "summary": "Kuchisake-onna, the 'slit-mouthed woman', is a ghost from a modern Japanese urban legend. She wears a mask and asks passers-by whether she is beautiful.",
+    "origin_and_history": "Some sources link her to the Edo period, but a literature professor dates her to the 1970s. A rumour in Gifu Prefecture in 1978 is considered the most likely origin. In early 1979 a newspaper and two weekly magazines reported on it.",
+    "stories_and_traits": "In the legend she wears a face mask and asks: 'Watashi, kirei?' (Am I pretty?). The answer decides how the meeting ends. Children passed on tricks for getting away: call her 'average', throw her candy, or say the word 'pomade' three times.",
+    "today": "In 1979 the rumours spread across the whole country. Some schools had children walked home by parents and volunteers. Today she appears in films, manga, anime and video games.",
+    "think_about_it": "Why do scary rumours spread so quickly among children, and how can you check whether something is true?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Kuchisake-onna"
+  ],
+  "korrekturen": "Entwurf: »attacks based on the answer« auf Gewaltdetails verzichtet, im Text nur »hängt von der Antwort ab«. Deutungen (Schönheitsoperationen, »education mama«, Nachhilfeschule) wurden in der gelesenen Quelle nicht belegt und weggelassen. Die Panik von 1979 ist belegt, Gifu 1978 als wahrscheinlichster Ursprung. Nur eine Quelle gelesen.",
+  "fsk": 12,
+  "fsk_grund": "Gruselige maskierte Gestalt aus einer Stadtlegende, ohne Gewaltbeschreibung.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welchem Jahr verbreitete sich das Gerücht über die Kuchisake-onna in ganz Japan?",
+     "en": "In which year did the rumour about the Kuchisake-onna spread across Japan?"
+    },
+    "antworten": {
+     "de": [
+      "1979",
+      "1869",
+      "1945"
+     ],
+     "en": [
+      "1979",
+      "1869",
+      "1945"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was soll die Kuchisake-onna ablenken, wenn man es ihr zuwirft?",
+     "en": "What is said to distract the Kuchisake-onna if you throw it to her?"
+    },
+    "antworten": {
+     "de": [
+      "Bonbons",
+      "Reiskörner",
+      "Münzen"
+     ],
+     "en": [
+      "Candy",
+      "Grains of rice",
+      "Coins"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Kind flüstert, auf dem Heimweg habe eine Frau mit Mundschutz eine seltsame Frage gestellt.",
+   "en": "A child whispers that on the way home a woman in a face mask asked a strange question."
+  },
+  "gruss": {
+   "de": "Hinter meiner Maske frage ich mich etwas. Sag mir: Bin ich schön?",
+   "en": "Behind my mask I wonder something. Tell me: am I pretty?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "gashadokuro": {
+  "name": {
+   "de": "Gashadokuro",
+   "en": "Gashadokuro"
+  },
+  "hintergrund": {
+   "de": "Riesiges Skelett aus der modernen Yōkai-Kultur, angeblich aus Gebeinen von Kriegs- und Hungeropfern. Der Name ist erst um 1966 belegt.",
+   "en": "Giant skeleton from modern yōkai culture, said to be made of the bones of war and famine victims. The name is first recorded around 1966."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Gashadokuro (»klapperndes Skelett«) ist ein riesiges Skelett-Wesen der japanischen Yōkai-Kultur. Sein Name ist jung, sein berühmtes Bild aber älter.",
+    "origin_and_history": "Der Name taucht 1966 in einem Zeitschriftenartikel von Morihiro Saito auf, 1967 zeichnete ihn Shigeru Mizuki. Sein Bild geht wohl auf Utagawa Kuniyoshis Holzschnitt »Takiyasha und das Skelettgespenst« zurück, den Santō Kyōden in der Edo-Zeit für einen Roman in Auftrag gab. Der Holzschnitt nennt das Skelett nicht Gashadokuro.",
+    "stories_and_traits": "Man beschreibt es als mehr als zehn Meter hohes Skelett, das aus den Schädeln von Menschen besteht, die im Krieg oder in einer Hungersnot gestorben sind. Es wandert nachts umher, manchmal glühen seine Augen. Shinto-Amulette sollen es fernhalten. Dass es unsichtbar oder unzerstörbar sei, ist nicht belegt.",
+    "today": "Durch Yōkai-Bücher der 1960er und 1970er, etwa Satos »Nihon Yōkai Daijiten« (1972), wurde es bekannt. Heute taucht es in Mangas und Spielen auf. Man sollte es als moderne Yōkai-Erzählung sehen, nicht als alte Volkssage.",
+    "think_about_it": "Warum glauben wir manchmal, eine Geschichte sei uralt, obwohl sie erst ein paar Jahrzehnte alt ist?"
+   },
+   "en": {
+    "summary": "The Gashadokuro ('rattling skeleton') is a giant skeleton creature of Japanese yōkai culture. Its name is recent, but its famous picture is older.",
+    "origin_and_history": "The name first appears in 1966 in a magazine article by Morihiro Saito, and in 1967 Shigeru Mizuki drew it. Its image probably goes back to Utagawa Kuniyoshi's woodblock print 'Takiyasha the Witch and the Skeleton Spectre', which Santō Kyōden commissioned in the Edo period for a novel. The print does not call the skeleton Gashadokuro.",
+    "stories_and_traits": "It is described as a skeleton more than ten metres tall, made of the skulls of people who died in war or famine. It wanders at night, and its eyes sometimes glow. Shinto charms are said to keep it away. Claims that it is invisible or indestructible are not confirmed.",
+    "today": "It became known through yōkai books of the 1960s and 70s, such as Sato's 'Nihon Yōkai Daijiten' (1972). Today it appears in manga and games. It is best seen as a modern yōkai tale, not an old folk legend.",
+    "think_about_it": "Why do we sometimes think a story is ancient when it is only a few decades old?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Gashadokuro"
+  ],
+  "korrekturen": "Entwurf: »aus den Überresten unbestatteter Toter« nicht ganz belegt; Wikipedia: aus Schädeln von Menschen, die im Krieg oder durch Hunger starben. Der Name ist modern: Wikipedia nennt 1966 (Saito) und 1967 (Mizuki), die Eingabe nennt 1968 (yokai.jp); abweichende Angaben, daher »um 1966« und nur sicher Belegtes. Nur eine Quelle gelesen, die Seite verlangt bessere Belege.",
+  "fsk": 12,
+  "fsk_grund": "Riesiges Skelett und Hinweis auf Krieg und Hunger, ohne Details.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welcher Künstler schuf den Holzschnitt, der das Bild des Gashadokuro geprägt haben soll?",
+     "en": "Which artist made the woodblock print that is thought to have shaped the Gashadokuro's image?"
+    },
+    "antworten": {
+     "de": [
+      "Utagawa Kuniyoshi",
+      "Katsushika Hokusai",
+      "Hiroshige Utagawa"
+     ],
+     "en": [
+      "Utagawa Kuniyoshi",
+      "Katsushika Hokusai",
+      "Hiroshige Utagawa"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie hoch soll der Gashadokuro sein?",
+     "en": "How tall is the Gashadokuro said to be?"
+    },
+    "antworten": {
+     "de": [
+      "Mehr als zehn Meter",
+      "Etwa zwei Meter",
+      "So hoch wie ein Haus mit einem Stock"
+     ],
+     "en": [
+      "More than ten metres",
+      "About two metres",
+      "As tall as a one-storey house"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Bauer erzählt, in manchen Nächten klappere es auf dem Feld wie von tausend Knochen.",
+   "en": "A farmer says that on some nights something rattles in the field like a thousand bones."
+  },
+  "gruss": {
+   "de": "Klapper, klapper. Wer wagt sich in meine Nacht?",
+   "en": "Rattle, rattle. Who dares enter my night?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "ubume": {
+  "name": {
+   "de": "Ubume",
+   "en": "Ubume"
+  },
+  "hintergrund": {
+   "de": "Geist einer Frau, die bei der Geburt starb. Sie bittet Vorbeikommende, ihr Kind zu halten, und es wird immer schwerer.",
+   "en": "Ghost of a woman who died in childbirth. She asks passers-by to hold her baby, and it grows heavier and heavier."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Ubume sind Yōkai der japanischen Überlieferung: Geister von Frauen, die bei einer Geburt starben. Sie erscheinen oft mit einem Baby.",
+    "origin_and_history": "Das japanische Bild vermischte sich mit dem chinesischen Wesen Guhuoniao, dem »Wesen-Vogel«. Erste Geschichten stehen schon im »Konjaku Monogatarishū« aus dem 12. Jahrhundert. Im 17. Jahrhundert beschreiben Texte wie das »Kii zōdan shū« (1687) die Ubume als Geist einer Mutter, die nicht loslassen kann.",
+    "stories_and_traits": "In vielen Erzählungen sieht sie wie eine gewöhnliche Frau aus und bittet einen Vorbeikommenden, ihr Kind kurz zu halten. Das Kind wird immer schwerer und verwandelt sich in einen Stein, eine Jizō-Statue oder ein Bündel Blätter. Wer ablehnt, bekommt vielleicht Fieber. Wer durchhält, soll große Kraft erhalten; ein Mann wurde so angeblich Sumo-Ringer. Es gibt regionale Namen wie Obo, Ugume und Ubametori.",
+    "today": "Natsuhiko Kyōgokus Roman »Der Sommer der Ubume« machte sie wieder bekannt, 2005 wurde er verfilmt. Im Tempel Shōshin'in beten Frauen bis heute um eine gute Geburt.",
+    "think_about_it": "Was könnte die Geschichte vom schwer werdenden Kind über Mitgefühl und Geduld erzählen wollen?"
+   },
+   "en": {
+    "summary": "The ubume are yōkai of Japanese tradition: ghosts of women who died in childbirth. They often appear carrying a baby.",
+    "origin_and_history": "The Japanese image blended with the Chinese being guhuoniao, the 'wench bird'. Early stories appear in the 12th-century 'Konjaku Monogatarishū'. In the 17th century texts such as the 'Kii zōdan shū' (1687) describe the ubume as the spirit of a mother who cannot let go.",
+    "stories_and_traits": "In many tales she looks like an ordinary woman and asks a passer-by to hold her baby for a moment. The child grows heavier and heavier and turns into a stone, a Jizō statue or a bundle of leaves. Refusing may bring a fever. Whoever holds on is said to gain great strength; one man supposedly became a sumo wrestler this way. There are regional names such as obo, ugume and ubametori.",
+    "today": "Natsuhiko Kyōgoku's novel 'The Summer of the Ubume' made her popular again, and it was filmed in 2005. At the Shōshin'in temple, women still pray for a safe birth.",
+    "think_about_it": "What might the story of the child that grows heavy want to say about compassion and patience?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Ubume"
+  ],
+  "korrekturen": "Entwurf im Kern bestätigt. Ergänzt: Belege seit dem 12. Jahrhundert, chinesische Verbindung (Guhuoniao), Verwandlung des Kindes in Stein/Jizō/Blätter, Kraft als Lohn. Die Deutung »Müttersterblichkeit« steht nur als allgemeine Lesart und wurde nicht eigens belegt. Blut- und Bestattungsdetails der Quelle bewusst weggelassen (altersgerecht). Nur eine Quelle gelesen; die letzten ca. 6000 Zeichen der Seite nicht.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Worin verwandelt sich das Kind der Ubume, wenn es schwer wird?",
+     "en": "What does the ubume's baby turn into when it grows heavy?"
+    },
+    "antworten": {
+     "de": [
+      "In einen Stein, eine Jizō-Statue oder Blätter",
+      "In eine Eule",
+      "In eine Laterne"
+     ],
+     "en": [
+      "A stone, a Jizō statue or leaves",
+      "An owl",
+      "A lantern"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "In welchem Jahrhundert stehen die ersten Geschichten im »Konjaku Monogatarishū«?",
+     "en": "In which century were the first stories in the 'Konjaku Monogatarishū' written?"
+    },
+    "antworten": {
+     "de": [
+      "Im 12. Jahrhundert",
+      "Im 19. Jahrhundert",
+      "Im 5. Jahrhundert"
+     ],
+     "en": [
+      "The 12th century",
+      "The 19th century",
+      "The 5th century"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Eine Frau erzählt, an der Wegkreuzung habe jemand sie gebeten, ein Kind zu halten, das immer schwerer wurde.",
+   "en": "A woman says someone at the crossroads asked her to hold a baby that kept getting heavier."
+  },
+  "gruss": {
+   "de": "Bitte, bleib kurz stehen. Ich suche jemanden, der mir etwas halten kann.",
+   "en": "Please stop for a moment. I am looking for someone who can hold something for me."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr du davon nimmst, desto mehr lässt du hinter dir. Was ist es?",
+    "en": "The more of them you take, the more you leave behind. What are they?"
+   },
+   "antworten": {
+    "de": [
+     "Schritte",
+     "Zeit",
+     "Steine"
+    ],
+    "en": [
+     "Footsteps",
+     "Time",
+     "Stones"
+    ]
+   },
+   "geloest": {
+    "de": "Schritte, genau. Danke, dass du dir die Zeit genommen hast.",
+    "en": "Footsteps, exactly. Thank you for taking the time."
+   },
+   "falsch": {
+    "de": "Nicht ganz. Die Antwort sind Schritte: Je mehr du machst, desto mehr bleibt hinter dir.",
+    "en": "Not quite. The answer is footsteps: the more you take, the more stay behind you."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "kasha": {
+  "name": {
+   "de": "Kasha",
+   "en": "Kasha"
+  },
+  "hintergrund": {
+   "de": "Feuriger Wagen oder Katzenwesen, das bei Gewitter Verstorbene von Begräbnissen holen soll, so erzählt man in Japan.",
+   "en": "Fiery cart or cat-like creature said to carry the dead away from funerals during storms, as told in Japan."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Kasha (»Feuerwagen«) ist ein Yōkai, der oft als Katze erscheint. Man erzählt, er hole bei Gewittern Verstorbene von Begräbnissen.",
+    "origin_and_history": "Im mittelalterlichen japanischen Buddhismus war der Kasha ein brennender Wagen, der Sünder in die Hölle trug. Später wurde er zu einem dämonenartigen Wesen, manchmal auch mit dem Donnergott Raijin verbunden. Ende des 17. Jahrhunderts verschmolz er mit Geschichten von Katzen, die Tote stehlen, und wurde zum Katzen-Yōkai.",
+    "stories_and_traits": "Er kommt mit dunklen Wolken, Donner oder starkem Wind, und der Sarg wird plötzlich leichter. Er erscheint als Katze (oft eine Nekomata) oder als riesenhafte Gestalt. Manche Erzählungen sagen, er hole nur böse Menschen, andere nicht. In einer Geschichte vertreibt ein Priester ihn mit seinem Gewand, in einer anderen mit einem Rosenkranz.",
+    "today": "Als Schutz legte man einen Stein oder ein Messer auf den Sarg, sprach Gebete oder hielt Katzen vom Toten fern. In einem Tempel in Yamagata zeigt man als Neujahrsglücksbringer einen Schwanz einer Kasha-Katze. Forscher und Künstler wie Shigeru Mizuki beschäftigen sich bis heute mit ihm.",
+    "think_about_it": "Warum haben Menschen früher Geschichten erfunden, um zu erklären, was bei Begräbnissen und Gewittern geschieht?"
+   },
+   "en": {
+    "summary": "The kasha ('fire cart') is a yōkai that often appears as a cat. It is said to snatch the dead from funerals during storms.",
+    "origin_and_history": "In medieval Japanese Buddhism the kasha was a burning chariot that carried sinners to hell. Later it became a demon-like being, sometimes linked to the thunder god Raijin. In the late 17th century it merged with tales of cats that steal the dead and became a cat yōkai.",
+    "stories_and_traits": "It arrives with dark clouds, thunder or strong wind, and the coffin suddenly feels lighter. It appears as a cat (often a nekomata) or as a giant figure. Some tales say it takes only wicked people, others do not. In one story a priest drives it away with his robe, in another with a rosary.",
+    "today": "As protection people put a stone or a blade on the coffin, chanted prayers, or kept cats away from the body. A temple in Yamagata shows a kasha-cat tail as a New Year charm. Scholars and artists such as Shigeru Mizuki still discuss it.",
+    "think_about_it": "Why did people in the past invent stories to explain what happens at funerals and in storms?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Kasha_(folklore)"
+  ],
+  "korrekturen": "Entwurf: »steals the corpses of the wicked« zu eng; nach Wikipedia sagen nur manche Quellen, er hole Böse. Die Herkunft aus dem buddhistischen Höllenwagen ist belegt. Die Erklärung »warum Leichen verschwinden« ist eine Deutung und weggelassen. Nur eine Quelle gelesen (letzte ca. 17000 Zeichen nicht).",
+  "fsk": 12,
+  "fsk_grund": "Gruselige Gestalt, die bei Begräbnissen die Toten holt, ohne Details.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bemerkt man, wenn der Kasha zuschlägt?",
+     "en": "What do people notice when the kasha strikes?"
+    },
+    "antworten": {
+     "de": [
+      "Der Sarg wird plötzlich leichter",
+      "Der Sarg fängt an zu singen",
+      "Die Kerzen werden blau"
+     ],
+     "en": [
+      "The coffin suddenly feels lighter",
+      "The coffin starts to sing",
+      "The candles turn blue"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was war der Kasha ursprünglich im japanischen Buddhismus?",
+     "en": "What was the kasha originally in Japanese Buddhism?"
+    },
+    "antworten": {
+     "de": [
+      "Ein brennender Wagen, der Sünder in die Hölle trug",
+      "Ein Tempelwächter",
+      "Ein heiliger Berg"
+     ],
+     "en": [
+      "A burning chariot that carried sinners to hell",
+      "A temple guardian",
+      "A sacred mountain"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Küster erzählt, bei Gewitter lasse man den Sarg lieber nicht aus den Augen, es gehe die Rede von einer Katze im Sturm.",
+   "en": "A sexton says that during a thunderstorm you should not take your eyes off the coffin, as there are tales of a cat in the storm."
+  },
+  "gruss": {
+   "de": "Fauch! Wind, Wolken, Feuer, ich bin schneller als das Gewitter.",
+   "en": "Hiss! Wind, clouds, fire, I am faster than the storm."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "jikininki": {
+  "name": {
+   "de": "Jikininki",
+   "en": "Jikininki"
+  },
+  "hintergrund": {
+   "de": "Geist aus dem japanischen Buddhismus: ein gieriger Mensch, der nach dem Tod verflucht wurde. Bekannt durch Lafcadio Hearns Geschichte.",
+   "en": "Ghost from Japanese Buddhism: a greedy person cursed after death. Known through Lafcadio Hearn's story."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Jikininki (»menschenfressende Geister«) sind Geister aus der japanischen buddhistischen Lehre. Sie waren im Leben gierig und werden nach dem Tod verflucht.",
+    "origin_and_history": "Im japanischen Buddhismus sind sie Geister von selbstsüchtigen oder gottlosen Menschen, die nach dem Tod Tote essen müssen. Sie ähneln den Gaki, den Hungergeistern. Eine ähnliche Geschichte, »Aozukin«, steht in Ueda Akinaris »Ugetsu Monogatari« (1776).",
+    "stories_and_traits": "Am bekanntesten ist Lafcadio Hearns Erzählung aus »Kwaidan« (1904): Der Mönch Musō verirrt sich in den Bergen von Mino und übernachtet bei einem Verstorbenen. Nachts kommt ein Wesen und verzehrt die Opfergaben. Am nächsten Tag zeigt sich, dass es der alte Priester war, der ihn zuvor abgewiesen hatte. Wegen eines selbstsüchtigen Lebens wurde er verflucht und bittet Musō um ein Segaki-Gebet. Danach löst sich alles auf.",
+    "today": "Jikininki gelten als gestaltlose Geister zwischen Leben und Tod. Tagsüber verborgen, erscheinen sie nachts in der Nähe von Siedlungen. Man kennt sie heute vor allem aus Hearns Geschichten und aus Yōkai-Büchern. Wikipedia weist darauf hin, dass der Artikel nur auf einer Hauptquelle beruht.",
+    "think_about_it": "Der Priester im Märchen wird erlöst, weil er um Hilfe bittet. Was sagt das darüber, wie wir mit Fehlern umgehen können?"
+   },
+   "en": {
+    "summary": "Jikininki ('human-eating ghosts') are ghosts from Japanese Buddhist teaching. They were greedy in life and are cursed after death.",
+    "origin_and_history": "In Japanese Buddhism they are the spirits of selfish or impious people who must eat the dead after death. They resemble the gaki, the hungry ghosts. A similar tale, 'Aozukin', appears in Ueda Akinari's 'Ugetsu Monogatari' (1776).",
+    "stories_and_traits": "Best known is Lafcadio Hearn's tale from 'Kwaidan' (1904): the monk Musō gets lost in the mountains of Mino and spends the night with a dead villager. At night a creature comes and devours the offerings. The next day it turns out to be the old priest who had turned him away. Because of a selfish life he was cursed, and he asks Musō for a segaki prayer. After it, everything vanishes.",
+    "today": "Jikininki are seen as shapeless spirits between life and death. Hidden by day, they appear at night near settlements. Today they are known mostly from Hearn's stories and yōkai books. Wikipedia notes that its article relies on one main source.",
+    "think_about_it": "In the tale the priest is freed because he asks for help. What does that say about how we can deal with our mistakes?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Jikininki"
+  ],
+  "korrekturen": "Entwurf: »gieriger Priester als Ghul« ist nur ein Fall (Hearn). Allgemein sind es Geister selbstsüchtiger Menschen; die Deutung als Gier/Verfall wurde beibehalten. Geschichte kindgerecht erzählt, Leichenfresserei nur angedeutet. Hinweis der Quelle: der Artikel nutzt eine Hauptquelle; die japanische Originalquelle wurde nicht geprüft. Nur eine Quelle gelesen.",
+  "fsk": 12,
+  "fsk_grund": "Gruselgeist, der sich von Toten ernährt, nur angedeutet.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie heißt der reisende Mönch in Hearns Jikininki-Geschichte?",
+     "en": "What is the name of the travelling monk in Hearn's jikininki story?"
+    },
+    "antworten": {
+     "de": [
+      "Musō",
+      "Kūkai",
+      "Ikkyū"
+     ],
+     "en": [
+      "Musō",
+      "Kūkai",
+      "Ikkyū"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welche Zeremonie bittet der verfluchte Priester den Mönch durchzuführen?",
+     "en": "Which ceremony does the cursed priest ask the monk to perform?"
+    },
+    "antworten": {
+     "de": [
+      "Ein Segaki-Gebet",
+      "Ein Reispflanzfest",
+      "Ein Teeritual"
+     ],
+     "en": [
+      "A segaki prayer",
+      "A rice-planting festival",
+      "A tea ceremony"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Eine Alte sagt, in einer Einsiedelei auf dem Hügel brenne nachts manchmal Licht, obwohl dort seit Jahren niemand wohnt.",
+   "en": "An old woman says a light sometimes burns at night in a hermitage on the hill, though no one has lived there for years."
+  },
+  "gruss": {
+   "de": "Ein Dach über dem Kopf für die Nacht? Hier ist nichts für dich, Wanderer.",
+   "en": "A roof for the night? There is nothing for you here, wanderer."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "wany-d": {
+  "name": {
+   "de": "Wanyūdō",
+   "en": "Wanyūdō"
+  },
+  "hintergrund": {
+   "de": "Brennendes Wagenrad mit Männergesicht, das nachts durch die Straßen rollt. Ein Zettel an der Tür soll es fernhalten.",
+   "en": "Flaming cart wheel with a man's face that rolls through the streets at night. A paper on the door is said to keep it away."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Wanyūdō (»Rad-Mönch«) ist ein Yōkai: das Gesicht eines Mannes in der Nabe eines brennenden Ochsenkarrenrads.",
+    "origin_and_history": "Bekannt ist er durch Toriyama Sekiens Bildband von 1779. Sekiens Version geht vermutlich auf den Katawaguruma zurück, ein ähnliches Radwesen aus einem Geschichtenbuch von 1677. Wikipedia sagt, Berichte stammten schon aus der Heian-Zeit, das ist aber nicht belegt.",
+    "stories_and_traits": "Er soll die Seelen der Menschen rauben, die ihn sehen, und die Tore zur Hölle bewachen. Er rollt zwischen der Welt der Lebenden und der Unterwelt. Eine Volksversion sieht in ihm die Seele eines grausamen Fürsten. Am bekanntesten ist eine Geschichte aus Kyoto, in der er eine Frau dazu bringt, nicht mehr auf ihn zu schauen.",
+    "today": "Als Schutz klebt man ein Papier mit dem Satz »Dies ist das Dorf Shōbo« an die Tür. Der Satz stammt aus einer Anekdote im »Shiji«, in der Zengzi ein Dorf mit einem unglücklichen Namen nicht betritt. Auch dieses Zauberwort zeigt, wie wichtig Namen in der Volkskultur sind.",
+    "think_about_it": "Warum sollte ein Zettel mit einem Namen Schutz geben? Was glauben Menschen heute noch über Zeichen und Namen?"
+   },
+   "en": {
+    "summary": "The wanyūdō ('wheel monk') is a yōkai: a man's face in the hub of a burning ox-cart wheel.",
+    "origin_and_history": "It is known through Toriyama Sekien's picture book of 1779. Sekien's version probably derives from the katawaguruma, a similar wheel being in a story collection of 1677. Wikipedia says reports go back to the Heian period, but this is not sourced.",
+    "stories_and_traits": "It is said to steal the souls of those who see it and to guard the gates of Hell. It rolls between the world of the living and the underworld. One folk version sees in it the soul of a cruel lord. Best known is a tale from Kyoto in which it makes a woman stop looking at it.",
+    "today": "As protection people paste a paper reading 'This is the village of Shōbo' on the door. The phrase comes from an anecdote in the 'Shiji' in which Zengzi refuses to enter a village with an unlucky name. This charm also shows how important names are in folk culture.",
+    "think_about_it": "Why should a paper with a name give protection? What do people still believe today about signs and names?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Wany%C5%ABd%C5%8D"
+  ],
+  "korrekturen": "Entwurf: »Wer ihn sieht, stirbt« stimmt so nicht; Wikipedia: er raubt die Seelen derer, die ihn sehen. Das Papier an der Tür ist belegt, aber mit dem Satz »Dies ist das Dorf Shōbo« (Entwurf hatte »Talisman« allgemein). Räder als Karma-Symbol wurde in der Quelle nicht belegt, daher weggelassen. Die Kyoto-Geschichte bewusst entschärft (kein Gewaltdetail). Nur eine Quelle gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was klebt man an die Tür, um den Wanyūdō fernzuhalten?",
+     "en": "What do people paste on the door to keep the wanyūdō away?"
+    },
+    "antworten": {
+     "de": [
+      "Ein Papier mit »Dies ist das Dorf Shōbo«",
+      "Einen roten Faden",
+      "Ein Hufeisen"
+     ],
+     "en": [
+      "A paper reading 'This is the village of Shōbo'",
+      "A red thread",
+      "A horseshoe"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wer machte den Wanyūdō 1779 in einem Bildband bekannt?",
+     "en": "Who made the wanyūdō known in a picture book in 1779?"
+    },
+    "antworten": {
+     "de": [
+      "Toriyama Sekien",
+      "Hokusai",
+      "Shigeru Mizuki"
+     ],
+     "en": [
+      "Toriyama Sekien",
+      "Hokusai",
+      "Shigeru Mizuki"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Mädchen sagt, bei Nacht rolle manchmal ein Feuerrad durch die Gasse, und man solle nicht aus dem Fenster schauen.",
+   "en": "A girl says a ring of fire sometimes rolls down the alley at night, and you should not look out of the window."
+  },
+  "gruss": {
+   "de": "Rumpel, rumpel! Ich rolle, wohin ich will. Schau mich nicht an!",
+   "en": "Rumble, rumble! I roll wherever I please. Do not look at me!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "jiangshi": {
+  "name": {
+   "de": "Jiangshi",
+   "en": "Jiangshi"
+  },
+  "hintergrund": {
+   "de": "Steife, »hüpfende« Leiche mit ausgestreckten Armen. Spiegel, Pfirsichholz und gelbe Zettel der Taoisten halten sie fern.",
+   "en": "Stiff 'hopping' corpse with outstretched arms. Mirrors, peach wood and yellow Taoist talismans are said to keep it away."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Jiangshi ist eine wiederbelebte Leiche der chinesischen Volkserzählungen. Man nennt ihn auch »hüpfenden Vampir«.",
+    "origin_and_history": "Der Gelehrte Ji Xiaolan nannte in der Qing-Zeit Ursachen, etwa Besessenheit, aufgenommene Yang-Energie oder eine Seele, die den Körper nach einem schlimmen Tod nicht verlässt. J. J. M. de Groot verband den Glauben mit dem Anblick unbestatteter Toter. Eine Theorie führt das Hüpfen auf Leichentransporte in West-Hunan zurück: Arbeiter, die fern der Heimat starben, wurden nachts zu Bambusstangen gebunden getragen, wodurch sie zu hüpfen schienen.",
+    "stories_and_traits": "Der Jiangshi hat grünlich-weiße Haut, langes Haar und große Kraft. Ältere können rennen oder angeblich fliegen. In der Popkultur hüpft er in der Kleidung eines Qing-Beamten. Zur Abwehr nutzte man Spiegel, Pfirsichholz, den Hahnenschrei, Jujube-Kerne, Feuer und gelbe Taoisten-Zettel auf der Stirn. Klebreis wird in Vietnam als Mittel genannt. Auch Atem anhalten soll helfen.",
+    "today": "Hongkonger Komödien-Horrorfilme wie »Mr. Vampire« (1980er) machten den Jiangshi weltberühmt und lösten in Ostasien eine Vampir-Welle aus. Er taucht heute in Spielzeug, Videospielen und Halloween-Kostümen auf.",
+    "think_about_it": "Wie kann aus einem echten Brauch, wie dem Heimtransport von Toten, mit der Zeit eine Gruselgeschichte werden?"
+   },
+   "en": {
+    "summary": "The jiangshi is a reanimated corpse in Chinese folklore. It is also called the 'hopping vampire'.",
+    "origin_and_history": "In the Qing period the scholar Ji Xiaolan named causes such as possession, absorbed yang energy or a soul that fails to leave the body after a bad death. J. J. M. de Groot linked the belief to the sight of unburied dead. One theory traces the hopping to corpse transports in western Hunan: workers who died far from home were tied to bamboo poles and carried at night, which made them seem to hop.",
+    "stories_and_traits": "The jiangshi has greenish-white skin, long hair and great strength. Older ones can run or, it is said, fly. In pop culture it hops, dressed as a Qing official. For defence people used mirrors, peach wood, a rooster's crow, jujube seeds, fire and yellow Taoist talismans on the forehead. Sticky rice is named as a remedy in Vietnam. Holding your breath is said to help too.",
+    "today": "Hong Kong comedy-horror films such as 'Mr. Vampire' (1980s) made the jiangshi world famous and set off a vampire craze in East Asia. It now appears in toys, video games and Halloween costumes.",
+    "think_about_it": "How can a real custom, like bringing the dead home, turn into a scary story over time?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Jiangshi",
+   "https://vi.wikipedia.org/wiki/Cương_thi"
+  ],
+  "korrekturen": "Entwurf: »saugt Lebenskraft« belegt (Qi). Klebreis stammt nicht aus der englischen Seite, sondern aus der vietnamesischen (dort als Volksmittel). Der »Qing-Kleidung« als Erinnerung an die Epoche wurde nicht nachgegangen; belegt ist nur die Popkultur-Darstellung. Corpse-driving als mögliche Erklärung (»may have inspired«) belegt, aber Theorie. Hongkong-Filme der 1980er (Mr. Vampire) belegt.",
+  "fsk": 12,
+  "fsk_grund": "Untote Leichen-Gestalt, ohne Gewaltbeschreibung.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie erklärt eine Theorie das Hüpfen des Jiangshi?",
+     "en": "How does one theory explain the jiangshi's hopping?"
+    },
+    "antworten": {
+     "de": [
+      "Tote wurden nachts an Bambusstangen getragen",
+      "Sie springen über Zäune",
+      "Ihre Schuhe sind zu eng"
+     ],
+     "en": [
+      "Corpses were carried at night on bamboo poles",
+      "They jump over fences",
+      "Their shoes are too tight"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welcher Film machte den Jiangshi in den 1980ern weltberühmt?",
+     "en": "Which film made the jiangshi world famous in the 1980s?"
+    },
+    "antworten": {
+     "de": [
+      "Mr. Vampire",
+      "Der Tiger und der Drache",
+      "Shaolin Fußball"
+     ],
+     "en": [
+      "Mr. Vampire",
+      "Crouching Tiger, Hidden Dragon",
+      "Shaolin Soccer"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Fuhrmann erzählt, nachts habe er auf der Straße etwas hüpfen sehen, steif, mit ausgestreckten Armen.",
+   "en": "A carter says he saw something hopping on the road at night, stiff, with its arms stretched out."
+  },
+  "gruss": {
+   "de": "Hup. Hup. Hup. Ich rieche deinen Atem, kleiner Mensch.",
+   "en": "Hop. Hop. Hop. I can smell your breath, little human."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "heibai-wuchang": {
+  "name": {
+   "de": "Heibai Wuchang",
+   "en": "Heibai Wuchang"
+  },
+  "hintergrund": {
+   "de": "Schwarz und Weiß, die Wandelbaren: zwei Gestalten des chinesischen Volksglaubens, die Seelen in die Unterwelt begleiten.",
+   "en": "Black and White Impermanence: two figures of Chinese folk religion who escort souls to the underworld."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Heibai Wuchang, »Schwarz und Weiß Wuchang«, sind zwei Gottheiten der chinesischen Volksreligion, die die Seelen Verstorbener in die Unterwelt begleiten. Sie werden bis heute verehrt.",
+    "origin_and_history": "Ihr genauer Ursprung ist in der Quelle nicht belegt. Der Name Wuchang bedeutet »Vergänglichkeit«. Eine bekannte Legende nennt sie Xie Bi'an (der Weiße) und Fan Wujiu (der Schwarze). In der häufigsten Fassung waren beide Amtsdiener, die einen Gefangenen bewachten. Er entkam, sie verabredeten sich unter einer Brücke, Xie verspätete sich im Regen, und Fan wartete treu und kam dabei um. Der Jadekaiser lobte ihre Treue und machte sie zu Wächtern der Unterwelt. Andere Fassungen erzählen es anders.",
+    "stories_and_traits": "Der Weiße ist hellhäutig, trägt ein weißes Gewand und einen hohen Hut mit der Aufschrift »Begegne mir und werde glücklich«. Der Schwarze trägt Schwarz und ein Schild, dass Gutes belohnt und Böses bestraft wird. Beide begleiten die Seelen. Manchmal erscheinen sie auch als eine einzige Gestalt.",
+    "today": "Man verehrt sie als Glücksgottheiten, in manchen Ländern in Stadtgott-Tempeln. Statuen stehen in Fengdu (Chongqing), im Haw Par Villa in Singapur und in Tempeln in Taichung. In Taiwan heißen sie »Siebter und Achter Herr«.",
+    "think_about_it": "Was bedeutet es, ein Versprechen zu halten, auch wenn es schwer fällt? Warum würden Menschen ihr Vorbild verehren?"
+   },
+   "en": {
+    "summary": "Heibai Wuchang, 'Black and White Impermanence', are two deities of Chinese folk religion who escort the souls of the dead to the underworld. They are still venerated today.",
+    "origin_and_history": "Their exact origin is not given in the source. The name Wuchang means 'impermanence'. A well-known legend names them Xie Bi'an (the white one) and Fan Wujiu (the black one). In the most common version both were yamen constables guarding a prisoner. He escaped, they agreed to meet under a bridge, Xie was delayed by rain, and Fan waited faithfully and died there. The Jade Emperor praised their loyalty and made them guardians of the underworld. Other versions tell it differently.",
+    "stories_and_traits": "The white one is fair-skinned, wears a white robe and a tall hat inscribed 'Become lucky upon encountering me'. The black one wears black and carries a sign that good is rewarded and evil punished. Both escort souls. Sometimes they appear as a single figure.",
+    "today": "They are worshipped as fortune deities, in some countries in City God temples. Statues stand in Fengdu (Chongqing), at Haw Par Villa in Singapore and in temples in Taichung. In Taiwan they are called the 'Seventh and Eighth Masters'.",
+    "think_about_it": "What does it mean to keep a promise even when it is hard? Why might people honour such an example?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Black_and_White_Impermanence"
+  ],
+  "korrekturen": "Entwurf: »weißer lächelnd, schwarzer streng« nicht belegt, weggelassen; belegt sind Hut mit Aufschrift und Schild. Xie und Fan waren keine Freunde, sondern in der häufigsten Fassung Amtsdiener (Yamen-Büttel); es gibt mehrere Fassungen. Yin und Yang als Deutung unbelegt und weggelassen. Es sind verehrte Gottheiten: Begegnung bleibt Rätsel (wie im Entwurf), Ton respektvoll gehalten und die Todesart nur angedeutet. Quelle selbst als lückenhaft markiert. Nur eine Quelle gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie heißt der »weiße« Wuchang in der bekannten Legende?",
+     "en": "What is the 'white' Wuchang called in the well-known legend?"
+    },
+    "antworten": {
+     "de": [
+      "Xie Bi'an",
+      "Fan Wujiu",
+      "Meng Jiang"
+     ],
+     "en": [
+      "Xie Bi'an",
+      "Fan Wujiu",
+      "Meng Jiang"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Warum machte der Jadekaiser die beiden zu Wächtern der Unterwelt?",
+     "en": "Why did the Jade Emperor make the two guardians of the underworld?"
+    },
+    "antworten": {
+     "de": [
+      "Er lobte ihre Treue",
+      "Sie hatten einen Wettkampf gewonnen",
+      "Sie waren Soldaten"
+     ],
+     "en": [
+      "He praised their loyalty",
+      "They had won a contest",
+      "They were soldiers"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Tempeldiener erzählt von zwei Gestalten, einer in Weiß und einer in Schwarz, die an der Brücke auf Seelen warten.",
+   "en": "A temple attendant tells of two figures, one in white and one in black, who wait for souls at the bridge."
+  },
+  "gruss": {
+   "de": "Wir sind Schwarz und Weiß. Wir kommen, wenn die Zeit gekommen ist, und kennen deinen Namen.",
+   "en": "We are Black and White. We come when the time has come, and we know your name."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was kommt einmal in jeder Minute vor, zweimal in jedem Moment, aber nie in tausend Jahren?",
+    "en": "What comes once in a minute, twice in a moment, but never in a thousand years?"
+   },
+   "antworten": {
+    "de": [
+     "Der Buchstabe M",
+     "Der Buchstabe T",
+     "Ein Neuanfang"
+    ],
+    "en": [
+     "The letter M",
+     "The letter T",
+     "A new beginning"
+    ]
+   },
+   "geloest": {
+    "de": "Der Buchstabe M. Du denkst scharf, merk dir das.",
+    "en": "The letter M. You think sharply, remember that."
+   },
+   "falsch": {
+    "de": "Nein. Zähle die M in »Minute«, »Moment« und »tausend Jahren«.",
+    "en": "No. Count the Ms in 'minute', 'moment' and 'a thousand years'."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "diaosigui": {
+  "name": {
+   "de": "Diaosigui",
+   "en": "Diaosigui"
+  },
+  "hintergrund": {
+   "de": "Chinesischer Geist eines Gehängten (auch Yigui). Der Sage nach kommt er erst frei, wenn ein anderer seinen Platz einnimmt.",
+   "en": "Chinese ghost of a hanged person (also yigui). Legend says it is only freed when someone else takes its place."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Diaosigui, auch Yigui (縊鬼) genannt, ist im chinesischen Volksglauben der Geist eines Menschen, der durch Erhängen starb. Die Vorstellung gelangte auch nach Japan.",
+    "origin_and_history": "Man glaubte, solche Toten trügen großen Groll in sich. Geschichten darüber stehen in Sammlungen der Qing-Zeit, etwa bei Pu Songling (Liaozhai), Yuan Mei (Zibuyu) und Ji Yun (Yuewei Caotang Biji).",
+    "stories_and_traits": "Das bekannteste Motiv: Der Geist muss einen Ersatz finden, der seinen Platz einnimmt, erst dann wird er erlöst. In den Erzählungen wird er durchschaut und vertrieben. Wie er aussieht, sagt die gelesene Quelle nicht.",
+    "today": "In Japan erscheint er als Kubireoni im Bilderbuch »Ehon Hyaku Monogatari« (1841). Heute kennt man ihn aus Geistergeschichten, Filmen und Spielen.",
+    "think_about_it": "Warum erzählen viele Kulturen Geschichten von Toten, die keine Ruhe finden, und was sagen sie über den Umgang mit Trauer?"
+   },
+   "en": {
+    "summary": "Diaosigui, also called yigui (縊鬼), is the ghost of a person who died by hanging in Chinese folk belief. The idea also reached Japan.",
+    "origin_and_history": "Such dead were believed to carry deep resentment. Stories about them appear in Qing-era collections, for example by Pu Songling (Liaozhai), Yuan Mei (Zibuyu) and Ji Yun (Yuewei Caotang Biji).",
+    "stories_and_traits": "The best-known motif: the ghost must find a substitute to take its place before it is released. In the tales it is seen through and driven off. The source read does not describe its appearance.",
+    "today": "In Japan it appears as kubireoni in the picture book 'Ehon Hyaku Monogatari' (1841). Today it is known from ghost stories, films and games.",
+    "think_about_it": "Why do many cultures tell stories about dead who find no rest, and what do they say about how people deal with grief?"
+   }
+  },
+  "quellen": [
+   "https://zh.wikipedia.org/wiki/%E7%B8%8A%E9%AC%BC"
+  ],
+  "korrekturen": "Keine lesbare verlässliche Seite gefunden (en.wikipedia Diao_si_gui = 404; nur Suchtreffer-Zusammenfassungen von Popularseiten wie mythlok/godsandmonsters, nicht gelesen). Belegt in den Treffern: Geist eines Gehängten (Strafe, Unfall, Suizid), lange rote Zunge, Pu Songling 17. Jh. Der Entwurf »seeks a replacement« wurde nicht belegt, daher als »verbreitetes Motiv« formuliert. Deutungen zu Frauen und familiärer Misshandlung nicht belegt, weggelassen. Suizid-Aspekt bewusst entschärft (kindgerecht, keine Methode im Quiz). Quelle fehlt, Angaben mit Vorsicht behandeln. | Nachtrag Hauptsitzung: Quelle zh.wikipedia 縊鬼 gelesen (Ersatz-Motiv, Qing-Sammlungen, Japan/Kubireoni belegt). »Lange rote Zunge« dort nicht belegt, aus Text und Quiz gestrichen.",
+  "fsk": 12,
+  "fsk_grund": "Geist eines Gehängten, gruselig, aber ohne Details und ohne Anleitung zur Selbstverletzung.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was muss der Diaosigui der Sage nach finden, um frei zu werden?",
+     "en": "According to legend, what must the diaosigui find to be freed?"
+    },
+    "antworten": {
+     "de": [
+      "Einen Ersatz, der seinen Platz einnimmt",
+      "Einen goldenen Schlüssel",
+      "Den Mond im Brunnen"
+     ],
+     "en": [
+      "A substitute to take its place",
+      "A golden key",
+      "The moon in a well"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "In welcher Zeit entstanden viele Sammlungen mit Diaosigui-Geschichten?",
+     "en": "In which era were many collections with diaosigui tales written?"
+    },
+    "antworten": {
+     "de": [
+      "In der Qing-Zeit",
+      "In der Steinzeit",
+      "Im 21. Jahrhundert"
+     ],
+     "en": [
+      "In the Qing era",
+      "In the Stone Age",
+      "In the 21st century"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Nachtwächter erzählt, in einem leeren Haus am Wegrand schaukle manchmal etwas an der Balkendecke, und er gehe da nie hinein.",
+   "en": "A night watchman says something sometimes sways from the rafters of an empty house by the road, and he never goes in."
+  },
+  "gruss": {
+   "de": "Seufz. Ich warte hier schon so lange. Bleib nicht stehen, schau mir nicht in die Augen.",
+   "en": "Sigh. I have waited here so long. Do not stop, do not look me in the eyes."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "jeoseung-saja": {
+  "name": {
+   "de": "Jeoseung Saja",
+   "en": "Jeoseung Saja"
+  },
+  "hintergrund": {
+   "de": "Boten der Unterwelt in Korea: streng und schwarz gekleidet, holen sie die Seelen der Verstorbenen ab, gute wie böse.",
+   "en": "Messengers of the underworld in Korea: stern and dressed in black, they collect the souls of the dead, good and bad alike."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Jeoseung Saja (»Boten des Jenseits«) begleiten in der koreanischen Mythologie die Toten in die Unterwelt.",
+    "origin_and_history": "Sie waren zuerst buddhistische Gottheiten, wurden dann vom koreanischen Schamanismus aufgenommen und mit Vorstellungen verbunden, die im Buddhismus nicht vorkommen. Im Dienst von Yeomna Daewang, dem Herrscher der Unterwelt (oft Yeomra geschrieben), gelten sie als strenge Beamte.",
+    "stories_and_traits": "Sie holen alle ab, gute wie böse, wenn ihre Zeit gekommen ist. Im schamanischen Glauben sieht man sie meist als Soldaten. Einer ihrer bekanntesten Namen, Gangnim Doryeong, führt Seelen bis zum Eingang der Unterwelt. Er trägt das Jeokpaeji, ein rotes Tuch mit den Namen der Toten. Ruft er einen Namen dreimal, verlässt die Seele den Körper und folgt ihm.",
+    "today": "Das Bild von schwarzem Durumagi-Mantel, Gat-Hut und blassem Gesicht stammt aus der KBS-Serie »Hometown of Legends« (Jeonseol-ui Gohyang). Es prägt bis heute, wie man sie sich vorstellt.",
+    "think_about_it": "Warum prägt eine Fernsehserie unser Bild von einer Figur oft stärker als die alten Geschichten?"
+   },
+   "en": {
+    "summary": "The Jeoseung Saja ('emissaries of the netherworld') guide the dead to the underworld in Korean mythology.",
+    "origin_and_history": "They began as Buddhist deities, were then adopted by Korean shamanism and tied to beliefs not found in Buddhism. In the service of Yeomna Daewang, the ruler of the underworld (often written Yeomra), they are seen as stern officials.",
+    "stories_and_traits": "They collect everyone, good or evil, when their time comes. In shamanic belief they are usually seen as soldiers. One of their best-known names, Gangnim Doryeong, leads souls to the entrance of the underworld. He carries the Jeokpaeji, a red cloth listing the dead. When he calls a name three times, the soul leaves the body and follows him.",
+    "today": "The picture of a black durumagi coat, a gat hat and a pale face comes from the KBS drama 'Hometown of Legends'. It still shapes how people imagine them.",
+    "think_about_it": "Why does a TV series often shape our picture of a figure more than the old stories do?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Jeoseung_saja"
+  ],
+  "korrekturen": "Entwurf: »Richter Yeomra« ungenau; Wikipedia nennt Yeomna Daewang als zugehörige Gottheit (wohl dieselbe Figur, andere Umschrift). Die Jeoseung Saja sind Boten, nicht Richter. Schamanismus-Verbindung und KBS-Serie belegt. Die Deutung »bürokratisch« wurde aus der Quelle (strenge Beamte) übernommen. Nur eine Quelle gelesen. Da im koreanischen Schamanismus verehrt, bleibt die Begegnung Rätsel, ehrfürchtiger Ton.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was trägt Gangnim Doryeong bei sich?",
+     "en": "What does Gangnim Doryeong carry?"
+    },
+    "antworten": {
+     "de": [
+      "Ein rotes Tuch mit den Namen der Toten",
+      "Eine Laterne aus Papier",
+      "Einen Schlüssel zum Himmel"
+     ],
+     "en": [
+      "A red cloth listing the dead",
+      "A paper lantern",
+      "A key to heaven"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welche Fernsehserie prägte das heutige Bild der Jeoseung Saja?",
+     "en": "Which TV series shaped today's picture of the Jeoseung Saja?"
+    },
+    "antworten": {
+     "de": [
+      "Hometown of Legends (KBS)",
+      "Squid Game",
+      "Goblin"
+     ],
+     "en": [
+      "Hometown of Legends (KBS)",
+      "Squid Game",
+      "Goblin"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Alter flüstert, bevor jemand im Dorf stirbt, sehe man manchmal zwei dunkle Gestalten mit Hut am Wegrand stehen.",
+   "en": "An old man whispers that before someone in the village dies, you sometimes see two dark figures in hats standing by the road."
+  },
+  "gruss": {
+   "de": "Wir tun nur, was uns aufgetragen ist. Dein Name steht nicht auf unserer Liste, noch nicht.",
+   "en": "We only do what we are told. Your name is not on our list, not yet."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe Städte, aber keine Häuser, Berge, aber keine Bäume, und Wasser, aber keine Fische. Was bin ich?",
+    "en": "I have cities but no houses, mountains but no trees, and water but no fish. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Landkarte",
+     "Ein Traum",
+     "Ein Gemälde"
+    ],
+    "en": [
+     "A map",
+     "A dream",
+     "A painting"
+    ]
+   },
+   "geloest": {
+    "de": "Eine Landkarte. Gut, wer den Weg kennt, verirrt sich nicht.",
+    "en": "A map. Good, whoever knows the way does not get lost."
+   },
+   "falsch": {
+    "de": "Falsch. Es ist eine Landkarte: Städte ohne Häuser, Wasser ohne Fische.",
+    "en": "Wrong. It is a map: cities without houses, water without fish."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "y-rei": {
+  "name": {
+   "de": "Yūrei",
+   "en": "Yūrei"
+  },
+  "hintergrund": {
+   "de": "Japanischer Geist im weißen Totengewand mit langem, wirrem Haar, in Bildern oft ohne Beine. Er spukt, weil etwas ungelöst blieb.",
+   "en": "Japanese ghost in a white burial robe with long, tangled hair, often legless in pictures. It haunts because something stayed unresolved."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Yūrei sind japanische Geister. Man stellt sie sich in einem weißen Totengewand mit langem, schwarzem Haar vor, oft ohne Beine.",
+    "origin_and_history": "Nach altem Glauben wird die Seele (Reikon) zum Yūrei, wenn jemand gewaltsam starb, die Totenriten fehlten oder starke Gefühle wie Kummer die Seele festhalten. Das heutige Bild stammt aus der Edo-Zeit. Das Fehlen der Beine und die hängenden Hände kamen aus Holzschnitten und wurden vom Kabuki-Theater übernommen. Maruyama Ōkyo malte mit »Das Gespenst der Oyuki« das früheste bekannte Beispiel.",
+    "stories_and_traits": "Oft werden Yūrei von blauen oder grünen Flämmchen, den Hitodama, begleitet. Sie sind an Orte gebunden und haben meist ein Ziel, etwa unerledigte Dinge. Man sagt, sie spuken etwa zwischen 2 und 2.30 Uhr nachts, wenn die Grenze zwischen den Welten dünn ist.",
+    "today": "Bekannte Spukgestalten sind Okiku (ihr Brunnen steht in Himeji), Oiwa und Otsuyu. Im Tempel Zenshō-an in Tokio hängt die größte Sammlung von Geistergemälden, die im August gezeigt wird.",
+    "think_about_it": "Warum sehen Geister in Geschichten aus verschiedenen Ländern oft so ähnlich aus, obwohl sich die Kulturen unterscheiden?"
+   },
+   "en": {
+    "summary": "Yūrei are Japanese ghosts. People imagine them in a white burial robe with long black hair, often without legs.",
+    "origin_and_history": "In traditional belief a soul (reikon) becomes a yūrei if someone died violently, if funeral rites were missing, or if strong feelings such as grief hold the soul back. Today's image comes from the Edo period. The missing legs and dangling hands came from woodblock prints and were taken over by kabuki theatre. Maruyama Ōkyo painted the earliest known example, 'The Ghost of Oyuki'.",
+    "stories_and_traits": "Yūrei are often accompanied by blue or green flames, the hitodama. They are tied to places and usually have a purpose, such as unfinished business. They are said to haunt between about 2:00 and 2:30 at night, when the boundary between the worlds is thin.",
+    "today": "Well-known haunting figures are Okiku (her well is at Himeji), Oiwa and Otsuyu. The Zenshō-an temple in Tokyo holds the largest collection of ghost paintings, shown in August.",
+    "think_about_it": "Why do ghosts in stories from different countries so often look alike, even though cultures differ?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Y%C5%ABrei"
+  ],
+  "korrekturen": "Entwurf im Kern bestätigt (Edo-Zeit, Holzschnitte und Kabuki). Ergänzt: Maruyama Ōkyo, Hitodama, Zeit 2-2:30 Uhr. Der Hinweis der Quelle, die Haare stammten nicht von Kabuki-Perücken, ist unbelegt und wurde weggelassen. Nur eine Quelle gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer malte das früheste bekannte Beispiel des klassischen Yūrei?",
+     "en": "Who painted the earliest known example of the classic yūrei?"
+    },
+    "antworten": {
+     "de": [
+      "Maruyama Ōkyo",
+      "Hokusai",
+      "Shigeru Mizuki"
+     ],
+     "en": [
+      "Maruyama Ōkyo",
+      "Hokusai",
+      "Shigeru Mizuki"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wann spuken Yūrei der Überlieferung nach besonders gern?",
+     "en": "When are yūrei said to haunt most?"
+    },
+    "antworten": {
+     "de": [
+      "Zwischen 2 und 2.30 Uhr nachts",
+      "Mittags",
+      "Beim Sonnenaufgang"
+     ],
+     "en": [
+      "Between 2:00 and 2:30 at night",
+      "At noon",
+      "At sunrise"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Kind sagt, am Brunnen stehe nachts eine weiße Frau mit langen Haaren, und man sehe ihre Füße nicht.",
+   "en": "A child says a white-robed woman with long hair stands at the well at night and you cannot see her feet."
+  },
+  "gruss": {
+   "de": "Ich bin noch nicht fertig. Hörst du mir zu, ehe es hell wird?",
+   "en": "I am not finished yet. Will you listen to me before it gets light?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "gaki": {
+  "name": {
+   "de": "Gaki",
+   "en": "Gaki"
+  },
+  "hintergrund": {
+   "de": "Hungergeist des Buddhismus mit riesigem Bauch und winzigem Hals, ewig hungrig. Mitte August bringt man ihm Opfer dar.",
+   "en": "Hungry ghost of Buddhism with a huge belly and tiny neck, always starving. Offerings are made in mid-August."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Gaki, »Hungergeister«, sind Wesen des japanischen Buddhismus. Sie haben einen riesigen Bauch und einen sehr dünnen Hals und werden nie satt.",
+    "origin_and_history": "»Gaki« ist das japanische Wort für Preta und wurde aus dem Chinesischen übernommen. Pretas gelten als Menschen, die in einem früheren Leben gierig, neidisch oder falsch waren. Seit dem Jahr 657 widmen japanische buddhistische Richtungen Mitte August einen Tag den Gaki.",
+    "stories_and_traits": "Gaki sehen abgemagert aus, mit langem Hals, dünnen Gliedern und dickem Bauch. Der große Bauch steht für den riesigen Hunger, der dünne Hals für die kaum vorhandene Möglichkeit, ihn zu stillen. In der Bildrolle Gaki-Zōshi trinken sie verschüttetes Wasser oder werden gequält.",
+    "today": "Die Opferfeier heißt Segaki. Man glaubt, dass Gaben und Gebete die Gaki von ihrem Leid befreien. In der Umgangssprache bedeutet »Gaki« heute auch ein verwöhntes Kind.",
+    "think_about_it": "Was könnte ein Hungergeist symbolisch bedeuten: Wann hat man genug, und wann will man immer mehr?"
+   },
+   "en": {
+    "summary": "Gaki, 'hungry ghosts', are beings of Japanese Buddhism. They have a huge belly and a very thin neck and are never satisfied.",
+    "origin_and_history": "'Gaki' is the Japanese word for preta, borrowed from Chinese. Pretas are thought to be people who were greedy, jealous or false in a past life. Since the year 657, Japanese Buddhist traditions have set aside a day in mid-August to honour the gaki.",
+    "stories_and_traits": "Gaki look emaciated, with a long neck, thin limbs and a swollen belly. The big belly stands for the huge hunger, the thin neck for the hardly existing way to satisfy it. In the scroll Gaki-zōshi they drink spilled water or are tormented.",
+    "today": "The offering ceremony is called segaki. People believe gifts and prayers free the gaki from their suffering. In everyday speech 'gaki' today can also mean a spoiled child.",
+    "think_about_it": "What could a hungry ghost stand for symbolically: when is it enough, and when do we always want more?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Preta"
+  ],
+  "korrekturen": "Die Seite »Gaki« ist nur eine Begriffsklärung; gelesen wurde »Preta«. Obon steht dort nicht, nur das Segaki-Opfer im August, daher Obon weggelassen. Da Gaki Teil der heute gelebten buddhistischen Lehre sind (Gaben und Riten für sie), wurde die Begegnung von duel auf riddle geändert. Die Details über Nacktheit und Peiniger wurden bewusst weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wofür steht der riesige Bauch des Gaki?",
+     "en": "What does the gaki's huge belly stand for?"
+    },
+    "antworten": {
+     "de": [
+      "Für den unstillbaren Hunger",
+      "Für Reichtum",
+      "Für Gesundheit"
+     ],
+     "en": [
+      "For the insatiable hunger",
+      "For wealth",
+      "For good health"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie heißt die Zeremonie, bei der man den Gaki Gaben darbringt?",
+     "en": "What is the ceremony called in which offerings are made to the gaki?"
+    },
+    "antworten": {
+     "de": [
+      "Segaki",
+      "Hanami",
+      "Setsubun"
+     ],
+     "en": [
+      "Segaki",
+      "Hanami",
+      "Setsubun"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Eine Bäuerin sagt, im Spätsommer sehe man manchmal einen Schatten mit riesigem Bauch an den Gräbern nach Essbarem suchen.",
+   "en": "A farmer says that in late summer you sometimes see a shadow with a huge belly searching the graves for food."
+  },
+  "gruss": {
+   "de": "Hast du etwas zu essen? Irgendetwas? Ich habe so großen Hunger.",
+   "en": "Have you got anything to eat? Anything? I am so hungry."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was wird größer, je mehr man davon wegnimmt?",
+    "en": "What gets bigger the more you take away from it?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Loch",
+     "Ein Berg",
+     "Ein Teller Reis"
+    ],
+    "en": [
+     "A hole",
+     "A mountain",
+     "A plate of rice"
+    ]
+   },
+   "geloest": {
+    "de": "Ein Loch. Wie der Hunger in meinem Bauch.",
+    "en": "A hole. Like the hunger in my belly."
+   },
+   "falsch": {
+    "de": "Nein, ein Loch. Je mehr man herausnimmt, desto größer wird es.",
+    "en": "No, a hole. The more you take out, the bigger it gets."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "meng-po": {
+  "name": {
+   "de": "Meng Po",
+   "en": "Meng Po"
+  },
+  "hintergrund": {
+   "de": "Frau Meng reicht den Seelen auf der Brücke der Vergessenheit eine Suppe, bevor sie neu geboren werden.",
+   "en": "Lady Meng serves a soup to souls on the Bridge of Oblivion before they are reborn."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Meng Po (»Alte Frau Meng«) ist in der chinesischen Mythologie die Göttin des Vergessens. Sie reicht den Seelen eine Suppe, bevor sie wiedergeboren werden.",
+    "origin_and_history": "Ihr Ursprung ist in der Quelle nicht datiert. In manchen Fassungen ist sie Meng Jiang, die die Suppe braute, um das Leid anderer Seelen zu lindern, nachdem ihr eigener Kummer sie an der Wiedergeburt hinderte. Ein Hinweis in der Quelle stammt aus der Mythologie-Enzyklopädie New Larousse: Kinder, die schon bei der Geburt sprechen konnten, sollen die Brühe nicht getrunken haben.",
+    "stories_and_traits": "Sie kocht die »Fünf-Geschmäcker-Suppe« aus Kräutern von irdischen Teichen und Bächen. Wer sie trinkt, vergisst sofort und für immer sein früheres Leben. Sie reicht sie auf der Brücke der Vergessenheit, der Naihe-Brücke.",
+    "today": "Sie steht im zehnten Gericht der Unterwelt Diyu und wartet am Eingang der neunten Runde in Fengdu. Sie wurde durch den Film »The Ferry Man Manjusaka« (2018) bekannter. Ein Fleck auf dem Pluto, Meng-p'o Macula, ist nach ihr benannt.",
+    "think_about_it": "Wäre es gut oder schlecht, wenn man alle Erinnerungen vergessen würde? Was würdest du gern behalten?"
+   },
+   "en": {
+    "summary": "Meng Po ('Old Lady Meng') is the goddess of oblivion in Chinese mythology. She serves souls a soup before they are reborn.",
+    "origin_and_history": "Her origin is not dated in the source. In some versions she is Meng Jiang, who brewed the soup to ease the suffering of other souls after her own grief kept her from reincarnating. One note in the source comes from the New Larousse Encyclopedia of Mythology: children who could speak at birth are said to have avoided the broth.",
+    "stories_and_traits": "She cooks the 'Five Flavored Soup' from herbs gathered from earthly ponds and streams. Whoever drinks it instantly and permanently forgets their past life. She serves it on the Bridge of Oblivion, the Naihe Bridge.",
+    "today": "She stands in the tenth court of the underworld Diyu and waits at the entrance of the ninth round in Fengdu. She became better known through the film 'The Ferry Man Manjusaka' (2018). A spot on Pluto, Meng-p'o Macula, is named after her.",
+    "think_about_it": "Would it be good or bad to forget all your memories? What would you like to keep?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Meng_Po"
+  ],
+  "korrekturen": "Entwurf bestätigt. Ergänzt: Name der Brücke (Naihe), Meng-Jiang-Fassung, »Fünf-Geschmäcker-Suppe«. Früheste Quellen: Wikipedia nennt keine, nur die New Larousse Encyclopedia; Datierung daher offen gelassen. Meng Po wird verehrt: Begegnung talk, mit Hüterin einer Tradition. Nur eine Quelle gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie heißt die Brücke, auf der Meng Po ihre Suppe reicht?",
+     "en": "What is the bridge called on which Meng Po serves her soup?"
+    },
+    "antworten": {
+     "de": [
+      "Naihe-Brücke (Brücke der Vergessenheit)",
+      "Regenbogenbrücke",
+      "Brücke der Seufzer"
+     ],
+     "en": [
+      "Naihe Bridge (Bridge of Oblivion)",
+      "Rainbow Bridge",
+      "Bridge of Sighs"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was bewirkt die Suppe der Meng Po?",
+     "en": "What does Meng Po's soup do?"
+    },
+    "antworten": {
+     "de": [
+      "Man vergisst sein früheres Leben",
+      "Man wird unsichtbar",
+      "Man wird stark"
+     ],
+     "en": [
+      "You forget your past life",
+      "You become invisible",
+      "You become strong"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Eine Tempelhüterin erzählt, an einer Brücke sei es nicht ratsam, eine Suppe abzulehnen, wenn man etwas behalten will.",
+   "en": "A temple keeper says that at a certain bridge you should not drink the soup if you want to keep something."
+  },
+  "gruss": {
+   "de": "Willkommen, Kind. Setz dich einen Augenblick, ich koche gerade.",
+   "en": "Welcome, child. Sit a moment, I am just cooking."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich bin die Hüterin im Tempel der Frau Meng. Nach der Überlieferung steht sie an der Naihe-Brücke und reicht jeder Seele eine Suppe.",
+     "en": "I am the keeper in the temple of Lady Meng. According to tradition she stands at the Naihe Bridge and serves every soul a soup."
+    },
+    {
+     "de": "Wer von ihr trinkt, vergisst sein früheres Leben und kann neu beginnen. Man erzählt, dass sie die Suppe aus Kräutern kocht, um das Leid der Seelen zu lindern.",
+     "en": "Whoever drinks from her forgets their past life and can begin anew. It is told that she cooks the soup of herbs to ease the souls' suffering."
+    }
+   ],
+   "dank": {
+    "de": "Danke fürs Zuhören. Nimm etwas Gutes mit, auch wenn man vieles vergisst.",
+    "en": "Thank you for listening. Take something good with you, even if many things are forgotten."
+   }
+  }
+ },
+ "c-ng-thi": {
+  "name": {
+   "de": "Cương thi",
+   "en": "Cương thi"
+  },
+  "hintergrund": {
+   "de": "Vietnamesischer Name für die steife, hüpfende Leiche, die aus der chinesischen Überlieferung stammt. Ein Wesen der Nacht.",
+   "en": "Vietnamese name for the stiff, hopping corpse from Chinese tradition. A creature of the night."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Cương thi ist der vietnamesische Name des chinesischen Jiangshi, einer steifen, wiederbelebten Leiche. Sie kommt aus der chinesischen Überlieferung.",
+    "origin_and_history": "Das Wort ist die vietnamesische Lesart von 殭屍, »steife Leiche«. Die vietnamesische Wikipedia beschreibt Cương thi als Wesen der chinesischen Volkserzählungen. Der Gelehrte Ji Xiaolan nannte Gründe für eine Rückkehr, darunter Magie, Besessenheit, aufgenommene Yang-Energie und unbestattete Tote. Eine weitere Erklärung: Der niedere Seelenteil »phách« übernimmt den Körper, wenn die höhere Seele »hồn« geht.",
+    "stories_and_traits": "Tagsüber ruht das Wesen im Sarg oder an dunklen Orten, nachts wandert es mit ausgestreckten Armen umher. Besonders aktiv ist es bei Vollmond, wenn Yin stark ist. Es spürt Menschen am Atem. Sonnenlicht schadet den meisten.",
+    "today": "Als Schutz nennt man Zettel auf der Stirn, Klebreis, Spiegel, Bronzegegenstände und angehaltenen Atem. Was in Vietnam anders ist als in China, beschreibt die Quelle nicht.",
+    "think_about_it": "Wie verändert sich ein Wesen, wenn eine Geschichte in ein anderes Land wandert?"
+   },
+   "en": {
+    "summary": "Cương thi is the Vietnamese name of the Chinese jiangshi, a stiff, reanimated corpse. It comes from Chinese tradition.",
+    "origin_and_history": "The word is the Vietnamese reading of 殭屍, 'stiff corpse'. The Vietnamese Wikipedia describes cương thi as a being of Chinese folklore. The scholar Ji Xiaolan named reasons for a return, including magic, possession, absorbed yang energy and unburied dead. Another explanation: the lower soul part 'phách' takes over the body when the higher soul 'hồn' leaves.",
+    "stories_and_traits": "By day the being rests in a coffin or dark places, by night it wanders with arms outstretched. It is most active at full moon, when yin is strong. It senses people by their breath. Sunlight harms most.",
+    "today": "As protection people name talismans on the forehead, sticky rice, mirrors, bronze objects and holding your breath. What is different in Vietnam compared with China is not described in the source.",
+    "think_about_it": "How does a creature change when a story travels to another country?"
+   }
+  },
+  "quellen": [
+   "https://vi.wikipedia.org/wiki/Cương_thi"
+  ],
+  "korrekturen": "Entwurf »vietnamesisches Gegenstück zum Jiangshi« ist zu eigenständig formuliert: die Quelle beschreibt Cương thi als dasselbe Wesen aus chinesischer Überlieferung, ohne eigene vietnamesische Besonderheiten. Eigene vietnamesische Quellen zur Volkskultur wurden nicht gefunden. Die Deutung »Chinesischer Einfluss« bleibt daher als einzige belegte Aussage; »Improper burial« nur teilweise (unbestattete Tote als einer von mehreren Gründen).",
+  "fsk": 12,
+  "fsk_grund": "Untote Leichen-Gestalt, ohne Gewaltbeschreibung.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Woran erkennt die Cương thi Menschen laut Überlieferung?",
+     "en": "How does the cương thi sense people according to tradition?"
+    },
+    "antworten": {
+     "de": [
+      "Am Atem",
+      "Am Geruch von Reis",
+      "Am Licht der Laternen"
+     ],
+     "en": [
+      "By their breath",
+      "By the smell of rice",
+      "By lantern light"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wann ist die Cương thi besonders aktiv?",
+     "en": "When is the cương thi especially active?"
+    },
+    "antworten": {
+     "de": [
+      "Nachts, besonders bei Vollmond",
+      "Am Mittag",
+      "Im Winter"
+     ],
+     "en": [
+      "At night, especially at full moon",
+      "At noon",
+      "In winter"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Händler erzählt, im Mondschein habe jemand steif und mit ausgestreckten Armen am Weg gestanden und nicht geatmet.",
+   "en": "A trader says that in the moonlight someone stood stiffly by the road with arms outstretched, not breathing."
+  },
+  "gruss": {
+   "de": "Atme nicht, kleiner Mensch. Dann findet er dich vielleicht nicht.",
+   "en": "Do not breathe, little human. Then it might not find you."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "dalgyal-gwishin": {
+  "name": {
+   "de": "Dalgyal Gwishin",
+   "en": "Dalgyal Gwishin"
+  },
+  "hintergrund": {
+   "de": "Koreanischer »Eiergeist«: ein glattes, eiförmiges Wesen ohne Gesicht und Gliedmaßen. Wer es sieht, dem droht Unheil.",
+   "en": "Korean 'egg ghost': a smooth, egg-shaped being with no face or limbs. Seeing one is said to bring misfortune."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Dalgyal Gwishin (»Eiergeist«) ist ein Gespenst der koreanischen Überlieferung. Er hat die Form eines Eis, ohne Arme, Beine, Kopf, Augen, Nase und Mund.",
+    "origin_and_history": "Über seinen Ursprung steht in der Quelle nichts. Es heißt, sein Ursprung und seine Persönlichkeit seien nicht wichtig. Manche Forscher ordnen ihn den »Mujagui« zu, Geistern ohne Nachkommen, die niemand mit einer Gedenkfeier ehrt. Wie alt die Erzählung ist, bleibt offen: Es gibt nur einen Eintrag in einem koreanischen Wörterbuch.",
+    "stories_and_traits": "Er heißt so wegen seiner Eiform. Wer ihn sieht, dem soll Unheil drohen. Gerüchte sagen, manche würden mit der Zeit weniger freundlich, und sie könnten sich als Ei verstecken und hervorkommen, wenn sie wollen.",
+    "today": "Der Dalgyal Gwishin wird oft mit dem japanischen Noppera-bō verglichen, weil beide kein Gesicht haben. Ob die beiden verwandt sind, ist nicht belegt, und die Geschichte ist vielleicht erst durch moderne Medien bekannt geworden.",
+    "think_about_it": "Warum fürchten wir oft das, was wir nicht erkennen können, mehr als etwas, das offen böse aussieht?"
+   },
+   "en": {
+    "summary": "The dalgyal gwishin ('egg ghost') is a ghost of Korean tradition. It is egg-shaped, with no arms, legs, head, eyes, nose or mouth.",
+    "origin_and_history": "The source says nothing about its origin. It states that its origin and personality are not significant. Some scholars classify it as a 'mujagui', a ghost without descendants, whom nobody honours with a memorial service. How old the tale is stays open: there is only one entry in a Korean dictionary.",
+    "stories_and_traits": "It is named for its egg shape. Seeing one is said to bring misfortune. Rumours say some become less friendly over time, and that they can hide as an egg and come out when they please.",
+    "today": "The dalgyal gwishin is often compared with the Japanese noppera-bō because both have no face. Whether the two are related is not proven, and the tale may have become known only through modern media.",
+    "think_about_it": "Why do we often fear what we cannot recognise more than something that looks openly evil?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Egg_ghost"
+  ],
+  "korrekturen": "Entwurf: »glattes, gesichtsloses Gesicht« ist ungenau; laut Quelle ist es ein eiförmiges Wesen ganz ohne Kopf und Gliedmaßen. Verwandtschaft zum Noppera-bō ist nicht belegt (nur Vergleich). Alter und Herkunft unklar: Die Seite nennt nur einen Wörterbucheintrag; ob modern oder alt, bleibt offen. Nur eine Quelle gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Warum heißt der Dalgyal Gwishin »Eiergeist«?",
+     "en": "Why is the dalgyal gwishin called the 'egg ghost'?"
+    },
+    "antworten": {
+     "de": [
+      "Wegen seiner Eiform",
+      "Weil er Eier stiehlt",
+      "Weil er aus einem Ei schlüpft"
+     ],
+     "en": [
+      "Because of its egg shape",
+      "Because it steals eggs",
+      "Because it hatches from an egg"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Zu welcher Art von Geist zählen ihn manche Forscher?",
+     "en": "Which kind of ghost do some scholars count it as?"
+    },
+    "antworten": {
+     "de": [
+      "Zu Geistern ohne Nachkommen (Mujagui)",
+      "Zu Wassergeistern",
+      "Zu Berggeistern"
+     ],
+     "en": [
+      "Ghosts without descendants (mujagui)",
+      "Water spirits",
+      "Mountain spirits"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein Bauernjunge erzählt, im Scheunenwinkel liege manchmal etwas Glattes, Weißes herum, das keine Augen hat und trotzdem schaut.",
+   "en": "A farm boy says that in the corner of the barn something smooth and white sometimes lies about, with no eyes yet watching."
+  },
+  "gruss": {
+   "de": "Hallo? Ich habe keinen Mund, aber hörst du mich trotzdem?",
+   "en": "Hello? I have no mouth, but can you hear me anyway?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe weder Tür noch Fenster, doch im Inneren wohnt etwas Gelbes. Was bin ich?",
+    "en": "I have no door and no window, but something yellow lives inside. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Ei",
+     "Ein Kürbis",
+     "Eine Truhe"
+    ],
+    "en": [
+     "An egg",
+     "A pumpkin",
+     "A chest"
+    ]
+   },
+   "geloest": {
+    "de": "Ein Ei, richtig. Ein bisschen wie ich.",
+    "en": "An egg, correct. A little like me."
+   },
+   "falsch": {
+    "de": "Nein, ein Ei: kein Fenster, keine Tür, aber innen ein gelber Dotter.",
+    "en": "No, an egg: no window, no door, but a yellow yolk inside."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ }
+}

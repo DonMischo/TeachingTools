@@ -1,0 +1,997 @@
+{
+  "pontianak-kuntilanak": {
+    "name": { "de": "Pontianak / Kuntilanak", "en": "Pontianak / Kuntilanak" },
+    "hintergrund": {
+      "de": "Rachegeist aus Malaysia und Indonesien: eine Frau in Weiß mit langem Haar. Vorher riecht es nach Blüten, oder ein Baby schreit.",
+      "en": "Vengeful ghost of Malaysia and Indonesia: a woman in white with long hair. First comes a flower scent, or a baby's cry."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Pontianak (malaiisch) oder Kuntilanak (indonesisch) ist ein Geist aus Malaysia, Indonesien und Singapur. Sie erscheint als schöne Frau und zeigt dann ihre schreckliche Gestalt.",
+        "origin_and_history": "Man erzählt, sie sei eine Frau, die bei der Geburt eines Kindes gestorben ist, oder das tote Kind eines anderen Geistes, der Langsuir. Die Geschichten sind besonders auf Borneo (Kalimantan) verbreitet. Die Stadt Pontianak soll ihren Namen aus einer Sage haben, in der ein Sultan die Geister mit Kanonenschüssen vertrieb.",
+        "stories_and_traits": "Meist trägt sie ein weißes Kleid und langes Haar. Als Warnzeichen gelten das Weinen eines Babys, ein Blütenduft, der in einen fauligen Geruch übergeht, und das Heulen eines Hundes. In Malaysia heißt es, ein Nagel im Nacken zähme sie, in Indonesien ein Nagel im Scheitel.",
+        "today": "In Malaysia waren Pontianak-Filme in den 1950er- und 1960er-Jahren sehr beliebt. In Indonesien gibt es Kuntilanak-Filme (2006, 2018) und das Computerspiel »DreadOut«. Die Geschichte spiegelt auch die Angst früherer Zeiten vor Todesfällen bei Geburten.",
+        "think_about_it": "Warum erzählen sich Menschen Geistergeschichten, die vor etwas Reales wie nächtlichen Wegen warnen?"
+      },
+      "en": {
+        "summary": "The Pontianak (Malay) or Kuntilanak (Indonesian) is a ghost from Malaysia, Indonesia and Singapore. She appears as a beautiful woman and then shows her terrifying form.",
+        "origin_and_history": "She is said to be a woman who died in childbirth, or the stillborn child of another ghost, the Langsuir. The stories are especially common on Borneo (Kalimantan). The city of Pontianak is said to be named after a legend in which a sultan drove the ghosts away with cannon fire.",
+        "stories_and_traits": "She usually wears a white dress and has long hair. Warning signs are a baby's cry, a flower scent that turns into a smell of decay, and a dog's howl. In Malaysia it is said that a nail in her neck tames her, in Indonesia a nail in the top of her head.",
+        "today": "In Malaysia, Pontianak films were very popular in the 1950s and 1960s. Indonesia has Kuntilanak films (2006, 2018) and the video game DreadOut. The story also reflects how much people once feared deaths in childbirth.",
+        "think_about_it": "Why do people tell ghost stories that warn about something real, like walking alone at night?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Pontianak_(folklore)"],
+    "korrekturen": "Entwurf: »Blütenduft oder Babyschrei« stimmt (zusätzlich Hundeheulen, Fäulnisgeruch). Herkunft ist unsicher: auch als totes Kind der Langsuir erzählt. Wikipedia-Seite markiert einige Angaben als unbelegt; nur eine Quelle gelesen. Blutsaugen und Rachemotive bewusst weggelassen (altersgerecht).",
+    "fsk": 12,
+    "fsk_grund": "Geistergeschichte um eine verstorbene Mutter, gruselig, aber ohne Gewaltdetails.",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": { "de": "Woran erkennt man laut Erzählung, dass sich eine Pontianak nähert?", "en": "According to the stories, how can you tell a Pontianak is near?" },
+        "antworten": {
+          "de": ["Babyweinen, Blütenduft, Hundeheulen", "Glockenläuten und Trommeln", "Ein kalter Wind und Eulenrufe"],
+          "en": ["A baby's cry, flower scent, a dog's howl", "Bells ringing and drums", "A cold wind and owl calls"]
+        }
+      },
+      {
+        "frage": { "de": "Was soll eine Pontianak in Malaysia zähmen?", "en": "What is said to tame a Pontianak in Malaysia?" },
+        "antworten": {
+          "de": ["Ein Nagel im Nacken", "Ein Kreis aus Salz", "Ein Lied bei Vollmond"],
+          "en": ["A nail in her neck", "A circle of salt", "A song at full moon"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Wenn nachts ein Baby weint und niemand zu sehen ist, geh lieber nicht hin, sagen die Alten.",
+      "en": "If a baby cries at night and nobody is there, better not go and look, the old people say."
+    },
+    "gruss": {
+      "de": "Hörst du das Weinen? Komm näher, ich bin ganz allein ...",
+      "en": "Do you hear the crying? Come closer, I am all alone ..."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "pocong": {
+    "name": { "de": "Pocong", "en": "Pocong" },
+    "hintergrund": {
+      "de": "Javanischer Geist im weißen Leichentuch. Weil seine Füße verknotet sind, hüpft er.",
+      "en": "Javanese ghost in a white burial shroud. Because its feet are tied, it hops."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Pocong ist ein Geist aus Java in Indonesien. Er sieht aus wie ein Verstorbener, der in ein Leichentuch gewickelt ist.",
+        "origin_and_history": "Der Glaube kommt aus Mittel- und Ostjava und ist heute in ganz Indonesien bekannt. Der Name bedeutet sinngemäß »im Tuch eingewickelt«. In Malaysia heißt ein ähnlicher Geist »hantu bungkus«.",
+        "stories_and_traits": "Man erzählt, ein Toter kehre als Pocong zurück, wenn die Knoten seines Tuchs am Grab nicht gelöst wurden. Wegen des Fußknotens hüpft er. In Filmen entpuppt sich ein hüpfender Pocong oft als verkleideter Mensch. Manche Pocong bitten angeblich um Gebete, andere erschrecken die Leute.",
+        "today": "Der Pocong ist eine Standardfigur in indonesischen Horrorfilmen und Serien, auch in Gruselkomödien. Im Jahr 2020 gingen Dorfbewohner in Kepuh als Pocong verkleidet auf Streife, damit die Leute in der Corona-Zeit Abstand hielten.",
+        "think_about_it": "Warum können Gruselfiguren manchmal auch dabei helfen, dass Menschen sich an Regeln halten?"
+      },
+      "en": {
+        "summary": "The Pocong is a ghost from Java in Indonesia. It looks like a dead person wrapped in a burial shroud.",
+        "origin_and_history": "The belief comes from central and eastern Java and is now known all over Indonesia. The name roughly means \"wrapped in a cloth\". In Malaysia a similar ghost is called \"hantu bungkus\".",
+        "stories_and_traits": "It is said that a dead person returns as a Pocong if the knots of the shroud were not undone at the grave. Because of the knot at its feet, it hops. In films a hopping Pocong often turns out to be a disguised living person. Some Pocong are said to ask for prayers, others only scare people.",
+        "today": "The Pocong is a stock figure in Indonesian horror films and series, including horror comedies. In 2020, villagers in Kepuh dressed as Pocong and went on patrol to remind people to keep their distance during the coronavirus pandemic.",
+        "think_about_it": "Why can scary figures sometimes help people stick to rules?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Pocong"],
+    "korrekturen": "Entwurf: Die Verbindung zum islamischen Begräbnisbrauch ist in der Quelle nur über die Tuchknoten belegt, nicht als Lehre; deshalb neutral als »man erzählt« formuliert. Quelle ist teils unbelegt markiert; nur eine Quelle gelesen.",
+    "fsk": 12,
+    "fsk_grund": "Geist im Leichentuch, gruselig, aber ohne Gewaltdetails.",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": { "de": "Warum kehrt ein Toter laut Erzählung als Pocong zurück?", "en": "Why does a dead person return as a Pocong, according to the story?" },
+        "antworten": {
+          "de": ["Die Knoten des Tuchs wurden am Grab nicht gelöst", "Er wurde bei Neumond begraben", "Er hat ein Versprechen gebrochen"],
+          "en": ["The knots of the shroud were not undone at the grave", "He was buried at new moon", "He broke a promise"]
+        }
+      },
+      {
+        "frage": { "de": "Wie bewegt sich ein Pocong fort?", "en": "How does a Pocong move?" },
+        "antworten": {
+          "de": ["Er hüpft wegen des Fußknotens", "Er schwebt über dem Boden", "Er kriecht auf allen Vieren"],
+          "en": ["It hops because of the knot at its feet", "It floats above the ground", "It crawls on all fours"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Neben dem Bananenbaum am Weg hat jemand weiße Tücher hüpfen sehen.",
+      "en": "Someone saw white cloths hopping near the banana tree by the path."
+    },
+    "gruss": {
+      "de": "Hüpf, hüpf ... kannst du mir die Knoten lösen?",
+      "en": "Hop, hop ... can you undo my knots?"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "nightmarchers-huaka-i-p": {
+    "name": { "de": "Nachtmarschierer (Huaka'i pō)", "en": "Nightmarchers (Huaka'i pō)" },
+    "hintergrund": {
+      "de": "Geisterzug der Ahnen Hawaiis mit Fackeln und Trommeln. Man legt sich respektvoll still auf den Boden.",
+      "en": "Ghostly procession of Hawaiian ancestors with torches and drums. People lie still on the ground, out of respect."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Huaka'i pō (»Nachtzug«) sind in der hawaiischen Überlieferung Geister früherer Krieger. Sie ziehen als Gefolge eines geweihten Anführers oder einer Anführerin durch die Nacht.",
+        "origin_and_history": "Man erzählt, dass sie aus Grabstätten oder aus dem Meer steigen, besonders in Nächten, die den Göttern Kāne, Kū, Lono oder Kanaloa gewidmet sind. Sie ziehen zu Orten alter Schlachten oder heiligen Plätzen. Die Geschichten gehören zur lebendigen Kultur der Hawaiianer; manche Einzelheiten sind heilig, daher bleibt dieser Text allgemein.",
+        "stories_and_traits": "Anzeichen sind Trommeln, Muschelhörner, Gesang, Fackellicht und ein moschusartiger Geruch. Der Zug richtet sich nach dem Anführer: Wer Musik liebte, wird mit Trommeln geehrt, wer Stille liebte, wird still begleitet. Es heißt, man solle sie nicht ansehen, sondern sich still mit dem Gesicht nach unten hinlegen. Erkennt ein Vorfahr einen Nachfahren, kann er rufen »Na'u!« (»Meins!«) und ihn so schützen. Auch Tī-Sträucher ums Haus sollen sie fernhalten.",
+        "today": "Die Geschichten erinnern an Respekt vor Rang, Ahnen und heiligen Orten. Sie kommen auch in Filmen und Serien vor, etwa in »Lilo & Stitch« und im Film »Finding 'Ohana« (2021).",
+        "think_about_it": "Warum zeigt man Respekt vor Orten, die für andere Menschen heilig sind, auch wenn man ihre Geschichte nicht teilt?"
+      },
+      "en": {
+        "summary": "The Huaka'i pō (\"night procession\") are, in Hawaiian tradition, ghosts of past warriors. They march through the night as the escort of a sacred chief.",
+        "origin_and_history": "They are said to rise from burial sites or from the sea, especially on nights dedicated to the gods Kāne, Kū, Lono or Kanaloa. They march to ancient battle sites or sacred places. The stories belong to the living culture of Hawaiians; some details are sacred, so this text stays general.",
+        "stories_and_traits": "Signs are drums, conch shells, chanting, torchlight and a musky smell. The march follows the leader's taste: a leader who loved music is honoured with drums, one who loved quiet is escorted in silence. It is said that you should not look at them but lie still, face down. If an ancestor recognizes a descendant, he can call \"Na'u!\" (\"Mine!\") and protect them. Tī plants around a house are said to keep them away.",
+        "today": "The stories remind people to respect rank, ancestors and sacred places. They also appear in films and series, such as Lilo & Stitch and the film Finding 'Ohana (2021).",
+        "think_about_it": "Why should we respect places that are sacred to other people, even if their story is not ours?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Nightmarchers"],
+    "korrekturen": "Entwurf: »Vorfahre kann eingreifen« stimmt (Ruf »Na'u!«). Ergänzt: Fackeln, Trommeln, Tī-Pflanzen. Gewalt- und Todesdetails (Folgen des Ansehens) bewusst weggelassen. Zugleich gelebte Tradition und teils geheimes Wissen, der Text bleibt allgemein; Quelle ist als belegarm markiert, Rückgriff auf von Hawaiianern verfasste Quellen wäre nötig. Begegnung geändert: duel -> riddle, weil es Ahnengeister einer heute gelebten Kultur sind, die man nicht bekämpft.",
+    "fsk": 12,
+    "fsk_grund": "Geisterzug in der Nacht, ernster Tonfall, ohne Gewaltdetails.",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Wie verhält man sich laut Überlieferung, wenn der Geisterzug naht?", "en": "How should you behave when the procession approaches, according to tradition?" },
+        "antworten": {
+          "de": ["Still mit dem Gesicht nach unten hinlegen", "Laut singen und tanzen", "Schnell zum Meer rennen"],
+          "en": ["Lie still, face down", "Sing and dance loudly", "Run quickly to the sea"]
+        }
+      },
+      {
+        "frage": { "de": "Was ruft ein Vorfahr, um einen Nachfahren zu schützen?", "en": "What does an ancestor call out to protect a descendant?" },
+        "antworten": {
+          "de": ["»Na'u!« (Meins!)", "»Aloha!«", "»Kapu!«"],
+          "en": ["\"Na'u!\" (Mine!)", "\"Aloha!\"", "\"Kapu!\""]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Auf dem alten Pfad zum Strand hört man in manchen Nächten ferne Trommeln, doch niemand ist zu sehen.",
+      "en": "On the old path to the beach, some nights you hear distant drums, but nobody is there."
+    },
+    "gruss": {
+      "de": "Wir ziehen unseres Weges. Wer ehrfürchtig ist, hat nichts zu fürchten.",
+      "en": "We follow our path. Those who show respect have nothing to fear."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Je mehr du davon nimmst, desto mehr lässt du hinter dir zurück. Was ist es?",
+        "en": "The more of them you take, the more you leave behind you. What are they?"
+      },
+      "antworten": {
+        "de": ["Schritte", "Fackeln", "Muscheln"],
+        "en": ["Steps", "Torches", "Shells"]
+      },
+      "geloest": { "de": "Gut gedacht, wer geht, hinterlässt seine Spuren. Zieh in Frieden.", "en": "Well thought: whoever walks leaves traces. Go in peace." },
+      "falsch": { "de": "Nein. Denk an unseren Marsch und an das, was bleibt.", "en": "No. Think of our march and of what remains." }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "umkhovu": {
+    "name": { "de": "Umkhovu", "en": "Umkhovu" },
+    "hintergrund": {
+      "de": "Wesen aus dem Glauben der Zulu: ein Mensch, den ein Zauberer in seine Gewalt gebracht hat und für sich arbeiten lässt.",
+      "en": "Being from Zulu belief: a person brought under a sorcerer's power and made to serve him."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Umkhovu ist ein Wesen aus dem Volksglauben im südlichen Afrika, vor allem bei den Zulu. Man erzählt von einem Menschen, der von einem Zauberer beherrscht wird und ihm dienen muss.",
+        "origin_and_history": "Der Glaube gehört zum Glauben an Zauberei (Zulu: umthakathi, Zauberer). Gesicherte schriftliche Quellen dazu sind selten, vieles wird mündlich weitergegeben und unterscheidet sich von Ort zu Ort. Einige Berichte erwähnen, dass es Bräuche gibt, solche Menschen wieder in die Gemeinschaft aufzunehmen.",
+        "stories_and_traits": "Der Umkhovu hat keinen eigenen Willen und führt Aufträge seines Herrn aus. Er gilt als stark, aber nicht klug. Wegen solcher Geschichten gelten Gräber und Trauerbräuche als etwas, das man nicht stören darf.",
+        "today": "In Südafrika spricht man noch heute manchmal über solche Gestalten, auch in Zeitungen und Büchern über Zauberglauben. Mit den Zombies aus Filmen hat er nur entfernt zu tun.",
+        "think_about_it": "Warum erzählen Menschen Geschichten über jemanden, der keinen eigenen Willen mehr hat?"
+      },
+      "en": {
+        "summary": "The Umkhovu is a being from folk belief in southern Africa, especially among the Zulu. The stories tell of a person controlled by a sorcerer who must serve him.",
+        "origin_and_history": "The belief belongs to the wider belief in sorcery (Zulu: umthakathi, a sorcerer). Reliable written sources are rare; much is passed on by word of mouth and differs from place to place. Some reports mention customs for welcoming such people back into their community.",
+        "stories_and_traits": "The Umkhovu has no will of its own and carries out its master's orders. It is described as strong but not clever. Because of such stories, graves and mourning customs are seen as something one must not disturb.",
+        "today": "In South Africa people still sometimes talk about such figures, also in newspapers and books on witchcraft belief. It has only a distant link to the zombies of films.",
+        "think_about_it": "Why do people tell stories about someone who no longer has a will of their own?"
+      }
+    },
+    "quellen": [],
+    "korrekturen": "Keine verlässliche Seite gefunden (die englische Wikipedia-Seite existiert nicht; Websuche ergab nur einen Zeitungsbericht, nicht gelesen). Entwurf »Leiche, die ein Zauberer zurückholt« ist unbelegt; Berichte sprechen eher von einem gefangenen, beherrschten Menschen (»neo-zombie«). Deshalb vorsichtig formuliert, Wiki-Text bewusst allgemein und mit »man erzählt«. Unklar bleibt die genaue traditionelle Beschreibung; Zulu-Quellen (Ethnologie) wären nötig. Zweite Quellensuche: en.wikipedia »Zulu traditional religion« und »Witchcraft in South Africa« gelesen, beide erwähnen Umkhovu nicht; zwei PDFs aus der Suche waren nicht lesbar; deshalb weiter quellen: []. Begegnung geändert: duel -> riddle, weil der Umkhovu ein vom Zauberer beherrschter Mensch aus dem heute gelebten Glauben der Zulu ist, also ein Opfer, kein Gegner.",
+    "fsk": 12,
+    "fsk_grund": "Gruselig durch den Zauberer-Glauben, ohne Gewaltdetails.",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Was hat der Umkhovu laut Erzählung nicht?", "en": "What does the Umkhovu not have, according to the stories?" },
+        "antworten": {
+          "de": ["Einen eigenen Willen", "Einen Namen", "Eine Stimme"],
+          "en": ["A will of its own", "A name", "A voice"]
+        }
+      },
+      {
+        "frage": { "de": "Wie heißt »Zauberer« auf Zulu in diesem Text?", "en": "What is the Zulu word for \"sorcerer\" in this text?" },
+        "antworten": {
+          "de": ["umthakathi", "inyanga", "sangoma"],
+          "en": ["umthakathi", "inyanga", "sangoma"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Am Dorfrand soll jemand mit leerem Blick Aufträge für einen fremden Herrn erledigen.",
+      "en": "At the edge of the village, someone with an empty gaze is said to run errands for a stranger."
+    },
+    "gruss": {
+      "de": "Mein Herr hat gesagt, ich soll dich aufhalten.",
+      "en": "My master told me to stop you."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich folge dir auf Schritt und Tritt, aber wenn es dunkel wird, bin ich fort. Was bin ich?",
+        "en": "I follow you wherever you go, but when it gets dark, I am gone. What am I?"
+      },
+      "antworten": {
+        "de": ["Dein Schatten", "Dein Echo", "Dein Hund"],
+        "en": ["Your shadow", "Your echo", "Your dog"]
+      },
+      "geloest": { "de": "Ja ... der Schatten. Danke, dass du dir Zeit für mich genommen hast. Geh in Frieden.", "en": "Yes ... the shadow. Thank you for taking time for me. Go in peace." },
+      "falsch": { "de": "Nein ... Ich kann nicht klar denken. Versuch es ruhig noch einmal.", "en": "No ... I cannot think clearly. Please try again." }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "ghoul": {
+    "name": { "de": "Ghul (Ghoul)", "en": "Ghoul (Ghul)" },
+    "hintergrund": {
+      "de": "Gestaltwandler der arabischen Wüste, der Reisende vom Weg lockt. Das Friedhofsbild kam erst durch europäische Übersetzungen.",
+      "en": "Shape-shifter of the Arabian desert that lures travellers off their path. The graveyard image came from European translations."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Ghul ist ein Gestaltwandler der arabischen Überlieferung, der an einsamen Orten und Friedhöfen lauert. Er gehört zu den dschinnartigen Wesen.",
+        "origin_and_history": "Der Ghul ist älter als der Islam. Das arabische Wort ghūl hängt mit einem Wort für »ergreifen« zusammen. In den Hadithen kommt er vor, im Koran nicht; manche muslimische Gelehrte bestritten, dass es ihn gibt. Ins Englische kam das Wort 1786 durch den Roman »Vathek«.",
+        "stories_and_traits": "Meist wird er als weiblicher Gestaltwandler erzählt, der sich als verirrte Verwandte oder alte Frau ausgibt, um Reisende in die Wüste oder ins Haus zu locken. Er soll sich auch an Toten zu schaffen machen. Frauen der Familie sollen die Verkleidung durchschauen und warnen. Wer den Gebetsruf spricht, kann entkommen.",
+        "today": "Antoine Gallands französische Übersetzung von »Tausendundeine Nacht« brachte den Friedhofs-Ghul nach Europa. Edgar Allan Poe und H. P. Lovecraft machten ihn zum Gruselwesen. Heute begegnet man Ghulen in Horrorgeschichten und Spielen.",
+        "think_about_it": "Vor welchen echten Gefahren einer Wüstenreise könnte so eine Geschichte warnen?"
+      },
+      "en": {
+        "summary": "The ghoul is a shape-shifter of Arabian tradition that lurks in lonely places and graveyards. It belongs to the jinn-like beings.",
+        "origin_and_history": "The ghoul is older than Islam. The Arabic word ghūl is linked to a word meaning \"to seize\". It appears in the hadith but not in the Quran, and some Muslim scholars denied that it exists. English took the word from the 1786 novel Vathek.",
+        "stories_and_traits": "It is mostly told as a female shape-shifter who poses as a lost relative or an old woman to lure travellers into the desert or into her home. It is also said to meddle with the dead. Women of the family are said to see through the disguise and warn. Reciting the call to prayer can help a traveller escape.",
+        "today": "Antoine Galland's French translation of One Thousand and One Nights brought the graveyard ghoul to Europe. Edgar Allan Poe and H. P. Lovecraft made it a horror creature. Today ghouls appear in horror stories and games.",
+        "think_about_it": "Which real dangers of desert travel could such a story warn about?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Ghoul"],
+    "korrekturen": "Entwurf: »frisst die Toten« ist belegt, aber im Text nur angedeutet (altersgerecht). »Hund der Toten« o. ä. nicht verwendet. Ergänzt: eher weiblich erzählt, Verkleidung als Verwandte, Hadith statt Koran. Das Wort kam 1786 durch »Vathek« ins Englische (Quelle), nicht durch Galland. Begegnung geändert: duel -> riddle, weil der Ghul in den Hadithen einer heute gelebten Religion vorkommt. FSK von 16 auf 12 gesenkt, weil das Fressen der Toten nur knapp erwähnt wird.",
+    "fsk": 12,
+    "fsk_grund": "Gruselwesen der Wüste und Friedhöfe; der Text deutet nur an, ohne Details.",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Wie gibt sich ein Ghul in den Geschichten oft aus?", "en": "How does a ghoul often disguise itself in the stories?" },
+        "antworten": {
+          "de": ["Als verirrte Verwandte oder alte Frau", "Als Händler mit Kamel", "Als Soldat der Wache"],
+          "en": ["As a lost relative or an old woman", "As a merchant with a camel", "As a guard soldier"]
+        }
+      },
+      {
+        "frage": { "de": "Wer brachte den Friedhofs-Ghul nach Europa?", "en": "Who brought the graveyard ghoul to Europe?" },
+        "antworten": {
+          "de": ["Antoine Galland mit seiner Übersetzung von »Tausendundeine Nacht«", "Marco Polo", "Die Brüder Grimm"],
+          "en": ["Antoine Galland with his translation of One Thousand and One Nights", "Marco Polo", "The Brothers Grimm"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Ein Karawanenführer erzählt von einer alten Frau, die in der Wüste so freundlich nach dem Weg fragte, dass ihm später mulmig wurde.",
+      "en": "A caravan guide tells of an old woman in the desert who asked for the way so kindly that he felt uneasy afterwards."
+    },
+    "gruss": {
+      "de": "Du siehst müde aus, Reisender. Komm, ruh dich aus, mein Haus ist nah.",
+      "en": "You look tired, traveller. Come and rest, my house is near."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe Städte ohne Häuser, Berge ohne Bäume und Wasser ohne Fische. Was bin ich?",
+        "en": "I have cities without houses, mountains without trees and water without fish. What am I?"
+      },
+      "antworten": {
+        "de": ["Eine Landkarte", "Ein Traum", "Eine Oase"],
+        "en": ["A map", "A dream", "An oasis"]
+      },
+      "geloest": { "de": "Klug! Wer eine Karte lesen kann, verirrt sich nicht so leicht. Geh deines Weges.", "en": "Clever! Whoever can read a map does not get lost so easily. Go on your way." },
+      "falsch": { "de": "Falsch. Aber du bist noch jung, bleib doch ein bisschen bei mir ...", "en": "Wrong. But you are still young, stay with me a little ..." }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "apep-apophis": {
+    "name": { "de": "Apep (Apophis)", "en": "Apep (Apophis)" },
+    "hintergrund": {
+      "de": "Riesenschlange des Chaos im alten Ägypten. Jede Nacht greift sie das Sonnenboot des Gottes Ra an.",
+      "en": "Giant serpent of chaos in ancient Egypt. Each night it attacks the sun boat of the god Ra."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Apep (griechisch Apophis) war im alten Ägypten eine Gottheit des Chaos, der Dunkelheit und des Feuers. Man zeigte sie meist als riesige Schlange und nannte sie »Feind des Ra«.",
+        "origin_and_history": "Apep stand gegen das Licht und gegen Ma'at, die Ordnung und Wahrheit. Man dachte, er lauere in der Unterwelt auf das Sonnenboot, das jede Nacht fährt. Der Name hat drei Formen: Apep (ägyptisch), Apophis (griechisch) und Aphoph (koptisch).",
+        "stories_and_traits": "In manchen Erzählungen besiegt Ra ihn als Katze, in anderen spießt ihn der Gott Seth auf. Jede Nacht muss die Ordnung neu siegen. Priester sollten Ras Sieg durch Gebete und Rituale sichern, zum Beispiel mit einem Ritual, bei dem man ein Abbild der Schlange verbrannte.",
+        "today": "Niemand verehrt Apep heute. Nach ihm wurde der Asteroid (99942) Apophis benannt, und er kommt in Romanen und Spielen vor.",
+        "think_about_it": "Warum glaubten die Ägypter, dass die Ordnung jeden Tag neu erkämpft werden muss?"
+      },
+      "en": {
+        "summary": "Apep (Greek: Apophis) was an ancient Egyptian deity of chaos, darkness and fire. He was usually shown as a giant serpent and called the \"Enemy of Ra\".",
+        "origin_and_history": "Apep opposed light and Ma'at, the principle of order and truth. It was believed he lay in wait in the underworld for the sun boat that sails every night. The name has three forms: Apep (Egyptian), Apophis (Greek) and Aphoph (Coptic).",
+        "stories_and_traits": "In some tellings Ra defeats him in the form of a cat, in others the god Set spears him. Every night order has to win again. Priests were meant to secure Ra's victory with prayers and rituals, for example one in which an image of the serpent was burned.",
+        "today": "Nobody worships Apep today. The asteroid (99942) Apophis is named after him, and he appears in novels and games.",
+        "think_about_it": "Why did the Egyptians believe that order has to be won anew every day?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Apep"],
+    "korrekturen": "Entwurf stimmt im Kern. Ergänzt: Katze und Seth, Ritual mit Abbild; Verstümmeln der Wachsfiguren weggelassen (altersgerecht). Kein Wechsel der Begegnung: die altägyptische Religion wird nicht mehr gelebt.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "legendary_duel",
+    "quiz": [
+      {
+        "frage": { "de": "Was greift Apep jede Nacht an?", "en": "What does Apep attack every night?" },
+        "antworten": {
+          "de": ["Das Sonnenboot des Ra", "Den Nil", "Die Pyramiden"],
+          "en": ["Ra's sun boat", "The Nile", "The pyramids"]
+        }
+      },
+      {
+        "frage": { "de": "Wofür stand die Göttin Ma'at, gegen die Apep sich stellte?", "en": "What did Ma'at, whom Apep opposed, stand for?" },
+        "antworten": {
+          "de": ["Ordnung und Wahrheit", "Krieg und Jagd", "Wasser und Fruchtbarkeit"],
+          "en": ["Order and truth", "War and hunting", "Water and fertility"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Tief unten, wo die Sonne nachts hindurchfährt, soll etwas Riesiges zischen und warten.",
+      "en": "Deep below, where the sun passes through at night, something huge is said to hiss and wait."
+    },
+    "gruss": {
+      "de": "Ich bin die Dunkelheit. Du kommst, um mich aufzuhalten?",
+      "en": "I am the darkness. You come to stop me?"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "cadejo": {
+    "name": { "de": "Cadejo", "en": "Cadejo" },
+    "hintergrund": {
+      "de": "Geisterhund Mittelamerikas mit glühenden Augen: der weiße beschützt Reisende bei Nacht, der schwarze bedroht sie.",
+      "en": "Spectral dog of Central America with glowing eyes: the white one protects night travellers, the black one threatens them."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Cadejo ist ein Geisterhund aus Mittelamerika. Der weiße beschützt Reisende, der schwarze gilt als gefährlich.",
+        "origin_and_history": "Das Wort ist spanisch, die Wurzeln liegen aber vor allem in der Maya-Überlieferung und im Glauben der Nahua. Die Geschichten gibt es in Guatemala, El Salvador, Honduras, Nicaragua, Costa Rica und Panama sowie in Teilen Mexikos. In Costa Rica und Panama ist der Cadejo nur ein schwarzer Hund, der meist harmlos ist.",
+        "stories_and_traits": "Er ist ein großer, zotteliger Hund mit glühenden Augen, rot, wenn er feindlich ist, blau, wenn er ruhig ist. Manchmal hat er Ziegenhufe und schleppt klirrende Ketten. In Guatemala und El Salvador bewacht der weiße Cadejo Betrunkene vor Räubern. In Honduras sollen bestimmte Sprüche den schwarzen vertreiben.",
+        "today": "Der Cadejo taucht in Büchern mittelamerikanischer Schriftsteller wie Miguel Ángel Asturias auf und in Gemälden. Er gleicht dem Gedanken eines Schutzengels.",
+        "think_about_it": "Was sagt es über Nachtwege, dass es in den Geschichten sowohl einen Beschützer als auch einen Bedroher gibt?"
+      },
+      "en": {
+        "summary": "The Cadejo is a spectral dog from Central America. The white one protects travellers, the black one is considered dangerous.",
+        "origin_and_history": "The word is Spanish, but the roots lie mainly in Maya tradition and Nahua belief. The stories exist in Guatemala, El Salvador, Honduras, Nicaragua, Costa Rica and Panama, and in parts of Mexico. In Costa Rica and Panama the Cadejo is just one black dog that is mostly harmless.",
+        "stories_and_traits": "It is a large, shaggy dog with glowing eyes, red when hostile and blue when calm. Sometimes it has goat hooves and drags clanking chains. In Guatemala and El Salvador the white Cadejo guards drunk people from robbers. In Honduras certain phrases are said to drive the black one away.",
+        "today": "The Cadejo appears in books by Central American writers such as Miguel Ángel Asturias and in paintings. It resembles the idea of a guardian angel.",
+        "think_about_it": "What does it say about night roads that the stories have both a protector and a menace?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Cadejo"],
+    "korrekturen": "Entwurf stimmt im Kern. Korrigiert/ergänzt: In Costa Rica und Panama nur ein meist harmloser schwarzer Hund; Ketten, Hufe, Augenfarben belegt. Die Verbindung zum Teufel beim schwarzen Cadejo ist belegt, hier weggelassen. Nur eine Quelle gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": { "de": "Wen beschützt der weiße Cadejo in Guatemala und El Salvador?", "en": "Whom does the white Cadejo guard in Guatemala and El Salvador?" },
+        "antworten": {
+          "de": ["Betrunkene vor Räubern", "Kinder vor Gewittern", "Fischer auf dem Meer"],
+          "en": ["Drunk people from robbers", "Children from storms", "Fishermen at sea"]
+        }
+      },
+      {
+        "frage": { "de": "Welche Farbe haben die Augen des Cadejo, wenn er ruhig ist?", "en": "What colour are the Cadejo's eyes when it is calm?" },
+        "antworten": {
+          "de": ["Blau", "Rot", "Grün"],
+          "en": ["Blue", "Red", "Green"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Wer nachts allein heimgeht, hat manchmal einen großen Hund mit blauen Augen neben sich, und niemand weiß, wem er gehört.",
+      "en": "Whoever walks home alone at night sometimes has a big dog with blue eyes beside them, and nobody knows whose it is."
+    },
+    "gruss": {
+      "de": "*leises Knurren* Die Straße ist lang und dunkel. Wohin gehst du?",
+      "en": "*soft growl* The road is long and dark. Where are you going?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe vier Beine, aber keinen Tisch. Ich bewache dein Haus, aber nur nachts sehe ich meinen Weg gut. Was bin ich?",
+        "en": "I have four legs but no table. I guard your house, and I see my way best at night. What am I?"
+      },
+      "antworten": {
+        "de": ["Ein Hund", "Ein Stuhl", "Eine Katze"],
+        "en": ["A dog", "A chair", "A cat"]
+      },
+      "geloest": { "de": "*wedelt* Richtig. Du bist ein guter Gefährte. Komm, ich begleite dich.", "en": "*wags tail* Right. You are a good companion. Come, I will walk with you." },
+      "falsch": { "de": "*knurrt* Nein. Denk noch mal nach, die Nacht ist lang.", "en": "*growls* No. Think again, the night is long." }
+    },
+    "hilfe": {
+      "gegenstand": "laterne",
+      "bitte": { "de": "Die Wege sind dunkel. Hast du eine Laterne, damit ich Wanderer besser sehe, die Schutz brauchen?", "en": "The roads are dark. Do you have a lantern so I can see travellers who need protection?" },
+      "dank": { "de": "Danke! Mit dem Licht finde ich die Verirrten leichter. Geh sicher.", "en": "Thank you! With this light I find the lost ones more easily. Travel safely." }
+    },
+    "gespraech": null
+  },
+  "chonch-n": {
+    "name": { "de": "Chonchón", "en": "Chonchón" },
+    "hintergrund": {
+      "de": "Fliegender Kopf aus der Mapuche-Überlieferung, dessen große Ohren Flügel sind. Sein Ruf »tue-tue« gilt als Unglückszeichen.",
+      "en": "Flying head from Mapuche tradition whose big ears are wings. Its cry \"tue-tue\" is an omen of bad news."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Chonchón (auch Tue-Tué) ist ein fliegender Kopf aus dem Glauben der Mapuche in Chile und Argentinien. Man erzählt, er fliege nachts mit seinen großen Ohren als Flügeln.",
+        "origin_and_history": "In Mapuche-Erzählungen entsteht er, wenn ein Mensch einen Pakt mit einem Zauberer (brujo) schließt. Nachts löst sich der Kopf und bekommt Flügel. Manche Berichte sagen, ein mächtiger kalku (Zauberer) könne sich selbst verwandeln. Das Wissen über den Chonchón gehört zur lebendigen Kultur der Mapuche.",
+        "stories_and_traits": "Der Chonchón hat einen Menschenkopf mit Federn und Krallen und fliegt in mondlosen Nächten. Nur Zauberer und Menschen, die Zauberkraft suchen, sollen ihn sehen können. Sein Ruf »tue-tue-tue« gilt als Vorzeichen, oft von einem Todesfall in der Familie.",
+        "today": "Die Geschichte ist bis heute in Chile bekannt und wird als Gruselgeschichte erzählt. Die Quellen dazu sind dünn, daher sind viele Einzelheiten unsicher.",
+        "think_about_it": "Warum erzählen sich Menschen vor allem nachts, wenn es dunkel ist, Geschichten über unheimliche Rufe?"
+      },
+      "en": {
+        "summary": "The Chonchón (also Tue-Tué) is a flying head from Mapuche belief in Chile and Argentina. It is said to fly at night, using its big ears as wings.",
+        "origin_and_history": "In Mapuche stories it arises when a person makes a pact with a sorcerer (brujo). At night the head detaches and grows wings. Some accounts say a powerful kalku (sorcerer) can transform himself. Knowledge about the Chonchón belongs to living Mapuche culture.",
+        "stories_and_traits": "The Chonchón has a human head with feathers and talons and flies on moonless nights. Only sorcerers and people seeking magical power are said to be able to see it. Its cry \"tue-tue-tue\" is an omen, often of a death in the family.",
+        "today": "The story is still known in Chile and told as a spooky tale. The sources are thin, so many details are uncertain.",
+        "think_about_it": "Why do people tell stories about eerie cries especially at night, when it is dark?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Chonchon"],
+    "korrekturen": "Entwurf: »Kopf eines Zauberers« stimmt nur teilweise: Entstehung durch Pakt oder Verwandlung eines kalku. Ergänzt: Federn, Krallen, nur für Zauberer sichtbar, Ruf als Todesbote. Blutsaugen weggelassen (altersgerecht). Die Quelle (eine einzige, mit Belegproblemen) ist dünn; Mapuche-Quellen wären nötig. Begegnung geändert: duel -> riddle, weil es um ein Wesen im Glauben eines lebenden indigenen Volkes geht.",
+    "fsk": 12,
+    "fsk_grund": "Fliegender Kopf und Todesvorzeichen, gruselig, ohne Gewaltdetails.",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Was dienen dem Chonchón als Flügel?", "en": "What serve the Chonchón as wings?" },
+        "antworten": {
+          "de": ["Seine großen Ohren", "Seine langen Haare", "Zwei Fledermäuse"],
+          "en": ["Its big ears", "Its long hair", "Two bats"]
+        }
+      },
+      {
+        "frage": { "de": "Wann fliegt der Chonchón laut der Quelle?", "en": "When does the Chonchón fly, according to the source?" },
+        "antworten": {
+          "de": ["In mondlosen Nächten", "Bei Vollmond", "Bei Sonnenaufgang"],
+          "en": ["On moonless nights", "At full moon", "At sunrise"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "In mondlosen Nächten ruft draußen etwas »tue, tue, tue«, und die Großmutter schließt schnell die Fensterläden.",
+      "en": "On moonless nights something outside calls \"tue, tue, tue\", and grandmother quickly closes the shutters."
+    },
+    "gruss": {
+      "de": "Tue-tue-tue! Wer läuft da so spät noch durch die Nacht?",
+      "en": "Tue-tue-tue! Who is walking through the night so late?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich fliege ohne Flügel und weine ohne Augen. Was bin ich?",
+        "en": "I fly without wings and cry without eyes. What am I?"
+      },
+      "antworten": {
+        "de": ["Eine Wolke", "Ein Schatten", "Der Wind"],
+        "en": ["A cloud", "A shadow", "The wind"]
+      },
+      "geloest": { "de": "Tue-tue! Die Wolke, genau. Du bist schlau. Flieg heil nach Hause.", "en": "Tue-tue! The cloud, exactly. You are clever. Get home safely." },
+      "falsch": { "de": "Tue-tue-tue! Nein. Denk an den Himmel, nicht an die Erde.", "en": "Tue-tue-tue! No. Think of the sky, not the ground." }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "mula-sem-cabe-a": {
+    "name": { "de": "Mula sem cabeça (Kopflose Maultierin)", "en": "Mula sem cabeça (Headless Mule)" },
+    "hintergrund": {
+      "de": "Brasilianische Legende: eine Frau, die für eine schwere Sünde verflucht wurde und nachts als kopfloses Maultier mit Feuerodem galoppiert.",
+      "en": "Brazilian legend: a woman cursed for a grave sin who gallops at night as a headless, fire-breathing mule."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Mula sem cabeça ist eine Gestalt der brasilianischen Volkssagen. Eine verfluchte Frau verwandelt sich in ein kopfloses, feuerschnaubendes Maultier.",
+        "origin_and_history": "Der Name ist in den 1940er-Jahren belegt. Die Sage soll aus dem Mittelalter stammen und in der Kolonialzeit nach Brasilien gekommen sein. Sie ist vor allem in Goiás, Minas Gerais, São Paulo, Paraná und Mato Grosso bekannt. Ähnliche Sagen gibt es in spanischsprachigen Ländern.",
+        "stories_and_traits": "Es heißt, eine Frau werde für eine schwere Sünde verflucht, oft als verbotene Liebe zu einem Priester erzählt. An einer Wegkreuzung verwandelt sie sich und muss jede Nacht durch sieben Gemeinden galoppieren. Man hört Hufeisen klappern und lautes Wiehern. Der Fluch lässt sich lösen, wenn jemand ihr den Zaum abnimmt.",
+        "today": "Die Sage wurde früher auch als Mahnung erzählt, und sie zeigt, wie streng die Gesellschaft damals mit Frauen umging. Wer ihr begegnet, soll sich still mit dem Gesicht nach unten hinlegen, heißt es.",
+        "think_about_it": "Warum wurde die Strafe in der Geschichte so streng, und wer erzählt so eine Geschichte warum?"
+      },
+      "en": {
+        "summary": "The Mula sem cabeça is a figure from Brazilian folk legend. A cursed woman turns into a headless, fire-breathing mule.",
+        "origin_and_history": "The name is recorded in the 1940s. The legend is believed to come from the Middle Ages and to have reached Brazil in the colonial era. It is best known in Goiás, Minas Gerais, São Paulo, Paraná and Mato Grosso. Similar legends exist in Spanish-speaking countries.",
+        "stories_and_traits": "A woman is said to be cursed for a grave sin, often told as a forbidden love for a priest. At a crossroads she transforms and must gallop through seven parishes every night. You can hear her horseshoes clatter and loud neighing. The curse can be lifted if someone removes her bridle.",
+        "today": "The legend was also told as a warning, and it shows how strictly society treated women back then. If you meet her, it is said you should lie still, face down.",
+        "think_about_it": "Why is the punishment in the story so harsh, and who tells such a story, and why?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Mula_sem_cabe%C3%A7a"],
+    "korrekturen": "Entwurf: »Affäre mit einem Priester« ist belegt (»oft«), hier weicher als »verbotene Liebe« formuliert, damit nichts Sexuelles im Text steht. Ergänzt: Kreuzung, sieben Gemeinden, Zaum löst den Fluch. Nur eine Quelle gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": { "de": "Durch wie viele Gemeinden muss die Mula sem cabeça jede Nacht galoppieren?", "en": "Through how many parishes must the Mula sem cabeça gallop every night?" },
+        "antworten": {
+          "de": ["Sieben", "Drei", "Zwölf"],
+          "en": ["Seven", "Three", "Twelve"]
+        }
+      },
+      {
+        "frage": { "de": "Wie lässt sich der Fluch lösen?", "en": "How can the curse be lifted?" },
+        "antworten": {
+          "de": ["Man nimmt ihr den Zaum ab", "Man läutet die Kirchenglocke", "Man sät Salz auf den Weg"],
+          "en": ["By removing her bridle", "By ringing the church bell", "By sowing salt on the path"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "An der Wegkreuzung hört man nachts lautes Hufeklappern, aber nirgends ein Pferd.",
+      "en": "At the crossroads at night you hear loud hoofbeats, but there is no horse anywhere."
+    },
+    "gruss": {
+      "de": "*Wiehern und Funkenflug* Aus dem Weg, Wanderer!",
+      "en": "*neighing and a shower of sparks* Out of my way, wanderer!"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "el-silb-n": {
+    "name": { "de": "El Silbón (Der Pfeifer)", "en": "El Silbón (The Whistler)" },
+    "hintergrund": {
+      "de": "Pfeifender Geist der Llanos in Venezuela und Kolumbien, der einen Sack voller Knochen trägt. Sein Pfiff gilt als Vorzeichen.",
+      "en": "Whistling ghost of the Llanos in Venezuela and Colombia, carrying a sack of bones. His whistle is an omen."
+    },
+    "wiki": {
+      "de": {
+        "summary": "El Silbón (»der Pfeifer«) ist eine Sagengestalt aus den Llanos in Venezuela und Kolumbien. Er gilt als verlorene Seele, die ruhelos umherzieht.",
+        "origin_and_history": "Die Sage entstand wohl in der Mitte des 19. Jahrhunderts und gehört zur Volkskultur der Llaneros. Sie wurde als Lehre erzählt: Man soll Eltern und Familie achten. Besonders bekannt ist sie im Bundesstaat Portuguesa.",
+        "stories_and_traits": "Es heißt, ein verwöhnter junger Mann habe seinem Vater etwas Schlimmes angetan und sei vom Großvater verflucht worden. Seitdem trägt er die Knochen seines Vaters im Sack und wandert für immer. Sein Pfiff ist ein Vorzeichen: Pfeift er nah, ist keine Gefahr, pfeift er fern, ist er in der Nähe. Als Schutz sollen ein bellender Hund, eine Chilischote oder eine Peitsche helfen.",
+        "today": "Man erzählt, er suche vor allem Trinker und Herumtreiber heim und sei bei feuchtem, regnerischem Wetter am aktivsten. Im Freizeitpark »La Venezuela de Antier« steht eine Figur von ihm.",
+        "think_about_it": "Warum sind Sagen wie diese in ländlichen Gegenden oft Mahnungen, wie man miteinander umgehen soll?"
+      },
+      "en": {
+        "summary": "El Silbón (\"the Whistler\") is a legendary figure from the Llanos of Venezuela and Colombia. He is seen as a lost soul who wanders restlessly.",
+        "origin_and_history": "The legend probably arose in the mid-19th century and belongs to the folk culture of the Llaneros. It was told as a lesson: you should respect parents and family. It is especially well known in Portuguesa state.",
+        "stories_and_traits": "It is said that a spoiled young man did something terrible to his father and was cursed by his grandfather. Since then he carries his father's bones in a sack and wanders forever. His whistle is an omen: if it sounds close, there is no danger, if it sounds distant, he is near. A barking dog, a chilli pepper or a whip are said to protect you.",
+        "today": "He is said to haunt mostly drunkards and wanderers and to be most active on damp, rainy days. There is a figure of him in the theme park La Venezuela de Antier.",
+        "think_about_it": "Why are legends like this often warnings about how people should treat one another in rural areas?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/El_Silb%C3%B3n"],
+    "korrekturen": "Entwurf: »Sohn, der den Vater tötete« stimmt nur sinngemäß; die Quelle spricht von einer Gewalttat gegen den Vater, im Text bewusst nicht ausgeführt (altersgerecht). Der Pfiff-Aberglaube (nah = ungefährlich, fern = nahe) ergänzt. Nur eine Quelle gelesen.",
+    "fsk": 12,
+    "fsk_grund": "Sagengestalt mit Schuld und Knochensack, gruselig, aber ohne Gewaltdetails.",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": { "de": "Was bedeutet es, wenn man den Pfiff von El Silbón weit entfernt hört?", "en": "What does it mean if you hear El Silbón's whistle far away?" },
+        "antworten": {
+          "de": ["Er ist in der Nähe", "Er geht fort", "Es gibt Regen"],
+          "en": ["He is nearby", "He is leaving", "It will rain"]
+        }
+      },
+      {
+        "frage": { "de": "Was trägt El Silbón bei sich?", "en": "What does El Silbón carry?" },
+        "antworten": {
+          "de": ["Einen Sack mit den Knochen seines Vaters", "Eine Laterne", "Ein Bündel Peitschen"],
+          "en": ["A sack with his father's bones", "A lantern", "A bundle of whips"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Bei Regen pfeift jemand in der Ferne eine einzelne Melodie, und die Hunde fangen an zu bellen.",
+      "en": "When it rains, someone whistles a single tune in the distance, and the dogs begin to bark."
+    },
+    "gruss": {
+      "de": "*pfeift leise* Hörst du es? Es kommt näher ...",
+      "en": "*whistles softly* Do you hear it? It is coming closer ..."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "duppy": {
+    "name": { "de": "Duppy", "en": "Duppy" },
+    "hintergrund": {
+      "de": "Totengeist aus Jamaika und der Karibik: manche warnen vor Gefahr, manche sind liebe Verwandte. Viele Arten, viele Namen.",
+      "en": "Spirit of the dead from Jamaica and the Caribbean: some bring harm, some are dear relatives. Many types, many names."
+    },
+    "wiki": {
+      "de": {
+        "summary": "»Duppy« ist ein Wort aus Westafrika für Geist oder Totengeist und wird auf Jamaika, den Bahamas und Barbados benutzt. Auf den Kleinen Antillen sagt man oft »Jumbie«.",
+        "origin_and_history": "Das Wort stammt wohl aus der Ga-Sprache in Ghana, vielleicht auch vom Akan-Tag Dapaa, an dem die Ahnengeister heimkehren sollen. Im Obeah-Glauben bleibt die irdische Seele drei Tage beim Körper und kann als Duppy erscheinen. Auf Jamaika gibt es die Tradition der »neun Nächte« nach einem Todesfall.",
+        "stories_and_traits": "Ein Duppy ist eine ruhelose Seele, die in der vertrauten Umgebung umgeht. Gute Duppys sind oft verstorbene Verwandte, die im Traum Rat geben. Schlechte können schaden, besonders nachts. Zum Verjagen sollen Salz essen oder Kleidung auf links tragen helfen.",
+        "today": "Viele Jamaikaner erzählen, sie hätten schon einen Duppy gesehen. Zu den Duppy-Arten zählen auch das Rolling Calf, das dreibeinige Pferd und »Ol' Hige«.",
+        "think_about_it": "Was zeigt die Tradition der »neun Nächte« darüber, wie Menschen mit Abschied und Trauer umgehen?"
+      },
+      "en": {
+        "summary": "\"Duppy\" is a word of West African origin for a ghost or spirit of the dead, used in Jamaica, the Bahamas and Barbados. In the Lesser Antilles people often say \"jumbie\".",
+        "origin_and_history": "The word probably comes from the Ga language in Ghana, perhaps also from the Akan day Dapaa, when ancestral spirits are believed to return home. In Obeah belief the earthly soul stays with the body for three days and can appear as a duppy. Jamaica has the tradition of \"nine nights\" after a death.",
+        "stories_and_traits": "A duppy is a restless soul that roams its familiar surroundings. Good duppies are often dead relatives who give advice in dreams. Bad ones can cause harm, especially at night. Eating salt or wearing clothes inside out are said to chase one away.",
+        "today": "Many Jamaicans say they have seen a duppy. Kinds of duppy include the Rolling Calf, the three-footed horse and Ol' Hige.",
+        "think_about_it": "What does the tradition of \"nine nights\" show about how people deal with farewell and grief?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Duppy", "https://jamaicaobserver.com/2012/08/05/glimpses-of-jamaican-folklore"],
+    "korrekturen": "Entwurf: Bob Marleys »Duppy Conqueror« ist in der gelesenen Quelle nicht belegt und wurde weggelassen. »Mischung afrikanischer und christlicher Vorstellungen« unbelegt, ersetzt durch Herkunft aus Westafrika/Ga/Akan (nur als »wohl«). Schutzmittel stammen aus dem Jamaica Observer.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": { "de": "Wie nennt man Duppys auf den Kleinen Antillen oft?", "en": "What are duppies often called in the Lesser Antilles?" },
+        "antworten": {
+          "de": ["Jumbies", "Zombies", "Loas"],
+          "en": ["Jumbies", "Zombies", "Loas"]
+        }
+      },
+      {
+        "frage": { "de": "Was soll helfen, einen schlechten Duppy zu verjagen?", "en": "What is said to help chase away a bad duppy?" },
+        "antworten": {
+          "de": ["Salz essen oder Kleidung auf links tragen", "Eine Glocke läuten", "Ein Feuer am Strand machen"],
+          "en": ["Eating salt or wearing clothes inside out", "Ringing a bell", "Making a fire on the beach"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Wer nach einem Todesfall neun Nächte lang aufmerksam ist, hört manchmal einen vertrauten Schritt im Haus.",
+      "en": "Whoever keeps watch for nine nights after a death sometimes hears a familiar footstep in the house."
+    },
+    "gruss": {
+      "de": "Nicht erschrecken. Ich gehe nur noch ein bisschen im Haus um.",
+      "en": "Don't be afraid. I am only walking around the house a little longer."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Was kommt jede Nacht, ohne gerufen zu werden, und geht am Morgen, ohne dass man es schickt?",
+        "en": "What comes every night without being called and goes in the morning without being sent?"
+      },
+      "antworten": {
+        "de": ["Die Dunkelheit", "Der Regen", "Der Hunger"],
+        "en": ["The darkness", "The rain", "Hunger"]
+      },
+      "geloest": { "de": "Ja, die Nacht! Du bist wach im Kopf. Ich tue dir nichts.", "en": "Yes, the night! You are sharp. I will not trouble you." },
+      "falsch": { "de": "Hm. Das war es nicht. Mir ist unwohl, wenn du es nicht weißt.", "en": "Hm. That wasn't it. It makes me uneasy if you don't know." }
+    },
+    "hilfe": {
+      "gegenstand": "kerze",
+      "bitte": { "de": "Zünde bitte eine Kerze für die neun Nächte an, damit ich meinen Frieden finde.", "en": "Please light a candle for the nine nights, so that I may find my peace." },
+      "dank": { "de": "Danke, das wärmt mich. Jetzt kann ich ruhiger gehen.", "en": "Thank you, that warms me. Now I can go in peace." }
+    },
+    "gespraech": null
+  },
+  "rolling-calf": {
+    "name": { "de": "Rolling Calf", "en": "Rolling Calf" },
+    "hintergrund": {
+      "de": "Geisterkalb Jamaikas mit glühenden Augen und klirrender Kette, das auf einsamen Wegen Nachtwanderern den Weg versperrt.",
+      "en": "Ghostly calf of Jamaica with blazing eyes and a clanking chain that blocks lonely roads at night."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Das Rolling Calf ist ein gespenstisches kalbähnliches Wesen aus der Überlieferung Jamaikas und Trinidads. Es zählt zu den Duppys, den Totengeistern.",
+        "origin_and_history": "Man erzählt, es sei die ruhelose Seele eines unehrlichen Metzgers, der keinen Frieden gefunden hat. Es gehört zu den Geschichten, die vor Unrecht warnen und Kinder abends zum Heimgehen mahnen. Sicher belegt sind die Erzählungen auf Jamaika.",
+        "stories_and_traits": "Es ist riesig und kalbähnlich und rollt über einsame Landstraßen. Es hat glühende Augen und schleift eine Kette hinter sich, die schaurig klirrt. Es versperrt nächtlichen Reisenden den Weg. Gegen Feuer soll es machtlos sein, deshalb tragen Wanderer in den Geschichten Streichhölzer oder Fackeln.",
+        "today": "Das Rolling Calf ist eines der bekanntesten Geisterwesen Jamaikas und wird bis heute erzählt. Auf anderen Inseln gibt es abweichende Geschichten, deshalb unterscheiden sich viele Einzelheiten.",
+        "think_about_it": "Warum glaubten Menschen früher, dass ein unehrlicher Mensch nach dem Tod keinen Frieden finden kann?"
+      },
+      "en": {
+        "summary": "The Rolling Calf is a spectral calf-like creature from the folklore of Jamaica and Trinidad. It counts among the duppies, spirits of the dead.",
+        "origin_and_history": "It is said to be the restless soul of a dishonest butcher who never found peace. It belongs to the stories that warn against wrongdoing and remind children to get home in the evening. The tales are best documented from Jamaica.",
+        "stories_and_traits": "It is huge and calf-like and rolls along lonely country roads. It has blazing eyes and drags a chain behind it that clanks eerily. It blocks travellers' way at night. Fire is said to make it powerless, so in the stories wanderers carry matches or torches.",
+        "today": "The Rolling Calf is one of Jamaica's best-known ghostly creatures and is still told about. Other islands have different stories, so many details differ.",
+        "think_about_it": "Why did people once believe that a dishonest person cannot find peace after death?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Duppy", "https://jamaicaobserver.com/2012/08/05/glimpses-of-jamaican-folklore"],
+    "korrekturen": "Entwurf: »Sünder wie ein Viehdieb« unbelegt; die Quellen nennen einen unehrlichen Metzger. Die eigene Wikipedia-Seite gibt es nicht (Weiterleitung auf Duppy). Trinidad nur aus dem Entwurf übernommen, nicht belegt, daher vorsichtig. Feuer als Schutz stammt aus einer Suchergebnis-Zusammenfassung, nicht aus einer gelesenen Seite; als »soll« formuliert.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": { "de": "Wessen Seele soll das Rolling Calf sein?", "en": "Whose soul is the Rolling Calf said to be?" },
+        "antworten": {
+          "de": ["Die eines unehrlichen Metzgers", "Die eines Fischers", "Die einer Königin"],
+          "en": ["That of a dishonest butcher", "That of a fisherman", "That of a queen"]
+        }
+      },
+      {
+        "frage": { "de": "Woran erkennt man das Rolling Calf?", "en": "How can you recognise the Rolling Calf?" },
+        "antworten": {
+          "de": ["Glühende Augen und eine klirrende Kette", "Ein Glöckchen am Hals", "Zwei lange Hörner"],
+          "en": ["Blazing eyes and a clanking chain", "A little bell on its neck", "Two long horns"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Wenn auf der Landstraße nachts eine Kette klirrt, bleibt man besser zu Hause.",
+      "en": "If a chain clanks on the country road at night, you had better stay at home."
+    },
+    "gruss": {
+      "de": "*klirr, klirr* Dieser Weg gehört heute Nacht mir!",
+      "en": "*clank, clank* This road is mine tonight!"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "la-diablesse": {
+    "name": { "de": "La Diablesse", "en": "La Diablesse" },
+    "hintergrund": {
+      "de": "Schöne Frau mit Hut und langem Kleid, unter dem ein Kuhhuf steckt. Sie lockt Männer nachts in den Wald.",
+      "en": "Beautiful woman in a hat and long dress with a cow's hoof underneath. She lures men into the forest at night."
+    },
+    "wiki": {
+      "de": {
+        "summary": "La Diablesse (»die Teufelin«) ist ein Wesen aus der Überlieferung der Karibik, vor allem Trinidads, Grenadas und Martiniques. Sie sieht aus wie eine wunderschöne Frau.",
+        "origin_and_history": "Man erzählt, eine versklavte Frau habe aus Verzweiflung einen Pakt mit dem Teufel geschlossen und dafür ewige Schönheit bekommen. Die Namen stammen aus dem Französischen und Kreolischen. Die Geschichten unterscheiden sich von Insel zu Insel.",
+        "stories_and_traits": "Ihr Gesicht verbirgt ein großer Hut, und ein Bein endet in einem Kuhhuf, den das lange Kleid versteckt. Sie spricht nachts Männer an und führt sie in den Wald, wo sie spurlos verschwindet. Die Verirrten laufen weiter, bis sie sich verlaufen oder in eine Schlucht stürzen.",
+        "today": "Die Geschichte warnte Männer davor, nachts allein umherzuziehen, und sie ist ein Teil der karibischen Karnevalsfiguren und Erzählungen geblieben. Wie man sie abwehrt, ist in der gelesenen Quelle nicht überliefert.",
+        "think_about_it": "Warum glauben Menschen schnell, was schön aussieht, und woran kann man merken, dass etwas nicht stimmt?"
+      },
+      "en": {
+        "summary": "La Diablesse (\"the she-devil\") is a being from Caribbean folklore, especially Trinidad, Grenada and Martinique. She looks like a stunningly beautiful woman.",
+        "origin_and_history": "It is said that an enslaved woman, in despair, made a pact with the Devil and received eternal beauty in return. The names come from French and Creole. The stories differ from island to island.",
+        "stories_and_traits": "A big hat hides her face, and one leg ends in a cow's hoof hidden by her long dress. She speaks to men at night and leads them into the forest, where she vanishes without a trace. The lost men keep running until they lose their way or fall into a ravine.",
+        "today": "The story warned men against wandering alone at night, and it has remained part of Caribbean carnival figures and tales. How to ward her off is not recorded in the source read.",
+        "think_about_it": "Why do people quickly believe what looks beautiful, and how can you tell when something is not right?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/La_Diablesse"],
+    "korrekturen": "Entwurf: »lockt Männer in ihr Verderben« in der Quelle als Verirren und Stürzen belegt, hier ohne drastische Folge. Ergänzt: Pakt, Kuhhuf (nicht allgemein »Huf«), Hut. Geruch (Parfüm/Verwesung) in der Quelle als unbelegt markiert, weggelassen. Nur eine Quelle gelesen.",
+    "fsk": 12,
+    "fsk_grund": "Gruselfigur, die Männer in den Wald lockt; ohne Gewaltdetails und ohne Sexuelles.",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": { "de": "Was ist an La Diablesse nicht menschlich?", "en": "What about La Diablesse is not human?" },
+        "antworten": {
+          "de": ["Ein Bein endet in einem Kuhhuf", "Sie hat drei Augen", "Sie hat gelbe Haut"],
+          "en": ["One leg ends in a cow's hoof", "She has three eyes", "She has yellow skin"]
+        }
+      },
+      {
+        "frage": { "de": "Wohin führt sie ihre Opfer in der Geschichte?", "en": "Where does she lead her victims in the story?" },
+        "antworten": {
+          "de": ["In den Wald", "Ans Meer", "In ein Dorf"],
+          "en": ["Into the forest", "To the sea", "To a village"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Eine sehr elegante Frau mit großem Hut spricht manchmal nachts Männer an und fragt nach dem Weg.",
+      "en": "A very elegant woman in a big hat sometimes speaks to men at night and asks for the way."
+    },
+    "gruss": {
+      "de": "Guten Abend. Würdest du mich ein Stück begleiten? Der Weg ist nicht weit.",
+      "en": "Good evening. Would you walk with me a little way? It is not far."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "baron-samedi": {
+    "name": { "de": "Baron Samedi", "en": "Baron Samedi" },
+    "hintergrund": {
+      "de": "Loa der Toten im haitianischen Vodou, mit Zylinder und dunkler Brille. Er führt die Gede-Geister an und hilft bei Krankheit.",
+      "en": "Loa of the dead in Haitian Vodou, with a top hat and dark glasses. He leads the Gede spirits and can help with illness."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Baron Samedi (auch Bawon Samdi) ist ein Lwa, ein Geist im haitianischen Vodou. Er ist der Geist der Toten und der Auferstehung und führt die Familie der Gede an.",
+        "origin_and_history": "Er wird im Vodou verehrt, aber auch im Voodoo von Louisiana und im Volkskatholizismus. Die Gede-Geister stehen für Tod, Ahnen und Magie. In vielen haitianischen Friedhöfen gilt das älteste Grab eines Mannes als sein Grab, und ein Kreuz, das »kwa Bawon«, mit schwarzem Hut markiert eine Wegkreuzung. Der 2. November gilt als sein Tag.",
+        "stories_and_traits": "Er trägt meist Zylinder, schwarzen Frack und dunkle Brille und spricht mit näselnder Stimme. Man verbindet ihn mit Zigarren und Rum. Gläubige sagen, er empfange die Seelen nach der Beerdigung und führe sie in die Unterwelt, und er könne Kranke heilen: Wer dem Tode nahe ist, überlebe, wenn er kein Grab für sie gräbt.",
+        "today": "Für Gläubige ist er Teil einer lebendigen Religion und ein Ahnenhüter. In Filmen, Büchern und Spielen taucht er als Figur auf, etwa im Bond-Film »Leben und sterben lassen« oder als Vorbild für Dr. Facilier in Disneys »Küss den Frosch«.",
+        "think_about_it": "Wie kann Humor helfen, mit etwas Traurigem wie dem Tod umzugehen?"
+      },
+      "en": {
+        "summary": "Baron Samedi (also Bawon Samdi) is a lwa, a spirit in Haitian Vodou. He is the spirit of the dead and of resurrection and leads the Gede family.",
+        "origin_and_history": "He is venerated in Vodou, but also in Louisiana Voodoo and folk Catholicism. The Gede spirits stand for death, ancestors and magic. In many Haitian cemeteries the oldest man's grave is regarded as his, and a cross, the \"kwa Bawon\", with a black hat marks a crossroads. November 2 is regarded as his day.",
+        "stories_and_traits": "He usually wears a top hat, black tail coat and dark glasses and speaks in a nasal voice. He is linked with cigars and rum. Believers say he receives souls after burial and leads them to the underworld, and that he can heal the sick: a person close to death survives if he refuses to dig their grave.",
+        "today": "For believers he is part of a living religion and a guardian of the ancestors. In films, books and games he appears as a character, for example in the Bond film Live and Let Die or as an inspiration for Dr. Facilier in Disney's The Princess and the Frog.",
+        "think_about_it": "How can humour help people cope with something sad like death?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Baron_Samedi"],
+    "korrekturen": "Entwurf: »Schnaps und derber Humor« teils unbelegt; Rum und Zigarren stehen in der Quelle, der Humor nur im Entwurf, deshalb im Text als Hilfe im Umgang mit dem Tod, nicht als derb beschrieben (altersgerecht). Figur einer heute gelebten Religion: respektvoll beschrieben; Gespräch spricht eine Hüterin der Tradition, nicht der Loa selbst. Die Quelle nennt »Fet Gede« nicht; nur den 2. November.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "talk",
+    "quiz": [
+      {
+        "frage": { "de": "Welche Geister führt Baron Samedi an?", "en": "Which spirits does Baron Samedi lead?" },
+        "antworten": {
+          "de": ["Die Familie der Gede", "Die Wassergeister", "Die Windgeister"],
+          "en": ["The Gede family", "The water spirits", "The wind spirits"]
+        }
+      },
+      {
+        "frage": { "de": "Was markiert das »kwa Bawon« an einer Wegkreuzung?", "en": "What marks the \"kwa Bawon\" at a crossroads?" },
+        "antworten": {
+          "de": ["Ein Kreuz, oft mit schwarzem Hut", "Ein Haufen Muscheln", "Ein weißes Seil"],
+          "en": ["A cross, often topped with a black hat", "A pile of shells", "A white rope"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Am Friedhofstor soll manchmal ein elegant gekleideter Herr mit Zylinder stehen und den Trauernden leise Mut machen.",
+      "en": "At the cemetery gate, an elegantly dressed gentleman in a top hat is said to sometimes stand and quietly cheer the mourners."
+    },
+    "gruss": {
+      "de": "Bonswa, mein Freund. Der Tod gehört zum Leben, und ein Lächeln gehört zum Tod.",
+      "en": "Bonswa, my friend. Death belongs to life, and a smile belongs to death."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": {
+      "saetze": [
+        {
+          "de": "Ich bin eine Hüterin im Vodou. Wir ehren Baron Samedi als Geist der Toten und der Ahnen.",
+          "en": "I am a keeper of Vodou. We honour Baron Samedi as the spirit of the dead and of the ancestors."
+        },
+        {
+          "de": "Für uns ist er kein Schreckgespenst. Er begleitet die Seelen und kann Kranken helfen, und sein Humor erinnert uns, mit dem Tod nicht allein zu sein.",
+          "en": "For us he is not a bogeyman. He accompanies souls and can help the sick, and his humour reminds us that we do not face death alone."
+        },
+        {
+          "de": "Wer ihn kennenlernen will, sollte ihn mit Respekt behandeln wie jeden Ahnen.",
+          "en": "Whoever wants to know him should treat him with respect, like any ancestor."
+        }
+      ],
+      "dank": {
+        "de": "Danke für dein Zuhören. Respekt ist der beste Weg, einander zu verstehen.",
+        "en": "Thank you for listening. Respect is the best way to understand one another."
+      }
+    }
+  },
+  "zombi": {
+    "name": { "de": "Zombi", "en": "Zombi" },
+    "hintergrund": {
+      "de": "Aus Haiti: ein Mensch oder eine Seele, die ein Zauberer, ein Bokor, beherrscht. Eine Geschichte über verlorene Freiheit.",
+      "en": "From Haiti: a person or soul controlled by a sorcerer, a bokor. A story about lost freedom."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Zombi stammt aus der Volkssage Haitis. Ein Zauberer, der Bokor, soll einen Toten oder eine Seele beherrschen, sodass sie ihm ohne eigenen Willen dient.",
+        "origin_and_history": "Die Vorstellungen kamen mit versklavten Afrikanern nach Haiti. Man glaubte, Baron Samedi bringe die Toten nach Hause, außer sie hätten ihn beleidigt, dann würden sie zu Zombis. Die Wissenschaftlerin Amy Wilentz meint, dass die Sklaverei die Zombi-Idee stark geprägt hat. Auf den Plantagen soll die Angst davor Menschen abgeschreckt haben, sich das Leben zu nehmen.",
+        "stories_and_traits": "Ein Zombi hat keinen eigenen Willen. Es heißt, Salz zu essen könne ihn retten. Der Forscher Wade Davis meinte 1983, Pulver aus Kugelfischgift und Pflanzen erzeugten einen todesähnlichen Zustand. Andere Forscher halten das für übertrieben leichtgläubig.",
+        "today": "Der Film »Night of the Living Dead« (1968) schuf das heutige Filmzombie, das mit dem haitianischen Zombi wenig zu tun hat. Viele Gläubige des Vodou finden es falsch, dass der Zombi mit ihrer Religion gleichgesetzt wird.",
+        "think_about_it": "Was könnte die Angst, »keinen eigenen Willen mehr zu haben«, mit der Geschichte der Sklaverei zu tun haben?"
+      },
+      "en": {
+        "summary": "The zombi comes from the folklore of Haiti. A sorcerer, the bokor, is said to control a dead person or a soul so that it serves him without a will of its own.",
+        "origin_and_history": "The ideas came to Haiti with enslaved Africans. It was believed that Baron Samedi takes the dead home unless they had offended him, in which case they became zombis. The scholar Amy Wilentz argues that slavery strongly shaped the zombi idea. On plantations the fear of it is said to have deterred people from taking their own lives.",
+        "stories_and_traits": "A zombi has no will of its own. It is said that eating salt can save one. The researcher Wade Davis suggested in 1983 that powders from pufferfish poison and plants produced a death-like state. Other researchers consider this overly credulous.",
+        "today": "The film Night of the Living Dead (1968) created today's movie zombie, which has little to do with the Haitian zombi. Many followers of Vodou object to the zombi being equated with their religion.",
+        "think_about_it": "What could the fear of \"no longer having a will of your own\" have to do with the history of slavery?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Zombie"],
+    "korrekturen": "Entwurf stimmt im Kern. Ergänzt: Verbindung zu Baron Samedi und Sklaverei (Wilentz), Pufferfisch-These als umstritten, Salz. Suizid-Angabe der Quelle nur mild angedeutet (altersgerecht). Letzter Teil der Seite (Film) nicht gelesen. Der Satz zur Haltung von Vodou-Gläubigen ist nicht aus der Seite belegt, sondern allgemeines Wissen. Begegnung geändert: duel -> riddle, weil der Zombi ein von einem Zauberer beherrschter Mensch aus dem heute gelebten haitianischen Vodou-Glauben ist, also ein Opfer, kein Gegner.",
+    "fsk": 12,
+    "fsk_grund": "Thema Sklaverei und Verlust des Willens, ernst, ohne Gewaltdetails.",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Wie heißt der Zauberer, der einen Zombi beherrschen soll?", "en": "What is the sorcerer called who is said to control a zombi?" },
+        "antworten": {
+          "de": ["Bokor", "Loa", "Houngan"],
+          "en": ["Bokor", "Loa", "Houngan"]
+        }
+      },
+      {
+        "frage": { "de": "Was soll einen Zombi laut Überlieferung retten?", "en": "What is said to save a zombi, according to tradition?" },
+        "antworten": {
+          "de": ["Salz zu essen", "Ein Gebet bei Vollmond", "Ein Bad im Meer"],
+          "en": ["Eating salt", "A prayer at full moon", "A bath in the sea"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Auf dem Feld hinter dem Friedhof arbeitet jemand ohne Pause, ohne zu sprechen und ohne aufzusehen.",
+      "en": "In the field behind the cemetery someone works without a break, without speaking and without looking up."
+    },
+    "gruss": {
+      "de": "... ... Ich habe Befehl. ... Ich darf nicht sprechen.",
+      "en": "... ... I have orders. ... I am not allowed to speak."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Was kann man brechen, ohne es anzufassen?",
+        "en": "What can you break without touching it?"
+      },
+      "antworten": {
+        "de": ["Ein Versprechen", "Einen Spiegel", "Ein Ei"],
+        "en": ["A promise", "A mirror", "An egg"]
+      },
+      "geloest": { "de": "Ja ... ein Versprechen. Danke. Es tut gut, wieder selbst zu denken.", "en": "Yes ... a promise. Thank you. It feels good to think for myself again." },
+      "falsch": { "de": "Nein ... Ich habe lange nicht nachgedacht. Versuch es mit mir noch einmal.", "en": "No ... I have not thought for a long time. Try again with me." }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "op-a": {
+    "name": { "de": "Opía (Hupia)", "en": "Opía (Hupia)" },
+    "hintergrund": {
+      "de": "Tote Seelen im Glauben der Taíno, die nachts umgehen. Sie sehen aus wie Lebende und fressen angeblich Guaven.",
+      "en": "Spirits of the dead in Taíno belief that roam at night. They look like living people and are said to eat guavas."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Opía (auch Hupia) war im Glauben der Taíno die Seele eines Verstorbenen. Die Seele eines lebenden Menschen hieß goeiza.",
+        "origin_and_history": "Nach dem Tod ging die Seele in ein fernes Paradies, Coaybay. Der Mönch Ramón Pané schrieb im Auftrag von Kolumbus als Erster die Religion der Taíno auf, durch einen Übersetzer. Sein Originaltext ist verloren, nur eine italienische Fassung blieb erhalten.",
+        "stories_and_traits": "Opías konnten viele Gestalten annehmen, auch die eines toten Verwandten. Menschen in Menschengestalt erkannte man daran, dass sie keinen Bauchnabel hatten. Sie sollen vor allem nachts unterwegs gewesen sein und nur Einzelnen erscheinen, deshalb ging man nachts in Gruppen. Man brachte sie mit Fledermäusen in Verbindung, die tagsüber verborgen sind und nachts Guavafrüchte fressen.",
+        "today": "Die Taíno kannten einen Totenkult: Die Toten wurden verbrannt, Schädel und Knochen in Körben unters Dach gehängt, denn Knochen galten als Quelle des Lebens. Nachfahren der Taíno beleben ihre Traditionen heute wieder.",
+        "think_about_it": "Warum könnte man gerade Fledermäuse und die Nacht mit den Seelen Verstorbener verbinden?"
+      },
+      "en": {
+        "summary": "The opía (also hupia) was, in Taíno belief, the spirit of a person who has died. The spirit of a living person was called goeiza.",
+        "origin_and_history": "After death the spirit went to a remote paradise, Coaybay. The friar Ramón Pané, ordered by Columbus, was the first to write down Taíno religion, working through a translator. His original text is lost; only an Italian version survives.",
+        "stories_and_traits": "Opías could take many forms, including that of a dead relative. Those in human form could be recognised by having no navel. They were said to roam mostly at night and appear only to individuals, so people walked in groups after dark. They were linked with bats, which hide by day and eat guava fruit at night.",
+        "today": "The Taíno had a cult of the dead: the dead were cremated, and skulls and bones were hung in baskets under the roof, because bones were seen as a source of life. Descendants of the Taíno are reviving their traditions today.",
+        "think_about_it": "Why might people link bats and the night with the spirits of the dead?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Hupia"],
+    "korrekturen": "Entwurf: »sehen aus wie Lebende, essen Guaven« stimmt, der fehlende Bauchnabel ist ergänzt. Die Guava-Fledermaus-Verbindung ist in der Quelle als belegbedürftig markiert, hier als »man brachte sie in Verbindung« formuliert. Die Wiederbelebung der Taíno-Traditionen (letzter Satz) ist nicht aus der gelesenen Seite, sondern stammt aus den Suchergebnissen und ist allgemein gehalten. Verbrennen der Toten nur knapp. Nur eine Quelle gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Woran erkennt man einen Opía in Menschengestalt?", "en": "How can you recognise an opía in human form?" },
+        "antworten": {
+          "de": ["Er hat keinen Bauchnabel", "Er hat keine Schatten", "Er trägt keine Schuhe"],
+          "en": ["It has no navel", "It has no shadow", "It wears no shoes"]
+        }
+      },
+      {
+        "frage": { "de": "Wie hieß das ferne Paradies der Verstorbenen bei den Taíno?", "en": "What was the Taíno name for the remote paradise of the dead?" },
+        "antworten": {
+          "de": ["Coaybay", "Guabancex", "Yaya"],
+          "en": ["Coaybay", "Guabancex", "Yaya"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Nachts geht man lieber in Gruppen, denn manchmal steht plötzlich ein Verwandter da, der längst verstorben ist.",
+      "en": "At night people prefer to walk in groups, for sometimes a relative who died long ago suddenly stands there."
+    },
+    "gruss": {
+      "de": "Fürchte dich nicht. Ich esse nur eine Guave. Willst du ein Rätsel hören?",
+      "en": "Do not be afraid. I am only eating a guava. Would you like to hear a riddle?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Tags sieht man mich nie, nachts sind viele von mir da, und ich habe keine Flügel. Was bin ich?",
+        "en": "By day you never see me, at night there are many of me, and I have no wings. What am I?"
+      },
+      "antworten": {
+        "de": ["Die Sterne", "Die Fledermäuse", "Die Schatten"],
+        "en": ["The stars", "The bats", "The shadows"]
+      },
+      "geloest": { "de": "Richtig, die Sterne! Schau hinauf, sie leuchten auch für uns Seelen. Geh in Frieden.", "en": "Right, the stars! Look up, they shine for us spirits too. Go in peace." },
+      "falsch": { "de": "Nein, nicht ganz. Denk an den Himmel in der Nacht.", "en": "No, not quite. Think of the sky at night." }
+    },
+    "hilfe": null,
+    "gespraech": null
+  }
+}

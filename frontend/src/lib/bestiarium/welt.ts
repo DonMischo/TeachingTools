@@ -7,6 +7,8 @@ import DORF from "./karten/village.json";
 import WALD from "./karten/forest.json";
 import MYTHISCH from "./karten/mythic_forest.json";
 import FINSTER from "./karten/dark_forest.json";
+import BURG from "./karten/castle.json";
+import FRIEDHOF from "./karten/graveyard.json";
 import { SPIELBARE_REGIONEN, type Karte, type WesenText } from "./daten";
 import type { Stand } from "./stand";
 
@@ -27,9 +29,12 @@ export const KARTEN_DER_REGIONEN: Record<string, RegionKarte> = {
   forest: WALD as unknown as RegionKarte,
   mythic_forest: MYTHISCH as unknown as RegionKarte,
   dark_forest: FINSTER as unknown as RegionKarte,
+  castle: BURG as unknown as RegionKarte,
+  graveyard: FRIEDHOF as unknown as RegionKarte,
 };
 
-const BEGEHBAR = new Set([".", ",", "b", "f", ":", "*"]);
+// s Pflaster, x/y Knochen, u Höhlenboden
+const BEGEHBAR = new Set([".", ",", "b", "f", ":", "*", "s", "x", "y", "u"]);
 export const begehbar = (k: RegionKarte, [x, y]: Punkt) => BEGEHBAR.has(k.raster[y]?.[x] ?? "T");
 
 export function gebietVon(k: RegionKarte, [x, y]: Punkt): string | undefined {
@@ -88,7 +93,7 @@ const abstand = (a: Punkt, b: Punkt) => Math.max(Math.abs(a[0] - b[0]), Math.abs
 
 /** Freie Felder für Figuren: Gras oder Feld, nicht auf Wegen/Brücken, nicht am Start, frei nach unten (Figur steht davor). */
 /** Boden, auf dem Wesen und Gegenstände stehen dürfen (keine Wege und Brücken). */
-const STELLPLATZ = new Set([".", "f", ":", "*"]);
+const STELLPLATZ = new Set([".", "f", ":", "*", "s", "u"]);
 function plaetze(k: RegionKarte, gebiet?: string): Punkt[] {
   const r: Punkt[] = [];
   for (let y = 1; y < k.hoehe - 1; y++) for (let x = 1; x < k.breite - 1; x++) {
@@ -181,13 +186,27 @@ export const DORFLEUTE: Record<string, { id: string; figur: string; p: Punkt; na
     { id: "koehlerin", figur: "merchant", p: [27, 13], name: { de: "Laternenträger Oskar", en: "Oskar the lantern bearer" } },
     { id: "hueter", figur: "king", p: [36, 21], name: { de: "Nachtwächter Rurik", en: "Rurik, the night watchman" } },
   ],
+  castle: [
+    { id: "kastellan", figur: "merchant", p: [27, 23], name: { de: "Kastellan Gerold", en: "Gerold the castellan" } },
+    { id: "ritterin", figur: "townsfolk_f", p: [41, 10], name: { de: "Ritterin Adelheid", en: "Adelheid the knight" } },
+    { id: "schatzsucher", figur: "townsfolk_m", p: [7, 21], name: { de: "Schatzsucher Kuno", en: "Kuno the treasure hunter" } },
+    { id: "chronistin", figur: "mage", p: [24, 10], name: { de: "Chronistin Irmgard", en: "Irmgard the chronicler" } },
+    { id: "hueter", figur: "king", p: [42, 22], name: { de: "Burgherrin Mechthild", en: "Lady Mechthild of the castle" } },
+  ],
+  graveyard: [
+    { id: "totengraeber", figur: "townsfolk_m", p: [14, 14], name: { de: "Totengräber Wendel", en: "Wendel the gravedigger" } },
+    { id: "steinmetzin", figur: "townsfolk_f", p: [16, 21], name: { de: "Steinmetzin Hedwig", en: "Hedwig the stonemason" } },
+    { id: "laternenfrau", figur: "alchemist", p: [25, 17], name: { de: "Laternenfrau Ottilie", en: "Ottilie of the lanterns" } },
+    { id: "faehrmann", figur: "merchant", p: [35, 20], name: { de: "Fährmann Kasimir", en: "Kasimir the ferryman" } },
+    { id: "hueter", figur: "king", p: [47, 27], name: { de: "Schwellenhüter Ansgar", en: "Ansgar, keeper of the threshold" } },
+  ],
 };
 
 /**
  * Reisen: Wer den Hüter einer Region besiegt, dem öffnen sich ihre Nachbarregionen (Design-Plan »Story«).
  * Der Wegweiser steht in jeder spielbaren Region nahe dem Eingang.
  */
-export const WEGWEISER: Record<string, Punkt> = { village: [2, 24], forest: [2, 19], mythic_forest: [2, 13], dark_forest: [2, 15] };
+export const WEGWEISER: Record<string, Punkt> = { village: [2, 24], forest: [2, 19], mythic_forest: [2, 13], dark_forest: [2, 15], castle: [2, 15], graveyard: [2, 17] };
 export const NACHBARN: Record<string, string[]> = {
   village: ["forest", "castle", "graveyard", "waters"],
   forest: ["village", "mythic_forest", "dark_forest", "moor", "mountains"],

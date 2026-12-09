@@ -1,0 +1,1364 @@
+{
+ "nachzehrer": {
+  "name": {
+   "de": "Nachzehrer",
+   "en": "Nachzehrer"
+  },
+  "hintergrund": {
+   "de": "Wiedergänger, der im Grab sein Leichentuch kaut und Verwandte schwächt.",
+   "en": "A revenant said to chew its shroud and weaken its relatives."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Nachzehrer ist ein Wiedergänger aus dem deutschen Volksglauben. Er soll aus dem Grab heraus seine Verwandten schwächen.",
+    "origin_and_history": "Wie der Glaube entstand, ist unklar. Manche sehen ihn als Vorstufe des Vampirglaubens, andere bringen ihn mit den Pestzügen des Mittelalters in Verbindung. Er war nicht nur im Osten bekannt, sondern reichte bis ins Rheinland.",
+    "stories_and_traits": "Es hieß, der Tote kaue im Grab an seinem Leichentuch, und dadurch würden Angehörige und Nachbarn schwach und krank. Zum Schutz band man den Toten oder legte ihm Metallgegenstände auf die Brust. Auch Erbsen oder Kiesel kamen in den Sarg: Er musste sie zählen und kam nicht weiter.",
+    "today": "Heute kennt man den Nachzehrer aus Sagenbüchern und der Vampirforschung. In der Eifel fand man Gräber mit Toten in Bauchlage, ein Hinweis, dass solche Ängste früher ernst genommen wurden.",
+    "think_about_it": "Warum suchten Menschen früher nach einem Schuldigen, wenn nacheinander viele in einer Familie krank wurden?"
+   },
+   "en": {
+    "summary": "The Nachzehrer is a revenant from German folk belief. It was said to weaken its relatives from inside the grave.",
+    "origin_and_history": "How the belief arose is unclear. Some see it as an early stage of vampire belief, others link it to the plague waves of the late Middle Ages. It was not limited to the east but reached as far as the Rhineland.",
+    "stories_and_traits": "It was said that the dead person chewed at the shroud in the grave, and that relatives and neighbours grew weak and ill because of it. As protection, people tied up the body or laid metal objects on the chest. Peas or pebbles went into the coffin too: the creature had to count them and could not move on.",
+    "today": "Today the Nachzehrer is known from folk-tale books and vampire research. In the Eifel region, graves with bodies lying face down have been found, a sign that such fears were once taken seriously.",
+    "think_about_it": "Why did people in the past look for someone to blame when one family member after another fell ill?"
+   }
+  },
+  "quellen": [
+   "https://de.wikipedia.org/wiki/Nachzehrer"
+  ],
+  "korrekturen": "Entwurf passte im Kern. Belegt: Kauen am Leichentuch, Schwächung der Angehörigen, Verbreitung bis ins Rheinland. Ursprung (Pest, Vampir-Vorstufe) nur Vermutung. Blutsaugen nicht belegt: eher Schwächen/Würgen. Schutzmittel (Erbsenzählen) ergänzt; Köpfen/Pfählen bewusst weggelassen.",
+  "fsk": 12,
+  "fsk_grund": "Das Wesen schwächt Lebende aus dem Grab; gruselig, aber ohne Gewaltdetails.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was soll der Nachzehrer im Grab tun?",
+     "en": "What is the Nachzehrer said to do in its grave?"
+    },
+    "antworten": {
+     "de": [
+      "An seinem Leichentuch kauen",
+      "Mit Steinen um sich werfen",
+      "Den Sargdeckel anheben"
+     ],
+     "en": [
+      "Chew at its shroud",
+      "Throw stones around",
+      "Lift the coffin lid"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was musste der Nachzehrer mit den Erbsen im Sarg tun?",
+     "en": "What did the Nachzehrer have to do with the peas in the coffin?"
+    },
+    "antworten": {
+     "de": [
+      "Sie zählen",
+      "Sie essen",
+      "Sie vergraben"
+     ],
+     "en": [
+      "Count them",
+      "Eat them",
+      "Bury them"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt, auf dem alten Friedhof kaue einer im Grab, und in seiner Familie werde einer nach dem anderen schwach.",
+   "en": "They say someone in the old cemetery chews away in his grave, and in his family one person after another grows weak."
+  },
+  "gruss": {
+   "de": "Schmatz... knirsch... Wer stört mich beim Kauen?",
+   "en": "Munch... crunch... Who disturbs my chewing?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "aufhocker": {
+  "name": {
+   "de": "Aufhocker",
+   "en": "Aufhocker"
+  },
+  "hintergrund": {
+   "de": "Nachtgeist, der Wanderern auf den Rücken springt und mit jedem Schritt schwerer wird.",
+   "en": "A night ghost that jumps on walkers' backs and grows heavier with every step."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Aufhocker ist ein koboldartiger Druckgeist, der Menschen bei Nacht auf den Rücken springt.",
+    "origin_and_history": "Seine Wurzeln liegen vermutlich in der Furcht vor Toten. Die ältesten Berichte erzählen noch von „aufhuckenden Leichen“, erst später wurde daraus ein Kobold. Im niederdeutschen Raum heißt er Huckup, im Sorbischen Bubak.",
+    "stories_and_traits": "Meist spricht ein unheimliches Wesen den Wanderer an, wächst dann ins Riesige und springt ihm auf die Schultern. Der Geplagte wird immer schwerer beladen und kann sich nicht umdrehen. Typische Orte sind Brücken, Wegkreuzungen, Hohlwege und Friedhöfe.",
+    "today": "Der Bann endet mit dem Tageslicht, einem Gebet oder Glockengeläut. Man deutet das Erlebnis oft als Albtraum, und in Westdeutschland ist der Aufhocker mit dem Werwolf zum „Stüpp“ verschmolzen.",
+    "think_about_it": "Warum fühlt sich ein schlechtes Gewissen manchmal an wie eine Last auf dem Rücken?"
+   },
+   "en": {
+    "summary": "The Aufhocker is a goblin-like pressing spirit that jumps onto people's backs at night.",
+    "origin_and_history": "Its roots probably lie in the fear of the dead. The oldest reports still speak of corpses that jump on travellers, and only later did it become a goblin. In Low German it is called Huckup, in Sorbian Bubak.",
+    "stories_and_traits": "Usually an uncanny being speaks to the walker, grows to an enormous size and then leaps onto his shoulders. The victim grows heavier and heavier and cannot turn around. Typical places are bridges, crossroads, sunken lanes and graveyards.",
+    "today": "The spell ends with daylight, a prayer or the ringing of bells. The experience is often read as a nightmare, and in western Germany the Aufhocker has merged with the werewolf into the so-called Stüpp.",
+    "think_about_it": "Why does a guilty conscience sometimes feel like a weight on your back?"
+   }
+  },
+  "quellen": [
+   "https://de.wikipedia.org/wiki/Aufhocker"
+  ],
+  "korrekturen": "Entwurf (grows heavier, Grenzorte) belegt. Gestalt variiert stark (Hund, Kalb, alte Frau, Irrlicht ...). Deutung als Schuld/Sünde ist nicht belegt, deshalb als Frage formuliert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was passiert mit dem Aufhocker auf dem Rücken des Wanderers?",
+     "en": "What happens to the Aufhocker on the walker's back?"
+    },
+    "antworten": {
+     "de": [
+      "Er wird mit jedem Schritt schwerer",
+      "Er wird immer leichter",
+      "Er schläft sofort ein"
+     ],
+     "en": [
+      "It grows heavier with every step",
+      "It grows lighter",
+      "It falls asleep at once"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wodurch endet der Bann des Aufhockers?",
+     "en": "What ends the Aufhocker's spell?"
+    },
+    "antworten": {
+     "de": [
+      "Durch Tageslicht, Gebet oder Glockengeläut",
+      "Durch dreimaliges Rückwärtsgehen",
+      "Durch ein Stück Brot"
+     ],
+     "en": [
+      "Daylight, a prayer or bell-ringing",
+      "Walking backwards three times",
+      "A piece of bread"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt, an der alten Brücke sei einem Heimkehrer etwas auf den Rücken gesprungen und mit jedem Schritt schwerer geworden.",
+   "en": "They say that at the old bridge something jumped onto a man's back on his way home and grew heavier with each step."
+  },
+  "gruss": {
+   "de": "Hihi, was für ein schöner breiter Rücken. Darf ich mal kurz aufsteigen?",
+   "en": "Hehe, what a nice broad back. May I hop on for a moment?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "feuriger-mann": {
+  "name": {
+   "de": "Feuriger Mann (Feuerputz)",
+   "en": "Fiery Man (Feuerputz)"
+  },
+  "hintergrund": {
+   "de": "Sagengestalt: brennender Geist, der als Büßer ruhelos umgeht, oft wegen versetzter Grenzsteine.",
+   "en": "Legendary figure: a burning ghost doing penance, often for moved boundary stones."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Feuerputz oder Feuermann ist ein feuriger Spuk der deutschen Sagenwelt. Er gilt als Seele eines Sünders, die Buße tut.",
+    "origin_and_history": "Der Luzerner Schreiber Renward Cysat und die Sächsische Weltchronik berichten von solchen Erscheinungen. Die Chronik nennt einen fackelhell leuchtenden Feuerputz zwischen zwei Burgen im Jahr 1120.",
+    "stories_and_traits": "Er zeigt sich als brennendes Gerippe, als schwarzer Mann in einer Feuersäule, als feuriger Reiter oder brennender Pflüger. Als Hauptsünde gilt, dem Nachbarn durch Versetzen des Grenzsteins Land zu stehlen. Sein Feuer ist so etwas wie sein Fegefeuer.",
+    "today": "Der Sage nach kann er erlöst werden, wenn er einem Menschen hilft. Schon ein „Vergelt's Gott“ soll genügen. Heute ist die Gestalt vor allem aus Sagensammlungen bekannt.",
+    "think_about_it": "Warum war ein versetzter Grenzstein für Bauern so ein schlimmes Unrecht?"
+   },
+   "en": {
+    "summary": "The Feuerputz or Feuermann is a fiery apparition from German legend. He is seen as the soul of a sinner doing penance.",
+    "origin_and_history": "The Lucerne chronicler Renward Cysat and the Saxon World Chronicle report such apparitions. The chronicle mentions a torch-bright Feuerputz between two castles in the year 1120.",
+    "stories_and_traits": "He appears as a burning skeleton, a black man in a pillar of fire, a fiery rider or a burning ploughman. The main sin is to cheat a neighbour of land by moving a boundary stone. His fire is a kind of purgatory.",
+    "today": "According to legend he can be freed if he helps a person. Even a simple \"Vergelt's Gott\" (God reward you) is said to be enough. Today the figure is known mostly from collections of legends.",
+    "think_about_it": "Why was a moved boundary stone such a serious wrong for farmers?"
+   }
+  },
+  "quellen": [
+   "https://de.wikipedia.org/wiki/Feuerputz"
+  ],
+  "korrekturen": "Entwurf nannte „marsh-gas lights“ und „burning limbs“: Irrlichter erwähnt die Quelle nicht (eigene Gestalt, Wikipedia: Will-o'-the-wisp nennt Feuermann nur als verwandt); belegt sind Gerippe, Reiter, Pflüger, Feuerkugel. Grenzfrevel nach Cysat belegt. Der Name »Feuriger Mann« steht nicht im Artikel, dort heißt es Feuerputz/Feuermann.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was gilt als Hauptsünde des Feuerputz?",
+     "en": "What counts as the main sin of the Feuerputz?"
+    },
+    "antworten": {
+     "de": [
+      "Einen Grenzstein zu versetzen",
+      "Eine Glocke zu stehlen",
+      "Einen Brunnen zu vergiften"
+     ],
+     "en": [
+      "Moving a boundary stone",
+      "Stealing a bell",
+      "Poisoning a well"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie kann der Feuermann erlöst werden?",
+     "en": "How can the Feuermann be freed?"
+    },
+    "antworten": {
+     "de": [
+      "Indem er einem Menschen hilft",
+      "Indem er ein Jahr schweigt",
+      "Indem er Gold vergräbt"
+     ],
+     "en": [
+      "By helping a person",
+      "By staying silent for a year",
+      "By burying gold"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt, auf dem Feldweg am Grenzstein sehe man nachts eine brennende Gestalt stehen.",
+   "en": "They say that on the field path by the boundary stone, a burning figure can be seen standing at night."
+  },
+  "gruss": {
+   "de": "Mir ist so heiß, so heiß! Weißt du, wo der Grenzstein hingehört?",
+   "en": "I am so hot, so hot! Do you know where the boundary stone belongs?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "dullahan": {
+  "name": {
+   "de": "Dullahan",
+   "en": "Dullahan"
+  },
+  "hintergrund": {
+   "de": "Kopfloser Reiter Irlands, der seinen Kopf trägt; sein Erscheinen kündigt einen Tod an.",
+   "en": "Headless Irish rider who carries his head; his coming foretells a death."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Dullahan ist ein kopfloser Reiter oder Kutscher der irischen Sagen. Er trägt seinen eigenen Kopf bei sich.",
+    "origin_and_history": "Der Name kommt wohl von irisch „dubh“ (schwarz) oder einem Wort für Zorn. Das Wort wurde 1802 zuerst aufgeschrieben, bezeichnete aber noch einen Schreckgeist ohne Kopf. Erst 1828 benutzte der Sammler Croker es für kopflose Gestalten.",
+    "stories_and_traits": "Er reitet auf einem schwarzen Pferd oder fährt eine Kutsche, die die Sterbenden holt. In „Hanlon's Mill“ sieht ein Mann einen kopflosen Kutscher und hört am nächsten Morgen von einem Todesfall. Die berühmte Peitsche aus einer Wirbelsäule gibt es erst seit einem Buch von 1997.",
+    "today": "Heute tritt er in Fantasyromanen, Comics und Spielen auf. Man vergleicht ihn oft mit dem kopflosen Reiter aus anderen Geschichten.",
+    "think_about_it": "Wie kündigt der Dullahan schlimme Nachrichten an, und wie unterscheidet sich das von der Banshee?"
+   },
+   "en": {
+    "summary": "The Dullahan is a headless rider or coachman of Irish folklore. He carries his own head.",
+    "origin_and_history": "The name probably comes from Irish \"dubh\" (black) or a word for anger. The word was first written down in 1802, but then meant a bugbear without a headless shape. Only in 1828 did the collector Croker use it for headless figures.",
+    "stories_and_traits": "He rides a black horse or drives a coach that collects the dying. In \"Hanlon's Mill\" a man sees a headless coachman and hears of a death the next morning. The famous whip made from a spine only appears in a book from 1997.",
+    "today": "Today he appears in fantasy novels, comics and games. He is often compared with other headless riders.",
+    "think_about_it": "How does the Dullahan announce bad news, and how is that different from the banshee?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Dullahan"
+  ],
+  "korrekturen": "Der Entwurf »gaze announces death« ist nicht belegt (Erscheinen kündigt Tod an). Kopf-Kult-Bezug (keltisch) ist spekulativ und weggelassen. Peitsche aus Wirbelsäule stammt erst von Bob Curran 1997. Der Name: wohl dubh = schwarz oder Wort für Zorn; unsicher.",
+  "fsk": 12,
+  "fsk_grund": "Kopfloser Reiter, der Tod ankündigt; gruselig, ohne Gewaltdetails.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Seit wann gibt es die Peitsche aus einer Wirbelsäule beim Dullahan?",
+     "en": "Since when does the Dullahan carry a whip made of a spine?"
+    },
+    "antworten": {
+     "de": [
+      "Erst seit einem Buch von 1997",
+      "Seit dem Mittelalter",
+      "Seit Crokers Sammlung 1828"
+     ],
+     "en": [
+      "Only since a book from 1997",
+      "Since the Middle Ages",
+      "Since Croker's collection of 1828"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was passiert nach der Begegnung mit dem Dullahan in „Hanlon's Mill“?",
+     "en": "What happens after the encounter in \"Hanlon's Mill\"?"
+    },
+    "antworten": {
+     "de": [
+      "Am nächsten Morgen erfährt der Mann von einem Todesfall",
+      "Der Mann findet einen Goldschatz",
+      "Der Mann verliert sein Pferd"
+     ],
+     "en": [
+      "Next morning the man hears of a death",
+      "The man finds a treasure",
+      "The man loses his horse"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt, nachts sei auf der Landstraße ein schwarzer Wagen ohne Kutscherkopf vorbeigerumpelt.",
+   "en": "They say a black coach rumbled down the country road at night with no head on the driver."
+  },
+  "gruss": {
+   "de": "Halt, Wanderer! Ich hab den Kopf unterm Arm, aber meine Augen sehen alles.",
+   "en": "Stop, traveller! My head is under my arm, but my eyes see everything."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "black-shuck-barghest": {
+  "name": {
+   "de": "Black Shuck / Barghest",
+   "en": "Black Shuck / Barghest"
+  },
+  "hintergrund": {
+   "de": "Gespenstischer schwarzer Hund aus Ostengland, Vorbote von Gewitter und Unheil.",
+   "en": "Spectral black dog of East Anglia, an omen of storms and misfortune."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Black Shuck ist ein gespenstischer schwarzer Hund der englischen Sagen. Er soll an der Küste und auf den Feldern Ostenglands umgehen.",
+    "origin_and_history": "Der Name kommt vielleicht vom altenglischen „scucca“ für Unhold. Gedruckt erscheint er erstmals 1850. Ältere Berichte von schwarzen Hunden und Jägern, etwa in einer Chronik von 1127, gehören zur Sage von der Wilden Jagd. Der Barghest ist ein verwandter schwarzer Hund aus Yorkshire.",
+    "stories_and_traits": "Mal gilt der Hund als Vorbote des Todes, mal als freundlich. Seine Größe schwankt von einem großen Hund bis zu einem Kalb oder Pferd. Berühmt ist ein Gewitter im Jahr 1577: In Blythburgh und Bungay soll er in die Kirche gestürmt sein und Schäden angerichtet haben. Die Brandspuren an der Nordtür zeigt man bis heute, doch der Bericht dazu war wohl übertrieben.",
+    "today": "Bungay feiert jedes Jahr ein Black-Shuck-Fest. Der Hund taucht auch in Filmen, Musik und Jugendromanen auf.",
+    "think_about_it": "Warum erzählt man sich besonders bei Gewitter und Nebel Geschichten von unheimlichen Tieren?"
+   },
+   "en": {
+    "summary": "Black Shuck is a spectral black dog of English folklore. He is said to roam the coast and countryside of East Anglia.",
+    "origin_and_history": "The name may come from Old English \"scucca\", meaning fiend. It first appears in print in 1850. Older reports of black hounds and hunters, such as a chronicle entry of 1127, belong to the Wild Hunt legend. The Barghest is a related black dog from Yorkshire.",
+    "stories_and_traits": "Sometimes the dog is seen as an omen of death, sometimes as friendly. Its size ranges from a large dog to a calf or horse. Famous is a thunderstorm in 1577: at Blythburgh and Bungay he is said to have burst into the church and caused damage. Scorch marks on the north door are still pointed out, but the report was probably exaggerated.",
+    "today": "Bungay holds an annual Black Shuck festival. The dog also appears in films, music and young adult novels.",
+    "think_about_it": "Why do people tell stories about uncanny animals especially during storms and fog?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Black_Shuck"
+  ],
+  "korrekturen": "Barghest steht in der Quelle nur als verwandter Hund aus Yorkshire, keine Details. Der Entwurf erwähnte Conan Doyle: nicht geprüft, weggelassen. »Claw marks« im Entwurf: belegt sind Brandspuren (scorch marks). Tote beim Sturm 1577 bewusst nicht erwähnt; Bericht gilt als übertrieben.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was zeigt man an der Kirche von Blythburgh bis heute?",
+     "en": "What is still shown at Blythburgh church today?"
+    },
+    "antworten": {
+     "de": [
+      "Brandspuren an der Nordtür",
+      "Einen Pfotenabdruck im Stein",
+      "Ein Gemälde des Hundes"
+     ],
+     "en": [
+      "Scorch marks on the north door",
+      "A paw print in stone",
+      "A painting of the dog"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wovon könnte der Name „Shuck“ stammen?",
+     "en": "Where might the name \"Shuck\" come from?"
+    },
+    "antworten": {
+     "de": [
+      "Vom altenglischen „scucca“ (Unhold)",
+      "Vom Wort für Schatten",
+      "Vom Namen eines Dorfes"
+     ],
+     "en": [
+      "From Old English \"scucca\" (fiend)",
+      "From the word for shadow",
+      "From the name of a village"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt, bei Gewitter laufe ein riesiger schwarzer Hund mit glühenden Augen an der Küste entlang.",
+   "en": "They say that during storms a huge black dog with glowing eyes runs along the coast."
+  },
+  "gruss": {
+   "de": "Wuff... Hast du das Donnern gehört? Das war ich.",
+   "en": "Woof... did you hear the thunder? That was me."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "draugr": {
+  "name": {
+   "de": "Draugr",
+   "en": "Draugr"
+  },
+  "hintergrund": {
+   "de": "Nordischer Untoter mit festem Körper, sehr stark, bewacht sein Hügelgrab.",
+   "en": "Norse undead with a solid body, very strong, guarding its burial mound."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Draugr ist ein lebender Toter aus der nordischen Überlieferung. Anders als ein Geist hat er einen festen Körper.",
+    "origin_and_history": "Das altnordische Wort hängt wohl mit einer Wurzel für „Trugbild“ zusammen. Die bekanntesten Berichte stehen in den isländischen Sagas. Dort bewachen Draugar oft ihren Grabhügel und ihren Schatz.",
+    "stories_and_traits": "Sie haben übermenschliche Kräfte, riechen nach Verwesung und können ihre Gestalt und Größe ändern. Oft waren sie schon zu Lebzeiten gierig oder unbeliebt. In der Grettis saga erschreckt Glámr die Gegend, bis ihn der Held Grettir niederringt. Gegen Draugar legte man den Toten eine Eisenschere auf die Brust oder trug den Sarg durch eine besondere Tür, die man danach zumauerte.",
+    "today": "Draugar sind Gegner in Spielen wie Skyrim, God of War und Valheim. Tolkiens „Hügelunhold“ wurde von einer verwandten Gestalt angeregt.",
+    "think_about_it": "Warum erzählte man Geschichten von Toten, die ihren Schatz nicht hergeben wollen?"
+   },
+   "en": {
+    "summary": "A draugr is a walking dead person from Norse tradition. Unlike a ghost, it has a solid body.",
+    "origin_and_history": "The Old Norse word is probably related to a root meaning \"illusion\". The best-known accounts are in the Icelandic sagas. There, draugar often guard their burial mound and treasure.",
+    "stories_and_traits": "They have superhuman strength, smell of decay and can change shape and size. Often they were greedy or unpopular in life. In Grettir's saga, Glámr terrorises the district until the hero Grettir wrestles him down. Against draugar people laid iron scissors on the chest of the dead, or carried the coffin out through a special door that was then bricked up.",
+    "today": "Draugar are enemies in games such as Skyrim, God of War and Valheim. Tolkien's barrow-wight was inspired by a related figure.",
+    "think_about_it": "Why would people tell stories about dead persons who will not give up their treasure?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Draugr"
+  ],
+  "korrekturen": "Entwurf passt. »Sea draugr / Meer-Draug« aus der vorhandenen Wiki nicht geprüft und weggelassen. Glámr wird in der Saga selbst »Troll« genannt; die Einordnung als Draugr ist moderne Forschung. Köpfen/Verbrennen als »zweiter Tod« weggelassen.",
+  "fsk": 12,
+  "fsk_grund": "Untoter mit festem Körper, gruselig; keine Gewaltdetails.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was unterscheidet einen Draugr von einem Geist?",
+     "en": "What sets a draugr apart from a ghost?"
+    },
+    "antworten": {
+     "de": [
+      "Er hat einen festen Körper",
+      "Er ist unsichtbar",
+      "Er kann nur tagsüber erscheinen"
+     ],
+     "en": [
+      "It has a solid body",
+      "It is invisible",
+      "It can appear only by day"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was legte man gegen Draugar dem Toten auf die Brust?",
+     "en": "What was laid on the dead person's chest against draugar?"
+    },
+    "antworten": {
+     "de": [
+      "Eine Eisenschere",
+      "Eine Silbermünze",
+      "Ein Kräuterbündel"
+     ],
+     "en": [
+      "Iron scissors",
+      "A silver coin",
+      "A bunch of herbs"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt, im Grabhügel auf der Anhöhe hause einer, der seinen Schatz noch immer nicht hergeben will.",
+   "en": "They say someone lives in the burial mound on the hill who still will not give up his treasure."
+  },
+  "gruss": {
+   "de": "Hrrr. Das ist mein Hügel, mein Gold. Geh weg, Lebender.",
+   "en": "Hrrr. This is my mound, my gold. Go away, living one."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "myling": {
+  "name": {
+   "de": "Myling",
+   "en": "Myling"
+  },
+  "hintergrund": {
+   "de": "Gespenst eines ungetauft gestorbenen Kindes, das Wanderer bittet, es zum Friedhof zu tragen.",
+   "en": "Ghost of a child who died unbaptised, asking travellers to carry it to a graveyard."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Das Myling ist ein Gespenst aus Skandinavien. Es ist die Seele eines Kindes, das unerwünscht starb und nie getauft und beerdigt wurde.",
+    "origin_and_history": "In Norwegen und Island heißt es Utburd, auf Finnisch Ihtiriekko. Der Name erinnert an „ausgesetzt“ und „zusätzliche Last“, was erklärt, warum es schwerer wird. Hinter der Sage stehen die Not und die Scham armer Familien früherer Zeiten.",
+    "stories_and_traits": "Nachts singt oder ruft es, springt einem einsamen Wanderer auf den Rücken und will zum Friedhof getragen werden. Je näher man kommt, desto schwerer wird es. Es ruft: „Gib mir einen Namen!“ Antwortet man „Du kannst meinen haben“, findet es Frieden.",
+    "today": "Das Myling gehört zu den bekanntesten Gruselgestalten Schwedens. Die Sage erinnert daran, wie wichtig früher eine Beerdigung auf geweihter Erde war.",
+    "think_about_it": "Warum wollen Geschichten über ruhelose Tote oft, dass jemand freundlich zu ihnen ist?"
+   },
+   "en": {
+    "summary": "The myling is a ghost from Scandinavia. It is the soul of a child that died unwanted and was never baptised or buried.",
+    "origin_and_history": "In Norway and Iceland it is called utburd, in Finnish ihtiriekko. The name recalls \"abandoned\" and \"extra burden\", which explains why it grows heavy. Behind the legend lie the hardship and shame of poor families in the past.",
+    "stories_and_traits": "At night it sings or calls, leaps onto a lone traveller's back and wants to be carried to a graveyard. The closer you get, the heavier it becomes. It cries: \"Give me a name!\" If you answer \"You can take mine\", it finds peace.",
+    "today": "The myling is one of Sweden's best-known spooky figures. The legend reminds us how important a burial in consecrated ground once was.",
+    "think_about_it": "Why do stories about restless dead so often ask for someone to be kind to them?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Myling"
+  ],
+  "korrekturen": "Entwurf »Swedish« erweitert: Quelle nennt Skandinavien mit Verwandten (utburd, útburður, ihtiriekko). Die Ursache des Todes ist in der Quelle brutal; hier nur als »unerwünscht gestorben« geschrieben. Namens-Erlösung belegt; Eisenschere half laut Quelle nicht, weggelassen. Das Myling tötet laut Quelle, wenn man den Friedhof nicht erreicht, weggelassen.",
+  "fsk": 12,
+  "fsk_grund": "Trauriges Kindergespenst; Todesumstände nur angedeutet (ungewollt gestorben), keine Details.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was ruft das Myling dem Wanderer zu?",
+     "en": "What does the myling call to the traveller?"
+    },
+    "antworten": {
+     "de": [
+      "„Gib mir einen Namen!“",
+      "„Gib mir dein Brot!“",
+      "„Zünde eine Kerze an!“"
+     ],
+     "en": [
+      "\"Give me a name!\"",
+      "\"Give me your bread!\"",
+      "\"Light a candle!\""
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie findet das Myling Frieden?",
+     "en": "How does the myling find peace?"
+    },
+    "antworten": {
+     "de": [
+      "Jemand sagt: „Du kannst meinen Namen haben“",
+      "Man trägt es dreimal um die Kirche",
+      "Man gibt ihm Milch"
+     ],
+     "en": [
+      "Someone says \"You can take my name\"",
+      "It is carried round the church three times",
+      "It is given milk"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt, auf dem Waldweg höre man nachts ein dünnes Singen, und dann sei einem Mann etwas auf den Rücken gesprungen.",
+   "en": "They say you can hear thin singing on the forest path at night, and then something jumped onto a man's back."
+  },
+  "gruss": {
+   "de": "Trag mich, trag mich... Ich bin so müde und habe keinen Namen.",
+   "en": "Carry me, carry me... I am so tired and have no name."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "strzyga": {
+  "name": {
+   "de": "Strzyga",
+   "en": "Strzyga"
+  },
+  "hintergrund": {
+   "de": "Polnisches Nachtwesen mit zwei Seelen, das als Eule fliegen und Reisende bedrohen soll.",
+   "en": "Polish night being with two souls, said to fly as an owl and threaten travellers."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Strzyga ist ein meist weibliches Dämonenwesen aus polnischen und schlesischen Volkserzählungen. Sie wird mit dem Vampir verglichen.",
+    "origin_and_history": "Der Name hängt mit dem lateinischen „strix“ (Eule) zusammen, doch wie das Wort ins Polnische kam, ist unklar. Vor dem 18. Jahrhundert konnte Strzyga auch einen Vampir meinen, später wurde sie mehr mit Hexerei verbunden. Die meisten Belege sind Volkskundesammlungen des 19. und 20. Jahrhunderts.",
+    "stories_and_traits": "Es hieß, wer mit zwei Seelen, zwei Herzen oder zwei Zahnreihen geboren werde, könne zur Strzyga werden. Nur eine Seele gehe ins Jenseits, die andere erwecke den Körper. Nachts flog sie als Eule und bedrohte Wanderer. Andere Berichte sagen, sie tue niemandem etwas, sondern kündige nur einen Tod an.",
+    "today": "Die Strzyga ist heute ein beliebtes Monster in Büchern und Spielen. Die Geschichten zeigen, wie Menschen früher Besonderheiten bei Geburten zu erklären versuchten.",
+    "think_about_it": "Warum hielten Menschen früher Besonderheiten bei der Geburt für ein Zeichen von etwas Unheimlichem?"
+   },
+   "en": {
+    "summary": "The strzyga is a usually female demon from Polish and Silesian folklore. She is compared to a vampire.",
+    "origin_and_history": "The name is linked to the Latin \"strix\" (owl), but how the word entered Polish is unclear. Before the 18th century strzyga could also mean a vampire, later it became more tied to witchcraft. Most evidence is folklore collections of the 19th and 20th centuries.",
+    "stories_and_traits": "It was said that a person born with two souls, two hearts or two sets of teeth could become a strzyga. Only one soul went to the afterlife, the other woke the body. At night she flew as an owl and threatened travellers. Other accounts say she harms nobody but only announces a death.",
+    "today": "Today the strzyga is a popular monster in books and games. The stories show how people once tried to explain unusual births.",
+    "think_about_it": "Why did people in the past see unusual features at birth as a sign of something uncanny?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Strzyga"
+  ],
+  "korrekturen": "Entwurf »feeds on blood« teils belegt, teils widerspricht die Quelle: manche Berichte sagen, die Strzyga tue nichts, sondern kündige nur den Tod an. Quellenlage dünn (Wikipedia, selbst mit Hinweisen auf Mängel); Details zu Zwei-Seelen/Herzen schwanken. Bekämpfungsmethoden (Köpfen, Pfählen) weggelassen.",
+  "fsk": 12,
+  "fsk_grund": "Vampirähnliches Nachtwesen; Blutsaugen nur angedeutet, keine Gewaltdetails.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Womit hängt der Name „Strzyga“ zusammen?",
+     "en": "What is the name \"strzyga\" linked to?"
+    },
+    "antworten": {
+     "de": [
+      "Mit dem lateinischen Wort für Eule",
+      "Mit dem polnischen Wort für Nacht",
+      "Mit dem Wort für Schatten"
+     ],
+     "en": [
+      "With the Latin word for owl",
+      "With the Polish word for night",
+      "With the word for shadow"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Woran erkannte man angeblich eine künftige Strzyga?",
+     "en": "How was a future strzyga supposedly recognised?"
+    },
+    "antworten": {
+     "de": [
+      "An zwei Seelen, zwei Herzen oder zwei Zahnreihen",
+      "An roten Haaren",
+      "An einem Muttermal auf der Hand"
+     ],
+     "en": [
+      "Two souls, two hearts or two sets of teeth",
+      "Red hair",
+      "A birthmark on the hand"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt, nachts kreise eine große Eule mit menschlichem Blick über dem Friedhof.",
+   "en": "They say a large owl with a human gaze circles over the graveyard at night."
+  },
+  "gruss": {
+   "de": "Uhuu... Zwei Seelen habe ich, und beide sind wach.",
+   "en": "Hoo-hoo... I have two souls, and both are awake."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "drekavac": {
+  "name": {
+   "de": "Drekavac",
+   "en": "Drekavac"
+  },
+  "hintergrund": {
+   "de": "Südslawisches Nachtwesen, das schreit; mit ungetauften Toten verbunden.",
+   "en": "South Slavic night being that screams, linked to unbaptised dead."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Drekavac ist ein Wesen der südslawischen Volkserzählungen. Sein Name bedeutet etwa „der Schreier“.",
+    "origin_and_history": "Der Name kommt vom Verb „drečati“ (kreischen). Man hielt ihn für die Seele eines Sünders oder eines Kindes, das ungetauft starb. Die Berichte reichen von Ostserbien über Bosnien bis nach Westserbien und unterscheiden sich stark.",
+    "stories_and_traits": "Mal zeigt er sich als Untoter, mal als hundeähnliche Gestalt, einbeiniges Wesen mit glühenden Augen oder als Tier wie Fohlen, Katze oder Vogel. Am aktivsten war er nachts, besonders in den „ungetauften Tagen“ nach Weihnachten. Erscheint er als Kind, kündigt er einen Tod an, als Tier eine Viehkrankheit. Hunde und helles Licht sollen ihn vertreiben.",
+    "today": "Der Drekavac diente vor allem als Schreckfigur für Kinder. Manche Forschende vermuten, dass hinter den Schreien Eulen oder andere Tiere stecken.",
+    "think_about_it": "Welche Geräusche in der Nacht können unheimlich klingen, obwohl Tiere sie machen?"
+   },
+   "en": {
+    "summary": "The drekavac is a being from South Slavic folklore. Its name means roughly \"the screamer\".",
+    "origin_and_history": "The name comes from the verb \"drečati\" (to screech). It was thought to be the soul of a sinner or of a child who died unbaptised. Reports range from eastern Serbia to Bosnia and western Serbia and differ widely.",
+    "stories_and_traits": "Sometimes he appears as an undead man, sometimes as a dog-like figure, a one-legged creature with glowing eyes, or an animal such as a foal, cat or bird. He was most active at night, especially in the \"unbaptised days\" after Christmas. If he appears as a child he foretells a death, as an animal a cattle disease. Dogs and bright light are said to drive him away.",
+    "today": "The drekavac was mainly a cautionary figure for children. Some researchers think the screams may come from owls or other animals.",
+    "think_about_it": "Which night sounds can seem uncanny even though animals make them?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Drekavac"
+  ],
+  "korrekturen": "Entwurf »Serbian« erweitert: südslawisch (Ostserbien, Bosnien, Westserbien). Gestalt in der Quelle sehr uneinheitlich; Eulen-Deutung steht im Entwurf, in der Quelle nicht ausdrücklich, daher als Vermutung formuliert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet der Name „Drekavac“ etwa?",
+     "en": "Roughly what does the name \"drekavac\" mean?"
+    },
+    "antworten": {
+     "de": [
+      "Der Schreier",
+      "Der Wanderer",
+      "Der Wächter"
+     ],
+     "en": [
+      "The screamer",
+      "The wanderer",
+      "The guardian"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was soll den Drekavac vertreiben?",
+     "en": "What is said to drive the drekavac away?"
+    },
+    "antworten": {
+     "de": [
+      "Hunde und helles Licht",
+      "Salz und Wasser",
+      "Glockenläuten"
+     ],
+     "en": [
+      "Dogs and bright light",
+      "Salt and water",
+      "Bell-ringing"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt, in kalten Nächten höre man hinter dem Friedhof einen Schrei, der nach keinem Tier klingt.",
+   "en": "They say that on cold nights you can hear a scream behind the graveyard that sounds like no animal."
+  },
+  "gruss": {
+   "de": "Aaaaah! ... Entschuldige, ich übe nur mein Schreien.",
+   "en": "Aaaaah! ... Sorry, I am just practising my screaming."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "strigoi": {
+  "name": {
+   "de": "Strigoi / Moroi",
+   "en": "Strigoi / Moroi"
+  },
+  "hintergrund": {
+   "de": "Rumänische Unruhegeister: Tote oder lebende Zauberer, die Kraft rauben.",
+   "en": "Romanian troubled spirits: dead or living sorcerers who drain strength."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Strigoi sind unruhige Wesen der rumänischen Volkserzählungen. Es sind entweder Tote, die aus dem Grab steigen, oder lebende Menschen mit Zauberkräften.",
+    "origin_and_history": "Der Name hängt mit lateinisch „strix“ (Eule, Hexe) und dem rumänischen Verb für „schreien“ zusammen. In manchen Gegenden Rumäniens heißen sie auch Moroi. Strigoi gehören zu den Wurzeln der Vampirvorstellungen.",
+    "stories_and_traits": "Ein lebender Strigoi konnte etwa ein siebtes Kind gleichen Geschlechts sein. Man sagte ihnen nach, sie könnten sich verwandeln, unsichtbar werden und Lebenskraft rauben. Sie wurden für Dürre, gestohlene Milch und Tierseuchen verantwortlich gemacht. Knoblauch und Weihrauch sollen sie abhalten.",
+    "today": "Oft heißen sie Verwandte Draculas, doch Bram Stokers Roman ist eine Erfindung eines Schriftstellers. Noch 2004 kam es in Rumänien zu einem Fall, in dem eine Familie ein Grab öffnete.",
+    "think_about_it": "Warum gaben Dorfgemeinschaften verborgenen Wesen die Schuld für Krankheit oder schlechtes Wetter?"
+   },
+   "en": {
+    "summary": "Strigoi are troubled beings of Romanian folklore. They are either dead who rise from the grave or living people with magical powers.",
+    "origin_and_history": "The name is related to Latin \"strix\" (owl, witch) and the Romanian verb for \"to scream\". In some regions they are also called moroi. Strigoi are among the roots of vampire ideas.",
+    "stories_and_traits": "A living strigoi could be, for example, a seventh child of the same sex. They were said to shape-shift, become invisible and drain vitality. They were blamed for drought, stolen milk and cattle disease. Garlic and incense are said to keep them away.",
+    "today": "They are often called relatives of Dracula, but Bram Stoker's novel is a writer's invention. As late as 2004 a case in Romania involved a family opening a grave.",
+    "think_about_it": "Why did village communities blame hidden beings for illness or bad weather?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Strigoi"
+  ],
+  "korrekturen": "Entwurf passt. Strigoi und Moroi: in der Quelle ist Moroi eine regionale Bezeichnung für Strigoi (West-Transsylvanien, Walachei, Oltenien); die Unterscheidung schwankt. Verwandtschaft zu Dracula ist nur eine moderne Deutung. Köpfen und Pfählen bewusst weggelassen. Quelle: Wikipedia, Detailangaben variieren.",
+  "fsk": 12,
+  "fsk_grund": "Untote, die Kraft rauben; gruselig, ohne Gewaltdetails.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer konnte ein lebender Strigoi werden?",
+     "en": "Who could become a living strigoi?"
+    },
+    "antworten": {
+     "de": [
+      "Zum Beispiel ein siebtes Kind gleichen Geschlechts",
+      "Jeder, der nachts pfeift",
+      "Ein Kind, das im Winter geboren wurde"
+     ],
+     "en": [
+      "For example a seventh child of the same sex",
+      "Anyone who whistles at night",
+      "A child born in winter"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wofür machte man Strigoi verantwortlich?",
+     "en": "What were strigoi blamed for?"
+    },
+    "antworten": {
+     "de": [
+      "Dürre, gestohlene Milch und Tierseuchen",
+      "Sturmfluten und Lawinen",
+      "Verlorene Schlüssel"
+     ],
+     "en": [
+      "Drought, stolen milk and cattle disease",
+      "Floods and avalanches",
+      "Lost keys"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt, im Dorf hinter dem Berg sei die Milch sauer geworden, seit ein Nachbar nachts durch die Gassen schleicht.",
+   "en": "They say in the village behind the hill the milk turned sour ever since a neighbour began creeping through the lanes at night."
+  },
+  "gruss": {
+   "de": "Gute Nacht, kleiner Mensch. Dein Dorf schläft, aber ich nicht.",
+   "en": "Good night, little human. Your village sleeps, but I do not."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "ankou": {
+  "name": {
+   "de": "Ankou",
+   "en": "Ankou"
+  },
+  "hintergrund": {
+   "de": "Gerippe-Gestalt der Bretagne, die mit ihrem Karren die Toten holt.",
+   "en": "Skeletal figure of Brittany who collects the dead with his cart."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Ankou ist der Diener des Todes in der bretonischen, kornischen und walisischen Überlieferung.",
+    "origin_and_history": "Über seine Herkunft gibt es mehrere Geschichten: Mal ist er das erste Kind von Adam und Eva, mal ein grausamer Prinz, der gegen den Tod verlor und zum Wandern verflucht wurde. Jede bretonische Gemeinde hat ihren eigenen Ankou.",
+    "stories_and_traits": "Er erscheint als Mann oder Gerippe im schwarzen Umhang mit großem Hut, manchmal nur als Schatten. Er fährt einen knarrenden Karren oder eine schwarze Kutsche. Der Ankou ist eine Aufgabe: Wer in einer Gemeinde als Letzter im Jahr stirbt, wird im nächsten Jahr ihr Ankou.",
+    "today": "Quietschende Räder nannte man „Karrigell an Ankou“, den Ruf der Eule „Labous an Ankou“. Er ist auch am Taufbecken von La Martyre abgebildet. Heute kommt er in Büchern und Spielen vor.",
+    "think_about_it": "Warum zeigt man den Tod in vielen Kulturen als Gestalt mit einem Wagen oder einer Sense?"
+   },
+   "en": {
+    "summary": "The Ankou is the servant of death in Breton, Cornish and Welsh tradition.",
+    "origin_and_history": "There are several stories about his origin: sometimes he is the first child of Adam and Eve, sometimes a cruel prince who lost a contest against Death and was cursed to wander. Every Breton parish has its own Ankou.",
+    "stories_and_traits": "He appears as a man or skeleton in a black cloak and wide hat, sometimes only as a shadow. He drives a creaking cart or a black coach. The Ankou is a role: the last person to die in a parish during the year becomes its Ankou for the next year.",
+    "today": "Squealing wheels were called \"Karrigell an Ankou\", the cry of an owl \"Labous an Ankou\". He is also carved on the baptismal font at La Martyre. Today he appears in books and games.",
+    "think_about_it": "Why do many cultures show death as a figure with a cart or a scythe?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Ankou"
+  ],
+  "korrekturen": "Begegnung wie im Entwurf (riddle). Belegt: Herkunftsgeschichten, letzter Toter wird Ankou, Taufbecken La Martyre. Gerippe-Darstellung an Beinhäusern/Kirchenschnitzereien steht nicht in der gelesenen Quelle und wurde weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer wird im nächsten Jahr der Ankou einer Gemeinde?",
+     "en": "Who becomes a parish's Ankou the next year?"
+    },
+    "antworten": {
+     "de": [
+      "Wer im Jahr als Letzter in der Gemeinde stirbt",
+      "Der Älteste im Dorf",
+      "Der Pfarrer"
+     ],
+     "en": [
+      "The last person in the parish to die that year",
+      "The oldest person in the village",
+      "The priest"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was nennt man in der Bretagne „Karrigell an Ankou“?",
+     "en": "What is called \"Karrigell an Ankou\" in Brittany?"
+    },
+    "antworten": {
+     "de": [
+      "Quietschende Räder",
+      "Den Ruf der Eule",
+      "Den Wind im Friedhof"
+     ],
+     "en": [
+      "Squealing wheels",
+      "The cry of an owl",
+      "The wind in the graveyard"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt, nachts quietsche auf dem Feldweg ein Karren, obwohl niemand zu sehen ist.",
+   "en": "They say a cart squeaks along the field path at night although nobody can be seen."
+  },
+  "gruss": {
+   "de": "Mein Karren quietscht, nicht wahr? Ich halte nur kurz an, um dir ein Rätsel zu stellen.",
+   "en": "My cart squeaks, doesn't it? I only stop for a moment to ask you a riddle."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe Städte, aber keine Häuser, Wälder, aber keine Bäume, und Wasser, aber keine Fische. Was bin ich?",
+    "en": "I have cities but no houses, forests but no trees, and water but no fish. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Landkarte",
+     "Ein Traum",
+     "Ein Spiegel"
+    ],
+    "en": [
+     "A map",
+     "A dream",
+     "A mirror"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Mein Karren fährt heute ohne dich weiter.",
+    "en": "Correct! My cart drives on without you today."
+   },
+   "falsch": {
+    "de": "Nicht ganz. Denk nach, ich habe Zeit. Ich habe immer Zeit.",
+    "en": "Not quite. Think again, I have time. I always have time."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "kludde": {
+  "name": {
+   "de": "Kludde",
+   "en": "Kludde"
+  },
+  "hintergrund": {
+   "de": "Flämischer Gestaltwandler: schwarzer Hund, Katze oder Vogel, der Nachtwanderer erschreckt.",
+   "en": "Flemish shape-shifter: black dog, cat or bird that frightens night walkers."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Kludde ist ein Gestaltwandler aus der flämischen und südniederländischen Überlieferung.",
+    "origin_and_history": "Seine Herkunft ist nicht überliefert, er gilt als Sagengestalt. Man kennt ihn an der Schelde, um Dendermonde, bei Antwerpen und in Flämisch-Brabant. Je nach Ort heißt er Kleudde oder Kledden.",
+    "stories_and_traits": "Er erscheint nur nachts als schwarzer Hund auf den Hinterbeinen, große schwarze Katze oder riesiger Vogel. Er versteckt sich unter Brücken oder in hohlen Bäumen, und man hört seine rasselnde Kette am linken Fußgelenk. Er springt Wanderern auf den Rücken und lässt sich bis zum Morgen tragen. Er kann wachsen und schrumpfen.",
+    "today": "Heute lebt der Kludde in Dorfsagen und Festen Flanderns fort. Manche Geschichten erzählen, dass Gebet oder Mut gegen ihn helfen.",
+    "think_about_it": "Warum warnten Eltern ihre Kinder mit solchen Geschichten vor dem nächtlichen Weg?"
+   },
+   "en": {
+    "summary": "The Kludde is a shape-shifter from Flemish and southern Dutch folklore.",
+    "origin_and_history": "No origin story is recorded, and he is regarded as a legendary figure. He is known along the Scheldt, around Dendermonde, near Antwerp and in Flemish Brabant. Depending on the place he is called Kleudde or Kledden.",
+    "stories_and_traits": "He appears only at night as a black dog on its hind legs, a large black cat or a giant bird. He hides under bridges or in hollow trees, and you can hear his rattling chain on the left ankle. He jumps on walkers' backs and makes them carry him until dawn. He can grow and shrink.",
+    "today": "Today the Kludde lives on in village tales and Flemish festivals. Some stories say that prayer or courage helps against him.",
+    "think_about_it": "Why did parents warn their children about the night road with such stories?"
+   }
+  },
+  "quellen": [
+   "https://nl.wikipedia.org/wiki/Kludde"
+  ],
+  "korrekturen": "Entwurf: »Black dog or creature« belegt (Hund, Katze, Vogel, Behaarter). Holunder (elder): nicht belegt, weggelassen. Chronologie: Quelle nl.wikipedia nennt keine Herkunft; en.wikipedia-Seite nicht gefunden.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Woran hört man den Kludde kommen?",
+     "en": "How can you hear the Kludde coming?"
+    },
+    "antworten": {
+     "de": [
+      "An einer rasselnden Kette",
+      "An einer Glocke",
+      "An einem Pfeifen"
+     ],
+     "en": [
+      "A rattling chain",
+      "A bell",
+      "A whistle"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie lange muss man den Kludde tragen?",
+     "en": "How long must you carry the Kludde?"
+    },
+    "antworten": {
+     "de": [
+      "Bis zum Morgen",
+      "Bis zur Kirche",
+      "Bis zum nächsten Dorf"
+     ],
+     "en": [
+      "Until dawn",
+      "To the church",
+      "To the next village"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt, unter der Brücke rassele nachts eine Kette, und mal sei es ein Hund, mal eine Katze gewesen.",
+   "en": "They say a chain rattles under the bridge at night, and sometimes it was a dog, sometimes a cat."
+  },
+  "gruss": {
+   "de": "Rassel, rassel... Wer geht da so spät noch allein?",
+   "en": "Rattle, rattle... who walks alone so late?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "santa-compa-a": {
+  "name": {
+   "de": "Santa Compaña",
+   "en": "Santa Compaña"
+  },
+  "hintergrund": {
+   "de": "Galicische Prozession der Seelen; ein Lebender muss sie anführen.",
+   "en": "Galician procession of souls, led by a living person."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Santa Compaña ist ein Volksglaube aus dem Nordwesten Spaniens. Es ist eine nächtliche Prozession der Seelen Verstorbener.",
+    "origin_and_history": "Der Glaube ist in Galicien, Asturien und Nordportugal bekannt. Er gleicht der Wilden Jagd der germanischen Sagen und ähnelt der irischen Banshee und dem bretonischen Ankou.",
+    "stories_and_traits": "Ab Mitternacht ziehen weiße, verhüllte Gestalten mit brennenden Kerzen über die Dorfwege. Ein Lebender, meist ein Gemeindemitglied, führt sie mit einem Kreuz oder einem Kessel Weihwasser. Am Tag erinnert er sich an nichts, ist aber müde. Als Schutz soll ein Kreidekreis helfen, in den man tritt.",
+    "today": "Die Prozession kündigt einen Tod an: Sie besucht Häuser, in denen er bevorsteht. Manche spüren nur einen Schauer oder sehen Lichter. Heute lebt sie in Erzählungen und Festen Galiciens weiter.",
+    "think_about_it": "Wie verbinden solche Geschichten Ehrfurcht vor den Verstorbenen mit Angst?"
+   },
+   "en": {
+    "summary": "The Santa Compaña is a folk belief from northwestern Spain. It is a night procession of the souls of the dead.",
+    "origin_and_history": "The belief is known in Galicia, Asturias and northern Portugal. It resembles the Wild Hunt of Germanic legend and is comparable to the Irish banshee and the Breton Ankou.",
+    "stories_and_traits": "From midnight hooded white figures with burning candles move along village paths. A living person, usually a parishioner, leads them carrying a cross or a cauldron of holy water. By day he remembers nothing but is tired. A chalk circle that you step into is said to protect.",
+    "today": "The procession announces a death: it visits houses where one is due. Some people only feel a shiver or see lights. Today it lives on in Galician stories and festivals.",
+    "think_about_it": "How do such stories combine respect for the dead with fear?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Santa_Compa%C3%B1a"
+  ],
+  "korrekturen": "Entwurf: »the living person who sees it is forced to join« ungenau. Belegt: Ein Lebender wird zum Anführer und kann den Zwang weitergeben; Schutz durch Kreidekreis oder flach auf den Boden legen. Sehen kann sie laut Quelle nicht jeder. Herkunft aus Wilder Jagd/Keltenglauben nur Vermutung.",
+  "fsk": 12,
+  "fsk_grund": "Prozession von Totenseelen; gruselig, ohne Gewaltdetails.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was trägt der lebende Anführer der Santa Compaña?",
+     "en": "What does the living leader of the Santa Compaña carry?"
+    },
+    "antworten": {
+     "de": [
+      "Ein Kreuz oder einen Kessel mit Weihwasser",
+      "Eine Fackel und ein Schwert",
+      "Eine Laterne und eine Glocke"
+     ],
+     "en": [
+      "A cross or a cauldron of holy water",
+      "A torch and a sword",
+      "A lantern and a bell"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was soll als Schutz vor der Prozession helfen?",
+     "en": "What is said to protect against the procession?"
+    },
+    "antworten": {
+     "de": [
+      "Ein Kreidekreis, in den man tritt",
+      "Eine geschlossene Tür",
+      "Ein Lied"
+     ],
+     "en": [
+      "A chalk circle you step into",
+      "A closed door",
+      "A song"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt, in mancher Nacht sehe man auf dem Dorfweg kleine Lichter wandern, und es rieche nach Wachs.",
+   "en": "They say on some nights you can see little lights moving along the village path, and it smells of wax."
+  },
+  "gruss": {
+   "de": "Hörst du die Schritte? Wir ziehen weiter, Kerze für Kerze.",
+   "en": "Do you hear the footsteps? We move on, candle by candle."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "vrykolakas": {
+  "name": {
+   "de": "Vrykolakas",
+   "en": "Vrykolakas"
+  },
+  "hintergrund": {
+   "de": "Griechischer Wiedergänger, oft mit dem Vampir verwechselt.",
+   "en": "Greek revenant, often confused with the vampire."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Vrykolakas ist ein unheilbringender Untoter der griechischen Volkserzählungen. Er wird oft dem slawischen Vampir gleichgesetzt.",
+    "origin_and_history": "Der Name stammt vom bulgarischen „vǎrkolak“, was ursprünglich Werwolf bedeutete. Schon die alten Griechen glaubten, Tote könnten zwischen Leben und Tod wieder erwachen. Später galt als häufigste Ursache ein Kirchenbann (Exkommunikation) oder eine Bestattung ohne Segen.",
+    "stories_and_traits": "Der Körper verwest nicht, sondern wirkt aufgedunsen und rötlich. Der Vrykolakas geht um, klopft an Türen und verursacht Spuk. Man riet, erst beim zweiten Klopfen zu antworten. Zum Schutz begrub man Tote verkehrt herum oder legte Sicheln neben das Grab.",
+    "today": "Westeuropa lernte den Vrykolakas im 17. Jahrhundert durch Reiseberichte kennen. Heute kommt er in Büchern und Spielen vor, oft vermischt mit dem Vampir.",
+    "think_about_it": "Warum war es früher so wichtig, dass jeder ein ordentliches Begräbnis bekam?"
+   },
+   "en": {
+    "summary": "The vrykolakas is a harmful undead being of Greek folklore. It is often equated with the Slavic vampire.",
+    "origin_and_history": "The name comes from the Bulgarian \"vǎrkolak\", which originally meant werewolf. Even the ancient Greeks believed the dead could reawaken in a state between life and death. Later the most common cause was said to be excommunication or burial without a blessing.",
+    "stories_and_traits": "The body does not decay but looks swollen and ruddy. The vrykolakas roams, knocks on doors and causes disturbances. People advised answering only the second knock. For protection the dead were buried upside down or sickles were laid near the grave.",
+    "today": "Western Europe learned of the vrykolakas through 17th-century travel reports. Today it appears in books and games, often mixed up with the vampire.",
+    "think_about_it": "Why was it once so important that everyone received a proper burial?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Vrykolakas"
+  ],
+  "korrekturen": "Entwurf (Exkommunikation, Griechenland) belegt. Er wird oft mit dem Vampir gleichgesetzt, laut Quelle aber eher Zombie/Ghul (isst Fleisch, Lebern); das wurde weggelassen. Vernichtungsarten (Köpfen, Pfählen) weggelassen. Frühe Reiseberichte (1657, Santorin) belegt.",
+  "fsk": 12,
+  "fsk_grund": "Rastloser Toter; gruselig, ohne Gewaltdetails.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was ist laut Volksglauben die häufigste Ursache für einen Vrykolakas?",
+     "en": "What is the most common cause of a vrykolakas in folk belief?"
+    },
+    "antworten": {
+     "de": [
+      "Ein Kirchenbann (Exkommunikation)",
+      "Ein Blitzschlag",
+      "Ein Fluch der Nachbarn"
+     ],
+     "en": [
+      "Excommunication",
+      "A lightning strike",
+      "A neighbours' curse"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie soll man auf ein nächtliches Klopfen des Vrykolakas reagieren?",
+     "en": "How should you react to the vrykolakas knocking?"
+    },
+    "antworten": {
+     "de": [
+      "Erst beim zweiten Klopfen antworten",
+      "Gar nicht öffnen und rufen",
+      "Sofort laut singen"
+     ],
+     "en": [
+      "Answer only at the second knock",
+      "Never open and shout",
+      "Sing loudly at once"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt, nachts klopfe es an den Türen des Dorfes, und wer beim ersten Mal antwortet, hat Pech.",
+   "en": "They say that at night someone knocks on the village doors, and whoever answers the first time is unlucky."
+  },
+  "gruss": {
+   "de": "Klopf, klopf. Warum öffnest du nicht? Ich bin doch nur ein Nachbar.",
+   "en": "Knock, knock. Why do you not open? I am just a neighbour."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "c-n-annwn": {
+  "name": {
+   "de": "Cŵn Annwn",
+   "en": "Cŵn Annwn"
+  },
+  "hintergrund": {
+   "de": "Geisterhunde der Walisischen Anderswelt Annwn; ihr Bellen gilt als Todesvorzeichen.",
+   "en": "Spectral hounds of the Welsh otherworld Annwn; their baying is an omen of death."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Cŵn Annwn sind Geisterhunde der walisischen Sagen. Sie gehören zu Annwn, der Anderswelt.",
+    "origin_and_history": "In der alten walisischen Überlieferung war Annwn ein Ort der Fülle und ewigen Jugend, kein Ort der Strafe. Erst spätere christliche Erzähler machten die Hunde zu „Höllenhunden“. Ihr Herr ist Arawn, der König von Annwn.",
+    "stories_and_traits": "Ihr Knurren ist aus der Ferne am lautesten und wird beim Näherkommen leiser. In Wales verglich man es mit dem nächtlichen Rufen ziehender Wildgänse. Die Hunde jagen Übeltäter und begleiten Seelen in die Anderswelt, und ihr Erscheinen gilt als Todesvorzeichen. Verwandt sind die englischen Gabriel Hounds der Wilden Jagd.",
+    "today": "Die Cŵn Annwn sind Teil der großen europäischen Sagen von der Wilden Jagd. Heute tauchen sie in Büchern und Spielen auf.",
+    "think_about_it": "Wie können Geräusche aus der Natur, wie Gänserufe, zu einer Sage werden?"
+   },
+   "en": {
+    "summary": "The Cŵn Annwn are spectral hounds of Welsh legend. They belong to Annwn, the otherworld.",
+    "origin_and_history": "In old Welsh tradition Annwn was a place of plenty and eternal youth, not of punishment. Only later Christian storytellers made the hounds \"Hounds of Hell\". Their master is Arawn, king of Annwn.",
+    "stories_and_traits": "Their growling is loudest at a distance and gets softer as they approach. In Wales people compared it with the night calls of migrating geese. The hounds chase wrongdoers and escort souls to the otherworld, and their appearance is seen as a death omen. Related are the English Gabriel Hounds of the Wild Hunt.",
+    "today": "The Cŵn Annwn are part of the great European tales of the Wild Hunt. Today they appear in books and games.",
+    "think_about_it": "How can natural sounds, like the calls of geese, grow into a legend?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Cwn_Annwn"
+  ],
+  "korrekturen": "Begegnung riddle wie im Entwurf. Entwurf »white with red ears«: in der gelesenen Quelle nicht belegt, weggelassen. Annwn war ursprünglich kein Strafort. Gänse-Erklärung belegt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie klingt das Bellen der Cŵn Annwn beim Näherkommen?",
+     "en": "How does the baying of the Cŵn Annwn sound as they come closer?"
+    },
+    "antworten": {
+     "de": [
+      "Leiser als aus der Ferne",
+      "Immer lauter",
+      "Wie eine Glocke"
+     ],
+     "en": [
+      "Softer than from afar",
+      "Ever louder",
+      "Like a bell"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wer ist der Herr der Hunde?",
+     "en": "Who is the master of the hounds?"
+    },
+    "antworten": {
+     "de": [
+      "Arawn, König von Annwn",
+      "Pwyll, Prinz von Dyfed",
+      "Der Heilige Davids"
+     ],
+     "en": [
+      "Arawn, king of Annwn",
+      "Pwyll, prince of Dyfed",
+      "Saint David"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt, nachts bellten hoch am Himmel Hunde, und ihr Bellen werde leiser, je näher sie kämen.",
+   "en": "They say dogs bark high in the night sky, and their barking gets softer the closer they come."
+  },
+  "gruss": {
+   "de": "Hörst du uns? Wir sind nah, auch wenn wir leise klingen.",
+   "en": "Do you hear us? We are near, even if we sound quiet."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe Zähne, aber ich beiße nie. Du brauchst mich jeden Morgen. Was bin ich?",
+    "en": "I have teeth but I never bite. You use me every morning. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Kamm",
+     "Ein Schlüsselbund",
+     "Ein Schal"
+    ],
+    "en": [
+     "A comb",
+     "A bunch of keys",
+     "A scarf"
+    ]
+   },
+   "geloest": {
+    "de": "Wuff! Richtig. Du darfst weiter.",
+    "en": "Woof! Correct. You may pass."
+   },
+   "falsch": {
+    "de": "Winsel... das stimmt nicht ganz. Versuch es noch einmal.",
+    "en": "Whine... not quite right. Try again."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "cerberos": {
+  "name": {
+   "de": "Kerberos",
+   "en": "Cerberus"
+  },
+  "hintergrund": {
+   "de": "Vielköpfiger Hund, der die Toten im Hades hält; von Herakles bezwungen, von Orpheus eingelullt.",
+   "en": "Many-headed hound that keeps the dead in; overcome by Heracles, lulled by Orpheus."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Kerberos ist der vielköpfige Wachhund am Eingang zur griechischen Unterwelt.",
+    "origin_and_history": "Der Dichter Hesiod nennt ihn ein Kind der Ungeheuer Echidna und Typhon und gibt ihm fünfzig Köpfe. Meist beschreibt man ihn mit drei Köpfen, einem Schlangenschwanz und Schlangen am Körper.",
+    "stories_and_traits": "Er lässt die Toten hinein, aber nicht wieder hinaus. Herakles musste ihn in seiner letzten Arbeit ohne Waffen bezwingen und ans Licht bringen, zeigte ihn dem König und brachte ihn zurück. Orpheus beruhigte ihn mit seiner Leier. In Vergils Aeneis wirft die Sibylle ihm einen Kuchen mit Honig und Kräutern zu, der ihn einschlafen lässt.",
+    "today": "Nach ihm benannte man das Computer-Protokoll Kerberos und ein Sternbild. Ein dreiköpfiger Hund kommt als Fluffy in Harry Potter vor.",
+    "think_about_it": "Stärke, Musik oder ein Kuchen: Welche Art, am Wächter vorbeizukommen, findest du am klügsten?"
+   },
+   "en": {
+    "summary": "Cerberus is the many-headed watchdog at the entrance to the Greek underworld.",
+    "origin_and_history": "The poet Hesiod calls him a child of the monsters Echidna and Typhon and gives him fifty heads. Usually he is described with three heads, a serpent's tail and snakes on his body.",
+    "stories_and_traits": "He lets the dead in but not out. In his final labour Heracles had to overpower him without weapons and bring him into the light, showed him to the king and returned him. Orpheus calmed him with his lyre. In Virgil's Aeneid the Sibyl throws him a cake with honey and herbs that puts him to sleep.",
+    "today": "The computer protocol Kerberos and a constellation are named after him. A three-headed dog appears as Fluffy in Harry Potter.",
+    "think_about_it": "Strength, music or a cake: which way of getting past the guard do you find cleverest?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Cerberus"
+  ],
+  "korrekturen": "Entwurf passt. Der Entwurf nannte Heracles' Raub als »Sieg über den Tod« als Deutung: nicht belegt, weggelassen. Köpfe schwanken (Hesiod 50, Pindar 100, meist 3). Quelle ist nur zu etwa einem Drittel gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie viele Köpfe gibt Hesiod dem Kerberos?",
+     "en": "How many heads does Hesiod give Cerberus?"
+    },
+    "antworten": {
+     "de": [
+      "Fünfzig",
+      "Drei",
+      "Hundert"
+     ],
+     "en": [
+      "Fifty",
+      "Three",
+      "One hundred"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Womit schläfert die Sibylle bei Vergil den Kerberos ein?",
+     "en": "What does the Sibyl use to put Cerberus to sleep in Virgil?"
+    },
+    "antworten": {
+     "de": [
+      "Mit einem Kuchen aus Honig und Kräutern",
+      "Mit Leiermusik",
+      "Mit einem Zauberwort"
+     ],
+     "en": [
+      "A cake of honey and herbs",
+      "With lyre music",
+      "With a magic word"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt, am Tor der Unterwelt wache ein riesiger Hund, den nur Musik oder ein guter Bissen zähmen könne.",
+   "en": "They say a huge hound guards the gate of the underworld, tamed only by music or a good morsel."
+  },
+  "gruss": {
+   "de": "Drei Mäuler, ein Gedanke: Hier kommt keiner raus.",
+   "en": "Three mouths, one thought: nobody gets out here."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ }
+}

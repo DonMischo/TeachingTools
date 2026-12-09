@@ -1,0 +1,667 @@
+[
+ {
+  "id": "pontianak-kuntilanak",
+  "eintrag": {
+   "name": "Pontianak / Kuntilanak",
+   "native": null,
+   "culture": "Malay and Indonesian",
+   "category": "ghost",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia",
+   "description": "Ghost of a woman who died in pregnancy or childbirth, in white with long hair; announced by a sweet floral scent or a baby's cry.",
+   "stands_for": "Maternal death and vengeance.",
+   "interpretations": [
+    "Reflects historic childbirth mortality and fear of unsettled female death; a major figure in regional horror films."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "pontianak-kuntilanak",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 4,
+    "elu": 6,
+    "ali": -4,
+    "int": 5,
+    "soc": 4
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Ghost of a woman who died in pregnancy or childbirth, in white with long hair; announced by a sweet floral scent or a baby's cry.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "pocong",
+  "eintrag": {
+   "name": "Pocong",
+   "native": null,
+   "culture": "Indonesia",
+   "category": "ghost",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia",
+   "description": "Ghost wrapped in a white burial shroud that hops because its feet are bound.",
+   "stands_for": "Burial duty and unfinished funerary rites.",
+   "interpretations": [
+    "Tied to the idea that the shroud ties must be loosened at burial for the soul to rest, linking the story to Islamic funeral practice."
+   ],
+   "sources": [],
+   "research_note": "Verify."
+  },
+  "spiel": {
+   "creature_sim_id": "pocong",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 3,
+    "elu": 5,
+    "ali": -2,
+    "int": 1,
+    "soc": 1
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Ghost wrapped in a white burial shroud that hops because its feet are bound.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "nightmarchers-huaka-i-p",
+  "eintrag": {
+   "name": "Nightmarchers (Huaka'i pō)",
+   "native": null,
+   "culture": "Hawaii",
+   "category": "ghost procession",
+   "region_group": "Oceania",
+   "region": "oceania",
+   "description": "Ghostly procession of ancient warriors and chiefs seen on certain nights along ancient paths.",
+   "stands_for": "Reverence for ancestors and sacred sites.",
+   "interpretations": [
+    "Lore says to lie face down and stay respectful, and a family ancestor may intervene; it reinforces care for ancestral places."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "nightmarchers-huaka-i-p",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 7,
+    "phy": 6,
+    "elu": 5,
+    "ali": -3,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Ghostly procession of ancient warriors and chiefs seen on certain nights along ancient paths.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "umkhovu",
+  "eintrag": {
+   "name": "Umkhovu",
+   "native": null,
+   "culture": "Zulu",
+   "category": "reanimated servant",
+   "region_group": "Africa",
+   "region": "southern_africa",
+   "description": "Corpse brought back by a sorcerer to serve and carry out harm.",
+   "stands_for": "Misused power over the dead.",
+   "interpretations": [
+    "Reflects fear of sorcery that disrespects death, and strengthens taboos around burial."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "umkhovu",
+   "class": "spirit",
+   "cat": "undead",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 6,
+    "elu": 3,
+    "ali": -5,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Corpse brought back by a sorcerer to serve and carry out harm.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "ghoul",
+  "eintrag": {
+   "name": "Ghoul (Ghula)",
+   "native": null,
+   "culture": "Arabic and Maghrebi",
+   "category": "desert demon",
+   "region_group": "Africa",
+   "region": "north_africa_and_egypt",
+   "description": "Shape-shifting being of deserts and graveyards that preys on travelers and eats the dead.",
+   "stands_for": "Danger of desolate places.",
+   "interpretations": [
+    "A warning about desert travel and unattended graves; became the 'ghoul' of Western horror."
+   ],
+   "sources": [],
+   "research_note": "Check medieval Arabic sources."
+  },
+  "spiel": {
+   "creature_sim_id": "ghoul",
+   "class": "spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 3,
+    "phy": 6,
+    "elu": 6,
+    "ali": -4,
+    "int": 4,
+    "soc": 5
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": 16,
+   "fsk_reason": "horror: feeds on the dead",
+   "background": "Shapeshifting desert demon luring travellers; the grave-robbing image grew in European translations.",
+   "wiki": {
+    "summary": "A ghoul is a shape-changing being of Arabian tradition that haunts lonely places and graveyards.",
+    "origin_and_history": "The Arabic ghul is older than Islam and comes from a word meaning 'to seize'. It is counted among the jinn.",
+    "stories_and_traits": "It was said to lure travellers off their path in the desert, often in disguise. It is also said to feed on the dead.",
+    "today": "Antoine Galland's French Thousand and One Nights brought the graveyard ghoul to Europe. Today ghouls are common monsters in horror and games.",
+    "think_about_it": "Which dangers of desert travel could such a story warn about?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Ghoul"
+    ]
+   },
+   "cat": "undead"
+  }
+ },
+ {
+  "id": "apep-apophis",
+  "eintrag": {
+   "name": "Apep (Apophis)",
+   "native": null,
+   "culture": "Ancient Egypt",
+   "category": "chaos serpent",
+   "region_group": "Africa",
+   "region": "africa_additional",
+   "description": "Giant serpent that attacks the sun god's boat each night.",
+   "stands_for": "Chaos threatening order.",
+   "interpretations": [
+    "Rituals to defeat Apep were performed to keep the cosmos stable.",
+    "The daily victory frames order as a repeated effort."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "apep-apophis",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 9,
+    "phy": 9,
+    "elu": 4,
+    "ali": -5,
+    "int": 5,
+    "soc": 0
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "underworld"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Giant serpent that attacks the sun god's boat each night.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "cadejo",
+  "eintrag": {
+   "name": "Cadejo",
+   "native": null,
+   "culture": "Central America",
+   "category": "spectral dog",
+   "region_group": "Americas",
+   "region": "americas",
+   "description": "Spectral dog; the white one protects travelers and the black one menaces them.",
+   "stands_for": "Protection and danger on night roads.",
+   "interpretations": [
+    "A good-versus-evil pair, with the white one guarding drunk travelers in several tales."
+   ],
+   "sources": [],
+   "research_note": "Verify regional variants."
+  },
+  "spiel": {
+   "creature_sim_id": "cadejo",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 6,
+    "elu": 6,
+    "ali": 0,
+    "int": 4,
+    "soc": 2,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Spectral dog; the white one protects travelers and the black one menaces them.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "chonch-n",
+  "eintrag": {
+   "name": "Chonchón",
+   "native": null,
+   "culture": "Mapuche",
+   "category": "flying head",
+   "region_group": "Americas",
+   "region": "chile",
+   "description": "Sorcerer's head with ear-wings that flies at night calling out.",
+   "stands_for": "Witchcraft and night fear.",
+   "interpretations": [
+    "Reflects beliefs about the transformation of powerful sorcerers."
+   ],
+   "sources": [],
+   "research_note": "Check Mapuche sources."
+  },
+  "spiel": {
+   "creature_sim_id": "chonch-n",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 2,
+    "elu": 7,
+    "ali": -3,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Sorcerer's head with ear-wings that flies at night calling out.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mula-sem-cabe-a",
+  "eintrag": {
+   "name": "Mula sem cabeça",
+   "native": null,
+   "culture": "Brazil",
+   "category": "cursed woman",
+   "region_group": "Americas",
+   "region": "brazil",
+   "description": "Headless, fire-breathing mule said to be a woman cursed for a forbidden affair with a priest.",
+   "stands_for": "Moral warning about sexuality and clergy.",
+   "interpretations": [
+    "Reflects social control of women in colonial and rural societies."
+   ],
+   "sources": [],
+   "research_note": "Verify."
+  },
+  "spiel": {
+   "creature_sim_id": "mula-sem-cabe-a",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 6,
+    "elu": 6,
+    "ali": -3,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Headless, fire-breathing mule said to be a woman cursed for a forbidden affair with a priest.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "el-silb-n",
+  "eintrag": {
+   "name": "El Silbón",
+   "native": null,
+   "culture": "Venezuelan and Colombian llanos",
+   "category": "ghost",
+   "region_group": "Americas",
+   "region": "colombia_venezuela",
+   "description": "Whistling ghost carrying a sack of bones, said to be a son who killed his father.",
+   "stands_for": "Respect for parents and the guilt of violence.",
+   "interpretations": [
+    "His whistle is an omen; a moral tale of family duty."
+   ],
+   "sources": [],
+   "research_note": "Verify Llanos sources."
+  },
+  "spiel": {
+   "creature_sim_id": "el-silb-n",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 4,
+    "elu": 6,
+    "ali": -4,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Whistling ghost carrying a sack of bones, said to be a son who killed his father.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "duppy",
+  "eintrag": {
+   "name": "Duppy",
+   "native": null,
+   "culture": "Jamaica",
+   "category": "ghost",
+   "region_group": "Caribbean",
+   "region": "caribbean",
+   "description": "Spirit of the dead that can be harmful or helpful, with many local varieties.",
+   "stands_for": "The presence of the dead.",
+   "interpretations": [
+    "Blends African ancestor beliefs with Christian ideas; Bob Marley's 'Duppy Conqueror' made it widely known."
+   ],
+   "sources": [],
+   "research_note": "Local variants differ island by island; details written from memory. Check regional folklore collections."
+  },
+  "spiel": {
+   "creature_sim_id": "duppy",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 6,
+    "ali": -1,
+    "int": 4,
+    "soc": 2,
+    "ali_range": [
+     -3,
+     1
+    ]
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Spirit of the dead that can be harmful or helpful, with many local varieties.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "rolling-calf",
+  "eintrag": {
+   "name": "Rolling Calf",
+   "native": null,
+   "culture": "Jamaica and Trinidad",
+   "category": "spectral beast",
+   "region_group": "Caribbean",
+   "region": "caribbean",
+   "description": "Ghostly calf with fiery eyes and clanking chains, said to be a sinner such as a cattle thief.",
+   "stands_for": "Moral warning.",
+   "interpretations": [
+    "Punishes wrongdoing; used as a night-time warning."
+   ],
+   "sources": [],
+   "research_note": "Local variants differ island by island; details written from memory. Check regional folklore collections."
+  },
+  "spiel": {
+   "creature_sim_id": "rolling-calf",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 6,
+    "elu": 5,
+    "ali": -2,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Ghostly calf with fiery eyes and clanking chains, said to be a sinner such as a cattle thief.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "la-diablesse",
+  "eintrag": {
+   "name": "La Diablesse",
+   "native": null,
+   "culture": "Trinidad, Martinique, Dominica",
+   "category": "luring spirit",
+   "region_group": "Caribbean",
+   "region": "caribbean",
+   "description": "Beautiful woman in a long dress with a hidden hoof who lures men to their doom.",
+   "stands_for": "Temptation and its cost.",
+   "interpretations": [
+    "A tale to warn men about wandering at night."
+   ],
+   "sources": [],
+   "research_note": "Local variants differ island by island; details written from memory. Check regional folklore collections."
+  },
+  "spiel": {
+   "creature_sim_id": "la-diablesse",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 3,
+    "elu": 7,
+    "ali": -4,
+    "int": 6,
+    "soc": 5
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Beautiful woman in a long dress with a hidden hoof who lures men to their doom.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "baron-samedi",
+  "eintrag": {
+   "name": "Baron Samedi",
+   "native": null,
+   "culture": "Haitian Vodou",
+   "category": "loa of death",
+   "region_group": "Caribbean",
+   "region": "caribbean",
+   "description": "Top-hatted loa of the dead, associated with humor, rum and healing; head of the Gede spirits.",
+   "stands_for": "Death with humor and resilience.",
+   "interpretations": [
+    "Part of a living religion; his bawdy humor is a way of facing death."
+   ],
+   "sources": [],
+   "research_note": "Local variants differ island by island; details written from memory. Check regional folklore collections."
+  },
+  "spiel": {
+   "creature_sim_id": "baron-samedi",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 4,
+    "elu": 5,
+    "ali": 1,
+    "int": 8,
+    "soc": 7
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Top-hatted loa of the dead, associated with humor, rum and healing; head of the Gede spirits.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "zombi",
+  "eintrag": {
+   "name": "Zombi",
+   "native": null,
+   "culture": "Haiti",
+   "category": "controlled dead",
+   "region_group": "Caribbean",
+   "region": "caribbean",
+   "description": "Person or soul controlled by a sorcerer, called a bokor.",
+   "stands_for": "Loss of freedom.",
+   "interpretations": [
+    "Often read as a fear of slavery.",
+    "Claims that a pufferfish toxin created zombies are contested."
+   ],
+   "sources": [],
+   "research_note": "Local variants differ island by island; details written from memory. Check regional folklore collections."
+  },
+  "spiel": {
+   "creature_sim_id": "zombi",
+   "class": "spirit",
+   "cat": "undead",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 6,
+    "elu": 3,
+    "ali": -3,
+    "int": 1,
+    "soc": 0
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Person or soul controlled by a sorcerer, called a bokor.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "op-a",
+  "eintrag": {
+   "name": "Opía",
+   "native": null,
+   "culture": "Taíno",
+   "category": "spirits of the dead",
+   "region_group": "Caribbean",
+   "region": "caribbean",
+   "description": "Spirits of the dead who wander at night, said to look like living people and eat guava.",
+   "stands_for": "The nearness of the dead.",
+   "interpretations": [
+    "Reflects Taíno afterlife ideas known from colonial chroniclers."
+   ],
+   "sources": [],
+   "research_note": "Local variants differ island by island; details written from memory. Check regional folklore collections."
+  },
+  "spiel": {
+   "creature_sim_id": "op-a",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 2,
+    "elu": 7,
+    "ali": -1,
+    "int": 3,
+    "soc": 3
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Spirits of the dead who wander at night, said to look like living people and eat guava.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ }
+]

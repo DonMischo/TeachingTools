@@ -1,0 +1,748 @@
+[
+ {
+  "id": "hinzelmann",
+  "eintrag": {
+   "name": "Hinzelmann",
+   "native": null,
+   "culture": null,
+   "category": "household spirit",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Castle kobold of Hudemühlen with a detailed folk biography; a helpful guardian who left after being insulted.",
+   "stands_for": "The bond between a household and its guardian spirit.",
+   "interpretations": [
+    "Recorded in a detailed account tied to a castle, it reads like a case file of a household spirit.",
+    "His departure after an insult shows that good luck depends on good manners."
+   ],
+   "sources": [],
+   "research_note": "Which early text records the Hudemühlen spirit, and its date, needs checking."
+  },
+  "spiel": {
+   "creature_sim_id": "hinzelmann",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 6,
+    "ali": 2,
+    "int": 6,
+    "soc": 4
+   },
+   "map": {
+    "region": "castle",
+    "area": "halls"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Castle kobold of Hudemühlen with a detailed folk biography; a helpful guardian who left after being insulted.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "wei-e-frau",
+  "eintrag": {
+   "name": "Weiße Frau",
+   "native": null,
+   "culture": null,
+   "category": "ghost",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "White Lady seen in castles, often foretelling a death in a noble family.",
+   "stands_for": "Dynastic fate and ancestral guilt.",
+   "interpretations": [
+    "Appears before a death in noble families, such as the Hohenzollern legend.",
+    "Some scholars see traces of older female guardian figures."
+   ],
+   "sources": [],
+   "research_note": "Hohenzollern link and older-goddess idea need checking."
+  },
+  "spiel": {
+   "creature_sim_id": "wei-e-frau",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 1,
+    "elu": 6,
+    "ali": 0,
+    "int": 4,
+    "soc": 3
+   },
+   "map": {
+    "region": "castle",
+    "area": "halls"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "White Lady seen in castles, often foretelling a death in a noble family.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "redcap",
+  "eintrag": {
+   "name": "Redcap",
+   "native": null,
+   "culture": null,
+   "category": "goblin",
+   "region_group": "Europe",
+   "region": "british_isles",
+   "description": "Murderous goblin who dyes his cap in blood.",
+   "stands_for": "Violence in border country.",
+   "interpretations": [
+    "Haunts ruined peel towers of the Anglo-Scottish border, reflecting a history of raiding and bloodshed."
+   ],
+   "sources": [],
+   "research_note": "Verify border legend and ballad sources."
+  },
+  "spiel": {
+   "creature_sim_id": "redcap",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 7,
+    "elu": 4,
+    "ali": -5,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "castle",
+    "area": "ruins"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Murderous goblin who dyes his cap in blood.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "m-lusine",
+  "eintrag": {
+   "name": "Mélusine",
+   "native": null,
+   "culture": null,
+   "category": "fairy",
+   "region_group": "Europe",
+   "region": "france_low_countries",
+   "description": "Serpent-tailed fairy who founded noble houses.",
+   "stands_for": "Forbidden knowledge and dynastic origins.",
+   "interpretations": [
+    "Her husband's breach of the rule never to watch her on Saturdays echoes forbidden-look stories.",
+    "Jean d'Arras's 1393 romance tied her to the house of Lusignan."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "m-lusine",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 5,
+    "ali": 2,
+    "int": 7,
+    "soc": 5
+   },
+   "map": {
+    "region": "castle",
+    "area": "towers"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Serpent-tailed fairy who founded noble houses.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "spriggan",
+  "eintrag": {
+   "name": "Spriggans",
+   "native": null,
+   "culture": "Cornwall",
+   "category": "treasure guardians",
+   "region_group": "Europe",
+   "region": "wales_cornwall_man_shetland",
+   "description": "Ugly but strong fairy guards of buried treasure and ruins.",
+   "stands_for": "The cost of seeking treasure.",
+   "interpretations": [
+    "A warning that old hoards carry risk."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "spriggan",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 5,
+    "elu": 6,
+    "ali": -3,
+    "int": 4,
+    "soc": 3
+   },
+   "map": {
+    "region": "castle",
+    "area": "ruins"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Ugly treasure guardians able to swell to great size.",
+   "wiki": {
+    "summary": "Spriggans are ugly, mischievous fairy beings of Cornwall.",
+    "origin_and_history": "They are linked with old ruins and burial mounds and were sometimes thought to be ghosts of giants.",
+    "stories_and_traits": "They guard buried treasure, are usually small but can swell to a great size, and send storms and whirlwinds. Turning your clothes inside out could keep them off.",
+    "today": "Spriggans appear in fantasy games.",
+    "think_about_it": "Why might stories of guardians protect old places?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Spriggan"
+    ]
+   },
+   "cat": "fae"
+  }
+ },
+ {
+  "id": "buggane",
+  "eintrag": {
+   "name": "Buggane",
+   "native": null,
+   "culture": "Isle of Man",
+   "category": "ogre",
+   "region_group": "Europe",
+   "region": "wales_cornwall_man_shetland",
+   "description": "Large, shape-changing ogre in Manx tales, tied to ruins and churches.",
+   "stands_for": "Wild force at the margins.",
+   "interpretations": [
+    "Often outwitted in comic tales."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "buggane",
+   "class": "folk",
+   "cat": "giant",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 8,
+    "elu": 4,
+    "ali": -3,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "castle",
+    "area": "ruins"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Large, shape-changing ogre in Manx tales, tied to ruins and churches.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "boruta",
+  "eintrag": {
+   "name": "Boruta",
+   "native": null,
+   "culture": "Polish",
+   "category": "devil",
+   "region_group": "Europe",
+   "region": "czech_polish_ukrainian_bulgarian_albanian",
+   "description": "Local devil of Łęczyca, said to haunt the castle and hunt in the woods.",
+   "stands_for": "Folk devil with a local base.",
+   "interpretations": [
+    "Often outwitted, so the tales are humorous."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "boruta",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 6,
+    "elu": 5,
+    "ali": -4,
+    "int": 6,
+    "soc": 2
+   },
+   "map": {
+    "region": "castle",
+    "area": "ruins"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Local devil of Łęczyca, said to haunt the castle and hunt in the woods.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "janas",
+  "eintrag": {
+   "name": "Janas",
+   "native": null,
+   "culture": "Sardinia",
+   "category": "fairy women",
+   "region_group": "Europe",
+   "region": "portugal_sardinia_sicily",
+   "description": "Small, skilled fairy women linked to the prehistoric rock tombs called domus de janas.",
+   "stands_for": "Memory of earlier peoples.",
+   "interpretations": [
+    "Often linked to weaving and hidden treasure."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "janas",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 2,
+    "elu": 6,
+    "ali": 3,
+    "int": 7,
+    "soc": 4
+   },
+   "map": {
+    "region": "castle",
+    "area": "ruins"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Small, skilled fairy women linked to the prehistoric rock tombs called domus de janas.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "enfield",
+  "eintrag": {
+   "name": "Enfield",
+   "native": null,
+   "culture": "Irish heraldry (O'Kelly clan)",
+   "category": "heraldic beast",
+   "region_group": "Europe",
+   "region": "heraldry",
+   "description": "Composite creature with a fox's head, greyhound's chest, eagle's talons and a wolf's hindquarters and tail.",
+   "stands_for": "Clan identity and martial courage.",
+   "interpretations": [
+    "A creation of heraldry rather than folk belief; most closely tied to the O'Kelly arms.",
+    "Claims that it protects fallen warriors are not supported by sources I know of."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "enfield",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 6,
+    "elu": 5,
+    "ali": 1,
+    "int": 2,
+    "soc": 1
+   },
+   "map": {
+    "region": "castle",
+    "area": "halls"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Composite creature with a fox's head, greyhound's chest, eagle's talons and a wolf's hindquarters and tail.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "leprechaun",
+  "eintrag": {
+   "name": "Leprechaun",
+   "native": null,
+   "culture": "Irish",
+   "category": "solitary fairy",
+   "region_group": "Europe",
+   "region": "celtic_british",
+   "description": "Small cobbler fairy who guards a pot of gold and must be caught to reveal it.",
+   "stands_for": "Cleverness and elusive luck.",
+   "interpretations": [
+    "The modern green-suited image is a 19th-20th century commercial and stage creation."
+   ],
+   "sources": [],
+   "research_note": "The modern green-suited image is recent; check older Irish sources."
+  },
+  "spiel": {
+   "creature_sim_id": "leprechaun",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 9,
+    "ali": 0,
+    "int": 7,
+    "soc": 3
+   },
+   "map": {
+    "region": "castle",
+    "area": "ruins"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Solitary fairy shoemaker with hidden gold; older accounts often dress him in red.",
+   "wiki": {
+    "summary": "A leprechaun is a small solitary fairy of Irish folklore.",
+    "origin_and_history": "An early forerunner appears in a medieval tale in which a king catches small beings and gets wishes for letting them go.",
+    "stories_and_traits": "He is a shoemaker, clever and mischievous, and later stories give him a pot of gold. Older descriptions often dress him in red, not green.",
+    "today": "The green-clad figure of adverts and St Patrick's Day is largely modern, and some people criticise it as a stereotype of the Irish.",
+    "think_about_it": "When does a fun mascot become an unfair picture of a people?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Leprechaun"
+    ]
+   },
+   "cat": "fae"
+  }
+ },
+ {
+  "id": "vampire",
+  "eintrag": {
+   "name": "Vampire",
+   "native": null,
+   "culture": "Eastern European, popularized in England",
+   "category": "revenant",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Dead person who rises to drink blood from the living.",
+   "stands_for": "Fear of disease and the dead.",
+   "interpretations": [
+    "Folk belief was fed by decomposition and plague; Stoker's Dracula (1897) set the modern image."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "vampire",
+   "class": "spirit",
+   "stars": 3,
+   "stats": {
+    "mag": 6,
+    "phy": 7,
+    "elu": 7,
+    "ali": -4,
+    "int": 7,
+    "soc": 8
+   },
+   "map": {
+    "region": "castle",
+    "area": "towers"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "fsk_reason": "feeds on blood",
+   "background": "Folk vampires were bloated revenants; the suave aristocrat comes from Polidori and Stoker.",
+   "wiki": {
+    "summary": "A vampire is an undead being that feeds on blood or life force.",
+    "origin_and_history": "Folk beliefs came first. Writers such as John Polidori and Bram Stoker, with Dracula (1897), shaped the elegant vampire.",
+    "stories_and_traits": "Garlic and holy objects keep it away. Natural decay of bodies and misunderstood diseases may have fed the belief.",
+    "today": "Vampires appear as villains and heroes in many books and films.",
+    "think_about_it": "How can missing medical knowledge create a monster?",
+    "sources": [
+     "https://www.britannica.com/topic/vampire"
+    ]
+   },
+   "cat": "undead"
+  }
+ },
+ {
+  "id": "ogre",
+  "eintrag": {
+   "name": "Ogre",
+   "native": null,
+   "culture": "French and European",
+   "category": "giant",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Man-eating giant in fairy tales.",
+   "stands_for": "Greed and appetite.",
+   "interpretations": [
+    "The word is first recorded in French tales such as Perrault's; its origin may relate to Orcus."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "ogre",
+   "class": "folk",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 8,
+    "elu": 2,
+    "ali": -4,
+    "int": 2,
+    "soc": 4
+   },
+   "map": {
+    "region": "castle",
+    "area": "ruins"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Man-eating brute, often outwitted.",
+   "wiki": {
+    "summary": "An ogre is a huge, man-eating brute of European tales.",
+    "origin_and_history": "The word is French. It appears in the 12th century and became popular through fairy tales by Charles Perrault and others in the late 1600s.",
+    "stories_and_traits": "Ogres are big, hungry and strong, but clever heroes often outwit them, as in Puss in Boots.",
+    "today": "Shrek turned the ogre into a lovable hero.",
+    "think_about_it": "Why is it satisfying when the small and clever beat the big and strong?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Ogre"
+    ]
+   },
+   "cat": "giant"
+  }
+ },
+ {
+  "id": "cockatrice",
+  "eintrag": {
+   "name": "Cockatrice",
+   "native": null,
+   "culture": "Medieval European",
+   "category": "hybrid",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Rooster-serpent hybrid that kills with its gaze.",
+   "stands_for": "Deadly unnatural birth.",
+   "interpretations": [
+    "Closely related to the medieval basilisk."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "cockatrice",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 4,
+    "elu": 5,
+    "ali": -3,
+    "int": 2,
+    "soc": 1
+   },
+   "map": {
+    "region": "castle",
+    "area": "towers"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Rooster-serpent hatched from a cock's egg; kin to the basilisk.",
+   "wiki": {
+    "summary": "A cockatrice is a two-legged serpent or dragon with a rooster's head, said to be deadly to look at.",
+    "origin_and_history": "It is a creature of medieval Europe. The name appears in English in a Bible translation of 1382, and it soon came to be treated as the same animal as the basilisk.",
+    "stories_and_traits": "It was said to hatch from an egg warmed by a toad or snake. Its look, breath or touch could kill. Weasels could resist it, and a rooster's crow could destroy it.",
+    "today": "It appears in heraldry, in Shakespeare and in many fantasy games.",
+    "think_about_it": "Compare it with the basilisk entry. What changed as the story travelled?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Cockatrice"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ },
+ {
+  "id": "gargoyle",
+  "eintrag": {
+   "name": "Gargoyle",
+   "native": null,
+   "culture": "Medieval European",
+   "category": "architectural monster",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Carved creature on church gutters that spouts water and wards off evil.",
+   "stands_for": "Protection and warning.",
+   "interpretations": [
+    "Functions as a drain; the name relates to the throat (French gargouille)."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "gargoyle",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 7,
+    "elu": 6,
+    "ali": 1,
+    "ali_range": [
+     -2,
+     3
+    ],
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "castle",
+    "area": "towers"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Carved waterspouts; the living stone guardian is later fiction.",
+   "wiki": {
+    "summary": "A gargoyle is a carved waterspout that throws rainwater away from a building's walls. Stories also turned it into a creature.",
+    "origin_and_history": "The name comes from an Old French word linked to swallowing and gurgling. Animal-shaped spouts existed in ancient times, and Gothic cathedrals made them famous.",
+    "stories_and_traits": "A legend of Rouen tells how Saint Romanus overcame a dragon called the Gargouille, whose head would not burn and was set on the church. Scholars disagree on what the carvings were meant to express.",
+    "today": "Living stone guardians appear in films and games. A carving that spouts no water is properly called a grotesque.",
+    "think_about_it": "Look at an old building near you. Can you find any faces in the stone?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Gargoyle"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ },
+ {
+  "id": "koschei-the-deathless",
+  "eintrag": {
+   "name": "Koschei the Deathless",
+   "native": "Кощей Бессмертный",
+   "culture": null,
+   "category": "villain",
+   "region_group": "Russia and Siberia",
+   "region": "russia",
+   "description": "Gaunt sorcerer whose death is hidden in a needle inside an egg, in a duck, in a hare, in a chest, under an oak on an island.",
+   "stands_for": "Hoarded power and an externalized life.",
+   "interpretations": [
+    "The nested hiding place is a famous folk motif of an 'external soul'.",
+    "Some read him as a personification of winter or of greedy, withholding rulers."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "koschei-the-deathless",
+   "class": "spirit",
+   "cat": "undead",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 6,
+    "elu": 4,
+    "ali": -5,
+    "int": 8,
+    "soc": 1
+   },
+   "map": {
+    "region": "castle",
+    "area": "towers"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Gaunt sorcerer whose death is hidden in a needle inside an egg, in a duck, in a hare, in a chest, under an oak on an island.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "zahhak",
+  "eintrag": {
+   "name": "Zahhak",
+   "native": null,
+   "culture": "ضحاک (Persia)",
+   "category": "tyrant monster",
+   "region_group": "Middle East",
+   "region": "persia_and_arab_world",
+   "description": "Tyrant king with serpents growing from his shoulders that must be fed human brains; overthrown by Kaveh the blacksmith and Fereydun.",
+   "stands_for": "Tyranny and the people's revolt.",
+   "interpretations": [
+    "Kaveh's uprising is a celebrated story of resistance; the tale is linked to the spring festival Nowruz and has been used politically."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "zahhak",
+   "class": "folk",
+   "cat": "humanoid",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 7,
+    "elu": 4,
+    "ali": -5,
+    "int": 6,
+    "soc": 2
+   },
+   "map": {
+    "region": "castle",
+    "area": "towers"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Tyrant king with serpents growing from his shoulders that must be fed human brains; overthrown by Kaveh the blacksmith and Fereydun.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "shedim",
+  "eintrag": {
+   "name": "Shedim",
+   "native": null,
+   "culture": "Rabbinic Jewish",
+   "category": "demons",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Demons in the Talmud and related texts that can harm or trick people but are subject to divine law.",
+   "stands_for": "Unseen dangers and their limits.",
+   "interpretations": [
+    "Reflects Babylonian and Persian demon beliefs absorbed into rabbinic thought."
+   ],
+   "sources": [],
+   "research_note": "Verify rabbinic sources."
+  },
+  "spiel": {
+   "creature_sim_id": "shedim",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 6,
+    "ali": -3,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "castle",
+    "area": "ruins"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Demons in the Talmud and related texts that can harm or trick people but are subject to divine law.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ }
+]

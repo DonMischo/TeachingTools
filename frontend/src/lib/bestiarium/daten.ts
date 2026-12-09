@@ -58,7 +58,7 @@ const NACH_ID = new Map(KARTEN.map(k => [k.id, k]));
 export const karteMit = (id: string) => NACH_ID.get(id);
 
 /** Regionen, die schon begehbar sind (Karte + geprüfte Texte). */
-export const SPIELBARE_REGIONEN = ["village", "forest", "mythic_forest", "dark_forest"] as const;
+export const SPIELBARE_REGIONEN = ["village", "forest", "mythic_forest", "dark_forest", "castle", "graveyard"] as const;
 
 export const t = (x: Text | undefined, s: Sprache) => (x ? x[s] ?? x.en ?? x.de ?? "" : "");
 export const liste = <T,>(x: { de?: T[]; en?: T[] } | undefined, s: Sprache): T[] => (x ? x[s] ?? x.en ?? x.de ?? [] : []);
@@ -70,6 +70,8 @@ export async function texteLaden(region: string): Promise<Record<string, WesenTe
     case "forest": return (await import("./texte/forest.json")).default as unknown as Record<string, WesenText>;
     case "mythic_forest": return (await import("./texte/mythic_forest.json")).default as unknown as Record<string, WesenText>;
     case "dark_forest": return (await import("./texte/dark_forest.json")).default as unknown as Record<string, WesenText>;
+    case "castle": return (await import("./texte/castle.json")).default as unknown as Record<string, WesenText>;
+    case "graveyard": return (await import("./texte/graveyard.json")).default as unknown as Record<string, WesenText>;
     default: return {};
   }
 }

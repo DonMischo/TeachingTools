@@ -14,18 +14,27 @@ from PIL import Image
 
 WURZEL = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TILESET = os.path.join(WURZEL, "frontend", "public", "challenge", "pixel", "gfx", "Overworld.png")
+HOEHLE = os.path.join(WURZEL, "frontend", "public", "challenge", "pixel", "gfx", "cave.png")
+# Kachelnummern ab HB liegen im Höhlenbogen (cave.png, ebenfalls 40 Spalten)
+HB = 10000
 T, SPALTEN = 16, 40
 
 # Kachel-Nummern im Overworld-Bogen je Rasterzeichen (mehrere = zufällige Abwechslung)
 BODEN = {".": [0], ",": [1201], "b": [653], "f": [1360, 1361], "~": [97, 98, 137, 138],
-         ":": [1177, 1178, 1217, 1218], "*": [0], "D": [1177, 1218]}
-DECKE = {"T": [562], "|": [761], "*": [482, 483], "D": [562], "O": [207, 208]}
+         ":": [1177, 1178, 1217, 1218], "*": [0], "D": [1177, 1218],
+         "s": [63], "u": [HB + 127], "y": [HB + 127], "V": [HB + 42], "%": [0]}
+DECKE = {"T": [562], "|": [761], "*": [482, 483], "D": [562], "O": [207, 208],
+         "%": [181, 221], "x": [67, 107, 108, 109, 147, 149], "y": [67, 107, 108, 109, 147, 149]}
+# Mauer »#«: Vorderseite, wo darunter keine Mauer liegt, sonst Mauerkrone (dunkle Mauersteine)
+MAUER_FRONT, MAUER_KRONE = 183, [181, 221]
 # Ab dieser Spalte dunkler Boden und Abdunklung (Alter Wald); Dickicht »D« noch dunkler
-DUNKEL_AB = {"forest": 30, "dark_forest": 0}
+DUNKEL_AB = {"forest": 30, "dark_forest": 0, "graveyard": 0}
 # Nebelschwaden bis zu dieser Spalte (Finsterwald: Nebelwald im Westen)
-NEBEL_BIS = {"dark_forest": 24}
+NEBEL_BIS = {"dark_forest": 24, "graveyard": (21, 37)}
 # Feenlichter: so viele leuchtende Punkte (Mythischer Wald)
 LICHTER = {"mythic_forest": 70}
+# Nachtfärbung (Faktoren je Farbkanal)
+NACHT = {"graveyard": (0.78, 0.84, 1.0)}
 ABDUNKELN, DICKICHT = 0.8, 0.62
 # Objekte: Ausschnitt im Bogen (x, y, w, h in px) und Überstand in Feldern nach oben
 OBJEKTE = {
@@ -39,10 +48,21 @@ OBJEKTE = {
     "stumpf": ((496, 48, 32, 32), 0),
     "fels": ((144, 160, 32, 32), 0),
     "stamm": ((48, 80, 48, 16), 0),
+    "turm": ((352, 0, 48, 96), 2),
+    "fass": ((528, 0, 16, 32), 1),
+    "kiste": ((480, 0, 16, 32), 1),
+    "grab": ((560, 80, 32, 32), 0),
+    "grab2": ((592, 80, 32, 32), 0),
+    "gruft": ((528, 80, 32, 32), 0),
+    "falltuer": ((496, 80, 32, 32), 0),
+    "statue": ((96, 0, 16, 48), 2, "hoehle"),
+    "statue2": ((144, 0, 16, 48), 2, "hoehle"),
 }
 
 
-def kachel(bogen, nr):
+def kachel(bogen, nr, hoehle=None):
+    if nr >= HB:
+        bogen, nr = hoehle, nr - HB
     x, y = (nr % SPALTEN) * T, (nr // SPALTEN) * T
     return bogen.crop((x, y, x + T, y + T))
 
@@ -62,8 +82,9 @@ def nebel(bild, bis, rnd):
     from PIL import ImageDraw, ImageFilter
     schicht = Image.new("RGBA", bild.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(schicht)
-    for _ in range(int(bis * bild.height / T / 6)):
-        cx, cy = rnd.uniform(0, bis * T), rnd.uniform(0, bild.height)
+    von, bis = bis if isinstance(bis, tuple) else (0, bis)
+    for _ in range(int((bis - von) * bild.height / T / 6)):
+        cx, cy = rnd.uniform(von * T, bis * T), rnd.uniform(0, bild.height)
         w, h = rnd.uniform(40, 110), rnd.uniform(14, 30)
         d.ellipse((cx - w, cy - h, cx + w, cy + h), fill=(215, 225, 235, rnd.randint(40, 80)))
     schicht = schicht.filter(ImageFilter.GaussianBlur(10))
@@ -93,6 +114,9 @@ def lichter(bild, karte, n, rnd):
 def main(region):
     karte = json.load(open(os.path.join(WURZEL, "frontend", "src", "lib", "bestiarium", "karten", f"{region}.json"), encoding="utf-8"))
     bogen = Image.open(TILESET).convert("RGBA")
+    hoehle = Image.open(HOEHLE).convert("RGBA")
+    bogen_von = {"hoehle": hoehle}
+    R = karte["raster"]
     B, H = karte["breite"], karte["hoehe"]
     bild = Image.new("RGBA", (B * T, H * T))
     rnd = random.Random(region)
@@ -100,16 +124,34 @@ def main(region):
         for x, z in enumerate(zeile):
             dunkel = x >= DUNKEL_AB.get(region, 10 ** 6)
             boden = BODEN.get(z) if z in BODEN and z not in DECKE else BODEN[":" if dunkel else "."]
-            bild.alpha_composite(kachel(bogen, rnd.choice(boden)), (x * T, y * T))
+            if z == "y":  # Knochen in der Höhle
+                boden = BODEN["u"]
+            if z == "#":
+                unten = y + 1 < H and R[y + 1][x] == "#"
+                bild.alpha_composite(kachel(bogen, rnd.choice(MAUER_KRONE) if unten else MAUER_FRONT), (x * T, y * T))
+                continue
+            if z not in BODEN:
+                # unter Objekten den Boden der Nachbarschaft fortsetzen (Pflaster, Höhle)
+                nachbarn = {R[yy][xx] for xx, yy in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)) if 0 <= xx < B and 0 <= yy < H}
+                for b in "su":
+                    if b in nachbarn:
+                        boden = BODEN[b]
+                        break
+            bild.alpha_composite(kachel(bogen, rnd.choice(boden), hoehle), (x * T, y * T))
             if z in DECKE:
-                bild.alpha_composite(kachel(bogen, rnd.choice(DECKE[z])), (x * T, y * T))
+                bild.alpha_composite(kachel(bogen, rnd.choice(DECKE[z]), hoehle), (x * T, y * T))
     for o in sorted(karte["objekte"], key=lambda o: o["y"]):
-        (sx, sy, w, h), ueber = OBJEKTE[o["art"]]
-        bild.alpha_composite(bogen.crop((sx, sy, sx + w, sy + h)), (o["x"] * T, (o["y"] - ueber) * T))
+        (sx, sy, w, h), ueber, *quelle = OBJEKTE[o["art"]]
+        b = bogen_von[quelle[0]] if quelle else bogen
+        bild.alpha_composite(b.crop((sx, sy, sx + w, sy + h)), (o["x"] * T, (o["y"] - ueber) * T))
     if region in DUNKEL_AB:
         abdunkeln(bild, karte, DUNKEL_AB[region])
     if region in NEBEL_BIS:
         bild = nebel(bild, NEBEL_BIS[region], rnd)
+    if region in NACHT:
+        f = NACHT[region]
+        kanaele = [k.point(lambda v, m=m: int(v * m * 0.85)) for k, m in zip(bild.split()[:3], f)]
+        bild = Image.merge("RGBA", (*kanaele, bild.split()[3]))
     if region in LICHTER:
         bild = lichter(bild, karte, LICHTER[region], rnd)
     ziel = os.path.join(WURZEL, "frontend", "public", "bestiarium", "karten", f"{region}.png")

@@ -1,0 +1,226 @@
+{
+ "breite": 54,
+ "hoehe": 38,
+ "raster": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT:TT:TTT:TT:TTTTTTTTTTTT:TTTTTTTTTT:VVVVVVVVVVVVVVVVT",
+  "TT::::::::::::::::::::::::::,:::::T::VVVVVVVVVVVVVVVVT",
+  "TT:||||||||||||||||||::x:O::,RRTTT:::VVVVVVVVVVVVVVVVT",
+  "TT:|:::::HHHHH::T:::|:T:::::,RR::Tx::VVVVuuuVVVVVVVVVT",
+  "T::|::T::HHHHH::KK::|::::::T,:T::::::VVVuuuuuVVVVVVVVT",
+  "TT:|:::::HHHHH:TKK::|:::::::,:::T:TT:VVuXuuuuXVVVVVVVT",
+  "TT:|:::::HHHHH::::::|:::RRT:,::::RR::VuuuuuyuuuuuuVVVT",
+  "TT:|::::T::::::::::T|T:TRRTT,,,,,,R::VuuuuuuuuuuuuuVVT",
+  "TT:|:GG:GG::::GG:GG:|::::TT:,T::::TT:VuuuuuuuuuuuuuuVT",
+  "TT:|:GG:GG::::GG:GG:|:::::O:,::::::::VVuuuuuuuuuuuuXVT",
+  "TT:|::T:::::::::::::|T::x:::,:::::::OVVVuuuuuuuyuuuuVT",
+  "TT:|:GG:GG::::GG:GG:|:T:::::,xT::::::VVVVuuyuuuuuuuuVT",
+  "TT:|:GG:GG::::GG:GG:|:::::TT,:T::::::VVVVVVuuuuuuuuuVT",
+  "TT:|::::::::::::::::|::::T::,:::::T::VVVVVVuVuuuuuuuVT",
+  "TT:|::::::::::::T:::|:::::x:,T:::TT:TVVVVVVuVuuuuuuuVT",
+  "TT:||||||||,,||||||||T::::::,::::::KKVVVVVuuuVuuuuuVVT",
+  "TT:::::::::,::::::::T:TRR::T,:::::TKKVVuXuuuuuuuuuVVVT",
+  "TT:T:::::::,:::::::::::RR::T,::::::::VVuuyuuuuuuVVVVVT",
+  "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,uuuuuuuuuyuVVVVT",
+  "TT::::::,:T:::::T::::::::::x,::::RR:TVVuuuuuuuuuVVVVVT",
+  "TT::::::,::::::::T::::O:::::,O::TRR::VVuuuuuuuuuVVVVVT",
+  "TT::::::,:::::::::::::::::TT,:::x::::VVVVVuuuVuuuVVVVT",
+  "TT:|||||,,|||||::::::::T::::,:::xTT:TVVVVVVVuuuuuuuVVT",
+  "T::|:::::::T::|:O:T:O::::::T,:T:::::xVVVVVVuuuuuuuuuVT",
+  "TT:|:GG:::TGG:|:::::::::::::,:T:::::TVVVVVVuuuuuuuuXVT",
+  "T::|:GG::::GG:|::FF:::::x:::,::::::::VVVVuuyyuuuuuuuVT",
+  "TT:|:::::T::::|O:FF::O::::T:,:::O::::VVuuuuuuuuuuuuuVT",
+  "TT:|:GG::::GG:|T::::::x:::::,::::::::VVuuuuuuuuuuyuuVT",
+  "T::|:GG::::GG:|::::::::Tx:::,::::TRR:VuuuuuuuuuuuuuuVT",
+  "TT:|:::T::::::|:OO::O:,,,,,,,::T:xRR:VuuuuuuXyuuuuuuVT",
+  "TT:|:GG::::GG:|:::::::::T:::,::::::::VuuyyuuuuuyuuuVVT",
+  "TT:|:GG::::GG:|::FF:::::O::T,:::x::::VVuuuuuVVuuuVVVVT",
+  "TT:|::::::::::|O:FF::O::::::,:::T:T::VVuuuuuVVVVVVVVVT",
+  "TT:||||||||||||::::T:T:::::O,::::::T:VVVVuVVVVVVVVVVVT",
+  "TT::T:::::::::::::T::::T::::,:::T::T:VVVVVVVVVVVVVVVVT",
+  "TTTTTTTT::TT:TTTTOTTOTTTT:TTTTTTTTTTTVVVVVVVVVVVVVVVVT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "gebiete": {
+  "graves": [
+   1,
+   1,
+   20,
+   36
+  ],
+  "roads": [
+   21,
+   1,
+   36,
+   36
+  ],
+  "underworld": [
+   37,
+   1,
+   52,
+   36
+  ]
+ },
+ "objekte": [
+  {
+   "art": "haus",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "art": "grab2",
+   "x": 5,
+   "y": 9
+  },
+  {
+   "art": "grab",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "art": "grab",
+   "x": 14,
+   "y": 9
+  },
+  {
+   "art": "grab2",
+   "x": 17,
+   "y": 9
+  },
+  {
+   "art": "grab",
+   "x": 5,
+   "y": 12
+  },
+  {
+   "art": "grab2",
+   "x": 8,
+   "y": 12
+  },
+  {
+   "art": "grab2",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "art": "grab",
+   "x": 17,
+   "y": 12
+  },
+  {
+   "art": "gruft",
+   "x": 16,
+   "y": 5
+  },
+  {
+   "art": "grab2",
+   "x": 5,
+   "y": 25
+  },
+  {
+   "art": "grab2",
+   "x": 11,
+   "y": 25
+  },
+  {
+   "art": "grab",
+   "x": 5,
+   "y": 28
+  },
+  {
+   "art": "grab",
+   "x": 11,
+   "y": 28
+  },
+  {
+   "art": "grab2",
+   "x": 5,
+   "y": 31
+  },
+  {
+   "art": "grab2",
+   "x": 11,
+   "y": 31
+  },
+  {
+   "art": "fels",
+   "x": 17,
+   "y": 26
+  },
+  {
+   "art": "fels",
+   "x": 17,
+   "y": 32
+  },
+  {
+   "art": "baum",
+   "x": 33,
+   "y": 7
+  },
+  {
+   "art": "baum",
+   "x": 23,
+   "y": 17
+  },
+  {
+   "art": "baum",
+   "x": 24,
+   "y": 7
+  },
+  {
+   "art": "baum",
+   "x": 34,
+   "y": 29
+  },
+  {
+   "art": "baum",
+   "x": 29,
+   "y": 3
+  },
+  {
+   "art": "baum",
+   "x": 33,
+   "y": 20
+  },
+  {
+   "art": "statue2",
+   "x": 40,
+   "y": 6
+  },
+  {
+   "art": "statue",
+   "x": 45,
+   "y": 6
+  },
+  {
+   "art": "statue",
+   "x": 51,
+   "y": 10
+  },
+  {
+   "art": "statue2",
+   "x": 40,
+   "y": 17
+  },
+  {
+   "art": "statue",
+   "x": 51,
+   "y": 25
+  },
+  {
+   "art": "statue2",
+   "x": 44,
+   "y": 30
+  },
+  {
+   "art": "falltuer",
+   "x": 35,
+   "y": 16
+  }
+ ],
+ "start": [
+  2,
+  19
+ ],
+ "bild": "/bestiarium/karten/graveyard.png"
+}

@@ -1,0 +1,1562 @@
+{
+ "hinzelmann": {
+  "name": {
+   "de": "Hinzelmann",
+   "en": "Hinzelmann"
+  },
+  "hintergrund": {
+   "de": "Ein Hauskobold, der Ende des 16. Jahrhunderts im Schloss Hudemühlen half, solange man ihn gut behandelte.",
+   "en": "A house kobold who helped at Hudemühlen castle in the late 1500s, as long as people treated him well."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Hinzelmann, auch Lüring genannt, ist ein Kobold aus der deutschen Sage. Berühmt wurde er durch seine Streiche und Hilfen auf Schloss Hudemühlen.",
+    "origin_and_history": "Er soll aus dem Böhmischen Gebirge stammen. Zwischen 1584 und 1588 wirkte er im Renaissanceschloss Hudemühlen in Hodenhagen, das im 19. Jahrhundert abgerissen wurde. Aufgeschrieben wurde seine Geschichte 1704 im Buch »Der vielförmige Hintzelmann« von Pfarrer Feldmann aus Eickelohe. Die Brüder Grimm nahmen sie in ihre »Deutschen Sagen« (1816) auf.",
+    "stories_and_traits": "Hinzelmann erledigte Arbeiten im Haushalt, konnte aber böse werden, wenn man ihn reizte. Man hörte ihn meist nur: unsichtbar, mit einer Kinderstimme. 1588 verließ er das Schloss von selbst und zog nach Eystrup. Es heißt, er kehre zurück, wenn drei Dinge zugleich geschehen: Die Köchin füllt einen kaputten Eimer mit einer kaputten Kelle, der Dackel wirft unter einer Weide Junge, und ein Kind kommt mit nur einem Auge zur Welt.",
+    "today": "Hinzelmann gehört zu den bekanntesten Kobolden der deutschen Sagen. Seine Geschichte wird in Sagenbüchern nacherzählt.",
+    "think_about_it": "Warum erzählten sich Menschen Geschichten von Hausgeistern, die gut behandelt werden wollen?"
+   },
+   "en": {
+    "summary": "Hinzelmann, also called Lüring, is a kobold from German legend. He became famous for his tricks and help at Hudemühlen castle.",
+    "origin_and_history": "He is said to come from the Bohemian Mountains. Between 1584 and 1588 he was active at the Renaissance castle of Hudemühlen in Hodenhagen, which was torn down in the 19th century. His story was written down in 1704 in the book \"Der vielförmige Hintzelmann\" by Pastor Feldmann of Eickelohe. The Brothers Grimm included it in their \"Deutsche Sagen\" (1816).",
+    "stories_and_traits": "Hinzelmann did chores around the house, but he could turn nasty if people provoked him. He was usually only heard, invisible, with a child's voice. In 1588 he left the castle of his own will and moved to Eystrup. It is said he will return when three things happen at once: the cook fills a broken bucket with a broken ladle, the dachshund has puppies under a willow tree, and a child is born with only one eye.",
+    "today": "Hinzelmann is one of the best-known kobolds of German legend. His story is still retold in collections of legends.",
+    "think_about_it": "Why did people tell stories about house spirits that want to be treated well?"
+   }
+  },
+  "quellen": [
+   "https://de.wikipedia.org/wiki/Hinzelmann"
+  ],
+  "korrekturen": "Entwurf nannte als Grund für den Weggang eine Beleidigung; in der gelesenen Quelle steht kein Grund (er verließ das Schloss 1588 freiwillig und zog nach Eystrup). Frühe Quelle ist das Buch von 1704 (Pfarrer Feldmann), Grimm 1816 nutzte es. Die Rückkehr-Bedingungen wurden ergänzt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wohin zog Hinzelmann, nachdem er Schloss Hudemühlen verlassen hatte?",
+     "en": "Where did Hinzelmann move after he left Hudemühlen castle?"
+    },
+    "antworten": {
+     "de": [
+      "Nach Eystrup",
+      "Nach Hodenhagen",
+      "Ins Böhmische Gebirge"
+     ],
+     "en": [
+      "To Eystrup",
+      "To Hodenhagen",
+      "Back to the Bohemian Mountains"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Woran erkennt man Hinzelmann der Sage nach, wenn er im Haus ist?",
+     "en": "According to the legend, how do people notice Hinzelmann in the house?"
+    },
+    "antworten": {
+     "de": [
+      "Er bleibt unsichtbar und spricht mit Kinderstimme",
+      "Er trägt eine rote Mütze und lacht laut",
+      "Er klopft nachts an alle Türen und schweigt"
+     ],
+     "en": [
+      "He stays invisible and speaks with a child's voice",
+      "He wears a red cap and laughs loudly",
+      "He knocks on every door at night and stays silent"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im alten Schloss soll früher jemand die Arbeit erledigt haben, den niemand je gesehen hat.",
+   "en": "They say someone nobody ever saw used to do the chores in the old castle."
+  },
+  "gruss": {
+   "de": "Pst! Ich bin da, auch wenn du mich nicht siehst. Sei höflich zu mir, dann helfe ich dir.",
+   "en": "Psst! I am here, even if you cannot see me. Be polite to me and I will help you."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "milch",
+   "bitte": {
+    "de": "Stell mir eine Kanne Milch hin, dann sorge ich in deinem Haus für Ordnung.",
+    "en": "Set out a jug of milk for me and I will keep your house in order."
+   },
+   "dank": {
+    "de": "Danke! Hinzelmann vergisst keine Freundlichkeit.",
+    "en": "Thank you! Hinzelmann never forgets a kindness."
+   }
+  },
+  "gespraech": null
+ },
+ "wei-e-frau": {
+  "name": {
+   "de": "Weiße Frau",
+   "en": "White Lady"
+  },
+  "hintergrund": {
+   "de": "Ein Schlossgeist, der vor Todesfällen in Adelsfamilien erscheint, etwa bei den Hohenzollern.",
+   "en": "A castle ghost said to appear before deaths in noble families, such as the Hohenzollerns."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Weiße Frau ist ein Geist, der in den Schlössern europäischer Adelsfamilien umgehen soll. Wenn sie erscheint, kündigt das einen Todesfall oder Unglück in der Familie an.",
+    "origin_and_history": "Die ältesten Berichte stammen aus dem 15. Jahrhundert, am beliebtesten war der Glaube im 17. Jahrhundert. Man hielt sie oft für eine Ahnfrau der Familie, und ein Familiengeist galt fast wie ein Wappen als Zeichen von Adel. Seit dem 17. Jahrhundert suchten Gelehrte nach einem echten Vorbild, zum Beispiel Kunigunde von Orlamünde oder Bertha von Rosenberg. Über Bertha lagerten sich nach dem Bericht ältere heidnische Vorstellungen von der Perchta.",
+    "stories_and_traits": "Am bekanntesten ist die Geschichte der Hohenzollern: Kunigunde von Orlamünde soll auf der Plassenburg aus Liebe zu einem Burggrafensohn ein schlimmes Unrecht begangen haben und später Äbtissin geworden sein. Danach warnte die Weiße Frau die Hohenzollern vor Todesfällen. Im Berliner Stadtschloss wurde sie erstmals 1598 gemeldet. Sie ist meist harmlos, solange man sie nicht reizt.",
+    "today": "Weiße Frauen kennt man aus vielen Burgen und Schlössern, in Büchern und Fremdenführungen. Die Hohenzollern-Geschichte ist historisch nicht belegt, denn Kunigunde starb kinderlos.",
+    "think_about_it": "Warum wollten Adelsfamilien einen Geist in ihrem Schloss haben?"
+   },
+   "en": {
+    "summary": "The White Lady is a ghost said to haunt the castles of European noble families. When she appears, it foretells a death or misfortune in the family.",
+    "origin_and_history": "The oldest accounts date from the 15th century, and belief in her peaked in the 17th century. She was often seen as an ancestress of the family, and a family ghost counted almost like a coat of arms as a sign of nobility. Since the 17th century, scholars have looked for a real model, for example Kunigunde of Orlamünde or Bertha of Rosenberg. Older pagan ideas about Perchta are said to have been layered over Bertha's story.",
+    "stories_and_traits": "The best-known tale is the Hohenzollern one: Kunigunde of Orlamünde is said to have done a terrible wrong at Plassenburg out of love for a burgrave's son, and later became an abbess. Afterwards the White Lady warned the Hohenzollerns of deaths. She was first reported in the Berlin Palace in 1598. She is usually harmless unless provoked.",
+    "today": "White Ladies are known from many castles, in books and on guided tours. The Hohenzollern story has no clear historical basis, because Kunigunde died childless.",
+    "think_about_it": "Why would a noble family want a ghost in its castle?"
+   }
+  },
+  "quellen": [
+   "https://de.wikipedia.org/wiki/Weiße_Frau"
+  ],
+  "korrekturen": "Entwurf nannte »Göttinnen-Idee« als Möglichkeit; belegt ist nur, dass bei Bertha von Rosenberg ältere Perchta-Vorstellungen überlagert sein sollen. Hohenzollern-Verbindung ist Sage ohne historische Grundlage (Kunigunde starb kinderlos). Das schlimme Unrecht (Kindermord) ist im Text nur angedeutet.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was kündigt die Weiße Frau an, wenn sie in einem Schloss erscheint?",
+     "en": "What does the White Lady foretell when she appears in a castle?"
+    },
+    "antworten": {
+     "de": [
+      "Einen Todesfall oder Unglück in der Familie",
+      "Einen Schatz im Keller",
+      "Eine Hochzeit im Schloss"
+     ],
+     "en": [
+      "A death or misfortune in the family",
+      "A treasure in the cellar",
+      "A wedding in the castle"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "In welchem Berliner Gebäude wurde die Weiße Frau 1598 erstmals gemeldet?",
+     "en": "In which Berlin building was the White Lady first reported in 1598?"
+    },
+    "antworten": {
+     "de": [
+      "Im Stadtschloss",
+      "Im Brandenburger Tor",
+      "Im Rathaus Spandau"
+     ],
+     "en": [
+      "In the Berlin Palace",
+      "In the Brandenburg Gate",
+      "In Spandau town hall"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wenn im Schloss nachts ein heller Schleier durch den Saal zieht, wird bald jemand aus der Familie fehlen.",
+   "en": "When a pale veil drifts through the hall at night, someone from the family will soon be missing."
+  },
+  "gruss": {
+   "de": "Ich wandle durch diese Säle, seit sich niemand mehr erinnert. Löse mein Rätsel, wenn du bleiben willst.",
+   "en": "I have walked these halls since no one can remember. Solve my riddle if you wish to stay."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr du davon nimmst, desto mehr lässt du zurück. Was ist das?",
+    "en": "The more of them you take, the more you leave behind. What are they?"
+   },
+   "antworten": {
+    "de": [
+     "Schritte",
+     "Münzen",
+     "Kerzen"
+    ],
+    "en": [
+     "Footsteps",
+     "Coins",
+     "Candles"
+    ]
+   },
+   "geloest": {
+    "de": "Gut erkannt. Du gehst leise, junger Gast.",
+    "en": "Well guessed. You walk softly, young guest."
+   },
+   "falsch": {
+    "de": "Nein. Geh noch einmal durch den Saal und denk nach.",
+    "en": "No. Walk through the hall again and think."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "redcap": {
+  "name": {
+   "de": "Redcap",
+   "en": "Redcap"
+  },
+  "hintergrund": {
+   "de": "Ein böser Kobold in Burgruinen an der englisch-schottischen Grenze, der seine Mütze in Blut tauchen soll.",
+   "en": "A wicked goblin of ruined castles on the Anglo-Scottish border, said to soak his cap in blood."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Redcap (auch Powrie oder Bloody Cap) ist ein boshafter Kobold aus der Sagenwelt an der englisch-schottischen Grenze. Er soll in zerfallenen Burgen hausen.",
+    "origin_and_history": "Er gehört in die Grenzregion zwischen England und Schottland und spukt vor allem in Ruinen von Burgen, die mit Tyrannei oder bösen Taten verbunden sind. Auf Hermitage Castle soll Robin Redcap der Hausgeist des Lords William de Soulis gewesen sein. Die Sage erzählt, Soulis sei bei Ninestane Rig gestorben, doch geschichtlich starb er nach einer Verschwörung gegen Robert the Bruce 1320 in Haft in Dumbarton.",
+    "stories_and_traits": "Er ist klein und gedrungen, mit langen Zähnen, krallenartigen Fingern, feurigen Augen, Eisenstiefeln, einem Stab und einer roten Mütze. Es heißt, er werfe riesige Steine auf Reisende, die in seiner Burg Schutz suchen, und färbe seine Mütze mit Blut. Menschliche Kraft hilft nichts gegen ihn, aber Worte aus der Bibel oder ein hochgehaltenes Kreuz vertreiben ihn. Er verschwindet dann in Flammen und lässt einen großen Zahn zurück.",
+    "today": "Der Name »Redcap« wurde auch für andere Wesen benutzt, etwa für Feen in Cornwall mit scharlachroten Mützen. In Perthshire kennt man sogar einen gutmütigen Redcap.",
+    "think_about_it": "Warum spielen Schauergeschichten oft in zerfallenen Burgen?"
+   },
+   "en": {
+    "summary": "The Redcap (also powrie or Bloody Cap) is a wicked goblin of folklore on the Anglo-Scottish border. He is said to haunt ruined castles.",
+    "origin_and_history": "He belongs to the border country between England and Scotland and haunts ruined castles linked to tyranny or wicked deeds. At Hermitage Castle, Robin Redcap was said to be the house spirit of Lord William de Soulis. The legend says Soulis died at Ninestane Rig, but historically he died in prison at Dumbarton after a plot against Robert the Bruce in 1320.",
+    "stories_and_traits": "He is short and thickset, with long teeth, claw-like fingers, fiery eyes, iron boots, a staff and a red cap. It is said he throws huge stones at travellers who shelter in his castle and dyes his cap in blood. Human strength does nothing against him, but words from scripture or a raised cross drive him off. He vanishes in flames and leaves a large tooth behind.",
+    "today": "The name \"redcap\" was also used for other beings, such as Cornish fairies in scarlet caps. In Perthshire there is even a kindly redcap.",
+    "think_about_it": "Why do scary stories so often take place in ruined castles?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Redcap"
+  ],
+  "korrekturen": "Entwurf nannte Balladenquellen ungeprüft; belegt ist die Ballade »Lord Soulis« von John Leyden (Redcap schützt seinen Herrn). Gewalt im Text bewusst nur angedeutet. FSK 12 beibehalten wegen der Blut-Mütze.",
+  "fsk": 12,
+  "fsk_grund": "Gruselfigur, die ihre Mütze in Blut färbt.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was lässt den Redcap der Sage nach zurück, wenn er verschwindet?",
+     "en": "According to the legend, what does the Redcap leave behind when he vanishes?"
+    },
+    "antworten": {
+     "de": [
+      "Einen großen Zahn",
+      "Seine rote Mütze",
+      "Einen Eisenstiefel"
+     ],
+     "en": [
+      "A large tooth",
+      "His red cap",
+      "An iron boot"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Auf welcher Burg soll Robin Redcap der Hausgeist von Lord Soulis gewesen sein?",
+     "en": "At which castle was Robin Redcap said to be the house spirit of Lord Soulis?"
+    },
+    "antworten": {
+     "de": [
+      "Hermitage Castle",
+      "Dumbarton Castle",
+      "Blackett Tower"
+     ],
+     "en": [
+      "Hermitage Castle",
+      "Dumbarton Castle",
+      "Blackett Tower"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf den alten Mauern an der Grenze soll ein Wesen hocken, das Steine auf jeden wirft, der dort Schutz sucht.",
+   "en": "On the old walls by the border, something crouches and throws stones at anyone who seeks shelter."
+  },
+  "gruss": {
+   "de": "Wer wagt es, in meine Ruine zu kommen? Raus mit dir, oder ich schmeiße!",
+   "en": "Who dares enter my ruin? Out with you, or I will start throwing!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "m-lusine": {
+  "name": {
+   "de": "Mélusine",
+   "en": "Melusine"
+  },
+  "hintergrund": {
+   "de": "Eine Wasserfee mit Schlangenschwanz, von der das Haus Lusignan seine Herkunft ableitete.",
+   "en": "A water fairy with a serpent's tail, from whom the house of Lusignan traced its descent."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Mélusine ist ein Wassergeist der europäischen Sagen, meist als Frau mit Schlangen- oder Fischunterleib dargestellt. Ihre Geschichten gehören nach Nordfrankreich, ins Poitou, nach Luxemburg und in die Niederlande.",
+    "origin_and_history": "Das französische Adelshaus Lusignan, das auch Zypern beherrschte, führte seine Herkunft auf sie zurück, ebenso andere Häuser wie die Luxemburger. Die bekannteste Fassung schrieb Jean d'Arras 1393, bald folgte eine Versfassung von Coudrette. Eine deutsche Übersetzung von 1456 wurde als Volksbuch beliebt.",
+    "stories_and_traits": "Ein Fluch ihrer Mutter verwandelte sie jeden Samstag in eine Schlange, deshalb darf ihr Mann sie an diesem Tag nie sehen. Raymondin heiratet sie unter dieser Bedingung, sie bekommen zehn Söhne und sie baut Burgen, die ihm Reichtum bringen. Auf Drängen seiner Familie belauscht er sie doch beim Baden, und später nennt er sie vor allen eine Schlange. Da fliegt sie als Drache davon, kehrt aber nachts zurück, um ihre kleinsten Kinder zu stillen.",
+    "today": "Mélusine kommt in Romanen, einem Computerspiel und einer Fernsehserie vor. Ihre Geschichte gehört zu den Sagen, in denen ein verbotener Blick alles zerstört.",
+    "think_about_it": "Warum ist es so schwer, ein Versprechen zu halten, nicht hinzusehen?"
+   },
+   "en": {
+    "summary": "Melusine is a water spirit of European folklore, usually shown as a woman with a serpent's or fish's lower body. Her legends belong to northern France, Poitou, Luxembourg and the Low Countries.",
+    "origin_and_history": "The French house of Lusignan, which also ruled Cyprus, claimed descent from her, as did other houses such as the Luxembourgs. Jean d'Arras wrote the best-known version in 1393, and Coudrette soon followed with a verse retelling. A German translation of 1456 became a popular chapbook.",
+    "stories_and_traits": "A curse from her mother turned her into a serpent every Saturday, so her husband must never see her that day. Raymondin marries her on this condition, they have ten sons, and she builds castles that bring him wealth. Urged on by his family, he spies on her bathing anyway, and later he calls her a serpent in public. She then flies away as a dragon, but returns at night to nurse her youngest children.",
+    "today": "Melusine appears in novels, a video game and a TV series. Her story is one of the tales in which a forbidden look ruins everything.",
+    "think_about_it": "Why is it so hard to keep a promise not to look?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Melusine"
+  ],
+  "korrekturen": "Entwurf stimmt im Kern (1393 Jean d'Arras, Samstagsverbot). Ergänzt: Coudrette, deutsche Fassung 1456, nicht nur Lusignan als Nachfahren. Der Starbucks-Bezug wird im gelesenen Artikel nicht behandelt und blieb weg.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "An welchem Wochentag verwandelte sich Mélusine in eine Schlange?",
+     "en": "On which day of the week did Melusine turn into a serpent?"
+    },
+    "antworten": {
+     "de": [
+      "Samstag",
+      "Montag",
+      "Sonntag"
+     ],
+     "en": [
+      "Saturday",
+      "Monday",
+      "Sunday"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welches französische Adelshaus führte seine Herkunft auf Mélusine zurück?",
+     "en": "Which French noble house traced its descent from Melusine?"
+    },
+    "antworten": {
+     "de": [
+      "Lusignan",
+      "Valois",
+      "Bourbon"
+     ],
+     "en": [
+      "Lusignan",
+      "Valois",
+      "Bourbon"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In den alten Türmen soll eine Frau wohnen, die Burgen baute und an einem Tag der Woche niemand sehen darf.",
+   "en": "They say a woman lives in the old towers who built castles and may not be seen on one day of the week."
+  },
+  "gruss": {
+   "de": "Tritt leise ein. Ich habe viele Mauern gebaut, doch ein Geheimnis kann keine Mauer bewahren.",
+   "en": "Step in quietly. I have built many walls, but no wall can keep a secret."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "laterne",
+   "bitte": {
+    "de": "Ich fliege nachts zu meinen Kindern. Leih mir eine Laterne, damit ich den Weg finde.",
+    "en": "I fly to my children by night. Lend me a lantern so that I can find the way."
+   },
+   "dank": {
+    "de": "Danke, freundlicher Gast. Dein Licht wird mich begleiten.",
+    "en": "Thank you, kind guest. Your light will go with me."
+   }
+  },
+  "gespraech": null
+ },
+ "spriggan": {
+  "name": {
+   "de": "Spriggans",
+   "en": "Spriggans"
+  },
+  "hintergrund": {
+   "de": "Hässliche, launische Feen aus Cornwall, die in Ruinen und Hügelgräbern Schätze bewachen.",
+   "en": "Ugly, bad-tempered fairies of Cornwall who guard treasure in ruins and barrows."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Spriggans sind hässliche, launische Feenwesen aus Cornwall. Man erzählte sich von ihnen besonders in West Penwith.",
+    "origin_and_history": "Der Name kommt vom kornischen Wort für »Geister«. Spriggans sollen alte Ruinen, Steinhügel und Hügelgräber heimsuchen und dort vergrabene Schätze hüten. Man hielt sie auch für die Geister von Riesen.",
+    "stories_and_traits": "Sie werden als verschrumpelte Alte mit großen, kindlichen Köpfen beschrieben. Sie sind klein, aber sehr stark, und in einer Geschichte schwellen sie zu riesiger Größe an. Wenn man sie ärgerte, erzeugten sie Wirbelwinde, schickten Stürme über die Felder und wurden für Diebstähle und eingestürzte Gebäude verantwortlich gemacht. Manchmal sollen sie Kinder geraubt und Wechselbälger zurückgelassen haben. Eine alte Frau überlistete eine Bande, indem sie ihre Kleider auf links drehte.",
+    "today": "Spriggans kommen in Rollenspielen wie Dungeons & Dragons vor. In London steht an der Parkland Walk eine Spriggan-Skulptur von Marilyn Collins (1993).",
+    "think_about_it": "Was sagen Geschichten über Schatzwächter über die Gefahr beim Suchen nach Reichtum?"
+   },
+   "en": {
+    "summary": "Spriggans are ugly, bad-tempered fairy beings of Cornwall. Stories about them were told especially in West Penwith.",
+    "origin_and_history": "The name comes from the Cornish word for \"spirits\". Spriggans were said to haunt old ruins, cairns and barrows, where they guard buried treasure. They were also thought to be the ghosts of giants.",
+    "stories_and_traits": "They are described as wizened old men with large, childlike heads. They are small but very strong, and in one story they swell to a huge size. If angered, they raised whirlwinds, sent storms over the crops and were blamed for thefts and collapsed buildings. Sometimes they were said to take children and leave changelings. One old woman outwitted a band of them by turning her clothes inside out.",
+    "today": "Spriggans appear in role-playing games such as Dungeons & Dragons. A Spriggan sculpture by Marilyn Collins (1993) stands on London's Parkland Walk.",
+    "think_about_it": "What do stories about treasure guardians say about the risks of seeking riches?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Spriggan"
+  ],
+  "korrekturen": "Entwurf bestätigt (Schatzwächter, Ruinen, Größenwechsel). Ergänzt: Name = »Geister«, Raub von Kindern/Wechselbälger. »Auf links gedrehte Kleider« ist Teil einer einzelnen Geschichte, kein allgemeiner Schutz.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was soll eine alte Frau getan haben, um eine Bande Spriggans zu überlisten?",
+     "en": "What did an old woman do, according to the tale, to outwit a band of spriggans?"
+    },
+    "antworten": {
+     "de": [
+      "Sie drehte ihre Kleider auf links",
+      "Sie streute Salz auf den Boden",
+      "Sie läutete eine Glocke"
+     ],
+     "en": [
+      "She turned her clothes inside out",
+      "She scattered salt on the ground",
+      "She rang a bell"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wofür hielt man Spriggans auch?",
+     "en": "What else were spriggans thought to be?"
+    },
+    "antworten": {
+     "de": [
+      "Für Geister von Riesen",
+      "Für verzauberte Fischer",
+      "Für Boten der Könige"
+     ],
+     "en": [
+      "Ghosts of giants",
+      "Enchanted fishermen",
+      "Messengers of kings"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wer zu nah an den Steinhügeln gräbt, dem schickt jemand plötzlich einen Wirbelwind auf den Hals.",
+   "en": "Dig too close to the old stone mounds and a whirlwind will suddenly be sent your way."
+  },
+  "gruss": {
+   "de": "Finger weg von meinem Schatz! Ich bin klein, aber ich kann wachsen.",
+   "en": "Hands off my treasure! I am small, but I can grow."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "buggane": {
+  "name": {
+   "de": "Buggane",
+   "en": "Buggane"
+  },
+  "hintergrund": {
+   "de": "Ein riesiger, gestaltwandelnder Unhold aus den Sagen der Isle of Man, bekannt aus der Geschichte von St Trinian's.",
+   "en": "A huge shape-shifting ogre from Manx tales, known from the story of St Trinian's church."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Buggane ist ein riesiger, ogerartiger Unhold aus der Folklore der Isle of Man. Man vergleicht ihn manchmal mit dem skandinavischen Troll.",
+    "origin_and_history": "Er gehört zur Sagenwelt der Insel Man. Besonders bekannt ist die Geschichte der Kirche St Trinian's: Ein Buggane soll auf ein Schiff nach Irland geschlichen sein und einen Sturm erzeugt haben. Der Kapitän betete zu St Trinian, und das Schiff erreichte Peel sicher. Wütend verfluchte der Buggane den Heiligen und riss danach jedes Mal das Dach der Kapelle ab, wenn die Leute es neu deckten.",
+    "stories_and_traits": "In seiner Gestalt ist er zottig, schwarzmähnig, mit feurigen Augen und scharfen Hauern. Er kann sich verwandeln, etwa in ein großes schwarzes Kalb oder in einen Menschen mit Pferdeohren oder Hufen. In einer Geschichte vom Wasserfall von Glen Maye jagt er eine faule Hausfrau, die ihr Backen auf den Abend verschoben hatte. Sie entkam, indem sie ihre Schürzenbänder durchschnitt. In einer anderen Sage täuscht Oonagh, die Frau des Fionn MacCool, den Buggane mit einer Verkleidung.",
+    "today": "Der Buggane lebt in Erzählungen der Isle of Man fort, besonders an den Ruinen von St Trinian's.",
+    "think_about_it": "Warum werden große, starke Unholde in Geschichten oft überlistet?"
+   },
+   "en": {
+    "summary": "The buggane is a huge, ogre-like creature from the folklore of the Isle of Man. It is sometimes compared with the Scandinavian troll.",
+    "origin_and_history": "It belongs to the folklore of the Isle of Man. The best-known tale is about St Trinian's church: a buggane stowed away on a ship bound for Ireland and stirred up a storm. The captain prayed to St Trinian and the ship reached Peel safely. Furious, the buggane cursed the saint and tore the roof off the chapel every time people roofed it again.",
+    "stories_and_traits": "In its own form it is shaggy and black-maned, with fiery eyes and sharp tusks. It can change shape, for example into a large black calf or a person with horse's ears or hooves. In a tale from the Glen Maye waterfall it chases a lazy housewife who had put off her baking until after dark. She escaped by cutting her apron strings. In another tale, Oonagh, wife of Fionn MacCool, tricks the buggane with a disguise.",
+    "today": "The buggane lives on in tales of the Isle of Man, especially around the ruins of St Trinian's.",
+    "think_about_it": "Why are big, strong monsters in stories so often outwitted?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Buggane"
+  ],
+  "korrekturen": "Entwurf bestätigt (Ogerwesen, Gestaltwandler, Kirchenruine). »Komisch überlistet« nur teils belegt: Hausfrau entkommt, Oonagh-Geschichte, aber auch Niederlage von Fionn gegen den Buggane in einer Fassung.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie entkam die faule Hausfrau in der Geschichte vom Glen-Maye-Wasserfall dem Buggane?",
+     "en": "How did the lazy housewife in the Glen Maye waterfall tale escape the buggane?"
+    },
+    "antworten": {
+     "de": [
+      "Sie durchschnitt ihre Schürzenbänder",
+      "Sie versteckte sich in einer Kirche",
+      "Sie lief ins Meer"
+     ],
+     "en": [
+      "She cut her apron strings",
+      "She hid in a church",
+      "She ran into the sea"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was tat der Buggane immer wieder an der Kapelle St Trinian's?",
+     "en": "What did the buggane do again and again at St Trinian's chapel?"
+    },
+    "antworten": {
+     "de": [
+      "Er riss das Dach ab",
+      "Er stahl die Glocke",
+      "Er löschte die Kerzen"
+     ],
+     "en": [
+      "He tore off the roof",
+      "He stole the bell",
+      "He put out the candles"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf der Insel heißt es, ein Dach, das jemand deckt, liegt am nächsten Morgen wieder im Gras.",
+   "en": "On the island they say a roof someone lays is lying in the grass again the next morning."
+  },
+  "gruss": {
+   "de": "Grrr! Wer deckt hier mein Dach? Ich reiße es herunter, und dich gleich mit dazu!",
+   "en": "Grrr! Who is roofing my chapel? I will rip it off, and you along with it!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "boruta": {
+  "name": {
+   "de": "Boruta",
+   "en": "Boruta"
+  },
+  "hintergrund": {
+   "de": "Der Teufel von Łęczyca, ein polnischer Sagenspuk, der Wälder und Burgkeller unsicher machen soll.",
+   "en": "The devil of Łęczyca, a Polish folk haunt said to roam forests and castle cellars."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Teufel Boruta (Diabeł Boruta) ist eine Gestalt der polnischen Sagen und der Literatur. Er gehört zur Stadt Łęczyca.",
+    "origin_and_history": "Er gilt als verwandelter Waldgeist (Leschi) aus vorchristlicher slawischer Zeit, der nach der Christianisierung zum Teufel wurde. Man nannte ihn auch »błotnik«, Sumpfgeist. Er soll in den Kellern der königlichen Burg von Łęczyca hausen.",
+    "stories_and_traits": "Meist wird er als Edelmann dargestellt, der den Adel in Versuchung führt, während der Teufel Rokita aus derselben Gegend die Bauern verführt. Manche Forscher hielten die vornehme Kleidung für eine Erfindung des 19. Jahrhunderts. In Volkserzählungen spukt er nachts an Dämmen und in Wäldern, führt Menschen in die Irre und erscheint manchmal als schwarzer Hund. Die einfachen Leute glaubten daran, der Adel spottete darüber.",
+    "today": "Boruta ist eine bekannte Figur der polnischen Literatur und Volksüberlieferung. Die Burg von Łęczyca ist mit ihm verbunden.",
+    "think_about_it": "Warum wurde aus einem alten Waldgeist nach der Christianisierung ein Teufel?"
+   },
+   "en": {
+    "summary": "The Devil Boruta (Diabeł Boruta) is a figure of Polish folklore and literature. He is tied to the town of Łęczyca.",
+    "origin_and_history": "He is seen as a changed form of the pagan Slavic leshy (forest spirit) who became a devil after Christianization. He was also called \"błotnik\", a swamp spirit. He is said to live in the cellars of the royal castle of Łęczyca.",
+    "stories_and_traits": "He is usually shown as a nobleman who tempts the gentry, while the devil Rokita from the same region tempts peasants. Some scholars thought his fine clothes were a 19th-century invention. In folk tales he haunts dams and forests at night, leads people astray and sometimes appears as a black dog. Common people believed in him, while the nobility mocked the tales.",
+    "today": "Boruta is a well-known figure in Polish literature and folk tradition. The castle of Łęczyca is linked with him.",
+    "think_about_it": "Why did an old forest spirit turn into a devil after Christianization?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Devil_Boruta"
+  ],
+  "korrekturen": "Entwurf: »jagt im Wald« nur als nächtliches Spuken/Irreführen belegt. »Oft überlistet, humorvoll« (Pan Twardowski) war in der gelesenen Quelle nicht belegt und blieb weg. Boruta ist eine Volkssagenfigur, kein heiliges Wesen, daher Begegnung duel unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Aus welchem Wesen soll Boruta nach der Christianisierung entstanden sein?",
+     "en": "From which being is Boruta said to have developed after Christianization?"
+    },
+    "antworten": {
+     "de": [
+      "Aus einem Waldgeist (Leschi)",
+      "Aus einem Meerjungfrauengeist",
+      "Aus einem Berggeist"
+     ],
+     "en": [
+      "From a forest spirit (leshy)",
+      "From a mermaid spirit",
+      "From a mountain spirit"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wen verführt der Teufel Rokita, während Boruta den Adel verführt?",
+     "en": "Whom does the devil Rokita tempt, while Boruta tempts the gentry?"
+    },
+    "antworten": {
+     "de": [
+      "Die Bauern",
+      "Die Händler",
+      "Die Soldaten"
+     ],
+     "en": [
+      "The peasants",
+      "The merchants",
+      "The soldiers"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Unter der Burg in Łęczyca soll nachts jemand durch die Keller schleichen, ein Herr mit feiner Kleidung.",
+   "en": "They say someone creeps through the cellars of the castle at night, a gentleman in fine clothes."
+  },
+  "gruss": {
+   "de": "Guten Abend, edler Gast. Hat dich der Nebel zu mir geführt, oder habe ich dich geführt?",
+   "en": "Good evening, noble guest. Did the fog lead you to me, or did I lead you?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "janas": {
+  "name": {
+   "de": "Janas",
+   "en": "Janas"
+  },
+  "hintergrund": {
+   "de": "Kleine Feen aus Sardinien, die in prähistorischen Felsgräbern wohnen und auf goldenen Webstühlen weben sollen.",
+   "en": "Small fairies of Sardinia said to live in prehistoric rock tombs and weave on golden looms."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Janas sind Feen der sardischen Sagen. Man denkt sie sich klein, zart und fliegend, in manchen Gegenden aber als gewöhnlich große Frauen mit Zauberkräften.",
+    "origin_and_history": "Sie sollen in den »Domus de Janas« wohnen, Felsgräbern aus der Jungsteinzeit bis zur frühen Bronzezeit (etwa 3400 bis 2700 v. Chr.). Der Name bedeutet etwa »Haus der Feen«, manchmal auch »Haus der Hexen«. Er geht vielleicht auf den römischen Gott Janus der Türen und Schwellen zurück. Andere Sagen setzen sie in oder auf die Nuraghen.",
+    "stories_and_traits": "Janas gelten als gutmütig und schüchtern. Sie helfen gern, vor allem Kindern und reinen Herzens, werden aber rachsüchtig, wenn man sie kränkt oder nur anstarrt. Sie verbringen die Tage mit Weben auf Zauberwebstühlen aus feinem Goldfaden und schenken manchmal Stoff als Glücksbringer an Bedürftige. In manchen Gegenden heißen ähnliche Wesen Fadas oder Birghines.",
+    "today": "Die Domus de Janas kann man heute besuchen, etwa im Grabfeld Anghelu Ruju mit 38 Gräbern. Die Sagen von den Janas halten die Erinnerung an die Menschen der Vorzeit wach.",
+    "think_about_it": "Warum denken sich Menschen Feen aus, wenn sie auf uralte Gräber stoßen?"
+   },
+   "en": {
+    "summary": "Janas are fairies of Sardinian folklore. People imagine them as small, delicate and able to fly, but in some regions as ordinary-sized women with magic powers.",
+    "origin_and_history": "They are said to live in the \"domus de janas\", rock-cut tombs from the late Stone Age to the early Bronze Age (about 3400 to 2700 BC). The name means roughly \"house of the fairies\", sometimes \"house of witches\". It may come from the Roman god Janus of doors and thresholds. Other legends put them in or on the nuraghi.",
+    "stories_and_traits": "Janas are seen as kind and shy. They gladly help, especially children and the pure of heart, but become vengeful if wronged or even stared at. They spend their days weaving on magic looms of fine gold thread and sometimes give cloth to people in need as a lucky charm. In some regions similar beings are called fadas or birghines.",
+    "today": "Visitors can see the domus de janas today, for example in the Anghelu Ruju necropolis with 38 tombs. The stories of the janas keep alive the memory of the people of prehistory.",
+    "think_about_it": "Why do people invent fairies when they find ancient tombs?"
+   }
+  },
+  "quellen": [
+   "https://it.wikipedia.org/wiki/Janas_(mitologia)",
+   "https://en.wikipedia.org/wiki/Domus_de_janas"
+  ],
+  "korrekturen": "Entwurf bestätigt (kleine Feen, Domus de janas, Weben). »Verstecktes Gold« belegt nur als Goldfaden/Goldwebstuhl, nicht als vergrabener Schatz. Die Gräber sind keine Feenhäuser, sondern Gräber der Vorzeit; der Namensbezug zu Janus ist nur eine Vermutung.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Woraus bestehen die Webstühle der Janas der Sage nach?",
+     "en": "According to the legend, what are the janas' looms made of?"
+    },
+    "antworten": {
+     "de": [
+      "Aus feinen Goldfäden",
+      "Aus Silberdraht",
+      "Aus Schilfrohr"
+     ],
+     "en": [
+      "Fine gold threads",
+      "Silver wire",
+      "Reeds"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was sind die »Domus de Janas« in Wirklichkeit?",
+     "en": "What are the \"domus de janas\" in reality?"
+    },
+    "antworten": {
+     "de": [
+      "Vorzeitliche Felsgräber",
+      "Mittelalterliche Burgen",
+      "Römische Bäder"
+     ],
+     "en": [
+      "Prehistoric rock-cut tombs",
+      "Medieval castles",
+      "Roman baths"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In den Felsen von Sardinien soll es ein Haus geben, aus dem man nachts ein leises Weben hört.",
+   "en": "In the rocks of Sardinia there is said to be a house from which you can hear quiet weaving at night."
+  },
+  "gruss": {
+   "de": "Schsch, nicht so laut. Ich webe gerade. Komm näher, du siehst freundlich aus.",
+   "en": "Shh, not so loud. I am weaving. Come closer, you look friendly."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "wolle",
+   "bitte": {
+    "de": "Mein Faden ist zu Ende. Hast du ein Wollknäuel für meinen Webstuhl?",
+    "en": "My thread has run out. Do you have a ball of wool for my loom?"
+   },
+   "dank": {
+    "de": "Wie lieb von dir! Ich webe dir ein Stück Glück daraus.",
+    "en": "How kind of you! I will weave a bit of luck for you from it."
+   }
+  },
+  "gespraech": null
+ },
+ "enfield": {
+  "name": {
+   "de": "Enfield",
+   "en": "Enfield"
+  },
+  "hintergrund": {
+   "de": "Ein erfundenes Wappentier mit Fuchskopf, Adlerkrallen und Wolfshinterteil, Wappen der irischen O'Kellys.",
+   "en": "An invented heraldic beast with a fox's head, eagle's talons and wolf's hindquarters, the crest of the Irish O'Kellys."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Das Enfield ist ein erfundenes Wappentier. Es hat einen Fuchskopf, Adlerkrallen als Vorderbeine, eine Windhundbrust, einen Löwenkörper sowie Hinterteil und Schwanz eines Wolfes.",
+    "origin_and_history": "Das früheste bekannte Enfield ist das Wappentier des irischen Clans Ó Cellaigh (O'Kelly) von Uí Maine. Es steht im Buch »Leabhar Ua Maine« und auf Grabsteinen aus dem 15. bis 17. Jahrhundert. Ein Siegel der O'Kellys mit dem Tier wurde 1859 in einem Moor gefunden. Ein Forscher (Williams, 1989) vermutet, es gehe auf ein irisches Wesen namens »onchú« zurück.",
+    "stories_and_traits": "Nach der Überlieferung führen die O'Kellys das Tier, seit Tadhg Mór Ua Cellaigh 1014 in der Schlacht von Clontarf für Brian Boru fiel. Das Tier sei aus dem Meer gestiegen und habe seinen Leichnam bewacht, bis Verwandte ihn begraben konnten. Im 19. Jahrhundert deutete man den Fuchs als List, den Adler als Adel und Fleiß, den Wolf als Wildheit.",
+    "today": "Das Enfield steht im Wappen des Londoner Stadtteils Enfield, als Wortspiel mit dem Namen. Schulen und Vereine tragen es als Zeichen. Auch in Australien findet man es.",
+    "think_about_it": "Was sagt ein Tier im Wappen über die Familie, die es führt?"
+   },
+   "en": {
+    "summary": "The enfield is an invented heraldic creature. It has a fox's head, eagle's talons as forelegs, a greyhound's chest, a lion's body, and the hindquarters and tail of a wolf.",
+    "origin_and_history": "The earliest known enfield is the crest of the Irish clan Ó Cellaigh (O'Kelly) of Uí Maine. It appears in the book \"Leabhar Ua Maine\" and on gravestones from the 15th to 17th centuries. An O'Kelly seal showing the beast was found in a bog in 1859. One scholar (Williams, 1989) suggests it comes from an Irish creature called the \"onchú\".",
+    "stories_and_traits": "According to tradition, the O'Kellys have carried the beast since Tadhg Mór Ua Cellaigh fell for Brian Boru at the Battle of Clontarf in 1014. The beast is said to have risen from the sea and guarded his body until relatives could bury him. In the 19th century the fox was read as cunning, the eagle as nobility and hard work, and the wolf as fierceness.",
+    "today": "The enfield appears in the arms of the London Borough of Enfield, as a pun on the name. Schools and clubs use it as an emblem. It is also found in Australia.",
+    "think_about_it": "What does an animal on a coat of arms say about the family that carries it?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Enfield_(heraldry)"
+  ],
+  "korrekturen": "Entwurf ließ den Löwenkörper aus und sagte, die Behauptung vom Schutz gefallener Krieger sei unbelegt. Beleg gefunden: Sie ist eine Überlieferung der O'Kellys zu Tadhg Mór (Clontarf 1014), nicht gesichertes Wissen. Wappentier, kein Volksglaube.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welcher irische Clan führte das Enfield als Wappentier?",
+     "en": "Which Irish clan carried the enfield as its crest?"
+    },
+    "antworten": {
+     "de": [
+      "Die O'Kellys",
+      "Die O'Neills",
+      "Die Fitzgeralds"
+     ],
+     "en": [
+      "The O'Kellys",
+      "The O'Neills",
+      "The Fitzgeralds"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welche Tiere sind Teil des Enfield? Welches gehört NICHT dazu?",
+     "en": "Which animals make up the enfield? Which one is NOT part of it?"
+    },
+    "antworten": {
+     "de": [
+      "Der Bär",
+      "Der Fuchs",
+      "Der Wolf"
+     ],
+     "en": [
+      "The bear",
+      "The fox",
+      "The wolf"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Ein altes Wappen in der Halle zeigt ein Tier, das es so nie gegeben hat, mit Kopf, Krallen und Schwanz von dreien.",
+   "en": "An old crest in the hall shows an animal that never existed, with the head, claws and tail of three different ones."
+  },
+  "gruss": {
+   "de": "Betrachte mich genau: ein bisschen Fuchs, ein bisschen Adler, ein bisschen Wolf. Und ich habe ein Rätsel.",
+   "en": "Look at me closely: a bit of fox, a bit of eagle, a bit of wolf. And I have a riddle."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was hat Zähne, kann aber nicht beißen?",
+    "en": "What has teeth but cannot bite?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Kamm",
+     "Ein Hund",
+     "Ein Kissen"
+    ],
+    "en": [
+     "A comb",
+     "A dog",
+     "A pillow"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Du bist klug wie ein Fuchs.",
+    "en": "Right! You are as clever as a fox."
+   },
+   "falsch": {
+    "de": "Nein. Denk an etwas, das man durch die Haare zieht.",
+    "en": "No. Think of something you pull through your hair."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "leprechaun": {
+  "name": {
+   "de": "Leprechaun",
+   "en": "Leprechaun"
+  },
+  "hintergrund": {
+   "de": "Ein kleiner, schlauer Schuhmacher-Geist aus Irland mit verstecktem Gold; früher meist in Rot gekleidet.",
+   "en": "A small, clever shoemaker spirit of Ireland with hidden gold; earlier usually dressed in red."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Leprechaun ist ein kleines, einzelgängerisches Wesen der irischen Sagen. Er ist listig und schelmisch und flickt Schuhe.",
+    "origin_and_history": "Das Wort kommt von altirisch »luchorpán«. Die älteste Erwähnung steht in der mittelalterlichen Geschichte »Echtra Fergus mac Léti«: Drei »lúchorpáin« ergreifen König Fergus von Ulster, und er kommt frei, indem er ihnen drei Wünsche erfüllt. Eine Deutung bringt das Wort mit dem römischen Fest Lupercalia zusammen, eine andere mit »kleiner Körper«.",
+    "stories_and_traits": "Wer einen Leprechaun fängt, kann ihn zwingen, seinen versteckten Reichtum zu verraten, etwa »Schatztöpfe«, schrieb der Dichter Yeats. Vor dem 20. Jahrhundert beschrieb man ihn meist in Rot, nicht in Grün, mit Mantel oder Dreispitz, je nach Gegend.",
+    "today": "Der grüne Leprechaun mit Hut und Goldtopf am Regenbogenende kommt aus Filmen, Zeichentrick und Werbung und hat mit der alten Sage wenig zu tun. Manche Forscher sagen, dieses Bild gehe auf spöttische Karikaturen von Irinnen und Iren aus dem 19. Jahrhundert zurück.",
+    "think_about_it": "Wann wird aus einer lustigen Maskottchen-Figur ein unfaires Bild eines ganzen Volkes?"
+   },
+   "en": {
+    "summary": "A leprechaun is a small, solitary being of Irish folklore. He is clever and mischievous and mends shoes.",
+    "origin_and_history": "The word comes from Old Irish \"luchorpán\". The earliest mention is in the medieval tale \"Echtra Fergus mac Léti\": three \"lúchorpáin\" seize King Fergus of Ulster, and he wins his release by granting them three wishes. One explanation links the word to the Roman festival of Lupercalia, another to \"small body\".",
+    "stories_and_traits": "Whoever catches a leprechaun can force him to give up his hidden wealth, such as \"treasure-crocks\", wrote the poet Yeats. Before the 20th century he was usually described in red, not green, with a coat or cocked hat, depending on the region.",
+    "today": "The green leprechaun with a hat and a pot of gold at the end of the rainbow comes from films, cartoons and advertising and has little to do with the old folklore. Some scholars say this image goes back to mocking 19th-century caricatures of the Irish.",
+    "think_about_it": "When does a fun mascot become an unfair picture of a whole people?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Leprechaun"
+  ],
+  "korrekturen": "Entwurf bestätigt (Schuhmacher, Gold, grünes Bild modern). Ergänzt: Quelle »Echtra Fergus mac Léti«. Entwurf-Satz »Mittelalterliche Geschichte: König fängt kleine Wesen« präzisiert: sie ergreifen ihn, nicht er sie.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welcher Farbe wurden Leprechauns vor dem 20. Jahrhundert meist beschrieben?",
+     "en": "In what colour were leprechauns usually described before the 20th century?"
+    },
+    "antworten": {
+     "de": [
+      "In Rot",
+      "In Grün",
+      "In Blau"
+     ],
+     "en": [
+      "Red",
+      "Green",
+      "Blue"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was tut ein Leprechaun als Beruf?",
+     "en": "What is a leprechaun's trade?"
+    },
+    "antworten": {
+     "de": [
+      "Er flickt Schuhe",
+      "Er backt Brot",
+      "Er schmiedet Schwerter"
+     ],
+     "en": [
+      "He mends shoes",
+      "He bakes bread",
+      "He forges swords"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Hinter dem Regenbogen soll irgendwo ein Topf stehen, aber wer ihn sucht, hört nur ein leises Klopfen wie von einem Schusterhammer.",
+   "en": "Somewhere there is said to be a pot, but whoever looks for it only hears a soft tapping like a cobbler's hammer."
+  },
+  "gruss": {
+   "de": "Hihi! Du hast mich gefunden, aber hast du mich auch gefangen? Mein Rätsel zuerst!",
+   "en": "Hee hee! You have found me, but have you caught me? My riddle first!"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich gehöre dir, aber andere benutzen mich öfter als du. Was bin ich?",
+    "en": "I belong to you, but others use me more than you do. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Name",
+     "Dein Schatten",
+     "Dein Geld"
+    ],
+    "en": [
+     "Your name",
+     "Your shadow",
+     "Your money"
+    ]
+   },
+   "geloest": {
+    "de": "Schlau! Du kannst meinen Namen gern behalten.",
+    "en": "Clever! You may keep my name, too."
+   },
+   "falsch": {
+    "de": "Hihi, nein! Denk an das, womit dich alle rufen.",
+    "en": "Hee hee, no! Think of what everybody calls you by."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "vampire": {
+  "name": {
+   "de": "Vampir",
+   "en": "Vampire"
+  },
+  "hintergrund": {
+   "de": "Volksglaube: Ein Toter kehrt zurück und schadet den Lebenden. Den eleganten Grafen schufen erst Polidori und Stoker.",
+   "en": "Folk belief: a dead person returns to harm the living. The elegant count was created by Polidori and Stoker."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Vampir ist in der europäischen Überlieferung ein Toter, der zurückkehrt und seinen früheren Nachbarn Unglück oder den Tod bringt. Die Vorstellung ist viel älter als die Romane.",
+    "origin_and_history": "Der Volksglaube beschrieb Vampire als aufgedunsene, rötliche Tote im Leichentuch. Im 18. Jahrhundert (1721 in Ostpreußen, 1725 bis 1734 in der Habsburgermonarchie) kam es zu Vampirpaniken, besonders um Petar Blagojević und Arnold Paole. Maria Theresia schickte ihren Arzt Gerard van Swieten. Er kam zu dem Schluss, dass es keine Vampire gibt, und die Kaiserin verbot das Öffnen von Gräbern. Das Wort stammt wohl aus dem Südslawischen (»vampir«), die Herkunft ist aber unklar.",
+    "stories_and_traits": "Als Schutz galten Knoblauch, Kruzifixe, Weihwasser und Weißdorn. Der Historiker Paul Barber meinte, der Glaube komme von Menschen, die erklären wollten, wie Leichen verwesen: Gase blähen den Körper auf, Blut kann aus Nase und Mund treten, und Haut, Zahnfleisch und Nägel scheinen zu wachsen.",
+    "today": "Den eleganten, gebildeten Vampir erfand John Polidori 1819 in »The Vampyre«. Bram Stokers »Dracula« (1897), auch von Le Fanus »Carmilla« (1872) angeregt, prägte das Bild bis heute.",
+    "think_about_it": "Wie kann fehlendes Wissen über Krankheit und Tod ein Monster erschaffen?"
+   },
+   "en": {
+    "summary": "In European folklore, a vampire is a dead person who returns and brings misfortune or death to former neighbours. The idea is much older than the novels.",
+    "origin_and_history": "Folk belief described vampires as bloated, ruddy corpses in shrouds. In the 18th century (1721 in East Prussia, 1725 to 1734 in the Habsburg monarchy) there were vampire panics, especially around Petar Blagojević and Arnold Paole. Maria Theresa sent her physician Gerard van Swieten. He concluded that vampires do not exist, and the empress banned opening graves. The word probably comes from South Slavic (\"vampir\"), but its origin is unclear.",
+    "stories_and_traits": "Garlic, crucifixes, holy water and hawthorn were used as protection. The historian Paul Barber argued that the belief came from people trying to explain how corpses decay: gases swell the body, blood can leak from nose and mouth, and skin, gums and nails seem to grow.",
+    "today": "The elegant, educated vampire was invented by John Polidori in 1819 in \"The Vampyre\". Bram Stoker's \"Dracula\" (1897), also inspired by Le Fanu's \"Carmilla\" (1872), shaped the image to this day.",
+    "think_about_it": "How can a lack of knowledge about illness and death create a monster?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Vampire"
+  ],
+  "korrekturen": "Entwurf bestätigt. Ergänzt: Panik des 18. Jahrhunderts, Wortherkunft unsicher, Polidori 1819 als Begründer des eleganten Vampirs (Stoker 1897 prägte ihn weiter). Der Entwurfs-Hinweis auf »Pest« wurde nicht in der Quelle gelesen und entfiel. Nur der erste Teil der langen Seite (bis Zeichen 100000) wurde gelesen.",
+  "fsk": 12,
+  "fsk_grund": "Gruselwesen, das Blut trinkt.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer schuf 1819 den eleganten, gebildeten Vampir in »The Vampyre«?",
+     "en": "Who created the elegant, educated vampire in \"The Vampyre\" in 1819?"
+    },
+    "antworten": {
+     "de": [
+      "John Polidori",
+      "Bram Stoker",
+      "Sheridan Le Fanu"
+     ],
+     "en": [
+      "John Polidori",
+      "Bram Stoker",
+      "Sheridan Le Fanu"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was meinte der Historiker Paul Barber über den Vampirglauben?",
+     "en": "What did the historian Paul Barber argue about vampire belief?"
+    },
+    "antworten": {
+     "de": [
+      "Er entstand aus dem Versuch, die Verwesung von Toten zu erklären",
+      "Er kam von Kaufleuten aus dem Orient",
+      "Er wurde von Ärzten erfunden, um Kranke zu heilen"
+     ],
+     "en": [
+      "It came from trying to explain how dead bodies decay",
+      "It came from merchants from the Orient",
+      "It was invented by doctors to cure the sick"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Turm soll jemand wohnen, der nur nachts aufsteht und vor Knoblauch zurückschreckt.",
+   "en": "Someone is said to live in the tower who only gets up at night and shrinks from garlic."
+  },
+  "gruss": {
+   "de": "Guten Abend. Die Nacht ist lang, und ich bin hungrig auf Gesellschaft.",
+   "en": "Good evening. The night is long, and I am hungry for company."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "ogre": {
+  "name": {
+   "de": "Oger",
+   "en": "Ogre"
+  },
+  "hintergrund": {
+   "de": "Ein riesiger, menschenfressender Unhold aus Märchen, den schlaue Helden oft überlisten.",
+   "en": "A huge man-eating brute of fairy tales that clever heroes often outwit."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Oger ist ein riesiger, hässlicher, menschenfressender Unhold aus europäischen Märchen. Er steht Riesen und Menschenfressern nahe.",
+    "origin_and_history": "Das Wort ist französisch und kommt wohl vom etruskischen Gott Orcus, im Italienischen gab es »orco« schon im 13. Jahrhundert. Zuerst erscheinen »ogres« im späten 12. Jahrhundert in Chrétien de Troyes' Roman »Perceval«. Berühmt machte das Wort Charles Perrault in seinen Märchen von 1696, in denen er auch das Wort »ogresse« für eine Frau verwendet.",
+    "stories_and_traits": "Oger sind groß, hungrig und stark, mit riesigem Kopf und viel Haar. Am bekanntesten ist der Oger im Märchen vom Gestiefelten Kater, den der Kater überlistet. Madame d'Aulnoy nutzte 1698 erstmals ein Wort für ein Ogerkind.",
+    "today": "William Steig erfand 1990 den grünen Oger Shrek. Er kam in Filme, ein Musical und machte den Oger zum liebenswerten Helden.",
+    "think_about_it": "Warum freut man sich, wenn der Kleine und Kluge den Großen und Starken besiegt?"
+   },
+   "en": {
+    "summary": "An ogre is a huge, ugly, man-eating brute of European fairy tales. It is closely related to giants and cannibals.",
+    "origin_and_history": "The word is French and probably comes from the Etruscan god Orcus; Italian had \"orco\" by the 13th century. \"Ogres\" first appear in the late 12th century in Chrétien de Troyes' romance \"Perceval\". Charles Perrault made the word famous in his tales of 1696, where he also used \"ogresse\" for a female ogre.",
+    "stories_and_traits": "Ogres are big, hungry and strong, with a huge head and lots of hair. The best-known ogre is in the tale of Puss in Boots, where the cat outwits him. Madame d'Aulnoy was the first to use a word for an ogre's child, in 1698.",
+    "today": "William Steig created the green ogre Shrek in 1990. He appeared in films and a musical and made the ogre a lovable hero.",
+    "think_about_it": "Why is it satisfying when the small and clever beat the big and strong?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Ogre"
+  ],
+  "korrekturen": "Entwurf bestätigt; genauer: erstes Auftreten bei Chrétien de Troyes (spätes 12. Jh.), Perrault 1696 (nicht »späte 1600er« allgemein), Orcus-Herkunft ist eine Deutung.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer machte das Wort »Oger« mit Märchen von 1696 berühmt?",
+     "en": "Who made the word \"ogre\" famous with tales of 1696?"
+    },
+    "antworten": {
+     "de": [
+      "Charles Perrault",
+      "Jacob Grimm",
+      "Hans Christian Andersen"
+     ],
+     "en": [
+      "Charles Perrault",
+      "Jacob Grimm",
+      "Hans Christian Andersen"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wer erfand 1990 den Oger Shrek?",
+     "en": "Who created the ogre Shrek in 1990?"
+    },
+    "antworten": {
+     "de": [
+      "William Steig",
+      "Roald Dahl",
+      "J. R. R. Tolkien"
+     ],
+     "en": [
+      "William Steig",
+      "Roald Dahl",
+      "J. R. R. Tolkien"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Wald bei der Ruine soll ein riesiger Kerl hausen, der immer Hunger hat und nicht sehr schlau ist.",
+   "en": "A giant fellow is said to live in the woods near the ruin who is always hungry and not very clever."
+  },
+  "gruss": {
+   "de": "Brumm! Ich rieche etwas Leckeres. Bist du das?",
+   "en": "Grumble! I smell something tasty. Is that you?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "cockatrice": {
+  "name": {
+   "de": "Kokatrix",
+   "en": "Cockatrice"
+  },
+  "hintergrund": {
+   "de": "Ein Hahn-Schlangen-Wesen aus dem Hahnenei, das mit seinem Blick töten soll; verwandt mit dem Basilisken.",
+   "en": "A rooster-serpent hatched from a cock's egg, said to kill with a look; kin to the basilisk."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Kokatrix (Cockatrice) ist ein zweibeiniger Drache oder eine Schlange mit Hahnenkopf. Sein Blick soll tödlich sein.",
+    "origin_and_history": "Er stammt aus dem mittelalterlichen Europa. Auf Englisch erscheint der Name erstmals 1382 in John Wycliffes Bibelübersetzung. Alexander Neckam beschrieb um 1180 den Basilisken, der aus einem Hahnenei schlüpft, und 1397 übersetzte John Trevisa »Basilisk« mit »Cockatrice«. Seitdem sind beide Namen fast dasselbe.",
+    "stories_and_traits": "Er soll aus einem Hühnerei schlüpfen, das eine Kröte oder Schlange ausbrütet. Blick, Atem oder Berührung konnten töten. Nach Bestiarien aus dem späten Mittelalter ist das Wiesel gegen seinen Blick gefeit, und er stirbt bei einem Hahnenschrei oder wenn er sich im Spiegel sieht.",
+    "today": "Der Kokatrix ist selten im Wappen, etwa bei den Langleys von Agecroft Hall und beim No. 3 Squadron der Royal Air Force. Bei Shakespeare nennt die Herzogin von York ihren Sohn in »Richard III.« so, und Julia spricht in »Romeo und Julia« von seinem tödlichen Auge. Er kommt auch in Harry Potter und Spielen vor.",
+    "think_about_it": "Vergleiche ihn mit dem Basilisken. Was veränderte sich, als die Geschichte weiterwanderte?"
+   },
+   "en": {
+    "summary": "The cockatrice is a two-legged dragon or serpent with a rooster's head. Its glance is said to be deadly.",
+    "origin_and_history": "It comes from medieval Europe. In English the name first appears in 1382 in John Wycliffe's Bible translation. Alexander Neckam described the basilisk hatching from a cock's egg around 1180, and in 1397 John Trevisa translated \"basilisk\" as \"cockatrice\". Since then the two names are almost the same.",
+    "stories_and_traits": "It is said to hatch from a hen's egg incubated by a toad or snake. Its look, breath or touch could kill. According to late medieval bestiaries the weasel is immune to its glance, and it dies at a rooster's crow or when it sees itself in a mirror.",
+    "today": "The cockatrice is rare in heraldry, for example for the Langleys of Agecroft Hall and RAF No. 3 Squadron. In Shakespeare the Duchess of York calls her son one in \"Richard III\", and Juliet mentions its deadly eye in \"Romeo and Juliet\". It also appears in Harry Potter and in games.",
+    "think_about_it": "Compare it with the basilisk entry. What changed as the story travelled?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Cockatrice"
+  ],
+  "korrekturen": "Entwurf bestätigt. Ergänzt: Neckam um 1180, Trevisa 1397 (Gleichsetzung mit Basilisk), Spiegel/Hahnenschrei. »Ei von Kröte oder Schlange ausgebrütet« ist Überlieferung, kein Beleg.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welches Tier ist nach den Bestiarien gegen den Blick des Kokatrix gefeit?",
+     "en": "Which animal is immune to the cockatrice's glance according to the bestiaries?"
+    },
+    "antworten": {
+     "de": [
+      "Das Wiesel",
+      "Der Fuchs",
+      "Der Hirsch"
+     ],
+     "en": [
+      "The weasel",
+      "The fox",
+      "The deer"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was tötet den Kokatrix angeblich?",
+     "en": "What is said to kill the cockatrice?"
+    },
+    "antworten": {
+     "de": [
+      "Ein Hahnenschrei",
+      "Ein Glockenschlag",
+      "Kaltes Wasser"
+     ],
+     "en": [
+      "A rooster's crow",
+      "A bell's chime",
+      "Cold water"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf dem Turm soll ein Hahn gekräht haben, und seitdem steht unten ein Vogel aus Stein, der sich nicht mehr bewegt.",
+   "en": "A rooster is said to have crowed on the tower, and ever since a stone bird has stood below and does not move."
+  },
+  "gruss": {
+   "de": "Sieh mir nicht in die Augen, kleiner Besucher. Das tut niemandem gut.",
+   "en": "Do not look me in the eyes, little visitor. It does no one any good."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "gargoyle": {
+  "name": {
+   "de": "Gargoyle (Wasserspeier)",
+   "en": "Gargoyle"
+  },
+  "hintergrund": {
+   "de": "Ein Wasserspeier an Dächern, der Regen vom Mauerwerk wegleitet; die Geschichten machten ein Wesen daraus.",
+   "en": "A carved waterspout that drains rain from roofs; stories turned it into a creature."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Gargoyle oder Wasserspeier ist eine Figur mit einer Rinne, die Regenwasser vom Dach weg und von den Mauern fernhält. Geschichten machten daraus auch ein Wesen.",
+    "origin_and_history": "Das Wort kommt vom französischen »gargouille«, verwandt mit Kehle und Gurgeln, und bezeichnete 1294 auf Altfranzösisch eine Wasserrinne. Tierförmige Wasserspeier gab es schon bei Ägyptern, Griechen, Etruskern und Römern, etwa die Löwenköpfe am Zeustempel in Olympia. Gotische Kathedralen machten sie berühmt. Seit dem frühen 18. Jahrhundert ersetzten Fallrohre sie weitgehend, im 19. Jahrhundert wurden viele bei Restaurierungen neu geschaffen, etwa an Notre-Dame.",
+    "stories_and_traits": "In Rouen erzählt man, Bischof Romanus (um 631 bis 641) habe einen feuerspeienden Drachen namens Gargouille bezwungen. Sein Kopf ließ sich nicht verbrennen und wurde an die Kirche gesetzt als Schutz vor dem Bösen. Gelehrte streiten, wozu die Figuren dienen sollten: Sünde zeigen, Böses abwehren, warnen, Geistliche verspotten oder einfach schmücken.",
+    "today": "Lebendige Steinwächter kommen in Filmen und Spielen vor. Eine Figur ohne Wasserspeier-Funktion heißt genau genommen Groteske.",
+    "think_about_it": "Schau dir ein altes Gebäude in deiner Nähe an. Findest du Gesichter im Stein?"
+   },
+   "en": {
+    "summary": "A gargoyle is a carved figure with a spout that throws rainwater off the roof and away from the walls. Stories also turned it into a creature.",
+    "origin_and_history": "The word comes from French \"gargouille\", related to throat and gurgling, and in Old French of 1294 meant a water channel. Animal-shaped spouts existed among Egyptians, Greeks, Etruscans and Romans, for example the lion heads on the Temple of Zeus at Olympia. Gothic cathedrals made them famous. From the early 18th century downpipes largely replaced them, and in the 19th century many were newly carved during restorations, for example at Notre-Dame.",
+    "stories_and_traits": "In Rouen it is told that Bishop Romanus (about 631 to 641) overcame a fire-breathing dragon called the Gargouille. Its head would not burn and was set on the church as protection against evil. Scholars disagree about what the figures were for: showing sin, warding off evil, warning, mocking the clergy or simply decoration.",
+    "today": "Living stone guardians appear in films and games. A figure that does not work as a waterspout is properly called a grotesque.",
+    "think_about_it": "Look at an old building near you. Can you find any faces in the stone?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Gargoyle"
+  ],
+  "korrekturen": "Entwurf: »schützt vor Bösem« ist nur eine von mehreren Deutungen (Gelehrte streiten). Der lebendige Steinwächter ist spätere Fiktion. Die Rouen-Sage wird als Überlieferung erzählt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie nennt man eine Steinfigur, die kein Wasser speit?",
+     "en": "What is a carved figure that spouts no water properly called?"
+    },
+    "antworten": {
+     "de": [
+      "Groteske",
+      "Kapitell",
+      "Rosette"
+     ],
+     "en": [
+      "Grotesque",
+      "Capital",
+      "Rosette"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welchen Drachen soll Bischof Romanus in Rouen bezwungen haben?",
+     "en": "Which dragon did Bishop Romanus overcome at Rouen?"
+    },
+    "antworten": {
+     "de": [
+      "Die Gargouille",
+      "Den Basilisken",
+      "Die Tarasque"
+     ],
+     "en": [
+      "The Gargouille",
+      "The basilisk",
+      "The Tarasque"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf den Zinnen der Burg soll nachts etwas aus Stein den Kopf drehen, wenn Regen fällt.",
+   "en": "On the castle battlements something made of stone is said to turn its head at night when rain falls."
+  },
+  "gruss": {
+   "de": "Seit Jahrhunderten sitze ich hier oben. Ich sehe alles, aber ich sage nur wenig.",
+   "en": "I have sat up here for centuries. I see everything, but I say little."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was fällt, steht aber nie wieder auf?",
+    "en": "What falls but never gets up again?"
+   },
+   "antworten": {
+    "de": [
+     "Regen",
+     "Sonne",
+     "Mauer"
+    ],
+    "en": [
+     "Rain",
+     "The sun",
+     "A wall"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Regen kenne ich gut, er läuft durch mich hindurch.",
+    "en": "Right. I know rain well, it runs right through me."
+   },
+   "falsch": {
+    "de": "Nein. Hör genau hin, was gerade von meinem Dach tropft.",
+    "en": "No. Listen closely to what is dripping from my roof right now."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "werkzeug",
+   "bitte": {
+    "de": "Zwischen meinen Steinen bröckelt der Mörtel. Hast du einen Hammer, damit ich mich richten kann?",
+    "en": "The mortar is crumbling between my stones. Do you have a hammer so I can be mended?"
+   },
+   "dank": {
+    "de": "Danke! Jetzt sitze ich wieder fest und leite den Regen ab.",
+    "en": "Thank you! Now I sit firm again and drain the rain."
+   }
+  },
+  "gespraech": null
+ },
+ "koschei-the-deathless": {
+  "name": {
+   "de": "Kostschej der Unsterbliche",
+   "en": "Koschei the Deathless"
+  },
+  "hintergrund": {
+   "de": "Ein magerer Zauberer aus russischen Märchen, dessen Tod in einer Nadel in einem Ei versteckt ist.",
+   "en": "A gaunt sorcerer of Russian tales whose death is hidden in a needle inside an egg."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Kostschej (Koschei) der Unsterbliche ist ein Bösewicht aus russischen Märchen. Er hält meist die Geliebte des Helden gefangen oder ist sein Gegner.",
+    "origin_and_history": "Der Name wird auf russisch »kost'« (Knochen, für einen dürren Mann) oder auf türkische Wörter für »Gefangener« zurückgeführt. Eine Deutung sieht in ihm den Kumanen-Khan Konchak aus dem 12. Jahrhundert, der zum Bösewicht gemacht wurde. Beweisen lässt sich das nicht.",
+    "stories_and_traits": "Sein Tod ist in einer Nadel versteckt, die in einem Ei steckt, das in einer Ente ist, die in einem Hasen ist, der in einer Truhe liegt. Die Truhe ist auf der Zauberinsel Bujan vergraben oder angekettet. In »Marja Morewna« entführt er die Frau des Helden, in »Zarewitsch Pjotr« zerdrückt der Held das Ei, und Kostschej stirbt. In anderen Märchen verwandelt er eine Prinzessin in eine Schlange oder versteinert ein ganzes Reich.",
+    "today": "Kostschej kommt in Strawinskys »Feuervogel«, in Rimski-Korsakows Oper »Kaschtschej der Unsterbliche«, in Comics, Romanen und Videospielen vor.",
+    "think_about_it": "Warum versteckt jemand sein Leben an einem so weit entfernten Ort?"
+   },
+   "en": {
+    "summary": "Koschei the Deathless is a villain of Russian fairy tales. He usually holds the hero's beloved captive or is his rival.",
+    "origin_and_history": "The name is traced to Russian \"kost'\" (bone, for a thin man) or to Turkic words for \"captive\". One theory sees in him the Cuman khan Konchak of the 12th century, turned into a villain. This cannot be proven.",
+    "stories_and_traits": "His death is hidden in a needle inside an egg, inside a duck, inside a hare, inside a chest. The chest is buried or chained on the magical island of Buyan. In \"Marya Morevna\" he abducts the hero's wife; in \"Tsarevich Petr\" the hero crushes the egg and Koschei dies. In other tales he turns a princess into a snake or turns a whole kingdom to stone.",
+    "today": "Koschei appears in Stravinsky's \"The Firebird\", in Rimsky-Korsakov's opera \"Kashchey the Deathless\", and in comics, novels and video games.",
+    "think_about_it": "Why would someone hide their life in such a faraway place?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Koschei"
+  ],
+  "korrekturen": "Entwurf nannte noch eine Eiche über der Truhe; in der gelesenen Quelle steht keine Eiche (Truhe ist auf der Insel Bujan vergraben oder angekettet). Die Eiche kommt in anderen Fassungen vor, hier nicht belegt. Deutungen als Winter/gieriger Herrscher sind unbelegt und entfielen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was steckt im Ei, in dem Kostschejs Tod versteckt ist?",
+     "en": "What is inside the egg that hides Koschei's death?"
+    },
+    "antworten": {
+     "de": [
+      "Eine Nadel",
+      "Ein Schlüssel",
+      "Ein Edelstein"
+     ],
+     "en": [
+      "A needle",
+      "A key",
+      "A gemstone"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Auf welcher Insel ist die Truhe mit seinem Tod vergraben oder angekettet?",
+     "en": "On which island is the chest with his death buried or chained?"
+    },
+    "antworten": {
+     "de": [
+      "Bujan",
+      "Kitesch",
+      "Walaam"
+     ],
+     "en": [
+      "Buyan",
+      "Kitezh",
+      "Valaam"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man sagt, ein dürrer Zauberer im Turm habe sein Leben so gut versteckt, dass es nie einer fand.",
+   "en": "They say a gaunt sorcerer in the tower hid his life so well that no one ever found it."
+  },
+  "gruss": {
+   "de": "Ha! Niemand kann mich besiegen, denn niemand weiß, wo ich sterben kann.",
+   "en": "Ha! No one can defeat me, for no one knows where I can die."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "zahhak": {
+  "name": {
+   "de": "Zahhak",
+   "en": "Zahhak"
+  },
+  "hintergrund": {
+   "de": "Der Tyrannenkönig aus Ferdousis Königsbuch mit zwei Schlangen auf den Schultern; vom Schmied Kaveh gestürzt.",
+   "en": "The tyrant king of Ferdowsi's Shahnameh with two serpents on his shoulders, overthrown with the blacksmith Kaveh."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Zahhak (Aži Dahāka) ist ein böser König im Schahname, dem Königsbuch des Dichters Ferdousi, geschrieben zwischen 977 und 1010. Ferdousi machte aus dem alten Schlangenungeheuer der Avesta einen menschlichen Tyrannen.",
+    "origin_and_history": "In der Erzählung stürzt Zahhak den rechtmäßigen König Dschamschid und reißt den Thron an sich. Nach dem gelesenen Artikel küsst Ahriman, nicht Iblis, seine Schultern, und daraus wachsen zwei Schlangen.",
+    "stories_and_traits": "Ein Schmied namens Kaveh, dessen Kinder Zahhaks Schlangen zum Opfer fielen, führt einen Aufstand an. Aus seiner Lederschürze macht er ein Banner, die Kaviani-Fahne. Fereydun führt den Aufstand an, besiegt Zahhak und fesselt ihn in einer Höhle unter dem Berg Damavand. Dort soll er bis zum Ende der Welt bleiben.",
+    "today": "Kavehs Aufstand gilt als berühmte Erzählung vom Widerstand gegen Tyrannen. Der Schahname ist ein Hauptwerk der persischen Dichtung.",
+    "think_about_it": "Warum erzählen Menschen gern Geschichten, in denen ein Tyrann am Ende fällt?"
+   },
+   "en": {
+    "summary": "Zahhak (Aži Dahāka) is an evil king in the Shahnameh, the Book of Kings by the poet Ferdowsi, written between 977 and 1010. Ferdowsi turned the old serpent monster of the Avesta into a human tyrant.",
+    "origin_and_history": "In the story Zahhak overthrows the rightful king Jamshid and takes the throne. According to the article I read, Ahriman, not Iblis, kisses his shoulders, and two serpents grow from them.",
+    "stories_and_traits": "A blacksmith named Kaveh, whose children fell victim to Zahhak's serpents, leads a rebellion. He makes a banner from his leather apron, the Kaviani Banner. Fereydun leads the revolt, defeats Zahhak and binds him in a cave under Mount Damavand. There he is said to remain until the end of the world.",
+    "today": "Kaveh's uprising is a famous tale of resistance against tyrants. The Shahnameh is a major work of Persian poetry.",
+    "think_about_it": "Why do people like stories in which a tyrant falls in the end?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Zahhak"
+  ],
+  "korrekturen": "Entwurf: Nowruz-Bezug und politische Nutzung in der gelesenen Quelle nicht belegt, daher entfallen. Der Entwurf nannte »Hirne füttern«; die Quelle erwähnt nur Schlangen, die Kinder bedrohen, und die Gewalt wurde bewusst nur angedeutet. Verführer ist nach der Quelle Ahriman (nicht Iblis). Figur der Schahname-Dichtung, kein heiliges Wesen, Begegnung bleibt duel.",
+  "fsk": 12,
+  "fsk_grund": "Tyrann mit Schlangen auf den Schultern, Kinder in Gefahr, Aufstand.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Woraus machte der Schmied Kaveh sein Banner?",
+     "en": "What did the blacksmith Kaveh make his banner from?"
+    },
+    "antworten": {
+     "de": [
+      "Aus seiner Lederschürze",
+      "Aus einem Königsmantel",
+      "Aus einem Sack"
+     ],
+     "en": [
+      "His leather apron",
+      "A king's cloak",
+      "A sack"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Unter welchem Berg wird Zahhak gefesselt gehalten?",
+     "en": "Under which mountain is Zahhak held bound?"
+    },
+    "antworten": {
+     "de": [
+      "Damavand",
+      "Ararat",
+      "Sinai"
+     ],
+     "en": [
+      "Damavand",
+      "Ararat",
+      "Sinai"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf dem Turm soll einst ein König regiert haben, auf dessen Schultern sich etwas bewegte, bis ein Schmied sich erhob.",
+   "en": "A king is said to have ruled from the tower, something stirring on his shoulders, until a blacksmith rose up."
+  },
+  "gruss": {
+   "de": "Verbeug dich! Ich bin der König, und mein Wort gilt hier mehr als Gold.",
+   "en": "Bow! I am the king, and my word counts for more than gold here."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "shedim": {
+  "name": {
+   "de": "Schedim",
+   "en": "Shedim"
+  },
+  "hintergrund": {
+   "de": "Geister und Dämonen in Bibel und Talmud, die Unglück bringen können, aber Grenzen haben.",
+   "en": "Spirits and demons in the Bible and Talmud that can bring misfortune but have limits."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Schedim (hebräisch שֵׁדִים, Einzahl »Sched«) sind Geister oder Dämonen der Bibel und der jüdischen Überlieferung. Ursprünglich galten sie nicht als böse im christlichen Sinn.",
+    "origin_and_history": "In der Bibel steht das Wort nur zweimal, jeweils im Plural: in Psalm 106,37 und 5. Mose 32,17. Dort geht es um Götter der Fremden, denen geopfert wurde. Das Wort kommt vielleicht vom akkadischen »šedu«, einem Geist, der beschützen oder schaden konnte. Griechische Übersetzungen gaben es mit »daimonia« wieder, und im jüdisch-islamischen Raum wurde es zum hebräischen Wort für Dschinn.",
+    "stories_and_traits": "Es gibt viele Überlieferungen über ihre Herkunft: von Schlangen, von Lilith und Männern oder von den Erbauern des Turms zu Babel. Der Talmud (Chagiga 16a) sagt, sie ähneln Engeln in drei Dingen (Flügel, schnelles Reisen, Wissen um die Zukunft) und Menschen in drei anderen. Rabbiner Raschi beschreibt sie mit menschlicher Gestalt, aber ohne menschlichen Körper. Sie können Krankheit und Unglück bringen, einige gelten sogar als hilfreich.",
+    "today": "Die Schedim sind Teil der Geschichte jüdischer Texte. Heute sieht man in ihnen vor allem, wie Menschen sich unsichtbare Gefahren vorstellten.",
+    "think_about_it": "Warum denken sich Menschen Wesen aus, die ihre Grenzen haben, sogar vor Gott?"
+   },
+   "en": {
+    "summary": "Shedim (Hebrew שֵׁדִים, singular \"shed\") are spirits or demons in the Bible and Jewish tradition. Originally they were not seen as evil in the Christian sense.",
+    "origin_and_history": "The word appears in the Bible only twice, both times in the plural: Psalm 106:37 and Deuteronomy 32:17. There it concerns the gods of foreigners to whom sacrifices were made. It may come from Akkadian \"shedu\", a spirit that could protect or harm. Greek translations rendered it \"daimonia\", and in Jewish-Islamic culture it became the Hebrew word for jinn.",
+    "stories_and_traits": "There are many traditions about their origin: from serpents, from Lilith and men, or from the builders of the Tower of Babel. The Talmud (Hagigah 16a) says they resemble angels in three ways (wings, fast travel, knowledge of the future) and humans in three others. Rashi describes them as having human form but no human body. They can bring sickness and misfortune, and some are even seen as helpful.",
+    "today": "The shedim are part of the history of Jewish texts. Today they mostly show how people imagined unseen dangers.",
+    "think_about_it": "Why do people imagine beings that have limits, even before God?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Shedim"
+  ],
+  "korrekturen": "Begegnung von duel auf riddle geändert (Figur einer heute gelebten Religion, kein heiliges Wesen). Entwurf »Talmud-Dämonen unterliegen göttlichem Gesetz« in der gelesenen Quelle nicht ausdrücklich belegt. Babylonische/persische Einflüsse nur als akkadisches »šedu« und Zoroastrismus-Hinweis belegt. Sexuelle Herkunftsdeutungen (Lilith, Naamah) bewusst nur kurz genannt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie oft kommt das Wort »Schedim« in der hebräischen Bibel vor?",
+     "en": "How often does the word \"shedim\" appear in the Hebrew Bible?"
+    },
+    "antworten": {
+     "de": [
+      "Zweimal",
+      "Etwa zwanzigmal",
+      "Nie"
+     ],
+     "en": [
+      "Twice",
+      "About twenty times",
+      "Never"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Aus welcher Sprache stammt das Wort vermutlich, von einem Geist, der schützen oder schaden konnte?",
+     "en": "From which language does the word probably come, from a spirit that could protect or harm?"
+    },
+    "antworten": {
+     "de": [
+      "Akkadisch",
+      "Latein",
+      "Sanskrit"
+     ],
+     "en": [
+      "Akkadian",
+      "Latin",
+      "Sanskrit"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In den Ruinen soll jemand flüstern, der kein Körper ist und doch Dinge über morgen weiß.",
+   "en": "In the ruins someone is said to whisper who has no body and yet knows things about tomorrow."
+  },
+  "gruss": {
+   "de": "Ich bin kein Schatten und kein Mensch. Beantworte mir eine Frage, und ich lasse dich vorbei.",
+   "en": "I am neither a shadow nor a human. Answer one question and I will let you pass."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was hat ein Gesicht und zwei Hände, aber keine Arme und Beine?",
+    "en": "What has a face and two hands, but no arms or legs?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Uhr",
+     "Ein Spiegel",
+     "Eine Münze"
+    ],
+    "en": [
+     "A clock",
+     "A mirror",
+     "A coin"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Du verstehst es, die Zeit zu lesen.",
+    "en": "Right. You know how to read the time."
+   },
+   "falsch": {
+    "de": "Nein. Überleg, was an der Wand hängt und tickt.",
+    "en": "No. Think of what hangs on the wall and ticks."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ }
+}

@@ -1,0 +1,676 @@
+[
+ {
+  "id": "noppera-b",
+  "eintrag": {
+   "name": "Noppera-bō",
+   "native": null,
+   "culture": null,
+   "category": "human-form yokai",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Faceless figure, often appearing as a person who turns to reveal a blank face. Also called mujina in Hearn's tale.",
+   "stands_for": "Loss of identity and the uncanny.",
+   "interpretations": [
+    "The horror lies in the absence of the face, the core of recognition and social interaction.",
+    "Frequently interpreted as a prank by foxes or badgers, linking it to shapeshifter tradition."
+   ],
+   "sources": [],
+   "research_note": "Hearn's 'Mujina' story is the common source; check older Japanese records."
+  },
+  "spiel": {
+   "creature_sim_id": "noppera-b",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 2,
+    "elu": 7,
+    "ali": -1,
+    "int": 3,
+    "soc": 3
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Faceless figure, often appearing as a person who turns to reveal a blank face. Also called mujina in Hearn's tale.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kuchisake-onna",
+  "eintrag": {
+   "name": "Kuchisake-onna",
+   "native": null,
+   "culture": null,
+   "category": "urban legend",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Masked woman with a slit mouth who asks 'Am I pretty?' and attacks based on the answer.",
+   "stands_for": "Modern anxieties around beauty, strangers and child safety.",
+   "interpretations": [
+    "Spread as a panic in 1979, tied to worries about cram-school children walking home alone.",
+    "Read as reflecting cosmetic surgery fears, appearance standards and the pressure on mothers (the 'education mama' stereotype)."
+   ],
+   "sources": [],
+   "research_note": "The 1979 panic is documented, but older motifs are unclear."
+  },
+  "spiel": {
+   "creature_sim_id": "kuchisake-onna",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 5,
+    "elu": 6,
+    "ali": -4,
+    "int": 4,
+    "soc": 2
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Masked woman with a slit mouth who asks 'Am I pretty?' and attacks based on the answer.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "gashadokuro",
+  "eintrag": {
+   "name": "Gashadokuro",
+   "native": null,
+   "culture": null,
+   "category": "undead giant",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Giant skeleton yokai said to be formed from the remains of people who died in war or famine without burial.",
+   "stands_for": "Unburied mass death and unresolved grief (a modern folkloric reading).",
+   "interpretations": [
+    "Wikipedia says the creature first appeared in print in the mid-20th century; yokai.jp adds that the name appears in no Edo-period or earlier book or local legend, and that Mizuki Shigeru's 1968 yokai encyclopedia gave it the name.",
+    "Its image comes from Utagawa Kuniyoshi's c. 1844 triptych 'Takiyasha the Witch and the Skeleton Spectre', which does not call the skeleton a gashadokuro and is about 120 years older than the name.",
+    "The print illustrates a scene from Santō Kyōden's 1806 novel, where several skeletons appear; Kuniyoshi condensed them into one giant."
+   ],
+   "sources": [
+    {
+     "title": "Gashadokuro (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Gashadokuro",
+     "type": "encyclopedia",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "Takiyasha the Witch and the Skeleton Spectre (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Takiyasha_the_Witch_and_the_Skeleton_Spectre",
+     "type": "encyclopedia",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "Gashadokuro (yokai.jp)",
+     "url": "https://yokai.jp/en/yokai/gashadokuro",
+     "type": "yokai reference site",
+     "accessed": "2026-12-05"
+    }
+   ],
+   "research_note": "Checked: the name is modern (20th century) and the famous image predates it by about 120 years. Treat it as modern yokai lore, not old folklore."
+  },
+  "spiel": {
+   "creature_sim_id": "gashadokuro",
+   "class": "spirit",
+   "cat": "undead",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 9,
+    "elu": 3,
+    "ali": -5,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Giant skeleton yokai said to be formed from the remains of people who died in war or famine without burial.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "ubume",
+  "eintrag": {
+   "name": "Ubume",
+   "native": null,
+   "culture": null,
+   "category": "ghost",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Spirit of a woman who died in childbirth, often seen carrying a baby and asking passers-by to hold it.",
+   "stands_for": "Maternal grief and the dangers of childbirth.",
+   "interpretations": [
+    "Reflects historic maternal mortality; in some tales the baby grows heavy as a test of compassion or courage."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "ubume",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 1,
+    "elu": 6,
+    "ali": 1,
+    "int": 4,
+    "soc": 4
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Spirit of a woman who died in childbirth, often seen carrying a baby and asking passers-by to hold it.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kasha",
+  "eintrag": {
+   "name": "Kasha",
+   "native": null,
+   "culture": null,
+   "category": "fire cat demon",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Flaming cart-pulling creature, often a cat, that steals the corpses of the wicked.",
+   "stands_for": "Karmic judgment.",
+   "interpretations": [
+    "Drawn from Buddhist ideas of hell carrying away sinners; also explains why corpses vanish or storms interrupt funerals."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "kasha",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 4,
+    "elu": 6,
+    "ali": -3,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Flaming cart-pulling creature, often a cat, that steals the corpses of the wicked.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "jikininki",
+  "eintrag": {
+   "name": "Jikininki",
+   "native": null,
+   "culture": null,
+   "category": "undead",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Corpse-eating ghost, often a greedy priest reborn as a ghoul.",
+   "stands_for": "Greed and spiritual corruption.",
+   "interpretations": [
+    "In Hearn's tale, a priest who profited from funerals without sincerity is cursed to feed on the dead."
+   ],
+   "sources": [],
+   "research_note": "Mostly from Hearn's Kwaidan; check the original Japanese source."
+  },
+  "spiel": {
+   "creature_sim_id": "jikininki",
+   "class": "spirit",
+   "cat": "undead",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 5,
+    "elu": 4,
+    "ali": -4,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Corpse-eating ghost, often a greedy priest reborn as a ghoul.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "wany-d",
+  "eintrag": {
+   "name": "Wanyūdō",
+   "native": null,
+   "culture": null,
+   "category": "fire yokai",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Flaming wheel with a face that rolls through the streets at night.",
+   "stands_for": "Fire and fate as warnings.",
+   "interpretations": [
+    "Folk belief held that seeing it brings death or that a charm on the door keeps it away; ties to wheels as symbols of karma."
+   ],
+   "sources": [],
+   "research_note": "Thin; verify."
+  },
+  "spiel": {
+   "creature_sim_id": "wany-d",
+   "class": "wild",
+   "cat": "elemental",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 5,
+    "elu": 5,
+    "ali": -3,
+    "int": 2,
+    "soc": 1
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Flaming wheel with a face that rolls through the streets at night.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "jiangshi",
+  "eintrag": {
+   "name": "Jiangshi",
+   "native": "僵尸",
+   "culture": null,
+   "category": "revenant",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Stiff 'hopping' corpse that moves with arms outstretched and drains life force; repelled by sticky rice, mirrors and yellow Taoist talismans.",
+   "stands_for": "Bodies that cannot rest, and fear of dying away from home.",
+   "interpretations": [
+    "Linked to the practice of transporting the dead back to their home villages for burial (the 'corpse-driving' lore of western Hunan).",
+    "Its Qing-dynasty clothing is often read as a memory of the era in which the tradition spread.",
+    "Hong Kong comedy-horror films of the 1980s made it a global pop icon."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "jiangshi",
+   "class": "spirit",
+   "cat": "undead",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 7,
+    "elu": 3,
+    "ali": -4,
+    "int": 1,
+    "soc": 0
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Stiff 'hopping' corpse that moves with arms outstretched and drains life force; repelled by sticky rice, mirrors and yellow Taoist talismans.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "heibai-wuchang",
+  "eintrag": {
+   "name": "Heibai Wuchang",
+   "native": "黑白无常",
+   "culture": null,
+   "category": "underworld escort",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Black and White Impermanence, two tall figures who escort souls to the underworld; white one smiling, black one stern.",
+   "stands_for": "Death as an administrative process and the balance of fortune and misfortune.",
+   "interpretations": [
+    "A legend says they were two friends, Fan Wujiu and Xie Bi'an, who died keeping a promise and became underworld officials.",
+    "Black and white mirror yin and yang; 'impermanence' is a Buddhist idea."
+   ],
+   "sources": [],
+   "research_note": "Fan and Xie legend has several versions; verify."
+  },
+  "spiel": {
+   "creature_sim_id": "heibai-wuchang",
+   "class": "spirit",
+   "cat": "undead",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 5,
+    "elu": 5,
+    "ali": 0,
+    "int": 6,
+    "soc": 2
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "underworld"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Black and White Impermanence, two tall figures who escort souls to the underworld; white one smiling, black one stern.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "diaosigui",
+  "eintrag": {
+   "name": "Diaosigui",
+   "native": "吊死鬼",
+   "culture": null,
+   "category": "ghost",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Hanged ghost with a long tongue that lingers where it died and seeks a replacement.",
+   "stands_for": "Suicide taboo and unresolved grievance.",
+   "interpretations": [
+    "Often linked to women driven to suicide by mistreatment in families, so the ghost carries social critique.",
+    "Hanging suicides were thought to leave a restless spirit."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "diaosigui",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 6,
+    "ali": -4,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Hanged ghost with a long tongue that lingers where it died and seeks a replacement.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "jeoseung-saja",
+  "eintrag": {
+   "name": "Jeoseung Saja",
+   "native": null,
+   "culture": "저승사자 (Korea)",
+   "category": "death messenger",
+   "region_group": "East Asia",
+   "region": "korea",
+   "description": "Messengers from the underworld, often dressed in black hat and robe, who escort the dead to the judge Yeomra.",
+   "stands_for": "Death as a bureaucratic, impersonal process.",
+   "interpretations": [
+    "Shows Buddhist and Chinese influence on the Korean afterlife as a court that weighs deeds; popular in modern drama."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "jeoseung-saja",
+   "class": "spirit",
+   "cat": "undead",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 6,
+    "elu": 5,
+    "ali": 0,
+    "int": 5,
+    "soc": 2
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Messengers from the underworld, often dressed in black hat and robe, who escort the dead to the judge Yeomra.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "y-rei",
+  "eintrag": {
+   "name": "Yūrei",
+   "native": null,
+   "culture": "Japan",
+   "category": "ghost",
+   "region_group": "East Asia",
+   "region": "more_japan",
+   "description": "Ghost in white burial dress with loose hair, often footless in art.",
+   "stands_for": "Unresolved emotion.",
+   "interpretations": [
+    "The classic image was shaped by Edo-period kabuki and prints."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "y-rei",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 6,
+    "ali": -2,
+    "int": 4,
+    "soc": 2
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Ghost in white burial dress with loose hair, often footless in art.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "gaki",
+  "eintrag": {
+   "name": "Gaki",
+   "native": null,
+   "culture": "Japan (Buddhist)",
+   "category": "hungry ghost",
+   "region_group": "East Asia",
+   "region": "more_japan",
+   "description": "Hungry ghost with a huge belly and tiny throat, always starving.",
+   "stands_for": "Insatiable craving.",
+   "interpretations": [
+    "Equivalent of the Indian preta; Obon rituals feed them."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "gaki",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 3,
+    "elu": 4,
+    "ali": -2,
+    "int": 1,
+    "soc": 2
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Hungry ghost with a huge belly and tiny throat, always starving.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "meng-po",
+  "eintrag": {
+   "name": "Meng Po",
+   "native": null,
+   "culture": "China",
+   "category": "underworld figure",
+   "region_group": "East Asia",
+   "region": "more_china",
+   "description": "Lady Meng serves a soup of forgetfulness to souls before rebirth.",
+   "stands_for": "Forgetting and rebirth.",
+   "interpretations": [
+    "Explains why people do not remember past lives."
+   ],
+   "sources": [],
+   "research_note": "Verify earliest sources."
+  },
+  "spiel": {
+   "creature_sim_id": "meng-po",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 2,
+   "stats": {
+    "mag": 8,
+    "phy": 1,
+    "elu": 5,
+    "ali": 3,
+    "int": 8,
+    "soc": 3
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "underworld"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Lady Meng serves a soup of forgetfulness to souls before rebirth.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "c-ng-thi",
+  "eintrag": {
+   "name": "Cương thi",
+   "native": null,
+   "culture": "Vietnam",
+   "category": "hopping corpse",
+   "region_group": "East Asia",
+   "region": "vietnam",
+   "description": "Vietnamese counterpart of the Chinese jiangshi.",
+   "stands_for": "Improper burial.",
+   "interpretations": [
+    "Shows Chinese influence on Vietnamese folklore."
+   ],
+   "sources": [],
+   "research_note": "Verify Vietnamese sources."
+  },
+  "spiel": {
+   "creature_sim_id": "c-ng-thi",
+   "class": "spirit",
+   "cat": "undead",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 7,
+    "elu": 3,
+    "ali": -4,
+    "int": 1,
+    "soc": 0
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Vietnamese counterpart of the Chinese jiangshi.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "dalgyal-gwishin",
+  "eintrag": {
+   "name": "Dalgyal gwishin",
+   "native": null,
+   "culture": "Korea",
+   "category": "faceless ghost",
+   "region_group": "East Asia",
+   "region": "korea_more",
+   "description": "'Egg ghost,' a figure with a smooth, featureless face.",
+   "stands_for": "Anonymous fear.",
+   "interpretations": [
+    "Close to the Japanese noppera-bō."
+   ],
+   "sources": [],
+   "research_note": "Possibly modern media-driven; verify."
+  },
+  "spiel": {
+   "creature_sim_id": "dalgyal-gwishin",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 1,
+    "elu": 6,
+    "ali": 0,
+    "int": 2,
+    "soc": 3
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "'Egg ghost,' a figure with a smooth, featureless face.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ }
+]

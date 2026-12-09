@@ -1,0 +1,762 @@
+[
+ {
+  "id": "kaji",
+  "eintrag": {
+   "name": "Kaji",
+   "native": null,
+   "culture": "Georgian",
+   "category": "magical beings",
+   "region_group": "Caucasus",
+   "region": "caucasus",
+   "description": "Cunning, magical beings of remote strongholds, sometimes tricked by heroes.",
+   "stands_for": "Hidden power and trickery.",
+   "interpretations": [
+    "Possible Iranian roots; details vary by region."
+   ],
+   "sources": [],
+   "research_note": "Unclear identity; verify Georgian sources."
+  },
+  "spiel": {
+   "creature_sim_id": "kaji",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 7,
+    "ali": -2,
+    "int": 7,
+    "soc": 1
+   },
+   "map": {
+    "region": "castle",
+    "area": "ruins"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Cunning, magical beings of remote strongholds, sometimes tricked by heroes.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "rakshasa",
+  "eintrag": {
+   "name": "Rakshasa",
+   "native": "राक्षस",
+   "culture": null,
+   "category": "demon",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "Shape-shifting, often night-active beings who disrupt rituals and eat flesh; Ravana is the best-known king.",
+   "stands_for": "Adharma and threats to sacrifice and order.",
+   "interpretations": [
+    "Some scholars read them as a literary form of forest peoples or rivals who opposed Vedic culture.",
+    "Not simply evil: Vibhishana is a righteous rakshasa, and some tales show scholarly and devout ones."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "rakshasa",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 7,
+    "elu": 6,
+    "ali": -4,
+    "int": 6,
+    "soc": 2
+   },
+   "map": {
+    "region": "castle",
+    "area": "ruins"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Shape-shifting, often night-active beings who disrupt rituals and eat flesh; Ravana is the best-known king.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "brahmarakshasa",
+  "eintrag": {
+   "name": "Brahmarakshasa",
+   "native": "ब्रह्मराक्षस",
+   "culture": null,
+   "category": "ghost",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "Ghost of a learned Brahmin who misused knowledge or died with pride, now a fierce guardian of old trees and ruins.",
+   "stands_for": "Knowledge without humility.",
+   "interpretations": [
+    "A moral caution: learning without ethics leads to a cursed afterlife, with the ghost's rage often tied to ritual failure."
+   ],
+   "sources": [],
+   "research_note": "Verify Kerala and Hindu sources."
+  },
+  "spiel": {
+   "creature_sim_id": "brahmarakshasa",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 6,
+    "elu": 5,
+    "ali": -3,
+    "int": 8,
+    "soc": 1
+   },
+   "map": {
+    "region": "castle",
+    "area": "ruins"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Ghost of a learned Brahmin who misused knowledge or died with pride, now a fierce guardian of old trees and ruins.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "nue",
+  "eintrag": {
+   "name": "Nue",
+   "native": null,
+   "culture": null,
+   "category": "chimera",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Monkey head, tiger limbs, tanuki body and snake tail; its cry brought illness to the emperor and it was shot down by Minamoto no Yorimasa.",
+   "stands_for": "Ambiguity and ominous disorder at court.",
+   "interpretations": [
+    "The word 'nue-like' came to mean something vague or hard to pin down.",
+    "Seen as a symbol of political unrest or an unnamed threat to the imperial household."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "nue",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 6,
+    "elu": 6,
+    "ali": -3,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "castle",
+    "area": "towers"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Monkey head, tiger limbs, tanuki body and snake tail; its cry brought illness to the emperor and it was shot down by Minamoto no Yorimasa.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "haetae",
+  "eintrag": {
+   "name": "Haetae",
+   "native": null,
+   "culture": "해태 (Korea)",
+   "category": "guardian beast",
+   "region_group": "East Asia",
+   "region": "korea",
+   "description": "Lion-like beast said to tell right from wrong and to ward off fire; statues stand at Gyeongbokgung palace.",
+   "stands_for": "Justice and protection against fire and disaster.",
+   "interpretations": [
+    "Placed at palace gates to protect the capital; now also a symbol of Seoul."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "haetae",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 6,
+    "elu": 4,
+    "ali": 5,
+    "int": 7,
+    "soc": 3
+   },
+   "map": {
+    "region": "castle",
+    "area": "halls"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Lion-like beast said to tell right from wrong and to ward off fire; statues stand at Gyeongbokgung palace.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "the-backrooms",
+  "eintrag": {
+   "name": "The Backrooms",
+   "native": null,
+   "culture": "Internet (2019)",
+   "category": "internet legend",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Endless empty yellow rooms that people 'no-clip' into by accident.",
+   "stands_for": "Liminal-space anxiety.",
+   "interpretations": [
+    "Taps into discomfort with empty offices and malls."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "the-backrooms",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 1,
+    "elu": 9,
+    "ali": -2,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "castle",
+    "area": "ruins"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Endless empty yellow rooms that people 'no-clip' into by accident.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "angel-treasure",
+  "eintrag": {
+   "name": "Angel Treasure",
+   "native": null,
+   "culture": "Invented",
+   "category": "invented creature",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Made-up cute and whimsical fairytale creature.",
+   "stands_for": "A made-up being in the spirit of fairytales.",
+   "interpretations": [
+    "Invented for this project; there is no folklore behind it."
+   ],
+   "sources": [],
+   "research_note": "Invented entry from the author's own list."
+  },
+  "spiel": {
+   "creature_sim_id": "angel-treasure",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 1,
+    "elu": 7,
+    "ali": 4,
+    "int": 4,
+    "soc": 6
+   },
+   "map": {
+    "region": "castle",
+    "area": "ruins"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Made-up cute and whimsical fairytale creature.",
+   "wiki": {
+    "summary": "Angel Treasure is an invented creature: cute, whimsical and awesome, straight out of a fairytale.",
+    "origin_and_history": "This is a made-up creature, not part of any known myth or folklore.",
+    "stories_and_traits": "It is a mythical, cute, whimsical, awesome fairytale creature.",
+    "today": "",
+    "think_about_it": "",
+    "sources": []
+   },
+   "cat": "fae"
+  }
+ },
+ {
+  "id": "doppelganger",
+  "eintrag": {
+   "name": "Doppelgänger",
+   "native": "Doppelgänger",
+   "culture": "German Romanticism",
+   "category": "double",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "A person's double, often an ill omen; the mimicking monster is a game-era twist.",
+   "stands_for": "The fear of meeting oneself.",
+   "interpretations": [
+    "The word was coined by Jean Paul in 1796.",
+    "Similar ideas appear as the fetch in Ireland and the vardøger in Norway."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Doppelg%C3%A4nger"
+   ],
+   "research_note": "Literary or modern figure, not traditional folklore."
+  },
+  "spiel": {
+   "creature_sim_id": "doppelganger",
+   "class": "folk",
+   "stars": 3,
+   "stats": {
+    "mag": 5,
+    "phy": 4,
+    "elu": 9,
+    "ali": -2,
+    "int": 7,
+    "soc": 7
+   },
+   "map": {
+    "region": "castle",
+    "area": "halls"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "A person's double, often an ill omen; the mimicking monster is a game-era twist.",
+   "wiki": {
+    "summary": "A doppelgänger is the uncanny double of a living person. The German word means roughly 'double-walker'.",
+    "origin_and_history": "The writer Jean Paul used the word in his novel Siebenkäs in 1796. Ideas of a spirit double are found in many cultures.",
+    "stories_and_traits": "Seeing your own double was often taken as a bad omen. Goethe wrote that he once saw a vision of himself. Doctors know a rare experience called heautoscopy, in which a person seems to see their own body.",
+    "today": "Doubles are common in novels, films and games. In everyday speech a doppelgänger is simply a look-alike.",
+    "think_about_it": "What would you ask your double if you met one?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Doppelg%C3%A4nger"
+    ]
+   },
+   "cat": "shapeshifter"
+  }
+ },
+ {
+  "id": "dragonborn",
+  "eintrag": {
+   "name": "Dragonborn",
+   "native": null,
+   "culture": "Dungeons & Dragons; Elder Scrolls",
+   "category": "dragon-like folk",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Draconic humanoid people.",
+   "stands_for": "Pride in a dragon's blood.",
+   "interpretations": [
+    "A fantasy-game species, not folklore."
+   ],
+   "sources": [
+    "https://www.dndbeyond.com/species/16-dragonborn"
+   ],
+   "research_note": "Literary or modern figure, not traditional folklore."
+  },
+  "spiel": {
+   "creature_sim_id": "dragonborn",
+   "class": "folk",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 7,
+    "elu": 2,
+    "ali": 1,
+    "ali_range": [
+     -4,
+     4
+    ],
+    "int": 6,
+    "soc": 6
+   },
+   "map": {
+    "region": "castle",
+    "area": "halls"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Draconic humanoid people.",
+   "wiki": {
+    "summary": "Dragonborn are a people of upright, dragon-like humanoids in fantasy games.",
+    "origin_and_history": "They are a modern invention, known above all from Dungeons & Dragons. The video game Skyrim uses 'Dragonborn' differently, as the title of its hero.",
+    "stories_and_traits": "In the fifth edition of Dungeons & Dragons they are tall, scaly, usually without wings or tail, and have a breath weapon that depends on their draconic ancestry. Clan and self-improvement matter greatly to them.",
+    "today": "They are a popular choice for player characters.",
+    "think_about_it": "If you could choose a dragon ancestor, which power would you take and why?",
+    "sources": [
+     "https://www.dndbeyond.com/species/16-dragonborn"
+    ]
+   },
+   "cat": "humanoid"
+  }
+ },
+ {
+  "id": "edimmu",
+  "eintrag": {
+   "name": "Edimmu",
+   "native": "edimmu",
+   "culture": "Mesopotamian",
+   "category": "ghost",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Ghost of the dead, troublesome when burial or offerings are neglected.",
+   "stands_for": "Neglect of the dead.",
+   "interpretations": [
+    "A ghost with no one to give it food and drink offerings becomes a danger to the living."
+   ],
+   "sources": [
+    "https://www.worldhistory.org/article/2101/ghosts-in-ancient-mesopotamia/"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "edimmu",
+   "class": "spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 1,
+    "elu": 8,
+    "ali": -3,
+    "int": 4,
+    "soc": 6
+   },
+   "map": {
+    "region": "castle",
+    "area": "ruins"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Ghost of the dead, troublesome when burial or offerings are neglected.",
+   "wiki": {
+    "summary": "Edimmu is a name for a ghost from ancient Mesopotamia, in today's Iraq.",
+    "origin_and_history": "The Akkadian word is etemmu and the Sumerian word gidim. Belief in ghosts was a normal part of Mesopotamian life for thousands of years.",
+    "stories_and_traits": "The dead lived in a dim underworld and depended on offerings of food and water. A ghost who was neglected or not properly buried might return and cause illness or bad luck. Priests and healers used rituals and amulets against it.",
+    "today": "The form 'edimmu' turns up in fantasy games, often as a monster.",
+    "think_about_it": "Why might remembering ancestors have been seen as a duty?",
+    "sources": [
+     "https://www.worldhistory.org/article/2101/ghosts-in-ancient-mesopotamia/"
+    ]
+   },
+   "cat": "ghost"
+  }
+ },
+ {
+  "id": "house-elf",
+  "eintrag": {
+   "name": "House-elf",
+   "native": null,
+   "culture": "Harry Potter, based on brownie lore",
+   "category": "household spirit",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Bound servant with strong innate magic, freed by a gift of clothing.",
+   "stands_for": "Service, and who benefits from it.",
+   "interpretations": [
+    "Rowling built the figure on the brownie and similar helpers.",
+    "The books also use it to raise questions about unfair work."
+   ],
+   "sources": [
+    "https://www.harrypotter.com/fact-file/creatures/house-elf",
+    "https://en.wikipedia.org/wiki/Brownie_(folklore)"
+   ],
+   "research_note": "Literary or modern figure, not traditional folklore."
+  },
+  "spiel": {
+   "creature_sim_id": "house-elf",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 1,
+    "elu": 7,
+    "ali": 3,
+    "int": 4,
+    "soc": 7
+   },
+   "map": {
+    "region": "castle",
+    "area": "halls"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Bound servant with strong innate magic, freed by a gift of clothing.",
+   "wiki": {
+    "summary": "House-elves are small magical servants in the Harry Potter books.",
+    "origin_and_history": "They are modern literary creations by J. K. Rowling. The brownie of British folklore is a possible inspiration: both do household work, and a gift of clothes ends the service.",
+    "stories_and_traits": "They are bound to a family, are not paid and must obey. They are freed if their master gives them clothes. They have powerful magic of their own. Hermione campaigns for their rights.",
+    "today": "Dobby is the best-known house-elf.",
+    "think_about_it": "Is a helper who cannot say no really a helper? What do you think of Hermione's campaign?",
+    "sources": [
+     "https://www.harrypotter.com/fact-file/creatures/house-elf",
+     "https://en.wikipedia.org/wiki/Brownie_(folklore)"
+    ]
+   },
+   "see_also": [
+    "brownie"
+   ],
+   "cat": "fae"
+  }
+ },
+ {
+  "id": "imp",
+  "eintrag": {
+   "name": "Imp",
+   "native": null,
+   "culture": "European demonology",
+   "category": "minor demon",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Minor devil or familiar; the word once meant a shoot or offspring.",
+   "stands_for": "Small troubles with a big grin.",
+   "interpretations": [
+    "The word first meant a young shoot or a child; it later came to mean a small demon."
+   ],
+   "sources": [
+    "https://wikiwand.com/EN/Imp"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "imp",
+   "class": "shadow",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 2,
+    "elu": 7,
+    "ali": -2,
+    "int": 5,
+    "soc": 7
+   },
+   "map": {
+    "region": "castle",
+    "area": "halls"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Minor devil or familiar; the word once meant a shoot or offspring.",
+   "wiki": {
+    "summary": "An imp is a small, mischievous devil-like being of European folklore.",
+    "origin_and_history": "The word once meant a young shoot used for grafting, and later a child or offspring.",
+    "stories_and_traits": "Imps are troublemakers rather than great villains, small and lively, and sometimes pictured as helpers of the devil or of witches.",
+    "today": "'Little imp' is a friendly way to describe a cheeky child.",
+    "think_about_it": "When does mischief stop being funny?",
+    "sources": [
+     "https://wikiwand.com/EN/Imp"
+    ]
+   },
+   "cat": "demon"
+  }
+ },
+ {
+  "id": "lich",
+  "eintrag": {
+   "name": "Lich",
+   "native": null,
+   "culture": "Pulp fantasy; Dungeons & Dragons",
+   "category": "undead sorcerer",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Sorcerer who defeats death, usually by hiding the soul in an object.",
+   "stands_for": "The wish to escape death and what it costs.",
+   "interpretations": [
+    "Old English lic means \"corpse\"; the sorcerer-lich is a 20th-century fantasy figure."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Lich"
+   ],
+   "research_note": "Literary or modern figure, not traditional folklore."
+  },
+  "spiel": {
+   "creature_sim_id": "lich",
+   "class": "spirit",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 4,
+    "elu": 5,
+    "ali": -5,
+    "int": 9,
+    "soc": 2
+   },
+   "map": {
+    "region": "castle",
+    "area": "towers"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Sorcerer who defeats death, usually by hiding the soul in an object.",
+   "wiki": {
+    "summary": "A lich is an undead sorcerer of fantasy fiction who has used magic to escape death.",
+    "origin_and_history": "The Old English word lic simply meant 'corpse'. Pulp fantasy writers of the early 1900s told of undying wizards, and Dungeons & Dragons made the lich a monster of its own in 1976.",
+    "stories_and_traits": "A lich hides its soul in an object, often called a phylactery. While that object survives, the lich can return, so heroes must find and destroy it.",
+    "today": "Liches are famous villains in tabletop and computer games.",
+    "think_about_it": "If you could live forever at a high price, what price would be too high?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Lich"
+    ]
+   },
+   "cat": "undead"
+  }
+ },
+ {
+  "id": "mephisto",
+  "eintrag": {
+   "name": "Mephistopheles",
+   "native": null,
+   "culture": "German Faust legend",
+   "category": "devil",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Witty devil who bargains for Faust's soul.",
+   "stands_for": "The bargain: knowledge or pleasure for a soul.",
+   "interpretations": [
+    "First appears in the 1587 Faust book; Goethe made the figure famous."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Mephistopheles"
+   ],
+   "research_note": "Literary or modern figure, not traditional folklore."
+  },
+  "spiel": {
+   "creature_sim_id": "mephisto",
+   "class": "shadow",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 4,
+    "elu": 7,
+    "ali": -4,
+    "int": 9,
+    "soc": 9
+   },
+   "map": {
+    "region": "castle",
+    "area": "halls"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Witty devil who bargains for Faust's soul.",
+   "wiki": {
+    "summary": "Mephistopheles is the devil who makes a bargain with the scholar Faust.",
+    "origin_and_history": "He comes from the German Faust legend, first printed as a chapbook in 1587. Marlowe and later Goethe made him famous on stage.",
+    "stories_and_traits": "He offers service and knowledge in return for Faust's soul. He is witty, ironic and charming, which makes him all the more dangerous.",
+    "today": "He appears in operas, music and novels, and Goethe's Faust is still read in German schools.",
+    "think_about_it": "What would you never trade, whatever was offered?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Mephistopheles"
+    ]
+   },
+   "cat": "demon"
+  }
+ },
+ {
+  "id": "quinametzin",
+  "eintrag": {
+   "name": "Quinametzin",
+   "native": null,
+   "culture": "Aztec and Nahua",
+   "category": "giants",
+   "region_group": "Americas",
+   "region": "americas",
+   "description": "Giants of an earlier age, sometimes credited with great pyramids.",
+   "stands_for": "The earlier ages of the world.",
+   "interpretations": [
+    "Known from accounts written down in colonial times; fossils may have inspired some of the stories."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Quinametzin"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "quinametzin",
+   "class": "folk",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 9,
+    "elu": 1,
+    "ali": -1,
+    "int": 4,
+    "soc": 2
+   },
+   "map": {
+    "region": "castle",
+    "area": "ruins"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Giants of an earlier age, sometimes credited with great pyramids.",
+   "wiki": {
+    "summary": "The Quinametzin are giants of Aztec mythology who lived in an earlier age of the world.",
+    "origin_and_history": "Aztec myth tells of several world ages. The giants belonged to one before our own.",
+    "stories_and_traits": "They are credited with great works such as the pyramid of Cholula. The gods punished them with disasters for failing to honour them.",
+    "today": "They are little known outside Mexico.",
+    "think_about_it": "Why might people think giants built very large old buildings?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Quinametzin"
+    ]
+   },
+   "cat": "giant"
+  }
+ },
+ {
+  "id": "ramanga",
+  "eintrag": {
+   "name": "Ramanga",
+   "native": null,
+   "culture": "Betsileo (Madagascar)",
+   "category": "household figure",
+   "region_group": "Africa",
+   "region": "madagascar",
+   "description": "Described as a human attendant who consumed a noble's spilled blood and nail clippings; vampire framing is later.",
+   "stands_for": "Rank and service in a noble house.",
+   "interpretations": [
+    "Often described as a \"living dead\" servant; some accounts may be outsider-shaped."
+   ],
+   "sources": [
+    "https://www.bestiary.us/blogs/alke/ramanga-statya-iz-entsiklopedii-vampirskoi-mifologii-t-bein"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "ramanga",
+   "class": "folk",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 4,
+    "elu": 3,
+    "ali": 0,
+    "int": 5,
+    "soc": 6
+   },
+   "map": {
+    "region": "castle",
+    "area": "halls"
+   },
+   "encounter": "riddle",
+   "fsk": 12,
+   "fsk_reason": "swallowing blood and nail clippings",
+   "background": "Described as a human attendant who consumed a noble's spilled blood and nail clippings; vampire framing is later.",
+   "wiki": {
+    "summary": "The ramanga is described as an attendant of nobles among the Betsileo people of Madagascar, often called a 'living vampire'.",
+    "origin_and_history": "The account comes from older writings by outsiders. The vampire label is theirs.",
+    "stories_and_traits": "The attendant is said to have swallowed a noble's nail clippings and spilled blood, so that no one could use them for harmful magic.",
+    "today": "It mostly appears in lists of vampires.",
+    "think_about_it": "Is 'vampire' a fair name for a person doing a protective duty?",
+    "sources": [
+     "https://www.bestiary.us/blogs/alke/ramanga-statya-iz-entsiklopedii-vampirskoi-mifologii-t-bein"
+    ]
+   },
+   "cat": "humanoid"
+  }
+ }
+]

@@ -1,0 +1,696 @@
+[
+ {
+  "id": "nachzehrer",
+  "eintrag": {
+   "name": "Nachzehrer",
+   "native": null,
+   "culture": null,
+   "category": "revenant",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Revenant that chews its shroud and drains the life of its relatives.",
+   "stands_for": "Epidemics and the fear of the dead.",
+   "interpretations": [
+    "Gave plague deaths an explanation: the corpse that chewed its shroud was killing its relatives.",
+    "The shroud-chewing may reflect real observations of decomposing bodies."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "nachzehrer",
+   "class": "spirit",
+   "cat": "undead",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 6,
+    "elu": 4,
+    "ali": -4,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Revenant that chews its shroud and drains the life of its relatives.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "aufhocker",
+  "eintrag": {
+   "name": "Aufhocker",
+   "native": null,
+   "culture": null,
+   "category": "ghost",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Ghost that jumps on a traveler's back and grows heavier with each step.",
+   "stands_for": "Guilt and the burden of the restless dead.",
+   "interpretations": [
+    "The ghost that grows heavy is a metaphor for debt or sin.",
+    "Often haunts boundaries and crossings, places where rules are broken."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "aufhocker",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 4,
+    "elu": 5,
+    "ali": -3,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Ghost that jumps on a traveler's back and grows heavier with each step.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "feuriger-mann",
+  "eintrag": {
+   "name": "Feuriger Mann",
+   "native": null,
+   "culture": null,
+   "category": "ghost",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Fiery ghost, often a cheat or boundary-mover doomed to wander with burning limbs.",
+   "stands_for": "Punishment for injustice, especially boundary theft.",
+   "interpretations": [
+    "Marsh-gas lights were read as the souls of the damned.",
+    "Moving a boundary stone was a grave crime in farming communities."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "feuriger-mann",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 4,
+    "elu": 5,
+    "ali": -2,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Fiery ghost, often a cheat or boundary-mover doomed to wander with burning limbs.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "dullahan",
+  "eintrag": {
+   "name": "Dullahan",
+   "native": null,
+   "culture": null,
+   "category": "death omen",
+   "region_group": "Europe",
+   "region": "british_isles",
+   "description": "Irish headless rider carrying his own head, whose gaze announces death.",
+   "stands_for": "The arrival of death.",
+   "interpretations": [
+    "Some link the carried head to old Celtic head cults, a speculative reading.",
+    "Inspired later headless-horseman tales."
+   ],
+   "sources": [],
+   "research_note": "Head-cult link is speculative."
+  },
+  "spiel": {
+   "creature_sim_id": "dullahan",
+   "class": "spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 6,
+    "elu": 6,
+    "ali": -3,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "fsk_reason": "headless rider announcing death",
+   "background": "Headless rider carrying their head; where they stop, someone dies.",
+   "wiki": {
+    "summary": "The Dullahan is a headless rider or coachman of Irish folklore who carries his own head.",
+    "origin_and_history": "The name is often linked to the Irish word for black or dark. Some doubt how much of the figure comes from old oral tradition.",
+    "stories_and_traits": "He rides a black horse or drives a silent coach, and his appearance announces death or misfortune.",
+    "today": "He is a favourite in fantasy games and Japanese animation, and is often compared with the Headless Horseman.",
+    "think_about_it": "Compare him with the banshee. How does each one announce bad news?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Dullahan"
+    ]
+   },
+   "cat": "undead"
+  }
+ },
+ {
+  "id": "black-shuck-barghest",
+  "eintrag": {
+   "name": "Black Shuck / Barghest",
+   "native": null,
+   "culture": null,
+   "category": "spectral dog",
+   "region_group": "Europe",
+   "region": "british_isles",
+   "description": "Spectral black dogs of East Anglia and northern England.",
+   "stands_for": "Death omens and storm terror.",
+   "interpretations": [
+    "The 1577 church storm at Bungay and Blythburgh left claw-mark legends.",
+    "Black-dog lore informed Conan Doyle's The Hound of the Baskervilles."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "black-shuck-barghest",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 6,
+    "elu": 6,
+    "ali": -2,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Spectral black dogs of East Anglia and northern England.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "draugr",
+  "eintrag": {
+   "name": "Draugr",
+   "native": null,
+   "culture": null,
+   "category": "undead",
+   "region_group": "Europe",
+   "region": "scandinavia_iceland",
+   "description": "Norse undead who guard grave goods.",
+   "stands_for": "The guarded grave and the dangerous dead.",
+   "interpretations": [
+    "In the sagas they are physical, strong corpses, as with Glámr in Grettir's saga.",
+    "They reflect fears about bad deaths and the disturbance of grave goods."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "draugr",
+   "class": "spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 8,
+    "elu": 3,
+    "ali": -4,
+    "int": 3,
+    "soc": 2
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "fsk_reason": "walking corpse",
+   "background": "Corporeal walking dead, swollen and immensely strong, guarding grave goods.",
+   "wiki": {
+    "summary": "A draugr is a walking dead body from Norse folklore.",
+    "origin_and_history": "The best-known accounts are in the Icelandic sagas. Later Norwegian tradition also knows a sea draugr, linked with drowned fishermen.",
+    "stories_and_traits": "Unlike a ghost, the draugr has a solid body. It often guards its burial mound and treasure, is immensely strong and may change shape. People used customs such as iron scissors laid on the dead to keep them at rest.",
+    "today": "Draugr appear as enemies in games such as Skyrim, God of War and Valheim.",
+    "think_about_it": "Why might people tell stories about a dead person who will not give up their treasure?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Draugr"
+    ]
+   },
+   "cat": "undead"
+  }
+ },
+ {
+  "id": "myling",
+  "eintrag": {
+   "name": "Myling",
+   "native": null,
+   "culture": null,
+   "category": "ghost",
+   "region_group": "Europe",
+   "region": "scandinavia_iceland",
+   "description": "Swedish ghost of an unbaptized child who rides on night travelers' backs.",
+   "stands_for": "Infant death and the guilt of poverty.",
+   "interpretations": [
+    "The ghost of an abandoned or killed child voices the shame of illegitimate birth and hardship."
+   ],
+   "sources": [],
+   "research_note": "Folk-belief details vary; check Swedish collections."
+  },
+  "spiel": {
+   "creature_sim_id": "myling",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 3,
+    "elu": 5,
+    "ali": -2,
+    "int": 2,
+    "soc": 1
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Swedish ghost of an unbaptized child who rides on night travelers' backs.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "strzyga",
+  "eintrag": {
+   "name": "Strzyga",
+   "native": null,
+   "culture": null,
+   "category": "demon",
+   "region_group": "Europe",
+   "region": "slavic_eastern_europe",
+   "description": "Polish double-souled demon who feeds on blood.",
+   "stands_for": "Fear of the unnaturally born.",
+   "interpretations": [
+    "People born with two souls, two hearts or teeth were thought destined to become strzygi, a way of accounting for physical differences."
+   ],
+   "sources": [],
+   "research_note": "Two-souls and two-hearts details vary; check Polish ethnographic sources."
+  },
+  "spiel": {
+   "creature_sim_id": "strzyga",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 5,
+    "elu": 4,
+    "ali": -4,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Polish double-souled demon who feeds on blood.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "drekavac",
+  "eintrag": {
+   "name": "Drekavac",
+   "native": null,
+   "culture": null,
+   "category": "night creature",
+   "region_group": "Europe",
+   "region": "slavic_eastern_europe",
+   "description": "Serbian unknown screaming creature associated with unbaptized dead.",
+   "stands_for": "The unbaptized dead and night fears.",
+   "interpretations": [
+    "Descriptions are vague, often based on screams that may belong to owls or animals."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "drekavac",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 4,
+    "elu": 5,
+    "ali": -2,
+    "int": 1,
+    "soc": 1
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Serbian unknown screaming creature associated with unbaptized dead.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "strigoi",
+  "eintrag": {
+   "name": "Strigoi / Moroi",
+   "native": null,
+   "culture": null,
+   "category": "vampiric",
+   "region_group": "Europe",
+   "region": "hungary_romania",
+   "description": "Living or dead sorcerer-vampire types.",
+   "stands_for": "The fear of the restless dead and plague.",
+   "interpretations": [
+    "Real exhumations and vampire panics in 18th-century Habsburg lands fed the Western vampire.",
+    "The 'living strigoi' is also a witch-like figure."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "strigoi",
+   "class": "spirit",
+   "stars": 3,
+   "stats": {
+    "mag": 6,
+    "phy": 6,
+    "elu": 7,
+    "ali": -4,
+    "int": 5,
+    "soc": 6
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "fsk_reason": "risen dead who drain life",
+   "background": "Restless dead or living witch-like person who drains life.",
+   "wiki": {
+    "summary": "Strigoi are troubled beings of Romanian folklore, either risen dead or living people with witch-like powers.",
+    "origin_and_history": "The name is related to Latin and Italian words for witch. Strigoi are among the roots of vampire ideas.",
+    "stories_and_traits": "They can change shape or turn invisible and drain strength. Garlic is a classic protection.",
+    "today": "They are often presented as relatives of Dracula, though the novel's vampire is a literary creation.",
+    "think_about_it": "Why might a village blame a hidden being for illness or bad weather?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Strigoi"
+    ]
+   },
+   "cat": "undead"
+  }
+ },
+ {
+  "id": "ankou",
+  "eintrag": {
+   "name": "Ankou",
+   "native": null,
+   "culture": null,
+   "category": "death figure",
+   "region_group": "Europe",
+   "region": "france_low_countries",
+   "description": "Skeletal Breton collector of souls who drives a death cart.",
+   "stands_for": "Inevitable death and communal memory.",
+   "interpretations": [
+    "The last person to die in a parish each year becomes the Ankou for the next.",
+    "Appears in Breton ossuary and church carvings."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "ankou",
+   "class": "spirit",
+   "cat": "undead",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 5,
+    "elu": 6,
+    "ali": 0,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Skeletal Breton collector of souls who drives a death cart.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kludde",
+  "eintrag": {
+   "name": "Kludde",
+   "native": null,
+   "culture": null,
+   "category": "shapeshifter",
+   "region_group": "Europe",
+   "region": "france_low_countries",
+   "description": "Flemish shape-shifting black dog or creature that frightens night walkers.",
+   "stands_for": "Fear of the night road.",
+   "interpretations": [
+    "Shape-shifting made it a warning against walking alone after dark."
+   ],
+   "sources": [],
+   "research_note": "Details such as elder-tree associations are uncertain."
+  },
+  "spiel": {
+   "creature_sim_id": "kludde",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 6,
+    "elu": 6,
+    "ali": -3,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Flemish shape-shifting black dog or creature that frightens night walkers.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "santa-compa-a",
+  "eintrag": {
+   "name": "Santa Compaña",
+   "native": null,
+   "culture": null,
+   "category": "ghost procession",
+   "region_group": "Europe",
+   "region": "southern_europe",
+   "description": "Galician procession of the dead; the living person who sees it is forced to join.",
+   "stands_for": "Death omens and obligations to the dead.",
+   "interpretations": [
+    "The living person who meets the procession must join or find a replacement.",
+    "Protective circles with a cross are used to avoid it."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "santa-compa-a",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 3,
+    "elu": 5,
+    "ali": -3,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Galician procession of the dead; the living person who sees it is forced to join.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "vrykolakas",
+  "eintrag": {
+   "name": "Vrykolakas",
+   "native": null,
+   "culture": null,
+   "category": "revenant",
+   "region_group": "Europe",
+   "region": "southern_europe",
+   "description": "Greek revenant, often confused with a vampire.",
+   "stands_for": "Dread of improper burial.",
+   "interpretations": [
+    "In Orthodox belief, an excommunicated or badly buried body might not decay.",
+    "Greek revenant lore predates the Western vampire."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "vrykolakas",
+   "class": "spirit",
+   "cat": "undead",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 6,
+    "elu": 4,
+    "ali": -4,
+    "int": 2,
+    "soc": 1
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Greek revenant, often confused with a vampire.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "c-n-annwn",
+  "eintrag": {
+   "name": "Cŵn Annwn",
+   "native": null,
+   "culture": "Wales",
+   "category": "spectral hounds",
+   "region_group": "Europe",
+   "region": "wales_cornwall_man_shetland",
+   "description": "Hounds of the otherworld, white with red ears, heard at night as omens.",
+   "stands_for": "Death omens and the Wild Hunt.",
+   "interpretations": [
+    "Part of a broad European tradition of spectral hunts."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "c-n-annwn",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 6,
+    "elu": 6,
+    "ali": -1,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Hounds of the otherworld, white with red ears, heard at night as omens.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "cerberos",
+  "eintrag": {
+   "name": "Cerberus",
+   "native": null,
+   "culture": "Greek",
+   "category": "guardian hound",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Multi-headed dog guarding the entrance to the underworld.",
+   "stands_for": "The boundary between living and dead.",
+   "interpretations": [
+    "Heracles' capture of Cerberus is the final labor, symbolizing victory over death."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "cerberos",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 9,
+    "elu": 1,
+    "ali": 0,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "underworld"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Many-headed hound that keeps the dead in; captured by Heracles, lulled by Orpheus.",
+   "wiki": {
+    "summary": "Cerberus is the many-headed watchdog at the entrance to the Greek underworld.",
+    "origin_and_history": "The poet Hesiod calls him a child of the monsters Echidna and Typhon and gives him fifty heads. Later writers and artists usually show fewer, most often three in writing.",
+    "stories_and_traits": "He lets the dead in but not out. Heracles, in one of his labours, had to overpower him without weapons and bring him up to the world above. Orpheus calmed him with music.",
+    "today": "A three-headed dog appears as Fluffy in Harry Potter. 'A sop to Cerberus' means a gift to calm someone troublesome.",
+    "think_about_it": "Strength or music: which way of getting past the guard do you find cleverer?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Cerberus"
+    ]
+   },
+   "cat": "beast"
+  }
+ }
+]

@@ -1,0 +1,718 @@
+[
+ {
+  "id": "furies-erinyes",
+  "eintrag": {
+   "name": "Furies (Erinyes)",
+   "native": null,
+   "culture": "Greek",
+   "category": "vengeance spirits",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Goddess-like spirits who pursue those guilty of blood crimes.",
+   "stands_for": "Vengeance and the pull of justice.",
+   "interpretations": [
+    "In Aeschylus' Oresteia they are transformed into the Eumenides, marking a shift from vendetta to law."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "furies-erinyes",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 5,
+    "elu": 5,
+    "ali": -2,
+    "int": 6,
+    "soc": 1
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Goddess-like spirits who pursue those guilty of blood crimes.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "lemures",
+  "eintrag": {
+   "name": "Lemures",
+   "native": null,
+   "culture": "Roman",
+   "category": "restless ghosts",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Unquiet dead spirits appeased at the Lemuria festival.",
+   "stands_for": "The dead who must be placated.",
+   "interpretations": [
+    "Householders threw beans over their shoulders to drive them off."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "lemures",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 3,
+    "elu": 5,
+    "ali": -3,
+    "int": 1,
+    "soc": 1
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Unquiet dead spirits appeased at the Lemuria festival.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "nidhoggr",
+  "eintrag": {
+   "name": "Níðhöggr",
+   "native": null,
+   "culture": "Norse",
+   "category": "dragon",
+   "region_group": "Europe",
+   "region": "norse",
+   "description": "Dragon gnawing at the root of the world tree Yggdrasil.",
+   "stands_for": "Decay at the roots of the world.",
+   "interpretations": [
+    "The squirrel Ratatoskr carries insults between it and the eagle above."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "nidhoggr",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 8,
+    "elu": 4,
+    "ali": -4,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "underworld"
+   },
+   "encounter": "legendary_duel",
+   "fsk": 12,
+   "fsk_reason": "Feeds on corpses.",
+   "background": "Dragon that gnaws at the roots of the world tree and feeds on the dead.",
+   "wiki": {
+    "summary": "Níðhöggr is a dragon or serpent in Norse myth that gnaws at one of the roots of the world tree, Yggdrasil.",
+    "origin_and_history": "He appears in the Poetic Edda. His name is usually translated as something like \"malice striker\".",
+    "stories_and_traits": "Níðhöggr lives under the tree and chews its root. The Edda also says he tears at the dead who were oath-breakers and murderers. A squirrel, Ratatoskr, carries insults between him and the eagle at the top of the tree.",
+    "today": "He is a classic dragon of fantasy games and books. His constant gnawing is often used to show that even great things slowly wear away.",
+    "think_about_it": "The tree is held up by things that hurt it. What does that say about how the world of the old stories works?",
+    "sources": []
+   },
+   "cat": "beast"
+  }
+ },
+ {
+  "id": "garm",
+  "eintrag": {
+   "name": "Garmr",
+   "native": null,
+   "culture": "Norse",
+   "category": "hound",
+   "region_group": "Europe",
+   "region": "norse",
+   "description": "Blood-stained hound that guards Hel's gate.",
+   "stands_for": "The threshold of death.",
+   "interpretations": [
+    "Compared with Cerberus, though the link is debated."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "garm",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 8,
+    "elu": 3,
+    "ali": -3,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "underworld"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Blood-stained hound at the gate of the Norse underworld; breaks loose at Ragnarok.",
+   "wiki": {
+    "summary": "Garm is a monstrous hound in Norse myth that guards the entrance to the world of the dead.",
+    "origin_and_history": "He appears in the Poetic Edda, where he howls before a cave called Gnipahellir. Some scholars think he is the same figure as the dog that guards the dead in other Norse sources.",
+    "stories_and_traits": "At Ragnarok he breaks loose and fights the god Tyr; each kills the other. Because both Garm and Greek Cerberus guard the dead, many scholars compare them. Whether the two are related is debated.",
+    "today": "Garm appears in fantasy games, and the mix of dog and guardian of the dead returns in many stories.",
+    "think_about_it": "Greek and Norse myth both have a hound at the gate of the dead. Do you think the idea was shared, or did people invent it separately?",
+    "sources": []
+   },
+   "cat": "beast"
+  }
+ },
+ {
+  "id": "spring-heeled-jack",
+  "eintrag": {
+   "name": "Spring-heeled Jack",
+   "native": null,
+   "culture": "Victorian England",
+   "category": "urban legend",
+   "region_group": "Europe",
+   "region": "celtic_british",
+   "description": "Leaping, fire-breathing figure reported in London in the 1830s and later.",
+   "stands_for": "Urban panic.",
+   "interpretations": [
+    "A rumor spread by newspapers, later turned into penny-dreadful fiction."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "spring-heeled-jack",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 5,
+    "elu": 8,
+    "ali": -3,
+    "int": 4,
+    "soc": 2
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Leaping, fire-breathing figure reported in London in the 1830s and later.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "ghost",
+  "eintrag": {
+   "name": "Ghost",
+   "native": null,
+   "culture": "Worldwide",
+   "category": "spirit of the dead",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Spirit of a dead person that stays among the living.",
+   "stands_for": "Unfinished business and grief.",
+   "interpretations": [
+    "Ghost stories express fears and memories shared by a community."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "ghost",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 1,
+    "elu": 6,
+    "ali": 0,
+    "int": 3,
+    "soc": 2
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Spirit of a dead person that stays among the living.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "viy",
+  "eintrag": {
+   "name": "Viy",
+   "native": "Вий",
+   "culture": null,
+   "category": "death giant",
+   "region_group": "Russia and Siberia",
+   "region": "russia",
+   "description": "In Gogol's story, the chief of the gnomes: squat and hairy, with an iron face and eyelids that must be lifted so that his all-seeing, deadly gaze can fall on the hero.",
+   "stands_for": "The deadly gaze and the confrontation with death.",
+   "interpretations": [
+    "Gogol's novella 'Viy' (in Mirgorod, 1835) carries an author's note claiming the figure comes from Ukrainian folklore.",
+    "Wikipedia reports that modern commentators generally consider the viy Gogol's invention, since the word shows little sign of existing in the folklore record.",
+    "Kostyantyn Rakhno (Religions, 2023) argues that Ukrainian folk tales, legends and beliefs recorded in the 19th and 20th centuries contain demons with Viy's appearance and functions, so the question is still disputed.",
+    "The plot is classified as tale type ATU 307, 'The Princess in the Coffin'."
+   ],
+   "sources": [
+    {
+     "title": "Viy (story) (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Viy_(story)",
+     "type": "encyclopedia",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "Viy in Nikolai Gogol's Novella and Related Mythological Creatures in Ukrainian Folklore (Religions, 2023)",
+     "url": "https://mdpi.com/2077-1444/15/1/33",
+     "type": "peer-reviewed article",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "Gogolean Viy and the Slavic folklore tradition (journal.fi)",
+     "url": "https://journal.fi/store/article/view/43990/11044",
+     "type": "scholarly article",
+     "accessed": "2026-12-05"
+    }
+   ],
+   "research_note": "Checked: scholars disagree on whether Gogol invented the figure. Wikipedia reports the consensus that he did; a 2023 article argues for Ukrainian folklore parallels."
+  },
+  "spiel": {
+   "creature_sim_id": "viy",
+   "class": "folk",
+   "cat": "giant",
+   "stars": 1,
+   "stats": {
+    "mag": 8,
+    "phy": 6,
+    "elu": 3,
+    "ali": -5,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "In Gogol's story, the chief of the gnomes: squat and hairy, with an iron face and eyelids that must be lifted so that his all-seeing, deadly gaze can fall on the hero.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "lilith",
+  "eintrag": {
+   "name": "Lilith",
+   "native": null,
+   "culture": "Mesopotamian roots; Jewish medieval lore",
+   "category": "demoness",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "In the medieval Alphabet of Ben Sira, Adam's first wife who refuses submission and becomes a demon who harms infants.",
+   "stands_for": "Female defiance and the dangers of childbirth.",
+   "interpretations": [
+    "Derives from Mesopotamian lilitu demons.",
+    "Modern feminist writers have reclaimed her as a symbol of independence."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "lilith",
+   "class": "shadow",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 5,
+    "elu": 7,
+    "ali": -2,
+    "ali_range": [
+     -4,
+     1
+    ],
+    "int": 8,
+    "soc": 6
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "roads"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": 16,
+   "fsk_reason": "threat to newborns; story of Adam's first wife",
+   "background": "Night demon; the medieval Alphabet of Ben Sira makes her Adam's first wife.",
+   "wiki": {
+    "summary": "Lilith is a night spirit of ancient Middle Eastern and Jewish tradition.",
+    "origin_and_history": "She grew out of Mesopotamian spirits called lilitu. A medieval work, the Alphabet of Ben Sira, tells that she was Adam's first wife.",
+    "stories_and_traits": "In that story she was made from earth like Adam, insisted on being his equal and flew away. For centuries she was feared as a danger to newborns, and people made amulets for protection.",
+    "today": "Since the 1970s many have seen her as a symbol of independence, and a Jewish feminist magazine bears her name.",
+    "think_about_it": "How can the same figure be a monster to some and a role model to others?",
+    "sources": [
+     "https://jwa.org/encyclopedia/article/lilith"
+    ]
+   },
+   "cat": "demon"
+  }
+ },
+ {
+  "id": "erlik",
+  "eintrag": {
+   "name": "Erlik",
+   "native": null,
+   "culture": "Altaic and Turkic shamanic traditions",
+   "category": "underworld lord",
+   "region_group": "Central Asia and Mongolia",
+   "region": "central_asia_turkic_mongolia",
+   "description": "Lord of the underworld who judges the dead.",
+   "stands_for": "Death and the dark side of the cosmos.",
+   "interpretations": [
+    "In creation stories he is a rival or partner of the sky god."
+   ],
+   "sources": [],
+   "research_note": "Thin sourcing in my entry; names and spellings vary across languages. Check epic traditions and ethnographic studies."
+  },
+  "spiel": {
+   "creature_sim_id": "erlik",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 7,
+    "elu": 4,
+    "ali": -2,
+    "int": 8,
+    "soc": 2
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "underworld"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Lord of the underworld who judges the dead.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "vetala",
+  "eintrag": {
+   "name": "Vetala",
+   "native": "वेताल",
+   "culture": null,
+   "category": "corpse spirit",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "Spirit that inhabits corpses hanging from a tree; in the Baital Pachisi stories it tells King Vikramaditya riddles on the way to a sorcerer.",
+   "stands_for": "Moral dilemma and wise judgment.",
+   "interpretations": [
+    "Each story ends with an ethical puzzle that the king must answer, or the vetala flies back to the tree; a vehicle for teaching law and ethics.",
+    "The frame also reflects tantric cremation-ground traditions."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "vetala",
+   "class": "spirit",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 4,
+    "elu": 7,
+    "ali": -1,
+    "int": 9,
+    "soc": 6
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "riddle",
+   "fsk": 12,
+   "fsk_reason": "takes over dead bodies",
+   "background": "Spirit that animates corpses; poses riddling tales to King Vikram.",
+   "wiki": {
+    "summary": "A vetala is a knowing spirit of Indian tradition that takes over dead bodies.",
+    "origin_and_history": "It appears in a collection of tales at least a thousand years old.",
+    "stories_and_traits": "King Vikram must carry a vetala, which tells him stories ending in a puzzle. In the end it warns him of a wicked sorcerer's plan.",
+    "today": "Vikram and Betaal stories are popular on Indian television.",
+    "think_about_it": "Make up a short story that ends with a hard question.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Vetala"
+    ]
+   },
+   "cat": "undead"
+  }
+ },
+ {
+  "id": "pishacha",
+  "eintrag": {
+   "name": "Pishacha",
+   "native": "पिशाच",
+   "culture": null,
+   "category": "flesh-eating demon",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "Lowly flesh-eating demons who haunt cremation grounds and possess the weak.",
+   "stands_for": "Contamination and fear of death's impurity.",
+   "interpretations": [
+    "Texts place them at the bottom of the spirit hierarchy, tied to ritual impurity.",
+    "Possession beliefs were used to explain illness and madness."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "pishacha",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 4,
+    "elu": 6,
+    "ali": -4,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Lowly flesh-eating demons who haunt cremation grounds and possess the weak.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "preta",
+  "eintrag": {
+   "name": "Preta",
+   "native": "प्रेत",
+   "culture": null,
+   "category": "hungry ghost",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "Spirit of someone with an incomplete funeral or an unfulfilled craving, tormented by hunger and thirst.",
+   "stands_for": "Attachment and the duty of the living to the dead.",
+   "interpretations": [
+    "Hindu rites like pinda-daan feed the dead to move them on.",
+    "In Buddhism preta are a realm of rebirth, a symbol of unquenchable craving."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "preta",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 2,
+    "elu": 5,
+    "ali": -2,
+    "int": 2,
+    "soc": 2
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Spirit of someone with an incomplete funeral or an unfulfilled craving, tormented by hunger and thirst.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "churel",
+  "eintrag": {
+   "name": "Churel",
+   "native": "चुड़ैल",
+   "culture": null,
+   "category": "female ghost",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "Ghost of a woman who died in pregnancy, childbirth or while mistreated; often depicted with backward feet and luring men.",
+   "stands_for": "Danger of childbirth and the anger of wronged women.",
+   "interpretations": [
+    "A projection of social anxieties about women who died unfulfilled or in disgrace.",
+    "Protective rituals around childbirth were linked to this belief; also read as a critique of patriarchal treatment of women."
+   ],
+   "sources": [],
+   "research_note": "Verify regional variants."
+  },
+  "spiel": {
+   "creature_sim_id": "churel",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 6,
+    "ali": -4,
+    "int": 4,
+    "soc": 3
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Ghost of a woman who died in pregnancy, childbirth or while mistreated; often depicted with backward feet and luring men.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "daayan-dakini",
+  "eintrag": {
+   "name": "Daayan / Dakini",
+   "native": "डायन / डाकिनी",
+   "culture": null,
+   "category": "witch figure",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "Female witch or sorceress; in Tantric Buddhism, a dakini is an enlightened spirit-woman who guides practitioners.",
+   "stands_for": "Feminine power, feared and revered.",
+   "interpretations": [
+    "In rural India, accusations of being a daayan have led to real persecution of women, usually widows and the vulnerable.",
+    "The Buddhist dakini shows the opposite reading of the same figure."
+   ],
+   "sources": [],
+   "research_note": "Check studies of witch accusations and Tantric dakinis separately."
+  },
+  "spiel": {
+   "creature_sim_id": "daayan-dakini",
+   "class": "folk",
+   "cat": "caster",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 2,
+    "elu": 6,
+    "ali": -2,
+    "int": 6,
+    "soc": 3,
+    "ali_range": [
+     -4,
+     0
+    ]
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Female witch or sorceress; in Tantric Buddhism, a dakini is an enlightened spirit-woman who guides practitioners.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mahasona",
+  "eintrag": {
+   "name": "Mahasona",
+   "native": null,
+   "culture": "Sri Lanka",
+   "category": "cemetery demon",
+   "region_group": "South Asia",
+   "region": "south_asia_additional",
+   "description": "Giant demon of graveyards in Sinhalese belief.",
+   "stands_for": "Fear of death places.",
+   "interpretations": [
+    "Exorcism rituals address fear and grief."
+   ],
+   "sources": [],
+   "research_note": "Verify Sinhalese sources."
+  },
+  "spiel": {
+   "creature_sim_id": "mahasona",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 9,
+    "elu": 3,
+    "ali": -4,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Giant demon of graveyards in Sinhalese belief.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "rolang",
+  "eintrag": {
+   "name": "Rolang",
+   "native": null,
+   "culture": "Tibetan",
+   "category": "reanimated corpse",
+   "region_group": "Himalaya and Tibet",
+   "region": "tibet_nepal_bhutan",
+   "description": "Corpse revived by magic or by spirits, dangerous to the living.",
+   "stands_for": "Death misused.",
+   "interpretations": [
+    "Comparable to the Indian vetala."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory; terms and practices vary by school and community. Check ritual literature and ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "rolang",
+   "class": "spirit",
+   "cat": "undead",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 6,
+    "elu": 4,
+    "ali": -4,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "graveyard",
+    "area": "graves"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Corpse revived by magic or by spirits, dangerous to the living.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ }
+]

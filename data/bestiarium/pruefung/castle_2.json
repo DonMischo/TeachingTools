@@ -1,0 +1,1502 @@
+{
+  "kaji": {
+    "name": {
+      "de": "Kaji",
+      "en": "Kaji"
+    },
+    "hintergrund": {
+      "de": "Listige Zauberwesen georgischer Sagen, die in einer unbezwingbaren Festung wohnen und kunstvoll mit Metall umgehen.",
+      "en": "Cunning magical beings of Georgian legend who live in an impregnable fortress and are skilled metalworkers."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Kaji sind Zauberwesen aus der georgischen Mythologie. Sie gelten als listig und als geschickte Metallarbeiter.",
+        "origin_and_history": "Ihr Name hängt mit den armenischen Sturm- und Windgeistern »kaj« zusammen. Ihr Reich heißt Kajeti, eine Festung, die als uneinnehmbar galt. Dass die Wurzeln sogar bis nach Iran reichen, vermuten manche Forscher; sicher ist das nicht.",
+        "stories_and_traits": "Kaji an Land gelten als bösartig, Kaji an Flüssen und Seen als freundlich zu Menschen. Im Epos »Der Recke im Pantherfell« rauben sie eine Prinzessin und kämpfen gegen die Helden; dort sind sie eher Zauberer als Geister. Im Gedicht »Der Schlangenesser« von Vazha-Pshavela kochen sie einen Schlangeneintopf, der dem Helden Mindia geheimes Wissen schenkt.",
+        "today": "Die Kaji leben in georgischen Sagen und Gedichten weiter. Dort sind sie ein Beispiel für ein geheimnisvolles Volk, dessen Festung kaum jemand betritt.",
+        "think_about_it": "Warum erzählen Menschen gern von geheimen Orten, in die man nicht hineinkommt?"
+      },
+      "en": {
+        "summary": "The Kaji are magical beings from Georgian mythology. They are seen as cunning and as skilled metalworkers.",
+        "origin_and_history": "Their name is related to the Armenian storm and wind spirits called \"kaj\". Their realm is Kajeti, a fortress said to be impregnable. Some scholars think the roots reach as far as Iran, but this is not certain.",
+        "stories_and_traits": "Kaji of the land are said to be malicious, while Kaji of rivers and lakes are friendly to humans. In the epic \"The Knight in the Panther's Skin\" they kidnap a princess and fight the heroes; there they are more like sorcerers than spirits. In Vazha-Pshavela's poem \"The Snake-Eater\" they cook a snake stew that gives the hero Mindia secret knowledge.",
+        "today": "The Kaji live on in Georgian legends and poems. They are a classic example of a mysterious people whose fortress hardly anyone enters.",
+        "think_about_it": "Why do people like to tell stories about secret places that you cannot get into?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Georgian_mythology"
+    ],
+    "korrekturen": "Entwurf: »manchmal von Helden ausgetrickst« nicht belegt; belegt ist, dass Halbgötter (Ghvtis Shvilni) die Festung plünderten. Herkunft aus Iran nur als Vermutung (aus einer Suche, nicht selbst gelesen); gesichert ist die Verwandtschaft mit armenischen »kaj«-Geistern. Die Wikipedia-Seite wurde nur bis Zeichen 100000 gelesen. Die Kaji-Seite »Kaji (mythology)« existiert nicht. Nur eine Quelle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wie heißt das Reich der Kaji?",
+          "en": "What is the realm of the Kaji called?"
+        },
+        "antworten": {
+          "de": [
+            "Kajeti",
+            "Kachetien",
+            "Mingrelien"
+          ],
+          "en": [
+            "Kajeti",
+            "Kakheti",
+            "Mingrelia"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was kochen die Kaji im »Schlangenesser« für den Helden Mindia?",
+          "en": "What do the Kaji cook for the hero Mindia in \"The Snake-Eater\"?"
+        },
+        "antworten": {
+          "de": [
+            "Einen Schlangeneintopf, der Wissen schenkt",
+            "Einen Honigwein, der unsichtbar macht",
+            "Ein Brot, das stark macht"
+          ],
+          "en": [
+            "A snake stew that gives knowledge",
+            "A honey wine that makes you invisible",
+            "A bread that makes you strong"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Hinter den Bergen soll eine Festung stehen, in der ein Zaubervolk Metall schmiedet, und noch kaum ein Fremder ist hineingekommen.",
+      "en": "They say behind the mountains stands a fortress where a magical people forge metal, and hardly any stranger has ever got in."
+    },
+    "gruss": {
+      "de": "Ha! Ein Fremder vor meinen Toren. Glaubst du, du bist klüger als meine Mauern?",
+      "en": "Ha! A stranger at my gates. Do you think you are cleverer than my walls?"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "rakshasa": {
+    "name": {
+      "de": "Rakshasa",
+      "en": "Rakshasa"
+    },
+    "hintergrund": {
+      "de": "Gestaltwandler aus indischen Epen, meist gefährlich. Ravana ist ihr bekanntester König, Vibhishana ein gerechter Rakshasa.",
+      "en": "Shape-shifters from Indian epics, mostly dangerous. Ravana is their best-known king; Vibhishana is a righteous one."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Rakshasas sind Wesen aus dem Hinduismus, die es auch im Buddhismus und im Jainismus gibt. Sie werden meist als gefährlich beschrieben und können ihre Gestalt wechseln.",
+        "origin_and_history": "Das Wort ist Sanskrit und heißt etwa »Dämon«. In den Puranas heißt es, der Gott Brahma habe hungrige Wesen erschaffen; die, die um Schutz riefen, wurden Rakshasas genannt. Eine andere Erzählung sagt, sie hätten geschworen, die Wasser zu bewachen.",
+        "stories_and_traits": "Rakshasas werden groß mit Reißzähnen und Krallen gezeichnet. Mit »maya«, also Zauberkraft, wechseln sie die Gestalt, fliegen, verschwinden oder ändern ihre Größe. In den Epen kämpfen sie auf beiden Seiten. Im Ramayana ist Ravana König der Rakshasas von Lanka und entführt Sita, bis Rama ihn besiegt. Sein Bruder Vibhishana dagegen ist gerecht und hilft Rama.",
+        "today": "Die Historikerin Romila Thapar deutet Rakshasas als Waldbewohner außerhalb der Kastengesellschaft, die in den Geschichten zu Dämonen gemacht wurden. Das ist eine Deutung. In Jain-Texten sind sie ein gebildetes, vegetarisches Volk. Auch in Spielen wie Dungeons & Dragons kommen Rakshasas vor.",
+        "think_about_it": "Warum zeigen manche Geschichten selbst Wesen wie Vibhishana auf der Seite der Guten, obwohl sie zu den »Bösen« gehören?"
+      },
+      "en": {
+        "summary": "Rakshasas are beings from Hinduism that also appear in Buddhism and Jainism. They are mostly described as dangerous and can change shape.",
+        "origin_and_history": "The word is Sanskrit and means roughly \"demon\". The Puranas say the god Brahma created hungry beings; those who cried out for protection were called Rakshasas. Another account says they vowed to guard the waters.",
+        "stories_and_traits": "Rakshasas are drawn as large, with fangs and claws. With \"maya\", meaning magic, they change shape, fly, vanish or alter their size. In the epics they fight on both sides. In the Ramayana, Ravana is king of the Rakshasas of Lanka and kidnaps Sita until Rama defeats him. His brother Vibhishana, however, is righteous and helps Rama.",
+        "today": "The historian Romila Thapar reads Rakshasas as forest-dwellers outside caste society who were made into demons in the stories. This is one interpretation. In Jain texts they are a civilised, vegetarian people. Rakshasas also appear in games such as Dungeons & Dragons.",
+        "think_about_it": "Why do some stories show even a being like Vibhishana on the side of the good, although he belongs to the \"bad\" ones?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Rakshasa"
+    ],
+    "korrekturen": "Begegnung geändert von duel auf riddle: Rakshasas gehören zum Glauben einer heute gelebten Religion und sind keine heiligen Wesen. Entwurf: »frisst Fleisch« bewusst weggelassen (Gewaltdetail, in der gelesenen Quelle nicht zentral). »Nicht nur böse« ist belegt (Vibhishana, Jain-Deutung). Deutung als Waldvölker ist die These von Romila Thapar, nicht gesichert. Nur eine Quelle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wer ist im Ramayana der König der Rakshasas?",
+          "en": "Who is the king of the Rakshasas in the Ramayana?"
+        },
+        "antworten": {
+          "de": [
+            "Ravana",
+            "Vibhishana",
+            "Hanuman"
+          ],
+          "en": [
+            "Ravana",
+            "Vibhishana",
+            "Hanuman"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wie heißt der gerechte Rakshasa, der Rama hilft?",
+          "en": "What is the name of the righteous Rakshasa who helps Rama?"
+        },
+        "antworten": {
+          "de": [
+            "Vibhishana",
+            "Ravana",
+            "Sita"
+          ],
+          "en": [
+            "Vibhishana",
+            "Ravana",
+            "Sita"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Im Wald hinter dem Fluss soll nachts jemand sein Gesicht wechseln, mal Tier, mal Mann, und Opferfeuer stören.",
+      "en": "They say in the forest beyond the river someone changes face at night, now an animal, now a man, and disturbs the sacrificial fires."
+    },
+    "gruss": {
+      "de": "Wer wagt es, in der Nacht mein Reich zu betreten? Ich habe viele Gesichter, und du kennst nur eines davon.",
+      "en": "Who dares enter my realm at night? I have many faces, and you know only one of them."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe Städte, aber keine Häuser, Wälder, aber keine Bäume, und Wasser, aber keine Fische. Was bin ich?",
+        "en": "I have cities but no houses, forests but no trees, and water but no fish. What am I?"
+      },
+      "antworten": {
+        "de": [
+          "Eine Landkarte",
+          "Ein Traum",
+          "Ein Gemälde"
+        ],
+        "en": [
+          "A map",
+          "A dream",
+          "A painting"
+        ]
+      },
+      "geloest": {
+        "de": "Richtig, eine Landkarte! Du siehst schärfer, als ich dachte, Wanderer.",
+        "en": "Correct, a map! You see more sharply than I thought, traveller."
+      },
+      "falsch": {
+        "de": "Falsch! Wie schnell du dich von einem Trugbild täuschen lässt.",
+        "en": "Wrong! How quickly you let an illusion fool you."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "brahmarakshasa": {
+    "name": {
+      "de": "Brahmarakshasa",
+      "en": "Brahmarakshasa"
+    },
+    "hintergrund": {
+      "de": "Geist eines gelehrten Brahmanen, der Unrechtes tat. Er haust in Bäumen und kann nur durch besondere Wege erlöst werden.",
+      "en": "Ghost of a learned Brahmin who did wrong. He haunts trees and can be freed only in special ways."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Ein Brahmarakshasa ist im Hinduismus der Geist eines Brahmanen, also eines Gelehrten und Priesters, der Unrechtes getan hat. Er wird nach dem Tod zu einer Art Rakshasa.",
+        "origin_and_history": "Nach dem alten Gesetzbuch Manusmriti wird ein Brahmane, der zum Beispiel schwarze Magie übt oder anderen Brahmanen etwas stiehlt, nach dem Tod zum Brahmarakshasa. Das Brahma Purana erzählt von Somasharma, der für einen ausgestoßenen König opferte und dafür verwandelt wurde. Im Narada Purana wird der gelehrte Somadatta hochmütig und hört nicht mehr auf seinen Lehrer.",
+        "stories_and_traits": "Er wird riesig und furchterregend gezeichnet, mit Hörnern und dem Haarknoten eines Brahmanen. Oft hängt er kopfüber in Bäumen. Wird er zufrieden gestellt, soll er Wünsche erfüllen und Reichtum schenken. Der Dichter Mayurabhatta soll einen vertrieben haben, indem er seine Verse durch die Nase sprach, und danach das Gedicht Surya Sataka geschrieben haben.",
+        "today": "In Tempeln in Kerala, Karnataka und Maharashtra stehen Figuren von Brahmarakshasas an den Außenwänden, und man zündet ihnen Öllampen an. Als Erlösung wird erzählt, dass der Weise Vidyaranya in Sringeri einen Brahmarakshasa zum Hüter eines Heiligtums machte.",
+        "think_about_it": "Warum ist Wissen ohne Demut und Anstand gefährlich?"
+      },
+      "en": {
+        "summary": "In Hinduism a brahmarakshasa is the ghost of a Brahmin, a scholar and priest, who did wrong. After death he becomes a kind of rakshasa.",
+        "origin_and_history": "According to the old law book Manusmriti, a Brahmin who practises black magic or steals from other Brahmins, for example, becomes a brahmarakshasa after death. The Brahma Purana tells of Somasharma, who made a sacrifice for an outcast king and was transformed for it. In the Narada Purana the learned Somadatta grows arrogant and stops listening to his teacher.",
+        "stories_and_traits": "He is drawn as huge and fearsome, with horns and a Brahmin's topknot. He often hangs upside down in trees. If pleased, he is said to grant wishes and give wealth. The poet Mayurabhatta is said to have driven one off by speaking his verses through his nose, and then to have written the poem Surya Sataka.",
+        "today": "In temples in Kerala, Karnataka and Maharashtra, figures of brahmarakshasas stand on outer walls, and oil lamps are lit for them. As a way to freedom, it is told that the sage Vidyaranya in Sringeri made a brahmarakshasa the guardian of a shrine.",
+        "think_about_it": "Why is knowledge without humility and decency dangerous?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Brahmarakshasa"
+    ],
+    "korrekturen": "Begegnung geändert von duel auf riddle: gehört zum Glauben einer heute gelebten Religion, kein heiliges Wesen. Entwurf: »wacht über alte Bäume und Ruinen« nur teilweise belegt (Bäume ja, Ruinen nicht; Tempelwächter-Rolle ja). »Mit Stolz gestorben« passt zur Somadatta-Geschichte, aber die Entstehung nennt das Gesetzbuch anders (Unrecht). Fleischfressen und Zähne-Beschreibungen aus der Quelle bewusst weggelassen. Nur eine Quelle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wie wird ein Brahmarakshasa oft gezeigt?",
+          "en": "How is a brahmarakshasa often shown?"
+        },
+        "antworten": {
+          "de": [
+            "Kopfüber in einem Baum hängend",
+            "Auf einem Elefanten reitend",
+            "Im Fluss schwimmend"
+          ],
+          "en": [
+            "Hanging upside down in a tree",
+            "Riding an elephant",
+            "Swimming in a river"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Welche Aufgabe gab der Weise Vidyaranya einem Brahmarakshasa in Sringeri?",
+          "en": "What task did the sage Vidyaranya give a brahmarakshasa in Sringeri?"
+        },
+        "antworten": {
+          "de": [
+            "Er sollte ein Heiligtum bewachen",
+            "Er sollte Schüler unterrichten",
+            "Er sollte Wasser tragen"
+          ],
+          "en": [
+            "He was to guard a shrine",
+            "He was to teach pupils",
+            "He was to carry water"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Der Baum am Tempelweg bekommt jeden Abend eine Öllampe, und niemand lacht darüber.",
+      "en": "The tree by the temple path gets an oil lamp every evening, and nobody laughs about it."
+    },
+    "gruss": {
+      "de": "Ich wusste einmal alles. Nur das Wichtigste habe ich vergessen. Weißt du es?",
+      "en": "I once knew everything. Only the most important thing I forgot. Do you know it?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ein Mann zeigt auf ein Bild und sagt: »Ich habe keine Geschwister, aber der Vater dieses Mannes ist der Sohn meines Vaters.« Wen zeigt er?",
+        "en": "A man points to a picture and says: \"I have no brothers or sisters, but that man's father is my father's son.\" Who is in the picture?"
+      },
+      "antworten": {
+        "de": [
+          "Seinen Sohn",
+          "Sich selbst",
+          "Seinen Vater"
+        ],
+        "en": [
+          "His son",
+          "Himself",
+          "His father"
+        ]
+      },
+      "geloest": {
+        "de": "Richtig, seinen Sohn. Das Wissen ist bei dir in guten Händen.",
+        "en": "Correct, his son. Knowledge is in good hands with you."
+      },
+      "falsch": {
+        "de": "Falsch. Denk noch einmal nach: Wer ist der Sohn seines Vaters, wenn er keine Geschwister hat?",
+        "en": "Wrong. Think again: who is his father's son if he has no siblings?"
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "nue": {
+    "name": {
+      "de": "Nue",
+      "en": "Nue"
+    },
+    "hintergrund": {
+      "de": "Japanisches Mischwesen: Affenkopf, Tigerglieder, Marderhundkörper, Schlange als Schwanz. Sein Ruf machte den Kaiser krank.",
+      "en": "Japanese chimera: monkey head, tiger limbs, raccoon-dog body, snake tail. Its cry made the emperor ill."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Das Nue ist ein Yokai, also ein Fabelwesen aus der japanischen Volkskunde. Es besteht aus Teilen mehrerer Tiere und wird nachts gefürchtet.",
+        "origin_and_history": "Die Schriftzeichen von »Nue« bedeuten ungefähr »Nacht« und »Vogel«. Zuerst war damit wohl ein echter Vogel mit unheimlichem Ruf gemeint, vermutlich eine Drosselart. Die Geschichte stammt vermutlich aus der späten Heian-Zeit, bekannt wurde sie im Heike Monogatari. Welcher Kaiser gemeint ist, sagen die Quellen unterschiedlich.",
+        "stories_and_traits": "Im Heike Monogatari hat das Nue einen Affenkopf, Tigerglieder, einen Körper wie ein Marderhund und eine Schlange als Schwanz. Es kann seine Gestalt ändern, oft zu einer schwarzen fliegenden Wolke. Als es den Kaiser Nijo krank machte, schoss Minamoto no Yorimasa es mit einem Pfeil ab. Sein Gefolgsmann Ino Hayata erledigte es, und der Kaiser wurde gesund.",
+        "today": "Jeden Januar feiert die Stadt Izunokuni in Shizuoka das Fest Nue-harai Matsuri. Das Nue erscheint auch im Wappen des Hafens von Osaka. In mehreren Orten, zum Beispiel in Kyoto, erinnern Grabhügel und Schreine an die Legende.",
+        "think_about_it": "Warum wirkt ein Wesen aus lauter verschiedenen Tieren oft unheimlicher als ein einzelnes Tier?"
+      },
+      "en": {
+        "summary": "The nue is a yokai, a creature of Japanese folklore. It is made of parts of several animals and feared at night.",
+        "origin_and_history": "The characters of \"nue\" mean roughly \"night\" and \"bird\". At first the word probably meant a real bird with an eerie cry, probably a kind of thrush. The story seems to date from the late Heian period and became famous through the Heike Monogatari. Sources disagree about which emperor is meant.",
+        "stories_and_traits": "In the Heike Monogatari the nue has a monkey's head, tiger's limbs, a body like a raccoon dog and a snake for a tail. It can change shape, often into a flying black cloud. When it made Emperor Nijo ill, Minamoto no Yorimasa shot it down with an arrow. His retainer Ino Hayata finished it off, and the emperor recovered.",
+        "today": "Every January the town of Izunokuni in Shizuoka holds the Nue-harai Matsuri festival. The nue also appears in the emblem of the Port of Osaka. In several places, for example in Kyoto, burial mounds and shrines recall the legend.",
+        "think_about_it": "Why does a creature made of many different animals often seem eerier than a single animal?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Nue"
+    ],
+    "korrekturen": "Entwurf im Kern richtig. Präzisiert: Das Tier mit dem Schlangenschwanz ist im Heike Monogatari belegt, andere Texte nennen andere Körperteile. Die Deutung »nue-artig = unbestimmt« und das Symbol politischer Unruhe stehen nicht in der gelesenen Quelle und wurden weggelassen. Welcher Kaiser, ist in den Quellen uneinheitlich. Nur eine Quelle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wer schoss das Nue mit einem Pfeil ab?",
+          "en": "Who shot the nue down with an arrow?"
+        },
+        "antworten": {
+          "de": [
+            "Minamoto no Yorimasa",
+            "Ino Hayata",
+            "Kaiser Nijo"
+          ],
+          "en": [
+            "Minamoto no Yorimasa",
+            "Ino Hayata",
+            "Emperor Nijo"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "In welcher Gestalt zeigt sich das Nue oft?",
+          "en": "In what form does the nue often appear?"
+        },
+        "antworten": {
+          "de": [
+            "Als schwarze fliegende Wolke",
+            "Als weißer Nebel",
+            "Als roter Vogel"
+          ],
+          "en": [
+            "As a black flying cloud",
+            "As white mist",
+            "As a red bird"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Nachts über dem Palast soll ein unheimlicher Schrei zu hören sein, und der Kaiser liegt krank im Bett.",
+      "en": "At night over the palace an eerie cry is said to be heard, and the emperor lies ill in bed."
+    },
+    "gruss": {
+      "de": "Hiiii! Wer sagt, dass ich ein Affe, ein Tiger oder eine Schlange bin?",
+      "en": "Hiiii! Who says I am a monkey, a tiger or a snake?"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "haetae": {
+    "name": {
+      "de": "Haetae",
+      "en": "Haetae"
+    },
+    "hintergrund": {
+      "de": "Löwenartiges Fabeltier Koreas, das Recht von Unrecht unterscheidet und vor Feuer schützt. Statuen stehen am Palast Gyeongbokgung.",
+      "en": "Lion-like fabled beast of Korea that tells right from wrong and guards against fire. Statues stand at Gyeongbokgung Palace."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Das Haetae (해태) ist ein Fabeltier aus Korea. Es steht für Gerechtigkeit und soll vor Feuer schützen.",
+        "origin_and_history": "Das Haetae stammt aus China, wo es Xiezhi heißt. Es wird schon seit der Han-Zeit erwähnt. In Korea wurde es besonders in der Joseon-Zeit wichtig. Alte koreanische Berichte setzen es in die Grenzgebiete der Mandschurei.",
+        "stories_and_traits": "Es hat einen muskulösen Löwenkörper mit scharfen Schuppen, eine Glocke am Hals und ein Horn auf der Stirn. Man erzählt, es erkenne Recht und Unrecht und rammt Beamte, die sich bestechen lassen. Man glaubte auch, dass es Gebäude vor Feuer schützt.",
+        "today": "Haetae-Statuen findet man am Palast Gyeongbokgung in Seoul. Das Maskottchen der Stadt Seoul, Haechi, ist ein gezeichnetes Haetae. Manchmal nennt man das Tier auch »Einhorn-Löwe«.",
+        "think_about_it": "Woran würdest du erkennen, ob eine Entscheidung gerecht ist?"
+      },
+      "en": {
+        "summary": "The haetae (해태) is a fabled beast from Korea. It stands for justice and is said to protect against fire.",
+        "origin_and_history": "The haetae comes from China, where it is called xiezhi. It has been mentioned since the Han period. In Korea it became especially important in the Joseon period. Old Korean accounts place it in the frontier areas of Manchuria.",
+        "stories_and_traits": "It has a muscular lion's body with sharp scales, a bell on its neck and a horn on its forehead. It is said to sense right from wrong and to ram officials who take bribes. People also believed it protects buildings from fire.",
+        "today": "Haetae statues stand at Gyeongbokgung Palace in Seoul. Seoul's city mascot, Haechi, is a cartoon haetae. The animal is sometimes called the \"unicorn-lion\".",
+        "think_about_it": "How would you tell whether a decision is fair?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Haetae"
+    ],
+    "korrekturen": "Entwurf im Kern richtig. Ergänzt: chinesischer Ursprung (Xiezhi), Horn, Glocke und Schuppen. Der Feuerschutz ist als Glaube der Joseon-Zeit belegt. Die Verbindung zu Gyeongbokgung (Skulpturen als Feuerschutz) bestätigt die Quelle. Nur eine Quelle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wovor soll das Haetae schützen?",
+          "en": "What is the haetae said to protect against?"
+        },
+        "antworten": {
+          "de": [
+            "Vor Feuer",
+            "Vor Hochwasser",
+            "Vor Dieben"
+          ],
+          "en": [
+            "Fire",
+            "Floods",
+            "Thieves"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wie heißt das Maskottchen von Seoul?",
+          "en": "What is the name of Seoul's mascot?"
+        },
+        "antworten": {
+          "de": [
+            "Haechi",
+            "Hanok",
+            "Hangul"
+          ],
+          "en": [
+            "Haechi",
+            "Hanok",
+            "Hangul"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Am Palasttor stehen zwei steinerne Löwen, die angeblich jeden prüfen, ob er ehrlich ist.",
+      "en": "At the palace gate stand two stone lions that are said to check whether everyone is honest."
+    },
+    "gruss": {
+      "de": "Ich rieche Rauch und Unrecht. Aber du siehst ehrlich aus. Komm näher.",
+      "en": "I smell smoke and injustice. But you look honest. Come closer."
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "glocke",
+      "bitte": {
+        "de": "Meine Glocke am Hals ist verstummt. Hast du eine Glocke für mich?",
+        "en": "The bell on my neck has gone silent. Have you got a bell for me?"
+      },
+      "dank": {
+        "de": "Wie schön sie klingt! Danke, ehrlicher Freund.",
+        "en": "How beautifully it rings! Thank you, honest friend."
+      }
+    },
+    "gespraech": null
+  },
+  "the-backrooms": {
+    "name": {
+      "de": "The Backrooms",
+      "en": "The Backrooms"
+    },
+    "hintergrund": {
+      "de": "Unendliche leere gelbe Räume, in die man aus Versehen »hineinfällt«. Eine Internet-Gruselgeschichte von 2019.",
+      "en": "Endless empty yellow rooms that people accidentally \"fall\" into. An internet horror story from 2019."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Backrooms sind eine Gruselgeschichte aus dem Internet: ein endloser Komplex aus leeren, gelblichen Räumen. Sie sind kein altes Volksmärchen, sondern erst seit 2019 bekannt.",
+        "origin_and_history": "Am 12. Mai 2019 bat ein anonymer Nutzer im Forum 4chan darum, Bilder zu posten, die sich »falsch« anfühlen. Dabei tauchte ein Foto eines leeren Raums mit gelbem Teppich auf. Es wurde 2002 beim Umbau eines Möbelgeschäfts in Oshkosh in Wisconsin aufgenommen, das fand man erst 2024 heraus. Andere Nutzer erfanden die Geschichte dazu.",
+        "stories_and_traits": "Man gelangt in die Backrooms, wenn man an der falschen Stelle aus der Wirklichkeit »herausfällt«, was man »noclip« nennt. Dort summen Neonlichter, der Teppich ist feucht, und die Räume hören nie auf. Fans haben später »Ebenen« und feindliche »Wesen« hinzugedacht.",
+        "today": "Die Backrooms gelten als bekanntes Beispiel für »Liminal Spaces«: vertraute Orte, die seltsam leer wirken. 2022 lud der damals 16-jährige Kane Parsons einen Kurzfilm auf YouTube, daraus wurde eine Web-Serie. Auch Spiele und ein Kinofilm von 2026 gehören dazu.",
+        "think_about_it": "Warum wirken leere Orte, die man sonst voller Menschen kennt, so unheimlich?"
+      },
+      "en": {
+        "summary": "The Backrooms are an internet horror story: an endless complex of empty, yellowish rooms. They are not an old folktale; they have been known only since 2019.",
+        "origin_and_history": "On 12 May 2019 an anonymous user on the forum 4chan asked people to post pictures that feel \"off\". One showed an empty room with yellow carpet. It was taken in 2002 during the renovation of a furniture store in Oshkosh, Wisconsin, which was only discovered in 2024. Other users invented the story around it.",
+        "stories_and_traits": "You get into the Backrooms by slipping out of reality in the wrong place, which is called \"noclip\". There, fluorescent lights hum, the carpet is damp and the rooms never end. Fans later added \"levels\" and hostile \"entities\".",
+        "today": "The Backrooms are a well-known example of \"liminal spaces\": familiar places that look strangely empty. In 2022 Kane Parsons, then 16, uploaded a short film to YouTube, which grew into a web series. Games and a 2026 feature film belong to it too.",
+        "think_about_it": "Why do empty places that you usually know full of people feel so eerie?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/The_Backrooms"
+    ],
+    "korrekturen": "Entwurf: »Internet 2019« stimmt (12. Mai 2019, 4chan). Ergänzt: Foto stammt aus Oshkosh, Wisconsin, 2002. »Liminal-space-Angst« als Deutung ist nicht belegt, nur dass sie ein Beispiel der Liminal-Spaces-Ästhetik sind. Die Seite wurde bis Zeichen 100000 gelesen. Kein Volksmärchen, daher klar als Internet-Fiktion beschrieben.",
+    "fsk": 12,
+    "fsk_grund": "Unheimliche Horrorstimmung mit feindlichen Wesen, aber ohne Gewaltdetails.",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wo wurde das ursprüngliche Foto aufgenommen?",
+          "en": "Where was the original photo taken?"
+        },
+        "antworten": {
+          "de": [
+            "In einem Möbelgeschäft in Oshkosh, Wisconsin",
+            "In einem Bürohochhaus in Tokio",
+            "In einem Einkaufszentrum in Texas"
+          ],
+          "en": [
+            "In a furniture store in Oshkosh, Wisconsin",
+            "In an office tower in Tokyo",
+            "In a shopping mall in Texas"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wie alt war Kane Parsons, als er seinen Backrooms-Kurzfilm hochlud?",
+          "en": "How old was Kane Parsons when he uploaded his Backrooms short film?"
+        },
+        "antworten": {
+          "de": [
+            "16",
+            "25",
+            "12"
+          ],
+          "en": [
+            "16",
+            "25",
+            "12"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Wer im alten Bürogebäude zu lange den gelben Gang entlangläuft, kommt angeblich nicht dort an, wo er hinwollte.",
+      "en": "They say anyone who walks too long down the yellow corridor of the old office building does not arrive where they meant to go."
+    },
+    "gruss": {
+      "de": "Bzzzz … Willkommen. Du bist falsch abgebogen. Hier gibt es keinen Ausgang.",
+      "en": "Bzzzz … Welcome. You took a wrong turn. There is no exit here."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "angel-treasure": {
+    "name": {
+      "de": "Angel Treasure",
+      "en": "Angel Treasure"
+    },
+    "hintergrund": {
+      "de": "Ausgedachtes, niedliches Märchenwesen ohne Vorbild in Sagen und Volksglauben.",
+      "en": "Made-up, cute fairytale creature with no model in legends or folk belief."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Angel Treasure ist ein ausgedachtes Wesen. Es ist niedlich und verspielt und passt in ein Märchen.",
+        "origin_and_history": "Dieses Wesen gehört zu keinem Mythos und keiner Volkskultur. Es wurde frei erfunden, für dieses Spiel.",
+        "stories_and_traits": "Es gibt keine überlieferten Geschichten über Angel Treasure. Man stellt es sich als niedliches, verspieltes Märchenwesen vor. Alles Weitere darfst du dir selbst ausmalen.",
+        "today": "Es zeigt, wie man ein eigenes Märchenwesen erfinden kann, so wie Menschen es zu allen Zeiten getan haben.",
+        "think_about_it": "Welches Märchenwesen würdest du dir selbst ausdenken, und was könnte es?"
+      },
+      "en": {
+        "summary": "Angel Treasure is an invented creature. It is cute and playful and fits into a fairy tale.",
+        "origin_and_history": "This creature belongs to no myth and no folk culture. It was freely invented for this game.",
+        "stories_and_traits": "There are no handed-down stories about Angel Treasure. It is imagined as a cute, playful fairytale creature. You can picture the rest yourself.",
+        "today": "It shows how to invent your own fairytale creature, just as people have done in every age.",
+        "think_about_it": "Which fairytale creature would you invent, and what might it be able to do?"
+      }
+    },
+    "quellen": [],
+    "korrekturen": "Keine Quelle, da frei erfundenes Wesen (Eintrag aus eigener Liste des Autors). Entwurf: »mythisch« weggelassen, es gibt keine Mythologie dahinter. Nichts hinzuerfunden.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Woher stammt Angel Treasure?",
+          "en": "Where does Angel Treasure come from?"
+        },
+        "antworten": {
+          "de": [
+            "Es wurde frei für das Spiel erfunden",
+            "Aus altem deutschen Volksglauben",
+            "Aus einer japanischen Sage"
+          ],
+          "en": [
+            "It was freely invented for the game",
+            "From old German folk belief",
+            "From a Japanese legend"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wie wird Angel Treasure beschrieben?",
+          "en": "How is Angel Treasure described?"
+        },
+        "antworten": {
+          "de": [
+            "Niedlich und verspielt",
+            "Riesig und furchterregend",
+            "Unsichtbar und stumm"
+          ],
+          "en": [
+            "Cute and playful",
+            "Huge and frightening",
+            "Invisible and silent"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Im Burghof soll nachts etwas glitzern, das winzig und freundlich ist und kichert, wenn man ihm folgt.",
+      "en": "In the castle courtyard something is said to glitter at night, tiny and friendly, giggling if you follow it."
+    },
+    "gruss": {
+      "de": "Hihi! Du siehst nett aus. Hast du etwas Schönes für mich?",
+      "en": "Hehe! You look nice. Have you got something lovely for me?"
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "blume",
+      "bitte": {
+        "de": "Ich möchte meinen Schatz verzieren. Hast du eine Blume für mich?",
+        "en": "I would like to decorate my treasure. Have you got a flower for me?"
+      },
+      "dank": {
+        "de": "Wie hübsch! Danke, danke, danke! Dafür glitzere ich nur für dich.",
+        "en": "How pretty! Thank you, thank you, thank you! For this I will sparkle just for you."
+      }
+    },
+    "gespraech": null
+  },
+  "doppelganger": {
+    "name": {
+      "de": "Doppelgänger",
+      "en": "Doppelgänger"
+    },
+    "hintergrund": {
+      "de": "Der Doppelgänger ist ein unheimlicher Zwilling eines lebenden Menschen und gilt oft als schlechtes Vorzeichen.",
+      "en": "A doppelgänger is the uncanny double of a living person and is often seen as a bad omen."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Ein Doppelgänger ist das unheimliche Ebenbild eines lebenden Menschen. Das deutsche Wort bedeutet etwa »Doppelt-Geher«.",
+        "origin_and_history": "Der Dichter Jean Paul benutzte das Wort 1796 in seinem Roman »Siebenkäs« und erklärte es als »Leute, die sich selber sehen«. Schon 1787 verzeichnete ein englisches Wörterbuch das Wort »fetch« für die Erscheinung eines lebenden Menschen. Durch ein Buch von Catherine Crowe wurde das deutsche Wort 1848 in England bekannt.",
+        "stories_and_traits": "Der Doppelgänger gilt meist als Unglücksbote; manche Sagen sagen, wer sein Ebenbild sieht, müsse bald sterben. In Norwegen kennt man den »vardøger«, einen Geist, der Handlungen eines Menschen vorwegnimmt, in Finnland den »etiäinen«. Goethe schrieb, er habe sich selbst auf einer Straße entgegenreiten sehen und diesen Anblick als beruhigend erlebt.",
+        "today": "Die Medizin kennt das Erlebnis »Heautoskopie«, bei dem man den eigenen Körper aus der Ferne sieht; es kann zum Beispiel bei Epilepsie vorkommen. In Romanen, Filmen und Spielen sind Doppelgänger beliebt. Im Alltag nennt man auch ein sehr ähnliches Aussehen so.",
+        "think_about_it": "Was würdest du deinem Doppelgänger sagen, wenn du ihm begegnen würdest?"
+      },
+      "en": {
+        "summary": "A doppelgänger is the uncanny double of a living person. The German word means roughly \"double-walker\".",
+        "origin_and_history": "The writer Jean Paul used the word in 1796 in his novel \"Siebenkäs\" and explained it as \"people who see themselves\". As early as 1787 an English dictionary recorded the word \"fetch\" for the apparition of a living person. A book by Catherine Crowe made the German word known in England in 1848.",
+        "stories_and_traits": "The doppelgänger is mostly seen as a bringer of bad luck; some tales say that whoever sees their double will soon die. In Norway people know the \"vardøger\", a ghostly double that acts out a person's actions in advance, and in Finland the \"etiäinen\". Goethe wrote that he once saw himself riding towards him on a road and found the sight calming.",
+        "today": "Medicine knows an experience called \"heautoscopy\", in which a person sees their own body at a distance; it can occur in epilepsy, for example. Doubles are popular in novels, films and games. In everyday speech the word also means a look-alike.",
+        "think_about_it": "What would you say to your double if you met one?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Doppelg%C3%A4nger"
+    ],
+    "korrekturen": "Entwurf im Kern richtig. Präzisiert: Jean Paul schrieb zuerst »Doppeltgänger« (1796, Siebenkäs). Die Seite wurde bis Zeichen 100000 gelesen. Das »spiegelnde Monster« ist Spielerfindung, nicht belegt. »Deutsche Romantik« als Herkunft ist nur grob; das Motiv ist älter und in vielen Kulturen bekannt (vardøger, etiäinen, fetch). Nur eine Quelle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wer benutzte das Wort Doppelgänger 1796 im Roman »Siebenkäs«?",
+          "en": "Who used the word doppelgänger in 1796 in the novel \"Siebenkäs\"?"
+        },
+        "antworten": {
+          "de": [
+            "Jean Paul",
+            "Goethe",
+            "Mary Shelley"
+          ],
+          "en": [
+            "Jean Paul",
+            "Goethe",
+            "Mary Shelley"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wie heißt in der Medizin das Erlebnis, den eigenen Körper aus der Ferne zu sehen?",
+          "en": "What is the medical name for seeing your own body at a distance?"
+        },
+        "antworten": {
+          "de": [
+            "Heautoskopie",
+            "Hypnose",
+            "Schlafwandeln"
+          ],
+          "en": [
+            "Heautoscopy",
+            "Hypnosis",
+            "Sleepwalking"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Mein Nachbar schwört, er habe mich gestern auf dem Markt gesehen, dabei war ich den ganzen Tag zu Hause.",
+      "en": "My neighbour swears he saw me at the market yesterday, though I was at home all day."
+    },
+    "gruss": {
+      "de": "Na, so was. Du siehst mir erstaunlich ähnlich. Oder bin ich dir ähnlich?",
+      "en": "Well, well. You look remarkably like me. Or do I look like you?"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "dragonborn": {
+    "name": {
+      "de": "Dragonborn",
+      "en": "Dragonborn"
+    },
+    "hintergrund": {
+      "de": "Drachenähnliche Menschen aus Fantasy-Spielen, stolz auf ihre Drachenahnen und ihren Clan.",
+      "en": "Dragon-like folk from fantasy games, proud of their dragon ancestors and their clan."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Dragonborn sind aufrecht gehende, drachenähnliche Wesen aus Fantasy-Spielen. Sie gehören zu keinem alten Volksglauben.",
+        "origin_and_history": "Sie sind eine moderne Erfindung des Spiels Dungeons & Dragons. Zuerst erschienen sie 2006 in einem Zusatzband, 2008 wurden sie in der 4. Edition ein Hauptvolk der Spieler. Vorbild sind die Draconier aus der Spielwelt Dragonlance, die dort aber immer böse waren.",
+        "stories_and_traits": "In der 5. Edition sind sie groß, tragen feine Schuppen, haben keine Flügel und keinen Schwanz. Jedes Dragonborn wählt eine Drachenart als Ahnen, und davon hängt sein Atem ab, zum Beispiel ein Feuerkegel bei Rot. Der Clan ist ihnen wichtiger als fast alles, sogar die Götter. Sie streben nach Können und hassen es zu scheitern.",
+        "today": "Dragonborn sind eine beliebte Wahl für Spielfiguren. Das Wort wird in anderen Spielen auch anders benutzt.",
+        "think_about_it": "Wenn du einen Drachen als Vorfahren wählen könntest, welche Kraft würdest du nehmen und warum?"
+      },
+      "en": {
+        "summary": "Dragonborn are upright, dragon-like people from fantasy games. They belong to no old folk belief.",
+        "origin_and_history": "They are a modern invention of the game Dungeons & Dragons. They first appeared in 2006 in a supplement and in 2008 became a main player race in 4th Edition. They are modelled on the draconians of the Dragonlance setting, who were always evil there.",
+        "stories_and_traits": "In 5th Edition they are tall with fine scales, and have no wings or tail. Each dragonborn chooses a type of dragon as ancestor, and their breath depends on it, for example a cone of fire for red. The clan matters more to them than almost anything, even the gods. They strive for skill and hate to fail.",
+        "today": "Dragonborn are a popular choice for player characters. The word is also used differently in other games.",
+        "think_about_it": "If you could choose a dragon as an ancestor, which power would you take and why?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Dragonborn_(Dungeons_%26_Dragons)",
+      "https://www.dndbeyond.com/species/16-dragonborn"
+    ],
+    "korrekturen": "Entwurf: »Dragonborn« in Skyrim (Titel des Helden) konnte ich in den gelesenen Quellen nicht belegen, daher nur allgemein erwähnt. Erstes Erscheinen: 2006 (Races of the Dragon, D&D 3.5), Hauptvolk ab 2008 (4. Edition); Vorbild Draconier aus Dragonlance. Werte und Atem aus der D&D-Beyond-Seite (Legacy-Inhalt). Gegenstand der Begegnung bleibt by_alignment_roll.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wovon hängt der Atem eines Dragonborn ab?",
+          "en": "What does a dragonborn's breath depend on?"
+        },
+        "antworten": {
+          "de": [
+            "Von der gewählten Drachenart seiner Ahnen",
+            "Von seinem Alter",
+            "Von seinem Clan"
+          ],
+          "en": [
+            "On the dragon type chosen as ancestor",
+            "On its age",
+            "On its clan"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was ist einem Dragonborn laut Beschreibung wichtiger als fast alles?",
+          "en": "What is more important to a dragonborn than almost anything?"
+        },
+        "antworten": {
+          "de": [
+            "Der Clan",
+            "Das Gold",
+            "Der Kampf"
+          ],
+          "en": [
+            "The clan",
+            "Gold",
+            "Fighting"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Auf dem Burghof trainiert ein Riese mit Schuppen, der jeden Morgen seinen Clan beim Namen ruft.",
+      "en": "On the castle courtyard a scaly giant trains and calls his clan by name every morning."
+    },
+    "gruss": {
+      "de": "Ehre dem, der mir begegnet. Mein Clan sieht zu, also zeig, was du kannst.",
+      "en": "Honour to whoever meets me. My clan is watching, so show what you can do."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Was gehört dir, wird aber von anderen öfter benutzt als von dir?",
+        "en": "What belongs to you, but is used by others more than by you?"
+      },
+      "antworten": {
+        "de": [
+          "Dein Name",
+          "Dein Mantel",
+          "Dein Schatten"
+        ],
+        "en": [
+          "Your name",
+          "Your coat",
+          "Your shadow"
+        ]
+      },
+      "geloest": {
+        "de": "Gut gedacht! Dein Name. Du machst deinem Clan Ehre.",
+        "en": "Well thought! Your name. You do honour to your clan."
+      },
+      "falsch": {
+        "de": "Nein. Ein Dragonborn gibt nicht auf. Denk noch einmal nach, später.",
+        "en": "No. A dragonborn does not give up. Think again later."
+      }
+    },
+    "hilfe": {
+      "gegenstand": "honig",
+      "bitte": {
+        "de": "Mein Atem hat mir den Hals ganz rau gemacht. Hast du etwas Honig für mich?",
+        "en": "My breath has made my throat quite rough. Have you got some honey for me?"
+      },
+      "dank": {
+        "de": "Das tut gut. Mein Clan wird von deiner Freundlichkeit hören.",
+        "en": "That feels good. My clan will hear of your kindness."
+      }
+    },
+    "gespraech": null
+  },
+  "edimmu": {
+    "name": {
+      "de": "Edimmu",
+      "en": "Edimmu"
+    },
+    "hintergrund": {
+      "de": "Totengeist des alten Mesopotamien, der unruhig wird, wenn Bestattung oder Totenopfer fehlen.",
+      "en": "Ghost of the dead from ancient Mesopotamia, restless when burial or offerings are missing."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Edimmu (auch Ekimmu) ist ein Totengeist aus dem alten Mesopotamien, dem heutigen Irak. Er gilt als gefährlich für die Lebenden.",
+        "origin_and_history": "Der Edimmu gehörte zu den Utukku, den Geistern und Dämonen der Religionen von Sumer, Akkad, Assyrien und Babylonien. Er war nach dem Glauben der Geist eines Menschen, der nicht richtig bestattet worden war.",
+        "stories_and_traits": "Man glaubte, dass solche Geister Rache an den Lebenden nehmen. Sie sollten Krankheiten bringen und besonders Schlafende und Junge schwächen, ähnlich wie ein unsichtbarer Wind. Manchmal ließen sie sich mit einem Totenmahl oder einem Trankopfer besänftigen.",
+        "today": "Heute taucht der Name vor allem in Fantasy-Spielen und Büchern auf, oft als Monster. Die alte Religion wird nicht mehr gelebt.",
+        "think_about_it": "Warum war es den Menschen damals so wichtig, ihre Toten richtig zu bestatten?"
+      },
+      "en": {
+        "summary": "The edimmu (also ekimmu) is a ghost from ancient Mesopotamia, today's Iraq. It was seen as dangerous to the living.",
+        "origin_and_history": "The edimmu belonged to the utukku, the spirits and demons of the religions of Sumer, Akkad, Assyria and Babylonia. According to the belief, it was the ghost of a person who had not been buried properly.",
+        "stories_and_traits": "People believed such ghosts take revenge on the living. They were said to bring disease and to weaken sleepers and the young in particular, like an invisible wind. Sometimes they could be calmed with a funeral meal or a drink offering.",
+        "today": "Today the name turns up mostly in fantasy games and books, often as a monster. The old religion is no longer practised.",
+        "think_about_it": "Why was it so important to people back then to bury their dead properly?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Edimmu"
+    ],
+    "korrekturen": "Entwurf: die sumerischen/akkadischen Wortformen (gidim, etemmu) und »Priester mit Amuletten« stehen nicht in der gelesenen Quelle und wurden weggelassen. Die worldhistory.org-Seite war nicht abrufbar (403). Die Wikipedia-Seite ist als belegbedürftig markiert, daher nur eine dünne Quelle. Besessenheit wegen gebrochener Tabus bewusst weggelassen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wer wurde nach dem Glauben zu einem Edimmu?",
+          "en": "According to belief, who became an edimmu?"
+        },
+        "antworten": {
+          "de": [
+            "Wer nicht richtig bestattet wurde",
+            "Wer ein sehr langes Leben hatte",
+            "Wer in einem Tempel diente"
+          ],
+          "en": [
+            "Someone who was not buried properly",
+            "Someone who lived a very long life",
+            "Someone who served in a temple"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Womit ließ sich ein Edimmu manchmal besänftigen?",
+          "en": "What could sometimes calm an edimmu?"
+        },
+        "antworten": {
+          "de": [
+            "Mit einem Totenmahl oder Trankopfer",
+            "Mit Gesang und Tanz",
+            "Mit Gold und Edelsteinen"
+          ],
+          "en": [
+            "With a funeral meal or drink offering",
+            "With song and dance",
+            "With gold and jewels"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "In der Ruine am Fluss, wo niemand begraben wurde, flüstert nachts ein kalter Wind Namen.",
+      "en": "In the ruin by the river, where nobody was buried, a cold wind whispers names at night."
+    },
+    "gruss": {
+      "de": "Niemand hat mir Wasser gebracht. Niemand hat meinen Namen gesagt.",
+      "en": "Nobody brought me water. Nobody said my name."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "house-elf": {
+    "name": {
+      "de": "Hauself",
+      "en": "House-elf"
+    },
+    "hintergrund": {
+      "de": "Kleiner magischer Diener aus Harry Potter, frei durch ein Kleidungsstück. Erfunden von J. K. Rowling nach dem Vorbild des Brownies.",
+      "en": "Small magical servant from Harry Potter, freed by a piece of clothing. Invented by J. K. Rowling, modelled on the brownie."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Hauselfen sind kleine, magische Diener aus den Harry-Potter-Büchern. Sie erledigen Hausarbeit für Zauberer.",
+        "origin_and_history": "Sie sind eine Erfindung der Autorin J. K. Rowling. Als Vorbild gilt der Brownie, ein Hausgeist aus Schottland, England und Irland. Auch er hilft nachts im Haus, bekommt Milch oder Brei, und ein Geschenk aus Kleidung beendet seinen Dienst für immer.",
+        "stories_and_traits": "Hauselfen sind kurz und dünn, tragen oft alte Kissenbezüge oder Handtücher und gehorchen ihren Herren. Sie sind gebunden und werden nicht bezahlt. Ein Meister befreit sie, indem er ihnen ein Kleidungsstück gibt. Sie können apparieren. Hermine gründet die Gruppe S.P.E.W., die sich für ihre Rechte einsetzt.",
+        "today": "Fachleute loben, dass die Bücher Fragen über Unfreiheit und gerechte Arbeit stellen. Manche Kritiker meinen, es sei schwer zu akzeptieren, dass die Elfen auf fremde Hilfe angewiesen sind, um frei zu werden.",
+        "think_about_it": "Ist ein Helfer, der nicht Nein sagen darf, wirklich ein Helfer? Was hältst du von Hermines Gruppe?"
+      },
+      "en": {
+        "summary": "House-elves are small magical servants from the Harry Potter books. They do housework for wizards.",
+        "origin_and_history": "They are an invention of the author J. K. Rowling. The model is the brownie, a house spirit from Scotland, England and Ireland. It also helps in the house at night, gets milk or porridge, and a gift of clothing ends its service for good.",
+        "stories_and_traits": "House-elves are short and thin, often wear old pillowcases or towels, and obey their masters. They are bound and are not paid. A master frees them by giving them a piece of clothing. They can apparate. Hermione founds the group S.P.E.W. to campaign for their rights.",
+        "today": "Scholars praise how the books raise questions about unfreedom and fair work. Some critics find it hard to accept that the elves depend on others to become free.",
+        "think_about_it": "Is a helper who cannot say no really a helper? What do you think of Hermione's group?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/House-elf",
+      "https://en.wikipedia.org/wiki/Brownie_(folklore)"
+    ],
+    "korrekturen": "Entwurf: Dobby als bekanntester Hauself und Details zu Zauberkraft habe ich in den gelesenen Quellen nicht belegt und weggelassen (die harrypotter.com-Seite wurde nicht gelesen). Brownie-Vorbild: Wikipedia nennt die Ähnlichkeit; dass Rowling den Brownie bewusst als Vorbild nahm, steht dort nicht, daher als »gilt als« formuliert. Achtung für Begegnung: Kleidung als Hilfe-Geschenk vermieden, da sie den Hauself befreit.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wie wird ein Hauself frei?",
+          "en": "How is a house-elf freed?"
+        },
+        "antworten": {
+          "de": [
+            "Der Meister gibt ihm ein Kleidungsstück",
+            "Er bekommt Geld",
+            "Er spricht einen Zauberspruch"
+          ],
+          "en": [
+            "The master gives it a piece of clothing",
+            "It is given money",
+            "It speaks a spell"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wie heißt Hermines Gruppe für die Rechte der Hauselfen?",
+          "en": "What is the name of Hermione's group for the rights of house-elves?"
+        },
+        "antworten": {
+          "de": [
+            "S.P.E.W.",
+            "Dumbledores Armee",
+            "Orden des Phönix"
+          ],
+          "en": [
+            "S.P.E.W.",
+            "Dumbledore's Army",
+            "Order of the Phoenix"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "In der Burgküche ist morgens immer schon abgewaschen, und niemand hat jemanden dabei gesehen.",
+      "en": "In the castle kitchen the washing-up is always done by morning, and nobody has seen who does it."
+    },
+    "gruss": {
+      "de": "Oh! Ein Gast! Der Hauself hat noch viel zu tun, aber er hört zu.",
+      "en": "Oh! A guest! The house-elf has much to do, but he is listening."
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "brei",
+      "bitte": {
+        "de": "Die Herrschaften sind hungrig, und der Brei ist verbrannt. Hast du eine Schüssel Brei für mich?",
+        "en": "The family is hungry and the porridge has burnt. Have you got a bowl of porridge for me?"
+      },
+      "dank": {
+        "de": "Oh, danke! Das rettet das Frühstück. Ein guter Gast ist selten.",
+        "en": "Oh, thank you! That saves breakfast. A good guest is rare."
+      }
+    },
+    "gespraech": null
+  },
+  "imp": {
+    "name": {
+      "de": "Imp",
+      "en": "Imp"
+    },
+    "hintergrund": {
+      "de": "Kleiner frecher Teufel oder Begleiter von Hexen. Das Wort bedeutete einmal einen jungen Trieb oder ein Kind.",
+      "en": "Small cheeky devil or familiar of witches. The word once meant a young shoot or a child."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Ein Imp ist ein kleines, freches, teufelsähnliches Wesen aus dem europäischen Volksglauben.",
+        "origin_and_history": "Das altenglische Wort »impa« bedeutete einen jungen Trieb zum Pfropfen und später ein Kind. Seit dem 16. Jahrhundert sagte man »Imp des Teufels«, und im 17. Jahrhundert meinte das Wort einen kleinen Dämon, der einer Hexe diente.",
+        "stories_and_traits": "Imps sind eher Schelme als große Bösewichte, klein und lebhaft. Ihre Streiche waren oft harmlos, konnten aber auch Schaden anrichten, etwa wenn sie Reisende in die Irre führten. Man glaubte, dass Zeichen oder Schutzzauber sie aus Häusern fernhalten. Die Legende vom Lincoln Imp erzählt, ein Engel habe einen Imp in der Kathedrale von Lincoln zu Stein verwandelt.",
+        "today": "»Impish« heißt heute »schelmisch«. In Büchern, Filmen und Spielen kommen Imps vor, und in Kirchen und Gebäuden sind sie manchmal als versteckte Figuren zu finden. Der Lincoln Imp ist das Wahrzeichen der Stadt Lincoln.",
+        "think_about_it": "Wann hört ein Streich auf, lustig zu sein?"
+      },
+      "en": {
+        "summary": "An imp is a small, cheeky, devil-like being from European folk belief.",
+        "origin_and_history": "The Old English word \"impa\" meant a young shoot used for grafting and later a child. From the 16th century people said \"imp of the devil\", and in the 17th century the word meant a small demon serving a witch.",
+        "stories_and_traits": "Imps are rascals rather than great villains, small and lively. Their pranks were often harmless but could also do harm, for example when they led travellers astray. People believed that signs or wards keep them out of houses. The legend of the Lincoln Imp says an angel turned an imp to stone in Lincoln Cathedral.",
+        "today": "\"Impish\" today means mischievous. Imps appear in books, films and games, and in churches and buildings they are sometimes found as hidden carved figures. The Lincoln Imp is the symbol of the city of Lincoln.",
+        "think_about_it": "When does a prank stop being funny?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Imp"
+    ],
+    "korrekturen": "Entwurf im Kern richtig. Ergänzt: Etymologie (Trieb zum Pfropfen), Lincoln-Imp-Legende (14. Jahrhundert). Dass germanische Imps nicht unbedingt böse waren, steht in der Quelle. Begegnung bleibt duel: Der Imp ist ein Volksglaubens-Schelm, keine Figur einer Glaubenslehre. Die Quelle wikiwand.com wurde nicht gelesen, stattdessen Wikipedia direkt.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was bedeutete das altenglische Wort »impa«?",
+          "en": "What did the Old English word \"impa\" mean?"
+        },
+        "antworten": {
+          "de": [
+            "Junger Trieb zum Pfropfen",
+            "Kleiner Stein",
+            "Nachtvogel"
+          ],
+          "en": [
+            "A young shoot for grafting",
+            "A small stone",
+            "Night bird"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "In welcher Kathedrale soll ein Engel einen Imp zu Stein verwandelt haben?",
+          "en": "In which cathedral did an angel supposedly turn an imp to stone?"
+        },
+        "antworten": {
+          "de": [
+            "In Lincoln",
+            "In Canterbury",
+            "In York"
+          ],
+          "en": [
+            "In Lincoln",
+            "In Canterbury",
+            "In York"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Seit die Hexe im Dorf wohnt, verschwinden Löffel, und es kichert aus dem Kamin.",
+      "en": "Since the witch moved into the village, spoons keep vanishing, and there is giggling from the chimney."
+    },
+    "gruss": {
+      "de": "Hihihi! Ich war's nicht. Ich war's nie. Fang mich doch!",
+      "en": "Heehee! It wasn't me. It never was. Catch me if you can!"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "lich": {
+    "name": {
+      "de": "Lich",
+      "en": "Lich"
+    },
+    "hintergrund": {
+      "de": "Untoter Zauberer, der den Tod überlistet, indem er seine Seele in einem Gegenstand versteckt.",
+      "en": "Undead sorcerer who cheats death by hiding his soul in an object."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Ein Lich ist ein untoter Zauberer aus Fantasy-Geschichten und Spielen. Er hat mit Magie den Tod überlistet.",
+        "origin_and_history": "Das altenglische Wort »lic« bedeutet einfach »Leichnam«. In frühen Fantasy-Geschichten wie Clark Ashton Smiths »The Empire of the Necromancers« (1932) wurde es für Leichen benutzt. Als besonderes Monster stammt der Lich aus dem Zusatzband »Greyhawk« von 1976 zu Dungeons & Dragons, geschrieben von Gary Gygax und Rob Kuntz.",
+        "stories_and_traits": "Ein Lich bewahrt Teile seiner Seele in einem magischen Gegenstand auf, oft Phylakterium genannt. Zerstört man nur den Körper, bleibt die Seele erhalten. Erst wenn alle diese Gegenstände zerstört sind, stirbt er endgültig. Ähnlich funktionieren die Horkruxe in Harry Potter.",
+        "today": "Liches sind berühmte Bösewichte in Rollenspielen und Computerspielen. Mit alter Überlieferung hat das nichts zu tun, es ist eine Erfindung des 20. Jahrhunderts.",
+        "think_about_it": "Wenn du ewig leben könntest, aber zu einem hohen Preis, welcher Preis wäre dir zu hoch?"
+      },
+      "en": {
+        "summary": "A lich is an undead sorcerer from fantasy stories and games. He has used magic to cheat death.",
+        "origin_and_history": "The Old English word \"lic\" simply means \"corpse\". In early fantasy stories such as Clark Ashton Smith's \"The Empire of the Necromancers\" (1932) it was used for corpses. As a monster of its own, the lich comes from the 1976 supplement \"Greyhawk\" for Dungeons & Dragons, written by Gary Gygax and Rob Kuntz.",
+        "stories_and_traits": "A lich keeps parts of his soul in a magical object, often called a phylactery. If only the body is destroyed, the soul remains. Only when all these objects are destroyed does he die for good. Horcruxes in Harry Potter work in a similar way.",
+        "today": "Liches are famous villains in role-playing and computer games. They have nothing to do with old folk tradition; they are an invention of the 20th century.",
+        "think_about_it": "If you could live forever at a high price, what price would be too high?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Lich"
+    ],
+    "korrekturen": "Entwurf im Kern richtig. Präzisiert: Das Monster Lich kommt aus D&D (Greyhawk, 1976, Gygax/Kuntz); das Wort selbst bedeutet altenglisch »Leichnam«. Der Entwurfssatz »Pulp-Autoren des frühen 20. Jahrhunderts« durch die belegte Quelle (Clark Ashton Smith 1932) ersetzt; Robert E. Howards Zauberer sind nur Vorläufer. Nur eine Quelle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was bedeutet das altenglische Wort »lic«?",
+          "en": "What does the Old English word \"lic\" mean?"
+        },
+        "antworten": {
+          "de": [
+            "Leichnam",
+            "Zauberer",
+            "Geist"
+          ],
+          "en": [
+            "Corpse",
+            "Sorcerer",
+            "Ghost"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wie heißt der Gegenstand, in dem ein Lich oft Teile seiner Seele aufbewahrt?",
+          "en": "What is the object called in which a lich often keeps parts of his soul?"
+        },
+        "antworten": {
+          "de": [
+            "Phylakterium",
+            "Grimoire",
+            "Amulett"
+          ],
+          "en": [
+            "Phylactery",
+            "Grimoire",
+            "Amulet"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Im Turm brennt seit Jahrhunderten Licht, aber der Zauberer, der dort wohnt, soll längst gestorben sein.",
+      "en": "A light has burned in the tower for centuries, but the sorcerer who lives there is said to have died long ago."
+    },
+    "gruss": {
+      "de": "Der Tod? Den habe ich vor langer Zeit verschoben. Was willst du, Sterblicher?",
+      "en": "Death? I postponed it a long time ago. What do you want, mortal?"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "mephisto": {
+    "name": {
+      "de": "Mephistopheles",
+      "en": "Mephistopheles"
+    },
+    "hintergrund": {
+      "de": "Witziger Teufel der Faust-Sage, der um Fausts Seele handelt. Erstmals 1587 gedruckt, durch Goethe weltberühmt.",
+      "en": "Witty devil of the Faust legend who bargains for Faust's soul. First printed in 1587, made world-famous by Goethe."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Mephistopheles ist der Teufel, der in der Faust-Sage einen Handel mit dem Gelehrten Faust abschließt.",
+        "origin_and_history": "Zum ersten Mal erscheint er im anonymen Volksbuch »Historia von D. Johann Fausten« von 1587, dort als Teufel in der Verkleidung eines grauen Mönchs. Der Dichter Christopher Marlowe machte ihn auf der Bühne zu einem nachdenklichen gefallenen Engel. Goethe machte den Namen weltberühmt. Woher der Name kommt, ist unklar.",
+        "stories_and_traits": "Er ist ein Verhandler und Trickser, der Wissen und Dienste im Tausch gegen eine Seele anbietet. Bei Goethe ist er kühl, witzig und ironisch und beschreibt sich als Geist, der stets verneint. Er kann seine Gestalt wechseln und wirkt charmant, was ihn umso gefährlicher macht.",
+        "today": "Mephistopheles kommt in Opern, Musik, Romanen und Comics vor. Goethes »Faust« ist bis heute Schullektüre. Die Figur ist keine alte Volkssage allein, sondern vor allem ein Werk der Literatur.",
+        "think_about_it": "Was würdest du niemals eintauschen, egal was dir dafür geboten wird?"
+      },
+      "en": {
+        "summary": "Mephistopheles is the devil who makes a bargain with the scholar Faust in the Faust legend.",
+        "origin_and_history": "He first appears in the anonymous chapbook \"Historia von D. Johann Fausten\" of 1587, there as a devil disguised as a grey friar. The writer Christopher Marlowe made him a thoughtful fallen angel on stage. Goethe made the name world-famous. Where the name comes from is unclear.",
+        "stories_and_traits": "He is a negotiator and trickster who offers knowledge and service in return for a soul. In Goethe he is cool, witty and ironic and describes himself as the spirit that always denies. He can change shape and seems charming, which makes him all the more dangerous.",
+        "today": "Mephistopheles appears in operas, music, novels and comics. Goethe's \"Faust\" is still read in schools. The figure is not just an old folk tale but above all a work of literature.",
+        "think_about_it": "What would you never trade, whatever was offered?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Mephistopheles"
+    ],
+    "korrekturen": "Begegnung geändert von duel auf riddle: Mephistopheles ist der Teufel, eine Figur aus dem Glaubenskreis einer heute gelebten Religion, kein heiliges Wesen. Entwurf im Kern richtig. Ergänzt: Verkleidung als grauer Mönch im Volksbuch (1587); Marlowes Version als gefallener Engel; Namensherkunft ungeklärt (verderbte griechische Wortbildung vermutet). »Geist, der stets verneint« ist Goethes Formulierung, sinngemäß aus der Quelle (»Spirit of Nothing«) übernommen. Nur eine Quelle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "In welchem Jahr erschien das Volksbuch, in dem Mephistopheles zum ersten Mal vorkommt?",
+          "en": "In which year was the chapbook printed in which Mephistopheles first appears?"
+        },
+        "antworten": {
+          "de": [
+            "1587",
+            "1687",
+            "1487"
+          ],
+          "en": [
+            "1587",
+            "1687",
+            "1487"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "In welcher Verkleidung erscheint er im Volksbuch?",
+          "en": "In what disguise does he appear in the chapbook?"
+        },
+        "antworten": {
+          "de": [
+            "Als grauer Mönch",
+            "Als schwarzer Hund",
+            "Als Hofnarr"
+          ],
+          "en": [
+            "As a grey friar",
+            "As a black dog",
+            "As a court jester"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Im Gelehrtenzimmer brennt noch Licht, und ein höflicher Fremder im grauen Mantel soll dem Gelehrten gerade etwas anbieten.",
+      "en": "A light is still burning in the scholar's room, and a polite stranger in a grey cloak is said to be offering the scholar something right now."
+    },
+    "gruss": {
+      "de": "Guten Abend. Ich biete nur an, was du dir längst wünschst. Und du? Wie schlau bist du?",
+      "en": "Good evening. I only offer what you have long wished for. And you? How clever are you?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Du siehst mich nie, doch ich bin immer vor dir. Was bin ich?",
+        "en": "You never see me, yet I am always ahead of you. What am I?"
+      },
+      "antworten": {
+        "de": [
+          "Die Zukunft",
+          "Die Luft",
+          "Der Wind"
+        ],
+        "en": [
+          "The future",
+          "The air",
+          "The wind"
+        ]
+      },
+      "geloest": {
+        "de": "Scharf erkannt! Die Zukunft, die verkaufe ich am liebsten.",
+        "en": "Sharply seen! The future, that is what I like to sell best."
+      },
+      "falsch": {
+        "de": "Falsch. Aber keine Sorge, wer irrt, hat noch alles vor sich.",
+        "en": "Wrong. But do not worry, whoever errs still has everything ahead."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "quinametzin": {
+    "name": {
+      "de": "Quinametzin",
+      "en": "Quinametzin"
+    },
+    "hintergrund": {
+      "de": "Riesen eines früheren Weltzeitalters in der aztekischen Überlieferung, denen man große Bauwerke zuschreibt.",
+      "en": "Giants of an earlier world age in Aztec tradition, credited with great buildings."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Quinametzin sind Riesen aus der aztekischen Mythologie. Sie lebten in einem früheren Zeitalter der Welt.",
+        "origin_and_history": "Nach dem Glauben der Azteken gab es mehrere Weltzeitalter, die »Sonnen« genannt werden. Die Riesen lebten in der »Sonne des Regens«, die vor unserer Zeit lag. Der Wikipedia-Artikel stützt sich nur auf ein einziges Buch von 1981.",
+        "stories_and_traits": "Man schreibt ihnen große Bauwerke zu: die Pyramide von Cholula, die der Riese Xelhua gebaut haben soll, und die Stadt Teotihuacan. Tenoch soll Tenochtitlan gegründet haben. Die Götter bestraften die Riesen, weil sie sie nicht verehrten, und schickten große Katastrophen, durch die das Zeitalter endete.",
+        "today": "Außerhalb Mexikos sind die Quinametzin wenig bekannt. Sie zeigen, wie Menschen sich die Herkunft sehr alter, riesiger Bauwerke erklärten.",
+        "think_about_it": "Warum denken Menschen manchmal, dass Riesen sehr große alte Gebäude gebaut haben?"
+      },
+      "en": {
+        "summary": "The Quinametzin are giants from Aztec mythology. They lived in an earlier age of the world.",
+        "origin_and_history": "According to Aztec belief there were several world ages, called \"Suns\". The giants lived in the \"Sun of Rain\", which came before our time. The Wikipedia article rests on a single book from 1981.",
+        "stories_and_traits": "They are credited with great buildings: the Pyramid of Cholula, said to have been built by the giant Xelhua, and the city of Teotihuacan. Tenoch is said to have founded Tenochtitlan. The gods punished the giants for not honouring them and sent great disasters that ended the age.",
+        "today": "Outside Mexico the Quinametzin are little known. They show how people explained the origin of very old, huge buildings.",
+        "think_about_it": "Why do people sometimes think that giants built very large old buildings?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Quinametzin"
+    ],
+    "korrekturen": "Entwurf: Fossilien als Anlass der Geschichten ist in der gelesenen Quelle nicht belegt und wurde weggelassen. Ergänzt: Zeitalter »Sonne des Regens«, Xelhua/Cholula, Tenoch/Tenochtitlan. Die Wikipedia-Seite ist ein Stummel, nennt nur ein Buch (El Mundo Mágico de los Dioses del Anáhuac, 1981); überlieferte Berichte aus der Kolonialzeit konnte ich nicht prüfen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Welche Pyramide soll der Riese Xelhua gebaut haben?",
+          "en": "Which pyramid is the giant Xelhua said to have built?"
+        },
+        "antworten": {
+          "de": [
+            "Die Pyramide von Cholula",
+            "Die Pyramide von Chichén Itzá",
+            "Den Templo Mayor"
+          ],
+          "en": [
+            "The Pyramid of Cholula",
+            "The Pyramid of Chichen Itza",
+            "The Templo Mayor"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Warum bestraften die Götter die Riesen?",
+          "en": "Why did the gods punish the giants?"
+        },
+        "antworten": {
+          "de": [
+            "Weil sie die Götter nicht verehrten",
+            "Weil sie zu klein waren",
+            "Weil sie Gold gestohlen hatten"
+          ],
+          "en": [
+            "Because they did not honour the gods",
+            "Because they were too small",
+            "Because they had stolen gold"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Die alten Steine von Cholula sollen so groß sein, dass sie kein Mensch heben könnte, nur die Riesen der Vorzeit.",
+      "en": "The old stones of Cholula are said to be so big that no human could lift them, only the giants of ancient times."
+    },
+    "gruss": {
+      "de": "Hmm-hm. Wer ist dieser Kleine? Ich bin älter als eure Städte.",
+      "en": "Hmm-hm. Who is this little one? I am older than your cities."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich bin nicht lebendig, aber ich wachse. Ich habe keine Lunge, aber ich brauche Luft. Wasser tötet mich. Was bin ich?",
+        "en": "I am not alive, but I grow. I have no lungs, but I need air. Water kills me. What am I?"
+      },
+      "antworten": {
+        "de": [
+          "Feuer",
+          "Eine Pflanze",
+          "Ein Stein"
+        ],
+        "en": [
+          "Fire",
+          "A plant",
+          "A stone"
+        ]
+      },
+      "geloest": {
+        "de": "Hmm-hm, richtig. Feuer. Klug für so einen Kleinen.",
+        "en": "Hmm-hm, correct. Fire. Clever for such a small one."
+      },
+      "falsch": {
+        "de": "Hmm-hm, falsch. Denk an etwas, das man auch auf dem Gipfel einer Pyramide anzündet.",
+        "en": "Hmm-hm, wrong. Think of something you can light even at the top of a pyramid."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "ramanga": {
+    "name": {
+      "de": "Ramanga",
+      "en": "Ramanga"
+    },
+    "hintergrund": {
+      "de": "Beschrieben als Diener von Adligen der Betsileo in Madagaskar, der Nagelschnipsel und Blut schluckte. Der Vampirname kam später.",
+      "en": "Described as an attendant of Betsileo nobles in Madagascar who swallowed nail clippings and blood. The vampire label came later."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Ramanga wird als Diener von Adligen bei den Betsileo im Hochland von Madagaskar beschrieben. Heute nennt man ihn oft einen »Vampir«, doch es ist ein Mensch mit einer besonderen Aufgabe.",
+        "origin_and_history": "Der Bericht stammt aus älteren Schriften von Außenstehenden, vor allem von dem Forscher James Frazer um 1900. Der Name soll »blaues Blut« bedeuten. Das Wort »Vampir« haben später Sammler von Vampirgeschichten darauf gesetzt.",
+        "stories_and_traits": "Dem Bericht nach sammelte der Ramanga die Nagelschnipsel eines Adligen und schluckte sie, ebenso Blut, das beim Verletzen eines Adligen floss. So sollte niemand diese Dinge für Schadenszauber nutzen können. Das Ganze war also ein Schutz und ein Dienst für den Adligen.",
+        "today": "Heute kommt der Ramanga vor allem in Listen von Vampirwesen vor. Eine neue Bestätigung des Brauchs konnte ich nicht finden.",
+        "think_about_it": "Ist »Vampir« ein fairer Name für einen Menschen, der eine schützende Aufgabe erfüllt?"
+      },
+      "en": {
+        "summary": "The ramanga is described as an attendant of nobles among the Betsileo in the highlands of Madagascar. Today it is often called a \"vampire\", but it was a person with a special duty.",
+        "origin_and_history": "The account comes from older writings by outsiders, above all the scholar James Frazer around 1900. The name is said to mean \"blue blood\". The word \"vampire\" was added later by collectors of vampire stories.",
+        "stories_and_traits": "According to the account, the ramanga collected a noble's nail clippings and swallowed them, as well as blood spilled when a noble was hurt. This way nobody could use these things for harmful magic. It was a protection and a service to the noble.",
+        "today": "Today the ramanga appears mainly in lists of vampire beings. I could not find a modern confirmation of the custom.",
+        "think_about_it": "Is \"vampire\" a fair name for a person doing a protective duty?"
+      }
+    },
+    "quellen": [],
+    "korrekturen": "Quellen: Die in der Eingabe genannte bestiary.us-Seite war nicht abrufbar (403); Wikipedia hat keine Ramanga-Seite (404). Der Inhalt stützt sich nur auf Ergebnisse einer Websuche (Zusammenfassung von Frazers »The Golden Bough« und eines Vampir-Lexikon-Eintrags); die Golden-Bough-Seite selbst war nicht abrufbar (401). Daher quellen: [] und Aussagen vorsichtig als »dem Bericht nach« formuliert. »Blaues Blut« als Wortbedeutung nur aus der Suche. Die Eingabe-FSK 12 wegen Blut/Nagelschnipseln halte ich nicht für nötig, da die Darstellung sachlich und ohne Gewalt ist.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Welche Aufgabe hatte der Ramanga laut dem Bericht?",
+          "en": "What was the ramanga's duty according to the account?"
+        },
+        "antworten": {
+          "de": [
+            "Nagelschnipsel und Blut eines Adligen zu schlucken",
+            "Das Haus zu bewachen",
+            "Vorräte zu sammeln"
+          ],
+          "en": [
+            "To swallow a noble's nail clippings and blood",
+            "To guard the house",
+            "To collect supplies"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wovor sollte der Brauch schützen?",
+          "en": "What was the custom meant to protect against?"
+        },
+        "antworten": {
+          "de": [
+            "Vor Schadenszauber",
+            "Vor Hunger",
+            "Vor Krankheit"
+          ],
+          "en": [
+            "Harmful magic",
+            "Hunger",
+            "Illness"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Beim Fürsten steht immer jemand leise im Raum, und nach dem Haareschneiden bleibt nichts zurück.",
+      "en": "At the chief's house someone always stands quietly in the room, and after a haircut nothing is left behind."
+    },
+    "gruss": {
+      "de": "Ich diene dem Blut. Ich spreche leise, denn ich weiß viel.",
+      "en": "I serve the blood. I speak softly, for I know much."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Was kann man brechen, ohne es anzufassen?",
+        "en": "What can you break without touching it?"
+      },
+      "antworten": {
+        "de": [
+          "Ein Versprechen",
+          "Ein Glas",
+          "Einen Stein"
+        ],
+        "en": [
+          "A promise",
+          "A glass",
+          "A stone"
+        ]
+      },
+      "geloest": {
+        "de": "Richtig. Ein Versprechen. Das hält bei mir.",
+        "en": "Correct. A promise. Mine are kept."
+      },
+      "falsch": {
+        "de": "Falsch. Denk an etwas, das man gibt und nicht halten muss.",
+        "en": "Wrong. Think of something you give and need not hold."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  }
+}

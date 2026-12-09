@@ -1,0 +1,167 @@
+{
+ "breite": 48,
+ "hoehe": 34,
+ "raster": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTT.TTTTTTTT.TTTTTTTTTT..TTTTTT.TTTTTTTTTTTTTTT",
+  "TT...............................YYYTTTTTTTTYYYT",
+  "TT...........RR..................YYY########YYYT",
+  "TT..%%%%%..O.RR..................YYY........YYYT",
+  "TT..%...........#################YYY........YYYT",
+  "TTx.%.O...T.....#XXsssssssssssssX#.....s......#T",
+  "TT..T...........#ss############ss#..O..s......#T",
+  "TT......x.%.%.O.#ss#XssssssssX#ss#.....s......#T",
+  "TTT...,.T.%....O#ss#ssssssssss#ss#..O..s......#T",
+  "T.....,...%.....#ss#ssssssssss#ss#.O...s......#T",
+  "TTx..%,%..%.O...#ss#ssssssssss#ss#.....s......#T",
+  "TTRR.%,..T......#ss#ssssssssss#ss#.xx..s...x..#T",
+  "TTRR..,.........#ss#####ss#####ss#...O.s......#T",
+  "TT....,......RR.#ssssssssssssssss#.....s......#T",
+  "T.....,..x...RR.#ssssssssssssssss#.....s..O.YYYT",
+  "TT....,.....T...ssssssssssssssssss.....sO...YYYT",
+  "T,,,,,,,,,,,,,,,,sssssssssssssssssssssssssssYYYT",
+  "TTT...T..,......ssssssssssssssssss.....s....YYYT",
+  "T.....T..,.T....#ssssssssssssssss#.....s......#T",
+  "TT..RRT..,.%%%.T#sssssswwwsssssss#.....s......#T",
+  "TT..RR...,x.....#sssssswwwsssssss#.....sO...x.#T",
+  "TT.......,TT....#ssssssssssssssss#.....s......#T",
+  "TT.......,xTT...#ssssssssssssssss#.....s......#T",
+  "TT.%%.%.T,......#Xsssssssssssssss#.x...s......#T",
+  "TT.%RR...,..TT..#ssssssssssssssss#.....s......#T",
+  "TT.%RR...T......#ssssssssssssssss#.....s......#T",
+  "TT.%.....%%%%%..#XsssssssssssssXXYYY........YYYT",
+  "TT...O...%T.T..x#################YYYO.......YYYT",
+  "TT.......x.......................YYY........YYYT",
+  "TT...............................YYY########YYYT",
+  "TT.........T..x................................T",
+  "TTTTT...TTTTTTTTTTTTTT..TT.T..TTTTTTTTTTTTT..T.T",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "gebiete": {
+  "ruins": [
+   1,
+   1,
+   15,
+   32
+  ],
+  "halls": [
+   16,
+   1,
+   32,
+   32
+  ],
+  "towers": [
+   33,
+   1,
+   46,
+   32
+  ]
+ },
+ "objekte": [
+  {
+   "art": "brunnen",
+   "x": 23,
+   "y": 20
+  },
+  {
+   "art": "fass",
+   "x": 17,
+   "y": 6
+  },
+  {
+   "art": "kiste",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "art": "kiste",
+   "x": 32,
+   "y": 6
+  },
+  {
+   "art": "kiste",
+   "x": 17,
+   "y": 27
+  },
+  {
+   "art": "kiste",
+   "x": 31,
+   "y": 27
+  },
+  {
+   "art": "fass",
+   "x": 32,
+   "y": 27
+  },
+  {
+   "art": "fass",
+   "x": 17,
+   "y": 24
+  },
+  {
+   "art": "statue",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "art": "statue",
+   "x": 29,
+   "y": 8
+  },
+  {
+   "art": "turm",
+   "x": 33,
+   "y": 2
+  },
+  {
+   "art": "turm",
+   "x": 44,
+   "y": 2
+  },
+  {
+   "art": "turm",
+   "x": 33,
+   "y": 27
+  },
+  {
+   "art": "turm",
+   "x": 44,
+   "y": 27
+  },
+  {
+   "art": "turm",
+   "x": 44,
+   "y": 15
+  },
+  {
+   "art": "baum",
+   "x": 2,
+   "y": 12
+  },
+  {
+   "art": "baum",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "art": "baum",
+   "x": 4,
+   "y": 25
+  },
+  {
+   "art": "baum",
+   "x": 13,
+   "y": 14
+  },
+  {
+   "art": "baum",
+   "x": 4,
+   "y": 20
+  }
+ ],
+ "start": [
+  2,
+  17
+ ],
+ "bild": "/bestiarium/karten/castle.png"
+}

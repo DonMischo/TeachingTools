@@ -15,7 +15,7 @@ import random
 import sys
 from collections import deque
 
-BODEN = ".:,b*"
+BODEN = ".:,b*sxyu"  # begehbar (s Pflaster, x/y Knochen, u Höhlenboden)
 GROESSE = {"haus": (5, 4, "H"), "hof": (5, 4, "S"), "baum": (2, 2, "R"), "stumpf": (2, 2, "U"), "fels": (2, 2, "F"), "stamm": (3, 1, "L")}
 
 
