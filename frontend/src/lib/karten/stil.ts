@@ -72,13 +72,16 @@ export const GRUPPEN: { id: Gruppe; name: string }[] = [
 export type Darstellung = {
   feld: string;
   art: "kategorie" | "stufen";
-  werte: { wert: string | number; text: string; farbe: string }[];
+  /** `breite`: Strichstärke dieses Werts (nur mit `strassen`) */
+  werte: { wert: string | number; text: string; farbe: string; breite?: number }[];
   /** Punkte: Kreisgröße nach einem Zahlenfeld (Fläche ∝ Wert) */
   groesse?: { feld: string; max: number };
   /** Einheit für die Legende, z. B. »Einw./km²« */
   einheit?: string;
   /** Linien: Strichstärke relativ zur normalen (Kreisstraße dünn, Autobahn 1) */
   breite?: number;
+  /** Linien als Stadtplan-Straßen: weißer Rand, Stärke je Wert, wächst bis in den Stadtzoom, dunkle Namen */
+  strassen?: boolean;
   /** Färbt die Landfläche darunter (Bodennutzung: Ackerland ist der Normalfall, keine eigenen Flächen) */
   grundfarbe?: string;
 };
@@ -116,6 +119,8 @@ export function erlaubteWerte(e: Ebene, filter: Record<string, string[]> | undef
 /** `extra`: Ebenen, die mit der Region angehen (Stadtmodelle) */
 export type Region = { id: string; name: string; bereich: Bereich; ausschnitt: [number, number, number, number]; extra?: string[] };
 
+const stadtplan = (stadt: string) => [`${stadt}-gewaesser`, `${stadt}-strassen`, `${stadt}-sehenswuerdigkeiten`];
+
 /** Ausschnitt als [West, Süd, Ost, Nord]. Der Bereich entscheidet, welche Ebenen passen. */
 export const REGIONEN: Region[] = [
   { id: "deutschland", name: "Deutschland", bereich: "de", ausschnitt: [5.6, 47.2, 15.3, 55.1] },
@@ -127,9 +132,9 @@ export const REGIONEN: Region[] = [
   { id: "nordamerika", name: "Nordamerika", bereich: "welt", ausschnitt: [-170, 7, -50, 75] },
   { id: "suedamerika", name: "Südamerika", bereich: "welt", ausschnitt: [-85, -56, -33, 13] },
   { id: "ozeanien", name: "Australien und Ozeanien", bereich: "welt", ausschnitt: [110, -48, 180, 2] },
-  { id: "berlin", name: "Stadtmodell Berlin", bereich: "welt", ausschnitt: [13.08, 52.33, 13.77, 52.68], extra: ["berlin-zonen", "berlin-bezirke"] },
-  { id: "paris", name: "Stadtmodell Paris", bereich: "welt", ausschnitt: [2.12, 48.71, 2.62, 49.02], extra: ["paris-zonen"] },
-  { id: "newyork", name: "Stadtmodell New York", bereich: "welt", ausschnitt: [-74.26, 40.49, -73.69, 40.92], extra: ["newyork-zonen", "newyork-boroughs"] },
+  { id: "berlin", name: "Stadtmodell Berlin", bereich: "welt", ausschnitt: [13.08, 52.33, 13.77, 52.68], extra: ["berlin-zonen", "berlin-bezirke", ...stadtplan("berlin")] },
+  { id: "paris", name: "Stadtmodell Paris", bereich: "welt", ausschnitt: [2.12, 48.71, 2.62, 49.02], extra: ["paris-zonen", ...stadtplan("paris")] },
+  { id: "newyork", name: "Stadtmodell New York", bereich: "welt", ausschnitt: [-74.26, 40.49, -73.69, 40.92], extra: ["newyork-zonen", "newyork-boroughs", ...stadtplan("newyork")] },
 ];
 export const region = (id: string | null | undefined) => REGIONEN.find((r) => r.id === id) ?? REGIONEN[0];
 
@@ -473,7 +478,21 @@ export function baueStil(katalog: Katalog, auswahl: Auswahl, art: Kartenart, que
           ...(e.bereich === "welt" ? { "symbol-sort-key": ["coalesce", ["get", "rang"], 0] } : {}) },
         paint: schrift("#4a3b2a", "#ffffffaa") });
     }
-    if (e.geometrie === "linie") {
+    if (e.geometrie === "linie" && d.strassen) {
+      // Stärke je Straßenklasse, wächst bis Zoom 16 weiter (Stadtplan)
+      const klasse = ["match", ["get", d.feld], ...d.werte.flatMap((w) => [String(w.wert), w.breite ?? 1]), 1];
+      const staerke = (rand: number): ExpressionSpecification => ["interpolate", ["exponential", 1.5], ["zoom"],
+        9, ["+", ["*", 0.8, klasse], rand], 13, ["+", ["*", 3, klasse], rand], 16, ["+", ["*", 9, klasse], rand]] as unknown as ExpressionSpecification;
+      layers.push(
+        { id: `${e.id}:rand`, type: "line", source: e.id, layout: linie, paint: { "line-color": "#ffffff", "line-width": staerke(1.5) } },
+        { id: `${e.id}:linie`, type: "line", source: e.id, layout: linie, paint: { "line-color": themaFarbe(d), "line-width": staerke(0) } });
+      if (text) {
+        layers.push({ id: `${e.id}:name`, type: "symbol", source: namen(e), minzoom: 12, filter: ["!=", ["get", "name"], ""],
+          layout: { "symbol-placement": "line", "symbol-spacing": 300, "text-field": ["get", "name"], "text-font": SCHRIFT.normal,
+            "text-size": ["interpolate", ["linear"], ["zoom"], 12, 10, 16, 13] },
+          paint: { "text-color": "#333333", "text-halo-color": "#ffffffee", "text-halo-width": 1.4 } });
+      }
+    } else if (e.geometrie === "linie") {
       layers.push({ id: `${e.id}:linie`, type: "line", source: e.id, layout: linie,
         paint: { "line-color": themaFarbe(d), "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.2 * (d.breite ?? 1), 9, 3 * (d.breite ?? 1)] } });
       if (text && e.quiz) {

@@ -1,5 +1,5 @@
 {
-  "stand": "2026-11-23",
+  "stand": "2026-12-09",
   "ebenen": [
     {
       "id": "de-laender",
@@ -2205,6 +2205,139 @@
       "bytes": 60848
     },
     {
+      "id": "berlin-gewaesser",
+      "name": "Berlin: Flüsse und Kanäle",
+      "gruppe": "stadt",
+      "bereich": "welt",
+      "geometrie": "linie",
+      "quiz": true,
+      "quelle": {
+        "name": "© OpenStreetMap-Mitwirkende",
+        "lizenz": "ODbL 1.0",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      "darstellung": {
+        "feld": "art",
+        "art": "kategorie",
+        "breite": 1.4,
+        "werte": [
+          {
+            "wert": "fluss",
+            "text": "Fluss",
+            "farbe": "#4a90c8"
+          },
+          {
+            "wert": "kanal",
+            "text": "Kanal",
+            "farbe": "#7fb3d9"
+          }
+        ]
+      },
+      "anzahl": 75,
+      "bytes": 46225
+    },
+    {
+      "id": "berlin-strassen",
+      "name": "Berlin: Straßen",
+      "gruppe": "stadt",
+      "bereich": "welt",
+      "geometrie": "linie",
+      "quiz": true,
+      "quelle": {
+        "name": "© OpenStreetMap-Mitwirkende",
+        "lizenz": "ODbL 1.0",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      "darstellung": {
+        "feld": "art",
+        "art": "kategorie",
+        "strassen": true,
+        "werte": [
+          {
+            "wert": "autobahn",
+            "text": "Autobahn, Schnellstraße",
+            "farbe": "#e6550d",
+            "breite": 1.6
+          },
+          {
+            "wert": "hauptstrasse",
+            "text": "Hauptstraße",
+            "farbe": "#f0a020",
+            "breite": 1.15
+          },
+          {
+            "wert": "strasse",
+            "text": "Wichtige Straße",
+            "farbe": "#f3d27a",
+            "breite": 0.75
+          }
+        ]
+      },
+      "anzahl": 966,
+      "bytes": 762676
+    },
+    {
+      "id": "berlin-sehenswuerdigkeiten",
+      "name": "Berlin: Sehenswürdigkeiten",
+      "gruppe": "stadt",
+      "bereich": "welt",
+      "geometrie": "punkt",
+      "quiz": true,
+      "quelle": {
+        "name": "TT, kuratiert; Lage © OpenStreetMap-Mitwirkende",
+        "lizenz": "ODbL 1.0",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      "darstellung": {
+        "feld": "art",
+        "art": "kategorie",
+        "werte": [
+          {
+            "wert": "wahrzeichen",
+            "text": "Bauwerk, Wahrzeichen",
+            "farbe": "#b2182b"
+          },
+          {
+            "wert": "politik",
+            "text": "Regierung, Parlament, Rathaus",
+            "farbe": "#2166ac"
+          },
+          {
+            "wert": "kirche",
+            "text": "Kirche, Kathedrale",
+            "farbe": "#8c510a"
+          },
+          {
+            "wert": "museum",
+            "text": "Museum",
+            "farbe": "#762a83"
+          },
+          {
+            "wert": "gedenken",
+            "text": "Gedenkort, Geschichte",
+            "farbe": "#404040"
+          },
+          {
+            "wert": "platz",
+            "text": "Platz, Brücke",
+            "farbe": "#e08214"
+          },
+          {
+            "wert": "park",
+            "text": "Park, Zoo, Stadion",
+            "farbe": "#1b7837"
+          },
+          {
+            "wert": "verkehr",
+            "text": "Bahnhof, Flughafen",
+            "farbe": "#35978f"
+          }
+        ]
+      },
+      "anzahl": 31,
+      "bytes": 5460
+    },
+    {
       "id": "paris-zonen",
       "name": "Stadtmodell Paris: Zentrum, Innenstadt, Rand",
       "gruppe": "stadt",
@@ -2249,6 +2382,139 @@
       },
       "anzahl": 142,
       "bytes": 83124
+    },
+    {
+      "id": "paris-gewaesser",
+      "name": "Paris: Flüsse und Kanäle",
+      "gruppe": "stadt",
+      "bereich": "welt",
+      "geometrie": "linie",
+      "quiz": true,
+      "quelle": {
+        "name": "© OpenStreetMap-Mitwirkende",
+        "lizenz": "ODbL 1.0",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      "darstellung": {
+        "feld": "art",
+        "art": "kategorie",
+        "breite": 1.4,
+        "werte": [
+          {
+            "wert": "fluss",
+            "text": "Fluss",
+            "farbe": "#4a90c8"
+          },
+          {
+            "wert": "kanal",
+            "text": "Kanal",
+            "farbe": "#7fb3d9"
+          }
+        ]
+      },
+      "anzahl": 59,
+      "bytes": 44452
+    },
+    {
+      "id": "paris-strassen",
+      "name": "Paris: Straßen",
+      "gruppe": "stadt",
+      "bereich": "welt",
+      "geometrie": "linie",
+      "quiz": true,
+      "quelle": {
+        "name": "© OpenStreetMap-Mitwirkende",
+        "lizenz": "ODbL 1.0",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      "darstellung": {
+        "feld": "art",
+        "art": "kategorie",
+        "strassen": true,
+        "werte": [
+          {
+            "wert": "autobahn",
+            "text": "Autobahn, Schnellstraße",
+            "farbe": "#e6550d",
+            "breite": 1.6
+          },
+          {
+            "wert": "hauptstrasse",
+            "text": "Hauptstraße",
+            "farbe": "#f0a020",
+            "breite": 1.15
+          },
+          {
+            "wert": "strasse",
+            "text": "Wichtige Straße",
+            "farbe": "#f3d27a",
+            "breite": 0.75
+          }
+        ]
+      },
+      "anzahl": 2378,
+      "bytes": 1240757
+    },
+    {
+      "id": "paris-sehenswuerdigkeiten",
+      "name": "Paris: Sehenswürdigkeiten",
+      "gruppe": "stadt",
+      "bereich": "welt",
+      "geometrie": "punkt",
+      "quiz": true,
+      "quelle": {
+        "name": "TT, kuratiert; Lage © OpenStreetMap-Mitwirkende",
+        "lizenz": "ODbL 1.0",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      "darstellung": {
+        "feld": "art",
+        "art": "kategorie",
+        "werte": [
+          {
+            "wert": "wahrzeichen",
+            "text": "Bauwerk, Wahrzeichen",
+            "farbe": "#b2182b"
+          },
+          {
+            "wert": "politik",
+            "text": "Regierung, Parlament, Rathaus",
+            "farbe": "#2166ac"
+          },
+          {
+            "wert": "kirche",
+            "text": "Kirche, Kathedrale",
+            "farbe": "#8c510a"
+          },
+          {
+            "wert": "museum",
+            "text": "Museum",
+            "farbe": "#762a83"
+          },
+          {
+            "wert": "gedenken",
+            "text": "Gedenkort, Geschichte",
+            "farbe": "#404040"
+          },
+          {
+            "wert": "platz",
+            "text": "Platz, Brücke",
+            "farbe": "#e08214"
+          },
+          {
+            "wert": "park",
+            "text": "Park, Zoo, Stadion",
+            "farbe": "#1b7837"
+          },
+          {
+            "wert": "verkehr",
+            "text": "Bahnhof, Flughafen",
+            "farbe": "#35978f"
+          }
+        ]
+      },
+      "anzahl": 32,
+      "bytes": 5762
     },
     {
       "id": "newyork-zonen",
@@ -2310,6 +2576,139 @@
       },
       "anzahl": 5,
       "bytes": 164566
+    },
+    {
+      "id": "newyork-gewaesser",
+      "name": "New York: Flüsse und Kanäle",
+      "gruppe": "stadt",
+      "bereich": "welt",
+      "geometrie": "linie",
+      "quiz": true,
+      "quelle": {
+        "name": "© OpenStreetMap-Mitwirkende",
+        "lizenz": "ODbL 1.0",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      "darstellung": {
+        "feld": "art",
+        "art": "kategorie",
+        "breite": 1.4,
+        "werte": [
+          {
+            "wert": "fluss",
+            "text": "Fluss",
+            "farbe": "#4a90c8"
+          },
+          {
+            "wert": "kanal",
+            "text": "Kanal",
+            "farbe": "#7fb3d9"
+          }
+        ]
+      },
+      "anzahl": 91,
+      "bytes": 76055
+    },
+    {
+      "id": "newyork-strassen",
+      "name": "New York: Straßen",
+      "gruppe": "stadt",
+      "bereich": "welt",
+      "geometrie": "linie",
+      "quiz": true,
+      "quelle": {
+        "name": "© OpenStreetMap-Mitwirkende",
+        "lizenz": "ODbL 1.0",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      "darstellung": {
+        "feld": "art",
+        "art": "kategorie",
+        "strassen": true,
+        "werte": [
+          {
+            "wert": "autobahn",
+            "text": "Autobahn, Schnellstraße",
+            "farbe": "#e6550d",
+            "breite": 1.6
+          },
+          {
+            "wert": "hauptstrasse",
+            "text": "Hauptstraße",
+            "farbe": "#f0a020",
+            "breite": 1.15
+          },
+          {
+            "wert": "strasse",
+            "text": "Wichtige Straße",
+            "farbe": "#f3d27a",
+            "breite": 0.75
+          }
+        ]
+      },
+      "anzahl": 1531,
+      "bytes": 1291097
+    },
+    {
+      "id": "newyork-sehenswuerdigkeiten",
+      "name": "New York: Sehenswürdigkeiten",
+      "gruppe": "stadt",
+      "bereich": "welt",
+      "geometrie": "punkt",
+      "quiz": true,
+      "quelle": {
+        "name": "TT, kuratiert; Lage © OpenStreetMap-Mitwirkende",
+        "lizenz": "ODbL 1.0",
+        "url": "https://www.openstreetmap.org/copyright"
+      },
+      "darstellung": {
+        "feld": "art",
+        "art": "kategorie",
+        "werte": [
+          {
+            "wert": "wahrzeichen",
+            "text": "Bauwerk, Wahrzeichen",
+            "farbe": "#b2182b"
+          },
+          {
+            "wert": "politik",
+            "text": "Regierung, Parlament, Rathaus",
+            "farbe": "#2166ac"
+          },
+          {
+            "wert": "kirche",
+            "text": "Kirche, Kathedrale",
+            "farbe": "#8c510a"
+          },
+          {
+            "wert": "museum",
+            "text": "Museum",
+            "farbe": "#762a83"
+          },
+          {
+            "wert": "gedenken",
+            "text": "Gedenkort, Geschichte",
+            "farbe": "#404040"
+          },
+          {
+            "wert": "platz",
+            "text": "Platz, Brücke",
+            "farbe": "#e08214"
+          },
+          {
+            "wert": "park",
+            "text": "Park, Zoo, Stadion",
+            "farbe": "#1b7837"
+          },
+          {
+            "wert": "verkehr",
+            "text": "Bahnhof, Flughafen",
+            "farbe": "#35978f"
+          }
+        ]
+      },
+      "anzahl": 30,
+      "bytes": 5597
     },
     {
       "id": "de-energierohstoffe",

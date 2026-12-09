@@ -38,7 +38,8 @@ import { VectorTile } from "@mapbox/vector-tile";
 import { PbfReader } from "pbf";
 // Node lädt die TypeScript-Datei direkt (Typen werden übersprungen): eine Rechnung für Browser und Kacheln
 import { KACHEL_KUERZEL, KACHEL_NETZE, zurueck } from "../src/lib/karten/projektion.ts";
-import { BERLIN, NEW_YORK, PARIS, ZONEN_LEGENDE } from "./karten-daten/staedte.mjs";
+import { BERLIN, GEWAESSER_LEGENDE, NEW_YORK, PARIS, SEHENSWUERDIGKEITEN, SEHENSWUERDIGKEITEN_LEGENDE, STADT_BOX, STRASSEN_ART, STRASSEN_LEGENDE,
+  ZONEN_LEGENDE } from "./karten-daten/staedte.mjs";
 import { INDUSTRIE, INDUSTRIE_LEGENDE, LANDWIRTSCHAFT, LANDWIRTSCHAFT_LEGENDE, RAEUME, RAEUME_LEGENDE } from "./karten-daten/usa.mjs";
 
 
@@ -651,6 +652,57 @@ async function stadtDatei(name, url, befehle = "-simplify 12% keep-shapes") {
   return lies(pfad, befehle);
 }
 
+const QUELLE_OSM = { name: "© OpenStreetMap-Mitwirkende", lizenz: "ODbL 1.0", url: "https://www.openstreetmap.org/copyright" };
+// overpass-api.de sperrt Massenabfragen — zuerst der Spiegel
+const OVERPASS = ["https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass-api.de/api/interpreter"];
+
+/** Overpass-Abfrage, zwischengespeichert in .karten-roh (fehlt die Datei oder --force: neu laden) */
+async function overpass(name, abfrage) {
+  const pfad = join(ROH, name);
+  if (!existsSync(pfad) || force) {
+    let text = "";
+    for (const url of OVERPASS) for (let versuch = 0; versuch < 3 && !text.startsWith("{"); versuch++) {
+      text = await (await fetch(url, { method: "POST", body: new URLSearchParams({ data: abfrage }) })).text();
+    }
+    if (!text.startsWith("{")) throw new Error(`Overpass ${name}: ${text.slice(0, 200)}`);
+    writeFileSync(pfad, text);
+  }
+  return JSON.parse(readFileSync(pfad, "utf8")).elements;
+}
+
+/** Stadtplan: Flüsse/Kanäle und Hauptstraßen aus OSM, kuratierte Sehenswürdigkeiten (karten-daten/staedte.mjs) */
+async function stadtplan(id, stadt) {
+  const [w, s, o, n] = STADT_BOX[id];
+  const box = `${s},${w},${n},${o}`;
+  const wege = await overpass(`osm_${id}.json`, `[out:json][timeout:280];(way["highway"~"^(motorway|trunk|primary|secondary)$"](${box});`
+    + `way["waterway"~"^(river|canal)$"](${box}););out tags geom;`);
+  const linien = async (filter, art) => {
+    const features = wege.filter((e) => e.geometry && filter(e.tags)).map((e) => feature(
+      { type: "LineString", coordinates: e.geometry.map((p) => [p.lon, p.lat]) },
+      { name: e.tags.name ?? e.tags.ref ?? "", art: art(e.tags) }));
+    const aus = await mapshaper.applyCommands(`-i in.json -dissolve fields=name,art -simplify interval=15 keep-shapes -o format=geojson precision=0.00005 out.json`,
+      { "in.json": { type: "FeatureCollection", features } });
+    return JSON.parse(aus["out.json"].toString()).features;
+  };
+  const gewaesser = await linien((t) => t.waterway, (t) => (t.waterway === "canal" ? "kanal" : "fluss"));
+  schreibe(`${id}-gewaesser`, { name: `${stadt}: Flüsse und Kanäle`, gruppe: "stadt", bereich: "welt", geometrie: "linie", quiz: true, quelle: QUELLE_OSM,
+    darstellung: { feld: "art", art: "kategorie", breite: 1.4, werte: GEWAESSER_LEGENDE } },
+    gewaesser.filter((f) => f.properties.name).map((f) => feature(f.geometry, { id: `${id}-${slug(f.properties.name)}`, name: f.properties.name, art: f.properties.art })));
+  const strassen = await linien((t) => t.highway, (t) => STRASSEN_ART[t.highway]);
+  // Kleinere zuerst, Autobahnen zuletzt: sie liegen oben (Zeichenreihenfolge = Reihenfolge in der Datei)
+  const rang = Object.fromEntries(STRASSEN_LEGENDE.map((w, i) => [w.wert, -i]));
+  strassen.sort((a, b) => rang[a.properties.art] - rang[b.properties.art]);
+  schreibe(`${id}-strassen`, { name: `${stadt}: Straßen`, gruppe: "stadt", bereich: "welt", geometrie: "linie", quiz: true, quelle: QUELLE_OSM,
+    darstellung: { feld: "art", art: "kategorie", strassen: true, werte: STRASSEN_LEGENDE } },
+    strassen.map((f, i) => feature(f.geometry, { id: f.properties.name ? `${id}-${slug(f.properties.name)}` : `${id}-str-${i}`,
+      name: f.properties.name, art: f.properties.art })));
+  schreibe(`${id}-sehenswuerdigkeiten`, { name: `${stadt}: Sehenswürdigkeiten`, gruppe: "stadt", bereich: "welt", geometrie: "punkt", quiz: true,
+    quelle: { ...QUELLE_OSM, name: "TT, kuratiert; Lage © OpenStreetMap-Mitwirkende" },
+    darstellung: { feld: "art", art: "kategorie", werte: SEHENSWUERDIGKEITEN_LEGENDE } },
+    SEHENSWUERDIGKEITEN[id].map(([name, original, art, lon, lat]) => feature({ type: "Point", coordinates: [lon, lat] },
+      { id: `${id}-${slug(name)}`, name, ...(original ? { original } : {}), art })));
+}
+
 const zonen = (stadt, name) => ({ name: `Stadtmodell ${stadt}: Zentrum, Innenstadt, Rand`, gruppe: "stadt", bereich: "welt", geometrie: "flaeche",
   quiz: true, darstellung: { feld: "art", art: "kategorie", werte: ZONEN_LEGENDE }, ...(name ? { name } : {}) });
 
@@ -666,6 +718,7 @@ async function stadtmodelle() {
   const bz = await stadtDatei("berlin_bezirke.geojson", "https://tsb-opendata.s3.eu-central-1.amazonaws.com/bezirksgrenzen/bezirksgrenzen.geojson");
   schreibe("berlin-bezirke", { name: "Berlin: Bezirke", gruppe: "stadt", bereich: "welt", geometrie: "flaeche", quiz: true, quelle: QUELLEN_STADT.berlin },
     bz.map((f) => feature(f.geometry, { id: `bez-${f.properties.Gemeinde_schluessel}`, name: f.properties.Gemeinde_name, art: "bezirk" })));
+  await stadtplan("berlin", "Berlin");
 
   // Paris: 20 Arrondissements + Gemeinden der Petite Couronne (92, 93, 94)
   const arr = await stadtDatei("paris_arr.geojson", "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/arrondissements/exports/geojson");
@@ -682,6 +735,7 @@ async function stadtmodelle() {
     ...gemeinden.map((f) => feature(f.geometry, { id: `pa-${f.properties.code}`, name: f.properties.nom,
       ew: f.properties.population, art: PARIS.buerostadt.includes(f.properties.nom) ? "buerostadt" : "rand" })),
   ]);
+  await stadtplan("paris", "Paris");
 
   // New York: Stadtviertel (NTA 2020) mit Zone, Boroughs zusammengefasst
   const nta = await stadtDatei("nyc_nta.geojson", "https://data.cityofnewyork.us/api/geospatial/9nt8-h7nd?method=export&format=GeoJSON");
@@ -698,6 +752,7 @@ async function stadtmodelle() {
   const BORO_DE = { Manhattan: "Manhattan", Brooklyn: "Brooklyn", Queens: "Queens", Bronx: "Bronx", "Staten Island": "Staten Island" };
   schreibe("newyork-boroughs", { name: "New York: Boroughs", gruppe: "stadt", bereich: "welt", geometrie: "flaeche", quiz: true, quelle: QUELLEN_STADT.newyork },
     boroughs.map((f) => feature(f.geometry, { id: `boro-${slug(f.properties.boroname)}`, name: BORO_DE[f.properties.boroname] ?? f.properties.boroname, art: "borough" })));
+  await stadtplan("newyork", "New York");
 }
 
 // ── Rasterkacheln (Mercator, Equal Earth, Robinson, Winkel-Tripel) ─────────────────────────

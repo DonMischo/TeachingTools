@@ -229,7 +229,7 @@ aktivitaeten:
       - Europa genauer - BIP pro Kopf und Bevölkerungsdichte je NUTS-2-Region, EU/Eurozone/EFTA, Kraftwerke, Verkehr
       - USA-Wirtschaft - Landwirtschaft und Viehhaltung je Bundesstaat, Manufacturing Belt und Sun Belt, Industriestandorte (schematisch)
       - Atlas-Signaturen für Kraftwerke, Bergbau, Flug- und Seehäfen, Industrie und Sonderkulturen (Karte und Legende)
-      - Stadtmodelle Berlin, Paris, New York - Zentrum, Innenstadt, Stadtrand aus amtlichen Bezirken
+      - Stadtmodelle Berlin, Paris, New York - Zentrum, Innenstadt, Stadtrand aus amtlichen Bezirken; dazu je Stadt ein Stadtplan mit Straßen (Autobahn, Haupt- und wichtige Straßen, mit Namen), Flüssen und Kanälen (OpenStreetMap) und rund 30 Sehenswürdigkeiten nach Art (Wahrzeichen, Regierung, Kirchen, Museen, Gedenkorte, Plätze, Parks, Bahnhöfe und Flughäfen), alles quizfähig
       - Alle Siedlungen Deutschlands mit Größenklassen-Filter in der Legende, Ortssuche
       - Flaggen der Staaten (flag-icons, MIT) und der Bundesländer (Wikimedia Commons) als quizfähige Ebenen
       - Meeresboden mit Tiefenstufen und Schummerung, Tiefseegräben und Rücken (quizfähig)
