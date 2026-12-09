@@ -36,4 +36,12 @@ describe("Bestiarium-Decks", () => {
     const d = besteDeck(KARTEN.map(k => k.id));
     expect(deckGueltig(d)).toBe(true);
   });
+
+  it("auch kleine Regionen haben volle Gegnerdecks", () => {
+    for (const region of ["mythic_forest", "dark_forest"]) {
+      expect(deckGueltig(gegnerDeck(region, null, true)), region).toBe(true);
+      for (const k of KARTEN.filter(k => k.region === region && (k.begegnung === "duel" || k.begegnung === "legendary_duel")))
+        expect(deckGueltig(gegnerDeck(region, k.id)), k.id).toBe(true);
+    }
+  });
 });

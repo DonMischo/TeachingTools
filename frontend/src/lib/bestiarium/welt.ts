@@ -5,6 +5,8 @@
  */
 import DORF from "./karten/village.json";
 import WALD from "./karten/forest.json";
+import MYTHISCH from "./karten/mythic_forest.json";
+import FINSTER from "./karten/dark_forest.json";
 import { SPIELBARE_REGIONEN, type Karte, type WesenText } from "./daten";
 import type { Stand } from "./stand";
 
@@ -23,6 +25,8 @@ export interface RegionKarte {
 export const KARTEN_DER_REGIONEN: Record<string, RegionKarte> = {
   village: DORF as unknown as RegionKarte,
   forest: WALD as unknown as RegionKarte,
+  mythic_forest: MYTHISCH as unknown as RegionKarte,
+  dark_forest: FINSTER as unknown as RegionKarte,
 };
 
 const BEGEHBAR = new Set([".", ",", "b", "f", ":", "*"]);
@@ -83,11 +87,13 @@ export function zufallAus(text: string): () => number {
 const abstand = (a: Punkt, b: Punkt) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
 
 /** Freie Felder für Figuren: Gras oder Feld, nicht auf Wegen/Brücken, nicht am Start, frei nach unten (Figur steht davor). */
+/** Boden, auf dem Wesen und Gegenstände stehen dürfen (keine Wege und Brücken). */
+const STELLPLATZ = new Set([".", "f", ":", "*"]);
 function plaetze(k: RegionKarte, gebiet?: string): Punkt[] {
   const r: Punkt[] = [];
   for (let y = 1; y < k.hoehe - 1; y++) for (let x = 1; x < k.breite - 1; x++) {
     const z = k.raster[y][x];
-    if (z !== "." && z !== "f") continue;
+    if (!STELLPLATZ.has(z)) continue;
     if (abstand([x, y], k.start) < 3) continue;
     if (gebiet && gebietVon(k, [x, y]) !== gebiet) continue;
     // mindestens zwei begehbare Nachbarn, sonst steht es in einer Sackgasse am Waldrand
@@ -163,13 +169,25 @@ export const DORFLEUTE: Record<string, { id: string; figur: string; p: Punkt; na
     { id: "koehler", figur: "merchant", p: [40, 30], name: { de: "Köhler Jonas", en: "Jonas the charcoal burner" } },
     { id: "hueter", figur: "king", p: [44, 14], name: { de: "Waldhüterin Ylva", en: "Ylva, keeper of the forest" } },
   ],
+  mythic_forest: [
+    { id: "druide", figur: "alchemist", p: [32, 12], name: { de: "Druide Bran", en: "Bran the druid" } },
+    { id: "spielmann", figur: "townsfolk_m", p: [12, 14], name: { de: "Spielmann Fin", en: "Fin the minstrel" } },
+    { id: "kraeuterkundige", figur: "townsfolk_f", p: [7, 20], name: { de: "Kräuterkundige Elin", en: "Elin the herbalist" } },
+    { id: "hueter", figur: "king", p: [34, 20], name: { de: "Hainhüterin Morwen", en: "Morwen, keeper of the groves" } },
+  ],
+  dark_forest: [
+    { id: "jaegerin", figur: "townsfolk_f", p: [13, 9], name: { de: "Jägerin Edda", en: "Edda the hunter" } },
+    { id: "kraeuterweib", figur: "alchemist", p: [14, 22], name: { de: "Kräuterweib Agnes", en: "Agnes the wise woman" } },
+    { id: "koehlerin", figur: "merchant", p: [27, 13], name: { de: "Laternenträger Oskar", en: "Oskar the lantern bearer" } },
+    { id: "hueter", figur: "king", p: [36, 21], name: { de: "Nachtwächter Rurik", en: "Rurik, the night watchman" } },
+  ],
 };
 
 /**
  * Reisen: Wer den Hüter einer Region besiegt, dem öffnen sich ihre Nachbarregionen (Design-Plan »Story«).
  * Der Wegweiser steht in jeder spielbaren Region nahe dem Eingang.
  */
-export const WEGWEISER: Record<string, Punkt> = { village: [2, 24], forest: [2, 19] };
+export const WEGWEISER: Record<string, Punkt> = { village: [2, 24], forest: [2, 19], mythic_forest: [2, 13], dark_forest: [2, 15] };
 export const NACHBARN: Record<string, string[]> = {
   village: ["forest", "castle", "graveyard", "waters"],
   forest: ["village", "mythic_forest", "dark_forest", "moor", "mountains"],

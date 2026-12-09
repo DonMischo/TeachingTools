@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { KARTEN, karteMit, type Karte } from "@/lib/bestiarium/daten";
 import { abgeben, aufheben, begegnungsArt, leererStand, mischen, mitStufe, zaehlen } from "@/lib/bestiarium/stand";
-import { begehbar, DORFLEUTE, gegenstandPlaetze, KARTEN_DER_REGIONEN, reiseZiele, unterwegs, weg, WEGWEISER, wesenPlaetze } from "@/lib/bestiarium/welt";
+import { begehbar, DORFLEUTE, gebietVon, gegenstandPlaetze, KARTEN_DER_REGIONEN, reiseZiele, unterwegs, weg, WEGWEISER, wesenPlaetze } from "@/lib/bestiarium/welt";
 import TEXTE from "@/lib/bestiarium/texte/village.json";
 import { spielbar } from "@/components/bestiarium/Bestiarium";
 
@@ -92,6 +92,15 @@ describe("Regionen und Reisen", () => {
         expect(weg(k, k.start, p).length, `${region} ${p}`).toBeGreaterThan(0);
       }
       expect(DORFLEUTE[region]?.some(n => n.id === "hueter"), region).toBe(true);
+    }
+  });
+
+  it("jedes Wesen jeder Region steht in seinem eigenen Gebiet", () => {
+    for (const [region, k] of Object.entries(KARTEN_DER_REGIONEN)) {
+      const ws = KARTEN.filter(w => w.region === region);
+      const orte = wesenPlaetze(k, region, ws);
+      expect(orte.size, region).toBe(ws.length);
+      for (const w of ws) expect(gebietVon(k, orte.get(w.id)!), `${region} ${w.id}`).toBe(w.gebiet);
     }
   });
 

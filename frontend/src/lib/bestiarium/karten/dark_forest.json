@@ -1,0 +1,144 @@
+{
+ "breite": 44,
+ "hoehe": 32,
+ "raster": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT:TTTTTTTTTTTTTT",
+  "TT:::T:TTTT::T::TTTT:::T:TTT::TTT:TTTTTTTTTT",
+  "TT:::::::TT::::::TTT:T:::::T:::T::TTDDDTDDDT",
+  "TTRRT::::SSSSS::RRTT:::TT:::::::T:::DDDDDDDT",
+  "TTRR:::::SSSSS::RR::T:::::TT::TT:::::::DDDDT",
+  "TTT::::::SSSSS:::::::TT:T:::::::::::::::DDDT",
+  "TTTRR::::SSSSS::::::::T:::T:T:::::::::::DDDT",
+  "TTTRR:T::::::::::T:LLLTTRR:::::::::::::::DDT",
+  "TTTTT:::::::::::::::::::RR::TT::::::::::DDDT",
+  "TTTTT:T::::,::::::::::TT:T::::::::,::::::TTT",
+  "TTTT:::TT::,T::T::TTTT:::::T::::::,::::::TTT",
+  "TT::T::T:::,T:::::::::::,,,,,,,,,,,:RR:::TTT",
+  "TT::::,,,,,,,,,::T:::T::,:::::,::T::RR:TTTTT",
+  "TT::::,:::::T:,T:TTT::::,:::T:,:TT::::TTTTTT",
+  "T:::::,:::RRT:,:::::T:::,:::T:,::DD:DDDDTTTT",
+  "T,,,,,,T:TRR::,:T:T:::::,::::D,,,,,,,,,,,TTT",
+  "TT::::::::::::,,,,,,,,,,,:::DD,D:DDD:DDD::TT",
+  "T::::::TTT::::,::::::::::::DDD,DDDDTDDTD:TTT",
+  "TT::RR:RR:TT::,:T::TTTT::DTDDD,DDDDDD:D::TTT",
+  "TTT:RR:RR:::::,::T:TT:::DDTDDD,DDD::T:T::TTT",
+  "TTTT::T:::::::,::RR::T:::::DDD,D::::::::::TT",
+  "TTT::::UU::::::::RR:T::::::T::,,,,,O:O::::TT",
+  "TTTRR:TUU:::::::::::::::RR::T::::O:::::O::TT",
+  "TTTRR:::::::::::::::::::RRT:::::::::FF:::TTT",
+  "TT:T:::::::::::UU:::T:::T:::::::O:::FF::OTTT",
+  "TT:::::::::::::UU::T::::::::T:::::::::::DDTT",
+  "TT:T:::::::::::::TTT:::RR::::::::O:::::ODTTT",
+  "TT::T::T::TT:::::T:TT::RR::::::::T:ODODTTDTT",
+  "TTT::TTTTTTTT:TT:::TTTTTTTTTTTTT:T:TDDDDDDTT",
+  "TTTTTTTTTTTTTTTT:TTTTTTTTTTTTTTT:T:TTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "gebiete": {
+  "mist": [
+   1,
+   1,
+   21,
+   30
+  ],
+  "deep": [
+   22,
+   1,
+   42,
+   30
+  ]
+ },
+ "objekte": [
+  {
+   "art": "hof",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "art": "stumpf",
+   "x": 15,
+   "y": 25
+  },
+  {
+   "art": "stumpf",
+   "x": 7,
+   "y": 22
+  },
+  {
+   "art": "stamm",
+   "x": 19,
+   "y": 8
+  },
+  {
+   "art": "fels",
+   "x": 36,
+   "y": 24
+  },
+  {
+   "art": "baum",
+   "x": 24,
+   "y": 23
+  },
+  {
+   "art": "baum",
+   "x": 16,
+   "y": 4
+  },
+  {
+   "art": "baum",
+   "x": 17,
+   "y": 21
+  },
+  {
+   "art": "baum",
+   "x": 7,
+   "y": 19
+  },
+  {
+   "art": "baum",
+   "x": 10,
+   "y": 15
+  },
+  {
+   "art": "baum",
+   "x": 4,
+   "y": 19
+  },
+  {
+   "art": "baum",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "art": "baum",
+   "x": 23,
+   "y": 27
+  },
+  {
+   "art": "baum",
+   "x": 24,
+   "y": 8
+  },
+  {
+   "art": "baum",
+   "x": 36,
+   "y": 12
+  },
+  {
+   "art": "baum",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "art": "baum",
+   "x": 3,
+   "y": 23
+  }
+ ],
+ "start": [
+  2,
+  16
+ ],
+ "bild": "/bestiarium/karten/dark_forest.png"
+}

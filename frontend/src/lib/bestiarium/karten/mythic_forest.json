@@ -1,0 +1,174 @@
+{
+ "breite": 44,
+ "hoehe": 32,
+ "raster": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.**.T....TTT..*...T..TTTTT......TT..T..TTT",
+  "TT....*T....RR...T....*...T.............*.TT",
+  "TTT.T.....T.RR......*T..*T.TRR....RR*..T.TTT",
+  "TTT.....O.O.......*...T..*..RR....RR......TT",
+  "TT.....*****.......T..RR*..............T..TT",
+  "TTT...O*****O..RR.....RR*.RR...FF...RR.*T.TT",
+  "TTT....*****...RR.....T.*.RR...FF...RR.TTTTT",
+  "TT......O.O...*.........T.................TT",
+  "TT.T*..........T.TO*O........RR...RR......TT",
+  "TTT......,...T...*****...T...RR...RR......*T",
+  "TT.......,......O*****O.................*..T",
+  "TT.......,.......*****...T......,........TTT",
+  "TTT......,........O.O...T.......,....*T*.*TT",
+  "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+  "TT......,T..T.............**.T...,..T.....*T",
+  "TT......,...T............TTTT...T,.*.*RR.*.T",
+  "TT...RR.,.T.............*RRT.....,...TRR..TT",
+  "TT..TRRT,.......*...T..*TRR.....RR.....T.TTT",
+  "TT.T....,......T.T..T.*.*.T.....RR......TTTT",
+  "TTT............T......RRT..RR........RR...TT",
+  "TT.....O.O....T......TRRTTTRR........RR..TTT",
+  "TTT...*****.....T...T*..T.......~~~.......TT",
+  "T....O*****O..T...RR....*.......~~~.......TT",
+  "TTRR..*****..*....RR*T.....RR........RR.TTTT",
+  "TTRR...O.O.....*...........RR........RR...TT",
+  "TTT........TRRT.T..T......*.....RR........TT",
+  "TTTT...T..T.RR*.T..T..*...T.....RR...*.**TTT",
+  "TTTTT...T..*..T..T......TTTT.*T*TTTT....TTTT",
+  "TTTTT*TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "gebiete": {
+  "fairy_mounds": [
+   1,
+   1,
+   23,
+   30
+  ],
+  "sacred_groves": [
+   24,
+   1,
+   42,
+   30
+  ]
+ },
+ "objekte": [
+  {
+   "art": "baum",
+   "x": 36,
+   "y": 7
+  },
+  {
+   "art": "baum",
+   "x": 34,
+   "y": 10
+  },
+  {
+   "art": "baum",
+   "x": 29,
+   "y": 10
+  },
+  {
+   "art": "baum",
+   "x": 26,
+   "y": 7
+  },
+  {
+   "art": "baum",
+   "x": 28,
+   "y": 4
+  },
+  {
+   "art": "baum",
+   "x": 34,
+   "y": 4
+  },
+  {
+   "art": "fels",
+   "x": 31,
+   "y": 7
+  },
+  {
+   "art": "baum",
+   "x": 37,
+   "y": 25
+  },
+  {
+   "art": "baum",
+   "x": 32,
+   "y": 27
+  },
+  {
+   "art": "baum",
+   "x": 27,
+   "y": 25
+  },
+  {
+   "art": "baum",
+   "x": 27,
+   "y": 21
+  },
+  {
+   "art": "baum",
+   "x": 32,
+   "y": 19
+  },
+  {
+   "art": "baum",
+   "x": 37,
+   "y": 21
+  },
+  {
+   "art": "baum",
+   "x": 5,
+   "y": 18
+  },
+  {
+   "art": "baum",
+   "x": 12,
+   "y": 3
+  },
+  {
+   "art": "baum",
+   "x": 25,
+   "y": 18
+  },
+  {
+   "art": "baum",
+   "x": 38,
+   "y": 17
+  },
+  {
+   "art": "baum",
+   "x": 2,
+   "y": 25
+  },
+  {
+   "art": "baum",
+   "x": 22,
+   "y": 6
+  },
+  {
+   "art": "baum",
+   "x": 12,
+   "y": 27
+  },
+  {
+   "art": "baum",
+   "x": 22,
+   "y": 21
+  },
+  {
+   "art": "baum",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "art": "baum",
+   "x": 18,
+   "y": 24
+  }
+ ],
+ "start": [
+  2,
+  15
+ ],
+ "bild": "/bestiarium/karten/mythic_forest.png"
+}

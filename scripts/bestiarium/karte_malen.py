@@ -21,7 +21,11 @@ BODEN = {".": [0], ",": [1201], "b": [653], "f": [1360, 1361], "~": [97, 98, 137
          ":": [1177, 1178, 1217, 1218], "*": [0], "D": [1177, 1218]}
 DECKE = {"T": [562], "|": [761], "*": [482, 483], "D": [562], "O": [207, 208]}
 # Ab dieser Spalte dunkler Boden und Abdunklung (Alter Wald); Dickicht »D« noch dunkler
-DUNKEL_AB = {"forest": 30}
+DUNKEL_AB = {"forest": 30, "dark_forest": 0}
+# Nebelschwaden bis zu dieser Spalte (Finsterwald: Nebelwald im Westen)
+NEBEL_BIS = {"dark_forest": 24}
+# Feenlichter: so viele leuchtende Punkte (Mythischer Wald)
+LICHTER = {"mythic_forest": 70}
 ABDUNKELN, DICKICHT = 0.8, 0.62
 # Objekte: Ausschnitt im Bogen (x, y, w, h in px) und Überstand in Feldern nach oben
 OBJEKTE = {
@@ -53,6 +57,39 @@ def abdunkeln(bild, karte, ab):
             px[x, y] = (int(r * f), int(g * f), int(b * f * 1.05), a)
 
 
+def nebel(bild, bis, rnd):
+    """Weiche, halbdurchsichtige Schwaden über dem Westteil."""
+    from PIL import ImageDraw, ImageFilter
+    schicht = Image.new("RGBA", bild.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(schicht)
+    for _ in range(int(bis * bild.height / T / 6)):
+        cx, cy = rnd.uniform(0, bis * T), rnd.uniform(0, bild.height)
+        w, h = rnd.uniform(40, 110), rnd.uniform(14, 30)
+        d.ellipse((cx - w, cy - h, cx + w, cy + h), fill=(215, 225, 235, rnd.randint(40, 80)))
+    schicht = schicht.filter(ImageFilter.GaussianBlur(10))
+    return Image.alpha_composite(bild, schicht)
+
+
+def lichter(bild, karte, n, rnd):
+    """Feenlichter: weich leuchtende Punkte über begehbarem Boden, mit hellem Kern."""
+    from PIL import ImageDraw, ImageFilter
+    glanz = Image.new("RGBA", bild.size, (0, 0, 0, 0))
+    kern = Image.new("RGBA", bild.size, (0, 0, 0, 0))
+    dg, dk = ImageDraw.Draw(glanz), ImageDraw.Draw(kern)
+    farben = [(255, 236, 140), (170, 255, 230), (230, 190, 255)]
+    gesetzt = 0
+    while gesetzt < n:
+        x, y = rnd.randrange(karte["breite"]), rnd.randrange(karte["hoehe"])
+        if karte["raster"][y][x] not in ".*,":
+            continue
+        px, py = x * T + rnd.randrange(T), y * T + rnd.randrange(T)
+        f = rnd.choice(farben)
+        dg.ellipse((px - 7, py - 7, px + 7, py + 7), fill=f + (150,))
+        dk.ellipse((px - 1, py - 1, px + 1, py + 1), fill=(255, 255, 255, 255))
+        gesetzt += 1
+    return Image.alpha_composite(Image.alpha_composite(bild, glanz.filter(ImageFilter.GaussianBlur(4))), kern)
+
+
 def main(region):
     karte = json.load(open(os.path.join(WURZEL, "frontend", "src", "lib", "bestiarium", "karten", f"{region}.json"), encoding="utf-8"))
     bogen = Image.open(TILESET).convert("RGBA")
@@ -71,6 +108,10 @@ def main(region):
         bild.alpha_composite(bogen.crop((sx, sy, sx + w, sy + h)), (o["x"] * T, (o["y"] - ueber) * T))
     if region in DUNKEL_AB:
         abdunkeln(bild, karte, DUNKEL_AB[region])
+    if region in NEBEL_BIS:
+        bild = nebel(bild, NEBEL_BIS[region], rnd)
+    if region in LICHTER:
+        bild = lichter(bild, karte, LICHTER[region], rnd)
     ziel = os.path.join(WURZEL, "frontend", "public", "bestiarium", "karten", f"{region}.png")
     os.makedirs(os.path.dirname(ziel), exist_ok=True)
     bild.save(ziel, optimize=True)

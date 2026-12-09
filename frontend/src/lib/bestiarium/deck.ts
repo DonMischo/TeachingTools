@@ -5,7 +5,7 @@
 import { KARTEN, karteMit, type Karte } from "./daten";
 import { DECK_KARTEN, DECK_STERNE, deckGueltig } from "./duell";
 import type { Stand } from "./stand";
-import { zufallAus } from "./welt";
+import { NACHBARN, zufallAus } from "./welt";
 
 const kraft = (k: Karte) => k.werte.phy + k.werte.mag + k.werte.int + k.werte.elu + k.werte.soc;
 
@@ -52,7 +52,10 @@ export function aktuellesDeck(s: Stand): string[] | null {
  * damit jede Revanche gleich ist). Hüter: die stärksten Karten der Region.
  */
 export function gegnerDeck(region: string, kern: string | null, hueter = false): string[] {
-  const pool = KARTEN.filter(k => k.region === region && k.id !== kern).map(k => k.id);
+  let pool = KARTEN.filter(k => k.region === region && k.id !== kern).map(k => k.id);
+  // kleine Regionen (Finsterwald: 10 Wesen) leihen sich Karten aus den Nachbarregionen
+  if (pool.length < 2 * DECK_KARTEN)
+    pool = [...pool, ...KARTEN.filter(k => NACHBARN[region]?.includes(k.region) && k.id !== kern).map(k => k.id)];
   if (hueter) return besteDeck(pool);
   const rnd = zufallAus(`gegner:${kern}`);
   const gemischt = pool.map(id => ({ id, r: rnd() })).sort((a, b) => a.r - b.r).map(x => x.id);
