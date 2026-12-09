@@ -1,0 +1,11 @@
+# Tropfsteine: Stalagmiten aus hellem Kalk mit Wuelsten, wie von oben getropft, auf einem flachen Kalkfladen.
+def zapfen(h,r)=revolve([(0,-0.05),(r*1.25,-0.05),(r*1.1,h*0.04),(r*0.86,h*0.12),(r*0.9,h*0.2),(r*0.68,h*0.3),(r*0.72,h*0.38),(r*0.5,h*0.5),(r*0.54,h*0.58),(r*0.33,h*0.72),(r*0.34,h*0.78),(r*0.16,h*0.92),(r*0.06,h),(0,h)],segs=10)
+def kalk(m)=m | mat("kalk",color=(0.93,0.89,0.78))
+ding_z1 = kalk(zapfen(1.75,0.34) | move(0.0,0.12,0))
+ding_z2 = kalk(zapfen(1.2,0.28) | move(-0.5,-0.2,0))
+ding_z3 = kalk(zapfen(0.95,0.26) | move(0.48,-0.26,0))
+ding_z4 = kalk(zapfen(0.7,0.21) | move(0.42,0.45,0))
+ding_z5 = kalk(zapfen(0.6,0.21) | move(-0.38,0.5,0))
+ding_z6 = kalk(zapfen(0.48,0.18) | move(0.02,-0.6,0))
+ding_z7 = kalk(zapfen(0.3,0.13) | move(-0.72,0.18,0))
+ding_fladen = kalk(revolve([(0,0),(0.86,0),(0.8,0.05),(0.5,0.1),(0,0.12)],segs=14) | scale(1,0.95,1))

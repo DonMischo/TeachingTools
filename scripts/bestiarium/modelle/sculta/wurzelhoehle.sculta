@@ -1,0 +1,26 @@
+# Wurzelhoehle: grasiger Erdhuegel unter einem alten Baumstumpf; dicke Wurzeln laufen ueber den Huegel,
+# eine woelbt sich als Bogen ueber den dunklen Eingang (-y). Farnbuesche als Krone.
+def kreis(r)=[(r*cos(a*pi/4),r*sin(a*pi/4)) for a in range(8)]
+def auf(w,e,q)=(0.02+cos(w)*cos(e)*0.94*q, 0.12+sin(w)*cos(e)*0.88*q, 0.18+sin(e)*0.94*q)
+def wurzel(w,s)=sweep(kreis(0.14), bezier([auf(w,1.3,1.0),auf(w+0.3*s,0.9,1.03),auf(w+0.75*s,0.45,1.05),auf(w+0.9*s,0.1,1.08),auf(w+1.0*s,-0.12,1.14)],segs=9), scale_end=0.38)
+_m = sphere(1,segs=18) | scale(0.9,0.84,0.9) | move(0,0.12,0.18)
+_m1 = sphere(1,segs=12) | scale(0.5,0.52,0.5) | move(-0.5,-0.1,0.1)
+_m2 = sphere(1,segs=12) | scale(0.48,0.52,0.48) | move(0.52,-0.05,0.1)
+_m3 = sphere(1,segs=12) | scale(0.58,0.42,0.38) | move(0,-0.45,0.52)
+_loch = sphere(1,segs=16) | scale(0.42,0.62,0.6) | move(0,-0.84,0.08)
+ding_huegel = _m | add(_m1) | add(_m2) | add(_m3) | cut(_loch) | remesh(0.055) | decimate(faces=800) | mat("erde",color=(0.55,0.42,0.27))
+ding_stumpf = revolve([(0,0.8),(0.4,0.8),(0.3,0.93),(0.25,1.1),(0.24,1.34),(0.2,1.38),(0,1.38)],segs=12) | move(0.06,0.16,0) | mat("rinde_holz",color=(0.47,0.33,0.23))
+ding_schnitt = cyl(0.2,0.02,segs=12) | move(0.06,0.16,1.385) | mat("schnitt_holz",color=(0.85,0.72,0.5))
+ding_ring = pipe(0.13,0.1,0.02,segs=12) | move(0.06,0.16,1.39) | mat("jahr_holz",color=(0.7,0.55,0.36))
+ding_kern = cyl(0.045,0.02,segs=8) | move(0.06,0.16,1.39) | mat("jahr_holz",color=(0.7,0.55,0.36))
+_w = wurzel(-2.65,0.2) | add(wurzel(-0.5,-0.2)) | add(wurzel(0.0,0.3)) | add(wurzel(0.85,-0.25)) | add(wurzel(1.8,0.3)) | add(wurzel(2.75,-0.3)) | add(wurzel(3.6,0.25))
+ding_wurzeln = _w | mat("rinde_holz",color=(0.47,0.33,0.23))
+ding_bogen = sweep(kreis(0.13), bezier([(-0.7,-0.58,-0.05),(-0.66,-0.86,0.7),(-0.3,-0.98,1.02),(0.3,-0.98,1.02),(0.66,-0.86,0.7),(0.7,-0.58,-0.05)],segs=12)) | mat("rinde_holz",color=(0.47,0.33,0.23))
+ding_bogen2 = sweep(kreis(0.11), bezier([auf(-1.57,1.25,1.0),auf(-1.5,0.9,1.04),(0.05,-0.8,0.82),(0.08,-0.93,0.66)],segs=6), scale_end=0.6) | mat("rinde_holz",color=(0.47,0.33,0.23))
+ding_boden = cyl(0.42,0.02,segs=12) | scale(1,0.85,1) | move(0,-0.5,0.012) | mat("dunkel",color=(0.1,0.08,0.09))
+# Farn: Wedel im Kreis, schraeg nach aussen
+_wedel = extrude2d([(0,-0.05),(0.16,-0.075),(0.36,0),(0.16,0.075),(0,0.05)],0,0.025) | rot(0,-38,0) | mat("farn",color=(1,1,1))
+inst(_wedel, at=[(-0.64,0.02,0.72) for i in range(5)], rot=[(0,0,72*i+10) for i in range(5)], name="krone_farn1")
+inst(_wedel, at=[(0.6,0.44,0.76) for i in range(5)], rot=[(0,0,72*i+40) for i in range(5)], name="krone_farn2")
+inst(_wedel, at=[(-0.3,0.66,0.84) for i in range(5)], rot=[(0,0,72*i+25) for i in range(5)], name="krone_farn3")
+inst(_wedel, at=[(0.82,-0.22,0.5) for i in range(5)], rot=[(0,0,72*i) for i in range(5)], name="krone_farn4")
