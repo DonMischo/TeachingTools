@@ -245,6 +245,16 @@ Decided with @DonMischo; built the same day.
 - **Regions:** Moor and marsh (26 creatures) and Caves and mines (30) are reviewed against sources and playable.
 - **Pictures:** the first batch (Comic Magic LoRA) was too creepy for students and is withdrawn (`data/bestiarium/bilder_verworfen_comic`). New pictures use the Magic Academy LoRA at strength 0.8 with a prompt that only says what should be visible (Flux has no negative prompt). The workflow lives in `data/bestiarium/wesen_workflow.json` and can be edited in ComfyUI.
 
+**Third round (Dec 9, 2026): open world and card game**
+
+- **Surroundings:** every region map sits in generated land 18 cells wide on each side (`frontend/src/lib/bestiarium/umland.ts`), built from a seed with integer maths only so every device gets the same map. In a session the seed is the session code: the teacher starts the session and everyone shares one landscape. The tile view paints it at runtime from a sprite atlas (`scripts/bestiarium/atlas_bauen.py`), the 3D view from a painted ground canvas.
+- **Search and explore:** creatures belong to fixed spots (hiding places in the surroundings, a few places in the core, houses). One creature shows per spot, at most twelve outdoors. Two- and three-star creatures appear only after a rumour, which names the hiding place and compass direction. Shy creatures flee to another spot unless you sneak. Weak, keen-sensed companions point to the nearest creature.
+- **Chests and the mimic:** chests in the surroundings; some hold a mimic (a card of its own, from Dungeons & Dragons 1977, explained as a modern invention). Losing the duel costs thalers that the mimic hoards; winning returns the hoard.
+- **Duel:** place rules (tailwind, headwind, silence, tight spot), a pause at the end of every round, +1 for studied cards at their best stat, star limit growing from 24 to 40 with progress.
+- **Riddles:** each riddle fits its creature; 92 of 188 are traditional riddles with a source (`data/bestiarium/raetsel`). About twenty attributions are loose (neighbouring culture, source without the word “traditional”) and are marked in the helpers' reports: review before class use.
+- **Castle town:** Aldermark has a castle on the north rise, wall towers, market, canal, fields outside the wall (`scripts/bestiarium/stadt_raster.py`).
+- **Additions by hand:** `data/bestiarium/zusatz.json` (mimic; Incubus and Succubus as two beings) is merged by `scripts/bestiarium/wesen_bauen.py`.
+
 **Still open**
 
 - [ ] Devices: check “light” on a real school tablet

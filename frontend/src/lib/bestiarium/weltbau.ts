@@ -251,5 +251,5 @@ export function truhen(welt: Welt, ort: string): Truhe[] {
   if (!u) return [];
   const rnd = zufallAus(`${welt.saat}:${ort}:truhen`);
   const da = erreichbar(u.karte);
-  return u.truhen.filter(p => da[p[1] * u.karte.breite + p[0]]).map((p, i) => ({ schluessel: `${ort}:truhe${i}`, p, mimik: i === 2 || rnd() < 0.16, taler: 8 + Math.floor(rnd() * 5) * 3 }));
+  return u.truhen.filter(p => da[p[1] * u.karte.breite + p[0]]).map((p, i) => ({ schluessel: `${ort}:truhe${i}`, p, mimik: i === 2 || rnd() < 0.06, taler: 8 + Math.floor(rnd() * 5) * 3 }));
 }

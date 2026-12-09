@@ -59,7 +59,7 @@ Details, Workshop-Instanz und Gestaltungsregeln: [Wiki → Setup](https://github
 - **[Karten](https://github.com/DonMischo/TeachingTools/wiki/Karten)** — selbst gehostete Atlaskarten, Kartensätze, Arbeitsblätter und Kartenquiz
 - **[Übung](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#übung)** — generierte Matheaufgaben Kl. 1–7 mit mitwachsender Schwierigkeit
 - **[Elemon](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#elemon)** — Monster-Sammelspiel mit QR-Karten, Arenen und Duellen
-- **Das zerstreute Bestiarium** — Fabelwesen aus aller Welt in einer zusammenhängenden Welt treffen (Hauptstadt Aldermark, sieben Regionen, Teleportsteine, betretbare Gebäude), wahlweise als 3D-Bühne im Bilderbuch-Stil oder als ruhige Kachelkarte; animierte Karten sammeln, geprüfte Wiki-Seiten (DE/EN) studieren und vorlesen lassen, Kartenduell »Drei Orte« gegen den Computer
+- **Das zerstreute Bestiarium** — Fabelwesen aus aller Welt in einer zusammenhängenden Welt treffen (Burgstadt Aldermark, neun Regionen mit prozeduralem Umland je Sitzung, Verstecke, Truhen, Teleportsteine, betretbare Gebäude), wahlweise als 3D-Bühne im Bilderbuch-Stil oder als ruhige Kachelkarte; animierte Karten sammeln, geprüfte Wiki-Seiten (DE/EN) studieren und vorlesen lassen, Kartenduell »Drei Orte« gegen den Computer mit Ortsregeln, Ausrüstung und Rätseln, die zum Wesen passen
 
 ### 🔬 Simulationen
 
