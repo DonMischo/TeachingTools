@@ -81,7 +81,7 @@ function Diplom({ sterne }: { sterne: Record<string, number> }) {
   const summe = MISSIONEN.reduce((a, m) => a + (sterne[m.id] ?? 0), 0);
   const laden = async () => {
     setLaedt(true);
-    try { await diplomPdf(name, MISSIONEN.map(m => ({ titel: m.titel, sterne: sterne[m.id] ?? 0 }))); } finally { setLaedt(false); }
+    try { await diplomPdf(name, MISSIONEN.map(m => ({ titel: m.titel, icon: m.icon, sterne: sterne[m.id] ?? 0 }))); } finally { setLaedt(false); }
   };
   return (
     <div className="card p-6 text-center flex flex-col items-center gap-2 border-accent">
