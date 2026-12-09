@@ -25,6 +25,8 @@ export const LAGE = {
   TURBINE_X: 818,
   BOHRER_X: 962,
   WERKSTUECK_Y: 440,
+  EINSP_X: 700,      // Einspeisepumpe zwischen Rückrohr und Zuleitung
+  PUMPE_Y: 400,
 } as const;
 
 export interface WasserBild {
@@ -33,15 +35,20 @@ export interface WasserBild {
   stuecke: { key: string; pts: Pkt[]; phi: number; strom: number }[];
   ventile: { cx: number; cy: number; o: number; phi: number }[];
   hahnOffen: boolean;
-  /** Druck der Schraube (dreht sie) und Strom (dreht Turbine und Bohrer). */
+  /** Druck der Schraube (dreht sie) und Strom durch den Bohrer (dreht Turbine und Bohrer). */
   antrieb: number;
   strom: number;
+  /** Einspeisung durch Solar/Wind (dreht Pumpe und Windrad). */
+  einspeisung: number;
+  /** Druck am Anschlusspunkt über der Grenze: Bohrer glüht. */
+  ueber: boolean;
   uMax: number;
 }
 
 const NEIGUNG = 0.26;                     // Blick von oben (rad)
 const N_BLASEN = 420, N_SPAENE = 40;
 const v = (x: number, y: number, z = 0) => new THREE.Vector3(x, -y, z);
+const WEISS = new THREE.Color(0xffffff), SONNE = new THREE.Color(0xffd23f);
 
 export class WasserSzene {
   private renderer: THREE.WebGLRenderer;
@@ -63,6 +70,11 @@ export class WasserSzene {
   private bohrer = new THREE.Group();
   private winkelSchraube = 0;
   private winkelTurbine = 0;
+  private winkelEinsp = 0;
+  private einspPumpe = new THREE.Group();
+  private windRotor = new THREE.Group();
+  private bohrStahl = new THREE.MeshStandardMaterial({ color: 0xb9c2cc, metalness: 0.85, roughness: 0.28, emissive: 0xff2a00, emissiveIntensity: 0 });
+  private zeit = 0;
   private blasen: THREE.InstancedMesh;
   private phase = new Map<string, number>();
   private spaene: THREE.InstancedMesh;
@@ -117,6 +129,7 @@ export class WasserSzene {
     const kugel = new THREE.SphereGeometry(1, 10, 8);
     this.blasen = new THREE.InstancedMesh(kugel, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.15, transparent: true, opacity: 0.85 }), N_BLASEN);
     this.blasen.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    for (let i = 0; i < N_BLASEN; i++) this.blasen.setColorAt(i, WEISS);
     this.blasen.count = 0;
     this.blasen.frustumCulled = false;
     this.bild.add(this.blasen);
@@ -228,6 +241,69 @@ export class WasserSzene {
     sockel.position.copy(v(BOHRER_X, (BODEN + WERKSTUECK_Y + 24) / 2));
     brett.castShadow = sockel.castShadow = true;
     this.bild.add(brett, sockel);
+    this.baueEinspeiser();
+  }
+
+  /** Einspeisepumpe zwischen Rückrohr und Zuleitung, angetrieben von Solarmodul und Windrad. */
+  private baueEinspeiser() {
+    const { EINSP_X: x, PUMPE_Y: y, BODEN } = LAGE;
+    const gehaeuse = new THREE.Mesh(new THREE.CylinderGeometry(19, 19, 22, 36), new THREE.MeshStandardMaterial({ color: 0x2e9e5b, metalness: 0.4, roughness: 0.35 }));
+    gehaeuse.rotation.x = Math.PI / 2;
+    gehaeuse.position.copy(v(x, y, -4));
+    const fenster = new THREE.Mesh(new THREE.CircleGeometry(15, 32), this.glas);
+    fenster.position.copy(v(x, y, 7.5));
+    fenster.renderOrder = 6;
+    // Laufrad hinter dem Fenster: Achse zum Betrachter, damit man es drehen sieht
+    const rad = this.rotor(5, 0xffd23f, 0.7);
+    rad.scale.setScalar(0.6);
+    rad.rotation.y = Math.PI / 2;
+    this.einspPumpe.add(rad);
+    this.einspPumpe.position.copy(v(x, y, 4));
+    gehaeuse.castShadow = true;
+    this.bild.add(gehaeuse, this.einspPumpe, fenster);
+
+    // Solarmodul auf Ständer links der Pumpe
+    const zellen = document.createElement("canvas");
+    zellen.width = 128; zellen.height = 80;
+    const c = zellen.getContext("2d");
+    if (c) {
+      c.fillStyle = "#14306b"; c.fillRect(0, 0, 128, 80);
+      c.strokeStyle = "#7fa7e6"; c.lineWidth = 1.5;
+      for (let i = 1; i < 6; i++) { c.beginPath(); c.moveTo((i * 128) / 6, 0); c.lineTo((i * 128) / 6, 80); c.stroke(); }
+      for (let j = 1; j < 4; j++) { c.beginPath(); c.moveTo(0, (j * 80) / 4); c.lineTo(128, (j * 80) / 4); c.stroke(); }
+    }
+    const tex = new THREE.CanvasTexture(zellen);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const modul = new THREE.Group();
+    const platte = new THREE.Mesh(new THREE.BoxGeometry(58, 36, 2.5), [this.stahl, this.stahl, this.stahl, this.stahl,
+      new THREE.MeshStandardMaterial({ map: tex, metalness: 0.3, roughness: 0.25 }), this.stahl]);
+    platte.rotation.x = -0.75;                 // schräg zur Sonne
+    modul.add(platte);
+    const pfosten = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.5, BODEN - 440, 10), this.dunkel);
+    pfosten.position.y = -(BODEN - 440) / 2;
+    modul.add(pfosten);
+    modul.position.copy(v(x - 52, 440, -10));
+    modul.traverse(o => { o.castShadow = true; });
+    this.bild.add(modul);
+
+    // Windrad rechts dahinter
+    const hoehe = 365;
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(2, 3.5, BODEN - hoehe, 12), new THREE.MeshStandardMaterial({ color: 0xf2f4f6, roughness: 0.5 }));
+    mast.position.copy(v(x + 50, (BODEN + hoehe) / 2, -40));
+    const gondel = new THREE.Mesh(new THREE.CapsuleGeometry(3.5, 9, 4, 12), mast.material);
+    gondel.rotation.x = Math.PI / 2;
+    gondel.position.copy(v(x + 50, hoehe, -36));
+    const blatt = new THREE.BoxGeometry(3, 26, 1);
+    blatt.translate(0, 14, 0);
+    for (let k = 0; k < 3; k++) {
+      const b = new THREE.Mesh(blatt, mast.material);
+      b.rotation.z = (k * 2 * Math.PI) / 3;
+      this.windRotor.add(b);
+    }
+    this.windRotor.position.copy(v(x + 50, hoehe, -30));
+    mast.castShadow = gondel.castShadow = true;
+    this.windRotor.traverse(o => { o.castShadow = true; });
+    this.bild.add(mast, gondel, this.windRotor);
   }
 
   private tank(cx: number, oben: number, h: number, r: number, pegel: number) {
@@ -336,8 +412,8 @@ export class WasserSzene {
     }
     geo.computeVertexNormals();
     geo.rotateX(Math.PI / 2);                 // z → −y
-    const lauf3 = new THREE.Mesh(geo, this.stahl);
-    const spitze = new THREE.Mesh(new THREE.ConeGeometry(r, 8, 16), this.stahl);
+    const lauf3 = new THREE.Mesh(geo, this.bohrStahl);
+    const spitze = new THREE.Mesh(new THREE.ConeGeometry(r, 8, 16), this.bohrStahl);
     spitze.rotation.x = Math.PI;
     spitze.position.y = -lauf - 4;
     g.add(lauf3, spitze);
@@ -433,6 +509,14 @@ export class WasserSzene {
       this.ventilTeile.push({ hals, schieber, rad, mat, cy: x.cy, rc });
     }
 
+    // T-Stücke der Einspeisung
+    for (const ty of [LAGE.Y, LAGE.RUECK]) {
+      const t = new THREE.Mesh(new THREE.SphereGeometry(ro + 4, 20, 14), this.stahl);
+      t.position.copy(v(LAGE.EINSP_X, ty));
+      t.castShadow = true;
+      this.netz.add(t);
+    }
+
     // Kugelhahn im Rückrohr: Hebel längs = offen, quer = zu
     const hy = -LAGE.RUECK;
     const kugel = new THREE.Mesh(new THREE.SphereGeometry(ro + 8, 28, 20), this.messing);
@@ -476,18 +560,25 @@ export class WasserSzene {
     this.winkelTurbine += Math.min(18, 5 * z.strom) * dt;
     this.turbine.rotation.x = -this.winkelTurbine;
     this.bohrer.rotation.y = this.winkelTurbine * 1.4;
+    this.winkelEinsp += Math.min(18, 4 * z.einspeisung) * dt;
+    this.einspPumpe.rotation.z = -this.winkelEinsp;
+    this.windRotor.rotation.z = -this.winkelEinsp * 0.6;
+    // Überspannung: Bohrer glüht pulsierend
+    this.zeit += dt;
+    this.bohrStahl.emissiveIntensity = z.ueber ? 0.5 + 0.35 * Math.sin(this.zeit * 9) : 0;
 
     // Bläschen in den Rohren: v ∝ I / A
     const rc = (8 + 5 * z.rohr - 5) / 2;
     let n = 0;
     for (const s of z.stuecke) {
-      if (s.strom < 1e-6) continue;
+      if (Math.abs(s.strom) < 1e-6) continue;
       const pts = s.pts;
       const laengen: number[] = [];
       let L = 0;
       for (let i = 0; i + 1 < pts.length; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); laengen.push(l); L += l; }
-      const tempo = Math.min(400, (160 * s.strom) / (z.rohr * z.rohr));
-      const ph = ((this.phase.get(s.key) ?? 0) + tempo * dt) % 22;
+      const tempo = Math.sign(s.strom) * Math.min(400, (160 * Math.abs(s.strom)) / (z.rohr * z.rohr));
+      const ph = ((((this.phase.get(s.key) ?? 0) + tempo * dt) % 22) + 22) % 22;
+      const farbe = s.key === "einsp" ? SONNE : WEISS;
       this.phase.set(s.key, ph);
       for (let d = ph, k = 0; d < L && n < N_BLASEN; d += 22, k++) {
         let rest = d, i = 0;
@@ -501,14 +592,16 @@ export class WasserSzene {
         this.hilf.position.set(x + (quer ? 0 : j1 * rc), -(y + (quer ? j1 * rc : 0)), j2 * rc + rc * 0.25);
         this.hilf.scale.setScalar(Math.max(1.2, rc * 0.28));
         this.hilf.updateMatrix();
+        this.blasen.setColorAt(n, farbe);
         this.blasen.setMatrixAt(n++, this.hilf.matrix);
       }
     }
     this.blasen.count = n;
     this.blasen.instanceMatrix.needsUpdate = true;
+    if (this.blasen.instanceColor) this.blasen.instanceColor.needsUpdate = true;
 
     // Späne am Bohrer
-    const bohrt = z.strom > 0.05;
+    const bohrt = z.strom > 0.05;   // z.strom = Strom durch den Bohrer
     let m = 0;
     for (const sp of this.sStand) {
       sp.alter += dt;

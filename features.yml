@@ -585,7 +585,7 @@ simulationen:
       - Schaltplan mit DIN-Schaltzeichen oder realistische Ansicht wie im Experimentierkasten
       - 16 Beispielschaltungen; Speichern und Öffnen als JSON-Datei
       - Lehrkraft gibt Schaltung und Arbeitsauftrag an die Sitzung; Beitretende starten mit einer eigenen Kopie
-      - Wassermodell in 3D (three.js) - zwei gleich hohe Fässer, Schiffschraube als Quelle, Turbine mit Bohrer als Verbraucher, Rohre, Ventile (einzeln, Reihe, parallel), Hahn als Schalter; Regler blendet Batterie, Motor, Widerstände, Ströme und Potenziale darüber
+      - Wassermodell in 3D (three.js) - zwei gleich hohe Fässer, Schiffschraube als Quelle, Turbine mit Bohrer als Verbraucher, Rohre, Ventile bis 0 Ω (einzeln, Reihe, parallel), Hahn als Schalter, Einspeisung durch Solar/Wind mit Rückspeisung und Netzüberspannung (Grenze 110 % wie EN 50160, Wechselrichter-Schutz); Regler blendet Batterie, Motor, Widerstände, Ströme und Potenziale darüber
       - Sitzungs-Dashboard - gebaute Schaltungen nach Bauteilen, geöffnete Beispiele und Wassermodell im Verlauf
   - id: stroemung
     name: Druck & Strömung

@@ -65,4 +65,53 @@ describe("Wassermodell", () => {
     expect(z.pBohrer).toBe(0);
     expect(z.phi.hinter).toBe(12);
   });
+
+  it("Ventil auf 0 Ω: nur noch die Rohre bremsen, auch parallel ohne Division durch 0", () => {
+    const z = rechne({ ...basis, ventil1: 0 });
+    expect(z.rVentile).toBe(0);
+    expect(z.strom).toBeCloseTo(12 / 2); // nur 2 Ω Rohre
+    const p = rechne({ ...basis, aufbau: "parallel", ventil1: 0, ventil2: 10 });
+    expect(p.i1).toBeCloseTo(p.strom);
+    expect(p.i2).toBe(0);
+    const beide = rechne({ ...basis, aufbau: "parallel", ventil1: 0, ventil2: 0 });
+    expect(Number.isFinite(beide.i1) && Number.isFinite(beide.i2)).toBe(true);
+  });
+
+  describe("Einspeisung (Solar/Wind beim Verbraucher)", () => {
+    const netz: WasserEinstellung = { ...basis, antrieb: 9, ventil1: 10, bohrer: 5, rohr: 3 };
+
+    it("Knotenregel am Anschlusspunkt und Energiebilanz", () => {
+      const z = rechne({ ...netz, einspeisung: 1 });
+      expect(z.iBohrer).toBeCloseTo(z.strom + 1);
+      const rohre = z.strom * (z.uZu + z.uAb + z.uRueck);
+      expect(z.pQuelle + z.pEinspeisung).toBeCloseTo(z.p1 + z.pBohrer + rohre);
+    });
+
+    it("mehr Einspeisung als Verbrauch: Rückspeisung und Spannung am Anschluss über U", () => {
+      const z = rechne({ ...netz, einspeisung: 3 });
+      expect(z.rueckspeisung).toBe(true);
+      expect(z.strom).toBeLessThan(0);
+      expect(z.pQuelle).toBeLessThan(0);
+      expect(z.phi.fass).toBeGreaterThan(9);
+    });
+
+    it("kritische Einspeisung trifft genau 1,1·U", () => {
+      const k = rechne(netz).iKritisch;
+      expect(rechne({ ...netz, einspeisung: k }).phi.fass).toBeCloseTo(9.9);
+      expect(rechne({ ...netz, einspeisung: k * 0.98 }).ueberspannung).toBe(false);
+      expect(rechne({ ...netz, einspeisung: k * 1.02 }).ueberspannung).toBe(true);
+    });
+
+    it("dicke Leitung ohne Engstelle verträgt mehr Einspeisung (Netzausbau)", () => {
+      expect(rechne({ ...netz, ventil1: 0, rohr: 4 }).iKritisch).toBeGreaterThan(rechne(netz).iKritisch);
+    });
+
+    it("Schutz trennt den Einspeiser bei Überspannung", () => {
+      const z = rechne({ ...netz, einspeisung: 5, schutz: true });
+      expect(z.abgeschaltet).toBe(true);
+      expect(z.iEinspeisung).toBe(0);
+      expect(z.ueberspannung).toBe(false);
+      expect(rechne({ ...netz, einspeisung: 1, schutz: true }).abgeschaltet).toBe(false);
+    });
+  });
 });
