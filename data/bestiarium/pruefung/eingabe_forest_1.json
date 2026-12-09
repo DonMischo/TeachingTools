@@ -1,0 +1,883 @@
+[
+ {
+  "id": "wolpertinger",
+  "eintrag": {
+   "name": "Wolpertinger",
+   "native": null,
+   "culture": null,
+   "category": "hybrid beast",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Bavarian hare-like creature with antlers, wings and fangs; mostly a tradition of taxidermy pranks on tourists.",
+   "stands_for": "Local humor and the pranks played on outsiders.",
+   "interpretations": [
+    "Made from real animal parts in taxidermy, it is a craft joke more than a belief.",
+    "Horned-rabbit stories across Europe and America are sometimes linked to the Shope papilloma virus, which causes horn-like growths on rabbits."
+   ],
+   "sources": [],
+   "research_note": "Origins and any 'seen by young women at full moon' type claims are unverified."
+  },
+  "spiel": {
+   "creature_sim_id": "wolpertinger",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 2,
+    "elu": 9,
+    "ali": 0,
+    "int": 3,
+    "soc": 2
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Antlered, winged hare-like animal, famous in taxidermy hoaxes.",
+   "wiki": {
+    "summary": "The Wolpertinger is a Bavarian joke animal assembled from parts of several creatures, commonly with antlers, wings and a furry hare-like head.",
+    "origin_and_history": "It belongs to hunters' tall tales. In the 19th century taxidermists made stuffed specimens, partly for fun and partly to sell to visitors as local wildlife.",
+    "stories_and_traits": "No two need look alike. One tale says it shows itself only to a beautiful young woman under a full moon, when she is led into the forest by the right man. Horned-rabbit pictures may also have been inspired by real rabbits with a virus that causes horn-like growths.",
+    "today": "Mounted Wolpertingers decorate inns and souvenir shops, and the German Hunting and Fishing Museum in Munich has an exhibit.",
+    "think_about_it": "What makes a hoax fun, and when does it stop being fun?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Wolpertinger"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ },
+ {
+  "id": "rasselbock",
+  "eintrag": {
+   "name": "Rasselbock",
+   "native": null,
+   "culture": null,
+   "category": "hybrid beast",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Thuringian horned hare or roebuck hybrid said to live in the Thuringian Forest.",
+   "stands_for": "Regional pride and hunters' tall tales.",
+   "interpretations": [
+    "A Thuringian variant of the horned-hare tradition, kept alive by local hunting culture and tourism."
+   ],
+   "sources": [],
+   "research_note": "Thin; verify."
+  },
+  "spiel": {
+   "creature_sim_id": "rasselbock",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 3,
+    "elu": 7,
+    "ali": 0,
+    "int": 2,
+    "soc": 1
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Thuringian horned hare or roebuck hybrid said to live in the Thuringian Forest.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "habergei",
+  "eintrag": {
+   "name": "Habergeiß",
+   "native": null,
+   "culture": null,
+   "category": "omen creature",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Goat-headed night bird of Bavaria and Austria whose cry foretells death.",
+   "stands_for": "Omens of death in the night.",
+   "interpretations": [
+    "The bleating sound may come from the common snipe, whose tail feathers vibrate in display flight.",
+    "Shows how an unseen night sound gets a body and a meaning."
+   ],
+   "sources": [],
+   "research_note": "Snipe explanation is a proposal; verify."
+  },
+  "spiel": {
+   "creature_sim_id": "habergei",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 3,
+    "elu": 7,
+    "ali": -2,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Goat-headed night bird of Bavaria and Austria whose cry foretells death.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "nachtkrapp",
+  "eintrag": {
+   "name": "Nachtkrapp",
+   "native": null,
+   "culture": null,
+   "category": "bogeyman",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Giant night raven of the Black Forest and Swabia that snatches children who stay out after dark.",
+   "stands_for": "The dangers of the night for children.",
+   "interpretations": [
+    "Used to keep children indoors after dark.",
+    "Ravens are traditional carrion birds and death omens in Germanic folklore."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "nachtkrapp",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 5,
+    "elu": 6,
+    "ali": -3,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Giant night raven of the Black Forest and Swabia that snatches children who stay out after dark.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "moosleute-moosweibchen",
+  "eintrag": {
+   "name": "Moosleute / Moosweibchen",
+   "native": null,
+   "culture": null,
+   "category": "forest folk",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Tiny moss-clad forest folk hunted by the Wild Hunt and tied to the health of the woods.",
+   "stands_for": "The fragility and health of the forest.",
+   "interpretations": [
+    "Their pursuit by the Wild Hunt pairs forest vulnerability with images of aristocratic hunting.",
+    "They are said to share healing knowledge, a link to wise-woman tradition."
+   ],
+   "sources": [],
+   "research_note": "Verify the Wild Hunt connection."
+  },
+  "spiel": {
+   "creature_sim_id": "moosleute-moosweibchen",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 1,
+    "elu": 8,
+    "ali": 2,
+    "int": 4,
+    "soc": 3
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Tiny moss-clad forest folk hunted by the Wild Hunt and tied to the health of the woods.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "schlangenk-nig",
+  "eintrag": {
+   "name": "Schlangenkönig",
+   "native": null,
+   "culture": null,
+   "category": "animal king",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Crowned king of the snakes whose crown grants wisdom or luck.",
+   "stands_for": "Hidden wisdom and fortune.",
+   "interpretations": [
+    "The crown or stone grants luck and knowledge to the one who takes it, usually at great risk.",
+    "Echoes snake-king figures in Baltic and Slavic lore."
+   ],
+   "sources": [],
+   "research_note": "Cross-European motif; verify German sources."
+  },
+  "spiel": {
+   "creature_sim_id": "schlangenk-nig",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 3,
+    "elu": 6,
+    "ali": 2,
+    "int": 8,
+    "soc": 2
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Crowned king of the snakes whose crown grants wisdom or luck.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "wildmandli",
+  "eintrag": {
+   "name": "Wildmandli",
+   "native": null,
+   "culture": null,
+   "category": "wild folk",
+   "region_group": "Europe",
+   "region": "austria_switzerland_alps",
+   "description": "Small wild men of Alpine forests.",
+   "stands_for": "The people at the edge of society.",
+   "interpretations": [
+    "May reflect memories of hermits or isolated mountain people.",
+    "Related to the Wild Man figure of European carnivals."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "wildmandli",
+   "class": "folk",
+   "cat": "humanoid",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 4,
+    "elu": 7,
+    "ali": 1,
+    "int": 4,
+    "soc": 3
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Small wild men of Alpine forests.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "huldra",
+  "eintrag": {
+   "name": "Huldra",
+   "native": null,
+   "culture": null,
+   "category": "forest spirit",
+   "region_group": "Europe",
+   "region": "scandinavia_iceland",
+   "description": "Beautiful forest woman with a cow's tail who can marry humans if the tail is lost.",
+   "stands_for": "Temptation and the taming of the wild.",
+   "interpretations": [
+    "Losing the tail through marriage or baptism symbolizes absorption into settled society.",
+    "Also a modern symbol of the Scandinavian forest."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "huldra",
+   "class": "wild",
+   "stars": 3,
+   "stats": {
+    "mag": 5,
+    "phy": 6,
+    "elu": 7,
+    "ali": 0,
+    "ali_range": [
+     -3,
+     3
+    ],
+    "int": 6,
+    "soc": 7
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Beautiful forest woman with a cow or fox tail and sometimes a hollow back.",
+   "wiki": {
+    "summary": "The huldra is a forest woman of Scandinavian folklore who looks human but hides an animal's tail.",
+    "origin_and_history": "Her name probably comes from a word for 'hidden' or 'covered'. In Sweden a similar being is the skogsrå, the keeper of the forest.",
+    "stories_and_traits": "She is beautiful, but may have a cow's or fox's tail and sometimes a back like a hollow tree. She could be kind: some tales say she watched charcoal burners' kilns while they slept, in return for food.",
+    "today": "She appears in Scandinavian-inspired games and fiction.",
+    "think_about_it": "Why might people working alone in the forest wish for a watcher?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Hulder"
+    ]
+   },
+   "cat": "nature_spirit"
+  }
+ },
+ {
+  "id": "laum",
+  "eintrag": {
+   "name": "Laumė",
+   "native": null,
+   "culture": null,
+   "category": "fairy",
+   "region_group": "Europe",
+   "region": "baltic_finnic",
+   "description": "Baltic fairy or forest woman associated with weaving and spinning.",
+   "stands_for": "Women's work and fate.",
+   "interpretations": [
+    "Associated with spinning and weaving, and sometimes linked to the fate goddess Laima."
+   ],
+   "sources": [],
+   "research_note": "Link to the fate goddess Laima is a scholarly proposal; verify."
+  },
+  "spiel": {
+   "creature_sim_id": "laum",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 2,
+    "elu": 6,
+    "ali": 1,
+    "int": 6,
+    "soc": 4
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Baltic fairy or forest woman associated with weaving and spinning.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "leshy",
+  "eintrag": {
+   "name": "Leshy",
+   "native": null,
+   "culture": null,
+   "category": "forest spirit",
+   "region_group": "Europe",
+   "region": "slavic_eastern_europe",
+   "description": "Forest guardian who misleads travelers.",
+   "stands_for": "Forest disorientation and balance with hunters.",
+   "interpretations": [
+    "Wearing clothes inside out was said to break his spell.",
+    "Offerings acknowledged the forest as someone else's domain."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "leshy",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 6,
+    "elu": 8,
+    "ali": -1,
+    "int": 6,
+    "soc": 2,
+    "ali_range": [
+     -3,
+     1
+    ]
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Forest guardian who misleads travelers.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mavka",
+  "eintrag": {
+   "name": "Mavka",
+   "native": null,
+   "culture": null,
+   "category": "forest spirit",
+   "region_group": "Europe",
+   "region": "slavic_eastern_europe",
+   "description": "Ukrainian forest spirit of women who died unmarried or unborn.",
+   "stands_for": "Lost youth and the beauty and danger of the forest.",
+   "interpretations": [
+    "Lesya Ukrainka's play 'The Forest Song' made her a Ukrainian symbol of nature and love."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "mavka",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 7,
+    "ali": -1,
+    "int": 5,
+    "soc": 5
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Ukrainian forest spirit of women who died unmarried or unborn.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "basajaun",
+  "eintrag": {
+   "name": "Basajaun",
+   "native": null,
+   "culture": null,
+   "category": "forest lord",
+   "region_group": "Europe",
+   "region": "southern_europe",
+   "description": "Basque hairy forest lord who taught people farming and metalwork.",
+   "stands_for": "The wild teacher and guardian of herds.",
+   "interpretations": [
+    "In some tales humans trick him into giving up farming knowledge, marking the origin of agriculture."
+   ],
+   "sources": [],
+   "research_note": "Which tale gives up farming and ironwork knowledge varies; verify."
+  },
+  "spiel": {
+   "creature_sim_id": "basajaun",
+   "class": "folk",
+   "cat": "giant",
+   "stars": 3,
+   "stats": {
+    "mag": 5,
+    "phy": 8,
+    "elu": 6,
+    "ali": 3,
+    "int": 7,
+    "soc": 3
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Basque hairy forest lord who taught people farming and metalwork.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "chuhaister",
+  "eintrag": {
+   "name": "Chuhaister",
+   "native": null,
+   "culture": "Ukrainian (Carpathians, Hutsul)",
+   "category": "forest giant",
+   "region_group": "Europe",
+   "region": "czech_polish_ukrainian_bulgarian_albanian",
+   "description": "Tall wild man of the Carpathian forests, friendly to shepherds.",
+   "stands_for": "A benevolent wild spirit.",
+   "interpretations": [
+    "Reflects mountain-dweller reliance on the forest."
+   ],
+   "sources": [],
+   "research_note": "Check Hutsul ethnography."
+  },
+  "spiel": {
+   "creature_sim_id": "chuhaister",
+   "class": "folk",
+   "cat": "giant",
+   "stars": 2,
+   "stats": {
+    "mag": 3,
+    "phy": 8,
+    "elu": 7,
+    "ali": 3,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Tall wild man of the Carpathian forests, friendly to shepherds.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "samodiva",
+  "eintrag": {
+   "name": "Samodiva",
+   "native": null,
+   "culture": "Bulgarian",
+   "category": "forest fairy",
+   "region_group": "Europe",
+   "region": "czech_polish_ukrainian_bulgarian_albanian",
+   "description": "Beautiful forest fairies who dance until men die of exhaustion.",
+   "stands_for": "Temptation and the wild.",
+   "interpretations": [
+    "Close kin of the South Slavic vila."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "samodiva",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 7,
+    "ali": -2,
+    "int": 6,
+    "soc": 5
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Beautiful forest fairies who dance until men die of exhaustion.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "centaur",
+  "eintrag": {
+   "name": "Centaurs",
+   "native": null,
+   "culture": "Greek",
+   "category": "hybrid",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Beings with human torso and horse body; Chiron is wise, others are violent.",
+   "stands_for": "Civilization versus wildness.",
+   "interpretations": [
+    "One popular theory suggests the image arose when non-riding peoples first saw horse riders."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "centaur",
+   "class": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 2,
+    "phy": 8,
+    "elu": 3,
+    "ali": 0,
+    "ali_range": [
+     -3,
+     4
+    ],
+    "int": 6,
+    "soc": 4
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Horse-bodied people known for wildness; Chiron is the wise exception and teacher of heroes.",
+   "wiki": {
+    "summary": "A centaur has the upper body of a human and the body of a horse.",
+    "origin_and_history": "Centaurs come from Greek mythology. One popular theory says that people unfamiliar with riding saw horsemen and imagined a single creature, but this is not proven.",
+    "stories_and_traits": "Many centaurs are wild. At the wedding of the Lapith king Pirithous they started a famous fight, a scene often shown in Greek art. Chiron is different: wise, gentle and a teacher of heroes.",
+    "today": "Centaurs appear in fantasy such as Percy Jackson, where Chiron runs a training camp, and in the constellation Centaurus.",
+    "think_about_it": "The centaur is half human, half animal. What might the Greeks have wanted to say with that?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Centaur"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ },
+ {
+  "id": "dryad",
+  "eintrag": {
+   "name": "Nymphs (Naiads, Dryads, Oreads)",
+   "native": null,
+   "culture": "Greek",
+   "category": "nature spirits",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Female spirits of waters, trees and mountains.",
+   "stands_for": "The life of natural places.",
+   "interpretations": [
+    "A dryad's life is tied to her tree, which makes felling trees an act with moral weight."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "dryad",
+   "class": "wild",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 7,
+    "ali": 2,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Tree nymphs; the hamadryad's life is bound to a single tree.",
+   "wiki": {
+    "summary": "A dryad is a tree nymph of Greek mythology.",
+    "origin_and_history": "The name comes from drys, Greek for 'oak'. Today it is used for tree nymphs in general.",
+    "stories_and_traits": "Dryads lived very long. A hamadryad was bound to one tree and died with it. People who harmed trees without first honouring the nymphs could be punished.",
+    "today": "Dryads appear in Keats's poetry and in C. S. Lewis's Narnia.",
+    "think_about_it": "How might belief in dryads change the way someone treats a forest?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Dryad"
+    ]
+   },
+   "cat": "nature_spirit"
+  }
+ },
+ {
+  "id": "green-man",
+  "eintrag": {
+   "name": "Green Man",
+   "native": null,
+   "culture": "British and European",
+   "category": "foliate figure",
+   "region_group": "Europe",
+   "region": "celtic_british",
+   "description": "Face with leaves growing from the mouth, carved in medieval churches.",
+   "stands_for": "Renewal of nature.",
+   "interpretations": [
+    "The name was coined in 1939 by Lady Raglan; whether it reflects pagan survival is disputed."
+   ],
+   "sources": [],
+   "research_note": "Check Lady Raglan's 1939 coinage and the debate about pagan survival."
+  },
+  "spiel": {
+   "creature_sim_id": "green-man",
+   "class": "wild",
+   "cat": "plant",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 6,
+    "ali": 2,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Face with leaves growing from the mouth, carved in medieval churches.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "werewolf",
+  "eintrag": {
+   "name": "Werewolf",
+   "native": null,
+   "culture": "European",
+   "category": "shapeshifter",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Person who turns into a wolf, by curse, magic or condition.",
+   "stands_for": "The beast within.",
+   "interpretations": [
+    "Trials in the 16th and 17th centuries treated it as a crime of witchcraft; rabies and mental illness are sometimes proposed as explanations."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "werewolf",
+   "class": "folk",
+   "stars": 2,
+   "stats": {
+    "mag": 3,
+    "phy": 8,
+    "elu": 6,
+    "ali": -3,
+    "int": 4,
+    "soc": 5
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "fsk_reason": "executions and torture",
+   "background": "Human turning wolf; the full-moon rule is largely popularised by film.",
+   "wiki": {
+    "summary": "A werewolf is a person who turns into a wolf.",
+    "origin_and_history": "Very old stories tell of such changes, for example the Greek tale of Lycaon.",
+    "stories_and_traits": "In early modern Europe some people were executed as werewolves, at times after confessions forced by torture.",
+    "today": "The film The Wolf Man (1941) made the werewolf a horror star.",
+    "think_about_it": "Why is a confession made under torture not trustworthy?",
+    "sources": [
+     "https://www.history.com/topics/folklore/history-of-the-werewolf-legend"
+    ]
+   },
+   "cat": "shapeshifter"
+  }
+ },
+ {
+  "id": "unicorn",
+  "eintrag": {
+   "name": "Unicorn",
+   "native": null,
+   "culture": "European (from Greek reports on India)",
+   "category": "horned beast",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "White horse-like animal with a single horn, said to be tamed only by a maiden.",
+   "stands_for": "Purity and rarity.",
+   "interpretations": [
+    "Greek writers described Indian wild asses or rhinoceros-like animals; medieval Christian art made it a symbol of Christ."
+   ],
+   "sources": [],
+   "research_note": "Check the Greek reports (Ctesias) and medieval symbolism."
+  },
+  "spiel": {
+   "creature_sim_id": "unicorn",
+   "class": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 6,
+    "elu": 9,
+    "ali": 5,
+    "int": 6,
+    "soc": 1
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "One-horned beast of purity whose horn counters poison.",
+   "wiki": {
+    "summary": "A unicorn is a horse-like animal with a single horn.",
+    "origin_and_history": "Ancient Greek writers thought it was a real animal living in India.",
+    "stories_and_traits": "In medieval stories it stood for purity and could be tamed only by a maiden. Its horn was thought to detect poison; many such 'horns' were narwhal tusks.",
+    "today": "The unicorn is a national symbol of Scotland and a favourite in children's culture.",
+    "think_about_it": "How could a narwhal tusk convince people that unicorns were real?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Unicorn"
+    ]
+   },
+   "cat": "beast"
+  }
+ },
+ {
+  "id": "baba-yaga",
+  "eintrag": {
+   "name": "Baba Yaga",
+   "native": "Баба-яга",
+   "culture": null,
+   "category": "forest witch",
+   "region_group": "Russia and Siberia",
+   "region": "russia",
+   "description": "Old woman in a hut on chicken legs who flies in a mortar and may help or devour visitors.",
+   "stands_for": "The ambiguous border between life and death, nurture and danger.",
+   "interpretations": [
+    "Propp read her as a guardian of the land of the dead and a figure in initiation rites.",
+    "Feminist readings see an independent woman outside social control; others see a memory of an older goddess.",
+    "Her hut is often read as a burial hut or house of the dead, with its bone fence and skulls."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "baba-yaga",
+   "class": "folk",
+   "cat": "caster",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 5,
+    "elu": 5,
+    "ali": 0,
+    "int": 9,
+    "soc": 2,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Old woman in a hut on chicken legs who flies in a mortar and may help or devour visitors.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ }
+]

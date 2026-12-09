@@ -12,7 +12,7 @@ import { useGemerkt, usePerson } from "@/hooks/useGemerkt";
 import { useStandMelden } from "@/hooks/useSimStand";
 import { GEGENSTAENDE, KARTEN, REGIONEN, t, texteLaden, type Karte, type Sprache, type WesenText } from "@/lib/bestiarium/daten";
 import { abgeben, aufheben, begegnungsArt, leererStand, mitStufe, versteckt, zaehlen, type Art, type Stand } from "@/lib/bestiarium/stand";
-import { DORFLEUTE, gegenstandPlaetze, KARTEN_DER_REGIONEN, unterwegs, wesenPlaetze, zufallAus, type Punkt } from "@/lib/bestiarium/welt";
+import { DORFLEUTE, gegenstandPlaetze, KARTEN_DER_REGIONEN, reiseZiele, unterwegs, WEGWEISER, wesenPlaetze, zufallAus, type Punkt } from "@/lib/bestiarium/welt";
 import Welt, { type WeltObjekt } from "./Welt";
 import Sammelbuch from "./Sammelbuch";
 import { Begegnung, Fenster } from "./Begegnung";
@@ -57,6 +57,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const [neu, setNeu] = useState<string | null>(null);
   const [meldung, setMeldung] = useState<string | null>(null);
   const [kampf, setKampf] = useState<Kampf | null>(null);
+  const [reise, setReise] = useState(false);
   const { melden } = useStandMelden("bestiarium");
   const region = stand.region;
   const karte = KARTEN_DER_REGIONEN[region];
@@ -97,6 +98,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       const g = GEGENSTAENDE[d.gegenstand];
       os.push({ id: `d:${d.schluessel}`, p: d.p, art: "ding", label: t(g?.name, sprache), render: () => <span className="be-schweben text-xl drop-shadow" aria-hidden>{g?.icon}</span> });
     }
+    if (WEGWEISER[region]) os.push({ id: "r:wegweiser", p: WEGWEISER[region], art: "person", label: de ? "Wegweiser" : "Signpost",
+      render: () => <span className="text-3xl drop-shadow" aria-hidden>🪧</span> });
     for (const n of DORFLEUTE[region] ?? []) {
       os.push({ id: `p:${n.id}`, p: n.p, art: "person", label: n.name[sprache],
         render: () => <Sprite src={npcBild(n.figur)} frame={{ x: 0, y: 0, w: 32, h: 32 }} scale={1.5} /> });
@@ -106,6 +109,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
 
   const ansprechen = (id: string) => {
     const [art, rest] = [id.slice(0, 1), id.slice(2)];
+    if (art === "r") { setReise(true); return; }
     if (art === "w") {
       const k = wesen.find(x => x.id === rest);
       if (k) setBegegnung({ karte: k, art: begegnungsArt(k) });
@@ -115,9 +119,10 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       if (n.id === "lexi") { setGespraech(lexi()); return; }
       if (n.id === "hueter") {
         const deck = aktuellesDeck(stand);
-        if (stand.hueter?.includes(region)) { setGespraech({ wer: n.name[sprache], zeilen: [de ? "Du hast mich schon besiegt. Das nächste Kapitel wartet, sobald die Seiten der anderen Regionen geprüft sind." : "You have beaten me already. The next chapter opens once the pages of the other regions are checked."] }); return; }
+        if (stand.hueter?.includes(region)) { setGespraech({ wer: n.name[sprache], zeilen: [de ? "Du hast mich schon besiegt. Der Wegweiser zeigt dir die Wege in die Nachbarregionen." : "You have beaten me already. The signpost shows you the roads to the neighbouring regions."] }); return; }
         if (!deck) { setGespraech({ wer: n.name[sprache], zeilen: [de ? "Komm wieder, wenn du ein Deck aus 12 Karten hast." : "Come back when you have a 12-card deck."] }); return; }
-        setGespraech({ wer: n.name[sprache], zeilen: [de ? "Ich hüte dieses Kapitel. Schlag mich im Duell mit meinen stärksten Karten, dann ist das Dorf geschafft." : "I keep this chapter. Beat my strongest cards in a duel and the village is done."], hueter: true });
+        const kapitel = t(REGIONEN[region]?.name, sprache);
+        setGespraech({ wer: n.name[sprache], zeilen: [de ? `Ich hüte das Kapitel »${kapitel}«. Schlag mich im Duell mit den stärksten Karten dieser Gegend, dann öffnen sich die Wege in die Nachbarregionen.` : `I keep the chapter “${kapitel}”. Beat the strongest cards of this land in a duel and the roads to the neighbouring regions open.`], hueter: true });
         return;
       }
       // Gerücht über ein noch unbekanntes Wesen, das man schon finden kann
@@ -154,7 +159,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   };
 
   const z = zaehlen(stand, region);
-  const fenster = !!begegnung || !!gespraech || !stand.intro || !!kampf;
+  const fenster = !!begegnung || !!gespraech || !stand.intro || !!kampf || reise;
 
   return (
     <div className="max-w-[var(--seite-breite)] mx-auto p-4 flex flex-col gap-4">
@@ -198,7 +203,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
             } else if (ende === "sieg0" && kampf.hueter) {
               setStand(s => ({ ...s, hueter: [...new Set([...(s.hueter ?? []), region])] }));
               melden.erkundet(`Hüter besiegt: ${t(REGIONEN[region]?.name, "de")}`, "hueter");
-              setGespraech({ wer: kampf.gegner, zeilen: [de ? "Gut gespielt! Das Kapitel »Dorf und Hof« ist geschafft. Die nächsten Regionen öffnen sich, sobald ihre Seiten geprüft sind." : "Well played! The chapter “Village and farm” is done. The next regions open once their pages are checked."] });
+              const kapitel = t(REGIONEN[region]?.name, sprache);
+              setGespraech({ wer: kampf.gegner, zeilen: [de ? `Gut gespielt! Das Kapitel »${kapitel}« ist geschafft. Am Wegweiser kannst du jetzt in die Nachbarregionen reisen.` : `Well played! The chapter “${kapitel}” is done. At the signpost you can now travel to the neighbouring regions.`] });
             }
             setKampf(null);
           }} />
@@ -206,7 +212,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         <DeckWahl stand={stand} sprache={sprache} setDeck={deck => setStand(s => ({ ...s, deck }))} />
       ) : reiter === "welt" ? (
         <div className="relative">
-          <Welt karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? undefined} onPos={setPos} />
+          <Welt key={region} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? undefined} onPos={setPos} />
           {meldung && <div className="absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-surface px-3 py-1 text-sm font-semibold shadow" role="status">{meldung}</div>}
         </div>
       ) : (
@@ -231,6 +237,29 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
             </div>
           </div>
           <div className="flex justify-end"><button className="btn-primary" autoFocus onClick={() => setStand(s => ({ ...s, intro: true }))}>{de ? "Los geht's" : "Let's go"}</button></div>
+        </Fenster>
+      )}
+
+      {reise && (
+        <Fenster titel={de ? "Wegweiser" : "Signpost"} onSchliessen={() => setReise(false)}>
+          <h2 className="font-bold">🪧 {de ? "Wohin?" : "Where to?"}</h2>
+          <ul className="flex flex-col gap-2">
+            {reiseZiele(stand, region).map(z => {
+              const kann = z.offen && z.gebaut;
+              return (
+                <li key={z.region} className="flex flex-wrap items-center gap-2">
+                  <button type="button" className={kann ? "btn-primary" : "btn-secondary"} disabled={!kann} onClick={() => {
+                    setStand(s => ({ ...s, region: z.region }));
+                    setPos(null); setReise(false);
+                    melden.erkundet(`Gereist: ${t(REGIONEN[z.region]?.name, "de")}`);
+                  }}>{kann ? "➜" : "🔒"} {t(REGIONEN[z.region]?.name, sprache)}</button>
+                  {!z.offen && <span className="text-xs text-muted">{de ? `Besiege zuerst den Hüter: ${t(REGIONEN[z.ueber ?? region]?.name, sprache)}` : `Beat the keeper first: ${t(REGIONEN[z.ueber ?? region]?.name, sprache)}`}</span>}
+                  {z.offen && !z.gebaut && <span className="text-xs text-muted">{de ? "Die Seiten dieser Region werden noch geprüft." : "The pages of this region are still being checked."}</span>}
+                </li>
+              );
+            })}
+          </ul>
+          <div className="flex justify-end"><button className="btn-secondary" autoFocus onClick={() => setReise(false)}>{de ? "Hierbleiben" : "Stay here"}</button></div>
         </Fenster>
       )}
 

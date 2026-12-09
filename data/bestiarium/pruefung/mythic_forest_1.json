@@ -1,0 +1,719 @@
+{
+ "leanan-s-dhe": {
+  "name": {"de": "Leanan Sídhe", "en": "Leanan Sídhe"},
+  "hintergrund": {"de": "Schöne Elfenfrau der Feenvölker Irlands. Ihre Liebe schenkt Inspiration, doch Künstler leben dann oft kurz.", "en": "A beautiful fairy woman of Irish lore. Her love brings inspiration, but artists are said to live short lives."},
+  "wiki": {
+   "de": {
+    "summary": "Die Leannán Sídhe (»Feen-Geliebte«) ist eine schöne Frau aus dem Feenvolk der Aos Sí, die sich einen Menschen als Liebsten sucht. Wer ihr folgt, lebt kurz, aber voller Eingebung.",
+    "origin_and_history": "Sie stammt aus der irischen Überlieferung, es gibt auch schottische und Manx-Formen. Bekannt wurde sie vor allem im späten 19. Jahrhundert, als sich Dichter für alte keltische Geschichten begeisterten. Jane Wilde erwähnte sie 1887.",
+    "stories_and_traits": "Der Dichter W. B. Yeats machte sie zu einer düsteren »Muse der Gälen«: Sie schenkt Inspiration und verlangt dafür Liebe. Bei ihm endet das oft mit Wahnsinn und frühem Tod. Wer sie zurückweist, wird nach dieser Erzählung ihr Diener. Dass sie Genie gegen das Leben tauscht, ist also vor allem Yeats' Version.",
+    "today": "Sie taucht in Gedichten, Romanen und Horrorfilmen auf, etwa im Film »MUSE« von 2017. Viele sehen in ihr ein Bild dafür, dass Kreativität viel Kraft kosten kann.",
+    "think_about_it": "Kann Begeisterung für eine Sache einen Menschen auch ausbrennen? Woran merkst du, wann du eine Pause brauchst?"
+   },
+   "en": {
+    "summary": "The leannán sídhe ('fairy lover') is a beautiful woman of the Aos Sí who takes a human as her beloved. Those who follow her are said to live briefly but full of inspiration.",
+    "origin_and_history": "She comes from Irish tradition, with Scottish and Manx forms too. She became famous in the late 19th century, when writers loved old Celtic tales. Jane Wilde mentioned her in 1887.",
+    "stories_and_traits": "The poet W. B. Yeats turned her into a darker 'Gaelic muse': she gives inspiration and asks for love in return. In his version this often ends in madness and an early death. Anyone who refuses her becomes her servant. So the trade of genius for life is mostly Yeats's version.",
+    "today": "She appears in poems, novels and horror films, such as the 2017 film MUSE. Many see her as a picture of how creativity can cost a lot of strength.",
+    "think_about_it": "Can being passionate about something also burn a person out? How do you notice when you need a break?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Leanan_sídhe"],
+  "korrekturen": "Entwurf »Genie gegen das Leben des Künstlers« ist nur Yeats' Version, nicht alte Überlieferung; sie schenkt Inspiration, nicht Genie. Ablehnung macht den Menschen zu ihrem Diener (laut Quelle).",
+  "fsk": 12,
+  "fsk_grund": "Thema früher Tod und Wahnsinn, nur angedeutet.",
+  "begegnung": "riddle",
+  "quiz": [
+   {"frage": {"de": "Welcher Dichter machte die Leannán Sídhe zur düsteren Muse?", "en": "Which poet made the leannán sídhe into a darker muse?"}, "antworten": {"de": ["W. B. Yeats", "Shakespeare", "Goethe"], "en": ["W. B. Yeats", "Shakespeare", "Goethe"]}},
+   {"frage": {"de": "Was bedeutet »Leannán Sídhe«?", "en": "What does 'leannán sídhe' mean?"}, "antworten": {"de": ["Feen-Geliebte", "Hügelwächterin", "Nachtsängerin"], "en": ["Fairy lover", "Hill guardian", "Night singer"]}}
+  ],
+  "spur": {"de": "Man sagt, eine schöne Fremde flüstere Malern und Dichtern Ideen ein, und manche kämen davon nie mehr los.", "en": "They say a beautiful stranger whispers ideas to painters and poets, and some never get free of her."},
+  "gruss": {"de": "Du trägst ein Lied in dir, das noch niemand gehört hat. Möchtest du es hören?", "en": "You carry a song nobody has heard yet. Would you like to hear it?"},
+  "raetsel": {
+   "frage": {"de": "Ich habe Städte, aber keine Häuser, Berge, aber keine Bäume, und Wasser, aber keine Fische. Was bin ich?", "en": "I have cities but no houses, mountains but no trees, and water but no fish. What am I?"},
+   "antworten": {"de": ["Eine Landkarte", "Ein Traum", "Ein Gemälde"], "en": ["A map", "A dream", "A painting"]},
+   "geloest": {"de": "Klug erkannt! Du siehst die Welt mit offenen Augen.", "en": "Well seen! You look at the world with open eyes."},
+   "falsch": {"de": "Nicht ganz. Such weiter, die Antwort liegt auf Papier.", "en": "Not quite. Keep looking; the answer lies on paper."}
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "hulduf-lk": {
+  "name": {"de": "Huldufólk", "en": "Huldufólk"},
+  "hintergrund": {"de": "Isländisches »verborgenes Volk« in Felsen und Hügeln. Auch heute wird Rücksicht auf ihre Steine genommen.", "en": "Iceland's 'hidden people' who live in rocks and hills. Even today, people sometimes take care around their stones."},
+  "wiki": {
+   "de": {
+    "summary": "Das Huldufólk (»verborgenes Volk«) lebt der isländischen Überlieferung nach in Felsen und Hügeln und zeigt sich nur, wenn es will. Es ist eng mit den Elfen (álfar) verbunden.",
+    "origin_and_history": "Die Geschichten gehören zur isländischen und färöischen Volkskunde und hängen mit der rauen Landschaft zusammen. Man erzählte sie auch rund um Feste wie Weihnachten und Mittsommer. Die Huldufólk sehen Menschen ähnlich und leben in einer Parallelwelt.",
+    "stories_and_traits": "Wer an Felsen vorbeikommt, geht besser achtsam damit um, denn dort könnten sie wohnen. 2013 wurde der Bau einer Straße bei Álftanes verzögert, weil Menschen protestierten. Am Ende führte die Straße um einen auffälligen Felsen herum, offiziell zum Schutz des Kulturerbes.",
+    "today": "Umfragen zeigen: Nur etwa 7 bis 8 Prozent der Isländer sind sicher, dass es Elfen gibt. Etwa 45 Prozent halten es für möglich. Viele sagen aber nur, dass sie es nicht ausschließen wollen. Die Touristik vereinfacht die Geschichten oft.",
+    "think_about_it": "Warum schützen Menschen manche Orte, auch wenn sie nicht sicher sind, ob dort jemand wohnt?"
+   },
+   "en": {
+    "summary": "The huldufólk ('hidden people') are said in Icelandic tradition to live in rocks and hills and to show themselves only when they choose. They are closely tied to elves (álfar).",
+    "origin_and_history": "The stories belong to Icelandic and Faroese folklore and are linked to the harsh landscape. They were also told around festivals such as Christmas and Midsummer. The huldufólk look much like humans and live in a parallel world.",
+    "stories_and_traits": "People passing rocks take care, because the hidden folk might live there. In 2013 a road project near Álftanes was delayed after protests. In the end the road was routed around a striking rock, officially to protect cultural heritage.",
+    "today": "Surveys show that only about 7 to 8 percent of Icelanders are certain elves exist, and about 45 percent think it possible. Critics say many simply do not want to rule it out. Tourism often simplifies the stories.",
+    "think_about_it": "Why do people protect some places even when they are not sure that anyone lives there?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Huldufólk"],
+  "korrekturen": "Entwurf »ernst genommen bei der Straßenplanung« präzisiert: 2013 wurde eine Straße offiziell aus Gründen des Kulturerbes umgeleitet; Umfragezahlen und Kritik ergänzt (nur ein kleiner Teil ist sicher).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {"frage": {"de": "Wie viel Prozent der Isländer sind laut Umfragen sicher, dass es Elfen gibt?", "en": "According to surveys, what share of Icelanders are certain that elves exist?"}, "antworten": {"de": ["etwa 7 bis 8 Prozent", "etwa 50 Prozent", "fast alle"], "en": ["about 7 to 8 percent", "about 50 percent", "almost all"]}},
+   {"frage": {"de": "Was geschah 2013 bei einem Straßenbau nahe Álftanes?", "en": "What happened in 2013 at a road project near Álftanes?"}, "antworten": {"de": ["Die Straße wurde um einen Felsen herumgeführt", "Die Straße wurde gar nicht gebaut", "Der Felsen wurde gesprengt"], "en": ["The road was routed around a rock", "The road was never built", "The rock was blasted away"]}}
+  ],
+  "spur": {"de": "Man erzählt, auf der Hochebene lasse man den großen Stein besser in Ruhe, dort wohne jemand.", "en": "They say that on the high ground you had better leave the big stone alone, because someone lives there."},
+  "gruss": {"de": "Du siehst uns nur, weil wir es zulassen. Sei freundlich zu den Steinen.", "en": "You only see us because we allow it. Be kind to the stones."},
+  "raetsel": {
+   "frage": {"de": "Je mehr du davon nimmst, desto mehr lässt du hinter dir. Was ist es?", "en": "The more of them you take, the more you leave behind. What are they?"},
+   "antworten": {"de": ["Schritte", "Steine", "Wörter"], "en": ["Steps", "Stones", "Words"]},
+   "geloest": {"de": "Richtig! Geh ruhig weiter, aber leise.", "en": "Correct! Walk on, but walk quietly."},
+   "falsch": {"de": "Leider nein. Denk an einen Weg über den Hügel.", "en": "Sadly no. Think of a path over the hill."}
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "korrigan": {
+  "name": {"de": "Korrigan", "en": "Korrigan"},
+  "hintergrund": {"de": "Zwergenhafte Feen aus der Bretagne. Sie tanzen nachts an Quellen und Dolmen, und es heißt, sie tauschen Kinder.", "en": "Dwarf-like fairies of Brittany. They dance at night by springs and dolmens, and are said to swap children."},
+  "wiki": {
+   "de": {
+    "summary": "Korrigans sind kleine Feen oder zwergenhafte Geister aus der bretonischen Volkskunde. Der Name bedeutet etwa »kleiner Zwerg«.",
+    "origin_and_history": "Sie gehören zur Bretagne, und örtlich gibt es viele Namen und Beschreibungen. Manche Schreiber sehen sie als Wasserwesen, andere als Zwerge. Mit Dolmen, alten Steingräbern, werden sie in Erzählungen verbunden.",
+    "stories_and_traits": "Sie haben schönes Haar, singen, kämmen sich und zeigen sich an Brunnen und Quellen, wo sie bei Vollmond tanzen. Es heißt, sie können die Zukunft sehen und ihre Gestalt wechseln. Viele Geschichten erzählen, dass sie Kinder stehlen und Wechselbälger zurücklassen. In der Nacht zu Samhain (31. Oktober) sollen sie bei den Dolmen lauern.",
+    "today": "Der Name taucht in Liedern und Fantasy-Listen auf. Ob die Korrigans Erinnerungen an frühere Völker bewahren, ist nur eine Vermutung und nicht belegt.",
+    "think_about_it": "Warum erzählen sich Menschen gern Geschichten über Orte, an denen man nachts besser nicht allein ist?"
+   },
+   "en": {
+    "summary": "Korrigans are small fairies or dwarf-like spirits from Breton folklore. The name means roughly 'little dwarf'.",
+    "origin_and_history": "They belong to Brittany, and local names and descriptions vary a lot. Some writers see them as water spirits, others as dwarves. Stories link them with dolmens, old stone tombs.",
+    "stories_and_traits": "They have beautiful hair, sing, comb themselves and show up at wells and springs, where they dance by the full moon. They are said to see the future and change shape. Many tales say they steal children and leave changelings behind. On the night of Samhain (31 October) they are said to lurk near dolmens.",
+    "today": "The name appears in songs and lists of fantasy beings. Whether korrigans keep memories of earlier peoples is only a guess and not proven.",
+    "think_about_it": "Why do people like telling stories about places where you should not be alone at night?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Korrigan"],
+  "korrekturen": "Entwurf »tanzen nachts und stehlen Kinder« bestätigt, aber als Erzählung gekennzeichnet; »Erinnerung an frühere Völker« bleibt Vermutung ohne Beleg; Dolmen-Verbindung nur über Samhain-Erzählung belegt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {"frage": {"de": "Wo tanzen die Korrigans laut Wiki bei Vollmond?", "en": "According to the wiki, where do korrigans dance by the full moon?"}, "antworten": {"de": ["An Brunnen und Quellen", "Auf Berggipfeln", "In Kirchen"], "en": ["At wells and springs", "On mountain tops", "In churches"]}},
+   {"frage": {"de": "Was bedeutet der Name Korrigan ungefähr?", "en": "What does the name korrigan roughly mean?"}, "antworten": {"de": ["Kleiner Zwerg", "Nachtfalter", "Wasserfrau"], "en": ["Little dwarf", "Night moth", "Water woman"]}}
+  ],
+  "spur": {"de": "Im Dorf heißt es, an manchen Mondnächten höre man hinter den alten Steinen Gesang, und man solle dann nicht hinsehen.", "en": "In the village they say that on some moonlit nights you can hear singing behind the old stones, and you should not look."},
+  "gruss": {"de": "Tanz mit uns oder geh vorbei. Aber stell dich uns nicht in den Weg!", "en": "Dance with us or pass by. But do not stand in our way!"},
+  "raetsel": {
+   "frage": {"de": "Ich habe Zähne und beiße doch nicht. Was bin ich?", "en": "I have teeth but I do not bite. What am I?"},
+   "antworten": {"de": ["Ein Kamm", "Eine Säge im Wald", "Ein Hund"], "en": ["A comb", "A saw in the woods", "A dog"]},
+   "geloest": {"de": "Ha, richtig! Der macht mein Haar schön.", "en": "Ha, right! It makes my hair beautiful."},
+   "falsch": {"de": "Falsch gedacht. Es liegt auf meinem Waschstein, neben dem Spiegel.", "en": "Wrong guess. It lies on my washing stone next to the mirror."}
+  },
+  "hilfe": {
+   "gegenstand": "blume",
+   "bitte": {"de": "Für unseren Tanz am Brunnen fehlt uns eine Blume fürs Haar. Bringst du eine?", "en": "For our dance by the well we are missing a flower for our hair. Will you bring one?"},
+   "dank": {"de": "Wie schön sie leuchtet! Heute Nacht tanzen wir für dich.", "en": "How beautifully it glows! Tonight we dance for you."}
+  },
+  "gespraech": null
+ },
+ "tylwyth-teg": {
+  "name": {"de": "Tylwyth Teg", "en": "Tylwyth Teg"},
+  "hintergrund": {"de": "Die »Schöne Familie« aus Wales. Sie tanzen in Feenringen, und es heißt, sie locken Menschen mit in die Nacht.", "en": "Wales's 'Fair Family'. They dance in fairy rings and are said to lead people off into the night."},
+  "wiki": {
+   "de": {
+    "summary": "Tylwyth Teg ist das häufigste walisische Wort für das Feenvolk. Es bedeutet auf Mittelwalisisch »Schöne Familie«.",
+    "origin_and_history": "Das Wort gehört zur Überlieferung in Wales und entspricht den englischen »fairies« und den irischen Aos Sí. Andere Namen sind Bendith y Mamau, Gwyllion und Ellyllon.",
+    "stories_and_traits": "Man beschreibt sie als hellhaarig. Sie tanzen und bilden Feenringe, leben unter der Erde oder unter Wasser und schenken Reichtum, der verschwindet, wenn man davon erzählt. Feenfrauen sollen verschwinden, wenn sie Eisen berühren. Früher stellte man ihnen Schalen mit Milch hin.",
+    "today": "Sie leben in walisischen Märchen weiter, und der Feenring im Wald ist bis heute ein bekanntes Bild.",
+    "think_about_it": "Warum stellte man Wesen etwas zu essen hin, die man nur aus Erzählungen kennt?"
+   },
+   "en": {
+    "summary": "Tylwyth Teg is the most common Welsh word for fairy folk. In Middle Welsh it means 'Fair Family'.",
+    "origin_and_history": "The word belongs to Welsh tradition and matches English 'fairies' and Ireland's Aos Sí. Other names are Bendith y Mamau, Gwyllion and Ellyllon.",
+    "stories_and_traits": "They are described as fair-haired. They dance and make fairy rings, live underground or underwater, and give riches that vanish if you speak of them. Fairy wives are said to vanish if they touch iron. People once left bowls of milk out for them.",
+    "today": "They live on in Welsh tales, and the fairy ring in the woods is still a well-known image.",
+    "think_about_it": "Why would people leave food for beings they only knew from stories?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Tylwyth_Teg"],
+  "korrekturen": "Entwurf »locken Menschen weg«: belegt ist vor allem, dass sie Kinder holen und Wechselbälger lassen; hier nur kurz und kindgerecht erwähnt. »Eisen und Respekt schützen« nur teilweise belegt (Feenfrauen verschwinden bei Eisen; Milch als Gabe).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {"frage": {"de": "Was bedeutet »Tylwyth Teg« auf Deutsch?", "en": "What does 'Tylwyth Teg' mean in English?"}, "antworten": {"de": ["Schöne Familie", "Nachtvolk", "Hügelkinder"], "en": ["Fair Family", "Night folk", "Hill children"]}},
+   {"frage": {"de": "Was stellte man den Tylwyth Teg früher hin?", "en": "What did people once leave out for the Tylwyth Teg?"}, "antworten": {"de": ["Schalen mit Milch", "Brot und Salz", "Kerzen"], "en": ["Bowls of milk", "Bread and salt", "Candles"]}}
+  ],
+  "spur": {"de": "Die Alten warnen, man solle nach einem Fest nicht allein durch den Ring aus hellem Gras nach Hause gehen.", "en": "The old folk warn you not to walk home alone through the ring of pale grass after a feast."},
+  "gruss": {"de": "Die Nacht ist schön, nicht wahr? Bleib ein Weilchen und tanz mit uns.", "en": "The night is lovely, is it not? Stay a while and dance with us."},
+  "raetsel": {
+   "frage": {"de": "Je mehr es trocknet, desto nasser wird es. Was ist es?", "en": "The more it dries, the wetter it gets. What is it?"},
+   "antworten": {"de": ["Ein Handtuch", "Ein Fluss", "Ein Schwamm im Regen"], "en": ["A towel", "A river", "A sponge in the rain"]},
+   "geloest": {"de": "Genau! Du denkst klar. Das gefällt uns.", "en": "Exactly! You think clearly. We like that."},
+   "falsch": {"de": "Nein. Denk an das, was du nach dem Waschen benutzt.", "en": "No. Think of what you use after washing."}
+  },
+  "hilfe": {
+   "gegenstand": "milch",
+   "bitte": {"de": "Früher bekamen wir jeden Abend eine Schale Milch. Hast du eine Kanne für uns?", "en": "We used to get a bowl of milk every evening. Do you have a jug for us?"},
+   "dank": {"de": "Wie freundlich! Du bist uns willkommen.", "en": "How kind! You are welcome among us."}
+  },
+  "gespraech": null
+ },
+ "trows": {
+  "name": {"de": "Trows", "en": "Trows"},
+  "hintergrund": {"de": "Trollähnliche Wesen aus Orkney und Shetland. Sie hausen in Hügeln und streifen nachts umher.", "en": "Troll-like beings of Orkney and Shetland. They live in mounds and roam at night."},
+  "wiki": {
+   "de": {
+    "summary": "Trows sind boshafte oder neckische Geister aus der Volkskunde von Orkney und Shetland. Manchmal sind sie Riesen, manchmal kleine graue Feen.",
+    "origin_and_history": "Das Wort »trow« kommt aus dem Norn, der nordischen Sprache der Inseln, und ist mit »Troll« und »Draugr« verwandt. Das zeigt, wie stark die Inseln von Skandinavien geprägt waren.",
+    "stories_and_traits": "Trows leben in Erdhügeln, den »trowie knowes«, und kommen nur nach Einbruch der Dunkelheit heraus. Sie lieben Musik und sollen Musiker zu ihren Hügeln locken. Manche Geigenmelodien auf Shetland sollen von Trows stammen. Seetrows klauen Fischern den Fang. Über Trows zu sprechen galt als tabu.",
+    "today": "Die Geschichten leben in Liedern, Büchern und Festen der Inseln weiter.",
+    "think_about_it": "Warum haben Menschen, die nachts im Dunkeln arbeiten mussten, sich Wesen der Nacht ausgedacht?"
+   },
+   "en": {
+    "summary": "Trows are mischievous or malignant spirits from the folklore of Orkney and Shetland. Sometimes they are giants, sometimes small grey fairies.",
+    "origin_and_history": "The word 'trow' comes from Norn, the Norse language of the islands, and is related to 'troll' and 'draugr'. It shows how strongly Scandinavia shaped the islands.",
+    "stories_and_traits": "Trows live in earthen mounds called 'trowie knowes' and come out only after dark. They love music and are said to lure musicians to their mounds. Some Shetland fiddle tunes are said to come from trows. Sea-trows steal fish from fishermen's lines. Speaking about trows was taboo.",
+    "today": "The stories live on in songs, books and festivals on the islands.",
+    "think_about_it": "Why might people who had to work in the dark have invented beings of the night?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Trow_(folklore)"],
+  "korrekturen": "Entwurf »stehlen Menschen oder Güter«: belegt ist das Anlocken von Musikern und der Fischdiebstahl der Seetrows; »Menschen stehlen« abgeschwächt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {"frage": {"de": "Wie heißen die Hügel, in denen Trows leben?", "en": "What are the mounds where trows live called?"}, "antworten": {"de": ["Trowie knowes", "Fairy forts", "Drow caves"], "en": ["Trowie knowes", "Fairy forts", "Drow caves"]}},
+   {"frage": {"de": "Welche Sprache liegt dem Wort »trow« zugrunde?", "en": "Which language does the word 'trow' come from?"}, "antworten": {"de": ["Norn", "Walisisch", "Latein"], "en": ["Norn", "Welsh", "Latin"]}}
+  ],
+  "spur": {"de": "Die Fischer flüstern, manchmal fehle am Morgen Fisch an der Leine, und man solle dann nicht darüber reden.", "en": "The fishermen whisper that sometimes fish are missing from the line in the morning, and you should not talk about it."},
+  "gruss": {"de": "Wer geht da im Dunkeln über unseren Hügel? Zeig, was du kannst!", "en": "Who walks across our mound in the dark? Show what you can do!"},
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "nymph": {
+  "name": {"de": "Nymphen (Najaden, Dryaden, Oreaden)", "en": "Nymphs (Naiads, Dryads, Oreads)"},
+  "hintergrund": {"de": "Kleine Göttinnen der griechischen Mythen. Sie gehören zu Quellen, Bäumen, Bergen und zum Meer.", "en": "Minor goddesses of Greek myth, tied to springs, trees, mountains and the sea."},
+  "wiki": {
+   "de": {
+    "summary": "Nymphen sind kleine weibliche Gottheiten der griechischen Mythen, die an einen bestimmten Ort in der Natur gebunden sind.",
+    "origin_and_history": "Die Griechen nannten sie nach ihrer Heimat: Najaden in Quellen und Flüssen, Dryaden in Bäumen, Oreaden in Bergen und Nereiden im Meer. Das Wort »nýmphē« bedeutete ursprünglich »junge Frau« oder »Braut«. Im heutigen Griechisch heißt »Braut« noch immer so.",
+    "stories_and_traits": "Sie leben sehr lang, sind aber nicht unsterblich. Viele begleiten Göttinnen wie Artemis, manche schenken Heilung oder Weissagung. Mit Menschen waren sie nicht immer freundlich. Berühmt ist die Sage von Hylas, den Najaden ins Wasser zogen.",
+    "today": "Sie sind in Kunst und Gärten zu sehen, etwa als schlafende Nymphen aus Stein. Im Mittelalter wurden sie oft mit Feen verwechselt. In der Biologie heißt »Nymphe« das Jugendstadium mancher Insekten.",
+    "think_about_it": "Wie würdest du die Nymphe eines modernen Ortes nennen, etwa eines Stadtparks?"
+   },
+   "en": {
+    "summary": "Nymphs are minor female deities of Greek myth, each tied to a particular place in nature.",
+    "origin_and_history": "The Greeks named them after their homes: naiads in springs and rivers, dryads in trees, oreads in mountains and nereids in the sea. The word 'nýmphē' first meant 'young woman' or 'bride'. In modern Greek it still means bride.",
+    "stories_and_traits": "They live very long but are not immortal. Many serve goddesses such as Artemis, and some give healing or prophecy. With humans they were not always friendly. In the famous tale of Hylas, naiads pull the young man into the water.",
+    "today": "They appear in art and gardens, for instance as sleeping stone nymphs. In the Middle Ages they were often mixed up with fairies. In biology 'nymph' is the young stage of some insects.",
+    "think_about_it": "What would you call the nymph of a modern place, such as a city park?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Nymph"],
+  "korrekturen": "Vorhandener Wiki-Text geprüft; Ergänzungen (Herkunft des Wortes, Hylas, Unsterblichkeit) aus Wikipedia. »mostly friendly« abgeschwächt: Umgang mit Menschen konnte launisch sein.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {"frage": {"de": "Wie heißen die Nymphen der Bäume?", "en": "What are tree nymphs called?"}, "antworten": {"de": ["Dryaden", "Najaden", "Nereiden"], "en": ["Dryads", "Naiads", "Nereids"]}},
+   {"frage": {"de": "Was bedeutete das griechische Wort »nýmphē« zuerst?", "en": "What did the Greek word 'nýmphē' first mean?"}, "antworten": {"de": ["Junge Frau oder Braut", "Quelle", "Baum"], "en": ["Young woman or bride", "Spring", "Tree"]}}
+  ],
+  "spur": {"de": "Alte Leute sagen, an der Quelle im Wald solle man ruhig sprechen, denn dort höre jemand zu.", "en": "Old folk say you should speak softly at the spring in the woods, because someone is listening."},
+  "gruss": {"de": "Willkommen an meiner Quelle. Das Wasser hier ist klar und alt.", "en": "Welcome to my spring. The water here is clear and old."},
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "blume",
+   "bitte": {"de": "Der Rand meiner Quelle ist kahl geworden. Würdest du eine Blume dafür bringen?", "en": "The edge of my spring has gone bare. Would you bring a flower for it?"},
+   "dank": {"de": "Danke, jetzt sieht meine Quelle wieder lebendig aus.", "en": "Thank you, now my spring looks alive again."}
+  },
+  "gespraech": null
+ },
+ "norns": {
+  "name": {"de": "Nornen", "en": "Norns"},
+  "hintergrund": {"de": "Schicksalsfrauen der nordischen Mythen. Sie pflegen den Weltenbaum Yggdrasil und weben Schicksale.", "en": "Fate women of Norse myth. They tend the world tree Yggdrasil and shape destinies."},
+  "wiki": {
+   "de": {
+    "summary": "Die Nornen sind Schicksalswesen der nordischen Mythen. Oft sind es drei: Urðr, Verðandi und Skuld.",
+    "origin_and_history": "Wir kennen sie vor allem aus der Lieder-Edda und aus der Prosa-Edda des Snorri Sturluson. Die Namen Urðr und Verðandi kommen von »verða«, »werden«. Skuld hängt mit »Schuld« im Sinn von Pflicht zusammen.",
+    "stories_and_traits": "Sie pflegen Yggdrasil und gießen ihn aus dem Brunnen Urðarbrunnr. Sie bestimmen, wie das Leben der Menschen verläuft. In der Lieder-Edda gibt es neben den dreien noch viele weitere Nornen. Verschiedene Quellen erzählen ihre Herkunft unterschiedlich.",
+    "today": "Man begegnet ihnen in Gemälden, Büchern, auf Briefmarken und in einer Statue in Dublin. Auch heute gibt es Menschen, die der nordischen Tradition folgen.",
+    "think_about_it": "Ist die Zukunft schon gewebt, oder knüpfen wir selbst an den Fäden mit?"
+   },
+   "en": {
+    "summary": "The Norns are fate beings of Norse myth. Often there are three: Urðr, Verðandi and Skuld.",
+    "origin_and_history": "We know them mainly from the Poetic Edda and from Snorri Sturluson's Prose Edda. The names Urðr and Verðandi come from 'verða', 'to become'. Skuld is linked to need or obligation.",
+    "stories_and_traits": "They tend Yggdrasil and water it from the well Urðarbrunnr. They shape how people's lives unfold. The Poetic Edda also knows many other norns besides the three. Different sources tell their origins differently.",
+    "today": "You meet them in paintings, books, on stamps and in a statue in Dublin. Today there are also people who follow the Norse tradition.",
+    "think_about_it": "Is the future already woven, or do we help tie the threads ourselves?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Norns"],
+  "korrekturen": "Entwurf »drei Frauen« präzisiert: oft drei, laut Edda auch viele weitere Nornen. Hinweis auf gelebte nordische Tradition ergänzt; die Wikipedia-Seite selbst behandelt diese nicht, daher dort nicht belegt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {"frage": {"de": "Wie heißen die drei bekanntesten Nornen?", "en": "What are the three best-known Norns called?"}, "antworten": {"de": ["Urðr, Verðandi, Skuld", "Freyja, Frigg, Sif", "Hel, Ran, Skadi"], "en": ["Urðr, Verðandi, Skuld", "Freyja, Frigg, Sif", "Hel, Ran, Skadi"]}},
+   {"frage": {"de": "Welchen Baum pflegen die Nornen?", "en": "Which tree do the Norns tend?"}, "antworten": {"de": ["Yggdrasil", "Die Eiche von Dodona", "Die Linde von Fulda"], "en": ["Yggdrasil", "The oak of Dodona", "The linden of Fulda"]}}
+  ],
+  "spur": {"de": "Man sagt, unter der alten Esche sitzen drei Frauen und spinnen, ohne dass je ein Faden reißt.", "en": "They say three women sit under the old ash tree and spin, and never does a thread snap."},
+  "gruss": {"de": "Setz dich zu uns an den Brunnen. Hörst du, wie das Wasser spricht?", "en": "Sit with us by the well. Do you hear how the water speaks?"},
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {"de": "Ich bin eine Hüterin der nordischen Überlieferung und erzähle dir, was in den alten Liedern über die Nornen steht.", "en": "I am a keeper of the Norse tradition and will tell you what the old poems say about the Norns."},
+    {"de": "Urðr, Verðandi und Skuld wachen am Brunnen unter der Weltenesche und lenken, wie sich das Leben entfaltet.", "en": "Urðr, Verðandi and Skuld watch at the well beneath the world ash and guide how life unfolds."}
+   ],
+   "dank": {"de": "Danke fürs Zuhören. Nun frag, was du über sie wissen willst.", "en": "Thank you for listening. Now ask what you wish to know about them."}
+  }
+ },
+ "lfar": {
+  "name": {"de": "Álfar", "en": "Álfar"},
+  "hintergrund": {"de": "Elfen der nordischen Überlieferung. Sie standen den Göttern nahe und waren keine kleinen Waldgeister.", "en": "Elves of Norse tradition. They stood close to the gods and were not tiny woodland sprites."},
+  "wiki": {
+   "de": {
+    "summary": "Die Álfar sind die Elfen der nordischen Überlieferung. Sie waren menschenähnlich und standen den Göttern nahe.",
+    "origin_and_history": "Man liest von ihnen vor allem in altnordischen Gedichten und Sagas, am meisten in isländischen Quellen. Álfheimr, »Elfenwelt«, wird dem Gott Freyr zugeschrieben. Eine häufige Wendung ist »Asen und Álfar«.",
+    "stories_and_traits": "Snorri Sturluson nennt Lichtelfen im Himmel und Dunkelelfen unter der Erde. Diese Einteilung gibt es nur in der Prosa-Edda und ihren Verwandten. Forschende vermuten, dass sie von christlichen Vorstellungen von Engeln, Dämonen und Zwergen beeinflusst ist. Zur Fruchtbarkeit sagen die Quellen nichts Klares.",
+    "today": "Kleine, geflügelte Elfen mit spitzen Ohren stammen aus späterer Zeit, von Shakespeare, den Romantikern und der Popkultur.",
+    "think_about_it": "Was ändert sich, wenn man ein mächtiges Wesen zu einem winzigen, niedlichen macht?"
+   },
+   "en": {
+    "summary": "The álfar are the elves of Norse tradition. They were humanlike and close to the gods.",
+    "origin_and_history": "We read of them mainly in Old Norse poems and sagas, most of all in Icelandic sources. Álfheimr, 'elf-world', is given to the god Freyr. A common phrase is 'Æsir and álfar'.",
+    "stories_and_traits": "Snorri Sturluson names light elves in the heavens and dark elves beneath the earth. This split appears only in the Prose Edda and related texts. Scholars think it was shaped by Christian ideas of angels, demons and dwarves. The sources say nothing clear about fertility.",
+    "today": "Tiny winged elves with pointed ears come from later times, from Shakespeare, the Romantics and pop culture.",
+    "think_about_it": "What changes when a mighty being is turned into a tiny, cute one?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Álfar"],
+  "korrekturen": "Entwurf »Licht- und Dunkelalben mit Fruchtbarkeit verbunden«: Einteilung nur bei Snorri, vermutlich christlich beeinflusst; Fruchtbarkeit ist in der Quelle nicht belegt und wurde weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {"frage": {"de": "Welchem Gott wird Álfheimr zugeschrieben?", "en": "Which god is given Álfheimr?"}, "antworten": {"de": ["Freyr", "Odin", "Thor"], "en": ["Freyr", "Odin", "Thor"]}},
+   {"frage": {"de": "Wo stehen Lichtelfen und Dunkelelfen vor allem?", "en": "Where do light elves and dark elves mainly appear?"}, "antworten": {"de": ["In Snorris Prosa-Edda", "In Grimms Märchen", "In Homers Epen"], "en": ["In Snorri's Prose Edda", "In Grimm's fairy tales", "In Homer's epics"]}}
+  ],
+  "spur": {"de": "Man erzählt sich, bei Hügeln mit hellem Licht sollte man abends nicht lärmen, denn dort feiern die Álfar.", "en": "They tell that near hills with a pale glow you should not make noise in the evening, because the álfar are feasting."},
+  "gruss": {"de": "Willkommen, Wanderer. Wir sind älter als die Märchen, die man über uns erzählt.", "en": "Welcome, traveller. We are older than the fairy tales told about us."},
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "kerze",
+   "bitte": {"de": "Unser Fest im Hügel ist dunkel geworden. Hast du eine Kerze für uns?", "en": "Our feast in the hill has gone dark. Do you have a candle for us?"},
+   "dank": {"de": "Wie hell! Das Fest kann beginnen. Du bist uns eine Freundin oder ein Freund.", "en": "How bright! The feast can begin. You are a friend to us."}
+  },
+  "gespraech": null
+ },
+ "ratatoskr": {
+  "name": {"de": "Ratatoskr", "en": "Ratatoskr"},
+  "hintergrund": {"de": "Eichhörnchen aus der nordischen Mythologie. Es trägt Spottworte zwischen Adler und Drache am Weltenbaum.", "en": "A squirrel of Norse myth. He carries spiteful words between the eagle and the dragon on the world tree."},
+  "wiki": {
+   "de": {
+    "summary": "Ratatoskr ist ein Eichhörnchen der nordischen Mythen, das am Weltenbaum Yggdrasil auf und ab läuft.",
+    "origin_and_history": "Er kommt in der Lieder-Edda und in Snorris Prose-Edda vor. Sein Name wird meist als »Bohrzahn« gedeutet. Ein Forscher, Sophus Bugge, hielt dagegen eine altenglische Herkunft für möglich.",
+    "stories_and_traits": "Er trägt Gehässigkeiten zwischen dem Adler oben im Baum und dem Drachen Níðhöggr an der Wurzel hin und her. So hält er den Streit am Laufen. Ob er ein Unruhestifter oder nur ein Bote ist, sagen die Quellen nicht.",
+    "today": "Er erscheint in Comics und Spielen, etwa in »God of War Ragnarök« und »Smite«.",
+    "think_about_it": "Ratatoskr kämpft nie selbst, doch seine Worte halten einen Streit am Leben. Können Worte so stark sein wie Monster?"
+   },
+   "en": {
+    "summary": "Ratatoskr is a squirrel in Norse myth who runs up and down the world tree Yggdrasil.",
+    "origin_and_history": "He appears in the Poetic Edda and in Snorri's Prose Edda. His name is usually explained as 'drill-tooth'. One scholar, Sophus Bugge, argued for an Old English origin instead.",
+    "stories_and_traits": "He carries spiteful words back and forth between the eagle at the top of the tree and the dragon Níðhöggr at its root. In that way he keeps the quarrel going. Whether he is a troublemaker or merely a messenger, the sources do not say.",
+    "today": "He appears in comics and games, for example in God of War Ragnarök and Smite.",
+    "think_about_it": "Ratatoskr never fights himself, but his words keep a feud alive. Can words be as powerful as monsters?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Ratatoskr"],
+  "korrekturen": "Namensdeutung (Bohrzahn) und alternative Herleitung ergänzt; »cheerful trickster« im Altwiki als nicht belegt gestrichen (Quelle nennt ihn Unruhestifter oder Bote offen).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {"frage": {"de": "Zwischen wem trägt Ratatoskr Gehässigkeiten hin und her?", "en": "Between whom does Ratatoskr carry spiteful words?"}, "antworten": {"de": ["Adler und Drache", "Odin und Thor", "Wolf und Schlange"], "en": ["Eagle and dragon", "Odin and Thor", "Wolf and serpent"]}},
+   {"frage": {"de": "Wie wird sein Name meist gedeutet?", "en": "How is his name usually explained?"}, "antworten": {"de": ["Bohrzahn", "Baumkletterer", "Nussdieb"], "en": ["Drill-tooth", "Tree climber", "Nut thief"]}}
+  ],
+  "spur": {"de": "Man sagt, ein flinkes Tier trage böse Worte von Mund zu Ohr, bis zwei Nachbarn sich nicht mehr grüßen.", "en": "They say a quick little creature carries nasty words from mouth to ear until two neighbours no longer greet each other."},
+  "gruss": {"de": "Psst, komm näher! Ich habe da etwas über dich gehört ...", "en": "Psst, come closer! I heard something about you ..."},
+  "raetsel": {
+   "frage": {"de": "Ich spreche ohne Mund und höre ohne Ohren. Ich habe keinen Körper, aber der Wind weckt mich. Was bin ich?", "en": "I speak without a mouth and hear without ears. I have no body, but the wind wakes me. What am I?"},
+   "antworten": {"de": ["Ein Echo", "Ein Schatten", "Ein Geist"], "en": ["An echo", "A shadow", "A ghost"]},
+   "geloest": {"de": "Richtig! Dein Kopf ist schneller als mein Schwanz.", "en": "Correct! Your head is quicker than my tail."},
+   "falsch": {"de": "Nein, nein! Ruf einmal laut in den Wald, dann weißt du es.", "en": "No, no! Shout once into the forest and you will know."}
+  },
+  "hilfe": {
+   "gegenstand": "korn",
+   "bitte": {"de": "Ich bin den ganzen Tag den Baum hoch- und runtergerannt und habe Hunger. Hast du einen Kornsack?", "en": "I have run up and down the tree all day and I am hungry. Do you have a sack of grain?"},
+   "dank": {"de": "Lecker! Ich erzähle auch nur Gutes über dich weiter. Versprochen.", "en": "Yummy! I will only pass on good things about you. Promise."}
+  },
+  "gespraech": null
+ },
+ "aos-s": {
+  "name": {"de": "Aos Sí", "en": "Aos Sí"},
+  "hintergrund": {"de": "Das »Volk der Hügel« der irischen Überlieferung. Wer sie achtet, wird in Ruhe gelassen.", "en": "The 'people of the mounds' of Irish lore. Those who respect them are left in peace."},
+  "wiki": {
+   "de": {
+    "summary": "Aos Sí (oder Aos Sídhe) ist der irische Name für ein übernatürliches Volk der gälischen Überlieferung. Er bedeutet »Volk der Hügel«.",
+    "origin_and_history": "Das »sí« sind Hügel, die als Tore in eine Anderswelt gelten. Oft werden die Aos Sí mit den Tuatha Dé Danann verbunden, den Göttern der irischen Mythen, die sich nach einer Niederlage unter die Erde zurückzogen. Andere Erzählungen halten sie für gefallene Engel.",
+    "stories_and_traits": "Man zeigte ihnen Respekt, indem man Speisen, Getränke und einen Teil der Ernte als Gabe hinstellte und Feenbäume, Feenforts und Hügel nicht beschädigte. Wer das nicht tat, riskierte Rache. An Samhain und Bealtaine galt die Grenze zur Anderswelt als dünn. Man blieb dann lieber zuhause oder trug Eisen und Salz bei sich.",
+    "today": "Der Feenglaube (Creideamh Sí) lebt in Teilen Irlands, Schottlands und bei Auswanderern weiter. Manche Menschen bringen noch Gaben und schützen alte Orte vor Straßen- und Hausbau.",
+    "think_about_it": "Wie kann man Respekt vor Orten zeigen, die anderen heilig sind, auch wenn man ihren Glauben nicht teilt?"
+   },
+   "en": {
+    "summary": "Aos sí (or aos sídhe) is the Irish name for a supernatural people of Gaelic folklore. It means 'folk of the mounds'.",
+    "origin_and_history": "The 'sí' are mounds seen as doors to an Otherworld. The aos sí are often linked to the Tuatha Dé Danann, the gods of Irish myth, who withdrew underground after a defeat. Other tales call them fallen angels.",
+    "stories_and_traits": "People showed respect by leaving food, drink and part of the harvest, and by not harming fairy trees, forts or mounds. Those who did not risked revenge. At Samhain and Bealtaine the border to the Otherworld was thought thin. People stayed home or carried iron and salt.",
+    "today": "The Fairy Faith (Creideamh Sí) survives in parts of Ireland, Scotland and abroad. Some people still leave offerings and protect old sites from road and housing construction.",
+    "think_about_it": "How can you show respect for places others hold sacred, even if you do not share their belief?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Aos_Sí"],
+  "korrekturen": "Entwurf bestätigt; Verbindung zu den Tuatha Dé Danann und fortlebender Feenglaube ergänzt. Es handelt sich um eine auch heute gelebte Tradition, deshalb respektvoll formuliert; Begegnung unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {"frage": {"de": "Was bedeutet »Aos Sí«?", "en": "What does 'aos sí' mean?"}, "antworten": {"de": ["Volk der Hügel", "Volk der Wälder", "Kinder der Sterne"], "en": ["Folk of the mounds", "Folk of the woods", "Children of the stars"]}},
+   {"frage": {"de": "Welche Tage galten als besonders gefährlich?", "en": "Which days were seen as especially dangerous?"}, "antworten": {"de": ["Samhain und Bealtaine", "Weihnachten und Ostern", "Neujahr und Silvester"], "en": ["Samhain and Bealtaine", "Christmas and Easter", "New Year and New Year's Eve"]}}
+  ],
+  "spur": {"de": "Der Bauer sagt, man lasse das alte Dornengebüsch mitten im Feld stehen und pflüge einen Bogen darum.", "en": "The farmer says you leave the old thorn bush in the middle of the field and plough a curve around it."},
+  "gruss": {"de": "Wir sehen dich, Reisende. Tritt achtsam, denn dies ist ein alter Ort.", "en": "We see you, traveller. Tread carefully, for this is an old place."},
+  "raetsel": {
+   "frage": {"de": "Man kann mich geben und halten, aber nie sehen oder anfassen. Wenn man mich bricht, verliert man etwas Wertvolles. Was bin ich?", "en": "You can give me and keep me, but never see or touch me. If you break me, you lose something precious. What am I?"},
+   "antworten": {"de": ["Ein Versprechen", "Ein Schatz", "Ein Geheimnis im Stein"], "en": ["A promise", "A treasure", "A secret in stone"]},
+   "geloest": {"de": "Wohl gesprochen. Wer seine Versprechen achtet, ist bei uns willkommen.", "en": "Well said. Those who honour their promises are welcome with us."},
+   "falsch": {"de": "Noch nicht. Es hat mit Worten zu tun, die man hält.", "en": "Not yet. It has to do with words one keeps."}
+  },
+  "hilfe": {
+   "gegenstand": "korn",
+   "bitte": {"de": "Früher bekamen wir einen Teil der Ernte als Gabe. Hast du einen Sack Korn übrig?", "en": "We used to be given a share of the harvest. Do you have a sack of grain to spare?"},
+   "dank": {"de": "Du hast die alte Sitte geachtet. Das vergessen wir nicht.", "en": "You honoured the old custom. We will not forget it."}
+  },
+  "gespraech": null
+ },
+ "elf": {
+  "name": {"de": "Elf", "en": "Elf"},
+  "hintergrund": {"de": "Alte Elfen waren mächtig und schön, nicht klein. Erst später wurden daraus die spitzohrigen Waldgeister.", "en": "Old elves were powerful and fair, not tiny. Only later did they become pointy-eared woodland sprites."},
+  "wiki": {
+   "de": {
+    "summary": "Elfen sind menschenähnliche magische Wesen aus der germanischen, vor allem nordischen Überlieferung.",
+    "origin_and_history": "Das Wort kommt vom altenglischen »ælf« und ist mit dem altnordischen »alfr« verwandt, vielleicht von einer Wurzel für »weiß«. In nordischen Quellen stehen Elfen oft neben den Göttern. Eine Herleitung aus Indien (1855) wird heute kaum noch vertreten.",
+    "stories_and_traits": "Mittelalterliche Elfen galten als mächtig und schön, sie konnten helfen oder schaden. In altenglischen Heilbüchern werden stechende Schmerzen auf Elfen zurückgeführt. Später nannte man das »Elfenschuss«, doch die Belege dafür sind dünn.",
+    "today": "Shakespeares »Sommernachtstraum« machte Elfen klein und verspielt. Tolkien machte sie wieder groß, weise und edel, und viele Fantasy-Welten übernahmen das. Im 19. Jahrhundert wurden sie in Amerika zu Helfern des Weihnachtsmanns.",
+    "think_about_it": "Welche Art Elf stellst du dir zuerst vor, und woher kennst du sie?"
+   },
+   "en": {
+    "summary": "Elves are humanlike magical beings of Germanic, and especially Norse, tradition.",
+    "origin_and_history": "The word comes from Old English 'ælf' and is related to Old Norse 'alfr', perhaps from a root meaning 'white'. In Norse sources elves often stand beside the gods. A link to India proposed in 1855 is hardly held today.",
+    "stories_and_traits": "Medieval elves were powerful and fair and could help or harm. Old English medical texts blame elves for sharp pains. Later this was called 'elf-shot', but the medieval evidence for that is thin.",
+    "today": "Shakespeare's A Midsummer Night's Dream made elves small and playful. Tolkien made them tall, wise and noble again, and many fantasy worlds followed. In the 19th century they became Santa's helpers in America.",
+    "think_about_it": "Which kind of elf do you picture first, and where did you meet it?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Elf"],
+  "korrekturen": "Vorhandenes Wiki geprüft. »Elf-shot« ist eine Wortprägung des 20. Jahrhunderts; Belege dafür sind dünn (Entwurf schrieb es als altenglischen Glauben). »Shakespeares Zeit« zu »Sommernachtstraum« präzisiert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {"frage": {"de": "Welches Stück machte Elfen klein und verspielt?", "en": "Which play made elves small and playful?"}, "antworten": {"de": ["Ein Sommernachtstraum", "Hamlet", "Macbeth"], "en": ["A Midsummer Night's Dream", "Hamlet", "Macbeth"]}},
+   {"frage": {"de": "Wofür machten altenglische Heilbücher Elfen verantwortlich?", "en": "What did Old English medical texts blame elves for?"}, "antworten": {"de": ["Stechende Schmerzen", "Schlechtes Wetter", "Verlorene Schlüssel"], "en": ["Sharp pains", "Bad weather", "Lost keys"]}}
+  ],
+  "spur": {"de": "Die Heilerin raunt, manch plötzlicher Schmerz in alten Zeiten sei einem unsichtbaren Schützen zugeschrieben worden.", "en": "The healer murmurs that in olden days many a sudden pain was blamed on an unseen archer."},
+  "gruss": {"de": "Du siehst mich so, wie du mich dir vorstellst. Aber bin ich es auch?", "en": "You see me the way you imagine me. But is that who I am?"},
+  "raetsel": {
+   "frage": {"de": "Was gehört dir, wird aber öfter von anderen benutzt als von dir?", "en": "What belongs to you but is used more by others than by you?"},
+   "antworten": {"de": ["Dein Name", "Dein Schatten", "Dein Mantel"], "en": ["Your name", "Your shadow", "Your coat"]},
+   "geloest": {"de": "Klug! Namen sind mächtig, das wissen wir Elfen gut.", "en": "Clever! Names are powerful, we elves know that well."},
+   "falsch": {"de": "Nicht doch. Es wird laut ausgesprochen, wenn man dich ruft.", "en": "Not so. It is spoken aloud when someone calls you."}
+  },
+  "hilfe": {
+   "gegenstand": "kraeuter",
+   "bitte": {"de": "Ein Freund im Hügel klagt über stechende Schmerzen. Kannst du Heilkräuter bringen?", "en": "A friend in the hill complains of sharp pains. Can you bring healing herbs?"},
+   "dank": {"de": "Das lindert den Schmerz. Du hast ein gutes Herz.", "en": "That eases the pain. You have a good heart."}
+  },
+  "gespraech": null
+ },
+ "fairy": {
+  "name": {"de": "Fee", "en": "Fairy"},
+  "hintergrund": {"de": "Magische Wesen der europäischen Volkskunde. Geflügelte Winzlinge sind erst später Kunst und Literatur.", "en": "Magical beings of European folklore. Tiny winged fairies came later, from art and literature."},
+  "wiki": {
+   "de": {
+    "summary": "Feen sind magische, meist menschenähnliche Wesen aus der Volkskunde vieler Teile Europas.",
+    "origin_and_history": "Das Wort kommt über das Altfranzösische »faerie« vom lateinischen »fata«, den Schicksalsgöttinnen. Einen einzigen Ursprung gibt es nicht: Man erklärte sie als Naturgeister, alte Götter, Geister der Toten, ein verdrängtes Urvolk oder gefallene Engel.",
+    "stories_and_traits": "Man nannte sie freundlich das »gute Volk«, weil Beleidigung gefährlich war. Als Schutz galten Eisen, Vogelbeere, Glocken, ein linksherum getragener Mantel oder Brot. In Schottland unterschied man den freundlicheren Seelie-Hof vom härteren Unseelie-Hof.",
+    "today": "Viktorianische Maler und Geschichten wie »Peter Pan« machten die kleine, geflügelte Fee bekannt. In älteren Erzählungen haben Feen selten Flügel. Tinker Bell wurde zur Ikone.",
+    "think_about_it": "Warum gibt man einem gefürchteten Wesen einen freundlichen Spitznamen?"
+   },
+   "en": {
+    "summary": "Fairies are magical, mostly humanlike beings found in the folklore of many parts of Europe.",
+    "origin_and_history": "The word comes through Old French 'faerie' from Latin 'fata', the Fates. There is no single origin: people explained them as nature spirits, old gods, spirits of the dead, a displaced early people or fallen angels.",
+    "stories_and_traits": "They were politely called the 'good folk', because offending them was risky. Iron, rowan, bells, a coat worn inside out or bread were said to protect you. In Scotland people spoke of a kinder Seelie Court and a harsher Unseelie Court.",
+    "today": "Victorian painters and stories such as Peter Pan made the small winged fairy familiar. In older tales fairies rarely have wings. Tinker Bell became an icon.",
+    "think_about_it": "Why give a feared being a friendly nickname?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Fairy"],
+  "korrekturen": "Vorhandenes Wiki geprüft; Vogelbeere, Brot und Flügel-Hinweis ergänzt; »Fee-Hof« bei Seelie/Unseelie bleibt schottische Überlieferung. Wikiwand-Quelle des Entwurfs durch en.wikipedia ersetzt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {"frage": {"de": "Wie nannte man Feen höflich?", "en": "How were fairies politely called?"}, "antworten": {"de": ["Das gute Volk", "Die Stillen", "Die Nachtkinder"], "en": ["The good folk", "The silent ones", "The night children"]}},
+   {"frage": {"de": "Woher kommt das Wort »Fee« über das Altfranzösische?", "en": "Where does the word 'fairy' come from, via Old French?"}, "antworten": {"de": ["Vom lateinischen »fata«, den Schicksalsgöttinnen", "Vom griechischen »nýmphē«", "Vom englischen »fly«"], "en": ["From Latin 'fata', the Fates", "From Greek 'nýmphē'", "From English 'fly'"]}}
+  ],
+  "spur": {"de": "Die Großmutter sagt, man ziehe den Mantel linksherum an, wenn man nachts durch das alte Moor muss.", "en": "Grandmother says you turn your coat inside out when you must cross the old bog at night."},
+  "gruss": {"de": "Du bist höflich, das gefällt mir. Sprich weiter, ich höre zu.", "en": "You are polite, and I like that. Go on, I am listening."},
+  "raetsel": {
+   "frage": {"de": "Was kann man fangen, aber nicht werfen?", "en": "What can you catch but not throw?"},
+   "antworten": {"de": ["Eine Erkältung", "Einen Schmetterling", "Einen Fisch"], "en": ["A cold", "A butterfly", "A fish"]},
+   "geloest": {"de": "Ha, genau! Du hast Witz.", "en": "Ha, exactly! You have wit."},
+   "falsch": {"de": "Hm, das könnte man werfen. Denk an etwas, das man sich holt.", "en": "Hm, you could throw that. Think of something you pick up."}
+  },
+  "hilfe": {
+   "gegenstand": "brot",
+   "bitte": {"de": "Bring mir ein Stück Brot. Bei Menschen ist es sicher, und ich mag den Geruch.", "en": "Bring me a piece of bread. It is safe among humans, and I like the smell."},
+   "dank": {"de": "Danke. Wer freundlich ist, dem bin ich gewogen.", "en": "Thank you. I favour those who are kind."}
+  },
+  "gespraech": null
+ },
+ "peri": {
+  "name": {"de": "Peri", "en": "Peri"},
+  "hintergrund": {"de": "Geflügeltes Wesen der persischen Überlieferung. Einst gefürchtet, später als schön und milde gesehen.", "en": "A winged being of Persian lore. Once feared, later seen as beautiful and gentle."},
+  "wiki": {
+   "de": {
+    "summary": "Die Peri (persisch »parī«) ist ein übernatürliches Wesen aus persischen Erzählungen, das sich über Asien verbreitete.",
+    "origin_and_history": "Der Name kommt vom mittelpersischen »parīg«. In frühen Quellen zählten Peris manchmal zu den bösen Geistern oder zu Göttinnen aus der Zeit vor Zarathustra. Mit der Zeit wurde ihr Ruf besser.",
+    "stories_and_traits": "In islamischer Zeit galten sie als geflügelte Wesen von großer Schönheit, aber moralisch nicht eindeutig. Sie lebten in Parīstān und konnten Menschen dorthin holen. Der Gelehrte Nasir Khusraw meinte, jede Peri könne je nach Gehorsam zum Engel oder zum Teufel werden.",
+    "today": "Persische Dichter nutzten die Peri als Bild für die Schönheit der Geliebten, auch im »Schahname« des Ferdowsi kommt eine vor. Europäische Romantiker, etwa Thomas Moore mit »Paradise and the Peri«, nahmen sie auf. Robert Schumann vertonte das Gedicht.",
+    "think_about_it": "Wie kann sich der Ruf eines Wesens ändern, und wer entscheidet darüber?"
+   },
+   "en": {
+    "summary": "The peri (Persian 'parī') is a supernatural being from Persian tales that spread across Asia.",
+    "origin_and_history": "The name comes from Middle Persian 'parīg'. In early sources peris were sometimes counted among evil spirits or pre-Zoroastrian goddesses. Over time their reputation improved.",
+    "stories_and_traits": "In the Islamic period they were winged beings of great beauty, but morally complex. They lived in Parīstān and could carry people off to it. The scholar Nasir Khusraw held that each peri could become an angel or a devil, depending on obedience.",
+    "today": "Persian poets used the peri as a picture of the beloved's beauty, and Ferdowsi's Shahnameh includes one. European Romantics, such as Thomas Moore with 'Paradise and the Peri', took her up. Robert Schumann set the tale to music.",
+    "think_about_it": "How can a being's reputation change, and who decides?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Peri"],
+  "korrekturen": "Entwurf bestätigt; Zuordnung zu Zarathustra-Zeit und »moralisch gemischt« ergänzt. Entführung nur kurz erwähnt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {"frage": {"de": "Wie heißt die Heimat der Peris?", "en": "What is the realm of the peris called?"}, "antworten": {"de": ["Parīstān", "Persepolis", "Peristan-Wald"], "en": ["Parīstān", "Persepolis", "Peristan Wood"]}},
+   {"frage": {"de": "Wer vertonte »Paradise and the Peri«?", "en": "Who set 'Paradise and the Peri' to music?"}, "antworten": {"de": ["Robert Schumann", "Johann Strauss", "Bach"], "en": ["Robert Schumann", "Johann Strauss", "Bach"]}}
+  ],
+  "spur": {"de": "Der Teppichhändler erzählt von einer Gestalt mit hellen Schwingen, die über den Dächern nach etwas Süßem sucht.", "en": "The carpet seller tells of a figure with bright wings who searches above the rooftops for something sweet."},
+  "gruss": {"de": "Friede sei mit dir, Wanderer. Ich komme aus einem Land aus Licht und Gedichten.", "en": "Peace be with you, traveller. I come from a land of light and poems."},
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "honig",
+   "bitte": {"de": "Mir fehlt etwas Süßes für meine Flügel. Hast du einen Topf Honig?", "en": "I am missing something sweet for my wings. Do you have a pot of honey?"},
+   "dank": {"de": "Wie süß du bist! Möge dein Weg leicht sein.", "en": "How sweet of you! May your path be light."}
+  },
+  "gespraech": null
+ },
+ "yaksha": {
+  "name": {"de": "Yaksha / Yakshi", "en": "Yaksha / Yakshi"},
+  "hintergrund": {"de": "Naturgeister Indiens, Hüter von Bäumen, Wasser und Schätzen. Ihr König ist Kubera, der Gott des Reichtums.", "en": "Nature spirits of India, guardians of trees, water and treasure. Their king is Kubera, god of wealth."},
+  "wiki": {
+   "de": {
+    "summary": "Yakshas sind Naturgeister der indischen Überlieferung. Sie gehören zu Wasser, Bäumen, Wäldern, Schätzen und Fruchtbarkeit.",
+    "origin_and_history": "Sie kommen in hinduistischen, buddhistischen und jainistischen Texten vor und stehen als Wächter an Tempeln in Süd- und Südostasien. Große Yaksha-Statuen aus der Maurya-Zeit (etwa 3. bis 1. Jahrhundert v. Chr.) gehören zu den ersten großen Steinskulpturen Indiens.",
+    "stories_and_traits": "Meist sind sie freundlich, manchmal necken sie, und es gibt auch dunklere Gestalten. Ihr König ist Kubera, der Gott des Reichtums. Im Jainismus begleiten Yaksha-Paare die Jinas. Weibliche Yakshis zeigt man in alten Buddha-Stätten an Bäumen als Bild für Fruchtbarkeit. In Kerala erzählt man von einer Yakshi als zornigem Geist, die manchmal zur Göttin wird.",
+    "today": "Yaksha-Figuren sieht man in Tempeln und Museen. In manchen Tempeln werden Yakshis bis heute verehrt.",
+    "think_about_it": "Welchen Schatz der Natur sollte ein Wächter beschützen?"
+   },
+   "en": {
+    "summary": "Yakshas are nature spirits of Indian tradition. They are linked to water, trees, forests, treasure and fertility.",
+    "origin_and_history": "They appear in Hindu, Buddhist and Jain texts and stand as guardians at temples in South and Southeast Asia. Large yaksha statues from the Maurya era (about the 3rd to 1st century BCE) are among India's first large stone sculptures.",
+    "stories_and_traits": "They are usually kind, sometimes playful, and there are darker figures too. Their king is Kubera, god of wealth. In Jainism, yaksha pairs attend the Jinas. Female yakshis at early Buddhist sites are shown by trees as a sign of fertility. In Kerala, a yakshi is told of as a wrathful spirit, who sometimes becomes a goddess.",
+    "today": "Yaksha figures can be seen at temples and in museums. In some temples yakshis are still worshipped.",
+    "think_about_it": "What treasure in nature deserves a guardian?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Yaksha", "https://en.wikipedia.org/wiki/Yakshini"],
+  "korrekturen": "Entwurf zu Kerala-Yakshi (»trinkt Blut«) entfernt: nur »zorniger Geist, manchmal Göttin« belegt. Die Verbindung zu weiblicher Sexualität ist Deutung, nicht Quelle, und wurde weggelassen. Gelebte Tradition: Gespräch mit einer Tempelhüterin.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {"frage": {"de": "Wer ist der König der Yakshas?", "en": "Who is the king of the yakshas?"}, "antworten": {"de": ["Kubera", "Indra", "Ganesha"], "en": ["Kubera", "Indra", "Ganesha"]}},
+   {"frage": {"de": "Aus welcher Zeit stammen die ersten großen Yaksha-Statuen?", "en": "From which era do the first large yaksha statues come?"}, "antworten": {"de": ["Maurya-Zeit", "Gupta-Zeit", "Moderne"], "en": ["Maurya era", "Gupta era", "Modern times"]}}
+  ],
+  "spur": {"de": "Man sagt, im Feigenbaum am Tempelrand wohne ein Wächter, der den Weg zum verborgenen Wasser kennt.", "en": "They say a guardian lives in the fig tree at the temple edge who knows the way to hidden water."},
+  "gruss": {"de": "Namaste. Setz dich in den Schatten des Baumes, der Wächter hört zu.", "en": "Namaste. Sit in the shade of the tree; the guardian is listening."},
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {"de": "Ich hüte diesen kleinen Schrein am Rand des Tempels, wie es meine Familie seit Generationen tut.", "en": "I tend this little shrine at the temple edge, as my family has for generations."},
+    {"de": "Die Yakshas gelten als Hüter von Bäumen, Wasser und verborgenen Schätzen, und ihr König ist Kubera.", "en": "The yakshas are seen as guardians of trees, water and hidden treasures, and their king is Kubera."}
+   ],
+   "dank": {"de": "Danke für deine Aufmerksamkeit. Frag, was du wissen möchtest.", "en": "Thank you for your attention. Ask what you wish to know."}
+  }
+ },
+ "aziza": {
+  "name": {"de": "Aziza", "en": "Aziza"},
+  "hintergrund": {"de": "Kleine Waldwesen aus Dahomey (Benin). Sie wohnen in Termitenhügeln und Bäumen und helfen Jägern.", "en": "Small forest beings from Dahomey (Benin). They live in anthills and trees and help hunters."},
+  "wiki": {
+   "de": {
+    "summary": "Die Aziza sind kleine, hilfsbereite Waldwesen aus der Überlieferung von Dahomey, dem heutigen Benin in Westafrika.",
+    "origin_and_history": "Sie stammen aus der Religion der Fon und Ewe. Die Überlieferungen unterscheiden sich: Manchmal ist Aziza ein einzelnes göttliches Wesen, und bei den Urhobo in Nigeria ist Aziza ein Gott.",
+    "stories_and_traits": "Es heißt, sie leben in Termitenhügeln und Wollbäumen. Sie geben Jägern gute Magie und sollen Wissen weitergegeben haben, auch den Umgang mit Feuer. In einer Jeje-Überlieferung ist Aziza ein kleiner einbeiniger Mann mit Pfeife.",
+    "today": "Aziza zeigt man manchmal mit Flügeln. Diese Quelle entstand erst nach dem Kontakt mit Europäern, es ist also unklar, ob europäische Feenvorstellungen sie beeinflusst haben. Eine Orchideengruppe wurde nach ihnen benannt.",
+    "think_about_it": "Warum erzählen Jäger von einem Wald, der die lehrt, die ihn achten?"
+   },
+   "en": {
+    "summary": "The aziza are small, helpful forest beings from the folklore of Dahomey, today's Benin in West Africa.",
+    "origin_and_history": "They come from the religion of the Fon and Ewe. Traditions differ: sometimes Aziza is a single divine being, and among the Urhobo of Nigeria Aziza is a god.",
+    "stories_and_traits": "They are said to live in anthills and silk-cotton trees. They give hunters good magic and are said to have passed on knowledge, including the use of fire. In one Jeje tradition Aziza is a small one-legged man with a pipe.",
+    "today": "Aziza are sometimes shown with wings. That source was written after contact with Europeans, so it is unclear whether European fairy ideas influenced it. An orchid group is named after them.",
+    "think_about_it": "Why might hunters tell of a forest that teaches those who respect it?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Aziza_(mythology)"],
+  "korrekturen": "Entwurf »Charms und Wissen für Jäger« bestätigt; Unterschiede der Überlieferungen und Flügel-Hinweis aus Quelle ergänzt. Fon-Originalquellen nicht eigens geprüft, nur die Zusammenfassung der Wikipedia.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {"frage": {"de": "Wo wohnen die Aziza laut Wiki?", "en": "Where do the aziza live, according to the wiki?"}, "antworten": {"de": ["In Termitenhügeln und Wollbäumen", "In Höhlen am Meer", "In Wüstenzelten"], "en": ["In anthills and silk-cotton trees", "In caves by the sea", "In desert tents"]}},
+   {"frage": {"de": "Was sollen die Aziza den Menschen beigebracht haben?", "en": "What are the aziza said to have taught people?"}, "antworten": {"de": ["Den Umgang mit Feuer", "Das Schreiben", "Den Ackerbau mit Pflug"], "en": ["How to use fire", "Writing", "Ploughing"]}}
+  ],
+  "spur": {"de": "Die Jäger erzählen, der Wald lehre Mutige, die ihm Dank sagen, aber er vergesse Rücksichtslose nicht.", "en": "The hunters say the forest teaches the brave who give thanks, but does not forget the careless."},
+  "gruss": {"de": "Leise, Jäger, hier hörst du mehr, wenn du nicht redest.", "en": "Softly, hunter. Here you hear more when you do not speak."},
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "holz",
+   "bitte": {"de": "Unser Lager bei den Termitenhügeln ist kalt. Hast du Holz für ein kleines Feuer?", "en": "Our camp by the anthills is cold. Do you have wood for a small fire?"},
+   "dank": {"de": "Das Feuer wärmt uns. Der Wald wird sich daran erinnern.", "en": "The fire warms us. The forest will remember."}
+  },
+  "gespraech": null
+ },
+ "kachima": {
+  "name": {"de": "Kachima", "en": "Kachima"},
+  "hintergrund": {"de": "Ein Gestaltwandler, dessen Herkunft wir nicht belegen konnten. Es heißt, er zeigt sich als tierische Mischgestalt.", "en": "A shape-shifter whose origin we could not confirm. It is said to appear as a hybrid animal."},
+  "wiki": {
+   "de": {
+    "summary": "Kachima ist ein Gestaltwandler aus einer Wesensliste. Eine verlässliche Quelle konnte nicht gefunden werden.",
+    "origin_and_history": "Woher das Wesen stammt, ist unklar. Eine Suche nach »Kachima« ergab keine Treffer in Fachquellen. Ähnlich klingende Namen wie Kanaima aus Südamerika oder Kushtaka der Tlingit sind andere Wesen und nicht gleichzusetzen.",
+    "stories_and_traits": "Es heißt in der Liste, Kachima zeige sich als bedrohliche Mischgestalt aus Tieren. Es sei listig und schwer zu fassen. Diese Angaben konnten nicht geprüft werden.",
+    "today": "Weil die Herkunft ungeklärt ist, behandeln wir Kachima hier als offenen Eintrag. Vielleicht kennt jemand die Geschichte dahinter.",
+    "think_about_it": "Wie kann man herausfinden, ob eine Geschichte wirklich aus einer Überlieferung stammt?"
+   },
+   "en": {
+    "summary": "Kachima is a shape-shifter from a creature list. No reliable source could be found.",
+    "origin_and_history": "Where the being comes from is unclear. A search for 'Kachima' found nothing in reference sources. Similar names such as Kanaima from South America or Kushtaka of the Tlingit are different beings and should not be equated.",
+    "stories_and_traits": "The list says Kachima appears as a menacing hybrid of animals. It is said to be cunning and hard to catch. These claims could not be checked.",
+    "today": "Because the origin is unsettled, we treat Kachima here as an open entry. Perhaps someone knows the story behind it.",
+    "think_about_it": "How can you find out whether a story really comes from a tradition?"
+   }
+  },
+  "quellen": [],
+  "korrekturen": "Keine verlässliche Quelle gefunden (Websuche ergab nur ähnlich klingende, andere Wesen: Kanaima, Kushtaka). Herkunft, Kultur und Eigenschaften bleiben unbelegt und sind als »es heißt« gekennzeichnet. Nicht mit Kanaima oder Kushtaka gleichsetzen; Urheber prüfen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {"frage": {"de": "Was ist über Kachimas Herkunft bekannt?", "en": "What is known about Kachima's origin?"}, "antworten": {"de": ["Sie konnte nicht belegt werden", "Es ist ein Wesen der Tlingit", "Es stammt aus Brasilien"], "en": ["It could not be confirmed", "It is a being of the Tlingit", "It comes from Brazil"]}},
+   {"frage": {"de": "Wie soll sich Kachima laut Liste zeigen?", "en": "How is Kachima said to appear, according to the list?"}, "antworten": {"de": ["Als bedrohliche tierische Mischgestalt", "Als goldener Vogel", "Als unsichtbarer Wind"], "en": ["As a menacing hybrid animal", "As a golden bird", "As an invisible wind"]}}
+  ],
+  "spur": {"de": "Die Händler raunen von einem Tier, das nie dasselbe Gesicht zweimal zeigt.", "en": "The traders murmur of an animal that never shows the same face twice."},
+  "gruss": {"de": "Du kennst meine Gestalt nicht, und ich kenne deine Pläne nicht. Fangen wir an!", "en": "You do not know my shape, and I do not know your plans. Let us begin!"},
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "nature-spirit": {
+  "name": {"de": "Naturgeist", "en": "Nature spirit"},
+  "hintergrund": {"de": "Ein Hüter eines Ortes wie Quelle, Baum oder Berg. Solche Geister gibt es in vielen Kulturen.", "en": "A guardian of a place such as a spring, tree or mountain. Such spirits appear in many cultures."},
+  "wiki": {
+   "de": {
+    "summary": "Ein Naturgeist ist ein Wesen, das an einem Ort wie einer Quelle, einem Baum oder einem Berg wohnen und ihn beschützen soll.",
+    "origin_and_history": "Solche Vorstellungen gibt es in vielen Kulturen. Das lateinische »anima loci« oder »genius loci« bezeichnet die »Seele« eines Ortes, seinen besonderen Charakter. Es gilt für Steine, Quellen, Berge, Inseln und Bäume.",
+    "stories_and_traits": "Dieser Eintrag ist eine allgemeine Art, keine einzelne Sage. Solche Geister geben einem Ort seinen Charakter und erwarten Respekt. Ähnliche Ideen kennt man aus dem japanischen Shintō und aus manchen katholischen Traditionen.",
+    "today": "Im Shintō werden Geister (Kami) in der Natur geehrt, und Fantasy-Geschichten kennen Waldhüter. In Irland wurden mehrere Orte mit dem heiligen Patrick früher von den Kelten verehrt.",
+    "think_about_it": "Welcher Ort bei dir verdient einen Hüter, und was würde er beschützen?"
+   },
+   "en": {
+    "summary": "A nature spirit is a being believed to live in and protect a place such as a spring, tree or mountain.",
+    "origin_and_history": "Such ideas exist in many cultures. The Latin 'anima loci' or 'genius loci' means the 'soul' of a place, its particular character. It applies to stones, springs, mountains, islands and trees.",
+    "stories_and_traits": "This entry is a general type, not one particular legend. Such spirits give a place its character and expect respect. Similar ideas are known from Japanese Shinto and from some Catholic traditions.",
+    "today": "In Shinto, spirits (kami) in nature are honoured, and fantasy stories know forest guardians. In Ireland, several places linked to St. Patrick were earlier places of Celtic worship.",
+    "think_about_it": "Which place near you would deserve a guardian, and what would it protect?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Anima_loci"],
+  "korrekturen": "Quelle des Entwurfs auf die Adresse Anima_loci korrigiert; »Latin speaks of the spirit of a place« zu »anima loci« präzisiert (»genius loci« steht in der Quelle nicht, im Text daher nur als Nebenbegriff). Alter Wiki-Satz »Shinto honours spirits« bestätigt. Allgemeiner Typ, keine einzelne Überlieferung.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {"frage": {"de": "Was bedeutet »anima loci« sinngemäß?", "en": "What does 'anima loci' roughly mean?"}, "antworten": {"de": ["Die Seele eines Ortes", "Der Herr des Waldes", "Das Licht der Nacht"], "en": ["The soul of a place", "The lord of the forest", "The light of night"]}},
+   {"frage": {"de": "In welcher japanischen Tradition ehrt man Geister in der Natur?", "en": "In which Japanese tradition are spirits in nature honoured?"}, "antworten": {"de": ["Shintō", "Zen-Malerei", "Sumō"], "en": ["Shinto", "Zen painting", "Sumo"]}}
+  ],
+  "spur": {"de": "Die Hirtin sagt, man grüße die alte Eiche, wenn man vorbeigeht, und lasse sie nicht ohne Dank allein.", "en": "The shepherdess says you greet the old oak when you pass, and do not leave it without thanks."},
+  "gruss": {"de": "Dies ist mein Ort. Wenn du ihn achtest, achte ich dich.", "en": "This is my place. If you respect it, I respect you."},
+  "raetsel": {
+   "frage": {"de": "Ich habe Blätter, aber ich bin kein Baum. Ich habe einen Rücken, aber keine Beine. Was bin ich?", "en": "I have leaves but I am not a tree. I have a spine but no legs. What am I?"},
+   "antworten": {"de": ["Ein Buch", "Ein Farn", "Ein Igel"], "en": ["A book", "A fern", "A hedgehog"]},
+   "geloest": {"de": "Genau! Auch Bücher bewahren die Seele von Orten.", "en": "Exactly! Books also keep the soul of places."},
+   "falsch": {"de": "Nein. Es steht im Regal und enthält Geschichten.", "en": "No. It stands on a shelf and holds stories."}
+  },
+  "hilfe": {
+   "gegenstand": "blume",
+   "bitte": {"de": "Auf meiner Lichtung blüht fast nichts mehr. Bringst du mir eine Blume?", "en": "Almost nothing blooms in my clearing any more. Will you bring me a flower?"},
+   "dank": {"de": "Danke! Nun bin ich dir wohlgesonnen.", "en": "Thank you! Now I look on you kindly."}
+  },
+  "gespraech": null
+ },
+ "rabbit-bear": {
+  "name": {"de": "Hasenbär", "en": "Rabbit-Bear"},
+  "hintergrund": {"de": "Ein erfundenes Märchenwesen: klein, flink und niedlich. Es kommt in keiner Überlieferung vor.", "en": "An invented fairytale creature: small, agile and cute. It does not appear in any tradition."},
+  "wiki": {
+   "de": {
+    "summary": "Der Hasenbär ist ein erfundenes Märchenwesen, klein, stämmig und niedlich.",
+    "origin_and_history": "Er stammt aus keinem bekannten Mythos und keiner Volkskunde. Er wurde für dieses Spiel ausgedacht, als Mischung aus zwei Tieren.",
+    "stories_and_traits": "Er ist klein und stämmig, flink, schwer zu fassen und scheint nie älter zu werden. Weil er erfunden ist, gibt es keine alten Geschichten über ihn.",
+    "today": "Er gehört zu den Wesen, die nur im Spiel existieren, und zeigt, wie man neue Wesen aus bekannten Tieren erfinden kann.",
+    "think_about_it": "Aus welchen zwei Tieren würdest du ein neues Märchenwesen mischen, und was könnte es?"
+   },
+   "en": {
+    "summary": "The Rabbit-Bear is an invented fairytale creature, small, stocky and cute.",
+    "origin_and_history": "It comes from no known myth or folklore. It was made up for this game as a mix of two animals.",
+    "stories_and_traits": "It is small and stocky, agile, hard to catch and seems never to grow old. Because it is invented, there are no old stories about it.",
+    "today": "It is one of the beings that exist only in the game, and shows how new creatures can be invented from familiar animals.",
+    "think_about_it": "Which two animals would you mix into a new fairytale creature, and what could it do?"
+   }
+  },
+  "quellen": [],
+  "korrekturen": "Erfundenes Wesen aus der Liste des Autors, keine Quelle möglich und nötig; im Text offen als erfunden gekennzeichnet.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {"frage": {"de": "Woher stammt der Hasenbär?", "en": "Where does the Rabbit-Bear come from?"}, "antworten": {"de": ["Er ist für das Spiel erfunden", "Aus einer alten Sage", "Aus einem Lied der Bretagne"], "en": ["It was invented for the game", "From an old legend", "From a song of Brittany"]}},
+   {"frage": {"de": "Welche Eigenschaft hat der Hasenbär?", "en": "Which trait does the Rabbit-Bear have?"}, "antworten": {"de": ["Er wird nie älter", "Er kann fliegen", "Er spricht alle Sprachen"], "en": ["It never grows older", "It can fly", "It speaks every language"]}}
+  ],
+  "spur": {"de": "Die Kinder erzählen von einem kleinen, runden Tier, das im Gebüsch sitzt und nie größer wird.", "en": "The children tell of a small round animal that sits in the bushes and never gets any bigger."},
+  "gruss": {"de": "Hoppla! Du hast mich gefunden. Ich bin eigentlich sehr gut im Verstecken.", "en": "Oops! You found me. I am actually very good at hiding."},
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "apfel",
+   "bitte": {"de": "Ich habe Hunger und mag nichts lieber als einen knackigen Apfel. Hast du einen?", "en": "I am hungry and like nothing better than a crisp apple. Do you have one?"},
+   "dank": {"de": "Mmh, lecker! Du bist mein neuer Lieblingsmensch.", "en": "Mmm, yummy! You are my new favourite human."}
+  },
+  "gespraech": null
+ }
+}

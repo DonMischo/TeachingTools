@@ -1,0 +1,1904 @@
+{
+ "sirin": {
+  "name": {
+   "de": "Sirin",
+   "en": "Sirin"
+  },
+  "hintergrund": {
+   "de": "Vogel mit Frauenkopf aus der russischen Überlieferung. Wer sein Lied hört, vergisst alles um sich herum.",
+   "en": "Bird with a woman's head from Russian lore. Whoever hears its song forgets everything around them."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Sirin ist ein Fabelwesen der russischen Überlieferung mit dem Kopf einer Frau und dem Körper eines Vogels. Ihr Lied soll so schön sein, dass man alles andere vergisst.",
+    "origin_and_history": "Die Geschichte der Sirin könnte persische Wurzeln haben. Es heißt, sie lebe im Paradiesland Iri oder am Fluss Euphrat. Bilder zeigen sie oft mit Krone oder Heiligenschein, besonders auf Volksdrucken und in der Kirchenkunst.",
+    "stories_and_traits": "Wer ihr Lied hört, soll alles Irdische vergessen, ihr folgen und sterben. Deshalb versuchte man sie mit Kanonen, Glocken oder Lärm zu vertreiben. Anders als die griechischen Sirenen belohnt ihre Stimme aber manchmal die Rechtschaffenen. Oft wird sie mit dem Freudenvogel Alkonost zusammen genannt, doch das ist umstritten.",
+    "today": "Der Schriftsteller Vladimir Nabokov schrieb seine frühen Bücher unter dem Namen »Sirin«. Auch in Computerspielen taucht die Sirin als Figur auf. Dichter nutzten den Namen früher auch als Wort für »Dichter«.",
+    "think_about_it": "Ist ein Lied, das man nie wieder vergessen will, ein Geschenk oder eine Gefahr?"
+   },
+   "en": {
+    "summary": "The Sirin is a creature of Russian folklore with a woman's head and a bird's body. Its song is said to be so beautiful that listeners forget everything else.",
+    "origin_and_history": "The legend of the Sirin may have Persian roots. It is said to live in the paradise land of Iriy or by the river Euphrates. Pictures often show it with a crown or halo, especially in folk prints and church art.",
+    "stories_and_traits": "Whoever hears its song is said to forget everything earthly, follow it and die. People tried to drive it off with cannons, bells or loud noises. Unlike the Greek sirens, its voice sometimes rewards the virtuous. It is often named together with the joy bird Alkonost, but that pairing is disputed.",
+    "today": "The writer Vladimir Nabokov published his early books under the name \"Sirin\". The Sirin also appears as a character in video games. Poets once used the name as a word for \"poet\".",
+    "think_about_it": "Is a song you never want to forget a gift or a danger?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Sirin"
+  ],
+  "korrekturen": "Entwurf: »dunkles Gegenstück zu Alkonost« und »Trauer« sind nur eine verbreitete, aber umstrittene Deutung (Wikipedia markiert sie so); dort heißt es auch, die Stimme belohne manchmal die Tugendhaften. Abgeleitet von den griechischen Sirenen: nicht belegt, daher weggelassen. Nur eine Quelle gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Unter welchem Namen schrieb Vladimir Nabokov seine frühen Bücher?",
+     "en": "Under which name did Vladimir Nabokov publish his early books?"
+    },
+    "antworten": {
+     "de": [
+      "Sirin",
+      "Alkonost",
+      "Gamayun"
+     ],
+     "en": [
+      "Sirin",
+      "Alkonost",
+      "Gamayun"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Womit versuchte man die Sirin zu vertreiben?",
+     "en": "What did people use to drive the Sirin away?"
+    },
+    "antworten": {
+     "de": [
+      "Mit Kanonen, Glocken und Lärm",
+      "Mit Honig und Milch",
+      "Mit einem Spiegel"
+     ],
+     "en": [
+      "With cannons, bells and noise",
+      "With honey and milk",
+      "With a mirror"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In den alten Birken am Moor singt nachts jemand so schön, dass ein Fuhrmann seinen Heimweg vergaß.",
+   "en": "In the old birches by the bog someone sings so beautifully at night that a carter forgot his way home."
+  },
+  "gruss": {
+   "de": "Hör zu, Wanderer. Mein Lied vergisst man nicht so schnell.",
+   "en": "Listen, traveller. My song is not easily forgotten."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was wird nasser, je mehr es trocknet?",
+    "en": "What gets wetter the more it dries?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Handtuch",
+     "Ein Schwamm",
+     "Ein Regenschirm"
+    ],
+    "en": [
+     "A towel",
+     "A sponge",
+     "An umbrella"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Du hast gut zugehört und gut nachgedacht.",
+    "en": "Right! You listened well and thought well."
+   },
+   "falsch": {
+    "de": "Nein. Vergiss nicht, was du hörst, und denk noch einmal nach.",
+    "en": "No. Do not forget what you hear, and think again."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "solovey-razboynik": {
+  "name": {
+   "de": "Solovej-Räuber (Solovey-Razboynik)",
+   "en": "Nightingale the Robber (Solovey-Razboynik)"
+  },
+  "hintergrund": {
+   "de": "Räuber mit Vogelzügen, der im Wald auf einer Eiche sitzt und mit seinem Pfiff Reisende betäubt. Ilja Muromez besiegt ihn.",
+   "en": "Bird-like robber who sits in a tree and stuns travellers with his whistle. Ilya Muromets defeats him."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Solovej-Räuber ist ein Unhold aus russischen Heldenliedern, halb Mensch, halb Vogel. Er sitzt in einem Baum und betäubt Reisende mit einem mächtigen Pfiff.",
+    "origin_and_history": "Der Volkskundler Pavel Melnikov fand die Geschichte in einer Handschrift des 17. Jahrhunderts und veröffentlichte sie 1845 und 1847. Das Lied von Ilja Muromez' erster Reise gehört zu den beliebtesten russischen Heldenliedern; es wurde über 130-mal aufgezeichnet.",
+    "stories_and_traits": "Solovej kann fliegen, lebt in einem Nest und hat eine Familie. Sein Pfiff knickt den halben Wald um. Ilja Muromez überlebt den Pfiff, schießt ihn mit Pfeilen aus dem Baum und bringt ihn zu Fürst Wladimir nach Kiew. Dort tut Solovej verletzt und bittet um Wein, pfeift dann aber erneut und richtet Schaden an. Danach wird er unschädlich gemacht.",
+    "today": "Das Heldenlied ist bis heute bekannt. Es gibt Zeichentrickfilme, zum Beispiel von 2007, und Bücher über die Geschichte. Die Figur wird oft als Bild für Räuber gedeutet, die Handelswege bedrohten. Das ist aber eine Deutung.",
+    "think_about_it": "Solovej benutzt eine List, um noch einmal pfeifen zu können. Wann ist eine Verletzung vielleicht nur gespielt?"
+   },
+   "en": {
+    "summary": "Solovey the Robber is a monster from Russian heroic songs, part human and part bird. He sits in a tree and stuns travellers with a mighty whistle.",
+    "origin_and_history": "The folklorist Pavel Melnikov found the story in a 17th-century manuscript and published it in 1845 and 1847. The song of Ilya Muromets' first journey is one of the most popular Russian heroic songs; it was recorded more than 130 times.",
+    "stories_and_traits": "Solovey can fly, lives in a nest and has a family. His whistle flattens half the forest. Ilya Muromets survives the whistle, shoots him out of the tree with arrows and brings him to Prince Vladimir in Kyiv. There Solovey pretends to be too hurt to whistle and asks for wine, but then whistles again and causes damage. He is then put out of action.",
+    "today": "The heroic song is still well known. There are animated films, for example from 2007, and books about the story. The figure is often read as a picture of robbers who threatened trade routes. That is only an interpretation.",
+    "think_about_it": "Solovey uses a trick to be able to whistle once more. When might an injury only be pretended?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Nightingale_the_Robber"
+  ],
+  "korrekturen": "Entwurf: »sitzt in einer Eiche« ist in der gelesenen Quelle nicht belegt (nur »im Baum im Wald«); »tötet Reisende« abgeschwächt zu »betäubt« und Pfiff zerstört Wald/Gebäude. Details zum Ende bewusst knapp gehalten. Deutung als Wegelagerer ist nicht belegt und als Deutung gekennzeichnet. Nur eine Quelle gelesen. FSK 12 beibehalten (Pfiff schadet Menschen).",
+  "fsk": 12,
+  "fsk_grund": "Der Pfiff schadet Menschen und es gibt einen Kampf; Details sind weggelassen.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wen bringt Ilja Muromez nach Kiew?",
+     "en": "Whom does Ilya Muromets bring to Kyiv?"
+    },
+    "antworten": {
+     "de": [
+      "Den Solovej-Räuber, zu Fürst Wladimir",
+      "Eine Hexe, zum Zaren",
+      "Einen Drachen, zum Bischof"
+     ],
+     "en": [
+      "Solovey the Robber, to Prince Vladimir",
+      "A witch, to the tsar",
+      "A dragon, to the bishop"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie lockt Solovej eine zweite Chance zum Pfeifen heraus?",
+     "en": "How does Solovey get a second chance to whistle?"
+    },
+    "antworten": {
+     "de": [
+      "Er tut verletzt und bittet um Wein",
+      "Er verspricht Gold",
+      "Er singt ein Wiegenlied"
+     ],
+     "en": [
+      "He pretends to be hurt and asks for wine",
+      "He promises gold",
+      "He sings a lullaby"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "An der alten Straße nach Kiew traut sich seit Jahren niemand durch den Wald, wenn es in den Wipfeln pfeift.",
+   "en": "On the old road to Kyiv no one has dared go through the forest for years when something whistles in the treetops."
+  },
+  "gruss": {
+   "de": "Pfffft! Bleib stehen, Fremder, die Straße gehört mir!",
+   "en": "Wheeet! Stop, stranger, this road is mine!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "humbaba": {
+  "name": {
+   "de": "Humbaba",
+   "en": "Humbaba"
+  },
+  "hintergrund": {
+   "de": "Mächtiger Wächter des Zedernwaldes im Gilgamesch-Epos. Gilgamesch und Enkidu besiegen ihn.",
+   "en": "Mighty guardian of the Cedar Forest in the Epic of Gilgamesh. Gilgamesh and Enkidu defeat him."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Humbaba, auch Chuwawa genannt, ist ein riesenhafter Wächter aus der Mythologie Mesopotamiens. Er bewacht den Zedernwald und ist vor allem aus den Geschichten über Gilgamesch bekannt.",
+    "origin_and_history": "Sein Name taucht zuerst als gewöhnlicher Personenname in sumerischen Urkunden auf; woher er kommt und was er bedeutet, weiß man nicht. Ein Forscher meint, er habe als grinsendes Gesicht über Türen begonnen, das Böses abwehren sollte.",
+    "stories_and_traits": "Humbabas Kraft kommt aus sieben »Glanzkräften«, in späteren Texten auch aus seiner furchtbaren Stimme. Gilgamesch und sein Freund Enkidu dringen in den Zedernwald ein, um Zedernholz zu holen. Am Ende wird Humbaba besiegt, und der Gott Enlil ist darüber zornig.",
+    "today": "Heute kennt man Humbaba vor allem aus Museen: In Sammlungen wie dem Louvre gibt es Masken und Platten mit seinem Gesicht. Forscher streiten, wo der Zedernwald lag und ob Humbaba später das Bild der Medusa beeinflusste.",
+    "think_about_it": "Gilgamesch holt Holz aus dem Wald und besiegt dessen Wächter. Ist es richtig, die Natur für ein großes Ziel zu nutzen?"
+   },
+   "en": {
+    "summary": "Humbaba, also called Huwawa, is a giant-like guardian from Mesopotamian myth. He guards the Cedar Forest and is best known from the stories of Gilgamesh.",
+    "origin_and_history": "His name first appears as an ordinary personal name in Sumerian-era documents; where it comes from and what it means is unknown. One scholar thinks he began as a grinning face hung over doors to ward off evil.",
+    "stories_and_traits": "Humbaba's power comes from seven \"auras\", and in later texts also from his terrifying voice. Gilgamesh and his friend Enkidu enter the Cedar Forest to get cedar wood. In the end Humbaba is defeated, and the god Enlil is angry about it.",
+    "today": "Today Humbaba is mostly known from museums: collections such as the Louvre hold masks and plaques with his face. Scholars argue about where the Cedar Forest lay and whether Humbaba later influenced the picture of Medusa.",
+    "think_about_it": "Gilgamesh takes wood from the forest and defeats its guardian. Is it right to use nature for a great goal?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Humbaba"
+  ],
+  "korrekturen": "Entwurf: »Nature versus civilization« und »Rodungsgeschichte mit moralischen Kosten« sind Deutungen (Forschungsmeinungen), in der gelesenen Quelle nicht als Stand der Forschung belegt; daher weggelassen bzw. nur als Frage gestellt. Hinzugefügt: sieben Glanzkräfte, Enlils Zorn, Türgesicht-Theorie. Nur die Wikipedia-Seite gelesen (erste 100000 Zeichen).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bewacht Humbaba?",
+     "en": "What does Humbaba guard?"
+    },
+    "antworten": {
+     "de": [
+      "Den Zedernwald",
+      "Einen Berg aus Gold",
+      "Eine Stadtmauer"
+     ],
+     "en": [
+      "The Cedar Forest",
+      "A mountain of gold",
+      "A city wall"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Woraus kommt Humbabas Kraft?",
+     "en": "Where does Humbaba's power come from?"
+    },
+    "antworten": {
+     "de": [
+      "Aus sieben Glanzkräften (Auren)",
+      "Aus einem magischen Schwert",
+      "Aus einem goldenen Schild"
+     ],
+     "en": [
+      "From seven auras",
+      "From a magic sword",
+      "From a golden shield"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Libanon-Gebirge heißt es, ein Holzfäller habe aus den Zedern ein Brüllen gehört, das ihm die Axt aus der Hand riss.",
+   "en": "In the mountains they say a woodcutter heard a roar from the cedars that tore the axe from his hand."
+  },
+  "gruss": {
+   "de": "Wer wagt es, meinen Wald zu betreten?",
+   "en": "Who dares to enter my forest?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "ochokochi": {
+  "name": {
+   "de": "Otschokotschi (Ochokochi)",
+   "en": "Ochokochi"
+  },
+  "hintergrund": {
+   "de": "Behaarter Ziegenmensch aus Mingrelien in Georgien. Er jagt der Waldkönigin Tkaschi-Mapa nach.",
+   "en": "Hairy goat-man from Mingrelia in Georgia. He chases the forest queen Tkashi-Mapa."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ochokochi ist eine Waldgestalt aus der Überlieferung der Mingrelier in Georgien. Der Name bedeutet etwa »Ziegenmann«.",
+    "origin_and_history": "Er gehört zur Überlieferung der Kolcher und Mingrelier im Westen Georgiens. Eine Entstehungsgeschichte ist nicht überliefert.",
+    "stories_and_traits": "Ochokochi ist behaart. Wo ein Mensch Brusthaare hat, soll er einen knöchernen Stachel haben. Er lauert Reisenden im Wald auf und gilt als gefährlich. Er ist in Tkaschi-Mapa verliebt, die Königin des Waldes, und läuft ihr hinterher. Jäger, die ihren Wald besuchen, vereiteln das aber oft.",
+    "today": "Von heutiger Verwendung ist wenig bekannt. Mit Fauns oder anderen Wildmenschen wird er manchmal verglichen; das ist aber nur ein Vergleich.",
+    "think_about_it": "Ochokochi bleibt im Wald und stört andere. Wie merkt man, wann man jemandem zu nahe kommt?"
+   },
+   "en": {
+    "summary": "Ochokochi is a forest figure from the lore of the Mingrelians in Georgia. The name means roughly \"goat-man\".",
+    "origin_and_history": "He belongs to the lore of the Colchians and Mingrelians in western Georgia. No origin story has been handed down.",
+    "stories_and_traits": "Ochokochi is hairy. Where a person has chest hair, he is said to have a bony spike. He ambushes travellers in the forest and is regarded as dangerous. He is in love with Tkashi-Mapa, the queen of the forest, and chases her. But hunters who visit her forest often foil this.",
+    "today": "Little is known about modern use. He is sometimes compared with fauns or other wild men; that is only a comparison.",
+    "think_about_it": "Ochokochi stays in the forest and disturbs others. How do you notice when you are getting too close to someone?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Ochokochi"
+  ],
+  "korrekturen": "Entwurf: »ziegenfüßig« ist in der gelesenen Quelle nicht belegt; stattdessen belegt: Name »Ziegenmann«, Knochenstachel an der Brust, verliebt in Tkaschi-Mapa. Die Verbindung zu Jägern ist nur über Tkaschi-Mapa belegt. Dass er Reisende tötet, wird nur als »gefährlich« wiedergegeben. Nur eine dünne Quelle gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet der Name Ochokochi ungefähr?",
+     "en": "What does the name Ochokochi roughly mean?"
+    },
+    "antworten": {
+     "de": [
+      "Ziegenmann",
+      "Waldkönig",
+      "Steinriese"
+     ],
+     "en": [
+      "Goat-man",
+      "Forest king",
+      "Stone giant"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "In wen ist Ochokochi verliebt?",
+     "en": "Whom is Ochokochi in love with?"
+    },
+    "antworten": {
+     "de": [
+      "In die Waldkönigin Tkaschi-Mapa",
+      "In die Sonnengöttin",
+      "In eine Bäuerin"
+     ],
+     "en": [
+      "The forest queen Tkashi-Mapa",
+      "The sun goddess",
+      "A farmer's wife"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In den Wäldern von Mingrelien soll ein zotteliger Kerl herumstreifen, der nach einer Königin sucht.",
+   "en": "In the forests of Mingrelia a shaggy fellow is said to roam, looking for a queen."
+  },
+  "gruss": {
+   "de": "Mäh-hä! Hast du die Königin des Waldes gesehen?",
+   "en": "Meh-heh! Have you seen the queen of the forest?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was hat Beine, kann aber nicht laufen?",
+    "en": "What has legs but cannot walk?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Tisch",
+     "Ein Fisch",
+     "Eine Schlange"
+    ],
+    "en": [
+     "A table",
+     "A fish",
+     "A snake"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, genau! Du hast einen klugen Kopf.",
+    "en": "Yes, exactly! You have a clever head."
+   },
+   "falsch": {
+    "de": "Nein, nein. Denk an etwas im Haus.",
+    "en": "No, no. Think of something in the house."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "brot",
+   "bitte": {
+    "de": "Ich habe Hunger vom langen Suchen. Hast du ein Stück Brot für mich?",
+    "en": "I am hungry from all the searching. Do you have a piece of bread for me?"
+   },
+   "dank": {
+    "de": "Mmh, danke! Jetzt suche ich weiter.",
+    "en": "Mmm, thanks! Now I will keep searching."
+   }
+  },
+  "gespraech": null
+ },
+ "shurale": {
+  "name": {
+   "de": "Schurale (Şüräle)",
+   "en": "Shurale (Şüräle)"
+  },
+  "hintergrund": {
+   "de": "Waldgeist der Tataren und Baschkiren mit einem Horn auf der Stirn. Er soll Menschen zu Tode kitzeln.",
+   "en": "Forest spirit of the Tatars and Bashkirs with a horn on his forehead. He is said to tickle people to death."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Schurale ist ein Waldgeist aus der Überlieferung der Tataren und Baschkiren. Er hat ein Horn auf der Stirn und lange Finger.",
+    "origin_and_history": "Er gehört zur turksprachigen Überlieferung. Ähnliche Gestalten gibt es bei den Tschuwaschen (Arçuri), den sibirischen Tataren (Pitsen) und den Uraltataren (Yarımtıq).",
+    "stories_and_traits": "Man erzählt, er sei am ganzen Körper wollig und habe glühende Augen. In Menschengestalt sehe er wie ein Bauer aus, der die Schuhe falsch herum trägt. Er lockt Leute ins Dickicht und soll sie zu Tode kitzeln. Wer ihn zum Freund macht, soll die Geheimnisse der Zauberei erfahren. Hat man sich verlaufen, hilft es, die Kleider links herum anzuziehen und die Schuhe auf dem falschen Fuß zu tragen.",
+    "today": "Der Dichter Ğabdulla Tuqay schrieb 1907 das Gedicht »Şüräle«. Danach machte Farit Yarullin daraus das erste tatarische Ballett. So wurde der Schurale zu einem Kulturzeichen der Tataren.",
+    "think_about_it": "Der Schurale gilt als gefährlich und doch als lustig. Warum erzählen Menschen gern von Gestalten, vor denen sie sich ein bisschen fürchten?"
+   },
+   "en": {
+    "summary": "The Shurale is a forest spirit from the lore of the Tatars and Bashkirs. He has a horn on his forehead and long fingers.",
+    "origin_and_history": "He belongs to Turkic-language lore. Similar figures exist among the Chuvash (Arçuri), the Siberian Tatars (Pitsen) and the Ural Tatars (Yarımtıq).",
+    "stories_and_traits": "He is said to be woolly all over, with glowing eyes. In human form he looks like a peasant wearing his shoes on the wrong feet. He lures people into thickets and is said to tickle them to death. Whoever befriends him is said to learn the secrets of magic. If you are lost, it helps to turn your clothes inside out and wear your shoes on the opposite feet.",
+    "today": "The poet Ğabdulla Tuqay wrote the poem \"Şüräle\" in 1907. Later Farit Yarullin made it into the first Tatar ballet. This made the Shurale a cultural symbol of the Tatars.",
+    "think_about_it": "The Shurale is seen as dangerous and yet funny. Why do people like telling about figures they are a little afraid of?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Shurale"
+  ],
+  "korrekturen": "Entwurf: Dass er Holzfällern die Äxte versteckt ist in der Quelle als »ohne Beleg« markiert, daher weggelassen. Tuqay-Gedicht und Ballett belegt. Das Horn stimmt. Nur eine Quelle gelesen. FSK 12 wegen »zu Tode kitzeln«.",
+  "fsk": 12,
+  "fsk_grund": "Er soll Menschen zu Tode kitzeln; ohne diese Eigenschaft ist das Wesen nicht erklärbar.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie soll der Schurale seine Opfer töten?",
+     "en": "How is the Shurale said to kill his victims?"
+    },
+    "antworten": {
+     "de": [
+      "Er kitzelt sie zu Tode",
+      "Er schüttelt Bäume um",
+      "Er zieht sie ins Wasser"
+     ],
+     "en": [
+      "He tickles them to death",
+      "He knocks down trees",
+      "He pulls them into the water"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wer machte aus dem Schurale-Gedicht ein Ballett?",
+     "en": "Who turned the Shurale poem into a ballet?"
+    },
+    "antworten": {
+     "de": [
+      "Farit Yarullin",
+      "Gabdulla Tukay",
+      "Igor Strawinski"
+     ],
+     "en": [
+      "Farit Yarullin",
+      "Gabdulla Tuqay",
+      "Igor Stravinsky"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Ural erzählt man: Wer sich im Wald verläuft und plötzlich Gelächter hört, soll seine Kleider links herum anziehen.",
+   "en": "In the Urals they say: if you get lost in the forest and suddenly hear laughter, you should put your clothes on inside out."
+  },
+  "gruss": {
+   "de": "Hihihi! Komm näher, ich beiße nicht – ich kitzle nur!",
+   "en": "Hee hee hee! Come closer, I do not bite, I only tickle!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "munjya": {
+  "name": {
+   "de": "Munjya",
+   "en": "Munjya"
+  },
+  "hintergrund": {
+   "de": "Geist eines Jungen aus Maharashtra und dem Konkan, der nach der Fadenzeremonie starb. Er soll in Pipal-Bäumen wohnen.",
+   "en": "Ghost of a boy from Maharashtra and the Konkan who died after the thread ceremony. He is said to live in peepal trees."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Munjya ist nach indischem Volksglauben der Geist eines Jungen, der nach seiner Einführungszeremonie, aber vor der Hochzeit starb. Man erzählt, er wohne in Pipal-Bäumen.",
+    "origin_and_history": "Im Hinduismus und Jainismus gibt es um das siebte Lebensjahr eine Zeremonie, die den Beginn der Schulbildung markiert. Der Junge trägt dabei einen Gürtel aus Munja-Gras, daher der Name. Die Sage kommt aus Maharashtra und von der Konkan-Küste.",
+    "stories_and_traits": "Munjyas gelten als unruhige Junggesellen-Geister, die nachts durch die Bäume streifen. Sie sollen klug sein und viele Sprachen sprechen. Die meisten sind harmlos. Wer ihren Baum nicht achtet, muss aber mit Steinwürfen oder Unfällen rechnen.",
+    "today": "Der Hindi-Horrorfilm »Munjya« und die Zeichentrickserie »Vikram Aur Munja« greifen die Sage auf. Eine mögliche Erklärung: Pipal-Bäume geben nachts viel Kohlendioxid ab, weshalb man dort lieber nicht verweilte.",
+    "think_about_it": "Ein Baum ist für manche Menschen mehr als Holz. Wie gehst du mit Orten um, die anderen heilig sind?"
+   },
+   "en": {
+    "summary": "According to Indian folklore, a Munjya is the ghost of a boy who died after his initiation ceremony but before marriage. He is said to live in peepal trees.",
+    "origin_and_history": "In Hinduism and Jainism there is a ceremony around age seven that marks the start of schooling. The boy wears a belt of munja grass, hence the name. The legend comes from Maharashtra and the Konkan coast.",
+    "stories_and_traits": "Munjyas are described as restless bachelor ghosts that roam the trees at night. They are said to be clever and to speak many languages. Most are harmless. But those who do not respect their tree may face thrown stones or accidents.",
+    "today": "The Hindi horror film \"Munjya\" and the animated series \"Vikram Aur Munja\" use the legend. One possible explanation: peepal trees give off a lot of carbon dioxide at night, so people preferred not to linger there.",
+    "think_about_it": "A tree is more than wood to some people. How do you treat places that are sacred to others?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Munjya"
+  ],
+  "korrekturen": "Entwurf: »Brahmanen-Junge« ist in der gelesenen Quelle nicht belegt (dort allgemein hinduistisch/jainistisch); der Baum ist laut Quelle ein Pipal-Baum, nicht der Munja-Baum. Munja ist das Gras des Gürtels. Mehrsprachigkeit, Steinwürfe belegt. Nur eine Quelle gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welchem Baum soll ein Munjya wohnen?",
+     "en": "In which tree is a Munjya said to live?"
+    },
+    "antworten": {
+     "de": [
+      "Im Pipal-Baum",
+      "In der Eiche",
+      "In der Palme"
+     ],
+     "en": [
+      "In the peepal tree",
+      "In the oak",
+      "In the palm tree"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Woher hat der Munjya seinen Namen?",
+     "en": "Where does the Munjya get his name?"
+    },
+    "antworten": {
+     "de": [
+      "Vom Munja-Gras-Gürtel bei der Zeremonie",
+      "Von einem Fluss",
+      "Von einem Berg"
+     ],
+     "en": [
+      "From the munja grass belt worn at the ceremony",
+      "From a river",
+      "From a mountain"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "An der Konkan-Küste, heißt es, solle man nachts nicht unter dem alten Baum am Dorfrand verweilen.",
+   "en": "On the Konkan coast they say you should not linger at night under the old tree at the edge of the village."
+  },
+  "gruss": {
+   "de": "Das ist mein Baum. Wer sitzt da in meinem Schatten?",
+   "en": "That is my tree. Who is sitting in my shade?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "brahmadaitya": {
+  "name": {
+   "de": "Brahmadaitya",
+   "en": "Brahmadaitya"
+  },
+  "hintergrund": {
+   "de": "Bengalischer Baumgeist, der Geist eines Gelehrten. Er gilt oft als freundlich.",
+   "en": "Bengali tree spirit, the ghost of a scholar. He is often seen as kindly."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Brahmadaitya ist in Bengalen der Geist eines Brahmanen, also eines Gelehrten. Er soll in einem Baum wohnen und oft freundlich sein.",
+    "origin_and_history": "Er gehört zur bengalischen Volksüberlieferung. Verlässliche schriftliche Quellen dazu sind schwer zu finden, daher bleibt vieles unsicher. Verwandt ist der Brahmarakshasa, ein gefährlicherer Brahmanen-Geist.",
+    "stories_and_traits": "Man erzählt, er trage die heilige Schnur und wohne in Bäumen wie dem Pipal oder dem Banyan. Anders als der Brahmarakshasa gilt er meist als hilfsbereit. Es heißt, er beschütze Familien und Dörfer, wenn man seinen Baum ehrt.",
+    "today": "Heute kennt man ihn vor allem aus Erzählungen und Geschichten für Kinder. Wie viel davon verbreitet ist, lässt sich schwer sagen.",
+    "think_about_it": "Warum stellen sich Menschen Gelehrte als Schutzgeister vor?"
+   },
+   "en": {
+    "summary": "The Brahmadaitya in Bengal is the ghost of a Brahmin, a scholar. He is said to live in a tree and to be often kindly.",
+    "origin_and_history": "He belongs to Bengali folk lore. Reliable written sources on him are hard to find, so much remains uncertain. A related being is the Brahmarakshasa, a more dangerous Brahmin ghost.",
+    "stories_and_traits": "He is said to wear the sacred thread and to live in trees such as the peepal or banyan. Unlike the Brahmarakshasa he is mostly seen as helpful. It is said he protects families and villages if you honour his tree.",
+    "today": "Today he is mostly known from stories and tales for children. How widespread this is, is hard to say.",
+    "think_about_it": "Why do people imagine scholars as guardian spirits?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Ghosts_in_Bengali_culture"
+  ],
+  "korrekturen": "Nachgeprüft mit »Ghosts in Bengali culture« (Abschnitt Brahmodaitya): Geist eines Brahmanen, Priesters und Gelehrten, in vielen Geschichten freundlich und hilfreich. Das Wohnen im Baum steht dort nur als Bildszene (Banyan) und bleibt als »es heißt« formuliert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wessen Geist ist der Brahmadaitya?",
+     "en": "Whose ghost is the Brahmadaitya?"
+    },
+    "antworten": {
+     "de": [
+      "Eines Brahmanen, also eines Gelehrten",
+      "Eines Kriegers",
+      "Eines Fischers"
+     ],
+     "en": [
+      "A Brahmin, a scholar",
+      "A warrior",
+      "A fisherman"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie gilt der Brahmadaitya im Gegensatz zum Brahmarakshasa meist?",
+     "en": "Unlike the Brahmarakshasa, how is the Brahmadaitya mostly seen?"
+    },
+    "antworten": {
+     "de": [
+      "Als hilfsbereit",
+      "Als gefährlich",
+      "Als stumm"
+     ],
+     "en": [
+      "As helpful",
+      "As dangerous",
+      "As silent"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In Bengalen heißt es, unter dem alten Banyan-Baum liege nachts ein Licht, das Reisenden den Weg zeigt.",
+   "en": "In Bengal they say a light shines under the old banyan tree at night that shows travellers the way."
+  },
+  "gruss": {
+   "de": "Komm nur, ich bin kein Feind. Ich habe viel gelesen und noch mehr gehört.",
+   "en": "Come, I am no enemy. I have read a lot and heard even more."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "kerze",
+   "bitte": {
+    "de": "Mein Baum ist abends so dunkel. Hast du eine Kerze für mich?",
+    "en": "My tree is so dark in the evening. Do you have a candle for me?"
+   },
+   "dank": {
+    "de": "Wie schön das leuchtet! Danke, junger Freund.",
+    "en": "How nicely it glows! Thank you, young friend."
+   }
+  },
+  "gespraech": null
+ },
+ "shakchunni": {
+  "name": {
+   "de": "Schankchunni (Shakchunni)",
+   "en": "Shakchunni"
+  },
+  "hintergrund": {
+   "de": "Bengalischer Baumgeist einer verheirateten Frau. Er soll Frauen, die verheiratet sind, beneiden.",
+   "en": "Bengali tree ghost of a married woman. She is said to envy women who are married."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Schankchunni ist in Bengalen der Geist einer verheirateten Frau, die in Bäumen wohnen soll. Man erzählt, sie beneide verheiratete Frauen.",
+    "origin_and_history": "Sie gehört zur bengalischen Volksüberlieferung. Verlässliche schriftliche Quellen sind schwer zu finden, daher bleibt vieles unsicher.",
+    "stories_and_traits": "Es heißt, sie trage Muschelarmbänder und trete nachts auf. Wer sie sieht, soll sie meiden. Ein genaues Bild gibt es nicht, die Erzählungen unterscheiden sich.",
+    "today": "Heute kennt man sie vor allem aus Kindergeschichten und Erzählungen. Wie verbreitet das ist, lässt sich schwer sagen.",
+    "think_about_it": "Gespenstergeschichten sagen oft etwas über Ängste der Menschen aus. Wovor haben die Leute früher vielleicht Angst gehabt?"
+   },
+   "en": {
+    "summary": "The Shakchunni in Bengal is the ghost of a married woman who is said to live in trees. She is said to envy married women.",
+    "origin_and_history": "She belongs to Bengali folk lore. Reliable written sources are hard to find, so much remains uncertain.",
+    "stories_and_traits": "It is said she wears shell bangles and appears at night. Whoever sees her should keep away. There is no exact picture, as the tales differ.",
+    "today": "Today she is mostly known from children's stories and tales. How widespread this is, is hard to say.",
+    "think_about_it": "Ghost stories often say something about people's fears. What might people in the past have been afraid of?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Ghosts_in_Bengali_culture"
+  ],
+  "korrekturen": "Nachgeprüft mit »Ghosts in Bengali culture« (Abschnitt Shakchunni): Geist einer verheirateten Frau mit Muschelarmreifen (Shakha Pola), lebt in Baumkronen, hat es auf glücklich verheiratete Frauen abgesehen. Die Vorgeschichte mit Misshandlung ist für 12-Jährige weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wo soll die Schankchunni wohnen?",
+     "en": "Where is the Shakchunni said to live?"
+    },
+    "antworten": {
+     "de": [
+      "In Bäumen",
+      "In Brunnen",
+      "In Höhlen"
+     ],
+     "en": [
+      "In trees",
+      "In wells",
+      "In caves"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was trägt sie der Erzählung nach?",
+     "en": "What is she said to wear?"
+    },
+    "antworten": {
+     "de": [
+      "Muschelarmbänder",
+      "Einen Helm",
+      "Einen Umhang aus Federn"
+     ],
+     "en": [
+      "Shell bangles",
+      "A helmet",
+      "A cloak of feathers"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In Bengalen warnt man Kinder: Wer nachts unter dem Baum Armbänder klirren hört, soll weitergehen.",
+   "en": "In Bengal children are warned: if you hear bangles jingling under the tree at night, keep walking."
+  },
+  "gruss": {
+   "de": "Klirr, klirr … Wer geht da an meinem Baum vorbei?",
+   "en": "Jingle, jingle … Who is passing my tree?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "kichkandi": {
+  "name": {
+   "de": "Kichkandi",
+   "en": "Kichkandi"
+  },
+  "hintergrund": {
+   "de": "Geist einer Frau in Nepal mit nach hinten zeigenden Füßen. Er soll einsame Reisende anlocken.",
+   "en": "Ghost of a woman in Nepal with backward-pointing feet. She is said to lure lonely travellers."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Kichkandi ist ein Gespenst aus Nepal, der Geist einer Frau. Sie soll an einen nicht verbrannten Körperteil, meist einen Knochen, gebunden sein.",
+    "origin_and_history": "Die Geschichten kommen aus Nepal und werden oft Kindern erzählt. Als Kichkandi sollen Frauen zurückkehren, die zu Lebzeiten schlecht behandelt wurden oder bei einer Geburt oder Schwangerschaft starben. Das ist ein Volksglaube und kein gesichertes Wissen.",
+    "stories_and_traits": "Sie wird als blasse, dünne Frau mit sehr langen dunklen Haaren und rotem Brautkleid beschrieben. Ihre Füße zeigen nach hinten. Sie soll einsame Männer anlocken und ihnen die Kraft nehmen. Autofahrer, die ihr folgen, kommen angeblich bei Verbrennungsplätzen oder Friedhöfen an.",
+    "today": "Im Film »Bhoot Police« (2021) spukt eine Kichkandi in einer Teeplantage. Die Gestalt ist ähnlich der Churel in der indischen Ebene, aber das ist nur ein Vergleich.",
+    "think_about_it": "Viele Geistergeschichten handeln von Menschen, denen Unrecht geschah. Was sagt das darüber, wie Menschen mit Unrecht umgehen?"
+   },
+   "en": {
+    "summary": "The Kichkandi is a ghost from Nepal, the spirit of a woman. She is said to be tied to an uncremated part of her body, usually a bone.",
+    "origin_and_history": "The stories come from Nepal and are often told to children. Women who were mistreated in life or died in pregnancy or childbirth are said to return as Kichkandi. This is a folk belief, not established fact.",
+    "stories_and_traits": "She is described as a pale, thin woman with very long dark hair and a red bridal dress. Her feet point backwards. She is said to lure lonely men and drain their strength. Drivers who follow her directions are said to end up at cremation grounds or cemeteries.",
+    "today": "In the film \"Bhoot Police\" (2021) a Kichkandi haunts a tea estate. The figure is similar to the churel of the plains, but that is only a comparison.",
+    "think_about_it": "Many ghost stories are about people who were wronged. What does that say about how people deal with wrongdoing?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Kichkandi"
+  ],
+  "korrekturen": "Entwurf: »starb unerfüllt« präzisiert zu: misshandelt oder bei Schwangerschaft/Geburt gestorben (Quelle); Verbindung zu einem unverbrannten Knochen ergänzt. Churel-Vergleich nicht in der gelesenen Quelle, nur als Vergleich. Nur eine Quelle gelesen. FSK 12 beibehalten.",
+  "fsk": 12,
+  "fsk_grund": "Es geht um tote Frauen und einen Geist, der Menschen schadet; Details sind kindgerecht abgeschwächt.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was ist an der Kichkandi auffällig?",
+     "en": "What stands out about the Kichkandi?"
+    },
+    "antworten": {
+     "de": [
+      "Ihre Füße zeigen nach hinten",
+      "Sie hat drei Augen",
+      "Sie hat Flügel"
+     ],
+     "en": [
+      "Her feet point backwards",
+      "She has three eyes",
+      "She has wings"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wo kommen Fahrer an, die ihr folgen?",
+     "en": "Where do drivers who follow her end up?"
+    },
+    "antworten": {
+     "de": [
+      "Bei Verbrennungsplätzen oder Friedhöfen",
+      "Bei einem Tempel",
+      "Auf einem Markt"
+     ],
+     "en": [
+      "At cremation grounds or cemeteries",
+      "At a temple",
+      "At a market"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In Nepal heißt es: Wenn nachts eine Frau im roten Kleid am Straßenrand winkt, fahr lieber vorbei.",
+   "en": "In Nepal they say: if a woman in a red dress waves at the roadside at night, better drive on."
+  },
+  "gruss": {
+   "de": "Hilf mir, ich habe mich verlaufen … komm doch näher.",
+   "en": "Help me, I am lost … come closer."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "banjhakri": {
+  "name": {
+   "de": "Banjhakri",
+   "en": "Banjhakri"
+  },
+  "hintergrund": {
+   "de": "Waldgott der Kirati in Nepal, Lehrmeister der ersten Schamanen. Er heilt und unterrichtet.",
+   "en": "Forest deity of the Kirati in Nepal, teacher of the first shamans. He heals and teaches."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Banjhakri und seine Gefährtin Banjhakrini sind Schamanen-Gottheiten der Kirati in Nepal, Sikkim und Darjeeling. Banjhakri gilt als Lehrer der Schamanen.",
+    "origin_and_history": "»Ban« heißt Wildnis, »jhakri« Schamane. Nepalesische Schamanen sehen den ersten Banjhakri als Begründer ihrer Tradition und verehren ihn als Lehrer und Waldgott. Manche Erzählungen kennen mehrere solcher Wesen.",
+    "stories_and_traits": "Banjhakri wird als kleiner, wilder, affenähnlicher Wicht mit großen Ohren, nach hinten zeigenden Füßen und langem Haar beschrieben, etwa 1 bis 1,5 Meter groß. Er schlägt eine goldene Rahmentrommel, die Dhyangro. Kinder mit Schamanen-Begabung nimmt er mit in seine Höhle, wo sie ausgebildet werden. Nur mächtige Schamanen können ihn sehen.",
+    "today": "Die Verehrung ist lebendig: Banjhakri gehört zu den heutigen schamanischen Traditionen der Kirati, Tamang und Gurung. Man sollte sie mit Respekt behandeln, nicht als Märchen.",
+    "think_about_it": "Wissen wird in vielen Kulturen von Lehrerinnen und Lehrern weitergegeben. Von wem hast du etwas gelernt, das dir wichtig ist?"
+   },
+   "en": {
+    "summary": "Banjhakri and his partner Banjhakrini are shaman deities of the Kirati in Nepal, Sikkim and Darjeeling. Banjhakri is seen as the teacher of shamans.",
+    "origin_and_history": "\"Ban\" means wilderness, \"jhakri\" means shaman. Nepali shamans regard the first Banjhakri as the founder of their tradition and revere him as a teacher and forest god. Some tales know many such beings.",
+    "stories_and_traits": "Banjhakri is described as a small, wild, ape-like figure with big ears, backward-pointing feet and long hair, about 1 to 1.5 metres tall. He plays a golden frame drum, the dhyangro. He takes children with shamanic talent to his cave, where they are trained. Only powerful shamans can see him.",
+    "today": "The reverence is alive: Banjhakri belongs to the shamanic traditions of the Kirati, Tamang and Gurung today. They should be treated with respect, not as fairy tales.",
+    "think_about_it": "In many cultures knowledge is passed on by teachers. From whom did you learn something that matters to you?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Banjhakri"
+  ],
+  "korrekturen": "Entwurf: »first shaman und Lehrer der Heiler« bestätigt (Begründer und Lehrer der Schamanen). Ergänzt: Kirati-Tradition, Frau Banjhakrini, Höhle, Dhyangro, nach hinten zeigende Füße. Die Seite nennt Kirati; Tamang/Gurung stammen aus dem Entwurf, nicht aus der Quelle. Nur eine Quelle gelesen. Lebende Tradition, daher respektvoll formuliert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet »jhakri«?",
+     "en": "What does \"jhakri\" mean?"
+    },
+    "antworten": {
+     "de": [
+      "Schamane",
+      "Wald",
+      "Berg"
+     ],
+     "en": [
+      "Shaman",
+      "Forest",
+      "Mountain"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welches Instrument spielt Banjhakri?",
+     "en": "Which instrument does Banjhakri play?"
+    },
+    "antworten": {
+     "de": [
+      "Eine goldene Rahmentrommel (Dhyangro)",
+      "Eine Flöte aus Bambus",
+      "Eine Harfe"
+     ],
+     "en": [
+      "A golden frame drum (dhyangro)",
+      "A bamboo flute",
+      "A harp"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In den nepalischen Bergen soll tief im Wald eine Trommel erklingen, wenn ein Kind besonders begabt ist.",
+   "en": "In the Nepali mountains a drum is said to sound deep in the forest when a child is especially gifted."
+  },
+  "gruss": {
+   "de": "Ich bin der Lehrer der Heiler. Was suchst du im Wald, mein Kind?",
+   "en": "I am the teacher of healers. What are you looking for in the forest, child?"
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "kraeuter",
+   "bitte": {
+    "de": "Mein Vorrat an Heilkräutern ist leer. Kannst du mir welche bringen?",
+    "en": "My store of healing herbs is empty. Can you bring me some?"
+   },
+   "dank": {
+    "de": "Ein guter Dienst. Möge dir der Wald immer wohlgesonnen sein.",
+    "en": "A good deed. May the forest always be kind to you."
+   }
+  },
+  "gespraech": null
+ },
+ "tanuki": {
+  "name": {
+   "de": "Tanuki",
+   "en": "Tanuki"
+  },
+  "hintergrund": {
+   "de": "Japanischer Marderhund, der Gestalten wechseln kann und auf dem Bauch trommelt. Bekannt als fröhlicher Schelm.",
+   "en": "Japanese raccoon dog that can change shape and drums on its belly. Known as a jolly prankster."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Tanuki ist der japanische Marderhund. In der Sage gibt es den Bake-danuki, ein Tier, das sich verwandeln kann und Menschen gern foppt.",
+    "origin_and_history": "Das älteste Schriftstück ist das Nihon Shoki aus der Nara-Zeit; dort verwandeln sich Tanuki in Menschen und singen. Auch in anderen alten Büchern kommen sie vor. Viele bekannte Geschichten stammen von der Insel Sado und aus Shikoku.",
+    "stories_and_traits": "Der Bake-danuki kann Dinge oder Menschen nachahmen und sogar Menschen besitzen. Er gilt als verspielt und fröhlich, aber auch als leichtgläubig und zerstreut. Sein Bauchtrommeln klingt wie »Ponpon«. Anders als der Fuchs verwandelt er sich meist nur, um zu foppen.",
+    "today": "Tanuki-Figuren aus Shigaraki-Keramik stehen vor vielen Läden. Acht Glücksmerkmale wie ein dicker Bauch, ein großer Schwanz und ein freundliches Lächeln hat 1952 ein buddhistischer Mönch festgelegt. Sie sollen Glück bringen.",
+    "think_about_it": "Der Tanuki fopt gern, aber meist ohne Bosheit. Wann ist ein Streich liebevoll und wann gemein?"
+   },
+   "en": {
+    "summary": "The tanuki is the Japanese raccoon dog. In legend there is the bake-danuki, an animal that can change shape and likes to fool people.",
+    "origin_and_history": "The oldest written source is the Nihon Shoki from the Nara period; there tanuki turn into humans and sing. They also appear in other old books. Many famous tales come from Sado island and Shikoku.",
+    "stories_and_traits": "The bake-danuki can imitate objects or people and can even possess humans. It is seen as playful and jolly, but also gullible and absent-minded. Its belly drumming sounds like \"ponpon\". Unlike the fox it mostly changes shape just to fool people.",
+    "today": "Tanuki figures of Shigaraki ceramic stand in front of many shops. Eight lucky features such as a big belly, a big tail and a friendly smile were set down in 1952 by a Buddhist monk. They are meant to bring good luck.",
+    "think_about_it": "The tanuki likes to fool people, but usually without malice. When is a prank loving and when is it mean?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Bake-danuki",
+   "https://en.wikipedia.org/wiki/Japanese_raccoon_dog"
+  ],
+  "korrekturen": "Entwurf: »Verwandlung mit Blättern« ist in der gelesenen Quelle nicht belegt (nur im Allgemeinwissen verbreitet), daher nicht aufgenommen; Sake gehört laut Quelle nur zu den Glücksmerkmalen der Statue (Flasche = Tugend), nicht zur Sage. Statuen und Wohlstand belegt (Glücksmerkmale seit 1952). Zwei Quellen gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie klingt das Bauchtrommeln des Tanuki?",
+     "en": "What does the tanuki's belly drumming sound like?"
+    },
+    "antworten": {
+     "de": [
+      "Wie »Ponpon«",
+      "Wie »Klirr«",
+      "Wie »Muh«"
+     ],
+     "en": [
+      "Like \"ponpon\"",
+      "Like \"clink\"",
+      "Like \"moo\""
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Aus welcher Keramik bestehen die bekannten Tanuki-Figuren meist?",
+     "en": "What ceramic are the well-known tanuki figures usually made of?"
+    },
+    "antworten": {
+     "de": [
+      "Shigaraki-Keramik",
+      "Porzellan aus Meißen",
+      "Glas"
+     ],
+     "en": [
+      "Shigaraki ware",
+      "Meissen porcelain",
+      "Glass"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf den Feldern von Shikoku, heißt es, schlug in der Nacht jemand eine Trommel, doch am Morgen lag dort nur ein Blatt.",
+   "en": "On the fields of Shikoku they say someone drummed at night, but in the morning only a leaf lay there."
+  },
+  "gruss": {
+   "de": "Ponpon! Na, wer hat da gerade Hunger? Ich jedenfalls!",
+   "en": "Ponpon! Well, who is hungry now? I certainly am!"
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "apfel",
+   "bitte": {
+    "de": "Mein Bauch ist leer und meine Trommel klingt dumpf. Hast du einen Apfel für mich?",
+    "en": "My belly is empty and my drum sounds dull. Do you have an apple for me?"
+   },
+   "dank": {
+    "de": "Ponpon! Jetzt klingt es wieder prima. Danke!",
+    "en": "Ponpon! Now it sounds great again. Thanks!"
+   }
+  },
+  "gespraech": null
+ },
+ "kodama": {
+  "name": {
+   "de": "Kodama",
+   "en": "Kodama"
+  },
+  "hintergrund": {
+   "de": "Baumgeist der japanischen Wälder. Das Wort bedeutet auch »Echo«.",
+   "en": "Tree spirit of the Japanese forests. The word also means \"echo\"."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Kodama sind Baumgeister in der japanischen Überlieferung, manchmal zu den Yokai gezählt. Das Wort bedeutet auch das Echo, das man in Bergen hört.",
+    "origin_and_history": "Schon im Kojiki aus dem Jahr 712 kommt ein Baumgott vor, den man als Kodama liest. Auch im Heian-zeitlichen Wörterbuch Wamyō Ruijushō und im »Genji Monogatari« tauchen sie auf. Im 13. Jahrhundert beschreibt das Reikiki Kodama, die in Gruppen tief in den Bergen leben.",
+    "stories_and_traits": "Wer einen Baum fällt, in dem ein Kodama wohnt, soll verflucht werden, deshalb schützte man solche Bäume. Alte Bäume sollen beim Fällen sogar bluten. Kodama können als Mensch, Tier oder Lichtschein ihren Baum verlassen. Auf Okinawa betet man vor dem Fällen zu einem Baumgeist namens Kiinushii.",
+    "today": "Bis heute markiert man Bäume, in denen Kodama wohnen sollen, mit einem Strohseil (Shimenawa). Viele Menschen halten es für Unglück, solche Bäume zu fällen.",
+    "think_about_it": "Wie würdest du entscheiden, welche Bäume man schützen sollte?"
+   },
+   "en": {
+    "summary": "Kodama are tree spirits in Japanese lore, sometimes counted among the yokai. The word also means the echo heard in the mountains.",
+    "origin_and_history": "The Kojiki of 712 already mentions a tree god read as a kodama. They also appear in the Heian-period dictionary Wamyō Ruijushō and in \"The Tale of Genji\". In the 13th century the Reikiki describes kodama living in groups deep in the mountains.",
+    "stories_and_traits": "Whoever fells a tree where a kodama lives is said to be cursed, so such trees were protected. Old trees are even said to bleed when felled. Kodama can leave their tree as a human, an animal or a ghost light. On Okinawa people pray to a tree spirit called kiinushii before felling.",
+    "today": "To this day trees believed to house kodama are marked with a straw rope (shimenawa). Many people think felling such trees brings bad luck.",
+    "think_about_it": "How would you decide which trees should be protected?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Kodama_(spirit)"
+  ],
+  "korrekturen": "Entwurf: Echo-Verbindung belegt (Yamabiko). »Fluch bei Fällen« als Glaube, nicht als Tatsache formuliert. Ergänzt: Kojiki 712, Shimenawa, bluten. Nur eine Quelle gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet das Wort Kodama noch?",
+     "en": "What else does the word kodama mean?"
+    },
+    "antworten": {
+     "de": [
+      "Echo",
+      "Wind",
+      "Regen"
+     ],
+     "en": [
+      "Echo",
+      "Wind",
+      "Rain"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Womit markiert man Bäume, in denen Kodama wohnen sollen?",
+     "en": "What are trees marked with in which kodama are said to live?"
+    },
+    "antworten": {
+     "de": [
+      "Mit einem Strohseil (Shimenawa)",
+      "Mit roter Farbe",
+      "Mit einem Zaun"
+     ],
+     "en": [
+      "With a straw rope (shimenawa)",
+      "With red paint",
+      "With a fence"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In einem alten Zedernhain soll es bei jedem Ruf zurückrufen, nur einen Atemzug später als gewöhnlich.",
+   "en": "In an old cedar grove, they say, everything you call is answered, just one breath later than usual."
+  },
+  "gruss": {
+   "de": "Hallo … hallo … hallo … Wer ruft in meinem Wald?",
+   "en": "Hello … hello … hello … Who calls in my forest?"
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "blume",
+   "bitte": {
+    "de": "Mein alter Baum ist einsam. Legst du mir eine Blume an seine Wurzeln?",
+    "en": "My old tree is lonely. Will you lay a flower at its roots?"
+   },
+   "dank": {
+    "de": "Ah, wie schön! Der ganze Hain freut sich.",
+    "en": "Ah, how lovely! The whole grove is glad."
+   }
+  },
+  "gespraech": null
+ },
+ "huli-jing": {
+  "name": {
+   "de": "Huli jing (Fuchsgeist)",
+   "en": "Huli jing (fox spirit)"
+  },
+  "hintergrund": {
+   "de": "Chinesischer Fuchsgeist, der Menschengestalt annimmt und ein Freund oder Gegner sein kann.",
+   "en": "Chinese fox spirit that takes human form and can be a friend or a foe."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Huli jing sind Fuchsgeister der chinesischen Überlieferung, die ihre Gestalt wandeln können. Sie sind oft, aber nicht immer weiblich und können gut oder böse sein.",
+    "origin_and_history": "Der neunschwänzige Fuchs erscheint zuerst im Shanhaijing, dem »Klassiker der Berge und Meere«. In der Han-Zeit entstand der Glaube, dass Tiere mit dem Alter Menschengestalt annehmen. Der Gelehrte Guo Pu schrieb um 300, ein Fuchs könne mit fünfzig Jahren zur Frau werden und mit tausend zum Himmel aufsteigen.",
+    "stories_and_traits": "Fuchsgeister sollen Gelehrte verführen und verwirren. In Pu Songlings Liaozhai-Geschichten verlieben sich Fuchsfrauen oft in junge Männer. In dem Roman »Fengshen Yanyi« besetzt ein neunschwänziger Fuchs die Gemahlin des Königs Di Xin, des letzten Herrschers der Shang-Dynastie, und trägt zum Untergang bei. Dass man die Schuld oft Frauen zuschob, ist eine Deutung.",
+    "today": "In Nordchina verehrte man Fuchsgeister bis ins 20. Jahrhundert. Verwandt sind der japanische Kitsune, der koreanische Gumiho und der vietnamesische Hồ ly tinh. Heute kann das Wort »huli jing« als Schimpfwort gebraucht werden.",
+    "think_about_it": "Fuchsgeister können Freund oder Feind sein. Woran erkennt man, wem man vertrauen kann?"
+   },
+   "en": {
+    "summary": "Huli jing are fox spirits of Chinese lore that can change shape. They are often, though not always, female, and can be good or evil.",
+    "origin_and_history": "The nine-tailed fox first appears in the Shanhaijing, the \"Classic of Mountains and Seas\". In the Han period the belief arose that animals take human form with age. The scholar Guo Pu wrote around 300 that a fox could become a woman at fifty and ascend to heaven at a thousand.",
+    "stories_and_traits": "Fox spirits are said to seduce and bewilder scholars. In Pu Songling's Liaozhai tales fox women often fall in love with young men. In the novel \"Fengshen Yanyi\" a nine-tailed fox takes over the consort of King Di Xin, the last ruler of the Shang dynasty, and helps bring about its fall. That women were often blamed is one interpretation.",
+    "today": "In northern China fox spirits were worshipped into the 20th century. Related are the Japanese kitsune, the Korean gumiho and the Vietnamese hồ ly tinh. Today \"huli jing\" can be used as an insult.",
+    "think_about_it": "Fox spirits can be friend or foe. How can you tell whom to trust?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Huli_jing"
+  ],
+  "korrekturen": "Entwurf: »seductive, loyal or destructive« belegt. Daji als Fuchs, der eine Dynastie ruiniert: laut Quelle besetzt der Fuchs die Gemahlin des Königs und trägt zum Fall bei; die Deutung »Frauen als Sündenböcke« steht nicht in der Quelle und ist nur als Deutung genannt. Pu Songling: Liebesgeschichten belegt, »Risiko für sie selbst« nicht. Nur eine Quelle gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welchem alten Buch erscheint zuerst der neunschwänzige Fuchs?",
+     "en": "In which old book does the nine-tailed fox first appear?"
+    },
+    "antworten": {
+     "de": [
+      "Im Shanhaijing",
+      "Im Märchenbuch der Brüder Grimm",
+      "Im Koran"
+     ],
+     "en": [
+      "In the Shanhaijing",
+      "In the Brothers Grimm fairy tales",
+      "In the Quran"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wer war nach dem Roman »Fengshen Yanyi« die Fuchsfrau, die zum Untergang einer Dynastie beitrug?",
+     "en": "In the novel \"Fengshen Yanyi\", which fox woman helped bring about the fall of a dynasty?"
+    },
+    "antworten": {
+     "de": [
+      "Daji",
+      "Mulan",
+      "Chang'e"
+     ],
+     "en": [
+      "Daji",
+      "Mulan",
+      "Chang'e"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In Nordchina erzählt man von einer feinen Dame, die auf dem Markt Tee verkauft und deren Schatten manchmal einen Schwanz zu haben scheint.",
+   "en": "In northern China they tell of a fine lady who sells tea at the market and whose shadow sometimes seems to have a tail."
+  },
+  "gruss": {
+   "de": "Ein kluges Kind, wie ich sehe. Dann lass uns sehen, wie klug du wirklich bist.",
+   "en": "A clever child, I see. Then let us see how clever you really are."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr du davon nimmst, desto mehr lässt du zurück. Was ist es?",
+    "en": "The more of them you take, the more you leave behind. What are they?"
+   },
+   "antworten": {
+    "de": [
+     "Schritte",
+     "Äpfel",
+     "Münzen"
+    ],
+    "en": [
+     "Footsteps",
+     "Apples",
+     "Coins"
+    ]
+   },
+   "geloest": {
+    "de": "Gut gedacht! Du bist klüger, als du aussiehst.",
+    "en": "Well thought! You are cleverer than you look."
+   },
+   "falsch": {
+    "de": "Hihi, so leicht fällst du nicht herein – aber noch lange nicht richtig.",
+    "en": "Hee hee, you do not fall for it so easily – but that is still not right."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "schluessel",
+   "bitte": {
+    "de": "Ich habe einen kleinen Schlüssel verloren. Wenn du ihn findest, bring ihn mir.",
+    "en": "I have lost a little key. If you find it, bring it to me."
+   },
+   "dank": {
+    "de": "Du bist ehrlich. Das merke ich mir.",
+    "en": "You are honest. I will remember that."
+   }
+  },
+  "gespraech": null
+ },
+ "yeren": {
+  "name": {
+   "de": "Yeren (Wilder Mensch)",
+   "en": "Yeren (wild man)"
+  },
+  "hintergrund": {
+   "de": "Behaarter, aufrecht gehender »Wildmensch«, von dem aus den Wäldern Chinas erzählt wird. Beweise fehlen.",
+   "en": "Hairy upright \"wild man\" reported from China's forests. Proof is missing."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Yeren (»Wildmensch«) ist ein sagenhaftes behaartes Wesen aus Chinas Bergwäldern. Zeugen beschreiben es aufrecht gehend, über zwei Meter groß und mit rötlich-braunem Fell.",
+    "origin_and_history": "Am engsten verbindet man ihn mit dem Forstbezirk Shennongjia in Hubei. Die ältesten Berichte stammen aus der Nähe, aus Fang County, wo 1555 ein Yeren Hunde und Hühner gestohlen haben soll. Geschichten von »wilden Menschen« gibt es in China schon seit der Zeit der Streitenden Reiche.",
+    "stories_and_traits": "In den 1970er- und 80er-Jahren gab es ein regelrechtes »Yeren-Fieber« mit Expeditionen der Chinesischen Akademie der Wissenschaften. Man fand Fußspuren, Haare und Sichtungen, doch sie ließen sich Bären, Affen und Gibbons zuordnen. Die Wissenschaft hält den Yeren daher nicht für wirklich.",
+    "today": "Heute ist der Yeren ein Sinnbild für Wildnis und Natur. Er kommt in Büchern und Filmen vor, wurde genutzt, um auf Waldzerstörung aufmerksam zu machen, und lockt Touristen nach Hubei.",
+    "think_about_it": "Warum erzählen Menschen weiter von Wesen, die es vermutlich nicht gibt?"
+   },
+   "en": {
+    "summary": "The Yeren (\"wild man\") is a legendary hairy creature from China's mountain forests. Witnesses describe it walking upright, over two metres tall and covered in reddish-brown hair.",
+    "origin_and_history": "It is most closely linked with the Shennongjia Forestry District in Hubei. The oldest reports come from nearby Fang County, where in 1555 a Yeren was said to have stolen dogs and chickens. Stories of \"wild men\" exist in China since the Warring States period.",
+    "stories_and_traits": "In the 1970s and 80s there was a real \"Yeren fever\" with expeditions by the Chinese Academy of Sciences. Footprints, hair and sightings were found, but they could be traced to bears, monkeys and gibbons. Science therefore does not regard the Yeren as real.",
+    "today": "Today the Yeren is a symbol of wildness and nature. It appears in books and films, has been used to draw attention to deforestation, and attracts tourists to Hubei.",
+    "think_about_it": "Why do people keep telling of creatures that probably do not exist?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Yeren"
+  ],
+  "korrekturen": "Entwurf: »Hubei/Shennongjia« bestätigt. Statt »kein Beweis« ausgeführt: Spuren stammen von bekannten Tieren. Der Vergleich mit Bigfoot/Yeti ist nicht in der Quelle und wurde weggelassen. Die Zahlen zu Hautfarbe/Größe sind Zeugenberichte. Nur eine Quelle gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welchem Forstbezirk in Hubei wird der Yeren besonders gesucht?",
+     "en": "In which forestry district in Hubei is the Yeren mainly sought?"
+    },
+    "antworten": {
+     "de": [
+      "Shennongjia",
+      "Zhangjiajie",
+      "Jiuzhaigou"
+     ],
+     "en": [
+      "Shennongjia",
+      "Zhangjiajie",
+      "Jiuzhaigou"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wem ließen sich die meisten Spuren des Yeren zuordnen?",
+     "en": "To which animals could most traces of the Yeren be traced?"
+    },
+    "antworten": {
+     "de": [
+      "Bären, Affen und Gibbons",
+      "Wölfen und Füchsen",
+      "Pferden und Kühen"
+     ],
+     "en": [
+      "Bears, monkeys and gibbons",
+      "Wolves and foxes",
+      "Horses and cows"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf den Bergen von Hubei heißt es, im Nebel hinterlasse jemand riesige Fußspuren im Schnee.",
+   "en": "In the mountains of Hubei they say someone leaves huge footprints in the snow in the mist."
+  },
+  "gruss": {
+   "de": "Hu-hu! Wer stört die Ruhe im Bergwald?",
+   "en": "Hoo-hoo! Who disturbs the peace of the mountain forest?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was hat Zähne, beißt aber nicht?",
+    "en": "What has teeth but does not bite?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Kamm",
+     "Ein Hund",
+     "Eine Zange"
+    ],
+    "en": [
+     "A comb",
+     "A dog",
+     "A pair of pliers"
+    ]
+   },
+   "geloest": {
+    "de": "Hu! Richtig, mein Haar hat es nötig.",
+    "en": "Hoo! Right, my hair could use one."
+   },
+   "falsch": {
+    "de": "Hu-hu, nein. Denk an Haare.",
+    "en": "Hoo-hoo, no. Think of hair."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "gumiho": {
+  "name": {
+   "de": "Gumiho (Neunschwänziger Fuchs)",
+   "en": "Gumiho (nine-tailed fox)"
+  },
+  "hintergrund": {
+   "de": "Neunschwänziger Fuchs aus Korea, der ein schönes Mädchen oder einen Mönch spielt. Er möchte oft Mensch werden.",
+   "en": "Nine-tailed fox of Korea that appears as a beautiful girl or a monk. It often wants to become human."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Gumiho ist ein neunschwänziger Fuchsgeist der koreanischen Überlieferung. Er kann sich in schöne Frauen oder Mönche verwandeln und gilt als listig.",
+    "origin_and_history": "Er ist verwandt mit dem chinesischen Jiuweihu, dem japanischen Kitsune und dem vietnamesischen Hồ ly tinh. Die ältesten koreanischen Quellen beschreiben Fuchsgeister ohne neun Schwänze; die neunschwänzige Form taucht erst in Texten der Goryeo-Zeit auf.",
+    "stories_and_traits": "In alten Geschichten ist der Fuchs meist täuschend oder gefährlich: Er will Menschen schaden und ihre Lebenskraft rauben. Ein Fuchs wünscht sich, ein Mensch zu werden, und kann das laut einer Geschichte erst, wenn er ein Gedicht von einem Menschen erhält. Der Gumiho ist der Feind des Drachen, der in Korea ein Beschützer ist. Oft trägt er eine »Fuchsperle«, die seine Kraft birgt.",
+    "today": "In neueren Büchern, Serien und Filmen erscheint der Gumiho häufig als tragische oder romantische Figur. In Nordkorea dagegen wird er meist als böse dargestellt.",
+    "think_about_it": "Der Gumiho möchte ein Mensch werden. Was macht aus deiner Sicht einen Menschen aus?"
+   },
+   "en": {
+    "summary": "The gumiho is a nine-tailed fox spirit of Korean lore. It can turn into beautiful women or monks and is seen as cunning.",
+    "origin_and_history": "It is related to the Chinese jiuweihu, the Japanese kitsune and the Vietnamese hồ ly tinh. The oldest Korean sources describe fox spirits without nine tails; the nine-tailed form appears only in texts of the Goryeo period.",
+    "stories_and_traits": "In old tales the fox is mostly deceiving or dangerous: it wants to harm people and steal their life force. A fox wishes to become human and, according to one story, can only do so after receiving a poem from a human. The gumiho is the enemy of the dragon, which is a protector in Korea. It often carries a \"fox marble\" that holds its power.",
+    "today": "In newer books, series and films the gumiho often appears as a tragic or romantic figure. In North Korea, by contrast, it is mostly shown as evil.",
+    "think_about_it": "The gumiho wants to become human. What makes someone a human, in your view?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Gumiho"
+  ],
+  "korrekturen": "Entwurf: »frisst Herzen oder Lebern, um Mensch zu werden« ist in der gelesenen Quelle nur teilweise belegt (Leber des Drachenkönigs; Organe tugendhafter Männer); die Bedingung zum Menschwerden war ein Gedicht eines Menschen, nicht ein Herz. Daher abgeschwächt zu »Lebenskraft rauben«. Nur Teil 1 der Seite gelesen. FSK 12 beibehalten.",
+  "fsk": 12,
+  "fsk_grund": "Es geht um einen Geist, der Menschen die Lebenskraft raubt; Details sind weggelassen.",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was ist laut einer Geschichte nötig, damit ein Fuchs ein Mensch werden kann?",
+     "en": "According to one story, what does a fox need to become human?"
+    },
+    "antworten": {
+     "de": [
+      "Ein Gedicht von einem Menschen",
+      "Ein Goldstück",
+      "Ein Zauberstab"
+     ],
+     "en": [
+      "A poem from a human",
+      "A gold coin",
+      "A magic wand"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was gilt in Korea als Feind des Gumiho?",
+     "en": "What is seen in Korea as the gumiho's enemy?"
+    },
+    "antworten": {
+     "de": [
+      "Der Drache",
+      "Der Tiger",
+      "Der Hase"
+     ],
+     "en": [
+      "The dragon",
+      "The tiger",
+      "The hare"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In den Bergen von Korea heißt es, eine schöne Frau stehe nachts am Weg, und das Mondlicht werfe neun Schwänze.",
+   "en": "In the mountains of Korea they say a beautiful woman stands by the path at night and moonlight casts nine tails."
+  },
+  "gruss": {
+   "de": "Guten Abend, kleiner Wanderer. Du siehst klug aus. Ich liebe kluge Gäste.",
+   "en": "Good evening, little wanderer. You look clever. I love clever guests."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich spreche ohne Mund und höre ohne Ohren. Ich habe keinen Körper, doch ich lebe mit dem Wind. Was bin ich?",
+    "en": "I speak without a mouth and hear without ears. I have no body, but I come alive with the wind. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Echo",
+     "Ein Schatten",
+     "Ein Traum"
+    ],
+    "en": [
+     "An echo",
+     "A shadow",
+     "A dream"
+    ]
+   },
+   "geloest": {
+    "de": "Wunderbar. Du hörst gut hin.",
+    "en": "Wonderful. You listen well."
+   },
+   "falsch": {
+    "de": "Schade. Hör noch einmal ganz genau hin.",
+    "en": "Too bad. Listen again, very carefully."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "kerze",
+   "bitte": {
+    "de": "Mein Haus ist dunkel. Ein Licht würde mir helfen, ein besserer Gast zu sein.",
+    "en": "My house is dark. A light would help me be a better host."
+   },
+   "dank": {
+    "de": "Danke. Selbst ein Fuchs kann Freundlichkeit erkennen.",
+    "en": "Thank you. Even a fox can recognise kindness."
+   }
+  },
+  "gespraech": null
+ },
+ "kotan-kor-kamuy": {
+  "name": {
+   "de": "Kotan-kor-kamuy",
+   "en": "Kotan-kor-kamuy"
+  },
+  "hintergrund": {
+   "de": "Eulengott der Ainu, der das Dorf beschützt.",
+   "en": "Owl god of the Ainu who protects the village."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Kotan-kor-kamuy ist ein Kamuy, ein göttliches Wesen, der Ainu auf Hokkaido. Er wird als Eule gesehen und bedeutet »Gott, der das Dorf beschützt«.",
+    "origin_and_history": "Die Ainu sind ein indigenes Volk im Norden Japans. In ihrem Glauben wohnen Götter und Geister, die Kamuy, in Tieren, Pflanzen und Dingen. Japan hat die Ainu 2008 offiziell als indigenes Volk anerkannt.",
+    "stories_and_traits": "Es gibt gute Kamuy und solche, die Unglück bringen. Die Eule gilt den Ainu als Schützerin des Dorfes. Andere Kamuy haben andere Aufgaben, etwa der Kamuy des Herdes.",
+    "today": "Der Glaube der Ainu lebt weiter, auch wenn er lange unterdrückt wurde. Wenn du mehr erfahren willst, lies am besten Texte von Ainu selbst oder aus Ainu-Museen.",
+    "think_about_it": "Was oder wen betrachtest du in deiner Umgebung als Beschützer?"
+   },
+   "en": {
+    "summary": "Kotan-kor-kamuy is a kamuy, a divine being, of the Ainu on Hokkaido. He is seen as an owl and means \"god who protects the village\".",
+    "origin_and_history": "The Ainu are an Indigenous people in northern Japan. In their belief, gods and spirits, the kamuy, live in animals, plants and things. Japan officially recognised the Ainu as an Indigenous people in 2008.",
+    "stories_and_traits": "There are good kamuy and ones that bring misfortune. The owl is seen as a protector of the village. Other kamuy have other tasks, such as the kamuy of the hearth.",
+    "today": "Ainu belief lives on, even though it was suppressed for a long time. If you want to learn more, it is best to read texts by Ainu themselves or from Ainu museums.",
+    "think_about_it": "Whom or what in your surroundings do you regard as a protector?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Blakiston%27s_fish_owl",
+   "https://en.wikipedia.org/wiki/Ainu_religion"
+  ],
+  "korrekturen": "Entwurf: »Eulengott, der das Dorf beschützt« durch die Fischuhu-Seite bestätigt (»Kotan koru Kamuy – Gott, der das Dorf beschützt«). Auf der Seite zur Ainu-Religion wird dagegen Kotan-kar-kamuy als Welterschaffer genannt; das sind vermutlich verschiedene Wesen oder unterschiedliche Schreibungen, ich habe sie nicht gleichgesetzt. Quellen von Ainu selbst (wie vom Entwurf gewünscht) nicht gelesen, nur die zwei Wikipedia-Seiten.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet der Name Kotan-kor-kamuy?",
+     "en": "What does the name Kotan-kor-kamuy mean?"
+    },
+    "antworten": {
+     "de": [
+      "Gott, der das Dorf beschützt",
+      "Gott des Meeres",
+      "Gott des Feuers"
+     ],
+     "en": [
+      "God who protects the village",
+      "God of the sea",
+      "God of fire"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wann hat Japan die Ainu als indigenes Volk anerkannt?",
+     "en": "When did Japan recognise the Ainu as an Indigenous people?"
+    },
+    "antworten": {
+     "de": [
+      "2008",
+      "1868",
+      "1950"
+     ],
+     "en": [
+      "2008",
+      "1868",
+      "1950"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Norden von Hokkaido ruft nachts eine große Eule, und die Dorfbewohner danken ihr dafür.",
+   "en": "In the north of Hokkaido a large owl calls at night, and the villagers thank it for it."
+  },
+  "gruss": {
+   "de": "Irankarapte. Setz dich zu uns ans Feuer.",
+   "en": "Irankarapte. Sit down with us by the fire."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich bin eine Hüterin der Ainu-Überlieferung. Wir glauben, dass in der Eule ein Kamuy wohnt.",
+     "en": "I am a keeper of Ainu tradition. We believe a kamuy lives in the owl."
+    },
+    {
+     "de": "Die Eule heißt bei uns Kotan-kor-kamuy, das heißt »Gott, der das Dorf beschützt«.",
+     "en": "We call the owl Kotan-kor-kamuy, which means \"god who protects the village\"."
+    }
+   ],
+   "dank": {
+    "de": "Danke fürs Zuhören. Wer zuhört, ehrt unsere Geschichten.",
+    "en": "Thank you for listening. Those who listen honour our stories."
+   }
+  }
+ },
+ "kijimuna": {
+  "name": {
+   "de": "Kijimuna",
+   "en": "Kijimuna"
+  },
+  "hintergrund": {
+   "de": "Rothaariger Baumgeist aus Okinawa, der in Banyanbäumen wohnt, gern fischt und Streiche spielt.",
+   "en": "Red-haired tree spirit from Okinawa who lives in banyan trees, likes fishing and plays pranks."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Kijimuna sind kindgroße Baumgeister aus Okinawa mit roten Haaren und großen Köpfen. Sie wohnen meist in Gajumaru-Bäumen, einer Banyanart.",
+    "origin_and_history": "Sie sehen aus wie drei- oder vierjährige Kinder mit wildem rotem Haar. Ein anderer Name für sie ist »Bunagaya«, grob »Großkopf«. Sie sind ein Teil der Volkserzählungen von Okinawa und unterscheiden sich von den Yokai des japanischen Festlands.",
+    "stories_and_traits": "Sie sind geschickte Fischer: Sie fangen viele Fische, essen aber nur ein Auge von jedem. Sie sind Schelme und legen sich manchmal auf die Brust eines Schlafenden, sodass er sich nicht bewegen kann. Manchmal werden sie Freunde von Menschen und nehmen sie auf Sprüngen über Berge und Meere mit. Sie mögen keine Kraken. In einer bekannten Geschichte verbrennt ein Freund den Baum einer Kijimuna, die daraufhin in die Berge flieht.",
+    "today": "Das Kijimuna-Fest in Okinawa trägt ihren Namen.",
+    "think_about_it": "Die Freundschaft zerbricht in der Geschichte, weil der Mensch ihr Zuhause zerstört. Wie kann man Freunde achten und schützen?"
+   },
+   "en": {
+    "summary": "The kijimuna are child-sized tree spirits from Okinawa with red hair and big heads. They mostly live in gajumaru trees, a kind of banyan.",
+    "origin_and_history": "They look like three- or four-year-old children with wild red hair. Another name for them is \"bunagaya\", roughly \"large-headed\". They are part of Okinawan folktales and differ from the yokai of mainland Japan.",
+    "stories_and_traits": "They are skilful fishers: they catch many fish but eat only one eye of each. They are pranksters and sometimes lie on a sleeper's chest so he cannot move. Sometimes they befriend humans and take them along on leaps over mountains and seas. They dislike octopuses. In a well-known story a friend burns the tree of a kijimuna, who then flees to the mountains.",
+    "today": "The Kijimuna Festival in Okinawa is named after them.",
+    "think_about_it": "The friendship breaks in the story because the human destroys their home. How can you respect and protect friends?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Kijimuna"
+  ],
+  "korrekturen": "Entwurf: »fürchtet Oktopus« bestätigt; »Feuer oder Hühner« ist in der gelesenen Quelle nicht belegt, weggelassen. Ergänzt: rotes Haar, Fischaugen, Gajumaru. Nur eine Quelle gelesen. »Sinnbild für Okinawas Natur« ist Deutung, nicht belegt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welchem Baum wohnen die Kijimuna meistens?",
+     "en": "In which tree do the kijimuna mostly live?"
+    },
+    "antworten": {
+     "de": [
+      "Im Gajumaru (Banyan)",
+      "In der Kiefer",
+      "Im Apfelbaum"
+     ],
+     "en": [
+      "In the gajumaru (banyan)",
+      "In the pine",
+      "In the apple tree"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was essen die Kijimuna von den Fischen, die sie fangen?",
+     "en": "What do the kijimuna eat of the fish they catch?"
+    },
+    "antworten": {
+     "de": [
+      "Nur ein Auge",
+      "Nur den Schwanz",
+      "Nur die Flossen"
+     ],
+     "en": [
+      "Only one eye",
+      "Only the tail",
+      "Only the fins"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In Okinawa heißt es, wer an einem Banyanbaum vorbeikommt, höre manchmal ein Kichern aus den Zweigen.",
+   "en": "In Okinawa they say that someone passing a banyan tree sometimes hears giggling from the branches."
+  },
+  "gruss": {
+   "de": "Hihi! Ein Mensch! Hast du etwas Gutes zu fischen dabei?",
+   "en": "Hee hee! A human! Have you brought something good to fish?"
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "fisch",
+   "bitte": {
+    "de": "Mein Fang ist heute klein. Hast du einen Fisch für mich?",
+    "en": "My catch is small today. Do you have a fish for me?"
+   },
+   "dank": {
+    "de": "Juchhu! Ich esse nur das Auge – den Rest bekommst du zurück.",
+    "en": "Hooray! I will only eat the eye – you get the rest back."
+   }
+  },
+  "gespraech": null
+ },
+ "bifang": {
+  "name": {
+   "de": "Bifang",
+   "en": "Bifang"
+  },
+  "hintergrund": {
+   "de": "Einbeiniger kranichähnlicher Vogel, laut dem Shanhaijing ein Vorbote von Feuer.",
+   "en": "One-legged crane-like bird that, according to the Shanhaijing, foretells fire."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Bifang ist ein einbeiniger Vogel der chinesischen Mythologie. Er sieht aus wie ein Kranich, hat grünes Gefieder mit roten Zeichen und einen weißen Schnabel.",
+    "origin_and_history": "Er wird im Shanhaijing, dem »Klassiker der Berge und Meere«, beschrieben. Sein Name soll nach seinem Ruf gebildet sein. Er soll auf dem Berg Zhang'e oder östlich vom Volk der Gefiederten leben. Das Huainanzi ordnet ihn dem Element Holz zu.",
+    "stories_and_traits": "Im Hanfeizi aus dem 3. Jahrhundert v. Chr. begleitet er den Gelben Kaiser als gutes Zeichen. Im Shanhaijing heißt es dagegen, er sei ein Vorzeichen für Feuer, wo immer er auftaucht. Die Quellen sehen ihn also unterschiedlich.",
+    "today": "Heute kennt man den Bifang vor allem aus Büchern über chinesische Fabelwesen. Weitere Verwendung ist kaum bekannt.",
+    "think_about_it": "Der Bifang gilt in einem Text als gutes, im anderen als schlechtes Zeichen. Wie kommt es, dass dasselbe Wesen so verschieden gesehen wird?"
+   },
+   "en": {
+    "summary": "The Bifang is a one-legged bird of Chinese mythology. It looks like a crane, with green plumage with red markings and a white beak.",
+    "origin_and_history": "It is described in the Shanhaijing, the \"Classic of Mountains and Seas\". Its name is said to come from its call. It is said to live on Mount Zhang'e or east of the Feathered People. The Huainanzi links it with the element Wood.",
+    "stories_and_traits": "In the Hanfeizi from the 3rd century BCE it accompanies the Yellow Emperor as a good sign. The Shanhaijing, however, says it is an omen of fire wherever it appears. So the sources see it differently.",
+    "today": "Today the Bifang is mostly known from books about Chinese mythical creatures. Little further modern use is known.",
+    "think_about_it": "In one text the Bifang is a good sign, in another a bad one. How can the same creature be seen so differently?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Bifang"
+  ],
+  "korrekturen": "Entwurf: »bringt Feuer« ist ungenau: laut Shanhaijing nur »Vorzeichen für Feuer«; im Hanfeizi ist er dagegen ein gutes Zeichen am Gelben Kaiser. Ergänzt: grünes Gefieder, weißer Schnabel, Element Holz. Eine Quelle gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie viele Beine hat der Bifang?",
+     "en": "How many legs does the Bifang have?"
+    },
+    "antworten": {
+     "de": [
+      "Eins",
+      "Zwei",
+      "Drei"
+     ],
+     "en": [
+      "One",
+      "Two",
+      "Three"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wofür ist der Bifang laut Shanhaijing ein Vorzeichen?",
+     "en": "What is the Bifang an omen of, according to the Shanhaijing?"
+    },
+    "antworten": {
+     "de": [
+      "Für Feuer",
+      "Für Regen",
+      "Für Schnee"
+     ],
+     "en": [
+      "Fire",
+      "Rain",
+      "Snow"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Gebirge von Zhang'e soll auf einem Bein ein Vogel stehen, und dort, wo er auffliegt, riecht es nach Rauch.",
+   "en": "In the mountains of Zhang'e a bird is said to stand on one leg, and where it flies up, it smells of smoke."
+  },
+  "gruss": {
+   "de": "Bi-fang! Bi-fang! Hör gut zu, ich habe eine Frage.",
+   "en": "Bi-fang! Bi-fang! Listen well, I have a question."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe Städte, aber keine Häuser, Berge, aber keine Bäume, und Wasser, aber keine Fische. Was bin ich?",
+    "en": "I have cities but no houses, mountains but no trees, and water but no fish. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Landkarte",
+     "Ein Traum",
+     "Ein Spielzeug"
+    ],
+    "en": [
+     "A map",
+     "A dream",
+     "A toy"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Eine kluge Antwort.",
+    "en": "Right! A clever answer."
+   },
+   "falsch": {
+    "de": "Falsch! Denk an etwas, das man aufklappt.",
+    "en": "Wrong! Think of something you unfold."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "mo-sin-a": {
+  "name": {
+   "de": "Mo-sin-a (魔神仔)",
+   "en": "Mo-sin-a (魔神仔)"
+  },
+  "hintergrund": {
+   "de": "Kleines behaartes Wesen aus Taiwans Bergwäldern, das Wanderer in die Irre locken soll.",
+   "en": "Small hairy being from Taiwan's mountain forests said to lead hikers astray."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Mo-sin-a ist ein Wesen aus der Überlieferung Taiwans. Er soll klein, kurz und behaart sein und in Bergwäldern leben.",
+    "origin_and_history": "Der Glaube stammt aus Taiwan. Quellen dazu sind knapp. Sicher ist nur, dass japanische Zeitungen aus der Besatzungszeit mehrfach darüber berichteten.",
+    "stories_and_traits": "Man erzählt, er locke Menschen in abgelegene Orte wie Bergwälder oder Höhlen. Er wird oft genannt, wenn jemand sich im Gebirge verirrt oder vermisst wird.",
+    "today": "Er taucht im Horrorfilm »The Tag-Along« auf. Manche erzählen die Geschichte, um zu erklären, warum Menschen sich in den Bergen verirren.",
+    "think_about_it": "Wie kann man sich vor dem Verirren im Wald schützen?"
+   },
+   "en": {
+    "summary": "The Mo-sin-a is a being from Taiwanese folklore. It is said to be small, short and hairy and to live in mountain forests.",
+    "origin_and_history": "The belief comes from Taiwan. Sources are scarce. All that is certain is that Japanese-era newspapers reported on it several times.",
+    "stories_and_traits": "It is said to lure people into remote places such as mountain forests or caves. He is often named when someone gets lost or goes missing in the mountains.",
+    "today": "It appears in the horror film \"The Tag-Along\". Some tell the story to explain why people get lost in the mountains.",
+    "think_about_it": "How can you protect yourself from getting lost in the forest?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Mo-sin-a"
+  ],
+  "korrekturen": "Entwurf: »füttert Blätter oder Erde« ist in der gelesenen Quelle nicht belegt; Seite ist nur ein kurzer Stub. »Klein, kurz, behaart« belegt. Japanische Zeitungen, Film »The Tag-Along« belegt. Taiwan-Quellen bleiben zu prüfen. Nur eine kurze Quelle gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welchem Film taucht der Mo-sin-a auf?",
+     "en": "In which film does the Mo-sin-a appear?"
+    },
+    "antworten": {
+     "de": [
+      "The Tag-Along",
+      "Spirited Away",
+      "Mulan"
+     ],
+     "en": [
+      "The Tag-Along",
+      "Spirited Away",
+      "Mulan"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wohin soll der Mo-sin-a Menschen locken?",
+     "en": "Where is the Mo-sin-a said to lure people?"
+    },
+    "antworten": {
+     "de": [
+      "An abgelegene Orte wie Bergwälder oder Höhlen",
+      "In belebte Städte",
+      "Ans offene Meer"
+     ],
+     "en": [
+      "To remote places such as mountain forests or caves",
+      "Into busy cities",
+      "Out to open sea"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In den Bergen Taiwans soll man auf dem Rückweg Brotkrumen streuen, falls ein kleines, behaartes Wesen zu locken beginnt.",
+   "en": "In the mountains of Taiwan they say you should drop breadcrumbs on the way back in case a small hairy being starts to lure you."
+  },
+  "gruss": {
+   "de": "Psst, komm mit! Ich zeige dir den schönsten Weg!",
+   "en": "Psst, come along! I will show you the loveliest path!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "utux": {
+  "name": {
+   "de": "Utux",
+   "en": "Utux"
+  },
+  "hintergrund": {
+   "de": "Ahnengeister der Atayal in Taiwan, die über die Regeln des Zusammenlebens wachen.",
+   "en": "Ancestral spirits of the Atayal in Taiwan who watch over the rules of living together."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Utux sind in der Religion der Atayal in Taiwan die Geister der Ahnen. Sie wachen darüber, dass man sich an die Regeln des Zusammenlebens hält.",
+    "origin_and_history": "Die Atayal sind ein indigenes Volk in Taiwan. Ihre überlieferten Regeln heißen »gaga«. Das sind ungeschriebene Gesetze für Moral, Harmonie und gegenseitigen Respekt. Älteste und Anführer bewahren sie. Wer dagegen verstößt, kann ausgeschlossen werden.",
+    "stories_and_traits": "Die Ahnen gelten als nah: Ihre Betten hängen unter der Decke, und Rauch vom Herd soll ihnen die Wünsche der Familie überbringen. Muster auf den Stoffen sollen die Augen der Ahnen sein, die die Atayal beschützen. Der Regenbogen gilt als Brücke der Geister. Nur wer als Erwachsener ein Gesichtstattoo erhalten hatte, durfte nach dem Tod hinüber.",
+    "today": "Die Tattoos wurden in der Besatzungszeit 1930 verboten und sind heute fast verschwunden; die letzte tätowierte Älteste starb 2019. Der Glaube der Atayal lebt in Familien und Gemeinschaften weiter, daneben gibt es auch Christen.",
+    "think_about_it": "Regeln, die nicht aufgeschrieben sind, funktionieren durch Vertrauen. Wann hältst du dich an Regeln, die niemand kontrolliert?"
+   },
+   "en": {
+    "summary": "Utux are the spirits of the ancestors in the religion of the Atayal in Taiwan. They watch that the rules of living together are kept.",
+    "origin_and_history": "The Atayal are an Indigenous people of Taiwan. Their traditional rules are called \"gaga\". They are unwritten laws of morality, harmony and mutual respect. Elders and leaders keep them. Those who break them can be excluded.",
+    "stories_and_traits": "The ancestors are seen as close: their beds hang under the ceiling, and smoke from the hearth is said to carry the family's wishes to them. Patterns on textiles are said to be the eyes of the ancestors, who protect the Atayal. The rainbow is seen as the bridge of the spirits. Only those who as adults had received a facial tattoo could cross it after death.",
+    "today": "The tattoos were banned in 1930 under Japanese rule and have almost vanished; the last tattooed elder died in 2019. Atayal belief lives on in families and communities, alongside Christianity.",
+    "think_about_it": "Unwritten rules work through trust. When do you keep to rules that nobody checks?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Atayal_people"
+  ],
+  "korrekturen": "Entwurf: »Ahnen, die das moralische Gesetz bewachen« (gaga) in der Quelle als ungeschriebene Regeln bestätigt, aber die Seite definiert »utux« nicht ausdrücklich; ich habe es nach Allgemeinwissen als Geister der Ahnen formuliert. Regenbogenbrücke (hongu utux) und Tattoos belegt. Sehr sensibel: lebende indigene Tradition, respektvoll. Atayal-Gemeinschaftsquellen nicht gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie heißen die ungeschriebenen Regeln der Atayal?",
+     "en": "What are the unwritten rules of the Atayal called?"
+    },
+    "antworten": {
+     "de": [
+      "Gaga",
+      "Tabu",
+      "Mana"
+     ],
+     "en": [
+      "Gaga",
+      "Taboo",
+      "Mana"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was gilt bei den Atayal als Brücke der Geister?",
+     "en": "What is seen among the Atayal as the bridge of the spirits?"
+    },
+    "antworten": {
+     "de": [
+      "Der Regenbogen",
+      "Ein Bergpass",
+      "Ein Fluss"
+     ],
+     "en": [
+      "The rainbow",
+      "A mountain pass",
+      "A river"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Bei den Atayal heißt es, der Rauch vom Herd trage die Wünsche der Familie zu den Ahnen.",
+   "en": "Among the Atayal it is said that the smoke from the hearth carries the family's wishes to the ancestors."
+  },
+  "gruss": {
+   "de": "Sei gegrüßt. Setz dich, Kind, und hör zu.",
+   "en": "Greetings. Sit down, child, and listen."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich bin eine Älteste der Atayal. Wir glauben, dass die Utux, unsere Ahnen, uns beobachten.",
+     "en": "I am an elder of the Atayal. We believe the Utux, our ancestors, watch over us."
+    },
+    {
+     "de": "Sie erinnern uns an unsere Regeln, das Gaga: Respekt, Frieden und Rücksicht.",
+     "en": "They remind us of our rules, the gaga: respect, peace and consideration."
+    }
+   ],
+   "dank": {
+    "de": "Danke, dass du zugehört hast. Das ist schon ein Zeichen von Respekt.",
+    "en": "Thank you for listening. That is already a sign of respect."
+   }
+  }
+ }
+}

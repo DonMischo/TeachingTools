@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { KARTEN, karteMit, type Karte } from "@/lib/bestiarium/daten";
 import { abgeben, aufheben, begegnungsArt, leererStand, mischen, mitStufe, zaehlen } from "@/lib/bestiarium/stand";
-import { begehbar, gegenstandPlaetze, KARTEN_DER_REGIONEN, unterwegs, weg, wesenPlaetze } from "@/lib/bestiarium/welt";
+import { begehbar, DORFLEUTE, gegenstandPlaetze, KARTEN_DER_REGIONEN, reiseZiele, unterwegs, weg, WEGWEISER, wesenPlaetze } from "@/lib/bestiarium/welt";
 import TEXTE from "@/lib/bestiarium/texte/village.json";
 import { spielbar } from "@/components/bestiarium/Bestiarium";
 
@@ -79,5 +79,31 @@ describe("Dorfkarte", () => {
     const u = unterwegs("village", dorfWesen, s, k => spielbar(k, texte[k.id]));
     expect(u.length).toBe(12);
     expect(u[0].id).toBe(gerucht.id);
+  });
+});
+
+describe("Regionen und Reisen", () => {
+  it("jede spielbare Karte: Start, Wegweiser und Leute erreichbar", () => {
+    for (const [region, k] of Object.entries(KARTEN_DER_REGIONEN)) {
+      expect(begehbar(k, k.start)).toBe(true);
+      const ziele = [WEGWEISER[region], ...(DORFLEUTE[region] ?? []).map(n => n.p)];
+      for (const p of ziele) {
+        expect(p, `${region} ${p}`).toBeTruthy();
+        expect(weg(k, k.start, p).length, `${region} ${p}`).toBeGreaterThan(0);
+      }
+      expect(DORFLEUTE[region]?.some(n => n.id === "hueter"), region).toBe(true);
+    }
+  });
+
+  it("der Wald öffnet sich erst nach dem Dorfhüter", () => {
+    const s = leererStand();
+    expect(reiseZiele(s, "village").find(z => z.region === "forest")?.offen).toBe(false);
+    const nach = { ...s, hueter: ["village"] };
+    const wald = reiseZiele(nach, "village").find(z => z.region === "forest");
+    expect(wald).toMatchObject({ offen: true, gebaut: true });
+    // zurück ins Dorf geht immer
+    expect(reiseZiele(nach, "forest").find(z => z.region === "village")).toMatchObject({ offen: true, gebaut: true });
+    // Nachbarn des Waldes erst nach der Waldhüterin
+    expect(reiseZiele(nach, "forest").find(z => z.region === "dark_forest")?.offen).toBe(false);
   });
 });

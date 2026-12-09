@@ -1,0 +1,614 @@
+{
+ "ta-ai": {
+  "name": {"de": "Ta'ai", "en": "Ta'ai"},
+  "hintergrund": {"de": "Kleine Menschen, an die das Saisiyat-Fest Pas-ta'ay erinnert. Es heißt, sie seien einst Lehrer des Volkes gewesen.", "en": "Little people remembered in the Saisiyat festival Pas-ta'ay. Stories say they once taught the Saisiyat."},
+  "wiki": {
+   "de": {
+    "summary": "Die Ta'ai sind kleine Menschen aus den Überlieferungen der Saisiyat, eines indigenen Volkes in Taiwan. An sie erinnert das Fest Pas-ta'ay.",
+    "origin_and_history": "Die Saisiyat leben im Bergland im Norden Taiwans. Ihr Fest Pas-ta'ay wird alle zwei Jahre gefeiert. Die Geschichten über die Ta'ai gehören zur mündlichen Überlieferung des Volkes und werden in den Gemeinden weitergegeben.",
+    "stories_and_traits": "Es heißt, die Ta'ai seien klein und dunkelhäutig gewesen und hätten den Saisiyat früher Wissen und Lieder gebracht. Später sei es zum Streit gekommen, und die Ta'ai seien verschwunden. Wie genau die Geschichte erzählt wird, ist je nach Dorf und Erzähler verschieden.",
+    "today": "Das Fest wird bis heute gefeiert, zum Beispiel in Nanzhuang im Landkreis Miaoli. Mit Liedern und Tänzen erinnern sich die Saisiyat an die Ta'ai und bitten um Vergebung. Teile des Rituals gehören den Gemeinden und werden nicht für Außenstehende erklärt.",
+    "think_about_it": "Warum erinnert sich ein Volk jedes zweite Jahr an Menschen, die es vielleicht schlecht behandelt hat?"
+   },
+   "en": {
+    "summary": "The Ta'ai are little people from the traditions of the Saisiyat, an Indigenous people of Taiwan. The festival Pas-ta'ay remembers them.",
+    "origin_and_history": "The Saisiyat live in the hills of northern Taiwan. Their festival Pas-ta'ay is held every two years. The stories about the Ta'ai belong to the people's oral tradition and are passed on in their communities.",
+    "stories_and_traits": "Stories say the Ta'ai were small and dark-skinned and once brought knowledge and songs to the Saisiyat. Later there was a quarrel, and the Ta'ai disappeared. How the story is told differs from village to village and teller to teller.",
+    "today": "The festival is still held today, for example in Nanzhuang in Miaoli County. With songs and dances the Saisiyat remember the Ta'ai and ask for forgiveness. Parts of the ritual belong to the community and are not explained to outsiders.",
+    "think_about_it": "Why would a people remember, every second year, others they may have treated badly?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Saisiyat_people"],
+  "korrekturen": "Nur belegt: Pas-ta'ay alle zwei Jahre, heute noch gefeiert (u. a. Nanzhuang, Miaoli). Die Wikipedia-Seite zum Volk erwähnt die Ta'ai nicht; Einzelheiten zu den Ta'ai (klein, dunkelhäutig, Lehrer, Streit) stammen aus allgemeinem Wissen und sind als »es heißt« formuliert. Die Seite Pas-ta'ay war nicht abrufbar. Gemeinschaftsquellen der Saisiyat sollten noch geprüft werden.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {"frage": {"de": "Wie oft wird das Fest Pas-ta'ay gefeiert?", "en": "How often is the Pas-ta'ay festival held?"}, "antworten": {"de": ["Alle zwei Jahre", "Jedes Jahr", "Alle zehn Jahre"], "en": ["Every two years", "Every year", "Every ten years"]}},
+   {"frage": {"de": "Woran erinnert sich das Volk der Saisiyat bei diesem Fest?", "en": "What do the Saisiyat remember at this festival?"}, "antworten": {"de": ["An die kleinen Menschen, die Ta'ai", "An eine große Schlacht gegen Fremde", "An die Ernte des Reises"], "en": ["The little people, the Ta'ai", "A great battle against strangers", "The rice harvest"]}}
+  ],
+  "spur": {"de": "Im Bergdorf sagt man, dass alle zwei Jahre jemand um Verzeihung bittet, die man vor langer Zeit vergessen hat.", "en": "In the mountain village they say that every second year someone asks forgiveness for something long forgotten."},
+  "gruss": {"de": "Leise, leise. Hast du etwas mitgebracht, das ich brauchen kann?", "en": "Softly, softly. Did you bring something I could use?"},
+  "raetsel": null,
+  "hilfe": {"gegenstand": "korn", "bitte": {"de": "Für unser Fest fehlt noch ein Sack Korn. Kannst du uns einen bringen?", "en": "We still need a sack of grain for our festival. Could you bring us one?"}, "dank": {"de": "Danke. Nun können wir feiern und uns erinnern.", "en": "Thank you. Now we can celebrate and remember."}},
+  "gespraech": null
+ },
+ "nang-tani": {
+  "name": {"de": "Nang Tani", "en": "Nang Tani"},
+  "hintergrund": {"de": "Geist einer jungen Frau, der in wilden Bananenstauden wohnt. Meist sanft, aber wer ihre Bäume fällt, hat Pech.", "en": "Spirit of a young woman living in wild banana clumps. Mostly gentle, but cutting her trees brings bad luck."},
+  "wiki": {
+   "de": {
+    "summary": "Nang Tani (»Dame von Tani«) ist ein weiblicher Baumgeist aus der thailändischen Volkskunde. Sie wohnt in wilden Bananenstauden.",
+    "origin_and_history": "Der Glaube gehört zu den Geistern, die in Bäumen wohnen. Ähnliche Geister gibt es auch in Kambodscha und Laos. Ihr Baum ist die wilde Tani-Banane, deren Früchte man nicht essen kann und die oft am Dorfrand oder an Straßen steht.",
+    "stories_and_traits": "Meist wird sie als schöne junge Frau in grüner, traditioneller Kleidung gezeigt, mit langen schwarzen Haaren. Sie schwebt über dem Boden und wird vor allem bei Vollmond gesehen. Sie gilt als sanft, soll aber Männern schaden, die Frauen Unrecht getan haben. Es bringt Unglück, Bäume aus ihrer Staude zu fällen.",
+    "today": "Noch heute binden Menschen bunte Stoffbänder um die Stämme und legen Blumen, Räucherstäbchen und Süßes ab. Nang Tani kommt in thailändischen Filmen, Comics und Kinderbüchern vor.",
+    "think_about_it": "Warum schützt der Glaube an einen Geist manchmal auch einen Baum?"
+   },
+   "en": {
+    "summary": "Nang Tani (\"Lady of Tani\") is a female tree spirit from Thai folklore. She lives in clumps of wild banana trees.",
+    "origin_and_history": "The belief belongs to the spirits said to live in trees. Similar spirits exist in Cambodia and Laos. Her tree is the wild Tani banana, whose fruit cannot be eaten and which often grows at the edge of villages or by roads.",
+    "stories_and_traits": "She is usually shown as a beautiful young woman in green traditional dress with long black hair. She floats above the ground and is mostly seen on full-moon nights. She is thought to be gentle, but she is said to harm men who have wronged women. Cutting trees from her clump brings bad luck.",
+    "today": "Even today people tie colored cloth around the trunks and leave flowers, incense and sweets. Nang Tani appears in Thai films, comics and children's books.",
+    "think_about_it": "Why can the belief in a spirit sometimes protect a tree, too?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Nang_Tani"],
+  "korrekturen": "Entwurf \"in banana trees\" präzisiert: wilde Tani-Bananen, nicht Kulturbananen. \"Traditional dress\" = grün. Der Hinweis auf Stoffbänder ist belegt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {"frage": {"de": "In welchen Pflanzen wohnt Nang Tani?", "en": "In which plants does Nang Tani live?"}, "antworten": {"de": ["In wilden Bananenstauden", "In Bambushainen", "In Reisfeldern"], "en": ["In wild banana clumps", "In bamboo groves", "In rice fields"]}},
+   {"frage": {"de": "Was binden Menschen heute um die Stämme ihrer Bäume?", "en": "What do people tie around the trunks of her trees today?"}, "antworten": {"de": ["Farbige Stoffbänder", "Rote Schnüre mit Glocken", "Gelbe Papierlaternen"], "en": ["Colored cloth", "Red strings with bells", "Yellow paper lanterns"]}}
+  ],
+  "spur": {"de": "Am Straßenrand soll eine Bananenstaude stehen, um die niemand je eine Axt schwingt. Ein bunter Stoff hängt daran.", "en": "By the roadside there is said to be a banana clump nobody ever dares to chop. A colorful cloth hangs on it."},
+  "gruss": {"de": "Guten Abend, Reisender. Der Mond ist hell, aber meine Fragen sind heller.", "en": "Good evening, traveler. The moon is bright, but my questions are brighter."},
+  "raetsel": {"frage": {"de": "Ich habe Blätter und bin doch keine Pflanze. Man liest mich, und ich erzähle dir Geschichten. Was bin ich?", "en": "I have leaves, yet I am no plant. You read me, and I tell you stories. What am I?"}, "antworten": {"de": ["Ein Buch", "Ein Baum", "Ein Fächer"], "en": ["A book", "A tree", "A fan"]}, "geloest": {"de": "Richtig. Du bist klug. Geh in Frieden.", "en": "Correct. You are clever. Go in peace."}, "falsch": {"de": "Nein, denk noch einmal nach. Der Mond wartet nicht ewig.", "en": "No, think again. The moon does not wait forever."}},
+  "hilfe": null,
+  "gespraech": null
+ },
+ "wewe-gombel": {
+  "name": {"de": "Wewe Gombel", "en": "Wewe Gombel"},
+  "hintergrund": {"de": "Geist aus Java, der vernachlässigte Kinder zu sich nimmt und sie zurückgibt, wenn die Eltern es bereuen.", "en": "Javanese ghost who takes neglected children and returns them once their parents truly regret it."},
+  "wiki": {
+   "de": {
+    "summary": "Wewe Gombel ist ein weiblicher Geist aus dem Volksglauben auf Java. Er nimmt Kinder mit, um die man sich zu wenig kümmert.",
+    "origin_and_history": "Die Legende wird mit dem Hügel Bukit Gombel bei Semarang verbunden. Danach war Wewe Gombel einmal eine unglückliche Frau, die ohne Kinder blieb und von ihrem Dorf verstoßen wurde. In der Überlieferung der Sunda soll sie in der Krone einer Zuckerpalme wohnen.",
+    "stories_and_traits": "Sie behandelt die Kinder bei sich wie eine Großmutter und tut ihnen nichts. Die Kinder sollen zu Hause schlecht behandelt oder vernachlässigt worden sein. Wenn die Eltern es bereuen, gibt sie die Kinder zurück.",
+    "today": "Die Geschichte wird erzählt, damit Kinder abends im Haus bleiben. Wewe Gombel kommt auch in indonesischen Filmen und Comics vor. Ähnlich ist die Hantu Kopek aus der malaiischen Volkskunde.",
+    "think_about_it": "Was will die Geschichte den Eltern sagen, und was den Kindern?"
+   },
+   "en": {
+    "summary": "Wewe Gombel is a female ghost from Javanese folklore. She takes children whom nobody looks after well enough.",
+    "origin_and_history": "The legend is tied to the hill Bukit Gombel near Semarang. It says Wewe Gombel was once an unhappy woman who had no children and was driven out of her village. In Sundanese lore she lives in the crown of a sugar palm.",
+    "stories_and_traits": "She cares for the children she takes like a grandmother and does not harm them. These children are said to have been mistreated or neglected at home. When their parents regret it, she gives the children back.",
+    "today": "The story is told to keep children indoors at night. Wewe Gombel also appears in Indonesian films and comics. A similar figure is Hantu Kopek in Malay folklore.",
+    "think_about_it": "What does the story want to tell the parents, and what does it tell the children?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Wewe_Gombel"],
+  "korrekturen": "Entwurf stimmt im Kern. Die Wikipedia-Herkunftsgeschichte enthält Gewalt und Suizid und wurde hier bewusst weggelassen. Aussehen (nach der Quelle drastisch) nicht übernommen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {"frage": {"de": "Wann gibt Wewe Gombel die Kinder zurück?", "en": "When does Wewe Gombel give the children back?"}, "antworten": {"de": ["Wenn die Eltern es bereuen", "Wenn der Morgen graut", "Wenn man ihr ein Lied singt"], "en": ["When their parents regret it", "When the morning breaks", "When someone sings her a song"]}},
+   {"frage": {"de": "Wie behandelt sie die Kinder bei sich?", "en": "How does she treat the children she keeps?"}, "antworten": {"de": ["Wie eine Großmutter", "Wie Diener", "Wie Gäste bei einem Fest"], "en": ["Like a grandmother", "Like servants", "Like guests at a feast"]}}
+  ],
+  "spur": {"de": "Manche sagen, dass ein Kind, das zu oft allein bleibt, nachts von jemandem aus den Palmen besucht wird.", "en": "Some say a child left alone too often is visited at night by someone from the palms."},
+  "gruss": {"de": "Pssst. Kinder sollen nachts im Haus sein. Und du, bist du auch ein Kind?", "en": "Shhh. Children should be indoors at night. And you, are you a child, too?"},
+  "raetsel": {"frage": {"de": "Man muss mich erst zerbrechen, bevor man mich benutzen kann. Was bin ich?", "en": "You have to break me before you can use me. What am I?"}, "antworten": {"de": ["Ein Ei", "Ein Spiegel", "Ein Versprechen"], "en": ["An egg", "A mirror", "A promise"]}, "geloest": {"de": "Gut gemacht. Ein kluges Köpfchen.", "en": "Well done. A clever little head."}, "falsch": {"de": "Hmm, nicht ganz. Denk an die Küche.", "en": "Hmm, not quite. Think of the kitchen."}},
+  "hilfe": null,
+  "gespraech": null
+ },
+ "patupaiarehe": {
+  "name": {"de": "Patupaiarehe", "en": "Patupaiarehe"},
+  "hintergrund": {"de": "Helle, feenartige Wesen aus Nebel und Bergwald der Māori. Sie spielen Flöte und meiden Feuer und Dampf.", "en": "Pale fairy-like beings of the Māori from mist and mountain forest. They play flutes and avoid fire and steam."},
+  "wiki": {
+   "de": {
+    "summary": "Die Patupaiarehe sind übernatürliche Wesen aus der Überlieferung der Māori in Neuseeland, oft mit »Feenvolk« übersetzt. Sie leben in Wald und Nebel der Berge.",
+    "origin_and_history": "Die Geschichten stammen aus vielen Stämmen, und die Einzelheiten sind verschieden. Genannt werden Orte wie Pirongia, Ngongotahā und die Waitākere-Berge. Manches in der Überlieferung ist heilig oder gehört einzelnen Familien und Stämmen, deshalb sind hier nur öffentlich bekannte Teile erzählt.",
+    "stories_and_traits": "Sie gelten als hell- oder rothaarig und blass und kommen vor allem nachts oder an nebligen Tagen. Auf dem Nebel hört man ihre Flöten und ihren Gesang. Feuer und Dampf mögen sie nicht. Es gibt Geschichten, in denen sie Menschen helfen, etwa beim Netzeziehen oder beim Weben, und andere, in denen sie gefährlich sind.",
+    "today": "Menschen mit hellem oder rotem Haar wurden manchmal auf Patupaiarehe zurückgeführt. Die Geschichten gehören zur lebendigen Kultur der Māori und werden in Büchern und von Erzählerinnen und Erzählern weitergegeben.",
+    "think_about_it": "Warum glauben wohl Menschen, dass im Nebel jemand singt?"
+   },
+   "en": {
+    "summary": "The patupaiarehe are supernatural beings from Māori tradition in New Zealand, often translated as \"fairy folk\". They live in the forests and mists of the hills.",
+    "origin_and_history": "The stories come from many tribes, and the details differ. Places named include Pirongia, Ngongotahā and the Waitākere Ranges. Some of the tradition is sacred or belongs to particular families and tribes, so only publicly known parts are told here.",
+    "stories_and_traits": "They are described as pale, with fair or red hair, and come mostly at night or on misty days. Their flutes and songs can be heard in the fog. They dislike fire and steam. Some stories tell of them helping people, for example pulling fishing nets or teaching weaving, and others tell of danger.",
+    "today": "People with fair or red hair were sometimes thought to descend from patupaiarehe. The stories belong to living Māori culture and are passed on in books and by storytellers.",
+    "think_about_it": "Why do people think someone is singing in the mist?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Patupaiarehe"],
+  "korrekturen": "Entwurf \"fear red ochre\" nicht belegt: die Quelle nennt Abneigung gegen Feuer und Dampf, Ocker nur als Hautfarben-Vergleich. \"Lure people\" abgeschwächt: Geschichten reichen von hilfreich bis gefährlich. Heilige und stammesgebundene Teile nicht erzählt; Prüfung durch Māori-Quellen empfohlen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {"frage": {"de": "Was mögen die Patupaiarehe nicht?", "en": "What do the patupaiarehe dislike?"}, "antworten": {"de": ["Feuer und Dampf", "Regen und Wind", "Gesang und Musik"], "en": ["Fire and steam", "Rain and wind", "Singing and music"]}},
+   {"frage": {"de": "Wann kommen sie vor allem zum Vorschein?", "en": "When do they mostly appear?"}, "antworten": {"de": ["Nachts oder an nebligen Tagen", "Mittags bei Sonne", "Nur im Winter"], "en": ["At night or on misty days", "At noon in the sun", "Only in winter"]}}
+  ],
+  "spur": {"de": "Im Bergwald hat jemand bei Nebel Flötenklänge gehört, obwohl weit und breit niemand zu sehen war.", "en": "Someone heard flute music in the mountain forest in the fog, though nobody was in sight."},
+  "gruss": {"de": "Der Nebel trägt dich zu uns. Bleib ein wenig und hör zu.", "en": "The mist has carried you to us. Stay a while and listen."},
+  "raetsel": {"frage": {"de": "Je mehr du von mir nimmst, desto mehr lässt du hinter dir zurück. Was bin ich?", "en": "The more of me you take, the more you leave behind. What am I?"}, "antworten": {"de": ["Schritte", "Zeit", "Nebel"], "en": ["Footsteps", "Time", "Fog"]}, "geloest": {"de": "Ja, Schritte. Gut aufgepasst.", "en": "Yes, footsteps. Well noticed."}, "falsch": {"de": "Nein. Schau auf den Weg hinter dir.", "en": "No. Look at the path behind you."}},
+  "hilfe": {"gegenstand": "wolle", "bitte": {"de": "Unsere Weberinnen brauchen Wolle. Kannst du uns ein Knäuel bringen?", "en": "Our weavers need wool. Could you bring us a ball of it?"}, "dank": {"de": "Danke. Möge der Nebel dir freundlich gesinnt sein.", "en": "Thank you. May the mist be kind to you."}},
+  "gespraech": null
+ },
+ "aitu": {
+  "name": {"de": "Aitu", "en": "Aitu"},
+  "hintergrund": {"de": "Geister aus Samoa und Polynesien. Meist als gefährlich gedacht, manche schützen aber ein Dorf oder eine Familie.", "en": "Spirits from Samoa and Polynesia. Mostly thought dangerous, but some protect a village or a family."},
+  "wiki": {
+   "de": {
+    "summary": "Aitu sind Geister im Glauben vieler polynesischer Völker. Das Wort bedeutet in den meisten Sprachen »Geist«.",
+    "origin_and_history": "Das Wort kommt in vielen Sprachen der Inseln vor. In einigen Sprachen bedeutet es auch Unglück oder Krankheit, auf Tahiti sogar »Gott«. Ähnliche Wörter gibt es weit entfernt, etwa anito auf den Philippinen. Auf Tonga erzählt man, die Aitu seien aus Samoa gekommen.",
+    "stories_and_traits": "Aitu gelten meist als gefährlich und manchmal als grausam. Auf Tonga sind sie aber auch kleinere Götter, die ein Dorf oder eine Familie beschützen. Oft zeigen sie sich als Pflanze oder Tier.",
+    "today": "Wie stark der Glaube heute gelebt wird, ist von Insel zu Insel verschieden. Manche Einzelheiten sind Wissen von Familien und Gemeinden, deshalb sind hier nur die allgemeinen Teile erzählt.",
+    "think_about_it": "Warum können Geister in einer Geschichte zugleich gefährlich und schützend sein?"
+   },
+   "en": {
+    "summary": "Aitu are spirits in the belief of many Polynesian peoples. In most languages the word means \"spirit\" or \"ghost\".",
+    "origin_and_history": "The word appears in many island languages. In some it also means misfortune or sickness, and in Tahitian even \"god\". Similar words exist far away, such as anito in the Philippines. In Tonga people say the aitu came from Samoa.",
+    "stories_and_traits": "Aitu are mostly thought dangerous and sometimes cruel. In Tonga, however, they are also lesser gods who protect a village or a family. They often show themselves as a plant or an animal.",
+    "today": "How strongly the belief is lived today differs from island to island. Some details are knowledge of families and communities, so only the general parts are told here.",
+    "think_about_it": "Why can spirits in a story be dangerous and protective at the same time?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Aitu"],
+  "korrekturen": "Entwurf \"harmful or protective\" bestätigt (meist schädlich; auf Tonga Schutzgeister von Dörfern/Familien). Die Seite Aitu_(mythology) gab es nicht. Die Wikipedia-Seite enthält nichts zur heutigen Praxis; Gemeinschaftsquellen zu Samoa sollten noch geprüft werden.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {"frage": {"de": "Was bedeutet »Aitu« in den meisten polynesischen Sprachen?", "en": "What does \"aitu\" mean in most Polynesian languages?"}, "antworten": {"de": ["Geist", "Insel", "Boot"], "en": ["Spirit", "Island", "Boat"]}},
+   {"frage": {"de": "Was sind die Aitu auf Tonga auch?", "en": "What else are the aitu in Tonga?"}, "antworten": {"de": ["Kleinere Götter, die Dörfer oder Familien beschützen", "Die Namen der Inselkönige", "Wetterzeichen für Fischer"], "en": ["Lesser gods who protect villages or families", "The names of island kings", "Weather signs for fishermen"]}}
+  ],
+  "spur": {"de": "Am Strand soll ein Baum stehen, den niemand berührt, weil dort jemand wohnt, den man nicht sieht.", "en": "On the beach there is said to be a tree nobody touches because someone lives there you cannot see."},
+  "gruss": {"de": "Wer geht dort? Ich sehe dich, auch wenn du mich nicht siehst.", "en": "Who goes there? I see you, even if you cannot see me."},
+  "raetsel": {"frage": {"de": "Ich spreche ohne Mund und höre ohne Ohren. Ich habe keinen Körper, aber wenn der Wind weht, antworte ich dir. Was bin ich?", "en": "I speak without a mouth and hear without ears. I have no body, but when you call, I answer. What am I?"}, "antworten": {"de": ["Ein Echo", "Ein Schatten", "Ein Traum"], "en": ["An echo", "A shadow", "A dream"]}, "geloest": {"de": "Ein Echo, genau. Du hast ein gutes Gehör.", "en": "An echo, exactly. You have good hearing."}, "falsch": {"de": "Nein. Ruf einmal laut in die Berge und lausche.", "en": "No. Call out loud into the hills and listen."}},
+  "hilfe": {"gegenstand": "kerze", "bitte": {"de": "Es ist dunkel hier. Hast du eine Kerze, damit die Familie hier ihren Weg findet?", "en": "It is dark here. Do you have a candle so the family here can find their way?"}, "dank": {"de": "Danke. Ich werde über dich und deinen Weg wachen.", "en": "Thank you. I will watch over you and your path."}},
+  "gespraech": null
+ },
+ "taotaomona": {
+  "name": {"de": "Taotaomona", "en": "Taotaomona"},
+  "hintergrund": {"de": "»Menschen vor der Geschichte«: Ahnengeister der Marianen, die in Banyanbäumen und an heiligen Orten wohnen.", "en": "\"People before history\": ancestral spirits of the Marianas said to live in banyan trees and sacred places."},
+  "wiki": {
+   "de": {
+    "summary": "Die Taotaomona (Taotao Mo'na) sind Ahnengeister der Chamorro auf den Marianen, zu denen Guam gehört. Der Name heißt etwa »Menschen vor der Geschichte«.",
+    "origin_and_history": "In frühen spanischen Berichten kommen sie nicht vor. Wahrscheinlich entstand der Glaube in der Zeit der spanischen Herrschaft, als sich die Chamorro an ihre Vorfahren erinnerten, um Stolz und Trost zu finden. Man stellt sie sich als uralte Bewohner der Inseln vor.",
+    "stories_and_traits": "Sie sollen an abgelegenen Orten und in Banyanbäumen wohnen. Wer in den Dschungel geht oder Früchte oder Holz nimmt, fragt sie um Erlaubnis. Wer sie beleidigt, dem können sie Pech bringen. Andere Geschichten erzählen, dass sie Heilerinnen und Heilern helfen, den Suruhanas.",
+    "today": "Die Achtung vor ihnen besteht bis heute. In neueren Erzählungen werden sie oft als Spukwesen oder Monster dargestellt, was nicht mehr dem alten Glauben entspricht. Die Taotaomona sind aber Vorfahren und keine Untoten.",
+    "think_about_it": "Warum fragt man um Erlaubnis, bevor man etwas aus dem Wald nimmt?"
+   },
+   "en": {
+    "summary": "The taotaomona (taotao mo'na) are ancestral spirits of the Chamorro on the Mariana Islands, which include Guam. The name means roughly \"people before history\".",
+    "origin_and_history": "They do not appear in early Spanish reports. The belief probably arose under Spanish rule, when the Chamorro turned to the memory of their ancestors for pride and comfort. They are imagined as the ancient inhabitants of the islands.",
+    "stories_and_traits": "They are said to live in secluded places and in banyan trees. People ask them for permission before entering the jungle or taking fruit or wood. Those who offend them may meet bad luck. Other stories say they help healers, the suruhanas.",
+    "today": "Respect for them continues today. Newer tales often show them as haunting creatures or monsters, which does not match the old belief. The taotaomona are ancestors, not the undead.",
+    "think_about_it": "Why do people ask permission before taking something from the forest?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Taotaomona"],
+  "korrekturen": "Entwurf \"People before time\" präzisiert zu \"people before history\". Banyanbäume und Erlaubnis-Brauch bestätigt. Quelle nennt auch bedrohliche Seiten (Entführung von Kindern, Krankheit), die hier nicht erzählt werden. Gemeinschaftsquellen der Chamorro sollten noch geprüft werden.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {"frage": {"de": "Was bedeutet der Name Taotaomona ungefähr?", "en": "Roughly what does the name taotaomona mean?"}, "antworten": {"de": ["Menschen vor der Geschichte", "Wächter des Meeres", "Kinder des Mondes"], "en": ["People before history", "Guardians of the sea", "Children of the moon"]}},
+   {"frage": {"de": "Was tut man, bevor man Früchte oder Holz aus dem Dschungel nimmt?", "en": "What do people do before taking fruit or wood from the jungle?"}, "antworten": {"de": ["Man fragt um Erlaubnis", "Man singt ein Lied", "Man wartet bis Mitternacht"], "en": ["They ask for permission", "They sing a song", "They wait until midnight"]}}
+  ],
+  "spur": {"de": "Alte Leute grüßen beim Betreten des Waldes leise, als ob dort jemand wartet, der älter ist als das Dorf.", "en": "Old people greet quietly when they enter the forest, as if someone waits there who is older than the village."},
+  "gruss": {"de": "Du hast höflich gegrüßt. Das ist gut, denn wir waren lange vor dir hier.", "en": "You greeted politely. That is good, for we were here long before you."},
+  "raetsel": null,
+  "hilfe": {"gegenstand": "kraeuter", "bitte": {"de": "Eine Heilerin sucht Kräuter für eine Kranke. Kannst du ihr welche bringen?", "en": "A healer is looking for herbs for someone who is ill. Could you bring her some?"}, "dank": {"de": "Danke. Wer fragt und hilft, ist hier immer willkommen.", "en": "Thank you. Whoever asks and helps is always welcome here."}},
+  "gespraech": null
+ },
+ "kurangaituku": {
+  "name": {"de": "Kurangaituku", "en": "Kurangaituku"},
+  "hintergrund": {"de": "Vogelfrau aus der Māori-Sage von Hatupatu. Mit langen Lippen fängt sie Vögel und jagt den Jungen.", "en": "Bird-woman of the Māori tale of Hatupatu. With her long lips she catches birds and chases the boy."},
+  "wiki": {
+   "de": {
+    "summary": "Kurangaituku ist eine Vogelfrau aus der Māori-Sage von Hatupatu. Sie fängt Vögel mit ihren langen Lippen und lebt in einer Höhle voller Schätze.",
+    "origin_and_history": "Die Sage stammt von den Te Arawa in Neuseeland. Hatupatu ist ein Häuptling, den seine älteren Brüder verspotten. Er wird zum Helden, indem er klug entkommt.",
+    "stories_and_traits": "Beim Vogeljagen wird Hatupatu von Kurangaituku gefangen. Er flieht, und sie jagt ihn quer durchs Land. Er versteckt sich in einem Felsen, den man noch heute zeigt. Am Ende fällt sie in einen heißen Teich bei Whakarewarewa. In einer anderen Fassung der Raukawa pflegt sie den verletzten Hatupatu, und die Geschichte ist freundlicher zu ihr.",
+    "today": "Orte in der Sage kann man in Neuseeland noch besuchen. Wie man die Geschichte erzählt, hängt vom Stamm ab.",
+    "think_about_it": "Wie ändert sich die Geschichte, wenn man sie aus der Sicht der Vogelfrau erzählt?"
+   },
+   "en": {
+    "summary": "Kurangaituku is a bird-woman from the Māori tale of Hatupatu. She catches birds with her long lips and lives in a cave full of treasure.",
+    "origin_and_history": "The tale comes from the Te Arawa people in New Zealand. Hatupatu is a chief whose older brothers mock him. He becomes a hero by escaping cleverly.",
+    "stories_and_traits": "While hunting birds, Hatupatu is caught by Kurangaituku. He flees, and she chases him across the land. He hides in a rock that is still shown today. In the end she falls into a hot pool at Whakarewarewa. In another version, from the Raukawa, she nurses the injured Hatupatu, and the story is kinder to her.",
+    "today": "Places from the tale can still be visited in New Zealand. How the story is told depends on the tribe.",
+    "think_about_it": "How would the story change if the bird-woman told it?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Hatupatu"],
+  "korrekturen": "Entwurf \"giant bird-woman\" korrigiert: die Quelle beschreibt Flügelarme, Federn und lange Lippen, nicht Riesengröße. Zweite Fassung (Raukawa) ergänzt. Gewalt der Vorgeschichte (Brüder) weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {"frage": {"de": "Womit fängt Kurangaituku Vögel?", "en": "What does Kurangaituku use to catch birds?"}, "antworten": {"de": ["Mit ihren langen Lippen", "Mit einem Netz aus Gras", "Mit ihrem Gesang"], "en": ["Her long lips", "A net of grass", "Her singing"]}},
+   {"frage": {"de": "Wo versteckt sich Hatupatu vor ihr?", "en": "Where does Hatupatu hide from her?"}, "antworten": {"de": ["In einem Felsen", "In einem Boot", "In einem hohlen Baum"], "en": ["In a rock", "In a canoe", "In a hollow tree"]}}
+  ],
+  "spur": {"de": "Wer im Wald Vogelschwärme plötzlich verstummen hört, sagt, jemand mit Flügeln auf dem Rücken sei auf Jagd.", "en": "When birds suddenly fall silent in the forest, people say someone with wings on her arms is out hunting."},
+  "gruss": {"de": "Ein Besucher! Bleib stehen. Meine Vögel haben dich schon gemeldet.", "en": "A visitor! Stand still. My birds have already told me about you."},
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "drop-bear": {
+  "name": {"de": "Drop Bear", "en": "Drop Bear"},
+  "hintergrund": {"de": "Scherz aus Australien: ein raubtierhafter »Koala«, der sich angeblich von Bäumen auf Touristen fallen lässt.", "en": "Australian joke: a predatory \"koala\" that supposedly drops from trees onto tourists."},
+  "wiki": {
+   "de": {
+    "summary": "Der Drop Bear ist ein Scherz aus Australien: ein fleischfressender Koala, der sich von Bäumen auf Menschen fallen lässt. Ein echtes Tier ist er nicht.",
+    "origin_and_history": "Woher die Geschichte kommt, ist unklar. Erste gedruckte Erwähnungen stammen aus den 1960er- bis 1980er-Jahren. Echte Koalas sind friedliche Pflanzenfresser.",
+    "stories_and_traits": "Man erzählt die Geschichte Besuchern, um sie zu erschrecken. Als Schutz gelten zum Beispiel Gabeln im Haar oder Vegemite hinter den Ohren, was natürlich ein Witz ist. Das Australian Museum hat sogar einen scherzhaften Eintrag über das Tier geschrieben.",
+    "today": "Der Drop Bear gilt als Scherz wie der Jackalope in Nordamerika. Er kommt in Büchern vor, etwa bei Terry Pratchett. Ein echter Verwandter, der Beutellöwe, kletterte vermutlich wirklich auf Bäume, ist aber lange ausgestorben.",
+    "think_about_it": "Was macht einen guten Scherz aus, und wann wird er zu einer falschen Behauptung?"
+   },
+   "en": {
+    "summary": "The drop bear is a joke from Australia: a meat-eating koala that drops from trees onto people. It is not a real animal.",
+    "origin_and_history": "Where the story comes from is unclear. The first printed mentions are from the 1960s to the 1980s. Real koalas are peaceful plant eaters.",
+    "stories_and_traits": "The story is told to visitors to give them a scare. Supposed protections include forks in your hair or Vegemite behind your ears, which is of course a joke. The Australian Museum even published a tongue-in-cheek entry about the animal.",
+    "today": "The drop bear is seen as a joke like the jackalope in North America. It appears in books, for example by Terry Pratchett. A real relative, the marsupial lion, probably did climb trees but has long been extinct.",
+    "think_about_it": "What makes a good joke, and when does it become a false claim?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Drop_bear"],
+  "korrekturen": "Entwurf vergleicht mit Wolpertinger und Dahu; die Quelle vergleicht mit dem Jackalope. Ausdrücklich als Scherz gekennzeichnet; Herkunft unklar.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {"frage": {"de": "Was ist der Drop Bear?", "en": "What is the drop bear?"}, "antworten": {"de": ["Ein Scherz, ein erfundenes Tier", "Eine seltene Känguru-Art", "Ein ausgestorbener Bär"], "en": ["A joke, an invented animal", "A rare kind of kangaroo", "An extinct bear"]}},
+   {"frage": {"de": "Womit vergleicht man den Drop Bear in Nordamerika?", "en": "What is the drop bear compared with in North America?"}, "antworten": {"de": ["Mit dem Jackalope", "Mit dem Bigfoot", "Mit dem Weißkopfseeadler"], "en": ["The jackalope", "Bigfoot", "The bald eagle"]}}
+  ],
+  "spur": {"de": "Touristen im Busch werden gewarnt, immer nach oben zu schauen. Manche Einheimische grinsen dabei verdächtig.", "en": "Tourists in the bush are told to always look up. Some locals grin suspiciously when they say it."},
+  "gruss": {"de": "Pssst! Schau nicht hoch. Okay, schau doch hoch, hihi!", "en": "Psst! Don't look up. Okay, look up, hehe!"},
+  "raetsel": {"frage": {"de": "Ich habe einen Kopf und einen Schwanz, aber keinen Körper. Was bin ich?", "en": "I have a head and a tail but no body. What am I?"}, "antworten": {"de": ["Eine Münze", "Ein Fisch", "Ein Kamm"], "en": ["A coin", "A fish", "A comb"]}, "geloest": {"de": "Genau! Eine Münze. Die kriegst du von mir nicht.", "en": "Right! A coin. You won't get one from me."}, "falsch": {"de": "Nope. Schau in dein Portemonnaie, du Tourist!", "en": "Nope. Look in your wallet, tourist!"}},
+  "hilfe": null,
+  "gespraech": null
+ },
+ "trauco": {
+  "name": {"de": "Trauco", "en": "Trauco"},
+  "hintergrund": {"de": "Kleiner Waldmann von der Insel Chiloé mit Steinbeil. Früher machte man ihn für Rätsel im Dorf verantwortlich.", "en": "Small forest man of Chiloé island with a stone hatchet. People once blamed him for village mysteries."},
+  "wiki": {
+   "de": {
+    "summary": "Der Trauco ist ein kleiner Waldmann aus der Volkskunde der Insel Chiloé in Chile. Er trägt ein kleines Beil mit Steinkopf.",
+    "origin_and_history": "Die Sagen stammen von den Chilotes auf der Insel Chiloé. Der Trauco gilt als Sohn der Schlange Coi Coi-Vilu. Seine Frau heißt Fiura.",
+    "stories_and_traits": "Er ist klein und hässlich, hat Beine ohne Füße und schlägt mit seinem Beil gegen Bäume. Es heißt, sein Blick sei so mächtig, dass Menschen ihm folgen. Manche Leute fürchteten, sein Blick könne schaden.",
+    "today": "Früher schob man auf den Trauco Dinge, die man sich im Dorf nicht erklären konnte. Wie es zu diesem Brauch kam, ist in der Quelle nicht belegt. Heute gilt er als eine der bekanntesten Sagenfiguren Chiloés.",
+    "think_about_it": "Warum erfinden Menschen manchmal eine Figur, die an etwas schuld sein soll?"
+   },
+   "en": {
+    "summary": "The Trauco is a small forest man from the folklore of Chiloé island in Chile. He carries a small hatchet with a stone head.",
+    "origin_and_history": "The tales come from the Chilote people of Chiloé island. The Trauco is said to be a son of the serpent Coi Coi-Vilu. His wife is called Fiura.",
+    "stories_and_traits": "He is small and ugly, has legs without feet and strikes trees with his hatchet. It is said his gaze is so powerful that people follow him. Some people feared his gaze could do harm.",
+    "today": "In the past people blamed the Trauco for things they could not explain in the village. How this custom began is not backed up by the source. Today he is one of Chiloé's best-known legendary figures.",
+    "think_about_it": "Why do people sometimes invent a figure who is supposed to be to blame for something?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Trauco"],
+  "korrekturen": "Entwurf \"charm young women / honor\" verkürzt und neutral formuliert; die Deutung als Schuldzuweisung bei Schwangerschaften ist in der Quelle mit \"Beleg fehlt\" markiert und wird daher nicht erzählt. Chilote-Quellen sollten noch ergänzt werden.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {"frage": {"de": "Was trägt der Trauco bei sich?", "en": "What does the Trauco carry?"}, "antworten": {"de": ["Ein kleines Beil mit Steinkopf", "Eine Laterne aus Holz", "Einen Stock aus Schilf"], "en": ["A small hatchet with a stone head", "A wooden lantern", "A staff of reeds"]}},
+   {"frage": {"de": "Wessen Sohn soll der Trauco sein?", "en": "Whose son is the Trauco said to be?"}, "antworten": {"de": ["Der Schlange Coi Coi-Vilu", "Eines Riesen", "Eines Waldkönigs"], "en": ["The serpent Coi Coi-Vilu", "A giant", "A forest king"]}}
+  ],
+  "spur": {"de": "Im Wald auf Chiloé hört man manchmal ein leises Schlagen an Baumstämmen, obwohl kein Holzfäller dort ist.", "en": "In the forest on Chiloé people sometimes hear soft knocking on tree trunks, though no woodcutter is there."},
+  "gruss": {"de": "Wer stört mich im Wald? Mein Beil ist scharf und mein Blick ist es auch!", "en": "Who disturbs me in the forest? My hatchet is sharp, and so is my gaze!"},
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "pombero": {
+  "name": {"de": "Pombero", "en": "Pombero"},
+  "hintergrund": {"de": "Behaarter Nachtgeist der Guaraní. Er beschützt Vögel, treibt Schabernack und mag Honig und Zigarren.", "en": "Hairy night spirit of the Guaraní. He protects birds, plays tricks and likes honey and cigars."},
+  "wiki": {
+   "de": {
+    "summary": "Der Pombero (auf Guaraní Karai Pyhare) ist ein kleiner, behaarter Nachtgeist der Guaraní. Er ist vor allem in Paraguay bekannt, aber auch in Argentinien und Südbrasilien.",
+    "origin_and_history": "Die Geschichten stammen aus dem ländlichen Raum der Guaraní. Der Pombero lebt im Wald, kann aber auch in verlassenen Häusern oder Scheunen wohnen.",
+    "stories_and_traits": "Er ist klein und hat behaarte Hände und Füße, mit denen er lautlos geht. Er kann Vogelstimmen nachahmen und unsichtbar werden. Man macht ihn für Schabernack verantwortlich: Er soll Eier und Honig stehlen oder Pferde erschrecken. Er beschützt aber Vögel, vor allem vor Kindern mit Steinschleudern. Wer ihm Honig, Zigarren oder Rum hinstellt, kann ihn freundlich stimmen.",
+    "today": "In ländlichen Gegenden Paraguays stellen manche Erwachsene dem Pombero bis heute nachts etwas hin. Er kommt in Fernsehsendungen, Musik und einem Videospiel vor.",
+    "think_about_it": "Warum stellt man einem Geist Geschenke hin, damit er freundlich bleibt?"
+   },
+   "en": {
+    "summary": "The Pombero (Guaraní: Karai Pyhare) is a small, hairy night spirit of the Guaraní. He is best known in Paraguay but also in Argentina and southern Brazil.",
+    "origin_and_history": "The stories come from the countryside of the Guaraní. The Pombero lives in the forest but may also stay in abandoned houses or barns.",
+    "stories_and_traits": "He is small with hairy hands and feet, which let him walk without a sound. He can copy bird calls and become invisible. He is blamed for tricks: he is said to steal eggs and honey or frighten horses. But he protects birds, especially from children with slingshots. Leaving honey, cigars or rum for him can keep him friendly.",
+    "today": "In rural Paraguay some adults still leave something for the Pombero at night. He appears in TV shows, music and a video game.",
+    "think_about_it": "Why do people leave gifts for a spirit to keep him friendly?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Pombero"],
+  "korrekturen": "Entwurf \"tobacco and honey\": die Quelle nennt Zigarren, Rum und Honig. Quelle ist laut eigener Angabe dünn belegt (eine Hauptquelle); einige dunkle Berichte (Entführungen) wurden nicht übernommen. Guaraní-Quellen sollten noch ergänzt werden.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {"frage": {"de": "Welche Tiere beschützt der Pombero besonders?", "en": "Which animals does the Pombero especially protect?"}, "antworten": {"de": ["Vögel", "Pferde", "Schlangen"], "en": ["Birds", "Horses", "Snakes"]}},
+   {"frage": {"de": "Was macht seine Füße so besonders?", "en": "What is special about his feet?"}, "antworten": {"de": ["Sie sind behaart, er geht lautlos", "Sie sind aus Holz", "Sie hinterlassen Feuerspuren"], "en": ["They are hairy, so he walks silently", "They are made of wood", "They leave trails of fire"]}}
+  ],
+  "spur": {"de": "Auf manchen Höfen stellt man nachts heimlich etwas Süßes vor die Tür, damit die Hühner in Ruhe schlafen.", "en": "On some farms people quietly put something sweet by the door at night so the hens can sleep in peace."},
+  "gruss": {"de": "Psst, nicht so laut. Die Nacht gehört mir, und die Vögel schlafen.", "en": "Shh, not so loud. The night is mine, and the birds are asleep."},
+  "raetsel": {"frage": {"de": "Ich habe viele Zähne, kann aber nicht beißen. Was bin ich?", "en": "I have many teeth but cannot bite. What am I?"}, "antworten": {"de": ["Ein Kamm", "Eine Säge im Regen", "Ein Rechen aus Holz"], "en": ["A comb", "A saw in the rain", "A wooden rake"]}, "geloest": {"de": "Ein Kamm, ja! Bei meinem Fell wäre ich froh über einen.", "en": "A comb, yes! With my fur I would be glad of one."}, "falsch": {"de": "Nein. Denk an etwas, das man durch die Haare zieht.", "en": "No. Think of something you pull through your hair."}},
+  "hilfe": {"gegenstand": "honig", "bitte": {"de": "Ich habe heute Nacht Hunger auf etwas Süßes. Hast du Honig für mich?", "en": "I am hungry for something sweet tonight. Do you have honey for me?"}, "dank": {"de": "Danke. Ich werde heute Nacht deine Tiere in Ruhe lassen.", "en": "Thank you. Tonight I will leave your animals alone."}},
+  "gespraech": null
+ },
+ "yaci-yater": {
+  "name": {"de": "Yaci Yateré", "en": "Yaci Yateré"},
+  "hintergrund": {"de": "Blondes Waldwesen der Guaraní mit goldenem Stab. Es lockt Kinder zur Mittagsruhe mit Pfeifen in den Wald.", "en": "Blond forest being of the Guaraní with a golden staff. It lures children into the woods at siesta time with a whistle."},
+  "wiki": {
+   "de": {
+    "summary": "Yaci Yateré (Jasy Jateré, »Mondsplitter«) ist eine Gestalt der Guaraní-Sagen. Man kennt sie in Paraguay, im Nordosten Argentiniens und in Brasilien.",
+    "origin_and_history": "In der Überlieferung ist er der vierte Sohn von Taú und Keraná. Der Name bedeutet auf Guaraní »Mondsplitter«.",
+    "stories_and_traits": "Er sieht aus wie ein kleines blondes Kind, manchmal mit Strohhut und goldenem Stab, der ihm seine Kräfte gibt. Er streift zur Mittagszeit durch Wald und Felder und lockt Kinder mit einem Pfiff, der wie ein Vogel klingt. Es heißt, er bringe sie in den Wald, füttere sie mit Honig und Früchten und lasse sie dann zurück. Ohne seinen Stab verliert er seine Kräfte.",
+    "today": "Die Geschichte wird noch erzählt, um Kinder zur Mittagshitze nicht allein hinauszuschicken. Wie sie erzählt wird, ist in den Regionen verschieden.",
+    "think_about_it": "Warum hat man Kindern gerade zur Mittagszeit solche Geschichten erzählt?"
+   },
+   "en": {
+    "summary": "Yaci Yateré (Jasy Jateré, \"moon fragment\") is a figure from Guaraní tales. He is known in Paraguay, northeastern Argentina and Brazil.",
+    "origin_and_history": "In tradition he is the fourth son of Taú and Keraná. His name means \"moon fragment\" in Guaraní.",
+    "stories_and_traits": "He looks like a small blond child, sometimes with a straw hat and a golden staff that holds his powers. He roams forest and fields around midday and lures children with a whistle that sounds like a bird. It is said he brings them into the woods, feeds them honey and fruit and then leaves them. Without his staff he loses his powers.",
+    "today": "The story is still told to keep children from going out alone in the midday heat. How it is told differs from region to region.",
+    "think_about_it": "Why were children told such stories at midday in particular?"
+   }
+  },
+  "quellen": ["https://es.wikipedia.org/wiki/Yasy_Yateré"],
+  "korrekturen": "Entwurf bestätigt (klein, blond, goldener Stab, Siesta). Entwurf nannte ihn Figur ohne Familie; Quelle: vierter Sohn von Taú und Keraná. Englische Wikipedia-Seite nicht abrufbar, daher spanische Quelle. Gesundheitliche Folgen, die die Quelle nennt, nicht übernommen. Guaraní-Quellen noch ergänzen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {"frage": {"de": "Was gibt Yaci Yateré seine Kräfte?", "en": "What gives Yaci Yateré his powers?"}, "antworten": {"de": ["Sein goldener Stab", "Sein Strohhut", "Sein Pfeifen"], "en": ["His golden staff", "His straw hat", "His whistle"]}},
+   {"frage": {"de": "Wozu lockt er Kinder in den Geschichten?", "en": "Where does he lure children in the stories?"}, "antworten": {"de": ["In den Wald", "In ein Boot", "Auf einen Berg"], "en": ["Into the woods", "Onto a boat", "Up a mountain"]}}
+  ],
+  "spur": {"de": "Zur Mittagszeit soll im Feld ein Pfeifen zu hören sein, das genau wie ein Vogel klingt, aber kein Vogel ist.", "en": "At midday a whistling is said to be heard in the fields that sounds just like a bird, but is not one."},
+  "gruss": {"de": "Hihi, komm mit! Im Wald gibt es Honig und Früchte, so viel du willst!", "en": "Hehe, come along! In the woods there is honey and fruit, as much as you like!"},
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "yunwi-tsunsdi": {
+  "name": {"de": "Yunwi Tsunsdi", "en": "Yunwi Tsunsdi"},
+  "hintergrund": {"de": "Die »Kleinen Leute« der Cherokee. Sie zeigen sich nur, wem sie wollen, und können helfen oder verwirren.", "en": "The \"Little People\" of the Cherokee. They show themselves only to whom they choose, and may help or confuse."},
+  "wiki": {
+   "de": {
+    "summary": "Die Yunwi Tsunsdi sind die »Kleinen Leute« in den Überlieferungen der Cherokee. Sie sind klein, haben sehr lange Haare und leben in Wald und Bergen.",
+    "origin_and_history": "Die Geschichten gehören zur mündlichen Überlieferung der Cherokee im Südosten der USA. Sie sind Teil des Glaubens an Wesen, die neben den Menschen leben.",
+    "stories_and_traits": "Sie zeigen sich nur, wann sie wollen, und suchen aus, wem. Sie können helfen, etwa mit Heilkunst und nützlichen Hinweisen, aber auch täuschen. Wer sie zu oft stört, soll im Alltag durcheinander geraten.",
+    "today": "Man soll sie nicht stören und vorsichtig mit ihnen umgehen. Über eigene Begegnungen spricht man selten, meist erzählt man von Erlebnissen anderer.",
+    "think_about_it": "Warum spricht man vielleicht lieber über die Begegnung eines anderen als über die eigene?"
+   },
+   "en": {
+    "summary": "The Yunwi Tsunsdi are the \"Little People\" in Cherokee tradition. They are small, have very long hair and live in forests and mountains.",
+    "origin_and_history": "The stories belong to the oral tradition of the Cherokee in the southeastern United States. They are part of a belief in beings who live alongside people.",
+    "stories_and_traits": "They show themselves only when they wish and choose to whom. They may help, for instance with healing and useful hints, but can also deceive. Those who disturb them too often are said to become muddled in daily life.",
+    "today": "People should not disturb them and should be careful around them. Encounters of one's own are rarely discussed, and people usually tell of what happened to others.",
+    "think_about_it": "Why might people prefer to talk about someone else's encounter than their own?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Cherokee_mythology"],
+  "korrekturen": "Nicht belegt: \"Trommeln\" aus dem Entwurf (nicht in der gelesenen Quelle gefunden, daher weggelassen). Quelle nennt sie »Little People«, klein mit sehr langen Haaren, hilfreich oder täuschend. Cherokee-Gemeinschaftsquellen sollten noch geprüft werden.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {"frage": {"de": "Was ist an den Yunwi Tsunsdi auffällig?", "en": "What is notable about the Yunwi Tsunsdi?"}, "antworten": {"de": ["Sie sind klein und haben sehr lange Haare", "Sie sind riesig und kahl", "Sie haben Flügel"], "en": ["They are small with very long hair", "They are huge and bald", "They have wings"]}},
+   {"frage": {"de": "Was soll mit jemandem passieren, der sie zu oft stört?", "en": "What is said to happen to someone who disturbs them too often?"}, "antworten": {"de": ["Er gerät im Alltag durcheinander", "Er verliert seine Stimme", "Er wird selbst klein"], "en": ["They get muddled in daily life", "They lose their voice", "They become small themselves"]}}
+  ],
+  "spur": {"de": "Wer sich im Wald verirrt hat, erzählt manchmal, kleine Leute mit langen Haaren hätten ihm den Weg gezeigt, aber nur halb.", "en": "Someone who got lost in the woods sometimes says little people with long hair showed the way, but only halfway."},
+  "gruss": {"de": "Siyo, Wanderer. Wir haben dich gesehen, bevor du uns gesehen hast.", "en": "Siyo, traveler. We saw you before you saw us."},
+  "raetsel": null,
+  "hilfe": {"gegenstand": "brot", "bitte": {"de": "Wir haben ein Fest im Wald, aber kein Brot. Kannst du uns welches bringen?", "en": "We are holding a gathering in the woods, but have no bread. Could you bring us some?"}, "dank": {"de": "Wado, danke dir. Der Wald wird dir freundlich begegnen.", "en": "Wado, thank you. The forest will be kind to you."}},
+  "gespraech": null
+ },
+ "chickcharney": {
+  "name": {"de": "Chickcharney", "en": "Chickcharney"},
+  "hintergrund": {"de": "Dreizehiges, eulenartiges Wesen der Insel Andros (Bahamas). Es bringt Glück oder Unglück, je nach Behandlung.", "en": "Three-toed, owl-like being of Andros island (Bahamas). It brings luck or bad luck, depending on how it is treated."},
+  "wiki": {
+   "de": {
+    "summary": "Der Chickcharney ist ein Wesen aus der Volkskunde der Insel Andros auf den Bahamas. Es lebt in den Kiefernwäldern der Insel.",
+    "origin_and_history": "Man beschreibt es als eulenartig oder als gefiedertes Männchen. Eine Forscherin vermutet, dass die Sage auf eine echte, längst ausgestorbene Riesen-Schleiereule zurückgehen könnte, die einst auf den Bahamas lebte.",
+    "stories_and_traits": "Es hat rote Augen, drei Zehen an jedem Fuß, einen langen Greifschwanz und einen Kopf, der sich ganz herumdrehen lässt. Seine Nester baut es, indem es die Spitzen von Kiefern zusammenbindet. Wer es gut behandelt, hat Glück, wer es ärgert, Pech.",
+    "today": "Eine bekannte Geschichte sagt, der junge Neville Chamberlain habe auf Andros Bäume gefällt, worauf die Pflanzung scheiterte. Ob das stimmt, ist nicht belegt. Der Chickcharney ist ein bekanntes Symbol der Insel.",
+    "think_about_it": "Was könnte hinter einer Sage stecken, die ein echtes ausgestorbenes Tier beschreibt?"
+   },
+   "en": {
+    "summary": "The chickcharney is a being from the folklore of Andros island in the Bahamas. It is linked to the island's pine forests.",
+    "origin_and_history": "It is described as owl-like or as a feathered little person. One researcher suggests the legend may go back to a real, long-extinct giant barn owl that once lived in the Bahamas.",
+    "stories_and_traits": "It has red eyes, three toes on each foot, a long grasping tail and a head that can turn all the way around. It builds its nests by tying pine tops together. Those who treat it well are lucky, while those who annoy it meet bad luck.",
+    "today": "A well-known story says that the young Neville Chamberlain cut down trees on Andros, after which the plantation failed. Whether this is true is not proven. The chickcharney is a well-known symbol of the island.",
+    "think_about_it": "What might be behind a legend that describes a real extinct animal?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Chickcharney"],
+  "korrekturen": "Entwurf \"hangs from pine trees\" korrigiert: es baut Nester aus zusammengebundenen Kiefernwipfeln. Die Chamberlain-Geschichte ist eine unbelegte Anekdote. Die Eulen-Herkunft ist eine Deutung einer Forscherin, kein Beleg.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {"frage": {"de": "Wie viele Zehen hat der Chickcharney an jedem Fuß?", "en": "How many toes does the chickcharney have on each foot?"}, "antworten": {"de": ["Drei", "Zwei", "Fünf"], "en": ["Three", "Two", "Five"]}},
+   {"frage": {"de": "Wie baut er seine Nester?", "en": "How does it build its nests?"}, "antworten": {"de": ["Er bindet Kiefernwipfel zusammen", "Er gräbt sie in den Sand", "Er flicht sie aus Muscheln"], "en": ["It ties pine tops together", "It digs them in the sand", "It weaves them from shells"]}}
+  ],
+  "spur": {"de": "In den Kiefern von Andros sollen rote Augen blinken, und wer freundlich grüßt, hat danach Glück beim Fischen.", "en": "In the pines of Andros red eyes are said to blink, and whoever greets kindly has luck fishing afterwards."},
+  "gruss": {"de": "Hu-hu! Schau mich an, ich schaue dich an, und zwar von allen Seiten.", "en": "Hoo-hoo! Look at me, I am looking at you, and from every side."},
+  "raetsel": {"frage": {"de": "Ich habe ein Auge, kann aber nicht sehen. Was bin ich?", "en": "I have one eye but cannot see. What am I?"}, "antworten": {"de": ["Eine Nadel", "Eine Eule im Schlaf", "Ein Kompass"], "en": ["A needle", "An owl asleep", "A compass"]}, "geloest": {"de": "Hu-hu! Eine Nadel. Scharfsinnig!", "en": "Hoo-hoo! A needle. Sharp thinking!"}, "falsch": {"de": "Nein, nein. Denk an etwas zum Nähen.", "en": "No, no. Think of something for sewing."}},
+  "hilfe": {"gegenstand": "fisch", "bitte": {"de": "Ich habe Hunger und kann nicht fischen gehen. Hast du einen Fisch für mich?", "en": "I am hungry and cannot go fishing. Do you have a fish for me?"}, "dank": {"de": "Hu-hu! Danke. Das Glück sei mit dir.", "en": "Hoo-hoo! Thank you. May luck be with you."}},
+  "gespraech": null
+ },
+ "slender-man": {
+  "name": {"de": "Slender Man", "en": "Slender Man"},
+  "hintergrund": {"de": "Hoch gewachsene, gesichtslose Gestalt im Anzug, 2009 für einen Foto-Wettbewerb in einem Forum erfunden.", "en": "Tall, faceless figure in a suit, invented in 2009 for a photo contest on an internet forum."},
+  "wiki": {
+   "de": {
+    "summary": "Slender Man ist eine erfundene Gruselfigur aus dem Internet: sehr groß und dünn, mit blassem Gesicht ohne Züge und im schwarzen Anzug.",
+    "origin_and_history": "Eric Knudsen erfand ihn am 10. Juni 2009 unter dem Namen »Victor Surge« für einen Bildbearbeitungs-Wettbewerb im Forum Something Awful. Er fügte die Gestalt in zwei Kinderfotos ein und erfand Bildunterschriften dazu. Als Vorbilder gelten unter anderem Geschichten von Stephen King und H. P. Lovecraft.",
+    "stories_and_traits": "In Geschichten steht er oft im Wald oder an verlassenen Orten und hat lange, dünne Arme. Viele Menschen schrieben dazu neue Geschichten, Bilder und Videos, deshalb hat die Figur keinen einzigen Autor. Bekannt sind die Webserie Marble Hornets und Spiele wie Slender: The Eight Pages.",
+    "today": "Der Film von 2018 war ein Misserfolg. Nach 2014 wurde es um die Figur ruhiger, denn eine schlimme Tat machte klar, wie gefährlich es ist, Erfundenes für wahr zu halten. Slender Man ist und bleibt eine ausgedachte Geschichte.",
+    "think_about_it": "Wie erkennt man, ob eine Gruselgeschichte erfunden ist, und warum ist das wichtig?"
+   },
+   "en": {
+    "summary": "Slender Man is an invented horror figure from the internet: very tall and thin, with a pale face without features and a black suit.",
+    "origin_and_history": "Eric Knudsen invented him on 10 June 2009 under the name \"Victor Surge\" for a photo-editing contest on the forum Something Awful. He added the figure to two photos of children and made up captions for them. Stories by Stephen King and H. P. Lovecraft are among the models.",
+    "stories_and_traits": "In stories he often stands in a forest or at abandoned places and has long, thin arms. Many people wrote new stories, pictures and videos about him, so the figure has no single author. Well known are the web series Marble Hornets and games like Slender: The Eight Pages.",
+    "today": "The 2018 film was a flop. After 2014 interest in the figure faded, because a terrible crime showed how dangerous it is to take something invented for real. Slender Man is and remains an invented story.",
+    "think_about_it": "How can you tell whether a scary story is invented, and why does it matter?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Slender_Man"],
+  "korrekturen": "Entwurf bestätigt (2009, Wettbewerb). Erfinder und Datum ergänzt. Das reale Ereignis von 2014 wird nur ohne Einzelheiten erwähnt. Als Erfindung gekennzeichnet; keine Folklore.",
+  "fsk": 12,
+  "fsk_grund": "Gruselfigur und Hinweis auf eine reale Tat; Einzelheiten weggelassen.",
+  "begegnung": "duel",
+  "quiz": [
+   {"frage": {"de": "Wer erfand Slender Man und wo?", "en": "Who invented Slender Man and where?"}, "antworten": {"de": ["Eric Knudsen, in einem Forum für einen Foto-Wettbewerb", "Eine Autorin, in einem Kinderbuch", "Ein Filmstudio, für einen Kinofilm"], "en": ["Eric Knudsen, on a forum for a photo contest", "An author, in a children's book", "A film studio, for a movie"]}},
+   {"frage": {"de": "Wie heißt die bekannte Webserie über ihn?", "en": "What is the well-known web series about him called?"}, "antworten": {"de": ["Marble Hornets", "Dark Woods", "The Tall Man"], "en": ["Marble Hornets", "Dark Woods", "The Tall Man"]}}
+  ],
+  "spur": {"de": "Im Wald soll ein sehr großer, dünner Mann im Anzug stehen. Wer genau hinschaut, findet auf alten Fotos nur Bäume.", "en": "In the forest a very tall, thin man in a suit is said to stand. Whoever looks closely finds only trees in old photos."},
+  "gruss": {"de": "...", "en": "..."},
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "jersey-devil": {
+  "name": {"de": "Jersey Devil", "en": "Jersey Devil"},
+  "hintergrund": {"de": "Geflügeltes Wesen mit Hufen aus den Pine Barrens in New Jersey, angeblich das 13. Kind einer Mutter Leeds.", "en": "Winged, hoofed creature of the New Jersey Pine Barrens, said to be the 13th child of a Mother Leeds."},
+  "wiki": {
+   "de": {
+    "summary": "Der Jersey Devil (auch Leeds Devil) ist ein Fabelwesen aus den Pine Barrens, einem Kiefernwald im Süden von New Jersey.",
+    "origin_and_history": "Eine Fassung der Sage datiert auf das Jahr 1735. Eine Frau namens Leeds, Mutter von zwölf Kindern, verwünschte ihr dreizehntes Kind. Es wurde normal geboren, bekam dann Flügel, Schwanz und Krallen und flog in die Kiefernwälder davon. Wahrscheinlich hängt die Sage auch mit der echten Familie Leeds und Klatsch über sie zusammen.",
+    "stories_and_traits": "Man beschreibt ihn als geflügeltes Wesen mit Pferde- oder Ziegenkopf, Hörnern, Hufen und gegabeltem Schwanz. Er soll einen schrillen Schrei ausstoßen.",
+    "today": "Im Januar 1909 meldeten Zeitungen hunderte Sichtungen, Schulen blieben geschlossen und Jäger suchten die Wälder ab. Das gilt als Beispiel für Massenhysterie. Das Eishockeyteam New Jersey Devils ist nach ihm benannt.",
+    "think_about_it": "Warum sehen viele Menschen auf einmal dasselbe Wesen, wenn eine Zeitung darüber berichtet?"
+   },
+   "en": {
+    "summary": "The Jersey Devil (also Leeds Devil) is a legendary creature of the Pine Barrens, a pine forest in southern New Jersey.",
+    "origin_and_history": "One version of the legend is dated to 1735. A woman named Leeds, mother of twelve children, cursed her thirteenth child. It was born normally, then grew wings, a tail and claws and flew off into the pines. The legend probably also has to do with the real Leeds family and gossip about them.",
+    "stories_and_traits": "It is described as a winged creature with a horse or goat head, horns, hooves and a forked tail. It is said to give a piercing scream.",
+    "today": "In January 1909 newspapers reported hundreds of sightings, schools stayed closed and hunters searched the woods. This is seen as an example of mass hysteria. The hockey team New Jersey Devils is named after it.",
+    "think_about_it": "Why do so many people suddenly see the same creature after a newspaper reports on it?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Jersey_Devil"],
+  "korrekturen": "Entwurf bestätigt; 1735 und \"Mother Leeds\" ergänzt/eingeordnet. Ein später aufgedeckter Schwindel mit einem Känguru wird nicht erzählt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {"frage": {"de": "Wie viele Kinder hatte Mutter Leeds laut Sage mit dem Jersey Devil?", "en": "How many children did Mother Leeds have, according to the legend, counting the Jersey Devil?"}, "antworten": {"de": ["Dreizehn", "Sieben", "Zwanzig"], "en": ["Thirteen", "Seven", "Twenty"]}},
+   {"frage": {"de": "Welche Mannschaft ist nach ihm benannt?", "en": "Which team is named after it?"}, "antworten": {"de": ["Die New Jersey Devils im Eishockey", "Die Pine Barrens Rangers im Baseball", "Die Leeds Wings im Fußball"], "en": ["The New Jersey Devils in ice hockey", "The Pine Barrens Rangers in baseball", "The Leeds Wings in football"]}}
+  ],
+  "spur": {"de": "Im Kiefernwald hört man nachts manchmal einen schrillen Schrei, und die Kinder werden früh ins Haus gerufen.", "en": "In the pine forest a shrill scream is sometimes heard at night, and the children are called inside early."},
+  "gruss": {"de": "Kreeeeh! Wer wagt sich in meine Kiefern?", "en": "Skreeeee! Who dares enter my pines?"},
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "hodag": {
+  "name": {"de": "Hodag", "en": "Hodag"},
+  "hintergrund": {"de": "Gehörnter Fantasie-Räuber mit Stacheln auf dem Rücken. Ein Wisconsiner Scherzbold gab ihn als Fang aus.", "en": "Horned, spiny make-believe predator. A Wisconsin prankster presented him as a catch."},
+  "wiki": {
+   "de": {
+    "summary": "Der Hodag ist ein erfundenes »Fearsome Critter« aus den USA: ein Fleischfresser mit Stierhörnern und einer Reihe von Stacheln auf dem Rücken.",
+    "origin_and_history": "1893 berichteten Zeitungen von einem Hodag bei Rhinelander in Wisconsin. Hinter der Geschichte steckte Eugene Shepard, ein Landvermesser und Spaßvogel. 1896 behauptete er, einen lebenden Hodag gefangen zu haben, und zeigte ihn auf einer Landwirtschaftsmesse.",
+    "stories_and_traits": "Er gehört zu den Geschichten, die sich Holzfäller erzählten. Shepard gab später zu, dass alles ein Scherz war.",
+    "today": "Der Hodag ist heute das Wahrzeichen von Rhinelander. Die Stadt nennt sich »Home of the Hodag«, vor der Handelskammer steht eine Statue, und er ist Maskottchen der Schule. 1960 bekam John F. Kennedy bei einem Besuch einen kleinen Hodag geschenkt.",
+    "think_about_it": "Wie kann aus einem Schwindel ein Stolz für eine ganze Stadt werden?"
+   },
+   "en": {
+    "summary": "The hodag is an invented \"fearsome critter\" from the United States: a meat eater with bull horns and a row of spines along its back.",
+    "origin_and_history": "In 1893 newspapers reported a hodag near Rhinelander in Wisconsin. Behind the story was Eugene Shepard, a land surveyor and prankster. In 1896 he claimed to have caught a live hodag and showed it at a county fair.",
+    "stories_and_traits": "It belongs to the tales lumberjacks told each other. Shepard later admitted that it was all a joke.",
+    "today": "The hodag is now the symbol of Rhinelander. The town calls itself \"Home of the Hodag\", a statue stands outside the chamber of commerce, and it is the school mascot. In 1960 John F. Kennedy was given a small hodag during a visit.",
+    "think_about_it": "How can a hoax become the pride of a whole town?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Hodag"],
+  "korrekturen": "Entwurf \"presented in 1893 as a captured animal\" korrigiert: 1893 erste Zeitungsmeldung, die angebliche Gefangennahme war 1896. Als Schwindel gekennzeichnet.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {"frage": {"de": "Wer steckte hinter der Hodag-Geschichte?", "en": "Who was behind the hodag story?"}, "antworten": {"de": ["Eugene Shepard", "John F. Kennedy", "Ein Förster"], "en": ["Eugene Shepard", "John F. Kennedy", "A forester"]}},
+   {"frage": {"de": "Was ist der Hodag heute für die Stadt Rhinelander?", "en": "What is the hodag today for the town of Rhinelander?"}, "antworten": {"de": ["Ihr Wahrzeichen und Maskottchen", "Ein verbotenes Jagdtier", "Ein Name für einen Fluss"], "en": ["Its symbol and mascot", "A protected game animal", "The name of a river"]}}
+  ],
+  "spur": {"de": "Holzfäller erzählen von einem Tier mit Hörnern und Stacheln, doch ein Foto davon hat noch keiner gezeigt.", "en": "Lumberjacks tell of an animal with horns and spines, but nobody has ever shown a photo."},
+  "gruss": {"de": "Grrrr! Ich bin der Hodag, das schrecklichste Tier im Wald, haha!", "en": "Grrr! I am the hodag, the most terrible animal in the woods, ha ha!"},
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "faun": {
+  "name": {"de": "Faun", "en": "Faun"},
+  "hintergrund": {"de": "Waldgeist der römischen Sagen: oben Mensch, unten Ziege. Er ist ein Gefährte der Hirten und ihrer Herden.", "en": "Woodland spirit of Roman myth: human above, goat below. A companion of shepherds and their herds."},
+  "wiki": {
+   "de": {
+    "summary": "Ein Faun ist ein Wesen aus den römischen Sagen, halb Mensch und halb Ziege. Er gehört zu Wald, Feld und Herden.",
+    "origin_and_history": "Der Name hängt mit Faunus zusammen, einem alten italischen Gott der Wälder, Felder und Herden. Faunus wurde später mit dem griechischen Pan gleichgesetzt. Frühe Fauni waren Geister des Landlebens und zeigten sich als nackte Männer.",
+    "stories_and_traits": "Später wurden die Faune den griechischen Satyrn nachgebildet. Die Faune galten eher als tollpatschig, die Satyrn als schlau. In der Renaissance bekam der Faun Hörner, Beine und Schwanz einer Ziege, aber Kopf und Oberkörper eines Menschen. Faune standen für Frieden und Fruchtbarkeit.",
+    "today": "Ein berühmter Faun ist Herr Tumnus in »Der König von Narnia«. Auch im Film »Pans Labyrinth« und in Musik und Gedichten kommen Faune vor.",
+    "think_about_it": "Vergleiche Faun und Satyr. Was ist ähnlich, was ist anders?"
+   },
+   "en": {
+    "summary": "A faun is a being from Roman myth, half human and half goat. He belongs to the woods, fields and herds.",
+    "origin_and_history": "The name is connected with Faunus, an old Italian god of forests, fields and herds, who was later identified with the Greek Pan. Early fauns were spirits of country life and were shown as naked men.",
+    "stories_and_traits": "Later, fauns were modeled on the Greek satyrs. Fauns were seen as rather foolish, satyrs as sly. In the Renaissance the faun got the horns, legs and tail of a goat but the head and upper body of a human. Fauns stood for peace and fertility.",
+    "today": "A famous faun is Mr. Tumnus in The Lion, the Witch and the Wardrobe. Fauns also appear in the film Pan's Labyrinth and in music and poems.",
+    "think_about_it": "Compare faun and satyr. What is similar and what is different?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Faun"],
+  "korrekturen": "Entwurf \"Roman counterparts to satyrs\" präzisiert: frühe Faune waren Landgeister, erst später den Satyrn nachgebildet. Britannica-Seite wurde nicht selbst gelesen und daher nicht als Quelle übernommen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {"frage": {"de": "Mit welchem griechischen Gott wurde Faunus später gleichgesetzt?", "en": "With which Greek god was Faunus later identified?"}, "antworten": {"de": ["Pan", "Apollon", "Hermes"], "en": ["Pan", "Apollo", "Hermes"]}},
+   {"frage": {"de": "Wie heißt ein berühmter Faun aus »Der König von Narnia«?", "en": "What is a famous faun from The Chronicles of Narnia called?"}, "antworten": {"de": ["Herr Tumnus", "Herr Biber", "Herr Aslan"], "en": ["Mr. Tumnus", "Mr. Beaver", "Mr. Aslan"]}}
+  ],
+  "spur": {"de": "Auf der Waldwiese hört man an Sommerabenden eine Flöte, und die Ziegen tanzen im Kreis.", "en": "On summer evenings a flute is heard in the forest meadow, and the goats dance in a circle."},
+  "gruss": {"de": "Willkommen, Wanderer! Setz dich, die Flöte ist gestimmt, und ich habe ein Rätsel für dich.", "en": "Welcome, wanderer! Sit down, the flute is tuned, and I have a riddle for you."},
+  "raetsel": {"frage": {"de": "Ich habe einen Mund, der nie spricht, und ein Bett, in dem ich nie schlafe. Was bin ich?", "en": "I have a mouth that never speaks and a bed in which I never sleep. What am I?"}, "antworten": {"de": ["Ein Fluss", "Ein Berg", "Eine Flöte"], "en": ["A river", "A mountain", "A flute"]}, "geloest": {"de": "Ein Fluss, wunderbar! Spiel mir ein Lied, wenn du mich wiedersiehst.", "en": "A river, wonderful! Play me a song when you see me again."}, "falsch": {"de": "Nicht ganz. Denk ans Wasser, das ins Tal fließt.", "en": "Not quite. Think of the water flowing into the valley."}},
+  "hilfe": null,
+  "gespraech": null
+ },
+ "tree-ent": {
+  "name": {"de": "Ent", "en": "Ent"},
+  "hintergrund": {"de": "Baumriesen aus Tolkiens Mittelerde, langsam und weise. Hirten der Bäume und Verbündete der freien Völker.", "en": "Tree giants from Tolkien's Middle-earth, slow and wise. Shepherds of the trees and allies of the free peoples."},
+  "wiki": {
+   "de": {
+    "summary": "Ents sind baumähnliche Riesen aus J. R. R. Tolkiens Mittelerde. Sie sind die Hirten der Wälder.",
+    "origin_and_history": "Das Wort stammt aus dem Altenglischen (ent oder eoten) und bedeutet »Riese«. Tolkien kannte die Wendung »orðanc enta geweorc«, »kluges Werk von Riesen«, aus alten englischen Texten. Die laufenden Bäume sind aber seine eigene Erfindung.",
+    "stories_and_traits": "Der älteste Ent ist Baumbart aus dem Fangornwald. Als Saruman Bäume fällen lässt, marschieren die Ents nach Isengard, reißen die Mauern ein und halten Saruman im Turm Orthanc fest. Die Entfrauen sind verschwunden, es gibt keine jungen Ents mehr.",
+    "today": "Viele sehen in den Ents ein Bild für den Schutz der Wälder. Im Spiel Dungeons & Dragons heißen ähnliche Wesen seit 1975 »Treants«, weil man den Namen »Ent« nicht benutzen durfte. Tolkiens Ents kommen in den Peter-Jackson-Filmen und in der Serie »Die Ringe der Macht« vor.",
+    "think_about_it": "Was würde ein sehr alter Baum wohl über unsere Zeit sagen?"
+   },
+   "en": {
+    "summary": "Ents are tree-like giants from J. R. R. Tolkien's Middle-earth. They are the shepherds of the forests.",
+    "origin_and_history": "The word comes from Old English (ent or eoten) and means \"giant\". Tolkien knew the phrase \"orðanc enta geweorc\", \"cunning work of giants\", from old English texts. The walking trees, however, are his own invention.",
+    "stories_and_traits": "The oldest Ent is Treebeard of Fangorn Forest. When Saruman has trees cut down, the Ents march on Isengard, tear down its walls and trap Saruman in the tower of Orthanc. The Entwives have vanished, and there are no young Ents.",
+    "today": "Many see the Ents as a symbol of protecting forests. In Dungeons & Dragons similar creatures have been called \"treants\" since 1975, because the name \"Ent\" could not be used. Tolkien's Ents appear in the Peter Jackson films and in the series The Rings of Power.",
+    "think_about_it": "What might a very old tree say about our time?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Ent"],
+  "korrekturen": "Entwurf bestätigt. Warcraft-Quelle (warcraft.wiki.gg) nicht selbst gelesen, die Angabe zu Warcraft-Treants entfällt; stattdessen belegt: D&D benannte Ents 1975 in Treants um. Literarische Figur, keine alte Volkskunde.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {"frage": {"de": "Wie heißt der älteste Ent?", "en": "What is the oldest Ent called?"}, "antworten": {"de": ["Baumbart", "Eichenschild", "Wurzelherz"], "en": ["Treebeard", "Oakenshield", "Rootheart"]}},
+   {"frage": {"de": "Was bedeutet das altenglische Wort »ent«?", "en": "What does the Old English word \"ent\" mean?"}, "antworten": {"de": ["Riese", "Baum", "Hirte"], "en": ["Giant", "Tree", "Shepherd"]}}
+  ],
+  "spur": {"de": "Ein Holzfäller schwört, dass einer der Bäume am Waldrand gestern noch woanders stand.", "en": "A woodcutter swears that one of the trees at the edge of the forest stood somewhere else yesterday."},
+  "gruss": {"de": "Hrum, hrom. Ich bin nicht eilig. Sag, was du willst, aber sag es langsam.", "en": "Hroom, hrum. I am not hasty. Say what you want, but say it slowly."},
+  "raetsel": null,
+  "hilfe": {"gegenstand": "blume", "bitte": {"de": "Die Entfrauen pflegten einst Gärten. Magst du eine Blume bei mir pflanzen, zur Erinnerung?", "en": "The Entwives once tended gardens. Would you plant a flower here with me, in memory?"}, "dank": {"de": "Hrum. Das war gut. Blumen wachsen langsam, aber sie wachsen.", "en": "Hroom. That was good. Flowers grow slowly, but they grow."}},
+  "gespraech": null
+ }
+}

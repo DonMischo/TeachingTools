@@ -1,0 +1,830 @@
+[
+ {
+  "id": "leanan-s-dhe",
+  "eintrag": {
+   "name": "Leanan Sídhe",
+   "native": null,
+   "culture": null,
+   "category": "fairy",
+   "region_group": "Europe",
+   "region": "british_isles",
+   "description": "Fairy muse who grants artistic genius at the cost of the artist's life.",
+   "stands_for": "The price of inspiration.",
+   "interpretations": [
+    "Romantic-era writers read her as the cost of genius and burnout."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "leanan-s-dhe",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 1,
+    "elu": 6,
+    "ali": -1,
+    "int": 6,
+    "soc": 6
+   },
+   "map": {
+    "region": "mythic_forest",
+    "area": "fairy_mounds"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Fairy muse who grants artistic genius at the cost of the artist's life.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "hulduf-lk",
+  "eintrag": {
+   "name": "Huldufólk",
+   "native": null,
+   "culture": null,
+   "category": "hidden folk",
+   "region_group": "Europe",
+   "region": "scandinavia_iceland",
+   "description": "Iceland's 'hidden people', still taken seriously in road planning.",
+   "stands_for": "Coexistence with the landscape.",
+   "interpretations": [
+    "Road projects have been paused or rerouted over elf rocks.",
+    "Surveys show many Icelanders are unwilling to rule them out."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "hulduf-lk",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 9,
+    "ali": 1,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "mythic_forest",
+    "area": "fairy_mounds"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Iceland's 'hidden people', still taken seriously in road planning.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "korrigan",
+  "eintrag": {
+   "name": "Korrigan",
+   "native": null,
+   "culture": null,
+   "category": "fairy",
+   "region_group": "Europe",
+   "region": "france_low_countries",
+   "description": "Breton dwarf-fairies who dance at night and steal children.",
+   "stands_for": "Pagan memory and the haunted landscape.",
+   "interpretations": [
+    "Associated with dolmens and standing stones.",
+    "Some suggest they preserve memories of earlier peoples, a speculative idea."
+   ],
+   "sources": [],
+   "research_note": "'Memory of earlier peoples' idea is speculative."
+  },
+  "spiel": {
+   "creature_sim_id": "korrigan",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 6,
+    "ali": -1,
+    "int": 5,
+    "soc": 4,
+    "ali_range": [
+     -3,
+     1
+    ]
+   },
+   "map": {
+    "region": "mythic_forest",
+    "area": "fairy_mounds"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Breton dwarf-fairies who dance at night and steal children.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "tylwyth-teg",
+  "eintrag": {
+   "name": "Tylwyth Teg",
+   "native": null,
+   "culture": "Wales",
+   "category": "fairy folk",
+   "region_group": "Europe",
+   "region": "wales_cornwall_man_shetland",
+   "description": "'Fair Family' who dance in fairy rings and lure people away.",
+   "stands_for": "The pull of the otherworld.",
+   "interpretations": [
+    "Warn against dancing off into the night; iron and respect protect people."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "tylwyth-teg",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 2,
+    "elu": 7,
+    "ali": 0,
+    "int": 6,
+    "soc": 4,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "mythic_forest",
+    "area": "fairy_mounds"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "'Fair Family' who dance in fairy rings and lure people away.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "trows",
+  "eintrag": {
+   "name": "Trows",
+   "native": null,
+   "culture": "Shetland and Orkney",
+   "category": "troll-like folk",
+   "region_group": "Europe",
+   "region": "wales_cornwall_man_shetland",
+   "description": "Night-roving, troll-like beings who live in mounds and steal people or goods.",
+   "stands_for": "Dangers of the dark.",
+   "interpretations": [
+    "Show Norse influence on island folklore."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "trows",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 4,
+    "elu": 6,
+    "ali": -2,
+    "int": 5,
+    "soc": 2
+   },
+   "map": {
+    "region": "mythic_forest",
+    "area": "fairy_mounds"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Night-roving, troll-like beings who live in mounds and steal people or goods.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "nymph",
+  "eintrag": {
+   "name": "Nymphs (Naiads, Dryads, Oreads)",
+   "native": null,
+   "culture": "Greek",
+   "category": "nature spirits",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Female spirits of waters, trees and mountains.",
+   "stands_for": "The life of natural places.",
+   "interpretations": [
+    "A dryad's life is tied to her tree, which makes felling trees an act with moral weight."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "nymph",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 6,
+    "ali": 2,
+    "int": 5,
+    "soc": 5
+   },
+   "map": {
+    "region": "mythic_forest",
+    "area": "sacred_groves"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Minor female divinities of places; naiads, oreads, nereids and others.",
+   "wiki": {
+    "summary": "Nymphs are minor goddesses of Greek mythology who belong to places in nature.",
+    "origin_and_history": "The Greeks named them by their homes: naiads in springs and rivers, oreads in mountains, dryads in trees and nereids in the sea.",
+    "stories_and_traits": "They live very long but are not immortal, and are mostly friendly to people.",
+    "today": "Their names live on in science and art; 'nymph' is also the word for some young insects.",
+    "think_about_it": "What would you call a nymph of a modern place, such as a city park?",
+    "sources": [
+     "https://www.britannica.com/topic/nymph-Greek-mythology"
+    ]
+   },
+   "cat": "nature_spirit"
+  }
+ },
+ {
+  "id": "norns",
+  "eintrag": {
+   "name": "Norns",
+   "native": null,
+   "culture": "Norse",
+   "category": "fate women",
+   "region_group": "Europe",
+   "region": "norse",
+   "description": "Three women who tend the world tree and decide fates.",
+   "stands_for": "Fate and time.",
+   "interpretations": [
+    "Paralleled by the Greek Moirai and other fate triads."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "norns",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 2,
+   "stats": {
+    "mag": 9,
+    "phy": 1,
+    "elu": 6,
+    "ali": 0,
+    "int": 9,
+    "soc": 2
+   },
+   "map": {
+    "region": "mythic_forest",
+    "area": "sacred_groves"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Three women who tend the world tree and decide fates.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "lfar",
+  "eintrag": {
+   "name": "Álfar",
+   "native": null,
+   "culture": "Norse",
+   "category": "elves",
+   "region_group": "Europe",
+   "region": "norse",
+   "description": "Light-elves and dark-elves, shining beings linked with the gods and with fertility.",
+   "stands_for": "Blessing and the unseen.",
+   "interpretations": [
+    "Their medieval role differs from modern fantasy elves."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "lfar",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 6,
+    "ali": 3,
+    "int": 7,
+    "soc": 4
+   },
+   "map": {
+    "region": "mythic_forest",
+    "area": "fairy_mounds"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Light-elves and dark-elves, shining beings linked with the gods and with fertility.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "ratatoskr",
+  "eintrag": {
+   "name": "Ratatoskr",
+   "native": null,
+   "culture": "Norse",
+   "category": "squirrel",
+   "region_group": "Europe",
+   "region": "norse",
+   "description": "Squirrel that runs up and down Yggdrasil carrying messages and insults between the eagle and Níðhöggr.",
+   "stands_for": "Gossip and conflict.",
+   "interpretations": [
+    "A rare comic figure in the cosmic scheme."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "ratatoskr",
+   "class": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 2,
+    "phy": 1,
+    "elu": 8,
+    "ali": -2,
+    "int": 7,
+    "soc": 5
+   },
+   "map": {
+    "region": "mythic_forest",
+    "area": "sacred_groves"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Squirrel that runs up and down the world tree carrying insults between the eagle and the dragon.",
+   "wiki": {
+    "summary": "Ratatoskr is a squirrel in Norse myth that runs up and down the world tree, Yggdrasil.",
+    "origin_and_history": "The Poetic Edda mentions him in a few lines. His name is often explained as \"drill tooth\" or \"bore tooth\".",
+    "stories_and_traits": "He carries spiteful messages between the eagle at the top of the tree and the dragon Níðhöggr at its roots, and so stirs up the quarrel. Where the Edda does not say more, we do not know if he is a mischief-maker or simply a messenger.",
+    "today": "He is a cheerful trickster in comics and games, and sometimes a mascot for gossip.",
+    "think_about_it": "Ratatoskr never fights, but his words keep a feud alive. Can words be as powerful as monsters?",
+    "sources": []
+   },
+   "cat": "beast"
+  }
+ },
+ {
+  "id": "aos-s",
+  "eintrag": {
+   "name": "Aos Sí",
+   "native": null,
+   "culture": "Irish and Scottish",
+   "category": "fairy folk",
+   "region_group": "Europe",
+   "region": "celtic_british",
+   "description": "People of the mounds, the fairies of Irish tradition, powerful and to be respected.",
+   "stands_for": "The otherworld beside our own.",
+   "interpretations": [
+    "Often connected to old burial mounds; fairy forts were traditionally left undisturbed."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "aos-s",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 4,
+    "elu": 7,
+    "ali": 0,
+    "int": 8,
+    "soc": 3,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "mythic_forest",
+    "area": "fairy_mounds"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "People of the mounds, the fairies of Irish tradition, powerful and to be respected.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "elf",
+  "eintrag": {
+   "name": "Elf",
+   "native": null,
+   "culture": "Germanic",
+   "category": "fairy folk",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Shining, powerful beings in Old English and Norse sources, later shrunk into small woodland sprites.",
+   "stands_for": "Unseen forces affecting health and luck.",
+   "interpretations": [
+    "Old English charms treat 'elf-shot' as a cause of illness."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "elf",
+   "class": "wild",
+   "stars": 3,
+   "stats": {
+    "mag": 6,
+    "phy": 5,
+    "elu": 7,
+    "ali": 2,
+    "ali_range": [
+     -2,
+     4
+    ],
+    "int": 8,
+    "soc": 3
+   },
+   "map": {
+    "region": "mythic_forest",
+    "area": "fairy_mounds"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Alfar were semi-divine beings; folklore elves could bring illness; tall noble elves are modern.",
+   "wiki": {
+    "summary": "Elves are human-like magical beings of Germanic and especially Norse tradition.",
+    "origin_and_history": "They appear in the Norse Eddas. The name probably comes from an old root meaning 'white'.",
+    "stories_and_traits": "Medieval elves were powerful and beautiful and could help or harm. In England they were blamed for sudden pains. Later folklore saw them living unseen near people.",
+    "today": "Shakespeare's time made elves small and playful. Tolkien made them tall and wise again, and pointed ears became common in later fantasy.",
+    "think_about_it": "Which kind of elf do you picture first, and where did you meet it?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Elf"
+    ]
+   },
+   "cat": "fae"
+  }
+ },
+ {
+  "id": "fairy",
+  "eintrag": {
+   "name": "Fairy",
+   "native": null,
+   "culture": "European",
+   "category": "fairy folk",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "General term for supernatural beings living in a parallel world, often dangerous to cross.",
+   "stands_for": "The hidden world and its rules.",
+   "interpretations": [
+    "Folklorists see fairy belief as a way to talk about the dead, the land and missing people."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "fairy",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 1,
+    "elu": 8,
+    "ali": 1,
+    "ali_range": [
+     -3,
+     4
+    ],
+    "int": 6,
+    "soc": 5
+   },
+   "map": {
+    "region": "mythic_forest",
+    "area": "fairy_mounds"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Once a powerful, risky hidden people; tiny winged forms are mostly later literature and art.",
+   "wiki": {
+    "summary": "Fairies are magical, mostly human-like beings found in the folklore of many parts of Europe.",
+    "origin_and_history": "The word comes through Old French from the Latin fata, 'the Fates'. There is no single origin: people explained fairies as nature spirits, old gods, spirits of the dead or fallen angels.",
+    "stories_and_traits": "They were often politely called the 'good folk', because offending them was risky. Iron, bells or a coat turned inside out were said to protect you. Scottish tradition speaks of a kinder Seelie Court and a harsher Unseelie Court.",
+    "today": "Victorian painters and stories such as Peter Pan helped make the small winged fairy familiar.",
+    "think_about_it": "Why might people give a feared being a friendly nickname?",
+    "sources": [
+     "https://www.wikiwand.com/en/Fairies"
+    ]
+   },
+   "cat": "fae"
+  }
+ },
+ {
+  "id": "peri",
+  "eintrag": {
+   "name": "Peri",
+   "native": null,
+   "culture": "پری (Persia)",
+   "category": "fairy",
+   "region_group": "Middle East",
+   "region": "persia_and_arab_world",
+   "description": "Winged, beautiful beings of Persian lore, originally feared and later seen as gentle.",
+   "stands_for": "Grace and the change in a reputation.",
+   "interpretations": [
+    "Shows how a feared spirit became a symbol of beauty in later poetry and in European Romantic literature."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "peri",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 2,
+    "elu": 8,
+    "ali": 3,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "mythic_forest",
+    "area": "fairy_mounds"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Winged, beautiful beings of Persian lore, originally feared and later seen as gentle.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "yaksha",
+  "eintrag": {
+   "name": "Yaksha / Yakshi",
+   "native": "यक्ष / यक्षी",
+   "culture": null,
+   "category": "nature spirit",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "Spirits of trees, water and treasure; Kubera is their king. In Kerala, the Yakshi is a beautiful ghost who lures men and drinks their blood.",
+   "stands_for": "Nature's abundance and its ambiguous power.",
+   "interpretations": [
+    "Early sculpture at Buddhist and Jain sites shows yakshis as fertility figures.",
+    "The Kerala Yakshi is often a wronged or unfulfilled woman, reflecting fears about female sexuality and revenge."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "yaksha",
+   "class": "wild",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 6,
+    "elu": 6,
+    "ali": 2,
+    "ali_range": [
+     -2,
+     4
+    ],
+    "int": 7,
+    "soc": 4
+   },
+   "map": {
+    "region": "mythic_forest",
+    "area": "sacred_groves"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Guardians of wealth under Kubera; mostly benign, sometimes fierce.",
+   "wiki": {
+    "summary": "Yakshas are nature spirits of Indian tradition who guard hidden treasures.",
+    "origin_and_history": "They are found in Hindu, Buddhist and Jain traditions. Their statues are among the oldest images of divine beings in India.",
+    "stories_and_traits": "Usually kind but sometimes fierce, they can change shape. Their chief is Kubera, lord of wealth.",
+    "today": "Yaksha figures can be seen at temples and in museums.",
+    "think_about_it": "What treasure in nature deserves a guardian?",
+    "sources": [
+     "https://www.britannica.com/topic/yaksha"
+    ]
+   },
+   "cat": "nature_spirit"
+  }
+ },
+ {
+  "id": "aziza",
+  "eintrag": {
+   "name": "Aziza",
+   "native": null,
+   "culture": "Fon (Benin)",
+   "category": "forest spirit",
+   "region_group": "Africa",
+   "region": "west_africa",
+   "description": "Small forest beings who live in trees and anthills and give hunters their magic, charms and knowledge.",
+   "stands_for": "Reciprocity with the wild.",
+   "interpretations": [
+    "Hunters' success is attributed to the favor of the forest, with offerings expected in return."
+   ],
+   "sources": [],
+   "research_note": "Check Fon sources."
+  },
+  "spiel": {
+   "creature_sim_id": "aziza",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 1,
+    "elu": 8,
+    "ali": 4,
+    "int": 7,
+    "soc": 5
+   },
+   "map": {
+    "region": "mythic_forest",
+    "area": "sacred_groves"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Helpful little forest folk said to give hunters knowledge and magic.",
+   "wiki": {
+    "summary": "The aziza are small, helpful forest beings from the folklore of Dahomey, today's Benin in West Africa.",
+    "origin_and_history": "They come from the mythology of Dahomey. Related traditions differ: in some, Aziza is a single divine being, and the Urhobo people of Nigeria know a god of that name.",
+    "stories_and_traits": "They are little people of the forest who live in anthills and silk-cotton trees. They give hunters good magic and are said to have passed on knowledge to people, including how to use fire.",
+    "today": "Aziza are sometimes shown with wings. The source for this was written down after contact with Europeans, so it is unclear whether European fairy ideas influenced it. An orchid group, Aziza, is named after them.",
+    "think_about_it": "Why might hunters tell of a forest that teaches those who respect it?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Aziza_(mythology)"
+    ]
+   },
+   "cat": "fae"
+  }
+ },
+ {
+  "id": "kachima",
+  "eintrag": {
+   "name": "Kachima",
+   "native": null,
+   "culture": "Source not yet identified",
+   "category": "shapeshifter",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Cunning, elusive shape-shifter that appears as a menacing hybrid animal.",
+   "stands_for": "Unclear.",
+   "interpretations": [
+    "The author says it has real sources; they still have to be added."
+   ],
+   "sources": [],
+   "research_note": "Author says real sources exist; to be added."
+  },
+  "spiel": {
+   "creature_sim_id": "kachima",
+   "class": "folk",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 6,
+    "elu": 7,
+    "ali": -2,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "mythic_forest",
+    "area": "sacred_groves"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Cunning, elusive shape-shifter that appears as a menacing hybrid animal.",
+   "wiki": {
+    "summary": "Kachima is a mysterious shape-shifter.",
+    "origin_and_history": "The traditional source of this creature still has to be added.",
+    "stories_and_traits": "It appears as a menacing hybrid animal, elusive, powerful, cunning and a trickster.",
+    "today": "",
+    "think_about_it": "",
+    "sources": []
+   },
+   "cat": "shapeshifter"
+  }
+ },
+ {
+  "id": "nature-spirit",
+  "eintrag": {
+   "name": "Nature spirit",
+   "native": null,
+   "culture": "Worldwide animist ideas",
+   "category": "spirit",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Generic template for guardians of a place.",
+   "stands_for": "The living quality of a place.",
+   "interpretations": [
+    "A general kind, not one creature: spirits of springs, trees and mountains appear in many cultures."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Anima_locus"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "nature-spirit",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 3,
+    "elu": 8,
+    "ali": 2,
+    "ali_range": [
+     -2,
+     4
+    ],
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "mythic_forest",
+    "area": "fairy_mounds"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Generic template for guardians of a place.",
+   "wiki": {
+    "summary": "A nature spirit is a being believed to live in and protect a place such as a spring, tree or mountain.",
+    "origin_and_history": "Ideas like this exist in many cultures. Latin speaks of the spirit of a place.",
+    "stories_and_traits": "This entry is a general type, not one particular legend. Such spirits give a place its character and may expect respect.",
+    "today": "Japanese Shinto honours spirits in nature, and fantasy often has forest guardians.",
+    "think_about_it": "Which place near you would deserve a guardian, and what would it protect?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Anima_locus"
+    ]
+   },
+   "cat": "nature_spirit"
+  }
+ },
+ {
+  "id": "rabbit-bear",
+  "eintrag": {
+   "name": "Rabbit-Bear",
+   "native": null,
+   "culture": "Invented",
+   "category": "invented creature",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Made-up small, agile and unaging fairytale creature.",
+   "stands_for": "A cuddly made-up mix of two animals.",
+   "interpretations": [
+    "Invented for this project."
+   ],
+   "sources": [],
+   "research_note": "Invented entry from the author's own list."
+  },
+  "spiel": {
+   "creature_sim_id": "rabbit-bear",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 8,
+    "ali": 3,
+    "int": 4,
+    "soc": 4
+   },
+   "map": {
+    "region": "mythic_forest",
+    "area": "sacred_groves"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Made-up small, agile and unaging fairytale creature.",
+   "wiki": {
+    "summary": "Rabbit-Bear is an invented fairytale creature, small, stocky and cute.",
+    "origin_and_history": "This is a made-up creature, not part of any known myth or folklore.",
+    "stories_and_traits": "It is small and stocky, elusive, cute, agile, timeless and unaging.",
+    "today": "",
+    "think_about_it": "",
+    "sources": []
+   },
+   "cat": "fae"
+  }
+ }
+]

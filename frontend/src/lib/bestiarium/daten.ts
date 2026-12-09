@@ -58,7 +58,7 @@ const NACH_ID = new Map(KARTEN.map(k => [k.id, k]));
 export const karteMit = (id: string) => NACH_ID.get(id);
 
 /** Regionen, die schon begehbar sind (Karte + geprüfte Texte). */
-export const SPIELBARE_REGIONEN = ["village"] as const;
+export const SPIELBARE_REGIONEN = ["village", "forest"] as const;
 
 export const t = (x: Text | undefined, s: Sprache) => (x ? x[s] ?? x.en ?? x.de ?? "" : "");
 export const liste = <T,>(x: { de?: T[]; en?: T[] } | undefined, s: Sprache): T[] => (x ? x[s] ?? x.en ?? x.de ?? [] : []);
@@ -67,6 +67,7 @@ export const liste = <T,>(x: { de?: T[]; en?: T[] } | undefined, s: Sprache): T[
 export async function texteLaden(region: string): Promise<Record<string, WesenText>> {
   switch (region) {
     case "village": return (await import("./texte/village.json")).default as unknown as Record<string, WesenText>;
+    case "forest": return (await import("./texte/forest.json")).default as unknown as Record<string, WesenText>;
     default: return {};
   }
 }

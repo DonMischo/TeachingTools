@@ -1,0 +1,494 @@
+[
+ {
+  "id": "schrat-waldschrat",
+  "eintrag": {
+   "name": "Schrat / Waldschrat",
+   "native": null,
+   "culture": null,
+   "category": "forest spirit",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Hairy forest goblin, mischievous or sometimes malevolent.",
+   "stands_for": "The untamed forest.",
+   "interpretations": [
+    "An old hairy wood-spirit whose name also came to mean 'imp'.",
+    "In some regions he is tied to nightmares, blurring with the Alp."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "schrat-waldschrat",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 5,
+    "elu": 6,
+    "ali": -1,
+    "int": 3,
+    "soc": 1,
+    "ali_range": [
+     -3,
+     1
+    ]
+   },
+   "map": {
+    "region": "dark_forest",
+    "area": "deep"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Hairy forest goblin, mischievous or sometimes malevolent.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "skogsr",
+  "eintrag": {
+   "name": "Skogsrå",
+   "native": null,
+   "culture": null,
+   "category": "forest spirit",
+   "region_group": "Europe",
+   "region": "scandinavia_iceland",
+   "description": "Forest spirit with a hollow back who lures hunters.",
+   "stands_for": "The danger and temptation of the forest.",
+   "interpretations": [
+    "Offers hunting luck and wealth in return for love, a hunter's bargain."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "skogsr",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 7,
+    "ali": -2,
+    "int": 6,
+    "soc": 4,
+    "ali_range": [
+     -4,
+     0
+    ]
+   },
+   "map": {
+    "region": "dark_forest",
+    "area": "deep"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Forest spirit with a hollow back who lures hunters.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "muma-p-durii",
+  "eintrag": {
+   "name": "Muma Pădurii",
+   "native": null,
+   "culture": null,
+   "category": "hag",
+   "region_group": "Europe",
+   "region": "hungary_romania",
+   "description": "'Mother of the Forest', a hag who preys on lost children.",
+   "stands_for": "The forest's danger for children.",
+   "interpretations": [
+    "Related to Baba Yaga-type forest hags."
+   ],
+   "sources": [],
+   "research_note": "Thin details; verify."
+  },
+  "spiel": {
+   "creature_sim_id": "muma-p-durii",
+   "class": "folk",
+   "cat": "caster",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 4,
+    "elu": 6,
+    "ali": -4,
+    "int": 6,
+    "soc": 1
+   },
+   "map": {
+    "region": "dark_forest",
+    "area": "deep"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "'Mother of the Forest', a hag who preys on lost children.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "erlking",
+  "eintrag": {
+   "name": "Erlkönig",
+   "native": null,
+   "culture": "German",
+   "category": "forest spirit",
+   "region_group": "Europe",
+   "region": "germanic_alpine_more",
+   "description": "Forest king who lures a child to death, from Goethe's poem.",
+   "stands_for": "Illness and death in the night.",
+   "interpretations": [
+    "A literary creation partly based on a Danish ballad; possibly a mistranslation of 'elf king'."
+   ],
+   "sources": [],
+   "research_note": "'Elf king' mistranslation theory should be verified."
+  },
+  "spiel": {
+   "creature_sim_id": "erlking",
+   "class": "wild",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 5,
+    "elu": 8,
+    "ali": -3,
+    "int": 7,
+    "soc": 5
+   },
+   "map": {
+    "region": "dark_forest",
+    "area": "mist"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "fsk_reason": "a child dies",
+   "background": "Elf king who lures a child to death.",
+   "wiki": {
+    "summary": "The Erlking is a sinister elf king of the woods who lures children.",
+    "origin_and_history": "The German name Erlkönig means 'alder king'. It probably arose when Herder translated the Danish word for 'elf king' in 1778.",
+    "stories_and_traits": "Goethe's poem of 1782 tells of a father riding through the night while his child sees and hears the Erlking, who the father cannot perceive. It ends sadly.",
+    "today": "Franz Schubert's song setting is very famous and often studied in music lessons.",
+    "think_about_it": "Listen to Schubert's song: how does the music show who is speaking?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Erlking"
+    ]
+   },
+   "cat": "fae"
+  }
+ },
+ {
+  "id": "goblin",
+  "eintrag": {
+   "name": "Goblin",
+   "native": null,
+   "culture": "European",
+   "category": "malicious spirit",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Small, spiteful household or underground spirit.",
+   "stands_for": "Household and mine mischief.",
+   "interpretations": [
+    "Medieval use implies a troublesome spirit; modern fantasy turned it into a stock monster race."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "goblin",
+   "class": "wild",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 3,
+    "elu": 6,
+    "ali": -3,
+    "int": 4,
+    "soc": 5
+   },
+   "map": {
+    "region": "dark_forest",
+    "area": "deep"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Mischievous to malicious small beings.",
+   "wiki": {
+    "summary": "A goblin is a small, often ugly and mischievous being of European folklore.",
+    "origin_and_history": "The word comes from Old French gobelin. Its further origin is uncertain; it may be related to the German Kobold.",
+    "stories_and_traits": "Goblins live underground or in houses. Their behaviour ranges from pranks to real menace, and some can change shape.",
+    "today": "They appear in The Hobbit, in Harry Potter as bankers, and as foes in many games.",
+    "think_about_it": "Does a goblin have to be the villain? Invent one who is not.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Goblin"
+    ]
+   },
+   "cat": "fae"
+  }
+ },
+ {
+  "id": "wisp",
+  "eintrag": {
+   "name": "Will-o'-the-wisp",
+   "native": null,
+   "culture": "European",
+   "category": "ghost light",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Floating light over marshes that leads travelers astray.",
+   "stands_for": "False guidance.",
+   "interpretations": [
+    "Often explained as marsh gas; known by many local names such as Jack-o'-lantern."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "wisp",
+   "class": "wild",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 0,
+    "elu": 8,
+    "ali": 1,
+    "int": 3,
+    "soc": 4
+   },
+   "map": {
+    "region": "dark_forest",
+    "area": "mist"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Small friendly or neutral spirit light.",
+   "wiki": {
+    "summary": "A wisp is a small spirit of light in modern fantasy.",
+    "origin_and_history": "It is a friendlier descendant of the will-o'-the-wisp.",
+    "stories_and_traits": "In this sim it is a tiny floating light, friendly or neutral.",
+    "today": "Glowing guide spirits are common in games and animated films.",
+    "think_about_it": "Would you follow a friendly light? What would you check first?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Will-o%27-the-wisp"
+    ]
+   },
+   "cat": "elemental"
+  }
+ },
+ {
+  "id": "jor-gumo",
+  "eintrag": {
+   "name": "Jorōgumo",
+   "native": null,
+   "culture": null,
+   "category": "spider yokai",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Spider that becomes a beautiful woman to lure and devour men.",
+   "stands_for": "Seduction as predation.",
+   "interpretations": [
+    "A warning about dangerous attraction and being enmeshed in a web.",
+    "Linked to waterfall legends, such as Jōren Falls in Izu, where a spider is said to lurk."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "jor-gumo",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 5,
+    "elu": 6,
+    "ali": -4,
+    "int": 6,
+    "soc": 4
+   },
+   "map": {
+    "region": "dark_forest",
+    "area": "deep"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Spider that becomes a beautiful woman to lure and devour men.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "wendigo",
+  "eintrag": {
+   "name": "Wendigo",
+   "native": null,
+   "culture": "Algonquian peoples (Ojibwe, Cree and others)",
+   "category": "winter spirit",
+   "region_group": "Americas",
+   "region": "americas",
+   "description": "Cannibal spirit tied to winter, starvation and greed.",
+   "stands_for": "Insatiable consumption and the breakdown of community.",
+   "interpretations": [
+    "Serves as a moral warning about greed and about the taboo of cannibalism in starvation.",
+    "Some writers use it as a critique of colonial and capitalist overconsumption.",
+    "'Wendigo psychosis' as a medical condition is disputed by researchers."
+   ],
+   "sources": [],
+   "research_note": "'Wendigo psychosis' is disputed; check Algonquian-authored sources."
+  },
+  "spiel": {
+   "creature_sim_id": "wendigo",
+   "class": "shadow",
+   "stars": 3,
+   "stats": {
+    "mag": 6,
+    "phy": 8,
+    "elu": 7,
+    "ali": -5,
+    "int": 4,
+    "soc": 4
+   },
+   "map": {
+    "region": "dark_forest",
+    "area": "deep"
+   },
+   "encounter": "duel",
+   "fsk": 16,
+   "fsk_reason": "theme of cannibalism",
+   "background": "Spirit of insatiable hunger and cannibal greed; antlers are a modern addition.",
+   "wiki": {
+    "summary": "The wendigo (windigo) is a dangerous being in the traditions of Algonquian-speaking peoples of North America.",
+    "origin_and_history": "It belongs to living cultures, including the Ojibwe and Innu.",
+    "stories_and_traits": "The stories often begin in harsh, hungry winters. Greed and selfishness can turn a person into a windigo, so the tales stress sharing and community.",
+    "today": "It is used as an image for greed and colonial harm. The antlered monster of games is a modern picture.",
+    "think_about_it": "What does the story warn against in your own life?",
+    "sources": [
+     "https://thecanadianencyclopedia.ca/en/article/windigo"
+    ]
+   },
+   "cat": "demon"
+  }
+ },
+ {
+  "id": "bigfoot",
+  "eintrag": {
+   "name": "Bigfoot / Sasquatch",
+   "native": null,
+   "culture": "North America",
+   "category": "cryptid",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Large, ape-like creature reported in forests, especially the Pacific Northwest.",
+   "stands_for": "The last wild places.",
+   "interpretations": [
+    "Name 'Sasquatch' derives from Halkomelem sásq'ets; the modern craze began in 1958 with Bluff Creek footprints, later tied to a hoax."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "bigfoot",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 0,
+    "phy": 7,
+    "elu": 9,
+    "ali": 0,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "dark_forest",
+    "area": "deep"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Large hairy ape-like being, also known as sasquatch.",
+   "wiki": {
+    "summary": "Bigfoot is a large, hairy, ape-like creature said to live in the forests of North America. Science has found no solid evidence that it exists.",
+    "origin_and_history": "The name spread in 1958, when a Californian newspaper reported giant footprints. After the death of Ray Wallace in 2002, his family said he had made them as a prank.",
+    "stories_and_traits": "A short film shot in 1967 by Roger Patterson and Bob Gimlin shows an upright figure. It is still argued about, and many think it shows a person in a costume. Genetic tests of supposed Bigfoot hairs mostly found known animals.",
+    "today": "Bigfoot is a star of television, souvenirs and festivals. Harrison Hot Springs in British Columbia has celebrated Sasquatch Days.",
+    "think_about_it": "What evidence would convince you that an unknown animal exists?",
+    "sources": [
+     "https://www.livescience.com/24598-bigfoot.html",
+     "https://thecanadianencyclopedia.ca/en/article/sasquatch"
+    ],
+    "names_and_differences": "The two names are often used for the same creature, but their roots differ. 'Bigfoot' is the popular American name that spread in 1958 with reports of giant footprints. 'Sasquatch' is an English form of the Halkomelem word Sas'qets, popularised in the 1930s. For the Sts'ailes people, Sas'qets is more than an unknown animal: it can move between the physical and spiritual worlds."
+   },
+   "variants": {
+    "sasquatch": {
+     "origin": "From a Halkomelem word; Coast Salish traditions",
+     "region": "British Columbia, Pacific Northwest",
+     "habitat": [
+      "mountain forest"
+     ],
+     "background": "Western Canadian form; the name comes from Sas'qets of Halkomelem-speaking peoples.",
+     "stats": {
+      "mag": 1,
+      "phy": 7,
+      "elu": 9,
+      "ali": 0,
+      "int": 4,
+      "soc": 0
+     }
+    }
+   },
+   "cat": "cryptid"
+  }
+ },
+ {
+  "id": "jabberwocky",
+  "eintrag": {
+   "name": "Jabberwock",
+   "native": "Jabberwock",
+   "culture": "Lewis Carroll, 1871",
+   "category": "nonsense monster",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Nonsense-verse monster (properly the Jabberwock); look made famous by Tenniel.",
+   "stands_for": "Fear, and how a young person faces it.",
+   "interpretations": [
+    "Carroll invented most of the words; his explanations for them are in Through the Looking-Glass."
+   ],
+   "sources": [
+    "https://www.wikiwand.com/en/Jabberwocky"
+   ],
+   "research_note": "Literary or modern figure, not traditional folklore."
+  },
+  "spiel": {
+   "creature_sim_id": "jabberwocky",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 8,
+    "elu": 4,
+    "ali": -3,
+    "int": 2,
+    "soc": 2
+   },
+   "map": {
+    "region": "dark_forest",
+    "area": "mist"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Nonsense-verse monster (properly the Jabberwock); look made famous by Tenniel.",
+   "wiki": {
+    "summary": "The Jabberwock is the monster in Lewis Carroll's nonsense poem 'Jabberwocky'.",
+    "origin_and_history": "The poem appeared in Through the Looking-Glass in 1871. Carroll had written its first verse years earlier.",
+    "stories_and_traits": "A young hero sets out and slays the beast. The poem is full of invented words, some of which, like 'chortle' and 'galumph', entered English. John Tenniel's drawing shaped how people see the creature.",
+    "today": "It is a classroom favourite and has been translated into many languages.",
+    "think_about_it": "Invent a word for the sound the Jabberwock makes. How will others guess its meaning?",
+    "sources": [
+     "https://www.wikiwand.com/en/Jabberwocky"
+    ]
+   },
+   "cat": "beast"
+  }
+ }
+]

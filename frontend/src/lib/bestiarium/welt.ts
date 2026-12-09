@@ -4,7 +4,8 @@
  * damit man sich sagen kann »der Kobold steht bei der Mühle«.
  */
 import DORF from "./karten/village.json";
-import type { Karte, WesenText } from "./daten";
+import WALD from "./karten/forest.json";
+import { SPIELBARE_REGIONEN, type Karte, type WesenText } from "./daten";
 import type { Stand } from "./stand";
 
 export type Punkt = [number, number];
@@ -19,9 +20,12 @@ export interface RegionKarte {
   bild: string;
 }
 
-export const KARTEN_DER_REGIONEN: Record<string, RegionKarte> = { village: DORF as unknown as RegionKarte };
+export const KARTEN_DER_REGIONEN: Record<string, RegionKarte> = {
+  village: DORF as unknown as RegionKarte,
+  forest: WALD as unknown as RegionKarte,
+};
 
-const BEGEHBAR = new Set([".", ",", "b", "f"]);
+const BEGEHBAR = new Set([".", ",", "b", "f", ":", "*"]);
 export const begehbar = (k: RegionKarte, [x, y]: Punkt) => BEGEHBAR.has(k.raster[y]?.[x] ?? "T");
 
 export function gebietVon(k: RegionKarte, [x, y]: Punkt): string | undefined {
@@ -152,4 +156,37 @@ export const DORFLEUTE: Record<string, { id: string; figur: string; p: Punkt; na
     { id: "baeuerin", figur: "alchemist", p: [44, 24], name: { de: "Bäuerin Grete", en: "Grete the farmer" } },
     { id: "hueter", figur: "king", p: [31, 27], name: { de: "Dorfhüter Barnabas", en: "Barnabas, keeper of the village" } },
   ],
+  forest: [
+    { id: "foersterin", figur: "alchemist", p: [10, 9], name: { de: "Försterin Hanna", en: "Hanna the forester" } },
+    { id: "holzfaeller", figur: "townsfolk_m", p: [16, 31], name: { de: "Holzfäller Piet", en: "Piet the woodcutter" } },
+    { id: "sammlerin", figur: "townsfolk_f", p: [26, 18], name: { de: "Pilzsammlerin Mila", en: "Mila the mushroom picker" } },
+    { id: "koehler", figur: "merchant", p: [40, 30], name: { de: "Köhler Jonas", en: "Jonas the charcoal burner" } },
+    { id: "hueter", figur: "king", p: [44, 14], name: { de: "Waldhüterin Ylva", en: "Ylva, keeper of the forest" } },
+  ],
 };
+
+/**
+ * Reisen: Wer den Hüter einer Region besiegt, dem öffnen sich ihre Nachbarregionen (Design-Plan »Story«).
+ * Der Wegweiser steht in jeder spielbaren Region nahe dem Eingang.
+ */
+export const WEGWEISER: Record<string, Punkt> = { village: [2, 24], forest: [2, 19] };
+export const NACHBARN: Record<string, string[]> = {
+  village: ["forest", "castle", "graveyard", "waters"],
+  forest: ["village", "mythic_forest", "dark_forest", "moor", "mountains"],
+  castle: ["village", "graveyard", "mountains"],
+  graveyard: ["village", "castle", "caves"],
+  waters: ["village", "sea", "moor"],
+  mythic_forest: ["forest", "dark_forest"],
+  dark_forest: ["forest", "mythic_forest", "caves"],
+};
+
+/** Ein Reiseziel: offen (Hüter einer Nachbarregion besiegt), schon gebaut (Seiten geprüft) und von hier aus erreichbar. */
+export function reiseZiele(s: Stand, hier: string): { region: string; offen: boolean; gebaut: boolean; ueber?: string }[] {
+  const besiegt = s.hueter ?? [];
+  const ziele = new Set([...(NACHBARN[hier] ?? []), ...besiegt.flatMap(r => NACHBARN[r] ?? []), ...besiegt, "village"]);
+  ziele.delete(hier);
+  return [...ziele].map(region => {
+    const ueber = besiegt.find(r => r === region || NACHBARN[r]?.includes(region));
+    return { region, offen: region === "village" || !!ueber, gebaut: (SPIELBARE_REGIONEN as readonly string[]).includes(region), ueber: ueber ?? hier };
+  }).sort((a, b) => Number(b.offen && b.gebaut) - Number(a.offen && a.gebaut));
+}

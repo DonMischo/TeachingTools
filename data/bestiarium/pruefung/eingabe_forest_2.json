@@ -1,0 +1,824 @@
+[
+ {
+  "id": "sirin",
+  "eintrag": {
+   "name": "Sirin",
+   "native": "Сирин",
+   "culture": null,
+   "category": "bird-woman",
+   "region_group": "Russia and Siberia",
+   "region": "russia",
+   "description": "Bird with a woman's head whose song makes listeners forget everything.",
+   "stands_for": "Sorrow and the lure of oblivion.",
+   "interpretations": [
+    "Popular in lubok prints and church art as a dark counterpart to Alkonost; derived from the Greek siren."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "sirin",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 2,
+    "elu": 7,
+    "ali": 0,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Bird with a woman's head whose song makes listeners forget everything.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "solovey-razboynik",
+  "eintrag": {
+   "name": "Solovey-Razboynik",
+   "native": "Соловей-разбойник",
+   "culture": null,
+   "category": "bandit monster",
+   "region_group": "Russia and Siberia",
+   "region": "russia",
+   "description": "Nightingale the Robber, a bird-man who sits in an oak and kills travelers with his whistle; captured by Ilya Muromets.",
+   "stands_for": "Banditry on the road to Kyiv.",
+   "interpretations": [
+    "Often read as a stand-in for forest brigands blocking trade routes, and for the hero's role as protector."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "solovey-razboynik",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 7,
+    "elu": 5,
+    "ali": -5,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Nightingale the Robber, a bird-man who sits in an oak and kills travelers with his whistle; captured by Ilya Muromets.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "humbaba",
+  "eintrag": {
+   "name": "Humbaba",
+   "native": null,
+   "culture": "Mesopotamia (Epic of Gilgamesh)",
+   "category": "forest guardian",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Fearsome guardian of the Cedar Forest, killed by Gilgamesh and Enkidu.",
+   "stands_for": "Wild nature versus civilization.",
+   "interpretations": [
+    "Read as an early tale of felling forests, with the heroes' act carrying a moral cost."
+   ],
+   "sources": [],
+   "research_note": "The deforestation reading is an interpretation."
+  },
+  "spiel": {
+   "creature_sim_id": "humbaba",
+   "class": "folk",
+   "cat": "giant",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 8,
+    "elu": 5,
+    "ali": -2,
+    "int": 5,
+    "soc": 0
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Fearsome guardian of the Cedar Forest, killed by Gilgamesh and Enkidu.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "ochokochi",
+  "eintrag": {
+   "name": "Ochokochi",
+   "native": null,
+   "culture": "Georgian (Mingrelian)",
+   "category": "wild man",
+   "region_group": "Caucasus",
+   "region": "caucasus",
+   "description": "Hairy, goat-footed forest being associated with hunters.",
+   "stands_for": "The forest's wild edge.",
+   "interpretations": [
+    "Compared with the faun and with other wild men of European and Asian lore."
+   ],
+   "sources": [],
+   "research_note": "Thin sourcing in my entry; details written from memory. Check Georgian, Armenian and Ossetian folklore collections and ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "ochokochi",
+   "class": "folk",
+   "cat": "humanoid",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 6,
+    "elu": 7,
+    "ali": 0,
+    "int": 3,
+    "soc": 1,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Hairy, goat-footed forest being associated with hunters.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "shurale",
+  "eintrag": {
+   "name": "Shurale",
+   "native": null,
+   "culture": "Tatar and Bashkir",
+   "category": "forest spirit",
+   "region_group": "Central Asia and Mongolia",
+   "region": "central_asia_turkic_mongolia",
+   "description": "Forest spirit with a horn who tickles victims to death.",
+   "stands_for": "The forest's dangers and its humor.",
+   "interpretations": [
+    "Gabdulla Tukay's poem and a 20th-century ballet made it a cultural icon."
+   ],
+   "sources": [],
+   "research_note": "Thin sourcing in my entry; names and spellings vary across languages. Check epic traditions and ethnographic studies."
+  },
+  "spiel": {
+   "creature_sim_id": "shurale",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 7,
+    "elu": 6,
+    "ali": -3,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Forest spirit with a horn who tickles victims to death.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "munjya",
+  "eintrag": {
+   "name": "Munjya",
+   "native": "मुंज्या",
+   "culture": null,
+   "category": "ghost",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "Ghost of a Brahmin boy who died after the sacred thread ceremony before marriage; said to haunt a munja tree in Maharashtra and the Konkan.",
+   "stands_for": "Life cut off before key milestones.",
+   "interpretations": [
+    "Shows how Hindu life-stage rites (samskara) shape beliefs about unresolved death; the unmarried dead are especially restless."
+   ],
+   "sources": [],
+   "research_note": "Verify Maharashtra and Konkan sources."
+  },
+  "spiel": {
+   "creature_sim_id": "munjya",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 6,
+    "ali": -2,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Ghost of a Brahmin boy who died after the sacred thread ceremony before marriage; said to haunt a munja tree in Maharashtra and the Konkan.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "brahmadaitya",
+  "eintrag": {
+   "name": "Brahmadaitya",
+   "native": null,
+   "culture": "Bengal",
+   "category": "ghost",
+   "region_group": "South Asia",
+   "region": "south_asia_additional",
+   "description": "Ghost of a Brahmin who lives in a tree and is often benevolent.",
+   "stands_for": "Learning and protective ancestral presence.",
+   "interpretations": [
+    "Unlike the Brahmarakshasa, usually kindly."
+   ],
+   "sources": [],
+   "research_note": "Verify Bengali sources."
+  },
+  "spiel": {
+   "creature_sim_id": "brahmadaitya",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 6,
+    "ali": 2,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Ghost of a Brahmin who lives in a tree and is often benevolent.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "shakchunni",
+  "eintrag": {
+   "name": "Shakchunni",
+   "native": null,
+   "culture": "Bengal",
+   "category": "female ghost",
+   "region_group": "South Asia",
+   "region": "south_asia_additional",
+   "description": "Ghost of a married woman who lives in trees and envies married women.",
+   "stands_for": "Marriage and loss.",
+   "interpretations": [
+    "Reflects anxieties about married life and widowhood."
+   ],
+   "sources": [],
+   "research_note": "Verify Bengali sources."
+  },
+  "spiel": {
+   "creature_sim_id": "shakchunni",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 2,
+    "elu": 6,
+    "ali": -3,
+    "int": 3,
+    "soc": 2
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Ghost of a married woman who lives in trees and envies married women.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kichkandi",
+  "eintrag": {
+   "name": "Kichkandi",
+   "native": null,
+   "culture": "Nepal",
+   "category": "female ghost",
+   "region_group": "South Asia",
+   "region": "south_asia_additional",
+   "description": "Ghost of a woman who died unfulfilled, said to have backward feet.",
+   "stands_for": "Untimely death.",
+   "interpretations": [
+    "Similar to the churel in the plains."
+   ],
+   "sources": [],
+   "research_note": "Verify Nepali sources."
+  },
+  "spiel": {
+   "creature_sim_id": "kichkandi",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 2,
+    "elu": 6,
+    "ali": -3,
+    "int": 3,
+    "soc": 2
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Ghost of a woman who died unfulfilled, said to have backward feet.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "banjhakri",
+  "eintrag": {
+   "name": "Banjhakri",
+   "native": null,
+   "culture": "Nepal (Tamang, Gurung and others)",
+   "category": "forest shaman spirit",
+   "region_group": "Himalaya and Tibet",
+   "region": "tibet_nepal_bhutan",
+   "description": "Forest being said to be the first shaman and the teacher of healers.",
+   "stands_for": "Origin of shamanic knowledge.",
+   "interpretations": [
+    "Part of living shamanic traditions."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory; terms and practices vary by school and community. Check ritual literature and ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "banjhakri",
+   "class": "folk",
+   "cat": "humanoid",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 7,
+    "ali": 2,
+    "int": 7,
+    "soc": 3
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Forest being said to be the first shaman and the teacher of healers.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "tanuki",
+  "eintrag": {
+   "name": "Tanuki",
+   "native": null,
+   "culture": null,
+   "category": "shapeshifting animal",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Raccoon dog with a taste for sake, a big belly and an ability to transform using leaves.",
+   "stands_for": "Jovial trickery and good fortune.",
+   "interpretations": [
+    "A gentler counterpart to the fox: pranks rather than malice.",
+    "Statues outside shops symbolize prosperity and hospitality.",
+    "Embodies the folk idea of the lovable rogue and indulgence without shame."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "tanuki",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 3,
+    "elu": 7,
+    "ali": 3,
+    "int": 5,
+    "soc": 6
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Raccoon dog with a taste for sake, a big belly and an ability to transform using leaves.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kodama",
+  "eintrag": {
+   "name": "Kodama",
+   "native": null,
+   "culture": null,
+   "category": "tree spirit",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Spirit dwelling in old trees; the word also means 'echo'.",
+   "stands_for": "Sacredness of ancient trees.",
+   "interpretations": [
+    "Cutting a spirit-tree is thought to bring disaster, an animist environmental taboo.",
+    "The echo link suggests mountain voices answering back, a sign of a living forest."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "kodama",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 1,
+    "elu": 8,
+    "ali": 3,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Spirit dwelling in old trees; the word also means 'echo'.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "huli-jing",
+  "eintrag": {
+   "name": "Huli jing",
+   "native": "狐狸精",
+   "culture": null,
+   "category": "shapeshifting animal",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Fox spirit that takes human form, usually a beautiful woman, and may be seductive, loyal or destructive.",
+   "stands_for": "Desire, deceit, and the uncertain boundary between human and animal.",
+   "interpretations": [
+    "In Pu Songling's tales fox spirits are often sympathetic lovers who love scholars at a risk to themselves.",
+    "Daji in Fengshen Yanyi is a fox who ruins a dynasty, echoing the old habit of blaming women for political collapse.",
+    "In modern Chinese usage the term can be an insult for a seductress."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "huli-jing",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 3,
+    "elu": 8,
+    "ali": 0,
+    "int": 8,
+    "soc": 6,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Fox spirit that takes human form, usually a beautiful woman, and may be seductive, loyal or destructive.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "yeren",
+  "eintrag": {
+   "name": "Yeren",
+   "native": "野人",
+   "culture": null,
+   "category": "wild man",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Hairy upright 'wild man' reported in forests such as Shennongjia in Hubei.",
+   "stands_for": "The wild edge of civilization.",
+   "interpretations": [
+    "Compared with Bigfoot and the yeti; scientific evidence is lacking.",
+    "Earlier texts describe mountain-dwelling people and spirits, which may have fed the idea."
+   ],
+   "sources": [],
+   "research_note": "Cryptid; no confirmed evidence."
+  },
+  "spiel": {
+   "creature_sim_id": "yeren",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 8,
+    "elu": 8,
+    "ali": 0,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Hairy upright 'wild man' reported in forests such as Shennongjia in Hubei.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "gumiho",
+  "eintrag": {
+   "name": "Gumiho",
+   "native": null,
+   "culture": "구미호 (Korea)",
+   "category": "shapeshifting animal",
+   "region_group": "East Asia",
+   "region": "korea",
+   "description": "Nine-tailed fox that becomes a beautiful woman and in many tales eats hearts or livers to become fully human.",
+   "stands_for": "Seduction, hunger and the desire to be human.",
+   "interpretations": [
+    "More predatory in older tales than the Japanese kitsune, which is also a guardian.",
+    "Modern Korean dramas and films recast the gumiho as a tragic or romantic figure."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "gumiho",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 4,
+    "elu": 8,
+    "ali": -3,
+    "int": 8,
+    "soc": 5,
+    "ali_range": [
+     -5,
+     -1
+    ]
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": 12,
+   "background": "Nine-tailed fox that becomes a beautiful woman and in many tales eats hearts or livers to become fully human.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "kotan-kor-kamuy",
+  "eintrag": {
+   "name": "Kotan-kor-kamuy",
+   "native": null,
+   "culture": "Ainu",
+   "category": "owl god",
+   "region_group": "East Asia",
+   "region": "ainu_and_okinawa",
+   "description": "Owl god who guards the village.",
+   "stands_for": "Protection of the community.",
+   "interpretations": [
+    "Part of Ainu belief that spirits dwell in animals; Japan recognized the Ainu as an Indigenous people in 2008."
+   ],
+   "sources": [],
+   "research_note": "Check Ainu-authored sources."
+  },
+  "spiel": {
+   "creature_sim_id": "kotan-kor-kamuy",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 7,
+    "ali": 4,
+    "int": 6,
+    "soc": 2
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Owl god who guards the village.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kijimuna",
+  "eintrag": {
+   "name": "Kijimuna",
+   "native": null,
+   "culture": "Okinawa",
+   "category": "tree sprite",
+   "region_group": "East Asia",
+   "region": "ainu_and_okinawa",
+   "description": "Red-haired sprite of banyan trees, fond of fishing and fish eyes; accounts say it fears octopuses and, in some versions, fire or chickens.",
+   "stands_for": "Playful luck from trees.",
+   "interpretations": [
+    "An Okinawan icon distinct from mainland yokai."
+   ],
+   "sources": [],
+   "research_note": "Sources differ on what it fears (octopus, fire, chickens)."
+  },
+  "spiel": {
+   "creature_sim_id": "kijimuna",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 7,
+    "ali": 3,
+    "int": 4,
+    "soc": 6
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Red-haired sprite of banyan trees, fond of fishing and fish eyes; accounts say it fears octopuses and, in some versions, fire or chickens.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "bifang",
+  "eintrag": {
+   "name": "Bifang",
+   "native": null,
+   "culture": "China (Shan Hai Jing)",
+   "category": "fire bird",
+   "region_group": "East Asia",
+   "region": "more_china",
+   "description": "One-legged crane that brings fire.",
+   "stands_for": "Fire omens.",
+   "interpretations": [
+    "Seen as a sign of fire where it appears."
+   ],
+   "sources": [],
+   "research_note": "Verify."
+  },
+  "spiel": {
+   "creature_sim_id": "bifang",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 3,
+    "elu": 6,
+    "ali": -1,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "One-legged crane that brings fire.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mo-sin-a",
+  "eintrag": {
+   "name": "Mo-sin-a (魔神仔)",
+   "native": null,
+   "culture": "Taiwan",
+   "category": "luring spirit",
+   "region_group": "East Asia",
+   "region": "taiwan",
+   "description": "Small being said to lead hikers astray and feed them leaves or dirt.",
+   "stands_for": "Getting lost in the mountains.",
+   "interpretations": [
+    "Often invoked to explain disorientation or disappearances."
+   ],
+   "sources": [],
+   "research_note": "Verify Taiwanese sources."
+  },
+  "spiel": {
+   "creature_sim_id": "mo-sin-a",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 2,
+    "elu": 8,
+    "ali": -2,
+    "int": 4,
+    "soc": 3
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Small being said to lead hikers astray and feed them leaves or dirt.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "utux",
+  "eintrag": {
+   "name": "Utux",
+   "native": null,
+   "culture": "Atayal (Taiwan)",
+   "category": "ancestral spirit",
+   "region_group": "East Asia",
+   "region": "taiwan",
+   "description": "Ancestral spirits that guard moral law.",
+   "stands_for": "Ancestors and social rules.",
+   "interpretations": [
+    "Tied to the Atayal legal and moral code, gaga."
+   ],
+   "sources": [],
+   "research_note": "Check Atayal community sources."
+  },
+  "spiel": {
+   "creature_sim_id": "utux",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 6,
+    "ali": 2,
+    "int": 7,
+    "soc": 3
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Ancestral spirits that guard moral law.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ }
+]

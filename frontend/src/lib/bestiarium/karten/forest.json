@@ -1,0 +1,237 @@
+{
+ "breite": 56,
+ "hoehe": 40,
+ "raster": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~DDDDTDTTTTTTT::TTTTTT:TT",
+  "TTTT..TTT.T..T.T.T.TTT.....T.TT~~DDTT:::TTTT::TTTTT:T::T",
+  "TTTTT...T...*..T..............:~~DDDTD:::::::TTT::::::TT",
+  "TT*.....HHHHH..........RR...T.:~~DDDDDT:::::::TT:T:::TTT",
+  "TTT..T..HHHHH....T.....RR...T.:T~~DDDDTD:TD::T::::::::TT",
+  "TT.RR...HHHHH.....RR........T.::~~TDDDDDT:::::::T:::::TT",
+  "TT.RR...HHHHH..*..RR.RR..*.RR.TD~~DDDDD:::::O:::::DD:DTT",
+  "TT........*.....*...TRR....RRT:D~~DDDD:::::::::::::DDDTT",
+  "TTT..................T........::~~DTDD:::O:::::O:::DDTTT",
+  "TTT.......*........T..T....TRR:D~~DDD::::::FF:::::::DDTT",
+  "TTTT.....*.........RR..T....RRTT~~RR::::O::FF:::O:::DDDT",
+  "TT...RR....,......*RR....T..TTT~~:RR:::::::::::::::DTDDT",
+  "TTT..RRT..T,...*RR...T..T.T.RRT~~::::::::O:::::O::::DDDT",
+  "TTT.TT....T,.T..RR........T.RRT~~RR::::::::::::::::DD:DT",
+  "TTT...RR...,......TT.RRT.TT...~~TRR:TT::::::O:::::::T::T",
+  "TT....RRT.T,.....T*.TRR...T*..~~::::::::::::::::::::::TT",
+  "TT.........,.....*T..T.*.....~~TT:T:::::::::,:::::::RRTT",
+  "T..........,.T*..*.*.........~~T:T::TT:::TDD,DDDDT:TRRTT",
+  "TT...*.....,..T..............~~::T:::::TT:D:,:DD:T:T::TT",
+  "T,,,,,,,,,,,,,,,,,,,,,,,,,,,bb,,,,,,,,,,,,,,,,,,,,,,,:TT",
+  "TTT..........*.,.........,..~~:::::::TTT::D:,DDDDT:T::TT",
+  "TT.....*.*T..*.,.T.......,..~~T:::::TRR:::D:,DDTT::TTTTT",
+  "TT....T.T......,..T...*..,..~~::T:TTTRR:::::,:TT:T::TTTT",
+  "TTT.T....RR.RR.,.....RR..,.T~~:::::TT:::T:::,::T::RRTTTT",
+  "TTT.T*.T.RRTRR.,..TT.RR..,..~~T:::T::T:T:TT:,::::TRRTTTT",
+  "TT.............,...*.....,T.~~TT::::T::::::::::::T::T:TT",
+  "TTT..RR..........SSSSS...,..~~TTRR:::LLL::::::::::T:::TT",
+  "TTT..RR.UU.*.....SSSSS.T.,..*~~TRR:::T:T::::::::::::T:TT",
+  "TT...T..UU.......SSSSS..T,.T*~~:::TT:::::::::::::::::TTT",
+  "T...T..........*.SSSSS..T,...~~::::T:T::::::::::::::DTTT",
+  "TT.....................T.,.T..~~:::T:::::::::::::::DDTTT",
+  "T..T..T....UU....*..*.T.T,..T.~~:TT::::::::::::::::DDTTT",
+  "TT.........UU.......UU...,,,,,,bb,,,,,,,,:::::::::DDTTTT",
+  "TT.T..T.T...........UU.T......:~~::::::::::::::::DTDDTTT",
+  "TT..T..RRT..*...RR........RR..T~~::::::::T:DD:TT:DTRRTTT",
+  "TTT.*..RR.......RR..T.LLLTRR.TTT~~::T:TT:::TDDTDDDTRRTTT",
+  "TTTTTT.TTT.T.TTTTTT.T..T.....TTT~~::TTT::::DDTDDDDTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT..TTTTT.TTTT~~TTTTTTT:TTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTT"
+ ],
+ "gebiete": {
+  "woods": [
+   1,
+   1,
+   29,
+   38
+  ],
+  "oldwood": [
+   30,
+   1,
+   54,
+   38
+  ]
+ },
+ "objekte": [
+  {
+   "art": "haus",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "art": "hof",
+   "x": 17,
+   "y": 27
+  },
+  {
+   "art": "stumpf",
+   "x": 8,
+   "y": 28
+  },
+  {
+   "art": "stumpf",
+   "x": 11,
+   "y": 32
+  },
+  {
+   "art": "stumpf",
+   "x": 20,
+   "y": 33
+  },
+  {
+   "art": "fels",
+   "x": 43,
+   "y": 10
+  },
+  {
+   "art": "stamm",
+   "x": 22,
+   "y": 36
+  },
+  {
+   "art": "stamm",
+   "x": 37,
+   "y": 27
+  },
+  {
+   "art": "baum",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "art": "baum",
+   "x": 5,
+   "y": 12
+  },
+  {
+   "art": "baum",
+   "x": 37,
+   "y": 22
+  },
+  {
+   "art": "baum",
+   "x": 16,
+   "y": 35
+  },
+  {
+   "art": "baum",
+   "x": 21,
+   "y": 15
+  },
+  {
+   "art": "baum",
+   "x": 27,
+   "y": 7
+  },
+  {
+   "art": "baum",
+   "x": 23,
+   "y": 4
+  },
+  {
+   "art": "baum",
+   "x": 5,
+   "y": 27
+  },
+  {
+   "art": "baum",
+   "x": 9,
+   "y": 24
+  },
+  {
+   "art": "baum",
+   "x": 26,
+   "y": 35
+  },
+  {
+   "art": "baum",
+   "x": 32,
+   "y": 27
+  },
+  {
+   "art": "baum",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "art": "baum",
+   "x": 16,
+   "y": 13
+  },
+  {
+   "art": "baum",
+   "x": 34,
+   "y": 11
+  },
+  {
+   "art": "baum",
+   "x": 50,
+   "y": 24
+  },
+  {
+   "art": "baum",
+   "x": 21,
+   "y": 24
+  },
+  {
+   "art": "baum",
+   "x": 7,
+   "y": 35
+  },
+  {
+   "art": "baum",
+   "x": 28,
+   "y": 10
+  },
+  {
+   "art": "baum",
+   "x": 33,
+   "y": 14
+  },
+  {
+   "art": "baum",
+   "x": 51,
+   "y": 35
+  },
+  {
+   "art": "baum",
+   "x": 6,
+   "y": 15
+  },
+  {
+   "art": "baum",
+   "x": 28,
+   "y": 13
+  },
+  {
+   "art": "baum",
+   "x": 52,
+   "y": 17
+  },
+  {
+   "art": "baum",
+   "x": 19,
+   "y": 11
+  },
+  {
+   "art": "baum",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "art": "baum",
+   "x": 12,
+   "y": 24
+  }
+ ],
+ "start": [
+  2,
+  20
+ ],
+ "bild": "/bestiarium/karten/forest.png"
+}

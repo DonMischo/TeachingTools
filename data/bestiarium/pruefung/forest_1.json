@@ -1,0 +1,1214 @@
+{
+  "wolpertinger": {
+    "name": {"de": "Wolpertinger", "en": "Wolpertinger"},
+    "hintergrund": {
+      "de": "Bayerisches Scherztier mit Hasenkopf, Geweih und Flügeln. Meist ein Präparat, das Touristen zum Staunen bringt.",
+      "en": "Bavarian joke animal with a hare's head, antlers and wings. Usually a stuffed prank made to amaze tourists."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Wolpertinger ist ein Scherztier aus Bayern. Er wird aus Teilen verschiedener Tiere zusammengesetzt, meist mit Hasenkopf, Geweih und Flügeln.",
+        "origin_and_history": "Woher der Name kommt, ist unklar. Eine Deutung führt ihn auf Glasmacher aus Wolterdingen zurück, eine andere auf das Wort »Walper« für die Walpurgisnacht. Im 19. Jahrhundert setzten Tierpräparatoren Körperteile verschiedener Tiere zusammen und verkauften die Figuren an leichtgläubige Touristen.",
+        "stories_and_traits": "Meist hat er einen gehörnten Hasenkopf, Flügel statt Vorderbeinen und Füße wie ein Wasservogel. Wie er genau aussieht, entscheidet der Präparator. Es heißt, er sei sehr scheu und lasse sich nur mit Salz auf dem Schwanz fangen.",
+        "today": "Ausgestopfte Wolpertinger stehen in Gasthäusern und Museen, zum Beispiel im Deutschen Jagd- und Fischereimuseum in München. Auch in Büchern wie Walter Moers' »Rumo« taucht er auf.",
+        "think_about_it": "Was macht einen Streich lustig, und wann hört der Spaß für den anderen auf?"
+      },
+      "en": {
+        "summary": "The Wolpertinger is a joke animal from Bavaria. It is put together from parts of several animals, usually with a hare's head, antlers and wings.",
+        "origin_and_history": "Where the name comes from is unclear. One theory links it to glassmakers from Wolterdingen, another to the word \"Walper\" for Walpurgis Night. In the 19th century taxidermists combined body parts of different animals and sold the figures to gullible tourists.",
+        "stories_and_traits": "It usually has a horned hare's head, wings instead of front legs and feet like a water bird. What it looks like is up to the taxidermist. It is said to be very shy and to be catchable only with salt on its tail.",
+        "today": "Stuffed Wolpertingers stand in inns and museums, for example in the German Hunting and Fishing Museum in Munich. It also appears in books such as Walter Moers' \"Rumo\".",
+        "think_about_it": "What makes a prank funny, and when does the fun stop for the other person?"
+      }
+    },
+    "quellen": ["https://de.wikipedia.org/wiki/Wolpertinger"],
+    "korrekturen": "Entwurf (Wikipedia-EN-Text): Die Geschichte »zeigt sich nur einer schönen jungen Frau bei Vollmond« und die Verbindung zum Shope-Virus stehen nicht auf der gelesenen deutschen Seite; weggelassen. Belegt: Herkunft des Namens unklar (zwei Deutungen), Präparatoren im 19. Jh., Salz-auf-den-Schwanz-Regel, Museen. Nur eine Quelle gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {"de": "Woraus besteht ein Wolpertinger?", "en": "What is a Wolpertinger made of?"},
+        "antworten": {
+          "de": ["Aus Teilen verschiedener Tiere", "Aus einem einzigen Hasen", "Aus Holz und Stroh"],
+          "en": ["Parts of several different animals", "A single hare", "Wood and straw"]
+        }
+      },
+      {
+        "frage": {"de": "Wie soll man ihn der Jagdregel nach fangen können?", "en": "According to the hunting rule, how can he be caught?"},
+        "antworten": {
+          "de": ["Mit Salz auf dem Schwanz", "Mit einem Netz aus Gold", "Mit einer Flöte"],
+          "en": ["With salt on his tail", "With a golden net", "With a flute"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Im Wirtshaus erzählt einer von einem Hasen mit Geweih und Flügeln, den noch nie jemand lebend gesehen hat.",
+      "en": "In the inn someone talks of a hare with antlers and wings that nobody has ever seen alive."
+    },
+    "gruss": {
+      "de": "Psst! Hast du Salz dabei? Dann schau lieber nicht auf meinen Schwanz.",
+      "en": "Psst! Have you got salt? Then better not look at my tail."
+    },
+    "raetsel": {
+      "frage": {"de": "Ich habe Zähne, aber ich beiße nie. Was bin ich?", "en": "I have teeth, but I never bite. What am I?"},
+      "antworten": {
+        "de": ["Ein Kamm", "Ein Hase", "Ein Apfel"],
+        "en": ["A comb", "A hare", "An apple"]
+      },
+      "geloest": {"de": "Haha, richtig! Du bist schlauer als die Touristen.", "en": "Haha, right! You are smarter than the tourists."},
+      "falsch": {"de": "Falsch! Aber ich verrate es nicht: Es ist ein Kamm.", "en": "Wrong! But I will not tell you: it is a comb."}
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "rasselbock": {
+    "name": {"de": "Rasselbock", "en": "Rasselbock"},
+    "hintergrund": {
+      "de": "Hasenkopf mit Rehbock-Geweih, bekannt aus dem Thüringer Wald und aus Jagdhütten. Scheu, aber mit großem Geweih.",
+      "en": "A hare's head with roebuck antlers, known from the Thuringian Forest and hunting lodges. Shy, but with big antlers."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Rasselbock ist ein Fabeltier mit Hasenkopf und Rehbock-Geweih. Man kennt ihn vor allem aus dem Thüringer Wald.",
+        "origin_and_history": "Erzählungen vom Rasselbock stammen vor allem aus dem mittleren Thüringer Wald und der Mark Brandenburg. Schon 1554 beschrieb Conrad Gessner einen gehörnten Hasen in Sachsen. Als mögliche Erklärung gilt das Shope-Papillomvirus, das bei Hasen hornartige Wucherungen verursacht.",
+        "stories_and_traits": "Es heißt, der Rasselbock lebe sehr zurückgezogen und sei scheu. Sein großes Geweih mache ihn aber gefährlich. Seltsame Spuren im Schnee werden gern als Beweis genannt. Die weibliche Form heißt Rasselgeiß und hat kleinere Hörner.",
+        "today": "Ausgestopfte Rasselböcke hängen in Jagdhütten. Blankenhain druckte ihn auf Notgeld, und Sitzendorf zeigte 1994 eine Ausstellung über ihn. Ähnliche Tiere sind der bayerische Wolpertinger und das amerikanische Jackalope.",
+        "think_about_it": "Warum erzählen sich Menschen gern Geschichten von Tieren, die es nicht gibt?"
+      },
+      "en": {
+        "summary": "The Rasselbock is a fable animal with a hare's head and roebuck antlers. It is best known from the Thuringian Forest.",
+        "origin_and_history": "Tales of the Rasselbock come mainly from the central Thuringian Forest and the Mark Brandenburg. As early as 1554 Conrad Gessner described a horned hare in Saxony. One possible explanation is the Shope papillomavirus, which causes horn-like growths on hares.",
+        "stories_and_traits": "The Rasselbock is said to live very secluded and to be shy. Its large antlers are said to make it dangerous. Strange tracks in the snow are often named as proof. The female form is called Rasselgeiß and has smaller horns.",
+        "today": "Stuffed Rasselböcke hang in hunting lodges. Blankenhain printed it on emergency money, and Sitzendorf held an exhibition about it in 1994. Similar animals are the Bavarian Wolpertinger and the American jackalope.",
+        "think_about_it": "Why do people like to tell stories about animals that do not exist?"
+      }
+    },
+    "quellen": ["https://de.wikipedia.org/wiki/Rasselbock"],
+    "korrekturen": "Entwurf: »Hybrid aus Hase oder Rehbock, lebt im Thüringer Wald« präzisiert: ausgestopfter Hasenkopf mit Rehbock-Geweih; Erzählungen auch aus der Mark Brandenburg, selten Harz. Nur eine Quelle gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {"de": "Woraus besteht ein Rasselbock der Sage nach?", "en": "What is a Rasselbock made of, according to the tales?"},
+        "antworten": {
+          "de": ["Hasenkopf mit Rehbock-Geweih", "Wolfskopf mit Hirschhufen", "Entenkopf mit Fuchsschwanz"],
+          "en": ["A hare's head with roebuck antlers", "A wolf's head with deer hooves", "A duck's head with a fox's tail"]
+        }
+      },
+      {
+        "frage": {"de": "Wie heißt die weibliche Form?", "en": "What is the female form called?"},
+        "antworten": {
+          "de": ["Rasselgeiß", "Rasselhenne", "Rasselkuh"],
+          "en": ["Rasselgeiß", "Rasselhenne", "Rasselkuh"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Im Thüringer Wald soll es im Winter Spuren geben, die zu keinem bekannten Tier passen.",
+      "en": "In the Thuringian Forest there are said to be tracks in winter that fit no known animal."
+    },
+    "gruss": {
+      "de": "Klapper, klapper! Pass auf mein Geweih auf, kleiner Wanderer.",
+      "en": "Rattle, rattle! Mind my antlers, little wanderer."
+    },
+    "raetsel": {
+      "frage": {"de": "Je mehr es trocknet, desto nasser wird es. Was ist das?", "en": "The more it dries, the wetter it gets. What is it?"},
+      "antworten": {
+        "de": ["Ein Handtuch", "Ein Schwamm", "Ein Regenschirm"],
+        "en": ["A towel", "A sponge", "An umbrella"]
+      },
+      "geloest": {"de": "Klapper! Du hast ein trockenes Köpfchen.", "en": "Rattle! You have a dry wit."},
+      "falsch": {"de": "Nein, nein. Es ist ein Handtuch.", "en": "No, no. It is a towel."}
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "habergei": {
+    "name": {"de": "Habergeiß", "en": "Habergeiß"},
+    "hintergrund": {
+      "de": "Meckernder Dämon der Alpen, als Geißbock oder Vogel gedacht. Sie zu sehen gilt als schlechtes Zeichen.",
+      "en": "Bleating demon of the Alps, imagined as a goat or a bird. Seeing her is said to be a bad omen."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Habergeiß ist eine Schreckgestalt aus dem Brauchtum der Alpen. Sie erscheint als Geißbock oder als Vogel.",
+        "origin_and_history": "Der Name bedeutet eigentlich zweimal dasselbe: »Haber« heißt Ziegenbock und »Geiß« Ziege. Die Deutung »Hafer« ist sprachlich nicht haltbar. Früher war sie vielleicht ein Fruchtbarkeitswesen, dessen Bedeutung sich mit der Zeit änderte.",
+        "stories_and_traits": "In Sagen ist sie ein dreibeiniger Geißbock mit glühenden Augen und langem Bart, oder ein hässlicher Vogel. Ihr Meckern klingt unheimlich, und sie zu sehen gilt als böses Zeichen. Kindern erzählte man, sie nehme sie in ihrem Tragekorb mit.",
+        "today": "Bei Krampus- und Perchtenläufen in Kärnten, Salzburg und der Steiermark läuft die Habergeiß als große Maske mit. Der Vogel Bekassine heißt auch Haberbock, weil seine Laute wie Ziegenmeckern klingen.",
+        "think_about_it": "Wie kann ein Geräusch in der Dunkelheit Angst machen, obwohl man nichts sieht?"
+      },
+      "en": {
+        "summary": "The Habergeiß is a fright figure from Alpine custom. She appears as a billy goat or as a bird.",
+        "origin_and_history": "The name actually says the same thing twice: \"Haber\" means billy goat and \"Geiß\" means goat. The explanation \"oats\" does not hold up linguistically. In the past she may have been a fertility being whose meaning changed over time.",
+        "stories_and_traits": "In tales she is a three-legged billy goat with glowing eyes and a long beard, or an ugly bird. Her bleating sounds eerie, and seeing her is said to be a bad omen. Children were told that she carries them off in her basket.",
+        "today": "In Krampus and Perchten parades in Carinthia, Salzburg and Styria the Habergeiß walks along as a large mask. The bird called the common snipe is also named Haberbock because its sounds resemble goats bleating.",
+        "think_about_it": "How can a sound in the dark be frightening even when you see nothing?"
+      }
+    },
+    "quellen": ["https://de.wikipedia.org/wiki/Habergeiß"],
+    "korrekturen": "Entwurf: »Ziegenköpfiger Nachtvogel Bayerns, Schrei kündigt Tod an« stimmt nicht so. Belegt: Dämonengestalt, vor allem Kärnten, Salzburg, Steiermark, als dreibeiniger Geißbock oder Vogel, Begleiterin der Perchten, Anblick = böses Omen. Die Bekassine heißt auch Haberbock/Haberziege (Meckerlaute), das ist eine belegte Namensübertragung, aber kein Beweis für den Ursprung. Der Schrei als Todesbote ist nicht belegt; weggelassen. Nur eine Quelle gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {"de": "Wie sieht die Habergeiß in Volkssagen oft aus?", "en": "What does the Habergeiß often look like in folk tales?"},
+        "antworten": {
+          "de": ["Dreibeiniger Geißbock mit glühenden Augen", "Weißes Pferd mit Flügeln", "Riesiger Hase mit Geweih"],
+          "en": ["A three-legged billy goat with glowing eyes", "A white horse with wings", "A giant hare with antlers"]
+        }
+      },
+      {
+        "frage": {"de": "Welcher Vogel heißt auch Haberbock?", "en": "Which bird is also called Haberbock?"},
+        "antworten": {
+          "de": ["Die Bekassine", "Der Rabe", "Der Storch"],
+          "en": ["The common snipe", "The raven", "The stork"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Wer im Winter nachts ein Meckern aus dem Wald hört, das keine Ziege sein kann, sollte lieber schnell heimgehen.",
+      "en": "Whoever hears a bleating from the forest on a winter night that cannot be a goat should hurry home."
+    },
+    "gruss": {
+      "de": "Mäh-äh! Wer stört mich im Wald?",
+      "en": "Meh-eh! Who disturbs me in the forest?"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "nachtkrapp": {
+    "name": {"de": "Nachtkrapp", "en": "Nachtkrapp"},
+    "hintergrund": {
+      "de": "Rabenartiger Kinderschreck aus Süddeutschland und Österreich: Er holt Kinder, die nach Einbruch der Dunkelheit draußen sind.",
+      "en": "Raven-like bogeyman of southern Germany and Austria that takes children who are outside after dark."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Nachtkrapp (auch Nachtkrabb) ist eine Kinderschreckfigur aus Süddeutschland und Österreich. Er soll Kinder holen, die nach Einbruch der Dunkelheit noch draußen sind.",
+        "origin_and_history": "Der Name kommt wohl von »Krabb«, einem süddeutschen Wort für Rabe. Er kann sich auch nur auf die schwarze Farbe beziehen. Das Grimmsche Wörterbuch kennt »Nachtrabe« als Namen für mehrere Nachtvögel. Woher die Figur genau stammt, ist nicht ganz klar.",
+        "stories_and_traits": "Je nach Gegend sieht er anders aus: In Südschwaben ist er eine schwarze Gestalt mit einem Sack, in Österreich ein riesiger rabenartiger Vogel, in Mittelthüringen kommen »Nachtraben« in Schwärmen. Im Burgenland gibt es sogar einen »guten Nachtkrapp«, der Kinder in den Schlaf singt.",
+        "today": "Beim Fasching in Murrhardt tritt er als Vogelfigur auf. Er ähnelt dem Sandmann und dem fränkischen Nachtgiger.",
+        "think_about_it": "Warum haben Erwachsene früher solche Schreckgestalten erfunden, und was sagt man heute stattdessen?"
+      },
+      "en": {
+        "summary": "The Nachtkrapp (also Nachtkrabb) is a bogeyman from southern Germany and Austria. It is said to take children who are still outside after dark.",
+        "origin_and_history": "The name probably comes from \"Krabb\", a southern German word for raven. It may also refer only to the black colour. Grimm's dictionary knows \"Nachtrabe\" as a name for several night birds. Where the figure exactly comes from is not fully clear.",
+        "stories_and_traits": "It looks different depending on the region: in southern Swabia it is a black figure with a sack, in Austria a giant raven-like bird, in central Thuringia \"Nachtraben\" come in flocks. In Burgenland there is even a \"good Nachtkrapp\" that sings children to sleep.",
+        "today": "In the carnival of Murrhardt it appears as a bird character. It is similar to the Sandman and the Franconian Nachtgiger.",
+        "think_about_it": "Why did adults in the past invent such frightening figures, and what do people say instead today?"
+      }
+    },
+    "quellen": ["https://de.wikipedia.org/wiki/Nachtkrabb"],
+    "korrekturen": "Entwurf: »Riesiger Nachtrabe von Schwarzwald und Schwaben« korrigiert: belegt sind Südschwaben (schwarze Gestalt mit Sack), Österreich (riesiger Rabenvogel), Mittelthüringen, Burgenland; der Schwarzwald wird nicht genannt. Herkunft unklar. Gewaltdetails (Fressen) weggelassen. Nur eine Quelle gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {"de": "Was bedeutet das Wort »Krabb« im Namen wohl?", "en": "What does the word \"Krabb\" in the name probably mean?"},
+        "antworten": {
+          "de": ["Rabe", "Nacht", "Kind"],
+          "en": ["Raven", "Night", "Child"]
+        }
+      },
+      {
+        "frage": {"de": "Was ist der »gute Nachtkrapp« im Burgenland?", "en": "What is the \"good Nachtkrapp\" in Burgenland?"},
+        "antworten": {
+          "de": ["Ein Vogel, der Kinder in den Schlaf singt", "Ein Vogel, der Gold bringt", "Ein Vogel, der Wetter vorhersagt"],
+          "en": ["A bird that sings children to sleep", "A bird that brings gold", "A bird that predicts the weather"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Die Alten sagen, wer nach Sonnenuntergang noch im Wald herumtrödelt, hört bald Flügelschlagen.",
+      "en": "The old folk say that whoever lingers in the forest after sunset will soon hear wings beating."
+    },
+    "gruss": {
+      "de": "Krah! Es ist spät, kleines Menschenkind. Warum bist du noch draußen?",
+      "en": "Caw! It is late, little human. Why are you still outside?"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "moosleute-moosweibchen": {
+    "name": {"de": "Moosleute / Moosweibchen", "en": "Moss Folk / Moss Women"},
+    "hintergrund": {
+      "de": "Kleine, graue Waldgeister in Moosgewändern. Sie lieben Brot, meiden Kümmel und fürchten die Wilde Jagd.",
+      "en": "Small grey forest spirits in moss clothes. They love bread, avoid caraway and fear the Wild Hunt."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Moosweiblein sind kleine Waldgeister in deutschen Sagen. Sie leben im Moos, in hohlen Bäumen und in Erdlöchern.",
+        "origin_and_history": "Man kennt sie aus weiten Teilen Mittel- und Ostdeutschlands, etwa aus Sachsen, Thüringen, dem Vogtland, Franken und dem Bayerischen Wald. Sie zählen zu den »armen Seelen«. Als ihre Herrin gilt an der Saale die Buschgroßmutter.",
+        "stories_and_traits": "Sie sind klein, alt und grau, tragen Kleider aus Moos und haben wildes weißes Haar. Sie spinnen, singen und backen und sollen Kräuter kennen. Wer sie verspottet, wird krank. Wer ihnen Brot oder Tuch schenkt, hat Glück. Kümmelbrot mögen sie nicht. Vor der Wilden Jagd müssen sie sich fürchten, ein Kreuz am Baumstumpf schützt sie.",
+        "today": "Heute kennt man sie vor allem aus Sagenbüchern. Sie erinnern daran, dass der Wald ein Zuhause für viele ist und dass man freundlich mit ihm umgehen soll.",
+        "think_about_it": "Warum sollte man Wesen, die man nicht kennt, mit Respekt behandeln?"
+      },
+      "en": {
+        "summary": "The Moosweiblein are small forest spirits in German tales. They live in moss, hollow trees and holes in the ground.",
+        "origin_and_history": "They are known from large parts of central and eastern Germany, such as Saxony, Thuringia, the Vogtland, Franconia and the Bavarian Forest. They are counted among the \"poor souls\". Along the Saale river their mistress is the Buschgroßmutter.",
+        "stories_and_traits": "They are small, old and grey, wear clothes of moss and have wild white hair. They spin, sing and bake and are said to know herbs. Whoever mocks them falls ill. Whoever gives them bread or cloth has luck. They dislike caraway bread. They must fear the Wild Hunt, and a cross cut into a tree stump protects them.",
+        "today": "Today they are mainly known from books of folk tales. They remind us that the forest is a home for many, and that we should treat it kindly.",
+        "think_about_it": "Why should you treat beings you do not know with respect?"
+      }
+    },
+    "quellen": ["https://de.wikipedia.org/wiki/Moosweiblein", "https://de.wikipedia.org/wiki/Moosleute"],
+    "korrekturen": "Entwurf: »winzige Moosleute von der Wilden Jagd gejagt, an die Gesundheit des Waldes gebunden« ist nur teilweise belegt. Belegt: Jagd durch den wilden Jäger, Kräuterwissen, Schutz durch Kreuz am Baumstumpf; Bindung an die »Gesundheit des Waldes« ist moderne Deutung und nicht belegt, weggelassen. Die Moosleute-Seite ist nur eine Begriffsklärung.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": {"de": "Welches Brot mögen die Moosweiblein nicht?", "en": "Which bread do the Moosweiblein dislike?"},
+        "antworten": {
+          "de": ["Kümmelbrot", "Roggenbrot", "Honigbrot"],
+          "en": ["Caraway bread", "Rye bread", "Honey bread"]
+        }
+      },
+      {
+        "frage": {"de": "Woraus bestehen ihre Kleider meist?", "en": "What are their clothes usually made of?"},
+        "antworten": {
+          "de": ["Aus Moos", "Aus Wolle", "Aus Seide"],
+          "en": ["Moss", "Wool", "Silk"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Manche Holzfäller lassen einen Kanten Brot am Baumstumpf liegen, ohne zu sagen, für wen.",
+      "en": "Some woodcutters leave a crust of bread on a tree stump without saying who it is for."
+    },
+    "gruss": {
+      "de": "Pst, leise! Hörst du die wilden Jäger noch? Ich bin so hungrig und müde.",
+      "en": "Shh, quiet! Can you still hear the wild hunters? I am so hungry and tired."
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "brot",
+      "bitte": {"de": "Hast du ein Stück Brot für mich? Aber bitte keins mit Kümmel!", "en": "Have you got a piece of bread for me? But please none with caraway!"},
+      "dank": {"de": "Danke, Menschenkind! Dafür verrate ich dir, wo die guten Kräuter wachsen.", "en": "Thank you, human child! For that I will tell you where the good herbs grow."}
+    },
+    "gespraech": null
+  },
+  "schlangenk-nig": {
+    "name": {"de": "Schlangenkönig", "en": "Snake King"},
+    "hintergrund": {
+      "de": "Schutzgeist des Spreewalds mit goldener Krone. Armen, ehrlichen Menschen soll er eine Krone schenken.",
+      "en": "Guardian spirit of the Spreewald with a golden crown. He is said to give a crown to poor, honest people."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Schlangenkönig ist ein Schutzgeist aus dem Spreewald. Er trägt eine goldene Krone.",
+        "origin_and_history": "Im Spreewald wurde der Schlangenkönig als Schutzgeist verehrt. Ein möglicher wahrer Kern: Ringelnattern legen ihre Eier an hochwassersicheren Stellen ab. Ihr Auftreten zeigte also einen sicheren Bauplatz an. Schlangen galten deshalb als gutes Zeichen für einen Wohnort.",
+        "stories_and_traits": "In vielen Erzählungen schenkt er armen, ehrlichen Menschen eine Krone und hilft ihnen so aus der Not. Im Märchen vom Grafen von Lynar lockt der Graf ihn mit einem weißen Tuch, nimmt ihm die Krone ab und wird reich. Ein Fischer entkommt den herbeigerufenen Schlangen, indem er seinen Mantel zurückwirft.",
+        "today": "An alten Spreewaldhäusern sieht man gekreuzte, gekrönte Schlangen am Giebel. Heute gibt es den Schlangenkönig als Denkmal, Hotelnamen und Kräuterlikör. Im Wappen von Burg (Spreewald) ist er auch zu finden.",
+        "think_about_it": "Warum galt eine Schlange früher als gutes Zeichen für einen Wohnort?"
+      },
+      "en": {
+        "summary": "The Snake King is a guardian spirit from the Spreewald. He wears a golden crown.",
+        "origin_and_history": "In the Spreewald the Snake King was honoured as a guardian spirit. A possible true core: grass snakes lay their eggs in places safe from floods. Their presence therefore showed a safe building site. Snakes were thus seen as a good sign for a place to live.",
+        "stories_and_traits": "In many stories he gives a crown to poor, honest people and so helps them out of need. In the tale of Count Lynar, the count lures him with a white cloth, takes his crown and becomes rich. A fisherman escapes the snakes that the king calls by throwing back his coat.",
+        "today": "On old Spreewald houses you can see crossed, crowned snakes on the gable. Today the Snake King is a monument, a hotel name and an herbal liqueur. He is also in the coat of arms of Burg (Spreewald).",
+        "think_about_it": "Why was a snake once seen as a good sign for a place to live?"
+      }
+    },
+    "quellen": ["https://de.wikipedia.org/wiki/Schlangenkönig"],
+    "korrekturen": "Entwurf: »Krone gibt Weisheit oder Glück«, »baltisch/slawisch« nicht geprüft. Belegt ist der Spreewald (Sorben/Wenden-Gegend) als Schutzgeist mit goldener Krone, die arme Menschen reich macht. Weisheit nicht belegt; Verbindung zu baltischen Schlangenkönigen nicht geprüft, weggelassen. Nur eine Quelle gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": {"de": "Wo wurde der Schlangenkönig als Schutzgeist verehrt?", "en": "Where was the Snake King honoured as a guardian spirit?"},
+        "antworten": {
+          "de": ["Im Spreewald", "Im Harz", "Am Bodensee"],
+          "en": ["In the Spreewald", "In the Harz", "At Lake Constance"]
+        }
+      },
+      {
+        "frage": {"de": "Womit lockte der Graf von Lynar den Schlangenkönig?", "en": "What did Count Lynar use to lure the Snake King?"},
+        "antworten": {
+          "de": ["Mit einem weißen Tuch", "Mit einer Flöte", "Mit einem Fass Milch"],
+          "en": ["A white cloth", "A flute", "A barrel of milk"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Im Spreewald erzählt man, auf manchem Dach sitze ein gekröntes Schlangenpaar und halte Wache.",
+      "en": "In the Spreewald they say a crowned pair of snakes sits on some roofs and keeps watch."
+    },
+    "gruss": {
+      "de": "Sssei gegrüßt, Wanderer. Mein Volk ssspricht gut von ehrlichen Leuten.",
+      "en": "Sssalutations, wanderer. My people ssspeak well of honest folk."
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "milch",
+      "bitte": {"de": "Es ist heiß, und mein Volk ist durstig. Kannst du eine Kanne Milch bringen?", "en": "It is hot and my people are thirsty. Can you bring a jug of milk?"},
+      "dank": {"de": "Ehrlich gebracht, ehrlich belohnt. Sssieh dich am Wegrand um, nicht jedes Gold glänzt auf den ersten Blick.", "en": "Honestly brought, honestly rewarded. Look around at the wayside, not all gold shines at first sight."}
+    },
+    "gespraech": null
+  },
+  "wildmandli": {
+    "name": {"de": "Wildmandli", "en": "Wildmandli"},
+    "hintergrund": {
+      "de": "Wilde Leute der Alpen: behaart, scheu, kennen die Natur. Manchmal helfen sie den Menschen, manchmal ärgern sie sie.",
+      "en": "Wild folk of the Alps: hairy, shy, knowing nature. Sometimes they help people, sometimes they annoy them."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Wildmandli (oder Wildmannli) sind wilde Männer aus den Sagen der Alpen. Sie leben im Wald und im Gebirge.",
+        "origin_and_history": "Die Sagen vom wilden Mann sind in ganz Europa verbreitet. Aus den Alpen kennt man sie vor allem aus Erzählungen des 19. Jahrhunderts. Im Mittelalter malte man wilde Männer als behaarte Gestalten mit Keule oder ausgerissenem Baum.",
+        "stories_and_traits": "In den Alpensagen können sie gefährlich sein, aber auch hilfreich: Sie sollen den Menschen gezeigt haben, wie man Käse und Butter macht. Sie beschützten die Gämsen, und wer sich als Jäger nicht an ihre Regeln hielt, dem erging es schlecht.",
+        "today": "Wilde Männer erscheinen in Wappen, zum Beispiel von Lappeenranta und Antwerpen. Bei Festen und Fasnacht gibt es sie als Masken.",
+        "think_about_it": "Warum erzählen sich Menschen gern von Wesen am Rand der Gesellschaft?"
+      },
+      "en": {
+        "summary": "Wildmandli (or Wildmannli) are wild men from Alpine tales. They live in the forest and in the mountains.",
+        "origin_and_history": "Tales of the wild man are found all over Europe. From the Alps they are mainly known from 19th-century stories. In the Middle Ages wild men were painted as hairy figures with a club or an uprooted tree.",
+        "stories_and_traits": "In Alpine tales they can be dangerous but also helpful: they are said to have shown people how to make cheese and butter. They protected the chamois, and hunters who broke their rules fared badly.",
+        "today": "Wild men appear in coats of arms, for example of Lappeenranta and Antwerp. At festivals and carnival they appear as masks.",
+        "think_about_it": "Why do people like to tell stories about beings on the edge of society?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Wild_man"],
+    "korrekturen": "Entwurf: »kleine wilde Männer der Alpenwälder«: Größe nicht belegt (nur die Verkleinerungsform -li im Namen), weggelassen. Die deutsche Wikipedia-Seite war nicht auffindbar; belegt nur über die allgemeine Seite »Wild man« (Alpen-Abschnitt). Die Verbindung zu Einsiedlern ist eine Deutung der Seite für das Mittelalter allgemein, nicht für die Wildmandli. Nur eine Quelle gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {"de": "Was sollen die Wildmandli den Menschen beigebracht haben?", "en": "What are the Wildmandli said to have taught people?"},
+        "antworten": {
+          "de": ["Käse und Butter zu machen", "Häuser aus Stein zu bauen", "Pferde zu reiten"],
+          "en": ["To make cheese and butter", "To build houses of stone", "To ride horses"]
+        }
+      },
+      {
+        "frage": {"de": "Welche Tiere beschützten sie?", "en": "Which animals did they protect?"},
+        "antworten": {
+          "de": ["Gämsen", "Wölfe", "Bienen"],
+          "en": ["Chamois", "Wolves", "Bees"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Auf der Alm erzählt man, dass nachts jemand Käse im Keller lässt und am Morgen nur ein behaartes Fußspur-Paar bleibt.",
+      "en": "On the alpine pasture they say something visits the cheese cellar at night and in the morning only a pair of hairy footprints remains."
+    },
+    "gruss": {
+      "de": "Hoi! Du bist weit oben, Wanderer. Bist du auch so schlau wie die Gämsen?",
+      "en": "Hoi! You are high up, wanderer. Are you as clever as the chamois?"
+    },
+    "raetsel": {
+      "frage": {"de": "Ich habe Städte, aber keine Häuser, Berge, aber keine Bäume, und Wasser, aber keine Fische. Was bin ich?", "en": "I have cities but no houses, mountains but no trees, and water but no fish. What am I?"},
+      "antworten": {
+        "de": ["Eine Landkarte", "Ein Traum", "Ein Buch"],
+        "en": ["A map", "A dream", "A book"]
+      },
+      "geloest": {"de": "Hoi, gut gemacht! Du kennst dich in den Bergen aus.", "en": "Hoi, well done! You know your way around the mountains."},
+      "falsch": {"de": "Nicht ganz. Es ist eine Landkarte.", "en": "Not quite. It is a map."}
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "huldra": {
+    "name": {"de": "Huldra", "en": "Huldra"},
+    "hintergrund": {
+      "de": "Schöne Waldfrau Skandinaviens mit verstecktem Kuh- oder Fuchsschwanz. Sie kann freundlich zu Köhlern sein.",
+      "en": "Beautiful forest woman of Scandinavia with a hidden cow's or fox's tail. She can be kind to charcoal burners."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Huldra ist eine Waldfrau aus der skandinavischen Sagenwelt. Sie sieht aus wie ein Mensch, versteckt aber tierische Merkmale.",
+        "origin_and_history": "Ihr Name kommt wohl von einer Wortwurzel für »verhüllt« oder »geheim«. In Norwegen heißt sie Huldra, in Schweden Skogsrå oder Tallemaja, bei den Sámi Ulda.",
+        "stories_and_traits": "Sie wirkt wunderschön, hat aber haarige Beine und einen Schwanz wie eine Kuh oder ein Fuchs. Ihr Rücken kann aussehen wie ein hohler Baum. Das verbirgt sie unter langer Kleidung. Köhlern gegenüber gilt sie als freundlich: Sie soll ihre Meiler bewacht haben, während die Männer schliefen, und bekam dafür Essen hingestellt.",
+        "today": "Die Huldra begegnet einem in Büchern, Spielen und Filmen mit skandinavischen Motiven.",
+        "think_about_it": "Warum wünschen sich Menschen, die allein im Wald arbeiten, eine Beschützerin?"
+      },
+      "en": {
+        "summary": "The huldra is a forest woman of Scandinavian folklore. She looks human but hides animal features.",
+        "origin_and_history": "Her name probably comes from a word root meaning \"covered\" or \"secret\". In Norway she is huldra, in Sweden skogsrå or Tallemaja, among the Sámi ulda.",
+        "stories_and_traits": "She looks beautiful but has hairy legs and a tail like a cow's or a fox's. Her back can look like a hollow tree. She hides this under long clothing. She is said to be kind to charcoal burners: she watched their kilns while the men slept and was left food in return.",
+        "today": "The huldra appears in books, games and films with Scandinavian themes.",
+        "think_about_it": "Why might people working alone in the forest wish for a protector?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Hulder"],
+    "korrekturen": "Entwurf: »kann Menschen heiraten, wenn sie den Schwanz verliert« (Taufe/Eheschluss als Deutung) war auf der gelesenen Seite nicht belegt; weggelassen. Belegt: versteckter Kuh-/Fuchsschwanz, hohler Rücken, freundlich zu Köhlern. Nur eine Quelle gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": {"de": "Was versteckt die Huldra unter ihrer Kleidung?", "en": "What does the huldra hide under her clothing?"},
+        "antworten": {
+          "de": ["Einen Kuh- oder Fuchsschwanz", "Ein Paar Flügel", "Ein Geweih"],
+          "en": ["A cow's or fox's tail", "A pair of wings", "Antlers"]
+        }
+      },
+      {
+        "frage": {"de": "Wem gegenüber gilt die Huldra als freundlich?", "en": "To whom is the huldra said to be kind?"},
+        "antworten": {
+          "de": ["Köhlern", "Fischern", "Soldaten"],
+          "en": ["Charcoal burners", "Fishermen", "Soldiers"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Köhler erzählen, ihr Meiler sei einmal ganz allein heil durch die Nacht gekommen, obwohl alle schliefen.",
+      "en": "Charcoal burners say their kiln once came safely through the night all by itself while everyone slept."
+    },
+    "gruss": {
+      "de": "Guten Abend, Wanderer. Verzeih, wenn ich mich nicht umdrehe, mein Rock ist lang.",
+      "en": "Good evening, wanderer. Forgive me if I do not turn around, my skirt is long."
+    },
+    "raetsel": {
+      "frage": {"de": "Je mehr du davon nimmst, desto mehr lässt du zurück. Was ist es?", "en": "The more of them you take, the more you leave behind. What are they?"},
+      "antworten": {
+        "de": ["Schritte", "Äpfel", "Münzen"],
+        "en": ["Footsteps", "Apples", "Coins"]
+      },
+      "geloest": {"de": "Klug! Dann wirst du dich nie im Wald verlaufen.", "en": "Clever! Then you will never get lost in the forest."},
+      "falsch": {"de": "Nein. Es sind Schritte, Wanderer.", "en": "No. It is footsteps, wanderer."}
+    },
+    "hilfe": {
+      "gegenstand": "brot",
+      "bitte": {"de": "Die Köhler vergessen oft meinen Anteil. Hast du etwas Brot für mich?", "en": "The charcoal burners often forget my share. Have you some bread for me?"},
+      "dank": {"de": "Gut so! Wer mich ehrt, den führe ich durch den Wald.", "en": "Good! Whoever honours me, I will lead through the forest."}
+    },
+    "gespraech": null
+  },
+  "laum": {
+    "name": {"de": "Laumė", "en": "Laumė"},
+    "hintergrund": {
+      "de": "Baltische Fee, Spinnerin und Weberin. Sie kommt als Schützerin von Waisen und kann Wetter machen.",
+      "en": "Baltic fairy, spinner and weaver. A protector of orphans who can make weather."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Laumė (lettisch Lauma) ist ein feenhafter Geist aus dem litauischen und lettischen Volksglauben. Sie gilt als Schützerin von Waisen.",
+        "origin_and_history": "Ursprünglich war sie wohl ein Himmelswesen, das aus Mitleid mit den Menschen zur Erde kam. Sie lebte an Seen, in Badehäusern und im Wald. Mit der Schicksalsgöttin Laima wird sie in der Forschung verglichen, wie eng beide zusammengehören, ist aber nicht klar.",
+        "stories_and_traits": "Sie kann sich in ein Tier verwandeln, etwa in eine Stute oder Ziege, und fürchtet Eisen. Berühmt ist sie als Spinnerin und Weberin: Der Regenbogen hieß ihr verlorenes Band, und in Lettland spinnt Lauma dem Kind das »Tuch des Lebens«. Ein Märchen erzählt von einem Kind auf dem Feld, das die Laumės versorgen und die Mutter belohnen.",
+        "today": "Es gibt Skulpturen von ihr in Litauen, und »Lauma« ist ein lettischer Mädchenname.",
+        "think_about_it": "Warum wurde das Spinnen und Weben in vielen Kulturen mit dem Schicksal verbunden?"
+      },
+      "en": {
+        "summary": "The Laumė (Latvian Lauma) is a fairy-like spirit from Lithuanian and Latvian folk belief. She is seen as a guardian of orphans.",
+        "origin_and_history": "She was originally probably a sky being who came to earth out of pity for people. She lived by lakes, in bathhouses and in the forest. Scholars compare her with the fate goddess Laima, but how closely the two belong together is not clear.",
+        "stories_and_traits": "She can turn into an animal, such as a mare or goat, and fears iron. She is famous as a spinner and weaver: the rainbow was called her lost ribbon, and in Latvia Lauma spins the \"cloth of life\" for a child. A tale tells of a child in a field that the Laumės look after, rewarding the mother.",
+        "today": "There are sculptures of her in Lithuania, and \"Lauma\" is a Latvian girl's name.",
+        "think_about_it": "Why was spinning and weaving linked to fate in so many cultures?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Laum%C4%97"],
+    "korrekturen": "Entwurf: »Waldfrau«, Region »baltisch-finnisch« korrigiert: sie gehört zum litauischen und lettischen (baltischen, nicht finnischen) Volksglauben, ist feenhafter Geist an Seen, Badehäusern und Wald. Die Verbindung zu Laima ist nur als Vergleich der Forschung genannt; das genaue Verhältnis bleibt unklar. Nur eine Quelle gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {"de": "Was nannte man den Regenbogen im Volksglauben?", "en": "What was the rainbow called in folk belief?"},
+        "antworten": {
+          "de": ["Das verlorene Band der Laumės", "Die Brücke der Laumės", "Die Krone der Laumės"],
+          "en": ["The lost ribbon of the Laumės", "The bridge of the Laumės", "The crown of the Laumės"]
+        }
+      },
+      {
+        "frage": {"de": "Wovor fürchtet sich die Laumė?", "en": "What does the Laumė fear?"},
+        "antworten": {
+          "de": ["Vor Eisen", "Vor Wasser", "Vor Honig"],
+          "en": ["Iron", "Water", "Honey"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Am Seeufer, sagt man, hängt manchmal ein Band in der Luft, bunt wie ein Regenbogen, den niemand aufgespannt hat.",
+      "en": "By the lake, they say, a ribbon sometimes hangs in the air, colourful as a rainbow that nobody has hung."
+    },
+    "gruss": {
+      "de": "Ich spinne und webe, Menschenkind. Komm, bleib stehen, ich habe eine Frage.",
+      "en": "I spin and weave, human child. Come, stand still, I have a question."
+    },
+    "raetsel": {
+      "frage": {"de": "Ich habe ein Auge, aber ich kann nicht sehen. Was bin ich?", "en": "I have an eye, but I cannot see. What am I?"},
+      "antworten": {
+        "de": ["Eine Nadel", "Ein Stein", "Eine Eule"],
+        "en": ["A needle", "A stone", "An owl"]
+      },
+      "geloest": {"de": "Fein gewebt! Der Faden deines Gedankens ist stark.", "en": "Finely woven! The thread of your thought is strong."},
+      "falsch": {"de": "Der Faden reißt: Es ist eine Nadel.", "en": "The thread snaps: it is a needle."}
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "leshy": {
+    "name": {"de": "Leshy", "en": "Leshy"},
+    "hintergrund": {
+      "de": "Slawischer Waldgeist, Hüter der Tiere. Er führt Reisende in die Irre, hilft aber auch Verirrten.",
+      "en": "Slavic forest spirit, guardian of the animals. He leads travellers astray but also helps the lost."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Leshy ist ein Waldgeist aus der slawischen Überlieferung. Er beschützt den Wald und seine Tiere.",
+        "origin_and_history": "Man erzählte sich von ihm in vielen slawischen Ländern. Alte Erzählungen beschreiben ihn baumartig, spätere eher menschlich, mit zottigem Haar und Bart. Er kann seine Gestalt und Größe ändern und wirft angeblich keinen Schatten.",
+        "stories_and_traits": "Er lockt Menschen mit falschen Rufen, auch in der Stimme von Freunden, vom Weg ab. Manche merken später, dass sie fast zu Hause waren. Wer sich im Wald schlecht benimmt, den bestraft er. Verirrten zeigt er auch den Weg oder wo Pilze und Beeren wachsen. Als Gegenmittel galt, die Kleider verkehrt herum anzuziehen.",
+        "today": "Heute stellt man ihn sich oft als großen Mann mit grauem oder grünem Haar vor. Er taucht in Filmen wie »Mavka« und in Computerspielen auf.",
+        "think_about_it": "Warum kann man sich im Wald so leicht verirren, und was kann man dagegen tun?"
+      },
+      "en": {
+        "summary": "The Leshy is a forest spirit from Slavic tradition. He guards the forest and its animals.",
+        "origin_and_history": "People told of him in many Slavic countries. Old tales describe him as tree-like, later ones more human, with shaggy hair and a beard. He can change shape and size and is said to cast no shadow.",
+        "stories_and_traits": "He lures people off the path with false calls, even in the voices of friends. Some later find out they were nearly home. Whoever behaves badly in the forest is punished by him. He also shows lost people the way or where mushrooms and berries grow. Putting your clothes on inside out was said to break his spell.",
+        "today": "Today he is often imagined as a tall man with grey or green hair. He appears in films such as \"Mavka\" and in video games.",
+        "think_about_it": "Why is it so easy to get lost in a forest, and what can you do about it?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Leshy"],
+    "korrekturen": "Entwurf im Kern bestätigt (Waldhüter, führt in die Irre, Kleider verkehrt herum, Opfergaben). Ergänzt: er kann auch helfen. Hinweis zum Kinderentführen weggelassen. Nur eine Quelle gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": {"de": "Was soll den Bann des Leshy brechen?", "en": "What is said to break the Leshy's spell?"},
+        "antworten": {
+          "de": ["Kleider verkehrt herum anziehen", "Laut singen", "Im Kreis laufen"],
+          "en": ["Wearing your clothes inside out", "Singing loudly", "Walking in circles"]
+        }
+      },
+      {
+        "frage": {"de": "Wie lockt der Leshy Menschen vom Weg ab?", "en": "How does the Leshy lure people off the path?"},
+        "antworten": {
+          "de": ["Mit falschen Rufen und nachgemachten Stimmen", "Mit Gold im Moos", "Mit hellen Laternen"],
+          "en": ["With false calls and imitated voices", "With gold in the moss", "With bright lanterns"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Pilzsammler erzählen, jemand habe sie beim Namen gerufen, obwohl sie allein waren, und plötzlich lagen sie im falschen Tal.",
+      "en": "Mushroom pickers say someone called them by name though they were alone, and suddenly they were in the wrong valley."
+    },
+    "gruss": {
+      "de": "Hehe! Wohin des Weges, Menschlein? Hier im Wald bestimme ich den Weg.",
+      "en": "Hehe! Where to, little human? Here in the forest I decide the path."
+    },
+    "raetsel": {
+      "frage": {"de": "Was hat Wurzeln, die niemand sieht, ist höher als alle Bäume und wächst doch nie?", "en": "What has roots nobody sees, is taller than trees and yet never grows?"},
+      "antworten": {
+        "de": ["Ein Berg", "Ein Pilz", "Ein Turm"],
+        "en": ["A mountain", "A mushroom", "A tower"]
+      },
+      "geloest": {"de": "Richtig! Dann findest du vielleicht heraus aus meinem Wald.", "en": "Right! Then maybe you will find your way out of my forest."},
+      "falsch": {"de": "Falsch gedacht. Es ist ein Berg, und jetzt geh im Kreis.", "en": "Wrong thought. It is a mountain, and now walk in circles."}
+    },
+    "hilfe": {
+      "gegenstand": "brot",
+      "bitte": {"de": "Ein Stück Brot mit Salz, wie es sich für den Herrn des Waldes gehört. Hast du eins?", "en": "A piece of bread with salt, as is proper for the lord of the forest. Have you one?"},
+      "dank": {"de": "Hm, du hast Manieren. Ich zeige dir, wo die Beeren wachsen.", "en": "Hm, you have manners. I will show you where the berries grow."}
+    },
+    "gespraech": null
+  },
+  "mavka": {
+    "name": {"de": "Mavka", "en": "Mavka"},
+    "hintergrund": {
+      "de": "Ukrainischer Waldgeist: schöne junge Frau ohne Schatten und Spiegelbild. Lesja Ukrajinka machte sie berühmt.",
+      "en": "Ukrainian forest spirit: a beautiful young woman with no shadow or reflection. Lesya Ukrainka made her famous."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Mavka ist ein Waldgeist aus der ukrainischen Volksüberlieferung. Sie wird als schöne junge Frau mit langem Haar beschrieben.",
+        "origin_and_history": "Der Name kommt von einer slawischen Wortwurzel für »die Toten«. Man glaubte, Mavkas seien Seelen von Mädchen, die zu früh oder auf tragische Weise gestorben sind, besonders ungetauft gestorbener Kinder. Im Volk gab es einen Brauch zu Pfingsten, um solche Seelen zu retten.",
+        "stories_and_traits": "Mavkas werfen weder Schatten noch Spiegelbild. Sie leben in Gruppen in Wäldern und Höhlen, spinnen Flachs und tanzen zu Pfingsten. Man erzählt, dass sie junge Männer in den Wald locken. Manche Erzählungen sagen aber auch, sie hüteten Vieh und hielten wilde Tiere fern.",
+        "today": "Lesja Ukrajinka schrieb das Stück »Waldlied« (Lisova pisnja) über eine Mavka. 2023 kam der Zeichentrickfilm »Mavka: Waldlied« in die Kinos. Die Mavka gilt heute als Sinnbild der ukrainischen Natur.",
+        "think_about_it": "Warum erzählt man sich solche Geschichten von Mädchen, die vor ihrer Zeit gestorben sind?"
+      },
+      "en": {
+        "summary": "The Mavka is a forest spirit from Ukrainian folk tradition. She is described as a beautiful young woman with long hair.",
+        "origin_and_history": "The name comes from a Slavic word root for \"the dead\". Mavkas were believed to be souls of girls who died too early or tragically, especially unbaptised infants. There was a folk custom at Pentecost to save such souls.",
+        "stories_and_traits": "Mavkas cast no shadow and no reflection. They live in groups in forests and caves, spin flax and dance at Pentecost. It is said they lure young men into the forest. Other tales say they tended cattle and kept wild animals away.",
+        "today": "Lesya Ukrainka wrote the play \"The Forest Song\" about a Mavka. In 2023 the animated film \"Mavka: The Forest Song\" came out. Today the Mavka is a symbol of Ukrainian nature.",
+        "think_about_it": "Why do people tell such stories about girls who died before their time?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Mavka"],
+    "korrekturen": "Entwurf: »Frauen, die unverheiratet oder ungeboren starben« korrigiert: belegt sind Mädchen, die unnatürlich oder zu früh starben, besonders ungetaufte Kinder. »Kitzeln zu Tode« absichtlich nicht übernommen. Nur eine Quelle gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {"de": "Was fehlt der Mavka im Wasser und in der Sonne?", "en": "What is missing from the Mavka in water and in the sun?"},
+        "antworten": {
+          "de": ["Spiegelbild und Schatten", "Haar und Hände", "Stimme und Namen"],
+          "en": ["Reflection and shadow", "Hair and hands", "Voice and name"]
+        }
+      },
+      {
+        "frage": {"de": "Welches Stück von Lesja Ukrajinka handelt von einer Mavka?", "en": "Which play by Lesya Ukrainka is about a Mavka?"},
+        "antworten": {
+          "de": ["Das Waldlied", "Der Sommertraum", "Die Wolfsnacht"],
+          "en": ["The Forest Song", "The Summer Dream", "The Wolf Night"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Im Wald sieht man zu Pfingsten manchmal Tanzspuren auf der Lichtung, aber keine Fußabdrücke im Tau.",
+      "en": "At Pentecost you sometimes see dance marks in the clearing, but no footprints in the dew."
+    },
+    "gruss": {
+      "de": "Hörst du den Wald singen? Er singt nur für den, der still ist.",
+      "en": "Do you hear the forest sing? It sings only for those who are quiet."
+    },
+    "raetsel": {
+      "frage": {"de": "Ich habe keine Stimme, doch ich antworte dir. Was bin ich?", "en": "I have no voice, yet I answer you. What am I?"},
+      "antworten": {
+        "de": ["Ein Echo", "Ein Vogel", "Ein Fluss"],
+        "en": ["An echo", "A bird", "A river"]
+      },
+      "geloest": {"de": "Ja, das Echo. Der Wald antwortet dir immer.", "en": "Yes, the echo. The forest always answers you."},
+      "falsch": {"de": "Nein, es ist das Echo. Hör noch einmal hin.", "en": "No, it is the echo. Listen again."}
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "basajaun": {
+    "name": {"de": "Basajaun", "en": "Basajaun"},
+    "hintergrund": {
+      "de": "Baskischer Herr des Waldes, riesig und behaart. Er hütet Schafe und soll als Erster Korn gebaut haben.",
+      "en": "Basque lord of the forest, huge and hairy. He guards sheep and is said to have been the first to grow grain."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Basajaun ist ein riesiger, behaarter Waldmensch aus der baskischen Sagenwelt. Sein Name heißt »Herr des Waldes«.",
+        "origin_and_history": "Er gilt als der erste Bauer, der den Menschen den Getreideanbau beibrachte, und auch als erster Schmied und Müller. In den Sagen stehlen Menschen ihm die Geheimnisse von Säge, Mühlwelle und Schweißen. In manchen Erzählungen erwirbt der Schelm San Martin Txiki das Wissen von den Basajaunak und gibt es weiter.",
+        "stories_and_traits": "Er geht aufrecht, ein Fuß ist normal, der andere rund wie ein Baumstumpf. Er beschützt Schafherden vor Wölfen und Stürmen. Bevor ein Sturm kommt, heult er in den Bergen, um die Hirten zu warnen. Wenn die Glocken der Herde klingen, wissen die Hirten, dass er wacht.",
+        "today": "Sein Name lebt in Orten wie Basajaundegi weiter. Aus den Pyrenäen gibt es noch Ortsnamen, die an ihn erinnern.",
+        "think_about_it": "Warum erzählen sich Menschen, dass ihr wichtigstes Wissen gestohlen oder erbeutet wurde?"
+      },
+      "en": {
+        "summary": "The Basajaun is a huge, hairy forest man from Basque mythology. His name means \"lord of the forest\".",
+        "origin_and_history": "He is said to be the first farmer who taught people to grow grain, and also the first blacksmith and miller. In the tales people steal from him the secrets of the saw, the mill axle and welding. In some tales the trickster San Martin Txiki gets the knowledge from the basajaunak and passes it on.",
+        "stories_and_traits": "He walks upright, one foot normal, the other round like a tree stump. He protects sheep flocks from wolves and storms. Before a storm comes he howls in the mountains to warn the shepherds. When the bells of the flock ring, shepherds know he is watching.",
+        "today": "His name lives on in places such as Basajaundegi. Place names in the Basque and Aragonese regions still recall him.",
+        "think_about_it": "Why do people say that their most important knowledge was stolen or won from someone else?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Basajaun"],
+    "korrekturen": "Entwurf bestätigt: Lehrer von Ackerbau und Metallarbeit, Hüter der Herden. Präzisiert: Das Wissen wird ihm in Sagen gestohlen oder von San Martin Txiki erworben, je nach Fassung (so wie der Entwurf selbst vermerkt). Nur eine Quelle gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": {"de": "Was ist an den Füßen des Basajaun besonders?", "en": "What is special about the Basajaun's feet?"},
+        "antworten": {
+          "de": ["Ein Fuß ist rund wie ein Baumstumpf", "Er hat Hufe", "Er hat Schwimmhäute"],
+          "en": ["One foot is round like a tree stump", "He has hooves", "He has webbed feet"]
+        }
+      },
+      {
+        "frage": {"de": "Was tut der Basajaun, wenn ein Sturm naht?", "en": "What does the Basajaun do when a storm approaches?"},
+        "antworten": {
+          "de": ["Er heult, um die Hirten zu warnen", "Er verschwindet im Wald", "Er zündet ein Feuer an"],
+          "en": ["He howls to warn the shepherds", "He vanishes into the forest", "He lights a fire"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Hirten in den Pyrenäen sagen, wenn die Schafglocken ruhig bleiben, obwohl es heult, sei jemand Großes in der Nähe.",
+      "en": "Shepherds in the Pyrenees say that if the sheep bells stay calm though something howls, someone big is nearby."
+    },
+    "gruss": {
+      "de": "Kein Grund zu fürchten, Wanderer. Ich bin der, der die Schafe bewacht.",
+      "en": "No need to fear, wanderer. I am the one who watches the sheep."
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "korn",
+      "bitte": {"de": "Ich habe den Menschen einst das Korn gezeigt. Bring mir einen Sack davon, damit ich sehe, was daraus wurde.", "en": "Once I showed people the grain. Bring me a sack of it so I can see what became of it."},
+      "dank": {"de": "Gutes Korn! Du darfst sicher durch meinen Wald gehen.", "en": "Good grain! You may walk safely through my forest."}
+    },
+    "gespraech": null
+  },
+  "chuhaister": {
+    "name": {"de": "Chuhaister", "en": "Chuhaister"},
+    "hintergrund": {
+      "de": "Riesiger Waldmann der Karpaten, verflucht zum ewigen Wandern. Er hilft Verirrten und tanzt schneller als jeder Mensch.",
+      "en": "Giant forest man of the Carpathians, cursed to wander forever. He helps the lost and dances faster than any human."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Chuhaister (ukrainisch Tschuhajster) ist ein Waldgeist der ukrainischen Karpaten, besonders bei den Huzulen.",
+        "origin_and_history": "Die Sage sagt, er sei einst ein gewöhnlicher Mensch gewesen, der seinem Nachbarn Unrecht tat. Zur Strafe muss er für immer durch Wälder und Berge wandern und kann nicht sterben. Es gibt nur wenige Aufzeichnungen und Studien über ihn.",
+        "stories_and_traits": "Er ist ein Riese mit langem Haar, weißem Bart und fellbedeckter Haut und trägt oft keine Kleider mehr, weil sie abgenutzt sind. Er tut Menschen meist nichts, wärmt sich an ihren Feuern, redet mit ihnen und hilft Verirrten aus dem Wald. Sein Tanz ist so schnell, dass er Schuhe zerreißt. Die Huzulen glaubten, man solle auf seinen Ruf nicht antworten, sonst werde man krank.",
+        "today": "Berühmt wurde er durch Mychajlo Kozjubynskyjs Roman »Schatten vergessener Ahnen«, in dem er ein gütiger Beschützer ist. Wie er heute behandelt wird, ist auf der gelesenen Seite nicht beschrieben.",
+        "think_about_it": "Warum sind Wesen, die ewig wandern müssen, in Geschichten oft zugleich traurig und hilfreich?"
+      },
+      "en": {
+        "summary": "The Chuhaister (Ukrainian Chuhaister) is a forest spirit of the Ukrainian Carpathians, especially among the Hutsuls.",
+        "origin_and_history": "The legend says he was once an ordinary person who wronged his neighbour. As punishment he must wander through forests and mountains forever and cannot die. There are only a few records and studies about him.",
+        "stories_and_traits": "He is a giant with long hair, a white beard and fur-covered skin, and often wears no clothes because they wore out. He mostly does people no harm, warms himself at their fires, talks with them and helps lost people out of the forest. His dance is so fast that it wears out shoes. The Hutsuls believed you should not answer his call, or you will fall ill.",
+        "today": "He became famous through Mykhailo Kotsiubynsky's novel \"Shadows of Forgotten Ancestors\", where he is a kind protector. How he is treated today is not described on the page read.",
+        "think_about_it": "Why are beings who must wander forever often both sad and helpful in stories?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Chuhaister"],
+    "korrekturen": "Entwurf: »freundlich zu Hirten« nur teilweise belegt: Belegt ist, dass er Menschen meist nichts tut und Verirrten hilft; in einer Hirtengeschichte wird er per Axt bezwungen und verrät einen Angriff auf die Herde. Der Fluch (ewiges Wandern) ist ergänzt. Nur eine Quelle gelesen; wenig volkskundliche Forschung vorhanden.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": {"de": "Warum muss der Chuhaister für immer wandern?", "en": "Why must the Chuhaister wander forever?"},
+        "antworten": {
+          "de": ["Er tat seinem Nachbarn Unrecht", "Er stahl einen Schatz", "Er verlor seinen Weg"],
+          "en": ["He wronged his neighbour", "He stole a treasure", "He lost his way"]
+        }
+      },
+      {
+        "frage": {"de": "Durch welchen Roman wurde der Chuhaister berühmt?", "en": "Through which novel did the Chuhaister become famous?"},
+        "antworten": {
+          "de": ["Schatten vergessener Ahnen", "Der Karpatenschloss", "Das Waldlied"],
+          "en": ["Shadows of Forgotten Ancestors", "The Carpathian Castle", "The Forest Song"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Holzfäller in den Karpaten stellen manchmal Essen am Weg ab und gehen schnell weiter, ohne sich umzusehen.",
+      "en": "Loggers in the Carpathians sometimes leave food by the path and hurry on without looking back."
+    },
+    "gruss": {
+      "de": "Hu-hu! Ein Feuer! Darf ich mich wärmen, Wanderer? Meine Kleider sind längst zerrissen.",
+      "en": "Hoo-hoo! A fire! May I warm myself, wanderer? My clothes are long worn out."
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "brot",
+      "bitte": {"de": "Holzfäller lassen mir manchmal etwas zu essen da. Hast du ein Stück Brot?", "en": "Loggers sometimes leave me something to eat. Have you a piece of bread?"},
+      "dank": {"de": "Danke! Ich führe dich auf dem kürzesten Weg aus dem Wald.", "en": "Thank you! I will lead you out of the forest by the shortest way."}
+    },
+    "gespraech": null
+  },
+  "samodiva": {
+    "name": {"de": "Samodiva", "en": "Samodiva"},
+    "hintergrund": {
+      "de": "Bulgarische Waldfee, schön und gefährlich. Sie liebt Tanz und Musik und fordert Menschen zum Wettstreit heraus.",
+      "en": "Bulgarian forest fairy, beautiful and dangerous. She loves dance and music and challenges people to contests."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Samodiva ist eine Fee aus der südslawischen Überlieferung, vor allem in Bulgarien und Mazedonien. Sie lebt an Quellen, Flüssen, in Höhlen und Hainen.",
+        "origin_and_history": "Samodiva und »Vila« sind fast dasselbe. Vila ist der weitere Begriff, vor allem in Serbien, Kroatien und Bosnien. Im Herbst und Winter zieht sich die Samodiva ins Land der Drachen zurück.",
+        "stories_and_traits": "Sie ist groß, hat langes helles oder rotes Haar und trägt Weiß mit einem grünen Gürtel. Manche Erzählungen geben ihr Flügel, ihre Flugkraft kommt oft aus ihrem Gewand. Sie liebt Musik und Tanz und fordert Menschen zum Wettstreit heraus, oft mit der Flöte: Wer länger durchhält, gewinnt. Wer ihr Gewand stiehlt, kann sie zur Heirat zwingen, doch sie fliegt später davon.",
+        "today": "Die Samodiva kommt in Gedichten von Hristo Botev und in Geschichten von Elin Pelin vor. Die Samodiwski-Seen im Pirin-Gebirge tragen ihren Namen.",
+        "think_about_it": "Was sagt es über Menschen, dass sie Wesen erfinden, die man nicht einfach besitzen kann?"
+      },
+      "en": {
+        "summary": "The samodiva is a fairy from South Slavic tradition, mainly in Bulgaria and Macedonia. She lives by springs, rivers, in caves and groves.",
+        "origin_and_history": "Samodiva and \"vila\" are almost the same. Vila is the wider term, used especially in Serbia, Croatia and Bosnia. In autumn and winter the samodiva retreats to a land of dragons.",
+        "stories_and_traits": "She is tall, has long fair or red hair and wears white with a green sash. Some tales give her wings; her power of flight often comes from her garment. She loves music and dance and challenges people to contests, often with a flute: whoever lasts longer wins. Whoever steals her garment can force her to marry him, but she later flies away.",
+        "today": "The samodiva appears in poems by Hristo Botev and in stories by Elin Pelin. The Samodivski Lakes in the Pirin Mountains bear her name.",
+        "think_about_it": "What does it say about people that they invent beings who cannot simply be owned?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Samodiva_(mythology)"],
+    "korrekturen": "Entwurf: »tanzen Männer zu Tode vor Erschöpfung« nicht so belegt: belegt sind Tanz- und Musikwettstreit (Mensch gewinnt, wenn er länger durchhält), Verlierern kann Schaden drohen. Nahe Verwandte der Vila: bestätigt (fast gleichbedeutend). Nur eine Quelle gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {"de": "Woher kommt oft die Flugkraft der Samodiva?", "en": "Where does the samodiva's power of flight often come from?"},
+        "antworten": {
+          "de": ["Aus ihrem Gewand", "Aus einem Zauberstab", "Aus einem Flügeltrank"],
+          "en": ["From her garment", "From a magic wand", "From a flying potion"]
+        }
+      },
+      {
+        "frage": {"de": "Wie heißt die Samodiva in Serbien und Kroatien meist?", "en": "What is the samodiva usually called in Serbia and Croatia?"},
+        "antworten": {
+          "de": ["Vila", "Navka", "Rusalka"],
+          "en": ["Vila", "Navka", "Rusalka"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Hirten im Pirin-Gebirge sagen, nachts klinge manchmal eine Flöte aus dem Wald, und wer sie hört, sollte nicht mittanzen.",
+      "en": "Shepherds in the Pirin Mountains say that at night a flute sometimes sounds from the forest, and whoever hears it should not dance along."
+    },
+    "gruss": {
+      "de": "Tanz mit mir, Sterblicher! Wer länger durchhält, gewinnt.",
+      "en": "Dance with me, mortal! Whoever lasts longer wins."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "centaur": {
+    "name": {"de": "Zentauren", "en": "Centaurs"},
+    "hintergrund": {
+      "de": "Wesen mit Menschenoberkörper und Pferdeleib. Die meisten sind wild, Chiron ist weise und lehrt Helden.",
+      "en": "Beings with a human upper body and a horse's body. Most are wild, Chiron is wise and teaches heroes."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Ein Zentaur hat den Oberkörper eines Menschen und den Körper eines Pferdes. Er stammt aus der griechischen Sage.",
+        "origin_and_history": "Man sagte, Zentauren lebten in den Bergen Thessaliens. Woher das Wort stammt, ist unklar. Eine bekannte Theorie meint, Menschen, die nicht reiten konnten, hätten Reiter gesehen und sich ein einziges Wesen vorgestellt. Bewiesen ist das nicht.",
+        "stories_and_traits": "Die meisten Zentauren sind wild. Auf der Hochzeit des Lapithenkönigs Peirithoos wollten sie die Frauen rauben, und Theseus half den Lapithen, sie zu vertreiben. Der Kampf ist auf dem Parthenon zu sehen. Chiron ist anders: ein Lehrer, weise und sanft.",
+        "today": "In Fantasybüchern wie Narnia, Harry Potter und Percy Jackson kommen Zentauren vor. In »Percy Jackson« ist Chiron ein Lehrer.",
+        "think_about_it": "Der Zentaur ist halb Mensch, halb Tier. Was wollten die Griechen damit wohl sagen?"
+      },
+      "en": {
+        "summary": "A centaur has the upper body of a human and the body of a horse. It comes from Greek myth.",
+        "origin_and_history": "Centaurs were said to live in the mountains of Thessaly. Where the word comes from is unclear. A well-known theory says that people who could not ride saw riders and imagined a single creature. This is not proven.",
+        "stories_and_traits": "Most centaurs are wild. At the wedding of the Lapith king Pirithous they tried to carry off the women, and Theseus helped the Lapiths drive them off. The battle can be seen on the Parthenon. Chiron is different: a teacher, wise and gentle.",
+        "today": "Centaurs appear in fantasy books such as Narnia, Harry Potter and Percy Jackson. In \"Percy Jackson\" Chiron is a teacher.",
+        "think_about_it": "The centaur is half human, half animal. What might the Greeks have wanted to say with that?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Centaur"],
+    "korrekturen": "Entwurf: Sternbild »Centaurus« im Wiki-Entwurf auf der gelesenen Seite nicht belegt; weggelassen. »Chiron Lehrer der Helden« nur als Lehrer belegt; die Seite wurde nur bis Zeichen 100000 gelesen. Reiter-Theorie als Theorie, nicht bewiesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": {"de": "Wer hilft den Lapithen im Kampf gegen die Zentauren?", "en": "Who helps the Lapiths in the fight against the centaurs?"},
+        "antworten": {
+          "de": ["Theseus", "Herakles", "Odysseus"],
+          "en": ["Theseus", "Heracles", "Odysseus"]
+        }
+      },
+      {
+        "frage": {"de": "Was erklärt eine bekannte Theorie zum Ursprung der Zentauren?", "en": "What does a well-known theory say about the origin of centaurs?"},
+        "antworten": {
+          "de": ["Menschen sahen zum ersten Mal Reiter", "Man fand große Knochen", "Man sah Wolken am Himmel"],
+          "en": ["People saw riders for the first time", "People found large bones", "People saw clouds in the sky"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Im Gebirge hört man Hufschlag, aber wer nachsieht, findet auch Spuren von Sandalen daneben.",
+      "en": "In the mountains you hear hoofbeats, but whoever looks finds sandal prints next to them."
+    },
+    "gruss": {
+      "de": "Halt, Wanderer! Hier ist unser Land. Bist du Freund oder Feind?",
+      "en": "Halt, wanderer! This is our land. Are you friend or foe?"
+    },
+    "raetsel": {
+      "frage": {"de": "Am Morgen geht es auf vier Beinen, mittags auf zwei, abends auf drei. Was ist das?", "en": "In the morning it goes on four legs, at noon on two, in the evening on three. What is it?"},
+      "antworten": {
+        "de": ["Der Mensch", "Ein Pferd", "Eine Spinne"],
+        "en": ["A human", "A horse", "A spider"]
+      },
+      "geloest": {"de": "Weise! Chiron wäre stolz auf dich.", "en": "Wise! Chiron would be proud of you."},
+      "falsch": {"de": "Nein, es ist der Mensch: Krabbelkind, Erwachsener, Greis mit Stock.", "en": "No, it is a human: crawling child, adult, elder with a stick."}
+    },
+    "hilfe": {
+      "gegenstand": "apfel",
+      "bitte": {"de": "Wir sind lange galoppiert. Hast du einen Apfel für einen müden Reisenden?", "en": "We have galloped a long way. Have you an apple for a tired traveller?"},
+      "dank": {"de": "Danke, du hast Gastfreundschaft gezeigt. Das vergessen wir nicht.", "en": "Thank you, you have shown hospitality. We will not forget it."}
+    },
+    "gespraech": null
+  },
+  "dryad": {
+    "name": {"de": "Nymphen (Dryaden)", "en": "Nymphs (Dryads)"},
+    "hintergrund": {
+      "de": "Baumnymphen der griechischen Sage. Das Leben einer Hamadryade ist an einen Baum gebunden.",
+      "en": "Tree nymphs of Greek myth. A hamadryad's life is tied to one tree."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Eine Dryade ist eine Baumnymphe aus der griechischen Sage. Ursprünglich war sie ein Eichengeist.",
+        "origin_and_history": "Das Wort kommt von griechisch »drys«, das heißt Baum, genauer Eiche. Heute nennt man Baumnymphen allgemein so. Jede Baumart hatte ihre eigenen Nymphen, die der Esche hießen Meliai.",
+        "stories_and_traits": "Dryaden lebten sehr lange. Eine Hamadryade war aber an einen einzigen Baum gebunden und starb mit ihm. Wer Bäumen schadete, ohne die Nymphen zu besänftigen, konnte von ihnen und den Göttern bestraft werden.",
+        "today": "Keats nennt die Nachtigall in einer Ode eine »Dryade der Bäume«. In C. S. Lewis' »Narnia« leben ebenfalls Dryaden.",
+        "think_about_it": "Wie könnte der Glaube an Dryaden verändern, wie jemand mit einem Wald umgeht?"
+      },
+      "en": {
+        "summary": "A dryad is a tree nymph from Greek myth. Originally she was an oak spirit.",
+        "origin_and_history": "The word comes from Greek \"drys\", meaning tree, more precisely oak. Today tree nymphs in general are called that. Each kind of tree had its own nymphs; those of the ash were called Meliae.",
+        "stories_and_traits": "Dryads lived very long. A hamadryad, however, was tied to one single tree and died with it. Whoever harmed trees without appeasing the nymphs could be punished by them and the gods.",
+        "today": "Keats calls the nightingale a \"Dryad of the trees\" in an ode. In C. S. Lewis's \"Narnia\" dryads live as well.",
+        "think_about_it": "How might belief in dryads change the way someone treats a forest?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Dryad"],
+    "korrekturen": "Entwurf (Name »Nymphen: Najaden, Dryaden, Oreaden«) nur für Dryaden geprüft. Belegt: Eichenbezug, Hamadryade an einen Baum gebunden, Bestrafung von Baumfrevlern, Keats, Narnia. Nur eine Quelle gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": {"de": "Was bedeutet das griechische Wort »drys«?", "en": "What does the Greek word \"drys\" mean?"},
+        "antworten": {
+          "de": ["Eiche (Baum)", "Wasser", "Berg"],
+          "en": ["Oak (tree)", "Water", "Mountain"]
+        }
+      },
+      {
+        "frage": {"de": "Was geschieht mit einer Hamadryade, wenn ihr Baum stirbt?", "en": "What happens to a hamadryad when her tree dies?"},
+        "antworten": {
+          "de": ["Sie stirbt mit ihm", "Sie zieht in einen neuen Baum", "Sie wird zum Vogel"],
+          "en": ["She dies with it", "She moves to a new tree", "She becomes a bird"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Holzfäller sagen, manche alte Eiche dürfe man erst fällen, wenn man leise um Erlaubnis gebeten hat.",
+      "en": "Woodcutters say some old oaks may only be felled after asking quietly for permission."
+    },
+    "gruss": {
+      "de": "Pst, tritt bitte nicht auf die jungen Triebe. Sie sind noch ganz zart.",
+      "en": "Shh, please do not step on the young shoots. They are still very tender."
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "blume",
+      "bitte": {"de": "Meine Wiese ist kahl geworden. Kannst du mir eine Blume zum Einpflanzen bringen?", "en": "My meadow has gone bare. Can you bring me a flower to plant?"},
+      "dank": {"de": "Wie schön! Dafür halte ich dir immer einen schattigen Platz frei.", "en": "How lovely! For that I will always keep a shady spot for you."}
+    },
+    "gespraech": null
+  },
+  "green-man": {
+    "name": {"de": "Grüner Mann", "en": "Green Man"},
+    "hintergrund": {
+      "de": "Gesicht aus Blättern, in Kirchen des Mittelalters in Stein geschnitzt. Ein Zeichen des Frühlings und der Erneuerung.",
+      "en": "A face made of leaves, carved in stone in medieval churches. A sign of spring and renewal."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Grüne Mann ist ein Gesicht aus Blättern, das in Kirchen und Gebäuden in Stein oder Holz geschnitzt ist. Meist sieht man es als Zeichen für die Erneuerung der Natur im Frühling.",
+        "origin_and_history": "Die Schnitzereien tauchten in England im frühen 12. Jahrhundert auf und wurden in der Gotik, vom 13. bis 15. Jahrhundert, sehr häufig. Den Namen »Green Man« prägte Lady Raglan 1939 in einem Zeitschriftenartikel. Kunsthistoriker sagen lieber »Blattmaske«.",
+        "stories_and_traits": "Oft wachsen Ranken oder Blätter aus dem Mund. Lady Raglan glaubte, es sei ein altes heidnisches Naturwesen. Das gilt heute als nicht belegt. Eine christliche Deutung verbindet die Figur mit der Legende von Seth, der Samen in Adams Mund legte.",
+        "today": "Im 19. Jahrhundert wurde das Motiv in der Neugotik wiederentdeckt. 2023 stand ein Grüner Mann auf der Krönungseinladung von König Charles III.",
+        "think_about_it": "Woher wissen wir, was Menschen vor 800 Jahren bei einem Bild dachten, wenn nichts darüber aufgeschrieben wurde?"
+      },
+      "en": {
+        "summary": "The Green Man is a face made of leaves, carved in stone or wood in churches and buildings. It is usually seen as a sign of nature's renewal in spring.",
+        "origin_and_history": "The carvings appeared in England in the early 12th century and became very common in the Gothic period, from the 13th to 15th century. The name \"Green Man\" was coined by Lady Raglan in a journal article in 1939. Art historians prefer \"foliate head\".",
+        "stories_and_traits": "Often vines or leaves grow from the mouth. Lady Raglan thought it was an old pagan nature being. Today that is not supported by evidence. One Christian reading links the figure to the legend of Seth, who placed seeds in Adam's mouth.",
+        "today": "In the 19th century the motif was revived in the Gothic Revival. In 2023 a Green Man was on the coronation invitation of King Charles III.",
+        "think_about_it": "How can we know what people 800 years ago thought about a picture when nothing was written down?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Green_Man"],
+    "korrekturen": "Entwurf bestätigt (Lady Raglan 1939, Streit um heidnisches Überleben). Ergänzt: heidnische Herkunft ist laut Quelle nicht belegt; der Name wurde 1939 geprägt, nicht überliefert. Nur eine Quelle gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": {"de": "Wer prägte 1939 den Namen »Green Man«?", "en": "Who coined the name \"Green Man\" in 1939?"},
+        "antworten": {
+          "de": ["Lady Raglan", "Walter Moers", "Jacob Grimm"],
+          "en": ["Lady Raglan", "Walter Moers", "Jacob Grimm"]
+        }
+      },
+      {
+        "frage": {"de": "Wie nennen Kunsthistoriker das Motiv lieber?", "en": "What do art historians prefer to call the motif?"},
+        "antworten": {
+          "de": ["Blattmaske", "Waldkönig", "Baumgeist"],
+          "en": ["Foliate head", "Forest king", "Tree spirit"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "In der alten Dorfkirche, so sagt man, schaut aus der Wand ein Gesicht voller Blätter, und im Frühling werden die Blätter manchmal frischer.",
+      "en": "In the old village church, they say, a face full of leaves looks out of the wall, and in spring the leaves sometimes look fresher."
+    },
+    "gruss": {
+      "de": "Grünt es schon? Ich kann es mit den Wurzeln spüren, es wird Frühling.",
+      "en": "Is it turning green yet? I can feel it in my roots, spring is coming."
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "kraeuter",
+      "bitte": {"de": "Ein paar Heilkräuter im Wald sind verwelkt. Hast du welche zum Einpflanzen?", "en": "Some healing herbs in the forest have wilted. Have you any to plant?"},
+      "dank": {"de": "Danke! Jetzt blüht der Wald im Frühling noch schöner.", "en": "Thank you! Now the forest will bloom even more beautifully in spring."}
+    },
+    "gespraech": null
+  },
+  "werewolf": {
+    "name": {"de": "Werwolf", "en": "Werewolf"},
+    "hintergrund": {
+      "de": "Mensch, der sich in einen Wolf verwandelt. Im Mittelalter und später wurden Menschen wegen dieses Glaubens verfolgt.",
+      "en": "A person who turns into a wolf. In the Middle Ages and later people were persecuted because of this belief."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Ein Werwolf ist ein Mensch, der sich in einen Wolf verwandelt. Das Wort heißt etwa »Mann-Wolf«.",
+        "origin_and_history": "Sehr alte Geschichten erzählen von solchen Verwandlungen, zum Beispiel die griechische Sage von König Lykaon, den Zeus in einen Wolf verwandelte. Die europäische Form entstand im Mittelalter unter christlichem Einfluss.",
+        "stories_and_traits": "In Europa wurden Menschen, die man für Werwölfe hielt, verfolgt. Die Vorwürfe tauchten Anfang des 15. Jahrhunderts auf, erreichten im 17. Jahrhundert ihren Höhepunkt und ebbten im 18. Jahrhundert ab. Oft stammten Geständnisse aus erzwungenen Verhören. Die Verwandlung bei Vollmond und die Ansteckung durch Biss stammen eher aus modernen Filmen.",
+        "today": "Der Film »Werewolf of London« (1935) war der erste Spielfilm mit einem Werwolf. Heute ist er eine beliebte Gestalt in Fantasy und Horror.",
+        "think_about_it": "Warum ist ein Geständnis, das unter Zwang entsteht, nicht vertrauenswürdig?"
+      },
+      "en": {
+        "summary": "A werewolf is a person who turns into a wolf. The word means roughly \"man-wolf\".",
+        "origin_and_history": "Very old stories tell of such changes, for example the Greek tale of King Lycaon, whom Zeus turned into a wolf. The European form took shape in the Middle Ages under Christian influence.",
+        "stories_and_traits": "In Europe people thought to be werewolves were persecuted. The accusations appeared in the early 15th century, peaked in the 17th and faded in the 18th. Confessions often came from forced questioning. The transformation at full moon and the spread by bite come more from modern films.",
+        "today": "The film \"Werewolf of London\" (1935) was the first feature film with a werewolf. Today it is a popular figure in fantasy and horror.",
+        "think_about_it": "Why is a confession made under pressure not trustworthy?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Werewolf"],
+    "korrekturen": "Entwurf: Quelle history.com nicht gelesen; durch Wikipedia ersetzt. Vollmond und Ansteckung durch Biss sind laut Quelle eher moderne Zutaten; das ist im Text ergänzt. Tollwut als Erklärung (Woodward 1941) ist nur eine Theorie, bewusst weggelassen. Die Seite wurde nur bis Zeichen 100000 gelesen. Gewalt und Folter sind nur knapp und sachlich erwähnt.",
+    "fsk": 12,
+    "fsk_grund": "Hexenverfolgung und Geständnisse unter Zwang werden erwähnt, aber ohne Einzelheiten.",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {"de": "Was war nach der Wiki-Seite oft der Grund für Geständnisse als Werwolf?", "en": "According to the wiki page, what was often behind confessions as a werewolf?"},
+        "antworten": {
+          "de": ["Erzwungene Verhöre", "Freiwillige Wetten", "Alte Verträge"],
+          "en": ["Forced questioning", "Voluntary bets", "Old contracts"]
+        }
+      },
+      {
+        "frage": {"de": "Welcher Film war der erste Spielfilm mit einem Werwolf?", "en": "Which film was the first feature film with a werewolf?"},
+        "antworten": {
+          "de": ["Werewolf of London (1935)", "Der Wolfsmensch (1941)", "Dracula (1931)"],
+          "en": ["Werewolf of London (1935)", "The Wolf Man (1941)", "Dracula (1931)"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Man munkelt von einem Fremden, der nachts in der Mühle schläft und dessen Augen im Licht der Kerze seltsam leuchten.",
+      "en": "There are rumours of a stranger who sleeps in the mill at night and whose eyes gleam strangely in candlelight."
+    },
+    "gruss": {
+      "de": "Wer da? Es ist spät, und der Mond steht hoch.",
+      "en": "Who is there? It is late, and the moon is high."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "unicorn": {
+    "name": {"de": "Einhorn", "en": "Unicorn"},
+    "hintergrund": {
+      "de": "Pferdeartiges Wesen mit einem Horn, Sinnbild der Reinheit. Sein Horn soll Gift erkennen.",
+      "en": "Horse-like creature with one horn, a symbol of purity. Its horn is said to detect poison."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Ein Einhorn ist ein pferdeähnliches Tier mit einem einzigen Horn auf der Stirn.",
+        "origin_and_history": "Der griechische Arzt Ktesias beschrieb im 4. Jahrhundert v. Chr. in Indien wilde Esel mit einem Horn. Seitdem hielten antike Schriftsteller das Einhorn für ein echtes Tier. 1638 erkannte der Däne Ole Worm, dass die »Einhorn-Hörner« in Wahrheit Stoßzähne von Narwalen waren.",
+        "stories_and_traits": "Im Mittelalter erzählte man, nur eine Jungfrau könne ein Einhorn fangen. Es stand für Reinheit, und sein Horn sollte Gift erkennen. Christliche Schriften deuteten das gefangene Einhorn als Bild für Christus.",
+        "today": "Das Einhorn ist ein Wappentier Schottlands. Das königliche Wappen des Vereinigten Königreichs wird von einem Einhorn und einem Löwen gehalten. Im Kinderzimmer ist es heute ein Lieblingstier.",
+        "think_about_it": "Wie konnte ein Narwal-Stoßzahn die Menschen glauben lassen, dass es Einhörner gibt?"
+      },
+      "en": {
+        "summary": "A unicorn is a horse-like animal with a single horn on its forehead.",
+        "origin_and_history": "The Greek physician Ctesias described wild asses with one horn in India in the 4th century BCE. Since then ancient writers thought the unicorn was a real animal. In 1638 the Dane Ole Worm recognised that the \"unicorn horns\" were really narwhal tusks.",
+        "stories_and_traits": "In the Middle Ages people said only a maiden could capture a unicorn. It stood for purity, and its horn was supposed to detect poison. Christian writings read the captured unicorn as an image of Christ.",
+        "today": "The unicorn is a heraldic symbol of Scotland. The royal coat of arms of the United Kingdom is held by a unicorn and a lion. In children's rooms it is a favourite animal today.",
+        "think_about_it": "How could a narwhal tusk make people believe that unicorns exist?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Unicorn"],
+    "korrekturen": "Entwurf: »Nationalsymbol Schottlands« präzisiert zu »Wappentier/Symbol Schottlands« (die Seite sagt nicht »Nationaltier«). Ktesias und Narwal-Zahn (Ole Worm 1638) bestätigt. Die Seite wurde nur bis Zeichen 100000 gelesen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "legendary_duel",
+    "quiz": [
+      {
+        "frage": {"de": "Was waren die angeblichen »Einhorn-Hörner« in Wirklichkeit?", "en": "What were the supposed \"unicorn horns\" really?"},
+        "antworten": {
+          "de": ["Stoßzähne von Narwalen", "Hörner von Nashörnern", "Zähne von Elefanten"],
+          "en": ["Narwhal tusks", "Rhinoceros horns", "Elephant teeth"]
+        }
+      },
+      {
+        "frage": {"de": "Welcher griechische Arzt beschrieb Einhörner in Indien?", "en": "Which Greek physician described unicorns in India?"},
+        "antworten": {
+          "de": ["Ktesias", "Hippokrates", "Galen"],
+          "en": ["Ctesias", "Hippocrates", "Galen"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Im Morgennebel, so sagt man, steht manchmal ein weißes Tier am Waldrand, das kein Reh und kein Pferd ist.",
+      "en": "In the morning mist, they say, a white animal sometimes stands at the edge of the forest that is neither deer nor horse."
+    },
+    "gruss": {
+      "de": "Du bist weit gekommen. Aber nur, wer mit klarem Herzen kommt, darf mir nahe sein.",
+      "en": "You have come far. But only those who come with a clear heart may be near me."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "baba-yaga": {
+    "name": {"de": "Baba Jaga", "en": "Baba Yaga"},
+    "hintergrund": {
+      "de": "Alte Frau im Wald mit Hütte auf Hühnerbeinen und Mörser zum Fliegen. Mal hilft sie, mal wird sie gefährlich.",
+      "en": "Old woman in the forest with a hut on chicken legs and a flying mortar. Sometimes she helps, sometimes she is dangerous."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Baba Jaga ist eine hexenartige Gestalt aus slawischen Märchen. Sie kann bedrohlich sein oder den Helden helfen.",
+        "origin_and_history": "Der Forscher Wladimir Propp schrieb, dass die Märchen sie nicht als eine einheitliche Gestalt zeigen. Die Deutungen reichen von Mond- oder Todesgöttin bis zur Urmutter. Die genaue Herkunft ist nicht sicher.",
+        "stories_and_traits": "Sie lebt tief im Wald in einer Hütte auf Hühnerbeinen, die sich dreht. Sie fliegt in einem hölzernen Mörser, lenkt mit dem Stößel und fegt ihre Spuren mit einem Besen weg. In manchen Märchen ist sie eine furchterregende Alte, in anderen hilft sie dem Helden. In »Wassilissa die Schöne« muss die Heldin ihr dienen.",
+        "today": "Man begegnet ihr in russischen Filmen, in Mussorgskis »Bilder einer Ausstellung« und in Serien. Mit »Baba Jaga« wurde 2022 sogar eine Drohne benannt.",
+        "think_about_it": "Warum ist Baba Jaga mal böse und mal hilfsbereit, und was sagt das über Märchen?"
+      },
+      "en": {
+        "summary": "Baba Yaga is a witch-like figure from Slavic fairy tales. She can be a threat or a helper to heroes.",
+        "origin_and_history": "The scholar Vladimir Propp wrote that the tales do not show her as one coherent figure. Interpretations range from a moon or death goddess to a matriarchal ancestor. Her exact origin is not certain.",
+        "stories_and_traits": "She lives deep in the forest in a hut on chicken legs that turns. She flies in a wooden mortar, steering with the pestle and sweeping away her tracks with a broom. In some tales she is a frightening old woman, in others she helps the hero. In \"Vasilisa the Beautiful\" the heroine has to serve her.",
+        "today": "She appears in Russian films, in Mussorgsky's \"Pictures at an Exhibition\" and in TV series. In 2022 a drone was even nicknamed \"Baba Yaga\".",
+        "think_about_it": "Why is Baba Yaga sometimes wicked and sometimes helpful, and what does that say about fairy tales?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Baba_Yaga"],
+    "korrekturen": "Entwurf: Deutungen (Totenreich, Initiation, Göttin) nur teilweise belegt: Die Seite nennt Propps Zweifel an einem einheitlichen Bild und Deutungen als Mond-/Todesgöttin oder Urmutter. Die Hütte als Bestattungshütte mit Knochenzaun wurde nicht belegt; weggelassen. Die Seite wurde nur bis Zeichen 100000 gelesen. Menschenfressen nur angedeutet (nicht ausgeführt).",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": {"de": "Womit fliegt Baba Jaga?", "en": "What does Baba Yaga fly in?"},
+        "antworten": {
+          "de": ["Einem hölzernen Mörser", "Einem Besen", "Einem Schlitten"],
+          "en": ["A wooden mortar", "A broom", "A sleigh"]
+        }
+      },
+      {
+        "frage": {"de": "Auf was steht ihre Hütte?", "en": "What does her hut stand on?"},
+        "antworten": {
+          "de": ["Hühnerbeinen", "Ochsenbeinen", "Baumwurzeln"],
+          "en": ["Chicken legs", "Ox legs", "Tree roots"]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Im tiefen Wald, sagt man, dreht sich manchmal eine Hütte um sich selbst, und die Tür zeigt nie dorthin, wo man hingehen will.",
+      "en": "In the deep forest, they say, a hut sometimes turns on its own, and its door never points where you want to go."
+    },
+    "gruss": {
+      "de": "Hüttchen, Hüttchen, dreh dich um! Wer kommt da? Ein Kind mit Mut oder ein Kind mit Dummheit?",
+      "en": "Little hut, little hut, turn around! Who comes there? A child with courage or a child with foolishness?"
+    },
+    "raetsel": {
+      "frage": {"de": "Was kommt einmal in der Minute, zweimal im Moment und nie in tausend Jahren vor?", "en": "What comes once in a minute, twice in a moment and never in a thousand years?"},
+      "antworten": {
+        "de": ["Der Buchstabe M", "Der Buchstabe T", "Eine Sternschnuppe"],
+        "en": ["The letter M", "The letter T", "A shooting star"]
+      },
+      "geloest": {"de": "Hm! Dein Kopf ist schärfer als mein Messer. Du darfst gehen.", "en": "Hm! Your head is sharper than my knife. You may go."},
+      "falsch": {"de": "Hihi! Es ist der Buchstabe M. Und jetzt hilf mir mit dem Feuer.", "en": "Hehe! It is the letter M. And now help me with the fire."}
+    },
+    "hilfe": {
+      "gegenstand": "holz",
+      "bitte": {"de": "Mein Ofen ist kalt. Wenn du Holz bringst, vergesse ich meinen Hunger.", "en": "My oven is cold. If you bring wood, I will forget my hunger."},
+      "dank": {"de": "Gut so, fleißiges Kind. Ich zeige dir den Weg.", "en": "Good, diligent child. I will show you the way."}
+    },
+    "gespraech": null
+  }
+}

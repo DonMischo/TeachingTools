@@ -1,0 +1,764 @@
+[
+ {
+  "id": "ta-ai",
+  "eintrag": {
+   "name": "Ta'ai",
+   "native": null,
+   "culture": "Saisiyat (Taiwan)",
+   "category": "little people",
+   "region_group": "East Asia",
+   "region": "taiwan",
+   "description": "Little people remembered in the Pas-ta'ay festival.",
+   "stands_for": "Memory and atonement.",
+   "interpretations": [
+    "The festival remembers wronged little people through ritual."
+   ],
+   "sources": [],
+   "research_note": "Check Saisiyat community sources."
+  },
+  "spiel": {
+   "creature_sim_id": "ta-ai",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 1,
+    "elu": 7,
+    "ali": 3,
+    "int": 5,
+    "soc": 4
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Little people remembered in the Pas-ta'ay festival.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "nang-tani",
+  "eintrag": {
+   "name": "Nang Tani",
+   "native": null,
+   "culture": "Thailand",
+   "category": "tree ghost",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia",
+   "description": "Female spirit that lives in banana trees, often a young woman in traditional dress; can be protective or fearsome.",
+   "stands_for": "Respect for trees and spirits of place.",
+   "interpretations": [
+    "Colored cloth tied around old banana trees reflects the practice of honoring tree spirits."
+   ],
+   "sources": [],
+   "research_note": "Check Thai sources."
+  },
+  "spiel": {
+   "creature_sim_id": "nang-tani",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 1,
+    "elu": 7,
+    "ali": 1,
+    "int": 3,
+    "soc": 3
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Female spirit that lives in banana trees, often a young woman in traditional dress; can be protective or fearsome.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "wewe-gombel",
+  "eintrag": {
+   "name": "Wewe Gombel",
+   "native": null,
+   "culture": "Java",
+   "category": "female ghost",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia_additional",
+   "description": "Ghost that takes neglected children but returns them when parents show care.",
+   "stands_for": "Parental attention.",
+   "interpretations": [
+    "A cautionary figure for child care."
+   ],
+   "sources": [],
+   "research_note": "Check Javanese sources."
+  },
+  "spiel": {
+   "creature_sim_id": "wewe-gombel",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 6,
+    "ali": 1,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Ghost that takes neglected children but returns them when parents show care.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "patupaiarehe",
+  "eintrag": {
+   "name": "Patupaiarehe",
+   "native": null,
+   "culture": "Māori",
+   "category": "fairy folk",
+   "region_group": "Oceania",
+   "region": "oceania",
+   "description": "Pale, light-skinned folk of misty hills and forest who play flutes and sometimes lure people; they fear fire and red ochre.",
+   "stands_for": "The hidden world of mist and hills.",
+   "interpretations": [
+    "Often read as stories of the unseen and of encounters at the edge of the known landscape."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "patupaiarehe",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 2,
+    "elu": 7,
+    "ali": 0,
+    "int": 6,
+    "soc": 3,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Pale, light-skinned folk of misty hills and forest who play flutes and sometimes lure people; they fear fire and red ochre.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "aitu",
+  "eintrag": {
+   "name": "Aitu",
+   "native": null,
+   "culture": "Samoa and Polynesia",
+   "category": "spirit",
+   "region_group": "Oceania",
+   "region": "polynesia_melanesia_micronesia",
+   "description": "Spirits of the dead or of places that can be harmful or protective.",
+   "stands_for": "Ancestors and the unseen.",
+   "interpretations": [
+    "Show the continuity between living and dead."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "aitu",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 6,
+    "ali": 0,
+    "int": 4,
+    "soc": 2,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Spirits of the dead or of places that can be harmful or protective.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "taotaomona",
+  "eintrag": {
+   "name": "Taotaomona",
+   "native": null,
+   "culture": "Chamorro (Guam)",
+   "category": "ancestral spirits",
+   "region_group": "Oceania",
+   "region": "polynesia_melanesia_micronesia",
+   "description": "'People before time,' ancestral spirits said to live in banyan trees and sacred places.",
+   "stands_for": "Respect for ancestors and land.",
+   "interpretations": [
+    "Visitors traditionally ask permission when passing sacred places."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "taotaomona",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 3,
+    "elu": 7,
+    "ali": 2,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "'People before time,' ancestral spirits said to live in banyan trees and sacred places.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kurangaituku",
+  "eintrag": {
+   "name": "Kurangaituku",
+   "native": null,
+   "culture": "Māori",
+   "category": "bird-woman",
+   "region_group": "Oceania",
+   "region": "polynesia_melanesia_micronesia",
+   "description": "Giant bird-woman in the tale of Hatupatu who hunts him as he escapes.",
+   "stands_for": "Danger and cunning.",
+   "interpretations": [
+    "The story shows trickery and escape as a hero's trial."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "kurangaituku",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 6,
+    "elu": 6,
+    "ali": -3,
+    "int": 6,
+    "soc": 1
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Giant bird-woman in the tale of Hatupatu who hunts him as he escapes.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "drop-bear",
+  "eintrag": {
+   "name": "Drop Bear",
+   "native": null,
+   "culture": "Australia",
+   "category": "hoax",
+   "region_group": "Oceania",
+   "region": "australia_additional",
+   "description": "Carnivorous koala that supposedly drops from trees on tourists.",
+   "stands_for": "Humor at the expense of visitors.",
+   "interpretations": [
+    "A joke that works like the Wolpertinger or Dahu."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "drop-bear",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 0,
+    "phy": 4,
+    "elu": 8,
+    "ali": -1,
+    "int": 1,
+    "soc": 3
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Carnivorous koala that supposedly drops from trees on tourists.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "trauco",
+  "eintrag": {
+   "name": "Trauco",
+   "native": null,
+   "culture": "Chiloé",
+   "category": "forest being",
+   "region_group": "Americas",
+   "region": "chile",
+   "description": "Short, ugly forest man said to charm young women.",
+   "stands_for": "Unexplained pregnancy and family honor.",
+   "interpretations": [
+    "Traditionally blamed for out-of-wedlock pregnancies, which scholars read as a way to preserve honor."
+   ],
+   "sources": [],
+   "research_note": "Verify Chilote sources."
+  },
+  "spiel": {
+   "creature_sim_id": "trauco",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 6,
+    "ali": -2,
+    "int": 4,
+    "soc": 2
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Short, ugly forest man said to charm young women.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "pombero",
+  "eintrag": {
+   "name": "Pombero",
+   "native": null,
+   "culture": "Guaraní (Paraguay, Argentina)",
+   "category": "night spirit",
+   "region_group": "Americas",
+   "region": "rio_de_la_plata",
+   "description": "Hairy night spirit who protects wildlife and can bless or harass people; gifts of tobacco and honey keep him friendly.",
+   "stands_for": "Respect for nature at night.",
+   "interpretations": [
+    "Offerings reflect a negotiation with the countryside."
+   ],
+   "sources": [],
+   "research_note": "Check Guaraní sources."
+  },
+  "spiel": {
+   "creature_sim_id": "pombero",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 8,
+    "ali": 0,
+    "int": 5,
+    "soc": 3,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Hairy night spirit who protects wildlife and can bless or harass people; gifts of tobacco and honey keep him friendly.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "yaci-yater",
+  "eintrag": {
+   "name": "Yaci Yateré",
+   "native": null,
+   "culture": "Guaraní",
+   "category": "forest sprite",
+   "region_group": "Americas",
+   "region": "rio_de_la_plata",
+   "description": "Small, blond figure with a golden cane who lures children during siesta time.",
+   "stands_for": "Warnings to children about midday outdoor rest.",
+   "interpretations": [
+    "Used to keep children from wandering into the forest."
+   ],
+   "sources": [],
+   "research_note": "Check Guaraní sources."
+  },
+  "spiel": {
+   "creature_sim_id": "yaci-yater",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 2,
+    "elu": 7,
+    "ali": -2,
+    "int": 4,
+    "soc": 4
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Small, blond figure with a golden cane who lures children during siesta time.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "yunwi-tsunsdi",
+  "eintrag": {
+   "name": "Yunwi Tsunsdi",
+   "native": null,
+   "culture": "Cherokee",
+   "category": "little people",
+   "region_group": "Americas",
+   "region": "north_america_indigenous",
+   "description": "Small people who live in the woods, can help or confuse, and are sometimes heard drumming.",
+   "stands_for": "Respect for the forest.",
+   "interpretations": [
+    "Teach caution and courtesy toward the unseen."
+   ],
+   "sources": [],
+   "research_note": "Check Cherokee sources."
+  },
+  "spiel": {
+   "creature_sim_id": "yunwi-tsunsdi",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 2,
+    "elu": 8,
+    "ali": 2,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Small people who live in the woods, can help or confuse, and are sometimes heard drumming.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "chickcharney",
+  "eintrag": {
+   "name": "Chickcharney",
+   "native": null,
+   "culture": "Bahamas (Andros)",
+   "category": "forest being",
+   "region_group": "Caribbean",
+   "region": "caribbean",
+   "description": "Three-toed, bird-like being that hangs from pine trees; luck depends on how it is treated.",
+   "stands_for": "Respect and luck.",
+   "interpretations": [
+    "A local icon of Andros Island."
+   ],
+   "sources": [],
+   "research_note": "Local variants differ island by island; details written from memory. Check regional folklore collections."
+  },
+  "spiel": {
+   "creature_sim_id": "chickcharney",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 2,
+    "elu": 8,
+    "ali": 0,
+    "int": 5,
+    "soc": 3,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Three-toed, bird-like being that hangs from pine trees; luck depends on how it is treated.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "slender-man",
+  "eintrag": {
+   "name": "Slender Man",
+   "native": null,
+   "culture": "Internet (2009, USA)",
+   "category": "internet legend",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Tall, faceless figure in a suit created for a 2009 photo contest on a forum.",
+   "stands_for": "Anonymous menace and online storytelling.",
+   "interpretations": [
+    "Shows how folklore forms through collaboration online.",
+    "Linked to a real 2014 attack, prompting debate about online fiction and belief."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "slender-man",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 5,
+    "elu": 8,
+    "ali": -4,
+    "int": 5,
+    "soc": 1
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Tall, faceless figure in a suit created for a 2009 photo contest on a forum.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "jersey-devil",
+  "eintrag": {
+   "name": "Jersey Devil",
+   "native": null,
+   "culture": "New Jersey Pine Barrens",
+   "category": "cryptid",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Winged, hoofed creature said to be the thirteenth child of 'Mother Leeds'.",
+   "stands_for": "Local identity and fear.",
+   "interpretations": [
+    "A 1909 wave of sightings spread the story; the NHL team is named after it."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "jersey-devil",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 7,
+    "elu": 7,
+    "ali": -3,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Winged, hoofed creature said to be the thirteenth child of 'Mother Leeds'.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "hodag",
+  "eintrag": {
+   "name": "Hodag",
+   "native": null,
+   "culture": "Rhinelander, Wisconsin",
+   "category": "hoax",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Horned, spiked beast presented by a lumberman in 1893 as a captured animal.",
+   "stands_for": "Lumber-camp tall tales.",
+   "interpretations": [
+    "The hoax became a town mascot."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "hodag",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 7,
+    "elu": 4,
+    "ali": -2,
+    "int": 2,
+    "soc": 1
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Horned, spiked beast presented by a lumberman in 1893 as a captured animal.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "faun",
+  "eintrag": {
+   "name": "Faun",
+   "native": "Faunus",
+   "culture": "Roman",
+   "category": "hybrid woodland spirit",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Goat-legged rustic spirits, Roman counterparts to satyrs.",
+   "stands_for": "The wildness at the edge of the farm.",
+   "interpretations": [
+    "Faunus is an old Italian nature god later identified with Greek Pan."
+   ],
+   "sources": [
+    "https://www.britannica.com/topic/faun"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "faun",
+   "class": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 4,
+    "elu": 6,
+    "ali": 1,
+    "int": 5,
+    "soc": 6
+   },
+   "map": {
+    "region": "forest",
+    "area": "woods"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Goat-legged rustic spirits, Roman counterparts to satyrs.",
+   "wiki": {
+    "summary": "A faun is a woodland being of Roman mythology, human above and goat below.",
+    "origin_and_history": "The name is connected with Faunus, an old Italian god of forests, fields and herds, who was later identified with the Greek Pan.",
+    "stories_and_traits": "Fauns resemble the Greek satyrs. They belong to the countryside and its flocks.",
+    "today": "One of the best-known modern fauns is Mr Tumnus in The Chronicles of Narnia.",
+    "think_about_it": "Compare faun and satyr. What is similar and what is different?",
+    "sources": [
+     "https://www.britannica.com/topic/faun"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ },
+ {
+  "id": "tree-ent",
+  "eintrag": {
+   "name": "Ent",
+   "native": null,
+   "culture": "Tolkien; Old English eoten",
+   "category": "tree giant",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Slow, wise tree shepherds.",
+   "stands_for": "The memory and slow anger of old forests.",
+   "interpretations": [
+    "Tolkien took the word from Old English; the walking trees come from his own ideas."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ent",
+    "https://warcraft.wiki.gg/wiki/Treant"
+   ],
+   "research_note": "Literary or modern figure, not traditional folklore."
+  },
+  "spiel": {
+   "creature_sim_id": "tree-ent",
+   "class": "wild",
+   "stars": 3,
+   "stats": {
+    "mag": 4,
+    "phy": 9,
+    "elu": 6,
+    "ali": 3,
+    "int": 7,
+    "soc": 2
+   },
+   "map": {
+    "region": "forest",
+    "area": "oldwood"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Slow, wise tree shepherds.",
+   "wiki": {
+    "summary": "Ents are tree-like giants from J. R. R. Tolkien's Middle-earth.",
+    "origin_and_history": "The name comes from an Old English word for giant. Tolkien wanted a story in which trees could really march to war.",
+    "stories_and_traits": "They are shepherds of the trees: slow, patient and very strong, but harmed by fire and axes. Led by Treebeard, they attack Saruman's fortress.",
+    "today": "Tolkien invented the Ents, but walking tree beings are now common in fantasy. Warcraft has treants, which were first called ents in a test version of Warcraft III. Ents are often read as a call to protect forests.",
+    "think_about_it": "What might a very old tree say about our time?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Ent",
+     "https://warcraft.wiki.gg/wiki/Treant"
+    ]
+   },
+   "cat": "plant"
+  }
+ }
+]
