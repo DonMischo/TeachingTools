@@ -525,7 +525,7 @@ _BAUSTEINE = {
         "level": {
             "name": "Name der Stufe",
             "hintCount": "wie viele hints freigegeben werden",
-            "timeLimitSeconds": "sichtbare Richtzeit je Aufgabe; läuft sie ab, wird ein Hinweis früher frei (kein Abbruch)",
+            "timeLimitSeconds": "sichtbare Richtzeit je Aufgabe; läuft sie ab, wird ein Hinweis früher frei (kein Abbruch). Jeder Hinweis nach abgelaufener Richtzeit kürzt sie für die folgenden Aufgaben um ein Viertel, bis 10 s",
             "extraExample": "true = das extraExample der Slide erscheint nach einem Fehlversuch",
             "offerEasier": "true = die easierAlternative wird angeboten",
         },
@@ -1294,7 +1294,7 @@ def start_or_resume_attempt(
         "code_fragments": _fragment_state(db, attempt.id, s.exitgame.data),
         # The level is needed before the first wrong answer too — hint budget,
         # Richtzeit and extra example are read from it on every task.
-        "adaptation": dda_engine.adapt(dda_cfg, _recent_dda_history(db, attempt.id))
+        "adaptation": _adapt_mit_wartezeit(db, dda_cfg, attempt.id)
         if dda_cfg.get("enabled") else None,
     }
 
@@ -1470,6 +1470,19 @@ def _recent_dda_history(db: Session, attempt_id: int) -> list[dict]:
     return history
 
 
+def _adapt_mit_wartezeit(db: Session, dda_cfg: dict, attempt_id: int) -> dict | None:
+    """The level the player gets, with its Richtzeit shortened by every hint
+    this attempt asked for after the Richtzeit had run out (payload
+    `nach_richtzeit`) — counted from the events, so it survives a reload."""
+    adaptation = dda_engine.adapt(dda_cfg, _recent_dda_history(db, attempt_id))
+    level = (adaptation or {}).get("contentParams", {}).get("scaffolding_level")
+    if level and isinstance(level.get("timeLimitSeconds"), (int, float)):
+        hints = db.query(ExitGameEvent).filter_by(attempt_id=attempt_id, event_type="hint").all()
+        steps = sum(1 for e in hints if e.payload.get("nach_richtzeit"))
+        level["timeLimitSeconds"] = dda_engine.hint_wait_seconds(level["timeLimitSeconds"], steps)
+    return adaptation
+
+
 def _participant_key(attempt: ExitGameAttempt) -> str:
     """Unique across both id spaces — a student and a teacher could share a
     numeric id, so a bare student_id can't key the roster on its own. Gaeste
@@ -1604,7 +1617,7 @@ async def post_event(
 
     adaptation = None
     if dda_enabled:
-        adaptation = dda_engine.adapt(dda_cfg, _recent_dda_history(db, attempt_id))
+        adaptation = _adapt_mit_wartezeit(db, dda_cfg, attempt_id)
 
     await _broadcast_progress(session.join_code, attempt, len(data["slides"]), event_type)
 

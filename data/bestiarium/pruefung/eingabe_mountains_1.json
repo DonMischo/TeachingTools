@@ -1,0 +1,691 @@
+[
+ {
+  "id": "tatzelwurm",
+  "eintrag": {
+   "name": "Tatzelwurm",
+   "native": null,
+   "culture": null,
+   "category": "hybrid beast",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Cat-faced, stubby-legged Alpine serpent reported by herders.",
+   "stands_for": "The wild, unmapped Alps.",
+   "interpretations": [
+    "Sightings may be misidentified salamanders or lizards.",
+    "Reported from the 18th and 19th centuries, it sits between folklore and early cryptozoology."
+   ],
+   "sources": [],
+   "research_note": "Cryptid-like; sightings need primary sources."
+  },
+  "spiel": {
+   "creature_sim_id": "tatzelwurm",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 5,
+    "elu": 7,
+    "ali": -1,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Cat-faced, stubby-legged Alpine serpent reported by herders.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "r-bezahl",
+  "eintrag": {
+   "name": "Rübezahl",
+   "native": null,
+   "culture": null,
+   "category": "mountain spirit",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Moody lord of the Giant Mountains (Silesia) who controls weather and plays tricks on travelers.",
+   "stands_for": "Mountain weather and the moods of nature.",
+   "interpretations": [
+    "Punishes the arrogant and rewards the kind, a trickster of the Giant Mountains.",
+    "Today an icon of the region, known in Czech as Krakonoš."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "r-bezahl",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 7,
+    "elu": 5,
+    "ali": 0,
+    "int": 7,
+    "soc": 3,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Moody lord of the Giant Mountains (Silesia) who controls weather and plays tricks on travelers.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "perchta",
+  "eintrag": {
+   "name": "Perchta",
+   "native": null,
+   "culture": null,
+   "category": "winter figure",
+   "region_group": "Europe",
+   "region": "austria_switzerland_alps",
+   "description": "Alpine figure who rewards the diligent and punishes the lazy, with a gruesome 'belly-slitting' reputation.",
+   "stands_for": "Household discipline and the turning of the year.",
+   "interpretations": [
+    "Rules about spinning, cleanliness and fasting during the Twelve Nights show a moral calendar.",
+    "Masked Perchten parades still run in Austria; claims of an ancient goddess are debated."
+   ],
+   "sources": [],
+   "research_note": "Goddess-origin theory is contested."
+  },
+  "spiel": {
+   "creature_sim_id": "perchta",
+   "class": "folk",
+   "cat": "folk_figure",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 5,
+    "elu": 5,
+    "ali": 0,
+    "int": 7,
+    "soc": 4,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": 12,
+   "background": "Alpine figure who rewards the diligent and punishes the lazy, with a gruesome 'belly-slitting' reputation.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "salige-frauen",
+  "eintrag": {
+   "name": "Salige Frauen",
+   "native": null,
+   "culture": null,
+   "category": "benevolent spirit",
+   "region_group": "Europe",
+   "region": "austria_switzerland_alps",
+   "description": "White-clad women of the Alpine meadows who share knowledge of herbs and weather.",
+   "stands_for": "The kindly wisdom of nature.",
+   "interpretations": [
+    "Teach farm skills and herb lore, and leave if mistreated.",
+    "Often read as a memory of the village wise woman."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "salige-frauen",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 1,
+    "elu": 6,
+    "ali": 4,
+    "int": 7,
+    "soc": 4
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "White-clad women of the Alpine meadows who share knowledge of herbs and weather.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "fanggen",
+  "eintrag": {
+   "name": "Fanggen",
+   "native": null,
+   "culture": null,
+   "category": "wild folk",
+   "region_group": "Europe",
+   "region": "austria_switzerland_alps",
+   "description": "Hairy wild women of the Alps, sometimes helpful, sometimes dangerous.",
+   "stands_for": "The dual nature of the wild: threat and teacher.",
+   "interpretations": [
+    "Part of the Europe-wide 'wild folk' tradition.",
+    "They share knowledge but vanish if betrayed."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "fanggen",
+   "class": "folk",
+   "cat": "humanoid",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 5,
+    "elu": 6,
+    "ali": 0,
+    "int": 4,
+    "soc": 2,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Hairy wild women of the Alps, sometimes helpful, sometimes dangerous.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "lindwurm",
+  "eintrag": {
+   "name": "Lindwurm",
+   "native": null,
+   "culture": null,
+   "category": "dragon",
+   "region_group": "Europe",
+   "region": "austria_switzerland_alps",
+   "description": "Wingless dragon of Klagenfurt whose legend gave the city its monument.",
+   "stands_for": "Civic identity and the taming of chaos.",
+   "interpretations": [
+    "A skull found in a quarry near Klagenfurt in 1335 was shown for centuries as the dragon's skull; it is a woolly rhinoceros skull and is kept at the Carinthian State Museum.",
+    "The fountain's dragon head is modeled on that skull, and Wikipedia cites it as the earliest reconstruction of an extinct animal.",
+    "Sources date the fountain between about 1582 and 1590 (the Hercules figure was added in 1636).",
+    "Heraldry of the World notes a dragon already appeared on 13th-century city seals, so the skull fitted the legend but was probably not its origin."
+   ],
+   "sources": [
+    {
+     "title": "Lindworm (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Lindworm",
+     "type": "encyclopedia",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "Lindwurmbrunnen (Atlas Obscura)",
+     "url": "https://atlasobscura.com/places/lindwurmbrunnen",
+     "type": "travel/reference",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "Early paleoart: of prehistoric monsters and men (Scientific American blog)",
+     "url": "https://www.scientificamerican.com/blog/history-of-geology/early-paleoart-of-prehistoric-monsters-and-men",
+     "type": "magazine",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "Natural history of dragons (American Museum of Natural History)",
+     "url": "https://www.amnh.org/exhibitions/mythic-creatures/dragons/natural-history-of-dragons",
+     "type": "museum",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "Klagenfurt am Wörthersee (Heraldry of the World)",
+     "url": "https://www.heraldry-wiki.com/wiki/Klagenfurt",
+     "type": "heraldry reference",
+     "accessed": "2026-12-05"
+    }
+   ],
+   "research_note": "Skull find and rhinoceros identification checked. Fountain date varies by source (c. 1582 to 1590s)."
+  },
+  "spiel": {
+   "creature_sim_id": "lindwurm",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 8,
+    "elu": 3,
+    "ali": -2,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Wingless dragon of Klagenfurt whose legend gave the city its monument.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "fachan",
+  "eintrag": {
+   "name": "Fachan",
+   "native": null,
+   "culture": null,
+   "category": "monster",
+   "region_group": "Europe",
+   "region": "british_isles",
+   "description": "One-legged, one-armed, one-eyed Highland monster.",
+   "stands_for": "The monstrous strangeness of the wilderness.",
+   "interpretations": [
+    "Its single-limbed body is a classic folk inversion of the human form."
+   ],
+   "sources": [],
+   "research_note": "Few sources; verify."
+  },
+  "spiel": {
+   "creature_sim_id": "fachan",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 6,
+    "elu": 4,
+    "ali": -3,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "One-legged, one-armed, one-eyed Highland monster.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "gr-la",
+  "eintrag": {
+   "name": "Grýla",
+   "native": null,
+   "culture": null,
+   "category": "ogress",
+   "region_group": "Europe",
+   "region": "scandinavia_iceland",
+   "description": "Icelandic ogress who eats misbehaving children, mother of the Yule Lads.",
+   "stands_for": "Parental discipline and winter hunger.",
+   "interpretations": [
+    "The name is first attested in medieval sources: the Prose Edda lists it among terms for troll-women, and 13th-century texts such as Íslendinga saga and Sverris saga mention her.",
+    "She is not explicitly tied to Christmas until the 17th century, when poets begin linking her with Yule.",
+    "Scholar Terry Gunnell (cited by Wikipedia) suggests she may originally have been conceived as a male monster.",
+    "Secondary sources report a 1746 public decree banning the use of her and the Yule Lads to frighten children (some call it a Danish decree).",
+    "Her sons, the Yule Lads, softened her into a Christmas tradition."
+   ],
+   "sources": [
+    {
+     "title": "Grýla (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Gr%C3%BDla",
+     "type": "encyclopedia",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "Icelandic Christmas folklore (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Icelandic_Christmas_folklore",
+     "type": "encyclopedia",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "Before the Yule Lads evolved into Icelandic versions of Santa Claus (Smithsonian Magazine)",
+     "url": "https://www.smithsonianmag.com/smart-news/before-the-yule-lads-evolved-into-icelandic-versions-santa-claus-they-terrorized-children-into-following-rules-180948162/",
+     "type": "magazine (secondary, reports 1746 decree)",
+     "accessed": "2026-12-05"
+    },
+    {
+     "title": "Iceland's Yule Lads (Mental Floss)",
+     "url": "https://www.mentalfloss.com/culture/folklore-mythology/iceland-yule-lads",
+     "type": "magazine (secondary, reports 1746 decree)",
+     "accessed": "2026-12-05"
+    }
+   ],
+   "research_note": "Name and early attestation checked on Wikipedia; the 1746 decree is reported by several secondary sources but I have not seen the primary text."
+  },
+  "spiel": {
+   "creature_sim_id": "gr-la",
+   "class": "folk",
+   "cat": "giant",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 7,
+    "elu": 3,
+    "ali": -4,
+    "int": 5,
+    "soc": 1
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Icelandic ogress who eats misbehaving children, mother of the Yule Lads.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "zduha-stuha",
+  "eintrag": {
+   "name": "Zduhać / Stuhać",
+   "native": null,
+   "culture": null,
+   "category": "protector",
+   "region_group": "Europe",
+   "region": "slavic_eastern_europe",
+   "description": "Balkan protectors born with a caul who battle storm demons.",
+   "stands_for": "Community defense by gifted individuals.",
+   "interpretations": [
+    "Their souls leave the body in sleep to fight storm-makers, much like the Friulian benandanti studied by Carlo Ginzburg."
+   ],
+   "sources": [],
+   "research_note": "Benandanti parallel is Ginzburg's comparison for Friuli; check Balkan sources separately."
+  },
+  "spiel": {
+   "creature_sim_id": "zduha-stuha",
+   "class": "folk",
+   "cat": "humanoid",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 6,
+    "elu": 4,
+    "ali": 4,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Balkan protectors born with a caul who battle storm demons.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "vila",
+  "eintrag": {
+   "name": "Vila",
+   "native": null,
+   "culture": null,
+   "category": "fairy",
+   "region_group": "Europe",
+   "region": "slavic_eastern_europe",
+   "description": "South Slavic mountain fairies, warriors and healers.",
+   "stands_for": "Nature's power, fate and heroic ideals.",
+   "interpretations": [
+    "In South Slavic epic poetry they help or oppose heroes such as Marko Kraljević.",
+    "Associated with mountains and clouds, with some prophetic fate-like roles."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "vila",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 5,
+    "elu": 6,
+    "ali": 2,
+    "int": 8,
+    "soc": 4,
+    "ali_range": [
+     0,
+     4
+    ]
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "South Slavic mountain fairies, warriors and healers.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "solomonari",
+  "eintrag": {
+   "name": "Solomonari",
+   "native": null,
+   "culture": null,
+   "category": "wizard",
+   "region_group": "Europe",
+   "region": "hungary_romania",
+   "description": "Wizards who ride dragons and control storms.",
+   "stands_for": "Weather magic and secret knowledge.",
+   "interpretations": [
+    "Said to learn in a mountain school, the Scholomance, which Bram Stoker borrowed for Dracula.",
+    "Provide a human cause for hailstorms."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "solomonari",
+   "class": "folk",
+   "cat": "caster",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 4,
+    "elu": 5,
+    "ali": 0,
+    "int": 8,
+    "soc": 3
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Wizards who ride dragons and control storms.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "balaur",
+  "eintrag": {
+   "name": "Balaur",
+   "native": null,
+   "culture": null,
+   "category": "dragon",
+   "region_group": "Europe",
+   "region": "hungary_romania",
+   "description": "Multi-headed Romanian dragon.",
+   "stands_for": "The hero's trial.",
+   "interpretations": [
+    "The multi-headed dragon of Romanian tales tests the youngest son.",
+    "Sometimes compared to the Dacian dragon standard, though the link is unproven."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "balaur",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 9,
+    "elu": 3,
+    "ali": -3,
+    "int": 5,
+    "soc": 0
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Multi-headed Romanian dragon.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "dahu",
+  "eintrag": {
+   "name": "Dahu",
+   "native": null,
+   "culture": null,
+   "category": "hoax animal",
+   "region_group": "Europe",
+   "region": "france_low_countries",
+   "description": "Alpine mountain animal with legs shorter on one side, used in hunting pranks.",
+   "stands_for": "Pranks on outsiders.",
+   "interpretations": [
+    "Legs shorter on one side let it walk the slope, a playful nod to mountain life and chamois hunting."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "dahu",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 0,
+    "phy": 2,
+    "elu": 8,
+    "ali": 0,
+    "int": 1,
+    "soc": 2
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Alpine mountain animal with legs shorter on one side, used in hunting pranks.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "nuberu",
+  "eintrag": {
+   "name": "Nuberu",
+   "native": null,
+   "culture": null,
+   "category": "weather wizard",
+   "region_group": "Europe",
+   "region": "southern_europe",
+   "description": "Asturian weather wizard who brings storms.",
+   "stands_for": "Hail and storms.",
+   "interpretations": [
+    "Gave farmers a culprit for crop-destroying weather."
+   ],
+   "sources": [],
+   "research_note": "Asturian details written from memory; check Asturian collections."
+  },
+  "spiel": {
+   "creature_sim_id": "nuberu",
+   "class": "folk",
+   "cat": "caster",
+   "stars": 2,
+   "stats": {
+    "mag": 8,
+    "phy": 3,
+    "elu": 5,
+    "ali": -3,
+    "int": 7,
+    "soc": 1
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Asturian weather wizard who brings storms.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kulshedra",
+  "eintrag": {
+   "name": "Kulshedra",
+   "native": null,
+   "culture": "Albanian",
+   "category": "dragon",
+   "region_group": "Europe",
+   "region": "czech_polish_ukrainian_bulgarian_albanian",
+   "description": "Multi-headed female dragon that brings drought and demands water.",
+   "stands_for": "Drought and chaos.",
+   "interpretations": [
+    "Her defeat by the drangue is a rain myth."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "kulshedra",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 9,
+    "elu": 3,
+    "ali": -4,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Multi-headed female dragon that brings drought and demands water.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ }
+]

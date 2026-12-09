@@ -1,0 +1,627 @@
+[
+ {
+  "id": "gandaberunda",
+  "eintrag": {
+   "name": "Gandaberunda",
+   "native": "ಗಂಡಭೇರುಂಡ",
+   "culture": null,
+   "category": "two-headed bird",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "Mighty two-headed bird, emblem of the Mysore rulers and of Karnataka.",
+   "stands_for": "Extraordinary power and royal authority.",
+   "interpretations": [
+    "In Vaishnava tradition it is a form of Vishnu who overpowers Sharabha.",
+    "Illustrates how royal emblems absorb mythic power."
+   ],
+   "sources": [],
+   "research_note": "Verify iconography and legend details."
+  },
+  "spiel": {
+   "creature_sim_id": "gandaberunda",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 8,
+    "elu": 4,
+    "ali": 3,
+    "int": 6,
+    "soc": 2
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Mighty two-headed bird, emblem of the Mysore rulers and of Karnataka.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "sharabha",
+  "eintrag": {
+   "name": "Sharabha",
+   "native": "शरभ",
+   "culture": null,
+   "category": "chimera",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "Lion-bird hybrid, in Shaiva tradition a form of Shiva who calms the fierce Narasimha.",
+   "stands_for": "Divine force beyond wrath.",
+   "interpretations": [
+    "Reflects Shaiva and Vaishnava rivalry; each side tells it so its own god prevails."
+   ],
+   "sources": [],
+   "research_note": "Verify Shaiva and Vaishnava source details."
+  },
+  "spiel": {
+   "creature_sim_id": "sharabha",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 9,
+    "elu": 4,
+    "ali": 2,
+    "int": 5,
+    "soc": 1
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Lion-bird hybrid, in Shaiva tradition a form of Shiva who calms the fierce Narasimha.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "tsen",
+  "eintrag": {
+   "name": "Tsen",
+   "native": null,
+   "culture": "Tibetan (Bon and Buddhist folk)",
+   "category": "mountain spirit",
+   "region_group": "Himalaya and Tibet",
+   "region": "tibet_nepal_bhutan",
+   "description": "Red spirits of rocks and mountains who cause illness if disturbed.",
+   "stands_for": "Respect for the landscape.",
+   "interpretations": [
+    "Rituals placate tsen before building or traveling."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory; terms and practices vary by school and community. Check ritual literature and ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "tsen",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 4,
+    "elu": 6,
+    "ali": -2,
+    "int": 5,
+    "soc": 1
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Red spirits of rocks and mountains who cause illness if disturbed.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "sadak",
+  "eintrag": {
+   "name": "Sadak",
+   "native": null,
+   "culture": "Tibetan",
+   "category": "earth-owner spirit",
+   "region_group": "Himalaya and Tibet",
+   "region": "tibet_nepal_bhutan",
+   "description": "Lords of the earth who must be respected before digging or building.",
+   "stands_for": "Land ownership by the unseen.",
+   "interpretations": [
+    "Offerings ask permission to use land."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory; terms and practices vary by school and community. Check ritual literature and ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "sadak",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 3,
+    "elu": 7,
+    "ali": 1,
+    "int": 6,
+    "soc": 2
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Lords of the earth who must be respected before digging or building.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "d-d",
+  "eintrag": {
+   "name": "Düd",
+   "native": null,
+   "culture": "Tibetan Buddhism",
+   "category": "demon",
+   "region_group": "Himalaya and Tibet",
+   "region": "tibet_nepal_bhutan",
+   "description": "Demons associated with Mara, obstacles on the path.",
+   "stands_for": "Distraction and temptation.",
+   "interpretations": [
+    "Often read as inner obstacles as well as outer demons."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory; terms and practices vary by school and community. Check ritual literature and ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "d-d",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 4,
+    "elu": 6,
+    "ali": -4,
+    "int": 6,
+    "soc": 2
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Demons associated with Mara, obstacles on the path.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "khyung",
+  "eintrag": {
+   "name": "Khyung",
+   "native": null,
+   "culture": "Tibetan (Bon and Buddhist)",
+   "category": "garuda bird",
+   "region_group": "Himalaya and Tibet",
+   "region": "tibet_nepal_bhutan",
+   "description": "Tibetan form of Garuda, a great sky bird.",
+   "stands_for": "Awakened mind and sky power.",
+   "interpretations": [
+    "Especially important in Bon, where it appears as a protector."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory; terms and practices vary by school and community. Check ritual literature and ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "khyung",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 8,
+    "elu": 5,
+    "ali": 4,
+    "int": 7,
+    "soc": 1
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Tibetan form of Garuda, a great sky bird.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "tulpa-sprul-pa",
+  "eintrag": {
+   "name": "Tulpa (Sprul-pa)",
+   "native": null,
+   "culture": "Tibetan Buddhism",
+   "category": "emanation",
+   "region_group": "Himalaya and Tibet",
+   "region": "tibet_nepal_bhutan",
+   "description": "Emanation or manifestation created by a practitioner's mind.",
+   "stands_for": "Mind's creative power.",
+   "interpretations": [
+    "Alexandra David-Néel's 1920s writings spread it in the West, where it became a 'thought-form'."
+   ],
+   "sources": [],
+   "research_note": "Western 'thought-form' use departs from Tibetan meaning; check both."
+  },
+  "spiel": {
+   "creature_sim_id": "tulpa-sprul-pa",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 1,
+    "elu": 7,
+    "ali": 0,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Emanation or manifestation created by a practitioner's mind.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "druk",
+  "eintrag": {
+   "name": "Druk",
+   "native": null,
+   "culture": "Bhutan",
+   "category": "thunder dragon",
+   "region_group": "Himalaya and Tibet",
+   "region": "tibet_nepal_bhutan",
+   "description": "Thunder dragon on Bhutan's flag; the country is known as 'Druk Yul'.",
+   "stands_for": "National identity and protection.",
+   "interpretations": [
+    "Connected to the Drukpa Kagyu school of Buddhism."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory; terms and practices vary by school and community. Check ritual literature and ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "druk",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 9,
+    "elu": 4,
+    "ali": 4,
+    "int": 8,
+    "soc": 1
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Thunder dragon on Bhutan's flag; the country is known as 'Druk Yul'.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "tengu",
+  "eintrag": {
+   "name": "Tengu",
+   "native": null,
+   "culture": null,
+   "category": "mountain spirit",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Winged, long-nosed or beaked mountain beings with martial skill, often dressed as yamabushi mountain ascetics.",
+   "stands_for": "Pride, spiritual arrogance, and the wildness of mountains.",
+   "interpretations": [
+    "Early Buddhist texts cast them as demons who tempt monks through pride; the phrase 'to become a tengu' still means to get conceited.",
+    "Later seen as protective mountain guardians and teachers of swordsmanship.",
+    "Reflect tension between orthodox temples and wandering mountain ascetics (Shugendō)."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "tengu",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 7,
+    "elu": 6,
+    "ali": 0,
+    "int": 7,
+    "soc": 2,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Winged, long-nosed or beaked mountain beings with martial skill, often dressed as yamabushi mountain ascetics.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "shuten-d-ji",
+  "eintrag": {
+   "name": "Shuten-dōji",
+   "native": null,
+   "culture": null,
+   "category": "demon",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Oni king of Mount Ōe who kidnaps people and is defeated by Minamoto no Raikō after being tricked into drinking drugged sake.",
+   "stands_for": "Banditry, outsiders and the threat to the capital.",
+   "interpretations": [
+    "Often read as a memory of mountain bandits or marginalized outlaw groups opposing the court.",
+    "The sake motif ties him to the theme of destruction through excess."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "shuten-d-ji",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 9,
+    "elu": 4,
+    "ali": -5,
+    "int": 7,
+    "soc": 1
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Oni king of Mount Ōe who kidnaps people and is defeated by Minamoto no Raikō after being tricked into drinking drugged sake.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "yamauba",
+  "eintrag": {
+   "name": "Yamauba",
+   "native": null,
+   "culture": null,
+   "category": "mountain witch",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Old woman living deep in the mountains who may devour travelers or give them aid.",
+   "stands_for": "The ambivalence of the wild and of elderly women.",
+   "interpretations": [
+    "In some tales she is the mother of the hero Kintarō, a nurturing mountain goddess figure.",
+    "Possibly echoes the memory of ubasute (abandonment of the elderly in times of famine) and women pushed to society's margins.",
+    "Feminist readings see her as a figure of power outside patriarchal rules."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "yamauba",
+   "class": "folk",
+   "cat": "caster",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 4,
+    "elu": 6,
+    "ali": 0,
+    "int": 6,
+    "soc": 2,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": 12,
+   "background": "Old woman living deep in the mountains who may devour travelers or give them aid.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "satori",
+  "eintrag": {
+   "name": "Satori",
+   "native": null,
+   "culture": null,
+   "category": "mountain spirit",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Mind-reading mountain creature that is defeated when a woodcutter's axe head flies off by accident.",
+   "stands_for": "The power of the unplanned.",
+   "interpretations": [
+    "Often read as a Zen-like lesson: a being that predicts every intention cannot handle a spontaneous act."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "satori",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 2,
+    "elu": 7,
+    "ali": -1,
+    "int": 7,
+    "soc": 3,
+    "ali_range": [
+     -3,
+     1
+    ]
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Mind-reading mountain creature that is defeated when a woodcutter's axe head flies off by accident.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "nian",
+  "eintrag": {
+   "name": "Nian",
+   "native": "年",
+   "culture": null,
+   "category": "festival beast",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Beast said to come out of mountains or sea on New Year's Eve to devour livestock and people; driven off by red, fire and loud noise.",
+   "stands_for": "The fear of winter scarcity and the need to start the year with protection.",
+   "interpretations": [
+    "Explains firecrackers, red couplets and lanterns at New Year.",
+    "Nian is also the word for 'year', so it can be read as the threat of passing time.",
+    "The famous version with an old man tricking the beast is a relatively modern popular telling; the older origin is unclear."
+   ],
+   "sources": [],
+   "research_note": "The 'old man tricks the beast' version is popular and modern; older origins are unclear."
+  },
+  "spiel": {
+   "creature_sim_id": "nian",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 8,
+    "elu": 4,
+    "ali": -3,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Beast said to come out of mountains or sea on New Year's Eve to devour livestock and people; driven off by red, fire and loud noise.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "baigujing",
+  "eintrag": {
+   "name": "Baigujing",
+   "native": "白骨精",
+   "culture": null,
+   "category": "demon",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "White Bone Demon of Journey to the West who disguises herself three times to trick the monk Tang Sanzang.",
+   "stands_for": "Illusion and the failure to see clearly.",
+   "interpretations": [
+    "The story contrasts Sun Wukong's perception of truth with the monk's mercy blinded by appearances.",
+    "Read as a Buddhist lesson about seeing through form to reality."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "baigujing",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 4,
+    "elu": 8,
+    "ali": -5,
+    "int": 8,
+    "soc": 3
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "White Bone Demon of Journey to the West who disguises herself three times to trick the monk Tang Sanzang.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "pixiu",
+  "eintrag": {
+   "name": "Pixiu",
+   "native": "貔貅",
+   "culture": null,
+   "category": "auspicious beast",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Winged lion-like creature said to eat gold and silver and not give it up.",
+   "stands_for": "Wealth that is gathered and kept.",
+   "interpretations": [
+    "Popular as a charm in business and feng shui, often depicted without an exit for its meal.",
+    "Earlier tradition describes it as a fierce military or guardian beast."
+   ],
+   "sources": [],
+   "research_note": "The 'no exit' detail is a popular modern gloss; check older sources."
+  },
+  "spiel": {
+   "creature_sim_id": "pixiu",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 7,
+    "elu": 4,
+    "ali": 4,
+    "int": 4,
+    "soc": 2
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Winged lion-like creature said to eat gold and silver and not give it up.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ }
+]

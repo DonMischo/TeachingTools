@@ -6,7 +6,8 @@
  * am Ende wirklich nur eine Datei übrig ist — die per Doppelklick läuft, ohne
  * Server, ohne Installation.
  *
- * Aufruf: npm run build:standalone
+ * Aufruf: npm run build:standalone              → alle Simulationen (simulationen.html)
+ *         npm run build:standalone -- stromkreis → nur eine (standalone/stromkreis → stromkreis.html)
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync, rmSync, statSync } from "node:fs";
@@ -17,13 +18,16 @@ const here = dirname(fileURLToPath(import.meta.url));
 const frontend = resolve(here, "..");
 const buildDir = join(frontend, ".standalone-build");
 const outDir = resolve(frontend, "..", "data", "standalone");
-const outFile = join(outDir, "simulationen.html");
+const einzeln = process.argv[2];
+if (einzeln && !/^[a-z0-9-]+$/.test(einzeln)) { console.error(`Unbekannter Name: ${einzeln}`); process.exit(1); }
+const outFile = join(outDir, `${einzeln ?? "simulationen"}.html`);
 
-console.log("Baue die Simulationen …");
+console.log(einzeln ? `Baue ${einzeln} …` : "Baue die Simulationen …");
 execFileSync("npx", ["vite", "build", "--config", "vite.standalone.config.ts"], {
   cwd: frontend,
   stdio: "inherit",
   shell: process.platform === "win32",
+  env: einzeln ? { ...process.env, STANDALONE_ROOT: `standalone/${einzeln}` } : process.env,
 });
 
 let html = readFileSync(join(buildDir, "index.html"), "utf8");

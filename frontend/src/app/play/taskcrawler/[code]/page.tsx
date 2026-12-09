@@ -257,6 +257,7 @@ export default function ExitgamePlayPage() {
             level={levelOf(adaptation)} fragments={fragments} info={letzteInfo(data.slides, slide.id)}
             onSlideSolved={slideSolved}
             onAdaptation={(a) => { if (a) setAdaptation(a); }}
+            onHintAdaptation={(a) => { if (a) setAdaptation(a); }}
             onReview={jumpToReview}
           />
         ) : (

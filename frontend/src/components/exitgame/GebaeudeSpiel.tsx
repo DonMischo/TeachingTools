@@ -297,6 +297,7 @@ export default function GebaeudeSpiel({
                   <TaskArea key={s.id} slide={s} attemptId={attempt.id} solvedSlideIds={geloest}
                     variantChoices={variantChoices} level={levelOf(adaptation)} fragments={fragments} info={letzteInfo(slides, s.id)}
                     onSlideSolved={onSlideSolved} onAdaptation={a => { setGegenschlag(n => n + 1); if (a) onAdaptation(a); }}
+                    onHintAdaptation={a => { if (a) onAdaptation(a); }}
                     onReview={rueckblick} />
                 )}
                 <div className="flex gap-2 flex-wrap">

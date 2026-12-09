@@ -1,0 +1,1366 @@
+{
+ "fenghuang": {
+  "name": {
+   "de": "Fenghuang",
+   "en": "Fenghuang"
+  },
+  "hintergrund": {
+   "de": "Ein Vogel aus Teilen vieler Tiere, der Tugend und Frieden bringt. Kein Feuervogel wie der Phönix.",
+   "en": "A bird made of parts of many animals, bringing virtue and peace. Not a fire bird like the phoenix."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Fenghuang ist ein Fabelvogel der chinesischen Überlieferung. Im Westen nennt man ihn oft »chinesischer Phönix«, obwohl er dem Phönix kaum ähnelt.",
+    "origin_and_history": "Vogelbilder dieser Art sind uralt: Die ältesten Entwürfe stammen aus Hunan und sind rund 9000 Jahre alt. In Gräbern der Shang-Zeit fand man Fenghuang aus Jade. Ursprünglich waren »Feng« das Männchen und »Huang« das Weibchen, später wurden sie zu einer Gestalt.",
+    "stories_and_traits": "Das alte Wörterbuch Erya beschreibt ihn aus Teilen mehrerer Tiere, etwa mit Hahnenschnabel, Schlangenhals, Schildkrötenrücken und Fischschwanz. Er steht für Tugend, Anmut und das Zusammenspiel von Yin und Yang. Er gilt als Zeichen guter Zeiten.",
+    "today": "Zusammen mit dem Drachen steht er für Kaiserin und Kaiser und für Glück in der Ehe, deshalb sieht man ihn auf Hochzeiten. In Japan heißt er Hōō und ziert dort einen Geldschein, in Südkorea heißt er Bonghwang und steckt im Staatssiegel.",
+    "think_about_it": "Woran würdest du erkennen, dass in deiner Stadt gerade »gute Zeiten« sind?"
+   },
+   "en": {
+    "summary": "The fenghuang is a mythical bird of Chinese tradition. In the West it is often called the Chinese phoenix, although it hardly resembles the phoenix.",
+    "origin_and_history": "Such bird pictures are very old: the earliest designs come from Hunan and are around 9,000 years old. Jade fenghuang were found in tombs of the Shang period. At first feng was the male and huang the female; later they became one figure.",
+    "stories_and_traits": "The old dictionary Erya describes it as made of parts of several animals, such as a rooster's beak, a snake's neck, a tortoise's back and a fish's tail. It stands for virtue, grace and the harmony of yin and yang. It is seen as a sign of good times.",
+    "today": "Together with the dragon it stands for empress and emperor and for a happy marriage, which is why it appears at weddings. In Japan it is called hōō and appears on a banknote; in South Korea it is called bonghwang and is part of the national seal.",
+    "think_about_it": "How would you tell that your town is living through 'good times'?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Fenghuang"
+  ],
+  "korrekturen": "Entwurf: »erscheint nur in Zeiten des Friedens« und »Herrscher aller Vögel« - in der gelesenen Wikipedia-Seite nicht in dieser Form belegt; als »Zeichen guter Zeiten« abgeschwächt. »Älteste Bilder tausende Jahre alt« präzisiert (Hunan, ca. 7. Jt. v. Chr.). Japan (Hōō) und Korea ergänzt. Begegnung unverändert (legendary_duel, Fabelvogel, keine lebende Religion).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wofür steht der Fenghuang vor allem?",
+     "en": "What does the fenghuang mainly stand for?"
+    },
+    "antworten": {
+     "de": [
+      "Für Tugend, Anmut und Harmonie",
+      "Für Feuer und Wiedergeburt",
+      "Für Krieg und Macht"
+     ],
+     "en": [
+      "Virtue, grace and harmony",
+      "Fire and rebirth",
+      "War and power"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Mit welchem Wesen wird der Fenghuang oft gepaart, um Kaiserin und Kaiser darzustellen?",
+     "en": "Which creature is the fenghuang often paired with to show empress and emperor?"
+    },
+    "antworten": {
+     "de": [
+      "Mit dem Drachen",
+      "Mit dem Tiger",
+      "Mit der Schildkröte"
+     ],
+     "en": [
+      "The dragon",
+      "The tiger",
+      "The tortoise"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt von einem bunten Vogel, der sich nur zeigt, wo es dem Land gutgeht.",
+   "en": "They tell of a colourful bird that only shows itself where the land is doing well."
+  },
+  "gruss": {
+   "de": "Prüfe zuerst, ob du meiner würdig bist, Wanderer.",
+   "en": "First prove that you are worthy of me, traveller."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "bai-ze": {
+  "name": {
+   "de": "Bai Ze",
+   "en": "Bai Ze"
+  },
+  "hintergrund": {
+   "de": "Ein sprechendes Fabeltier mit Horn, das dem Gelben Kaiser alle Geister erklärte. Seine Bilder schützten Häuser.",
+   "en": "A talking mythical beast with a horn that explained all spirits to the Yellow Emperor. Its pictures protected homes."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Bai Ze ist ein Fabeltier der chinesischen Sage, das alles über Geister und Götter der Welt wissen soll. In Japan heißt es Hakutaku.",
+    "origin_and_history": "Die Sage vom Gelben Kaiser steht im Buch Song. Der einzige chinesische Beleg ist eine unvollständige Handschrift aus Dunhuang (9. oder 10. Jahrhundert) ohne Bilder. Die älteste bekannte Abbildung stammt aus Japan.",
+    "stories_and_traits": "Auf die Bitte des Gelben Kaisers zeichnete Bai Ze alle Geister, die es kannte, und beschrieb sie; es heißt, es seien 11 520 gewesen. Sein Aussehen wird je nach Quelle verschieden beschrieben, etwa mit Drachenkopf und Horn oder mit Tigerkopf und roter Mähne.",
+    "today": "Früher hängte man Bilder von Bai Ze in Häuser, um Böses fernzuhalten und die Familie gesund zu halten. In Japan sollte man sich 1858 während einer Cholera-Epidemie sein Bild unters Kopfkissen legen.",
+    "think_about_it": "Warum fühlt man sich weniger ängstlich, wenn man weiß, wie etwas heißt und aussieht?"
+   },
+   "en": {
+    "summary": "Bai Ze is a mythical beast of Chinese legend said to know everything about the ghosts and gods of the world. In Japan it is called Hakutaku.",
+    "origin_and_history": "The tale of the Yellow Emperor is recorded in the Book of Song. The only Chinese evidence is an incomplete manuscript from Dunhuang (9th or 10th century) without pictures. The oldest known picture comes from Japan.",
+    "stories_and_traits": "At the Yellow Emperor's request, Bai Ze drew all the spirits it knew and described them; it is said there were 11,520 of them. Its looks are described differently depending on the source, for example with a dragon head and horn or with a tiger head and red mane.",
+    "today": "In the past people hung pictures of Bai Ze in homes to keep evil away and the family healthy. In Japan in 1858, during a cholera epidemic, people were told to put its picture under their pillow.",
+    "think_about_it": "Why do we feel less afraid when we know what something is called and looks like?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Bai_Ze"
+  ],
+  "korrekturen": "Entwurf: »Löwenähnlich, viele Augen« - die gelesene Quelle nennt Drachenkopf mit Horn (Ming) bzw. Tigerkopf, rote Mähne, Drachenkörper (Yuan); von vielen Augen steht dort nichts, das wurde gestrichen. Zahl 11 520 und Schutzbilder ergänzt, Quellenlage (nur Dunhuang-Handschrift) vermerkt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wen belehrte Bai Ze über Geister und Götter?",
+     "en": "Whom did Bai Ze teach about ghosts and gods?"
+    },
+    "antworten": {
+     "de": [
+      "Den Gelben Kaiser",
+      "Den Affenkönig",
+      "Die Königin der Berge"
+     ],
+     "en": [
+      "The Yellow Emperor",
+      "The Monkey King",
+      "The Queen of the Mountains"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wozu hängte man früher Bilder von Bai Ze auf?",
+     "en": "Why did people hang pictures of Bai Ze in the past?"
+    },
+    "antworten": {
+     "de": [
+      "Zum Schutz vor Bösem und für die Gesundheit der Familie",
+      "Damit der Regen kam",
+      "Damit die Ernte größer wurde"
+     ],
+     "en": [
+      "To protect against evil and keep the family healthy",
+      "To bring rain",
+      "To make the harvest bigger"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Gebirge soll ein gehörntes Wesen leben, das für jedes Gespenst einen Namen kennt.",
+   "en": "In the mountains a horned being is said to live that knows a name for every ghost."
+  },
+  "gruss": {
+   "de": "Setz dich, kleiner Gast. Ich kenne elftausend Namen, und dein Anliegen ist sicher nicht der schwerste.",
+   "en": "Sit down, little guest. I know eleven thousand names, and your matter is surely not the hardest."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "laterne",
+   "bitte": {
+    "de": "Meine Zeichnungen sind im Dunkeln schwer zu lesen. Hast du eine Laterne, damit ich meine Geisterbilder durchsehen kann?",
+    "en": "My drawings are hard to read in the dark. Do you have a lantern so I can look through my spirit pictures?"
+   },
+   "dank": {
+    "de": "Wie hell! Nun finde ich jeden Geist auf dem Blatt wieder. Ich danke dir.",
+    "en": "How bright! Now I can find every spirit on the page again. Thank you."
+   }
+  },
+  "gespraech": null
+ },
+ "kim-un-kamuy": {
+  "name": {
+   "de": "Kim-un Kamuy",
+   "en": "Kim-un Kamuy"
+  },
+  "hintergrund": {
+   "de": "Kamuy der Berge und der Bären im Glauben der Ainu. Der Bär ist sein Geschenk an die Menschen.",
+   "en": "The kamuy of mountains and bears in Ainu belief. The bear is his gift to people."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Kim-un Kamuy ist im Glauben der Ainu der Kamuy, also der Geist oder Gott, der Berge und Bären. Die Ainu sind das Urvolk im Norden Japans.",
+    "origin_and_history": "Nach dem Glauben der Ainu wohnt in allem in der Natur ein Kamuy. Sie besuchen die Menschenwelt in vorübergehender Gestalt und kehren danach in ihre eigene Welt zurück. Der Bär ist die Gestalt, in der Kim-un Kamuy den Menschen Fell und Fleisch schenkt.",
+    "stories_and_traits": "Im Iomante-Fest wird der Geist des Bären mit Gaben und Dank in die Welt der Kamuy zurückgeschickt. Man glaubt, er schütze danach weiter die Menschen, die ihn aufgenommen haben. Das Fest folgt dem Gedanken, dass man Tiere wie göttliche Gäste ehrt.",
+    "today": "Nur eine kleine Minderheit der Ainu folgt heute der alten Religion, viele Bräuche wurden früher verboten. Heute gibt es Iomante als jährliches Fest mit Fackelzug, Theaterstück, Musik und Tanz. Es ist ein lebendiger Glaube und verdient Respekt.",
+    "think_about_it": "Was bedeutet es, die Natur nicht als Besitz, sondern als Gast und Geschenk zu sehen?"
+   },
+   "en": {
+    "summary": "In Ainu belief, Kim-un Kamuy is the kamuy, the spirit or god, of mountains and bears. The Ainu are the Indigenous people of northern Japan.",
+    "origin_and_history": "In Ainu belief a kamuy lives in everything in nature. They visit the human world in a temporary form and then return to their own world. The bear is the form in which Kim-un Kamuy gives people fur and meat.",
+    "stories_and_traits": "In the iomante ceremony the bear's spirit is sent back to the world of the kamuy with gifts and thanks. People believe it keeps protecting those who took it in. The ceremony follows the idea of honouring animals as divine guests.",
+    "today": "Only a small minority of Ainu follow the old religion today, and many customs were banned in the past. Today iomante is held as an annual festival with a torch parade, a play, music and dance. It is a living belief and deserves respect.",
+    "think_about_it": "What does it mean to see nature not as property but as a guest and a gift?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Ainu_religion"
+  ],
+  "korrekturen": "Entwurf stimmt im Kern (Kamuy von Bär und Berg, Iomante). Gelesen wurde nur der erste Teil der Seite (ca. 100 000 von 120 000 Zeichen). Das Ritual wird nur andeutend beschrieben (keine Details zum Töten). Lebende Ainu-Religion, daher Begegnung »talk« mit Sprecher aus der Tradition (kein Duell) wie im Entwurf.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wofür ist Kim-un Kamuy zuständig?",
+     "en": "What is Kim-un Kamuy responsible for?"
+    },
+    "antworten": {
+     "de": [
+      "Für Berge und Bären",
+      "Für Meer und Fische",
+      "Für Feuer und Herd"
+     ],
+     "en": [
+      "Mountains and bears",
+      "Sea and fish",
+      "Fire and hearth"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was geschieht beim Iomante-Fest mit dem Geist des Bären?",
+     "en": "What happens to the bear's spirit at the iomante ceremony?"
+    },
+    "antworten": {
+     "de": [
+      "Er wird mit Gaben in die Welt der Kamuy zurückgeschickt",
+      "Er wird im Dorf eingesperrt",
+      "Er wird in einen Vogel verwandelt"
+     ],
+     "en": [
+      "It is sent back to the world of the kamuy with gifts",
+      "It is locked up in the village",
+      "It is turned into a bird"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Alte Jäger sprechen leise über den Berg, als säße ein Gast am Feuer.",
+   "en": "Old hunters speak quietly about the mountain, as if a guest sat by the fire."
+  },
+  "gruss": {
+   "de": "Irankarapte, sei gegrüßt. Du kommst zu Gast in den Wald.",
+   "en": "Irankarapte, greetings. You come as a guest in the forest."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich bin eine Ainu-Älteste und erzähle dir, wie wir es von unseren Vorfahren kennen.",
+     "en": "I am an Ainu elder and I tell you what we know from our ancestors."
+    },
+    {
+     "de": "In jedem Berg, jedem Tier und jedem Fluss wohnt ein Kamuy. Kim-un Kamuy wohnt in den Bergen und schenkt uns den Bären.",
+     "en": "A kamuy lives in every mountain, animal and river. Kim-un Kamuy lives in the mountains and gives us the bear."
+    },
+    {
+     "de": "Dafür danken wir ihm und schicken seinen Geist mit Geschenken nach Hause.",
+     "en": "For this we thank him and send his spirit home with gifts."
+    }
+   ],
+   "dank": {
+    "de": "Danke, dass du zugehört hast. Wer achtsam zuhört, ist bei uns willkommen.",
+    "en": "Thank you for listening. Whoever listens carefully is welcome among us."
+   }
+  }
+ },
+ "namahage": {
+  "name": {
+   "de": "Namahage",
+   "en": "Namahage"
+  },
+  "hintergrund": {
+   "de": "Maskierte Besucher, die zu Neujahr durch Akitas Dörfer ziehen und faule Kinder ermahnen.",
+   "en": "Masked visitors who go through Akita's villages at New Year and scold lazy children."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Namahage sind Männer in Dämonenmasken und Strohmänteln, die in einem Neujahrsbrauch auf der Oga-Halbinsel in der Präfektur Akita von Haus zu Haus ziehen.",
+    "origin_and_history": "Der Brauch soll damit begonnen haben, dass junge Männer die Gottheiten (Kami) darstellten, die zum Neujahr zu Besuch kamen. Der Name wird oft mit »Namomi« erklärt, den Hitzeflecken, die man bekommt, wenn man zu lange am Herd sitzt. Es gibt mehrere Sagen zum Ursprung.",
+    "stories_and_traits": "Die Namahage kommen in kleinen Gruppen, tragen Holzeimer und Spielzeugmesser und fragen laut, ob es im Haus faule oder unartige Kinder gibt. Früher wurden sie mit Sake und Essen bewirtet. Heute besuchen sie die Familien am Silvesterabend.",
+    "today": "Der Brauch erinnert Kinder daran, den Eltern zu folgen und sich zu benehmen. Manche Forschende sehen darin den Empfang segensreicher Gottheiten der Berge. Bei einem Fest im Februar verteilen die Namahage Reiskuchen an Gäste.",
+    "think_about_it": "Warum können gruselig wirkende Gestalten in einem Fest trotzdem Freude und Segen bringen?"
+   },
+   "en": {
+    "summary": "The Namahage are men in demon masks and straw capes who go from house to house in a New Year custom on the Oga Peninsula in Akita Prefecture.",
+    "origin_and_history": "The custom is said to have begun with young men playing the deities (kami) who visited at New Year. The name is often explained by 'namomi', the heat blisters you get from sitting too long by the hearth. There are several legends about its origin.",
+    "stories_and_traits": "The Namahage come in small groups, carry wooden pails and toy knives and loudly ask whether there are lazy or naughty children in the house. In the past they were hosted with sake and food. Today they visit families on New Year's Eve.",
+    "today": "The custom reminds children to obey their parents and behave. Some researchers see it as welcoming blessing-bringing mountain deities. At a festival in February the Namahage hand out rice cakes to visitors.",
+    "think_about_it": "Why can figures that look scary still bring joy and blessings in a festival?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Namahage"
+  ],
+  "korrekturen": "Entwurf: »Teil einer von der UNESCO 2018 eingetragenen Tradition« - in der gelesenen Quelle nicht belegt (Wikipedia-Seite erwähnt UNESCO nicht, die UNESCO-Seite war nicht zu finden); daher weggelassen, bitte bei Bedarf prüfen. Besuch nur an Silvester ist heute so; früher Mitte Februar. Lebendiger Brauch, Begegnung »riddle« wie im Entwurf.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was fragen die Namahage laut an der Tür?",
+     "en": "What do the Namahage ask loudly at the door?"
+    },
+    "antworten": {
+     "de": [
+      "Ob es faule oder unartige Kinder im Haus gibt",
+      "Ob jemand Reiskuchen hat",
+      "Ob das Haus verkauft wird"
+     ],
+     "en": [
+      "Whether there are lazy or naughty children in the house",
+      "Whether anyone has rice cakes",
+      "Whether the house is for sale"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Woher soll der Name »Namahage« oft kommen?",
+     "en": "Where does the name 'Namahage' often come from?"
+    },
+    "antworten": {
+     "de": [
+      "Von »Namomi«, den Hitzeflecken vom Herd",
+      "Von einem Berggipfel",
+      "Vom Wort für Strohmantel"
+     ],
+     "en": [
+      "From 'namomi', the heat blisters from the hearth",
+      "From a mountain peak",
+      "From the word for straw cape"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Zum Jahreswechsel pochen laute Gäste an die Tür und fragen nach den Kindern.",
+   "en": "At the turn of the year loud guests knock at the door and ask about the children."
+  },
+  "gruss": {
+   "de": "Uoooh! Gibt es hier jemanden, der brav ist?",
+   "en": "Uoooh! Is there anyone here who is well-behaved?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr Holz du mir gibst, desto größer werde ich. Im Winter wärme ich das Haus. Was bin ich?",
+    "en": "The more wood you give me the bigger I grow. I warm the house in winter. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Das Herdfeuer",
+     "Ein Schneemann",
+     "Die Tür"
+    ],
+    "en": [
+     "The hearth fire",
+     "A snowman",
+     "The door"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, das Herdfeuer. Du darfst weiter.",
+    "en": "Right, the hearth fire. You may pass."
+   },
+   "falsch": {
+    "de": "Nein. Denk an den Ofen.",
+    "en": "No. Think of the stove."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "zhulong": {
+  "name": {
+   "de": "Zhulong",
+   "en": "Zhulong"
+  },
+  "hintergrund": {
+   "de": "Ein riesiger roter Drache: Öffnet er die Augen, wird es Tag, schließt er sie, wird es Nacht.",
+   "en": "A giant red dragon: when he opens his eyes it is day, when he closes them it is night."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Zhulong, der »Fackeldrache«, ist ein riesiger roter Sonnendrache der chinesischen Mythologie. Er hat ein Menschengesicht und einen Schlangenkörper.",
+    "origin_and_history": "Er wird im Shan Hai Jing, dem »Klassiker der Berge und Meere«, beschrieben. Dort wohnt er am Fuß des Glockenbergs (Zhongshan). Auch im Buch Huainanzi kommt er vor, dort versteckt er sich weit im Norden in einem Berg.",
+    "stories_and_traits": "Im Shan Hai Jing heißt es sinngemäß: Wenn seine Augen offen sind, ist es Tag, wenn er sie schließt, ist es Nacht. Sein Atem bringt den Winter und sein Rufen den Sommer. Er lässt so Tag und Nacht und die Jahreszeiten entstehen.",
+    "today": "Zhulong gilt als frühes Bild dafür, wie Menschen sich Licht und Dunkelheit erklärten. Nach ihm wurde auch ein Himmelskörper am Rand des Sonnensystems benannt.",
+    "think_about_it": "Wie erklärt die Wissenschaft heute Tag, Nacht und Jahreszeiten?"
+   },
+   "en": {
+    "summary": "Zhulong, the 'Torch Dragon', is a giant red solar dragon of Chinese mythology. It has a human face and a snake's body.",
+    "origin_and_history": "He is described in the Shan Hai Jing, the 'Classic of Mountains and Seas'. There he lives on the lower slopes of Mount Bell (Zhongshan). He also appears in the Huainanzi, where he hides far in the north inside a mountain.",
+    "stories_and_traits": "The Shan Hai Jing says in essence: when his eyes are open it is daytime, and when he shuts them it is night. His breath brings winter and his calls bring summer. In this way he creates day and night and the seasons.",
+    "today": "Zhulong is seen as an early picture of how people explained light and darkness. A body at the edge of the solar system was also named after him.",
+    "think_about_it": "How does science explain day, night and the seasons today?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Zhulong_(mythology)"
+  ],
+  "korrekturen": "Entwurf stimmt (Augen = Tag/Nacht, rot). Ergänzt: Menschengesicht und Schlangenkörper, Atem bringt Winter, Rufen Sommer, Lage am Glockenberg laut Shan Hai Jing (Wortlaut nur sinngemäß aus der Wikipedia-Zusammenfassung, nicht im Original gelesen). Himmelskörper: laut Disambiguierungsseite ein Transneptun-Objekt (472235 Zhulong).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was geschieht, wenn Zhulong die Augen öffnet?",
+     "en": "What happens when Zhulong opens his eyes?"
+    },
+    "antworten": {
+     "de": [
+      "Es wird Tag",
+      "Es beginnt zu regnen",
+      "Es wird Winter"
+     ],
+     "en": [
+      "It becomes day",
+      "It starts to rain",
+      "It becomes winter"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welche Jahreszeit soll Zhulongs Atem bringen?",
+     "en": "Which season is Zhulong's breath said to bring?"
+    },
+    "antworten": {
+     "de": [
+      "Den Winter",
+      "Den Frühling",
+      "Den Herbst"
+     ],
+     "en": [
+      "Winter",
+      "Spring",
+      "Autumn"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im hohen Norden soll ein roter Riese liegen, dessen Blinzeln den Tag macht.",
+   "en": "In the far north a red giant is said to lie whose blinking makes the day."
+  },
+  "gruss": {
+   "de": "Wer weckt mich? Ein Blinzeln von mir, und deine Sonne ist weg.",
+   "en": "Who wakes me? One blink of mine and your sun is gone."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "girl-in-red": {
+  "name": {
+   "de": "Mädchen in Rot",
+   "en": "Girl in Red"
+  },
+  "hintergrund": {
+   "de": "Eine Gestalt in roter Kinderkleidung, die auf einem Wanderfilm in Taiwan zu sehen sein soll.",
+   "en": "A figure in red children's clothes said to appear in a hiking video in Taiwan."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Das »Mädchen in Rot« (Hongyi Xiaonühai) ist eine moderne Spukgeschichte aus Taiwan. Sie verbreitete sich ab 1998 über ein Amateurvideo im Fernsehen.",
+    "origin_and_history": "Eine Familie filmte am 1. März 1998 einen Wanderausflug im Dakeng-Gebiet bei Taichung. Beim Ansehen entdeckten sie hinter der Gruppe eine Gestalt in roter Kinderkleidung mit einem faltigen, alten Gesicht. Sie schickten das Video an die Sendung »Shen Chu Gui Mo«.",
+    "stories_and_traits": "Es heißt, ein Mitglied der Gruppe sei bald danach gestorben. Manche hielten die Gestalt für einen Berggeist, andere für einen rachsüchtigen Geist. Skeptiker meinten, es sei eine Wanderin aus einer anderen Gruppe gewesen und Licht und Kameraeffekte hätten das Gesicht unheimlich gemacht.",
+    "today": "Die Geschichte wurde zum Stoff für Comic, Filme und ein Spiel und ist bis heute in Taiwan bekannt. Ob das Video echt war, ist umstritten.",
+    "think_about_it": "Wie kann man herausfinden, ob ein unheimliches Video echt oder manipuliert ist?"
+   },
+   "en": {
+    "summary": "The 'Girl in Red' (Hongyi Xiaonühai) is a modern ghost story from Taiwan. It spread from 1998 through an amateur video shown on television.",
+    "origin_and_history": "On 1 March 1998 a family filmed a hiking trip in the Dakeng area near Taichung. When watching the footage they noticed behind the group a figure in red children's clothes with a wrinkled, old face. They sent the video to the programme 'Shen Chu Gui Mo'.",
+    "stories_and_traits": "It is said that one member of the group died soon afterwards. Some thought the figure was a mountain spirit, others a vengeful ghost. Skeptics said it was a hiker from another group and that light and camera effects made the face look eerie.",
+    "today": "The story became material for a comic, films and a game and is still well known in Taiwan. Whether the video was genuine is disputed.",
+    "think_about_it": "How can you find out whether a spooky video is real or manipulated?"
+   }
+  },
+  "quellen": [
+   "https://zh.wikipedia.org/wiki/红衣小女孩"
+  ],
+  "korrekturen": "Entwurf: »in den Bergen gesehen, in den 2000ern bekannt geworden« - laut chinesischer Wikipedia stammt das Video von 1998 (Dakeng bei Taichung, Fernsehsendung Shen Chu Gui Mo), nicht aus den 2000ern; Verfilmungen ab 2015. Englische Wikipedia-Seite nicht gefunden (404), nur die chinesische Seite gelesen (über Zusammenfassung des Abrufwerkzeugs). Genauer Ort (Fengdong-Stein) nicht im Text. Moderne Legende, Begegnung riddle wie im Entwurf. FSK von null auf 12 geändert (Todesfall und Geisterhorror angedeutet).",
+  "fsk": 12,
+  "fsk_grund": "Spukgeschichte mit angedeutetem Todesfall.",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welchem Jahr entstand das Video vom Mädchen in Rot?",
+     "en": "In which year was the Girl in Red video made?"
+    },
+    "antworten": {
+     "de": [
+      "1998",
+      "1978",
+      "2008"
+     ],
+     "en": [
+      "1998",
+      "1978",
+      "2008"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was sagen Skeptiker über die Gestalt im Video?",
+     "en": "What do skeptics say about the figure in the video?"
+    },
+    "antworten": {
+     "de": [
+      "Es war eine Wanderin aus einer anderen Gruppe",
+      "Es war ein Berggeist",
+      "Es war ein Roboter"
+     ],
+     "en": [
+      "It was a hiker from another group",
+      "It was a mountain spirit",
+      "It was a robot"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wanderer erzählen von einer kleinen Gestalt in Rot, die plötzlich hinter der Gruppe stand.",
+   "en": "Hikers tell of a small figure in red that suddenly stood behind the group."
+  },
+  "gruss": {
+   "de": "Spielst du mit mir? Nur ein kleines Rätsel …",
+   "en": "Will you play with me? Just one little riddle ..."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich bin voller Löcher und halte trotzdem Wasser. Was bin ich?",
+    "en": "I am full of holes and yet I hold water. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Schwamm",
+     "Ein Sieb",
+     "Ein Eimer"
+    ],
+    "en": [
+     "A sponge",
+     "A sieve",
+     "A bucket"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, ein Schwamm! Du darfst weitergehen.",
+    "en": "Yes, a sponge! You may go on."
+   },
+   "falsch": {
+    "de": "Nein, nein … denk nochmal nach, solange der Nebel dich hält.",
+    "en": "No, no ... think again while the mist holds you."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "thunderbird": {
+  "name": {
+   "de": "Donnervogel",
+   "en": "Thunderbird"
+  },
+  "hintergrund": {
+   "de": "Mächtiges Wesen, dessen Flügelschlag donnert; in vielen Völkern Nordamerikas anders erzählt.",
+   "en": "A mighty being whose wingbeats thunder; told differently by many peoples of North America."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Donnervogel ist ein mächtiges Wesen in den Überlieferungen vieler indigener Völker Nordamerikas. Von Volk zu Volk wird er verschieden erzählt.",
+    "origin_and_history": "Man kennt ihn bei Algonkin-Völkern wie den Ojibwe, bei Siouan-Völkern wie den Ho-Chunk, bei den Irokesen, an der Nordwestküste bei den Haida und anderen. Seine Geschichten gehören zu lebenden Kulturen.",
+    "stories_and_traits": "Bei den Algonkin beherrscht er die obere Welt: Sein Flügelschlag macht den Donner, seine Augen machen den Blitz. Er beschützt die Menschen, erwartet dafür aber Achtung, Gebete und Gaben. Sein Gegenspieler ist oft eine Schlange oder ein Wasserwesen in der Unterwelt.",
+    "today": "Man sieht ihn auf Totempfählen der Haida, in Stachelschweinborsten-Stickereien der Ojibwe und in Felsbildern. Er ist ein wichtiges Zeichen indigener Kunst und Identität und verdient Respekt.",
+    "think_about_it": "Wie erklären verschiedene Völker den Donner, und wie erklärt ihn die Wissenschaft?"
+   },
+   "en": {
+    "summary": "The thunderbird is a mighty being in the traditions of many Indigenous peoples of North America. It is told differently from people to people.",
+    "origin_and_history": "It is known among Algonquian peoples such as the Ojibwe, Siouan peoples such as the Ho-Chunk, the Iroquois and, on the Northwest Coast, the Haida and others. Its stories belong to living cultures.",
+    "stories_and_traits": "Among the Algonquians it rules the upper world: its wingbeats make thunder and its eyes make lightning. It protects people but expects respect, prayers and gifts in return. Its opponent is often a snake or water being of the underworld.",
+    "today": "It appears on Haida totem poles, in Ojibwe quillwork and in rock carvings. It is an important sign of Indigenous art and identity and deserves respect.",
+    "think_about_it": "How do different peoples explain thunder, and how does science explain it?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Thunderbird_(mythology)"
+  ],
+  "korrekturen": "Entwurf (aus dem Gedächtnis; spiel.wiki nennt Canadian Encyclopedia) in der Wikipedia bestätigt. Betont, dass Einzelheiten je nach Volk verschieden sind; genaue Gaben und Zeremonien bewusst nicht beschrieben. Begegnung talk mit Sprecherin aus der Tradition (lebende Tradition, kein Duell).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was macht beim Donnervogel den Donner?",
+     "en": "What makes the thunder in the thunderbird story?"
+    },
+    "antworten": {
+     "de": [
+      "Sein Flügelschlag",
+      "Sein Schrei",
+      "Sein Schnabel"
+     ],
+     "en": [
+      "Its wingbeats",
+      "Its cry",
+      "Its beak"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wer ist bei den Algonkin oft sein Gegenspieler?",
+     "en": "Who is often its opponent among the Algonquians?"
+    },
+    "antworten": {
+     "de": [
+      "Eine Schlange oder ein Wasserwesen der Unterwelt",
+      "Ein Wolf",
+      "Ein Bär"
+     ],
+     "en": [
+      "A snake or water being of the underworld",
+      "A wolf",
+      "A bear"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Vor dem Gewitter heißt es, hoch in den Wolken schlage ein großer Vogel mit den Flügeln.",
+   "en": "Before a storm they say a great bird beats its wings high in the clouds."
+  },
+  "gruss": {
+   "de": "Boozhoo, Gast. Höre, wie unsere Alten vom Donner erzählen.",
+   "en": "Boozhoo, guest. Listen to how our elders tell of the thunder."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich erzähle dir, wie manche von uns die Geschichte kennen. Jedes Volk erzählt sie auf seine Weise.",
+     "en": "I tell you how some of us know the story. Every nation tells it in its own way."
+    },
+    {
+     "de": "Wenn der Donner rollt, schlägt der Donnervogel mit den Flügeln, und sein Blick wird zum Blitz.",
+     "en": "When thunder rolls, the thunderbird beats its wings and its glance becomes lightning."
+    },
+    {
+     "de": "Er beschützt die Menschen, und wir achten ihn dafür.",
+     "en": "He protects the people, and we honour him for it."
+    }
+   ],
+   "dank": {
+    "de": "Danke fürs Zuhören. Geh achtsam durch Sturm und Berg.",
+    "en": "Thank you for listening. Walk carefully through storm and mountain."
+   }
+  }
+ },
+ "pishtaco": {
+  "name": {
+   "de": "Pishtaco",
+   "en": "Pishtaco"
+  },
+  "hintergrund": {
+   "de": "Schreckgestalt der Anden, oft ein Fremder, der Menschen ihr Fett rauben soll. Das Gerücht spiegelt echte Ausbeutung.",
+   "en": "A bogeyman of the Andes, often an outsider said to steal people's fat. The rumour reflects real exploitation."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Pishtaco ist eine Schreckgestalt aus den Anden, vor allem in Peru und Bolivien. Er soll Menschen töten, um ihr Fett zu bekommen. Auf Quechua heißt er auch Ñaqaq, auf Aymara Kharisiri.",
+    "origin_and_history": "Die Erzählung wird auf das 16. Jahrhundert zurückgeführt. Damals sollen spanische Eroberer Wunden mit menschlichem Fett behandelt haben, und daraus wurde ein Gerücht über die Spanier.",
+    "stories_and_traits": "Im Lauf der Zeit stellte man sich den Pishtaco als Priester, Mönch, Gutsbesitzer, Autofahrer oder fremden weißen Mann vor. Das Fett sollte angeblich Kirchenglocken besser klingen lassen oder Maschinen schmieren.",
+    "today": "Forschende lesen die Geschichte oft als Bild für Ausbeutung in Kolonialzeit und Wirtschaft. Ähnliche Gerüchte tauchten in den 1980er-Jahren wieder auf, und Touristen wurden zu Unrecht beschuldigt. Das zeigt, wie gefährlich Gerüchte über Fremde sein können.",
+    "think_about_it": "Warum können Gerüchte über Fremde Menschen in Gefahr bringen?"
+   },
+   "en": {
+    "summary": "The pishtaco is a bogeyman of the Andes, especially Peru and Bolivia. He is said to kill people to get their fat. In Quechua he is also called ñaqaq, in Aymara kharisiri.",
+    "origin_and_history": "The tale is traced to the 16th century. Back then Spanish conquerors are said to have treated wounds with human fat, and this grew into a rumour about the Spaniards.",
+    "stories_and_traits": "Over time the pishtaco was imagined as a priest, friar, plantation owner, car driver or foreign white man. The fat was supposedly used to make church bells ring better or to oil machines.",
+    "today": "Researchers often read the story as a picture of exploitation under colonial rule and in the economy. Similar rumours returned in the 1980s, and tourists were wrongly accused. This shows how dangerous rumours about outsiders can be.",
+    "think_about_it": "Why can rumours about outsiders put people in danger?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Pishtaco"
+  ],
+  "korrekturen": "Entwurf stimmt im Kern; Rolle als Priester/Mönch/Gutsbesitzer, Quechua-/Aymara-Namen und Rumor-Geschichte (1980er) ergänzt. Mord und Gewalt nur angedeutet, Details (Opfer, Methoden) weggelassen. Begegnung duel unverändert: Schreckgestalt/Gerücht, keine Religion. FSK 12 bleibt.",
+  "fsk": 12,
+  "fsk_grund": "Schreckgestalt, die Menschen tötet (nur angedeutet); Gerüchte über Fremde.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wofür soll der Pishtaco Menschen töten?",
+     "en": "What is the pishtaco said to kill people for?"
+    },
+    "antworten": {
+     "de": [
+      "Für ihr Fett",
+      "Für ihr Gold",
+      "Für ihr Vieh"
+     ],
+     "en": [
+      "Their fat",
+      "Their gold",
+      "Their livestock"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie lesen Forschende die Geschichte oft?",
+     "en": "How do researchers often read the story?"
+    },
+    "antworten": {
+     "de": [
+      "Als Bild für Ausbeutung in Kolonialzeit und Wirtschaft",
+      "Als echten Bericht über Räuber",
+      "Als Wetterzeichen"
+     ],
+     "en": [
+      "As a picture of exploitation under colonial rule and in the economy",
+      "As a real report about robbers",
+      "As a weather sign"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In manchen Dörfern warnt man Kinder vor Fremden, die nachts auf den Bergpfaden unterwegs sind.",
+   "en": "In some villages children are warned about strangers walking the mountain paths at night."
+  },
+  "gruss": {
+   "de": "Du bist spät unterwegs, Wanderer. Ganz allein auf dem Pass …",
+   "en": "You are out late, traveller. All alone on the pass ..."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "nunnehi": {
+  "name": {
+   "de": "Nunnehi",
+   "en": "Nunnehi"
+  },
+  "hintergrund": {
+   "de": "Unsterbliches Geistervolk der Cherokee, das auf Berggipfeln wohnt und Menschen in Not helfen soll.",
+   "en": "An immortal spirit people of the Cherokee living on mountain peaks and said to help people in need."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Nunnehi sind in der Überlieferung der Cherokee ein unsterbliches Geistervolk. Ihr Name wird oft mit »die Menschen, die ewig leben« übersetzt.",
+    "origin_and_history": "Nach den Cherokee-Erzählungen haben sie unterirdische Versammlungshäuser überall in den südlichen Appalachen. Sie sind weder Gespenster noch Naturgeister noch Götter, sondern ein eigenes, menschenähnliches Volk.",
+    "stories_and_traits": "Sie warnten die Cherokee vor Gefahr, nahmen verirrte Reisende auf, besonders im Winter, und beschützten das Volk in Notzeiten. Jäger hörten manchmal ihr Singen und Trommeln, doch der Klang schien zu wandern, wenn sie näher kamen.",
+    "today": "Die Cherokee erzählen noch heute von den Nunnehi, und manche sagen, sie seien ihnen begegnet. Die Geschichten verbinden Berge mit Schutz und Erinnerung.",
+    "think_about_it": "Warum erzählen sich Menschen Geschichten, in denen die Berge ihnen helfen?"
+   },
+   "en": {
+    "summary": "The Nunnehi are an immortal spirit people in Cherokee tradition. Their name is often translated as 'the people who live forever'.",
+    "origin_and_history": "In Cherokee stories they have underground townhouses throughout the southern Appalachians. They are neither ghosts nor nature spirits nor gods, but a separate, human-like people.",
+    "stories_and_traits": "They warned the Cherokee of danger, took in lost travellers, especially in winter, and protected the people in times of need. Hunters sometimes heard their singing and drumming, but the sound seemed to move when they came closer.",
+    "today": "The Cherokee still tell stories about the Nunnehi, and some say they have met them. The stories link mountains with protection and memory.",
+    "think_about_it": "Why do people tell stories in which the mountains help them?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Nunnehi"
+  ],
+  "korrekturen": "Entwurf stimmt im Kern. Präzisiert: unterirdische Townhouses, bevorzugt hohe, kahle Gipfel; hilfreich für verirrte Reisende. Spätere Geschichten (Entfernung 1838, Bürgerkrieg) bewusst nicht aufgeführt, da lebende Tradition und heikles Thema. Hinweis: lebende Tradition, Begegnung help bleibt (helfende Wesen, keine Duell-Figur).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wo haben die Nunnehi nach den Erzählungen ihre Versammlungshäuser?",
+     "en": "Where do the Nunnehi have their townhouses according to the stories?"
+    },
+    "antworten": {
+     "de": [
+      "Unter der Erde in den südlichen Appalachen",
+      "Auf dem Meeresgrund",
+      "In den Wolken"
+     ],
+     "en": [
+      "Underground in the southern Appalachians",
+      "On the sea floor",
+      "In the clouds"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wen nahmen die Nunnehi vor allem im Winter auf?",
+     "en": "Whom did the Nunnehi take in, especially in winter?"
+    },
+    "antworten": {
+     "de": [
+      "Verirrte Reisende",
+      "Fremde Händler",
+      "Kranke Tiere"
+     ],
+     "en": [
+      "Lost travellers",
+      "Foreign traders",
+      "Sick animals"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf manchen kahlen Gipfeln hört man Trommeln, die verstummen, sobald man näherkommt.",
+   "en": "On some bare peaks you hear drums that fall silent as soon as you come closer."
+  },
+  "gruss": {
+   "de": "Komm herein ins Warme, Wanderer. Hier oben friert niemand.",
+   "en": "Come in out of the cold, traveller. Nobody freezes up here."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "holz",
+   "bitte": {
+    "de": "Ein Reisender hat sich im Schnee verirrt. Hast du Feuerholz, damit wir ihm ein Feuer machen können?",
+    "en": "A traveller got lost in the snow. Do you have firewood so we can make him a fire?"
+   },
+   "dank": {
+    "de": "Das Feuer brennt, und der Reisende ist gerettet. Wir vergessen es dir nie.",
+    "en": "The fire burns and the traveller is safe. We will never forget it."
+   }
+  },
+  "gespraech": null
+ },
+ "flatwoods-monster": {
+  "name": {
+   "de": "Flatwoods-Monster",
+   "en": "Flatwoods Monster"
+  },
+  "hintergrund": {
+   "de": "Hohe Gestalt mit rundem Gesicht, 1952 in West Virginia nach einem Leuchten am Himmel gemeldet.",
+   "en": "Tall figure with a round face reported in West Virginia in 1952 after a light in the sky."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Das Flatwoods-Monster, auch Braxton-County-Monster oder »Braxie« genannt, ist ein angebliches Wesen, das am 12. September 1952 in Flatwoods in West Virginia gemeldet wurde.",
+    "origin_and_history": "Die Brüder Edward und Fred May, ihr Freund Tommy Hyer und weitere Leute wollten ein leuchtendes Objekt untersuchen, das auf einer Farm gelandet sein sollte. Auf einem Hügel sahen sie ein rotes, pulsierendes Licht und eine große Gestalt.",
+    "stories_and_traits": "Die Gestalt soll etwa drei Meter groß gewesen sein, mit rundem rotem Gesicht, spitzer Kapuzenform und leuchtenden Augen. Die Zeugen sprachen von einem Zischen, einem stechenden Geruch und später von Übelkeit. Die Berichte unterschieden sich in Einzelheiten.",
+    "today": "Der Skeptiker Joe Nickell erklärte die Sichtung mit einem Meteor, einer Flugzeug-Warnlampe und einer aufgeschreckten Schleiereule im Baum. Der Ort Flatwoods erinnert bis heute an den Vorfall.",
+    "think_about_it": "Wie kann Angst beeinflussen, was wir in der Dunkelheit zu sehen glauben?"
+   },
+   "en": {
+    "summary": "The Flatwoods monster, also called the Braxton County monster or 'Braxie', is an alleged being reported in Flatwoods, West Virginia, on 12 September 1952.",
+    "origin_and_history": "Brothers Edward and Fred May, their friend Tommy Hyer and others went to investigate a glowing object that was said to have landed on a farm. On a hill they saw a red, pulsating light and a tall figure.",
+    "stories_and_traits": "The figure was said to be about three metres (ten feet) tall, with a round red face, a pointed hood-like shape and glowing eyes. Witnesses spoke of a hissing sound, a sharp smell and later nausea. Accounts differed in details.",
+    "today": "The skeptic Joe Nickell explained the sighting with a meteor, an aircraft beacon and a startled barn owl in a tree. The town of Flatwoods still remembers the event.",
+    "think_about_it": "How can fear influence what we think we see in the dark?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Flatwoods_monster"
+  ],
+  "korrekturen": "Entwurf »spatenförmiger Kopf« ersetzt durch »rundes rotes Gesicht, spitze Kapuzenform« (nach Wikipedia). Datum, Zeugen, Erklärung (Meteor, Warnlicht, Schleiereule) ergänzt. »Kalter-Krieg-Ängste« aus dem Entwurf ist Deutung, in der Quelle nicht belegt, weggelassen. Eine zweite Quelle wurde nicht gelesen. Begegnung riddle unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wann wurde das Flatwoods-Monster gemeldet?",
+     "en": "When was the Flatwoods monster reported?"
+    },
+    "antworten": {
+     "de": [
+      "Am 12. September 1952",
+      "Im Winter 1899",
+      "Im Sommer 1998"
+     ],
+     "en": [
+      "On 12 September 1952",
+      "In winter 1899",
+      "In summer 1998"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welches Tier könnte laut Skeptiker Joe Nickell die Gestalt gewesen sein?",
+     "en": "Which animal might the figure have been, according to skeptic Joe Nickell?"
+    },
+    "antworten": {
+     "de": [
+      "Eine Schleiereule",
+      "Ein Bär",
+      "Ein Hirsch"
+     ],
+     "en": [
+      "A barn owl",
+      "A bear",
+      "A deer"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Nach einem hellen Streifen am Himmel wollen ein paar Jungen eine große Gestalt auf dem Hügel gesehen haben.",
+   "en": "After a bright streak in the sky a few boys claim they saw a tall figure on the hill."
+  },
+  "gruss": {
+   "de": "Pssss … Du bist ganz schön weit von zuhause weg.",
+   "en": "Psssst ... You are quite far from home."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich drehe mich immer, bleibe aber am selben Fleck, und zeige dir, wohin der Wind weht. Was bin ich?",
+    "en": "I always turn but stay in the same place, and I show you where the wind blows. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Wetterfahne",
+     "Ein Kreisel",
+     "Ein Karussell"
+    ],
+    "en": [
+     "A weather vane",
+     "A spinning top",
+     "A carousel"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, eine Wetterfahne. Du darfst weiter.",
+    "en": "Right, a weather vane. You may pass."
+   },
+   "falsch": {
+    "de": "Nein. Denk an ein Dach.",
+    "en": "No. Think of a roof."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "wampus-cat": {
+  "name": {
+   "de": "Wampus-Katze",
+   "en": "Wampus Cat"
+  },
+  "hintergrund": {
+   "de": "Katzenartiges Wesen der Appalachen mit leuchtenden Augen, mal Tier, mal verfluchte Frau.",
+   "en": "A cat-like creature of Appalachia with glowing eyes, sometimes an animal, sometimes a cursed woman."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Wampus-Katze ist ein katzenartiges Wesen aus der amerikanischen Volkserzählung, vor allem aus den Appalachen und den Südstaaten.",
+    "origin_and_history": "Man sagt, die Geschichte komme von den Cherokee und aus Erzählungen der Appalachen. Belege dafür sind dünn, die Herkunft ist umstritten. Das Wort selbst ähnelt dem Slang »catawampus«, mit dem man im 19. Jahrhundert ein wildes erfundenes Tier meinte. Ein früher Beleg von 1890 nennt sie eine »grünäugige Geisterkatze«.",
+    "stories_and_traits": "Meist ist sie eine große dunkle Katze mit grün oder gelb leuchtenden Augen und einem lauten, schreiähnlichen Heulen. Manche Berichte geben ihr sechs Beine, andere lassen sie ihre Gestalt wechseln oder unsichtbar werden. In einer Version ist sie eine verfluchte Frau im Katzenfell.",
+    "today": "Mehrere amerikanische Schulen haben die Wampus-Katze als Maskottchen. Sie steht für wilde Gefahr und für Erzählungen am Lagerfeuer.",
+    "think_about_it": "Warum ändern sich Geschichten, wenn man sie immer weitererzählt?"
+   },
+   "en": {
+    "summary": "The wampus cat is a cat-like creature of American folklore, above all from Appalachia and the Southern states.",
+    "origin_and_history": "It is said that the story comes from the Cherokee and from Appalachian storytelling. The evidence for this is thin, and the origin is disputed. The word itself resembles the slang 'catawampus', used in the 19th century for a fierce imaginary animal. An early record from 1890 calls it a 'green-eyed spirit cat'.",
+    "stories_and_traits": "Usually it is a large dark cat with glowing green or yellow eyes and a loud, scream-like howl. Some reports give it six legs, others let it change shape or turn invisible. In one version it is a cursed woman in a cat's skin.",
+    "today": "Several American schools use the wampus cat as a mascot. It stands for wild danger and for campfire tales.",
+    "think_about_it": "Why do stories change when they are told again and again?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Wampus_cat"
+  ],
+  "korrekturen": "Entwurf: Cherokee-Herkunft - in der gelesenen Wikipedia-Seite zwar genannt, aber ohne Einzelheiten belegt; als »es heißt« und »umstritten« formuliert. »Verfluchte Frau im Katzenfell« stand nicht in der gelesenen Zusammenfassung, ist aber aus dem Entwurf übernommen und als »in einer Version« gekennzeichnet (nicht selbst belegt). Maskottchen sind Highschools, keine Colleges. Begegnung by_alignment_roll unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welche Augenfarbe wird der Wampus-Katze meist zugeschrieben?",
+     "en": "Which eye colour is the wampus cat usually said to have?"
+    },
+    "antworten": {
+     "de": [
+      "Grün oder gelb leuchtend",
+      "Rot und glühend",
+      "Blau wie Eis"
+     ],
+     "en": [
+      "Glowing green or yellow",
+      "Red and glowing",
+      "Blue like ice"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wen nutzen manche Schulen in den USA als Maskottchen?",
+     "en": "What do some schools in the USA use as a mascot?"
+    },
+    "antworten": {
+     "de": [
+      "Die Wampus-Katze",
+      "Den Donnervogel",
+      "Den Pishtaco"
+     ],
+     "en": [
+      "The wampus cat",
+      "The thunderbird",
+      "The pishtaco"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Nachts, so heißt es, schreit im Wald eine Katze, die größer ist als jeder Berglöwe.",
+   "en": "At night, they say, a cat screams in the woods that is bigger than any mountain lion."
+  },
+  "gruss": {
+   "de": "Mrrrau … Du riechst nach Neugier.",
+   "en": "Mrrrow ... You smell of curiosity."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe Augen, aber sehe nichts, und wachse im Dunkeln unter der Erde. Was bin ich?",
+    "en": "I have eyes but see nothing, and I grow in the dark under the ground. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Kartoffel",
+     "Ein Maulwurf",
+     "Ein Stein"
+    ],
+    "en": [
+     "A potato",
+     "A mole",
+     "A stone"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, eine Kartoffel. Du darfst weiter.",
+    "en": "Right, a potato. You may pass."
+   },
+   "falsch": {
+    "de": "Nein. Denk an etwas, das man isst.",
+    "en": "No. Think of something you eat."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "milch",
+   "bitte": {
+    "de": "Mein Magen knurrt lauter als mein Heulen. Hast du eine Kanne Milch für mich?",
+    "en": "My stomach growls louder than my howl. Do you have a jug of milk for me?"
+   },
+   "dank": {
+    "de": "Schnurr … Das war freundlich. Ich lasse dich in Ruhe weiterziehen.",
+    "en": "Purr ... That was kind. I will let you go on in peace."
+   }
+  },
+  "gespraech": null
+ },
+ "baal": {
+  "name": {
+   "de": "Baal",
+   "en": "Baal"
+  },
+  "hintergrund": {
+   "de": "»Baal« heißt »Herr«. So nannte man vor allem den Wetter- und Fruchtbarkeitsgott der Antike.",
+   "en": "'Baal' means 'lord'. It was used above all for the ancient storm and fertility god."
+  },
+  "wiki": {
+   "de": {
+    "summary": "»Baal« war ein nordwestsemitischer Titel und bedeutet »Herr« oder »Besitzer«. Später wurde er vor allem für Götter verwendet, besonders für den Wetter- und Fruchtbarkeitsgott Hadad.",
+    "origin_and_history": "Bei Phöniziern und Kanaanitern wurde Baal verehrt. In Ugarit, einer Stadt im heutigen Syrien, ist er Held des Baal-Zyklus, einer der längsten erhaltenen Dichtungen des alten Vorderen Orients. Er hat Macht über Blitz, Wind, Regen und fruchtbares Land.",
+    "stories_and_traits": "Im Baal-Zyklus kämpft er gegen den Meergott Jam und gegen Mot, den Gott des Todes. Seine Rückkehr ist mit Regen und Fruchtbarkeit verbunden.",
+    "today": "Die Hebräische Bibel nennt Baal etwa 90 Mal, meist als fremden Gott, und Propheten wie Elija bekämpften seinen Kult. Spätere christliche Texte machten aus Namen wie Beelzebub einen Dämon. Baal wird heute nicht mehr verehrt.",
+    "think_about_it": "Wie kann der Gott eines Volkes für ein anderes Volk zum Dämon werden?"
+   },
+   "en": {
+    "summary": "'Baal' was a Northwest Semitic title meaning 'lord' or 'owner'. Later it was used mainly for gods, especially the storm and fertility god Hadad.",
+    "origin_and_history": "Baal was worshipped by Phoenicians and Canaanites. At Ugarit, a city in today's Syria, he is the hero of the Baal Cycle, one of the longest surviving epics of the ancient Near East. He has power over lightning, wind, rain and fertile land.",
+    "stories_and_traits": "In the Baal Cycle he fights the sea god Yam and Mot, the god of death. His return is linked to rain and fertility.",
+    "today": "The Hebrew Bible names Baal about 90 times, mostly as a foreign god, and prophets such as Elijah opposed his cult. Later Christian texts turned names like Beelzebub into a demon. Baal is no longer worshipped today.",
+    "think_about_it": "How can one people's god become another people's demon?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Baal"
+  ],
+  "korrekturen": "Entwurf (spiel.wiki: Keule/Blitz-Stein, Ausgrabung 1929, Palast auf dem Berg) nur teilweise in der gelesenen Wikipedia belegt; Ausgrabungsjahr, Keule und Palast auf dem Berg wurden weggelassen. Nur Wikipedia gelesen (erste 100 000 von 242 000 Zeichen). Alte Gottheit, nicht mehr verehrt, Begegnung talk wie im Entwurf mit Sprecher einer antiken Stadt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet das Wort »Baal«?",
+     "en": "What does the word 'Baal' mean?"
+    },
+    "antworten": {
+     "de": [
+      "Herr oder Besitzer",
+      "Berg oder Fels",
+      "Sturm oder Regen"
+     ],
+     "en": [
+      "Lord or owner",
+      "Mountain or rock",
+      "Storm or rain"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Gegen welche beiden Gegner kämpft Baal im Baal-Zyklus?",
+     "en": "Which two opponents does Baal fight in the Baal Cycle?"
+    },
+    "antworten": {
+     "de": [
+      "Den Meergott Jam und den Todesgott Mot",
+      "Den Sonnengott und den Mondgott",
+      "Den Feuergott und den Windgott"
+     ],
+     "en": [
+      "The sea god Yam and the death god Mot",
+      "The sun god and the moon god",
+      "The fire god and the wind god"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Alte Tontafeln erzählen von einem Gott, dessen Rückkehr den Regen bringt.",
+   "en": "Ancient clay tablets tell of a god whose return brings the rain."
+  },
+  "gruss": {
+   "de": "Friede dir, Fremder. Setz dich zu uns, bevor der Sturm kommt.",
+   "en": "Peace to you, stranger. Sit with us before the storm comes."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich bin eine Schreiberin aus Ugarit und erzähle dir, was auf unseren Tafeln steht.",
+     "en": "I am a scribe from Ugarit and I tell you what is written on our tablets."
+    },
+    {
+     "de": "Baal ist der Herr der Stürme. Wenn er zurückkehrt, kommt der Regen und das Land wird fruchtbar.",
+     "en": "Baal is the lord of storms. When he returns, the rain comes and the land becomes fruitful."
+    },
+    {
+     "de": "Im Lied kämpft er gegen das Meer und gegen den Tod.",
+     "en": "In the song he fights the sea and death."
+    }
+   ],
+   "dank": {
+    "de": "Danke fürs Zuhören. Möge der Regen dein Land finden.",
+    "en": "Thank you for listening. May the rain find your land."
+   }
+  }
+ },
+ "kachina": {
+  "name": {
+   "de": "Kachina (Katsina)",
+   "en": "Kachina (katsina)"
+  },
+  "hintergrund": {
+   "de": "Geistwesen der Pueblo-Völker, verbunden mit Regen und Wohlergehen. Eine lebendige heilige Tradition.",
+   "en": "Spirit beings of the Pueblo peoples linked to rain and wellbeing. A living sacred tradition."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Kachinas sind Geistwesen im Glauben der Pueblo-Völker im Südwesten der USA, darunter die Hopi und die Zuni.",
+    "origin_and_history": "Das Wort meint drei Dinge: die Geistwesen, die maskierten Tänzer, die sie darstellen, und kleine geschnitzte Figuren, die Kindern geschenkt werden. Es ist eine lebendige, heilige Tradition.",
+    "stories_and_traits": "Kachinas können Dinge wie Regen, Sterne oder Mais verkörpern, aber auch Vorfahren. Man achtet sie und bittet sie um Regen und Gesundheit. Nach Hopi-Glauben leben sie auf den San Francisco Peaks und besuchen die Dörfer in der ersten Jahreshälfte, danach kehren sie in die Berge zurück.",
+    "today": "Die Figuren dienten ursprünglich dazu, Kindern die Kachinas beizubringen. Seit etwa 1900 werden viele auch für Besucher hergestellt. Ihre Zeremonien sind heilig und werden nicht nachgespielt.",
+    "think_about_it": "Wie kann ein Spiel ein heiliges Wesen respektvoll zeigen?"
+   },
+   "en": {
+    "summary": "Kachinas are spirit beings in the belief of the Pueblo peoples of the southwestern USA, including the Hopi and the Zuni.",
+    "origin_and_history": "The word covers three things: the spirit beings, the masked dancers who represent them, and small carved figures given to children. It is a living, sacred tradition.",
+    "stories_and_traits": "Kachinas can embody things such as rain, stars or corn, but also ancestors. People respect them and ask them for rain and health. In Hopi belief they live on the San Francisco Peaks and visit the villages in the first half of the year, after which they return to the mountains.",
+    "today": "The figures were originally made to teach children about the kachinas. Since about 1900 many are also made for visitors. Their ceremonies are sacred and not to be copied.",
+    "think_about_it": "How can a game show a sacred being respectfully?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Kachina"
+  ],
+  "korrekturen": "Entwurf stimmt (Wikipedia gelesen). Ergänzt: drei Bedeutungen des Wortes, »respektiert statt verehrt«, Besuchszeit in der ersten Jahreshälfte. Heilige Zeremonien und Clown-Figuren nicht beschrieben, da teils geheim. Begegnung talk mit Sprecher aus der Tradition (lebende Religion).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wo leben die Kachinas nach dem Glauben der Hopi?",
+     "en": "Where do the kachinas live according to Hopi belief?"
+    },
+    "antworten": {
+     "de": [
+      "Auf den San Francisco Peaks",
+      "Am Grand Canyon",
+      "Im Meer"
+     ],
+     "en": [
+      "On the San Francisco Peaks",
+      "At the Grand Canyon",
+      "In the sea"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wozu wurden die geschnitzten Kachina-Figuren ursprünglich Kindern geschenkt?",
+     "en": "Why were the carved kachina figures originally given to children?"
+    },
+    "antworten": {
+     "de": [
+      "Damit sie die Kachinas kennenlernen",
+      "Als Spielzeug zum Tauschen",
+      "Als Glücksbringer für Reisen"
+     ],
+     "en": [
+      "So they learn about the kachinas",
+      "As toys for trading",
+      "As lucky charms for journeys"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In manchen Pueblos heißt es, im Frühling kämen Geister von den hohen Bergen herab.",
+   "en": "In some pueblos they say spirits come down from the high mountains in spring."
+  },
+  "gruss": {
+   "de": "Willkommen, Besucher. Höre zu und sei respektvoll.",
+   "en": "Welcome, visitor. Listen and be respectful."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich bin eine Hopi-Großmutter und erzähle dir, was ich dir erzählen darf.",
+     "en": "I am a Hopi grandmother and I tell you what I may tell you."
+    },
+    {
+     "de": "Die Katsinam sind Geistwesen. Sie bringen Regen und Wohlergehen, wenn wir sie achten.",
+     "en": "The katsinam are spirit beings. They bring rain and wellbeing when we honour them."
+    },
+    {
+     "de": "Manches davon ist heilig und gehört nur uns. Das bitten wir dich zu achten.",
+     "en": "Some of it is sacred and belongs only to us. We ask you to respect that."
+    }
+   ],
+   "dank": {
+    "de": "Danke, dass du achtsam zuhörst. Geh in Frieden.",
+    "en": "Thank you for listening with care. Go in peace."
+   }
+  }
+ },
+ "sun-wukong": {
+  "name": {
+   "de": "Sun Wukong",
+   "en": "Sun Wukong"
+  },
+  "hintergrund": {
+   "de": "Der Affenkönig aus »Die Reise nach Westen«: klug, frech, mit 72 Verwandlungen.",
+   "en": "The Monkey King from 'Journey to the West': clever, cheeky, with 72 transformations."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Sun Wukong, der Affenkönig, ist der Held des chinesischen Romans »Die Reise nach Westen« aus dem 16. Jahrhundert. Er ist klug, frech und stark.",
+    "origin_and_history": "Er wird auf dem Berg der Blumen und Früchte aus einem magischen Stein geboren, der zum Ei wird, aus dem ein Steinaffe schlüpft. Von seinem daoistischen Lehrer Puti Zushi lernt er 72 Verwandlungen.",
+    "stories_and_traits": "Seine Waffe ist ein Stab, den er aus dem Palast des Drachenkönigs Ao Guang nimmt und der seine Größe ändern kann. Weil er sich gegen den Himmel auflehnt, sperrt ihn der Buddha 500 Jahre unter einen Berg. Später begleitet er einen Mönch auf der Pilgerreise und wird am Ende ein Buddha.",
+    "today": "Er kommt in vielen Filmen, Serien und Spielen vor und hat die Figur Son Goku aus »Dragon Ball« angeregt. Die Zahl 72 steht für unendlich viele Möglichkeiten.",
+    "think_about_it": "Wie verändert sich Sun Wukong auf seiner Reise, und was könnte der Grund sein?"
+   },
+   "en": {
+    "summary": "Sun Wukong, the Monkey King, is the hero of the 16th-century Chinese novel 'Journey to the West'. He is clever, cheeky and strong.",
+    "origin_and_history": "He is born on the Mountain of Flowers and Fruit from a magical stone that becomes an egg, from which a stone monkey hatches. From his Daoist master Puti Zushi he learns 72 transformations.",
+    "stories_and_traits": "His weapon is a staff he takes from the palace of the Dragon King Ao Guang and that can change size. Because he rebels against Heaven, the Buddha imprisons him under a mountain for 500 years. Later he accompanies a monk on a pilgrimage and in the end becomes a Buddha.",
+    "today": "He appears in many films, series and games and inspired the character Son Goku in 'Dragon Ball'. The number 72 stands for endless possibilities.",
+    "think_about_it": "How does Sun Wukong change during his journey, and what might be the reason?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Sun_Wukong"
+  ],
+  "korrekturen": "Entwurf stimmt. »Fünf-Elemente-Berg« steht nicht in der Zusammenfassung, nur »ein Berg, 500 Jahre«. Die gelesene Seite nennt nur die ersten 100 000 von 136 000 Zeichen. Der Roman ist Literatur (Wu Cheng'en, 16. Jh.), keine überlieferte Volkssage; in der chinesischen Volksreligion wird er teils auch verehrt (nicht selbst belegt, deshalb nicht im Text). Begegnung help bleibt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Aus was wird Sun Wukong geboren?",
+     "en": "What is Sun Wukong born from?"
+    },
+    "antworten": {
+     "de": [
+      "Aus einem magischen Stein",
+      "Aus einem Ei im Nest",
+      "Aus einer Wolke"
+     ],
+     "en": [
+      "A magical stone",
+      "An egg in a nest",
+      "A cloud"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie viele Verwandlungen beherrscht er?",
+     "en": "How many transformations does he know?"
+    },
+    "antworten": {
+     "de": [
+      "72",
+      "12",
+      "108"
+     ],
+     "en": [
+      "72",
+      "12",
+      "108"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf manchen Gipfeln soll ein frecher Affe wohnen, der sich in alles verwandeln kann.",
+   "en": "On some peaks a cheeky monkey is said to live that can turn into anything."
+  },
+  "gruss": {
+   "de": "Hihi! Du siehst aus wie jemand, der einen Affen gebrauchen kann.",
+   "en": "Hehe! You look like someone who could use a monkey."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "apfel",
+   "bitte": {
+    "de": "Ich habe Hunger, und die Pfirsiche der Unsterblichkeit sind schon weg. Hast du einen Apfel für mich?",
+    "en": "I am hungry and the peaches of immortality are already gone. Do you have an apple for me?"
+   },
+   "dank": {
+    "de": "Köstlich! Dafür helfe ich dir auch gern, mit allen zweiundsiebzig Tricks!",
+    "en": "Delicious! In return I gladly help you, with all seventy-two tricks!"
+   }
+  },
+  "gespraech": null
+ }
+}

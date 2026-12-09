@@ -8,7 +8,8 @@ import react from "@vitejs/plugin-react";
 import { resolve } from "path";
 
 export default defineConfig({
-  root: resolve(__dirname, "standalone"),
+  // STANDALONE_ROOT=standalone/stromkreis baut nur eine Simulation (siehe scripts/build-standalone.mjs)
+  root: resolve(__dirname, process.env.STANDALONE_ROOT ?? "standalone"),
   plugins: [react()],
   resolve: { alias: { "@": resolve(__dirname, "src") } },
   css: { postcss: resolve(__dirname) },

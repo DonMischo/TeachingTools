@@ -363,6 +363,12 @@ export const AUSGEHEN: Ausgehort[] = [
     text: "Nur im Sommer." },
   { id: "freunde", name: "Bei Freunden (Spieleabend)", icon: "🎲", eintritt: 0, ab: 0, x: -1, y: 1, getraenke: true, spass: 10, sozial: 16, dauer: 4,
     text: "Mitbringsel ~6 €. Günstig und gesellig." },
+  { id: "park", name: "Mit Freunden in den Park", icon: "🌳", eintritt: 0, ab: 0, x: 0.4, y: -0.6, getraenke: false, spass: 7, sozial: 12, dauer: 2,
+    text: "Im Stadtpark auf der Wiese sitzen und quatschen. Kostet nichts." },
+  { id: "skatepark", name: "Skatepark", icon: "🛹", eintritt: 0, ab: 0, x: 1.4, y: 1.2, getraenke: false, spass: 10, sozial: 10, dauer: 2,
+    text: "Rollen, zugucken, Leute treffen. Frei." },
+  { id: "chillen", name: "Chillen auf dem Petersberg", icon: "🌇", eintritt: 0, ab: 0, x: -0.3, y: -0.2, getraenke: false, spass: 6, sozial: 12, dauer: 2,
+    text: "Mit der Clique auf der Festungsmauer, Blick über die Stadt. Frei." },
   { id: "konzert", name: "Konzert (Messehalle)", icon: "🎤", eintritt: 55, ab: 0, x: -3, y: -0.6, getraenke: true, spass: 22, sozial: 10, dauer: 4,
     text: "Tickets 45–70 €." },
 ];

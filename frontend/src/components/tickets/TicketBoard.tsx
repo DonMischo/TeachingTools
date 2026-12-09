@@ -27,8 +27,9 @@ function ladeZu(): Set<string> {
   try { return new Set(JSON.parse(localStorage.getItem(ZU_SCHLUESSEL) ?? "[]")); } catch { return new Set(); }
 }
 
-/** Markdown grob zu Text für die Vorschau auf der Karte. */
-const klartext = (md: string) => md.replace(/[#>*`_[\]]|\(https?:[^)]*\)|^\s*[-*]\s+(\[[ x]\]\s*)?/gm, "").replace(/\s+/g, " ").trim();
+/** Markdown grob zu Text für die Vorschau auf der Karte. Der Editor speichert < > & als Entities. */
+const klartext = (md: string) => md.replace(/[#>*`_[\]\\]|\(https?:[^)]*\)|^\s*[-*]\s+(\[[ x]\]\s*)?/gm, "").replace(/\s+/g, " ").trim()
+  .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
 
 function Karte({ t, onOeffnen, onZiehen }: { t: TicketOut; onOeffnen: () => void; onZiehen: (an: boolean) => void }) {
   const { name: feature } = useFeatures();

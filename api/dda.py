@@ -300,6 +300,21 @@ def snapshot_from_task_metrics(success: bool, time_spent: float, errors: int, hi
     }
 
 
+HINT_WAIT_FACTOR = 0.75
+HINT_WAIT_FLOOR = 10
+
+
+def hint_wait_seconds(base: float, steps: int) -> int:
+    """Richtzeit (wait before a hint unlocks by time) after `steps` hints the
+    student asked for because the Richtzeit had run out: each such request
+    shortens the wait by a quarter, never below 10 s. It only goes down within
+    a run; the level ladder still moves the base up or down. A base already
+    shorter than the floor is kept as authored."""
+    if base <= HINT_WAIT_FLOOR:
+        return round(base)
+    return max(HINT_WAIT_FLOOR, round(base * HINT_WAIT_FACTOR ** steps))
+
+
 def adapt(dda_cfg: dict, history: list[dict]) -> dict | None:
     """Entry point: the exit game's own `dda` config (from its uploaded JSON)
     plus the attempt's recent performance snapshots (oldest first, capped by

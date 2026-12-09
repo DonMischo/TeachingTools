@@ -1,0 +1,1368 @@
+{
+ "tugarin-zmeyevich": {
+  "name": {
+   "de": "Tugarin Smejewitsch",
+   "en": "Tugarin Zmeyevich"
+  },
+  "hintergrund": {
+   "de": "Drachenartiger Krieger aus russischen Heldenliedern, den der Recke Aljoscha Popowitsch besiegt.",
+   "en": "Dragon-like warrior of Russian heroic songs, beaten by the hero Alyosha Popovich."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Tugarin Smejewitsch ist ein drachenartiger Gegner aus den russischen Byliny, den alten Heldenliedern. Er kämpft gegen den Recken Aljoscha Popowitsch.",
+    "origin_and_history": "Tugarin kommt aus den Byliny und aus russischen Märchen. Sein Name geht vielleicht auf Tugar-Chan zurück, einen Anführer der türkischen Polowzer; andere Forschende leiten ihn von einem Wort für »Kummer« ab. Es gibt viele Namensformen.",
+    "stories_and_traits": "Tugarin sieht meist wie ein Mensch aus, reitet ein Pferd, hat einen riesigen Kopf und ist ein Vielfraß. Beim Kampf am Fluss Safat fliegt er auf papierartigen Flügeln und wirft Feuer und Rauch. Dann fällt Regen, die Flügel werden unbrauchbar, und Aljoscha gewinnt den Kampf.",
+    "today": "Manche deuten Tugarin als Bild für Feuer, andere sehen wegen Fluss und Regen auch Wasser im Spiel. Oft wird er mit den Polowzern in Verbindung gebracht, einem Steppenvolk, das Russland früher bedrohte. Heute taucht er gelegentlich in Büchern auf.",
+    "think_about_it": "Warum macht ausgerechnet der Regen den mächtigen Feuerkämpfer schwach?"
+   },
+   "en": {
+    "summary": "Tugarin Zmeyevich is a dragon-like foe from the Russian byliny, the old heroic songs. He fights the hero Alyosha Popovich.",
+    "origin_and_history": "Tugarin comes from the byliny and from Russian fairy tales. His name may go back to Tugar-Khan, a leader of the Turkic Polovtsians; other scholars derive it from a word for 'grief'. There are many name forms.",
+    "stories_and_traits": "Tugarin mostly looks like a man, rides a horse, has a huge head and is a glutton. In the fight by the river Safat he flies on paper-like wings and throws fire and smoke. Then rain falls, the wings become useless, and Alyosha wins the fight.",
+    "today": "Some read Tugarin as a symbol of fire, others see water at work too, because of the river and the rain. He is often linked to the Polovtsians, a steppe people who once threatened Russia. Today he sometimes shows up in books.",
+    "think_about_it": "Why would it be the rain that makes the mighty fire-fighter weak?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Tugarin_Zmeyevich"
+  ],
+  "korrekturen": "Entwurf »Dragon-like warrior« stimmt nur teils: Tugarin ist meist menschenähnlich und hat Drachen- bzw. Feuer-Züge. Die Deutung »fremde Invasion/Kumanen« ist nur eine Lesart (Name evtl. von Tugar-Chan; andere Herleitung möglich), nicht belegt. Quelle nennt Polowzer, nicht Kumanen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was macht Tugarins papierartige Flügel unbrauchbar?",
+     "en": "What makes Tugarin's paper-like wings useless?"
+    },
+    "antworten": {
+     "de": [
+      "Regen",
+      "Wind",
+      "Feuer"
+     ],
+     "en": [
+      "Rain",
+      "Wind",
+      "Fire"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "An welchem Fluss treffen Tugarin und Aljoscha aufeinander?",
+     "en": "At which river do Tugarin and Alyosha meet?"
+    },
+    "antworten": {
+     "de": [
+      "Safat",
+      "Wolga",
+      "Don"
+     ],
+     "en": [
+      "Safat",
+      "Volga",
+      "Don"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Tal heißt es, auf dem Pass habe ein Reiter gesessen, der fraß für drei und schnaubte Rauch.",
+   "en": "In the valley they say a rider sat on the pass who ate for three and snorted smoke."
+  },
+  "gruss": {
+   "de": "Ha! Wer wagt es, mir auf meinem Berg im Weg zu stehen?",
+   "en": "Ha! Who dares to stand in my way on my mountain?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "simurgh": {
+  "name": {
+   "de": "Simurgh",
+   "en": "Simurgh"
+  },
+  "hintergrund": {
+   "de": "Riesiger, weiser Vogel, der im Schahname den Helden Zal aufzieht und Rostam heilt.",
+   "en": "Giant, wise bird that raised the hero Zal and healed Rostam in the Shahnameh."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Simurgh ist ein gütiger Fabelvogel der iranischen Sagen und Dichtung. Er gilt als sehr weise und heilkundig.",
+    "origin_and_history": "Der Name kommt vom mittelpersischen »sēnmurw«, das auf den Vogel »Saēna« zurückgeht, wohl einen Greifvogel wie Adler oder Falke. Er wird mit dem Baum des Lebens verbunden, dessen Samen heilende Pflanzen über die Welt verteilten. Die Sassaniden nutzten ihn als Wappenbild.",
+    "stories_and_traits": "Der Simurgh ist riesig und wird oft mit Pfauenkörper, Hundekopf und Löwenkrallen gezeigt. Im Schahname zieht er das ausgesetzte Kind Zal auf und schenkt ihm drei Federn; verbrennt Zal eine, kommt der Vogel zu Hilfe. Später heilt er Rostam und rät ihm zu einem Pfeil aus Tamariskenholz.",
+    "today": "In Attars Gedicht »Die Konferenz der Vögel« suchen die Vögel den Simurgh als König; nur dreißig kommen an und sehen im See nur sich selbst. Das ist ein Wortspiel: »si morgh« heißt »dreißig Vögel«. Der Simurgh lebt heute in Namen, Preisen und Büchern weiter.",
+    "think_about_it": "Was meint das Gedicht wohl, wenn die Vögel am Ziel nur sich selbst im Wasser sehen?"
+   },
+   "en": {
+    "summary": "The Simurgh is a kind, mythical bird of Iranian legend and poetry. It is said to be very wise and a healer.",
+    "origin_and_history": "The name comes from Middle Persian 'sēnmurw', which goes back to the bird 'Saēna', probably a raptor such as an eagle or falcon. It is tied to the Tree of Life, whose seeds spread healing plants across the world. The Sasanians used it as an emblem.",
+    "stories_and_traits": "The Simurgh is huge and is often shown with a peacock's body, a dog's head and lion's claws. In the Shahnameh she raises the abandoned child Zal and gives him three feathers; when Zal burns one, she comes to help. Later she heals Rostam and advises him to make an arrow from tamarisk wood.",
+    "today": "In Attar's poem 'The Conference of the Birds' the birds seek the Simurgh as their king; only thirty arrive and see just themselves in a lake. It is a pun: 'si morgh' means 'thirty birds'. The Simurgh lives on in names, awards and books.",
+    "think_about_it": "What might the poem mean when the birds see only themselves in the water at the end?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Simurgh"
+  ],
+  "korrekturen": "Entwurf stimmt im Kern (Zal aufgezogen, Rostam geheilt, si morgh = dreißig Vögel). »Göttliche Einheit« ist eine mystische Deutung (Sufi-Lesart), nicht in der Quelle belegt. Im Schahname tötet Esfandiyar zudem einen Simurgh; wurde weggelassen (Gewalt). Simurgh ist eine Sagen- und Dichtungsfigur, kein Gegenstand heutiger Verehrung, daher legendary_duel unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was verbrennt Zal, um den Simurgh zu rufen?",
+     "en": "What does Zal burn to call the Simurgh?"
+    },
+    "antworten": {
+     "de": [
+      "Eine Feder",
+      "Einen Zweig",
+      "Eine Fackel"
+     ],
+     "en": [
+      "A feather",
+      "A twig",
+      "A torch"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie viele Vögel erreichen in Attars Gedicht den Simurgh?",
+     "en": "How many birds reach the Simurgh in Attar's poem?"
+    },
+    "antworten": {
+     "de": [
+      "Dreißig",
+      "Sieben",
+      "Zwölf"
+     ],
+     "en": [
+      "Thirty",
+      "Seven",
+      "Twelve"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Die Hirten flüstern von einem Schatten so groß wie eine Wolke, der hoch über dem Gipfel kreist und Kräuter fallen lässt.",
+   "en": "The shepherds whisper of a shadow as big as a cloud that circles high above the peak and drops herbs."
+  },
+  "gruss": {
+   "de": "Ich habe drei Weltuntergänge gesehen, kleiner Wanderer. Was willst du von mir wissen?",
+   "en": "I have seen three endings of the world, little traveller. What do you wish to learn from me?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "diw": {
+  "name": {
+   "de": "Div",
+   "en": "Div"
+  },
+  "hintergrund": {
+   "de": "Riesige Dämonen der persischen Sagen; Rostam besiegt den Weißen Div im Schahname.",
+   "en": "Huge demons of Persian lore; Rostam defeats the White Div in the Shahnameh."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Divs sind riesige Dämonen der persischen Überlieferung. Im Schahname sind sie die Gegner des Helden Rostam.",
+    "origin_and_history": "Das Wort geht auf ein altes indoiranisches Wort für »Gott« zurück und ist mit dem indischen »deva« verwandt. In der Religion Zarathustras werden die Divs zu Göttern, die man ablehnen soll, und später zu Wesen, die Unordnung bringen. In Indien blieb »deva« dagegen göttlich.",
+    "stories_and_traits": "Divs werden als Riesen mit Hörnern und Hauern beschrieben, die zaubern können und gern das Gegenteil von dem tun, was man ihnen sagt. Im Schahname ist der Weiße Div ihr König, so groß wie ein Berg; Rostam besteht gegen ihn die letzte seiner sieben Prüfungen. Manche Geschichten sagen, die Seele eines Divs stecke in einem Gegenstand.",
+    "today": "Divs sind beliebte Figuren in persischer Buchmalerei und im Erzählen. Dichter wie Rumi nutzten sie als Bild für menschliche Schwächen. Auch armenische und türkische Märchen kennen den »Dev«.",
+    "think_about_it": "Wie könnte man ein Wesen austricksen, das immer das Gegenteil von dem tut, was man sagt?"
+   },
+   "en": {
+    "summary": "Divs are huge demons of Persian tradition. In the Shahnameh they are the foes of the hero Rostam.",
+    "origin_and_history": "The word goes back to an old Indo-Iranian word for 'god' and is related to Indian 'deva'. In Zarathustra's religion the divs became gods to be rejected and later beings that bring disorder. In India, by contrast, 'deva' stayed divine.",
+    "stories_and_traits": "Divs are described as giants with horns and tusks who can work magic and like to do the opposite of what they are told. In the Shahnameh the White Div is their king, as big as a mountain; Rostam faces him in the last of his seven trials. Some tales say a div's soul is hidden in an object.",
+    "today": "Divs are favourite figures in Persian manuscript painting and storytelling. Poets such as Rumi used them as a picture of human weaknesses. Armenian and Turkish tales know the 'dev' too.",
+    "think_about_it": "How could you outwit a being that always does the opposite of what you say?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Div_(mythology)"
+  ],
+  "korrekturen": "Entwurf stimmt im Kern. Begegnung von duel auf riddle geändert: Divs (Daevas) sind Dämonen im Weltbild des heute gelebten Zoroastrismus, vergleichbar mit Teufelsfiguren. Entwurfsangabe »Chaos und Böses« ist eine Deutung; Quelle stützt sie. Unbelegt weggelassen: konkrete Zahlen zur Seelenverwahrung als feste Regel (nur »manche Geschichten«).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was tun Divs in den Geschichten gern?",
+     "en": "What do divs like to do in the stories?"
+    },
+    "antworten": {
+     "de": [
+      "Das Gegenteil von dem, was man ihnen sagt",
+      "Jedes Versprechen halten",
+      "Nur nachts schlafen"
+     ],
+     "en": [
+      "The opposite of what they are told",
+      "Keep every promise",
+      "Sleep only at night"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie heißt der König der Divs, den Rostam besiegt?",
+     "en": "What is the name of the king of the divs whom Rostam defeats?"
+    },
+    "antworten": {
+     "de": [
+      "Weißer Div",
+      "Schwarzer Div",
+      "Roter Div"
+     ],
+     "en": [
+      "White Div",
+      "Black Div",
+      "Red Div"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Alte Händler erzählen von einer Höhle am Hang, aus der es nach Schwefel riecht und aus der man Gegenteiliges hört, wenn man ruft.",
+   "en": "Old traders tell of a cave on the slope that smells of sulphur and answers with the opposite of whatever you shout."
+  },
+  "gruss": {
+   "de": "Geh weiter, geh nicht weiter – ach, ich meine natürlich das Gegenteil. Wer bist du?",
+   "en": "Go on, don't go on, oh, I mean the opposite, of course. Who are you?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich bin oben weiß, unten grau, und wenn ich weine, wird das Feld grün. Was bin ich?",
+    "en": "I am white on top and grey below, and when I cry the field turns green. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Regenwolke",
+     "Eine Ziege",
+     "Ein Gletscher"
+    ],
+    "en": [
+     "A rain cloud",
+     "A goat",
+     "A glacier"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, eine Regenwolke. Du darfst weiter.",
+    "en": "Right, a rain cloud. You may pass."
+   },
+   "falsch": {
+    "de": "Nein. Schau zum Himmel.",
+    "en": "No. Look at the sky."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "anzu": {
+  "name": {
+   "de": "Anzu",
+   "en": "Anzu"
+  },
+  "hintergrund": {
+   "de": "Löwenköpfiger Adler, der die Schicksalstafel stiehlt; der Gott Ninurta bezwingt ihn.",
+   "en": "Lion-headed eagle that steals the Tablet of Destinies; the god Ninurta defeats him."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Anzu ist ein riesiger Sturmvogel der mesopotamischen Mythen, manchmal mit Löwenkopf. Er stiehlt die Schicksalstafel der Götter.",
+    "origin_and_history": "Anzu (auch Imdugud) war schon in sumerischer Zeit bekannt und war das Wappenzeichen der Stadt Lagasch. Ein Forscher meint, er sei zuerst eine adlerförmige Gewitterwolke gewesen, deren Löwenkopf das Donnergebrüll zeigt. Die Erzählung gibt es in einer älteren babylonischen und einer jüngeren, bekannteren Fassung.",
+    "stories_and_traits": "Anzu stiehlt dem Gott Enlil die Schicksalstafel und versteckt sie auf einem Berggipfel. Die anderen Götter fürchten ihn, bis der Gott Ninurta ihn mit Pfeilen bezwingt. In der älteren Fassung ist der Held Ningirsu, ein Text nennt auch Marduk.",
+    "today": "Die Geschichte zeigt, wer das Recht hat, über Schicksale zu bestimmen. Die Verehrung der alten Götter Mesopotamiens ist längst erloschen. Heute kommt Anzu in Romanen vor, und ein Dinosaurier heißt Anzu wyliei.",
+    "think_about_it": "Warum ist die Schicksalstafel so wertvoll, dass alle Götter sie zurückhaben wollen?"
+   },
+   "en": {
+    "summary": "Anzu is a giant storm bird of Mesopotamian myth, sometimes with a lion's head. He steals the gods' Tablet of Destinies.",
+    "origin_and_history": "Anzu (also Imdugud) was known as early as Sumerian times and was the emblem of the city of Lagash. One scholar thinks he began as an eagle-shaped thundercloud, with the lion's head showing the roar of thunder. The tale exists in an older Babylonian and a younger, better-known version.",
+    "stories_and_traits": "Anzu steals the Tablet of Destinies from the god Enlil and hides it on a mountaintop. The other gods fear him until the god Ninurta defeats him with arrows. In the older version the hero is Ningirsu, and one text names Marduk.",
+    "today": "The story shows who has the right to decide fates. Worship of the old gods of Mesopotamia ended long ago. Today Anzu appears in novels, and a dinosaur is named Anzu wyliei.",
+    "think_about_it": "Why is the Tablet of Destinies so valuable that all the gods want it back?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Anzu_(mythology)"
+  ],
+  "korrekturen": "Entwurf stimmt im Kern. Präzisiert: Der Held ist Ninurta nur in der Standardfassung (ältere Fassung Ningirsu, ein Text Marduk). Löwenkopf nicht in allen Texten; Quelle sagt »manchmal«. Die Deutung »Sturmchaos gegen göttliche Ordnung« ist Interpretation und nur als Deutung gesagt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was stiehlt Anzu den Göttern?",
+     "en": "What does Anzu steal from the gods?"
+    },
+    "antworten": {
+     "de": [
+      "Die Schicksalstafel",
+      "Den Donnerhammer",
+      "Die Sonnenkrone"
+     ],
+     "en": [
+      "The Tablet of Destinies",
+      "The thunder hammer",
+      "The sun crown"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wo versteckt Anzu die Tafel?",
+     "en": "Where does Anzu hide the tablet?"
+    },
+    "antworten": {
+     "de": [
+      "Auf einem Berggipfel",
+      "In einer Höhle unter dem Meer",
+      "Im Palast eines Königs"
+     ],
+     "en": [
+      "On a mountaintop",
+      "In a cave under the sea",
+      "In a king's palace"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Die Steinmetze erzählen, auf dem höchsten Grat nistet etwas mit Löwenbrüllen und Adlerschwingen – und es bewacht etwas Wertvolles.",
+   "en": "The stonemasons say something with a lion's roar and eagle's wings nests on the highest ridge, and it guards something precious."
+  },
+  "gruss": {
+   "de": "Wer steigt zu meinem Horst empor? Die Tafel gehört jetzt mir!",
+   "en": "Who climbs to my nest? The tablet is mine now!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "tepeg-z": {
+  "name": {
+   "de": "Tepegöz",
+   "en": "Tepegöz"
+  },
+  "hintergrund": {
+   "de": "Einäugiger Riese aus einem türkischen Heldenepos, den der Held Basat besiegt.",
+   "en": "One-eyed giant from a Turkic heroic epic, defeated by the hero Basat."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Tepegöz ist ein einäugiger Riese aus dem »Buch des Dede Korkut«, einem Epos der Oghusen-Türken.",
+    "origin_and_history": "In der Geschichte wird er als formloses Fleischstück geboren, das eine Nymphe zur Welt bringt. Ein Riss im Fleisch zeigt einen Jungen mit nur einem Auge auf der Stirn. Aruz zieht ihn groß, und Bayandur Khan bereut später, ihn gewähren zu lassen.",
+    "stories_and_traits": "Tepegöz wird wild und gefährlich, seine harte Haut hält Schwerter und Pfeile ab. Viele Helden scheitern an ihm. Basat, Aruz' Sohn, den ein Wolf aufgezogen hat und der Tepegöz' Halbbruder ist, trifft ihn in sein einziges Auge und besiegt ihn.",
+    "today": "Die Geschichte erinnert an den Zyklopen in Homers »Odyssee«. Ob sie davon beeinflusst ist oder beide eine gemeinsame ältere Wurzel haben, ist offen. Heute kennt man das Wort auch für die runde Öffnung oben im Jurtendach.",
+    "think_about_it": "Warum helfen Stärke und harte Haut nichts, wenn man nur eine einzige Schwachstelle hat?"
+   },
+   "en": {
+    "summary": "Tepegöz is a one-eyed giant from the 'Book of Dede Korkut', an epic of the Oghuz Turks.",
+    "origin_and_history": "In the story he is born as a shapeless lump of flesh, brought into the world by a nymph. A crack in the flesh reveals a boy with just one eye on his forehead. Aruz raises him, and Bayandur Khan later regrets letting him stay.",
+    "stories_and_traits": "Tepegöz grows wild and dangerous, and his hard skin turns away swords and arrows. Many heroes fail against him. Basat, Aruz's son, who was raised by a wolf and is Tepegöz's half-brother, strikes his one eye and defeats him.",
+    "today": "The story recalls the Cyclops in Homer's 'Odyssey'. Whether it was influenced by it or both share an older root is unclear. Today the word is also used for the round opening at the top of a yurt.",
+    "think_about_it": "Why do strength and tough skin not help if you have only a single weak spot?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Tepegöz"
+  ],
+  "korrekturen": "Entwurf stimmt im Kern (einäugig, Basat besiegt ihn). Präzisiert: Menschenfresserei ist in der gelesenen Quelle nicht eigens belegt, der Text spricht von Forderungen nach Menschen als Tribut; im Wiki-Text weich formuliert. Zyklopen-Parallele ist nur als mögliche Verwandtschaft belegt, nicht als gesichert. Gewaltdetails (Enthauptung) weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wohin trifft Basat Tepegöz, um ihn zu besiegen?",
+     "en": "Where does Basat strike Tepegöz to defeat him?"
+    },
+    "antworten": {
+     "de": [
+      "In sein einziges Auge",
+      "In den Rücken",
+      "Auf den Kopf mit einem Stein"
+     ],
+     "en": [
+      "Into his single eye",
+      "Into his back",
+      "On the head with a stone"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Von wem wurde Basat aufgezogen?",
+     "en": "Who raised Basat?"
+    },
+    "antworten": {
+     "de": [
+      "Von einem Wolf",
+      "Von einem Adler",
+      "Von einem Bären"
+     ],
+     "en": [
+      "By a wolf",
+      "By an eagle",
+      "By a bear"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Die Ziegenhirten sagen, dort oben schaut ein einziges großes Auge über die Hänge und zählt ihre Herden.",
+   "en": "The goatherds say a single huge eye watches over the slopes up there and counts their herds."
+  },
+  "gruss": {
+   "de": "Ich sehe dich mit meinem einen Auge ganz genau, Zwerg!",
+   "en": "I see you quite clearly with my one eye, little one!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "suchi": {
+  "name": {
+   "de": "Suchi",
+   "en": "Suchi"
+  },
+  "hintergrund": {
+   "de": "Feenartige Geister der Hochgebirge, wichtig in der Religion der Kalasha.",
+   "en": "Fairy-like spirits of the high mountains, important in the Kalasha religion."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Suchi sind Berg-Feen der Kalasha, eines Bergvolks in Chitral in Pakistan. Sie gehören zu einer Religion, die dort heute noch gelebt wird.",
+    "origin_and_history": "Die Kalasha leben in den Tälern Bumburet, Rumbur und Birir. Ihre überlieferte Religion enthält Züge der alten indoiranischen Religion; die Mehrheit der Kalash ist inzwischen zum Islam übergetreten. Die Suchi werden oft mit den Feen (Peri) anderer Völker verglichen.",
+    "stories_and_traits": "Die Suchi leben in den hohen Bergen, etwa auf dem Tirich Mir, und kommen im späten Herbst auf die Bergwiesen hinab. Sie helfen, so heißt es, bei der Jagd. Ihre ungestümen männlichen Gegenstücke heißen Varōti.",
+    "today": "Reinheit spielt bei den Kalasha eine große Rolle: Je höher im Tal, desto reiner gilt ein Ort. Die großen Feste Chilam Joshi, Uchau und Chaumos werden bis heute gefeiert. Wer von den Suchi erzählt, spricht von einem lebendigen Glauben, den man mit Respekt behandelt.",
+    "think_about_it": "Warum kann der Glaube an reine Orte helfen, dass Menschen gut mit ihrer Natur umgehen?"
+   },
+   "en": {
+    "summary": "The Suchi are mountain fairies of the Kalasha, a mountain people in Chitral in Pakistan. They belong to a religion that is still practised there today.",
+    "origin_and_history": "The Kalasha live in the valleys of Bumburet, Rumbur and Birir. Their traditional religion contains features of the old Indo-Iranian religion; most Kalash have since converted to Islam. The Suchi are often compared with the fairies (peri) of other peoples.",
+    "stories_and_traits": "The Suchi live in the high mountains, for example on Tirich Mir, and come down to the mountain meadows in late autumn. They are said to help with hunting. Their wild male counterparts are called Varōti.",
+    "today": "Purity matters a great deal to the Kalasha: the higher up the valley, the purer a place is considered. The big festivals Chilam Joshi, Uchau and Chaumos are still celebrated. Telling of the Suchi means speaking of a living faith, which deserves respect.",
+    "think_about_it": "Why can a belief in pure places help people treat their natural surroundings well?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Kalasha_people"
+  ],
+  "korrekturen": "Entwurf (»Hochweiden und Gipfel«) präzisiert: Die Suchi leben im Hochgebirge und kommen im Spätherbst auf Bergwiesen; die Geister der Weiden und Felder heißen laut Quelle Jach, nicht Suchi. »Reinheitsregeln« ist richtig, aber allgemein für die Kalasha-Religion. Lebendige Religion: Begegnung bleibt help (kein Duell). Die Quelle ist ein Überblicksartikel zum Volk; eine eigene Ethnographie wurde nicht gelesen. Die Kleine Bitte im Spiel (Milch) ist eine Spielerfindung, kein belegter Brauch.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie heißen die ungestümen männlichen Gegenstücke der Suchi?",
+     "en": "What are the Suchi's wild male counterparts called?"
+    },
+    "antworten": {
+     "de": [
+      "Varōti",
+      "Dehar",
+      "Jach"
+     ],
+     "en": [
+      "Varōti",
+      "Dehar",
+      "Jach"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wann kommen die Suchi auf die Bergwiesen hinab?",
+     "en": "When do the Suchi come down to the mountain meadows?"
+    },
+    "antworten": {
+     "de": [
+      "Im späten Herbst",
+      "Im Frühling",
+      "Im Hochsommer"
+     ],
+     "en": [
+      "In late autumn",
+      "In spring",
+      "In high summer"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Die Kinder, die im Sommer die Ziegen hüten, flüstern von hellen Gestalten, die nach dem ersten Schnee auf die Wiese kommen.",
+   "en": "The children who herd goats in summer whisper of bright figures who come to the meadow after the first snow."
+  },
+  "gruss": {
+   "de": "Sei leise und rein, Wanderer, hier oben hören die Berge zu.",
+   "en": "Be quiet and clean, traveller, up here the mountains are listening."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "milch",
+   "bitte": {
+    "de": "Bring mir eine Kanne frische, reine Milch von der Bergweide, dann zeige ich dir einen sicheren Weg.",
+    "en": "Bring me a jug of fresh, clean milk from the mountain pasture, and I will show you a safe path."
+   },
+   "dank": {
+    "de": "Die Milch ist rein, danke. Geh nun, der Weg liegt offen vor dir.",
+    "en": "The milk is clean, thank you. Go now, the path lies open before you."
+   }
+  },
+  "gespraech": null
+ },
+ "pichal-peri": {
+  "name": {
+   "de": "Pichal Peri",
+   "en": "Pichal Peri"
+  },
+  "hintergrund": {
+   "de": "Geisterfrau mit verkehrt herum stehenden Füßen, die in Erzählungen Reisende anlockt.",
+   "en": "Female spirit with backward-turned feet who, in tales, lures travellers."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Pichal Peri ist eine Geisterfrau aus Erzählungen in Pakistan und Indien. Ihr Name bedeutet auf Punjabi etwa »die mit den umgekehrten Füßen«.",
+    "origin_and_history": "Die Pichal Peri gilt als Name der Churel in Nordwestindien und Zentralasien. Berichte kommen vor allem aus ländlichen Bergregionen, besonders aus Khyber Pakhtunkhwa, manchmal auch aus dem Punjab. Meist erzählen sie Dorfälteste.",
+    "stories_and_traits": "Sie hat lange Haare, die ihr Gesicht verdecken, und Füße, die nach hinten zeigen. Nachts im Wald soll sie als schöne Frau Männer anlocken; nur die Füße verraten sie. Meist schaffen es die Männer in den Geschichten zu entkommen.",
+    "today": "Ähnliche Figuren mit verdrehten Füßen gibt es auch anderswo, etwa die Curupira in Brasilien. Ein indischer Film von 2021 greift die Figur auf. Für viele Menschen vor Ort ist sie Teil des Volksglaubens.",
+    "think_about_it": "Warum erzählen Menschen wohl Geschichten über Fremde, die nachts allein im Wald auftauchen?"
+   },
+   "en": {
+    "summary": "The Pichal Peri is a ghostly woman from tales in Pakistan and India. Her Punjabi name means roughly 'the one with the reversed feet'.",
+    "origin_and_history": "The Pichal Peri is a name for the churel in north-western India and Central Asia. Reports come mostly from rural mountain regions, especially Khyber Pakhtunkhwa, sometimes from Punjab. They are usually told by village elders.",
+    "stories_and_traits": "She has long hair covering her face and feet that point backwards. At night in the woods she is said to lure men as a beautiful woman; only her feet give her away. In most stories the men manage to escape.",
+    "today": "Similar figures with twisted feet exist elsewhere, for example the Curupira in Brazil. An Indian film of 2021 picks up the figure. For many people there she is part of folk belief.",
+    "think_about_it": "Why do people tell stories about strangers who appear alone in the woods at night?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Pichal_Peri"
+  ],
+  "korrekturen": "Entwurf »witch-like«, »untimely death« und »dangerous strangers« nicht belegt; Quelle nennt Frau mit Haaren vor dem Gesicht, rückwärts zeigenden Füßen, Anlocken von Männern. Begegnung von duel auf riddle geändert: lebendiger Volksglaube, aus dem Berichte noch heute stammen. FSK von 12 auf null: Text ist mild, Tod und Gewalt nicht ausgeführt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Woran erkennt man die Pichal Peri in den Geschichten?",
+     "en": "How is the Pichal Peri recognised in the stories?"
+    },
+    "antworten": {
+     "de": [
+      "An den nach hinten zeigenden Füßen",
+      "An leuchtenden roten Augen",
+      "An einem fehlenden Schatten"
+     ],
+     "en": [
+      "By her backward-pointing feet",
+      "By glowing red eyes",
+      "By a missing shadow"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Woher kommen die Berichte über sie vor allem?",
+     "en": "Where do the reports about her mostly come from?"
+    },
+    "antworten": {
+     "de": [
+      "Aus ländlichen Bergregionen in Khyber Pakhtunkhwa",
+      "Aus den Wüsten von Rajasthan",
+      "Von der Küste bei Karatschi"
+     ],
+     "en": [
+      "From rural mountain regions in Khyber Pakhtunkhwa",
+      "From the deserts of Rajasthan",
+      "From the coast near Karachi"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Die Träger erzählen von einer Frau am Waldrand, deren Spuren in die falsche Richtung zu führen scheinen.",
+   "en": "The porters tell of a woman at the edge of the woods whose tracks seem to lead the wrong way."
+  },
+  "gruss": {
+   "de": "Komm näher, Reisender, dein Weg ist noch lang. Aber kannst du mir ein Rätsel lösen?",
+   "en": "Come closer, traveller, your road is still long. But can you solve a riddle for me?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe Hals und Bauch, aber keinen Kopf. Ich trage Wasser, laufe aber nie. Was bin ich?",
+    "en": "I have a neck and a belly but no head. I carry water but never walk. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Krug",
+     "Ein Kamel",
+     "Ein Brunnen"
+    ],
+    "en": [
+     "A jug",
+     "A camel",
+     "A well"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, ein Krug. Du darfst weiter.",
+    "en": "Right, a jug. You may pass."
+   },
+   "falsch": {
+    "de": "Nein. Denk an die Küche.",
+    "en": "No. Think of the kitchen."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "dali": {
+  "name": {
+   "de": "Dali",
+   "en": "Dali"
+  },
+  "hintergrund": {
+   "de": "Goldhaarige Herrin der Bergtiere in Swanetien, die Jäger lehrt, nur zu nehmen, was sie brauchen.",
+   "en": "Golden-haired mistress of mountain animals in Svaneti who teaches hunters to take only what they need."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Dali ist eine Jagdgöttin aus der georgischen Überlieferung, am besten bekannt bei den Swanen in Swanetien. Sie wacht über Hirsche und Gämsen.",
+    "origin_and_history": "Ihre Geschichten leben vor allem in swanischen Sagen, Balladen und Reigenliedern. Manche Forschende vermuten, dass sie aus einem alten Glauben stammt, der vor dem Christentum bei kartwelischen Völkern verbreitet war. Später übernimmt in den Erzählungen der heilige Georg ihre Rolle als Beschützer der Jäger.",
+    "stories_and_traits": "Dali hat langes goldenes Haar und wohnt in einer Höhle hoch im Gebirge. Sie kann sich in Hirsch oder Gämse verwandeln. Jäger sollen rein bleiben, nur so viele Tiere erlegen, wie sie tragen können, und mit einem Brotopfer beginnen und danken.",
+    "today": "In einer Umfrage von 2013 sprachen ältere Jäger auf dem Land noch von Dali, jüngere sahen in ihr eher eine Sagengestalt. Die Idee dahinter ist bis heute aktuell: Nimm nur, was du brauchst. Auf der Venus gibt es sogar einen Dali Chasma.",
+    "think_about_it": "Was könnte passieren, wenn niemand mehr auf Regeln wie »Nimm nur, was du tragen kannst« achtet?"
+   },
+   "en": {
+    "summary": "Dali is a hunting goddess of Georgian tradition, best known among the Svans of Svaneti. She watches over deer and chamois.",
+    "origin_and_history": "Her stories live mainly in Svan legends, ballads and round-dance songs. Some scholars think she comes from an old belief shared by the Kartvelian peoples before Christianity. Later, in the tales, Saint George takes over her role as protector of hunters.",
+    "stories_and_traits": "Dali has long golden hair and lives in a cave high in the mountains. She can turn into a deer or chamois. Hunters are meant to stay pure, to kill only as many animals as they can carry, and to begin with a bread offering and give thanks.",
+    "today": "In a 2013 survey, older hunters in the countryside still spoke of Dali, while younger people saw her more as a legendary figure. The idea behind her is still current: take only what you need. There is even a Dali Chasma on Venus.",
+    "think_about_it": "What might happen if nobody followed rules like 'take only what you can carry' any more?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Dali_(goddess)"
+  ],
+  "korrekturen": "Entwurf stimmt im Kern (goldenes Haar, Wild, Strafe bei Gier). Präzisiert: Dali bestraft Gier und gebrochene Tabus, nicht pauschal Überjagd; sie ist vor allem in Swanetien belegt, die Quellenlage ist dünn. Liebesgeschichten und Todesgeschichten (Betkil, Amirani) und Körperbeschreibungen aus der Quelle bewusst weggelassen (altersgerecht). Teils noch lebendige Erzählung bei älteren Jägern; Begegnung bleibt talk, Gespräch aus Sicht eines swanischen Jägers statt der Göttin selbst.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Womit beginnen die Jäger die Jagd nach den Regeln um Dali?",
+     "en": "What do hunters begin the hunt with, according to the rules around Dali?"
+    },
+    "antworten": {
+     "de": [
+      "Mit einem Brotopfer",
+      "Mit einem Fischopfer",
+      "Mit einem Tanz"
+     ],
+     "en": [
+      "With a bread offering",
+      "With a fish offering",
+      "With a dance"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie viele Tiere sollen Jäger erlegen?",
+     "en": "How many animals should hunters kill?"
+    },
+    "antworten": {
+     "de": [
+      "Nur so viele, wie sie tragen können",
+      "Nur eines pro Jahr",
+      "So viele wie ihr Hund findet"
+     ],
+     "en": [
+      "Only as many as they can carry",
+      "Only one per year",
+      "As many as their dog can find"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Die Jäger erzählen von einer weißen Gämse mit goldenen Hörnern, der man nie folgen darf.",
+   "en": "The hunters tell of a white chamois with golden horns that one must never follow."
+  },
+  "gruss": {
+   "de": "Sei gegrüßt, Wanderer. Ich bin ein Jäger aus Swanetien und erzähle dir von Dali.",
+   "en": "Greetings, traveller. I am a hunter from Svaneti and I will tell you about Dali."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Wir Jäger Swanetiens erzählen von Dali, der Herrin der Tiere mit goldenem Haar, die in einer Höhle hoch im Gebirge wohnt.",
+     "en": "We hunters of Svaneti tell of Dali, the mistress of the animals with golden hair, who lives in a cave high in the mountains."
+    },
+    {
+     "de": "Sie wacht über Hirsch und Gämse. Wer reinen Herzens jagt, mit Brot beginnt und nur nimmt, was er tragen kann, den lässt sie ziehen.",
+     "en": "She watches over deer and chamois. Whoever hunts with a pure heart, begins with bread and takes only what he can carry, she lets go in peace."
+    }
+   ],
+   "dank": {
+    "de": "Danke fürs Zuhören. Nimm nur, was du brauchst, dann geht es dir gut.",
+    "en": "Thank you for listening. Take only what you need, and you will fare well."
+   }
+  }
+ },
+ "vishap": {
+  "name": {
+   "de": "Vishap",
+   "en": "Vishap"
+  },
+  "hintergrund": {
+   "de": "Armenischer Drache, der mit Wasser und Gewittern verbunden ist; Steine am Wasser tragen seinen Namen.",
+   "en": "Armenian dragon tied to water and storms; stones near water carry its name."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Vishap ist ein Drache oder eine riesige Schlange der armenischen Überlieferung. Er hängt mit Wasser und Gewittern zusammen.",
+    "origin_and_history": "Der Name kommt vielleicht von einem alten iranischen Wort mit der Bedeutung »mit giftigen Säften«, das für Schlangen benutzt wurde. Als »Vishapakar« (Drachenstein) bezeichnet man hohe Steinsäulen im armenischen Hochland. Etwa 150 sind bekannt, rund 90 davon in Armenien.",
+    "stories_and_traits": "Der Vishap soll am Berg Ararat wohnen, Kinder rauben und in den Himmel steigen, wo er Gewitter, Wirbelwinde und Finsternisse bringt. Er kämpft gegen den Helden Vahagn, den Drachentöter. Die Drachensteine sind etwa drei bis fünf Meter hoch und zeigen oft Fische oder Stiere.",
+    "today": "Die Steine stehen meist an Quellen, Bächen und Kanälen; Forschende halten sie für Zeichen eines alten Wasserkults und der Bewässerung. In der Hauptstadt Eriwan erinnert ein Standbild an Vahagns Sieg über den Vishap.",
+    "think_about_it": "Warum stellten Menschen wohl Steine an Quellen auf, um das Wasser zu ehren?"
+   },
+   "en": {
+    "summary": "The Vishap is a dragon or giant serpent of Armenian tradition. It is tied to water and storms.",
+    "origin_and_history": "The name may come from an old Iranian word meaning 'with poisonous juices', used for snakes. 'Vishapakar' (dragon stone) is the name for tall stone pillars in the Armenian Highlands. About 150 are known, around 90 of them in Armenia.",
+    "stories_and_traits": "The Vishap is said to live on Mount Ararat, steal children, and rise into the sky, where it brings storms, whirlwinds and eclipses. It fights the hero Vahagn, the Dragon Slayer. The dragon stones are about three to five metres tall and often show fish or bulls.",
+    "today": "The stones mostly stand by springs, streams and canals; researchers see them as signs of an old water cult and of irrigation. In the capital Yerevan, a statue recalls Vahagn's victory over the Vishap.",
+    "think_about_it": "Why might people have set up stones at springs to honour the water?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Vishap",
+   "https://en.wikipedia.org/wiki/Vishapakar"
+  ],
+  "korrekturen": "Entwurf stimmt im Kern. Präzisiert: Die Steine (Vishapakar) stehen an Wasserstellen allgemein (Quellen, Bäche, Kanäle), nicht nur an Bergquellen; Hauptmotive Fisch und Stier, Schlangen seltener. Der Vishap als Gewitter- und Himmelswesen stammt aus der Quelle. Das genaue Alter der Steine ist unklar. Armenische Neuheiden verehren heute Vahagn; der Vishap selbst ist Gegner, keine verehrte Gestalt, daher legendary_duel unverändert.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wo stehen die Vishapakar-Steine meist?",
+     "en": "Where do the vishapakar stones mostly stand?"
+    },
+    "antworten": {
+     "de": [
+      "In der Nähe von Wasserstellen",
+      "Mitten in Städten",
+      "An Salzwüsten"
+     ],
+     "en": [
+      "Near water sources",
+      "In the middle of cities",
+      "By salt deserts"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welcher Held kämpft in der Überlieferung gegen den Vishap?",
+     "en": "Which hero fights the Vishap in the tradition?"
+    },
+    "antworten": {
+     "de": [
+      "Vahagn",
+      "Rostam",
+      "Hayk"
+     ],
+     "en": [
+      "Vahagn",
+      "Rostam",
+      "Hayk"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Die Bauern erzählen von hohen Steinen mit Fischen am Quellrand und einem Wesen, das das Wasser zurückhält, wenn man es verärgert.",
+   "en": "The farmers tell of tall stones with fish by the spring and a creature that holds back the water if you anger it."
+  },
+  "gruss": {
+   "de": "Ssss, wer stört meinen Quell? Das Wasser gehört mir!",
+   "en": "Sss, who disturbs my spring? The water is mine!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "aralez": {
+  "name": {
+   "de": "Aralez",
+   "en": "Aralez"
+  },
+  "hintergrund": {
+   "de": "Geflügelte hundeartige Geister, die gefallenen Helden die Wunden lecken, um sie zu heilen.",
+   "en": "Winged dog-like spirits that lick fallen heroes' wounds to heal them."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Aralez (Mehrzahl »Aralezk«) sind geflügelte, hundeartige Geister der armenischen Überlieferung. Sie lecken die Wunden gefallener Helden.",
+    "origin_and_history": "Das Wort ist von Forschenden nicht sicher erklärt; volkstümlich verbindet man es mit dem Namen Ara und dem Wort für »lecken«. Die Aralez sollen auf dem Berg Ararat leben. Dass der Glaube an sie auch nach der Christianisierung Armeniens weiterlebte, zeigt ein Bericht aus dem 4. oder 5. Jahrhundert.",
+    "stories_and_traits": "Am bekanntesten ist die Sage vom König Ara dem Schönen: Nach seinem Tod ruft die Königin Schamiram (Semiramis) die Aralez, damit sie ihn wieder zum Leben lecken. Auch nach dem Tod des Feldherrn Mushegh Mamikonian legten seine Verwandten ihn auf einen Turm, in der Hoffnung, die Aralez würden ihn beleben.",
+    "today": "Heute sind die Aralez vor allem als Sage bekannt. Sie stehen für Heilung und Hoffnung, auch wenn der Wunsch nach Wiederbelebung nur in der Geschichte erfüllt wird.",
+    "think_about_it": "Warum glauben Menschen gern an Wesen, die Verletzte heilen können?"
+   },
+   "en": {
+    "summary": "The aralez (plural 'aralezk') are winged, dog-like spirits of Armenian tradition. They lick the wounds of fallen heroes.",
+    "origin_and_history": "Scholars do not agree on the word's origin; folk tradition links it to the name Ara and the word for 'to lick'. The aralez are said to live on Mount Ararat. An account from the 4th or 5th century shows that the belief lived on after Armenia became Christian.",
+    "stories_and_traits": "Best known is the legend of King Ara the Beautiful: after his death, Queen Shamiram (Semiramis) calls the aralez to lick him back to life. After the commander Mushegh Mamikonian died, his relatives also laid him on a tower, hoping the aralez would revive him.",
+    "today": "Today the aralez are known mostly as a legend. They stand for healing and hope, even though the wish for revival comes true only in the story.",
+    "think_about_it": "Why do people like to believe in beings that can heal the wounded?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Aralez_(mythology)"
+  ],
+  "korrekturen": "Entwurf »dog-like spirits« ergänzt um »geflügelt«. »Ara the Beautiful« heißt in der Quelle meist Ara der Schöne/Handsome. Die Etymologie ist umstritten, Volksetymologie unzuverlässig. »Hilfe« mit Heilkräutern ist Spielidee, nicht Teil der Überlieferung.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer ruft in der Sage die Aralez, um Ara den Schönen zu beleben?",
+     "en": "Who calls the aralez to revive Ara the Beautiful in the legend?"
+    },
+    "antworten": {
+     "de": [
+      "Königin Schamiram",
+      "Held Vahagn",
+      "Hirte Hayk"
+     ],
+     "en": [
+      "Queen Shamiram",
+      "The hero Vahagn",
+      "The shepherd Hayk"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Auf welchem Berg sollen die Aralez leben?",
+     "en": "On which mountain are the aralez said to live?"
+    },
+    "antworten": {
+     "de": [
+      "Ararat",
+      "Aragaz",
+      "Elbrus"
+     ],
+     "en": [
+      "Ararat",
+      "Aragats",
+      "Elbrus"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Alte Frauen erzählen von Hunden mit Flügeln, die nachts über Schlachtfelder von früher streichen.",
+   "en": "Old women tell of dogs with wings that stroll at night over battlefields of long ago."
+  },
+  "gruss": {
+   "de": "Wuff... Verzeih, Wanderer, wir sind seit Jahrhunderten in Sorge um die Verwundeten. Kannst du uns helfen?",
+   "en": "Woof... forgive us, traveller, for centuries we have worried about the wounded. Can you help us?"
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "kraeuter",
+   "bitte": {
+    "de": "Bring uns Heilkräuter vom Berghang, damit wir den Verwundeten auch ohne Zungen helfen können.",
+    "en": "Bring us healing herbs from the mountain slope so we can help the wounded even without our tongues."
+   },
+   "dank": {
+    "de": "Diese Kräuter sind genau richtig. Danke, Freund der Heilung.",
+    "en": "These herbs are just right. Thank you, friend of healing."
+   }
+  },
+  "gespraech": null
+ },
+ "azhdaha": {
+  "name": {
+   "de": "Azhdaha",
+   "en": "Azhdaha"
+  },
+  "hintergrund": {
+   "de": "Riesiger, geflügelter Drache der iranischen Sagen, den Helden im Schahname bezwingen.",
+   "en": "Huge winged dragon of Iranian legend, defeated by heroes in the Shahnameh."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Azhdaha (auch Ezhdeha) ist der Drache der iranischen Mythologie. Er ist eine riesige, geflügelte Schlange.",
+    "origin_and_history": "Er stammt aus der indoiranischen Mythologie und wird schon im Avesta, den ältesten heiligen Texten der Perser, erwähnt. Persische Dichter beschreiben ihn mit riesigem Körper, wildem Gesicht, leuchtenden Augen und vielen Zähnen. Er kann in der Luft, im Meer oder auf der Erde leben.",
+    "stories_and_traits": "Im Schahname bezwingen die Helden Sam, Rostam, Esfandiyar und Bahram V. einen Azhdaha. Islamische Schriftsteller erzählen, er sei eine uralte Schlange gewesen, die Gott ins Meer warf; dort bekam sie Flossen oder Flügel. Wer ihr Herz esse, bekomme Mut und Tapferkeit, hieß es.",
+    "today": "Der Azhdaha ist heute ein beliebter Gegner in Computerspielen. Ob er in kaukasischen Erzählungen Wasser oder Schätze bewacht, konnte hier nicht belegt werden.",
+    "think_about_it": "Warum erzählen so viele Kulturen von Drachen, die Helden besiegen müssen?"
+   },
+   "en": {
+    "summary": "The azhdaha (also ezhdeha) is the dragon of Iranian mythology. It is a giant winged serpent.",
+    "origin_and_history": "It comes from Indo-Iranian mythology and is mentioned as early as the Avesta, the oldest sacred texts of the Persians. Persian poets describe it with a huge body, a fierce face, bright eyes and many teeth. It can live in the air, in the sea or on the earth.",
+    "stories_and_traits": "In the Shahnameh the heroes Sam, Rostam, Esfandiyar and Bahram V defeat an azhdaha. Islamic writers tell that it was an ancient snake that God cast into the sea; there it grew fins or wings. Eating its heart was said to give courage and bravery.",
+    "today": "The azhdaha is a popular enemy in video games today. Whether it guards water or treasure in Caucasian tales could not be confirmed here.",
+    "think_about_it": "Why do so many cultures tell of dragons that heroes must defeat?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Azhdaha"
+  ],
+  "korrekturen": "Entwurf (»bewacht Wasser oder Schatz«, »Regenmythos«, »Wurzeln mit Zahhak«, aserbaidschanisch) in der gelesenen Quelle nicht belegt; der Artikel behandelt den iranischen Azhdaha und führt Zahhak nur unter »Siehe auch«. Daher weggelassen. Aserbaidschanische und kaukasische Überlieferung blieb ungeprüft.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was soll das Essen des Herzens eines Azhdaha bringen?",
+     "en": "What was eating an azhdaha's heart said to bring?"
+    },
+    "antworten": {
+     "de": [
+      "Mut und Tapferkeit",
+      "Unsichtbarkeit",
+      "Ewiges Leben"
+     ],
+     "en": [
+      "Courage and bravery",
+      "Invisibility",
+      "Eternal life"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie sieht der Azhdaha in der persischen Dichtung aus?",
+     "en": "What does the azhdaha look like in Persian poetry?"
+    },
+    "antworten": {
+     "de": [
+      "Wie eine riesige geflügelte Schlange",
+      "Wie ein feuerspeiendes Pferd",
+      "Wie ein vierköpfiger Löwe"
+     ],
+     "en": [
+      "Like a giant winged serpent",
+      "Like a fire-breathing horse",
+      "Like a four-headed lion"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Karawanenführer erzählen, im Hochtal liege eine schuppige Gestalt, so lang wie eine Brücke, und rühre sich nur bei Gewitter.",
+   "en": "Caravan guides say a scaly shape lies in the high valley, as long as a bridge, and stirs only in thunderstorms."
+  },
+  "gruss": {
+   "de": "Hört mich, Sterbliche, ich bin älter als eure Berge!",
+   "en": "Hear me, mortals, I am older than your mountains!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "abnauayu-almasty": {
+  "name": {
+   "de": "Abnauayu / Almasty",
+   "en": "Abnauayu / Almasty"
+  },
+  "hintergrund": {
+   "de": "Behaarter »Wildmensch«, von dem im Kaukasus erzählt wird. Beweise gibt es keine.",
+   "en": "Hairy 'wild man' reported in the Caucasus. There is no proof."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Almasty (in Abchasien Abnauayu genannt) ist ein großes, behaartes Wesen aus Erzählungen im Kaukasus und Zentralasien. Es ist ein Kryptid, also ein Wesen, für das es keine Beweise gibt.",
+    "origin_and_history": "Der Name kommt in mongolischen, türkischen und iranischen Sprachen vor, in vielen Schreibweisen. Berichte stammen aus dem Kaukasus, dem Tian Shan, dem Pamir und dem Altai. Die Sowjetunion schickte 1958 und 1992 Forschende in die Berge, um nach solchen Wesen zu suchen.",
+    "stories_and_traits": "Beschrieben wird ein großes, behaartes Wesen mit flachem Gesicht, das scheu ist und nachts unterwegs sein soll. Der Forscher Boris Porschnew sammelte viele solcher Berichte.",
+    "today": "Porschnew meinte 1964, es könnten überlebende Neandertaler sein, doch das fand kaum Zustimmung. Eine genetische Untersuchung von 2014 ordnete Haarproben dem Braunbär, dem Pferd und dem Rind zu. Der Almasty bleibt eine Geschichte vom Rand der Wildnis.",
+    "think_about_it": "Warum erzählen Menschen gern von einem Wesen, das niemand je sicher gesehen hat?"
+   },
+   "en": {
+    "summary": "The almasty (called abnauayu in Abkhazia) is a large, hairy being from tales in the Caucasus and Central Asia. It is a cryptid, a creature for which there is no proof.",
+    "origin_and_history": "The name appears in Mongolian, Turkic and Iranian languages, in many spellings. Reports come from the Caucasus, the Tian Shan, the Pamirs and the Altai. In 1958 and 1992 researchers were sent into the mountains to look for such beings.",
+    "stories_and_traits": "It is described as a large, hairy being with a flat face that is shy and said to move at night. The researcher Boris Porshnev collected many such reports.",
+    "today": "In 1964 Porshnev suggested it might be surviving Neanderthals, but this found little support. A genetic study in 2014 matched hair samples to brown bear, horse and cattle. The almasty remains a story from the edge of the wilderness.",
+    "think_about_it": "Why do people like to tell of a being that nobody has ever surely seen?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Almasty"
+  ],
+  "korrekturen": "Entwurf stimmt im Kern. »Expeditionen im 20. Jh. ohne Beleg« ist belegt (1958 Pamir, 1992 Kaukasus). Der in der Quelle genannte Fall der Zana von Tkhina (eine reale Frau) wurde bewusst weggelassen. Eingabe sprach nur vom Kaukasus; die Quelle behandelt Almasty/Almas zusammen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was ergab die genetische Untersuchung von 2014 für Almasty-Haarproben?",
+     "en": "What did the 2014 genetic study find for almasty hair samples?"
+    },
+    "antworten": {
+     "de": [
+      "Braunbär, Pferd und Rind",
+      "Neandertaler",
+      "Menschenaffe"
+     ],
+     "en": [
+      "Brown bear, horse and cattle",
+      "Neanderthal",
+      "Great ape"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wer vermutete 1964, der Almasty könnte ein überlebender Neandertaler sein?",
+     "en": "Who suggested in 1964 that the almasty might be a surviving Neanderthal?"
+    },
+    "antworten": {
+     "de": [
+      "Boris Porschnew",
+      "Nikolai Prschewalski",
+      "Damdinsüren Maidar"
+     ],
+     "en": [
+      "Boris Porshnev",
+      "Nikolay Przhevalsky",
+      "Damdinzhavyn Maidar"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Die Jäger erzählen von großen Fußabdrücken im Schnee und einem Wesen, das sich hinter einer Felswand wegduckt.",
+   "en": "Hunters tell of big prints in the snow and a creature that ducks behind a rock wall."
+  },
+  "gruss": {
+   "de": "Psst... leise! Ich bin schüchtern. Aber ein Rätsel mag ich.",
+   "en": "Psst... quiet! I am shy. But I do like a riddle."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich laufe über die Haut und spüre doch nichts, mal heiß, mal kalt, mal klar wie Glas. Ich falle vom Himmel und steige wieder auf. Was bin ich?",
+    "en": "I run over your skin yet feel nothing, sometimes hot, sometimes cold, sometimes clear as glass. I fall from the sky and rise again. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Wasser",
+     "Wind",
+     "Sand"
+    ],
+    "en": [
+     "Water",
+     "Wind",
+     "Sand"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, wasser. Du darfst weiter.",
+    "en": "Right, water. You may pass."
+   },
+   "falsch": {
+    "de": "Nein. Denk an Regen.",
+    "en": "No. Think of rain."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "almas": {
+  "name": {
+   "de": "Almas",
+   "en": "Almas"
+  },
+  "hintergrund": {
+   "de": "Behaarter »Wildmensch« aus Erzählungen in den Bergen der Mongolei und Zentralasiens.",
+   "en": "Hairy 'wild man' from tales in the mountains of Mongolia and Central Asia."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Almas ist ein großes, behaartes Wesen aus Erzählungen im Altai, im Tian Shan und im Pamir. Wie der Almasty ist er ein Kryptid.",
+    "origin_and_history": "Woher der Name kommt, ist unbekannt. In Teilen der Mongolei sagt man lieber »Akhai«, das heißt etwa »Onkel-Bruder«, aus Scheu, den Namen auszusprechen. Der Forscher Nikolai Prschewalski schrieb 1876 von einem Wesen mit flachem Gesicht, schwarzem Fell und großen Krallen.",
+    "stories_and_traits": "Spätere Berichte nennen den Almas halb Tier, halb Mensch, scheu und nachtaktiv. Im Norden der Mongolei kennt man ihn kaum; im Osten, Süden und Westen ist er bekannter. Die Darkhad verehren eine Gottheit namens »Almas der Schwarze«.",
+    "today": "Sowjetische Forschende schlugen vor, der Almas sei ein überlebender Verwandter des Menschen, doch ein Beweis fehlt. Eine DNA-Untersuchung brachte nur Tierhaare ans Licht. Der Almas ist heute vor allem eine Geschichte.",
+    "think_about_it": "Warum vermeiden manche Menschen es, bestimmte Namen laut auszusprechen?"
+   },
+   "en": {
+    "summary": "The almas is a large, hairy being from tales in the Altai, the Tian Shan and the Pamirs. Like the almasty, it is a cryptid.",
+    "origin_and_history": "Where the name comes from is unknown. In parts of Mongolia people prefer to say 'akhai', roughly 'uncle-brother', out of reluctance to speak the name. The explorer Nikolay Przhevalsky wrote in 1876 about a being with a flat face, black fur and big claws.",
+    "stories_and_traits": "Later reports call the almas half animal, half human, shy and active at night. In northern Mongolia it is hardly known; in the east, south and west it is better known. The Darkhad revere a deity called 'Almas the Black'.",
+    "today": "Soviet researchers suggested the almas might be a surviving human relative, but proof is missing. A DNA study turned up only animal hair. Today the almas is mainly a story.",
+    "think_about_it": "Why do some people avoid saying certain names out loud?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Almas_(cryptid)"
+  ],
+  "korrekturen": "Entwurf stimmt im Kern. Präzisiert: sowjetische Forschende (Porschnew) vermuteten einen Verwandten des Menschen, kein Beleg; Tabu-Name »Akhai« und die Darkhad-Gottheit stammen aus der Quelle. Die Darkhad-Verehrung ist eine lebendige Tradition; da die Begegnung ohnehin riddle ist, kein Duell. Der Fall Zana wurde weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie nennen manche Menschen in der Mongolei den Almas statt seines Namens?",
+     "en": "What do some people in Mongolia call the almas instead of its name?"
+    },
+    "antworten": {
+     "de": [
+      "Akhai",
+      "Zana",
+      "Khan"
+     ],
+     "en": [
+      "Akhai",
+      "Zana",
+      "Khan"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wer schrieb 1876 von einem Wesen mit flachem Gesicht, schwarzem Fell und Krallen?",
+     "en": "Who wrote in 1876 about a being with a flat face, black fur and claws?"
+    },
+    "antworten": {
+     "de": [
+      "Nikolai Prschewalski",
+      "Boris Porschnew",
+      "Damdinsüren Maidar"
+     ],
+     "en": [
+      "Nikolay Przhevalsky",
+      "Boris Porshnev",
+      "Damdinzhavyn Maidar"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Die Hirten im Altai sagen nie laut, wer nachts um die Zelte schleicht – man nennt ihn nur »Onkel«.",
+   "en": "The herders in the Altai never say out loud who prowls around the tents at night; they call him only 'uncle'."
+  },
+  "gruss": {
+   "de": "Schhh. Sag meinen Namen nicht laut. Aber ein Rätsel, das kannst du haben.",
+   "en": "Shh. Do not say my name out loud. But a riddle, that you can have."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe zwei Hände, kann aber nicht klatschen. Ich laufe immer im Kreis und komme nie an. Was bin ich?",
+    "en": "I have two hands but cannot clap. I always run in circles and never arrive. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Uhr",
+     "Ein Windrad",
+     "Ein Kreisel"
+    ],
+    "en": [
+     "A clock",
+     "A windmill",
+     "A spinning top"
+    ]
+   },
+   "geloest": {
+    "de": "Eine Uhr, ja! Geh nur, die Zeit läuft.",
+    "en": "A clock, yes! Be on your way, time is running."
+   },
+   "falsch": {
+    "de": "Nein, eine Uhr war es. Sie läuft und läuft und kommt nie an.",
+    "en": "No, it was a clock. It runs and runs and never arrives."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "zhalmauyz-kempir": {
+  "name": {
+   "de": "Zhalmauyz Kempir",
+   "en": "Zhalmauyz Kempir"
+  },
+  "hintergrund": {
+   "de": "Siebenköpfige Hexe in kasachischen Märchen, gefährlich und manchmal zwiespältig.",
+   "en": "Seven-headed hag of Kazakh tales, dangerous and sometimes morally mixed."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Zhalmauyz Kempir ist eine Hexe aus kasachischen Volksmärchen. Ähnliche Figuren gibt es bei anderen Turkvölkern.",
+    "origin_and_history": "Sie kommt in mündlich erzählten Märchen vor, nicht in Heldenepen. Bei anderen Turkvölkern heißt sie zum Beispiel Jelmogus oder Dshalmaus; in Usbekistan kennt man eine ähnliche Gestalt namens Jalmog'iz kampir.",
+    "stories_and_traits": "Beschrieben wird sie als alte, hässliche Frau, die in manchen Erzählungen sieben Köpfe, scharfe Krallen, ein Auge und Hufe hat. Sie ist sehr stark, kann ihre Gestalt wechseln und frisst nach den Märchen Menschen. Anders als andere Hexen wie Albasty ist sie nicht immer böse und hilft in manchen Märchen sogar.",
+    "today": "Sie ist bis heute eine bekannte Märchengestalt in Zentralasien, mit der man Kindern Respekt vor der Natur lehrt. Wie man sie im Märchen überlistet, hängt von der jeweiligen Geschichte ab.",
+    "think_about_it": "Warum können Märchenfiguren zugleich Furcht und Hilfe bedeuten?"
+   },
+   "en": {
+    "summary": "Zhalmauyz Kempir is a witch of Kazakh folk tales. Similar figures exist among other Turkic peoples.",
+    "origin_and_history": "She appears in orally told fairy tales, not in heroic epics. Among other Turkic peoples she has names such as Jelmogus or Dzhalmaus; in Uzbekistan a similar figure called Jalmog'iz kampir is known.",
+    "stories_and_traits": "She is described as an old, ugly woman who in some tellings has seven heads, sharp claws, one eye and hooves. She is very strong, can change shape, and in the tales eats people. Unlike other witches such as Albasty, she is not always evil and in some tales even helps.",
+    "today": "She remains a well-known fairy-tale figure in Central Asia. How she is outwitted depends on the particular story.",
+    "think_about_it": "Why can fairy-tale figures mean both fear and help?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Zhalmauyz_Kempir"
+  ],
+  "korrekturen": "Entwurf »tricked or beaten«, »Vergleich mit Baba Yaga und mongolischen Epen« nicht belegt; die Quelle nennt keine konkreten Besiegungen und vergleicht mit Albasty und Zheztyrnaq. »Sieben Köpfe« steht nur als Zug in manchen Erzählungen. Sie ist moralisch zwiespältig, nicht nur Gegnerin. Menschenfresserei nur angedeutet.",
+  "fsk": 12,
+  "fsk_grund": "Märchenhexe, die Menschen frisst (nur angedeutet)",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie viele Köpfe hat Zhalmauyz Kempir in manchen Erzählungen?",
+     "en": "How many heads does Zhalmauyz Kempir have in some tellings?"
+    },
+    "antworten": {
+     "de": [
+      "Sieben",
+      "Drei",
+      "Neun"
+     ],
+     "en": [
+      "Seven",
+      "Three",
+      "Nine"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was unterscheidet sie von Hexen wie Albasty?",
+     "en": "What sets her apart from witches such as Albasty?"
+    },
+    "antworten": {
+     "de": [
+      "Sie hilft in manchen Märchen sogar",
+      "Sie hat keine Kräfte",
+      "Sie lebt nur auf dem Meer"
+     ],
+     "en": [
+      "In some tales she even helps",
+      "She has no powers",
+      "She lives only at sea"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Die Großmütter warnen die Kinder vor einer alten Frau am Hang, die schneller läuft, als man denkt.",
+   "en": "Grandmothers warn the children of an old woman on the slope who runs faster than you would think."
+  },
+  "gruss": {
+   "de": "He, kleiner Wicht, komm nur näher, die Alte hat Hunger!",
+   "en": "Hey, little one, come closer, the old woman is hungry!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "mangus": {
+  "name": {
+   "de": "Mangus",
+   "en": "Mangus"
+  },
+  "hintergrund": {
+   "de": "Mehrköpfiges Ungeheuer der mongolischen Epen, das dem Helden etwas stiehlt.",
+   "en": "Multi-headed monster of Mongolian epics that steals something from the hero."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Mangus (auch Manggus) ist ein vielköpfiges Ungeheuer der mongolischen Heldenlieder. Er raubt dem Helden etwas.",
+    "origin_and_history": "Die mongolischen Epen wurden von Sängern mündlich überliefert. Die bekanntesten sind der Geser und der Dschangar, der mit den Kalmücken im 18. Jahrhundert seine heutige Form bekam. Beim Mangus heißt es, er sei in diesen Geschichten die Verkörperung allen Unheils.",
+    "stories_and_traits": "Der Mangus ist immer ein vielköpfiges Wesen, das dem Helden etwas stiehlt. In den Epen sind Gut und Böse klar getrennt, und der Held kämpft, um die Ordnung wiederherzustellen. Es heißt, der Mangus könne sich in ein riesiges Tier verwandeln.",
+    "today": "Die Epen werden bis heute von besonderen Sängern vorgetragen. Der Mangus zeigt, wie Menschen sich Gefahren von außen als Ungeheuer vorstellten.",
+    "think_about_it": "Warum bekommt ein Ungeheuer in Geschichten oft mehrere Köpfe?"
+   },
+   "en": {
+    "summary": "The mangus (also manggus) is a many-headed monster of Mongolian heroic songs. He steals something from the hero.",
+    "origin_and_history": "The Mongolian epics were passed down orally by singers. The best known are the Geser and the Jangar, which took its present form with the Kalmyks in the 18th century. The mangus is said to stand for all adversity in these stories.",
+    "stories_and_traits": "The mangus is always a multi-headed creature that steals something from the hero. In the epics, good and evil are clearly separated, and the hero fights to restore order. It is said the mangus can change into a huge animal.",
+    "today": "The epics are still performed today by special singers. The mangus shows how people pictured outside dangers as monsters.",
+    "think_about_it": "Why does a monster in stories so often get several heads?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Mongol_epic_poetry"
+  ],
+  "korrekturen": "Entwurf (»bedroht Menschen«, »besiegt von Helden«) in der gelesenen Quelle nur als »stiehlt dem Helden etwas« belegt. Die Quelle sagt nicht ausdrücklich, dass der Mangus im Geser oder Dschangar vorkommt; Verbindung zu beiden Epen stammt nur aus Websuchergebnissen (Geser: Kampf gegen Mangus; Dschangar: oft Bild für fremde Herrscher), nicht aus einer selbst gelesenen Quelle, daher als »heißt es« formuliert. Eine zweite Fachquelle (Heissig) war nur als unlesbares PDF erreichbar.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was tut der Mangus in den Epen immer?",
+     "en": "What does the mangus always do in the epics?"
+    },
+    "antworten": {
+     "de": [
+      "Er stiehlt dem Helden etwas",
+      "Er bewacht einen Schatz",
+      "Er verteilt Geschenke"
+     ],
+     "en": [
+      "He steals something from the hero",
+      "He guards a treasure",
+      "He hands out gifts"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie sieht der Mangus aus?",
+     "en": "What does the mangus look like?"
+    },
+    "antworten": {
+     "de": [
+      "Er hat mehrere Köpfe",
+      "Er hat nur ein Auge",
+      "Er ist durchsichtig"
+     ],
+     "en": [
+      "He has several heads",
+      "He has only one eye",
+      "He is see-through"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Die Nomaden erzählen von einem Wesen mit vielen Köpfen, das auf dem Pass das Beste von jeder Karawane nimmt.",
+   "en": "The nomads tell of a many-headed creature that takes the best of every caravan on the pass."
+  },
+  "gruss": {
+   "de": "Jeder meiner Köpfe hat Hunger – und alle wollen dein Gepäck!",
+   "en": "Each of my heads is hungry, and all of them want your pack!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ }
+}

@@ -1,0 +1,628 @@
+[
+ {
+  "id": "fenghuang",
+  "eintrag": {
+   "name": "Fenghuang",
+   "native": "凤凰",
+   "culture": null,
+   "category": "auspicious bird",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Composite bird, often called the Chinese phoenix, with features of several animals; appears only in times of peace.",
+   "stands_for": "Harmony, virtue and balance of yin and yang.",
+   "interpretations": [
+    "Not a rebirth-from-fire bird like the Western phoenix; its meaning is order and moral rule.",
+    "Often paired with the dragon to symbolize the empress or marital harmony."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "fenghuang",
+   "class": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 5,
+    "elu": 8,
+    "ali": 5,
+    "int": 7,
+    "soc": 2
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Composite bird of virtue that appears in times of good rule; not the same as the phoenix.",
+   "wiki": {
+    "summary": "The fenghuang is a splendid bird of Chinese tradition, regarded as the ruler of all birds.",
+    "origin_and_history": "Pictures of sacred birds in China go back thousands of years. Originally feng was the male and huang the female; later they merged into one figure, often paired with the dragon.",
+    "stories_and_traits": "It is made of features of several birds and stands for virtue, grace and harmony. It is said to appear only where there is great peace and prosperity.",
+    "today": "It appears in wedding decorations and emblems. In Japan it is called ho-o. Though often translated 'phoenix', it does not burn and return like the Western bird.",
+    "think_about_it": "What would need to be true about your town for a fenghuang to visit?",
+    "sources": [
+     "https://webcf.waybackmachine.org/web/20211108045758/https://en.wikipedia.org/wiki/Fenghuang"
+    ]
+   },
+   "cat": "beast"
+  }
+ },
+ {
+  "id": "bai-ze",
+  "eintrag": {
+   "name": "Bai Ze",
+   "native": "白泽",
+   "culture": null,
+   "category": "knowledge beast",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Talking lion-like beast with horns and many eyes that taught the Yellow Emperor the names and forms of all supernatural beings.",
+   "stands_for": "Knowledge as protection.",
+   "interpretations": [
+    "Naming a threat gives power over it; images of Bai Ze were used as protective charms.",
+    "It reflects the belief that wise rulers can understand and categorize the unseen world."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "bai-ze",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 5,
+    "elu": 5,
+    "ali": 5,
+    "int": 9,
+    "soc": 4
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Talking lion-like beast with horns and many eyes that taught the Yellow Emperor the names and forms of all supernatural beings.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kim-un-kamuy",
+  "eintrag": {
+   "name": "Kim-un Kamuy",
+   "native": null,
+   "culture": "Ainu",
+   "category": "bear god",
+   "region_group": "East Asia",
+   "region": "ainu_and_okinawa",
+   "description": "Mountain god in bear form; in the iomante ceremony, his spirit is sent home with gifts.",
+   "stands_for": "Reciprocity with animals.",
+   "interpretations": [
+    "A hunting ethic framed as hospitality to a divine guest."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "kim-un-kamuy",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 9,
+    "elu": 4,
+    "ali": 3,
+    "int": 7,
+    "soc": 2
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Mountain god in bear form; in the iomante ceremony, his spirit is sent home with gifts.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "namahage",
+  "eintrag": {
+   "name": "Namahage",
+   "native": null,
+   "culture": "Akita, Japan",
+   "category": "visiting deity",
+   "region_group": "East Asia",
+   "region": "more_japan",
+   "description": "Masked figures who visit homes on New Year's Eve to scold lazy children.",
+   "stands_for": "Discipline and blessings for the year.",
+   "interpretations": [
+    "Part of a tradition inscribed by UNESCO in 2018 among Japan's visiting deities."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "namahage",
+   "class": "folk",
+   "cat": "folk_figure",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 6,
+    "elu": 3,
+    "ali": 1,
+    "int": 3,
+    "soc": 6
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Masked figures who visit homes on New Year's Eve to scold lazy children.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "zhulong",
+  "eintrag": {
+   "name": "Zhulong",
+   "native": null,
+   "culture": "China (Shan Hai Jing)",
+   "category": "torch dragon",
+   "region_group": "East Asia",
+   "region": "more_china",
+   "description": "Giant red dragon whose open eyes bring day and closed eyes bring night.",
+   "stands_for": "Day and night.",
+   "interpretations": [
+    "An early cosmic myth of light."
+   ],
+   "sources": [],
+   "research_note": "Verify against Shan Hai Jing wording."
+  },
+  "spiel": {
+   "creature_sim_id": "zhulong",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 9,
+    "elu": 4,
+    "ali": 3,
+    "int": 8,
+    "soc": 0
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Giant red dragon whose open eyes bring day and closed eyes bring night.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "girl-in-red",
+  "eintrag": {
+   "name": "Girl in Red",
+   "native": null,
+   "culture": "Taiwan (modern legend)",
+   "category": "urban legend",
+   "region_group": "East Asia",
+   "region": "taiwan",
+   "description": "Little girl in a red dress seen in the mountains, popularized in the 2000s.",
+   "stands_for": "Mountain accidents.",
+   "interpretations": [
+    "A modern legend that spread through media and hiking communities."
+   ],
+   "sources": [],
+   "research_note": "Modern legend; check original reports."
+  },
+  "spiel": {
+   "creature_sim_id": "girl-in-red",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 1,
+    "elu": 8,
+    "ali": 0,
+    "int": 3,
+    "soc": 2
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Little girl in a red dress seen in the mountains, popularized in the 2000s.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "thunderbird",
+  "eintrag": {
+   "name": "Thunderbird",
+   "native": null,
+   "culture": "Many nations in North America",
+   "category": "storm spirit",
+   "region_group": "Americas",
+   "region": "americas",
+   "description": "Powerful bird whose wing beats make thunder and whose eyes flash lightning; often a protector.",
+   "stands_for": "Storm power and balance.",
+   "interpretations": [
+    "Often opposed to underwater beings in stories, as a balance of sky and water; details differ widely among nations."
+   ],
+   "sources": [],
+   "research_note": "Details vary widely among nations."
+  },
+  "spiel": {
+   "creature_sim_id": "thunderbird",
+   "class": "divine",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 9,
+    "elu": 6,
+    "ali": 3,
+    "int": 7,
+    "soc": 3
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Mighty being whose wings bring thunder; details differ by nation.",
+   "wiki": {
+    "summary": "The thunderbird is a mighty bird in the traditions of many Indigenous peoples of North America.",
+    "origin_and_history": "Its stories belong to living cultures, and its role differs from nation to nation.",
+    "stories_and_traits": "Its wingbeats make thunder and its blinking eyes make lightning. Some Plains traditions tell of storms as its fight with a great snake.",
+    "today": "It is an important figure in Indigenous art and identity and should be treated with respect.",
+    "think_about_it": "How do different peoples explain thunder, and how does science explain it?",
+    "sources": [
+     "https://www.thecanadianencyclopedia.ca/en/article/thunderbird"
+    ]
+   },
+   "cat": "deity"
+  }
+ },
+ {
+  "id": "pishtaco",
+  "eintrag": {
+   "name": "Pishtaco",
+   "native": null,
+   "culture": "Andes (Peru, Bolivia)",
+   "category": "fat-stealing monster",
+   "region_group": "Americas",
+   "region": "andes",
+   "description": "Figure, often a white outsider, who kills people to steal their fat.",
+   "stands_for": "Exploitation and distrust of outsiders.",
+   "interpretations": [
+    "Anthropologists read it as a memory of colonial and labor exploitation.",
+    "Rumors have resurfaced around mining and foreign projects."
+   ],
+   "sources": [],
+   "research_note": "Check anthropological studies of the Andean fat-stealer rumors."
+  },
+  "spiel": {
+   "creature_sim_id": "pishtaco",
+   "class": "folk",
+   "cat": "humanoid",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 4,
+    "elu": 6,
+    "ali": -5,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Figure, often a white outsider, who kills people to steal their fat.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "nunnehi",
+  "eintrag": {
+   "name": "Nunnehi",
+   "native": null,
+   "culture": "Cherokee",
+   "category": "spirit people",
+   "region_group": "Americas",
+   "region": "north_america_indigenous",
+   "description": "Immortal spirit people who live in mountain townhouses and are said to help people in danger.",
+   "stands_for": "Protection by the land.",
+   "interpretations": [
+    "Stories connect mountains with guardianship and memory."
+   ],
+   "sources": [],
+   "research_note": "Check Cherokee sources; some stories may be later."
+  },
+  "spiel": {
+   "creature_sim_id": "nunnehi",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 3,
+    "elu": 9,
+    "ali": 4,
+    "int": 7,
+    "soc": 3
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Immortal spirit people who live in mountain townhouses and are said to help people in danger.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "flatwoods-monster",
+  "eintrag": {
+   "name": "Flatwoods Monster",
+   "native": null,
+   "culture": "West Virginia (1952)",
+   "category": "cryptid",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Tall figure with a spade-shaped head reported after a bright light in the sky.",
+   "stands_for": "Cold War-era fear of the unknown.",
+   "interpretations": [
+    "Skeptics point to a meteor and a barn owl."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "flatwoods-monster",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 5,
+    "elu": 7,
+    "ali": -1,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Tall figure with a spade-shaped head reported after a bright light in the sky.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "wampus-cat",
+  "eintrag": {
+   "name": "Wampus Cat",
+   "native": null,
+   "culture": "Appalachia and the American South",
+   "category": "folk beast",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Cat-like creature or cursed woman in cat skin.",
+   "stands_for": "Wild danger and curse tales.",
+   "interpretations": [
+    "Claims of a Cherokee origin are debated and may be partly modern."
+   ],
+   "sources": [],
+   "research_note": "Cherokee-origin claim is debated."
+  },
+  "spiel": {
+   "creature_sim_id": "wampus-cat",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 6,
+    "elu": 7,
+    "ali": -1,
+    "int": 3,
+    "soc": 1,
+    "ali_range": [
+     -3,
+     1
+    ]
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Cat-like creature or cursed woman in cat skin.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "baal",
+  "eintrag": {
+   "name": "Baal",
+   "native": "בַּעַל",
+   "culture": "Canaanite and Phoenician",
+   "category": "storm god",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Title meaning lord, used above all for the storm and fertility god; later recast as a demon.",
+   "stands_for": "Rain, storm and the fertility of the land.",
+   "interpretations": [
+    "\"Baal\" means \"lord\" and was also used for local gods.",
+    "The Hebrew Bible treats his worship as a rival to the worship of Israel's god."
+   ],
+   "sources": [
+    "https://www.worldhistory.org/Baal/"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "baal",
+   "class": "divine",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 8,
+    "elu": 4,
+    "ali": 0,
+    "ali_range": [
+     -4,
+     3
+    ],
+    "int": 7,
+    "soc": 5
+   },
+   "map": {
+    "region": "mountains",
+    "area": "peaks"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Title meaning lord, used above all for the storm and fertility god; later recast as a demon.",
+   "wiki": {
+    "summary": "Baal was a great god of storm and rain in the ancient Levant. The word itself means 'lord'.",
+    "origin_and_history": "Many gods carried the title, most famously Baal Hadad. Clay tablets found at Ugarit in Syria, where excavation began in 1929, preserve stories about him known as the Baal Cycle.",
+    "stories_and_traits": "Baal defeats the sea god Yamm, receives a palace on a mountain and struggles with Mot, god of death. His return is tied to rain and fertile land. A carved stone shows him with a club and lightning.",
+    "today": "The Hebrew Bible presents him as a rival to its own God, and later Christian writers treated names like Beelzebub as demons.",
+    "think_about_it": "How can one people's god become another people's demon?",
+    "sources": [
+     "https://www.worldhistory.org/Baal/"
+    ]
+   },
+   "cat": "deity"
+  }
+ },
+ {
+  "id": "kachina",
+  "eintrag": {
+   "name": "Kachina (katsina)",
+   "native": "katsina",
+   "culture": "Hopi, Zuni and other Pueblo peoples (living, sacred)",
+   "category": "spirit beings",
+   "region_group": "Americas",
+   "region": "north_america_indigenous",
+   "description": "Spirit beings linked to rain and wellbeing; a living sacred tradition.",
+   "stands_for": "The link between people, nature and ancestors.",
+   "interpretations": [
+    "Sacred to the Hopi and other Pueblo peoples; masked dancers represent them in ceremonies that outsiders should not copy.",
+    "The carved dolls shown to visitors are teaching figures, not toys."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kachina"
+   ],
+   "research_note": "Living tradition; some details may be restricted."
+  },
+  "spiel": {
+   "creature_sim_id": "kachina",
+   "class": "wild",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 3,
+    "elu": 6,
+    "ali": 4,
+    "int": 8,
+    "soc": 6
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Spirit beings linked to rain and wellbeing; a living sacred tradition.",
+   "wiki": {
+    "summary": "Kachinas are spirit beings in the religion of the Hopi, Zuni and other Pueblo peoples of the American Southwest.",
+    "origin_and_history": "This is a living, sacred tradition. The word covers the spirit beings, the masked dancers who represent them and the carved dolls.",
+    "stories_and_traits": "Kachinas are respected and are asked for rain, healing and protection. Hopi tradition places their home in the San Francisco Peaks, from where they visit the villages for part of the year. The dolls are given to children to help them learn.",
+    "today": "The tradition is still practised and sacred, so it deserves respect, also when it appears in a game.",
+    "think_about_it": "How can a game show a sacred being respectfully?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kachina"
+    ]
+   },
+   "cat": "nature_spirit"
+  }
+ },
+ {
+  "id": "sun-wukong",
+  "eintrag": {
+   "name": "Sun Wukong",
+   "native": "孙悟空",
+   "culture": "Chinese, Journey to the West",
+   "category": "monkey king",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Monkey King with 72 transformations, from rebel to Buddha.",
+   "stands_for": "Rebellion and growing up.",
+   "interpretations": [
+    "In the novel he starts as a rebel against heaven and ends as a Buddha.",
+    "Based partly on older monkey tales from China and India."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sun_Wukong"
+   ],
+   "research_note": "Literary or modern figure, not traditional folklore."
+  },
+  "spiel": {
+   "creature_sim_id": "sun-wukong",
+   "class": "divine",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 9,
+    "elu": 8,
+    "ali": 2,
+    "int": 8,
+    "soc": 8
+   },
+   "map": {
+    "region": "mountains",
+    "area": "slopes"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Monkey King with 72 transformations, from rebel to Buddha.",
+   "wiki": {
+    "summary": "Sun Wukong, the Monkey King, is the clever and rebellious hero of the Chinese novel Journey to the West.",
+    "origin_and_history": "The novel dates from the 16th century. In it he is born from a stone.",
+    "stories_and_traits": "He can transform in 72 ways, leap vast distances and wield a staff that shrinks to a needle. After rebelling against Heaven he is trapped under a mountain, then guards a monk on a pilgrimage and becomes a Buddha.",
+    "today": "He inspired Son Goku in Dragon Ball and the game Black Myth: Wukong.",
+    "think_about_it": "How does Sun Wukong change during his journey, and what might cause it?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Sun_Wukong"
+    ]
+   },
+   "cat": "deity"
+  }
+ }
+]

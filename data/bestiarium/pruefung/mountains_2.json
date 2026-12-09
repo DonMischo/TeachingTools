@@ -1,0 +1,1462 @@
+{
+ "drangue": {
+  "name": {
+   "de": "Drangue",
+   "en": "Drangue"
+  },
+  "hintergrund": {
+   "de": "Geflügelter Held der albanischen Berge, der bei Gewittern gegen die Kulshedra kämpft.",
+   "en": "Winged hero of the Albanian mountains who fights the kulshedra in thunderstorms."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Drangue ist ein geflügelter Held aus der albanischen Überlieferung. Man verband ihn mit Gewitter und Blitz.",
+    "origin_and_history": "Forschende sehen in ihm ein albanisches Gegenstück zu einem alten indoeuropäischen Himmels- und Blitzgott. Auf Tafeln vom Skutarisee aus dem 6. Jahrhundert v. Chr. finden sich Himmels-, Blitz- und Feuerzeichen, die damit verbunden werden.",
+    "stories_and_traits": "Ein künftiger Drangue wird mit einer Glückshaube auf dem Kopf und zwei Flügeln unter den Armen geboren. Er ist sehr stark und kämpft gegen die Kulshedra, ein vielköpfiges Wasser- und Dürre-Ungeheuer. Der Donner gilt als das Geräusch seines Kampfes. In einer Geschichte wirft ein Drangue Bäume und Felsen nach ihr und stößt sie in den Fluss Shkumbin.",
+    "today": "Bei Gewittern stellten Albaner früher Feuer und Metall ins Freie, um dem Drangue zu helfen. In den Bergen der Malësia glauben manche ältere Menschen bis heute an ihn.",
+    "think_about_it": "Warum haben Menschen früher Gewitter als Kampf zwischen Helden und Ungeheuern erzählt?"
+   },
+   "en": {
+    "summary": "The drangue is a winged hero from Albanian tradition. People linked him with thunderstorms and lightning.",
+    "origin_and_history": "Scholars see him as an Albanian version of an old Indo-European sky and lightning god. Plaques from Lake Shkodra from the 6th century BCE show sky, lightning and fire signs that are linked to him.",
+    "stories_and_traits": "A future drangue is born with a caul over his head and two wings under his arms. He is very strong and fights the kulshedra, a many-headed water and drought monster. Thunder is said to be the sound of the fight. In one tale a drangue hurls trees and boulders at her and drives her into the Shkumbin River.",
+    "today": "In storms Albanians once carried fire and metal outdoors to help the drangue. In the mountains of Malësia some older people still believe in him.",
+    "think_about_it": "Why did people long ago tell thunderstorms as fights between heroes and monsters?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Drangue"
+  ],
+  "korrekturen": "Entwurf: 'mit besonderen Zeichen geboren' präzisiert (Glückshaube, Flügel unter den Armen). Der Vergleich mit dem Balkan-'zduhać' war in der Quelle nicht belegt und wurde weggelassen. Er lebt noch teils im Volksglauben, daher Begegnung 'help' (kein Kampf) beibehalten.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie wird ein künftiger Drangue geboren?",
+     "en": "How is a future drangue born?"
+    },
+    "antworten": {
+     "de": [
+      "Mit einer Glückshaube auf dem Kopf und Flügeln unter den Armen",
+      "Mit goldenen Hörnern und Hufen",
+      "Mit Fischschuppen auf der Haut"
+     ],
+     "en": [
+      "With a caul over his head and wings under his arms",
+      "With golden horns and hooves",
+      "With fish scales on his skin"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wogegen kämpft der Drangue?",
+     "en": "Whom does the drangue fight?"
+    },
+    "antworten": {
+     "de": [
+      "Gegen die Kulshedra, ein vielköpfiges Wasser- und Dürre-Ungeheuer",
+      "Gegen einen Riesen aus Eis",
+      "Gegen einen Räuberhauptmann"
+     ],
+     "en": [
+      "The kulshedra, a many-headed water and drought monster",
+      "A giant made of ice",
+      "A robber captain"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wenn es donnert, sagen die Alten in den Bergen, kämpft jemand mit Flügeln unter den Wolken.",
+   "en": "When it thunders, the old folk in the mountains say, someone with wings is fighting above the clouds."
+  },
+  "gruss": {
+   "de": "Hörst du den Donner? Das bin nicht ich – das war mein Kampf von eben. Bleib ruhig, ich tue dir nichts.",
+   "en": "Did you hear that thunder? That was my fight just now. Stay calm, I will not hurt you."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "holz",
+   "bitte": {
+    "de": "Nach dem Sturm ist mein Feuer erloschen. Hast du ein Stück Feuerholz für mich?",
+    "en": "After the storm my fire went out. Do you have a piece of firewood for me?"
+   },
+   "dank": {
+    "de": "Danke! Mit diesem Feuer wärme ich mich, bis das nächste Gewitter kommt.",
+    "en": "Thank you! This fire will keep me warm until the next storm comes."
+   }
+  },
+  "gespraech": null
+ },
+ "zana": {
+  "name": {
+   "de": "Zana",
+   "en": "Zana"
+  },
+  "hintergrund": {
+   "de": "Bergfeen der albanischen Überlieferung: jede Bergkuppe hat ihre eigene Zana.",
+   "en": "Mountain fairies of Albanian tradition: every mountain has its own zana."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Zana sind Berg- und Waldfeen aus der albanischen Überlieferung. Sie gelten als mutig und schön.",
+    "origin_and_history": "Die Große Zana war wohl eine alte illyrische Göttin, die der griechischen Artemis und der römischen Diana entsprach. Aus römischer Zeit sind viele Inschriften für Diana in Albanien erhalten. Der Name könnte von einer Nymphe oder Göttin namens Thana kommen.",
+    "stories_and_traits": "In Nordalbanien und im Kosovo hatte jeder Berg seine eigene Zana, die als schöne Frau in Bergbächen badete. Sie schützen Krieger und sollen mit einem Blick lähmen können. Die ursprüngliche Zana wird von drei wilden Ziegen mit goldenen Hörnern begleitet. Drei Zana bestimmen in der Nacht das Schicksal eines Neugeborenen.",
+    "today": "Geschichten und Lieder über die Zana wurden bis heute weitergegeben. Noch heute sagt man auf Albanisch, jemand sei 'mutig wie eine Zana'.",
+    "think_about_it": "Warum denken sich Menschen für jeden Berg und jede Quelle ein eigenes Wesen aus?"
+   },
+   "en": {
+    "summary": "The zana are mountain and forest fairies of Albanian tradition. They are seen as brave and beautiful.",
+    "origin_and_history": "The Great Zana was probably an ancient Illyrian goddess, matching the Greek Artemis and the Roman Diana. Many Roman-era inscriptions to Diana survive in Albania. The name may come from a nymph or goddess called Thana.",
+    "stories_and_traits": "In northern Albania and Kosovo every mountain had its own zana, who appeared as a fair maiden bathing in mountain streams. They protect warriors and are said to paralyse people with a glance. The original Zana is accompanied by three wild goats with golden horns. Three zana decide a newborn child's fate at night.",
+    "today": "Stories and songs about the zana have been handed down to this day. Albanians still say someone is 'as brave as a zana'.",
+    "think_about_it": "Why do people invent a being of their own for every mountain and spring?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Zana_(mythology)"
+  ],
+  "korrekturen": "Entwurf 'helfen oder strafen' nur teilweise belegt: belegt sind Schutz für Krieger, Schicksalsbestimmung und die Fähigkeit zu lähmen. Es gibt Rätselbegegnung wie im Entwurf, weil Überlieferung und Glaube an die Zana teils fortleben.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer begleitet die ursprüngliche Zana?",
+     "en": "Who accompanies the original Zana?"
+    },
+    "antworten": {
+     "de": [
+      "Drei wilde Ziegen mit goldenen Hörnern",
+      "Zwei weiße Wölfe",
+      "Ein Adler mit silbernen Flügeln"
+     ],
+     "en": [
+      "Three wild goats with golden horns",
+      "Two white wolves",
+      "An eagle with silver wings"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wo zeigt sich eine Zana der Überlieferung nach oft?",
+     "en": "Where does a zana often appear according to tradition?"
+    },
+    "antworten": {
+     "de": [
+      "Als schöne Frau beim Baden in einem Bergbach",
+      "Als alter Mann am Lagerfeuer",
+      "Als Vogel auf einem Kirchturm"
+     ],
+     "en": [
+      "As a fair maiden bathing in a mountain stream",
+      "As an old man by a campfire",
+      "As a bird on a church tower"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "An manchen Bächen oben am Berg hört man ein leises Lachen, aber niemand ist zu sehen.",
+   "en": "At some streams high on the mountain you can hear soft laughter, but no one is there."
+  },
+  "gruss": {
+   "de": "Dieser Berg ist mein Zuhause. Wer hier vorbeikommt, soll mir erst eine Frage beantworten.",
+   "en": "This mountain is my home. Whoever passes must first answer a question."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe Blätter, bin aber kein Baum. Ich habe einen Rücken, bin aber kein Tier. Ich zeige dir Wörter für alles, was es gibt. Was bin ich?",
+    "en": "I have leaves but am no tree. I have a spine but am no animal. I show you words for everything there is. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Wörterbuch",
+     "Ein Farn",
+     "Eine Schildkröte"
+    ],
+    "en": [
+     "A dictionary",
+     "A fern",
+     "A tortoise"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig, ein Wörterbuch. Du darfst weiter.",
+    "en": "Right, a dictionary. You may pass."
+   },
+   "falsch": {
+    "de": "Nein. Denk an die Schule.",
+    "en": "No. Think of school."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "chimera": {
+  "name": {
+   "de": "Chimära",
+   "en": "Chimera"
+  },
+  "hintergrund": {
+   "de": "Feuerspeiendes Mischwesen aus Löwe, Ziege und Schlange; Bellerophon besiegte es.",
+   "en": "Fire-breathing mix of lion, goat and snake, beaten by Bellerophon."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Chimära ist ein feuerspeiendes Mischwesen der griechischen Sagen. Sie hatte Teile von Löwe, Ziege und Schlange.",
+    "origin_and_history": "Die Chimära stammte aus Lykien im Südwesten der heutigen Türkei. Nach der Sage waren ihre Eltern das Ungeheuer Typhon und Echidna. Dort, nahe der antiken Stadt Olympos, brennt am Berg Yanartaş (türkisch für 'brennender Stein') aus Erdspalten Gas. Schon antike Schreiber wie Plinius brachten diese Feuer mit der Sage in Verbindung.",
+    "stories_and_traits": "Vorne war sie ein Löwe, aus dem Rücken ragte ein Ziegenkopf, der Schwanz war eine Schlange. Der lykische König Iobates schickte den Helden Bellerophon gegen sie. Der Held flog auf dem Flügelpferd Pegasus über sie hinweg und besiegte sie von oben.",
+    "today": "'Chimäre' bedeutet heute allgemein ein Wesen aus Teilen verschiedener Tiere. In der Wissenschaft nennt man auch Lebewesen mit Teilen verschiedener Herkunft so.",
+    "think_about_it": "Welche drei Tiere würdest du mischen und wofür würde jeder Teil stehen?"
+   },
+   "en": {
+    "summary": "The Chimera is a fire-breathing hybrid monster of Greek myth. It had parts of a lion, a goat and a snake.",
+    "origin_and_history": "The Chimera came from Lycia in the south-west of today's Turkey. In the myth its parents were the monster Typhon and Echidna. Near the ancient city of Olympos, gas burns from the ground at Mount Yanartaş (Turkish for 'flaming rock'). Ancient writers such as Pliny linked these fires with the story.",
+    "stories_and_traits": "It had a lion's front, a goat's head rising from its back and a snake for a tail. The Lycian king Iobates sent the hero Bellerophon against it. The hero flew over it on the winged horse Pegasus and beat it from above.",
+    "today": "'Chimera' now means any creature made of parts of different animals. In science it also names living things with parts of different origin.",
+    "think_about_it": "Which three animals would you mix, and what would each part stand for?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Chimera_(mythology)"
+  ],
+  "korrekturen": "Entwurf ok; ergänzt: Eltern Typhon und Echidna, König Iobates. Die Aussage 'Homer beschreibt sie schon' wurde in der gelesenen Quelle nicht geprüft und weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie heißt der Berg in Lykien, an dem noch heute Gas brennt?",
+     "en": "What is the name of the mountain in Lycia where gas still burns?"
+    },
+    "antworten": {
+     "de": [
+      "Yanartaş",
+      "Olymp",
+      "Ararat"
+     ],
+     "en": [
+      "Yanartaş",
+      "Olympus",
+      "Ararat"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie besiegte Bellerophon die Chimära?",
+     "en": "How did Bellerophon beat the Chimera?"
+    },
+    "antworten": {
+     "de": [
+      "Von oben, auf dem Flügelpferd Pegasus",
+      "Mit einer List im Schlaf",
+      "Mit einem Netz aus Gold"
+     ],
+     "en": [
+      "From above, on the winged horse Pegasus",
+      "With a trick while it slept",
+      "With a net of gold"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In Lykien, sagen die Seeleute, brennt in den Bergen ein Feuer, das nie ausgeht.",
+   "en": "In Lycia, the sailors say, a fire burns in the mountains that never goes out."
+  },
+  "gruss": {
+   "de": "Löwe, Ziege, Schlange: Drei Stimmen, ein Zorn! Du betrittst mein brennendes Reich.",
+   "en": "Lion, goat, snake: three voices, one anger! You enter my burning realm."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "harpy": {
+  "name": {
+   "de": "Harpyien",
+   "en": "Harpies"
+  },
+  "hintergrund": {
+   "de": "Geflügelte Windgeister, die dem Seher Phineus das Essen stahlen.",
+   "en": "Winged wind spirits who stole the seer Phineus's food."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Harpyien sind geflügelte Wesen der griechischen Sagen, halb Frau, halb Vogel. Ihr Name wird oft mit 'Räuberinnen' übersetzt.",
+    "origin_and_history": "Sie gelten als Sinnbild für zerstörerische Sturmwinde. Bei Hesiod sind sie schöne Mädchen mit Flügeln, schnell wie der Wind. Später wurden sie in Erzählungen immer wilder, mit Krallen und Federn.",
+    "stories_and_traits": "König Phineus durfte die Zukunft sehen, doch er verriet Zeus' Geheimnisse und wurde dafür bestraft. Die Harpyien raubten oder verdarben sein Essen, sodass er nie satt wurde. Die Argonauten und die Söhne des Nordwinds vertrieben sie. Zum Dank verriet Phineus den Argonauten den Weg an den zusammenschlagenden Felsen vorbei.",
+    "today": "Der Harpyienadler ist nach ihnen benannt. In der Wappenkunde wurde die Harpyie zum 'Jungfrauenadler', etwa im Wappen Nürnbergs. 'Harpyie' als Schimpfwort für eine Frau sollte man hinterfragen.",
+    "think_about_it": "Wie würdest du erklären, dass ein plötzlicher Windstoß dir etwas aus der Hand reißt?"
+   },
+   "en": {
+    "summary": "Harpies are winged beings of Greek myth, part woman and part bird. Their name is often translated as 'snatchers'.",
+    "origin_and_history": "They are seen as figures for destructive storm winds. In Hesiod they are fair winged maidens, swift as the wind. Later stories made them wilder, with claws and feathers.",
+    "stories_and_traits": "King Phineus could see the future, but he revealed Zeus's secrets and was punished for it. The harpies snatched or spoiled his food, so he could never eat his fill. The Argonauts and the sons of the North Wind drove them off. In thanks Phineus told the Argonauts how to pass the clashing rocks.",
+    "today": "The harpy eagle is named after them. In heraldry the harpy became the 'maiden eagle', as in the arms of Nuremberg. 'Harpy' as an insult for a woman is worth questioning.",
+    "think_about_it": "How would you explain a sudden gust of wind tearing something out of your hand?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Harpy"
+  ],
+  "korrekturen": "Entwurf: 'Hunde des Zeus' war in der gelesenen Quelle nicht belegt und wurde weggelassen. Ergänzt: Hesiods Beschreibung, Wappenfigur (Nürnberg).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie beschreibt Hesiod die Harpyien?",
+     "en": "How does Hesiod describe the harpies?"
+    },
+    "antworten": {
+     "de": [
+      "Als schöne Mädchen mit Flügeln, schnell wie der Wind",
+      "Als riesige Raubvögel mit Hahnenköpfen",
+      "Als alte Frauen mit Schlangenhaaren"
+     ],
+     "en": [
+      "As fair winged maidens, swift as the wind",
+      "As giant birds of prey with cockerel heads",
+      "As old women with snake hair"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wer vertrieb die Harpyien von Phineus?",
+     "en": "Who drove the harpies away from Phineus?"
+    },
+    "antworten": {
+     "de": [
+      "Die Argonauten mit den Söhnen des Nordwinds",
+      "Der Held Herakles allein",
+      "Der Gott Poseidon"
+     ],
+     "en": [
+      "The Argonauts with the sons of the North Wind",
+      "The hero Heracles alone",
+      "The god Poseidon"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wenn auf dem Gipfel plötzlich der Proviant verschwindet, sagt man, der Wind habe Hunger gehabt.",
+   "en": "When food suddenly vanishes on the peak, they say the wind was hungry."
+  },
+  "gruss": {
+   "de": "Her damit! Alles, was du trägst, gehört dem Wind – und dem Wind gehört, was ich schnappe!",
+   "en": "Hand it over! Everything you carry belongs to the wind, and the wind owns whatever I snatch!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "satyr": {
+  "name": {
+   "de": "Satyrn",
+   "en": "Satyrs"
+  },
+  "hintergrund": {
+   "de": "Verspielte Begleiter des Dionysos; früh mit Pferdeohren, später mit Ziegenbeinen.",
+   "en": "Playful companions of Dionysus; first with horse ears, later with goat legs."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Satyrn sind verspielte Naturgeister der griechischen Sagen, halb Mensch, halb Tier. Sie begleiten den Gott Dionysos.",
+    "origin_and_history": "In früher griechischer Kunst haben sie Pferdeohren und einen Pferdeschwanz und gehen auf Menschenbeinen. Später bekamen sie oft Ziegenbeine und Hörner, weil man sie mit dem Gott Pan vermischte. Ziegenbeine wurden vor allem in der Renaissance üblich.",
+    "stories_and_traits": "Satyrn lieben Musik, Tanz und Streiche. Im alten Athen bildeten Schauspieler als Satyrn den Chor in lustigen Stücken, die sich über ernste Tragödien lustig machten. Das einzige ganz erhaltene Satyrspiel ist 'Der Kyklop' von Euripides.",
+    "today": "In Fantasy und Kinderbüchern treten sie meist als freundliche Wesen auf, oft Faune genannt.",
+    "think_about_it": "Warum könnte ein Theater nach traurigen Stücken ein albernes zeigen?"
+   },
+   "en": {
+    "summary": "Satyrs are playful nature spirits of Greek myth, half human and half animal. They accompany the god Dionysus.",
+    "origin_and_history": "In early Greek art they have horse ears and a horse tail and walk on human legs. Later they often got goat legs and horns, as they were mixed up with the god Pan. Goat legs became common especially in the Renaissance.",
+    "stories_and_traits": "Satyrs love music, dancing and pranks. In ancient Athens actors dressed as satyrs formed the chorus of funny plays that poked fun at serious tragedies. The only complete surviving satyr play is 'Cyclops' by Euripides.",
+    "today": "In fantasy and children's books they usually appear as friendly beings, often called fauns.",
+    "think_about_it": "Why might a theatre show a silly play after sad ones?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Satyr"
+  ],
+  "korrekturen": "Entwurf 'Wein, Musik und Lust' entschärft: Lust und Ähnliches weggelassen, nur Musik, Tanz, Streiche. Ergänzt: einziges erhaltenes Satyrspiel ist der 'Kyklop'.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was hatten Satyrn in der frühen griechischen Kunst?",
+     "en": "What did satyrs have in early Greek art?"
+    },
+    "antworten": {
+     "de": [
+      "Pferdeohren und einen Pferdeschwanz",
+      "Ziegenbeine und Hörner",
+      "Fischflossen und Schuppen"
+     ],
+     "en": [
+      "Horse ears and a horse tail",
+      "Goat legs and horns",
+      "Fish fins and scales"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welches Satyrspiel ist als einziges ganz erhalten?",
+     "en": "Which satyr play is the only one fully preserved?"
+    },
+    "antworten": {
+     "de": [
+      "Der Kyklop von Euripides",
+      "Antigone von Sophokles",
+      "Die Vögel von Aristophanes"
+     ],
+     "en": [
+      "Cyclops by Euripides",
+      "Antigone by Sophocles",
+      "The Birds by Aristophanes"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf manchen Almen hört man abends eine Flöte, aber der Hirte schwört, er hat keine.",
+   "en": "On some mountain pastures a flute is heard in the evening, but the shepherd swears he has none."
+  },
+  "gruss": {
+   "de": "Hallo, Wanderer! Setz dich, ich hab ein Lied und ein Rätsel für dich.",
+   "en": "Hello, traveller! Sit down, I have a song and a riddle for you."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe einen Hals, aber keinen Kopf, und Saiten ohne Stimme, bis jemand mich zupft. Was bin ich?",
+    "en": "I have a neck but no head, and strings without a voice until someone plucks me. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Gitarre",
+     "Eine Giraffe",
+     "Ein Schal"
+    ],
+    "en": [
+     "A guitar",
+     "A giraffe",
+     "A scarf"
+    ]
+   },
+   "geloest": {
+    "de": "Genau! Du hast ein feines Ohr. Spiel mir einmal etwas vor!",
+    "en": "Exactly! You have a fine ear. Play me something one day!"
+   },
+   "falsch": {
+    "de": "Hihi, daneben! Hör noch mal genau hin.",
+    "en": "Hehe, missed! Listen more closely."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "cailleach": {
+  "name": {
+   "de": "Cailleach",
+   "en": "Cailleach"
+  },
+  "hintergrund": {
+   "de": "Gälische Göttin des Winters und der Landschaft; sie formt Berge und Stürme.",
+   "en": "Gaelic goddess of winter and landscape who shapes mountains and storms."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Cailleach ist eine gälische Göttin der Landschaft, des Wetters und des Winters in Irland, Schottland und auf der Isle of Man.",
+    "origin_and_history": "Ihr Name kommt wohl vom altirischen 'caillech', 'die Verschleierte'. Heute bedeutet das Wort 'alte Frau'. In Schottland nennt man sie auch Beira, 'Königin des Winters'; diesen Namen gab ihr ein Volkskundler im 20. Jahrhundert.",
+    "stories_and_traits": "Sie soll Berge geformt haben, entweder durch herabfallende Steine aus ihrem Korb oder als Trittsteine. Der See Loch Awe entstand, als eine Quelle überlief, die sie hütete. Mit ihrem Stab friert sie den Boden ein, und beim Waschen ihres Plaids im Strudel Corryvreckan kommen Schnee und Winter. Manche erzählen, sie werde zu Beltane zu Stein und erwache zu Samhain wieder.",
+    "today": "Ein Brauch mit Steinfiguren in Glen Lyon, der mit der Cailleach verbunden ist, wird bis heute gepflegt. Sie taucht auch in Filmen und Serien auf.",
+    "think_about_it": "Warum erklärten sich Menschen den Winter als eine Person und nicht nur als Jahreszeit?"
+   },
+   "en": {
+    "summary": "The Cailleach is a Gaelic goddess of landscape, weather and winter in Ireland, Scotland and the Isle of Man.",
+    "origin_and_history": "Her name probably comes from Old Irish 'caillech', 'the veiled one'. Today the word means 'old woman'. In Scotland she is also called Beira, 'Queen of Winter'; a 20th-century folklorist gave her that name.",
+    "stories_and_traits": "She is said to have shaped mountains, either by dropping stones from her basket or by using them as stepping stones. Loch Awe was formed when a well she tended overflowed. Her staff freezes the ground, and when she washes her plaid in the Corryvreckan whirlpool, snow and winter come. Some say she turns to stone at Beltane and wakes again at Samhain.",
+    "today": "A custom with stone figures in Glen Lyon that is tied to the Cailleach is still carried out today. She also appears in films and TV series.",
+    "think_about_it": "Why did people explain winter as a person and not just as a season?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Cailleach"
+  ],
+  "korrekturen": "Entwurf ok. 'In Schottland wird sie zu Stein' ist nur ein Teil der Überlieferung (Beltane-Samhain), jetzt als 'manche erzählen' formuliert. Wegen heutiger Bräuche und Verehrung respektvolle Begegnung 'talk' mit Hüterin statt Kampf.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet der Name Cailleach wohl ursprünglich?",
+     "en": "What did the name Cailleach probably originally mean?"
+    },
+    "antworten": {
+     "de": [
+      "Die Verschleierte",
+      "Die Starke",
+      "Die Wanderin"
+     ],
+     "en": [
+      "The veiled one",
+      "The strong one",
+      "The wanderer"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie entstand der See Loch Awe laut den Sagen?",
+     "en": "How did Loch Awe form according to the tales?"
+    },
+    "antworten": {
+     "de": [
+      "Eine Quelle, die sie hütete, lief über",
+      "Sie schlug mit ihrem Stab auf den Boden",
+      "Ein Riese warf einen Stein hinein"
+     ],
+     "en": [
+      "A well she tended overflowed",
+      "She struck the ground with her staff",
+      "A giant threw a stone into it"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wenn im Hochland der erste Reif liegt, heißt es, jemand habe oben ihren Stab auf den Boden gesetzt.",
+   "en": "When the first frost lies on the Highlands, they say someone has set her staff on the ground."
+  },
+  "gruss": {
+   "de": "Willkommen auf dem Berg. Frag, was du wissen willst, ich bin alt und weiß viel.",
+   "en": "Welcome to the mountain. Ask what you wish to know, I am old and know much."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich bin eine Erzählerin aus dem schottischen Hochland und erzähle dir von der Cailleach.",
+     "en": "I am a storyteller from the Scottish Highlands and I will tell you of the Cailleach."
+    },
+    {
+     "de": "Man sagt, sie habe die Berge geformt und bringe den Winter, wenn sie ihr Plaid wäscht.",
+     "en": "They say she shaped the mountains and brings the winter when she washes her plaid."
+    }
+   ],
+   "dank": {
+    "de": "Danke fürs Zuhören. Wer Geschichten weitererzählt, hält sie lebendig.",
+    "en": "Thank you for listening. Whoever retells stories keeps them alive."
+   }
+  }
+ },
+ "krampus": {
+  "name": {
+   "de": "Krampus",
+   "en": "Krampus"
+  },
+  "hintergrund": {
+   "de": "Gehörnter, zotteliger Begleiter des Nikolaus aus dem Alpenraum.",
+   "en": "Horned, shaggy companion of St Nicholas from the Alps."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Krampus ist eine gehörnte, zottelige Gestalt aus dem Brauchtum der Alpen in Österreich, Bayern und den Nachbarländern. Er begleitet den heiligen Nikolaus.",
+    "origin_and_history": "Niemand weiß sicher, woher er kommt. Manche vermuten uralte, vorchristliche Wurzeln, aber Historiker halten das für unwahrscheinlich, denn er wird erst im 16. Jahrhundert beschrieben. Im 17. Jahrhundert war er der Helfer des Nikolaus.",
+    "stories_and_traits": "Er hat Hörner, eine lange Zunge, einen Menschenfuß und einen Ziegenhuf. Er trägt Ketten, Glocken und ein Bündel Birkenruten. In der Nacht vor dem Nikolaustag, dem 5. Dezember, zieht er durch die Straßen. Der Nikolaus beschenkt brave Kinder, der Krampus droht frechen mit Kohle oder einem leichten Schlag mit der Rute.",
+    "today": "Bei den Krampusläufen verkleiden sich Menschen und erschrecken das Publikum zum Spaß. Der Brauch wurde in den 1930er Jahren in Österreich verboten, ist heute aber wieder lebendig. Auf Karten, Märkten und in Filmen wirkt er oft eher komisch als gruselig.",
+    "think_about_it": "Warum braucht ein gütiger Nikolaus in der Geschichte einen Begleiter, der droht?"
+   },
+   "en": {
+    "summary": "Krampus is a horned, shaggy figure from the folk customs of the Alps in Austria, Bavaria and neighbouring lands. He accompanies Saint Nicholas.",
+    "origin_and_history": "Nobody knows for sure where he comes from. Some suspect ancient pre-Christian roots, but historians find that unlikely, because he is only described from the 16th century. By the 17th century he was Saint Nicholas's helper.",
+    "stories_and_traits": "He has horns, a long tongue, one human foot and one goat hoof. He carries chains, bells and a bundle of birch twigs. On the night before St Nicholas Day, 5 December, he roams the streets. Nicholas gives gifts to good children, while Krampus threatens cheeky ones with coal or a light tap with the twigs.",
+    "today": "At Krampus runs people dress up and give the crowd a fright for fun. The custom was banned in Austria in the 1930s but is lively again today. On cards, markets and in films he often seems more funny than scary.",
+    "think_about_it": "Why does a kind Nicholas in the story need a helper who threatens?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Krampus"
+  ],
+  "korrekturen": "Entwurf: 'bestraft Kinder' abgeschwächt (Drohen mit Kohle und leichter Rute). Vorchristliche Wurzeln bleiben unbelegt. Der Krampus gehört zu einem heute noch lebendigen Brauchtum rund um den Nikolaus, daher Begegnung von 'duel' zu 'riddle' geändert.",
+  "fsk": 12,
+  "fsk_grund": "Gruselige Gestalt mit Hörnern, die Kindern droht, aber ohne Gewaltdetails.",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "In welcher Nacht zieht der Krampus durch die Straßen?",
+     "en": "On which night does Krampus roam the streets?"
+    },
+    "antworten": {
+     "de": [
+      "In der Nacht vor dem Nikolaustag, am 5. Dezember",
+      "In der Silvesternacht",
+      "In der Nacht vor Ostern"
+     ],
+     "en": [
+      "The night before St Nicholas Day, 5 December",
+      "New Year's Eve",
+      "The night before Easter"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was ist besonders an den Füßen des Krampus?",
+     "en": "What is special about Krampus's feet?"
+    },
+    "antworten": {
+     "de": [
+      "Ein Fuß ist ein Menschenfuß, einer ein Ziegenhuf",
+      "Beide sind Hufe eines Pferdes",
+      "Er hat Schwimmhäute"
+     ],
+     "en": [
+      "One is a human foot, one a goat hoof",
+      "Both are horse hooves",
+      "He has webbed feet"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Anfang Dezember hört man nachts im Tal Glocken und Ketten, doch die Läufer schwören, sie seien es nicht.",
+   "en": "In early December you hear bells and chains in the valley at night, but the runners swear it isn't them."
+  },
+  "gruss": {
+   "de": "Rasseln und Glocken! Ich bin der Krampus. Keine Angst, heute stelle ich nur eine Frage.",
+   "en": "Rattle and bells! I am Krampus. Don't worry, today I only ask a question."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich hänge am Dach, wachse nach unten und tropfe, wenn die Sonne scheint. Was bin ich?",
+    "en": "I hang from the roof, grow downwards and drip when the sun shines. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Eiszapfen",
+     "Ein Vogelnest",
+     "Eine Dachrinne"
+    ],
+    "en": [
+     "An icicle",
+     "A bird's nest",
+     "A gutter"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Du bist gar nicht so frech, wie ich dachte.",
+    "en": "Correct! You are not as cheeky as I thought."
+   },
+   "falsch": {
+    "de": "Falsch! Denk an den Winter und versuch es später wieder.",
+    "en": "Wrong! Think of winter and try again later."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "frau-holle": {
+  "name": {
+   "de": "Frau Holle",
+   "en": "Frau Holle"
+  },
+  "hintergrund": {
+   "de": "Alte Frau im Märchen, die ihr Bett schüttelt, damit es schneit.",
+   "en": "Old woman in the fairy tale who shakes her bed to make it snow."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Frau Holle ist die alte Frau im Märchen der Brüder Grimm, die ihr Federbett ausschüttelt, damit es auf der Erde schneit.",
+    "origin_and_history": "Das Märchen erschien 1812 in der Sammlung der Brüder Grimm (KHM 24). In Hessen sagt man noch: 'Frau Holle macht ihr Bett', wenn es schneit. Jacob Grimm hielt Holda für eine uralte germanische Göttin, andere Forschende bestreiten das.",
+    "stories_and_traits": "Im Märchen fällt die fleißige Stieftochter in einen Brunnen und dient bei Frau Holle. Zum Dank kehrt sie mit Gold zurück, ihre faule Stiefschwester dagegen mit Pech. Frau Holle wird mit Spinnen und Weben verbunden und soll faule Spinnerinnen bestrafen.",
+    "today": "Das Märchen wurde oft verfilmt, in deutschen, tschechischen und japanischen Filmen.",
+    "think_about_it": "Warum belohnt Frau Holle gerade die Fleißige, und ist das immer gerecht?"
+   },
+   "en": {
+    "summary": "Frau Holle is the old woman in the Brothers Grimm fairy tale who shakes out her featherbed so that it snows on earth.",
+    "origin_and_history": "The tale appeared in 1812 in the Grimms' collection (KHM 24). In Hesse people still say 'Frau Holle is making her bed' when it snows. Jacob Grimm thought Holda was an ancient Germanic goddess, but other scholars dispute this.",
+    "stories_and_traits": "In the tale the hard-working stepdaughter falls down a well and serves Frau Holle. In reward she returns with gold, while her lazy stepsister returns with pitch. Frau Holle is linked with spinning and weaving and is said to punish lazy spinners.",
+    "today": "The tale has been filmed many times, in German, Czech and Japanese versions.",
+    "think_about_it": "Why does Frau Holle reward the hard worker, and is that always fair?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Frau_Holle"
+  ],
+  "korrekturen": "Entwurf ok; Göttinnen-Verbindung als umstritten gekennzeichnet. 'Schüttelt ihr Bett' ist belegt als Hessischer Spruch und im Märchen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was sagt man in Hessen, wenn es schneit?",
+     "en": "What do people say in Hesse when it snows?"
+    },
+    "antworten": {
+     "de": [
+      "Frau Holle macht ihr Bett",
+      "Der Winter kocht Milch",
+      "Der Himmel mahlt Mehl"
+     ],
+     "en": [
+      "Frau Holle is making her bed",
+      "Winter is boiling milk",
+      "The sky is grinding flour"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "In welchem Jahr erschien das Märchen bei den Brüdern Grimm?",
+     "en": "In which year did the tale appear in the Brothers Grimm collection?"
+    },
+    "antworten": {
+     "de": [
+      "1812",
+      "1712",
+      "1912"
+     ],
+     "en": [
+      "1812",
+      "1712",
+      "1912"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wenn die Flocken dicht fallen, sagen die Alten, oben am Berg werde gerade ein Bett ausgeschüttelt.",
+   "en": "When the flakes fall thickly, the old folk say a bed is being shaken out up the mountain."
+  },
+  "gruss": {
+   "de": "Komm näher, Kind. Zeig mir, ob du fleißig oder faul bist, ich sehe es dir an.",
+   "en": "Come closer, child. Show me whether you are diligent or lazy, I can tell."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ein Baum hat zwölf Äste, jeder Ast hat etwa vier Zweige und jeder Zweig sieben Blätter. Was ist der Baum?",
+    "en": "A tree has twelve branches, each branch about four twigs and each twig seven leaves. What is the tree?"
+   },
+   "antworten": {
+    "de": [
+     "Das Jahr",
+     "Ein Apfelbaum",
+     "Ein Wald"
+    ],
+    "en": [
+     "The year",
+     "An apple tree",
+     "A forest"
+    ]
+   },
+   "geloest": {
+    "de": "Klug! Zwölf Monate, vier Wochen, sieben Tage. Dafür gibt es Gold.",
+    "en": "Clever! Twelve months, four weeks, seven days. That earns gold."
+   },
+   "falsch": {
+    "de": "Nein, rechne noch einmal nach, das hilft beim Nachdenken.",
+    "en": "No, count again, that helps you think."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "apfel",
+   "bitte": {
+    "de": "Mein Apfelbaum ruft: Schüttle mich! Bring mir einen reifen Apfel zum Probieren.",
+    "en": "My apple tree calls: shake me! Bring me a ripe apple to taste."
+   },
+   "dank": {
+    "de": "Wie süß! Schnee und Äpfel, beides kommt von oben. Danke dir.",
+    "en": "How sweet! Snow and apples both come from above. Thank you."
+   }
+  },
+  "gespraech": null
+ },
+ "dragon-european": {
+  "name": {
+   "de": "Drache (europäisch)",
+   "en": "Dragon (European)"
+  },
+  "hintergrund": {
+   "de": "Geflügelter, feuerspeiender Drache, der in einer Höhle einen Schatz hütet.",
+   "en": "Winged, fire-breathing dragon guarding a treasure in a cave."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der europäische Drache ist ein großes, schuppiges, meist feuerspeiendes Wesen mit Flügeln. Er hütet oft einen Schatz in einer Höhle.",
+    "origin_and_history": "Er entstand im Mittelalter aus antiken griechisch-römischen Schlangen, Drachen aus der Bibel und örtlichen Sagen. Besonders beliebt waren Drachen im 11. bis 13. Jahrhundert. Das griechische Wort 'drakon' bedeutete zuerst eine große Schlange.",
+    "stories_and_traits": "Im Beowulf-Lied heißt der Drache 'draca' oder 'wyrm', er hat giftigen Atem, speit Feuer und bewacht Schätze. Beim heiligen Georg bedroht ein Drache eine Stadt, bis der Held ihn bezwingt. Oft ist der Drache gierig, und ein Held besiegt ihn; ein guter Drache gibt manchmal weisen Rat.",
+    "today": "In Fantasy sind Drachen oft klug und edel, etwa bei Tolkien. Dass Funde von Fossilien die Sagen angeregt haben, ist beliebt, aber nicht bewiesen.",
+    "think_about_it": "Was sagt es über Menschen, dass sie Gier gerade durch einen Schatzhüter darstellen?"
+   },
+   "en": {
+    "summary": "The European dragon is a large, scaly, usually fire-breathing creature with wings. It often guards a treasure in a cave.",
+    "origin_and_history": "It grew in the Middle Ages from ancient Greek and Roman serpents, dragons of the Bible and local tales. Dragons were especially popular in the 11th to 13th centuries. The Greek word 'drakon' first meant a large snake.",
+    "stories_and_traits": "In the poem Beowulf the dragon is called 'draca' or 'wyrm'; it has poisonous breath, spits fire and guards treasure. In the legend of Saint George a dragon threatens a town until the hero overcomes it. Often the dragon is greedy and a hero beats it; a good dragon may sometimes give wise advice.",
+    "today": "In fantasy dragons are often wise and noble, as in Tolkien. That fossil finds inspired the legends is a popular idea, but unproven.",
+    "think_about_it": "What does it say about people that they show greed as a treasure guard?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/European_dragon"
+  ],
+  "korrekturen": "Entwurf 'steht für das Böse, Gier, Chaos' vereinfacht: Gier ist belegt, in Fantasy auch edel. Beim Fossilien-Gedanken bleibt es unbelegt. Georg-Legende kindgerecht entschärft (keine Kinderopfer).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutete das griechische Wort 'drakon' zuerst?",
+     "en": "What did the Greek word 'drakon' first mean?"
+    },
+    "antworten": {
+     "de": [
+      "Eine große Schlange",
+      "Ein geflügeltes Pferd",
+      "Einen feuerspeienden Löwen"
+     ],
+     "en": [
+      "A large snake",
+      "A winged horse",
+      "A fire-breathing lion"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie wird der Drache im Beowulf-Lied genannt?",
+     "en": "What is the dragon called in the poem Beowulf?"
+    },
+    "antworten": {
+     "de": [
+      "'draca' oder 'wyrm'",
+      "'dragon' oder 'wyvern'",
+      "'lindwurm' oder 'basilisk'"
+     ],
+     "en": [
+      "'draca' or 'wyrm'",
+      "'dragon' or 'wyvern'",
+      "'lindworm' or 'basilisk'"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im höchsten Berg soll eine Höhle voller Gold liegen, doch wer hinaufgeht, kommt rußgeschwärzt zurück.",
+   "en": "A cave full of gold is said to lie in the highest mountain, but whoever climbs up returns blackened with soot."
+  },
+  "gruss": {
+   "de": "Wer wagt es, meinen Schatz zu stören? Bleib stehen und zeig, wie mutig du bist!",
+   "en": "Who dares disturb my treasure? Stand still and show how brave you are!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "troll": {
+  "name": {
+   "de": "Troll",
+   "en": "Troll"
+  },
+  "hintergrund": {
+   "de": "Starkes Bergwesen aus Skandinavien; im Sonnenlicht wird er zu Stein.",
+   "en": "Strong mountain being from Scandinavia; turns to stone in sunlight."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Trolle sind Wesen aus der nordischen Überlieferung. Sie leben in Bergen, Felsen und Höhlen.",
+    "origin_and_history": "In altnordischen Geschichten leben Trolle einzeln oder in kleinen Familien in Bergen und Höhlen und helfen Menschen selten. In späteren Erzählungen gelten sie als stark, aber langsam im Kopf und leben weit weg von den Menschen.",
+    "stories_and_traits": "Manche Trolle sind hässlich, andere sehen aus wie Menschen. Viele werden im Sonnenlicht zu Stein, und große Felsen erklärte man so.",
+    "today": "Trolle kommen in Fantasy, Spielen und Filmen wie 'Trolls' (2016) vor. Troll-Puppen sind seit den 1950er Jahren beliebt.",
+    "think_about_it": "Suche einen merkwürdigen Felsen oder Hügel in deiner Nähe und erfinde eine Geschichte dazu."
+   },
+   "en": {
+    "summary": "Trolls are beings from Nordic folklore. They live in mountains, rocks and caves.",
+    "origin_and_history": "In Old Norse stories trolls live alone or in small families in mountains and caves and rarely help people. In later tales they are strong but slow-witted and live far from people.",
+    "stories_and_traits": "Some trolls are ugly, while others look just like people. Many turn to stone in sunlight, which explained large rocks.",
+    "today": "Trolls appear in fantasy, games and films like 'Trolls' (2016). Troll dolls have been popular since the 1950s.",
+    "think_about_it": "Find a strange rock or hill near you and invent a story for it."
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Troll"
+  ],
+  "korrekturen": "Entwurf ok. 'Rock formations' belegt durch Erklärung großer Felsen. Das Wort 'komische Figuren' war nicht belegt, daher nur Fantasy/Film genannt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was passiert vielen Trollen im Sonnenlicht?",
+     "en": "What happens to many trolls in sunlight?"
+    },
+    "antworten": {
+     "de": [
+      "Sie werden zu Stein",
+      "Sie werden unsichtbar",
+      "Sie schlafen ein"
+     ],
+     "en": [
+      "They turn to stone",
+      "They become invisible",
+      "They fall asleep"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Seit wann sind Troll-Puppen beliebt?",
+     "en": "Since when have troll dolls been popular?"
+    },
+    "antworten": {
+     "de": [
+      "Seit den 1950er Jahren",
+      "Seit dem Mittelalter",
+      "Seit 2016"
+     ],
+     "en": [
+      "Since the 1950s",
+      "Since the Middle Ages",
+      "Since 2016"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Der große Felsen am Pass sah früher anders aus, sagen die Hirten, fast wie jemand mit breiten Schultern.",
+   "en": "The big rock at the pass used to look different, the shepherds say, almost like someone with broad shoulders."
+  },
+  "gruss": {
+   "de": "Hrmpf. Wer stapft da durch mein Gebirge? Rätsel her oder Honig her!",
+   "en": "Hrmpf. Who stomps through my mountains? A riddle or some honey, now!"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe keine Tür und kein Fenster, und doch kommt etwas Lebendiges heraus. Was bin ich?",
+    "en": "I have no door and no window, and yet something alive comes out. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Ei",
+     "Ein Felsen",
+     "Eine Höhle"
+    ],
+    "en": [
+     "An egg",
+     "A rock",
+     "A cave"
+    ]
+   },
+   "geloest": {
+    "de": "Hmm, schlau für so ein kleines Wesen. Geh nur weiter.",
+    "en": "Hmm, clever for such a small creature. Go on."
+   },
+   "falsch": {
+    "de": "Falsch! Sonne kommt, geh lieber schnell.",
+    "en": "Wrong! The sun is coming, you had better hurry."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "honig",
+   "bitte": {
+    "de": "Mein Bauch knurrt wie ein Berg. Hast du Honig für mich?",
+    "en": "My belly rumbles like a mountain. Do you have honey for me?"
+   },
+   "dank": {
+    "de": "Hmm, süß! Du bist gar nicht so schlimm, kleiner Mensch.",
+    "en": "Hmm, sweet! You are not so bad, little human."
+   }
+  },
+  "gespraech": null
+ },
+ "giant": {
+  "name": {
+   "de": "Riese",
+   "en": "Giant"
+  },
+  "hintergrund": {
+   "de": "Riesige Wesen, denen viele Sagen die Formung der Landschaft zuschreiben.",
+   "en": "Huge beings often credited with shaping the landscape."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Riesen sind sehr große, menschenähnliche Wesen, die in Sagen vieler Länder vorkommen.",
+    "origin_and_history": "Das englische Wort 'giant' stammt vom griechischen 'gigas' und den Giganten, Kindern von Gaia und Uranos. In der griechischen Sage kämpften sie gegen die Götter und wurden mit Hilfe von Herakles besiegt. Es hieß, manche von ihnen, wie Enceladus, lägen unter der Erde, und ihr Zucken verursache Erdbeben und Vulkanausbrüche.",
+    "stories_and_traits": "In der nordischen Sage heißen die Riesen Jötnar; viele sind Gegner der Götter, einige sogar nur menschengroß. Viele Sagen schreiben Riesen Landschaften zu, etwa den Giant's Causeway in Nordirland, der Fionn mac Cumhaill zugeschrieben wird. In den Niederlanden sollen Riesen Kanäle gegraben haben.",
+    "today": "Märchen wie 'Jack the Giant Killer' prägten das Bild vom dummen Riesen. Roald Dahl und Jonathan Swift schufen kluge, freundliche Riesen.",
+    "think_about_it": "Welche Landschaft in deiner Nähe könnte ein Riese gemacht haben, und wie?"
+   },
+   "en": {
+    "summary": "Giants are enormous human-like beings found in stories from many lands.",
+    "origin_and_history": "The English word 'giant' comes from Greek 'gigas' and the Gigantes, children of Gaia and Uranus. In Greek myth they fought the gods and were beaten with the help of Heracles. Some, like Enceladus, were said to lie under the earth, and their stirring caused earthquakes and volcanic eruptions.",
+    "stories_and_traits": "In Norse myth the giants are the jötnar; many oppose the gods, and some are only human-sized. Many legends credit giants with shaping the land, such as the Giant's Causeway in Northern Ireland, attributed to Fionn mac Cumhaill. In the Netherlands giants are said to have dug channels.",
+    "today": "Tales like 'Jack the Giant Killer' shaped the image of the dim giant. Roald Dahl and Jonathan Swift created clever, friendly giants.",
+    "think_about_it": "Which landscape near you could a giant have made, and how?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Giant"
+  ],
+  "korrekturen": "Entwurf: 'Enceladus unter dem Ätna' in der gelesenen Quelle nur als 'unter der Erde' belegt, daher so formuliert. Quelle worldhistory.org nicht gelesen, ersetzt durch Wikipedia.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wem wird der Giant's Causeway in Nordirland zugeschrieben?",
+     "en": "Who is the Giant's Causeway in Northern Ireland attributed to?"
+    },
+    "antworten": {
+     "de": [
+      "Dem Riesen Fionn mac Cumhaill",
+      "Dem Riesen Goliath",
+      "Der Cailleach"
+     ],
+     "en": [
+      "The giant Fionn mac Cumhaill",
+      "The giant Goliath",
+      "The Cailleach"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wer half den Göttern, die Giganten zu besiegen?",
+     "en": "Who helped the gods defeat the Gigantes?"
+    },
+    "antworten": {
+     "de": [
+      "Herakles",
+      "Odysseus",
+      "Perseus"
+     ],
+     "en": [
+      "Heracles",
+      "Odysseus",
+      "Perseus"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Die Hügel dort sehen aus wie Erde, die jemand aus seinem Schuh geschüttelt hat.",
+   "en": "Those hills look like earth someone shook out of a shoe."
+  },
+  "gruss": {
+   "de": "Huch, ein Wanderer! Bleib ruhig stehen, ich möchte dich nicht zertreten.",
+   "en": "Oh, a traveller! Stand still, I would not like to step on you."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe einen Fuß und einen Gipfel, aber ich kann nicht laufen. Was bin ich?",
+    "en": "I have a foot and a peak, but I cannot walk. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Berg",
+     "Ein Pilz",
+     "Ein Riese"
+    ],
+    "en": [
+     "A mountain",
+     "A mushroom",
+     "A giant"
+    ]
+   },
+   "geloest": {
+    "de": "Genau! Du denkst groß, das gefällt mir.",
+    "en": "Exactly! You think big, I like that."
+   },
+   "falsch": {
+    "de": "Nein, nein. Schau dich einmal um.",
+    "en": "No, no. Look around once."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "milch",
+   "bitte": {
+    "de": "Ich habe nur noch Eimer voll Milch, die für dich zu groß sind. Hast du eine Kanne Milch für mich?",
+    "en": "I only have buckets of milk and they are too big for me today. Do you have a jug of milk for me?"
+   },
+   "dank": {
+    "de": "Ah, frisch! Danke, kleiner Freund, ich vergesse dich nicht.",
+    "en": "Ah, fresh! Thank you, little friend, I won't forget you."
+   }
+  },
+  "gespraech": null
+ },
+ "griffin": {
+  "name": {
+   "de": "Greif",
+   "en": "Griffin"
+  },
+  "hintergrund": {
+   "de": "Löwe mit Adlerkopf und Flügeln, der Gold bewacht.",
+   "en": "Lion with eagle head and wings that guards gold."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Greif hat den Körper eines Löwen, den Kopf und die Flügel eines Adlers. Er gilt als Hüter von Gold.",
+    "origin_and_history": "Greifenartige Mischwesen gibt es in ägyptischer und mesopotamischer Kunst schon um 3000 v. Chr. Die Griechen übernahmen das Bild um 700 v. Chr. Griechische und römische Schreiber verbanden Greife mit Goldvorkommen in Zentralasien.",
+    "stories_and_traits": "Der Sage nach stahlen die einäugigen Arimaspen Gold, und die Greife jagten sie. Die Geschichten gehen auf den Reisenden Aristeas zurück. Die Forscherin Adrienne Mayor meint, Fossilien von Protoceratops hätten sie angeregt, andere Forschende lehnen das ab.",
+    "today": "In Wappen steht der Greif für Stärke, Mut und Führung, etwa für Genua oder Pommern. In Fantasy, etwa bei Harry Potter, und auf Firmenzeichen taucht er oft auf.",
+    "think_about_it": "Welche zwei Tiere würdest du für ein Wappen verbinden und warum?"
+   },
+   "en": {
+    "summary": "The griffin has the body of a lion and the head and wings of an eagle. It is seen as a guardian of gold.",
+    "origin_and_history": "Griffin-like hybrids appear in Egyptian and Mesopotamian art as early as 3000 BCE. The Greeks adopted the image around 700 BCE. Greek and Roman writers linked griffins with gold deposits in Central Asia.",
+    "stories_and_traits": "In the tale the one-eyed Arimaspians stole gold and the griffins chased them. The stories go back to the traveller Aristeas. The folklorist Adrienne Mayor suggests that Protoceratops fossils inspired them, but other scholars reject this.",
+    "today": "In heraldry the griffin stands for strength, courage and leadership, for example for Genoa or Pomerania. It often appears in fantasy, such as Harry Potter, and in company logos.",
+    "think_about_it": "Which two animals would you join for a coat of arms, and why?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Griffin"
+  ],
+  "korrekturen": "Entwurf ok. Protoceratops-These als umstritten belegt. Ergänzt: Arimaspen, Aristeas, Heraldik.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer stahl der Sage nach das Gold, das die Greife bewachten?",
+     "en": "Who, according to the tale, stole the gold the griffins guarded?"
+    },
+    "antworten": {
+     "de": [
+      "Die einäugigen Arimaspen",
+      "Die Argonauten",
+      "Die Zwerge"
+     ],
+     "en": [
+      "The one-eyed Arimaspians",
+      "The Argonauts",
+      "The dwarfs"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welche Fossilien sollen laut Adrienne Mayor den Greif angeregt haben?",
+     "en": "Which fossils, according to Adrienne Mayor, may have inspired the griffin?"
+    },
+    "antworten": {
+     "de": [
+      "Protoceratops",
+      "Tyrannosaurus",
+      "Mammut"
+     ],
+     "en": [
+      "Protoceratops",
+      "Tyrannosaurus",
+      "Mammoth"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf den hohen Gipfeln, heißt es, kreist ein Wächter mit Löwenkrallen über verborgenem Gold.",
+   "en": "On the high peaks, they say, a guardian with lion's claws circles above hidden gold."
+  },
+  "gruss": {
+   "de": "Kein Fremder rührt mein Gold an! Zeig, ob du seiner würdig bist.",
+   "en": "No stranger touches my gold! Show whether you are worthy of it."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "wyvern": {
+  "name": {
+   "de": "Wyvern",
+   "en": "Wyvern"
+  },
+  "hintergrund": {
+   "de": "Zweibeiniger, geflügelter Drache aus der Wappenkunde.",
+   "en": "Two-legged winged dragon of heraldry."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Wyvern ist ein Drache mit zwei Beinen, zwei Flügeln und meist spitzem Schwanz. Er stammt aus der englischen Wappenkunde.",
+    "origin_and_history": "Das Wort kommt vom mittelenglischen 'wyver' und geht auf das lateinische 'vipera', Viper, zurück. In der englischen, walisischen, schottischen, französischen und irischen Wappenkunde unterscheidet man seit dem 16. Jahrhundert Wyvern (zwei Beine) von Drachen (vier Beine).",
+    "stories_and_traits": "Ein Wyvern speit in der Wappenkunde und Sage selten Feuer. Er erscheint oft als Wappentier oder Helmzier, etwa im Wappen von Leicester. Auch das königliche Wappen Portugals hat zwei Wyvern als Schildhalter.",
+    "today": "In Fantasybüchern, Spielen wie 'Ark' oder 'Terraria' und als Maskottchen taucht der Wyvern oft auf. Auch Firmenzeichen nutzen ihn.",
+    "think_about_it": "Warum sind Wappentiere für Städte und Familien so wichtig gewesen?"
+   },
+   "en": {
+    "summary": "The wyvern is a dragon with two legs, two wings and usually a pointed tail. It comes from English heraldry.",
+    "origin_and_history": "The word comes from Middle English 'wyver' and goes back to Latin 'vipera', viper. In English, Welsh, Scottish, French and Irish heraldry since the 16th century, wyverns (two legs) are told apart from dragons (four legs).",
+    "stories_and_traits": "A wyvern rarely breathes fire in heraldry and legend. It often appears as a supporter or crest, for example in the arms of Leicester. The royal arms of Portugal also use two wyverns as supporters.",
+    "today": "Wyverns often appear in fantasy books, in games such as 'Ark' or 'Terraria', and as mascots. Company logos use them too.",
+    "think_about_it": "Why were heraldic animals so important for towns and families?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Wyvern"
+  ],
+  "korrekturen": "Entwurf ok; 'stands for strength' nicht belegt, daher weggelassen. Ergänzt: Herkunft von 'vipera', Unterschied zu Drachen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie viele Beine hat ein Wyvern?",
+     "en": "How many legs does a wyvern have?"
+    },
+    "antworten": {
+     "de": [
+      "Zwei",
+      "Vier",
+      "Sechs"
+     ],
+     "en": [
+      "Two",
+      "Four",
+      "Six"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Von welchem lateinischen Wort stammt 'Wyvern' ab?",
+     "en": "From which Latin word does 'wyvern' come?"
+    },
+    "antworten": {
+     "de": [
+      "Vipera (Viper)",
+      "Draco (Drache)",
+      "Aquila (Adler)"
+     ],
+     "en": [
+      "Vipera (viper)",
+      "Draco (dragon)",
+      "Aquila (eagle)"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Über der alten Burgruine kreist, sagt der Wächter, ein Wappentier mit nur zwei Beinen.",
+   "en": "Above the old castle ruin, the watchman says, a heraldic beast with only two legs circles."
+  },
+  "gruss": {
+   "de": "Zwei Beine, zwei Flügel, ein Stolz. Du stehst auf meinem Hang, Wanderer!",
+   "en": "Two legs, two wings, one pride. You stand on my slope, wanderer!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "hippogriff": {
+  "name": {
+   "de": "Hippogryph",
+   "en": "Hippogriff"
+  },
+  "hintergrund": {
+   "de": "Halb Adler, halb Pferd, erfunden von Ariosto im Jahr 1516.",
+   "en": "Half eagle, half horse, invented by Ariosto in 1516."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Hippogryph hat vorn den Körper eines Adlers und hinten den eines Pferdes. Der Dichter Ludovico Ariosto erfand ihn.",
+    "origin_and_history": "Ariosto beschrieb ihn 1516 in dem Epos 'Der rasende Roland'. Dort ist er das Kind einer Stute und eines Greifs, die eigentlich Feinde sind, was als unmöglich galt.",
+    "stories_and_traits": "Der Zauberer Atlantes besaß ihn zuerst, dann ritt ihn der Held Ruggiero, um Angelica zu retten. Der Held Astolfo lieh ihn aus und flog zum Mond, um den verlorenen Verstand Rolands zu suchen. Weil seine Eltern Feinde waren, steht er manchmal für die Liebe.",
+    "today": "Buckbeak in 'Harry Potter' ist ein berühmter Hippogryph. In Freizeitparks gibt es sogar eine Achterbahn, die nach ihm heißt.",
+    "think_about_it": "Wohin würdest du als Erstes fliegen?"
+   },
+   "en": {
+    "summary": "The hippogriff has the front of an eagle and the back of a horse. The poet Ludovico Ariosto invented it.",
+    "origin_and_history": "Ariosto described it in 1516 in the epic 'Orlando Furioso'. There it is the child of a mare and a griffin, who are natural enemies, which was thought impossible.",
+    "stories_and_traits": "The sorcerer Atlantes owned it first, then the hero Ruggiero rode it to rescue Angelica. The hero Astolfo borrowed it and flew to the Moon to find Orlando's lost wits. Because its parents were enemies, it sometimes stands for love.",
+    "today": "Buckbeak in 'Harry Potter' is a famous hippogriff. A theme park even has a roller coaster named after it.",
+    "think_about_it": "Where would you fly first?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Hippogriff"
+  ],
+  "korrekturen": "Entwurf 'Sprichwort, dass Greife und Pferde Feinde sind' war in der Quelle nicht belegt; belegt ist nur, dass Stute und Greif natürliche Feinde sind. 'Mond' stimmt (Astolfo).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer erfand den Hippogryphen?",
+     "en": "Who invented the hippogriff?"
+    },
+    "antworten": {
+     "de": [
+      "Ludovico Ariosto",
+      "Homer",
+      "Ovid"
+     ],
+     "en": [
+      "Ludovico Ariosto",
+      "Homer",
+      "Ovid"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wohin fliegt Astolfo auf dem Hippogryphen?",
+     "en": "Where does Astolfo fly on the hippogriff?"
+    },
+    "antworten": {
+     "de": [
+      "Zum Mond",
+      "Zum Olymp",
+      "Zum Nordpol"
+     ],
+     "en": [
+      "To the Moon",
+      "To Olympus",
+      "To the North Pole"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Manchmal sieht man hoch oben ein Tier mit Adlerkopf und Pferdehinterteil und glaubt es selbst nicht.",
+   "en": "Sometimes high above you see an animal with an eagle's head and a horse's rear, and you can't believe it."
+  },
+  "gruss": {
+   "de": "Ho! Ich bin ein bisschen Adler, ein bisschen Pferd. Rate mal, was ich noch gern habe: Rätsel!",
+   "en": "Ho! I am a bit eagle, a bit horse. Guess what else I like: riddles!"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe Flügel, aber ich fliege nicht. Ich drehe mich im Wind und mahle Korn. Was bin ich?",
+    "en": "I have wings, but I do not fly. I turn in the wind and grind grain. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Windmühle",
+     "Ein Segelboot",
+     "Ein Heißluftballon"
+    ],
+    "en": [
+     "A windmill",
+     "A sailing boat",
+     "A hot-air balloon"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Steig auf, ich fliege dich bis zur nächsten Wolke.",
+    "en": "Right! Climb on, I will fly you to the next cloud."
+   },
+   "falsch": {
+    "de": "Falsch! Dreh dich ruhig einmal um dich selbst und versuch es neu.",
+    "en": "Wrong! Turn around once and try again."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "zmey-gorynych": {
+  "name": {
+   "de": "Smej Gorynytsch",
+   "en": "Zmey Gorynych"
+  },
+  "hintergrund": {
+   "de": "Mehrköpfiger Drache der russischen Heldenlieder, den Dobrynja Nikititsch besiegt.",
+   "en": "Multi-headed dragon of Russian hero songs, beaten by Dobrynya Nikitich."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Smej Gorynytsch ist ein Drache aus russischen Märchen und Heldenliedern. 'Smej' bedeutet 'Schlange'.",
+    "origin_and_history": "Das Wort 'Smej' ist mit dem alten Wort für 'Drache' in vielen indoeuropäischen Sprachen verwandt. Der Drache hat oft mehrere Köpfe, meist drei bis zwölf, und die Version mit zwölf Köpfen ist am schwersten zu besiegen. In den ältesten Heldenliedern wird sein Aussehen kaum beschrieben, später kommen grüne oder rote Schuppen und eiserne Klauen dazu.",
+    "stories_and_traits": "Im Lied 'Dobrynja und der Smej' besiegt der Held (Bogatyr) Dobrynja Nikititsch den Drachen. In einer Fassung aus Karelien entführt eine Drachin eine Prinzessin aus Kiew. Der Smej ist oft mit Feuer und Wasser verbunden und wird mit Wetter-Erscheinungen in Verbindung gebracht.",
+    "today": "Ein sowjetischer Film von 1956, 'Ilja Muromez', zeigt ihn. Eine Gattung ausgestorbener Echsen wurde 'Gorynychus' nach ihm benannt.",
+    "think_about_it": "Warum haben Drachen in vielen Geschichten mehr als einen Kopf?"
+   },
+   "en": {
+    "summary": "Zmey Gorynych is a dragon of Russian folk tales and hero songs. 'Zmey' means 'serpent'.",
+    "origin_and_history": "The word 'zmey' is related to the old word for 'dragon' in many Indo-European languages. The dragon often has several heads, usually three to twelve, and the twelve-headed version is the hardest to beat. In the oldest hero songs its looks are barely described; later green or red scales and iron claws are added.",
+    "stories_and_traits": "In the song 'Dobrynya and the Zmey' the hero (bogatyr) Dobrynya Nikitich defeats the dragon. In a Karelian version a she-dragon carries off a princess from Kiev. The zmey is often tied to fire and water and linked with weather phenomena.",
+    "today": "A Soviet film from 1956, 'Ilya Muromets', shows it. A genus of extinct reptiles, 'Gorynychus', was named after it.",
+    "think_about_it": "Why do dragons in so many stories have more than one head?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Zmey_Gorynych"
+  ],
+  "korrekturen": "Entwurf: 'Steht für Steppenräuber' und 'Berg-Name' waren in der gelesenen Quelle nicht belegt und wurden weggelassen; belegt sind Wetterbezug und Verbindung zu Feuer und Wasser. Die gelesene Seite war 'Zmei (Russian folklore)'.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welche Version des Smej ist am schwersten zu besiegen?",
+     "en": "Which version of the zmey is hardest to beat?"
+    },
+    "antworten": {
+     "de": [
+      "Die mit zwölf Köpfen",
+      "Die mit drei Köpfen",
+      "Die mit einem Kopf"
+     ],
+     "en": [
+      "The twelve-headed one",
+      "The three-headed one",
+      "The one-headed one"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wohin entführt eine Drachin in einer karelischen Fassung die Prinzessin?",
+     "en": "In a Karelian version, where does a she-dragon take the princess from?"
+    },
+    "antworten": {
+     "de": [
+      "Aus Kiew",
+      "Aus Moskau",
+      "Aus Nowgorod"
+     ],
+     "en": [
+      "From Kiev",
+      "From Moscow",
+      "From Novgorod"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Auf den Gipfeln, sagen die Hirten, ziehen manchmal drei Köpfe gemeinsam durch die Wolken.",
+   "en": "On the peaks, the shepherds say, sometimes three heads travel together through the clouds."
+  },
+  "gruss": {
+   "de": "Drei Köpfe, drei Meinungen, aber nur ein Feuer! Wer stört meinen Gipfel?",
+   "en": "Three heads, three opinions, but only one fire! Who disturbs my peak?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ }
+}
