@@ -249,6 +249,10 @@ CATALOG: list[CatalogTool] = [
     CatalogTool("dla", "🪸 Fraktales Wachstum", "🪸", "simulationen", {
         "use": _cap(True, True),
     }),
+    # Cyberspace: sieben Hacking-Minispiele im isometrischen Neon-Netz.
+    CatalogTool("hacking", "🕶️ Cyberspace – Hacking-Spiele", "🕶️", "simulationen", {
+        "use": _cap(True, True),
+    }),
     # Stadtentwicklung: roemische, europaeische und amerikanische Staedte auf
     # Zufallsgelaende wachsen lassen, selbst planen und pruefen.
     CatalogTool("stadt", "🏘️ Stadtentwicklung", "🏘️", "simulationen", {

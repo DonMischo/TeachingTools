@@ -763,6 +763,20 @@ export const FEATURE_HELP: Record<string, FeatureHelp> = {
       { label: "📱 Mitmachen", text: "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet)." },
     ],
   },
+  hacking: {
+    title: "Cyberspace – Hacking-Spiele",
+    intro: "Sieben Minispiele nach Vorbildern aus Computerspielen, mit eigenen Regeln. Im Netz schweben Plattformen über Schichten aus Code; ein Klick auf eine Plattform startet das Spiel. Rechnet ganz im Browser, nichts davon ist echtes Hacking.",
+    sections: [
+      { label: "🧬 Breach-Protokoll", text: "Vorbild Cyberpunk 2077. Wähle Felder abwechselnd in der Zeile und in der Spalte. Steht eine Folge am Stück im Puffer, ist sie geknackt. Die Zeit läuft." },
+      { label: "🖥️ Terminal-Knacker", text: "Vorbild Fallout. Zwischen Datenmüll stehen Wörter, eines ist das Passwort. Die Zahl nach jedem Versuch sagt, an wie vielen Stellen das Wort stimmt. Drei Terminals, je vier Versuche." },
+      { label: "🕸️ Knoten-Übernahme", text: "Vorbild Deus Ex. Übernimm Nachbarknoten bis zum Kern. Der Alarm steigt, mit jedem Knoten schneller; Datenknoten senken ihn, feste Knoten dauern lang." },
+      { label: "🔧 Rohrleitung", text: "Vorbild BioShock. Klicke Rohrstücke, bis der Datenstrom von links oben nach rechts unten fließt. Weniger Klicks, mehr Punkte." },
+      { label: "🧊 Matrix-Lauf", text: "Vorbild Shadowrun. Du ziehst, dann ziehen die ICE-Wächter; ihr nächstes Feld ist markiert. Pfeiltasten oder WASD, Leertaste wartet. Drei Ebenen mit Daten zum Einsammeln." },
+      { label: "☎️ Der Anruf", text: "Angelehnt an Spiele, in denen man per Gespräch hackt (etwa d1al-ogue). Erst Hinweise sammeln, dann glaubwürdig sprechen. Am Ende steht, woran man einen Betrugsanruf erkennt – gut als Einstieg ins Thema Social Engineering." },
+      { label: "🔐 Zahlenschloss", text: "Vorbild Uplink. Vier Symbole raten; Treffer = richtiger Platz, Beinahe = kommt woanders vor. Acht Versuche." },
+      { label: "📱 Mitmachen", text: "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« geht es auch ohne Konto (befristet). Das Dashboard zeigt je Spiel den Bestwert." },
+    ],
+  },
   dla: {
     title: "Fraktales Wachstum",
     intro: "Diffusionsbegrenzte Aggregation (DLA): Ein Teilchen irrt zufällig umher, bis es den Haufen berührt, und bleibt dort hängen. Weil die Spitzen die ankommenden Teilchen zuerst abfangen, wachsen verzweigte Äste mit luftigem Innern — wie Korallen, Kupferbäumchen, Eisblumen oder Lichtenberg-Figuren. Rechnet ganz im Browser; Vorbild ist dlaf von Michael Fogleman (MIT).",

@@ -233,6 +233,11 @@ export const REGISTER: WerkzeugQuellen[] = [
     ],
   },
   {
+    slug: "hacking", name: "🕶️ Cyberspace – Hacking-Spiele",
+    eintraege: [],
+    literatur: ["Spielarten angelehnt an: Cyberpunk 2077 (Breach-Protokoll, CD Projekt RED), Fallout (Terminal-Hacken, Bethesda), Deus Ex (Netz-Hacken, Ion Storm), BioShock (Rohr-Hacken, Irrational Games), Shadowrun (Matrix), d1al-ogue, Uplink (Introversion Software). Es sind nur die Spielideen genannt; Regeln, Texte, Grafik und Code sind selbst geschrieben, nichts übernommen."],
+  },
+  {
     slug: "dla", name: "🪸 Fraktales Wachstum",
     eintraege: [
       { quelle: "dlaf (Diffusion-limited aggregation)", urheber: "Michael Fogleman", lizenz: "MIT", url: "https://github.com/fogleman/dlaf", verwendung: "Vorbild für Parameter (Abstand, Anziehung, Mindestschritt, Haftung) und den Sprung im leeren Raum; neu in TypeScript geschrieben, kein Code übernommen" },

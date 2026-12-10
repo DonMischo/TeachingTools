@@ -49,6 +49,7 @@ export const STANDARD_FAECHER: Record<string, string[]> = {
   diagramme: ["Informatik"],
   spielalgo: ["Informatik", "Mathematik"],
   pixel: ["Informatik", "Kunst"],
+  hacking: ["Informatik"],
   dla: ["Physik", "Chemie", "Mathematik", "Biologie", "Informatik"],
   schichten: ["Informatik"],
   pse: ["Chemie"],

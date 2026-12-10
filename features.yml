@@ -508,6 +508,19 @@ simulationen:
       - Fehlersuche mit 13 Fällen und Windows-Werkzeugen (ipconfig, ping, nslookup, tracert)
       - Als TaskCrawler-Werkzeug mit festem Reiter und Modell
       - "Sitzungs-Dashboard: Mission-Stufen (Fehlversuche, Hilfe, Sterne) und Fehlersuche als Aufgaben, Missionspunkte als Rangliste, Verlauf"
+  - id: hacking
+    name: Cyberspace – Hacking-Spiele
+    kann:
+      - Isometrisches Neon-Netz aus schwebenden Plattformen und Brücken über Schichten aus Code, pulsierende Datensäulen und leuchtende Wellen (Bloom); jede Plattform ist ein Spiel
+      - Breach-Protokoll (Vorbild Cyberpunk 2077) - Code-Matrix, abwechselnd Zeile und Spalte, Folgen im Puffer verketten, mit Zeitlimit
+      - Terminal-Knacker (Fallout) - Passwort unter Datenmüll erraten, drei Terminals mit 5, 6 und 7 Buchstaben
+      - Knoten-Übernahme (Deus Ex) - Netz Knoten für Knoten bis zum Kern erobern, steigender Alarm, feste Knoten und Datenknoten
+      - Rohrleitung (BioShock) - Rohrstücke drehen, bis der Datenstrom von der Quelle zum Ziel fließt
+      - Matrix-Lauf (Shadowrun) - rundenweise an ICE-Wächtern vorbei zum Host, drei Ebenen, jede per Suche als lösbar geprüft
+      - Der Anruf (angelehnt an d1al-ogue) - Social Engineering per Gespräch durchspielen; die Auswertung nennt die Warnzeichen
+      - Zahlenschloss (Uplink) - Code aus vier Symbolen mit Treffer und Beinahe knacken
+      - Als TaskCrawler-Werkzeug mit festem Spiel
+      - Sitzungs-Dashboard - Bestwert je Spiel, Summe als Rangliste, Verlauf
   - id: dla
     name: Fraktales Wachstum
     kann:

@@ -44,7 +44,7 @@ const OBJEKT_FUER_SIM: Record<string, Objekt> = {
   rechenregeln: "abakus", abacus: "abakus", binaerrechner: "grossrechner", bildformate: "grafiktablett",
   ki: "kikern", regeln: "computer", maus: "computer", tippen: "computer", uebung: "pult",
   sonnensystem: "teleskop", erdaufbau: "globus", wilson: "globus", kueste: "globus", wfc: "computer",
-  dla: "mikroskop", schichten: "computer", pse: "mikroskop", atommodelle: "mikroskop", strukturformeln: "tafel",
+  hacking: "computer", dla: "mikroskop", schichten: "computer", pse: "mikroskop", atommodelle: "mikroskop", strukturformeln: "tafel",
   stadt: "globus", erosion: "globus", vulkan: "globus",
   groessen: "waage", rechenzeichen: "tafel", prozent: "tresor", trigonometrie: "teleskop", stellenwert: "abakus",
   farbmodelle: "grafiktablett", markieren: "computer", pcbau: "computer", algo: "computer", stromkreis: "laborbank",

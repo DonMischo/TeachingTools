@@ -10,6 +10,7 @@
  */
 import { useAnwesenheit } from "@/hooks/useAnwesenheit";
 import Bestiarium from "@/components/bestiarium/Bestiarium";
+import Hacking from "@/components/hacking/Hacking";
 import { useEffect, useState, type ReactNode } from "react";
 import { useParams } from "next/navigation";
 import { api, type ToolSessionOut } from "@/lib/api";
@@ -130,6 +131,7 @@ const TOOLS: Record<string, { title: string; icon: string; node: React.ReactNode
   wilson: { title: "Wilson-Zyklus", icon: "🌋", node: <WilsonZyklus /> },
   regeln: { title: "Regel-Labor", icon: "🧬", node: <RegelLabor /> },
   wfc: { title: "Wellenfunktionskollaps", icon: "🧩", node: <Wellenkollaps /> },
+  hacking: { title: "Cyberspace – Hacking-Spiele", icon: "🕶️", node: <Hacking /> },
   dla: { title: "Fraktales Wachstum", icon: "🪸", node: <Wachstum /> },
   // Pixel-Studio speichert in der Bibliothek: Gäste über Code und Gast-Token
   pixel: { title: "Pixel-Studio", icon: "👾", node: null },

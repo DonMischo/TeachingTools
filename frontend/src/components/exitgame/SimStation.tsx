@@ -54,6 +54,7 @@ export const SIM_STATIONEN: Record<string, { name: string; icon: string; Kompone
   wilson: { name: "Wilson-Zyklus", icon: "🌋", Komponente: laden(() => import("@/components/wilson/WilsonZyklus")) },
   regeln: { name: "Regel-Labor", icon: "🧬", Komponente: laden(() => import("@/components/regeln/RegelLabor")) },
   wfc: { name: "Wellenfunktionskollaps", icon: "🧩", Komponente: laden(() => import("@/components/wfc/Wellenkollaps")) },
+  hacking: { name: "Cyberspace – Hacking-Spiele", icon: "🕶️", Komponente: laden(() => import("@/components/hacking/Hacking")) },
   dla: { name: "Fraktales Wachstum", icon: "🪸", Komponente: laden(() => import("@/components/dla/Wachstum")) },
   stadt: { name: "Stadtentwicklung", icon: "🏘️", Komponente: laden(() => import("@/components/stadt/Stadtentwicklung")) },
   erosion: { name: "Erosion", icon: "🌧️", Komponente: laden(() => import("@/components/erosion/Erosion")) },

@@ -1,0 +1,83 @@
+/* Cyberspace: dunkle Welt mit Neon und Bloom. Absichtlich unabhängig vom Theme (wie ein Bildschirm im Raum). */
+.hx-welt {
+  --hx: #19f0e6;
+  --hx-dim: color-mix(in srgb, var(--hx) 35%, transparent);
+  --hx-glut: color-mix(in srgb, var(--hx) 70%, transparent);
+  --hx-grund: #03090d;
+  --hx-flaeche: #071a21;
+  color: #d9fffb;
+  background:
+    radial-gradient(ellipse at 50% 20%, #0a2a33 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 100%, #06222a 0%, transparent 55%),
+    var(--hx-grund);
+  border: 1px solid #12424a;
+  border-radius: 18px;
+  box-shadow: 0 0 40px #0bd6cc22, inset 0 0 80px #000;
+  position: relative;
+  overflow: hidden;
+}
+.hx-welt * { box-sizing: border-box; }
+.hx-mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; letter-spacing: .06em; }
+.hx-glow { text-shadow: 0 0 6px var(--hx), 0 0 18px var(--hx-glut); color: var(--hx); }
+.hx-box { border: 1px solid var(--hx-dim); background: var(--hx-flaeche); border-radius: 10px; box-shadow: 0 0 14px color-mix(in srgb, var(--hx) 14%, transparent), inset 0 0 18px #000a; }
+
+/* Schalter */
+.hx-btn {
+  font: 700 .8rem ui-monospace, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--hx); background: color-mix(in srgb, var(--hx) 8%, #02080b);
+  border: 1px solid var(--hx-dim); border-radius: 8px; padding: .5rem .9rem; cursor: pointer;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--hx) 18%, transparent);
+  transition: box-shadow .15s, background .15s, transform .1s;
+}
+.hx-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--hx) 22%, #02080b); box-shadow: 0 0 18px var(--hx-glut); }
+.hx-btn:active:not(:disabled) { transform: translateY(1px); }
+.hx-btn:disabled { opacity: .35; cursor: not-allowed; }
+.hx-btn:focus-visible, .hx-knoten:focus-visible { outline: 2px solid var(--hx); outline-offset: 2px; }
+
+/* Raster-Felder (Breach, Rohre, Matrix-Lauf) */
+.hx-feld {
+  display: grid; place-items: center; font: 700 1.05rem ui-monospace, Consolas, monospace;
+  border: 1px solid var(--hx-dim); border-radius: 6px; background: #04141a; color: #cffffb;
+  transition: background .12s, box-shadow .12s, color .12s;
+}
+button.hx-feld { cursor: pointer; }
+button.hx-feld:hover:not(:disabled) { background: color-mix(in srgb, var(--hx) 24%, #04141a); box-shadow: 0 0 14px var(--hx-glut); color: #fff; }
+.hx-feld.an { background: color-mix(in srgb, var(--hx) 35%, #04141a); color: #fff; box-shadow: 0 0 16px var(--hx); }
+.hx-feld.weg { opacity: .3; }
+.hx-feld.rand { box-shadow: inset 0 0 0 2px var(--hx), 0 0 14px var(--hx-glut); }
+
+/* Zeitbalken */
+.hx-zeit { height: 6px; border-radius: 3px; background: #0a2a30; overflow: hidden; }
+.hx-zeit > i { display: block; height: 100%; background: var(--hx); box-shadow: 0 0 10px var(--hx); transition: width .2s linear; }
+.hx-zeit.gefahr > i { background: #ff3b5c; box-shadow: 0 0 10px #ff3b5c; }
+
+/* Scanlines über den Spielfenstern */
+.hx-scan::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0, 0, 0, .18) 2px 3px);
+  mix-blend-mode: multiply;
+}
+
+/* Das Netz */
+.hx-netz { width: 100%; height: auto; display: block; user-select: none; }
+.hx-netz text { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+.hx-knoten { cursor: pointer; outline: none; }
+.hx-knoten .hx-deck { transition: filter .2s, transform .2s; transform-box: fill-box; }
+.hx-knoten:hover .hx-deck, .hx-knoten:focus-visible .hx-deck { filter: brightness(1.55); }
+.hx-knoten:hover .hx-hub, .hx-knoten:focus-visible .hx-hub { transform: translateY(-5px); }
+.hx-hub { transition: transform .25s; }
+@keyframes hx-schweb { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.hx-schweb { animation: hx-schweb 6s ease-in-out infinite; }
+@keyframes hx-puls { 0%, 100% { transform: scaleY(var(--lo, .8)); } 50% { transform: scaleY(1); } }
+.hx-saeule { transform-box: fill-box; transform-origin: bottom; animation: hx-puls var(--dauer, 3s) ease-in-out infinite; animation-delay: var(--vz, 0s); }
+@keyframes hx-fliess { to { stroke-dashoffset: -240; } }
+.hx-welle { fill: none; stroke-linecap: round; stroke-dasharray: 180 60; animation: hx-fliess var(--dauer, 9s) linear infinite; }
+@keyframes hx-fluss { to { stroke-dashoffset: -28; } }
+.hx-paket { stroke-dasharray: 5 9; animation: hx-fluss 1.2s linear infinite; }
+@keyframes hx-blink { 0%, 100% { opacity: .9; } 50% { opacity: .35; } }
+.hx-blink { animation: hx-blink 2.4s ease-in-out infinite; }
+@keyframes hx-treffer { 0% { box-shadow: 0 0 0 0 var(--hx); } 100% { box-shadow: 0 0 0 14px transparent; } }
+.hx-treffer { animation: hx-treffer .5s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .hx-schweb, .hx-saeule, .hx-welle, .hx-paket, .hx-blink, .hx-treffer { animation: none; }
+}
