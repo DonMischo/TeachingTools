@@ -765,7 +765,7 @@ export const FEATURE_HELP: Record<string, FeatureHelp> = {
   },
   hacking: {
     title: "Cyberspace – Hacking-Spiele",
-    intro: "Sechzehn Minispiele in zwei Sektoren (Umschalter über dem Netz) nach Vorbildern aus Computerspielen, mit eigenen Regeln. Im Netz schweben Plattformen über Schichten aus Code; ein Klick auf eine Plattform startet das Spiel. Rechnet ganz im Browser, nichts davon ist echtes Hacking.",
+    intro: "Sechzehn Minispiele nach Vorbildern aus Computerspielen, mit eigenen Regeln. Du bist ein Daten-Käfer auf einem Mainboard: Pfeiltasten oder WASD (am Handy das Steuerkreuz) fahren über die Leiterbahnen, ein Klick auf einen Anschluss fährt dorthin, Enter startet das Spiel am Bauteil – und beim Anhalten steht, was das Bauteil im Rechner tut. Rechnet ganz im Browser, nichts davon ist echtes Hacking.",
     sections: [
       { label: "🧬 Breach-Protokoll", text: "Vorbild Cyberpunk 2077. Wähle Felder abwechselnd in der Zeile und in der Spalte. Steht eine Folge am Stück im Puffer, ist sie geknackt. Die Zeit läuft." },
       { label: "🖥️ Terminal-Knacker", text: "Vorbild Fallout. Zwischen Datenmüll stehen Wörter, eines ist das Passwort. Die Zahl nach jedem Versuch sagt, an wie vielen Stellen das Wort stimmt. Drei Terminals, je vier Versuche. Klammerpaare ( ) [ ] { } < > im Müll entfernen ein falsches Wort oder füllen die Versuche auf (abschaltbar)." },

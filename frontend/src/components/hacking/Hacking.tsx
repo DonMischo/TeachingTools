@@ -9,9 +9,9 @@
 import { useCallback, useState, type ComponentType, type ReactNode } from "react";
 import { SimKopf } from "@/components/SimKopf";
 import { useStandMelden } from "@/hooks/useSimStand";
-import { SEKTOREN, SPIELE, type Sektor, type SpielId } from "@/lib/hacking/spiele";
+import { SPIELE, type SpielId } from "@/lib/hacking/spiele";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
-import Netz from "./Netz";
+import Platine from "./Platine";
 import { Konsole, type SpielProps } from "./Konsole";
 import Breach from "./Breach";
 import Terminal from "./Terminal";
@@ -40,7 +40,7 @@ export default function Hacking({ action, vorgabe }: { action?: ReactNode; vorga
   const fest = wahl(vorgabe, "spiel", SPIELE.map(s => s.id));
   const [offen, setOffen] = useState<SpielId | null>(fest ?? null);
   const [runde, setRunde] = useState(0);
-  const [sektor, setSektor] = useState<Sektor>(1);
+  const [letzter, setLetzter] = useState<SpielId | null>(null);
   const spiel = SPIELE.find(s => s.id === offen);
   const { stand, melden } = useStandMelden("hacking", spiel ? `${spiel.icon} ${spiel.titel}` : "🌐 Im Netz");
   const ende = useCallback((punkte: number, text: string) => {
@@ -52,7 +52,7 @@ export default function Hacking({ action, vorgabe }: { action?: ReactNode; vorga
   return (
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">
       <SimKopf titel="🕶️ Cyberspace – Hacking-Spiele" action={action}>
-        Sechzehn Minispiele in zwei Sektoren nach Vorbildern aus Computerspielen – Codes verketten, Passwörter erraten, Netze erobern, Nadeln stoppen, Quickhacks zünden, Programme schreiben und sogar per Telefon »hacken«. Wähle eine Plattform im Netz.
+        Sechzehn Minispiele nach Vorbildern aus Computerspielen, verteilt über ein Mainboard: Du bist ein Daten-Käfer und fährst über die Leiterbahnen zu den Bauteilen – Prozessor, Arbeitsspeicher, Netzwerkkarte … – und hackst dort Codes, Passwörter, Netze, Nadeln, Quickhacks und Programme.
       </SimKopf>
 
       {spiel && Aktiv ? (
@@ -61,13 +61,8 @@ export default function Hacking({ action, vorgabe }: { action?: ReactNode; vorga
         </Konsole>
       ) : (
         <>
-          <div className="flex gap-2 flex-wrap" role="tablist" aria-label="Sektor des Netzes">
-            {SEKTOREN.map(k => (
-              <button key={k.id} role="tab" aria-selected={sektor === k.id} className={`btn-secondary ${sektor === k.id ? "font-bold ring-2 ring-primary" : ""}`} onClick={() => setSektor(k.id)}>{k.name}</button>
-            ))}
-          </div>
           <div className="hx-welt">
-            <Netz sektor={sektor} stand={stand} onOpen={id => { setOffen(id); setRunde(r => r + 1); }} />
+            <Platine stand={stand} start={letzter} onOpen={id => { setLetzter(id); setOffen(id); setRunde(r => r + 1); }} />
           </div>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 list-none p-0" aria-label="Alle Spiele">
             {SPIELE.map(s => {

@@ -7,7 +7,8 @@ import * as kn from "@/lib/hacking/knoten";
 import * as ice from "@/lib/hacking/ice";
 import * as mm from "@/lib/hacking/mastermind";
 import * as dlg from "@/lib/hacking/dialog";
-import { SPIELE, BRUECKEN, TOR } from "@/lib/hacking/spiele";
+import { SPIELE } from "@/lib/hacking/spiele";
+import * as pf from "@/lib/hacking/platine";
 
 describe("Breach", () => {
   it("die erzeugte Lösung ist ein erlaubter Zug und knackt alle Folgen", () => {
@@ -159,14 +160,41 @@ describe("Der Anruf", () => {
   });
 });
 
-describe("Netz", () => {
-  it("Brücken verbinden bekannte Plattformen entlang einer Gitterachse", () => {
-    const platz = new Map<string, { gx: number; gy: number }>([["tor", TOR], ...SPIELE.map(s => [s.id, s] as const)]);
-    for (const [a, b] of BRUECKEN) {
-      const p = platz.get(a)!, q = platz.get(b)!;
-      expect(p && q, `${a}-${b}`).toBeTruthy();
-      expect((p.gx === q.gx) !== (p.gy === q.gy), `${a}-${b}`).toBe(true);
+describe("Platine", () => {
+  const pl = pf.baue();
+  it("jedes Spiel hat genau einen Anschluss, und alle Anschlüsse sind vom Start erreichbar", () => {
+    for (const sp of SPIELE) {
+      expect(pl.knoten.get(sp.id)?.spiel, sp.id).toBe(sp.id);
+      expect(pf.weg(pl, pf.START, sp.id).length, sp.id).toBeGreaterThan(0);
     }
+    expect(Object.keys(pf.PADS).sort()).toEqual(SPIELE.map(s => s.id).sort());
+  });
+  it("Leiterbahnen laufen nur waagerecht oder senkrecht, nie schräg", () => {
+    for (const k of pl.kanten) {
+      const p = pl.knoten.get(k.a)!, q = pl.knoten.get(k.b)!;
+      expect((p.x === q.x) !== (p.y === q.y), k.id).toBe(true);
+      expect(k.laenge).toBeGreaterThan(40);
+    }
+  });
+  it("Anschlüsse liegen auf der Platine und kein Ort ist doppelt belegt", () => {
+    const orte = new Set<string>();
+    for (const k of pl.knoten.values()) {
+      expect(k.x).toBeGreaterThan(0); expect(k.x).toBeLessThan(pf.BREITE);
+      expect(k.y).toBeGreaterThan(0); expect(k.y).toBeLessThan(pf.HOEHE);
+      const o = `${k.x},${k.y}`; expect(orte.has(o), o).toBe(false); orte.add(o);
+    }
+  });
+  it("Wegsuche: Weg ist zusammenhängend, nachbarIn und Kamera verhalten sich", () => {
+    const w = pf.weg(pl, pf.START, "datenstrom");
+    let akt = pf.START;
+    for (const n of w) { expect(pl.nachbarn.get(akt)).toContain(n); akt = n; }
+    expect(akt).toBe("datenstrom");
+    expect(pf.nachbarIn(pl, pf.START, "links")).toBeTruthy();
+    const kam = pf.kamera({ x: 0, y: 0 }, 880, 600);
+    expect(kam.x).toBe(-120); expect(kam.y).toBe(-120);
+  });
+  it("jedes Bauteil hat Name und Erklärung", () => {
+    for (const p of Object.values(pf.PADS)) { expect(pf.BAUTEILE[p.bauteil].name.length).toBeGreaterThan(3); expect(pf.BAUTEILE[p.bauteil].info.length).toBeGreaterThan(40); }
   });
 });
 

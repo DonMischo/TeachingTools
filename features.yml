@@ -511,7 +511,7 @@ simulationen:
   - id: hacking
     name: Cyberspace – Hacking-Spiele
     kann:
-      - Isometrisches Neon-Netz aus schwebenden Plattformen und Brücken über Schichten aus Code, pulsierende Datensäulen und leuchtende Wellen (Bloom); jede Plattform ist ein Spiel
+      - Mainboard von oben: ein Daten-Käfer fährt über rechtwinklige Leiterbahnen (mit laufenden Energieschüben) zu Bauteilen (CPU, RAM, Chipsatz, Netzwerk, Audio, BIOS, TPM, M.2, PCIe, Spannungsregler, Kühler); die Kamera folgt dicht über dem Board, darunter pulsieren Datentürme und Wellen. Pfeiltasten/WASD, Klick fährt hin, Enter startet; beim Anhalten erklärt eine Zeile, was das Bauteil tut
       - Breach-Protokoll (Vorbild Cyberpunk 2077) - Code-Matrix, abwechselnd Zeile und Spalte, Folgen im Puffer verketten, mit Zeitlimit
       - Terminal-Knacker (Fallout) - Passwort unter Datenmüll erraten, drei Terminals mit 5, 6 und 7 Buchstaben, wahlweise mit Klammer-Tricks (Klammerpaare entfernen ein falsches Wort oder füllen die Versuche auf)
       - Knoten-Übernahme (Deus Ex) - Netz Knoten für Knoten bis zum Kern erobern, steigender Alarm, feste Knoten und Datenknoten; Variante Mankind Divided mit Dunkelheit (nur Nachbarn sichtbar) und unsichtbaren Firewalls
@@ -519,7 +519,7 @@ simulationen:
       - Matrix-Lauf (Shadowrun) - rundenweise an ICE-Wächtern vorbei zum Host, sechs Ebenen, jede per Suche als lösbar geprüft
       - Der Anruf - Social Engineering per Gespräch durchspielen; Infos aus der Vorbereitung öffnen Antworten, der Verlauf springt ans Ende, die Auswertung nennt die Warnzeichen
       - Segment-Hack (Vorbild D1ALogue) - Nachbarn tauschen, drei gleiche (Farbe und Stufe) verschmelzen zur nächsten Stufe, vier laden die Farbe auf, drei Ladungen färben ein Segment um; Viren breiten sich aus, Bomben sprengen Nachbarn, blockierte und verschmolzene Felder; Akku begrenzt die Züge; acht Ebenen mit wechselnden Zielen (Punkte, Stufen, Aufladen, Viren löschen, Bomben entschärfen)
-      - Sektor 2 (Umschalter über dem Netz) mit acht weiteren Spielen
+      - Weitere acht Spiele auf demselben Mainboard
       - Nadel-Hack (BioShock 2) - pendelnde Nadel in der grünen Zone stoppen, blauer Kern gibt Bonus, rote Zonen lösen Alarm aus, fünf Runden
       - Code-Abgleich (Mass Effect 2) - aus ähnlichen Datenblöcken den passenden zum Zielcode finden, drei Runden gegen die Zeit
       - Datenstrom (Mass Effect 1) - zugweise über Spuren voller Pakete, jedes Feld per Suche als lösbar geprüft

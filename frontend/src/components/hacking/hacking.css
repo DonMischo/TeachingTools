@@ -81,3 +81,18 @@ button.hx-feld:hover:not(:disabled) { background: color-mix(in srgb, var(--hx) 2
 @media (prefers-reduced-motion: reduce) {
   .hx-schweb, .hx-saeule, .hx-welle, .hx-paket, .hx-blink, .hx-treffer { animation: none; }
 }
+
+/* Platine (Mainboard von oben) */
+.hx-platine { border-radius: 14px; overflow: hidden; background: #02090c; border: 1px solid #12424a; }
+.hx-platine svg.hx-netz { aspect-ratio: 880 / 600; height: auto; }
+.hx-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 52%, #000c 100%); }
+.hx-mini { position: absolute; right: 10px; bottom: 10px; width: 132px; height: auto; opacity: .85; pointer-events: none; border-radius: 6px; background: #02080bcc; }
+@keyframes hx-burst { to { stroke-dashoffset: -150; } }
+.hx-burst { stroke-dasharray: 16 134; stroke-linecap: round; animation: hx-burst var(--dauer, 2.4s) linear infinite; }
+@keyframes hx-dreh { to { transform: rotate(360deg); } }
+.hx-rotor { transform-box: fill-box; transform-origin: center; animation: hx-dreh var(--dauer, 3s) linear infinite; }
+@keyframes hx-wuseln { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2.5px); } }
+.hx-bein { animation: hx-wuseln .24s ease-in-out infinite; }
+@keyframes hx-turm { 0%, 100% { opacity: var(--lo, .5); } 50% { opacity: 1; } }
+.hx-turm { animation: hx-turm var(--dauer, 3s) ease-in-out infinite; animation-delay: var(--vz, 0s); }
+@media (prefers-reduced-motion: reduce) { .hx-burst, .hx-rotor, .hx-bein, .hx-turm { animation: none; } }
