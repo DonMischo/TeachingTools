@@ -17,7 +17,10 @@ export const MAX_STUFE = 5;
 export const LADUNG_FUER_UMFAERBEN = 3;
 
 export type Art = "seg" | "block" | "fused" | "leer";
-export type Zelle = { art: Art; farbe: number; stufe: number; virus: number; bombe: number };
+/** `id` bleibt beim Tauschen und Fallen am Segment haften (für die Bewegung auf dem Bildschirm). */
+export type Zelle = { art: Art; farbe: number; stufe: number; virus: number; bombe: number; id?: number };
+let zaehler = 0;
+export const neueId = (): number => ++zaehler;
 
 export type Ziel =
   | { art: "punkte"; wert: number }
@@ -66,7 +69,7 @@ export type Brett = {
   meldung: string;
 };
 
-const leer = (): Zelle => ({ art: "seg", farbe: 0, stufe: 1, virus: 0, bombe: 0 });
+const leer = (): Zelle => ({ art: "seg", farbe: 0, stufe: 1, virus: 0, bombe: 0, id: neueId() });
 const hohl = (): Zelle => ({ art: "leer", farbe: 0, stufe: 1, virus: 0, bombe: 0 });
 /** Nachbarn im Rad: im Ring rundherum (x wickelt um), nach innen und außen (y). */
 const nachbarn4 = (i: number, w: number, h: number): number[] => {
@@ -118,7 +121,7 @@ export function treffer(z: Zelle[], w: number, h: number): { zellen: number[]; r
 }
 
 function neuesSegment(e: Ebene, r: Zufall): Zelle {
-  return { art: "seg", farbe: ganz(r, e.farben), stufe: 1, virus: 0, bombe: r() < e.bombenChance ? e.bombenTakt : 0 };
+  return { art: "seg", farbe: ganz(r, e.farben), stufe: 1, virus: 0, bombe: r() < e.bombenChance ? e.bombenTakt : 0, id: neueId() };
 }
 
 /** Segmente fallen nach innen zum Kern, bis sie auf ein Segment oder einen Block treffen. */
@@ -162,7 +165,7 @@ function loese(b: Brett, r: Zufall, bevorzugt: number[] = []): Brett {
       else if (g.reihe >= 4) geladen++;
       const ziel = bevorzugt.find(i => g.zellen.includes(i)) ?? g.zellen[0];
       const weg = g.zellen.filter(i => i !== ziel);
-      z[ziel] = { art: "seg", farbe, stufe: Math.min(MAX_STUFE, hoechste + 1), virus: 0, bombe: 0 };
+      z[ziel] = { art: "seg", farbe, stufe: Math.min(MAX_STUFE, hoechste + 1), virus: 0, bombe: 0, id: neueId() };
       for (const i of weg) z[i] = hohl();
     }
     senke(z, w, h);

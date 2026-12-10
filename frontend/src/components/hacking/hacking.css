@@ -96,3 +96,20 @@ button.hx-feld:hover:not(:disabled) { background: color-mix(in srgb, var(--hx) 2
 @keyframes hx-turm { 0%, 100% { opacity: var(--lo, .5); } 50% { opacity: 1; } }
 .hx-turm { animation: hx-turm var(--dauer, 3s) ease-in-out infinite; animation-delay: var(--vz, 0s); }
 @media (prefers-reduced-motion: reduce) { .hx-burst, .hx-rotor, .hx-bein, .hx-turm { animation: none; } }
+
+/* Segment-Hack: Rad, Zugspur, Verschmelzen */
+@keyframes hx-geist { to { transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(.15); opacity: 0; } }
+.hx-geist { animation: hx-geist .42s ease-in forwards; transform-box: fill-box; transform-origin: center; pointer-events: none; }
+@keyframes hx-steig { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-34px); opacity: 0; } }
+.hx-steig { animation: hx-steig 1s ease-out forwards; pointer-events: none; font-weight: 900; }
+@keyframes hx-lauf { to { stroke-dashoffset: -20; } }
+.hx-sel { stroke-dasharray: 6 4; animation: hx-lauf .5s linear infinite; }
+@keyframes hx-virus { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.hx-virus { animation: hx-virus .7s ease-in-out infinite; }
+@keyframes hx-flackern { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+.hx-bombe { animation: hx-flackern .6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes hx-radar { to { transform: rotate(360deg); } }
+.hx-radar { animation: hx-radar 7s linear infinite; transform-origin: 210px 210px; pointer-events: none; }
+@keyframes hx-ring { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.5); } }
+.hx-ring { animation: hx-ring .5s ease-out forwards; transform-box: fill-box; transform-origin: center; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .hx-geist, .hx-steig, .hx-sel, .hx-virus, .hx-bombe, .hx-radar, .hx-ring { animation: none; } .hx-geist, .hx-ring, .hx-steig { display: none; } }
