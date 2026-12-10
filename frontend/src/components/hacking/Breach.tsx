@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { erlaubt, erzeuge, geknackt, punkteFuer, type Feld } from "@/lib/hacking/breach";
+import { bestmoeglich, erlaubt, erzeuge, geknackt, punkteFuer, type Feld } from "@/lib/hacking/breach";
 import { neuerSeed, zufall } from "@/lib/hacking/zufall";
 import { Ergebnis, useEnde, type SpielProps } from "./Konsole";
 
-const ZEIT = 45;
+const ZEIT = 60;
 
 /** Wie viele Codes einer Folge stehen schon am Ende des Puffers? */
 function stand(puffer: string[], codes: string[]): number {
@@ -33,11 +33,13 @@ export default function Breach({ onEnde, onNochmal, onZurueck }: SpielProps) {
   const abschlussRef = useRef(abschluss);
   abschlussRef.current = abschluss;
 
+  const gestartet = pfad.length > 0;
   useEffect(() => {
-    if (erg) return;
+    // Die Zeit läuft erst ab dem ersten gewählten Feld, damit man in Ruhe planen kann
+    if (erg || !gestartet) return;
     const t = setInterval(() => setRest(r => Math.max(0, r - 0.25)), 250);
     return () => clearInterval(t);
-  }, [erg]);
+  }, [erg, gestartet]);
   useEffect(() => {
     if (erg) return;
     if (rest <= 0) abschlussRef.current("Zeit abgelaufen");
@@ -46,6 +48,7 @@ export default function Breach({ onEnde, onNochmal, onZurueck }: SpielProps) {
   }, [rest, pfad.length, alle, erg, runde.puffer]);
 
   const waehle = (f: Feld) => { if (!erg && erlaubt(pfad, f, runde.n)) setPfad(p => [...p, f]); };
+  const beste = useMemo(() => bestmoeglich(runde.matrix, runde.folgen, runde.puffer), [runde]);
   const naechsteZeile = pfad.length % 2 === 1 ? "x" : "y";
   const letzt = pfad[pfad.length - 1];
 
@@ -87,10 +90,26 @@ export default function Breach({ onEnde, onNochmal, onZurueck }: SpielProps) {
               );
             })}
           </div>
-          {!erg && <button className="hx-btn self-start" onClick={() => abschluss("Abgeschickt")} disabled={pfad.length === 0}>Puffer abschicken</button>}
+          {!erg && (
+            <div className="flex gap-2 flex-wrap">
+              <button className="hx-btn" onClick={() => setPfad(p => p.slice(0, -1))} disabled={pfad.length === 0}>↶ Zug zurück</button>
+              <button className="hx-btn" onClick={() => setPfad([])} disabled={pfad.length === 0}>Neu anfangen</button>
+              <button className="hx-btn" onClick={() => abschluss("Abgeschickt")} disabled={pfad.length === 0}>Puffer abschicken</button>
+            </div>
+          )}
+          {!erg && !gestartet && <p className="hx-mono text-xs opacity-70">Die Zeit startet mit deinem ersten Feld. Alle drei Folgen lassen sich in einem Puffer unterbringen – die Folgen überlappen.</p>}
         </div>
       </div>
-      {erg && <Ergebnis erg={erg} onNochmal={onNochmal} onZurueck={onZurueck} />}
+      {erg && (
+        <Ergebnis erg={erg} onNochmal={onNochmal} onZurueck={onZurueck} extra={
+          <div className="hx-mono text-xs flex flex-col gap-1">
+            <span>MAXIMAL MÖGLICH: {beste.punkte} Punkte (alle drei Folgen)</span>
+            {punkteFuer(puffer, runde.folgen) < beste.punkte && (
+              <span>EINE LÖSUNG: {beste.pfad.map(f => `${runde.matrix[f.y][f.x]} (S${f.x + 1}/Z${f.y + 1})`).join(" → ")}</span>
+            )}
+          </div>
+        } />
+      )}
     </div>
   );
 }

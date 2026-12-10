@@ -144,7 +144,7 @@ export default function Netz({ stand, onOpen }: { stand: SimStand; onOpen: (id: 
   const u = (q: [number, number]): [number, number] => [q[0], q[1] + DICKE];
 
   return (
-    <svg className="hx-netz" viewBox={`0 0 ${BREITE} ${HOEHE}`} role="group" aria-label="Das Netz: sieben schwebende Plattformen, jede ein Hacking-Spiel">
+    <svg className="hx-netz" viewBox={`0 0 ${BREITE} ${HOEHE}`} role="group" aria-label="Das Netz: acht schwebende Plattformen, jede ein Hacking-Spiel">
       <defs>
         <filter id="hx-bloom" x="-30%" y="-30%" width="160%" height="160%">
           <feGaussianBlur stdDeviation="3.5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>

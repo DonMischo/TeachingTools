@@ -249,7 +249,7 @@ CATALOG: list[CatalogTool] = [
     CatalogTool("dla", "🪸 Fraktales Wachstum", "🪸", "simulationen", {
         "use": _cap(True, True),
     }),
-    # Cyberspace: sieben Hacking-Minispiele im isometrischen Neon-Netz.
+    # Cyberspace: acht Hacking-Minispiele im isometrischen Neon-Netz.
     CatalogTool("hacking", "🕶️ Cyberspace – Hacking-Spiele", "🕶️", "simulationen", {
         "use": _cap(True, True),
     }),

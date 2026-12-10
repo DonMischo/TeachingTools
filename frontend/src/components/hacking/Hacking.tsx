@@ -1,10 +1,10 @@
 "use client";
 /**
- * Cyberspace – Hacking-Spiele: sieben Minispiele nach Vorbildern aus Computerspielen
- * (Cyberpunk 2077, Fallout, Deus Ex, BioShock, Shadowrun, d1al-ogue, Uplink), eigene Regeln,
+ * Cyberspace – Hacking-Spiele: acht Minispiele nach Vorbildern aus Computerspielen
+ * (Cyberpunk 2077, Fallout, Deus Ex, BioShock, Shadowrun, D1ALogue, Uplink, Social Engineering), eigene Regeln,
  * erreichbar über ein isometrisches Neon-Netz aus schwebenden Plattformen und Brücken.
  *
- * `vorgabe` (TaskCrawler-Station): { spiel: "breach" | "terminal" | "knoten" | "rohre" | "ice" | "anruf" | "schloss" }
+ * `vorgabe` (TaskCrawler-Station): { spiel: "breach" | "terminal" | "knoten" | "rohre" | "ice" | "anruf" | "schloss" | "segmente" }
  */
 import { useCallback, useState, type ComponentType, type ReactNode } from "react";
 import { SimKopf } from "@/components/SimKopf";
@@ -20,10 +20,11 @@ import Rohre from "./Rohre";
 import IceLauf from "./IceLauf";
 import Anruf from "./Anruf";
 import Schloss from "./Schloss";
+import Segmente from "./Segmente";
 import "./hacking.css";
 
 const SPIEL: Record<SpielId, ComponentType<SpielProps>> = {
-  breach: Breach, terminal: Terminal, knoten: Knoten, rohre: Rohre, ice: IceLauf, anruf: Anruf, schloss: Schloss,
+  breach: Breach, terminal: Terminal, knoten: Knoten, rohre: Rohre, ice: IceLauf, anruf: Anruf, schloss: Schloss, segmente: Segmente,
 };
 
 export default function Hacking({ action, vorgabe }: { action?: ReactNode; vorgabe?: Vorgabe }) {
@@ -41,7 +42,7 @@ export default function Hacking({ action, vorgabe }: { action?: ReactNode; vorga
   return (
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">
       <SimKopf titel="🕶️ Cyberspace – Hacking-Spiele" action={action}>
-        Sieben Minispiele nach Vorbildern aus Computerspielen – Codes verketten, Passwörter erraten, Netze erobern, Wächtern ausweichen und sogar per Telefon »hacken«. Wähle eine Plattform im Netz.
+        Acht Minispiele nach Vorbildern aus Computerspielen – Codes verketten, Passwörter erraten, Netze erobern, Wächtern ausweichen, Viren stoppen und sogar per Telefon »hacken«. Wähle eine Plattform im Netz.
       </SimKopf>
 
       {spiel && Aktiv ? (

@@ -31,15 +31,30 @@ export function erzeuge(r: Zufall, laenge: 5 | 6 | 7, anzahl = 9, versuche = 4):
 const MUELL = "!@#$%^&*()_+-=[]{};:'\",.<>/?|\\~`";
 
 /** Das Terminal-Fenster: Zeilen aus Datenmüll, in die die Wörter eingestreut sind. */
-export type Stueck = { text: string; wort?: string };
-export function zeilen(r: Zufall, woerter: string[], zeilenAnzahl = 14, breite = 24): Stueck[][] {
+/** Klammerpaare im Datenmüll: Anklicken entfernt ein falsches Wort oder füllt die Versuche auf (wie bei Fallout 3/4). */
+export type Stueck = { text: string; wort?: string; klammer?: { id: number; art: "dud" | "reset" } };
+export function zeilen(r: Zufall, woerter: string[], zeilenAnzahl = 14, breite = 24, klammern = 0): Stueck[][] {
   const platz = Array.from({ length: zeilenAnzahl }, () => [] as Stueck[]);
   const zeilenFuerWort = mische(r, Array.from({ length: zeilenAnzahl }, (_, i) => i)).slice(0, woerter.length);
   const proZeile = new Map<number, string>();
   zeilenFuerWort.forEach((z, i) => proZeile.set(z, woerter[i]));
   const muell = (n: number) => Array.from({ length: n }, () => MUELL[ganz(r, MUELL.length)]).join("");
+  const paare = [["(", ")"], ["[", "]"], ["{", "}"], ["<", ">"]];
+  const klammerZeilen = new Set(mische(r, Array.from({ length: zeilenAnzahl }, (_, i) => i).filter(i => !proZeile.has(i))).slice(0, klammern));
+  let klammerId = 0;
   for (let z = 0; z < zeilenAnzahl; z++) {
     const w = proZeile.get(z);
+    if (!w && klammerZeilen.has(z)) {
+      const [o, c] = paare[ganz(r, paare.length)];
+      const innen = 2 + ganz(r, 4);
+      const vor = ganz(r, breite - innen - 2 + 1);
+      if (vor) platz[z].push({ text: muell(vor) });
+      // Etwa jedes zweite Paar entfernt ein falsches Wort, die anderen füllen die Versuche auf
+      platz[z].push({ text: o + muell(innen).replace(/[()[\]{}<>]/g, "*") + c, klammer: { id: klammerId++, art: r() < 0.5 ? "dud" : "reset" } });
+      const nach = breite - innen - 2 - vor;
+      if (nach > 0) platz[z].push({ text: muell(nach) });
+      continue;
+    }
     if (!w) { platz[z].push({ text: muell(breite) }); continue; }
     const vor = ganz(r, breite - w.length + 1);
     if (vor) platz[z].push({ text: muell(vor) });

@@ -137,7 +137,7 @@ const ALL_CARDS: Werkzeug[] = [
     href: "/simulationen/hacking",
     icon: "🕶️",
     title: "Cyberspace – Hacking-Spiele",
-    description: "Sieben Hacking-Minispiele nach Vorbildern aus Computerspielen (Cyberpunk 2077, Fallout, Deus Ex, BioShock, Shadowrun, d1al-ogue, Uplink) in einem isometrischen Neon-Netz aus schwebenden Plattformen: Codes verketten, Passwörter erraten, Netze erobern, Wächtern ausweichen und per Telefon überlistet werden.",
+    description: "Acht Hacking-Minispiele nach Vorbildern aus Computerspielen (Cyberpunk 2077, Fallout, Deus Ex, BioShock, Shadowrun, D1ALogue, Uplink) in einem isometrischen Neon-Netz aus schwebenden Plattformen: Codes verketten, Passwörter erraten, Netze erobern, Wächtern ausweichen, Viren stoppen und per Telefon überlistet werden.",
     color: "#19f0e6",
   },
   {

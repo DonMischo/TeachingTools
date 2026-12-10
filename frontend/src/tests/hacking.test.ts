@@ -20,6 +20,14 @@ describe("Breach", () => {
       for (const f of r.folgen) expect(breach.geknackt(puffer, f.codes)).toBe(true);
     }
   });
+  it("alle drei Folgen sind zusammen lösbar – die Suche bestätigt das Maximum", () => {
+    for (let seed = 1; seed <= 25; seed++) {
+      const r = breach.erzeuge(zufall(seed * 13));
+      const alle = r.folgen.reduce((s, f) => s + f.punkte, 0);
+      expect(r.folgen).toHaveLength(3);
+      expect(breach.bestmoeglich(r.matrix, r.folgen, r.puffer).punkte).toBe(alle);
+    }
+  });
   it("Regeln: erster Zug Zeile 0, dann abwechselnd Spalte und Zeile, kein Feld doppelt", () => {
     expect(breach.erlaubt([], { x: 2, y: 1 }, 5)).toBe(false);
     expect(breach.erlaubt([], { x: 2, y: 0 }, 5)).toBe(true);
@@ -159,5 +167,45 @@ describe("Netz", () => {
       expect(p && q, `${a}-${b}`).toBeTruthy();
       expect((p.gx === q.gx) !== (p.gy === q.gy), `${a}-${b}`).toBe(true);
     }
+  });
+});
+
+describe("Terminal: Klammer-Tricks", () => {
+  it("setzt die gewünschte Zahl Klammerpaare, jedes in einer Zeile ohne Wort", () => {
+    const r = term.erzeuge(zufall(8), 6);
+    const z = term.zeilen(zufall(2), r.woerter, 14, 24, 3);
+    const paare = z.flat().filter(s => s.klammer);
+    expect(paare).toHaveLength(3);
+    expect(new Set(paare.map(s => s.klammer!.id)).size).toBe(3);
+    for (const s of paare) expect(s.text).toMatch(/^(\(.*\)|\[.*\]|\{.*\}|<.*>)$/);
+    for (const zeile of z) { if (zeile.some(s => s.klammer)) expect(zeile.some(s => s.wort)).toBe(false); expect(zeile.map(s => s.text).join("")).toHaveLength(24); }
+    expect(term.zeilen(zufall(2), r.woerter).flat().some(s => s.klammer)).toBe(false);
+  });
+});
+
+describe("Knoten: Mankind Divided", () => {
+  it("Dunkelheit zeigt nur Nachbarn und Kern, Firewalls halten den Hack auf", () => {
+    let n = kn.erzeuge(zufall(11), 5, 4, true);
+    const start = n.knoten.find(k => k.typ === "start")!;
+    const sichtbarIds = n.knoten.filter(k => kn.sichtbar(n, k.id)).map(k => k.id).sort();
+    const erwartet = [start.id, ...kn.nachbarn(n, start.id), n.knoten.find(k => k.typ === "kern")!.id];
+    expect(sichtbarIds).toEqual([...new Set(erwartet)].sort());
+    expect(n.knoten.some(k => k.typ === "firewall")).toBe(true);
+    // Eine Firewall neben dem Start auslösen
+    n = { ...n, knoten: n.knoten.map(k => (k.id === kn.nachbarn(n, start.id)[0] ? { ...k, typ: "firewall" as const } : k)) };
+    const fw = kn.nachbarn(n, start.id)[0];
+    const a0 = n.alarm;
+    n = kn.starte(n, fw);
+    expect(n.sperre).toBeGreaterThan(0);
+    expect(n.alarm).toBeGreaterThan(a0);
+    n = kn.tick(n, 1);
+    expect(n.fortschritt).toBe(0);
+    for (let i = 0; i < 100 && !n.knoten[fw].mein; i++) n = kn.tick(n, 0.1);
+    expect(n.knoten[fw].mein).toBe(true);
+  });
+  it("in der Standardvariante gibt es keine Firewalls und alles ist sichtbar", () => {
+    const n = kn.erzeuge(zufall(11));
+    expect(n.knoten.some(k => k.typ === "firewall")).toBe(false);
+    expect(n.knoten.every(k => kn.sichtbar(n, k.id))).toBe(true);
   });
 });

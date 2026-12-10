@@ -1,5 +1,5 @@
 /**
- * Der Anruf (angelehnt an Spiele, in denen man per Gespräch »hackt«, etwa d1al-ogue).
+ * Der Anruf: Social Engineering per Gespräch.
  * Social Engineering zum Durchschauen: Du rufst als falscher IT-Support bei Frau Brandt an.
  * Am Ende zeigt die Auswertung, woran man so einen Anruf erkennt. Alles erfunden.
  */
