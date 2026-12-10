@@ -1,10 +1,8 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { bestmoeglich, erlaubt, erzeuge, geknackt, punkteFuer, type Feld } from "@/lib/hacking/breach";
+import { bestmoeglich, erlaubt, erzeuge, geknackt, punkteFuer, STUFEN, type Feld } from "@/lib/hacking/breach";
 import { neuerSeed, zufall } from "@/lib/hacking/zufall";
 import { Ergebnis, useEnde, type SpielProps } from "./Konsole";
-
-const ZEIT = 60;
 
 /** Wie viele Codes einer Folge stehen schon am Ende des Puffers? */
 function stand(puffer: string[], codes: string[]): number {
@@ -15,9 +13,13 @@ function stand(puffer: string[], codes: string[]): number {
 }
 
 export default function Breach({ onEnde, onNochmal, onZurueck }: SpielProps) {
-  const runde = useMemo(() => erzeuge(zufall(neuerSeed())), []);
+  const seed = useMemo(() => neuerSeed(), []);
+  const [stufe, setStufe] = useState(0);
+  const cfg = STUFEN[stufe];
+  const ZEIT = cfg.zeit;
+  const runde = useMemo(() => erzeuge(zufall(seed + stufe * 101), cfg.n, cfg.puffer), [seed, stufe, cfg]);
   const [pfad, setPfad] = useState<Feld[]>([]);
-  const [rest, setRest] = useState(ZEIT);
+  const [rest, setRest] = useState<number>(ZEIT);
   const { erg, melde } = useEnde(onEnde);
   const puffer = pfad.map(f => runde.matrix[f.y][f.x]);
   const punkte = punkteFuer(puffer, runde.folgen);
@@ -48,12 +50,21 @@ export default function Breach({ onEnde, onNochmal, onZurueck }: SpielProps) {
   }, [rest, pfad.length, alle, erg, runde.puffer]);
 
   const waehle = (f: Feld) => { if (!erg && erlaubt(pfad, f, runde.n)) setPfad(p => [...p, f]); };
-  const beste = useMemo(() => bestmoeglich(runde.matrix, runde.folgen, runde.puffer), [runde]);
+  const beste = useMemo(() => bestmoeglich(runde.matrix, runde.folgen, runde.puffer, runde.loesung), [runde]);
+  const waehleStufe = (i: number) => { if (gestartet || erg) return; setStufe(i); setRest(STUFEN[i].zeit); };
   const naechsteZeile = pfad.length % 2 === 1 ? "x" : "y";
   const letzt = pfad[pfad.length - 1];
 
   return (
     <div className="flex flex-col gap-4">
+      <div className="flex gap-2 flex-wrap items-center" role="group" aria-label="Schwierigkeit">
+        <span className="hx-mono text-xs opacity-70">SCHWIERIGKEIT</span>
+        {STUFEN.map((s, i) => (
+          <button key={s.name} className={`hx-btn ${stufe === i ? "hx-feld an" : ""}`} onClick={() => waehleStufe(i)} disabled={gestartet || !!erg} aria-pressed={stufe === i}>
+            {s.name}: {s.n}×{s.n}, Puffer {s.puffer}
+          </button>
+        ))}
+      </div>
       <div className="hx-zeit" aria-label={`Noch ${Math.ceil(rest)} Sekunden`}><i style={{ width: `${(rest / ZEIT) * 100}%` }} className={rest < 10 ? "gefahr" : ""} /></div>
       <div className="grid gap-4 lg:grid-cols-[auto_1fr]">
         <div className="hx-box p-3">
@@ -97,7 +108,7 @@ export default function Breach({ onEnde, onNochmal, onZurueck }: SpielProps) {
               <button className="hx-btn" onClick={() => abschluss("Abgeschickt")} disabled={pfad.length === 0}>Puffer abschicken</button>
             </div>
           )}
-          {!erg && !gestartet && <p className="hx-mono text-xs opacity-70">Die Zeit startet mit deinem ersten Feld. Alle drei Folgen lassen sich in einem Puffer unterbringen – die Folgen überlappen.</p>}
+          {!erg && !gestartet && <p className="hx-mono text-xs opacity-70">Die Zeit startet mit deinem ersten Feld ({ZEIT} Sekunden). Alle drei Folgen lassen sich in einem Puffer unterbringen – die Folgen überlappen. Größere Raster haben längere Folgen und mehr Punkte.</p>}
         </div>
       </div>
       {erg && (

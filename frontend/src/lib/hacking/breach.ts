@@ -8,6 +8,13 @@ import { ganz, mische, type Zufall } from "./zufall";
 
 export const CODES = ["1C", "55", "7A", "BD", "E9", "FF"] as const;
 
+/** Drei Schwierigkeiten: größeres Raster, längerer Puffer, längere Folgen. */
+export const STUFEN = [
+  { name: "Leicht", n: 5, puffer: 7, zeit: 60 },
+  { name: "Mittel", n: 6, puffer: 9, zeit: 75 },
+  { name: "Schwer", n: 7, puffer: 11, zeit: 90 },
+] as const;
+
 export type Feld = { x: number; y: number };
 export type Folge = { codes: string[]; punkte: number; name: string };
 export type BreachRunde = { n: number; matrix: string[][]; folgen: Folge[]; puffer: number; loesung: Feld[] };
@@ -34,8 +41,11 @@ export function punkteFuer(puffer: string[], folgen: Folge[]): number {
 }
 
 /** Der beste mögliche Puffer (Tiefensuche über alle erlaubten Züge): so viele Punkte sind höchstens drin. */
-export function bestmoeglich(matrix: string[][], folgen: Folge[], puffer: number): { punkte: number; pfad: Feld[] } {
+export function bestmoeglich(matrix: string[][], folgen: Folge[], puffer: number, bekannt?: Feld[]): { punkte: number; pfad: Feld[] } {
   const n = matrix.length;
+  const alle = folgen.reduce((s, f) => s + f.punkte, 0);
+  // Die erzeugte Lösung knackt immer alle Folgen – dann ist keine Suche nötig (bei 7×7 mit Puffer 11 wäre sie zu groß).
+  if (bekannt && punkteFuer(bekannt.map(f => matrix[f.y][f.x]), folgen) === alle) return { punkte: alle, pfad: bekannt };
   let best = { punkte: -1, pfad: [] as Feld[] };
   const rec = (pfad: Feld[]) => {
     const p = punkteFuer(pfad.map(f => matrix[f.y][f.x]), folgen);
@@ -72,11 +82,14 @@ function erzeugeEinmal(r: Zufall, n: number, puffer: number): BreachRunde {
   }
   const codes = pfad.map(f => matrix[f.y][f.x]);
   const L = codes.length;
-  const schnitte: [number, number, number, string][] = [
-    [1, Math.min(3, L), 100, "Daten-Mine"],
-    [Math.min(2, L - 2), Math.min(5, L), 250, "Hintertür"],
-    [Math.max(0, L - 4), L, 500, "Root-Zugang"],
-  ];
+  const m = Math.max(1, Math.round(puffer / 7 * 2) / 2); // Punkte wachsen mit dem Puffer
+  const P = (x: number) => Math.round(x * m / 10) * 10;
+  // Folgen überlappen sich, damit alle drei zusammen in den Puffer passen; je größer, desto länger
+  const schnitte: [number, number, number, string][] = L >= 11
+    ? [[1, 5, P(100), "Daten-Mine"], [4, 9, P(250), "Hintertür"], [5, L, P(500), "Root-Zugang"]]
+    : L >= 9
+      ? [[1, 4, P(100), "Daten-Mine"], [3, 7, P(250), "Hintertür"], [4, L, P(500), "Root-Zugang"]]
+      : [[1, Math.min(3, L), 100, "Daten-Mine"], [Math.min(2, L - 2), Math.min(5, L), 250, "Hintertür"], [Math.max(0, L - 4), L, 500, "Root-Zugang"]];
   const folgen = schnitte
     .map(([a, b, p, name]) => ({ codes: codes.slice(a, b), punkte: p, name }))
     .filter(f => f.codes.length >= 2);

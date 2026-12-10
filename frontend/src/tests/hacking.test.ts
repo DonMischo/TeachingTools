@@ -29,6 +29,23 @@ describe("Breach", () => {
       expect(breach.bestmoeglich(r.matrix, r.folgen, r.puffer).punkte).toBe(alle);
     }
   });
+  it("6×6 und 7×7: längerer Puffer, längere Folgen, alle drei zusammen in einem echten Zug lösbar", () => {
+    let laenge = 0;
+    for (const st of breach.STUFEN) {
+      let maxLen = 0;
+      for (let seed = 1; seed <= 30; seed++) {
+        const r = breach.erzeuge(zufall(seed * 29), st.n, st.puffer);
+        expect(r.matrix).toHaveLength(st.n); expect(r.puffer).toBe(st.puffer);
+        expect(r.folgen).toHaveLength(3); expect(r.loesung).toHaveLength(st.puffer);
+        const pfad: breach.Feld[] = [];
+        for (const f of r.loesung) { expect(breach.erlaubt(pfad, f, r.n)).toBe(true); pfad.push(f); }
+        const puffer = r.loesung.map(f => r.matrix[f.y][f.x]);
+        for (const f of r.folgen) { expect(breach.geknackt(puffer, f.codes)).toBe(true); maxLen = Math.max(maxLen, f.codes.length); }
+        expect(breach.bestmoeglich(r.matrix, r.folgen, r.puffer, r.loesung).punkte).toBe(r.folgen.reduce((x, f) => x + f.punkte, 0));
+      }
+      expect(maxLen).toBeGreaterThan(laenge); laenge = maxLen;
+    }
+  });
   it("Regeln: erster Zug Zeile 0, dann abwechselnd Spalte und Zeile, kein Feld doppelt", () => {
     expect(breach.erlaubt([], { x: 2, y: 1 }, 5)).toBe(false);
     expect(breach.erlaubt([], { x: 2, y: 0 }, 5)).toBe(true);
