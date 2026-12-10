@@ -1077,6 +1077,9 @@ class ExitTicketSession(Base):
     title: Mapped[str] = mapped_column(String(200), nullable=False)
     question: Mapped[str] = mapped_column(Text, nullable=False)
     rating_enabled: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.true())
+    # Rueckmeldung / Musterloesung der Lehrkraft; die Klasse sieht sie erst
+    # nach dem Abschicken (oder wenn das Ticket geschlossen ist).
+    solution: Mapped[str | None] = mapped_column(Text, nullable=True)
     # "open" | "closed"
     status: Mapped[str] = mapped_column(String(20), nullable=False, server_default="open")
     created_by: Mapped[int] = mapped_column(ForeignKey("teachers.id", ondelete="RESTRICT"), nullable=False)

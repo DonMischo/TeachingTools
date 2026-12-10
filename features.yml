@@ -1229,6 +1229,8 @@ tools:
     faehigkeiten: {use: [true, false], host: [true, false]}
     kann:
       - Anonymes Stundenfeedback mit Frage und optional 1 bis 5 Sternen
+      - Frage, Titel und Sterneskala nachträglich bearbeiten, auch während das Ticket läuft
+      - Rückmeldung bzw. Musterlösung hinterlegen - die Klasse sieht sie nach dem Abschicken oder beim Schließen
   - id: auktion
     name: Auktion
     faehigkeiten: {use: [true, false], host: [true, false]}

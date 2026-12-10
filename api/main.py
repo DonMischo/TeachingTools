@@ -460,6 +460,7 @@ def _run_migrations(db_engine):
         "ALTER TABLE quiz_sessions ADD COLUMN IF NOT EXISTS guests_opened_at TIMESTAMPTZ",
         "ALTER TABLE bingo_sessions ADD COLUMN IF NOT EXISTS guests_opened_at TIMESTAMPTZ",
         "ALTER TABLE exit_ticket_sessions ADD COLUMN IF NOT EXISTS guests_opened_at TIMESTAMPTZ",
+        "ALTER TABLE exit_ticket_sessions ADD COLUMN IF NOT EXISTS solution TEXT",
         "ALTER TABLE barometer_sessions ADD COLUMN IF NOT EXISTS guests_opened_at TIMESTAMPTZ",
         "ALTER TABLE auction_sessions ADD COLUMN IF NOT EXISTS guests_opened_at TIMESTAMPTZ",
         "ALTER TABLE exitgame_sessions ADD COLUMN IF NOT EXISTS guests_opened_at TIMESTAMPTZ",

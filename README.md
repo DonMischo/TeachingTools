@@ -143,7 +143,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 
 - **[Schreibraum](https://github.com/DonMischo/TeachingTools/wiki/Tools#schreibraum)** — die Klasse schreibt gemeinsam an einem Text
 - **[Umfrage](https://github.com/DonMischo/TeachingTools/wiki/Tools#umfrage)** — viele Fragetypen, live oder zum Selbstausfüllen
-- **[Exit Ticket](https://github.com/DonMischo/TeachingTools/wiki/Tools#exit-ticket)** — anonymes Feedback am Stundenende
+- **[Exit Ticket](https://github.com/DonMischo/TeachingTools/wiki/Tools#exit-ticket)** — anonymes Feedback am Stundenende, nachträglich bearbeitbar, mit optionaler Rückmeldung/Musterlösung
 - **[Auktion](https://github.com/DonMischo/TeachingTools/wiki/Tools#auktion)** — Haussprecher bieten mit Hauspunkten
 - **[Tafelorganizer](https://github.com/DonMischo/TeachingTools/wiki/Tools#tafelorganizer)** — Beamer-Ansicht mit Uhr, Timer und Markdown-Notizen, Widgets skalierbar, Ruhe-Safari als Hintergrund
 - **[Ruhe-Safari](https://github.com/DonMischo/TeachingTools/wiki/Tools#ruhe-safari)** — Lautstärke-Begleiter für den Beamer: in der Stille zeigen sich scheue Tiere, in sieben Sagenwelten und im Zauberland auch 108 animierte Fabelwesen, nach Größe gestaffelt und in ihrem Lebensraum
