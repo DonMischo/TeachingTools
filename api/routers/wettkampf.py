@@ -51,6 +51,23 @@ VALID_RANKING_MODES = {
 }
 
 
+# Wertungen a teacher can combine; each one ranks its own pools.
+WERTUNG_ARTEN = {
+    "gesamt": "Gesamt",
+    "gesamt_mf": "Gesamt ♂/♀",
+    "gruppe": "Pro Gruppe",
+    "gruppe_mf": "Gruppe ♂/♀",
+    "stufe": "Pro Klassenstufe",
+    "stufe_mf": "Klassenstufe ♂/♀",
+}
+
+
+class WertungIn(BaseModel):
+    art: str
+    punkte: list[float]  # points for places 1..n
+    trost: float = 0     # everyone else in the pool
+
+
 class WettkampfCreate(BaseModel):
     title: str
     description: str | None = None
@@ -63,6 +80,7 @@ class WettkampfCreate(BaseModel):
     draw_points: float | None = None
     loss_points: float | None = None
     ranking_mode: str = "overall"
+    wertungen: list[WertungIn] | None = None
     stages: list[StageIn] | None = None
 
 
@@ -77,6 +95,7 @@ class WettkampfUpdate(BaseModel):
     draw_points: float | None = None
     loss_points: float | None = None
     ranking_mode: str | None = None
+    wertungen: list[WertungIn] | None = None
 
 
 class ParticipantIn(BaseModel):
@@ -163,6 +182,7 @@ def _ser_wettkampf(w: Wettkampf, include_matches: bool = False) -> dict:
         "draw_points": w.draw_points,
         "loss_points": w.loss_points,
         "ranking_mode": w.ranking_mode,
+        "wertungen": w.wertungen,
         "created_at": w.created_at.isoformat(),
         "stages": [_ser_stage(s) for s in w.stages],
         "participants": [_ser_participant(p) for p in w.participants],
@@ -685,6 +705,57 @@ def _get_ranking_contexts(w: Wettkampf) -> list[dict]:
     return contexts
 
 
+def _set_wertungen(w: Wettkampf, wertungen: list[WertungIn]) -> None:
+    """Validate and store the Wertungen; max/trost follow them (shown in lists, manual default)."""
+    if not wertungen:
+        raise HTTPException(400, "Mindestens eine Wertung wählen")
+    arten = [x.art for x in wertungen]
+    if len(set(arten)) != len(arten):
+        raise HTTPException(400, "Jede Wertung nur einmal")
+    for x in wertungen:
+        if x.art not in WERTUNG_ARTEN:
+            raise HTTPException(400, f"Ungültige Wertung: {x.art}")
+        if not x.punkte or any(v < 0 for v in x.punkte) or x.trost < 0:
+            raise HTTPException(400, f"{WERTUNG_ARTEN[x.art]}: Punkte fehlen oder sind negativ")
+    w.wertungen = [{"art": x.art, "punkte": [int(round(v)) for v in x.punkte], "trost": int(round(x.trost))}
+                   for x in wertungen]
+    w.max_points = max(x["punkte"][0] for x in w.wertungen)
+    w.trostpreis_points = min(x["trost"] for x in w.wertungen)
+    w.rewarded_places = max(len(x["punkte"]) for x in w.wertungen)
+
+
+def _stufe(p: WettkampfTeilnehmer) -> str:
+    """Klassenstufe from the class (or the name): '7a' → '7'."""
+    m = re.search(r"\d+", (p.class_.display_name if p.class_ else None) or p.name)
+    return m.group(0) if m else "?"
+
+
+def _wertung_pools(w: Wettkampf, art: str) -> list[tuple[str, list]]:
+    """The ranking pools of one Wertung as (label, members)."""
+    all_p = list(w.participants)
+    if art.startswith("gruppe"):
+        by: dict[str, list] = {}
+        for p in all_p:
+            by.setdefault(p.group or "", []).append(p)
+        pools = [(f"Gruppe {k}" if k else "Ohne Gruppe", v) for k, v in sorted(by.items())]
+    elif art.startswith("stufe"):
+        by = {}
+        for p in all_p:
+            by.setdefault(_stufe(p), []).append(p)
+        pools = [(f"Stufe {k}", v) for k, v in sorted(by.items())]
+    else:
+        pools = [("Gesamt", all_p)]
+    if not art.endswith("_mf"):
+        return pools
+    split = []
+    for label, members in pools:
+        for g, sym in (("m", "♂"), ("f", "♀")):
+            sub = [p for p in members if p.gender == g]
+            if len(sub) >= 2:
+                split.append((f"{label} {sym}", sub))
+    return split
+
+
 # ---------------------------------------------------------------------------
 # Routes
 # ---------------------------------------------------------------------------
@@ -703,7 +774,7 @@ def create_wettkampf(
 ):
     if body.type not in ("knockout", "round_robin", "pairing"):
         raise HTTPException(400, "type muss 'knockout', 'round_robin' oder 'pairing' sein")
-    if body.trostpreis_points >= body.max_points:
+    if not body.wertungen and body.trostpreis_points >= body.max_points:
         raise HTTPException(400, "trostpreis_points muss kleiner als max_points sein")
     if body.ranking_mode not in VALID_RANKING_MODES:
         raise HTTPException(400, f"Ungültiger ranking_mode: {body.ranking_mode}")
@@ -722,6 +793,8 @@ def create_wettkampf(
         loss_points=body.loss_points if body.loss_points is not None else preset["loss_points"],
         ranking_mode=body.ranking_mode,
     )
+    if body.wertungen is not None:
+        _set_wertungen(w, body.wertungen)
     db.add(w)
     db.flush()
 
@@ -765,6 +838,8 @@ def update_wettkampf(
         if body.ranking_mode not in VALID_RANKING_MODES:
             raise HTTPException(400, f"Ungültiger ranking_mode: {body.ranking_mode}")
         w.ranking_mode = body.ranking_mode
+    if body.wertungen is not None:
+        _set_wertungen(w, body.wertungen)
     if body.scoring_system is not None:
         w.scoring_system = body.scoring_system
         preset = SCORING_PRESETS.get(body.scoring_system, SCORING_PRESETS["soccer"])
@@ -934,7 +1009,7 @@ def generate_bracket(
     if len(w.participants) < 2:
         raise HTTPException(400, "Mindestens 2 Teilnehmer benötigt")
     # Stages only required when using legacy stage-based points (no rewarded_places set)
-    if not w.stages and w.type != "pairing" and w.rewarded_places is None:
+    if not w.stages and w.type != "pairing" and w.rewarded_places is None and not w.wertungen:
         raise HTTPException(400, "Bitte erst Belohnte Plätze festlegen oder Stufen konfigurieren")
 
     if w.type == "knockout":
@@ -1137,6 +1212,27 @@ def _compute_awards(w: Wettkampf, manual_points: dict[int, float] | None = None)
         for p in w.participants:
             award(p, manual_points.get(p.id, w.trostpreis_points), "Manuell")
         return {"awarded": awarded}, bookings
+
+    # ── Wertungen, each with its own Punktestaffelung ──
+    if w.wertungen:
+        total_pts: dict[int, float] = {p.id: 0.0 for p in w.participants}
+        labels: dict[int, list[str]] = {p.id: [] for p in w.participants}
+        for wert in w.wertungen:
+            punkte, trost = wert["punkte"], wert["trost"]
+            for label, members in _wertung_pools(w, wert["art"]):
+                ranks = _compute_ranks_for_pool(w, members)
+                for p in members:
+                    rank = ranks.get(p.id)
+                    if rank is not None and rank <= len(punkte):
+                        pts, was = punkte[rank - 1], f"Platz {rank}"
+                    else:
+                        pts, was = trost, "Teilnahme"
+                    total_pts[p.id] += pts
+                    labels[p.id].append(f"{label}: {was} ({pts} Pkt)")
+        for p in w.participants:
+            award(p, total_pts[p.id], "; ".join(labels[p.id]), detail=labels[p.id])
+        class_awarded = _compute_class_awards(w, _match_stats(w), float(w.max_points), float(w.trostpreis_points))
+        return {"awarded": awarded, "class_awarded": class_awarded}, bookings
 
     # ── Placement-formula based awarding (new system) ──
     # Also use this path when no stages defined (legacy path would give everyone trostpreis)

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, WettkampfMatch } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
@@ -9,6 +10,9 @@ import RoundRobinView from "./RoundRobinView";
 import PairingView from "./PairingView";
 import AuswertungView from "./AuswertungView";
 import PunktePanel from "./PunktePanel";
+import { SimKopf } from "@/components/SimKopf";
+import { StatusPille, TYP_LABEL } from "../status";
+import { wertungLabel } from "../Wertungen";
 
 // ── ResultModal ───────────────────────────────────────────────────────────────
 
@@ -32,7 +36,7 @@ function ResultModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center" onClick={onClose}>
-      <div className="bg-surface rounded-2xl p-6 flex flex-col gap-4 shadow-2xl max-w-sm w-full mx-4" onClick={e => e.stopPropagation()}>
+      <div className="card p-6 flex flex-col gap-4 shadow-2xl max-w-sm w-full mx-4" onClick={e => e.stopPropagation()}>
         <h2 className="font-bold text-lg">Ergebnis eintragen</h2>
 
         <div className="text-sm text-muted text-center font-medium">
@@ -57,7 +61,7 @@ function ResultModal({
               onClick={() => { setWinnerId(p.id); setIsDraw(false); }}
               className={`py-2 rounded-xl border text-sm font-semibold transition-colors ${
                 !isDraw && winnerId === p.id
-                  ? "border-green-500 bg-green-900/30 text-green-300"
+                  ? "border-ok bg-ok/15 text-ok"
                   : "border-line text-fg hover:border-muted"
               }`}>
               🏆 {p.name} gewinnt
@@ -67,7 +71,7 @@ function ResultModal({
             <button
               onClick={() => { setIsDraw(true); setWinnerId(null); }}
               className={`py-2 rounded-xl border text-sm font-semibold transition-colors ${
-                isDraw ? "border-yellow-500 bg-yellow-900/30 text-yellow-300" : "border-line text-fg hover:border-muted"
+                isDraw ? "border-accent bg-accent/15 text-accent" : "border-line text-fg hover:border-muted"
               }`}>
               🤝 Unentschieden
             </button>
@@ -75,11 +79,11 @@ function ResultModal({
         </div>
 
         <div className="flex gap-3 justify-end mt-2">
-          <button onClick={onClose} className="px-4 py-2 bg-surface-hover text-fg rounded-lg hover:bg-surface-hover text-sm">Abbrechen</button>
+          <button onClick={onClose} className="btn-secondary">Abbrechen</button>
           <button
             disabled={!canSave}
             onClick={() => canSave && onSave(isDraw ? null : winnerId, isDraw, s1, s2)}
-            className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-500 font-semibold text-sm disabled:opacity-40"
+            className="btn-primary"
           >
             Speichern
           </button>
@@ -94,7 +98,6 @@ function ResultModal({
 export default function WettkampfDetailPage() {
   const { id } = useParams<{ id: string }>();
   const wid = Number(id);
-  const router = useRouter();
   const { auth } = useAuth();
   const qc = useQueryClient();
 
@@ -135,7 +138,7 @@ export default function WettkampfDetailPage() {
   const [manualPts, setManualPts] = useState<Record<number, string>>({});
 
   if (isLoading) return <p className="p-6 text-muted">Wird geladen…</p>;
-  if (!w) return <p className="p-6 text-red-500">Wettkampf nicht gefunden.</p>;
+  if (!w) return <p className="p-6 text-bad">Wettkampf nicht gefunden.</p>;
 
   const canEdit = !!auth;
   const isDraft = w.status === "draft";
@@ -316,12 +319,38 @@ export default function WettkampfDetailPage() {
     }
   }
 
+  async function oeffneAuswertung() {
+    if (!w) return;
+    if (!finishResult) {
+      try {
+        const res = await api.wettkampf.results(wid);
+        setFinishResult(res.awarded);
+        if (res.class_awarded) setClassResult(res.class_awarded);
+      } catch {
+        // fallback: use stats-based ranking
+        const statsMap = (w.stats ?? {}) as Record<string, { pts: number; gd: number; gf: number }>;
+        const sorted = [...w.participants].sort((a, b) => {
+          const sa = statsMap[a.id] ?? { pts: 0, gd: 0, gf: 0 };
+          const sb = statsMap[b.id] ?? { pts: 0, gd: 0, gf: 0 };
+          return sb.pts - sa.pts || sb.gd - sa.gd || sb.gf - sa.gf;
+        });
+        const n = sorted.length;
+        setFinishResult(sorted.map((p, i) => ({
+          participant: { name: p.name },
+          stage: null as { name: string } | null,
+          points: Math.round(w.trostpreis_points + (n > 1 ? (n - 1 - i) / (n - 1) : 1) * (w.max_points - w.trostpreis_points)),
+        })));
+      }
+    }
+    setShowAuswertung(true);
+  }
+
   const openMatches = (w.matches ?? []).filter(m => !m.winner_id && !m.is_draw && m.p1 && m.p2);
   const totalMatches = (w.matches ?? []).filter(m => m.p1 && m.p2).length;
   const doneMatches = totalMatches - openMatches.length;
 
   return (
-    <div className="p-6 max-w-seite mx-auto w-full">
+    <div className="page">
       {showAuswertung && finishResult && (
         <AuswertungView
           w={w}
@@ -339,61 +368,23 @@ export default function WettkampfDetailPage() {
         />
       )}
 
-      <div className="flex items-start gap-4 mb-6">
-        <button onClick={() => router.back()} className="text-sm text-muted hover:text-fg mt-1">←</button>
-        <div className="flex-1">
-          <h1 className="text-2xl font-bold">{w.title}</h1>
-          {w.description && <p className="text-muted text-sm mt-1">{w.description}</p>}
-          <div className="flex gap-3 mt-2 text-sm text-muted flex-wrap">
-            <span>{w.type === "knockout" ? "K.O.-System" : w.type === "round_robin" ? "Jeder gegen Jeden" : "Paarungsturnier"}</span>
-            <span>·</span>
-            <span>Max {w.max_points} Pkte · Trostpreis {w.trostpreis_points} Pkte</span>
-            <span>·</span>
-            <span className={isActive ? "text-green-400" : isFinished ? "text-blue-400" : "text-muted"}>
-              {isDraft ? "Entwurf" : isActive ? "Läuft" : "Abgeschlossen"}
-            </span>
-          </div>
-        </div>
-        {isFinished && (
-          <button
-            onClick={async () => {
-              if (!finishResult) {
-                try {
-                  const res = await api.wettkampf.results(wid);
-                  setFinishResult(res.awarded);
-                  if (res.class_awarded) setClassResult(res.class_awarded);
-                } catch {
-                  // fallback: use stats-based ranking
-                  const statsMap = (w.stats ?? {}) as Record<string, { pts: number; gd: number; gf: number }>;
-                  const sorted = [...w.participants].sort((a, b) => {
-                    const sa = statsMap[a.id] ?? { pts: 0, gd: 0, gf: 0 };
-                    const sb = statsMap[b.id] ?? { pts: 0, gd: 0, gf: 0 };
-                    return sb.pts - sa.pts || sb.gd - sa.gd || sb.gf - sa.gf;
-                  });
-                  const n = sorted.length;
-                  setFinishResult(sorted.map((p, i) => ({
-                    participant: { name: p.name },
-                    stage: null as { name: string } | null,
-                    points: Math.round(w.trostpreis_points + (n > 1 ? (n - 1 - i) / (n - 1) : 1) * (w.max_points - w.trostpreis_points)),
-                  })));
-                }
-              }
-              setShowAuswertung(true);
-            }}
-            className="btn-primary shrink-0 flex items-center gap-1.5 px-3 py-2 text-sm"
-          >
-            📄 Auswertung
-          </button>
-        )}
+      <div>
+        <Link href="/tools/wettkampf" className="text-sm text-muted hover:text-fg">← Wettkämpfe</Link>
+        <SimKopf titel={<span className="flex items-center gap-3">{w.title} <StatusPille status={w.status} /></span>} action={isFinished && <button onClick={oeffneAuswertung} className="btn-primary">📄 Auswertung</button>}>
+          {w.description && <>{w.description}<br /></>}
+          {TYP_LABEL[w.type] ?? w.type} · {w.wertungen?.length
+            ? w.wertungen.map(x => wertungLabel(x.art)).join(" + ")
+            : `Max ${w.max_points} Pkte · Trostpreis ${w.trostpreis_points} Pkte`}
+        </SimKopf>
       </div>
 
-      {error && <p className="text-sm text-red-400 mb-4">{error}</p>}
+      {error && <p className="text-sm text-bad">{error}</p>}
 
       {/* Finish result banner */}
       {finishResult && (
-        <div className="mb-6 p-4 bg-green-900/30 border border-green-700 rounded-xl">
+        <div className="card p-4 border-ok">
           <div className="flex items-center justify-between mb-3">
-            <p className="font-bold text-green-300">🏆 Wettkampf abgeschlossen – Punkte vergeben!</p>
+            <p className="font-bold text-ok">🏆 Wettkampf abgeschlossen – Punkte vergeben!</p>
             <button
               onClick={() => setShowAuswertung(true)}
               className="btn-primary flex items-center gap-1.5 px-3 py-1.5 text-xs"
@@ -408,8 +399,8 @@ export default function WettkampfDetailPage() {
                 <div key={i} className="flex justify-between text-sm gap-2">
                   <span className="text-fg flex-1">{r.participant.name}</span>
                   <span className="text-muted">{r.stage?.name ?? "Teilnahme"}</span>
-                  <span className="text-yellow-400 font-bold">{r.points} Pkte</span>
-                  {!hasClass && <span className="text-orange-400 text-xs" title="Kein Klassenlink – keine Hauspunkte gebucht">⚠ kein Klasse</span>}
+                  <span className="text-accent font-bold">{r.points} Pkte</span>
+                  {!hasClass && <span className="text-bad text-xs" title="Kein Klassenlink – keine Hauspunkte gebucht">⚠ kein Klasse</span>}
                 </div>
               );
             })}
@@ -421,176 +412,8 @@ export default function WettkampfDetailPage() {
       {isDraft && canEdit && (
         <div className="space-y-6">
           {/* Participants */}
-          <section>
-            <h2 className="text-lg font-semibold mb-3">Teilnehmer ({w.participants.length})</h2>
-            {/* Added participants */}
-            {w.participants.length > 0 && (() => {
-              const existingGroups = Array.from(new Set(w.participants.map(p => p.group).filter((g): g is string => !!g))).sort();
-              return (
-                <div className="mb-4 border border-line rounded-xl overflow-hidden">
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr className="bg-surface-hover text-muted text-xs">
-                        <th className="text-left px-3 py-2">Name</th>
-                        <th className="px-3 py-2 text-center">⚥</th>
-                        <th className="text-left px-3 py-2">Gruppe</th>
-                        <th className="w-8" />
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-line">
-                      {w.participants.map(p => (
-                        <tr key={p.id}>
-                          <td className="px-3 py-2 font-medium">
-                            {p.name}
-                            {p.class_name && <span className="ml-2 text-xs text-muted">{p.class_name}</span>}
-                          </td>
-                          <td className="px-2 py-2 text-center">
-                            <div className="flex gap-0.5 justify-center">
-                              {(["m", "f"] as const).map(g => (
-                                <button
-                                  key={g}
-                                  onClick={() => api.wettkampf.updateParticipant(wid, p.id, { gender: p.gender === g ? null : g }).then(() => qc.invalidateQueries({ queryKey: ["wettkampf", wid] }))}
-                                  className={`text-xs px-1.5 py-0.5 rounded border transition-colors ${
-                                    p.gender === g
-                                      ? g === "m" ? "border-blue-500 bg-blue-900/30 text-blue-300" : "border-pink-500 bg-pink-900/30 text-pink-300"
-                                      : "border-line text-muted hover:border-muted hover:text-muted"
-                                  }`}
-                                >
-                                  {g === "m" ? "♂" : "♀"}
-                                </button>
-                              ))}
-                            </div>
-                          </td>
-                          <td className="px-3 py-2">
-                            {newGroupInput === p.id ? (
-                              <div className="flex gap-1 items-center">
-                                <input
-                                  className="input text-xs py-0.5 px-2 w-28"
-                                  value={groupDraft}
-                                  onChange={e => setGroupDraft(e.target.value)}
-                                  onKeyDown={e => { if (e.key === "Enter") saveGroup(p.id, groupDraft); if (e.key === "Escape") { setNewGroupInput(null); setEditingGroupFor(null); } }}
-                                  autoFocus
-                                  placeholder="Gruppenname…"
-                                />
-                                <button onClick={() => saveGroup(p.id, groupDraft)} className="text-xs px-2 py-0.5 bg-accent text-white rounded-sm">✓</button>
-                                <button onClick={() => { setNewGroupInput(null); setEditingGroupFor(null); }} className="text-xs text-muted">✕</button>
-                              </div>
-                            ) : (
-                              <select
-                                className="input text-xs py-0.5 px-2 w-32"
-                                value={p.group ?? ""}
-                                onChange={e => {
-                                  const v = e.target.value;
-                                  if (v === "__new__") {
-                                    setGroupDraft("");
-                                    setNewGroupInput(p.id);
-                                    setEditingGroupFor(p.id);
-                                  } else {
-                                    saveGroup(p.id, v);
-                                  }
-                                }}
-                              >
-                                <option value="">— keine Gruppe —</option>
-                                {existingGroups.map(g => <option key={g} value={g}>{g}</option>)}
-                                <option value="__new__">+ Neue Gruppe…</option>
-                              </select>
-                            )}
-                          </td>
-                          <td className="px-3 py-2">
-                            <button onClick={() => removeParticipant(p.id)} className="text-muted hover:text-red-400 text-xs">🗑</button>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              );
-            })()}
-            {/* Auto-Gruppen */}
-            {w.participants.length >= 2 && (
-              <div className="mb-4 border border-line rounded-xl overflow-hidden">
-                <button
-                  onClick={() => setAutoGroupOpen(v => !v)}
-                  className="w-full flex items-center justify-between px-3 py-2 bg-surface-hover text-sm text-fg hover:bg-surface-hover transition-colors"
-                >
-                  <span className="font-medium">🗂 Gruppen auto-zuweisen</span>
-                  <span className="text-muted text-xs">{autoGroupOpen ? "▲" : "▼"}</span>
-                </button>
-                {autoGroupOpen && (
-                  <div className="p-3 space-y-3">
-                    {/* Strategy buttons */}
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        onClick={() => applyAutoGroups("grade")}
-                        className="text-xs px-3 py-1.5 rounded-lg border border-line text-fg hover:border-accent hover:text-accent transition-colors"
-                      >
-                        Nach Klassenstufe
-                      </button>
-                      <button
-                        onClick={() => applyAutoGroups("grade_gender")}
-                        className="text-xs px-3 py-1.5 rounded-lg border border-line text-fg hover:border-accent hover:text-accent transition-colors"
-                      >
-                        Nach Klassenstufe + Geschlecht
-                      </button>
-                    </div>
-
-                    {/* Custom selection */}
-                    <div className="border-t border-line pt-3">
-                      {(() => {
-                        const ungrouped = w.participants.filter(p => !p.group);
-                        return (
-                          <>
-                            <p className="text-xs text-muted mb-2">
-                              Eigene Auswahl{ungrouped.length < w.participants.length ? ` (${w.participants.length - ungrouped.length} bereits in Gruppen ausgeblendet)` : ""}:
-                            </p>
-                            <div className="space-y-1 mb-2 max-h-40 overflow-y-auto">
-                              {ungrouped.length === 0 ? (
-                                <p className="text-xs text-muted italic">Alle Teilnehmer haben bereits eine Gruppe.</p>
-                              ) : ungrouped.map(p => (
-                                <label key={p.id} className="flex items-center gap-2 cursor-pointer">
-                                  <input
-                                    type="checkbox"
-                                    checked={customGroupSel.has(p.id)}
-                                    onChange={e => {
-                                      setCustomGroupSel(prev => {
-                                        const next = new Set(prev);
-                                        e.target.checked ? next.add(p.id) : next.delete(p.id);
-                                        const suggested = suggestGroupName(next);
-                                        if (suggested) setCustomGroupName(suggested);
-                                        return next;
-                                      });
-                                    }}
-                                    className="rounded-sm"
-                                  />
-                                  <span className="text-sm text-fg">{p.name}</span>
-                                </label>
-                              ))}
-                            </div>
-                          </>
-                        );
-                      })()}
-
-                      <div className="flex gap-2 items-center">
-                        <input
-                          className="input text-xs py-1 px-2 flex-1"
-                          placeholder="Gruppenname…"
-                          value={customGroupName}
-                          onChange={e => setCustomGroupName(e.target.value)}
-                          onKeyDown={e => e.key === "Enter" && applyCustomGroup()}
-                        />
-                        <button
-                          onClick={applyCustomGroup}
-                          disabled={!customGroupName.trim() || customGroupSel.size === 0}
-                          className="btn-primary text-xs px-3 py-1.5"
-                        >
-                          Zuweisen
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
+          <section className="card p-5">
+            <h2 className="text-lg font-semibold mb-3">Teilnehmer hinzufügen</h2>
             {/* Class rows with mixed / ♂ / ♀ toggles */}
             {classes.length > 0 && (
               <div className="mb-4 space-y-2">
@@ -705,6 +528,177 @@ export default function WettkampfDetailPage() {
             >
               {addingP ? "Füge hinzu…" : "Hinzufügen"}
             </button>
+            {w.participants.length > 0 && (
+              <h3 className="font-semibold mt-6 mb-2">Teilnehmer ({w.participants.length}) und Gruppen</h3>
+            )}
+            {/* Added participants */}
+            {w.participants.length > 0 && (() => {
+              const existingGroups = Array.from(new Set(w.participants.map(p => p.group).filter((g): g is string => !!g))).sort();
+              return (
+                <div className="mb-3 border border-line rounded-xl overflow-hidden">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="bg-surface-hover text-muted text-xs">
+                        <th className="text-left px-3 py-2">Name</th>
+                        <th className="px-3 py-2 text-center">⚥</th>
+                        <th className="text-left px-3 py-2">Gruppe</th>
+                        <th className="w-8" />
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-line">
+                      {w.participants.map(p => (
+                        <tr key={p.id}>
+                          <td className="px-3 py-2 font-medium">
+                            {p.name}
+                            {p.class_name && <span className="ml-2 text-xs text-muted">{p.class_name}</span>}
+                          </td>
+                          <td className="px-2 py-2 text-center">
+                            <div className="flex gap-0.5 justify-center">
+                              {(["m", "f"] as const).map(g => (
+                                <button
+                                  key={g}
+                                  onClick={() => api.wettkampf.updateParticipant(wid, p.id, { gender: p.gender === g ? null : g }).then(() => qc.invalidateQueries({ queryKey: ["wettkampf", wid] }))}
+                                  className={`text-xs px-1.5 py-0.5 rounded border transition-colors ${
+                                    p.gender === g
+                                      ? g === "m" ? "border-blue-500 bg-blue-900/30 text-blue-300" : "border-pink-500 bg-pink-900/30 text-pink-300"
+                                      : "border-line text-muted hover:border-muted hover:text-muted"
+                                  }`}
+                                >
+                                  {g === "m" ? "♂" : "♀"}
+                                </button>
+                              ))}
+                            </div>
+                          </td>
+                          <td className="px-3 py-2">
+                            {newGroupInput === p.id ? (
+                              <div className="flex gap-1 items-center">
+                                <input
+                                  className="input text-xs py-0.5 px-2 w-28"
+                                  value={groupDraft}
+                                  onChange={e => setGroupDraft(e.target.value)}
+                                  onKeyDown={e => { if (e.key === "Enter") saveGroup(p.id, groupDraft); if (e.key === "Escape") { setNewGroupInput(null); setEditingGroupFor(null); } }}
+                                  autoFocus
+                                  placeholder="Gruppenname…"
+                                />
+                                <button onClick={() => saveGroup(p.id, groupDraft)} className="text-xs px-2 py-0.5 bg-accent text-accent-fg rounded-sm">✓</button>
+                                <button onClick={() => { setNewGroupInput(null); setEditingGroupFor(null); }} className="text-xs text-muted">✕</button>
+                              </div>
+                            ) : (
+                              <select
+                                className="input text-xs py-0.5 px-2 w-32"
+                                value={p.group ?? ""}
+                                onChange={e => {
+                                  const v = e.target.value;
+                                  if (v === "__new__") {
+                                    setGroupDraft("");
+                                    setNewGroupInput(p.id);
+                                    setEditingGroupFor(p.id);
+                                  } else {
+                                    saveGroup(p.id, v);
+                                  }
+                                }}
+                              >
+                                <option value="">— keine Gruppe —</option>
+                                {existingGroups.map(g => <option key={g} value={g}>{g}</option>)}
+                                <option value="__new__">+ Neue Gruppe…</option>
+                              </select>
+                            )}
+                          </td>
+                          <td className="px-3 py-2">
+                            <button onClick={() => removeParticipant(p.id)} title="Entfernen" className="text-muted hover:text-bad text-xs">🗑</button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              );
+            })()}
+            {/* Auto-Gruppen */}
+            {w.participants.length >= 2 && (
+              <div className="mb-4 border border-line rounded-xl overflow-hidden">
+                <button
+                  onClick={() => setAutoGroupOpen(v => !v)}
+                  className="w-full flex items-center justify-between px-3 py-2 bg-surface-hover text-sm text-fg hover:bg-surface-hover transition-colors"
+                >
+                  <span className="font-medium">🗂 Gruppen auto-zuweisen</span>
+                  <span className="text-muted text-xs">{autoGroupOpen ? "▲" : "▼"}</span>
+                </button>
+                {autoGroupOpen && (
+                  <div className="p-3 space-y-3">
+                    {/* Strategy buttons */}
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        onClick={() => applyAutoGroups("grade")}
+                        className="text-xs px-3 py-1.5 rounded-lg border border-line text-fg hover:border-accent hover:text-accent transition-colors"
+                      >
+                        Nach Klassenstufe
+                      </button>
+                      <button
+                        onClick={() => applyAutoGroups("grade_gender")}
+                        className="text-xs px-3 py-1.5 rounded-lg border border-line text-fg hover:border-accent hover:text-accent transition-colors"
+                      >
+                        Nach Klassenstufe + Geschlecht
+                      </button>
+                    </div>
+
+                    {/* Custom selection */}
+                    <div className="border-t border-line pt-3">
+                      {(() => {
+                        const ungrouped = w.participants.filter(p => !p.group);
+                        return (
+                          <>
+                            <p className="text-xs text-muted mb-2">
+                              Eigene Auswahl{ungrouped.length < w.participants.length ? ` (${w.participants.length - ungrouped.length} bereits in Gruppen ausgeblendet)` : ""}:
+                            </p>
+                            <div className="space-y-1 mb-2 max-h-40 overflow-y-auto">
+                              {ungrouped.length === 0 ? (
+                                <p className="text-xs text-muted italic">Alle Teilnehmer haben bereits eine Gruppe.</p>
+                              ) : ungrouped.map(p => (
+                                <label key={p.id} className="flex items-center gap-2 cursor-pointer">
+                                  <input
+                                    type="checkbox"
+                                    checked={customGroupSel.has(p.id)}
+                                    onChange={e => {
+                                      setCustomGroupSel(prev => {
+                                        const next = new Set(prev);
+                                        e.target.checked ? next.add(p.id) : next.delete(p.id);
+                                        const suggested = suggestGroupName(next);
+                                        if (suggested) setCustomGroupName(suggested);
+                                        return next;
+                                      });
+                                    }}
+                                    className="rounded-sm"
+                                  />
+                                  <span className="text-sm text-fg">{p.name}</span>
+                                </label>
+                              ))}
+                            </div>
+                          </>
+                        );
+                      })()}
+
+                      <div className="flex gap-2 items-center">
+                        <input
+                          className="input text-xs py-1 px-2 flex-1"
+                          placeholder="Gruppenname…"
+                          value={customGroupName}
+                          onChange={e => setCustomGroupName(e.target.value)}
+                          onKeyDown={e => e.key === "Enter" && applyCustomGroup()}
+                        />
+                        <button
+                          onClick={applyCustomGroup}
+                          disabled={!customGroupName.trim() || customGroupSel.size === 0}
+                          className="btn-primary text-xs px-3 py-1.5"
+                        >
+                          Zuweisen
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </section>
 
           {/* Punkte & Ranking Panel */}
@@ -719,7 +713,7 @@ export default function WettkampfDetailPage() {
             const hasUngrouped = ungrouped.length >= 2;
             if (!pairableGroups.length && !hasUngrouped) return null;
             return (
-              <section>
+              <section className="card p-5">
                 <h2 className="text-lg font-semibold mb-1">Auto-Paarung</h2>
                 <p className="text-xs text-muted mb-3">Erzeugt Jeder-gegen-Jeden-Begegnungen innerhalb einer Gruppe.</p>
                 <div className="flex flex-wrap gap-2">
@@ -731,9 +725,9 @@ export default function WettkampfDetailPage() {
                         key={g}
                         onClick={() => autoPair(g)}
                         disabled={autopairingGroup !== undefined}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-indigo-700 bg-accent/15 text-accent text-sm hover:bg-indigo-800/30 disabled:opacity-50 transition-colors"
+                        className="chip chip-on disabled:opacity-50"
                       >
-                        {running ? "⏳" : "⚡"} {g} <span className="text-xs text-indigo-500">({count} Teams)</span>
+                        {running ? "⏳" : "⚡"} {g} <span className="opacity-70">({count} Teams)</span>
                       </button>
                     );
                   })}
@@ -741,9 +735,9 @@ export default function WettkampfDetailPage() {
                     <button
                       onClick={() => autoPair(null)}
                       disabled={autopairingGroup !== undefined}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-line text-muted text-sm hover:border-muted disabled:opacity-50 transition-colors"
+                      className="chip disabled:opacity-50"
                     >
-                      {autopairingGroup === null ? "⏳" : "⚡"} Ohne Gruppe <span className="text-xs text-muted">({ungrouped.length} Teams)</span>
+                      {autopairingGroup === null ? "⏳" : "⚡"} Ohne Gruppe <span className="opacity-70">({ungrouped.length} Teams)</span>
                     </button>
                   )}
                 </div>
@@ -752,7 +746,7 @@ export default function WettkampfDetailPage() {
           })()}
 
           {/* Preview / Generate */}
-          <section className="pt-2 border-t border-line">
+          <section className="card p-5">
             {!showPreview ? (
               <>
                 {(() => {
@@ -770,7 +764,7 @@ export default function WettkampfDetailPage() {
                         <p className="text-xs text-muted mt-1">Mindestens 2 Teilnehmer benötigt.</p>
                       )}
                       {needsConfig && (
-                        <p className="text-xs text-muted mt-1">Bitte erst „Belohnte Plätze" festlegen und Punkte speichern.</p>
+                        <p className="text-xs text-muted mt-1">Bitte erst die Wertungen speichern.</p>
                       )}
                     </>
                   );
@@ -880,7 +874,7 @@ export default function WettkampfDetailPage() {
                     <p className="text-xs font-bold uppercase tracking-wide text-muted mb-2">Punktestufen</p>
                     <div className="flex flex-wrap gap-2">
                       {[...w.stages].sort((a,b) => b.points - a.points).map(s => (
-                        <span key={s.id} className="text-xs px-2 py-1 rounded-lg border border-yellow-800 bg-yellow-900/20 text-yellow-300">
+                        <span key={s.id} className="text-xs px-2 py-1 rounded-lg border border-accent/40 bg-accent/10 text-accent">
                           {s.name}: {s.points} Pkte
                         </span>
                       ))}
@@ -891,7 +885,7 @@ export default function WettkampfDetailPage() {
                   </div>
                 )}
 
-                {error && <p className="text-sm text-red-400">{error}</p>}
+                {error && <p className="text-sm text-bad">{error}</p>}
 
                 {/* Confirm */}
                 <div className="flex gap-3 pt-2 border-t border-line">
@@ -923,7 +917,7 @@ export default function WettkampfDetailPage() {
             <div className="flex items-center gap-4">
               <div className="flex-1 h-2 bg-surface-hover rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-green-500 rounded-full transition-all"
+                  className="h-full bg-ok rounded-full transition-all"
                   style={{ width: `${(doneMatches / totalMatches) * 100}%` }}
                 />
               </div>
@@ -966,7 +960,7 @@ export default function WettkampfDetailPage() {
                 {w.stages.map(s => (
                   <div key={s.id} className="flex items-center gap-2 px-3 py-1.5 bg-surface rounded-lg text-sm border border-line">
                     <span className="text-fg">{s.name}</span>
-                    <span className="text-yellow-400 font-bold">{s.points}</span>
+                    <span className="text-accent font-bold">{s.points}</span>
                   </div>
                 ))}
                 <div className="flex items-center gap-2 px-3 py-1.5 bg-surface rounded-lg text-sm border border-line">

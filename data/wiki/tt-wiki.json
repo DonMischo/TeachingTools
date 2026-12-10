@@ -502,7 +502,7 @@
    "titel": "Wettkämpfe",
    "kategorie": "Sport",
    "feature": "wettkampf",
-   "inhalt": "## Was es kann\n\n- K.-o., Jeder gegen Jeden, Paarungsturnier\n- Wertung, Punkte und Rangfolge einstellbar\n- Teilnehmende aus Klassen, Schülern, freien Namen oder Lehrerteams\n\n## Im Detail\n\n- Turniere als K.-o., Jeder gegen Jeden oder Paarungsturnier\n- Eigene Wertung, Punkte und Rangfolge\n- Matches verwalten, Ergebnisse eintragen\n- Teilnehmende aus Klassen oder Schülern, mit freien Namen oder als Lehrerteam\n\n## Siehe auch\n\n- [Sportfest](/wiki/sportfest)\n- [Fragmente](/wiki/fragmente)\n- [Klassenverwaltung](/wiki/klassenverwaltung)\n- [Kalender](/wiki/kalender)\n- [Admin-Rechte](/wiki/admin-rechte)\n"
+   "inhalt": "## Was es kann\n\n- K.-o., Jeder gegen Jeden, Paarungsturnier\n- Spielwertung einstellbar (Fußball, Klassisch, Tennis, eigene)\n- mehrere Wertungen zugleich (Gesamt, Gruppe, Klassenstufe, je auch ♂/♀), jede mit eigener Punktestaffelung\n- Teilnehmende aus Klassen, Schülern, freien Namen oder Lehrerteams\n\n## Im Detail\n\n- Turniere als K.-o., Jeder gegen Jeden oder Paarungsturnier\n- Eigene Wertung, Punkte und Rangfolge\n- Matches verwalten, Ergebnisse eintragen\n- Teilnehmende aus Klassen oder Schülern, mit freien Namen oder als Lehrerteam\n\n## Siehe auch\n\n- [Sportfest](/wiki/sportfest)\n- [Fragmente](/wiki/fragmente)\n- [Klassenverwaltung](/wiki/klassenverwaltung)\n- [Kalender](/wiki/kalender)\n- [Admin-Rechte](/wiki/admin-rechte)\n"
   },
   {
    "titel": "Sportfest",

@@ -358,6 +358,9 @@ class Wettkampf(Base):
     ranking_mode: Mapped[str] = mapped_column(String(50), nullable=False, server_default="overall")
     # number of rewarded places (1=only winner, 3=podium, etc.); None = use stages system
     rewarded_places: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # chosen Wertungen, each with its own Punktestaffelung:
+    # [{"art": "gesamt", "punkte": [100, 60, 20], "trost": 5}, ...]; None = legacy ranking_mode
+    wertungen: Mapped[list | None] = mapped_column(JSON, nullable=True)
     # what /finish awarded ({"awarded": [...], "class_awarded": [...]}) — /results shows exactly this
     result: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

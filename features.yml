@@ -1334,7 +1334,8 @@ sport:
     faehigkeiten: {use: [true, false], create: [true, false]}
     kann:
       - K.-o., Jeder gegen Jeden, Paarungsturnier
-      - Wertung, Punkte und Rangfolge einstellbar
+      - Spielwertung einstellbar (Fußball, Klassisch, Tennis, eigene)
+      - mehrere Wertungen zugleich (Gesamt, Gruppe, Klassenstufe, je auch ♂/♀), jede mit eigener Punktestaffelung
       - Teilnehmende aus Klassen, Schülern, freien Namen oder Lehrerteams
   - id: sportfest
     name: Sportfest

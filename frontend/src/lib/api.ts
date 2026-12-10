@@ -653,6 +653,7 @@ export type WettkampfOut = {
   draw_points: number;
   loss_points: number;
   ranking_mode: RankingMode;
+  wertungen?: Wertung[] | null;
   created_at: string;
   stages: WettkampfStage[];
   participants: WettkampfParticipant[];
@@ -665,18 +666,24 @@ export type RankingMode =
   | "gender" | "overall+gender"
   | "per_group+gender" | "per_group_merged" | "per_group_merged+gender";
 
+export type WertungArt = "gesamt" | "gesamt_mf" | "gruppe" | "gruppe_mf" | "stufe" | "stufe_mf";
+
+/** Eine Wertung mit eigener Punktestaffelung: punkte[i] für Platz i+1, trost für den Rest. */
+export type Wertung = { art: WertungArt; punkte: number[]; trost: number };
+
 export type WettkampfCreate = {
   title: string;
   description?: string;
   type: "knockout" | "round_robin" | "pairing";
-  max_points: number;
-  trostpreis_points: number;
+  max_points?: number;
+  trostpreis_points?: number;
   rewarded_places?: number | null;
   scoring_system?: string;
   win_points?: number;
   draw_points?: number;
   loss_points?: number;
   ranking_mode?: RankingMode;
+  wertungen?: Wertung[];
   stages?: WettkampfStageIn[];
 };
 
@@ -1242,8 +1249,9 @@ export type LueckentextSessionOut = {
 
 export type ExitTicketSummary = {
   id: number; code: string; title: string; question: string;
-  rating_enabled: boolean; status: string; response_count: number; created_at: string;
+  rating_enabled: boolean; solution: string | null; status: string; response_count: number; created_at: string;
 };
+export type ExitTicketPatch = { title?: string; question?: string; rating_enabled?: boolean; solution?: string };
 
 // ── Sitzplan (seating plans) ─────────────────────────────────────────────────
 export type SeatingItemKind = "table1" | "table2" | "teacher" | "chair" | "cabinet" | "board" | "smartboard" | "custom";
@@ -3222,8 +3230,10 @@ export const api = {
   },
   exitTicket: {
     list: () => apiFetch<ExitTicketSummary[]>("exit-ticket"),
-    create: (body: { title: string; question: string; rating_enabled?: boolean }) =>
+    create: (body: { title: string; question: string; rating_enabled?: boolean; solution?: string }) =>
       apiFetch<{ id: number; code: string }>("exit-ticket", { method: "POST", body: JSON.stringify(body) }),
+    update: (code: string, body: ExitTicketPatch) =>
+      apiFetch<unknown>(`exit-ticket/${code}`, { method: "PATCH", body: JSON.stringify(body) }),
     clone: (code: string) =>
       apiFetch<{ id: number; code: string }>(`exit-ticket/${code}/clone`, { method: "POST" }),
     delete: (code: string) => apiFetch<void>(`exit-ticket/${code}`, { method: "DELETE" }),

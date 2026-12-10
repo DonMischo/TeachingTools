@@ -264,6 +264,7 @@ def _run_migrations(db_engine):
         "ALTER TABLE classes ADD COLUMN IF NOT EXISTS class_name VARCHAR(100)",
         "ALTER TABLE pixel_projekte ADD COLUMN IF NOT EXISTS autor VARCHAR(100)",
         "ALTER TABLE wettkampf ADD COLUMN IF NOT EXISTS result JSON",
+        "ALTER TABLE wettkampf ADD COLUMN IF NOT EXISTS wertungen JSON",
         "ALTER TABLE algo_fortschritt ADD COLUMN IF NOT EXISTS wertung JSON NOT NULL DEFAULT '{}'",
         "ALTER TABLE karten_quiz_staende ADD COLUMN IF NOT EXISTS verlauf JSON NOT NULL DEFAULT '{}'",
         "ALTER TABLE karten_lernstaende ADD COLUMN IF NOT EXISTS erfolge JSON NOT NULL DEFAULT '[]'",

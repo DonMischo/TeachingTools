@@ -6,18 +6,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, WettkampfOut } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { useAvailability } from "@/hooks/useAvailability";
-
-const TYPE_LABELS: Record<string, string> = {
-  knockout: "K.O.-System",
-  round_robin: "Jeder gegen Jeden",
-  pairing: "Paarungsturnier",
-};
-
-const STATUS_LABELS: Record<string, { label: string; color: string }> = {
-  draft: { label: "Entwurf", color: "text-muted" },
-  active: { label: "Läuft", color: "text-green-400" },
-  finished: { label: "Abgeschlossen", color: "text-blue-400" },
-};
+import { SimKopf } from "@/components/SimKopf";
+import { StatusPille, TYP_LABEL } from "./status";
 
 export default function WettkampfListPage() {
   const router = useRouter();
@@ -43,53 +33,46 @@ export default function WettkampfListPage() {
   }
 
   return (
-    <div className="p-6 max-w-seite mx-auto w-full">
-      <Link href="/tools" className="text-sm text-muted hover:text-fg">← Tools</Link>
-      <h1 className="text-2xl font-bold mb-2 mt-1">Wettkämpfe</h1>
-      {auth && can("wettkampf", "create") && (
-        <button
-          onClick={() => router.push("/tools/wettkampf/new")}
-          className="btn-primary mb-6 w-full"
-        >
-          + Neuer Wettkampf
-        </button>
-      )}
-
-      {isLoading && <p className="text-muted">Wird geladen…</p>}
-
-      {!isLoading && list.length === 0 && (
-        <p className="text-muted">Noch keine Wettkämpfe vorhanden.</p>
-      )}
-
-      <div className="space-y-3">
-        {list.map((w) => {
-          const st = STATUS_LABELS[w.status] ?? STATUS_LABELS.draft;
-          return (
-            <div
-              key={w.id}
-              className="flex items-center gap-4 p-4 border border-line bg-surface rounded-xl hover:border-accent transition-colors cursor-pointer"
-              onClick={() => router.push(`/tools/wettkampf/${w.id}`)}
-            >
-              <div className="flex-1 min-w-0">
-                <p className="font-semibold truncate">{w.title}</p>
-                <p className="text-sm text-muted">
-                  {TYPE_LABELS[w.type] ?? w.type} · {w.participants.length} Teilnehmer
-                </p>
-              </div>
-              <span className={`text-sm font-medium shrink-0 ${st.color}`}>{st.label}</span>
-              {auth && (
-                <button
-                  onClick={(e) => { e.stopPropagation(); handleDelete(w); }}
-                  disabled={deleting === w.id}
-                  className="text-muted hover:text-red-400 transition-colors shrink-0 text-sm"
-                >
-                  🗑
-                </button>
-              )}
-            </div>
-          );
-        })}
+    <div className="page">
+      <div>
+        <Link href="/tools" className="text-sm text-muted hover:text-fg">← Tools</Link>
+        <SimKopf titel="🏆 Wettkämpfe" action={auth && can("wettkampf", "create") && (
+          <button onClick={() => router.push("/tools/wettkampf/new")} className="btn-primary">
+            + Neuer Wettkampf
+          </button>
+        )}>
+          Turniere zwischen Klassen oder Teams: K.O., Jeder gegen Jeden oder freie Paarungen. Am Ende gehen die Hauspunkte an die Klassen.
+        </SimKopf>
       </div>
+
+      <section className="card divide-y divide-line">
+        {isLoading && <p className="p-4 text-sm text-muted">Wird geladen…</p>}
+        {!isLoading && list.length === 0 && (
+          <p className="p-4 text-sm text-muted">Noch keine Wettkämpfe vorhanden.</p>
+        )}
+        {list.map((w) => (
+          <div
+            key={w.id}
+            className="flex items-center gap-3 px-4 py-3 hover:bg-surface-hover transition-colors cursor-pointer"
+            onClick={() => router.push(`/tools/wettkampf/${w.id}`)}
+          >
+            <StatusPille status={w.status} />
+            <span className="font-semibold truncate">{w.title}</span>
+            <span className="text-sm text-muted truncate">
+              {TYP_LABEL[w.type] ?? w.type} · {w.participants.length} Teilnehmer
+            </span>
+            {auth && (
+              <button
+                onClick={(e) => { e.stopPropagation(); handleDelete(w); }}
+                disabled={deleting === w.id}
+                className="ml-auto text-sm text-bad hover:underline shrink-0"
+              >
+                Löschen
+              </button>
+            )}
+          </div>
+        ))}
+      </section>
     </div>
   );
 }

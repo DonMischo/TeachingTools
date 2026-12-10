@@ -1191,7 +1191,8 @@ export const FEATURE_HELP: Record<string, FeatureHelp> = {
     intro: "Turniere erstellen, Spielpläne verwalten und Ergebnisse eintragen.",
     sections: [
       { label: "▶️ Starten", text: "»+ Neuer Wettkampf«: Typ wählen (K.O. / Jeder gegen Jeden / Paarungsturnier), Wertung, Punkte & Rangfolge — dann die Matches verwalten." },
-      { label: "👤 Teilnehmer", text: "Aus Klassen/Schülern, mit manuellen Namen oder als Lehrerteam hinzufügen." },
+      { label: "👤 Teilnehmer", text: "Aus Klassen/Schülern, mit manuellen Namen oder als Lehrerteam hinzufügen. Darunter Gruppen zuweisen (von Hand oder nach Klassenstufe)." },
+      { label: "🏅 Wertungen", text: "Mehrere Wertungen gleichzeitig wählen (Gesamt, Gruppe, Klassenstufe, je auch ♂/♀). Jede hat ihre eigene Punktestaffel je Platz plus Restpunkte; die Punkte werden addiert." },
     ],
   },
   sportfest: {
