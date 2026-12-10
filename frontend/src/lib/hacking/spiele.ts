@@ -34,7 +34,7 @@ export const SPIELE: Spiel[] = [
     anleitung: "Ein geheimer Code aus vier Symbolen. Nach jedem Versuch zeigt das Schloss, wie viele richtig sitzen (Treffer) und wie viele nur vorkommen (Beinahe). Acht Versuche." },
   { id: "segmente", titel: "Segment-Hack", icon: "🦠", vorbild: "D1ALogue",
     kurz: "Segmente verschmelzen, Viren stoppen", farbe: "#ff7a59",
-    anleitung: "Tausche zwei Nachbarn: Drei Segmente gleicher Farbe und Stufe in einer Reihe verschmelzen zur nächsten Stufe, vier laden die Farbe auf (drei Ladungen färben ein Segment um). Achte auf Viren, Bomben und blockierte Felder – und auf den Akku. Acht Ebenen." },
+    anleitung: "Zieh ein Segment des Rads auf ein beliebiges anderes, sie tauschen den Platz: Drei Segmente gleicher Farbe und Stufe in einer Reihe (im Ring oder von innen nach außen) verschmelzen dort, wo dein Zug endet, zur nächsten Stufe; Neue fallen von außen zum Kern nach. Vier laden die Farbe auf (drei Ladungen färben ein Segment um). Achte auf Viren, Bomben und blockierte Felder – und auf den Akku. Acht Ebenen." },
   { id: "nadel", titel: "Nadel-Hack", icon: "💉", vorbild: "BioShock 2",
     kurz: "Die Nadel im richtigen Moment stoppen", farbe: "#5affc4",
     anleitung: "Eine Nadel pendelt über die Leiste. Stoppe sie mit Klick oder Leertaste in der grünen Zone, der blaue Kern gibt Bonus. Rote Zonen lösen Alarm aus – zweimal und die Verbindung ist weg. Fünf Runden, jede schneller." },

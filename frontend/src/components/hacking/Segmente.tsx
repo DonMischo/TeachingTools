@@ -9,11 +9,27 @@ import { Ergebnis, type Erg, type SpielProps } from "./Konsole";
 const FORM = ["◆", "●", "▲", "■"];
 const STUFE = ["", "I", "II", "III", "IV", "V"];
 
+const MITTE = 210, KERN = 46, AUSSEN = 200;
+const pol = (r: number, w: number): [number, number] => [MITTE + r * Math.cos(w), MITTE + r * Math.sin(w)];
+/** Ringstück: Index x (0 oben mittig), Schicht y (0 innen). */
+function stueck(x: number, y: number, w: number, h: number) {
+  const dick = (AUSSEN - KERN) / h, spalt = 3;
+  const schritt = (Math.PI * 2) / w;
+  const a0 = -Math.PI / 2 - schritt / 2 + x * schritt, a1 = a0 + schritt;
+  const r0 = KERN + y * dick + spalt, r1 = KERN + (y + 1) * dick - spalt;
+  const da0 = spalt / r1, da1 = spalt / r0;
+  const [p1x, p1y] = pol(r1, a0 + da0), [p2x, p2y] = pol(r1, a1 - da0), [p3x, p3y] = pol(r0, a1 - da1), [p4x, p4y] = pol(r0, a0 + da1);
+  const [mx, my] = pol((r0 + r1) / 2, (a0 + a1) / 2);
+  const d = `M${p1x} ${p1y}A${r1} ${r1} 0 0 1 ${p2x} ${p2y}L${p3x} ${p3y}A${r0} ${r0} 0 0 0 ${p4x} ${p4y}Z`;
+  return { d, mx, my, r: (r1 - r0) / 2 };
+}
+
 export default function Segmente({ onEnde, onNochmal, onZurueck }: SpielProps) {
   const r = useRef(zufall(neuerSeed()));
   const [ebene, setEbene] = useState(0);
   const [brett, setBrett] = useState<Brett>(() => neu(r.current, EBENEN[0]));
   const [gewaehlt, setGewaehlt] = useState<number | null>(null);
+  const [zieh, setZieh] = useState<number | null>(null);
   const [farbModus, setFarbModus] = useState<number | null>(null);
   const [best, setBest] = useState<number[]>(() => EBENEN.map(() => 0));
   const [erg, setErg] = useState<Erg | null>(null);
@@ -37,12 +53,20 @@ export default function Segmente({ onEnde, onNochmal, onZurueck }: SpielProps) {
   const klick = (i: number) => {
     if (brett.ende) return;
     if (farbModus !== null) { uebernehme(umfaerben(brett, i, farbModus, r.current)); setFarbModus(null); return; }
-    if (gewaehlt === null) { if (brett.z[i].art !== "block") setGewaehlt(i); return; }
+    if (gewaehlt === null) { if (brett.z[i].art === "seg" || brett.z[i].art === "fused") setGewaehlt(i); return; }
     if (gewaehlt === i) { setGewaehlt(null); return; }
-    const nah = Math.abs(gewaehlt - i) === 1 && Math.floor(gewaehlt / e.w) === Math.floor(i / e.w) || Math.abs(gewaehlt - i) === e.w;
-    if (!nah) { setGewaehlt(brett.z[i].art === "block" ? null : i); return; }
     uebernehme(tausch(brett, gewaehlt, i, r.current));
     setGewaehlt(null);
+  };
+  /** Ziehen und Loslassen auf einem anderen Feld tauscht; Loslassen auf demselben Feld ist ein Klick. */
+  const los = (ev: React.PointerEvent) => {
+    const von = zieh; setZieh(null);
+    if (von === null) return;
+    const ziel = document.elementFromPoint(ev.clientX, ev.clientY)?.closest("[data-i]")?.getAttribute("data-i");
+    if (ziel == null) return;
+    const j = Number(ziel);
+    if (j === von) klick(von);
+    else if (farbModus === null && !brett.ende) { uebernehme(tausch(brett, von, j, r.current)); setGewaehlt(null); }
   };
 
   const [fort, ziel] = fortschritt(brett);
@@ -70,29 +94,39 @@ export default function Segmente({ onEnde, onNochmal, onZurueck }: SpielProps) {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[auto_1fr] items-start">
-        <div className="hx-box p-2 self-start max-w-full overflow-x-auto">
-          <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${e.w}, 3rem)` }}>
+        <div className="hx-box p-2 self-start max-w-full">
+          <svg viewBox="0 0 420 420" className="w-full" style={{ maxWidth: 460, touchAction: "none", userSelect: "none" }} role="group" aria-label="Rad aus Segmenten"
+            onPointerUp={los} onPointerLeave={() => setZieh(null)}>
+            <circle cx={MITTE} cy={MITTE} r={KERN - 8} style={{ fill: "#04141a", stroke: "#6b7f86", strokeWidth: 3 }} />
+            <text x={MITTE} y={MITTE + 4} textAnchor="middle" style={{ fill: "#6b7f86", fontSize: 11, fontFamily: "monospace" }}>KERN</text>
             {brett.z.map((c, i) => {
+              if (c.art === "leer") return null;
+              const x = i % e.w, y = Math.floor(i / e.w);
+              const g = stueck(x, y, e.w, e.h);
               const farbe = c.art === "seg" ? FARBEN[c.farbe] : "#6b7f86";
-              const an = gewaehlt === i;
+              const an = gewaehlt === i || zieh === i;
+              const kleiner = Math.min(g.r * 1.3, 26);
               return (
-                <button key={i} onClick={() => klick(i)} disabled={!!brett.ende || (c.art === "block" && farbModus === null)} tabIndex={c.art === "block" ? -1 : 0}
-                  aria-label={c.art === "block" ? "Blockiertes Feld" : c.art === "fused" ? "Verschmolzenes Feld" : `${NAMEN[c.farbe]} Stufe ${c.stufe}${c.virus ? ", Virus" : ""}${c.bombe ? ", Bombe" : ""}`}
-                  className={`hx-feld relative h-12 w-12 text-xl ${an ? "rand" : ""}`}
-                  style={{
-                    borderColor: farbe, color: farbe,
-                    background: c.art === "block" ? "repeating-linear-gradient(45deg,#0b1a1f 0 4px,#122730 4px 8px)" : `color-mix(in srgb, ${farbe} ${12 + c.stufe * 9}%, #04141a)`,
-                    boxShadow: c.art === "seg" ? `0 0 ${4 + c.stufe * 3}px ${farbe}` : undefined,
-                    opacity: c.art === "block" ? 0.7 : 1,
-                  }}>
-                  {c.art === "block" ? "▨" : c.art === "fused" ? "⛓" : FORM[c.farbe]}
-                  {c.art === "seg" && c.stufe > 1 && <span className="absolute left-0.5 bottom-0 text-[10px] font-black text-white">{STUFE[c.stufe]}</span>}
-                  {c.virus > 0 && <span className="absolute right-0.5 top-0 text-[10px] font-black" style={{ color: "#ff4d6d" }}>☣{c.virus}</span>}
-                  {c.bombe > 0 && <span className="absolute right-0.5 bottom-0 text-[10px] font-black text-white">💣{c.bombe}</span>}
-                </button>
+                <g key={i} data-i={i} style={{ cursor: c.art === "block" ? "not-allowed" : "grab" }} tabIndex={c.art === "block" || brett.ende ? -1 : 0} role="button"
+                  onPointerDown={ev => { if (!brett.ende && c.art !== "block") { setZieh(i); (ev.target as Element).releasePointerCapture?.(ev.pointerId); } }}
+                  onKeyDown={ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); klick(i); } }}
+                  aria-label={c.art === "block" ? "Blockiertes Feld" : c.art === "fused" ? "Verschmolzenes Feld" : `${NAMEN[c.farbe]} Stufe ${c.stufe}, Schicht ${y + 1}, Index ${x + 1}${c.virus ? ", Virus" : ""}${c.bombe ? ", Bombe" : ""}`}>
+                  <path data-i={i} d={g.d} style={{
+                    fill: c.art === "block" ? "#10222a" : `color-mix(in srgb, ${farbe} ${10 + c.stufe * 9}%, #04141a)`,
+                    stroke: an ? "#ffffff" : farbe, strokeWidth: an ? 3.5 : 2, opacity: c.art === "block" ? 0.7 : 1,
+                    filter: c.art === "seg" ? `drop-shadow(0 0 ${2 + c.stufe * 1.5}px ${farbe})` : undefined,
+                    strokeDasharray: c.art === "block" ? "4 3" : undefined,
+                  }} />
+                  <text data-i={i} x={g.mx} y={g.my + kleiner * 0.35} textAnchor="middle" style={{ fill: farbe, fontSize: kleiner, pointerEvents: "none" }}>
+                    {c.art === "block" ? "▨" : c.art === "fused" ? "⛓" : FORM[c.farbe]}
+                  </text>
+                  {c.art === "seg" && c.stufe > 1 && <text x={g.mx - g.r * 0.9} y={g.my + g.r * 0.85} style={{ fill: "#fff", fontSize: 10, fontWeight: 900, pointerEvents: "none" }}>{STUFE[c.stufe]}</text>}
+                  {c.virus > 0 && <text x={g.mx + g.r * 0.2} y={g.my - g.r * 0.55} style={{ fill: "#ff4d6d", fontSize: 10, fontWeight: 900, pointerEvents: "none" }}>☣{c.virus}</text>}
+                  {c.bombe > 0 && <text x={g.mx + g.r * 0.2} y={g.my + g.r * 0.9} style={{ fill: "#fff", fontSize: 10, fontWeight: 900, pointerEvents: "none" }}>💣{c.bombe}</text>}
+                </g>
               );
             })}
-          </div>
+          </svg>
         </div>
 
         <div className="flex flex-col gap-3">
@@ -111,8 +145,8 @@ export default function Segmente({ onEnde, onNochmal, onZurueck }: SpielProps) {
             </div>
             {farbModus !== null && <p className="text-xs mt-2 hx-glow">Klicke ein Segment, das {NAMEN[farbModus]} werden soll.</p>}
           </div>
-          <p className="hx-mono text-xs opacity-70" aria-live="polite">{brett.meldung || `PUNKTE ${brett.punkte} · Tausche zwei Nachbarn.`}</p>
-          <p className="hx-mono text-[11px] opacity-60">Gleiche Farbe und Stufe: drei in einer Reihe verschmelzen zur nächsten Stufe. Vier laden die Farbe auf. ▨ blockiert · ⛓ verschmolzen (verschiebbar, aber nicht verschmelzbar)</p>
+          <p className="hx-mono text-xs opacity-70" aria-live="polite">{brett.meldung || `PUNKTE ${brett.punkte} · Zieh ein Segment auf ein anderes: sie tauschen.`}</p>
+          <p className="hx-mono text-[11px] opacity-60">Ziehe ein Segment auf ein beliebiges anderes (oder tippe zwei an): sie tauschen. Drei gleiche in einer Reihe, im Ring oder von innen nach außen, verschmelzen dort, wo dein Zug endet; Segmente fallen von außen zum Kern nach. Vier laden die Farbe auf. ▨ blockiert · ⛓ tauschbar, aber nicht verschmelzbar. Ein Zug ohne Reihe wird abgebrochen und kostet nichts.</p>
         </div>
       </div>
 

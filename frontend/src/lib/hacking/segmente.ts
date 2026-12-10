@@ -1,7 +1,9 @@
 /**
  * Segment-Hack (Vorbild: D1ALogue, eigene Regeln und Zahlen).
- * Ein Brett aus Segmenten in Farben. Zwei Nachbarn tauschen; entsteht eine Reihe aus drei oder mehr
- * Segmenten gleicher Farbe und Stufe, verschmelzen sie zu einem Segment der nächsthöheren Stufe.
+ * Ein Rad aus Ringen (Schichten, 0 = innen am Kern) und Sektoren (Indizes, rundherum). Zwei beliebige
+ * Segmente tauschen den Platz; entsteht eine Reihe aus drei oder mehr Segmenten gleicher Farbe und Stufe
+ * (im Ring, auch über die Naht, oder von innen nach außen), verschmelzen sie auf dem Feld, auf dem der Zug
+ * endet, zum Segment der nächsthöheren Stufe. Lücken füllen Segmente, die von außen zum Kern hin fallen.
  * Vier in einer Reihe laden zusätzlich die Farbe auf; mit drei Ladungen färbst du ein Segment um.
  * Gefahren: Viren (breiten sich nach einigen Zügen aus, sterben mit dem Segment), Bomben
  * (sprengen nach einigen Zügen die Nachbarn weg), blockierte Felder (unbeweglich, nicht verschmelzbar)
@@ -14,7 +16,7 @@ export const NAMEN = ["Cyan", "Magenta", "Gelb", "Grün"] as const;
 export const MAX_STUFE = 5;
 export const LADUNG_FUER_UMFAERBEN = 3;
 
-export type Art = "seg" | "block" | "fused";
+export type Art = "seg" | "block" | "fused" | "leer";
 export type Zelle = { art: Art; farbe: number; stufe: number; virus: number; bombe: number };
 
 export type Ziel =
@@ -37,22 +39,22 @@ export type Ebene = {
 const basis = { bloecke: 0, verschmolzen: 0, viren: 0, virenTakt: 4, virenLimit: 9, bomben: 0, bombenChance: 0, bombenTakt: 6 };
 
 export const EBENEN: Ebene[] = [
-  { ...basis, name: "Erster Anschluss", text: "Tausche Nachbarn, bis drei in einer Reihe stehen. Erreiche die Punkte, bevor der Akku leer ist.",
-    w: 6, h: 6, farben: 3, ziel: { art: "punkte", wert: 600 }, zuege: 16 },
+  { ...basis, name: "Erster Anschluss", text: "Zieh ein Segment auf ein anderes, sie tauschen den Platz. Drei gleiche in einer Reihe (im Ring oder von innen nach außen) verschmelzen. Erreiche die Punkte, bevor der Akku leer ist.",
+    w: 6, h: 4, farben: 3, ziel: { art: "punkte", wert: 450 }, zuege: 14 },
   { ...basis, name: "Aufrüsten", text: "Drei gleiche (Farbe und Stufe) verschmelzen zu einem höheren Segment. Baue zwei Segmente der Stufe 3.",
-    w: 6, h: 6, farben: 4, ziel: { art: "stufe", stufe: 3, anzahl: 2 }, zuege: 26 },
-  { ...basis, name: "Aufladen", text: "Vier in einer Reihe laden eine Farbe auf; drei Ladungen färben ein beliebiges Segment um. Sammle 5 Ladungen.",
-    w: 6, h: 6, farben: 3, ziel: { art: "ladung", wert: 5 }, zuege: 24 },
-  { ...basis, name: "Verriegelt", text: "Blockierte Felder (▨) bewegen sich nicht, verschmolzene (⛓) lassen sich schieben, aber nicht verschmelzen.",
-    w: 7, h: 7, farben: 4, ziel: { art: "punkte", wert: 750 }, zuege: 24, bloecke: 6, verschmolzen: 4 },
+    w: 6, h: 4, farben: 4, ziel: { art: "stufe", stufe: 3, anzahl: 2 }, zuege: 22 },
+  { ...basis, name: "Aufladen", text: "Vier in einer Reihe laden eine Farbe auf; drei Ladungen färben ein beliebiges Segment um. Sammle 4 Ladungen.",
+    w: 6, h: 4, farben: 3, ziel: { art: "ladung", wert: 4 }, zuege: 22 },
+  { ...basis, name: "Verriegelt", text: "Blockierte Felder (▨) bewegen sich nicht, verschmolzene (⛓) lassen sich tauschen, aber nicht verschmelzen.",
+    w: 7, h: 4, farben: 4, ziel: { art: "punkte", wert: 600 }, zuege: 20, bloecke: 4, verschmolzen: 3 },
   { ...basis, name: "Infektion", text: "Viren (☣) befallen nach einigen Zügen ihre Nachbarn. Verschmelze befallene Segmente, um sie zu löschen.",
-    w: 7, h: 7, farben: 4, ziel: { art: "viren", wert: 4 }, zuege: 26, viren: 3, virenTakt: 4, virenLimit: 9 },
+    w: 7, h: 4, farben: 4, ziel: { art: "viren", wert: 4 }, zuege: 22, viren: 3, virenTakt: 4, virenLimit: 10 },
   { ...basis, name: "Zeitzünder", text: "Geladene Segmente (💣) sprengen ihre Nachbarn weg. Verschmelze sie rechtzeitig und entschärfe 3.",
-    w: 7, h: 7, farben: 4, ziel: { art: "bomben", wert: 3 }, zuege: 26, bomben: 2, bombenChance: 0.05, bombenTakt: 6 },
+    w: 7, h: 4, farben: 4, ziel: { art: "bomben", wert: 3 }, zuege: 24, bomben: 2, bombenChance: 0.05, bombenTakt: 6 },
   { ...basis, name: "Mischbetrieb", text: "Sperren, Viren und Bomben zusammen. Hole die Punkte.",
-    w: 7, h: 7, farben: 4, ziel: { art: "punkte", wert: 850 }, zuege: 28, bloecke: 4, verschmolzen: 3, viren: 2, virenTakt: 5, virenLimit: 10, bomben: 1, bombenChance: 0.03, bombenTakt: 7 },
-  { ...basis, name: "Kernschmelze", text: "Das große Brett: alles zugleich. Schmiede drei Segmente der Stufe 3.",
-    w: 8, h: 8, farben: 4, ziel: { art: "stufe", stufe: 3, anzahl: 3 }, zuege: 40, bloecke: 6, verschmolzen: 4, viren: 3, virenTakt: 5, virenLimit: 12, bomben: 1, bombenChance: 0.03, bombenTakt: 7 },
+    w: 8, h: 5, farben: 4, ziel: { art: "punkte", wert: 700 }, zuege: 24, bloecke: 4, verschmolzen: 3, viren: 2, virenTakt: 5, virenLimit: 12, bomben: 1, bombenChance: 0.03, bombenTakt: 7 },
+  { ...basis, name: "Kernschmelze", text: "Das große Rad: alles zugleich. Schmiede drei Segmente der Stufe 3.",
+    w: 8, h: 6, farben: 4, ziel: { art: "stufe", stufe: 3, anzahl: 3 }, zuege: 34, bloecke: 5, verschmolzen: 4, viren: 3, virenTakt: 5, virenLimit: 14, bomben: 1, bombenChance: 0.03, bombenTakt: 7 },
 ];
 
 export type Brett = {
@@ -65,9 +67,13 @@ export type Brett = {
 };
 
 const leer = (): Zelle => ({ art: "seg", farbe: 0, stufe: 1, virus: 0, bombe: 0 });
+const hohl = (): Zelle => ({ art: "leer", farbe: 0, stufe: 1, virus: 0, bombe: 0 });
+/** Nachbarn im Rad: im Ring rundherum (x wickelt um), nach innen und außen (y). */
 const nachbarn4 = (i: number, w: number, h: number): number[] => {
   const x = i % w, y = Math.floor(i / w), n: number[] = [];
-  if (x > 0) n.push(i - 1); if (x < w - 1) n.push(i + 1); if (y > 0) n.push(i - w); if (y < h - 1) n.push(i + w);
+  n.push(y * w + (x + w - 1) % w);
+  if (w > 2) n.push(y * w + (x + 1) % w);
+  if (y > 0) n.push(i - w); if (y < h - 1) n.push(i + w);
   return n;
 };
 
@@ -75,18 +81,26 @@ const nachbarn4 = (i: number, w: number, h: number): number[] => {
 export function treffer(z: Zelle[], w: number, h: number): { zellen: number[]; reihe: number }[] {
   const ok = (i: number, j: number) => z[i].art === "seg" && z[j].art === "seg" && z[i].farbe === z[j].farbe && z[i].stufe === z[j].stufe;
   const markiert = new Map<number, number>(); // Zelle → längste Reihe durch sie
-  const reihe = (start: number, schritt: number, anzahl: number) => {
+  const lauf = (ids: number[], kreis: boolean) => {
+    const n = ids.length;
+    let start = 0;
+    if (kreis) {
+      let f = -1;
+      for (let k = 0; k < n; k++) if (!ok(ids[(k + n - 1) % n], ids[k])) { f = k; break; }
+      if (f < 0) { if (n >= 3 && z[ids[0]].art === "seg") for (const i of ids) markiert.set(i, Math.max(markiert.get(i) ?? 0, n)); return; }
+      start = f;
+    }
     let a = 0;
-    while (a < anzahl) {
+    while (a < n) {
       let b = a;
-      while (b + 1 < anzahl && ok(start + a * schritt, start + (b + 1) * schritt)) b++;
+      while (b + 1 < n && ok(ids[(start + b) % n], ids[(start + b + 1) % n])) b++;
       const len = b - a + 1;
-      if (len >= 3 && z[start + a * schritt].art === "seg") for (let k = a; k <= b; k++) markiert.set(start + k * schritt, Math.max(markiert.get(start + k * schritt) ?? 0, len));
+      if (len >= 3 && z[ids[(start + a) % n]].art === "seg") for (let k = a; k <= b; k++) { const i = ids[(start + k) % n]; markiert.set(i, Math.max(markiert.get(i) ?? 0, len)); }
       a = b + 1;
     }
   };
-  for (let y = 0; y < h; y++) reihe(y * w, 1, w);
-  for (let x = 0; x < w; x++) reihe(x, w, h);
+  for (let y = 0; y < h; y++) lauf(Array.from({ length: w }, (_, x) => y * w + x), true);
+  for (let x = 0; x < w; x++) lauf(Array.from({ length: h }, (_, y) => y * w + x), false);
   const gruppen: { zellen: number[]; reihe: number }[] = [];
   const gesehen = new Set<number>();
   for (const start of markiert.keys()) {
@@ -107,24 +121,25 @@ function neuesSegment(e: Ebene, r: Zufall): Zelle {
   return { art: "seg", farbe: ganz(r, e.farben), stufe: 1, virus: 0, bombe: r() < e.bombenChance ? e.bombenTakt : 0 };
 }
 
-/** Füllt die Felder `idx` neu, ohne dass dabei von selbst eine Reihe entsteht (sonst gäbe es Gratis-Kaskaden). */
-function fuelle(z: Zelle[], idx: number[], e: Ebene, r: Zufall) {
-  const { w, h } = e;
-  idx.forEach(i => { z[i] = { ...z[i], art: "seg", farbe: -(i + 1), virus: 0, bombe: 0, stufe: 1 }; });
-  for (const i of idx) {
-    const n = neuesSegment(e, r);
-    const x = i % w, y = Math.floor(i / w);
-    const gleich = (a: number, b: number) => a >= 0 && a < w * h && b >= 0 && b < w * h && z[a].art === "seg" && z[b].art === "seg" && z[a].farbe === z[b].farbe;
-    const farben = mische(r, Array.from({ length: e.farben }, (_, f) => f));
-    let gewaehlt = farben[0];
-    for (const f of farben) {
-      z[i].farbe = f;
-      const waag = (x >= 2 && gleich(i - 1, i) && gleich(i - 2, i)) || (x >= 1 && x < w - 1 && gleich(i - 1, i) && gleich(i + 1, i)) || (x < w - 2 && gleich(i + 1, i) && gleich(i + 2, i));
-      const senk = (y >= 2 && gleich(i - w, i) && gleich(i - 2 * w, i)) || (y >= 1 && y < h - 1 && gleich(i - w, i) && gleich(i + w, i)) || (y < h - 2 && gleich(i + w, i) && gleich(i + 2 * w, i));
-      if (!waag && !senk) { gewaehlt = f; break; }
-    }
-    z[i] = { ...n, farbe: gewaehlt };
+/** Segmente fallen nach innen zum Kern, bis sie auf ein Segment oder einen Block treffen. */
+export function senke(z: Zelle[], w: number, h: number) {
+  for (let x = 0; x < w; x++) for (let y = 1; y < h; y++) {
+    const i = y * w + x;
+    if (z[i].art === "leer" || z[i].art === "block") continue;
+    let k = y;
+    while (k > 0 && z[(k - 1) * w + x].art === "leer") k--;
+    if (k !== y) { z[k * w + x] = z[i]; z[i] = hohl(); }
   }
+}
+
+/** Neue Segmente fallen von außen nach; Lücken unter einem Block füllen sich an Ort und Stelle. */
+function auffuellen(z: Zelle[], e: Ebene, r: Zufall) {
+  const { w, h } = e;
+  for (let n = 0; n <= h; n++) {
+    senke(z, w, h);
+    for (let x = 0; x < w; x++) { const i = (h - 1) * w + x; if (z[i].art === "leer") z[i] = neuesSegment(e, r); }
+  }
+  for (let i = 0; i < w * h; i++) if (z[i].art === "leer") z[i] = neuesSegment(e, r);
 }
 
 /** Löst alle Reihen auf (mit Kaskaden); `bevorzugt` sind die Felder, auf denen die Verschmelzung landen soll. */
@@ -148,8 +163,10 @@ function loese(b: Brett, r: Zufall, bevorzugt: number[] = []): Brett {
       const ziel = bevorzugt.find(i => g.zellen.includes(i)) ?? g.zellen[0];
       const weg = g.zellen.filter(i => i !== ziel);
       z[ziel] = { art: "seg", farbe, stufe: Math.min(MAX_STUFE, hoechste + 1), virus: 0, bombe: 0 };
-      fuelle(z, weg, b.ebene, r);
+      for (const i of weg) z[i] = hohl();
     }
+    senke(z, w, h);
+    auffuellen(z, b.ebene, r);
     kaskade++;
     bevorzugt = [];
   }
@@ -196,12 +213,16 @@ export function hatZug(z: Zelle[], w: number, h: number): boolean {
   return tausche(z, w, h).length > 0;
 }
 
-/** Alle gültigen Tausche (Paare von Feldern). */
+const beweglich = (c: Zelle) => c.art === "seg" || c.art === "fused";
+
+/** Alle gültigen Tausche: zwei beliebige bewegliche Felder, die danach eine Reihe ergeben. */
 export function tausche(z: Zelle[], w: number, h: number): [number, number][] {
   const aus: [number, number][] = [];
   for (let i = 0; i < w * h; i++) {
-    for (const j of [i + 1 < w * h && i % w < w - 1 ? i + 1 : -1, i + w < w * h ? i + w : -1]) {
-      if (j < 0 || z[i].art === "block" || z[j].art === "block") continue;
+    if (!beweglich(z[i])) continue;
+    for (let j = i + 1; j < w * h; j++) {
+      if (!beweglich(z[j]) || (z[i].art === "fused" && z[j].art === "fused")) continue;
+      if (z[i].art === "seg" && z[j].art === "seg" && z[i].farbe === z[j].farbe && z[i].stufe === z[j].stufe) continue;
       const k = z.map(c => c); [k[i], k[j]] = [k[j], k[i]];
       if (treffer(k, w, h).length) aus.push([i, j]);
     }
@@ -260,15 +281,17 @@ function takt(b: Brett, r: Zufall): Brett {
   for (const i of hochgehen) {
     const x = i % w, y = Math.floor(i / w);
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-      const nx = x + dx, ny = y + dy;
-      if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+      const nx = (x + dx + w) % w, ny = y + dy;
+      if (ny < 0 || ny >= h) continue;
       const j = ny * w + nx;
       if (z[j].art === "block") continue;
       weg.push(j); strafe += 10; gesprengt++;
     }
     meldung = "💥 Eine Bombe ist hochgegangen.";
   }
-  fuelle(z, [...new Set(weg)], { ...b.ebene, bombenChance: 0 }, r);
+  for (const i of new Set(weg)) z[i] = hohl();
+  senke(z, w, h);
+  auffuellen(z, { ...b.ebene, bombenChance: 0 }, r);
   return { ...b, z, punkte: Math.max(0, b.punkte - strafe), gesprengt, meldung };
 }
 
@@ -296,8 +319,7 @@ function mischen(b: Brett, r: Zufall): Brett {
 export function tausch(b: Brett, a: number, c: number, r: Zufall): Brett {
   if (b.ende) return b;
   const { w, h } = b.ebene;
-  const nah = nachbarn4(a, w, h).includes(c);
-  if (!nah || b.z[a].art === "block" || b.z[c].art === "block") return b;
+  if (a === c || !beweglich(b.z[a]) || !beweglich(b.z[c])) return b;
   const z = [...b.z]; [z[a], z[c]] = [z[c], z[a]];
   if (!treffer(z, w, h).length) return { ...b, meldung: "Das ergibt keine Reihe." };
   let n = loese({ ...b, z, meldung: "", zuege: b.zuege + 1 }, r, [c, a]);

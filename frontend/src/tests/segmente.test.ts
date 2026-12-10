@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EBENEN, bestZug, hatZug, neu, tausch, treffer, umfaerben, virenAnzahl, type Brett, type Zelle } from "@/lib/hacking/segmente";
+import { EBENEN, bestZug, hatZug, neu, senke, tausch, tausche, treffer, umfaerben, virenAnzahl, type Brett, type Zelle } from "@/lib/hacking/segmente";
 import { zufall } from "@/lib/hacking/zufall";
 
 /** Brett aus Zeilen: Ziffer = Farbe, B = blockiert, F = verschmolzen (Farbe 0). */
@@ -22,67 +22,110 @@ describe("Segment-Hack", () => {
     }
   });
 
-  it("drei verschmelzen zu einem Segment der nächsten Stufe, der Zug kostet Akku", () => {
-    const b = brett(["0010", "2303", "3232"]);
-    const n = tausch(b, 2, 3, zufall(1));
+  it("Reihen zählen im Ring über die Naht und von innen nach außen", () => {
+    const ring = treffer(brett(["032100"]).z, 6, 1);
+    expect(ring).toHaveLength(1);
+    expect(ring[0].zellen.sort((a, b) => a - b)).toEqual([0, 4, 5]);
+    const radial = treffer(brett(["032145", "013245", "054321"]).z, 6, 3);
+    expect(radial).toHaveLength(1);
+    expect(radial[0].zellen.sort((a, b) => a - b)).toEqual([0, 6, 12]);
+  });
+
+  it("zwei beliebige Segmente tauschen, drei gleiche verschmelzen dort, wo der Zug endet", () => {
+    const b = brett(["001232", "231230", "323123"]);
+    const n = tausch(b, 2, 11, zufall(1)); // Zeile 0 Index 2 ↔ Zeile 1 Index 5 (Wert 0): ganz woanders
     expect(n.zuege).toBe(1);
-    expect(n.z[2]).toMatchObject({ farbe: 0, stufe: 2 });
     expect(n.punkte).toBeGreaterThanOrEqual(30);
+    expect(n.z[2]).toMatchObject({ farbe: 0, stufe: 2 });
   });
 
   it("ein Tausch ohne Reihe tut nichts und kostet nichts", () => {
-    const b = brett(["0010", "2303", "3232"]);
-    const n = tausch(b, 4, 5, zufall(1));
+    const b = brett(["001232", "231230", "323123"]);
+    const n = tausch(b, 3, 4, zufall(1));
     expect(n.zuege).toBe(0);
     expect(n.z).toEqual(b.z);
   });
 
+  it("Segmente fallen zum Kern, Blöcke halten sie auf", () => {
+    const b = brett(["ccc", "ccc", "ccc"].map(z => z.replace(/c/g, "1")));
+    const z = b.z.map(c => ({ ...c }));
+    z[0] = { ...z[0], art: "leer" }; z[3] = { ...z[3], art: "leer" };
+    z[6] = { ...z[6], farbe: 2 };
+    senke(z, 3, 3);
+    expect(z[0]).toMatchObject({ art: "seg", farbe: 2 });
+    expect(z[3].art).toBe("leer"); expect(z[6].art).toBe("leer");
+    const y = b.z.map(c => ({ ...c }));
+    y[3] = { ...y[3], art: "block" }; y[0] = { ...y[0], art: "leer" }; y[6] = { ...y[6], farbe: 3 };
+    senke(y, 3, 3);
+    expect(y[0].art).toBe("leer"); expect(y[3].art).toBe("block"); expect(y[6].farbe).toBe(3);
+  });
+
+  it("nach einer Verschmelzung ist das Rad wieder voll", () => {
+    const b = brett(["001232", "231230", "323123"]);
+    const n = tausch(b, 2, 11, zufall(3));
+    expect(n.z.every(c => c.art !== "leer")).toBe(true);
+  });
+
   it("vier in einer Reihe laden die Farbe auf, drei Ladungen färben um", () => {
-    const b = brett(["00100", "23032", "32323"]);
-    const n = tausch(b, 2, 7, zufall(1));
+    const b = brett(["001023", "230131", "321212"]);
+    const n = tausch(b, 2, 8, zufall(1));
     expect(n.ladung[0]).toBe(1);
     expect(n.geladen).toBe(1);
-    const c = brett(["0013", "2332", "3223"]);
+    const c = brett(["001323", "230131", "321212"]);
     c.ladung[0] = 3;
     const u = umfaerben(c, 2, 0, zufall(1));
     expect(u.ladung[0]).toBe(0);
     expect(u.zuege).toBe(0);
     expect(u.z[2]).toMatchObject({ farbe: 0, stufe: 2 });
-    // ohne drei Ladungen passiert nichts
-    expect(umfaerben(brett(["0013", "2332", "3223"]), 2, 0, zufall(1)).z[2].farbe).toBe(1);
+    expect(umfaerben(brett(["001323", "230131", "321212"]), 2, 0, zufall(1)).z[2].farbe).toBe(1);
   });
 
   it("blockierte Felder bewegen sich nicht, verschmolzene zählen nicht für Reihen", () => {
-    expect(treffer(brett(["00F", "123", "231"]).z, 3, 3)).toEqual([]);
-    const b = brett(["B010", "2303", "3232"]);
-    expect(tausch(b, 0, 1, zufall(1)).zuege).toBe(0);
+    expect(treffer(brett(["00F000"]).z, 6, 1)).toHaveLength(1);
+    expect(treffer(brett(["00F00F"]).z, 6, 1)).toEqual([]);
+    const b = brett(["B01232", "231230", "323123"]);
+    expect(tausch(b, 0, 11, zufall(1)).zuege).toBe(0);
   });
 
   it("Viren breiten sich aus und sterben mit dem Segment", () => {
-    const b = brett(["0010", "2303", "3232", "1313"], { viren: 1, virenTakt: 3, virenLimit: 20 });
-    b.z[15].virus = 1; // unten rechts, zählt nach dem Zug herunter
-    const n = tausch(b, 2, 3, zufall(1));
+    const b = brett(["001232", "231230", "323123"], { viren: 1, virenTakt: 3, virenLimit: 20 });
+    b.z[17].virus = 1;
+    const n = tausch(b, 2, 11, zufall(1));
     expect(virenAnzahl(n)).toBeGreaterThanOrEqual(2);
-    const k = brett(["0010", "2303", "3232"], { viren: 1, virenTakt: 3, virenLimit: 20 });
+    const k = brett(["001232", "231230", "323123"], { viren: 1, virenTakt: 3, virenLimit: 20 });
     k.z[0].virus = 3;
-    const m = tausch(k, 2, 3, zufall(1));
+    const m = tausch(k, 2, 11, zufall(1));
     expect(m.viren).toBe(1);
     expect(virenAnzahl(m)).toBe(0);
   });
 
   it("Bomben sprengen nach ihrer Zeit die Nachbarn, Blöcke bleiben", () => {
-    const b = brett(["0010", "2303", "3B32", "1313"], { bombenTakt: 2 });
-    b.z[13].bombe = 1;
-    const n = tausch(b, 2, 3, zufall(1));
+    const b = brett(["001232", "231230", "32B123"], { bombenTakt: 2 });
+    b.z[9].bombe = 1;
+    const n = tausch(b, 2, 11, zufall(1));
     expect(n.gesprengt).toBeGreaterThanOrEqual(5);
-    expect(n.z[9].art).toBe("block");
+    expect(n.z[14].art).toBe("block");
   });
 
   it("Bomben entschärft man durch Verschmelzen", () => {
-    const b = brett(["0010", "2303", "3232"]);
+    const b = brett(["001232", "231230", "323123"]);
     b.z[0].bombe = 4;
-    const n = tausch(b, 2, 3, zufall(1));
+    const n = tausch(b, 2, 11, zufall(1));
     expect(n.bomben).toBe(1);
+  });
+
+  it("das Rad bleibt immer lösbar: nach jedem Zug gibt es einen weiteren", () => {
+    for (const e of EBENEN) for (let s = 1; s <= 8; s++) {
+      const r = zufall(s * 7);
+      let b = neu(r, e);
+      for (let i = 0; i < 25 && !b.ende; i++) {
+        const m = tausche(b.z, e.w, e.h);
+        expect(m.length).toBeGreaterThan(0);
+        const [x, y] = m[Math.floor(r() * m.length)];
+        b = tausch(b, x, y, r);
+        expect(b.z.every(c => c.art !== "leer")).toBe(true);
+      }
+    }
   });
 
   it("ein einfacher Spieler schafft die erste Ebene meistens", () => {
@@ -97,8 +140,8 @@ describe("Segment-Hack", () => {
   });
 
   it("achtet auf Ende: Akku leer", () => {
-    let b = brett(["0010", "2303", "3232"], { zuege: 1, ziel: { art: "punkte", wert: 99999 } });
-    b = tausch(b, 2, 3, zufall(1));
+    let b = brett(["001232", "231230", "323123"], { zuege: 1, ziel: { art: "punkte", wert: 99999 } });
+    b = tausch(b, 2, 11, zufall(1));
     expect(b.ende).toBe("akku");
   });
 });
