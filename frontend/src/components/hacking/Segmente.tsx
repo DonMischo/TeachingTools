@@ -165,16 +165,26 @@ export default function Segmente({ onEnde, onNochmal, onZurueck }: SpielProps) {
     const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse());
     return { x: p.x, y: p.y };
   };
+  /** Welches Feld liegt an dieser Stelle? Rechnerisch, nicht über das Bild: gleitende Segmente würden sonst falsche Felder melden. */
+  const feldBei = (p: { x: number; y: number }): number | null => {
+    const dx = p.x - MITTE, dy = p.y - MITTE, rad = Math.hypot(dx, dy);
+    if (rad < KERN || rad >= AUSSEN) return null;
+    const y = Math.floor(((rad - KERN) / (AUSSEN - KERN)) * e.h);
+    const schritt = (Math.PI * 2) / e.w;
+    let w = Math.atan2(dy, dx) + Math.PI / 2 + schritt / 2;
+    w = ((w % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    return y * e.w + (Math.floor(w / schritt) % e.w);
+  };
   const bewege = (ev: React.PointerEvent) => {
     if (!pfad.length) return;
     const p = svgPunkt(ev);
-    if (p) setZeiger(p);
-    const t = document.elementFromPoint(ev.clientX, ev.clientY)?.closest("[data-i]")?.getAttribute("data-i");
-    if (t == null) return;
-    const j = Number(t);
-    if (j === pfad[pfad.length - 1] || brett.z[j].art === "block" || brett.z[j].art === "leer") return;
-    if (pfad.length >= 2 && j === pfad[pfad.length - 2]) setPfad(pfad.slice(0, -1)); // zurück = Schritt zurücknehmen
-    else if (!pfad.includes(j) && pfad.length < MAX_PFAD) setPfad([...pfad, j]);
+    if (!p) return;
+    setZeiger(p);
+    const j = feldBei(p);
+    if (j === null || j === pfad[pfad.length - 1] || brett.z[j].art === "block" || brett.z[j].art === "leer") return;
+    const k = pfad.indexOf(j);
+    if (k >= 0) setPfad(pfad.slice(0, k + 1)); // zurück auf ein früheres Feld: der Weg ab dort wird zurückgenommen
+    else if (pfad.length < MAX_PFAD) setPfad([...pfad, j]); // ein Schritt pro neu betretenem Feld
   };
 
   const [fort, ziel] = fortschritt(brett);
