@@ -43,8 +43,8 @@ describe("Simulationen mit festem Reiter (TaskCrawler-Stationen)", () => {
     expect(screen.queryByText("PPM")).not.toBeInTheDocument();
     expect((document.querySelector("textarea") as HTMLTextAreaElement).value).toMatch(/^P2/);
   });
-  it("Digitale Bilder frei: Reiter und Formatwahl da", () => {
-    render(<DigitaleBilder />);
+  it("Digitale Bilder frei: Reiter da, auf »Pixel & Bits« die Formatwahl", () => {
+    render(<DigitaleBilder start="pixel" />);
     expect(screen.getByRole("button", { name: /Bildfunk/ })).toBeInTheDocument();
     expect(screen.getByText("PBM")).toBeInTheDocument();
     expect(screen.getByText("PPM")).toBeInTheDocument();
