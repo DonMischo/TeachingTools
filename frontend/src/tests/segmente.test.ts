@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EBENEN, bestZug, hatZug, neu, senke, tausch, tausche, treffer, umfaerben, virenAnzahl, type Brett, type Zelle } from "@/lib/hacking/segmente";
+import { EBENEN, bestZug, hatZug, neu, senke, tausch, tausche, treffer, umfaerben, virenAnzahl, vorschau, zug, type Brett, type Zelle } from "@/lib/hacking/segmente";
 import { zufall } from "@/lib/hacking/zufall";
 
 /** Brett aus Zeilen: Ziffer = Farbe, B = blockiert, F = verschmolzen (Farbe 0). */
@@ -39,11 +39,29 @@ describe("Segment-Hack", () => {
     expect(n.z[2]).toMatchObject({ farbe: 0, stufe: 2 });
   });
 
-  it("ein Tausch ohne Reihe tut nichts und kostet nichts", () => {
+  it("ein Zug ohne Reihe geht trotzdem und kostet Akku", () => {
     const b = brett(["001232", "231230", "323123"]);
     const n = tausch(b, 3, 4, zufall(1));
-    expect(n.zuege).toBe(0);
-    expect(n.z).toEqual(b.z);
+    expect(n.zuege).toBe(1);
+    expect(n.punkte).toBe(0);
+    expect(n.z[3].farbe).toBe(b.z[4].farbe);
+    expect(n.z[4].farbe).toBe(b.z[3].farbe);
+  });
+
+  it("ein Weg über mehrere Felder passiert so, wie die Vorschau ihn zeigt", () => {
+    const b = brett(["001232", "231230", "323123"]);
+    const pfad = [3, 4, 10];
+    const v = vorschau(b.z, pfad);
+    // das Segment vom ersten Feld liegt am Ende, die überquerten rücken zurück
+    expect(v[10].id ?? v[10].farbe).toBe(b.z[3].id ?? b.z[3].farbe);
+    expect(v[3].farbe).toBe(b.z[4].farbe);
+    expect(v[4].farbe).toBe(b.z[10].farbe);
+    const n = zug(b, pfad, zufall(1));
+    expect(n.zuege).toBe(1);
+    expect(n.z.map(c => c.farbe)).toEqual(v.map(c => c.farbe));
+    // Blöcke und doppelte Felder sind kein gültiger Weg
+    expect(zug(b, [3, 4, 3], zufall(1)).zuege).toBe(0);
+    expect(zug(brett(["001B32", "231230", "323123"]), [3, 4], zufall(1)).zuege).toBe(0);
   });
 
   it("Segmente fallen zum Kern, Blöcke halten sie auf", () => {

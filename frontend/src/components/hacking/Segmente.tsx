@@ -1,7 +1,7 @@
 "use client";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
-  EBENEN, FARBEN, LADUNG_FUER_UMFAERBEN, NAMEN, fortschritt, neu, punkteEbene, tausch, umfaerben, virenAnzahl, zielText, type Brett, type Zelle,
+  EBENEN, FARBEN, LADUNG_FUER_UMFAERBEN, NAMEN, fortschritt, neu, punkteEbene, umfaerben, virenAnzahl, vorschau, zielText, zug, MAX_PFAD, type Brett, type Zelle,
 } from "@/lib/hacking/segmente";
 import { neuerSeed, zufall } from "@/lib/hacking/zufall";
 import { Ergebnis, type Erg, type SpielProps } from "./Konsole";
@@ -53,9 +53,9 @@ export default function Segmente({ onEnde, onNochmal, onZurueck }: SpielProps) {
   const [ebene, setEbene] = useState(0);
   const [brett, setBrett] = useState<Brett>(() => neu(r.current, EBENEN[0]));
   const [gewaehlt, setGewaehlt] = useState<number | null>(null);
-  const [zieh, setZieh] = useState<number | null>(null);
-  const [spur, setSpur] = useState<{ x: number; y: number }[]>([]);
-  const [ueber, setUeber] = useState<number | null>(null);
+  /** Der gerade gezogene Weg: Felder (Plätze auf dem Rad), beginnend beim angefassten Segment. */
+  const [pfad, setPfad] = useState<number[]>([]);
+  const [zeiger, setZeiger] = useState<{ x: number; y: number } | null>(null);
   const [geister, setGeister] = useState<Geist[]>([]);
   const [popups, setPopups] = useState<Popup[]>([]);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -86,19 +86,27 @@ export default function Segmente({ onEnde, onNochmal, onZurueck }: SpielProps) {
     if (farbModus !== null) { uebernehme(umfaerben(brett, i, farbModus, r.current)); setFarbModus(null); return; }
     if (gewaehlt === null) { if (brett.z[i].art === "seg" || brett.z[i].art === "fused") setGewaehlt(i); return; }
     if (gewaehlt === i) { setGewaehlt(null); return; }
-    uebernehme(tausch(brett, gewaehlt, i, r.current));
+    uebernehme(zug(brett, [gewaehlt, i], r.current));
     setGewaehlt(null);
   };
-  /** Ziehen und Loslassen auf einem anderen Feld tauscht; Loslassen auf demselben Feld ist ein Klick. */
-  const los = (ev: React.PointerEvent) => {
-    const von = zieh; setZieh(null); setSpur([]); setUeber(null);
-    if (von === null) return;
-    const ziel = document.elementFromPoint(ev.clientX, ev.clientY)?.closest("[data-i]")?.getAttribute("data-i");
-    if (ziel == null) return;
-    const j = Number(ziel);
-    if (j === von) klick(von);
-    else if (farbModus === null && !brett.ende) { uebernehme(tausch(brett, von, j, r.current)); setGewaehlt(null); }
+  const abbruch = () => { setPfad([]); setZeiger(null); };
+  /** Loslassen: Ein Weg aus einem Feld ist ein Klick, ein längerer Weg ist der Zug, den die Vorschau gezeigt hat. */
+  const fertig = () => {
+    const p = pfad; abbruch();
+    if (!p.length) return;
+    if (p.length === 1) { klick(p[0]); return; }
+    if (farbModus === null && !brett.ende) { uebernehme(zug(brett, p, r.current)); setGewaehlt(null); }
   };
+  const live = useRef(fertig);
+  live.current = fertig;
+  useEffect(() => {
+    const up = (ev: PointerEvent) => { if (ev.button === 0) live.current(); };
+    const esc = (ev: KeyboardEvent) => { if (ev.key === "Escape") { setPfad([]); setZeiger(null); } };
+    window.addEventListener("pointerup", up); window.addEventListener("keydown", esc);
+    return () => { window.removeEventListener("pointerup", up); window.removeEventListener("keydown", esc); };
+  }, []);
+  /** Vorschau: während des Ziehens tauschen die Segmente schon die Plätze. */
+  const anzeige = useMemo(() => (pfad.length > 1 ? vorschau(brett.z, pfad) : brett.z), [brett.z, pfad]);
 
   const mitte = (i: number) => { const g = stueck(i % e.w, Math.floor(i / e.w), e.w, e.h); return { x: g.mx, y: g.my }; };
 
@@ -107,10 +115,13 @@ export default function Segmente({ onEnde, onNochmal, onZurueck }: SpielProps) {
   useLayoutEffect(() => {
     const svg = svgRef.current;
     const pos = new Map<number, number>();
-    brett.z.forEach((c, i) => { if (c.id != null && c.art !== "leer") pos.set(c.id, i); });
+    anzeige.forEach((c, i) => { if (c.id != null && c.art !== "leer") pos.set(c.id, i); });
     const vor = alt.current;
-    const neuesBrett = !vor || vor.ebene !== brett.ebene || (brett.zuege === 0 && brett.punkte === 0);
-    alt.current = { pos, z: brett.z, ebene: brett.ebene, punkte: brett.punkte };
+    let gemeinsam = false;
+    if (vor) pos.forEach((_, id) => { if (vor.pos.has(id)) gemeinsam = true; });
+    const neuesBrett = !vor || vor.ebene !== brett.ebene || !gemeinsam;
+    const vorschauNur = pfad.length > 1;
+    alt.current = { pos, z: anzeige, ebene: brett.ebene, punkte: brett.punkte };
     if (!svg || neuesBrett || !vor || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { setGeister([]); return; }
     let ziel: number | null = null;
     pos.forEach((i, id) => {
@@ -120,14 +131,14 @@ export default function Segmente({ onEnde, onNochmal, onZurueck }: SpielProps) {
       const nach = mitte(i);
       if (von !== undefined && von !== i) {
         const a = mitte(von);
-        el.animate([{ transform: `translate(${a.x - nach.x}px, ${a.y - nach.y}px)` }, { transform: "translate(0px, 0px)" }], { duration: 420, easing: "cubic-bezier(.3,1.35,.5,1)" });
-      } else if (von === undefined && brett.z[i].stufe > 1) {
+        el.animate([{ transform: `translate(${a.x - nach.x}px, ${a.y - nach.y}px)` }, { transform: "translate(0px, 0px)" }], { duration: vorschauNur ? 200 : 420, easing: vorschauNur ? "ease-out" : "cubic-bezier(.3,1.35,.5,1)" });
+      } else if (von === undefined && anzeige[i].stufe > 1) {
         ziel = i;
         el.animate([{ transform: "scale(.3)", opacity: 0.2 }, { transform: "scale(1.3)", opacity: 1, offset: 0.6 }, { transform: "scale(1)", opacity: 1 }], { duration: 480, easing: "ease-out" });
       } else if (von === undefined) {
         const dx = nach.x - MITTE, dy = nach.y - MITTE, l = Math.hypot(dx, dy) || 1;
         el.animate([{ transform: `translate(${(dx / l) * 90}px, ${(dy / l) * 90}px) scale(.7)`, opacity: 0 }, { transform: "translate(0px, 0px) scale(1)", opacity: 1 }], { duration: 520, easing: "cubic-bezier(.3,1.2,.5,1)", delay: 140 });
-      } else if (vor.z[von].farbe !== brett.z[i].farbe) {
+      } else if (vor.z[von].farbe !== anzeige[i].farbe) {
         el.animate([{ transform: "scale(1.4)" }, { transform: "scale(1)" }], { duration: 350, easing: "ease-out" });
       }
     });
@@ -146,7 +157,7 @@ export default function Segmente({ onEnde, onNochmal, onZurueck }: SpielProps) {
     const t = setTimeout(() => setGeister([]), 460);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [brett]);
+  }, [anzeige]);
 
   const svgPunkt = (ev: React.PointerEvent) => {
     const svg = svgRef.current; const m = svg?.getScreenCTM();
@@ -155,11 +166,15 @@ export default function Segmente({ onEnde, onNochmal, onZurueck }: SpielProps) {
     return { x: p.x, y: p.y };
   };
   const bewege = (ev: React.PointerEvent) => {
-    if (zieh === null) return;
+    if (!pfad.length) return;
     const p = svgPunkt(ev);
-    if (p) setSpur(sp => { const l = sp[sp.length - 1]; return !l || Math.hypot(l.x - p.x, l.y - p.y) > 3 ? [...sp.slice(-70), p] : sp; });
-    const j = document.elementFromPoint(ev.clientX, ev.clientY)?.closest("[data-i]")?.getAttribute("data-i");
-    setUeber(j == null ? null : Number(j));
+    if (p) setZeiger(p);
+    const t = document.elementFromPoint(ev.clientX, ev.clientY)?.closest("[data-i]")?.getAttribute("data-i");
+    if (t == null) return;
+    const j = Number(t);
+    if (j === pfad[pfad.length - 1] || brett.z[j].art === "block" || brett.z[j].art === "leer") return;
+    if (pfad.length >= 2 && j === pfad[pfad.length - 2]) setPfad(pfad.slice(0, -1)); // zurück = Schritt zurücknehmen
+    else if (!pfad.includes(j) && pfad.length < MAX_PFAD) setPfad([...pfad, j]);
   };
 
   const [fort, ziel] = fortschritt(brett);
@@ -188,22 +203,22 @@ export default function Segmente({ onEnde, onNochmal, onZurueck }: SpielProps) {
 
       <div className="grid gap-4 lg:grid-cols-[auto_1fr] items-start">
         <div className="hx-box p-2 self-start max-w-full">
-          <svg ref={svgRef} viewBox="0 0 420 420" className="w-full" style={{ maxWidth: 460, touchAction: "none", userSelect: "none", cursor: zieh !== null ? "grabbing" : undefined }} role="group" aria-label="Rad aus Segmenten"
-            onPointerUp={los} onPointerMove={bewege} onPointerLeave={() => { setZieh(null); setSpur([]); setUeber(null); }}>
+          <svg ref={svgRef} viewBox="0 0 420 420" className="w-full" style={{ maxWidth: 460, touchAction: "none", userSelect: "none", cursor: pfad.length ? "grabbing" : undefined }} role="group" aria-label="Rad aus Segmenten"
+            onPointerMove={bewege} onContextMenu={ev => { ev.preventDefault(); abbruch(); }}>
             <circle cx={MITTE} cy={MITTE} r={KERN - 8} style={{ fill: "#04141a", stroke: "#6b7f86", strokeWidth: 3 }} />
             <text x={MITTE} y={MITTE + 4} textAnchor="middle" style={{ fill: "#6b7f86", fontSize: 11, fontFamily: "monospace" }}>KERN</text>
             <g className="hx-radar" aria-hidden="true"><line x1={MITTE} y1={MITTE - KERN + 6} x2={MITTE} y2={MITTE - AUSSEN - 6} style={{ stroke: "#19f0e6", strokeWidth: 2, opacity: 0.22 }} /></g>
-            {brett.z.map((c, i) => {
+            {anzeige.map((c, i) => {
               if (c.art === "leer") return null;
               const g = stueck(i % e.w, Math.floor(i / e.w), e.w, e.h);
-              const an = gewaehlt === i || zieh === i;
+              const an = gewaehlt === i || pfad[0] === i;
               return (
                 <g key={c.id ?? i} data-id={c.id} data-i={i} style={{ cursor: c.art === "block" ? "not-allowed" : "grab", transformBox: "fill-box", transformOrigin: "center" }}
                   tabIndex={c.art === "block" || brett.ende ? -1 : 0} role="button"
-                  onPointerDown={ev => { if (!brett.ende && c.art !== "block") { setZieh(i); setSpur([mitte(i)]); (ev.target as Element).releasePointerCapture?.(ev.pointerId); } }}
+                  onPointerDown={ev => { if (ev.button === 0 && !brett.ende && c.art !== "block") { setPfad([i]); setZeiger(mitte(i)); (ev.target as Element).releasePointerCapture?.(ev.pointerId); } }}
                   onKeyDown={ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); klick(i); } }}
                   aria-label={c.art === "block" ? "Blockiertes Feld" : c.art === "fused" ? "Verschmolzenes Feld" : `${NAMEN[c.farbe]} Stufe ${c.stufe}, Schicht ${Math.floor(i / e.w) + 1}, Index ${(i % e.w) + 1}${c.virus ? ", Virus" : ""}${c.bombe ? ", Bombe" : ""}`}>
-                  <Segment c={c} g={g} an={an} ziel={ueber === i && zieh !== null && zieh !== i} wahl={gewaehlt === i} i={i} />
+                  <Segment c={c} g={g} an={an} ziel={pfad.length > 1 && pfad[pfad.length - 1] === i} wahl={gewaehlt === i} i={i} />
                 </g>
               );
             })}
@@ -212,10 +227,11 @@ export default function Segmente({ onEnde, onNochmal, onZurueck }: SpielProps) {
               return <g key={`g${q.key}`} className="hx-geist" style={{ ["--dx" as string]: `${q.dx}px`, ["--dy" as string]: `${q.dy}px` }}><Segment c={q.c} g={g} an={false} ziel={false} wahl={false} i={-1} /></g>;
             })}
             {popups.map(q => <text key={q.key} x={q.x} y={q.y} textAnchor="middle" className="hx-steig" style={{ fill: q.farbe, fontSize: 18 }}>{q.text}</text>)}
-            {zieh !== null && spur.length > 1 && (
+            {pfad.length > 0 && (
               <g style={{ pointerEvents: "none" }}>
-                <polyline points={spur.map(p => `${p.x},${p.y}`).join(" ")} style={{ fill: "none", stroke: "#ffffff", strokeWidth: 3.5, strokeLinecap: "round", strokeLinejoin: "round", opacity: 0.85, filter: "drop-shadow(0 0 4px #19f0e6)" }} />
-                <circle cx={spur[spur.length - 1].x} cy={spur[spur.length - 1].y} r={11} style={{ fill: brett.z[zieh]?.art === "seg" ? FARBEN[brett.z[zieh].farbe] : "#6b7f86", stroke: "#fff", strokeWidth: 2, opacity: 0.9 }} />
+                {pfad.length > 1 && <polyline points={pfad.map(i => { const m = mitte(i); return `${m.x},${m.y}`; }).join(" ")} style={{ fill: "none", stroke: "#ffffff", strokeWidth: 4, strokeLinecap: "round", strokeLinejoin: "round", opacity: 0.9, filter: "drop-shadow(0 0 4px #19f0e6)" }} />}
+                {pfad.map((i, k) => { const m = mitte(i); return <circle key={i} cx={m.x} cy={m.y} r={k === 0 ? 6 : 4} style={{ fill: "#fff", opacity: 0.95 }} />; })}
+                {zeiger && (() => { const m = mitte(pfad[pfad.length - 1]); return <line x1={m.x} y1={m.y} x2={zeiger.x} y2={zeiger.y} style={{ stroke: "#19f0e6", strokeWidth: 2, strokeDasharray: "3 5", opacity: 0.7 }} />; })()}
               </g>
             )}
           </svg>
@@ -237,8 +253,8 @@ export default function Segmente({ onEnde, onNochmal, onZurueck }: SpielProps) {
             </div>
             {farbModus !== null && <p className="text-xs mt-2 hx-glow">Klicke ein Segment, das {NAMEN[farbModus]} werden soll.</p>}
           </div>
-          <p className="hx-mono text-xs opacity-70" aria-live="polite">{brett.meldung || `PUNKTE ${brett.punkte} · Zieh ein Segment auf ein anderes: sie tauschen.`}</p>
-          <p className="hx-mono text-[11px] opacity-60">Ziehe ein Segment auf ein beliebiges anderes (oder tippe zwei an): sie tauschen. Drei gleiche in einer Reihe, im Ring oder von innen nach außen, verschmelzen dort, wo dein Zug endet; Segmente fallen von außen zum Kern nach. Vier laden die Farbe auf. ▨ blockiert · ⛓ tauschbar, aber nicht verschmelzbar. Ein Zug ohne Reihe wird abgebrochen und kostet nichts.</p>
+          <p className="hx-mono text-xs opacity-70" aria-live="polite">{brett.meldung || `PUNKTE ${brett.punkte} · Zieh ein Segment übers Rad: die überquerten Felder rücken nach.`}</p>
+          <p className="hx-mono text-[11px] opacity-60">Zieh ein Segment übers Rad: Es wandert von Feld zu Feld, jedes überquerte rückt ein Stück nach (die Vorschau siehst du beim Ziehen). Loslassen führt den Zug aus, Rechtsklick oder Esc bricht ihn ab. Jeder Zug kostet Akku, auch ohne Reihe. Drei gleiche in einer Reihe, im Ring oder von innen nach außen, verschmelzen dort, wo dein Zug endet; Segmente fallen von außen zum Kern nach. Vier laden die Farbe auf. ▨ blockiert · ⛓ tauschbar, aber nicht verschmelzbar.</p>
         </div>
       </div>
 

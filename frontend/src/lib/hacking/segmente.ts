@@ -42,7 +42,7 @@ export type Ebene = {
 const basis = { bloecke: 0, verschmolzen: 0, viren: 0, virenTakt: 4, virenLimit: 9, bomben: 0, bombenChance: 0, bombenTakt: 6 };
 
 export const EBENEN: Ebene[] = [
-  { ...basis, name: "Erster Anschluss", text: "Zieh ein Segment auf ein anderes, sie tauschen den Platz. Drei gleiche in einer Reihe (im Ring oder von innen nach außen) verschmelzen. Erreiche die Punkte, bevor der Akku leer ist.",
+  { ...basis, name: "Erster Anschluss", text: "Zieh ein Segment übers Rad, überquerte Felder rücken nach (Rechtsklick bricht ab). Jeder Zug kostet Akku. Drei gleiche in einer Reihe (im Ring oder von innen nach außen) verschmelzen. Erreiche die Punkte, bevor der Akku leer ist.",
     w: 6, h: 4, farben: 3, ziel: { art: "punkte", wert: 450 }, zuege: 14 },
   { ...basis, name: "Aufrüsten", text: "Drei gleiche (Farbe und Stufe) verschmelzen zu einem höheren Segment. Baue zwei Segmente der Stufe 3.",
     w: 6, h: 4, farben: 4, ziel: { art: "stufe", stufe: 3, anzahl: 2 }, zuege: 22 },
@@ -318,14 +318,24 @@ function mischen(b: Brett, r: Zufall): Brett {
   return b;
 }
 
-/** Tauscht zwei Nachbarn. Ohne neue Reihe passiert nichts (kein Akku verbraucht). */
-export function tausch(b: Brett, a: number, c: number, r: Zufall): Brett {
-  if (b.ende) return b;
+/** Wie viele Felder ein Zug höchstens durchläuft. */
+export const MAX_PFAD = 8;
+
+/** Der gezogene Weg als Vorschau: das Segment am Anfang wandert Feld für Feld, jedes überquerte Feld rückt ein Stück zurück. */
+export function vorschau(z: Zelle[], pfad: number[]): Zelle[] {
+  const k = [...z];
+  for (let n = 1; n < pfad.length; n++) [k[pfad[n - 1]], k[pfad[n]]] = [k[pfad[n]], k[pfad[n - 1]]];
+  return k;
+}
+
+/** Ein Zug entlang eines Weges. Er kostet immer einen Akku, auch ohne neue Reihe. */
+export function zug(b: Brett, pfad: number[], r: Zufall): Brett {
+  if (b.ende || pfad.length < 2 || pfad.length > MAX_PFAD) return b;
   const { w, h } = b.ebene;
-  if (a === c || !beweglich(b.z[a]) || !beweglich(b.z[c])) return b;
-  const z = [...b.z]; [z[a], z[c]] = [z[c], z[a]];
-  if (!treffer(z, w, h).length) return { ...b, meldung: "Das ergibt keine Reihe." };
-  let n = loese({ ...b, z, meldung: "", zuege: b.zuege + 1 }, r, [c, a]);
+  if (new Set(pfad).size !== pfad.length || pfad.some(i => i < 0 || i >= w * h || !beweglich(b.z[i]))) return b;
+  const z = vorschau(b.z, pfad);
+  const reihe = treffer(z, w, h).length > 0;
+  let n = loese({ ...b, z, meldung: reihe ? "" : "Keine Reihe – der Zug hat trotzdem Akku gekostet.", zuege: b.zuege + 1 }, r, [...pfad].reverse());
   n = pruefeEnde(n);
   if (n.ende) return n;
   n = loese(takt(n, r), r);
@@ -333,6 +343,9 @@ export function tausch(b: Brett, a: number, c: number, r: Zufall): Brett {
   if (!n.ende && !hatZug(n.z, w, h)) n = mischen(n, r);
   return n;
 }
+
+/** Tauscht zwei beliebige Segmente (ein Weg aus zwei Feldern). */
+export const tausch = (b: Brett, a: number, c: number, r: Zufall): Brett => zug(b, [a, c], r);
 
 /** Drei Ladungen einer Farbe machen ein Segment zu dieser Farbe. Kostet keinen Zug. */
 export function umfaerben(b: Brett, i: number, farbe: number, r: Zufall): Brett {
