@@ -55,8 +55,8 @@ export const SPIELE: Spiel[] = [
     anleitung: "Pakete rasen von oben heran. Sammle Daten (◆) und Bonus (★), weiche Firewalls (▓) aus. Pfeiltasten oder A/D bewegen, drei Leben, 70 Takte. Es bleibt immer ein Ausweg." },
   { id: "konsole", titel: "Konsolen-Hack", icon: "⌨️", vorbild: "Hacknet",
     kurz: "Per Kommandozeile ins System", farbe: "#7dff6a",
-    anleitung: "Ein Server als Dateibaum. Mit ls, cd und cat suchst du nach Nutzername und Passwort, dann login <nutzer> <passwort>. Nur drei Fehlversuche. Drei Server, der letzte mit falschen Fährten." },
+    anleitung: "Ein Server als Dateibaum. Mit ls, cd und cat suchst du nach Nutzername und Passwort, dann login <nutzer> <passwort>. Die Tab-Taste ergänzt Befehle, Ordner und Dateinamen. Nur drei Fehlversuche. Drei Server, der letzte mit falschen Fährten." },
   { id: "assembler", titel: "Assembler", icon: "🧮", vorbild: "TIS-100",
     kurz: "Ein Mini-Programm schreiben", farbe: "#e8a6ff",
-    anleitung: "Ein winziger Rechner mit ACC und BAK. Das Programm läuft für jede Eingabezahl von vorn. Baue es aus den Befehlen IN, OUT, ADD, SUB, NEG, SAV, SWP so, dass die richtige Ausgabe herauskommt – mit möglichst wenigen Zeilen." },
+    anleitung: "Du steuerst einen winzigen Prozessor, ganz ohne Vorwissen: Zahlen kommen auf einem Band herein, du schreibst eine Liste einfacher Befehle (IN, OUT, ADD, SUB, NEG, SAV, SWP), und am Ende muss die richtige Zahlenfolge auf dem Ausgabeband liegen – mit möglichst wenigen Zeilen. Die Einführung unten erklärt alles, und »Schritt für Schritt« zeigt dir, was dein Programm tut." },
 ];

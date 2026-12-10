@@ -31,6 +31,7 @@ import { ERFOLGE as MEDIEN_ERFOLGE } from "@/lib/medien/erfolge";
 import { ERFOLGE as STOCHASTIK_ERFOLGE, lade as ladeStochastik } from "@/lib/stochastik/erfolge";
 import { ERFOLGE as BILDER_ERFOLGE, lade as ladeBilder, ladeSterne as ladeBildfunk } from "@/lib/bilder/erfolge";
 import { ERFOLGE as FREI_ERFOLGE, ladeErfolge as ladeFrei } from "@/lib/gebaeude/erfolge";
+import { ERFOLGE as HACKING_ERFOLGE, lade as ladeHacking } from "@/lib/hacking/fortschritt";
 import { ERFOLGE as RUHE_ERFOLGE, ladeErfolge as ladeRuhe } from "@/lib/ruhesafari/erfolge";
 import { leer as medienLeer, sauber as medienSauber, type Fortschritt as MedienStand } from "@/lib/medien/fortschritt";
 
@@ -251,6 +252,15 @@ function stochastik(): SchauErfolg[] {
   }));
 }
 
+/** Cyberspace – Hacking-Spiele: Bestwerte, Ebenen und besondere Taten, fester Schlüssel. */
+function hacking(): SchauErfolg[] {
+  const stand = ladeHacking();
+  return HACKING_ERFOLGE.map(e => ({
+    id: e.id, icon: e.icon, name: e.name, text: e.text, gruppe: e.gruppe,
+    wert: Math.min(e.wert(stand), e.ziel), ziel: e.ziel, erreicht: e.wert(stand) >= e.ziel,
+  }));
+}
+
 /** Digitale Bilder: eigener Erfolgsstand plus die Bildfunk-Sterne, beide feste Schlüssel. */
 function bilder(): SchauErfolg[] {
   const w = { stand: ladeBilder(), sterne: ladeBildfunk() };
@@ -289,6 +299,7 @@ export const WERKZEUGE: WerkzeugErfolge[] = [
   { slug: "funktionen", name: "Koordinaten-Lauf", icon: "📈", bereich: "Simulationen", lies: koordinaten },
   { slug: "regeln", name: "Regel-Labor", icon: "🧬", bereich: "Simulationen", lies: regeln },
   { slug: "stochastik", name: "Daten und Stochastik", icon: "🎲", bereich: "Simulationen", lies: stochastik },
+  { slug: "hacking", name: "Cyberspace – Hacking-Spiele", icon: "🕶️", bereich: "Simulationen", lies: hacking },
   { slug: "bilder", name: "Digitale Bilder", icon: "🖼️", bereich: "Simulationen", lies: bilder },
   { slug: "ruhe-safari", name: "Ruhe-Safari", icon: "🦒", bereich: "Werkzeuge", link: "/tools/ruhe-safari", lies: ruheSafari },
   { slug: "taskcrawler", name: "TaskCrawler – Minispiele", icon: "⚔️", bereich: "Spiele", link: "/play", lies: taskcrawler },

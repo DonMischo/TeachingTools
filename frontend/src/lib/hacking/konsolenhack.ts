@@ -59,7 +59,7 @@ export function ausfuehren(s: Server, sz: Sitzung, eingabe: string): { aus: stri
   const hier = ordner(s, sz.pfad);
   switch (cmd.toLowerCase()) {
     case "help":
-      return { aus: ["ls – Inhalt anzeigen", "cd <ordner> / cd .. – wechseln", "cat <datei> – lesen", `login <nutzer> <passwort> – anmelden (${MAX_VERSUCHE} Versuche)`], sitzung: neu };
+      return { aus: ["ls – Inhalt anzeigen", "cd <ordner> / cd .. – wechseln", "cat <datei> – lesen", `login <nutzer> <passwort> – anmelden (${MAX_VERSUCHE} Versuche)`, "Tab – ergänzt Befehle, Ordner und Dateinamen"], sitzung: neu };
     case "ls":
       return { aus: Object.keys(hier).sort().map(n => (istDatei(hier[n]) ? n : `${n}/`)).concat(Object.keys(hier).length ? [] : ["(leer)"]), sitzung: neu };
     case "cd": {
@@ -104,3 +104,30 @@ export function fundstellen(s: Server): string[] {
   return treffer;
 }
 void mische;
+
+const BEFEHLE = ["cat", "cd", "help", "login", "ls"];
+const gemeinsam = (liste: string[]) => liste.reduce((a, b) => { let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++; return a.slice(0, i); });
+
+/** Tab-Taste: ergänzt Befehl, Ordner (bei cd) oder Datei (bei cat). Gibt den neuen Text und – bei mehreren Möglichkeiten – die Liste zurück. */
+export function vervollstaendige(s: Server, sz: Sitzung, eingabe: string): { text: string; moeglich: string[] } {
+  const m = /^(\s*)(\S*)(\s+)?(\S*)$/.exec(eingabe);
+  if (!m) return { text: eingabe, moeglich: [] };
+  const [, vor, erstes, trenn, rest] = m;
+  const fertig = (liste: string[], anfang: string, pre: string, ende: (x: string) => string) => {
+    const treffer = liste.filter(x => x.toLowerCase().startsWith(anfang.toLowerCase()));
+    if (!treffer.length) return { text: eingabe, moeglich: [] };
+    if (treffer.length === 1) return { text: pre + ende(treffer[0]), moeglich: [] };
+    const g = gemeinsam(treffer);
+    return { text: pre + (g.length > anfang.length ? g : anfang), moeglich: treffer };
+  };
+  if (!trenn) return fertig(BEFEHLE, erstes, vor, x => x + " ");
+  const hier = ordner(s, sz.pfad);
+  const cmd = erstes.toLowerCase();
+  const pre = `${vor}${erstes}${trenn}`;
+  if (cmd === "cd") {
+    const ordnerNamen = Object.keys(hier).filter(n => !istDatei(hier[n])).sort();
+    return fertig(sz.pfad.length ? [...ordnerNamen, ".."] : ordnerNamen, rest, pre, x => (x === ".." ? x : x + "/"));
+  }
+  if (cmd === "cat") return fertig(Object.keys(hier).filter(n => istDatei(hier[n])).sort(), rest, pre, x => x);
+  return { text: eingabe, moeglich: [] };
+}

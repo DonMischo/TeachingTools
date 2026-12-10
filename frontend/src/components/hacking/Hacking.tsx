@@ -6,10 +6,11 @@
  *
  * `vorgabe` (TaskCrawler-Station): { spiel: "breach" | "terminal" | "knoten" | "rohre" | "ice" | "anruf" | "schloss" | "segmente" | "nadel" | "abgleich" | "datenstrom" | "schaltkreis" | "quickhack" | "serverlauf" | "konsole" | "assembler" }
  */
-import { useCallback, useState, type ComponentType, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ComponentType, type ReactNode } from "react";
 import { SimKopf } from "@/components/SimKopf";
 import { useStandMelden } from "@/hooks/useSimStand";
 import { SPIELE, type SpielId } from "@/lib/hacking/spiele";
+import { ERFOLGE, EREIGNIS, lade, rundeEnde, type Erfolg } from "@/lib/hacking/fortschritt";
 import { wahl, type Vorgabe } from "@/lib/vorgabe";
 import Platine from "./Platine";
 import { Konsole, type SpielProps } from "./Konsole";
@@ -44,8 +45,22 @@ export default function Hacking({ action, vorgabe }: { action?: ReactNode; vorga
   const spiel = SPIELE.find(s => s.id === offen);
   const { stand, melden } = useStandMelden("hacking", spiel ? `${spiel.icon} ${spiel.titel}` : "🌐 Im Netz");
   const ende = useCallback((punkte: number, text: string) => {
-    if (spiel) melden.gespielt(spiel.id, punkte, `${spiel.icon} ${spiel.titel}: ${text}`);
+    if (spiel) { melden.gespielt(spiel.id, punkte, `${spiel.icon} ${spiel.titel}: ${text}`); rundeEnde(spiel.id, punkte); }
   }, [spiel, melden]);
+  // Neue Erfolge kurz einblenden; der Zähler stammt aus dem gespeicherten Stand
+  const [neu, setNeu] = useState<Erfolg[]>([]);
+  const [geholt, setGeholt] = useState<number | null>(null);
+  useEffect(() => {
+    setGeholt(ERFOLGE.filter(e => e.wert(lade()) >= e.ziel).length);
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const an = (ev: Event) => {
+      setNeu(n => [...n, ...((ev as CustomEvent<Erfolg[]>).detail ?? [])]);
+      setGeholt(ERFOLGE.filter(e => e.wert(lade()) >= e.ziel).length);
+      clearTimeout(t); t = setTimeout(() => setNeu([]), 6000);
+    };
+    window.addEventListener(EREIGNIS, an);
+    return () => { window.removeEventListener(EREIGNIS, an); clearTimeout(t); };
+  }, []);
   const Aktiv = offen ? SPIEL[offen] : null;
   const zurueck = () => { if (!fest) setOffen(null); };
 
@@ -55,6 +70,11 @@ export default function Hacking({ action, vorgabe }: { action?: ReactNode; vorga
         Sechzehn Minispiele nach Vorbildern aus Computerspielen, verteilt über ein Mainboard: Du bist ein Daten-Käfer und fährst über die Leiterbahnen zu den Bauteilen – Prozessor, Arbeitsspeicher, Netzwerkkarte … – und hackst dort Codes, Passwörter, Netze, Nadeln, Quickhacks und Programme.
       </SimKopf>
 
+      {neu.length > 0 && (
+        <div className="hx-box p-3 hx-mono text-sm flex flex-col gap-1" role="status" aria-live="polite">
+          {neu.map(e => <div key={e.id} className="hx-glow font-black">🏆 Neuer Erfolg: {e.icon} {e.name} <span className="font-normal opacity-80">– {e.text}</span></div>)}
+        </div>
+      )}
       {spiel && Aktiv ? (
         <Konsole spiel={spiel} onZurueck={zurueck}>
           <Aktiv key={runde} farbe={spiel.farbe} onEnde={ende} onNochmal={() => setRunde(r => r + 1)} onZurueck={zurueck} />
@@ -64,6 +84,7 @@ export default function Hacking({ action, vorgabe }: { action?: ReactNode; vorga
           <div className="hx-welt">
             <Platine stand={stand} start={letzter} onOpen={id => { setLetzter(id); setOffen(id); setRunde(r => r + 1); }} />
           </div>
+          {geholt !== null && <p className="hx-mono text-xs opacity-75">🏆 Erfolge {geholt}/{ERFOLGE.length} · Bestwerte und Fortschritt merkt sich der Browser · <a className="underline" href="/erfolge">alle Erfolge</a></p>}
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 list-none p-0" aria-label="Alle Spiele">
             {SPIELE.map(s => {
               const st = stand.spiele[s.id];

@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { bestmoeglich, erlaubt, erzeuge, geknackt, punkteFuer, STUFEN, type Feld } from "@/lib/hacking/breach";
 import { neuerSeed, zufall } from "@/lib/hacking/zufall";
+import { markiere } from "@/lib/hacking/fortschritt";
 import { Ergebnis, useEnde, type SpielProps } from "./Konsole";
 
 /** Wie viele Codes einer Folge stehen schon am Ende des Puffers? */
@@ -30,6 +31,7 @@ export default function Breach({ onEnde, onNochmal, onZurueck }: SpielProps) {
     if (aus.current) return;
     aus.current = true;
     const ok = punkte > 0;
+    if (alle && stufe > 0) markiere(stufe === 1 ? "breach-mittel" : "breach-schwer");
     melde(ok, punkte + (alle ? 100 : 0), ok ? `${grund} – ${runde.folgen.filter(f => geknackt(puffer, f.codes)).length} von ${runde.folgen.length} Folgen geknackt.` : `${grund} – keine Folge geknackt. So wäre es gegangen: ${runde.loesung.map(f => runde.matrix[f.y][f.x]).join(" ")}.`);
   };
   const abschlussRef = useRef(abschluss);
