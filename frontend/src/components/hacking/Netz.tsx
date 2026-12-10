@@ -6,7 +6,7 @@
  */
 import { useMemo } from "react";
 import { zufall } from "@/lib/hacking/zufall";
-import { BRUECKEN, SPIELE, TOR, type Spiel, type SpielId } from "@/lib/hacking/spiele";
+import { BRUECKEN, SPIELE, TOR, type Sektor, type Spiel, type SpielId } from "@/lib/hacking/spiele";
 import type { SimStand } from "@/lib/simStand";
 
 const S = 62, T = 36;          // eine Gittereinheit: 62 nach rechts, 36 nach unten (30°)
@@ -109,7 +109,8 @@ function Plattform({ s, stand, onOpen }: { s: Spiel; stand: SimStand; onOpen: (i
   );
 }
 
-export default function Netz({ stand, onOpen }: { stand: SimStand; onOpen: (id: SpielId) => void }) {
+export default function Netz({ stand, onOpen, sektor = 1 }: { stand: SimStand; onOpen: (id: SpielId) => void; sektor?: Sektor }) {
+  const hier = SPIELE.filter(s => s.sektor === sektor);
   const welt = useMemo(() => {
     const r = zufall(2077);
     const hex = () => Array.from({ length: 4 }, () => Math.floor(r() * 256).toString(16).toUpperCase().padStart(2, "0")).join(" ");
@@ -133,9 +134,9 @@ export default function Netz({ stand, onOpen }: { stand: SimStand; onOpen: (id: 
     return { schichten, saeulen, wellen, staub };
   }, []);
 
-  const plaetze: Platz[] = [{ id: "tor", ...TOR }, ...SPIELE.map(s => ({ id: s.id, gx: s.gx, gy: s.gy, gz: s.gz, farbe: s.farbe }))];
+  const plaetze: Platz[] = [{ id: "tor", ...TOR }, ...hier.map(s => ({ id: s.id, gx: s.gx, gy: s.gy, gz: s.gz, farbe: s.farbe }))];
   const platz = (id: string) => plaetze.find(q => q.id === id)!;
-  const sortiert = [...SPIELE].sort((x, y) => x.gx + x.gy - (y.gx + y.gy));
+  const sortiert = [...hier].sort((x, y) => x.gx + x.gy - (y.gx + y.gy));
 
   // Das Tor: Start der Reise, Gesamtpunkte
   const gesamt = Object.values(stand.spiele).reduce((n, s) => n + s.best, 0);
@@ -144,7 +145,7 @@ export default function Netz({ stand, onOpen }: { stand: SimStand; onOpen: (id: 
   const u = (q: [number, number]): [number, number] => [q[0], q[1] + DICKE];
 
   return (
-    <svg className="hx-netz" viewBox={`0 0 ${BREITE} ${HOEHE}`} role="group" aria-label="Das Netz: acht schwebende Plattformen, jede ein Hacking-Spiel">
+    <svg className="hx-netz" viewBox={`0 0 ${BREITE} ${HOEHE}`} role="group" aria-label={`Das Netz, Sektor ${sektor}: acht schwebende Plattformen, jede ein Hacking-Spiel`}>
       <defs>
         <filter id="hx-bloom" x="-30%" y="-30%" width="160%" height="160%">
           <feGaussianBlur stdDeviation="3.5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
@@ -195,7 +196,7 @@ export default function Netz({ stand, onOpen }: { stand: SimStand; onOpen: (id: 
       </g>
 
       {/* Brücken, dann Plattformen von hinten nach vorn */}
-      {BRUECKEN.map(([a, b]) => <Bruecke key={`${a}${b}`} von={platz(a)} nach={platz(b)} />)}
+      {BRUECKEN.filter(([a, b]) => plaetze.some(q => q.id === a) && plaetze.some(q => q.id === b)).map(([a, b]) => <Bruecke key={`${a}${b}`} von={platz(a)} nach={platz(b)} />)}
 
       <g>
         <g className="hx-schweb">

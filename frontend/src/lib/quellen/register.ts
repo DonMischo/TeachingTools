@@ -235,7 +235,7 @@ export const REGISTER: WerkzeugQuellen[] = [
   {
     slug: "hacking", name: "🕶️ Cyberspace – Hacking-Spiele",
     eintraege: [],
-    literatur: ["Spielarten angelehnt an: Cyberpunk 2077 (Breach-Protokoll, CD Projekt RED), Fallout (Terminal-Hacken, Bethesda), Deus Ex (Netz-Hacken, Ion Storm), BioShock (Rohr-Hacken, Irrational Games), Shadowrun (Matrix), D1ALogue (Jungle Game Lab, Segment-Hack), Uplink (Introversion Software). Es sind nur die Spielideen genannt; Regeln, Texte, Grafik und Code sind selbst geschrieben, nichts übernommen."],
+    literatur: ["Spielarten angelehnt an: Cyberpunk 2077 (Breach-Protokoll, CD Projekt RED), Fallout (Terminal-Hacken, Bethesda), Deus Ex (Netz-Hacken, Ion Storm), BioShock (Rohr-Hacken, Irrational Games), Shadowrun (Matrix), D1ALogue (Jungle Game Lab, Segment-Hack), Uplink (Introversion Software), BioShock 2 (Nadel-Hack), Mass Effect 1 und 2 (Datenstrom, Code-Abgleich), Watch Dogs (Schaltkreis), Cyberpunk 2077 (Quickhacks), Deus Ex: Breach (Server-Lauf), Hacknet (Konsolen-Hack), TIS-100 (Assembler). Es sind nur die Spielideen genannt; Regeln, Texte, Grafik und Code sind selbst geschrieben, nichts übernommen."],
   },
   {
     slug: "dla", name: "🪸 Fraktales Wachstum",
