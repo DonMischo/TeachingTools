@@ -74,30 +74,66 @@ describe("Schaltkreis", () => {
 });
 
 describe("Quickhacks", () => {
-  it("RAM begrenzt, Überhitzung brennt drei Züge, Blenden setzt aus, Schock trifft alle", () => {
-    let z = qh.neu(zufall(3), 0);
-    z.gegner.forEach(g => { g.hp = 20; g.max = 20; });
-    z = qh.hacke(z, "schock", 0);
-    expect(z.gegner.every(g => g.hp === 18)).toBe(true);
-    expect(z.ram).toBe(qh.MAX_RAM - 4 + qh.RAM_REGEN > qh.MAX_RAM ? qh.MAX_RAM : qh.MAX_RAM - 4 + qh.RAM_REGEN);
-    const hp0 = z.hp;
-    z = qh.hacke(z, "blenden", 0);
-    expect(z.hp).toBe(hp0 - (z.gegner.length - 1));
-    z = qh.hacke(z, "ueberhitzung", 1);
-    expect(z.gegner[1].brennt).toBe(2);
-  });
-  it("ein einfacher Bot gewinnt die meisten Runden aller Stufen", () => {
-    for (let st = 0; st < 3; st++) {
-      let siege = 0;
-      for (let s = 1; s <= 30; s++) {
-        let z = qh.neu(zufall(s * 17), st);
-        for (let i = 0; i < 40 && !qh.besiegt(z) && !qh.verloren(z); i++) {
-          const b = qh.bot(z);
-          z = b.id ? qh.hacke(z, b.id, b.ziel) : qh.warte(z);
-        }
-        if (qh.besiegt(z) && !qh.verloren(z)) siege++;
+  const spiele = (stufe: number, wahl: (z: qh.Zustand) => { id: qh.HackId; ziel: number } | null, n = 40) => {
+    let siege = 0;
+    for (let s = 1; s <= n; s++) {
+      let z = qh.neu(zufall(s * 17), stufe);
+      for (let runde = 0; runde < 30 && !qh.besiegt(z) && !qh.verloren(z); runde++) {
+        for (let k = 0; k < 6; k++) { const w = wahl(z); if (!w) break; z = qh.hacke(z, w.id, w.ziel); }
+        z = qh.beende(z);
       }
-      expect(siege).toBeGreaterThanOrEqual(20);
+      if (qh.besiegt(z) && !qh.verloren(z)) siege++;
+    }
+    return siege / n;
+  };
+  it("Hacks kosten RAM und beenden den Zug nicht; der RAM füllt sich erst beim Zugende um 2 auf", () => {
+    let z = qh.neu(zufall(3), 0);
+    expect(z.ram).toBe(qh.MAX_RAM);
+    z = qh.hacke(z, "kurzschluss", 0); z = qh.hacke(z, "kurzschluss", 0);
+    expect(z.ram).toBe(qh.MAX_RAM - 2);
+    expect(z.zug).toBe(0);
+    expect(qh.kannHack(z, "schock")).toBe(false);
+    z = qh.beende(z);
+    expect(z.ram).toBe(qh.MAX_RAM - 2 + qh.RAM_REGEN);
+    expect(z.zug).toBe(1);
+  });
+  it("Schild fängt Kurzschluss ab, Überhitzung geht durch", () => {
+    let z = qh.neu(zufall(3), 0);
+    const w = z.gegner.findIndex(g => g.art === "wache");
+    const hp = z.gegner[w].hp;
+    z = qh.hacke(z, "kurzschluss", w);
+    expect(z.gegner[w].hp).toBe(hp); expect(z.gegner[w].schild).toBe(1);
+    z = qh.hacke(z, "ueberhitzung", w); z = qh.beende(z);
+    expect(z.gegner[w].hp).toBe(hp - 1);
+  });
+  it("Heiler heilt, Blenden stoppt Angriff und Kanone", () => {
+    let z = qh.neu(zufall(5), 2);
+    const k = z.gegner.findIndex(g => g.art === "geschuetz"), h = z.gegner.findIndex(g => g.art === "heiler");
+    z = qh.hacke(z, "blenden", k);
+    expect(z.gegner[k].ladung).toBe(2);
+    z.gegner[h + 0].hp = z.gegner[h].max; // Heiler selbst voll
+    const d = z.gegner.findIndex(g => g.art === "wache");
+    z = qh.hacke(z, "kurzschluss", d); z = qh.hacke(z, "kurzschluss", d); z = qh.hacke(z, "kurzschluss", d);
+    const hpWache = z.gegner[d].hp;
+    z = qh.beende(z);
+    expect(z.gegner[k].ladung).toBe(2); // geblendet: nicht weitergeladen
+    expect(z.gegner[d].hp).toBe(Math.min(z.gegner[d].max, hpWache + qh.HEILUNG));
+  });
+  it("die Kanone feuert nach zwei Runden, die Absicht warnt vorher", () => {
+    let z = qh.neu(zufall(5), 2);
+    const k = z.gegner.findIndex(g => g.art === "geschuetz");
+    expect(qh.absicht(z.gegner[k], z).gefahr).toBe(false);
+    z = qh.beende(z);
+    expect(qh.absicht(z.gegner[k], z).gefahr).toBe(true);
+    const hp = z.hp; z = qh.beende(z);
+    expect(z.hp).toBeLessThanOrEqual(hp - qh.KANONE);
+  });
+  it("Netzschock-Spam ist keine Strategie, ein Plan gewinnt dagegen meistens", () => {
+    for (let st = 0; st < 3; st++) {
+      const spam = spiele(st, z => (qh.kannHack(z, "schock") ? { id: "schock", ziel: 0 } : null));
+      const plan = spiele(st, qh.bot);
+      expect(spam, `Spam Stufe ${st}`).toBeLessThan(0.2);
+      expect(plan, `Plan Stufe ${st}`).toBeGreaterThanOrEqual(0.7);
     }
   });
 });
