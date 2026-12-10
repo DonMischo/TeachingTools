@@ -511,7 +511,7 @@ simulationen:
   - id: hacking
     name: Cyberspace – Hacking-Spiele
     kann:
-      - Mainboard von oben: ein Daten-Käfer fährt über rechtwinklige Leiterbahnen (mit laufenden Energieschüben) zu Bauteilen (CPU, RAM, Chipsatz, Netzwerk, Audio, BIOS, TPM, M.2, PCIe, Spannungsregler, Kühler); die Kamera folgt dicht über dem Board, darunter pulsieren Datentürme und Wellen. Pfeiltasten/WASD, Klick fährt hin, Enter startet; beim Anhalten erklärt eine Zeile, was das Bauteil tut
+      - Mainboard von oben: ein Daten-Käfer fährt über rechtwinklige Leiterbahnen (mit laufenden Energieschüben) zu Bauteilen (CPU, RAM, Chipsatz, Netzwerk, Audio, BIOS, TPM, M.2, PCIe, Spannungsregler, Kühler); die Kamera folgt dicht über dem Board, darunter pulsieren Datentürme und Wellen. Pfeiltasten/WASD, Klick fährt hin, E oder Enter startet; beim Anhalten erklärt eine Zeile, was das Bauteil tut
       - Breach-Protokoll (Vorbild Cyberpunk 2077) - Code-Matrix, abwechselnd Zeile und Spalte, Folgen im Puffer verketten, mit Zeitlimit; drei Schwierigkeiten (5×5 Puffer 7, 6×6 Puffer 9, 7×7 Puffer 11) mit längeren Folgen, immer lösbar, Zug zurück, Zeit startet erst mit dem ersten Feld
       - Terminal-Knacker (Fallout) - Passwort unter Datenmüll erraten, drei Terminals mit 5, 6 und 7 Buchstaben, wahlweise mit Klammer-Tricks (Klammerpaare entfernen ein falsches Wort oder füllen die Versuche auf)
       - Knoten-Übernahme (Deus Ex) - Netz Knoten für Knoten bis zum Kern erobern, steigender Alarm, feste Knoten und Datenknoten; Variante Mankind Divided mit Dunkelheit (nur Nachbarn sichtbar) und unsichtbaren Firewalls

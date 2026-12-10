@@ -425,7 +425,7 @@ export default function Platine({ stand, onOpen, start }: { stand: SimStand; onO
       if (runter) { if (!z.gehalten.includes(r)) { z.gehalten.push(r); z.route = []; if (!z.b) { const nb = nachbarIn(platine, z.a, r); if (nb) z.route = [nb]; } } } else z.gehalten = z.gehalten.filter(x => x !== r);
       return;
     }
-    if (runter && (e.key === "Enter" || e.key === " ") && haltRef.current && platine.knoten.get(haltRef.current)?.spiel && e.target === e.currentTarget) {
+    if (runter && (e.key === "Enter" || e.key === " " || e.key === "e" || e.key === "E") && haltRef.current && platine.knoten.get(haltRef.current)?.spiel && e.target === e.currentTarget) {
       e.preventDefault();
       onOpen(platine.knoten.get(haltRef.current)!.spiel!);
     }
@@ -440,7 +440,7 @@ export default function Platine({ stand, onOpen, start }: { stand: SimStand; onO
   return (
     <div className="flex flex-col gap-3">
       <div ref={feld} tabIndex={0} className="hx-platine relative outline-none" onKeyDown={e => taste(e, true)} onKeyUp={e => taste(e, false)}
-        aria-label="Die Platine: Mit den Pfeiltasten oder WASD fährt der Daten-Käfer über die Leiterbahnen, ein Klick auf ein Spiel fährt dorthin, Enter startet es.">
+        aria-label="Die Platine: Mit den Pfeiltasten oder WASD fährt der Daten-Käfer über die Leiterbahnen, ein Klick auf ein Spiel fährt dorthin, E oder Enter startet es.">
         <svg ref={svg} viewBox={`0 0 ${VB} ${VH}`} className="hx-netz" role="group" aria-label="Mainboard von oben mit sechzehn Spielen" onMouseDown={() => feld.current?.focus({ preventScroll: true })}>
           <defs>
             <filter id="hx-bloom" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
@@ -472,7 +472,7 @@ export default function Platine({ stand, onOpen, start }: { stand: SimStand; onO
             <div className="flex items-center gap-3 flex-wrap">
               <span className="hx-mono font-black hx-glow uppercase">{spielHier.icon} {spielHier.titel}</span>
               <span className="hx-mono text-xs opacity-70">{bauteil.name}{gesamtBest > 0 ? ` · ★ ${gesamtBest}` : ""}</span>
-              <button className="hx-btn ml-auto" onClick={() => onOpen(spielHier.id)}>▶ Starten (Enter)</button>
+              <button className="hx-btn ml-auto" onClick={() => onOpen(spielHier.id)}>▶ Starten (E)</button>
             </div>
             <p className="text-sm opacity-90">{spielHier.kurz}. <span className="opacity-75">Bauteil: {bauteil.info}</span></p>
           </>
