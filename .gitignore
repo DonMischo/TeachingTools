@@ -97,3 +97,6 @@ data/karten/ebenen/.namen/
 
 # graphify knowledge graph (local, rebuild with /graphify)
 graphify-out/
+
+# Verworfene Bilder der Bildgenerierung (lokal)
+data/bestiarium/*verworfen*/
