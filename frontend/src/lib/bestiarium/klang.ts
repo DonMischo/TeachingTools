@@ -1,19 +1,26 @@
 /**
  * Musik und kleine Klänge des Bestiariums. Alles ist aus, bis jemand den Musik-Knopf drückt
  * (Browser spielen ohnehin erst nach einem Klick, und im Klassenraum soll es nicht aus 25 Geräten tönen).
- * Musik: drei Stücke aus REAPER (scripts/bestiarium/musik/komponiere.py), leise und in Schleife, mit weichem Wechsel.
+ * Musik: Chiptune-Themen aus scripts/bestiarium/musik/themen.py (MP3 in public/bestiarium/musik/), leise und in
+ * Schleife, mit weichem Wechsel. Je Gegend ein Tag- und ein Nacht-Stück, dazu Verlies, Duell und Hüter-Duell.
  * Klänge: wenige Töne aus dem Web-Audio-Oszillator, keine Dateien.
  */
 import { regionVon, STADT } from "./welt";
 
-export type Stueck = "aldermark" | "wiesen" | "nachtwege";
+/** Name des Stücks = Dateiname in public/bestiarium/musik/<name>.mp3 */
+export type Stueck = string;
 
-/** Welches Stück gehört zu einem Ort? Stadt und ihre Häuser: Aldermark; Finsterwald, Friedhof, Moor und Höhlen: Nachtwege; sonst Wiesen. */
-export function stueckFuer(ort: string): Stueck {
+/** Gegend je Region: Tag- und Nacht-Stück heißen <gegend>_tag und <gegend>_nacht */
+const GEGEND: Record<string, string> = {
+  [STADT]: "aldermark", village: "village", forest: "forest", mythic_forest: "mythic_forest",
+  dark_forest: "dark_forest", castle: "castle", graveyard: "graveyard", waters: "waters", moor: "moor", mountains: "mountains",
+};
+
+/** Welches Stück gehört zu einem Ort? Höhlen sind Verliese (keine Tageszeit); draußen Tag oder Nacht. */
+export function stueckFuer(ort: string, nacht = false): Stueck {
   const region = regionVon(ort);
-  if (region === STADT) return "aldermark";
-  if (["dark_forest", "graveyard", "moor", "caves"].includes(region)) return "nachtwege";
-  return "wiesen";
+  if (region === "caves") return "verlies";
+  return `${GEGEND[region] ?? "village"}_${nacht ? "nacht" : "tag"}`;
 }
 
 const LAUT = 0.32;
@@ -39,7 +46,7 @@ export function musik(stueck: Stueck | null) {
   const starte = () => {
     alt?.pause();
     if (!stueck || aktuell !== stueck) { if (!aktuell) spieler = null; return; }
-    const neu = new Audio(`/bestiarium/musik/${stueck}.ogg`);
+    const neu = new Audio(`/bestiarium/musik/${stueck}.mp3`);
     neu.loop = true;
     neu.volume = 0;
     spieler = neu;
@@ -67,9 +74,10 @@ function toene(folge: [number, number, number][], laut = 0.12, form: OscillatorT
   }
 }
 
-export type Klang = "tuer" | "stein" | "weg" | "fund" | "karte";
+export type Klang = "tuer" | "stein" | "weg" | "fund" | "karte" | "pling";
 export function klang(art: Klang) {
   switch (art) {
+    case "pling": toene([[1319, 0, 0.7], [1976, 0.05, 0.6], [2637, 0.12, 0.9]], 0.07, "sine"); break;
     case "tuer": toene([[196, 0, 0.16], [147, 0.09, 0.22]], 0.1, "sine"); break;
     case "weg": toene([[294, 0, 0.14], [392, 0.1, 0.2]], 0.08); break;
     case "stein": toene([[587, 0, 0.5], [740, 0.1, 0.5], [880, 0.2, 0.6], [1175, 0.32, 0.9]], 0.07, "sine"); break;
