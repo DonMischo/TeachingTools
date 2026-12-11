@@ -1,13 +1,13 @@
 "use client";
 /**
  * Pixel-Studio: Import-Dialog. Liest das Bild in Originalgröße, zeigt es mit Raster, und stellt ein:
- * Raster (Standard bei großen quadratischen Bildern: 4×4), Zielgröße je Bild, Hintergrund freistellen
- * (Klick ins Original wählt die Farbe), Farbanzahl, Palette, Dithering, Tags je Zeile. Die Rechnung steckt
- * in lib/pixel/importieren.ts; hier nur Vorschau und Regler.
+ * Raster (Standard bei großen quadratischen Bildern: 4×4) oder Figuren automatisch finden, Zielgröße je Bild,
+ * Hintergrund freistellen (Klick ins Original wählt die Farbe, entfernt eine Fläche oder schützt sie), Farbanzahl,
+ * Palette, Dithering, Tags je Zeile. Die Rechnung steckt in lib/pixel/importieren.ts; hier nur Vorschau und Regler.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MAX_SEITE, PALETTEN, type Projekt } from "@/lib/pixel/dokument";
-import { felder, importBauen, importVorschlag, type ImportErgebnis, type ImportOptionen, type Rgba } from "@/lib/pixel/importieren";
+import { felder, hintergrundVorschlag, importBauen, importVorschlag, TOLERANZ_START, type Feld, type HintergrundArt, type ImportErgebnis, type ImportOptionen, type Rgba, type Saat } from "@/lib/pixel/importieren";
 import { Fenster } from "./Dialog";
 import { bildCanvas, bildDateiLesen, rgbaCanvas } from "./leinwand";
 import { SCHACH, meldung } from "./PixelStudio";
@@ -31,12 +31,17 @@ export default function ImportDialog({ datei, projektPalette, passend, schliesse
   const [erg, setErg] = useState<ImportErgebnis | null>(null);
   const [fehler, setFehler] = useState("");
   const [rechnet, setRechnet] = useState(false);
+  // was ein Klick ins Original tut: Hintergrundfarbe wählen, Fläche entfernen, Fläche behalten
+  const [klick, setKlick] = useState<"farbe" | Saat["art"]>("farbe");
+  const zielFolgt = useRef(false);
 
   const [pw, ph] = passend ?? [0, 0];
   useEffect(() => {
     bildDateiLesen(datei, 4096).then(({ rgba, w, h }) => {
       setQuelle({ d: rgba, w, h });
       const v = importVorschlag(w, h);
+      // ein einzelnes Bild: freistellen nur, wenn der Rand nach einem Hintergrund aussieht
+      if (v.spalten * v.zeilen === 1) { v.hg = hintergrundVorschlag({ d: rgba, w, h }); v.toleranz = TOLERANZ_START[v.hg]; }
       if (pw && ph) {
         const f = Math.min(1, pw / v.zielW, ph / v.zielH);
         v.zielW = Math.max(1, Math.floor(v.zielW * f)); v.zielH = Math.max(1, Math.floor(v.zielH * f));
@@ -50,7 +55,16 @@ export default function ImportDialog({ datei, projektPalette, passend, schliesse
     if (!quelle || !o) return;
     setRechnet(true);
     const t = setTimeout(() => {
-      try { setErg(importBauen(quelle, { ...o, palette })); setFehler(""); } catch (e) { setFehler(meldung(e)); }
+      try {
+        const e = importBauen(quelle, { ...o, palette });
+        // gerade auf »Figuren finden« umgestellt: die Bildgröße folgt der größten gefundenen Figur
+        if (zielFolgt.current && o.felderArt === "auto") {
+          zielFolgt.current = false;
+          const [w, h] = e.feld, f = Math.min(1, MAX_SEITE / Math.max(w, h)), zielW = Math.max(1, Math.round(w * f)), zielH = Math.max(1, Math.round(h * f));
+          if (zielW !== o.zielW || zielH !== o.zielH) { setO({ ...o, zielW, zielH }); return; }
+        }
+        setErg(e); setFehler("");
+      } catch (e) { setFehler(meldung(e)); }
       setRechnet(false);
     }, 150);
     return () => clearTimeout(t);
@@ -62,13 +76,22 @@ export default function ImportDialog({ datei, projektPalette, passend, schliesse
     </Fenster>
   );
 
-  const fw = Math.floor(quelle.w / o.spalten), fh = Math.floor(quelle.h / o.zeilen);
+  const figuren = o.felderArt === "auto", mehrere = !figuren && o.spalten * o.zeilen > 1;
+  // Feldgröße im Original: beim Raster gerechnet, bei »Figuren finden« die größte gefundene Figur
+  const [fw, fh] = figuren ? erg?.feld ?? [quelle.w, quelle.h] : [Math.floor(quelle.w / o.spalten), Math.floor(quelle.h / o.zeilen)];
   /** Zielgröße aus der längeren Seite, Seitenverhältnis des Feldes */
   const ziel = (lang: number, sp = o.spalten, ze = o.zeilen) => {
-    const w = Math.floor(quelle.w / sp), h = Math.floor(quelle.h / ze), f = Math.min(lang, MAX_SEITE) / Math.max(w, h);
+    const w = figuren ? fw : Math.floor(quelle.w / sp), h = figuren ? fh : Math.floor(quelle.h / ze), f = Math.min(lang, MAX_SEITE) / Math.max(w, h);
     return { zielW: Math.max(1, Math.min(MAX_SEITE, Math.round(w * f))), zielH: Math.max(1, Math.min(MAX_SEITE, Math.round(h * f))) };
   };
   const setze = (n: Partial<ImportOptionen>) => setO({ ...o, ...n });
+  /** Art des Freistellens wechseln: »automatisch« braucht eine kleinere Toleranz als die übrigen */
+  const setzeHg = (hg: HintergrundArt) => setze({ hg, ...((hg === "auto") !== (o.hg === "auto") ? { toleranz: TOLERANZ_START[hg] } : {}) });
+  const klickInsBild = (x: number, y: number, c: [number, number, number], e: { shiftKey: boolean; altKey: boolean }) => {
+    const art = e.altKey ? "halten" : e.shiftKey ? "weg" : klick;
+    if (art === "farbe") setze({ hgFarbe: c, hg: o.hg === "aus" || o.hg === "hell" ? "rand" : o.hg });
+    else setze({ saat: [...o.saat, { x, y, art }].slice(-40), hg: o.hg === "aus" ? "auto" : o.hg, ...(o.hg === "aus" ? { toleranz: TOLERANZ_START.auto } : {}) });
+  };
   const raster = (sp: number, ze: number) => {
     sp = Math.max(1, Math.min(16, sp || 1)); ze = Math.max(1, Math.min(16, ze || 1));
     setO({ ...o, spalten: sp, zeilen: ze, ...ziel(Math.min(Math.max(o.zielW, o.zielH), Math.max(Math.floor(quelle.w / sp), Math.floor(quelle.h / ze))), sp, ze) });
@@ -87,14 +110,24 @@ export default function ImportDialog({ datei, projektPalette, passend, schliesse
     <Fenster titel="🖼️ Bild importieren" schliessen={schliessen} breite="max-w-5xl">
       <div className="grid gap-4 md:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <div className="text-xs text-muted">Original {quelle.w}×{quelle.h} · Feld {fw}×{fh}{o.hg !== "aus" ? " · Klick wählt die Hintergrundfarbe" : ""}</div>
-          <Original quelle={quelle} spalten={o.spalten} zeilen={o.zeilen}
-            waehle={c => setze({ hgFarbe: c, hg: o.hg === "aus" || o.hg === "hell" ? "rand" : o.hg })} />
+          <div className="text-xs text-muted">Original {quelle.w}×{quelle.h} · {figuren ? "größte Figur" : "Feld"} {fw}×{fh}</div>
+          <Original quelle={quelle} rahmen={figuren ? erg?.rahmen ?? [] : felder(quelle.w, quelle.h, o.spalten, o.zeilen)} saat={o.saat} klick={klickInsBild} />
+          <div className="flex flex-wrap items-center gap-1 text-xs" role="group" aria-label="Was ein Klick ins Original tut">
+            <span className="text-muted">Klick ins Bild:</span>
+            <button className={`chip py-0 ${klick === "farbe" ? "chip-on" : ""}`} aria-pressed={klick === "farbe"} title="die angeklickte Farbe gilt als Hintergrund" onClick={() => setKlick("farbe")}>🎨 Hintergrundfarbe</button>
+            <button className={`chip py-0 ${klick === "weg" ? "chip-on" : ""}`} aria-pressed={klick === "weg"} title="diese Fläche fällt auch weg — z. B. ein eingeschlossenes Stück Hintergrund zwischen Arm und Körper (auch Shift+Klick)" onClick={() => setKlick("weg")}>✂️ auch entfernen</button>
+            <button className={`chip py-0 ${klick === "halten" ? "chip-on" : ""}`} aria-pressed={klick === "halten"} title="diese Fläche bleibt stehen — z. B. ein weißes Hemd vor weißem Hintergrund (auch Alt+Klick)" onClick={() => setKlick("halten")}>🛡️ behalten</button>
+            {o.saat.length > 0 && <>
+              <span className="text-muted">{o.saat.length} {o.saat.length === 1 ? "Marke" : "Marken"}</span>
+              <button className="chip py-0" title="die letzte Marke zurücknehmen" onClick={() => setze({ saat: o.saat.slice(0, -1) })}>↶</button>
+              <button className="chip py-0" title="alle Marken löschen" onClick={() => setze({ saat: [] })}>alle weg</button>
+            </>}
+          </div>
           <div className="text-xs text-muted flex items-center gap-2">
             Ergebnis {rechnet && <span>· rechnet …</span>}
             {erg && <span>· {erg.projekt.bilder.length} {erg.projekt.bilder.length === 1 ? "Bild" : "Bilder"} · {erg.projekt.palette.length} Farben · {erg.projekt.breite}×{erg.projekt.hoehe}{erg.leer ? ` · ${erg.leer} leere Felder weggelassen` : ""}</span>}
           </div>
-          {erg && <Ergebnis erg={erg} spalten={o.spalten} />}
+          {erg && <Ergebnis erg={erg} spalten={figuren ? Math.max(1, ...zeilenLaengen(erg.rahmen)) : o.spalten} />}
         </div>
 
         <div className="flex flex-col gap-3 text-sm">
@@ -103,11 +136,19 @@ export default function ImportDialog({ datei, projektPalette, passend, schliesse
 
           <fieldset className="flex flex-col gap-2 border-t border-line pt-2">
             <legend className="font-semibold">🔲 Raster und Größe</legend>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Felder">
+              <button className={`chip ${!figuren ? "chip-on" : ""}`} aria-pressed={!figuren} title="gleich große Felder in Spalten und Zeilen" onClick={() => {
+                const w = Math.floor(quelle.w / o.spalten), h = Math.floor(quelle.h / o.zeilen), f = Math.min(1, MAX_SEITE / Math.max(w, h));
+                setO({ ...o, felderArt: "raster", zielW: Math.max(1, Math.round(w * f)), zielH: Math.max(1, Math.round(h * f)) });
+              }}>▦ Raster</button>
+              <button className={`chip ${figuren ? "chip-on" : ""}`} aria-pressed={figuren} title="sucht die einzelnen Figuren im freigestellten Bild, ordnet sie zeilenweise und stellt alle mit den Füßen auf dieselbe Linie — für Sheets, deren Figuren nicht genau im Raster stehen"
+                onClick={() => { zielFolgt.current = true; setze({ felderArt: "auto", ...(o.hg === "aus" && hintergrundVorschlag(quelle) === "auto" ? { hg: "auto", toleranz: TOLERANZ_START.auto } : {}) }); }}>🔍 Figuren finden</button>
+            </div>
+            {!figuren ? <div className="flex flex-wrap items-center gap-2">
               Spalten {zahl(o.spalten, v => raster(v, o.zeilen), 1, 16)} Zeilen {zahl(o.zeilen, v => raster(o.spalten, v), 1, 16)}
               <button className="chip" onClick={() => raster(1, 1)}>1 Bild</button>
               <button className={`chip ${o.spalten === 4 && o.zeilen === 4 ? "chip-on" : ""}`} onClick={() => raster(4, 4)}>4×4-Sheet</button>
-            </div>
+            </div> : <p className="text-xs text-muted">{erg ? `${erg.felder} ${erg.felder === 1 ? "Figur" : "Figuren"} gefunden` : "sucht …"} — dafür muss der Hintergrund freigestellt (oder schon durchsichtig) sein. Alle Figuren bekommen denselben Maßstab.</p>}
             <div className="flex flex-wrap items-center gap-1">Bildgröße
               {fw <= MAX_SEITE && fh <= MAX_SEITE && <button className={`chip ${o.zielW === fw && o.zielH === fh ? "chip-on" : ""}`} onClick={() => setze(ziel(Math.max(fw, fh)))}>Original</button>}
               {GROESSEN.filter(g => g < Math.max(fw, fh)).map(g => <button key={g} className={`chip ${lang === g ? "chip-on" : ""}`} onClick={() => setze(ziel(g))}>{g}</button>)}
@@ -115,30 +156,34 @@ export default function ImportDialog({ datei, projektPalette, passend, schliesse
             </div>
             <label className="flex items-center gap-2">Verkleinern
               <select className="input py-0.5" value={o.skalierung} onChange={e => setze({ skalierung: e.target.value as ImportOptionen["skalierung"] })}>
-                <option value="mittel">Mittelwert (glatt, für KI-Bilder und Fotos)</option>
+                <option value="mittel">Mittelwert (glatt, für Fotos)</option>
+                <option value="haeufig">Häufigste Farbe (scharf, für KI-Pixelart)</option>
                 <option value="naechster">Nächster Pixel (hart, für echte Pixelgrafik)</option>
               </select></label>
           </fieldset>
 
           <fieldset className="flex flex-col gap-2 border-t border-line pt-2">
             <legend className="font-semibold">✂️ Hintergrund freistellen</legend>
-            <select className="input py-0.5" value={o.hg} onChange={e => setze({ hg: e.target.value as ImportOptionen["hg"] })}>
+            <select className="input py-0.5" value={o.hg} onChange={e => setzeHg(e.target.value as HintergrundArt)}>
               <option value="aus">nicht freistellen</option>
+              <option value="auto">automatisch (Verläufe, Schatten, saubere Kanten)</option>
               <option value="rand">Randfarbe vom Rand her entfernen</option>
               <option value="hell">helles Weiß/Grau vom Rand her (Lichter innen bleiben)</option>
               <option value="farbe">eine Farbe überall entfernen (auch Löcher)</option>
             </select>
-            {(o.hg === "rand" || o.hg === "farbe") && <div className="flex items-center gap-2">
+            {o.hg === "auto" && <p className="text-xs text-muted">Der Hintergrund wird aus dem Rand geschätzt (auch Verlauf oder Schachbrett). An Kanten hält das Entfernen an; Kantenpixel bekommen die reine Farbe der Figur statt eines hellen Saums.</p>}
+            {(o.hg === "auto" || o.hg === "rand" || o.hg === "farbe") && <div className="flex items-center gap-2">
               Farbe <span className="w-6 h-6 rounded border border-line inline-block" style={o.hgFarbe ? { background: `rgb(${o.hgFarbe.join(",")})` } : SCHACH} />
-              <span className="text-xs text-muted">{o.hgFarbe ? "gewählt" : o.jeFeld && o.spalten * o.zeilen > 1 ? "häufigste Randfarbe je Feld" : "häufigste Randfarbe"}</span>
+              <span className="text-xs text-muted">{o.hgFarbe ? "gewählt" : o.hg === "auto" ? "aus dem Rand geschätzt" : o.jeFeld && mehrere ? "häufigste Randfarbe je Feld" : "häufigste Randfarbe"}</span>
               {o.hgFarbe && <button className="chip" onClick={() => setze({ hgFarbe: null })}>automatisch</button>}
             </div>}
-            {(o.hg === "rand" || o.hg === "farbe") && regler("Toleranz", o.toleranz, v => setze({ toleranz: v }), 0, 160, "wie stark eine Farbe von der Hintergrundfarbe abweichen darf")}
+            {(o.hg === "auto" || o.hg === "rand" || o.hg === "farbe") && regler("Toleranz", o.toleranz, v => setze({ toleranz: v }), 0, o.hg === "auto" ? 80 : 160, o.hg === "auto" ? "wie stark eine Farbe vom geschätzten Hintergrund abweichen darf; bis zur Hälfte gilt sie sicher als Hintergrund, darüber nur abseits von Kanten" : "wie stark eine Farbe von der Hintergrundfarbe abweichen darf")}
+            {o.hg === "auto" && regler("Schatten", o.schatten, v => setze({ schatten: v }), 0, 70, "weiche Schatten bis zu dieser Stärke (Prozent dunkler als der Hintergrund) fallen mit weg; 0 = Schatten bleiben")}
             {o.hg === "hell" && regler("ab Helligkeit", o.hell, v => setze({ hell: v }), 150, 252, "Pixel mindestens so hell (und kaum farbig) gelten als Hintergrund")}
-            {o.hg !== "aus" && regler("Saum", o.saum, v => setze({ saum: v }), 0, 3, "so viele Pixel heller Rand (Kantenglättung) werden an der Figur noch entfernt")}
-            {o.hg !== "aus" && o.hg !== "farbe" && o.spalten * o.zeilen > 1 && <label className="flex items-center gap-1"><input type="checkbox" checked={o.jeFeld} onChange={e => setze({ jeFeld: e.target.checked })} /> je Feld vom Feldrand her</label>}
+            {o.hg !== "aus" && regler(o.hg === "auto" ? "Kante" : "Saum", o.saum, v => setze({ saum: v }), 0, 3, o.hg === "auto" ? "so viele Pixel tief wird die Kante entmischt (Kantenglättung des Originals); 0 = Kante bleibt, wie sie ist" : "so viele Pixel heller Rand (Kantenglättung) werden an der Figur noch entfernt")}
+            {o.hg !== "aus" && o.hg !== "farbe" && mehrere && <label className="flex items-center gap-1"><input type="checkbox" checked={o.jeFeld} onChange={e => setze({ jeFeld: e.target.checked })} /> je Feld vom Feldrand her</label>}
             {o.hg !== "aus" && o.hg !== "farbe" && <>
-              {o.jeFeld && o.spalten * o.zeilen > 1 && <label className="flex items-center gap-1" title="Hintergrund, den Flügel oder Beine nur in einem Bild einschließen: ist die Stelle im Bild davor oder danach (gleiche Zeile) offen, fällt sie auch hier weg. Augen und Lichter bleiben, weil sie in jedem Bild in der Figur liegen.">
+              {o.jeFeld && mehrere && <label className="flex items-center gap-1" title="Hintergrund, den Flügel oder Beine nur in einem Bild einschließen: ist die Stelle im Bild davor oder danach (gleiche Zeile) offen, fällt sie auch hier weg. Augen und Lichter bleiben, weil sie in jedem Bild in der Figur liegen.">
                 <input type="checkbox" checked={o.lochFolge} onChange={e => setze({ lochFolge: e.target.checked })} /> eingeschlossene Flächen über die Folge</label>}
               {regler("Löcher ab", o.lochGroesse, v => setze({ lochGroesse: v }), 0, 400, "eingeschlossene Flächen in Hintergrundfarbe ab so vielen Pixeln (im Original) entfernen; 0 = aus. Klein lassen schützt Augen und Lichter.")}
             </>}
@@ -148,7 +193,7 @@ export default function ImportDialog({ datei, projektPalette, passend, schliesse
           <fieldset className="flex flex-col gap-2 border-t border-line pt-2">
             <legend className="font-semibold">🎨 Farben</legend>
             <div className="flex flex-wrap items-center gap-1">
-              {palette && o.dither === "floyd" ? <span className="text-xs text-muted">Mit Dithering wird direkt auf die Palette gerastert.</span> : <>
+              {palette && o.dither !== "aus" && o.skalierung !== "haeufig" ? <span className="text-xs text-muted">Mit Dithering wird direkt auf die Palette gerastert.</span> : <>
                 höchstens {zahl(o.farben, v => setze({ farben: v }), 2, 255)}
                 {FARBZAHLEN.map(n => <button key={n} className={`chip ${o.farben === n ? "chip-on" : ""}`} onClick={() => setze({ farben: n })}>{n}</button>)}
               </>}
@@ -160,18 +205,20 @@ export default function ImportDialog({ datei, projektPalette, passend, schliesse
                 {PALETTEN.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
               </select></label>
             {palette && o.dither === "aus" && <p className="text-xs text-muted">Erst auf {o.farben} Farben reduziert, dann jede auf die ähnlichste der Palette.</p>}
-            <label className="flex items-center gap-2">Dithering
-              <select className="input py-0.5" value={o.dither} onChange={e => setze({ dither: e.target.value as ImportOptionen["dither"] })}>
-                <option value="aus">aus (klare Flächen)</option>
-                <option value="floyd">Floyd-Steinberg (Verläufe)</option>
-              </select></label>
+            {o.skalierung === "haeufig" ? <p className="text-xs text-muted">»Häufigste Farbe« rastert nicht: jedes Pixel bekommt eine Farbe, die im Original an dieser Stelle wirklich vorkommt.</p>
+              : <label className="flex items-center gap-2">Dithering
+                <select className="input py-0.5" value={o.dither} onChange={e => setze({ dither: e.target.value as ImportOptionen["dither"] })}>
+                  <option value="aus">aus (klare Flächen)</option>
+                  <option value="floyd">Floyd-Steinberg (Verläufe, für Einzelbilder)</option>
+                  <option value="bayer">Geordnet, 4×4 (flimmert in Animationen nicht)</option>
+                </select></label>}
           </fieldset>
 
-          {o.spalten * o.zeilen > 1 && (
+          {(mehrere || (erg?.felder ?? 1) > 1) && (
             <fieldset className="flex flex-col gap-2 border-t border-line pt-2">
               <legend className="font-semibold">🎞️ Animation</legend>
-              {o.zeilen > 1 && <label className="flex flex-col gap-1">Tags je Zeile (mit Komma)
-                <input className="input" value={o.tags.slice(0, o.zeilen).join(", ")} onChange={e => setze({ tags: e.target.value.split(",").map(t => t.trim()) })} /></label>}
+              {(figuren ? (erg?.projekt.tags.length ?? 0) > 0 : o.zeilen > 1) && <label className="flex flex-col gap-1">Tags je Zeile (mit Komma)
+                <input className="input" value={o.tags.slice(0, figuren ? Math.max(1, erg?.projekt.tags.length ?? 1) : o.zeilen).join(", ")} onChange={e => setze({ tags: e.target.value.split(",").map(t => t.trim()) })} /></label>}
               <div className="flex flex-wrap items-center gap-3">
                 <label className="flex items-center gap-1"><input type="checkbox" checked={o.leereWeg} onChange={e => setze({ leereWeg: e.target.checked })} /> leere Felder weglassen</label>
                 <label className="flex items-center gap-1">Dauer {zahl(o.dauer, v => setze({ dauer: v }), 20, 2000)} ms</label>
@@ -189,8 +236,14 @@ export default function ImportDialog({ datei, projektPalette, passend, schliesse
   );
 }
 
-/** Original mit Rasterlinien; Klick meldet die Farbe darunter */
-function Original({ quelle, spalten, zeilen, waehle }: { quelle: Rgba; spalten: number; zeilen: number; waehle: (c: [number, number, number]) => void }) {
+/** so viele Felder hat jede Zeile */
+const zeilenLaengen = (r: Feld[]) => { const z: number[] = []; for (const f of r) z[f.zeile] = (z[f.zeile] ?? 0) + 1; return z.length ? z : [1]; };
+
+/** Original mit den Feldern als Rahmen und den Klick-Marken; ein Klick meldet Stelle und Farbe */
+function Original({ quelle, rahmen, saat, klick }: {
+  quelle: Rgba; rahmen: Feld[]; saat: Saat[];
+  klick: (x: number, y: number, c: [number, number, number], e: { shiftKey: boolean; altKey: boolean }) => void;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
   const bild = useMemo(() => rgbaCanvas(quelle.d as Uint8ClampedArray, quelle.w, quelle.h), [quelle]);
   const f = Math.min(1, 440 / Math.max(quelle.w, quelle.h)) * (quelle.w < 110 && quelle.h < 110 ? Math.floor(220 / Math.max(quelle.w, quelle.h)) : 1);
@@ -202,16 +255,23 @@ function Original({ quelle, spalten, zeilen, waehle }: { quelle: Rgba; spalten: 
     ctx.imageSmoothingEnabled = f < 1;
     ctx.drawImage(bild, 0, 0, w, h);
     ctx.strokeStyle = "rgba(59,93,201,0.85)"; ctx.lineWidth = 1; ctx.beginPath();
-    for (const r of felder(quelle.w, quelle.h, spalten, zeilen)) ctx.rect(Math.round(r.x * f) + 0.5, Math.round(r.y * f) + 0.5, Math.round(r.w * f) - 1, Math.round(r.h * f) - 1);
+    for (const r of rahmen) ctx.rect(Math.round(r.x * f) + 0.5, Math.round(r.y * f) + 0.5, Math.max(1, Math.round(r.w * f) - 1), Math.max(1, Math.round(r.h * f) - 1));
     ctx.stroke();
-  }, [bild, w, h, f, quelle, spalten, zeilen]);
+    // Marken: rot = auch entfernen, grün = behalten
+    for (const s of saat) {
+      const x = (s.x + 0.5) * f, y = (s.y + 0.5) * f;
+      ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2);
+      ctx.fillStyle = s.art === "weg" ? "#dc2626" : "#16a34a"; ctx.fill();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.stroke();
+    }
+  }, [bild, w, h, f, rahmen, saat]);
   return (
     <div className="rounded-lg p-1 flex justify-center" style={SCHACH}>
       <canvas ref={ref} className="max-w-full cursor-crosshair" style={{ imageRendering: f >= 1 ? "pixelated" : "auto" }} onClick={e => {
         const r = e.currentTarget.getBoundingClientRect();
         const x = Math.min(quelle.w - 1, Math.floor((e.clientX - r.left) / r.width * quelle.w)), y = Math.min(quelle.h - 1, Math.floor((e.clientY - r.top) / r.height * quelle.h));
         const o = (y * quelle.w + x) * 4;
-        waehle([quelle.d[o], quelle.d[o + 1], quelle.d[o + 2]]);
+        klick(x, y, [quelle.d[o], quelle.d[o + 1], quelle.d[o + 2]], e);
       }} />
     </div>
   );

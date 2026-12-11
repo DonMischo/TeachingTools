@@ -89,6 +89,33 @@ export function klonen(p: Projekt): Projekt {
   };
 }
 
+const gleicheZelle = (a: Uint8Array | undefined, b: Uint8Array) => {
+  if (!a || a.length !== b.length) return false;
+  for (let i = 0; i < b.length; i++) if (a[i] !== b[i]) return false;
+  return true;
+};
+
+/**
+ * Stand festhalten wie `klonen`, aber sparsam: Zellen, die sich gegenüber `vorher` nicht geändert haben, werden
+ * nicht kopiert, sondern mit ihm geteilt. Ein Strich kostet so nur die eine Zelle, in der er liegt.
+ * Solche Stände sind eingefroren — wer einen wieder bearbeiten will, klont ihn zuerst.
+ */
+export function schnappschuss(p: Projekt, vorher?: Projekt | null): Projekt {
+  return {
+    ...p, palette: [...p.palette], ebenen: p.ebenen.map(e => ({ ...e, mods: e.mods?.map(m => ({ ...m })) })), bilder: p.bilder.map(b => ({ dauer: b.dauer, ...bildZusatz(b) })),
+    tags: p.tags.map(t => ({ ...t })), karte: p.karte && karteKlonen(p.karte),
+    zellen: Object.fromEntries(Object.entries(p.zellen).map(([k, z]) => [k, z.map((c, i) => { const alt = vorher?.zellen[k]?.[i]; return gleicheZelle(alt, c) ? alt! : c.slice(); })])),
+  };
+}
+
+/** Speicher einer Liste von Ständen in Pixeln; geteilte Zellen zählen einmal */
+export function speicher(liste: Projekt[]): number {
+  const gesehen = new Set<Uint8Array>();
+  let summe = 0;
+  for (const q of liste) for (const zs of Object.values(q.zellen)) for (const z of zs) if (!gesehen.has(z)) { gesehen.add(z); summe += z.length; }
+  return summe;
+}
+
 /** belegter Speicher (für die Grenze der Rückgängig-Liste) */
 export const groesse = (p: Projekt) => p.breite * p.hoehe * p.bilder.length * p.ebenen.length;
 

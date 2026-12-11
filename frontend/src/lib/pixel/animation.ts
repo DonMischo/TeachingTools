@@ -59,6 +59,8 @@ export interface BewegungsOptionen {
   koerper: Koerper;
   /** »kreiseln« mit Körper »ansichten«: Index des Bilds mit der Seitenansicht */
   seitenBild: number;
+  /** »kreiseln« mit Körper »ansichten«: das Seitenbild schaut nach links (sonst nach rechts) */
+  seiteLinks?: boolean;
   /** Waffen: der Griff ist sonst das untere (bei waagrechter Waffe das linke) Ende */
   griffTauschen: boolean;
   /** Waffen: Wischspur (gerasterte Zwischenlagen) bei schnellen Bewegungen */
@@ -126,13 +128,13 @@ function abgetastet(z: Uint8Array, w: number, h: number, quelle: (x: number, y: 
 }
 
 /** 3D-Drehung um die senkrechte Achse durch die Mitte des Inhalts, auf die Zellgröße zugeschnitten */
-function kreiselt(z: Uint8Array, w: number, h: number, grad: number, koerper: Koerper, seite?: Uint8Array) {
+function kreiselt(z: Uint8Array, w: number, h: number, grad: number, koerper: Koerper, seite?: Uint8Array, seiteLinks = false) {
   let x0 = w, x1 = -1;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (z[y * w + x]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); }
   if (x1 < 0) return z.slice();
   const bw = x1 - x0 + 1, teil = new Uint8Array(bw * h);
   for (let y = 0; y < h; y++) teil.set(z.subarray(y * w + x0, y * w + x1 + 1), y * bw);
-  const d = koerper === "ansichten" && seite ? ansichtenDrehen({ teil, w: bw, h }, { teil: seite, w, h }, grad) : drehen3d({ teil, w: bw, h }, grad, 0, 0, koerper), n = new Uint8Array(z.length);
+  const d = koerper === "ansichten" && seite ? ansichtenDrehen({ teil, w: bw, h }, { teil: seite, w, h }, grad, 0, 0, { seiteLinks }) : drehen3d({ teil, w: bw, h }, grad, 0, 0, koerper), n = new Uint8Array(z.length);
   const ox = Math.round(x0 + bw / 2 - d.w / 2), oy = Math.round(h / 2 - d.h / 2);
   for (let y = 0; y < d.h; y++) for (let x = 0; x < d.w; x++) {
     const v = d.teil[y * d.w + x], X = ox + x, Y = oy + y;
@@ -256,7 +258,7 @@ export function bewegungsBild(z: Uint8Array, w: number, h: number, o: BewegungsO
         Math.floor(y + 0.5 - A * Math.sin(f * (x + 0.5) / w - ph)),
       ]);
     }
-    case "kreiseln": return kreiselt(z, w, h, o.winkel * t, o.koerper, seite);
+    case "kreiseln": return kreiselt(z, w, h, o.winkel * t, o.koerper, seite, o.seiteLinks);
     case "hieb": case "stich": case "piek": case "ueberkopf": case "wirbeln": return waffenBild(z, w, h, o, k, n);
     case "wiegen": {
       // oben schwingt am weitesten, die unterste Zeile des Inhalts steht fest

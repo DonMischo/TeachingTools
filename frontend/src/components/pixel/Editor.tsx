@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointer
 import { api, type MausZugang } from "@/lib/api";
 import {
   ausDaten, groesse, hexZuRgb, klonen, leereZelle, MAX_BILDER, MAX_EBENEN, MAX_FARBEN, naechsteFarbe, neueId, PALETTEN,
-  MAX_SEITE, zuDaten, zusammensetzen, zusammensetzenIndex, type Ebene, type PixelDaten, type Projekt, type Tag,
+  MAX_SEITE, schnappschuss, speicher, zuDaten, zusammensetzen, zusammensetzenIndex, type Ebene, type PixelDaten, type Projekt, type Tag,
 } from "@/lib/pixel/dokument";
 import {
   alleZellen, bildEinfuegen, bildLoeschen, bildVerschieben, ditherAn, drehenProjekt, ebeneVerschmelzen, einsetzen,
@@ -44,12 +44,15 @@ import { aufPaletteSetzen } from "@/lib/pixel/importieren";
 import { useGemerkt } from "@/hooks/useGemerkt";
 import ImportDialog from "./ImportDialog";
 import { MusterEditor } from "./MusterEditor";
+import { RundumFenster } from "./RundumFenster";
+import { rundumEinfuegen } from "@/lib/pixel/rundum";
 
 type Dlg = ReturnType<typeof useDialog>;
 
 const ZOOMS = [1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64];
-/** Rückgängig-Liste: höchstens so viele Pixel insgesamt */
+/** Rückgängig-Liste: höchstens so viele Pixel insgesamt (Zellen, die mehrere Stände teilen, zählen einmal) und so viele Schritte */
 const UNDO_PIXEL = 24_000_000;
+const UNDO_SCHRITTE = 200;
 /** größere Projekte (Pixel × Bilder × Ebenen) zeichnen keinen Zeitraffer auf */
 const ZEITRAFFER_MAX = 8_000_000;
 /** Fangradius des magnetischen Lassos in Pixeln */
@@ -108,14 +111,28 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const [trafo, setTrafo] = useState<Trafo>(TRAFO_START);
   const trafoMerk = useRef<{ schluessel: string; erg: ReturnType<typeof trafoRechnen> } | null>(null);
   const undo = useRef<Projekt[]>([]), redo = useRef<Projekt[]>([]);
+  // »Wiederholen«, wie es vor dem letzten Merken war (für einen Zug, den eine Zwei-Finger-Geste abbricht)
+  const redoDavor = useRef<Projekt[]>([]);
+  // fertig zusammengesetzte Bilder der Leinwand, solange sich nichts ändert; `strich` zählt Änderungen an Ort und Stelle
+  const bildMerk = useRef<Record<string, { key: string; c: HTMLCanvasElement }>>({});
+  const strich = useRef(0);
   const auswahl = useRef<Auswahl | null>(null);
   const ablage = useRef<{ teil: Uint8Array; w: number; h: number } | null>(null);
   const zug = useRef<Zug | null>(null);
   const zeiger = useRef<Punkt | null>(null);
   const leertaste = useRef(false);
+  // Zeiger: welcher gerade zeichnet, welche Finger aufliegen, eine laufende Zwei-Finger-Geste, wann zuletzt ein Stift da war
+  const zugZeiger = useRef(-1);
+  const finger = useRef(new Map<number, { x: number; y: number }>());
+  const geste = useRef<{ abstand: number; mx: number; my: number; stufe: number; zoom: number; ox: number; oy: number; zeit: number; bewegt: boolean; anzahl: number } | null>(null);
+  const stiftZeit = useRef(-1e9);
+  const radSumme = useRef(0);
+  const koord = useRef<HTMLSpanElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null);
   const farbEingabe = useRef<HTMLInputElement>(null), bildEingabe = useRef<HTMLInputElement>(null);
   const farbZiel = useRef<{ wert: number; gemerkt: boolean } | null>(null);
+  // Palette auf dem Tablet: lange drücken wählt die rechte Farbe
+  const langZeit = useRef(0), langGedrueckt = useRef(false);
   const dlg = useDialog();
   const [importDatei, setImportDatei] = useState<File | null>(null);
   // Arbeitsfläche: Felder rechts, Zeitleiste, Dialoge
@@ -144,6 +161,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   const [kastenLage, setKastenLage0] = useState(lageLesen);
   const setKastenLage = (l: typeof kastenLage) => { setKastenLage0(l); lageMerken(l); };
   const [bewegungOffen, setBewegungOffen] = useState(false);
+  const [rundumOffen, setRundumOffen] = useState(false);
   const [formatOffen, setFormatOffen] = useState<[number, number] | null>(null);
   const [hilfe, setHilfe] = useState(false);
   const [exportOffen, setExportOffen] = useState(false);
@@ -166,7 +184,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     const z = zr.current!;
     if (z.aus) return;
     const s = unterschied(z.letzter, pRef.current);
-    if (s) { z.schritte.push(s); z.letzter = klonen(pRef.current); }
+    if (s) { z.schritte.push(s); z.letzter = schnappschuss(pRef.current, z.letzter); }
   }, []);
   const [zeitraffer, setZeitraffer] = useState<ReturnType<typeof zeitrafferBilder> | null>(null);
   // Referenzbild (Foto oder Skizze) unter oder über den Pixeln, wird nicht gespeichert
@@ -176,9 +194,10 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   /** vor jeder Änderung: Kopie auf die Rückgängig-Liste */
   const merke = useCallback(() => {
     aufnehmen();
-    undo.current.push(klonen(pRef.current));
-    let summe = undo.current.reduce((a, q) => a + groesse(q), 0);
-    while (undo.current.length > 1 && summe > UNDO_PIXEL) summe -= groesse(undo.current.shift()!);
+    // der Stand teilt alle unveränderten Zellen mit dem Stand davor (dem des Zeitraffers oder dem obersten der Liste)
+    undo.current.push(schnappschuss(pRef.current, zr.current!.aus ? undo.current[undo.current.length - 1] : zr.current!.letzter));
+    while (undo.current.length > 1 && (undo.current.length > UNDO_SCHRITTE || speicher(undo.current) > UNDO_PIXEL)) undo.current.shift();
+    redoDavor.current = redo.current;
     redo.current = [];
     setStatus("ungespeichert");
   }, [aufnehmen]);
@@ -188,8 +207,9 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     const von = vor ? redo.current : undo.current, nach = vor ? undo.current : redo.current;
     const q = von.pop();
     if (!q) return;
-    nach.push(klonen(pRef.current));
-    pRef.current = q;
+    nach.push(schnappschuss(pRef.current, q));
+    // die Stände der Liste sind eingefroren (sie teilen Zellen): weitergearbeitet wird auf einer Kopie
+    pRef.current = klonen(q);
     setStatus("ungespeichert");
     neu();
   }, [neu, aufnehmen]);
@@ -251,9 +271,16 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     if (!referenz?.oben) refZeichnen();
     ctx.imageSmoothingEnabled = false;
     const bi = Math.min(bild, q.bilder.length - 1);
+    // Zusammensetzen kostet bei großen Bildern mit Ebenen und Modifiern Zeit: nur neu, wenn sich etwas geändert hat
+    const stand = `${ver}|${strich.current}|${bi}|${q.breite}x${q.hoehe}`;
+    const gemerkt = (art: string, key: string, baue: () => HTMLCanvasElement) => {
+      const m = bildMerk.current;
+      if (m[art]?.key !== key) m[art] = { key, c: baue() };
+      return m[art].c;
+    };
     if (opt.zwiebel) {
-      if (bi > 0) { ctx.globalAlpha = 0.3; ctx.drawImage(bildCanvas(q, bi - 1), ox, oy, bw, bh); }
-      if (bi < q.bilder.length - 1) { ctx.globalAlpha = 0.15; ctx.drawImage(bildCanvas(q, bi + 1), ox, oy, bw, bh); }
+      if (bi > 0) { ctx.globalAlpha = 0.3; ctx.drawImage(gemerkt("davor", stand, () => bildCanvas(q, bi - 1)), ox, oy, bw, bh); }
+      if (bi < q.bilder.length - 1) { ctx.globalAlpha = 0.15; ctx.drawImage(gemerkt("danach", stand, () => bildCanvas(q, bi + 1)), ox, oy, bw, bh); }
       ctx.globalAlpha = 1;
     }
     // aktuelles Bild, mit Vorschau der laufenden Form bzw. des verschobenen Ausschnitts
@@ -262,14 +289,19 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     const z = zug.current;
     const tv = trafoVorschau(q, echt, `${ver}|${auswahlVer}|${bi}|${eid}`);
     if (z?.art === "form" || z?.art === "schieben" || tv) {
-      const tmp = echt.slice();
-      if (z?.art === "form") formSetzen(tmp, q, z);
-      else if (z?.art === "schieben") einsetzen(tmp, q.breite, q.hoehe, z.teil, z.r.w, z.r.h, z.r.x + z.dx, z.r.y + z.dy);
-      else if (tv) { leeren(tmp, q.breite, tv.r); einsetzen(tmp, q.breite, q.hoehe, tv.teil.teil, tv.teil.w, tv.teil.h, tv.x0, tv.y0); }
-      q.zellen[eid][bi] = tmp;
-      ctx.drawImage(rgbaCanvas(zusammensetzen(q, bi), q.breite, q.hoehe), ox, oy, bw, bh);
-      q.zellen[eid][bi] = echt;
-    } else ctx.drawImage(rgbaCanvas(zusammensetzen(q, bi), q.breite, q.hoehe), ox, oy, bw, bh);
+      const mitVorschau = () => {
+        const tmp = echt.slice();
+        if (z?.art === "form") formSetzen(tmp, q, z);
+        else if (z?.art === "schieben") einsetzen(tmp, q.breite, q.hoehe, z.teil, z.r.w, z.r.h, z.r.x + z.dx, z.r.y + z.dy);
+        else if (tv) { leeren(tmp, q.breite, tv.r); einsetzen(tmp, q.breite, q.hoehe, tv.teil.teil, tv.teil.w, tv.teil.h, tv.x0, tv.y0); }
+        q.zellen[eid][bi] = tmp;
+        const c = rgbaCanvas(zusammensetzen(q, bi), q.breite, q.hoehe);
+        q.zellen[eid][bi] = echt;
+        return c;
+      };
+      // Drehen/Verformen steht still, solange nur die Maus wandert; Form und Verschieben ändern sich mit jedem Schritt
+      ctx.drawImage(z?.art === "form" || z?.art === "schieben" ? mitVorschau() : gemerkt("trafo", `${stand}|${eid}|${trafoMerk.current?.schluessel}`, mitVorschau), ox, oy, bw, bh);
+    } else ctx.drawImage(gemerkt("bild", `${stand}|${eid}`, () => rgbaCanvas(zusammensetzen(q, bi), q.breite, q.hoehe)), ox, oy, bw, bh);
     if (referenz?.oben) refZeichnen();
     ctx.imageSmoothingEnabled = false;
     // Raster
@@ -342,6 +374,12 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   // eslint-disable-next-line react-hooks/exhaustive-deps -- trafoVorschau liest dieselben Werte (trafo, wz)
   }, [ansicht, bild, ebene, opt, wz, nurLesen, trafo, ver, auswahlVer, markiert, referenz]);
   useEffect(() => { zeichne(); }, [zeichne, ver]);
+  // Mausbewegungen bündeln: höchstens ein Neuzeichnen je Bildschirm-Bild
+  const zeichneJetzt = useRef(zeichne);
+  zeichneJetzt.current = zeichne;
+  const bald = useRef(0);
+  const zeichneBald = () => { if (!bald.current) bald.current = requestAnimationFrame(() => { bald.current = 0; zeichneJetzt.current(); }); };
+  useEffect(() => () => cancelAnimationFrame(bald.current), []);
   useEffect(() => {
     const b = box.current;
     if (!b) return;
@@ -365,6 +403,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   /** ein Pinseltupfer: Form, Spiegeln, Dither; beim Muster malt »a« die Farbe `wert`, »b« die andere (`wert2`) */
   function malen(x: number, y: number, wert: number, wert2: number, alt?: Map<number, number>) {
     const q = pRef.current, z = q.zellen[ebeneOk][bildOk];
+    strich.current++;
     const toenen = wz === "abtoenen" ? abtoenTabelle(q.palette, wert > 0 ? 1 : -1) : null;
     const form = toenen && (opt.form === "muster" || opt.form === "stempel") ? "quadrat" : opt.form;
     const m = !toenen && opt.form === "muster" ? alleMuster.find(k => k.id === opt.muster) ?? MUSTER[0] : null;
@@ -424,6 +463,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
   function stempeln([x, y]: Punkt, radieren: boolean) {
     const a = ablage.current, q = pRef.current, z = q.zellen[ebeneOk][bildOk];
     if (!a) return;
+    strich.current++;
     const x0 = x - Math.floor(a.w / 2), y0 = y - Math.floor(a.h / 2);
     for (let j = 0; j < a.h; j++) for (let i = 0; i < a.w; i++) {
       const v = a.teil[j * a.w + i], px = x0 + i, py = y0 + j;
@@ -439,6 +479,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     const nah = (u: Punkt, v: Punkt) => Math.abs(u[0] - v[0]) + Math.abs(u[1] - v[1]) === 1;
     if (!(nah(a, b) && nah(b, c) && Math.abs(a[0] - c[0]) === 1 && Math.abs(a[1] - c[1]) === 1)) return;
     const q = pRef.current, zelleJetzt = q.zellen[ebeneOk][bildOk];
+    strich.current++;
     for (const [x, y] of spiegelpunkte(b, q.breite, q.hoehe, opt.spiegelX, opt.spiegelY)) {
       const i = y * q.breite + x;
       if (z.alt.has(i)) zelleJetzt[i] = z.alt.get(i)!;
@@ -461,8 +502,19 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     e.preventDefault();
     if (korrOffen.current) return;
     canvas.current!.setPointerCapture(e.pointerId);
+    if (e.pointerType === "pen") stiftZeit.current = performance.now();
+    if (e.pointerType === "touch") {
+      // Handballen: kurz nach dem Stift zählt eine Berührung nicht
+      if (performance.now() - stiftZeit.current < 800) return;
+      finger.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (finger.current.size >= 2) { gesteStarten(); return; }
+    }
+    // ein zweiter Zeiger (Maus neben dem Finger) stört einen laufenden Zug nicht
+    if (zug.current && zugZeiger.current !== e.pointerId) return;
+    zugZeiger.current = e.pointerId;
     const pt = pixelBei(e);
     zeiger.current = pt;
+    koordZeigen();
     if (e.button === 1 || leertaste.current || nurLesen || wz === "hand") {
       zug.current = { art: "pan", sx: e.clientX, sy: e.clientY, ox: ansicht.ox, oy: ansicht.oy };
       return;
@@ -472,6 +524,8 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     if (!ebeneObj.sichtbar && ["stift", "radierer", "abtoenen", "fuellen", "linie", "rechteck", "ellipse", "vieleck", "koerper", "verschieben", "drehen", "verformen"].includes(wz)) {
       setFehler("Diese Ebene ist ausgeblendet — erst einblenden (👁), dann zeichnen."); return;
     }
+    // Alt bei den Mal- und Formwerkzeugen: kurz Pipette (links die linke, rechts die rechte Farbe)
+    if (e.altKey && ["stift", "radierer", "fuellen", "linie", "rechteck", "ellipse", "vieleck", "koerper"].includes(wz)) { if (innen(pt)) nimmFarbe(pt, slot); return; }
     switch (wz) {
       case "stift": case "radierer": {
         const wert2 = wz === "radierer" ? 0 : farbe[1 - slot];
@@ -537,10 +591,56 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     }
   }
 
+  /** Zwei (oder drei) Finger liegen auf: den laufenden Zug zurücknehmen, ab jetzt verschieben und zoomen */
+  function gesteStarten() {
+    zugAbbrechen();
+    const [a, b] = [...finger.current.values()], r = canvas.current!.getBoundingClientRect();
+    geste.current = {
+      abstand: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), mx: (a.x + b.x) / 2 - r.left, my: (a.y + b.y) / 2 - r.top,
+      stufe: Math.max(0, ZOOMS.indexOf(ansicht.zoom)), zoom: ansicht.zoom, ox: ansicht.ox, oy: ansicht.oy,
+      zeit: performance.now(), bewegt: geste.current?.bewegt ?? false, anzahl: Math.max(finger.current.size, geste.current?.anzahl ?? 0),
+    };
+  }
+  /** einen begonnenen Zug verwerfen; was er schon gemalt hat, verschwindet wieder */
+  function zugAbbrechen() {
+    const z = zug.current;
+    zug.current = null;
+    if (!z) return;
+    if (z.art === "malen" || z.art === "schieben") {
+      const q = undo.current.pop();
+      if (q) pRef.current = klonen(q);
+      // der abgebrochene Zug hat »Wiederholen« geleert: zurückgeben
+      redo.current = redoDavor.current;
+      neu();
+    } else zeichneBald();
+  }
+  const koordZeigen = () => {
+    const z = zeiger.current, q = pRef.current;
+    if (koord.current) koord.current.textContent = z && z[0] >= 0 && z[1] >= 0 && z[0] < q.breite && z[1] < q.hoehe ? `x ${z[0]} · y ${z[1]}` : "—";
+  };
+
   function bewegen(e: RPointerEvent<HTMLCanvasElement>) {
-    const pt = pixelBei(e), z = zug.current;
+    if (e.pointerType === "pen") stiftZeit.current = performance.now();
+    if (e.pointerType === "touch" && finger.current.has(e.pointerId)) {
+      finger.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const g = geste.current;
+      if (g) {
+        if (finger.current.size < 2) return; // ein Finger ist schon wieder oben: warten, bis alle weg sind
+        const [a, b] = [...finger.current.values()], r = canvas.current!.getBoundingClientRect();
+        const mx = (a.x + b.x) / 2 - r.left, my = (a.y + b.y) / 2 - r.top, verhaeltnis = Math.hypot(a.x - b.x, a.y - b.y) / g.abstand;
+        const stufe = Math.max(0, Math.min(ZOOMS.length - 1, g.stufe + Math.round(Math.log(verhaeltnis) / Math.log(1.3)))), nz = ZOOMS[stufe];
+        if (stufe !== g.stufe || Math.hypot(mx - g.mx, my - g.my) > 8) g.bewegt = true;
+        // der Punkt unter der Mitte der Finger bleibt unter ihr
+        if (g.bewegt) setAnsicht({ zoom: nz, ox: Math.round(mx - (g.mx - g.ox) * nz / g.zoom), oy: Math.round(my - (g.my - g.oy) * nz / g.zoom) });
+        return;
+      }
+    }
+    const z = zug.current;
+    if (z && zugZeiger.current !== e.pointerId) return;
+    const pt = pixelBei(e);
     zeiger.current = pt;
-    if (!z) { zeichne(); return; }
+    koordZeigen();
+    if (!z) { zeichneBald(); return; }
     if (z.art === "pan") { setAnsicht(a => ({ ...a, ox: z.ox + e.clientX - z.sx, oy: z.oy + e.clientY - z.sy })); return; }
     if (z.art === "drehen") {
       const [fx, fy] = feinBei(e);
@@ -561,7 +661,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       // Stempel: erst wieder, wenn der Zeiger eine Stempelbreite weiter ist
       const a = ablage.current;
       if (a && Math.max(Math.abs(pt[0] - z.stempel[0]) / a.w, Math.abs(pt[1] - z.stempel[1]) / a.h) >= 1) { stempeln(pt, wz === "radierer"); z.stempel = pt; }
-      z.letzter = pt; zeichne(); return;
+      z.letzter = pt; zeichneBald(); return;
     }
     if (z.art === "malen") {
       for (const [x, y] of linie(z.letzter[0], z.letzter[1], pt[0], pt[1]).slice(1)) {
@@ -569,14 +669,14 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         z.pfad.push([x, y]);
         eckeWeg(z);
       }
-      z.letzter = pt; zeichne(); return;
+      z.letzter = pt; zeichneBald(); return;
     }
-    if (z.art === "form") { z.ende = e.shiftKey ? gerade(z.start, pt, wz === "linie") : pt; zeichne(); return; }
-    if (z.art === "schieben") { z.dx = pt[0] - z.start[0]; z.dy = pt[1] - z.start[1]; zeichne(); return; }
+    if (z.art === "form") { z.ende = e.shiftKey ? gerade(z.start, pt, wz === "linie") : pt; zeichneBald(); return; }
+    if (z.art === "schieben") { z.dx = pt[0] - z.start[0]; z.dy = pt[1] - z.start[1]; zeichneBald(); return; }
     if (z.art === "lasso") {
       z.pfad.push(...lassoStueck(z, z.pfad[z.pfad.length - 1], pt, true));
     }
-    zeichne();
+    zeichneBald();
   }
 
   /** nächstes Lasso-Stück von l nach pt (ohne l): magnetisch entlang der Kante, sonst gerade */
@@ -588,7 +688,16 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     return ((k && kantenWeg(k, q.breite, q.hoehe, l, ziel, 2 * weit + 6)) || linie(l[0], l[1], ziel[0], ziel[1])).slice(1);
   }
 
-  function hoch() {
+  function hoch(e: RPointerEvent<HTMLCanvasElement>) {
+    if (e.pointerType === "touch" && finger.current.delete(e.pointerId) && geste.current) {
+      // Geste endet, wenn alle Finger oben sind; kurz getippt ohne Bewegung: zwei Finger = rückgängig, drei = wiederholen
+      if (finger.current.size > 0) return;
+      const g = geste.current;
+      geste.current = null;
+      if (!g.bewegt && performance.now() - g.zeit < 350 && !nurLesen) rueckgaengig(g.anzahl >= 3);
+      return;
+    }
+    if (zugZeiger.current !== e.pointerId) return;
     const z = zug.current;
     zug.current = null;
     if (!z) return;
@@ -629,23 +738,29 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
     });
   }
   function rad(e: RWheelEvent) {
-    // Strg+Rad: Pinselgröße, Strg+Shift+Rad: Pinselform
-    if (e.ctrlKey || e.metaKey) {
-      const d = (e.deltaY || e.deltaX) < 0 ? 1 : -1, n = PINSEL_FORMEN.length;
+    const weg = e.deltaY || e.deltaX;
+    // Alt+Rad: Pinselgröße, Alt+Shift+Rad: Pinselform
+    if (e.altKey) {
+      const d = weg < 0 ? 1 : -1, n = PINSEL_FORMEN.length;
       if (e.shiftKey) setOpt(o => ({ ...o, form: PINSEL_FORMEN[(PINSEL_FORMEN.findIndex(f => f.id === o.form) + d + n) % n].id }));
       else setOpt(o => ({ ...o, groesse: Math.max(1, Math.min(MAX_PINSEL, o.groesse + d)) }));
       return;
     }
-    // Zoom nur mit Shift — das bloße Rad scrollt die Seite
-    if (!e.shiftKey) return;
+    // Mausrad: Zoom um den Zeiger. Ein Touchpad schickt viele kleine Schritte (und beim Spreizen »Strg+Rad«):
+    // sie werden gesammelt, bis eine Zoomstufe voll ist.
+    const voll = e.ctrlKey || e.metaKey ? 12 : 60;
+    radSumme.current = Math.sign(weg) === Math.sign(radSumme.current) ? radSumme.current + weg : weg;
+    if (Math.abs(radSumme.current) < voll) return;
+    const richtung = radSumme.current < 0 ? 1 : -1;
+    radSumme.current = 0;
     const r = canvas.current!.getBoundingClientRect();
-    zoomen((e.deltaY || e.deltaX) < 0 ? 1 : -1, e.clientX - r.left, e.clientY - r.top);
+    zoomen(richtung, e.clientX - r.left, e.clientY - r.top);
   }
-  // mit Shift/Strg kein Seitenscrollen (und kein Browser-Zoom); ohne scrollt die Seite wie gewohnt
+  // der Editor füllt das Fenster: das Rad gehört der Leinwand (kein Seitenscrollen, kein Browser-Zoom)
   useEffect(() => {
     const c = canvas.current;
     if (!c) return;
-    const h = (e: WheelEvent) => { if (e.shiftKey || e.ctrlKey || e.metaKey) e.preventDefault(); };
+    const h = (e: WheelEvent) => e.preventDefault();
     c.addEventListener("wheel", h, { passive: false });
     return () => c.removeEventListener("wheel", h);
   }, []);
@@ -764,6 +879,9 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       if (korrOffen.current) { if (e.key === "Escape") korrAbbrechen.current(); return; }
       const strg = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
       if (e.key === " ") { leertaste.current = true; e.preventDefault(); return; }
+      // [ und ] zuerst: auf deutschen Tastaturen liegen sie auf AltGr, und das meldet der Browser als Strg+Alt
+      if (e.key === "[") { e.preventDefault(); setOpt(o => ({ ...o, groesse: Math.max(1, o.groesse - 1) })); return; }
+      if (e.key === "]") { e.preventDefault(); setOpt(o => ({ ...o, groesse: Math.min(MAX_PINSEL, o.groesse + 1) })); return; }
       if (strg && k === "z") { e.preventDefault(); rueckgaengig(e.shiftKey); return; }
       if (strg && k === "y") { e.preventDefault(); rueckgaengig(true); return; }
       if (strg && k === "c") { e.preventDefault(); kopiereAuswahl(false); return; }
@@ -788,8 +906,8 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         return;
       }
       if (k === "x") { setFarbe(f => [f[1], f[0]]); return; }
-      if (k === "[") { setOpt(o => ({ ...o, groesse: Math.max(1, o.groesse - 1) })); return; }
-      if (k === "]") { setOpt(o => ({ ...o, groesse: Math.min(MAX_PINSEL, o.groesse + 1) })); return; }
+      // Ziffern 1–9: Pinselgröße direkt
+      if (!e.altKey && /^[1-9]$/.test(e.key)) { setOpt(o => ({ ...o, groesse: Math.min(MAX_PINSEL, +e.key) })); return; }
       if (k === ",") { setBild(b => Math.max(0, b - 1)); return; }
       if (k === ".") { setBild(b => Math.min(pRef.current.bilder.length - 1, b + 1)); return; }
       if (k === "+" || k === "=") { zoomen(1); return; }
@@ -913,6 +1031,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         { text: "🗑 Bild löschen", aus: p.bilder.length <= 1, tun: () => { aendern(() => bildLoeschen(p, bildOk)); setBild(Math.max(0, bildOk - 1)); setBereich([0, 0]); } },
         "-",
         { text: "🎬 Bewegung erzeugen …", tun: () => setBewegungOffen(true), titel: "aus diesem Bild eine Animation: hüpfen, drehen, Portal, Waffen-Schwünge …" },
+        { text: "🧭 Rundum-Ansichten erzeugen …", aus: p.bilder.length < 2, tun: () => setRundumOffen(true), titel: "aus der Ansicht von vorn (dieses Bild) und einer von der Seite die Figur in 4, 8 oder 16 Blickrichtungen, jede mit eigenem Tag" },
       ] as Eintrag[] : []),
     ] },
     { titel: "Extras", eintraege: [
@@ -967,7 +1086,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
             <canvas ref={canvas} className="absolute inset-0 w-full h-full"
               style={{ cursor: nurLesen || wz === "hand" ? "grab" : wz === "verschieben" ? "move" : wz === "pipette" ? "copy" : "crosshair" }}
               onPointerDown={runter} onPointerMove={bewegen} onPointerUp={hoch} onPointerCancel={hoch}
-              onPointerLeave={() => { if (!zug.current) { zeiger.current = null; zeichne(); } }}
+              onPointerLeave={() => { if (!zug.current) { zeiger.current = null; koordZeigen(); zeichne(); } }}
               onContextMenu={e => e.preventDefault()} onWheel={rad} />
             {/* Werkzeugeinstellungen: schwebendes Feld, an der Titelzeile verschiebbar */}
             {!nurLesen && optZu !== wz && (MIT_OPTIONEN.has(wz) || gruppeVon(wz).werkzeuge.length > 1) && (
@@ -1000,10 +1119,10 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 py-1.5">
                   {wz === "abtoenen" && <span className="text-xs text-muted" title="gewählt wird die nächste Farbe der Palette, die wirklich dunkler bzw. heller ist — der Farbton wandert dabei Richtung Blau bzw. Gelb">Linke Maustaste: dunkler · rechte: heller · jedes Pixel einmal je Strich</span>}
                   {(wz === "stift" || wz === "radierer" || wz === "abtoenen") && <>
-                    {(opt.form !== "stempel" || wz === "abtoenen") && <label className="flex items-center gap-1" title="Pinselgröße ([ und ], Strg+Mausrad)">Größe
+                    {(opt.form !== "stempel" || wz === "abtoenen") && <label className="flex items-center gap-1" title="Pinselgröße (Ziffern 1–9, Alt+Mausrad, [ und ])">Größe
                       <input type="range" min={1} max={MAX_PINSEL} value={opt.groesse} onChange={e => setOpt({ ...opt, groesse: +e.target.value })} className="w-20" />
                       <span className="text-xs w-5">{opt.groesse}</span></label>}
-                    <div className="flex gap-0.5" role="group" aria-label="Pinselform" title="Pinselform (Strg+Shift+Mausrad)">
+                    <div className="flex gap-0.5" role="group" aria-label="Pinselform" title="Pinselform (Alt+Shift+Mausrad)">
                       {PINSEL_FORMEN.filter(f => wz !== "abtoenen" || (f.id !== "muster" && f.id !== "stempel")).map(f => <button key={f.id} title={f.label} aria-pressed={opt.form === f.id} onClick={() => setOpt({ ...opt, form: f.id })}
                         className={`rounded px-1.5 py-0.5 ${opt.form === f.id ? "bg-accent text-accent-fg" : "hover:bg-surface-hover"}`}>{f.icon}</button>)}
                     </div>
@@ -1065,7 +1184,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
             aendern={aendern} bewegungOeffnen={() => setBewegungOffen(true)} />}
           {/* Statusleiste */}
           <footer className="flex items-center gap-3 px-2 h-7 border-t border-line bg-surface text-xs text-muted shrink-0 whitespace-nowrap overflow-hidden">
-            <span className="w-24">{zeiger.current && innen(zeiger.current) ? `x ${zeiger.current[0]} · y ${zeiger.current[1]}` : "—"}</span>
+            <span ref={koord} className="w-24">{zeiger.current && innen(zeiger.current) ? `x ${zeiger.current[0]} · y ${zeiger.current[1]}` : "—"}</span>
             <span>{p.breite}×{p.hoehe} · Bild {bildOk + 1}/{p.bilder.length}</span>
             <span className="flex items-center gap-1">
               <button className="px-1 hover:text-fg" title="verkleinern (−)" onClick={() => zoomen(-1)}>−</button>
@@ -1074,7 +1193,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
               <button className="px-1 hover:text-fg" title="einpassen (0)" onClick={einpassen}>⤢</button>
             </span>
             <label className="flex items-center gap-1"><input type="checkbox" checked={opt.raster} onChange={e => setOpt({ ...opt, raster: e.target.checked })} />Raster</label>
-            <span className="truncate hidden md:inline">Leertaste + Ziehen: verschieben · Shift+Mausrad: Zoom · Strg+Mausrad: Pinselgröße</span>
+            <span className="truncate hidden md:inline">Mausrad: Zoom · Leertaste + Ziehen: verschieben · Alt+Mausrad oder 1–9: Pinselgröße · Alt+Klick: Farbe aufnehmen</span>
           </footer>
         </main>
 
@@ -1089,7 +1208,10 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
                 <button title="durchsichtig" onClick={() => setFarbe([0, farbe[1]])} onContextMenu={e => { e.preventDefault(); setFarbe([farbe[0], 0]); }}
                   className={`aspect-square rounded border ${farbe[0] === 0 ? "ring-2 ring-accent" : "border-line"}`} style={SCHACH} />
                 {p.palette.map((c, k) => (
-                  <button key={k} title={`${c} — Doppelklick: ändern`} onClick={() => setFarbe([k + 1, farbe[1]])}
+                  <button key={k} title={`${c} — Doppelklick: ändern · Rechtsklick oder lange drücken: rechte Farbe`}
+                    onClick={() => { if (langGedrueckt.current) { langGedrueckt.current = false; return; } setFarbe([k + 1, farbe[1]]); }}
+                    onPointerDown={e => { if (e.pointerType !== "mouse") { window.clearTimeout(langZeit.current); langZeit.current = window.setTimeout(() => { langGedrueckt.current = true; setFarbe(f => [f[0], k + 1]); }, 500); } }}
+                    onPointerUp={() => window.clearTimeout(langZeit.current)} onPointerLeave={() => window.clearTimeout(langZeit.current)}
                     onContextMenu={e => { e.preventDefault(); setFarbe([farbe[0], k + 1]); }} onDoubleClick={() => farbeBearbeiten(k + 1)}
                     className={`aspect-square rounded border relative ${farbe[0] === k + 1 ? "ring-2 ring-accent z-10" : farbe[1] === k + 1 ? "ring-2 ring-line-active" : "border-line"}`}
                     style={{ background: c }} />
@@ -1196,6 +1318,14 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
             setBereich([bildOk, bildOk + n - 1]); setAbspielen(true); setBewegungOffen(false);
           }} />
       </Fenster>}
+      {rundumOffen && !nurLesen && <RundumFenster p={p} ver={ver} ebene={ebeneOk} bild={bildOk} schliessen={() => setRundumOffen(false)}
+        los={o => {
+          let n = 0;
+          aendern(() => { n = rundumEinfuegen(p, ebeneOk, bildOk, o); });
+          setRundumOffen(false);
+          if (!n) return setFehler("Die Rundum-Ansichten ließen sich nicht erzeugen (Seitenbild fehlt oder kein Platz für neue Bilder).");
+          setBild(bildOk + 1); setBereich([bildOk + 1, bildOk + n]); setAbspielen(true);
+        }} />}
       {formatOffen && <Fenster titel="Leinwandgröße" breite="max-w-2xl" schliessen={() => setFormatOffen(null)}>
         <p className="text-sm text-muted">Der Inhalt bleibt mittig; was über den Rand ragt, wird abgeschnitten.</p>
         <FormatWahl w={formatOffen[0]} h={formatOffen[1]} max={MAX_SEITE} setze={(w, h) => setFormatOffen([w, h])} />
@@ -1238,9 +1368,11 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
 
 const TASTEN_HILFE = [
   "Linke Maustaste malt mit der linken, rechte mit der rechten Farbe; X tauscht sie",
-  "Shift+Mausrad oder + und −: Zoom · 0: einpassen",
-  "Strg+Mausrad oder [ und ]: Pinselgröße · Strg+Shift+Mausrad: Pinselform",
+  "Mausrad (auf dem Touchpad: zwei Finger schieben oder spreizen) oder + und −: Zoom · 0: einpassen",
+  "Ziffern 1–9, Alt+Mausrad oder [ und ]: Pinselgröße · Alt+Shift+Mausrad: Pinselform",
+  "Alt+Klick mit Stift, Radierer, Füllen oder einer Form: Farbe aufnehmen",
   "Leertaste oder mittlere Maustaste + Ziehen: Ansicht verschieben",
+  "Tablet: zwei Finger verschieben und zoomen · mit zwei Fingern tippen: rückgängig · mit drei: wiederholen · Farbe lange drücken: rechte Farbe",
   "Shift: gerade Linien und Quadrate",
   "Strg+Z / Strg+Y: rückgängig / wiederholen",
   "Strg+C / X / V: kopieren, ausschneiden, einfügen · Strg+A: alles · Esc: Auswahl aufheben · Entf: leeren",
@@ -1646,7 +1778,8 @@ function BewegungsFeld({ p, bild, waffeEbene, frei, los }: { p: Projekt; bild: n
         {WAFFEN.includes(o.art) && <Haken an={o.spur} setze={v => setO({ ...o, spur: v })} titel="gerasterte Zwischenlagen bei schnellen Bewegungen">Wischspur</Haken>}
         {o.art === "portal" && zahl("Wellen", o.wellen, v => setO({ ...o, wellen: v }), 0.5, 8, 0.5)}
         {o.art === "kreiseln" && <KoerperWahl wert={o.koerper} setze={k => setO({ ...o, koerper: k })}
-          bilder={p.bilder.length} bild={bild} seite={o.seitenBild} setzeSeite={s => setO({ ...o, seitenBild: s })} />}
+          bilder={p.bilder.length} bild={bild} seite={o.seitenBild} setzeSeite={s => setO({ ...o, seitenBild: s })}
+          links={!!o.seiteLinks} setzeLinks={l => setO({ ...o, seiteLinks: l })} />}
         {(o.art === "drehen" || o.art === "kreiseln") && zahl("Winkel (°)", o.winkel, v => setO({ ...o, winkel: v }), -720, 720, 15)}
         {(o.art === "pulsieren" || o.art === "atmen") && zahl("Stärke (%)", Math.round(o.staerke * 100), v => setO({ ...o, staerke: v / 100 }), 1, 80)}
         {o.art === "farbzyklus" && <>{zahl("Farbe von", o.farbVon, v => setO({ ...o, farbVon: v }), 1, p.palette.length)}{zahl("bis", o.farbBis, v => setO({ ...o, farbBis: v }), 1, p.palette.length)}</>}
@@ -1717,8 +1850,10 @@ function ModifierListe({ ebene, p, merke, aendern, neu }: { ebene: Ebene; p: Pro
 }
 
 /** »3D annehmen«: welcher Körper hinter dem Bild steckt, wenn es in 3D gedreht wird */
-function KoerperWahl({ wert, setze, bilder, bild, seite, setzeSeite }: {
+function KoerperWahl({ wert, setze, bilder, bild, seite, setzeSeite, links, setzeLinks }: {
   wert: Koerper; setze: (k: Koerper) => void; bilder: number; bild: number; seite: number; setzeSeite: (s: number) => void;
+  /** das Seitenbild schaut nach links (sonst nach rechts) */
+  links: boolean; setzeLinks: (l: boolean) => void;
 }) {
   // ohne gewählte Seitenansicht: das nächste Bild (oder das vorige, wenn es das letzte ist)
   const vorschlag = bild + 1 < bilder ? bild + 1 : Math.max(0, bild - 1);
@@ -1737,7 +1872,9 @@ function KoerperWahl({ wert, setze, bilder, bild, seite, setzeSeite }: {
           </select>
         </label>
         {(bilder < 2 || s === bild) && <span className="text-bad">Leg die Seitenansicht in ein zweites Bild.</span>}
-        <span className="text-muted">Vorn ist das aktuelle Bild (Bild {bild + 1}). Bei +90° um y zeigt der Körper genau das Seitenbild, bei −90° gespiegelt.</span>
+        <label className="flex items-center gap-1" title="wohin die Figur im Seitenbild schaut — danach richtet sich, wo beim Drehen das Gesicht ist">
+          <input type="checkbox" checked={links} onChange={e => setzeLinks(e.target.checked)} /> Seitenbild schaut nach links (sonst rechts)</label>
+        <span className="text-muted">Vorn ist das aktuelle Bild (Bild {bild + 1}). Bei +90° um y zeigt der Körper genau das Seitenbild, bei −90° gespiegelt, bei 180° die Rückseite ohne Gesicht. Für fertige Blickrichtungen: Animation → Rundum-Ansichten.</span>
       </>}
     </div>
   );
@@ -1783,7 +1920,8 @@ function TrafoFeld({ wz, t, setze, an, anwenden, auswahl, bilder, bild }: {
             {zahl(v.kippZ, -180, 180, w => setze(x => ({ ...x, v: { ...x.v, kippZ: w } })), "°", "⟳ Ebene", "in der Bildebene, vor dem Kippen")}
           </div>
           <KoerperWahl wert={v.koerper} setze={k => setze(x => ({ ...x, v: { ...x.v, koerper: k } }))}
-            bilder={bilder} bild={bild} seite={t.seite} setzeSeite={s => setze(x => ({ ...x, seite: s }))} />
+            bilder={bilder} bild={bild} seite={t.seite} setzeSeite={s => setze(x => ({ ...x, seite: s }))}
+            links={!!v.seiteLinks} setzeLinks={l => setze(x => ({ ...x, v: { ...x.v, seiteLinks: l } }))} />
         </> : <>
           <div className="flex gap-0.5" role="group" aria-label="Achse">
             {(["y", "x"] as const).map(a => <button key={a} aria-pressed={v.achse === a} className={`chip px-1 ${v.achse === a ? "chip-on" : ""}`}
