@@ -1,12 +1,12 @@
 "use client";
 /**
  * Tasche (Inventar) und Händler. Gleiche Gegenstände liegen gestapelt, die Farbe des Rahmens zeigt die Seltenheit,
- * seltene Stücke glänzen. Ausrüstung legt man hier an (drei Plätze); sie zählt im Duell an ihrem Ort dazu.
+ * seltene Stücke glänzen. Ausrüstung legt man hier an (sechs Plätze, je einer pro Wert); sie zählt im Duell an ihrem Ort dazu.
  */
 import { useState } from "react";
 import { t, type Sprache } from "@/lib/bestiarium/daten";
 import { ORTE as DUELLORTE } from "@/lib/bestiarium/duell";
-import { anlegen, DINGE, duellBonus, kaufen, PLAETZE, SELTENHEIT, sortiment, stapel, verkaufen, verkaufspreis, type Ding, type Laden } from "@/lib/bestiarium/gegenstaende";
+import { anlegen, DINGE, duellBonus, getragen, kaufen, PLAETZE, PLATZ, PLATZ_REIHE, platzVon, SELTENHEIT, sortiment, stapel, verkaufen, verkaufspreis, wahlBonus, type Ding, type Laden, type Platz } from "@/lib/bestiarium/gegenstaende";
 import type { Stand } from "@/lib/bestiarium/stand";
 import { Fenster } from "./Begegnung";
 
@@ -26,10 +26,12 @@ export function DingBild({ id, groesse = 44, anzahl, klein }: { id: string; groe
 function bonusText(d: Ding, sprache: Sprache) {
   if (!d.bonus) return null;
   const wo = d.bonus.ort === "alle" ? (sprache === "de" ? "an jedem Ort" : "at every place") : `${DUELLORTE[d.bonus.ort].icon} ${t(DUELLORTE[d.bonus.ort].name, sprache)}`;
-  return `+${d.bonus.wert} ${sprache === "de" ? "im Duell" : "in duels"}: ${wo}`;
+  const w = d.wahl;
+  const wahl = w ? ` · ${sprache === "de" ? "Ortswahl" : "Place choice"}: ${[w.prozent ? `+${w.prozent} %` : "", w.voll ? (sprache === "de" ? `+${w.voll} ganze Wahl` : `+${w.voll} full pick`) : ""].filter(Boolean).join(", ")}` : "";
+  return `+${d.bonus.wert} ${sprache === "de" ? "im Duell" : "in duels"}: ${wo}${wahl}`;
 }
 
-function Zeile({ id, sprache, rechts, anzahl }: { id: string; sprache: Sprache; rechts: React.ReactNode; anzahl?: number }) {
+export function Zeile({ id, sprache, rechts, anzahl }: { id: string; sprache: Sprache; rechts: React.ReactNode; anzahl?: number }) {
   const d = DINGE[id];
   if (!d) return null;
   const s = SELTENHEIT[d.seltenheit];
@@ -45,14 +47,38 @@ function Zeile({ id, sprache, rechts, anzahl }: { id: string; sprache: Sprache; 
   );
 }
 
-/** Reiter »Tasche«: Taler, Ausrüstung, alles Gesammelte */
+type Reiter = "alle" | "ausruestung" | "gaben" | "funde" | "material" | "koeder";
+const REITER: { id: Reiter; de: string; en: string; icon: string; passt: (d: Ding) => boolean }[] = [
+  { id: "alle", de: "Alles", en: "All", icon: "🎒", passt: () => true },
+  { id: "ausruestung", de: "Ausrüstung", en: "Gear", icon: "🛡️", passt: d => d.art === "ausruestung" },
+  { id: "gaben", de: "Gaben", en: "Gifts", icon: "🎁", passt: d => d.art === "gabe" },
+  { id: "funde", de: "Funde", en: "Finds", icon: "💎", passt: d => d.art === "ware" },
+  { id: "material", de: "Material", en: "Material", icon: "⚒️", passt: d => d.art === "material" },
+  { id: "koeder", de: "Köder", en: "Lures", icon: "🪤", passt: d => d.art === "koeder" },
+];
+/** Mindestzahl Fächer im Beutel; er wächst in Reihen zu je sechs mit */
+const FAECHER = 24;
+
+/** Reiter »Tasche«: Taler, Ausrüstungsplätze (je Platz ein Wert) und ein Beutel mit Fächern wie in einem Inventar */
 export function Tasche({ stand, sprache, setStand }: { stand: Stand; sprache: Sprache; setStand(f: (s: Stand) => Stand): void }) {
   const de = sprache === "de";
   const [offen, setOffen] = useState<string | null>(null);
-  const liste = stapel(stand.tasche);
+  const [reiter, setReiter] = useState<Reiter>("alle");
+  const [platzFilter, setPlatzFilter] = useState<Platz | null>(null);
   const an = stand.ausruestung ?? [];
+  const traegt = getragen(stand);
   const bonus = duellBonus(stand);
+  const wahl = wahlBonus(stand);
+  const alle = stapel(stand.tasche);
+  const sichtbar = alle.filter(({ id }) => {
+    const d = DINGE[id];
+    return d && REITER.find(r => r.id === reiter)!.passt(d) && (!platzFilter || platzVon(id) === platzFilter);
+  });
+  const faecher = Math.max(FAECHER, Math.ceil(sichtbar.length / 6) * 6);
   const d = offen ? DINGE[offen] : undefined;
+  const platzOffen = offen ? platzVon(offen) : undefined;
+  const ersetzt = platzOffen && traegt[platzOffen] && traegt[platzOffen] !== offen ? traegt[platzOffen] : undefined;
+  const zaehl = (r: (typeof REITER)[number]) => alle.filter(({ id }) => DINGE[id] && r.passt(DINGE[id])).reduce((n, x) => n + x.anzahl, 0);
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
@@ -60,34 +86,68 @@ export function Tasche({ stand, sprache, setStand }: { stand: Stand; sprache: Sp
         <span className="text-sm text-muted">{de ? "Taler bekommst du für gewonnene Duelle und verkaufte Fundstücke." : "You earn thalers by winning duels and selling finds."}</span>
       </div>
 
-      <section className="card p-3 flex flex-col gap-2">
-        <h2 className="font-bold">{de ? `Ausrüstung (${an.length}/${PLAETZE})` : `Gear (${an.length}/${PLAETZE})`}</h2>
-        <p className="text-sm text-muted">{de ? "Angelegte Ausrüstung zählt im Kartenduell an ihrem Ort dauerhaft zu deiner Summe, sobald dort eine deiner Karten liegt." : "Equipped gear adds to your total at its place in a card duel as soon as one of your cards lies there."}</p>
-        <div className="flex flex-wrap gap-2">
-          {Array.from({ length: PLAETZE }, (_, i) => an[i]).map((id, i) => id ? (
-            <button key={id} type="button" className="flex items-center gap-2 rounded-xl border border-line p-1.5 text-left text-sm" onClick={() => setStand(s => anlegen(s, id))} title={de ? "Ablegen" : "Unequip"}>
-              <DingBild id={id} groesse={36} />
-              <span><b>{t(DINGE[id]?.name, sprache)}</b><span className="block text-xs text-muted">{DINGE[id] && bonusText(DINGE[id], sprache)}</span></span>
-            </button>
-          ) : (
-            <span key={i} className="flex h-[52px] w-36 items-center justify-center rounded-xl border border-dashed border-line text-xs text-muted">{de ? "frei" : "empty"}</span>
-          ))}
+      <section className="card p-3 flex flex-col gap-2" aria-label={de ? "Ausrüstung" : "Gear"}>
+        <h2 className="font-bold">{de ? "Ausrüstung" : "Gear"} <span className="text-sm font-normal text-muted">({Object.keys(traegt).length}/{PLAETZE})</span></h2>
+        <p className="text-sm text-muted">{de ? "Jeder Platz gehört zu einem Wert und damit zu einem Ort im Kartenduell. Ein Stück je Platz; es zählt dort dauerhaft zu deiner Summe, sobald eine deiner Karten da liegt. Klick einen Platz an, um passende Stücke im Beutel zu sehen."
+          : "Each slot belongs to a stat and so to a place in the card duel. One item per slot; it adds to your total there as soon as one of your cards lies there. Click a slot to see matching items in your bag."}</p>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {PLATZ_REIHE.map(p => {
+            const info = PLATZ[p];
+            const id = traegt[p];
+            const ort = info.ort ? DUELLORTE[info.ort] : undefined;
+            const gewaehlt = platzFilter === p;
+            return (
+              <div key={p} className={`relative flex flex-col gap-1 rounded-xl border-2 p-2 text-sm transition ${gewaehlt ? "border-accent bg-accent/10" : id ? "border-line bg-surface" : "border-dashed border-line"}`}>
+                <button type="button" className="flex items-center gap-2 text-left" aria-pressed={gewaehlt} onClick={() => { setPlatzFilter(gewaehlt ? null : p); setReiter("ausruestung"); }}
+                  title={de ? "Passende Stücke im Beutel zeigen" : "Show matching items in the bag"}>
+                  <span className="grid size-11 shrink-0 place-items-center rounded-lg" style={{ background: "var(--color-surface-hover, #0001)" }}>
+                    {id ? <DingBild id={id} groesse={40} /> : <span className="text-2xl opacity-35" aria-hidden>{info.icon}</span>}
+                  </span>
+                  <span className="min-w-0 leading-tight">
+                    <b className="block">{info.icon} {t(info.name, sprache)}</b>
+                    <span className="block text-xs text-muted">{info.wertIcon} {t(info.wertName!, sprache)}{ort ? ` · ${ort.icon} ${t(ort.name, sprache)}` : ""}</span>
+                  </span>
+                </button>
+                {id ? (
+                  <div className="flex items-center gap-1 text-xs">
+                    <span className="min-w-0 flex-1 truncate font-semibold" style={{ color: SELTENHEIT[DINGE[id].seltenheit].farbe }}>{t(DINGE[id].name, sprache)}</span>
+                    <button type="button" className="rounded-md border border-line px-1.5 py-0.5 hover:bg-surface-hover" onClick={() => setStand(s => anlegen(s, id))}>{de ? "Ablegen" : "Unequip"}</button>
+                  </div>
+                ) : <span className="text-xs text-muted">{de ? "frei" : "empty"}</span>}
+              </div>
+            );
+          })}
         </div>
-        {Object.keys(bonus).length > 0 && (
-          <p className="text-sm">{de ? "Im Duell" : "In duels"}: {Object.entries(bonus).map(([o, w]) => `${DUELLORTE[o as keyof typeof DUELLORTE].icon} +${w}`).join("  ")}</p>
+        {(Object.keys(bonus).length > 0 || wahl.prozent > 0 || wahl.voll > 0) && (
+          <p className="text-sm">
+            {de ? "Im Duell" : "In duels"}: {Object.entries(bonus).map(([o, w]) => `${DUELLORTE[o as keyof typeof DUELLORTE].icon} +${w}`).join("  ")}
+            {(wahl.prozent > 0 || wahl.voll > 0) && <span className="text-muted"> · {de ? "Ortswahl" : "Place choice"}: {wahl.prozent > 0 ? `+${wahl.prozent} %` : ""}{wahl.voll > 0 ? ` +${wahl.voll} ${de ? "ganze Wahl" : "full pick"}` : ""}</span>}
+          </p>
         )}
       </section>
 
-      <section className="flex flex-col gap-2">
-        <h2 className="font-bold">{de ? "Gesammelt" : "Collected"}</h2>
-        {liste.length === 0 && <p className="text-sm text-muted">{de ? "Die Tasche ist leer. Gegenstände liegen in der Welt; seltene glänzen." : "Your bag is empty. Items lie around the world; rare ones shine."}</p>}
-        <div className="flex flex-wrap gap-2">
-          {liste.map(({ id, anzahl }) => (
-            <button key={id} type="button" onClick={() => setOffen(id)} title={t(DINGE[id]?.name, sprache)} aria-label={`${t(DINGE[id]?.name, sprache)}${anzahl > 1 ? ` ×${anzahl}` : ""}`}
-              className="rounded-lg focus-visible:outline-2 focus-visible:outline-accent" style={{ outline: an.includes(id) ? "2px solid var(--color-accent, #facc15)" : undefined }}>
-              <DingBild id={id} anzahl={anzahl} />
+      <section className="flex flex-col gap-2" aria-label={de ? "Beutel" : "Bag"}>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="font-bold">{de ? "Beutel" : "Bag"} <span className="text-sm font-normal text-muted">({stand.tasche.length})</span></h2>
+          <div className="inline-flex rounded-xl border border-line bg-surface p-1 text-sm" role="tablist">
+            {REITER.map(r => (
+              <button key={r.id} type="button" role="tab" aria-selected={reiter === r.id} onClick={() => { setReiter(r.id); if (r.id !== "ausruestung") setPlatzFilter(null); }}
+                className={`rounded-lg px-2.5 py-1 ${reiter === r.id ? "bg-accent text-accent-fg" : ""}`}>{r.icon} {de ? r.de : r.en} <span className="opacity-70">{zaehl(r)}</span></button>
+            ))}
+          </div>
+          {platzFilter && <button type="button" className="chip chip-on" onClick={() => setPlatzFilter(null)}>{PLATZ[platzFilter].icon} {t(PLATZ[platzFilter].name, sprache)} ✕</button>}
+        </div>
+        {alle.length === 0 && <p className="text-sm text-muted">{de ? "Der Beutel ist leer. Gegenstände liegen in der Welt, in Häusern und Truhen; seltene glänzen." : "Your bag is empty. Items lie around the world, in houses and chests; rare ones shine."}</p>}
+        <div className="grid gap-1.5 rounded-xl border border-line bg-surface-hover/40 p-2" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(60px, 1fr))" }}>
+          {Array.from({ length: faecher }, (_, i) => sichtbar[i]).map((feld, i) => feld ? (
+            <button key={feld.id} type="button" onClick={() => setOffen(feld.id)} aria-label={`${t(DINGE[feld.id]?.name, sprache)}${feld.anzahl > 1 ? ` ×${feld.anzahl}` : ""}`}
+              title={`${t(DINGE[feld.id]?.name, sprache)}${DINGE[feld.id]?.bonus ? ` · ${bonusText(DINGE[feld.id], sprache)}` : ""}`}
+              className="relative grid aspect-square place-items-center rounded-lg bg-surface focus-visible:outline-2 focus-visible:outline-accent hover:-translate-y-0.5 transition"
+              style={{ outline: an.includes(feld.id) ? "2px solid var(--color-accent, #facc15)" : undefined }}>
+              <DingBild id={feld.id} groesse={46} anzahl={feld.anzahl} />
+              {an.includes(feld.id) && <span className="absolute left-0.5 top-0.5 rounded bg-accent px-1 text-[9px] font-bold text-accent-fg">E</span>}
             </button>
-          ))}
+          ) : <span key={`leer${i}`} aria-hidden className="aspect-square rounded-lg border border-dashed border-line/70" />)}
         </div>
       </section>
 
@@ -98,13 +158,15 @@ export function Tasche({ stand, sprache, setStand }: { stand: Stand; sprache: Sp
             <div>
               <h2 className="text-lg font-bold" style={{ color: SELTENHEIT[d.seltenheit].farbe }}>{t(d.name, sprache)}</h2>
               <p className="text-sm text-muted">{t(SELTENHEIT[d.seltenheit].name, sprache)} · {de ? "Wert" : "worth"} 🪙 {d.preis}</p>
+              {platzOffen && <p className="text-sm text-muted">{PLATZ[platzOffen].icon} {de ? "Platz" : "Slot"}: {t(PLATZ[platzOffen].name, sprache)} · {PLATZ[platzOffen].wertIcon} {t(PLATZ[platzOffen].wertName!, sprache)}</p>}
             </div>
           </div>
           {d.text && <p className="text-sm">{t(d.text, sprache)}</p>}
           {d.bonus && <p className="text-sm font-semibold">{bonusText(d, sprache)}</p>}
+          {ersetzt && !an.includes(offen) && <p className="text-xs text-muted">{de ? `Ersetzt: ${t(DINGE[ersetzt].name, sprache)}` : `Replaces: ${t(DINGE[ersetzt].name, sprache)}`}</p>}
           <div className="flex justify-end gap-2">
             {d.art === "ausruestung" && (
-              <button className="btn-primary" disabled={!an.includes(offen) && an.length >= PLAETZE} onClick={() => { setStand(s => anlegen(s, offen)); setOffen(null); }}>
+              <button className="btn-primary" onClick={() => { setStand(s => anlegen(s, offen)); setOffen(null); }}>
                 {an.includes(offen) ? (de ? "Ablegen" : "Unequip") : de ? "Anlegen" : "Equip"}
               </button>
             )}
@@ -133,7 +195,8 @@ export function Haendler({ name, laden, stand, sprache, setStand, onSchliessen }
         <section className="flex flex-col gap-1.5">
           <h3 className="text-sm font-bold">{de ? "Kaufen" : "Buy"}</h3>
           <ul className="flex max-h-[46vh] flex-col gap-1.5 overflow-y-auto pr-1">
-            {sortiment(laden).map(id => (
+            {sortiment(laden, stand).length === 0 && <li className="text-sm text-muted">{de ? "Für dich liegt hier gerade nichts im Regal. Wertvolle Stücke gibt es erst in höheren Stufen, und das Angebot wechselt täglich." : "Nothing on the shelf for you right now. Valuable pieces only appear at higher levels, and the stock changes daily."}</li>}
+            {sortiment(laden, stand).map(id => (
               <Zeile key={id} id={id} sprache={sprache} rechts={
                 <button className="btn-primary shrink-0 px-2 py-1 text-sm" disabled={taler < DINGE[id].preis} onClick={() => setStand(s => kaufen(s, id))}>🪙 {DINGE[id].preis}</button>
               } />

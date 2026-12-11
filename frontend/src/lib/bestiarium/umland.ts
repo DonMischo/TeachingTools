@@ -64,6 +64,8 @@ const PROFILE: Record<string, Profil> = {
   dark_forest: { ...WIESE, wald: 0.4, teich: 0.86, blumen: 2, dickicht: 0.3, biotope: [["dickicht", 4], ["wurzelhoehle", 3], ["hoehleneingang", 2], ["uralt", 2], ["hohlstamm", 2], ["baumhoehle", 2], ["ruinenbogen", 1], ["pilzring", 1]] },
   graveyard: { ...WIESE, wald: 0.66, teich: 2, blumen: 2, einzeln: 0.05, fels: 0.02, biotope: [["ruinenbogen", 4], ["steinkreis", 3], ["dickicht", 3], ["uralt", 2], ["hoehleneingang", 2], ["wurzelhoehle", 1], ["baumhoehle", 1]] },
   moor: { ...WIESE, wald: 0.68, teich: 0.6, blumen: 0.8, biotope: [["quelle", 3], ["hohlstamm", 3], ["dickicht", 3], ["steinkreis", 2], ["wurzelhoehle", 2], ["felsnadel", 1], ["uralt", 1], ["pilzring", 2]] },
+  mountains: { ...WIESE, wald: 0.62, teich: 2, feld: 2, blumen: 0.8, einzeln: 0.04, fels: 0.06,
+    biotope: [["felsnadel", 4], ["hoehleneingang", 4], ["quelle", 2], ["kristall", 2], ["steinkreis", 1], ["uralt", 1], ["dickicht", 1], ["hohlstamm", 1]] },
   caves: { wand: "V", grund: "u", wald: 2, teich: 2, blumen: 2, feld: 2, einzeln: 0, fels: 0.02,
     biotope: [["kristall", 5], ["tropfstein", 5], ["quelle", 2], ["pilzring", 2], ["hoehleneingang", 2], ["ruinenbogen", 1]] },
 };

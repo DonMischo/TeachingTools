@@ -2,7 +2,7 @@
  "breite": 48,
  "hoehe": 34,
  "raster": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT,TTTTTTTTTTTTTTT",
   "TTTT.TTTTTTTT.TTTTTTTTTT..TTTTTT.TTTTTTTTTTTTTTT",
   "TT...............................YYYTTTTTTTTYYYT",
   "TT...........RR..................YYY########YYYT",
@@ -24,10 +24,10 @@
   "T.....T..,.T....#ssssssssssssssss#.....s......#T",
   "TT..RRT..,.%%%.T#sssssswwwsssssss#.....s......#T",
   "TT..RR...,x.....#sssssswwwsssssss#.....sO...x.#T",
-  "TT.......,TT....#ssssssssssssssss#.....s......#T",
-  "TT.......,xTT...#ssssssssssssssss#.....s......#T",
+  "TT.......,T.....#ssssssssssssssss#.....s......#T",
+  "TT.......,x.....#ssssssssssssssss#.....s......#T",
   "TT.%%.%.T,......#Xsssssssssssssss#.x...s......#T",
-  "TT.%RR...,..TT..#ssssssssssssssss#.....s......#T",
+  "TT.%RR...,......#ssssssssssssssss#.....s......#T",
   "TT.%RR...T......#ssssssssssssssss#.....s......#T",
   "TT.%.....%%%%%..#XsssssssssssssXXYYY........YYYT",
   "TT...O...%T.T..x#################YYYO.......YYYT",
@@ -165,8 +165,8 @@
  ],
  "bild": "/bestiarium/karten/castle.png",
  "stein": [
-  2,
-  15
+  13,
+  24
  ],
  "ausgaenge": [
   {
@@ -189,6 +189,17 @@
    "an": [
     1,
     19
+   ]
+  },
+  {
+   "p": [
+    32,
+    0
+   ],
+   "ziel": "mountains",
+   "an": [
+    10,
+    34
    ]
   }
  ],

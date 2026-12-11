@@ -32,6 +32,7 @@ const ARTEN: Record<string, [Record<string, number>, Record<string, number>]> = 
   graveyard: [{}, { dunkeltanne: 4, dunkel: 3, tot: 3 }],
   moor: [{ birke: 4, eiche: 1, herbst: 1, tanne: 1 }, { tot: 4, weide: 3, birke: 2, dunkel: 2 }],
   caves: [{ tanne: 3, birke: 1 }, {}],
+  mountains: [{ tanne: 5, dunkeltanne: 2, birke: 1 }, {}],
 };
 
 function saatZahl(text: string): number {
@@ -74,6 +75,17 @@ function klassen(k: RegionKarte, region: string, S: number): { C: Uint8Array; B:
   };
   const zelle = new Uint8Array(k.breite * k.hoehe);
   for (let y = 0; y < k.hoehe; y++) for (let x = 0; x < k.breite; x++) zelle[y * k.breite + x] = klasse(k.raster[y][x]);
+  // Wegfelder, die sich nur an der Ecke berühren, werden verbunden (wie in karte_malen.py: diagonalen_schliessen)
+  const begehbar = (x: number, y: number) => ".,bf:*sxyu".includes(k.raster[y][x]);
+  for (let y = 0; y < k.hoehe - 1; y++) for (let x = 0; x < k.breite; x++) {
+    if (zelle[y * k.breite + x] !== WEG) continue;
+    for (const dx of [-1, 1]) {
+      const x2 = x + dx;
+      if (x2 < 0 || x2 >= k.breite || zelle[(y + 1) * k.breite + x2] !== WEG || zelle[(y + 1) * k.breite + x] === WEG || zelle[y * k.breite + x2] === WEG) continue;
+      if (begehbar(x2, y)) zelle[y * k.breite + x2] = WEG;
+      else if (begehbar(x, y + 1)) zelle[(y + 1) * k.breite + x] = WEG;
+    }
+  }
   const C = new Uint8Array(B * H);
   for (let y = 0; y < H; y++) for (let x = 0; x < B; x++) {
     const wx = x + (rausch(x, y, 22, S + 101) - 0.5) * 11, wy = y + (rausch(x, y, 22, S + 102) - 0.5) * 11;
@@ -107,8 +119,9 @@ const art = (region: string, x: number, y: number, dunkel: boolean, S: number): 
 export async function maleKacheln(k: RegionKarte, region: string, saat: string): Promise<{ unten: HTMLCanvasElement; oben: HTMLCanvasElement }> {
   const S = saatZahl(`${saat}:${region}:bild`);
   const [kx, ky, kb, kh] = k.kern!;
-  const [atlasBild, kern, kernOben] = await Promise.all([
+  const [atlasBild, kern, kernOben, kernRand] = await Promise.all([
     ladeBild("/bestiarium/karten/atlas.png").catch(() => null), ladeBild(k.bild), ladeBild(k.bild.replace(/\.png$/, "_oben.png")),
+    ladeBild(k.bild.replace(/\.png$/, "_rand.png")).catch(() => null),
   ]);
   const { C, B, H } = klassen(k, region, S);
   const [unten, u] = leinwand(B, H);
@@ -127,6 +140,16 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
   const NAME = ["gras", "weg", "feld", "wasser", "fels", "hoehle", "pflaster"];
   const FLACH: RGB[] = [[86, 160, 62], [172, 132, 88], [150, 110, 60], [60, 140, 200], [52, 40, 56], [110, 86, 92], [150, 150, 156]];
   const ufer: [RGB, RGB] = ab === 0 ? [[104, 92, 66], [60, 84, 58]] : [[214, 226, 132], [120, 150, 70]];
+  /**
+   * Wie dunkel ist der Wald an diesem Punkt (in Feldern)? 0 hell … 1 dunkel. Der Alte Wald beginnt nicht mit einer Linie: Über rund
+   * acht Felder nimmt das Dunkel zu, und der Rand ist verrauscht (kein gerader Strich, keine Kante an der Kachelgrenze).
+   */
+  const dunkelAnteil = (fx: number, fy: number): number => {
+    if (ab === undefined) return 0;
+    const t = Math.max(0, Math.min(1, (fx - kx - ab + 2) / 4));
+    const glatt = t * t * (3 - 2 * t);
+    return Math.max(0, Math.min(1, glatt + (rausch(fx * P, fy * P, 56, S + 150) - 0.5) * 0.5 * Math.sin(glatt * Math.PI)));
+  };
   const bild = u.createImageData(B, H);
   const D = bild.data;
   const kernX0 = kx * P, kernY0 = ky * P, kernX1 = (kx + kb) * P, kernY1 = (ky + kh) * P;
@@ -136,7 +159,8 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
     if (x >= kernX0 + 8 && x < kernX1 - 8 && y >= kernY0 + 8 && y < kernY1 - 8) continue;   // unter dem Kernbild
     const c = C[y * B + x];
     const zx = x >> 4, zy = y >> 4;
-    const dunkel = ab !== undefined && zx - kx >= ab;
+    const da = dunkelAnteil(x / P, y / P);
+    const dunkel = da > 0.5;
     let name = NAME[c];
     if (c === GRAS) name = erde ? "erde" : dunkel && KACHELN.dunkelgras?.length ? "dunkelgras" : "gras";
     const liste = KACHELN[name];
@@ -173,7 +197,7 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
     // dichter Wald: dunkler Boden, damit keine helle Wiese zwischen den Stämmen leuchtet
     const z = k.raster[zy][zx];
     if ((z === "T" || z === "D") && c === GRAS && "TD".includes(k.raster[zy + 1]?.[zx] ?? "T") && "TD".includes(k.raster[zy]?.[zx + 1] ?? "T") && "TD".includes(k.raster[zy]?.[zx - 1] ?? "T")) { r *= 0.62; g *= 0.8; b *= 0.66; }
-    if (dunkel && c !== WASSER) { r *= 0.8; g *= 0.8; b *= 0.8; }
+    if (da > 0 && c !== WASSER) { const f = 1 - 0.2 * da; r *= f; g *= f; b *= f; }
     if (nacht) { r *= nacht[0]; g *= nacht[1]; b *= nacht[2]; }
     D[i] = r; D[i + 1] = g; D[i + 2] = b;
   }
@@ -181,6 +205,8 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
   // der fertige Kern (32 Pixel je Feld) in halber Größe darüber
   u.drawImage(kern, kernX0, kernY0, kb * P, kh * P);
   o.drawImage(kernOben, kernX0, kernY0, kb * P, kh * P);
+  // Kronen, die über den Rand des Kerns ragen (Randstreifen des Malers, 160 px bei 32 px je Feld), legen sich über die Naht
+  if (kernRand) { const m = (kernRand.width / 2 - kb * P) / 2; o.drawImage(kernRand, kernX0 - m, kernY0 - m, kernRand.width / 2, kernRand.height / 2); }
 
   // Aufbauten des Umlands von Norden nach Süden: Fuß ins untere Bild, alles über dem Standfeld ins obere
   if (atlasBild) {
@@ -196,8 +222,23 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
       f.drawImage(atlasBild, 0, 0);
       quelle = farbig;
     }
+    // Dunkler Teil des Waldes: Bäume und Büsche dort einmal im Ganzen abdunkeln, so wie der Kern dahinter (karte_malen.py, ABDUNKELN 0,8).
+    // Sonst steht ein heller Baum des Umlands neben einem dunklen des Kerns, und an der Kernkante entsteht ein Rechteck.
+    let quelleDunkel: CanvasImageSource = quelle;
+    if (ab !== undefined) {
+      const [d2, f2] = leinwand(atlasBild.width, atlasBild.height);
+      f2.drawImage(quelle, 0, 0);
+      f2.globalCompositeOperation = "multiply";
+      f2.fillStyle = "rgb(204,204,204)";
+      f2.fillRect(0, 0, d2.width, d2.height);
+      f2.globalCompositeOperation = "destination-in";
+      f2.drawImage(atlasBild, 0, 0);
+      quelleDunkel = d2;
+    }
+    const quelleHell = quelle;
     const imKern = (x: number, y: number) => x >= kx && y >= ky && x < kx + kb && y < ky + kh;
-    const stempel = (name: string, cx: number, fy: number, hoch: number, wahl: number) => {
+    const stempel = (name: string, cx: number, fy: number, hoch: number, wahl: number, dkl = false) => {
+      const quelle = dkl ? quelleDunkel : quelleHell;
       const liste = SPRITES[name];
       if (!liste?.length) return;
       const sp = liste[Math.floor(wahl * liste.length) % liste.length];
@@ -214,23 +255,25 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
         if (imKern(x, y)) continue;
         const z = k.raster[y][x];
         const cx = x * P + 8 + Math.round((streu(x, y, S + 130) - 0.5) * 7), fy = (y + 1) * P + Math.round((streu(x, y, S + 131) - 0.5) * 3);
-        const dunkel = ab !== undefined && x - kx >= ab;
+        // dunkel oder hell: nach Wahrscheinlichkeit, die zum Dunkelanteil passt (weicher Übergang statt einer Kante)
+        const dunkel = ab !== undefined && streu(x, y, S + 160) < dunkelAnteil(x + 0.5, y + 0.5);
         if (z === "T" || z === "D") {
           let rundum = 0;
           for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (istWald(x + i, y + j)) rundum++;
           const w = streu(x, y, S + 132);
           const gross = z === "D" ? "m" : rundum >= 8 ? (w < 0.35 ? "xl" : "l") : rundum >= 5 ? (w < 0.5 ? "l" : "m") : w < 0.5 ? "m" : "s";
           if (z === "D") stempel("busch_dunkel", cx, fy + 1, 1, w);
-          if (rundum < 5 && w > 0.62) stempel(dunkel ? "busch_dunkel" : "busch", cx, fy, 1, w);
-          else stempel(`baum_${z === "D" ? "dunkeltanne" : art(region, x, y, dunkel, S)}_${gross}`, cx, fy, 1, streu(x, y, S + 133));
+          if (rundum < 5 && w > 0.62) stempel(dunkel ? "busch_dunkel" : "busch", cx, fy, 1, w, dunkel);
+          else stempel(`baum_${z === "D" ? "dunkeltanne" : art(region, x, y, dunkel, S)}_${gross}`, cx, fy, 1, streu(x, y, S + 133), dunkel);
         } else if (z === "O") stempel("fels", x * P + 8, y * P + 16, 1, streu(x, y, S + 134));
-        else if (z === "." && streu(x, y, S + 135) < 0.05) stempel(dunkel ? "farn" : streu(x, y, S + 136) < 0.3 ? "pilz" : "farn", cx, fy, 1, streu(x, y, S + 137));
+        else if (z === "." && streu(x, y, S + 135) < 0.05) stempel(dunkel ? "farn" : streu(x, y, S + 136) < 0.3 ? "pilz" : "farn", cx, fy, 1, streu(x, y, S + 137), dunkel);
       }
       // Verstecke und andere Objekte, deren Grundriss in dieser Zeile endet
       for (const ob of k.objekte) {
         const bio = BIOTOP[ob.art as BiotopArt];
         if (imKern(ob.x, ob.y) || !bio || !SPRITES[ob.art] || ob.y + bio.t - 1 !== y) continue;
-        stempel(ob.art, ob.x * P + (bio.b * P) / 2, (ob.y + bio.t) * P, bio.mitte ? 0 : bio.t, 0);
+        // Flaches wie der Pilzring liegt ganz am Boden (unten): die Figur geht darüber, nicht dahinter
+        stempel(ob.art, ob.x * P + (bio.b * P) / 2, (ob.y + bio.t) * P, bio.mitte ? 99 : bio.t, 0);
       }
     }
   }
@@ -306,4 +349,79 @@ export function maleBoden3D(k: RegionKarte, region: string, saat: string): { bod
   bx.putImageData(bild, 0, 0);
   wx.putImageData(maske, 0, 0);
   return { boden, wasser: hatWasser ? wasser : null };
+}
+
+// ── Zwischenspeicher: Ein Gebiet wird nur einmal gemalt ─────────────────────────────────────────────────────────────────────
+// 1. Im Speicher: Wer ein Gebiet noch einmal betritt (Tür, Reise, Neuzeichnen), bekommt sofort dieselben Leinwände.
+// 2. Im Browser (IndexedDB): Auch nach dem Neuladen wird das Gebiet nur noch entpackt statt neu gemalt. Die Version im Schlüssel
+//    sorgt dafür, dass ein geänderter Maler keine alten Bilder liefert; sie ist bei jeder Änderung an maleKacheln() zu erhöhen.
+const MAL_VERSION = 3;
+const IM_SPEICHER = new Map<string, Promise<{ unten: HTMLCanvasElement; oben: HTMLCanvasElement }>>();
+const SPEICHER_MAX = 4;
+const DB = "bestiarium-kacheln";
+
+export const kachelSchluessel = (k: RegionKarte, region: string, saat: string) => `v${MAL_VERSION}:${saat}:${region}:${k.bild}:${k.breite}x${k.hoehe}`;
+
+const dbOeffnen = (): Promise<IDBDatabase | null> => new Promise(ok => {
+  try {
+    if (typeof indexedDB === "undefined") return ok(null);
+    const r = indexedDB.open(DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("bilder");
+    r.onsuccess = () => ok(r.result);
+    r.onerror = () => ok(null);
+  } catch { ok(null); }
+});
+const dbLesen = async (key: string): Promise<{ unten: Blob; oben: Blob } | null> => {
+  const db = await dbOeffnen();
+  if (!db) return null;
+  return new Promise(ok => {
+    const q = db.transaction("bilder").objectStore("bilder").get(key);
+    q.onsuccess = () => ok((q.result as { unten: Blob; oben: Blob } | undefined) ?? null);
+    q.onerror = () => ok(null);
+  });
+};
+const dbSchreiben = async (key: string, wert: { unten: Blob; oben: Blob }) => {
+  const db = await dbOeffnen();
+  if (!db) return;
+  try {
+    const tx = db.transaction("bilder", "readwrite");
+    const store = tx.objectStore("bilder");
+    store.put(wert, key);
+    // alte Versionen und zu viele Einträge räumt der nächste Aufruf nicht selbst auf: hier gleich, höchstens 12 Gebiete behalten
+    const alle = store.getAllKeys();
+    alle.onsuccess = () => {
+      const keys = alle.result as string[];
+      for (const k of keys) if (!k.startsWith(`v${MAL_VERSION}:`)) store.delete(k);
+      const neu = keys.filter(k => k.startsWith(`v${MAL_VERSION}:`) && k !== key);
+      for (const k of neu.slice(0, Math.max(0, neu.length - 11))) store.delete(k);
+    };
+  } catch { /* ohne Speicher geht es auch */ }
+};
+const alsBlob = (c: HTMLCanvasElement) => new Promise<Blob | null>(ok => c.toBlob(b => ok(b), "image/png"));
+const entpacken = async (b: Blob): Promise<HTMLCanvasElement> => {
+  const bmp = await createImageBitmap(b);
+  const [c, x] = leinwand(bmp.width, bmp.height);
+  x.drawImage(bmp, 0, 0);
+  bmp.close?.();
+  return c;
+};
+
+/** Wie maleKacheln, aber mit Zwischenspeicher im Speicher und im Browser. Die Leinwände sind geteilt: nur lesen, nicht beschreiben. */
+export function kacheln(k: RegionKarte, region: string, saat: string): Promise<{ unten: HTMLCanvasElement; oben: HTMLCanvasElement }> {
+  const key = kachelSchluessel(k, region, saat);
+  const da = IM_SPEICHER.get(key);
+  if (da) { IM_SPEICHER.delete(key); IM_SPEICHER.set(key, da); return da; }   // zuletzt benutzt nach hinten
+  const p = (async () => {
+    try {
+      const b = await dbLesen(key);
+      if (b?.unten && b?.oben) return { unten: await entpacken(b.unten), oben: await entpacken(b.oben) };
+    } catch { /* kaputter Eintrag: neu malen */ }
+    const bild = await maleKacheln(k, region, saat);
+    void Promise.all([alsBlob(bild.unten), alsBlob(bild.oben)]).then(([unten, oben]) => { if (unten && oben) void dbSchreiben(key, { unten, oben }); });
+    return bild;
+  })();
+  p.catch(() => IM_SPEICHER.delete(key));
+  IM_SPEICHER.set(key, p);
+  while (IM_SPEICHER.size > SPEICHER_MAX) IM_SPEICHER.delete(IM_SPEICHER.keys().next().value!);
+  return p;
 }

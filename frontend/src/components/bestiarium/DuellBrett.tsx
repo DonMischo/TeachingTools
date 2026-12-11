@@ -5,10 +5,47 @@
  * Am Ende jeder Runde bleibt das Brett stehen, bis man weiterklickt: Man sieht, wer welchen Ort gewonnen hat und warum.
  */
 import { useEffect, useMemo, useState, type FocusEvent, type MouseEvent } from "react";
-import { KLASSEN, WERTE, karteMit, t, type Sprache } from "@/lib/bestiarium/daten";
-import { ausruestungAn, besterWert, computerZug, kniffe, legen, neuesDuell, ORTE, passen, regelText, rundenStand, summe, wertAn, wuerfleRegeln, type Duell, type OrtArt, type SeiteNr, type Stufe } from "@/lib/bestiarium/duell";
+import { KLASSEN, WERTE, karteMit, t, type Karte, type Sprache, type Wert } from "@/lib/bestiarium/daten";
+import { ausruestungAn, besterWert, computerZug, heimVon, kniffeNach, kniffZielFrei, proOrtVon, legen, neuesDuell, ORTE, passen, regelText, rundenStand, summe, wertAn, wuerfleRegeln, type Duell, type OrtArt, type SeiteNr, type Stufe } from "@/lib/bestiarium/duell";
 import { gegnerStufe } from "@/lib/bestiarium/deck";
+import { computerWahl, orteAus, wahlAnteile, ALLE, type WahlAnteil, type WahlBonus } from "@/lib/bestiarium/ortwahl";
+import { stufeFuerKarten, stufeNr, type StufeNr } from "@/lib/bestiarium/stufen";
+import { fokusText } from "@/lib/bestiarium/gegner";
 import { WesenBild } from "./WesenBild";
+
+/**
+ * Kartenzähler einer Seite: Hand (jetzt spielbar), Stapel (noch nicht gezogen) und zusammen, was für den Rest des Duells übrig ist.
+ * Vor jeder neuen Runde zieht man aus dem Stapel nach, bis die Hand wieder voll ist.
+ */
+export function KartenZaehler({ d, seite, sprache, wer }: { d: Duell; seite: SeiteNr; sprache: Sprache; wer: string }) {
+  const de = sprache === "de";
+  const s = d.seiten[seite];
+  const ziel = d.handZiel?.[seite] ?? 8;
+  const gesamt = s.hand.length + s.stapel.length;
+  const hilfe = de
+    ? `${wer}: ${s.hand.length} Karten auf der Hand (jetzt spielbar), ${s.stapel.length} im Stapel (noch nicht gezogen). Vor jeder neuen Runde wird bis ${ziel} Karten nachgezogen, mindestens 2. Insgesamt bleiben ${gesamt}.`
+    : `${wer}: ${s.hand.length} cards in hand (playable now), ${s.stapel.length} in the draw pile. Before each new round the hand is refilled up to ${ziel}, at least 2. ${gesamt} cards remain in total.`;
+  return (
+    <span className="inline-flex flex-wrap items-center gap-x-2 text-muted" title={hilfe}>
+      <span>✋ {de ? "Hand" : "Hand"} <b className="text-fg tabular-nums">{s.hand.length}</b></span>
+      <span>📚 {de ? "Stapel" : "Pile"} <b className="text-fg tabular-nums">{s.stapel.length}</b></span>
+      <span className="text-xs">({de ? "übrig" : "left"} {gesamt})</span>
+    </span>
+  );
+}
+
+/** Heimatort-Marke: ein kleines Haus, blau für dich, rot für den Gegner */
+export function HeimMarke({ seite, titel, groesse = 18 }: { seite: 0 | 1; titel: string; groesse?: number }) {
+  const f = seite === 0 ? "#2563eb" : "#dc2626", dunkel = seite === 0 ? "#1e3a8a" : "#7f1d1d";
+  return (
+    <svg width={groesse} height={groesse} viewBox="0 0 16 16" role="img" aria-label={titel} className="inline-block align-[-3px]">
+      <title>{titel}</title>
+      <path d="M8 1.5 1.2 7.6h2v6.2h9.6V7.6h2z" fill={f} stroke={dunkel} strokeWidth="1" strokeLinejoin="round" />
+      <rect x="6.6" y="9.2" width="2.8" height="4.6" rx=".4" fill="#fff" opacity=".92" />
+      <rect x="10.4" y="3" width="1.6" height="3" fill={dunkel} />
+    </svg>
+  );
+}
 
 const DUELL_CSS = `
 @keyframes be-legen{0%{transform:translateY(-18px) scale(1.25);opacity:0}70%{transform:translateY(2px) scale(.97);opacity:1}100%{transform:none}}
@@ -21,7 +58,8 @@ const DUELL_CSS = `
 const L = {
   du: { de: "Du", en: "You" }, dran: { de: "Du bist dran: Karte wählen, dann einen Ort.", en: "Your turn: pick a card, then a place." },
   denkt: { de: "überlegt …", en: "is thinking …" }, passt: { de: "hat gepasst", en: "has passed" },
-  endet: { de: "Passt du jetzt auch, endet die Runde.", en: "If you pass now too, the round ends." },
+  endet: { de: "Passt du jetzt noch einmal, endet die Runde.", en: "If you pass once more, the round ends." },
+  zweimal: { de: "Die Runde endet erst, wenn du zweimal hintereinander passt.", en: "The round only ends when you pass twice in a row." },
   passen: { de: "Passen", en: "Pass" }, runde: { de: "Runde", en: "Round" },
   kniff: { de: "Kniff: Wähle eine deiner Karten auf dem Brett und dann ihren neuen Ort.", en: "Trick: pick one of your cards on the board, then its new place." },
   ohneKniff: { de: "Ohne Kniff legen", en: "Play without trick" }, heim: { de: "Heimatort", en: "Home place" },
@@ -43,17 +81,21 @@ const STUFEN = [
 const KI = { leicht: { de: "leicht", en: "easy" }, mittel: { de: "mittel", en: "medium" }, schwer: { de: "schwer", en: "hard" } };
 
 /** Wie stark der Gegner ist: Deck im Vergleich zum eigenen (5 Stufen) und wie klug der Computer spielt. */
-export function GegnerStaerke({ gegner, eigen, legende, stufe, sprache }: { gegner: string[]; eigen: string[]; legende?: string; stufe: Stufe; sprache: Sprache }) {
-  const n = gegnerStufe(gegner, eigen, legende);
+export function GegnerStaerke({ gegner, eigen, legende, stufe, sprache, rang, fokus, studiert, prozent, studiertGegner }: { gegner: string[]; eigen: string[]; legende?: string; stufe: Stufe; sprache: Sprache; rang?: number; fokus?: Wert;
+  /** eigene studierte Karten und Ausrüstung (Prozent): zählen im Vergleich mit, wie bei der Ortswahl */ studiert?: readonly string[]; prozent?: number;
+  /** studierte Karten des Gegners */ studiertGegner?: readonly string[] }) {
+  const n = gegnerStufe(gegner, eigen, legende, studiert, prozent, studiertGegner);
   const st = STUFEN[n - 1];
   const de = sprache === "de";
   return (
     <span className="inline-flex flex-wrap items-center gap-x-2 text-xs"
-      title={de ? "Verglichen wird die Kampfkraft beider Decks: je Karte der Schnitt ihrer drei besten Werte." : "Compares both decks: for each card, the average of its three best stats."}>
-      <span>{de ? "Gegnerdeck" : "Enemy deck"}</span>
+      title={de ? `Verglichen werden die Karten, die antreten: deine ${eigen.length} gegen ${gegner.length}. Je Karte zählt der Schnitt ihrer drei besten Werte, dazu deine studierten Karten und deine Ausrüstung.` : `Compares the cards that actually play: your ${eigen.length} against ${gegner.length}. Each card counts the average of its three best stats, plus your studied cards and your gear.`}>
+      {rang && <span className="rounded-full border border-line px-1.5 font-semibold" title={de ? `Stufe ${stufeNr(rang).nr}: ${stufeNr(rang).proOrt} Karten je Ort` : `Level ${stufeNr(rang).nr}: ${stufeNr(rang).proOrt} cards per place`}>🎖️ {stufeNr(rang).name[sprache]}</span>}
+      <span>{de ? `Gegner (${gegner.length} Karten) gegen deine ${eigen.length}` : `Opponent (${gegner.length} cards) vs your ${eigen.length}`}</span>
       <span aria-hidden className="tracking-tighter">{[1, 2, 3, 4, 5].map(i => <span key={i} style={{ color: i <= n ? st.farbe : undefined }} className={i <= n ? "" : "opacity-25"}>◆</span>)}</span>
       <b style={{ color: st.farbe }}>{st[sprache]}</b>
       <span className="text-muted">· 🧠 {de ? "spielt" : "plays"} {tx(KI[stufe], sprache)}</span>
+      {fokus && <span className="basis-full text-muted">🎯 {fokusText(fokus, sprache)}</span>}
     </span>
   );
 }
@@ -72,7 +114,7 @@ function KartenTipp({ tipp, d, sprache }: { tipp: Tipp; d: Duell; sprache: Sprac
   const k = karteMit(tipp.id);
   if (!k) return null;
   const kl = KLASSEN[k.klasse];
-  const gelernt = d.studiert?.includes(tipp.id);
+  const gelernt = d.studiert?.includes(tipp.id) || d.studiertGegner?.includes(tipp.id);
   const best = WERTE.find(w => w.key === besterWert(k));
   return (
     <div role="tooltip" className="pointer-events-none fixed z-50 w-64 -translate-x-1/2 -translate-y-full rounded-xl border-2 bg-surface p-2 text-xs shadow-xl"
@@ -99,7 +141,7 @@ function BrettKarte({ d, ort, id, fluch, w, sprache, waehlbar, gewaehlt, onClick
       style={{ borderColor: kl.farbe }}>
       <span className="shrink-0"><WesenBild karte={k} groesse={34} /></span>
       <span className="flex-1 min-w-0 text-[11px] leading-tight">
-        <span className="block truncate font-semibold">{t(k.name, sprache)}</span>
+        <span className="block truncate font-semibold">{t(k.name, sprache)}{fluch !== 0 && <span className="ml-1 rounded bg-bad/15 px-1 text-[10px] font-bold text-bad" title={sprache === "de" ? `Verflucht: ${fluch} bleibt an dieser Karte, auch wenn sie versetzt wird` : `Cursed: ${fluch} stays with this card, even if it is moved`}>☠ {fluch}</span>}</span>
         <span className="text-muted">{kl.icon} {basis}{bonus ? <b style={{ color: bonus > 0 ? "#16a34a" : "#dc2626" }}> {bonus > 0 ? "+" : "−"}{Math.abs(bonus)}</b> : null}</span>
       </span>
       <span className="text-lg font-black tabular-nums">{w}</span>
@@ -131,21 +173,146 @@ function HandKarte({ id, d, sprache, gewaehlt, onClick, aus, tipp }: { id: strin
           return <span key={w.key} className={anOrt ? "font-bold" : "text-muted opacity-60"} title={t(w.name, sprache)}>{w.icon}<br />{k.werte[w.key]}{gelernt === w.key && <b style={{ color: "#d97706" }}>+1</b>}</span>;
         })}
       </div>
-      <div className="text-[9px] text-center mt-0.5 truncate" style={{ color: kl.farbe }}>{kl.icon} {t(kl.faehigkeit, sprache)}</div>
+      <div className="text-[9px] text-center mt-0.5 truncate" style={{ color: kl.farbe }}>{kl.icon} {t(kl.faehigkeit, sprache)}{k.klasse === "wild" && <span title={sprache === "de" ? `Heimatort: ${t(ORTE[d.orte[heimVon(d, 0)]].name, sprache)} (+2)` : `Home place: ${t(ORTE[d.orte[heimVon(d, 0)]].name, sprache)} (+2)`}> {ORTE[d.orte[heimVon(d, 0)]].icon}+2</span>}</div>
     </button>
   );
 }
 
-export default function DuellBrett({ deck, gegnerDeck, gegnerName, legende, stufe = "mittel", sprache, bonus, studiert, onEnde }: {
+/**
+ * Vor dem Duell: Orte wählen. Wie viele, bestimmt der Vergleich der Decks (ortwahl.ts): derselbe, den »Gegnerdeck: ebenbürtig …«
+ * zeigt. Beide Seiten zusammen wählen drei Orte; bei ebenbürtigen Decks wirft eine Münze, wer zwei bekommt.
+ */
+function OrtWahl({ anteil, deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe, sprache, rang, fokus, proOrt, studiert, studiertGegner, prozent, onFertig }: {
+  gegnerKarte?: Karte; anteil: WahlAnteil; deck: string[]; gegnerDeck: string[]; gegnerName: string; legende?: string; stufe: Stufe; sprache: Sprache; rang?: number; fokus?: Wert; proOrt: number; studiert?: readonly string[]; studiertGegner?: readonly string[]; prozent?: number; onFertig(w: OrtArt[]): void;
+}) {
+  const de = sprache === "de";
+  const [pick, setPick] = useState<OrtArt[]>([]);
+  const umschalten = (o: OrtArt) => setPick(p => (p.includes(o) ? p.filter(x => x !== o) : p.length < anteil.ich ? [...p, o] : p));
+  return (
+    <div className="card p-4 flex flex-col gap-3 max-w-2xl mx-auto" role="group" aria-label={de ? "Orte wählen" : "Choose places"}>
+      <h2 className="text-lg font-bold">🗺️ {de ? `Duell gegen ${gegnerName}: Orte wählen` : `Duel against ${gegnerName}: choose places`}</h2>
+      {gegnerKarte && (
+        <div className="flex items-center gap-3 rounded-xl border-2 p-2" style={{ borderColor: KLASSEN[gegnerKarte.klasse].farbe, background: `${KLASSEN[gegnerKarte.klasse].farbe}14` }}>
+          <WesenBild karte={gegnerKarte} groesse={gegnerKarte.sprite ? 72 : 56} />
+          <div className="min-w-0 leading-tight">
+            <b className="text-base">{gegnerName}</b>
+            <div className="text-sm"><span style={{ color: KLASSEN[gegnerKarte.klasse].farbe }}>{KLASSEN[gegnerKarte.klasse].icon} {t(KLASSEN[gegnerKarte.klasse].name, sprache)}</span> · <span style={{ color: "#f59e0b" }}>{"★".repeat(gegnerKarte.sterne)}</span></div>
+          </div>
+        </div>
+      )}
+      <div className="text-sm"><GegnerStaerke gegner={gegnerDeck} eigen={deck} legende={legende} stufe={stufe} sprache={sprache} rang={rang} fokus={fokus} studiert={studiert} studiertGegner={studiertGegner} prozent={prozent} /></div>
+      {studiertGegner && studiertGegner.length > 0 && (
+        <p className="text-xs text-muted">📚 {de ? `${gegnerName} hat ${studiertGegner.length === gegnerDeck.length ? "alle" : studiertGegner.length} der ${gegnerDeck.length} Karten studiert: Sie zählen am Ort ihres höchsten Werts +1.` : `${gegnerName} has studied ${studiertGegner.length === gegnerDeck.length ? "all" : studiertGegner.length} of ${gegnerDeck.length} cards: they count +1 at the place of their highest stat.`}</p>
+      )}
+      <p className="text-xs text-muted">
+        {de ? `Gleiche Regeln für beide: ${proOrt} Karten je Ort. Du bringst ${deck.length} Karten mit, ${gegnerName} ${gegnerDeck.length}.`
+          : `Same rules for both: ${proOrt} cards per place. You bring ${deck.length} cards, ${gegnerName} ${gegnerDeck.length}.`}
+      </p>
+      {anteil.muenze && (
+        <p className="rounded-xl border border-line bg-surface-hover/50 p-2 text-sm" role="status">
+          🪙 {de
+            ? `Gleich stark: Die Münze hat entschieden. ${anteil.ich === 2 ? `Du darfst zwei Orte wählen, ${gegnerName} einen.` : `${gegnerName} darf zwei Orte wählen, du einen.`}`
+            : `Evenly matched: a coin flip decided. ${anteil.ich === 2 ? `You may choose two places, ${gegnerName} one.` : `${gegnerName} may choose two places, you one.`}`}
+        </p>
+      )}
+      <p className="text-sm">
+        {anteil.ich === 0
+          ? (de ? `Gegen ${gegnerName} bist du zu schwach, um Orte auszusuchen: ${gegnerName} wählt alle drei. Stärkere Karten oder Ausrüstung ändern das.` : `You are too weak against ${gegnerName} to choose: ${gegnerName} picks all three places. Stronger cards or gear change that.`)
+          : (de ? `Du darfst ${anteil.ich} ${anteil.ich === 1 ? "Ort" : "Orte"} aussuchen (${pick.length}/${anteil.ich}), ${gegnerName} ${anteil.gegner}. ` : `You may choose ${anteil.ich} place${anteil.ich === 1 ? "" : "s"} (${pick.length}/${anteil.ich}), ${gegnerName} ${anteil.gegner}. `)}
+        {de ? "Zusammen sind es drei Orte; wo ihr beide denselben wollt, bekommt ihn der mit mehr Wahlen." : "Together that makes three places; if you both want the same one, whoever has more picks gets it."}
+      </p>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+        {ALLE.map(o => {
+          const an = pick.includes(o);
+          const wert = WERTE.find(w => w.key === ORTE[o].wert);
+          return (
+            <button key={o} type="button" disabled={anteil.ich === 0} onClick={() => umschalten(o)} aria-pressed={an}
+              className={`rounded-xl border-2 p-2 text-center text-sm transition ${an ? "border-accent bg-accent/10 ring-2 ring-accent" : "border-line bg-surface hover:-translate-y-0.5"} ${anteil.ich === 0 ? "opacity-60" : ""}`}>
+              <span className="block text-2xl" aria-hidden>{ORTE[o].icon}</span>
+              <b className="block">{t(ORTE[o].name, sprache)}</b>
+              <span className="text-xs text-muted">{wert?.icon} {wert && t(wert.name, sprache)}</span>
+              {an && <span className="block text-xs font-bold text-accent">✓ {pick.indexOf(o) + 1}</span>}
+            </button>
+          );
+        })}
+      </div>
+      <div className="flex flex-wrap gap-2 justify-end">
+        <button className="btn-primary" onClick={() => onFertig(pick)}>
+          {anteil.ich > 0 && pick.length < anteil.ich ? `🎲 ${de ? "Rest dem Zufall überlassen und los" : "Leave the rest to chance and start"}` : `⚔️ ${de ? "Los geht's" : "Start"}`}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** Erst die Ortswahl (bei null Wahlen mit Erklärung, nur zum Bestätigen), dann das Brett */
+/**
+ * Die Regeln eines Duells hängen an den Stufen, nicht an der Deckgröße: Es gilt für beide die kleinere Stufe (Plätze je Ort,
+ * Handgröße). Fehlt eine Stufe, wird sie aus der Kartenzahl geschätzt.
+ */
+export function duellRegeln(deck: string[], gegnerDeck: string[], meineStufe?: number, gegnerRang?: number): { proOrt: number; hand: number } {
+  const s0 = meineStufe ? stufeNr(meineStufe) : stufeFuerKarten(deck.length), s1 = gegnerRang ? stufeNr(gegnerRang) : meineStufe ? stufeNr(meineStufe) : stufeFuerKarten(gegnerDeck.length);
+  return { proOrt: Math.min(s0.proOrt, s1.proOrt), hand: Math.min(s0.hand, s1.hand) };
+}
+
+export default function DuellBrett(p: Parameters<typeof Brett>[0] & { wahlBonus?: WahlBonus }) {
+  // Der Münzwurf geschieht einmal, beim Öffnen: derselbe Anteil bleibt bei jedem neuen Zeichnen
+  const [anteil] = useState(() => wahlAnteile(p.deck, p.gegnerDeck, { ...p.wahlBonus, studiert: p.studiert, studiertGegner: p.gegnerStudiert }, p.legende));
+  const [orte, setOrte] = useState<{ orte: [OrtArt, OrtArt, OrtArt]; heim: [OrtArt | undefined, OrtArt | undefined] } | null>(null);
+  // Nichts zu wählen: Der Gegner wählt (einmal, beim Öffnen), ein Hinweis über dem Brett sagt es
+  const [auto] = useState<{ orte: [OrtArt, OrtArt, OrtArt]; heim: [OrtArt | undefined, OrtArt | undefined] } | null>(() => {
+    if (anteil.ich !== 0) return null;
+    const cw = computerWahl(p.gegnerDeck, anteil.gegner, p.fokus);
+    return { orte: orteAus([], cw, Math.random, 1), heim: [undefined, cw[0]] };
+  });
+  if (!orte && auto) {
+    const o = auto;
+    return (
+      <>
+        <p className="mx-auto mb-2 max-w-2xl rounded-xl border border-line bg-surface p-2 text-center text-sm" role="status">
+          🗺️ {p.sprache === "de" ? `Gegen ${p.gegnerName} bist du zu schwach, um Orte zu wählen: ${p.gegnerName} hat die drei Orte bestimmt.` : `You are too weak against ${p.gegnerName} to choose places: ${p.gegnerName} picked all three.`}
+        </p>
+        <Brett {...p} orte={o.orte} heimOrte={o.heim} />
+      </>
+    );
+  }
+  if (!orte) {
+    return <OrtWahl anteil={anteil} deck={p.deck} gegnerDeck={p.gegnerDeck} gegnerName={p.gegnerName} gegnerKarte={p.gegnerKarte} legende={p.legende} stufe={p.stufe ?? "mittel"} sprache={p.sprache} rang={p.gegnerRang} fokus={p.fokus}
+      proOrt={duellRegeln(p.deck, p.gegnerDeck, p.meineStufe, p.gegnerRang).proOrt} studiert={p.studiert} studiertGegner={p.gegnerStudiert} prozent={p.wahlBonus?.prozent}
+      onFertig={w => {
+        const cw = computerWahl(p.gegnerDeck, anteil.gegner, p.fokus);
+        // Heimatort jeder Seite: der erste gewählte Ort (Wildnis +2); wer nichts gewählt hat, behält den gelosten
+        setOrte({ orte: orteAus(w, cw, Math.random, anteil.vor), heim: [w[0], cw[0]] });
+      }} />;
+  }
+  return <Brett {...p} orte={orte.orte} heimOrte={orte.heim} />;
+}
+
+function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mittel", sprache, bonus, studiert, gegnerStudiert, orte, heimOrte, gegnerRang, meineStufe, fokus, onEnde }: {
   deck: string[]; gegnerDeck: string[]; gegnerName: string; legende?: string; stufe?: Stufe; sprache: Sprache;
+  /** Stufe der Spielerin (1 Lehrling … 5 Erzmeister): Sie legt mit der des Gegners die Regeln fest */
+  meineStufe?: StufeNr;
+  /** das Wesen, gegen das gespielt wird (Bild und Klasse vor und im Duell) */
+  gegnerKarte?: Karte;
+  /** Heimatorte der Seiten (jeweils der erste gewählte Ort): Wildnis +2 */
+  heimOrte?: [OrtArt | undefined, OrtArt | undefined];
+  /** Stufe des Gegners (1 Lehrling … 5 Erzmeister) und sein Schwerpunkt: werden angezeigt und bei der Ortswahl beachtet */
+  gegnerRang?: StufeNr; fokus?: Wert;
+  /** die drei Orte dieses Duells (Ortswahl) */
+  orte?: [OrtArt, OrtArt, OrtArt];
   /** Ausrüstung der Spielerin: Bonus je Ort */
   bonus?: Partial<Record<OrtArt, number>>;
   /** studierte Karten der Spielerin: +1 am Ort ihres höchsten Werts */
   studiert?: string[];
+  /** studierte Karten des Gegners (Trainer einige, Hüter alle) */
+  gegnerStudiert?: string[];
   onEnde(ende: "sieg0" | "sieg1" | "remis" | "aufgegeben"): void;
 }) {
   const [d, setD] = useState<Duell>(() => {
-    const neu = neuesDuell(deck, gegnerDeck, Math.random, { legende, bonus, studiert });
+    // Größere Decks dürfen mehr Karten an einen Ort legen und halten mehr Karten auf der Hand
+    // Gleiche Regeln für beide Seiten: Es gilt die kleinere Stufe (Plätze je Ort, Handgröße). Die Stufe zeigt sich in der Reserve.
+    const { proOrt: pr, hand } = duellRegeln(deck, gegnerDeck, meineStufe, gegnerRang);
+    const neu = neuesDuell(deck, gegnerDeck, Math.random, { legende, bonus, studiert, studiertGegner: gegnerStudiert, orte, heimOrte, proOrt: [pr, pr], handZiel: [hand, hand] });
     return { ...neu, regeln: wuerfleRegeln(neu.orte) };
   });
   const [wahl, setWahl] = useState<string | null>(null);
@@ -175,13 +342,13 @@ export default function DuellBrett({ deck, gegnerDeck, gegnerName, legende, stuf
 
   const meinZug = !d.ende && d.amZug === 0 && !rueckblick;
   const stand = useMemo(() => rundenStand(d), [d]);
-  const kniffMoeglich = useMemo(() => kniffe(d, 0), [d]);
 
   const spiele = (ort: number, kniff?: { von: number; i: number; nach: number }) => {
     if (!wahl) return;
     setD(alt => legen(alt, { karte: wahl, ort, kniff }));
     setWahl(null); setKniffOrt(null); setKniffVon(null);
   };
+  const cap = proOrtVon(d, 0);
   const ortKlick = (ort: number) => {
     if (!meinZug) return;
     if (kniffOrt !== null && kniffVon) {
@@ -189,8 +356,9 @@ export default function DuellBrett({ deck, gegnerDeck, gegnerName, legende, stuf
       spiele(kniffOrt, { ...kniffVon, nach: ort });
       return;
     }
-    if (!wahl || d.feld[ort][0].length >= 2) return;
-    if (karteMit(wahl)?.klasse === "folk" && kniffMoeglich.length) { setKniffOrt(ort); return; }
+    if (!wahl || d.feld[ort][0].length >= cap) return;
+    // Kniff nur anbieten, wenn nach dem Legen noch ein Platz frei ist, an den sich eine andere Karte versetzen lässt
+    if (karteMit(wahl)?.klasse === "folk" && kniffeNach(d, 0, ort).length) { setKniffOrt(ort); return; }
     spiele(ort);
   };
 
@@ -206,9 +374,9 @@ export default function DuellBrett({ deck, gegnerDeck, gegnerName, legende, stuf
       <style>{DUELL_CSS}</style>
       {/* Gegner */}
       <div className="flex flex-wrap items-center gap-3 text-sm">
-        <b>{gegnerName}</b> {punkte(gegnerPunkte)}
-        <GegnerStaerke gegner={gegnerDeck} eigen={deck} legende={legende} stufe={stufe} sprache={sprache} />
-        <span className="text-muted" title={tx(L.hand, sprache)}>✋ {d.seiten[1].hand.length} · 🂠 {d.seiten[1].stapel.length}</span>
+        {gegnerKarte && <span className="mr-1 inline-block align-middle"><WesenBild karte={gegnerKarte} groesse={34} /></span>}<b>{gegnerName}</b> {punkte(gegnerPunkte)}
+        <GegnerStaerke gegner={gegnerDeck} eigen={deck} legende={legende} stufe={stufe} sprache={sprache} rang={gegnerRang} fokus={fokus} />
+        <KartenZaehler d={d} seite={1} sprache={sprache} wer={gegnerName} />
         {d.seiten[1].passt && !d.ende && d.amZug === 0 && !rueckblick && <span className="chip">{tx(L.passt, sprache)}</span>}
         {!d.ende && d.amZug === 1 && !rueckblick && <span className="text-muted animate-pulse">{tx(L.denkt, sprache)}</span>}
         <span className="ml-auto text-muted">{tx(L.runde, sprache)} {rueckblick ? rueckblick.runde : d.runde}/3</span>
@@ -217,8 +385,8 @@ export default function DuellBrett({ deck, gegnerDeck, gegnerName, legende, stuf
       {regeln && (
         <div className="card p-3 text-xs leading-relaxed">
           {de
-            ? <p>Lege pro Zug eine Karte an einen Ort (höchstens zwei je Ort) oder passe. Passen gibt nur den Zug ab, danach darfst du wieder legen; erst wenn beide direkt nacheinander passen, endet die Runde. Jeder Ort zählt einen anderen Wert. Wer an mehr Orten vorn liegt, gewinnt die Runde; bei gleich vielen Orten entscheidet die Summe aller Orte. Wer zuerst zwei Runden hat, gewinnt das Duell. Deine 12 Karten müssen für alle Runden reichen: Eine Runde aufzugeben kann die nächsten zwei gewinnen.</p>
-            : <p>Each turn, play one card to a place (two per place at most) or pass. Passing only hands over the turn, you may play again later; the round ends when both pass in a row. Each place counts a different stat. Lead more places to win the round; with equal places, the total of all places decides. Two rounds win the duel. Your 12 cards must last all rounds: giving up a round can win the next two.</p>}
+            ? <p>Lege pro Zug eine Karte an einen Ort (höchstens zwei je Ort) oder passe. Passen gibt nur den Zug ab, danach darfst du wieder legen; die Runde endet erst, wenn du zweimal direkt hintereinander passt (der Pass des Gegners allein reicht nicht). Jeder Ort zählt einen anderen Wert. Wer an mehr Orten vorn liegt, gewinnt die Runde; bei gleich vielen Orten entscheidet die Summe aller Orte. Wer zuerst zwei Runden hat, gewinnt das Duell. Vor jeder neuen Runde ziehst du nach, bis du wieder 8 Karten auf der Hand hast (mindestens 2). Deine 12 Karten müssen für alle Runden reichen: Eine Runde aufzugeben kann die nächsten zwei gewinnen.</p>
+            : <p>Each turn, play one card to a place (two per place at most) or pass. Passing only hands over the turn, you may play again later; the round only ends when you pass twice in a row (the opponent passing alone is not enough). Each place counts a different stat. Lead more places to win the round; with equal places, the total of all places decides. Two rounds win the duel. Before each new round you draw back up to 8 cards in hand (at least 2). Your 12 cards must last all rounds: giving up a round can win the next two.</p>}
           <ul className="mt-1 grid sm:grid-cols-2 gap-x-4">
             {Object.values(KLASSEN).map(k => <li key={k.icon}><span style={{ color: k.farbe }}>{k.icon} <b>{t(k.faehigkeit, sprache)}</b></span>: {t(k.regel, sprache)}</li>)}
           </ul>
@@ -229,9 +397,10 @@ export default function DuellBrett({ deck, gegnerDeck, gegnerName, legende, stuf
       )}
 
       {/* Brett: oben die Seite des Gegners, unten die eigene; die Summen stehen bei den Karten, zu denen sie gehören */}
-      <div className="grid grid-cols-3 gap-2">
+      {/* Drei Zeilen für alle Orte gemeinsam (Subgrid): Gegnerkarten, Ortsfeld und eigene Karten liegen in jeder Spalte auf gleicher Höhe */}
+      <div className="grid grid-cols-3 gap-2" style={{ gridTemplateRows: "auto auto auto" }}>
         {d.orte.map((o, ort) => {
-          const ziel = meinZug && ((wahl && kniffOrt === null && d.feld[ort][0].length < 2) || (kniffVon && ort !== kniffVon.von && (d.feld[ort][0].length < 2) && !(ort === kniffOrt && d.feld[ort][0].length >= 1)));
+          const ziel = meinZug && ((wahl && kniffOrt === null && d.feld[ort][0].length < cap) || (kniffVon && kniffOrt !== null && kniffZielFrei(d, 0, kniffOrt, kniffVon.von, ort)));
           const [a, b] = rueckblick ? rueckblick.summen[ort] : [summe(d, ort, 0), summe(d, ort, 1)];
           const ruest = rueckblick ? 0 : ausruestungAn(d, ort, 0);
           const vorn = rueckblick ? rueckblick.orte[ort] : stand.orte[ort];
@@ -249,11 +418,12 @@ export default function DuellBrett({ deck, gegnerDeck, gegnerName, legende, stuf
           return (
             <div key={ort} role="button" tabIndex={ziel ? 0 : -1} aria-label={t(ORTE[o].name, sprache)} onClick={() => ziel && ortKlick(ort)}
               onKeyDown={e => { if (ziel && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); ortKlick(ort); } }}
-              className={`flex flex-col gap-1 rounded-xl border-2 p-1.5 min-h-[280px] transition-colors ${rahmen}`}>
-              <div className="flex flex-col gap-1 min-h-[86px]">{reihe(1)}</div>
+              style={{ gridRow: "span 3", display: "grid", gridTemplateRows: "subgrid", rowGap: "0.25rem" }}
+              className={`rounded-xl border-2 p-1.5 min-h-[280px] transition-colors ${rahmen}`}>
+              <div className="flex flex-col gap-1 min-h-[86px] justify-end">{reihe(1)}</div>
               <div className="text-center py-1 rounded-lg" style={{ background: "color-mix(in srgb, var(--color-surface) 70%, transparent)" }}>
                 <div className={`text-lg font-black tabular-nums leading-none ${vorn === 1 ? "text-bad" : "text-muted"}`} title={gegnerName}>{b}</div>
-                <div className="text-xs font-semibold mt-0.5">{ORTE[o].icon} {t(ORTE[o].name, sprache)} {ort === d.heim && <span title={tx(L.heim, sprache)}>🏠</span>}</div>
+                <div className="text-xs font-semibold mt-0.5">{ORTE[o].icon} {t(ORTE[o].name, sprache)} {ort === heimVon(d, 0) && <HeimMarke seite={0} titel={sprache === "de" ? "Dein Heimatort: deine Wildnis-Karten +2" : "Your home place: your Wild cards +2"} />}{ort === heimVon(d, 1) && <HeimMarke seite={1} titel={sprache === "de" ? `Heimatort von ${gegnerName}: dessen Wildnis-Karten +2` : `${gegnerName}'s home place: their Wild cards +2`} />}</div>
                 <div className="text-[11px] text-muted">{WERTE.find(w => w.key === ORTE[o].wert)?.icon} {t(WERTE.find(w => w.key === ORTE[o].wert)?.name, sprache)}</div>
                 {rt && <div className="mx-auto mt-0.5 inline-block rounded-full border border-line px-1.5 text-[10px] font-semibold" title={`${t(rt.name, sprache)}: ${t(rt.regel, sprache)}`}>{rt.kurz} {t(rt.name, sprache)}</div>}
                 {rt && <div className="text-[10px] leading-tight text-muted px-1">{t(rt.regel, sprache)}</div>}
@@ -269,7 +439,7 @@ export default function DuellBrett({ deck, gegnerDeck, gegnerName, legende, stuf
                   {a}{ruest > 0 && <span className="text-[11px] font-semibold text-muted" title={de ? "Bonus deiner Ausrüstung (schon mitgezählt)" : "Your gear bonus (already counted)"}> 🛡+{ruest}</span>}
                 </div>
               </div>
-              <div className="flex flex-col gap-1 min-h-[86px] justify-end">{reihe(0)}</div>
+              <div className="flex flex-col gap-1 min-h-[86px] justify-start">{reihe(0)}</div>
             </div>
           );
         })}
@@ -297,10 +467,17 @@ export default function DuellBrett({ deck, gegnerDeck, gegnerName, legende, stuf
       {/* Eigene Seite */}
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <b>{tx(L.du, sprache)}</b> {punkte(meinePunkte)}
-        <span className="text-muted">{tx(L.hand, sprache)}: {d.seiten[0].hand.length} · 🂠 {d.seiten[0].stapel.length}</span>
+        <KartenZaehler d={d} seite={0} sprache={sprache} wer={sprache === "de" ? "Du" : "You"} />
         {d.seiten[0].passt && !d.ende && !meinZug && !rueckblick && <span className="chip">{de ? "Du hast gepasst" : "You passed"}</span>}
         {meinZug && <span className="text-muted">{kniffOrt !== null ? tx(L.kniff, sprache) : tx(L.dran, sprache)}</span>}
-        {meinZug && kniffOrt === null && d.seiten[1].passt && <span className="font-semibold">{tx(L.endet, sprache)}</span>}
+        {d.nachspiel !== undefined && !d.ende && !rueckblick && (
+          <span className="chip" role="status">
+            {d.seiten[0].hand.length === 0
+              ? (de ? `Du hast keine Karten mehr: ${gegnerName} legt noch ${Math.max(0, d.nachspiel)}` : `You are out of cards: ${gegnerName} plays ${Math.max(0, d.nachspiel)} more`)
+              : (de ? `${gegnerName} hat keine Karten mehr: Du darfst noch ${Math.max(0, d.nachspiel)} legen` : `${gegnerName} is out of cards: you may play ${Math.max(0, d.nachspiel)} more`)}
+          </span>
+        )}
+        {meinZug && kniffOrt === null && d.seiten[1].passt && <span className="font-semibold">{tx(d.seiten[0].passt ? L.endet : L.zweimal, sprache)}</span>}
         <span className="ml-auto flex gap-2">
           {kniffOrt !== null && <button className="btn-secondary" onClick={() => spiele(kniffOrt)}>{tx(L.ohneKniff, sprache)}</button>}
           <button className="btn-primary" disabled={!meinZug} onClick={() => { setWahl(null); setKniffOrt(null); setD(alt => passen(alt)); }}>✋ {tx(L.passen, sprache)}</button>

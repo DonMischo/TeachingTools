@@ -1,0 +1,124 @@
+/**
+ * Stufen der Spielerin und der Gegner: Lehrling, Geselle, Meister, Großmeister, Erzmeister.
+ *
+ * Eine Stufe ist ein Band von sechs Karten (12–18, 18–24, 24–30, 30–36, 36) und legt die Regeln im Duell fest: wie viele Karten man
+ * an einen Ort legen darf (2, 3, 4, 5, 5) und wie viele man auf der Hand hält. Die Sterne wachsen mit dem Deck: zwei je Karte zum
+ * Start, verdiente Sterne füllen bis drei je Karte auf.
+ *
+ * Zwei getrennte Wege, damit der Aufstieg nicht zu schnell geht:
+ *  - Kartenlimit: Innerhalb einer Stufe wächst das Limit mit den Trainern (Leuten, die man zum Duell fordert) aus den Gebieten dieser
+ *    Stufe, und jede Karte kostet mehr als die vorige: die erste Karte 1 Trainer, die zweite 2 Trainer insgesamt, dann 4, 8, 12 und
+ *    16 (SCHRITTE). Trainer anderer Stufen zählen hier nicht; so lässt sich am Anfang nichts abgrasen.
+ *  - Stufe: Je drei Gebiete gehören zu einer Stufe. Wer den Hüter des dritten Gebiets besiegt, steigt auf (dritter, sechster,
+ *    neunter Hüter …). Mit der neuen Stufe beginnt das nächste Band.
+ *  - Sterne: Karten studieren und Duelle gegen starke Wesen (zwei und drei Sterne) gewinnen.
+ */
+import { SPIELBARE_REGIONEN, type Text } from "./daten";
+import { regionVon } from "./welt";
+import type { Stand } from "./stand";
+
+export type StufeNr = 1 | 2 | 3 | 4 | 5;
+export interface Stufe {
+  nr: StufeNr;
+  name: Text;
+  /** kleinstes Deck der Stufe (unterer Rand des Bandes) */
+  karten: number;
+  /** größtes Deck der Stufe (oberer Rand des Bandes): So weit heben besiegte Leute das Limit */
+  kartenMax: number;
+  /** wie viele Karten man an einen Ort legen darf */
+  proOrt: number;
+  /** Handkarten zu Beginn und beim Nachziehen */
+  hand: number;
+  /** Sterne, mit denen die Stufe beginnt, und das Höchste, was sie am unteren Rand erlaubt */
+  sterneBasis: number;
+  sterneMax: number;
+  /** besiegte Hüter, ab denen man diese Stufe erreicht */
+  ab: number;
+}
+
+const NAMEN: Text[] = [
+  { de: "Lehrling", en: "Apprentice" }, { de: "Geselle", en: "Journeyman" }, { de: "Meister", en: "Master" },
+  { de: "Großmeister", en: "Grandmaster" }, { de: "Erzmeister", en: "Archmaster" },
+];
+/** So viele Gebiete gehören zu einer Stufe: Der Hüter des letzten hebt die Stufe */
+export const GEBIETE_JE_STUFE = 3;
+/** Das größte Deck überhaupt */
+export const KARTEN_MAX = 36;
+
+export const STUFEN: Stufe[] = ([1, 2, 3, 4, 5] as StufeNr[]).map(nr => {
+  const karten = 6 + 6 * nr;
+  const proOrt = Math.min(5, nr + 1);
+  // solange noch nicht alle Gebiete gebaut sind, reicht für die letzte Stufe der letzte spielbare Hüter
+  const ab = Math.min(GEBIETE_JE_STUFE * (nr - 1), SPIELBARE_REGIONEN.length);
+  return { nr, name: NAMEN[nr - 1], karten, kartenMax: Math.min(KARTEN_MAX, karten + 6), proOrt, hand: 4 + 2 * proOrt, sterneBasis: karten * 2, sterneMax: karten * 3, ab };
+});
+export const stufeNr = (nr: number): Stufe => STUFEN[Math.max(1, Math.min(5, Math.round(nr))) - 1];
+/** Die Stufe, deren Band bei dieser Kartenzahl beginnt (sonst die größte, die hineinpasst): nur zum Schätzen, wenn die Stufe fehlt */
+export const stufeFuerKarten = (n: number): Stufe => [...STUFEN].reverse().find(s => s.karten <= n) ?? STUFEN[0];
+
+/** Besiegte Hüter: Sie heben die Stufe (jeder dritte) */
+export const hueterBesiegt = (s: Stand): number => new Set(s.hueter ?? []).size;
+/** Besiegte Leute der Welt (Trainer und Hüter, je einmal): Jeder hebt das Kartenlimit um eins */
+export const leuteBesiegt = (s: Stand): number => new Set(s.trainer ?? []).size + hueterBesiegt(s);
+
+/** Wie viele Trainer der Stufe man insgesamt besiegt haben muss, damit das Limit um eine Karte, zwei, drei … steigt */
+export const SCHRITTE = [1, 2, 4, 8, 12, 16];
+
+/** Zu welcher Stufe ein Gebiet gehört: Je drei Gebiete der Reihe nach (die Hauptstadt zählt zur ersten). */
+export function gebietStufe(ort: string): StufeNr {
+  const r = regionVon(ort);
+  const i = (SPIELBARE_REGIONEN as readonly string[]).indexOf(r);
+  return stufeNr(i < 0 ? 1 : Math.floor(i / GEBIETE_JE_STUFE) + 1).nr;
+}
+/** Die Stufe, zu der ein Trainer gehört (Kennung »<ort>:<id>«) */
+export const trainerStufe = (key: string): StufeNr => gebietStufe(key.split(":")[0]);
+/** Besiegte Trainer aus den Gebieten dieser Stufe (jeder einmal) */
+export const trainerInStufe = (s: Stand, nr: number): number => [...new Set(s.trainer ?? [])].filter(k => k.includes(":") && trainerStufe(k) === nr).length;
+/** So viele Karten über dem Beginn der Stufe bringen diese Trainer */
+export const kartenSchritte = (siege: number): number => SCHRITTE.filter(n => siege >= n).length;
+
+export const stufeVon = (s: Stand): Stufe => [...STUFEN].reverse().find(st => hueterBesiegt(s) >= st.ab) ?? STUFEN[0];
+export const naechsteStufe = (s: Stand): Stufe | undefined => STUFEN[stufeVon(s).nr];
+
+export const START_KARTEN = 12;
+/**
+ * Wie viele Karten das Deck jetzt haben darf: zwölf zum Start und eine mehr für jeden besiegten Menschen der Welt, aber nie unter
+ * dem unteren und nie über dem oberen Rand des Bandes der eigenen Stufe.
+ */
+export function kartenLimit(s: Stand): number {
+  const st = stufeVon(s);
+  return Math.min(st.kartenMax, st.karten + kartenSchritte(trainerInStufe(s, st.nr)));
+}
+
+/** Für die Anzeige: woraus das Limit besteht und was bis zum nächsten Schritt fehlt */
+export function fortschritt(s: Stand): {
+  limit: number; stufe: Stufe; /** besiegte Trainer aus den Gebieten dieser Stufe */ leute: number; hueter: number;
+  /** so viele Trainer insgesamt braucht die nächste Karte (null: das Band ist voll) */ naechste: number | null; /** das Band ist voll: Mehr geht erst mit der nächsten Stufe */ voll: boolean;
+} {
+  const stufe = stufeVon(s), limit = kartenLimit(s), leute = trainerInStufe(s, stufe.nr);
+  const voll = limit >= stufe.kartenMax;
+  return { limit, stufe, leute, hueter: hueterBesiegt(s), naechste: voll ? null : SCHRITTE.find(n => n > leute) ?? null, voll };
+}
+
+/** Studieren: je so viele Karten ein Stern; Siege über Wesen mit zwei oder drei Sternen: je so viele Siege ein Stern */
+export const STUDIERT_JE = 3, STARKE_SIEGE_JE = 3;
+export interface SterneTeil { art: "studiert" | "starke"; sterne: number; hat: number; je: number }
+export function sterneVerdient(s: Stand): { summe: number; teile: SterneTeil[] } {
+  const studiert = Object.values(s.karten).filter(x => x === "studiert").length;
+  const teile: SterneTeil[] = [
+    { art: "studiert", sterne: Math.floor(studiert / STUDIERT_JE), hat: studiert, je: STUDIERT_JE },
+    { art: "starke", sterne: Math.floor((s.siegeStark ?? 0) / STARKE_SIEGE_JE), hat: s.siegeStark ?? 0, je: STARKE_SIEGE_JE },
+  ];
+  return { summe: teile.reduce((n, t) => n + t.sterne, 0), teile };
+}
+
+/** Wie viele Sterne ein Deck mit `karten` Karten haben darf: zwei je Karte zum Start, verdiente Sterne füllen bis drei je Karte auf */
+export function sterneMax(s: Stand, karten: number = kartenLimit(s)): number {
+  return Math.min(karten * 3, karten * 2 + sterneVerdient(s).summe);
+}
+
+/** Wie viele Hüter bis zur nächsten Stufe fehlen (für die Anzeige) */
+export function aufstieg(s: Stand): { hueter: number; naechste?: Stufe; fehlt: number } {
+  const hueter = hueterBesiegt(s), n = naechsteStufe(s);
+  return { hueter, naechste: n, fehlt: n ? Math.max(0, n.ab - hueter) : 0 };
+}

@@ -220,20 +220,25 @@ def kathedrale(breite, rnd):
 
 
 def bibliothek(breite, rnd):
-    """Säulenhalle mit Dreiecksgiebel und Kuppel dahinter."""
+    """Säulenhalle mit Dreiecksgiebel; dahinter wächst ein Tambour (Trommel) aus dem Dach und trägt die Kuppel."""
     W = breite * T
-    wand, gieb, kuppel = 3 * T, 14, 2 * T + 6
-    H = wand + gieb + kuppel + 6
+    wand, gieb, kuppel, tamb = 3 * T, 14, 2 * T + 6, 12
+    H = wand + gieb + tamb + kuppel + 6
     bild = Image.new("RGBA", (W + 4, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(bild)
     x0, x1, boden = 2, W + 1, H - 1
     mitte = (x0 + x1) // 2
     top = boden - wand
     kr = W // 4
-    d.pieslice((mitte - kr, top - gieb - kuppel + 2, mitte + kr, top - gieb + kuppel - 2), 180, 360, fill=DACH["kupfer"][1], outline=DACH["kupfer"][0])
+    basis = top - gieb - tamb        # Oberkante des Tambours: darauf sitzt die Kuppel
+    d.rectangle((mitte - kr, basis, mitte + kr, top - gieb // 2), fill="#e4dcc8", outline="#8a8478")
+    for dx in range(-kr + 6, kr - 3, 9):      # Rundbogenfenster im Tambour
+        d.rectangle((mitte + dx, basis + 4, mitte + dx + 3, basis + 10), fill=GLAS[1], outline="#8a8478")
+    d.pieslice((mitte - kr, basis - kuppel + 2, mitte + kr, basis + kuppel - 2), 180, 360, fill=DACH["kupfer"][1], outline=DACH["kupfer"][0])
     for dx in range(-kr + 4, kr, 6):
-        d.arc((mitte - abs(dx), top - gieb - kuppel + 2, mitte + abs(dx), top - gieb + kuppel - 2), 180, 360, fill=DACH["kupfer"][2 if dx < 0 else 0])
-    d.rectangle((mitte - 2, top - gieb - kuppel - 4, mitte + 2, top - gieb - kuppel + 3), fill="#f0d060", outline=UMRISS)
+        d.arc((mitte - abs(dx), basis - kuppel + 2, mitte + abs(dx), basis + kuppel - 2), 180, 360, fill=DACH["kupfer"][2 if dx < 0 else 0])
+    d.rectangle((mitte - kr - 1, basis - 1, mitte + kr + 1, basis + 2), fill="#f4f0e4", outline="#8a8478")   # Kranzgesims
+    d.rectangle((mitte - 2, basis - kuppel - 4, mitte + 2, basis - kuppel + 3), fill="#f0d060", outline=UMRISS)
     _mauerwerk(d, x0, top, x1, boden, rnd, ("#8a8478", "#c8c0b0", "#e4dcc8", "#f4f0e4"))
     d.polygon([(x0 - 2, top), (mitte, top - gieb), (x1 + 2, top)], fill="#e4dcc8", outline="#8a8478")
     d.ellipse((mitte - 4, top - 9, mitte + 4, top - 2), fill=BUNTGLAS[1], outline="#8a8478")
@@ -321,23 +326,76 @@ def stadttor(breite, rnd):
 
 
 def teleportstein():
-    """Steinkreis mit leuchtender Mitte: gestufter Sockel, fünf Menhire mit Runen, schwebender Kristall."""
-    bild = Image.new("RGBA", (44, 44), (0, 0, 0, 0))
+    """Teleportstein: zweistufiger Sockel mit leuchtendem Runenring, fünf verzierte Pfeiler im Bogen (Goldbänder, Runen, Kristallspitzen),
+    zwei Kristallpfosten vorn und schwebende Splitter. Die Mitte bleibt dunkel und leer: Dort wirbelt im Spiel der Nexus (CSS)."""
+    from PIL import ImageFilter
+    W, H = 60, 64
+    CX, CY = 30, 51                      # Mitte der Standfläche
+    bild = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(bild)
-    d.ellipse((1, 24, 42, 42), fill="#5a6078", outline=UMRISS)
-    d.ellipse((4, 25, 39, 40), fill="#8a90a8")
-    d.ellipse((8, 27, 35, 38), fill="#2a6ad8")
-    d.ellipse((12, 29, 31, 36), fill="#68c0ff")
-    d.ellipse((17, 30, 26, 34), fill="#e8f8ff")
-    for x, h, vorn in ((4, 16, False), (34, 17, False), (12, 22, False), (27, 21, False)):
-        d.rectangle((x, 30 - h, x + 5, 31), fill="#9aa0b8" if h % 2 else "#7a8098", outline=UMRISS)
-        for k in range(3):
-            d.point((x + 2 + k % 2, 33 - h + 4 + k * 4), fill="#68c0ff")
-    d.polygon([(22, 6), (26, 14), (22, 21), (18, 14)], fill="#bfe6ff", outline="#3a7ad8")
-    d.line((22, 8, 22, 19), fill="#ffffff")
-    d.rectangle((18, 26, 24, 40), fill="#7a8098", outline=UMRISS)       # Stein vorn
-    for k in range(3):
-        d.point((20 + k % 2, 29 + k * 3), fill="#68c0ff")
+    CYAN, EIS, VIOLETT, GOLD_ = "#68c0ff", "#bfe6ff", "#a98cff", "#e0bc50"
+    # Sockel: zwei Stufen mit Fugen
+    d.ellipse((2, 44, 57, 62), fill="#4a5068", outline=UMRISS)
+    d.ellipse((2, 41, 57, 58), fill="#6a7088", outline=UMRISS)
+    d.arc((4, 43, 55, 57), 20, 160, fill="#8a90a8")
+    for k in range(10):                  # Fugen der unteren Stufe
+        a = math.radians(15 + k * 16)
+        x = CX + 26 * math.cos(a)
+        y = 50 + 8 * math.sin(a)
+        d.line((x, y, x, y + 3), fill="#3a3e52")
+    d.ellipse((7, 41, 52, 56), fill="#8a90a8", outline="#4a5068")
+    d.ellipse((9, 42, 50, 54), fill="#7a8098")
+    # leuchtender Runenring und dunkle Mitte
+    glanz = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(glanz).ellipse((10, 42, 49, 55), fill=(104, 192, 255, 170))
+    bild.alpha_composite(glanz.filter(ImageFilter.GaussianBlur(2)))
+    d = ImageDraw.Draw(bild)
+    d.ellipse((12, 43, 47, 54), fill="#2a6ad8", outline="#1c3a8a")
+    d.ellipse((15, 44, 44, 52), fill="#161a4e")
+    d.ellipse((19, 45, 40, 51), fill="#241a6a")
+    d.ellipse((23, 46, 36, 50), fill="#3a2a9a")
+    d.ellipse((27, 47, 32, 49), fill="#c8b8ff")
+    for k in range(14):                  # Runen auf dem Ring
+        a = math.radians(k * 360 / 14 + 8)
+        x, y = CX + 16.5 * math.cos(a), 48.5 + 5.2 * math.sin(a)
+        d.point((x, y), fill=EIS if k % 2 else CYAN)
+        if k % 2 == 0:
+            d.point((x + 1, y), fill=CYAN)
+
+    def pfeiler(cx, fuss, b, h, alt):
+        """Verjüngter Obelisk mit Kristallspitze, Goldband, Runen und Moos am Fuß."""
+        x0, x1, top = cx - b // 2, cx + b // 2, fuss - h
+        d.polygon([(x0, fuss), (x0 + 1, top + 4), (cx, top), (x1 - 1, top + 4), (x1, fuss)], fill="#8e94ac", outline=UMRISS)
+        d.polygon([(cx + 1, top + 1), (x1 - 1, top + 4), (x1, fuss), (cx + 1, fuss)], fill="#646a84")
+        d.line((x0 + 1, top + 5, x0 + 1, fuss - 1), fill="#b8bdd4")
+        d.rectangle((x0, top + 7, x1, top + 8), fill=GOLD_, outline="#8a6a20")
+        d.rectangle((x0, fuss - 4, x1, fuss - 3), fill="#8a90a8")            # Fußband
+        for k in range(max(1, (h - 16) // 5)):                               # Runen
+            y = top + 12 + k * 5
+            d.point((cx, y), fill=CYAN)
+            d.point((cx - 1 + (k % 2) * 2, y + 1), fill=EIS if alt else CYAN)
+        d.polygon([(cx - 1, top), (cx, top - 5), (cx + 1, top)], fill=EIS)   # Kristallspitze
+        d.line((cx - 2, top, cx, top - 6), fill="#3a7ad8")
+        d.line((cx + 2, top, cx, top - 6), fill="#3a7ad8")
+        d.point((cx, top - 3), fill="#ffffff")
+        for x in (x0, x1 - 1):                                              # Moos am Fuß
+            d.point((x, fuss - 1), fill="#4a8a4a")
+
+    # fünf Pfeiler im Bogen hinten: außen kurz, in der Mitte am höchsten
+    for ang, h, b in ((200, 22, 7), (236, 31, 7), (270, 38, 8), (304, 31, 7), (340, 22, 7)):
+        a = math.radians(ang)
+        pfeiler(round(CX + 19 * math.cos(a)), round(49 + 6 * math.sin(a)), b, h, ang % 2 == 0)
+
+    # zwei Kristallpfosten vorn links und rechts (niedrig, damit man sie überblickt)
+    for x in (9, 50):
+        d.rectangle((x - 2, 50, x + 2, 54), fill="#7a8098", outline=UMRISS)
+        d.polygon([(x - 2, 50), (x, 41), (x + 2, 50)], fill=CYAN, outline="#3a7ad8")
+        d.line((x, 43, x, 48), fill="#ffffff")
+    # schwebende Splitter über der Mitte
+    for x, y in ((21, 17), (39, 14), (30, 6), (14, 26), (46, 27)):
+        d.polygon([(x, y - 2), (x + 1, y), (x, y + 2), (x - 1, y)], fill=EIS, outline="#3a7ad8")
+    for x, y in ((26, 11), (35, 20), (19, 22), (42, 20)):
+        d.point((x, y), fill="#ffffff")
     return bild
 
 
@@ -621,6 +679,280 @@ def klein(art, rnd):
     return {"laterne": laterne, "fahne": fahne, "heu": heu, "karren": karren}[art](rnd)
 
 
+# ── Handwerkshäuser: Schmiede, Handwerker (Fallen und Köder), Gerberei, Mühle, Bäckerei ──────────────────────────────────────
+# Alle bauen auf dem Fachwerkhaus auf (gleiche Maße und Tür), tragen aber ihr Handwerk sichtbar nach außen: Esse und Amboss,
+# Fallen und Netze, Felle auf Rahmen, Mühlenflügel, Backofen und Brotauslage. Die Tür steht wie bei jedem Haus (Feld x + b // 2).
+
+def _fass(d, cx, fy, h=9, w=8, farbe="#7a5234", inhalt=None):
+    d.rectangle((cx - w // 2, fy - h, cx + w // 2, fy), fill=farbe, outline=HOLZ[0])
+    for y in (fy - h + 2, fy - 2):
+        d.line((cx - w // 2, y, cx + w // 2, y), fill="#4a4a56")
+    d.line((cx - w // 2 + 1, fy - h + 1, cx - w // 2 + 1, fy - 1), fill=HOLZ[3])
+    if inhalt:
+        d.ellipse((cx - w // 2 + 1, fy - h - 2, cx + w // 2 - 1, fy - h + 2), fill=inhalt, outline=HOLZ[0])
+
+
+def _sack(d, cx, fy, farbe="#d8c8a0", w=7, h=8):
+    d.polygon([(cx - w // 2, fy), (cx - w // 2 - 1, fy - h + 3), (cx - 2, fy - h), (cx + 2, fy - h), (cx + w // 2 + 1, fy - h + 3), (cx + w // 2, fy)], fill=farbe, outline="#7a6a48")
+    d.line((cx - 2, fy - h + 2, cx + 2, fy - h + 2), fill="#7a6a48")
+    d.point((cx - 1, fy - h // 2), fill="#f4ecd0")
+
+
+def _rauch(d, x, y, n=5, rnd=None, farbe=(200, 200, 208, 150)):
+    for i in range(n):
+        r = 2 + i // 2
+        ox = (i % 2) * 2 - 1 + (i // 2)
+        d.ellipse((x + ox - r, y - i * 4 - r, x + ox + r, y - i * 4 + r), fill=farbe)
+
+
+def _schild(d, x, y, w, h, zeichen, farbe="#7a5234"):
+    """Hängeschild an einem Arm: Arm von der Wand bei (x, y), Schild darunter; zeichen(d, x0, y0, x1, y1) malt das Bild darauf."""
+    d.line((x, y, x + w + 1, y), fill="#4a4a56")
+    d.line((x + 1, y, x + 1, y + 2), fill="#4a4a56")
+    d.line((x + w, y, x + w, y + 2), fill="#4a4a56")
+    d.rectangle((x, y + 3, x + w + 1, y + 3 + h), fill=farbe, outline=HOLZ[0])
+    zeichen(d, x + 1, y + 4, x + w, y + 2 + h)
+
+
+def _hufeisen(d, cx, cy, farbe="#c8ccd8"):
+    for dx, dy in ((-2, 0), (-3, 1), (-3, 2), (-2, 3), (2, 0), (3, 1), (3, 2), (2, 3)):
+        d.point((cx + dx, cy + dy), fill=farbe)
+
+
+def _esse(d, x, top, h, rnd, glut=True):
+    """Backsteinschornstein, der über das Dach ragt: Kappe, Fugen, oben Rauch."""
+    d.rectangle((x, top - h, x + 6, top), fill="#a85a42", outline="#5a2a22")
+    for y in range(top - h + 3, top, 4):
+        d.line((x + 1, y, x + 5, y), fill="#7a3a2c")
+    d.rectangle((x - 1, top - h - 2, x + 7, top - h), fill="#7a6a62", outline="#3a3036")
+    if glut:
+        d.point((x + 3, top - h - 1), fill="#ff8a30")
+
+
+def _grund(breite, stock, dach, rnd, giebel, putz):
+    return fachwerk(breite, stock, dach, rnd, giebel=giebel, putz=putz)
+
+
+def schmiede(breite, rnd, dach="schiefer"):
+    """Schmiede: dunkles Steinerdgeschoss, offene Esse mit Glut neben der Tür, Amboss auf dem Klotz, Hufeisen über der Tür, Esse mit Rauch."""
+    bild = _grund(breite, 2, dach, rnd, False, "#d8c8b0")
+    d = ImageDraw.Draw(bild)
+    W, H = breite * T, bild.height
+    x0, x1, boden = 2, W + 1, H - 1
+    tx = x0 + W // 2 + _tuerversatz(breite)
+    _mauerwerk(d, x0, boden - T + 1, x1, boden, rnd, farben=("#3a3a46", "#5a5a68", "#7a7a88", "#a0a0b0"))   # dunkler Stein
+    _tuer(d, tx, boden)
+    _hufeisen(d, tx, boden - 17)
+    # offene Esse links von der Tür: Bogen, Glut, Funken
+    ex = x0 + 4
+    d.rectangle((ex, boden - 12, ex + 9, boden), fill="#2a2430", outline="#1c1d26")
+    d.rectangle((ex + 1, boden - 5, ex + 8, boden - 1), fill="#ff6a20")
+    d.rectangle((ex + 2, boden - 4, ex + 7, boden - 2), fill="#ffc040")
+    d.point((ex + 4, boden - 3), fill="#fff0a0")
+    for fx, fy in ((ex + 2, boden - 8), (ex + 6, boden - 10), (ex + 4, boden - 7)):
+        d.point((fx, fy), fill="#ffd060")
+    # Amboss rechts davor: Baumklotz, Amboss, Hammer
+    ax = x1 - 7
+    d.rectangle((ax - 3, boden - 4, ax + 3, boden), fill=HOLZ[1], outline=HOLZ[0])
+    d.rectangle((ax - 5, boden - 8, ax + 5, boden - 5), fill="#5a5a68", outline="#1c1d26")
+    d.polygon([(ax + 5, boden - 8), (ax + 9, boden - 7), (ax + 5, boden - 6)], fill="#5a5a68")
+    d.line((ax - 4, boden - 8, ax + 4, boden - 8), fill="#9a9aa8")
+    d.line((ax - 1, boden - 12, ax + 3, boden - 9), fill=HOLZ[1])
+    d.rectangle((ax - 3, boden - 14, ax, boden - 11), fill="#6a6a78", outline="#1c1d26")
+    # Hängeschild mit Amboss
+    def amboss(dd, a0, b0, a1, b1):
+        dd.rectangle((a0 + 2, b0 + 3, a1 - 2, b0 + 5), fill="#c8ccd8")
+        dd.rectangle((a0 + 4, b0 + 6, a1 - 4, b0 + 7), fill="#c8ccd8")
+    _schild(d, x0 - 1, boden - T - 6, 12, 8, amboss, "#3a3a46")
+    # Esse: hoher Backsteinschornstein mit Rauch
+    top = H - 1 - 2 * T - 1
+    _esse(d, x1 - 12, top + 6, 20, rnd)
+    big = Image.new("RGBA", (bild.width, bild.height + 28), (0, 0, 0, 0))
+    big.alpha_composite(bild, (0, 28))
+    _rauch(ImageDraw.Draw(big), x1 - 9, 22, 5, rnd)
+    return big
+
+
+def handwerker(breite, rnd, dach="gruen"):
+    """Handwerker für Fallen und Köder: Bretterwand mit Hakenbrett (Bärenfalle, Netz, Reuse), Angelruten und bunte Köder, Geweih über der Tür."""
+    bild = _grund(breite, 2, dach, rnd, True, "#c8a878")
+    d = ImageDraw.Draw(bild)
+    W, H = breite * T, bild.height
+    x0, x1, boden = 2, W + 1, H - 1
+    tx = x0 + W // 2 + _tuerversatz(breite)
+    d.rectangle((x0, boden - T + 1, x1, boden), fill=HOLZ[2])                  # Bretterwand statt Putz
+    for x in range(x0 + 3, x1, 4):
+        d.line((x, boden - T + 1, x, boden), fill=HOLZ[1])
+    d.line((x0, boden - T + 1, x1, boden - T + 1), fill=BALKEN)
+    _tuer(d, tx, boden)
+    # Geweih über der Tür
+    gy = boden - 17
+    d.line((tx - 5, gy, tx + 5, gy), fill="#d8c8a0")
+    for sx in (-1, 1):
+        d.line((tx + sx * 5, gy, tx + sx * 7, gy - 4), fill="#e8dcb8")
+        d.line((tx + sx * 3, gy, tx + sx * 4, gy - 3), fill="#e8dcb8")
+    # Hakenbrett links: Bärenfalle (Zähne), Netz, Reuse
+    bx = x0 + 3
+    d.rectangle((bx, boden - 15, bx + 12, boden - 3), fill=HOLZ[1], outline=HOLZ[0])
+    d.ellipse((bx + 1, boden - 8, bx + 11, boden - 4), outline="#9a9aa8", fill="#4a4a56")
+    for zx in range(bx + 2, bx + 11, 2):
+        d.point((zx, boden - 9), fill="#e8ecf4")
+    d.line((bx + 6, boden - 14, bx + 6, boden - 9), fill="#7a6a48")             # Kette
+    for gx in range(bx + 2, bx + 11, 3):
+        d.line((gx, boden - 14, gx + 1, boden - 11), fill="#c8b890")             # Netz
+    # Angelruten und Köder rechts von der Tür
+    rx = x1 - 12
+    d.line((rx, boden, rx + 9, boden - 22), fill=HOLZ[0])
+    d.line((rx + 4, boden, rx + 12, boden - 20), fill=HOLZ[1])
+    for kx, ky, f in ((rx + 9, boden - 14, "#e04848"), (rx + 11, boden - 10, "#f0d040"), (rx + 7, boden - 8, "#48a8e0")):
+        d.line((kx, boden - 21, kx, ky), fill="#c8c8d0")
+        d.ellipse((kx - 1, ky, kx + 1, ky + 3), fill=f, outline=UMRISS)
+    # Fallenkäfig und Seilrolle auf dem Boden
+    d.rectangle((tx + 6, boden - 6, tx + 14, boden), outline=HOLZ[0], fill=None)
+    for kx in range(tx + 8, tx + 14, 2):
+        d.line((kx, boden - 6, kx, boden), fill=HOLZ[1])
+    d.ellipse((tx - 14, boden - 5, tx - 8, boden), fill="#c8b070", outline="#7a6a38")
+    d.line((tx - 14, boden - 3, tx - 8, boden - 3), fill="#7a6a38")
+    # Schild mit Fisch und Haken
+    def fisch(dd, a0, b0, a1, b1):
+        dd.ellipse((a0 + 2, b0 + 2, a1 - 4, b1 - 2), fill="#78b8e8")
+        dd.polygon([(a1 - 4, (b0 + b1) // 2), (a1, b0 + 2), (a1, b1 - 2)], fill="#78b8e8")
+        dd.point((a0 + 4, (b0 + b1) // 2 - 1), fill=UMRISS)
+    _schild(d, x1 - 14, boden - T - 7, 11, 8, fisch)
+    return bild
+
+
+def gerberei(breite, rnd, dach="orange"):
+    """Gerberei: Felle auf Spannrahmen, Trockenstange mit Lederstreifen, Gerberfässer, braunes Dach und ein Schild in Fellform."""
+    bild = _grund(breite, 2, dach, rnd, False, "#d8c098")
+    d = ImageDraw.Draw(bild)
+    W, H = breite * T, bild.height
+    x0, x1, boden = 2, W + 1, H - 1
+    tx = x0 + W // 2 + _tuerversatz(breite)
+    _tuer(d, tx, boden)
+    # Felle auf Rahmen an der linken Wand
+    for i, (fx, f) in enumerate(((x0 + 3, "#b88a58"), (x0 + 13, "#9a6a40"))):
+        d.rectangle((fx, boden - 17, fx + 8, boden - 2), outline=HOLZ[0])
+        d.polygon([(fx + 1, boden - 16), (fx + 7, boden - 16), (fx + 6, boden - 11), (fx + 7, boden - 3), (fx + 1, boden - 3), (fx + 2, boden - 11)], fill=f)
+        for y in range(boden - 15, boden - 3, 4):                                # Spannschnüre
+            d.line((fx - 1, y, fx + 1, y), fill="#e8dcb8"); d.line((fx + 7, y, fx + 9, y), fill="#e8dcb8")
+        d.point((fx + 3, boden - 9), fill="#d8b888")
+    # Trockenstange mit Streifen rechts
+    sx = x1 - 20
+    d.line((sx, boden - 20, sx, boden), fill=HOLZ[0]); d.line((sx + 17, boden - 20, sx + 17, boden), fill=HOLZ[0])
+    d.line((sx - 1, boden - 19, sx + 18, boden - 19), fill=HOLZ[1])
+    for lx, h, f in ((sx + 3, 10, "#a8764a"), (sx + 7, 13, "#c89a68"), (sx + 11, 8, "#8a5a34"), (sx + 14, 11, "#b8864e")):
+        d.rectangle((lx, boden - 18, lx + 2, boden - 18 + h), fill=f, outline="#5a3a20")
+    # Gerberfässer
+    _fass(d, tx - 12, boden, 8, 7, "#6a4a30", "#7a5a2a")
+    _fass(d, tx + 11, boden, 9, 8, "#7a5234", "#8a4a20")
+    # Schild mit Fell
+    def fell(dd, a0, b0, a1, b1):
+        dd.polygon([(a0 + 1, b0 + 1), (a1 - 1, b0 + 1), (a1 - 2, b0 + 4), (a1 - 1, b1 - 1), (a0 + 1, b1 - 1), (a0 + 2, b0 + 4)], fill="#c89a68")
+        dd.line((a0 + 3, b0 + 3, a1 - 3, b0 + 3), fill="#8a5a34")
+    _schild(d, tx - 3, boden - T - 6, 10, 8, fell)
+    return bild
+
+
+def muehle_bau(breite, rnd):
+    """Mühle: gemauerter Turm mit Holzkopf, Kegeldach und vier Flügeln, Mehlsäcke und Karrenrad an der Tür."""
+    W = max(3, breite) * T
+    stock_h = 4 * T
+    H = stock_h + 52
+    bild = Image.new("RGBA", (W + 4, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(bild)
+    cx, boden = 2 + W // 2, H - 1
+    hw0, hw1 = W // 2 - 6, W // 2 - 14
+    # Turm: nach oben schmaler
+    for y in range(stock_h):
+        hw = hw0 - (hw0 - hw1) * y / stock_h
+        yy = boden - y
+        d.line((cx - hw, yy, cx + hw, yy), fill=STEIN[2] if (y // 5) % 2 == 0 else STEIN[1])
+        d.point((cx - hw, yy), fill=STEIN[0]); d.point((cx + hw, yy), fill=STEIN[0])
+    for y in range(4, stock_h, 5):                                                # Fugen
+        hw = hw0 - (hw0 - hw1) * y / stock_h
+        for x in range(int(cx - hw) + (3 if (y // 5) % 2 else 0), int(cx + hw), 7):
+            d.line((x, boden - y, x, boden - y - 3), fill=STEIN[0])
+    for y in range(stock_h):                                                      # Lichtkante links, dem Verjüngen folgend
+        d.point((cx - (hw0 - (hw0 - hw1) * y / stock_h) + 2, boden - y), fill=STEIN[3])
+    # Holzkopf und Kegeldach
+    top = boden - stock_h
+    d.rectangle((cx - hw1 - 2, top - 8, cx + hw1 + 2, top), fill=HOLZ[2], outline=HOLZ[0])
+    for x in range(int(cx - hw1), int(cx + hw1) + 1, 4):
+        d.line((x, top - 8, x, top), fill=HOLZ[1])
+    d.polygon([(cx - hw1 - 5, top - 8), (cx, top - 28), (cx + hw1 + 5, top - 8)], fill=DACH["rot"][1], outline=UMRISS)
+    d.polygon([(cx, top - 28), (cx + hw1 + 5, top - 8), (cx, top - 8)], fill=DACH["rot"][0])
+    d.line((cx - hw1 - 3, top - 9, cx, top - 27), fill=DACH["rot"][2])
+    # Flügel: vier Gitterarme um die Nabe
+    nx, ny = cx, top - 14
+    for ang in range(4):
+        dx, dy = ((0, -1), (1, 0), (0, 1), (-1, 0))[ang]
+        px, py = -dy, dx
+        for s in range(3, 25):
+            x, y = nx + dx * s, ny + dy * s
+            d.point((x, y), fill=HOLZ[0]); d.point((x + (1 if dx else 0), y + (1 if dy else 0)), fill=HOLZ[1])
+        for s in range(8, 25, 4):                                                 # Sprossen
+            x, y = nx + dx * s, ny + dy * s
+            d.line((x - px * 4, y - py * 4, x + px * 4, y + py * 4), fill=HOLZ[1])
+        # Segeltuch
+        x0, y0 = nx + dx * 9 - px * 4, ny + dy * 9 - py * 4
+        x1, y1 = nx + dx * 23 + px * 4, ny + dy * 23 + py * 4
+        d.rectangle((min(x0, x1) + (3 if dy else 0), min(y0, y1) + (3 if dx else 0), max(x0, x1) - (3 if dy else 0), max(y0, y1) - (3 if dx else 0)), fill="#e8dcc0", outline="#8a7a58")
+    d.ellipse((nx - 3, ny - 3, nx + 3, ny + 3), fill="#4a4a56", outline=UMRISS)
+    # Tür mit Bogen, Fenster, Mehlsäcke, Wagenrad
+    _tuer(d, cx + _tuerversatz(breite), boden, 7, 12)
+    _fenster(d, cx - 2, boden - 28, 5, 6)
+    _sack(d, cx - 13, boden)
+    _sack(d, cx - 8, boden, h=7)
+    _sack(d, cx + 12, boden, "#e8dcb8")
+    d.ellipse((cx + 15, boden - 9, cx + 24, boden), outline=HOLZ[0], fill=None)
+    d.line((cx + 19, boden - 9, cx + 19, boden), fill=HOLZ[0]); d.line((cx + 15, boden - 4, cx + 24, boden - 4), fill=HOLZ[0])
+    return bild
+
+
+def baeckerei(breite, rnd, dach="orange"):
+    """Bäckerei: gelber Putz, Backsteinschornstein mit Rauch, rot-weiße Markise, Brotauslage im Fenster, Brezelschild, Brotkörbe und Mehlsack."""
+    bild = _grund(breite, 3, dach, rnd, True, "#f0dc9c")
+    d = ImageDraw.Draw(bild)
+    W, H = breite * T, bild.height
+    x0, x1, boden = 2, W + 1, H - 1
+    tx = x0 + W // 2 + _tuerversatz(breite)
+    # Markise rot-weiß, Schaufenster mit Broten
+    for x in range(x0 - 1, x1 + 2):
+        f = "#d83030" if (x // 3) % 2 else "#f8f0e0"
+        d.line((x, boden - T - 1, x, boden - T + 5), fill=f)
+    d.line((x0 - 1, boden - T + 6, x1 + 1, boden - T + 6), fill=UMRISS)
+    wx = tx - 18
+    d.rectangle((wx, boden - 12, wx + 11, boden - 2), fill=BALKEN)
+    d.rectangle((wx + 1, boden - 11, wx + 10, boden - 3), fill="#fff0c0")
+    for bx, f in ((wx + 2, "#c8883c"), (wx + 6, "#b0742c"), (wx + 4, "#d8a050")):
+        d.ellipse((bx, boden - 8 + (1 if f == "#d8a050" else 3), bx + 4, boden - 4), fill=f, outline="#6a4418")
+    d.line((wx + 1, boden - 6, wx + 10, boden - 6), fill=HOLZ[2])
+    # Brezelschild
+    def brezel(dd, a0, b0, a1, b1):
+        cx, cy = (a0 + a1) // 2, (b0 + b1) // 2
+        dd.ellipse((cx - 4, cy - 3, cx + 4, cy + 3), outline="#c8883c")
+        dd.line((cx - 3, cy + 2, cx + 3, cy - 2), fill="#c8883c"); dd.line((cx - 3, cy - 2, cx + 3, cy + 2), fill="#c8883c")
+        dd.point((cx - 1, cy - 1), fill="#f8f0e0")
+    _schild(d, x1 - 14, boden - T - 8, 11, 8, brezel, "#a87848")
+    # Brotkörbe und Mehlsack neben der Tür
+    for bx in (tx + 10, tx + 18):
+        d.rectangle((bx - 4, boden - 5, bx + 4, boden), fill="#c8a060", outline="#6a4418")
+        for k in (-2, 0, 2):
+            d.ellipse((bx + k - 2, boden - 8, bx + k + 2, boden - 4), fill="#d8a050", outline="#8a5a20")
+    _sack(d, x0 + 6, boden, "#f0ead0")
+    # Schornstein: großer Backofen-Kamin, Rauch
+    top = H - 1 - 3 * T - 1
+    _esse(d, x1 - 14, top + 8, 22, rnd, glut=False)
+    big = Image.new("RGBA", (bild.width, bild.height + 26), (0, 0, 0, 0))
+    big.alpha_composite(bild, (0, 26))
+    _rauch(ImageDraw.Draw(big), x1 - 11, 20, 5, rnd, (240, 236, 228, 150))
+    return big
+
+
+HANDWERK = {"schmiede": schmiede, "handwerker": handwerker, "gerberei": gerberei, "baeckerei": baeckerei}
+
+
 def bau(art, breite, rnd, **mehr):
     if art == "burg":
         return burg(breite, rnd, tiefe=mehr.get("t", 8), dach=mehr.get("dach", "schiefer"))
@@ -634,4 +966,8 @@ def bau(art, breite, rnd, **mehr):
         return halle(breite, rnd, dach=mehr.get("dach", "blau"), turm=art == "rathaus")
     if art == "stadttor":
         return stadttor(breite, rnd)
+    if art in HANDWERK:
+        return HANDWERK[art](breite, rnd, **({"dach": mehr["dach"]} if mehr.get("dach") else {}))
+    if art == "muehle":
+        return muehle_bau(breite, rnd)
     return fachwerk(breite, mehr.get("stock", 3), mehr.get("dach", "rot"), rnd, giebel=mehr.get("giebel"), laden=mehr.get("laden"))

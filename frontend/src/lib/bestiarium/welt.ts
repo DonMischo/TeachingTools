@@ -12,6 +12,7 @@ import FRIEDHOF from "./karten/graveyard.json";
 import GEWAESSER from "./karten/waters.json";
 import MOOR from "./karten/moor.json";
 import HOEHLEN from "./karten/caves.json";
+import GEBIRGE from "./karten/mountains.json";
 import STADT_KARTE from "./karten/city.json";
 import INNEN from "./karten/innen.json";
 import { SPIELBARE_REGIONEN, type Karte, type Text, type WesenText } from "./daten";
@@ -38,6 +39,8 @@ export interface RegionKarte {
   /** nur Innenräume: zu welcher Region und welchem Gebiet sie gehören, wie sie heißen */
   innen?: unknown;
   region?: string;
+  /** Licht und Felsfarbe einer anderen Region (Höhlen im Gebirge sehen aus wie »caves«) */
+  stimmung?: string;
   gebiet?: string;
   name?: Text;
   /** Karte mit Umland (umland.ts): Rechteck des handgebauten Kerns [x, y, Breite, Höhe] */
@@ -54,6 +57,7 @@ export const KARTEN_DER_REGIONEN: Record<string, RegionKarte> = {
   waters: GEWAESSER as unknown as RegionKarte,
   moor: MOOR as unknown as RegionKarte,
   caves: HOEHLEN as unknown as RegionKarte,
+  mountains: GEBIRGE as unknown as RegionKarte,
 };
 
 /** Die Hauptstadt: Knotenpunkt aller Teleportsteine, kein eigenes Kapitel. */
@@ -218,7 +222,8 @@ export function wesenOrte(region: string, wesen: Karte[]): Map<string, { ort: st
   for (const [ort, raum] of raeume) {
     const draussen = wesen.filter(w => w.gebiet === raum.gebiet && out.get(w.id)?.ort === region).sort((a, b) => a.id.localeCompare(b.id));
     const frei = plaetze(raum).filter(p => leuteAuf(ort).every(n => weite(n, p) >= 2));
-    for (let i = 0; i < JE_RAUM && draussen.length && frei.length; i++) {
+    const hoechstens = raum.innen ? JE_RAUM : 6;   // eine Höhle im Berg ist groß: dort wohnen mehr
+    for (let i = 0; i < hoechstens && draussen.length && frei.length; i++) {
       const w = draussen.splice(Math.floor(rnd() * draussen.length), 1)[0];
       const j = Math.floor(rnd() * frei.length);
       const p = frei[j];
@@ -251,109 +256,205 @@ export function unterwegs(region: string, wesen: Karte[], s: Stand, spielbar: (k
   return offen.slice(0, n).map(x => x.w);
 }
 
-/** Gegenstände für die Bitten der Wesen: je Wesen mit `hilfe` einer, weit weg von ihm. */
-export function gegenstandPlaetze(k: RegionKarte, region: string, texte: Record<string, WesenText>, wesenOrt: Map<string, Punkt>, leute: Punkt[] = leuteAuf(region)): { schluessel: string; gegenstand: string; p: Punkt }[] {
+/** In welchem Raum (Vorlage des Innenraums) ein Gegenstand natürlich liegt: Hammer in der Schmiede, Milch in der Küche … */
+const IM_HAUS: Record<string, string[]> = {
+  werkzeug: ["schmiede"], brot: ["backstube"], honig: ["backstube", "wohnhaus"], milch: ["wohnhaus", "huette", "scheune"],
+  brei: ["wohnhaus", "huette", "wirtshaus"], ei: ["scheune"], korn: ["muehle", "scheune"], wolle: ["wohnhaus", "huette"],
+  kerze: ["wohnhaus", "kapelle", "huette"], glocke: ["kapelle"], muenze: ["wirtshaus"], schluessel: ["wohnhaus", "turm"],
+  laterne: ["schmiede", "turm", "scheune"], holz: ["schmiede", "huette"],
+};
+/** Draußen: Zeichen auf dem Feld (selbst) oder in der Nachbarschaft (nah), Objekte in der Nähe (objekt) */
+const DRAUSSEN: Record<string, { selbst?: string; nah?: string; objekt?: string[] }> = {
+  apfel: { nah: "T" }, blume: { selbst: "*" }, kraeuter: { nah: "TD*" }, fisch: { nah: "~l" }, holz: { objekt: ["stumpf", "stamm"], nah: "T" },
+  korn: { nah: "f" },
+};
+
+/** Felder (draußen), auf denen ein Gegenstand natürlich liegt; leer, wenn die Karte nichts Passendes hat */
+function natuerlichDraussen(k: RegionKarte, id: string, frei: Punkt[]): Punkt[] {
+  const r = DRAUSSEN[id];
+  if (!r) return [];
+  return frei.filter(([x, y]) => {
+    if (r.selbst && !r.selbst.includes(k.raster[y][x])) return false;
+    if (!r.nah && !r.objekt) return true;
+    let da = false;
+    if (r.nah) for (let dy = -1; dy <= 1 && !da; dy++) for (let dx = -1; dx <= 1; dx++) if (r.nah.includes(k.raster[y + dy]?.[x + dx] ?? " ")) { da = true; break; }
+    return da || (!!r.objekt && k.objekte.some(o => r.objekt!.includes(o.art) && abstand([o.x + 1, o.y + 1], [x, y]) <= 3));
+  });
+}
+
+/** Felder im Innenraum, auf denen etwas liegen kann: Boden neben einem Möbelstück, nicht an der Tür */
+function innenFelder(k: RegionKarte): Punkt[] {
+  const da = erreichbar(k);
+  const r: Punkt[] = [];
+  for (let y = 1; y < k.hoehe - 1; y++) for (let x = 1; x < k.breite - 1; x++) {
+    if (k.raster[y][x] !== "." || !da[y * k.breite + x]) continue;
+    if (k.tueren?.some(t => abstand([x, y], t.p) < 2)) continue;
+    let moebel = false;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (k.raster[y + dy]?.[x + dx] === "M") moebel = true;
+    if (moebel) r.push([x, y]);
+  }
+  return r;
+}
+
+/**
+ * Gegenstände für die Bitten der Wesen: je Wesen mit `hilfe` einer, weit weg von ihm. Wo es zu der Sache passt, liegt sie
+ * dort, wo man sie natürlich findet: der Hammer in der Schmiede, die Milch im Haus, der Fisch am Wasser, das Feuerholz am Stumpf.
+ * `ort` fehlt für Stücke, die draußen auf der Regionskarte liegen, sonst ist es der Innenraum.
+ */
+export function gegenstandPlaetze(k: RegionKarte, region: string, texte: Record<string, WesenText>, wesenOrt: Map<string, Punkt>, leute: Punkt[] = leuteAuf(region)): { schluessel: string; gegenstand: string; p: Punkt; ort?: string }[] {
   const rnd = zufallAus(region + ":dinge");
   // nichts liegt auf oder neben Leuten und Wesen; untereinander halten die Gegenstände Abstand (Poisson-Scheiben)
   const belegt: Punkt[] = [...leute, ...wesenOrt.values()];
   const frei = plaetze(k);
-  const out: { schluessel: string; gegenstand: string; p: Punkt }[] = [];
+  const raeume = Object.entries(ORTE).filter(([id, o]) => o.region === region && id !== region && !/-ogd+$/.test(id) && o.innen);
+  const innenBelegt = new Map<string, Punkt[]>();
+  const out: { schluessel: string; gegenstand: string; p: Punkt; ort?: string }[] = [];
   for (const id of Object.keys(texte).sort()) {
     const h = texte[id].hilfe;
     const w = wesenOrt.get(id);
     if (!h || !w) continue;
-    const weit = frei.filter(p => abstand(p, w) >= 8);
-    const p = streue(weit, belegt, rnd, [4, 3, 2.3]) ?? streue(frei, belegt, rnd, [3, 2.3, 1.5]);
+    const schluessel = `${region}:${id}`;
+    // 1. im passenden Raum
+    const passend = raeume.filter(([, o]) => IM_HAUS[h.gegenstand]?.includes((o.innen as { vorlage: string }).vorlage));
+    if (passend.length) {
+      const [raumId, raum] = passend[Math.floor(rnd() * passend.length)];
+      const bel = innenBelegt.get(raumId) ?? [];
+      const p = streue(innenFelder(raum), bel, rnd, [3, 2, 1]);
+      if (p) {
+        bel.push(p);
+        innenBelegt.set(raumId, bel);
+        out.push({ schluessel, gegenstand: h.gegenstand, p, ort: raumId });
+        continue;
+      }
+    }
+    // 2. draußen an einer passenden Stelle (Wasser, Bäume, Wiese, Stumpf …), weit weg vom Wesen
+    const natuerlich = natuerlichDraussen(k, h.gegenstand, frei);
+    const weit = (natuerlich.length ? natuerlich : frei).filter(p => abstand(p, w) >= 8);
+    const p = streue(weit, belegt, rnd, [4, 3, 2.3]) ?? streue(natuerlich.length ? natuerlich : frei, belegt, rnd, [3, 2.3, 1.5]) ?? streue(frei, belegt, rnd, [3, 2.3, 1.5]);
     if (!p) continue;
     belegt.push(p);
-    out.push({ schluessel: `${region}:${id}`, gegenstand: h.gegenstand, p });
+    out.push({ schluessel, gegenstand: h.gegenstand, p });
   }
   return out;
 }
 
 /** Dorfleute, die Gerüchte erzählen: feste Figuren an Wegen. */
-export const DORFLEUTE: Record<string, { id: string; figur: string; p: Punkt; name: { de: string; en: string }; satz?: { de: string; en: string }; /** führt einen Laden */ laden?: "waren" | "ausruestung" | "schaetze" }[]> = {
+export const DORFLEUTE: Record<string, { id: string; figur: string; /** 3D-Figur aus den NPC-Modellen (<beruf>_<m|w>, siehe scripts/avatare/npcs.py); ohne Angabe die Figur zur Pixelfigur */ look?: string; p: Punkt; name: { de: string; en: string }; satz?: { de: string; en: string }; /** führt einen Laden */ laden?: "waren" | "ausruestung" | "schaetze" | "grund" | "schmiede" | "arena" | "koeder" }[]> = {
   city: [
-    { id: "wache", figur: "townsfolk_m", p: [36, 45], name: { de: "Torwächter Hartmut", en: "Hartmut the gate guard" },
+    { id: "wache", figur: "townsfolk_m", look: "waechter_m", p: [36, 45], name: { de: "Torwächter Hartmut", en: "Hartmut the gate guard" },
       satz: { de: "Durch das Südtor kommst du ins Dorf. Jede Region hat einen blauen Stein: Berühr ihn, dann bringt er dich jederzeit hierher zurück.", en: "The south gate leads to the village. Every region has a blue stone: touch it, and it will bring you back here any time." } },
-    { id: "marktfrau", figur: "townsfolk_f", p: [35, 29], name: { de: "Marktfrau Jorinde", en: "Jorinde the market woman" }, laden: "waren",
+    { id: "marktfrau", figur: "townsfolk_f", look: "haendler_w", p: [35, 29], name: { de: "Marktfrau Jorinde", en: "Jorinde the market woman" }, laden: "waren",
       satz: { de: "Die Große Bibliothek steht drüben, östlich vom Kanal, unter der grünen Kuppel. Oben im Norden thront die Burg. Lexi wartet dort auf die verlorenen Seiten.", en: "The Great Library stands east of the canal, under the green dome. Lexi is waiting there for the lost pages." } },
-    { id: "spielmann", figur: "merchant", p: [40, 29], name: { de: "Bänkelsänger Veit", en: "Veit the ballad singer" },
+    { id: "spielmann", figur: "merchant", look: "barde_m", p: [40, 29], name: { de: "Bänkelsänger Veit", en: "Veit the ballad singer" },
       satz: { de: "Hinter jedem Tor liegt ein anderes Land: Wälder, Burgen, stille Seen. Wer den Hüter einer Gegend schlägt, dem öffnen sich ihre Wege.", en: "Beyond every gate lies another land: forests, castles, quiet lakes. Beat the keeper of a region and its roads open to you." } },
-    { id: "vogt", figur: "king", p: [40, 16], name: { de: "Burgvogt Leuthold", en: "Leuthold the castle steward" },
+    { id: "vogt", figur: "king", look: "adlige_m", p: [40, 16], name: { de: "Burgvogt Leuthold", en: "Leuthold the castle steward" },
       satz: { de: "Willkommen auf der Burg Aldermark. Im Rittersaal hängen die Banner aller Gegenden, in denen Seiten des Bestiariums verstreut liegen.", en: "Welcome to Aldermark Castle. In the great hall hang the banners of every land where pages of the bestiary lie scattered." } },
+    { id: "studentin", figur: "townsfolk_f", look: "gelehrte_w", p: [46, 17], name: { de: "Studentin Mira", en: "Mira the student" } },
+    { id: "fischhaendlerin", figur: "townsfolk_f", look: "fischer_w", p: [37, 25], name: { de: "Fischhändlerin Sunniva", en: "Sunniva the fishmonger" } },
+    { id: "strassenmusikerin", figur: "townsfolk_f", look: "barde_w", p: [19, 24], name: { de: "Straßenmusikerin Lio", en: "Lio the street musician" } },
+    { id: "stadtwache", figur: "townsfolk_m", look: "waechter_m", p: [33, 16], name: { de: "Stadtwache Bertram", en: "Bertram the city guard" } },
+    { id: "hausierer", figur: "merchant", look: "haendler_m", p: [46, 30], name: { de: "Hausierer Pit", en: "Pit the peddler" }, laden: "grund" },
+    { id: "fallensteller", figur: "townsfolk_m", look: "jaeger_m", p: [26, 15], name: { de: "Fallensteller Rufus", en: "Rufus the trapper" }, laden: "koeder" },
+    { id: "arenameister", figur: "townsfolk_m", look: "waechter_m", p: [29, 31], name: { de: "Arenameister Brutus", en: "Brutus the arena master" }, laden: "arena" },
   ],
   "city-burg0": [],
   "city-gildenhaus0": [
-    { id: "gildenmeister", figur: "king", p: [9, 7], name: { de: "Gildenmeister Ortwin", en: "Ortwin the guild master" }, laden: "schaetze" },
+    { id: "gildenmeister", figur: "king", look: "haendler_m", p: [9, 7], name: { de: "Gildenmeister Ortwin", en: "Ortwin the guild master" }, laden: "schaetze" },
   ],
   "city-schmiede0": [
-    { id: "ruestmeisterin", figur: "townsfolk_f", p: [9, 7], name: { de: "Rüstmeisterin Brunhild", en: "Brunhild the armourer" }, laden: "ausruestung" },
+    { id: "ruestmeisterin", figur: "townsfolk_f", look: "schmied_w", p: [9, 7], name: { de: "Rüstmeisterin Brunhild", en: "Brunhild the armourer" }, laden: "ausruestung" },
+    { id: "schmied", figur: "townsfolk_m", look: "schmied_m", p: [13, 6], name: { de: "Schmied Hagen", en: "Hagen the smith" }, laden: "schmiede" },
   ],
   "city-bibliothek0": [
     { id: "lexi", figur: "mage", p: [11, 6], name: { de: "Lexi, die Bibliothekarin", en: "Lexi, the librarian" } },
   ],
   village: [
-    { id: "lexi", figur: "townsfolk_m", p: [29, 7], name: { de: "Theo, der Dorfbibliothekar", en: "Theo, the village librarian" } },
-    { id: "baeckerin", figur: "townsfolk_f", p: [8, 10], name: { de: "Bäckerin Ruth", en: "Ruth the baker" } },
-    { id: "schmied", figur: "townsfolk_m", p: [17, 26], name: { de: "Schmied Anton", en: "Anton the smith" } },
-    { id: "haendler", figur: "merchant", p: [24, 33], name: { de: "Händler Kemal", en: "Kemal the trader" }, laden: "waren" },
-    { id: "baeuerin", figur: "alchemist", p: [44, 24], name: { de: "Bäuerin Grete", en: "Grete the farmer" } },
-    { id: "hueter", figur: "king", p: [31, 27], name: { de: "Dorfhüter Barnabas", en: "Barnabas, keeper of the village" } },
+    { id: "lexi", figur: "townsfolk_m", look: "gelehrte_m", p: [29, 7], name: { de: "Theo, der Dorfbibliothekar", en: "Theo, the village librarian" } },
+    { id: "baeckerin", figur: "townsfolk_f", look: "baecker_w", p: [8, 10], name: { de: "Bäckerin Ruth", en: "Ruth the baker" } },
+    { id: "schmied", figur: "townsfolk_m", look: "schmied_m", p: [17, 26], name: { de: "Schmied Anton", en: "Anton the smith" } },
+    { id: "haendler", figur: "merchant", look: "haendler_m", p: [24, 33], name: { de: "Händler Kemal", en: "Kemal the trader" }, laden: "waren" },
+    { id: "baeuerin", figur: "alchemist", look: "bauer_w", p: [44, 24], name: { de: "Bäuerin Grete", en: "Grete the farmer" } },
+    { id: "hueter", figur: "king", look: "waechter_m", p: [31, 27], name: { de: "Dorfhüter Barnabas", en: "Barnabas, keeper of the village" } },
+    { id: "fischer", figur: "townsfolk_m", look: "fischer_m", p: [28, 19], name: { de: "Fischer Matti", en: "Matti the fisher" } },
+    { id: "saengerin", figur: "townsfolk_f", look: "barde_w", p: [34, 14], name: { de: "Sängerin Pippa", en: "Pippa the singer" } },
+    { id: "kraeuterfrau", figur: "alchemist", look: "heiler_w", p: [42, 16], name: { de: "Kräuterfrau Lotte", en: "Lotte the herb woman" } },
   ],
   forest: [
-    { id: "foersterin", figur: "alchemist", p: [10, 9], name: { de: "Försterin Hanna", en: "Hanna the forester" } },
-    { id: "holzfaeller", figur: "townsfolk_m", p: [16, 31], name: { de: "Holzfäller Piet", en: "Piet the woodcutter" } },
-    { id: "sammlerin", figur: "townsfolk_f", p: [26, 18], name: { de: "Pilzsammlerin Mila", en: "Mila the mushroom picker" } },
-    { id: "koehler", figur: "merchant", p: [40, 30], name: { de: "Köhler Jonas", en: "Jonas the charcoal burner" } },
-    { id: "hueter", figur: "king", p: [44, 14], name: { de: "Waldhüterin Ylva", en: "Ylva, keeper of the forest" } },
+    { id: "foersterin", figur: "alchemist", look: "jaeger_w", p: [10, 9], name: { de: "Försterin Hanna", en: "Hanna the forester" } },
+    { id: "sammlerin", figur: "townsfolk_f", look: "heiler_w", p: [26, 18], name: { de: "Pilzsammlerin Mila", en: "Mila the mushroom picker" } },
+    { id: "jaeger", figur: "townsfolk_m", look: "jaeger_m", p: [40, 30], name: { de: "Jäger Konrad", en: "Konrad the hunter" } },
+    { id: "hueter", figur: "king", look: "druide_w", p: [44, 14], name: { de: "Waldhüterin Ylva", en: "Ylva, keeper of the forest" } },
   ],
   mythic_forest: [
-    { id: "druide", figur: "alchemist", p: [32, 12], name: { de: "Druide Bran", en: "Bran the druid" } },
-    { id: "spielmann", figur: "townsfolk_m", p: [12, 14], name: { de: "Spielmann Fin", en: "Fin the minstrel" } },
-    { id: "kraeuterkundige", figur: "townsfolk_f", p: [7, 20], name: { de: "Kräuterkundige Elin", en: "Elin the herbalist" } },
-    { id: "hueter", figur: "king", p: [34, 20], name: { de: "Hainhüterin Morwen", en: "Morwen, keeper of the groves" } },
+    { id: "druide", figur: "alchemist", look: "druide_m", p: [32, 12], name: { de: "Druide Bran", en: "Bran the druid" } },
+    { id: "spielmann", figur: "townsfolk_m", look: "barde_m", p: [12, 14], name: { de: "Spielmann Fin", en: "Fin the minstrel" } },
+    { id: "kraeuterkundige", figur: "townsfolk_f", look: "heiler_w", p: [7, 20], name: { de: "Kräuterkundige Elin", en: "Elin the herbalist" } },
+    { id: "hueter", figur: "king", look: "druide_w", p: [34, 20], name: { de: "Hainhüterin Morwen", en: "Morwen, keeper of the groves" } },
+    { id: "faehrtenleserin", figur: "townsfolk_f", look: "jaeger_w", p: [22, 16], name: { de: "Fährtenleserin Nia", en: "Nia the tracker" } },
+    { id: "sternenseher", figur: "mage", look: "gelehrte_m", p: [20, 8], name: { de: "Sternenseher Liran", en: "Liran the stargazer" } },
   ],
   dark_forest: [
-    { id: "jaegerin", figur: "townsfolk_f", p: [13, 9], name: { de: "Jägerin Edda", en: "Edda the hunter" } },
-    { id: "kraeuterweib", figur: "alchemist", p: [14, 22], name: { de: "Kräuterweib Agnes", en: "Agnes the wise woman" } },
-    { id: "koehlerin", figur: "merchant", p: [27, 13], name: { de: "Laternenträger Oskar", en: "Oskar the lantern bearer" } },
-    { id: "hueter", figur: "king", p: [36, 21], name: { de: "Nachtwächter Rurik", en: "Rurik, the night watchman" } },
+    { id: "jaegerin", figur: "townsfolk_f", look: "jaeger_w", p: [13, 9], name: { de: "Jägerin Edda", en: "Edda the hunter" } },
+    { id: "kraeuterweib", figur: "alchemist", look: "heiler_w", p: [14, 22], name: { de: "Kräuterweib Agnes", en: "Agnes the wise woman" } },
+    { id: "koehlerin", figur: "merchant", look: "laternentraeger_m", p: [27, 13], name: { de: "Laternenträger Oskar", en: "Oskar the lantern bearer" } },
+    { id: "hueter", figur: "king", look: "waechter_m", p: [36, 21], name: { de: "Nachtwächter Rurik", en: "Rurik, the night watchman" } },
+    { id: "kerzenzieher", figur: "merchant", look: "laternentraeger_m", p: [20, 17], name: { de: "Kerzenzieher Ambros", en: "Ambros the chandler" } },
+    { id: "jaeger", figur: "townsfolk_m", look: "jaeger_m", p: [22, 25], name: { de: "Jäger Benno", en: "Benno the hunter" } },
   ],
   castle: [
-    { id: "kastellan", figur: "merchant", p: [27, 23], name: { de: "Kastellan Gerold", en: "Gerold the castellan" } },
-    { id: "ritterin", figur: "townsfolk_f", p: [41, 10], name: { de: "Ritterin Adelheid", en: "Adelheid the knight" } },
-    { id: "schatzsucher", figur: "townsfolk_m", p: [7, 21], name: { de: "Schatzsucher Kuno", en: "Kuno the treasure hunter" } },
-    { id: "chronistin", figur: "mage", p: [24, 10], name: { de: "Chronistin Irmgard", en: "Irmgard the chronicler" } },
-    { id: "hueter", figur: "king", p: [42, 22], name: { de: "Burgherrin Mechthild", en: "Lady Mechthild of the castle" } },
+    { id: "kastellan", figur: "merchant", look: "waechter_m", p: [27, 23], name: { de: "Kastellan Gerold", en: "Gerold the castellan" } },
+    { id: "ritterin", figur: "townsfolk_f", look: "waechter_w", p: [41, 10], name: { de: "Ritterin Adelheid", en: "Adelheid the knight" } },
+    { id: "schatzsucher", figur: "townsfolk_m", look: "forscher_m", p: [7, 21], name: { de: "Schatzsucher Kuno", en: "Kuno the treasure hunter" } },
+    { id: "chronistin", figur: "mage", look: "gelehrte_w", p: [24, 10], name: { de: "Chronistin Irmgard", en: "Irmgard the chronicler" } },
+    { id: "hueter", figur: "king", look: "adlige_w", p: [42, 22], name: { de: "Burgherrin Mechthild", en: "Lady Mechthild of the castle" } },
+    { id: "torwaechterin", figur: "townsfolk_f", look: "waechter_w", p: [20, 17], name: { de: "Torwächterin Fenja", en: "Fenja the gatekeeper" } },
+    { id: "hofdame", figur: "townsfolk_f", look: "adlige_w", p: [31, 16], name: { de: "Hofdame Rosalind", en: "Rosalind, lady of the court" } },
+    { id: "schreiber", figur: "townsfolk_m", look: "gelehrte_m", p: [19, 25], name: { de: "Schreiber Tomas", en: "Tomas the scribe" } },
   ],
   graveyard: [
-    { id: "totengraeber", figur: "townsfolk_m", p: [14, 14], name: { de: "Totengräber Wendel", en: "Wendel the gravedigger" } },
-    { id: "steinmetzin", figur: "townsfolk_f", p: [16, 21], name: { de: "Steinmetzin Hedwig", en: "Hedwig the stonemason" } },
-    { id: "laternenfrau", figur: "alchemist", p: [25, 17], name: { de: "Laternenfrau Ottilie", en: "Ottilie of the lanterns" } },
-    { id: "faehrmann", figur: "merchant", p: [35, 20], name: { de: "Fährmann Kasimir", en: "Kasimir the ferryman" } },
-    { id: "hueter", figur: "king", p: [47, 27], name: { de: "Schwellenhüter Ansgar", en: "Ansgar, keeper of the threshold" } },
+    { id: "totengraeber", figur: "townsfolk_m", look: "bauer_m", p: [14, 14], name: { de: "Totengräber Wendel", en: "Wendel the gravedigger" } },
+    { id: "steinmetzin", figur: "townsfolk_f", look: "schmied_w", p: [16, 21], name: { de: "Steinmetzin Hedwig", en: "Hedwig the stonemason" } },
+    { id: "laternenfrau", figur: "alchemist", look: "laternentraeger_w", p: [25, 17], name: { de: "Laternenfrau Ottilie", en: "Ottilie of the lanterns" } },
+    { id: "faehrmann", figur: "merchant", look: "fischer_m", p: [35, 20], name: { de: "Fährmann Kasimir", en: "Kasimir the ferryman" } },
+    { id: "hueter", figur: "king", look: "waechter_m", p: [47, 27], name: { de: "Schwellenhüter Ansgar", en: "Ansgar, keeper of the threshold" } },
+    { id: "kerzenmacherin", figur: "alchemist", look: "laternentraeger_w", p: [25, 25], name: { de: "Kerzenmacherin Lioba", en: "Lioba the candle maker" } },
+    { id: "kuester", figur: "townsfolk_m", look: "gelehrte_m", p: [32, 12], name: { de: "Küster Emmerich", en: "Emmerich the sexton" } },
   ],
   waters: [
-    { id: "fischerin", figur: "townsfolk_f", p: [43, 4], name: { de: "Fischerin Marit", en: "Marit the fisher" } },
-    { id: "mueller", figur: "merchant", p: [19, 22], name: { de: "Müller Bendix", en: "Bendix the miller" } },
-    { id: "faehrfrau", figur: "alchemist", p: [27, 12], name: { de: "Fährfrau Lene", en: "Lene the ferrywoman" } },
-    { id: "angler", figur: "townsfolk_m", p: [8, 22], name: { de: "Angler Ole", en: "Ole the angler" } },
-    { id: "hueter", figur: "king", p: [38, 14], name: { de: "Seehüterin Wilma", en: "Wilma, keeper of the lake" } },
+    { id: "fischerin", figur: "townsfolk_f", look: "fischer_w", p: [43, 4], name: { de: "Fischerin Marit", en: "Marit the fisher" } },
+    { id: "mueller", figur: "merchant", look: "baecker_m", p: [19, 22], name: { de: "Müller Bendix", en: "Bendix the miller" } },
+    { id: "faehrfrau", figur: "alchemist", look: "haendler_w", p: [27, 12], name: { de: "Fährfrau Lene", en: "Lene the ferrywoman" } },
+    { id: "angler", figur: "townsfolk_m", look: "fischer_m", p: [8, 22], name: { de: "Angler Ole", en: "Ole the angler" } },
+    { id: "hueter", figur: "king", look: "adlige_w", p: [38, 14], name: { de: "Seehüterin Wilma", en: "Wilma, keeper of the lake" } },
+    { id: "baeckerin", figur: "townsfolk_f", look: "baecker_w", p: [27, 20], name: { de: "Bäckerin Wanda", en: "Wanda the baker" } },
+    { id: "faehrjunge", figur: "townsfolk_m", look: "fischer_m", p: [19, 14], name: { de: "Fährjunge Tjark", en: "Tjark the ferry boy" } },
   ],
   moor: [
-    { id: "schaeferin", figur: "townsfolk_f", p: [6, 17], name: { de: "Schäferin Imke", en: "Imke the shepherd" } },
-    { id: "steinkundiger", figur: "mage", p: [13, 12], name: { de: "Steinkundiger Alrik", en: "Alrik, reader of stones" } },
-    { id: "torfstecher", figur: "townsfolk_m", p: [30, 17], name: { de: "Torfstecher Hein", en: "Hein the peat cutter" } },
-    { id: "kraeuterfrau", figur: "alchemist", p: [41, 27], name: { de: "Moorhexe Gesche", en: "Gesche of the marsh" } },
-    { id: "hueter", figur: "king", p: [47, 17], name: { de: "Moorhüter Fokko", en: "Fokko, keeper of the moor" } },
+    { id: "schaeferin", figur: "townsfolk_f", look: "bauer_w", p: [6, 17], name: { de: "Schäferin Imke", en: "Imke the shepherd" } },
+    { id: "steinkundiger", figur: "mage", look: "gelehrte_m", p: [13, 12], name: { de: "Steinkundiger Alrik", en: "Alrik, reader of stones" } },
+    { id: "torfstecher", figur: "townsfolk_m", look: "bauer_m", p: [30, 17], name: { de: "Torfstecher Hein", en: "Hein the peat cutter" } },
+    { id: "kraeuterfrau", figur: "alchemist", look: "heiler_w", p: [41, 27], name: { de: "Moorhexe Gesche", en: "Gesche of the marsh" } },
+    { id: "hueter", figur: "king", look: "druide_m", p: [47, 17], name: { de: "Moorhüter Fokko", en: "Fokko, keeper of the moor" } },
+    { id: "kraeutersammler", figur: "townsfolk_m", look: "heiler_m", p: [22, 18], name: { de: "Kräutersammler Torben", en: "Torben the herb gatherer" } },
+    { id: "wanderin", figur: "townsfolk_f", look: "jaeger_w", p: [26, 25], name: { de: "Wanderin Svea", en: "Svea the wanderer" } },
   ],
   caves: [
-    { id: "steigerin", figur: "townsfolk_f", p: [4, 17], name: { de: "Steigerin Barbara", en: "Barbara the pit boss" } },
-    { id: "hauer", figur: "townsfolk_m", p: [13, 17], name: { de: "Hauer Jost", en: "Jost the miner" } },
-    { id: "hoehlenforscherin", figur: "alchemist", p: [29, 8], name: { de: "Höhlenforscherin Runa", en: "Runa the caver" } },
-    { id: "lampentraeger", figur: "merchant", p: [33, 31], name: { de: "Lampenträger Till", en: "Till the lamp bearer" } },
-    { id: "hueter", figur: "king", p: [47, 17], name: { de: "Berghüterin Skadi", en: "Skadi, keeper of the mountain" } },
+    { id: "steigerin", figur: "townsfolk_f", look: "forscher_w", p: [4, 17], name: { de: "Steigerin Barbara", en: "Barbara the pit boss" } },
+    { id: "hauer", figur: "townsfolk_m", look: "forscher_m", p: [13, 17], name: { de: "Hauer Jost", en: "Jost the miner" } },
+    { id: "hoehlenforscherin", figur: "alchemist", look: "forscher_w", p: [29, 8], name: { de: "Höhlenforscherin Runa", en: "Runa the caver" } },
+    { id: "lampentraeger", figur: "merchant", look: "laternentraeger_m", p: [33, 31], name: { de: "Lampenträger Till", en: "Till the lamp bearer" } },
+    { id: "hueter", figur: "king", look: "waechter_w", p: [47, 17], name: { de: "Berghüterin Skadi", en: "Skadi, keeper of the mountain" } },
+    { id: "haendlerin", figur: "merchant", look: "haendler_w", p: [28, 19], name: { de: "Händlerin Perle", en: "Perle the trader" } },
+    { id: "schmiedin", figur: "townsfolk_f", look: "schmied_w", p: [25, 31], name: { de: "Schmiedin Dora", en: "Dora the smith" } },
+  ],
+  mountains: [
+    { id: "sennerin", figur: "townsfolk_f", look: "bauer_w", p: [8, 6], name: { de: "Sennerin Vroni", en: "Vroni the herdswoman" } },
+    { id: "bergfuehrer", figur: "townsfolk_m", look: "forscher_m", p: [13, 18], name: { de: "Bergführer Kaspar", en: "Kaspar the mountain guide" } },
+    { id: "erzhaendler", figur: "merchant", look: "haendler_m", p: [21, 24], name: { de: "Erzhändler Ruprecht", en: "Ruprecht the ore trader" } },
+    { id: "einsiedler", figur: "mage", look: "druide_m", p: [34, 17], name: { de: "Einsiedler Anselm", en: "Anselm the hermit" } },
+    { id: "hueter", figur: "king", look: "waechter_w", p: [47, 17], name: { de: "Gipfelhüterin Alma", en: "Alma, keeper of the peaks" } },
+    { id: "gamsjaeger", figur: "townsfolk_m", look: "jaeger_m", p: [21, 16], name: { de: "Gamsjäger Lenz", en: "Lenz the chamois hunter" } },
+    { id: "huettenwirtin", figur: "townsfolk_f", look: "baecker_w", p: [29, 24], name: { de: "Hüttenwirtin Resi", en: "Resi the hut landlady" } },
   ],
 };
 
@@ -373,6 +474,7 @@ export const NACHBARN: Record<string, string[]> = {
   dark_forest: ["forest", "mythic_forest", "caves"],
   moor: ["forest", "waters"],
   caves: ["graveyard", "dark_forest"],
+  mountains: ["forest", "castle"],
 };
 
 /** Darf man den Weg am Kartenrand von `hier` nach `ziel` schon gehen? Hauptstadt und Dorf sind immer verbunden. */

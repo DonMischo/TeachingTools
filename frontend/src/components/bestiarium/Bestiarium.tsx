@@ -4,31 +4,52 @@
  * In jeder Region trifft man Wesen (Hilfe, Rätsel, Gespräch, später Duell), gewinnt ihre Karte und
  * holt durch Studieren ihre Seite zurück. Stand je Person im Browser, Fortschritt an die Sitzung.
  */
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { SimKopf } from "@/components/SimKopf";
 import { Sprite } from "@/components/challenge/pixel/Sprite";
 import { Sprite as LexiSprite } from "@/components/begleiterin/Sprite";
 import { useGemerkt, usePerson } from "@/hooks/useGemerkt";
 import { useStandMelden } from "@/hooks/useSimStand";
-import { GEGENSTAENDE, KARTEN, karteMit, REGIONEN, t, texteLaden, type Karte, type Sprache, type WesenText } from "@/lib/bestiarium/daten";
-import { abgeben, aufheben, begegnungsArt, begleiterRadius, begleiterWaehlen, leererStand, mitStufe, versteckt, zaehlen, type Art, type Stand } from "@/lib/bestiarium/stand";
+import { GEGENSTAENDE, KARTEN, karteMit, REGIONEN, t, texteLaden, type Karte, type Sprache, type Wert, type WesenText } from "@/lib/bestiarium/daten";
+import { abgeben, aufheben, begegnungBeimErscheinen, begleiterRadius, begleiterWaehlen, besucht, gesperrtBis, gewinnKarte, HINWEIS_PAUSE_MS, beuteKarte, schenkKarte, HAUS_PAUSE_MS, leererStand, STANDORT_PAUSE_MS, SUCH_PAUSE_MS, VERLIES_PAUSE_MS, mitStufe, tauschen, versteckt, zaehlen, type Art, type Stand } from "@/lib/bestiarium/stand";
+import Tausch from "./Tausch";
+import { BuchIcon } from "./BuchIcon";
+import { hausVon } from "@/lib/bestiarium/weltbau";
+import { fokusText, HUETER_RANG, kannDuell, kiFuerRang, schwacheDeckGroesse, TRAINER, trainerAuf, trainerBesiegt, trainerListe, wesenFokus, wesenRang } from "@/lib/bestiarium/gegner";
+import { aufstieg, kartenLimit, stufeNr, stufeVon, type StufeNr } from "@/lib/bestiarium/stufen";
+import { useGeteilteWelt } from "./geteilteWelt";
 import { ankunftAmStein, begehbar, gegenstandPlaetze, KARTEN_DER_REGIONEN, ORTE, ortName, regionVon, STADT, steinZiele, wegOffen, zufallAus, type Punkt } from "@/lib/bestiarium/welt";
-import { brauchtGeruecht, fundort, PFEILE, sichtbareWesen, spuersinn, STANDARD_SAAT, truhen as truhenAuf, weltFuer, wesenPlan, wittert } from "@/lib/bestiarium/weltbau";
+import { brauchtGeruecht, durchsuche, FEUER_GABE, fundort, PFEILE, rufe, sichtbareWesen, SCHRITT_MS, spuersinn, STANDARD_SAAT, stellen, BEWEGT_MAX, BEWEGT_RADIUS, STREIF_MS, streife, truhen as truhenAuf, WANDER_MS, weltFuer, wesenPlan, wittert, type Stelle } from "@/lib/bestiarium/weltbau";
+import { BIOTOP } from "@/lib/bestiarium/umland";
+import { gangIn, SCHWEREN, verlassen, verliesFuer, type Verlies } from "@/lib/bestiarium/verlies";
+import Aufstellung from "./Aufstellung";
+import VerliesFenster from "./VerliesFenster";
 import { useSimZugang } from "@/contexts/SimSitzungContext";
 import dynamic from "next/dynamic";
 import Welt, { type WeltObjekt } from "./Welt";
 import { avatarFuer, webglDa, type Detail } from "./drei/leicht";
+import AvatarWahl from "@/components/gebaeude/AvatarWahl";
+import { STANDARD_AVATAR, alsMensch, ladeAvatar, type Avatar } from "@/components/gebaeude/avatar";
 import Sammelbuch from "./Sammelbuch";
 import { Begegnung, Fenster } from "./Begegnung";
 import { KARTEN_CSS } from "./WesenKarte";
+import { KartenFeier } from "./KartenFeier";
+import { WeltKarte } from "./WeltKarte";
+import { aufdecken, mimikEntlarvt, sichten, SICHT } from "@/lib/bestiarium/weltkarte";
 import DuellBrett, { GegnerStaerke } from "./DuellBrett";
 import DeckWahl from "./DeckWahl";
-import { aktuellesDeck, gegnerDeck, startkarten } from "@/lib/bestiarium/deck";
+import { aktuellesDeck, aufstellung, aufstellungGueltig, duellGroesse, eigeneKarten, gegnerDeck, startkarten, studiertVon } from "@/lib/bestiarium/deck";
 import type { Stufe } from "@/lib/bestiarium/duell";
 import { WesenBild } from "./WesenBild";
 import { Vorlesen } from "./Vorlesen";
 import { klang, musik, stueckFuer } from "@/lib/bestiarium/klang";
-import { DINGE, duellBonus, duellLohn, fundstuecke, SELTENHEIT, type Laden } from "@/lib/bestiarium/gegenstaende";
+import { ARENA_MEISTER, arenaPreis, DINGE, duellBonus, duellLohn, fundstuecke, SELTENHEIT, verliesMaterial, wahlBonus, type ArenaRang, type Laden } from "@/lib/bestiarium/gegenstaende";
+import { Schmiede } from "./Schmiede";
+import { auslegen, EREIGNISSE, ereignisMit, fensterIstAuf, fensterUmschalten, gastDa, gastVermerken, istDunkel, istNacht, istSchlafraum, kerzenUmschalten, lockenGeht, schlafen, vampirKommt, vampirVermerken, type Ereignis } from "@/lib/bestiarium/ereignisse";
+import { KOEDER_REZEPTE } from "@/lib/bestiarium/gegenstaende";
+import { Speicher } from "./Speicher";
+import { FigurWahl, STANDARD_FIGUR } from "./FigurWahl";
+import { Arena } from "./Arena";
 import { DingBild, Haendler, Tasche, TruheBild } from "./Tasche";
 
 /** Die Mimik wohnt in Truhen, nicht an einem Standort der Karte */
@@ -38,11 +59,32 @@ const NIEMAND: never[] = [];
 // Die 3D-Bühne lädt three.js erst, wenn jemand sie wählt
 const Welt3D = dynamic(() => import("./Welt3D"), { ssr: false });
 
-type Reiter = "welt" | "buch" | "deck" | "tasche";
+function BuchSchalter({ ansicht, onWahl, de }: { ansicht: "sammlung" | "deck"; onWahl(a: "sammlung" | "deck"): void; de: boolean }) {
+  return (
+    <div className="mb-3 inline-flex rounded-xl border border-line p-1 bg-surface" role="tablist">
+      {([["sammlung", de ? "📖 Sammlung" : "📖 Collection"], ["deck", "🃏 Deck"]] as const).map(([a, l]) => (
+        <button key={a} type="button" role="tab" aria-selected={ansicht === a} onClick={() => onWahl(a)}
+          className={`px-3 py-1 rounded-lg text-sm ${ansicht === a ? "bg-accent text-accent-fg" : ""}`}>{l}</button>
+      ))}
+    </div>
+  );
+}
+
+type Reiter = "welt" | "buch" | "tausch";
+/** Tasche und Karte sind Fenster über der Welt: I oder B öffnet und schließt die Tasche, M die Karte, Esc schließt beides */
+type Popup = "karte" | "tasche";
 /** Darstellung der Welt: 3D im Bilderbuch-Stil oder die ruhige Kachelkarte (weniger Reize, alles auf einen Blick) */
 type Stil = "3d" | "kachel";
-type Kampf = { gegner: string; deck: string[]; legende?: string; stufe: Stufe; wesen?: Karte; hueter?: boolean; /** Truhe, in der die Mimik sitzt */ truhe?: string };
-type Gespraech = { wer: string; zeilen: string[]; karte?: Karte; hueter?: boolean; laden?: Laden; /** Mimik: Das Duell beginnt gleich */ truhe?: string };
+/** Wer einem gegenübersteht: Wesen, Hüter, Trainer, Mimik oder das Wesen im Innersten eines Verlieses */
+type Gegner = { gegner: string; legende?: string; stufe: Stufe; wesen?: Karte; hueter?: boolean; /** Truhe, in der die Mimik sitzt */ truhe?: string;
+  /** Stufe des Gegners (1 Lehrling … 5 Erzmeister) und sein Schwerpunkt */ rang?: StufeNr; fokus?: Wert; /** Kennung des Trainers (Meister in der Welt): "<ort>:<id>" */ trainer?: string;
+  /** Duell im Innersten dieses Verlieses: Dort verbrauchte Karten stehen nicht zur Wahl */ verlies?: Verlies;
+  /** Duell in der Arena: Rang und Eintritt (bei Remis zurück) */ arena?: { rang: ArenaRang; meister: string } };
+/** Ein Duell: Das Deck des Gegners steht fest, sobald man ihn fordert; die eigene Aufstellung wählt man danach (solange sie fehlt) */
+type Kampf = Gegner & { gegnerDeck: string[]; deck?: string[]; /** Karten des Gegners, die er studiert hat (Hüter alle, Trainer und Arena-Meister einen Teil) */ gegnerStudiert?: string[] };
+const KEINE_KARTEN: string[] = [];
+const STELLEN_ICON: Record<string, string> = { verlies: "🕳️", feuer: "🔥", stein: "💧", klopfen: "🌳" };
+type Gespraech = { wer: string; zeilen: string[]; karte?: Karte; hueter?: boolean; laden?: Laden; /** Mimik: Das Duell beginnt gleich */ truhe?: string; /** Trainer, den man herausfordern kann */ trainer?: string };
 
 /** Lässt sich die Begegnung schon spielen? (Duelle kommen mit dem Kartenspiel.) */
 export function spielbar(k: Karte, text?: WesenText): boolean {
@@ -57,7 +99,18 @@ export function spielbar(k: Karte, text?: WesenText): boolean {
   }
 }
 
-const npcBild = (figur: string) => `/challenge/pixel/npcs/${figur}_idle_1.png`;
+/**
+ * Kachel-Bild einer Person. Frauen und Männer mit eigenem Aussehen (`look`) haben ein passendes Bild; sonst das der Grundfigur.
+ * Die Grundfiguren des Detektiv-Modus sind fast alle Männer (der »König« trägt Zylinder und Schnurrbart).
+ */
+const FIGUR_NACH_LOOK: Record<string, string> = {
+  druide_w: "bes_hueterin", jaeger_w: "bes_jaegerin", heiler_w: "bes_heilerin", adlige_w: "bes_edle", waechter_w: "bes_waechterin", druide_m: "bes_druide",
+};
+/** Grundfiguren, die Männer zeigen: Eine Frau (look …_w) bekommt dafür nie eines dieser Bilder */
+const MAENNER = ["townsfolk_m", "merchant", "mage", "alchemist", "king"];
+export const kachelFigur = (figur: string, look?: string) =>
+  (look && FIGUR_NACH_LOOK[look]) || (look?.endsWith("_w") && MAENNER.includes(figur) ? "townsfolk_f" : figur);
+const npcBild = (figur: string, look?: string) => `/challenge/pixel/npcs/${kachelFigur(figur, look)}_idle_1.png`;
 
 /** Wie klug der Computer im Duell spielt: Legenden und Drei-Stern-Wesen schwer, zwei Sterne mittel. */
 const kiStufe = (k: Karte, art: Art): Stufe => (art === "legendary_duel" || k.sterne === 3 ? "schwer" : k.sterne === 2 ? "mittel" : "leicht");
@@ -67,24 +120,68 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const [stand, setStand] = useGemerkt<Stand>("hp_bestiarium", leererStand());
   const [sprache, setSprache] = useGemerkt<Sprache>("hp_bestiarium_sprache", "de");
   const [stil, setStil] = useGemerkt<Stil>("hp_bestiarium_stil", "3d");
+  const [figurId, setFigurId] = useGemerkt<string>("hp_bestiarium_figur2d", STANDARD_FIGUR);
   const [detail, setDetail] = useGemerkt<Detail>("hp_bestiarium_detail", 1);
   const [ton, setTon] = useGemerkt<boolean>("hp_bestiarium_ton", false);
   const [reiter, setReiter] = useState<Reiter>("welt");
+  /** Sammelbuch und Deck sind ein Reiter mit Schalter: alle Karten ansehen oder das Deck zusammenstellen */
+  const [studiere, setStudiere] = useState<string | null>(null);
+  const [buchAnsicht, setBuchAnsicht] = useState<"sammlung" | "deck">("sammlung");
+  const [popup, setPopup] = useState<Popup | null>(null);
+  /** ist ein anderes Fenster (Gespräch, Duell, Händler …) offen? Dann öffnen die Tasten kein Popup */
+  const fensterRef = useRef(false);
+  useEffect(() => {
+    const taste = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable)) return;
+      const k = e.key.toLowerCase();
+      if (k === "escape") {
+        if (document.querySelector(".be-wk-gross")) return;   // eine aufgeklappte Region der Karte schließt zuerst
+        setPopup(p => { if (p) e.preventDefault(); return null; });
+        return;
+      }
+      const ziel: Popup | null = k === "m" ? "karte" : k === "i" || k === "b" ? "tasche" : null;
+      if (!ziel || fensterRef.current) return;
+      e.preventDefault();
+      // dieselbe Taste schließt, die andere wechselt das Fenster
+      setPopup(p => (p === ziel ? null : ziel));
+    };
+    window.addEventListener("keydown", taste);
+    return () => window.removeEventListener("keydown", taste);
+  }, []);
+  // Spielfigur: dieselbe Wahl wie im TaskCrawler (gilt auf dem Gerät für alle Gebäude), hier nur als Mensch
+  const [avatar, setAvatar] = useState<Avatar>(STANDARD_AVATAR);
+  useEffect(() => { setAvatar(alsMensch(ladeAvatar())); }, []);
   const [texte, setTexte] = useState<Record<string, WesenText>>({});
   const [pos, setPos] = useState<Punkt | null>(null);
   const [begegnung, setBegegnung] = useState<{ karte: Karte; art: Art } | null>(null);
   const [gespraech, setGespraech] = useState<Gespraech | null>(null);
   const [neu, setNeu] = useState<string | null>(null);
+  /** frisch gewonnene Karte: Feier über dem ganzen Spiel */
+  // Feiern laufen nacheinander (zum Beispiel erst die Mimik, dann die Karte aus ihrem Deck): setFeier(f) reiht ein, setFeier(null) schließt die erste
+  const [feiern, setFeiern] = useState<{ karte: Karte; doppelt: boolean }[]>([]);
+  const feier = feiern[0] ?? null;
+  const setFeier = (f: { karte: Karte; doppelt: boolean } | null) => setFeiern(q => f ? [...q, f] : q.slice(1));
   const [meldung, setMeldung] = useState<string | null>(null);
   const [kampf, setKampf] = useState<Kampf | null>(null);
   const [reise, setReise] = useState(false);
   const [schleicht, setSchleicht] = useState(false);
   const [handel, setHandel] = useState<{ name: string; laden: Laden } | null>(null);
+  /** Ereignis der Hauptstadt (Bett, Lockplatz, Wasserspeier): Text und Knöpfe */
+  const [ereignis, setEreignis] = useState<{ titel: string; zeilen: string[]; aktionen: { label: string; tu(): void; haupt?: boolean }[] } | null>(null);
+  /** Versteck, das man gerade untersucht: was dabei herauskam und welches Wesen sich gezeigt hat */
+  const [stelle, setStelle] = useState<{ s: Stelle; text?: string; wesen?: Karte } | null>(null);
+  const [verliesOffen, setVerliesOffen] = useState<Verlies | null>(null);
   /** je Wesen: wie oft es in diesem Besuch schon geflohen ist */
   const [flucht, setFlucht] = useState<Record<string, number>>({});
   const { melden } = useStandMelden("bestiarium");
   // Die Landschaft hängt an der Saat: in einer Sitzung der Sitzungscode (alle teilen dieselbe Welt), sonst die feste Saat
   const zugang = useSimZugang();
+  const geteilt = useGeteilteWelt(zugang);
+  // Respawn-Zeiten laufen weiter, auch wenn nichts anderes passiert: alle 15 s neu rechnen
+  const [jetzt, setJetzt] = useState(() => Date.now());
+  useEffect(() => { const i = setInterval(() => setJetzt(Date.now()), SCHRITT_MS); return () => clearInterval(i); }, []);
   const welt = useMemo(() => weltFuer(zugang?.code ?? STANDARD_SAAT), [zugang?.code]);
   // Ort = Karte, auf der man steht (Region, Hauptstadt oder Innenraum); Region = Kapitel, zu dem der Ort gehört
   const ortId = stand.ort && ORTE[stand.ort] ? stand.ort : stand.region;
@@ -121,7 +218,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const wesen = useMemo(() => KARTEN.filter(k => k.region === region && k.id !== MIMIK), [region]);
   // Wo jedes Wesen zu Hause ist (Versteck im Umland, Platz im Kern oder ein Haus)
   const plan = useMemo(() => wesenPlan(welt, region, wesen), [welt, region, wesen]);
-  // Gegenstände liegen immer draußen; für Wesen im Haus zählt die Haustür als ihr Platz
+  // Gegenstände liegen dort, wo sie natürlich zu finden sind (Schmiede, Küche, Ufer …); für Wesen im Haus zählt die Haustür als ihr Platz
   const dinge = useMemo(() => {
     const k = welt.orte[region];
     if (!k || !KARTEN_DER_REGIONEN[region]) return [];
@@ -132,11 +229,176 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const truhen = useMemo(() => truhenAuf(welt, ortId), [welt, ortId]);
   // Fundstücke: wenige feste Stellen je Karte (auch in Häusern), seltene glänzen
   const funde = useMemo(() => fundstuecke(ortId, karte,
-    plan.standorte.filter(o => o.ort === ortId).map(o => o.p).concat(ortId === region ? dinge.map(d => d.p) : [], truhen.map(tr => tr.p)), leute.map(n => n.p)),
+    plan.standorte.filter(o => o.ort === ortId).map(o => o.p).concat(dinge.filter(d => (d.ort ?? region) === ortId).map(d => d.p), truhen.map(tr => tr.p)), leute.map(n => n.p)),
   [ortId, karte, plan, dinge, region, truhen, leute]);
   // Wer sich gerade zeigt: je Standort eines, draußen höchstens zwölf; seltenere erst nach einem Gerücht
-  const sicht = useMemo(() => sichtbareWesen(welt, region, wesen, stand, k => spielbar(k, texte[k.id]), flucht), [welt, region, wesen, stand, texte, flucht]);
-  const hier = useMemo(() => sicht.filter(w => w.ort === ortId), [sicht, ortId]);
+  // Gesperrt: selbst vor kurzem getroffen oder von jemandem in der Sitzung (Server-Zeit)
+  const gesperrt = useMemo(() => {
+    const s = new Set<string>();
+    for (const id of Object.keys(stand.begegnet ?? {})) if (gesperrtBis(stand, id) > jetzt) s.add(id);
+    for (const [id, bis] of geteilt.gesperrtBis) if (bis > jetzt) s.add(id);
+    return s;
+  }, [stand, geteilt.gesperrtBis, jetzt]);
+  // Standorte, an denen es gerade eine Begegnung gab, ruhen (STANDORT_PAUSE_MS)
+  const ruhend = useMemo(() => {
+    const s = new Set<number>();
+    for (const [key, zeit] of Object.entries(stand.standortPause ?? {})) {
+      const [r, nr] = key.split(":");
+      if (r === region && zeit + STANDORT_PAUSE_MS > jetzt) s.add(Number(nr));
+    }
+    return s;
+  }, [stand.standortPause, region, jetzt]);
+  const sicht = useMemo(() => sichtbareWesen(welt, region, wesen, stand, k => spielbar(k, texte[k.id]), flucht, gesperrt, Math.floor(jetzt / WANDER_MS), ruhend), [welt, region, wesen, stand, texte, flucht, gesperrt, jetzt, ruhend]);
+  const meine = stufeVon(stand);
+  // Verstecke dieser Karte: Man kann sie untersuchen (Wesen aufstöbern, Rituale, Verliese)
+  const stellenHier = useMemo(() => (ortId === region ? stellen(welt, region) : []), [welt, region, ortId]);
+  /** Das Deck des Gegners: Stufe, Schwerpunkt, höchstens ein paar Karten mehr als deins; schwache Wesen haben weniger als zwölf */
+  const gegnerDeckVon = (g: Gegner): string[] | null => {
+    const deck = verliesDeck(g) ?? aktuellesDeck(stand);
+    if (!deck) return null;
+    const schwach = g.wesen && !g.hueter && !g.trainer && !g.truhe && !g.verlies ? schwacheDeckGroesse(g.wesen) : undefined;
+    return gegnerDeck(region, g.wesen?.id ?? null, !!g.hueter, g.rang ?? 1, g.fokus, deck.length, schwach, meine.nr);
+  };
+  /** Im Verlies spielt man mit dem Deck, mit dem man hineingegangen ist: auch das Duell im Innersten (alle Karten sind dafür wieder da) */
+  const verliesDeck = (g: Gegner): string[] | undefined => (g.verlies ? gangIn(stand, g.verlies.key)?.deck : undefined);
+  /** Karten, die gegen diesen Gegner nicht zur Wahl stehen: im Verlies alle, die nicht im mitgebrachten Deck sind */
+  const verbrauchtBei = (g: Gegner) => { const d = verliesDeck(g); return d ? eigeneKarten(stand).filter(id => !d.includes(id)) : KEINE_KARTEN; };
+  /** Faires Duell: so viele Karten stellst du gegen dieses Deck auf */
+  const groesseGegen = (g: Gegner, gd: string[]) => duellGroesse((verliesDeck(g) ?? aktuellesDeck(stand))?.length ?? 0, gd.length, eigeneKarten(stand).length - verbrauchtBei(g).length);
+  /** Fordert einen Gegner: Sein Deck steht damit fest, danach wählt man die eigene Aufstellung */
+  const fordere = (g: Gegner) => {
+    const gd = gegnerDeckVon(g);
+    if (!gd) return;
+    // Im Verlies gibt es nichts zu wählen, wenn das ganze mitgebrachte Deck antritt: gleich ins Duell
+    const d = verliesDeck(g);
+    // Hüter haben alle ihre Karten studiert, Trainer und Arena-Meister einen Teil nach ihrer Stufe; wilde Wesen und Mimiken keine
+    const gegnerStudiert = g.hueter || g.trainer || g.arena ? studiertVon(gd, { hueter: !!g.hueter && !g.trainer, rang: g.rang, schluessel: g.trainer ?? g.arena?.meister ?? `hueter:${region}` }) : undefined;
+    setKampf({ ...g, gegnerDeck: gd, gegnerStudiert, deck: d && groesseGegen(g, gd) === d.length && aufstellungGueltig(stand, d, d.length) ? d : undefined });
+  };
+  const hueterGegner = (name: string): Gegner => ({ gegner: name, stufe: "schwer", hueter: true, rang: HUETER_RANG[region] ?? 3 });
+  const trainerGegner = (name: string, key: string): Gegner => ({ gegner: name, stufe: kiFuerRang(TRAINER[key].rang), rang: TRAINER[key].rang, fokus: TRAINER[key].fokus, trainer: key });
+  const wesenGegner = (k: Karte, art: Art): Gegner => ({ gegner: t(k.name, sprache) || k.id, wesen: k, legende: art === "legendary_duel" ? k.id : undefined, stufe: kiStufe(k, art), rang: wesenRang(k, art === "legendary_duel"), fokus: wesenFokus(k) });
+  /** Arena: Eintritt zahlen, dann gegen einen Meister des Rangs antreten */
+  const arenaKampf = (r: ArenaRang) => {
+    if (!aktuellesDeck(stand) || (stand.taler ?? 0) < r.eintritt) { setMeldung(de ? "Für die Arena brauchst du ein Deck und den Eintritt." : "The arena needs a deck and the entry fee."); return; }
+    const siege = stand.arenaSiege ?? 0;
+    const meister = t(ARENA_MEISTER[(siege * 3 + r.nr) % ARENA_MEISTER.length], sprache);
+    const fokus = (["phy", "mag", "int", "elu", "soc"] as const)[(siege + r.nr) % 5];
+    setStand(s => ({ ...s, taler: (s.taler ?? 0) - r.eintritt }));
+    setHandel(null);
+    fordere({ gegner: meister, stufe: kiFuerRang(r.nr as StufeNr), rang: r.nr as StufeNr, fokus, arena: { rang: r, meister } });
+  };
+  const verliesGegner = (v: Verlies): Gegner => ({ gegner: t(v.boss.name, sprache) || v.boss.id, wesen: v.boss, legende: v.legendaer ? v.boss.id : undefined, stufe: v.spass ? "leicht" : v.schwere === "normal" ? "mittel" : "schwer", rang: v.rang, fokus: v.haupt, verlies: v });
+  /** Alte Spielstände merkten Trainer ohne ihre Karte: in die heutige Schreibweise übersetzen */
+  useEffect(() => { if (stand.trainer?.some(x => !x.includes(":"))) setStand(s => ({ ...s, trainer: trainerListe(s.trainer) })); }, [stand.trainer, setStand]);
+  /** Merkt, dass der Standort dieses Wesens eine Begegnung hatte */
+  const standortRuht = (id: string) => {
+    const nr = sicht.find(w => w.karte.id === id)?.nr;
+    if (nr !== undefined) setStand(s => ({ ...s, standortPause: { ...s.standortPause, [`${region}:${nr}`]: Date.now() } }));
+  };
+  // Aufstieg und Kartenlimit: Meldungen nur für echten Fortschritt. Was schon gemeldet wurde, steht im Spielstand (gemeldet):
+  // So kommt nach dem Neuladen keine Meldung für etwas, das man längst hat (der Stand wird erst nach dem ersten Bild geladen).
+  const [aufgestiegen, setAufgestiegen] = useState<StufeNr | null>(null);
+  useEffect(() => {
+    const nr = stufeVon(stand).nr, limit = kartenLimit(stand), g = stand.gemeldet;
+    if (!g) { setStand(s => (s.gemeldet ? s : { ...s, gemeldet: { stufe: stufeVon(s).nr, limit: kartenLimit(s) } })); return; }   // alter Stand: still nachtragen
+    if (nr > g.stufe) setAufgestiegen(nr);
+    else if (limit > g.limit) setMeldung(de ? `🃏 Dein Kartenlimit steigt auf ${limit}. Stell dein Deck im Reiter »Deck« neu zusammen.` : `🃏 Your card limit rises to ${limit}. Rebuild your deck in the “Deck” tab.`);
+    if (nr !== g.stufe || limit !== g.limit) setStand(s => ({ ...s, gemeldet: { stufe: nr, limit } }));
+  }, [stand]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Fertige Tauschgeschäfte: Wer angeboten hat, holt seine Karte ab, sobald jemand angenommen hat
+  const abgeholt = useRef(new Set<number>());
+  useEffect(() => {
+    for (const a of geteilt.welt.tausch) {
+      if (!a.meins || a.status !== "getauscht" || abgeholt.current.has(a.id)) continue;
+      abgeholt.current.add(a.id);
+      geteilt.abholen(a.id).then(r => { if (r) { setStand(s => tauschen(s, r.gibt, r.erhaelt)); setMeldung(de ? "🔁 Dein Tausch ist angenommen worden!" : "🔁 Your trade was accepted!"); } else abgeholt.current.delete(a.id); });
+    }
+  }, [geteilt.welt.tausch]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Wesen streifen draußen in kleinen Schritten um ihren Standort (alle SCHRITT_MS), in Häusern bleiben sie, wo sie sind
+  // Wesen setzen kürzere Schritte: ein eigener Takt, damit nicht alles andere so oft neu rechnet
+  const [wTakt, setWTakt] = useState(() => Math.floor(Date.now() / STREIF_MS));
+  useEffect(() => { const i = setInterval(() => setWTakt(Math.floor(Date.now() / STREIF_MS)), STREIF_MS); return () => clearInterval(i); }, []);
+  // Wesen, mit denen man zu tun hat, bleiben stehen: im Gespräch oder Duell und in der Nähe der Spielfigur
+  const letzte = useRef(new Map<string, Punkt>());
+  const imGespraech = begegnung?.karte.id ?? kampf?.wesen?.id;
+  // Häuser: Wer eintritt, trifft die Bewohner, die gerade da sind, und niemand rückt nach, solange er drin ist. Nach dem Verlassen
+  // ist das Haus eine Weile leer (HAUS_PAUSE_MS).
+  const haus = useRef<{ key: string; ids: Set<string>; kuehl: boolean } | null>(null);
+  /** wo die Leute zuletzt standen (sie wandern): Wesen halten Abstand dazu */
+  const leuteLetzte = useRef(new Map<string, Punkt>());
+  const leuteMerk = useRef<{ takt: number; hier: unknown; leute: unknown; eingefroren: boolean; aus: Array<(typeof leute)[number]> } | null>(null);
+  const schrittMerk = useRef<{ takt: number; sicht: unknown; ort: string; gespraech: string | undefined; leute: unknown; stellen: unknown; aus: typeof sicht } | null>(null);
+  const hier = useMemo(() => {
+    const hierW = sicht.filter(w => w.ort === ortId);
+    if (karte?.innen) {
+      const key = hausVon(ortId);
+      if (haus.current?.key !== key) {
+        const kuehl = Date.now() < (stand.haeuser?.[key] ?? 0) + HAUS_PAUSE_MS;
+        haus.current = { key, kuehl, ids: kuehl ? new Set() : new Set(sicht.filter(w => hausVon(w.ort) === key).map(w => w.karte.id)) };
+      }
+      const erlaubt = haus.current.ids;
+      return hierW.filter(w => erlaubt.has(w.karte.id));
+    }
+    if (!karte || ortId !== region) return hierW;
+    // Ein Schritt je Takt: Wer nur die Spielfigur bewegt, ändert nichts an den Wesen (sonst gingen sie bei jedem Schritt der Spielerin weiter)
+    const vor = schrittMerk.current;
+    if (vor && vor.takt === wTakt && vor.sicht === sicht && vor.ort === ortId && vor.gespraech === imGespraech && vor.leute === leute && vor.stellen === stellenHier) return vor.aus;
+    const bisher = letzte.current;
+    // Nur wer im Gespräch oder Duell ist, steht still; alle anderen streifen weiter (auch nahe der Spielfigur) und räumen ihr das Feld
+    // Es bewegen sich nur die nächsten paar im sichtbaren Ausschnitt; der Rest steht (das spart Arbeit und lässt die Welt ruhiger wirken)
+    const abstandZu = (p: Punkt) => (pos ? Math.max(Math.abs(p[0] - pos[0]), Math.abs(p[1] - pos[1])) : 0);
+    const aktiv = new Set(hierW.map(w => ({ id: w.karte.id, d: abstandZu(bisher.get(w.karte.id) ?? w.p) })).filter(x => x.d <= BEWEGT_RADIUS)
+      .sort((a, b) => a.d - b.d || a.id.localeCompare(b.id)).slice(0, BEWEGT_MAX).map(x => x.id));
+    const still = (id: string) => id === imGespraech || !aktiv.has(id);
+    // alle zusammen setzen: nie zwei Wesen aufeinander, auch nicht auf Leuten
+    const neu = streife(karte, hierW.map(w => ({ id: w.karte.id, p: bisher.get(w.karte.id) ?? w.p, heim: w.p, still: still(w.karte.id) })), wTakt, [...leute.map(n => n.p), ...leuteLetzte.current.values(), ...stellenHier.map(x => x.marke)], pos);
+    const aus = hierW.map(w => ({ ...w, p: neu.get(w.karte.id) ?? w.p }));
+    letzte.current = new Map(aus.map(w => [w.karte.id, w.p] as [string, Punkt]));
+    schrittMerk.current = { takt: wTakt, sicht, ort: ortId, gespraech: imGespraech, leute, stellen: stellenHier, aus };
+    return aus;
+  }, [sicht, ortId, region, karte, wTakt, leute, pos, imGespraech, stellenHier]);
+  // Leute streifen draußen in kleinen Schritten um ihren Platz (wie die Wesen); in Häusern bleiben sie stehen. Sie halten Abstand zu
+  // Wesen, Türen, Ausgängen und der Spielfigur, und sie stehen still, solange man mit jemandem spricht, handelt oder kämpft und wenn
+  // man ihnen nahe ist.
+  const leuteHier = useMemo(() => {
+    if (!karte || karte.innen) return leute;
+    const bisher = leuteLetzte.current;
+    const eingefroren = !!(gespraech || handel || begegnung || kampf);
+    const gesperrt: Punkt[] = [...(karte.tueren ?? []).map(t => t.p), ...(karte.ausgaenge ?? []).map(a => a.p), karte.start, ...(karte.stein ? [karte.stein] : [])];
+    const belegt: Punkt[] = hier.map(w => w.p);
+    // Ein Schritt je Takt (wie bei den Wesen): Wer nur die Spielfigur bewegt, lässt die Leute nicht weitergehen
+    const vor = leuteMerk.current;
+    if (vor && vor.takt === wTakt && vor.hier === hier && vor.leute === leute && vor.eingefroren === eingefroren) return vor.aus;
+    const abstandZu = (p: Punkt) => (pos ? Math.max(Math.abs(p[0] - pos[0]), Math.abs(p[1] - pos[1])) : 0);
+    const stehend = new Set(leute.filter(n => { const p0 = bisher.get(n.id) ?? n.p; return eingefroren || abstandZu(p0) <= 3 || abstandZu(p0) > BEWEGT_RADIUS; }).map(n => n.id));
+    // höchstens BEWEGT_MAX Leute gehen zugleich: die nächsten
+    const gehende = leute.filter(n => !stehend.has(n.id)).sort((a, b) => abstandZu(bisher.get(a.id) ?? a.p) - abstandZu(bisher.get(b.id) ?? b.p) || a.id.localeCompare(b.id)).slice(0, BEWEGT_MAX).map(n => n.id);
+    const neu = streife(karte, leute.map(n => ({ id: n.id, p: bisher.get(n.id) ?? n.p, heim: n.p, still: !gehende.includes(n.id) })), wTakt,
+      [...gesperrt, ...belegt], pos, 2);
+    const aus = leute.map(n => ({ ...n, p: neu.get(n.id) ?? n.p }));
+    leuteLetzte.current = new Map(aus.map(n => [n.id, n.p] as [string, Punkt]));
+    leuteMerk.current = { takt: wTakt, hier, leute, eingefroren, aus };
+    return aus;
+  }, [karte, leute, hier, wTakt, pos, gespraech, handel, begegnung, kampf]);
+  // Haus verlassen: Zeit merken. Außerhalb eines Hauses gilt kein Bewohner-Stand mehr.
+  const vorher = useRef(ortId);
+  useEffect(() => {
+    const alt = vorher.current;
+    vorher.current = ortId;
+    if (ORTE[alt]?.innen && hausVon(alt) !== hausVon(ortId)) setStand(s => ({ ...s, haeuser: { ...s.haeuser, [hausVon(alt)]: Date.now() } }));
+    if (!ORTE[ortId]?.innen) haus.current = null;
+    else if (haus.current?.kuehl && alt !== ortId && hausVon(alt) !== hausVon(ortId)) setMeldung(de ? "🏠 Die Bewohner sind gerade unterwegs. Komm später wieder." : "🏠 The residents are out right now. Come back later.");
+  }, [ortId]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Weltkarte: Blöcke rund um die Figur aufdecken und gesehene Wesen merken (nicht die scheuen, die sich nur als Rascheln zeigen)
+  useEffect(() => {
+    if (!pos || !karte || karte.innen) return;
+    setStand(s => {
+      let n = aufdecken(s, welt, ortId, pos);
+      for (const w of hier) if (!versteckt(w.karte) && Math.hypot(w.p[0] - pos[0], w.p[1] - pos[1]) <= SICHT - 1) n = sichten(n, w.karte.id, ortId, w.p);
+      return n;
+    });
+  }, [pos, ortId, welt, karte, hier, setStand]);
   useEffect(() => { setFlucht({}); }, [ortId]);
   // Scheue Wesen fliehen, wenn man auf sie zuläuft, ohne zu schleichen (drei Felder Abstand)
   useEffect(() => {
@@ -159,7 +421,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
           : <span className="be-schweben"><WesenBild karte={k} groesse={k.sprite ? 64 : 44} spiegeln={p[0] > (pos?.[0] ?? 0)} /></span>,
       });
     }
-    for (const d of ortId === region ? dinge : []) {
+    for (const d of dinge.filter(x => (x.ort ?? region) === ortId)) {
       if (stand.aufgehoben.includes(d.schluessel)) continue;
       const g = GEGENSTAENDE[d.gegenstand];
       os.push({ id: `d:${d.schluessel}`, p: d.p, art: "ding", label: t(g?.name, sprache), render: () => <span className="text-xl drop-shadow" aria-hidden>{g?.icon}</span> });
@@ -176,9 +438,32 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       os.push({ id: `k:${tr.schluessel}`, p: tr.p, art: "person", label: entlarvt ? (de ? "Mimik" : "Mimic") : de ? "Truhe" : "Chest", figur3d: entlarvt ? "mimik" : "truhe",
         render: () => <TruheBild mimik={entlarvt} /> });
     }
+    // Verstecke: Man kann sie untersuchen; eine Marke daneben zeigt, was es dort zu tun gibt
+    for (const st of stellenHier) {
+      const ruht = (stand.gesucht?.[`${region}:${st.nr}`]?.zeit ?? 0) + SUCH_PAUSE_MS > jetzt;
+      os.push({ id: `v:${st.nr}`, p: st.marke, art: "person", label: `${BIOTOP[st.art].name[sprache]} · ${de ? "untersuchen" : "examine"}`,
+        render: nah => <span aria-hidden style={{ fontSize: 18, opacity: nah ? 1 : ruht && !st.tat ? 0.3 : 0.7, filter: "drop-shadow(0 1px 1px rgba(0,0,0,.6))" }}>{(st.tat && STELLEN_ICON[st.tat]) || "🔍"}</span> });
+    }
     // Teleportstein (gemalt in der Karte): leuchtet, sobald er berührt wurde
     if (karte.stein) os.push({ id: "r:stein", p: karte.stein, art: "person", label: de ? "Teleportstein" : "Teleport stone",
-      render: () => <span className={`be-stein ${inStadt || stand.steine?.includes(region) ? "be-stein-an" : ""}`} aria-hidden /> });
+      render: () => (
+        <span className={`be-nexus ${inStadt || stand.steine?.includes(region) ? "be-nexus-an" : "be-nexus-aus"}`} aria-hidden>
+          <i /><i /><i />
+          {[-12, 9, -4, 13].map((dx, k) => <b key={k} style={{ ["--dx" as string]: `${dx}px`, animationDelay: `${k * 0.65}s` }} />)}
+        </span>) });
+    // Hauptstadt: Lockplätze, der Wasserspeier und Betten zum Schlafen (Ereignisse, ereignisse.ts)
+    for (const e of EREIGNISSE) {
+      if (e.ort !== ortId || !e.p || (e.art !== "koeder" && e.art !== "nachtgast")) continue;
+      const wach = e.art === "nachtgast" && gastDa(stand, e);
+      const icon = e.art === "nachtgast" ? (wach ? "👹" : "🗿") : e.nurNachts ? "🌙" : "🪤";
+      os.push({ id: `e:${e.id}`, p: e.p, art: "person", label: t(e.name, sprache),
+        render: nah => <span aria-hidden style={{ fontSize: 17, opacity: nah ? 1 : 0.75, filter: wach ? "drop-shadow(0 0 6px #f59e0b)" : "drop-shadow(0 1px 1px rgba(0,0,0,.6))" }}>{icon}</span> });
+    }
+    if (karte.innen && istSchlafraum(ortId)) {
+      (karte.objekte as { art: string; x: number; y: number }[]).forEach((o, i) => {
+        if (o.art === "bett") os.push({ id: `b:${i}`, p: [o.x, o.y + 2], art: "person", label: de ? "Bett" : "Bed", render: nah => <span aria-hidden style={{ fontSize: 17, opacity: nah ? 1 : 0.6 }}>🛏️</span> });
+      });
+    }
     // Türen und Wege zum Kartenrand: wer darauf tritt, geht hindurch
     for (const tu of karte.tueren ?? []) {
       const hinaus = !!karte.innen && !tu.treppe;
@@ -192,16 +477,87 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       os.push({ id: `a:${a.ziel}`, p: a.p, art: "ding", durchgang: true, label: `${offen ? "" : "🔒 "}${zielName}`,
         render: () => <span className={`be-ausgang ${offen ? "" : "be-zu"}`} title={zielName} aria-hidden>{offen ? pfeil : "🔒"}</span> });
     }
-    for (const n of leute) {
+    for (const n of leuteHier) {
       const istLexi = n.id === "lexi" && n.figur === "mage";
-      os.push({ id: `p:${n.id}`, p: n.p, art: "person", label: n.name[sprache], figur3d: istLexi ? "lexi" : avatarFuer(n.figur),
-        render: () => istLexi ? <LexiSprite animation="idle" groesse={56} /> : <Sprite src={npcBild(n.figur)} frame={{ x: 0, y: 0, w: 32, h: 32 }} scale={1.5} /> });
+      os.push({ id: `p:${n.id}`, p: n.p, art: "person", label: n.name[sprache], figur3d: istLexi ? "lexi" : avatarFuer(n.figur, n.look),
+        render: () => istLexi ? <LexiSprite animation="idle" groesse={40} /> : <Sprite src={npcBild(n.figur, n.look)} frame={{ x: 0, y: 0, w: 32, h: 32 }} scale={1.5} /> });
     }
     return os;
-  }, [hier, dinge, funde, truhen, leute, stand, pos, de, sprache, region, ortId, karte, inStadt, schleicht]);
+  }, [hier, dinge, funde, truhen, leuteHier, stand, pos, de, sprache, region, ortId, karte, inStadt, schleicht, stellenHier, jetzt]);
 
+  /** Ein Wesen aus einem Ereignis tritt auf: wie jede Begegnung (Gespräch, Duell, Karte) */
+  const zeigeStadtWesen = (wesenId: string) => {
+    const k = karteMit(wesenId);
+    if (!k) return;
+    // Die Texte des Wesens gehören zu seiner Heimatregion, nicht zur Hauptstadt: erst laden, dann auftreten lassen
+    void texteLaden(k.region).then(x => { setTexte(alt => ({ ...alt, ...x })); setBegegnung({ karte: k, art: begegnungBeimErscheinen(k, stand, welt.saat) }); });
+  };
+  const ereignisFenster = (titel: string, zeilen: string[], aktionen: { label: string; tu(): void; haupt?: boolean }[]) => setEreignis({ titel, zeilen, aktionen });
+  const ereignisZu = () => setEreignis(null);
+  const NICHT_JETZT: Record<string, { de: string; en: string }> = {
+    tag: { de: "Hier tut sich tagsüber nichts. Wer schläft, bis es dunkel wird, kann es nachts versuchen (in einem Bett).", en: "Nothing happens here by day. Sleep in a bed until dark and try again at night." },
+    koeder: { de: "Dir fehlt der passende Köder. Der Fallensteller Rufus in der Hauptstadt macht sie aus Fundstücken und Gaben.", en: "You lack the right lure. Rufus the trapper in the capital makes them from finds and gifts." },
+    pause: { de: "Hier war gerade erst jemand. Warte eine Weile.", en: "Someone was just here. Wait a while." },
+    "nacht-schon": { de: "In dieser Nacht war hier schon jemand. Schlaf bis zum Morgen und warte auf die nächste Nacht.", en: "Someone already came tonight. Sleep until morning and wait for the next night." },
+  };
+  /** Lockplatz, Wasserspeier */
+  const ereignisAnsprechen = (e: Ereignis) => {
+    const name = t(e.name, sprache);
+    if (e.art === "nachtgast") {
+      if (!istNacht(stand)) { ereignisFenster(name, [t(e.beschreibung, sprache)], [{ label: de ? "Weitergehen" : "Move on", tu: ereignisZu }]); return; }
+      if (!gastDa(stand, e)) { ereignisFenster(name, [de ? "Der Wasserspeier hat sich für diese Nacht wieder zu Stein gelegt." : "The gargoyle has turned back to stone for tonight."], [{ label: de ? "Weitergehen" : "Move on", tu: ereignisZu }]); return; }
+      ereignisFenster(name, [t(e.ausgelegt, sprache)], [{ label: de ? "Ansprechen" : "Speak to it", haupt: true, tu: () => { setStand(s => gastVermerken(s, e.id)); ereignisZu(); zeigeStadtWesen(e.wesen); } }, { label: de ? "Lieber nicht" : "Better not", tu: ereignisZu }]);
+      return;
+    }
+    const geht = lockenGeht(stand, e);
+    const koeder = e.koeder ? DINGE[e.koeder] : undefined;
+    if (!geht.ok) {
+      ereignisFenster(name, [t(e.beschreibung, sprache), t(NICHT_JETZT[geht.grund], sprache), ...(koeder && geht.grund === "koeder" ? [de ? `Gebraucht: ${koeder.icon} ${t(koeder.name, "de")}` : `Needed: ${koeder.icon} ${t(koeder.name, "en")}`] : [])], [{ label: de ? "Weitergehen" : "Move on", tu: ereignisZu }]);
+      return;
+    }
+    ereignisFenster(name, [t(e.beschreibung, sprache), de ? `Du hast ${koeder?.icon} ${t(koeder?.name, "de")}. Auslegen?` : `You have ${koeder?.icon} ${t(koeder?.name, "en")}. Lay it out?`], [
+      { label: de ? "Köder auslegen" : "Lay out the lure", haupt: true, tu: () => {
+        setStand(s => auslegen(s, e));
+        ereignisFenster(name, [t(e.ausgelegt, sprache)], [{ label: de ? "Hinsehen" : "Look", haupt: true, tu: () => { ereignisZu(); zeigeStadtWesen(e.wesen); } }]);
+      } },
+      { label: de ? "Lieber nicht" : "Better not", tu: ereignisZu },
+    ]);
+  };
+  /** Bett: schlafen, Kerzen löschen, Fenster öffnen. Wer nachts im Dunkeln bei offenem Fenster schläft, bekommt Besuch. */
+  const bettMenue = () => {
+    const nacht = istNacht(stand), dunkel = istDunkel(stand, ortId), offen = fensterIstAuf(stand, ortId);
+    const zeilen = [
+      nacht ? (de ? "Es ist Nacht. Draußen schlafen die Gassen." : "It is night. The lanes outside are asleep.") : (de ? "Es ist hell. Wer sich hinlegt, schläft bis zur Nacht." : "It is light. If you lie down you sleep until night."),
+      de ? `Kerzen: ${dunkel ? "gelöscht" : "brennen"} · Fenster: ${offen ? "einen Spalt offen" : "zu"}` : `Candles: ${dunkel ? "out" : "burning"} · Window: ${offen ? "ajar" : "closed"}`,
+    ];
+    const neu = () => bettRef.current();   // mit dem Stand von dann, nicht von jetzt
+    ereignisFenster(de ? "Bett" : "Bed", zeilen, [
+      { label: nacht ? (de ? "☀️ Bis zum Morgen schlafen" : "☀️ Sleep until morning") : (de ? "🌙 Bis zur Nacht schlafen" : "🌙 Sleep until night"), haupt: true, tu: () => {
+        // In der Nacht schlafen: Kommt der Vampir? Kerzen aus, Fenster auf, einmal je Nacht
+        if (vampirKommt(stand, ortId)) {
+          setStand(vampirVermerken);
+          const v = EREIGNISSE.find(x => x.id === "vampir")!;
+          ereignisFenster(de ? "Besuch in der Nacht" : "A visit in the night", [t(v.ausgelegt, sprache), de ? "Er bleibt am Fenster stehen und wartet. Ohne Einladung tritt er nicht ein." : "He stands at the window and waits. Without an invitation he will not enter."], [
+            { label: de ? "Einladen" : "Invite him in", haupt: true, tu: () => { ereignisZu(); zeigeStadtWesen(v.wesen); setStand(schlafen); } },
+            { label: de ? "Fenster schließen und schlafen" : "Close the window and sleep", tu: () => { setStand(s => fensterUmschalten(schlafen(s), ortId)); ereignisZu(); setMeldung(de ? "Du schließt das Fenster. Draußen verfliegt etwas wie Nebel. Dann kommt der Morgen." : "You close the window. Something outside drifts away like mist. Then morning comes."); } },
+          ]);
+          return;
+        }
+        setStand(schlafen);
+        ereignisZu();
+        setMeldung(nacht ? (de ? "☀️ Es ist Morgen." : "☀️ It is morning.") : (de ? "🌙 Du schläfst, bis es dunkel ist. Jetzt ist Nacht." : "🌙 You sleep until it is dark. It is night now."));
+      } },
+      { label: dunkel ? (de ? "🕯️ Kerzen anzünden" : "🕯️ Light the candles") : (de ? "🕯️ Kerzen löschen" : "🕯️ Snuff the candles"), tu: () => { setStand(s => kerzenUmschalten(s, ortId)); setEreignis(null); window.setTimeout(neu, 0); } },
+      { label: offen ? (de ? "🪟 Fenster schließen" : "🪟 Close the window") : (de ? "🪟 Fenster öffnen" : "🪟 Open the window"), tu: () => { setStand(s => fensterUmschalten(s, ortId)); setEreignis(null); window.setTimeout(neu, 0); } },
+      { label: de ? "Aufstehen" : "Get up", tu: ereignisZu },
+    ]);
+  };
+  const bettRef = useRef<() => void>(() => undefined);
+  bettRef.current = bettMenue;
   const ansprechen = (id: string) => {
     const [art, rest] = [id.slice(0, 1), id.slice(2)];
+    if (art === "e") { const e = ereignisMit(rest); if (e) ereignisAnsprechen(e); return; }
+    if (art === "b") { bettMenue(); return; }
     if (art === "r") {
       if (!inStadt && !stand.steine?.includes(region)) {
         setStand(s => ({ ...s, steine: [...new Set([...(s.steine ?? []), region])] }));
@@ -215,6 +571,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       const tr = truhen.find(x => x.schluessel === rest);
       if (!tr || stand.truhen?.includes(tr.schluessel)) return;
       if (tr.mimik) {
+        setStand(s => mimikEntlarvt(s, tr.schluessel));
         const deck = aktuellesDeck(stand);
         setGespraech({ wer: de ? "Mimik" : "Mimic", truhe: deck ? tr.schluessel : undefined, zeilen: [
           de ? "Der Deckel klappt auf: Zähne, eine Zunge, zwei Augen! In dieser Truhe sitzt eine Mimik." : "The lid flips open: teeth, a tongue, two eyes! A mimic lives in this chest.",
@@ -231,34 +588,61 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       setMeldung(`${de ? "Truhe geöffnet" : "Chest opened"}: 🪙 +${tr.taler}${fund ? ` · ${DINGE[fund]?.icon} ${t(DINGE[fund]?.name, sprache)}` : ""}`);
       return;
     }
+    if (art === "v") {
+      const st = stellenHier.find(x => x.nr === Number(rest));
+      if (st) setStelle({ s: st });
+      return;
+    }
     if (art === "w") {
       const k = wesen.find(x => x.id === rest);
-      if (k) setBegegnung({ karte: k, art: begegnungsArt(k) });
+      // Ein Wesen, das gerade besiegt wurde (oder gesperrt ist), lässt sich nicht noch einmal ansprechen: keine doppelte Belohnung.
+      // Welche Begegnung es ist, steht seit seinem Erscheinen fest: Ablehnen und neu ansprechen würfelt nicht neu.
+      if (k && !gesperrt.has(k.id)) setBegegnung({ karte: k, art: begegnungBeimErscheinen(k, stand, welt.saat) });
     } else if (art === "p") {
       const n = leute.find(x => x.id === rest);
       if (!n) return;
       if (n.laden && !n.satz) { setHandel({ name: n.name[sprache], laden: n.laden }); return; }
-      if (n.satz) { setGespraech({ wer: n.name[sprache], zeilen: [n.satz[sprache]], laden: n.laden }); return; }
+      const trainerId = trainerAuf(ortId, n.id);
+      if (n.satz) { setGespraech({ wer: n.name[sprache], zeilen: [n.satz[sprache], ...(trainerId ? [t(TRAINER[trainerId].spruch, sprache)] : [])], laden: n.laden, trainer: trainerId }); return; }
       if (n.id === "lexi") { setGespraech(lexi(n.name[sprache])); return; }
       if (n.id === "hueter") {
         const deck = aktuellesDeck(stand);
         if (stand.hueter?.includes(region)) { setGespraech({ wer: n.name[sprache], zeilen: [de ? "Du hast mich schon besiegt. Die Wege am Rand der Karte führen dich in die Nachbarregionen." : "You have beaten me already. The paths at the edge of the map lead to the neighbouring regions."] }); return; }
         if (!deck) { setGespraech({ wer: n.name[sprache], zeilen: [de ? "Komm wieder, wenn du ein Deck aus 12 Karten hast." : "Come back when you have a 12-card deck."] }); return; }
+        // (der Hüter hat eine Stufe, die mit den Kapiteln wächst: HUETER_RANG)
         const kapitel = t(REGIONEN[region]?.name, sprache);
-        setGespraech({ wer: n.name[sprache], zeilen: [de ? `Ich hüte das Kapitel »${kapitel}«. Schlag mich im Duell mit den stärksten Karten dieser Gegend, dann öffnen sich die Wege in die Nachbarregionen.` : `I keep the chapter “${kapitel}”. Beat the strongest cards of this land in a duel and the roads to the neighbouring regions open.`], hueter: true });
+        const bisStufe = aufstieg(stand);
+        setGespraech({ wer: n.name[sprache], zeilen: [de ? `Ich hüte das Kapitel »${kapitel}«. Schlag mich im Duell mit den stärksten Karten dieser Gegend, dann öffnen sich die Wege in die Nachbarregionen.` : `I keep the chapter “${kapitel}”. Beat the strongest cards of this land in a duel and the roads to the neighbouring regions open.`,
+          ...(bisStufe.naechste ? [bisStufe.fehlt <= 1
+            ? (de ? `🎖️ Besiegst du mich, steigst du zum ${t(bisStufe.naechste.name, "de")} auf.` : `🎖️ Beat me and you rise to ${t(bisStufe.naechste.name, "en")}.`)
+            : (de ? `🎖️ Noch ${bisStufe.fehlt} Hüter bis zur nächsten Stufe. Mehr Karten bekommst du, indem du Trainer in diesen Gebieten besiegst.` : `🎖️ ${bisStufe.fehlt} more keepers to the next level. You get more cards by beating trainers in these regions.`)] : [])], hueter: true });
         return;
       }
       // Gerücht: Seltenere Wesen zeigen sich erst, wenn jemand von ihnen erzählt hat. Sonst ein Tipp zu einem, das gerade unterwegs ist.
+      // Hinweise gibt es nicht ununterbrochen: Wer gerade einen gegeben hat, hat erst nach einer Weile wieder etwas zu erzählen
+      const hinweisKey = `${ortId}:${n.id}`;
+      const uebrig = (stand.hinweisZeit?.[hinweisKey] ?? 0) + HINWEIS_PAUSE_MS - Date.now();
+      if (uebrig > 0) {
+        const min = Math.max(1, Math.ceil(uebrig / 60000));
+        setGespraech({ wer: n.name[sprache], zeilen: [de ? `Ich habe dir schon alles erzählt, was ich weiß. Komm in etwa ${min} Minute${min === 1 ? "" : "n"} wieder, dann habe ich vielleicht Neues gehört.` : `I have told you everything I know. Come back in about ${min} minute${min === 1 ? "" : "s"}; maybe I will have heard something new.`, ...(trainerId ? [t(TRAINER[trainerId].spruch, sprache)] : [])], trainer: trainerId });
+        return;
+      }
       const neu = (k: Karte) => !stand.karten[k.id] && spielbar(k, texte[k.id]);
       const verborgen = wesen.filter(k => brauchtGeruecht(k) && neu(k));
       const kandidaten = verborgen.length ? verborgen : sicht.map(w => w.karte).filter(neu);
       const rnd = zufallAus(`${n.id}:${Object.keys(stand.karten).length}`);
       const k = kandidaten[Math.floor(rnd() * kandidaten.length)];
-      if (!k) { setGespraech({ wer: n.name[sprache], zeilen: [de ? "Ich habe gerade nichts Neues gehört." : "I haven't heard anything new."] }); return; }
-      setStand(s => mitStufe(s, k.id, "geruecht"));
+      if (!k) { setGespraech({ wer: n.name[sprache], zeilen: [de ? "Ich habe gerade nichts Neues gehört." : "I haven't heard anything new.", ...(trainerId ? [t(TRAINER[trainerId].spruch, sprache)] : [])], trainer: trainerId }); return; }
+      setStand(s => ({ ...mitStufe(s, k.id, "geruecht"), hinweisZeit: { ...s.hinweisZeit, [hinweisKey]: Date.now() } }));
       melden.erkundet(`Gerücht gehört: ${t(k.name, "de")}`, "geruechte");
       const wo = fundort(welt, region, wesen, k, sprache, g => t(REGIONEN[region]?.gebiete[g], sprache));
-      setGespraech({ wer: n.name[sprache], zeilen: [t(texte[k.id]?.spur, sprache), `📍 ${de ? "Zuletzt gesehen" : "Last seen"}: ${wo}`], karte: k });
+      // Nennt das Gerücht ein Versteck, zeigt sich das Wesen erst, wenn man die Stelle untersucht; sonst steht es an seinem Platz
+      const heim = plan.heim.get(k.id);
+      const anStelle = heim?.ort === region && !!heim.art;
+      // Duell-Wesen verraten im Gerücht ihren Schwerpunkt: So lässt sich das Deck schon vorher abstimmen
+      setGespraech({ wer: n.name[sprache], zeilen: [t(texte[k.id]?.spur, sprache), `📍 ${de ? "Zuletzt gesehen" : "Last seen"}: ${wo}`,
+        anStelle ? (de ? "🔍 Geh hin und untersuche die Stelle, dann zeigt es sich. Es bleibt dort, bis du seine Karte hast." : "🔍 Go there and examine the spot, then it will show itself. It stays until you have its card.")
+          : (de ? "📌 Es bleibt dort, bis du seine Karte hast." : "📌 It stays there until you have its card."), ...(kannDuell(k) ? [`🎯 ${fokusText(wesenFokus(k), sprache)}`] : []), ...(trainerId ? [t(TRAINER[trainerId].spruch, sprache)] : [])], karte: k, trainer: trainerId });
     }
   };
   /** Wechselt die Karte: Innenraum, zurück nach draußen, Nachbarregion oder Teleportstein. */
@@ -297,10 +681,10 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       const z = zaehlen(stand);
       return { wer, zeilen: de
         ? [`Von ${z.gesamt} Seiten des Bestiariums sind ${z.getroffen} zurück, ${z.studiert} davon studiert.`,
-          "Geh durch das Südtor ins Dorf, dort fängt die Suche an. Wesen verstecken sich draußen im Umland: an uralten Bäumen, Wurzelhöhlen, Quellen. Seltene zeigen sich erst, wenn dir jemand von ihnen erzählt hat.",
+          "Geh durch das Südtor ins Dorf, dort fängt die Suche an. Wesen verstecken sich draußen im Umland: an uralten Bäumen, Wurzelhöhlen, Quellen. Seltene zeigen sich erst, wenn dir jemand von ihnen erzählt hat oder wenn du ihre Verstecke untersuchst.",
           "Berühr in jeder Region den blauen Teleportstein. Dann kommst du von dort jederzeit zu mir zurück."]
         : [`Of the bestiary's ${z.gesamt} pages, ${z.getroffen} are back, and you have studied ${z.studiert}.`,
-          "Leave through the south gate for the village, where the search begins. Creatures hide out in the wilds: at ancient trees, root caves, springs. Rare ones only show once someone has told you about them.",
+          "Leave through the south gate for the village, where the search begins. Creatures hide out in the wilds: at ancient trees, root caves, springs. Rare ones only show once someone has told you about them or when you examine their hiding places.",
           "Touch the blue teleport stone in every region. Then you can come back to me from there at any time."] };
     }
     const z = zaehlen(stand, region);
@@ -323,7 +707,15 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const spur = nase && pos ? wittert(pos, hier, nase) : null;
   const studierte = useMemo(() => Object.entries(stand.karten).filter(([, st]) => st === "studiert").map(([id]) => id), [stand.karten]);
   const z = inStadt ? zaehlen(stand) : zaehlen(stand, region);
-  const fenster = !!begegnung || !!gespraech || !stand.intro || !!kampf || reise || !!handel;
+  const fensterOhnePopup = !!begegnung || !!gespraech || !stand.intro || !!kampf || reise || !!handel || !!stelle || !!verliesOffen || !!ereignis;
+  const fenster = fensterOhnePopup || !!popup;   // solange ein Popup offen ist, steht die Welt still
+  /** Stärkeanzeige vor dem Duell: schon mit der Aufstellung, die das Spiel für ein faires Duell vorschlägt */
+  const staerkeVon = (g: Gegner) => {
+    const gd = gegnerDeckVon(g);
+    const eigen = gd && aufstellung(stand, groesseGegen(g, gd), undefined, verbrauchtBei(g));
+    return gd && eigen ? <span className="block"><GegnerStaerke gegner={gd} eigen={eigen} sprache={sprache} stufe={g.stufe} rang={g.rang} fokus={g.fokus} legende={g.legende} studiert={studierte} prozent={wahlBonus(stand).prozent} /></span> : null;
+  };
+  fensterRef.current = fensterOhnePopup;
 
   return (
     <div className="max-w-[var(--seite-breite)] mx-auto p-4 flex flex-col gap-4">
@@ -345,13 +737,17 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
 
       <div className="flex flex-wrap items-center gap-3">
         <div className="inline-flex rounded-xl border border-line p-1 bg-surface">
-          {([["welt", de ? "🗺️ Welt" : "🗺️ World"], ["buch", de ? "📖 Sammelbuch" : "📖 Collection"], ["deck", "🃏 Deck"], ["tasche", de ? "🎒 Tasche" : "🎒 Bag"]] as [Reiter, string][]).map(([r, l]) => (
-            <button key={r} type="button" onClick={() => setReiter(r)} className={`px-3 py-1.5 rounded-lg text-sm ${reiter === r ? "bg-accent text-accent-fg" : ""}`}>{l}</button>
-          ))}
+          {([["welt", de ? "🗺️ Welt" : "🗺️ World"], ["karte", de ? "🧭 Karte (M)" : "🧭 Map (M)"], ["buch", <span key="b" className="inline-flex items-center gap-1"><BuchIcon ganz groesse={18} /> {de ? "Sammlung & Deck" : "Cards & deck"}</span>], ["tausch", de ? "🔁 Tausch" : "🔁 Trade"], ["tasche", de ? "🎒 Tasche (I)" : "🎒 Bag (I)"]] as [Reiter | Popup, ReactNode][]).map(([r, l]) => {
+            const istPopup = r === "karte" || r === "tasche";
+            const an = istPopup ? popup === r : reiter === r && !popup;
+            return <button key={r} type="button" onClick={() => (istPopup ? setPopup(p => (p === r ? null : (r as Popup))) : (setPopup(null), setReiter(r as Reiter)))} className={`px-3 py-1.5 rounded-lg text-sm ${an ? "bg-accent text-accent-fg" : ""}`}>{l}</button>;
+          })}
         </div>
         <span className="text-sm">
-          <b>{ortsName}</b>{ortsName !== regionsName && <span className="text-muted"> ({regionsName})</span>}: {z.getroffen}/{z.gesamt} {de ? "Karten" : "cards"} · {z.studiert} ⭐
+          <b>{ortsName}</b>{ortsName !== regionsName && <span className="text-muted"> ({regionsName})</span>}: <span className="cursor-help" title={de ? "Karten sammeln: Sprich mit Wesen und gewinne ihre Begegnung oder ihr Duell. Auch Trainer, Mimiken und Truhen können Karten bringen." : "Collecting cards: talk to creatures and win their encounter or duel. Trainers, mimics and chests can give cards, too."}>{z.getroffen}/{z.gesamt} {de ? "Karten" : "cards"}</span> · <span className="cursor-help" title={de ? "Studierte Karten (⭐): Öffne eine gesammelte Karte im Sammelbuch und beantworte zwei Fragen zu ihrem Wiki-Text. Je mehr du studierst, desto mehr Sterne darf dein Deck haben." : "Studied cards (⭐): open a collected card in the collection and answer two questions about its wiki text. The more you study, the more stars your deck may hold."}>{z.studiert} ⭐</span>
         </span>
+        {reiter === "welt" && stil === "3d" && <AvatarWahl avatar={avatar} onWahl={a => setAvatar(alsMensch(a))} nurMenschen rechts />}
+        {reiter === "welt" && stil !== "3d" && <FigurWahl figur={figurId} sprache={sprache} onWahl={setFigurId} />}
         {reiter === "welt" && (
           <div className="inline-flex items-center gap-1 rounded-xl border border-line p-1 bg-surface text-sm ml-auto" role="group" aria-label={de ? "Darstellung" : "View"}>
             {([["3d", "3D"], ["kachel", de ? "Kacheln" : "Tiles"]] as [Stil, string][]).map(([x, l]) => (
@@ -366,7 +762,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
             )}
           </div>
         )}
-        <button type="button" className="text-sm text-muted" title={de ? "Tasche öffnen" : "Open bag"} onClick={() => setReiter("tasche")}>
+        <button type="button" className="text-sm text-muted" title={de ? "Tasche öffnen (I)" : "Open bag (I)"} onClick={() => setPopup("tasche")}>
           🪙 {stand.taler ?? 0} · 🎒 {stand.tasche.length}
         </button>
         {gefaehrte && <span className="text-sm text-muted" title={(de ? `Begleiter: holt Gegenstände im Umkreis von ${begleiterRadius(gefaehrte)} Feldern` : `Companion: fetches items within ${begleiterRadius(gefaehrte)} cells`)
@@ -375,59 +771,192 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         </span>}
       </div>
 
-      {kampf ? (
-        <DuellBrett key={kampf.gegner + (kampf.wesen?.id ?? "")} deck={kampf.deck} gegnerDeck={kampf.hueter ? gegnerDeck(region, null, true) : gegnerDeck(region, kampf.wesen?.id ?? null)}
-          gegnerName={kampf.gegner} legende={kampf.legende} stufe={kampf.stufe} sprache={sprache} bonus={duellBonus(stand)} studiert={studierte}
+      {kampf && !kampf.deck ? (
+        <Aufstellung key={kampf.gegner + (kampf.wesen?.id ?? "")} stand={stand} setStand={setStand} sprache={sprache} n={groesseGegen(kampf, kampf.gegnerDeck)}
+          gegnerDeck={kampf.gegnerDeck} gegnerName={kampf.gegner} gegnerKarte={kampf.wesen} legende={kampf.legende} stufe={kampf.stufe} rang={kampf.rang} fokus={kampf.fokus}
+          gesperrt={verbrauchtBei(kampf)} prozent={wahlBonus(stand).prozent}
+          onStart={deck => setKampf(kp => (kp ? { ...kp, deck } : kp))} onZurueck={() => setKampf(null)} />
+      ) : kampf ? (
+        <DuellBrett key={kampf.gegner + (kampf.wesen?.id ?? "")} deck={kampf.deck ?? KEINE_KARTEN} gegnerDeck={kampf.gegnerDeck} meineStufe={meine.nr}
+          gegnerRang={kampf.rang} fokus={kampf.fokus} gegnerName={kampf.gegner} gegnerKarte={kampf.wesen} legende={kampf.legende} stufe={kampf.stufe} sprache={sprache} bonus={duellBonus(stand)} wahlBonus={wahlBonus(stand)} studiert={studierte} gegnerStudiert={kampf.gegnerStudiert}
           onEnde={ende => {
             const k = kampf.wesen;
-            if (ende === "sieg0") {
-              const lohn = duellLohn(k?.sterne ?? 3, !!kampf.hueter);
-              setStand(s => ({ ...s, taler: (s.taler ?? 0) + lohn, siege: (s.siege ?? 0) + 1 }));
+            // Beute: Trainer (beim ersten Sieg) und Mimiken geben eine Karte aus ihrem Deck
+            const beute = (): { id: string; doppelt: boolean } | null => {
+              const id = beuteKarte(kampf.gegnerDeck, stand, zufallAus(`beute:${kampf.gegner}:${stand.siege ?? 0}`), [MIMIK]);
+              return id ? { id, doppelt: stand.karten[id] === "getroffen" || stand.karten[id] === "studiert" } : null;
+            };
+            const gebeBeute = (b: { id: string; doppelt: boolean } | null) => {
+              if (!b) return;
+              setStand(s => schenkKarte(s, b.id).stand);
+              const bk = karteMit(b.id);
+              if (bk) { if (!b.doppelt) setNeu(b.id); setFeier({ karte: bk, doppelt: b.doppelt }); }
+            };
+            const frischGewonnen = !!k && (stand.begegnet?.[k.id] ?? 0) > Date.now() - 5000;   // Doppelmeldung: nichts zweimal auszahlen
+            if (ende === "sieg0" && !frischGewonnen) {
+              const lohn = kampf.arena ? 0 : kampf.trainer ? (trainerBesiegt(stand.trainer, kampf.trainer) ? 3 : 15) * (kampf.rang ?? 1) : duellLohn(k?.sterne ?? 3, !!kampf.hueter);
+              // Rangpunkte und Sterne: Trainer (einmal), erste Siege über epische und legendäre Wesen; Siege über starke Wesen bringen Sterne
+              setStand(s => {
+                let n: Stand = { ...s, taler: (s.taler ?? 0) + lohn, siege: (s.siege ?? 0) + 1 };
+                if (kampf.trainer && !trainerBesiegt(s.trainer, kampf.trainer)) n = { ...n, trainer: [...trainerListe(s.trainer), kampf.trainer] };
+                if (k && !kampf.truhe) {
+                  if (k.sterne >= 2 || k.begegnung === "legendary_duel") n = { ...n, siegeStark: (s.siegeStark ?? 0) + 1 };
+                  if ((k.sterne >= 3 || k.begegnung === "legendary_duel") && !s.grosse?.includes(k.id)) n = { ...n, grosse: [...(s.grosse ?? []), k.id] };
+                }
+                return n;
+              });
+              if (kampf.trainer) {
+                const erst = !trainerBesiegt(stand.trainer, kampf.trainer);
+                const b = erst ? beute() : null;
+                gebeBeute(b);
+                const bn = b ? t(karteMit(b.id)?.name, sprache) : "";
+                setMeldung(de ? `🎓 ${kampf.gegner} besiegt! 🪙 +${lohn}${bn ? ` · 🃏 ${bn}${b!.doppelt ? " (doppelt)" : ""}` : ""}` : `🎓 Beat ${kampf.gegner}! 🪙 +${lohn}${bn ? ` · 🃏 ${bn}${b!.doppelt ? " (spare)" : ""}` : ""}`);
+              }
+            }
+            // Arena: Wer gewinnt, nimmt Preis und Material mit; bei Remis gibt es den Eintritt zurück
+            if (kampf.arena) {
+              const ar = kampf.arena;
+              if (ende === "sieg0") {
+                const p = arenaPreis(ar.rang, stand.arenaSiege ?? 0);
+                setStand(s => ({ ...s, taler: (s.taler ?? 0) + p.taler, tasche: [...s.tasche, p.material], arenaSiege: (s.arenaSiege ?? 0) + 1 }));
+                melden.erkundet(`Arena gewonnen: ${t(ar.rang.name, "de")}`);
+                setMeldung(de ? `🏟️ ${ar.meister} besiegt! 🪙 +${p.taler} · ${DINGE[p.material]?.icon} ${t(DINGE[p.material]?.name, "de")}` : `🏟️ Beat ${ar.meister}! 🪙 +${p.taler} · ${DINGE[p.material]?.icon} ${t(DINGE[p.material]?.name, "en")}`);
+              } else if (ende === "remis") {
+                setStand(s => ({ ...s, taler: (s.taler ?? 0) + ar.rang.eintritt }));
+                setMeldung(de ? "🏟️ Unentschieden: Du bekommst den Eintritt zurück." : "🏟️ A draw: you get your entry fee back.");
+              } else setMeldung(de ? `🏟️ ${ar.meister} war stärker. Der Eintritt ist weg, aber die Arena wartet.` : `🏟️ ${ar.meister} was stronger. The entry fee is gone, but the arena waits.`);
             }
             if (kampf.truhe) {
               // Mimik: Wer gewinnt, bekommt ihren Hort; wer verliert, lässt Taler da
               const tr = truhen.find(x => x.schluessel === kampf.truhe);
               if (ende === "sieg0") {
-                const hort = (stand.mimikSchatz ?? 0) + (tr?.taler ?? 10);
-                setStand(s => mitStufe({ ...s, truhen: [...(s.truhen ?? []), kampf.truhe!], taler: (s.taler ?? 0) + hort, mimikSchatz: 0 }, MIMIK, "getroffen"));
-                if (!stand.karten[MIMIK]) setNeu(MIMIK);
-                melden.erkundet("Mimik besiegt", "karten");
-                setMeldung(de ? `🏆 Mimik besiegt! Ihr Hort gehört dir: 🪙 +${hort}` : `🏆 Mimic beaten! Its hoard is yours: 🪙 +${hort}`);
+                // In einer Sitzung gehört der Hort dem, dessen Sieg der Server zuerst meldet bekommt; ohne Sitzung wie bisher
+                const truhe = kampf.truhe!;
+                void (async () => {
+                  const r = await geteilt.mimikBesiegt(truhe);
+                  const hort = r ? (r.schon ? 0 : r.hort + (tr?.taler ?? 10)) : (stand.mimikSchatz ?? 0) + (tr?.taler ?? 10);
+                  setStand(s => mitStufe({ ...s, truhen: [...(s.truhen ?? []), truhe], taler: (s.taler ?? 0) + hort, mimikSchatz: 0 }, MIMIK, "getroffen"));
+                  const mimikKarte = karteMit(MIMIK);
+                  if (!stand.karten[MIMIK] && mimikKarte) { setNeu(MIMIK); setFeier({ karte: mimikKarte, doppelt: false }); }
+                  // eine Karte aus dem Deck der Mimik gibt es dazu, außer jemand anders war schneller und hat den Hort schon
+                  if (!r?.schon) gebeBeute(beute());
+                  melden.erkundet("Mimik besiegt", "karten");
+                  setMeldung(r?.schon ? (de ? "🏆 Besiegt! Aber jemand war schneller: Den Hort hat schon ein anderer." : "🏆 Beaten! But someone was faster: the hoard is gone.")
+                    : de ? `🏆 Mimik besiegt! Ihr Hort gehört dir: 🪙 +${hort}` : `🏆 Mimic beaten! Its hoard is yours: 🪙 +${hort}`);
+                })();
               } else if (ende !== "remis") {
                 const weg = Math.min(stand.taler ?? 0, 5 + Math.floor((stand.taler ?? 0) / 5));
                 setStand(s => ({ ...s, taler: (s.taler ?? 0) - weg, mimikSchatz: (s.mimikSchatz ?? 0) + weg }));
+                if (weg) void geteilt.mimikBeute(kampf.truhe, weg);   // in der Sitzung füllt es den gemeinsamen Hort
                 setMeldung(weg ? (de ? `😈 Die Mimik schnappt sich 🪙 ${weg} und hortet sie. Besiege sie, dann bekommst du alles zurück.` : `😈 The mimic grabs 🪙 ${weg} and hoards them. Beat it to get everything back.`)
                   : de ? "😈 Die Mimik findet bei dir nichts zu holen." : "😈 The mimic finds nothing to take from you.");
               }
-            } else if (ende === "sieg0" && k) {
-              setStand(s => mitStufe(s, k.id, "getroffen"));
-              setNeu(k.id);
+            } else if (ende === "sieg0" && k && !frischGewonnen) {
+              const doppelt = stand.karten[k.id] === "getroffen" || stand.karten[k.id] === "studiert";
+              setStand(s => gewinnKarte(s, k.id).stand);
+              standortRuht(k.id);
+              geteilt.gefunden(k.id);
+              if (!doppelt) setNeu(k.id);
+              setFeier({ karte: k, doppelt });   // auch eine doppelte Karte wird gefeiert
               melden.erkundet(`Duell gewonnen: ${t(k.name, "de")}`, "karten");
               setMeldung(`🏆 ${t(k.name, sprache)}: ${de ? "Karte gewonnen!" : "card won!"} · 🪙 +${duellLohn(k.sterne)}`);
-            } else if (ende === "sieg0" && kampf.hueter) {
+            } else if (ende === "sieg0" && kampf.hueter && !kampf.trainer) {
               setStand(s => ({ ...s, hueter: [...new Set([...(s.hueter ?? []), region])] }));
               melden.erkundet(`Hüter besiegt: ${t(REGIONEN[region]?.name, "de")}`, "hueter");
               const kapitel = t(REGIONEN[region]?.name, sprache);
               setGespraech({ wer: kampf.gegner, zeilen: [de ? `Gut gespielt! Das Kapitel »${kapitel}« ist geschafft. Die Wege am Kartenrand in die Nachbarregionen sind jetzt offen.` : `Well played! The chapter “${kapitel}” is done. The paths at the edge of the map to the neighbouring regions are now open.`] });
             }
+            // Verlies: Nach dem Duell im Innersten endet der Gang, so oder so. Wer gewinnt, hat es geschafft (es ruht dann eine Weile).
+            if (kampf.verlies) {
+              const vk = kampf.verlies;
+              if (ende === "sieg0") {
+                // Schatz und Material wachsen mit der Einstufung: normal einfach, schwer anderthalb, episch doppelt, legendär dreifach
+                const stufeNrV = SCHWEREN.indexOf(vk.schwere);
+                const schatz = Math.round((vk.spass ? 5 : 10) * vk.raeume.length * [1, 1.5, 2, 3][stufeNrV]);
+                // Seltenes Material: je Verlies und Besuch fest, tiefer in der Welt und in schwereren Verliesen besser; Spaß-Verliese geben nur Silbererz
+                const stoffe = verliesMaterial(vk.key, stand.verliese?.[vk.key]?.mal ?? 0, vk.raeume.length, (HUETER_RANG[vk.region] ?? 2) + Math.max(0, stufeNrV - 1), vk.legendaer || vk.schwere === "legendaer", vk.spass);
+                setStand(s => ({ ...verlassen(s), verliese: besucht(s.verliese, vk.key), taler: (s.taler ?? 0) + schatz, tasche: [...s.tasche, ...stoffe] }));
+                melden.erkundet(`Verlies geschafft: ${t(vk.name, "de")}`);
+                setMeldung(de ? `🏆 Verlies geschafft! ${t(vk.boss.name, "de")}: Karte gewonnen · 🪙 +${schatz + duellLohn(vk.boss.sterne)} · ${stoffe.map(id => `${DINGE[id]?.icon} ${t(DINGE[id]?.name, "de")}`).join(", ")}` : `🏆 Dungeon cleared! ${t(vk.boss.name, "en")}: card won · 🪙 +${schatz + duellLohn(vk.boss.sterne)}`);
+              } else {
+                setStand(verlassen);
+                setMeldung(de ? "🕳️ Du wirst aus dem Verlies gedrängt. Beim nächsten Mal beginnst du wieder vorn." : "🕳️ You are driven out of the dungeon. Next time you start from the front again.");
+              }
+            }
             setKampf(null);
           }} />
-      ) : reiter === "tasche" ? (
-        <Tasche stand={stand} sprache={sprache} setStand={setStand} />
-      ) : reiter === "deck" ? (
-        <DeckWahl stand={stand} sprache={sprache} setDeck={deck => setStand(s => ({ ...s, deck }))} />
+      ) : reiter === "tausch" ? (
+        <Tausch stand={stand} sprache={sprache} geteilt={geteilt} onTausch={(gibt, erhaelt) => setStand(s => tauschen(s, gibt, erhaelt))} />
+      ) : reiter === "buch" && buchAnsicht === "deck" ? (
+        <>
+          <BuchSchalter ansicht={buchAnsicht} onWahl={setBuchAnsicht} de={de} />
+          <DeckWahl stand={stand} sprache={sprache} setDeck={deck => setStand(s => ({ ...s, deck }))} />
+        </>
       ) : reiter === "welt" ? (
         <div className="relative">
+          {/* Nacht: die Welt dunkelt ab; im Raum mit gelöschten Kerzen noch mehr */}
+          {(stand.nacht || istDunkel(stand, ortId)) && (
+            <div aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-xl"
+              style={{ background: istDunkel(stand, ortId) ? "radial-gradient(ellipse at center, rgba(8,10,28,.55) 0%, rgba(4,6,18,.86) 100%)" : "rgba(14,18,52,.42)", mixBlendMode: "multiply", transition: "opacity .6s" }} />
+          )}
           {stil === "3d" && webglDa()
-            ? <Welt3D key={ortId + welt.saat} ort={ortId} saat={welt.saat} detail={detail} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter}
+            ? <Welt3D key={ortId + welt.saat} ort={ortId} saat={welt.saat} detail={detail} avatar={avatar} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter}
                 hinweis={{ laden: de ? "Die Welt wird aufgebaut …" : "Building the world …", fehler: de ? "Die 3D-Ansicht lässt sich hier nicht starten. Wähle oben »Kacheln«." : "The 3D view cannot start here. Choose “Tiles” above." }} />
-            : <Welt key={ortId + welt.saat} ort={ortId} saat={welt.saat} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter} />}
+            : <Welt figur={figurId} key={ortId + welt.saat} ort={ortId} saat={welt.saat} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter} />}
           {meldung && <div className="absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-surface px-3 py-1 text-sm font-semibold shadow" role="status">{meldung}</div>}
         </div>
       ) : (
-        <Sammelbuch stand={stand} sprache={sprache} neu={neu} onBegleiter={id => setStand(s => begleiterWaehlen(s, id))}
+        <>
+        <BuchSchalter ansicht={buchAnsicht} onWahl={setBuchAnsicht} de={de} />
+        <Sammelbuch studiere={studiere} onStudiereBegonnen={() => setStudiere(null)} stand={stand} sprache={sprache} neu={neu} onBegleiter={id => setStand(s => begleiterWaehlen(s, id))}
           onStudiert={id => { setStand(s => mitStufe(s, id, "studiert")); melden.geloest("studiert", true, `Studiert: ${t(KARTEN.find(k => k.id === id)?.name, "de")}`); }} />
+        </>
       )}
+
+      {aufgestiegen && (() => {
+        const st = stufeNr(aufgestiegen);
+        return (
+          <Fenster titel={t(st.name, sprache)} onSchliessen={() => setAufgestiegen(null)}>
+            <h2 className="text-xl font-bold text-center">🎖️ {de ? "Neue Stufe" : "New level"}: {t(st.name, sprache)}!</h2>
+            <p className="text-sm text-center">{de ? `Du hast den Hüter des dritten Gebiets dieser Stufe besiegt. Ab jetzt darfst du ${st.proOrt} Karten an einen Ort legen und hältst ${st.hand} Karten auf der Hand. Dein Kartenlimit beginnt bei ${st.karten} und wächst mit jedem besiegten Trainer und Hüter um eins, bis ${st.kartenMax}.`
+              : `You have beaten the keeper of this level's third region. From now on you may play ${st.proOrt} cards at a place and hold ${st.hand} cards in hand. Your card limit starts at ${st.karten} and grows by one with every trainer and keeper you beat, up to ${st.kartenMax}.`}</p>
+            <div className="flex justify-end"><button className="btn-primary" autoFocus onClick={() => setAufgestiegen(null)}>{de ? "Los geht's" : "Let's go"}</button></div>
+          </Fenster>
+        );
+      })()}
+
+      {ereignis && (
+        <Fenster titel={ereignis.titel} onSchliessen={ereignisZu}>
+          <h2 className="text-lg font-bold">{ereignis.titel}</h2>
+          {ereignis.zeilen.map((z, i) => <p key={i} className="text-sm">{z}</p>)}
+          <div className="flex flex-wrap justify-end gap-2">
+            {ereignis.aktionen.map((a, i) => <button key={i} type="button" className={a.haupt ? "btn-primary" : "btn-secondary"} autoFocus={i === 0} onClick={a.tu}>{a.label}</button>)}
+          </div>
+        </Fenster>
+      )}
+      {popup === "tasche" && !fensterOhnePopup && (
+        <Fenster titel={de ? "Tasche" : "Bag"} breit onSchliessen={() => setPopup(null)}>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-lg font-bold">🎒 {de ? "Tasche" : "Bag"}</h2>
+            <button type="button" className="btn-secondary" autoFocus onClick={() => setPopup(null)}>{de ? "Schließen (I, B, Esc)" : "Close (I, B, Esc)"}</button>
+          </div>
+          <Tasche stand={stand} sprache={sprache} setStand={setStand} />
+          <Speicher stand={stand} sprache={sprache} setStand={s => setStand(s)} />
+        </Fenster>
+      )}
+      {popup === "karte" && !fensterOhnePopup && (
+        <Fenster titel={de ? "Karte" : "Map"} breit onSchliessen={() => setPopup(null)}>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-lg font-bold">🧭 {de ? "Karte" : "Map"}</h2>
+            <button type="button" className="btn-secondary" autoFocus onClick={() => setPopup(null)}>{de ? "Schließen (M, Esc)" : "Close (M, Esc)"}</button>
+          </div>
+          <WeltKarte welt={welt} stand={stand} sprache={sprache} ort={ortId} pos={pos} />
+        </Fenster>
+      )}
+      {feier && <KartenFeier karte={feier.karte} doppelt={feier.doppelt} sprache={sprache} hintergrund={texte[feier.karte.id]?.hintergrund} onFertig={() => setFeier(null)}
+        onStudieren={stand.karten[feier.karte.id] === "getroffen"
+          ? () => { const id = feier.karte.id; setFeier(null); setBuchAnsicht("sammlung"); setReiter("buch"); setStudiere(id); }
+          : undefined} />}
 
       {!stand.intro && (
         <Fenster titel="Lexi" onSchliessen={() => setStand(s => ({ ...s, intro: true }))}>
@@ -482,21 +1011,28 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
             <Vorlesen text={gespraech.zeilen} sprache={sprache} />
           </div>
           {gespraech.zeilen.map((z, i) => <p key={i} className="text-sm">{z}</p>)}
-          {gespraech.hueter && aktuellesDeck(stand) && <p><GegnerStaerke gegner={gegnerDeck(region, null, true)} eigen={aktuellesDeck(stand)!} stufe="schwer" sprache={sprache} /></p>}
+          {gespraech.hueter && staerkeVon(hueterGegner(gespraech.wer))}
+          {gespraech.trainer && staerkeVon(trainerGegner(gespraech.wer, gespraech.trainer))}
+          {gespraech.trainer && (trainerBesiegt(stand.trainer, gespraech.trainer)
+            ? <p className="text-xs text-muted">✓ {de ? "Schon besiegt: Eine Revanche bringt Taler, aber keine weitere Karte fürs Limit." : "Already beaten: a rematch pays thalers but no further card for your limit."}</p>
+            : <p className="text-xs text-muted">🃏 {de ? "Ein Sieg hebt dein Kartenlimit um eins." : "A win raises your card limit by one."}</p>)}
           {gespraech.karte && <p className="text-xs text-muted">📖 {de ? "Neues Gerücht im Sammelbuch" : "New rumour in your collection"}</p>}
           <div className="flex justify-end gap-2">
             {gespraech.hueter && (
               <button className="btn-primary" onClick={() => {
-                const deck = aktuellesDeck(stand);
-                if (deck) setKampf({ gegner: gespraech.wer, deck, stufe: "schwer", hueter: true });
+                fordere(hueterGegner(gespraech.wer));
                 setGespraech(null);
               }}>⚔️ {de ? "Duell annehmen" : "Accept the duel"}</button>
             )}
+            {gespraech.trainer && aktuellesDeck(stand) && (
+              <button className="btn-primary" onClick={() => {
+                fordere(trainerGegner(gespraech.wer, gespraech.trainer!));
+                setGespraech(null);
+              }}>⚔️ {de ? "Zum Duell herausfordern" : "Challenge to a duel"}</button>
+            )}
             {gespraech.truhe && (
               <button className="btn-primary" autoFocus onClick={() => {
-                const deck = aktuellesDeck(stand);
-                const m = karteMit(MIMIK);
-                if (deck) setKampf({ gegner: gespraech.wer, deck, stufe: "mittel", wesen: m, truhe: gespraech.truhe });
+                fordere({ gegner: gespraech.wer, stufe: "mittel", wesen: karteMit(MIMIK), truhe: gespraech.truhe });
                 setGespraech(null);
               }}>⚔️ {de ? "Zum Duell" : "To the duel"}</button>
             )}
@@ -508,27 +1044,99 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         </Fenster>
       )}
 
-      {handel && <Haendler name={handel.name} laden={handel.laden} stand={stand} sprache={sprache} setStand={setStand} onSchliessen={() => setHandel(null)} />}
+      {stelle && (() => {
+        const st = stelle.s, key = `${region}:${st.nr}`;
+        const kannSpielen = (k: Karte) => spielbar(k, texte[k.id]);
+        const zeige = (k: Karte) => setStand(s => ({ ...mitStufe(s, k.id, "geruecht"), erschienen: { ...s.erschienen, [k.id]: st.nr } }));
+        const minuten = (bis: number) => Math.max(1, Math.ceil((bis - Date.now()) / 60000));
+        const untersuchen = () => {
+          const f = durchsuche(welt, region, wesen, stand, st.nr, kannSpielen, gesperrt);
+          if (f.art === "ruht") { setStelle({ s: st, text: de ? `Hier hast du gerade erst alles abgesucht. Komm in etwa ${minuten(f.bis)} Min. wieder.` : `You have only just searched here. Come back in about ${minuten(f.bis)} min.` }); return; }
+          if (f.art === "nichts") {
+            setStand(s => ({ ...s, gesucht: besucht(s.gesucht, key) }));
+            setStelle({ s: st, text: de ? "Du suchst alles ab: nur alte Spuren. Vielleicht zeigt sich später etwas." : "You search everywhere: only old tracks. Maybe something shows up later." });
+            return;
+          }
+          if (f.neu) setStand(s => ({ ...s, gesucht: besucht(s.gesucht, key) }));
+          zeige(f.karte);
+          spiele("fund");
+          melden.erkundet(`${f.neu ? "Aufgestöbert" : "Gerücht bestätigt"}: ${t(f.karte.name, "de")}`, "geruechte");
+          setStelle({ s: st, wesen: f.karte, text: f.neu ? (de ? "Es raschelt … Etwas hatte sich hier versteckt und zeigt sich jetzt!" : "A rustle … Something was hiding here and now shows itself!") : (de ? "Das Gerücht stimmt: Hier zeigt es sich!" : "The rumour was true: here it is!") });
+        };
+        const ritual = (tat: "feuer" | "stein" | "klopfen") => {
+          const r = rufe(welt, region, wesen, stand, st.nr, tat, kannSpielen, gesperrt);
+          if (r.art === "ruht") { setStelle({ s: st, text: de ? `Hier wirkt gerade nichts mehr. Versuch es in etwa ${minuten(r.bis)} Min. noch einmal.` : `Nothing works here right now. Try again in about ${minuten(r.bis)} min.` }); return; }
+          const warDa = Object.values(stand.erschienen ?? {}).includes(st.nr);
+          if (!warDa) setStand(s => ({ ...(tat === "feuer" ? abgeben(s, FEUER_GABE) : s), ritual: besucht(s.ritual, key) }));
+          if (r.art === "still") { setStelle({ s: st, text: de ? "Du wartest eine Weile. Nichts rührt sich. Vielleicht ein andermal." : "You wait a while. Nothing stirs. Maybe another time." }); return; }
+          zeige(r.karte);
+          spiele("karte");
+          melden.erkundet(`Herbeigerufen: ${t(r.karte.name, "de")}`, "geruechte");
+          setStelle({ s: st, wesen: r.karte, text: de ? "Die Luft flimmert. Etwas Großes hat dich bemerkt und tritt hervor!" : "The air shimmers. Something great has noticed you and steps out!" });
+        };
+        const hatHolz = stand.tasche.includes(FEUER_GABE);
+        const v = st.tat === "verlies" ? verliesFuer(welt.saat, region, st.nr, st.art, wesen.filter(kannSpielen), stand.verliese?.[key]?.mal ?? 0, gangIn(stand, key)?.stufe ?? meine.nr) : null;
+        const name = BIOTOP[st.art].name[sprache];
+        return (
+          <Fenster titel={name} onSchliessen={() => setStelle(null)}>
+            <h2 className="font-bold">{(st.tat && STELLEN_ICON[st.tat]) || "🔍"} {name}</h2>
+            {!stelle.text && <p className="text-sm">{st.tat === "verlies" && v ? (de ? "Ein dunkler Gang führt hinab. Von unten weht kalte Luft." : "A dark passage leads down. Cold air rises from below.")
+              : st.tat === "feuer" ? (de ? "Ein alter Platz. In der Mitte liegt Asche: Hier hat schon einmal jemand ein Feuer aufgeschichtet, um etwas Großes zu rufen." : "An old place. Ash lies in the middle: someone once piled a fire here to call something great.")
+              : st.tat === "stein" ? (de ? "Das Wasser ist still und tief. Man sagt: Wer einen Stein hineinwirft, weckt, was darunter schläft." : "The water is still and deep. They say: throw in a stone and you wake what sleeps beneath.")
+              : st.tat === "klopfen" ? (de ? "Der Stamm ist breiter als ein Haus. Man sagt: Wer dreimal anklopft, dem öffnet manchmal jemand." : "The trunk is wider than a house. They say: knock three times and sometimes someone answers.")
+              : (de ? "Ein gutes Versteck. Scheue Wesen zeigen sich nur, wenn man gründlich sucht." : "A good hiding place. Shy creatures only show if you search thoroughly.")}</p>}
+            {stelle.text && <p className="text-sm font-semibold" role="status">{stelle.text}</p>}
+            {stelle.wesen && (
+              <div className="flex items-center gap-3 rounded-xl border border-line p-2">
+                <WesenBild karte={stelle.wesen} groesse={64} />
+                <div className="text-sm"><b>{t(stelle.wesen.name, sprache)}</b> <span style={{ color: "#f59e0b" }}>{"★".repeat(stelle.wesen.sterne)}</span>
+                  <div className="text-muted">{de ? "Es bleibt hier, bis du seine Karte hast." : "It stays here until you have its card."}</div></div>
+              </div>
+            )}
+            <div className="flex flex-wrap justify-end gap-2">
+              <button className="btn-secondary mr-auto" onClick={() => setStelle(null)}>{de ? "Weitergehen" : "Move on"}</button>
+              {stelle.wesen ? (
+                <button className="btn-primary" autoFocus onClick={() => { const k = stelle.wesen!; setStelle(null); setBegegnung({ karte: k, art: begegnungBeimErscheinen(k, stand, welt.saat) }); }}>💬 {de ? "Ansprechen" : "Approach"}</button>
+              ) : (<>
+                {st.tat === "feuer" && <button className="btn-secondary" disabled={!hatHolz} title={hatHolz ? undefined : de ? "Dafür brauchst du Feuerholz (bei Händlern oder am Wegrand)." : "You need firewood for that (from traders or by the wayside)."} onClick={() => ritual("feuer")}>🔥 {de ? "Feuer aufschichten (1 Feuerholz)" : "Pile a bonfire (1 firewood)"}</button>}
+                {st.tat === "stein" && <button className="btn-secondary" onClick={() => ritual("stein")}>🪨 {de ? "Einen Stein hineinwerfen" : "Throw in a stone"}</button>}
+                {st.tat === "klopfen" && <button className="btn-secondary" onClick={() => ritual("klopfen")}>✊ {de ? "Dreimal anklopfen" : "Knock three times"}</button>}
+                {v && <button className="btn-secondary" onClick={() => { setStelle(null); setVerliesOffen(v); }}>🕳️ {de ? "Hinabsteigen" : "Go down"}</button>}
+                <button className="btn-primary" autoFocus onClick={untersuchen}>🔍 {de ? "Untersuchen" : "Examine"}</button>
+              </>)}
+            </div>
+          </Fenster>
+        );
+      })()}
+
+      {verliesOffen && !kampf && (
+        <VerliesFenster v={verliesOffen} stand={stand} setStand={setStand} sprache={sprache} ruhtBis={stand.verliese?.[verliesOffen.key] ? stand.verliese[verliesOffen.key].zeit + VERLIES_PAUSE_MS : undefined}
+          onInnerstes={() => { fordere(verliesGegner(verliesOffen)); setVerliesOffen(null); }} onSchliessen={() => setVerliesOffen(null)} />
+      )}
+
+      {handel && handel.laden === "schmiede" && <Schmiede name={handel.name} stand={stand} sprache={sprache} setStand={setStand} onSchliessen={() => setHandel(null)} />}
+      {handel && handel.laden === "arena" && <Arena name={handel.name} stand={stand} sprache={sprache} onKampf={arenaKampf} onSchliessen={() => setHandel(null)} />}
+      {handel && handel.laden === "koeder" && <Schmiede name={handel.name} stand={stand} sprache={sprache} setStand={setStand} onSchliessen={() => setHandel(null)} rezepte={KOEDER_REZEPTE} symbol="🪤" tat={{ de: "Herstellen", en: "Make" }}
+        kopf={{ de: "Ich lege Fallen und mache Köder. Bring mir Fundstücke und Gaben, und ich mache daraus etwas, das nachts Besuch anlockt. Sukkubus und Inkubus kommen nur im Dunkeln.", en: "I set traps and make lures. Bring me finds and gifts and I will make something that draws visitors at night. Succubi and incubi only come in the dark." }}
+        fuss={{ de: "Lockplätze erkennst du an 🌙 und 🪤 in der Hauptstadt. Nacht wird es, wenn du in einem Bett schläfst (Wirtshaus oder Wohnhaus).", en: "You recognise lure spots by 🌙 and 🪤 in the capital. Night falls when you sleep in a bed (inn or house)." }} />}
+      {handel && handel.laden !== "schmiede" && handel.laden !== "koeder" && handel.laden !== "arena" && <Haendler name={handel.name} laden={handel.laden} stand={stand} sprache={sprache} setStand={setStand} onSchliessen={() => setHandel(null)} />}
 
       {begegnung && texte[begegnung.karte.id] && (
         <Begegnung karte={begegnung.karte} text={texte[begegnung.karte.id]} art={begegnung.art} tasche={stand.tasche} sprache={sprache}
+          stufe={stand.karten[begegnung.karte.id]} kopien={stand.kopien?.[begegnung.karte.id]}
           onSchliessen={() => setBegegnung(null)}
-          staerke={aktuellesDeck(stand) && (begegnung.art === "duel" || begegnung.art === "legendary_duel") ? (
-            <GegnerStaerke gegner={gegnerDeck(region, begegnung.karte.id)} eigen={aktuellesDeck(stand)!} sprache={sprache}
-              legende={begegnung.art === "legendary_duel" ? begegnung.karte.id : undefined} stufe={kiStufe(begegnung.karte, begegnung.art)} />
-          ) : undefined}
-          onDuell={aktuellesDeck(stand) ? () => {
-            const k = begegnung.karte;
-            const legendaer = begegnung.art === "legendary_duel";
-            setKampf({ gegner: t(k.name, sprache) || k.id, deck: aktuellesDeck(stand)!, wesen: k, legende: legendaer ? k.id : undefined,
-              stufe: kiStufe(k, begegnung.art) });
-            setBegegnung(null);
-          } : null}
+          staerke={begegnung.art === "duel" || begegnung.art === "legendary_duel" ? staerkeVon(wesenGegner(begegnung.karte, begegnung.art)) ?? undefined : undefined}
+          onDuell={aktuellesDeck(stand) ? () => { fordere(wesenGegner(begegnung.karte, begegnung.art)); setBegegnung(null); } : null}
           onGewonnen={abgegeben => {
             const k = begegnung.karte;
-            setStand(s => mitStufe(abgegeben ? abgeben(s, abgegeben) : s, k.id, "getroffen"));
+            if ((stand.begegnet?.[k.id] ?? 0) > Date.now() - 5000) return;   // schon gewertet
+            const doppelt = stand.karten[k.id] === "getroffen" || stand.karten[k.id] === "studiert";
+            setStand(s => gewinnKarte(abgegeben ? abgeben(s, abgegeben) : s, k.id).stand);
+            standortRuht(k.id);
+            geteilt.gefunden(k.id);
             spiele("karte");
-            setNeu(k.id);
+            if (!doppelt) setNeu(k.id);
+            setFeier({ karte: k, doppelt });
             melden.erkundet(`Karte gewonnen: ${t(k.name, "de")}`, "karten");
           }} />
       )}

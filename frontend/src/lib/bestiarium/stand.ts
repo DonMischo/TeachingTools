@@ -41,8 +41,123 @@ export interface Stand {
   siege?: number;
   /** Taler, die die Mimik einem abgenommen hat und in ihrer Truhe hortet */
   mimikSchatz?: number;
+  /** Wie viele Stücke die Schmiede für dich gemacht hat */
+  geschmiedet?: number;
+  /** Siege in der Arena (für den Preis und die Anzeige) */
+  arenaSiege?: number;
+  /** Nacht in der Hauptstadt: Man schläft in einem Bett bis zur Nacht (oder bis zum Morgen); `nachtNr` zählt die Nächte */
+  nacht?: boolean;
+  nachtNr?: number;
+  /** Räume, in denen man die Kerzen gelöscht hat, und Räume mit geöffnetem Fenster (gelten bis zum Morgen) */
+  dunkel?: string[];
+  fensterAuf?: string[];
+  /** Wann ein Stadtereignis zuletzt war: Nummer der Nacht oder Zeit (ms), je nach Ereignis */
+  ereignisse?: Record<string, number>;
   /** geöffnete Truhen: "<ort>:<nr>" */
   truhen?: string[];
+  /** Weltkarte: aufgedeckte Blöcke je Karte ("bx,by", siehe weltkarte.ts) */
+  entdeckt?: Record<string, string[]>;
+  /** Wesen, die man gesehen hat: wo zuletzt, für die Markierung auf der Weltkarte */
+  gesichtet?: Record<string, { ort: string; p: [number, number] }>;
+  /** Truhen, die sich als Mimik gezeigt haben: "<ort>:truhe<nr>" */
+  mimiken?: string[];
+  /** wann man ein Wesen zuletzt getroffen hat (ms seit 1970): Es zeigt sich erst nach RESPAWN_MS wieder */
+  begegnet?: Record<string, number>;
+  /** doppelte Karten: so viele Kopien über die erste hinaus (zum Tauschen) */
+  kopien?: Record<string, number>;
+  /** besiegte Trainer (Meister in der Welt), je ein Rangpunkt */
+  trainer?: string[];
+  /** erste Siege über epische (drei Sterne) und legendäre Wesen, je ein Rangpunkt */
+  grosse?: string[];
+  /** Siege über Wesen mit zwei oder drei Sternen: je drei ein Stern mehr im Deck */
+  siegeStark?: number;
+  /** Häuser: wann man sie zuletzt verlassen hat (ms): Eine Weile danach wohnt dort niemand mehr, kein Rein- und Rausspringen */
+  haeuser?: Record<string, number>;
+  /** Standorte, an denen es eine Begegnung gab: "<region>:<nr>" → Zeit (ms). Dort zeigt sich eine Weile niemand mehr. */
+  standortPause?: Record<string, number>;
+  /** Stufe und Kartenlimit, die schon gemeldet wurden: Nach dem Neuladen kommt keine Aufstiegsmeldung für Bekanntes */
+  gemeldet?: { stufe: number; limit: number };
+  /** wann man von welcher Person zuletzt einen Hinweis (Gerücht) bekommen hat: "<ort>:<id>" → Zeit (ms) */
+  hinweisZeit?: Record<string, number>;
+  /**
+   * Wesen, die sich an einem Versteck gezeigt haben (aufgestöbert, herbeigerufen oder nach einem Gerücht gefunden): Kennung → Nummer
+   * des Standorts. Sie bleiben dort stehen, bis man ihre Karte gewonnen hat.
+   */
+  erschienen?: Record<string, number>;
+  /** durchsuchte Verstecke: "<region>:<nr>" → wann zuletzt und wie oft (danach ruht die Stelle eine Weile) */
+  gesucht?: Record<string, Besuch>;
+  /** Rituale an Verstecken (Feuer aufschichten, Stein ins Wasser werfen): "<region>:<nr>" → wann zuletzt und wie oft */
+  ritual?: Record<string, Besuch>;
+  /** gespeicherte Aufstellungen für Duelle (Vorlagen): Name und Karten */
+  vorlagen?: Vorlage[];
+  /**
+   * laufender Gang durch ein Verlies: welches, bei welcher Begegnung man steht, mit welchem Deck man hineingegangen ist, welche
+   * Karten davon schon verbraucht sind und für welche Stufe das Verlies gebaut wurde (alte Spielstände: ohne Deck und Stufe)
+   */
+  verlies?: { key: string; raum: number; verbraucht: string[]; deck?: string[]; stufe?: number };
+  /** geschaffte Verliese: "<region>:<nr>" → wann zuletzt und wie oft (danach ist es eine Weile leer, dann zieht ein neues Wesen ein) */
+  verliese?: Record<string, Besuch>;
+}
+
+export interface Besuch { zeit: number; mal: number }
+export interface Vorlage { name: string; karten: string[] }
+export const besucht = (alt: Record<string, Besuch> | undefined, key: string, jetzt = Date.now()): Record<string, Besuch> =>
+  ({ ...alt, [key]: { zeit: jetzt, mal: (alt?.[key]?.mal ?? 0) + 1 } });
+
+/** So lange ruht ein Versteck, nachdem man es durchsucht hat */
+export const SUCH_PAUSE_MS = 5 * 60 * 1000;
+/** So lange dauert es, bis ein Ritual an derselben Stelle wieder wirkt */
+export const RITUAL_PAUSE_MS = 15 * 60 * 1000;
+/** So lange ist ein Verlies leer, nachdem man sein Wesen besiegt hat */
+export const VERLIES_PAUSE_MS = 20 * 60 * 1000;
+/** Höchstens so viele Vorlagen merkt sich das Spiel */
+export const VORLAGEN_MAX = 12;
+
+/** Speichert eine Aufstellung unter einem Namen (derselbe Name überschreibt); die älteste weicht, wenn es zu viele werden */
+export function vorlageSpeichern(s: Stand, name: string, karten: string[]): Stand {
+  const n = name.trim().slice(0, 40);
+  if (!n || !karten.length) return s;
+  const rest = (s.vorlagen ?? []).filter(v => v.name !== n);
+  return { ...s, vorlagen: [...rest, { name: n, karten: [...karten] }].slice(-VORLAGEN_MAX) };
+}
+export const vorlageLoeschen = (s: Stand, name: string): Stand => ({ ...s, vorlagen: (s.vorlagen ?? []).filter(v => v.name !== name) });
+
+/** So lange erzählt eine Person nichts Neues, nachdem sie einen Hinweis gegeben hat */
+export const HINWEIS_PAUSE_MS = 4 * 60 * 1000;
+
+/** So lange ruht ein Standort nach einer Begegnung: Man kann dort nicht ein Wesen nach dem anderen holen */
+export const STANDORT_PAUSE_MS = 10 * 60 * 1000;
+
+/** So lange ist ein Haus nach dem Verlassen leer: Wer hinausläuft und gleich wieder hineinkommt, trifft niemanden */
+export const HAUS_PAUSE_MS = 5 * 60 * 1000;
+
+/** So lange zeigt sich ein getroffenes Wesen für dieselbe Person nicht wieder: man soll ein Gebiet nicht abgrasen */
+export const RESPAWN_MS = 10 * 60 * 1000;
+
+/**
+ * Eine Karte gewinnen: Beim ersten Mal wird sie »getroffen«, jedes weitere Mal ist es eine doppelte Karte (zum Tauschen).
+ * Hält außerdem fest, wann man das Wesen getroffen hat (Respawn-Zeit).
+ */
+export function gewinnKarte(s: Stand, id: string, jetzt = Date.now()): { stand: Stand; doppelt: boolean } {
+  const schon = s.karten[id] === "getroffen" || s.karten[id] === "studiert";
+  const begegnet = { ...s.begegnet, [id]: jetzt };
+  // gewonnen: Das Wesen verlässt die Stelle, an der es sich gezeigt hat
+  if (s.erschienen && id in s.erschienen) { const erschienen = { ...s.erschienen }; delete erschienen[id]; s = { ...s, erschienen }; }
+  if (!schon) return { stand: { ...mitStufe(s, id, "getroffen"), begegnet }, doppelt: false };
+  return { stand: { ...s, begegnet, kopien: { ...s.kopien, [id]: (s.kopien?.[id] ?? 0) + 1 } }, doppelt: true };
+}
+
+/** Zeigt sich das Wesen gerade nicht (eigene Respawn-Zeit oder von der Sitzung gesperrt)? */
+export const gesperrtBis = (s: Stand, id: string): number => (s.begegnet?.[id] ?? 0) + RESPAWN_MS;
+
+/** Tausch vollzogen: eine Kopie von `gibt` geht, `erhaelt` kommt (neu im Buch oder eine weitere Kopie). Ohne Kopie bleibt alles, wie es war. */
+export function tauschen(s: Stand, gibt: string, erhaelt: string): Stand {
+  if ((s.kopien?.[gibt] ?? 0) < 1) return s;
+  const kopien = { ...s.kopien, [gibt]: (s.kopien?.[gibt] ?? 0) - 1 };
+  if (kopien[gibt] === 0) delete kopien[gibt];
+  const hat = s.karten[erhaelt] === "getroffen" || s.karten[erhaelt] === "studiert";
+  if (hat) kopien[erhaelt] = (kopien[erhaelt] ?? 0) + 1;
+  return hat ? { ...s, kopien } : mitStufe({ ...s, kopien }, erhaelt, "getroffen");
 }
 
 /** Neue Spielerinnen und Spieler beginnen bei Lexi in der Großen Bibliothek der Hauptstadt; das erste Kapitel ist das Dorf. */
@@ -80,6 +195,18 @@ export function begegnungsArt(k: Karte, zufall: () => number = Math.random): Art
   const [lo, hi] = k.aliSpanne ?? [k.ali, k.ali];
   const ali = lo + Math.floor(zufall() * (hi - lo + 1));
   return ali >= 2 ? "help" : ali <= -2 ? "duel" : "riddle";
+}
+
+/**
+ * Die Begegnung steht fest, sobald sich das Wesen zeigt: Wer ablehnt und es noch einmal anspricht, bekommt dieselbe. Neu gewürfelt
+ * wird erst, wenn es nach einem Sieg wiederkommt (`begegnet` ändert sich dann).
+ */
+export function begegnungBeimErscheinen(k: Karte, s: Stand, saat = ""): Art {
+  let a = 0;
+  const text = `${saat}:${k.id}:${s.begegnet?.[k.id] ?? 0}`;
+  for (let i = 0; i < text.length; i++) a = (Math.imul(a, 31) + text.charCodeAt(i)) | 0;
+  a = Math.imul(a ^ (a >>> 15), 0x2c1b3c6d); a = Math.imul(a ^ (a >>> 12), 0x297a2d39); a ^= a >>> 15;
+  return begegnungsArt(k, () => (a >>> 0) / 4294967296);
 }
 
 /** Sehr scheue Wesen (Tarnung 8–9) zeigen sich erst als Rascheln. */
@@ -121,4 +248,23 @@ export function begleiterWaehlen(s: Stand, id: string): Stand {
   if (s.begleiter === id) return { ...s, begleiter: undefined };
   const st = s.karten[id];
   return st === "getroffen" || st === "studiert" ? { ...s, begleiter: id } : s;
+}
+
+/**
+ * Eine Beutekarte (aus dem Deck eines besiegten Trainers oder einer Mimik): eine neue Karte kommt ins Buch, eine schon vorhandene wird
+ * zur Kopie. Anders als bei gewinnKarte beginnt dafür keine Wartezeit für ein Wesen.
+ */
+export function schenkKarte(s: Stand, id: string): { stand: Stand; doppelt: boolean } {
+  const schon = s.karten[id] === "getroffen" || s.karten[id] === "studiert";
+  if (!schon) return { stand: mitStufe(s, id, "getroffen"), doppelt: false };
+  return { stand: { ...s, kopien: { ...s.kopien, [id]: (s.kopien?.[id] ?? 0) + 1 } }, doppelt: true };
+}
+
+/** Welche Karte aus dem Deck des Besiegten als Beute geht: bevorzugt eine, die man noch nicht hat (zufällig), sonst irgendeine als Kopie */
+export function beuteKarte(deck: string[], s: Stand, zufall: () => number, ausser: string[] = []): string | null {
+  const pool = [...new Set(deck)].filter(id => !ausser.includes(id));
+  if (!pool.length) return null;
+  const neu = pool.filter(id => !(s.karten[id] === "getroffen" || s.karten[id] === "studiert"));
+  const wahl = neu.length ? neu : pool;
+  return wahl[Math.floor(zufall() * wahl.length)];
 }

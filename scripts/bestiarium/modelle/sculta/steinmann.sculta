@@ -1,0 +1,9 @@
+# Steinmann (ein Feld): Wegzeichen aus sechs aufeinandergelegten flachen Steinen.
+def platte(sx,sy,sz)=box(sx,sy,sz) | bevel(all,sz*0.32,segs=1)
+ding_s1 = platte(0.62,0.52,0.2) | rot(0,0,12) | move(0,0,0.1) | mat("fels",color=(0.6,0.58,0.55))
+ding_s2 = platte(0.5,0.44,0.18) | rot(3,-2,-25) | move(0.03,0.01,0.28) | mat("fels",color=(0.6,0.58,0.55))
+ding_s3 = platte(0.42,0.36,0.16) | rot(-3,3,40) | move(-0.02,0.02,0.44) | mat("fels",color=(0.6,0.58,0.55))
+ding_s4 = platte(0.34,0.28,0.15) | rot(2,4,-10) | move(0.02,-0.01,0.59) | mat("hell",color=(0.78,0.76,0.72))
+ding_s5 = platte(0.24,0.22,0.13) | rot(-4,-3,30) | move(0,0.01,0.72) | mat("fels",color=(0.6,0.58,0.55))
+ding_s6 = platte(0.15,0.14,0.12) | rot(5,5,0) | move(0.01,0,0.84) | mat("hell",color=(0.78,0.76,0.72))
+ding_k = platte(0.2,0.18,0.12) | rot(0,0,50) | move(0.34,-0.2,0.06) | mat("fels",color=(0.6,0.58,0.55))

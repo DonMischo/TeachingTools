@@ -1,0 +1,10 @@
+# Lagerfeuer (ein Feld): Steinkranz, drei aneinandergelehnte Scheite, Flammen leuchten; daneben ein Sitzstamm.
+_st = box(0.17,0.14,0.12) | bevel(all,0.04,segs=1) | move(0.3,0,0.05) | radial(8) | mat("fels",color=(0.6,0.58,0.55))
+ding_steine = _st
+_scheit = cyl(0.045,0.5,segs=6) | rot(0,32,0) | move(0.12,0,0.2) | radial(3) | mat("scheit_holz",color=(0.36,0.25,0.17))
+ding_scheite = _scheit
+ding_asche = cyl(0.24,0.03,segs=10) | align_z0(0) | mat("asche",color=(0.2,0.18,0.18))
+licht_f1 = revolve([(0,0.08),(0.13,0.1),(0.15,0.2),(0.08,0.36),(0.0,0.56)],segs=6) | mat("flamme",color=(1.0,0.55,0.15))
+licht_f2 = revolve([(0,0.1),(0.07,0.12),(0.085,0.2),(0.04,0.32),(0.0,0.42)],segs=6) | move(0.01,-0.03,0.02) | mat("glut",color=(1.0,0.86,0.35))
+licht_f3 = revolve([(0,0.1),(0.05,0.14),(0.03,0.24),(0.0,0.34)],segs=6) | move(-0.1,0.05,0) | mat("flamme",color=(1.0,0.55,0.15))
+ding_sitz = cyl(0.11,0.52,segs=8,axis=x) | rot(0,0,20) | move(0.1,0.42,0.1) | mat("sitz_holz",color=(0.5,0.34,0.21))

@@ -7,7 +7,7 @@
  */
 import { Sprite } from "@/components/challenge/pixel/Sprite";
 import { KLASSEN, type Karte } from "@/lib/bestiarium/daten";
-import { bildOrt, kreaturBild, KREATUR_SEITE, ZEILEN_MS } from "@/lib/pixel/kreaturen";
+import { kreaturBild, KREATUR_SEITE, zeilenBilder, ZEILEN_MS } from "@/lib/pixel/kreaturen";
 import BILDER from "@/lib/bestiarium/bilder.json";
 
 /** Wesen mit durchgesehenem Kartenbild (scripts/bestiarium/wesen_bilder.py; erst nach der Durchsicht eintragen) */
@@ -19,7 +19,7 @@ export function WesenBild({ karte, groesse = 96, zeile = 0, schatten = false, sp
   const filter = schatten ? "brightness(0) opacity(0.55)" : undefined;
   if (karte.sprite) {
     const scale = groesse / KREATUR_SEITE;
-    const frames = [0, 1, 2, 3].map(i => ({ ...bildOrt(zeile * 4 + i), w: KREATUR_SEITE, h: KREATUR_SEITE }));
+    const frames = zeilenBilder(zeile);
     return (
       <span className="inline-block" style={{ filter, transform: spiegeln ? "scaleX(-1)" : undefined, width: groesse, height: groesse }}>
         <Sprite src={kreaturBild(karte.sprite)} frame={frames[0]} scale={scale} animation={{ frames, fps: 1000 / ZEILEN_MS[zeile] }} />

@@ -57,7 +57,9 @@ describe("Drei Orte: Regeln", () => {
     d = legen(d, { karte: "banshee", ort: 0 }); // Geist verliert die Arena
     d = legen(d, { karte: "cerberos", ort: 1 }); // Stein 3
     d = passen(d);
-    d = passen(d); // Seite 0 passt mit Arena und Stein vorn
+    d = passen(d);
+    d = passen(d);
+    d = passen(d); // Seite 0 passt zweimal in Folge, mit Arena und Stein vorn
     expect(d.runde).toBe(2);
     expect(d.seiten[0].punkte).toBe(1);
     expect(d.seiten[1].hand).toContain("banshee"); // Spuk: zurück auf die Hand
@@ -78,7 +80,10 @@ describe("Drei Orte: Regeln", () => {
     expect(d.runde).toBe(1);
     d = passen(d); // Seite 1 passt
     expect(d.runde).toBe(1);
-    d = passen(d); // Seite 0 passt gleich danach: zwei in Folge
+    d = passen(d); // Seite 0 passt zum ersten Mal in Folge: noch kein Ende
+    expect(d.runde).toBe(1);
+    d = passen(d); // Seite 1 passt wieder
+    d = passen(d); // Seite 0 passt zum zweiten Mal in Folge
     expect(d.runde).toBe(2);
   });
 
@@ -126,7 +131,7 @@ describe("Drei Orte: Computergegner", () => {
   it("Nachdenken schlägt Zufall deutlich", () => {
     let siege = 0;
     for (let i = 0; i < 60; i++) if (spiele("mittel", "zufall", `z${i}`).ende === "sieg0") siege++;
-    expect(siege).toBeGreaterThan(45);
+    expect(siege).toBeGreaterThan(36);   // klar über der Hälfte von 60; Auffüllen der Hand und das sofortige Ende bei leerer Hand in Runde 3 nützen auch dem Zufallsspieler
   });
   it("wer beginnt, hat keinen großen Vorteil", () => {
     let starterSiege = 0, entschieden = 0;
@@ -140,5 +145,151 @@ describe("Drei Orte: Computergegner", () => {
     if (process.env.MESSEN) throw new Error("STARTER " + quote + " " + entschieden);
     expect(quote).toBeGreaterThan(0.35);
     expect(quote).toBeLessThan(0.65);
+  });
+});
+
+describe("Nachziehen vor der nächsten Runde", () => {
+  it("wer sechs Karten gespielt hat, bekommt die restlichen vier; wer wenig gespielt hat, mindestens zwei", () => {
+    const zwoelf = KARTEN.slice(0, 12).map(x => x.id);
+    const gegner = KARTEN.slice(12, 24).map(x => x.id);
+    let d = neuesDuell(zwoelf, gegner, () => 0.4, { beginnt: 0 });
+    expect(d.seiten[0].hand.length).toBe(9);   // wer beginnt, hat eine mehr
+    // Seite 0 legt je 2 Karten an drei Orten (6), Seite 1 passt gleich; dann endet die Runde über Pässe
+    const ids = [...d.seiten[0].hand];
+    let n = 0;
+    for (let i = 0; i < 6 && !d.ende; i++) {
+      d = legen(d, { karte: ids[n++], ort: Math.floor(i / 2) });
+      d = passen(d);   // Seite 1 passt
+    }
+    expect(d.seiten[0].stapel.length).toBe(3);
+    while (d.runde === 1 && !d.ende) d = passen(d);
+    expect(d.runde).toBe(2);
+    expect(d.seiten[0].stapel.length).toBe(0);                       // der ganze Stapel kam auf die Hand
+    expect(d.seiten[0].hand.length).toBe(9 - 6 + 3);                  // 3 übrig + 3 nachgezogen
+    // Seite 1 hat nichts gespielt: Hand 8 (voll), zieht mindestens 2 nach
+    expect(d.seiten[1].hand.length).toBe(8 + 2);
+  });
+});
+
+import { kniffeNach, proOrtVon } from "@/lib/bestiarium/duell";
+describe("Runde 3 und Kniff", () => {
+  it("Runde 3: Wer keine Karte mehr hat, verliert nicht sofort: Der andere darf noch bis zu zwei Karten legen, dann wird gewertet", () => {
+    const zwoelf = KARTEN.slice(0, 12).map(x => x.id), gegner = KARTEN.slice(12, 24).map(x => x.id);
+    let d = neuesDuell(zwoelf, gegner, () => 0.4, { beginnt: 0 });
+    d = { ...d, runde: 3, seiten: [{ ...d.seiten[0], hand: [d.seiten[0].hand[0]], stapel: [] }, { ...d.seiten[1], stapel: [] }] };
+    d = legen(d, { karte: d.seiten[0].hand[0], ort: 0 });   // Seite 0 legt ihre letzte Karte
+    expect(d.seiten[0].hand.length).toBe(0);
+    expect(d.ende).toBeUndefined();
+    expect(d.amZug).toBe(1);
+    d = legen(d, { karte: d.seiten[1].hand[0], ort: 1 });   // erste Karte des Gegners
+    expect(d.ende).toBeUndefined();
+    expect(d.amZug).toBe(1);                                 // Seite 0 kann nicht mehr: Seite 1 ist wieder dran
+    d = legen(d, { karte: d.seiten[1].hand[0], ort: 2 });   // zweite Karte: jetzt wird gewertet
+    expect(d.ende).toBeDefined();
+    expect(d.seiten[1].hand.length).toBeGreaterThan(0);      // die gesparten Karten bleiben nicht ungenutzt verloren: Er hat sie gespielt, bis das Limit griff
+    // in Runde 1 geht es mit leerer Hand einfach weiter
+    let e = neuesDuell(zwoelf, gegner, () => 0.4, { beginnt: 0 });
+    e = { ...e, seiten: [{ ...e.seiten[0], hand: [e.seiten[0].hand[0]], stapel: [] }, e.seiten[1]] };
+    e = legen(e, { karte: e.seiten[0].hand[0], ort: 0 });
+    expect(e.ende).toBeUndefined();
+    expect(e.nachspiel).toBeUndefined();
+  });
+  it("Hat eine Seite für Runde 3 gar keine Karten mehr, gewinnt die andere die Runde kampflos", () => {
+    const zwoelf = KARTEN.slice(0, 12).map(x => x.id), gegner = KARTEN.slice(12, 24).map(x => x.id);
+    let d = neuesDuell(zwoelf, gegner, () => 0.4, { beginnt: 0 });
+    d = { ...d, runde: 2, seiten: [{ ...d.seiten[0], hand: [], stapel: [] }, { ...d.seiten[1] }] };
+    for (let i = 0; i < 12 && d.runde === 2 && !d.ende; i++) d = passen(d);
+    expect(d.ende).toBe("sieg1");
+    expect(d.rundenSieger.at(-1)).toBe(1);
+    expect(d.letzte?.runde).toBe(3);
+    // beide ohne Karten: die Runde endet unentschieden
+    let e = neuesDuell(zwoelf, gegner, () => 0.4, { beginnt: 0 });
+    e = { ...e, runde: 2, seiten: [{ ...e.seiten[0], hand: [], stapel: [] }, { ...e.seiten[1], hand: [], stapel: [] }] };
+    for (let i = 0; i < 12 && e.runde === 2 && !e.ende; i++) e = passen(e);
+    expect(e.ende).toBe("remis");
+  });
+  it("Kniff wird nur angeboten, wenn nach dem Legen noch ein Platz frei ist", () => {
+    const zwoelf = KARTEN.slice(0, 12).map(x => x.id), gegner = KARTEN.slice(12, 24).map(x => x.id);
+    const d = neuesDuell(zwoelf, gegner, () => 0.4, { beginnt: 0 });
+    const cap = proOrtVon(d, 0);
+    const voll = (n: number) => Array.from({ length: cap }, (_, i) => ({ id: zwoelf[(n * cap + i) % 12], fluch: 0 }));
+    // Orte 0 und 1 voll, Ort 2 hat nur einen freien Platz: Wer dort legt, kann nichts mehr versetzen
+    const brett = { ...d, feld: [[voll(0), []], [voll(1), []], [voll(2).slice(0, cap - 1), []]] as typeof d.feld };
+    expect(kniffeNach(brett, 0, 2)).toEqual([]);
+    // Legt man an einen vollen-Rand-Ort mit Platz an anderer Stelle, bleibt ein Ziel
+    const brett2 = { ...d, feld: [[voll(0).slice(0, cap - 1), []], [voll(1), []], [voll(2).slice(0, cap - 2), []]] as typeof d.feld };
+    expect(kniffeNach(brett2, 0, 2).length).toBeGreaterThan(0);
+  });
+});
+
+import { heimVon } from "@/lib/bestiarium/duell";
+import { karteMit } from "@/lib/bestiarium/daten";
+describe("Heimatort der Wildnis: der erste gewählte Ort", () => {
+  it("Wildnis bekommt +2 am Heimatort der eigenen Seite, nicht am Heimatort des Gegners; ohne Wahl gilt der geloste", () => {
+    const wild = KARTEN.find(x => x.klasse === "wild")!.id;
+    const rest = KARTEN.filter(x => x.id !== wild).slice(0, 11).map(x => x.id);
+    const orte: ["arena", "kreis", "stein"] = ["arena", "kreis", "stein"];
+    const duell = (heimOrte?: ["arena" | "kreis" | "stein" | undefined, "arena" | "kreis" | "stein" | undefined]) =>
+      neuesDuell([wild, ...rest], [wild, ...rest.slice().reverse()], () => 0.4, { orte, beginnt: 0, heim: 2, heimOrte });
+    const d = duell(["kreis", "arena"]);
+    expect(heimVon(d, 0)).toBe(1);
+    expect(heimVon(d, 1)).toBe(0);
+    const mitWild = (ort: number) => {
+      let x = { ...d, seiten: [{ ...d.seiten[0], hand: [wild] }, d.seiten[1]] as typeof d.seiten };
+      x = legen(x, { karte: wild, ort });
+      return wertAn(x, ort, 0, 0) - karteMit(wild)!.werte[ORTE_WERT[orte[ort]]];
+    };
+    expect(mitWild(1)).toBe(2);   // eigener Heimatort (Zauberkreis)
+    expect(mitWild(0)).toBe(0);   // Heimatort des Gegners zählt nicht für mich
+    expect(mitWild(2)).toBe(0);
+    // keine Wahl: der geloste Ort (heim = 2) gilt für beide Seiten
+    const e = duell(undefined);
+    expect([heimVon(e, 0), heimVon(e, 1)]).toEqual([2, 2]);
+    expect(heimVon(duell([undefined, "stein"]), 0)).toBe(2);
+  });
+});
+const ORTE_WERT = { arena: "phy", kreis: "mag", stein: "int" } as const;
+
+describe("Fluch bleibt an der Karte, auch beim Versetzen (beide Seiten gleich)", () => {
+  it("meine verfluchte Karte behält den Fluch nach dem Kniff, ebenso die verfluchte Karte des Gegners", () => {
+    const schatten = KARTEN.find(x => x.klasse === "shadow")!.id, volk = KARTEN.find(x => x.klasse === "folk")!.id;
+    const andere = KARTEN.filter(x => !["shadow", "folk"].includes(x.klasse)).slice(0, 24).map(x => x.id);
+    const start = () => {
+      const d = neuesDuell([volk, schatten, ...andere.slice(0, 10)], [volk, schatten, ...andere.slice(10, 20)], () => 0.4, { beginnt: 0, orte: ["arena", "kreis", "stein"] });
+      return { ...d, seiten: [{ ...d.seiten[0], hand: [andere[0], volk, schatten] }, { ...d.seiten[1], hand: [andere[10], volk, schatten] }] as typeof d.seiten };
+    };
+    // Gegner verflucht meine Karte, ich versetze sie
+    let d = start();
+    d = legen(d, { karte: andere[0], ort: 0 });
+    d = legen(d, { karte: schatten, ort: 0 });
+    expect(d.feld[0][0][0].fluch).toBe(-2);
+    d = legen(d, { karte: volk, ort: 2, kniff: { von: 0, i: 0, nach: 1 } });
+    expect(d.feld[1][0][0]).toMatchObject({ id: andere[0], fluch: -2 });
+    // Ich verfluche seine Karte, er versetzt sie
+    d = start();
+    d = { ...d, amZug: 1 };
+    d = legen(d, { karte: andere[10], ort: 0 });
+    d = legen(d, { karte: schatten, ort: 0 });
+    expect(d.feld[0][1][0].fluch).toBe(-2);
+    d = legen(d, { karte: volk, ort: 2, kniff: { von: 0, i: 0, nach: 1 } });
+    expect(d.feld[1][1][0]).toMatchObject({ id: andere[10], fluch: -2 });
+  });
+});
+
+import { kniffZielFrei } from "@/lib/bestiarium/duell";
+describe("Kniff-Ziel bei größerem Platz je Ort", () => {
+  it("bei 3 (und 4, 5) Karten je Ort darf man an einen Ort mit Karten versetzen, solange nach dem Legen noch Platz ist", () => {
+    const eigene = KARTEN.slice(0, 12).map(x => x.id), gegner = KARTEN.slice(12, 24).map(x => x.id);
+    for (const cap of [2, 3, 4, 5]) {
+      const d0 = neuesDuell(eigene, gegner, () => 0.4, { beginnt: 0, proOrt: [cap, cap] });
+      const mit = (n: number[]) => ({ ...d0, feld: n.map(c => [Array.from({ length: c }, (_, i) => ({ id: eigene[i], fluch: 0 })), []]) as typeof d0.feld });
+      // Karte liegt an Ort 0 (von); die Volk-Karte kommt an Ort 2. Ziel Ort 1 hat cap − 1 Karten: frei. Mit cap Karten: voll.
+      expect(kniffZielFrei(mit([1, cap - 1, 0]), 0, 2, 0, 1), `cap ${cap} Ziel mit ${cap - 1}`).toBe(true);
+      expect(kniffZielFrei(mit([1, cap, 0]), 0, 2, 0, 1), `cap ${cap} Ziel voll`).toBe(false);
+      // Ziel ist der Ort der neuen Karte: Dort belegt sie einen Platz
+      expect(kniffZielFrei(mit([1, 0, cap - 2]), 0, 2, 0, 2), `cap ${cap} eigener Ort mit ${cap - 2}`).toBe(true);
+      expect(kniffZielFrei(mit([1, 0, cap - 1]), 0, 2, 0, 2), `cap ${cap} eigener Ort mit ${cap - 1}`).toBe(false);
+      expect(kniffZielFrei(mit([1, 0, 0]), 0, 2, 0, 0)).toBe(false);   // nicht an den eigenen Ort zurück
+    }
   });
 });

@@ -9,42 +9,79 @@
 import { useEffect, useRef, useState } from "react";
 import { useLauf, type WeltProps } from "./lauf";
 import { Leiste } from "./Welt";
-import { baueSzene, type Person3D, type Welt3DSzene } from "./drei/szene";
+import { holeSzene, verwerfeBuehne, type Person3D, type Welt3DSzene } from "./drei/szene";
 import type { Detail } from "./drei/leicht";
+import { STREIF_MS } from "@/lib/bestiarium/weltbau";
+import type { Avatar } from "@/components/gebaeude/avatar";
 
-export default function Welt3D(props: WeltProps & { ort: string; detail: Detail; hinweis?: { laden: string; fehler: string } }) {
+/** Wie viele Welt-Ansichten gerade eingehängt sind; ist keine mehr da, gibt die Bühne nach einer Weile ihren Speicher frei */
+let eingehaengt = 0;
+const FREIGABE_NACH_MS = 20000;
+
+export default function Welt3D(props: WeltProps & { ort: string; detail: Detail; avatar?: Avatar; hinweis?: { laden: string; fehler: string } }) {
   const { karte, objekte, pausiert, ort, detail } = props;
   const { pos, nah, ruhig, lage, begleiterLage, schleicht, schritt, ansprechen, zuObjekt, schleichen, maus } = useLauf(props);
-  const leinwand = useRef<HTMLCanvasElement>(null);
+  const huelle = useRef<HTMLDivElement>(null);
   const szene = useRef<Welt3DSzene | null>(null);
   const marken = useRef(new Map<string, HTMLElement>());
+  const gezeigt = useRef(new Map<string, [number, number]>());
+  const letzteMs = useRef(0);
   const liste = useRef(objekte);
   liste.current = objekte;
   const [zustand, setZustand] = useState<"laden" | "bereit" | "fehler">("laden");
   // Leute als 3D-Figuren: neu bauen nur, wenn sich jemand ändert
   const personen: Person3D[] = objekte.filter(o => o.figur3d).map(o => ({ id: o.id, p: o.p, figur: o.figur3d! }));
-  const personenSchluessel = personen.map(p => `${p.id}@${p.p}`).join("|");
+  // Der Schlüssel enthält nur, WER da ist (nicht wo): Gehende Leute bauen die Szene nicht neu, sie schreiten dorthin (setzeLeute)
+  const personenSchluessel = personen.map(p => `${p.id}:${typeof p.figur === "string" ? p.figur : "m"}`).join("|");
   const personenRef = useRef(personen);
   personenRef.current = personen;
+  const avatarRef = useRef(props.avatar);
+  avatarRef.current = props.avatar;
+
+  useEffect(() => {
+    eingehaengt++;
+    return () => {
+      eingehaengt--;
+      setTimeout(() => { if (eingehaengt === 0) verwerfeBuehne(); }, FREIGABE_NACH_MS);
+    };
+  }, []);
+  // Figurwechsel: nur die Spielfigur tauschen, die Welt bleibt stehen
+  useEffect(() => { szene.current?.setzeFigur(props.avatar); }, [props.avatar]);
+  const orteKey = personen.map(p => `${p.id}@${p.p}`).join("|");
+  useEffect(() => { szene.current?.setzeLeute(personenRef.current); }, [orteKey]);
 
   useEffect(() => {
     let weg = false;
     let s: Welt3DSzene | null = null;
     setZustand("laden");
-    baueSzene(leinwand.current!, ort, karte, { detail, ruhig, lage: () => lage.current, personen: personenRef.current, saat: props.saat }).then(neu => {
-      if (weg) { neu.ende(); return; }
+    holeSzene(huelle.current!, ort, karte, { detail, ruhig, lage: () => lage.current, personen: personenRef.current, saat: props.saat, avatar: avatarRef.current }).then(neu => {
+      if (weg) { neu.pause(); return; }
       s = szene.current = neu;
       let bildNr = 0;
       const verdeckt = new Map<string, boolean>();
       neu.beiBild(() => {
         bildNr++;
+        const jetztMs = performance.now();
+        const dtS = Math.min(0.1, (jetztMs - letzteMs.current) / 1000);
+        letzteMs.current = jetztMs;
         const L = lage.current;
         const ich = neu.aufSchirm(L.x, L.y, 0.7);
         const sicht = neu.durchsicht();
         for (const [i, o] of liste.current.entries()) {
           const el = marken.current.get(o.id);
           if (!el) continue;
-          const a = neu.aufSchirm(o.p[0] + 0.5, o.p[1] + 0.62);
+          // Wesen schreiten von Feld zu Feld, statt zu springen: Die angezeigte Lage folgt der echten Lage weich
+          const z = gezeigt.current.get(o.id) ?? [o.p[0], o.p[1]];
+          const dx = o.p[0] - z[0], dy = o.p[1] - z[1];
+          const lang = Math.hypot(dx, dy);
+          if (lang > 3) { z[0] = o.p[0]; z[1] = o.p[1]; }   // weiter weg (Ortswechsel): gleich dort
+          else if (lang > 0.001) {
+            // gleichmäßig wie die Spielfigur: gleiche Geschwindigkeit bis zum Ziel, kein Anlaufen und Abbremsen
+            const schritt = Math.min(lang, (1000 / STREIF_MS) * 1.1 * dtS);
+            z[0] += (dx / lang) * schritt; z[1] += (dy / lang) * schritt;
+          }
+          gezeigt.current.set(o.id, z);
+          const a = neu.aufSchirm(z[0] + 0.5, z[1] + 0.62);
           el.style.display = a.sichtbar ? "" : "none";
           el.style.transform = `translate(${a.x}px, ${a.y}px) translate(-50%, -100%) scale(${(a.feld / 32).toFixed(3)})`;
           el.style.zIndex = String(Math.round(a.y));
@@ -68,7 +105,7 @@ export default function Welt3D(props: WeltProps & { ort: string; detail: Detail;
       });
       setZustand("bereit");
     }).catch(() => { if (!weg) setZustand("fehler"); });
-    return () => { weg = true; s?.ende(); szene.current = null; };
+    return () => { weg = true; s?.beiBild(null); s?.pause(); szene.current = null; };
   }, [karte, ort, detail, ruhig, lage, begleiterLage, personenSchluessel, props.saat]);
 
   const merke = (id: string) => (el: HTMLElement | null) => { if (el) marken.current.set(id, el); else marken.current.delete(id); };
@@ -80,7 +117,7 @@ export default function Welt3D(props: WeltProps & { ort: string; detail: Detail;
         role="application" aria-label="Karte"
         onPointerDown={e => { if ((e.target as HTMLElement).closest("button")) return; e.currentTarget.setPointerCapture(e.pointerId); maus.runter(punkt(e)); }}
         onPointerMove={e => maus.bewegt(punkt(e))} onPointerUp={e => maus.hoch(punkt(e))} onPointerCancel={() => maus.weg()}>
-        <canvas ref={leinwand} className="absolute inset-0 h-full w-full" style={{ cursor: "pointer" }} />
+        <div ref={huelle} className="absolute inset-0" />
         {zustand === "bereit" && objekte.map(o => {
           const istNah = nah?.id === o.id;
           return (

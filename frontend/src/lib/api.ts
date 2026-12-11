@@ -1335,6 +1335,15 @@ const pixelPfad = (z: MausZugang | undefined, rest: string) =>
   z ? `pixel/sitzung/${encodeURIComponent(z.code)}/${rest}` : `pixel/${rest}`;
 const pixelKopf = (z?: MausZugang): RequestInit => (z?.token ? { headers: { Authorization: `Bearer ${z.token}` } } : {});
 
+/** Bestiarium, geteilte Welt: Zeiten sind Restsekunden (der Server rechnet, nicht der Browser) */
+export type BestiariumTausch = { id: number; von: string; gibt: string; will: string | null; status: "offen" | "getauscht" | "zurueck"; mit: string | null; bekommt: string | null; meins: boolean };
+export type BestiariumWelt = {
+  sperren: { wesen: string; rest: number; von: string }[];
+  mimiken: { truhe: string; schatz: number; besiegt_von: string | null; rest: number }[];
+  tausch: BestiariumTausch[];
+};
+const bestiariumKopf = (z: MausZugang): RequestInit => (z.token ? { headers: { Authorization: `Bearer ${z.token}` } } : {});
+
 /** Geschichte der Medien: geschaffte Stationen + Bestwerte (api/routers/medien.py) */
 export type MedienStand = { geschafft: string[]; erprobt?: string[]; eilbote: number; sortieren: number };
 
@@ -1838,6 +1847,24 @@ export const api = {
       }),
     /** Nur Admin — für unpassende Gastnamen. */
     loeschen: (id: number) => apiFetch<void>(`bestenlisten/eintrag/${id}`, { method: "DELETE" }),
+  },
+
+  // Bestiarium: geteilte Welt in der Sitzung (Sperren nach Funden, Mimik-Hort, Tausch) — api/routers/bestiarium.py
+  bestiarium: {
+    welt: (z: MausZugang) => apiFetch<BestiariumWelt>(`bestiarium/${encodeURIComponent(z.code)}/welt`, bestiariumKopf(z)),
+    gefunden: (z: MausZugang, wesen: string) => apiFetch<{ rest: number }>(`bestiarium/${encodeURIComponent(z.code)}/gefunden`, { method: "POST", body: JSON.stringify({ wesen }), ...bestiariumKopf(z) }),
+    mimikBeute: (z: MausZugang, truhe: string, taler: number) =>
+      apiFetch<{ schatz: number }>(`bestiarium/${encodeURIComponent(z.code)}/mimik/${encodeURIComponent(truhe)}/beute`, { method: "POST", body: JSON.stringify({ taler }), ...bestiariumKopf(z) }),
+    mimikBesiegt: (z: MausZugang, truhe: string) =>
+      apiFetch<{ hort: number; schon: boolean; von: string | null }>(`bestiarium/${encodeURIComponent(z.code)}/mimik/${encodeURIComponent(truhe)}/besiegt`, { method: "POST", ...bestiariumKopf(z) }),
+    tauschAnbieten: (z: MausZugang, gibt: string, will: string | null) =>
+      apiFetch<BestiariumTausch>(`bestiarium/${encodeURIComponent(z.code)}/tausch`, { method: "POST", body: JSON.stringify({ gibt, will }), ...bestiariumKopf(z) }),
+    tauschAnnehmen: (z: MausZugang, id: number, gib: string) =>
+      apiFetch<{ erhaelt: string; gibt: string }>(`bestiarium/${encodeURIComponent(z.code)}/tausch/${id}/annehmen`, { method: "POST", body: JSON.stringify({ gib }), ...bestiariumKopf(z) }),
+    tauschAbholen: (z: MausZugang, id: number) =>
+      apiFetch<{ erhaelt: string; gibt: string }>(`bestiarium/${encodeURIComponent(z.code)}/tausch/${id}/abholen`, { method: "POST", ...bestiariumKopf(z) }),
+    tauschZurueck: (z: MausZugang, id: number) =>
+      apiFetch<void>(`bestiarium/${encodeURIComponent(z.code)}/tausch/${id}`, { method: "DELETE", ...bestiariumKopf(z) }),
   },
 
   // Werbeauktion zu »Klikk« — über den Sitzungscode, auch für Gäste

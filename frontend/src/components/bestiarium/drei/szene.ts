@@ -16,6 +16,8 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { baueAvatar, ladeAvatar, type Avatar } from "@/components/gebaeude/avatar";
 import { beendeAvatar, bewegeAvatar, tickAvatare } from "@/components/gebaeude/avatarModell";
+import { STREIF_MS } from "@/lib/bestiarium/weltbau";
+import { entsorge } from "@/components/gebaeude/szene";
 import { begehbar, zufallAus, type Punkt, type RegionKarte } from "@/lib/bestiarium/welt";
 import { BIOTOP, rausch, type BiotopArt } from "@/lib/bestiarium/umland";
 import { maleBoden3D } from "../umlandBild";
@@ -23,6 +25,7 @@ import { maleBoden3D } from "../umlandBild";
 export const MODELL_URL = "/modelle/bestiarium/bestiarium.glb";
 import type { Lage } from "../lauf";
 import { webglDa, type Detail } from "./leicht";
+import { handwerkTeile } from "./handwerk3d";
 
 export { webglDa };
 export type { Detail, Lage };
@@ -68,6 +71,7 @@ const ARTEN: Record<string, [Record<string, number>, Record<string, number>]> = 
   graveyard: [{}, { dunkeltanne: 4, dunkel: 3, tot: 3 }],
   moor: [{ birke: 4, eiche: 1, herbst: 1, tanne: 1 }, { tot: 4, weide: 3, birke: 2, dunkel: 2 }],
   caves: [{ tanne: 3, birke: 1 }, {}],
+  mountains: [{ tanne: 5, dunkeltanne: 2, birke: 1 }, {}],
 };
 const DUNKEL_AB: Record<string, number> = { forest: 30, dark_forest: 0, graveyard: 0, moor: 26 };
 
@@ -76,6 +80,7 @@ const STIMMUNG: Record<string, Stimmung> = {
   tag: { himmel: 0xd6e9ff, boden: 0xcfae7c, hemi: 1.2, sonne: 0xffe6b8, staerke: 2.9, grund: 0x4f8f45 },
   mythic_forest: { himmel: 0xf0f4ff, boden: 0xc8d498, hemi: 1.3, sonne: 0xfff0d2, staerke: 2.5, grund: 0x5fa85a },
   moor: { himmel: 0xc4d4c8, boden: 0x5a6a48, hemi: 1.0, sonne: 0xe8e4c0, staerke: 1.6, nebel: [0x7c9080, 16, 40], grund: 0x35483a },
+  mountains: { himmel: 0xdcecff, boden: 0xb4aca4, hemi: 1.3, sonne: 0xfff2dc, staerke: 2.8, grund: 0x6c8c60 },
   caves: { himmel: 0x8a7a9a, boden: 0x3a2c30, hemi: 0.85, sonne: 0xffc890, staerke: 1.3, nebel: [0x1a1420, 14, 38], grund: 0x120e16 },
   dark_forest: { himmel: 0xa8c0b0, boden: 0x34503c, hemi: 0.85, sonne: 0xd4e4cc, staerke: 1.2, nebel: [0x55756a, 13, 36], grund: 0x21382c },
   graveyard: { himmel: 0x8298dc, boden: 0x2a3050, hemi: 0.9, sonne: 0xbccaff, staerke: 1.3, nebel: [0x242c4c, 15, 40], grund: 0x171c30 },
@@ -84,13 +89,18 @@ const STIMMUNG: Record<string, Stimmung> = {
 
 /** Grundriss der Möbel (Breite, Tiefe) wie in welt_verbinden.py, und ihr Modell */
 const MOEBEL: Record<string, [number, number, string]> = {
-  kamin: [2, 1, "m_kamin"], schrank: [3, 1, "m_schrank"], bett: [1, 2, "m_bett"], tisch: [3, 2, "m_tisch"], stuhl: [1, 1, "m_stuhl"],
+  kamin: [2, 1, "m_kamin"], schrank: [3, 1, "m_schrank"], bett: [1, 2, "m_bett"], tisch: [2, 2, "m_tisch"], stuhl: [1, 1, "m_stuhl"],
   pflanze: [1, 1, "m_pflanze"], kommode: [3, 1, "m_kommode"], regal: [3, 1, "m_regal"], theke: [3, 2, "m_theke"], ofen: [2, 1, "m_ofen"],
   fass: [1, 1, "fass"], kiste: [1, 1, "kiste"], sack: [1, 1, "sack"], muehlstein: [2, 2, "m_muehlstein"], saeule: [1, 1, "m_saeule"],
   pult: [1, 1, "m_pult"], tafel: [3, 1, "m_tafel"], thron: [1, 1, "m_thron"], altar: [3, 2, "m_altar"], kirchenbank: [3, 1, "m_kirchenbank"],
   sarkophag: [2, 2, "m_sarkophag"],
 };
 const RAUMHOEHE: Record<string, number> = { kathedrale: 7, bibliothek: 4.4, rittersaal: 4.4, rathaus: 3.4, kapelle: 3.8, gruft: 3, gildenhaus: 3.2, ratssaal: 3.2, lesesaal: 3.4, dachboden: 2.1, turm: 3, wachstube: 3, turmkammer: 3 };
+/** Modelle der Region Gebirge (baue.py, gebirge()): Grundriss (Breite, Tiefe) wie in gebirge_hoehlen_raster.py */
+const GEBIRGSDING: Record<string, [number, number]> = {
+  gipfel1: [4, 4], gipfel2: [3, 3], findling: [2, 2], berghoehle: [3, 2], stollen: [3, 2], berghuette: [3, 2], steinmann: [1, 1], wegweiser: [1, 1],
+  bergkiefer: [2, 2], schneetanne: [2, 2], gipfelkreuz: [1, 1], lagerfeuer: [1, 1],
+};
 const WANDFARBE: Record<string, number> = { putz: 0xf1e5c9, holz: 0x9c6c46, stein: 0xbab5a9 };
 
 interface Platz { modell: string; x: number; z: number; y?: number; s?: number; sy?: number; r?: number; farbe?: number; /** eigene Farbe für Fahnen und Tücher */ tuch?: number }
@@ -147,9 +157,15 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
       if (w < 0.09) out.push({ modell: rnd() < 0.5 ? "busch1" : "busch2", x: cx, z: cz, s: 0.9 + rnd() * 0.5, r: rnd() * 6.28, farbe: KRONE.busch });
       else if (w < 0.13 && detail === 1) baum(baumart(x, y), cx, cz, 0);
     } else if (c === "#" && !k.innen) {
-      const quer = istWand(x - 1, y) || istWand(x + 1, y), laengs = istWand(x, y - 1) || istWand(x, y + 1);
-      if (quer || !laengs) out.push({ modell: "mauer", x: cx, z: cz });
-      if (laengs) out.push({ modell: "mauer", x: cx, z: cz, r: Math.PI / 2 });
+      const l = istWand(x - 1, y), r = istWand(x + 1, y), o = istWand(x, y - 1), u = istWand(x, y + 1);
+      const quer = l || r, laengs = o || u, ecke = quer && laengs;
+      // In Ecken und Abzweigen rücken die Stücke zu ihrem Nachbarn und ein Eckpfeiler schließt die Lücke (statt eines Kreuzes)
+      const zu = (a: boolean, b: boolean) => (a && !b ? -0.2 : b && !a ? 0.2 : 0);
+      if (quer || !laengs) out.push({ modell: "mauer", x: cx + (ecke ? zu(l, r) : 0), z: cz });
+      if (laengs) out.push({ modell: "mauer", x: cx, z: cz + (ecke ? zu(o, u) : 0), r: Math.PI / 2 });
+      if (ecke) out.push({ modell: "mauerecke", x: cx, z: cz });
+      // Anschluss an einen Turm (»Y«): ein Mauerstück reicht ins Turmfeld hinein, sonst bleibt zwischen Rundung und Mauer ein Spalt
+      for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) if (z(x + dx, y + dy, ".") === "Y") out.push({ modell: "mauer", x: cx + dx, z: cz + dy, r: dx ? 0 : Math.PI / 2 });
     } else if (c === "%") out.push({ modell: "ruine", x: cx, z: cz, r: Math.floor(rnd() * 4) * Math.PI / 2 });
     else if (c === "|") {
       const quer = z(x - 1, y, ".") === "|" || z(x + 1, y, ".") === "|";
@@ -190,7 +206,8 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
         if (saeulen.some(s => s.x === o.x && s.y === o.y + 3)) out.push({ modell: "m_bogen", x: cx, z: cz + 1.5, y: h - 1.5 });
         continue;
       }
-      out.push({ modell: m[2], x: cx, z: cz });
+      // Tische sind kleiner als ihr Modell: in der Breite zwei Drittel, die Höhe bleibt
+      out.push({ modell: m[2], x: cx, z: cz, ...(o.art === "tisch" ? { s: 0.67, sy: 1 / 0.67 } : {}) });
       const hoehe = ({ tisch: 0.72, tafel: 0.7, theke: 1.03, kommode: 1.02 } as Record<string, number>)[o.art];
       if (hoehe) {
         const vorn = o.art === "theke" ? 0.5 : 0;   // die Theke steht in der vorderen Hälfte ihres Grundrisses
@@ -220,6 +237,10 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
           const name = `fw${Math.max(3, Math.min(5, b))}${Math.max(2, Math.min(4, o.stock ?? 3))}${o.giebel ? 1 : 0}`;
           out.push({ modell: name, x: mx, z: vorn - 1.0, farbe: DACH[o.dach ?? "rot"] });
           if (o.laden) out.push({ modell: `markise${Math.max(3, Math.min(5, b))}`, x: mx, z: vorn - 1.0, farbe: new THREE.Color(o.laden[0]).getHex() });
+        } else if (o.typ && ["schmiede", "handwerker", "gerberei", "muehle", "baeckerei"].includes(o.typ)) {
+          // Mitte des Grundrisses; Mühle und Bäckerei haben ihr Dach in der Farbe aus der Karte
+          const farbe = o.typ === "muehle" ? DACH.rot : o.typ === "schmiede" ? DACH.schiefer : o.typ === "handwerker" ? DACH.gruen : o.typ === "gerberei" ? DACH.orange : DACH.orange;
+          out.push({ modell: `hw_${o.typ}`, x: mx, z: vorn - 1.0, farbe });
         } else if (o.typ === "stadttor") out.push({ modell: "stadttor", x: mx, z: y + 1.5, farbe: DACH.rot });
         else if (o.typ === "kathedrale") out.push({ modell: "kathedrale", x: mx, z: vorn - 1.0, farbe: DACH.schiefer });
         else if (o.typ === "bibliothek") out.push({ modell: "bibliothek", x: mx, z: vorn - 1.5, farbe: DACH.kupfer });
@@ -252,13 +273,18 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
       case "karren": out.push({ modell: "karren", x: x + 1, z: y + 0.5 }); break;
       default: {
         // Verstecke im Umland: uralter Baum, Wurzelhöhle, Quelle …
+        const berg = GEBIRGSDING[o.art];
+        if (berg) {
+          out.push({ modell: o.art, x: x + berg[0] / 2, z: y + berg[1] / 2, farbe: o.art === "berghuette" ? DACH.braun : o.art === "schneetanne" ? KRONE.dunkeltanne : KRONE.tanne });
+          break;
+        }
         const bio = BIOTOP[o.art as BiotopArt];
         if (bio) out.push({ modell: o.art, x: x + bio.b / 2, z: y + bio.t / 2, farbe: o.art === "dickicht" ? KRONE.buschdunkel : ab !== undefined && x >= ab ? KRONE.dunkel : KRONE.eiche });
       }
     }
   }
   // Jenseits des Kartenrands geht der Wald weiter: Kommt der Rand doch einmal ins Bild, ist dort nichts leer
-  if (region !== "caves") {
+  if ((k.stimmung ?? region) !== "caves") {
     const aussen = zufallAus(ort + ":aussen");
     for (let y = -8; y < k.hoehe + 8; y++) for (let x = -9; x < k.breite + 9; x++) {
       if (x >= 0 && y >= 0 && x < k.breite && y < k.hoehe) continue;
@@ -283,8 +309,21 @@ export interface Welt3DSzene {
   durchsicht(): number;
   /** je Bild aufgerufen, nachdem Kamera und Figur stehen */
   beiBild(cb: (() => void) | null): void;
-  ende(): void;
+  /** Woher die Szene den Ort der Spielfigur liest (bei jedem Wiederaufnehmen neu: Lauflogik und Szene leben verschieden lang) */
+  bindeLage(lage: () => Lage): void;
+  /** Spielfigur tauschen, ohne die Welt neu zu bauen */
+  setzeFigur(avatar: Avatar | undefined): void;
+  /** Wohin die Leute gehen sollen: Sie schreiten dorthin, die Welt wird dafür nicht neu gebaut */
+  setzeLeute(personen: { id: string; p: Punkt }[]): void;
+  /** Zeichnen anhalten; die Szene bleibt im Speicher und kann mit weiter() sofort wieder laufen */
+  pause(): void;
+  weiter(): void;
+  /** Alles freigeben (Texturen, Geometrien, Figuren); der gemeinsame Renderer bleibt */
+  verwerfen(): void;
 }
+
+/** Ein WebGL-Kontext für alle Szenen: Shader und hochgeladene Daten bleiben beim Ortswechsel erhalten */
+export interface Buehne { canvas: HTMLCanvasElement; renderer: THREE.WebGLRenderer; detail: Detail }
 
 const GLSL_MUSTER = /* glsl */ `
 uniform vec3 uSicht; uniform float uSichtR; uniform float uArt; uniform float uStoff;
@@ -376,14 +415,17 @@ function stoff(art: number, sicht: Sicht | null, opt: THREE.MeshLambertMaterialP
   return m;
 }
 
-export async function baueSzene(canvas: HTMLCanvasElement, ort: string, k: RegionKarte,
-  opts: { detail: Detail; ruhig: boolean; lage: () => Lage; personen: Person3D[]; saat?: string }): Promise<Welt3DSzene> {
-  const geo = await ladeTeile();
+async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
+  opts: { detail: Detail; ruhig: boolean; lage: () => Lage; personen: Person3D[]; saat?: string; /** Spielfigur (sonst die gespeicherte Figur) */ avatar?: Avatar }): Promise<Welt3DSzene> {
+  const geo = new Map(await ladeTeile());
+  // Handwerkshäuser entstehen im Browser (handwerk3d.ts) und stehen wie die Teile des Bausatzes im Verzeichnis
+  for (const [n, g] of handwerkTeile()) geo.set(n, g);
   const innen = k.innen as Innen | undefined;
-  const region = k.region ?? ort;
+  const region = k.stimmung ?? k.region ?? ort;   // Höhlen im Gebirge: Licht, Funken und Felsfarbe wie in »caves«
   const st = innen ? STIMMUNG.innen : STIMMUNG[region] ?? STIMMUNG.tag;
   const fein = opts.detail === 1;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !fein, powerPreference: "high-performance" });
+  const { canvas, renderer } = buehne;
+  let lageFn = opts.lage;
   const pr = Math.min(window.devicePixelRatio || 1, fein ? 2 : 1.25);
   renderer.setPixelRatio(pr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -556,8 +598,12 @@ export async function baueSzene(canvas: HTMLCanvasElement, ort: string, k: Regio
       {
       const mesh = new THREE.InstancedMesh(g, STOFF[teil] ?? STOFF.wand, liste.length);
       const gefaerbt = teil === "dach" || teil === "krone" || teil === "tuch";
+      // Nachbarhäuser, deren Dächer und Wände sich überlappen (Traufe, Giebel), liegen sonst genau in einer Ebene und flackern (Z-Fighting):
+      // Jedes Gebäude sitzt deshalb um einen winzigen, festen Betrag höher oder tiefer, je nach Platz
+      const gebaeude = /^(fw|steinhaus|gildenhaus|rathaus|kathedrale|bibliothek|scheune|muehle|burg|wehrturm|stadttor|turm|markise)/.test(modell);
       liste.forEach((p, n) => {
-        hilfe.position.set(p.x, p.y ?? 0, p.z);
+        const versatz = gebaeude ? (((Math.round(p.x * 7) * 31 + Math.round(p.z * 7) * 17) >>> 0) % 11) * 0.006 : 0;
+        hilfe.position.set(p.x, (p.y ?? 0) + versatz, p.z);
         hilfe.rotation.set(0, p.r ?? 0, 0);
         hilfe.scale.set(p.s ?? 1, (p.s ?? 1) * (p.sy ?? 1), p.s ?? 1);
         hilfe.updateMatrix();
@@ -765,6 +811,8 @@ export async function baueSzene(canvas: HTMLCanvasElement, ort: string, k: Regio
 
   // Leute als 3D-Figuren: stehen in der Szene, werfen Schatten und verschwinden richtig hinter Häusern
   const leute: THREE.Object3D[] = [];
+  /** Figuren nach Kennung und wohin sie gerade gehen (Feldmitte) */
+  const leuteNach = new Map<string, { g: THREE.Object3D; x: number; z: number; avatar: boolean; art: "idle" | "lauf" }>();
   const aufHoehe = (g: THREE.Object3D, hoehe: number) => {
     g.scale.setScalar(1);
     const kasten = new THREE.Box3().setFromObject(g);
@@ -789,14 +837,20 @@ export async function baueSzene(canvas: HTMLCanvasElement, ort: string, k: Regio
     g.position.set(person.p[0] + 0.5, 0, person.p[1] + 0.5);
     szene.add(g);
     leute.push(g);
+    leuteNach.set(person.id, { g, x: person.p[0] + 0.5, z: person.p[1] + 0.5, avatar: typeof person.figur !== "string", art: "idle" });
   }
 
   // Figur: die animierte 3D-Figur aus dem TaskCrawler, auf Feldgröße gebracht
-  const figur = baueAvatar(ladeAvatar());
+  const baueFigur = (a: Avatar) => {
+    const f = baueAvatar(a);
+    aufHoehe(f, 1.15);
+    f.userData.beiModell = () => aufHoehe(f, 1.15);
+    return f;
+  };
+  let figurAvatar = opts.avatar ?? ladeAvatar();
+  let figur = baueFigur(figurAvatar);
   const halter = new THREE.Group();
   halter.add(figur);
-  aufHoehe(figur, 1.15);
-  figur.userData.beiModell = () => aufHoehe(figur, 1.15);
   szene.add(halter);
   // weicher Bodenschatten unter der Figur, auch ohne Schattenkarte
   const fleckG = new THREE.CircleGeometry(0.34, 20);
@@ -807,7 +861,7 @@ export async function baueSzene(canvas: HTMLCanvasElement, ort: string, k: Regio
   halter.add(fleck);
   entsorgen.push(fleckG, fleckM);
 
-  const l0 = opts.lage();
+  const l0 = lageFn();
   halter.position.set(l0.x, 0, l0.y);
   // Blickpunkt: draußen im Kartenrand gehalten, drinnen auf den Raum (kleine Räume stehen still in der Bildmitte)
   const raum = innen?.raum;
@@ -878,12 +932,18 @@ export async function baueSzene(canvas: HTMLCanvasElement, ort: string, k: Regio
   entsorgen.push(nach, nachG);
 
   let beiBild: (() => void) | null = null;
-  let an = true, zuletzt = performance.now(), anfrage = 0;
+  let an = true, zuletzt = performance.now(), anfrage = 0, neuMessen = false;
   const groesse = () => {
-    const w = canvas.clientWidth || 672, h = canvas.clientHeight || 416;
+    // Der Canvas gehört allen Szenen gemeinsam: Maßgeblich ist, was der Renderer jetzt wirklich hat, nicht was diese Szene zuletzt
+    // gesehen hat. Sonst malt eine aus dem Speicher geholte Szene nach einem Wechsel (zum Beispiel aus einem Duell zurück) in eine
+    // Ecke des Canvas. Ist der Canvas noch nicht im Layout (Größe 0), wird nicht gemalt, statt eine Ersatzgröße zu nehmen.
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return false;
     const bw = Math.floor(w * pr), bh = Math.floor(h * pr);
-    if (canvas.width !== bw || canvas.height !== bh) {
-      renderer.setSize(w, h, false);
+    if (renderer.getPixelRatio() !== pr) renderer.setPixelRatio(pr);
+    if (canvas.width !== bw || canvas.height !== bh) renderer.setSize(w, h, false);
+    if (Math.abs(kamera.aspect - w / h) > 1e-6 || neuMessen) {
+      neuMessen = false;
       kamera.aspect = w / h;
       kamera.updateProjectionMatrix();
       messeAbdruck();
@@ -894,6 +954,7 @@ export async function baueSzene(canvas: HTMLCanvasElement, ort: string, k: Regio
       nach.uniforms.tBild.value = ziel.texture;
       nach.uniforms.uPixel.value.set(1 / w, 1 / h);
     }
+    return true;
   };
   const v = new THREE.Vector3();
   const bild = () => {
@@ -901,9 +962,9 @@ export async function baueSzene(canvas: HTMLCanvasElement, ort: string, k: Regio
     anfrage = requestAnimationFrame(bild);
     const jetzt = performance.now(), dt = Math.min(0.05, (jetzt - zuletzt) / 1000);
     zuletzt = jetzt;
-    groesse();
+    if (!groesse()) return;   // noch kein Layout: nächstes Bild
     // Die Figur steht, wo die Lauflogik sie hat; sie dreht sich in Laufrichtung
-    const l = opts.lage();
+    const l = lageFn();
     const dx = l.x - halter.position.x, dz = l.y - halter.position.z;
     if (Math.hypot(dx, dz) > 3) blick.set(klemmX(l.x), 0, klemmZ(l.y));
     else if (Math.hypot(dx, dz) > 0.0005) {
@@ -919,6 +980,22 @@ export async function baueSzene(canvas: HTMLCanvasElement, ort: string, k: Regio
     if (!grundmass || Math.abs(figur.scale.x - grundmass) > 0.001) grundmass = figur.scale.x;
     figur.scale.y = grundmass * (l.schleicht ? 0.8 : 1);   // geduckt beim Schleichen
     tickAvatare();
+    // Leute schreiten zu ihrem Ziel (langsam, ohne Sprung); weit weg: gleich dort
+    for (const l of leuteNach.values()) {
+      const dx = l.x - l.g.position.x, dz = l.z - l.g.position.z;
+      const lang = Math.hypot(dx, dz);
+      let geht = false;
+      if (lang > 3 || opts.ruhig) { l.g.position.x = l.x; l.g.position.z = l.z; }
+      else if (lang > 0.001) {
+        // gleichmäßig wie die Spielfigur: feste Geschwindigkeit zum Ziel, dabei in Gehrichtung blicken und die Gehbewegung zeigen
+        const schritt = Math.min(lang, (1000 / STREIF_MS) * 1.1 * dt);
+        l.g.position.x += (dx / lang) * schritt; l.g.position.z += (dz / lang) * schritt;
+        l.g.rotation.y = Math.atan2(dx, dz);
+        geht = true;
+      }
+      const art = geht ? "lauf" : "idle";
+      if (l.avatar && art !== l.art) { bewegeAvatar(l.g, art); l.art = art; }
+    }
     if (!opts.ruhig) for (const g of leute) if (g.userData.wippt !== undefined) g.position.y = Math.sin(zeit.value * 1.8 + g.userData.wippt) * 0.025 + 0.025;
     const f = opts.ruhig ? 1 : 1 - Math.exp(-dt * 7);
     blick.x += (klemmX(halter.position.x) - blick.x) * f;
@@ -974,16 +1051,100 @@ export async function baueSzene(canvas: HTMLCanvasElement, ort: string, k: Regio
     },
     durchsicht: () => sicht.r.value / pr,
     beiBild(cb) { beiBild = cb; },
-    ende() {
+    bindeLage(f) { lageFn = f; },
+    setzeLeute(personen) {
+      for (const p of personen) { const l = leuteNach.get(p.id); if (l) { l.x = p.p[0] + 0.5; l.z = p.p[1] + 0.5; } }
+    },
+    setzeFigur(a) {
+      if (!a || JSON.stringify(a) === JSON.stringify(figurAvatar)) return;
+      figurAvatar = a;
+      halter.remove(figur);
+      beendeAvatar(figur);
+      entsorge(figur);
+      figur = baueFigur(a);
+      figur.rotation.y = winkel;
+      halter.add(figur);
+      art = null; grundmass = 0;
+    },
+    pause() {
+      an = false;
+      cancelAnimationFrame(anfrage);
+    },
+    weiter() {
+      if (an) return;
+      an = true;
+      zuletzt = performance.now();
+      neuMessen = true;   // der Canvas kann inzwischen woanders hängen oder eine andere Größe haben
+      bild();
+    },
+    verwerfen() {
       an = false;
       cancelAnimationFrame(anfrage);
       beendeAvatar(figur);
       for (const g of leute) beendeAvatar(g);
       for (const e of entsorgen) e.dispose();
       ziel?.dispose();
-      renderer.dispose();
     },
   };
+}
+
+// ── Bühne und Szenen-Speicher ─────────────────────────────────────────────────
+// Ortswechsel (ins Haus und wieder heraus, in die Nachbarregion) baute früher Renderer, Shader und die ganze Welt neu.
+// Jetzt gibt es einen Canvas mit einem WebGL-Kontext; die zuletzt gebauten Szenen bleiben angehalten im Speicher.
+// Wer aus einem Haus kommt, sieht die Straße sofort wieder, und neue Szenen finden ihre Shader schon übersetzt.
+let buehne: Buehne | null = null;
+const SZENEN = new Map<string, Promise<Welt3DSzene>>();   // Einfügereihenfolge = zuletzt benutzt
+const MAX_SZENEN = 3;
+
+function verwerfeSzenen() {
+  for (const p of SZENEN.values()) p.then(s => s.verwerfen()).catch(() => { /* nie fertig geworden */ });
+  SZENEN.clear();
+}
+
+/** Alles freigeben (beim Verlassen der Welt-Ansicht und bei Wechsel der Detailstufe) */
+export function verwerfeBuehne() {
+  verwerfeSzenen();
+  if (buehne) {
+    buehne.renderer.dispose();
+    buehne.canvas.remove();
+    buehne = null;
+  }
+}
+
+function neueBuehne(detail: Detail): Buehne {
+  const canvas = document.createElement("canvas");
+  canvas.className = "absolute inset-0 h-full w-full";
+  canvas.style.cursor = "pointer";
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: detail !== 1, powerPreference: "high-performance" });
+  return { canvas, renderer, detail };
+}
+
+/** Szene für diesen Ort: aus dem Speicher (sofort) oder neu gebaut. `host` nimmt den gemeinsamen Canvas auf. */
+export function holeSzene(host: HTMLElement, ort: string, k: RegionKarte, opts: Parameters<typeof baueSzene>[3]): Promise<Welt3DSzene> {
+  if (!buehne || buehne.detail !== opts.detail) {
+    verwerfeBuehne();
+    buehne = neueBuehne(opts.detail);
+  }
+  const b = buehne;
+  host.appendChild(b.canvas);
+  // Der Schlüssel kennt die Leute, aber nicht ihre Plätze: Wer nur ein Stück weitergeht, baut die Welt nicht neu
+  const key = `${ort}|${opts.saat ?? ""}|${opts.ruhig ? 1 : 0}|${opts.personen.map(p => `${p.id}:${typeof p.figur === "string" ? p.figur : "m"}`).join(",")}`;
+  const da = SZENEN.get(key);
+  if (da) {
+    SZENEN.delete(key);
+    SZENEN.set(key, da);
+    return da.then(s => { s.bindeLage(opts.lage); s.setzeFigur(opts.avatar); s.setzeLeute(opts.personen); s.weiter(); return s; });
+  }
+  const neu = baueSzene(b, ort, k, opts);
+  SZENEN.set(key, neu);
+  neu.catch(() => { if (SZENEN.get(key) === neu) SZENEN.delete(key); });
+  while (SZENEN.size > MAX_SZENEN) {
+    const [altKey, alt] = SZENEN.entries().next().value!;
+    if (altKey === key) break;
+    SZENEN.delete(altKey);
+    alt.then(s => s.verwerfen()).catch(() => { /* nie fertig geworden */ });
+  }
+  return neu;
 }
 
 /** Nur für Tests und Werkzeuge: steht auf jedem begehbaren Feld wirklich nichts Hohes? */

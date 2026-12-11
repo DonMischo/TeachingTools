@@ -11,7 +11,9 @@ import { Sprite } from "@/components/challenge/pixel/Sprite";
 import { Passend } from "@/components/challenge/pixel/Passend";
 import { THEMES } from "@/lib/challenge/themes";
 import { useLauf, type WeltProps } from "./lauf";
-import { maleKacheln } from "./umlandBild";
+import { kachelSchluessel, kacheln } from "./umlandBild";
+import { STREIF_MS } from "@/lib/bestiarium/weltbau";
+import { figurBogen, REIHEN } from "./FigurWahl";
 
 export type { WeltObjekt } from "./lauf";
 
@@ -31,11 +33,15 @@ export default function Welt(props: WeltProps) {
   const untenRef = useRef<HTMLCanvasElement>(null), obenRef = useRef<HTMLCanvasElement>(null);
   const [gemalt, setGemalt] = useState(false);
   const umland = !!karte.kern;
+  // Der Schlüssel ändert sich nur mit dem Gebiet: Ein neues Karten-Objekt mit demselben Inhalt malt nicht noch einmal
+  const bildKey = karte.kern ? kachelSchluessel(karte, props.ort ?? karte.region ?? "village", props.saat ?? "") : "";
+  const karteRef = useRef(karte);
+  karteRef.current = karte;
   useEffect(() => {
-    if (!karte.kern) return;
+    if (!bildKey) return;
     let an = true;
     setGemalt(false);
-    maleKacheln(karte, props.ort ?? karte.region ?? "village", props.saat ?? "").then(({ unten, oben }) => {
+    kacheln(karteRef.current, props.ort ?? karteRef.current.region ?? "village", props.saat ?? "").then(({ unten, oben }) => {
       if (!an) return;
       for (const [ref, bild] of [[untenRef, unten], [obenRef, oben]] as const) {
         const c = ref.current;
@@ -46,7 +52,7 @@ export default function Welt(props: WeltProps) {
       setGemalt(true);
     }).catch(() => { if (an) setGemalt(true); });
     return () => { an = false; };
-  }, [karte, props.ort, props.saat]);
+  }, [bildKey]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   // Figur und Ausschnitt folgen der Lage je Bild (ohne React neu zu zeichnen)
   useEffect(() => {
@@ -79,7 +85,10 @@ export default function Welt(props: WeltProps) {
     return [(e.clientX - r.left) / f / T, (e.clientY - r.top) / f / T];
   };
 
-  const lauf = sp.laufen[dir] ?? sp.laufen.rechts;
+  // Eigene Figur: ein Bogen mit acht Blickrichtungen (Reihen) zu je vier Laufbildern; sonst die Zelda-Figur mit vier Richtungen
+  const eigene = props.figur ? figurBogen(props.figur) : null;
+  const reihe = REIHEN.indexOf(dir);
+  const lauf = eigene ? Array.from({ length: 4 }, (_, i) => ({ x: i * 16, y: reihe * 32, w: 16, h: 32 })) : (sp.laufen[dir as "links"] ?? sp.laufen.rechts);
   const sortiert = [...objekte].sort((a, b) => a.p[1] - b.p[1]);
 
   return (
@@ -99,7 +108,7 @@ export default function Welt(props: WeltProps) {
                 <button key={o.id} type="button" aria-label={o.label} title={o.label} onClick={() => zuObjekt(o)}
                   data-nah={istNah || undefined}
                   className="absolute flex items-end justify-center focus-visible:outline-2 focus-visible:outline-accent"
-                  style={{ left: o.p[0] * T - T / 2, top: o.p[1] * T - T, width: 2 * T, height: 2 * T, zIndex: o.p[1] }}>
+                  style={{ left: o.p[0] * T - T / 2, top: o.p[1] * T - T, width: 2 * T, height: 2 * T, zIndex: o.p[1], transition: `left ${STREIF_MS}ms linear, top ${STREIF_MS}ms linear` }}>
                   {o.render(istNah)}
                   {istNah && <span className="absolute -top-4 left-1/2 -translate-x-1/2 rounded bg-surface/90 px-1.5 text-[11px] font-semibold text-fg shadow whitespace-nowrap">{o.label} · ⏎</span>}
                 </button>
@@ -107,7 +116,7 @@ export default function Welt(props: WeltProps) {
             })}
             <div ref={figur} className="absolute pointer-events-none" aria-label="Spielfigur" role="img" data-feld={`${pos[0]},${pos[1]}`}
               style={{ left: 0, top: 0, opacity: schleicht ? 0.72 : 1 }}>
-              <Sprite src={sp.src} frame={lauf[0]} scale={2} animation={geht ? { frames: lauf, fps: schleicht ? 4 : 8 } : undefined} />
+              <Sprite src={eigene ?? sp.src} frame={lauf[0]} scale={2} animation={geht ? { frames: lauf, fps: schleicht ? 4 : 8 } : undefined} />
             </div>
             {props.begleiter && <div ref={gefaehrte} className="absolute left-0 top-0 pointer-events-none" aria-label="Begleiter" role="img">{props.begleiter.bild}</div>}
             {/* Kronen, Dächer und Nebel liegen über Figur und Wesen: wer dahinter steht, ist verdeckt */}

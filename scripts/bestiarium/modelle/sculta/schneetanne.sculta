@@ -1,0 +1,12 @@
+# Schneetanne (2 x 2 Felder, 3 hoch): vier geschweifte Astkraenze, auf jedem liegt eine Schneehaube.
+stamm_holz = cyl(0.12,0.7,segs=8) | align_z0(0) | mat("rinde_holz",color=(0.42,0.29,0.2))
+def kranz(r,z,h)=revolve([(0,z),(r*0.7,z),(r,z-0.08),(r*0.92,z+0.06),(r*0.5,z+h*0.5),(r*0.22,z+h),(0,z+h)],segs=9)
+def haube(r,z,h)=revolve([(0,z+h*0.24),(r*0.8,z+h*0.24),(r*0.78,z+h*0.32),(r*0.52,z+h*0.56),(r*0.25,z+h*1.0),(0,z+h+0.03)],segs=9)
+krone_k1 = kranz(0.82,0.5,1.0) | mat("nadeln",color=(1,1,1))
+krone_k2 = kranz(0.66,1.1,0.9) | rot(0,0,20) | mat("nadeln",color=(1,1,1))
+krone_k3 = kranz(0.5,1.65,0.8) | rot(0,0,40) | mat("nadeln",color=(1,1,1))
+krone_k4 = kranz(0.34,2.15,0.85) | rot(0,0,60) | mat("nadeln",color=(1,1,1))
+ding_h1 = haube(0.86,0.52,1.0) | mat("schnee",color=(0.95,0.97,1.0))
+ding_h2 = haube(0.7,1.12,0.9) | rot(0,0,20) | mat("schnee",color=(0.95,0.97,1.0))
+ding_h3 = haube(0.54,1.67,0.8) | rot(0,0,40) | mat("schnee",color=(0.95,0.97,1.0))
+ding_h4 = haube(0.38,2.17,0.85) | rot(0,0,60) | mat("schnee",color=(0.95,0.97,1.0))

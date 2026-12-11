@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { KARTEN, karteMit, SPIELBARE_REGIONEN, type Karte } from "@/lib/bestiarium/daten";
-import { besteDeck, deckSterne } from "@/lib/bestiarium/deck";
+import { besteDeck,  } from "@/lib/bestiarium/deck";
+import { sterneMax, sterneVerdient, STUFEN, stufeVon } from "@/lib/bestiarium/stufen";
 import { besterWert, DECK_STERNE, deckGueltig, legen, neuesDuell, passen, summe, wertAn, wuerfleRegeln, type Duell, type OrtArt } from "@/lib/bestiarium/duell";
-import { leererStand, mitStufe, versteckt, type Stand } from "@/lib/bestiarium/stand";
+import { begegnungBeimErscheinen, besucht, gewinnKarte, leererStand, mitStufe, RITUAL_PAUSE_MS, SUCH_PAUSE_MS, versteckt, vorlageLoeschen, vorlageSpeichern, type Stand } from "@/lib/bestiarium/stand";
 import { BIOTOP, erweitere, RAND } from "@/lib/bestiarium/umland";
 import { begehbar, DORFLEUTE, erreichbar, KARTEN_DER_REGIONEN, ORTE, STADT } from "@/lib/bestiarium/welt";
-import { achtel, brauchtGeruecht, sichtbareWesen, spuersinn, truhen, UNTERWEGS, weltFuer, wesenPlan, wittert } from "@/lib/bestiarium/weltbau";
+import { achtel, brauchtGeruecht, durchsuche, rufe, sichtbareWesen, spuersinn, stellen, STELLEN_TAT, truhen, UNTERWEGS, weltFuer, wesenPlan, wittert } from "@/lib/bestiarium/weltbau";
 import { ordne, ORDNUNG } from "@/components/bestiarium/Ordnung";
 
 const welt = weltFuer("probe");
@@ -120,9 +121,28 @@ describe("Wesen suchen: Standorte, Gerüchte, Flucht, Spürsinn", () => {
     const ohne = sichtbareWesen(welt, "village", ws, leererStand(), () => true);
     expect(ohne.length).toBeGreaterThan(5);
     expect(ohne.every(x => !brauchtGeruecht(x.karte))).toBe(true);
-    const selten = ws.find(k => k.sterne === 3)!;
-    const mit = sichtbareWesen(welt, "village", ws, mitStufe(leererStand(), selten.id, "geruecht"), () => true);
-    expect(mit.some(x => x.karte.id === selten.id)).toBe(true);
+    // Nach einem Gerücht steht das Wesen fest an seinem Platz. Nennt das Gerücht ein Versteck, zeigt es sich erst, wenn man es untersucht.
+    const plan = wesenPlan(welt, "village", ws);
+    const seltene = ws.filter(k => k.sterne === 3);
+    const imKern = seltene.find(k => { const h = plan.heim.get(k.id)!; return h.ort === "village" && !h.art; })!;
+    const amVersteck = seltene.find(k => !!plan.heim.get(k.id)!.art)!;
+    expect(imKern && amVersteck).toBeTruthy();
+    const mitKern = sichtbareWesen(welt, "village", ws, mitStufe(leererStand(), imKern.id, "geruecht"), () => true, {}, new Set(), 7, new Set([plan.heim.get(imKern.id)!.standort]));
+    const gezeigt = mitKern.find(x => x.karte.id === imKern.id)!;
+    expect(gezeigt.fest).toBe(true);                                   // auch wenn der Standort ruht und andere umziehen (Epoche 7)
+    expect(gezeigt.p).toEqual(plan.heim.get(imKern.id)!.p);
+    const s1 = mitStufe(leererStand(), amVersteck.id, "geruecht");
+    expect(sichtbareWesen(welt, "village", ws, s1, () => true).some(x => x.karte.id === amVersteck.id)).toBe(false);
+    const nr = plan.heim.get(amVersteck.id)!.standort;
+    const fund = durchsuche(welt, "village", ws, s1, nr, () => true);
+    expect(fund).toMatchObject({ art: "wesen", neu: false });
+    const s2: Stand = { ...s1, erschienen: { [amVersteck.id]: nr } };
+    for (const epoche of [0, 3, 11]) {
+      const da = sichtbareWesen(welt, "village", ws, s2, () => true, {}, new Set(), epoche).find(x => x.karte.id === amVersteck.id)!;
+      expect(da.p).toEqual(plan.standorte[nr].p);                       // bleibt, wo es sich gezeigt hat
+    }
+    // gewonnen: Es verlässt die Stelle
+    expect(gewinnKarte(s2, amVersteck.id).stand.erschienen?.[amVersteck.id]).toBeUndefined();
   });
 
   it("wer gesammelt ist, macht Platz: Am selben Standort zeigt sich das nächste Wesen", () => {
@@ -222,7 +242,10 @@ describe("Duell: Ortsregeln, Lernbonus, Rundenbild, Sterne", () => {
     const k = d.seiten[0].hand[0];
     d = legen(d, { karte: k, ort: 1 });
     d = passen(d);   // Gegner passt
-    d = passen(d);   // ich passe: Runde zu Ende
+    d = passen(d);   // ich passe zum ersten Mal: noch kein Ende, ein Pass des Gegners allein reicht nicht
+    expect(d.rundenSieger).toEqual([]);
+    d = passen(d);   // Gegner passt wieder
+    d = passen(d);   // ich passe zum zweiten Mal in Folge: Runde zu Ende
     expect(d.rundenSieger).toEqual([0]);
     expect(d.letzte?.runde).toBe(1);
     expect(d.letzte?.feld[1][0].map(g => g.id)).toEqual([k]);
@@ -231,19 +254,38 @@ describe("Duell: Ortsregeln, Lernbonus, Rundenbild, Sterne", () => {
     expect(d.feld[1][0]).toEqual([]);   // das laufende Brett ist schon leer für die nächste Runde
   });
 
-  it("mehr Sterne im Deck durch Fortschritt: Hüter, Siege, studierte und gesammelte Karten", () => {
+  it("Sterne wachsen langsam: Studieren und Siege über starke Wesen, gedeckelt auf die Stufe", () => {
     const s0 = leererStand();
-    expect(deckSterne(s0).max).toBe(DECK_STERNE);
-    let s: Stand = { ...s0, hueter: ["village"], siege: 11 };
-    for (const k of KARTEN.slice(0, 20)) s = mitStufe(s, k.id, "getroffen");
-    for (const k of KARTEN.slice(0, 6)) s = mitStufe(s, k.id, "studiert");
-    expect(deckSterne(s).max).toBe(DECK_STERNE + 2 + 2 + 1 + 1);
-    expect(deckSterne({ ...s, hueter: ["a", "b", "c", "d", "e", "f", "g", "h", "i"] }).max).toBe(DECK_STERNE + 16);
-    const ids = KARTEN.filter(k => k.region === "village").map(k => k.id);
-    const stark = besteDeck(ids, undefined, 30);
-    expect(deckGueltig(stark, 30)).toBe(true);
-    expect(stark.reduce((n, id) => n + karteMit(id)!.sterne, 0)).toBeGreaterThan(DECK_STERNE);
-    expect(deckGueltig(stark)).toBe(false);
+    expect(sterneMax(s0)).toBe(DECK_STERNE);
+    let s: Stand = { ...s0, siegeStark: 7 };
+    for (const k of KARTEN.slice(0, 9)) s = mitStufe(s, k.id, "studiert");
+    expect(sterneVerdient(s).summe).toBe(3 + 2);
+    expect(sterneMax(s)).toBe(DECK_STERNE + 5);
+    // Bis zum Aufstieg bleibt es bei 3 Sternen je Karte: 36 bei zwölf Karten
+    expect(sterneMax({ ...s, siegeStark: 300 })).toBe(36);
+  });
+
+  it("mehr Karten und Sterne mit der Stufe: 12, 18, 24, 30, 36 Karten, 2 bis 5 je Ort, Sterne wachsen mit", () => {
+    expect(STUFEN.map(x => x.karten)).toEqual([12, 18, 24, 30, 36]);
+    expect(STUFEN.map(x => x.proOrt)).toEqual([2, 3, 4, 5, 5]);
+    expect(STUFEN.map(x => x.sterneMax)).toEqual([36, 54, 72, 90, 108]);
+    expect(STUFEN.map(x => x.sterneBasis)).toEqual([24, 36, 48, 60, 72]);
+    expect(STUFEN.map(x => x.kartenMax)).toEqual([18, 24, 30, 36, 36]);
+    // Die Stufe hängt nur an den Hütern: jeder dritte hebt sie (die letzte schon der letzte spielbare)
+    expect(STUFEN.map(x => x.ab)).toEqual([0, 3, 6, 9, 10]);
+    expect(stufeVon({ ...leererStand(), trainer: Array.from({ length: 20 }, (_, i) => "t" + i), grosse: ["g"] }).nr).toBe(1);
+    expect(stufeVon({ ...leererStand(), hueter: ["x", "y"] }).nr).toBe(1);
+    const s: Stand = { ...leererStand(), hueter: ["x", "y", "z"] };
+    expect(stufeVon(s).nr).toBe(2);
+    expect(stufeVon({ ...s, hueter: ["a", "b", "c", "d", "e", "f"] }).nr).toBe(3);
+    expect(stufeVon({ ...s, hueter: Array.from({ length: 10 }, (_, i) => "h" + i) }).nr).toBe(5);
+    // Stufe 2: Grundzahl 36 Sterne, auch ohne verdiente
+    expect(sterneMax(s)).toBe(36);
+    const ids = KARTEN.map(k => k.id);
+    const d18 = besteDeck(ids, undefined, 40, 18);
+    expect(d18.length).toBe(18);
+    expect(deckGueltig(d18, 40, 18)).toBe(true);
+    expect(deckGueltig(d18)).toBe(false);
   });
 
   it("Karten ordnen: nach Wert absteigend, gefiltert nach Klasse, Sternen und Deck", () => {
@@ -260,5 +302,396 @@ describe("Duell: Ortsregeln, Lernbonus, Rundenbild, Sterne", () => {
 
   it("alle Karten der Welt liegen auf Karten, die es gibt", () => {
     expect(Object.keys(welt.orte).sort()).toEqual(Object.keys(ORTE).sort());
+  });
+});
+
+import { aufstieg, fortschritt, gebietStufe, kartenLimit, kartenSchritte, SCHRITTE, START_KARTEN, trainerInStufe, trainerStufe } from "@/lib/bestiarium/stufen";
+import { aktuellesDeck, aufstellung, aufstellungGueltig, duellGroesse, eigeneKarten, gegnerDeck, gegnerStufe, kartenFuer, kraftVergleich } from "@/lib/bestiarium/deck";
+import { TRAINER, trainerBesiegt, trainerListe } from "@/lib/bestiarium/gegner";
+import { abgestimmtesDeck, aussicht, begegnungen, betreten, deckWert, freieKarten, gangIn, hoechstwert, raumErgebnis, raumKampf, raumWert, SCHWERE, SCHWEREN, schwereVon, verlassen, verliesFuer, verliesGroesse, vorschlag, zweiterWert, type Schwere } from "@/lib/bestiarium/verlies";
+
+describe("Kartenlimit: Trainer der Stufe, jede Karte kostet mehr (1, 2, 4, 8, 12, 16)", () => {
+  const mitKarten = (n: number, extra: Partial<Stand> = {}) => {
+    let s: Stand = { ...leererStand(), ...extra };
+    for (const k of KARTEN.slice(0, n)) s = mitStufe(s, k.id, "getroffen");
+    return s;
+  };
+  /** n Trainer aus den Gebieten dieser Stufe */
+  const trainerDerStufe = (nr: number, n: number) => Object.keys(TRAINER).filter(k => trainerStufe(k) === nr).slice(0, n);
+  it("die Staffel: erste Karte 1 Trainer, zweite 2 insgesamt, dann 4, 8, 12, 16", () => {
+    expect(SCHRITTE).toEqual([1, 2, 4, 8, 12, 16]);
+    expect(START_KARTEN).toBe(12);
+    const limit = (n: number) => kartenLimit(mitKarten(30, { trainer: trainerDerStufe(1, n) }));
+    expect([0, 1, 2, 3, 4, 7, 8, 11, 12, 15, 16].map(limit)).toEqual([12, 13, 14, 14, 15, 15, 16, 16, 17, 17, 18]);
+    expect(kartenSchritte(0)).toBe(0);
+    expect(kartenSchritte(16)).toBe(6);
+  });
+  it("Sammeln, Duelle gegen Wesen und Hüter heben das Limit nicht, jeder Trainer zählt einmal", () => {
+    expect(kartenLimit(mitKarten(60, { siege: 100, siegeStark: 50 }))).toBe(12);
+    expect(kartenLimit(mitKarten(20, { hueter: ["village", "forest"] }))).toBe(12);
+    const t = trainerDerStufe(1, 2);
+    expect(kartenLimit(mitKarten(20, { trainer: [...t, ...t] }))).toBe(14);
+  });
+  it("Trainer anderer Stufen zählen nicht: So lässt sich am Anfang nichts abgrasen", () => {
+    const spaet = trainerDerStufe(2, 12);
+    expect(spaet.length).toBeGreaterThanOrEqual(12);
+    expect(kartenLimit(mitKarten(30, { trainer: spaet }))).toBe(12);
+    expect(trainerInStufe(mitKarten(1, { trainer: spaet }), 2)).toBe(12);
+  });
+  it("jede Stufe hat genug Trainer für die ganze Staffel, über ihre Gebiete verteilt und von unterschiedlicher Stärke", () => {
+    for (const nr of [1, 2, 3] as const) {
+      const liste = Object.keys(TRAINER).filter(k => trainerStufe(k) === nr);
+      expect(liste.length, `Stufe ${nr}`).toBeGreaterThanOrEqual(SCHRITTE[SCHRITTE.length - 1]);
+      const orte = new Set(liste.map(k => k.split(":")[0]));
+      expect(orte.size, `Stufe ${nr}: Gebiete`).toBeGreaterThanOrEqual(3);
+      expect(new Set(liste.map(k => TRAINER[k].rang)).size, `Stufe ${nr}: Stärken`).toBeGreaterThanOrEqual(2);
+    }
+    expect(gebietStufe("city")).toBe(1);
+    expect(gebietStufe("village")).toBe(1);
+    expect(gebietStufe("castle")).toBe(2);
+    expect(gebietStufe("mountains")).toBe(4);
+  });
+  it("Lehrling: bis 18 Karten, mehr erst nach dem Hüter des dritten Gebiets", () => {
+    const voll = mitKarten(40, { trainer: trainerDerStufe(1, 16), hueter: ["village", "forest"] });
+    expect(stufeVon(voll).nr).toBe(1);
+    expect(kartenLimit(voll)).toBe(18);
+    expect(fortschritt(voll)).toMatchObject({ limit: 18, leute: 16, hueter: 2, voll: true, naechste: null });
+    expect(aufstieg(voll)).toMatchObject({ fehlt: 1 });
+    const geselle = { ...voll, hueter: ["village", "forest", "mythic_forest"] };
+    expect(stufeVon(geselle).nr).toBe(2);
+    expect(kartenLimit(geselle)).toBe(18);                                           // die neue Stufe beginnt bei 18; die 16 Trainer der ersten zählen nicht mehr
+    expect(fortschritt(geselle)).toMatchObject({ leute: 0, naechste: 1, voll: false });
+    expect(kartenLimit({ ...geselle, trainer: [...(geselle.trainer ?? []), ...trainerDerStufe(2, 4)] })).toBe(21);
+  });
+  it("ein Spielstand mit vielen Trainern der ersten Stufe: Lehrling mit 16 Karten, kein Aufstieg", () => {
+    const s = mitKarten(30, { trainer: ["baeckerin", "schmied", "baeuerin", ...trainerDerStufe(1, 9)], hueter: ["village"] });
+    expect(trainerListe(s.trainer).slice(0, 3)).toEqual(["village:baeckerin", "village:schmied", "village:baeuerin"]);   // alter Spielstand wird übersetzt
+    expect(trainerBesiegt(s.trainer, "village:schmied")).toBe(true);
+    expect(trainerBesiegt(s.trainer, "waters:baeckerin")).toBe(false);               // die Bäckerin an den Seen ist jemand anderes
+    expect(stufeVon(s).nr).toBe(1);
+    const n = kartenFuer(s);
+    expect(n).toBe(kartenLimit(s));
+    expect(n).toBeGreaterThanOrEqual(15);
+    expect(sterneMax(s, n)).toBe(n * 2);                                             // 2 Sterne je Karte zum Start
+    const deck = aktuellesDeck(s)!;
+    expect(deck.length).toBe(n);
+    expect(deckGueltig(deck, sterneMax(s, n), n)).toBe(true);
+  });
+  it("ein selbst gebautes Deck bleibt gültig, wenn das Limit steigt (zwölf Karten bis zum Limit)", () => {
+    const s0 = mitKarten(30);
+    const zwoelf = besteDeck(eigeneKarten(s0), undefined, 24, 12);
+    const s = { ...s0, deck: zwoelf, trainer: trainerDerStufe(1, 4) };
+    expect(kartenLimit(s)).toBe(15);
+    expect(aktuellesDeck(s)).toEqual(zwoelf);
+    expect(aktuellesDeck({ ...s, deck: zwoelf.slice(0, 11) })!.length).toBe(15);     // zu klein: das automatische Deck in voller Größe
+  });
+});
+
+describe("Faires Duell: Aufstellung wählen, dann Stärke vergleichen", () => {
+  const sammlung = (n: number, extra: Partial<Stand> = {}) => {
+    let s: Stand = { ...leererStand(), ...extra };
+    for (const k of KARTEN.filter(x => x.region === "village" && x.sterne <= 2).slice(0, n)) s = mitStufe(s, k.id, "getroffen");
+    return s;
+  };
+  it("beide Seiten bringen gleich viele Karten mit; gegen ein kleines Gegnerdeck wählt man nur so viele", () => {
+    expect(duellGroesse(16, 9)).toBe(9);
+    expect(duellGroesse(16, 16)).toBe(16);
+    expect(duellGroesse(14, 16)).toBe(14);       // höhere Stufe: Der Gegner hat wenige mehr
+    expect(duellGroesse(16, 12, 10)).toBe(10);   // im Verlies: nur noch zehn unverbrauchte Karten
+    const erste = (n: number) => Object.keys(TRAINER).filter(k => trainerStufe(k) === 1).slice(0, n);
+    const s = sammlung(30, { trainer: erste(8) });   // acht Trainer der ersten Stufe: 16 Karten
+    const deck = aktuellesDeck(s)!;
+    expect(deck.length).toBe(16);
+    for (const n of [8, 9, 12, 16]) {
+      const a = aufstellung(s, n)!;
+      expect(a.length).toBe(n);
+      expect(aufstellungGueltig(s, a, n)).toBe(true);
+      if (n < 16) expect(a.every(id => deck.includes(id)), `${n}: aus dem eigenen Deck`).toBe(true);
+    }
+    // gesperrte Karten (im Verlies verbraucht) kommen nicht hinein
+    const gesperrt = deck.slice(0, 5);
+    const ohne = aufstellung(s, 12, undefined, gesperrt)!;
+    expect(ohne.some(id => gesperrt.includes(id))).toBe(false);
+    expect(aufstellungGueltig(s, [...ohne.slice(0, 11), gesperrt[0]], 12, gesperrt)).toBe(false);
+  });
+  it("verglichen werden die Karten, die antreten: Ein großes Deck macht einen Hüter nicht schwächer", () => {
+    // der Fall aus dem Spieltest: viele Karten im Deck, der Hüter mit weniger, aber starken Karten wirkte »schwächer«
+    const s = sammlung(40, { trainer: Object.keys(TRAINER).filter(k => trainerStufe(k) === 1).slice(0, 16), hueter: ["village"] });   // 16 Trainer: das volle Band bis 18
+    const deck = aktuellesDeck(s)!;
+    expect(deck.length).toBe(18);
+    const hueter = gegnerDeck("forest", null, true, 2, undefined, deck.length, undefined, 1);
+    expect(hueter.length).toBe(20);              // Geselle gegen Lehrling: zwei Karten mehr
+    const klein = gegnerDeck("forest", null, true, 2, undefined, 12, undefined, 1);
+    const n = duellGroesse(deck.length, klein.length);
+    const meine = aufstellung(s, n)!;
+    expect(meine.length).toBe(n);
+    // mit allen 18 Karten gegen 14 gerechnet sähe der Hüter schwächer aus als mit der Aufstellung, die antritt
+    expect(kraftVergleich(klein, deck).verhaeltnis).toBeLessThan(kraftVergleich(klein, meine).verhaeltnis);
+    expect(gegnerStufe(klein, meine)).toBeGreaterThanOrEqual(gegnerStufe(klein, deck));
+    // studierte Karten und Ausrüstung zählen für dich
+    expect(kraftVergleich(klein, meine, { studiert: meine }).verhaeltnis).toBeLessThan(kraftVergleich(klein, meine).verhaeltnis);
+    expect(kraftVergleich(klein, meine, { prozent: 20 }).verhaeltnis).toBeLessThan(kraftVergleich(klein, meine).verhaeltnis);
+  });
+  it("Trainer: Lehrlinge spielen mit schwächeren Karten als Meister; die Hauptstadt nimmt Karten aus dem Dorf und seinen Nachbarn", () => {
+    const sterne = (ids: string[]) => ids.reduce((x, id) => x + karteMit(id)!.sterne, 0) / ids.length;
+    const lehrling = gegnerDeck("village", null, false, 1, "phy", 12), meister = gegnerDeck("village", null, false, 3, "phy", 12, undefined, 3);
+    expect(lehrling.length).toBe(12);
+    expect(sterne(lehrling)).toBeLessThanOrEqual(1.5);
+    expect(sterne(meister)).toBeGreaterThan(sterne(lehrling));
+    const stadt = gegnerDeck("city", null, false, 1, "elu", 12);
+    expect(stadt.every(id => ["village", "forest", "castle", "graveyard", "waters"].includes(karteMit(id)!.region))).toBe(true);
+  });
+  it("Vorlagen: speichern, überschreiben, löschen; eine Vorlage wird auf die Größe des Duells gebracht", () => {
+    let s = sammlung(30);
+    const a = aufstellung(s, 12)!;
+    s = vorlageSpeichern(s, "  Tarnung 12 ", a);
+    s = vorlageSpeichern(s, "Tarnung 12", a.slice(0, 10));
+    expect(s.vorlagen).toEqual([{ name: "Tarnung 12", karten: a.slice(0, 10) }]);
+    expect(vorlageSpeichern(s, " ", a).vorlagen!.length).toBe(1);                  // ohne Namen nichts
+    const neun = aufstellung(s, 9, s.vorlagen![0].karten)!;
+    expect(neun.length).toBe(9);
+    expect(neun.every(id => a.slice(0, 10).includes(id))).toBe(true);              // aus der Vorlage, überzählige weggelassen
+    const zwoelf = aufstellung(s, 12, s.vorlagen![0].karten)!;
+    expect(a.slice(0, 10).every(id => zwoelf.includes(id))).toBe(true);            // die Vorlage ganz, der Rest aufgefüllt
+    expect(aufstellungGueltig(s, zwoelf, 12)).toBe(true);
+    expect(vorlageLoeschen(s, "Tarnung 12").vorlagen).toEqual([]);
+  });
+});
+
+describe("Begegnungen, Verstecke, Rituale", () => {
+  const ws = wesenIn("village");
+  it("die Begegnung steht mit dem Erscheinen fest: Noch einmal ansprechen würfelt nicht neu, erst nach einem Sieg", () => {
+    const wechselnd = KARTEN.filter(k => k.begegnung === "by_alignment_roll" && k.aliSpanne && k.aliSpanne[0] <= -2 && k.aliSpanne[1] >= 2);
+    expect(wechselnd.length).toBeGreaterThan(3);
+    let anders = 0;
+    for (const k of wechselnd) {
+      const s = leererStand();
+      const erste = begegnungBeimErscheinen(k, s, "probe");
+      for (let i = 0; i < 5; i++) expect(begegnungBeimErscheinen(k, s, "probe")).toBe(erste);
+      for (let zeit = 1; zeit <= 12; zeit++) if (begegnungBeimErscheinen(k, { ...s, begegnet: { [k.id]: zeit * 1000 } }, "probe") !== erste) { anders++; break; }
+    }
+    expect(anders).toBeGreaterThan(0);   // nach einem Sieg kann es eine andere Begegnung sein
+  });
+  it("jedes Versteck ist eine Stelle zum Untersuchen; die Marke steht neben dem Standplatz auf begehbarem Boden", () => {
+    for (const region of SPIELBARE_REGIONEN) {
+      const st = stellen(welt, region);
+      expect(st.length, region).toBeGreaterThan(5);
+      const plan = wesenPlan(welt, region, wesenIn(region));
+      for (const x of st) {
+        expect(plan.standorte[x.nr].p).toEqual(x.p);
+        expect(plan.standorte[x.nr].art).toBe(x.art);
+        expect(begehbar(welt.orte[region], x.marke), `${region} ${x.nr}`).toBe(true);
+        if (STELLEN_TAT[x.art]) expect(x.tat).toBe(STELLEN_TAT[x.art]);
+      }
+      // jede Region hat ein Verlies und einen Feuerplatz (notfalls übernimmt ein anderes Versteck die Rolle)
+      expect(st.some(x => x.tat === "verlies"), region).toBe(true);
+      expect(st.some(x => x.tat === "feuer"), region).toBe(true);
+    }
+  });
+  it("Suchen stöbert seltene Wesen auf, von denen man nichts gehört hat; danach ruht die Stelle", () => {
+    const st = stellen(welt, "village");
+    let gefunden = 0, nichts = 0;
+    for (const x of st) {
+      let s = leererStand();
+      for (let versuch = 0; versuch < 6; versuch++) {
+        const f = durchsuche(welt, "village", ws, s, x.nr, () => true, new Set(), 1_000_000 * (versuch + 1));
+        expect(f.art).not.toBe("ruht");
+        if (f.art === "wesen") {
+          expect(f.neu).toBe(true);
+          expect(brauchtGeruecht(f.karte)).toBe(true);
+          expect(f.karte.begegnung).not.toBe("legendary_duel");
+          gefunden++;
+          break;
+        }
+        nichts++;
+        s = { ...s, gesucht: besucht(s.gesucht, `village:${x.nr}`, 1_000_000 * (versuch + 1)) };
+        expect(durchsuche(welt, "village", ws, s, x.nr, () => true, new Set(), 1_000_000 * (versuch + 1) + SUCH_PAUSE_MS - 1).art).toBe("ruht");
+      }
+    }
+    expect(gefunden).toBeGreaterThan(st.length / 2);
+    expect(nichts).toBeGreaterThan(0);
+    // fest je Stelle und Versuch
+    expect(durchsuche(welt, "village", ws, leererStand(), st[0].nr, () => true)).toEqual(durchsuche(welt, "village", ws, leererStand(), st[0].nr, () => true));
+  });
+  it("Rituale rufen starke Wesen: drei Sterne oder legendär, das Feuer immer, danach eine Pause", () => {
+    for (const region of ["village", "forest", "mountains"] as const) {
+      const w = wesenIn(region);
+      const feuer = stellen(welt, region).find(x => x.tat === "feuer") ?? stellen(welt, region)[0];
+      const r = rufe(welt, region, w, leererStand(), feuer.nr, "feuer", () => true);
+      expect(r.art, region).toBe("wesen");
+      if (r.art !== "wesen") continue;
+      expect(r.karte.sterne >= 3 || r.karte.begegnung === "legendary_duel").toBe(true);
+      const s: Stand = { ...leererStand(), ritual: besucht(undefined, `${region}:${feuer.nr}`, 5000) };
+      expect(rufe(welt, region, w, s, feuer.nr, "feuer", () => true, new Set(), 5000 + RITUAL_PAUSE_MS - 1).art).toBe("ruht");
+      // steht das Wesen noch da, antwortet es wieder (ohne neues Ritual)
+      expect(rufe(welt, region, w, { ...s, erschienen: { [r.karte.id]: feuer.nr } }, feuer.nr, "feuer", () => true, new Set(), 6000)).toEqual(r);
+    }
+    // der Stein ins Wasser wird nicht immer erhört
+    const quellen = SPIELBARE_REGIONEN.flatMap(region => stellen(welt, region).filter(x => x.tat === "stein").map(x => rufe(welt, region, wesenIn(region), leererStand(), x.nr, "stein", () => true).art));
+    expect(quellen).toContain("wesen");
+    expect(quellen).toContain("still");
+  });
+});
+
+describe("Verliese: mit dem Deck hinein, Begegnungen werden schwerer, im Innersten ein Duell", () => {
+  const alleVerliese = (stufe: number, male = [0, 1, 2]) => SPIELBARE_REGIONEN.flatMap(region => stellen(welt, region).filter(x => x.tat === "verlies")
+    .flatMap(st => male.map(mal => ({ region, st, mal, v: verliesFuer(welt.saat, region, st.nr, st.art, wesenIn(region), mal, stufe)! }))));
+
+  it("Größe nach Stufe: als Lehrling 8 bis 18 Angreifer (das größte Deck der Stufe), Spaß-Verliese noch kleiner", () => {
+    expect(verliesGroesse(1)).toEqual({ von: 8, bis: 18 });
+    expect(verliesGroesse(2)).toEqual({ von: 11, bis: 24 });
+    expect(verliesGroesse(4).bis).toBe(36);
+    for (const stufe of [1, 2, 3]) {
+      const { von, bis } = verliesGroesse(stufe);
+      const groessen = new Set<number>();
+      for (const { v } of alleVerliese(stufe)) {
+        expect(v.stufe).toBe(stufe);
+        expect(v.karten).toBe(v.raeume.reduce((n, r) => n + r.angreifer.length, 0));
+        if (v.spass) expect(v.karten).toBe(Math.max(4, von - 2));
+        else { expect(v.karten).toBeGreaterThanOrEqual(von); expect(v.karten).toBeLessThanOrEqual(bis); groessen.add(v.karten); }
+      }
+      expect(Math.min(...groessen), `Stufe ${stufe}`).toBeLessThanOrEqual(von + 1);
+      expect(Math.max(...groessen), `Stufe ${stufe}`).toBeGreaterThanOrEqual(bis - 2);
+    }
+  });
+  it("Begegnungen: erst eine Karte, dann mehr (höchstens sechs), und jede ist mindestens so schwer wie die davor", () => {
+    expect(begegnungen(8)).toEqual([1, 2, 2, 3]);
+    expect(begegnungen(18)).toEqual([1, 2, 3, 3, 4, 5]);
+    expect(begegnungen(36)).toEqual([1, 2, 3, 3, 4, 5, 6, 6, 6]);
+    for (let n = 1; n <= 36; n++) expect(begegnungen(n).reduce((a, b) => a + b, 0)).toBe(n);
+    for (const { v, region, st } of alleVerliese(1)) {
+      const staerken = v.raeume.map((_, i) => raumErgebnis(v, i, [], karteMit).sein);
+      for (let i = 1; i < v.raeume.length; i++) {
+        expect(v.raeume[i].angreifer.length, `${region} ${st.nr}`).toBeGreaterThanOrEqual(v.raeume[i - 1].angreifer.length);
+        expect(staerken[i], `${region} ${st.nr} Begegnung ${i}`).toBeGreaterThanOrEqual(staerken[i - 1]);
+      }
+      expect(v.raeume[0].angreifer.length).toBe(1);
+      const alle = v.raeume.flatMap(r => r.angreifer);
+      expect(new Set(alle).size).toBe(alle.length);
+      expect(alle).not.toContain(v.boss.id);
+      // tiefer drin sind auch die einzelnen Karten stärker
+      const schnitt = (r: { angreifer: string[] }) => r.angreifer.reduce((n, id) => n + raumWert(karteMit(id), v.haupt, v.neben), 0) / r.angreifer.length;
+      if (v.raeume.length >= 3) expect(schnitt(v.raeume[v.raeume.length - 1])).toBeGreaterThanOrEqual(schnitt(v.raeume[0]));
+    }
+  });
+  it("Wertung: Anspruch (Hauptwert plus halber Nebenwert aller Angreifer) gemessen am Höchstwert beider Werte, daraus normal bis legendär", () => {
+    expect([0, 0.29, 0.3, 0.41, 0.53, 0.9].map(schwereVon)).toEqual(["normal", "normal", "schwer", "episch", "legendaer", "legendaer"]);
+    expect(SCHWEREN.map(x => SCHWERE[x].name.en)).toEqual(["Normal", "Hard", "Epic", "Legendary"]);
+    // Höchstwert: die 18 höchsten Kampfwerte der spielbaren Welt in diesem Wertepaar
+    const beste = KARTEN.filter(k => (SPIELBARE_REGIONEN as readonly string[]).includes(k.region) && k.id !== "mimic").map(k => raumWert(k, "phy", "mag")).sort((a, b) => b - a).slice(0, 18).reduce((a, b) => a + b, 0);
+    expect(hoechstwert("phy", "mag", 18)).toBe(beste);
+    expect(hoechstwert("phy", "mag", 24)).toBeGreaterThan(beste);
+    const zahl: Record<Schwere, number> = { normal: 0, schwer: 0, episch: 0, legendaer: 0 };
+    let spass = 0;
+    const jeSchwere: Record<Schwere, number[]> = { normal: [], schwer: [], episch: [], legendaer: [] };
+    for (const { v, region, st, mal } of alleVerliese(1)) {
+      expect(v.haupt).toBe(besterWert(v.boss));
+      expect(v.neben).toBe(zweiterWert(v.boss));
+      const alle = v.raeume.flatMap(r => r.angreifer).map(id => karteMit(id)!);
+      expect(v.summeHaupt).toBe(alle.reduce((n, k) => n + k.werte[v.haupt], 0));
+      expect(v.summeNeben).toBe(alle.reduce((n, k) => n + k.werte[v.neben], 0));
+      expect(v.anspruch).toBe(alle.reduce((n, k) => n + raumWert(k, v.haupt, v.neben), 0));
+      expect(v.hoechst).toBe(hoechstwert(v.haupt, v.neben, 18));
+      expect(v.wertung).toBeCloseTo(v.anspruch / v.hoechst, 10);
+      if (v.spass) { spass++; expect(v.schwere).toBe("normal"); expect(v.boss.sterne).toBe(2); expect(v.rang).toBe(1); continue; }
+      expect(v.schwere).toBe(schwereVon(v.wertung));
+      zahl[v.schwere]++;
+      jeSchwere[v.schwere].push(v.karten);
+      // das Duell im Innersten: normal und schwer auf deiner Stufe, episch eine, legendär zwei darüber
+      expect(v.rang).toBe(1 + (v.schwere === "legendaer" ? 2 : v.schwere === "episch" ? 1 : 0));
+      expect(verliesFuer(welt.saat, region, st.nr, st.art, wesenIn(region), mal, 1)).toEqual(v);   // fest je Welt, Stelle, Besuch und Stufe
+    }
+    for (const x of SCHWEREN) expect(zahl[x], x).toBeGreaterThan(0);
+    expect(spass).toBeGreaterThan(0);
+    expect(zahl.normal).toBeGreaterThan(zahl.legendaer);                         // leichte sind häufiger als die schwersten
+    const mittel = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+    expect(mittel(jeSchwere.legendaer)).toBeGreaterThan(mittel(jeSchwere.episch));
+    expect(mittel(jeSchwere.episch)).toBeGreaterThan(mittel(jeSchwere.schwer));
+    expect(mittel(jeSchwere.schwer)).toBeGreaterThan(mittel(jeSchwere.normal));
+    expect(Math.max(...jeSchwere.normal)).toBeLessThanOrEqual(11);               // normale Verliese: wenige Angreifer
+    expect(Math.min(...jeSchwere.legendaer)).toBeGreaterThanOrEqual(14);         // legendäre: fast so viele wie das größte Deck
+  });
+  it("mit 16 Karten im Deck: normale Verliese schafft ein gewöhnliches Deck, für epische und legendäre braucht es ein abgestimmtes", () => {
+    // Sammlung eines Lehrlings im zweiten Gebiet: 40 Karten mit einem oder zwei Sternen aus Dorf und Wald
+    const sammlung = KARTEN.filter(k => (k.region === "village" || k.region === "forest") && k.sterne <= 2).sort((a, b) => a.id.localeCompare(b.id)).filter((_, i) => i % 3 === 0).slice(0, 40).map(k => k.id);
+    const gewoehnlich = sammlung.slice(0, 16);
+    const ergebnis: Record<Schwere, { gewoehnlich: number; abgestimmt: number; n: number }> = { normal: { gewoehnlich: 0, abgestimmt: 0, n: 0 }, schwer: { gewoehnlich: 0, abgestimmt: 0, n: 0 }, episch: { gewoehnlich: 0, abgestimmt: 0, n: 0 }, legendaer: { gewoehnlich: 0, abgestimmt: 0, n: 0 } };
+    for (const { v } of alleVerliese(1)) {
+      if (v.spass) { expect(aussicht(v, gewoehnlich).art).not.toBe("zuSchwach"); continue; }
+      const gut = abgestimmtesDeck(v, sammlung, 16, 32);
+      expect(gut.length).toBe(16);
+      expect(gut.reduce((n, id) => n + karteMit(id)!.sterne, 0)).toBeLessThanOrEqual(32);
+      expect(deckWert(v, gut)).toBeGreaterThanOrEqual(deckWert(v, gewoehnlich));
+      const e = ergebnis[v.schwere];
+      e.n++;
+      if (aussicht(v, gewoehnlich).art !== "zuSchwach") e.gewoehnlich++;
+      if (aussicht(v, gut).art !== "zuSchwach") e.abgestimmt++;
+    }
+    expect(ergebnis.normal.abgestimmt).toBe(ergebnis.normal.n);                               // jedes normale Verlies ist mit 16 Karten zu schaffen
+    expect(ergebnis.normal.gewoehnlich / ergebnis.normal.n).toBeGreaterThan(0.8);
+    expect(ergebnis.schwer.abgestimmt / ergebnis.schwer.n).toBeGreaterThan(0.8);
+    expect(ergebnis.episch.abgestimmt).toBeGreaterThan(0);
+    expect(ergebnis.legendaer.gewoehnlich / ergebnis.legendaer.n).toBeLessThan(0.25);         // legendäre: kaum je mit einem beliebigen Deck
+    expect(ergebnis.legendaer.abgestimmt / ergebnis.legendaer.n).toBeLessThan(ergebnis.schwer.abgestimmt / ergebnis.schwer.n);
+  });
+  it("Begegnung: nur Karten aus dem mitgebrachten Deck, höchstens eine mehr als die Angreifer, Gleichstand reicht, Eingesetztes ist verbraucht", () => {
+    const region = "village", w = wesenIn(region);
+    const { st } = alleVerliese(1, [0]).find(x => x.region === region && !x.v.spass && x.v.schwere !== "legendaer")!;
+    const v = verliesFuer(welt.saat, region, st.nr, st.art, w, 0, 1)!;
+    let s: Stand = leererStand();
+    for (const k of w.filter(x => x.sterne <= 2).slice(0, 60)) s = mitStufe(s, k.id, "getroffen");
+    const deck = abgestimmtesDeck(v, eigeneKarten(s), 16, 32);
+    const fremd = eigeneKarten(s).find(id => !deck.includes(id))!;
+    expect(raumKampf(s, v, [deck[0]], karteMit).stand).toBe(s);                               // ohne Gang kein Kampf
+    s = betreten(s, v.key, deck, 1);
+    expect(gangIn(s, v.key)).toEqual({ key: v.key, raum: 0, verbraucht: [], deck, stufe: 1 });
+    expect(freieKarten(gangIn(s, v.key), [])).toEqual(deck);
+    // eine Karte, die nicht im Deck ist, zählt nicht: auch wenn man sie besitzt
+    expect(raumKampf(s, v, [fremd], karteMit).stand).toBe(s);
+    const wert = (id: string) => raumWert(karteMit(id), v.haupt, v.neben);
+    const stark = [...deck].sort((a, b) => wert(b) - wert(a));
+    // zu viele Karten: gilt nicht
+    expect(raumKampf(s, v, stark.slice(0, 3), karteMit).stand).toBe(s);
+    // zu schwach: verloren, die Karte ist trotzdem verbraucht
+    const sein = raumErgebnis(v, 0, [], karteMit).sein;
+    const zuSchwach = [...stark].reverse().find(id => wert(id) < sein);
+    if (zuSchwach) {
+      const r = raumKampf(s, v, [zuSchwach], karteMit);
+      expect(r.ergebnis.sieg).toBe(false);
+      expect(gangIn(r.stand, v.key)).toMatchObject({ raum: 0, verbraucht: [zuSchwach] });
+    }
+    // studierte Karten zählen +1
+    expect(raumWert(karteMit(stark[0]), v.haupt, v.neben, true)).toBe(wert(stark[0]) + 1);
+    expect(deckWert(v, deck, deck)).toBe(deckWert(v, deck) + deck.length);
+    // Begegnung für Begegnung mit dem Vorschlag: sparsam, nie mehr als erlaubt, und es reicht bis ins Innerste
+    expect(aussicht(v, deck).art).not.toBe("zuSchwach");
+    for (let raum = 0; raum < v.raeume.length; raum++) {
+      const gang = gangIn(s, v.key)!;
+      const frei = freieKarten(gang, deck);
+      const wahl = vorschlag(v, raum, frei)!;
+      const e = raumErgebnis(v, raum, wahl, karteMit);
+      expect(e.sieg, `Begegnung ${raum}`).toBe(true);
+      expect(wahl.length).toBeLessThanOrEqual(e.erlaubt);
+      // sparsam: Mit einer Karte weniger aus der Auswahl reicht es nicht mehr
+      for (const id of wahl) expect(raumErgebnis(v, raum, wahl.filter(x => x !== id), karteMit).sieg).toBe(false);
+      const r = raumKampf(s, v, wahl, karteMit);
+      expect(gangIn(r.stand, v.key)!.raum).toBe(raum + 1);
+      expect(wahl.every(id => gangIn(r.stand, v.key)!.verbraucht.includes(id))).toBe(true);
+      s = r.stand;
+    }
+    expect(vorschlag(v, 0, [])).toBeNull();
+    // im Innersten: ein gewöhnliches Duell mit dem ganzen Deck (nichts ist dafür verbraucht), andere Karten stehen nicht zur Wahl
+    const gang = gangIn(s, v.key)!;
+    expect(gang.raum).toBe(v.raeume.length);
+    const boss = gegnerDeck(region, v.boss.id, false, v.rang, v.haupt, gang.deck!.length, undefined, 1);
+    expect(boss[0]).toBe(v.boss.id);
+    if (v.rang === 1) expect(boss.length).toBe(16);                                           // normal und schwer: gleich viele Karten wie du
+    const gesperrt = eigeneKarten(s).filter(id => !gang.deck!.includes(id));
+    const n = duellGroesse(gang.deck!.length, boss.length, eigeneKarten(s).length - gesperrt.length);
+    expect(n).toBe(16);
+    expect(aufstellung(s, n, undefined, gesperrt)!.slice().sort()).toEqual([...deck].sort());
+    expect(verlassen(s).verlies).toBeUndefined();
+    // ein anderes Verlies betreten beendet den Gang
+    expect(betreten(s, "forest:0", deck, 1).verlies).toEqual({ key: "forest:0", raum: 0, verbraucht: [], deck, stufe: 1 });
   });
 });

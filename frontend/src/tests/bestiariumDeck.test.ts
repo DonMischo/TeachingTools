@@ -45,3 +45,29 @@ describe("Bestiarium-Decks", () => {
     }
   });
 });
+
+import { STUDIERT_ANTEIL, studiertVon } from "@/lib/bestiarium/deck";
+import { neuesDuell, wertAn, besterWert as bester } from "@/lib/bestiarium/duell";
+import { ORTE as DUELLORTE } from "@/lib/bestiarium/duell";
+describe("Gegner mit studierten Karten", () => {
+  const deck = KARTEN.slice(0, 20).map(k => k.id);
+  it("Hüter haben alle Karten studiert, Trainer einen Teil nach Stufe, fest je Gegner", () => {
+    expect(studiertVon(deck, { hueter: true, schluessel: "x" }).sort()).toEqual([...deck].sort());
+    const anteil = (rang: number) => studiertVon(deck, { rang, schluessel: "city:wache" }).length / deck.length;
+    expect([1, 2, 3, 4, 5].map(anteil)).toEqual([1, 2, 3, 4, 5].map(r => Math.round(deck.length * STUDIERT_ANTEIL[r]) / deck.length));
+    expect(anteil(1)).toBeLessThan(anteil(5));
+    expect(studiertVon(deck, { rang: 3, schluessel: "a" })).toEqual(studiertVon(deck, { rang: 3, schluessel: "a" }));
+    expect(studiertVon(deck, { rang: 3, schluessel: "a" })).not.toEqual(studiertVon(deck, { rang: 3, schluessel: "b" }));
+    for (const id of studiertVon(deck, { rang: 3, schluessel: "a" })) expect(deck).toContain(id);
+  });
+  it("im Duell zählt eine studierte Karte des Gegners an ihrem besten Ort +1, wie bei der Spielerin", () => {
+    const eigene = KARTEN.slice(30, 42).map(k => k.id), gegner = KARTEN.slice(0, 12).map(k => k.id);
+    const ohne = neuesDuell(eigene, gegner, () => 0.3, { beginnt: 0 });
+    const mit = neuesDuell(eigene, gegner, () => 0.3, { beginnt: 0, studiertGegner: gegner });
+    // gleiche Karte, gleicher Ort: Mit studierter Karte liegt der Wert genau eins höher, wenn der Ort zu ihrem besten Wert passt
+    const karte = KARTEN.find(k => gegner.includes(k.id))!;
+    const ort = (["arena", "kreis", "stein", "pfad", "markt"] as const).find(o => DUELLORTE[o].wert === bester(karte))!;
+    const auf = (d: typeof ohne) => ({ ...d, orte: [ort, ort, ort] as typeof d.orte, feld: [[[], [{ id: karte.id, fluch: 0 }]], [[], []], [[], []]] as typeof d.feld });
+    expect(wertAn(auf(mit), 0, 1, 0)).toBe(wertAn(auf(ohne), 0, 1, 0) + 1);
+  });
+});

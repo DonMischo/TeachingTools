@@ -3,7 +3,7 @@ Farben, die das Spiel Dächern, Kronen und Tüchern gibt. Nur zum Ansehen.
 
 Aufruf:
     blender -b --factory-startup --python scripts/bestiarium/modelle/pruefbild.py -- <bestiarium.glb> <zielordner> [gruppe …]
-Gruppen: burg, verstecke, burgstadt, einzeln (jedes Versteck groß), oder Modellnamen.
+Gruppen: burg, verstecke, burgstadt, gebirge, einzeln (jedes Versteck groß), oder Modellnamen.
 """
 import math
 import os
@@ -17,6 +17,8 @@ GLB, ZIEL, WAHL = ARGS[0], os.path.abspath(ARGS[1]), ARGS[2:] or ["burg", "verst
 
 VERSTECKE = ["uralt", "baumhoehle", "wurzelhoehle", "hohlstamm", "hoehleneingang", "felsnadel", "steinkreis", "pilzring", "quelle",
              "dickicht", "ruinenbogen", "kristall", "tropfstein", "truhe", "mimik"]
+GEBIRGE = ["gipfel1", "gipfel2", "findling", "berghoehle", "stollen", "berghuette", "steinmann", "wegweiser", "bergkiefer", "schneetanne",
+           "gipfelkreuz", "lagerfeuer"]
 BURGSTADT = ["wehrturm", "fahne", "laterne", "karren", "heu", "kornfeld", "kai", "brunnen", "m_treppe", "m_treppe_ab"]
 TEILE = ("wand", "ding", "stamm", "dach", "krone", "tuch", "licht", "wasser")
 TON = {"dach": (0x5d, 0x64, 0x80), "krone": (0x4f, 0xae, 0x4a), "tuch": (0xc0, 0x39, 0x2b)}   # Schiefer, Eiche, Rot
@@ -130,6 +132,8 @@ for w in WAHL:
         bild(VERSTECKE, os.path.join(ZIEL, "verstecke.png"), 5, 6.6, 2400, 1900)
     elif w == "burgstadt":
         bild(BURGSTADT, os.path.join(ZIEL, "burgstadt.png"), 5, 3.4, 2000, 1100)
+    elif w == "gebirge":
+        bild(GEBIRGE, os.path.join(ZIEL, "gebirge.png"), 4, 6.4, 2400, 1900)
     elif w == "einzeln":
         for n in VERSTECKE + BURGSTADT:
             bild([n], os.path.join(ZIEL, f"{n}.png"), 1, 5, 900, 900)

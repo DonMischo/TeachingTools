@@ -7,13 +7,18 @@
  *  - Jede Region hat Standorte: Verstecke im Umland (uralter Baum, Wurzelhöhle, Quelle …) und wenige Plätze im Kern.
  *  - Jedes Wesen gehört fest zu einem Standort, der zu seiner Klasse passt. An einem Standort zeigt sich immer nur eines;
  *    ist es gesammelt, rückt das nächste nach. So stehen nie viele Wesen beieinander.
- *  - Seltenere Wesen (zwei und drei Sterne) zeigen sich erst, wenn man im Dorf ein Gerücht über sie gehört hat.
+ *  - Seltenere Wesen (zwei und drei Sterne) zeigen sich erst, wenn man im Dorf ein Gerücht über sie gehört hat. Nach einem
+ *    Gerücht bleibt das Wesen an seinem Platz. Nennt das Gerücht ein Versteck (Quelle, Ruinenbogen, Baumhöhle …), zeigt es sich
+ *    erst, wenn man die Stelle untersucht.
+ *  - Verstecke kann man auch ohne Gerücht durchsuchen: Manchmal stöbert man so ein scheues, seltenes Wesen auf (durchsuche).
+ *  - An manchen Verstecken ruft ein Ritual ein starkes Wesen herbei (rufe): Feuer im Steinkreis, ein Stein in die Quelle,
+ *    Klopfen am uralten Baum. Höhleneingänge und Ruinenbögen führen in ein Verlies (verlies.ts).
  *  - Scheue Wesen fliehen an einen anderen Standort, wenn man auf sie zurennt (flucht).
  */
 import type { Karte, Klasse, Sprache } from "./daten";
-import type { Stand } from "./stand";
+import { RITUAL_PAUSE_MS, SUCH_PAUSE_MS, type Stand } from "./stand";
 import { BIOTOP, erweitere, type BiotopArt, type Umland } from "./umland";
-import { DORFLEUTE, erreichbar, gebietVon, KARTEN_DER_REGIONEN, ORTE, plaetze, STADT, streue, zufallAus, type Punkt, type RegionKarte } from "./welt";
+import { begehbar, DORFLEUTE, erreichbar, gebietVon, KARTEN_DER_REGIONEN, ORTE, plaetze, STADT, streue, zufallAus, type Punkt, type RegionKarte } from "./welt";
 
 export const STANDARD_SAAT = "aldermark";
 
@@ -81,7 +86,7 @@ const hashText = (t: string) => { let a = 0; for (let i = 0; i < t.length; i++) 
 
 /**
  * Standorte einer Region und welches Wesen zu welchem gehört. Fest je Welt und Region.
- * Hausgeister wohnen im Haus (bis zu zwei je Innenraum ihres Gebiets), die übrigen zu sechs Zehnteln an Verstecken im
+ * Hausgeister wohnen im Haus (höchstens zwei je Haus, über alle Stockwerke), die übrigen zu sechs Zehnteln an Verstecken im
  * Umland, sonst an Plätzen im Kern in ihrem Gebiet. Die Wesen eines Standorts stehen in fester Reihenfolge an.
  */
 export function wesenPlan(welt: Welt, region: string, wesen: Karte[]) {
@@ -103,7 +108,7 @@ export function wesenPlan(welt: Welt, region: string, wesen: Karte[]) {
   const frei = plaetze(k).filter(imKern);
   for (const gebiet of Object.keys(k.gebiete).sort()) {
     const dort = frei.filter(p => gebietVon(k, p) === gebiet);
-    for (let n = 0; n < 3; n++) {
+    for (let n = 0; n < PLAETZE_JE_GEBIET; n++) {
       const p = streue(dort, belegt, rnd, [10, 8, 6]);
       if (!p) break;
       belegt.push(p);
@@ -111,13 +116,19 @@ export function wesenPlan(welt: Welt, region: string, wesen: Karte[]) {
     }
   }
   const sortiert = [...wesen].sort((a, b) => a.id.localeCompare(b.id));
-  // Hausgeister: je Innenraum bis zu zwei Wesen des passenden Gebiets
+  // Hausgeister: je Stockwerk (Innenraum) höchstens ein Wesen des passenden Gebiets, je Haus insgesamt höchstens HAUS_BEWOHNER
   const rndInnen = zufallAus(region + ":innen");
   const raeume = Object.entries(welt.orte).filter(([, r]) => r.region === region && r.gebiet).sort(([a], [b]) => a.localeCompare(b));
+  const proHaus = new Map<string, number>();
   for (const [ort, raum] of raeume) {
+    // Ein Haus (mit allen Stockwerken) hat höchstens zwei Bewohner: sonst wartet auf jedem Stock die nächste Begegnung
+    const haus = hausVon(ort);
+    const platzImHaus = HAUS_BEWOHNER - (proHaus.get(haus) ?? 0);
+    if (platzImHaus <= 0) continue;
     const kandidaten = sortiert.filter(w => w.gebiet === raum.gebiet && !heim.has(w.id));
     const plaetzeInnen = plaetze(raum).filter(p => (welt.leute[ort] ?? []).every(n => Math.hypot(n.p[0] - p[0], n.p[1] - p[1]) >= 2));
-    for (let i = 0; i < 2 && kandidaten.length && plaetzeInnen.length; i++) {
+    for (let i = 0; i < Math.min(1, platzImHaus) && kandidaten.length && plaetzeInnen.length; i++) {
+      proHaus.set(haus, (proHaus.get(haus) ?? 0) + 1);
       const w = kandidaten.splice(Math.floor(rndInnen() * kandidaten.length), 1)[0];
       const p = plaetzeInnen[Math.floor(rndInnen() * plaetzeInnen.length)];
       for (let n = plaetzeInnen.length - 1; n >= 0; n--) if (Math.max(Math.abs(plaetzeInnen[n][0] - p[0]), Math.abs(plaetzeInnen[n][1] - p[1])) <= 1) plaetzeInnen.splice(n, 1);
@@ -149,10 +160,111 @@ export function wesenPlan(welt: Welt, region: string, wesen: Karte[]) {
   return plan;
 }
 
+/** So lange bleibt ein Wesen an einem Standort, bevor es zu einem anderen in seinem Gebiet zieht (ms) */
+export const WANDER_MS = 5 * 60 * 1000;
+/** So oft setzt ein Wesen einen kleinen Schritt um seinen Standort (ms) */
+export const SCHRITT_MS = 8000;
+
+/**
+ * Kleine Schritte um den Standort: Das Wesen streift im Umkreis von `radius` Feldern über begehbare Felder (auch stehen bleiben
+ * ist möglich). Fest je Wesen und Takt, damit jede Spielerin dasselbe sieht und Tests nicht würfeln.
+ */
+export function wandere(k: RegionKarte, basis: Punkt, id: string, takt: number, radius = 2, frei: (p: Punkt) => boolean = () => true): Punkt {
+  const felder: Punkt[] = [basis];
+  for (let dy = -radius; dy <= radius; dy++) for (let dx = -radius; dx <= radius; dx++) {
+    const p: Punkt = [basis[0] + dx, basis[1] + dy];
+    if ((dx || dy) && begehbar(k, p) && k.raster[p[1]][p[0]] !== "~") felder.push(p);
+  }
+  // ab dem gewürfelten Feld der Reihe nach das erste, das frei ist; sonst bleibt das Wesen an seinem Standort
+  const start = hashText(`${id}:${takt}`) % felder.length;
+  for (let i = 0; i < felder.length; i++) { const p = felder[(start + i) % felder.length]; if (frei(p)) return p; }
+  return basis;
+}
+
+const abstand = (a: Punkt, b: Punkt) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
+/** So nah dürfen sich zwei Wesen (oder ein Wesen und eine Person) nicht kommen: nie auf demselben oder dem Nachbarfeld */
+export const WESEN_ABSTAND = 2;
+
+/**
+ * Setzt alle Wesen einer Karte um einen Schritt (wandere) und sorgt dafür, dass keines auf oder neben einem anderen Wesen oder
+ * einer festen Stelle (Leute, Spielfigur) landet. Der Reihe nach nach Kennung: Wer zuerst kommt, nimmt sich sein Feld.
+ */
+export function streuen(k: RegionKarte, wesen: { id: string; p: Punkt; /** bleibt genau hier stehen */ still?: boolean }[], takt: number, fest: Punkt[] = [], radius = 2): Map<string, Punkt> {
+  const gesetzt: Punkt[] = [];
+  const aus = new Map<string, Punkt>();
+  // Wesen, mit denen man gerade zu tun hat, stehen still und zuerst: Die anderen weichen ihnen aus
+  for (const w of wesen) if (w.still) { gesetzt.push(w.p); aus.set(w.id, w.p); }
+  for (const w of [...wesen].filter(x => !x.still).sort((a, b) => a.id.localeCompare(b.id))) {
+    const andere = wesen.filter(x => x.id !== w.id).map(x => x.p);
+    const p = wandere(k, w.p, w.id, takt, radius, q => gesetzt.every(g => abstand(g, q) >= WESEN_ABSTAND) && fest.every(f => abstand(f, q) >= 1)
+      && andere.every(o => abstand(o, q) >= 1 || o === w.p));
+    gesetzt.push(p);
+    aus.set(w.id, p);
+  }
+  return aus;
+}
+
+/** So oft setzt ein Wesen einen Schritt, wenn es streift (ms): kurz, damit es lebendig wirkt */
+export const STREIF_MS = 1500;
+/** Nur was so nah an der Spielfigur steht (in Feldern, etwa der sichtbare Ausschnitt), bewegt sich; die übrigen stehen */
+export const BEWEGT_RADIUS = 11;
+/** Und davon höchstens so viele zugleich (die nächsten): wenige Wesen in Bewegung, dafür ruhig */
+export const BEWEGT_MAX = 5;
+/** Wie viele Felder sich ein Wesen höchstens von seinem Standort entfernt */
+export const STREIF_RADIUS = 3;
+/** Wie oft ein Wesen kurz rastet (Anteil der Schritte, in denen es stehen bleibt) */
+export const STREIF_RAST = 0.3;
+
+/**
+ * Wesen streifen Schritt für Schritt um ihren Standort (`heim`): Jeder Takt ist ein Schritt auf ein Nachbarfeld, mit kurzen Pausen
+ * dazwischen. Sie bleiben im Umkreis von STREIF_RADIUS ihres Standorts, halten Abstand zueinander und zu festen Stellen und
+ * räumen das Feld um die Spielfigur (`meide`): Sie stehen ihr nie im Weg und gehen ihr aus dem Weg, wenn sie zu nah sind.
+ * Wer `still` ist (im Gespräch oder Duell), bleibt genau stehen. Fest je Wesen und Takt, damit Tests nicht würfeln.
+ */
+export function streife(k: RegionKarte, wesen: { id: string; /** wo es jetzt steht */ p: Punkt; /** sein Standort */ heim: Punkt; still?: boolean }[], takt: number,
+  fest: Punkt[] = [], meide?: Punkt | null, radius = STREIF_RADIUS): Map<string, Punkt> {
+  const gesetzt: Punkt[] = [];
+  const aus = new Map<string, Punkt>();
+  for (const w of wesen) if (w.still) { gesetzt.push(w.p); aus.set(w.id, w.p); }
+  const imWeg = (q: Punkt) => !!meide && abstand(meide, q) < 2;
+  for (const w of [...wesen].filter(x => !x.still).sort((a, b) => a.id.localeCompare(b.id))) {
+    const andere = wesen.filter(x => x.id !== w.id).map(x => x.p);
+    // wer zu weit von seinem Standort steht (er ist umgezogen), setzt neu an
+    const von: Punkt = abstand(w.p, w.heim) > radius + 1 ? w.heim : w.p;
+    const ok = (q: Punkt) => gesetzt.every(g => abstand(g, q) >= WESEN_ABSTAND) && fest.every(f => abstand(f, q) >= 1) && andere.every(o => abstand(o, q) >= 1) && !imWeg(q);
+    const rast = (hashText(`${w.id}:${takt}:rast`) % 100) / 100 < STREIF_RAST;
+    let p: Punkt = von;
+    if (!(rast && ok(von))) {
+      const felder: Punkt[] = [];
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const q: Punkt = [von[0] + dx, von[1] + dy];
+        if ((dx || dy) && begehbar(k, q) && k.raster[q[1]][q[0]] !== "~" && abstand(q, w.heim) <= radius && ok(q)) felder.push(q);
+      }
+      if (felder.length) p = felder[hashText(`${w.id}:${takt}`) % felder.length];
+      else if (!ok(von)) p = von;   // nichts frei: bleibt stehen
+    }
+    gesetzt.push(p);
+    aus.set(w.id, p);
+  }
+  return aus;
+}
+
+/** Das Haus, zu dem ein Innenraum gehört: alle Stockwerke (»…-og1«) haben dieselbe Kennung */
+export const hausVon = (ort: string) => ort.replace(/-og\d+$/, "");
+/** So viele Wesen wohnen höchstens in einem Haus, alle Stockwerke zusammen */
+export const HAUS_BEWOHNER = 2;
+
 /** Wie viele Wesen sich draußen in einer Region gleichzeitig zeigen: man soll suchen, nicht in einer Menge stehen. */
 export const UNTERWEGS = 12;
 
-export interface Sichtbar { karte: Karte; ort: string; p: Punkt; art?: BiotopArt; geflohen?: boolean }
+/** Plätze im Kern je Gebiet, an denen sich Wesen zeigen können (mehr Plätze: weniger Wiederholung am selben Fleck) */
+export const PLAETZE_JE_GEBIET = 5;
+
+export interface Sichtbar { karte: Karte; ort: string; p: Punkt; art?: BiotopArt; geflohen?: boolean; /** Nummer des Standorts: Nach einer Begegnung ruht er eine Weile */ nr?: number;
+  /** bleibt an seinem Platz (Gerücht gehört, aufgestöbert oder herbeigerufen): kein Umzug, keine Ruhezeit des Standorts */ fest?: boolean }
+
+/** Wartet ein Wesen nach einem Gerücht an einem Versteck darauf, dass man die Stelle untersucht? */
+const wartetVerborgen = (s: Stand, id: string, so: Standort) => s.karten[id] === "geruecht" && !!so.art && so.ort !== undefined && s.erschienen?.[id] === undefined;
 
 /**
  * Welche Wesen zeigen sich gerade und wo? An jedem Standort das erste seiner Reihe, das noch nicht gesammelt ist,
@@ -160,28 +272,45 @@ export interface Sichtbar { karte: Karte; ort: string; p: Punkt; art?: BiotopArt
  * Draußen höchstens `UNTERWEGS` zugleich. `flucht` zählt je Wesen, wie oft es geflohen ist: Es steht dann an einem
  * anderen, gerade freien Standort.
  */
-export function sichtbareWesen(welt: Welt, region: string, wesen: Karte[], s: Stand, spielbar: (k: Karte) => boolean, flucht: Record<string, number> = {}): Sichtbar[] {
+export function sichtbareWesen(welt: Welt, region: string, wesen: Karte[], s: Stand, spielbar: (k: Karte) => boolean, flucht: Record<string, number> = {}, gesperrt: ReadonlySet<string> = new Set(), epoche = 0, ruhend: ReadonlySet<number> = new Set()): Sichtbar[] {
   const plan = wesenPlan(welt, region, wesen);
   const nachId = new Map(wesen.map(w => [w.id, w]));
+  // Gesperrte Wesen (gerade getroffen, von uns oder in der Sitzung) zeigen sich nicht. Schon gesammelte kommen nach der Sperre
+  // wieder und geben dann eine doppelte Karte; ungetroffene Wesen haben an jedem Standort Vorrang.
+  const gesammelt = (id: string) => s.karten[id] === "getroffen" || s.karten[id] === "studiert";
   const offen = (id: string) => {
     const k = nachId.get(id), st = s.karten[id];
-    return !!k && st !== "getroffen" && st !== "studiert" && spielbar(k) && (!brauchtGeruecht(k) || st === "geruecht");
+    return !!k && !gesperrt.has(id) && spielbar(k) && (!brauchtGeruecht(k) || !!st);
   };
   const drinnen: Sichtbar[] = [], draussen: (Sichtbar & { rang: number; nr: number })[] = [];
   const rnd = zufallAus(`${welt.saat}:${region}:reihe`);
   const rang = new Map([...nachId.keys()].sort().map(id => [id, rnd()]));
+  // Wesen, die sich an einem Versteck gezeigt haben (untersucht, aufgestöbert, herbeigerufen), stehen dort, bis man sie gewonnen hat
+  const erschienen: Sichtbar[] = [];
+  const festNr = new Set<number>(), festId = new Set<string>();
+  for (const [id, nr] of Object.entries(s.erschienen ?? {})) {
+    const karte = nachId.get(id), so = plan.standorte[nr];
+    if (!karte || !so || so.ort !== region || gesperrt.has(id) || festNr.has(nr)) continue;
+    festNr.add(nr); festId.add(id);
+    erschienen.push({ karte, ort: so.ort, p: so.p, art: so.art, nr, fest: true });
+  }
   for (const so of plan.standorte) {
-    const wartend = (plan.reihe.get(so.nr) ?? []).filter(offen);
+    if (festNr.has(so.nr)) continue;
+    // nach einem Gerücht wartet das Wesen an einem Versteck verborgen, bis man die Stelle untersucht
+    const wartend = (plan.reihe.get(so.nr) ?? []).filter(id => offen(id) && !festId.has(id) && !wartetVerborgen(s, id, so)).sort((a, b) => Number(gesammelt(a)) - Number(gesammelt(b)));
     if (!wartend.length) continue;
     const id = wartend.find(x => s.karten[x] === "geruecht") ?? wartend[0];
+    const fest = s.karten[id] === "geruecht";
+    if (ruhend.has(so.nr) && !fest) continue;   // an diesem Standort war gerade eine Begegnung: Er ruht, niemand rückt nach
     const karte = nachId.get(id)!;
-    if (so.ort !== region) drinnen.push({ karte, ort: so.ort, p: so.p });
-    else draussen.push({ karte, ort: so.ort, p: so.p, art: so.art, rang: (s.karten[id] === "geruecht" ? 0 : 1) + (rang.get(id) ?? 0), nr: so.nr });
+    if (so.ort !== region) drinnen.push({ karte, ort: so.ort, p: so.p, nr: so.nr, fest });
+    else draussen.push({ karte, ort: so.ort, p: so.p, art: so.art, rang: (fest ? 0 : 1) + (gesammelt(id) ? 10 : 0) + (rang.get(id) ?? 0), nr: so.nr, fest });
   }
   draussen.sort((a, b) => a.rang - b.rang);
-  const gezeigt = draussen.slice(0, UNTERWEGS);
+  // Wesen mit Gerücht zeigen sich immer; für die übrigen bleibt, was vom Höchstwert übrig ist
+  const gezeigt = draussen.filter((d, i) => d.fest || i < UNTERWEGS);
   // Geflohene Wesen stehen an einem Standort, an dem sich gerade niemand zeigt (möglichst weit weg von ihrem alten)
-  const besetzt = new Set(gezeigt.map(g => g.nr));
+  const besetzt = new Set([...gezeigt.map(g => g.nr), ...festNr]);
   const freie = plan.standorte.filter(so => so.ort === region && !besetzt.has(so.nr));
   for (const g of gezeigt) {
     const n = flucht[g.karte.id];
@@ -189,9 +318,125 @@ export function sichtbareWesen(welt: Welt, region: string, wesen: Karte[], s: St
     const weit = [...freie].sort((a, b) => Math.hypot(b.p[0] - g.p[0], b.p[1] - g.p[1]) - Math.hypot(a.p[0] - g.p[0], a.p[1] - g.p[1])).slice(0, Math.max(1, Math.ceil(freie.length / 2)));
     const neu = weit[(n - 1) % weit.length];
     freie.splice(freie.indexOf(neu), 1);
-    g.p = neu.p; g.art = neu.art; g.geflohen = true;
+    g.p = neu.p; g.art = neu.art; g.geflohen = true; g.nr = neu.nr;
   }
-  return [...drinnen, ...gezeigt.map(({ karte, ort, p, art, geflohen }) => ({ karte, ort, p, art, geflohen }))];
+  // Umzug: Mit jeder Epoche (WANDER_MS) zieht ein Wesen zu einem anderen Standort seines Gebiets, der gerade frei ist
+  if (epoche > 0) {
+    const belegt = new Set(gezeigt.map(g => g.p.join(",")));
+    const heimat = new Map(gezeigt.map(g => [g.karte.id, g.p] as const));
+    for (const g of gezeigt) {
+      if (flucht[g.karte.id] || g.fest) continue;   // wer nach einem Gerücht an seinem Platz steht, zieht nicht um
+      // Sein Streifgebiet: die sechs Standorte, die seinem Heimatstandort am nächsten liegen (feste Menge je Wesen)
+      const h = heimat.get(g.karte.id)!;
+      const meine = plan.standorte.filter(so => so.ort === region)
+        .sort((a, b) => Math.hypot(a.p[0] - h[0], a.p[1] - h[1]) - Math.hypot(b.p[0] - h[0], b.p[1] - h[1]) || a.nr - b.nr).slice(0, 6);
+      if (meine.length < 2) continue;
+      const ziel = meine[hashText(`${welt.saat}:${g.karte.id}:${epoche}`) % meine.length];
+      if (ziel.p.join(",") !== g.p.join(",") && (gezeigt.some(o => o !== g && abstand(o.p, ziel.p) < WESEN_ABSTAND) || festNr.has(ziel.nr))) continue;
+      belegt.delete(g.p.join(","));
+      g.p = ziel.p; g.art = ziel.art; g.nr = ziel.nr;
+      belegt.add(ziel.p.join(","));
+    }
+  }
+  return [...drinnen, ...erschienen, ...gezeigt.map(({ karte, ort, p, art, geflohen, nr, fest }) => ({ karte, ort, p, art, geflohen, nr, fest }))];
+}
+
+// ── Verstecke untersuchen, Rituale ──
+
+/** Was man an einem Versteck außer Suchen tun kann: ein Verlies betreten oder mit einem Ritual ein starkes Wesen rufen */
+export type StellenTat = "verlies" | "feuer" | "stein" | "klopfen";
+export const STELLEN_TAT: Partial<Record<BiotopArt, StellenTat>> = {
+  hoehleneingang: "verlies", ruinenbogen: "verlies", tropfstein: "verlies",
+  steinkreis: "feuer", felsnadel: "feuer", quelle: "stein", kristall: "stein", uralt: "klopfen",
+};
+/** Feuerholz für das Feuer im Steinkreis (Gegenstand aus der Tasche) */
+export const FEUER_GABE = "holz";
+/** Mit dieser Wahrscheinlichkeit antwortet ein starkes Wesen auf ein Ritual: Das Feuer kostet Holz und wirkt immer */
+export const RUF_CHANCE: Record<Exclude<StellenTat, "verlies">, number> = { feuer: 1, stein: 0.6, klopfen: 0.5 };
+
+export interface Stelle { /** Nummer des Standorts */ nr: number; /** hier steht man davor (und hier zeigen sich Wesen) */ p: Punkt; /** das Feld neben dem Standplatz: Dort sitzt die Marke zum Untersuchen */ marke: Punkt; art: BiotopArt; tat?: StellenTat }
+/** Die Verstecke einer Region als Stellen, die man untersuchen kann (ihre Nummer ist die des Standorts: Verstecke kommen im Plan zuerst) */
+export function stellen(welt: Welt, region: string): Stelle[] {
+  const fertig = STELLEN.get(welt)?.[region];
+  if (fertig) return fertig;
+  const aus: Stelle[] = (welt.umland[region]?.verstecke ?? []).map((v, nr) => ({ nr, p: v.platz, marke: [v.platz[0] + 1, v.platz[1]] as Punkt, art: v.art, tat: STELLEN_TAT[v.art] }));
+  // Jede Region hat mindestens ein Verlies und einen Feuerplatz: Fehlt das passende Versteck, übernimmt ein anderes die Rolle
+  for (const [tat, ersatz] of ERSATZ) {
+    if (aus.some(x => x.tat === tat)) continue;
+    for (const art of ersatz) { const x = aus.find(y => y.art === art && !y.tat); if (x) { x.tat = tat; break; } }
+  }
+  STELLEN.set(welt, { ...STELLEN.get(welt), [region]: aus });
+  return aus;
+}
+const STELLEN = new WeakMap<Welt, Record<string, Stelle[]>>();
+const ERSATZ: [StellenTat, BiotopArt[]][] = [
+  ["verlies", ["wurzelhoehle", "dickicht", "hohlstamm", "baumhoehle"]],
+  ["feuer", ["pilzring", "hohlstamm", "dickicht", "baumhoehle", "wurzelhoehle"]],
+];
+
+export type Fund =
+  /** ein Wesen zeigt sich: nach einem Gerücht (`neu` false) oder frisch aufgestöbert */
+  | { art: "wesen"; karte: Karte; neu: boolean }
+  | { art: "nichts" }
+  /** gerade erst durchsucht: bis dahin ruht die Stelle */
+  | { art: "ruht"; bis: number };
+
+/**
+ * Ein Versteck untersuchen. Wartet hier nach einem Gerücht ein Wesen, zeigt es sich. Sonst stöbert man mit etwas Glück ein seltenes
+ * Wesen auf, von dem man noch nichts gehört hat: am ehesten eines, das hier wohnt, sonst eines, dessen Klasse solche Verstecke mag;
+ * scheue Wesen zuerst. Danach ruht die Stelle (SUCH_PAUSE_MS). Fest je Stelle und Versuch, damit Tests nicht würfeln.
+ */
+export function durchsuche(welt: Welt, region: string, wesen: Karte[], s: Stand, nr: number, spielbar: (k: Karte) => boolean, gesperrt: ReadonlySet<string> = new Set(), jetzt = Date.now()): Fund {
+  const plan = wesenPlan(welt, region, wesen);
+  const so = plan.standorte[nr];
+  if (!so || !so.art) return { art: "nichts" };
+  const da = Object.entries(s.erschienen ?? {}).find(([, n]) => n === nr);
+  const schonDa = da && wesen.find(w => w.id === da[0]);
+  if (schonDa) return { art: "wesen", karte: schonDa, neu: false };
+  const frei = (k: Karte) => spielbar(k) && !gesperrt.has(k.id) && s.erschienen?.[k.id] === undefined;
+  const geruecht = wesen.find(k => s.karten[k.id] === "geruecht" && plan.heim.get(k.id)?.standort === nr && frei(k));
+  if (geruecht) return { art: "wesen", karte: geruecht, neu: false };
+  const key = `${region}:${nr}`;
+  const zuletzt = s.gesucht?.[key];
+  if (zuletzt && zuletzt.zeit + SUCH_PAUSE_MS > jetzt) return { art: "ruht", bis: zuletzt.zeit + SUCH_PAUSE_MS };
+  const rnd = zufallAus(`${welt.saat}:${key}:such:${zuletzt?.mal ?? 0}`);
+  const unbekannt = wesen.filter(k => brauchtGeruecht(k) && !s.karten[k.id] && k.begegnung !== "legendary_duel" && frei(k));
+  const hier = unbekannt.filter(k => plan.heim.get(k.id)?.standort === nr);
+  const passend = unbekannt.filter(k => VORLIEBE[k.klasse]?.includes(so.art!));
+  const pool = hier.length ? hier : passend;
+  if (!pool.length || rnd() >= (hier.length ? SUCH_CHANCE_HIER : SUCH_CHANCE)) return { art: "nichts" };
+  // scheue Wesen zuerst, drei Sterne selten
+  const gewicht = (k: Karte) => (k.sterne >= 3 ? 1 : 4) * (k.werte.elu >= 7 ? 2 : 1);
+  const sortiert = [...pool].sort((a, b) => a.id.localeCompare(b.id));
+  let w = rnd() * sortiert.reduce((n, k) => n + gewicht(k), 0);
+  for (const k of sortiert) { w -= gewicht(k); if (w <= 0) return { art: "wesen", karte: k, neu: true }; }
+  return { art: "wesen", karte: sortiert[sortiert.length - 1], neu: true };
+}
+/** Wie oft Suchen ein seltenes Wesen aufstöbert: wo eines wohnt öfter als anderswo */
+export const SUCH_CHANCE_HIER = 0.7, SUCH_CHANCE = 0.4;
+
+export type Ruf = { art: "wesen"; karte: Karte } | { art: "still" } | { art: "ruht"; bis: number };
+/**
+ * Ein Ritual an einem Versteck ruft ein starkes Wesen der Region herbei: drei Sterne oder legendär (Legenden seltener), zuerst
+ * solche, deren Karte noch fehlt. Nicht jedes Ritual wird erhört (RUF_CHANCE); danach wirkt es an dieser Stelle eine Weile nicht.
+ */
+export function rufe(welt: Welt, region: string, wesen: Karte[], s: Stand, nr: number, tat: Exclude<StellenTat, "verlies">, spielbar: (k: Karte) => boolean, gesperrt: ReadonlySet<string> = new Set(), jetzt = Date.now()): Ruf {
+  const key = `${region}:${nr}`;
+  const da = Object.entries(s.erschienen ?? {}).find(([, n]) => n === nr);
+  const schonDa = da && wesen.find(w => w.id === da[0]);
+  if (schonDa) return { art: "wesen", karte: schonDa };
+  const zuletzt = s.ritual?.[key];
+  if (zuletzt && zuletzt.zeit + RITUAL_PAUSE_MS > jetzt) return { art: "ruht", bis: zuletzt.zeit + RITUAL_PAUSE_MS };
+  const rnd = zufallAus(`${welt.saat}:${key}:ruf:${zuletzt?.mal ?? 0}`);
+  if (rnd() >= RUF_CHANCE[tat]) return { art: "still" };
+  const stark = wesen.filter(k => (k.sterne >= 3 || k.begegnung === "legendary_duel") && spielbar(k) && !gesperrt.has(k.id) && s.erschienen?.[k.id] === undefined);
+  const neu = stark.filter(k => !(s.karten[k.id] === "getroffen" || s.karten[k.id] === "studiert"));
+  const pool = (neu.length ? neu : stark).sort((a, b) => a.id.localeCompare(b.id));
+  if (!pool.length) return { art: "still" };
+  const gewicht = (k: Karte) => (k.begegnung === "legendary_duel" ? 1 : 3);
+  let w = rnd() * pool.reduce((n, k) => n + gewicht(k), 0);
+  for (const k of pool) { w -= gewicht(k); if (w <= 0) return { art: "wesen", karte: k }; }
+  return { art: "wesen", karte: pool[pool.length - 1] };
 }
 
 const RICHTUNG = [

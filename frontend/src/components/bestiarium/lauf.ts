@@ -35,7 +35,19 @@ export type WeltObjekt = {
   render(nah: boolean): ReactNode;
 };
 
-export type Blick = "links" | "rechts" | "hoch" | "runter";
+export type Blick = "links" | "rechts" | "hoch" | "runter" | "runter-rechts" | "runter-links" | "hoch-rechts" | "hoch-links";
+
+/** Blickrichtung zu einer Bewegung (vx, vy): auch die vier Diagonalen, sobald beide Richtungen deutlich beteiligt sind */
+export function blickZu(vx: number, vy: number): Blick {
+  const a = Math.abs(vx), b = Math.abs(vy);
+  if (Math.min(a, b) > 0.45 * Math.max(a, b)) return `${vy < 0 ? "hoch" : "runter"}-${vx < 0 ? "links" : "rechts"}` as Blick;
+  return a > b ? (vx < 0 ? "links" : "rechts") : vy < 0 ? "hoch" : "runter";
+}
+/** Wohin man blickt, als Richtung (x, y) */
+export const blickRichtung = (b: Blick): [number, number] => ({
+  links: [-1, 0], rechts: [1, 0], hoch: [0, -1], runter: [0, 1],
+  "runter-rechts": [0.7, 0.7], "runter-links": [-0.7, 0.7], "hoch-rechts": [0.7, -0.7], "hoch-links": [-0.7, -0.7],
+} as Record<Blick, [number, number]>)[b];
 /** Wo die Figur steht (Feldmitte = ganzzahlig + 0,5), ob sie läuft und schleicht */
 export interface Lage { x: number; y: number; bewegt: boolean; schleicht: boolean }
 
@@ -56,6 +68,8 @@ export interface WeltProps {
    * Je seltener das Wesen, desto weiter reicht es. `bild` zeichnet es.
    */
   begleiter?: { radius: number; bild: ReactNode };
+  /** Aussehen der Spielfigur in der Kachelansicht (Kennung aus public/bestiarium/figuren); fehlt es, die Zelda-Figur */
+  figur?: string;
 }
 
 export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, start, onPos, onSchleichen, begleiter }: WeltProps) {
@@ -234,7 +248,7 @@ export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, st
         }
         bewegt = Math.hypot(L.x - x0, L.y - y0) > weit * 0.2;
         if (!bewegt && s.route.length) s.route = [];   // Weg versperrt: stehen bleiben statt gegen die Wand zu laufen
-        const neu: Blick = Math.abs(vx) > Math.abs(vy) ? (vx < 0 ? "links" : "rechts") : vy < 0 ? "hoch" : "runter";
+        const neu = blickZu(vx, vy);
         if (neu !== s.dir) { s.dir = neu; setDir(neu); }
       }
       // steht die Figur auf einem versperrten Feld, rückt sie auf das nächste freie
@@ -268,7 +282,8 @@ export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, st
           }
         }
         B.holt = ziel?.id ?? null;
-        const hinten = s.dir === "links" ? [0.85, 0.15] : s.dir === "rechts" ? [-0.85, 0.15] : s.dir === "hoch" ? [0.3, 0.85] : [-0.3, -0.85];
+        const [bx, by] = blickRichtung(s.dir);
+        const hinten = bx && by ? [-bx * 0.9, -by * 0.9] : s.dir === "links" ? [0.85, 0.15] : s.dir === "rechts" ? [-0.85, 0.15] : s.dir === "hoch" ? [0.3, 0.85] : [-0.3, -0.85];
         const tx = ziel ? ziel.p[0] + 0.5 : L.x + hinten[0], ty = ziel ? ziel.p[1] + 0.5 : L.y + hinten[1];
         const dx = tx - B.x, dy = ty - B.y, w = Math.hypot(dx, dy);
         if (w > 12) { B.x = tx; B.y = ty; }

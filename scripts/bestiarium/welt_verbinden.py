@@ -22,16 +22,17 @@ BODEN = ".,:*sbfxyu"
 AUSGAENGE = {
     "city": [("S", "village", 0.4, 0.6)],
     "village": [("W", "city", 0.4, 0.8), ("S", "forest", 0.2, 0.8), ("N", "castle", 0.2, 0.5), ("N", "graveyard", 0.75, 1.0), ("E", "waters", 0.3, 0.8)],
-    "forest": [("N", "village", 0.3, 1.0), ("W", "mythic_forest", 0.6, 1.0), ("E", "dark_forest", 0.0, 1.0), ("S", "moor", 0.15, 0.5)],
+    "forest": [("N", "village", 0.3, 1.0), ("W", "mythic_forest", 0.6, 1.0), ("E", "dark_forest", 0.0, 1.0), ("S", "moor", 0.15, 0.5), ("S", "mountains", 0.6, 0.95)],
     "mythic_forest": [("E", "forest", 0.0, 1.0), ("S", "dark_forest", 0.5, 1.0)],
     "dark_forest": [("W", "forest", 0.6, 1.0), ("N", "mythic_forest", 0.3, 1.0), ("S", "caves", 0.2, 0.9)],
-    "castle": [("S", "village", 0.3, 0.7), ("E", "graveyard", 0.5, 1.0)],
+    "castle": [("S", "village", 0.3, 0.7), ("E", "graveyard", 0.5, 1.0), ("N", "mountains", 0.55, 0.95)],
     "graveyard": [("S", "village", 0.1, 0.6), ("W", "castle", 0.5, 0.9), ("E", "caves", 0.2, 0.8)],
     "waters": [("W", "village", 0.3, 0.7), ("S", "moor", 0.1, 0.5)],
     "moor": [("W", "forest", 0.3, 0.7), ("N", "waters", 0.1, 0.45)],
     "caves": [("W", "graveyard", 0.3, 0.7), ("N", "dark_forest", 0.1, 0.4)],
+    "mountains": [("W", "forest", 0.3, 0.7), ("S", "castle", 0.1, 0.45)],
 }
-STEINE = {"village": [2, 24], "forest": [2, 19], "mythic_forest": [2, 13], "dark_forest": [2, 15], "castle": [2, 15], "graveyard": [2, 17], "waters": [2, 16], "moor": [3, 16], "caves": [3, 17]}
+STEINE = {"village": [2, 24], "forest": [2, 19], "mythic_forest": [2, 13], "dark_forest": [2, 15], "castle": [2, 15], "graveyard": [2, 17], "waters": [2, 16], "moor": [3, 16], "caves": [3, 17], "mountains": [3, 16]}
 
 # Innenraum je Gebäude: Region → Art → Liste der Vorlagen in der Reihenfolge der Objekte
 INNEN = {
@@ -43,14 +44,18 @@ INNEN = {
     "graveyard": {"haus": ["kapelle"], "gruft": ["gruft"]},
     "waters": {"muehle": ["muehle"], "hof": ["huette"]},
     "moor": {"hof": ["huette"]},
+    "mountains": {"berghuette": ["huette"]},
 }
+# Höhlen hinter einem Eingang: Region → Art des Eingangs → Kennung der Karte in berghoehlen.json (gebirge_hoehlen_raster.py).
+# Die Tür liegt mittig vor dem 3 × 2 Felder großen Eingang.
+HOEHLEN = {"mountains": {"berghoehle": "mountains-eishoehle", "stollen": "mountains-stollen"}}
 # Wo steht die Tür? Versatz vom Objekt-Ursprung zum Feld davor
-TUER_BEI = {"haus": (2, 4), "hof": (2, 4), "bibliothek": (1, 3), "muehle": (1, 4), "turm": (1, 4), "gruft": (0, 2)}
-GRUNDRISS = {"haus": (5, 4), "hof": (5, 4), "bibliothek": (4, 3), "muehle": (3, 4), "turm": (3, 4), "gruft": (2, 2)}
+TUER_BEI = {"haus": (2, 4), "hof": (2, 4), "bibliothek": (1, 3), "muehle": (1, 4), "turm": (1, 4), "gruft": (0, 2), "berghuette": (1, 2)}
+GRUNDRISS = {"haus": (5, 4), "hof": (5, 4), "bibliothek": (4, 3), "muehle": (3, 4), "turm": (3, 4), "gruft": (2, 2), "berghuette": (3, 2)}
 # Gebiet der Region, zu dem der Innenraum zählt (dort wohnen Wesen dieses Gebiets)
 GEBIET = {("village", "haus"): "homes", ("village", "bibliothek"): "homes", ("village", "hof"): "farm", ("village", "muehle"): "farm",
           ("forest", "haus"): "woods", ("forest", "hof"): "woods", ("dark_forest", "hof"): "mist", ("castle", "turm"): "towers",
-          ("graveyard", "haus"): "graves", ("graveyard", "gruft"): "graves", ("waters", "muehle"): "rivers", ("waters", "hof"): "lakes", ("moor", "hof"): "marsh"}
+          ("graveyard", "haus"): "graves", ("graveyard", "gruft"): "graves", ("waters", "muehle"): "rivers", ("waters", "hof"): "lakes", ("moor", "hof"): "marsh", ("mountains", "berghuette"): "slopes"}
 NAMEN = {
     "wohnhaus": ("Wohnhaus", "House"), "backstube": ("Backstube", "Bakery"), "schmiede": ("Schmiede", "Smithy"),
     "wirtshaus": ("Wirtshaus", "Inn"), "buecherei": ("Dorfbücherei", "Village library"), "bibliothek": ("Große Bibliothek", "Great Library"),
@@ -175,7 +180,7 @@ def geschosse(vorlage, stock=None):
 
 
 # Grundriss der Möbel: Breite, Tiefe in Feldern (das Bild ist höher und ragt nach oben)
-MASS = {"kamin": (2, 1), "schrank": (3, 1), "bett": (1, 2), "tisch": (3, 2), "stuhl": (1, 1), "pflanze": (1, 1), "kommode": (3, 1),
+MASS = {"kamin": (2, 1), "schrank": (3, 1), "bett": (1, 2), "tisch": (2, 2), "stuhl": (1, 1), "pflanze": (1, 1), "kommode": (3, 1),
         "regal": (3, 1), "theke": (3, 2), "ofen": (2, 1), "fass": (1, 1), "kiste": (1, 1), "sack": (1, 1), "muehlstein": (2, 2),
         "saeule": (1, 1), "pult": (1, 1), "tafel": (3, 1), "thron": (1, 1), "altar": (3, 2), "kirchenbank": (3, 1), "sarkophag": (2, 2)}
 
@@ -276,17 +281,66 @@ def oeffne(k, seite, von, bis):
     return list(rand), list(innen)
 
 
-def stein_setzen(k, wunsch, gesperrt):
-    """Der Stein steht auf Gras neben dem Weg, nicht darauf und nicht vor einem Ausgang."""
+# Platz, den der Teleportstein braucht (Felder links/rechts und oben/unten von seinem Feld): Das Bild ist knapp vier Felder breit und
+# vier hoch; ringsum soll freier Boden liegen, damit nichts hineinragt und man bequem davor stehen kann.
+ZONE_X, ZONE_OBEN, ZONE_UNTEN = 2, 3, 1
+# Kleinkram, der dem Stein weichen darf (Bäume, Laternen und anderer Schmuck); alles Große (Häuser, Bauten, Türme …) nicht
+WEICHT = {"baum", "bergkiefer", "schneetanne", "laterne", "fahne", "karren", "heu", "stumpf", "stamm", "wegweiser", "fels", "steinmann", "findling", "kiste", "fass"}
+
+
+def in_zone(x, y, sx, sy):
+    return abs(x - sx) <= ZONE_X and sy - ZONE_OBEN <= y <= sy + ZONE_UNTEN
+
+
+def zone_frei(k, x, y):
+    """Liegt rund um (x, y) nur Boden (oder Wald, der weichen darf) und nichts Großes?"""
     R = k["raster"]
-    frei = lambda x, y: 0 < x < k["breite"] - 1 and 0 < y < k["hoehe"] - 1 and R[y][x] in ".:*" and (x, y) not in gesperrt
-    for r in range(0, 8):
-        for dy in range(-r, r + 1):
-            for dx in range(0, r + 1):
-                x, y = wunsch[0] + dx, wunsch[1] + dy
-                if frei(x, y) and sum(R[y + b][x + a] in BODEN for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))) >= 3:
-                    return [x, y]
-    raise SystemExit("kein Platz für den Stein")
+    if x - ZONE_X < 1 or x + ZONE_X > k["breite"] - 2 or y - ZONE_OBEN < 1 or y + ZONE_UNTEN > k["hoehe"] - 2:
+        return False
+    for yy in range(y - ZONE_OBEN, y + ZONE_UNTEN + 1):
+        for xx in range(x - ZONE_X, x + ZONE_X + 1):
+            if R[yy][xx] not in ".:*suT":
+                return False
+    for o in k["objekte"]:
+        if o["art"] not in WEICHT and in_zone(o["x"], o["y"], x, y):
+            return False
+        # große Bauten, die von oben in die Zone ragen (Grundriss b × t, Vorderkante bei y + t)
+        if o["art"] not in WEICHT and abs(o["x"] + o.get("b", 1) // 2 - x) <= ZONE_X + o.get("b", 1) // 2 and o["y"] <= y + ZONE_UNTEN and o["y"] + o.get("t", 2) >= y - ZONE_OBEN:
+            return False
+    return True
+
+
+def platz_schaffen(k):
+    """Räumt die Zone des Steins: Wald und Kleinkram darin verschwinden, der Boden bleibt (Wiese oder Pflaster wie ringsum)."""
+    sx, sy = k["stein"]
+    R = k["raster"]
+    boden = [R[yy][xx] for yy in range(sy - ZONE_OBEN, sy + ZONE_UNTEN + 1) for xx in range(sx - ZONE_X, sx + ZONE_X + 1) if R[yy][xx] in ".:*su"]
+    ground = max(set(boden), key=boden.count) if boden else R[sy][sx]
+    if ground == "*":
+        ground = "."
+    for yy in range(sy - ZONE_OBEN, sy + ZONE_UNTEN + 1):
+        row = list(R[yy])
+        for xx in range(sx - ZONE_X, sx + ZONE_X + 1):
+            if row[xx] == "T":
+                row[xx] = ground
+        R[yy] = "".join(row)
+    k["objekte"] = [o for o in k["objekte"] if not (o["art"] in WEICHT and in_zone(o["x"], o["y"], sx, sy))]
+
+
+def stein_setzen(k, wunsch, gesperrt):
+    """Der Stein steht auf Gras neben dem Weg, nicht darauf und nicht vor einem Ausgang, mit freiem Platz ringsum (zone_frei)."""
+    R = k["raster"]
+    frei = lambda x, y: 0 < x < k["breite"] - 1 and 0 < y < k["hoehe"] - 1 and R[y][x] in ".:*u" and (x, y) not in gesperrt
+    kandidaten = sorted(((x, y) for y in range(1, k["hoehe"] - 1) for x in range(1, k["breite"] - 1) if frei(x, y) and zone_frei(k, x, y)
+                         and not any(abs(x - gx) <= ZONE_X + 1 and abs(y - gy) <= ZONE_OBEN + 1 for gx, gy in gesperrt)),
+                        key=lambda p: (abs(p[0] - wunsch[0]) + abs(p[1] - wunsch[1]), p[1], p[0]))
+    # bevorzugt neben dem Weg (mindestens ein Wegfeld oder Pflaster im Umkreis von drei Feldern), sonst der nächste freie Platz
+    for x, y in kandidaten:
+        if any(R[yy][xx] in ",s" for yy in range(max(0, y - 3), min(k["hoehe"], y + 4)) for xx in range(max(0, x - 4), min(k["breite"], x + 5))):
+            return [x, y]
+    if kandidaten:
+        return list(kandidaten[0])
+    raise SystemExit(f"kein Platz für den Stein bei {wunsch}")
 
 
 def main():
@@ -296,6 +350,7 @@ def main():
         for feld in ("ausgaenge", "tueren"):
             karten[r].pop(feld, None)
     innen = {}
+    hoehlen = json.load(open(os.path.join(KARTEN, "berghoehlen.json"), encoding="utf-8")) if os.path.exists(os.path.join(KARTEN, "berghoehlen.json")) else {}
     # Ausgänge: erst alle Wege legen, dann die Ankunftsfelder gegenseitig eintragen
     rand = {}
     for r, liste in AUSGAENGE.items():
@@ -314,6 +369,8 @@ def main():
             continue
         sperre = {tuple(a["p"]) for a in k["ausgaenge"]} | {tuple(rand[(r, a["ziel"])]) for a in k["ausgaenge"]}
         k["stein"] = stein_setzen(k, STEINE[r], sperre)
+    for r, k in karten.items():
+        platz_schaffen(k)   # auch in der Hauptstadt: Laternen und Wald um den Stein weichen
     # Türen und Innenräume
     for r, k in karten.items():
         k["tueren"] = []
@@ -321,6 +378,16 @@ def main():
         R = k["raster"]
         for o in k["objekte"]:
             art = o["art"]
+            if HOEHLEN.get(r, {}).get(art) in hoehlen:      # Höhleneingang: Tür davor, die Höhle zählt zu den Innenräumen
+                kennung = HOEHLEN[r][art]
+                tuer = [o["x"] + 1, o["y"] + 2]
+                if R[tuer[1]][tuer[0]] not in BODEN:
+                    print("  keine Tuer (Feld versperrt):", r, art, tuer)
+                    continue
+                unten = [tuer[0], tuer[1] + 1] if R[tuer[1] + 1][tuer[0]] in BODEN else tuer
+                innen[kennung] = dict(hoehlen[kennung], tueren=[dict(hoehlen[kennung]["tueren"][0], an=unten)])
+                k["tueren"].append({"p": tuer, "ziel": kennung, "name": innen[kennung]["name"]})
+                continue
             if art == "bau":
                 if not o.get("innen"):
                     continue

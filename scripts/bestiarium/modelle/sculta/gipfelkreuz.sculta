@@ -1,0 +1,9 @@
+# Gipfelkreuz (ein Feld): Holzkreuz mit Metallkappen auf einem Felsbuckel, davor das Kaestchen mit dem Gipfelbuch.
+def block(sx,sy,sz,f)=box(sx,sy,sz) | bevel(all,f,segs=1)
+ding_fels = block(0.8,0.7,0.5,0.16) | rot(0,5,15) | move(0,0.02,0.16) | add(block(0.4,0.36,0.3,0.09) | rot(0,0,-20) | move(0.26,-0.2,0.1)) | remesh(0.05) | decimate(faces=260) | mat("fels",color=(0.62,0.6,0.58))
+ding_stamm = box(0.11,0.11,1.75,z0=0.3) | bevel(vertical,0.02) | mat("kreuz_holz",color=(0.5,0.34,0.21))
+ding_quer = box(0.95,0.1,0.11) | bevel(all,0.02) | move(0,-0.005,1.6) | mat("kreuz_holz",color=(0.5,0.34,0.21))
+_kappe = box(0.13,0.13,0.07) | mat("gold",color=(0.94,0.78,0.31))
+inst(_kappe, at=[(0,0,2.06),(-0.47,-0.005,1.6),(0.47,-0.005,1.6)], rot=[(0,0,0),(0,90,0),(0,90,0)], name="ding_kappe")
+ding_buch = box(0.2,0.1,0.24) | bevel(vertical,0.015) | move(0,-0.1,0.82) | mat("kasten",color=(0.29,0.29,0.34))
+ding_buchdach = box(0.26,0.16,0.04) | rot(-15,0,0) | move(0,-0.1,0.96) | mat("kasten",color=(0.29,0.29,0.34))

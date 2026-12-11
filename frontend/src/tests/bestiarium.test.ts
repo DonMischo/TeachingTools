@@ -2,7 +2,7 @@ import { weltFuer } from "@/lib/bestiarium/weltbau";
 import { describe, expect, it } from "vitest";
 import { KARTEN, karteMit, type Karte } from "@/lib/bestiarium/daten";
 import { abgeben, aufheben, begegnungsArt, leererStand, mischen, mitStufe, zaehlen } from "@/lib/bestiarium/stand";
-import { ankunftAmStein, begehbar, DORFLEUTE, gebietVon, gegenstandPlaetze, KARTEN_DER_REGIONEN, ORTE, regionVon, reiseZiele, STADT, steinZiele, unterwegs, weg, wegOffen, WEGWEISER, wesenOrte, wesenPlaetze } from "@/lib/bestiarium/welt";
+import { ankunftAmStein, begehbar, erreichbar, DORFLEUTE, gebietVon, gegenstandPlaetze, KARTEN_DER_REGIONEN, ORTE, regionVon, reiseZiele, STADT, steinZiele, unterwegs, weg, wegOffen, WEGWEISER, wesenOrte, wesenPlaetze } from "@/lib/bestiarium/welt";
 import TEXTE from "@/lib/bestiarium/texte/village.json";
 import { spielbar } from "@/components/bestiarium/Bestiarium";
 import { plaetze } from "@/components/bestiarium/drei/szene";
@@ -74,7 +74,13 @@ describe("Dorfkarte", () => {
     const dinge = gegenstandPlaetze(dorf, "village", texte, orte);
     const mitHilfe = dorfWesen.filter(k => texte[k.id]?.hilfe).length;
     expect(dinge.length).toBe(mitHilfe);
-    for (const d of dinge) expect(weg(dorf, dorf.start, d.p).length).toBeGreaterThan(0);
+    for (const d of dinge) {
+      if (d.ort) {   // liegt im passenden Raum (Hammer in der Schmiede …): dort erreichbar
+        const raum = ORTE[d.ort];
+        expect(raum, d.ort).toBeDefined();
+        expect(erreichbar(raum)[d.p[1] * raum.breite + d.p[0]], `${d.schluessel} in ${d.ort}`).toBe(1);
+      } else expect(weg(dorf, dorf.start, d.p).length).toBeGreaterThan(0);
+    }
   });
   it("unterwegs sind höchstens 12 ungetroffene Wesen, Gerüchte zuerst", () => {
     const gerucht = dorfWesen.filter(k => spielbar(k, texte[k.id])).at(-1)!;
@@ -168,12 +174,12 @@ describe("Welt aus einem Stück: Hauptstadt, Wege, Steine, Innenräume", () => {
   it("jede Tür ist erreichbar, führt in einen Raum mit begehbarem Start und wieder hinaus", () => {
     let raeume = 0;
     for (const [ort, k] of Object.entries(ORTE)) {
-      if (k.innen) continue;
+      if (k.innen || k.region) continue;   // Innenräume und Höhlen im Berg sind selbst die Ziele
       for (const tu of k.tueren ?? []) {
         raeume++;
         expect(weg(k, k.start, tu.p).length, `${ort}: Tür ${tu.ziel}`).toBeGreaterThan(0);
         const raum = ORTE[tu.ziel];
-        expect(raum?.innen, tu.ziel).toBeTruthy();
+        expect(raum?.innen ?? raum?.stimmung, tu.ziel).toBeTruthy();   // ein Raum oder eine Höhle im Berg
         expect(begehbar(raum, raum.start), tu.ziel).toBe(true);
         const hinaus = raum.tueren![0];
         expect(hinaus.ziel).toBe(ort);
@@ -253,13 +259,17 @@ describe("3D-Ansicht und Klang", () => {
   // Namen aus scripts/bestiarium/modelle/baue.py (alles())
   const BAUSATZ = new Set(["rund1", "rund2", "rund3", "schlank1", "schlank2", "weide1", "tanne1", "tanne2", "tanne3", "tot1", "tot2", "busch1", "busch2", "fels1", "fels2",
     ...[3, 4, 5].flatMap(b => [`markise${b}`, ...[2, 3, 4].flatMap(st => [0, 1].map(g => `fw${b}${st}${g}`))]),
-    "kathedrale", "bibliothek", "rathaus", "gildenhaus", "stadttor", "mauer", "turm", "ruine", "scheune", "muehle", "steinhaus", "brunnen", "stand", "stein",
+    "kathedrale", "bibliothek", "rathaus", "gildenhaus", "stadttor", "mauer", "mauerecke", "turm", "ruine", "scheune", "muehle", "steinhaus", "brunnen", "stand", "stein",
     "fass", "kiste", "sack", "grab1", "grab2", "gruft", "falltuer", "statue", "zaun", "stumpf", "stamm", "bruecke", "brueckenkopf",
     "m_tisch", "m_tafel", "m_stuhl", "m_thron", "m_bett", "m_schrank", "m_kommode", "m_regal", "m_theke", "m_kamin", "m_ofen", "m_pflanze", "m_saeule",
     "m_pult", "m_altar", "m_kirchenbank", "m_sarkophag", "m_muehlstein", "m_bogen", "m_kerze", "m_buecher", "m_geschirr", "m_leuchter", "m_treppe", "m_treppe_ab",
     // Verstecke im Umland, Truhen, Burgstadt
     "uralt", "baumhoehle", "wurzelhoehle", "hohlstamm", "hoehleneingang", "felsnadel", "steinkreis", "pilzring", "quelle", "dickicht", "ruinenbogen", "kristall", "tropfstein",
-    "truhe", "mimik", "burg", "wehrturm", "fahne", "laterne", "karren", "heu", "kornfeld", "kai"]);
+    "truhe", "mimik", "burg", "wehrturm", "fahne", "laterne", "karren", "heu", "kornfeld", "kai",
+    // Gebirge
+    "gipfel1", "gipfel2", "findling", "berghoehle", "stollen", "berghuette", "steinmann", "wegweiser", "bergkiefer", "schneetanne", "gipfelkreuz", "lagerfeuer",
+    // Handwerkshäuser der Hauptstadt: entstehen im Browser (drei/handwerk3d.ts), nicht im Bausatz
+    "hw_schmiede", "hw_handwerker", "hw_gerberei", "hw_muehle", "hw_baeckerei"]);
 
   it("jeder Ort setzt nur Modelle aus dem Bausatz, und nichts Hohes steht auf einem begehbaren Feld", () => {
     for (const [ort, k] of [...Object.entries(ORTE), ...Object.entries(weltFuer("probe").orte)]) {
@@ -267,7 +277,7 @@ describe("3D-Ansicht und Klang", () => {
       expect(liste.length, ort).toBeGreaterThan(0);
       for (const p of liste) {
         expect(BAUSATZ.has(p.modell), `${ort}: ${p.modell}`).toBe(true);
-        if (/^(rund|schlank|weide|tanne|tot|fw|scheune|muehle|steinhaus|turm|m_)/.test(p.modell) && !/^m_(bogen|kerze|buecher|geschirr|leuchter|treppe)/.test(p.modell)) {
+        if (/^(rund|schlank|weide|tanne|tot|fw|hw_|scheune|muehle|steinhaus|turm|m_)/.test(p.modell) && !/^m_(bogen|kerze|buecher|geschirr|leuchter|treppe)/.test(p.modell)) {
           expect(begehbar(k, [Math.floor(p.x), Math.floor(p.z)]), `${ort}: ${p.modell} bei ${p.x},${p.z}`).toBe(false);
         }
       }
@@ -287,5 +297,41 @@ describe("3D-Ansicht und Klang", () => {
     expect(stueckFuer("forest")).toBe("wiesen");
     expect(stueckFuer("graveyard")).toBe("nachtwege");
     expect(stueckFuer("graveyard-gruft0")).toBe("nachtwege");
+  });
+});
+
+import { handwerkTeile } from "@/components/bestiarium/drei/handwerk3d";
+describe("Handwerkshäuser", () => {
+  it("jedes der fünf Häuser hat Wände, ein Dach und Zubehör als 3D-Teile", () => {
+    const teile = handwerkTeile();
+    for (const haus of ["schmiede", "handwerker", "gerberei", "muehle", "baeckerei"]) {
+      for (const teil of ["wand", "dach", "ding"]) {
+        const g = teile.get(`hw_${haus}_${teil}`);
+        expect(g, `${haus}_${teil}`).toBeDefined();
+        expect(g!.getAttribute("position").count, `${haus}_${teil}`).toBeGreaterThan(0);
+        expect(g!.getAttribute("color").count).toBe(g!.getAttribute("position").count);
+      }
+    }
+  });
+  it("die Stadtkarte setzt sie: Schmiede, Bäckerei, Handwerker, Gerberei, Mühle", () => {
+    const typen = (ORTE.city.objekte as { art: string; typ?: string }[]).filter(o => o.art === "bau").map(o => o.typ);
+    for (const t of ["schmiede", "baeckerei", "handwerker", "gerberei", "muehle"]) expect(typen, t).toContain(t);
+  });
+});
+
+import { blickZu } from "@/components/bestiarium/lauf";
+import { REIHEN } from "@/components/bestiarium/FigurWahl";
+describe("Blickrichtung der Spielfigur", () => {
+  it("acht Richtungen: die vier geraden und die vier Diagonalen, jede mit einer Reihe im Figurenbogen", () => {
+    expect(blickZu(1, 0)).toBe("rechts");
+    expect(blickZu(-1, 0.2)).toBe("links");
+    expect(blickZu(0, -1)).toBe("hoch");
+    expect(blickZu(0.1, 1)).toBe("runter");
+    expect(blickZu(1, 1)).toBe("runter-rechts");
+    expect(blickZu(-1, 1)).toBe("runter-links");
+    expect(blickZu(1, -1)).toBe("hoch-rechts");
+    expect(blickZu(-0.8, -1)).toBe("hoch-links");
+    for (const b of ["links", "rechts", "hoch", "runter", "runter-rechts", "runter-links", "hoch-rechts", "hoch-links"] as const) expect(REIHEN.indexOf(b), b).toBeGreaterThanOrEqual(0);
+    expect(REIHEN.length).toBe(8);
   });
 });

@@ -1,0 +1,69 @@
+/**
+ * Spielstand als JSON-Datei sichern und wieder einlesen. Die Datei enthält den ganzen Stand in einer Hülle mit Spielname und Version.
+ * Beim Einlesen wird alles geprüft und bereinigt: Unbekannte Karten und Gegenstände (zum Beispiel aus einer anderen Version) fallen weg,
+ * fehlende Felder bekommen ihre Anfangswerte. Reine Rechnung, ohne React.
+ */
+import { KARTEN } from "./daten";
+import { DINGE } from "./gegenstaende";
+import { leererStand, type Stand, type Stufe } from "./stand";
+
+export const DATEI_SPIEL = "bestiarium";
+export const DATEI_VERSION = 1;
+const STUFEN = new Set<Stufe>(["geruecht", "getroffen", "studiert"]);
+const KARTEN_IDS = new Set(KARTEN.map(k => k.id));
+
+export interface Datei { spiel: typeof DATEI_SPIEL; version: number; exportiert: string; stand: Stand }
+
+/** Der Inhalt der Sicherungsdatei */
+export function exportiere(s: Stand, jetzt: Date = new Date()): string {
+  const d: Datei = { spiel: DATEI_SPIEL, version: DATEI_VERSION, exportiert: jetzt.toISOString(), stand: s };
+  return JSON.stringify(d, null, 2);
+}
+
+/** Dateiname mit Datum: bestiarium-spielstand-2026-12-11.json */
+export const dateiName = (jetzt: Date = new Date()) => `bestiarium-spielstand-${jetzt.toISOString().slice(0, 10)}.json`;
+
+const istObjekt = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
+const texte = (x: unknown): string[] => (Array.isArray(x) ? x.filter((t): t is string => typeof t === "string") : []);
+
+export type Einlesen = { ok: true; stand: Stand; hinweise: string[] } | { ok: false; fehler: string };
+
+/** Liest eine Sicherungsdatei (oder einen blanken Stand) ein, prüft sie und macht einen gültigen Stand daraus */
+export function importiere(text: string): Einlesen {
+  let roh: unknown;
+  try { roh = JSON.parse(text); } catch { return { ok: false, fehler: "Das ist keine gültige JSON-Datei." }; }
+  if (!istObjekt(roh)) return { ok: false, fehler: "Die Datei enthält keinen Spielstand." };
+  let quelle: unknown = roh;
+  if ("stand" in roh) {
+    if (roh.spiel !== DATEI_SPIEL) return { ok: false, fehler: "Die Datei gehört zu einem anderen Spiel." };
+    if (typeof roh.version === "number" && roh.version > DATEI_VERSION) return { ok: false, fehler: "Die Datei stammt aus einer neueren Version des Spiels." };
+    quelle = roh.stand;
+  }
+  if (!istObjekt(quelle) || quelle.v !== 1 || !istObjekt(quelle.karten) || !Array.isArray(quelle.tasche)) return { ok: false, fehler: "Die Datei enthält keinen Spielstand des Bestiariums." };
+
+  const hinweise: string[] = [];
+  const karten: Record<string, Stufe> = {};
+  let verworfen = 0;
+  for (const [id, st] of Object.entries(quelle.karten)) {
+    if (KARTEN_IDS.has(id) && STUFEN.has(st as Stufe)) karten[id] = st as Stufe; else verworfen++;
+  }
+  const tasche = texte(quelle.tasche).filter(id => DINGE[id]);
+  const verworfeneDinge = quelle.tasche.length - tasche.length;
+  if (verworfen) hinweise.push(`${verworfen} unbekannte Karten ausgelassen`);
+  if (verworfeneDinge) hinweise.push(`${verworfeneDinge} unbekannte Gegenstände ausgelassen`);
+
+  const stand: Stand = { ...leererStand(), ...(quelle as Partial<Stand>), v: 1, karten, tasche, aufgehoben: texte(quelle.aufgehoben) };
+  if (typeof stand.taler !== "number" || !Number.isFinite(stand.taler) || stand.taler < 0) stand.taler = 0;
+  if (typeof stand.region !== "string" || !stand.region) stand.region = leererStand().region;
+  stand.ausruestung = texte(quelle.ausruestung).filter(id => stand.tasche.includes(id));
+  if (Array.isArray(quelle.deck)) stand.deck = texte(quelle.deck).filter(id => karten[id] === "getroffen" || karten[id] === "studiert");
+  // ein laufender Gang durch ein Verlies und Ähnliches gehört nicht in eine geladene Sicherung
+  delete stand.verlies;
+  return { ok: true, stand, hinweise };
+}
+
+/** Kurzfassung eines Stands für die Rückfrage vor dem Überschreiben */
+export function zusammenfassung(s: Stand): { gesammelt: number; studiert: number; taler: number; hueter: number } {
+  const werte = Object.values(s.karten);
+  return { gesammelt: werte.filter(w => w === "getroffen" || w === "studiert").length, studiert: werte.filter(w => w === "studiert").length, taler: s.taler ?? 0, hueter: s.hueter?.length ?? 0 };
+}

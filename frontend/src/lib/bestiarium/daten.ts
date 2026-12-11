@@ -59,7 +59,7 @@ const NACH_ID = new Map(KARTEN.map(k => [k.id, k]));
 export const karteMit = (id: string) => NACH_ID.get(id);
 
 /** Regionen, die schon begehbar sind (Karte + geprüfte Texte). */
-export const SPIELBARE_REGIONEN = ["village", "forest", "mythic_forest", "dark_forest", "castle", "graveyard", "waters", "moor", "caves"] as const;
+export const SPIELBARE_REGIONEN = ["village", "forest", "mythic_forest", "dark_forest", "castle", "graveyard", "waters", "moor", "caves", "mountains"] as const;
 
 export const t = (x: Text | undefined, s: Sprache) => (x ? x[s] ?? x.en ?? x.de ?? "" : "");
 export const liste = <T,>(x: { de?: T[]; en?: T[] } | undefined, s: Sprache): T[] => (x ? x[s] ?? x.en ?? x.de ?? [] : []);
@@ -76,6 +76,7 @@ export async function texteLaden(region: string): Promise<Record<string, WesenTe
     case "waters": return (await import("./texte/waters.json")).default as unknown as Record<string, WesenText>;
     case "moor": return (await import("./texte/moor.json")).default as unknown as Record<string, WesenText>;
     case "caves": return (await import("./texte/caves.json")).default as unknown as Record<string, WesenText>;
+    case "mountains": return (await import("./texte/mountains.json")).default as unknown as Record<string, WesenText>;
     default: return {};
   }
 }
@@ -93,7 +94,7 @@ export const KLASSEN: Record<Klasse, { name: Text; icon: string; farbe: string; 
   beast: { name: { de: "Tier", en: "Beast" }, icon: "🐾", farbe: "#b45309", faehigkeit: { de: "Rudel", en: "Pack" },
     regel: { de: "+2, wenn ein weiteres Tier am selben Ort liegt.", en: "+2 if you have another Beast at the same place." } },
   wild: { name: { de: "Wildnis", en: "Wild" }, icon: "🍃", farbe: "#15803d", faehigkeit: { de: "Heimvorteil", en: "Home ground" },
-    regel: { de: "+2 am Heimatort.", en: "+2 at the home place." } },
+    regel: { de: "+2 am Heimatort: Das ist der erste Ort, den du in der Ortswahl gewählt hast (sonst ein gelosten).", en: "+2 at your home place: the first place you chose before the duel (otherwise a drawn one)." } },
   folk: { name: { de: "Volk", en: "Folk" }, icon: "🧙", farbe: "#1d4ed8", faehigkeit: { de: "Kniff", en: "Trick" },
     regel: { de: "Beim Ausspielen darfst du eine deiner anderen Karten versetzen.", en: "When played, you may move one of your other cards." } },
   spirit: { name: { de: "Geist", en: "Spirit" }, icon: "👻", farbe: "#6d28d9", faehigkeit: { de: "Spuk", en: "Haunt" },

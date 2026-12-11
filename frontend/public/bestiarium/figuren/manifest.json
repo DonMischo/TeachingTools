@@ -1,0 +1,74 @@
+{
+ "frame": [
+  16,
+  32
+ ],
+ "reihen": [
+  "runter",
+  "runter-rechts",
+  "rechts",
+  "hoch-rechts",
+  "hoch",
+  "hoch-links",
+  "links",
+  "runter-links"
+ ],
+ "figuren": [
+  {
+   "id": "wanderer",
+   "name": {
+    "de": "Wanderer",
+    "en": "Wanderer"
+   }
+  },
+  {
+   "id": "waldlaeufer",
+   "name": {
+    "de": "Waldläufer",
+    "en": "Ranger"
+   }
+  },
+  {
+   "id": "magierin",
+   "name": {
+    "de": "Magierin",
+    "en": "Mage"
+   }
+  },
+  {
+   "id": "haendler",
+   "name": {
+    "de": "Händler",
+    "en": "Trader"
+   }
+  },
+  {
+   "id": "schmiedin",
+   "name": {
+    "de": "Schmiedin",
+    "en": "Smith"
+   }
+  },
+  {
+   "id": "gelehrter",
+   "name": {
+    "de": "Gelehrter",
+    "en": "Scholar"
+   }
+  },
+  {
+   "id": "heilerin",
+   "name": {
+    "de": "Heilerin",
+    "en": "Healer"
+   }
+  },
+  {
+   "id": "dieb",
+   "name": {
+    "de": "Schatten",
+    "en": "Shadow"
+   }
+  }
+ ]
+}

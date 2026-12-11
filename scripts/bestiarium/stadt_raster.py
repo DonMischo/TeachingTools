@@ -181,10 +181,10 @@ bau("gildenhaus", 40, 22, 6, tiefe=3, dach="violett", innen="gildenhaus", name={
 bau("bibliothek", 59, 22, 9, tiefe=5, innen="bibliothek", name={"de": "Große Bibliothek", "en": "Great Library"})
 bau("fachwerk", 28, 40, 5, stock=3, dach="rot", giebel=False, laden=["#e0a020", "#f8f0e0"], innen="wirtshaus",
     name={"de": "Wirtshaus »Zum goldenen Greif«", "en": "The Golden Griffin inn"})
-bau("fachwerk", 35, 40, 4, stock=2, dach="schiefer", giebel=True, innen="schmiede", name={"de": "Schmiede", "en": "Smithy"})
-bau("fachwerk", 23, 22, 5, stock=3, dach="orange", giebel=True, laden=["#d83030", "#f8f0e0"], innen="backstube",
+bau("schmiede", 35, 40, 4, stock=2, dach="schiefer", giebel=True, innen="schmiede", name={"de": "Schmiede", "en": "Smithy"})
+bau("baeckerei", 23, 22, 5, stock=3, dach="orange", giebel=True, laden=["#d83030", "#f8f0e0"], innen="backstube",
     name={"de": "Bäckerei", "en": "Bakery"})
-bau("fachwerk", 23, 12, 4, stock=3, dach="rot", giebel=True)       # Haus im Domhof
+bau("handwerker", 23, 12, 4, stock=3, dach="gruen", giebel=True)   # Handwerker für Fallen und Köder im Domhof
 
 # ── Häuserzeilen: jede blickt nach Süden auf ihre Gasse ──
 zeile(22, 46, 53, laeden=0.6)          # am Markt, östlich des Gildenhauses
@@ -193,6 +193,11 @@ zeile(34, 7, 49, laeden=0.35)          # Mittelgasse
 zeile(40, 7, 49, laeden=0.3)           # Untere Gasse
 zeile(46, 24, 32); zeile(46, 43, 49)   # Mauergasse
 zeile(12, 58, 67)                      # Kanalgasse
+for o in objekte:                      # Gerberei und Mühle am Kanal (Wasser für Felle und Mühlrad)
+    if (o["x"], o["y"]) == (58, 12):
+        o["typ"] = "gerberei"
+    elif (o["x"], o["y"]) == (63, 12):
+        o["typ"] = "muehle"
 zeile(30, 58, 67); zeile(36, 56, 67); zeile(42, 56, 67)   # Ostviertel
 # Wohnhäuser zum Betreten: jedes fünfte Fachwerkhaus
 n = 0

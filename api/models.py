@@ -3415,3 +3415,52 @@ class WikiSeite(Base):
     geaendert_von: Mapped[str] = mapped_column(String(120), nullable=False, server_default="")
     erstellt_am: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     geaendert_am: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class BestiariumSperre(Base):
+    """Bestiarium, geteilte Welt: Wer ein Wesen getroffen hat, sperrt es für alle in der Sitzung für kurze Zeit.
+    So kann man ein Gebiet nicht hoch und runter abgrasen, und Mitspielende finden das Wesen erst nach der Sperre wieder.
+    Die Zeit liefert der Server (bis), nie der Browser."""
+    __tablename__ = "bestiarium_sperren"
+    __table_args__ = (UniqueConstraint("session_id", "wesen_id", name="uq_bestiarium_sperre"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[int] = mapped_column(ForeignKey("tool_sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    wesen_id: Mapped[str] = mapped_column(String(60), nullable=False)
+    bis: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    von: Mapped[str] = mapped_column(String(100), nullable=False, server_default="")
+
+
+class BestiariumMimik(Base):
+    """Bestiarium, geteilte Welt: Der Hort einer Mimik. Wer gegen sie verliert, füllt ihn mit den eigenen Talern;
+    wer sie besiegt, bekommt alles darin. Die Zuteilung geschieht in einer Zeile unter Sperre: Es gewinnt, wer zuerst meldet."""
+    __tablename__ = "bestiarium_mimiken"
+    __table_args__ = (UniqueConstraint("session_id", "truhe", name="uq_bestiarium_mimik"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[int] = mapped_column(ForeignKey("tool_sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    truhe: Mapped[str] = mapped_column(String(80), nullable=False)
+    schatz: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    besiegt_am: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    besiegt_von: Mapped[str | None] = mapped_column(String(100), nullable=True)
+
+
+class BestiariumTausch(Base):
+    """Bestiarium, geteilte Welt: Ein Tauschangebot für doppelte Karten. Wer ein Wesen mehrfach gewonnen hat, bietet eine Kopie an
+    (``gibt``) und wünscht sich eine bestimmte Karte (``will``) oder irgendeine. Nimmt jemand an, geht seine Karte
+    (``bekommt``) beim Anbietenden ein, sobald der sie abholt."""
+    __tablename__ = "bestiarium_tausch"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[int] = mapped_column(ForeignKey("tool_sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    von_key: Mapped[str] = mapped_column(String(60), nullable=False)
+    von_name: Mapped[str] = mapped_column(String(100), nullable=False)
+    gibt: Mapped[str] = mapped_column(String(60), nullable=False)
+    will: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    # offen | getauscht | zurueck
+    status: Mapped[str] = mapped_column(String(12), nullable=False, server_default="offen")
+    mit_key: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    mit_name: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    bekommt: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    abgeholt: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false())
+    erstellt: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

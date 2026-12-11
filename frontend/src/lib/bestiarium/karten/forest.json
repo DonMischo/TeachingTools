@@ -17,11 +17,11 @@
   "TT...RR....,......*RR....T..TTT~~:RR:::::::::::::::DTDDT",
   "TTT..RRT..T,...*RR...T..T.T.RRT~~::::::::O:::::O::::DDDT",
   "TTT.TT....T,.T..RR........T.RRT~~RR::::::::::::::::DD:DT",
-  "TTT...RR...,......TT.RRT.TT...~~TRR:TT::::::O:::::::T::T",
-  "TT....RRT.T,.....T*.TRR...T*..~~::::::::::::::::::::::TT",
-  "TT.........,.....*T..T.*.....~~TT:T:::::::::,:::::::RRTT",
+  "T.....RR...,......TT.RRT.TT...~~TRR:TT::::::O:::::::T::T",
+  "T.....RRT.T,.....T*.TRR...T*..~~::::::::::::::::::::::TT",
+  "T..........,.....*T..T.*.....~~TT:T:::::::::,:::::::RRTT",
   "T..........,.T*..*.*.........~~T:T::TT:::TDD,DDDDT:TRRTT",
-  "TT...*.....,..T..............~~::T:::::TT:D:,:DD:T:T::TT",
+  "T....*.....,..T..............~~::T:::::TT:D:,:DD:T:T::TT",
   "T,,,,,,,,,,,,,,,,,,,,,,,,,,,bb,,,,,,,,,,,,,,,,,,,,,,,:TT",
   "TTT..........*.,.........,..~~:::::::TTT::D:,DDDDT:T::TT",
   "TT.....*.*T..*.,.T.......,..~~T:::::TRR:::D:,DDTT::TTTTT",
@@ -41,7 +41,7 @@
   "TTT.*..RR.......RR..T.LLLTRR.TTT~~::T:TT:::TDDTDDDTRRTTT",
   "TTTTTT.TTT.T.TTTTTT.T..T.....TTT~~::TTT::::DDTDDDDTTTTTT",
   "TTTTTTTTTTTTTTTTTTTT..TTTTT.TTTT~~TTTTTTT:TTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTT,TTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTT,TTTTTTTTTTT~~TTTTTTT,TTTTTTTTTTTTTT"
  ],
  "gebiete": {
   "woods": [
@@ -235,8 +235,8 @@
  ],
  "bild": "/bestiarium/karten/forest.png",
  "stein": [
-  2,
-  19
+  3,
+  18
  ],
  "ausgaenge": [
   {
@@ -278,6 +278,17 @@
     39
    ],
    "ziel": "moor",
+   "an": [
+    1,
+    18
+   ]
+  },
+  {
+   "p": [
+    41,
+    39
+   ],
+   "ziel": "mountains",
    "an": [
     1,
     18

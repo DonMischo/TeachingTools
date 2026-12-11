@@ -21,7 +21,7 @@ ZIEL = os.path.join(WURZEL, "frontend", "src", "lib", "bestiarium")
 
 # Wesen mit fertigem Pixel-Bogen aus der Ruhe-Safari (public/pixel/kreaturen/<sprite>.png)
 SPRITE = {
-    "coffee_spirit": "kaffeegeist", "elwetritsche": "elwedritsche", "kitsune-fox-form": "kitsune",
+    "coffee_spirit": "kaffeegeist", "elwetritsche": "elwedritsche", "kitsune-fox-form": "kitsune", "huli-jing": "kitsune", "gumiho": "kitsune",
     "cerberos": "kerberos", "centaur": "zentaur", "cyclope": "zyklop", "cockatrice": "kokatrix",
     "dark-elf": "dunkelelf", "dragon": "drache", "unicorn": "einhorn", "griffin": "greif",
     "angel": "engel", "dwarf": "zwerg", "ogre": "oger", "orc": "ork", "mummy": "mumie",

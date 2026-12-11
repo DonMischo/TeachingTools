@@ -1162,7 +1162,30 @@ def kleinbauten():
     modell("brueckenkopf", b.fertig("brueckenkopf_ding", fase=0.015, stufen=1))
 
 
+def drachenstatue(b, z0):
+    """Sitzender Drache aus dunklem Stein mit Flügeln, Hörnern und goldenen Augen; blickt nach −y, steht auf z0"""
+    DUNKELSTEIN = rgb("#4a5a5e", stoff=MAUER)
+    b.kugel((0, 0.02, z0 + 0.27), 0.25, STEIN_D, fein=2, mass=(0.95, 1.25, 1.0))                    # Rumpf
+    b.kugel((0, -0.17, z0 + 0.25), 0.16, STEIN, fein=2, mass=(1.0, 0.7, 1.2))                      # Brust
+    b.rohr([(0, -0.14, z0 + 0.38), (0, -0.2, z0 + 0.6), (0, -0.2, z0 + 0.74)], [0.12, 0.085, 0.075], n=8, farbe=STEIN_D)   # Hals
+    b.kugel((0, -0.22, z0 + 0.8), 0.105, STEIN_D, fein=2)                                          # Kopf
+    b.kiste(-0.055, -0.38, z0 + 0.72, 0.055, -0.22, z0 + 0.81, STEIN_D)                            # Schnauze
+    for s in (-1, 1):
+        b.kegel((s * 0.06, -0.2, z0 + 0.87), (s * 0.12, -0.12, z0 + 1.05), 0.03, 0.0, 6, STEIN_H)  # Hörner
+        b.kugel((s * 0.05, -0.3, z0 + 0.83), 0.022, GOLD, fein=1)                                  # Augen
+        b.kiste(s * 0.19 - 0.05, -0.28, z0, s * 0.19 + 0.05, -0.1, z0 + 0.13, DUNKELSTEIN)         # Vorderpfoten
+        m = Matrix.Translation((s * 0.36, 0.1, z0 + 0.55)) @ Matrix.Rotation(math.radians(s * 38), 4, "Y") @ Matrix.Diagonal((0.5, 0.03, 0.46, 1))
+        b._farbe(bmesh.ops.create_cube(b.bm, size=1, matrix=m), DUNKELSTEIN)                      # Flügel
+        b.stab((s * 0.14, 0.1, z0 + 0.4), (s * 0.5, 0.1, z0 + 0.82), 0.035, 0.035, STEIN)          # Flügelknochen
+    b.rohr([(0, 0.22, z0 + 0.12), (0.12, 0.45, z0 + 0.07), (0.3, 0.55, z0 + 0.05)], [0.09, 0.05, 0.015], n=6, farbe=STEIN_D)   # Schwanz
+
+
 def moebel():
+    b = Bau()      # Eckpfeiler der Stadt- und Burgmauern: schließt Winkel und Abzweige
+    b.kiste(-0.36, -0.36, 0, 0.36, 0.36, 1.9, STEIN)
+    b.kiste(-0.42, -0.42, 1.9, 0.42, 0.42, 2.0, STEIN_H)
+    mauerband(b, -0.36, -0.36, 0.36, 0.36, 1.1)
+    modell("mauerecke", b.fertig("mauerecke_wand", fase=0.02))
     def bein(b, x, y, h):
         b.zyl(x, y, 0, h * 0.2, 0.055, 0.07, 8, M_M); b.zyl(x, y, h * 0.2, h * 0.75, 0.07, 0.045, 8, M_M); b.zyl(x, y, h * 0.75, h, 0.045, 0.075, 8, M_M)
     b = Bau(); b.kiste(-1.3, -0.8, 0.62, 1.3, 0.8, 0.72, M_H); b.kiste(-1.2, -0.7, 0.54, 1.2, 0.7, 0.62, M_M)
@@ -1273,9 +1296,9 @@ def moebel():
     b._farbe(bmesh.ops.create_cube(b.bm, size=1, matrix=m), rgb("#f4ecd0"))
     modell("m_pult", b.fertig("m_pult_ding", fase=0.01))
     b = Bau(); b.kiste(-1.3, -0.7, 0, 1.3, 0.7, 0.9, STEIN_H); b.kiste(-1.4, -0.8, 0.9, 1.4, 0.8, 0.98, rgb("#f6f6f0")); b.kiste(-1.4, -0.82, 0.5, 1.4, -0.8, 0.98, rgb("#f6f6f0"))
-    b.kiste(-0.03, -0.03, 0.98, 0.03, 0.03, 1.6, GOLD); b.kiste(-0.2, -0.03, 1.32, 0.2, 0.03, 1.38, GOLD)
-    for x in (-0.9, 0.9):
+    for x in (-1.05, 1.05):          # Kerzenständer an den Enden; in der Mitte steht eine Drachenstatue
         b.zyl(x, 0, 0.98, 1.3, 0.05, 0.04, 8, GOLD)
+    drachenstatue(b, 0.98)
     modell("m_altar", b.fertig("m_altar_ding", fase=0.02))
     b = Bau(); b.kiste(-1.35, -0.2, 0.36, 1.35, 0.2, 0.44, M_H); b.kiste(-1.35, 0.14, 0.44, 1.35, 0.2, 0.95, M_M)
     for x in (-1.35, 1.27):
@@ -1600,6 +1623,49 @@ def burgstadt():
     burg(); wehrturm(); burgkram()
 
 
+# ── Gebirge ──────────────────────────────────────────────────────────────────
+# Alle Modelle der Region »Gebirge« kommen aus Sculta (sculta/<modell>.sculta).
+
+GEBIRGE = ["gipfel1", "gipfel2", "findling", "berghoehle", "stollen", "berghuette", "steinmann", "wegweiser", "bergkiefer", "schneetanne",
+           "gipfelkreuz", "lagerfeuer"]
+SCHNEE = rgb("#f2f6ff")
+
+
+def schneefels(grund, ab, innen=None, tiefe=None, baender=0.12, steil=0.42):
+    """Kantiger Bergfels: Schichtbänder, auf flachen Stellen oberhalb der Höhe ab liegt Schnee (Grenze ausgefranst);
+    steil = ab welcher Neigung der Fläche Schnee liegen bleibt (klein: auch an steilen Gipfelflanken)"""
+    fels = felsfarbe(grund, innen=innen, tiefe=tiefe, baender=baender)
+
+    def fn(p, n, g):
+        if not (innen and innen(p)) and n.z > steil and p.z > ab + 0.5 * noise.noise(p * 1.7 + Vector((4.0, 2.0, 8.0))) - 0.6 * (n.z - steil):
+            return SCHNEE
+        return fels(p, n)
+    return fn
+
+
+def gebirge():
+    """Gipfel, Findling, Berghöhle, Stollen, Berghütte, Steinmann, Wegweiser, Bergkiefer, Schneetanne, Gipfelkreuz, Lagerfeuer"""
+    grau = rgb("#b6b0aa")
+    for name, ab, steil in (("gipfel1", 3.2, 0.08), ("gipfel2", 2.2, 0.08), ("findling", 0.95, 0.42), ("gipfelkreuz", 0.36, 0.42)):
+        modell(name, sculta(name, stoffe={"fels": schneefels(grau, ab, steil=steil)}, kantig=("fels",))["ding"])
+    innen = eiprobe((0.0, -0.85, 0.0), (0.64, 1.0, 1.4), 1.05)
+    modell("berghoehle", sculta("berghoehle", stoffe={"fels": schneefels(grau, 1.9, innen=innen, tiefe=lambda p: (p.y + 0.85) / 0.5)}, kantig=("fels",))["ding"])
+    im_stollen = lambda p: abs(p.x) < 0.47 and p.y < 0.02 and p.z < 1.27
+    t = sculta("stollen", stoffe={"fels": schneefels(rgb("#aea69e"), 1.75, innen=im_stollen)}, kantig=("fels",))
+    modell("stollen", t["ding"], t["licht"])
+    t = sculta("berghuette")
+    modell("berghuette", t["wand"], t["dach"], t["licht"])
+    stein = felsfarbe(grau, moos=0.1)
+    for name in ("steinmann", "wegweiser"):
+        modell(name, sculta(name, stoffe={"fels": lambda p, n, g: stein(p, n)}, kantig=("fels", "hell"))["ding"])
+    t = sculta("bergkiefer")
+    modell("bergkiefer", t["stamm"], t["krone"])
+    t = sculta("schneetanne", hell={"krone": lambda co, n: 0.62 + 0.22 * max(0.0, n.z) + 0.06 * noise.noise(co * 3.0)})
+    modell("schneetanne", t["stamm"], t["krone"], t["ding"])
+    t = sculta("lagerfeuer", stoffe={"fels": lambda p, n, g: stein(p, n)}, kantig=("fels",))
+    modell("lagerfeuer", t["ding"], t["licht"])
+
+
 def lexi(name="lexi"):
     haut, haar, rosa, kleid, rot, blau = rgb("#ffe3d2"), rgb("#f4f2ee"), rgb("#ff9ab8"), rgb("#22335e"), rgb("#d8344a"), rgb("#3f6fe0")
     b = Bau()
@@ -1665,7 +1731,7 @@ def alles():
                 fachwerk(f"fw{b}{stock}{g}", b, stock, g, b * 100 + stock * 10 + g)
         markise(f"markise{b}", b)
     kathedrale(); bibliothek(); halle("rathaus", 8, True, 5); halle("gildenhaus", 6, False, 6); stadttor()
-    kleinbauten(); moebel(); verstecke(); burgstadt(); lexi()
+    kleinbauten(); moebel(); verstecke(); burgstadt(); gebirge(); lexi()
     mat = bpy.data.materials.new("Hell")
     mat.use_nodes = True
     baum = mat.node_tree
@@ -1725,13 +1791,14 @@ if __name__ == "__main__":
         os.makedirs(BILD, exist_ok=True)
         n = list(MODELLE)
         uebersicht([x for x in n if x[:2] != "fw" and x[:2] != "m_" and x not in ("kathedrale", "bibliothek", "rathaus", "gildenhaus", "stadttor") and not x.startswith("markise")
-                    and x not in VERSTECKE and x not in BURGSTADT],
+                    and x not in VERSTECKE and x not in BURGSTADT and x not in GEBIRGE],
                    os.path.join(os.path.abspath(BILD), "klein.png"), 4.6)
         uebersicht([x for x in n if x[:2] == "fw" or x.startswith("markise")], os.path.join(os.path.abspath(BILD), "haeuser.png"), 6.2, je_zeile=7)
         uebersicht(["kathedrale", "bibliothek", "rathaus", "gildenhaus", "stadttor"], os.path.join(os.path.abspath(BILD), "gross.png"), 12.5, je_zeile=5)
         uebersicht(VERSTECKE, os.path.join(os.path.abspath(BILD), "verstecke.png"), 5.4, je_zeile=5, hoch=1700)
         uebersicht(["burg"], os.path.join(os.path.abspath(BILD), "burg.png"), 13.0, je_zeile=1, breit=2000, hoch=1500)
         uebersicht([x for x in BURGSTADT if x != "burg"], os.path.join(os.path.abspath(BILD), "burgstadt.png"), 3.6, je_zeile=7, hoch=900)
+        uebersicht(GEBIRGE, os.path.join(os.path.abspath(BILD), "gebirge.png"), 5.4, je_zeile=6, hoch=1300)
         uebersicht([x for x in n if x[:2] == "m_"], os.path.join(os.path.abspath(BILD), "moebel.png"), 3.4, je_zeile=10, hoch=900)
     for o in bpy.context.scene.collection.objects:
         o.select_set(True)

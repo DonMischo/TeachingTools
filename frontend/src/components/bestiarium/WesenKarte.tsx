@@ -16,7 +16,31 @@ export const KARTEN_CSS = `
 @keyframes be-atmen{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 @keyframes be-funkeln{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
 .be-aufdecken{animation:be-aufdecken .7s cubic-bezier(.2,.8,.3,1.2)}
-.be-glanz::after{content:"";position:absolute;inset:-40% auto -40% 0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:be-glanz 3.6s ease-in-out infinite;pointer-events:none}
+.be-glanz::after{content:"";position:absolute;inset:-40% auto -40% 0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:be-glanz var(--be-d,3.6s) ease-in-out var(--be-v,0s) infinite;pointer-events:none}
+/* Leuchten: je Karte ein anderer Effekt, eigene Dauer und Startphase (negative Verzögerung), damit nichts im Gleichtakt pulsiert */
+@property --be-w2{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes be-g-puls{0%,100%{box-shadow:0 0 0 1px var(--gs),0 4px 14px -4px var(--gc)}50%{box-shadow:0 0 0 2px var(--gc),0 0 28px 5px var(--gc)}}
+@keyframes be-g-flacker{0%,100%{box-shadow:0 0 0 1px var(--gs),0 0 12px 1px var(--gc)}9%{box-shadow:0 0 0 1px var(--gs),0 0 24px 4px var(--gc)}21%{box-shadow:0 0 0 1px var(--gs),0 0 9px 0 var(--gc)}37%{box-shadow:0 0 0 2px var(--gc),0 0 30px 6px var(--gc)}52%{box-shadow:0 0 0 1px var(--gs),0 0 14px 2px var(--gc)}71%{box-shadow:0 0 0 1px var(--gs),0 0 26px 5px var(--gc)}86%{box-shadow:0 0 0 1px var(--gs),0 0 10px 1px var(--gc)}}
+@keyframes be-g-schimmer{0%,100%{box-shadow:0 0 0 2px var(--gc),0 0 22px 3px var(--gc)}33%{box-shadow:0 0 0 2px #f0abfc,0 0 22px 3px #f0abfc}66%{box-shadow:0 0 0 2px #67e8f9,0 0 22px 3px #67e8f9}}
+@keyframes be-g-dreh{to{--be-w2:360deg}}
+.be-g{--gs:color-mix(in srgb,var(--gc) 35%,transparent);isolation:isolate}
+.be-g-puls{animation:be-g-puls var(--be-d,3s) ease-in-out var(--be-v,0s) infinite}
+.be-g-flacker{animation:be-g-flacker var(--be-d,4s) linear var(--be-v,0s) infinite}
+.be-g-schimmer{animation:be-g-schimmer calc(var(--be-d,3s) * 2) ease-in-out var(--be-v,0s) infinite}
+.be-g-funken{animation:be-g-puls calc(var(--be-d,3s) * 1.3) ease-in-out var(--be-v,0s) infinite}
+.be-g-kreis{box-shadow:0 0 0 1px var(--gs),0 4px 18px -4px var(--gc)}
+.be-g-kreis::before{content:"";position:absolute;inset:-3px;border-radius:19px;z-index:-1;pointer-events:none;filter:blur(4px);
+  background:conic-gradient(from var(--be-w2),var(--gc),transparent 28%,#ffffffcc 42%,transparent 58%,var(--gc));animation:be-g-dreh calc(var(--be-d,3s) * 2.2) linear var(--be-v,0s) infinite}
+.be-g-funke{position:absolute;pointer-events:none;z-index:3;color:#fff8d0;text-shadow:0 0 6px var(--gc),0 0 12px var(--gc);animation:be-funkeln var(--fd,1.6s) ease-in-out var(--fv,0s) infinite}
+/* Glanz beim Neigen: Das Licht liegt dort, wo der Zeiger ist; Regenbogenfolie läuft gegen die Neigung mit */
+.be-schein,.be-folie{position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .25s}
+.be-neigt .be-schein,.be-neigt .be-folie{opacity:1}
+.be-schein{mix-blend-mode:soft-light;background:radial-gradient(circle at var(--be-mx,50%) var(--be-my,50%),rgba(255,255,255,.95) 0%,rgba(255,255,255,.35) 22%,transparent 52%)}
+.be-schein::after{content:"";position:absolute;inset:0;mix-blend-mode:screen;opacity:.55;background:radial-gradient(circle at var(--be-mx,50%) var(--be-my,50%),rgba(255,255,255,.7) 0%,transparent 26%)}
+.be-folie{mix-blend-mode:color-dodge;filter:saturate(1.3);opacity:0;
+  background:linear-gradient(var(--be-wi,115deg),transparent 18%,rgba(255,110,200,.55) 32%,rgba(110,220,255,.6) 43%,rgba(255,240,130,.55) 54%,rgba(140,255,170,.55) 65%,transparent 80%);
+  background-size:240% 240%;background-position:var(--be-bx,50%) var(--be-by,50%)}
+.be-neigt .be-folie{opacity:var(--be-fo,.32)}
 .be-schweben{animation:be-schweben 3s ease-in-out infinite}
 .be-atmen{animation:be-atmen 2.6s ease-in-out infinite}
 .be-funkeln{animation:be-funkeln 1.4s ease-in-out infinite}
@@ -37,6 +61,22 @@ export const KARTEN_CSS = `
 @keyframes be-stein{0%,100%{box-shadow:0 0 10px 3px rgba(104,192,255,.55)}50%{box-shadow:0 0 18px 8px rgba(104,192,255,.85)}}
 .be-stein{display:block;width:26px;height:14px;border-radius:50%;margin-bottom:6px}
 .be-stein-an{animation:be-stein 2.4s ease-in-out infinite;background:rgba(200,240,255,.35)}
+/* Der Nexus des Teleportsteins: ein stehender Wirbel zwischen den Pfeilern. Aus: dunkel und träge; berührt: hell und schnell. */
+@keyframes be-nexus-dreh{to{transform:rotate(360deg)}}
+@keyframes be-nexus-gegen{to{transform:rotate(-360deg)}}
+@keyframes be-nexus-puls{0%,100%{opacity:.8;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes be-nexus-funke{0%{transform:translate(0,14px) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(var(--dx),-30px) scale(.1);opacity:0}}
+.be-nexus{position:relative;display:block;width:46px;height:62px;margin-bottom:14px;pointer-events:none;
+  filter:drop-shadow(0 0 5px rgba(104,192,255,.6));animation:be-nexus-puls 3.2s ease-in-out infinite}
+.be-nexus>i{position:absolute;inset:0;border-radius:50%;-webkit-mask-image:radial-gradient(ellipse at center,transparent 10%,#000 26%,#000 68%,transparent 80%);mask-image:radial-gradient(ellipse at center,transparent 10%,#000 26%,#000 68%,transparent 80%)}
+.be-nexus>i:nth-child(1){background:conic-gradient(from 0deg,transparent 0,#68c0ff 14%,#e8f8ff 22%,transparent 36%,#8a6cff 56%,transparent 72%,#68c0ff 90%,transparent 100%);animation:be-nexus-dreh 3.6s linear infinite}
+.be-nexus>i:nth-child(2){inset:18%;background:conic-gradient(from 90deg,transparent 0,#c8b8ff 18%,transparent 40%,#68c0ff 62%,#ffffff 70%,transparent 86%);animation:be-nexus-gegen 2.4s linear infinite}
+.be-nexus>i:nth-child(3){inset:38%;background:radial-gradient(circle,#ffffff 0,#bfe6ff 34%,rgba(104,192,255,0) 72%);-webkit-mask-image:none;mask-image:none;animation:be-nexus-puls 1.6s ease-in-out infinite}
+.be-nexus>b{position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1px;border-radius:50%;background:#e8f8ff;box-shadow:0 0 4px #68c0ff;opacity:0;animation:be-nexus-funke 2.6s ease-out infinite}
+.be-nexus-aus{filter:drop-shadow(0 0 3px rgba(120,100,220,.45)) saturate(.55) brightness(.75)}
+.be-nexus-aus>i:nth-child(1){animation-duration:9s}.be-nexus-aus>i:nth-child(2){animation-duration:7s}
+.be-nexus-an{filter:drop-shadow(0 0 9px rgba(104,192,255,.95)) brightness(1.2)}
+.be-nexus-an>i:nth-child(1){animation-duration:2.2s}.be-nexus-an>i:nth-child(2){animation-duration:1.5s}
 .be-tuer{font-size:13px;line-height:1;color:#fff3b0;text-shadow:0 0 4px #000,0 0 2px #000;margin-bottom:8px}
 .be-ausgang{font-size:15px;line-height:1;color:#fff;background:rgba(32,96,200,.85);border-radius:8px;padding:4px 6px;margin-bottom:4px;box-shadow:0 1px 3px rgba(0,0,0,.5)}
 .be-ausgang.be-zu{background:rgba(70,70,80,.85)}
@@ -45,15 +85,23 @@ export const KARTEN_CSS = `
 .be-verdeckt .be-inhalt *{animation:none !important}
 .be-anzeiger{display:none;width:16px;height:22px;border-radius:9px 9px 6px 6px;border:1.5px solid rgba(255,243,176,.85);background:rgba(20,16,30,.35);box-shadow:0 0 4px rgba(255,243,176,.45);margin-bottom:14px;position:absolute;bottom:0}
 .be-verdeckt.be-figur3d .be-anzeiger{display:block}
-@media (prefers-reduced-motion: reduce){.be-aufdecken,.be-glanz::after,.be-schweben,.be-atmen,.be-funkeln,.be-stein-an,.be-aura,.be-ding-glanz{animation:none}.be-ding-glanz{box-shadow:0 0 8px 2px var(--be-ding)}.be-stein-an{box-shadow:0 0 14px 5px rgba(104,192,255,.7)}.be-karte{transition:none}}
+@media (prefers-reduced-motion: reduce){.be-g,.be-g-kreis::before,.be-g-funke,.be-schein,.be-folie{animation:none !important;transition:none}.be-aufdecken,.be-glanz::after,.be-schweben,.be-atmen,.be-funkeln,.be-stein-an,.be-aura,.be-ding-glanz{animation:none}.be-ding-glanz{box-shadow:0 0 8px 2px var(--be-ding)}.be-stein-an{box-shadow:0 0 14px 5px rgba(104,192,255,.7)}.be-karte{transition:none}.be-nexus,.be-nexus>i,.be-nexus>b{animation:none}.be-nexus>b{display:none}}
 `;
+
+const GLUEHEN = ["puls", "kreis", "flacker", "schimmer", "funken"] as const;
+/** Kleiner fester Hash aus der Kennung: gleiche Karte, gleicher Effekt; Nachbarn verschieden */
+const hash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
 
 const GOLD = "linear-gradient(135deg,#fde68a,#f59e0b 30%,#fef3c7 50%,#d97706 70%,#fde68a)";
 
-export function WesenKarte({ karte, stufe, sprache, hintergrund, spur, neu, gross, onClick }: {
+export function WesenKarte({ karte, stufe, sprache, hintergrund, spur, neu, gross, kopien, hinweis, onClick }: {
   karte: Karte; stufe?: Stufe; sprache: Sprache; hintergrund?: Text; spur?: Text;
   /** frisch gewonnen: dreht sich auf */
   neu?: boolean; gross?: boolean; onClick?: () => void;
+  /** doppelte Karten über die erste hinaus (Abzeichen »×2«) */
+  kopien?: number;
+  /** Gerücht: worauf das Wesen im Duell setzt, damit man sein Deck darauf abstimmen kann */
+  hinweis?: string;
 }) {
   const ref = useRef<HTMLButtonElement>(null);
   const [neigung, setNeigung] = useState<[number, number]>([0, 0]);
@@ -62,16 +110,32 @@ export function WesenKarte({ karte, stufe, sprache, hintergrund, spur, neu, gros
   const offen = stufe === "getroffen" || stufe === "studiert";
   const gold = stufe === "studiert";
 
+  const h = hash(karte.id);
+  const effekt = GLUEHEN[h % GLUEHEN.length];
+  // eigene Dauer und Startphase je Karte: 2,4 bis 4,6 s, Start irgendwo mitten im Takt
+  const dauer = 2.4 + ((h >>> 4) % 23) / 10, phase = -(((h >>> 9) % 46) / 10);
   const bewegen = (e: React.PointerEvent) => {
-    const r = ref.current?.getBoundingClientRect();
-    if (!r) return;
-    setNeigung([((e.clientY - r.top) / r.height - 0.5) * -14, ((e.clientX - r.left) / r.width - 0.5) * 14]);
+    const el = ref.current;
+    const r = el?.getBoundingClientRect();
+    if (!el || !r) return;
+    const mx = (e.clientX - r.left) / r.width, my = (e.clientY - r.top) / r.height;
+    setNeigung([(my - 0.5) * -14, (mx - 0.5) * 14]);
+    // Lichtlage: Glanzfleck am Zeiger, Folie verschiebt sich gegenläufig und ihr Winkel folgt der Neigung
+    el.style.setProperty("--be-mx", `${(mx * 100).toFixed(1)}%`);
+    el.style.setProperty("--be-my", `${(my * 100).toFixed(1)}%`);
+    el.style.setProperty("--be-bx", `${(100 - mx * 100).toFixed(1)}%`);
+    el.style.setProperty("--be-by", `${(100 - my * 100).toFixed(1)}%`);
+    el.style.setProperty("--be-wi", `${(105 + (mx - 0.5) * 70 + (my - 0.5) * 40).toFixed(1)}deg`);
+    el.style.setProperty("--be-fo", String(Math.min(0.55, (gold ? 0.36 : 0.22) + Math.hypot(mx - 0.5, my - 0.5) * 0.5 + karte.sterne * 0.04)));
+    el.classList.add("be-neigt");
   };
+  const loslassen = () => { setNeigung([0, 0]); ref.current?.classList.remove("be-neigt"); };
   const stil: CSSProperties = {
     // Kleine Karten haben eine feste Höhe (sie wachsen nicht mit dem Text daneben); die große wächst mit ihrem eigenen Text,
     // damit die ganze Beschreibung zu lesen ist
     width: breite, ...(gross ? { minHeight: Math.round(breite * 1.4) } : { height: Math.round(breite * 1.66) }), alignSelf: "flex-start", flex: "none",
     boxShadow: offen ? `0 0 0 1px ${k.farbe}55, 0 6px 22px -6px ${k.farbe}` : undefined,
+    ...(offen ? { ["--gc" as string]: gold ? "#fbbf24" : k.farbe, ["--be-d" as string]: `${dauer.toFixed(1)}s`, ["--be-v" as string]: `${phase.toFixed(1)}s` } : {}),
     // ohne Neigung keine Verwandlung: Sonst rechnet der Browser die Karte als Bild und die Schrift wird unscharf
     transform: neigung[0] || neigung[1] ? `perspective(700px) rotateX(${neigung[0].toFixed(1)}deg) rotateY(${neigung[1].toFixed(1)}deg)` : undefined,
     background: gold ? GOLD : stufe ? k.farbe : "#1f2937",
@@ -80,9 +144,15 @@ export function WesenKarte({ karte, stufe, sprache, hintergrund, spur, neu, gros
   const name = t(karte.name, sprache) || karte.id;
 
   return (
-    <button ref={ref} type="button" onClick={onClick} onPointerMove={bewegen} onPointerLeave={() => setNeigung([0, 0])}
+    <button ref={ref} type="button" onClick={onClick} onPointerMove={bewegen} onPointerLeave={loslassen}
       aria-label={stufe ? `${name}, ${karte.sterne} ★` : sprache === "de" ? "Unbekannte Karte" : "Unknown card"}
-      className={`be-karte relative rounded-2xl shadow-lg hover:shadow-2xl text-left shrink-0 ${neu ? "be-aufdecken" : ""}`} style={stil}>
+      className={`be-karte relative rounded-2xl shadow-lg hover:shadow-2xl text-left shrink-0 ${neu ? "be-aufdecken" : ""} ${offen ? `be-g be-g-${effekt}` : ""}`} style={stil}>
+      {offen && effekt === "funken" && [0, 1, 2, 3].map(i => {
+        const q = hash(karte.id + i);
+        return <span key={i} aria-hidden className="be-g-funke" style={{ left: `${(i % 2 ? 78 : 2) + (q % 14)}%`, top: `${(i < 2 ? 4 : 70) + ((q >>> 5) % 22)}%`, fontSize: 9 + (q % 7),
+          ["--fd" as string]: `${1.2 + ((q >>> 8) % 18) / 10}s`, ["--fv" as string]: `-${((q >>> 12) % 20) / 10}s` }}>✦</span>;
+      })}
+      {offen && !!kopien && <span className="absolute -top-2 -left-2 z-10 rounded-full bg-accent text-accent-fg px-2 text-xs font-bold shadow" title={sprache === "de" ? "Doppelte Karten zum Tauschen" : "Spare cards to trade"}>×{kopien + 1}</span>}
       {!stufe ? (
         <div className="h-full rounded-xl flex items-center justify-center" style={{ background: "repeating-linear-gradient(45deg,#111827 0 8px,#1f2937 8px 16px)" }}>
           <span className="text-4xl opacity-50">📖</span>
@@ -119,7 +189,7 @@ export function WesenKarte({ karte, stufe, sprache, hintergrund, spur, neu, gros
                 ))}
               </div>
               {hintergrund && <p className={`px-2 mt-1.5 text-muted leading-snug shrink-0 ${gross ? "text-xs" : "text-[9.5px] line-clamp-3"}`} title={gross ? undefined : t(hintergrund, sprache)}>{t(hintergrund, sprache)}</p>}
-              <div className={`mt-auto px-2 pb-1.5 pt-1.5 text-muted leading-tight ${gross ? "text-[10px]" : "text-[9px] truncate"}`} title={t(k.regel, sprache)}>
+              <div className={`mt-auto px-2 pb-1.5 pt-1.5 text-muted leading-tight ${gross ? "text-[10px]" : "text-[9px] line-clamp-4"}`} title={t(k.regel, sprache)}>
                 <span className="font-semibold" style={{ color: k.farbe }}>{t(k.faehigkeit, sprache)}</span>{gross ? `: ${t(k.regel, sprache)}` : ` · ${t(k.regel, sprache)}`}
               </div>
             </>
@@ -127,8 +197,10 @@ export function WesenKarte({ karte, stufe, sprache, hintergrund, spur, neu, gros
             <p className="px-2 mt-2 text-[11px] text-muted italic leading-snug">
               {spur ? `„${t(spur, sprache)}“` : sprache === "de" ? "Man erzählt sich von einem Wesen …" : "People tell of a creature …"}
               <span className="block not-italic mt-1">📍 {t(REGIONEN[karte.region]?.gebiete[karte.gebiet], sprache)}</span>
+              {hinweis && <span className="block not-italic mt-1 font-semibold">🎯 {hinweis}</span>}
             </p>
           )}
+          {offen && <><span className="be-folie" aria-hidden /><span className="be-schein" aria-hidden /></>}
         </div>
       )}
     </button>

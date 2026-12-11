@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { KARTEN } from "@/lib/bestiarium/daten";
 import { neuesDuell, summe, type Duell } from "@/lib/bestiarium/duell";
-import { anlegen, BONUS_GRENZE, DINGE, duellBonus, fundstuecke, kaufen, PLAETZE, SELTENHEITEN, sortiment, stapel, verkaufen, verkaufspreis } from "@/lib/bestiarium/gegenstaende";
+import { anlegen, BONUS_GRENZE, DINGE, duellBonus, fundstuecke, kaufen, PLAETZE, PLATZ, getragen, platzVon, SELTENHEITEN, sortiment, stapel, verkaufen, verkaufspreis } from "@/lib/bestiarium/gegenstaende";
 import { begleiterRadius, begleiterWaehlen, leererStand, mitStufe } from "@/lib/bestiarium/stand";
 import { DORFLEUTE, gegenstandPlaetze, KARTEN_DER_REGIONEN, ORTE, wesenPlaetze } from "@/lib/bestiarium/welt";
 import TEXTE from "@/lib/bestiarium/texte/village.json";
@@ -25,7 +25,7 @@ describe("Gegenstände: Seltenheit, Tasche, Händler", () => {
     expect(s.taler).toBe(verkaufspreis("perle"));
     expect(s.tasche).toEqual(["perle"]);
     expect(kaufen(s, "drachenschild")).toBe(s);
-    s = kaufen({ ...s, taler: 40 }, "lederhandschuhe");
+    s = kaufen({ ...s, taler: DINGE.lederhandschuhe.preis }, "lederhandschuhe");
     expect(s.taler).toBe(0);
     expect(s.tasche).toContain("lederhandschuhe");
     expect(verkaufen(s, "gibtsnicht")).toBe(s);
@@ -38,15 +38,28 @@ describe("Gegenstände: Seltenheit, Tasche, Händler", () => {
 });
 
 describe("Ausrüstung im Duell", () => {
-  it("höchstens drei Stücke, nur aus der Tasche; verkauft man das letzte, ist es abgelegt", () => {
-    let s = { ...leererStand(), tasche: ["lederhandschuhe", "zauberkreide", "raetselbuch", "filzschuhe", "brot"] };
-    for (const id of ["lederhandschuhe", "zauberkreide", "raetselbuch", "filzschuhe", "brot", "rundschild"]) s = anlegen(s, id);
-    expect(s.ausruestung).toEqual(["lederhandschuhe", "zauberkreide", "raetselbuch"]);
-    expect(s.ausruestung!.length).toBe(PLAETZE);
+  it("ein Stück je Platz, nur aus der Tasche; ein neues ersetzt das alte; verkauft man das letzte, ist es abgelegt", () => {
+    let s = { ...leererStand(), tasche: ["lederhandschuhe", "zauberkreide", "raetselbuch", "filzschuhe", "brot", "rundschild"] };
+    for (const id of ["lederhandschuhe", "zauberkreide", "raetselbuch", "filzschuhe", "brot", "knueppel"]) s = anlegen(s, id);   // Brot ist keine Ausrüstung, Knüppel nicht in der Tasche
+    expect(s.ausruestung).toEqual(["lederhandschuhe", "zauberkreide", "raetselbuch", "filzschuhe"]);
+    expect(Object.keys(getragen(s)).sort()).toEqual(["fokus", "fuesse", "hand", "kopf"]);
+    // gleicher Platz (Hand): das Schild ersetzt die Handschuhe
+    s = anlegen(s, "rundschild");
+    expect(s.ausruestung).toContain("rundschild");
+    expect(s.ausruestung).not.toContain("lederhandschuhe");
+    expect(s.ausruestung!.length).toBeLessThanOrEqual(PLAETZE);
     s = verkaufen(s, "zauberkreide");
-    expect(s.ausruestung).toEqual(["lederhandschuhe", "raetselbuch"]);
-    s = anlegen(s, "lederhandschuhe");
-    expect(s.ausruestung).toEqual(["raetselbuch"]);
+    expect(s.ausruestung).not.toContain("zauberkreide");
+    s = anlegen(s, "rundschild");
+    expect(s.ausruestung).not.toContain("rundschild");
+  });
+
+  it("jeder Platz gehört zu einem Wert und Ort, seine Stücke zu genau diesem Ort", () => {
+    for (const [p, info] of Object.entries(PLATZ)) {
+      const stuecke = Object.keys(DINGE).filter(id => platzVon(id) === p);
+      expect(stuecke.length, p).toBeGreaterThanOrEqual(p === "talisman" ? 1 : 4);
+      for (const id of stuecke) expect(DINGE[id].bonus?.ort === (info.ort ?? "alle"), id).toBe(true);
+    }
   });
 
   it("der Bonus je Ort ist gedeckelt, das legendäre Lesezeichen wirkt überall", () => {
@@ -92,7 +105,7 @@ describe("Streuung und Begleiter", () => {
     const dinge = gegenstandPlaetze(dorf, "village", TEXTE as unknown as Parameters<typeof gegenstandPlaetze>[2], wesen);
     for (const n of DORFLEUTE.village) {
       for (const p of wesen.values()) expect(Math.hypot(n.p[0] - p[0], n.p[1] - p[1]), n.id).toBeGreaterThanOrEqual(1.5);
-      for (const d of dinge) expect(Math.hypot(n.p[0] - d.p[0], n.p[1] - d.p[1]), n.id).toBeGreaterThanOrEqual(1.5);
+      for (const d of dinge.filter(x => !x.ort)) expect(Math.hypot(n.p[0] - d.p[0], n.p[1] - d.p[1]), n.id).toBeGreaterThanOrEqual(1.5);
     }
   });
 

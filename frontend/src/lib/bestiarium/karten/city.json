@@ -28,9 +28,9 @@
   "TTfffo#TsssssssssssssssHHHHHHHHHHHHH#ss#HHHHHHHHHHHHHH~~ssTHHHHHHHHHg#.fffTT",
   "TTfff.#sssssssssssssssssssssssssssssssssssssssssssssssbbsssssssssssss#*fffTT",
   "TTfff.#ssosssssosssssosssssossssssssssssssssssssssssssbbsssssssssssss#*fff.T",
-  "TTfff*#TggggTggggsgggggggggggssssssosssosssssssTososss~~ssTsssssssTss#.fffTT",
-  "T.fffT#ggggggggggsggggTgTggggsWWWWWswwwssWWWWWsTssssss~~ssTssosssoTss#....TT",
-  "T....YYHHHHHHHHHHsHHHHHHHHHHHsWWWWWswwwssWWWWWsTssssos~~ssggggggggggsYYT...T",
+  "TTfff*#TggggTggggsgggggggggggssssssosssossssssssososss~~ssTsssssssTss#.fffTT",
+  "T.fffT#ggggggggggsggggTgTggggsWWWWWswwwssWWWWWssssssss~~ssTssosssoTss#....TT",
+  "T....YYHHHHHHHHHHsHHHHHHHHHHHsWWWWWswwwssWWWWWssssssos~~ssggggggggggsYYT...T",
   "TT...YYHHHHHHHHHHsHHHHHHHHHHHsWWWWWssssssWWWWWsTssssss~~ssggggggggggsYYT.*.T",
   "TT..*.#sssssssssssssssssssssssWWWWWssssssWWWWWssssssss~~ssHHHHHHHHHHs#.fffTT",
   "TTfff*#sssossssssssssssssssssssssssosssossooosssssssss~~ssHHHHHHHHHHs#.fffTT",
@@ -153,7 +153,7 @@
   },
   {
    "art": "bau",
-   "typ": "fachwerk",
+   "typ": "schmiede",
    "x": 35,
    "y": 40,
    "b": 4,
@@ -169,7 +169,7 @@
   },
   {
    "art": "bau",
-   "typ": "fachwerk",
+   "typ": "baeckerei",
    "x": 23,
    "y": 22,
    "b": 5,
@@ -189,7 +189,7 @@
   },
   {
    "art": "bau",
-   "typ": "fachwerk",
+   "typ": "handwerker",
    "x": 23,
    "y": 12,
    "b": 4,
@@ -608,7 +608,7 @@
   },
   {
    "art": "bau",
-   "typ": "fachwerk",
+   "typ": "gerberei",
    "x": 58,
    "y": 12,
    "b": 5,
@@ -619,7 +619,7 @@
   },
   {
    "art": "bau",
-   "typ": "fachwerk",
+   "typ": "muehle",
    "x": 63,
    "y": 12,
    "b": 5,
@@ -1087,16 +1087,6 @@
    "art": "laterne",
    "x": 39,
    "y": 31
-  },
-  {
-   "art": "laterne",
-   "x": 48,
-   "y": 26
-  },
-  {
-   "art": "laterne",
-   "x": 50,
-   "y": 26
   },
   {
    "art": "laterne",

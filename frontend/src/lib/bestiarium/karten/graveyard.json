@@ -17,7 +17,7 @@
   "TT:|:GG:GG::::GG:GG:|:T:::::,xT::::::VVVVuuyuuuuuuuuVT",
   "TT:|:GG:GG::::GG:GG:|:::::TT,:T::::::VVVVVVuuuuuuuuuVT",
   "TT:|::::::::::::::::|::::T::,:::::T::VVVVVVuVuuuuuuuVT",
-  "TT:|::::::::::::T:::|:::::x:,T:::TT:TVVVVVVuVuuuuuuuVT",
+  "TT:|::::::::::::T:::|:::::x:,:::::T:TVVVVVVuVuuuuuuuVT",
   "TT:||||||||,,||||||||T::::::,::::::KKVVVVVuuuVuuuuuVVT",
   "TT:::::::::,::::::::T:TRR::T,:::::TKKVVuXuuuuuuuuuVVVT",
   "TT:T:::::::,:::::::::::RR::T,::::::::VVuuyuuuuuuVVVVVT",
@@ -224,7 +224,7 @@
  ],
  "bild": "/bestiarium/karten/graveyard.png",
  "stein": [
-  2,
+  31,
   17
  ],
  "ausgaenge": [

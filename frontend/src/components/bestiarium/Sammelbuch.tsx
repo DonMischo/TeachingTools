@@ -8,16 +8,21 @@ import { Fenster, Studieren } from "./Begegnung";
 import { Vorlesen } from "./Vorlesen";
 import { istGefiltert, Ordner, ORDNUNG, ordne, type Ordnung } from "./Ordnung";
 import { aktuellesDeck } from "@/lib/bestiarium/deck";
+import { fokusText, kannDuell, wesenFokus } from "@/lib/bestiarium/gegner";
 
 const ABSCHNITTE: { key: "origin_and_history" | "stories_and_traits" | "today"; de: string; en: string }[] = [
   { key: "origin_and_history", de: "Herkunft und Geschichte", en: "Origin and history" },
   { key: "stories_and_traits", de: "Geschichten und Eigenschaften", en: "Stories and traits" },
   { key: "today", de: "Heute", en: "Today" },
 ];
-type Filter = "alle" | "gesammelt" | "geruechte" | "offen";
+/** Regionsfilter »Alle« */
+const ALLE = "alle";
+type Filter = "alle" | "gesammelt" | "studiert" | "ungelernt" | "geruechte" | "offen";
 
-export default function Sammelbuch({ stand, sprache, onStudiert, neu, onBegleiter }: {
+export default function Sammelbuch({ stand, sprache, onStudiert, neu, onBegleiter, studiere, onStudiereBegonnen }: {
   stand: Stand; sprache: Sprache; onStudiert(id: string): void; neu?: string | null;
+  /** Karte, die sofort zum Studieren geöffnet werden soll (Knopf in der Feier einer neuen Karte) */
+  studiere?: string | null; onStudiereBegonnen?(): void;
   /** dieses Wesen als Begleiter wählen (oder wieder nach Hause schicken) */
   onBegleiter?(id: string): void;
 }) {
@@ -27,13 +32,27 @@ export default function Sammelbuch({ stand, sprache, onStudiert, neu, onBegleite
   const [texte, setTexte] = useState<Record<string, WesenText>>({});
   const [offen, setOffen] = useState<Karte | null>(null);
   const [lernt, setLernt] = useState(false);
-  useEffect(() => { let an = true; texteLaden(region).then(x => an && setTexte(x)); return () => { an = false; }; }, [region]);
+  useEffect(() => {
+    const k = studiere ? KARTEN.find(x => x.id === studiere) : null;
+    if (!k) return;
+    setRegion(k.region); setFilter("alle"); setOffen(k); setLernt(true);
+    onStudiereBegonnen?.();
+  }, [studiere]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    let an = true;
+    // »Alle«: die Texte aller spielbaren Regionen zusammen
+    const regionen = region === ALLE ? [...SPIELBARE_REGIONEN] : [region];
+    Promise.all(regionen.map(r => texteLaden(r))).then(xs => an && setTexte(Object.assign({}, ...xs)));
+    return () => { an = false; };
+  }, [region]);
 
   const deck = useMemo(() => aktuellesDeck(stand) ?? [], [stand]);
   const karten = useMemo(() => {
-    const alle = KARTEN.filter(k => k.region === region).filter(k => {
+    const alle = KARTEN.filter(k => region === ALLE || k.region === region).filter(k => {
       const s = stand.karten[k.id];
       if (filter === "gesammelt") return s === "getroffen" || s === "studiert";
+      if (filter === "studiert") return s === "studiert";
+      if (filter === "ungelernt") return s === "getroffen";   // gesammelt, aber noch nicht studiert
       if (filter === "geruechte") return s === "geruecht";
       if (filter === "offen") return !s;
       return true;
@@ -43,7 +62,7 @@ export default function Sammelbuch({ stand, sprache, onStudiert, neu, onBegleite
     const rest = alle.filter(k => !bekannt(k)).sort((a, b) => (stand.karten[a.id] ? 0 : 1) - (stand.karten[b.id] ? 0 : 1) || t(a.name, sprache).localeCompare(t(b.name, sprache)));
     return [...ordne(alle.filter(bekannt), ordnung, sprache, deck), ...(istGefiltert(ordnung) ? [] : rest)];
   }, [region, filter, stand.karten, sprache, ordnung, deck]);
-  const z = zaehlen(stand, region);
+  const z = zaehlen(stand, region === ALLE ? undefined : region);
   const de = sprache === "de";
   const text = offen ? texte[offen.id] : undefined;
   const seite = text?.wiki[sprache] ?? text?.wiki.en;
@@ -52,6 +71,7 @@ export default function Sammelbuch({ stand, sprache, onStudiert, neu, onBegleite
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap gap-1.5">
+        <button type="button" className={`chip ${region === ALLE ? "chip-on" : ""}`} onClick={() => setRegion(ALLE)}>🌍 {sprache === "de" ? "Alle" : "All"}</button>
         {Object.entries(REGIONEN).map(([rk, r]) => {
           const spielbar = (SPIELBARE_REGIONEN as readonly string[]).includes(rk);
           return (
@@ -67,9 +87,9 @@ export default function Sammelbuch({ stand, sprache, onStudiert, neu, onBegleite
           <b>{z.getroffen}</b>/{z.gesamt} {de ? "gesammelt" : "collected"} · <b>{z.studiert}</b> {de ? "studiert" : "studied"} · <b>{z.geruecht}</b> {de ? "Gerüchte" : "rumours"}
         </p>
         <div className="inline-flex rounded-xl border border-line p-1 bg-surface text-sm">
-          {(["alle", "gesammelt", "geruechte", "offen"] as Filter[]).map(f => (
+          {(["alle", "gesammelt", "studiert", "ungelernt", "geruechte", "offen"] as Filter[]).map(f => (
             <button key={f} type="button" onClick={() => setFilter(f)} className={`px-2.5 py-1 rounded-lg ${filter === f ? "bg-accent text-accent-fg" : ""}`}>
-              {de ? { alle: "Alle", gesammelt: "Gesammelt", geruechte: "Gerüchte", offen: "Unbekannt" }[f] : { alle: "All", gesammelt: "Collected", geruechte: "Rumours", offen: "Unknown" }[f]}
+              {de ? { alle: "Alle", gesammelt: "Gesammelt", studiert: "⭐ Studiert", ungelernt: "📚 Nicht studiert", geruechte: "Gerüchte", offen: "Unbekannt" }[f] : { alle: "All", gesammelt: "Collected", studiert: "⭐ Studied", ungelernt: "📚 Not studied", geruechte: "Rumours", offen: "Unknown" }[f]}
             </button>
           ))}
         </div>
@@ -77,7 +97,7 @@ export default function Sammelbuch({ stand, sprache, onStudiert, neu, onBegleite
       <Ordner ordnung={ordnung} setOrdnung={setOrdnung} sprache={sprache} mitDeck />
       <div className="grid gap-3 justify-items-center" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(196px, 1fr))" }}>
         {karten.map(k => (
-          <WesenKarte key={k.id} karte={k} stufe={stand.karten[k.id]} sprache={sprache} spur={texte[k.id]?.spur} hintergrund={texte[k.id]?.hintergrund} neu={neu === k.id}
+          <WesenKarte key={k.id} karte={k} stufe={stand.karten[k.id]} sprache={sprache} spur={texte[k.id]?.spur} hintergrund={texte[k.id]?.hintergrund} neu={neu === k.id} kopien={stand.kopien?.[k.id]} hinweis={stand.karten[k.id] === "geruecht" && kannDuell(k) ? fokusText(wesenFokus(k), sprache) : undefined}
             onClick={stand.karten[k.id] ? () => { setOffen(k); setLernt(false); } : undefined} />
         ))}
       </div>
@@ -85,7 +105,7 @@ export default function Sammelbuch({ stand, sprache, onStudiert, neu, onBegleite
       {offen && (
         <Fenster titel={t(offen.name, sprache)} onSchliessen={() => setOffen(null)}>
           <div className="flex flex-col sm:flex-row gap-4">
-            <div className="flex justify-center"><WesenKarte karte={offen} stufe={stufeOffen} sprache={sprache} hintergrund={text?.hintergrund} spur={text?.spur} gross /></div>
+            <div className="flex justify-center"><WesenKarte karte={offen} stufe={stufeOffen} sprache={sprache} hintergrund={text?.hintergrund} spur={text?.spur} gross hinweis={stufeOffen === "geruecht" && kannDuell(offen) ? fokusText(wesenFokus(offen), sprache) : undefined} /></div>
             <div className="flex-1 min-w-0 flex flex-col gap-2 text-sm">
               {stufeOffen === "geruecht" ? (
                 <p className="text-muted">{de ? "Du hast nur Gerüchte gehört. Finde das Wesen, um seine Seite im Bestiarium zurückzuholen." : "You have only heard rumours. Find the creature to bring back its page."}</p>
@@ -107,7 +127,11 @@ export default function Sammelbuch({ stand, sprache, onStudiert, neu, onBegleite
                 </>
               ) : (
                 <>
-                  <Vorlesen sprache={sprache} className="self-end" text={ABSCHNITTE.flatMap(a => [a[sprache] + ".", seite[a.key]])} />
+                  {/* Die Kurzfassung gehört zum Studieren: Viele Antworten stehen nur dort */}
+                  <div className="flex items-start gap-2">
+                    <p className="font-semibold flex-1">{seite.summary}</p>
+                    <Vorlesen sprache={sprache} text={[seite.summary, ...ABSCHNITTE.flatMap(a => [a[sprache] + ".", seite[a.key]])]} />
+                  </div>
                   {ABSCHNITTE.map(a => <div key={a.key}><h3 className="font-bold">{a[sprache]}</h3><p>{seite[a.key]}</p></div>)}
                   {text && <Studieren text={text} sprache={sprache} onFertig={ok => ok && onStudiert(offen.id)} />}
                 </>
