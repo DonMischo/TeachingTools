@@ -14,7 +14,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { ausDaten, MAX_SEITE, neuesProjekt, PALETTEN, zuDaten, type PixelDaten } from "@/lib/pixel/dokument";
 import { gifLesen, gifZuProjekt } from "@/lib/pixel/gifLesen";
 import { BEISPIELE } from "@/lib/pixel/beispiele";
-import { KREATUR_GRUPPEN, KREATUREN, kreaturBild, ladeKreaturProjekt } from "@/lib/pixel/kreaturen";
+import { ERSTES_BILD_GROESSE, KREATUR_GRUPPEN, KREATUREN, kreaturBild, ladeKreaturProjekt } from "@/lib/pixel/kreaturen";
 import { SELTENHEIT_NAME, SELTENHEIT_ZEICHEN } from "@/lib/ruhesafari/typen";
 import { vorschauPng } from "./leinwand";
 import Editor from "./Editor";
@@ -259,7 +259,7 @@ function Kreaturen({ oeffnen }: { oeffnen: (k: (typeof KREATUREN)[number], i: nu
           <span className="w-20 h-20 rounded-lg" style={SCHACH}>
             {/* erstes Bild des Bogens (oben links) */}
             <span className="block w-full h-full" role="img" aria-label={k.name}
-              style={{ backgroundImage: `url(${kreaturBild(k.id)})`, backgroundSize: "400% 400%", imageRendering: "pixelated" }} />
+              style={{ backgroundImage: `url(${kreaturBild(k.id)})`, backgroundSize: ERSTES_BILD_GROESSE, imageRendering: "pixelated" }} />
           </span>
           <span className="font-semibold text-xs">{k.name}</span>
           <span className="text-[11px] text-muted">{SELTENHEIT_ZEICHEN[k.seltenheit]} {SELTENHEIT_NAME[k.seltenheit]}</span>

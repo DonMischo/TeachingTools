@@ -5,7 +5,8 @@ import { KREATUREN } from "@/lib/pixel/kreaturen";
  * Sagenwelten: sieben Szenen mit den animierten Fabelwesen aus
  * lib/pixel/kreaturen (Gruppe = Szene). Die Landschaften sind Blender-Renders
  * mit gleicher Aufteilung: freier Boden unten (y 0.82–0.95), Himmel für
- * Fliegendes oben; im Nebelsee liegt Wasser in der Mitte.
+ * Schwebendes oben (Kreatur.fliegt; Geflügelte, die stehen, leben am Boden und
+ * fliegen nur ab und zu auf); im Nebelsee liegt Wasser in der Mitte.
  */
 type Bereich = Tier["ort"];
 
@@ -39,7 +40,7 @@ const WELTEN: Sagenwelt[] = [
     beschreibung: "Palmen, Dünen und Pyramiden: In der Oase rasten Dschinn und die Sphinx." },
 ];
 
-/** Wesen, die im Wasser auftauchen (nur, wo die Szene Wasser hat) */
+/** Wesen, die im Wasser auftauchen (nur, wo die Szene Wasser hat); dazu alle mit Kreatur.wasser */
 const IM_WASSER = new Set(["nessie", "seeschlange", "kelpie", "jiaoren", "wassergeist"]);
 
 export const SAGEN_SZENEN: Szene[] = WELTEN.map(w => ({
@@ -51,7 +52,7 @@ export const SAGEN_SZENEN: Szene[] = WELTEN.map(w => ({
     id: k.id,
     name: k.name,
     seltenheit: k.seltenheit,
-    ort: k.fliegt ? w.himmel : w.wasser && IM_WASSER.has(k.id) ? w.wasser : w.boden,
+    ort: k.fliegt ? w.himmel : w.wasser && (k.wasser || IM_WASSER.has(k.id)) ? w.wasser : w.boden,
     groesse: k.groesse,
     ruhe: k.fliegt ? "schweben" : "atmen",
     info: k.info,

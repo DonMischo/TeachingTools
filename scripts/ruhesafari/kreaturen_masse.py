@@ -10,8 +10,14 @@ buehne:  Faktor < 1, wenn das Wesen auf der Bühne kleiner als sein Bogen sein m
          Raster, Figur kleiner), denn Pixel-Art lässt sich nicht sauber im Browser verkleinern:
          eigene Wesen werden kleiner neu gezeichnet, KI-Bögen gemittelt, auf ihre Palette
          gesetzt und neu umrandet. buehneFuss: Fußzeile darin.
+         Faktor > 1 (nur gezeichnete Wesen und Tiere, bis 2): das Wesen ist auf der Bühne größer
+         als sein Bogen. Dann ist der Bühnenbogen in genau dieser Größe neu gezeichnet, in Bildern
+         à 128 × 128 (buehneSeite) – so haben Elefant und Maus dieselbe Pixelgröße, statt dass
+         der Elefant mit doppelt großen Pixeln oder zu klein dasteht.
 
-Nach kreaturen.py oder kreaturen_zeichnen.py aufrufen:
+Bögen: 8 Spalten × 5 Zeilen à 64 × 64 (siehe kreaturen_ablauf.py).
+
+Nach kreaturen_ablauf.py, kreaturen_zeichnen.py und tiere.py aufrufen:
     python scripts/ruhesafari/kreaturen_masse.py
 """
 import json
@@ -75,10 +81,12 @@ def auf_buehne(g):
 # Bögen, deren Figur nach links schaut (alle anderen schauen nach rechts oder nach vorn)
 BLICK_LINKS = {"kokatrix", "shellycoat"}
 
+N, SPALTEN, ZEILEN = 64, 8, 5
+
 
 def mass_von(datei):
     a = np.array(Image.open(datei).convert("RGBA"))[:64, :, 3] > 0
-    bilder = [a[:, c * 64:(c + 1) * 64] for c in range(4)]
+    bilder = [a[:, c * 64:(c + 1) * 64] for c in range(SPALTEN)]
     zeilen = [np.nonzero(b.any(axis=1))[0] for b in bilder]
     spalten = [np.nonzero(b.any(axis=0))[0] for b in bilder]
     hoehe = max(z.max() for z in zeilen) + 1 - min(z.min() for z in zeilen)
@@ -93,8 +101,8 @@ def verkleinern(datei, f, fuss):
     deckt = src[:, :, 3] > 0.5
     farben = np.unique((src[deckt][:, :3] * 255).round().astype(int), axis=0)
     rand_farben = []
-    for r in range(4):
-        for c in range(4):
+    for r in range(ZEILEN):
+        for c in range(SPALTEN):
             m = deckt[r * 64:(r + 1) * 64, c * 64:(c + 1) * 64]
             innen = m.copy()
             innen[1:, :] &= m[:-1, :]; innen[:-1, :] &= m[1:, :]; innen[:, 1:] &= m[:, :-1]; innen[:, :-1] &= m[:, 1:]
@@ -107,10 +115,12 @@ def verkleinern(datei, f, fuss):
     g = S / 64
     ox = round(32 - 32 * g)
     oy = round(fuss + 1 - (fuss + 1) * g)
-    aus = np.zeros((256, 256, 4), np.uint8)
-    for r in range(4):
-        for c in range(4):
+    aus = np.zeros((N * ZEILEN, N * SPALTEN, 4), np.uint8)
+    for r in range(ZEILEN):
+        for c in range(SPALTEN):
             bild = src[r * 64:(r + 1) * 64, c * 64:(c + 1) * 64]
+            if not bild[:, :, 3].any():
+                continue
             vor = bild.copy()
             vor[:, :, :3] *= vor[:, :, 3:4]
             klein = np.array(Image.fromarray((vor * 255).round().astype(np.uint8), "RGBA").resize((S, S), Image.BOX)).astype(float) / 255
@@ -129,14 +139,42 @@ def verkleinern(datei, f, fuss):
     return Image.fromarray(aus, "RGBA")
 
 
-def fuss_von(b):
-    a = np.array(b)[:64, :, 3]
-    return int(max(np.nonzero(a[:, c * 64:(c + 1) * 64].any(axis=1))[0].max() for c in range(4)))
+def fuss_von(b, seite=64):
+    a = np.array(b)[:seite, :, 3]
+    return int(max(np.nonzero(a[:, c * seite:(c + 1) * seite].any(axis=1))[0].max() for c in range(SPALTEN)))
+
+
+# Bühnenbögen für Große: Bilder à 128 × 128, gezeichnet ab diesem Faktor, höchstens 2-fach
+GROSS, AB_GROSS, MAX_GROSS = 128, 1.1, 2.0
+
+
+def bogen_gross(kz, wesen, f):
+    """Figur f-fach (1 < f ≤ 2) neu gezeichnet, Bilder à GROSS; Fußpunkt unten in der Mitte (GROSS − 3)"""
+    alt = kz.N
+    kz.N = GROSS
+    try:
+        b = np.zeros((GROSS * ZEILEN, GROSS * SPALTEN, 4), np.uint8)
+        for r in range(ZEILEN):
+            for c in range(SPALTEN):
+                pose = wesen["posen"](r, c)
+                if pose is None:
+                    continue
+                lage, punkte = pose
+                dx, dy, rot, sx, sy = lage.get("*", (0, 0, 0, 1, 1))
+                if r == 3 and c == SPALTEN - 1:
+                    sy *= 1.03  # Atemzug im letzten Ruhebild, wie kz.bogen
+                lage = {**lage, "*": (dx * f + GROSS / 2 - 32, dy * f + (GROSS - 3) - kz.FUSS, rot, sx * f, sy * f)}
+                b[r * GROSS:(r + 1) * GROSS, c * GROSS:(c + 1) * GROSS] = kz.zeichne(wesen["teile"], lage, punkte)
+        return Image.fromarray(b, "RGBA")
+    finally:
+        kz.N = alt
 
 
 if __name__ == "__main__":
     sys.path.insert(0, os.path.dirname(__file__))
     import kreaturen_zeichnen as kz
+    import tiere
+    tiere.lade_szenen()
     os.makedirs(BUEHNE_ORDNER, exist_ok=True)
     with open(JSON_DATEI, encoding="utf-8") as f:
         d = json.load(f)
@@ -144,24 +182,37 @@ if __name__ == "__main__":
     for e in d["kreaturen"]:
         e.pop("oben", None)
         e["mass"] = mass_von(os.path.join(PNG_ORDNER, e["id"] + ".png"))
-        if e["id"] not in GROESSE:
-            fehlt.append(e["id"])
-        e["groesse"] = auf_buehne(GROESSE.get(e["id"], MENSCH))
+        tier = tiere.TIERE.get(e["id"])
+        if tier:
+            # Tiere der klassischen Szenen: Größe steht bei der Figur (tiere_<szene>.py), unverändert
+            e["groesse"] = tier["groesse"]
+        else:
+            if e["id"] not in GROESSE:
+                fehlt.append(e["id"])
+            e["groesse"] = auf_buehne(GROESSE.get(e["id"], MENSCH))
         e.pop("links", None)
         if e["id"] in BLICK_LINKS:
             e["links"] = True
         f = e["groesse"] * BUEHNE_H * TIEFE / e["mass"]
         ziel = os.path.join(BUEHNE_ORDNER, e["id"] + ".png")
-        e.pop("buehne", None)
-        e.pop("buehneFuss", None)
-        if f < SCHWELLE:
-            if e["id"] in kz.WESEN:
-                b = kz.bogen(kz.WESEN[e["id"]](), f)
-            else:
-                b = verkleinern(os.path.join(PNG_ORDNER, e["id"] + ".png"), f, e["fuss"])
-            kz.als_index(b).save(ziel, optimize=True, transparency=0)
+        for feld in ("buehne", "buehneFuss", "buehneSeite"):
+            e.pop(feld, None)
+        figur = tier["fn"]() if tier else None
+        wesen = kz.WESEN[e["id"]]() if e["id"] in kz.WESEN else figur.wesen() if figur else None
+        haengt = figur.fuss if figur else None
+        if wesen and f > AB_GROSS:
+            f = min(f, MAX_GROSS)
+            b = bogen_gross(kz, wesen, f)
+            kz.sichern(kz.als_index(b), ziel, optimize=True, transparency=0)
             e["buehne"] = round(f, 3)
-            e["buehneFuss"] = fuss_von(b)
+            e["buehneSeite"] = GROSS
+            e["buehneFuss"] = fuss_von(b, GROSS) if haengt is None else round(GROSS - 3 + (haengt - kz.FUSS) * f)
+        elif f < SCHWELLE:
+            b = kz.bogen(wesen, f) if wesen else verkleinern(os.path.join(PNG_ORDNER, e["id"] + ".png"), f, e["fuss"])
+            kz.sichern(kz.als_index(b), ziel, optimize=True, transparency=0)
+            e["buehne"] = round(f, 3)
+            # wer hängt (Faultier), behält seine Griffzeile: sie schrumpft mit um die Fußlinie
+            e["buehneFuss"] = fuss_von(b) if haengt is None else round(kz.FUSS + (haengt - kz.FUSS) * f)
         elif os.path.exists(ziel):
             os.remove(ziel)
     with open(JSON_DATEI, "w", encoding="utf-8") as f:

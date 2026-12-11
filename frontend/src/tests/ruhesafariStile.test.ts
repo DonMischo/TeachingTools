@@ -65,9 +65,14 @@ describe("Ruhe-Safari: Szenen und Stile", () => {
     const { bogenPixel, figurFuer } = await import("@/components/ruhesafari/stile/kreatur");
     for (const k of KREATUREN) {
       if (k.buehne != null) {
-        expect(k.buehne, k.id).toBeLessThan(1);
         expect(existsSync(`public/pixel/kreaturen/buehne/${k.id}.png`), k.id).toBe(true);
-      }
+        // kleiner gezeichnet im gewohnten Raster, größer gezeichnet (nur eigene Figuren) in Bildern à 128
+        if (k.buehne < 1) expect(k.buehneSeite, k.id).toBeUndefined();
+        else {
+          expect(k.buehne, k.id).toBeLessThanOrEqual(2);
+          expect(k.buehneSeite, k.id).toBe(128);
+        }
+      } else expect(k.buehneSeite, k.id).toBeUndefined();
     }
     expect(KREATUREN.find(k => k.id === "irrlicht")!.buehne).toBeLessThan(0.5);
     const f = figurFuer("drache")!;
@@ -97,6 +102,43 @@ describe("Ruhe-Safari: Szenen und Stile", () => {
       expect(k.mass, k.id).toBeGreaterThan(10);
       expect(k.groesse, k.id).toBeGreaterThan(0);
     }
+  });
+
+  it("klassische Szenen: jedes Tier als Bogen und als Vektor-Fassung, Landschaft in beiden Stilen", async () => {
+    const { existsSync, readFileSync } = await import("node:fs");
+    const { KLASSIK_IDS } = await import("@/components/ruhesafari/stile/sagen");
+    expect(KLASSIK_IDS).toEqual(["savanne", "riff", "wald", "arktis", "dschungel", "urzeit"]);
+    for (const id of KLASSIK_IDS) {
+      const szene = SZENEN.find(s => s.id === id)!;
+      expect(szene.tiere).toHaveLength(10);
+      // die Szene zeigt genau die Tiere ihrer Gruppe
+      expect(szene.tiere.map(t => t.id).sort()).toEqual(KREATUREN.filter(k => k.gruppe === id).map(k => k.id).sort());
+      for (const t of szene.tiere) {
+        const k = KREATUREN.find(x => x.id === t.id)!;
+        expect(k.vektor, t.id).toBe(true);
+        expect(t.groesse, t.id).toBe(k.groesse);
+        expect(existsSync(`public/pixel/kreaturen/${t.id}.png`), t.id).toBe(true);
+        const v = JSON.parse(readFileSync(`public/pixel/kreaturen/vektor/${t.id}.json`, "utf8"));
+        // 5 Zeilen × 8 Bilder; Ruhe, Bewegung und Aktion sind immer da, die übrigen nach Angabe
+        expect(v.bilder, t.id).toHaveLength(40);
+        const zeile = (r: number) => v.bilder.slice(r * 8, r * 8 + 8).every((b: unknown) => b != null);
+        expect([zeile(0), zeile(1), zeile(2)], t.id).toEqual([true, true, true]);
+        expect(zeile(3), t.id).toBe(!!k.ruht);
+        expect(zeile(4), t.id).toBe(!!k.zweit);
+        for (const b of v.bilder) if (b) expect(b.m, t.id).toHaveLength(v.teile.length);
+      }
+      for (const d of [`${id}-tag.webp`, `${id}-nacht.webp`, `${id}-pixel-tag.png`, `${id}-pixel-nacht.png`])
+        expect(existsSync(`public/ruhesafari/${d}`), d).toBe(true);
+      expect(PIXEL_SAETZE[id].aufloesung, id).toBe(3);
+    }
+    // unter Wasser gibt es keinen Himmel
+    expect(PIXEL_SAETZE.riff.unterWasser).toBe(true);
+    // wer im Wasser oder in der Luft lebt, schwebt; alle anderen stehen am Boden
+    const ruhe = (szene: string, tier: string) => SZENEN.find(s => s.id === szene)!.tiere.find(t => t.id === tier)!.ruhe;
+    expect(ruhe("riff", "clownfisch")).toBe("schweben");
+    expect(ruhe("riff", "seestern")).toBe("atmen");
+    expect(ruhe("urzeit", "pteranodon")).toBe("schweben");
+    expect(ruhe("savanne", "zebra")).toBe("atmen");
   });
 
   it("Bögen in klassischen Szenen: Ziel existiert, Szene ist fein genug, kein altes Sprite daneben", () => {
