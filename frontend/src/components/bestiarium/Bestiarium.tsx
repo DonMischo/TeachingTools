@@ -18,7 +18,7 @@ import { hausVon } from "@/lib/bestiarium/weltbau";
 import { fokusText, HUETER_RANG, kannDuell, kiFuerRang, schwacheDeckGroesse, TRAINER, trainerAuf, trainerBesiegt, trainerListe, wesenFokus, wesenRang } from "@/lib/bestiarium/gegner";
 import { aufstieg, kartenLimit, stufeNr, stufeVon, type StufeNr } from "@/lib/bestiarium/stufen";
 import { useGeteilteWelt } from "./geteilteWelt";
-import { ankunftAmStein, begehbar, gegenstandPlaetze, KARTEN_DER_REGIONEN, ORTE, ortName, regionVon, STADT, steinZiele, wegOffen, zufallAus, type Punkt } from "@/lib/bestiarium/welt";
+import { ankunftAmStein, begehbar, gegenstandPlaetze, KARTEN_DER_REGIONEN, ORTE, ortName, regionVon, STADT, steinZiele, wegOffen, zufallAus, type Punkt, type RegionKarte } from "@/lib/bestiarium/welt";
 import { brauchtGeruecht, durchsuche, FEUER_GABE, fundort, PFEILE, rufe, sichtbareWesen, SCHRITT_MS, spuersinn, STANDARD_SAAT, stellen, BEWEGT_MAX, BEWEGT_RADIUS, STREIF_MS, streife, truhen as truhenAuf, WANDER_MS, weltFuer, wesenPlan, wittert, type Stelle } from "@/lib/bestiarium/weltbau";
 import { BIOTOP } from "@/lib/bestiarium/umland";
 import { gangIn, SCHWEREN, verlassen, verliesFuer, type Verlies } from "@/lib/bestiarium/verlies";
@@ -59,9 +59,9 @@ const NIEMAND: never[] = [];
 // Die 3D-Bühne lädt three.js erst, wenn jemand sie wählt
 const Welt3D = dynamic(() => import("./Welt3D"), { ssr: false });
 
-function BuchSchalter({ ansicht, onWahl, de }: { ansicht: "sammlung" | "deck"; onWahl(a: "sammlung" | "deck"): void; de: boolean }) {
+function BuchSchalter({ ansicht, onWahl, de, kompakt }: { ansicht: "sammlung" | "deck"; onWahl(a: "sammlung" | "deck"): void; de: boolean; kompakt?: boolean }) {
   return (
-    <div className="mb-3 inline-flex rounded-xl border border-line p-1 bg-surface" role="tablist">
+    <div className={`${kompakt ? "" : "mb-3 "}inline-flex rounded-xl border border-line p-1 bg-surface`} role="tablist">
       {([["sammlung", de ? "📖 Sammlung" : "📖 Collection"], ["deck", "🃏 Deck"]] as const).map(([a, l]) => (
         <button key={a} type="button" role="tab" aria-selected={ansicht === a} onClick={() => onWahl(a)}
           className={`px-3 py-1 rounded-lg text-sm ${ansicht === a ? "bg-accent text-accent-fg" : ""}`}>{l}</button>
@@ -83,6 +83,14 @@ type Gegner = { gegner: string; legende?: string; stufe: Stufe; wesen?: Karte; h
 /** Ein Duell: Das Deck des Gegners steht fest, sobald man ihn fordert; die eigene Aufstellung wählt man danach (solange sie fehlt) */
 type Kampf = Gegner & { gegnerDeck: string[]; deck?: string[]; /** Karten des Gegners, die er studiert hat (Hüter alle, Trainer und Arena-Meister einen Teil) */ gegnerStudiert?: string[] };
 const KEINE_KARTEN: string[] = [];
+/**
+ * Felder an Türen und Ausgängen, auf denen niemand stehen soll: die Tür selbst und das Feld davor (wo man ankommt, wenn man herauskommt).
+ * Steht dort jemand, wird die Spielfigur beim Ankommen verdrängt und kann auf die Tür geraten.
+ */
+const tuerFelder = (k: Pick<RegionKarte, "tueren" | "ausgaenge">): Punkt[] => [
+  ...(k.tueren ?? []).flatMap(t => [t.p, [t.p[0], t.p[1] + 1] as Punkt, [t.p[0], t.p[1] - 1] as Punkt]),
+  ...(k.ausgaenge ?? []).map(a => a.p),
+];
 const STELLEN_ICON: Record<string, string> = { verlies: "🕳️", feuer: "🔥", stein: "💧", klopfen: "🌳" };
 type Gespraech = { wer: string; zeilen: string[]; karte?: Karte; hueter?: boolean; laden?: Laden; /** Mimik: Das Duell beginnt gleich */ truhe?: string; /** Trainer, den man herausfordern kann */ trainer?: string };
 
@@ -342,8 +350,10 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     }
     if (!karte || ortId !== region) return hierW;
     // Ein Schritt je Takt: Wer nur die Spielfigur bewegt, ändert nichts an den Wesen (sonst gingen sie bei jedem Schritt der Spielerin weiter)
+    // (verglichen wird, wer wo steht, nicht das Feld selbst: `sicht` wird mit jedem Zeitschritt neu gebildet, auch ohne Änderung)
+    const sichtKey = hierW.map(w => `${w.karte.id}@${w.p.join()}`).join("|");
     const vor = schrittMerk.current;
-    if (vor && vor.takt === wTakt && vor.sicht === sicht && vor.ort === ortId && vor.gespraech === imGespraech && vor.leute === leute && vor.stellen === stellenHier) return vor.aus;
+    if (vor && vor.takt === wTakt && vor.sicht === sichtKey && vor.ort === ortId && vor.gespraech === imGespraech && vor.leute === leute && vor.stellen === stellenHier) return vor.aus;
     const bisher = letzte.current;
     // Nur wer im Gespräch oder Duell ist, steht still; alle anderen streifen weiter (auch nahe der Spielfigur) und räumen ihr das Feld
     // Es bewegen sich nur die nächsten paar im sichtbaren Ausschnitt; der Rest steht (das spart Arbeit und lässt die Welt ruhiger wirken)
@@ -352,10 +362,10 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       .sort((a, b) => a.d - b.d || a.id.localeCompare(b.id)).slice(0, BEWEGT_MAX).map(x => x.id));
     const still = (id: string) => id === imGespraech || !aktiv.has(id);
     // alle zusammen setzen: nie zwei Wesen aufeinander, auch nicht auf Leuten
-    const neu = streife(karte, hierW.map(w => ({ id: w.karte.id, p: bisher.get(w.karte.id) ?? w.p, heim: w.p, still: still(w.karte.id) })), wTakt, [...leute.map(n => n.p), ...leuteLetzte.current.values(), ...stellenHier.map(x => x.marke)], pos);
+    const neu = streife(karte, hierW.map(w => ({ id: w.karte.id, p: bisher.get(w.karte.id) ?? w.p, heim: w.p, still: still(w.karte.id) })), wTakt, [...leute.map(n => n.p), ...leuteLetzte.current.values(), ...stellenHier.map(x => x.marke), ...tuerFelder(karte)], pos);
     const aus = hierW.map(w => ({ ...w, p: neu.get(w.karte.id) ?? w.p }));
     letzte.current = new Map(aus.map(w => [w.karte.id, w.p] as [string, Punkt]));
-    schrittMerk.current = { takt: wTakt, sicht, ort: ortId, gespraech: imGespraech, leute, stellen: stellenHier, aus };
+    schrittMerk.current = { takt: wTakt, sicht: sichtKey, ort: ortId, gespraech: imGespraech, leute, stellen: stellenHier, aus };
     return aus;
   }, [sicht, ortId, region, karte, wTakt, leute, pos, imGespraech, stellenHier]);
   // Leute streifen draußen in kleinen Schritten um ihren Platz (wie die Wesen); in Häusern bleiben sie stehen. Sie halten Abstand zu
@@ -365,7 +375,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     if (!karte || karte.innen) return leute;
     const bisher = leuteLetzte.current;
     const eingefroren = !!(gespraech || handel || begegnung || kampf);
-    const gesperrt: Punkt[] = [...(karte.tueren ?? []).map(t => t.p), ...(karte.ausgaenge ?? []).map(a => a.p), karte.start, ...(karte.stein ? [karte.stein] : [])];
+    const gesperrt: Punkt[] = [...tuerFelder(karte), karte.start, ...(karte.stein ? [karte.stein] : [])];
     const belegt: Punkt[] = hier.map(w => w.p);
     // Ein Schritt je Takt (wie bei den Wesen): Wer nur die Spielfigur bewegt, lässt die Leute nicht weitergehen
     const vor = leuteMerk.current;
@@ -383,12 +393,18 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   }, [karte, leute, hier, wTakt, pos, gespraech, handel, begegnung, kampf]);
   // Haus verlassen: Zeit merken. Außerhalb eines Hauses gilt kein Bewohner-Stand mehr.
   const vorher = useRef(ortId);
+  /** Wurde die Karte gerade durch eine Tür gewechselt? Nach dem Neuladen steht man plötzlich im Haus: Das ist kein Betreten. */
+  const wechselDurchTuer = useRef(false);
   useEffect(() => {
     const alt = vorher.current;
     vorher.current = ortId;
+    const durchTuer = wechselDurchTuer.current;
+    wechselDurchTuer.current = false;
+    if (alt !== ortId) setMeldung(null);   // eine Meldung gehört zu der Karte, auf der sie entstand: Sie bleibt nicht auf der nächsten stehen
     if (ORTE[alt]?.innen && hausVon(alt) !== hausVon(ortId)) setStand(s => ({ ...s, haeuser: { ...s.haeuser, [hausVon(alt)]: Date.now() } }));
     if (!ORTE[ortId]?.innen) haus.current = null;
-    else if (haus.current?.kuehl && alt !== ortId && hausVon(alt) !== hausVon(ortId)) setMeldung(de ? "🏠 Die Bewohner sind gerade unterwegs. Komm später wieder." : "🏠 The residents are out right now. Come back later.");
+    // Nur beim Betreten von draußen (nicht auf Treppen oder beim Verlassen): Das Haus ist gerade leer, man darf trotzdem bleiben und gehen
+    else if (durchTuer && haus.current?.kuehl && alt !== ortId && !ORTE[alt]?.innen) setMeldung(de ? "🏠 Niemand zu Hause: Die Bewohner sind gerade unterwegs und kommen in ein paar Minuten zurück." : "🏠 Nobody home: the residents are out and will be back in a few minutes.");
   }, [ortId]); // eslint-disable-line react-hooks/exhaustive-deps
   // Weltkarte: Blöcke rund um die Figur aufdecken und gesehene Wesen merken (nicht die scheuen, die sich nur als Rascheln zeigen)
   useEffect(() => {
@@ -647,6 +663,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   };
   /** Wechselt die Karte: Innenraum, zurück nach draußen, Nachbarregion oder Teleportstein. */
   const geheNach = (ziel: string, an: Punkt) => {
+    wechselDurchTuer.current = true;   // ein echter Wechsel durch eine Tür (nicht das Laden des Spielstands beim Start)
     setStand(s => ({ ...s, ort: ziel, region: KARTEN_DER_REGIONEN[regionVon(ziel)] ? regionVon(ziel) : s.region, platz: { ort: ziel, p: an } }));
     setPos(an);
   };
@@ -907,8 +924,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         </div>
       ) : (
         <>
-        <BuchSchalter ansicht={buchAnsicht} onWahl={setBuchAnsicht} de={de} />
-        <Sammelbuch studiere={studiere} onStudiereBegonnen={() => setStudiere(null)} stand={stand} sprache={sprache} neu={neu} onBegleiter={id => setStand(s => begleiterWaehlen(s, id))}
+        <Sammelbuch vorn={<BuchSchalter ansicht={buchAnsicht} onWahl={setBuchAnsicht} de={de} kompakt />} studiere={studiere} onStudiereBegonnen={() => setStudiere(null)} stand={stand} sprache={sprache} neu={neu} onBegleiter={id => setStand(s => begleiterWaehlen(s, id))}
           onStudiert={id => { setStand(s => mitStufe(s, id, "studiert")); melden.geloest("studiert", true, `Studiert: ${t(KARTEN.find(k => k.id === id)?.name, "de")}`); }} />
         </>
       )}

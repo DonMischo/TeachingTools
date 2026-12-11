@@ -497,6 +497,7 @@ function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mi
           <div className="card p-5 text-center flex flex-col gap-3 items-center">
             <p className="text-3xl">{d.ende === "sieg0" ? "🏆" : d.ende === "remis" ? "🤝" : "💨"}</p>
             <p className="text-xl font-black">{d.ende === "sieg0" ? tx(L.gewonnen, sprache) : d.ende === "remis" ? tx(L.remis, sprache) : tx(L.verloren, sprache)}</p>
+            {d.schnell && <p className="text-sm font-bold" style={{ color: "#f59e0b" }}>⚡ {sprache === "de" ? "Schneller Sieg: alle drei Orte in der ersten Runde!" : "Quick win: all three places in the first round!"}</p>}
             <p className="text-sm text-muted">{tx(L.du, sprache)} {meinePunkte} : {gegnerPunkte} {gegnerName}</p>
             <button className="btn-primary" autoFocus onClick={() => onEnde(d.ende!)}>{tx(L.weiter, sprache)}</button>
           </div>

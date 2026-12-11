@@ -8,6 +8,7 @@
  * Computers allein reicht nicht, der Spieler muss zweimal passen. Wer nicht legen kann, passt von selbst.
  * Runde: an jedem Ort gewinnt die höhere Summe, wer mehr Orte hält, gewinnt; sonst entscheidet die Gesamtsumme,
  * sonst bekommen beide einen Punkt. Duell: wer zuerst 2 Punkte hat; beide zugleich = unentschieden.
+ * Schneller Sieg: Wer in der ersten Runde alle drei Orte gewinnt, hat das Duell sofort gewonnen.
  * Vor Runde 2 und 3 zieht jede Seite nach, bis sie wieder 8 Karten auf der Hand hat (mindestens 2, solange der Stapel reicht):
  * Wer in Runde 1 sechs Karten gespielt hat, bekommt die restlichen vier. Die Verliererseite beginnt.
  *
@@ -119,6 +120,8 @@ export interface Duell {
   /** das Brett am Ende der letzten Runde, zum Ansehen, bevor es weitergeht */
   letzte?: Rundenbild;
   ende?: "sieg0" | "sieg1" | "remis";
+  /** Schneller Sieg: Eine Seite hat in der ersten Runde alle drei Orte gewonnen, das Duell ist sofort entschieden */
+  schnell?: boolean;
   /** kurze Meldungen fürs Protokoll (neueste zuletzt) */
   log: Ereignis[];
 }
@@ -404,6 +407,12 @@ function rundeEnde(d: Duell): Duell {
   }
   for (const sn of [0, 1] as SeiteNr[]) if (zurueck[sn]) d.seiten[sn].hand.push(zurueck[sn]!);
 
+  // Schneller Sieg: alle drei Orte in der ersten Runde gewonnen entscheidet das ganze Duell
+  if (d.runde === 1 && sieger !== -1 && orte.every(o => o === sieger)) {
+    d.ende = sieger === 0 ? "sieg0" : "sieg1";
+    d.schnell = true;
+    return d;
+  }
   const [p0, p1] = [d.seiten[0].punkte, d.seiten[1].punkte];
   if (p0 >= 2 || p1 >= 2 || d.runde >= 3) {
     d.ende = p0 > p1 ? "sieg0" : p1 > p0 ? "sieg1" : "remis";

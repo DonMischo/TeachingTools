@@ -254,8 +254,12 @@ export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, st
       // steht die Figur auf einem versperrten Feld, rückt sie auf das nächste freie
       if (!frei(Math.floor(L.x), Math.floor(L.y))) {
         const fx = Math.floor(L.x), fy = Math.floor(L.y);
+        // Türen, Ausgänge und Treppen sind keine Ausweichfelder: Wer vor einer Tür steht und verdrängt wird (zum Beispiel weil jemand
+        // auf seinem Feld steht), soll nicht auf die Tür geschoben werden und das Haus gleich wieder betreten.
+        const tueren = new Set<string>();
+        for (const o of a.objekte) if (o.durchgang) tueren.add(`${o.p[0]},${o.p[1]}`);
         aussen: for (let r = 1; r < 6; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
-          if (Math.max(Math.abs(dx), Math.abs(dy)) === r && frei(fx + dx, fy + dy)) { L.x = fx + dx + 0.5; L.y = fy + dy + 0.5; break aussen; }
+          if (Math.max(Math.abs(dx), Math.abs(dy)) === r && frei(fx + dx, fy + dy) && !tueren.has(`${fx + dx},${fy + dy}`)) { L.x = fx + dx + 0.5; L.y = fy + dy + 0.5; break aussen; }
         }
       }
       L.bewegt = bewegt;

@@ -3,7 +3,7 @@
  * Deck zusammenstellen: zwölf eigene Karten bis zum Kartenlimit; wie viele Sterne es haben darf, wächst mit dem Fortschritt.
  * Das Deck ist der Vorschlag für jedes Duell: Vor dem Duell wählt man daraus (oder aus der ganzen Sammlung) die Aufstellung.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { karteMit, KLASSEN, t, texteLaden, type Karte, type Sprache, type WesenText } from "@/lib/bestiarium/daten";
 import { DECK_KARTEN } from "@/lib/bestiarium/duell";
 import { aktuellesDeck, besteDeck, eigeneKarten, eigenesDeckGueltig, kartenFuer } from "@/lib/bestiarium/deck";
@@ -55,14 +55,30 @@ export default function DeckWahl({ stand, sprache, setDeck }: { stand: Stand; sp
     ? `Stufe: Je ${GEBIETE_JE_STUFE} Gebiete gehören zu einer Stufe. Besiege den Hüter des dritten Gebiets, um aufzusteigen${auf.naechste ? ` (noch ${auf.fehlt} Hüter bis ${t(auf.naechste.name, sprache)})` : ""}. Dann darfst du mehr Karten an jeden Ort legen.`
     : `Level: every ${GEBIETE_JE_STUFE} regions make a level. Beat the keeper of the third region to level up${auf.naechste ? ` (${auf.fehlt} keeper${auf.fehlt === 1 ? "" : "s"} to ${t(auf.naechste.name, sprache)})` : ""}. Then you may place more cards at each place.`;
   const tipp = "cursor-help underline decoration-dotted decoration-muted underline-offset-2";
+  // Fortschritt bis zur nächsten Karte (Trainer der Stufe, Staffel SCHRITTE) und bis zum nächsten Stern (studiert / Siege über starke Wesen)
+  const vorige = [0, ...SCHRITTE].filter(n => n <= fort.leute).pop() ?? 0;
+  const kartenBalken: Fortschritt = fort.naechste
+    ? { wert: fort.leute - vorige, max: fort.naechste - vorige, rechts: `${fort.leute}/${fort.naechste}`, titel: de ? "Nächste Karte: Trainer besiegt" : "Next card: trainers beaten", farbe: "#2563eb" }
+    : { wert: 1, max: 1, rechts: de ? "Band voll" : "band full", titel: de ? "Nächste Karte" : "Next card", farbe: "#16a34a" };
+  const sternBalken: Fortschritt[] = verdient.teile.map(tl => ({
+    wert: tl.hat % tl.je, max: tl.je, rechts: `${tl.hat % tl.je}/${tl.je}`, farbe: "#f59e0b",
+    titel: tl.art === "studiert" ? (de ? "Stern: Karten studiert" : "Star: cards studied") : (de ? "Stern: Siege über starke Wesen" : "Star: wins over strong creatures"),
+  }));
+  const naechsterStern = sternBalken.reduce((a, b) => (b.wert / b.max > a.wert / a.max ? b : a), sternBalken[0]);
+  const dreiProKarte = sterne >= Math.min(deck.length, karten_n) * 3;
 
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-3">
         <p className="text-sm">
-          🎖️ <b className={tipp} title={stufeTipp}>{t(stufe.name, sprache)}</b> ({de ? "Stufe" : "level"} {stufe.nr}) · <span className={tipp} title={kartenTipp}>🃏 <b className={deck.length >= DECK_KARTEN && deck.length <= karten_n ? "text-ok" : "text-bad"}>{deck.length}</b>/{karten_n} {de ? "Karten" : "cards"}</span>{karten_n > DECK_KARTEN && <span className="text-muted"> ({de ? `mindestens ${DECK_KARTEN}` : `at least ${DECK_KARTEN}`})</span>} ·
-          {" "}<span className={tipp} title={sterneTipp}>★ <b className={sterne > max ? "text-bad" : ""}>{sterne}</b>/{max} {de ? "Sterne" : "stars"}</span>
+          🎖️ <TippFeld tipp={<p>{stufeTipp}</p>}><b className={tipp}>{t(stufe.name, sprache)}</b></TippFeld> ({de ? "Stufe" : "level"} {stufe.nr}) · <TippFeld tipp={<><p>{kartenTipp}</p><Balken {...kartenBalken} /></>}><span className={tipp}>🃏 <b className={deck.length >= DECK_KARTEN && deck.length <= karten_n ? "text-ok" : "text-bad"}>{deck.length}</b>/{karten_n} {de ? "Karten" : "cards"}</span></TippFeld>{karten_n > DECK_KARTEN && <span className="text-muted"> ({de ? `mindestens ${DECK_KARTEN}` : `at least ${DECK_KARTEN}`})</span>} ·
+          {" "}<TippFeld tipp={<><p>{sterneTipp}</p>{sternBalken.map(b => <Balken key={b.titel} {...b} />)}</>}><span className={tipp}>★ <b className={sterne > max ? "text-bad" : ""}>{sterne}</b>/{max} {de ? "Sterne" : "stars"}</span></TippFeld>
         </p>
+        {/* zwei Balken: bis zur nächsten Karte und bis zum nächsten Stern */}
+        <div className="flex gap-3" aria-label={de ? "Fortschritt" : "Progress"}>
+          <Balken {...kartenBalken} kurz titel={de ? "🃏 nächste Karte" : "🃏 next card"} />
+          <Balken {...naechsterStern} kurz titel={dreiProKarte ? (de ? "★ Höchstwert" : "★ maximum") : de ? "★ nächster Stern" : "★ next star"} />
+        </div>
         <button className="btn-secondary" onClick={() => setDeck(besteDeck(eigen, undefined, sterneMax(stand, karten_n), karten_n))}>✨ {de ? "Automatisch" : "Automatic"}</button>
         {!gueltig && (
           <span className="text-sm text-bad">
@@ -146,5 +162,28 @@ export default function DeckWahl({ stand, sprache, setDeck }: { stand: Stand; sp
       )}
       {karten.length === 0 && <p className="text-sm text-muted">{de ? "Keine Karte passt zu diesem Filter." : "No card matches this filter."}</p>}
     </div>
+  );
+}
+
+interface Fortschritt { wert: number; max: number; rechts: string; titel: string; farbe: string }
+/** Fortschrittsbalken mit Beschriftung links und Stand rechts; kurz: schmale Ausführung für die Kopfzeile */
+function Balken({ wert, max, rechts, titel, farbe, kurz }: Fortschritt & { kurz?: boolean }) {
+  const p = max > 0 ? Math.max(0, Math.min(1, wert / max)) : 1;
+  return (
+    <div className={kurz ? "w-32 text-[11px] leading-tight" : "mt-2"}>
+      <div className="mb-0.5 flex items-baseline justify-between gap-2"><span className="truncate text-muted">{titel}</span><b className="tabular-nums">{rechts}</b></div>
+      <div className="h-2 overflow-hidden rounded-full bg-surface-hover" role="progressbar" aria-valuemin={0} aria-valuemax={max} aria-valuenow={wert} aria-label={titel}>
+        <div className="h-full rounded-full transition-[width]" style={{ width: `${p * 100}%`, background: farbe }} />
+      </div>
+    </div>
+  );
+}
+/** Erklärung beim Daraufzeigen (oder Fokussieren): eine Karte unter dem Text statt des schmalen Browser-Tooltips */
+function TippFeld({ tipp, children }: { tipp: ReactNode; children: ReactNode }) {
+  return (
+    <span className="group relative inline-block" tabIndex={0}>
+      {children}
+      <span role="tooltip" className="pointer-events-none absolute left-0 top-full z-30 mt-1 hidden w-72 rounded-xl border border-line bg-surface p-3 text-xs font-normal leading-snug text-fg shadow-xl group-hover:block group-focus-within:block">{tipp}</span>
+    </span>
   );
 }

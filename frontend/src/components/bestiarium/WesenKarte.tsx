@@ -65,8 +65,8 @@ export const KARTEN_CSS = `
 @keyframes be-nexus-dreh{to{transform:rotate(360deg)}}
 @keyframes be-nexus-gegen{to{transform:rotate(-360deg)}}
 @keyframes be-nexus-puls{0%,100%{opacity:.8;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
-@keyframes be-nexus-funke{0%{transform:translate(0,14px) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(var(--dx),-30px) scale(.1);opacity:0}}
-.be-nexus{position:relative;display:block;width:46px;height:62px;margin-bottom:14px;pointer-events:none;
+@keyframes be-nexus-funke{0%{transform:translate(0,6px) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(var(--dx),-14px) scale(.1);opacity:0}}
+.be-nexus{position:relative;display:block;width:50px;height:20px;margin-bottom:2px;pointer-events:none;
   filter:drop-shadow(0 0 5px rgba(104,192,255,.6));animation:be-nexus-puls 3.2s ease-in-out infinite}
 .be-nexus>i{position:absolute;inset:0;border-radius:50%;-webkit-mask-image:radial-gradient(ellipse at center,transparent 10%,#000 26%,#000 68%,transparent 80%);mask-image:radial-gradient(ellipse at center,transparent 10%,#000 26%,#000 68%,transparent 80%)}
 .be-nexus>i:nth-child(1){background:conic-gradient(from 0deg,transparent 0,#68c0ff 14%,#e8f8ff 22%,transparent 36%,#8a6cff 56%,transparent 72%,#68c0ff 90%,transparent 100%);animation:be-nexus-dreh 3.6s linear infinite}
@@ -176,17 +176,21 @@ export function WesenKarte({ karte, stufe, sprache, hintergrund, spur, neu, gros
           {offen ? (
             <>
               <div className="px-2 mt-1 grid gap-0.5" style={{ fontSize: gross ? 12 : 9.5 }}>
-                {WERTE.map(w => (
-                  <div key={w.key} className="flex items-center gap-1" title={t(w.name, sprache)}>
-                    <span aria-hidden className="w-4 text-center">{w.icon}</span>
-                    <span className="flex-1 h-1.5 rounded-full bg-surface-hover overflow-hidden">
-                      <span className="block h-full rounded-full" style={{ width: `${(karte.werte[w.key] / 9) * 100}%`, background: k.farbe }} />
-                    </span>
-                    <span className="text-right tabular-nums font-semibold" style={{ minWidth: gold && besterWert(karte) === w.key ? "2.2em" : "0.8em" }}>
-                      {karte.werte[w.key]}{gold && besterWert(karte) === w.key && <span style={{ color: "#d97706" }} title={sprache === "de" ? "Studiert: +1 im Duell" : "Studied: +1 in duels"}>+1</span>}
-                    </span>
-                  </div>
-                ))}
+                {WERTE.map(w => {
+                  // Studiert: +1 auf den besten Wert. Die Zahl zeigt die Summe (in Gold), der Balken ein goldenes Stück dahinter.
+                  // Alle Zeilen reservieren dieselbe Breite für die Zahl (zwei Stellen, auch bei 10 oder 11), damit die Balken gleich lang bleiben.
+                  const wert = karte.werte[w.key], bonus = gold && besterWert(karte) === w.key ? 1 : 0;
+                  return (
+                    <div key={w.key} className="flex items-center gap-1" title={bonus ? `${t(w.name, sprache)}: ${wert} + 1 (${sprache === "de" ? "studiert: +1 im Duell" : "studied: +1 in duels"})` : t(w.name, sprache)}>
+                      <span aria-hidden className="w-4 shrink-0 text-center">{w.icon}</span>
+                      <span className="flex h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-surface-hover">
+                        <span className="block h-full" style={{ width: `${Math.min(100, (wert / 10) * 100)}%`, background: k.farbe }} />
+                        {bonus > 0 && <span className="block h-full" style={{ width: `${(bonus / 10) * 100}%`, background: "#f59e0b" }} />}
+                      </span>
+                      <span className="w-[1.5em] shrink-0 text-right tabular-nums font-semibold" style={bonus ? { color: "#d97706" } : undefined}>{wert + bonus}</span>
+                    </div>
+                  );
+                })}
               </div>
               {hintergrund && <p className={`px-2 mt-1.5 text-muted leading-snug shrink-0 ${gross ? "text-xs" : "text-[9.5px] line-clamp-3"}`} title={gross ? undefined : t(hintergrund, sprache)}>{t(hintergrund, sprache)}</p>}
               <div className={`mt-auto px-2 pb-1.5 pt-1.5 text-muted leading-tight ${gross ? "text-[10px]" : "text-[9px] line-clamp-4"}`} title={t(k.regel, sprache)}>

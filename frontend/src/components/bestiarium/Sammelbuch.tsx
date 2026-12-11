@@ -1,6 +1,7 @@
 "use client";
 /** Das Sammelbuch: alle Karten einer Region, Wiki-Seite der getroffenen, Studieren für den goldenen Rahmen. */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { BuchIcon } from "./BuchIcon";
 import { KARTEN, REGIONEN, SPIELBARE_REGIONEN, t, texteLaden, type Karte, type Sprache, type WesenText } from "@/lib/bestiarium/daten";
 import { begleiterRadius, zaehlen, type Stand } from "@/lib/bestiarium/stand";
 import { WesenKarte } from "./WesenKarte";
@@ -19,7 +20,9 @@ const ABSCHNITTE: { key: "origin_and_history" | "stories_and_traits" | "today"; 
 const ALLE = "alle";
 type Filter = "alle" | "gesammelt" | "studiert" | "ungelernt" | "geruechte" | "offen";
 
-export default function Sammelbuch({ stand, sprache, onStudiert, neu, onBegleiter, studiere, onStudiereBegonnen }: {
+export default function Sammelbuch({ stand, sprache, onStudiert, neu, onBegleiter, studiere, onStudiereBegonnen, vorn }: {
+  /** steht am Anfang der Werkzeugleiste (der Schalter Sammlung/Deck) */
+  vorn?: ReactNode;
   stand: Stand; sprache: Sprache; onStudiert(id: string): void; neu?: string | null;
   /** Karte, die sofort zum Studieren geöffnet werden soll (Knopf in der Feier einer neuen Karte) */
   studiere?: string | null; onStudiereBegonnen?(): void;
@@ -70,31 +73,30 @@ export default function Sammelbuch({ stand, sprache, onStudiert, neu, onBegleite
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap gap-1.5">
-        <button type="button" className={`chip ${region === ALLE ? "chip-on" : ""}`} onClick={() => setRegion(ALLE)}>🌍 {sprache === "de" ? "Alle" : "All"}</button>
-        {Object.entries(REGIONEN).map(([rk, r]) => {
-          const spielbar = (SPIELBARE_REGIONEN as readonly string[]).includes(rk);
-          return (
-            <button key={rk} type="button" className={`chip ${region === rk ? "chip-on" : ""}`} onClick={() => setRegion(rk)}
-              title={spielbar ? undefined : de ? "Diese Region kommt noch" : "This region is coming"}>
-              {spielbar ? "" : "🔒 "}{t(r.name, sprache)}
-            </button>
-          );
-        })}
-      </div>
-      <div className="flex flex-wrap items-center gap-3">
-        <p className="text-sm">
-          <b>{z.getroffen}</b>/{z.gesamt} {de ? "gesammelt" : "collected"} · <b>{z.studiert}</b> {de ? "studiert" : "studied"} · <b>{z.geruecht}</b> {de ? "Gerüchte" : "rumours"}
-        </p>
-        <div className="inline-flex rounded-xl border border-line p-1 bg-surface text-sm">
+      {/* Eine Zeile: Schalter, Region, Status, Sortierung und Filter als Auswahllisten, dahinter die Zählung */}
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        {vorn}
+        <select className="rounded-lg border border-line bg-surface px-2 py-1" aria-label={de ? "Region" : "Region"} title={de ? "Region" : "Region"} value={region} onChange={e => setRegion(e.target.value)}>
+          <option value={ALLE}>🌍 {de ? "Alle Regionen" : "All regions"}</option>
+          {Object.entries(REGIONEN).map(([rk, r]) => {
+            const spielbar = (SPIELBARE_REGIONEN as readonly string[]).includes(rk);
+            return <option key={rk} value={rk}>{spielbar ? "" : "🔒 "}{t(r.name, sprache)}</option>;
+          })}
+        </select>
+        <select className="rounded-lg border border-line bg-surface px-2 py-1" aria-label={de ? "Zeige" : "Show"} title={de ? "Zeige" : "Show"} value={filter} onChange={e => setFilter(e.target.value as Filter)}>
           {(["alle", "gesammelt", "studiert", "ungelernt", "geruechte", "offen"] as Filter[]).map(f => (
-            <button key={f} type="button" onClick={() => setFilter(f)} className={`px-2.5 py-1 rounded-lg ${filter === f ? "bg-accent text-accent-fg" : ""}`}>
-              {de ? { alle: "Alle", gesammelt: "Gesammelt", studiert: "⭐ Studiert", ungelernt: "📚 Nicht studiert", geruechte: "Gerüchte", offen: "Unbekannt" }[f] : { alle: "All", gesammelt: "Collected", studiert: "⭐ Studied", ungelernt: "📚 Not studied", geruechte: "Rumours", offen: "Unknown" }[f]}
-            </button>
+            <option key={f} value={f}>{de ? { alle: "Alle Karten", gesammelt: "Gesammelt", studiert: "⭐ Studiert", ungelernt: "📚 Nicht studiert", geruechte: "Gerüchte", offen: "Unbekannt" }[f] : { alle: "All cards", gesammelt: "Collected", studiert: "⭐ Studied", ungelernt: "📚 Not studied", geruechte: "Rumours", offen: "Unknown" }[f]}</option>
           ))}
-        </div>
+        </select>
+        <Ordner ordnung={ordnung} setOrdnung={setOrdnung} sprache={sprache} mitDeck kompakt />
+        <span className="ml-auto inline-flex items-center gap-2 whitespace-nowrap text-muted" title={de ? "gesammelt · studiert · Gerüchte" : "collected · studied · rumours"}>
+          <span className="inline-flex items-center gap-1"><BuchIcon stufe="getroffen" groesse={16} /><b className="text-fg">{z.getroffen}</b>/{z.gesamt}</span>
+          <span aria-hidden className="size-1.5 rounded-full bg-muted" />
+          <span className="inline-flex items-center gap-1">⭐ <b className="text-fg">{z.studiert}</b></span>
+          <span aria-hidden className="size-1.5 rounded-full bg-muted" />
+          <span className="inline-flex items-center gap-1">❔ <b className="text-fg">{z.geruecht}</b></span>
+        </span>
       </div>
-      <Ordner ordnung={ordnung} setOrdnung={setOrdnung} sprache={sprache} mitDeck />
       <div className="grid gap-3 justify-items-center" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(196px, 1fr))" }}>
         {karten.map(k => (
           <WesenKarte key={k.id} karte={k} stufe={stand.karten[k.id]} sprache={sprache} spur={texte[k.id]?.spur} hintergrund={texte[k.id]?.hintergrund} neu={neu === k.id} kopien={stand.kopien?.[k.id]} hinweis={stand.karten[k.id] === "geruecht" && kannDuell(k) ? fokusText(wesenFokus(k), sprache) : undefined}

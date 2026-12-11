@@ -15,6 +15,8 @@ type Sprite = { x: number; y: number; w: number; h: number; fx: number; fy: numb
 const KACHELN = (ATLAS as unknown as { kacheln: Record<string, [number, number][]> }).kacheln ?? {};
 const SPRITES = (ATLAS as unknown as { sprites: Record<string, Sprite[]> }).sprites ?? {};
 const P = 16;
+/** So breit (in Pixeln) läuft der Boden des Kerns an seinen Rändern in das Umland aus */
+const FEDER = 20;
 
 type RGB = [number, number, number];
 /** Klassen des Bodens */
@@ -150,13 +152,24 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
     const glatt = t * t * (3 - 2 * t);
     return Math.max(0, Math.min(1, glatt + (rausch(fx * P, fy * P, 56, S + 150) - 0.5) * 0.5 * Math.sin(glatt * Math.PI)));
   };
+  // Dichter Wald (Feld mit Wald unten, links und rechts): dunkler Boden, damit keine helle Wiese zwischen den Stämmen leuchtet
+  const dichteFeld = new Float32Array(k.breite * k.hoehe);
+  for (let fy = 0; fy < k.hoehe; fy++) for (let fx = 0; fx < k.breite; fx++) {
+    const z = k.raster[fy][fx];
+    if ((z === "T" || z === "D") && "TD".includes(k.raster[fy + 1]?.[fx] ?? "T") && "TD".includes(k.raster[fy]?.[fx + 1] ?? "T") && "TD".includes(k.raster[fy]?.[fx - 1] ?? "T")) dichteFeld[fy * k.breite + fx] = 1;
+  }
+  const dichteBei = (px: number, py: number): number => {
+    const gx = px / P - 0.5, gy = py / P - 0.5, x0 = Math.floor(gx), y0 = Math.floor(gy), tx = gx - x0, ty = gy - y0;
+    const f = (a: number, b: number) => (a < 0 || b < 0 || a >= k.breite || b >= k.hoehe ? 1 : dichteFeld[b * k.breite + a]);
+    return (f(x0, y0) * (1 - tx) + f(x0 + 1, y0) * tx) * (1 - ty) + (f(x0, y0 + 1) * (1 - tx) + f(x0 + 1, y0 + 1) * tx) * ty;
+  };
   const bild = u.createImageData(B, H);
   const D = bild.data;
   const kernX0 = kx * P, kernY0 = ky * P, kernX1 = (kx + kb) * P, kernY1 = (ky + kh) * P;
   for (let y = 0; y < H; y++) for (let x = 0; x < B; x++) {
     const i = (y * B + x) * 4;
     D[i + 3] = 255;
-    if (x >= kernX0 + 8 && x < kernX1 - 8 && y >= kernY0 + 8 && y < kernY1 - 8) continue;   // unter dem Kernbild
+    if (x >= kernX0 + FEDER + 8 && x < kernX1 - FEDER - 8 && y >= kernY0 + FEDER + 8 && y < kernY1 - FEDER - 8) continue;   // unter dem Kernbild
     const c = C[y * B + x];
     const zx = x >> 4, zy = y >> 4;
     const da = dunkelAnteil(x / P, y / P);
@@ -195,15 +208,31 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
       if (nahe(C, B, H, x, y, 2, q => q === HOEHLE) <= 2) setze([26, 18, 30]);
     }
     // dichter Wald: dunkler Boden, damit keine helle Wiese zwischen den Stämmen leuchtet
-    const z = k.raster[zy][zx];
-    if ((z === "T" || z === "D") && c === GRAS && "TD".includes(k.raster[zy + 1]?.[zx] ?? "T") && "TD".includes(k.raster[zy]?.[zx + 1] ?? "T") && "TD".includes(k.raster[zy]?.[zx - 1] ?? "T")) { r *= 0.62; g *= 0.8; b *= 0.66; }
+    // (weich: Die Dichte je Feld wird zwischen den Feldmitten gemischt, es entsteht kein Rechteck mit scharfer Kante)
+    if (c === GRAS) {
+      const d = dichteBei(x, y);
+      if (d > 0.01) { r *= 1 - 0.38 * d; g *= 1 - 0.2 * d; b *= 1 - 0.34 * d; }
+    }
     if (da > 0 && c !== WASSER) { const f = 1 - 0.2 * da; r *= f; g *= f; b *= f; }
     if (nacht) { r *= nacht[0]; g *= nacht[1]; b *= nacht[2]; }
     D[i] = r; D[i + 1] = g; D[i + 2] = b;
   }
   u.putImageData(bild, 0, 0);
   // der fertige Kern (32 Pixel je Feld) in halber Größe darüber
-  u.drawImage(kern, kernX0, kernY0, kb * P, kh * P);
+  // Der Boden des Kerns läuft an seinen Rändern weich in den Boden des Umlands aus (statt an einer geraden Kante zu enden): Wiesen- und
+  // Waldtöne gehen ineinander über, kein Rechteck mehr unter den Bäumen. Bäume, Häuser und die obere Schicht bleiben unverändert.
+  {
+    const [weich, wx] = leinwand(kb * P, kh * P);
+    wx.drawImage(kern, 0, 0, kb * P, kh * P);
+    wx.globalCompositeOperation = "destination-in";
+    const rampe = (x0: number, y0: number, x1: number, y1: number) => {
+      const g = wx.createLinearGradient(x0, y0, x1, y1);
+      g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,1)");
+      wx.fillStyle = g; wx.fillRect(0, 0, weich.width, weich.height);
+    };
+    rampe(0, 0, FEDER, 0); rampe(weich.width, 0, weich.width - FEDER, 0); rampe(0, 0, 0, FEDER); rampe(0, weich.height, 0, weich.height - FEDER);
+    u.drawImage(weich, kernX0, kernY0);
+  }
   o.drawImage(kernOben, kernX0, kernY0, kb * P, kh * P);
   // Kronen, die über den Rand des Kerns ragen (Randstreifen des Malers, 160 px bei 32 px je Feld), legen sich über die Naht
   if (kernRand) { const m = (kernRand.width / 2 - kb * P) / 2; o.drawImage(kernRand, kernX0 - m, kernY0 - m, kernRand.width / 2, kernRand.height / 2); }
@@ -355,7 +384,7 @@ export function maleBoden3D(k: RegionKarte, region: string, saat: string): { bod
 // 1. Im Speicher: Wer ein Gebiet noch einmal betritt (Tür, Reise, Neuzeichnen), bekommt sofort dieselben Leinwände.
 // 2. Im Browser (IndexedDB): Auch nach dem Neuladen wird das Gebiet nur noch entpackt statt neu gemalt. Die Version im Schlüssel
 //    sorgt dafür, dass ein geänderter Maler keine alten Bilder liefert; sie ist bei jeder Änderung an maleKacheln() zu erhöhen.
-const MAL_VERSION = 3;
+const MAL_VERSION = 4;
 const IM_SPEICHER = new Map<string, Promise<{ unten: HTMLCanvasElement; oben: HTMLCanvasElement }>>();
 const SPEICHER_MAX = 4;
 const DB = "bestiarium-kacheln";

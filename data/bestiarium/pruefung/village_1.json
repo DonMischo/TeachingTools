@@ -309,7 +309,7 @@
       "de": {
         "summary": "Der Krsnik oder Kresnik ist ein guter Held aus dem slowenischen und kroatischen Volksglauben. Er kämpft gegen den bösen Kudlak.",
         "origin_and_history": "Der Krsnik kommt aus dem Volksglauben der Slowenen und Kroaten. Unklar ist, was davon aus der slawischen Mythologie stammt und was aus einer eigenen Tradition von Heilern und Geisterkämpfern. Ähnliche Gestalten gibt es rund um die nördliche Adria, zum Beispiel die Benandanti in Friaul. Der Name könnte von »krst« (Kreuz) kommen, sicher ist das nicht.",
-        "stories_and_traits": "Sein Geist verlässt nachts den Körper und kämpft gegen das Böse. Er erscheint als weißes Tier und kämpft gegen den Kudlak, der schwarz ist. Von Feen soll er Zauberkunst gelernt haben und kann Menschen und Vieh heilen. Er gilt als Freund der Armen und soll für gute Ernten, Gesundheit und Glück sorgen.",
+        "stories_and_traits": "Sein Geist verlässt nachts den Körper und kämpft gegen das Böse. Er erscheint als weißes Tier und kämpft gegen den Kudlak, der schwarz ist. Von Vilen (Feen) soll er Zauberkunst gelernt haben und kann Menschen und Vieh heilen. Er gilt als Freund der Armen und soll für gute Ernten, Gesundheit und Glück sorgen.",
         "today": "Der Krsnik lebt in Sagen und Büchern weiter. Der Name Kresnik taucht auch in Slowenien auf, dort heißt zum Beispiel ein Literaturpreis so.",
         "think_about_it": "Der Krsnik kämpft für andere, ohne dass sie es sehen. Wer hilft in deinem Alltag, ohne dass man es merkt?"
       },
@@ -355,7 +355,7 @@
         },
         "antworten": {
           "de": [
-            "Von Feen (Vilen)",
+            "Von Feen",
             "Von Zwergen",
             "Von Mönchen"
           ],

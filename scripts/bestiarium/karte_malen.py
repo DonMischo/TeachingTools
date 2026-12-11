@@ -571,7 +571,9 @@ class Maler:
         nah_wasser = lambda x, y: any(self.z(x + dx, y + dy, ".") in "~l" for dx in range(-2, 3) for dy in range(-2, 3))
         # dunkler Waldboden unter dichtem Wald, damit keine Wiese durchscheint
         dicht = lambda x, y: R[y][x] in "TD" and sum(self.z(x + dx, y + dy) in "TD" for dx in (-1, 0, 1) for dy in (-1, 0, 1)) >= 6
+        # weich: Die Maske wird verwischt, damit der dunklere Waldboden nicht mit einer geraden Kante an der Wiese endet
         wald = self.weich(self.feldmaske(dicht), rund=9, wackel=0.2) & ~self.wasser
+        wald = np.asarray(Image.fromarray((wald * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(S * 0.7)), dtype="float32") / 255 * (~self.wasser)
         self.bild = bild = self.lege(bild, self.toene(bild, (0.62, 0.80, 0.66)), wald)
         self.d = ImageDraw.Draw(bild)
         for y in range(self.H):
@@ -897,7 +899,21 @@ def male_innen(kennung, karte):
         d.rectangle((tx * S + 8, ty * S + 8, tx * S + S - 9, ty * S + S - 1), fill=(214, 96, 70))
     licht = Image.new("RGBA", (m.PW, m.PH), (0, 0, 0, 0))
     dl = ImageDraw.Draw(licht)
+    # Wandschmuck steht nie vor einer Treppe: Fenster, Bilder und Fackeln rücken zur Seite (oder entfallen), wo ein Treppenaufgang liegt
+    treppen_x = [tuer["p"][0] for tuer in karte["tueren"] if "treppe" in tuer]
+    deko = []
     for art, x in I["wand_deko"]:
+        breite_deko = 2 if art in ("fenster", "bild") else 1
+        stoert = lambda xx: any(xx <= tx < xx + breite_deko + (1 if art == "fenster" else 0) or tx == xx - 1 for tx in treppen_x)
+        if art in ("buntglas", "rosette") or not stoert(x):
+            deko.append((art, x))
+            continue
+        for versatz in (2, -2, 3, -3, 4, -4):
+            nx = x + versatz
+            if ox <= nx <= ox + b - breite_deko - 1 and not stoert(nx) and all(abs(nx - ox2) >= 2 for _, ox2 in deko):
+                deko.append((art, nx))
+                break
+    for art, x in deko:
         px, py = x * S, (oy - 2) * S + 12
         if art in ("buntglas", "rosette"):
             klein = Image.new("RGBA", (24, 26), (0, 0, 0, 0))
@@ -951,6 +967,31 @@ def male_innen(kennung, karte):
             dp.polygon([(2, 30), (30, 30), (26, 14), (6, 14)], fill=(150, 104, 66), outline=(58, 40, 32))
             st.alpha_composite(m.ausschnitt(13 * T, 9 * T, T, T, "innen"), (0, 2))
             m.stuecke.append((fy, st, (o["x"] * S, fy - 2 * S)))
+            continue
+        if o["art"] == "muehlstein":
+            # Das Tileset-Bild an dieser Stelle ist ein Grabstein: stattdessen ein Mahlwerk, von schräg oben gesehen: Holzkasten,
+            # darauf der runde Läuferstein mit Rillen, Mittelloch und Trichter, ringsum etwas Mehl
+            st = Image.new("RGBA", (2 * S, 2 * S), (0, 0, 0, 0))
+            dp = ImageDraw.Draw(st)
+            dp.rectangle((4, 30, 2 * S - 5, 2 * S - 2), fill=(120, 82, 52), outline=(58, 40, 32))       # Kasten
+            dp.rectangle((4, 30, 2 * S - 5, 36), fill=(150, 104, 66))
+            for x in range(10, 2 * S - 6, 12):
+                dp.line((x, 37, x, 2 * S - 3), fill=(96, 64, 42))
+            dp.ellipse((6, 16, 2 * S - 7, 52), fill=(86, 88, 98), outline=(40, 40, 50))                  # Bodenstein (Rand)
+            dp.ellipse((8, 14, 2 * S - 9, 46), fill=(150, 152, 164), outline=(58, 58, 70))               # Läufer
+            dp.ellipse((12, 18, 2 * S - 13, 42), fill=(176, 178, 190))
+            for k in range(8):                                                                             # Rillen
+                import math as _m
+                a = _m.radians(k * 45 + 10)
+                dp.line((32 + 5 * _m.cos(a), 30 + 3 * _m.sin(a), 32 + 20 * _m.cos(a), 30 + 11 * _m.sin(a)), fill=(120, 122, 136))
+            dp.ellipse((27, 26, 37, 34), fill=(60, 60, 72), outline=(30, 30, 40))                         # Mittelloch
+            dp.polygon([(18, 4), (46, 4), (38, 20), (26, 20)], fill=(150, 104, 66), outline=(58, 40, 32)) # Trichter
+            dp.line((20, 6, 44, 6), fill=(196, 150, 100))
+            for fx, fy2 in ((14, 46), (22, 49), (44, 47), (50, 44), (36, 50)):                           # Mehl
+                dp.point((fx, fy2), fill=(240, 236, 224))
+                dp.point((fx + 1, fy2), fill=(240, 236, 224))
+            m.ds.rectangle((o["x"] * S + 2, fy - 8, o["x"] * S + st.width + 4, fy + 4), fill=(0, 0, 0, 60))
+            m.stuecke.append((fy, st, (o["x"] * S, fy - st.height)))
             continue
         q, sx, sy, bw, bh = MOEBEL[o["art"]]
         st = m.ausschnitt(sx * T, sy * T, bw * T, bh * T, q)

@@ -335,3 +335,23 @@ describe("Blickrichtung der Spielfigur", () => {
     expect(REIHEN.length).toBe(8);
   });
 });
+
+describe("Aus der Tür treten: nie auf die Tür", () => {
+  it("jeder Ausgang eines Hauses führt auf ein begehbares Feld, das nicht die Tür selbst ist (sonst betritt man das Haus gleich wieder)", () => {
+    let geprueft = 0;
+    for (const [ort, k] of Object.entries(ORTE)) {
+      if (!k.innen) continue;
+      for (const t of k.tueren ?? []) {
+        if (t.treppe) continue;
+        const aussen = ORTE[t.ziel];
+        if (!aussen || !t.an) continue;
+        const tuer = (aussen.tueren ?? []).find(x => x.ziel === ort);
+        expect(tuer, `${ort}: Außentür`).toBeDefined();
+        expect(begehbar(aussen, t.an), `${ort}: Ankunft ${t.an}`).toBe(true);
+        expect(t.an.join() === tuer!.p.join(), `${ort}: Ankunft liegt auf der Tür ${t.an}`).toBe(false);
+        geprueft++;
+      }
+    }
+    expect(geprueft).toBeGreaterThan(30);
+  });
+});

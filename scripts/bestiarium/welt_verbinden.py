@@ -327,6 +327,16 @@ def platz_schaffen(k):
     k["objekte"] = [o for o in k["objekte"] if not (o["art"] in WEICHT and in_zone(o["x"], o["y"], sx, sy))]
 
 
+def ankunft(R, tuer):
+    """Das Feld, auf dem man ankommt, wenn man aus einer Tür tritt: unter der Tür, sonst daneben, sonst darüber. Nie die Tür selbst
+    (sonst betritt man das Haus sofort wieder)."""
+    for dx, dy in ((0, 1), (-1, 0), (1, 0), (0, -1), (-1, 1), (1, 1), (-1, -1), (1, -1)):
+        x, y = tuer[0] + dx, tuer[1] + dy
+        if 0 <= y < len(R) and 0 <= x < len(R[y]) and R[y][x] in BODEN:
+            return [x, y]
+    return list(tuer)
+
+
 def stein_setzen(k, wunsch, gesperrt):
     """Der Stein steht auf Gras neben dem Weg, nicht darauf und nicht vor einem Ausgang, mit freiem Platz ringsum (zone_frei)."""
     R = k["raster"]
@@ -384,7 +394,7 @@ def main():
                 if R[tuer[1]][tuer[0]] not in BODEN:
                     print("  keine Tuer (Feld versperrt):", r, art, tuer)
                     continue
-                unten = [tuer[0], tuer[1] + 1] if R[tuer[1] + 1][tuer[0]] in BODEN else tuer
+                unten = ankunft(R, tuer)
                 innen[kennung] = dict(hoehlen[kennung], tueren=[dict(hoehlen[kennung]["tueren"][0], an=unten)])
                 k["tueren"].append({"p": tuer, "ziel": kennung, "name": innen[kennung]["name"]})
                 continue
@@ -416,7 +426,7 @@ def main():
                 continue
             i = sum(1 for kennung in innen if kennung.startswith(f"{r}-{schluessel}") and "-og" not in kennung)
             kennung = f"{r}-{schluessel}{i}"
-            unten = [tuer[0], tuer[1] + 1] if R[tuer[1] + 1][tuer[0]] in BODEN else tuer
+            unten = ankunft(R, tuer)
             haus(innen, kennung, vorlage, r, unten, gebiet, name, stock)
             k["tueren"].append({"p": tuer, "ziel": kennung, "name": innen[kennung]["name"]})
     for r, k in karten.items():

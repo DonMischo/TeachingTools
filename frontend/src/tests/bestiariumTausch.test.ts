@@ -187,7 +187,8 @@ describe("Wesen streifen Schritt für Schritt und stehen der Spielfigur nicht im
   const d = (a: number[], b: number[]) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
   it("jeder Takt ist höchstens ein Schritt, sie bleiben bei ihrem Standort und rasten oft", () => {
     let pos = new Map(liste.map(w => [w.karte.id, w.p] as const));
-    let rasten = 0, schritte = 0;
+    let rasten = 0, schritte = 0, umkehr = 0;
+    const letzterSchritt = new Map<string, [number, number]>();
     const entfernt = new Set<string>();
     for (let takt = 0; takt < 120; takt++) {
       const neu = streife(k, liste.map(w => ({ id: w.karte.id, p: pos.get(w.karte.id)!, heim: w.p })), takt);
@@ -195,7 +196,14 @@ describe("Wesen streifen Schritt für Schritt und stehen der Spielfigur nicht im
         const a = pos.get(w.karte.id)!, b = neu.get(w.karte.id)!;
         expect(d(a, b)).toBeLessThanOrEqual(1);
         expect(d(b, w.p)).toBeLessThanOrEqual(STREIF_RADIUS);
-        if (d(a, b) === 0) rasten++; else schritte++;
+        if (d(a, b) === 0) rasten++;
+        else {
+          schritte++;
+          const s: [number, number] = [b[0] - a[0], b[1] - a[1]], vor = letzterSchritt.get(w.karte.id);
+          // Hin und Her: ein Schritt genau zurück, direkt nach dem Schritt davor
+          if (vor && vor[0] === -s[0] && vor[1] === -s[1]) umkehr++;
+          letzterSchritt.set(w.karte.id, s);
+        }
         entfernt.add(b.join());
       }
       const ps = [...neu.values()];
@@ -203,7 +211,8 @@ describe("Wesen streifen Schritt für Schritt und stehen der Spielfigur nicht im
       pos = neu;
     }
     expect(rasten).toBeGreaterThan(schritte * 0.2);   // kurze Pausen
-    expect(schritte).toBeGreaterThan(rasten * 0.3);   // aber sie bewegen sich
+    expect(schritte).toBeGreaterThan(rasten * 0.1);   // aber sie bewegen sich
+    expect(umkehr, "zielstrebig statt Zappeln: kaum Schritte direkt zurück").toBeLessThan(schritte * 0.1);
     expect(entfernt.size).toBeGreaterThan(liste.length * 3);
   });
   it("Das Feld um die Spielfigur ist frei: Wer zu nah steht, geht weg, und keiner betritt es", () => {

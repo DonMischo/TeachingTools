@@ -154,10 +154,11 @@ describe("Nachziehen vor der nächsten Runde", () => {
     const gegner = KARTEN.slice(12, 24).map(x => x.id);
     let d = neuesDuell(zwoelf, gegner, () => 0.4, { beginnt: 0 });
     expect(d.seiten[0].hand.length).toBe(9);   // wer beginnt, hat eine mehr
-    // Seite 0 legt je 2 Karten an drei Orten (6), Seite 1 passt gleich; dann endet die Runde über Pässe
+    // Seite 0 legt je 2 Karten an zwei Orten (4; alle drei Orte in Runde 1 wären schon der schnelle Sieg), Seite 1 passt gleich;
+    // dann endet die Runde über Pässe
     const ids = [...d.seiten[0].hand];
     let n = 0;
-    for (let i = 0; i < 6 && !d.ende; i++) {
+    for (let i = 0; i < 4 && !d.ende; i++) {
       d = legen(d, { karte: ids[n++], ort: Math.floor(i / 2) });
       d = passen(d);   // Seite 1 passt
     }
@@ -165,7 +166,7 @@ describe("Nachziehen vor der nächsten Runde", () => {
     while (d.runde === 1 && !d.ende) d = passen(d);
     expect(d.runde).toBe(2);
     expect(d.seiten[0].stapel.length).toBe(0);                       // der ganze Stapel kam auf die Hand
-    expect(d.seiten[0].hand.length).toBe(9 - 6 + 3);                  // 3 übrig + 3 nachgezogen
+    expect(d.seiten[0].hand.length).toBe(9 - 4 + 3);                  // 5 übrig + 3 nachgezogen
     // Seite 1 hat nichts gespielt: Hand 8 (voll), zieht mindestens 2 nach
     expect(d.seiten[1].hand.length).toBe(8 + 2);
   });
@@ -291,5 +292,37 @@ describe("Kniff-Ziel bei größerem Platz je Ort", () => {
       expect(kniffZielFrei(mit([1, 0, cap - 1]), 0, 2, 0, 2), `cap ${cap} eigener Ort mit ${cap - 1}`).toBe(false);
       expect(kniffZielFrei(mit([1, 0, 0]), 0, 2, 0, 0)).toBe(false);   // nicht an den eigenen Ort zurück
     }
+  });
+});
+
+describe("Schneller Sieg: alle drei Orte in der ersten Runde", () => {
+  const staerke = (id: string) => { const w = KARTEN.find(k => k.id === id)!.werte; return w.phy + w.mag + w.int + w.elu + w.soc; };
+  const sortiert = [...KARTEN].sort((a, b) => staerke(b.id) - staerke(a.id)).map(k => k.id);
+  const stark = sortiert.slice(0, 12), schwach = sortiert.slice(-12);
+  /** setzt auf jeden Ort je eine Karte beider Seiten und lässt beide passen, bis die Runde zu Ende ist */
+  const ersteRunde = (eigene: string[], gegner: string[]) => {
+    let d = neuesDuell(eigene, gegner, () => 0.4, { beginnt: 0 });
+    d = { ...d, feld: [0, 1, 2].map(o => [[{ id: eigene[o], fluch: 0 }], [{ id: gegner[o], fluch: 0 }]]) as typeof d.feld };
+    for (let i = 0; i < 12 && !d.ende && d.runde === 1; i++) d = passen(d);
+    return d;
+  };
+  it("Wer in Runde 1 alle drei Orte hält, hat gewonnen: nur ein Rundenpunkt, aber das Duell ist entschieden", () => {
+    const d = ersteRunde(stark, schwach);
+    expect(d.rundenSieger).toEqual([0]);
+    expect(d.seiten[0].punkte).toBe(1);
+    expect(d.ende).toBe("sieg0");
+    expect(d.schnell).toBe(true);
+    const spiegel = ersteRunde(schwach, stark);
+    expect(spiegel.ende).toBe("sieg1");
+    expect(spiegel.schnell).toBe(true);
+  });
+  it("zwei von drei Orten reichen nicht: Das Duell geht in die zweite Runde", () => {
+    let d = neuesDuell(stark, schwach, () => 0.4, { beginnt: 0 });
+    d = { ...d, feld: [[[{ id: stark[0], fluch: 0 }], [{ id: schwach[0], fluch: 0 }]], [[{ id: stark[1], fluch: 0 }], [{ id: schwach[1], fluch: 0 }]], [[{ id: schwach[2], fluch: 0 }], [{ id: stark[2], fluch: 0 }]]] as typeof d.feld };
+    for (let i = 0; i < 12 && !d.ende && d.runde === 1; i++) d = passen(d);
+    expect(d.rundenSieger).toEqual([0]);
+    expect(d.ende).toBeUndefined();
+    expect(d.runde).toBe(2);
+    expect(d.schnell).toBeUndefined();
   });
 });

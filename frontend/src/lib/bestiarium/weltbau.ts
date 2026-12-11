@@ -214,6 +214,8 @@ export const BEWEGT_MAX = 5;
 export const STREIF_RADIUS = 3;
 /** Wie oft ein Wesen kurz rastet (Anteil der Schritte, in denen es stehen bleibt) */
 export const STREIF_RAST = 0.3;
+/** So viele Takte gilt ein Ziel: Das Wesen geht hin (ein Feld je Takt) und rastet dort, bis das nächste Ziel gewählt wird */
+export const STREIF_ZIEL_TAKTE = 8;
 
 /**
  * Wesen streifen Schritt für Schritt um ihren Standort (`heim`): Jeder Takt ist ein Schritt auf ein Nachbarfeld, mit kurzen Pausen
@@ -232,16 +234,31 @@ export function streife(k: RegionKarte, wesen: { id: string; /** wo es jetzt ste
     // wer zu weit von seinem Standort steht (er ist umgezogen), setzt neu an
     const von: Punkt = abstand(w.p, w.heim) > radius + 1 ? w.heim : w.p;
     const ok = (q: Punkt) => gesetzt.every(g => abstand(g, q) >= WESEN_ABSTAND) && fest.every(f => abstand(f, q) >= 1) && andere.every(o => abstand(o, q) >= 1) && !imWeg(q);
-    const rast = (hashText(`${w.id}:${takt}:rast`) % 100) / 100 < STREIF_RAST;
+    // Ein Ziel im Umkreis des Standorts (wechselt alle STREIF_ZIEL_TAKTE Takte); das Wesen geht gerade darauf zu und rastet dort.
+    // So läuft es zielstrebig statt zu zappeln: keine Richtungswechsel von Takt zu Takt, dafür längere Pausen.
+    const zielNr = Math.floor(takt / STREIF_ZIEL_TAKTE);
+    const kandidaten: Punkt[] = [];
+    for (let dy = -radius; dy <= radius; dy++) for (let dx = -radius; dx <= radius; dx++) {
+      const q: Punkt = [w.heim[0] + dx, w.heim[1] + dy];
+      if (begehbar(k, q) && k.raster[q[1]][q[0]] !== "~") kandidaten.push(q);
+    }
+    const ziel = kandidaten.length ? kandidaten[hashText(`${w.id}:ziel:${zielNr}`) % kandidaten.length] : w.heim;
+    // Start des Weges verteilen: nicht alle Wesen brechen im selben Takt auf
+    const aufbruch = takt % STREIF_ZIEL_TAKTE >= hashText(`${w.id}:start:${zielNr}`) % 3;
     let p: Punkt = von;
-    if (!(rast && ok(von))) {
-      const felder: Punkt[] = [];
+    const naeher = (q: Punkt) => Math.hypot(q[0] - ziel[0], q[1] - ziel[1]);
+    const innen = imWeg(von);   // wer im Feld um die Spielfigur steht, muss hinaus, egal wohin das Ziel liegt
+    if (aufbruch && (innen || abstand(von, ziel) > 0)) {
+      let beste: Punkt | null = null;
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
         const q: Punkt = [von[0] + dx, von[1] + dy];
-        if ((dx || dy) && begehbar(k, q) && k.raster[q[1]][q[0]] !== "~" && abstand(q, w.heim) <= radius && ok(q)) felder.push(q);
+        if (!(dx || dy) || !begehbar(k, q) || k.raster[q[1]][q[0]] === "~" || abstand(q, w.heim) > radius || !ok(q)) continue;
+        // Diagonalen nur, wenn beide Nachbarfelder begehbar sind (nicht um Ecken schneiden)
+        if (dx && dy && !(begehbar(k, [von[0] + dx, von[1]]) && begehbar(k, [von[0], von[1] + dy]))) continue;
+        if (!beste || naeher(q) < naeher(beste) - 1e-9 || (Math.abs(naeher(q) - naeher(beste)) < 1e-9 && hashText(`${w.id}:${takt}:${q.join()}`) % 2 === 0)) beste = q;
       }
-      if (felder.length) p = felder[hashText(`${w.id}:${takt}`) % felder.length];
-      else if (!ok(von)) p = von;   // nichts frei: bleibt stehen
+      // nur Schritte, die dem Ziel näher bringen (außer hinaus aus dem Feld um die Spielfigur): kein Hin und Her an Hindernissen
+      if (beste && (innen || naeher(beste) < naeher(von))) p = beste;
     }
     gesetzt.push(p);
     aus.set(w.id, p);
