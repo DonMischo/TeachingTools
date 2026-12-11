@@ -25,7 +25,7 @@ export function KleinKarte({ karte, sprache, gewaehlt, aus, studiert, betont, on
         <span className="shrink-0" style={{ color: "#f59e0b" }}>{"★".repeat(karte.sterne)}</span>
       </div>
       <div className="relative flex justify-center rounded-md" style={{ background: `${kl.farbe}22` }}>
-        <WesenBild karte={karte} groesse={48} />
+        <WesenBild karte={karte} groesse={48} art="karte" />
         {marke !== undefined && <span className="absolute right-0.5 top-0.5 rounded bg-surface/90 px-1 text-xs font-black tabular-nums shadow">{marke}</span>}
       </div>
       <div className="mt-0.5 grid grid-cols-5 text-center text-[10px] leading-tight">
