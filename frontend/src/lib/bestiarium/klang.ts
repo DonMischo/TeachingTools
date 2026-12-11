@@ -74,14 +74,60 @@ function toene(folge: [number, number, number][], laut = 0.12, form: OscillatorT
   }
 }
 
+/** Gleitender Ton (»bew«): die Tonhöhe fährt exponentiell von `von` nach `bis` */
+function gleiter(von: number, bis: number, ab: number, dauer: number, laut: number, form: OscillatorType = "sine") {
+  if (typeof window === "undefined" || !("AudioContext" in window)) return;
+  ctx ??= new AudioContext();
+  const t0 = ctx.currentTime + 0.01 + ab;
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = form;
+  o.frequency.setValueAtTime(von, t0);
+  o.frequency.exponentialRampToValueAtTime(bis, t0 + dauer);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(laut, t0 + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0008, t0 + dauer);
+  o.connect(g).connect(ctx.destination);
+  o.start(t0);
+  o.stop(t0 + dauer + 0.05);
+}
+
+/** Wischen (»swoosh«): Rauschen durch einen Bandpass, dessen Mitte von `von` nach `bis` wandert */
+function wischen(von: number, bis: number, ab: number, dauer: number, laut: number) {
+  if (typeof window === "undefined" || !("AudioContext" in window)) return;
+  ctx ??= new AudioContext();
+  const t0 = ctx.currentTime + 0.01 + ab;
+  const n = Math.floor(ctx.sampleRate * dauer);
+  const puffer = ctx.createBuffer(1, n, ctx.sampleRate);
+  const daten = puffer.getChannelData(0);
+  for (let i = 0; i < n; i++) daten[i] = Math.random() * 2 - 1;
+  const quelle = ctx.createBufferSource(), filter = ctx.createBiquadFilter(), g = ctx.createGain();
+  quelle.buffer = puffer;
+  filter.type = "bandpass";
+  filter.Q.value = 1.2;
+  filter.frequency.setValueAtTime(von, t0);
+  filter.frequency.exponentialRampToValueAtTime(bis, t0 + dauer);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(laut, t0 + dauer * 0.35);
+  g.gain.exponentialRampToValueAtTime(0.0008, t0 + dauer);
+  quelle.connect(filter).connect(g).connect(ctx.destination);
+  quelle.start(t0);
+  quelle.stop(t0 + dauer + 0.02);
+}
+
 export type Klang = "tuer" | "stein" | "weg" | "fund" | "karte" | "pling";
 export function klang(art: Klang) {
   switch (art) {
     case "pling": toene([[1319, 0, 0.7], [1976, 0.05, 0.6], [2637, 0.12, 0.9]], 0.07, "sine"); break;
     case "tuer": toene([[196, 0, 0.16], [147, 0.09, 0.22]], 0.1, "sine"); break;
     case "weg": toene([[294, 0, 0.14], [392, 0.1, 0.2]], 0.08); break;
-    case "stein": toene([[587, 0, 0.5], [740, 0.1, 0.5], [880, 0.2, 0.6], [1175, 0.32, 0.9]], 0.07, "sine"); break;
-    case "fund": toene([[659, 0, 0.12], [880, 0.08, 0.2]], 0.08); break;
+    // Portal (Teleportstein): zwei »bew« fallen herab, darunter ein Wischen; knapp drei Viertel Sekunden
+    case "stein":
+      gleiter(1300, 320, 0, 0.26, 0.16);
+      gleiter(1400, 380, 0.24, 0.26, 0.16);
+      wischen(300, 2600, 0, 0.75, 0.12);
+      break;
+    // Fund (Gegenstand aufnehmen): deutlich hörbar und etwas länger
+    case "fund": toene([[659, 0, 0.16], [880, 0.08, 0.34]], 0.2); break;
     case "karte": toene([[523, 0, 0.18], [659, 0.14, 0.18], [784, 0.28, 0.2], [1047, 0.42, 0.5]], 0.09); break;
   }
 }
