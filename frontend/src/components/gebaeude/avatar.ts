@@ -6,11 +6,27 @@
  */
 import * as THREE from "three";
 import { avatarDatei, ersetzeDurchModell } from "./avatarModell";
+import { bereinige, istStil, type Stil } from "./anpassen";
 
 export type Klasse = "normal" | "krieger" | "magier" | "priester" | "rapper" | "rocker" | "metalhead";
 export type Form = "m" | "w";
-/** `tier` gesetzt: eines der Tiere (wie die Avatare beim Beitritt) statt eines Menschen */
-export interface Avatar { klasse: Klasse; form: Form; haut: number; tier?: string }
+/**
+ * `tier` gesetzt: eines der Tiere (wie die Avatare beim Beitritt) statt eines Menschen.
+ * `npc` gesetzt: einer der Berufe der Nebenfiguren (NPC_BERUFE, Modelle npc_<beruf>_<m|w>.glb) statt einer Spielerklasse;
+ * `klasse` bleibt dann nur der Platzhalter, solange das Modell lädt.
+ * `stil`: angepasstes Aussehen eines Menschen (Gesicht, Haar, Kleidung, Zubehör), siehe anpassen.ts.
+ */
+export interface Avatar { klasse: Klasse; form: Form; haut: number; tier?: string; npc?: string; stil?: Stil }
+export type { Stil };
+export { bereinige };
+
+/** Dieselbe Figur als Mensch: ohne Tier und ohne NPC-Beruf (Spiele, in denen nur Menschen laufen, z. B. das Bestiarium) */
+export const alsMensch = (a: Avatar): Avatar => ({ klasse: a.klasse, form: a.form, haut: a.haut, ...(a.stil ? { stil: a.stil } : {}) });
+
+/** Berufe der NPC-Modelle (scripts/avatare/npcs.py) */
+export const NPC_BERUFE = ["waechter", "haendler", "schmied", "gelehrte", "jaeger", "barde", "heiler", "forscher",
+  "fischer", "bauer", "adlige", "druide", "laternentraeger", "baecker"] as const;
+export type NpcBeruf = (typeof NPC_BERUFE)[number];
 
 /** Die Tier-Avatare der Plattform (ids wie in components/AvatarPicker.tsx) als 3D-Figuren */
 export const TIERE: { id: string; name: string; emoji: string }[] = [
@@ -50,7 +66,9 @@ export function istAvatar(x: unknown): x is Avatar {
   const a = x as Avatar;
   return !!a && KLASSEN.some(k => k.id === a.klasse) && (a.form === "m" || a.form === "w")
     && Number.isInteger(a.haut) && a.haut >= 0 && a.haut < HAUT.length
-    && (a.tier === undefined || TIERE.some(t => t.id === a.tier));
+    && (a.tier === undefined || TIERE.some(t => t.id === a.tier))
+    && (a.npc === undefined || (NPC_BERUFE as readonly string[]).includes(a.npc))
+    && istStil(a.stil);
 }
 
 /** Die gespeicherte Figur, oder null, wenn auf diesem Gerät noch keine gewählt wurde */
@@ -529,6 +547,6 @@ export function baueAvatar(a: Avatar): THREE.Group {
   const g = new THREE.Group();
   if (a.tier && TIER_BAU[a.tier]) TIER_BAU[a.tier](g);
   else (BAU[a.klasse] ?? BAU.normal)(g, a);
-  ersetzeDurchModell(g, avatarDatei(a), HAUT[a.haut] ?? HAUT[0]); // neue Figur im Pokémon-Stil, sobald geladen
+  ersetzeDurchModell(g, avatarDatei(a), HAUT[a.haut] ?? HAUT[0], a); // neue Figur im Pokémon-Stil, sobald geladen
   return g;
 }

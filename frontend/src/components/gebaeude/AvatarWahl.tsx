@@ -5,7 +5,8 @@
  */
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { FORMEN, HAUT, KLASSEN, TIERE, baueAvatar, speichereAvatar, type Avatar } from "./avatar";
+import { FORMEN, HAUT, KLASSEN, TIERE, alsMensch, baueAvatar, bereinige, speichereAvatar, type Avatar, type Stil } from "./avatar";
+import AnpassenFelder from "./AnpassenFelder";
 import { entsorge } from "./szene";
 import { beendeAvatar, bewegeAvatar, tickAvatare } from "./avatarModell";
 
@@ -17,14 +18,14 @@ function Vorschau({ avatar }: { avatar: Avatar }) {
     let renderer: THREE.WebGLRenderer;
     try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch { return; } // ohne WebGL (Tests)
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
-    renderer.setSize(150, 190);
+    renderer.setSize(180, 230);
     el.appendChild(renderer.domElement);
     const szene = new THREE.Scene();
     szene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 1.8));
     const sonne = new THREE.DirectionalLight(0xffffff, 1.4);
     sonne.position.set(2, 3, 4);
     szene.add(sonne);
-    const kamera = new THREE.PerspectiveCamera(30, 150 / 190, 0.1, 20);
+    const kamera = new THREE.PerspectiveCamera(30, 180 / 230, 0.1, 20);
     kamera.position.set(0, 1.0, 3.6);
     kamera.lookAt(0, 0.72, 0);
     const figur = baueAvatar(avatar);
@@ -46,22 +47,30 @@ function Vorschau({ avatar }: { avatar: Avatar }) {
       renderer.domElement.remove();
     };
   }, [avatar]);
-  return <div ref={huelle} className="w-[150px] h-[190px] rounded-xl bg-linear-to-b from-sky-900/40 to-transparent" data-avatar-vorschau />;
+  return <div ref={huelle} className="w-[180px] h-[230px] shrink-0 sticky top-0 self-start rounded-xl bg-linear-to-b from-sky-900/40 to-transparent z-10" data-avatar-vorschau />;
 }
 
-export default function AvatarWahl({ avatar, onWahl, startOffen = false }: {
+export default function AvatarWahl({ avatar: gewaehlt, onWahl, startOffen = false, nurMenschen = false, rechts = false }: {
   avatar: Avatar; onWahl: (a: Avatar) => void;
   /** gleich offen zeigen (noch keine Figur gewählt) */
   startOffen?: boolean;
+  /** nur Menschen zur Wahl (kein Reiter »Tiere«); ein gespeichertes Tier wird als Mensch gezeigt und beim Wählen ersetzt */
+  nurMenschen?: boolean;
+  /** Fenster bündig zum rechten Rand des Knopfs öffnen (Knopf sitzt am rechten Bildrand) */
+  rechts?: boolean;
 }) {
+  const avatar = nurMenschen ? alsMensch(gewaehlt) : gewaehlt;
   const [offen, setOffen] = useState(startOffen);
   useEffect(() => { if (startOffen) setOffen(true); }, [startOffen]);
-  const [reiter, setReiter] = useState<"figuren" | "tiere">(avatar.tier ? "tiere" : "figuren");
+  const [reiter, setReiter] = useState<"figuren" | "anpassen" | "tiere">(avatar.tier && !nurMenschen ? "tiere" : "figuren");
   const setze = (neu: Partial<Avatar>) => {
     const a = { ...avatar, ...neu };
+    if (a.stil === undefined) delete a.stil;
     speichereAvatar(a);
     onWahl(a);
   };
+  /** Gesicht, Haar, Kleidung, Zubehör: ändert nur den Stil, bleibt ein Mensch */
+  const setzeStil = (patch: Partial<Stil>) => setze({ tier: undefined, stil: bereinige({ ...avatar.stil, ...patch }) });
   const tier = TIERE.find(t => t.id === avatar.tier);
   const icon = tier?.emoji ?? KLASSEN.find(k => k.id === avatar.klasse)!.icon;
   const chip = (an: boolean) => `px-2 py-1 rounded-lg text-xs font-bold border ${an ? "border-accent bg-accent text-accent-fg" : "border-line hover:border-accent"}`;
@@ -72,15 +81,18 @@ export default function AvatarWahl({ avatar, onWahl, startOffen = false }: {
         {icon} Figur
       </button>
       {offen && (
-        <div className="card absolute left-0 top-full mt-1 z-20 w-[min(92vw,420px)] p-3 shadow-2xl flex flex-col gap-2" data-avatar-wahl>
+        <div className={`card absolute ${rechts ? "right-0" : "left-0"} top-full mt-1 z-20 w-[min(94vw,560px)] max-h-[85vh] overflow-y-auto p-3 shadow-2xl flex flex-col gap-2`} data-avatar-wahl>
           {startOffen && <p className="text-sm font-bold">Wähle deine Figur</p>}
           <div className="flex gap-1" role="tablist">
             <button role="tab" aria-selected={reiter === "figuren"} onClick={() => setReiter("figuren")} className={chip(reiter === "figuren")}>🧙 Figuren</button>
-            <button role="tab" aria-selected={reiter === "tiere"} onClick={() => setReiter("tiere")} className={chip(reiter === "tiere")}>🐾 Tiere</button>
+            <button role="tab" aria-selected={reiter === "anpassen"} onClick={() => setReiter("anpassen")} className={chip(reiter === "anpassen")}>🎨 Anpassen</button>
+            {!nurMenschen && <button role="tab" aria-selected={reiter === "tiere"} onClick={() => setReiter("tiere")} className={chip(reiter === "tiere")}>🐾 Tiere</button>}
           </div>
           <div className="flex gap-3">
             <Vorschau avatar={avatar} />
-            {reiter === "figuren" ? (
+            {reiter === "anpassen" ? (
+              <AnpassenFelder avatar={avatar} onStil={setzeStil} />
+            ) : reiter === "figuren" || nurMenschen ? (
               <div className="flex flex-col gap-2 min-w-0">
                 <div className="grid grid-cols-2 gap-1">
                   {KLASSEN.map(k => (

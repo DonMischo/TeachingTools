@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import * as THREE from "three";
-import { FORMEN, HAUT, KLASSEN, STANDARD_AVATAR, TIERE, baueAvatar, istAvatar, ladeAvatar, type Avatar } from "@/components/gebaeude/avatar";
+import { FORMEN, HAUT, KLASSEN, STANDARD_AVATAR, TIERE, alsMensch, baueAvatar, istAvatar, ladeAvatar, type Avatar } from "@/components/gebaeude/avatar";
 import { AVATARS } from "@/components/AvatarPicker";
 import AvatarWahl from "@/components/gebaeude/AvatarWahl";
 
@@ -63,5 +63,23 @@ describe("Spielfiguren", () => {
     fireEvent.click(screen.getByRole("button", { name: "Hautton 3" }));
     expect(aktuell).toEqual({ klasse: "rocker", form: "w", haut: 2 });
     expect(JSON.parse(localStorage.getItem("hp_avatar")!)).toEqual(aktuell);
+  });
+
+  it("nurMenschen: kein Tier-Reiter, ein gespeichertes Tier wird als Mensch gezeigt und beim Wählen ersetzt (Bestiarium)", () => {
+    let aktuell: Avatar = { klasse: "magier", form: "w", haut: 1, tier: "fox" };
+    const zeige = () => <AvatarWahl avatar={aktuell} onWahl={a => { aktuell = a; }} nurMenschen />;
+    const { rerender } = render(zeige());
+    fireEvent.click(screen.getByRole("button", { name: /Figur/ }));
+    expect(screen.queryByRole("tab", { name: /Tiere/ })).toBeNull();
+    expect(screen.queryByRole("group", { name: "Tiere" })).toBeNull();
+    expect(screen.getByRole("button", { name: /Magier/ }).getAttribute("aria-pressed")).toBe("true");   // Klasse bleibt, Tier zählt nicht
+    fireEvent.click(screen.getByRole("button", { name: /Krieger/ }));
+    rerender(zeige());
+    expect(aktuell).toEqual({ klasse: "krieger", form: "w", haut: 1 });
+    expect(aktuell.tier).toBeUndefined();
+  });
+
+  it("alsMensch streift Tier und NPC-Beruf ab", () => {
+    expect(alsMensch({ klasse: "rapper", form: "m", haut: 3, tier: "cat", npc: "schmied" })).toEqual({ klasse: "rapper", form: "m", haut: 3 });
   });
 });

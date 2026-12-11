@@ -10,6 +10,7 @@ import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js"
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { clone as skelettKlon } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { toonStil } from "@/lib/angriffe/toon";
+import { wendeStilAn, type Stil } from "./anpassen";
 
 /** Größe der Modelle relativ zur alten Figur (Chibi-Kopf, sonst gleich hoch) */
 const MASSSTAB = 0.88;
@@ -91,14 +92,14 @@ function lade(datei: string) {
   return vorlagen.get(datei)!;
 }
 
-export function avatarDatei(a: { klasse: string; form: string; tier?: string }) {
-  return `/modelle/avatare/${a.tier ? `tier_${a.tier}` : `mensch_${a.klasse}_${a.form}`}.glb`;
+export function avatarDatei(a: { klasse: string; form: string; tier?: string; npc?: string }) {
+  return `/modelle/avatare/${a.tier ? `tier_${a.tier}` : a.npc ? `npc_${a.npc}_${a.form}` : `mensch_${a.klasse}_${a.form}`}.glb`;
 }
 
 /** Tauscht den Inhalt von `g` gegen das Modell; `beiModell` in g.userData wird danach aufgerufen (z. B. Arena) */
-export function ersetzeDurchModell(g: THREE.Group, datei: string, haut: number) {
+export function ersetzeDurchModell(g: THREE.Group, datei: string, haut: number, wahl?: { klasse: string; form: string; stil?: Stil }) {
   if (typeof window === "undefined" || !("WebGL2RenderingContext" in window)) return;
-  lade(datei).then((gltf) => {
+  lade(datei).then(async (gltf) => {
     const m = skelettKlon(gltf.scene);
     m.traverse((o) => {   // eigene Materialien je Figur (Haut färben, Treffer-Tönung ohne andere Figuren)
       const mesh = o as THREE.Mesh;
@@ -106,6 +107,7 @@ export function ersetzeDurchModell(g: THREE.Group, datei: string, haut: number) 
       mesh.material = (mesh.material as THREE.Material).clone();
       if ((mesh.material as THREE.MeshToonMaterial).name === "Haut") (mesh.material as THREE.MeshToonMaterial).color.set(haut);
     });
+    if (wahl?.stil) await wendeStilAn(m, wahl, lade).catch(() => { /* bleibt bei der Standardfigur */ });
     m.scale.setScalar(MASSSTAB);
     for (const alt of [...g.children]) {
       g.remove(alt);
