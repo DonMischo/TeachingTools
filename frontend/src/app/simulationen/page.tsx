@@ -133,6 +133,14 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#6366f1",
   },
   {
+    slug: "hacking",
+    href: "/simulationen/hacking",
+    icon: "🕶️",
+    title: "Cyberspace – Hacking-Spiele",
+    description: "Sechzehn Hacking-Minispiele nach Vorbildern aus Computerspielen (Cyberpunk 2077, Fallout, Deus Ex, BioShock, Mass Effect, Watch Dogs, Shadowrun, D1ALogue, Hacknet, TIS-100, Uplink) auf einem Mainboard von oben, über dessen Leiterbahnen ein Daten-Käfer zu Bauteilen wie CPU, RAM und Netzwerkkarte fährt: Codes verketten, Passwörter erraten, Netze erobern, Nadeln stoppen, Quickhacks zünden, Programme schreiben und per Telefon überlistet werden.",
+    color: "#19f0e6",
+  },
+  {
     slug: "dla",
     href: "/simulationen/dla",
     icon: "🪸",
@@ -379,6 +387,14 @@ const ALL_CARDS: Werkzeug[] = [
     title: "Ähnlichkeit und Maßstab",
     description: "Zentrische Streckung zum Ziehen: Zentrum und Faktor k verändern, Strahlen zeigen die Bildecken, Längen mal |k|, Fläche mal k², Winkel bleiben. Ähnlichkeitssätze und ein Dreieck zum Selberbauen, Maßstab umrechnen (Karte, Bauplan, Modellbahn, Mikroskop) mit eigenem Beispielbild je Maßstab zum Nachmessen (Bauplan, Modellbahn, Lageplan, Atlas, Mikroskop …). Übungen mit Rechenweg und das Spiel Zoom-Treffer.",
     color: "#7c3aed",
+  },
+  {
+    slug: "strahlensaetze",
+    href: "/simulationen/strahlensaetze",
+    icon: "📏",
+    title: "Strahlensätze",
+    description: "V- und X-Figur zum Ziehen: Zentrum, Strahlen und Parallele verschieben, Bögen zeigen die Strecken, die Verhältnisse des 1. und 2. Strahlensatzes werden live gemessen. Parallele lösen zeigt die Umkehrung. Vorgeführt an Baumschatten, Daumensprung und Lochkamera als Bruchgleichung Schritt für Schritt; Übungen mit Skizze und Rechenweg.",
+    color: "#0d9488",
   },
   {
     slug: "schriftlich",

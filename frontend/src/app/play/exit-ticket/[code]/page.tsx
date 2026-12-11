@@ -12,9 +12,19 @@ type SessionInfo = {
   title: string;
   question: string;
   rating_enabled: boolean;
+  solution?: string | null;
 };
 
 const STARS = [1, 2, 3, 4, 5];
+
+function SolutionBox({ text }: { text: string }) {
+  return (
+    <div className="card w-full max-w-md p-4 flex flex-col gap-1">
+      <span className="text-xs font-semibold text-accent">Rückmeldung / Lösung</span>
+      <p className="text-sm leading-snug whitespace-pre-wrap">{text}</p>
+    </div>
+  );
+}
 
 export default function ExitTicketPlayPage() {
   const { code } = useParams<{ code: string }>();
@@ -26,6 +36,7 @@ export default function ExitTicketPlayPage() {
   const [hovered, setHovered] = useState<number | null>(null);
   const [comment, setComment] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [solution, setSolution] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [joinError, setJoinError] = useState<string | null>(null);
 
@@ -61,10 +72,18 @@ export default function ExitTicketPlayPage() {
           question: msg.question,
           rating_enabled: msg.rating_enabled,
         });
+        if (msg.solution) setSolution(msg.solution);
       } else if (msg.event === "submitted") {
         setSubmitted(true);
+        setSolution(msg.solution ?? null);
+      } else if (msg.event === "updated") {
+        setSession(prev => prev ? {
+          ...prev, title: msg.title, question: msg.question, rating_enabled: msg.rating_enabled,
+        } : prev);
+        if (msg.solution) setSolution(msg.solution);
       } else if (msg.event === "closed") {
         setSession(prev => prev ? { ...prev, status: "closed" } : prev);
+        if (msg.solution) setSolution(msg.solution);
       }
     },
     {
@@ -124,6 +143,7 @@ export default function ExitTicketPlayPage() {
         <div className="text-5xl">✅</div>
         <h2 className="text-xl font-bold">Danke für dein Feedback!</h2>
         <p className="text-muted text-sm">Deine Antwort wurde übermittelt.</p>
+        {solution && <SolutionBox text={solution} />}
       </div>
     );
   }
@@ -133,6 +153,7 @@ export default function ExitTicketPlayPage() {
       <div className="min-h-screen flex flex-col items-center justify-center gap-3 p-6 bg-page">
         <div className="text-4xl">🔒</div>
         <p className="text-muted text-sm">Dieses Exit Ticket wurde geschlossen.</p>
+        {solution && <SolutionBox text={solution} />}
       </div>
     );
   }

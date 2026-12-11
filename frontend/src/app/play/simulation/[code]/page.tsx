@@ -10,6 +10,7 @@
  */
 import { useAnwesenheit } from "@/hooks/useAnwesenheit";
 import Bestiarium from "@/components/bestiarium/Bestiarium";
+import Hacking from "@/components/hacking/Hacking";
 import { useEffect, useState, type ReactNode } from "react";
 import { useParams } from "next/navigation";
 import { api, type ToolSessionOut } from "@/lib/api";
@@ -39,6 +40,7 @@ import Koerper from "@/components/koerper/Koerper";
 import Stellenwert from "@/components/stellenwert/Stellenwert";
 import Schriftlich from "@/components/schriftlich/Schriftlich";
 import Aehnlichkeit from "@/components/aehnlichkeit/Aehnlichkeit";
+import Strahlensaetze from "@/components/strahlensaetze/Strahlensaetze";
 import Lgs from "@/components/lgs/Lgs";
 import Brueche from "@/components/brueche/Brueche";
 import Zahlenbereiche from "@/components/zahlenbereiche/Zahlenbereiche";
@@ -109,6 +111,7 @@ const TOOLS: Record<string, { title: string; icon: string; node: React.ReactNode
   farbmodelle: { title: "Digitale Bilder", icon: "🖼️", node: <DigitaleBilder start="farben" /> },
   schriftlich: { title: "Schriftliche Rechenverfahren", icon: "✏️", node: <Schriftlich /> },
   aehnlichkeit: { title: "Ähnlichkeit und Maßstab", icon: "🔍", node: <Aehnlichkeit /> },
+  strahlensaetze: { title: "Strahlensätze", icon: "📏", node: <Strahlensaetze /> },
   lgs: { title: "Lineare Gleichungssysteme", icon: "🔀", node: <Lgs /> },
   brueche: { title: "Brüche", icon: "🍕", node: <Brueche /> },
   zahlenbereiche: { title: "Zahlenbereiche", icon: "🪆", node: <Zahlenbereiche /> },
@@ -128,6 +131,7 @@ const TOOLS: Record<string, { title: string; icon: string; node: React.ReactNode
   wilson: { title: "Wilson-Zyklus", icon: "🌋", node: <WilsonZyklus /> },
   regeln: { title: "Regel-Labor", icon: "🧬", node: <RegelLabor /> },
   wfc: { title: "Wellenfunktionskollaps", icon: "🧩", node: <Wellenkollaps /> },
+  hacking: { title: "Cyberspace – Hacking-Spiele", icon: "🕶️", node: <Hacking /> },
   dla: { title: "Fraktales Wachstum", icon: "🪸", node: <Wachstum /> },
   // Pixel-Studio speichert in der Bibliothek: Gäste über Code und Gast-Token
   pixel: { title: "Pixel-Studio", icon: "👾", node: null },

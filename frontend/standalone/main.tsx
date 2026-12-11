@@ -29,6 +29,7 @@ import Koerper from "@/components/koerper/Koerper";
 import Stellenwert from "@/components/stellenwert/Stellenwert";
 import Schriftlich from "@/components/schriftlich/Schriftlich";
 import Aehnlichkeit from "@/components/aehnlichkeit/Aehnlichkeit";
+import Strahlensaetze from "@/components/strahlensaetze/Strahlensaetze";
 import Lgs from "@/components/lgs/Lgs";
 import Brueche from "@/components/brueche/Brueche";
 import Zahlenbereiche from "@/components/zahlenbereiche/Zahlenbereiche";
@@ -79,6 +80,7 @@ const TOOLS: { id: string; icon: string; label: string; node: ReactNode }[] = [
   { id: "stellenwert", icon: "🔢", label: "Stellenwerttafeln", node: <Stellenwert /> },
   { id: "schriftlich", icon: "✏️", label: "Schriftliche Rechenverfahren", node: <Schriftlich /> },
   { id: "aehnlichkeit", icon: "🔍", label: "Ähnlichkeit und Maßstab", node: <Aehnlichkeit /> },
+  { id: "strahlensaetze", icon: "📏", label: "Strahlensätze", node: <Strahlensaetze /> },
   { id: "lgs", icon: "🔀", label: "Lineare Gleichungssysteme", node: <Lgs /> },
   { id: "brueche", icon: "🍕", label: "Brüche", node: <Brueche /> },
   { id: "zahlenbereiche", icon: "🪆", label: "Zahlenbereiche", node: <Zahlenbereiche /> },

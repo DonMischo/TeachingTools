@@ -1,9 +1,12 @@
 "use client";
-/** Übungen zu Streckfaktor, ähnlichen Dreiecken, Fläche, Maßstab und Strahlensätzen — mit Rechenweg und ggf. Skizze. */
-import { useState } from "react";
-import { aufgabe, AUFGABEN_ARTEN, type AufgabenArt } from "@/lib/aehnlichkeit";
+/**
+ * Übungen mit Rechenweg (Abschnitte in $…$ als Formel). Standard: die Aufgaben
+ * von »Ähnlichkeit und Maßstab«. Die Strahlensätze-Sim gibt eigene Arten,
+ * Erzeuger und eine Skizze je Aufgabe hinein.
+ */
+import { useState, type ReactNode } from "react";
+import { aufgabe, AUFGABEN_ARTEN, type Aufgabe } from "@/lib/aehnlichkeit";
 import { useMelden } from "@/components/mathe/MatheStand";
-import { StrahlFigur } from "./StrahlFigur";
 import { Tex } from "@/components/Tex";
 
 /** Eine Rechenweg-Zeile: Text, Abschnitte in $…$ werden als Formel gesetzt */
@@ -11,16 +14,22 @@ function WegZeile({ zeile }: { zeile: string }) {
   return <>{zeile.split("$").map((t, i) => (i % 2 ? <span key={i} className="text-lg"><Tex tex={t} /></span> : <span key={i}>{t}</span>))}</>;
 }
 
-export default function Ueben({ arten }: { arten?: readonly AufgabenArt[] }) {
-  const liste = arten ? AUFGABEN_ARTEN.filter(x => arten.includes(x.id)) : AUFGABEN_ARTEN;
-  const [art, setArt] = useState<AufgabenArt>(liste[0].id);
-  const [a, setA] = useState(() => aufgabe(liste[0].id));
+type Art = { id: string; label: string };
+
+export default function Ueben<A extends Aufgabe = Aufgabe>({ arten = AUFGABEN_ARTEN, erzeuge = aufgabe as unknown as (id: string) => A, bild }: {
+  arten?: readonly Art[];
+  erzeuge?: (id: string) => A;
+  /** Skizze zur Aufgabe, z. B. die Strahlensatzfigur */
+  bild?: (a: A) => ReactNode;
+}) {
+  const [art, setArt] = useState(arten[0].id);
+  const [a, setA] = useState(() => erzeuge(arten[0].id));
   const [eingabe, setEingabe] = useState("");
   const [ok, setOk] = useState<null | boolean>(null);
   const [weg, setWeg] = useState(false);
   const [stand, setStand] = useState({ r: 0, g: 0 });
   const melden = useMelden();
-  const neu = (x: AufgabenArt = art) => { setA(aufgabe(x)); setEingabe(""); setOk(null); setWeg(false); };
+  const neu = (x: string = art) => { setA(erzeuge(x)); setEingabe(""); setOk(null); setWeg(false); };
   const pruefe = () => {
     const t = eingabe.replace(/\s/g, "");
     // 25.000 = Tausenderpunkt, 2,5 und 2.5 = Komma
@@ -29,16 +38,16 @@ export default function Ueben({ arten }: { arten?: readonly AufgabenArt[] }) {
     const r = Math.abs(v - a.loesung) <= Math.max(0.01, Math.abs(a.loesung) * 0.01);
     if (ok === null) setStand(s => ({ r: s.r + (r ? 1 : 0), g: s.g + 1 }));
     setOk(r);
-    melden.geprueft(art, r, `${AUFGABEN_ARTEN.find(x => x.id === art)!.label}: ${eingabe.trim()}${a.einheit ? " " + a.einheit : ""}${weg ? " (mit Rechenweg)" : ""}`);
+    melden.geprueft(art, r, `${arten.find(x => x.id === art)!.label}: ${eingabe.trim()}${a.einheit ? " " + a.einheit : ""}${weg ? " (mit Rechenweg)" : ""}`);
   };
   return (
     <div className="card p-4 flex flex-col gap-3">
       <div className="flex flex-wrap gap-1.5 items-center">
-        {liste.map(x => <button key={x.id} className={`chip ${art === x.id ? "chip-on" : ""}`} onClick={() => { setArt(x.id); neu(x.id); }}>{x.label}</button>)}
+        {arten.map(x => <button key={x.id} className={`chip ${art === x.id ? "chip-on" : ""}`} onClick={() => { setArt(x.id); neu(x.id); }}>{x.label}</button>)}
         {stand.g > 0 && <span className="text-sm font-bold ml-3">{stand.r} / {stand.g} richtig</span>}
       </div>
       <p className="text-lg">{a.frage}</p>
-      {a.figur && <StrahlFigur f={a.figur} />}
+      {bild?.(a)}
       <div className="flex flex-wrap items-center gap-2">
         <input className="input w-36" value={eingabe} onChange={e => setEingabe(e.target.value)} onKeyDown={e => { if (e.key === "Enter") pruefe(); }} aria-label="Antwort" />
         {a.einheit && <span className="font-bold">{a.einheit}</span>}

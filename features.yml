@@ -520,6 +520,29 @@ simulationen:
       - Fehlersuche mit 13 Fällen und Windows-Werkzeugen (ipconfig, ping, nslookup, tracert)
       - Als TaskCrawler-Werkzeug mit festem Reiter und Modell
       - "Sitzungs-Dashboard: Mission-Stufen (Fehlversuche, Hilfe, Sterne) und Fehlersuche als Aufgaben, Missionspunkte als Rangliste, Verlauf"
+  - id: hacking
+    name: Cyberspace – Hacking-Spiele
+    kann:
+      - Mainboard von oben: ein Daten-Käfer fährt über rechtwinklige Leiterbahnen (mit laufenden Energieschüben) zu Bauteilen (CPU, RAM, Chipsatz, Netzwerk, Audio, BIOS, TPM, M.2, PCIe, Spannungsregler, Kühler); die Kamera folgt dicht über dem Board, darunter pulsieren Datentürme und Wellen. Pfeiltasten/WASD, Klick fährt hin, E oder Enter startet; beim Anhalten erklärt eine Zeile, was das Bauteil tut
+      - Breach-Protokoll (Vorbild Cyberpunk 2077) - Code-Matrix, abwechselnd Zeile und Spalte, Folgen im Puffer verketten, mit Zeitlimit; drei Schwierigkeiten (5×5 Puffer 7, 6×6 Puffer 9, 7×7 Puffer 11) mit längeren Folgen, immer lösbar, Zug zurück, Zeit startet erst mit dem ersten Feld
+      - Terminal-Knacker (Fallout) - Passwort unter Datenmüll erraten, drei Terminals mit 5, 6 und 7 Buchstaben, wahlweise mit Klammer-Tricks (Klammerpaare entfernen ein falsches Wort oder füllen die Versuche auf)
+      - Knoten-Übernahme (Deus Ex) - Netz Knoten für Knoten bis zum Kern erobern, steigender Alarm, feste Knoten und Datenknoten; Variante Mankind Divided mit Dunkelheit (nur Nachbarn sichtbar) und unsichtbaren Firewalls
+      - Rohrleitung (BioShock) - Rohrstücke drehen, bis der Datenstrom von der Quelle zum Ziel fließt, drei Leitungen mit 4×4, 5×5 und 6×6
+      - Matrix-Lauf (Shadowrun) - rundenweise an ICE-Wächtern vorbei zum Host, sechs Ebenen, jede per Suche als lösbar geprüft
+      - Der Anruf - Social Engineering per Gespräch durchspielen; Infos aus der Vorbereitung öffnen Antworten, der Verlauf springt ans Ende, die Auswertung nennt die Warnzeichen
+      - Segment-Hack (Vorbild D1ALogue) - rundes Rad aus Ringen und Sektoren, Segmente per Ziehen über mehrere Felder bewegen (Vorschau, Rechtsklick bricht ab, jeder Zug kostet Akku), Segmente fallen von außen zum Kern nach, Leuchtlinie von Mitte zu Mitte, Gleit-, Fall- und Verschmelz-Animationen, aufsteigende Punktezahlen, drei gleiche (Farbe und Stufe) verschmelzen zur nächsten Stufe, vier laden die Farbe auf, drei Ladungen färben ein Segment um; Viren breiten sich aus, Bomben sprengen Nachbarn, blockierte und verschmolzene Felder; Akku begrenzt die Züge; acht Ebenen mit wechselnden Zielen (Punkte, Stufen, Aufladen, Viren löschen, Bomben entschärfen)
+      - Weitere acht Spiele auf demselben Mainboard
+      - Nadel-Hack (BioShock 2) - pendelnde Nadel in der grünen Zone stoppen, blauer Kern gibt Bonus, rote Zonen lösen Alarm aus, fünf Runden
+      - Code-Abgleich (Mass Effect 2) - aus ähnlichen Datenblöcken den passenden zum Zielcode finden, drei Runden gegen die Zeit
+      - Datenstrom (Mass Effect 1) - zugweise über Spuren voller Pakete, jedes Feld per Suche als lösbar geprüft
+      - Schaltkreis (Watch Dogs) - Knoten samt Nachbarn umschalten, bis alles leuchtet, 3×3 bis 5×5, immer lösbar
+      - Quickhacks (Cyberpunk 2077) - Rundenstrategie: RAM als Energie, mehrere Hacks pro Zug, Gegnerabsichten sichtbar; Drohne, Wachposten mit Schild, Heiler, Kanone; Netzschock-Spam verliert (per Test belegt), eine Anleitung für Kinder im Spiel
+      - Server-Lauf (Deus Ex, Breach-Modus) - Arcade-Lauf, Daten sammeln und Firewalls ausweichen, immer ein Ausweg
+      - Konsolen-Hack (Hacknet) - Dateibaum per ls, cd, cat durchsuchen und mit login hineinkommen, drei Server
+      - Assembler (TIS-100) - Mini-Programm mit IN, OUT, ADD, SUB, NEG, SAV, SWP schreiben, sechs Aufgaben, weniger Zeilen = mehr Punkte
+      - Zahlenschloss (Uplink) - Code aus vier Symbolen mit Treffer und Beinahe knacken
+      - Als TaskCrawler-Werkzeug mit festem Spiel
+      - Sitzungs-Dashboard - Bestwert je Spiel, Summe als Rangliste, Verlauf
   - id: dla
     name: Fraktales Wachstum
     kann:
@@ -1181,11 +1204,20 @@ simulationen:
     kann:
       - "Zentrische Streckung mit ziehbarem Zentrum, k von −3 bis 3, Strahlen, Seitenverhältnisse, Umfang und Fläche"
       - "Ähnlichkeitssätze und Dreieck zum Selberbauen mit Ähnlichkeitsprüfung"
-      - "Strahlensätze: V- und X-Figur zum Ziehen mit live gemessenen Verhältnissen, Parallele lösbar (Umkehrung), Erklärkarten, Vorführen an Baumschatten, Daumensprung und Lochkamera"
       - "Maßstab umrechnen in beide Richtungen, Verkleinerung und Vergrößerung, Beispielbild je Maßstab zum Nachmessen (Karten, Modellbahn, Bauplan, Lageplan, Lupe, Mikroskop)"
-      - "Übungen: Streckfaktor, fehlende Seite, Fläche, Karte, Plan, Maßstab bestimmen, 1. und 2. Strahlensatz (mit Skizze), Strahlensatz im Alltag"
+      - "Übungen: Streckfaktor, fehlende Seite, Fläche, Karte, Plan, Maßstab bestimmen"
       - "Spiel Zoom-Treffer: Zentrum und Streckfaktor finden, fünf Runden, drei Stufen"
       - "Sitzungsstand fürs Dashboard: Übungen je Art (Matrix, richtig/geprüft), Zoom-Treffer-Runden und Bestwert; Verlauf je Person"
+  - id: strahlensaetze
+    name: Strahlensätze
+    faehigkeiten: {use: [true, true]}
+    kann:
+      - "V- und X-Figur zum Ziehen (Zentrum, Strahlen, Parallele), Bögen markieren die benutzten Strecken, Längen per Überfahren oder Schalter"
+      - "1. Strahlensatz (auch mit Abschnitten) und 2. Strahlensatz mit live gemessenen Verhältnissen; Parallele lösbar für die Umkehrung"
+      - "Erklärkarten: Figur, beide Sätze, Zusammenhang mit der zentrischen Streckung, Umkehrung, Rechenweg"
+      - "Vorführen: Baumhöhe per Schatten, Daumensprung, Lochkamera als Bruchgleichung Schritt für Schritt, Rechenweg wie die Gleichungswaage"
+      - "Übungen: 1. und 2. Strahlensatz (V und X, mit Skizze), Strahlensatz im Alltag; Rechenweg mit Brüchen"
+      - "Sitzungsstand fürs Dashboard: Übungen je Art (Matrix, richtig/geprüft); Verlauf je Person"
   - id: schriftlich
     name: Schriftliche Rechenverfahren
     faehigkeiten: {use: [true, true]}
@@ -1235,6 +1267,8 @@ tools:
     faehigkeiten: {use: [true, false], host: [true, false]}
     kann:
       - Anonymes Stundenfeedback mit Frage und optional 1 bis 5 Sternen
+      - Frage, Titel und Sterneskala nachträglich bearbeiten, auch während das Ticket läuft
+      - Rückmeldung bzw. Musterlösung hinterlegen - die Klasse sieht sie nach dem Abschicken oder beim Schließen
   - id: auktion
     name: Auktion
     faehigkeiten: {use: [true, false], host: [true, false]}
@@ -1341,7 +1375,8 @@ sport:
     faehigkeiten: {use: [true, false], create: [true, false]}
     kann:
       - K.-o., Jeder gegen Jeden, Paarungsturnier
-      - Wertung, Punkte und Rangfolge einstellbar
+      - Spielwertung einstellbar (Fußball, Klassisch, Tennis, eigene)
+      - mehrere Wertungen zugleich (Gesamt, Gruppe, Klassenstufe, je auch ♂/♀), jede mit eigener Punktestaffelung
       - Teilnehmende aus Klassen, Schülern, freien Namen oder Lehrerteams
   - id: sportfest
     name: Sportfest

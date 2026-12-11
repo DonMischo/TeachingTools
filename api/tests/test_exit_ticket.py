@@ -104,6 +104,35 @@ def test_clone_copies_the_question_into_a_fresh_session(client, db, teacher, tea
     assert client.post(f"{PREFIX}/NOPE12/clone", headers=head(teacher)).status_code == 404
 
 
+def test_patch_edits_ticket_and_sets_solution(client, db, teacher, teacher2, admin, session):
+    url = f"{PREFIX}/{session['code']}"
+    r = client.patch(url, headers=head(teacher), json={
+        "title": "Neu", "question": "Warum?", "rating_enabled": False, "solution": " Weil. ",
+    })
+    assert r.status_code == 200, r.text
+    s = db.query(ExitTicketSession).filter_by(code=session["code"]).one()
+    db.refresh(s)
+    assert (s.title, s.question, s.rating_enabled, s.solution) == ("Neu", "Warum?", False, "Weil.")
+    assert client.get(PREFIX, headers=head(teacher)).json()[0]["solution"] == "Weil."
+
+    # Die Loesung ist fuer Unangemeldete erst nach dem Schliessen sichtbar.
+    assert client.get(url).json()["solution"] is None
+    s.status = "closed"
+    db.flush()
+    assert client.get(url).json()["solution"] == "Weil."
+
+    # Leerer String loescht, leere Frage wird abgelehnt.
+    assert client.patch(url, headers=head(teacher), json={"solution": ""}).status_code == 200
+    db.refresh(s)
+    assert s.solution is None
+    assert client.patch(url, headers=head(teacher), json={"question": "  "}).status_code == 422
+
+    # Fremde Lehrkraefte duerfen nicht, Admins schon.
+    assert client.patch(url, headers=head(teacher2), json={"title": "x"}).status_code == 403
+    assert client.patch(url, headers=head(admin), json={"title": "x"}).status_code == 200
+    assert client.patch(f"{PREFIX}/NOPE12", headers=head(teacher), json={"title": "x"}).status_code == 404
+
+
 def test_delete_is_creator_or_admin_only(client, db, teacher, teacher2, admin, session):
     assert client.delete(f"{PREFIX}/{session['code']}", headers=head(teacher2)).status_code == 403
     assert client.delete(f"{PREFIX}/{session['code']}", headers=head(admin)).status_code == 204

@@ -467,3 +467,63 @@ class TestResultsMatchFinish:
         assert all(isinstance(v, int) for v in self._pts(fin).values())
         assert self._pts(res) == self._pts(fin)
         assert res.get("class_awarded") == fin.get("class_awarded")
+
+
+class TestWertungen:
+    """Mehrere Wertungen gleichzeitig, jede mit eigener Punktestaffelung."""
+
+    def _rr(self, client, token, wertungen, teilnehmer):
+        w = _create_wettkampf(client, token, type="round_robin", wertungen=wertungen)
+        wid = w["id"]
+        for name, group, gender in teilnehmer:
+            p = _add_participant(client, token, wid, name)
+            client.patch(f"/api/wettkampf/{wid}/participants/{p['id']}",
+                       json={"group": group, "gender": gender}, headers=auth(token))
+        data = _generate(client, token, wid)
+        order = [t[0] for t in teilnehmer]  # earlier name beats later name
+        for m in data["matches"]:
+            a, b = m["p1"], m["p2"]
+            win = a if order.index(a["name"]) < order.index(b["name"]) else b
+            _set_result(client, token, wid, m["id"], win["id"])
+        fin = client.post(f"/api/wettkampf/{wid}/finish", headers=auth(token)).json()
+        return wid, {e["participant"]["name"]: e["points"] for e in fin["awarded"]}
+
+    def test_create_stores_wertungen_and_derives_max(self, client, teacher_token):
+        w = _create_wettkampf(client, teacher_token, wertungen=[
+            {"art": "gesamt", "punkte": [100, 60], "trost": 5},
+            {"art": "gruppe", "punkte": [30], "trost": 2},
+        ])
+        assert [x["art"] for x in w["wertungen"]] == ["gesamt", "gruppe"]
+        assert w["max_points"] == 100 and w["trostpreis_points"] == 2
+
+    def test_invalid_wertung_rejected(self, client, teacher_token):
+        for bad in ([{"art": "quatsch", "punkte": [1]}],
+                    [{"art": "gesamt", "punkte": []}],
+                    [{"art": "gesamt", "punkte": [5]}, {"art": "gesamt", "punkte": [3]}]):
+            r = client.post("/api/wettkampf", json={"title": "X", "type": "knockout", "wertungen": bad},
+                            headers=auth(teacher_token))
+            assert r.status_code == 400, bad
+
+    def test_points_add_up_across_wertungen(self, client, teacher_token):
+        _, pts = self._rr(client, teacher_token, [
+            {"art": "gesamt", "punkte": [100, 60], "trost": 5},
+            {"art": "gruppe", "punkte": [30], "trost": 2},
+        ], [("A", "X", None), ("B", "Y", None), ("C", "X", None), ("D", "Y", None)])
+        # Gesamt: A 1., B 2., C/D Rest — Gruppe X: A 1., C Rest — Gruppe Y: B 1., D Rest
+        assert pts == {"A": 130, "B": 90, "C": 7, "D": 7}
+
+    def test_gender_wertung_ranks_m_and_f_separately(self, client, teacher_token):
+        _, pts = self._rr(client, teacher_token, [
+            {"art": "gesamt_mf", "punkte": [50], "trost": 1},
+        ], [("A", None, "m"), ("B", None, "m"), ("C", None, "f"), ("D", None, "f")])
+        assert pts == {"A": 50, "B": 1, "C": 50, "D": 1}
+
+    def test_update_switches_to_wertungen_and_allows_generate(self, client, teacher_token):
+        w = _create_wettkampf(client, teacher_token)
+        wid = w["id"]
+        for n in ("A", "B"):
+            _add_participant(client, teacher_token, wid, n)
+        r = client.put(f"/api/wettkampf/{wid}", json={"wertungen": [{"art": "gesamt", "punkte": [9], "trost": 1}]},
+                       headers=auth(teacher_token))
+        assert r.status_code == 200 and r.json()["wertungen"][0]["punkte"] == [9]
+        _generate(client, teacher_token, wid)

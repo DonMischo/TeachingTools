@@ -82,7 +82,8 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Vierecke** — Formeln, Umfang und Fläche mit Herleitung als Trickfilm
 - **Kreis** — π herleiten, Geraden am Kreis, Kreisteile
 - **Körper** — 3D-Körper, Netze, Bastelbogen, Risse und Rechenspiele
-- **Ähnlichkeit und Maßstab** — zentrische Streckung, Strahlensätze und Maßstab
+- **Ähnlichkeit und Maßstab** — zentrische Streckung und Maßstab
+- **Strahlensätze** — V- und X-Figur zum Ziehen, Vorführen an Alltagsbeispielen, Übungen mit Skizze
 - **Trigonometrie** — Einheitskreis, Funktionsgraphen, Dreiecksrechner, Pendel
 - **Funktionen und Koordinatensystem** — Term, Tabelle und Graph verbunden, dazu ein Koordinaten-Jump'n'Run
 - **Quadratische Funktionen** — Unterrichtseinheit von der Normalparabel bis zur p-q-Formel
@@ -98,6 +99,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Atommodelle** — fünf Atommodelle, Bindungs- und Lewis-Labor, Teilchenmodell
 - **Strukturformeln** — IUPAC-Namen eintippen, Strukturformel und 3D-Modell entstehen
 - **Baumleben** — ein Baum vom Samen bis zum Humus, Fotosynthese, Bestimmen, Spiel
+- **Cyberspace – Hacking-Spiele** — sechzehn Minispiele nach Vorbildern aus Computerspielen auf einem Mainboard von oben: ein Daten-Käfer fährt über Leiterbahnen zu Bauteilen (CPU, RAM, Netzwerk …)
 - **Fraktales Wachstum** — diffusionsbegrenzte Aggregation in 2D und 3D
 
 **[Geografie](https://github.com/DonMischo/TeachingTools/wiki/Sim-Geografie)**
@@ -142,7 +144,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 
 - **[Schreibraum](https://github.com/DonMischo/TeachingTools/wiki/Tools#schreibraum)** — die Klasse schreibt gemeinsam an einem Text
 - **[Umfrage](https://github.com/DonMischo/TeachingTools/wiki/Tools#umfrage)** — viele Fragetypen, live oder zum Selbstausfüllen
-- **[Exit Ticket](https://github.com/DonMischo/TeachingTools/wiki/Tools#exit-ticket)** — anonymes Feedback am Stundenende
+- **[Exit Ticket](https://github.com/DonMischo/TeachingTools/wiki/Tools#exit-ticket)** — anonymes Feedback am Stundenende, nachträglich bearbeitbar, mit optionaler Rückmeldung/Musterlösung
 - **[Auktion](https://github.com/DonMischo/TeachingTools/wiki/Tools#auktion)** — Haussprecher bieten mit Hauspunkten
 - **[Tafelorganizer](https://github.com/DonMischo/TeachingTools/wiki/Tools#tafelorganizer)** — Beamer-Ansicht mit Uhr, Timer und Markdown-Notizen, Widgets skalierbar, Ruhe-Safari als Hintergrund
 - **[Ruhe-Safari](https://github.com/DonMischo/TeachingTools/wiki/Tools#ruhe-safari)** — Lautstärke-Begleiter für den Beamer: in der Stille zeigen sich scheue Tiere, in sieben Sagenwelten und im Zauberland auch 108 animierte Fabelwesen, nach Größe gestaffelt und in ihrem Lebensraum

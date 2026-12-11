@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
 import { WettkampfOut, ParticipantStats } from "@/lib/api";
+import { wertungLabel } from "../Wertungen";
 
 const MEDAL = ["🥇", "🥈", "🥉"];
 const TYPE_LABEL: Record<string, string> = {
@@ -13,6 +14,12 @@ const RANKING_LABEL: Record<string, string> = {
   per_group: "Pro Gruppe",
   both: "Gruppe + Gesamt",
 };
+
+/** Gewählte Wertungen mit ihrer Staffel, sonst der alte Ranglistenmodus */
+function wertungText(w: WettkampfOut): string {
+  if (!w.wertungen?.length) return RANKING_LABEL[w.ranking_mode] ?? w.ranking_mode;
+  return w.wertungen.map(x => `${wertungLabel(x.art)} (${x.punkte.join("/")}, Rest ${x.trost})`).join(" · ");
+}
 
 interface AwardedEntry {
   participant: { name: string };
@@ -128,7 +135,7 @@ export default function AuswertungView({ w, awarded, classAwarded, onClose }: Pr
               <div className="text-right text-sm text-gray-400 shrink-0 ml-6">
                 <div>{date}</div>
                 <div className="mt-1">{TYPE_LABEL[w.type] ?? w.type}</div>
-                <div>{RANKING_LABEL[w.ranking_mode] ?? w.ranking_mode}</div>
+                <div>{w.wertungen?.length ? w.wertungen.map(x => wertungLabel(x.art)).join(" + ") : RANKING_LABEL[w.ranking_mode] ?? w.ranking_mode}</div>
               </div>
             </div>
           </div>
@@ -306,7 +313,7 @@ export default function AuswertungView({ w, awarded, classAwarded, onClose }: Pr
               <span>Wertungssystem: <strong className="text-gray-800">{w.scoring_system}</strong> ({w.win_points}-{w.draw_points}-{w.loss_points})</span>
               <span>Max. Hauspunkte: <strong className="text-gray-800">{w.max_points}</strong></span>
               <span>Trostpreis: <strong className="text-gray-800">{w.trostpreis_points}</strong></span>
-              <span>Ranglistenmodus: <strong className="text-gray-800">{RANKING_LABEL[w.ranking_mode]}</strong></span>
+              <span>Wertungen: <strong className="text-gray-800">{wertungText(w)}</strong></span>
               <span>Teilnehmer: <strong className="text-gray-800">{w.participants.length}</strong></span>
             </section>
           </div>

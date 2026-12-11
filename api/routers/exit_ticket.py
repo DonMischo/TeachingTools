@@ -50,6 +50,14 @@ class SessionCreate(BaseModel):
     title: str
     question: str
     rating_enabled: bool = True
+    solution: str | None = None
+
+
+class SessionPatch(BaseModel):
+    title: str | None = None
+    question: str | None = None
+    rating_enabled: bool | None = None
+    solution: str | None = None  # "" loescht die Rueckmeldung
 
 
 class SessionSummary(BaseModel):
@@ -58,6 +66,7 @@ class SessionSummary(BaseModel):
     title: str
     question: str
     rating_enabled: bool
+    solution: str | None = None
     status: str
     response_count: int
     created_at: datetime
@@ -83,7 +92,7 @@ def list_sessions(
     return [
         SessionSummary(
             id=s.id, code=s.code, title=s.title, question=s.question,
-            rating_enabled=s.rating_enabled, status=s.status,
+            rating_enabled=s.rating_enabled, solution=s.solution, status=s.status,
             response_count=len(s.responses), created_at=s.created_at,
         )
         for s in sessions
@@ -101,6 +110,7 @@ def create_session(
         title=body.title,
         question=body.question,
         rating_enabled=body.rating_enabled,
+        solution=(body.solution or "").strip() or None,
         created_by=current.id,
     )
     db.add(s)
@@ -124,6 +134,7 @@ def clone_session_impl(db: Session, code: str, teacher: Teacher) -> ExitTicketSe
         title=template.title,
         question=template.question,
         rating_enabled=template.rating_enabled,
+        solution=template.solution,
         created_by=teacher.id,
     )
     db.add(s)
@@ -142,6 +153,51 @@ def clone_session(
     return {"id": s.id, "code": s.code}
 
 
+@router.patch("/{code}", dependencies=[Depends(require_capability("exit-ticket", "host"))])
+async def update_session(
+    code: str,
+    body: SessionPatch,
+    db: Session = Depends(get_db),
+    current: Teacher = Depends(get_current_teacher),
+):
+    """Titel, Frage, Sternebewertung und Rueckmeldung nachtraeglich aendern —
+    auch waehrend das Ticket laeuft. Nur die Besitzerin (oder ein Admin)."""
+    s = db.query(ExitTicketSession).filter_by(code=code).first()
+    if not s:
+        raise HTTPException(404, "Session not found")
+    if s.created_by != current.id and current.role != "admin":
+        raise HTTPException(403)
+
+    if body.title is not None:
+        if not body.title.strip():
+            raise HTTPException(422, "Titel darf nicht leer sein")
+        s.title = body.title.strip()[:200]
+    if body.question is not None:
+        if not body.question.strip():
+            raise HTTPException(422, "Frage darf nicht leer sein")
+        s.question = body.question.strip()
+    if body.rating_enabled is not None:
+        s.rating_enabled = body.rating_enabled
+    if body.solution is not None:
+        s.solution = body.solution.strip() or None
+    db.commit()
+    db.refresh(s)
+
+    public = {
+        "title": s.title, "question": s.question, "rating_enabled": s.rating_enabled,
+        "solution": s.solution,
+    }
+    await mgr.send_teachers(code, {"event": "updated", **public})
+    # Die Rueckmeldung geht nicht an alle Schueler·innen live raus — sie sehen
+    # sie erst nach dem Abschicken bzw. wenn das Ticket zu ist.
+    await mgr.broadcast_students(code, {
+        "event": "updated", "title": s.title, "question": s.question,
+        "rating_enabled": s.rating_enabled,
+        **({"solution": s.solution} if s.status == "closed" else {}),
+    })
+    return {**public, "status": s.status}
+
+
 @router.get("/{code}")
 def get_session(
     code: str,
@@ -154,6 +210,7 @@ def get_session(
     return {
         "id": s.id, "code": s.code, "title": s.title, "question": s.question,
         "rating_enabled": s.rating_enabled, "status": s.status,
+        "solution": s.solution if s.status == "closed" else None,
     }
 
 
@@ -230,6 +287,7 @@ async def exit_ticket_ws(
             "title": s.title,
             "question": s.question,
             "rating_enabled": s.rating_enabled,
+            "solution": s.solution,
             "responses": [_response_dict(r) for r in s.responses],
             "participant_count": mgr.student_count(code),
         })
@@ -241,6 +299,7 @@ async def exit_ticket_ws(
             "title": s.title,
             "question": s.question,
             "rating_enabled": s.rating_enabled,
+            "solution": s.solution if s.status == "closed" else None,
         })
         await mgr.send_teachers(code, {"event": "participant_joined", "count": mgr.student_count(code)})
 
@@ -259,6 +318,7 @@ async def exit_ticket_ws(
                     s.status = "closed"
                     db.commit()
                     await mgr.send_teachers(code, {"event": "closed"})
+                    await mgr.broadcast_students(code, {"event": "closed", "solution": s.solution})
 
             else:
                 if action == "submit" and s.status == "open":
@@ -295,7 +355,7 @@ async def exit_ticket_ws(
                     db.commit()
                     db.refresh(existing)
 
-                    await websocket.send_json({"event": "submitted"})
+                    await websocket.send_json({"event": "submitted", "solution": s.solution})
                     await mgr.send_teachers(code, {
                         "event": "new_response",
                         "response": _response_dict(existing),

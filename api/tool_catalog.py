@@ -157,6 +157,9 @@ CATALOG: list[CatalogTool] = [
     CatalogTool("aehnlichkeit", "🔍 Ähnlichkeit und Maßstab", "🔍", "simulationen", {
         "use": _cap(True, True),
     }),
+    CatalogTool("strahlensaetze", "📏 Strahlensätze", "📏", "simulationen", {
+        "use": _cap(True, True),
+    }),
     CatalogTool("schriftlich", "✏️ Schriftliche Rechenverfahren", "✏️", "simulationen", {
         "use": _cap(True, True),
     }),
@@ -244,6 +247,10 @@ CATALOG: list[CatalogTool] = [
     }),
     # Fraktales Wachstum: diffusionsbegrenzte Aggregation in 2D und 3D.
     CatalogTool("dla", "🪸 Fraktales Wachstum", "🪸", "simulationen", {
+        "use": _cap(True, True),
+    }),
+    # Cyberspace: sechzehn Hacking-Minispiele im isometrischen Neon-Netz.
+    CatalogTool("hacking", "🕶️ Cyberspace – Hacking-Spiele", "🕶️", "simulationen", {
         "use": _cap(True, True),
     }),
     # Stadtentwicklung: roemische, europaeische und amerikanische Staedte auf
