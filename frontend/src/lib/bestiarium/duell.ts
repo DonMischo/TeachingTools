@@ -148,9 +148,10 @@ const k = (id: string): Karte => {
   return x;
 };
 
-export function deckGueltig(ids: string[], sterne = DECK_STERNE, karten = DECK_KARTEN): boolean {
+export function deckGueltig(ids: string[], sterne = DECK_STERNE, karten = DECK_KARTEN, drei = Infinity): boolean {
   return ids.length === karten && new Set(ids).size === ids.length
-    && ids.reduce((n, id) => n + (karteMit(id)?.sterne ?? 99), 0) <= sterne;
+    && ids.reduce((n, id) => n + (karteMit(id)?.sterne ?? 99), 0) <= sterne
+    && ids.filter(id => karteMit(id)?.sterne === 3).length <= drei;
 }
 
 function mischen<T>(xs: T[], zufall: () => number): T[] {

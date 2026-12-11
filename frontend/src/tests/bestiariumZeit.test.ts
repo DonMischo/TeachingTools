@@ -72,3 +72,23 @@ describe("Bettrolle und Lockplätze auf der Karte", () => {
     expect(typeof markierungen).toBe("function");
   });
 });
+
+import { KARTEN as ALLE_KARTEN } from "@/lib/bestiarium/daten";
+import { STANDARD_SAAT, weltFuer, wesenPlan } from "@/lib/bestiarium/weltbau";
+
+describe("Gerüchte stehen auf der Karte", () => {
+  it("jedes Wesen, von dem man gehört hat, bekommt eine Markierung an seinem Fundort (auch im ungesehenen Gebiet)", () => {
+    const welt = weltFuer(STANDARD_SAAT);
+    const wesen = ALLE_KARTEN.filter(k => k.region === "village");
+    const plan = wesenPlan(welt, "village", wesen);
+    const draussen = wesen.filter(k => plan.heim.get(k.id)?.ort === "village").slice(0, 3);
+    expect(draussen.length).toBe(3);
+    const s = { ...leererStand(), karten: Object.fromEntries(draussen.map(k => [k.id, "geruecht" as const])) };
+    const marken = markierungen(welt, s, "village").filter(m => m.id?.startsWith("geruecht:"));
+    expect(marken.map(m => m.id).sort()).toEqual(draussen.map(k => `geruecht:${k.id}`).sort());
+    for (const k of draussen) expect(marken.find(m => m.id === `geruecht:${k.id}`)!.p).toEqual(plan.heim.get(k.id)!.p);
+    // getroffene Wesen haben keine Gerüchtmarkierung mehr
+    const s2 = { ...s, karten: { ...s.karten, [draussen[0].id]: "getroffen" as const } };
+    expect(markierungen(welt, s2, "village").some(m => m.id === `geruecht:${draussen[0].id}`)).toBe(false);
+  });
+});

@@ -11,14 +11,15 @@ import { Sprite as LexiSprite } from "@/components/begleiterin/Sprite";
 import { useGemerkt, usePerson } from "@/hooks/useGemerkt";
 import { useStandMelden } from "@/hooks/useSimStand";
 import { GEGENSTAENDE, KARTEN, karteMit, REGIONEN, t, texteLaden, type Karte, type Sprache, type Wert, type WesenText } from "@/lib/bestiarium/daten";
-import { abgeben, aufheben, begegnungBeimErscheinen, begleiterRadius, begleiterWaehlen, besucht, gesperrtBis, gewinnKarte, HINWEIS_PAUSE_MS, beuteKarte, schenkKarte, HAUS_PAUSE_MS, leererStand, STANDORT_PAUSE_MS, SUCH_PAUSE_MS, VERLIES_PAUSE_MS, mitStufe, tauschen, versteckt, zaehlen, type Art, type Stand } from "@/lib/bestiarium/stand";
+import { abgeben, aufheben, begegnungBeimErscheinen, begleiterRadius, begleiterWaehlen, besucht, gesperrtBis, gewinnKarte, GERUECHT_PAUSE_MS, HINWEIS_PAUSE_MS, beuteKarte, schenkKarte, HAUS_PAUSE_MS, leererStand, STANDORT_PAUSE_MS, SUCH_PAUSE_MS, VERLIES_PAUSE_MS, mitStufe, tauschen, versteckt, zaehlen, type Art, type Stand } from "@/lib/bestiarium/stand";
 import Tausch from "./Tausch";
 import { BuchIcon } from "./BuchIcon";
 import { hausVon } from "@/lib/bestiarium/weltbau";
 import { fokusText, HUETER_RANG, kannDuell, kiFuerRang, schwacheDeckGroesse, TRAINER, trainerAuf, trainerBesiegt, trainerListe, wesenFokus, wesenRang } from "@/lib/bestiarium/gegner";
 import { ersetzeAlteKarten } from "@/lib/bestiarium/stand";
+import { HART_STUDIERT, lohnFaktor, merkeDuell, sterneZuschlag, zaehltFuersLimit, zuschlag } from "@/lib/bestiarium/schwierigkeit";
 import { dunkelheit, nachtAm, ZEIT_SCHRITT_MS, phase, tageszeit, uhrzeit, zeitAbgleich } from "@/lib/bestiarium/zeit";
-import { abstandZu, aufstieg, naechsterHueter, kartenLimit, stufeNr, stufeVon, type StufeNr } from "@/lib/bestiarium/stufen";
+import { abstandZu, aufstieg, naechsterHueter, kartenLimit, stufeNr, stufeVon, trainerStufe, type StufeNr } from "@/lib/bestiarium/stufen";
 import { useGeteilteWelt } from "./geteilteWelt";
 import { ankunftAmStein, begehbar, gegenstandPlaetze, KARTEN_DER_REGIONEN, ORTE, ortName, regionVon, STADT, steinZiele, wegOffen, zufallAus, type Punkt, type RegionKarte } from "@/lib/bestiarium/welt";
 import { brauchtGeruecht, durchsuche, FEUER_GABE, fundort, PFEILE, rufe, sichtbareWesen, SCHRITT_MS, spuersinn, STANDARD_SAAT, stellen, BEWEGT_MAX, BEWEGT_RADIUS, STREIF_MS, streife, truhen as truhenAuf, WANDER_MS, weltFuer, wesenPlan, wittert, type Stelle } from "@/lib/bestiarium/weltbau";
@@ -40,7 +41,7 @@ import { KartenFeier } from "./KartenFeier";
 import { WeltKarte } from "./WeltKarte";
 import { aufdecken, mimikEntlarvt, sichten, SICHT } from "@/lib/bestiarium/weltkarte";
 import DuellBrett, { GegnerStaerke } from "./DuellBrett";
-import { aktuellesDeck, aufstellung, aufstellungGueltig, duellGroesse, eigeneKarten, gegnerDeck, startkarten, studiertVon } from "@/lib/bestiarium/deck";
+import { aktuellesDeck, aufstellung, aufstellungGueltig, duellGroesse, eigeneKarten, gegnerDeck, kraftVergleich, startkarten, studiertVon } from "@/lib/bestiarium/deck";
 import type { Stufe } from "@/lib/bestiarium/duell";
 import { WesenBild } from "./WesenBild";
 import { Vorlesen } from "./Vorlesen";
@@ -83,7 +84,7 @@ type Gegner = { gegner: string; legende?: string; stufe: Stufe; wesen?: Karte; h
   /** Duell im Innersten dieses Verlieses: Dort verbrauchte Karten stehen nicht zur Wahl */ verlies?: Verlies;
   /** Duell in der Arena: Rang und Eintritt (bei Remis zurück) */ arena?: { rang: ArenaRang; meister: string } };
 /** Ein Duell: Das Deck des Gegners steht fest, sobald man ihn fordert; die eigene Aufstellung wählt man danach (solange sie fehlt) */
-type Kampf = Gegner & { gegnerDeck: string[]; deck?: string[]; /** Karten des Gegners, die er studiert hat (Hüter alle, Trainer und Arena-Meister einen Teil) */ gegnerStudiert?: string[] };
+type Kampf = Gegner & { gegnerDeck: string[]; deck?: string[]; /** Kraft des Gegners / deine beim Start: für die Belohnung */ staerke?: number; /** Karten des Gegners, die er studiert hat (Hüter alle, Trainer und Arena-Meister einen Teil) */ gegnerStudiert?: string[] };
 const KEINE_KARTEN: string[] = [];
 /**
  * Felder an Türen und Ausgängen, auf denen niemand stehen soll: die Tür selbst und das Feld davor (wo man ankommt, wenn man herauskommt).
@@ -294,12 +295,12 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     const deck = verliesDeck(g) ?? aktuellesDeck(stand);
     if (!deck) return null;
     const schwach = g.wesen && !g.hueter && !g.trainer && !g.truhe && !g.verlies ? schwacheDeckGroesse(g.wesen) : undefined;
-    return gegnerDeck(region, g.wesen?.id ?? null, !!g.hueter, g.rang ?? 1, g.fokus, deck.length, schwach, meine.nr);
+    return gegnerDeck(region, g.wesen?.id ?? null, !!g.hueter, g.rang ?? 1, g.fokus, deck.length, schwach, meine.nr, sterneZuschlag(stand));
   };
   /** Im Verlies spielt man mit dem Deck, mit dem man hineingegangen ist: auch das Duell im Innersten (alle Karten sind dafür wieder da) */
   const verliesDeck = (g: Gegner): string[] | undefined => (g.verlies ? gangIn(stand, g.verlies.key)?.deck : undefined);
   /** Karten, die gegen diesen Gegner nicht zur Wahl stehen: im Verlies alle, die nicht im mitgebrachten Deck sind */
-  const verbrauchtBei = (g: Gegner) => { const d = verliesDeck(g); return d ? eigeneKarten(stand).filter(id => !d.includes(id)) : KEINE_KARTEN; };
+  const verbrauchtBei = (g: Gegner) => { const d = verliesDeck(g); return d ? eigeneKarten(stand).filter(id => !d.includes(id)) : stand.schwer && stand.erschoepft?.length ? stand.erschoepft : KEINE_KARTEN; };   // schwerer Modus: gespielte Dreisterne-Karten sind erschöpft
   /** Faires Duell: so viele Karten stellst du gegen dieses Deck auf */
   const groesseGegen = (g: Gegner, gd: string[]) => duellGroesse((verliesDeck(g) ?? aktuellesDeck(stand))?.length ?? 0, gd.length, eigeneKarten(stand).length - verbrauchtBei(g).length);
   /** Fordert einen Gegner: Sein Deck steht damit fest, danach wählt man die eigene Aufstellung */
@@ -310,8 +311,11 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     // Im Verlies gibt es nichts zu wählen, wenn das ganze mitgebrachte Deck antritt: gleich ins Duell
     const d = verliesDeck(g);
     // Hüter haben alle ihre Karten studiert, Trainer und Arena-Meister einen Teil nach ihrer Stufe; wilde Wesen und Mimiken keine
-    const gegnerStudiert = g.hueter || g.trainer || g.arena ? studiertVon(gd, { hueter: !!g.hueter && !g.trainer, rang: g.rang, schluessel: g.trainer ?? g.arena?.meister ?? `hueter:${region}` }) : undefined;
-    setKampf({ ...g, gegnerDeck: gd, gegnerStudiert, deck: d && groesseGegen(g, gd) === d.length && aufstellungGueltig(stand, d, d.length) ? d : undefined });
+    const gegnerStudiert = g.hueter || g.trainer || g.arena ? studiertVon(gd, { hueter: !!g.hueter && !g.trainer, rang: g.rang, schluessel: g.trainer ?? g.arena?.meister ?? `hueter:${region}`, plus: stand.schwer ? HART_STUDIERT : 0 }) : undefined;
+    // Stärkeverhältnis (Gegner / du) für die Belohnung: so, wie die Aufstellung vor dem Duell aussieht
+    const mein = aufstellung(stand, groesseGegen(g, gd), undefined, verbrauchtBei(g));
+    const staerke = mein ? kraftVergleich(gd, mein, { legende: g.legende, studiert: studierte, studiertGegner: gegnerStudiert, prozent: wahlBonus(stand).prozent }).verhaeltnis : undefined;
+    setKampf({ ...g, gegnerDeck: gd, gegnerStudiert, staerke, deck: d && groesseGegen(g, gd) === d.length && aufstellungGueltig(stand, d, d.length) ? d : undefined });
   };
   const hueterGegner = (name: string): Gegner => ({ gegner: name, stufe: "schwer", hueter: true, rang: HUETER_RANG[region] ?? 3 });
   const trainerGegner = (name: string, key: string): Gegner => ({ gegner: name, stufe: kiFuerRang(TRAINER[key].rang), rang: TRAINER[key].rang, fokus: TRAINER[key].fokus, trainer: key });
@@ -698,13 +702,20 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         setGespraech({ wer: n.name[sprache], zeilen: [de ? `Ich habe dir schon alles erzählt, was ich weiß. Komm in etwa ${min} Minute${min === 1 ? "" : "n"} wieder, dann habe ich vielleicht Neues gehört.` : `I have told you everything I know. Come back in about ${min} minute${min === 1 ? "" : "s"}; maybe I will have heard something new.`, ...(trainerId ? [t(TRAINER[trainerId].spruch, sprache)] : [])], trainer: trainerId });
         return;
       }
+      // Gemeinsame Abklingzeit: Nach einem Gerücht hat für eine Weile niemand ein neues
+      const gemeinsam = (stand.geruechtBis ?? 0) - Date.now();
+      if (gemeinsam > 0) {
+        const sek = Math.ceil(gemeinsam / 1000);
+        setGespraech({ wer: n.name[sprache], zeilen: [de ? `Gerade erst hat sich dir jemand anvertraut. Gib den Leuten noch etwa ${sek} Sekunden, dann erzählen sie dir wieder Neues.` : `Somebody has only just confided in you. Give people about ${sek} more seconds, then they will have news again.`, ...(trainerId ? [t(TRAINER[trainerId].spruch, sprache)] : [])], trainer: trainerId });
+        return;
+      }
       const neu = (k: Karte) => !stand.karten[k.id] && spielbar(k, texte[k.id]);
       const verborgen = wesen.filter(k => brauchtGeruecht(k) && neu(k));
       const kandidaten = verborgen.length ? verborgen : sicht.map(w => w.karte).filter(neu);
       const rnd = zufallAus(`${n.id}:${Object.keys(stand.karten).length}`);
       const k = kandidaten[Math.floor(rnd() * kandidaten.length)];
       if (!k) { setGespraech({ wer: n.name[sprache], zeilen: [de ? "Ich habe gerade nichts Neues gehört." : "I haven't heard anything new.", ...(trainerId ? [t(TRAINER[trainerId].spruch, sprache)] : [])], trainer: trainerId }); return; }
-      setStand(s => ({ ...mitStufe(s, k.id, "geruecht"), hinweisZeit: { ...s.hinweisZeit, [hinweisKey]: Date.now() } }));
+      setStand(s => ({ ...mitStufe(s, k.id, "geruecht"), hinweisZeit: { ...s.hinweisZeit, [hinweisKey]: Date.now() }, geruechtBis: Date.now() + GERUECHT_PAUSE_MS }));
       melden.erkundet(`Gerücht gehört: ${t(k.name, "de")}`, "geruechte");
       const wo = fundort(welt, region, wesen, k, sprache, g => t(REGIONEN[region]?.gebiete[g], sprache));
       // Nennt das Gerücht ein Versteck, zeigt sich das Wesen erst, wenn man die Stelle untersucht; sonst steht es an seinem Platz
@@ -787,6 +798,14 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const abstandHier = gegnerRangHier ? abstandZu(meine.nr, gegnerRangHier) : "gleich";
   const zuHoch = abstandHier === "zuhoch", eineHoeher = abstandHier === "eins";
   const hinweisHueter = naechsterHueter(stand);
+  /** Kraft des Gegners / deine bei einer Herausforderung jetzt (wie beim Start des Duells) */
+  const verhaeltnisVon = (g: Gegner): number | undefined => {
+    const gd = gegnerDeckVon(g);
+    const mein = gd && aufstellung(stand, groesseGegen(g, gd), undefined, verbrauchtBei(g));
+    if (!gd || !mein) return undefined;
+    const gs = g.hueter || g.trainer || g.arena ? studiertVon(gd, { hueter: !!g.hueter && !g.trainer, rang: g.rang, schluessel: g.trainer ?? g.arena?.meister ?? `hueter:${region}`, plus: stand.schwer ? HART_STUDIERT : 0 }) : undefined;
+    return kraftVergleich(gd, mein, { legende: g.legende, studiert: studierte, studiertGegner: gs, prozent: wahlBonus(stand).prozent }).verhaeltnis;
+  };
   const staerkeVon = (g: Gegner) => {
     const gd = gegnerDeckVon(g);
     const eigen = gd && aufstellung(stand, groesseGegen(g, gd), undefined, verbrauchtBei(g));
@@ -824,9 +843,18 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
           <b>{ortsName}</b>{ortsName !== regionsName && <span className="text-muted"> ({regionsName})</span>}: <span className="cursor-help" title={de ? "Karten sammeln: Sprich mit Wesen und gewinne ihre Begegnung oder ihr Duell. Auch Trainer, Mimiken und Truhen können Karten bringen." : "Collecting cards: talk to creatures and win their encounter or duel. Trainers, mimics and chests can give cards, too."}>{z.getroffen}/{z.gesamt} {de ? "Karten" : "cards"}</span> · <span className="cursor-help" title={de ? "Studierte Karten (⭐): Öffne eine gesammelte Karte im Sammelbuch und beantworte zwei Fragen zu ihrem Wiki-Text. Je mehr du studierst, desto mehr Sterne darf dein Deck haben." : "Studied cards (⭐): open a collected card in the collection and answer two questions about its wiki text. The more you study, the more stars your deck may hold."}>{z.studiert} ⭐</span>
         </span>
         {/* Uhr der Spielwelt und Bettrolle (draußen rasten: bis zum Morgen oder bis zur Nacht) */}
+        {(stand.geruechtBis ?? 0) > uhr && (
+          <span className="inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-sm tabular-nums text-muted" title={de ? "Gerüchte: Nach jedem Gerücht erzählt niemand für kurze Zeit etwas Neues. Jede Person hat zusätzlich ihre eigene Pause." : "Rumours: after each rumour nobody tells you anything new for a short time. Each person also has their own pause."}>
+            🗣️ {Math.ceil(((stand.geruechtBis ?? 0) - uhr) / 1000)} s</span>
+        )}
         <span className="inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-sm tabular-nums" title={de ? "Uhrzeit der Spielwelt: alle 2 Sekunden vergehen 5 Spielminuten (ein Tag dauert knapp 10 Minuten). Nachtwesen zeigen sich nur nachts, Tagwesen nur am Tag." : "In-game time: every 2 seconds pass 5 in-game minutes (a day lasts almost 10 minutes). Night creatures only show at night, day creatures only by day."}>
           {{ morgen: "🌅", tag: "☀️", abend: "🌇", nacht: "🌙" }[tageszeit(tagPhase)]} {uhrzeit(tagPhase)}
         </span>
+        {/* Einstellung: schwerer Modus (jederzeit ein- und ausschaltbar) */}
+        <button type="button" aria-pressed={!!stand.schwer} onClick={() => setStand(s => ({ ...s, schwer: !s.schwer, erschoepft: undefined }))}
+          className={`rounded-full border px-2 py-0.5 text-sm ${stand.schwer ? "border-bad bg-bad/10 font-semibold" : "border-line text-muted"}`}
+          title={de ? "Schwerer Modus (an/aus): Gegner spielen mit +0,25 Sternen je Karte und studieren mehr Karten, Dreisterne-Karten, die du gespielt hast, sind im nächsten Duell erschöpft. Dafür gibt es 50 % mehr Taler für gewonnene Duelle." : "Hard mode (on/off): opponents play with +0.25 stars per card and study more cards; three-star cards you played are exhausted in the next duel. In return you earn 50 % more thalers from won duels."}>
+          🔥 {de ? "Schwer" : "Hard"}{stand.schwer ? (de ? " an" : " on") : ""}</button>
         {reiter === "welt" && !karte.innen && stand.tasche.includes("bettrolle") && !(stand.lager && stand.lager.ort === ortId) && (
           <button type="button" className="btn-secondary px-2 py-1 text-sm" disabled={fenster}
             title={de ? "Bettrolle ausrollen und ein Lager mit Feuer aufschlagen; am Lager schläfst du bis zum Morgen (nachts) oder bis zur Nacht (tagsüber)" : "Unroll your bedroll and set up a camp with a fire; at the camp you sleep until morning (at night) or until night (by day)"}
@@ -862,12 +890,13 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         <Aufstellung key={kampf.gegner + (kampf.wesen?.id ?? "")} stand={stand} setStand={setStand} sprache={sprache} n={groesseGegen(kampf, kampf.gegnerDeck)}
           gegnerDeck={kampf.gegnerDeck} gegnerName={kampf.gegner} gegnerKarte={kampf.wesen} legende={kampf.legende} stufe={kampf.stufe} rang={kampf.rang} fokus={kampf.fokus}
           gesperrt={verbrauchtBei(kampf)} prozent={wahlBonus(stand).prozent}
-          onStart={deck => setKampf(kp => (kp ? { ...kp, deck } : kp))} onZurueck={() => setKampf(null)} />
+          onStart={deck => { setKampf(kp => (kp ? { ...kp, deck } : kp)); if (stand.schwer) setStand(s => ({ ...s, erschoepft: deck.filter(id => karteMit(id)?.sterne === 3) })); }} onZurueck={() => setKampf(null)} />
       ) : kampf ? (
         <DuellBrett key={kampf.gegner + (kampf.wesen?.id ?? "")} deck={kampf.deck ?? KEINE_KARTEN} gegnerDeck={kampf.gegnerDeck} meineStufe={meine.nr}
-          gegnerRang={kampf.rang} hoeher={!!(kampf.trainer || kampf.hueter) && abstandZu(meine.nr, kampf.rang ?? 0) === "eins"} fokus={kampf.fokus} gegnerName={kampf.gegner} gegnerKarte={kampf.wesen} legende={kampf.legende} stufe={kampf.stufe} sprache={sprache} bonus={duellBonus(stand)} wahlBonus={wahlBonus(stand)} studiert={studierte} gegnerStudiert={kampf.gegnerStudiert}
+          gegnerRang={kampf.rang} hoeher={!!(kampf.trainer || kampf.hueter) && abstandZu(meine.nr, kampf.rang ?? 0) === "eins"} menschen={!!(kampf.trainer || kampf.hueter || kampf.arena)} fokus={kampf.fokus} gegnerName={kampf.gegner} gegnerKarte={kampf.wesen} legende={kampf.legende} stufe={kampf.stufe} sprache={sprache} bonus={duellBonus(stand)} wahlBonus={wahlBonus(stand)} studiert={studierte} gegnerStudiert={kampf.gegnerStudiert}
           onEnde={ende => {
             const k = kampf.wesen;
+            setStand(s => merkeDuell(s, ende));   // Siegesserie: davon hängt ab, wie stark die nächsten Gegner werden
             // Beute: Trainer (beim ersten Sieg) und Mimiken geben eine Karte aus ihrem Deck
             const beute = (): { id: string; doppelt: boolean } | null => {
               const id = beuteKarte(kampf.gegnerDeck, stand, zufallAus(`beute:${kampf.gegner}:${stand.siege ?? 0}`), [MIMIK]);
@@ -881,11 +910,20 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
             };
             const frischGewonnen = !!k && (stand.begegnet?.[k.id] ?? 0) > Date.now() - 5000;   // Doppelmeldung: nichts zweimal auszahlen
             if (ende === "sieg0" && !frischGewonnen) {
-              const lohn = kampf.arena ? 0 : kampf.trainer ? (trainerBesiegt(stand.trainer, kampf.trainer) ? 3 : 15) * (kampf.rang ?? 1) : duellLohn(k?.sterne ?? 3, !!kampf.hueter);
+              const lohn0 = kampf.arena ? 0 : kampf.trainer ? (trainerBesiegt(stand.trainer, kampf.trainer) ? 3 : 15) * (kampf.rang ?? 1) : duellLohn(k?.sterne ?? 3, !!kampf.hueter);
+              // gegen deutlich schwächere Gegner weniger Taler, im schweren Modus mehr
+              const lohn = Math.round(lohn0 * lohnFaktor(kampf.staerke, stand.schwer));
+              const zaehlt = zaehltFuersLimit(kampf.staerke);
               // Rangpunkte und Sterne: Trainer (einmal), erste Siege über epische und legendäre Wesen; Siege über starke Wesen bringen Sterne
               setStand(s => {
                 let n: Stand = { ...s, taler: (s.taler ?? 0) + lohn, siege: (s.siege ?? 0) + 1 };
-                if (kampf.trainer && !trainerBesiegt(s.trainer, kampf.trainer)) n = { ...n, trainer: [...trainerListe(s.trainer), kampf.trainer] };
+                if (kampf.trainer) {
+                  // Der Trainer gilt als besiegt (Revanche, Karte nur einmal). Fürs Kartenlimit zählt der Sieg nur, wenn er nicht zu leicht war:
+                  // war er es, steht der Trainer in `trainerLeicht` und zählt erst bei einem späteren richtigen Sieg.
+                  const schonGezaehlt = trainerBesiegt(s.trainer, kampf.trainer) && !s.trainerLeicht?.includes(kampf.trainer);
+                  if (!trainerBesiegt(s.trainer, kampf.trainer)) n = { ...n, trainer: [...trainerListe(s.trainer), kampf.trainer] };
+                  if (!schonGezaehlt) n = { ...n, trainerLeicht: zaehlt ? (s.trainerLeicht ?? []).filter(x => x !== kampf.trainer) : [...new Set([...(s.trainerLeicht ?? []), kampf.trainer])] };
+                }
                 if (k && !kampf.truhe) {
                   if (k.sterne >= 2 || k.begegnung === "legendary_duel") n = { ...n, siegeStark: (s.siegeStark ?? 0) + 1 };
                   if ((k.sterne >= 3 || k.begegnung === "legendary_duel") && !s.grosse?.includes(k.id)) n = { ...n, grosse: [...(s.grosse ?? []), k.id] };
@@ -893,11 +931,13 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
                 return n;
               });
               if (kampf.trainer) {
-                const erst = !trainerBesiegt(stand.trainer, kampf.trainer);
+                const erst = !trainerBesiegt(stand.trainer, kampf.trainer);   // die Karte gibt es einmal, auch gegen einen zu schwachen Trainer
                 const b = erst ? beute() : null;
                 gebeBeute(b);
                 const bn = b ? t(karteMit(b.id)?.name, sprache) : "";
-                setMeldung(de ? `🎓 ${kampf.gegner} besiegt! 🪙 +${lohn}${bn ? ` · 🃏 ${bn}${b!.doppelt ? " (doppelt)" : ""}` : ""}` : `🎓 Beat ${kampf.gegner}! 🪙 +${lohn}${bn ? ` · 🃏 ${bn}${b!.doppelt ? " (spare)" : ""}` : ""}`);
+                const zaehltNicht = trainerStufe(kampf.trainer) !== meine.nr;
+                const zuLeicht = zaehltNicht ? (de ? ` · Trainer der Stufe ${trainerStufe(kampf.trainer)}: zählt nicht für dein Kartenlimit (nur Trainer deiner Stufe)` : ` · level ${trainerStufe(kampf.trainer)} trainer: does not count for your card limit (only your own level's trainers)`) : !zaehlt && !trainerBesiegt(stand.trainer, kampf.trainer) ? (de ? " · zu leicht: zählt noch nicht fürs Kartenlimit, fordere sie mit einem schwächeren Deck erneut heraus" : " · too easy: does not count for your card limit yet, challenge them again with a weaker deck") : "";
+                setMeldung(de ? `🎓 ${kampf.gegner} besiegt! 🪙 +${lohn}${bn ? ` · 🃏 ${bn}${b!.doppelt ? " (doppelt)" : ""}` : ""}${zuLeicht}` : `🎓 Beat ${kampf.gegner}! 🪙 +${lohn}${bn ? ` · 🃏 ${bn}${b!.doppelt ? " (spare)" : ""}` : ""}${zuLeicht}`);
               }
             }
             // Arena: Wer gewinnt, nimmt Preis und Material mit; bei Remis gibt es den Eintritt zurück
@@ -1104,12 +1144,17 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
               {hinweisHueter && <p className="mt-1 text-muted">💡 {de ? `Ein Rat: Such zuerst ${hinweisHueter.name.de} (${t(hinweisHueter.gebiet, "de")}) und besiege ihn oder sie.` : `A tip: first look for ${hinweisHueter.name.en} (${t(hinweisHueter.gebiet, "en")}) and beat them.`}</p>}
             </div>
           )}
+          {(gespraech.trainer || gespraech.hueter) && !zuHoch && zuschlag(stand) > 0 && <p className="text-xs text-muted">👁️ {de ? "Er hat dich beobachtet: Sein Deck ist diesmal stärker, weil du zuletzt fast jedes Duell gewonnen hast." : "They have been watching you: their deck is stronger this time because you won almost every recent duel."}</p>}
           {eineHoeher && <p className="text-xs text-muted">⚠️ {de ? `Gegen mich kämpfst du nach den Regeln der Stufe ${stufeNr(gegnerRangHier).name.de}: ${stufeNr(gegnerRangHier).proOrt} Karten je Ort, und ich darf mindestens einen Ort bestimmen.` : `Against me you fight by the rules of level ${stufeNr(gegnerRangHier).name.en}: ${stufeNr(gegnerRangHier).proOrt} cards per place, and I get to pick at least one place.`}</p>}
           {!zuHoch && gespraech.hueter && staerkeVon(hueterGegner(gespraech.wer))}
           {!zuHoch && gespraech.trainer && staerkeVon(trainerGegner(gespraech.wer, gespraech.trainer))}
           {gespraech.trainer && (trainerBesiegt(stand.trainer, gespraech.trainer)
-            ? <p className="text-xs text-muted">✓ {de ? "Schon besiegt: Eine Revanche bringt Taler, aber keine weitere Karte fürs Limit." : "Already beaten: a rematch pays thalers but no further card for your limit."}</p>
-            : <p className="text-xs text-muted">🃏 {de ? "Ein Sieg hebt dein Kartenlimit an bestimmten Schwellen um eins." : "A win raises your card limit by one at certain thresholds."}</p>)}
+            ? <p className="text-xs text-muted">✓ {stand.trainerLeicht?.includes(gespraech.trainer) && trainerStufe(gespraech.trainer) === meine.nr ? (de ? "Revanche: Schon besiegt, aber damals zu leicht, deshalb zählt der Sieg noch nicht fürs Kartenlimit. Ein richtiger Sieg zählt." : "Rematch: beaten before, but too easy then, so it does not count for your card limit yet. A proper win counts.") : (de ? "Revanche: Schon besiegt. Eine Revanche bringt Taler, aber keine weitere Karte fürs Limit." : "Rematch: already beaten. A rematch pays thalers but no further card for your limit.")}</p>
+            : trainerStufe(gespraech.trainer) !== meine.nr
+              ? <p className="text-xs text-muted">ℹ️ {de ? `Dieser Trainer gehört zu Stufe ${trainerStufe(gespraech.trainer)}. Ein Sieg gibt Taler und einmal eine Karte, zählt aber nicht fürs Kartenlimit: Es zählen nur Trainer deiner eigenen Stufe (${stufeNr(meine.nr).name.de}).` : `This trainer belongs to level ${trainerStufe(gespraech.trainer)}. A win gives thalers and a card once, but does not count for your card limit: only trainers of your own level (${stufeNr(meine.nr).name.en}) count.`}</p>
+            : !zaehltFuersLimit(verhaeltnisVon(trainerGegner(gespraech.wer, gespraech.trainer)))
+              ? <p className="text-xs text-bad">⚠️ {de ? `Zu leicht für dein Deck: Ein Sieg gibt ${stand.trainerLeicht?.includes(gespraech.trainer) ? "nur wenig Taler" : "die Karte und wenig Taler"}, zählt aber nicht fürs Kartenlimit. Spiel mit einem schwächeren Deck oder warte, bis sie stärker ist.` : `Too easy for your deck: a win gives ${stand.trainerLeicht?.includes(gespraech.trainer) ? "few thalers" : "the card and few thalers"} but does not count for your card limit. Play a weaker deck or wait until they are stronger.`}</p>
+              : <p className="text-xs text-muted">🃏 {de ? "Ein Sieg hebt dein Kartenlimit an bestimmten Schwellen um eins." : "A win raises your card limit by one at certain thresholds."}</p>)}
           {gespraech.karte && <p className="text-xs text-muted">📖 {de ? "Neues Gerücht im Sammelbuch" : "New rumour in your collection"}</p>}
           <div className="flex justify-end gap-2">
             {gespraech.hueter && !zuHoch && (

@@ -266,7 +266,7 @@ export function duellRegeln(deck: string[], gegnerDeck: string[], meineStufe?: n
 export default function DuellBrett(p: Parameters<typeof Brett>[0] & { wahlBonus?: WahlBonus }) {
   const hoeher = !!p.hoeher;
   // Der Münzwurf geschieht einmal, beim Öffnen: derselbe Anteil bleibt bei jedem neuen Zeichnen
-  const [anteil] = useState(() => wahlAnteile(p.deck, p.gegnerDeck, { ...p.wahlBonus, gegnerMind: hoeher ? 1 : 0, studiert: p.studiert, studiertGegner: p.gegnerStudiert }, p.legende));
+  const [anteil] = useState(() => wahlAnteile(p.deck, p.gegnerDeck, { ...p.wahlBonus, gegnerMind: hoeher || p.menschen ? 1 : 0, studiert: p.studiert, studiertGegner: p.gegnerStudiert }, p.legende));
   const [orte, setOrte] = useState<{ orte: [OrtArt, OrtArt, OrtArt]; heim: [OrtArt | undefined, OrtArt | undefined] } | null>(null);
   // Nichts zu wählen: Der Gegner wählt (einmal, beim Öffnen), ein Hinweis über dem Brett sagt es
   const [auto] = useState<{ orte: [OrtArt, OrtArt, OrtArt]; heim: [OrtArt | undefined, OrtArt | undefined] } | null>(() => {
@@ -311,6 +311,7 @@ export default function DuellBrett(p: Parameters<typeof Brett>[0] & { wahlBonus?
 
 function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mittel", sprache, bonus, studiert, gegnerStudiert, orte, heimOrte, gegnerRang, meineStufe, hoeher, fokus, onEnde }: {
   /** ein Mensch eine Stufe über dir: Regeln seiner Stufe */ hoeher?: boolean;
+  /** ein Mensch (Trainer, Hüter, Meister): Er behält mindestens eine der drei Ortswahlen */ menschen?: boolean;
   deck: string[]; gegnerDeck: string[]; gegnerName: string; legende?: string; stufe?: Stufe; sprache: Sprache;
   /** Stufe der Spielerin (1 Lehrling … 5 Erzmeister): Sie legt mit der des Gegners die Regeln fest */
   meineStufe?: StufeNr;

@@ -59,7 +59,8 @@ const NACH_ID = new Map(KARTEN.map(k => [k.id, k]));
 export const karteMit = (id: string) => NACH_ID.get(id);
 
 /** Regionen, die schon begehbar sind (Karte + geprüfte Texte). */
-export const SPIELBARE_REGIONEN = ["village", "forest", "mythic_forest", "dark_forest", "castle", "graveyard", "waters", "moor", "caves", "mountains"] as const;
+// Reihenfolge = Fortschritt: je drei Gebiete eine Stufe. Der Mythische Wald ist das Endspiel-Gebiet (Stufe 4, erreichbar erst nach dem Gebirgshüter).
+export const SPIELBARE_REGIONEN = ["village", "forest", "waters", "dark_forest", "castle", "graveyard", "moor", "caves", "mountains", "mythic_forest"] as const;
 
 export const t = (x: Text | undefined, s: Sprache) => (x ? x[s] ?? x.en ?? x.de ?? "" : "");
 export const liste = <T,>(x: { de?: T[]; en?: T[] } | undefined, s: Sprache): T[] => (x ? x[s] ?? x.en ?? x.de ?? [] : []);

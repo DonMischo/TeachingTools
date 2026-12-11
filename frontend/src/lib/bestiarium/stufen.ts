@@ -34,6 +34,10 @@ export interface Stufe {
   sterneMax: number;
   /** besiegte Hüter, ab denen man diese Stufe erreicht */
   ab: number;
+  /** Durchschnitt der Sterne je Karte, den ein Deck dieser Stufe höchstens haben darf (verdiente Sterne füllen bis dahin auf) */
+  sterneSchnitt: number;
+  /** So viele Dreisterne-Karten darf ein Deck dieser Stufe höchstens enthalten */
+  dreiMax: number;
 }
 
 const NAMEN: Text[] = [
@@ -45,12 +49,15 @@ export const GEBIETE_JE_STUFE = 3;
 /** Das größte Deck überhaupt */
 export const KARTEN_MAX = 36;
 
+/** Obergrenzen je Stufe: Sterne je Karte im Schnitt (zwei Drittel des Höchstwerts am Anfang, drei am Ende) und Dreisterne-Karten im Deck */
+const SCHNITT = [2, 2.25, 2.5, 2.75, 3];
+const DREI_MAX = [2, 3, 5, 7, Infinity];
 export const STUFEN: Stufe[] = ([1, 2, 3, 4, 5] as StufeNr[]).map(nr => {
   const karten = 6 + 6 * nr;
   const proOrt = Math.min(5, nr + 1);
   // solange noch nicht alle Gebiete gebaut sind, reicht für die letzte Stufe der letzte spielbare Hüter
   const ab = Math.min(GEBIETE_JE_STUFE * (nr - 1), SPIELBARE_REGIONEN.length);
-  return { nr, name: NAMEN[nr - 1], karten, kartenMax: Math.min(KARTEN_MAX, karten + 6), proOrt, hand: 4 + 2 * proOrt, sterneBasis: karten * 2, sterneMax: karten * 3, ab };
+  return { nr, name: NAMEN[nr - 1], karten, kartenMax: Math.min(KARTEN_MAX, karten + 6), proOrt, hand: 4 + 2 * proOrt, sterneBasis: karten * 2, sterneMax: karten * 3, ab, sterneSchnitt: SCHNITT[nr - 1], dreiMax: DREI_MAX[nr - 1] };
 });
 export const stufeNr = (nr: number): Stufe => STUFEN[Math.max(1, Math.min(5, Math.round(nr))) - 1];
 /** Die Stufe, deren Band bei dieser Kartenzahl beginnt (sonst die größte, die hineinpasst): nur zum Schätzen, wenn die Stufe fehlt */
@@ -73,7 +80,7 @@ export function gebietStufe(ort: string): StufeNr {
 /** Die Stufe, zu der ein Trainer gehört (Kennung »<ort>:<id>«) */
 export const trainerStufe = (key: string): StufeNr => gebietStufe(key.split(":")[0]);
 /** Besiegte Trainer aus den Gebieten dieser Stufe (jeder einmal) */
-export const trainerInStufe = (s: Stand, nr: number): number => [...new Set(s.trainer ?? [])].filter(k => k.includes(":") && trainerStufe(k) === nr).length;
+export const trainerInStufe = (s: Stand, nr: number): number => [...new Set(s.trainer ?? [])].filter(k => k.includes(":") && trainerStufe(k) === nr && !s.trainerLeicht?.includes(k)).length;
 /** So viele Karten über dem Beginn der Stufe bringen diese Trainer */
 export const kartenSchritte = (siege: number): number => SCHRITTE.filter(n => siege >= n).length;
 
@@ -125,8 +132,12 @@ export function sterneVerdient(s: Stand): { summe: number; teile: SterneTeil[] }
 
 /** Wie viele Sterne ein Deck mit `karten` Karten haben darf: zwei je Karte zum Start, verdiente Sterne füllen bis drei je Karte auf */
 export function sterneMax(s: Stand, karten: number = kartenLimit(s)): number {
-  return Math.min(karten * 3, karten * 2 + sterneVerdient(s).summe);
+  // zwei je Karte zum Start, verdiente Sterne füllen auf, aber nie über den Schnitt der Stufe (Stufe 1: zwei, Stufe 5: drei)
+  const deckel = Math.floor(karten * stufeVon(s).sterneSchnitt + 1e-9);
+  return Math.max(karten, Math.min(deckel, karten * 2 + sterneVerdient(s).summe));
 }
+/** So viele Dreisterne-Karten darf das Deck enthalten */
+export const dreiMax = (s: Stand): number => stufeVon(s).dreiMax;
 
 /** Wie viele Hüter bis zur nächsten Stufe fehlen (für die Anzeige) */
 export function aufstieg(s: Stand): { hueter: number; naechste?: Stufe; fehlt: number } {

@@ -8,7 +8,7 @@ import { useMemo, useState } from "react";
 import { KLASSEN, WERTE, karteMit, t, type Karte, type Sprache } from "@/lib/bestiarium/daten";
 import { aktuellesDeck, eigeneKarten, eigenesDeckGueltig, kartenFuer } from "@/lib/bestiarium/deck";
 import type { Stand } from "@/lib/bestiarium/stand";
-import { sterneMax, stufeNr } from "@/lib/bestiarium/stufen";
+import { dreiMax, sterneMax, stufeNr } from "@/lib/bestiarium/stufen";
 import { abgestimmtesDeck, aussicht, betreten, deckWert, freieKarten, gangIn, raumErgebnis, raumKampf, raumWert, SCHWERE, SCHWEREN, verlassen, verliesGroesse, vorschlag, type Aussicht, type RaumErgebnis, type Verlies } from "@/lib/bestiarium/verlies";
 import { Fenster } from "./Begegnung";
 import { KleinKarte } from "./KleinKarte";
@@ -41,7 +41,7 @@ export default function VerliesFenster({ v, stand, setStand, sprache, ruhtBis, o
     const limit = kartenFuer(stand);
     const aus: { name: string; karten: string[]; hinweis?: string }[] = [];
     if (meinDeck) aus.push({ name: de ? "Mein Deck" : "My deck", karten: meinDeck });
-    const passend = abgestimmtesDeck(v, eigeneKarten(stand), limit, sterneMax(stand, limit), studiert);
+    const passend = abgestimmtesDeck(v, eigeneKarten(stand), limit, sterneMax(stand, limit), studiert, dreiMax(stand));
     if (eigenesDeckGueltig(stand, passend) && !(meinDeck && passend.length === meinDeck.length && passend.every(id => meinDeck.includes(id))))
       aus.push({ name: de ? "Abgestimmtes Deck" : "Tuned deck", karten: passend, hinweis: de ? "Das Spiel wählt aus deiner Sammlung die Karten mit dem höchsten Kampfwert für dieses Verlies. Dein eigenes Deck bleibt, wie es ist." : "The game picks the cards with the highest value for this dungeon from your collection. Your own deck stays as it is." });
     for (const vl of stand.vorlagen ?? []) if (eigenesDeckGueltig(stand, vl.karten)) aus.push({ name: `💾 ${vl.name}`, karten: vl.karten });

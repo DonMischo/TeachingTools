@@ -290,7 +290,7 @@ export function aussicht(v: Verlies, deck: string[], studiert: readonly string[]
  * Das Deck, das am besten zu diesem Verlies passt: die Karten mit dem höchsten Kampfwert, so viele wie das Kartenlimit erlaubt,
  * mit den Sternen im Rahmen. `eigene`: Karten im Besitz; `sterneMax`: erlaubte Sterne bei `karten` Karten.
  */
-export function abgestimmtesDeck(v: Pick<Verlies, "haupt" | "neben">, eigene: string[], karten: number, sterneMax: number, studiert: readonly string[] = []): string[] {
+export function abgestimmtesDeck(v: Pick<Verlies, "haupt" | "neben">, eigene: string[], karten: number, sterneMax: number, studiert: readonly string[] = [], drei = Infinity): string[] {
   const ks = eigene.map(id => KARTEN_NACH_ID.get(id)).filter((k): k is Karte => !!k)
     .sort((x, y) => raumWert(y, v.haupt, v.neben, studiert.includes(y.id)) - raumWert(x, v.haupt, v.neben, studiert.includes(x.id)) || x.sterne - y.sterne || x.id.localeCompare(y.id));
   const n = Math.min(karten, ks.length);
@@ -299,6 +299,7 @@ export function abgestimmtesDeck(v: Pick<Verlies, "haupt" | "neben">, eigene: st
   for (const k of ks) {
     if (aus.length >= n) break;
     if (sterne + k.sterne + (n - aus.length - 1) > sterneMax) continue;   // jede weitere Karte braucht mindestens einen Stern
+    if (k.sterne === 3 && aus.filter(x => x.sterne === 3).length >= drei) continue;
     aus.push(k); sterne += k.sterne;
   }
   return aus.map(k => k.id);

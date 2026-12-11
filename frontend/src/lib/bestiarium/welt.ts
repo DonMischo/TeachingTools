@@ -466,15 +466,15 @@ export const DORFLEUTE: Record<string, { id: string; figur: string; /** 3D-Figur
 export const WEGWEISER: Record<string, Punkt> = Object.fromEntries(Object.entries(KARTEN_DER_REGIONEN).map(([r, k]) => [r, k.stein ?? k.start]));
 export const NACHBARN: Record<string, string[]> = {
   village: ["forest", "castle", "graveyard", "waters"],
-  forest: ["village", "mythic_forest", "dark_forest", "moor", "mountains"],
+  forest: ["village", "dark_forest", "moor", "mountains"],
   castle: ["village", "graveyard", "mountains"],
   graveyard: ["village", "castle", "caves"],
   waters: ["village", "sea", "moor"],
-  mythic_forest: ["forest", "dark_forest"],
-  dark_forest: ["forest", "mythic_forest", "caves"],
+  mythic_forest: ["mountains"],   // Endspiel-Gebiet: Der Weg öffnet sich erst, wenn der Hüter des Gebirges besiegt ist
+  dark_forest: ["forest", "caves"],
   moor: ["forest", "waters"],
   caves: ["graveyard", "dark_forest"],
-  mountains: ["forest", "castle"],
+  mountains: ["forest", "castle", "mythic_forest"],
 };
 
 /** Darf man den Weg am Kartenrand von `hier` nach `ziel` schon gehen? Hauptstadt und Dorf sind immer verbunden. */

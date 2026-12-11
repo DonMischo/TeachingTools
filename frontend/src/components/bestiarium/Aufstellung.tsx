@@ -11,7 +11,7 @@ import type { Stufe as KiStufe } from "@/lib/bestiarium/duell";
 import { ORTE } from "@/lib/bestiarium/duell";
 import { ortFuerWert } from "@/lib/bestiarium/gegner";
 import { vorlageLoeschen, vorlageSpeichern, type Stand } from "@/lib/bestiarium/stand";
-import { sterneMax } from "@/lib/bestiarium/stufen";
+import { dreiMax, sterneMax } from "@/lib/bestiarium/stufen";
 import { GegnerStaerke } from "./DuellBrett";
 import { KleinKarte } from "./KleinKarte";
 import { Ordner, ORDNUNG, ordne, type Ordnung } from "./Ordnung";
@@ -40,6 +40,7 @@ export default function Aufstellung({ stand, setStand, sprache, n, gegnerDeck, g
   const frei = useMemo(() => eigeneKarten(stand).filter(id => !gesperrt.includes(id)), [stand, gesperrt]);
   const max = sterneMax(stand, n);
   const sterne = wahl.reduce((x, id) => x + (karteMit(id)?.sterne ?? 0), 0);
+  const dreier = wahl.filter(id => karteMit(id)?.sterne === 3).length;
   const gueltig = aufstellungGueltig(stand, wahl, n, gesperrt);
   const karten = ordne(frei.map(karteMit).filter((k): k is Karte => !!k), ordnung, sprache, wahl);
   const umschalten = (id: string) => setWahl(w => (w.includes(id) ? w.filter(x => x !== id) : w.length < n ? [...w, id] : w));
@@ -71,9 +72,9 @@ export default function Aufstellung({ stand, setStand, sprache, n, gegnerDeck, g
       </div>
 
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <span>🃏 <b className={wahl.length === n ? "text-ok" : ""}>{wahl.length}</b>/{n} · ★ <b className={sterne > max ? "text-bad" : ""}>{sterne}</b>/{max}</span>
+        <span>🃏 <b className={wahl.length === n ? "text-ok" : ""}>{wahl.length}</b>/{n} · ★ <b className={sterne > max ? "text-bad" : ""}>{sterne}</b>/{max} · <span title={de ? `Dreisterne-Karten: höchstens ${Number.isFinite(dreiMax(stand)) ? dreiMax(stand) : "unbegrenzt"} in deiner Stufe` : `Three-star cards: at most ${Number.isFinite(dreiMax(stand)) ? dreiMax(stand) : "unlimited"} at your level`}>★★★ <b className={dreier > dreiMax(stand) ? "text-bad" : ""}>{dreier}</b>{Number.isFinite(dreiMax(stand)) ? `/${dreiMax(stand)}` : ""}</span></span>
         <button type="button" className="btn-secondary" onClick={() => setWahl(aufstellung(stand, n, deck ?? undefined, gesperrt) ?? [])}>🃏 {de ? "Aus meinem Deck" : "From my deck"}</button>
-        <button type="button" className="btn-secondary" onClick={() => setWahl(besteDeck(frei, undefined, max, n))}>✨ {de ? "Stärkste Karten" : "Strongest cards"}</button>
+        <button type="button" className="btn-secondary" onClick={() => setWahl(besteDeck(frei, undefined, max, n, dreiMax(stand)))}>✨ {de ? "Stärkste Karten" : "Strongest cards"}</button>
         {fokus && <button type="button" className="btn-secondary" title={de ? "Karten mit hohem Wert am Schwerpunkt des Gegners zuerst" : "Cards with a high value at the opponent's focus first"}
           onClick={() => setWahl(aufstellung(stand, n, [...frei].sort((a, b) => (karteMit(b)?.werte[fokus] ?? 0) - (karteMit(a)?.werte[fokus] ?? 0)).slice(0, n), gesperrt) ?? [])}>🎯 {de ? "Auf den Schwerpunkt" : "Against the focus"}</button>}
         <button type="button" className="btn-secondary" onClick={() => setWahl([])}>{de ? "Leeren" : "Clear"}</button>

@@ -36,9 +36,9 @@ export const TRAINER: Record<string, Trainer> = {
   "waters:mueller": { rang: 2, fokus: "phy", spruch: T("Mehlsäcke tragen macht stark. Im Duell setze ich auf Stärke.", "Hauling sacks of flour makes you strong. In a duel I rely on strength.") },
   "waters:faehrfrau": { rang: 2, fokus: "soc", spruch: T("Auf der Fähre hört man alle Geschichten. Wer gut reden kann, kommt bei mir ans andere Ufer: Charme.", "On the ferry you hear every story. Good talkers reach the other shore with me: charm.") },
   // Mythischer Wald
-  "mythic_forest:druide": { rang: 2, fokus: "mag", spruch: T("Die alten Haine flüstern, und ich höre zu. Gegen mich brauchst du Magie.", "The old groves whisper, and I listen. Against me you need magic.") },
-  "mythic_forest:spielmann": { rang: 2, fokus: "soc", spruch: T("Ein Lied öffnet Türen, die kein Schlüssel öffnet. Ich spiele mit Charme.", "A song opens doors no key can. I play with charm.") },
-  "mythic_forest:sternenseher": { rang: 3, fokus: "int", spruch: T("Die Sterne sind ein Rätsel, das ich jede Nacht lese. Bring Köpfchen mit.", "The stars are a riddle I read every night. Bring wits.") },
+  "mythic_forest:druide": { rang: 4, fokus: "mag", spruch: T("Die alten Haine flüstern, und ich höre zu. Gegen mich brauchst du Magie.", "The old groves whisper, and I listen. Against me you need magic.") },
+  "mythic_forest:spielmann": { rang: 4, fokus: "soc", spruch: T("Ein Lied öffnet Türen, die kein Schlüssel öffnet. Ich spiele mit Charme.", "A song opens doors no key can. I play with charm.") },
+  "mythic_forest:sternenseher": { rang: 5, fokus: "int", spruch: T("Die Sterne sind ein Rätsel, das ich jede Nacht lese. Bring Köpfchen mit.", "The stars are a riddle I read every night. Bring wits.") },
   // Finsterwald
   "dark_forest:jaegerin": { rang: 3, fokus: "elu", spruch: T("Im Finsterwald überlebt, wer nicht gesehen wird. Tarnung, sonst nichts.", "In the dark forest, whoever stays unseen survives. Stealth, nothing else.") },
   "dark_forest:kraeuterweib": { rang: 3, fokus: "mag", spruch: T("Meine Kräuter wirken, auch wenn keiner daran glaubt. Ich setze auf Magie.", "My herbs work whether you believe in them or not. I rely on magic.") },
@@ -111,7 +111,7 @@ export const trainerBesiegt = (liste: string[] | undefined, key: string): boolea
 
 /** Stufe der Hüter je Region: die ersten Kapitel sind leichter */
 export const HUETER_RANG: Record<string, StufeNr> = {
-  village: 1, forest: 2, waters: 2, mythic_forest: 2, dark_forest: 3, moor: 3, graveyard: 3, caves: 3, castle: 4, mountains: 4,
+  village: 1, forest: 2, waters: 2, mythic_forest: 5, dark_forest: 3, moor: 3, graveyard: 3, caves: 3, castle: 4, mountains: 4,
 };
 
 /** Stufe eines Wesens, das zum Duell fordert: ein bis drei Sterne, Legenden stehen darüber */

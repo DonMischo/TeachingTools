@@ -10,7 +10,7 @@ import { DORFLEUTE, ortName, regionVon, STADT, wegOffen, type Punkt } from "./we
 import { KARTEN, KLASSEN, WERTE, type Text } from "./daten";
 import { HUETER_RANG, TRAINER, trainerAuf, trainerBesiegt } from "./gegner";
 import { stufeNr } from "./stufen";
-import { stellen, truhen, type Welt } from "./weltbau";
+import { stellen, truhen, wesenPlan, type Welt } from "./weltbau";
 import { versteckt, type Stand } from "./stand";
 import { EREIGNISSE } from "./ereignisse";
 
@@ -145,6 +145,23 @@ export function markierungen(welt: Welt, s: Stand, ort: string): Marke[] {
     if (tr.mimik && s.mimiken?.includes(tr.schluessel)) aus.push({ art: "mimik", p: tr.p, id: tr.schluessel, text: T("Mimik: Wer sie besiegt, bekommt ihren Hort", "Mimic: whoever beats it gets its hoard"),
       info: [T("Mimik", "Mimic"), T("Sie sieht aus wie eine Truhe und beißt. Wer sie im Duell besiegt, bekommt ihren Hort und eine Karte.", "It looks like a chest and bites. Beat it in a duel to take its hoard and a card.")] });
     else aus.push({ art: "truhe", p: tr.p, id: tr.schluessel, text: T("Truhe", "Chest"), info: [T("Truhe", "Chest"), T("Etwas liegt darin. Aber nicht jede Truhe ist, was sie scheint.", "Something lies inside. But not every chest is what it seems.")] });
+  }
+  // Gerüchte: Wer von einem Wesen gehört hat, bekommt seinen Fundort auf der Karte (auch auf noch nicht aufgedeckten Feldern: Das Gerücht
+  // verrät die Gegend). Steht es in einem Haus, zeigt die Markierung dessen Tür. Gesehene Wesen haben unten ihre eigene Markierung.
+  const gerueckte = Object.entries(s.karten).filter(([id, st]) => st === "geruecht" && !s.gesichtet?.[id]).map(([id]) => KARTEN.find(x => x.id === id)).filter((x): x is NonNullable<typeof x> => !!x && x.region === ort);
+  if (gerueckte.length) {
+    const plan = wesenPlan(welt, ort, KARTEN.filter(x => x.region === ort));
+    for (const karte of gerueckte) {
+      const h = plan.heim.get(karte.id);
+      const p = !h ? undefined : h.ort === ort ? h.p : k.tueren?.find(tu => tu.ziel === h.ort)?.p;
+      if (!p) continue;
+      const klasse = KLASSEN[karte.klasse];
+      aus.push({
+        art: "wesen", p, id: `geruecht:${karte.id}`, text: karte.name,
+        info: [T("Gerücht gehört", "Rumour heard"), T(`Du weißt von ${karte.name.de}. Geh hin und sprich es an, um seine Karte zu gewinnen.`, `You know of ${karte.name.en}. Go there and approach it to win its card.`),
+          T(`${klasse.icon} ${klasse.name.de} · ${"★".repeat(karte.sterne)}${h && h.ort !== ort ? " · in einem Haus" : ""}`, `${klasse.icon} ${klasse.name.en} · ${"★".repeat(karte.sterne)}${h && h.ort !== ort ? " · inside a house" : ""}`)],
+      });
+    }
   }
   // Wesen, die man gesehen hat und noch nicht getroffen
   for (const [id, g] of Object.entries(s.gesichtet ?? {})) {

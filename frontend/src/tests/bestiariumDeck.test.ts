@@ -26,11 +26,11 @@ describe("Bestiarium-Decks", () => {
   it("Gegnerdecks sind gültig, enthalten das Wesen und sind je Wesen fest", () => {
     for (const k of KARTEN.filter(k => k.region === "village" && k.begegnung === "duel")) {
       const d = gegnerDeck("village", k.id);
-      expect(deckGueltig(d), k.id).toBe(true);
+      expect(deckGueltig(d, 99), k.id).toBe(true);   // Größe und Einzigartigkeit; die Sterne der Gegner folgen ihrer Stufe, nicht der Spielergrenze
       expect(d).toContain(k.id);
       expect(gegnerDeck("village", k.id)).toEqual(d);
     }
-    expect(deckGueltig(gegnerDeck("village", null, true))).toBe(true);
+    expect(deckGueltig(gegnerDeck("village", null, true), 99)).toBe(true);
   });
   it("bestes Deck hält die Sterngrenze auch bei lauter Drei-Sterne-Karten", () => {
     const d = besteDeck(KARTEN.map(k => k.id));
@@ -39,9 +39,9 @@ describe("Bestiarium-Decks", () => {
 
   it("auch kleine Regionen haben volle Gegnerdecks", () => {
     for (const region of ["mythic_forest", "dark_forest"]) {
-      expect(deckGueltig(gegnerDeck(region, null, true)), region).toBe(true);
+      expect(deckGueltig(gegnerDeck(region, null, true), 99), region).toBe(true);
       for (const k of KARTEN.filter(k => k.region === region && (k.begegnung === "duel" || k.begegnung === "legendary_duel")))
-        expect(deckGueltig(gegnerDeck(region, k.id)), k.id).toBe(true);
+        expect(deckGueltig(gegnerDeck(region, k.id), 99), k.id).toBe(true);
     }
   });
 });

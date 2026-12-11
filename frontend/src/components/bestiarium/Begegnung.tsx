@@ -211,7 +211,15 @@ export function Begegnung({ karte, text, art, tasche, sprache, onGewonnen, onSch
 export function Studieren({ text, sprache, onFertig }: { text: WesenText; sprache: Sprache; onFertig(ok: boolean): void }) {
   const [i, setI] = useState(0);
   const [aus, setAus] = useState<boolean | null>(null);
-  if (aus !== null) return <p className={`font-semibold ${aus ? "text-ok" : "text-bad"}`}>{aus ? `⭐ ${tx(L.studiert, sprache)}` : tx(L.falsch, sprache)}</p>;
+  if (aus !== null) {
+    return (
+      <div className="flex flex-wrap items-center gap-3">
+        <p className={`font-semibold ${aus ? "text-ok" : "text-bad"}`}>{aus ? `⭐ ${tx(L.studiert, sprache)}` : tx(L.falsch, sprache)}</p>
+        {/* Falsch beantwortet: noch einmal von vorn, mit neu gemischten Antworten */}
+        {!aus && <button type="button" className="btn-primary" autoFocus onClick={() => { setI(0); setAus(null); }}>🔁 {sprache === "de" ? "Nochmal versuchen" : "Try again"}</button>}
+      </div>
+    );
+  }
   return (
     <div className="flex flex-col gap-1">
       <p className="text-sm text-muted">{tx(L.frage, sprache)} {i + 1}/{text.quiz.length}</p>

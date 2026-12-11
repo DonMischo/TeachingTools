@@ -4,7 +4,7 @@
  */
 import { KARTEN, karteMit, SPIELBARE_REGIONEN, type Karte, type Wert } from "./daten";
 import { DECK_KARTEN, DECK_STERNE, deckGueltig } from "./duell";
-import { kartenLimit, sterneMax, stufeFuerKarten, stufeNr } from "./stufen";
+import { dreiMax, kartenLimit, sterneMax, stufeFuerKarten, stufeNr, stufeVon } from "./stufen";
 import type { Stand } from "./stand";
 import { NACHBARN, zufallAus } from "./welt";
 
@@ -30,16 +30,21 @@ export function kartenFuer(s: Stand): number {
   return Math.max(DECK_KARTEN, Math.min(kartenLimit(s), eigeneKarten(s).length));
 }
 
+/** Kleinstes erlaubtes Deck: der Beginn des Bandes der eigenen Stufe (Lehrling 12, Geselle 18 …), aber nie mehr, als man besitzt */
+export const deckMin = (s: Stand): number => Math.max(DECK_KARTEN, Math.min(stufeVon(s).karten, eigeneKarten(s).length));
+
 /** Stärkstes gültiges Deck aus einer Auswahl (gierig nach Kraft, Sterne im Rahmen); `muss` kommt sicher hinein. */
-export function besteDeck(ids: string[], muss?: string, sterneMax = DECK_STERNE, karten = DECK_KARTEN): string[] {
+export function besteDeck(ids: string[], muss?: string, sterneMax = DECK_STERNE, karten = DECK_KARTEN, drei = Infinity): string[] {
   const ks = ids.map(karteMit).filter((k): k is Karte => !!k).sort((a, b) => kraft(b) / b.sterne - kraft(a) / a.sterne || a.id.localeCompare(b.id));
   const out: Karte[] = muss && karteMit(muss) ? [karteMit(muss)!] : [];
   let sterne = out.reduce((n, k) => n + k.sterne, 0);
+  const dreier = () => out.filter(k => k.sterne === 3).length;
   for (const k of ks) {
     if (out.length >= karten) break;
     if (out.includes(k)) continue;
     const rest = karten - out.length - 1; // jede weitere Karte braucht mindestens einen Stern
     if (sterne + k.sterne + rest > sterneMax) continue;
+    if (k.sterne === 3 && dreier() >= drei) continue;   // Dreisterne-Plätze sind begrenzt
     out.push(k); sterne += k.sterne;
   }
   // Übrige Sterne nutzen: schwache Karten gegen stärkere tauschen, solange die Sterne reichen (bester Zugewinn zuerst)
@@ -49,6 +54,7 @@ export function besteDeck(ids: string[], muss?: string, sterneMax = DECK_STERNE,
       if (out.includes(rein)) continue;
       out.forEach((alt, i) => {
         if (alt.id === muss || sterne - alt.sterne + rein.sterne > sterneMax) return;
+        if (rein.sterne === 3 && alt.sterne !== 3 && dreier() >= drei) return;
         const gewinn = kraft(rein) - kraft(alt);
         if (gewinn > 0 && (!best || gewinn > best.gewinn)) best = { raus: i, rein, gewinn };
       });
@@ -63,9 +69,9 @@ export function besteDeck(ids: string[], muss?: string, sterneMax = DECK_STERNE,
 
 /** Passt ein selbst gebautes Deck? Zwölf Karten bis zum Kartenlimit, alle im Besitz, Sterne im Rahmen seiner Größe. */
 export function eigenesDeckGueltig(s: Stand, deck: string[] | undefined): boolean {
-  if (!deck || deck.length < DECK_KARTEN || deck.length > kartenFuer(s)) return false;
+  if (!deck || deck.length < deckMin(s) || deck.length > kartenFuer(s)) return false;
   const eigen = new Set(eigeneKarten(s));
-  return deckGueltig(deck, sterneMax(s, deck.length), deck.length) && deck.every(id => eigen.has(id));
+  return deckGueltig(deck, sterneMax(s, deck.length), deck.length, dreiMax(s)) && deck.every(id => eigen.has(id));
 }
 
 /**
@@ -76,8 +82,8 @@ export function aktuellesDeck(s: Stand): string[] | null {
   if (s.deck && eigenesDeckGueltig(s, s.deck)) return s.deck;
   const karten = kartenFuer(s);
   const max = sterneMax(s, karten);
-  const d = besteDeck(eigeneKarten(s), undefined, max, karten);
-  return deckGueltig(d, max, karten) ? d : null;
+  const d = besteDeck(eigeneKarten(s), undefined, max, karten, dreiMax(s));
+  return deckGueltig(d, max, karten, dreiMax(s)) ? d : null;
 }
 
 /**
@@ -92,7 +98,7 @@ export function duellGroesse(deckKarten: number, gegnerKarten: number, frei = In
 /** Passt eine Aufstellung für ein Duell mit `n` Karten? Alle im Besitz, keine gesperrt, Sterne im Rahmen dieser Größe. */
 export function aufstellungGueltig(s: Stand, ids: string[], n: number, gesperrt: readonly string[] = []): boolean {
   const eigen = new Set(eigeneKarten(s));
-  return deckGueltig(ids, sterneMax(s, n), n) && ids.every(id => eigen.has(id) && !gesperrt.includes(id));
+  return deckGueltig(ids, sterneMax(s, n), n, dreiMax(s)) && ids.every(id => eigen.has(id) && !gesperrt.includes(id));
 }
 
 /**
@@ -101,25 +107,26 @@ export function aufstellungGueltig(s: Stand, ids: string[], n: number, gesperrt:
  */
 export function aufstellung(s: Stand, n: number, aus?: string[], gesperrt: readonly string[] = []): string[] | null {
   const frei = eigeneKarten(s).filter(id => !gesperrt.includes(id));
-  const max = sterneMax(s, n);
+  const max = sterneMax(s, n), drei = dreiMax(s);
   const basis = (aus ?? aktuellesDeck(s) ?? []).filter(id => frei.includes(id));
-  if (basis.length === n && deckGueltig(basis, max, n)) return basis;
+  if (basis.length === n && deckGueltig(basis, max, n, drei)) return basis;
   // die stärksten aus der Vorlage zuerst, dann auffüllen
-  const ausVorlage = besteDeck(basis, undefined, max, Math.min(n, basis.length));
+  const ausVorlage = besteDeck(basis, undefined, max, Math.min(n, basis.length), drei);
   let d = ausVorlage;
-  if (d.length < n || !deckGueltig(d, max, n)) {
+  if (d.length < n || !deckGueltig(d, max, n, drei)) {
     const rest = frei.filter(id => !d.includes(id)).map(karteMit).filter((k): k is Karte => !!k).sort((a, b) => kampfKraft(b.id) / b.sterne - kampfKraft(a.id) / a.sterne || a.id.localeCompare(b.id));
     d = [...d];
     let sterne = d.reduce((x, id) => x + (karteMit(id)?.sterne ?? 0), 0);
     for (const k of rest) {
       if (d.length >= n) break;
       if (sterne + k.sterne + (n - d.length - 1) > max) continue;
+      if (k.sterne === 3 && d.filter(x => karteMit(x)?.sterne === 3).length >= drei) continue;
       d.push(k.id); sterne += k.sterne;
     }
   }
-  if (deckGueltig(d, max, n)) return d;
-  const best = besteDeck(frei, undefined, max, n);
-  return deckGueltig(best, max, n) ? best : null;
+  if (deckGueltig(d, max, n, drei)) return d;
+  const best = besteDeck(frei, undefined, max, n, drei);
+  return deckGueltig(best, max, n, drei) ? best : null;
 }
 
 /** Kleinstes Deck eines Gegners: Schwache Wesen am Anfang spielen mit nur acht bis elf Karten */
@@ -138,12 +145,15 @@ export function gegnerKarten(rang: number, eigeneKarten?: number, meineStufe?: n
   const seine = stufeNr(rang);
   if (eigeneKarten === undefined) return seine.karten;
   const meine = meineStufe ? stufeNr(meineStufe) : stufeFuerKarten(eigeneKarten);
-  if (seine.nr <= meine.nr) return Math.min(seine.kartenMax, eigeneKarten);
-  return eigeneKarten + Math.min(MEHR_KARTEN_MAX, MEHR_KARTEN_JE_STUFE * (seine.nr - meine.nr));
+  // Wer eine Stufe hat, bringt mindestens das Deck seiner Stufe mit (ein Meister nie unter 24 Karten), höchstens das größte seiner Stufe.
+  if (seine.nr <= meine.nr) return Math.min(seine.kartenMax, Math.max(seine.karten, eigeneKarten));
+  return Math.min(seine.kartenMax, Math.max(seine.karten, eigeneKarten + Math.min(MEHR_KARTEN_MAX, MEHR_KARTEN_JE_STUFE * (seine.nr - meine.nr))));
 }
 
 /** Sterne je Karte im Deck eines Trainers: Lehrlinge spielen mit schwächeren Karten als Meister (Hüter immer mit zwei je Karte) */
-export const TRAINER_STERNE = [1.5, 1.75, 2, 2, 2];
+export const TRAINER_STERNE = [1.8, 2.25, 2.5, 2.75, 3];   // Lehrlinge etwas milder als die Spielerin (2,0), ab Geselle wie die Obergrenze der Stufe (stufen.ts)
+/** Hüter spielen mit etwas stärkeren Karten als die Trainer ihrer Stufe */
+export const HUETER_PLUS = 0.3;
 /** Die Hauptstadt hat keine eigenen Wesen: Ihre Trainer spielen mit Karten aus dem Dorf und seinen Nachbarn */
 const KARTEN_REGION: Record<string, string> = { city: "village" };
 
@@ -152,20 +162,28 @@ const KARTEN_REGION: Record<string, string> = { city: "village" };
  * Duell fordert: es selbst und Karten seiner Region (gemischt nach festem Zufall, damit jede Revanche gleich ist). Hüter: die
  * stärksten Karten. `fokus`: Trainer bevorzugen Karten mit hohem Wert in diesem Bereich.
  */
-export function gegnerDeck(regionRoh: string, kern: string | null, hueter = false, rang = 1, fokus?: Wert, eigeneKarten?: number, maxKarten?: number, meineStufe?: number): string[] {
+export function gegnerDeck(regionRoh: string, kern: string | null, hueter = false, rang = 1, fokus?: Wert, eigeneKarten?: number, maxKarten?: number, meineStufe?: number, zuschlag = 0): string[] {
   const region = KARTEN_REGION[regionRoh] ?? regionRoh;
   // schwache Wesen am Anfang haben weniger als zwölf Karten (maxKarten, höchstens MIN_GEGNER_KARTEN abwärts)
   const karten = Math.max(MIN_GEGNER_KARTEN, Math.min(gegnerKarten(rang, eigeneKarten, meineStufe), maxKarten ?? Infinity));
   // Trainer (kein Wesen als Kern, kein Hüter): Ihre Karten werden mit der Stufe stärker
   const trainer = !kern && !hueter && !!fokus;
-  const budget = Math.round(karten * (trainer ? TRAINER_STERNE[stufeNr(rang).nr - 1] : 2));
+  // Sterne je Karte: Trainer nach ihrer Stufe, Hüter etwas darüber, wilde Wesen zwei; dazu der Zuschlag (Siegesserie, schwerer Modus), höchstens drei
+  const basis = trainer ? TRAINER_STERNE[stufeNr(rang).nr - 1] : hueter ? TRAINER_STERNE[stufeNr(rang).nr - 1] + HUETER_PLUS : 2;
+  // Dreisterne-Plätze wie bei der Spielerin nach der Stufe (Hüter zwei mehr); wilde Wesen ohne Grenze
+  // (der Zuschlag aus Siegesserie und schwerem Modus öffnet je 0,25 Sterne einen weiteren Dreisterne-Platz)
+  const extraDrei = Math.round(zuschlag * 4);
+  const dreiLimit = trainer ? stufeNr(rang).dreiMax + extraDrei : hueter ? stufeNr(rang).dreiMax + 2 + extraDrei : Infinity;
+  const drei = Math.min(dreiLimit, karten);
+  // mehr als die erlaubten Dreisterne und lauter Zweisterne sind nicht möglich: Das Budget kann nie darüber liegen
+  const budget = Math.min(Math.round(karten * Math.min(3, basis + zuschlag)), 3 * drei + 2 * (karten - drei));
   let pool = KARTEN.filter(k => k.region === region && k.id !== kern).map(k => k.id);
   // kleine Regionen (Finsterwald: 10 Wesen) leihen sich Karten aus den Nachbarregionen, große Decks brauchen mehr
   if (pool.length < 2 * karten)
     pool = [...pool, ...KARTEN.filter(k => NACHBARN[region]?.includes(k.region) && k.id !== kern).map(k => k.id)];
   if (pool.length < karten + 2)
     pool = [...new Set([...pool, ...KARTEN.filter(k => k.id !== kern && (SPIELBARE_REGIONEN as readonly string[]).includes(k.region)).map(k => k.id)])];
-  if (hueter && !fokus) return besteDeck(pool, undefined, budget, karten);
+  if (hueter && !fokus) return besteDeck(pool, undefined, budget, karten, dreiLimit);
   const rnd = zufallAus(`gegner:${kern}:${rang}:${fokus ?? ""}`);
   let gemischt = pool.map(id => ({ id, r: rnd() })).sort((a, b) => a.r - b.r).map(x => x.id);
   // Trainer setzen auf einen Wert: Karten mit hohem Wert dort kommen zuerst (mit etwas Streuung)
@@ -173,10 +191,24 @@ export function gegnerDeck(regionRoh: string, kern: string | null, hueter = fals
   // nicht die stärksten, sondern eine Auswahl: sonst wären alle Wesen gleich schwer
   const out = kern ? [kern] : [];
   let sterne = out.reduce((n, id) => n + (karteMit(id)?.sterne ?? 0), 0);
+  // Erste Runde: Das Deck soll sein Sternebudget auch erreichen (nicht nur nicht überschreiten). Wer zu wenige Sterne mitbrächte, wird
+  // übersprungen, solange die übrigen Plätze mit Dreisternern das Budget (zu neun Zehnteln) noch füllen können. Sonst bestimmt allein die
+  // Zufallsfolge der Region, und ein hohes Budget änderte nichts, wenn die Region viele Einsterner hat.
   for (const id of gemischt) {
     if (out.length >= karten) break;
+    const st = karteMit(id)!.sterne, rest = karten - out.length - 1;
+    if (sterne + st + rest > budget) continue;
+    if (st === 3 && out.filter(x => karteMit(x)?.sterne === 3).length >= dreiLimit) continue;
+    if (sterne + st + 3 * rest < budget * 0.9) continue;
+    out.push(id); sterne += st;
+  }
+  // Zweite Runde: Reichen die starken Karten der Region nicht, füllen die übrigen auf
+  for (const id of gemischt) {
+    if (out.length >= karten) break;
+    if (out.includes(id)) continue;
     const st = karteMit(id)!.sterne;
     if (sterne + st + (karten - out.length - 1) > budget) continue;
+    if (st === 3 && out.filter(x => karteMit(x)?.sterne === 3).length >= dreiLimit) continue;
     out.push(id); sterne += st;
   }
   return out;
@@ -219,9 +251,9 @@ export function gegnerStufe(gegner: string[], eigen: string[], legende?: string,
  * mit ihrer Stufe wächst (1: etwa jede zehnte, 5: etwa sieben von zehn). Wilde Wesen studieren nichts. Fest je Gegner und Karte.
  */
 export const STUDIERT_ANTEIL: Record<number, number> = { 1: 0.1, 2: 0.25, 3: 0.4, 4: 0.55, 5: 0.7 };
-export function studiertVon(deck: string[], art: { hueter?: boolean; rang?: number; schluessel: string }): string[] {
+export function studiertVon(deck: string[], art: { hueter?: boolean; rang?: number; schluessel: string; /** schwerer Modus: mehr Karten studiert */ plus?: number }): string[] {
   if (art.hueter) return [...new Set(deck)];
-  const anteil = STUDIERT_ANTEIL[Math.max(1, Math.min(5, art.rang ?? 1))];
+  const anteil = Math.min(1, STUDIERT_ANTEIL[Math.max(1, Math.min(5, art.rang ?? 1))] + (art.plus ?? 0));
   const hash = (id: string) => { let a = 0; const s = `${art.schluessel}:${id}`; for (let i = 0; i < s.length; i++) a = (Math.imul(a, 31) + s.charCodeAt(i)) | 0; return a >>> 0; };
   const einzigartig = [...new Set(deck)].sort((a, b) => hash(a) - hash(b));
   return einzigartig.slice(0, Math.round(einzigartig.length * anteil));

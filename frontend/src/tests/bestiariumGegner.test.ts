@@ -76,10 +76,11 @@ import { gegnerKarten } from "@/lib/bestiarium/deck";
 import { KAMPFLOS_ABSTAND } from "@/lib/bestiarium/duell";
 describe("Fairness über die Stufen", () => {
   it("ein stärkerer Gegner bringt höchstens 2 je Stufe, insgesamt höchstens 4 Karten mehr mit; ein schwächerer spielt klein", () => {
-    expect(gegnerKarten(2, 12)).toBe(14);   // Geselle gegen Lehrling
-    expect(gegnerKarten(3, 12)).toBe(16);
-    expect(gegnerKarten(5, 12)).toBe(16);   // gedeckelt bei +4
-    expect(gegnerKarten(3, 18)).toBe(20);
+    // Wer eine Stufe hat, bringt mindestens das Deck seiner Stufe mit (Geselle 18, Meister 24, Erzmeister 36)
+    expect(gegnerKarten(2, 12)).toBe(18);   // Geselle gegen Lehrling
+    expect(gegnerKarten(3, 12)).toBe(24);
+    expect(gegnerKarten(5, 12)).toBe(36);
+    expect(gegnerKarten(3, 18)).toBe(24);
     expect(gegnerKarten(1, 18)).toBe(18);   // Lehrling gegen dein 18er-Deck: gleich viele (18 ist das größte Deck seiner Stufe)
     expect(gegnerKarten(1, 22)).toBe(18);   // … aber nie mehr als das größte Deck seiner Stufe
     expect(gegnerKarten(2, 18)).toBe(18);   // gleiche Stufe: gleich viele
@@ -88,8 +89,8 @@ describe("Fairness über die Stufen", () => {
     expect(gegnerKarten(4)).toBe(30);       // ohne eigene Karten gilt die Stufengröße
     for (const region of ["village", "forest"]) {
       const d = gegnerDeck(region, null, false, 2, undefined, 12);
-      expect(d.length).toBe(14);
-      expect(new Set(d).size).toBe(14);
+      expect(d.length).toBe(18);   // ein Geselle bringt mindestens das Deck seiner Stufe mit
+      expect(new Set(d).size).toBe(18);
     }
   });
   it("Runde 3 ohne Karten: kampflos nur ab drei Karten Abstand, sonst wird gespielt (Nachspiel von höchstens zwei Karten)", () => {

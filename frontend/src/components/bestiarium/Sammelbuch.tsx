@@ -178,6 +178,13 @@ export default function Sammelbuch({ stand, sprache, onStudiert, neu, onBegleite
             </div>
           </div>
           <div className="flex flex-wrap items-center justify-end gap-2">
+            {setFavoriten && (stufeOffen === "getroffen" || stufeOffen === "studiert") && (() => {
+              const lieb = !!stand.favoriten?.includes(offen.id);
+              return (
+                <button type="button" className={lieb ? "btn-primary" : "btn-secondary"} aria-pressed={lieb} onClick={() => setFavoriten(lieb ? (stand.favoriten ?? []).filter(x => x !== offen.id) : [...(stand.favoriten ?? []), offen.id])}
+                  title={lieb ? (de ? "Aus den Favoriten nehmen" : "Remove from favorites") : (de ? "Zu den Favoriten" : "Add to favorites")}>{lieb ? "♥" : "♡"} {de ? "Favorit" : "Favorite"}</button>
+              );
+            })()}
             {onBegleiter && (stufeOffen === "getroffen" || stufeOffen === "studiert") && (
               <button className={stand.begleiter === offen.id ? "btn-primary" : "btn-secondary"} aria-pressed={stand.begleiter === offen.id} onClick={() => onBegleiter(offen.id)}
                 title={de ? `Läuft mit und holt Gegenstände im Umkreis von ${begleiterRadius(offen)} Feldern. Seltenere Wesen reichen weiter.` : `Walks with you and fetches items within ${begleiterRadius(offen)} cells. Rarer creatures reach further.`}>

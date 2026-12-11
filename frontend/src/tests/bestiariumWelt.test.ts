@@ -260,9 +260,13 @@ describe("Duell: Ortsregeln, Lernbonus, Rundenbild, Sterne", () => {
     let s: Stand = { ...s0, siegeStark: 7 };
     for (const k of KARTEN.slice(0, 9)) s = mitStufe(s, k.id, "studiert");
     expect(sterneVerdient(s).summe).toBe(3 + 2);
-    expect(sterneMax(s)).toBe(DECK_STERNE + 5);
-    // Bis zum Aufstieg bleibt es bei 3 Sternen je Karte: 36 bei zwölf Karten
-    expect(sterneMax({ ...s, siegeStark: 300 })).toBe(36);
+    // Stufe 1: höchstens zwei Sterne je Karte im Schnitt, verdiente Sterne ändern daran nichts
+    expect(sterneMax(s)).toBe(DECK_STERNE);
+    expect(sterneMax({ ...s, siegeStark: 300 })).toBe(DECK_STERNE);
+    // Stufe 2 (drei Hüter besiegt): verdiente Sterne füllen bis 2,25 je Karte auf (18 Karten: 36 Basis, höchstens 40)
+    const s2: Stand = { ...s, hueter: ["village", "forest", "mythic_forest"] };
+    expect(sterneMax({ ...s2, siegeStark: 0 }, 18)).toBe(36 + 3);   // 9 studierte Karten = 3 Sterne
+    expect(sterneMax({ ...s2, siegeStark: 300 }, 18)).toBe(40);
   });
 
   it("mehr Karten und Sterne mit der Stufe: 12, 18, 24, 30, 36 Karten, 2 bis 5 je Ort, Sterne wachsen mit", () => {
@@ -349,7 +353,8 @@ describe("Kartenlimit: Trainer der Stufe, jede Karte kostet mehr (1, 2, 4, 8, 12
     expect(gebietStufe("city")).toBe(1);
     expect(gebietStufe("village")).toBe(1);
     expect(gebietStufe("castle")).toBe(2);
-    expect(gebietStufe("mountains")).toBe(4);
+    expect(gebietStufe("mountains")).toBe(3);
+    expect(gebietStufe("mythic_forest")).toBe(4);   // Endspiel-Gebiet
   });
   it("Lehrling: bis 18 Karten, mehr erst nach dem Hüter des dritten Gebiets", () => {
     const voll = mitKarten(40, { trainer: trainerDerStufe(1, 16), hueter: ["village", "forest"] });
@@ -421,7 +426,7 @@ describe("Faires Duell: Aufstellung wählen, dann Stärke vergleichen", () => {
     expect(deck.length).toBe(18);
     const hueter = gegnerDeck("forest", null, true, 2, undefined, deck.length, undefined, 1);
     expect(hueter.length).toBe(20);              // Geselle gegen Lehrling: zwei Karten mehr
-    const klein = gegnerDeck("forest", null, true, 2, undefined, 12, undefined, 1);
+    const klein = gegnerDeck("forest", null, true, 2, undefined, 12, 14, 1);   // Hüter mit nur 14 Karten (maxKarten)
     const n = duellGroesse(deck.length, klein.length);
     const meine = aufstellung(s, n)!;
     expect(meine.length).toBe(n);

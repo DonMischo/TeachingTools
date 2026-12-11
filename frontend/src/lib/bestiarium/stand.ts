@@ -52,6 +52,16 @@ export interface Stand {
   nachtNr?: number;
   /** Spieluhr: so viele Millisekunden zur Echtzeit addiert (Schlafen verschiebt sie), siehe zeit.ts */
   zeitVersatz?: number;
+  /** Schwerer Modus (Einstellung): stärkere Gegner, mehr Belohnung, erschöpfte Dreisterne-Karten */
+  schwer?: boolean;
+  /** bis wann (ms) niemand ein neues Gerücht erzählt: gemeinsame Abklingzeit nach jedem Gerücht */
+  geruechtBis?: number;
+  /** Ergebnisse der letzten Duelle (1 Sieg, 0 sonst): davon hängt ab, wie stark die Gegner werden */
+  lauf?: (0 | 1)[];
+  /** Schwerer Modus: Dreisterne-Karten aus dem letzten Duell, im nächsten erschöpft */
+  erschoepft?: string[];
+  /** Trainer, die man besiegt hat, als sie deutlich zu schwach waren: Die Karte gab es schon, fürs Kartenlimit zählen sie erst bei einem richtigen Sieg */
+  trainerLeicht?: string[];
   /** Lager in der Wildnis (Bettrolle und Feuer): Region und Feld; es bleibt, bis man es abbaut oder die Region verlässt */
   lager?: { ort: string; p: [number, number] };
   /** Räume, in denen man die Kerzen gelöscht hat, und Räume mit geöffnetem Fenster (gelten bis zum Morgen) */
@@ -130,6 +140,8 @@ export const vorlageLoeschen = (s: Stand, name: string): Stand => ({ ...s, vorla
 
 /** So lange erzählt eine Person nichts Neues, nachdem sie einen Hinweis gegeben hat */
 export const HINWEIS_PAUSE_MS = 4 * 60 * 1000;
+/** Nach jedem Gerücht hat niemand sonst für diese Zeit ein neues (Abklingzeit für alle Leute zusammen) */
+export const GERUECHT_PAUSE_MS = 90 * 1000;
 
 /** So lange ruht ein Standort nach einer Begegnung: Man kann dort nicht ein Wesen nach dem anderen holen */
 export const STANDORT_PAUSE_MS = 10 * 60 * 1000;

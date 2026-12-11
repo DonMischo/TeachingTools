@@ -802,10 +802,23 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
         for (let i = 0; i < 3; i++) hell(new THREE.PlaneGeometry(0.5, hoch * 0.09), mx, hoch * 0.3 + i * hoch * 0.13, BUNT[Math.floor(rnd() * 5)], 0.08);
         lampe(mx, hoch * 0.5, oy + 1.6, BUNT[Math.floor(rnd() * 5)], 6);
       } else if (art === "rosette") {
-        hell(new THREE.CircleGeometry(1.15, 28), mx, hoch * 0.7, 0xd9d3c4, 0.07);
-        hell(new THREE.CircleGeometry(1.0, 28), mx, hoch * 0.7, 0xffe08a, 0.075);
-        for (let i = 0; i < 10; i++) hell(new THREE.CircleGeometry(0.22, 12), mx + Math.cos(i * 0.628) * 0.66, hoch * 0.7 + Math.sin(i * 0.628) * 0.66, BUNT[i % 5], 0.08);
-        hell(new THREE.CircleGeometry(0.26, 16), mx, hoch * 0.7, BUNT[2], 0.085);
+        // Zehneck aus Steinrahmen, Bleigrund und Glasfeldern: Die Felder liegen nebeneinander (keine Überlappung), und jede
+        // Schicht hat deutlichen Abstand zur nächsten, damit nichts flackert (z-fighting)
+        const my = hoch * 0.7, N = 10, schritt = (Math.PI * 2) / N, start = Math.PI / 2;
+        const eck = (r: number) => { const g = new THREE.CircleGeometry(r, N); g.rotateZ(start); return g; };
+        hell(eck(1.15), mx, my, 0xd9d3c4, 0.07);
+        hell(eck(1.0), mx, my, 0x3b3430, 0.09);
+        for (let i = 0; i < N; i++) {
+          const a0 = start + i * schritt + 0.035, a1 = start + (i + 1) * schritt - 0.035;
+          const feld = new THREE.Shape();
+          feld.moveTo(Math.cos(a0) * 0.4, Math.sin(a0) * 0.4);
+          feld.lineTo(Math.cos(a0) * 0.93, Math.sin(a0) * 0.93);
+          feld.lineTo(Math.cos(a1) * 0.93, Math.sin(a1) * 0.93);
+          feld.lineTo(Math.cos(a1) * 0.4, Math.sin(a1) * 0.4);
+          feld.closePath();
+          hell(new THREE.ShapeGeometry(feld), mx, my, BUNT[i % 5], 0.11);
+        }
+        hell(eck(0.33), mx, my, 0xffe08a, 0.11);
       } else if (art === "banner") { hell(new THREE.PlaneGeometry(0.56, hoch * 0.42), mx, hoch * 0.52, 0xb83a3a); hell(new THREE.CircleGeometry(0.14, 10), mx, hoch * 0.56, 0xf0c850, 0.08); }
       else if (art === "bild") { kiste(mx - 0.36, oy + 0.06, mx + 0.36, oy + 0.11, 1.25, 1.95, balken); hell(new THREE.PlaneGeometry(0.56, 0.5), mx, 1.6, 0x9cc8a0, 0.115); }
       else if (art === "fackel") { hell(new THREE.ConeGeometry(0.09, 0.3, 8), mx, 1.72, 0xffb040, 0.2); kiste(mx - 0.04, oy + 0.06, mx + 0.04, oy + 0.24, 1.2, 1.56, balken); lampe(mx, 1.9, oy + 0.7); }

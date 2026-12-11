@@ -6,8 +6,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { karteMit, t, type Sprache } from "@/lib/bestiarium/daten";
 import { DECK_KARTEN } from "@/lib/bestiarium/duell";
-import { aktuellesDeck, besteDeck, eigeneKarten, eigenesDeckGueltig, kartenFuer } from "@/lib/bestiarium/deck";
-import { aufstieg, fortschritt, naechsterHueter, GEBIETE_JE_STUFE, SCHRITTE, sterneMax, sterneVerdient, stufeVon, STUFEN } from "@/lib/bestiarium/stufen";
+import { aktuellesDeck, besteDeck, deckMin, eigeneKarten, eigenesDeckGueltig, kartenFuer } from "@/lib/bestiarium/deck";
+import { aufstieg, dreiMax, fortschritt, naechsterHueter, GEBIETE_JE_STUFE, SCHRITTE, sterneMax, sterneVerdient, stufeVon, STUFEN } from "@/lib/bestiarium/stufen";
 import type { Stand, Vorlage } from "@/lib/bestiarium/stand";
 import { klang } from "@/lib/bestiarium/klang";
 
@@ -37,6 +37,9 @@ export default function DeckKopf({ stand, sprache, setDeck, setVorlagen }: { sta
   // Sterne richten sich nach der Größe des Decks (zwei je Karte, verdiente dazu)
   const max = sterneMax(stand, Math.max(DECK_KARTEN, Math.min(deck.length, karten_n)));
   const gueltig = eigenesDeckGueltig(stand, deck);
+  /** so viele Sterne wären bei vollem Kartenlimit erlaubt: zeigt, dass die Grenze mit dem Deck wächst */
+  const potenzial = sterneMax(stand, karten_n);
+  const dreier = deck.filter(id => karteMit(id)?.sterne === 3).length;
   const NAME = {
     studiert: { de: "Karten studiert", en: "cards studied" }, starke: { de: "Siege über Wesen mit 2 oder 3 Sternen", en: "wins against 2- and 3-star creatures" },
   };
@@ -47,8 +50,8 @@ export default function DeckKopf({ stand, sprache, setDeck, setVorlagen }: { sta
     ? `Mehr Karten im Deck: Besiege Trainer aus den Gebieten deiner Stufe (${fort.leute} bisher). ${fort.naechste ? `Für die nächste Karte brauchst du insgesamt ${fort.naechste} (jede Karte kostet mehr als die vorige: ${SCHRITTE.join(", ")}).` : "Das Band ist voll."}${fort.voll && auf.naechste ? ` Für mehr besiege ${auf.fehlt} weitere Hüter und steig zur nächsten Stufe auf.` : ""}`
     : `More cards in the deck: beat trainers from the regions of your level (${fort.leute} so far). ${fort.naechste ? `The next card needs ${fort.naechste} in total (each card costs more than the last: ${SCHRITTE.join(", ")}).` : "The band is full."}${fort.voll && auf.naechste ? ` For more, beat ${auf.fehlt} more keepers and rise to the next level.` : ""}`;
   const sterneTipp = de
-    ? `Mehr Sterne: Ein Deck darf zwei Sterne je Karte haben. Dazu kommt je 1 Stern für ${teilSterne("studiert")?.je ?? "?"} studierte Karten und für ${teilSterne("starke")?.je ?? "?"} Siege über Wesen mit 2 oder 3 Sternen (höchstens drei je Karte). Studiere also Karten im Sammelbuch und fordere starke Wesen heraus.`
-    : `More stars: a deck may hold two stars per card. Add 1 star for every ${teilSterne("studiert")?.je ?? "?"} cards studied and every ${teilSterne("starke")?.je ?? "?"} wins against 2- or 3-star creatures (three per card at most). So study cards in the collection and challenge strong creatures.`;
+    ? `Mehr Sterne: Ein Deck darf zwei Sterne je Karte haben. Dazu kommt je 1 Stern für ${teilSterne("studiert")?.je ?? "?"} studierte Karten und für ${teilSterne("starke")?.je ?? "?"} Siege über Wesen mit 2 oder 3 Sternen, aber nie über ${stufe.sterneSchnitt} Sterne je Karte im Schnitt auf deiner Stufe (Stufe 5: drei). Dreisterne-Karten: höchstens ${Number.isFinite(stufe.dreiMax) ? stufe.dreiMax : "beliebig viele"} im Deck. Du brauchst also auch Karten mit weniger Sternen. Die blasse Zahl in Klammern ist die Grenze bei vollem Kartenlimit: Sie wächst mit der Deckgröße.`
+    : `More stars: a deck may hold two stars per card. Add 1 star for every ${teilSterne("studiert")?.je ?? "?"} cards studied and every ${teilSterne("starke")?.je ?? "?"} wins against 2- or 3-star creatures, but never above an average of ${stufe.sterneSchnitt} stars per card at your level (level 5: three). Three-star cards: at most ${Number.isFinite(stufe.dreiMax) ? stufe.dreiMax : "any number"} in the deck. So you need cards with fewer stars, too. The faded number in brackets is the limit at your full card limit: it grows with deck size.`;
   const stufeTipp = de
     ? `Stufe: Je ${GEBIETE_JE_STUFE} Gebiete gehören zu einer Stufe. Besiege den Hüter des dritten Gebiets, um aufzusteigen${auf.naechste ? ` (noch ${auf.fehlt} Hüter bis ${t(auf.naechste.name, sprache)})` : ""}. Dann darfst du mehr Karten an jeden Ort legen.`
     : `Level: every ${GEBIETE_JE_STUFE} regions make a level. Beat the keeper of the third region to level up${auf.naechste ? ` (${auf.fehlt} keeper${auf.fehlt === 1 ? "" : "s"} to ${t(auf.naechste.name, sprache)})` : ""}. Then you may place more cards at each place.`;
@@ -92,8 +95,8 @@ export default function DeckKopf({ stand, sprache, setDeck, setVorlagen }: { sta
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-3">
         <div className="text-sm">
-          🎖️ <TippFeld tipp={<p>{stufeTipp}</p>}><b className={tipp}>{t(stufe.name, sprache)}</b></TippFeld> ({de ? "Stufe" : "level"} {stufe.nr}) · <TippFeld tipp={<><p>{kartenTipp}</p><Balken {...kartenBalken} /></>}><span className={tipp}>🃏 <b className={deck.length >= DECK_KARTEN && deck.length <= karten_n ? "text-ok" : "text-bad"}>{deck.length}</b>/{karten_n} {de ? "Karten" : "cards"}</span></TippFeld>{karten_n > DECK_KARTEN && <span className="text-muted"> ({de ? `mindestens ${DECK_KARTEN}` : `at least ${DECK_KARTEN}`})</span>} ·
-          {" "}<TippFeld tipp={<><p>{sterneTipp}</p>{sternBalken.map(b => <Balken key={b.titel} {...b} segmente />)}</>}><span className={tipp}>★ <b className={sterne > max ? "text-bad" : ""}>{sterne}</b>/{max} {de ? "Sterne" : "stars"}</span></TippFeld>
+          🎖️ <TippFeld tipp={<p>{stufeTipp}</p>}><b className={tipp}>{t(stufe.name, sprache)}</b></TippFeld> ({de ? "Stufe" : "level"} {stufe.nr}) · <TippFeld tipp={<><p>{kartenTipp}</p><Balken {...kartenBalken} /></>}><span className={tipp}>🃏 <b className={deck.length >= DECK_KARTEN && deck.length <= karten_n ? "text-ok" : "text-bad"}>{deck.length}</b>/{karten_n} {de ? "Karten" : "cards"}</span></TippFeld>{karten_n > DECK_KARTEN && <span className="text-muted"> ({de ? `mindestens ${deckMin(stand)}` : `at least ${deckMin(stand)}`})</span>} ·
+          {" "}<TippFeld tipp={<><p>{sterneTipp}</p>{sternBalken.map(b => <Balken key={b.titel} {...b} segmente />)}</>}><span className={tipp}>★ <b className={sterne > max ? "text-bad" : ""}>{sterne}</b>/{max}{potenzial > max && <span className="text-muted opacity-60" title={de ? `Mit ${karten_n} Karten im Deck (dein Kartenlimit) dürftest du bis zu ${potenzial} Sterne haben` : `With ${karten_n} cards in your deck (your card limit) you could have up to ${potenzial} stars`}> ({potenzial})</span>} {de ? "Sterne" : "stars"}</span></TippFeld>{" "}<span title={de ? "Dreisterne-Karten im Deck / erlaubt auf deiner Stufe" : "Three-star cards in the deck / allowed at your level"} className="cursor-help">· ★★★ <b className={dreier > dreiMax(stand) ? "text-bad" : ""}>{dreier}</b>{Number.isFinite(dreiMax(stand)) ? `/${dreiMax(stand)}` : ""}</span>
         </div>
         {/* zwei Balken: bis zur nächsten Karte und bis zum nächsten Stern */}
         <div className="flex gap-3" aria-label={de ? "Fortschritt" : "Progress"}>
@@ -112,13 +115,14 @@ export default function DeckKopf({ stand, sprache, setDeck, setVorlagen }: { sta
             {fanfare}
           </span>
         )}
-        <button className="btn-secondary" onClick={() => setDeck(besteDeck(eigen, undefined, sterneMax(stand, karten_n), karten_n))}>✨ {de ? "Automatisch" : "Automatic"}</button>
+        <button className="btn-secondary" onClick={() => setDeck(besteDeck(eigen, undefined, sterneMax(stand, karten_n), karten_n, dreiMax(stand)))}>✨ {de ? "Automatisch" : "Automatic"}</button>
         {!gueltig && (
           <span className="text-sm text-bad">
             {eigen.length < DECK_KARTEN
               ? (de ? `Du brauchst ${DECK_KARTEN} Karten. Gewinne mehr Begegnungen!` : `You need ${DECK_KARTEN} cards. Win more encounters!`)
               : deck.length > karten_n ? (de ? `Zu viele Karten: höchstens ${karten_n}.` : `Too many cards: at most ${karten_n}.`)
-              : deck.length < DECK_KARTEN ? (de ? `Zu wenige Karten: mindestens ${DECK_KARTEN}. Bis dahin spielst du mit dem automatischen Deck.` : `Too few cards: at least ${DECK_KARTEN}. Until then you play with the automatic deck.`)
+              : deck.length < deckMin(stand) ? (de ? `Zu wenige Karten: mindestens ${deckMin(stand)} (der Beginn deiner Stufe). Bis dahin spielst du mit dem automatischen Deck.` : `Too few cards: at least ${deckMin(stand)} (the start of your level). Until then you play with the automatic deck.`)
+              : dreier > dreiMax(stand) ? (de ? `Zu viele Dreisterne-Karten: höchstens ${dreiMax(stand)} auf deiner Stufe. Bis dahin spielst du mit dem automatischen Deck.` : `Too many three-star cards: at most ${dreiMax(stand)} at your level. Until then you play with the automatic deck.`)
               : (de ? `Zu viele Sterne: höchstens ${max} bei ${deck.length} Karten. Bis dahin spielst du mit dem automatischen Deck.` : `Too many stars: at most ${max} with ${deck.length} cards. Until then you play with the automatic deck.`)}
           </span>
         )}
