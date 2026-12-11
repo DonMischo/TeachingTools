@@ -47,11 +47,11 @@ MAUER_RAND, MAUER_LICHT, MAUER_FUSS = (40, 42, 56, 255), (206, 210, 220, 255), (
 # Ab dieser Spalte dunkler Boden und Abdunklung (Alter Wald); Dickicht »D« noch dunkler
 DUNKEL_AB = {"forest": 30, "dark_forest": 0, "graveyard": 0, "moor": 26}
 # Nebelschwaden bis zu dieser Spalte (Finsterwald: Nebelwald im Westen)
-NEBEL_BIS = {"dark_forest": 24, "graveyard": (21, 37), "moor": (27, 52)}
+NEBEL_BIS = {"dark_forest": 24, "graveyard": (21, 37), "moor": (27, 52), "mythic_forest": 44}
 # Feenlichter: so viele leuchtende Punkte (Mythischer Wald)
 LICHTER = {"mythic_forest": 70}
 # Nachtfärbung (Faktoren je Farbkanal)
-NACHT = {"graveyard": (0.66, 0.71, 0.85), "caves": (0.86, 0.82, 0.94)}
+NACHT = {"graveyard": (0.66, 0.71, 0.85), "caves": (0.86, 0.82, 0.94), "mythic_forest": (0.42, 0.48, 0.94)}   # mythischer Wald: blaue Dämmerung wie ein Nachtelfenwald
 ABDUNKELN, DICKICHT = 0.8, 0.62
 RAND = 160   # Randstreifen um das Obenbild (px): so weit dürfen Kronen über die Karte hinausragen
 # Ab dieser Spalte nackte Erde statt Gras (Friedhof): graubraun, dürre Grasflecken, feuchte Erde um die Gräber
@@ -212,6 +212,22 @@ class Maler:
             a = a[np.clip(yy + dy, 0, self.PH - 1), np.clip(xx + dx, 0, self.PW - 1)]
         return a > (0.5 - erweitern)
 
+    def weiche_maske(self, felder, zone):
+        """Feldmaske → weicher Alpha-Verlauf (0..1) auf Pixelebene, ohne harte Kante."""
+        g = Image.fromarray((felder * 255).astype("uint8")).resize((self.PW, self.PH), Image.NEAREST)
+        return np.asarray(g.filter(ImageFilter.GaussianBlur(zone)), dtype="float32") / 255
+
+    def grasbueschel(self, bild, rand):
+        """Grasbüschel auf dem äußeren Rand des Waldbodens: verdecken die Kante, wie Bodenbewuchs in Top-down-Spielen.
+        Die Verteilung ist fest (kein Zufall), damit der Rest der Karte gleich bleibt."""
+        yy, xx = np.mgrid[0:self.PH, 0:self.PW]
+        ruh = (np.sin(xx * 12.9898 + yy * 78.233) * 43758.5453) % 1.0
+        zone = (rand > 0.3) & (rand < 0.7) & (ruh > 0.975)
+        d = ImageDraw.Draw(bild)
+        for y, x in zip(*np.nonzero(zone)):
+            hell = ruh[y, x] > 0.99
+            d.line((int(x), int(y), int(x) + (1 if hell else -1), int(y) - 2), fill=(150, 210, 100, 255) if hell else (58, 120, 48, 255))
+
     def trocken(self):
         """Felder, die trocken bleiben müssen: begehbare Felder neben einem Brückenfeld. Als weiche Maske (0..1)."""
         R = self.R
@@ -279,8 +295,13 @@ class Maler:
             self.dunkel = self.weich(self.feldmaske(lambda x, y: x >= ab), rund=14, wackel=0.5) if ab else np.ones((self.PH, self.PW), dtype=bool)
             dbild = self.fuelle(DUNKELGRAS)
             dbild = self.lege(dbild, self.toene(dbild, (0.88, 0.92, 0.92)), fleck < -0.2)
-            # weicher Übergang: der Alte Wald beginnt nicht an einer Kante, sondern dunkelt über rund vier Felder ein
-            self.dunkelweich = np.asarray(Image.fromarray((self.dunkel * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(S * 1.1)), dtype="float32") / 255
+            # Übergangskacheln statt Farbverlauf: Jedes Feld ist ganz hell oder ganz dunkel (Mehrheit der Maske in diesem Feld), der Rand
+            # des Alten Waldes verläuft in Kachelstufen. Der Browser (umlandBild.ts) macht es im Umland genauso.
+            fm = self.dunkel.astype("float32")
+            fh, fw = self.PH // S, self.PW // S
+            felder = fm[:fh * S, :fw * S].reshape(fh, S, fw, S).mean(axis=(1, 3)) > 0.5
+            self.dunkelweich = np.zeros((self.PH, self.PW), dtype="float32")
+            self.dunkelweich[:fh * S, :fw * S] = np.kron(felder.astype("float32"), np.ones((S, S), dtype="float32"))
             bild = self.lege(bild, dbild, self.dunkelweich)
         self.ufer = SCHLAMM if ab == 0 else SAND
 
@@ -571,10 +592,14 @@ class Maler:
         nah_wasser = lambda x, y: any(self.z(x + dx, y + dy, ".") in "~l" for dx in range(-2, 3) for dy in range(-2, 3))
         # dunkler Waldboden unter dichtem Wald, damit keine Wiese durchscheint
         dicht = lambda x, y: R[y][x] in "TD" and sum(self.z(x + dx, y + dy) in "TD" for dx in (-1, 0, 1) for dy in (-1, 0, 1)) >= 6
-        # weich: Die Maske wird verwischt, damit der dunklere Waldboden nicht mit einer geraden Kante an der Wiese endet
-        wald = self.weich(self.feldmaske(dicht), rund=9, wackel=0.2) & ~self.wasser
-        wald = np.asarray(Image.fromarray((wald * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(S * 0.7)), dtype="float32") / 255 * (~self.wasser)
-        self.bild = bild = self.lege(bild, self.toene(bild, (0.62, 0.80, 0.66)), wald)
+        # Übergang zur Wiese: drei gestufte Bänder vom Kern nach außen, jedes weich ausgeblendet (Alpha-Verlauf statt einer Linie).
+        # Der äußerste Rand bekommt Grasbüschel, die die Kante verdecken.
+        felder = self.feldmaske(dicht)
+        for radius, ton in ((S * 2.4, (0.84, 0.94, 0.86)), (S * 1.2, (0.74, 0.90, 0.78)), (S * 0.5, (0.62, 0.80, 0.66))):
+            band = self.weiche_maske(felder, radius) * (~self.wasser)
+            bild = self.lege(bild, self.toene(bild, ton), band)
+        self.grasbueschel(bild, self.weiche_maske(felder, S * 2.4) * (~self.wasser))
+        self.bild = bild
         self.d = ImageDraw.Draw(bild)
         for y in range(self.H):
             for x in range(self.B):
@@ -641,6 +666,13 @@ class Maler:
                 b = bauten.bau(o["typ"], o["b"], random.Random(o["saat"]), **mehr)
                 b = b.resize((b.width * F, b.height * F), Image.NEAREST)
                 x0, fy = o["x"] * S + (o["b"] * S - b.width) // 2, (o["y"] + o.get("t", 2)) * S   # Grundriss b × t (sonst b × 2)
+                self.ds.rectangle((x0 + 4, fy - 6, x0 + b.width + 10, fy + 8), fill=(8, 20, 30, 80))
+                self.stuecke.append((fy, b, (x0, fy - b.height)))
+                continue
+            if o["art"] == "muehle":   # Mühle aus bauten.py (Kegeldach, Flügel, Tür, Säcke) statt des Tileset-Ausschnitts: der war ein Turm ohne Dach und Flügel
+                b = bauten.bau("muehle", 3, random.Random(o["x"] * 7919 + o["y"] * 104729))
+                b = b.resize((b.width * F, b.height * F), Image.NEAREST)
+                x0, fy = o["x"] * S + (3 * S - b.width) // 2, (o["y"] + 4) * S
                 self.ds.rectangle((x0 + 4, fy - 6, x0 + b.width + 10, fy + 8), fill=(8, 20, 30, 80))
                 self.stuecke.append((fy, b, (x0, fy - b.height)))
                 continue
@@ -807,12 +839,28 @@ class Maler:
         if DUNKEL_AB.get(region) == 0:
             self.rand = self.toene(self.rand, (ABDUNKELN,) * 3)
         if region in NEBEL_BIS:
-            oben = Image.alpha_composite(oben, self.nebel(NEBEL_BIS[region]))
+            oben = Image.alpha_composite(oben, self.nebel(NEBEL_BIS[region], (190, 200, 255) if region == "mythic_forest" else (215, 225, 235)))
+        if region == "mythic_forest":
+            oben = Image.alpha_composite(oben, self.mondstrahlen(34))
         if region in LICHTER:
             oben = Image.alpha_composite(oben, self.lichter(LICHTER[region]))
         return bild, oben
 
-    def nebel(self, bis):
+    def mondstrahlen(self, n):
+        """Mondlicht, das schräg durch die Kronen fällt: weiche, schmale Lichtbahnen in Silberblau."""
+        schicht = Image.new("RGBA", (self.PW, self.PH), (0, 0, 0, 0))
+        d = ImageDraw.Draw(schicht)
+        for _ in range(n):
+            x0 = self.rnd.uniform(-S * 2, self.PW)
+            br = self.rnd.uniform(S * 0.5, S * 1.4)
+            hoehe = self.rnd.uniform(S * 6, S * 14)
+            y0 = self.rnd.uniform(-S * 2, self.PH - hoehe * 0.4)
+            versatz = hoehe * 0.35           # Die Bahnen neigen sich alle gleich nach rechts unten
+            a = self.rnd.randint(30, 56)
+            d.polygon([(x0, y0), (x0 + br, y0), (x0 + br + versatz, y0 + hoehe), (x0 + versatz * 0.9, y0 + hoehe)], fill=(190, 215, 255, a))
+        return schicht.filter(ImageFilter.GaussianBlur(S * 0.5))
+
+    def nebel(self, bis, farbe=(215, 225, 235)):
         """Weiche, halbdurchsichtige Schwaden."""
         schicht = Image.new("RGBA", (self.PW, self.PH), (0, 0, 0, 0))
         d = ImageDraw.Draw(schicht)
@@ -820,7 +868,7 @@ class Maler:
         for _ in range(int((bis - von) * self.H / 6)):
             cx, cy = self.rnd.uniform(von * S, bis * S), self.rnd.uniform(0, self.PH)
             w, h = self.rnd.uniform(80, 220), self.rnd.uniform(28, 60)
-            d.ellipse((cx - w, cy - h, cx + w, cy + h), fill=(215, 225, 235, self.rnd.randint(40, 80)))
+            d.ellipse((cx - w, cy - h, cx + w, cy + h), fill=farbe + (self.rnd.randint(40, 80),))
         return schicht.filter(ImageFilter.GaussianBlur(20))
 
     def lichter(self, n):

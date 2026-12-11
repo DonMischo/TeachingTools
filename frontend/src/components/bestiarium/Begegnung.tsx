@@ -4,7 +4,7 @@
  * Hilfe: gesuchten Gegenstand abgeben. Rätsel: drei Antworten. Gespräch (heilige Wesen): zuhören, dann zwei Fragen.
  * Duelle kommen mit dem Kartenspiel; bis dahin sagt das Wesen das nur an. Falsche Antworten kosten nichts.
  */
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { GEGENSTAENDE, KLASSEN, liste, t, type Frage, type Karte, type Sprache, type WesenText } from "@/lib/bestiarium/daten";
 import { mischen, type Art } from "@/lib/bestiarium/stand";
 import { WesenBild } from "./WesenBild";
@@ -29,11 +29,26 @@ const L = {
 };
 const tx = (x: { de: string; en: string }, s: Sprache) => x[s];
 
-export function Fenster({ children, onSchliessen, titel, breit }: { children: ReactNode; onSchliessen(): void; titel: string; /** großes Fenster (Tasche, Karte) */ breit?: boolean }) {
+export function Fenster({ children, onSchliessen, titel, breit, frei }: { children: ReactNode; onSchliessen(): void; titel: string; /** großes Fenster (Tasche, Karte) */ breit?: boolean; /** Die Welt läuft weiter: Der Hintergrund fängt keine Klicks, und Laufen, E und Enter gehen durch (Karte) */ frei?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const zu = useRef(onSchliessen);
+  zu.current = onSchliessen;
+  // Esc schließt das oberste Fenster, auch wenn der Fokus noch im Spiel steht (nicht in einem Fenster)
+  useEffect(() => {
+    const taste = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented || document.querySelector(".be-wk-gross")) return;
+      const fenster = document.querySelectorAll("[role=dialog][aria-modal]");
+      if (fenster[fenster.length - 1] !== ref.current) return;
+      e.preventDefault();
+      zu.current();
+    };
+    window.addEventListener("keydown", taste);
+    return () => window.removeEventListener("keydown", taste);
+  }, []);
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3" role="dialog" aria-modal aria-label={titel}
-      onKeyDown={e => { if (e.key === "Escape" && !document.querySelector(".be-wk-gross")) onSchliessen(); if (!["i", "b", "m"].includes(e.key.toLowerCase())) e.stopPropagation(); }}>   {/* eine aufgeklappte Region der Karte schließt zuerst */}
-      <div className={`card w-full ${breit ? "max-w-5xl max-h-[92vh]" : "max-w-xl max-h-[90vh]"} overflow-y-auto p-4 flex flex-col gap-3`}>{children}</div>
+    <div ref={ref} className={`fixed inset-0 z-50 flex items-center justify-center p-3 ${frei ? "bg-black/20 pointer-events-none" : "bg-black/50"}`} role="dialog" aria-modal aria-label={titel}
+      onKeyDown={e => { if (!["i", "b", "m", "c", "escape", ...(frei ? ["w", "a", "s", "d", "e", "arrowup", "arrowdown", "arrowleft", "arrowright", " ", "shift", "enter"] : [])].includes(e.key.toLowerCase())) e.stopPropagation(); }}>   {/* eine aufgeklappte Region der Karte schließt zuerst */}
+      <div className={`card w-full ${frei ? "pointer-events-auto" : ""} ${breit ? "max-w-5xl max-h-[92vh]" : "max-w-xl max-h-[90vh]"} overflow-y-auto p-4 flex flex-col gap-3`}>{children}</div>
     </div>
   );
 }

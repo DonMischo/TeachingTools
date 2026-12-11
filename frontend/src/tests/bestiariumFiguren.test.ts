@@ -12,4 +12,11 @@ describe("Kachel-Bilder der Personen", () => {
       expect(existsSync(`public/challenge/pixel/npcs/${f}_idle_1.png`), `${f} fehlt`).toBe(true);
     }
   });
+  it("jeder Hüter hat eine eigene Pixelfigur, und Frauen und Männer desselben Berufs sehen verschieden aus", () => {
+    const figuren = Object.values(DORFLEUTE).flat().filter(n => n.id === "hueter").map(n => n.figur);
+    expect(figuren.length).toBeGreaterThanOrEqual(10);
+    expect(new Set(figuren).size).toBe(figuren.length);
+    expect(kachelFigur("townsfolk_m", "schmied_w")).toBe("bes_schmied_w");
+    expect(kachelFigur("townsfolk_m", "schmied_m")).toBe("bes_schmied_m");
+  });
 });

@@ -6,12 +6,13 @@
  * merkt sich Stand.gesichtet mit Ort und Feld. Eine Mimik gilt erst als bekannt, wenn sie sich gezeigt hat (Stand.mimiken):
  * Vorher sieht sie aus wie jede Truhe.
  */
-import { DORFLEUTE, regionVon, STADT, type Punkt } from "./welt";
+import { DORFLEUTE, ortName, regionVon, STADT, wegOffen, type Punkt } from "./welt";
 import { KARTEN, KLASSEN, WERTE, type Text } from "./daten";
 import { HUETER_RANG, TRAINER, trainerAuf, trainerBesiegt } from "./gegner";
 import { stufeNr } from "./stufen";
-import { truhen, type Welt } from "./weltbau";
+import { stellen, truhen, type Welt } from "./weltbau";
 import { versteckt, type Stand } from "./stand";
+import { EREIGNISSE } from "./ereignisse";
 
 const T = (de: string, en: string): Text => ({ de, en });
 
@@ -19,7 +20,7 @@ export const BLOCK = 4;
 /** so weit sieht man (in Feldern) */
 export const SICHT = 7;
 
-export type MarkeArt = "haendler" | "truhe" | "mimik" | "wesen" | "stein" | "kaempfer";
+export type MarkeArt = "haendler" | "truhe" | "mimik" | "wesen" | "stein" | "kaempfer" | "koeder" | "nachtgast" | "portal" | "ausgang";
 export interface Marke {
   art: MarkeArt; p: Punkt; text: Text; /** zum Beispiel Kartenklasse oder Laden */ id?: string;
   /** Bild statt des Standardbildes der Art (zum Beispiel Hammer für die Schmiede) */ icon?: string;
@@ -161,6 +162,36 @@ export function markierungen(welt: Welt, s: Stand, ort: string): Marke[] {
         : [T("Unbekanntes Wesen", "Unknown creature"), T("Du hast es gesehen, aber noch nicht angesprochen. Frag Leute nach Gerüchten, um mehr zu erfahren.", "You have seen it but not spoken to it. Ask people for rumours to learn more.")],
     });
   }
-  if (k.stein && s.steine?.includes(ort) && sichtbar(k.stein)) aus.push({ art: "stein", p: k.stein, text: T("Teleportstein", "Teleport stone"), info: [T("Teleportstein", "Teleport stone"), T("Berühr ihn, und er bringt dich jederzeit zurück in die Hauptstadt.", "Touch it and it brings you back to the capital at any time.")] });
+  // Lockplätze: Hier legt man einen Köder aus (Fallensteller), und nachts kommt etwas. Der Wasserspeier wacht nachts auf.
+  for (const e of EREIGNISSE) {
+    if (e.ort !== ort || !e.p || !sichtbar(e.p) || (e.art !== "koeder" && e.art !== "nachtgast")) continue;
+    const koeder = e.art === "koeder";
+    aus.push({
+      art: koeder ? "koeder" : "nachtgast", p: e.p, id: e.id, text: e.name,
+      info: [koeder ? T("Lockplatz", "Lure spot") : T("Nachtgast", "Night guest"), e.beschreibung,
+        koeder ? T("Köder auslegen: nur nachts. Köder baut der Fallensteller.", "Lay a lure here: at night only. The trapper makes lures.") : T("Nachts wacht hier etwas auf.", "Something wakes up here at night.")],
+    });
+  }
+  // Teleportstein: eingetragen, sobald man das Feld gesehen hat; berührt man ihn, bringt er einen von überall hierher und zurück
+  if (k.stein && sichtbar(k.stein)) {
+    const an = !!s.steine?.includes(ort) || ort === STADT;
+    aus.push({ art: "stein", p: k.stein, text: an ? T("Teleportstein", "Teleport stone") : T("Teleportstein (noch nicht berührt)", "Teleport stone (not touched yet)"),
+      info: [T("Teleportstein", "Teleport stone"), an ? T("Berühr ihn, und er bringt dich jederzeit zurück in die Hauptstadt.", "Touch it and it brings you back to the capital at any time.") : T("Berühr ihn einmal, damit du später hierher reisen kannst.", "Touch it once so you can travel here later.")] });
+  }
+  // Übergänge in die Nachbargebiete (Ausgänge am Kartenrand): Wohin führt der Weg, und ist er schon offen?
+  for (const a of k.ausgaenge ?? []) {
+    if (!sichtbar(a.p)) continue;
+    const ziel = ortName(a.ziel);
+    const offen = wegOffen(s, ort, a.ziel);
+    aus.push({ art: "ausgang", p: a.p, id: `ausgang:${a.ziel}`, text: ziel ? T(`Weg nach ${ziel.de}`, `Way to ${ziel.en}`) : T("Weg zum Nachbargebiet", "Way to the next area"),
+      info: [T("Übergang", "Area exit"), ziel ? T(`Führt nach ${ziel.de}.`, `Leads to ${ziel.en}.`) : T("Führt in ein anderes Gebiet.", "Leads to another area."),
+        offen ? T("Der Weg ist offen.", "The way is open.") : T("Der Hüter dieser Gegend versperrt den Weg, bis du ihn besiegt hast.", "The keeper of this area bars the way until you beat them.")] });
+  }
+  // Portale in die Tiefe: Ruinenbögen, Höhleneingänge und Tropfsteine führen in ein Verlies
+  for (const st of stellen(welt, ort)) {
+    if (st.tat !== "verlies" || !sichtbar(st.p)) continue;
+    aus.push({ art: "portal", p: st.p, id: `portal:${st.nr}`, text: T("Eingang in die Tiefe", "Way down"),
+      info: [T("Portal", "Portal"), T("Ein Eingang in ein Verlies: Räume voller Wesen, Schätze und ein Boss am Ende.", "An entrance to a dungeon: rooms full of creatures, treasure and a boss at the end.")] });
+  }
   return aus;
 }

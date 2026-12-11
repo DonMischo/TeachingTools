@@ -67,6 +67,14 @@ def main():
     streuen(r, 1, r.B - 2, 1, r.H - 2, "*", 0.04)
     streuen(r, 1, r.B - 2, 1, r.H - 2, "O", 0.015)
     r.runde_baeume(8)
+    # Zuletzt, damit die Streuung von Bäumen sie nicht wieder zuwächst:
+    # Die Mühle steht am Wasser, ihre Tür (unter dem Grundriss) läge sonst im Fluss: ein kurzer Steg führt vor die Tür und ans Ufer
+    mx = fluss[22] + 2
+    for sx, sy in ((mx + 1, 25), (mx + 1, 26), (mx + 2, 26)):
+        r.setze(sx, sy, "b")
+    # Die Tür der Hütte (unter dem Grundriss) läge im Wald: ein Pfad führt vor die Tür und an die Westseite zum Ufer
+    for px, py in ((46, 6), (45, 6), (44, 6), (43, 6), (43, 5)):
+        r.setze(px, py, ".")
     start = (2, 18)
     n = r.zuwachsen(start)
     gebiete = {"rivers": [1, 1, 27, r.H - 2], "lakes": [28, 1, r.B - 2, r.H - 2]}

@@ -5,7 +5,7 @@
  */
 import { KARTEN } from "./daten";
 import { DINGE } from "./gegenstaende";
-import { leererStand, type Stand, type Stufe } from "./stand";
+import { ersetzeAlteKarten, leererStand, type Stand, type Stufe } from "./stand";
 
 export const DATEI_SPIEL = "bestiarium";
 export const DATEI_VERSION = 1;
@@ -33,14 +33,16 @@ export function importiere(text: string): Einlesen {
   let roh: unknown;
   try { roh = JSON.parse(text); } catch { return { ok: false, fehler: "Das ist keine gültige JSON-Datei." }; }
   if (!istObjekt(roh)) return { ok: false, fehler: "Die Datei enthält keinen Spielstand." };
-  let quelle: unknown = roh;
+  let quelle0: unknown = roh;
   if ("stand" in roh) {
     if (roh.spiel !== DATEI_SPIEL) return { ok: false, fehler: "Die Datei gehört zu einem anderen Spiel." };
     if (typeof roh.version === "number" && roh.version > DATEI_VERSION) return { ok: false, fehler: "Die Datei stammt aus einer neueren Version des Spiels." };
-    quelle = roh.stand;
+    quelle0 = roh.stand;
   }
-  if (!istObjekt(quelle) || quelle.v !== 1 || !istObjekt(quelle.karten) || !Array.isArray(quelle.tasche)) return { ok: false, fehler: "Die Datei enthält keinen Spielstand des Bestiariums." };
+  if (!istObjekt(quelle0) || quelle0.v !== 1 || !istObjekt(quelle0.karten) || !Array.isArray(quelle0.tasche)) return { ok: false, fehler: "Die Datei enthält keinen Spielstand des Bestiariums." };
 
+  // Ältere Sicherungen kennen Karten, die inzwischen zusammengelegt sind: zuerst auf die bleibende Karte umstellen
+  const quelle = ersetzeAlteKarten(quelle0 as unknown as Stand) as unknown as Record<string, unknown> & { karten: Record<string, unknown>; tasche: unknown[] };
   const hinweise: string[] = [];
   const karten: Record<string, Stufe> = {};
   let verworfen = 0;
@@ -57,6 +59,13 @@ export function importiere(text: string): Einlesen {
   if (typeof stand.region !== "string" || !stand.region) stand.region = leererStand().region;
   stand.ausruestung = texte(quelle.ausruestung).filter(id => stand.tasche.includes(id));
   if (Array.isArray(quelle.deck)) stand.deck = texte(quelle.deck).filter(id => karten[id] === "getroffen" || karten[id] === "studiert");
+  if (typeof quelle.zeitVersatz === "number" && Number.isFinite(quelle.zeitVersatz)) stand.zeitVersatz = quelle.zeitVersatz; else delete stand.zeitVersatz;
+  const habe = (id: string) => karten[id] === "getroffen" || karten[id] === "studiert";
+  if (Array.isArray(quelle.favoriten)) stand.favoriten = texte(quelle.favoriten).filter(id => KARTEN_IDS.has(id));
+  if (Array.isArray(quelle.vorlagen)) {
+    stand.vorlagen = (quelle.vorlagen as unknown[]).filter(istObjekt).filter(v => typeof v.name === "string" && Array.isArray(v.karten))
+      .map(v => ({ name: String(v.name).slice(0, 40), karten: texte(v.karten).filter(habe) })).slice(0, 30);
+  }
   // ein laufender Gang durch ein Verlies und Ähnliches gehört nicht in eine geladene Sicherung
   delete stand.verlies;
   return { ok: true, stand, hinweise };

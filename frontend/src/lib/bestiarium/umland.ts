@@ -206,7 +206,7 @@ export function erweitere(kern: RegionKarte, region: string, saat: string): Umla
     for (let j = -1; j <= t + 1 && !aufWeg; j++) for (let i = -1; i <= b; i++) if (",b".includes(R[y + j]?.[x + i] ?? "")) { aufWeg = true; break; }
     if (aufWeg) continue;
     // Lichtung (in der Höhle: eine Kammer)
-    const r = Math.max(b, t) / 2 + (hoehle ? 1.6 + rnd() * 1.6 : 1.6);
+    const r = Math.max(b, t) / 2 + (hoehle ? 1.6 + rnd() * 1.6 : 2.4);   // rundum mindestens zwei freie Felder, damit man am Versteck vorbeikommt
     for (let j = Math.floor(my - r); j <= Math.ceil(my + r + 1); j++) for (let i = Math.floor(mx - r); i <= Math.ceil(mx + r); i++) {
       if (weite(i - mx, j - my - 0.5) <= r && zumRand(i, j) >= WALL) oeffne(i, j);
     }
@@ -263,6 +263,17 @@ export function erweitere(kern: RegionKarte, region: string, saat: string): Umla
   };
   let da = fuelle();
   for (const v of verstecke) if (verbinde(v.platz, da)) da = fuelle();
+  // Inseln: Auch freie Flecken ohne Versteck (von Wald oder Wasser eingeschlossen) bekommen einen Durchgang, sonst bleiben
+  // Teile des Umlands (zum Beispiel am linken Rand) unerreichbar. Fehlt der Durchgang durch dicken Wald, wird er geschlagen.
+  for (let runde = 0; runde < 400; runde++) {
+    let ziel: Punkt | null = null;
+    for (let y = 1; y < H - 1 && !ziel; y++) for (let x = 1; x < B - 1; x++) {
+      if (!da[y * B + x] && frei(x, y) && !imKern(x, y)) { ziel = [x, y]; break; }
+    }
+    if (!ziel) break;
+    if (!verbinde(ziel, da)) { setze(ziel[0], ziel[1], "T"); }   // gar nicht zu verbinden: wieder zuwachsen lassen
+    da = fuelle();
+  }
 
   // Höhle: Seitenstollen und Nischen, damit das Umland nicht nur aus Gängen zu den Verstecken besteht
   if (hoehle) {

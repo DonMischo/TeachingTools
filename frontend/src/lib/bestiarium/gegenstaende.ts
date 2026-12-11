@@ -68,6 +68,7 @@ for (const m of Object.values(MATERIALIEN)) m.art = "material";
 const KOEDER_DINGE: Record<string, Ding> = {
   koeder_samt: ware("🌹", "Samtköder", "Velvet lure", "magisch", 120, "Duftet nach Rosen und dunklem Wein. Wer ihn riecht, wird nachts unruhig.", "Smells of roses and dark wine. Whoever smells it grows restless at night."),
   koeder_silber: ware("🎻", "Silberzungen-Köder", "Silver-tongue lure", "magisch", 120, "Klingt, als flüstere jemand dein Lieblingslied. Nur etwas für die Nacht.", "Sounds as if someone were whispering your favourite song. Strictly for the night."),
+  bettrolle: ware("🏕️", "Bettrolle", "Bedroll", "ungewoehnlich", 40, "Eine Rolle aus Wolle und Leder: Draußen im Freien ausgerollt, schläfst du bis zum Morgen oder bis zur Nacht.", "A roll of wool and leather: unrolled in the wild, you sleep until morning or until night."),
   koeder_zucker: ware("🍬", "Zuckerköder", "Sugar lure", "ungewoehnlich", 25, "Klebrig, süß und unwiderstehlich für alles Kleine mit Hörnern.", "Sticky, sweet and irresistible to anything small with horns."),
   koeder_klapper: ware("🔔", "Klapperköder", "Rattle lure", "ungewoehnlich", 30, "Scheppert und klappert. Geister hassen Lärm so sehr, dass sie kommen, um ihn abzustellen.", "Clatters and jingles. Ghosts hate noise so much that they come to stop it."),
 };
@@ -158,6 +159,7 @@ export const REZEPTE: Rezept[] = [
 export const KOEDER_REZEPTE: Rezept[] = [
   rezept("koeder_samt", 60, { feder: 2, bernstein: 1 }),
   rezept("koeder_silber", 80, { silberring: 1, perle: 1 }),
+  rezept("bettrolle", 30, { wolle: 3, lederstreifen: 2 }),
   rezept("koeder_zucker", 15, { honig: 2 }),
   rezept("koeder_klapper", 20, { glocke: 1, kerze: 1 }),
 ];

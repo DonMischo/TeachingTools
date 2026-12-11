@@ -94,7 +94,7 @@ export const KLASSEN: Record<Klasse, { name: Text; icon: string; farbe: string; 
   beast: { name: { de: "Tier", en: "Beast" }, icon: "🐾", farbe: "#b45309", faehigkeit: { de: "Rudel", en: "Pack" },
     regel: { de: "+2, wenn ein weiteres Tier am selben Ort liegt.", en: "+2 if you have another Beast at the same place." } },
   wild: { name: { de: "Wildnis", en: "Wild" }, icon: "🍃", farbe: "#15803d", faehigkeit: { de: "Heimvorteil", en: "Home ground" },
-    regel: { de: "+2 am Heimatort: Das ist der erste Ort, den du in der Ortswahl gewählt hast (sonst ein gelosten).", en: "+2 at your home place: the first place you chose before the duel (otherwise a drawn one)." } },
+    regel: { de: "+2 am Heimatort: erster gewählter Ort, sonst ein gelosten.", en: "+2 at home place: first place you chose, otherwise a drawn one." } },
   folk: { name: { de: "Volk", en: "Folk" }, icon: "🧙", farbe: "#1d4ed8", faehigkeit: { de: "Kniff", en: "Trick" },
     regel: { de: "Beim Ausspielen darfst du eine deiner anderen Karten versetzen.", en: "When played, you may move one of your other cards." } },
   spirit: { name: { de: "Geist", en: "Spirit" }, icon: "👻", farbe: "#6d28d9", faehigkeit: { de: "Spuk", en: "Haunt" },

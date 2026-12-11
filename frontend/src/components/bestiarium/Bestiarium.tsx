@@ -16,7 +16,9 @@ import Tausch from "./Tausch";
 import { BuchIcon } from "./BuchIcon";
 import { hausVon } from "@/lib/bestiarium/weltbau";
 import { fokusText, HUETER_RANG, kannDuell, kiFuerRang, schwacheDeckGroesse, TRAINER, trainerAuf, trainerBesiegt, trainerListe, wesenFokus, wesenRang } from "@/lib/bestiarium/gegner";
-import { aufstieg, kartenLimit, stufeNr, stufeVon, type StufeNr } from "@/lib/bestiarium/stufen";
+import { ersetzeAlteKarten } from "@/lib/bestiarium/stand";
+import { dunkelheit, nachtAm, ZEIT_SCHRITT_MS, phase, tageszeit, uhrzeit, zeitAbgleich } from "@/lib/bestiarium/zeit";
+import { abstandZu, aufstieg, naechsterHueter, kartenLimit, stufeNr, stufeVon, type StufeNr } from "@/lib/bestiarium/stufen";
 import { useGeteilteWelt } from "./geteilteWelt";
 import { ankunftAmStein, begehbar, gegenstandPlaetze, KARTEN_DER_REGIONEN, ORTE, ortName, regionVon, STADT, steinZiele, wegOffen, zufallAus, type Punkt, type RegionKarte } from "@/lib/bestiarium/welt";
 import { brauchtGeruecht, durchsuche, FEUER_GABE, fundort, PFEILE, rufe, sichtbareWesen, SCHRITT_MS, spuersinn, STANDARD_SAAT, stellen, BEWEGT_MAX, BEWEGT_RADIUS, STREIF_MS, streife, truhen as truhenAuf, WANDER_MS, weltFuer, wesenPlan, wittert, type Stelle } from "@/lib/bestiarium/weltbau";
@@ -26,6 +28,7 @@ import Aufstellung from "./Aufstellung";
 import VerliesFenster from "./VerliesFenster";
 import { useSimZugang } from "@/contexts/SimSitzungContext";
 import dynamic from "next/dynamic";
+import { LagerBild } from "./Lager";
 import Welt, { type WeltObjekt } from "./Welt";
 import { avatarFuer, webglDa, type Detail } from "./drei/leicht";
 import AvatarWahl from "@/components/gebaeude/AvatarWahl";
@@ -37,7 +40,6 @@ import { KartenFeier } from "./KartenFeier";
 import { WeltKarte } from "./WeltKarte";
 import { aufdecken, mimikEntlarvt, sichten, SICHT } from "@/lib/bestiarium/weltkarte";
 import DuellBrett, { GegnerStaerke } from "./DuellBrett";
-import DeckWahl from "./DeckWahl";
 import { aktuellesDeck, aufstellung, aufstellungGueltig, duellGroesse, eigeneKarten, gegnerDeck, startkarten, studiertVon } from "@/lib/bestiarium/deck";
 import type { Stufe } from "@/lib/bestiarium/duell";
 import { WesenBild } from "./WesenBild";
@@ -91,6 +93,15 @@ const tuerFelder = (k: Pick<RegionKarte, "tueren" | "ausgaenge">): Punkt[] => [
   ...(k.tueren ?? []).flatMap(t => [t.p, [t.p[0], t.p[1] + 1] as Punkt, [t.p[0], t.p[1] - 1] as Punkt]),
   ...(k.ausgaenge ?? []).map(a => a.p),
 ];
+/** Wirbel (Nexus) des Teleportsteins und der Verlieseingänge; an: hell und schnell, sonst dunkel und träge; bogen: kleiner, im Ruinenbogen */
+function Nexus({ an, bogen, drei }: { an: boolean; bogen?: boolean; drei?: boolean }) {
+  return (
+    <span className={`be-nexus ${bogen ? "be-nexus-bogen" : drei ? "be-nexus-3d" : ""} ${an ? "be-nexus-an" : "be-nexus-aus"}`} aria-hidden>
+      <i /><i /><i /><i /><i /><i />
+      {[-12, 9, -4, 13].map((dx, k) => <b key={k} style={{ ["--dx" as string]: `${dx}px`, animationDelay: `${k * 0.65}s` }} />)}
+    </span>
+  );
+}
 const STELLEN_ICON: Record<string, string> = { verlies: "🕳️", feuer: "🔥", stein: "💧", klopfen: "🌳" };
 type Gespraech = { wer: string; zeilen: string[]; karte?: Karte; hueter?: boolean; laden?: Laden; /** Mimik: Das Duell beginnt gleich */ truhe?: string; /** Trainer, den man herausfordern kann */ trainer?: string };
 
@@ -111,13 +122,11 @@ export function spielbar(k: Karte, text?: WesenText): boolean {
  * Kachel-Bild einer Person. Frauen und Männer mit eigenem Aussehen (`look`) haben ein passendes Bild; sonst das der Grundfigur.
  * Die Grundfiguren des Detektiv-Modus sind fast alle Männer (der »König« trägt Zylinder und Schnurrbart).
  */
-const FIGUR_NACH_LOOK: Record<string, string> = {
-  druide_w: "bes_hueterin", jaeger_w: "bes_jaegerin", heiler_w: "bes_heilerin", adlige_w: "bes_edle", waechter_w: "bes_waechterin", druide_m: "bes_druide",
-};
+const BERUF_LOOK = /^(waechter|haendler|schmied|gelehrte|jaeger|barde|heiler|forscher|fischer|bauer|adlige|druide|laternentraeger|baecker)_(m|w)$/;
 /** Grundfiguren, die Männer zeigen: Eine Frau (look …_w) bekommt dafür nie eines dieser Bilder */
 const MAENNER = ["townsfolk_m", "merchant", "mage", "alchemist", "king"];
 export const kachelFigur = (figur: string, look?: string) =>
-  (look && FIGUR_NACH_LOOK[look]) || (look?.endsWith("_w") && MAENNER.includes(figur) ? "townsfolk_f" : figur);
+  figur.startsWith("bes_") ? figur : look && BERUF_LOOK.test(look) ? `bes_${look}` : look?.endsWith("_w") && MAENNER.includes(figur) ? "townsfolk_f" : figur;
 const npcBild = (figur: string, look?: string) => `/challenge/pixel/npcs/${kachelFigur(figur, look)}_idle_1.png`;
 
 /** Wie klug der Computer im Duell spielt: Legenden und Drei-Stern-Wesen schwer, zwei Sterne mittel. */
@@ -136,6 +145,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const [studiere, setStudiere] = useState<string | null>(null);
   const [buchAnsicht, setBuchAnsicht] = useState<"sammlung" | "deck">("sammlung");
   const [popup, setPopup] = useState<Popup | null>(null);
+  /** Auftrag von der Karte: dorthin gehen */
+  const [gehZu, setGehZu] = useState<{ p: Punkt; nr: number } | undefined>();
   /** ist ein anderes Fenster (Gespräch, Duell, Händler …) offen? Dann öffnen die Tasten kein Popup */
   const fensterRef = useRef(false);
   useEffect(() => {
@@ -147,6 +158,14 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       if (k === "escape") {
         if (document.querySelector(".be-wk-gross")) return;   // eine aufgeklappte Region der Karte schließt zuerst
         setPopup(p => { if (p) e.preventDefault(); return null; });
+        return;
+      }
+      if (k === "c") {
+        // C: Sammlung & Deck; nochmal C geht zurück in die Welt
+        if (fensterRef.current) return;
+        e.preventDefault();
+        setPopup(null);
+        setReiter(r => (r === "buch" ? "welt" : "buch"));
         return;
       }
       const ziel: Popup | null = k === "m" ? "karte" : k === "i" || k === "b" ? "tasche" : null;
@@ -190,9 +209,17 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   // Respawn-Zeiten laufen weiter, auch wenn nichts anderes passiert: alle 15 s neu rechnen
   const [jetzt, setJetzt] = useState(() => Date.now());
   useEffect(() => { const i = setInterval(() => setJetzt(Date.now()), SCHRITT_MS); return () => clearInterval(i); }, []);
+  // Spieluhr: Tag und Nacht laufen in Echtzeit (zeit.ts); `stand.nacht` folgt der Uhr, die Dunkelheit blendet über die Dämmerung
+  // Die Uhr tickt alle 2 Sekunden um fünf Spielminuten (zeit.ts)
+  const [uhr, setUhr] = useState(() => Date.now());
+  useEffect(() => { const i = setInterval(() => setUhr(Date.now()), ZEIT_SCHRITT_MS); return () => clearInterval(i); }, []);
+  const tagPhase = phase(stand, uhr), dunkel = dunkelheit(tagPhase);
+  useEffect(() => { if (nachtAm(stand, uhr) !== !!stand.nacht) setStand(s => zeitAbgleich(s)); }, [uhr, stand.nacht, stand.zeitVersatz]);   // eslint-disable-line react-hooks/exhaustive-deps
   const welt = useMemo(() => weltFuer(zugang?.code ?? STANDARD_SAAT), [zugang?.code]);
   // Ort = Karte, auf der man steht (Region, Hauptstadt oder Innenraum); Region = Kapitel, zu dem der Ort gehört
   const ortId = stand.ort && ORTE[stand.ort] ? stand.ort : stand.region;
+  // Das Lager gehört zur Region, in der es steht: Wer die Region verlässt, lässt es zurück
+  useEffect(() => { if (stand.lager && regionVon(stand.lager.ort) !== regionVon(ortId)) setStand(s => ({ ...s, lager: undefined })); }, [ortId, stand.lager, setStand]);
   const karte = welt.orte[ortId];
   const leute = welt.leute[ortId] ?? NIEMAND;
   // Nach dem Neuladen steht man wieder dort, wo man war (wenn das Feld auf dieser Karte noch begehbar ist)
@@ -218,7 +245,9 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     });
   }, [stand.intro, stand.startkarten, setStand]);
   // Musik folgt dem Ort; ohne Ton bleibt alles still. Beim Verlassen der Seite verstummt sie.
-  useEffect(() => { musik(ton ? stueckFuer(ortId) : null); }, [ton, ortId]);
+  // Musik: Duell (Hüter-Duell eigenes Stück), offenes Verlies, sonst Gegend bei Tag oder Nacht
+  const stueck = kampf ? (kampf.hueter ? "huetersduell" : "duell") : verliesOffen ? "verlies" : stueckFuer(ortId, !!stand.nacht);
+  useEffect(() => { musik(ton ? stueck : null); }, [ton, stueck]);
   useEffect(() => () => musik(null), []);
   const spiele = (art: Parameters<typeof klang>[0]) => { if (ton) klang(art); };
   useEffect(() => { if (!meldung) return; const t = setTimeout(() => setMeldung(null), 2600); return () => clearTimeout(t); }, [meldung]);
@@ -277,6 +306,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const fordere = (g: Gegner) => {
     const gd = gegnerDeckVon(g);
     if (!gd) return;
+    if ((g.trainer || g.hueter) && abstandZu(meine.nr, g.rang ?? 0) === "zuhoch") return;   // zu hoch: sie lehnen ab (siehe das Gespräch)
     // Im Verlies gibt es nichts zu wählen, wenn das ganze mitgebrachte Deck antritt: gleich ins Duell
     const d = verliesDeck(g);
     // Hüter haben alle ihre Karten studiert, Trainer und Arena-Meister einen Teil nach ihrer Stufe; wilde Wesen und Mimiken keine
@@ -299,6 +329,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const verliesGegner = (v: Verlies): Gegner => ({ gegner: t(v.boss.name, sprache) || v.boss.id, wesen: v.boss, legende: v.legendaer ? v.boss.id : undefined, stufe: v.spass ? "leicht" : v.schwere === "normal" ? "mittel" : "schwer", rang: v.rang, fokus: v.haupt, verlies: v });
   /** Alte Spielstände merkten Trainer ohne ihre Karte: in die heutige Schreibweise übersetzen */
   useEffect(() => { if (stand.trainer?.some(x => !x.includes(":"))) setStand(s => ({ ...s, trainer: trainerListe(s.trainer) })); }, [stand.trainer, setStand]);
+  // Karten, die es früher doppelt gab (Wechselbalg, Irrlicht), laufen in der bleibenden Karte zusammen
+  useEffect(() => { setStand(s => ersetzeAlteKarten(s)); }, [stand.karten, setStand]);
   /** Merkt, dass der Standort dieses Wesens eine Begegnung hatte */
   const standortRuht = (id: string) => {
     const nr = sicht.find(w => w.karte.id === id)?.nr;
@@ -459,14 +491,14 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       const ruht = (stand.gesucht?.[`${region}:${st.nr}`]?.zeit ?? 0) + SUCH_PAUSE_MS > jetzt;
       os.push({ id: `v:${st.nr}`, p: st.marke, art: "person", label: `${BIOTOP[st.art].name[sprache]} · ${de ? "untersuchen" : "examine"}`,
         render: nah => <span aria-hidden style={{ fontSize: 18, opacity: nah ? 1 : ruht && !st.tat ? 0.3 : 0.7, filter: "drop-shadow(0 1px 1px rgba(0,0,0,.6))" }}>{(st.tat && STELLEN_ICON[st.tat]) || "🔍"}</span> });
+      // Ruinenbogen, der in ein Verlies führt: im Bogen steht derselbe Wirbel wie am Teleportstein (ruhend: dunkel und träge)
+      if (st.art === "ruinenbogen" && st.tat === "verlies")
+        os.push({ id: `v:${st.nr}:wirbel`, p: [st.p[0], st.p[1] - 1], art: "person", label: `${BIOTOP[st.art].name[sprache]} · ${de ? "untersuchen" : "examine"}`,
+          render: () => <Nexus an={!ruht} bogen /> });
     }
     // Teleportstein (gemalt in der Karte): leuchtet, sobald er berührt wurde
-    if (karte.stein) os.push({ id: "r:stein", p: karte.stein, art: "person", label: de ? "Teleportstein" : "Teleport stone",
-      render: () => (
-        <span className={`be-nexus ${inStadt || stand.steine?.includes(region) ? "be-nexus-an" : "be-nexus-aus"}`} aria-hidden>
-          <i /><i /><i />
-          {[-12, 9, -4, 13].map((dx, k) => <b key={k} style={{ ["--dx" as string]: `${dx}px`, animationDelay: `${k * 0.65}s` }} />)}
-        </span>) });
+    if (karte.stein) os.push({ id: "r:stein", p: karte.stein, art: "person", label: de ? "Teleportstein" : "Teleport stone", ueber: true,
+      render: () => <Nexus an={inStadt || !!stand.steine?.includes(region)} drei={stil === "3d"} /> });
     // Hauptstadt: Lockplätze, der Wasserspeier und Betten zum Schlafen (Ereignisse, ereignisse.ts)
     for (const e of EREIGNISSE) {
       if (e.ort !== ortId || !e.p || (e.art !== "koeder" && e.art !== "nachtgast")) continue;
@@ -479,6 +511,11 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       (karte.objekte as { art: string; x: number; y: number }[]).forEach((o, i) => {
         if (o.art === "bett") os.push({ id: `b:${i}`, p: [o.x, o.y + 2], art: "person", label: de ? "Bett" : "Bed", render: nah => <span aria-hidden style={{ fontSize: 17, opacity: nah ? 1 : 0.6 }}>🛏️</span> });
       });
+    }
+    // Lager in der Wildnis: Bettrolle und Feuer (Kachelbild; in 3D steht es in der Szene). Ansprechen: schlafen oder abbauen
+    if (stand.lager && stand.lager.ort === ortId) {
+      os.push({ id: "l:lager", p: stand.lager.p, art: "person", label: de ? "Lager" : "Camp",
+        render: () => stil === "3d" ? <span aria-hidden style={{ display: "block", width: 40, height: 28 }} /> : <LagerBild /> });
     }
     // Türen und Wege zum Kartenrand: wer darauf tritt, geht hindurch
     for (const tu of karte.tueren ?? []) {
@@ -499,7 +536,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         render: () => istLexi ? <LexiSprite animation="idle" groesse={40} /> : <Sprite src={npcBild(n.figur, n.look)} frame={{ x: 0, y: 0, w: 32, h: 32 }} scale={1.5} /> });
     }
     return os;
-  }, [hier, dinge, funde, truhen, leuteHier, stand, pos, de, sprache, region, ortId, karte, inStadt, schleicht, stellenHier, jetzt]);
+  }, [hier, dinge, funde, truhen, leuteHier, stand, pos, de, sprache, region, ortId, karte, inStadt, schleicht, stellenHier, jetzt, stil]);
 
   /** Ein Wesen aus einem Ereignis tritt auf: wie jede Begegnung (Gespräch, Duell, Karte) */
   const zeigeStadtWesen = (wesenId: string) => {
@@ -570,10 +607,28 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   };
   const bettRef = useRef<() => void>(() => undefined);
   bettRef.current = bettMenue;
+  /** Lager: Bettrolle ausrollen (Feld neben der Figur, draußen), schlafen, abbauen */
+  const lagerAufbauen = () => {
+    const p0 = pos ?? gemerkt ?? karte.start;
+    if (karte.innen || !stand.tasche.includes("bettrolle") || !p0) return;
+    const frei = ([[0, 1], [1, 0], [-1, 0], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]] as Punkt[]).map(d => [p0[0] + d[0], p0[1] + d[1]] as Punkt)
+      .find(f => begehbar(karte, f) && !objekte.some(o => o.p[0] === f[0] && o.p[1] === f[1]));
+    if (!frei) { setMeldung(de ? "Hier ist kein Platz für ein Lager." : "There is no room for a camp here."); return; }
+    setStand(s => ({ ...s, lager: { ort: ortId, p: frei } }));
+    setMeldung(de ? "🏕️ Du schlägst ein Lager auf. Sprich es an, um zu schlafen." : "🏕️ You set up camp. Talk to it to sleep.");
+  };
+  const lagerMenue = () => {
+    const nacht = !!stand.nacht;
+    ereignisFenster(de ? "Dein Lager" : "Your camp", [nacht ? (de ? "Das Feuer knistert. Draußen ist es Nacht." : "The fire crackles. It is night outside.") : (de ? "Die Bettrolle liegt bereit, das Feuer brennt klein." : "The bedroll is ready, the fire burns low.")],
+      [{ label: nacht ? (de ? "☀️ Bis zum Morgen schlafen" : "☀️ Sleep until morning") : (de ? "🌙 Bis zur Nacht ausruhen" : "🌙 Rest until night"), haupt: true, tu: () => { ereignisZu(); setStand(s => schlafen(s)); setMeldung(nacht ? (de ? "🏕️ Du schläfst unter freiem Himmel. Es wird Morgen." : "🏕️ You sleep under the open sky. Morning comes.") : (de ? "🏕️ Du ruhst am Feuer, bis die Nacht kommt." : "🏕️ You rest by the fire until night falls.")); } },
+       { label: de ? "🎒 Lager abbauen" : "🎒 Pack up camp", tu: () => { ereignisZu(); setStand(s => ({ ...s, lager: undefined })); setMeldung(de ? "Du rollst die Bettrolle ein und löschst das Feuer." : "You roll up the bedroll and put out the fire."); } },
+       { label: de ? "Weitergehen" : "Move on", tu: ereignisZu }]);
+  };
   const ansprechen = (id: string) => {
     const [art, rest] = [id.slice(0, 1), id.slice(2)];
     if (art === "e") { const e = ereignisMit(rest); if (e) ereignisAnsprechen(e); return; }
     if (art === "b") { bettMenue(); return; }
+    if (art === "l") { lagerMenue(); return; }
     if (art === "r") {
       if (!inStadt && !stand.steine?.includes(region)) {
         setStand(s => ({ ...s, steine: [...new Set([...(s.steine ?? []), region])] }));
@@ -605,7 +660,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       return;
     }
     if (art === "v") {
-      const st = stellenHier.find(x => x.nr === Number(rest));
+      const st = stellenHier.find(x => x.nr === parseInt(rest, 10));   // auch »v:<nr>:wirbel«
       if (st) setStelle({ s: st });
       return;
     }
@@ -725,8 +780,13 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const studierte = useMemo(() => Object.entries(stand.karten).filter(([, st]) => st === "studiert").map(([id]) => id), [stand.karten]);
   const z = inStadt ? zaehlen(stand) : zaehlen(stand, region);
   const fensterOhnePopup = !!begegnung || !!gespraech || !stand.intro || !!kampf || reise || !!handel || !!stelle || !!verliesOffen || !!ereignis;
-  const fenster = fensterOhnePopup || !!popup;   // solange ein Popup offen ist, steht die Welt still
+  const fenster = fensterOhnePopup || popup === "tasche";   // bei offener Tasche steht die Welt still; die Karte lässt dich weitergehen
   /** Stärkeanzeige vor dem Duell: schon mit der Aufstellung, die das Spiel für ein faires Duell vorschlägt */
+  // Trainer und Hüter: Wie weit sind sie über dir? Zwei Stufen und mehr: Sie lehnen ab und geben einen Hinweis; eine Stufe: Regeln ihrer Stufe
+  const gegnerRangHier = gespraech?.hueter ? HUETER_RANG[region] ?? 3 : gespraech?.trainer ? TRAINER[gespraech.trainer]?.rang ?? 0 : 0;
+  const abstandHier = gegnerRangHier ? abstandZu(meine.nr, gegnerRangHier) : "gleich";
+  const zuHoch = abstandHier === "zuhoch", eineHoeher = abstandHier === "eins";
+  const hinweisHueter = naechsterHueter(stand);
   const staerkeVon = (g: Gegner) => {
     const gd = gegnerDeckVon(g);
     const eigen = gd && aufstellung(stand, groesseGegen(g, gd), undefined, verbrauchtBei(g));
@@ -736,7 +796,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
 
   return (
     <div className="max-w-[var(--seite-breite)] mx-auto p-4 flex flex-col gap-4">
-      <style>{KARTEN_CSS}</style>
+      <style>{KARTEN_CSS + "html{scrollbar-gutter:stable}"}</style>
       <SimKopf titel={de ? "📖 Das zerstreute Bestiarium" : "📖 The Scattered Bestiary"} action={<>
         <div className="inline-flex rounded-xl border border-line p-1 bg-surface text-sm" role="group" aria-label="Sprache / Language">
           {(["de", "en"] as Sprache[]).map(s => (
@@ -754,7 +814,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
 
       <div className="flex flex-wrap items-center gap-3">
         <div className="inline-flex rounded-xl border border-line p-1 bg-surface">
-          {([["welt", de ? "🗺️ Welt" : "🗺️ World"], ["karte", de ? "🧭 Karte (M)" : "🧭 Map (M)"], ["buch", <span key="b" className="inline-flex items-center gap-1"><BuchIcon ganz groesse={18} /> {de ? "Sammlung & Deck" : "Cards & deck"}</span>], ["tausch", de ? "🔁 Tausch" : "🔁 Trade"], ["tasche", de ? "🎒 Tasche (I)" : "🎒 Bag (I)"]] as [Reiter | Popup, ReactNode][]).map(([r, l]) => {
+          {([["welt", de ? "🗺️ Welt" : "🗺️ World"], ["karte", de ? "🧭 Karte (M)" : "🧭 Map (M)"], ["buch", <span key="b" className="inline-flex items-center gap-1"><BuchIcon ganz groesse={18} /> {de ? "Sammlung & Deck (C)" : "Cards & deck (C)"}</span>], ["tausch", de ? "🔁 Tausch" : "🔁 Trade"], ["tasche", de ? "🎒 Tasche (I)" : "🎒 Bag (I)"]] as [Reiter | Popup, ReactNode][]).map(([r, l]) => {
             const istPopup = r === "karte" || r === "tasche";
             const an = istPopup ? popup === r : reiter === r && !popup;
             return <button key={r} type="button" onClick={() => (istPopup ? setPopup(p => (p === r ? null : (r as Popup))) : (setPopup(null), setReiter(r as Reiter)))} className={`px-3 py-1.5 rounded-lg text-sm ${an ? "bg-accent text-accent-fg" : ""}`}>{l}</button>;
@@ -763,6 +823,16 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         <span className="text-sm">
           <b>{ortsName}</b>{ortsName !== regionsName && <span className="text-muted"> ({regionsName})</span>}: <span className="cursor-help" title={de ? "Karten sammeln: Sprich mit Wesen und gewinne ihre Begegnung oder ihr Duell. Auch Trainer, Mimiken und Truhen können Karten bringen." : "Collecting cards: talk to creatures and win their encounter or duel. Trainers, mimics and chests can give cards, too."}>{z.getroffen}/{z.gesamt} {de ? "Karten" : "cards"}</span> · <span className="cursor-help" title={de ? "Studierte Karten (⭐): Öffne eine gesammelte Karte im Sammelbuch und beantworte zwei Fragen zu ihrem Wiki-Text. Je mehr du studierst, desto mehr Sterne darf dein Deck haben." : "Studied cards (⭐): open a collected card in the collection and answer two questions about its wiki text. The more you study, the more stars your deck may hold."}>{z.studiert} ⭐</span>
         </span>
+        {/* Uhr der Spielwelt und Bettrolle (draußen rasten: bis zum Morgen oder bis zur Nacht) */}
+        <span className="inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-sm tabular-nums" title={de ? "Uhrzeit der Spielwelt: alle 2 Sekunden vergehen 5 Spielminuten (ein Tag dauert knapp 10 Minuten). Nachtwesen zeigen sich nur nachts, Tagwesen nur am Tag." : "In-game time: every 2 seconds pass 5 in-game minutes (a day lasts almost 10 minutes). Night creatures only show at night, day creatures only by day."}>
+          {{ morgen: "🌅", tag: "☀️", abend: "🌇", nacht: "🌙" }[tageszeit(tagPhase)]} {uhrzeit(tagPhase)}
+        </span>
+        {reiter === "welt" && !karte.innen && stand.tasche.includes("bettrolle") && !(stand.lager && stand.lager.ort === ortId) && (
+          <button type="button" className="btn-secondary px-2 py-1 text-sm" disabled={fenster}
+            title={de ? "Bettrolle ausrollen und ein Lager mit Feuer aufschlagen; am Lager schläfst du bis zum Morgen (nachts) oder bis zur Nacht (tagsüber)" : "Unroll your bedroll and set up a camp with a fire; at the camp you sleep until morning (at night) or until night (by day)"}
+            onClick={lagerAufbauen}>
+            🏕️ {de ? "Lager aufschlagen" : "Make camp"}</button>
+        )}
         {reiter === "welt" && stil === "3d" && <AvatarWahl avatar={avatar} onWahl={a => setAvatar(alsMensch(a))} nurMenschen rechts />}
         {reiter === "welt" && stil !== "3d" && <FigurWahl figur={figurId} sprache={sprache} onWahl={setFigurId} />}
         {reiter === "welt" && (
@@ -795,7 +865,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
           onStart={deck => setKampf(kp => (kp ? { ...kp, deck } : kp))} onZurueck={() => setKampf(null)} />
       ) : kampf ? (
         <DuellBrett key={kampf.gegner + (kampf.wesen?.id ?? "")} deck={kampf.deck ?? KEINE_KARTEN} gegnerDeck={kampf.gegnerDeck} meineStufe={meine.nr}
-          gegnerRang={kampf.rang} fokus={kampf.fokus} gegnerName={kampf.gegner} gegnerKarte={kampf.wesen} legende={kampf.legende} stufe={kampf.stufe} sprache={sprache} bonus={duellBonus(stand)} wahlBonus={wahlBonus(stand)} studiert={studierte} gegnerStudiert={kampf.gegnerStudiert}
+          gegnerRang={kampf.rang} hoeher={!!(kampf.trainer || kampf.hueter) && abstandZu(meine.nr, kampf.rang ?? 0) === "eins"} fokus={kampf.fokus} gegnerName={kampf.gegner} gegnerKarte={kampf.wesen} legende={kampf.legende} stufe={kampf.stufe} sprache={sprache} bonus={duellBonus(stand)} wahlBonus={wahlBonus(stand)} studiert={studierte} gegnerStudiert={kampf.gegnerStudiert}
           onEnde={ende => {
             const k = kampf.wesen;
             // Beute: Trainer (beim ersten Sieg) und Mimiken geben eine Karte aus ihrem Deck
@@ -904,27 +974,22 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
           }} />
       ) : reiter === "tausch" ? (
         <Tausch stand={stand} sprache={sprache} geteilt={geteilt} onTausch={(gibt, erhaelt) => setStand(s => tauschen(s, gibt, erhaelt))} />
-      ) : reiter === "buch" && buchAnsicht === "deck" ? (
-        <>
-          <BuchSchalter ansicht={buchAnsicht} onWahl={setBuchAnsicht} de={de} />
-          <DeckWahl stand={stand} sprache={sprache} setDeck={deck => setStand(s => ({ ...s, deck }))} />
-        </>
       ) : reiter === "welt" ? (
         <div className="relative">
           {/* Nacht: die Welt dunkelt ab; im Raum mit gelöschten Kerzen noch mehr */}
-          {(stand.nacht || istDunkel(stand, ortId)) && (
+          {((dunkel > 0.02 && !(stil === "3d" && webglDa() && !karte.innen)) || istDunkel(stand, ortId)) && (
             <div aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-xl"
-              style={{ background: istDunkel(stand, ortId) ? "radial-gradient(ellipse at center, rgba(8,10,28,.55) 0%, rgba(4,6,18,.86) 100%)" : "rgba(14,18,52,.42)", mixBlendMode: "multiply", transition: "opacity .6s" }} />
+              style={{ opacity: istDunkel(stand, ortId) ? 1 : dunkel, background: istDunkel(stand, ortId) ? "radial-gradient(ellipse at center, rgba(8,10,28,.55) 0%, rgba(4,6,18,.86) 100%)" : "rgba(14,18,52,.42)", mixBlendMode: "multiply", transition: "opacity .6s" }} />
           )}
           {stil === "3d" && webglDa()
-            ? <Welt3D key={ortId + welt.saat} ort={ortId} saat={welt.saat} detail={detail} avatar={avatar} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter}
+            ? <Welt3D key={ortId + welt.saat} ort={ortId} saat={welt.saat} nacht={dunkel} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} detail={detail} avatar={avatar} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter}
                 hinweis={{ laden: de ? "Die Welt wird aufgebaut …" : "Building the world …", fehler: de ? "Die 3D-Ansicht lässt sich hier nicht starten. Wähle oben »Kacheln«." : "The 3D view cannot start here. Choose “Tiles” above." }} />
-            : <Welt figur={figurId} key={ortId + welt.saat} ort={ortId} saat={welt.saat} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter} />}
+            : <Welt figur={figurId} gehZu={gehZu} key={ortId + welt.saat} ort={ortId} saat={welt.saat} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter} />}
           {meldung && <div className="absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-surface px-3 py-1 text-sm font-semibold shadow" role="status">{meldung}</div>}
         </div>
       ) : (
         <>
-        <Sammelbuch vorn={<BuchSchalter ansicht={buchAnsicht} onWahl={setBuchAnsicht} de={de} kompakt />} studiere={studiere} onStudiereBegonnen={() => setStudiere(null)} stand={stand} sprache={sprache} neu={neu} onBegleiter={id => setStand(s => begleiterWaehlen(s, id))}
+        <Sammelbuch modus={buchAnsicht} setDeck={deck => setStand(s => ({ ...s, deck }))} setFavoriten={favoriten => setStand(s => ({ ...s, favoriten }))} setVorlagen={vorlagen => setStand(s => ({ ...s, vorlagen }))} vorn={<BuchSchalter ansicht={buchAnsicht} onWahl={setBuchAnsicht} de={de} kompakt />} studiere={studiere} onStudiereBegonnen={() => setStudiere(null)} stand={stand} sprache={sprache} neu={neu} onBegleiter={id => setStand(s => begleiterWaehlen(s, id))}
           onStudiert={id => { setStand(s => mitStufe(s, id, "studiert")); melden.geloest("studiert", true, `Studiert: ${t(KARTEN.find(k => k.id === id)?.name, "de")}`); }} />
         </>
       )}
@@ -961,12 +1026,17 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         </Fenster>
       )}
       {popup === "karte" && !fensterOhnePopup && (
-        <Fenster titel={de ? "Karte" : "Map"} breit onSchliessen={() => setPopup(null)}>
+        <Fenster titel={de ? "Karte" : "Map"} breit frei onSchliessen={() => setPopup(null)}>
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-lg font-bold">🧭 {de ? "Karte" : "Map"}</h2>
-            <button type="button" className="btn-secondary" autoFocus onClick={() => setPopup(null)}>{de ? "Schließen (M, Esc)" : "Close (M, Esc)"}</button>
+            <button type="button" className="btn-secondary" onClick={() => setPopup(null)}>{de ? "Schließen (M, Esc)" : "Close (M, Esc)"}</button>
           </div>
-          <WeltKarte welt={welt} stand={stand} sprache={sprache} ort={ortId} pos={pos} />
+          <WeltKarte welt={welt} stand={stand} sprache={sprache} ort={ortId} pos={pos} onGehe={(o, p) => {
+            // Nur auf der Karte, auf der man gerade steht (draußen); in einem Haus erst hinausgehen
+            if (o !== ortId) { setMeldung(o === region ? (de ? "Geh erst aus dem Haus, dann führt dich die Karte." : "Leave the building first, then the map can guide you.") : (de ? "Dorthin musst du erst reisen: Die Karte führt nur in der Gegend, in der du stehst." : "You have to travel there first: the map only guides you within the area you are in.")); return; }
+            setPopup(null);
+            setGehZu(g => ({ p, nr: (g?.nr ?? 0) + 1 }));
+          }} />
         </Fenster>
       )}
       {feier && <KartenFeier karte={feier.karte} doppelt={feier.doppelt} sprache={sprache} hintergrund={texte[feier.karte.id]?.hintergrund} onFertig={() => setFeier(null)}
@@ -1027,20 +1097,28 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
             <Vorlesen text={gespraech.zeilen} sprache={sprache} />
           </div>
           {gespraech.zeilen.map((z, i) => <p key={i} className="text-sm">{z}</p>)}
-          {gespraech.hueter && staerkeVon(hueterGegner(gespraech.wer))}
-          {gespraech.trainer && staerkeVon(trainerGegner(gespraech.wer, gespraech.trainer))}
+          {zuHoch && (
+            <div className="rounded-xl border border-line bg-surface-hover p-2 text-sm" role="status">
+              <p>{de ? `🙅 Gegen jemanden wie dich trete ich nicht an: Du bist noch ${stufeNr(meine.nr).name.de}, ich bin ${stufeNr(gegnerRangHier).name.de}. Komm wieder, wenn du weiter bist.`
+                : `🙅 I won't duel someone like you: you are still ${stufeNr(meine.nr).name.en}, I am ${stufeNr(gegnerRangHier).name.en}. Come back when you have progressed.`}</p>
+              {hinweisHueter && <p className="mt-1 text-muted">💡 {de ? `Ein Rat: Such zuerst ${hinweisHueter.name.de} (${t(hinweisHueter.gebiet, "de")}) und besiege ihn oder sie.` : `A tip: first look for ${hinweisHueter.name.en} (${t(hinweisHueter.gebiet, "en")}) and beat them.`}</p>}
+            </div>
+          )}
+          {eineHoeher && <p className="text-xs text-muted">⚠️ {de ? `Gegen mich kämpfst du nach den Regeln der Stufe ${stufeNr(gegnerRangHier).name.de}: ${stufeNr(gegnerRangHier).proOrt} Karten je Ort, und ich darf mindestens einen Ort bestimmen.` : `Against me you fight by the rules of level ${stufeNr(gegnerRangHier).name.en}: ${stufeNr(gegnerRangHier).proOrt} cards per place, and I get to pick at least one place.`}</p>}
+          {!zuHoch && gespraech.hueter && staerkeVon(hueterGegner(gespraech.wer))}
+          {!zuHoch && gespraech.trainer && staerkeVon(trainerGegner(gespraech.wer, gespraech.trainer))}
           {gespraech.trainer && (trainerBesiegt(stand.trainer, gespraech.trainer)
             ? <p className="text-xs text-muted">✓ {de ? "Schon besiegt: Eine Revanche bringt Taler, aber keine weitere Karte fürs Limit." : "Already beaten: a rematch pays thalers but no further card for your limit."}</p>
-            : <p className="text-xs text-muted">🃏 {de ? "Ein Sieg hebt dein Kartenlimit um eins." : "A win raises your card limit by one."}</p>)}
+            : <p className="text-xs text-muted">🃏 {de ? "Ein Sieg hebt dein Kartenlimit an bestimmten Schwellen um eins." : "A win raises your card limit by one at certain thresholds."}</p>)}
           {gespraech.karte && <p className="text-xs text-muted">📖 {de ? "Neues Gerücht im Sammelbuch" : "New rumour in your collection"}</p>}
           <div className="flex justify-end gap-2">
-            {gespraech.hueter && (
+            {gespraech.hueter && !zuHoch && (
               <button className="btn-primary" onClick={() => {
                 fordere(hueterGegner(gespraech.wer));
                 setGespraech(null);
               }}>⚔️ {de ? "Duell annehmen" : "Accept the duel"}</button>
             )}
-            {gespraech.trainer && aktuellesDeck(stand) && (
+            {gespraech.trainer && !zuHoch && aktuellesDeck(stand) && (
               <button className="btn-primary" onClick={() => {
                 fordere(trainerGegner(gespraech.wer, gespraech.trainer!));
                 setGespraech(null);

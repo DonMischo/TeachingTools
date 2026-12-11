@@ -90,6 +90,18 @@ export default function Welt(props: WeltProps) {
   const reihe = REIHEN.indexOf(dir);
   const lauf = eigene ? Array.from({ length: 4 }, (_, i) => ({ x: i * 16, y: reihe * 32, w: 16, h: 32 })) : (sp.laufen[dir as "links"] ?? sp.laufen.rechts);
   const sortiert = [...objekte].sort((a, b) => a.p[1] - b.p[1]);
+  const zeichne = (o: (typeof objekte)[number]) => {
+    const istNah = nah?.id === o.id;
+    return (
+      <button key={o.id} type="button" aria-label={o.label} title={o.label} onClick={() => zuObjekt(o)}
+        data-nah={istNah || undefined}
+        className="absolute flex items-end justify-center focus-visible:outline-2 focus-visible:outline-accent"
+        style={{ left: o.p[0] * T - T / 2, top: o.p[1] * T - T, width: 2 * T, height: 2 * T, zIndex: o.ueber ? karte.hoehe + 3 : o.p[1], transition: `left ${STREIF_MS}ms linear, top ${STREIF_MS}ms linear` }}>
+        {o.render(istNah)}
+        {istNah && <span className="absolute -top-4 left-1/2 -translate-x-1/2 rounded bg-surface/90 px-1.5 text-[11px] font-semibold text-fg shadow whitespace-nowrap">{o.label} · E</span>}
+      </button>
+    );
+  };
 
   return (
     <div className="flex flex-col gap-2">
@@ -102,18 +114,7 @@ export default function Welt(props: WeltProps) {
               style={{ position: "relative", width: karte.breite * T, height: karte.hoehe * T, backgroundImage: umland ? undefined : `url(${karte.bild})`, backgroundSize: "100% 100%", imageRendering: "pixelated", cursor: "pointer", touchAction: "none" }}>
               {umland && <canvas ref={untenRef} className="absolute left-0 top-0 pointer-events-none" style={{ width: karte.breite * T, height: karte.hoehe * T, imageRendering: "pixelated" }} />}
             </div>
-            {sortiert.map(o => {
-              const istNah = nah?.id === o.id;
-              return (
-                <button key={o.id} type="button" aria-label={o.label} title={o.label} onClick={() => zuObjekt(o)}
-                  data-nah={istNah || undefined}
-                  className="absolute flex items-end justify-center focus-visible:outline-2 focus-visible:outline-accent"
-                  style={{ left: o.p[0] * T - T / 2, top: o.p[1] * T - T, width: 2 * T, height: 2 * T, zIndex: o.p[1], transition: `left ${STREIF_MS}ms linear, top ${STREIF_MS}ms linear` }}>
-                  {o.render(istNah)}
-                  {istNah && <span className="absolute -top-4 left-1/2 -translate-x-1/2 rounded bg-surface/90 px-1.5 text-[11px] font-semibold text-fg shadow whitespace-nowrap">{o.label} · ⏎</span>}
-                </button>
-              );
-            })}
+            {sortiert.filter(o => !o.ueber).map(zeichne)}
             <div ref={figur} className="absolute pointer-events-none" aria-label="Spielfigur" role="img" data-feld={`${pos[0]},${pos[1]}`}
               style={{ left: 0, top: 0, opacity: schleicht ? 0.72 : 1 }}>
               <Sprite src={eigene ?? sp.src} frame={lauf[0]} scale={2} animation={geht ? { frames: lauf, fps: schleicht ? 4 : 8 } : undefined} />
@@ -124,6 +125,8 @@ export default function Welt(props: WeltProps) {
               style={{ width: karte.breite * T, height: karte.hoehe * T, zIndex: karte.hoehe + 1, backgroundImage: umland ? undefined : `url(${karte.bild.replace(/\.png$/, "_oben.png")})`, backgroundSize: "100% 100%", imageRendering: "pixelated" }}>
               {umland && <canvas ref={obenRef} className="absolute left-0 top-0" style={{ width: karte.breite * T, height: karte.hoehe * T, imageRendering: "pixelated" }} />}
             </div>
+            {/* Über den Pfeilern: der Nexus des Teleportsteins */}
+            {sortiert.filter(o => o.ueber).map(zeichne)}
             {umland && !gemalt && <div className="absolute left-0 top-0 flex items-center justify-center text-sm" style={{ width: VB * T, height: VH * T, color: "#f4ecd8", zIndex: karte.hoehe + 2 }} role="status">Die Landschaft wird gemalt …</div>}
           </div>
         </div>
@@ -145,7 +148,7 @@ export function Leiste({ pausiert, nahLabel, schleicht, schritt, ansprechen, sch
         <button key={l} className="btn-secondary w-10" aria-label={l} disabled={pausiert} onClick={() => schritt(r)}>{z}</button>
       ))}
       <button className="btn-secondary" disabled={!nahLabel} onClick={() => ansprechen()}>
-        💬 {nahLabel ?? "…"} <span className="text-muted text-xs">(Enter)</span>
+        💬 {nahLabel ?? "…"} <span className="text-muted text-xs">(E / Enter)</span>
       </button>
       <button className="btn-secondary" aria-pressed={schleicht} title="Schleichen: langsamer, scheue Wesen bemerken dich später (Umschalt halten)"
         onClick={() => { dauer.current = !dauer.current; schleichen(dauer.current); }}>

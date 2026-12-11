@@ -23,6 +23,8 @@ export interface Stand {
   startkarten?: boolean;
   /** eigenes Duell-Deck (12 Karten, höchstens 24 Sterne); fehlt es, baut das Spiel eins */
   deck?: string[];
+  /** Lieblingskarten (Herz in Sammlung und Deck) */
+  favoriten?: string[];
   /** Regionen, deren Hüter besiegt ist */
   hueter?: string[];
   /** Karte, auf der man gerade steht, wenn es nicht die Regionskarte ist: Hauptstadt oder ein Innenraum */
@@ -48,6 +50,10 @@ export interface Stand {
   /** Nacht in der Hauptstadt: Man schläft in einem Bett bis zur Nacht (oder bis zum Morgen); `nachtNr` zählt die Nächte */
   nacht?: boolean;
   nachtNr?: number;
+  /** Spieluhr: so viele Millisekunden zur Echtzeit addiert (Schlafen verschiebt sie), siehe zeit.ts */
+  zeitVersatz?: number;
+  /** Lager in der Wildnis (Bettrolle und Feuer): Region und Feld; es bleibt, bis man es abbaut oder die Region verlässt */
+  lager?: { ort: string; p: [number, number] };
   /** Räume, in denen man die Kerzen gelöscht hat, und Räume mit geöffnetem Fenster (gelten bis zum Morgen) */
   dunkel?: string[];
   fensterAuf?: string[];
@@ -267,4 +273,31 @@ export function beuteKarte(deck: string[], s: Stand, zufall: () => number, ausse
   const neu = pool.filter(id => !(s.karten[id] === "getroffen" || s.karten[id] === "studiert"));
   const wahl = neu.length ? neu : pool;
   return wahl[Math.floor(zufall() * wahl.length)];
+}
+
+/** Karten, die es früher doppelt gab (gleicher Name, gleiche Sage): alte Kennung → die Karte, die bleibt */
+export const ZUSAMMENGELEGT: Record<string, string> = { wechselbalg: "changeling", wisp: "will-o-the-wisp" };
+const STUFEN_RANG: Record<string, number> = { geruecht: 1, getroffen: 2, studiert: 3 };
+/**
+ * Spielstände von früher: Wer die doppelte Karte hatte, behält ihren Stand auf der bleibenden Karte (der bessere gilt, Kopien
+ * zählen zusammen). Deck, Favoriten, Vorlagen und Begleiter zeigen danach auf die bleibende Karte. Ohne Änderung kommt derselbe Stand zurück.
+ */
+export function ersetzeAlteKarten(s: Stand): Stand {
+  const alt = Object.keys(ZUSAMMENGELEGT);
+  const hat = (o?: Record<string, unknown>) => !!o && alt.some(a => a in o);
+  const liste = (l?: string[]) => !!l && l.some(x => x in ZUSAMMENGELEGT);
+  if (!hat(s.karten) && !hat(s.kopien) && !liste(s.deck) && !liste(s.favoriten) && !(s.vorlagen ?? []).some(v => liste(v.karten)) && !(s.begleiter && s.begleiter in ZUSAMMENGELEGT) && !hat(s.erschienen) && !hat(s.gesichtet)) return s;
+  const id = (x: string) => ZUSAMMENGELEGT[x] ?? x;
+  const ids = (l: string[]) => [...new Set(l.map(id))];
+  const karten: Stand["karten"] = {};
+  for (const [k, v] of Object.entries(s.karten)) { const n = id(k); if (!karten[n] || STUFEN_RANG[v] > STUFEN_RANG[karten[n]!]) karten[n] = v; }
+  const neu: Stand = { ...s, karten };
+  if (s.kopien) { const k: Record<string, number> = {}; for (const [a, n] of Object.entries(s.kopien)) k[id(a)] = (k[id(a)] ?? 0) + n; neu.kopien = k; }
+  if (s.deck) neu.deck = ids(s.deck);
+  if (s.favoriten) neu.favoriten = ids(s.favoriten);
+  if (s.vorlagen) neu.vorlagen = s.vorlagen.map(v => ({ ...v, karten: ids(v.karten) }));
+  if (s.begleiter) neu.begleiter = id(s.begleiter);
+  if (s.erschienen) { const e: typeof s.erschienen = {}; for (const [a, n] of Object.entries(s.erschienen)) e[id(a)] = n; neu.erschienen = e; }
+  if (s.gesichtet) { const g: typeof s.gesichtet = {}; for (const [a, n] of Object.entries(s.gesichtet)) g[id(a)] = n; neu.gesichtet = g; }
+  return neu;
 }

@@ -21,7 +21,7 @@ export const ALLE: OrtArt[] = Object.keys(ORTE) as OrtArt[];
 export const ORTE_IM_SPIEL = 3;
 export const MAX_WAHL = ORTE_IM_SPIEL;
 
-export interface WahlBonus { /** Prozent auf die Deckkraft */ prozent?: number; /** ganze Wahlen */ voll?: number; /** studierte Karten: zählen im Vergleich mit */ studiert?: readonly string[]; /** studierte Karten des Gegners */ studiertGegner?: readonly string[] }
+export interface WahlBonus { /** mindestens so viele Wahlen für den Gegner (stärkere Menschen: eine), auf Kosten deiner */ gegnerMind?: number; /** Prozent auf die Deckkraft */ prozent?: number; /** ganze Wahlen */ voll?: number; /** studierte Karten: zählen im Vergleich mit */ studiert?: readonly string[]; /** studierte Karten des Gegners */ studiertGegner?: readonly string[] }
 
 /** Wahlen je Stufe des Gegners (1 deutlich schwächer … 5 deutlich stärker): [ich, Gegner]; bei 3 entscheidet die Münze */
 const AUFTEILUNG: Record<1 | 2 | 3 | 4 | 5, [number, number]> = { 1: [3, 0], 2: [2, 1], 3: [2, 1], 4: [1, 2], 5: [0, 3] };
@@ -48,6 +48,9 @@ export function wahlAnteile(deck: string[], gegnerDeck: string[], bonus: WahlBon
   // ganze Wahlen aus der Ausrüstung kommen vom Gegner: Die Summe bleibt drei
   const voll = Math.min(bonus.voll ?? 0, gegner);
   ich += voll; gegner -= voll;
+  // Eine Stufe höhere Menschen bekommen immer mindestens eine Wahl, auch wenn dein Deck stärker aussieht
+  const fehlt = Math.min(Math.max(0, (bonus.gegnerMind ?? 0) - gegner), ich);
+  ich -= fehlt; gegner += fehlt;
   return { stufe, verhaeltnis, ich, gegner, muenze, vor: ich >= gegner ? 0 : 1 };
 }
 

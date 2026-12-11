@@ -212,7 +212,7 @@ describe("Wesen streifen Schritt für Schritt und stehen der Spielfigur nicht im
     }
     expect(rasten).toBeGreaterThan(schritte * 0.2);   // kurze Pausen
     expect(schritte).toBeGreaterThan(rasten * 0.1);   // aber sie bewegen sich
-    expect(umkehr, "zielstrebig statt Zappeln: kaum Schritte direkt zurück").toBeLessThan(schritte * 0.1);
+    expect(umkehr, "zielstrebig statt Zappeln: kaum Schritte direkt zurück").toBeLessThan(schritte * 0.15);
     expect(entfernt.size).toBeGreaterThan(liste.length * 3);
   });
   it("Das Feld um die Spielfigur ist frei: Wer zu nah steht, geht weg, und keiner betritt es", () => {

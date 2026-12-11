@@ -78,7 +78,8 @@ const DUNKEL_AB: Record<string, number> = { forest: 30, dark_forest: 0, graveyar
 interface Stimmung { himmel: number; boden: number; hemi: number; sonne: number; staerke: number; nebel?: [number, number, number]; grund: number }
 const STIMMUNG: Record<string, Stimmung> = {
   tag: { himmel: 0xd6e9ff, boden: 0xcfae7c, hemi: 1.2, sonne: 0xffe6b8, staerke: 2.9, grund: 0x4f8f45 },
-  mythic_forest: { himmel: 0xf0f4ff, boden: 0xc8d498, hemi: 1.3, sonne: 0xfff0d2, staerke: 2.5, grund: 0x5fa85a },
+  // Mythischer Wald: blaue Dämmerung wie ein Nachtelfenwald: kühles Mondlicht, violetter Dunst, kein Sonnenschein
+  mythic_forest: { himmel: 0x4a4fb0, boden: 0x182238, hemi: 0.85, sonne: 0xa8bcff, staerke: 1.15, nebel: [0x20266a, 7, 28], grund: 0x0c1130 },
   moor: { himmel: 0xc4d4c8, boden: 0x5a6a48, hemi: 1.0, sonne: 0xe8e4c0, staerke: 1.6, nebel: [0x7c9080, 16, 40], grund: 0x35483a },
   mountains: { himmel: 0xdcecff, boden: 0xb4aca4, hemi: 1.3, sonne: 0xfff2dc, staerke: 2.8, grund: 0x6c8c60 },
   caves: { himmel: 0x8a7a9a, boden: 0x3a2c30, hemi: 0.85, sonne: 0xffc890, staerke: 1.3, nebel: [0x1a1420, 14, 38], grund: 0x120e16 },
@@ -268,7 +269,11 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
       case "gruft": out.push({ modell: "gruft", x: x + 1, z: y + 1.1, farbe: DACH.schiefer }); break;
       case "falltuer": out.push({ modell: "falltuer", x: x + 1, z: y + 1 }); break;
       case "statue": case "statue2": out.push({ modell: "statue", x: x + 0.5, z: y + 0.5, s: 1.3 }); break;
-      case "laterne": case "heu": out.push({ modell: o.art, x: x + 0.5, z: y + 0.5 }); break;
+      case "laterne": case "heu":
+        out.push({ modell: o.art, x: x + 0.5, z: y + 0.5 });
+        // Eine Laterne am Wasser steht auf einem Feld ohne Kaimauer: Die Mauer kommt dazu, damit sie nicht am blanken Rand steht
+        if (o.art === "laterne" && z(x, y) !== "s") for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) if ("~l".includes(z(x + dx, y + dy, "."))) out.push({ modell: "kai", x: x + 0.5 + dx * 0.45, z: y + 0.5 + dy * 0.45, r: dx ? Math.PI / 2 : 0 });
+        break;
       case "fahne": out.push({ modell: "fahne", x: x + 0.5, z: y + 0.5, tuch: [0xc0392b, 0x2f6fb5, 0xe0a82e][(x + y) % 3] }); break;
       case "karren": out.push({ modell: "karren", x: x + 1, z: y + 0.5 }); break;
       default: {
@@ -315,6 +320,10 @@ export interface Welt3DSzene {
   setzeFigur(avatar: Avatar | undefined): void;
   /** Wohin die Leute gehen sollen: Sie schreiten dorthin, die Welt wird dafür nicht neu gebaut */
   setzeLeute(personen: { id: string; p: Punkt }[]): void;
+  /** Nacht: kein Sonnenlicht, kalte dunkle Farben, schwacher Mondschatten, Laternen leuchten (nur draußen) */
+  setzeNacht(grad: number): void;
+  /** Lager in der Wildnis aufstellen (Feld) oder abbauen (null): Bettrolle, Steinkranz, Feuer mit Licht */
+  setzeLager(p: Punkt | null): void;
   /** Zeichnen anhalten; die Szene bleibt im Speicher und kann mit weiter() sofort wieder laufen */
   pause(): void;
   weiter(): void;
@@ -439,7 +448,8 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   const kamera = new THREE.PerspectiveCamera(30, 1, 6, 80);
   const VERSATZ = innen ? new THREE.Vector3(0, 13.5, 10.2) : new THREE.Vector3(0, 17.5, 14.5);
 
-  szene.add(new THREE.HemisphereLight(st.himmel, st.boden, st.hemi));
+  const hemi = new THREE.HemisphereLight(st.himmel, st.boden, st.hemi);
+  szene.add(hemi);
   const sonne = new THREE.DirectionalLight(st.sonne, st.staerke);
   sonne.castShadow = fein;
   sonne.shadow.mapSize.set(2048, 2048);
@@ -803,6 +813,110 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     for (const p of alle) if (p.modell === "m_leuchter") lampe(p.x, (p.y ?? 2) - 0.3, p.z, 0xffc070, 14);
   }
 
+  // Nacht (draußen): Die Laternen der Karte bekommen ein warmes Licht, das nur nachts brennt
+  const laternen: THREE.PointLight[] = [];
+  if (!innen && fein) {
+    for (const p of alle) {
+      if (p.modell !== "laterne" || laternen.length >= 10) continue;
+      const l = new THREE.PointLight(0xffb45a, 0, 10, 1.3);
+      l.position.set(p.x, 1.9, p.z);
+      l.visible = false;
+      szene.add(l);
+      laternen.push(l);
+    }
+  }
+  let nachtGrad = 0;
+  // Mythischer Wald: treibende Nebelschwaden knapp über dem Boden und Mondlicht, das in Bahnen durch die Kronen fällt
+  const wald: { schwaden: THREE.Mesh[]; strahlen: { m: THREE.Mesh; t0: number; basis: number }[] } = { schwaden: [], strahlen: [] };
+  if (region === "mythic_forest" && !innen && !opts.ruhig && fein) {
+    const weich = (r: number, g: number, b: number, a: number) => {
+      const c = document.createElement("canvas"); c.width = c.height = 128;
+      const x = c.getContext("2d")!, v = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+      v.addColorStop(0, `rgba(${r},${g},${b},${a})`); v.addColorStop(0.55, `rgba(${r},${g},${b},${a * 0.4})`); v.addColorStop(1, `rgba(${r},${g},${b},0)`);
+      x.fillStyle = v; x.fillRect(0, 0, 128, 128);
+      const tx = new THREE.CanvasTexture(c); entsorgen.push(tx); return tx;
+    };
+    const nebelTex = weich(190, 200, 255, 0.5);
+    const strahlTex = (() => {   // senkrecht: oben hell, unten auslaufend, seitlich weich
+      const c = document.createElement("canvas"); c.width = 64; c.height = 256;
+      const x = c.getContext("2d")!, v = x.createLinearGradient(0, 0, 0, 256);
+      v.addColorStop(0, "rgba(200,220,255,0.55)"); v.addColorStop(1, "rgba(200,220,255,0)");
+      x.fillStyle = v; x.fillRect(0, 0, 64, 256);
+      x.globalCompositeOperation = "destination-in";
+      const h = x.createLinearGradient(0, 0, 64, 0); h.addColorStop(0, "rgba(0,0,0,0)"); h.addColorStop(0.5, "rgba(0,0,0,1)"); h.addColorStop(1, "rgba(0,0,0,0)");
+      x.fillStyle = h; x.fillRect(0, 0, 64, 256);
+      const tx = new THREE.CanvasTexture(c); entsorgen.push(tx); return tx;
+    })();
+    const nebelGeo = new THREE.PlaneGeometry(7, 7), strahlGeo = new THREE.PlaneGeometry(1.1, 7);
+    entsorgen.push(nebelGeo, strahlGeo);
+    const zuf = zufallAus(ort + ":mondwald");
+    for (let i = 0; i < 26; i++) {
+      const m = new THREE.MeshBasicMaterial({ map: nebelTex, transparent: true, opacity: 0.32 + zuf() * 0.2, depthWrite: false, fog: false, blending: THREE.NormalBlending });
+      entsorgen.push(m);
+      const s = new THREE.Mesh(nebelGeo, m);
+      s.rotation.x = -Math.PI / 2; s.scale.setScalar(0.8 + zuf() * 1.1);
+      s.position.set(zuf() * k.breite, 0.35 + zuf() * 0.9, zuf() * k.hoehe); s.renderOrder = 3;
+      szene.add(s); wald.schwaden.push(s);
+    }
+    for (let i = 0; i < 16; i++) {
+      const basis = 0.3 + zuf() * 0.22;
+      const m = new THREE.MeshBasicMaterial({ map: strahlTex, transparent: true, opacity: basis, depthWrite: false, fog: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+      entsorgen.push(m);
+      const s = new THREE.Mesh(strahlGeo, m);
+      s.position.set(2 + zuf() * (k.breite - 4), 3.4, 2 + zuf() * (k.hoehe - 4));
+      s.rotation.set(0, zuf() * Math.PI, 0.32);   // alle Bahnen fallen schräg in dieselbe Richtung
+      s.renderOrder = 4; szene.add(s); wald.strahlen.push({ m: s, t0: zuf() * 6.28, basis });
+    }
+  }
+  let lager: { gruppe: THREE.Group; frei: { dispose(): void }[]; flamme: THREE.Mesh; kern: THREE.Mesh; licht: THREE.PointLight } | null = null;
+  // Jede Laterne bekommt nachts einen sichtbaren Lichtkegel und eine Lichtlache am Boden (schwach, additiv), auch die ohne echtes Licht
+  const kegel: THREE.Mesh[] = [];
+  if (!innen) {
+    const lache = (() => {
+      const c = document.createElement("canvas"); c.width = c.height = 64;
+      const g = c.getContext("2d")!, v = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      v.addColorStop(0, "rgba(255,190,90,0.85)"); v.addColorStop(0.5, "rgba(255,160,60,0.3)"); v.addColorStop(1, "rgba(255,140,40,0)");
+      g.fillStyle = v; g.fillRect(0, 0, 64, 64);
+      const tx = new THREE.CanvasTexture(c); entsorgen.push(tx); return tx;
+    })();
+    const kegelGeo = new THREE.ConeGeometry(1.5, 1.8, 24, 1, true), lacheGeo = new THREE.CircleGeometry(1.7, 24);
+    entsorgen.push(kegelGeo, lacheGeo);
+    const kegelMat = new THREE.MeshBasicMaterial({ color: 0xffb860, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
+    const lacheMat = new THREE.MeshBasicMaterial({ map: lache, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
+    entsorgen.push(kegelMat, lacheMat);
+    for (const p of alle) {
+      if (p.modell !== "laterne") continue;
+      const kg = new THREE.Mesh(kegelGeo, kegelMat);
+      kg.position.set(p.x, 1.0, p.z);   // Spitze oben an der Lampe, Öffnung unten am Boden
+      kg.visible = false; kg.renderOrder = 5;
+      const lc = new THREE.Mesh(lacheGeo, lacheMat);
+      lc.rotation.x = -Math.PI / 2; lc.position.set(p.x, 0.04, p.z); lc.visible = false; lc.renderOrder = 4;
+      szene.add(kg, lc);
+      kegel.push(kg, lc);
+    }
+  }
+  const tagFarben = { himmel: new THREE.Color(st.himmel), boden: new THREE.Color(st.boden), sonne: new THREE.Color(st.sonne), grund: new THREE.Color(st.grund) };
+  const nachtFarben = { himmel: new THREE.Color(0x2c3452), boden: new THREE.Color(0x14171f), sonne: new THREE.Color(0x9db4ff), grund: new THREE.Color(0x070a12) };
+  const mischen = (a: THREE.Color, b: THREE.Color, t: number, ziel: THREE.Color) => ziel.copy(a).lerp(b, t);
+  const nebelTag = st.nebel ? new THREE.Color(st.nebel[0]) : null;
+  const setzeNachtIntern = (grad: number) => {
+    if (innen) return;
+    // Der Mythische Wald liegt immer in der Dämmerung: Er ist nie heller als ein Viertel Nacht, auch am Tag
+    const g = Math.max(region === "mythic_forest" ? 0.3 : 0, Math.min(1, grad));
+    // Dämmerung: Tag und Nacht blenden stufenlos über; Laternen gehen an, sobald es merklich dunkelt (an/aus löst nur einmal Shader aus)
+    nachtGrad = g;
+    mischen(tagFarben.himmel, nachtFarben.himmel, g, hemi.color); mischen(tagFarben.boden, nachtFarben.boden, g, hemi.groundColor);
+    hemi.intensity = st.hemi + (0.5 - st.hemi) * g;
+    // Kein Sonnenlicht in der Nacht: nur noch ein schwacher, kühler Mond mit weichem, hellem Schatten
+    mischen(tagFarben.sonne, nachtFarben.sonne, g, sonne.color); sonne.intensity = st.staerke + (0.5 - st.staerke) * g;
+    mischen(tagFarben.grund, nachtFarben.grund, g, szene.background as THREE.Color);
+    if (szene.fog && nebelTag) mischen(nebelTag, nachtFarben.grund, g, (szene.fog as THREE.Fog).color);
+    const brennt = g > 0.35;
+    for (const m of kegel) { m.visible = g > 0.1; ((m as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity = (m.geometry.type === "ConeGeometry" ? 0.12 : 0.5) * Math.min(1, g * 1.3); }
+    for (const l of laternen) { l.visible = brennt; l.intensity = 26 * Math.max(0, Math.min(1, (g - 0.35) / 0.4)); }
+    renderer.toneMappingExposure = 1.08 + (0.85 - 1.08) * g;
+    canvas.style.filter = g > 0.02 ? `saturate(${(1 - 0.58 * g).toFixed(2)}) contrast(${(1 + 0.05 * g).toFixed(2)})` : "";   // bis ins Dunkelgraue entsättigt; das warme Laternenlicht bleibt kräftig
+  };
   if (k.stein && fein) {   // der Teleportstein wirft blaues Licht auf seine Umgebung
     const schein = new THREE.PointLight(0x68c0ff, 10, 5.5, 1.6);
     schein.position.set(k.stein[0] + 0.5, 1.1, k.stein[1] + 0.5);
@@ -1005,6 +1119,14 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     kamera.updateMatrixWorld();
     sonne.target.position.copy(blick);
     sonne.position.set(blick.x - 11, 16, blick.z + 9);
+    if (wald.schwaden.length) {   // Nebel treibt langsam nach Osten und wickelt am Rand um; die Mondbahnen atmen
+      for (let i = 0; i < wald.schwaden.length; i++) { const s = wald.schwaden[i]; s.position.x += dt * (0.12 + (i % 5) * 0.03); if (s.position.x > k.breite + 4) s.position.x = -4; s.position.y = 0.5 + Math.sin(zeit.value * 0.3 + i) * 0.25; }
+      for (const b of wald.strahlen) (b.m.material as THREE.MeshBasicMaterial).opacity = b.basis * (0.65 + 0.35 * Math.sin(zeit.value * 0.5 + b.t0));
+    }
+    if (lager && !opts.ruhig) {   // Flackern des Feuers
+      const f = 1 + 0.18 * Math.sin(zeit.value * 11) + 0.1 * Math.sin(zeit.value * 17.3);
+      lager.flamme.scale.set(1, f, 1); lager.kern.scale.set(1, 1 / f * 1.05, 1); lager.licht.intensity = 6 + 2.2 * f;
+    }
     if (!opts.ruhig) zeit.value += dt;
     // Durchsicht um die Figur: Bildschirmort und Tiefe der Figur (Brusthöhe)
     v.set(halter.position.x, 0.7, halter.position.z).project(kamera);
@@ -1070,7 +1192,45 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
       an = false;
       cancelAnimationFrame(anfrage);
     },
+    setzeNacht(g) { setzeNachtIntern(g); },
+    setzeLager(p) {
+      if (lager) { szene.remove(lager.gruppe); for (const e of lager.frei) e.dispose(); lager = null; }
+      if (!p || innen) return;
+      const frei: { dispose(): void }[] = [], gruppe = new THREE.Group();
+      const stoff = (c: number, rau = 0.9) => { const m = new THREE.MeshStandardMaterial({ color: c, roughness: rau }); frei.push(m); return m; };
+      const geo = <T extends THREE.BufferGeometry>(g: T) => { frei.push(g); return g; };
+      const teil = (g: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number, rx = 0, ry = 0, rz = 0) => {
+        const me = new THREE.Mesh(geo(g), m); me.position.set(x, y, z); me.rotation.set(rx, ry, rz); me.castShadow = fein; me.receiveShadow = fein; gruppe.add(me); return me;
+      };
+      // Bettrolle: Decke, gerollter Wulst am Fußende, Kissen
+      const decke = stoff(0x2f6a8a), rand = stoff(0x4a8fb2), holz = stoff(0x7a5230), kissen = stoff(0xf0e6d0, 0.7);
+      teil(new THREE.BoxGeometry(0.55, 0.1, 0.95), decke, -0.3, 0.07, 0.05);
+      teil(new THREE.BoxGeometry(0.57, 0.03, 0.2), rand, -0.3, 0.125, 0.3);
+      teil(new THREE.CylinderGeometry(0.09, 0.09, 0.57, 12), stoff(0x6b4a2b), -0.3, 0.1, -0.5, 0, 0, Math.PI / 2);
+      teil(new THREE.BoxGeometry(0.4, 0.09, 0.22), kissen, -0.3, 0.16, 0.34);
+      // Feuerstelle: Steinkranz, Scheite
+      const stein = stoff(0x8e939c, 0.95);
+      for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; teil(new THREE.DodecahedronGeometry(0.075, 0), stein, 0.45 + Math.cos(a) * 0.2, 0.06, 0.1 + Math.sin(a) * 0.2); }
+      teil(new THREE.CylinderGeometry(0.035, 0.035, 0.32, 8), holz, 0.45, 0.07, 0.1, 0, 0.7, Math.PI / 2);
+      teil(new THREE.CylinderGeometry(0.035, 0.035, 0.32, 8), holz, 0.45, 0.07, 0.1, 0, -0.7, Math.PI / 2);
+      // Flamme (leuchtet, wirft kein Schatten) und warmes Licht
+      const flammeMat = new THREE.MeshBasicMaterial({ color: 0xff9a2e, transparent: true, opacity: 0.92, fog: false }); frei.push(flammeMat);
+      const flamme = new THREE.Mesh(geo(new THREE.ConeGeometry(0.11, 0.34, 10)), flammeMat);
+      flamme.position.set(0.45, 0.27, 0.1);
+      const kern = new THREE.Mesh(geo(new THREE.ConeGeometry(0.06, 0.2, 8)), (() => { const m = new THREE.MeshBasicMaterial({ color: 0xffe98a, fog: false }); frei.push(m); return m; })());
+      kern.position.set(0.45, 0.2, 0.1);
+      gruppe.add(flamme, kern);
+      const licht = new THREE.PointLight(0xff9a40, 7, 6, 1.5);
+      licht.position.set(0.45, 0.5, 0.1);
+      gruppe.add(licht);
+      gruppe.position.set(p[0] + 0.5, 0, p[1] + 0.5);
+      szene.add(gruppe);
+      lager = { gruppe, frei, flamme, kern, licht };
+    },
     weiter() {
+      // Belichtung und Filter gehören dem gemeinsamen Renderer: jede Szene setzt ihre eigenen Werte wieder
+      renderer.toneMappingExposure = 1.08 + (0.85 - 1.08) * nachtGrad;
+      canvas.style.filter = nachtGrad > 0.02 ? `saturate(${(1 - 0.58 * nachtGrad).toFixed(2)}) contrast(${(1 + 0.05 * nachtGrad).toFixed(2)})` : "";
       if (an) return;
       an = true;
       zuletzt = performance.now();
@@ -1082,6 +1242,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
       cancelAnimationFrame(anfrage);
       beendeAvatar(figur);
       for (const g of leute) beendeAvatar(g);
+      if (lager) for (const e of lager.frei) e.dispose();
       for (const e of entsorgen) e.dispose();
       ziel?.dispose();
     },

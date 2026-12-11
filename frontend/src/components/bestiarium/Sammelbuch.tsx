@@ -3,12 +3,13 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { BuchIcon } from "./BuchIcon";
 import { KARTEN, REGIONEN, SPIELBARE_REGIONEN, t, texteLaden, type Karte, type Sprache, type WesenText } from "@/lib/bestiarium/daten";
-import { begleiterRadius, zaehlen, type Stand } from "@/lib/bestiarium/stand";
+import { begleiterRadius, zaehlen, type Stand, type Vorlage } from "@/lib/bestiarium/stand";
 import { WesenKarte } from "./WesenKarte";
 import { Fenster, Studieren } from "./Begegnung";
 import { Vorlesen } from "./Vorlesen";
 import { istGefiltert, Ordner, ORDNUNG, ordne, type Ordnung } from "./Ordnung";
-import { aktuellesDeck } from "@/lib/bestiarium/deck";
+import { aktuellesDeck, eigeneKarten } from "@/lib/bestiarium/deck";
+import DeckKopf, { deckVon } from "./DeckKopf";
 import { fokusText, kannDuell, wesenFokus } from "@/lib/bestiarium/gegner";
 
 const ABSCHNITTE: { key: "origin_and_history" | "stories_and_traits" | "today"; de: string; en: string }[] = [
@@ -18,9 +19,12 @@ const ABSCHNITTE: { key: "origin_and_history" | "stories_and_traits" | "today"; 
 ];
 /** Regionsfilter »Alle« */
 const ALLE = "alle";
-type Filter = "alle" | "gesammelt" | "studiert" | "ungelernt" | "geruechte" | "offen";
+type Filter = "alle" | "favoriten" | "gesammelt" | "studiert" | "ungelernt" | "geruechte" | "offen";
 
-export default function Sammelbuch({ stand, sprache, onStudiert, neu, onBegleiter, studiere, onStudiereBegonnen, vorn }: {
+export default function Sammelbuch({ stand, sprache, onStudiert, neu, onBegleiter, studiere, onStudiereBegonnen, vorn, modus = "sammlung", setDeck, setFavoriten, setVorlagen }: {
+  setFavoriten?(f: string[]): void; setVorlagen?(v: Vorlage[]): void;
+  /** gleiche Seite, anderer Modus: im Deck-Modus legt ein Klick die Karte ins Deck oder heraus */
+  modus?: "sammlung" | "deck"; setDeck?(d: string[]): void;
   /** steht am Anfang der Werkzeugleiste (der Schalter Sammlung/Deck) */
   vorn?: ReactNode;
   stand: Stand; sprache: Sprache; onStudiert(id: string): void; neu?: string | null;
@@ -49,10 +53,14 @@ export default function Sammelbuch({ stand, sprache, onStudiert, neu, onBegleite
     return () => { an = false; };
   }, [region]);
 
-  const deck = useMemo(() => aktuellesDeck(stand) ?? [], [stand]);
+  const imDeck = modus === "deck";
+  const deck = useMemo(() => (imDeck ? deckVon(stand) : aktuellesDeck(stand) ?? []), [stand, imDeck]);
+  const umschalten = (id: string) => setDeck?.(deck.includes(id) ? deck.filter(x => x !== id) : [...deck, id]);
   const karten = useMemo(() => {
-    const alle = KARTEN.filter(k => region === ALLE || k.region === region).filter(k => {
+    const eigen = new Set(eigeneKarten(stand));
+    const alle = KARTEN.filter(k => region === ALLE || k.region === region).filter(k => !imDeck || eigen.has(k.id)).filter(k => {
       const s = stand.karten[k.id];
+      if (filter === "favoriten") return !!stand.favoriten?.includes(k.id);
       if (filter === "gesammelt") return s === "getroffen" || s === "studiert";
       if (filter === "studiert") return s === "studiert";
       if (filter === "ungelernt") return s === "getroffen";   // gesammelt, aber noch nicht studiert
@@ -63,8 +71,8 @@ export default function Sammelbuch({ stand, sprache, onStudiert, neu, onBegleite
     // Sortiert und gefiltert wird nur, was man kennt: Werte unbekannter Karten bleiben geheim
     const bekannt = (k: Karte) => stand.karten[k.id] === "getroffen" || stand.karten[k.id] === "studiert";
     const rest = alle.filter(k => !bekannt(k)).sort((a, b) => (stand.karten[a.id] ? 0 : 1) - (stand.karten[b.id] ? 0 : 1) || t(a.name, sprache).localeCompare(t(b.name, sprache)));
-    return [...ordne(alle.filter(bekannt), ordnung, sprache, deck), ...(istGefiltert(ordnung) ? [] : rest)];
-  }, [region, filter, stand.karten, sprache, ordnung, deck]);
+    return [...ordne(alle.filter(bekannt), ordnung, sprache, deck), ...(istGefiltert(ordnung) || imDeck ? [] : rest)];
+  }, [region, filter, stand, sprache, ordnung, deck, imDeck]);
   const z = zaehlen(stand, region === ALLE ? undefined : region);
   const de = sprache === "de";
   const text = offen ? texte[offen.id] : undefined;
@@ -84,8 +92,8 @@ export default function Sammelbuch({ stand, sprache, onStudiert, neu, onBegleite
           })}
         </select>
         <select className="rounded-lg border border-line bg-surface px-2 py-1" aria-label={de ? "Zeige" : "Show"} title={de ? "Zeige" : "Show"} value={filter} onChange={e => setFilter(e.target.value as Filter)}>
-          {(["alle", "gesammelt", "studiert", "ungelernt", "geruechte", "offen"] as Filter[]).map(f => (
-            <option key={f} value={f}>{de ? { alle: "Alle Karten", gesammelt: "Gesammelt", studiert: "⭐ Studiert", ungelernt: "📚 Nicht studiert", geruechte: "Gerüchte", offen: "Unbekannt" }[f] : { alle: "All cards", gesammelt: "Collected", studiert: "⭐ Studied", ungelernt: "📚 Not studied", geruechte: "Rumours", offen: "Unknown" }[f]}</option>
+          {(["alle", "favoriten", "gesammelt", "studiert", "ungelernt", "geruechte", "offen"] as Filter[]).map(f => (
+            <option key={f} value={f}>{de ? { alle: "Alle Karten", favoriten: "♥ Favoriten", gesammelt: "Gesammelt", studiert: "⭐ Studiert", ungelernt: "📚 Nicht studiert", geruechte: "Gerüchte", offen: "Unbekannt" }[f] : { alle: "All cards", favoriten: "♥ Favorites", gesammelt: "Collected", studiert: "⭐ Studied", ungelernt: "📚 Not studied", geruechte: "Rumours", offen: "Unknown" }[f]}</option>
           ))}
         </select>
         <Ordner ordnung={ordnung} setOrdnung={setOrdnung} sprache={sprache} mitDeck kompakt />
@@ -97,11 +105,34 @@ export default function Sammelbuch({ stand, sprache, onStudiert, neu, onBegleite
           <span className="inline-flex items-center gap-1">❔ <b className="text-fg">{z.geruecht}</b></span>
         </span>
       </div>
-      <div className="grid gap-3 justify-items-center" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(196px, 1fr))" }}>
-        {karten.map(k => (
-          <WesenKarte key={k.id} karte={k} stufe={stand.karten[k.id]} sprache={sprache} spur={texte[k.id]?.spur} hintergrund={texte[k.id]?.hintergrund} neu={neu === k.id} kopien={stand.kopien?.[k.id]} hinweis={stand.karten[k.id] === "geruecht" && kannDuell(k) ? fokusText(wesenFokus(k), sprache) : undefined}
-            onClick={stand.karten[k.id] ? () => { setOffen(k); setLernt(false); } : undefined} />
-        ))}
+      {imDeck && setDeck && setVorlagen && <DeckKopf stand={stand} sprache={sprache} setDeck={setDeck} setVorlagen={setVorlagen} />}
+      {/* Ein Raster für beide Modi: feste Spalten in Kartenbreite, damit nichts springt */}
+      <div className="grid gap-3 justify-center" style={{ gridTemplateColumns: "repeat(auto-fill, 216px)" }}>
+        {karten.map(k => {
+          const s = stand.karten[k.id];
+          const karte = (
+            <WesenKarte key={k.id} karte={k} stufe={s} sprache={sprache} spur={texte[k.id]?.spur} hintergrund={texte[k.id]?.hintergrund} neu={neu === k.id} kopien={stand.kopien?.[k.id]}
+              hinweis={s === "geruecht" && kannDuell(k) ? fokusText(wesenFokus(k), sprache) : undefined}
+              onClick={imDeck ? () => umschalten(k.id) : s ? () => { setOffen(k); setLernt(false); } : undefined} />
+          );
+          const drin = deck.includes(k.id);
+          const lieb = !!stand.favoriten?.includes(k.id);
+          const herz = (s === "getroffen" || s === "studiert") && setFavoriten && (
+            <button type="button" aria-pressed={lieb} onClick={() => setFavoriten(lieb ? (stand.favoriten ?? []).filter(x => x !== k.id) : [...(stand.favoriten ?? []), k.id])}
+              className={`absolute bottom-1.5 left-1.5 z-10 size-6 grid place-items-center rounded-full text-sm shadow border border-line hover:bg-surface-hover ${lieb ? "bg-surface text-red-500" : "bg-surface/90 text-muted"}`}
+              title={lieb ? (de ? "Aus den Favoriten nehmen" : "Remove from favorites") : (de ? "Zu den Favoriten" : "Add to favorites")}>{lieb ? "♥" : "♡"}</button>
+          );
+          if (!imDeck) return herz ? <div key={k.id} className="relative rounded-2xl">{karte}{herz}</div> : karte;
+          return (
+            <div key={k.id} className={`relative rounded-2xl transition-opacity ${drin ? "" : "opacity-55"}`}>
+              {karte}
+              {herz}
+              <button type="button" onClick={() => { setOffen(k); setLernt(false); }} className="absolute bottom-1.5 right-1.5 z-10 size-6 grid place-items-center rounded-full bg-surface/90 text-xs shadow border border-line hover:bg-surface-hover"
+                title={de ? "Ganze Karte ansehen" : "View full card"} aria-label={de ? `${t(k.name, sprache)} in voller Größe` : `${t(k.name, sprache)} full size`}>🔍</button>
+              {drin && <span className="absolute -top-2 -right-2 z-10 rounded-full bg-accent text-accent-fg px-2 text-xs font-bold shadow">✓</span>}
+            </div>
+          );
+        })}
       </div>
 
       {offen && (

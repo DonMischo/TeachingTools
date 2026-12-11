@@ -30,6 +30,8 @@ export type WeltObjekt = {
   label: string;
   /** Tür oder Weg zum Kartenrand: Ein angeklickter Weg führt nicht darüber, außer das Feld ist selbst das Ziel */
   durchgang?: boolean;
+  /** Liegt über den Pfeilern und Kronen (eigene oberste Schicht), etwa der Nexus des Teleportsteins */
+  ueber?: boolean;
   /** In der 3D-Ansicht steht hier eine Figur in der Szene statt eines Bildes darüber */
   figur3d?: "lexi" | "truhe" | "mimik" | Avatar;
   render(nah: boolean): ReactNode;
@@ -61,6 +63,12 @@ export interface WeltProps {
   pausiert: boolean; start?: Punkt; onPos?(p: Punkt): void;
   /** Kennung der Karte und Saat der Welt: daraus malt die Ansicht das prozedurale Umland */
   ort?: string; saat?: string;
+  /** Lager in der Wildnis (3D): Hier stehen Bettrolle und Feuer in der Szene */
+  lager?: Punkt | null;
+  /** Wohin die Spielfigur gehen soll (Klick auf eine Markierung der Karte): ein neuer Auftrag je `nr` */
+  gehZu?: { p: Punkt; nr: number };
+  /** Dunkelheit (3D): 0 Tag … 1 Nacht, dazwischen Dämmerung: Sonne weicht dem Mond, Laternen gehen an */
+  nacht?: number;
   /** meldet, ob gerade geschlichen wird */
   onSchleichen?(an: boolean): void;
   /**
@@ -72,7 +80,7 @@ export interface WeltProps {
   figur?: string;
 }
 
-export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, start, onPos, onSchleichen, begleiter }: WeltProps) {
+export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, start, onPos, onSchleichen, begleiter, gehZu }: WeltProps) {
   const anfang = start ?? karte.start;
   const [pos, setPos] = useState<Punkt>(anfang);
   const [dir, setDir] = useState<Blick>("runter");
@@ -328,5 +336,12 @@ export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, st
   };
 
   const nah = pausiert ? undefined : objekte.find(o => o.id === nahId);
+  // Auftrag von außen (Karte): zum Punkt gehen, sobald nichts mehr pausiert; der erste Wert beim Öffnen zählt nicht
+  const letzterAuftrag = useRef(gehZu?.nr ?? 0);
+  useEffect(() => {
+    if (!gehZu || gehZu.nr === letzterAuftrag.current) return;
+    letzterAuftrag.current = gehZu.nr;
+    zuPunkt(gehZu.p[0] + 0.5, gehZu.p[1] + 0.5);
+  });   // eslint-disable-line react-hooks/exhaustive-deps
   return { pos, dir, geht, nah, ruhig, lage, begleiterLage, schleicht, schritt, ansprechen, zuPunkt, zuObjekt, schleichen, maus };
 }

@@ -13,8 +13,8 @@
  *    neunter Hüter …). Mit der neuen Stufe beginnt das nächste Band.
  *  - Sterne: Karten studieren und Duelle gegen starke Wesen (zwei und drei Sterne) gewinnen.
  */
-import { SPIELBARE_REGIONEN, type Text } from "./daten";
-import { regionVon } from "./welt";
+import { REGIONEN, SPIELBARE_REGIONEN, type Text } from "./daten";
+import { DORFLEUTE, regionVon } from "./welt";
 import type { Stand } from "./stand";
 
 export type StufeNr = 1 | 2 | 3 | 4 | 5;
@@ -80,6 +80,17 @@ export const kartenSchritte = (siege: number): number => SCHRITTE.filter(n => si
 export const stufeVon = (s: Stand): Stufe => [...STUFEN].reverse().find(st => hueterBesiegt(s) >= st.ab) ?? STUFEN[0];
 export const naechsteStufe = (s: Stand): Stufe | undefined => STUFEN[stufeVon(s).nr];
 
+/**
+ * Wie Menschen (Trainer und Hüter) auf eine Herausforderung antworten, je nach Abstand ihrer Stufe zur eigenen:
+ *  - zwei Stufen darüber oder mehr: Sie lehnen ab (ein Lehrling ist kein Gegner für einen Großmeister), geben aber einen Hinweis.
+ *  - eine Stufe darüber: Sie treten an, aber nach den Regeln ihrer Stufe (mehr Karten je Ort, größere Hand), und sie bekommen
+ *    mindestens eine der drei Ortswahlen.
+ *  - sonst: wie bisher (es gilt die kleinere Stufe).
+ */
+export const ABLEHNUNG_AB = 2;
+export type Abstand = "unten" | "gleich" | "eins" | "zuhoch";
+export const abstandZu = (meine: number, rang: number): Abstand => (rang - meine >= ABLEHNUNG_AB ? "zuhoch" : rang - meine === 1 ? "eins" : rang < meine ? "unten" : "gleich");
+
 export const START_KARTEN = 12;
 /**
  * Wie viele Karten das Deck jetzt haben darf: zwölf zum Start und eine mehr für jeden besiegten Menschen der Welt, aber nie unter
@@ -121,4 +132,11 @@ export function sterneMax(s: Stand, karten: number = kartenLimit(s)): number {
 export function aufstieg(s: Stand): { hueter: number; naechste?: Stufe; fehlt: number } {
   const hueter = hueterBesiegt(s), n = naechsteStufe(s);
   return { hueter, naechste: n, fehlt: n ? Math.max(0, n.ab - hueter) : 0 };
+}
+
+/** Wo wartet der nächste Hüter, den man noch nicht besiegt hat? (Reihenfolge der Gebiete) */
+export function naechsterHueter(s: Stand): { region: string; name: Text; gebiet: Text } | undefined {
+  const region = SPIELBARE_REGIONEN.find(r => !s.hueter?.includes(r) && DORFLEUTE[r]?.some(n => n.id === "hueter"));
+  const n = region ? DORFLEUTE[region].find(x => x.id === "hueter") : undefined;
+  return region && n ? { region, name: n.name, gebiet: REGIONEN[region].name } : undefined;
 }

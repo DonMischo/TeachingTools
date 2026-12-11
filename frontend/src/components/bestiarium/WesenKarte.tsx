@@ -62,21 +62,38 @@ export const KARTEN_CSS = `
 .be-stein{display:block;width:26px;height:14px;border-radius:50%;margin-bottom:6px}
 .be-stein-an{animation:be-stein 2.4s ease-in-out infinite;background:rgba(200,240,255,.35)}
 /* Der Nexus des Teleportsteins: ein stehender Wirbel zwischen den Pfeilern. Aus: dunkel und träge; berührt: hell und schnell. */
-@keyframes be-nexus-dreh{to{transform:rotate(360deg)}}
-@keyframes be-nexus-gegen{to{transform:rotate(-360deg)}}
+/* Große Scheibe: dreht sich um die senkrechte Achse (rotateY), mit ungleichmäßigen Tempi statt gleichmäßigem Kreisen */
+/* Große Scheibe: liegt um 90° gedreht, die lange Achse ist senkrecht; sie dreht sich um diese senkrechte Achse */
+@keyframes be-nexus-y{0%{transform:perspective(70px) rotateY(0deg) rotate(90deg)}22%{transform:perspective(70px) rotateY(96deg) rotate(90deg)}48%{transform:perspective(70px) rotateY(150deg) rotate(90deg)}71%{transform:perspective(70px) rotateY(232deg) rotate(90deg)}100%{transform:perspective(70px) rotateY(360deg) rotate(90deg)}}
+/* Wirbelbänder: schräge Streifen steigen langsam an der Scheibe hoch, im Gegenlauf zu einander */
+@keyframes be-nexus-hose{0%{background-position:0 0}100%{background-position:0 -40px}}
+@keyframes be-nexus-hose2{0%{background-position:0 0}100%{background-position:0 40px}}
+/* Kleine Scheibe: Achse auf der Linie y = 2x (63°), die Achse schwingt zwischen y = 2x und y = −2x und dreht dabei */
+@keyframes be-nexus-welle{0%{transform:perspective(70px) rotate(63deg) rotateX(0deg) rotate(-63deg)}31%{transform:perspective(70px) rotate(-63deg) rotateX(140deg) rotate(63deg)}58%{transform:perspective(70px) rotate(-18deg) rotateX(215deg) rotate(18deg)}79%{transform:perspective(70px) rotate(58deg) rotateX(300deg) rotate(-58deg)}100%{transform:perspective(70px) rotate(63deg) rotateX(360deg) rotate(-63deg)}}
+/* Dritte Schicht, Gegenlauf auf der Linie y = −2x */
+@keyframes be-nexus-gegenwelle{0%{transform:perspective(70px) rotate(-63deg) rotateX(0deg) rotate(63deg)}40%{transform:perspective(70px) rotate(-30deg) rotateX(-170deg) rotate(30deg)}73%{transform:perspective(70px) rotate(-70deg) rotateX(-250deg) rotate(70deg)}100%{transform:perspective(70px) rotate(-63deg) rotateX(-360deg) rotate(63deg)}}
 @keyframes be-nexus-puls{0%,100%{opacity:.8;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
 @keyframes be-nexus-funke{0%{transform:translate(0,6px) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(var(--dx),-14px) scale(.1);opacity:0}}
-.be-nexus{position:relative;display:block;width:50px;height:20px;margin-bottom:2px;pointer-events:none;
+.be-nexus{position:relative;display:block;width:50px;height:20px;margin-bottom:50px;pointer-events:none;
   filter:drop-shadow(0 0 5px rgba(104,192,255,.6));animation:be-nexus-puls 3.2s ease-in-out infinite}
 .be-nexus>i{position:absolute;inset:0;border-radius:50%;-webkit-mask-image:radial-gradient(ellipse at center,transparent 10%,#000 26%,#000 68%,transparent 80%);mask-image:radial-gradient(ellipse at center,transparent 10%,#000 26%,#000 68%,transparent 80%)}
-.be-nexus>i:nth-child(1){background:conic-gradient(from 0deg,transparent 0,#68c0ff 14%,#e8f8ff 22%,transparent 36%,#8a6cff 56%,transparent 72%,#68c0ff 90%,transparent 100%);animation:be-nexus-dreh 3.6s linear infinite}
-.be-nexus>i:nth-child(2){inset:18%;background:conic-gradient(from 90deg,transparent 0,#c8b8ff 18%,transparent 40%,#68c0ff 62%,#ffffff 70%,transparent 86%);animation:be-nexus-gegen 2.4s linear infinite}
+.be-nexus>i:nth-child(1){background:conic-gradient(from 0deg,transparent 0,#68c0ff 14%,#e8f8ff 22%,transparent 36%,#8a6cff 56%,transparent 72%,#68c0ff 90%,transparent 100%);animation:be-nexus-y 5.3s cubic-bezier(.45,.05,.55,.95) infinite}
+.be-nexus>i:nth-child(2){inset:18%;background:conic-gradient(from 90deg,transparent 0,#c8b8ff 18%,transparent 40%,#68c0ff 62%,#ffffff 70%,transparent 86%);animation:be-nexus-welle 3.7s cubic-bezier(.35,.1,.6,.9) infinite}
+.be-nexus>i:nth-child(5),.be-nexus>i:nth-child(6){left:9px;right:9px;top:-34px;height:54px;-webkit-mask-image:radial-gradient(ellipse at center,transparent 38%,#000 58%,#000 74%,transparent 90%);mask-image:radial-gradient(ellipse at center,transparent 38%,#000 58%,#000 74%,transparent 90%)}
+.be-nexus>i:nth-child(5){background:repeating-linear-gradient(158deg,transparent 0 5px,#bfe6ff 5px 7px,transparent 7px 13px);animation:be-nexus-hose 5.2s linear infinite;opacity:.75}
+.be-nexus>i:nth-child(6){left:14px;right:14px;top:-20px;height:40px;background:repeating-linear-gradient(-158deg,transparent 0 4px,#c8b8ff 4px 6px,transparent 6px 11px);animation:be-nexus-hose2 7.4s linear infinite;opacity:.6}
+.be-nexus>i:nth-child(4){inset:30%;background:conic-gradient(from 0deg,transparent 0,#98e8f8 25%,transparent 45%,#8a6cff 70%,transparent 90%);animation:be-nexus-gegenwelle 6.1s cubic-bezier(.5,0,.5,1) infinite;opacity:.8}
 .be-nexus>i:nth-child(3){inset:38%;background:radial-gradient(circle,#ffffff 0,#bfe6ff 34%,rgba(104,192,255,0) 72%);-webkit-mask-image:none;mask-image:none;animation:be-nexus-puls 1.6s ease-in-out infinite}
 .be-nexus>b{position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1px;border-radius:50%;background:#e8f8ff;box-shadow:0 0 4px #68c0ff;opacity:0;animation:be-nexus-funke 2.6s ease-out infinite}
+/* im Ruinenbogen: kleiner und tiefer, er steht im Durchgang */
+.be-nexus-bogen{width:40px;height:16px;margin-bottom:18px}
+/* in der 3D-Bühne: Die Kristallspitze des Steins ist niedriger als das gemalte Bild, der Wirbel sitzt mit seiner Mitte auf ihr */
+.be-nexus-3d{margin-bottom:19px}
+.be-nexus-3d>i:nth-child(5){top:-20px}.be-nexus-3d>i:nth-child(6){top:-8px}
 .be-nexus-aus{filter:drop-shadow(0 0 3px rgba(120,100,220,.45)) saturate(.55) brightness(.75)}
-.be-nexus-aus>i:nth-child(1){animation-duration:9s}.be-nexus-aus>i:nth-child(2){animation-duration:7s}
+.be-nexus-aus>i:nth-child(1){animation-duration:11s}.be-nexus-aus>i:nth-child(2){animation-duration:9s}.be-nexus-aus>i:nth-child(4){animation-duration:12s}
 .be-nexus-an{filter:drop-shadow(0 0 9px rgba(104,192,255,.95)) brightness(1.2)}
-.be-nexus-an>i:nth-child(1){animation-duration:2.2s}.be-nexus-an>i:nth-child(2){animation-duration:1.5s}
+.be-nexus-an>i:nth-child(1){animation-duration:2.4s}.be-nexus-an>i:nth-child(2){animation-duration:1.6s}.be-nexus-an>i:nth-child(4){animation-duration:2.9s}
 .be-tuer{font-size:13px;line-height:1;color:#fff3b0;text-shadow:0 0 4px #000,0 0 2px #000;margin-bottom:8px}
 .be-ausgang{font-size:15px;line-height:1;color:#fff;background:rgba(32,96,200,.85);border-radius:8px;padding:4px 6px;margin-bottom:4px;box-shadow:0 1px 3px rgba(0,0,0,.5)}
 .be-ausgang.be-zu{background:rgba(70,70,80,.85)}
@@ -106,7 +123,8 @@ export function WesenKarte({ karte, stufe, sprache, hintergrund, spur, neu, gros
   const ref = useRef<HTMLButtonElement>(null);
   const [neigung, setNeigung] = useState<[number, number]>([0, 0]);
   const k = KLASSEN[karte.klasse];
-  const breite = gross ? 280 : 188;
+  // Seitenverhältnis Höhe : Breite = 3 : 2 (Alternative 4 : 3: Breite 234, Höhe 312). Breiter, damit der Text auf der Karte bleibt.
+  const breite = gross ? 280 : 208;
   const offen = stufe === "getroffen" || stufe === "studiert";
   const gold = stufe === "studiert";
 
@@ -133,7 +151,7 @@ export function WesenKarte({ karte, stufe, sprache, hintergrund, spur, neu, gros
   const stil: CSSProperties = {
     // Kleine Karten haben eine feste Höhe (sie wachsen nicht mit dem Text daneben); die große wächst mit ihrem eigenen Text,
     // damit die ganze Beschreibung zu lesen ist
-    width: breite, ...(gross ? { minHeight: Math.round(breite * 1.4) } : { height: Math.round(breite * 1.66) }), alignSelf: "flex-start", flex: "none",
+    width: breite, ...(gross ? { minHeight: Math.round(breite * 1.4) } : { height: Math.round(breite * 1.5) }), alignSelf: "flex-start", flex: "none",
     boxShadow: offen ? `0 0 0 1px ${k.farbe}55, 0 6px 22px -6px ${k.farbe}` : undefined,
     ...(offen ? { ["--gc" as string]: gold ? "#fbbf24" : k.farbe, ["--be-d" as string]: `${dauer.toFixed(1)}s`, ["--be-v" as string]: `${phase.toFixed(1)}s` } : {}),
     // ohne Neigung keine Verwandlung: Sonst rechnet der Browser die Karte als Bild und die Schrift wird unscharf
@@ -160,18 +178,19 @@ export function WesenKarte({ karte, stufe, sprache, hintergrund, spur, neu, gros
       ) : (
         <div className={`relative rounded-xl overflow-hidden flex flex-col bg-surface text-fg ${gold ? "be-glanz" : ""}`} style={gross ? { minHeight: Math.round(breite * 1.4) - 16 } : { height: "100%" }}>
           {/* Kopf: Name, Sterne */}
-          <div className="flex items-center gap-1 px-2 pt-1.5" style={{ fontSize: gross ? 16 : 12 }}>
+          <div className="flex items-center gap-1.5 px-2 pt-1.5" style={{ fontSize: gross ? 16 : 12 }}>
+            {/* Klasse vor dem Namen, als Zeichen im farbigen Kreis */}
+            <span aria-hidden title={t(k.name, sprache)} className="shrink-0 grid place-items-center rounded-full text-white shadow-sm"
+              style={{ background: k.farbe, width: gross ? 24 : 18, height: gross ? 24 : 18, fontSize: gross ? 13 : 10, lineHeight: 1 }}>{k.icon}</span>
             <span className="font-bold truncate flex-1" title={name}>{offen ? name : "???"}</span>
             <span aria-hidden className="tracking-tighter" style={{ color: "#f59e0b" }}>{"★".repeat(karte.sterne)}</span>
           </div>
           {/* Bildfenster mit Hintergrund in Klassenfarbe */}
-          <div className="relative mx-2 mt-1 rounded-lg flex items-end justify-center overflow-hidden"
-            style={{ flex: gross ? "0 0 160px" : "0 0 34%", background: `radial-gradient(circle at 50% 70%, ${k.farbe}55, ${k.farbe}11 70%), linear-gradient(#0000, #0001)` }}>
+          {/* Bildrahmen: quadratisch, das Bild ist darin eingepasst */}
+          <div className="relative mx-auto mt-1 rounded-lg overflow-hidden"
+            style={{ flex: "none", height: gross ? 204 : "41%", aspectRatio: "1 / 1", background: `radial-gradient(circle at 50% 70%, ${k.farbe}55, ${k.farbe}11 70%), linear-gradient(#0000, #0001)` }}>
             {offen && <span className={`be-aura be-aura-${karte.klasse}`} aria-hidden />}
-            <span className="relative"><WesenBild karte={karte} groesse={gross ? 128 : 72} schatten={!offen} /></span>
-            <span className="absolute left-1 top-1 rounded-full px-1.5 text-[10px] font-semibold text-white" style={{ background: k.farbe }}>
-              {k.icon} {t(k.name, sprache)}
-            </span>
+            <span className="relative block w-full h-full"><WesenBild karte={karte} groesse={gross ? 128 : 72} schatten={!offen} art="karte" /></span>
           </div>
           {offen ? (
             <>
@@ -192,8 +211,8 @@ export function WesenKarte({ karte, stufe, sprache, hintergrund, spur, neu, gros
                   );
                 })}
               </div>
-              {hintergrund && <p className={`px-2 mt-1.5 text-muted leading-snug shrink-0 ${gross ? "text-xs" : "text-[9.5px] line-clamp-3"}`} title={gross ? undefined : t(hintergrund, sprache)}>{t(hintergrund, sprache)}</p>}
-              <div className={`mt-auto px-2 pb-1.5 pt-1.5 text-muted leading-tight ${gross ? "text-[10px]" : "text-[9px] line-clamp-4"}`} title={t(k.regel, sprache)}>
+              {hintergrund && <p className={`px-2 mt-1.5 text-muted leading-snug ${gross ? "text-xs shrink-0" : "text-[9.5px] line-clamp-3 min-h-0 overflow-hidden"}`} title={gross ? undefined : t(hintergrund, sprache)}>{t(hintergrund, sprache)}</p>}
+              <div className={`mt-auto shrink-0 px-2 pb-1.5 pt-1.5 text-muted leading-tight ${gross ? "text-[10px]" : "text-[9px]"}`} title={t(k.regel, sprache)}>
                 <span className="font-semibold" style={{ color: k.farbe }}>{t(k.faehigkeit, sprache)}</span>{gross ? `: ${t(k.regel, sprache)}` : ` · ${t(k.regel, sprache)}`}
               </div>
             </>

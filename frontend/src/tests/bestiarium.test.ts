@@ -292,11 +292,12 @@ describe("3D-Ansicht und Klang", () => {
   });
 
   it("die Musik folgt dem Ort", () => {
-    expect(stueckFuer("city")).toBe("aldermark");
-    expect(stueckFuer("city-bibliothek0")).toBe("aldermark");
-    expect(stueckFuer("forest")).toBe("wiesen");
-    expect(stueckFuer("graveyard")).toBe("nachtwege");
-    expect(stueckFuer("graveyard-gruft0")).toBe("nachtwege");
+    expect(stueckFuer("city")).toBe("aldermark_tag");
+    expect(stueckFuer("city-bibliothek0", true)).toBe("aldermark_nacht");
+    expect(stueckFuer("forest")).toBe("forest_tag");
+    expect(stueckFuer("graveyard", true)).toBe("graveyard_nacht");
+    expect(stueckFuer("graveyard-gruft0", false)).toBe("graveyard_tag");
+    expect(stueckFuer("caves")).toBe("verlies");
   });
 });
 
@@ -353,5 +354,26 @@ describe("Aus der Tür treten: nie auf die Tür", () => {
       }
     }
     expect(geprueft).toBeGreaterThan(30);
+  });
+});
+
+describe("Türen liegen dort, wo das Haus seine Tür zeigt", () => {
+  it("die Tür steht auf dem Feld unter der gemalten Haustür (nicht daneben, nicht im Wasser oder Wald)", () => {
+    const TUER_BEI: Record<string, [number, number]> = { haus: [2, 4], hof: [2, 4], bibliothek: [1, 3], muehle: [1, 4], turm: [1, 4], gruft: [0, 2], berghuette: [1, 2] };
+    let n = 0;
+    for (const [ort, k] of Object.entries(ORTE)) {
+      if (k.innen) continue;
+      for (const o of k.objekte as { art: string; x: number; y: number }[]) {
+        const tb = TUER_BEI[o.art];
+        if (!tb) continue;
+        const soll: [number, number] = [o.x + tb[0], o.y + tb[1]];
+        const tuer = (k.tueren ?? []).find(t => Math.abs(t.p[0] - soll[0]) <= 3 && Math.abs(t.p[1] - soll[1]) <= 3);
+        if (!tuer) continue;
+        expect(tuer.p, `${ort}: ${o.art} bei ${o.x},${o.y}`).toEqual(soll);
+        expect(begehbar(k, soll), `${ort}: Tür ${soll} begehbar`).toBe(true);
+        n++;
+      }
+    }
+    expect(n).toBeGreaterThan(8);
   });
 });

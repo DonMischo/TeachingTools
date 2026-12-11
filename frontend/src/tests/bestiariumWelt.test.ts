@@ -434,10 +434,12 @@ describe("Faires Duell: Aufstellung wählen, dann Stärke vergleichen", () => {
   });
   it("Trainer: Lehrlinge spielen mit schwächeren Karten als Meister; die Hauptstadt nimmt Karten aus dem Dorf und seinen Nachbarn", () => {
     const sterne = (ids: string[]) => ids.reduce((x, id) => x + karteMit(id)!.sterne, 0) / ids.length;
-    const lehrling = gegnerDeck("village", null, false, 1, "phy", 12), meister = gegnerDeck("village", null, false, 3, "phy", 12, undefined, 3);
+    const lehrling = gegnerDeck("village", null, false, 1, "phy", 12);
     expect(lehrling.length).toBe(12);
     expect(sterne(lehrling)).toBeLessThanOrEqual(1.5);
-    expect(sterne(meister)).toBeGreaterThan(sterne(lehrling));
+    // über alle Schwerpunkte gemittelt (ein einzelnes Deck hängt von der zufälligen Auswahl ab): Meister spielen stärkere Karten
+    const mittel = (r: number, e?: number) => (["phy", "mag", "int", "elu", "soc"] as const).reduce((x, w) => x + sterne(gegnerDeck("village", null, false, r, w, 12, undefined, e)), 0) / 5;
+    expect(mittel(3, 3)).toBeGreaterThan(mittel(1));
     const stadt = gegnerDeck("city", null, false, 1, "elu", 12);
     expect(stadt.every(id => ["village", "forest", "castle", "graveyard", "waters"].includes(karteMit(id)!.region))).toBe(true);
   });

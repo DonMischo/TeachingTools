@@ -36,7 +36,7 @@ export function Zeile({ id, sprache, rechts, anzahl }: { id: string; sprache: Sp
   if (!d) return null;
   const s = SELTENHEIT[d.seltenheit];
   return (
-    <li className="flex items-center gap-2 rounded-lg border border-line p-1.5">
+    <li data-ding={id} className="flex items-center gap-2 rounded-lg border border-line p-1.5 transition-colors data-[spiegel]:border-accent data-[spiegel]:bg-surface-hover">
       <DingBild id={id} groesse={36} anzahl={anzahl} />
       <div className="min-w-0 flex-1 text-sm leading-tight">
         <div className="font-semibold truncate" style={{ color: s.farbe }}>{t(d.name, sprache)}</div>
@@ -185,13 +185,27 @@ export function Haendler({ name, laden, stand, sprache, setStand, onSchliessen }
   const de = sprache === "de";
   const taler = stand.taler ?? 0;
   const eigen = stapel(stand.tasche);
+  // Zeigt man auf einen Gegenstand, springt die andere Liste zum selben Gegenstand (falls vorhanden) und hebt ihn hervor
+  const spiegeln = (e: React.MouseEvent<HTMLDivElement>) => {
+    const wurzel = e.currentTarget;
+    wurzel.querySelectorAll("[data-spiegel]").forEach(x => x.removeAttribute("data-spiegel"));
+    const zeile = (e.target as HTMLElement).closest?.("li[data-ding]") as HTMLElement | null;
+    if (!zeile || e.type === "mouseleave") return;
+    const liste = zeile.parentElement;
+    const andere = [...wurzel.querySelectorAll("ul")].find(u => u !== liste);
+    const treffer = andere?.querySelector(`li[data-ding="${zeile.dataset.ding}"]`) as HTMLElement | null;
+    if (!andere || !treffer) return;
+    treffer.setAttribute("data-spiegel", "");
+    // nur die Liste scrollen, nicht die Seite: Treffer in die Mitte
+    andere.scrollTo({ top: treffer.offsetTop - andere.offsetTop - (andere.clientHeight - treffer.offsetHeight) / 2, behavior: "smooth" });
+  };
   return (
     <Fenster titel={name} onSchliessen={onSchliessen}>
       <div className="flex items-center gap-2">
         <h2 className="flex-1 font-bold">🛒 {name}</h2>
         <span className="rounded-xl border border-line px-2 py-0.5 text-sm font-semibold">🪙 {taler}</span>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2" onMouseOver={spiegeln} onMouseLeave={spiegeln}>
         <section className="flex flex-col gap-1.5">
           <h3 className="text-sm font-bold">{de ? "Kaufen" : "Buy"}</h3>
           <ul className="flex max-h-[46vh] flex-col gap-1.5 overflow-y-auto pr-1">

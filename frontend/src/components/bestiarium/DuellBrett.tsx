@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState, type FocusEvent, type MouseEvent } from "
 import { KLASSEN, WERTE, karteMit, t, type Karte, type Sprache, type Wert } from "@/lib/bestiarium/daten";
 import { ausruestungAn, besterWert, computerZug, heimVon, kniffeNach, kniffZielFrei, proOrtVon, legen, neuesDuell, ORTE, passen, regelText, rundenStand, summe, wertAn, wuerfleRegeln, type Duell, type OrtArt, type SeiteNr, type Stufe } from "@/lib/bestiarium/duell";
 import { gegnerStufe } from "@/lib/bestiarium/deck";
+import { spieleAutomatisch, type AutoErgebnis } from "@/lib/bestiarium/autoduell";
 import { computerWahl, orteAus, wahlAnteile, ALLE, type WahlAnteil, type WahlBonus } from "@/lib/bestiarium/ortwahl";
 import { stufeFuerKarten, stufeNr, type StufeNr } from "@/lib/bestiarium/stufen";
 import { fokusText } from "@/lib/bestiarium/gegner";
@@ -182,8 +183,8 @@ function HandKarte({ id, d, sprache, gewaehlt, onClick, aus, tipp }: { id: strin
  * Vor dem Duell: Orte wählen. Wie viele, bestimmt der Vergleich der Decks (ortwahl.ts): derselbe, den »Gegnerdeck: ebenbürtig …«
  * zeigt. Beide Seiten zusammen wählen drei Orte; bei ebenbürtigen Decks wirft eine Münze, wer zwei bekommt.
  */
-function OrtWahl({ anteil, deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe, sprache, rang, fokus, proOrt, studiert, studiertGegner, prozent, onFertig }: {
-  gegnerKarte?: Karte; anteil: WahlAnteil; deck: string[]; gegnerDeck: string[]; gegnerName: string; legende?: string; stufe: Stufe; sprache: Sprache; rang?: number; fokus?: Wert; proOrt: number; studiert?: readonly string[]; studiertGegner?: readonly string[]; prozent?: number; onFertig(w: OrtArt[]): void;
+function OrtWahl({ anteil, deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe, sprache, rang, fokus, proOrt, studiert, studiertGegner, prozent, onFertig, onAuto }: {
+  gegnerKarte?: Karte; anteil: WahlAnteil; deck: string[]; gegnerDeck: string[]; gegnerName: string; legende?: string; stufe: Stufe; sprache: Sprache; rang?: number; fokus?: Wert; proOrt: number; studiert?: readonly string[]; studiertGegner?: readonly string[]; prozent?: number; onFertig(w: OrtArt[]): void; /** nur gegen schwächere Gegner: eine KI spielt das ganze Duell für dich */ onAuto?(): void;
 }) {
   const de = sprache === "de";
   const [pick, setPick] = useState<OrtArt[]>([]);
@@ -237,6 +238,11 @@ function OrtWahl({ anteil, deck, gegnerDeck, gegnerName, gegnerKarte, legende, s
         })}
       </div>
       <div className="flex flex-wrap gap-2 justify-end">
+        {onAuto && (
+          <button className="btn-secondary mr-auto" onClick={onAuto}
+            title={de ? "Gegen schwächere Gegner: Eine KI wählt die Orte und spielt das Duell für dich. Du bekommst nur das Ergebnis." : "Against weaker opponents: an AI picks places and plays the duel for you. You only get the result."}>
+            🤖 {de ? "Automatisch spielen" : "Auto-play"}</button>
+        )}
         <button className="btn-primary" onClick={() => onFertig(pick)}>
           {anteil.ich > 0 && pick.length < anteil.ich ? `🎲 ${de ? "Rest dem Zufall überlassen und los" : "Leave the rest to chance and start"}` : `⚔️ ${de ? "Los geht's" : "Start"}`}
         </button>
@@ -250,14 +256,17 @@ function OrtWahl({ anteil, deck, gegnerDeck, gegnerName, gegnerKarte, legende, s
  * Die Regeln eines Duells hängen an den Stufen, nicht an der Deckgröße: Es gilt für beide die kleinere Stufe (Plätze je Ort,
  * Handgröße). Fehlt eine Stufe, wird sie aus der Kartenzahl geschätzt.
  */
-export function duellRegeln(deck: string[], gegnerDeck: string[], meineStufe?: number, gegnerRang?: number): { proOrt: number; hand: number } {
+export function duellRegeln(deck: string[], gegnerDeck: string[], meineStufe?: number, gegnerRang?: number, hoeher = false): { proOrt: number; hand: number } {
   const s0 = meineStufe ? stufeNr(meineStufe) : stufeFuerKarten(deck.length), s1 = gegnerRang ? stufeNr(gegnerRang) : meineStufe ? stufeNr(meineStufe) : stufeFuerKarten(gegnerDeck.length);
+  // Tritt ein Mensch eine Stufe über dir an, gelten die Regeln seiner Stufe (du kämpfst wie auf der nächsten Stufe)
+  if (hoeher && s1.nr > s0.nr) return { proOrt: s1.proOrt, hand: s1.hand };
   return { proOrt: Math.min(s0.proOrt, s1.proOrt), hand: Math.min(s0.hand, s1.hand) };
 }
 
 export default function DuellBrett(p: Parameters<typeof Brett>[0] & { wahlBonus?: WahlBonus }) {
+  const hoeher = !!p.hoeher;
   // Der Münzwurf geschieht einmal, beim Öffnen: derselbe Anteil bleibt bei jedem neuen Zeichnen
-  const [anteil] = useState(() => wahlAnteile(p.deck, p.gegnerDeck, { ...p.wahlBonus, studiert: p.studiert, studiertGegner: p.gegnerStudiert }, p.legende));
+  const [anteil] = useState(() => wahlAnteile(p.deck, p.gegnerDeck, { ...p.wahlBonus, gegnerMind: hoeher ? 1 : 0, studiert: p.studiert, studiertGegner: p.gegnerStudiert }, p.legende));
   const [orte, setOrte] = useState<{ orte: [OrtArt, OrtArt, OrtArt]; heim: [OrtArt | undefined, OrtArt | undefined] } | null>(null);
   // Nichts zu wählen: Der Gegner wählt (einmal, beim Öffnen), ein Hinweis über dem Brett sagt es
   const [auto] = useState<{ orte: [OrtArt, OrtArt, OrtArt]; heim: [OrtArt | undefined, OrtArt | undefined] } | null>(() => {
@@ -265,6 +274,17 @@ export default function DuellBrett(p: Parameters<typeof Brett>[0] & { wahlBonus?
     const cw = computerWahl(p.gegnerDeck, anteil.gegner, p.fokus);
     return { orte: orteAus([], cw, Math.random, 1), heim: [undefined, cw[0]] };
   });
+  // Autospiel: nur gegen schwächere Gegner; die KI wählt die Orte und spielt das ganze Duell
+  const [autoErg, setAutoErg] = useState<AutoErgebnis | null>(null);
+  const autoStart = () => {
+    const w = computerWahl(p.deck, anteil.ich);
+    const cw = computerWahl(p.gegnerDeck, anteil.gegner, p.fokus);
+    const o = { orte: orteAus(w, cw, Math.random, anteil.vor), heim: [w[0], cw[0]] as [OrtArt | undefined, OrtArt | undefined] };
+    const { proOrt: pr, hand } = duellRegeln(p.deck, p.gegnerDeck, p.meineStufe, p.gegnerRang, hoeher);
+    const neu = neuesDuell(p.deck, p.gegnerDeck, Math.random, { legende: p.legende, bonus: p.bonus, studiert: p.studiert, studiertGegner: p.gegnerStudiert, orte: o.orte, heimOrte: o.heim, proOrt: [pr, pr], handZiel: [hand, hand] });
+    setAutoErg(spieleAutomatisch({ ...neu, regeln: wuerfleRegeln(neu.orte) }, p.stufe ?? "mittel"));
+  };
+  if (autoErg) return <AutoAnsicht erg={autoErg} gegnerName={p.gegnerName} sprache={p.sprache} onEnde={p.onEnde} />;
   if (!orte && auto) {
     const o = auto;
     return (
@@ -278,7 +298,8 @@ export default function DuellBrett(p: Parameters<typeof Brett>[0] & { wahlBonus?
   }
   if (!orte) {
     return <OrtWahl anteil={anteil} deck={p.deck} gegnerDeck={p.gegnerDeck} gegnerName={p.gegnerName} gegnerKarte={p.gegnerKarte} legende={p.legende} stufe={p.stufe ?? "mittel"} sprache={p.sprache} rang={p.gegnerRang} fokus={p.fokus}
-      proOrt={duellRegeln(p.deck, p.gegnerDeck, p.meineStufe, p.gegnerRang).proOrt} studiert={p.studiert} studiertGegner={p.gegnerStudiert} prozent={p.wahlBonus?.prozent}
+      proOrt={duellRegeln(p.deck, p.gegnerDeck, p.meineStufe, p.gegnerRang, hoeher).proOrt} studiert={p.studiert} studiertGegner={p.gegnerStudiert} prozent={p.wahlBonus?.prozent}
+      onAuto={anteil.stufe <= 2 ? autoStart : undefined}
       onFertig={w => {
         const cw = computerWahl(p.gegnerDeck, anteil.gegner, p.fokus);
         // Heimatort jeder Seite: der erste gewählte Ort (Wildnis +2); wer nichts gewählt hat, behält den gelosten
@@ -288,7 +309,8 @@ export default function DuellBrett(p: Parameters<typeof Brett>[0] & { wahlBonus?
   return <Brett {...p} orte={orte.orte} heimOrte={orte.heim} />;
 }
 
-function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mittel", sprache, bonus, studiert, gegnerStudiert, orte, heimOrte, gegnerRang, meineStufe, fokus, onEnde }: {
+function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mittel", sprache, bonus, studiert, gegnerStudiert, orte, heimOrte, gegnerRang, meineStufe, hoeher, fokus, onEnde }: {
+  /** ein Mensch eine Stufe über dir: Regeln seiner Stufe */ hoeher?: boolean;
   deck: string[]; gegnerDeck: string[]; gegnerName: string; legende?: string; stufe?: Stufe; sprache: Sprache;
   /** Stufe der Spielerin (1 Lehrling … 5 Erzmeister): Sie legt mit der des Gegners die Regeln fest */
   meineStufe?: StufeNr;
@@ -311,7 +333,7 @@ function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mi
   const [d, setD] = useState<Duell>(() => {
     // Größere Decks dürfen mehr Karten an einen Ort legen und halten mehr Karten auf der Hand
     // Gleiche Regeln für beide Seiten: Es gilt die kleinere Stufe (Plätze je Ort, Handgröße). Die Stufe zeigt sich in der Reserve.
-    const { proOrt: pr, hand } = duellRegeln(deck, gegnerDeck, meineStufe, gegnerRang);
+    const { proOrt: pr, hand } = duellRegeln(deck, gegnerDeck, meineStufe, gegnerRang, hoeher);
     const neu = neuesDuell(deck, gegnerDeck, Math.random, { legende, bonus, studiert, studiertGegner: gegnerStudiert, orte, heimOrte, proOrt: [pr, pr], handZiel: [hand, hand] });
     return { ...neu, regeln: wuerfleRegeln(neu.orte) };
   });
@@ -503,6 +525,28 @@ function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mi
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+/** Ergebnis des Autospiels: nur die Zusammenfassung, dazu der Weg in die Auswertung (Karten, Taler) wie nach einem echten Duell */
+function AutoAnsicht({ erg, gegnerName, sprache, onEnde }: { erg: AutoErgebnis; gegnerName: string; sprache: Sprache; onEnde(e: "sieg0" | "sieg1" | "remis"): void }) {
+  const de = sprache === "de";
+  const [p0, p1] = [erg.duell.seiten[0].punkte, erg.duell.seiten[1].punkte];
+  const titel = erg.ende === "sieg0" ? (de ? `🏆 Gewonnen gegen ${gegnerName}!` : `🏆 Beat ${gegnerName}!`) : erg.ende === "sieg1" ? (de ? `💥 ${gegnerName} war doch zu stark` : `💥 ${gegnerName} was too strong after all`) : (de ? "🤝 Unentschieden" : "🤝 A draw");
+  return (
+    <div className="card p-4 flex flex-col gap-3 max-w-2xl mx-auto" role="status">
+      <h2 className="text-lg font-bold">{titel}</h2>
+      <p className="text-sm text-muted">{de ? "Eine KI hat das Duell für dich gespielt (Orte gewählt, Karten gelegt)." : "An AI played the duel for you (chose places, played cards)."}</p>
+      <div className="flex flex-wrap items-center gap-3 text-sm">
+        <span className="rounded-full border border-line px-3 py-1 font-semibold">{de ? "Runden" : "Rounds"} {p0} : {p1}</span>
+        {erg.runden.map((r, i) => <span key={i} className={`rounded-full px-2 py-0.5 text-xs font-semibold ${r === 0 ? "bg-ok/15 text-ok" : r === 1 ? "bg-bad/15 text-bad" : "bg-surface-hover text-muted"}`}>{de ? `Runde ${i + 1}: ` : `Round ${i + 1}: `}{r === 0 ? (de ? "gewonnen" : "won") : r === 1 ? (de ? "verloren" : "lost") : (de ? "unentschieden" : "drawn")}</span>)}
+        <span className="text-xs text-muted">{erg.zuege} {de ? "Züge" : "moves"}</span>
+      </div>
+      <ul className="grid gap-1 text-sm sm:grid-cols-3">
+        {erg.duell.orte.map((o, i) => <li key={i} className="rounded-lg border border-line px-2 py-1">{ORTE[o].icon} {t(ORTE[o].name, sprache)}</li>)}
+      </ul>
+      <div className="flex justify-end"><button className="btn-primary" autoFocus onClick={() => onEnde(erg.ende)}>{de ? "Weiter" : "Continue"}</button></div>
     </div>
   );
 }

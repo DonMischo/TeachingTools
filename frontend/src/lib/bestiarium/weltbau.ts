@@ -15,6 +15,7 @@
  *    Klopfen am uralten Baum. Höhleneingänge und Ruinenbögen führen in ein Verlies (verlies.ts).
  *  - Scheue Wesen fliehen an einen anderen Standort, wenn man auf sie zurennt (flucht).
  */
+import { zeitPasst } from "./zeit";
 import type { Karte, Klasse, Sprache } from "./daten";
 import { RITUAL_PAUSE_MS, SUCH_PAUSE_MS, type Stand } from "./stand";
 import { BIOTOP, erweitere, type BiotopArt, type Umland } from "./umland";
@@ -297,7 +298,8 @@ export function sichtbareWesen(welt: Welt, region: string, wesen: Karte[], s: St
   const gesammelt = (id: string) => s.karten[id] === "getroffen" || s.karten[id] === "studiert";
   const offen = (id: string) => {
     const k = nachId.get(id), st = s.karten[id];
-    return !!k && !gesperrt.has(id) && spielbar(k) && (!brauchtGeruecht(k) || !!st);
+    // Nachtwesen zeigen sich nur nachts, Tagwesen nur am Tag, alle anderen jederzeit (zeit.ts)
+    return !!k && !gesperrt.has(id) && spielbar(k) && zeitPasst(k, !!s.nacht) && (!brauchtGeruecht(k) || !!st);
   };
   const drinnen: Sichtbar[] = [], draussen: (Sichtbar & { rang: number; nr: number })[] = [];
   const rnd = zufallAus(`${welt.saat}:${region}:reihe`);

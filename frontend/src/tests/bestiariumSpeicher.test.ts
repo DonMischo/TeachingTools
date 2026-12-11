@@ -53,3 +53,19 @@ describe("Spielstand als JSON", () => {
   });
   it("Dateiname trägt das Datum", () => expect(dateiName(new Date("2026-12-11T10:00:00Z"))).toBe("bestiarium-spielstand-2026-12-11.json"));
 });
+
+describe("Karten, die es früher doppelt gab", () => {
+  it("Wechselbalg und Irrlicht gibt es nur noch einmal, alte Spielstände werden zusammengeführt", async () => {
+    const { KARTEN } = await import("@/lib/bestiarium/daten");
+    const { ersetzeAlteKarten, leererStand } = await import("@/lib/bestiarium/stand");
+    const namen = KARTEN.map(k => (k.name.de || k.name.en || "").toLowerCase());
+    expect(new Set(namen).size).toBe(namen.length);
+    const alt = { ...leererStand(), karten: { wechselbalg: "studiert", changeling: "getroffen", wisp: "getroffen" } as Record<string, "getroffen" | "studiert">, deck: ["wechselbalg", "changeling"], favoriten: ["wisp"], kopien: { wechselbalg: 1, changeling: 2 } };
+    const neu = ersetzeAlteKarten(alt);
+    expect(neu.karten).toEqual({ changeling: "studiert", "will-o-the-wisp": "getroffen" });
+    expect(neu.deck).toEqual(["changeling"]);
+    expect(neu.favoriten).toEqual(["will-o-the-wisp"]);
+    expect(neu.kopien).toEqual({ changeling: 3 });
+    expect(ersetzeAlteKarten(neu)).toBe(neu);
+  });
+});

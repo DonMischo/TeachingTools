@@ -16,12 +16,16 @@ const KACHELN = (ATLAS as unknown as { kacheln: Record<string, [number, number][
 const SPRITES = (ATLAS as unknown as { sprites: Record<string, Sprite[]> }).sprites ?? {};
 const P = 16;
 /** So breit (in Pixeln) läuft der Boden des Kerns an seinen Rändern in das Umland aus */
-const FEDER = 20;
+const FEDER = 40;
+/** So weit (in Pixeln) wird der Boden des Umlands an den Farbton des Kerns angeglichen, nach außen auslaufend */
+const TON_WEIT = 6 * P;
+/** So viele Feldreihen am Rand des Kerns dürfen Bäume des Umlands hineinwachsen (nur auf Waldfeldern) */
+const UEBERLAPP = 2;
 
 type RGB = [number, number, number];
 /** Klassen des Bodens */
 const GRAS = 0, WEG = 1, FELD = 2, WASSER = 3, FELS = 4, HOEHLE = 5, PFLASTER = 6;
-const NACHT: Record<string, RGB> = { graveyard: [0.66, 0.71, 0.85], caves: [0.86, 0.82, 0.94] };
+const NACHT: Record<string, RGB> = { graveyard: [0.66, 0.71, 0.85], caves: [0.86, 0.82, 0.94], mythic_forest: [0.42, 0.48, 0.94] };
 const DUNKEL_AB: Record<string, number> = { forest: 30, dark_forest: 0, graveyard: 0, moor: 26 };
 /** Baumarten je Region (hell, dunkel) wie in karte_malen.py */
 const ARTEN: Record<string, [Record<string, number>, Record<string, number>]> = {
@@ -152,28 +156,17 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
     const glatt = t * t * (3 - 2 * t);
     return Math.max(0, Math.min(1, glatt + (rausch(fx * P, fy * P, 56, S + 150) - 0.5) * 0.5 * Math.sin(glatt * Math.PI)));
   };
-  // Dichter Wald (Feld mit Wald unten, links und rechts): dunkler Boden, damit keine helle Wiese zwischen den Stämmen leuchtet
-  const dichteFeld = new Float32Array(k.breite * k.hoehe);
-  for (let fy = 0; fy < k.hoehe; fy++) for (let fx = 0; fx < k.breite; fx++) {
-    const z = k.raster[fy][fx];
-    if ((z === "T" || z === "D") && "TD".includes(k.raster[fy + 1]?.[fx] ?? "T") && "TD".includes(k.raster[fy]?.[fx + 1] ?? "T") && "TD".includes(k.raster[fy]?.[fx - 1] ?? "T")) dichteFeld[fy * k.breite + fx] = 1;
-  }
-  const dichteBei = (px: number, py: number): number => {
-    const gx = px / P - 0.5, gy = py / P - 0.5, x0 = Math.floor(gx), y0 = Math.floor(gy), tx = gx - x0, ty = gy - y0;
-    const f = (a: number, b: number) => (a < 0 || b < 0 || a >= k.breite || b >= k.hoehe ? 1 : dichteFeld[b * k.breite + a]);
-    return (f(x0, y0) * (1 - tx) + f(x0 + 1, y0) * tx) * (1 - ty) + (f(x0, y0 + 1) * (1 - tx) + f(x0 + 1, y0 + 1) * tx) * ty;
-  };
   const bild = u.createImageData(B, H);
   const D = bild.data;
   const kernX0 = kx * P, kernY0 = ky * P, kernX1 = (kx + kb) * P, kernY1 = (ky + kh) * P;
   for (let y = 0; y < H; y++) for (let x = 0; x < B; x++) {
     const i = (y * B + x) * 4;
     D[i + 3] = 255;
-    if (x >= kernX0 + FEDER + 8 && x < kernX1 - FEDER - 8 && y >= kernY0 + FEDER + 8 && y < kernY1 - FEDER - 8) continue;   // unter dem Kernbild
+    if (x >= kernX0 + FEDER + 16 && x < kernX1 - FEDER - 16 && y >= kernY0 + FEDER + 16 && y < kernY1 - FEDER - 16) continue;   // unter dem Kernbild
     const c = C[y * B + x];
     const zx = x >> 4, zy = y >> 4;
-    const da = dunkelAnteil(x / P, y / P);
-    const dunkel = da > 0.5;
+    // Hell oder dunkel entscheidet die ganze Kachel (Übergangskacheln: gemischte Kacheln statt eines Farbverlaufs über den Boden)
+    const dunkel = dunkelAnteil(zx + 0.5, zy + 0.5) > 0.5;
     let name = NAME[c];
     if (c === GRAS) name = erde ? "erde" : dunkel && KACHELN.dunkelgras?.length ? "dunkelgras" : "gras";
     const liste = KACHELN[name];
@@ -207,30 +200,89 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
     } else if (c === FELS) {
       if (nahe(C, B, H, x, y, 2, q => q === HOEHLE) <= 2) setze([26, 18, 30]);
     }
-    // dichter Wald: dunkler Boden, damit keine helle Wiese zwischen den Stämmen leuchtet
-    // (weich: Die Dichte je Feld wird zwischen den Feldmitten gemischt, es entsteht kein Rechteck mit scharfer Kante)
-    if (c === GRAS) {
-      const d = dichteBei(x, y);
-      if (d > 0.01) { r *= 1 - 0.38 * d; g *= 1 - 0.2 * d; b *= 1 - 0.34 * d; }
-    }
-    if (da > 0 && c !== WASSER) { const f = 1 - 0.2 * da; r *= f; g *= f; b *= f; }
+    if (dunkel && c !== WASSER) { r *= 0.8; g *= 0.8; b *= 0.8; }
     if (nacht) { r *= nacht[0]; g *= nacht[1]; b *= nacht[2]; }
     D[i] = r; D[i + 1] = g; D[i + 2] = b;
+  }
+  // Der Kern in Umlandgröße (16 Pixel je Feld), als Pixel: für den Farbabgleich und die ausgefranste Maske
+  const [kernKlein, kk] = leinwand(kb * P, kh * P);
+  kk.drawImage(kern, 0, 0, kb * P, kh * P);
+  const kd = kk.getImageData(0, 0, kernKlein.width, kernKlein.height);
+  // Abstand eines Pixels zum Kern (0 innen)
+  const abstand = (x: number, y: number) => Math.hypot(Math.max(kernX0 - x, 0, x - kernX1 + 1), Math.max(kernY0 - y, 0, y - kernY1 + 1));
+  // Farbabgleich entlang der Naht: Der Boden des Umlands nahe am Kern wird an die mittlere Farbe des Kernrands angeglichen. Der Faktor wird
+  // je Abschnitt der Kante (32 Pixel) einzeln bestimmt und dazwischen weich gemischt, denn der Kern ist mal heller, mal dunkler (dichter
+  // Wald, Wiese, Weg); ein einziger Faktor für alle Seiten ließ an manchen Stellen Kachelflecken stehen. Je Kanal begrenzt auf 0,7 … 1,4.
+  {
+    const BL = 32, LAENGE = [kb * P, kb * P, kh * P, kh * P];
+    const ANZ = LAENGE.map(l => Math.ceil(l / BL));
+    const neuAcc = () => ANZ.map(n => Array.from({ length: n }, () => [0, 0, 0, 0]));
+    const ks = neuAcc(), us = neuAcc();
+    // Kante (0 oben, 1 unten, 2 links, 3 rechts) und Abschnitt eines Punktes in Umlandkoordinaten
+    const kante = (x: number, y: number): [number, number] => {
+      const aus = [kernY0 - y, y - kernY1 + 1, kernX0 - x, x - kernX1 + 1];
+      let s = 0;
+      for (let i = 1; i < 4; i++) if (aus[i] > aus[s]) s = i;
+      const pos = s < 2 ? x - kernX0 : y - kernY0;
+      return [s, Math.max(0, Math.min(LAENGE[s] - 1, pos))];
+    };
+    for (let y = 0; y < kernKlein.height; y += 2) for (let x = 0; x < kernKlein.width; x += 2) {
+      const d = Math.min(x, y, kernKlein.width - 1 - x, kernKlein.height - 1 - y);
+      const q = (y * kernKlein.width + x) * 4;
+      if (d < FEDER || d > FEDER + 2 * P || kd.data[q + 3] < 200) continue;
+      const [s, pos] = kante(kernX0 + x, kernY0 + y);
+      const z = ks[s][Math.floor(pos / BL)];
+      z[0] += kd.data[q]; z[1] += kd.data[q + 1]; z[2] += kd.data[q + 2]; z[3]++;
+    }
+    for (let y = Math.max(0, kernY0 - 2 * P); y < Math.min(H, kernY1 + 2 * P); y += 2) for (let x = Math.max(0, kernX0 - 2 * P); x < Math.min(B, kernX1 + 2 * P); x += 2) {
+      const a = abstand(x, y);
+      if (a <= 0 || a > 2 * P) continue;
+      const i = (y * B + x) * 4;
+      const [s, pos] = kante(x, y);
+      const z = us[s][Math.floor(pos / BL)];
+      z[0] += D[i]; z[1] += D[i + 1]; z[2] += D[i + 2]; z[3]++;
+    }
+    // Faktor je Abschnitt; leere Abschnitte nehmen den Mittelwert ihrer Kante, dann wird über drei Nachbarn geglättet
+    const gain = ks.map((reihe, s) => {
+      const roh = reihe.map((z, j) => (z[3] && us[s][j][3] ? [0, 1, 2].map(c => Math.max(0.7, Math.min(1.4, (z[c] / z[3]) / (us[s][j][c] / us[s][j][3] || 1)))) : null));
+      const da = roh.filter((r): r is number[] => !!r);
+      const mittel = [0, 1, 2].map(c => (da.length ? da.reduce((n, r) => n + r[c], 0) / da.length : 1));
+      const voll = roh.map(r => r ?? mittel);
+      return voll.map((_, j) => [0, 1, 2].map(c => (voll[Math.max(0, j - 1)][c] + voll[j][c] * 2 + voll[Math.min(voll.length - 1, j + 1)][c]) / 4));
+    });
+    const gain0 = (x: number, y: number): number[] => {
+      const [s, pos] = kante(x, y);
+      const g = gain[s], f = pos / BL - 0.5, i0 = Math.floor(f), tt = f - i0;
+      const A = g[Math.max(0, Math.min(g.length - 1, i0))], Z = g[Math.max(0, Math.min(g.length - 1, i0 + 1))];
+      return [0, 1, 2].map(c => A[c] * (1 - tt) + Z[c] * tt);
+    };
+    for (let y = Math.max(0, kernY0 - TON_WEIT); y < Math.min(H, kernY1 + TON_WEIT); y++) for (let x = Math.max(0, kernX0 - TON_WEIT); x < Math.min(B, kernX1 + TON_WEIT); x++) {
+      const a = abstand(x, y);
+      if (a >= TON_WEIT) continue;
+      const tn = 1 - a / TON_WEIT, w = tn * tn * (3 - 2 * tn);
+      const i = (y * B + x) * 4;
+      const g = gain0(x, y);
+      for (let c = 0; c < 3; c++) D[i + c] = Math.max(0, Math.min(255, D[i + c] * (1 + (g[c] - 1) * w)));
+    }
   }
   u.putImageData(bild, 0, 0);
   // der fertige Kern (32 Pixel je Feld) in halber Größe darüber
   // Der Boden des Kerns läuft an seinen Rändern weich in den Boden des Umlands aus (statt an einer geraden Kante zu enden): Wiesen- und
   // Waldtöne gehen ineinander über, kein Rechteck mehr unter den Bäumen. Bäume, Häuser und die obere Schicht bleiben unverändert.
   {
+    // Übergangskacheln statt Verwischen: In der Randzone entscheidet jede ganze Kachel (16 × 16), ob sie vom Kern oder vom Umland
+    // stammt. Je näher am Rand, desto öfter das Umland. So gehen beide Böden mit echten Kachelkanten ineinander über, ohne Schleier.
     const [weich, wx] = leinwand(kb * P, kh * P);
-    wx.drawImage(kern, 0, 0, kb * P, kh * P);
-    wx.globalCompositeOperation = "destination-in";
-    const rampe = (x0: number, y0: number, x1: number, y1: number) => {
-      const g = wx.createLinearGradient(x0, y0, x1, y1);
-      g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,1)");
-      wx.fillStyle = g; wx.fillRect(0, 0, weich.width, weich.height);
-    };
-    rampe(0, 0, FEDER, 0); rampe(weich.width, 0, weich.width - FEDER, 0); rampe(0, 0, 0, FEDER); rampe(0, weich.height, 0, weich.height - FEDER);
+    const wd = new ImageData(new Uint8ClampedArray(kd.data), kd.width, kd.height);
+    for (let y = 0; y < wd.height; y++) for (let x = 0; x < wd.width; x++) {
+      const zx = x >> 4, zy = y >> 4, mx = zx * P + P / 2, my = zy * P + P / 2;
+      const d = Math.min(mx, my, wd.width - mx, wd.height - my);
+      const q = (y * wd.width + x) * 4 + 3;
+      if (d >= FEDER + P / 2) continue;
+      const t = Math.max(0, (d - P / 2) / FEDER);   // äußerste Kachelreihe: immer Umland
+      wd.data[q] = streu(zx + (kx), zy + (ky), S + 171) < t ? wd.data[q] : 0;
+    }
+    wx.putImageData(wd, 0, 0);
     u.drawImage(weich, kernX0, kernY0);
   }
   o.drawImage(kernOben, kernX0, kernY0, kb * P, kh * P);
@@ -266,13 +318,15 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
     }
     const quelleHell = quelle;
     const imKern = (x: number, y: number) => x >= kx && y >= ky && x < kx + kb && y < ky + kh;
+    /** Baum im Randstreifen des Kerns: ganz in die obere Schicht, damit er über den Kronen des Kerns liegt (ungerade Unterkante statt Linie) */
+    let ganzOben = false;
     const stempel = (name: string, cx: number, fy: number, hoch: number, wahl: number, dkl = false) => {
       const quelle = dkl ? quelleDunkel : quelleHell;
       const liste = SPRITES[name];
       if (!liste?.length) return;
       const sp = liste[Math.floor(wahl * liste.length) % liste.length];
       const x0 = Math.round(cx - sp.fx), y0 = Math.round(fy - sp.fy);
-      const schnitt = Math.max(0, Math.min(sp.h, Math.round(fy - hoch * P) - y0));   // so viele Zeilen ragen über das Standfeld hinaus
+      const schnitt = ganzOben ? sp.h : Math.max(0, Math.min(sp.h, Math.round(fy - hoch * P) - y0));   // so viele Zeilen ragen über das Standfeld hinaus
       u.fillStyle = "rgba(8,30,20,.3)";
       u.beginPath(); u.ellipse(cx, fy - 1, sp.w * 0.36, Math.max(2, sp.w * 0.12), 0, 0, 6.3); u.fill();
       if (sp.h > schnitt) u.drawImage(quelle, sp.x, sp.y + schnitt, sp.w, sp.h - schnitt, x0, y0 + schnitt, sp.w, sp.h - schnitt);
@@ -281,7 +335,13 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
     const istWald = (x: number, y: number) => "TD".includes(k.raster[y]?.[x] ?? "T");
     for (let y = 0; y < k.hoehe; y++) {
       for (let x = 0; x < k.breite; x++) {
-        if (imKern(x, y)) continue;
+        if (imKern(x, y)) {
+          // Überlappung: In den äußeren Reihen des Kerns wachsen auf Waldfeldern auch Bäume des Umlands, außen dichter, innen seltener.
+          // Ihre Kronen liegen über denen des Kerns und verdecken die gerade Kante. Wege, Häuser und Wasser bleiben frei.
+          const tiefe = Math.min(x - kx, kx + kb - 1 - x, y - ky, ky + kh - 1 - y);
+          if (tiefe >= UEBERLAPP || !"TD".includes(k.raster[y][x]) || streu(x, y, S + 171) > (tiefe === 0 ? 0.7 : 0.35)) continue;
+        }
+        ganzOben = imKern(x, y);
         const z = k.raster[y][x];
         const cx = x * P + 8 + Math.round((streu(x, y, S + 130) - 0.5) * 7), fy = (y + 1) * P + Math.round((streu(x, y, S + 131) - 0.5) * 3);
         // dunkel oder hell: nach Wahrscheinlichkeit, die zum Dunkelanteil passt (weicher Übergang statt einer Kante)
@@ -297,6 +357,7 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
         } else if (z === "O") stempel("fels", x * P + 8, y * P + 16, 1, streu(x, y, S + 134));
         else if (z === "." && streu(x, y, S + 135) < 0.05) stempel(dunkel ? "farn" : streu(x, y, S + 136) < 0.3 ? "pilz" : "farn", cx, fy, 1, streu(x, y, S + 137), dunkel);
       }
+      ganzOben = false;
       // Verstecke und andere Objekte, deren Grundriss in dieser Zeile endet
       for (const ob of k.objekte) {
         const bio = BIOTOP[ob.art as BiotopArt];
@@ -384,7 +445,7 @@ export function maleBoden3D(k: RegionKarte, region: string, saat: string): { bod
 // 1. Im Speicher: Wer ein Gebiet noch einmal betritt (Tür, Reise, Neuzeichnen), bekommt sofort dieselben Leinwände.
 // 2. Im Browser (IndexedDB): Auch nach dem Neuladen wird das Gebiet nur noch entpackt statt neu gemalt. Die Version im Schlüssel
 //    sorgt dafür, dass ein geänderter Maler keine alten Bilder liefert; sie ist bei jeder Änderung an maleKacheln() zu erhöhen.
-const MAL_VERSION = 4;
+const MAL_VERSION = 11;
 const IM_SPEICHER = new Map<string, Promise<{ unten: HTMLCanvasElement; oben: HTMLCanvasElement }>>();
 const SPEICHER_MAX = 4;
 const DB = "bestiarium-kacheln";

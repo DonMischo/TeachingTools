@@ -29,6 +29,10 @@ const ZEICHEN: Record<MarkeArt, { icon: string; name: { de: string; en: string }
   wesen: { icon: "❔", name: { de: "Wesen", en: "Creature" } },
   stein: { icon: "🔷", name: { de: "Teleportstein", en: "Teleport stone" } },
   kaempfer: { icon: "⚔️", name: { de: "Fordert zum Duell", en: "Wants a duel" } },
+  koeder: { icon: "🪤", name: { de: "Lockplatz", en: "Lure spot" } },
+  nachtgast: { icon: "🗿", name: { de: "Nachtgast", en: "Night guest" } },
+  portal: { icon: "🌀", name: { de: "Portal ins Verlies", en: "Dungeon portal" } },
+  ausgang: { icon: "🚪", name: { de: "Übergang ins Nachbargebiet", en: "Area exit" } },
 };
 const GRUND: Record<string, string> = { caves: "#2a2230", graveyard: "#4a4a54", mountains: "#7b7d86", moor: "#4f5c3c", dark_forest: "#2f4a35", [STADT]: "#6a8f58" };
 
@@ -50,7 +54,8 @@ function ladeBild(src: string): Promise<HTMLImageElement | null> {
   return new Promise(ok => { const b = new Image(); b.onload = () => ok(b); b.onerror = () => ok(null); b.src = src; });
 }
 
-function Kachel({ ort, welt, stand, sprache, hier, gross }: { ort: string; welt: Welt; stand: Stand; sprache: Sprache; hier: { ort: string; pos: Punkt | null }; gross?: boolean }) {
+function Kachel({ ort, welt, stand, sprache, hier, gross, onGehe }: { ort: string; welt: Welt; stand: Stand; sprache: Sprache; hier: { ort: string; pos: Punkt | null }; gross?: boolean;
+  /** Klick auf eine Markierung: dorthin gehen (nur in der großen Ansicht) */ onGehe?(ort: string, p: Punkt): void }) {
   const PX_ = gross ? PX_GROSS : PX;
   const k = welt.orte[ort];
   const leinwand = useRef<HTMLCanvasElement>(null);
@@ -109,9 +114,11 @@ function Kachel({ ort, welt, stand, sprache, hier, gross }: { ort: string; welt:
               <canvas ref={leinwand} width={k.breite * PX_} height={k.hoehe * PX_} className="absolute inset-0 w-full h-full" style={{ imageRendering: "auto" }} />
             </div>
             {marken.map((m, i) => (
-              <span key={`${m.art}${m.id ?? i}`} className="absolute -translate-x-1/2 -translate-y-1/2 grid place-items-center rounded-full bg-white/90 shadow text-[11px] leading-none cursor-help"
+              <span key={`${m.art}${m.id ?? i}`} className={`absolute -translate-x-1/2 -translate-y-1/2 grid place-items-center rounded-full bg-white/90 shadow text-[11px] leading-none ${gross && onGehe ? "cursor-pointer hover:ring-2 hover:ring-accent" : "cursor-help"}`}
                 style={{ left: `${((m.p[0] + 0.5) / k.breite) * 100}%`, top: `${((m.p[1] + 0.5) / k.hoehe) * 100}%`, width: gross ? 30 : 20, height: gross ? 30 : 20, fontSize: gross ? 17 : 11, zIndex: tipp === m ? 5 : 1 }}
-                tabIndex={0} role="img" aria-label={t(m.text, sprache)}
+                tabIndex={0} role={gross && onGehe ? "button" : "img"} aria-label={gross && onGehe ? `${t(m.text, sprache)}: ${de ? "dorthin gehen" : "walk there"}` : t(m.text, sprache)}
+                onClick={gross && onGehe ? e => { e.stopPropagation(); onGehe(ort, m.p); } : undefined}
+                onKeyDown={gross && onGehe ? e => { if (e.key === " ") { e.preventDefault(); e.stopPropagation(); onGehe(ort, m.p); } } : undefined}
                 onMouseEnter={() => setTipp(m)} onMouseLeave={() => setTipp(x => (x === m ? null : x))} onFocus={() => setTipp(m)} onBlur={() => setTipp(x => (x === m ? null : x))}>
                 {m.icon ?? ZEICHEN[m.art].icon}
               </span>
@@ -127,6 +134,7 @@ function Kachel({ ort, welt, stand, sprache, hier, gross }: { ort: string; welt:
                   <div className="flex items-center gap-1 font-bold"><span aria-hidden>{tipp.icon ?? ZEICHEN[tipp.art].icon}</span>{t(zeilen[0], sprache)}</div>
                   <div className="font-semibold">{t(tipp.text, sprache)}</div>
                   {zeilen.slice(1).map((z, i) => <div key={i} className="text-muted">{t(z, sprache)}</div>)}
+                  {gross && onGehe && <div className="mt-0.5 font-semibold text-accent">👣 {de ? "Klick: dorthin gehen" : "Click: walk there"}</div>}
                 </div>
               );
             })()}
@@ -148,7 +156,7 @@ function Kachel({ ort, welt, stand, sprache, hier, gross }: { ort: string; welt:
 }
 
 /** Eine Region groß, aufgeklappt über der Karte: mit allen Markierungen als Liste. Klick, Esc oder Enter schließt. */
-function Gross({ ort, welt, stand, sprache, hier, onZu }: { ort: string; welt: Welt; stand: Stand; sprache: Sprache; hier: { ort: string; pos: Punkt | null }; onZu(): void }) {
+function Gross({ ort, welt, stand, sprache, hier, onZu, onGehe }: { ort: string; welt: Welt; stand: Stand; sprache: Sprache; hier: { ort: string; pos: Punkt | null }; onZu(): void; onGehe?(ort: string, p: Punkt): void }) {
   const de = sprache === "de";
   const marken = useMemo(() => markierungen(welt, stand, ort), [welt, stand, ort]);
   useEffect(() => {
@@ -164,9 +172,9 @@ function Gross({ ort, welt, stand, sprache, hier, onZu }: { ort: string; welt: W
       <div className="be-wk-gross flex max-h-full w-full max-w-4xl flex-col gap-2 overflow-auto rounded-2xl bg-surface p-3 shadow-2xl cursor-default" onClick={e => e.stopPropagation()}>
         <div className="flex items-center gap-2">
           <h2 className="flex-1 text-lg font-bold">🧭 {name}</h2>
-          <button type="button" className="btn-secondary" autoFocus onClick={onZu}>{de ? "Schließen" : "Close"} ✕</button>
+          <button type="button" className="btn-secondary" autoFocus onClick={onZu}>← {de ? "Zur Kartenauswahl" : "Back to map select"}</button>
         </div>
-        {k && <div style={{ width: `min(100%, calc(60vh * ${k.breite / k.hoehe}))` }} className="mx-auto"><Kachel ort={ort} welt={welt} stand={stand} sprache={sprache} hier={hier} gross /></div>}
+        {k && <div style={{ width: `min(100%, calc(60vh * ${k.breite / k.hoehe}))` }} className="mx-auto"><Kachel ort={ort} welt={welt} stand={stand} sprache={sprache} hier={hier} gross onGehe={onGehe} /></div>}
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
           {(Object.keys(ZEICHEN) as MarkeArt[]).filter(a => zaehl(a) > 0).map(a => <span key={a}>{ZEICHEN[a].icon} {zaehl(a)} {t(ZEICHEN[a].name, sprache)}</span>)}
           {marken.length === 0 && <span className="text-muted">{de ? "Noch nichts Besonderes entdeckt. Geh los und sieh dich um!" : "Nothing special found yet. Go and look around!"}</span>}
@@ -177,18 +185,19 @@ function Gross({ ort, welt, stand, sprache, hier, onZu }: { ort: string; welt: W
   );
 }
 
-export function WeltKarte({ welt, stand, sprache, ort, pos }: { welt: Welt; stand: Stand; sprache: Sprache; ort: string; pos: Punkt | null }) {
+export function WeltKarte({ welt, stand, sprache, ort, pos, onGehe }: { welt: Welt; stand: Stand; sprache: Sprache; ort: string; pos: Punkt | null; /** Klick auf eine Markierung der großen Ansicht: dorthin gehen */ onGehe?(ort: string, p: Punkt): void }) {
   const layout = useMemo(() => weltLayout(welt), [welt]);
   const de = sprache === "de";
   const eintraege = Object.entries(layout);
   const xs = eintraege.map(([, p]) => p[0]), ys = eintraege.map(([, p]) => p[1]);
   const x0 = Math.min(...xs), y0 = Math.min(...ys), spalten = Math.max(...xs) - x0 + 1;
   const region = welt.orte[ort]?.region ?? ort;
-  const [offen, setOffen] = useState<string | null>(null);
+  // Beim Öffnen (M) steht gleich der Teil da, in dem man ist; »Zur Kartenauswahl« führt zurück zu allen Regionen
+  const [offen, setOffen] = useState<string | null>(region in layout ? region : null);
   return (
     <div className="flex flex-col gap-2">
       <style>{WELTKARTE_CSS}</style>
-      {offen && <Gross ort={offen} welt={welt} stand={stand} sprache={sprache} hier={{ ort: region, pos: ort === region ? pos : null }} onZu={() => setOffen(null)} />}
+      {offen && <Gross ort={offen} welt={welt} stand={stand} sprache={sprache} hier={{ ort: region, pos: ort === region ? pos : null }} onZu={() => setOffen(null)} onGehe={onGehe} />}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
         <b className="text-fg text-sm">🧭 {de ? "Weltkarte" : "World map"}</b>
         {(Object.keys(ZEICHEN) as MarkeArt[]).map(a => <span key={a}>{ZEICHEN[a].icon} {t(ZEICHEN[a].name, sprache)}</span>)}

@@ -11,6 +11,7 @@
  */
 import type { Text } from "./daten";
 import type { Stand } from "./stand";
+import { zeitSchlafen } from "./zeit";
 import type { Punkt } from "./welt";
 
 export type EreignisArt = "koeder" | "nachtbesuch" | "nachtgast";
@@ -90,9 +91,11 @@ export const istDunkel = (s: Stand, ort: string) => !!s.dunkel?.includes(ort);
 export const fensterIstAuf = (s: Stand, ort: string) => !!s.fensterAuf?.includes(ort);
 
 /** Bis zur Nacht schlafen (am Tag) oder bis zum Morgen (in der Nacht). Der Morgen löscht Kerzen- und Fensterzustand. */
-export function schlafen(s: Stand): Stand {
-  if (s.nacht) return { ...s, nacht: false, dunkel: [], fensterAuf: [] };
-  return { ...s, nacht: true, nachtNr: nachtNummer(s) + 1 };
+export function schlafen(s: Stand, jetzt = Date.now()): Stand {
+  // die Uhr springt zum Morgen oder zur Nacht; `nacht` und die Zählung folgen ihr
+  const neu = zeitSchlafen(s, jetzt);
+  if (s.nacht) return { ...neu, nacht: false, dunkel: [], fensterAuf: [] };
+  return { ...neu, nacht: true, nachtNr: nachtNummer(s) + 1 };
 }
 
 /** Kommt in dieser Nacht der Vampir zu jemandem, der hier im Bett schläft? (Nacht, Kerzen aus, Fenster auf, noch nicht in dieser Nacht) */

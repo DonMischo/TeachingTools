@@ -22,6 +22,10 @@ export default function Welt3D(props: WeltProps & { ort: string; detail: Detail;
   const { karte, objekte, pausiert, ort, detail } = props;
   const { pos, nah, ruhig, lage, begleiterLage, schleicht, schritt, ansprechen, zuObjekt, schleichen, maus } = useLauf(props);
   const huelle = useRef<HTMLDivElement>(null);
+  const lagerRef = useRef(props.lager);
+  lagerRef.current = props.lager;
+  const nachtRef = useRef(props.nacht);
+  nachtRef.current = props.nacht;
   const szene = useRef<Welt3DSzene | null>(null);
   const marken = useRef(new Map<string, HTMLElement>());
   const gezeigt = useRef(new Map<string, [number, number]>());
@@ -47,6 +51,9 @@ export default function Welt3D(props: WeltProps & { ort: string; detail: Detail;
   }, []);
   // Figurwechsel: nur die Spielfigur tauschen, die Welt bleibt stehen
   useEffect(() => { szene.current?.setzeFigur(props.avatar); }, [props.avatar]);
+  useEffect(() => { szene.current?.setzeNacht(props.nacht ?? 0); }, [props.nacht]);
+  const lagerKey = props.lager ? props.lager.join() : "";
+  useEffect(() => { szene.current?.setzeLager(props.lager ?? null); }, [lagerKey]);   // eslint-disable-line react-hooks/exhaustive-deps
   const orteKey = personen.map(p => `${p.id}@${p.p}`).join("|");
   useEffect(() => { szene.current?.setzeLeute(personenRef.current); }, [orteKey]);
 
@@ -103,6 +110,8 @@ export default function Welt3D(props: WeltProps & { ort: string; detail: Detail;
           zeiger.style.transform = `translate(${a.x}px, ${a.y}px) translate(-50%, -100%)`;
         }
       });
+      neu.setzeNacht(nachtRef.current ?? 0);
+      neu.setzeLager(lagerRef.current ?? null);
       setZustand("bereit");
     }).catch(() => { if (!weg) setZustand("fehler"); });
     return () => { weg = true; s?.beiBild(null); s?.pause(); szene.current = null; };
@@ -127,7 +136,7 @@ export default function Welt3D(props: WeltProps & { ort: string; detail: Detail;
               style={{ width: 64, height: 64, transformOrigin: "50% 100%" }}>
               {!o.figur3d && <span className="be-inhalt flex items-end justify-center">{o.render(istNah)}</span>}
               <span className="be-anzeiger" aria-hidden />
-              {istNah && <span className="absolute -top-4 left-1/2 -translate-x-1/2 rounded bg-surface/90 px-1.5 text-[11px] font-semibold text-fg shadow whitespace-nowrap">{o.label} · ⏎</span>}
+              {istNah && <span className="absolute -top-4 left-1/2 -translate-x-1/2 rounded bg-surface/90 px-1.5 text-[11px] font-semibold text-fg shadow whitespace-nowrap">{o.label} · E</span>}
             </button>
           );
         })}
