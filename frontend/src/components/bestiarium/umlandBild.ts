@@ -26,6 +26,8 @@ type RGB = [number, number, number];
 /** Klassen des Bodens */
 const GRAS = 0, WEG = 1, FELD = 2, WASSER = 3, FELS = 4, HOEHLE = 5, PFLASTER = 6;
 const NACHT: Record<string, RGB> = { graveyard: [0.66, 0.71, 0.85], caves: [0.86, 0.82, 0.94], mythic_forest: [0.42, 0.48, 0.94] };
+/** Matschiger Boden im dunklen Teil (Marsch), wie MATSCH in karte_malen.py: Farbfaktoren, weicher Verlauf über 9 Felder */
+const MATSCH: Record<string, RGB> = { moor: [0.74, 0.70, 0.50] };
 const DUNKEL_AB: Record<string, number> = { forest: 30, dark_forest: 0, graveyard: 0, moor: 26 };
 /** Baumarten je Region (hell, dunkel) wie in karte_malen.py */
 const ARTEN: Record<string, [Record<string, number>, Record<string, number>]> = {
@@ -142,7 +144,8 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
   }
   const nacht = NACHT[region];
   const ab = DUNKEL_AB[region];
-  const erde = region === "graveyard" && KACHELN.erde?.length;
+  const matsch = MATSCH[region];
+  const erde =region === "graveyard" && KACHELN.erde?.length;
   const NAME = ["gras", "weg", "feld", "wasser", "fels", "hoehle", "pflaster"];
   const FLACH: RGB[] = [[86, 160, 62], [172, 132, 88], [150, 110, 60], [60, 140, 200], [52, 40, 56], [110, 86, 92], [150, 150, 156]];
   const ufer: [RGB, RGB] = ab === 0 ? [[104, 92, 66], [60, 84, 58]] : [[214, 226, 132], [120, 150, 70]];
@@ -152,9 +155,28 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
    */
   const dunkelAnteil = (fx: number, fy: number): number => {
     if (ab === undefined) return 0;
-    const t = Math.max(0, Math.min(1, (fx - kx - ab + 2) / 4));
+    const t = Math.max(0, Math.min(1, matsch ? (fx - kx - (ab - 3)) / 9 : (fx - kx - ab + 2) / 4));   // Marsch: wie der Matsch, über 9 Felder
     const glatt = t * t * (3 - 2 * t);
     return Math.max(0, Math.min(1, glatt + (rausch(fx * P, fy * P, 56, S + 150) - 0.5) * 0.5 * Math.sin(glatt * Math.PI)));
+  };
+  // Dunkel-Ecken auf dem 16-px-Gitter. Ein Feld mit gemischten Ecken ist eine Übergangskachel: bilinear aus den Ecken, je 2 × 2 Pixel
+  // eine Stufe, nahe der Grenze wechseln hell und dunkel im Schachbrett (Saum). Der Verlauf einer Kante hängt nur von ihren zwei
+  // Ecken ab, Nachbarfelder schließen daher ohne Naht an. Beides läuft vor Fleck, Abdunklung und Nachtfärbung: Töne bleiben gleich.
+  const GB = B / P + 1, GH = H / P + 1;
+  const eckeDunkel = new Uint8Array(GB * GH);
+  for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GB; gx++) eckeDunkel[gy * GB + gx] = dunkelAnteil(gx, gy) > 0.5 ? 1 : 0;
+  /** Übergangskachel (Wang, vier Ecken 0/1): gehört der Pixel (px, py) im Feld zur Seite 1? Ecken: oben links/rechts, unten links/rechts */
+  const wang = (tl: number, tr: number, bl: number, br: number, px: number, py: number): boolean => {
+    const ux = (((px & 15) >> 1) * 2 + 1) / P, v = (((py & 15) >> 1) * 2 + 1) / P;
+    const wert = (tl * (1 - ux) + tr * ux) * (1 - v) + (bl * (1 - ux) + br * ux) * v;
+    const seite = wert >= 0.5;
+    return wert > 0.35 && wert < 0.65 && ((px + py) & 1) === 1 ? !seite : seite;
+  };
+  const dunkelPixel = (x: number, y: number): boolean => {
+    const gx = x >> 4, gy = y >> 4;
+    const tl = eckeDunkel[gy * GB + gx], tr = eckeDunkel[gy * GB + gx + 1], bl = eckeDunkel[(gy + 1) * GB + gx], br = eckeDunkel[(gy + 1) * GB + gx + 1];
+    if (tl === tr && tl === bl && tl === br) return tl === 1;
+    return wang(tl, tr, bl, br, x, y);
   };
   const bild = u.createImageData(B, H);
   const D = bild.data;
@@ -165,10 +187,10 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
     if (x >= kernX0 + FEDER + 16 && x < kernX1 - FEDER - 16 && y >= kernY0 + FEDER + 16 && y < kernY1 - FEDER - 16) continue;   // unter dem Kernbild
     const c = C[y * B + x];
     const zx = x >> 4, zy = y >> 4;
-    // Hell oder dunkel entscheidet die ganze Kachel (Übergangskacheln: gemischte Kacheln statt eines Farbverlaufs über den Boden)
-    const dunkel = dunkelAnteil(zx + 0.5, zy + 0.5) > 0.5;
+    // Hell oder dunkel: Ecken des 16-px-Rasters entscheiden, gemischte Felder bekommen eine Übergangskachel (Stufen + Saum)
+    const dunkel = dunkelPixel(x, y);
     let name = NAME[c];
-    if (c === GRAS) name = erde ? "erde" : dunkel && KACHELN.dunkelgras?.length ? "dunkelgras" : "gras";
+    if (c === GRAS) name = erde ? "erde" : dunkel && !matsch && KACHELN.dunkelgras?.length ? "dunkelgras" : "gras";
     const liste = KACHELN[name];
     let r: number, g: number, b: number;
     if (liste?.length && atlasPx) {
@@ -200,7 +222,18 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
     } else if (c === FELS) {
       if (nahe(C, B, H, x, y, 2, q => q === HOEHLE) <= 2) setze([26, 18, 30]);
     }
-    if (dunkel && c !== WASSER) { r *= 0.8; g *= 0.8; b *= 0.8; }
+    if (matsch && ab !== undefined && c !== WASSER) {
+      // Marsch: weicher Verlauf über 9 Felder statt Kachelstufe; Gras wird dunkler, brauner und bekommt schlammige Flecken
+      const lauf = Math.max(0, Math.min(1, (x / P - kx - (ab - 3)) / 9 + (rausch(x, y, 40, S + 151) - 0.5) * 0.14));
+      const t = lauf * lauf * (3 - 2 * lauf);
+      if (c === GRAS) {
+        r *= 1 - t * (1 - matsch[0]); g *= 1 - t * (1 - matsch[1]); b *= 1 - t * (1 - matsch[2]);
+        const braun = Math.min(0.85, t * 0.3 + Math.max(0, Math.min(0.7, (0.5 - rausch(x, y, 30, S + 152)) * 1.6)) * t);
+        r += (92 - r) * braun; g += (76 - g) * braun; b += (48 - b) * braun;
+      }
+      const ab8 = 1 - 0.2 * t;
+      r *= ab8; g *= ab8; b *= ab8;
+    } else if (dunkel && c !== WASSER) { r *= 0.8; g *= 0.8; b *= 0.8; }
     if (nacht) { r *= nacht[0]; g *= nacht[1]; b *= nacht[2]; }
     D[i] = r; D[i + 1] = g; D[i + 2] = b;
   }
@@ -272,15 +305,44 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
   {
     // Übergangskacheln statt Verwischen: In der Randzone entscheidet jede ganze Kachel (16 × 16), ob sie vom Kern oder vom Umland
     // stammt. Je näher am Rand, desto öfter das Umland. So gehen beide Böden mit echten Kachelkanten ineinander über, ohne Schleier.
+    // Jede Ecke des 16-px-Rasters gehört zum Kern oder zum Umland (Abstand zur Kante wird weicher, mit Rauschen). Ein Feld mit
+    // Ecken von beiden Seiten ist eine Übergangskachel: Die Kernseite nimmt die Pixel des fertigen Kerns, die Umlandseite den
+    // schon farblich angeglichenen Umlandboden darunter. Es gibt also keine vorgebackene Kachel, die in Ton oder Muster abweichen könnte.
     const [weich, wx] = leinwand(kb * P, kh * P);
     const wd = new ImageData(new Uint8ClampedArray(kd.data), kd.width, kd.height);
-    for (let y = 0; y < wd.height; y++) for (let x = 0; x < wd.width; x++) {
-      const zx = x >> 4, zy = y >> 4, mx = zx * P + P / 2, my = zy * P + P / 2;
-      const d = Math.min(mx, my, wd.width - mx, wd.height - my);
-      const q = (y * wd.width + x) * 4 + 3;
-      if (d >= FEDER + P / 2) continue;
+    // Weiches Rauschen auf dem Gitter (je 3 Ecken ein Stützpunkt, dazwischen ausgeglichen): Die Grenze bildet zusammenhängende
+    // Flächen statt eines Schachbretts aus einzelnen Kacheln.
+    const glattesRauschen = (gx: number, gy: number): number => {
+      const x0 = Math.floor(gx / 3), y0 = Math.floor(gy / 3);
+      const fx = (gx / 3 - x0), fy = (gy / 3 - y0);
+      const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+      const w = (a: number, b: number) => streu(a, b, S + 171);
+      const oben = w(x0, y0) + (w(x0 + 1, y0) - w(x0, y0)) * sx;
+      const unten = w(x0, y0 + 1) + (w(x0 + 1, y0 + 1) - w(x0, y0 + 1)) * sx;
+      return oben + (unten - oben) * sy;
+    };
+    const eckeKern = (gx: number, gy: number): boolean => {
+      const px = Math.min(kd.width - 1, gx * P), py = Math.min(kd.height - 1, gy * P);
+      if (kd.data[(py * kd.width + px) * 4 + 3] < 200) return false;
+      // Alles, was auf dem Boden steht (Stämme, Fels, Häuser, Wasser), liegt im Kernbild: Wo ein Feld davon an die Ecke grenzt, bleibt
+      // die Ecke beim Kern, sonst schnitte der Übergang Gras durch Stämme und Sockel.
+      for (const [cx, cy] of [[gx - 1, gy - 1], [gx, gy - 1], [gx - 1, gy], [gx, gy]] as const) {
+        const ch = cx >= 0 && cy >= 0 && cx < kb && cy < kh ? k.raster[ky + cy]?.[kx + cx] : undefined;
+        if (ch !== undefined && !".,:*bfsxyu".includes(ch)) return true;
+      }
+      const d =Math.min(gx * P, gy * P, kd.width - gx * P, kd.height - gy * P);
+      if (d >= FEDER + P / 2) return true;
       const t = Math.max(0, (d - P / 2) / FEDER);   // äußerste Kachelreihe: immer Umland
-      wd.data[q] = streu(zx + (kx), zy + (ky), S + 171) < t ? wd.data[q] : 0;
+      return glattesRauschen(gx + kx, gy + ky) < t;
+    };
+    for (let zy = 0; zy < kh; zy++) for (let zx = 0; zx < kb; zx++) {
+      const ecken = [eckeKern(zx, zy), eckeKern(zx + 1, zy), eckeKern(zx, zy + 1), eckeKern(zx + 1, zy + 1)];
+      const n = ecken.filter(Boolean).length;
+      if (n === 4) continue;   // ganz im Kern: Kernbild bleibt
+      for (let dy = 0; dy < P; dy++) for (let dx = 0; dx < P; dx++) {
+        const kernSeite = n > 0 && wang(+ecken[0], +ecken[1], +ecken[2], +ecken[3], dx, dy);
+        if (!kernSeite) wd.data[((zy * P + dy) * wd.width + zx * P + dx) * 4 + 3] = 0;   // Umland scheint durch
+      }
     }
     wx.putImageData(wd, 0, 0);
     u.drawImage(weich, kernX0, kernY0);
@@ -320,15 +382,39 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
     const imKern = (x: number, y: number) => x >= kx && y >= ky && x < kx + kb && y < ky + kh;
     /** Baum im Randstreifen des Kerns: ganz in die obere Schicht, damit er über den Kronen des Kerns liegt (ungerade Unterkante statt Linie) */
     let ganzOben = false;
+    /** Liegen südlich Bäume (Kern oder Umland), deckt deren Krone den Stamm: Dann bleibt der Stamm eines Randbaums weg, sonst läge er über den Kronen */
+    let stammFrei = true;
+    const px = atlasPx;
+    const kronenZeilen = new Map<Sprite, number>();
+    /** Zeilen der Krone von oben: Zeilen darunter, die schmaler als 40 % des Bildes sind, gehören zum Stamm */
+    const kronenHoehe = (sp: Sprite): number => {
+      const bekannt = kronenZeilen.get(sp);
+      if (bekannt !== undefined) return bekannt;
+      let n = sp.h;
+      if (px) for (let r = sp.h - 1; r >= 0; r--) {
+        let c = 0;
+        for (let i = 0; i < sp.w; i++) if (px[((sp.y + r) * atlasB + sp.x + i) * 4 + 3] > 40) c++;
+        if (c > 0.4 * sp.w) { n = r + 1; break; }
+      }
+      kronenZeilen.set(sp, n);
+      return n;
+    };
     const stempel = (name: string, cx: number, fy: number, hoch: number, wahl: number, dkl = false) => {
       const quelle = dkl ? quelleDunkel : quelleHell;
       const liste = SPRITES[name];
       if (!liste?.length) return;
       const sp = liste[Math.floor(wahl * liste.length) % liste.length];
       const x0 = Math.round(cx - sp.fx), y0 = Math.round(fy - sp.fy);
-      const schnitt = ganzOben ? sp.h : Math.max(0, Math.min(sp.h, Math.round(fy - hoch * P) - y0));   // so viele Zeilen ragen über das Standfeld hinaus
-      u.fillStyle = "rgba(8,30,20,.3)";
-      u.beginPath(); u.ellipse(cx, fy - 1, sp.w * 0.36, Math.max(2, sp.w * 0.12), 0, 0, 6.3); u.fill();
+      const schnitt = ganzOben ? (stammFrei ? sp.h : kronenHoehe(sp)) : Math.max(0, Math.min(sp.h, Math.round(fy - hoch * P) - y0));   // so viele Zeilen ragen über das Standfeld hinaus
+      if (ganzOben && !stammFrei) {
+        o.drawImage(quelle, sp.x, sp.y, sp.w, schnitt, x0, y0, sp.w, schnitt);
+        return;
+      }
+      // Flaches (der Hexenring aus Pilzen, hoch = 99) liegt am Boden und wirft keinen Schatten wie ein stehender Stein
+      if (hoch < 99) {
+        u.fillStyle = "rgba(8,30,20,.3)";
+        u.beginPath(); u.ellipse(cx, fy - 1, sp.w * 0.36, Math.max(2, sp.w * 0.12), 0, 0, 6.3); u.fill();
+      }
       if (sp.h > schnitt) u.drawImage(quelle, sp.x, sp.y + schnitt, sp.w, sp.h - schnitt, x0, y0 + schnitt, sp.w, sp.h - schnitt);
       if (schnitt > 0) o.drawImage(quelle, sp.x, sp.y, sp.w, schnitt, x0, y0, sp.w, schnitt);
     };
@@ -342,6 +428,7 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
           if (tiefe >= UEBERLAPP || !"TD".includes(k.raster[y][x]) || streu(x, y, S + 171) > (tiefe === 0 ? 0.7 : 0.35)) continue;
         }
         ganzOben = imKern(x, y);
+        stammFrei = !(istWald(x - 1, y + 1) || istWald(x, y + 1) || istWald(x + 1, y + 1));
         const z = k.raster[y][x];
         const cx = x * P + 8 + Math.round((streu(x, y, S + 130) - 0.5) * 7), fy = (y + 1) * P + Math.round((streu(x, y, S + 131) - 0.5) * 3);
         // dunkel oder hell: nach Wahrscheinlichkeit, die zum Dunkelanteil passt (weicher Übergang statt einer Kante)
@@ -366,6 +453,36 @@ export async function maleKacheln(k: RegionKarte, region: string, saat: string):
         stempel(ob.art, ob.x * P + (bio.b * P) / 2, (ob.y + bio.t) * P, bio.mitte ? 99 : bio.t, 0);
       }
     }
+  }
+  // Mythischer Wald: Nebel und Mondstrahlen liegen auch im Umland (wie im Kern, karte_malen.py), sonst steht an der Kernkante eine helle Wand
+  // gegen den dunklen Wald. Die Schwaden laufen weich über die Kernkante hinweg; im Kern selbst liegen sie schon.
+  if (region === "mythic_forest") {
+    const [fog, fx] = leinwand(B, H);
+    // Der Maler legt im Kern fast überall einen Dunstschleier von rund einem Viertel Deckkraft über Boden und Kronen (die Schwaden decken sich
+    // gegenseitig, statt sich aufzuaddieren). Im Umland liegt derselbe Schleier gleichmäßig, dazu leichte Schwaden: So haben Kronen und Boden
+    // innen und außen denselben Ton, und an der Kernkante entsteht keine Stufe.
+    fx.fillStyle = "rgba(190,200,255,0.12)";
+    fx.fillRect(0, 0, B, H);
+    const anzahl = Math.round(((B * H) / (P * P)) * 0.17);
+    for (let i = 0; i < anzahl; i++) {
+      const cx = streu(i, 1, S + 700) * B, cy = streu(i, 2, S + 700) * H;
+      const innen = cx > kernX0 + FEDER && cx < kernX1 - FEDER && cy > kernY0 + FEDER && cy < kernY1 - FEDER;
+      if (innen) continue;
+      const w = 40 + streu(i, 3, S + 700) * 70, h = 14 + streu(i, 4, S + 700) * 16;
+      fx.fillStyle = `rgba(190,200,255,${(0.02 + streu(i, 5, S + 700) * 0.05).toFixed(3)})`;
+      fx.beginPath(); fx.ellipse(cx, cy, w, h, 0, 0, Math.PI * 2); fx.fill();
+    }
+    // Mondstrahlen: schmale, schräge Lichtbahnen in Silberblau
+    for (let i = 0; i < Math.round(((B * H) / (P * P)) * 0.012); i++) {
+      const x0 = streu(i, 6, S + 701) * (B + 40) - 20, br = 8 + streu(i, 7, S + 701) * 14, hoehe = 90 + streu(i, 8, S + 701) * 130, y0 = streu(i, 9, S + 701) * (H - hoehe * 0.4) - 20;
+      const innen = x0 > kernX0 && x0 < kernX1 && y0 > kernY0 && y0 < kernY1;
+      if (innen) continue;
+      fx.fillStyle = `rgba(190,215,255,${(0.07 + streu(i, 10, S + 701) * 0.07).toFixed(3)})`;
+      fx.beginPath(); fx.moveTo(x0, y0); fx.lineTo(x0 + br, y0); fx.lineTo(x0 + br + hoehe * 0.35, y0 + hoehe); fx.lineTo(x0 + hoehe * 0.32, y0 + hoehe); fx.closePath(); fx.fill();
+    }
+    // Im Inneren des Kerns liegt schon der Dunst des Malers; nur ein schmaler Streifen (20 px) am Rand überlappt, damit nichts offen bleibt
+    fx.clearRect(kernX0 + 20, kernY0 + 20, kb * P - 40, kh * P - 40);
+    o.save(); o.filter = "blur(9px)"; o.drawImage(fog, 0, 0); o.restore();
   }
   return { unten, oben };
 }
@@ -412,7 +529,13 @@ export function maleBoden3D(k: RegionKarte, region: string, saat: string): { bod
     const c: number[] = friedhof ? [...B3.erde] : [...B3.gras];
     if (friedhof) mische(c, B3.erdhell, Math.max(0, fleck - 0.5) * 1.6);
     else { mische(c, B3.hell, Math.max(0, fleck - 0.5) * 1.8); mische(c, B3.dunkel, Math.max(0, 0.5 - fleck) * 1.8); }
-    if (ab !== undefined && zx - kx >= ab && !friedhof) mische(c, B3.nacht, 0.85);
+    if (ab !== undefined && MATSCH[region] && !friedhof) {
+      // Marsch: weicher Verlauf über 9 Felder, dunkel und matschig (wie MATSCH im Kachelbild)
+      const lauf = Math.max(0, Math.min(1, (x / Q - kx - (ab - 3)) / 9 + (fleck - 0.5) * 0.14));
+      const t = lauf * lauf * (3 - 2 * lauf);
+      mische(c, B3.nacht, 0.85 * t);
+      mische(c, [92, 76, 48], Math.min(0.85, t * 0.3 + Math.max(0, Math.min(0.7, (0.5 - fleck) * 1.6)) * t));
+    } else if (ab !== undefined && zx - kx >= ab && !friedhof) mische(c, B3.nacht, 0.85);
     mische(c, B3.wald, anteil(x, y, "TD", 5) * (friedhof ? 0.35 : 0.75));
     const feld = anteil(x, y, "f", 2);
     if (feld > 0) { mische(c, B3.feld, feld); if (y % 5 < 2) mische(c, B3.feldstreif, feld * 0.7); }
@@ -445,7 +568,7 @@ export function maleBoden3D(k: RegionKarte, region: string, saat: string): { bod
 // 1. Im Speicher: Wer ein Gebiet noch einmal betritt (Tür, Reise, Neuzeichnen), bekommt sofort dieselben Leinwände.
 // 2. Im Browser (IndexedDB): Auch nach dem Neuladen wird das Gebiet nur noch entpackt statt neu gemalt. Die Version im Schlüssel
 //    sorgt dafür, dass ein geänderter Maler keine alten Bilder liefert; sie ist bei jeder Änderung an maleKacheln() zu erhöhen.
-const MAL_VERSION = 11;
+const MAL_VERSION = 28;
 const IM_SPEICHER = new Map<string, Promise<{ unten: HTMLCanvasElement; oben: HTMLCanvasElement }>>();
 const SPEICHER_MAX = 4;
 const DB = "bestiarium-kacheln";

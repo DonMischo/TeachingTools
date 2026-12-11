@@ -46,6 +46,10 @@ MAUER_FLACH = [183, 182]
 MAUER_RAND, MAUER_LICHT, MAUER_FUSS = (40, 42, 56, 255), (206, 210, 220, 255), (92, 94, 110, 255)
 # Ab dieser Spalte dunkler Boden und Abdunklung (Alter Wald); Dickicht »D« noch dunkler
 DUNKEL_AB = {"forest": 30, "dark_forest": 0, "graveyard": 0, "moor": 26}
+# Matschiger Boden im dunklen Teil (Marsch): Farbfaktoren je Kanal, kommt zur Abdunklung dazu. Der Verlauf ist weich über rund 9 Felder
+# (ab − 3 … ab + 6), nicht in Kachelstufen. umlandBild.ts (MATSCH) macht es im Umland genauso.
+MATSCH = {"moor": (0.74, 0.70, 0.50)}
+MATSCH_BRAUN = (92, 76, 48)   # Schlammfarbe, mit der der Boden gemischt wird
 # Nebelschwaden bis zu dieser Spalte (Finsterwald: Nebelwald im Westen)
 NEBEL_BIS = {"dark_forest": 24, "graveyard": (21, 37), "moor": (27, 52), "mythic_forest": 44}
 # Feenlichter: so viele leuchtende Punkte (Mythischer Wald)
@@ -267,6 +271,30 @@ class Maler:
         g = np.asarray(Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.MaxFilter(2 * breite + 1))) > 127
         return g & ~m
 
+    def dunkel_bei(self, px, py):
+        """Gilt der dunkle Teil an diesem Pixel? Meist die harte Maske; in der Marsch (MATSCH) entscheidet ein fester Zufall nach dem
+        weichen Verlauf: Bäume, Farne und Blumen mischen sich über rund 9 Felder, statt an einer Spalte zu wechseln (kein neuer Zufall)."""
+        px, py = min(self.PW - 1, px), min(self.PH - 1, py)
+        if self.region in MATSCH:
+            h = (np.sin(px * 12.9898 + py * 78.233) * 43758.5453) % 1.0
+            return bool(h < self.dunkelweich[py, px])
+        return bool(self.dunkel[py, px])
+
+    def matsch(self, bild, ab, fleck):
+        """Matschiger Boden im Osten: Gras wird dunkler und brauner, dazu schlammige Flecken. Der Verlauf ist weich über rund 9 Felder
+        (kein Kachelschritt). Merkt sich den Verlauf in self.dunkelweich, damit auch die Abdunklung am Ende weich ansetzt.
+        Das Rauschen kommt aus `fleck` (schon vorhanden), es wird kein neuer Zufall gezogen: der Rest der Karte bleibt gleich."""
+        fx = np.arange(self.PW, dtype="float32")[None, :] / S
+        t = np.clip((fx - (ab - 3)) / 9 + fleck * 0.07, 0, 1)
+        t = (t * t * (3 - 2 * t)).astype("float32")
+        a = np.asarray(bild).astype("float32")
+        a[..., :3] *= 1 - t[..., None] * (1 - np.asarray(MATSCH[self.region], dtype="float32"))
+        schlamm = np.clip((-fleck - 0.02) * 1.6, 0, 0.7) * t           # feuchte, dunkelbraune Flecken
+        braun = np.clip(t * 0.30 + schlamm, 0, 0.85)[..., None]
+        a[..., :3] = a[..., :3] * (1 - braun) + np.asarray(MATSCH_BRAUN, dtype="float32") * braun
+        self.dunkelweich = t
+        return Image.fromarray(np.clip(a, 0, 255).astype("uint8"), "RGBA")
+
     # --- Boden ---
     def boden(self):
         R, B, H, rnd = self.R, self.B, self.H, self.rnd
@@ -302,7 +330,10 @@ class Maler:
             felder = fm[:fh * S, :fw * S].reshape(fh, S, fw, S).mean(axis=(1, 3)) > 0.5
             self.dunkelweich = np.zeros((self.PH, self.PW), dtype="float32")
             self.dunkelweich[:fh * S, :fw * S] = np.kron(felder.astype("float32"), np.ones((S, S), dtype="float32"))
-            bild = self.lege(bild, dbild, self.dunkelweich)
+            if self.region not in MATSCH:   # Marsch: kein Wechsel der Kachelart, der Matsch geht weich aus dem Gras hervor
+                bild = self.lege(bild, dbild, self.dunkelweich)
+            if self.region in MATSCH:
+                bild = self.matsch(bild, ab, fleck)
         self.ufer = SCHLAMM if ab == 0 else SAND
 
         erd = ERDBODEN.get(self.region)
@@ -478,7 +509,7 @@ class Maler:
             px, py = rnd.randrange(PW - S), rnd.randrange(PH - S)
             if not wiese[py + 16, px + 16]:
                 continue
-            dunkel = self.dunkel[py + 16, px + 16]
+            dunkel = self.dunkel_bei(px + 16, py + 16)
             if dunkel:
                 if grasig[py, px] > 0.15 and rnd.random() < 0.3:
                     f = pflanzen.farn(rnd, True)
@@ -605,7 +636,7 @@ class Maler:
             for x in range(self.B):
                 z = R[y][x]
                 cx, fy = x * S + 16, y * S + 30
-                dunkel = bool(self.dunkel[min(self.PH - 1, y * S + 16), min(self.PW - 1, x * S + 16)])
+                dunkel = self.dunkel_bei(x * S + 16, y * S + 16)
                 if z == "#":
                     self.mauerstueck(x, y)
                 elif z == "%":
@@ -650,7 +681,7 @@ class Maler:
         for o in self.K["objekte"]:
             if o["art"] in ("baum", "bergkiefer", "schneetanne"):   # 2×2-Baum: mal alt und mächtig, mal die runde Krone aus dem Tileset
                 cx, fy = o["x"] * S + S, o["y"] * S + 2 * S - 4
-                dunkel = bool(self.dunkel[min(self.PH - 1, fy), min(self.PW - 1, cx)])
+                dunkel = self.dunkel_bei(cx, fy)
                 art = self.baumart(o["x"], o["y"], dunkel)
                 if art == "weide" and not nah_wasser(o["x"], o["y"]):
                     art = "eiche"
@@ -1126,7 +1157,15 @@ def male_boden(ort, karte=None):
         ab = DUNKEL_AB.get(ort)
         if ab is not None:
             dunkel = weich(m.feldmaske(lambda x, y: x >= ab), rund=14, wackel=0.5) if ab else np.ones((m.PH, m.PW), dtype="float32")
-            bild = _mische(bild, B3["nacht"], dunkel * 0.85)
+            if ort in MATSCH:   # Marsch: weicher Verlauf über 9 Felder, dunkel und matschig (wie im Kachelbild, matsch())
+                fx = np.arange(m.PW, dtype="float32")[None, :] / S
+                t = np.clip((fx - (ab - 3)) / 9 + (fleck - fleck.mean()) * 0.07, 0, 1)
+                t = (t * t * (3 - 2 * t)).astype("float32")
+                bild = _mische(bild, B3["nacht"], t * 0.85)
+                schlamm = np.clip((-(fleck - fleck.mean()) - 0.02) * 1.6, 0, 0.7) * t
+                bild = _mische(bild, MATSCH_BRAUN, np.clip(t * 0.30 + schlamm, 0, 0.85))
+            else:
+                bild = _mische(bild, B3["nacht"], dunkel * 0.85)
         erd = ERDBODEN.get(ort)
         erde = np.zeros((m.PH, m.PW), dtype="float32")
         if erd is not None:   # Friedhofserde statt Gras: Flecken, dürres Gras, feuchte Erde um die Gräber, Kiesel
