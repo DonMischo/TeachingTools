@@ -28,6 +28,10 @@ export interface SaalWahl {
   wand: number;
   /** Vorplatz mit Tempel am Anfang (Antike) */
   vorplatz?: boolean;
+  /** kleinste Saalseite in Feldern (gerade); Standard SAAL_MIN. Tempel: weite Hallen, Burg: große Säle */
+  min?: number;
+  /** größte Saalseite in Feldern (gerade); Standard 16 */
+  max?: number;
 }
 
 type Seite = "N" | "S" | "W" | "O";
@@ -102,7 +106,8 @@ function versuch(zimmer: number, seed: number, wahl: SaalWahl): FreiEbene | null
   const n = g.ablauf.knoten.length;
   const wand = wahl.wand;
   const rand = wand + 2; // Abstand des Saals zum Rand seines Endstücks: Wand plus Platz für Gänge
-  const min = SAAL_MIN + 2 * rand + 1;
+  const saalMin = wahl.min ?? SAAL_MIN, saalMax = Math.max(saalMin, wahl.max ?? 16);
+  const min = saalMin + 2 * rand + 1;
   // Fläche: etwa 1,6 Endstücke je Knoten
   let B = Math.max(40, Math.ceil(Math.sqrt(n * 1.7) * (min + 3)));
   B += B % 2;
@@ -123,9 +128,9 @@ function versuch(zimmer: number, seed: number, wahl: SaalWahl): FreiEbene | null
       const x0 = k.r.x + rand + ((k.r.x + rand) % 2), x1 = k.r.x + k.r.b - rand;
       const y0 = k.r.y + rand + ((k.r.y + rand) % 2), y1 = k.r.y + k.r.h - rand;
       const maxB = (x1 - x0) - ((x1 - x0) % 2), maxH = (y1 - y0) - ((y1 - y0) % 2);
-      if (maxB < SAAL_MIN || maxH < SAAL_MIN) continue;
-      const b = Math.min(maxB, SAAL_MIN + 2 * Math.floor(r() * ((Math.min(maxB, 16) - SAAL_MIN) / 2 + 1)));
-      const h = Math.min(maxH, SAAL_MIN + 2 * Math.floor(r() * ((Math.min(maxH, 16) - SAAL_MIN) / 2 + 1)));
+      if (maxB < saalMin || maxH < saalMin) continue;
+      const b = Math.min(maxB, saalMin + 2 * Math.floor(r() * ((Math.min(maxB, saalMax) - saalMin) / 2 + 1)));
+      const h = Math.min(maxH, saalMin + 2 * Math.floor(r() * ((Math.min(maxH, saalMax) - saalMin) / 2 + 1)));
       const x = x0 + 2 * Math.floor(r() * ((maxB - b) / 2 + 1)), y = y0 + 2 * Math.floor(r() * ((maxH - h) / 2 + 1));
       saeleRoh.push({ x, y, b, h });
     }

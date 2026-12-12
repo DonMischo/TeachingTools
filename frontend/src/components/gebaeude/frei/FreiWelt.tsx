@@ -47,6 +47,7 @@ import { NASS } from "./nassboden";
 import { neueSicht, type Sicht } from "./sicht";
 import { kachelName, useBausatz } from "../bausatz";
 import { REZEPT } from "./bauwelt";
+import { THEMA, istStumm, setzeStumm, spieleThema, stoppeMusik } from "./musik";
 
 interface Props {
   plan: FreiPlan;
@@ -149,6 +150,9 @@ export default function FreiWelt({
   // 2D (Draufsicht) oder 3D (über die Schulter); auf dem Gerät gemerkt
   const [oben, setOben] = useState(false);
   useEffect(() => { try { setOben(localStorage.getItem(BLICK_SCHLUESSEL) === "oben"); } catch { /* ohne Speicher */ } }, []);
+  // Musik der Welt (REAPER-Schleifen, musik.ts); an oder aus ist auf dem Gerät gemerkt
+  const [stumm, setStumm] = useState(false);
+  useEffect(() => { setStumm(istStumm()); return () => stoppeMusik(); }, []);
   const [finger, setFinger] = useState(false);
   const [hiebe, setHiebe] = useState(0);
   /** Vorlauf vor dem kleinen Kampf: 3, 2, 1 (0 = läuft) */
@@ -934,6 +938,7 @@ export default function FreiWelt({
 
   // ── Landschaft: einmal je Abschnitt und Stil ─────────────────────────────
   const stil = stile[stock] ?? "wald";
+  useEffect(() => { void spieleThema(THEMA[stil] ?? null); }, [stil]);
   useEffect(() => {
     const d = drei.current;
     if (!d) return;
@@ -1095,6 +1100,12 @@ export default function FreiWelt({
           title={oben ? "Zurück in die 3D-Ansicht über die Schulter (V)" : "Draufsicht: dieselbe Welt von oben (V)"}>
           {oben ? "🧍 3D" : "🗺️ 2D"}
         </button>
+        {THEMA[stil] && (
+          <button className={`${knopf} px-2 h-8 text-xs`} data-musik={stumm ? "aus" : "an"} aria-pressed={!stumm}
+            onClick={() => { setzeStumm(!stumm); setStumm(!stumm); }} title={stumm ? "Musik einschalten" : "Musik ausschalten"}>
+            {stumm ? "🔇" : "🎵"}
+          </button>
+        )}
         <button className={`${knopf} px-2 h-8 text-xs`} onClick={waehleGuete} title="Darstellung: gemalt sieht am schönsten aus, schnell läuft auf jedem Gerät">
           {GUETE_NAME[guete]}
         </button>

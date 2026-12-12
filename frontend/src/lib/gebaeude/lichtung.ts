@@ -156,9 +156,20 @@ export function legeBach(B: number, art: Uint8Array, orte: Punkt[], meide: numbe
     bruecken.push({ x: mx, y: my, winkel, lang: BRUECKE_LANG });
     // der Pfad läuft geradeaus über die Brücke: Streifen BRUECKE_LANG × 3 Felder quer zum Bach
     const ux = Math.cos(winkel), uy = Math.sin(winkel);
-    for (let t = -BRUECKE_LANG / 2; t <= BRUECKE_LANG / 2; t += 0.25) for (let s = -1.5; s <= 1.5; s += 0.25) {
-      const fx = Math.floor(mx + ux * t - uy * s), fy = Math.floor(my + uy * t + ux * s);
+    // Brückenköpfe: das Modell ist 9,8 m lang und 4,8 m breit, hinter dem Ende stand oft Fels (die Brücke verschwand in
+    // der Wand). Darum Steg bis 2 Felder über das Ende hinaus, dort ±2 Felder breit; Wasser bleibt Wasser.
+    const ueber = BRUECKE_LANG / 2 + 2;
+    const feld = (t: number, s: number): [number, number] => [Math.floor(mx + ux * t - uy * s), Math.floor(my + uy * t + ux * s)];
+    // am Ende der Brücke muss man an Land kommen: Wasser dort heißt, der Bach läuft ein Stück entlang des Pfads
+    for (const t of [-ueber, ueber]) {
+      const [fx, fy] = feld(t, 0);
+      if (fx < 2 || fy < 2 || fx >= B - 2 || fy >= B - 2 || wasser[fy * B + fx]) return null;
+    }
+    for (let t = -ueber; t <= ueber; t += 0.25) for (let s = -2; s <= 2; s += 0.25) {
+      const [fx, fy] = feld(t, s);
       if (fx < 1 || fy < 1 || fx >= B - 1 || fy >= B - 1) continue;
+      const kopf = Math.abs(t) > BRUECKE_LANG / 2;
+      if (kopf ? wasser[fy * B + fx] : Math.abs(s) > 1.5) continue;
       steg.push(fy * B + fx);
     }
   }

@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { DURCHGANG, PLATZ, WAND, baueFreiPlan, freiAbstaende, type FreiEbene, type KartenArt } from "@/lib/gebaeude/frei";
 import { wandDickeBei, zuEng } from "@/lib/gebaeude/karte";
 import { BRUECKE_LANG } from "@/lib/gebaeude/lichtung";
+import { SAAL_WAHL } from "@/lib/gebaeude/frei";
 
 const NEU: KartenArt[] = ["lichtung", "bach", "hoehle", "hoehlebach", "saal", "burgsaal", "tempel"];
 const SEEDS = [1, 3, 8, 21, 42];
@@ -187,6 +188,20 @@ describe("Karten aus den Spielalgorithmen", () => {
       expect(n).toBeGreaterThan(5);
     });
 
+    it("keine Brücke verschwindet im Fels: das Brückenende führt an Land, der Steg samt Köpfen ist begehbar", () => {
+      for (const art of ["bach", "hoehlebach"] as KartenArt[]) for (const e of alle(art)) for (const b of e.bruecken ?? []) {
+        const ux = Math.cos(b.winkel), uy = Math.sin(b.winkel);
+        const feld = (t: number, s: number) => { const x = Math.floor(b.x + ux * t - uy * s), y = Math.floor(b.y + uy * t + ux * s); return y * e.b + x; };
+        // Köpfe: 1 Feld hinter dem Brückenende in der Mitte, an Land und begehbar
+        for (const t of [-4.5, 4.5]) {
+          expect(e.art[feld(t, 0)]).not.toBe(WAND);
+          expect(e.wasser?.[feld(t, 0)] ?? 0).toBe(0);
+        }
+        // der Steg selbst, auch an den Rändern
+        for (let t = -3.5; t <= 3.5; t += 0.5) for (const s of [-1.4, 0, 1.4]) expect(e.art[feld(t, s)], `${art} t=${t} s=${s} seed=${e.seed}`).not.toBe(WAND);
+      }
+    });
+
     it("Wasser ist nicht begehbar, außer unter Brücken", () => {
       for (const e of alle("bach")) {
         const w = e.wasser!;
@@ -196,6 +211,17 @@ describe("Karten aus den Spielalgorithmen", () => {
           expect(e.bruecken!.some(b => Math.hypot(b.x - x, b.y - y) < BRUECKE_LANG / 2 + 1.5)).toBe(true);
         }
       }
+    });
+  });
+
+  describe("Weite der Gebäude", () => {
+    it("Tempel haben weite Hallen, Burgsäle große Säle, Viktorianisch und Neon bleiben kompakt", () => {
+      const kleinste = (art: KartenArt) => Math.min(...alle(art).flatMap(e => e.saele!.filter(q => q.art !== "vorplatz").map(q => Math.min(q.b, q.h))));
+      expect(kleinste("tempel")).toBeGreaterThanOrEqual(SAAL_WAHL.tempel.min);
+      expect(kleinste("burgsaal")).toBeGreaterThanOrEqual(SAAL_WAHL.burgsaal.min);
+      expect(kleinste("saal")).toBeGreaterThanOrEqual(8);
+      expect(kleinste("tempel")).toBeGreaterThan(kleinste("burgsaal"));
+      expect(kleinste("burgsaal")).toBeGreaterThan(kleinste("saal"));
     });
   });
 });
