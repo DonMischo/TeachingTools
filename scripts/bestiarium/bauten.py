@@ -11,6 +11,11 @@ import math
 
 from PIL import Image, ImageDraw
 
+import inspect
+
+import bauten_japan as japan
+import bauten_kultur as kultur
+
 T = 16
 DACH = {  # dunkel, Grundton, Licht
     "rot": ("#7a2a22", "#b8442e", "#e0704a"),
@@ -672,10 +677,14 @@ def karren(rnd):
 
 
 # Straßenmöbel: Art → Breite in Feldern (alle ein Feld tief; sie versperren ihr Feld)
-KLEIN = {"laterne": 1, "fahne": 1, "heu": 1, "karren": 2}
+KLEIN = {"laterne": 1, "fahne": 1, "heu": 1, "karren": 2, **japan.KLEIN, **kultur.KLEIN}
 
 
 def klein(art, rnd):
+    if art in japan.KLEIN_BAUER:
+        return japan.KLEIN_BAUER[art](rnd)
+    if art in kultur.KLEIN_BAUER:
+        return kultur.KLEIN_BAUER[art](rnd)
     return {"laterne": laterne, "fahne": fahne, "heu": heu, "karren": karren}[art](rnd)
 
 
@@ -954,6 +963,12 @@ HANDWERK = {"schmiede": schmiede, "handwerker": handwerker, "gerberei": gerberei
 
 
 def bau(art, breite, rnd, **mehr):
+    # Kulturdörfer (bauten_japan.py, bauten_kultur.py): jede Form nimmt nur die Angaben, die sie kennt (wand, dach, stock …)
+    for modul in (kultur, japan):
+        if art in modul.GEBAEUDE:
+            fn = modul.GEBAEUDE[art]
+            ok = inspect.signature(fn).parameters
+            return fn(breite, rnd, **{k: v for k, v in mehr.items() if k in ok and k not in ("breite", "rnd")})
     if art == "burg":
         return burg(breite, rnd, tiefe=mehr.get("t", 8), dach=mehr.get("dach", "schiefer"))
     if art == "wehrturm":

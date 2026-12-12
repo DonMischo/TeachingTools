@@ -4,7 +4,13 @@
  * und wie viele Karten in den Begegnungen angreifen. Man geht mit einem Deck hinein, nicht mit der ganzen Sammlung; dann folgt
  * Begegnung für Begegnung ein kurzer Kampf Karte gegen Karte, zuletzt das Duell im Innersten mit dem ganzen Deck.
  */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useGemerkt } from "@/hooks/useGemerkt";
+import type { Avatar } from "@/components/gebaeude/avatar";
+import VerliesWelt from "./VerliesWelt";
+import Hinterhalt from "./Hinterhalt";
+import { DINGE } from "@/lib/bestiarium/gegenstaende";
+import { fundStatus, fundstellen, hebeFund, hinterhaltKampf, verliesTiefe } from "@/lib/bestiarium/verliesFunde";
 import { KLASSEN, WERTE, karteMit, t, type Karte, type Sprache } from "@/lib/bestiarium/daten";
 import { aktuellesDeck, eigeneKarten, eigenesDeckGueltig, kartenFuer } from "@/lib/bestiarium/deck";
 import type { Stand } from "@/lib/bestiarium/stand";
@@ -19,8 +25,8 @@ const AUSSICHT: Record<Aussicht, { de: string; en: string; farbe: string }> = {
   zuSchwach: { de: "zu schwach", en: "too weak", farbe: "#dc2626" },
 };
 
-export default function VerliesFenster({ v, stand, setStand, sprache, ruhtBis, onInnerstes, onSchliessen }: {
-  v: Verlies; stand: Stand; setStand(f: (s: Stand) => Stand): void; sprache: Sprache;
+export default function VerliesFenster({ v, stand, setStand, sprache, ruhtBis, avatar, onInnerstes, onSchliessen }: {
+  v: Verlies; stand: Stand; setStand(f: (s: Stand) => Stand): void; sprache: Sprache; avatar?: Avatar;
   /** das Verlies ist gerade leer (vor kurzem geschafft): bis dahin */
   ruhtBis?: number;
   /** zum Duell im Innersten */
@@ -31,6 +37,17 @@ export default function VerliesFenster({ v, stand, setStand, sprache, ruhtBis, o
   const [wahl, setWahl] = useState<string[]>([]);
   const [letztes, setLetztes] = useState<(RaumErgebnis & { raum: number }) | null>(null);
   const [deckNr, setDeckNr] = useState(0);
+  // Begehen (Karte) oder Liste; die Karte öffnet bei Ankunft die Begegnung, nach dem Kampf geht es zurück auf die Karte
+  const [ansicht, setAnsicht] = useGemerkt<"karte" | "liste">("hp_bestiarium_verlies_ansicht", "karte");
+  const [kampfOffen, setKampfOffen] = useState(false);
+  useEffect(() => { setKampfOffen(false); }, [gang?.raum]);
+  // Erzadern: Material in den Gängen, manche bewacht (Hinterhalt)
+  const [hinterhaltNr, setHinterhaltNr] = useState<number | null>(null);
+  const [fundText, setFundText] = useState<string | null>(null);
+  const mal = stand.verliese?.[v.key]?.mal ?? 0;
+  const funde = useMemo(() => fundstellen(v, mal, verliesTiefe(v), karteMit), [v, mal]);
+  const aderStand = funde.map(f => fundStatus(stand, v, f));
+  const stoffText = (ids: string[]) => ids.map(id => `${DINGE[id]?.icon ?? ""} ${t(DINGE[id]?.name, sprache)}`).join(", ");
   const studiert = useMemo(() => Object.entries(stand.karten).filter(([, st]) => st === "studiert").map(([id]) => id), [stand.karten]);
   const haupt = WERTE.find(w => w.key === v.haupt)!, neben = WERTE.find(w => w.key === v.neben)!;
   const name = (v.spass ? "🎈 " : "") + t(v.name, sprache);
@@ -176,6 +193,7 @@ export default function VerliesFenster({ v, stand, setStand, sprache, ruhtBis, o
           </div>
         </div>
         <div className="flex flex-wrap justify-end gap-2">
+          {ansicht === "karte" && <button className="btn-secondary" onClick={() => setKampfOffen(false)}>🗺️ {de ? "Zur Karte" : "To the map"}</button>}
           <button className="btn-secondary mr-auto" onClick={() => { setStand(verlassen); onSchliessen(); }} title={de ? "Der Gang endet: Beim nächsten Mal beginnst du bei der ersten Begegnung." : "The run ends: next time you start at the first encounter."}>{de ? "Verlies verlassen" : "Leave the dungeon"}</button>
           <button className="btn-secondary" onClick={onSchliessen}>{de ? "Später weiter" : "Continue later"}</button>
           <button className="btn-secondary" disabled={!tipp} onClick={() => tipp && setWahl(tipp)} title={de ? "Wählt die sparsamste Auswahl, die diese Begegnung schafft." : "Picks the thriftiest selection that clears this encounter."}>✨ {de ? "Vorschlag" : "Suggest"}</button>
@@ -191,11 +209,46 @@ export default function VerliesFenster({ v, stand, setStand, sprache, ruhtBis, o
     );
   }
 
+  const imHinterhalt = hinterhaltNr !== null && !!gang;
+  const zeigeKarte = !!gang && ansicht === "karte" && !imHinterhalt && (gang.raum >= v.raeume.length || !kampfOffen);
+  const mitKarte = !!gang && ansicht === "karte";   // die Karte bleibt eingehängt, auch unter einem Kampf: So steht die Figur danach noch dort
+  const wechsel = gang && (
+    <div className="inline-flex items-center gap-1 rounded-xl border border-line p-1 bg-surface text-sm" role="group" aria-label={de ? "Ansicht" : "View"}>
+      {([["karte", de ? "🗺️ Begehen" : "🗺️ Explore"], ["liste", de ? "📋 Liste" : "📋 List"]] as const).map(([x, l]) => (
+        <button key={x} type="button" aria-pressed={ansicht === x} onClick={() => setAnsicht(x)} className={`px-2 py-0.5 rounded-lg ${ansicht === x ? "bg-accent text-accent-fg" : ""}`}>{l}</button>
+      ))}
+    </div>
+  );
   return (
-    <Fenster titel={name} onSchliessen={onSchliessen}>
-      <div className="flex flex-wrap items-center gap-2"><h2 className="text-xl font-bold">🕳️ {name}</h2>{marke}</div>
+    <Fenster titel={name} onSchliessen={onSchliessen} breit={mitKarte} tasten={zeigeKarte}>
+      <div className="flex flex-wrap items-center gap-2"><h2 className="text-xl font-bold">🕳️ {name}</h2>{marke}<span className="ml-auto">{wechsel}</span></div>
       {gang && <p className="text-xs text-muted">{de ? `Dein Deck: ${gangDeck.length} Karten · verbraucht ${verbraucht.length} · frei ${frei.length}` : `Your deck: ${gangDeck.length} cards · spent ${verbraucht.length} · free ${frei.length}`}</p>}
-      {inhalt}
+      {fundText && <p className="rounded-xl border border-line bg-surface-hover/40 p-2 text-sm" role="status">{fundText}</p>}
+      {mitKarte && gang && (
+        <div className={zeigeKarte ? "" : "hidden"}>
+          <VerliesWelt v={v} geschafft={gang.raum} avatar={avatar} de={de} aktiv={zeigeKarte} adern={aderStand} abAdern={funde.map(f => f.ab)}
+            onKampf={() => { setFundText(null); setKampfOffen(true); }} onInnerstes={onInnerstes}
+            onAder={nr => {
+              const f = funde[nr];
+              if (!f) return;
+              if (fundStatus(stand, v, f) === "hinterhalt") { setFundText(null); setHinterhaltNr(nr); return; }
+              const r = hebeFund(stand, v, f);
+              setStand(s => hebeFund(s, v, f).stand);
+              setFundText(r.stoffe.length ? (de ? `⛏️ Erz abgebaut: ${stoffText(r.stoffe)}` : `⛏️ Ore mined: ${stoffText(r.stoffe)}`) : null);
+            }} />
+        </div>
+      )}
+      {imHinterhalt && gang && funde[hinterhaltNr!]
+        ? <Hinterhalt v={v} fund={funde[hinterhaltNr!]} frei={frei} studiert={studiert} sprache={sprache}
+            onZurueck={() => setHinterhaltNr(null)}
+            onKampf={wahl => {
+              const f = funde[hinterhaltNr!];
+              const r = hinterhaltKampf(stand, v, f, wahl, karteMit, studiert);
+              setStand(s => hinterhaltKampf(s, v, f, wahl, karteMit, studiert).stand);
+              if (r.ergebnis.sieg) { setFundText(de ? `🏆 Hinterhalt besiegt! Beute: ${stoffText(r.stoffe)}` : `🏆 Ambush beaten! Loot: ${stoffText(r.stoffe)}`); setHinterhaltNr(null); }
+              return { sieg: r.ergebnis.sieg };
+            }} />
+        : !zeigeKarte && !(mitKarte && !kampfOffen && gang && gang.raum >= v.raeume.length) ? inhalt : null}
     </Fenster>
   );
 }

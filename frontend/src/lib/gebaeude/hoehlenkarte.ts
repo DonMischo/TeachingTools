@@ -117,10 +117,12 @@ function versuch(zimmer: number, seed: number, wahl: HoehlenWahl): FreiEbene | n
   }
 
   // jede Brücke muss an beiden Enden an Land führen (sonst verschwindet sie im Fels)
-  if (bruecken?.some(b => [-1, 1].some(v => {
-    const x = Math.floor(b.x + Math.cos(b.winkel) * v * 4.5), y = Math.floor(b.y + Math.sin(b.winkel) * v * 4.5);
-    return art[y * B + x] === WAND || !!wasser?.[y * B + x];
-  }))) return null;
+  // und das Deck muss auf Land aufliegen (kein Wasser unter den Enden, auch nicht seitlich)
+  if (bruecken?.some(b => {
+    const ux = Math.cos(b.winkel), uy = Math.sin(b.winkel);
+    const f = (t: number, s: number) => Math.floor(b.y + uy * t + ux * s) * B + Math.floor(b.x + ux * t - uy * s);
+    return [-4.5, -4, -3.5, -3, 3, 3.5, 4, 4.5].some(t => [-1.7, -0.85, 0, 0.85, 1.7].some(s => !!wasser?.[f(t, s)]) || art[f(t, 0)] === WAND);
+  })) return null;
 
   const raeume = stationenNachWeg(e, pos[0], g.stationen.map(k => pos[k]), HALLE);
   if (!raeume) return null;

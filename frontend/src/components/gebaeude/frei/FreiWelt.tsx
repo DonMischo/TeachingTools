@@ -27,7 +27,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import * as THREE from "three";
 import {
-  ZELLE, feldBei, feldMitte, freiWeg, freieStrecke, istFrei, ortBei, ortMitte, schiebeHeraus,
+  ZELLE, bruckenPflicht, feldBei, feldMitte, freiWeg, freieStrecke, istFrei, ortBei, ortMitte, schiebeHeraus,
   type FreiOrt, type FreiPlan,
 } from "@/lib/gebaeude/frei";
 import type { Objekt } from "@/lib/gebaeude/objekte";
@@ -213,6 +213,8 @@ export default function FreiWelt({
     warte: null as { rest: number; ort: FreiOrt } | null,
     /** Wegpunkte (Welt) für das Laufen per Klick oder Auftrag */
     pfad: [] as [number, number][],
+    /** Pflicht-Wegpunkte (Brückenenden): Abkürzen und Kurvenschneiden lassen sie stehen */
+    pflicht: new Set<[number, number]>(),
     /** an diesem Ort soll der Weg enden */
     pfadOrt: null as FreiOrt | null,
     tasten: new Set<string>(),
@@ -392,7 +394,8 @@ export default function FreiWelt({
     const ziel: [number, number] = ort ? (ort.art === "ziel" ? e.ziel : ort.art === "zurueck" ? e.start : [e.raeume[ort.raum].x, e.raeume[ort.raum].y]) : feld!;
     const von: [number, number] = [feldBei(l.x), feldBei(l.z)];
     if (ort && ortSchluessel(ortBei(e, l.x, l.z, l.stock > 0)) === ortSchluessel(ort)) { if (!wartetAufStart(ort)) betrete(ort); return; }
-    l.pfad = freiWeg(e, von, ziel).map(([x, y]) => [feldMitte(x), feldMitte(y)]);
+    const bp = bruckenPflicht(e, freiWeg(e, von, ziel).map(([x, y]): [number, number] => [feldMitte(x), feldMitte(y)]));
+    l.pfad = bp.pfad; l.pflicht = new Set(bp.pflicht);
     l.pfadOrt = ort;
     l.gewollt = ort ? ortSchluessel(ort) : "";
   };
@@ -684,7 +687,7 @@ export default function FreiWelt({
       } else if (l.pfad.length) {
         // gerade Strecken abkürzen: den fernsten Wegpunkt ansteuern, zu dem nichts im Weg ist
         // (mit Abstand zur Wand: sonst schneidet die Figur Ecken an und prallt ab)
-        while (l.pfad.length > 1 && freieStrecke(e, l.x, l.z, l.pfad[1][0], l.pfad[1][1], ABSTAND_WAND) === 1) l.pfad.shift();
+        while (l.pfad.length > 1 && !l.pflicht.has(l.pfad[0]) && freieStrecke(e, l.x, l.z, l.pfad[1][0], l.pfad[1][1], ABSTAND_WAND) === 1) l.pfad.shift();
         const [zx, zz] = l.pfad[0];
         const rest = Math.hypot(zx - l.x, zz - l.z);
         const weiter = l.pfad.length > 1;
@@ -696,7 +699,7 @@ export default function FreiWelt({
         else {
           vx = (zx - l.x) / rest; vz = (zz - l.z) / rest;
           // kurz vor dem Wegpunkt schon zum nächsten einlenken: runde Kurven statt spitzer Haken
-          if (weiter && rest < KURVE) {
+          if (weiter && rest < KURVE && !l.pflicht.has(l.pfad[0])) {
             const [nx, nz] = l.pfad[1], nl = Math.hypot(nx - l.x, nz - l.z) || 1, w = 1 - rest / KURVE;
             vx = vx * (1 - w) + ((nx - l.x) / nl) * w; vz = vz * (1 - w) + ((nz - l.z) / nl) * w;
           }
@@ -727,6 +730,7 @@ export default function FreiWelt({
       const laeuft = tempo > 0 && (vx !== 0 || vz !== 0);
       if (!l.pfad.length) l.richtung = laeuft ? Math.atan2(vx, vz) : null;
       if (laeuft) {
+        const x0 = l.x, z0 = l.z;
         [l.x, l.z] = schiebeHeraus(e, l.x + vx * tempo * dt, l.z + vz * tempo * dt, RADIUS);
         // um die Stationen herum: nicht durch das Objekt laufen
         e.raeume.forEach((_, k) => {
@@ -734,9 +738,15 @@ export default function FreiWelt({
           const ab = Math.hypot(l.x - mx, l.z - mz);
           if (ab < 1.15 && ab > 1e-6) { l.x = mx + ((l.x - mx) / ab) * 1.15; l.z = mz + ((l.z - mz) / ab) * 1.15; }
         });
-        let diff = Math.atan2(vx, vz) - d.spieler.rotation.y;
-        diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-        d.spieler.rotation.y += diff * Math.min(1, dt * 12);
+        // An einer Wand entlang: Die Figur blickt in die Richtung, in die sie wirklich rutscht, nicht in die Wand. Steht sie fest, dreht sie sich nicht.
+        const echtX = l.x - x0, echtZ = l.z - z0, echt = Math.hypot(echtX, echtZ), gewollt = tempo * dt;
+        const blockiert = echt < gewollt * 0.7;
+        if (!(blockiert && echt < gewollt * 0.15)) {
+          const bx = blockiert ? echtX : vx, bz = blockiert ? echtZ : vz;
+          let diff = Math.atan2(bx, bz) - d.spieler.rotation.y;
+          diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+          d.spieler.rotation.y += diff * Math.min(1, dt * (blockiert ? 6 : 12));
+        }
       }
       // Höhe folgt dem Boden (z. B. über eine Brücke), sanft nachgezogen
       const sollY = l.hoeheBei ? l.hoeheBei(l.x, l.z) : 0;
@@ -813,7 +823,8 @@ export default function FreiWelt({
         anteil = Math.max(0, anteil - 0.05);
       }
       // vor eine Wand sofort heranrücken, danach sacht zurückfedern
-      l.kamAnteil = anteil < l.kamAnteil ? anteil : l.kamAnteil + (anteil - l.kamAnteil) * Math.min(1, dt * 2.5);
+      // (nicht ruckartig: schnell, aber stetig, damit die Kamera beim Streifen an der Wand nicht hin- und herspringt)
+      l.kamAnteil = anteil < l.kamAnteil ? l.kamAnteil + (anteil - l.kamAnteil) * Math.min(1, dt * 14) : l.kamAnteil + (anteil - l.kamAnteil) * Math.min(1, dt * 2.5);
       const a = Math.max(0.12, l.kamAnteil);
       // nah herangerückt: etwas höher, damit die Figur nicht das ganze Bild füllt
       punkt.set(l.x - Math.sin(l.blick) * flach * a, kopf.y + steil * a + (1 - a) * (decke ? 0 : 0.9), l.z - Math.cos(l.blick) * flach * a);
@@ -822,7 +833,7 @@ export default function FreiWelt({
       auge.lerp(punkt, Math.min(1, dt * 14));
       if (unterWand) {
         // das Nachziehen darf nicht durch eine Ecke führen: verdeckt etwas den Blick zum Kopf, springt die Kamera auf ihren Platz
-        if (freieStrecke(e, l.x, l.z, auge.x, auge.z, 0.12) < 1) auge.copy(punkt);
+        if (freieStrecke(e, l.x, l.z, auge.x, auge.z, 0.12) < 1) auge.lerp(punkt, 0.45);
         [auge.x, auge.z] = schiebeHeraus(e, auge.x, auge.z, Math.max(0.25, l.kameraRand - 0.05));
       }
       kamera.position.copy(auge);

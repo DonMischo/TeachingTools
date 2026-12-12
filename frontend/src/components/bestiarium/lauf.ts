@@ -63,6 +63,8 @@ export interface WeltProps {
   pausiert: boolean; start?: Punkt; onPos?(p: Punkt): void;
   /** Kennung der Karte und Saat der Welt: daraus malt die Ansicht das prozedurale Umland */
   ort?: string; saat?: string;
+  /** Die Fackel brennt (nachts: Licht rund um die Figur) */
+  fackel?: boolean;
   /** Lager in der Wildnis (3D): Hier stehen Bettrolle und Feuer in der Szene */
   lager?: Punkt | null;
   /** Wohin die Spielfigur gehen soll (Klick auf eine Markierung der Karte): ein neuer Auftrag je `nr` */
@@ -76,11 +78,13 @@ export interface WeltProps {
    * Je seltener das Wesen, desto weiter reicht es. `bild` zeichnet es.
    */
   begleiter?: { radius: number; bild: ReactNode };
+  /** Winkel der Kamera um die Figur (3D, Hinter-Kamera): Die Pfeiltasten gehen dann relativ zum Bild, nicht zur Karte */
+  kameraWinkel?: () => number;
   /** Aussehen der Spielfigur in der Kachelansicht (Kennung aus public/bestiarium/figuren); fehlt es, die Zelda-Figur */
   figur?: string;
 }
 
-export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, start, onPos, onSchleichen, begleiter, gehZu }: WeltProps) {
+export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, start, onPos, onSchleichen, begleiter, gehZu, kameraWinkel }: WeltProps) {
   const anfang = start ?? karte.start;
   const [pos, setPos] = useState<Punkt>(anfang);
   const [dir, setDir] = useState<Blick>("runter");
@@ -100,6 +104,8 @@ export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, st
   });
   const aktuell = useRef({ objekte, onAnsprechen, onAufheben, onPos, onSchleichen, pausiert, karte, radius: begleiter?.radius ?? 0 });
   aktuell.current = { objekte, onAnsprechen, onAufheben, onPos, onSchleichen, pausiert, karte, radius: begleiter?.radius ?? 0 };
+  const winkelRef = useRef(kameraWinkel);
+  winkelRef.current = kameraWinkel;
 
   const besetzt = useMemo(() => new Set(objekte.filter(o => o.art !== "ding").map(o => `${o.p[0]},${o.p[1]}`)), [objekte]);
   const besetztRef = useRef(besetzt);
@@ -211,7 +217,11 @@ export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, st
       if (!a.pausiert) {
         for (const k of s.tasten) { vx += RICHTUNG[k][0]; vy += RICHTUNG[k][1]; }
         for (const [k, bis] of s.tipp) { if (bis < jetzt) s.tipp.delete(k); else if (!s.tasten.has(k)) { vx += RICHTUNG[k][0]; vy += RICHTUNG[k][1]; } }
-        if (vx || vy) { s.route = []; s.steuer = null; s.zielObjekt = null; }
+        if (vx || vy) {
+          s.route = []; s.steuer = null; s.zielObjekt = null;
+          const w = winkelRef.current?.() ?? 0;   // Hinter-Kamera: oben heißt »von der Kamera weg«
+          if (w) { const c = Math.cos(w), sn = Math.sin(w); [vx, vy] = [vx * c + vy * sn, -vx * sn + vy * c]; }
+        }
         else if (s.steuer) {
           const dx = s.steuer[0] - L.x, dy = s.steuer[1] - L.y;
           if (Math.hypot(dx, dy) > 0.2) { vx = dx; vy = dy; }

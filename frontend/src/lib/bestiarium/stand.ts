@@ -54,6 +54,12 @@ export interface Stand {
   zeitVersatz?: number;
   /** Schwerer Modus (Einstellung): stärkere Gegner, mehr Belohnung, erschöpfte Dreisterne-Karten */
   schwer?: boolean;
+  /** Fackel ausgeschaltet (sie leuchtet sonst nachts rund um die Figur) */
+  fackelAus?: boolean;
+  /** Rezepte, die es nur einmal gibt und die schon gefertigt wurden (Kennungen der Rezepte) */
+  gefertigt?: string[];
+  /** Errungene Erfolge: Kennung → Zeitpunkt (ms), siehe erfolge.ts */
+  erfolge?: Record<string, number>;
   /** bis wann (ms) niemand ein neues Gerücht erzählt: gemeinsame Abklingzeit nach jedem Gerücht */
   geruechtBis?: number;
   /** Ergebnisse der letzten Duelle (1 Sieg, 0 sonst): davon hängt ab, wie stark die Gegner werden */
@@ -110,7 +116,7 @@ export interface Stand {
    * laufender Gang durch ein Verlies: welches, bei welcher Begegnung man steht, mit welchem Deck man hineingegangen ist, welche
    * Karten davon schon verbraucht sind und für welche Stufe das Verlies gebaut wurde (alte Spielstände: ohne Deck und Stufe)
    */
-  verlies?: { key: string; raum: number; verbraucht: string[]; deck?: string[]; stufe?: number };
+  verlies?: { key: string; raum: number; verbraucht: string[]; deck?: string[]; stufe?: number; funde?: number[]; besiegt?: number[] };
   /** geschaffte Verliese: "<region>:<nr>" → wann zuletzt und wie oft (danach ist es eine Weile leer, dann zieht ein neues Wesen ein) */
   verliese?: Record<string, Besuch>;
 }

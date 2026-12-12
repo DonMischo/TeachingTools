@@ -12,6 +12,7 @@
  *  - Die Figur steht logisch immer auf einem Feld (lauf.ts) und gleitet nur in der Darstellung: Sie bleibt nirgends hängen.
  */
 import * as THREE from "three";
+import { KULTURDOERFER } from "@/lib/bestiarium/kulturdaten";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { baueAvatar, ladeAvatar, type Avatar } from "@/components/gebaeude/avatar";
@@ -26,6 +27,8 @@ export const MODELL_URL = "/modelle/bestiarium/bestiarium.glb";
 import type { Lage } from "../lauf";
 import { webglDa, type Detail } from "./leicht";
 import { handwerkTeile } from "./handwerk3d";
+import { japanTeile } from "./japan3d";
+import { kulturDach, kulturHaus, kulturName, kulturTeile, type KulturBau } from "./kultur3d";
 
 export { webglDa };
 export type { Detail, Lage };
@@ -62,6 +65,8 @@ const KRONE: Record<string, number> = { eiche: 0x4fae4a, linde: 0x72c452, birke:
 /** Baumarten je Region (hell, dunkel) wie in karte_malen.py */
 const ARTEN: Record<string, [Record<string, number>, Record<string, number>]> = {
   village: [{ eiche: 4, linde: 4, birke: 2, tanne: 1, herbst: 0.4 }, {}],
+  village_japan: [{ kirsche: 4, tanne: 4, herbst: 2, birke: 1, linde: 1 }, {}],
+  ...Object.fromEntries(KULTURDOERFER.map(d => [d.region, [d.baeume, {}] as [Record<string, number>, Record<string, number>]])),
   city: [{ linde: 5, eiche: 3, birke: 2, kirsche: 1 }, {}],
   waters: [{ weide: 3, birke: 3, linde: 3, eiche: 2, tanne: 1 }, {}],
   castle: [{ eiche: 4, tanne: 3, linde: 2, birke: 1, tot: 0.5 }, {}],
@@ -242,7 +247,12 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
           // Mitte des Grundrisses; Mühle und Bäckerei haben ihr Dach in der Farbe aus der Karte
           const farbe = o.typ === "muehle" ? DACH.rot : o.typ === "schmiede" ? DACH.schiefer : o.typ === "handwerker" ? DACH.gruen : o.typ === "gerberei" ? DACH.orange : DACH.orange;
           out.push({ modell: `hw_${o.typ}`, x: mx, z: vorn - 1.0, farbe });
-        } else if (o.typ === "stadttor") out.push({ modell: "stadttor", x: mx, z: y + 1.5, farbe: DACH.rot });
+        } else if (o.typ === "minka") out.push({ modell: b <= 4 ? "jp_minka4" : "jp_minka", x: mx, z: y + (b <= 4 ? 1.4 : 1.65), farbe: DACH[o.dach ?? "schiefer"] });
+        else if (o.typ === "schrein") out.push({ modell: b <= 4 ? "jp_schrein4" : "jp_schrein", x: mx, z: y + (b <= 4 ? 1.3 : 1.7), farbe: DACH.schiefer });
+        else if (o.typ === "teehaus") out.push({ modell: "jp_teehaus", x: mx, z: y + 1.5, farbe: DACH.stroh });
+        else if (o.typ === "pagode") out.push({ modell: "jp_pagode", x: mx, z: y + 1.5, farbe: o.dach ? kulturDach(o as KulturBau) : DACH.schiefer });
+        else if (kulturHaus(o.typ)) out.push({ modell: kulturName(o as KulturBau), x: mx, z: y + (o.t ?? 3) / 2 - 0.2, farbe: kulturDach(o as KulturBau) });
+        else if (o.typ === "stadttor") out.push({ modell: "stadttor", x: mx, z: y + 1.5, farbe: DACH.rot });
         else if (o.typ === "kathedrale") out.push({ modell: "kathedrale", x: mx, z: vorn - 1.0, farbe: DACH.schiefer });
         else if (o.typ === "bibliothek") out.push({ modell: "bibliothek", x: mx, z: vorn - 1.5, farbe: DACH.kupfer });
         else out.push({ modell: o.typ === "rathaus" ? "rathaus" : "gildenhaus", x: mx, z: vorn - 1.0, farbe: DACH[o.dach ?? "blau"] });
@@ -276,6 +286,12 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
         break;
       case "fahne": out.push({ modell: "fahne", x: x + 0.5, z: y + 0.5, tuch: [0xc0392b, 0x2f6fb5, 0xe0a82e][(x + y) % 3] }); break;
       case "karren": out.push({ modell: "karren", x: x + 1, z: y + 0.5 }); break;
+      case "torii": out.push({ modell: "jp_torii", x: x + 1.5, z: y + 0.5 }); break;
+      case "totem": out.push({ modell: kulturName({ typ: "totem" }), x: x + 0.5, z: y + 0.5 }); break;
+      case "pailou": out.push({ modell: kulturName({ typ: "pailou" }), x: x + 2, z: y + 0.5, farbe: 0x2f7a5a }); break;
+      case "baobab": out.push({ modell: kulturName({ typ: "baobab" }), x: x + 2, z: y + 2.6 }); break;
+      case "stufenbrunnen": out.push({ modell: kulturName({ typ: "stufenbrunnen" }), x: x + 1.5, z: y + 1 }); break;
+      case "steinlaterne": out.push({ modell: "jp_laterne", x: x + 0.5, z: y + 0.5 }); break;
       default: {
         // Verstecke im Umland: uralter Baum, Wurzelhöhle, Quelle …
         const berg = GEBIRGSDING[o.art];
@@ -301,6 +317,8 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
 }
 
 /** Eine Person als 3D-Figur: Lexi (eigenes Modell) oder eine der animierten Figuren aus dem TaskCrawler */
+/** Kamera: fest schräg von oben (Bilderbuch) oder hinter der Figur (Dritte Person; drinnen bleibt es schräg, damit die Kamera nie in Wänden steht) */
+export type KameraArt = "schraeg" | "hinter";
 export interface Person3D { id: string; p: Punkt; figur: "lexi" | "truhe" | "mimik" | Avatar }
 
 export interface Welt3DSzene {
@@ -324,6 +342,13 @@ export interface Welt3DSzene {
   setzeNacht(grad: number): void;
   /** Lager in der Wildnis aufstellen (Feld) oder abbauen (null): Bettrolle, Steinkranz, Feuer mit Licht */
   setzeLager(p: Punkt | null): void;
+  /** Fackel der Spielfigur: warmes, flackerndes Licht rund um sie (nachts) */
+  setzeFackel(an: boolean): void;
+  setzeKamera(art: KameraArt): void;
+  /** Kamera um die Figur drehen: -1 links, 0 still, 1 rechts (Hinter-Kamera) */
+  dreheKamera(richtung: number): void;
+  /** Winkel der Kamera um die Figur (0: Kamera im Süden); Lauflogik dreht die Tasten damit */
+  kameraWinkel(): number;
   /** Zeichnen anhalten; die Szene bleibt im Speicher und kann mit weiter() sofort wieder laufen */
   pause(): void;
   weiter(): void;
@@ -374,19 +399,22 @@ type Sicht = { ort: { value: THREE.Vector3 }; r: { value: number } };
 /** Wasser in Becken und Schalen: wandernde Lichtflecken und ein heller Rand, damit es nicht wie blaue Farbe aussieht */
 function wasserStoff(zeit: { value: number }) {
   const m = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false });
+  const hell = { value: 1 };   // Glanzlichter: nachts gedämpft (setzeNachtIntern über userData.hell)
+  m.userData.hell = hell;
   m.onBeforeCompile = sh => {
     sh.uniforms.uZeit = zeit;
+    sh.uniforms.uHell = hell;
     sh.vertexShader = sh.vertexShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vWelt;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\n{ vec4 wp = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n wp = instanceMatrix * wp;\n#endif\n vWelt = (modelMatrix * wp).xyz; }");
     sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", "#include <common>\nuniform float uZeit; varying vec3 vWelt;")
+      .replace("#include <common>", "#include <common>\nuniform float uZeit; uniform float uHell; varying vec3 vWelt;")
       .replace("#include <color_fragment>", `#include <color_fragment>
         { vec2 p = vWelt.xz * 7.0;
           float w = sin(p.x + uZeit * 1.7 + sin(p.y * 1.3 + uZeit) * 1.6) * sin(p.y - uZeit * 1.3 + sin(p.x * 1.1) * 1.4);
           float ring = sin(length(fract(vWelt.xz * 0.5) - 0.5) * 40.0 - uZeit * 3.0);
           diffuseColor.rgb *= 0.86 + 0.16 * w + 0.05 * ring;
-          diffuseColor.rgb += vec3(0.5) * smoothstep(0.78, 1.0, w); }`);
+          diffuseColor.rgb += vec3(0.5) * smoothstep(0.78, 1.0, w) * uHell; }`);
   };
   m.customProgramCacheKey = () => "bestiarium-wasser";
   return m;
@@ -425,10 +453,14 @@ function stoff(art: number, sicht: Sicht | null, opt: THREE.MeshLambertMaterialP
 }
 
 async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
-  opts: { detail: Detail; ruhig: boolean; lage: () => Lage; personen: Person3D[]; saat?: string; /** Spielfigur (sonst die gespeicherte Figur) */ avatar?: Avatar }): Promise<Welt3DSzene> {
+  opts: { detail: Detail; ruhig: boolean; lage: () => Lage; personen: Person3D[]; saat?: string; /** Spielfigur (sonst die gespeicherte Figur) */ avatar?: Avatar; kamera?: KameraArt }): Promise<Welt3DSzene> {
   const geo = new Map(await ladeTeile());
   // Handwerkshäuser entstehen im Browser (handwerk3d.ts) und stehen wie die Teile des Bausatzes im Verzeichnis
   for (const [n, g] of handwerkTeile()) geo.set(n, g);
+  if ((k.stimmung ?? k.region ?? ort).startsWith("village_")) {   // Kulturdörfer: Pagode und Minka (japan3d.ts), übrige Bauformen je nach Karte (kultur3d.ts)
+    for (const [n, g] of japanTeile()) geo.set(n, g);
+    for (const [n, g] of kulturTeile(k.objekte as never)) geo.set(n, g);
+  }
   const innen = k.innen as Innen | undefined;
   const region = k.stimmung ?? k.region ?? ort;   // Höhlen im Gebirge: Licht, Funken und Felsfarbe wie in »caves«
   const st = innen ? STIMMUNG.innen : STIMMUNG[region] ?? STIMMUNG.tag;
@@ -447,6 +479,15 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   if (st.nebel) szene.fog = new THREE.Fog(st.nebel[0], st.nebel[1] + 16, st.nebel[2] + 16);
   const kamera = new THREE.PerspectiveCamera(30, 1, 6, 80);
   const VERSATZ = innen ? new THREE.Vector3(0, 13.5, 10.2) : new THREE.Vector3(0, 17.5, 14.5);
+  // Dritte Person: nur draußen. Winkel und Drehgeschwindigkeit sind Sache der Szene, die Lauflogik liest den Winkel
+  let kameraArt: KameraArt = innen ? "schraeg" : opts.kamera ?? "schraeg";
+  let kameraYaw = 0, kameraDreh = 0;
+  const waehleKamera = () => {
+    const hinter = kameraArt === "hinter";
+    kamera.fov = hinter ? 52 : 30; kamera.near = hinter ? 0.4 : 6; kamera.far = hinter ? 90 : 80;
+    kamera.updateProjectionMatrix();
+  };
+  waehleKamera();
 
   const hemi = new THREE.HemisphereLight(st.himmel, st.boden, st.hemi);
   szene.add(hemi);
@@ -518,14 +559,15 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     u.fillStyle = "#000"; u.fillRect(kx * q, ky * q, kb * q, kh * q);
     wasserflaechen.push({ maske: new THREE.CanvasTexture(umlandWasser), x: 0, z: 0, b: k.breite, h: k.hoehe });
   }
+  const glanzStoffe: THREE.ShaderMaterial[] = [];   // Wasserglanz und Schaum: nachts gedämpft (setzeNachtIntern)
   for (const wf of wasserflaechen) {
     const maske = wf.maske;
     entsorgen.push(maske);
     const mat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false,
-      uniforms: { maske: { value: maske }, zeit, mass: { value: new THREE.Vector2(wf.b, wf.h) } },
+      uniforms: { maske: { value: maske }, zeit, mass: { value: new THREE.Vector2(wf.b, wf.h) }, hell: { value: 1 } },
       vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
-      fragmentShader: `uniform sampler2D maske; uniform float zeit; uniform vec2 mass; varying vec2 vUv;
+      fragmentShader: `uniform sampler2D maske; uniform float zeit; uniform vec2 mass; uniform float hell; varying vec2 vUv;
         void main(){
           float m = texture2D(maske, vUv).r;
           vec2 p = vUv * mass;
@@ -533,7 +575,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
           float glanz = smoothstep(0.82, 1.0, w) * 0.55 + smoothstep(0.2, 0.9, w) * 0.08;
           float ufer = smoothstep(0.25, 0.6, m) * (1.0 - smoothstep(0.6, 0.95, m));
           float schaum = ufer * (0.25 + 0.25 * sin(zeit * 1.3 + p.x * 4.0 + p.y * 3.0));
-          gl_FragColor = vec4(vec3(1.0), (glanz * smoothstep(0.6, 0.9, m) + schaum) * 0.9);
+          gl_FragColor = vec4(vec3(1.0), (glanz * smoothstep(0.6, 0.9, m) + schaum) * 0.9 * hell);
         }`,
     });
     const wasser = new THREE.Mesh(new THREE.PlaneGeometry(wf.b, wf.h), mat);
@@ -542,6 +584,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     wasser.renderOrder = -1;
     szene.add(wasser);
     entsorgen.push(wasser.geometry, mat);
+    glanzStoffe.push(mat);
   }
 
   // Glühwürmchen und Feenlichter: schwebende Leuchtpunkte in Nacht- und Zauberregionen (nicht sparsam, nicht bei »weniger Bewegung«)
@@ -610,7 +653,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
       const gefaerbt = teil === "dach" || teil === "krone" || teil === "tuch";
       // Nachbarhäuser, deren Dächer und Wände sich überlappen (Traufe, Giebel), liegen sonst genau in einer Ebene und flackern (Z-Fighting):
       // Jedes Gebäude sitzt deshalb um einen winzigen, festen Betrag höher oder tiefer, je nach Platz
-      const gebaeude = /^(fw|steinhaus|gildenhaus|rathaus|kathedrale|bibliothek|scheune|muehle|burg|wehrturm|stadttor|turm|markise)/.test(modell);
+      const gebaeude = /^(kb_|jp_minka|jp_schrein|jp_teehaus|jp_pagode|fw|steinhaus|gildenhaus|rathaus|kathedrale|bibliothek|scheune|muehle|burg|wehrturm|stadttor|turm|markise)/.test(modell);
       liste.forEach((p, n) => {
         const versatz = gebaeude ? (((Math.round(p.x * 7) * 31 + Math.round(p.z * 7) * 17) >>> 0) % 11) * 0.006 : 0;
         hilfe.position.set(p.x, (p.y ?? 0) + versatz, p.z);
@@ -626,7 +669,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
       mesh.computeBoundingSphere();
       szene.add(mesh);
       entsorgen.push(mesh);
-      if (teil !== "licht" && teil !== "wasser" && teil !== "tuch" && !/^(brueckenkopf|m_kerze|m_buecher|m_geschirr|m_leuchter|m_treppe|bruecke|zaun|falltuer|stein|stumpf|stamm|busch|kornfeld|kai|pilzring|heu|laterne|fahne)/.test(modell)) hindernisse.push(mesh);
+      if (teil !== "licht" && teil !== "wasser" && teil !== "tuch" && !/^(brueckenkopf|m_kerze|m_buecher|m_geschirr|m_leuchter|m_treppe|bruecke|zaun|falltuer|stein|stumpf|stamm|busch|kornfeld|kai|pilzring|heu|laterne|jp_laterne|jp_torii|kb_totem|kb_pailou|kb_stufenbrunnen|fahne)/.test(modell)) hindernisse.push(mesh);
       }
     }
   }
@@ -698,6 +741,8 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
 
   // Bodennebel: eine dünne, ziehende Schicht knapp über dem Boden; Grabsteine, Bäume und Figuren ragen heraus
   const NEBEL: Record<string, [number, number]> = { graveyard: [0xb4c0e8, 0.2], moor: [0xc8d8cc, 0.17], dark_forest: [0xa8c4b4, 0.12] };
+  // Der Bodennebel ist unbeleuchtet (eigener Shader): Nachts wird seine Farbe in setzeNachtIntern abgedunkelt, sonst leuchtet er hell durch die Nacht
+  let bodenNebel: { m: THREE.ShaderMaterial; ton: THREE.Color; dichte: number } | null = null;
   if (!innen && NEBEL[region]) {
     const [ton, dichte] = NEBEL[region];
     const m = new THREE.ShaderMaterial({
@@ -723,6 +768,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
       entsorgen.push(nebel.geometry);
     }
     entsorgen.push(m);
+    bodenNebel = { m, ton: new THREE.Color(ton), dichte };
   }
 
   // Innenraum: Rückwand und Seitenwände in voller Höhe, die Vorderwand niedrig — man sieht hinein wie in ein Puppenhaus
@@ -830,7 +876,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   const laternen: THREE.PointLight[] = [];
   if (!innen && fein) {
     for (const p of alle) {
-      if (p.modell !== "laterne" || laternen.length >= 10) continue;
+      if ((p.modell !== "laterne" && p.modell !== "jp_laterne") || laternen.length >= 10) continue;
       const l = new THREE.PointLight(0xffb45a, 0, 10, 1.3);
       l.position.set(p.x, 1.9, p.z);
       l.visible = false;
@@ -898,7 +944,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     const lacheMat = new THREE.MeshBasicMaterial({ map: lache, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
     entsorgen.push(kegelMat, lacheMat);
     for (const p of alle) {
-      if (p.modell !== "laterne") continue;
+      if (p.modell !== "laterne" && p.modell !== "jp_laterne") continue;
       const kg = new THREE.Mesh(kegelGeo, kegelMat);
       kg.position.set(p.x, 1.0, p.z);   // Spitze oben an der Lampe, Öffnung unten am Boden
       kg.visible = false; kg.renderOrder = 5;
@@ -924,6 +970,15 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     mischen(tagFarben.sonne, nachtFarben.sonne, g, sonne.color); sonne.intensity = st.staerke + (0.5 - st.staerke) * g;
     mischen(tagFarben.grund, nachtFarben.grund, g, szene.background as THREE.Color);
     if (szene.fog && nebelTag) mischen(nebelTag, nachtFarben.grund, g, (szene.fog as THREE.Fog).color);
+    // Wasser ist unbeleuchtet: nachts dunkler und mit blassen Glanzlichtern, sonst leuchtet es hell durch die Nacht
+    for (const gm of glanzStoffe) gm.uniforms.hell.value = 1 - 0.85 * g;
+    const wasser = STOFF.wasser as THREE.MeshBasicMaterial;
+    wasser.color.setScalar(1 - 0.7 * g);
+    (wasser.userData.hell as { value: number }).value = 1 - 0.85 * g;
+    if (bodenNebel) {   // Bodennebel nachts dunkel und dünner: kaum noch ein heller Schleier
+      bodenNebel.m.uniforms.farbe.value.copy(bodenNebel.ton).lerp(new THREE.Color(0x0d111c), 0.93 * g);
+      bodenNebel.m.uniforms.dichte.value = bodenNebel.dichte * (1 - 0.3 * g);
+    }
     const brennt = g > 0.35;
     for (const m of kegel) { m.visible = g > 0.1; ((m as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity = (m.geometry.type === "ConeGeometry" ? 0.12 : 0.5) * Math.min(1, g * 1.3); }
     for (const l of laternen) { l.visible = brennt; l.intensity = 26 * Math.max(0, Math.min(1, (g - 0.35) / 0.4)); }
@@ -977,6 +1032,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   let figurAvatar = opts.avatar ?? ladeAvatar();
   let figur = baueFigur(figurAvatar);
   const halter = new THREE.Group();
+  let fackelLicht: THREE.PointLight | null = null;
   halter.add(figur);
   szene.add(halter);
   // weicher Bodenschatten unter der Figur, auch ohne Schattenkarte
@@ -1125,16 +1181,37 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     }
     if (!opts.ruhig) for (const g of leute) if (g.userData.wippt !== undefined) g.position.y = Math.sin(zeit.value * 1.8 + g.userData.wippt) * 0.025 + 0.025;
     const f = opts.ruhig ? 1 : 1 - Math.exp(-dt * 7);
-    blick.x += (klemmX(halter.position.x) - blick.x) * f;
-    blick.z += (klemmZ(halter.position.z) - blick.z) * f;
-    kamera.position.copy(blick).add(VERSATZ);
-    kamera.lookAt(blick.x, 0.7, blick.z);
+    if (kameraArt !== "hinter") {
+      blick.x += (klemmX(halter.position.x) - blick.x) * f;
+      blick.z += (klemmZ(halter.position.z) - blick.z) * f;
+    }
+    if (kameraArt === "hinter") {
+      // Folgekamera: Läuft die Figur im Wesentlichen von der Kamera weg, schwenkt die Kamera sacht hinter sie (nicht beim Drehen von Hand,
+      // nicht beim Seitwärts- oder Rückwärtsgehen: sonst kreist die Kamera mit). Die Tasten gehen relativ zur Kamera, die Richtung bleibt stabil.
+      if (kameraDreh === 0 && l.bewegt) {
+        let dw = winkel + Math.PI - kameraYaw;
+        dw = Math.atan2(Math.sin(dw), Math.cos(dw));
+        if (Math.abs(dw) < 1.75) kameraYaw += dw * Math.min(1, dt * 1.3);
+      }
+      kameraYaw += kameraDreh * dt * 1.9;
+      const ax = Math.max(0, Math.min(k.breite, halter.position.x)), az = Math.max(0, Math.min(k.hoehe, halter.position.z));
+      blick.x += (ax - blick.x) * f; blick.z += (az - blick.z) * f;
+      kamera.position.set(blick.x + Math.sin(kameraYaw) * 8.2, 5.2, blick.z + Math.cos(kameraYaw) * 8.2);
+      kamera.lookAt(blick.x, 1.25, blick.z);
+    } else {
+      kamera.position.copy(blick).add(VERSATZ);
+      kamera.lookAt(blick.x, 0.7, blick.z);
+    }
     kamera.updateMatrixWorld();
     sonne.target.position.copy(blick);
     sonne.position.set(blick.x - 11, 16, blick.z + 9);
     if (wald.schwaden.length) {   // Nebel treibt langsam nach Osten und wickelt am Rand um; die Mondbahnen atmen
       for (let i = 0; i < wald.schwaden.length; i++) { const s = wald.schwaden[i]; s.position.x += dt * (0.12 + (i % 5) * 0.03); if (s.position.x > k.breite + 4) s.position.x = -4; s.position.y = 0.5 + Math.sin(zeit.value * 0.3 + i) * 0.25; }
       for (const b of wald.strahlen) (b.m.material as THREE.MeshBasicMaterial).opacity = b.basis * (0.65 + 0.35 * Math.sin(zeit.value * 0.5 + b.t0));
+    }
+    if (fackelLicht) {   // Die Fackel brennt nachts hell (am Tag kaum zu sehen) und flackert
+      const flackern = 1 + 0.16 * Math.sin(zeit.value * 13) + 0.1 * Math.sin(zeit.value * 21.7);
+      fackelLicht.intensity = fackelLicht.userData.an ? (3 + 17 * nachtGrad) * flackern : 0;
     }
     if (lager && !opts.ruhig) {   // Flackern des Feuers
       const f = 1 + 0.18 * Math.sin(zeit.value * 11) + 0.1 * Math.sin(zeit.value * 17.3);
@@ -1144,7 +1221,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     // Durchsicht um die Figur: Bildschirmort und Tiefe der Figur (Brusthöhe)
     v.set(halter.position.x, 0.7, halter.position.z).project(kamera);
     sicht.ort.value.set((v.x + 1) / 2 * canvas.width, (v.y + 1) / 2 * canvas.height, (v.z + 1) / 2);
-    sicht.r.value = canvas.height * 0.085;
+    sicht.r.value = canvas.height * (kameraArt === "hinter" ? 0.12 : 0.085);
     if (fein && ziel) {
       nach.uniforms.uFokus.value = (v.y + 1) / 2;
       renderer.setRenderTarget(ziel);
@@ -1185,6 +1262,9 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
       return strahl.intersectObjects(hindernisse, false).length > 0;
     },
     durchsicht: () => sicht.r.value / pr,
+    setzeKamera(a) { const neu: KameraArt = innen ? "schraeg" : a; if (neu === kameraArt) return; kameraArt = neu; waehleKamera(); neuMessen = true; },
+    dreheKamera(r) { kameraDreh = r; },
+    kameraWinkel: () => (kameraArt === "hinter" ? kameraYaw : 0),
     beiBild(cb) { beiBild = cb; },
     bindeLage(f) { lageFn = f; },
     setzeLeute(personen) {
@@ -1206,6 +1286,14 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
       cancelAnimationFrame(anfrage);
     },
     setzeNacht(g) { setzeNachtIntern(g); },
+    setzeFackel(an) {
+      if (an && !fackelLicht && !innen) {
+        fackelLicht = new THREE.PointLight(0xffa550, 0, 8, 1.3);
+        fackelLicht.position.set(0.15, 1.35, 0.1);
+        halter.add(fackelLicht);
+      }
+      if (fackelLicht) fackelLicht.userData.an = an;
+    },
     setzeLager(p) {
       if (lager) { szene.remove(lager.gruppe); for (const e of lager.frei) e.dispose(); lager = null; }
       if (!p || innen) return;

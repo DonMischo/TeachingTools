@@ -8,6 +8,7 @@
  *  - maleBoden3D: weicher Farbboden für die 3D-Bühne samt Wassermaske; der Kern liegt dort als eigenes Bild darüber.
  */
 import ATLAS from "@/lib/bestiarium/karten/atlas.json";
+import { KULTURDOERFER } from "@/lib/bestiarium/kulturdaten";
 import { BIOTOP, rausch, type BiotopArt } from "@/lib/bestiarium/umland";
 import type { RegionKarte } from "@/lib/bestiarium/welt";
 
@@ -32,6 +33,8 @@ const DUNKEL_AB: Record<string, number> = { forest: 30, dark_forest: 0, graveyar
 /** Baumarten je Region (hell, dunkel) wie in karte_malen.py */
 const ARTEN: Record<string, [Record<string, number>, Record<string, number>]> = {
   village: [{ eiche: 4, linde: 4, birke: 2, tanne: 1, herbst: 0.4 }, {}],
+  village_japan: [{ kirsche: 4, tanne: 4, herbst: 2, birke: 1, linde: 1 }, {}],
+  ...Object.fromEntries(KULTURDOERFER.map(d => [d.region, [d.baeume, {}] as [Record<string, number>, Record<string, number>]])),
   waters: [{ weide: 3, birke: 3, linde: 3, eiche: 2, tanne: 1 }, {}],
   castle: [{ eiche: 4, tanne: 3, linde: 2, birke: 1, tot: 0.5 }, {}],
   forest: [{ eiche: 4, linde: 3, birke: 2, tanne: 3, herbst: 0.6 }, { dunkeltanne: 5, eiche: 3, dunkel: 3, tot: 0.6 }],

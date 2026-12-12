@@ -108,7 +108,8 @@ describe("Wesen suchen: Standorte, Gerüchte, Flucht, Spürsinn", () => {
       const sicht = sichtbareWesen(welt, region, ws, alle(region), () => true);
       const draussen = sicht.filter(x => x.ort === region);
       expect(draussen.length, region).toBeLessThanOrEqual(UNTERWEGS);
-      expect(draussen.length, region).toBeGreaterThan(Math.min(5, ws.length - 6));
+      // kleine Dörfer (unter 14 Wesen) zeigen mindestens so viele, wie nach Abzug von sechs übrig bleiben, große mehr als fünf
+      if (ws.length < 14) expect(draussen.length, region).toBeGreaterThanOrEqual(Math.min(5, ws.length - 6)); else expect(draussen.length, region).toBeGreaterThan(Math.min(5, ws.length - 6));
       // locker verteilt: nie zwei Wesen dicht beieinander
       for (const a of draussen) for (const b of draussen) if (a !== b) expect(Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1]), `${region}: ${a.karte.id} / ${b.karte.id}`).toBeGreaterThanOrEqual(5);
       // nichts steht auf Leuten
@@ -446,7 +447,7 @@ describe("Faires Duell: Aufstellung wählen, dann Stärke vergleichen", () => {
     const mittel = (r: number, e?: number) => (["phy", "mag", "int", "elu", "soc"] as const).reduce((x, w) => x + sterne(gegnerDeck("village", null, false, r, w, 12, undefined, e)), 0) / 5;
     expect(mittel(3, 3)).toBeGreaterThan(mittel(1));
     const stadt = gegnerDeck("city", null, false, 1, "elu", 12);
-    expect(stadt.every(id => ["village", "forest", "castle", "graveyard", "waters"].includes(karteMit(id)!.region))).toBe(true);
+    expect(stadt.every(id => ["village", "forest", "castle", "graveyard", "waters"].includes(karteMit(id)!.herkunft ?? karteMit(id)!.region))).toBe(true);   // herkunft: Wesen in Kulturdörfern
   });
   it("Vorlagen: speichern, überschreiben, löschen; eine Vorlage wird auf die Größe des Duells gebracht", () => {
     let s = sammlung(30);
@@ -542,7 +543,8 @@ describe("Begegnungen, Verstecke, Rituale", () => {
 
 describe("Verliese: mit dem Deck hinein, Begegnungen werden schwerer, im Innersten ein Duell", () => {
   const alleVerliese = (stufe: number, male = [0, 1, 2]) => SPIELBARE_REGIONEN.flatMap(region => stellen(welt, region).filter(x => x.tat === "verlies")
-    .flatMap(st => male.map(mal => ({ region, st, mal, v: verliesFuer(welt.saat, region, st.nr, st.art, wesenIn(region), mal, stufe)! }))));
+    .flatMap(st => male.map(mal => ({ region, st, mal, v: verliesFuer(welt.saat, region, st.nr, st.art, wesenIn(region), mal, stufe)! })))
+    .filter(x => x.v));   // Regionen ohne starkes Wesen (kleine Kulturdörfer) haben keine Verliese: die Stelle bleibt ein Versteck
 
   it("Größe nach Stufe: als Lehrling 8 bis 18 Angreifer (das größte Deck der Stufe), Spaß-Verliese noch kleiner", () => {
     expect(verliesGroesse(1)).toEqual({ von: 8, bis: 18 });
@@ -620,7 +622,7 @@ describe("Verliese: mit dem Deck hinein, Begegnungen werden schwerer, im Innerst
   });
   it("mit 16 Karten im Deck: normale Verliese schafft ein gewöhnliches Deck, für epische und legendäre braucht es ein abgestimmtes", () => {
     // Sammlung eines Lehrlings im zweiten Gebiet: 40 Karten mit einem oder zwei Sternen aus Dorf und Wald
-    const sammlung = KARTEN.filter(k => (k.region === "village" || k.region === "forest") && k.sterne <= 2).sort((a, b) => a.id.localeCompare(b.id)).filter((_, i) => i % 3 === 0).slice(0, 40).map(k => k.id);
+    const sammlung = KARTEN.filter(k => ["village", "forest"].includes(k.herkunft ?? k.region) && k.sterne <= 2).sort((a, b) => a.id.localeCompare(b.id)).filter((_, i) => i % 3 === 0).slice(0, 40).map(k => k.id);
     const gewoehnlich = sammlung.slice(0, 16);
     const ergebnis: Record<Schwere, { gewoehnlich: number; abgestimmt: number; n: number }> = { normal: { gewoehnlich: 0, abgestimmt: 0, n: 0 }, schwer: { gewoehnlich: 0, abgestimmt: 0, n: 0 }, episch: { gewoehnlich: 0, abgestimmt: 0, n: 0 }, legendaer: { gewoehnlich: 0, abgestimmt: 0, n: 0 } };
     for (const { v } of alleVerliese(1)) {

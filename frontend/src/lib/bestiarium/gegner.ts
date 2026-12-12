@@ -7,6 +7,8 @@ import { WERTE, type Karte, type Text, type Wert } from "./daten";
 import { besterWert, ORTE, type OrtArt, type Stufe as KiStufe } from "./duell";
 import { gebietStufe, stufeNr, type StufeNr } from "./stufen";
 import { DORFLEUTE } from "./welt";
+import { KULTUR_LEUTE, TRAINER_ROLLEN } from "./kulturleute";
+import { kulturStufe } from "./kulturen";
 
 /** Ein Mensch der Welt, den man zum Duell fordern kann: Stufe, Schwerpunkt und sein Spruch dazu */
 export interface Trainer { rang: StufeNr; fokus: Wert; spruch: Text }
@@ -36,6 +38,11 @@ export const TRAINER: Record<string, Trainer> = {
   "waters:mueller": { rang: 2, fokus: "phy", spruch: T("Mehlsäcke tragen macht stark. Im Duell setze ich auf Stärke.", "Hauling sacks of flour makes you strong. In a duel I rely on strength.") },
   "waters:faehrfrau": { rang: 2, fokus: "soc", spruch: T("Auf der Fähre hört man alle Geschichten. Wer gut reden kann, kommt bei mir ans andere Ufer: Charme.", "On the ferry you hear every story. Good talkers reach the other shore with me: charm.") },
   // Mythischer Wald
+  // Bergdorf in Japan (Stufe 2)
+  "village_japan:priester": { rang: 2, fokus: "mag", spruch: T("Ich lese in Rauch und Papierstreifen. Gegen mich hilft Magie.", "I read smoke and paper strips. Magic helps against me.") },
+  "village_japan:teemeisterin": { rang: 2, fokus: "soc", spruch: T("Beim Tee gewinnt, wer zuhören kann. Ich setze auf Charme.", "At tea, whoever listens wins. I rely on charm.") },
+  "village_japan:reisbauer": { rang: 2, fokus: "phy", spruch: T("Reis pflanzt man mit Geduld und Kraft in den Beinen. Gegen mich hilft Stärke.", "Rice is planted with patience and strong legs. Only strength helps against me.") },
+  "village_japan:holzfaeller": { rang: 2, fokus: "elu", spruch: T("Im Hain hört man alles, bevor man es sieht. Ich setze auf Tarnung.", "In the grove you hear everything before you see it. I rely on stealth.") },
   "mythic_forest:druide": { rang: 4, fokus: "mag", spruch: T("Die alten Haine flüstern, und ich höre zu. Gegen mich brauchst du Magie.", "The old groves whisper, and I listen. Against me you need magic.") },
   "mythic_forest:spielmann": { rang: 4, fokus: "soc", spruch: T("Ein Lied öffnet Türen, die kein Schlüssel öffnet. Ich spiele mit Charme.", "A song opens doors no key can. I play with charm.") },
   "mythic_forest:sternenseher": { rang: 5, fokus: "int", spruch: T("Die Sterne sind ein Rätsel, das ich jede Nacht lese. Bring Köpfchen mit.", "The stars are a riddle I read every night. Bring wits.") },
@@ -97,6 +104,11 @@ function weitereTrainer(): Record<string, Trainer> {
 }
 Object.assign(TRAINER, weitereTrainer());
 
+// Kulturdörfer: vier Trainer je Dorf auf der Stufe des Dorfs
+for (const [region, leute] of Object.entries(KULTUR_LEUTE)) {
+  for (const r of TRAINER_ROLLEN) { const p = leute[r]; if (p.fokus && p.spruch) TRAINER[`${region}:${r}`] = { rang: Math.min(5, kulturStufe(region)) as StufeNr, fokus: p.fokus, spruch: p.spruch }; }
+}
+
 /** Kennung eines Trainers auf einer Karte, wenn dort einer steht */
 export const trainerAuf = (ort: string, id: string): string | undefined => (TRAINER[`${ort}:${id}`] ? `${ort}:${id}` : undefined);
 
@@ -111,12 +123,22 @@ export const trainerBesiegt = (liste: string[] | undefined, key: string): boolea
 
 /** Stufe der Hüter je Region: die ersten Kapitel sind leichter */
 export const HUETER_RANG: Record<string, StufeNr> = {
-  village: 1, forest: 2, waters: 2, mythic_forest: 5, dark_forest: 3, moor: 3, graveyard: 3, caves: 3, castle: 4, mountains: 4,
+  village: 1, village_japan: 3, forest: 2, waters: 2, mythic_forest: 5, dark_forest: 3, moor: 3, graveyard: 3, caves: 3, castle: 4, mountains: 4,
 };
 
-/** Stufe eines Wesens, das zum Duell fordert: ein bis drei Sterne, Legenden stehen darüber */
-export function wesenRang(k: Karte, legendaer = false): StufeNr {
-  return legendaer || k.begegnung === "legendary_duel" ? 4 : (Math.min(3, Math.max(1, k.sterne)) as StufeNr);
+// Hüter der Kulturdörfer: eine Stufe über dem Dorf
+for (const region of Object.keys(KULTUR_LEUTE)) HUETER_RANG[region] = Math.min(5, kulturStufe(region) + 1) as StufeNr;
+
+/**
+ * Stufe eines Wesens, das zum Duell fordert. Mit `region` richtet sie sich nach den Leuten dort: Ein Zwei-Sterne-Wesen spielt so stark wie
+ * die Trainer des Gebiets (gebietStufe), ein Ein-Stern-Wesen eine Stufe darunter, ein Drei-Sterne-Wesen eine darüber, Legenden zwei darüber.
+ * Es hat dabei weder studierte Karten noch Ausrüstung (das haben nur Trainer und Hüter). Ohne `region`: wie früher nach den Sternen.
+ */
+export function wesenRang(k: Karte, legendaer = false, region?: string): StufeNr {
+  const legende = legendaer || k.begegnung === "legendary_duel";
+  if (!region) return legende ? 4 : (Math.min(3, Math.max(1, k.sterne)) as StufeNr);
+  const stufe = gebietStufe(region) + (legende ? 2 : Math.min(3, Math.max(1, k.sterne)) - 2);
+  return Math.max(1, Math.min(5, stufe)) as StufeNr;
 }
 
 /**

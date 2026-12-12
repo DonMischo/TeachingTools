@@ -23,6 +23,8 @@ export const SELTENHEIT: Record<Seltenheit, { name: Text; farbe: string; glanz: 
 
 export type DingArt = "gabe" | "ware" | "ausruestung" | "material" | "koeder";
 export interface Ding {
+  /** Gibt es nur einmal: nicht verkäuflich, das Rezept lässt sich nur einmal fertigen */
+  einmalig?: boolean;
   name: Text; icon: string; seltenheit: Seltenheit; art: DingArt;
   /** Wert in Talern: Kaufpreis beim Händler; verkauft bringt es die Hälfte */
   preis: number;
@@ -69,6 +71,7 @@ const KOEDER_DINGE: Record<string, Ding> = {
   koeder_samt: ware("🌹", "Samtköder", "Velvet lure", "magisch", 120, "Duftet nach Rosen und dunklem Wein. Wer ihn riecht, wird nachts unruhig.", "Smells of roses and dark wine. Whoever smells it grows restless at night."),
   koeder_silber: ware("🎻", "Silberzungen-Köder", "Silver-tongue lure", "magisch", 120, "Klingt, als flüstere jemand dein Lieblingslied. Nur etwas für die Nacht.", "Sounds as if someone were whispering your favourite song. Strictly for the night."),
   bettrolle: ware("🏕️", "Bettrolle", "Bedroll", "ungewoehnlich", 40, "Eine Rolle aus Wolle und Leder: Draußen im Freien ausgerollt, schläfst du bis zum Morgen oder bis zur Nacht.", "A roll of wool and leather: unrolled in the wild, you sleep until morning or until night."),
+  fackel: { ...ware("🔥", "Fackel", "Torch", "ungewoehnlich", 30, "Eine Fackel aus Holz, Wolle und Harz. Nachts leuchtet sie rund um dich: Du siehst weiter und Wesen, die das Dunkel lieben, sehen dich zuerst nicht mehr. Man baut sie nur einmal.", "A torch of wood, wool and resin. At night it lights the area around you. You only make it once."), einmalig: true },
   koeder_zucker: ware("🍬", "Zuckerköder", "Sugar lure", "ungewoehnlich", 25, "Klebrig, süß und unwiderstehlich für alles Kleine mit Hörnern.", "Sticky, sweet and irresistible to anything small with horns."),
   koeder_klapper: ware("🔔", "Klapperköder", "Rattle lure", "ungewoehnlich", 30, "Scheppert und klappert. Geister hassen Lärm so sehr, dass sie kommen, um ihn abzustellen.", "Clatters and jingles. Ghosts hate noise so much that they come to stop it."),
 };
@@ -137,7 +140,7 @@ const GESCHMIEDET: Record<string, Ding> = {
 };
 
 /** Was die Schmiede aus Zutaten macht (Zutaten sind Gegenstände der Tasche, auch der Vorgänger) */
-export interface Rezept { id: string; ergebnis: string; zutaten: Record<string, number>; taler: number }
+export interface Rezept { id: string; ergebnis: string; zutaten: Record<string, number>; taler: number; /** nur einmal fertigbar */ einmalig?: boolean }
 const rezept = (ergebnis: string, taler: number, zutaten: Record<string, number>): Rezept => ({ id: ergebnis, ergebnis, taler, zutaten });
 export const REZEPTE: Rezept[] = [
   // magisch (+2): nur gewöhnliches Material, damit man früh schmieden kann
@@ -160,13 +163,17 @@ export const KOEDER_REZEPTE: Rezept[] = [
   rezept("koeder_samt", 60, { feder: 2, bernstein: 1 }),
   rezept("koeder_silber", 80, { silberring: 1, perle: 1 }),
   rezept("bettrolle", 30, { wolle: 3, lederstreifen: 2 }),
+  { ...rezept("fackel", 25, { holz: 2, wolle: 1, honig: 1 }), einmalig: true },
   rezept("koeder_zucker", 15, { honig: 2 }),
   rezept("koeder_klapper", 20, { glocke: 1, kerze: 1 }),
 ];
 export const rezeptFuer = (id: string): Rezept | undefined => [...REZEPTE, ...KOEDER_REZEPTE].find(r => r.id === id);
 /** Fehlt noch etwas? (leer = alles da) */
+/** Ein Rezept, das es nur einmal gibt: schon gefertigt? */
+export const rezeptSchonGefertigt = (s: Stand, r: Rezept): boolean => !!r.einmalig && (!!s.gefertigt?.includes(r.id) || s.tasche.includes(r.ergebnis));
 export function rezeptFehlt(s: Stand, r: Rezept): { id: string; fehlt: number }[] {
   const fehlt: { id: string; fehlt: number }[] = [];
+  if (rezeptSchonGefertigt(s, r)) fehlt.push({ id: "einmalig", fehlt: 1 });
   for (const [id, n] of Object.entries(r.zutaten)) {
     const hat = s.tasche.filter(x => x === id).length;
     if (hat < n) fehlt.push({ id, fehlt: n - hat });
@@ -178,11 +185,12 @@ export function rezeptFehlt(s: Stand, r: Rezept): { id: string; fehlt: number }[
 export function schmieden(s: Stand, id: string): Stand {
   const r = rezeptFuer(id);
   if (!r || rezeptFehlt(s, r).length) return s;
+  const gefertigt = r.einmalig ? [...(s.gefertigt ?? []), r.id] : s.gefertigt;
   let tasche = [...s.tasche];
   for (const [zid, n] of Object.entries(r.zutaten)) for (let i = 0; i < n; i++) tasche.splice(tasche.indexOf(zid), 1);
   const ausruestung = (s.ausruestung ?? []).filter(x => tasche.includes(x));
   tasche = [...tasche, r.ergebnis];
-  return { ...s, taler: (s.taler ?? 0) - r.taler, tasche, ausruestung, geschmiedet: (s.geschmiedet ?? 0) + 1 };
+  return { ...s, taler: (s.taler ?? 0) - r.taler, tasche, ausruestung, gefertigt, geschmiedet: (s.geschmiedet ?? 0) + 1 };
 }
 
 // Ortswahl: je seltener, desto mehr Prozent auf die Deckstärke; das legendäre Stück schenkt eine ganze Wahl
@@ -267,7 +275,7 @@ export function kaufen(s: Stand, id: string): Stand {
 /** Verkauft ein Stück aus der Tasche zum halben Wert. Angelegte Ausrüstung legt man dabei ab, wenn es das letzte Stück war. */
 export function verkaufen(s: Stand, id: string): Stand {
   const i = s.tasche.indexOf(id);
-  if (i < 0) return s;
+  if (i < 0 || DINGE[id]?.einmalig) return s;   // einmalige Dinge (die Fackel) verkauft man nicht
   const tasche = [...s.tasche.slice(0, i), ...s.tasche.slice(i + 1)];
   const ausruestung = tasche.includes(id) ? s.ausruestung : (s.ausruestung ?? []).filter(x => x !== id);
   return { ...s, tasche, ausruestung, taler: (s.taler ?? 0) + verkaufspreis(id) };

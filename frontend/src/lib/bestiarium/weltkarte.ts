@@ -90,6 +90,8 @@ const ANORDNUNG: string[][] = [
   ["mountains", "castle", "graveyard", "caves"],
   [STADT, "village", "waters", "dark_forest"],
   ["mythic_forest", "forest", "moor"],
+  ["village_japan", "village_china", "village_africa", "village_oceania"],
+  ["village_southeast_asia", "village_steppe", "village_india", "village_middle_east", "village_americas"],
 ];
 export function weltLayout(welt: Welt): Record<string, Punkt> {
   const pos: Record<string, Punkt> = {};

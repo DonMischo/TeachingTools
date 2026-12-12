@@ -29,7 +29,7 @@ const L = {
 };
 const tx = (x: { de: string; en: string }, s: Sprache) => x[s];
 
-export function Fenster({ children, onSchliessen, titel, breit, frei }: { children: ReactNode; onSchliessen(): void; titel: string; /** großes Fenster (Tasche, Karte) */ breit?: boolean; /** Die Welt läuft weiter: Der Hintergrund fängt keine Klicks, und Laufen, E und Enter gehen durch (Karte) */ frei?: boolean }) {
+export function Fenster({ children, onSchliessen, titel, breit, frei, tasten }: { children: ReactNode; /** Laufen, E und Enter erreichen die Szene im Fenster (begehbares Verlies), der Hintergrund bleibt aber ein Hintergrund */ tasten?: boolean; onSchliessen(): void; titel: string; /** großes Fenster (Tasche, Karte) */ breit?: boolean; /** Die Welt läuft weiter: Der Hintergrund fängt keine Klicks, und Laufen, E und Enter gehen durch (Karte) */ frei?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const zu = useRef(onSchliessen);
   zu.current = onSchliessen;
@@ -47,7 +47,7 @@ export function Fenster({ children, onSchliessen, titel, breit, frei }: { childr
   }, []);
   return (
     <div ref={ref} className={`fixed inset-0 z-50 flex items-center justify-center p-3 ${frei ? "bg-black/20 pointer-events-none" : "bg-black/50"}`} role="dialog" aria-modal aria-label={titel}
-      onKeyDown={e => { if (!["i", "b", "m", "c", "escape", ...(frei ? ["w", "a", "s", "d", "e", "arrowup", "arrowdown", "arrowleft", "arrowright", " ", "shift", "enter"] : [])].includes(e.key.toLowerCase())) e.stopPropagation(); }}>   {/* eine aufgeklappte Region der Karte schließt zuerst */}
+      onKeyDown={e => { if (!["i", "b", "m", "c", "escape", ...(frei || tasten ? ["w", "a", "s", "d", "q", "r", "e", "arrowup", "arrowdown", "arrowleft", "arrowright", " ", "shift", "enter"] : [])].includes(e.key.toLowerCase())) e.stopPropagation(); }}>   {/* eine aufgeklappte Region der Karte schließt zuerst */}
       <div className={`card w-full ${frei ? "pointer-events-auto" : ""} ${breit ? "max-w-5xl max-h-[92vh]" : "max-w-xl max-h-[90vh]"} overflow-y-auto p-4 flex flex-col gap-3`}>{children}</div>
     </div>
   );

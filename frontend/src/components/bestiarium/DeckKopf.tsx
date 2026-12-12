@@ -105,7 +105,7 @@ export default function DeckKopf({ stand, sprache, setDeck, setVorlagen }: { sta
             <p>{fort.voll
               ? (de ? `Das Kartenband ist voll. Mehr Karten gibt es erst mit der nächsten Stufe${auf.naechste ? ` (${t(auf.naechste.name, sprache)})` : ""}.` : `The card band is full. More cards come with the next level${auf.naechste ? ` (${t(auf.naechste.name, sprache)})` : ""}.`)
               : (de ? `Noch ${(fort.naechste ?? 0) - fort.leute} besiegte Trainer bis zur nächsten Karte.` : `${(fort.naechste ?? 0) - fort.leute} more trainers to beat for the next card.`)}</p>
-            {hueterHin && <p className="mt-1 font-semibold">🛡️ {de ? `Der nächste Hüter wartet im Gebiet »${t(hueterHin.gebiet, sprache)}«: ${t(hueterHin.name, sprache)}.` : `The next keeper waits in “${t(hueterHin.gebiet, sprache)}”: ${t(hueterHin.name, sprache)}.`}</p>}
+            {hueterHin && <p className="mt-1 font-semibold">🛡️ {de ? `${hueterHin.weiblich ? "Die nächste Hüterin" : "Der nächste Hüter"} wartet im Gebiet »${t(hueterHin.gebiet, sprache)}«: ${t(hueterHin.name, sprache)}.` : `The next keeper waits in “${t(hueterHin.gebiet, sprache)}”: ${t(hueterHin.name, sprache)}.`}</p>}
           </>}><Balken {...kartenBalken} kurz segmente von={vonLeute} titel={de ? "🃏 nächste Karte" : "🃏 next card"} /></TippFeld>
           <Balken {...naechsterStern} kurz segmente titel={dreiProKarte ? (de ? "★ Höchstwert" : "★ maximum") : de ? "★ nächster Stern" : "★ next star"} />
         </div>

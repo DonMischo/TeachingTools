@@ -13,6 +13,17 @@ import GEWAESSER from "./karten/waters.json";
 import MOOR from "./karten/moor.json";
 import HOEHLEN from "./karten/caves.json";
 import GEBIRGE from "./karten/mountains.json";
+import DORF_JAPAN from "./karten/village_japan.json";
+import DORF_AFRICA from "./karten/village_africa.json";
+import DORF_OCEANIA from "./karten/village_oceania.json";
+import DORF_SOUTHEAST_ASIA from "./karten/village_southeast_asia.json";
+import DORF_STEPPE from "./karten/village_steppe.json";
+import DORF_AMERICAS from "./karten/village_americas.json";
+import DORF_CHINA from "./karten/village_china.json";
+import DORF_INDIA from "./karten/village_india.json";
+import DORF_MIDDLE_EAST from "./karten/village_middle_east.json";
+import { KULTUR_LEUTE, ROLLEN } from "./kulturleute";
+import { KULTURDOERFER } from "./kulturdaten";
 import STADT_KARTE from "./karten/city.json";
 import INNEN from "./karten/innen.json";
 import { SPIELBARE_REGIONEN, type Karte, type Text, type WesenText } from "./daten";
@@ -43,6 +54,8 @@ export interface RegionKarte {
   stimmung?: string;
   gebiet?: string;
   name?: Text;
+  /** Kulturdörfer: Platz der Dorfleute je Rolle (vom Karten-Generator gesucht) */
+  leute?: Record<string, Punkt>;
   /** Karte mit Umland (umland.ts): Rechteck des handgebauten Kerns [x, y, Breite, Höhe] */
   kern?: [number, number, number, number];
 }
@@ -58,6 +71,16 @@ export const KARTEN_DER_REGIONEN: Record<string, RegionKarte> = {
   moor: MOOR as unknown as RegionKarte,
   caves: HOEHLEN as unknown as RegionKarte,
   mountains: GEBIRGE as unknown as RegionKarte,
+  // Kulturdörfer (kulturdaten.ts)
+  village_japan: DORF_JAPAN as unknown as RegionKarte,
+  village_africa: DORF_AFRICA as unknown as RegionKarte,
+  village_oceania: DORF_OCEANIA as unknown as RegionKarte,
+  village_southeast_asia: DORF_SOUTHEAST_ASIA as unknown as RegionKarte,
+  village_steppe: DORF_STEPPE as unknown as RegionKarte,
+  village_americas: DORF_AMERICAS as unknown as RegionKarte,
+  village_china: DORF_CHINA as unknown as RegionKarte,
+  village_india: DORF_INDIA as unknown as RegionKarte,
+  village_middle_east: DORF_MIDDLE_EAST as unknown as RegionKarte,
 };
 
 /** Die Hauptstadt: Knotenpunkt aller Teleportsteine, kein eigenes Kapitel. */
@@ -385,6 +408,18 @@ export const DORFLEUTE: Record<string, { id: string; figur: string; /** 3D-Figur
     { id: "jaeger", figur: "townsfolk_m", look: "jaeger_m", p: [40, 30], name: { de: "Jäger Konrad", en: "Konrad the hunter" } },
     { id: "hueter", figur: "bes_hueter_forest", look: "druide_w", p: [44, 14], name: { de: "Waldhüterin Ylva", en: "Ylva, keeper of the forest" } },
   ],
+  village_japan: [
+    { id: "hueter", figur: "bes_hueter_village_japan", look: "druide_w", p: [19, 12], name: { de: "Schreinhüterin Haruka", en: "Haruka, keeper of the shrine" },
+      satz: { de: "Der Schrein ist älter als das Dorf. Wer hier etwas sucht, sollte leise sein und mit offenen Augen gehen.", en: "The shrine is older than the village. If you seek something here, walk quietly and keep your eyes open." } },
+    { id: "priester", figur: "alchemist", look: "gelehrte_m", p: [16, 11], name: { de: "Schreinwächter Daichi", en: "Daichi the shrine guardian" },
+      satz: { de: "Unter dem Torii geht man in die Welt der Geister hinüber. Verneige dich, bevor du das Tor durchquerst.", en: "Beneath the torii you step into the world of spirits. Bow before you pass through the gate." } },
+    { id: "teemeisterin", figur: "townsfolk_f", look: "haendler_w", p: [43, 24], name: { de: "Teemeisterin Sachiko", en: "Sachiko the tea mistress" }, laden: "waren",
+      satz: { de: "Setz dich einen Augenblick. Wer Tee trinkt, hört, was das Dorf flüstert: Füchse, Katzen und alte Schirme, die nachts herumgehen.", en: "Sit for a moment. Whoever drinks tea hears what the village whispers: foxes, cats and old umbrellas that wander by night." } },
+    { id: "reisbauer", figur: "townsfolk_m", look: "bauer_m", p: [45, 9], name: { de: "Reisbauer Kenji", en: "Kenji the rice farmer" },
+      satz: { de: "Auf den Feldern steht ein Strohmann, der mir nicht gehört. Und im Fluss badet etwas, das kein Fisch ist.", en: "A scarecrow stands in my fields that is not mine. And something is bathing in the river that is no fish." } },
+    { id: "holzfaeller", figur: "townsfolk_m", look: "jaeger_m", p: [5, 8], name: { de: "Holzfäller Tarō", en: "Tarō the woodcutter" },
+      satz: { de: "Im Bambushain bleibt man nie allein. Es klopft, wo kein Specht sitzt, und es lacht, wo niemand steht.", en: "You are never alone in the bamboo grove. Something knocks where no woodpecker sits and laughs where nobody stands." } },
+  ],
   mythic_forest: [
     { id: "druide", figur: "alchemist", look: "druide_m", p: [32, 12], name: { de: "Druide Bran", en: "Bran the druid" } },
     { id: "spielmann", figur: "townsfolk_m", look: "barde_m", p: [12, 14], name: { de: "Spielmann Fin", en: "Fin the minstrel" } },
@@ -458,6 +493,12 @@ export const DORFLEUTE: Record<string, { id: string; figur: string; /** 3D-Figur
   ],
 };
 
+// Kulturdörfer: Dorfleute aus kulturleute.ts, Plätze aus der Karte
+for (const [region, leute] of Object.entries(KULTUR_LEUTE)) {
+  const k = KARTEN_DER_REGIONEN[region];
+  DORFLEUTE[region] = ROLLEN.map(r => ({ id: r, figur: leute[r].figur, look: leute[r].look, p: (k.leute?.[r] ?? k.start) as Punkt, name: leute[r].name, satz: leute[r].satz, ...(r === "haendler" ? { laden: "waren" as const } : {}) }));
+}
+
 /**
  * Reisen: Wer den Hüter einer Region besiegt, dem öffnen sich die Wege am Kartenrand in ihre Nachbarregionen
  * (Design-Plan »Story«). In jeder Region steht nahe dem Eingang ein Teleportstein (früher der Wegweiser):
@@ -466,7 +507,7 @@ export const DORFLEUTE: Record<string, { id: string; figur: string; /** 3D-Figur
 export const WEGWEISER: Record<string, Punkt> = Object.fromEntries(Object.entries(KARTEN_DER_REGIONEN).map(([r, k]) => [r, k.stein ?? k.start]));
 export const NACHBARN: Record<string, string[]> = {
   village: ["forest", "castle", "graveyard", "waters"],
-  forest: ["village", "dark_forest", "moor", "mountains"],
+  forest: ["village", "dark_forest", "moor", "mountains", "village_japan"],
   castle: ["village", "graveyard", "mountains"],
   graveyard: ["village", "castle", "caves"],
   waters: ["village", "sea", "moor"],
@@ -474,8 +515,15 @@ export const NACHBARN: Record<string, string[]> = {
   dark_forest: ["forest", "caves"],
   moor: ["forest", "waters"],
   caves: ["graveyard", "dark_forest"],
-  mountains: ["forest", "castle", "mythic_forest"],
+  mountains: ["forest", "castle", "mythic_forest", "village_japan"],
+  village_japan: ["forest", "mountains"],
 };
+
+// Kulturdörfer: Nachbarn aus kulturdaten.ts, in beide Richtungen
+for (const d of KULTURDOERFER) {
+  NACHBARN[d.region] = [...new Set([...(NACHBARN[d.region] ?? []), ...d.nachbarn])];
+  for (const n of d.nachbarn) NACHBARN[n] = [...new Set([...(NACHBARN[n] ?? []), d.region])];
+}
 
 /** Darf man den Weg am Kartenrand von `hier` nach `ziel` schon gehen? Hauptstadt und Dorf sind immer verbunden. */
 export function wegOffen(s: Stand, hier: string, ziel: string): boolean {

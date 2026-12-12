@@ -1,0 +1,52 @@
+{
+ "frame": [
+  16,
+  32
+ ],
+ "marker": {
+  "haut1": "#fa0c14",
+  "haut2": "#fa1519",
+  "haar1": "#fa1e1e",
+  "haar2": "#fa2723",
+  "oberA": "#fa3028",
+  "oberB": "#fa392d",
+  "oberC": "#fa4232",
+  "zier1": "#fa4b37",
+  "zier2": "#fa543c",
+  "hose1": "#fa5d41",
+  "hose2": "#fa6646"
+ },
+ "haar": [
+  "kurz",
+  "kahl",
+  "locken",
+  "lang",
+  "zopf",
+  "dutt",
+  "igel",
+  "pagen",
+  "hahn"
+ ],
+ "kleid": [
+  "hemd",
+  "streifen",
+  "weste",
+  "schuerze",
+  "kleid",
+  "robe",
+  "mantel",
+  "ruestung"
+ ],
+ "zubehoer": [
+  "keins",
+  "brille",
+  "bart",
+  "schnauz",
+  "band",
+  "kappe",
+  "spitzhut",
+  "krone",
+  "umhang",
+  "schal"
+ ]
+}

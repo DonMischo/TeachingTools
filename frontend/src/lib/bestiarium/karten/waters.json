@@ -21,7 +21,7 @@
   "TT.......,..~~~.*...,.....,...~~~~~~~.~~~~~~~~~~~TTT",
   "TT.......,.~~~......,.....,*..~~~~~~~~~~~~~~~~~~~TTT",
   ",,,,,,,,,,,bbb,,,,,,,,,,,,,,,~~~~~~~~~~~~~~~~~~~~~TT",
-  "T........,.~~~...T.**.T*..,...~~~~~~~~~~~~~~~~~~~..T",
+  "T........,.~~~...T.**.T*..,...~~~~~~~~~~~~~~~~~~~..,",
   "TT*......,T~~~.......O....,..T~~~~~~~~~~~~~~~~~~~.TT",
   "TT.......,.~~~.MMM.....RR.,.*.~~~~~~~~~~~~~~~~~~~.TT",
   "TTRR.RR.*,..~~~MMMT....RR.,...~~~~~~~~~~~~~~~~~~~.TT",
@@ -36,8 +36,8 @@
   "TT.....~......T..~~~.~~~~~,..*..T*.....~..........TT",
   "TT.....*........T~~~...~..,.....T.T...........*...TT",
   "TTT.T*.T........T~~~......,,,,,,,,,,,,,,,,,,,,,,,.TT",
-  "TTTTTT.TTT.TT.TT~~~TTTTTTT,TTTTTTTOTTTTTTTTT.TTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTT,TTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTT.TTT.TT.TT~~~TTTTTTT,TTTT,TTOTTTTTTTTT.TTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTT,TTTT,TTTTTTTTTTTTTTTTTTTT"
  ],
  "gebiete": {
   "rivers": [
@@ -139,6 +139,28 @@
    "ziel": "moor",
    "an": [
     12,
+    1
+   ]
+  },
+  {
+   "p": [
+    51,
+    19
+   ],
+   "ziel": "village_africa",
+   "an": [
+    1,
+    17
+   ]
+  },
+  {
+   "p": [
+    31,
+    35
+   ],
+   "ziel": "village_oceania",
+   "an": [
+    17,
     1
    ]
   }

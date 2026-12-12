@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { KARTEN, karteMit } from "@/lib/bestiarium/daten";
 import { deckGueltig } from "@/lib/bestiarium/duell";
-import { gegnerDeck } from "@/lib/bestiarium/deck";
+import { gegnerDeck, TRAINER_STERNE } from "@/lib/bestiarium/deck";
 import { fokusText, HUETER_RANG, kannDuell, kiFuerRang, TRAINER, wesenFokus, wesenRang } from "@/lib/bestiarium/gegner";
 import { DORFLEUTE, KARTEN_DER_REGIONEN } from "@/lib/bestiarium/welt";
 import { KARTEN_MAX, STUFEN } from "@/lib/bestiarium/stufen";
@@ -12,9 +12,13 @@ describe("Gegner mit Stufe und Schwerpunkt", () => {
       for (const region of ["village", "forest", "castle"]) {
         const d = gegnerDeck(region, null, false, st.nr);
         expect(d.length, `${region} ${st.nr}`).toBe(st.karten);
-        expect(deckGueltig(d, st.sterneBasis, st.karten), `${region} ${st.nr}`).toBe(true);
+        // Sterne je Karte nach der Stufe des Gegners (TRAINER_STERNE), Hüter +0,3; nie mehr als drei je Karte
+        const sterne = (ids: string[]) => ids.reduce((n, id) => n + (KARTEN.find(k => k.id === id)?.sterne ?? 0), 0);
+        expect(deckGueltig(d, 999, st.karten), `${region} ${st.nr}`).toBe(true);
+        expect(sterne(d), `${region} ${st.nr}`).toBeLessThanOrEqual(Math.round(st.karten * TRAINER_STERNE[st.nr - 1]));
         const h = gegnerDeck(region, null, true, st.nr);
-        expect(deckGueltig(h, st.sterneMax, st.karten), `Hüter ${region} ${st.nr}`).toBe(true);
+        expect(deckGueltig(h, 999, st.karten), `Hüter ${region} ${st.nr}`).toBe(true);
+        expect(sterne(h), `Hüter ${region} ${st.nr}`).toBeLessThanOrEqual(Math.min(st.sterneMax, Math.round(st.karten * (TRAINER_STERNE[st.nr - 1] + 0.3))));
       }
     }
   });

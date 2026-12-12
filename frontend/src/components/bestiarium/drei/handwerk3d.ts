@@ -10,7 +10,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 type Teil = "wand" | "dach" | "ding" | "licht" | "tuch";
 const WEISS = 0xffffff;
 
-class Bauer {
+export class Bauer {
   private liste: Record<Teil, THREE.BufferGeometry[]> = { wand: [], dach: [], ding: [], licht: [], tuch: [] };
 
   private faerbe(g: THREE.BufferGeometry, farbe: number): THREE.BufferGeometry {
@@ -68,6 +68,45 @@ class Bauer {
     gw.computeVertexNormals();
     gw.translate(x, y, z);
     this.liste.wand.push(this.faerbe(gw, 0xe8d8b0));
+    return this;
+  }
+  /**
+   * Walmdach (alle vier Seiten geneigt) mit Überstand und leicht aufgebogenen Ecken, First entlang x; Traufe auf y.
+   * b × t ist die Wandfläche, ueber der Überstand, hoch die Höhe bis zum First, schwung das Aufbiegen der Ecken.
+   */
+  walmdach(b: number, t: number, h: number, x: number, y: number, z: number, farbe: number = WEISS, ueber = 0.35, schwung = 0.12): this {
+    const w = b / 2 + ueber, d = t / 2 + ueber;
+    const r = Math.max(0.05, b / 2 - t / 2);
+    const A = [-w, schwung, d], B = [w, schwung, d], C = [w, schwung, -d], D = [-w, schwung, -d];
+    const mitteVorn = [0, 0, d], mitteHinten = [0, 0, -d];
+    // Eckpunkte auf halber Länge der Traufe liegen etwas tiefer: Die Mitte hängt, die Ecken ragen hoch (geschwungene Traufe)
+    mitteVorn[1] = 0; mitteHinten[1] = 0;
+    const R1 = [-r, h, 0], R2 = [r, h, 0];
+    const fl: number[] = [];
+    const flaeche = (...p: number[][]) => {
+      // Fächer aus dem ersten Punkt; zeigt die Fläche nach unten, wird die Reihenfolge gedreht (Dach ist von außen sichtbar)
+      const n = new THREE.Vector3().crossVectors(new THREE.Vector3(...p[1]).sub(new THREE.Vector3(...p[0])), new THREE.Vector3(...p[2]).sub(new THREE.Vector3(...p[0])));
+      const q = n.y < 0 ? [...p].reverse() : p;
+      for (let i = 1; i < q.length - 1; i++) fl.push(...q[0], ...q[i], ...q[i + 1]);
+    };
+    // vorn und hinten: Trapez über die Traufe mit Mittelpunkt, damit die Traufe in der Mitte tiefer hängt als an den Ecken
+    flaeche(A, mitteVorn, B, R2, R1);
+    flaeche(C, mitteHinten, D, R1, R2);
+    flaeche(D, A, R1);
+    flaeche(B, C, R2);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(fl, 3));
+    g.computeVertexNormals();
+    g.translate(x, y, z);
+    this.liste.dach.push(this.faerbe(g, farbe));
+    return this;
+  }
+  /** Kugel (oder, mit halb = true, Kuppel: obere Hälfte) mit Mittelpunkt (x, y, z) */
+  kugel(teil: Teil, r: number, x: number, y: number, z: number, farbe: number, halb = false, sy = 1): this {
+    const g = halb ? new THREE.SphereGeometry(r, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2) : new THREE.SphereGeometry(r, 14, 10);
+    if (sy !== 1) g.scale(1, sy, 1);
+    g.translate(x, y, z);
+    this.liste[teil].push(this.faerbe(g, farbe));
     return this;
   }
   /** Kegeldach mit Fuß auf y */

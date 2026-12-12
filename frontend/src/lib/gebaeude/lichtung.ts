@@ -160,6 +160,12 @@ export function legeBach(B: number, art: Uint8Array, orte: Punkt[], meide: numbe
     // der Wand). Darum Steg bis 2 Felder über das Ende hinaus, dort ±2 Felder breit; Wasser bleibt Wasser.
     const ueber = BRUECKE_LANG / 2 + 2;
     const feld = (t: number, s: number): [number, number] => [Math.floor(mx + ux * t - uy * s), Math.floor(my + uy * t + ux * s)];
+    // Auflager: Das Deck endet bei ±3,5 Feldern. Dahinter und auf der ganzen Breite (±1,7) muss Land liegen, sonst hängt die
+    // Brücke (besonders schräg über dem Bach) über dem Wasser und reicht nicht ans Ufer.
+    for (const t of [-4.5, -4, -3.5, -3, 3, 3.5, 4, 4.5]) for (const s of [-1.7, -0.85, 0, 0.85, 1.7]) {
+      const [fx, fy] = feld(t, s);
+      if (fx < 1 || fy < 1 || fx >= B - 1 || fy >= B - 1 || wasser[fy * B + fx]) return null;
+    }
     // am Ende der Brücke muss man an Land kommen: Wasser dort heißt, der Bach läuft ein Stück entlang des Pfads
     for (const t of [-ueber, ueber]) {
       const [fx, fy] = feld(t, 0);

@@ -9,7 +9,7 @@ describe("Bestiarium-Decks", () => {
     const s = startkarten("village");
     expect(deckGueltig(s)).toBe(true);
     const ks = s.map(id => karteMit(id)!);
-    expect(ks.every(k => k.region === "village" && k.sterne === 1 && k.begegnung !== "duel")).toBe(true);
+    expect(ks.every(k => (k.herkunft ?? k.region) === "village" && k.sterne === 1 && k.begegnung !== "duel")).toBe(true);
     expect(new Set(ks.map(k => k.klasse)).size).toBeGreaterThanOrEqual(4);
   });
   it("aktuelles Deck nimmt nur eigene Karten und bleibt gültig", () => {

@@ -331,6 +331,37 @@ export type FreiOrt = { art: "raum"; raum: number } | { art: "ziel" } | { art: "
 /** So nah (Welteinheiten) muss man an Station, Tor oder Rückweg stehen */
 export const NAH = 2.6;
 
+/**
+ * Wege über Brücken: Der gefundene Weg schneidet gern die Kurve auf dem Deck, wenn hinter der Brücke abgebogen wird. Darum läuft
+ * er auf jeder Brücke, die er ganz überquert, geradeaus über die Achse: Zwei Pflicht-Wegpunkte liegen kurz hinter beiden Enden des Decks
+ * (Weltmeter), dazwischen gibt es keine weiteren. Abkürzungen und Kurvenschneiden lassen diese Punkte stehen (Lauflogik der Welt).
+ * Beginnt oder endet der Weg auf der Brücke, bleibt er unverändert.
+ */
+export function bruckenPflicht(e: Pick<FreiEbene, "bruecken">, pfad: [number, number][]): { pfad: [number, number][]; pflicht: [number, number][] } {
+  const pflicht: [number, number][] = [];
+  let weg = pfad;
+  const HALB = 3.5 * ZELLE, ENDE = 4.0 * ZELLE;   // Deck ±3,5 Felder, Pflichtpunkt bei ±4 Feldern
+  for (const b of e.bruecken ?? []) {
+    const cx = b.x * ZELLE, cz = b.y * ZELLE, ux = Math.cos(b.winkel), uz = Math.sin(b.winkel);
+    const ts = weg.map(([x, z]) => {
+      const dx = x - cx, dz = z - cz;
+      return { t: dx * ux + dz * uz, s: -dx * uz + dz * ux };
+    });
+    const drauf = (i: number) => Math.abs(ts[i].t) <= HALB + 1.6 && Math.abs(ts[i].s) <= 2.6;
+    let erste = -1, letzte = -1;
+    for (let i = 0; i < weg.length; i++) if (drauf(i)) { if (erste < 0) erste = i; letzte = i; }
+    if (erste < 0) continue;
+    // ganz überquert: vor dem ersten und hinter dem letzten Punkt liegt je eine andere Seite (Start und Ziel sind nicht auf dem Deck)
+    const vor = erste > 0 ? ts[erste - 1].t : ts[erste].t, nach = letzte < weg.length - 1 ? ts[letzte + 1].t : ts[letzte].t;
+    if (erste === 0 || letzte === weg.length - 1 || vor * nach >= 0) continue;
+    const r = Math.sign(nach - vor) || 1;
+    const A: [number, number] = [cx - ux * ENDE * r, cz - uz * ENDE * r], B: [number, number] = [cx + ux * ENDE * r, cz + uz * ENDE * r];
+    weg = [...weg.slice(0, erste), A, B, ...weg.slice(letzte + 1)];
+    pflicht.push(A, B);
+  }
+  return { pfad: weg, pflicht };
+}
+
 /** Mitte eines Ortes in Welteinheiten */
 export function ortMitte(e: FreiEbene, ort: FreiOrt): [number, number] {
   const [x, y] = ort.art === "ziel" ? e.ziel : ort.art === "zurueck" ? e.start : [e.raeume[ort.raum].x, e.raeume[ort.raum].y];

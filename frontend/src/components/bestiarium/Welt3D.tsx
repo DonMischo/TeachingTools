@@ -9,7 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLauf, type WeltProps } from "./lauf";
 import { Leiste } from "./Welt";
-import { holeSzene, verwerfeBuehne, type Person3D, type Welt3DSzene } from "./drei/szene";
+import { holeSzene, verwerfeBuehne, type KameraArt, type Person3D, type Welt3DSzene } from "./drei/szene";
 import type { Detail } from "./drei/leicht";
 import { STREIF_MS } from "@/lib/bestiarium/weltbau";
 import type { Avatar } from "@/components/gebaeude/avatar";
@@ -18,15 +18,20 @@ import type { Avatar } from "@/components/gebaeude/avatar";
 let eingehaengt = 0;
 const FREIGABE_NACH_MS = 20000;
 
-export default function Welt3D(props: WeltProps & { ort: string; detail: Detail; avatar?: Avatar; hinweis?: { laden: string; fehler: string } }) {
+export default function Welt3D(props: WeltProps & { ort: string; detail: Detail; avatar?: Avatar; kamera?: KameraArt; hinweis?: { laden: string; fehler: string } }) {
   const { karte, objekte, pausiert, ort, detail } = props;
-  const { pos, nah, ruhig, lage, begleiterLage, schleicht, schritt, ansprechen, zuObjekt, schleichen, maus } = useLauf(props);
+  const szene = useRef<Welt3DSzene | null>(null);
+  const kamera = props.kamera ?? "schraeg";
+  const kameraRef = useRef(kamera);
+  kameraRef.current = kamera;
+  const { pos, nah, ruhig, lage, begleiterLage, schleicht, schritt, ansprechen, zuObjekt, schleichen, maus } = useLauf({ ...props, kameraWinkel: () => szene.current?.kameraWinkel() ?? 0 });
   const huelle = useRef<HTMLDivElement>(null);
+  const fackelRef = useRef(props.fackel);
+  fackelRef.current = props.fackel;
   const lagerRef = useRef(props.lager);
   lagerRef.current = props.lager;
   const nachtRef = useRef(props.nacht);
   nachtRef.current = props.nacht;
-  const szene = useRef<Welt3DSzene | null>(null);
   const marken = useRef(new Map<string, HTMLElement>());
   const gezeigt = useRef(new Map<string, [number, number]>());
   const letzteMs = useRef(0);
@@ -52,6 +57,15 @@ export default function Welt3D(props: WeltProps & { ort: string; detail: Detail;
   // Figurwechsel: nur die Spielfigur tauschen, die Welt bleibt stehen
   useEffect(() => { szene.current?.setzeFigur(props.avatar); }, [props.avatar]);
   useEffect(() => { szene.current?.setzeNacht(props.nacht ?? 0); }, [props.nacht]);
+  useEffect(() => { szene.current?.setzeKamera(kamera); }, [kamera]);
+  // Q und R drehen die Hinter-Kamera um die Figur (halten); mit gedrückter rechter Maustaste ziehen geht auch
+  useEffect(() => {
+    const runter = (e: KeyboardEvent) => { if ((e.target as HTMLElement)?.closest?.("input,textarea,select")) return; if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(); if (k === "q") szene.current?.dreheKamera(-1); else if (k === "r") szene.current?.dreheKamera(1); };
+    const hoch = (e: KeyboardEvent) => { const k = e.key.toLowerCase(); if (k === "q" || k === "r") szene.current?.dreheKamera(0); };
+    window.addEventListener("keydown", runter); window.addEventListener("keyup", hoch);
+    return () => { window.removeEventListener("keydown", runter); window.removeEventListener("keyup", hoch); szene.current?.dreheKamera(0); };
+  }, []);
+  useEffect(() => { szene.current?.setzeFackel(!!props.fackel); }, [props.fackel]);
   const lagerKey = props.lager ? props.lager.join() : "";
   useEffect(() => { szene.current?.setzeLager(props.lager ?? null); }, [lagerKey]);   // eslint-disable-line react-hooks/exhaustive-deps
   const orteKey = personen.map(p => `${p.id}@${p.p}`).join("|");
@@ -61,7 +75,7 @@ export default function Welt3D(props: WeltProps & { ort: string; detail: Detail;
     let weg = false;
     let s: Welt3DSzene | null = null;
     setZustand("laden");
-    holeSzene(huelle.current!, ort, karte, { detail, ruhig, lage: () => lage.current, personen: personenRef.current, saat: props.saat, avatar: avatarRef.current }).then(neu => {
+    holeSzene(huelle.current!, ort, karte, { detail, ruhig, lage: () => lage.current, personen: personenRef.current, saat: props.saat, avatar: avatarRef.current, kamera: kameraRef.current }).then(neu => {
       if (weg) { neu.pause(); return; }
       s = szene.current = neu;
       let bildNr = 0;
@@ -110,8 +124,10 @@ export default function Welt3D(props: WeltProps & { ort: string; detail: Detail;
           zeiger.style.transform = `translate(${a.x}px, ${a.y}px) translate(-50%, -100%)`;
         }
       });
+      neu.setzeKamera(kameraRef.current);
       neu.setzeNacht(nachtRef.current ?? 0);
       neu.setzeLager(lagerRef.current ?? null);
+      neu.setzeFackel(!!fackelRef.current);
       setZustand("bereit");
     }).catch(() => { if (!weg) setZustand("fehler"); });
     return () => { weg = true; s?.beiBild(null); s?.pause(); szene.current = null; };
@@ -146,6 +162,15 @@ export default function Welt3D(props: WeltProps & { ort: string; detail: Detail;
         {zustand === "bereit" && (
           <span ref={merke("#figur")} className="pointer-events-none absolute left-0 top-0 text-[13px] leading-none" style={{ color: "#fff3b0", textShadow: "0 0 4px #000, 0 0 2px #000", zIndex: 9999, opacity: schleicht ? 0.5 : 1 }}
             aria-label="Spielfigur" role="img" data-feld={`${pos[0]},${pos[1]}`}>▼</span>
+        )}
+        {zustand === "bereit" && kamera === "hinter" && !karte.innen && (
+          <div className="absolute left-2 top-2 flex gap-1" style={{ zIndex: 10000 }}>
+            {([["↶", -1, "Kamera nach links drehen (Q)"], ["↷", 1, "Kamera nach rechts drehen (R)"]] as const).map(([z, r, t]) => (
+              <button key={r} type="button" title={t} aria-label={t} className="btn-secondary w-8 !px-0 !py-0.5 opacity-80"
+                onPointerDown={e => { e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); szene.current?.dreheKamera(r); }}
+                onPointerUp={() => szene.current?.dreheKamera(0)} onPointerCancel={() => szene.current?.dreheKamera(0)}>{z}</button>
+            ))}
+          </div>
         )}
         {zustand !== "bereit" && (
           <div className="absolute inset-0 flex items-center justify-center text-sm" style={{ color: "#f4ecd8" }} role="status">

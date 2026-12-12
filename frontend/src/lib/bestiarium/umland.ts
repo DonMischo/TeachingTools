@@ -57,6 +57,7 @@ const WIESE: Profil = { wand: "T", grund: ".", wald: 0.6, teich: 0.8, blumen: 0.
   biotope: [["uralt", 2], ["baumhoehle", 2], ["wurzelhoehle", 3], ["hohlstamm", 2], ["steinkreis", 1], ["pilzring", 2], ["quelle", 2], ["dickicht", 2], ["felsnadel", 1], ["hoehleneingang", 1], ["ruinenbogen", 1]] };
 const PROFILE: Record<string, Profil> = {
   village: { ...WIESE, feld: 0.7 },
+  village_japan: { ...WIESE, feld: 0.7, wald: 0.56, biotope: [["quelle", 3], ["steinkreis", 3], ["uralt", 3], ["felsnadel", 2], ["wurzelhoehle", 2], ["dickicht", 2], ["hohlstamm", 1], ["pilzring", 1], ["baumhoehle", 1]] },
   waters: { ...WIESE, wald: 0.64, teich: 0.66, biotope: [["quelle", 4], ["wurzelhoehle", 2], ["hohlstamm", 2], ["uralt", 1], ["baumhoehle", 1], ["dickicht", 2], ["steinkreis", 1], ["pilzring", 1], ["felsnadel", 1]] },
   castle: { ...WIESE, wald: 0.55, fels: 0.03, biotope: [["ruinenbogen", 4], ["felsnadel", 3], ["hoehleneingang", 2], ["steinkreis", 2], ["uralt", 1], ["dickicht", 1], ["quelle", 1], ["wurzelhoehle", 1]] },
   forest: { ...WIESE, wald: 0.44, teich: 0.84, einzeln: 0.05, biotope: [["uralt", 3], ["baumhoehle", 4], ["wurzelhoehle", 4], ["hohlstamm", 3], ["pilzring", 2], ["dickicht", 2], ["quelle", 1], ["hoehleneingang", 1], ["steinkreis", 1]] },

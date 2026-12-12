@@ -27,7 +27,7 @@ WURZEL = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 GFX = os.path.join(WURZEL, "frontend", "public", "challenge", "pixel", "gfx")
 ZIEL = os.path.join(WURZEL, "frontend", "public", "bestiarium", "karten")
 KARTEN = os.path.join(WURZEL, "frontend", "src", "lib", "bestiarium", "karten")
-REGIONEN = ["village", "forest", "mythic_forest", "dark_forest", "castle", "graveyard", "waters", "moor", "caves", "mountains", "city"]
+REGIONEN = ["village", "village_japan", "village_africa", "village_oceania", "village_southeast_asia", "village_steppe", "village_americas", "village_china", "village_india", "village_middle_east", "forest", "mythic_forest", "dark_forest", "castle", "graveyard", "waters", "moor", "caves", "mountains", "city"]
 # Kachelnummern ab HB liegen im Höhlenbogen (cave.png), ab IB im Innenraumbogen (Inner.png), je 40 Spalten
 HB, IB = 10000, 20000
 T, F, SPALTEN = 16, 2, 40
@@ -73,6 +73,15 @@ SCHLAMM = ((104, 92, 66), (128, 112, 78), (60, 84, 58))
 # Baumarten je Region: (hell, dunkel) als Gewichte; Bestände entstehen über ein Rauschfeld
 ARTEN = {
     "village": ({"eiche": 4, "linde": 4, "birke": 2, "tanne": 1, "herbst": 0.4}, {}),
+    "village_japan": ({"kirsche": 4, "tanne": 4, "herbst": 2, "birke": 1, "linde": 1}, {}),
+    "village_africa": ({"linde": 3, "weide": 2, "herbst": 3, "eiche": 1}, {}),
+    "village_oceania": ({"weide": 4, "linde": 4, "birke": 1}, {}),
+    "village_southeast_asia": ({"weide": 3, "linde": 4, "kirsche": 1, "birke": 1}, {}),
+    "village_steppe": ({"tanne": 5, "birke": 3, "herbst": 1}, {}),
+    "village_americas": ({"eiche": 3, "tanne": 3, "herbst": 2, "birke": 2}, {}),
+    "village_china": ({"kirsche": 3, "weide": 3, "linde": 2, "tanne": 2}, {}),
+    "village_india": ({"linde": 4, "herbst": 2, "weide": 2, "eiche": 1}, {}),
+    "village_middle_east": ({"linde": 2, "herbst": 3, "weide": 1}, {}),
     "city": ({"linde": 5, "eiche": 3, "birke": 2, "kirsche": 1}, {}),
     "waters": ({"weide": 3, "birke": 3, "linde": 3, "eiche": 2, "tanne": 1}, {}),
     "castle": ({"eiche": 4, "tanne": 3, "linde": 2, "birke": 1, "tot": 0.5}, {}),
@@ -693,7 +702,7 @@ class Maler:
                     self.pflanze(pflanzen.baum(art, rnd.choice(["l", "xl", "xl"]), rnd), cx, fy)
                 continue
             if o["art"] == "bau":    # Stadtgebäude aus bauten.py: Unterkante auf der Vorderkante des Grundrisses
-                mehr = {k: (tuple(v) if isinstance(v, list) else v) for k, v in o.items() if k in ("stock", "dach", "giebel", "laden", "t")}
+                mehr = {k: (tuple(v) if isinstance(v, list) else v) for k, v in o.items() if k in ("stock", "dach", "giebel", "laden", "t", "wand", "tuch", "muster", "kuppel", "spitze", "markise", "bogen", "lang")}
                 b = bauten.bau(o["typ"], o["b"], random.Random(o["saat"]), **mehr)
                 b = b.resize((b.width * F, b.height * F), Image.NEAREST)
                 x0, fy = o["x"] * S + (o["b"] * S - b.width) // 2, (o["y"] + o.get("t", 2)) * S   # Grundriss b × t (sonst b × 2)

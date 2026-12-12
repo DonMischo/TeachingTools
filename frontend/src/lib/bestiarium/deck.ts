@@ -12,7 +12,7 @@ const kraft = (k: Karte) => k.werte.phy + k.werte.mag + k.werte.int + k.werte.el
 
 /** 12 Ein-Stern-Karten der Region, je Klasse reihum, keine Duell-Wesen (die will man selbst gewinnen). */
 export function startkarten(region: string): string[] {
-  const pool = KARTEN.filter(k => k.region === region && k.sterne === 1 && k.begegnung !== "duel" && k.begegnung !== "legendary_duel")
+  const pool = KARTEN.filter(k => (k.herkunft ?? k.region) === region && k.sterne === 1 && k.begegnung !== "duel" && k.begegnung !== "legendary_duel")
     .sort((a, b) => a.id.localeCompare(b.id));
   const nachKlasse = new Map<string, Karte[]>();
   for (const k of pool) nachKlasse.set(k.klasse, [...(nachKlasse.get(k.klasse) ?? []), k]);
@@ -167,22 +167,35 @@ export function gegnerDeck(regionRoh: string, kern: string | null, hueter = fals
   // schwache Wesen am Anfang haben weniger als zwölf Karten (maxKarten, höchstens MIN_GEGNER_KARTEN abwärts)
   const karten = Math.max(MIN_GEGNER_KARTEN, Math.min(gegnerKarten(rang, eigeneKarten, meineStufe), maxKarten ?? Infinity));
   // Trainer (kein Wesen als Kern, kein Hüter): Ihre Karten werden mit der Stufe stärker
-  const trainer = !kern && !hueter && !!fokus;
   // Sterne je Karte: Trainer nach ihrer Stufe, Hüter etwas darüber, wilde Wesen zwei; dazu der Zuschlag (Siegesserie, schwerer Modus), höchstens drei
-  const basis = trainer ? TRAINER_STERNE[stufeNr(rang).nr - 1] : hueter ? TRAINER_STERNE[stufeNr(rang).nr - 1] + HUETER_PLUS : 2;
+  // (wilde Wesen wie ein Trainer ihrer Stufe, aber ohne studierte Karten: Das Studieren und die Ausrüstung bleiben Trainern, Hütern und dir)
+  const basis = hueter ? TRAINER_STERNE[stufeNr(rang).nr - 1] + HUETER_PLUS : TRAINER_STERNE[stufeNr(rang).nr - 1];
   // Dreisterne-Plätze wie bei der Spielerin nach der Stufe (Hüter zwei mehr); wilde Wesen ohne Grenze
   // (der Zuschlag aus Siegesserie und schwerem Modus öffnet je 0,25 Sterne einen weiteren Dreisterne-Platz)
   const extraDrei = Math.round(zuschlag * 4);
-  const dreiLimit = trainer ? stufeNr(rang).dreiMax + extraDrei : hueter ? stufeNr(rang).dreiMax + 2 + extraDrei : Infinity;
+  const dreiLimit = (hueter ? stufeNr(rang).dreiMax + 2 : stufeNr(rang).dreiMax) + extraDrei;
   const drei = Math.min(dreiLimit, karten);
   // mehr als die erlaubten Dreisterne und lauter Zweisterne sind nicht möglich: Das Budget kann nie darüber liegen
   const budget = Math.min(Math.round(karten * Math.min(3, basis + zuschlag)), 3 * drei + 2 * (karten - drei));
-  let pool = KARTEN.filter(k => k.region === region && k.id !== kern).map(k => k.id);
-  // kleine Regionen (Finsterwald: 10 Wesen) leihen sich Karten aus den Nachbarregionen, große Decks brauchen mehr
-  if (pool.length < 2 * karten)
-    pool = [...pool, ...KARTEN.filter(k => NACHBARN[region]?.includes(k.region) && k.id !== kern).map(k => k.id)];
-  if (pool.length < karten + 2)
-    pool = [...new Set([...pool, ...KARTEN.filter(k => k.id !== kern && (SPIELBARE_REGIONEN as readonly string[]).includes(k.region)).map(k => k.id)])];
+  const eigene = KARTEN.filter(k => (k.region === region || k.herkunft === region) && k.id !== kern).map(k => k.id);
+  const nachbarn = [...new Set([...eigene, ...KARTEN.filter(k => NACHBARN[region]?.includes(k.herkunft ?? k.region) && k.id !== kern).map(k => k.id)])];
+  const alle = [...new Set([...nachbarn, ...KARTEN.filter(k => k.id !== kern && (SPIELBARE_REGIONEN as readonly string[]).includes(k.region)).map(k => k.id)])];
+  // Wie viele Sterne kann ein Deck aus diesem Pool höchstens erreichen (Dreisterne-Plätze beachtet)?
+  const erreichbar = (ids: string[]) => {
+    const st = ids.map(id => karteMit(id)?.sterne ?? 0).sort((a, b) => b - a);
+    let drei = 0, n = 0, summe = 0;
+    for (const s of st) {
+      if (n >= karten) break;
+      if (s === 3 && drei >= dreiLimit) continue;
+      if (s === 3) drei++;
+      summe += s; n++;
+    }
+    return summe;
+  };
+  // Alle spielen mit dem, was ihre Stufe verlangt: Gibt ihre Region das Sternebudget nicht her (das Moor hat keine Dreisterne),
+  // leihen sie sich Karten aus den Nachbarregionen und zuletzt aus allen, sonst wäre ein Meister im Moor schwächer als ein Lehrling im Dorf.
+  const taugt = (p: string[]) => p.length >= karten + 2 && erreichbar(p) >= budget * 0.9;
+  const pool = taugt(eigene) ? eigene : taugt(nachbarn) ? nachbarn : alle;
   if (hueter && !fokus) return besteDeck(pool, undefined, budget, karten, dreiLimit);
   const rnd = zufallAus(`gegner:${kern}:${rang}:${fokus ?? ""}`);
   let gemischt = pool.map(id => ({ id, r: rnd() })).sort((a, b) => a.r - b.r).map(x => x.id);
@@ -210,6 +223,16 @@ export function gegnerDeck(regionRoh: string, kern: string | null, hueter = fals
     if (sterne + st + (karten - out.length - 1) > budget) continue;
     if (st === 3 && out.filter(x => karteMit(x)?.sterne === 3).length >= dreiLimit) continue;
     out.push(id); sterne += st;
+  }
+  // Dritte Runde: Fehlen dem Pool der Region die schwachen Karten für die letzten Plätze, kommen Ein- und Zweisterne aus allen Gebieten dazu
+  if (out.length < karten) {
+    const rest = alle.filter(id => !out.includes(id)).sort((x, y) => (karteMit(x)?.sterne ?? 0) - (karteMit(y)?.sterne ?? 0) || x.localeCompare(y));
+    for (const id of rest) {
+      if (out.length >= karten) break;
+      const st = karteMit(id)!.sterne;
+      if (sterne + st + (karten - out.length - 1) > budget) continue;
+      out.push(id); sterne += st;
+    }
   }
   return out;
 }

@@ -4,7 +4,7 @@
  * Hausierer; Mondsilber, Drachenschuppen und andere seltene Stoffe liegen nur in Verliesen, Spaß-Verliesen und als Preis in der Arena.
  */
 import { t, type Sprache } from "@/lib/bestiarium/daten";
-import { DINGE, REZEPTE, rezeptFehlt, schmieden, type Rezept } from "@/lib/bestiarium/gegenstaende";
+import { DINGE, REZEPTE, rezeptFehlt, rezeptSchonGefertigt, schmieden, type Rezept } from "@/lib/bestiarium/gegenstaende";
 import type { Stand } from "@/lib/bestiarium/stand";
 import { Fenster } from "./Begegnung";
 import { DingBild, Zeile } from "./Tasche";
@@ -40,7 +40,7 @@ export function Schmiede({ name, stand, sprache, setStand, onSchliessen, rezepte
                   ))}
                 </div>
                 <button className="btn-primary shrink-0 px-2 py-1 text-sm" disabled={fehlt.length > 0} onClick={() => setStand(s => schmieden(s, r.id))}>
-                  {symbol} {de ? tat.de : tat.en} · 🪙 {r.taler}
+                  {rezeptSchonGefertigt(stand, r) ? `✓ ${de ? "schon gefertigt" : "already made"}` : `${symbol} ${de ? tat.de : tat.en} · 🪙 ${r.taler}`}
                 </button>
               </div>
             } />

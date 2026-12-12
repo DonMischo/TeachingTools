@@ -2,8 +2,8 @@
  "breite": 56,
  "hoehe": 40,
  "raster": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTT,TTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~DDDDTDTTTTTTT::TTTTTT:TT",
+  "TTTT,TTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTT,TTTTTTTTTT",
+  "TTTT,TTTTTTTTTTTTTTTTTTTTTTTTT~~DDDDTDTTTTTTT::TTTTTT:TT",
   "TTTT..TTT.T..T.T.T.TTT.....T.TT~~DDTT:::TTTT::TTTTT:T::,",
   "TTTTT...T...*..T..............:~~DDDTD:::::::TTT::::::TT",
   "TT*.....HHHHH..........RR...T.:~~DDDDDT:::::::TT:T:::TTT",
@@ -20,9 +20,9 @@
   "T.....RR...,......TT.RRT.TT...~~TRR:TT::::::O:::::::T::T",
   "T.....RRT.T,.....T*.TRR...T*..~~::::::::::::::::::::::TT",
   "T..........,.....*T..T.*.....~~TT:T:::::::::,:::::::RRTT",
-  "T..........,.T*..*.*.........~~T:T::TT:::TDD,DDDDT:TRRTT",
-  "T....*.....,..T..............~~::T:::::TT:D:,:DD:T:T::TT",
-  "T,,,,,,,,,,,,,,,,,,,,,,,,,,,bb,,,,,,,,,,,,,,,,,,,,,,,:TT",
+  "T..........,..*..*.*.........~~T:T::TT:::TDD,DDDDT:TRRTT",
+  "T....*.....,.................~~::T:::::TT:D:,:DD:T:T::TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,bb,,,,,,,,,,,,,,,,,,,,,,,:TT",
   "TTT..........*.,.........,..~~:::::::TTT::D:,DDDDT:T::TT",
   "TT.....*.*T..*.,.T.......,..~~T:::::TRR:::D:,DDTT::TTTTT",
   "TT....T.T......,..T...*..,..~~::T:TTTRR:::::,:TT:T::TTTT",
@@ -235,7 +235,7 @@
  ],
  "bild": "/bestiarium/karten/forest.png",
  "stein": [
-  3,
+  14,
   18
  ],
  "ausgaenge": [
@@ -248,6 +248,28 @@
    "an": [
     13,
     38
+   ]
+  },
+  {
+   "p": [
+    4,
+    0
+   ],
+   "ziel": "village_japan",
+   "an": [
+    6,
+    42
+   ]
+  },
+  {
+   "p": [
+    0,
+    20
+   ],
+   "ziel": "village_americas",
+   "an": [
+    54,
+    20
    ]
   },
   {

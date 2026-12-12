@@ -2,7 +2,7 @@
  "breite": 52,
  "hoehe": 36,
  "raster": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTVVVVVVVVVVVVVVVVVVVVVVVVVV",
+  "TT,TTTTTTTTTTTTTTTTTTTTTTTVVVVVVVVVVVVVVVVVVVVVVVVVV",
   "TT.TTTTTT.TTT.TT.TVVTTTTTTuVVuVVVVVVVuVVVVVVVVVuVVVV",
   "TT**..VV.*........VV......uuuuuuuVuuuuuuuuuuuuuuuuVV",
   "TT....VV......T...VV......uuuuVVVVVVVuuuuuuuuuVuuuVV",
@@ -18,7 +18,7 @@
   "TTRR,.VV..,..V..,.VV.,.VVTuuuuuuuVuuuuVuuuuuVVVVVVVV",
   "TTRR,.VV.T,.VV..,.VV.,.VV.uuuuFFuuuuuuuuuuuuVVVVVVVV",
   "TT..,.VV..,.VV..,.VV.,.VV.uuuuFFuuuuuuuuVuuuuuVuRRVV",
-  "TT*T,.VV..,.VVT.,.VV.,*VV.uXuuuuVuuuuuXVVVuuuuuuRRuV",
+  "TT*T,.VV..,.VVT.,.VV.,*VV.uXuuuuVuuuuuXVVVuuuuuuRRu,",
   "TT..,.VV..,.VV..,.VV.,.VV.uuuuuuuuuuuuuuuuuuuuuuuuuV",
   ",,,,,.VV..,.V...,.VV.,OVV.uuuuuuuuuuuuuVVVuuuuuuuuVV",
   "TT..,XVVO.,.OVVV,.VV.,OVV.uXuuuuuuuuuuuuVuuuuuuuuuVV",
@@ -205,6 +205,28 @@
    "an": [
     32,
     1
+   ]
+  },
+  {
+   "p": [
+    2,
+    0
+   ],
+   "ziel": "village_japan",
+   "an": [
+    29,
+    42
+   ]
+  },
+  {
+   "p": [
+    51,
+    16
+   ],
+   "ziel": "village_steppe",
+   "an": [
+    1,
+    26
    ]
   }
  ],

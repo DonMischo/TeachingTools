@@ -62,6 +62,9 @@ export function importiere(text: string): Einlesen {
   stand.lauf = Array.isArray(quelle.lauf) ? (quelle.lauf as unknown[]).map(x => (x === 1 ? 1 as const : 0 as const)).slice(-5) : undefined;
   stand.erschoepft = Array.isArray(quelle.erschoepft) ? texte(quelle.erschoepft).filter(id => karten[id] === "getroffen" || karten[id] === "studiert") : undefined;
   stand.schwer = quelle.schwer === true ? true : undefined;
+  stand.fackelAus = quelle.fackelAus === true ? true : undefined;
+  stand.gefertigt = Array.isArray(quelle.gefertigt) ? texte(quelle.gefertigt) : undefined;
+  stand.erfolge = istObjekt(quelle.erfolge) ? Object.fromEntries(Object.entries(quelle.erfolge).filter(([, z]) => typeof z === "number" && Number.isFinite(z))) as Record<string, number> : undefined;
   if (typeof quelle.zeitVersatz === "number" && Number.isFinite(quelle.zeitVersatz)) stand.zeitVersatz = quelle.zeitVersatz; else delete stand.zeitVersatz;
   const habe = (id: string) => karten[id] === "getroffen" || karten[id] === "studiert";
   if (Array.isArray(quelle.favoriten)) stand.favoriten = texte(quelle.favoriten).filter(id => KARTEN_IDS.has(id));

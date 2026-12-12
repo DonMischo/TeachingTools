@@ -19,7 +19,7 @@
   "TT....,......RR.#ssssssssssssssss#.....s......#T",
   "T.....,..x...RR.#ssssssssssssssss#.....s..O.YYYT",
   "TT....,.....T...ssssssssssssssssss.....sO...YYYT",
-  "T,,,,,,,,,,,,,,,,sssssssssssssssssssssssssssYYYT",
+  ",,,,,,,,,,,,,,,,,sssssssssssssssssssssssssssYYYT",
   "TTT...T..,......ssssssssssssssssss.....s....YYYT",
   "T.....T..,.T....#ssssssssssssssss#.....s......#T",
   "TT..RRT..,.%%%.T#sssssswwwsssssss#.....s......#T",
@@ -200,6 +200,17 @@
    "an": [
     10,
     34
+   ]
+  },
+  {
+   "p": [
+    0,
+    17
+   ],
+   "ziel": "village_middle_east",
+   "an": [
+    54,
+    20
    ]
   }
  ],

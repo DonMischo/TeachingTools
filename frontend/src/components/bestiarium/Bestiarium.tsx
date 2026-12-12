@@ -10,6 +10,7 @@ import { Sprite } from "@/components/challenge/pixel/Sprite";
 import { Sprite as LexiSprite } from "@/components/begleiterin/Sprite";
 import { useGemerkt, usePerson } from "@/hooks/useGemerkt";
 import { useStandMelden } from "@/hooks/useSimStand";
+import { useErfolge } from "./useErfolge";
 import { GEGENSTAENDE, KARTEN, karteMit, REGIONEN, t, texteLaden, type Karte, type Sprache, type Wert, type WesenText } from "@/lib/bestiarium/daten";
 import { abgeben, aufheben, begegnungBeimErscheinen, begleiterRadius, begleiterWaehlen, besucht, gesperrtBis, gewinnKarte, GERUECHT_PAUSE_MS, HINWEIS_PAUSE_MS, beuteKarte, schenkKarte, HAUS_PAUSE_MS, leererStand, STANDORT_PAUSE_MS, SUCH_PAUSE_MS, VERLIES_PAUSE_MS, mitStufe, tauschen, versteckt, zaehlen, type Art, type Stand } from "@/lib/bestiarium/stand";
 import Tausch from "./Tausch";
@@ -18,6 +19,7 @@ import { hausVon } from "@/lib/bestiarium/weltbau";
 import { fokusText, HUETER_RANG, kannDuell, kiFuerRang, schwacheDeckGroesse, TRAINER, trainerAuf, trainerBesiegt, trainerListe, wesenFokus, wesenRang } from "@/lib/bestiarium/gegner";
 import { ersetzeAlteKarten } from "@/lib/bestiarium/stand";
 import { HART_STUDIERT, lohnFaktor, merkeDuell, sterneZuschlag, zaehltFuersLimit, zuschlag } from "@/lib/bestiarium/schwierigkeit";
+import { fackelAn, leuchtet } from "@/lib/bestiarium/licht";
 import { dunkelheit, nachtAm, ZEIT_SCHRITT_MS, phase, tageszeit, uhrzeit, zeitAbgleich } from "@/lib/bestiarium/zeit";
 import { abstandZu, aufstieg, naechsterHueter, kartenLimit, stufeNr, stufeVon, trainerStufe, type StufeNr } from "@/lib/bestiarium/stufen";
 import { useGeteilteWelt } from "./geteilteWelt";
@@ -140,6 +142,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const [stil, setStil] = useGemerkt<Stil>("hp_bestiarium_stil", "3d");
   const [figurId, setFigurId] = useGemerkt<string>("hp_bestiarium_figur2d", STANDARD_FIGUR);
   const [detail, setDetail] = useGemerkt<Detail>("hp_bestiarium_detail", 1);
+  /** 3D-Kamera: hinter der Figur (Dritte Person) oder fest schräg von oben */
+  const [kamera, setKamera] = useGemerkt<"hinter" | "schraeg">("hp_bestiarium_kamera", "hinter");
   const [ton, setTon] = useGemerkt<boolean>("hp_bestiarium_ton", false);
   const [reiter, setReiter] = useState<Reiter>("welt");
   /** Sammelbuch und Deck sind ein Reiter mit Schalter: alle Karten ansehen oder das Deck zusammenstellen */
@@ -204,6 +208,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   /** je Wesen: wie oft es in diesem Besuch schon geflohen ist */
   const [flucht, setFlucht] = useState<Record<string, number>>({});
   const { melden } = useStandMelden("bestiarium");
+  // Haken für Erfolge (erfolge.ts): Das Spiel meldet Ereignisse, die Erfolge selbst sind noch nicht angelegt
+  const erfolge = useErfolge(setStand);
   // Die Landschaft hängt an der Saat: in einer Sitzung der Sitzungscode (alle teilen dieselbe Welt), sonst die feste Saat
   const zugang = useSimZugang();
   const geteilt = useGeteilteWelt(zugang);
@@ -319,7 +325,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   };
   const hueterGegner = (name: string): Gegner => ({ gegner: name, stufe: "schwer", hueter: true, rang: HUETER_RANG[region] ?? 3 });
   const trainerGegner = (name: string, key: string): Gegner => ({ gegner: name, stufe: kiFuerRang(TRAINER[key].rang), rang: TRAINER[key].rang, fokus: TRAINER[key].fokus, trainer: key });
-  const wesenGegner = (k: Karte, art: Art): Gegner => ({ gegner: t(k.name, sprache) || k.id, wesen: k, legende: art === "legendary_duel" ? k.id : undefined, stufe: kiStufe(k, art), rang: wesenRang(k, art === "legendary_duel"), fokus: wesenFokus(k) });
+  const wesenGegner = (k: Karte, art: Art): Gegner => ({ gegner: t(k.name, sprache) || k.id, wesen: k, legende: art === "legendary_duel" ? k.id : undefined, stufe: kiStufe(k, art), rang: wesenRang(k, art === "legendary_duel", region), fokus: wesenFokus(k) });
   /** Arena: Eintritt zahlen, dann gegen einen Meister des Rangs antreten */
   const arenaKampf = (r: ArenaRang) => {
     if (!aktuellesDeck(stand) || (stand.taler ?? 0) < r.eintritt) { setMeldung(de ? "Für die Arena brauchst du ein Deck und den Eintritt." : "The arena needs a deck and the entry fee."); return; }
@@ -470,7 +476,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         label: scheu ? (de ? "Es raschelt …" : "A rustle …") : stand.karten[k.id] === "geruecht" ? t(k.name, sprache) : de ? "Ein Wesen" : "A creature",
         render: () => scheu
           ? <span className="be-funkeln text-2xl" aria-hidden>✨</span>
-          : <span className="be-schweben"><WesenBild karte={k} groesse={k.sprite ? 64 : 44} spiegeln={p[0] > (pos?.[0] ?? 0)} /></span>,
+          : <span className="be-schweben" style={leuchtet(k.id) && dunkel > 0.2 ? { filter: `drop-shadow(0 0 ${Math.round(6 + 8 * dunkel)}px rgba(${leuchtet(k.id)!.farbe.join(",")},.9))` } : undefined}>   {/* leuchtende Wesen glimmen nachts */}
+              <WesenBild karte={k} groesse={k.sprite ? 64 : 44} spiegeln={p[0] > (pos?.[0] ?? 0)} /></span>,
       });
     }
     for (const d of dinge.filter(x => (x.ort ?? region) === ortId)) {
@@ -540,7 +547,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         render: () => istLexi ? <LexiSprite animation="idle" groesse={40} /> : <Sprite src={npcBild(n.figur, n.look)} frame={{ x: 0, y: 0, w: 32, h: 32 }} scale={1.5} /> });
     }
     return os;
-  }, [hier, dinge, funde, truhen, leuteHier, stand, pos, de, sprache, region, ortId, karte, inStadt, schleicht, stellenHier, jetzt, stil]);
+  }, [hier, dinge, funde, truhen, leuteHier, stand, pos, de, sprache, region, ortId, karte, inStadt, schleicht, stellenHier, jetzt, stil, dunkel > 0.2]);
 
   /** Ein Wesen aus einem Ereignis tritt auf: wie jede Begegnung (Gespräch, Duell, Karte) */
   const zeigeStadtWesen = (wesenId: string) => {
@@ -601,6 +608,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
           return;
         }
         setStand(schlafen);
+        erfolge.melde({ typ: "geschlafen", wo: "bett", nachts: nacht });
         ereignisZu();
         setMeldung(nacht ? (de ? "☀️ Es ist Morgen." : "☀️ It is morning.") : (de ? "🌙 Du schläfst, bis es dunkel ist. Jetzt ist Nacht." : "🌙 You sleep until it is dark. It is night now."));
       } },
@@ -624,7 +632,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const lagerMenue = () => {
     const nacht = !!stand.nacht;
     ereignisFenster(de ? "Dein Lager" : "Your camp", [nacht ? (de ? "Das Feuer knistert. Draußen ist es Nacht." : "The fire crackles. It is night outside.") : (de ? "Die Bettrolle liegt bereit, das Feuer brennt klein." : "The bedroll is ready, the fire burns low.")],
-      [{ label: nacht ? (de ? "☀️ Bis zum Morgen schlafen" : "☀️ Sleep until morning") : (de ? "🌙 Bis zur Nacht ausruhen" : "🌙 Rest until night"), haupt: true, tu: () => { ereignisZu(); setStand(s => schlafen(s)); setMeldung(nacht ? (de ? "🏕️ Du schläfst unter freiem Himmel. Es wird Morgen." : "🏕️ You sleep under the open sky. Morning comes.") : (de ? "🏕️ Du ruhst am Feuer, bis die Nacht kommt." : "🏕️ You rest by the fire until night falls.")); } },
+      [{ label: nacht ? (de ? "☀️ Bis zum Morgen schlafen" : "☀️ Sleep until morning") : (de ? "🌙 Bis zur Nacht ausruhen" : "🌙 Rest until night"), haupt: true, tu: () => { ereignisZu(); setStand(s => schlafen(s)); erfolge.melde({ typ: "geschlafen", wo: "lager", nachts: nacht }); setMeldung(nacht ? (de ? "🏕️ Du schläfst unter freiem Himmel. Es wird Morgen." : "🏕️ You sleep under the open sky. Morning comes.") : (de ? "🏕️ Du ruhst am Feuer, bis die Nacht kommt." : "🏕️ You rest by the fire until night falls.")); } },
        { label: de ? "🎒 Lager abbauen" : "🎒 Pack up camp", tu: () => { ereignisZu(); setStand(s => ({ ...s, lager: undefined })); setMeldung(de ? "Du rollst die Bettrolle ein und löschst das Feuer." : "You roll up the bedroll and put out the fire."); } },
        { label: de ? "Weitergehen" : "Move on", tu: ereignisZu }]);
   };
@@ -717,6 +725,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       if (!k) { setGespraech({ wer: n.name[sprache], zeilen: [de ? "Ich habe gerade nichts Neues gehört." : "I haven't heard anything new.", ...(trainerId ? [t(TRAINER[trainerId].spruch, sprache)] : [])], trainer: trainerId }); return; }
       setStand(s => ({ ...mitStufe(s, k.id, "geruecht"), hinweisZeit: { ...s.hinweisZeit, [hinweisKey]: Date.now() }, geruechtBis: Date.now() + GERUECHT_PAUSE_MS }));
       melden.erkundet(`Gerücht gehört: ${t(k.name, "de")}`, "geruechte");
+      erfolge.melde({ typ: "geruecht", id: k.id });
       const wo = fundort(welt, region, wesen, k, sprache, g => t(REGIONEN[region]?.gebiete[g], sprache));
       // Nennt das Gerücht ein Versteck, zeigt sich das Wesen erst, wenn man die Stelle untersucht; sonst steht es an seinem Platz
       const heim = plan.heim.get(k.id);
@@ -731,6 +740,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const geheNach = (ziel: string, an: Punkt) => {
     wechselDurchTuer.current = true;   // ein echter Wechsel durch eine Tür (nicht das Laden des Spielstands beim Start)
     setStand(s => ({ ...s, ort: ziel, region: KARTEN_DER_REGIONEN[regionVon(ziel)] ? regionVon(ziel) : s.region, platz: { ort: ziel, p: an } }));
+    erfolge.melde({ typ: "gebiet_betreten", ort: ziel, region: regionVon(ziel) });
     setPos(an);
   };
   const aufheben_ = (id: string) => {
@@ -850,6 +860,11 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         <span className="inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-sm tabular-nums" title={de ? "Uhrzeit der Spielwelt: alle 2 Sekunden vergehen 5 Spielminuten (ein Tag dauert knapp 10 Minuten). Nachtwesen zeigen sich nur nachts, Tagwesen nur am Tag." : "In-game time: every 2 seconds pass 5 in-game minutes (a day lasts almost 10 minutes). Night creatures only show at night, day creatures only by day."}>
           {{ morgen: "🌅", tag: "☀️", abend: "🌇", nacht: "🌙" }[tageszeit(tagPhase)]} {uhrzeit(tagPhase)}
         </span>
+        {stand.tasche.includes("fackel") && (
+          <button type="button" aria-pressed={fackelAn(stand)} onClick={() => setStand(s => ({ ...s, fackelAus: !s.fackelAus }))}
+            className={`rounded-full border px-2 py-0.5 text-sm ${fackelAn(stand) ? "border-accent bg-accent/10 font-semibold" : "border-line text-muted"}`}
+            title={de ? "Fackel an/aus: Nachts leuchtet sie rund um dich" : "Torch on/off: it lights the area around you at night"}>🔥 {de ? "Fackel" : "Torch"}</button>
+        )}
         {/* Einstellung: schwerer Modus (jederzeit ein- und ausschaltbar) */}
         <button type="button" aria-pressed={!!stand.schwer} onClick={() => setStand(s => ({ ...s, schwer: !s.schwer, erschoepft: undefined }))}
           className={`rounded-full border px-2 py-0.5 text-sm ${stand.schwer ? "border-bad bg-bad/10 font-semibold" : "border-line text-muted"}`}
@@ -869,6 +884,12 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
               <button key={x} type="button" onClick={() => setStil(x)} aria-pressed={stil === x} className={`px-2 py-0.5 rounded-lg ${stil === x ? "bg-accent text-accent-fg" : ""}`}
                 title={x === "3d" ? (de ? "3D-Bühne im Bilderbuch-Stil" : "3D stage in storybook style") : de ? "Ruhige Kachelkarte: weniger Bewegung, alles auf einen Blick" : "Calm tile map: less motion, everything at a glance"}>{l}</button>
             ))}
+            {stil === "3d" && (
+              <button type="button" onClick={() => setKamera(kamera === "hinter" ? "schraeg" : "hinter")} aria-pressed={kamera === "hinter"} className="px-2 py-0.5 rounded-lg border-l border-line"
+                title={de ? "Kamera: hinter der Figur (Dritte Person, Q/R dreht) oder fest schräg von oben. In Gebäuden bleibt sie schräg." : "Camera: behind the character (third person, Q/R rotates) or fixed from above. Stays overhead indoors."}>
+                {kamera === "hinter" ? (de ? "🎥 Dritte Person" : "🎥 Third person") : de ? "🎥 Von oben" : "🎥 Overhead"}
+              </button>
+            )}
             {stil === "3d" && (
               <button type="button" onClick={() => setDetail(detail === 1 ? 0 : 1)} aria-pressed={detail === 1} className="px-2 py-0.5 rounded-lg border-l border-line"
                 title={de ? "Details: »fein« mit Schatten, »sparsam« für Tablets und ältere Geräte" : "Detail: “fine” with shadows, “light” for tablets and older devices"}>
@@ -897,6 +918,12 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
           onEnde={ende => {
             const k = kampf.wesen;
             setStand(s => merkeDuell(s, ende));   // Siegesserie: davon hängt ab, wie stark die nächsten Gegner werden
+            // Erfolge: erst nach der Auszahlung (alle Änderungen des Duellendes sind dann im Spielstand)
+            window.setTimeout(() => {
+              erfolge.melde({ typ: "duell", ergebnis: ende, gegner: kampf.hueter ? "hueter" : kampf.trainer ? "trainer" : kampf.arena ? "arena" : kampf.verlies ? "verlies" : kampf.truhe ? "mimik" : "wesen", rang: kampf.rang, verhaeltnis: kampf.staerke });
+              if (ende === "sieg0" && kampf.hueter) erfolge.melde({ typ: "hueter_besiegt", region });
+              if (ende === "sieg0" && kampf.trainer) erfolge.melde({ typ: "trainer_besiegt", key: kampf.trainer, zaehlt: zaehltFuersLimit(kampf.staerke) });
+            }, 0);
             // Beute: Trainer (beim ersten Sieg) und Mimiken geben eine Karte aus ihrem Deck
             const beute = (): { id: string; doppelt: boolean } | null => {
               const id = beuteKarte(kampf.gegnerDeck, stand, zufallAus(`beute:${kampf.gegner}:${stand.siege ?? 0}`), [MIMIK]);
@@ -1017,20 +1044,20 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       ) : reiter === "welt" ? (
         <div className="relative">
           {/* Nacht: die Welt dunkelt ab; im Raum mit gelöschten Kerzen noch mehr */}
-          {((dunkel > 0.02 && !(stil === "3d" && webglDa() && !karte.innen)) || istDunkel(stand, ortId)) && (
+          {((dunkel > 0.02 && !!karte.innen) || istDunkel(stand, ortId)) && (
             <div aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-xl"
               style={{ opacity: istDunkel(stand, ortId) ? 1 : dunkel, background: istDunkel(stand, ortId) ? "radial-gradient(ellipse at center, rgba(8,10,28,.55) 0%, rgba(4,6,18,.86) 100%)" : "rgba(14,18,52,.42)", mixBlendMode: "multiply", transition: "opacity .6s" }} />
           )}
           {stil === "3d" && webglDa()
-            ? <Welt3D key={ortId + welt.saat} ort={ortId} saat={welt.saat} nacht={dunkel} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} detail={detail} avatar={avatar} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter}
+            ? <Welt3D key={ortId + welt.saat} ort={ortId} saat={welt.saat} nacht={dunkel} fackel={fackelAn(stand)} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} detail={detail} kamera={kamera} avatar={avatar} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter}
                 hinweis={{ laden: de ? "Die Welt wird aufgebaut …" : "Building the world …", fehler: de ? "Die 3D-Ansicht lässt sich hier nicht starten. Wähle oben »Kacheln«." : "The 3D view cannot start here. Choose “Tiles” above." }} />
-            : <Welt figur={figurId} gehZu={gehZu} key={ortId + welt.saat} ort={ortId} saat={welt.saat} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter} />}
+            : <Welt figur={figurId} nacht={dunkel} fackel={fackelAn(stand)} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} key={ortId + welt.saat} ort={ortId} saat={welt.saat} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter} />}
           {meldung && <div className="absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-surface px-3 py-1 text-sm font-semibold shadow" role="status">{meldung}</div>}
         </div>
       ) : (
         <>
         <Sammelbuch modus={buchAnsicht} setDeck={deck => setStand(s => ({ ...s, deck }))} setFavoriten={favoriten => setStand(s => ({ ...s, favoriten }))} setVorlagen={vorlagen => setStand(s => ({ ...s, vorlagen }))} vorn={<BuchSchalter ansicht={buchAnsicht} onWahl={setBuchAnsicht} de={de} kompakt />} studiere={studiere} onStudiereBegonnen={() => setStudiere(null)} stand={stand} sprache={sprache} neu={neu} onBegleiter={id => setStand(s => begleiterWaehlen(s, id))}
-          onStudiert={id => { setStand(s => mitStufe(s, id, "studiert")); melden.geloest("studiert", true, `Studiert: ${t(KARTEN.find(k => k.id === id)?.name, "de")}`); }} />
+          onStudiert={id => { setStand(s => mitStufe(s, id, "studiert")); erfolge.melde({ typ: "studiert", id }); melden.geloest("studiert", true, `Studiert: ${t(KARTEN.find(k => k.id === id)?.name, "de")}`); }} />
         </>
       )}
 
@@ -1046,6 +1073,13 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         );
       })()}
 
+      {/* neuer Erfolg: kurzer Hinweis unten rechts (erst sichtbar, wenn Erfolge angelegt sind) */}
+      {erfolge.anzeige && (
+        <button type="button" onClick={erfolge.schliesse} className="fixed bottom-4 right-4 z-[80] flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-left shadow-xl" role="status">
+          <span className="text-3xl" aria-hidden>{erfolge.anzeige.icon}</span>
+          <span><b className="block">🏆 {t(erfolge.anzeige.name, sprache)}</b><span className="text-sm text-muted">{t(erfolge.anzeige.text, sprache)}</span></span>
+        </button>
+      )}
       {ereignis && (
         <Fenster titel={ereignis.titel} onSchliessen={ereignisZu}>
           <h2 className="text-lg font-bold">{ereignis.titel}</h2>
@@ -1141,7 +1175,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
             <div className="rounded-xl border border-line bg-surface-hover p-2 text-sm" role="status">
               <p>{de ? `🙅 Gegen jemanden wie dich trete ich nicht an: Du bist noch ${stufeNr(meine.nr).name.de}, ich bin ${stufeNr(gegnerRangHier).name.de}. Komm wieder, wenn du weiter bist.`
                 : `🙅 I won't duel someone like you: you are still ${stufeNr(meine.nr).name.en}, I am ${stufeNr(gegnerRangHier).name.en}. Come back when you have progressed.`}</p>
-              {hinweisHueter && <p className="mt-1 text-muted">💡 {de ? `Ein Rat: Such zuerst ${hinweisHueter.name.de} (${t(hinweisHueter.gebiet, "de")}) und besiege ihn oder sie.` : `A tip: first look for ${hinweisHueter.name.en} (${t(hinweisHueter.gebiet, "en")}) and beat them.`}</p>}
+              {hinweisHueter && <p className="mt-1 text-muted">💡 {de ? `Ein Rat: Such zuerst ${hinweisHueter.name.de} (${t(hinweisHueter.gebiet, "de")}) und besiege ${hinweisHueter.weiblich ? "sie" : "ihn"}.` : `A tip: first look for ${hinweisHueter.name.en} (${t(hinweisHueter.gebiet, "en")}) and beat ${hinweisHueter.weiblich ? "her" : "him"}.`}</p>}
             </div>
           )}
           {(gespraech.trainer || gespraech.hueter) && !zuHoch && zuschlag(stand) > 0 && <p className="text-xs text-muted">👁️ {de ? "Er hat dich beobachtet: Sein Deck ist diesmal stärker, weil du zuletzt fast jedes Duell gewonnen hast." : "They have been watching you: their deck is stronger this time because you won almost every recent duel."}</p>}
@@ -1249,7 +1283,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       })()}
 
       {verliesOffen && !kampf && (
-        <VerliesFenster v={verliesOffen} stand={stand} setStand={setStand} sprache={sprache} ruhtBis={stand.verliese?.[verliesOffen.key] ? stand.verliese[verliesOffen.key].zeit + VERLIES_PAUSE_MS : undefined}
+        <VerliesFenster v={verliesOffen} stand={stand} setStand={setStand} sprache={sprache} avatar={avatar} ruhtBis={stand.verliese?.[verliesOffen.key] ? stand.verliese[verliesOffen.key].zeit + VERLIES_PAUSE_MS : undefined}
           onInnerstes={() => { fordere(verliesGegner(verliesOffen)); setVerliesOffen(null); }} onSchliessen={() => setVerliesOffen(null)} />
       )}
 

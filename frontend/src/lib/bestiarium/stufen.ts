@@ -14,6 +14,7 @@
  *  - Sterne: Karten studieren und Duelle gegen starke Wesen (zwei und drei Sterne) gewinnen.
  */
 import { REGIONEN, SPIELBARE_REGIONEN, type Text } from "./daten";
+import { KULTURDOERFER, kulturStufe } from "./kulturen";
 import { DORFLEUTE, regionVon } from "./welt";
 import type { Stand } from "./stand";
 
@@ -46,6 +47,8 @@ const NAMEN: Text[] = [
 ];
 /** So viele Gebiete gehören zu einer Stufe: Der Hüter des letzten hebt die Stufe */
 export const GEBIETE_JE_STUFE = 3;
+/** Die Regionen der Reihe, die die Stufe heben; Kulturdörfer (kulturen.ts) haben ihre eigene Stufe und zählen hier nicht mit */
+const BASIS_REGIONEN = SPIELBARE_REGIONEN.filter(r => !r.startsWith("village_"));
 /** Das größte Deck überhaupt */
 export const KARTEN_MAX = 36;
 
@@ -56,7 +59,7 @@ export const STUFEN: Stufe[] = ([1, 2, 3, 4, 5] as StufeNr[]).map(nr => {
   const karten = 6 + 6 * nr;
   const proOrt = Math.min(5, nr + 1);
   // solange noch nicht alle Gebiete gebaut sind, reicht für die letzte Stufe der letzte spielbare Hüter
-  const ab = Math.min(GEBIETE_JE_STUFE * (nr - 1), SPIELBARE_REGIONEN.length);
+  const ab = Math.min(GEBIETE_JE_STUFE * (nr - 1), BASIS_REGIONEN.length);
   return { nr, name: NAMEN[nr - 1], karten, kartenMax: Math.min(KARTEN_MAX, karten + 6), proOrt, hand: 4 + 2 * proOrt, sterneBasis: karten * 2, sterneMax: karten * 3, ab, sterneSchnitt: SCHNITT[nr - 1], dreiMax: DREI_MAX[nr - 1] };
 });
 export const stufeNr = (nr: number): Stufe => STUFEN[Math.max(1, Math.min(5, Math.round(nr))) - 1];
@@ -64,7 +67,7 @@ export const stufeNr = (nr: number): Stufe => STUFEN[Math.max(1, Math.min(5, Mat
 export const stufeFuerKarten = (n: number): Stufe => [...STUFEN].reverse().find(s => s.karten <= n) ?? STUFEN[0];
 
 /** Besiegte Hüter: Sie heben die Stufe (jeder dritte) */
-export const hueterBesiegt = (s: Stand): number => new Set(s.hueter ?? []).size;
+export const hueterBesiegt = (s: Stand): number => new Set((s.hueter ?? []).filter(r => !r.startsWith("village_"))).size;
 /** Besiegte Leute der Welt (Trainer und Hüter, je einmal): Jeder hebt das Kartenlimit um eins */
 export const leuteBesiegt = (s: Stand): number => new Set(s.trainer ?? []).size + hueterBesiegt(s);
 
@@ -74,6 +77,7 @@ export const SCHRITTE = [1, 2, 4, 8, 12, 16];
 /** Zu welcher Stufe ein Gebiet gehört: Je drei Gebiete der Reihe nach (die Hauptstadt zählt zur ersten). */
 export function gebietStufe(ort: string): StufeNr {
   const r = regionVon(ort);
+  if (KULTURDOERFER.some(d => d.region === r)) return stufeNr(kulturStufe(r)).nr;   // Kulturdörfer: Stufe nach dem Anspruch ihrer Wesen (kulturen.ts)
   const i = (SPIELBARE_REGIONEN as readonly string[]).indexOf(r);
   return stufeNr(i < 0 ? 1 : Math.floor(i / GEBIETE_JE_STUFE) + 1).nr;
 }
@@ -146,8 +150,8 @@ export function aufstieg(s: Stand): { hueter: number; naechste?: Stufe; fehlt: n
 }
 
 /** Wo wartet der nächste Hüter, den man noch nicht besiegt hat? (Reihenfolge der Gebiete) */
-export function naechsterHueter(s: Stand): { region: string; name: Text; gebiet: Text } | undefined {
+export function naechsterHueter(s: Stand): { region: string; name: Text; gebiet: Text; /** eine Hüterin (für »sie«, »die«) */ weiblich: boolean } | undefined {
   const region = SPIELBARE_REGIONEN.find(r => !s.hueter?.includes(r) && DORFLEUTE[r]?.some(n => n.id === "hueter"));
   const n = region ? DORFLEUTE[region].find(x => x.id === "hueter") : undefined;
-  return region && n ? { region, name: n.name, gebiet: REGIONEN[region].name } : undefined;
+  return region && n ? { region, name: n.name, gebiet: REGIONEN[region].name, weiblich: !!n.look?.endsWith("_w") } : undefined;
 }

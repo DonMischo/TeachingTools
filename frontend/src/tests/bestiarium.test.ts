@@ -269,15 +269,17 @@ describe("3D-Ansicht und Klang", () => {
     // Gebirge
     "gipfel1", "gipfel2", "findling", "berghoehle", "stollen", "berghuette", "steinmann", "wegweiser", "bergkiefer", "schneetanne", "gipfelkreuz", "lagerfeuer",
     // Handwerkshäuser der Hauptstadt: entstehen im Browser (drei/handwerk3d.ts), nicht im Bausatz
-    "hw_schmiede", "hw_handwerker", "hw_gerberei", "hw_muehle", "hw_baeckerei"]);
+    "hw_schmiede", "hw_handwerker", "hw_gerberei", "hw_muehle", "hw_baeckerei",
+    // Bergdorf in Japan: ebenfalls im Browser gebaut (drei/japan3d.ts)
+    "jp_minka", "jp_minka4", "jp_schrein", "jp_schrein4", "jp_teehaus", "jp_pagode", "jp_torii", "jp_laterne"]);
 
   it("jeder Ort setzt nur Modelle aus dem Bausatz, und nichts Hohes steht auf einem begehbaren Feld", () => {
     for (const [ort, k] of [...Object.entries(ORTE), ...Object.entries(weltFuer("probe").orte)]) {
       const liste = plaetze(ort, k, 1);
       expect(liste.length, ort).toBeGreaterThan(0);
       for (const p of liste) {
-        expect(BAUSATZ.has(p.modell), `${ort}: ${p.modell}`).toBe(true);
-        if (/^(rund|schlank|weide|tanne|tot|fw|hw_|scheune|muehle|steinhaus|turm|m_)/.test(p.modell) && !/^m_(bogen|kerze|buecher|geschirr|leuchter|treppe)/.test(p.modell)) {
+        expect(BAUSATZ.has(p.modell) || /^kb_/.test(p.modell), `${ort}: ${p.modell}`).toBe(true);   // kb_: Bauformen der Kulturdörfer (drei/kultur3d.ts)
+        if (/^(rund|schlank|weide|tanne|tot|fw|hw_|jp_(minka|schrein|teehaus|pagode)|kb_(rundhaus|speicher|stelzenhaus|flachhaus|moschee|tempelturm|jurte|blockhaus|tipi|langhaus|hofhaus|baobab)|scheune|muehle|steinhaus|turm|m_)/.test(p.modell) && !/^m_(bogen|kerze|buecher|geschirr|leuchter|treppe)/.test(p.modell)) {
           expect(begehbar(k, [Math.floor(p.x), Math.floor(p.z)]), `${ort}: ${p.modell} bei ${p.x},${p.z}`).toBe(false);
         }
       }

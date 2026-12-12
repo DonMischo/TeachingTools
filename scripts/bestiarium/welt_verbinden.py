@@ -22,17 +22,27 @@ BODEN = ".,:*sbfxyu"
 AUSGAENGE = {
     "city": [("S", "village", 0.4, 0.6)],
     "village": [("W", "city", 0.4, 0.8), ("S", "forest", 0.2, 0.8), ("N", "castle", 0.2, 0.5), ("N", "graveyard", 0.75, 1.0), ("E", "waters", 0.3, 0.8)],
-    "forest": [("N", "village", 0.3, 1.0), ("W", "mythic_forest", 0.6, 1.0), ("E", "dark_forest", 0.0, 1.0), ("S", "moor", 0.15, 0.5), ("S", "mountains", 0.6, 0.95)],
+    "forest": [("N", "village", 0.3, 1.0), ("N", "village_japan", 0.0, 0.2), ("W", "village_americas", 0.0, 0.5), ("W", "mythic_forest", 0.6, 1.0), ("E", "dark_forest", 0.0, 1.0), ("S", "moor", 0.15, 0.5), ("S", "mountains", 0.6, 0.95)],
     "mythic_forest": [("E", "forest", 0.0, 1.0), ("S", "dark_forest", 0.5, 1.0)],
     "dark_forest": [("W", "forest", 0.6, 1.0), ("N", "mythic_forest", 0.3, 1.0), ("S", "caves", 0.2, 0.9)],
-    "castle": [("S", "village", 0.3, 0.7), ("E", "graveyard", 0.5, 1.0), ("N", "mountains", 0.55, 0.95)],
+    "castle": [("S", "village", 0.3, 0.7), ("E", "graveyard", 0.5, 1.0), ("N", "mountains", 0.55, 0.95), ("W", "village_middle_east", 0.2, 0.8)],
     "graveyard": [("S", "village", 0.1, 0.6), ("W", "castle", 0.5, 0.9), ("E", "caves", 0.2, 0.8)],
-    "waters": [("W", "village", 0.3, 0.7), ("S", "moor", 0.1, 0.5)],
-    "moor": [("W", "forest", 0.3, 0.7), ("N", "waters", 0.1, 0.45)],
-    "caves": [("W", "graveyard", 0.3, 0.7), ("N", "dark_forest", 0.1, 0.4)],
-    "mountains": [("W", "forest", 0.3, 0.7), ("S", "castle", 0.1, 0.45)],
+    "waters": [("W", "village", 0.3, 0.7), ("S", "moor", 0.1, 0.5), ("E", "village_africa", 0.2, 0.8), ("S", "village_oceania", 0.6, 0.95)],
+    "moor": [("W", "forest", 0.3, 0.7), ("N", "waters", 0.1, 0.45), ("E", "village_southeast_asia", 0.3, 0.8)],
+    "caves": [("W", "graveyard", 0.3, 0.7), ("N", "dark_forest", 0.1, 0.4), ("E", "village_india", 0.2, 0.8)],
+    "mountains": [("W", "forest", 0.3, 0.7), ("S", "castle", 0.1, 0.45), ("N", "village_japan", 0.0, 0.45), ("E", "village_steppe", 0.2, 0.8)],
+    # Kulturdörfer (lib/bestiarium/kulturen.ts)
+    "village_japan": [("S", "forest", 0.0, 0.3), ("S", "mountains", 0.5, 1.0), ("E", "village_china", 0.2, 0.6)],
+    "village_china": [("W", "village_japan", 0.3, 0.7)],
+    "village_africa": [("W", "waters", 0.3, 0.7)],
+    "village_oceania": [("N", "waters", 0.3, 0.7)],
+    "village_southeast_asia": [("W", "moor", 0.3, 0.7)],
+    "village_steppe": [("W", "mountains", 0.3, 0.7)],
+    "village_india": [("W", "caves", 0.3, 0.7)],
+    "village_middle_east": [("E", "castle", 0.3, 0.7)],
+    "village_americas": [("E", "forest", 0.3, 0.7)],
 }
-STEINE = {"village": [2, 24], "forest": [2, 19], "mythic_forest": [2, 13], "dark_forest": [2, 15], "castle": [2, 15], "graveyard": [2, 17], "waters": [2, 16], "moor": [3, 16], "caves": [3, 17], "mountains": [3, 16]}
+STEINE = {"village_japan": [3, 28], "village_china": [3, 28], "village_africa": [3, 28], "village_oceania": [3, 28], "village_southeast_asia": [3, 28], "village_steppe": [3, 28], "village_india": [3, 28], "village_middle_east": [3, 28], "village_americas": [3, 28], "village": [2, 24], "forest": [2, 19], "mythic_forest": [2, 13], "dark_forest": [2, 15], "castle": [2, 15], "graveyard": [2, 17], "waters": [2, 16], "moor": [3, 16], "caves": [3, 17], "mountains": [3, 16]}
 
 # Innenraum je Gebäude: Region → Art → Liste der Vorlagen in der Reihenfolge der Objekte
 INNEN = {

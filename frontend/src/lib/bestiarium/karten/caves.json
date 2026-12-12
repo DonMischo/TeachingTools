@@ -9,7 +9,7 @@
   "VVVVVVVVV,VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVuuuuuuuuuuuVuuVV",
   "VVVVVVVVV,VVVVVVVVVVVVVVVVVVVVuVVVVVVVVVVVVuuVVVVuuVuuVV",
   "VVVVVVVXXuuuuVVuuuuXuVVVVVVuuuuuuuVVVVVVuuuuuVuuVuuuuuVV",
-  "VVVVVVVuuuuuuVVuuuuuuVVVVuuuuuuuuuuuVVVVuuuuuVuuVuuuuuVV",
+  "VVVVVVVuuuuuuVVuuuuuuVVVVuuuuuuuuuuuVVVVuuuuuVuuVuuuuu,,",
   "VVVVVVuuuuuuuuuuuuuuuXuuuuuuuuuuuuuuVVVVuuVVVVuuVVVVuuVV",
   "VVVVVVuuuuuuuuuuuuuuuuuOuuyuuuuuuuuuuVVVuuVuuVuuuuuuuuVV",
   "VVVVVVVuuuuuuVVuuuuuuVVVVuuuuuuuuuuuVVVVuuVuuVuuuuuuuuVV",
@@ -153,6 +153,17 @@
    "an": [
     16,
     30
+   ]
+  },
+  {
+   "p": [
+    55,
+    7
+   ],
+   "ziel": "village_india",
+   "an": [
+    1,
+    26
    ]
   }
  ],

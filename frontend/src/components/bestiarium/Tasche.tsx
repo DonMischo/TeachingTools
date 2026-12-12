@@ -184,7 +184,7 @@ export function Haendler({ name, laden, stand, sprache, setStand, onSchliessen }
 }) {
   const de = sprache === "de";
   const taler = stand.taler ?? 0;
-  const eigen = stapel(stand.tasche);
+  const eigen = stapel(stand.tasche).filter(({ id }) => !DINGE[id]?.einmalig);   // einmalige Dinge verkauft man nicht
   // Zeigt man auf einen Gegenstand, springt die andere Liste zum selben Gegenstand (falls vorhanden) und hebt ihn hervor
   const spiegeln = (e: React.MouseEvent<HTMLDivElement>) => {
     const wurzel = e.currentTarget;
