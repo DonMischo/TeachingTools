@@ -93,6 +93,16 @@ export type KartenArt = "raster" | "genagt" | "lichtung" | "bach" | "hoehle" | "
  */
 export const KARTEN_HOEHE: Partial<Record<KartenArt, number>> = { saal: 4.05, burgsaal: 6.0, tempel: 6.0, hoehle: 8.0, hoehlebach: 8.0, genagt: 8.0 };
 
+/**
+ * Wie weit die Säle sind: Tempel mit weiten Hallen (≥ 12 × 12 Felder = 17 m, bis 28 Felder = 39 m, dazu Kolonnaden 2 Felder
+ * tief), Burg mit großen Sälen (≥ 10, bis 22 Felder), Viktorianisch/Neon mit kompakten Räumen (8 bis 16 Felder).
+ */
+export const SAAL_WAHL = {
+  saal: { wand: 1 },
+  burgsaal: { wand: 1, min: 10, max: 22 },
+  tempel: { wand: 2, vorplatz: true, min: 12, max: 28 },
+} as const;
+
 export interface FreiPlan { ebenen: FreiEbene[] }
 
 const PLATZ_STEMPEL =
@@ -239,7 +249,7 @@ export function baueFreiPlan(zimmer: number[], seed: number, organisch: (boolean
     const s = seed * 131 + i * 17;
     const neu = art === "lichtung" || art === "bach" ? lichtungsEbene(n, s, { bach: art === "bach" })
       : art === "hoehle" || art === "hoehlebach" ? hoehlenEbene(n, s, { bach: art === "hoehlebach" })
-      : art === "saal" || art === "burgsaal" || art === "tempel" ? saalEbene(n, s, { wand: art === "tempel" ? 2 : 1, vorplatz: art === "tempel" })
+      : art === "saal" || art === "burgsaal" || art === "tempel" ? saalEbene(n, s, SAAL_WAHL[art as "saal" | "burgsaal" | "tempel"])
       : null;
     if (neu) return ergaenze(neu, art, s);
     // ein Platz belegt mit Abstand etwa 9×9 grobe Felder

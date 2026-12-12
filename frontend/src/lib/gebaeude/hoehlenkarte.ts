@@ -116,6 +116,12 @@ function versuch(zimmer: number, seed: number, wahl: HoehlenWahl): FreiEbene | n
     if (ringsFrei) art[y * B + x] = WAND;
   }
 
+  // jede Brücke muss an beiden Enden an Land führen (sonst verschwindet sie im Fels)
+  if (bruecken?.some(b => [-1, 1].some(v => {
+    const x = Math.floor(b.x + Math.cos(b.winkel) * v * 4.5), y = Math.floor(b.y + Math.sin(b.winkel) * v * 4.5);
+    return art[y * B + x] === WAND || !!wasser?.[y * B + x];
+  }))) return null;
+
   const raeume = stationenNachWeg(e, pos[0], g.stationen.map(k => pos[k]), HALLE);
   if (!raeume) return null;
   e.raeume = raeume;
