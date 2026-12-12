@@ -5,6 +5,7 @@
  * nichts (kein Rendern, kein Aufwand).
  */
 import { useCallback, useEffect, useState } from "react";
+import "@/lib/bestiarium/erfolgeListe";
 import { ERFOLGE, pruefeErfolge, type ErfolgDef, type ErfolgEreignis } from "@/lib/bestiarium/erfolge";
 import type { Stand } from "@/lib/bestiarium/stand";
 

@@ -11,6 +11,8 @@ import { Sprite as LexiSprite } from "@/components/begleiterin/Sprite";
 import { useGemerkt, usePerson } from "@/hooks/useGemerkt";
 import { useStandMelden } from "@/hooks/useSimStand";
 import { useErfolge } from "./useErfolge";
+import { ErfolgeFenster } from "./ErfolgeFenster";
+import { ERFOLGE, hatErfolg } from "@/lib/bestiarium/erfolge";
 import { GEGENSTAENDE, KARTEN, karteMit, REGIONEN, t, texteLaden, type Karte, type Sprache, type Wert, type WesenText } from "@/lib/bestiarium/daten";
 import { abgeben, aufheben, begegnungBeimErscheinen, begleiterRadius, begleiterWaehlen, besucht, gesperrtBis, gewinnKarte, GERUECHT_PAUSE_MS, HINWEIS_PAUSE_MS, beuteKarte, schenkKarte, HAUS_PAUSE_MS, leererStand, STANDORT_PAUSE_MS, SUCH_PAUSE_MS, VERLIES_PAUSE_MS, mitStufe, tauschen, versteckt, zaehlen, type Art, type Stand } from "@/lib/bestiarium/stand";
 import Tausch from "./Tausch";
@@ -210,6 +212,9 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const { melden } = useStandMelden("bestiarium");
   // Haken für Erfolge (erfolge.ts): Das Spiel meldet Ereignisse, die Erfolge selbst sind noch nicht angelegt
   const erfolge = useErfolge(setStand);
+  const [erfolgeAuf, setErfolgeAuf] = useState(false);
+  // Zählerstände prüfen, kurz nachdem sich der Spielstand geändert hat
+  useEffect(() => { const id = window.setTimeout(() => erfolge.melde({ typ: "stand" }), 500); return () => window.clearTimeout(id); }, [stand, erfolge.melde]);   // eslint-disable-line react-hooks/exhaustive-deps
   // Die Landschaft hängt an der Saat: in einer Sitzung der Sitzungscode (alle teilen dieselbe Welt), sonst die feste Saat
   const zugang = useSimZugang();
   const geteilt = useGeteilteWelt(zugang);
@@ -853,6 +858,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
           <b>{ortsName}</b>{ortsName !== regionsName && <span className="text-muted"> ({regionsName})</span>}: <span className="cursor-help" title={de ? "Karten sammeln: Sprich mit Wesen und gewinne ihre Begegnung oder ihr Duell. Auch Trainer, Mimiken und Truhen können Karten bringen." : "Collecting cards: talk to creatures and win their encounter or duel. Trainers, mimics and chests can give cards, too."}>{z.getroffen}/{z.gesamt} {de ? "Karten" : "cards"}</span> · <span className="cursor-help" title={de ? "Studierte Karten (⭐): Öffne eine gesammelte Karte im Sammelbuch und beantworte zwei Fragen zu ihrem Wiki-Text. Je mehr du studierst, desto mehr Sterne darf dein Deck haben." : "Studied cards (⭐): open a collected card in the collection and answer two questions about its wiki text. The more you study, the more stars your deck may hold."}>{z.studiert} ⭐</span>
         </span>
         {/* Uhr der Spielwelt und Bettrolle (draußen rasten: bis zum Morgen oder bis zur Nacht) */}
+        <button type="button" onClick={() => setErfolgeAuf(true)} className="inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-sm tabular-nums" title={de ? "Erfolge" : "Achievements"}>🏆 {ERFOLGE.filter(e => hatErfolg(stand, e.id)).length}/{ERFOLGE.filter(e => !e.geheim || hatErfolg(stand, e.id)).length}</button>
         {(stand.geruechtBis ?? 0) > uhr && (
           <span className="inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-sm tabular-nums text-muted" title={de ? "Gerüchte: Nach jedem Gerücht erzählt niemand für kurze Zeit etwas Neues. Jede Person hat zusätzlich ihre eigene Pause." : "Rumours: after each rumour nobody tells you anything new for a short time. Each person also has their own pause."}>
             🗣️ {Math.ceil(((stand.geruechtBis ?? 0) - uhr) / 1000)} s</span>
@@ -1087,6 +1093,15 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
           <div className="flex flex-wrap justify-end gap-2">
             {ereignis.aktionen.map((a, i) => <button key={i} type="button" className={a.haupt ? "btn-primary" : "btn-secondary"} autoFocus={i === 0} onClick={a.tu}>{a.label}</button>)}
           </div>
+        </Fenster>
+      )}
+      {erfolgeAuf && (
+        <Fenster titel={de ? "Erfolge" : "Achievements"} breit onSchliessen={() => setErfolgeAuf(false)}>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-lg font-bold">🏆 {de ? "Erfolge" : "Achievements"}</h2>
+            <button type="button" className="btn-secondary" autoFocus onClick={() => setErfolgeAuf(false)}>{de ? "Schließen" : "Close"}</button>
+          </div>
+          <ErfolgeFenster stand={stand} sprache={sprache} />
         </Fenster>
       )}
       {popup === "tasche" && !fensterOhnePopup && (

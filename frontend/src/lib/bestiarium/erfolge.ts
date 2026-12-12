@@ -19,6 +19,8 @@ export type ErfolgGegner = "wesen" | "trainer" | "hueter" | "arena" | "verlies" 
 
 /** Alles, was das Spiel für Erfolge meldet (jeweils nach der Spiellogik, der Spielstand ist schon aktuell) */
 export type ErfolgEreignis =
+  /** der Spielstand hat sich geändert (Zählerstände prüfen; Bestiarium.tsx meldet es gebündelt) */
+  | { typ: "stand" }
   /** eine Karte kam dazu (neu oder doppelt), `quelle` sagt woher */
   | { typ: "karte"; id: string; doppelt: boolean; quelle: "begegnung" | "duell" | "trainer" | "tausch" | "truhe" | "verlies" | "ritual" | "geschenk" }
   | { typ: "studiert"; id: string }
