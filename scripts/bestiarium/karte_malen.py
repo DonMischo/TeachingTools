@@ -828,7 +828,7 @@ class Maler:
                 continue
             (sx, sy, w, h), ueber, *quelle = OBJEKTE[o["art"]]
             b = self.ausschnitt(sx, sy, w, h, quelle[0] if quelle else "")
-            if o["art"] in ("hof", "muehle"):
+            if o["art"] in ("hof", "muehle", "turm"):
                 b = self.tuer_malen(b, o["art"])
             mehr = 0
             if o["art"] in ("haus", "hof"):
@@ -906,11 +906,11 @@ class Maler:
 
     @staticmethod
     def tuer_malen(b, art):
-        """Scheune und Mühle haben im Tileset keine Tür, ihr Eingang (welt_verbinden.TUER_BEI) bliebe ein leeres Feld vor einer
-        Wand. Hier kommt eine Tür ins Bild: mittig im Eingangsfeld, Unterkante knapp über dem Boden."""
+        """Scheune, Mühle und Turm (Wachstube der Burg) haben im Tileset keine Tür, ihr Eingang (welt_verbinden.TUER_BEI) bliebe ein
+        leeres Feld vor einer Wand. Hier kommt eine Tür ins Bild: mittig im Eingangsfeld, Unterkante knapp über dem Boden."""
         b = b.copy()
         d = ImageDraw.Draw(b)
-        mx = {"hof": b.width // 2, "muehle": 48}[art]
+        mx = {"hof": b.width // 2, "muehle": 48, "turm": b.width // 2}[art]
         w, h = (30, 44) if art == "hof" else (22, 34)
         fuss = b.height - (14 if art == "hof" else 8)
         x0, y0, x1 = mx - w // 2, fuss - h, mx + w // 2

@@ -3,19 +3,19 @@
  "hoehe": 34,
  "raster": [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT,TTTTTTTTTTTTTTT",
-  "TTTT.TTTTTTTT.TTTTTTTTTT..TTTTTT.TTTTTTTTTTTTTTT",
-  "TT...............................YYYTTTTTTTTYYYT",
-  "TT...........RR..................YYY########YYYT",
+  "TTTT.TTTTTTTT.TTTTTTTTTT..TTTTTT,,,,,,,,..TTTTTT",
+  "TT...............................YYY...,....YYYT",
+  "TT...........RR..................YYY###s####YYYT",
   "TT..%%%%%..O.RR..................YYY........YYYT",
-  "TT..%...........#################YYY........YYYT",
+  "TT..%...........########ss#######YYY........YYYT",
   "TTx.%.O...T.....#XXsssssssssssssX#.....s......#T",
   "TT..T...........#ss############ss#..O..s......#T",
   "TT......x.%.%.O.#ss#XssssssssX#ss#.....s......#T",
   "TTT...,.T.%....O#ss#ssssssssss#ss#..O..s......#T",
   "T.....,...%.....#ss#ssssssssss#ss#.O...s......#T",
   "TTx..%,%..%.O...#ss#ssssssssss#ss#.....s......#T",
-  "TTRR.%,..T......#ss#ssssssssss#ss#.xx..s...x..#T",
-  "TTRR..,.........#ss#####ss#####ss#...O.s......#T",
+  "TTRR.%,..T......#ss#ssssssssss#ss#.xx..s...x..s,",
+  "TTRR..,.........#ss#####ss#####ss#...O.s......s,",
   "TT....,......RR.#ssssssssssssssss#.....s......#T",
   "T.....,..x...RR.#ssssssssssssssss#.....s..O.YYYT",
   "TT....,.....T...ssssssssssssssssss.....sO...YYYT",
@@ -30,9 +30,9 @@
   "TT.%RR...,......#ssssssssssssssss#.....s......#T",
   "TT.%RR...T......#ssssssssssssssss#.....s......#T",
   "TT.%.....%%%%%..#XsssssssssssssXXYYY........YYYT",
-  "TT...O...%T.T..x#################YYYO.......YYYT",
+  "TT...O...%T.T..x########ss#######YYYO.......YYYT",
   "TT.......x.......................YYY........YYYT",
-  "TT...............................YYY########YYYT",
+  "TT...............................YYY###s####YYYT",
   "TT.........T..x................................,",
   "TTTTT...TTTTTTTTTTTTTT..TT.T..TTTTTTTTTTTTT..T.T",
   "TTTTTTTTTTTTTTTTTTTTTT,TTTTTTTTTTTTTTTTTTTTTTTTT"
@@ -164,10 +164,6 @@
   17
  ],
  "bild": "/bestiarium/karten/castle.png",
- "stein": [
-  13,
-  24
- ],
  "ausgaenge": [
   {
    "p": [
@@ -213,6 +209,10 @@
     20
    ]
   }
+ ],
+ "stein": [
+  13,
+  24
  ],
  "tueren": [
   {

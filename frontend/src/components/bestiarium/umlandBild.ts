@@ -839,7 +839,7 @@ export function maleBoden3D(k: RegionKarte, region: string, saat: string): { bod
 // 1. Im Speicher: Wer ein Gebiet noch einmal betritt (Tür, Reise, Neuzeichnen), bekommt sofort dieselben Leinwände.
 // 2. Im Browser (IndexedDB): Auch nach dem Neuladen wird das Gebiet nur noch entpackt statt neu gemalt. Die Version im Schlüssel
 //    sorgt dafür, dass ein geänderter Maler keine alten Bilder liefert; sie ist bei jeder Änderung an maleKacheln() zu erhöhen.
-const MAL_VERSION = 29;   // 29: Flüsse laufen ins Umland weiter (mit Brücken), Wald mit Übergangskacheln, Stadttor, Übergang durch Baumreihen (Standmaske), Waldboden im Umland wie im Kern, Schatten über die Kernkante, Fels der Berge läuft ins Umland, Umlandschatten nur auf den Boden
+const MAL_VERSION = 30;   // 30: Türen an den Türmen der Burg (Wachstube). 29: Flüsse laufen ins Umland weiter (mit Brücken), Wald mit Übergangskacheln, Stadttor, Übergang durch Baumreihen (Standmaske), Waldboden im Umland wie im Kern, Schatten über die Kernkante, Fels der Berge läuft ins Umland, Umlandschatten nur auf den Boden
 const IM_SPEICHER = new Map<string, Promise<{ unten: HTMLCanvasElement; oben: HTMLCanvasElement }>>();
 const SPEICHER_MAX = 4;
 const DB = "bestiarium-kacheln";
