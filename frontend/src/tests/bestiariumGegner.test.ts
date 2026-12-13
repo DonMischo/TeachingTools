@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { KARTEN, karteMit, SPIELBARE_REGIONEN } from "@/lib/bestiarium/daten";
 import { beuteKarte, gewinnKarte, leererStand, schenkKarte, tauschen, zuHaben } from "@/lib/bestiarium/stand";
 import { deckGueltig } from "@/lib/bestiarium/duell";
-import { besteDeck, gegnerDeck, kraftVergleich, STERN_PROZENT, studiertVon, trainerAusruestung, trainerSchwere, trainerSterne, TRAINER_STERNE } from "@/lib/bestiarium/deck";
+import { besteDeck, gegnerDeck, HUETER_VORSPRUNG, hueterAusruestung, kraftVergleich, STERN_PROZENT, studiertVon, trainerAusruestung, trainerSchwere, trainerSterne, TRAINER_STERNE } from "@/lib/bestiarium/deck";
 import { fokusText, HUETER_RANG, kannDuell, kiFuerRang, TRAINER, wesenFokus, wesenRang } from "@/lib/bestiarium/gegner";
 import { DORFLEUTE, KARTEN_DER_REGIONEN } from "@/lib/bestiarium/welt";
 import { KARTEN_MAX, STUFEN } from "@/lib/bestiarium/stufen";
@@ -172,6 +172,25 @@ describe("Trainer spielen so stark wie eine Spielerin ihrer Stufe", () => {
       const v = kraftVergleich(gd, mein, { studiert: mein.slice(0, Math.round(n / 4)), prozent: trainerAusruestung(t.rang),
         studiertGegner: studiertVon(gd, { rang: t.rang, schluessel: key }), prozentGegner: trainerAusruestung(t.rang, trainerSchwere(region, t.rang)) }).verhaeltnis;
       expect(v, key).toBeGreaterThanOrEqual(0.85);
+    }
+  });
+});
+
+describe("Hüter sind stärker als eine Spielerin ihrer Stufe", () => {
+  it("auch gegen eine gut vorbereitete Spielerin (alles studiert, beste Ausrüstung der Stufe) etwas stärker", () => {
+    const basis = SPIELBARE_REGIONEN.filter(r => !r.startsWith("village_"));
+    for (const [region, rang] of Object.entries(HUETER_RANG)) {
+      const st = STUFEN[rang - 1], n = st.karten;
+      const gd = gegnerDeck(region, null, true, rang, undefined, n, undefined, st.nr, 0);
+      const gebiete = new Set<string>(basis.slice(0, 3 * st.nr));
+      const mein = besteDeck(KARTEN.filter(k => gebiete.has(k.herkunft ?? k.region)).map(k => k.id), undefined, Math.floor(n * st.sterneSchnitt), n, st.dreiMax);
+      const opt = { studiertGegner: studiertVon(gd, { hueter: true, rang, schluessel: region }), prozentGegner: hueterAusruestung(gd, rang) };
+      const gut = kraftVergleich(gd, mein, { ...opt, studiert: mein, prozent: trainerAusruestung(rang, 1) }).verhaeltnis;
+      const normal = kraftVergleich(gd, mein, { ...opt, studiert: mein.slice(0, Math.round(n / 4)), prozent: trainerAusruestung(rang) }).verhaeltnis;
+      expect(gut, region).toBeGreaterThanOrEqual(HUETER_VORSPRUNG - 0.02);
+      expect(normal, region).toBeGreaterThan(1.2);
+      // Siegesserie und schwerer Modus legen noch etwas drauf
+      expect(hueterAusruestung(gd, rang, 0.25), region).toBeGreaterThan(hueterAusruestung(gd, rang));
     }
   });
 });

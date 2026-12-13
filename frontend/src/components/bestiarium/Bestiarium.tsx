@@ -47,7 +47,7 @@ import { KartenFeier } from "./KartenFeier";
 import { WeltKarte } from "./WeltKarte";
 import { aufdecken, mimikEntlarvt, sichten, SICHT } from "@/lib/bestiarium/weltkarte";
 import DuellBrett, { GegnerStaerke } from "./DuellBrett";
-import { aktuellesDeck, aufstellung, aufstellungGueltig, duellGroesse, eigeneKarten, gegnerDeck, kraftVergleich, startkarten, studiertVon, trainerAusruestung, trainerSchwere } from "@/lib/bestiarium/deck";
+import { aktuellesDeck, aufstellung, aufstellungGueltig, duellGroesse, eigeneKarten, gegnerDeck, kraftVergleich, startkarten, hueterAusruestung, studiertVon, trainerAusruestung, trainerSchwere } from "@/lib/bestiarium/deck";
 import type { Stufe } from "@/lib/bestiarium/duell";
 import { WesenBild } from "./WesenBild";
 import { Vorlesen } from "./Vorlesen";
@@ -331,7 +331,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const gegnerExtra = (g: Gegner, gd: string[]) => ({
     studiertGegner: g.hueter || g.trainer || g.arena ? studiertVon(gd, { hueter: !!g.hueter && !g.trainer, rang: g.rang, schluessel: g.trainer ?? g.arena?.meister ?? `hueter:${region}`, plus: stand.schwer ? HART_STUDIERT : 0 }) : undefined,
     // (Plus der stärkeren Trainer einer Stufe und der Zuschlag aus Siegesserie und schwerem Modus kommen als Ausrüstung: Dreisterne-Karten haben Trainer nicht)
-    prozentGegner: g.trainer || g.arena ? trainerAusruestung(g.rang ?? 1, trainerSchwere(region, g.rang ?? 1), sterneZuschlag(stand)) : 0,
+    prozentGegner: g.hueter && !g.trainer ? hueterAusruestung(gd, g.rang ?? 1, sterneZuschlag(stand)) : g.trainer || g.arena ? trainerAusruestung(g.rang ?? 1, trainerSchwere(region, g.rang ?? 1), sterneZuschlag(stand)) : 0,
   });
   /** Fordert einen Gegner: Sein Deck steht damit fest, danach wählt man die eigene Aufstellung */
   const fordere = (g: Gegner) => {

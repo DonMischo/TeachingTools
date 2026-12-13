@@ -311,6 +311,33 @@ export function gegnerStufe(gegner: string[], eigen: string[], legende?: string,
 }
 
 /**
+ * Hüter sind die Prüfung ihrer Stufe: etwas stärker als eine gut vorbereitete Spielerin dieser Stufe. Die hat das stärkste Deck aus den
+ * Gebieten, die sie erreicht hat (Dreisterne nur so viele, wie die Stufe erlaubt), alle Karten studiert und trägt die Ausrüstung des
+ * stärksten Trainers ihrer Stufe. Weil Hüter nicht mehr Dreisterne haben dürfen als sie, kommt ihr Vorsprung als Ausrüstung.
+ */
+export const HUETER_VORSPRUNG = 1.15;
+const referenzJeKarte = new Map<number, number>();
+/** Kraft je Karte der gut vorbereiteten Spielerin einer Stufe (mit Ausrüstung) */
+export function referenzKraft(rang: number): number {
+  const st = stufeNr(rang);
+  let k = referenzJeKarte.get(st.nr);
+  if (k === undefined) {
+    const gebiete = new Set<string>(SPIELBARE_REGIONEN.filter(r => !r.startsWith("village_")).slice(0, 3 * st.nr));
+    const pool = KARTEN.filter(x => gebiete.has(x.herkunft ?? x.region)).map(x => x.id);
+    const mein = besteDeck(pool, undefined, Math.floor(st.karten * st.sterneSchnitt), st.karten, st.dreiMax);
+    k = deckKraft(mein, undefined, mein) * (1 + trainerAusruestung(st.nr, 1) / 100) / mein.length;
+    referenzJeKarte.set(st.nr, k);
+  }
+  return k;
+}
+/** Ausrüstung eines Hüters (Prozent): so viel, dass sein Deck HUETER_VORSPRUNG über der Spielerin seiner Stufe liegt; mindestens die des stärksten Trainers */
+export function hueterAusruestung(deck: string[], rang: number, zuschlag = 0): number {
+  const ziel = HUETER_VORSPRUNG * referenzKraft(rang) * deck.length * (1 + zuschlag * STERN_PROZENT / 100);
+  const eigen = deckKraft(deck, undefined, [...new Set(deck)]);
+  return Math.max(trainerAusruestung(rang, 1, zuschlag), Math.round((ziel / Math.max(1, eigen) - 1) * 100));
+}
+
+/**
  * Welche Karten eines Gegnerdecks der Gegner studiert hat. Hüter kennen alle ihre Karten; Trainer und Arena-Meister einen Teil, der
  * mit ihrer Stufe wächst (1: etwa jede zehnte, 5: etwa sieben von zehn). Wilde Wesen studieren nichts. Fest je Gegner und Karte.
  */
