@@ -33,9 +33,9 @@ export function kartenFuer(s: Stand): number {
 /** Kleinstes erlaubtes Deck: der Beginn des Bandes der eigenen Stufe (Lehrling 12, Geselle 18 …), aber nie mehr, als man besitzt */
 export const deckMin = (s: Stand): number => Math.max(DECK_KARTEN, Math.min(stufeVon(s).karten, eigeneKarten(s).length));
 
-/** Stärkstes gültiges Deck aus einer Auswahl (gierig nach Kraft, Sterne im Rahmen); `muss` kommt sicher hinein. */
-export function besteDeck(ids: string[], muss?: string, sterneMax = DECK_STERNE, karten = DECK_KARTEN, drei = Infinity): string[] {
-  const ks = ids.map(karteMit).filter((k): k is Karte => !!k).sort((a, b) => kraft(b) / b.sterne - kraft(a) / a.sterne || a.id.localeCompare(b.id));
+/** Stärkstes gültiges Deck aus einer Auswahl (gierig nach Kraft, Sterne im Rahmen); `muss` kommt sicher hinein. `wert`: wie gut eine Karte ist (sonst ihre Kraft) */
+export function besteDeck(ids: string[], muss?: string, sterneMax = DECK_STERNE, karten = DECK_KARTEN, drei = Infinity, wert: (k: Karte) => number = kraft): string[] {
+  const ks = ids.map(karteMit).filter((k): k is Karte => !!k).sort((a, b) => wert(b) / b.sterne - wert(a) / a.sterne || a.id.localeCompare(b.id));
   const out: Karte[] = muss && karteMit(muss) ? [karteMit(muss)!] : [];
   let sterne = out.reduce((n, k) => n + k.sterne, 0);
   const dreier = () => out.filter(k => k.sterne === 3).length;
@@ -55,7 +55,7 @@ export function besteDeck(ids: string[], muss?: string, sterneMax = DECK_STERNE,
       out.forEach((alt, i) => {
         if (alt.id === muss || sterne - alt.sterne + rein.sterne > sterneMax) return;
         if (rein.sterne === 3 && alt.sterne !== 3 && dreier() >= drei) return;
-        const gewinn = kraft(rein) - kraft(alt);
+        const gewinn = wert(rein) - wert(alt);
         if (gewinn > 0 && (!best || gewinn > best.gewinn)) best = { raus: i, rein, gewinn };
       });
     }
@@ -150,8 +150,30 @@ export function gegnerKarten(rang: number, eigeneKarten?: number, meineStufe?: n
   return Math.min(seine.kartenMax, Math.max(seine.karten, eigeneKarten + Math.min(MEHR_KARTEN_MAX, MEHR_KARTEN_JE_STUFE * (seine.nr - meine.nr))));
 }
 
-/** Sterne je Karte im Deck eines Trainers: Lehrlinge spielen mit schwächeren Karten als Meister (Hüter immer mit zwei je Karte) */
-export const TRAINER_STERNE = [1.8, 2.25, 2.5, 2.75, 3];   // Lehrlinge etwas milder als die Spielerin (2,0), ab Geselle wie die Obergrenze der Stufe (stufen.ts)
+/** Sterne je Karte im Deck eines Hüters (dazu HUETER_PLUS) und eines wilden Wesens nach seiner Stufe */
+export const TRAINER_STERNE = [1.8, 2.25, 2.5, 2.75, 3];
+/**
+ * Trainer und Arena-Meister wählen ihre Karten wie eine Spielerin ihrer Stufe: so viele Sterne je Karte, wie die Stufe erlaubt
+ * (stufen.ts, sterneSchnitt). Die stärkeren innerhalb einer Stufe legen etwas drauf, bis zu TRAINER_PLUS (Lehrling 0,1 … Erzmeister 0,25).
+ */
+export const TRAINER_PLUS = [0.1, 0.14, 0.18, 0.22, 0.25];
+/** Ausrüstung der Trainer und Arena-Meister: Prozent auf ihre Deckkraft, wie die einer Spielerin ihrer Stufe */
+export const TRAINER_AUSRUESTUNG = [4, 8, 14, 20, 26];
+export const trainerAusruestung = (rang: number): number => TRAINER_AUSRUESTUNG[stufeNr(rang).nr - 1];
+const BASIS = SPIELBARE_REGIONEN.filter(r => !r.startsWith("village_"));
+/**
+ * Wie schwer ein Trainer innerhalb seiner Stufe ist (0 … 1): Je Stufe gibt es drei Gebiete, im ersten sind die Leute am leichtesten,
+ * im dritten am schwersten. Wer eine Stufe über seinem Gebiet steht, ist der schwerste, wer darunter steht, der leichteste.
+ * Hauptstadt und Kulturdörfer liegen in der Mitte.
+ */
+export function trainerSchwere(regionRoh: string, rang: number): number {
+  const i = BASIS.indexOf(regionRoh as (typeof BASIS)[number]);
+  if (i < 0) return 0.5;
+  const gebiet = Math.floor(i / 3) + 1;
+  return stufeNr(rang).nr > gebiet ? 1 : stufeNr(rang).nr < gebiet ? 0 : (i % 3) / 2;
+}
+export const trainerSterne = (regionRoh: string, rang: number): number =>
+  Math.min(3, stufeNr(rang).sterneSchnitt + TRAINER_PLUS[stufeNr(rang).nr - 1] * trainerSchwere(regionRoh, rang));
 /** Hüter spielen mit etwas stärkeren Karten als die Trainer ihrer Stufe */
 export const HUETER_PLUS = 0.3;
 /** Die Hauptstadt hat keine eigenen Wesen: Ihre Trainer spielen mit Karten aus dem Dorf und seinen Nachbarn */
@@ -169,10 +191,12 @@ export function gegnerDeck(regionRoh: string, kern: string | null, hueter = fals
   // Trainer (kein Wesen als Kern, kein Hüter): Ihre Karten werden mit der Stufe stärker
   // Sterne je Karte: Trainer nach ihrer Stufe, Hüter etwas darüber, wilde Wesen zwei; dazu der Zuschlag (Siegesserie, schwerer Modus), höchstens drei
   // (wilde Wesen wie ein Trainer ihrer Stufe, aber ohne studierte Karten: Das Studieren und die Ausrüstung bleiben Trainern, Hütern und dir)
-  const basis = hueter ? TRAINER_STERNE[stufeNr(rang).nr - 1] + HUETER_PLUS : TRAINER_STERNE[stufeNr(rang).nr - 1];
+  const trainer = !kern && !hueter;
+  const basis = hueter ? TRAINER_STERNE[stufeNr(rang).nr - 1] + HUETER_PLUS : trainer ? trainerSterne(regionRoh, rang) : TRAINER_STERNE[stufeNr(rang).nr - 1];
   // Dreisterne-Plätze wie bei der Spielerin nach der Stufe (Hüter zwei mehr); wilde Wesen ohne Grenze
   // (der Zuschlag aus Siegesserie und schwerem Modus öffnet je 0,25 Sterne einen weiteren Dreisterne-Platz)
-  const extraDrei = Math.round(zuschlag * 4);
+  // Stärkere Trainer innerhalb ihrer Stufe: Ihr Plus an Sternen geht in Dreisterne-Karten (jede ersetzt eine Zweisterne-Karte)
+  const extraDrei = Math.round(zuschlag * 4) + (trainer ? Math.round(karten * (basis - stufeNr(rang).sterneSchnitt)) : 0);
   const dreiLimit = (hueter ? stufeNr(rang).dreiMax + 2 : stufeNr(rang).dreiMax) + extraDrei;
   const drei = Math.min(dreiLimit, karten);
   // mehr als die erlaubten Dreisterne und lauter Zweisterne sind nicht möglich: Das Budget kann nie darüber liegen
@@ -197,6 +221,14 @@ export function gegnerDeck(regionRoh: string, kern: string | null, hueter = fals
   const taugt = (p: string[]) => p.length >= karten + 2 && erreichbar(p) >= budget * 0.9;
   const pool = taugt(eigene) ? eigene : taugt(nachbarn) ? nachbarn : alle;
   if (hueter && !fokus) return besteDeck(pool, undefined, budget, karten, dreiLimit);
+  // Trainer: die stärksten Karten im Budget, wie eine Spielerin sie wählen würde. Ihr Schwerpunkt zählt etwas mehr, dazu eine kleine,
+  // feste Streuung je Trainer: So spielen nicht alle einer Region dasselbe Deck, aber alle so stark, wie es ihre Stufe hergibt.
+  if (trainer) {
+    // (die Streuung hängt nicht am Schwerpunkt: Zwei Leute derselben Stufe unterscheiden sich so allein durch ihn)
+    const r = zufallAus(`trainer:${regionRoh}:${rang}`);
+    const streu = new Map(pool.map(id => [id, 0.95 + r() * 0.1]));
+    return besteDeck(pool, undefined, budget, karten, dreiLimit, k => kraft(k) * (streu.get(k.id) ?? 1) * (fokus ? 1 + k.werte[fokus] / 40 : 1));
+  }
   const rnd = zufallAus(`gegner:${kern}:${rang}:${fokus ?? ""}`);
   let gemischt = pool.map(id => ({ id, r: rnd() })).sort((a, b) => a.r - b.r).map(x => x.id);
   // Trainer setzen auf einen Wert: Karten mit hohem Wert dort kommen zuerst (mit etwas Streuung)
@@ -257,16 +289,16 @@ export interface KraftVergleich { /** Kraft des Gegners / deine */ verhaeltnis: 
  * Gezählt wird, was im Duell zählt: je Karte ihre Kampfkraft, deine studierten Karten, die Legende des Gegners und deine Ausrüstung
  * (in Prozent). Die Zahl der Karten, die du sonst noch besitzt, und dein Kartenlimit spielen keine Rolle.
  */
-export function kraftVergleich(gegner: string[], eigen: string[], opt: { legende?: string; studiert?: readonly string[]; studiertGegner?: readonly string[]; prozent?: number } = {}): KraftVergleich {
+export function kraftVergleich(gegner: string[], eigen: string[], opt: { legende?: string; studiert?: readonly string[]; studiertGegner?: readonly string[]; prozent?: number; /** Ausrüstung des Gegners (Trainer) */ prozentGegner?: number } = {}): KraftVergleich {
   const e = deckKraft(eigen, undefined, opt.studiert) * (1 + (opt.prozent ?? 0) / 100);
-  const g = deckKraft(gegner, opt.legende, opt.studiertGegner);
+  const g = deckKraft(gegner, opt.legende, opt.studiertGegner) * (1 + (opt.prozentGegner ?? 0) / 100);
   const verhaeltnis = g / Math.max(1, e);
   return { verhaeltnis, eigen: e, gegner: g, stufe: verhaeltnis < 0.85 ? 1 : verhaeltnis < 0.95 ? 2 : verhaeltnis <= 1.05 ? 3 : verhaeltnis <= 1.2 ? 4 : 5 };
 }
 
 /** Wie stark das Gegnerdeck im Vergleich zum eigenen ist: 1 deutlich schwächer … 3 ebenbürtig … 5 deutlich stärker. */
-export function gegnerStufe(gegner: string[], eigen: string[], legende?: string, studiert?: readonly string[], prozent?: number, studiertGegner?: readonly string[]): Vergleich {
-  return kraftVergleich(gegner, eigen, { legende, studiert, prozent, studiertGegner }).stufe;
+export function gegnerStufe(gegner: string[], eigen: string[], legende?: string, studiert?: readonly string[], prozent?: number, studiertGegner?: readonly string[], prozentGegner?: number): Vergleich {
+  return kraftVergleich(gegner, eigen, { legende, studiert, prozent, studiertGegner, prozentGegner }).stufe;
 }
 
 /**

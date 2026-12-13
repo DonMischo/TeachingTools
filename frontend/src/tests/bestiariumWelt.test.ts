@@ -442,7 +442,7 @@ describe("Faires Duell: Aufstellung wählen, dann Stärke vergleichen", () => {
     const sterne = (ids: string[]) => ids.reduce((x, id) => x + karteMit(id)!.sterne, 0) / ids.length;
     const lehrling = gegnerDeck("village", null, false, 1, "phy", 12);
     expect(lehrling.length).toBe(12);
-    expect(sterne(lehrling)).toBeLessThanOrEqual(1.5);
+    expect(sterne(lehrling)).toBeLessThanOrEqual(STUFEN[0].sterneSchnitt);   // so viele, wie eine Spielerin der Stufe auch hat
     // über alle Schwerpunkte gemittelt (ein einzelnes Deck hängt von der zufälligen Auswahl ab): Meister spielen stärkere Karten
     const mittel = (r: number, e?: number) => (["phy", "mag", "int", "elu", "soc"] as const).reduce((x, w) => x + sterne(gegnerDeck("village", null, false, r, w, 12, undefined, e)), 0) / 5;
     expect(mittel(3, 3)).toBeGreaterThan(mittel(1));

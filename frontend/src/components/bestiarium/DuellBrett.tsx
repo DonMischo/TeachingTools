@@ -86,11 +86,11 @@ const STUFEN = [
 const KI = { leicht: { de: "leicht", en: "easy" }, mittel: { de: "mittel", en: "medium" }, schwer: { de: "schwer", en: "hard" } };
 
 /** Wie stark der Gegner ist: Deck im Vergleich zum eigenen (5 Stufen) und wie klug der Computer spielt. */
-export function GegnerStaerke({ gegner, eigen, legende, stufe, sprache, rang, fokus, studiert, prozent, studiertGegner, mensch }: { gegner: string[]; eigen: string[]; legende?: string; stufe: Stufe; sprache: Sprache; rang?: number; fokus?: Wert;
+export function GegnerStaerke({ gegner, eigen, legende, stufe, sprache, rang, fokus, studiert, prozent, studiertGegner, prozentGegner, mensch }: { gegner: string[]; eigen: string[]; legende?: string; stufe: Stufe; sprache: Sprache; rang?: number; fokus?: Wert;
   /** ein Mensch spielt (Spielerduell): keine Angabe, wie klug der Computer spielt */ mensch?: boolean;
   /** eigene studierte Karten und Ausrüstung (Prozent): zählen im Vergleich mit, wie bei der Ortswahl */ studiert?: readonly string[]; prozent?: number;
-  /** studierte Karten des Gegners */ studiertGegner?: readonly string[] }) {
-  const n = gegnerStufe(gegner, eigen, legende, studiert, prozent, studiertGegner);
+  /** studierte Karten und Ausrüstung (Prozent) des Gegners */ studiertGegner?: readonly string[]; prozentGegner?: number }) {
+  const n = gegnerStufe(gegner, eigen, legende, studiert, prozent, studiertGegner, prozentGegner);
   const st = STUFEN[n - 1];
   const de = sprache === "de";
   return (
@@ -192,8 +192,8 @@ function HandKarte({ id, d, sprache, gewaehlt, onClick, aus, tipp, versteckt = f
  * Vor dem Duell: Orte wählen. Wie viele, bestimmt der Vergleich der Decks (ortwahl.ts): derselbe, den »Gegnerdeck: ebenbürtig …«
  * zeigt. Beide Seiten zusammen wählen drei Orte; bei ebenbürtigen Decks wirft eine Münze, wer zwei bekommt.
  */
-function OrtWahl({ anteil, deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe, sprache, rang, fokus, proOrt, studiert, studiertGegner, prozent, onFertig, onAuto }: {
-  gegnerKarte?: Karte; anteil: WahlAnteil; deck: string[]; gegnerDeck: string[]; gegnerName: string; legende?: string; stufe: Stufe; sprache: Sprache; rang?: number; fokus?: Wert; proOrt: number; studiert?: readonly string[]; studiertGegner?: readonly string[]; prozent?: number; onFertig(w: OrtArt[]): void; /** nur gegen schwächere Gegner: eine KI spielt das ganze Duell für dich */ onAuto?(): void;
+function OrtWahl({ anteil, deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe, sprache, rang, fokus, proOrt, studiert, studiertGegner, prozent, prozentGegner, onFertig, onAuto }: {
+  gegnerKarte?: Karte; anteil: WahlAnteil; deck: string[]; gegnerDeck: string[]; gegnerName: string; legende?: string; stufe: Stufe; sprache: Sprache; rang?: number; fokus?: Wert; proOrt: number; studiert?: readonly string[]; studiertGegner?: readonly string[]; prozent?: number; prozentGegner?: number; onFertig(w: OrtArt[]): void; /** nur gegen schwächere Gegner: eine KI spielt das ganze Duell für dich */ onAuto?(): void;
 }) {
   const de = sprache === "de";
   const [pick, setPick] = useState<OrtArt[]>([]);
@@ -210,7 +210,7 @@ function OrtWahl({ anteil, deck, gegnerDeck, gegnerName, gegnerKarte, legende, s
           </div>
         </div>
       )}
-      <div className="text-sm"><GegnerStaerke gegner={gegnerDeck} eigen={deck} legende={legende} stufe={stufe} sprache={sprache} rang={rang} fokus={fokus} studiert={studiert} studiertGegner={studiertGegner} prozent={prozent} /></div>
+      <div className="text-sm"><GegnerStaerke gegner={gegnerDeck} eigen={deck} legende={legende} stufe={stufe} sprache={sprache} rang={rang} fokus={fokus} studiert={studiert} studiertGegner={studiertGegner} prozent={prozent} prozentGegner={prozentGegner} /></div>
       {studiertGegner && studiertGegner.length > 0 && (
         <p className="text-xs text-muted">📚 {de ? `${gegnerName} hat ${studiertGegner.length === gegnerDeck.length ? "alle" : studiertGegner.length} der ${gegnerDeck.length} Karten studiert: Sie zählen am Ort ihres höchsten Werts +1.` : `${gegnerName} has studied ${studiertGegner.length === gegnerDeck.length ? "all" : studiertGegner.length} of ${gegnerDeck.length} cards: they count +1 at the place of their highest stat.`}</p>
       )}
@@ -330,7 +330,7 @@ function DuellGegenComputer(p: Parameters<typeof Brett>[0] & { wahlBonus?: WahlB
   }
   if (!orte) {
     return <OrtWahl anteil={anteil} deck={p.deck} gegnerDeck={p.gegnerDeck} gegnerName={p.gegnerName} gegnerKarte={p.gegnerKarte} legende={p.legende} stufe={p.stufe ?? "mittel"} sprache={p.sprache} rang={p.gegnerRang} fokus={p.fokus}
-      proOrt={duellRegeln(p.deck, p.gegnerDeck, p.meineStufe, p.gegnerRang, hoeher).proOrt} studiert={p.studiert} studiertGegner={p.gegnerStudiert} prozent={p.wahlBonus?.prozent}
+      proOrt={duellRegeln(p.deck, p.gegnerDeck, p.meineStufe, p.gegnerRang, hoeher).proOrt} studiert={p.studiert} studiertGegner={p.gegnerStudiert} prozent={p.wahlBonus?.prozent} prozentGegner={p.wahlBonus?.prozentGegner}
       onAuto={anteil.stufe <= 2 ? autoStart : undefined}
       onFertig={w => {
         const cw = computerWahl(p.gegnerDeck, anteil.gegner, p.fokus);

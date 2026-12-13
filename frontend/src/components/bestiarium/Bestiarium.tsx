@@ -47,7 +47,7 @@ import { KartenFeier } from "./KartenFeier";
 import { WeltKarte } from "./WeltKarte";
 import { aufdecken, mimikEntlarvt, sichten, SICHT } from "@/lib/bestiarium/weltkarte";
 import DuellBrett, { GegnerStaerke } from "./DuellBrett";
-import { aktuellesDeck, aufstellung, aufstellungGueltig, duellGroesse, eigeneKarten, gegnerDeck, kraftVergleich, startkarten, studiertVon } from "@/lib/bestiarium/deck";
+import { aktuellesDeck, aufstellung, aufstellungGueltig, duellGroesse, eigeneKarten, gegnerDeck, kraftVergleich, startkarten, studiertVon, trainerAusruestung } from "@/lib/bestiarium/deck";
 import type { Stufe } from "@/lib/bestiarium/duell";
 import { WesenBild } from "./WesenBild";
 import { Vorlesen } from "./Vorlesen";
@@ -91,7 +91,7 @@ type Gegner = { gegner: string; legende?: string; stufe: Stufe; wesen?: Karte; h
   /** Duell im Innersten dieses Verlieses: Dort verbrauchte Karten stehen nicht zur Wahl */ verlies?: Verlies;
   /** Duell in der Arena: Rang und Eintritt (bei Remis zurück) */ arena?: { rang: ArenaRang; meister: string } };
 /** Ein Duell: Das Deck des Gegners steht fest, sobald man ihn fordert; die eigene Aufstellung wählt man danach (solange sie fehlt) */
-type Kampf = Gegner & { gegnerDeck: string[]; deck?: string[]; /** Kraft des Gegners / deine beim Start: für die Belohnung */ staerke?: number; /** Karten des Gegners, die er studiert hat (Hüter alle, Trainer und Arena-Meister einen Teil) */ gegnerStudiert?: string[] };
+type Kampf = Gegner & { gegnerDeck: string[]; deck?: string[]; /** Kraft des Gegners / deine beim Start: für die Belohnung */ staerke?: number; /** Karten des Gegners, die er studiert hat (Hüter alle, Trainer und Arena-Meister einen Teil) */ gegnerStudiert?: string[]; /** Ausrüstung des Gegners (Prozent) */ gegnerProzent?: number };
 const KEINE_KARTEN: string[] = [];
 /**
  * Felder an Türen und Ausgängen, auf denen niemand stehen soll: die Tür selbst und das Feld davor (wo man ankommt, wenn man herauskommt).
@@ -327,6 +327,11 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const verbrauchtBei = (g: Gegner) => { const d = verliesDeck(g); return d ? eigeneKarten(stand).filter(id => !d.includes(id)) : stand.schwer && stand.erschoepft?.length ? stand.erschoepft : KEINE_KARTEN; };   // schwerer Modus: gespielte Dreisterne-Karten sind erschöpft
   /** Faires Duell: so viele Karten stellst du gegen dieses Deck auf */
   const groesseGegen = (g: Gegner, gd: string[]) => duellGroesse((verliesDeck(g) ?? aktuellesDeck(stand))?.length ?? 0, gd.length, eigeneKarten(stand).length - verbrauchtBei(g).length);
+  /** Was der Gegner im Vergleich mitbringt: studierte Karten (Hüter alle, Trainer und Arena-Meister einen Teil nach ihrer Stufe) und Ausrüstung (Trainer, Arena-Meister) */
+  const gegnerExtra = (g: Gegner, gd: string[]) => ({
+    studiertGegner: g.hueter || g.trainer || g.arena ? studiertVon(gd, { hueter: !!g.hueter && !g.trainer, rang: g.rang, schluessel: g.trainer ?? g.arena?.meister ?? `hueter:${region}`, plus: stand.schwer ? HART_STUDIERT : 0 }) : undefined,
+    prozentGegner: g.trainer || g.arena ? trainerAusruestung(g.rang ?? 1) : 0,
+  });
   /** Fordert einen Gegner: Sein Deck steht damit fest, danach wählt man die eigene Aufstellung */
   const fordere = (g: Gegner) => {
     const gd = gegnerDeckVon(g);
@@ -335,11 +340,11 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     // Im Verlies gibt es nichts zu wählen, wenn das ganze mitgebrachte Deck antritt: gleich ins Duell
     const d = verliesDeck(g);
     // Hüter haben alle ihre Karten studiert, Trainer und Arena-Meister einen Teil nach ihrer Stufe; wilde Wesen und Mimiken keine
-    const gegnerStudiert = g.hueter || g.trainer || g.arena ? studiertVon(gd, { hueter: !!g.hueter && !g.trainer, rang: g.rang, schluessel: g.trainer ?? g.arena?.meister ?? `hueter:${region}`, plus: stand.schwer ? HART_STUDIERT : 0 }) : undefined;
+    const { studiertGegner: gegnerStudiert, prozentGegner: gegnerProzent } = gegnerExtra(g, gd);
     // Stärkeverhältnis (Gegner / du) für die Belohnung: so, wie die Aufstellung vor dem Duell aussieht
     const mein = aufstellung(stand, groesseGegen(g, gd), undefined, verbrauchtBei(g));
-    const staerke = mein ? kraftVergleich(gd, mein, { legende: g.legende, studiert: studierte, studiertGegner: gegnerStudiert, prozent: wahlBonus(stand).prozent }).verhaeltnis : undefined;
-    setKampf({ ...g, gegnerDeck: gd, gegnerStudiert, staerke, deck: d && groesseGegen(g, gd) === d.length && aufstellungGueltig(stand, d, d.length) ? d : undefined });
+    const staerke = mein ? kraftVergleich(gd, mein, { legende: g.legende, studiert: studierte, studiertGegner: gegnerStudiert, prozent: wahlBonus(stand).prozent, prozentGegner: gegnerProzent }).verhaeltnis : undefined;
+    setKampf({ ...g, gegnerDeck: gd, gegnerStudiert, gegnerProzent, staerke, deck: d && groesseGegen(g, gd) === d.length && aufstellungGueltig(stand, d, d.length) ? d : undefined });
   };
   const hueterGegner = (name: string): Gegner => ({ gegner: name, stufe: "schwer", hueter: true, rang: HUETER_RANG[region] ?? 3 });
   const trainerGegner = (name: string, key: string): Gegner => ({ gegner: name, stufe: kiFuerRang(TRAINER[key].rang), rang: TRAINER[key].rang, fokus: TRAINER[key].fokus, trainer: key });
@@ -874,13 +879,12 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     const gd = gegnerDeckVon(g);
     const mein = gd && aufstellung(stand, groesseGegen(g, gd), undefined, verbrauchtBei(g));
     if (!gd || !mein) return undefined;
-    const gs = g.hueter || g.trainer || g.arena ? studiertVon(gd, { hueter: !!g.hueter && !g.trainer, rang: g.rang, schluessel: g.trainer ?? g.arena?.meister ?? `hueter:${region}`, plus: stand.schwer ? HART_STUDIERT : 0 }) : undefined;
-    return kraftVergleich(gd, mein, { legende: g.legende, studiert: studierte, studiertGegner: gs, prozent: wahlBonus(stand).prozent }).verhaeltnis;
+    return kraftVergleich(gd, mein, { legende: g.legende, studiert: studierte, prozent: wahlBonus(stand).prozent, ...gegnerExtra(g, gd) }).verhaeltnis;
   };
   const staerkeVon = (g: Gegner) => {
     const gd = gegnerDeckVon(g);
     const eigen = gd && aufstellung(stand, groesseGegen(g, gd), undefined, verbrauchtBei(g));
-    return gd && eigen ? <span className="block"><GegnerStaerke gegner={gd} eigen={eigen} sprache={sprache} stufe={g.stufe} rang={g.rang} fokus={g.fokus} legende={g.legende} studiert={studierte} prozent={wahlBonus(stand).prozent} /></span> : null;
+    return gd && eigen ? <span className="block"><GegnerStaerke gegner={gd} eigen={eigen} sprache={sprache} stufe={g.stufe} rang={g.rang} fokus={g.fokus} legende={g.legende} studiert={studierte} prozent={wahlBonus(stand).prozent} {...gegnerExtra(g, gd)} /></span> : null;
   };
   fensterRef.current = fensterOhnePopup;
 
@@ -988,11 +992,11 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       ) : kampf && !kampf.deck ? (
         <Aufstellung key={kampf.gegner + (kampf.wesen?.id ?? "")} stand={stand} setStand={setStand} sprache={sprache} n={groesseGegen(kampf, kampf.gegnerDeck)}
           gegnerDeck={kampf.gegnerDeck} gegnerName={kampf.gegner} gegnerKarte={kampf.wesen} legende={kampf.legende} stufe={kampf.stufe} rang={kampf.rang} fokus={kampf.fokus}
-          gesperrt={verbrauchtBei(kampf)} prozent={wahlBonus(stand).prozent}
+          gesperrt={verbrauchtBei(kampf)} prozent={wahlBonus(stand).prozent} studiertGegner={kampf.gegnerStudiert} prozentGegner={kampf.gegnerProzent}
           onStart={deck => { setKampf(kp => (kp ? { ...kp, deck } : kp)); if (stand.schwer) setStand(s => ({ ...s, erschoepft: deck.filter(id => karteMit(id)?.sterne === 3) })); }} onZurueck={() => setKampf(null)} />
       ) : kampf ? (
         <DuellBrett key={kampf.gegner + (kampf.wesen?.id ?? "")} deck={kampf.deck ?? KEINE_KARTEN} gegnerDeck={kampf.gegnerDeck} meineStufe={meine.nr}
-          gegnerRang={kampf.rang} hoeher={!!(kampf.trainer || kampf.hueter) && abstandZu(meine.nr, kampf.rang ?? 0) === "eins"} menschen={!!(kampf.trainer || kampf.hueter || kampf.arena)} fokus={kampf.fokus} gegnerName={kampf.gegner} gegnerKarte={kampf.wesen} legende={kampf.legende} stufe={kampf.stufe} sprache={sprache} bonus={duellBonus(stand)} wahlBonus={wahlBonus(stand)} studiert={studierte} gegnerStudiert={kampf.gegnerStudiert}
+          gegnerRang={kampf.rang} hoeher={!!(kampf.trainer || kampf.hueter) && abstandZu(meine.nr, kampf.rang ?? 0) === "eins"} menschen={!!(kampf.trainer || kampf.hueter || kampf.arena)} fokus={kampf.fokus} gegnerName={kampf.gegner} gegnerKarte={kampf.wesen} legende={kampf.legende} stufe={kampf.stufe} sprache={sprache} bonus={duellBonus(stand)} wahlBonus={{ ...wahlBonus(stand), prozentGegner: kampf.gegnerProzent }} studiert={studierte} gegnerStudiert={kampf.gegnerStudiert}
           onEnde={ende => {
             const k = kampf.wesen;
             setStand(s => merkeDuell(s, ende));   // Siegesserie: davon hängt ab, wie stark die nächsten Gegner werden

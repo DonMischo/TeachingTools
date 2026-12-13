@@ -21,7 +21,7 @@ export const ALLE: OrtArt[] = Object.keys(ORTE) as OrtArt[];
 export const ORTE_IM_SPIEL = 3;
 export const MAX_WAHL = ORTE_IM_SPIEL;
 
-export interface WahlBonus { /** mindestens so viele Wahlen für den Gegner (stärkere Menschen: eine), auf Kosten deiner */ gegnerMind?: number; /** Prozent auf die Deckkraft */ prozent?: number; /** ganze Wahlen */ voll?: number; /** studierte Karten: zählen im Vergleich mit */ studiert?: readonly string[]; /** studierte Karten des Gegners */ studiertGegner?: readonly string[] }
+export interface WahlBonus { /** mindestens so viele Wahlen für den Gegner (stärkere Menschen: eine), auf Kosten deiner */ gegnerMind?: number; /** Prozent auf die Deckkraft */ prozent?: number; /** Ausrüstung des Gegners (Trainer): Prozent auf seine Deckkraft */ prozentGegner?: number; /** ganze Wahlen */ voll?: number; /** studierte Karten: zählen im Vergleich mit */ studiert?: readonly string[]; /** studierte Karten des Gegners */ studiertGegner?: readonly string[] }
 
 /** Wahlen je Stufe des Gegners (1 deutlich schwächer … 5 deutlich stärker): [ich, Gegner]; bei 3 entscheidet die Münze */
 const AUFTEILUNG: Record<1 | 2 | 3 | 4 | 5, [number, number]> = { 1: [3, 0], 2: [2, 1], 3: [2, 1], 4: [1, 2], 5: [0, 3] };
@@ -41,7 +41,7 @@ export interface WahlAnteil {
 
 export function wahlAnteile(deck: string[], gegnerDeck: string[], bonus: WahlBonus = {}, legende?: string, zufall: () => number = Math.random): WahlAnteil {
   // derselbe Vergleich wie die Anzeige (kraftVergleich in deck.ts): die Karten, die antreten, mit Ausrüstung und studierten Karten
-  const { verhaeltnis, stufe } = kraftVergleich(gegnerDeck, deck, { legende, studiert: bonus.studiert, studiertGegner: bonus.studiertGegner, prozent: bonus.prozent });
+  const { verhaeltnis, stufe } = kraftVergleich(gegnerDeck, deck, { legende, studiert: bonus.studiert, studiertGegner: bonus.studiertGegner, prozent: bonus.prozent, prozentGegner: bonus.prozentGegner });
   let [ich, gegner] = AUFTEILUNG[stufe];
   const muenze = stufe === 3;
   if (muenze && zufall() < 0.5) [ich, gegner] = [gegner, ich];

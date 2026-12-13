@@ -19,7 +19,7 @@ import { WesenBild } from "./WesenBild";
 
 const KEINE: string[] = [];
 
-export default function Aufstellung({ stand, setStand, sprache, n, gegnerDeck, gegnerName, gegnerKarte, legende, stufe, rang, fokus, gesperrt = KEINE, prozent, hinweis, onStart, onZurueck }: {
+export default function Aufstellung({ stand, setStand, sprache, n, gegnerDeck, gegnerName, gegnerKarte, legende, stufe, rang, fokus, gesperrt = KEINE, prozent, studiertGegner, prozentGegner, hinweis, onStart, onZurueck }: {
   stand: Stand; setStand(f: (s: Stand) => Stand): void; sprache: Sprache;
   /** so viele Karten treten an */
   n: number;
@@ -28,6 +28,8 @@ export default function Aufstellung({ stand, setStand, sprache, n, gegnerDeck, g
   gesperrt?: string[];
   /** Ausrüstung: Prozent auf die eigene Kraft (wie bei der Ortswahl) */
   prozent?: number;
+  /** was der Gegner mitbringt: studierte Karten, Ausrüstung (Prozent) */
+  studiertGegner?: readonly string[]; prozentGegner?: number;
   hinweis?: ReactNode;
   onStart(deck: string[]): void; onZurueck(): void;
 }) {
@@ -67,7 +69,7 @@ export default function Aufstellung({ stand, setStand, sprache, n, gegnerDeck, g
 
       <div className="rounded-xl border border-line bg-surface-hover/40 p-2 text-sm" role="status">
         {wahl.length === n
-          ? <GegnerStaerke gegner={gegnerDeck} eigen={wahl} legende={legende} stufe={stufe} sprache={sprache} rang={rang} fokus={fokus} studiert={studiert} prozent={prozent} />
+          ? <GegnerStaerke gegner={gegnerDeck} eigen={wahl} legende={legende} stufe={stufe} sprache={sprache} rang={rang} fokus={fokus} studiert={studiert} prozent={prozent} studiertGegner={studiertGegner} prozentGegner={prozentGegner} />
           : <span className="text-muted">{de ? `Wähle ${n} Karten, dann siehst du, wie stark ${gegnerName} im Vergleich zu deiner Aufstellung ist.` : `Pick ${n} cards to see how strong ${gegnerName} is compared with your line-up.`}{fokus && ort && <> 🎯 {de ? `Schwerpunkt: ${ort.icon} ${t(ort.name, sprache)}` : `Focus: ${ort.icon} ${t(ort.name, sprache)}`}</>}</span>}
       </div>
 

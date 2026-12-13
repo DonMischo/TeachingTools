@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { KARTEN } from "@/lib/bestiarium/daten";
-import { besteDeck, gegnerDeck, studiertVon, TRAINER_STERNE } from "@/lib/bestiarium/deck";
+import { besteDeck, deckKraft, gegnerDeck, studiertVon, TRAINER_STERNE } from "@/lib/bestiarium/deck";
 import { deckGueltig } from "@/lib/bestiarium/duell";
 import { wahlAnteile } from "@/lib/bestiarium/ortwahl";
 import { lohnFaktor, merkeDuell, sterneZuschlag, zaehltFuersLimit, zuschlag } from "@/lib/bestiarium/schwierigkeit";
@@ -39,12 +39,12 @@ describe("Sternengrenzen je Stufe", () => {
 describe("Gegner werden mit der Stufe stärker", () => {
   it("Trainerkurve steigt über alle Stufen, Hüter spielen stärker als Trainer ihrer Stufe", () => {
     expect(TRAINER_STERNE).toEqual([1.8, 2.25, 2.5, 2.75, 3]);
-    const avg = (ids: string[]) => sterne(ids) / ids.length;
     const summe = (rang: number) => ((["phy", "mag", "int", "elu", "soc"] as const).reduce((x, w) => x + sterne(gegnerDeck("mountains", null, false, rang, w, 12, undefined, rang)), 0));
     expect(summe(1)).toBeLessThan(summe(3));
     expect(summe(3)).toBeLessThan(summe(5));
     const h = gegnerDeck("forest", null, true, 3, undefined, 12, undefined, 3), t = gegnerDeck("forest", null, false, 3, "phy", 12, undefined, 3);
-    expect(avg(h)).toBeGreaterThanOrEqual(avg(t));
+    // Hüter haben alle Karten studiert: Ihre Kraft liegt über der eines Trainers derselben Stufe
+    expect(deckKraft(h, undefined, h)).toBeGreaterThan(deckKraft(t, undefined, studiertVon(t, { rang: 3, schluessel: "x" })));
   });
   it("der Zuschlag hebt die Sterne des Gegnerdecks an", () => {
     const ohne = gegnerDeck("village", null, false, 3, "phy", 12, undefined, 3, 0), mit = gegnerDeck("village", null, false, 3, "phy", 12, undefined, 3, 0.75);
