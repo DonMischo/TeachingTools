@@ -24,8 +24,12 @@ Gibt es denselben Bogen auf Weiß (»vorlage«), zeigt er, wo Haar und wo Bluse 
 was dort im orangen Bild warm getönt ist (Abglanz zwischen Zopf und Gesicht, auf der
 weißen Bluse und den Buchseiten), bekommt den Ton der Vorlage und behält seine
 Helligkeit.
-Ohne weiße Vorlage (Gefühle): orange beleuchtete Strähnen neben dem Gesicht, oberhalb der
-Schultern und am Haar, bekommen den Haarton daneben (haar_ohne_vorlage). Kleine, von der
+Danach, mit und ohne Vorlage: orange beleuchtete Strähnen neben dem Gesicht, oberhalb der
+Schultern und am Haar, bekommen den Haarton daneben (haar_ohne_vorlage); übriges
+Leuchtorange (Abglanz an der Schulter) die Farbe der Figur daneben (orange_weg).
+Hände bleiben dabei, wie sie sind (haende): die orange Fassung zeichnet sie etwas anders als
+die Vorlage, sonst bekämen sie Flecken in Haar- oder Blusenfarbe, die von Bild zu Bild
+flackern; nur oranger Abglanz auf ihnen wird zu Hautton (haut_angleichen). Kleine, von der
 Figur getrennte Teile (Funken, Herz, Tropfen) behalten im Saum ihre Farbe.
 
 Schritte je Zelle:
@@ -802,6 +806,8 @@ def _ton(p):
     return (p[0] / l, p[1] / l, p[2] / l)
 
 
+EIGENE_FARBE = 0.06  # so weit (Farbton) vom Grund: satte eigene Farbe; der Blazer (0.045 vom Grund)
+                     # nicht, sein Rand leuchtet sonst orange
 SAUM_HELLER = 1.25   # im Saum höchstens so viel heller als die Figurfarbe daneben (Randlicht weg)
 
 
@@ -842,14 +848,15 @@ def _hell_und_blass(p):
     return v >= 0.7 and s <= 0.15
 
 
-def haar_aus_vorlage(z, deckung, vorlage):
+def haar_aus_vorlage(z, deckung, vorlage, hand=None):
     """Warm getönte Pixel bekommen den Ton der Vorlage (derselbe Bogen auf Weiß) und
     behalten ihre Helligkeit (höchstens SAUM_HELLER mal so hell): Haarton, wo die Vorlage
     Haar zeigt oder eine weiße Lücke, um die im Bild viel Haar liegt (dort hat die orange
     Fassung eine Strähne mehr); sonst, wo die Vorlage hell und blass ist (Bluse, Augenweiß,
     Buchseiten), deren Ton. Haut und Blazer der Vorlage sind warm: dort bleibt alles.
     Rosa getönte Pixel (Strähnen, die die orange Fassung rosa malt) bekommen nur den
-    Haarton, und nur wo die Vorlage Haar zeigt: Schleifen und Wangen sind dort rosa."""
+    Haarton, und nur wo die Vorlage Haar zeigt: Schleifen und Wangen sind dort rosa.
+    hand: diese Pixel bleiben (siehe haende)."""
     w, h = z.size
     px, vp, dp = z.load(), vorlage.load(), deckung.load()
     haar_v = bytearray(_haarton(vp[i % w, i // w]) for i in range(w * h))
@@ -859,7 +866,7 @@ def haar_aus_vorlage(z, deckung, vorlage):
     neu = {}
     for y in range(1, h - 1):
         for x in range(1, w - 1):
-            if dp[x, y] == 0:
+            if dp[x, y] == 0 or (hand and hand[y * w + x]):
                 continue
             warm = _warm(px[x, y])
             if not warm and not _rosa(px[x, y]):
@@ -881,6 +888,128 @@ def haar_aus_vorlage(z, deckung, vorlage):
             neu[(x, y)] = tuple(max(0, min(255, round(v * s))) for v in H)
     for (x, y), f in neu.items():
         px[x, y] = f
+    return len(neu)
+
+
+HAUT_GROESSE = 120   # so viele zusammenhängende Hautpixel außerhalb des Gesichts: eine Hand
+GESICHT = (133, 122, 58, 40)   # Gesicht samt Wangen im Brillenbild (Mitte x, y, Halbachsen)
+HAND_RAND = 2        # so breit gehört der Rand (Umriss, Schatten) noch zur Hand
+FINGER_GROESSE = 600  # orange getönte Hautstücke bis zu dieser Größe an der Hand: ein Finger
+HAND_KERN = 30        # so viele Pixel eines Hautstücks überstehen ein Schrumpfen um 2 px (Hand);
+FINGER_KERN = 12      # bei einem Finger so viele. Orange beleuchtete Strähnen sind zu schmal.
+
+
+def _haut(p):
+    """Haut der orangen Fassung: warm (Ton um 0.06), blass, hell. Licht auf Haar ist satter,
+    Bluse und Buchseiten sind blasser (Sättigung meist unter 0.15)."""
+    h, s, v = colorsys.rgb_to_hsv(p[0] / 255, p[1] / 255, p[2] / 255)
+    return (h <= 0.085 or h >= 0.95) and 0.15 <= s <= 0.3 and v >= 0.75
+
+
+def _haut_getoent(p):
+    """Haut mit orangem Abglanz: wie _haut, aber satter (ein Finger vor dem Grund)."""
+    h, s, v = colorsys.rgb_to_hsv(p[0] / 255, p[1] / 255, p[2] / 255)
+    return (h <= 0.085 or h >= 0.95) and 0.15 <= s <= 0.45 and v >= 0.7
+
+
+def _stuecke(maske, w, h):
+    """Zusammenhängende Stücke (8er-Nachbarschaft) einer Maske als Listen von Indizes."""
+    marke = bytearray(w * h)
+    for start in range(w * h):
+        if not maske[start] or marke[start]:
+            continue
+        marke[start] = 1
+        offen, stueck = [start], []
+        while offen:
+            i = offen.pop()
+            stueck.append(i)
+            x, y = i % w, i // w
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    u, v = x + dx, y + dy
+                    if 0 <= u < w and 0 <= v < h:
+                        j = v * w + u
+                        if maske[j] and not marke[j]:
+                            marke[j] = 1
+                            offen.append(j)
+        yield stueck
+
+
+def _geschrumpft(maske, w, h):
+    """Maske um 2 px geschrumpft (was 5 × 5 ganz drin ist), vorher kleine Löcher geschlossen
+    (Schatten und Lichter in der Hand liegen außerhalb der Hautfarbe)."""
+    m = Image.new("L", (w, h), 0)
+    m.putdata([255 if v else 0 for v in maske])
+    m = m.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3))
+    k = m.filter(ImageFilter.MinFilter(5)).load()
+    return bytearray(k[i % w, i // w] > 0 for i in range(w * h))
+
+
+def im_gesicht(x, y, kopf):
+    x0, y0 = im_brillenbild(x, y, kopf)
+    mx, my, ax, ay = GESICHT
+    return ((x0 - mx) / ax) ** 2 + ((y0 - my) / ay) ** 2 <= 1
+
+
+def haende(z, deckung, kopf):
+    """1 für Pixel einer Hand: zusammenhängende Haut, die zum größten Teil außerhalb des
+    Gesichts liegt, samt HAND_RAND px Rand. Die orange Fassung zeichnet die Hand etwas anders
+    als die weiße Vorlage; wo die Vorlage dort Haar oder Bluse zeigt, bekäme die Hand sonst
+    Flecken in deren Farbe, in jedem Bild andere. Der Streifen Bluse unter dem Band ist so
+    warm wie Haut und hängt an den gefalteten Händen; er bleibt mit ihnen, wie er ist (in der
+    Vorlage ist er dort genauso rosig)."""
+    w, h = z.size
+    px, dp = z.load(), deckung.load()
+    haut = bytearray(dp[i % w, i // w] > 0 and _haut(px[i % w, i // w]) for i in range(w * h))
+    kern = _geschrumpft(haut, w, h)
+    m = Image.new("L", (w, h), 0)
+    mp = m.load()
+    for stueck in _stuecke(haut, w, h):
+        if len(stueck) < HAUT_GROESSE or sum(kern[i] for i in stueck) < HAND_KERN:
+            continue
+        im_g = sum(im_gesicht(i % w, i // w, kopf) for i in stueck)
+        if im_g * 2 >= len(stueck):
+            continue
+        for i in stueck:
+            mp[i % w, i // w] = 255
+    # Finger mit orangem Abglanz: getönte Hautstücke, die an die Hand stoßen
+    rand = m.filter(ImageFilter.MaxFilter(2 * HAND_RAND + 1)).load()
+    getoent = bytearray(dp[i % w, i // w] > 0 and not haut[i] and _haut_getoent(px[i % w, i // w])
+                        for i in range(w * h))
+    kern = _geschrumpft(bytearray(a or b for a, b in zip(haut, getoent)), w, h)
+    for stueck in _stuecke(getoent, w, h):
+        if len(stueck) <= FINGER_GROESSE and sum(kern[i] for i in stueck) >= FINGER_KERN \
+                and any(rand[i % w, i // w] for i in stueck) \
+                and not any(im_gesicht(i % w, i // w, kopf) for i in stueck):
+            for i in stueck:
+                mp[i % w, i // w] = 255
+    rand = m.filter(ImageFilter.MaxFilter(2 * HAND_RAND + 1)).load()
+    return bytearray(rand[i % w, i // w] > 0 for i in range(w * h))
+
+
+def haut_angleichen(z, deckung, hand):
+    """Orange Abglanz auf der Hand (ein Finger vor dem Grund ist satt orange statt blass):
+    solche Pixel bekommen den Hautton der Hand daneben und behalten ihre Helligkeit; der
+    dunkle Umriss bleibt."""
+    w, h = z.size
+    px, dp = z.load(), deckung.load()
+    haut = bytearray(hand[i] and dp[i % w, i // w] > 0 and _haut(px[i % w, i // w]) for i in range(w * h))
+    neu = {}
+    for i in range(w * h):
+        if not hand[i] or haut[i] or dp[i % w, i // w] == 0:
+            continue
+        x, y = i % w, i // w
+        p = px[x, y]
+        hh, sat, v = colorsys.rgb_to_hsv(p[0] / 255, p[1] / 255, p[2] / 255)
+        if not (0.03 <= hh <= 0.12 and sat > 0.3 and v >= 0.55):
+            continue
+        H = _mittel_in(px, w, h, x, y, haut, (3, 6, 10))
+        if H is None:
+            continue
+        f = min(SAUM_HELLER, _hell(p) / max(1.0, _hell(H)))
+        neu[(x, y)] = tuple(max(0, min(255, round(c * f))) for c in H)
+    for (x, y), c in neu.items():
+        px[x, y] = c
     return len(neu)
 
 
@@ -927,15 +1056,35 @@ def _orange_licht(p):
     return (h >= 0.04 and sat >= 0.3) or (v < 0.65 and sat >= 0.45)
 
 
-HAAR_UMFELD = 12   # so viele Haarpixel (von 81) um ein Pixel: es liegt am Haar
+WANGEN = (133, 122, 46, 40)   # das Gesicht selbst im Brillenbild: darin ist blasses Orange Haut
+HAAR_UMFELD_BLASS = 30         # blasses Orange außerhalb davon braucht so viel Haar ringsum
+
+
+def _blass_orange(p):
+    """Blass orange: so getöntes Haar sieht aus wie Haut, nur der Ort unterscheidet es."""
+    h, s, v = colorsys.rgb_to_hsv(p[0] / 255, p[1] / 255, p[2] / 255)
+    return 0.04 <= h <= 0.12 and s >= 0.18 and v >= 0.55
+
+
+def in_wangen(x, y, kopf):
+    x0, y0 = im_brillenbild(x, y, kopf)
+    mx, my, ax, ay = WANGEN
+    return ((x0 - mx) / ax) ** 2 + ((y0 - my) / ay) ** 2 <= 1
+
+
+HAAR_WEITE = 6     # so weit (px) wird um ein Pixel nach Haar geschaut
+HAAR_UMFELD = 14   # so viele Haarpixel (von 169) darin: es liegt am Haar (Strähnen neben der
+                   # Wange haben ringsum vor allem Haut, Grund und andere orange Strähnen)
 SCHULTER = 136     # darunter beginnt der Blazer, der so orangebraun ist wie das Licht auf dem Haar
 
 
-def haar_ohne_vorlage(z, deckung, kopf):
+def haar_ohne_vorlage(z, deckung, kopf, hand=None):
     """Ohne weiße Vorlage: orange beleuchtete Strähnen neben dem Gesicht bekommen den Haarton
     der Umgebung und behalten ihre Helligkeit. Umgefärbt wird nur, was orange ist und am Haar
     liegt (HAAR_UMFELD), oberhalb der Schultern (der Blazer ist auch orangebraun) und nicht im
-    Schädel (Stirn unter dem Pony bleibt Haut); Brille und Schleifen bleiben."""
+    Schädel (Stirn unter dem Pony bleibt Haut). Blasses Orange sieht aus wie Haut: es wird nur
+    außerhalb des Gesichts (WANGEN) und mit viel Haar ringsum umgefärbt; Brille, Schleifen und Hände (hand) bleiben.
+    Läuft auch nach haar_aus_vorlage: dort, wo die Vorlage neben dem Kinn Haut zeigt."""
     w, h = z.size
     px, dp = z.load(), deckung.load()
     hb = bytearray(dp[i % w, i // w] > 0 and haar_gewicht(px[i % w, i // w]) >= 0.5 for i in range(w * h))
@@ -943,16 +1092,55 @@ def haar_ohne_vorlage(z, deckung, kopf):
     for y in range(1, min(h, SCHULTER)):
         for x in range(w):
             p = px[x, y]
-            if dp[x, y] == 0 or hb[y * w + x] or not _orange_licht(p) or rahmenrot(p):
+            if dp[x, y] == 0 or hb[y * w + x] or rahmenrot(p):
+                continue
+            licht = _orange_licht(p)
+            if not licht and not (_blass_orange(p) and not in_wangen(x, y, kopf)):
+                continue
+            if hand and hand[y * w + x]:
                 continue
             if im_schaedel(x, y, kopf):
                 continue
-            umfeld = sum(hb[yy * w + xx] for yy in range(max(0, y - 4), min(h, y + 5)) for xx in range(max(0, x - 4), min(w, x + 5)))
-            if umfeld < HAAR_UMFELD:
+            r = HAAR_WEITE
+            umfeld = sum(hb[yy * w + xx] for yy in range(max(0, y - r), min(h, y + r + 1))
+                         for xx in range(max(0, x - r), min(w, x + r + 1)))
+            if umfeld < (HAAR_UMFELD if licht else HAAR_UMFELD_BLASS):
                 continue
-            H = _mittel_in(px, w, h, x, y, hb, (2, 4, 6))
+            H = _mittel_in(px, w, h, x, y, hb, (2, 4, 6, 8))
             s = min(SAUM_HELLER, _hell(p) / max(1.0, _hell(H)))
             neu[(x, y)] = tuple(max(0, min(255, round(v * s))) for v in H)
+    for (x, y), f in neu.items():
+        px[x, y] = f
+    return len(neu)
+
+
+def _leuchtorange(p):
+    """Kräftiges, helles Orange: kommt an der Figur nicht vor (der Blazer ist dunkler, die Haut
+    blasser, Funken gelber), nur als Abglanz des Grundes."""
+    h, s, v = colorsys.rgb_to_hsv(p[0] / 255, p[1] / 255, p[2] / 255)
+    return 0.035 <= h <= 0.12 and s >= 0.45 and v >= 0.72
+
+
+def orange_weg(z, deckung):
+    """Übriges Leuchtorange (Abglanz an der Schulter zwischen Blazer und Haar, einzelne
+    Strähnen) bekommt die Farbe der Figur daneben, deren Ton ihm am nächsten liegt; die
+    Helligkeit bleibt. Getrennte kleine Teile (Funken, Wölkchen) bleiben, wie sie sind."""
+    w, h = z.size
+    px, dp = z.load(), deckung.load()
+    alpha = [dp[i % w, i // w] / 255 for i in range(w * h)]
+    insel = _inseln(alpha, w, h)
+    orange = bytearray(alpha[i] > 0 and _leuchtorange(px[i % w, i // w]) for i in range(w * h))
+    andere = bytearray(alpha[i] >= 1.0 and not orange[i] for i in range(w * h))
+    neu = {}
+    for i in range(w * h):
+        if not orange[i] or insel[i]:
+            continue
+        x, y = i % w, i // w
+        F = _naechste_figurfarbe(px, w, h, x, y, andere, (2, 3, 5, 8, 12))
+        if F is None or _hell(F) < 1:
+            continue
+        s = min(SAUM_HELLER, _hell(px[x, y]) / _hell(F))
+        neu[(x, y)] = tuple(max(0, min(255, round(v * s))) for v in F)
     for (x, y), f in neu.items():
         px[x, y] = f
     return len(neu)
@@ -1002,8 +1190,8 @@ def schluessel(z, grund):
             continue
         x, y = i % w, i // w
         th, ts, _ = colorsys.rgb_to_hsv(*(c / 255 for c in px[x, y]))
-        if ts >= 0.6 and abs(th - ton_grund) > 0.03:
-            continue   # eigene satte Farbe (gelbe Funken, Blazer, Schleife): kein Abglanz
+        if ts >= 0.6 and abs(th - ton_grund) > EIGENE_FARBE:
+            continue   # eigene satte Farbe (gelbe Funken, Band, Schleife): kein Abglanz
         F = _naechste_figurfarbe(px, w, h, x, y, innen, (3, 5, 8, 12, 18, 26))
         if F is None or _hell(F) < 1:
             continue
@@ -1133,17 +1321,25 @@ def main(uebersicht=None):
         teile = a.get("teile") or {name: a}   # ein Bogen kann mehrere Animationen tragen
         gebraucht = sorted({k for t in teile.values() for k, _ in t["takte"]})
         deckung = [schluessel(z, grund) if grund and k in gebraucht else None for k, z in enumerate(roh)]
-        if grund and a.get("vorlage"):
-            vorlage, _ = zellen(a["vorlage"])
-            umgefaerbt = [haar_aus_vorlage(z, deckung[k], vorlage[k]) if k in gebraucht else 0 for k, z in enumerate(roh)]
-            print(name, "Haar nach Vorlage umgefärbt (px je Bild):", umgefaerbt)
-        elif grund:
-            umgefaerbt = []
+        if grund:
+            # Abglanz des Grundes weg: Haar nach der Vorlage (wenn es sie gibt), dann ohne sie,
+            # dann übriges Leuchtorange; Hände bleiben (die Vorlage zeigt sie woanders)
+            vorlage = zellen(a["vorlage"])[0] if a.get("vorlage") else None
+            zaehler = {"Vorlage": [], "ohne": [], "Orange": [], "Haut": [], "Hand": []}
             for k, z in enumerate(roh):
-                if k in gebraucht:
-                    _, wi, bx, by = brillen_lage(z, ref_brille)
-                    umgefaerbt.append(haar_ohne_vorlage(z, deckung[k], (wi, bx, by)))
-            print(name, "Haar ohne Vorlage umgefärbt (px je Bild):", umgefaerbt)
+                if k not in gebraucht:
+                    continue
+                _, wi, bx, by = brillen_lage(z, ref_brille)
+                hand = haende(z, deckung[k], (wi, bx, by))
+                zaehler["Hand"].append(sum(hand))
+                if vorlage:
+                    zaehler["Vorlage"].append(haar_aus_vorlage(z, deckung[k], vorlage[k], hand))
+                zaehler["ohne"].append(haar_ohne_vorlage(z, deckung[k], (wi, bx, by), hand))
+                zaehler["Orange"].append(orange_weg(z, deckung[k]))
+                zaehler["Haut"].append(haut_angleichen(z, deckung[k], hand))
+            for was, l in zaehler.items():
+                if l:
+                    print(name, "umgefärbt" if was != "Hand" else "Hand (px)", was, l)
         for z in roh:
             farben_angleichen(z, ref_farben)
         # Bluse: ein Farbstich je Bogen (Median der Bilder), gleich für alle Bilder, damit nichts flackert
@@ -1151,6 +1347,10 @@ def main(uebersicht=None):
         stich = tuple(ref_bluse[c] - sorted(t[c] for t in toene)[len(toene) // 2] for c in range(3))
         for z in roh:
             bluse_angleichen(z, stich)
+        # das Angleichen macht Lichter am Blazerrand wieder leuchtend orange: noch einmal weg
+        nachher = [orange_weg(roh[k], deckung[k]) for k in gebraucht if deckung[k] is not None]
+        if nachher:
+            print(name, "Orange nach dem Angleichen", nachher)
         # Rahmenfarbe je Bogen (Mittel über die Bilder), damit sie nicht von Bild zu Bild springt
         rots = [f for f in (rahmenfarbe(z) for z in roh) if f]
         farbe = tuple(sorted(f[c] for f in rots)[len(rots) // 2] for c in range(3))
