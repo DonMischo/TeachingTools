@@ -10,6 +10,8 @@ const REITER = [
   { id: "gelaende", icon: "🏔️", label: "Gelände" },
   { id: "wege", icon: "🧭", label: "Wegsuche" },
   { id: "zyklus", icon: "🔁", label: "Ablauf-Graph" },
+  { id: "parallax", icon: "🏞️", label: "Parallax" },
+  { id: "sprung", icon: "🦘", label: "Springen" },
 ];
 
 const laeufe = (id: string) => (d: Daten) => (objekt(d, "zaehler")[id] as number | undefined) ?? null;
