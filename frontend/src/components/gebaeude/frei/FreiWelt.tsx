@@ -33,7 +33,7 @@ import {
 import type { Objekt } from "@/lib/gebaeude/objekte";
 import {
   BLOCK_ZIEL, KAMPF_NAME, KEIN_KAMPF, KONTER_ZIEL, SAMMEL_NAME, kampfFuer, sammelFuer, ZEITEN, kampfEingabe, kampfLoslassen, kampfSchritt, neuerKampf,
-  taktStelle, taktTreffer, type Kampf, type KampfArt, type Stufe, type Taste,
+  hiebImTakt, taktStelle, taktTreffer, type Kampf, type KampfArt, type Stufe, type Taste,
 } from "@/lib/gebaeude/kampf";
 import { tickMonster } from "@/lib/angriffe/monsterLader";
 import { STANDARD_AVATAR, baueAvatar, type Avatar } from "../avatar";
@@ -377,8 +377,11 @@ export default function FreiWelt({
       l.setHiebe(Math.min(HIEBE, l.hiebe));
       schaue(st.position.x, st.position.z);
       const f = figur();
-      const schwung = f ? bewegeAvatar(f, "angriff") : 0;
-      l.hiebSperre = Math.min(HIEB_MAX, Math.max(HIEB_MIN, schwung));
+      // Im Takt ist der Schwung kürzer als der Weg des Zeigers von der Mitte zurück zur Mitte: So trifft man auf dem Hin- und
+      // auf dem Rückweg (beide zählen doppelt). Ohne Takt dauert er, so lange die Bewegung eben dauert.
+      const imTakt = l.stufe !== "aus" ? hiebImTakt(l.stufe) : undefined;
+      const schwung = f ? bewegeAvatar(f, "angriff", imTakt) : 0;
+      l.hiebSperre = imTakt ?? Math.min(HIEB_MAX, Math.max(HIEB_MIN, schwung));
       const erz = st.userData.erz as THREE.Object3D | undefined;
       erz?.scale.setScalar(1 - 0.55 * Math.min(HIEBE, l.hiebe) / HIEBE);
       drei.current?.spritze(st.position.x, 1.2, st.position.z, 0x60a5fa, 10);

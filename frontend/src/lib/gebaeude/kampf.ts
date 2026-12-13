@@ -251,6 +251,12 @@ export function taktStelle(t: number, stufe: Scharf): number {
   return p < 0.5 ? p * 2 : 2 - p * 2;
 }
 
+/**
+ * Erz-Takt: So lange dauert ein Hieb (Sekunden). Kürzer als der Weg des Zeigers von der Mitte zurück zur Mitte (0,8 davon):
+ * So lässt sich der Zeiger auf dem Hinweg und auf dem Rückweg treffen, jeder Volltreffer zählt doppelt.
+ */
+export const hiebImTakt = (stufe: Scharf): number => ZEITEN[stufe].taktDauer / 2 * 0.8;
+
 /** Erz-Takt: Volltreffer, wenn der Zeiger in der Mitte steht — der Hieb zählt doppelt */
 export function taktTreffer(t: number, stufe: Scharf): boolean {
   return Math.abs(taktStelle(t, stufe) - 0.5) <= ZEITEN[stufe].taktHalb;
