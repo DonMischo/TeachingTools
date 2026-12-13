@@ -32,7 +32,7 @@ import {
 } from "@/lib/gebaeude/frei";
 import type { Objekt } from "@/lib/gebaeude/objekte";
 import {
-  BLOCK_ZIEL, KAMPF_NAME, KONTER_ZIEL, SAMMEL_NAME, kampfFuer, sammelFuer, ZEITEN, kampfEingabe, kampfLoslassen, kampfSchritt, neuerKampf,
+  BLOCK_ZIEL, KAMPF_NAME, KEIN_KAMPF, KONTER_ZIEL, SAMMEL_NAME, kampfFuer, sammelFuer, ZEITEN, kampfEingabe, kampfLoslassen, kampfSchritt, neuerKampf,
   taktStelle, taktTreffer, type Kampf, type KampfArt, type Stufe, type Taste,
 } from "@/lib/gebaeude/kampf";
 import { tickMonster } from "@/lib/angriffe/monsterLader";
@@ -70,7 +70,7 @@ interface Props {
    * (TaskCrawler: dann wird um das Tor gekämpft), »innerstes« erst am offenen Tor, unmittelbar vor dem Kampf dahinter (Bestiarium-Verlies)
    */
   erscheint?: "tor" | "innerstes";
-  /** im TaskCrawler vorgegebene Minispiele: je Abschnitt und Station bzw. je Tor (fehlt = reihum; an Info-Stationen = Erz) */
+  /** im TaskCrawler vorgegebene Minispiele: je Abschnitt und Station bzw. je Tor (fehlt = reihum; an Info-Stationen = Erz; »keins« = ohne) */
   kaempfe?: (string | undefined)[][];
   bosse?: (string | undefined)[];
   /** Tastatur und Zeiger an (aus, solange z. B. ein Aufgabenfenster offen ist) */
@@ -85,8 +85,8 @@ interface Props {
   stufe?: Stufe;
   /** Eigene Beschriftung des Knopfs an einer Station (Bestiarium: bestanden, gesperrt, leer); undefined: die übliche */
   ortText?: (ort: FreiOrt) => string | undefined;
-  /** Ausgang eines kleinen Kampfes: gewonnen?, Reaktionszeit beim Ausweichen */
-  onKampf?: (gut: boolean, art: KampfArt, reaktion: number | null) => void;
+  /** Ausgang eines kleinen Kampfes: gewonnen?, Reaktionszeit beim Ausweichen, wo gekämpft wurde */
+  onKampf?: (gut: boolean, art: KampfArt, reaktion: number | null, ort: FreiOrt) => void;
   /** Sammelspiel an einer Info-Station gelungen oder nicht */
   onSammeln?: (gut: boolean, art: KampfArt) => void;
   onAnkunft: (ort: FreiOrt) => void;
@@ -309,8 +309,8 @@ export default function FreiWelt({
   const wartetAufStart = (ort: FreiOrt) => {
     const l = lage.current;
     if (l.stufe === "aus") return false;
-    if (ort.art === "raum") return l.zustaende[l.stock]?.[ort.raum] === "offen";
-    return ort.art === "ziel" && !!l.waechter?.[l.stock] && !l.zielOffen[l.stock];
+    if (ort.art === "raum") return l.zustaende[l.stock]?.[ort.raum] === "offen" && l.kaempfe?.[l.stock]?.[ort.raum] !== KEIN_KAMPF;
+    return ort.art === "ziel" && !!l.waechter?.[l.stock] && !l.zielOffen[l.stock] && l.bosse?.[l.stock] !== KEIN_KAMPF;
   };
 
   /**
@@ -391,7 +391,7 @@ export default function FreiWelt({
       if (ding) ding.rotation.y = Math.atan2(l.x - st.position.x, l.z - st.position.z);
       (ding?.userData.figur as { spiele(art: string): number } | undefined)?.spiele("angriff");
       schaue(st.position.x, st.position.z);
-      if (l.stufe !== "aus") {
+      if (l.stufe !== "aus" && !(ort.art === "raum" && l.kaempfe?.[l.stock]?.[ort.raum] === KEIN_KAMPF)) {
         // kleiner Kampf vor der Frage: wie im TaskCrawler vorgegeben, sonst reihum Konter, Ausweichen, Kombo, Schildblock, Schwachstelle
         const nr = (ort.art === "raum" ? ort.raum : 0) + l.stock;
         beginne(kampfFuer(ort.art === "raum" ? l.kaempfe?.[l.stock]?.[ort.raum] : undefined, nr), ort);
@@ -402,7 +402,7 @@ export default function FreiWelt({
       return;
     }
     // der Boss am verschlossenen Tor: Runen oder Kräftemessen — vorgegeben oder abwechselnd je Abschnitt
-    if (ort.art === "ziel" && l.stufe !== "aus" && l.waechter?.[l.stock] && !l.zielOffen[l.stock]) {
+    if (ort.art === "ziel" && l.stufe !== "aus" && l.waechter?.[l.stock] && !l.zielOffen[l.stock] && l.bosse?.[l.stock] !== KEIN_KAMPF) {
       const tor = ortGruppe(ort);
       const boss = tor?.userData.ding as THREE.Object3D | undefined;
       if (tor && boss) boss.rotation.y = Math.atan2(l.x - (tor.position.x + boss.position.x), l.z - (tor.position.z + boss.position.z));
@@ -711,7 +711,7 @@ export default function FreiWelt({
           }
           if (!l.duellSammeln) {
             l.setDuell(bildVon(k, true));
-            l.onKampf?.(k.ergebnis === "gut", k.art, k.reaktion);
+            l.onKampf?.(k.ergebnis === "gut", k.art, k.reaktion, ort);
           }
         } else if (!k.ergebnis && k.stand !== l.duellStand) {
           // etwas Sichtbares hat sich geändert (Treffer, neue Schwachstelle, nächste Rune …)
@@ -841,7 +841,8 @@ export default function FreiWelt({
       if (schluessel !== l.drin) {
         l.drin = schluessel;
         l.setNah(ort);
-        if (l.hiebe) { l.hiebe = 0; l.setHiebe(0); }
+        // auch nach fertig abgebautem Erz (dann steht l.hiebe schon auf 0, die Anzeige noch auf voll)
+        l.hiebe = 0; l.setHiebe(0);
         l.hiebSperre = 0;
         // Der Rückweg öffnet sich nur auf Wunsch (E bzw. Knopf), sonst liefe man aus Versehen zurück;
         // ein Erz wartet auf die Hiebe, ein Kampf auf den Startknopf. Alles andere beginnt von selbst.
@@ -1337,8 +1338,8 @@ export default function FreiWelt({
             )}
           <button onClick={() => betrete(nah)} data-ort-knopf
             className="btn-primary text-sm py-2 px-4 shadow-xl">
-            {ortText?.(nah) ?? (wiederholen ? "🔁 E · Nochmal versuchen" : nah.art === "ziel" ? (stufe !== "aus" && waechter?.[stock] && !zielOffen[stock] ? "⚔️ E · Wächter herausfordern" : "E · Zum Tor") : nah.art === "zurueck" ? "E · Zurück in den Abschnitt davor"
-              : sammelArt ? `📜 E · Info bergen: ${SAMMEL_NAME[sammelArt]}` : z === "info" ? `⛏️ E · Erz abbauen (${hiebe}/${HIEBE})` : z === "offen" ? (stufe === "aus" ? "⚔️ E · Kämpfen" : "⚔️ E · Kampf starten") : z === "gelesen" ? "E · Info-Splitter lesen" : "E · Ansehen")}
+            {ortText?.(nah) ?? (wiederholen ? "🔁 E · Nochmal versuchen" : nah.art === "ziel" ? (stufe !== "aus" && waechter?.[stock] && !zielOffen[stock] && bosse?.[stock] !== KEIN_KAMPF ? "⚔️ E · Wächter herausfordern" : "E · Zum Tor") : nah.art === "zurueck" ? "E · Zurück in den Abschnitt davor"
+              : sammelArt ? `📜 E · Info bergen: ${SAMMEL_NAME[sammelArt]}` : z === "info" ? `⛏️ E · Erz abbauen (${hiebe}/${HIEBE})` : z === "offen" ? (stufe === "aus" || (nah.art === "raum" && kaempfe?.[stock]?.[nah.raum] === KEIN_KAMPF) ? "⚔️ E · Kämpfen" : "⚔️ E · Kampf starten") : z === "gelesen" ? "E · Info-Splitter lesen" : "E · Ansehen")}
           </button>
           </div>
         );

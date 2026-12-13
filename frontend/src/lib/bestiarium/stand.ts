@@ -116,7 +116,7 @@ export interface Stand {
    * laufender Gang durch ein Verlies: welches, bei welcher Begegnung man steht, mit welchem Deck man hineingegangen ist, welche
    * Karten davon schon verbraucht sind und für welche Stufe das Verlies gebaut wurde (alte Spielstände: ohne Deck und Stufe)
    */
-  verlies?: { key: string; raum: number; verbraucht: string[]; deck?: string[]; stufe?: number; funde?: number[]; besiegt?: number[] };
+  verlies?: { key: string; raum: number; verbraucht: string[]; deck?: string[]; stufe?: number; funde?: number[]; besiegt?: number[]; wach?: Record<number, number> };
   /** geschaffte Verliese: "<region>:<nr>" → wann zuletzt und wie oft (danach ist es eine Weile leer, dann zieht ein neues Wesen ein) */
   verliese?: Record<string, Besuch>;
 }

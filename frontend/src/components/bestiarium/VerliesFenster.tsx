@@ -10,7 +10,9 @@ import type { Avatar } from "@/components/gebaeude/avatar";
 import VerliesWelt from "./VerliesWelt";
 import Hinterhalt from "./Hinterhalt";
 import { DINGE } from "@/lib/bestiarium/gegenstaende";
-import { fundStatus, fundstellen, hebeFund, hinterhaltKampf, verliesTiefe } from "@/lib/bestiarium/verliesFunde";
+import {
+  WAECHTER_VERSUCHE, fundStatus, fundstellen, hebeFund, hinterhaltAbgewehrt, hinterhaltKampf, verliesTiefe, waechterStand, waechterVerloren, weckeWaechter,
+} from "@/lib/bestiarium/verliesFunde";
 import { KLASSEN, WERTE, karteMit, t, type Karte, type Sprache } from "@/lib/bestiarium/daten";
 import { aktuellesDeck, eigeneKarten, eigenesDeckGueltig, kartenFuer } from "@/lib/bestiarium/deck";
 import type { Stand } from "@/lib/bestiarium/stand";
@@ -47,6 +49,7 @@ export default function VerliesFenster({ v, stand, setStand, sprache, ruhtBis, a
   const mal = stand.verliese?.[v.key]?.mal ?? 0;
   const funde = useMemo(() => fundstellen(v, mal, verliesTiefe(v), karteMit), [v, mal]);
   const aderStand = funde.map(f => fundStatus(stand, v, f));
+  const wachen = funde.map(f => waechterStand(stand, v, f));
   const stoffText = (ids: string[]) => ids.map(id => `${DINGE[id]?.icon ?? ""} ${t(DINGE[id]?.name, sprache)}`).join(", ");
   const studiert = useMemo(() => Object.entries(stand.karten).filter(([, st]) => st === "studiert").map(([id]) => id), [stand.karten]);
   const haupt = WERTE.find(w => w.key === v.haupt)!, neben = WERTE.find(w => w.key === v.neben)!;
@@ -226,15 +229,39 @@ export default function VerliesFenster({ v, stand, setStand, sprache, ruhtBis, a
       {fundText && !(mitKarte && zeigeKarte) && <p className="rounded-xl border border-line bg-surface-hover/40 p-2 text-sm" role="status">{fundText}</p>}
       {mitKarte && gang && (
         <div className={zeigeKarte ? "" : "hidden"}>
-          <VerliesWelt v={v} geschafft={gang.raum} avatar={avatar} de={de} aktiv={zeigeKarte} adern={aderStand} abAdern={funde.map(f => f.ab)} nachricht={fundText}
+          <VerliesWelt v={v} geschafft={gang.raum} avatar={avatar} de={de} aktiv={zeigeKarte} adern={aderStand} abAdern={funde.map(f => f.ab)} wachen={wachen} nachricht={fundText}
             onKampf={() => { setFundText(null); setKampfOffen(true); }} onInnerstes={onInnerstes}
             onAder={nr => {
               const f = funde[nr];
               if (!f) return;
-              if (fundStatus(stand, v, f) === "hinterhalt") { setFundText(null); setHinterhaltNr(nr); return; }
+              if (fundStatus(stand, v, f) === "hinterhalt") {
+                const w = waechterStand(stand, v, f);
+                // beim Abbau wacht der Wächter auf: erst das Minispiel (bis zu drei Versuche), dann die Karten
+                if (w === null) {
+                  setStand(s => weckeWaechter(s, v, f));
+                  setFundText(de ? `⚠️ Ein Wächter springt aus dem Gestein! Wehr dich mit E: ${WAECHTER_VERSUCHE} Versuche, danach entscheiden die Karten.`
+                    : `⚠️ A guard leaps out of the rock! Fight back with E: ${WAECHTER_VERSUCHE} tries, then your cards decide.`);
+                } else if (w >= WAECHTER_VERSUCHE) { setFundText(null); setHinterhaltNr(nr); }
+                return;
+              }
               const r = hebeFund(stand, v, f);
               setStand(s => hebeFund(s, v, f).stand);
               setFundText(r.stoffe.length ? (de ? `⛏️ Erz abgebaut: ${stoffText(r.stoffe)}` : `⛏️ Ore mined: ${stoffText(r.stoffe)}`) : null);
+            }}
+            onWaechter={(nr, gut) => {
+              const f = funde[nr];
+              if (!f) return;
+              if (gut) {
+                const r = hinterhaltAbgewehrt(stand, v, f);
+                setStand(s => hinterhaltAbgewehrt(s, v, f).stand);
+                if (r.stoffe.length) setFundText(de ? `🏆 Wächter abgewehrt! Beute: ${stoffText(r.stoffe)}` : `🏆 Guard fought off! Loot: ${stoffText(r.stoffe)}`);
+                return;
+              }
+              const { uebrig } = waechterVerloren(stand, v, f);
+              setStand(s => waechterVerloren(s, v, f).stand);
+              setFundText(uebrig > 0
+                ? (de ? `💥 Getroffen! Noch ${uebrig} ${uebrig === 1 ? "Versuch" : "Versuche"}.` : `💥 Hit! ${uebrig} ${uebrig === 1 ? "try" : "tries"} left.`)
+                : (de ? "🛡️ Der Wächter hält stand. Jetzt entscheiden deine Karten: E." : "🛡️ The guard holds firm. Now your cards decide: E."));
             }} />
         </div>
       )}

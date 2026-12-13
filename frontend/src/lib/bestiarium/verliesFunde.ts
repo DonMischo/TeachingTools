@@ -7,8 +7,13 @@
  *    Dann löst das Abbauen einen Hinterhalt aus, eine Begegnung, die stärker ist als die an dieser Stelle des Gangs (eine Karte mehr, die
  *    besten Angreifer aus der Tiefe). Erst wer sie besiegt, bekommt das Material und dazu ein besseres Stück als Beute. Wer den
  *    Hinterhalt verliert, hat Karten verbraucht, aber die Ader bleibt, solange er noch Karten hat.
+ *  - Abbauen ist das Erz-Minispiel des TaskCrawlers (ein Hieb im Takt zählt doppelt). Ist die Ader bewacht, wacht beim Abbau ihr
+ *    Wächter auf. Dann kann man sich zuerst mit einem Minispiel wehren (eines der Stationsspiele, fest je Ader), bis zu drei Versuche:
+ *    Gelingt es, gibt es Material und Beute ohne Karten; erst nach dem dritten Fehlversuch entscheiden die Karten (Hinterhalt).
+ *    Wie schwer die Minispiele sind, richtet sich nach dem Verlies (minispielStufe).
  *  - Spaß-Verliese haben eine Ader ohne Hinterhalt.
  */
+import { KAMPF_ARTEN, type KampfArt, type Stufe } from "@/lib/gebaeude/kampf";
 import { type Karte } from "./daten";
 import { HUETER_RANG } from "./gegner";
 import { verliesMaterial } from "./gegenstaende";
@@ -86,6 +91,58 @@ export function hebeFund(s: Stand, v: Verlies, fund: Fundstelle): { stand: Stand
   const gang = gangIn(s, v.key);
   if (!gang || fundStatus(s, v, fund) !== "bereit") return { stand: s, stoffe: [] };
   return { stand: { ...s, tasche: [...s.tasche, fund.material], verlies: { ...gang, funde: [...(gang.funde ?? []), fund.nr] } }, stoffe: [fund.material] };
+}
+
+/** So oft darf man sich mit einem Minispiel gegen den Wächter einer Ader wehren; danach entscheiden die Karten */
+export const WAECHTER_VERSUCHE = 3;
+
+/** Wie schwer die Minispiele im Verlies sind (Stufen des TaskCrawlers): Spaß- und normale Verliese leicht, schwere mittel, epische und legendäre schwer */
+export function minispielStufe(v: Pick<Verlies, "spass" | "schwere">): Exclude<Stufe, "aus"> {
+  if (v.spass || v.schwere === "normal") return "leicht";
+  return v.schwere === "schwer" ? "mittel" : "schwer";
+}
+
+/** Welches Minispiel der Wächter einer Ader spielt: fest je Verlies und Ader, wer es noch einmal versucht, trifft dasselbe */
+export const waechterSpiel = (v: Pick<Verlies, "key">, nr: number): KampfArt =>
+  KAMPF_ARTEN[Math.floor(zufallAus(`${v.key}:waechter${nr}`)() * KAMPF_ARTEN.length)];
+
+/** Ist der Wächter dieser Ader wach: wie oft das Minispiel gegen ihn verloren ging; null, solange er schläft oder keiner da ist */
+export function waechterStand(s: Stand, v: Verlies, fund: Fundstelle): number | null {
+  if (fundStatus(s, v, fund) !== "hinterhalt") return null;
+  return gangIn(s, v.key)?.wach?.[fund.nr] ?? null;
+}
+
+/** Eine bewachte Ader ist abgebaut: Ihr Wächter wacht auf und stellt sich in den Weg */
+export function weckeWaechter(s: Stand, v: Verlies, fund: Fundstelle): Stand {
+  const gang = gangIn(s, v.key);
+  if (!gang || fundStatus(s, v, fund) !== "hinterhalt" || gang.wach?.[fund.nr] !== undefined) return s;
+  return { ...s, verlies: { ...gang, wach: { ...gang.wach, [fund.nr]: 0 } } };
+}
+
+/** Das Minispiel gegen den Wächter ging verloren: Das zählt. `uebrig`: so viele Versuche bleiben (0: jetzt entscheiden die Karten) */
+export function waechterVerloren(s: Stand, v: Verlies, fund: Fundstelle): { stand: Stand; uebrig: number } {
+  const gang = gangIn(s, v.key);
+  const bisher = waechterStand(s, v, fund);
+  if (!gang || bisher === null) return { stand: s, uebrig: 0 };
+  const jetzt = Math.min(WAECHTER_VERSUCHE, bisher + 1);
+  return { stand: { ...s, verlies: { ...gang, wach: { ...gang.wach, [fund.nr]: jetzt } } }, uebrig: WAECHTER_VERSUCHE - jetzt };
+}
+
+/**
+ * Den Wächter im Minispiel abgewehrt (solange Versuche übrig sind): wie ein Sieg im Hinterhalt, nur ohne Karten.
+ * Die Ader ist abgebaut, Material und Beute kommen in die Tasche.
+ */
+export function hinterhaltAbgewehrt(s: Stand, v: Verlies, fund: Fundstelle): { stand: Stand; stoffe: string[] } {
+  const gang = gangIn(s, v.key);
+  const w = waechterStand(s, v, fund);
+  if (!gang || w === null || w >= WAECHTER_VERSUCHE) return { stand: s, stoffe: [] };
+  const stoffe = [fund.material, fund.beute];
+  const wach = { ...gang.wach };
+  delete wach[fund.nr];
+  return {
+    stand: { ...s, tasche: [...s.tasche, ...stoffe], verlies: { ...gang, funde: [...(gang.funde ?? []), fund.nr], besiegt: [...(gang.besiegt ?? []), fund.nr], wach } },
+    stoffe,
+  };
 }
 
 /** Der Hinterhalt als Verlies mit einer einzigen Begegnung: So rechnet raumErgebnis wie bei jeder Begegnung */

@@ -3,7 +3,11 @@ import { karteMit, SPIELBARE_REGIONEN, KARTEN } from "@/lib/bestiarium/daten";
 import { leererStand, type Stand } from "@/lib/bestiarium/stand";
 import { betreten, gangIn, raumWert, verliesFuer, type Verlies } from "@/lib/bestiarium/verlies";
 import { ANGREIFER_MAX } from "@/lib/bestiarium/verlies";
-import { anzahlFunde, fundStatus, fundstellen, freigabeAb, hebeFund, hinterhaltKampf, verliesTiefe } from "@/lib/bestiarium/verliesFunde";
+import {
+  WAECHTER_VERSUCHE, anzahlFunde, fundStatus, fundstellen, freigabeAb, hebeFund, hinterhaltAbgewehrt, hinterhaltKampf, minispielStufe, verliesTiefe,
+  waechterSpiel, waechterStand, waechterVerloren, weckeWaechter,
+} from "@/lib/bestiarium/verliesFunde";
+import { KAMPF_ARTEN, KEIN_KAMPF, sammelFuer } from "@/lib/gebaeude/kampf";
 import { ankunft, stationsZustaende, verliesPlan, verliesSaat, verliesStil } from "@/lib/bestiarium/verliesKarte";
 import { stellen, weltFuer } from "@/lib/bestiarium/weltbau";
 const kannSpielen = (k: { id: string }) => k.id !== "mimic";
@@ -130,5 +134,77 @@ describe("Adern im Verlies: Fortschritt, Zufall, Hinterhalt", () => {
     expect(hinterhaltKampf(sieg.stand, v, f, deck.slice(0, erlaubt), karteMit).stoffe).toEqual([]);
     // fremde Karten und zu viele Karten zählen nicht
     expect(hinterhaltKampf(sd, v, f, [...deck, "gibtsnicht"].slice(0, erlaubt + 2), karteMit).ergebnis.sieg).toBe(false);
+  });
+});
+
+describe("Minispiele im Verlies: Erz im Takt, Wächter der Adern", () => {
+  const funde = (v: Verlies, mal = 0) => fundstellen(v, mal, verliesTiefe(v), karteMit);
+  const stark = (v: Verlies) => KARTEN.filter(k => kannSpielen(k)).sort((a, b) => raumWert(b, v.haupt, v.neben) - raumWert(a, v.haupt, v.neben)).slice(0, 20).map(k => k.id);
+  const imGang = (v: Verlies, raum: number): Stand => { const s = betreten(leererStand(), v.key, stark(v), v.stufe); return { ...s, verlies: { ...s.verlies!, raum } }; };
+
+  it("die Stufe der Minispiele folgt der Einstufung des Verlieses", () => {
+    expect(minispielStufe({ spass: true, schwere: "episch" })).toBe("leicht");
+    expect(minispielStufe({ schwere: "normal" })).toBe("leicht");
+    expect(minispielStufe({ schwere: "schwer" })).toBe("mittel");
+    expect(minispielStufe({ schwere: "episch" })).toBe("schwer");
+    expect(minispielStufe({ schwere: "legendaer" })).toBe("schwer");
+  });
+  it("jeder Wächter spielt fest eines der Stationsspiele; nicht alle dasselbe", () => {
+    const arten = new Set<string>();
+    for (const v of alle) for (const f of funde(v)) {
+      expect(waechterSpiel(v, f.nr)).toBe(waechterSpiel(v, f.nr));
+      expect(KAMPF_ARTEN).toContain(waechterSpiel(v, f.nr));
+      arten.add(waechterSpiel(v, f.nr));
+    }
+    expect(arten.size).toBeGreaterThan(2);
+  });
+  it("»keins« ist kein Minispiel: weder Kampf noch Sammelspiel", () => {
+    expect(KAMPF_ARTEN as string[]).not.toContain(KEIN_KAMPF);
+    expect(sammelFuer(KEIN_KAMPF)).toBeNull();
+  });
+  it("eine Ader mit wachem Wächter ist eine Station mit Gegner", () => {
+    expect(stationsZustaende(2, 0, ["hinterhalt", "hinterhalt", "bereit"], [true, false, false]))
+      .toEqual(["offen", "gelesen", "offen", "info", "info"]);
+    // ein wacher Eintrag an einer schon gehobenen Ader zählt nicht
+    expect(stationsZustaende(1, 1, ["gehoben"], [true])).toEqual(["geloest", "gelesen"]);
+  });
+  it("Wächter wacht beim Abbau auf; drei Versuche im Minispiel, ein Sieg bringt Material und Beute ohne Karten", () => {
+    const v = alle.find(x => !x.spass && funde(x).some(f => f.hinterhalt))!;
+    const f = funde(v).find(x => x.hinterhalt)!;
+    const s0 = imGang(v, v.raeume.length);
+    expect(waechterStand(s0, v, f)).toBeNull();
+    expect(hinterhaltAbgewehrt(s0, v, f).stoffe).toEqual([]);   // schläft noch: nichts abzuwehren
+    const s1 = weckeWaechter(s0, v, f);
+    expect(waechterStand(s1, v, f)).toBe(0);
+    expect(weckeWaechter(s1, v, f)).toBe(s1);   // schon wach
+    const v1 = waechterVerloren(s1, v, f);
+    expect(v1.uebrig).toBe(WAECHTER_VERSUCHE - 1);
+    expect(waechterStand(v1.stand, v, f)).toBe(1);
+    expect(weckeWaechter(v1.stand, v, f)).toBe(v1.stand);   // Aufwachen setzt die Fehlversuche nicht zurück
+    const sieg = hinterhaltAbgewehrt(v1.stand, v, f);
+    expect(sieg.stoffe).toEqual([f.material, f.beute]);
+    const g = gangIn(sieg.stand, v.key)!;
+    expect(g.funde).toContain(f.nr); expect(g.besiegt).toContain(f.nr);
+    expect(g.verbraucht).toEqual(gangIn(s0, v.key)!.verbraucht);   // keine Karte verbraucht
+    expect(g.wach?.[f.nr]).toBeUndefined();
+    expect(fundStatus(sieg.stand, v, f)).toBe("gehoben");
+    expect(hinterhaltAbgewehrt(sieg.stand, v, f).stoffe).toEqual([]);   // nichts doppelt
+  });
+  it("nach dem dritten Fehlversuch entscheiden die Karten; ohne Wächter gibt es nichts zu wecken", () => {
+    const v = alle.find(x => !x.spass && funde(x).some(f => f.hinterhalt))!;
+    const f = funde(v).find(x => x.hinterhalt)!;
+    let s = weckeWaechter(imGang(v, v.raeume.length), v, f);
+    const uebrig: number[] = [];
+    for (let i = 0; i < WAECHTER_VERSUCHE + 1; i++) { const r = waechterVerloren(s, v, f); s = r.stand; uebrig.push(r.uebrig); }
+    expect(uebrig).toEqual([2, 1, 0, 0]);
+    expect(waechterStand(s, v, f)).toBe(WAECHTER_VERSUCHE);
+    expect(hinterhaltAbgewehrt(s, v, f).stoffe).toEqual([]);
+    expect(fundStatus(s, v, f)).toBe("hinterhalt");   // der Kampf mit Karten bleibt
+    const erlaubt = f.hinterhalt!.angreifer.length + 1;
+    expect(hinterhaltKampf(s, v, f, stark(v).slice(0, erlaubt), karteMit).ergebnis.sieg).toBe(true);
+    const frei = alle.flatMap(x => funde(x).map(fu => ({ v: x, f: fu }))).find(x => !x.f.hinterhalt)!;
+    const sf = imGang(frei.v, 0);
+    expect(weckeWaechter(sf, frei.v, frei.f)).toBe(sf);
+    expect(waechterStand(sf, frei.v, frei.f)).toBeNull();
   });
 });

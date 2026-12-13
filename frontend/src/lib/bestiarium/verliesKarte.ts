@@ -35,9 +35,10 @@ export function verliesPlan(v: Pick<Verlies, "key" | "region" | "art" | "raeume"
 }
 
 /** Zustand der Stationen: Geschaffte sind gelöst, die nächste ist offen, die übrigen liegen noch dahinter (gelesen = grau). Danach die Adern: Erz zum Abbauen oder grau */
-export function stationsZustaende(anzahl: number, geschafft: number, adern: FundStatus[] = []): RaumZustand[] {
+export function stationsZustaende(anzahl: number, geschafft: number, adern: FundStatus[] = [], wach: boolean[] = []): RaumZustand[] {
   const kaempfe = Array.from({ length: anzahl }, (_, i): RaumZustand => (i < geschafft ? "geloest" : i === geschafft ? "offen" : "gelesen"));
-  return [...kaempfe, ...adern.map((a): RaumZustand => (a === "bereit" || a === "hinterhalt" ? "info" : "gelesen"))];
+  // eine bewachte Ader, deren Wächter beim Abbau aufgewacht ist, ist eine Station mit Gegner
+  return [...kaempfe, ...adern.map((a, i): RaumZustand => (a === "hinterhalt" && wach[i] ? "offen" : a === "bereit" || a === "hinterhalt" ? "info" : "gelesen"))];
 }
 
 export type Ankunft = { art: "kampf"; raum: number } | { art: "ader"; nr: number } | { art: "innerstes" } | { art: "reihenfolge"; naechste: number } | { art: "nichts" };

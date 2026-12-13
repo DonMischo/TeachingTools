@@ -32,6 +32,9 @@ export const KAMPF_ARTEN: KampfArt[] = ["konter", "ausweichen", "folge", "block"
 /** beim Boss am Tor, abwechselnd */
 export const BOSS_ARTEN: KampfArt[] = ["runen", "kraft"];
 
+/** Vorgabe »keins«: an dieser Station bzw. diesem Tor kein Minispiel, auch wenn eine Stufe gilt (Bestiarium-Verlies: dort kämpfen Karten) */
+export const KEIN_KAMPF = "keins";
+
 /** Dieselben Geschicklichkeitsspiele als Sammelspiel an einer Info-Station (statt Erz) */
 export const SAMMEL_NAME: Partial<Record<KampfArt, string>> = {
   konter: "Im richtigen Moment zugreifen", ausweichen: "Schnell schnappen", folge: "Zeichenfolge entschlüsseln",

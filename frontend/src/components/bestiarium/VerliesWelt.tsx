@@ -2,22 +2,31 @@
 /**
  * Das Verlies zum Begehen: die freie Welt des TaskCrawlers (3D über die Schulter, oben rechts auch von oben) mit einer Station je
  * Begegnung. Wer an der nächsten Station ankommt, steht der Begegnung gegenüber (VerliesFenster); das Tor am Ende führt ins Innerste.
- * Die Minispiele des TaskCrawlers sind aus: Gekämpft wird mit Karten.
+ * Gekämpft wird mit Karten; von den Minispielen des TaskCrawlers gibt es nur zwei: Erz wird im Takt abgebaut (ein Hieb in der
+ * Mitte zählt doppelt), und gegen den Wächter einer bewachten Ader wehrt man sich mit einem Stationsspiel, bis zu drei Versuche,
+ * danach mit Karten (verliesFunde.ts). Wie schwer beides ist, richtet sich nach dem Verlies.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import type { Avatar } from "@/components/gebaeude/avatar";
 import { STANDARD_AVATAR } from "@/components/gebaeude/avatar";
 import type { Objekt } from "@/lib/gebaeude/objekte";
 import type { Verlies } from "@/lib/bestiarium/verlies";
 import { ankunft, stationsZustaende, verliesPlan, verliesSaat } from "@/lib/bestiarium/verliesKarte";
-import type { FundStatus } from "@/lib/bestiarium/verliesFunde";
+import { WAECHTER_VERSUCHE, minispielStufe, waechterSpiel, type FundStatus } from "@/lib/bestiarium/verliesFunde";
 import type { FreiOrt } from "@/lib/gebaeude/frei";
+import { KAMPF_NAME, KEIN_KAMPF, type KampfArt } from "@/lib/gebaeude/kampf";
+
+const SPIEL_EN: Record<KampfArt, string> = {
+  konter: "Counter", ausweichen: "Dodge", folge: "Combo", block: "Shield block", ziel: "Weak spot", runen: "Runes", kraft: "Test of strength",
+};
+/** am Tor kein Minispiel: Hinter dem offenen Tor wartet das Duell mit Karten */
+const BOSSE = [KEIN_KAMPF];
 
 // three.js erst laden, wenn jemand das Verlies betritt
 const FreiWelt = dynamic(() => import("@/components/gebaeude/frei/FreiWelt"), { ssr: false });
 
-export default function VerliesWelt({ v, geschafft, avatar, de, aktiv = true, adern, abAdern, nachricht, onKampf, onAder, onInnerstes }: {
+export default function VerliesWelt({ v, geschafft, avatar, de, aktiv = true, adern, abAdern, wachen, nachricht, onKampf, onAder, onWaechter, onInnerstes }: {
   /** Ergebnis von außen (Erz abgebaut, Hinterhalt besiegt): erscheint im Bild */
   nachricht?: string | null;
   v: Verlies; geschafft: number; avatar?: Avatar; de: boolean;
@@ -25,8 +34,12 @@ export default function VerliesWelt({ v, geschafft, avatar, de, aktiv = true, ad
   aktiv?: boolean;
   /** Stand der Erzadern (verliesFunde.ts) und ab welcher Begegnung jede erreichbar ist */
   adern: FundStatus[]; abAdern: number[];
-  /** Erz abgebaut: die Ader (Nummer) ist dran */
+  /** je Ader: Ist ihr Wächter wach, wie oft das Minispiel gegen ihn verloren ging (null: schläft oder keiner da) */
+  wachen: (number | null)[];
+  /** Erz abgebaut (bewacht: der Wächter wacht auf) bzw. am Wächter ohne Versuche übrig: die Ader (Nummer) ist dran */
   onAder(nr: number): void;
+  /** Minispiel gegen den Wächter einer Ader gewonnen oder verloren */
+  onWaechter(nr: number, gut: boolean): void;
   /** angekommen bei der Begegnung, die dran ist */
   onKampf(raum: number): void;
   /** angekommen am geöffneten Tor */
@@ -35,8 +48,19 @@ export default function VerliesWelt({ v, geschafft, avatar, de, aktiv = true, ad
   const { plan, stil } = useMemo(() => verliesPlan(v), [v.key]);   // eslint-disable-line react-hooks/exhaustive-deps
   const anzahl = v.raeume.length;
   const aderKey = adern.join();
-  const zustaende = useMemo(() => [stationsZustaende(anzahl, geschafft, adern)], [anzahl, geschafft, aderKey]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const objekte = useMemo<Objekt[][]>(() => [[...Array.from({ length: anzahl }, () => "monster" as Objekt), ...adern.map(() => "tresor" as Objekt)]], [anzahl, adern.length]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const wach = adern.map((a, i) => a === "hinterhalt" && wachen[i] !== null && wachen[i] !== undefined);
+  const wachKey = wach.join() + ":" + wachen.join();
+  const zustaende = useMemo(() => [stationsZustaende(anzahl, geschafft, adern, wach)], [anzahl, geschafft, aderKey, wachKey]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // an einer Ader steht Erz; ist ihr Wächter wach, steht er dort
+  const objekte = useMemo<Objekt[][]>(() => [[...Array.from({ length: anzahl }, () => "monster" as Objekt), ...wach.map(w => (w ? "monster" : "tresor") as Objekt)]], [anzahl, wachKey]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // Minispiele: keines vor den Begegnungen (dort kämpfen Karten), Erz im Takt, am wachen Wächter sein Spiel, solange Versuche übrig sind
+  const kaempfe = useMemo(() => [[
+    ...Array.from({ length: anzahl }, () => KEIN_KAMPF),
+    ...wach.map((w, i) => (!w ? undefined : (wachen[i] ?? 0) >= WAECHTER_VERSUCHE ? KEIN_KAMPF : waechterSpiel(v, i))),
+  ]], [anzahl, wachKey, v.key]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const stufe = minispielStufe(v);
+  /** Ader, deren Wächter eben im Minispiel abgewehrt wurde: Die Ankunft danach bringt die Beute */
+  const abgewehrt = useRef<number | null>(null);
   const [meldung, setMeldung] = useState<string | null>(null);
   const [auftrag, setAuftrag] = useState<{ ort: FreiOrt; nr: number } | null>(null);
   const offen = geschafft >= anzahl;
@@ -53,7 +77,13 @@ export default function VerliesWelt({ v, geschafft, avatar, de, aktiv = true, ad
       if (i === geschafft) return de ? `⚔️ E · Begegnung ${i + 1} von ${anzahl}` : `⚔️ E · Encounter ${i + 1} of ${anzahl}`;
       return de ? `🔒 Begegnung ${i + 1}: erst Nr. ${geschafft + 1} bestehen` : `🔒 Encounter ${i + 1}: clear no. ${geschafft + 1} first`;
     }
-    const st = adern[i - anzahl];
+    const st = adern[i - anzahl], w = wachen[i - anzahl];
+    if (st === "hinterhalt" && w !== null && w !== undefined) {
+      if (w >= WAECHTER_VERSUCHE) return de ? "🃏 E · Wächter der Ader: mit Karten kämpfen" : "🃏 E · Vein guard: fight with cards";
+      const art = waechterSpiel(v, i - anzahl);
+      return de ? `⚔️ E · Wächter der Ader: ${KAMPF_NAME[art]} · Versuch ${w + 1} von ${WAECHTER_VERSUCHE}`
+        : `⚔️ E · Vein guard: ${SPIEL_EN[art]} · try ${w + 1} of ${WAECHTER_VERSUCHE}`;
+    }
     if (st === "gehoben") return de ? "✓ Ader abgebaut" : "✓ Vein mined";
     if (st === "gesperrt") return de ? "🔒 Ader" : "🔒 Vein";
     return undefined;   // abbaubar: der Knopf zählt die Hiebe
@@ -65,12 +95,22 @@ export default function VerliesWelt({ v, geschafft, avatar, de, aktiv = true, ad
     else if (a.art === "innerstes") { setMeldung(null); onInnerstes(); }
     else if (a.art === "ader") {
       const st = adern[a.nr];
+      if (abgewehrt.current === a.nr) { abgewehrt.current = null; setMeldung(null); onWaechter(a.nr, true); return; }
       if (st === "gesperrt") setMeldung(de ? `Diese Ader erreichst du, wenn du ${abAdern[a.nr]} Begegnungen geschafft hast.` : `You reach this vein after clearing ${abAdern[a.nr]} encounters.`);
       else if (st === "gehoben") setMeldung(de ? "Diese Ader ist leer." : "This vein is empty.");
       else { setMeldung(null); onAder(a.nr); }
     }
     else if (a.art === "nichts") setMeldung(de ? "Diese Begegnung hast du schon bestanden." : "You already cleared this encounter.");
     else if (a.art === "reihenfolge") setMeldung(de ? `Erst die Begegnung ${a.naechste + 1} bestehen: Die Gänge sind der Reihe nach zu gehen.` : `Clear encounter ${a.naechste + 1} first: the passages are taken in order.`);
+  };
+
+  /** Ausgang eines Minispiels: am Wächter einer Ader zählt er (gewonnen: erst die Ankunft danach bringt die Beute) */
+  const gekaempft = (gut: boolean, _art: KampfArt, _reaktion: number | null, ort: FreiOrt) => {
+    if (ort.art !== "raum" || ort.raum < anzahl) return;
+    const nr = ort.raum - anzahl;
+    if (!wach[nr]) return;
+    if (gut) abgewehrt.current = nr;
+    else onWaechter(nr, false);
   };
 
   return (
@@ -90,7 +130,8 @@ export default function VerliesWelt({ v, geschafft, avatar, de, aktiv = true, ad
       </div>
       <div className="relative h-[60vh] min-h-[340px] overflow-hidden rounded-2xl border border-line bg-black">
         <FreiWelt plan={plan} stock={0} zustaende={zustaende} zielOffen={[offen]} objekte={objekte} stile={[stil]} waechter={[true]} erscheint="innerstes"
-          seed={verliesSaat(v.key)} stufe="aus" ortText={beschrifte} avatar={avatar ?? STANDARD_AVATAR} aktiv={aktiv} auftrag={auftrag} onAnkunft={angekommen} />
+          kaempfe={kaempfe} bosse={BOSSE} onKampf={gekaempft}
+          seed={verliesSaat(v.key)} stufe={stufe} ortText={beschrifte} avatar={avatar ?? STANDARD_AVATAR} aktiv={aktiv} auftrag={auftrag} onAnkunft={angekommen} />
         {meldung && <p key={meldung} className="be-auftauchen pointer-events-none absolute inset-x-0 top-1/3 mx-auto w-fit max-w-[90%] rounded-2xl bg-black/80 px-4 py-2.5 text-base font-bold text-white shadow-xl" role="status">{meldung}</p>}
         <style>{`@keyframes be-auftauchen{0%{opacity:0;transform:translateY(8px) scale(.92)}100%{opacity:1;transform:none}}.be-auftauchen{animation:be-auftauchen .18s ease-out}`}</style>
       </div>

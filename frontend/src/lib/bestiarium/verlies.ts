@@ -218,7 +218,8 @@ export function raumErgebnis(v: Verlies, raum: number, eigene: string[], karteMi
 
 /** Der laufende Gang durch ein Verlies: wo man steht, mit welchem Deck man hineingegangen ist und was davon verbraucht ist */
 export interface Gang { key: string; raum: number; verbraucht: string[]; /** das Deck, mit dem man hineingegangen ist (alte Spielstände: fehlt) */ deck?: string[]; /** für diese Stufe ist das Verlies gebaut */ stufe?: number;
-  /** abgebaute Adern (verliesFunde.ts) und die Adern, deren Hinterhalt besiegt ist */ funde?: number[]; besiegt?: number[] }
+  /** abgebaute Adern (verliesFunde.ts) und die Adern, deren Hinterhalt besiegt ist */ funde?: number[]; besiegt?: number[];
+  /** Adern, deren Wächter beim Abbau aufgewacht ist: wie oft das Minispiel gegen ihn verloren ging (verliesFunde.ts) */ wach?: Record<number, number> }
 /** Der laufende Gang durch dieses Verlies (sonst ein frischer, noch nicht betreten) */
 export const gangIn = (s: Stand, key: string): Gang | undefined => (s.verlies?.key === key ? s.verlies : undefined);
 
