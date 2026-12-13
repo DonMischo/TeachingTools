@@ -119,6 +119,15 @@ def count_selects(engine):
 
 
 @pytest.fixture(autouse=True)
+def _login_drossel_leeren():
+    """Fehlversuche zählen im Prozess; jeder Test beginnt ohne Sperre."""
+    from api.routers.auth import reset_login_drossel
+    reset_login_drossel()
+    yield
+    reset_login_drossel()
+
+
+@pytest.fixture(autouse=True)
 def _fragmente_sicherung_umleiten(tmp_path, monkeypatch):
     """Die laufende Fragmente-Sicherung schreibt in Tests nie nach data/."""
     from api import fragments_archiv

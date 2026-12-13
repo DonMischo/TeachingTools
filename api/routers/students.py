@@ -17,7 +17,7 @@ from ..schemas import (
     StudentApplyRequest, StudentCardData, StudentEnrichRow, StudentCandidate,
     StudentFieldConflict, StudentAbsentRow,
 )
-from ..auth import hash_password, verify_password, get_current_teacher
+from ..auth import hash_password, verify_password, get_current_teacher, require_admin
 from ..display_names import NameScope, student_out
 from ..audit import audit
 from .twofa import has_totp
@@ -755,6 +755,130 @@ def create_student(
         id=student.id, nachname=student.nachname, vorname=student.vorname,
         klasse=student.klasse, username=student.username, password=plain,
     )
+
+
+# ---------------------------------------------------------------------------
+# Klasse mit anonymen Zugängen anlegen
+# ---------------------------------------------------------------------------
+
+# Buchstaben fuer die Kontokuerzel: ohne i/j/l/o/q, die Kinder beim Abtippen
+# mit 1/0/g verwechseln.
+_KUERZEL_BUCHSTABEN = "abcdefghkmnprstuvwxyz"
+_KLASSEN_CODE = re.compile(r"^[A-Za-z0-9]{1,8}$")
+MAX_KLASSEN_KONTEN = 60
+
+
+class ClassAccountsIn(BaseModel):
+    klasse: str
+    anzahl: int
+
+
+class ClassAccountRow(BaseModel):
+    id: int
+    username: str
+    password: str
+
+
+class ClassAccountsOut(BaseModel):
+    klasse: str
+    class_id: int
+    class_created: bool
+    rows: list[ClassAccountRow]
+
+
+def _konto_kuerzel(prefix: str, taken: set[str]) -> str:
+    """»5b« -> »5bgt«: Klassenkuerzel plus zwei Buchstaben, noch nicht vergeben."""
+    frei = [
+        f"{prefix}{a}{b}"
+        for a in _KUERZEL_BUCHSTABEN for b in _KUERZEL_BUCHSTABEN
+        if f"{prefix}{a}{b}" not in taken
+    ]
+    if not frei:
+        raise HTTPException(409, f"Für {prefix} sind keine freien Kürzel mehr übrig.")
+    return random.choice(frei)
+
+
+@router.post("/class-accounts", response_model=ClassAccountsOut, status_code=201)
+def create_class_accounts(
+    body: ClassAccountsIn,
+    request: Request = None,  # noqa: RUF013 — nur fuer die IP im Protokoll
+    db: Session = Depends(get_db),
+    user: Teacher = Depends(require_admin_feature("students")),
+):
+    """Eine Klasse mit `anzahl` anonymen Schuelerkonten anlegen.
+
+    Jedes Konto heisst wie die Klasse plus zwei Buchstaben (»5b« -> »5bgt«) und
+    bekommt ein Zufallspasswort (Farbe + Tier + Zahl). Namen gibt es keine: das
+    Kuerzel ist zugleich Anzeigename, die Klassenleitung kann spaeter einen
+    Rufnamen (alias) setzen. Damit kommen Kinder ueber den QR einer Sitzung mit
+    eigenem Zugang hinein, und ihr Stand haengt am Konto statt an einem Gastnamen.
+
+    Gibt es die Klasse schon, kommen die Konten dazu."""
+    klasse = body.klasse.strip()
+    if not _KLASSEN_CODE.match(klasse):
+        raise HTTPException(422, "Klassenkürzel: nur Buchstaben und Ziffern, höchstens 8 Zeichen (z. B. 5b).")
+    if not 1 <= body.anzahl <= MAX_KLASSEN_KONTEN:
+        raise HTTPException(422, f"Anzahl zwischen 1 und {MAX_KLASSEN_KONTEN}.")
+
+    ak_code = _derive_ak_code(klasse)
+    cls = _resolve_class(db, klasse, ak_code)
+    created = cls is None
+    if cls is None:
+        cls = Class(code=klasse, display_name=f"Klasse {klasse}", ak_code=ak_code)
+        db.add(cls)
+        db.flush()
+
+    taken = {u.lower() for (u,) in db.query(Student.username).filter(Student.username.isnot(None)).all()}
+    taken |= {u.lower() for (u,) in db.query(Teacher.username).filter(Teacher.username.isnot(None)).all()}
+    prefix = klasse.lower()
+
+    neue: list[tuple[Student, str]] = []
+    for _ in range(body.anzahl):
+        username = _konto_kuerzel(prefix, taken)
+        taken.add(username)
+        s = Student(
+            nachname="", vorname=username, klasse=cls.code, class_id=cls.id,
+            jahrgang=_extract_jahrgang(cls.code), ak_code=ak_code, username=username,
+        )
+        plain = _new_student_password(s)
+        db.add(s)
+        neue.append((s, plain))
+    db.flush()
+    neue.sort(key=lambda p: p[0].username)
+    rows = [ClassAccountRow(id=s.id, username=s.username, password=pw) for s, pw in neue]
+    db.commit()
+    audit("students.class_accounts.create", user, target=cls.code,
+          detail=f"{len(rows)} Zugänge{' (neue Klasse)' if created else ''}", request=request, db=db)
+    return ClassAccountsOut(klasse=cls.code, class_id=cls.id, class_created=created, rows=rows)
+
+
+class DeleteAllIn(BaseModel):
+    # Muss genau »LÖSCHEN« lauten — eine Absicherung gegen versehentliche Aufrufe.
+    confirm: str
+
+
+@router.post("/delete-all")
+def delete_all_students(
+    body: DeleteAllIn,
+    request: Request = None,  # noqa: RUF013 — nur fuer die IP im Protokoll
+    db: Session = Depends(get_db),
+    admin: Teacher = Depends(require_admin),
+):
+    """Admin: alle Schuelerkonten samt allem, was daran haengt, endgueltig loeschen.
+
+    Die Fremdschluessel auf students.id loeschen mit oder setzen auf NULL (wie
+    beim Einzelloeschen). Klassen, Lehrkraefte und Hauspunkte bleiben stehen.
+    Nur fuer Admins, nicht fuer das delegierbare Recht »Schülerdaten«."""
+    if body.confirm.strip() != "LÖSCHEN":
+        raise HTTPException(422, "Zur Bestätigung »LÖSCHEN« eingeben.")
+    deleted = 0
+    for s in db.query(Student).all():
+        db.delete(s)
+        deleted += 1
+    db.commit()
+    audit("students.delete_all", admin, target="alle Klassen",
+          detail=f"{deleted} Schülerkonten", request=request, db=db)
+    return {"deleted": deleted}
 
 
 @router.post("/{student_id}/reset-password", response_model=StudentCredentialRow)

@@ -45,6 +45,8 @@ kern:
       - QR-Code je Sitzung
       - Befristeter Gastzugang ohne Konto, gilt nur für eine Sitzung
       - Gastzugang schließt nach dem eingestellten Fenster von selbst
+      - "Beitritt mit eigenem Zugang: »Mit Zugang anmelden« direkt im Beitrittsformular (QR/Code), ohne Gast-Opt-in nur so; »Nicht du? Abmelden« für geteilte Tablets"
+      - Stand einer Sim je Konto gespeichert und vom Server zurückgeholt (anderes Gerät, geleerter Browser)
       - Sitzungen für Klasse, A/B-Hälfte, Kurs oder WPF-Gruppe (jedes Werkzeug, je Klasse ein eigener Code)
       - "Sitzungsmenü ☰: Dashboard (Tabelle, Kacheln, Matrix, Rangliste) und Auswertung (Kennzahlen, schwerste Aufgaben, CSV/PDF/DOCX) als Schublade, jederzeit"
       - Gemeinsamer Sitzungsstand aller Werkzeuge (/api/sitzungen)
@@ -1430,9 +1432,9 @@ verwaltung:
       - Warnungen bei kaputten oder überlappenden Einträgen
 
 admin:
-  - {id: schuelerdaten, name: Schülerdaten, kann: [CSV-Import mit Diff, Zugänge generieren, Export]}
+  - {id: schuelerdaten, name: Schülerdaten, kann: [CSV-Import mit Diff, Zugänge generieren, Export, "Klasse mit anonymen Zugängen anlegen (Kürzel + zwei Buchstaben, z. B. 5bgt), Liste als CSV oder Kärtchen", "Benutzerliste mit Suche, Filtern und Mehrfachauswahl", "Alle Schülerdaten löschen (nur Admin, mit Bestätigung)"]}
   - {id: lehrerdaten, name: Lehrerdaten, kann: [Konten und Lehrerrollen verwalten]}
-  - {id: schuelerkarten, name: Schülerkarten, kann: [Felder und Klassen wählen, Drucklayout, PDF-Export]}
+  - {id: schuelerkarten, name: Schülerkarten, kann: [Felder und Klassen wählen, Drucklayout, PDF-Export, "Dieselben Karten als »Kärtchen drucken« für neue Zugänge in der Benutzerverwaltung (Felder wählbar, Anleitung zum Anmelden als Fußzeile)"]}
   - {id: freigaben, name: Werkzeug-Freigaben, kann: [Je Werkzeug, Fähigkeit und Zielgruppe erlauben oder sperren]}
   - {id: admin_rechte, name: Admin-Rechte, kann: [Admin-Bereiche an Lehrerrollen oder einzelne Lehrkräfte vergeben]}
   - {id: generatoren, name: Aufgaben-Generatoren, kann: [Eigene Übungsthemen deklarativ anlegen]}
@@ -1445,6 +1447,7 @@ datenschutz_sicherheit:
   - Schülernamen außerhalb von Klassenleitung und Datenverwaltung nur als »Vorname N.«
   - Zwei-Faktor (TOTP) für Lehrkraft-Passwörter und Zugangsdaten-Export
   - bcrypt für Logins, Fernet-Verschlüsselung für druckbare Zugangsdaten
+  - Login-Drossel gegen Passwort-Raten - höchstens 10 Fehlversuche je Benutzername in 10 Minuten
   - Audit-Log für sicherheitsrelevante Zugriffe, zehn Schuljahre aufbewahrt
   - Löschen der Spielsitzungen zum Schuljahreswechsel (1. August), Punkte bleiben
   - Kein ausführbarer Code in Uploads, SSRF-Schutz bei Link-Vorschauen

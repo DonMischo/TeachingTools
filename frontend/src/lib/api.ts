@@ -58,6 +58,14 @@ export type StudentCredentialRow = {
   password: string;
 };
 
+/** Eine Klasse mit anonymen Zugängen (»5b« -> »5bgt«), siehe api/routers/students.py. */
+export type ClassAccountsOut = {
+  klasse: string;
+  class_id: number;
+  class_created: boolean;
+  rows: { id: number; username: string; password: string }[];
+};
+
 export type MeOut = {
   user_type: "teacher" | "student";
   teacher?: TeacherOut;
@@ -1982,6 +1990,11 @@ export const api = {
         body: JSON.stringify(body),
         headers: zugang.token ? { Authorization: `Bearer ${zugang.token}` } : undefined,
       }),
+    /** Den eigenen, zuletzt gemeldeten Stand zurückholen (anderes Gerät, leerer Browser-Speicher). */
+    meinStand: (zugang: MausZugang) =>
+      apiFetch<{ daten: Record<string, unknown> | null; aktualisiert_am: string | null }>(`sitzungen/${encodeURIComponent(zugang.code)}/stand`, {
+        headers: zugang.token ? { Authorization: `Bearer ${zugang.token}` } : undefined,
+      }),
     /** Anwesenheit: Zeile anlegen bzw. »zuletzt« auffrischen, ohne den Stand anzufassen */
     da: (zugang: MausZugang) =>
       apiFetch<void>(`sitzungen/${encodeURIComponent(zugang.code)}/da`, {
@@ -2693,6 +2706,12 @@ export const api = {
       apiFetch<StudentOut>(`students/${studentId}/username`, { method: "PATCH", body: JSON.stringify({ username }) }),
     delete: (studentId: number) =>
       apiFetch<void>(`students/${studentId}`, { method: "DELETE" }),
+    /** Klasse anlegen (oder ergänzen) mit `anzahl` anonymen Konten samt Passwort. */
+    createClassAccounts: (klasse: string, anzahl: number) =>
+      apiFetch<ClassAccountsOut>("students/class-accounts", { method: "POST", body: JSON.stringify({ klasse, anzahl }) }),
+    /** Nur Admins: alle Schülerkonten samt Daten löschen. `confirm` muss »LÖSCHEN« sein. */
+    deleteAll: (confirm: string) =>
+      apiFetch<{ deleted: number }>("students/delete-all", { method: "POST", body: JSON.stringify({ confirm }) }),
     preview: (file: File, mode: "roster" | "enrichment" = "roster", listYear = 0) => {
       const fd = new FormData();
       fd.append("file", file);

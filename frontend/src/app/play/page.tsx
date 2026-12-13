@@ -11,7 +11,7 @@
  * Gäste bekommen hier zusätzlich ihren 60-Minuten-Token; ohne den lässt keine
  * Spielerseite sie herein.
  */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { api, PlayMatch } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
@@ -34,6 +34,10 @@ export default function JoinPage() {
   const [choices, setChoices] = useState<PlayMatch[]>([]);
   // Aufgelöst und ausgewählt: jetzt ist die Identität dran.
   const [target, setTarget] = useState<PlayMatch | null>(null);
+  // Gäste abgelehnt: das Formular zeigt dann nur noch »Mit Zugang anmelden«.
+  const [nurKonto, setNurKonto] = useState(false);
+  // Gerade angemeldet: die Gast-Fehlermeldung gilt nicht mehr.
+  useEffect(() => { if (auth) { setError(null); setNurKonto(false); } }, [auth]);
   // Der Token muss über den Hook laufen, nicht über den nackten API-Aufruf: nur
   // der Hook legt ihn so ab (`hp_guest_<CODE>` samt Ablauf), wie die Spielerseite
   // ihn später sucht.
@@ -56,6 +60,7 @@ export default function JoinPage() {
     setError(null);
     setChoices([]);
     setTarget(null);
+    setNurKonto(false);
   }
 
   function go(m: PlayMatch) {
@@ -96,8 +101,10 @@ export default function JoinPage() {
       router.push(target.join_url);
     } catch (e) {
       const msg = e instanceof Error ? e.message : "";
-      setError(/freigeschaltet|403/.test(msg)
-        ? "Für diese Sitzung sind Gäste nicht freigeschaltet. Bitte melde dich an."
+      const keineGaeste = /freigeschaltet|403/.test(msg);
+      setNurKonto(keineGaeste);
+      setError(keineGaeste
+        ? "Für diese Sitzung sind Gäste nicht freigeschaltet. Melde dich mit deinem Zugang an."
         : "Beitritt nicht möglich.");
       setBusy(false);
     }
@@ -113,6 +120,7 @@ export default function JoinPage() {
         error={error}
         submitting={busy}
         showAvatar={wantsAvatar(target)}
+        nurKonto={nurKonto && !auth}
         onJoin={(name, avatar) => submitIdentity(name, avatar)}
       />
     );

@@ -40,7 +40,7 @@ Details, Workshop-Instanz und Gestaltungsregeln: [Wiki → Setup](https://github
 ### 🏆 Plattform
 
 - **[Hauspokal und Punkte](https://github.com/DonMischo/TeachingTools/wiki/Hauspokal-und-Punkte)** — Live-Häuserdiagramm, Punkte an Klassen, Kurse und Gruppen, Punkte-Leitfaden und Log
-- **[Mitmachen per Code](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code)** — ein Code für alle Werkzeuge (`/play`), QR-Beitritt, zeitlich begrenzter Gastzugang
+- **[Mitmachen per Code](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code)** — ein Code für alle Werkzeuge (`/play`), QR-Beitritt mit eigenem Zugang oder zeitlich begrenztem Gastzugang, Stand bleibt am Konto
 - **[Sitzungsmenü](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code#sitzungsmenü)** — Live-Dashboard und Auswertung (CSV, PDF, DOCX) für jedes Werkzeug; eigene Sitzungen mit Kolleg·innen teilen (Vertretung)
 - **[Selbst mitspielen](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code#selbst-mitspielen)** — Lehrkraft spielt mit, ohne in Ranglisten oder Hauspunkten aufzutauchen
 - **[Erfolge](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code#erfolge)** — alle Erfolge aller Werkzeuge auf einer Seite
@@ -163,13 +163,13 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **[Kalender](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#kalender)** — Schuljahreskalender mit Zielgruppen, Ferien und ICS
 - **[Fragmente](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#fragmente)** — Pinnwände für Material und Recherche mit Zugriffsrechten
 - **[Startseiten-Slideshow](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#startseiten-slideshow)** — Kiosk-Ansicht für den Bildschirm im Schulflur
-- **[Admin](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#admin)** — Schüler- und Lehrerdaten, Freigaben, Darstellung, Quellen
+- **[Admin](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#admin)** — Schüler- und Lehrerdaten (Klassen mit Zugängen anlegen), Freigaben, Darstellung, Quellen
 
 ### 🔒 Rollen und Datenschutz
 
 - Rollen: Admin, Lehrkraft, Klassenlehrkraft, Schüler, Gast
 - Schülernamen außerhalb der Klassenleitung nur als »Vorname N.«
-- 2FA für Lehrkräfte, verschlüsselte Zugangsdaten, Audit-Log
+- 2FA für Lehrkräfte, verschlüsselte Zugangsdaten, Audit-Log, Login-Drossel gegen Passwort-Raten
 - Keine KI in der App: KI-Funktionen erzeugen nur Prompts, Schülerdaten bleiben auf dem Server
 - Ruhe-Safari: Die Lautstärke wird nur auf dem Gerät gemessen, nichts wird aufgenommen, gespeichert oder verschickt
 - Details: [Wiki → Rollen und Datenschutz](https://github.com/DonMischo/TeachingTools/wiki/Rollen-und-Datenschutz)

@@ -57,6 +57,12 @@ def abbreviate_parts(vorname: str, nachname: str) -> str:
     return f"{vorname} {nachname[:1]}."
 
 
+def kurz_nachname(nachname: str | None) -> str:
+    """»Bauer« -> »B.«; ohne Nachnamen (anonyme Klassenkonten) leer statt ».«."""
+    n = (nachname or "").strip()
+    return f"{n[:1]}." if n else ""
+
+
 def abbreviate_stored(name: str) -> str:
     """Einen bereits gespeicherten Anzeigenamen auf die Kurzform bringen.
 
@@ -180,7 +186,7 @@ def student_out(s: Student, scope: "NameScope"):
     voll = scope.full(s)
     out = StudentOut.model_validate(s)
     out.vorname = s.vorname if voll else rufname(s)
-    out.nachname = (s.nachname or "") if voll else f"{(s.nachname or '')[:1]}."
+    out.nachname = (s.nachname or "") if voll else kurz_nachname(s.nachname)
     out.display_name = short_name(s)
     out.geschlecht = scope.geschlecht(s)
     out.geburtsdatum = scope.birthday(s)

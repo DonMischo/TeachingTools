@@ -4,6 +4,7 @@ Eine Tabelle (``SitzungStand``) und drei Wege für alle Simulationen statt je
 Werkzeug eigener ``/fortschritt``- und ``/uebersicht``-Endpunkte:
 
 - ``PUT  /api/sitzungen/{code}/stand``       Lernende melden ihren Stand (Konto oder Gast).
+- ``GET  /api/sitzungen/{code}/stand``       Lernende holen ihren eigenen Stand zurück (anderes Gerät).
 - ``GET  /api/sitzungen/{code}/uebersicht``  Lehrkraft: alle Zeilen der Sitzung, roh.
 - ``DELETE /api/sitzungen/{code}/staende``   Lehrkraft: neue Runde.
 
@@ -153,6 +154,28 @@ def stand_melden(
         zeile.fertig_am = datetime.now(timezone.utc)
     db.commit()
     return {"ok": True}
+
+
+class MeinStandOut(BaseModel):
+    daten: dict | None
+    aktualisiert_am: datetime | None = None
+
+
+@router.get("/{code}/stand", response_model=MeinStandOut)
+def mein_stand(
+    code: str,
+    db: Session = Depends(get_db),
+    spieler: Union[Teacher, Student, Guest] = Depends(get_player),
+):
+    """Der eigene, zuletzt gemeldete Stand — nur die eigene Zeile, nie die anderer.
+
+    Damit findet ein Schuelerkonto seinen Fortschritt auf einem anderen Geraet
+    wieder (oder nach geleertem Browser-Speicher). Ohne Zeile: ``daten`` None."""
+    session = _sitzung(db, code)
+    zeile = db.query(SitzungStand).filter_by(session_id=session.id, **teilnehmer(spieler)).first()
+    if zeile is None or not zeile.daten:
+        return MeinStandOut(daten=None)
+    return MeinStandOut(daten=dict(zeile.daten), aktualisiert_am=zeile.aktualisiert_am)
 
 
 @router.get("/{code}/uebersicht", response_model=UebersichtOut)

@@ -10,7 +10,7 @@ from ..database import get_db
 from ..models import Class, Teacher, Transaction, Student, StudentRole
 from ..schemas import ClassOut, ClassSymbolUpdate, ClassNameUpdate
 from ..auth import get_current_teacher, get_current_user, require_class_manager
-from ..display_names import NameScope
+from ..display_names import NameScope, kurz_nachname
 
 router = APIRouter(prefix="/api/classes", tags=["classes"])
 
@@ -82,7 +82,7 @@ def class_roster(class_id: int, db: Session = Depends(get_db), current=Depends(g
         RosterEntry(
             id=s.id,
             vorname=s.vorname if scope.full(s) else (s.alias or s.vorname or ""),
-            nachname=(s.nachname or "") if scope.full(s) else f"{(s.nachname or '')[:1]}.",
+            nachname=(s.nachname or "") if scope.full(s) else kurz_nachname(s.nachname),
             geschlecht=scope.geschlecht(s),
             alias=s.alias,
             nta=list(s.nta or []) if scope.klassenleitung(s) else [],
