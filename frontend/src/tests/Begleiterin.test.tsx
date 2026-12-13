@@ -1,5 +1,5 @@
 // Begleiterin: steht nur in Werkzeugen, übernimmt Tipps der Sims, Menü mit Hilfe + Wiki, an/aus gemerkt.
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
@@ -19,7 +19,7 @@ vi.mock("@/lib/featureHelp", () => ({
   FEATURE_HELP: { vulkan: { title: "Vulkane", intro: "Schild oder Schicht?", sections: [{ label: "🌋 Ausbruch", text: "Gas und SiO₂ einstellen." }] } },
 }));
 
-import { begleiterinSichtbar, featureAusPfad } from "@/lib/begleiterin";
+import { LESEN_AB, SCHLAFEN_AB, SPRITE, UMSCHAUEN_AB, begleiterinSichtbar, blickZu, featureAusPfad, mitBlick } from "@/lib/begleiterin";
 import { BegleiterinProvider, useBegleiterin } from "@/contexts/BegleiterinContext";
 import { Begleiterin } from "@/components/begleiterin/Begleiterin";
 import { Tipp } from "@/components/begleiterin/Tipp";
@@ -44,13 +44,25 @@ function SimMitTipp() {
   );
 }
 
+function Freude() {
+  const { zeige } = useBegleiterin();
+  return <button onClick={() => zeige("freuen")}>gelöst</button>;
+}
+
 function aufbauen() {
   return render(
     <QueryClientProvider client={new QueryClient()}>
-      <BegleiterinProvider><Schalter /><SimMitTipp /><Begleiterin /></BegleiterinProvider>
+      <BegleiterinProvider><Schalter /><SimMitTipp /><Freude /><Begleiterin /></BegleiterinProvider>
     </QueryClientProvider>,
   );
 }
+
+/** Name des Bildes, das sie gerade zeigt. */
+function bild() {
+  const el = screen.getByLabelText("Lexi: Hilfe öffnen").querySelector<HTMLElement>("[data-frame]")!;
+  return SPRITE.frames[Number(el.dataset.frame)];
+}
+const dauer = (a: keyof typeof SPRITE.animationen) => SPRITE.animationen[a].frames.length * SPRITE.animationen[a].ms + 50;
 
 beforeEach(() => {
   pfad = "/simulationen/vulkan";
@@ -71,6 +83,102 @@ describe("Pfade", () => {
     expect(begleiterinSichtbar("/play/barometer/ABC/ergebnisse")).toBe(false);
     expect(featureAusPfad("/tools/kompendium")).toBe("kompendium");
     expect(featureAusPfad("/play/simulation/ABC")).toBeNull();
+  });
+});
+
+describe("Sprite-Daten", () => {
+  it("jede Animation zeigt vorhandene Bilder; Aktionen enden in Ruhe, Zustände laufen im Kreis", () => {
+    for (const [name, a] of Object.entries(SPRITE.animationen)) {
+      expect(a.frames.every(f => f >= 0 && f < SPRITE.frames.length), name).toBe(true);
+      if (!a.schleife && name !== "blaettern") expect(SPRITE.frames[a.frames.at(-1)!], name).toBe("ruhe");
+    }
+    for (const z of ["idle", "reden", "lesen", "schlafen", "zuhoeren", "schmunzeln"] as const) expect(SPRITE.animationen[z].schleife).toBe(true);
+  });
+
+  it("Blick: Richtung aus der Mausposition, Ruhebilder mit verschobenen Pupillen", () => {
+    expect(blickZu(-200, 0)).toBe("l");
+    expect(blickZu(150, -150)).toBe("ro");
+    expect(blickZu(0, 300)).toBe("u");
+    expect(blickZu(10, 10)).toBeNull();
+    const ruhe = SPRITE.frames.indexOf("ruhe");
+    expect(SPRITE.frames[mitBlick(ruhe, "lu")]).toBe("ruhe_lu");
+    expect(mitBlick(ruhe, null)).toBe(ruhe);
+    const blinzeln = SPRITE.frames.indexOf("blinzeln");
+    expect(mitBlick(blinzeln, "r")).toBe(blinzeln);
+  });
+});
+
+describe("Was Lexi spielt", () => {
+  beforeEach(() => {
+    sessionStorage.setItem("hp_begleiterin_gruss", JSON.stringify(["vulkan"]));
+    vi.useFakeTimers();
+  });
+  afterEach(() => { vi.useRealTimers(); });
+  // In kleinen Schritten, damit React zwischendurch neu zeichnet (wie im Browser).
+  const warte = (ms: number) => {
+    for (let t = 0; t <= ms; t += 250) act(() => { vi.advanceTimersByTime(Math.min(250, ms - t)); });
+  };
+
+  it("Tipp: erst »Hi! Listen!«, dann redet sie; zurückgenommen freut sie sich", () => {
+    aufbauen();
+    expect(bild()).toBe("ruhe");
+    fireEvent.click(screen.getByText("falsch klicken"));
+    expect(bild()).toBe("hi_sprung");
+    warte(dauer("hiListen"));
+    expect(bild()).toMatch(/^reden/);
+    fireEvent.click(screen.getByText("richtig klicken"));
+    expect(bild()).toBe("freu_oben");
+  });
+
+  it("Begrüßung: sie winkt", () => {
+    sessionStorage.clear();
+    aufbauen();
+    warte(0);
+    expect(bild()).toBe("winken1");
+  });
+
+  it("Klick blättert, viele schnelle Klicks machen schwindelig; Menü offen: sie hört zu", () => {
+    aufbauen();
+    const knopf = screen.getByLabelText("Lexi: Hilfe öffnen");
+    fireEvent.click(knopf);
+    expect(bild()).toBe("blaettern1");
+    warte(dauer("blaettern"));
+    expect(bild()).toBe("hoeren");
+    fireEvent.click(knopf); fireEvent.click(knopf); fireEvent.click(knopf);
+    expect(bild()).toBe("schwindel1");
+    fireEvent.click(knopf);
+    expect(bild()).toBe("schwindel1");
+  });
+
+  it("zeige() aus einer Sim spielt die Aktion", () => {
+    aufbauen();
+    fireEvent.click(screen.getByText("gelöst"));
+    expect(bild()).toBe("freu_oben");
+    warte(dauer("freuen"));
+    expect(bild()).toBe("ruhe");
+  });
+
+  it("Augen folgen der Maus; Maus über ihr: sie schmunzelt", () => {
+    aufbauen();
+    act(() => { window.dispatchEvent(new MouseEvent("pointermove", { clientX: -300, clientY: 0 })); });
+    expect(bild()).toBe("ruhe_l");
+    fireEvent.pointerEnter(screen.getByLabelText("Lexi: Hilfe öffnen"));
+    expect(bild()).toBe("schmunzeln");
+  });
+
+  it("ohne Eingabe: schaut sich um, liest, schläft; eine Eingabe weckt sie mit Schreck", () => {
+    aufbauen();
+    warte(UMSCHAUEN_AB + 300);
+    expect(bild()).toBe("ruhe_l");
+    act(() => { window.dispatchEvent(new MouseEvent("pointermove", { clientX: 0, clientY: -300 })); });
+    expect(bild()).toBe("ruhe_o");
+    // Die Mausbewegung war eine Eingabe: ab jetzt zählt die Zeit neu.
+    warte(LESEN_AB + 1000);
+    expect(bild()).toBe("lesen");
+    warte(SCHLAFEN_AB - LESEN_AB);
+    expect(bild()).toMatch(/^schlaf/);
+    act(() => { window.dispatchEvent(new KeyboardEvent("keydown", { key: "a" })); });
+    expect(bild()).toBe("wach_auf");
   });
 });
 

@@ -4,15 +4,28 @@
  * Sprechblase (components/begleiterin/Tipp.tsx). Ein Klick auf sie öffnet ihr
  * Menü: Kurzhilfe zum Werkzeug (lib/featureHelp.ts), den Wiki-Eintrag zum
  * Feature in einer Schublade und den Weg ins Wiki. An/aus in der Seitenleiste.
+ *
+ * Was sie gerade spielt (Bilder: scripts/begleiterin/zeichne.py), in dieser Reihenfolge:
+ * 1. eine Aktion: Tipp oder Hilfe-Frage → »Hi! Listen!« (hüpft, Ausrufezeichen, winkt),
+ *    Info (Begrüßung) → winkt, Klick auf sie → blättert (viele schnelle Klicks →
+ *    schwindelig), »Was kann ich hier machen?« → erklärt, Wiki → blättert,
+ *    aus dem Schlaf geweckt → wacht auf, `zeige(aktion)` aus dem Kontext;
+ * 2. danach redet sie, solange die Nachricht braucht;
+ * 3. sonst ihr Grundzustand: Menü offen → hört zu, Maus über ihr → schmunzelt,
+ *    lange keine Eingabe → liest, noch länger → schläft; sonst Ruhe, die Augen
+ *    folgen der Maus (ist sie ein paar Sekunden still, schaut sie sich einmal um).
  */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { useBegleiterin } from "@/contexts/BegleiterinContext";
 import { FEATURE_HELP } from "@/lib/featureHelp";
-import { redeDauer, type AnimationName } from "@/lib/begleiterin";
+import {
+  LESEN_AB, SCHLAFEN_AB, UMSCHAUEN_AB, SCHWINDEL_KLICKS, SCHWINDEL_MS, blickZu, redeDauer,
+  type AnimationName, type BegleitAktion, type Blick,
+} from "@/lib/begleiterin";
 import { Schublade } from "@/components/sitzung/Schublade";
 import { WikiAnsicht } from "@/components/wiki/WikiAnsicht";
 import { Sprite } from "./Sprite";
@@ -30,11 +43,26 @@ function schonGegruesst(feature: string): boolean {
 }
 
 export function Begleiterin() {
-  const { bereit, feature, nachricht, sage, verstumme, umschalten, aufDerBuehne } = useBegleiterin();
+  const { bereit, feature, nachricht, sage, verstumme, umschalten, aufDerBuehne, wunsch } = useBegleiterin();
   const { auth } = useAuth();
   const [menue, setMenue] = useState<"zu" | "menue" | "hilfe">("zu");
   const [wiki, setWiki] = useState(false);
-  const [anim, setAnim] = useState<AnimationName>("idle");
+  const [aktion, setAktion] = useState<{ id: number; name: BegleitAktion } | null>(null);
+  /** Nach der laufenden Aktion so lange reden (ms); `redet`: der Mund geht gerade. */
+  const [redeMs, setRedeMs] = useState(0);
+  const [redet, setRedet] = useState(false);
+  const [ruhe, setRuhe] = useState<"wach" | "lesen" | "schlafen">("wach");
+  const [maus, setMaus] = useState(false);
+  const [blick, setBlick] = useState<Blick | null>(null);
+  const zaehler = useRef(0);
+  const klicks = useRef<number[]>([]);
+  const figur = useRef<HTMLButtonElement>(null);
+
+  const spiele = (name: BegleitAktion) => setAktion({ id: ++zaehler.current, name });
+  function aktionZuEnde() {
+    setAktion(null);
+    if (redeMs > 0) setRedet(true);
+  }
 
   const hilfe = feature ? FEATURE_HELP[feature] : undefined;
   const { data: seite } = useQuery({
@@ -45,13 +73,66 @@ export function Begleiterin() {
     staleTime: 5 * 60_000,
   });
 
-  // Beim Sprechen bewegt sie den Mund, danach wieder Ruhe.
+  // Neue Nachricht: Tipps und Fragen kündigt sie mit »Hi! Listen!« an, Infos mit Winken; dann redet sie.
   useEffect(() => {
-    if (!nachricht) return;
-    setAnim("reden");
-    const t = setTimeout(() => setAnim(a => (a === "reden" ? "idle" : a)), redeDauer(nachricht.text));
-    return () => clearTimeout(t);
+    if (!nachricht) { setRedet(false); setRedeMs(0); return; }
+    setAktion({ id: ++zaehler.current, name: nachricht.art === "info" ? "hallo" : "hiListen" });
+    setRedet(false);
+    setRedeMs(redeDauer(nachricht.text));
   }, [nachricht]);
+
+  // Reden, bis die Zeit um ist.
+  useEffect(() => {
+    if (!redet) return;
+    const t = setTimeout(() => { setRedet(false); setRedeMs(0); }, redeMs);
+    return () => clearTimeout(t);
+  }, [redet, redeMs]);
+
+  // Wünsche von außen (Sims, Tipp gelöst, Hilfe angenommen).
+  useEffect(() => {
+    if (wunsch) setAktion({ id: ++zaehler.current, name: wunsch.name });
+  }, [wunsch]);
+
+  // Lange keine Eingabe: liest, dann schläft sie. Eine Eingabe weckt sie (aus dem Schlaf mit Schreck).
+  // Die Maus bewegt dabei ihre Augen mit.
+  useEffect(() => {
+    if (!bereit) return;
+    let zuletzt = Date.now();
+    let schlaeft = false;
+    let umgeschaut = false;
+    const eingabe = (e: Event) => {
+      zuletzt = Date.now();
+      umgeschaut = false;
+      if (schlaeft) {
+        schlaeft = false;
+        setAktion({ id: ++zaehler.current, name: "aufwachen" });
+      }
+      setRuhe("wach");
+      // Schaut sie sich gerade um, folgt sie wieder der Maus.
+      setAktion(a => (a?.name === "umschauen" ? null : a));
+      if (e instanceof MouseEvent && figur.current) {
+        const r = figur.current.getBoundingClientRect();
+        setBlick(blickZu(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height * 0.45)));
+      }
+    };
+    const uhr = setInterval(() => {
+      const still = Date.now() - zuletzt;
+      if (still >= UMSCHAUEN_AB && !umgeschaut) {
+        umgeschaut = true;
+        setBlick(null);
+        setAktion(a => a ?? { id: ++zaehler.current, name: "umschauen" });
+      }
+      const z = still >= SCHLAFEN_AB ? "schlafen" : still >= LESEN_AB ? "lesen" : "wach";
+      schlaeft = z === "schlafen";
+      setRuhe(z);
+    }, 1000);
+    const arten = ["pointermove", "pointerdown", "keydown", "wheel"] as const;
+    arten.forEach(a => window.addEventListener(a, eingabe, { passive: true }));
+    return () => {
+      clearInterval(uhr);
+      arten.forEach(a => window.removeEventListener(a, eingabe));
+    };
+  }, [bereit]);
 
   // Infos verschwinden von selbst, Tipps bleiben, solange die Sim sie zeigt.
   useEffect(() => {
@@ -74,7 +155,25 @@ export function Begleiterin() {
   function wikiAuf() {
     setMenue("zu");
     setWiki(true);
-    setAnim("blaettern");
+    spiele("blaettern");
+  }
+
+  function hilfeAuf() {
+    setMenue("hilfe");
+    spiele("erklaeren");
+  }
+
+  function angeklickt() {
+    const jetzt = Date.now();
+    klicks.current = [...klicks.current.filter(t => jetzt - t < SCHWINDEL_MS), jetzt];
+    if (klicks.current.length >= SCHWINDEL_KLICKS) {
+      klicks.current = [];
+      spiele("schwindelig");
+    } else {
+      // Ist ihr schon schwindelig, dreht es sich weiter.
+      setAktion(a => (a?.name === "schwindelig" ? a : { id: ++zaehler.current, name: "blaettern" }));
+    }
+    setMenue(m => (m === "zu" ? "menue" : "zu"));
   }
 
   const zeigtMenue = menue !== "zu";
@@ -82,6 +181,9 @@ export function Begleiterin() {
   // Tooltip: ihr Name, darunter, was sie gerade sagt.
   const gesagt = zeigtMenue ? MENUE_FRAGE : nachricht?.text;
   const tooltip = gesagt ? `Lexi\n${gesagt}` : "Lexi";
+  const grund: AnimationName = zeigtMenue ? "zuhoeren" : maus ? "schmunzeln"
+    : ruhe === "schlafen" ? "schlafen" : ruhe === "lesen" ? "lesen" : "idle";
+  const anim: AnimationName = aktion?.name ?? (redet ? "reden" : grund);
 
   return (
     <>
@@ -96,7 +198,7 @@ export function Begleiterin() {
             {menue === "menue" && (
               <div className="flex flex-col gap-1.5 pr-4">
                 <p className="font-bold">Lexi: {MENUE_FRAGE}</p>
-                {hilfe && <button type="button" className="text-left text-accent hover:underline" onClick={() => setMenue("hilfe")}>💡 Was kann ich hier machen?</button>}
+                {hilfe && <button type="button" className="text-left text-accent hover:underline" onClick={hilfeAuf}>💡 Was kann ich hier machen?</button>}
                 {seite && <button type="button" className="text-left text-accent hover:underline" onClick={wikiAuf}>📖 Wiki: {seite.titel}</button>}
                 {!hilfe && !seite && <p className="text-muted">Zu diesem Werkzeug habe ich noch nichts gesammelt.</p>}
                 {auth && <Link href="/wiki" className="text-accent hover:underline" onClick={() => setMenue("zu")}>🔎 Im Wiki stöbern</Link>}
@@ -136,11 +238,11 @@ export function Begleiterin() {
             <span aria-hidden className="absolute -bottom-2 right-14 w-4 h-4 rotate-45 bg-surface border-r-2 border-b-2 border-line" />
           </div>
         )}
-        <button type="button" aria-label="Lexi: Hilfe öffnen" aria-expanded={zeigtMenue}
-          title={tooltip}
-          onClick={() => setMenue(m => (m === "zu" ? "menue" : "zu"))}
+        <button ref={figur} type="button" aria-label="Lexi: Hilfe öffnen" aria-expanded={zeigtMenue}
+          title={tooltip} onClick={angeklickt}
+          onPointerEnter={() => setMaus(true)} onPointerLeave={() => setMaus(false)}
           className="pointer-events-auto rounded-2xl focus-visible:outline-2 focus-visible:outline-accent hover:-translate-y-0.5 transition-transform">
-          <Sprite animation={anim} onEnde={() => setAnim("idle")} />
+          <Sprite key={aktion?.id ?? anim} animation={anim} onEnde={aktionZuEnde} blick={anim === "idle" ? blick : null} />
         </button>
       </div>
 

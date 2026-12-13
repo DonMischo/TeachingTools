@@ -208,3 +208,12 @@ useHilfeAngebot({
 
 Die Knöpfe der Sim (»Vorführen«, »Hinweis anzeigen«) bleiben stehen; ist die Begleiterin aus, fragt niemand. Im Prüfungsmodus `wann` falsch lassen.
 
+**Was sie spielt** regelt die Begleiterin selbst: Tipps und Fragen kündigt sie mit »Hi! Listen!« an, nimmt die Sim einen Tipp zurück, freut sie sich, bei »Ja« nickt sie, bei »Nein« freut sie sich mit. Eine Sim baut dafür nichts. Für einen eigenen Moment (Aufgabe gelöst, Überraschung) ruft sie `zeige(aktion)` aus `useBegleiterin()`:
+
+```tsx
+const { zeige } = useBegleiterin();
+useEffect(() => { if (geschafft) zeige("freuen"); }, [geschafft, zeige]);
+```
+
+Aktionen: `AKTIONEN` in `lib/begleiterin.ts` (hallo, hiListen, blaettern, freuen, staunen, nicken, erklaeren, nachdenken, schwindelig, aufwachen, umschauen). Neue Bilder und Animationen entstehen in `scripts/begleiterin/zeichne.py`, nicht von Hand im Sheet.
+

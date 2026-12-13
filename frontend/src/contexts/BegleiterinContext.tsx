@@ -12,10 +12,12 @@
  *   bleibt die Lexi unten rechts weg, sonst stünde sie doppelt da.
  * - `useBegleiterFeature(slug)`: Seiten ohne Slug im Pfad (/play/simulation/<code>)
  *   sagen ihr, welches Werkzeug läuft.
+ * - `zeige(aktion)`: sie spielt eine Aktion vor, z. B. `zeige("freuen")`, wenn eine
+ *   Aufgabe gelöst ist (Aktionen: AKTIONEN in lib/begleiterin.ts).
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { begleiterinSichtbar, featureAusPfad } from "@/lib/begleiterin";
+import { begleiterinSichtbar, featureAusPfad, type BegleitAktion } from "@/lib/begleiterin";
 
 const LS_KEY = "hp_begleiterin";
 
@@ -36,6 +38,9 @@ interface Wert {
   setFeature: (slug: string | null) => void;
   aufDerBuehne: boolean;
   setAufDerBuehne: (f: (n: number) => number) => void;
+  /** Zuletzt gewünschte Aktion; `id` ändert sich bei jedem Wunsch. */
+  wunsch: { id: number; name: BegleitAktion } | null;
+  zeige: (aktion: BegleitAktion) => void;
 }
 
 const Ctx = createContext<Wert | null>(null);
@@ -46,6 +51,7 @@ export function BegleiterinProvider({ children }: { children: ReactNode }) {
   const [nachricht, setNachricht] = useState<Nachricht | null>(null);
   const [featureOverride, setFeature] = useState<string | null>(null);
   const [buehne, setAufDerBuehne] = useState(0);
+  const [wunsch, setWunsch] = useState<Wert["wunsch"]>(null);
   const zaehler = useRef(0);
 
   // Nur lesen; geschrieben wird beim Umschalten (sonst überschreibt StrictMode den Stand).
@@ -70,19 +76,23 @@ export function BegleiterinProvider({ children }: { children: ReactNode }) {
     setNachricht(n => (id === undefined || n?.id === id ? null : n));
   }, []);
 
+  const zeige = useCallback((name: BegleitAktion) => {
+    setWunsch({ id: ++zaehler.current, name });
+  }, []);
+
   const sichtbar = begleiterinSichtbar(pfad);
   const feature = featureOverride ?? featureAusPfad(pfad);
   const wert = useMemo<Wert>(() => ({
     an, umschalten, sichtbar, bereit: an && sichtbar, feature, nachricht, sage, verstumme, setFeature,
-    aufDerBuehne: buehne > 0, setAufDerBuehne,
-  }), [an, umschalten, sichtbar, feature, nachricht, sage, verstumme, buehne]);
+    aufDerBuehne: buehne > 0, setAufDerBuehne, wunsch, zeige,
+  }), [an, umschalten, sichtbar, feature, nachricht, sage, verstumme, buehne, wunsch, zeige]);
   return <Ctx.Provider value={wert}>{children}</Ctx.Provider>;
 }
 
 const AUS: Wert = {
   an: false, umschalten: () => {}, sichtbar: false, bereit: false, feature: null, nachricht: null,
   sage: () => 0, verstumme: () => {}, setFeature: () => {},
-  aufDerBuehne: false, setAufDerBuehne: () => {},
+  aufDerBuehne: false, setAufDerBuehne: () => {}, wunsch: null, zeige: () => {},
 };
 
 /** Ohne Provider (Tests, Standalone) ist sie einfach aus. */

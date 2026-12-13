@@ -138,6 +138,8 @@ seine Feature-ID in `OHNE_BEGLEITERIN` (`lib/begleiterin.ts`).
   `children` an Ort und Stelle.
 - Festhängen: `useHilfeAngebot({ wann, schluessel, text, ja, onJa })` — Lexi
   fragt mit Ja/Nein, je Schlüssel einmal. Im Prüfungsmodus `wann` falsch lassen.
+- Optional: `zeige("freuen")` (aus `useBegleiterin()`), wenn eine Aufgabe gelöst
+  ist; weitere Aktionen in `AKTIONEN` (`lib/begleiterin.ts`).
 
 ## 7. Optionale Stellen
 

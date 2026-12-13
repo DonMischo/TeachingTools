@@ -8,7 +8,6 @@ import { bewegungEinfuegen, STANDARD_BEWEGUNG } from "./animation";
 import { bildEinfuegen } from "./werkzeuge";
 import BIBLIOTHEKARIN from "./bibliothekarin.json";
 import WOLPERTINGER from "./wolpertinger.json";
-import SPRITE from "@/lib/begleiterinSprite.json";
 
 /** Zeichenraster → Zelle; Zeichen laut `farben` (Zeichen → Palettenwert), alles andere durchsichtig */
 function raster(zeilen: string[], w: number, h: number, farben: Record<string, number>): Uint8Array {
@@ -112,8 +111,9 @@ function wasser(): Projekt {
 }
 
 /**
- * Lexi, unsere Bibliothekarin (die Begleiterin unten rechts): alle drei Animationen hintereinander,
- * je eine als Tag. Bilder und Palette schreibt scripts/begleiterin/zeichne.py.
+ * Lexi, unsere Bibliothekarin (die Begleiterin unten rechts): eine Auswahl ihrer Animationen
+ * hintereinander, je eine als Tag (alle zusammen wären mehr Bilder, als das Studio fasst).
+ * Bilder, Palette und Auswahl schreibt scripts/begleiterin/zeichne.py.
  */
 function bibliothekarin(): Projekt {
   const p = neuesProjekt(64, 64, BIBLIOTHEKARIN.palette);
@@ -122,9 +122,9 @@ function bibliothekarin(): Projekt {
   const wert = Object.fromEntries([...BIBLIOTHEKARIN.alphabet].map((z, i) => [z, i + 1]));
   const zelle = (name: string) => raster((BIBLIOTHEKARIN.bilder as Record<string, string[]>)[name], 64, 64, wert);
   p.bilder = []; p.zellen[id] = []; p.tags = [];
-  for (const [tag, a] of Object.entries(SPRITE.animationen)) {
-    p.tags.push({ name: tag, von: p.bilder.length, bis: p.bilder.length + a.frames.length - 1 });
-    for (const f of a.frames) { p.bilder.push({ dauer: a.ms }); p.zellen[id].push(zelle(SPRITE.frames[f])); }
+  for (const [tag, a] of Object.entries(BIBLIOTHEKARIN.animationen)) {
+    p.tags.push({ name: tag, von: p.bilder.length, bis: p.bilder.length + a.bilder.length - 1 });
+    for (const name of a.bilder) { p.bilder.push({ dauer: a.ms }); p.zellen[id].push(zelle(name)); }
   }
   return p;
 }
@@ -154,7 +154,7 @@ function wolpertinger(): Projekt {
 }
 
 export const BEISPIELE: { id: string; name: string; text: string; bauen: () => Projekt }[] = [
-  { id: "bibliothekarin", name: "Lexi, unsere Bibliothekarin", text: "Die Begleiterin unten rechts: 64×64, Tags »idle«, »reden« und »blaettern«. Als Kopie bearbeiten und ihr ein neues Outfit malen!", bauen: bibliothekarin },
+  { id: "bibliothekarin", name: "Lexi, unsere Bibliothekarin", text: "Die Begleiterin unten rechts: 64×64, Tags von »idle« über »hallo« und »umschauen« bis »schlafen«. Als Kopie bearbeiten und ihr ein neues Outfit malen!", bauen: bibliothekarin },
   { id: "wolpertinger", name: "Wolpertinger", text: "Aus einem 4×4-Tilesheet aufbereitet: Tags »sitzen«, »huepfen«, »fliegen«, »ruhen« mit eigener Dauer je Bild und Sprungbogen. Läuft auch in der Ruhe-Safari (Fantasie, Pixel-Stil).", bauen: wolpertinger },
   { id: "schleim", name: "Schleim", text: "Zwei Ebenen (Figur und halbdurchsichtiger Schatten), Tags »stehen« und »hüpfen«, Umriss als Modifier.", bauen: schleim },
   { id: "feuer", name: "Lagerfeuer", text: "Farbzyklus: Rot, Orange und Gelb wandern im Kreis — die Flamme flackert, ohne dass ein Pixel sich bewegt.", bauen: feuer },
