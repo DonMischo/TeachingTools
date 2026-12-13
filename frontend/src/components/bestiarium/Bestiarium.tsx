@@ -842,7 +842,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   };
 
   const gefaehrte = stand.begleiter ? karteMit(stand.begleiter) : undefined;
-  const begleiter = useMemo(() => gefaehrte && { radius: begleiterRadius(gefaehrte), bild: <span className="be-schweben inline-block"><WesenBild karte={gefaehrte} groesse={40} /></span> }, [gefaehrte]);
+  const begleiter = useMemo(() => gefaehrte && { radius: begleiterRadius(gefaehrte), bild: <span className="be-schweben flex items-end"><WesenBild karte={gefaehrte} groesse={40} /></span> }, [gefaehrte]);
   // Spürsinn: Manche Begleiter wittern das nächste Wesen und zeigen die Richtung
   const nase = gefaehrte ? spuersinn(gefaehrte) : 0;
   const spur = nase && pos ? wittert(pos, hier, nase) : null;

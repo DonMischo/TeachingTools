@@ -152,6 +152,11 @@ export default function Welt3D(props: WeltProps & {
           const a = neu.aufSchirm(B.x, B.y + 0.1);
           gefaehrte.style.transform = `translate(${a.x}px, ${a.y}px) translate(-50%, -100%) scale(${(a.feld / 32).toFixed(3)})`;
           gefaehrte.style.zIndex = String(Math.round(a.y));
+          // Die Bilder liegen immer über der 3D-Bühne: Steht der Begleiter hinter der Figur und überdeckt sie, wird er durchscheinend,
+          // statt ihr auf dem Kopf zu sitzen (Figur: Füße bei ich.y + 0.7, Kopf bei ich.y − 0.85 Figurenhöhen-Einheiten)
+          const fuss = ich.y + 0.7 * FIGUR_MASS * ich.feld, kopf = ich.y - 0.85 * FIGUR_MASS * ich.feld;
+          const dahinter = a.feld < ich.feld * 0.97 && Math.abs(a.x - ich.x) < 0.6 * a.feld + 0.3 * ich.feld && a.y > kopf && a.y - 1.25 * a.feld < fuss;
+          gefaehrte.style.opacity = dahinter ? "0.4" : "1";
         }
         const zeiger = marken.current.get("#figur");
         if (zeiger) {
@@ -205,7 +210,11 @@ export default function Welt3D(props: WeltProps & {
           );
         })}
         {zustand === "bereit" && props.begleiter && (
-          <span ref={merke("#begleiter")} className="pointer-events-none absolute left-0 top-0" style={{ transformOrigin: "50% 100%" }} aria-label="Begleiter" role="img">{props.begleiter.bild}</span>
+          <span ref={merke("#begleiter")} className="pointer-events-none absolute left-0 top-0 flex items-end" style={{ transformOrigin: "50% 100%", transition: "opacity .25s" }} aria-label="Begleiter" role="img">
+            {/* Schatten am Boden: Er schwebt nicht mit und zeigt, wo der Begleiter steht */}
+            <span aria-hidden className="absolute left-1/2 -translate-x-1/2" style={{ bottom: -2, width: "75%", height: 7, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(0,0,0,.38), rgba(0,0,0,0))" }} />
+            {props.begleiter.bild}
+          </span>
         )}
         {zustand === "bereit" && (
           <span ref={merke("#figur")} className="pointer-events-none absolute left-0 top-0 text-[13px] leading-none" style={{ color: "#fff3b0", textShadow: "0 0 4px #000, 0 0 2px #000", zIndex: 9999, opacity: schleicht ? 0.5 : 1 }}
