@@ -13,6 +13,7 @@ import { spieleAutomatisch, type AutoErgebnis } from "@/lib/bestiarium/autoduell
 import { computerWahl, orteAus, wahlAnteile, ALLE, type WahlAnteil, type WahlBonus } from "@/lib/bestiarium/ortwahl";
 import { stufeFuerKarten, stufeNr, type StufeNr } from "@/lib/bestiarium/stufen";
 import { fokusText } from "@/lib/bestiarium/gegner";
+import { zugAnwenden, type FernZug } from "@/lib/bestiarium/spielerduell";
 import { WesenBild } from "./WesenBild";
 import KartenZiehen from "./KartenZiehen";
 
@@ -85,7 +86,8 @@ const STUFEN = [
 const KI = { leicht: { de: "leicht", en: "easy" }, mittel: { de: "mittel", en: "medium" }, schwer: { de: "schwer", en: "hard" } };
 
 /** Wie stark der Gegner ist: Deck im Vergleich zum eigenen (5 Stufen) und wie klug der Computer spielt. */
-export function GegnerStaerke({ gegner, eigen, legende, stufe, sprache, rang, fokus, studiert, prozent, studiertGegner }: { gegner: string[]; eigen: string[]; legende?: string; stufe: Stufe; sprache: Sprache; rang?: number; fokus?: Wert;
+export function GegnerStaerke({ gegner, eigen, legende, stufe, sprache, rang, fokus, studiert, prozent, studiertGegner, mensch }: { gegner: string[]; eigen: string[]; legende?: string; stufe: Stufe; sprache: Sprache; rang?: number; fokus?: Wert;
+  /** ein Mensch spielt (Spielerduell): keine Angabe, wie klug der Computer spielt */ mensch?: boolean;
   /** eigene studierte Karten und Ausrüstung (Prozent): zählen im Vergleich mit, wie bei der Ortswahl */ studiert?: readonly string[]; prozent?: number;
   /** studierte Karten des Gegners */ studiertGegner?: readonly string[] }) {
   const n = gegnerStufe(gegner, eigen, legende, studiert, prozent, studiertGegner);
@@ -98,7 +100,7 @@ export function GegnerStaerke({ gegner, eigen, legende, stufe, sprache, rang, fo
       <span>{de ? `Gegner (${gegner.length} Karten) gegen deine ${eigen.length}` : `Opponent (${gegner.length} cards) vs your ${eigen.length}`}</span>
       <span aria-hidden className="tracking-tighter">{[1, 2, 3, 4, 5].map(i => <span key={i} style={{ color: i <= n ? st.farbe : undefined }} className={i <= n ? "" : "opacity-25"}>◆</span>)}</span>
       <b style={{ color: st.farbe }}>{st[sprache]}</b>
-      <span className="text-muted">· 🧠 {de ? "spielt" : "plays"} {tx(KI[stufe], sprache)}</span>
+      {!mensch && <span className="text-muted">· 🧠 {de ? "spielt" : "plays"} {tx(KI[stufe], sprache)}</span>}
       {fokus && <span className="basis-full text-muted">🎯 {fokusText(fokus, sprache)}</span>}
     </span>
   );
@@ -270,7 +272,30 @@ export function duellRegeln(deck: string[], gegnerDeck: string[], meineStufe?: n
   return { proOrt: Math.min(s0.proOrt, s1.proOrt), hand: Math.min(s0.hand, s1.hand) };
 }
 
+/**
+ * Duell gegen einen Menschen (SpielerDuell.tsx): Das Startduell kommt fertig (eigene Ansicht, man selbst ist Seite 0), die Züge des
+ * Gegenübers kommen vom Server, die eigenen gehen dorthin. Keine Ortswahl, kein Computer.
+ */
+export interface FernSpiel {
+  start: Duell;
+  /** meine kanonische Seite (0 = a, 1 = b) */
+  seite: SeiteNr;
+  /** alle Züge vom Server, in ihrer Reihenfolge (auch die eigenen) */
+  zuege: FernZug[];
+  /** einen eigenen Zug senden; `nr` ist die Zahl der Züge davor */
+  senden(z: Omit<FernZug, "von">, nr: number): void;
+  /** Das Gegenüber ist seit einer Weile weg: Man darf den Sieg nehmen */
+  gegnerWeg?: boolean;
+  onWeg?(): void;
+}
+
 export default function DuellBrett(p: Parameters<typeof Brett>[0] & { wahlBonus?: WahlBonus }) {
+  // Gegen einen Menschen gibt es keine Ortswahl: Beide Browser haben die Orte aus derselben Saat
+  if (p.fern) return <Brett {...p} />;
+  return <DuellGegenComputer {...p} />;
+}
+
+function DuellGegenComputer(p: Parameters<typeof Brett>[0] & { wahlBonus?: WahlBonus }) {
   const hoeher = !!p.hoeher;
   // Der Münzwurf geschieht einmal, beim Öffnen: derselbe Anteil bleibt bei jedem neuen Zeichnen
   const [anteil] = useState(() => wahlAnteile(p.deck, p.gegnerDeck, { ...p.wahlBonus, gegnerMind: hoeher || p.menschen ? 1 : 0, studiert: p.studiert, studiertGegner: p.gegnerStudiert }, p.legende));
@@ -316,7 +341,8 @@ export default function DuellBrett(p: Parameters<typeof Brett>[0] & { wahlBonus?
   return <Brett {...p} orte={orte.orte} heimOrte={orte.heim} />;
 }
 
-function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mittel", sprache, bonus, studiert, gegnerStudiert, orte, heimOrte, gegnerRang, meineStufe, hoeher, fokus, onEnde }: {
+function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mittel", sprache, bonus, studiert, gegnerStudiert, orte, heimOrte, gegnerRang, meineStufe, hoeher, fokus, fern, onEnde }: {
+  /** gegen einen Menschen statt gegen den Computer */ fern?: FernSpiel;
   /** ein Mensch eine Stufe über dir: Regeln seiner Stufe */ hoeher?: boolean;
   /** ein Mensch (Trainer, Hüter, Meister): Er behält mindestens eine der drei Ortswahlen */ menschen?: boolean;
   deck: string[]; gegnerDeck: string[]; gegnerName: string; legende?: string; stufe?: Stufe; sprache: Sprache;
@@ -339,6 +365,7 @@ function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mi
   onEnde(ende: "sieg0" | "sieg1" | "remis" | "aufgegeben"): void;
 }) {
   const [d, setD] = useState<Duell>(() => {
+    if (fern) return fern.start;
     // Größere Decks dürfen mehr Karten an einen Ort legen und halten mehr Karten auf der Hand
     // Gleiche Regeln für beide Seiten: Es gilt die kleinere Stufe (Plätze je Ort, Handgröße). Die Stufe zeigt sich in der Reserve.
     const { proOrt: pr, hand } = duellRegeln(deck, gegnerDeck, meineStufe, gegnerRang, hoeher);
@@ -370,9 +397,31 @@ function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mi
     if (!d.ende && neu.length) setZiehen({ karten: neu, los: [], da: [] });
   };
 
+  // Gegen einen Menschen: so viele Züge vom Server stecken schon in d (die eigenen zählen mit, sobald sie gesendet sind)
+  const angewendet = useRef(0);
+  const [durcheinander, setDurcheinander] = useState(false);
+  useEffect(() => {
+    if (!fern || durcheinander) return;
+    let x = d, n = angewendet.current;
+    try {
+      for (; n < fern.zuege.length; n++) {
+        const z = fern.zuege[n];
+        if (z.art === "aufgeben") { if (!x.ende) x = { ...x, ende: z.von === fern.seite ? "sieg1" : "sieg0" }; continue; }
+        x = zugAnwenden(x, z, fern.seite);
+      }
+    } catch { setDurcheinander(true); return; }
+    if (n !== angewendet.current) { angewendet.current = n; setD(x); }
+  }, [fern?.zuege]); // eslint-disable-line react-hooks/exhaustive-deps
+  /** Ein eigener Zug: gegen den Computer nur hier, gegen einen Menschen auch zum Server */
+  const ziehe = (z: Omit<FernZug, "von">) => {
+    const neu = z.art === "passen" ? passen(d) : z.art === "legen" ? legen(d, { karte: z.karte!, ort: z.ort!, kniff: z.kniff }) : d;
+    if (fern) { fern.senden(z, angewendet.current); angewendet.current++; }
+    setD(neu);
+  };
+
   // Computer zieht mit kurzer Pause (nicht, solange man sich das Rundenende ansieht oder Karten nachgezogen werden)
   useEffect(() => {
-    if (d.ende || d.amZug !== 1 || rueckblick || zieht) return;
+    if (fern || d.ende || d.amZug !== 1 || rueckblick || zieht) return;
     const t = setTimeout(() => {
       setD(alt => {
         if (alt.ende || alt.amZug !== 1) return alt;
@@ -381,14 +430,14 @@ function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mi
       });
     }, 750);
     return () => clearTimeout(t);
-  }, [d, stufe, rueckblick, zieht]);
+  }, [d, stufe, rueckblick, zieht, fern]);
 
   const meinZug = !d.ende && d.amZug === 0 && !rueckblick && !zieht;
   const stand = useMemo(() => rundenStand(d), [d]);
 
   const spiele = (ort: number, kniff?: { von: number; i: number; nach: number }) => {
     if (!wahl) return;
-    setD(alt => legen(alt, { karte: wahl, ort, kniff }));
+    ziehe({ art: "legen", karte: wahl, ort, kniff });
     setWahl(null); setKniffOrt(null); setKniffVon(null);
   };
   const cap = proOrtVon(d, 0);
@@ -418,10 +467,17 @@ function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mi
       {/* Gegner */}
       <div className="flex flex-wrap items-center gap-3 text-sm">
         {gegnerKarte && <span className="mr-1 inline-block align-middle"><WesenBild karte={gegnerKarte} groesse={34} /></span>}<b>{gegnerName}</b> {punkte(gegnerPunkte)}
-        <GegnerStaerke gegner={gegnerDeck} eigen={deck} legende={legende} stufe={stufe} sprache={sprache} rang={gegnerRang} fokus={fokus} />
+        <GegnerStaerke gegner={gegnerDeck} eigen={deck} legende={legende} stufe={stufe} sprache={sprache} rang={gegnerRang} fokus={fokus} mensch={!!fern} />
         <KartenZaehler d={d} seite={1} sprache={sprache} wer={gegnerName} unterwegs={unterwegs(1)} />
         {d.seiten[1].passt && !d.ende && d.amZug === 0 && !rueckblick && <span className="chip">{tx(L.passt, sprache)}</span>}
         {!d.ende && d.amZug === 1 && !rueckblick && <span className="text-muted animate-pulse">{tx(L.denkt, sprache)}</span>}
+        {fern?.gegnerWeg && !d.ende && (
+          <span className="chip" role="status">
+            {de ? `${gegnerName} ist seit einer Minute weg.` : `${gegnerName} has been gone for a minute.`}
+            {fern.onWeg && <button className="ml-2 underline font-semibold" onClick={fern.onWeg}>{de ? "Sieg nehmen" : "Claim the win"}</button>}
+          </span>
+        )}
+        {durcheinander && <span className="chip text-bad" role="alert">{de ? "Das Duell ist durcheinandergeraten. Schließe es und tritt neu bei." : "The duel got out of sync. Close it and join again."}</span>}
         <span className="ml-auto text-muted">{tx(L.runde, sprache)} {rueckblick ? rueckblick.runde : d.runde}/3</span>
         <button type="button" className="btn-secondary text-xs" onClick={() => setRegeln(r => !r)}>📜 {tx(L.regeln, sprache)}</button>
       </div>
@@ -523,8 +579,8 @@ function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mi
         {meinZug && kniffOrt === null && d.seiten[1].passt && <span className="font-semibold">{tx(d.seiten[0].passt ? L.endet : L.zweimal, sprache)}</span>}
         <span className="ml-auto flex gap-2">
           {kniffOrt !== null && <button className="btn-secondary" onClick={() => spiele(kniffOrt)}>{tx(L.ohneKniff, sprache)}</button>}
-          <button className="btn-primary" disabled={!meinZug} onClick={() => { setWahl(null); setKniffOrt(null); setD(alt => passen(alt)); }}>✋ {tx(L.passen, sprache)}</button>
-          <button className="btn-secondary" onClick={() => onEnde("aufgegeben")}>{tx(L.aufgeben, sprache)}</button>
+          <button className="btn-primary" disabled={!meinZug} onClick={() => { setWahl(null); setKniffOrt(null); ziehe({ art: "passen" }); }}>✋ {tx(L.passen, sprache)}</button>
+          <button className="btn-secondary" onClick={() => { if (fern && !d.ende) fern.senden({ art: "aufgeben" }, angewendet.current); onEnde("aufgegeben"); }}>{tx(L.aufgeben, sprache)}</button>
         </span>
       </div>
       <div className="flex gap-2 overflow-x-auto pt-3 pb-1">
@@ -547,6 +603,7 @@ function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mi
           <div className="card p-5 text-center flex flex-col gap-3 items-center">
             <p className="text-3xl">{d.ende === "sieg0" ? "🏆" : d.ende === "remis" ? "🤝" : "💨"}</p>
             <p className="text-xl font-black">{d.ende === "sieg0" ? tx(L.gewonnen, sprache) : d.ende === "remis" ? tx(L.remis, sprache) : tx(L.verloren, sprache)}</p>
+            {fern?.zuege.some(z => z.art === "aufgeben" && z.von !== fern.seite) && <p className="text-sm font-bold">🏳️ {sprache === "de" ? `${gegnerName} hat aufgegeben.` : `${gegnerName} gave up.`}</p>}
             {d.schnell && <p className="text-sm font-bold" style={{ color: "#f59e0b" }}>⚡ {sprache === "de" ? "Schneller Sieg: alle drei Orte in der ersten Runde!" : "Quick win: all three places in the first round!"}</p>}
             <p className="text-sm text-muted">{tx(L.du, sprache)} {meinePunkte} : {gegnerPunkte} {gegnerName}</p>
             <button className="btn-primary" autoFocus onClick={() => onEnde(d.ende!)}>{tx(L.weiter, sprache)}</button>

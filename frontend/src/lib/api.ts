@@ -1360,7 +1360,22 @@ export type BestiariumWelt = {
   sperren: { wesen: string; rest: number; von: string }[];
   mimiken: { truhe: string; schatz: number; besiegt_von: string | null; rest: number }[];
   tausch: BestiariumTausch[];
+  /** Duelle gegeneinander: die Liste und das eigene offene Duell (fehlt bei älteren Servern) */
+  duell?: BestiariumDuellStand;
 };
+/** Duelle gegeneinander (api/routers/bestiarium.py): Seite 0 ist, wer zuerst auf der Liste stand (a) */
+export type BestiariumPartie = {
+  id: number; status: "angefragt" | "aufstellung" | "laeuft" | "beendet" | "verfallen" | "abgelehnt"; seite: 0 | 1; ich_da: boolean;
+  gegner: { name: string; stufe: number; da: boolean };
+  /** Restsekunden der Frist zum Beitreten bzw. für die Aufstellung */
+  rest: number; groesse: number | null; ergebnis: "sieg0" | "sieg1" | "remis" | null; gegner_weg: boolean;
+};
+export type BestiariumPartieVoll = BestiariumPartie & {
+  saat: number | null; stufen: [number, number]; namen: [string, string]; ich_deck: boolean;
+  decks: [{ karten: string[]; studiert: string[] }, { karten: string[]; studiert: string[] }] | null;
+  zuege: { von: 0 | 1; art: "legen" | "passen" | "aufgeben"; karte?: string; ort?: number; kniff?: { von: number; i: number; nach: number } }[];
+};
+export type BestiariumDuellStand = { liste: { id: number; name: string; stufe: number; meins: boolean; wartet: number }[]; partie: BestiariumPartie | null };
 const bestiariumKopf = (z: MausZugang): RequestInit => (z.token ? { headers: { Authorization: `Bearer ${z.token}` } } : {});
 
 /** Geschichte der Medien: geschaffte Stationen + Bestwerte (api/routers/medien.py) */
@@ -1884,6 +1899,26 @@ export const api = {
       apiFetch<{ erhaelt: string; gibt: string }>(`bestiarium/${encodeURIComponent(z.code)}/tausch/${id}/abholen`, { method: "POST", ...bestiariumKopf(z) }),
     tauschZurueck: (z: MausZugang, id: number) =>
       apiFetch<void>(`bestiarium/${encodeURIComponent(z.code)}/tausch/${id}`, { method: "DELETE", ...bestiariumKopf(z) }),
+    duellAnmelden: (z: MausZugang, stufe: number) =>
+      apiFetch<BestiariumDuellStand>(`bestiarium/${encodeURIComponent(z.code)}/duell/liste`, { method: "POST", body: JSON.stringify({ stufe }), ...bestiariumKopf(z) }),
+    duellAbmelden: (z: MausZugang) =>
+      apiFetch<void>(`bestiarium/${encodeURIComponent(z.code)}/duell/liste`, { method: "DELETE", ...bestiariumKopf(z) }),
+    duellFordern: (z: MausZugang, wid: number, stufe: number) =>
+      apiFetch<BestiariumPartie>(`bestiarium/${encodeURIComponent(z.code)}/duell/fordern/${wid}`, { method: "POST", body: JSON.stringify({ stufe }), ...bestiariumKopf(z) }),
+    duellBeitreten: (z: MausZugang, id: number, groesse: number) =>
+      apiFetch<BestiariumPartieVoll>(`bestiarium/${encodeURIComponent(z.code)}/duell/${id}/beitreten`, { method: "POST", body: JSON.stringify({ groesse }), ...bestiariumKopf(z) }),
+    duellAblehnen: (z: MausZugang, id: number) =>
+      apiFetch<{ status: string }>(`bestiarium/${encodeURIComponent(z.code)}/duell/${id}/ablehnen`, { method: "POST", ...bestiariumKopf(z) }),
+    duellDeck: (z: MausZugang, id: number, karten: string[], studiert: string[]) =>
+      apiFetch<BestiariumPartieVoll>(`bestiarium/${encodeURIComponent(z.code)}/duell/${id}/deck`, { method: "POST", body: JSON.stringify({ karten, studiert }), ...bestiariumKopf(z) }),
+    duellLesen: (z: MausZugang, id: number) =>
+      apiFetch<BestiariumPartieVoll>(`bestiarium/${encodeURIComponent(z.code)}/duell/${id}`, bestiariumKopf(z)),
+    duellZug: (z: MausZugang, id: number, zug: { nr: number; art: "legen" | "passen" | "aufgeben"; karte?: string; ort?: number; kniff?: { von: number; i: number; nach: number } }) =>
+      apiFetch<{ nr: number }>(`bestiarium/${encodeURIComponent(z.code)}/duell/${id}/zug`, { method: "POST", body: JSON.stringify(zug), ...bestiariumKopf(z) }),
+    duellEnde: (z: MausZugang, id: number, ergebnis: "sieg0" | "sieg1" | "remis") =>
+      apiFetch<{ status: string; ergebnis: string | null }>(`bestiarium/${encodeURIComponent(z.code)}/duell/${id}/ende`, { method: "POST", body: JSON.stringify({ ergebnis }), ...bestiariumKopf(z) }),
+    duellWeg: (z: MausZugang, id: number) =>
+      apiFetch<{ status: string; ergebnis: string | null }>(`bestiarium/${encodeURIComponent(z.code)}/duell/${id}/weg`, { method: "POST", ...bestiariumKopf(z) }),
   },
 
   // Werbeauktion zu »Klikk« — über den Sitzungscode, auch für Gäste

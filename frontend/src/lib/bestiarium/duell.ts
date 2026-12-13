@@ -124,6 +124,8 @@ export interface Duell {
   ende?: "sieg0" | "sieg1" | "remis";
   /** Schneller Sieg: Eine Seite hat in der ersten Runde alle drei Orte gewonnen, das Duell ist sofort entschieden */
   schnell?: boolean;
+  /** Duell zweier Menschen (spielerduell.ts): Die Passregel gilt für beide Seiten gleich, nicht nur für Seite 0 */
+  pvp?: boolean;
   /** kurze Meldungen fürs Protokoll (neueste zuletzt) */
   log: Ereignis[];
 }
@@ -173,7 +175,7 @@ export const KAMPFLOS_ABSTAND = 3;
 export const HAND_START = 8, NACHZIEHEN_MIN = 2;
 const leereSeite = (deck: string[], hand = HAND_START): Seite => ({ hand: deck.slice(0, hand), stapel: deck.slice(hand), ablage: [], passt: false, paesse: 0, punkte: 0 });
 
-export function neuesDuell(deck0: string[], deck1: string[], zufall: () => number = Math.random, opt: { legende?: string; orte?: [OrtArt, OrtArt, OrtArt]; heim?: 0 | 1 | 2; beginnt?: SeiteNr; bonus?: Partial<Record<OrtArt, number>>; regeln?: (Regel | null)[]; studiert?: string[]; studiertGegner?: string[]; proOrt?: [number, number]; handZiel?: [number, number]; heimOrte?: [OrtArt | undefined, OrtArt | undefined] } = {}): Duell {
+export function neuesDuell(deck0: string[], deck1: string[], zufall: () => number = Math.random, opt: { legende?: string; orte?: [OrtArt, OrtArt, OrtArt]; heim?: 0 | 1 | 2; beginnt?: SeiteNr; bonus?: Partial<Record<OrtArt, number>>; regeln?: (Regel | null)[]; studiert?: string[]; studiertGegner?: string[]; proOrt?: [number, number]; handZiel?: [number, number]; heimOrte?: [OrtArt | undefined, OrtArt | undefined]; pvp?: boolean } = {}): Duell {
   const d0 = mischen(deck0, zufall);
   let d1 = mischen(deck1, zufall);
   if (opt.legende && d1.includes(opt.legende)) d1 = [opt.legende, ...d1.filter(x => x !== opt.legende)];
@@ -188,7 +190,7 @@ export function neuesDuell(deck0: string[], deck1: string[], zufall: () => numbe
   seiten[beginnt].hand.push(...seiten[beginnt].stapel.splice(0, 1));
   return {
     orte, heim, seiten, feld: [[[], []], [[], []], [[], []]],
-    amZug: beginnt, begonnen: beginnt, runde: 1, rundenSieger: [], legende: opt.legende, bonus: opt.bonus, regeln: opt.regeln, studiert: opt.studiert, studiertGegner: opt.studiertGegner, proOrt: opt.proOrt, handZiel: opt.handZiel, heimSeite, log: [],
+    amZug: beginnt, begonnen: beginnt, runde: 1, rundenSieger: [], legende: opt.legende, bonus: opt.bonus, regeln: opt.regeln, studiert: opt.studiert, studiertGegner: opt.studiertGegner, proOrt: opt.proOrt, handZiel: opt.handZiel, heimSeite, log: [], ...(opt.pvp ? { pvp: true } : {}),
   };
 }
 
@@ -347,8 +349,11 @@ const markierePass = (d: Duell) => {
   d.log.push({ art: "passt", seite: d.amZug });
 };
 
-/** Beide haben zuletzt gepasst und der Spieler hat zweimal in Folge gepasst */
-const rundeAus = (d: Duell) => d.seiten[0].passt && d.seiten[1].passt && (d.seiten[0].paesse ?? 0) >= 2;
+/**
+ * Beide haben zuletzt gepasst und der Spieler hat zweimal in Folge gepasst. Unter Menschen (pvp) gilt das für beide gleich:
+ * Die Runde endet, wenn beide zuletzt gepasst haben und wer gerade gepasst hat, es zum zweiten Mal in Folge tat.
+ */
+const rundeAus = (d: Duell) => d.seiten[0].passt && d.seiten[1].passt && (d.seiten[d.pvp ? d.amZug : 0].paesse ?? 0) >= 2;
 
 function weiter(d: Duell, wechseln = true): Duell {
   // Runde 3: Hat eine Seite keine Karte mehr, darf die andere noch bis zu zwei Karten legen (NACHSPIEL), dann wird gewertet.

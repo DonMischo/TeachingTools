@@ -16,6 +16,8 @@ import { ERFOLGE, hatErfolg } from "@/lib/bestiarium/erfolge";
 import { GEGENSTAENDE, KARTEN, karteMit, REGIONEN, t, texteLaden, type Karte, type Sprache, type Wert, type WesenText } from "@/lib/bestiarium/daten";
 import { abgeben, aufheben, begegnungBeimErscheinen, begleiterRadius, begleiterWaehlen, besucht, gesperrtBis, gewinnKarte, GERUECHT_PAUSE_MS, HINWEIS_PAUSE_MS, beuteKarte, schenkKarte, HAUS_PAUSE_MS, leererStand, STANDORT_PAUSE_MS, SUCH_PAUSE_MS, VERLIES_PAUSE_MS, mitStufe, tauschen, versteckt, zaehlen, type Art, type Stand } from "@/lib/bestiarium/stand";
 import Tausch from "./Tausch";
+import Duelle, { DuellRuf } from "./Duelle";
+import SpielerDuell from "./SpielerDuell";
 import { BuchIcon } from "./BuchIcon";
 import { hausVon } from "@/lib/bestiarium/weltbau";
 import { fokusText, HUETER_RANG, kannDuell, kiFuerRang, schwacheDeckGroesse, TRAINER, trainerAuf, trainerBesiegt, trainerListe, wesenFokus, wesenRang } from "@/lib/bestiarium/gegner";
@@ -78,7 +80,7 @@ function BuchSchalter({ ansicht, onWahl, de, kompakt }: { ansicht: "sammlung" | 
   );
 }
 
-type Reiter = "welt" | "buch" | "tausch";
+type Reiter = "welt" | "buch" | "tausch" | "duelle";
 /** Tasche und Karte sind Fenster über der Welt: I oder B öffnet und schließt die Tasche, M die Karte, Esc schließt beides */
 type Popup = "karte" | "tasche";
 /** Darstellung der Welt: 3D im Bilderbuch-Stil oder die ruhige Kachelkarte (weniger Reize, alles auf einen Blick) */
@@ -219,6 +221,16 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   // Die Landschaft hängt an der Saat: in einer Sitzung der Sitzungscode (alle teilen dieselbe Welt), sonst die feste Saat
   const zugang = useSimZugang();
   const geteilt = useGeteilteWelt(zugang);
+  // Duelle gegeneinander: offenes Duell (Kennung), und welches man selbst geschlossen hat (öffnet sich dann nicht von selbst wieder)
+  const [spielerDuell, setSpielerDuell] = useState<number | null>(null);
+  const [duellZu, setDuellZu] = useState<number | null>(null);
+  const partie = geteilt.welt.duell?.partie ?? null;
+  // Sind beide beigetreten, öffnet sich das Duell von selbst (nicht mitten in einem anderen Kampf, nicht nach eigenem Schließen)
+  useEffect(() => {
+    if (partie && partie.ich_da && (partie.status === "aufstellung" || partie.status === "laeuft") && !kampf && spielerDuell === null && duellZu !== partie.id) {
+      setSpielerDuell(partie.id); setPopup(null);
+    }
+  }, [partie, kampf, spielerDuell, duellZu]);
   // Respawn-Zeiten laufen weiter, auch wenn nichts anderes passiert: alle 15 s neu rechnen
   const [jetzt, setJetzt] = useState(() => Date.now());
   useEffect(() => { const i = setInterval(() => setJetzt(Date.now()), SCHRITT_MS); return () => clearInterval(i); }, []);
@@ -891,7 +903,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
 
       <div className="flex flex-wrap items-center gap-3">
         <div className="inline-flex rounded-xl border border-line p-1 bg-surface">
-          {([["welt", de ? "🗺️ Welt" : "🗺️ World"], ["karte", de ? "🧭 Karte (M)" : "🧭 Map (M)"], ["buch", <span key="b" className="inline-flex items-center gap-1"><BuchIcon ganz groesse={18} /> {de ? "Sammlung & Deck (C)" : "Cards & deck (C)"}</span>], ["tausch", de ? "🔁 Tausch" : "🔁 Trade"], ["tasche", de ? "🎒 Tasche (I)" : "🎒 Bag (I)"]] as [Reiter | Popup, ReactNode][]).map(([r, l]) => {
+          {([["welt", de ? "🗺️ Welt" : "🗺️ World"], ["karte", de ? "🧭 Karte (M)" : "🧭 Map (M)"], ["buch", <span key="b" className="inline-flex items-center gap-1"><BuchIcon ganz groesse={18} /> {de ? "Sammlung & Deck (C)" : "Cards & deck (C)"}</span>], ["tausch", de ? "🔁 Tausch" : "🔁 Trade"], ["duelle", de ? "⚔️ Duelle" : "⚔️ Duels"], ["tasche", de ? "🎒 Tasche (I)" : "🎒 Bag (I)"]] as [Reiter | Popup, ReactNode][]).map(([r, l]) => {
             const istPopup = r === "karte" || r === "tasche";
             const an = istPopup ? popup === r : reiter === r && !popup;
             return <button key={r} type="button" onClick={() => (istPopup ? setPopup(p => (p === r ? null : (r as Popup))) : (setPopup(null), setReiter(r as Reiter)))} className={`px-3 py-1.5 rounded-lg text-sm ${an ? "bg-accent text-accent-fg" : ""}`}>{l}</button>;
@@ -956,7 +968,23 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         </span>}
       </div>
 
-      {kampf && !kampf.deck ? (
+      {partie && spielerDuell !== partie.id && (partie.status === "angefragt" || partie.ich_da) && (
+        <DuellRuf partie={partie} geteilt={geteilt} sprache={sprache} belegt={!!kampf} groesse={aktuellesDeck(stand)?.length ?? null}
+          onOeffnen={() => { setSpielerDuell(partie.id); setPopup(null); }} />
+      )}
+      {spielerDuell !== null && zugang ? (
+        <SpielerDuell key={spielerDuell} zugang={zugang} id={spielerDuell} stand={stand} sprache={sprache}
+          onSchliessen={() => { setDuellZu(spielerDuell); setSpielerDuell(null); }}
+          onEnde={(ende, g) => {
+            // zurück in die Welt: Dort steht die Meldung mit dem Ergebnis
+            setDuellZu(spielerDuell); setSpielerDuell(null); setReiter("welt");
+            setMeldung(ende === "sieg0" ? (de ? `🏆 Du hast ${g} im Duell besiegt!` : `🏆 You beat ${g} in the duel!`)
+              : ende === "weg" ? (de ? `🏆 ${g} ist gegangen: Der Sieg gehört dir.` : `🏆 ${g} left: the win is yours.`)
+              : ende === "sieg1" ? (de ? `⚔️ ${g} hat das Duell gewonnen.` : `⚔️ ${g} won the duel.`)
+              : ende === "remis" ? (de ? `🤝 Unentschieden gegen ${g}.` : `🤝 A draw against ${g}.`)
+              : de ? `🏳️ Du hast gegen ${g} aufgegeben.` : `🏳️ You gave up against ${g}.`);
+          }} />
+      ) : kampf && !kampf.deck ? (
         <Aufstellung key={kampf.gegner + (kampf.wesen?.id ?? "")} stand={stand} setStand={setStand} sprache={sprache} n={groesseGegen(kampf, kampf.gegnerDeck)}
           gegnerDeck={kampf.gegnerDeck} gegnerName={kampf.gegner} gegnerKarte={kampf.wesen} legende={kampf.legende} stufe={kampf.stufe} rang={kampf.rang} fokus={kampf.fokus}
           gesperrt={verbrauchtBei(kampf)} prozent={wahlBonus(stand).prozent}
@@ -1088,6 +1116,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
             }
             setKampf(null);
           }} />
+      ) : reiter === "duelle" ? (
+        <Duelle geteilt={geteilt} sprache={sprache} stufe={meine.nr} groesse={aktuellesDeck(stand)?.length ?? null} />
       ) : reiter === "tausch" ? (
         <Tausch stand={stand} sprache={sprache} geteilt={geteilt} onTausch={(gibt, erhaelt) => setStand(s => tauschen(s, gibt, erhaelt))} />
       ) : reiter === "welt" ? (
