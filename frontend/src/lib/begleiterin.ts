@@ -13,10 +13,16 @@ export const SPRITE = sprite as { groesse: number; frames: string[]; animationen
 /** Bereiche, deren zweites Pfadstück die Feature-ID ist (wie in features.yml). */
 const BEREICHE = ["simulationen", "aktivitaeten", "tools", "sportundspiele"];
 
-/** Ob die Begleiterin auf dieser Seite steht: in Werkzeugen, nie auf Beamer-/Host-Seiten. */
+/** Werkzeuge ganz ohne Begleiterin (Feature-ID wie in features.yml):
+ *  barometer (Umfrage) — wer antwortet, soll unbeeinflusst antworten. */
+const OHNE_BEGLEITERIN = ["barometer"];
+
+/** Ob die Begleiterin auf dieser Seite steht: in Werkzeugen, nie auf Beamer-/Host-Seiten
+ *  und nie in Werkzeugen aus OHNE_BEGLEITERIN (/tools/<id>/… wie /play/<id>/…). */
 export function begleiterinSichtbar(pfad: string): boolean {
   const teile = pfad.split("/").filter(Boolean);
   if (teile.includes("host")) return false;
+  if (OHNE_BEGLEITERIN.includes(teile[1])) return false;
   return teile[0] === "play" || (BEREICHE.includes(teile[0]) && teile.length >= 2);
 }
 

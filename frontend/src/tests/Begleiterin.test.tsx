@@ -65,6 +65,10 @@ describe("Pfade", () => {
     expect(begleiterinSichtbar("/simulationen")).toBe(false);
     expect(begleiterinSichtbar("/admin/quellen")).toBe(false);
     expect(begleiterinSichtbar("/aktivitaeten/caputh/host/ABC")).toBe(false);
+    // Umfragen: weder beim Erstellen noch beim Antworten oder in den Ergebnissen.
+    expect(begleiterinSichtbar("/tools/barometer")).toBe(false);
+    expect(begleiterinSichtbar("/play/barometer/ABC")).toBe(false);
+    expect(begleiterinSichtbar("/play/barometer/ABC/ergebnisse")).toBe(false);
     expect(featureAusPfad("/tools/kompendium")).toBe("kompendium");
     expect(featureAusPfad("/play/simulation/ABC")).toBeNull();
   });

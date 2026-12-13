@@ -125,6 +125,8 @@ Prüfung: `exitgame_katalog.sim_fehler`.
 
 Lexi steht automatisch in jedem Werkzeug (aus der `AppShell`), kein Werkzeug
 baut sie ein. Im Code heißt sie `begleiterin`. Details: `docs/styleguide.md` §10.
+Soll ein Werkzeug ganz ohne Lexi laufen (wie die Umfrage `barometer`), kommt
+seine Feature-ID in `OHNE_BEGLEITERIN` (`lib/begleiterin.ts`).
 
 - Sie findet das Werkzeug über den Pfad `/<bereich>/<slug>`
   (`featureAusPfad` in `lib/begleiterin.ts`) und zeigt `featureHelp[<slug>]`
