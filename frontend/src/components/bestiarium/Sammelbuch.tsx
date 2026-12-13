@@ -11,6 +11,9 @@ import { istGefiltert, Ordner, ORDNUNG, ordne, type Ordnung } from "./Ordnung";
 import { aktuellesDeck, eigeneKarten } from "@/lib/bestiarium/deck";
 import DeckKopf, { deckVon } from "./DeckKopf";
 import { fokusText, kannDuell, wesenFokus } from "@/lib/bestiarium/gegner";
+import HINWEISE_DATEI from "@/lib/bestiarium/hinweise.json";
+
+const HINWEISE = HINWEISE_DATEI as Record<string, { de: string; en: string }>;
 
 const ABSCHNITTE: { key: "origin_and_history" | "stories_and_traits" | "today"; de: string; en: string }[] = [
   { key: "origin_and_history", de: "Herkunft und Geschichte", en: "Origin and history" },
@@ -140,6 +143,8 @@ export default function Sammelbuch({ stand, sprache, onStudiert, neu, onBegleite
           <div className="flex flex-col sm:flex-row gap-4">
             <div className="flex justify-center"><WesenKarte karte={offen} stufe={stufeOffen} sprache={sprache} hintergrund={text?.hintergrund} spur={text?.spur} gross hinweis={stufeOffen === "geruecht" && kannDuell(offen) ? fokusText(wesenFokus(offen), sprache) : undefined} /></div>
             <div className="flex-1 min-w-0 flex flex-col gap-2 text-sm">
+              {/* Was zu diesem Wesen zu beachten ist, etwa warum es nicht abgebildet wird */}
+              {HINWEISE[offen.id] && <p role="note" className="rounded-lg border border-line bg-surface-hover p-2">ℹ️ {t(HINWEISE[offen.id], sprache)}</p>}
               {stufeOffen === "geruecht" ? (
                 <p className="text-muted">{de ? "Du hast nur Gerüchte gehört. Finde das Wesen, um seine Seite im Bestiarium zurückzuholen." : "You have only heard rumours. Find the creature to bring back its page."}</p>
               ) : !seite ? (
