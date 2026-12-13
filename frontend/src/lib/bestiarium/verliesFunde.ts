@@ -1,8 +1,8 @@
 /**
  * Fundstellen im Verlies: Neben den Begegnungen liegen Erzadern in den Gängen. Wer sie abbaut, bekommt Material für die Schmiede.
  *
- *  - Fortschritt: Eine Ader ist erst erreichbar, wenn genug Begegnungen geschafft sind (sie verteilen sich über den Gang). Wer tiefer
- *    kommt, findet Besseres.
+ *  - Jede Ader lässt sich gleich abbauen, auch vor den Begegnungen. Sie liegen über den Gang verteilt (`ab`: an welcher Stelle), die
+ *    Wächter tiefer im Gang sind stärker.
  *  - Zufall (fest je Verlies, Besuch und Ader, damit nichts gewürfelt wird, wenn man wiederkommt): Eine Ader kann bewacht sein.
  *    Dann löst das Abbauen einen Hinterhalt aus, eine Begegnung, die stärker ist als die an dieser Stelle des Gangs (eine Karte mehr, die
  *    besten Angreifer aus der Tiefe). Erst wer sie besiegt, bekommt das Material und dazu ein besseres Stück als Beute. Wer den
@@ -78,7 +78,6 @@ export function fundStatus(s: Stand, v: Verlies, fund: Fundstelle): FundStatus {
   const gang = gangIn(s, v.key);
   if (!gang || fund.nr < 0 || fund.nr >= anzahlFunde(v)) return "gesperrt";   // keine solche Ader
   if (gang.funde?.includes(fund.nr)) return "gehoben";
-  if (gang.raum < fund.ab) return "gesperrt";
   return fund.hinterhalt && !gang.besiegt?.includes(fund.nr) ? "hinterhalt" : "bereit";
 }
 

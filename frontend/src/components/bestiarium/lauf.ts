@@ -15,9 +15,11 @@ import type { ReactNode } from "react";
 import type { Avatar } from "@/components/gebaeude/avatar";
 import { wenigerBewegung } from "@/lib/challenge/bewegung";
 import { begehbar, weg, type Punkt, type RegionKarte } from "@/lib/bestiarium/welt";
+import { ZELLE } from "@/lib/gebaeude/frei";
+import { GEHEN, RUECKWAERTS } from "@/components/gebaeude/frei/tempo";
 
-/** Felder je Sekunde */
-export const TEMPO = 4.4, SCHLEICHTEMPO = 1.9;
+/** Felder je Sekunde: so schnell wie die Figur im TaskCrawler geht (ein Feld ist 1,4 m) */
+export const TEMPO = GEHEN / ZELLE, SCHLEICHTEMPO = 1.9;
 const RADIUS = 0.27;
 /** So nah muss man an Wesen und Leuten sein, um sie anzusprechen (Feldmitte zu Figur) */
 export const REICHWEITE = 1.55;
@@ -51,7 +53,11 @@ export const blickRichtung = (b: Blick): [number, number] => ({
   "runter-rechts": [0.7, 0.7], "runter-links": [-0.7, 0.7], "hoch-rechts": [0.7, -0.7], "hoch-links": [-0.7, -0.7],
 } as Record<Blick, [number, number]>)[b];
 /** Wo die Figur steht (Feldmitte = ganzzahlig + 0,5), ob sie läuft und schleicht */
-export interface Lage { x: number; y: number; bewegt: boolean; schleicht: boolean }
+export interface Lage {
+  x: number; y: number; bewegt: boolean; schleicht: boolean;
+  /** läuft einen Weg ab oder dem Zeiger nach (nicht per Taste): Die Kamera über der Schulter schwenkt dann sacht hinter die Figur */
+  folgt?: boolean;
+}
 
 const RICHTUNG: Record<string, [number, number]> = {
   arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0], arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1],
@@ -80,11 +86,16 @@ export interface WeltProps {
   begleiter?: { radius: number; bild: ReactNode };
   /** Winkel der Kamera um die Figur (3D, Hinter-Kamera): Die Pfeiltasten gehen dann relativ zum Bild, nicht zur Karte */
   kameraWinkel?: () => number;
+  /**
+   * Kamera über der Schulter (3D) wie im TaskCrawler: W/S bzw. ↑/↓ laufen in Blickrichtung (vorn ist sin/cos von `blick`, rückwärts
+   * langsamer), A/D bzw. ←/→ drehen den Blick (`drehe`: -1 rechts, 0 still, 1 links). null: Tasten laufen in Kartenrichtung.
+   */
+  schulter?: () => { blick: number; drehe(r: number): void } | null;
   /** Aussehen der Spielfigur in der Kachelansicht (Kennung aus public/bestiarium/figuren); fehlt es, die Zelda-Figur */
   figur?: string;
 }
 
-export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, start, onPos, onSchleichen, begleiter, gehZu, kameraWinkel }: WeltProps) {
+export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, start, onPos, onSchleichen, begleiter, gehZu, kameraWinkel, schulter }: WeltProps) {
   const anfang = start ?? karte.start;
   const [pos, setPos] = useState<Punkt>(anfang);
   const [dir, setDir] = useState<Blick>("runter");
@@ -106,6 +117,10 @@ export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, st
   aktuell.current = { objekte, onAnsprechen, onAufheben, onPos, onSchleichen, pausiert, karte, radius: begleiter?.radius ?? 0 };
   const winkelRef = useRef(kameraWinkel);
   winkelRef.current = kameraWinkel;
+  const schulterRef = useRef(schulter);
+  schulterRef.current = schulter;
+  /** zuletzt an die Kamera gemeldete Drehung (nur Änderungen melden: Q/R drehen dieselbe Kamera) */
+  const dreht = useRef(0);
 
   const besetzt = useMemo(() => new Set(objekte.filter(o => o.art !== "ding").map(o => `${o.p[0]},${o.p[1]}`)), [objekte]);
   const besetztRef = useRef(besetzt);
@@ -213,8 +228,21 @@ export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, st
       const jetzt = performance.now(), dt = Math.min(0.05, (jetzt - zuletzt) / 1000);
       zuletzt = jetzt;
       const s = z.current, L = lage.current, a = aktuell.current;
-      let vx = 0, vy = 0;
-      if (!a.pausiert) {
+      let vx = 0, vy = 0, rueck = false;
+      // über die Schulter: vor und zurück in Blickrichtung, links und rechts drehen
+      const sch = a.pausiert ? null : schulterRef.current?.() ?? null;
+      let dreh = 0;
+      if (sch) {
+        let vor = 0;
+        for (const k of s.tasten) { vor -= RICHTUNG[k][1]; dreh -= RICHTUNG[k][0]; }
+        vor = Math.max(-1, Math.min(1, vor)); dreh = Math.max(-1, Math.min(1, dreh));
+        if (vor) {
+          s.route = []; s.steuer = null; s.zielObjekt = null;
+          vx = Math.sin(sch.blick) * vor; vy = Math.cos(sch.blick) * vor; rueck = vor < 0;
+        } else if (dreh) { s.route = []; s.steuer = null; s.zielObjekt = null; }
+      }
+      if (dreh !== dreht.current) { dreht.current = dreh; (sch ?? schulterRef.current?.())?.drehe(dreh); }
+      if (!sch && !a.pausiert) {
         for (const k of s.tasten) { vx += RICHTUNG[k][0]; vy += RICHTUNG[k][1]; }
         for (const [k, bis] of s.tipp) { if (bis < jetzt) s.tipp.delete(k); else if (!s.tasten.has(k)) { vx += RICHTUNG[k][0]; vy += RICHTUNG[k][1]; } }
         if (vx || vy) {
@@ -222,7 +250,9 @@ export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, st
           const w = winkelRef.current?.() ?? 0;   // Hinter-Kamera: oben heißt »von der Kamera weg«
           if (w) { const c = Math.cos(w), sn = Math.sin(w); [vx, vy] = [vx * c + vy * sn, -vx * sn + vy * c]; }
         }
-        else if (s.steuer) {
+      }
+      if (!a.pausiert && !vx && !vy && !dreh) {
+        if (s.steuer) {
           const dx = s.steuer[0] - L.x, dy = s.steuer[1] - L.y;
           if (Math.hypot(dx, dy) > 0.2) { vx = dx; vy = dy; }
         } else if (s.route.length) {
@@ -242,7 +272,7 @@ export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, st
       const laenge = Math.hypot(vx, vy);
       let bewegt = false;
       if (laenge > 0) {
-        const weit = (schleichtJetzt ? SCHLEICHTEMPO : TEMPO) * dt;
+        const weit = (schleichtJetzt ? SCHLEICHTEMPO : TEMPO) * (rueck ? RUECKWAERTS : 1) * dt;
         let sx = (vx / laenge) * weit, sy = (vy / laenge) * weit;
         if (s.route.length && !s.tasten.size) {   // am Wegpunkt nicht vorbeischießen
           const rest = Math.hypot(s.route[0][0] - L.x, s.route[0][1] - L.y);
@@ -282,6 +312,7 @@ export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, st
       }
       L.bewegt = bewegt;
       L.schleicht = schleichtJetzt;
+      L.folgt = bewegt && !s.tasten.size;
       if (bewegt !== s.geht) { s.geht = bewegt; setGeht(bewegt); }
       if (schleichtJetzt !== s.schlich) { s.schlich = schleichtJetzt; setSchleicht(schleichtJetzt); a.onSchleichen?.(schleichtJetzt); }
       const feld: Punkt = [Math.floor(L.x), Math.floor(L.y)];

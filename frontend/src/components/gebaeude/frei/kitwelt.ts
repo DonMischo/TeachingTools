@@ -109,6 +109,7 @@ export function kitAufsteller(K: Record<string, KitTeil>, boden: (x: number, z: 
       const im = new THREE.InstancedMesh(teil.geo, stoff(k, teil), liste.length);
       liste.forEach((s, i) => im.setMatrixAt(i, mx.compose(s.p, s.q, s.s)));
       if (liste.some(s => s.f)) liste.forEach((s, i) => im.setColorAt(i, s.f ?? WEISS));
+      im.name = k;   // Teil-Name (z. B. uraltbaum1_krone): einbettende Spiele finden so Kronen und Co.
       im.castShadow = wirft(k, teil);
       im.receiveShadow = !teil.glut;
       im.frustumCulled = false;

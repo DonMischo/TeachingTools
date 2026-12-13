@@ -164,7 +164,7 @@ export default function Welt(props: WeltProps) {
     <div className="flex flex-col gap-2">
       <Passend breite={VB * T} hoehe={VH * T}>
         <div className="relative overflow-hidden rounded-xl border border-line select-none" style={{ width: VB * T, height: VH * T, background: karte.innen ? "#100c14" : "#3a7d2c", isolation: "isolate" }}
-          role="application" aria-label="Karte">
+          role="application" aria-label="Karte" onContextMenu={e => e.preventDefault()}>
           <div ref={ebene} className="absolute left-0 top-0" style={nachtStufe > 0 && !karte.innen ? { filter: `saturate(${(1 - 0.5 * nachtStufe).toFixed(2)}) brightness(${(1 - 0.1 * nachtStufe).toFixed(2)})` } : undefined}>
             <div onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); maus.runter(punkt(e)); }} onPointerMove={e => maus.bewegt(punkt(e))}
               onPointerUp={e => maus.hoch(punkt(e))} onPointerCancel={() => maus.weg()}

@@ -223,10 +223,10 @@ export default function VerliesFenster({ v, stand, setStand, sprache, ruhtBis, a
     <Fenster titel={name} onSchliessen={onSchliessen} breit={mitKarte} tasten={zeigeKarte}>
       <div className="flex flex-wrap items-center gap-2"><h2 className="text-xl font-bold">🕳️ {name}</h2>{marke}<span className="ml-auto">{wechsel}</span></div>
       {gang && <p className="text-xs text-muted">{de ? `Dein Deck: ${gangDeck.length} Karten · verbraucht ${verbraucht.length} · frei ${frei.length}` : `Your deck: ${gangDeck.length} cards · spent ${verbraucht.length} · free ${frei.length}`}</p>}
-      {fundText && <p className="rounded-xl border border-line bg-surface-hover/40 p-2 text-sm" role="status">{fundText}</p>}
+      {fundText && !(mitKarte && zeigeKarte) && <p className="rounded-xl border border-line bg-surface-hover/40 p-2 text-sm" role="status">{fundText}</p>}
       {mitKarte && gang && (
         <div className={zeigeKarte ? "" : "hidden"}>
-          <VerliesWelt v={v} geschafft={gang.raum} avatar={avatar} de={de} aktiv={zeigeKarte} adern={aderStand} abAdern={funde.map(f => f.ab)}
+          <VerliesWelt v={v} geschafft={gang.raum} avatar={avatar} de={de} aktiv={zeigeKarte} adern={aderStand} abAdern={funde.map(f => f.ab)} nachricht={fundText}
             onKampf={() => { setFundText(null); setKampfOffen(true); }} onInnerstes={onInnerstes}
             onAder={nr => {
               const f = funde[nr];

@@ -98,10 +98,18 @@ export function hoehlenLandschaft(e: FreiEbene, seed: number): Landschaft | null
     for (const [dx, dy] of RICHTUNGEN) {
       if (!frei(x + dx, y + dy) && !istWasser(x + dx, y + dy)) continue;
       // Grundlinie: Zellkante, 1,3 m in den Fels zurück (die Wand wölbt sich oben bis 2 m vor, die Kamera prüft nur die Felder); Schauseite zum Gang
-      const kx = (x + 0.5 + dx * 0.5) * Z - dx * 1.3, kz = (y + 0.5 + dy * 0.5) * Z - dy * 1.3;
-      if (waende.some(([wx, wz, wdx, wdy]) => wdx === dx && wdy === dy && Math.hypot(wx - kx, wz - kz) < 2.3)) continue;
+      let kx = (x + 0.5 + dx * 0.5) * Z - dx * 1.3, kz = (y + 0.5 + dy * 0.5) * Z - dy * 1.3;
+      // Ein Wandstück ist 3,4 m breit und ragt 1 m über sein Feld hinaus. Am Ende einer Wand (seitlich liegt Gang) stünde es in den Gang hinein,
+      // durch das man laufen kann: dort rückt es zur Wand hin, und ist auf beiden Seiten Gang, wird es schmal
+      const sx = -dy, sy = dx;
+      const links = offen(x + sx, y + sy), rechts = offen(x - sx, y - sy);
+      let breit = 1;
+      if (links && rechts) breit = 0.42;
+      else if (links) { kx -= sx * 1.0; kz -= sy * 1.0; }
+      else if (rechts) { kx += sx * 1.0; kz += sy * 1.0; }
+      if (waende.some(([wx, wz, wdx, wdy]) => wdx === dx && wdy === dy && Math.hypot(wx - kx, wz - kz) < 2.3) && !links && !rechts) continue;
       waende.push([kx, kz, dx, dy]);
-      setze(`wand${1 + Math.floor(r() * 6)}`, kx, kz, schauNach(dx, dy), new THREE.Vector3(1, 0.95 + r() * 0.1, 1), 0);
+      setze(`wand${1 + Math.floor(r() * 6)}`, kx, kz, schauNach(dx, dy), new THREE.Vector3(breit, 0.95 + r() * 0.1, 1), 0);
     }
   }
   // tiefer im Fels: Felsmassen, damit zwischen den Wandstücken nie ein Loch bleibt

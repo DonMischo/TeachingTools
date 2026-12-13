@@ -18,13 +18,23 @@ import type { Avatar } from "@/components/gebaeude/avatar";
 let eingehaengt = 0;
 const FREIGABE_NACH_MS = 20000;
 
-export default function Welt3D(props: WeltProps & { ort: string; detail: Detail; avatar?: Avatar; kamera?: KameraArt; hinweis?: { laden: string; fehler: string } }) {
+export default function Welt3D(props: WeltProps & {
+  ort: string; detail: Detail; avatar?: Avatar; kamera?: KameraArt; hinweis?: { laden: string; fehler: string };
+  /** Taste V: zwischen der Kamera über der Schulter und der Draufsicht wechseln (wie im TaskCrawler) */
+  onKamera?: (art: KameraArt) => void;
+}) {
   const { karte, objekte, pausiert, ort, detail } = props;
   const szene = useRef<Welt3DSzene | null>(null);
   const kamera = props.kamera ?? "schraeg";
   const kameraRef = useRef(kamera);
   kameraRef.current = kamera;
-  const { pos, nah, ruhig, lage, begleiterLage, schleicht, schritt, ansprechen, zuObjekt, schleichen, maus } = useLauf({ ...props, kameraWinkel: () => szene.current?.kameraWinkel() ?? 0 });
+  const { pos, nah, ruhig, lage, begleiterLage, schleicht, schritt, ansprechen, zuObjekt, schleichen, maus } = useLauf({
+    ...props, kameraWinkel: () => szene.current?.kameraWinkel() ?? 0, schulter: () => szene.current?.schulter() ?? null,
+  });
+  const onKameraRef = useRef(props.onKamera);
+  onKameraRef.current = props.onKamera;
+  /** rechte Maustaste gehalten: Kamera drehen und neigen wie im TaskCrawler (letzter Zeigerort) */
+  const dreh = useRef<{ id: number; x: number; y: number } | null>(null);
   const huelle = useRef<HTMLDivElement>(null);
   const fackelRef = useRef(props.fackel);
   fackelRef.current = props.fackel;
@@ -60,12 +70,26 @@ export default function Welt3D(props: WeltProps & { ort: string; detail: Detail;
   useEffect(() => { szene.current?.setzeKamera(kamera); }, [kamera]);
   // Q und R drehen die Hinter-Kamera um die Figur (halten); mit gedrückter rechter Maustaste ziehen geht auch
   useEffect(() => {
-    const runter = (e: KeyboardEvent) => { if ((e.target as HTMLElement)?.closest?.("input,textarea,select")) return; if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(); if (k === "q") szene.current?.dreheKamera(-1); else if (k === "r") szene.current?.dreheKamera(1); };
+    const runter = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement)?.closest?.("input,textarea,select")) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key.toLowerCase();
+      if (k === "q") szene.current?.dreheKamera(1); else if (k === "r") szene.current?.dreheKamera(-1);
+      else if (k === "v" && !e.repeat && onKameraRef.current) { e.preventDefault(); onKameraRef.current(kameraRef.current === "hinter" ? "schraeg" : "hinter"); }
+    };
     const hoch = (e: KeyboardEvent) => { const k = e.key.toLowerCase(); if (k === "q" || k === "r") szene.current?.dreheKamera(0); };
     window.addEventListener("keydown", runter); window.addEventListener("keyup", hoch);
     return () => { window.removeEventListener("keydown", runter); window.removeEventListener("keyup", hoch); szene.current?.dreheKamera(0); };
   }, []);
   useEffect(() => { szene.current?.setzeFackel(!!props.fackel); }, [props.fackel]);
+  // Mausrad zoomt die Kamera (nicht die Seite): darum ein eigener Zuhörer, der das Blättern verhindern darf
+  useEffect(() => {
+    const el = huelle.current?.parentElement;
+    if (!el) return;
+    const rad = (e: WheelEvent) => { if (!szene.current) return; e.preventDefault(); szene.current.zoome(e.deltaY); };
+    el.addEventListener("wheel", rad, { passive: false });
+    return () => el.removeEventListener("wheel", rad);
+  }, []);
   const lagerKey = props.lager ? props.lager.join() : "";
   useEffect(() => { szene.current?.setzeLager(props.lager ?? null); }, [lagerKey]);   // eslint-disable-line react-hooks/exhaustive-deps
   const orteKey = personen.map(p => `${p.id}@${p.p}`).join("|");
@@ -139,9 +163,20 @@ export default function Welt3D(props: WeltProps & { ort: string; detail: Detail;
   return (
     <div className="flex flex-col gap-2">
       <div className="relative w-full overflow-hidden rounded-xl border border-line select-none" style={{ aspectRatio: "21 / 13", maxHeight: "72vh", background: "#1b2a1e", isolation: "isolate", touchAction: "none" }}
-        role="application" aria-label="Karte"
-        onPointerDown={e => { if ((e.target as HTMLElement).closest("button")) return; e.currentTarget.setPointerCapture(e.pointerId); maus.runter(punkt(e)); }}
-        onPointerMove={e => maus.bewegt(punkt(e))} onPointerUp={e => maus.hoch(punkt(e))} onPointerCancel={() => maus.weg()}>
+        role="application" aria-label="Karte" onContextMenu={e => e.preventDefault()}
+        onPointerDown={e => {
+          if ((e.target as HTMLElement).closest("button")) return;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          if (e.button === 2) { dreh.current = { id: e.pointerId, x: e.clientX, y: e.clientY }; return; }
+          maus.runter(punkt(e));
+        }}
+        onPointerMove={e => {
+          const d = dreh.current;
+          if (d && d.id === e.pointerId) { szene.current?.ziehe(e.clientX - d.x, e.clientY - d.y); d.x = e.clientX; d.y = e.clientY; return; }
+          maus.bewegt(punkt(e));
+        }}
+        onPointerUp={e => { if (dreh.current?.id === e.pointerId) { dreh.current = null; return; } maus.hoch(punkt(e)); }}
+        onPointerCancel={() => { dreh.current = null; maus.weg(); }}>
         <div ref={huelle} className="absolute inset-0" />
         {zustand === "bereit" && objekte.map(o => {
           const istNah = nah?.id === o.id;
@@ -163,9 +198,9 @@ export default function Welt3D(props: WeltProps & { ort: string; detail: Detail;
           <span ref={merke("#figur")} className="pointer-events-none absolute left-0 top-0 text-[13px] leading-none" style={{ color: "#fff3b0", textShadow: "0 0 4px #000, 0 0 2px #000", zIndex: 9999, opacity: schleicht ? 0.5 : 1 }}
             aria-label="Spielfigur" role="img" data-feld={`${pos[0]},${pos[1]}`}>▼</span>
         )}
-        {zustand === "bereit" && kamera === "hinter" && !karte.innen && (
+        {zustand === "bereit" && kamera === "hinter" && (
           <div className="absolute left-2 top-2 flex gap-1" style={{ zIndex: 10000 }}>
-            {([["↶", -1, "Kamera nach links drehen (Q)"], ["↷", 1, "Kamera nach rechts drehen (R)"]] as const).map(([z, r, t]) => (
+            {([["↶", 1, "Kamera nach links drehen (Q, A oder rechte Maustaste ziehen)"], ["↷", -1, "Kamera nach rechts drehen (R, D oder rechte Maustaste ziehen)"]] as const).map(([z, r, t]) => (
               <button key={r} type="button" title={t} aria-label={t} className="btn-secondary w-8 !px-0 !py-0.5 opacity-80"
                 onPointerDown={e => { e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); szene.current?.dreheKamera(r); }}
                 onPointerUp={() => szene.current?.dreheKamera(0)} onPointerCancel={() => szene.current?.dreheKamera(0)}>{z}</button>

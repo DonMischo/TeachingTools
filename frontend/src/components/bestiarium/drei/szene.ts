@@ -22,13 +22,20 @@ import { entsorge } from "@/components/gebaeude/szene";
 import { begehbar, zufallAus, type Punkt, type RegionKarte } from "@/lib/bestiarium/welt";
 import { BIOTOP, rausch, type BiotopArt } from "@/lib/bestiarium/umland";
 import { maleBoden3D } from "../umlandBild";
+import { PLATZ, WAND, WEG, ZELLE, freieStrecke, schiebeHeraus, type FreiEbene } from "@/lib/gebaeude/frei";
+import type { WaldArt } from "@/components/gebaeude/frei/pilzwald";
+import type { Landschaft } from "@/components/gebaeude/frei/welt";
+import { baueMaler, type Bildton, type Guete, type Maler } from "@/components/gebaeude/frei/malfilter";
+import { DURCHSICHT, durchsicht, durchsichtFuer } from "@/components/gebaeude/frei/durchsicht";
+import { FASSUNGEN } from "@/components/gebaeude/frei/modelle";
+import { DREHEN, SICHTFELD, neueSchulter, schwenkeHinter, stelleDraufsicht, stelleSchulter, zieheSchulter, zoomeSchulter } from "@/components/gebaeude/frei/schulter";
 
 export const MODELL_URL = "/modelle/bestiarium/bestiarium.glb";
 import type { Lage } from "../lauf";
 import { webglDa, type Detail } from "./leicht";
 import { handwerkTeile } from "./handwerk3d";
 import { japanTeile } from "./japan3d";
-import { kulturDach, kulturHaus, kulturName, kulturTeile, type KulturBau } from "./kultur3d";
+import { FARBE, kulturDach, kulturHaus, kulturName, kulturTeile, type KulturBau } from "./kultur3d";
 
 export { webglDa };
 export type { Detail, Lage };
@@ -36,14 +43,126 @@ export type { Detail, Lage };
 type Teile = Map<string, THREE.BufferGeometry>;
 let teile: Promise<Teile> | null = null;
 
+/** Spielart des Pilzwalds je Wald: Riesenpilze nur im Mythischen Wald; Himmel, Wasser und Brücken hat das Bestiarium selbst */
+const WALD_ART: Record<string, WaldArt> = {
+  forest: { pilze: false, steine: false, himmel: false, wasser: false, bahnen: false, glueh: 160, baeume: 0.42 },
+  dark_forest: { pilze: false, steine: false, himmel: false, wasser: false, bahnen: false, glueh: 80, baeume: 0.5, hell: 0.62 },
+  mythic_forest: { pilze: true, steine: false, himmel: false, wasser: false, bahnen: false, glueh: 320, baeume: 0.36, hell: 0.72 },
+};
+/** Die Karte des Bestiariums als Ebene des TaskCrawlers: Wald (T, D) wird Wand, Pfade Weg, Wasser Bachfeld. Breiter als hoch (tiefen() rechnet quadratisch) */
+function waldEbene(k: RegionKarte): FreiEbene {
+  const b = Math.max(k.breite, k.hoehe), h = k.hoehe;
+  const art = new Uint8Array(b * h).fill(WAND), wasser = new Uint8Array(b * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < k.breite; x++) {
+    const c = k.raster[y]?.[x] ?? "T";
+    if ("TD".includes(c)) continue;
+    art[y * b + x] = ":,b".includes(c) ? WEG : PLATZ;
+    if (c === "~") wasser[y * b + x] = 1;
+  }
+  const start = (k.start ?? [0, 0]) as [number, number];
+  return { b, h, art, wasser, start, ziel: start, raeume: [] } as unknown as FreiEbene;
+}
+/** Durchsicht des TaskCrawlers in Metern (durchsicht.ts); hier umgerechnet in Felder und nach der Szene wieder zurückgestellt */
+const DS_RADIUS = DURCHSICHT.uDsRadius.value, DS_HOEHE = DURCHSICHT.uDsHoehe.value;
+function durchsichtZurueck() {
+  DURCHSICHT.uDsAn.value = 0;
+  DURCHSICHT.uDsRadius.value = DS_RADIUS;
+  DURCHSICHT.uDsHoehe.value = DS_HOEHE;
+}
+const saatVon = (s: string) => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h % 9973; };
+/** Lichtbahnen je Wald: Farbe und Stärke (der Mythische Wald hat seine Mondstrahlen) */
+const WALD_BAHN: Record<string, [number, number]> = { forest: [0xffe2a0, 0.1], dark_forest: [0xb4e4cc, 0.07], village: [0xffe8b4, 0.07], waters: [0xfff0c0, 0.06], castle: [0xffe2a0, 0.06] };
+/** Baukasten der Weltenwerkstatt (Pilzwald aus dem TaskCrawler): uralte Bäume, Riesenpilze, Farne; Namen mit Vorsatz »pw« */
+const PILZ_URL = "/modelle/welten/pilzwald.glb";
+let pilzDa = false;
+/** Baukasten der Wälder des TaskCrawlers (scripts/welten/baue.py): Laubbäume, Tannen, Büsche, Felsen, Stümpfe; Namen mit Vorsatz »tc«, Farbe je Teil */
+const TC_URL = "/modelle/welten/welten.glb";
+let tcDa = false;
+/** dazu Birken, Trauerweiden, tote Bäume und Schilf im selben Stil (scripts/welten/baue_bestiarium.py) */
+const NATUR_URL = "/modelle/welten/bestiarium_natur.glb";
+const NATUR = { birke: 2, weide: 2, totbaum: 2, schilf: 2 } as const;
+const TC_ARTEN = { ...FASSUNGEN, ...NATUR };
+let naturDa = false;
+/** Häuser im Stil des TaskCrawlers, Maße wie dort (Weltenwerkstatt blender/dorf.py → dorf.glb): Fachwerkhäuser der Stadt, Dorfhäuser, Markisen; Vorsatz »df« */
+const DORF_URL = "/modelle/welten/dorf.glb";
+/** Tiefe der Dorfhäuser in Metern (dorf.py, T_DORF): Ihre Vorderseite steht an der Vorderkante des Hausblocks */
+const DORF_TIEFE = 4.6;
+let dorfDa = false;
+/** Bauformen der Kulturdörfer im selben Stil (Weltenwerkstatt blender/kulturdorf.py → kulturdorf.glb): Rundhaus, Tipi, Hofhaus, Minka …; Vorsatz »kd« */
+const KULTUR_URL = "/modelle/welten/kulturdorf.glb";
+let kulturDa = false;
+
 export function ladeTeile(): Promise<Teile> {
   if (teile) return teile;
   const draco = new DRACOLoader();
   draco.setDecoderPath("/draco/");
   const lader = new GLTFLoader();
   lader.setDRACOLoader(draco);
-  teile = lader.loadAsync(MODELL_URL).then(gltf => {
+  teile = lader.loadAsync(MODELL_URL).then(async gltf => {
     const m: Teile = new Map();
+    // Ohne den Pilzwald-Baukasten bleibt der Wald, wie er war
+    try {
+      const pw = await lader.loadAsync(PILZ_URL);
+      pw.scene.updateMatrixWorld(true);
+      pw.scene.traverse(o => {
+        const mesh = o as THREE.Mesh;
+        if (!mesh.isMesh || /^(portalbecken|steinbruecke|kristallsockel|menhir|saeule)/.test(o.name)) return;
+        const g = mesh.geometry.clone();
+        g.applyMatrix4(mesh.matrixWorld);
+        m.set(`pw${o.name}`, g);
+      });
+      pilzDa = m.has("pwuraltbaum1_stamm");
+    } catch { pilzDa = false; }
+    try {
+      const tc = await lader.loadAsync(TC_URL);
+      tc.scene.updateMatrixWorld(true);
+      tc.scene.traverse(o => {
+        const mesh = o as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        const g = mesh.geometry.clone();
+        g.applyMatrix4(mesh.matrixWorld);
+        g.computeVertexNormals();
+        m.set(`tc${o.name}`, g);
+      });
+      tcDa = m.has("tclaubbaum1_stamm");
+      const na = await lader.loadAsync(NATUR_URL);
+      na.scene.updateMatrixWorld(true);
+      na.scene.traverse(o => {
+        const mesh = o as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        const g = mesh.geometry.clone();
+        g.applyMatrix4(mesh.matrixWorld);
+        g.computeVertexNormals();
+        m.set(`tc${o.name}`, g);
+      });
+      naturDa = m.has("tcbirke1_stamm");
+    } catch { naturDa = false; }
+    try {
+      const df = await lader.loadAsync(DORF_URL);
+      df.scene.updateMatrixWorld(true);
+      df.scene.traverse(o => {
+        const mesh = o as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        const g = mesh.geometry.clone();
+        g.applyMatrix4(mesh.matrixWorld);
+        if (!g.attributes.normal) g.computeVertexNormals();
+        m.set(`df${o.name}`, g);
+      });
+      dorfDa = m.has("dffw320_wand");
+    } catch { dorfDa = false; }
+    try {
+      const kd = await lader.loadAsync(KULTUR_URL);
+      kd.scene.updateMatrixWorld(true);
+      kd.scene.traverse(o => {
+        const mesh = o as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        const g = mesh.geometry.clone();
+        g.applyMatrix4(mesh.matrixWorld);
+        if (!g.attributes.normal) g.computeVertexNormals();
+        m.set(`kd${o.name}`, g);
+      });
+      kulturDa = m.has("kdrundhaus1_putz");
+    } catch { kulturDa = false; }
     gltf.scene.updateMatrixWorld(true);
     gltf.scene.traverse(o => {
       const mesh = o as THREE.Mesh;
@@ -80,12 +199,24 @@ const ARTEN: Record<string, [Record<string, number>, Record<string, number>]> = 
 };
 const DUNKEL_AB: Record<string, number> = { forest: 30, dark_forest: 0, graveyard: 0, moor: 26 };
 
-interface Stimmung { himmel: number; boden: number; hemi: number; sonne: number; staerke: number; nebel?: [number, number, number]; grund: number }
+interface Stimmung {
+  himmel: number; boden: number; hemi: number; sonne: number; staerke: number; nebel?: [number, number, number]; grund: number;
+  /** Bildton im Malfilter des TaskCrawlers (Vorgabe: kühle Schatten, warmes Licht wie im Pilzwald) */
+  bild?: Bildton;
+  /** Belichtung im Malfilter (Vorgabe BELICHTUNG) */
+  bel?: number;
+}
+/** Bildton wie im Pilzwald des TaskCrawlers */
+const BILD_WALD: Bildton = { schatten: [0.9, 0.98, 1.1], licht: [1.08, 1.03, 0.9], leuchten: 0.75, schwelle: 1.1 };
+/** Belichtung im Malfilter: wie bisher die Filmkurve von three.js mit 1,08 (die Näherung im Malfilter entspricht ihr) */
+const BELICHTUNG = 1.08;
 const STIMMUNG: Record<string, Stimmung> = {
   tag: { himmel: 0xd6e9ff, boden: 0xcfae7c, hemi: 1.2, sonne: 0xffe6b8, staerke: 2.9, grund: 0x4f8f45 },
   // Mythischer Wald: blaue Dämmerung wie ein Nachtelfenwald: kühles Mondlicht, violetter Dunst, kein Sonnenschein
   mythic_forest: { himmel: 0x4a4fb0, boden: 0x182238, hemi: 0.85, sonne: 0xa8bcff, staerke: 1.15, nebel: [0x20266a, 7, 28], grund: 0x0c1130 },
   moor: { himmel: 0xc4d4c8, boden: 0x5a6a48, hemi: 1.0, sonne: 0xe8e4c0, staerke: 1.6, nebel: [0x7c9080, 16, 40], grund: 0x35483a },
+  // Wald wie der Pilzwald im TaskCrawler: blaugrüne Luft, warmes Licht
+  forest: { himmel: 0xa8d8d0, boden: 0xb09a68, hemi: 1.15, sonne: 0xffdc96, staerke: 3.0, nebel: [0x8cbcc0, 24, 62], grund: 0x4a6a30 },
   mountains: { himmel: 0xdcecff, boden: 0xb4aca4, hemi: 1.3, sonne: 0xfff2dc, staerke: 2.8, grund: 0x6c8c60 },
   caves: { himmel: 0x8a7a9a, boden: 0x3a2c30, hemi: 0.85, sonne: 0xffc890, staerke: 1.3, nebel: [0x1a1420, 14, 38], grund: 0x120e16 },
   dark_forest: { himmel: 0xa8c0b0, boden: 0x34503c, hemi: 0.85, sonne: 0xd4e4cc, staerke: 1.2, nebel: [0x55756a, 13, 36], grund: 0x21382c },
@@ -109,7 +240,50 @@ const GEBIRGSDING: Record<string, [number, number]> = {
 };
 const WANDFARBE: Record<string, number> = { putz: 0xf1e5c9, holz: 0x9c6c46, stein: 0xbab5a9 };
 
-interface Platz { modell: string; x: number; z: number; y?: number; s?: number; sy?: number; r?: number; farbe?: number; /** eigene Farbe für Fahnen und Tücher */ tuch?: number }
+/**
+ * Ein Gebäude eines Kulturdorfs aus kulturdorf.glb (Meter, Tür nach Süden): Modell nach Form und Größe des Blocks, Wand, Dach und Stoff
+ * in den Farben der Karte. Der Block (b × t Felder) ist ganz belegt, das Haus steht in seiner Mitte. Ohne Baukasten: null.
+ */
+function kulturdorfBau(o: KulturBau & { bogen?: boolean }, x: number, y: number): Platz[] | null {
+  if (!kulturDa) return null;
+  const b = o.b ?? 4, t = o.t ?? 3, mx = x + b / 2, mz = y + t / 2, s = 1 / ZELLE;
+  const fb = (n: string | undefined, vorgabe: string) => FARBE[n ?? vorgabe] ?? FARBE[vorgabe];
+  const dach = kulturDach(o);
+  switch (o.typ) {
+    case "rundhaus": return [{ modell: b <= 3 ? "kdrundhaus1" : "kdrundhaus2", x: mx, z: mz, s, farbe: dach, tuch: o.muster === "band" ? 0x2a2420 : FARBE.tuch, farben: { putz: fb(o.wand, "lehm") } }];
+    case "speicher": return [{ modell: "kdspeicher1", x: mx, z: mz, s, farbe: dach, farben: { putz: fb(o.wand, "lehm") } }];
+    case "stelzenhaus": return [{ modell: o.lang ? "kdstelzenhaus3" : b >= 5 ? "kdstelzenhaus2" : "kdstelzenhaus1", x: mx, z: mz, s, farbe: dach }];
+    case "flachhaus": {
+      const st = o.stock ?? 1, tief = t >= 4 && st >= 2;
+      const name = st < 2 ? (o.bogen ? "flach113" : "flach103") : tief ? (o.bogen ? "flach214" : "flach204") : "flach203";
+      const teppich = [FARBE.rot, FARBE.blau, FARBE.gruen, FARBE.gold][(x + y) % 4];
+      const out: Platz[] = [{ modell: `kd${name}`, x: mx, z: mz, s, tuch: o.markise ? fb(o.markise, "rot") : teppich, farben: { putz: fb(o.wand, "sand") } }];
+      // Stoffdach vor der Tür: Ursprung an der Hauswand (Haus 2,9 bzw. 4,2 m tief)
+      if (o.markise) out.push({ modell: "kdflachmarkise1", x: mx, z: mz + (tief ? 4.2 : 2.9) / 2 / ZELLE, s, tuch: fb(o.markise, "rot") });
+      return out;
+    }
+    case "moschee": return [{ modell: "kdmoschee1", x: mx, z: mz, s, farbe: fb(o.kuppel, "blau"), farben: { putz: fb(o.wand, "kalk") } }];
+    case "tempelturm": return [{ modell: b >= 5 ? "kdtempel1" : "kdtempel2", x: mx, z: mz, s: Math.min(1, b / 4) / ZELLE, tuch: FARBE.orange, farben: { putz: fb(o.wand, "sand") } }];
+    case "jurte": return [{ modell: b <= 3 ? "kdjurte1" : "kdjurte2", x: mx, z: mz, s, tuch: fb(o.tuch, "tuch") }];
+    case "blockhaus": return [{ modell: b >= 5 ? "kdblockhaus2" : "kdblockhaus1", x: mx, z: mz, s, farbe: dach }];
+    case "tipi": return [{ modell: b >= 4 ? "kdtipi2" : "kdtipi1", x: mx, z: mz, s, tuch: fb(o.muster, "tuch") }];
+    case "langhaus": return [{ modell: b >= 8 ? "kdlanghaus2" : "kdlanghaus1", x: mx, z: mz, s, farbe: dach }];
+    case "hofhaus": return [{ modell: t >= 4 ? "kdhofhaus1" : "kdhofhaus2", x: mx, z: mz, s, farbe: dach }];
+    case "minka": return [{ modell: t >= 4 ? "kdminka1" : "kdminka2", x: mx, z: mz, s, farbe: DACH[o.dach ?? "schiefer"] ?? DACH.schiefer }];
+    case "schrein": return [{ modell: b >= 5 ? "kdschrein1" : "kdschrein2", x: mx, z: mz, s, farbe: DACH.schiefer }];
+    case "teehaus": return [{ modell: "kdteehaus1", x: mx, z: mz, s, farbe: DACH.stroh }];
+    case "pagode": return [{ modell: "kdpagode1", x: mx, z: mz, s: Math.min(1, (b * ZELLE) / 5.2) / ZELLE, farbe: o.dach ? dach : DACH.schiefer }];
+  }
+  return null;
+}
+
+interface Platz {
+  modell: string; x: number; z: number; y?: number; s?: number; sy?: number; r?: number; farbe?: number; /** eigene Farbe für Fahnen und Tücher */ tuch?: number;
+  /** Farbe je Teil (Modelle aus dem TaskCrawler: Stamm, Krone, Schnee, Stein) */
+  farben?: Record<string, number>;
+  /** Breite je Teil (Anteil): schlankere Stämme bei gleicher Krone, wie im TaskCrawler */
+  schmal?: Record<string, number>;
+}
 interface Innen { vorlage: string; boden: string; wand: string; raum: [number, number, number, number]; wand_deko: [string, number][]; boden_deko: [string, number, number][] }
 type Bau = { art: string; x: number; y: number; typ?: string; b?: number; t?: number; stock?: number; dach?: string; giebel?: boolean; laden?: string[] };
 
@@ -117,6 +291,7 @@ type Bau = { art: string; x: number; y: number; typ?: string; b?: number; t?: nu
 export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
   const out: Platz[] = [];
   const rnd = zufallAus(ort + ":3d");
+  const aus = <T>(l: T[]): T => l[Math.floor(rnd() * l.length)];
   const R = k.raster;
   const z = (x: number, y: number, aussen = "T") => R[y]?.[x] ?? aussen;
   const region = k.region ?? ort;
@@ -133,13 +308,54 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
     return namen[namen.length - 1];
   };
   const nahWasser = (x: number, y: number) => { for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if ("~l".includes(z(x + dx, y + dy, "."))) return true; return false; };
+  // Im Wald (Region »forest«) stehen die Bäume im Maßstab des Pilzwalds aus dem TaskCrawler: uralte Riesen bilden das Dach, die übrigen Bäume wachsen mit
+  const wald = false;   // (alte Bauweise mit einzelnen Pilzwald-Modellen; ersetzt durch waldLandschaft)
+  const waldBau = pilzDa && region in WALD_ART;
+  // Bäume im Verhältnis zur Figur wie im TaskCrawler: deutlich höher als die Figur, die Stämme gestreckt
+  const MASS = waldBau ? 1.4 : 1.5, HOCH = 1.25;
+  // Bäume, Büsche und Stümpfe aus dem Baukasten des TaskCrawlers (welten.glb) in den Farben des Gebiets: so hoch wie dort (Laubbäume 7–11 m,
+  // die Kronen über der Kamera), die Stämme schlank. Maße in Metern, ein Feld ist 1,4 m.
+  const tc = tcDa && !k.innen;
+  const STAMM = [0x6b4a32, 0x7a5638, 0x5a4034, 0x80624a, 0x6a5148];
+  const ton = (f: number, von = 0.85, breit = 0.3) => new THREE.Color(f).multiplyScalar(von + rnd() * breit).getHex();
+  const tcSetze = (art: keyof typeof TC_ARTEN, x: number, zz: number, h: number, w: number, farben: Record<string, number>, schmal?: Record<string, number>) =>
+    out.push({ modell: `tc${art}${1 + Math.floor(rnd() * TC_ARTEN[art])}`, x, z: zz, s: w / ZELLE, sy: h / w, r: rnd() * 6.28, farben, schmal });
+  const tcBaum = (art: string, x: number, zz: number, gross: number) => {
+    const krone = ton(KRONE[art] ?? KRONE.eiche, 0.9, 0.2);
+    if (art === "tanne" || art === "dunkeltanne") {
+      // am Weg junge Tannen (die Äste der großen reichen bis auf Kopfhöhe), dahinter hohe
+      const h = gross === 0 ? 2.8 + rnd() * 1.8 : 6 + rnd() * 4;
+      tcSetze("tanne", x, zz, h, h * 0.58 * (0.9 + rnd() * 0.2), { stamm: ton(aus(STAMM)), krone, schnee: region === "mountains" ? 0xf4f8fc : ton(krone, 1.05, 0.1) });
+      return;
+    }
+    if (naturDa && art === "tot") {
+      const h = 4.5 + rnd() * 3 + gross * 0.6;
+      tcSetze("totbaum", x, zz, h, h * 0.75, { stamm: ton(aus([0x6a6058, 0x5c5048, 0x7a6e62]), 0.8, 0.3) });
+      return;
+    }
+    if (naturDa && art === "birke") {
+      const h = 7 + rnd() * 3.5 + gross * 0.6;
+      tcSetze("birke", x, zz, h, h * 0.5 * (0.9 + rnd() * 0.2), { stamm: ton(0xe4ded2, 0.95, 0.1), krone });
+      return;
+    }
+    if (naturDa && art === "weide") {
+      const h = 6 + rnd() * 2.5;
+      tcSetze("weide", x, zz, h, h * (1.05 + rnd() * 0.2), { stamm: ton(aus(STAMM)), krone });
+      return;
+    }
+    const h = (art === "weide" ? 6 : 7) + rnd() * 4 + gross * 0.6;
+    const birke = art === "birke";
+    tcSetze("laubbaum", x, zz, h, h * (birke ? 0.6 : art === "weide" ? 0.95 : 0.85) * (0.9 + rnd() * 0.2),
+      { stamm: birke ? ton(0xd8d2c4, 0.95, 0.1) : ton(aus(STAMM)), krone }, { stamm: birke ? 0.4 : 0.5 });
+  };
   const baum = (art: string, x: number, zz: number, gross: number) => {
-    const s = 0.9 + rnd() * 0.3, r = rnd() * 6.28;
-    if (art === "tot") { out.push({ modell: gross > 1 ? "tot2" : "tot1", x, z: zz, s, r }); return; }
-    if (art === "tanne" || art === "dunkeltanne") { out.push({ modell: `tanne${Math.min(3, gross + 1)}`, x, z: zz, s, r, farbe: KRONE[art] }); return; }
-    if (art === "weide") { out.push({ modell: "weide1", x, z: zz, s: s * (0.8 + gross * 0.15), r, farbe: KRONE.weide }); return; }
-    if (art === "birke") { out.push({ modell: `schlank${Math.min(2, gross + 1)}`, x, z: zz, s, r, farbe: KRONE.birke }); return; }
-    out.push({ modell: `rund${Math.min(3, gross + 1)}`, x, z: zz, s, r, farbe: KRONE[art] ?? KRONE.eiche });
+    if (tc && (art !== "tot" || naturDa)) { tcBaum(art, x, zz, gross); return; }
+    const s = (0.9 + rnd() * 0.3) * MASS, r = rnd() * 6.28;
+    if (art === "tot") { out.push({ modell: gross > 1 ? "tot2" : "tot1", x, z: zz, s, sy: HOCH, r }); return; }
+    if (art === "tanne" || art === "dunkeltanne") { out.push({ modell: `tanne${Math.min(3, gross + 1)}`, x, z: zz, s, sy: HOCH, r, farbe: KRONE[art] }); return; }
+    if (art === "weide") { out.push({ modell: "weide1", x, z: zz, s: s * (0.8 + gross * 0.15), sy: HOCH, r, farbe: KRONE.weide }); return; }
+    if (art === "birke") { out.push({ modell: `schlank${Math.min(2, gross + 1)}`, x, z: zz, s, sy: HOCH, r, farbe: KRONE.birke }); return; }
+    out.push({ modell: `rund${Math.min(3, gross + 1)}`, x, z: zz, s, sy: HOCH, r, farbe: KRONE[art] ?? KRONE.eiche });
   };
   const istWand = (x: number, y: number) => z(x, y, ".") === "#";
   for (let y = 0; y < k.hoehe; y++) for (let x = 0; x < k.breite; x++) {
@@ -149,6 +365,20 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
       let rundum = 0;
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if ("TD".includes(z(x + dx, y + dy))) rundum++;
       if (detail === 0 && rundum >= 9 && (x + y) % 2) continue;   // sparsam: im dichten Wald jeden zweiten Baum weglassen
+      // Wälder wie der Pilzwald des TaskCrawlers: Tief im Wald stehen dessen uralte Bäume (waldLandschaft), am Rand die Bäume und Büsche des Gebiets
+      if (waldBau) {
+        if (rundum >= 9) continue;
+        if (rnd() < 0.15) continue;
+        const a0 = baumart(x, y), w0 = rnd();
+        const schlank = ["tanne", "dunkeltanne", "birke", "tot"].includes(a0);
+        if (!schlank && w0 > 0.55) continue;   // dort wächst nur das Unterholz des Pilzwalds (Farne, Moossteine)
+        if (w0 < 0.28) {
+          out.push({ modell: rnd() < 0.5 ? "busch1" : "busch2", x: cx + (rnd() - 0.5) * 0.4, z: cz + (rnd() - 0.5) * 0.3, s: 1.3 + rnd() * 0.6, r: rnd() * 6.28, farbe: ab !== undefined && x >= ab ? KRONE.buschdunkel : KRONE.busch });
+          continue;
+        }
+        baum(a0, cx + (rnd() - 0.5) * 0.4, cz + (rnd() - 0.5) * 0.3, schlank && rundum >= 6 ? 1 : 0);
+        continue;
+      }
       let art = baumart(x, y);
       if (art === "weide" && !nahWasser(x, y)) art = "linde";
       const jx = (rnd() - 0.5) * 0.45, jz = (rnd() - 0.5) * 0.35;
@@ -161,6 +391,7 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
     } else if (c === "g") {
       const w = rnd();
       if (w < 0.09) out.push({ modell: rnd() < 0.5 ? "busch1" : "busch2", x: cx, z: cz, s: 0.9 + rnd() * 0.5, r: rnd() * 6.28, farbe: KRONE.busch });
+      else if (wald && w < 0.2) out.push({ modell: aus(region === "mythic_forest" ? ["pwfarn1", "pwfarn2", "pwpilzchen1", "pwpilzchen2", "pwpilzchen3", "pwmoosstein1", "pwfarnschnecke1"] : ["pwfarn1", "pwfarn2", "pwmoosstein1", "pwfarnschnecke1"]), x: cx + (rnd() - 0.5) * 0.6, z: cz + (rnd() - 0.5) * 0.6, s: 0.5 + rnd() * 0.3, r: rnd() * 6.28 });
       else if (w < 0.13 && detail === 1) baum(baumart(x, y), cx, cz, 0);
     } else if (c === "#" && !k.innen) {
       const l = istWand(x - 1, y), r = istWand(x + 1, y), o = istWand(x, y - 1), u = istWand(x, y + 1);
@@ -241,13 +472,16 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
         if (o.typ === "burg" || o.typ === "wehrturm") out.push({ modell: o.typ, x: mx, z: y + (o.t ?? 2) / 2, farbe: o.typ === "burg" ? DACH.schiefer : DACH.blau, tuch: 0xc0392b });
         else if (o.typ === "fachwerk") {
           const name = `fw${Math.max(3, Math.min(5, b))}${Math.max(2, Math.min(4, o.stock ?? 3))}${o.giebel ? 1 : 0}`;
-          out.push({ modell: name, x: mx, z: vorn - 1.0, farbe: DACH[o.dach ?? "rot"] });
-          if (o.laden) out.push({ modell: `markise${Math.max(3, Math.min(5, b))}`, x: mx, z: vorn - 1.0, farbe: new THREE.Color(o.laden[0]).getHex() });
+          // im Maß des TaskCrawlers (dorf.glb, Meter) oder aus dem alten Bausatz (Felder)
+          const df = dorfDa && !k.innen;
+          out.push({ modell: df ? `df${name}` : name, x: mx, z: vorn - 1.0, s: df ? 1 / ZELLE : undefined, farbe: DACH[o.dach ?? "rot"] });
+          if (o.laden) out.push({ modell: `${df ? "df" : ""}markise${Math.max(3, Math.min(5, b))}`, x: mx, z: vorn - 1.0, s: df ? 1 / ZELLE : undefined, farbe: new THREE.Color(o.laden[0]).getHex() });
         } else if (o.typ && ["schmiede", "handwerker", "gerberei", "muehle", "baeckerei"].includes(o.typ)) {
           // Mitte des Grundrisses; Mühle und Bäckerei haben ihr Dach in der Farbe aus der Karte
           const farbe = o.typ === "muehle" ? DACH.rot : o.typ === "schmiede" ? DACH.schiefer : o.typ === "handwerker" ? DACH.gruen : o.typ === "gerberei" ? DACH.orange : DACH.orange;
           out.push({ modell: `hw_${o.typ}`, x: mx, z: vorn - 1.0, farbe });
-        } else if (o.typ === "minka") out.push({ modell: b <= 4 ? "jp_minka4" : "jp_minka", x: mx, z: y + (b <= 4 ? 1.4 : 1.65), farbe: DACH[o.dach ?? "schiefer"] });
+        } else if (!k.innen && kulturdorfBau(o as KulturBau, x, y)) out.push(...kulturdorfBau(o as KulturBau, x, y)!);
+        else if (o.typ === "minka") out.push({ modell: b <= 4 ? "jp_minka4" : "jp_minka", x: mx, z: y + (b <= 4 ? 1.4 : 1.65), farbe: DACH[o.dach ?? "schiefer"] });
         else if (o.typ === "schrein") out.push({ modell: b <= 4 ? "jp_schrein4" : "jp_schrein", x: mx, z: y + (b <= 4 ? 1.3 : 1.7), farbe: DACH.schiefer });
         else if (o.typ === "teehaus") out.push({ modell: "jp_teehaus", x: mx, z: y + 1.5, farbe: DACH.stroh });
         else if (o.typ === "pagode") out.push({ modell: "jp_pagode", x: mx, z: y + 1.5, farbe: o.dach ? kulturDach(o as KulturBau) : DACH.schiefer });
@@ -258,7 +492,14 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
         else out.push({ modell: o.typ === "rathaus" ? "rathaus" : "gildenhaus", x: mx, z: vorn - 1.0, farbe: DACH[o.dach ?? "blau"] });
         break;
       }
-      case "haus": out.push({ modell: `fw5${haus % 3 === 2 ? 3 : 2}${haus % 2}`, x: x + 2.5, z: y + 2.9, farbe: [DACH.braun, DACH.rot, DACH.stroh, DACH.orange][haus % 4] }); haus++; break;
+      case "haus": {
+        // Dorfhaus aus dorf.glb: die Vorderseite an der Vorderkante des Blocks (4 Felder tief); das dritte trägt Stroh
+        const farbe = [DACH.braun, DACH.rot, DACH.stroh, DACH.orange][haus % 4];
+        if (dorfDa && !k.innen) out.push({ modell: `dfdorfhaus${(haus % 4) + 1}`, x: x + 2.5, z: y + 3.9 - DORF_TIEFE / 2 / ZELLE, s: 1 / ZELLE, farbe });
+        else out.push({ modell: `fw5${haus % 3 === 2 ? 3 : 2}${haus % 2}`, x: x + 2.5, z: y + 2.9, farbe });
+        haus++;
+        break;
+      }
       case "hof": out.push({ modell: "scheune", x: x + 2.5, z: y + 2.2, farbe: DACH.braun }); break;
       case "bibliothek": out.push({ modell: "steinhaus", x: x + 2, z: y + 1.4, farbe: DACH.blau }); break;
       case "muehle": out.push({ modell: "muehle", x: x + 1.5, z: y + 2.5, farbe: DACH.orange }); break;
@@ -286,12 +527,13 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
         break;
       case "fahne": out.push({ modell: "fahne", x: x + 0.5, z: y + 0.5, tuch: [0xc0392b, 0x2f6fb5, 0xe0a82e][(x + y) % 3] }); break;
       case "karren": out.push({ modell: "karren", x: x + 1, z: y + 0.5 }); break;
-      case "torii": out.push({ modell: "jp_torii", x: x + 1.5, z: y + 0.5 }); break;
-      case "totem": out.push({ modell: kulturName({ typ: "totem" }), x: x + 0.5, z: y + 0.5 }); break;
-      case "pailou": out.push({ modell: kulturName({ typ: "pailou" }), x: x + 2, z: y + 0.5, farbe: 0x2f7a5a }); break;
-      case "baobab": out.push({ modell: kulturName({ typ: "baobab" }), x: x + 2, z: y + 2.6 }); break;
-      case "stufenbrunnen": out.push({ modell: kulturName({ typ: "stufenbrunnen" }), x: x + 1.5, z: y + 1 }); break;
-      case "steinlaterne": out.push({ modell: "jp_laterne", x: x + 0.5, z: y + 0.5 }); break;
+      // Zubehör der Kulturdörfer: aus kulturdorf.glb (Meter), sonst wie bisher im Browser gebaut
+      case "torii": out.push(kulturDa ? { modell: "kdtorii1", x: x + 1.5, z: y + 0.5, s: 1 / ZELLE } : { modell: "jp_torii", x: x + 1.5, z: y + 0.5 }); break;
+      case "totem": out.push({ modell: kulturDa ? "kdtotem1" : kulturName({ typ: "totem" }), x: x + 0.5, z: y + 0.5, s: kulturDa ? 1 / ZELLE : undefined }); break;
+      case "pailou": out.push({ modell: kulturDa ? "kdpailou1" : kulturName({ typ: "pailou" }), x: x + 2, z: y + 0.5, s: kulturDa ? 1 / ZELLE : undefined, farbe: 0x2f7a5a }); break;
+      case "baobab": out.push(kulturDa ? { modell: "kdbaobab1", x: x + 2, z: y + 2.5, s: 1 / ZELLE, r: (x * 7 + y) % 6 } : { modell: kulturName({ typ: "baobab" }), x: x + 2, z: y + 2.6 }); break;
+      case "stufenbrunnen": out.push({ modell: kulturDa ? "kdstufenbrunnen1" : kulturName({ typ: "stufenbrunnen" }), x: x + 1.5, z: y + 1, s: kulturDa ? 0.75 / ZELLE : undefined }); break;
+      case "steinlaterne": out.push(kulturDa ? { modell: "kdsteinlaterne1", x: x + 0.5, z: y + 0.5, s: 1 / ZELLE } : { modell: "jp_laterne", x: x + 0.5, z: y + 0.5 }); break;
       default: {
         // Verstecke im Umland: uralter Baum, Wurzelhöhle, Quelle …
         const berg = GEBIRGSDING[o.art];
@@ -313,11 +555,34 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
       if (w < (detail ? 0.46 : 0.22)) baum(baumart(x, y), x + 0.5 + (aussen() - 0.5) * 0.5, y + 0.5, w < 0.18 ? 2 : 1);
     }
   }
+  // Schilf am Ufer: auf begehbaren Feldern neben Wasser, zum Wasser hin gerückt (man läuft hindurch)
+  if (tc && naturDa) {
+    const dicht = region === "moor" || region === "waters" ? 0.45 : 0.2;
+    for (let y = 0; y < k.hoehe; y++) for (let x = 0; x < k.breite; x++) {
+      if (!".,g".includes(R[y][x])) continue;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        if (z(x + dx, y + dy, ".") !== "~" || rnd() > dicht) continue;
+        const h = 1.1 + rnd() * 0.7;
+        tcSetze("schilf", x + 0.5 + dx * 0.42 + (rnd() - 0.5) * 0.5, y + 0.5 + dy * 0.42 + (rnd() - 0.5) * 0.5, h, h * 0.9,
+          { krone: ton(aus([0x7d8a3c, 0x8f9a48, 0x6f7f36, 0xa39a52]), 0.85, 0.3), stamm: ton(0x6a4a2e, 0.85, 0.3) });
+      }
+    }
+  }
+  // Büsche und Stümpfe ebenfalls aus dem Baukasten des TaskCrawlers (Büsche 1,1–1,8 m breit)
+  if (tc) for (const p of out) {
+    if (p.modell === "busch1" || p.modell === "busch2") {
+      const breit = 1.1 + rnd() * 0.7, hoch = 0.7 + rnd() * 0.5;
+      Object.assign(p, { modell: `tcbusch${1 + Math.floor(rnd() * FASSUNGEN.busch)}`, s: breit / ZELLE, sy: hoch / breit, farben: { krone: ton(p.farbe ?? KRONE.busch, 0.85, 0.3) } });
+    } else if (p.modell === "stumpf") {
+      const h = 0.5 + rnd() * 0.4;
+      Object.assign(p, { modell: "tcstumpf1", s: (h * 1.3) / ZELLE, sy: 1 / 1.3, farben: { stamm: ton(aus(STAMM), 0.75, 0.3) } });
+    }
+  }
   return out;
 }
 
 /** Eine Person als 3D-Figur: Lexi (eigenes Modell) oder eine der animierten Figuren aus dem TaskCrawler */
-/** Kamera: fest schräg von oben (Bilderbuch) oder hinter der Figur (Dritte Person; drinnen bleibt es schräg, damit die Kamera nie in Wänden steht) */
+/** Kamera: fest schräg von oben (Bilderbuch) oder hinter der Figur wie im TaskCrawler (Dritte Person; drinnen mit Decke und voller Vorderwand) */
 export type KameraArt = "schraeg" | "hinter";
 export interface Person3D { id: string; p: Punkt; figur: "lexi" | "truhe" | "mimik" | Avatar }
 
@@ -349,6 +614,12 @@ export interface Welt3DSzene {
   dreheKamera(richtung: number): void;
   /** Winkel der Kamera um die Figur (0: Kamera im Süden); Lauflogik dreht die Tasten damit */
   kameraWinkel(): number;
+  /** Kamera über der Schulter (wie im TaskCrawler, schulter.ts): Blickrichtung und Drehen mit A/D; null in der Draufsicht und drinnen */
+  schulter(): { blick: number; drehe(r: number): void } | null;
+  /** Zeiger gezogen (Pixel): Kamera drehen und neigen (über der Schulter) */
+  ziehe(dx: number, dy: number): void;
+  /** Mausrad: näher heran oder weiter weg */
+  zoome(deltaY: number): void;
   /** Zeichnen anhalten; die Szene bleibt im Speicher und kann mit weiter() sofort wieder laufen */
   pause(): void;
   weiter(): void;
@@ -357,7 +628,13 @@ export interface Welt3DSzene {
 }
 
 /** Ein WebGL-Kontext für alle Szenen: Shader und hochgeladene Daten bleiben beim Ortswechsel erhalten */
-export interface Buehne { canvas: HTMLCanvasElement; renderer: THREE.WebGLRenderer; detail: Detail }
+export interface Buehne {
+  canvas: HTMLCanvasElement; renderer: THREE.WebGLRenderer; detail: Detail;
+  /** Malfilter des TaskCrawlers: malt jedes Bild (Pinsel, Leinwandkorn, Bildton) in seiner eigenen Bildgröße */
+  maler: Maler;
+  /** zuletzt gemessene Größe der Fläche (CSS-Pixel) */
+  mass: [number, number];
+}
 
 const GLSL_MUSTER = /* glsl */ `
 uniform vec3 uSicht; uniform float uSichtR; uniform float uArt; uniform float uStoff;
@@ -421,6 +698,23 @@ function wasserStoff(zeit: { value: number }) {
 }
 
 /** Stoff mit gemalter Oberflächenstruktur und Durchsicht um die Spielfigur. art: 0 Bauteil, 1 Dach, 2 Laub, 3 Boden */
+/** Kamera hinter der Figur: Was näher an der Kamera steht als so viele Felder, löst sich auf (Stämme und Kronen direkt vor der Linse); 0 = aus */
+const NAH = { value: 0 };
+const NAH_GLSL = `{ float nahD = distance(vWelt, cameraPosition);
+  if (uNah > 0.0 && uArt < 2.5 && nahD < uNah) { float nb = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715)))); if (nb > smoothstep(uNah * 0.8, uNah, nahD)) discard; } }`;
+/** Dasselbe für fremde Stoffe (Pilzwald-Baukasten): Abstand im Blickraum */
+function nahWeg(m: THREE.Material) {
+  if (!(m as THREE.MeshLambertMaterial).isMeshLambertMaterial) return;
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uNah = NAH;
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uNah;")
+      .replace("void main() {", `void main() {
+  { float nahD = length(vViewPosition);
+    if (uNah > 0.0 && nahD < uNah) { float nb = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715)))); if (nb > smoothstep(uNah * 0.8, uNah, nahD)) discard; } }`);
+  };
+  m.customProgramCacheKey = () => `nahweg-${(m as THREE.MeshLambertMaterial).side}`;
+  m.needsUpdate = true;
+}
 function stoff(art: number, sicht: Sicht | null, opt: THREE.MeshLambertMaterialParameters & { stoff?: number } = {}) {
   const { stoff: fest = 1, ...rest } = opt;
   const m = new THREE.MeshLambertMaterial(rest);
@@ -429,13 +723,15 @@ function stoff(art: number, sicht: Sicht | null, opt: THREE.MeshLambertMaterialP
     sh.uniforms.uStoff = { value: fest };
     sh.uniforms.uSicht = sicht ? sicht.ort : { value: new THREE.Vector3() };
     sh.uniforms.uSichtR = sicht ? sicht.r : { value: 0 };
+    sh.uniforms.uNah = NAH;
     sh.vertexShader = sh.vertexShader
       .replace("#include <common>", "#include <common>\nvarying vec3 vWelt; varying vec3 vWeltN;")
       .replace("#include <beginnormal_vertex>", "#include <beginnormal_vertex>\n{ vec3 wn = objectNormal;\n#ifdef USE_INSTANCING\n wn = mat3(instanceMatrix) * wn;\n#endif\n vWeltN = normalize(mat3(modelMatrix) * wn); }")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\n{ vec4 wp = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n wp = instanceMatrix * wp;\n#endif\n vWelt = (modelMatrix * wp).xyz; }");
     sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", "#include <common>\n" + GLSL_MUSTER)
+      .replace("#include <common>", "#include <common>\nuniform float uNah;\n" + GLSL_MUSTER)
       .replace("#include <color_fragment>", `#include <color_fragment>
+        ${NAH_GLSL}
         { float st = uStoff;
         #ifdef USE_COLOR_ALPHA
           st = vColor.a;
@@ -457,7 +753,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   const geo = new Map(await ladeTeile());
   // Handwerkshäuser entstehen im Browser (handwerk3d.ts) und stehen wie die Teile des Bausatzes im Verzeichnis
   for (const [n, g] of handwerkTeile()) geo.set(n, g);
-  if ((k.stimmung ?? k.region ?? ort).startsWith("village_")) {   // Kulturdörfer: Pagode und Minka (japan3d.ts), übrige Bauformen je nach Karte (kultur3d.ts)
+  if ((k.stimmung ?? k.region ?? ort).startsWith("village_") && (!kulturDa || k.innen)) {   // Kulturdörfer ohne kulturdorf.glb: Pagode und Minka (japan3d.ts), übrige Bauformen je nach Karte (kultur3d.ts)
     for (const [n, g] of japanTeile()) geo.set(n, g);
     for (const [n, g] of kulturTeile(k.objekte as never)) geo.set(n, g);
   }
@@ -467,24 +763,54 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   const fein = opts.detail === 1;
   const { canvas, renderer } = buehne;
   let lageFn = opts.lage;
-  const pr = Math.min(window.devicePixelRatio || 1, fein ? 2 : 1.25);
-  renderer.setPixelRatio(pr);
+  // Gemalt wie im TaskCrawler: Die Szene geht in ein Zwischenbild, der Malfilter macht daraus das Bild (Filmkurve, Bildton, Pinsel)
+  const { maler } = buehne;
+  /** Bildpunkte je CSS-Pixel: legt der Malfilter fest */
+  let pr = 1;
+  const tagBelichtung = st.bel ?? BELICHTUNG;
+  const bildton = st.bild ?? BILD_WALD;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMapping = THREE.NoToneMapping;
+  maler.belichtung(tagBelichtung);
+  maler.bildton(bildton);
   renderer.shadowMap.enabled = fein;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const szene = new THREE.Scene();
   szene.background = new THREE.Color(st.grund);
-  if (st.nebel) szene.fog = new THREE.Fog(st.nebel[0], st.nebel[1] + 16, st.nebel[2] + 16);
+  // Dunst: Von schräg oben wie bisher (nur wo die Stimmung Nebel hat); hinter der Figur liegt überall ein Schleier in der Ferne wie im TaskCrawler,
+  // und der Himmel hat die Farbe des Dunstes
+  const nebelFarbe = st.nebel?.[0] ?? st.himmel;
+  const nebelSchraeg: [number, number] = st.nebel ? [st.nebel[1] + 16, st.nebel[2] + 16] : [999, 1000];
+  const nebelHinter: [number, number] = st.nebel ? [Math.min(6, st.nebel[1]), Math.min(36, st.nebel[2] + 8)] : [7, 40];
+  if (!innen) szene.fog = new THREE.Fog(nebelFarbe, ...nebelSchraeg);
   const kamera = new THREE.PerspectiveCamera(30, 1, 6, 80);
   const VERSATZ = innen ? new THREE.Vector3(0, 13.5, 10.2) : new THREE.Vector3(0, 17.5, 14.5);
-  // Dritte Person: nur draußen. Winkel und Drehgeschwindigkeit sind Sache der Szene, die Lauflogik liest den Winkel
-  let kameraArt: KameraArt = innen ? "schraeg" : opts.kamera ?? "schraeg";
-  let kameraYaw = 0, kameraDreh = 0;
+  // Dritte Person draußen und drinnen (drinnen mit Decke und voller Vorderwand); Winkel und Drehgeschwindigkeit sind Sache der Szene
+  let kameraArt: KameraArt = opts.kamera ?? "schraeg";
+  // Draußen dieselbe Kamera wie im TaskCrawler (schulter.ts): über der Schulter oder Draufsicht; zu Beginn Blick nach Norden
+  const sch = neueSchulter();
+  sch.blick = Math.PI;
+  let kameraDreh = 0;
+  const auge = new THREE.Vector3();
+  let augeDa = false;
+  // Kronen der Pilzwald-Bäume: von schräg oben verdecken sie den ganzen Wald, darum nur sichtbar, wenn die Kamera hinter der Figur steht (wie im TaskCrawler)
+  const pwKronen: THREE.Object3D[] = [];
+  // Drinnen: von schräg oben ein offenes Puppenhaus (niedrige Vorderwand, keine Decke), über der Schulter ein geschlossener Raum wie im TaskCrawler
+  const innenHinter: THREE.Object3D[] = [], innenSchraeg: THREE.Object3D[] = [];
+  /** Kamera über der Schulter: Wände und Decke, an denen sie heranrückt (draußen offen) */
+  let schulterWelt: Parameters<typeof stelleSchulter>[7] = { m: ZELLE, wandHoehe: 0, decke: 0, kameraRand: 0.3 };
   const waehleKamera = () => {
     const hinter = kameraArt === "hinter";
-    kamera.fov = hinter ? 52 : 30; kamera.near = hinter ? 0.4 : 6; kamera.far = hinter ? 90 : 80;
+    for (const m of pwKronen) m.visible = hinter;
+    for (const m of innenHinter) m.visible = hinter;
+    for (const m of innenSchraeg) m.visible = !hinter;
+    NAH.value = hinter ? 3.6 : 0;
+    const nf = szene.fog as THREE.Fog | null;
+    if (nf) [nf.near, nf.far] = hinter ? nebelHinter : nebelSchraeg;
+    // draußen wie im TaskCrawler (55°, Maße in Feldern zu 1,4 m); drinnen die feste Schrägsicht auf den Raum
+    const fest = innen && !hinter;
+    kamera.fov = fest ? 30 : SICHTFELD; kamera.near = fest ? 6 : 0.2 / ZELLE; kamera.far = fest ? 80 : 500 / ZELLE;
+    augeDa = false;
     kamera.updateProjectionMatrix();
   };
   waehleKamera();
@@ -509,6 +835,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   entsorgen.push(boden);
   // Karte mit Umland: Den Boden der ganzen Landschaft malt der Browser, das feine Bild des Kerns liegt mit weichem Rand darüber
   const [kx, ky, kb, kh] = k.kern ?? [0, 0, k.breite, k.hoehe];
+  let umlandFlaeche: THREE.Mesh | null = null;
   let rand: THREE.Texture | null = null, umlandWasser: HTMLCanvasElement | null = null;
   if (k.kern) {
     const gemalt = maleBoden3D(k, region, opts.saat ?? "");
@@ -517,7 +844,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     weit.colorSpace = THREE.SRGBColorSpace;
     weit.anisotropy = 4;
     const weitStoff = stoff(3, null, { map: weit });
-    const umland = new THREE.Mesh(new THREE.PlaneGeometry(k.breite, k.hoehe), weitStoff);
+    const umland = (umlandFlaeche = new THREE.Mesh(new THREE.PlaneGeometry(k.breite, k.hoehe), weitStoff));
     umland.rotation.x = -Math.PI / 2;
     umland.position.set(k.breite / 2, -0.02, k.hoehe / 2);
     umland.receiveShadow = true;
@@ -546,6 +873,30 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     um.position.set(k.breite / 2, -0.06, k.hoehe / 2);
     szene.add(um);
     entsorgen.push(um.geometry, um.material as THREE.Material);
+  }
+
+  // Wälder: gebaut wie der Pilzwald des TaskCrawlers (Boden, uralte Bäume, Unterholz, Glühwürmchen), 1 Feld = 1,4 m wie dort.
+  // Der gemalte Boden des Bestiariums tritt dahinter zurück; Wasser, Brücken, Häuser und Wesen bleiben die des Bestiariums.
+  let waldLand: Landschaft | null = null;
+  const waldArt = innen || !pilzDa ? undefined : WALD_ART[region];
+  if (waldArt) {
+    const [{ pilzwaldLandschaft, PILZWALD }, { ladeKit }] = await Promise.all([import("@/components/gebaeude/frei/pilzwald"), import("@/components/gebaeude/frei/modelle")]);
+    if (await ladeKit(PILZWALD)) waldLand = pilzwaldLandschaft(waldEbene(k), saatVon(ort), waldArt);
+    if (waldLand) {
+      waldLand.gruppe.scale.setScalar(1 / ZELLE);
+      szene.add(waldLand.gruppe);
+      flaeche.visible = false;
+      if (umlandFlaeche) umlandFlaeche.visible = false;
+      waldLand.gruppe.traverse(o => {
+        if (/_(krone|flechten)$/.test(o.name)) { pwKronen.push(o); o.visible = kameraArt === "hinter"; }
+        const m = o as THREE.Mesh;
+        if (!m.isMesh && !(o as THREE.Points).isPoints) return;
+        if (!m.geometry.userData.geteilt) entsorgen.push(m.geometry);
+        for (const s of Array.isArray(m.material) ? m.material : [m.material]) { if ((o as THREE.InstancedMesh).isInstancedMesh) nahWeg(s); entsorgen.push(s); const map = (s as THREE.MeshLambertMaterial).map; if (map && !map.userData.geteilt) entsorgen.push(map); }
+      });
+      // Draufsicht: um die Figur verschwindet alles Hohe, wie im TaskCrawler (nach nahWeg: die Durchsicht hängt sich an)
+      durchsichtFuer(waldLand.gruppe);
+    }
   }
 
   // Wasser: bewegte Lichtreflexe über der gemalten Fläche, nur wo die Maske Wasser zeigt
@@ -588,7 +939,8 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   }
 
   // Glühwürmchen und Feenlichter: schwebende Leuchtpunkte in Nacht- und Zauberregionen (nicht sparsam, nicht bei »weniger Bewegung«)
-  const FUNKEN: Record<string, [number, number]> = { mythic_forest: [0xfff0a0, 160], graveyard: [0xa8d8ff, 90], dark_forest: [0xc8ffb0, 70], moor: [0xb8ffd0, 110], caves: [0xffd890, 60] };
+  let lichtbahnen: THREE.MeshBasicMaterial | null = null;
+  const FUNKEN: Record<string, [number, number]> = { forest: [0xffe9a0, 120], mythic_forest: [0xfff0a0, 160], graveyard: [0xa8d8ff, 90], dark_forest: [0xc8ffb0, 70], moor: [0xb8ffd0, 110], caves: [0xffd890, 60] };
   if (!innen && FUNKEN[region] && fein && !opts.ruhig) {
     const [ton, anzahl] = FUNKEN[region];
     const rnd = zufallAus(ort + ":funken");
@@ -622,14 +974,56 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     entsorgen.push(g, m);
   }
 
+  // Lichtbahnen durchs Laub (wie im Pilzwald des TaskCrawler): schräge, weiche Bänder, die zur Sonne zeigen; nachts verschwinden sie
+  if (!innen && WALD_BAHN[region] && fein && !opts.ruhig) {
+    const rnd = zufallAus(ort + ":bahnen");
+    const hochV = new THREE.Vector3(0, 1, 0);
+    const zurSonne = new THREE.Quaternion().setFromUnitVectors(hochV, new THREE.Vector3(-0.45, 0.72, -0.5).normalize());
+    const c = document.createElement("canvas");
+    c.width = 64; c.height = 256;
+    const cx = c.getContext("2d")!;
+    const senk = cx.createLinearGradient(0, 256, 0, 0);
+    senk.addColorStop(0, "#000"); senk.addColorStop(0.12, "#fff"); senk.addColorStop(0.6, "#bbb"); senk.addColorStop(1, "#000");
+    cx.fillStyle = senk; cx.fillRect(0, 0, 64, 256);
+    const quer = cx.createLinearGradient(0, 0, 64, 0);
+    quer.addColorStop(0, "rgba(0,0,0,1)"); quer.addColorStop(0.5, "rgba(0,0,0,0)"); quer.addColorStop(1, "rgba(0,0,0,1)");
+    cx.fillStyle = quer; cx.fillRect(0, 0, 64, 256);
+    const verlauf = new THREE.CanvasTexture(c);
+    const bahn = new THREE.PlaneGeometry(1, 1);
+    bahn.translate(0, 0.5, 0);
+    const mat = new THREE.MeshBasicMaterial({ color: WALD_BAHN[region][0], transparent: true, opacity: WALD_BAHN[region][1], blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false, alphaMap: verlauf });
+    const stuecke: THREE.Matrix4[] = [];
+    for (let y = 0; y < k.hoehe; y++) for (let x = 0; x < k.breite; x++) {
+      if (rnd() > 0.03) continue;
+      const lang = 9 + rnd() * 5, breit = 0.6 + rnd() * 1.4;
+      for (const d2 of [0, Math.PI / 2]) {
+        const q = zurSonne.clone().multiply(new THREE.Quaternion().setFromAxisAngle(hochV, d2 + rnd()));
+        stuecke.push(new THREE.Matrix4().compose(new THREE.Vector3(x + rnd(), 0, y + rnd()), q, new THREE.Vector3(breit, lang, 1)));
+      }
+    }
+    if (stuecke.length) {
+      const im = new THREE.InstancedMesh(bahn, mat, stuecke.length);
+      stuecke.forEach((m4, i) => im.setMatrixAt(i, m4));
+      im.frustumCulled = false;
+      szene.add(im);
+      entsorgen.push(bahn, mat, verlauf);
+      lichtbahnen = mat;
+    }
+  }
+
   // Bausatz als Instanzen; je Teil-Art ein Stoff mit eigener Oberflächenstruktur
   const STOFF: Record<string, THREE.Material> = {
     wand: stoff(0, sicht, { vertexColors: true }), ding: stoff(0, sicht, { vertexColors: true }), stamm: stoff(0, sicht, { vertexColors: true }),
     dach: stoff(1, sicht, { vertexColors: true }), krone: stoff(2, sicht, { vertexColors: true }), tuch: stoff(0, sicht, { vertexColors: true, side: THREE.DoubleSide }),
     licht: new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }),
     wasser: wasserStoff(zeit),
+    // Pilzwald-Baukasten: Flechten, Lamellen und Wedel sind Flächen ohne Dicke
+    flechten: stoff(2, sicht, { vertexColors: true, side: THREE.DoubleSide }), lamellen: stoff(0, sicht, { vertexColors: true, side: THREE.DoubleSide }), wedel: stoff(2, sicht, { vertexColors: true, side: THREE.DoubleSide }),
   };
   entsorgen.push(...Object.values(STOFF));
+  // Bäume: in der Draufsicht verschwindet um die Figur alles Hohe wie im TaskCrawler (durchsicht.ts); Häuser behalten den Kreis um die Figur
+  if (!innen) for (const t of ["krone", "stamm", "flechten", "wedel", "lamellen"]) durchsicht(STOFF[t]);
+  // Häuser werden nicht angeschnitten (sie sind innen hohl): Sie verdeckt der Sichtkreis um die Figur
   const hindernisse: THREE.Object3D[] = [];
   const alle = plaetze(ort, k, opts.detail);
   // Je Modell und Kartenstück (16 × 16 Felder) eine Gruppe von Instanzen: Was außerhalb des Bildes liegt, wird nicht gezeichnet
@@ -650,26 +1044,28 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     for (const [teil, g] of teileVon.get(modell) ?? []) {
       {
       const mesh = new THREE.InstancedMesh(g, STOFF[teil] ?? STOFF.wand, liste.length);
-      const gefaerbt = teil === "dach" || teil === "krone" || teil === "tuch";
+      const gefaerbt = teil === "dach" || teil === "krone" || teil === "tuch" || liste.some(p => p.farben?.[teil] !== undefined);
       // Nachbarhäuser, deren Dächer und Wände sich überlappen (Traufe, Giebel), liegen sonst genau in einer Ebene und flackern (Z-Fighting):
       // Jedes Gebäude sitzt deshalb um einen winzigen, festen Betrag höher oder tiefer, je nach Platz
-      const gebaeude = /^(kb_|jp_minka|jp_schrein|jp_teehaus|jp_pagode|fw|steinhaus|gildenhaus|rathaus|kathedrale|bibliothek|scheune|muehle|burg|wehrturm|stadttor|turm|markise)/.test(modell);
+      const gebaeude = /^(df|kd|kb_|jp_minka|jp_schrein|jp_teehaus|jp_pagode|fw|steinhaus|gildenhaus|rathaus|kathedrale|bibliothek|scheune|muehle|burg|wehrturm|stadttor|turm|markise)/.test(modell);
       liste.forEach((p, n) => {
         const versatz = gebaeude ? (((Math.round(p.x * 7) * 31 + Math.round(p.z * 7) * 17) >>> 0) % 11) * 0.006 : 0;
         hilfe.position.set(p.x, (p.y ?? 0) + versatz, p.z);
         hilfe.rotation.set(0, p.r ?? 0, 0);
-        hilfe.scale.set(p.s ?? 1, (p.s ?? 1) * (p.sy ?? 1), p.s ?? 1);
+        const schmal = p.schmal?.[teil] ?? 1;
+        hilfe.scale.set((p.s ?? 1) * schmal, (p.s ?? 1) * (p.sy ?? 1), (p.s ?? 1) * schmal);
         hilfe.updateMatrix();
         mesh.setMatrixAt(n, hilfe.matrix);
-        if (gefaerbt) mesh.setColorAt(n, farbe.setHex((teil === "tuch" ? p.tuch : undefined) ?? p.farbe ?? 0xffffff));
+        if (gefaerbt) mesh.setColorAt(n, farbe.setHex(p.farben?.[teil] ?? (teil === "tuch" ? p.tuch : undefined) ?? p.farbe ?? 0xffffff));
       });
       mesh.castShadow = teil !== "licht" && teil !== "wasser" && modell !== "kornfeld";
       mesh.receiveShadow = teil !== "licht" && teil !== "krone";
       mesh.instanceMatrix.needsUpdate = true;
       mesh.computeBoundingSphere();
+      if (modell.startsWith("pw") && (teil === "krone" || teil === "flechten")) { pwKronen.push(mesh); mesh.visible = kameraArt === "hinter"; }
       szene.add(mesh);
       entsorgen.push(mesh);
-      if (teil !== "licht" && teil !== "wasser" && teil !== "tuch" && !/^(brueckenkopf|m_kerze|m_buecher|m_geschirr|m_leuchter|m_treppe|bruecke|zaun|falltuer|stein|stumpf|stamm|busch|kornfeld|kai|pilzring|heu|laterne|jp_laterne|jp_torii|kb_totem|kb_pailou|kb_stufenbrunnen|fahne)/.test(modell)) hindernisse.push(mesh);
+      if (teil !== "licht" && teil !== "wasser" && teil !== "tuch" && !/^(brueckenkopf|m_kerze|m_buecher|m_geschirr|m_leuchter|m_treppe|bruecke|zaun|falltuer|stein|stumpf|stamm|busch|kornfeld|kai|pilzring|heu|laterne|jp_laterne|jp_torii|kb_totem|kb_pailou|kb_stufenbrunnen|kdtotem|kdpailou|kdstufenbrunnen|kdtorii|kdsteinlaterne|kdtopf|kdflachmarkise|fahne|tcbusch|tcstumpf|tcfels|tcschilf)/.test(modell)) hindernisse.push(mesh);
       }
     }
   }
@@ -800,10 +1196,33 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     kiste(ox - 0.5, oy - 0.5, ox, oy + h + 0.3, 0, hoch, wand);
     kiste(ox + b, oy - 0.5, ox + b + 0.5, oy + h + 0.3, 0, hoch, wand);
     const ausgang = k.tueren?.find(tu => !tu.treppe);
-    if (ausgang) {
-      kiste(ox - 0.5, oy + h, ausgang.p[0], oy + h + 0.3, 0, 0.45, wand);
-      kiste(ausgang.p[0] + 1, oy + h, ox + b + 0.5, oy + h + 0.3, 0, 0.45, wand);
-    } else kiste(ox - 0.5, oy + h, ox + b + 0.5, oy + h + 0.3, 0, 0.45, wand);
+    const vorn = (y1: number, liste: THREE.Object3D[]) => {
+      if (ausgang) {
+        liste.push(kiste(ox - 0.5, oy + h, ausgang.p[0], oy + h + 0.3, 0, y1, wand));
+        liste.push(kiste(ausgang.p[0] + 1, oy + h, ox + b + 0.5, oy + h + 0.3, 0, y1, wand));
+        if (y1 > 1.8) liste.push(kiste(ausgang.p[0], oy + h, ausgang.p[0] + 1, oy + h + 0.3, 1.65, y1, wand));   // Sturz über der Tür
+      } else liste.push(kiste(ox - 0.5, oy + h, ox + b + 0.5, oy + h + 0.3, 0, y1, wand));
+    };
+    vorn(0.45, innenSchraeg);
+    vorn(hoch, innenHinter);
+    // Decke mit Balken
+    const decke = kiste(ox - 0.5, oy - 0.5, ox + b + 0.5, oy + h + 0.3, hoch, hoch + 0.12, wand);
+    decke.receiveShadow = false;
+    innenHinter.push(decke);
+    for (let z = oy + 1; z < oy + h; z += 2) innenHinter.push(kiste(ox, z - 0.1, ox + b, z + 0.1, hoch - 0.18, hoch, balken));
+    for (const m of innenHinter) m.visible = kameraArt === "hinter";
+    for (const m of innenSchraeg) m.visible = kameraArt !== "hinter";
+    // Wände für die Kamera: der Raum ist frei, alles ringsum Wand, die Tür ein Durchgang
+    const eb = ox + b + 2, eh = oy + h + 2;
+    const raumArt = new Uint8Array(eb * eh).fill(WAND);
+    for (let y = oy; y < oy + h; y++) for (let x = ox; x < ox + b; x++) raumArt[y * eb + x] = PLATZ;
+    if (ausgang) raumArt[(oy + h) * eb + ausgang.p[0]] = PLATZ;
+    const raumEbene = { b: eb, h: eh, art: raumArt, wasser: new Uint8Array(eb * eh), start: [ox, oy], ziel: [ox, oy], raeume: [] } as unknown as FreiEbene;
+    schulterWelt = {
+      m: ZELLE, wandHoehe: 99, decke: hoch * ZELLE, kameraRand: 0.3,
+      frei: (ax, az, bx, bz, rand) => freieStrecke(raumEbene, ax * ZELLE, az * ZELLE, bx * ZELLE, bz * ZELLE, rand * ZELLE),
+      schiebe: (x, z, r) => { const [a, c] = schiebeHeraus(raumEbene, x * ZELLE, z * ZELLE, r * ZELLE); return [a / ZELLE, c / ZELLE]; },
+    };
     // Sockelleiste, Gesims und Mauerkrone gliedern die Wand, statt sie als glatte Kiste stehen zu lassen
     kiste(ox, oy, ox + b, oy + 0.06, 0, 0.32, sims);
     kiste(ox, oy, ox + 0.06, oy + h, 0, 0.32, sims);
@@ -957,7 +1376,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   const tagFarben = { himmel: new THREE.Color(st.himmel), boden: new THREE.Color(st.boden), sonne: new THREE.Color(st.sonne), grund: new THREE.Color(st.grund) };
   const nachtFarben = { himmel: new THREE.Color(0x2c3452), boden: new THREE.Color(0x14171f), sonne: new THREE.Color(0x9db4ff), grund: new THREE.Color(0x070a12) };
   const mischen = (a: THREE.Color, b: THREE.Color, t: number, ziel: THREE.Color) => ziel.copy(a).lerp(b, t);
-  const nebelTag = st.nebel ? new THREE.Color(st.nebel[0]) : null;
+  const nebelTag = innen ? null : new THREE.Color(nebelFarbe);
   const setzeNachtIntern = (grad: number) => {
     if (innen) return;
     // Der Mythische Wald liegt immer in der Dämmerung: Er ist nie heller als ein Viertel Nacht, auch am Tag
@@ -968,13 +1387,14 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     hemi.intensity = st.hemi + (0.5 - st.hemi) * g;
     // Kein Sonnenlicht in der Nacht: nur noch ein schwacher, kühler Mond mit weichem, hellem Schatten
     mischen(tagFarben.sonne, nachtFarben.sonne, g, sonne.color); sonne.intensity = st.staerke + (0.5 - st.staerke) * g;
-    mischen(tagFarben.grund, nachtFarben.grund, g, szene.background as THREE.Color);
+    mischen(kameraArt === "hinter" && nebelTag ? nebelTag : tagFarben.grund, nachtFarben.grund, g, szene.background as THREE.Color);
     if (szene.fog && nebelTag) mischen(nebelTag, nachtFarben.grund, g, (szene.fog as THREE.Fog).color);
     // Wasser ist unbeleuchtet: nachts dunkler und mit blassen Glanzlichtern, sonst leuchtet es hell durch die Nacht
     for (const gm of glanzStoffe) gm.uniforms.hell.value = 1 - 0.85 * g;
     const wasser = STOFF.wasser as THREE.MeshBasicMaterial;
     wasser.color.setScalar(1 - 0.7 * g);
     (wasser.userData.hell as { value: number }).value = 1 - 0.85 * g;
+    if (lichtbahnen) lichtbahnen.opacity = WALD_BAHN[region][1] * (1 - g);
     if (bodenNebel) {   // Bodennebel nachts dunkel und dünner: kaum noch ein heller Schleier
       bodenNebel.m.uniforms.farbe.value.copy(bodenNebel.ton).lerp(new THREE.Color(0x0d111c), 0.93 * g);
       bodenNebel.m.uniforms.dichte.value = bodenNebel.dichte * (1 - 0.3 * g);
@@ -982,7 +1402,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     const brennt = g > 0.35;
     for (const m of kegel) { m.visible = g > 0.1; ((m as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity = (m.geometry.type === "ConeGeometry" ? 0.12 : 0.5) * Math.min(1, g * 1.3); }
     for (const l of laternen) { l.visible = brennt; l.intensity = 26 * Math.max(0, Math.min(1, (g - 0.35) / 0.4)); }
-    renderer.toneMappingExposure = 1.08 + (0.85 - 1.08) * g;
+    maler.belichtung(tagBelichtung * (1 - 0.21 * g));
     canvas.style.filter = g > 0.02 ? `saturate(${(1 - 0.58 * g).toFixed(2)}) contrast(${(1 + 0.05 * g).toFixed(2)})` : "";   // bis ins Dunkelgraue entsättigt; das warme Laternenlicht bleibt kräftig
   };
   if (k.stein && fein) {   // der Teleportstein wirft blaues Licht auf seine Umgebung
@@ -995,12 +1415,10 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   const leute: THREE.Object3D[] = [];
   /** Figuren nach Kennung und wohin sie gerade gehen (Feldmitte) */
   const leuteNach = new Map<string, { g: THREE.Object3D; x: number; z: number; avatar: boolean; art: "idle" | "lauf" }>();
-  const aufHoehe = (g: THREE.Object3D, hoehe: number) => {
-    g.scale.setScalar(1);
-    const kasten = new THREE.Box3().setFromObject(g);
-    const hh = kasten.max.y - kasten.min.y;
-    if (hh > 0.01) g.scale.setScalar(hoehe / hh);
-    g.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh) m.castShadow = true; });
+  /** Figuren wie im TaskCrawler: Maßstab 1,4 in Metern, hier in Feldern zu 1,4 m (gleich groß zu Bäumen und Häusern) */
+  const aufMass = (g: THREE.Object3D) => {
+    g.scale.setScalar(1.4 / ZELLE);
+    g.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh) m.castShadow = !o.userData.umriss; });
   };
   for (const person of opts.personen) {
     let g: THREE.Object3D;
@@ -1012,8 +1430,8 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
       if (person.figur !== "truhe") g.userData.wippt = person.p[0] * 1.7;
     } else {
       const a = baueAvatar(person.figur);
-      aufHoehe(a, 1.15);
-      a.userData.beiModell = () => aufHoehe(a, 1.15);
+      aufMass(a);
+      a.userData.beiModell = () => aufMass(a);
       g = a;
     }
     g.position.set(person.p[0] + 0.5, 0, person.p[1] + 0.5);
@@ -1025,8 +1443,8 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   // Figur: die animierte 3D-Figur aus dem TaskCrawler, auf Feldgröße gebracht
   const baueFigur = (a: Avatar) => {
     const f = baueAvatar(a);
-    aufHoehe(f, 1.15);
-    f.userData.beiModell = () => aufHoehe(f, 1.15);
+    aufMass(f);
+    f.userData.beiModell = () => aufMass(f);
     return f;
   };
   let figurAvatar = opts.avatar ?? ladeAvatar();
@@ -1083,36 +1501,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   const blick = new THREE.Vector3(klemmX(l0.x), 0, klemmZ(l0.y));
   let winkel = 0, art: "idle" | "lauf" | null = null, grundmass = 0;
 
-  // Nachbearbeitung (nur »fein«): Miniatur-Unschärfe oben und unten, warme Farben, weicher Rand — der Bilderbuch-Eindruck
-  let ziel: THREE.WebGLRenderTarget | null = null;
-  const nachSzene = new THREE.Scene();
-  const nachKamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  const nach = new THREE.ShaderMaterial({
-    uniforms: { tBild: { value: null }, uPixel: { value: new THREE.Vector2() }, uFokus: { value: 0.5 }, uStaerke: { value: 2.4 }, uNacht: { value: st.nebel ? 1 : 0 } },
-    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
-    fragmentShader: `uniform sampler2D tBild; uniform vec2 uPixel; uniform float uFokus; uniform float uStaerke; uniform float uNacht; varying vec2 vUv;
-      void main(){
-        float a = smoothstep(0.22, 0.62, abs(vUv.y - uFokus)) * uStaerke;
-        vec3 c = texture2D(tBild, vUv).rgb * 0.2;
-        for (int i = 0; i < 8; i++) {
-          float w = float(i) * 0.7854 + 0.4;
-          float r = mod(float(i), 2.0) < 0.5 ? 1.0 : 0.55;
-          c += texture2D(tBild, vUv + vec2(cos(w), sin(w)) * uPixel * a * r).rgb * 0.1;
-        }
-        float grau = dot(c, vec3(0.299, 0.587, 0.114));
-        c = mix(vec3(grau), c, 1.16);
-        c *= mix(vec3(1.05, 1.0, 0.92), vec3(0.94, 0.98, 1.08), uNacht);
-        c += vec3(0.05, 0.03, 0.0) * smoothstep(0.5, 1.4, grau) * (1.0 - uNacht);
-        vec2 v = vUv - 0.5;
-        c *= 1.0 - dot(v, v) * 0.55;
-        gl_FragColor = vec4(c, 1.0);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }`,
-  });
-  const nachG = new THREE.PlaneGeometry(2, 2);
-  nachSzene.add(new THREE.Mesh(nachG, nach));
-  entsorgen.push(nach, nachG);
+  // Die frühere Nachbearbeitung (Miniatur-Unschärfe, warme Farben, Rand) macht jetzt der Malfilter
 
   let beiBild: (() => void) | null = null;
   let an = true, zuletzt = performance.now(), anfrage = 0, neuMessen = false;
@@ -1122,20 +1511,14 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     // Ecke des Canvas. Ist der Canvas noch nicht im Layout (Größe 0), wird nicht gemalt, statt eine Ersatzgröße zu nehmen.
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return false;
-    const bw = Math.floor(w * pr), bh = Math.floor(h * pr);
-    if (renderer.getPixelRatio() !== pr) renderer.setPixelRatio(pr);
-    if (canvas.width !== bw || canvas.height !== bh) renderer.setSize(w, h, false);
+    // Der Malfilter wählt die Bildgröße (höchstens 720 Zeilen) und setzt sie am gemeinsamen Renderer
+    if (buehne.mass[0] !== w || buehne.mass[1] !== h || neuMessen) { buehne.mass = [w, h]; maler.groesse(w, h); }
+    pr = canvas.width / w;
     if (Math.abs(kamera.aspect - w / h) > 1e-6 || neuMessen) {
       neuMessen = false;
       kamera.aspect = w / h;
       kamera.updateProjectionMatrix();
       messeAbdruck();
-    }
-    if (fein && (!ziel || ziel.width !== bw || ziel.height !== bh)) {
-      ziel?.dispose();
-      ziel = new THREE.WebGLRenderTarget(bw, bh, { type: THREE.HalfFloatType, samples: 4 });
-      nach.uniforms.tBild.value = ziel.texture;
-      nach.uniforms.uPixel.value.set(1 / w, 1 / h);
     }
     return true;
   };
@@ -1181,28 +1564,28 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     }
     if (!opts.ruhig) for (const g of leute) if (g.userData.wippt !== undefined) g.position.y = Math.sin(zeit.value * 1.8 + g.userData.wippt) * 0.025 + 0.025;
     const f = opts.ruhig ? 1 : 1 - Math.exp(-dt * 7);
-    if (kameraArt !== "hinter") {
+    if (innen && kameraArt !== "hinter") {
       blick.x += (klemmX(halter.position.x) - blick.x) * f;
       blick.z += (klemmZ(halter.position.z) - blick.z) * f;
-    }
-    if (kameraArt === "hinter") {
-      // Folgekamera: Läuft die Figur im Wesentlichen von der Kamera weg, schwenkt die Kamera sacht hinter sie (nicht beim Drehen von Hand,
-      // nicht beim Seitwärts- oder Rückwärtsgehen: sonst kreist die Kamera mit). Die Tasten gehen relativ zur Kamera, die Richtung bleibt stabil.
-      if (kameraDreh === 0 && l.bewegt) {
-        let dw = winkel + Math.PI - kameraYaw;
-        dw = Math.atan2(Math.sin(dw), Math.cos(dw));
-        if (Math.abs(dw) < 1.75) kameraYaw += dw * Math.min(1, dt * 1.3);
-      }
-      kameraYaw += kameraDreh * dt * 1.9;
-      const ax = Math.max(0, Math.min(k.breite, halter.position.x)), az = Math.max(0, Math.min(k.hoehe, halter.position.z));
-      blick.x += (ax - blick.x) * f; blick.z += (az - blick.z) * f;
-      kamera.position.set(blick.x + Math.sin(kameraYaw) * 8.2, 5.2, blick.z + Math.cos(kameraYaw) * 8.2);
-      kamera.lookAt(blick.x, 1.25, blick.z);
-    } else {
       kamera.position.copy(blick).add(VERSATZ);
       kamera.lookAt(blick.x, 0.7, blick.z);
+    } else {
+      // wie im TaskCrawler: A/D (bzw. Q/R) drehen, auf einem Weg schwenkt die Kamera sacht hinter die Figur
+      if (kameraDreh) sch.blick += kameraDreh * DREHEN * dt;
+      else if (kameraArt === "hinter" && l.folgt) schwenkeHinter(sch, Math.sin(winkel), Math.cos(winkel), dt);
+      blick.set(halter.position.x, 0, halter.position.z);
+      if (!augeDa) { auge.copy(blick); augeDa = true; }
+      const t = opts.ruhig || auge.distanceTo(blick) > 40 ? 1 : dt;
+      if (kameraArt === "hinter") stelleSchulter(kamera, sch, auge, blick.x, blick.z, 0, t, schulterWelt);
+      else stelleDraufsicht(kamera, sch, auge, blick.x, blick.z, t, ZELLE);
     }
     kamera.updateMatrixWorld();
+    // Durchsicht des TaskCrawlers (durchsicht.ts) in der Draufsicht; die Sicht-Karte (nur Gesehenes hell) gibt es hier nicht
+    DURCHSICHT.uDsAn.value = !innen && kameraArt !== "hinter" ? 1 : 0;
+    DURCHSICHT.uDsSichtAn.value = 0;
+    DURCHSICHT.uDsSpieler.value.set(blick.x, 0, blick.z);
+    DURCHSICHT.uDsRadius.value = DS_RADIUS / ZELLE;
+    DURCHSICHT.uDsHoehe.value = DS_HOEHE / ZELLE;
     sonne.target.position.copy(blick);
     sonne.position.set(blick.x - 11, 16, blick.z + 9);
     if (wald.schwaden.length) {   // Nebel treibt langsam nach Osten und wickelt am Rand um; die Mondbahnen atmen
@@ -1218,17 +1601,12 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
       lager.flamme.scale.set(1, f, 1); lager.kern.scale.set(1, 1 / f * 1.05, 1); lager.licht.intensity = 6 + 2.2 * f;
     }
     if (!opts.ruhig) zeit.value += dt;
+    waldLand?.takt?.(zeit.value);
     // Durchsicht um die Figur: Bildschirmort und Tiefe der Figur (Brusthöhe)
     v.set(halter.position.x, 0.7, halter.position.z).project(kamera);
     sicht.ort.value.set((v.x + 1) / 2 * canvas.width, (v.y + 1) / 2 * canvas.height, (v.z + 1) / 2);
     sicht.r.value = canvas.height * (kameraArt === "hinter" ? 0.12 : 0.085);
-    if (fein && ziel) {
-      nach.uniforms.uFokus.value = (v.y + 1) / 2;
-      renderer.setRenderTarget(ziel);
-      renderer.render(szene, kamera);
-      renderer.setRenderTarget(null);
-      renderer.render(nachSzene, nachKamera);
-    } else renderer.render(szene, kamera);
+    maler.male(szene, kamera);
     beiBild?.();
   };
   bild();
@@ -1262,9 +1640,12 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
       return strahl.intersectObjects(hindernisse, false).length > 0;
     },
     durchsicht: () => sicht.r.value / pr,
-    setzeKamera(a) { const neu: KameraArt = innen ? "schraeg" : a; if (neu === kameraArt) return; kameraArt = neu; waehleKamera(); neuMessen = true; },
+    setzeKamera(a) { const neu: KameraArt = a; if (neu === kameraArt) return; kameraArt = neu; waehleKamera(); setzeNachtIntern(nachtGrad); neuMessen = true; },
     dreheKamera(r) { kameraDreh = r; },
-    kameraWinkel: () => (kameraArt === "hinter" ? kameraYaw : 0),
+    kameraWinkel: () => 0,
+    schulter: () => (kameraArt === "hinter" ? { blick: sch.blick, drehe: (r: number) => { kameraDreh = r; } } : null),
+    ziehe(dx, dy) { if (kameraArt === "hinter") zieheSchulter(sch, dx, dy); },
+    zoome(deltaY) { if (kameraArt === "hinter" || !innen) zoomeSchulter(sch, deltaY); },
     beiBild(cb) { beiBild = cb; },
     bindeLage(f) { lageFn = f; },
     setzeLeute(personen) {
@@ -1284,6 +1665,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     pause() {
       an = false;
       cancelAnimationFrame(anfrage);
+      durchsichtZurueck();
     },
     setzeNacht(g) { setzeNachtIntern(g); },
     setzeFackel(an) {
@@ -1330,7 +1712,9 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     },
     weiter() {
       // Belichtung und Filter gehören dem gemeinsamen Renderer: jede Szene setzt ihre eigenen Werte wieder
-      renderer.toneMappingExposure = 1.08 + (0.85 - 1.08) * nachtGrad;
+      renderer.toneMapping = THREE.NoToneMapping;
+      maler.belichtung(tagBelichtung * (1 - 0.21 * nachtGrad));
+      maler.bildton(bildton);
       canvas.style.filter = nachtGrad > 0.02 ? `saturate(${(1 - 0.58 * nachtGrad).toFixed(2)}) contrast(${(1 + 0.05 * nachtGrad).toFixed(2)})` : "";
       if (an) return;
       an = true;
@@ -1341,11 +1725,11 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     verwerfen() {
       an = false;
       cancelAnimationFrame(anfrage);
+      durchsichtZurueck();
       beendeAvatar(figur);
       for (const g of leute) beendeAvatar(g);
       if (lager) for (const e of lager.frei) e.dispose();
       for (const e of entsorgen) e.dispose();
-      ziel?.dispose();
     },
   };
 }
@@ -1367,6 +1751,7 @@ function verwerfeSzenen() {
 export function verwerfeBuehne() {
   verwerfeSzenen();
   if (buehne) {
+    buehne.maler.entsorge();
     buehne.renderer.dispose();
     buehne.canvas.remove();
     buehne = null;
@@ -1377,8 +1762,10 @@ function neueBuehne(detail: Detail): Buehne {
   const canvas = document.createElement("canvas");
   canvas.className = "absolute inset-0 h-full w-full";
   canvas.style.cursor = "pointer";
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: detail !== 1, powerPreference: "high-performance" });
-  return { canvas, renderer, detail };
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
+  // fein: breiter Pinsel wie im TaskCrawler; sparsam: nur Farben und Bildton (ohne Pinsel)
+  const guete: Guete = detail === 1 ? 2 : 0;
+  return { canvas, renderer, detail, maler: baueMaler(renderer, guete), mass: [0, 0] };
 }
 
 /** Szene für diesen Ort: aus dem Speicher (sofort) oder neu gebaut. `host` nimmt den gemeinsamen Canvas auf. */

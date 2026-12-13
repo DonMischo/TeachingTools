@@ -506,7 +506,10 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     for (const st of stellenHier) {
       const ruht = (stand.gesucht?.[`${region}:${st.nr}`]?.zeit ?? 0) + SUCH_PAUSE_MS > jetzt;
       os.push({ id: `v:${st.nr}`, p: st.marke, art: "person", label: `${BIOTOP[st.art].name[sprache]} · ${de ? "untersuchen" : "examine"}`,
-        render: nah => <span aria-hidden style={{ fontSize: 18, opacity: nah ? 1 : ruht && !st.tat ? 0.3 : 0.7, filter: "drop-shadow(0 1px 1px rgba(0,0,0,.6))" }}>{(st.tat && STELLEN_ICON[st.tat]) || "🔍"}</span> });
+        render: nah => (stil === "3d" && st.tat === "verlies" && st.art !== "ruinenbogen")
+          // 3D: Der Höhleneingang steht als Modell auf dem Boden. Statt eines schwebenden 🕳️ ist das Modell selbst die Fläche zum Anklicken
+          ? <span aria-hidden style={{ display: "block", width: 64, height: 52, borderRadius: "50%", boxShadow: nah ? "0 0 14px 4px rgba(160,140,255,.55)" : "none", transition: "box-shadow .2s" }} />
+          : <span aria-hidden style={{ fontSize: 18, opacity: nah ? 1 : ruht && !st.tat ? 0.3 : 0.7, filter: "drop-shadow(0 1px 1px rgba(0,0,0,.6))" }}>{(st.tat && STELLEN_ICON[st.tat]) || "🔍"}</span> });
       // Ruinenbogen, der in ein Verlies führt: im Bogen steht derselbe Wirbel wie am Teleportstein (ruhend: dunkel und träge)
       if (st.art === "ruinenbogen" && st.tat === "verlies")
         os.push({ id: `v:${st.nr}:wirbel`, p: [st.p[0], st.p[1] - 1], art: "person", label: `${BIOTOP[st.art].name[sprache]} · ${de ? "untersuchen" : "examine"}`,
@@ -892,7 +895,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
             ))}
             {stil === "3d" && (
               <button type="button" onClick={() => setKamera(kamera === "hinter" ? "schraeg" : "hinter")} aria-pressed={kamera === "hinter"} className="px-2 py-0.5 rounded-lg border-l border-line"
-                title={de ? "Kamera: hinter der Figur (Dritte Person, Q/R dreht) oder fest schräg von oben. In Gebäuden bleibt sie schräg." : "Camera: behind the character (third person, Q/R rotates) or fixed from above. Stays overhead indoors."}>
+                title={de ? "Kamera (V): hinter der Figur wie im TaskCrawler (W/S laufen, A/D drehen, rechte Maustaste ziehen, Mausrad zoomt) oder von oben." : "Camera (V): behind the character like in TaskCrawler (W/S walk, A/D turn, right-drag, wheel zooms) or overhead."}>
                 {kamera === "hinter" ? (de ? "🎥 Dritte Person" : "🎥 Third person") : de ? "🎥 Von oben" : "🎥 Overhead"}
               </button>
             )}
@@ -1055,7 +1058,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
               style={{ opacity: istDunkel(stand, ortId) ? 1 : dunkel, background: istDunkel(stand, ortId) ? "radial-gradient(ellipse at center, rgba(8,10,28,.55) 0%, rgba(4,6,18,.86) 100%)" : "rgba(14,18,52,.42)", mixBlendMode: "multiply", transition: "opacity .6s" }} />
           )}
           {stil === "3d" && webglDa()
-            ? <Welt3D key={ortId + welt.saat} ort={ortId} saat={welt.saat} nacht={dunkel} fackel={fackelAn(stand)} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} detail={detail} kamera={kamera} avatar={avatar} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter}
+            ? <Welt3D key={ortId + welt.saat} ort={ortId} saat={welt.saat} nacht={dunkel} fackel={fackelAn(stand)} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} detail={detail} kamera={kamera} onKamera={setKamera} avatar={avatar} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter}
                 hinweis={{ laden: de ? "Die Welt wird aufgebaut …" : "Building the world …", fehler: de ? "Die 3D-Ansicht lässt sich hier nicht starten. Wähle oben »Kacheln«." : "The 3D view cannot start here. Choose “Tiles” above." }} />
             : <Welt figur={figurId} nacht={dunkel} fackel={fackelAn(stand)} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} key={ortId + welt.saat} ort={ortId} saat={welt.saat} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter} />}
           {meldung && <div className="absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-surface px-3 py-1 text-sm font-semibold shadow" role="status">{meldung}</div>}

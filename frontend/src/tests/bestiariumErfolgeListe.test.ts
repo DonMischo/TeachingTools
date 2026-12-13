@@ -20,3 +20,16 @@ describe("Erfolge: Liste", () => {
     expect(ids).toContain("studiert_150");
   });
 });
+
+describe("Erfolge: Fortschritt", () => {
+  it("zählt studierte Karten nur einmal und übersteigt nie das Ziel", () => {
+    const s = { ...leererStand(), karten: Object.fromEntries(KARTEN.map(k => [k.id, "studiert" as const])) };
+    for (const e of ERFOLGE_LISTE) {
+      const f = e.fortschritt?.(s);
+      if (f) expect(f.hat, e.id).toBeLessThanOrEqual(f.ziel);
+    }
+    const dorf = ERFOLGE_LISTE.find(e => e.id === "komplett_village")!;
+    const f = dorf.fortschritt!(s);
+    expect(f.hat).toBe(f.ziel);
+  });
+});

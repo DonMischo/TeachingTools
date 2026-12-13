@@ -85,11 +85,11 @@ describe("Adern im Verlies: Fortschritt, Zufall, Hinterhalt", () => {
   const stark = (v: Verlies) => KARTEN.filter(k => kannSpielen(k)).sort((a, b) => raumWert(b, v.haupt, v.neben) - raumWert(a, v.haupt, v.neben)).slice(0, 20).map(k => k.id);
   const imGang = (v: Verlies, raum: number, deck: string[]): Stand => { const s = betreten(leererStand(), v.key, deck, v.stufe); return { ...s, verlies: { ...s.verlies!, raum } }; };
 
-  it("gesperrt, solange zu wenige Begegnungen geschafft sind; dann bereit oder bewacht", () => {
+  it("nur außerhalb des Verlieses gesperrt; im Gang gleich bereit oder bewacht, auch vor den Begegnungen", () => {
     const v = alle.find(x => !x.spass && x.raeume.length >= 3)!;
     const f = funde(v)[0];
     expect(fundStatus(leererStand(), v, f)).toBe("gesperrt");   // nicht betreten
-    expect(fundStatus(imGang(v, f.ab - 1, stark(v)), v, f)).toBe("gesperrt");
+    expect(["bereit", "hinterhalt"]).toContain(fundStatus(imGang(v, 0, stark(v)), v, f));
     expect(["bereit", "hinterhalt"]).toContain(fundStatus(imGang(v, f.ab, stark(v)), v, f));
   });
   it("unbewachte Ader: Material kommt einmal in die Tasche; danach ist sie leer", () => {

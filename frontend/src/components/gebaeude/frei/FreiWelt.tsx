@@ -48,6 +48,7 @@ import { neueSicht, type Sicht } from "./sicht";
 import { kachelName, useBausatz } from "../bausatz";
 import { REZEPT } from "./bauwelt";
 import { THEMA, istStumm, setzeStumm, spieleThema, stoppeMusik } from "./musik";
+import { DREHEN, GEHEN, RENNEN, RUECKWAERTS, SICHTFELD, schwenkeHinter, stelleDraufsicht, stelleSchulter, zieheSchulter, zoomeSchulter } from "./schulter";
 
 interface Props {
   plan: FreiPlan;
@@ -75,6 +76,8 @@ interface Props {
   gegenschlag?: number;
   /** wie schwer die kleinen Kämpfe vor den Aufgaben sind (aus = ohne) */
   stufe?: Stufe;
+  /** Eigene Beschriftung des Knopfs an einer Station (Bestiarium: bestanden, gesperrt, leer); undefined: die übliche */
+  ortText?: (ort: FreiOrt) => string | undefined;
   /** Ausgang eines kleinen Kampfes: gewonnen?, Reaktionszeit beim Ausweichen */
   onKampf?: (gut: boolean, art: KampfArt, reaktion: number | null) => void;
   /** Sammelspiel an einer Info-Station gelungen oder nicht */
@@ -124,7 +127,6 @@ const SIEG: Record<KampfArt, string> = {
 const KARTE_PX = 150;
 const ZUSTAND_FARBE: Record<RaumZustand, string> = { offen: "#f59e0b", geloest: "#22c55e", info: "#60a5fa", gelesen: "#94a3b8" };
 
-const GEHEN = 6.2, RENNEN = 9.5, DREHEN = 2.3;
 const RADIUS = 0.42;
 /** Wegabkürzungen halten so viel Abstand zur Wand; ab dieser Nähe zum Wegpunkt wird eingelenkt; Wendegeschwindigkeit (rad/s) */
 const ABSTAND_WAND = 0.62, KURVE = 1.3, WENDE = 7;
@@ -139,7 +141,7 @@ const TON: Record<Marke["ton"], string> = {
 };
 
 export default function FreiWelt({
-  plan, stock, zustaende, zielOffen, objekte, stile, avatar = STANDARD_AVATAR, waechter, kaempfe, bosse, aktiv, auftrag, seed, gegenschlag = 0, stufe = "mittel", onKampf, onSammeln, onAnkunft,
+  plan, stock, zustaende, zielOffen, objekte, stile, avatar = STANDARD_AVATAR, waechter, kaempfe, bosse, aktiv, auftrag, seed, gegenschlag = 0, stufe = "mittel", ortText, onKampf, onSammeln, onAnkunft,
 }: Props) {
   const huelle = useRef<HTMLDivElement>(null);
   const [fehler, setFehler] = useState(false);
@@ -349,7 +351,7 @@ export default function FreiWelt({
         return;
       }
       l.setKampf(true);
-      l.warte = { rest: 0.9, ort };
+      l.warte = { rest: 0.35, ort };
       return;
     }
     // der Boss am verschlossenen Tor: Runen oder Kräftemessen — vorgegeben oder abwechselnd je Abschnitt
@@ -454,7 +456,7 @@ export default function FreiWelt({
     };
     drei.current = { szene, land, orte, spieler, himmel, sonne, fackel, nebel, maler, sonneVon: new THREE.Vector3(0, 1, 0), spritze };
 
-    const kamera = new THREE.PerspectiveCamera(55, 1, 0.2, 500);
+    const kamera = new THREE.PerspectiveCamera(SICHTFELD, 1, 0.2, 500);
     const groesse = () => {
       const b = el.clientWidth || 1, h = el.clientHeight || 1;
       maler.groesse(b, h);
@@ -525,8 +527,7 @@ export default function FreiWelt({
       if (griff.art === "lauf") { if (l.maus) l.maus = { x: ev.clientX, y: ev.clientY }; return; }
       if (griff.weit < 6) return;
       if (l.oben) return; // die Draufsicht bleibt nach Norden ausgerichtet
-      l.blick -= dx * 0.006;
-      l.neigung = Math.max(0.05, Math.min(1.25, l.neigung + dy * 0.004));
+      zieheSchulter(l, dx, dy);
     };
     const los = (ev: PointerEvent) => {
       if (!griff || griff.id !== ev.pointerId) return;
@@ -551,7 +552,7 @@ export default function FreiWelt({
     const rad = (ev: WheelEvent) => {
       if (!lage.current.aktiv) return;
       ev.preventDefault();
-      lage.current.abstand = Math.max(3, Math.min(12, lage.current.abstand * (ev.deltaY > 0 ? 1.1 : 0.9)));
+      zoomeSchulter(lage.current, ev.deltaY);
     };
     flaeche.addEventListener("pointerdown", druck);
     flaeche.addEventListener("pointermove", zug);
@@ -563,7 +564,7 @@ export default function FreiWelt({
     flaeche.addEventListener("contextmenu", keinMenue);
 
     // ── Schleife ──
-    const auge = new THREE.Vector3(), kopf = new THREE.Vector3(), punkt = new THREE.Vector3();
+    const auge = new THREE.Vector3(), punkt = new THREE.Vector3();
     let id = 0, zuletzt = performance.now(), lahm = 0, gemessen = 0, bilder = 0, gelaufen = 0;
     const bild = (jetzt: number) => {
       const roh = (jetzt - zuletzt) / 1000;
@@ -712,18 +713,14 @@ export default function FreiWelt({
           vx = Math.sin(l.richtung); vz = Math.cos(l.richtung);
         }
         // die Kamera schwenkt sacht hinter die Figur
-        if (vx || vz) {
-          let diff = Math.atan2(vx, vz) - l.blick;
-          diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-          l.blick += diff * Math.min(1, dt * 1.6);
-        }
+        if (vx || vz) schwenkeHinter(l, vx, vz, dt);
       } else if (l.oben && (ox || oz)) {
         const n = Math.hypot(ox, oz);
         vx = ox / n; vz = oz / n;
         tempo = (l.tasten.has("shift") ? RENNEN : GEHEN) * Math.min(1, n);
       } else if (!l.oben && vor) {
         vx = Math.sin(l.blick) * vor; vz = Math.cos(l.blick) * vor;
-        tempo = (l.tasten.has("shift") ? RENNEN : GEHEN) * (vor < 0 ? 0.6 : 1) * Math.abs(vor);
+        tempo = (l.tasten.has("shift") ? RENNEN : GEHEN) * (vor < 0 ? RUECKWAERTS : 1) * Math.abs(vor);
         const n = Math.hypot(vx, vz);
         vx /= n; vz /= n;
       }
@@ -796,49 +793,12 @@ export default function FreiWelt({
         DURCHSICHT.uDsSichtAn.value = l.oben ? 1 : 0;
       }
       d.nebel.density = l.nebelBasis * (l.oben ? 0.4 : 1);
-      if (l.oben) {
-        const weit = l.abstand * 3.3;
-        kopf.set(l.x, 0.6, l.z);
-        punkt.set(l.x, weit, l.z + weit * 0.62);
-        auge.lerp(punkt, Math.min(1, dt * 10));
-        kamera.position.copy(auge);
-        kamera.lookAt(auge.x, 0.6, auge.z - weit * 0.62);
-      } else {
-      // Kamera über der Schulter; Wände halten sie auf
-      kopf.set(l.x, 2.1 + l.y, l.z);
-      let flach = Math.cos(l.neigung) * l.abstand, steil = Math.sin(l.neigung) * l.abstand;
-      const decke = l.deckeBei ? l.deckeBei(l.x, l.z) : l.decke;
-      // unter einer Decke flacher schauen statt höher steigen (gleicher Abstand)
-      // wie weit die Decke die Kamera herunterdrückt (0…1): dann auch tiefer zielen, sonst füllt die Decke das halbe Bild
-      let gedrueckt = 0;
-      if (decke && kopf.y + steil > decke - 0.35) {
-        gedrueckt = Math.min(1, (kopf.y + steil - (decke - 0.35)) / 3);
-        steil = Math.max(0.3, decke - 0.35 - kopf.y);
-        flach = Math.sqrt(Math.max(0, l.abstand * l.abstand - steil * steil));
-      }
-      let anteil = 1;
-      const unterWand = l.wandHoehe > 0 && kopf.y + steil < l.wandHoehe + 0.4;
-      if (unterWand) {
-        anteil = freieStrecke(e, l.x, l.z, l.x - Math.sin(l.blick) * flach, l.z - Math.cos(l.blick) * flach, l.kameraRand);
-        anteil = Math.max(0, anteil - 0.05);
-      }
-      // vor eine Wand sofort heranrücken, danach sacht zurückfedern
-      // (nicht ruckartig: schnell, aber stetig, damit die Kamera beim Streifen an der Wand nicht hin- und herspringt)
-      l.kamAnteil = anteil < l.kamAnteil ? l.kamAnteil + (anteil - l.kamAnteil) * Math.min(1, dt * 14) : l.kamAnteil + (anteil - l.kamAnteil) * Math.min(1, dt * 2.5);
-      const a = Math.max(0.12, l.kamAnteil);
-      // nah herangerückt: etwas höher, damit die Figur nicht das ganze Bild füllt
-      punkt.set(l.x - Math.sin(l.blick) * flach * a, kopf.y + steil * a + (1 - a) * (decke ? 0 : 0.9), l.z - Math.cos(l.blick) * flach * a);
-      // unter einer geschlossenen Decke bleiben
-      if (decke) punkt.y = Math.min(punkt.y, decke - 0.35);
-      auge.lerp(punkt, Math.min(1, dt * 14));
-      if (unterWand) {
-        // das Nachziehen darf nicht durch eine Ecke führen: verdeckt etwas den Blick zum Kopf, springt die Kamera auf ihren Platz
-        if (freieStrecke(e, l.x, l.z, auge.x, auge.z, 0.12) < 1) auge.lerp(punkt, 0.45);
-        [auge.x, auge.z] = schiebeHeraus(e, auge.x, auge.z, Math.max(0.25, l.kameraRand - 0.05));
-      }
-      kamera.position.copy(auge);
-      kamera.lookAt(kopf.x, kopf.y - 1.1 * gedrueckt, kopf.z);
-      }
+      // Kamera: Draufsicht oder über der Schulter (schulter.ts, dieselbe wie im Bestiarium); Wände halten sie auf
+      if (l.oben) stelleDraufsicht(kamera, l, auge, l.x, l.z, dt, 1);
+      else stelleSchulter(kamera, l, auge, l.x, l.z, l.y, dt, {
+        m: 1, wandHoehe: l.wandHoehe, decke: l.deckeBei ? l.deckeBei(l.x, l.z) : l.decke, kameraRand: l.kameraRand,
+        frei: (ax, az, bx, bz, rand) => freieStrecke(e, ax, az, bx, bz, rand), schiebe: (x, z, r) => schiebeHeraus(e, x, z, r),
+      });
 
       // Licht wandert mit
       d.fackel.position.set(l.x, 3.4, l.z);
@@ -1290,8 +1250,8 @@ export default function FreiWelt({
             )}
           <button onClick={() => betrete(nah)} data-ort-knopf
             className="btn-primary text-sm py-2 px-4 shadow-xl">
-            {wiederholen ? "🔁 E · Nochmal versuchen" : nah.art === "ziel" ? (stufe !== "aus" && waechter?.[stock] && !zielOffen[stock] ? "⚔️ E · Wächter herausfordern" : "E · Zum Tor") : nah.art === "zurueck" ? "E · Zurück in den Abschnitt davor"
-              : sammelArt ? `📜 E · Info bergen: ${SAMMEL_NAME[sammelArt]}` : z === "info" ? `⛏️ E · Erz abbauen (${hiebe}/${HIEBE})` : z === "offen" ? (stufe === "aus" ? "⚔️ E · Kämpfen" : "⚔️ E · Kampf starten") : z === "gelesen" ? "E · Info-Splitter lesen" : "E · Ansehen"}
+            {ortText?.(nah) ?? (wiederholen ? "🔁 E · Nochmal versuchen" : nah.art === "ziel" ? (stufe !== "aus" && waechter?.[stock] && !zielOffen[stock] ? "⚔️ E · Wächter herausfordern" : "E · Zum Tor") : nah.art === "zurueck" ? "E · Zurück in den Abschnitt davor"
+              : sammelArt ? `📜 E · Info bergen: ${SAMMEL_NAME[sammelArt]}` : z === "info" ? `⛏️ E · Erz abbauen (${hiebe}/${HIEBE})` : z === "offen" ? (stufe === "aus" ? "⚔️ E · Kämpfen" : "⚔️ E · Kampf starten") : z === "gelesen" ? "E · Info-Splitter lesen" : "E · Ansehen")}
           </button>
           </div>
         );

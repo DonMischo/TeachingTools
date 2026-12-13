@@ -36,7 +36,7 @@ const REGION_ERFOLGE: ErfolgDef[] = SPIELBARE_REGIONEN.map(r => {
     name: T(`${name.de}: vollständig`, `${name.en}: complete`),
     text: T(`Sammle alle ${karten.length} Karten aus »${name.de}«.`, `Collect all ${karten.length} cards from “${name.en}”.`),
     pruefe: (s: Stand) => karten.length > 0 && karten.every(k => hat(s, k.id)),
-    fortschritt: (s: Stand) => ({ hat: zaehlen(s, r).getroffen + zaehlen(s, r).studiert, ziel: karten.length }),
+    fortschritt: (s: Stand) => ({ hat: zaehlen(s, r).getroffen, ziel: karten.length }),   // getroffen zählt die studierten schon mit
   } satisfies ErfolgDef;
 });
 const BASIS = SPIELBARE_REGIONEN.filter(r => !r.startsWith("village_"));
