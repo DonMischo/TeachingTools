@@ -14,6 +14,7 @@ import { NENNUNG_PFLICHT, REGISTER, type QuellenEintrag, type WerkzeugQuellen } 
 import PAKETE from "@/lib/quellen/pakete.json";
 import TUX from "../../../../public/verkehr/tux.lizenz.json";
 import { QUELLEN as LEVIATHAN } from "@/lib/leviathan/quellen";
+import BESTIARIUM from "@/lib/bestiarium/nachweise.json";
 
 type Bild = { titel?: string; seite?: string; lizenz?: string; lizenzUrl?: string; urheber?: string };
 
@@ -68,6 +69,8 @@ export default function QuellenSeite() {
       const p = bilderAlsEintraege(bilder.pse, "Fotos der Stoffproben im Steckbrief");
       Object.assign(finde("pse", "🧪 Periodensystem"), { einzeln: p.einzeln }).eintraege.push(...p.eintraege);
     }
+    const b = bilderAlsEintraege(BESTIARIUM, "Kartenbilder heiliger Wesen (Fotos statt erzeugter Bilder)");
+    Object.assign(finde("bestiarium", "📖 Bestiarium"), { einzeln: b.einzeln }).eintraege.push(...b.eintraege);
     finde("leviathan", "🐋 Leviathan").literatur = Object.values(LEVIATHAN).map((q) => `${q.kurz} — ${q.url}`);
     return liste;
   }, [katalog, bilder]);

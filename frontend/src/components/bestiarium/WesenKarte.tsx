@@ -8,6 +8,7 @@ import { KLASSEN, WERTE, REGIONEN, t, type Karte, type Sprache, type Text } from
 import { besterWert } from "@/lib/bestiarium/duell";
 import type { Stufe } from "@/lib/bestiarium/stand";
 import { WesenBild } from "./WesenBild";
+import NACHWEISE from "@/lib/bestiarium/nachweise.json";
 
 export const KARTEN_CSS = `
 @keyframes be-aufdecken{0%{transform:perspective(700px) rotateY(180deg) scale(.9)}60%{transform:perspective(700px) rotateY(-12deg) scale(1.04)}100%{transform:perspective(700px) rotateY(0) scale(1)}}
@@ -157,6 +158,7 @@ export function WesenKarte({ karte, stufe, sprache, hintergrund, spur, neu, gros
     padding: gross ? 8 : 5,
   };
   const name = t(karte.name, sprache) || karte.id;
+  const foto = (NACHWEISE as Record<string, { titel: string; urheber: string; lizenz: string }>)[karte.id];
 
   return (
     <button ref={ref} type="button" onClick={onClick} onPointerMove={bewegen} onPointerLeave={loslassen}
@@ -189,6 +191,12 @@ export function WesenKarte({ karte, stufe, sprache, hintergrund, spur, neu, gros
             {offen && <span className={`be-aura be-aura-${karte.klasse}`} aria-hidden />}
             <span className="relative block w-full h-full"><WesenBild karte={karte} groesse={gross ? 128 : 72} schatten={!offen} art="karte" /></span>
           </div>
+          {/* Fremdes Foto (CC): Urheber und Lizenz stehen dort, wo es zu sehen ist */}
+          {offen && foto && (
+            <p className="px-2 mt-0.5 text-center text-muted leading-tight truncate" style={{ fontSize: gross ? 10 : 7.5 }} title={`${foto.titel} — ${foto.urheber}, ${foto.lizenz}`}>
+              📷 {foto.urheber} · {foto.lizenz}
+            </p>
+          )}
           {offen ? (
             <>
               <div className="px-2 mt-1 grid gap-0.5" style={{ fontSize: gross ? 12 : 9.5 }}>
