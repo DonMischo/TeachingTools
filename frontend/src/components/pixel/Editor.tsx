@@ -16,7 +16,8 @@ import {
   skalieren, spiegelnH, spiegelnV, spiegelpunkte, umfaerben, umriss, verschieben, type Punkt,
 } from "@/lib/pixel/werkzeuge";
 import { gif } from "@/lib/pixel/export";
-import { BEWEGUNGEN, bewegungEinfuegen, STANDARD_BEWEGUNG, WAFFEN, WAFFEN_START, type BewegungsOptionen } from "@/lib/pixel/animation";
+import { BEWEGUNGEN, BEWEGUNGS_GRUPPEN, bewegungEinfuegen, STANDARD_BEWEGUNG, WAFFEN, WAFFEN_START, type BewegungsOptionen } from "@/lib/pixel/animation";
+import { EFFEKTE, heldIn, PHASEN, type PhasenWahl } from "@/lib/pixel/effekte";
 import { farbrampe, neuerModifier, type Modifier } from "@/lib/pixel/modifier";
 import { bereichSchieben, bilderEinfuegen, einbacken, inselnOrdnen, inselnZuBildern, sheetZuBildern } from "@/lib/pixel/befehle";
 import { bildCanvas, bildDateiLesen, dateiname, herunterladen, pngVon, rgbaCanvas, sheetPng, vorschauPng } from "./leinwand";
@@ -1307,7 +1308,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
             const art = BEWEGUNGEN.find(b => b.id === o.art)!;
             let n = 0;
             aendern(() => {
-              n = bewegungEinfuegen(p, bildOk, alle ? p.ebenen.map(e => e.id) : [ebeneOk], o, dauer, art.label.toLowerCase());
+              n = bewegungEinfuegen(p, bildOk, alle ? p.ebenen.map(e => e.id) : [ebeneOk], o, dauer, art.label.toLowerCase(), ebeneOk);
               // Waffe auf eigener Ebene: in jedem Bild des Schwungs eine Trefferbox um die Waffe
               if (WAFFEN.includes(o.art) && !alle && p.ebenen.length > 1) for (let k = bildOk; k < bildOk + n; k++) {
                 const b = boxUm(p.zellen[ebeneOk][k], p.breite, p.hoehe, "treffer"), bb = p.bilder[k];
@@ -1752,22 +1753,45 @@ function BewegungsFeld({ p, bild, waffeEbene, frei, los }: { p: Projekt; bild: n
   const [alle, setAlle] = useState(false);
   const [dauer, setDauer] = useState(100);
   const art = BEWEGUNGEN.find(b => b.id === o.art)!;
+  const effekt = EFFEKTE.find(e => e.id === o.art);
+  const phasen = effekt ? PHASEN[effekt.gruppe] : [];
+  const abschnitte = effekt && phasen.length > 1 && (o.phasen ?? "beide") === "beide" ? 2 : 1;
+  // füllt die Figur (alle sichtbaren Ebenen) die Leinwand fast aus, ist für Licht und Ringe kein Platz
+  const held = effekt ? heldIn(p.ebenen.filter(e => e.sichtbar).map(e => p.zellen[e.id][bild]), p.breite, p.hoehe) : null;
+  const eng = !!held && !held.leer && (held.b > p.breite * 0.6 || held.h > p.hoehe * 0.6);
+  const waehle = (id: BewegungsOptionen["art"]) => {
+    const e = EFFEKTE.find(x => x.id === id);
+    if (e) { setO({ ...o, art: id, bilder: e.bilder, farbe: e.farbe, phasen: "beide" }); setDauer(e.dauer); }
+    else setO({ ...o, ...WAFFEN_START[id], art: id });
+  };
   const zahl = (label: string, wert: number, setze: (v: number) => void, min: number, max: number, schritt = 1) => (
     <label className="flex items-center gap-1">{label}
       <input type="number" className="input w-16 py-0.5" min={min} max={max} step={schritt} value={wert} onChange={e => setze(Math.max(min, Math.min(max, +e.target.value || 0)))} /></label>
   );
   return (
     <div className="rounded-lg border border-line p-2 flex flex-col gap-2 text-sm bg-surface-hover/40">
-      <div className="flex flex-wrap gap-1">
-        {BEWEGUNGEN.map(b => <button key={b.id} className={`chip ${o.art === b.id ? "chip-on" : ""}`} title={b.text} onClick={() => setO({ ...o, ...WAFFEN_START[b.id], art: b.id })}>{b.icon} {b.label}</button>)}
+      <div className="flex flex-col gap-1">
+        {BEWEGUNGS_GRUPPEN.map(g => (
+          <div key={g.id} className="flex flex-wrap items-center gap-1">
+            <span className="text-xs text-muted w-20 shrink-0">{g.label}</span>
+            {BEWEGUNGEN.filter(b => (b.gruppe ?? "bewegung") === g.id).map(b => <button key={b.id} className={`chip ${o.art === b.id ? "chip-on" : ""}`} title={b.text} onClick={() => waehle(b.id)}>{b.icon} {b.label}</button>)}
+          </div>
+        ))}
       </div>
-      <p className="text-xs text-muted">{art.text} Das aktuelle Bild wird Bild 1, dahinter kommen die neuen Bilder; ein Tag markiert sie.</p>
+      <p className="text-xs text-muted">{art.text} Das aktuelle Bild wird Bild 1, dahinter kommen die neuen Bilder; {effekt && phasen.length > 1 ? "jeder Abschnitt bekommt einen eigenen Tag." : "ein Tag markiert sie."}</p>
+      {effekt && <div className="text-xs rounded border border-line px-2 py-1 text-muted flex flex-col gap-0.5">
+        {effekt.gruppe === "teleport" && <span>Teleport verändert die Figur auf der aktiven Ebene (mit »alle Ebenen« auf allen). »weg« endet mit leerem Bild, »an« mit der Figur – im Spiel: »weg« abspielen, Figur versetzen, »an« abspielen.</span>}
+        {effekt.gruppe === "heilen" && <span>Zeichen, Ringe und Licht kommen auf die aktive Ebene, ausgerichtet an der Figur auf allen sichtbaren Ebenen. Tipp: erst eine leere Ebene »Effekt« über der Figur anlegen, dann bleibt die Figur unberührt.</span>}
+        {effekt.gruppe === "zauberkreis" && <span>Der Kreis liegt um die Füße der Figur auf allen sichtbaren Ebenen und kommt auf die aktive Ebene (am besten eine eigene). »kreisen« wiederholt sich nahtlos – im Spiel als Schleife abspielen.</span>}
+        <span>Fehlende Farben (hell, dunkel, Weiß) kommen in die Palette.</span>
+        {eng && <span className="text-bad">Die Figur füllt die Leinwand fast aus. Licht, Ringe und Pluszeichen brauchen Platz drumherum: erst Bild → Leinwandgröße vergrößern (etwa aufs Doppelte), sonst werden sie abgeschnitten.</span>}
+      </div>}
       {WAFFEN.includes(o.art) && <div className="flex flex-wrap items-center gap-2 text-xs rounded border border-line px-2 py-1">
         <span className="text-muted flex-1">Die Waffe bewegt die ganze aktive Ebene. Wähl sie mit dem Zauberstab (W) oder Lasso und leg sie auf eine eigene Ebene — dann bleibt die Figur stehen.</span>
         <button className="chip" disabled={!waffeEbene} title={waffeEbene ? "die Auswahl aus diesem Bild auf eine neue Ebene »Waffe« legen" : "erst die Waffe auswählen"} onClick={waffeEbene}>✂️ Auswahl → Ebene »Waffe«</button>
       </div>}
       <div className="flex flex-wrap gap-3 items-center">
-        {zahl("Bilder", o.bilder, v => setO({ ...o, bilder: v }), 2, Math.max(2, Math.min(32, frei)))}
+        {zahl(abschnitte > 1 ? "Bilder je Abschnitt" : "Bilder", o.bilder, v => setO({ ...o, bilder: v }), 2, Math.max(2, Math.min(32, Math.floor(frei / abschnitte))))}
         {zahl("Dauer (ms)", dauer, setDauer, 20, 2000, 10)}
         {o.art === "verschieben" && <>{zahl("dx", o.dx, v => setO({ ...o, dx: v }), -256, 256)}{zahl("dy", o.dy, v => setO({ ...o, dy: v }), -256, 256)}
           <Haken an={o.umlauf} setze={v => setO({ ...o, umlauf: v })} titel="was hinausgleitet, kommt gegenüber wieder herein">Umlauf</Haken></>}
@@ -1783,10 +1807,24 @@ function BewegungsFeld({ p, bild, waffeEbene, frei, los }: { p: Projekt; bild: n
         {(o.art === "drehen" || o.art === "kreiseln") && zahl("Winkel (°)", o.winkel, v => setO({ ...o, winkel: v }), -720, 720, 15)}
         {(o.art === "pulsieren" || o.art === "atmen") && zahl("Stärke (%)", Math.round(o.staerke * 100), v => setO({ ...o, staerke: v / 100 }), 1, 80)}
         {o.art === "farbzyklus" && <>{zahl("Farbe von", o.farbVon, v => setO({ ...o, farbVon: v }), 1, p.palette.length)}{zahl("bis", o.farbBis, v => setO({ ...o, farbBis: v }), 1, p.palette.length)}</>}
+        {effekt && phasen.length > 1 && <label className="flex items-center gap-1">Abschnitte
+          <select className="input py-0.5 text-xs" value={o.phasen ?? "beide"} onChange={e => setO({ ...o, phasen: e.target.value as PhasenWahl })}>
+            <option value="beide">{phasen[0].name} + {phasen[1].name}</option>
+            <option value="erste">nur {phasen[0].name}</option>
+            <option value="zweite">nur {phasen[1].name}</option>
+          </select></label>}
+        {effekt && <label className="flex items-center gap-1" title="Hauptfarbe; hellere und dunklere Töne entstehen daraus">Farbe
+          <input type="color" value={o.farbe ?? effekt.farbe} onChange={e => setO({ ...o, farbe: e.target.value })} />
+          <select className="input text-xs py-0.5 w-20" value="" onChange={e => { if (e.target.value) setO({ ...o, farbe: e.target.value }); }}>
+            <option value="">Palette …</option>
+            {p.palette.map((c, i) => <option key={i} value={c} style={{ background: c }}>{i + 1}: {c}</option>)}
+          </select></label>}
+        {o.art === "heilzahl" && zahl("Zahl", o.zahl ?? 30, v => setO({ ...o, zahl: v }), 0, 9999)}
+        {effekt?.richtung && <Haken an={!!o.links} setze={v => setO({ ...o, links: v })} titel="sonst nach rechts">nach links</Haken>}
         <Haken an={alle} setze={setAlle} titel="sonst bewegt sich nur die aktive Ebene, die anderen bleiben stehen">alle Ebenen</Haken>
-        <button className="btn-primary py-1" disabled={frei < 2} onClick={() => los(o, alle, dauer)}>Erzeugen</button>
+        <button className="btn-primary py-1" disabled={frei < 2 * abschnitte} onClick={() => los(o, alle, dauer)}>Erzeugen</button>
       </div>
-      {frei < 2 && <p className="text-xs text-bad">Es passen keine weiteren Bilder hinein (höchstens {MAX_BILDER}).</p>}
+      {frei < 2 * abschnitte && <p className="text-xs text-bad">Es passen keine weiteren Bilder hinein (höchstens {MAX_BILDER}).</p>}
     </div>
   );
 }
