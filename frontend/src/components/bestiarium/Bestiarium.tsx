@@ -582,7 +582,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       const zeichen = !offen ? "🔒" : fehlt ? DINGE[fehlt.ding]?.icon ?? "🔒" : pfeil;
       const zielName = a.ziel === STADT ? t(ortName(STADT), sprache) : t(REGIONEN[a.ziel]?.name, sprache);
       os.push({ id: `a:${a.ziel}`, p: a.p, art: "ding", durchgang: true, label: `${offen && !fehlt ? "" : `${zeichen} `}${zielName}`,
-        render: () => <span className={`be-ausgang ${offen && !fehlt ? "" : "be-zu"}`} title={zielName} aria-hidden>{zeichen}</span> });
+        // Wohin es geht, steht gleich daneben: Pfeil (oder Schloss bzw. fehlender Reisebedarf) und Name des Gebiets
+        render: () => <span className={`be-ausgang ${offen && !fehlt ? "" : "be-zu"}`} title={zielName} aria-hidden>{zeichen}<b className="be-ausgang-name">{zielName}</b></span> });
     }
     for (const n of leuteHier) {
       const istLexi = n.id === "lexi" && n.figur === "mage";

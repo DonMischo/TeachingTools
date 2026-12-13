@@ -93,7 +93,8 @@ export const KARTEN_CSS = `
 .be-nexus-an{filter:drop-shadow(0 0 9px rgba(104,192,255,.95)) brightness(1.2)}
 .be-nexus-an>i:nth-child(1){animation-duration:2.4s}.be-nexus-an>i:nth-child(2){animation-duration:1.6s}.be-nexus-an>i:nth-child(4){animation-duration:2.9s}
 .be-tuer{font-size:13px;line-height:1;color:#fff3b0;text-shadow:0 0 4px #000,0 0 2px #000;margin-bottom:8px}
-.be-ausgang{font-size:15px;line-height:1;color:#fff;background:rgba(32,96,200,.85);border-radius:8px;padding:4px 6px;margin-bottom:4px;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.be-ausgang{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:15px;line-height:1;color:#fff;background:rgba(32,96,200,.85);border-radius:8px;padding:4px 6px;margin-bottom:4px;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.be-ausgang-name{font-size:12px;font-weight:700}
 .be-ausgang.be-zu{background:rgba(70,70,80,.85)}
 .be-inhalt{transition:opacity .25s, filter .25s}
 .be-verdeckt .be-inhalt{opacity:.55;filter:brightness(.16) saturate(0) drop-shadow(0 0 1px #fff3b0) drop-shadow(0 0 1px #fff3b0) drop-shadow(0 0 3px rgba(255,243,176,.5))}
