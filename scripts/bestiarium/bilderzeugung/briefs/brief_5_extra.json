@@ -1,0 +1,145 @@
+{
+ "furies-erinyes": {
+  "visual": "Three stern winged women in long dark hooded robes with great black feathered wings folded behind them, each holding a burning torch, calm severe faces, hair bound with copper bands, a faint red glow in their eyes.",
+  "scale": "medium",
+  "scale_cue": "Taller than the jagged rocks around them, standing together on a ledge, seen from a low angle.",
+  "habitat": "A rocky cave mouth at the edge of the underworld with a dark slow river, drifting mist and bare black cypress trees.",
+  "time": "night",
+  "light": "warm amber torchlight against deep blue night shadows",
+  "pose": "standing close together on the ledge, torches raised, wings half open",
+  "group": true,
+  "confidence": "medium"
+ },
+ "norns": {
+  "visual": "Three women of different ages in long hooded robes of grey, blue and white wool, carving runes into the bark of an ash tree and weaving threads of golden light between their hands, calm and wise faces.",
+  "scale": "medium",
+  "scale_cue": "Small beside the enormous roots of the world tree rising behind them, seen from a low angle.",
+  "habitat": "At the foot of the enormous roots of a vast ash tree beside a clear spring in a snowy Nordic evening, dusted with frost.",
+  "time": "dusk",
+  "light": "silver-gold twilight with a soft glow from the spring and the threads",
+  "pose": "kneeling and standing around the spring, carving and weaving",
+  "group": true,
+  "confidence": "medium"
+ },
+ "cailleach": {
+  "visual": "A very tall old woman with blue-grey skin, long white hair like frozen waterfalls, a thick plaid shawl rimmed with frost and a gnarled staff, her face stern and ancient, ice crystals in her hair.",
+  "scale": "huge",
+  "scale_cue": "As tall as a hill, striding along a ridge, with small stone cottages far below, seen from a low far-away camera.",
+  "habitat": "A windswept Scottish highland ridge in late winter with heather under snow, a dark loch far below and low clouds.",
+  "time": "dawn",
+  "light": "pale cold dawn light with long blue shadows",
+  "pose": "striking her staff on the ground so that frost spreads across the heather",
+  "group": false,
+  "confidence": "medium"
+ },
+ "mari": {
+  "visual": "A graceful woman with very long black hair, a long red gown and a golden comb, a faint warm red glow around her, her face calm and mysterious.",
+  "scale": "medium",
+  "scale_cue": "About as tall as the cave mouth behind her, seen from a low angle.",
+  "habitat": "The mouth of a limestone cave on a misty Basque Pyrenees mountainside with ferns, mossy rocks and a stream.",
+  "time": "dusk",
+  "light": "low red-gold dusk light with soft mist",
+  "pose": "sitting at the cave mouth, combing her long hair with the golden comb",
+  "group": false,
+  "confidence": "medium"
+ },
+ "glaukos": {
+  "visual": "A bearded old sea god with a seaweed-green beard and hair, wearing a sea-green woven sleeveless tunic that covers his chest, with a shimmering scaled fish tail instead of legs and a fishing net over his shoulder, kind but mysterious eyes.",
+  "scale": "medium",
+  "scale_cue": "As big as a man, rising from the waves beside a small fishing boat, seen from a low angle at water level.",
+  "habitat": "The blue Aegean sea off a rocky Greek coast with white cliffs, olive trees and a small fishing boat.",
+  "time": "dawn",
+  "light": "soft golden sunrise light on the waves",
+  "pose": "rising out of the water beside the boat, holding up one hand in greeting",
+  "group": false,
+  "confidence": "medium"
+ },
+ "thoth": {
+  "visual": "A tall man with the head of a white and black ibis with a long curved beak, wearing a white linen robe over his shoulders with a golden broad collar and a crown with a crescent moon and disk, holding a scribe's palette and a reed pen.",
+  "scale": "medium",
+  "scale_cue": "Human height, standing between two tall temple columns, seen from a low angle.",
+  "habitat": "The moonlit columned courtyard of an ancient Egyptian temple with painted hieroglyph walls, palms and a still pool.",
+  "time": "night",
+  "light": "cool moonlight with warm glow from small oil lamps",
+  "pose": "standing calmly, writing hieroglyphs in the air that glow softly",
+  "group": false,
+  "confidence": "medium"
+ },
+ "bes": {
+  "visual": "A short stocky bearded man with a broad grinning face, a lion-mane headdress with a tall crown of feathers, a spotted lion-skin cape over a linen tunic and bowed legs, holding a small tambourine.",
+  "scale": "small",
+  "scale_cue": "About as tall as a child, standing guard next to a small wooden cradle, seen from a low angle.",
+  "habitat": "A small mud-brick house room in ancient Egypt with painted walls, a wooden cradle, clay lamps and reed mats.",
+  "time": "night",
+  "light": "warm flickering lamplight with deep shadows",
+  "pose": "dancing a little guard dance next to the cradle and shaking the tambourine",
+  "group": false,
+  "confidence": "medium"
+ },
+ "taweret": {
+  "visual": "A standing woman-like figure with the head of a hippopotamus, a round belly, lioness paws as hands, a crocodile tail down her back, a long white linen dress, a wide gold collar and a tall plumed headdress, her expression gentle and watchful.",
+  "scale": "medium",
+  "scale_cue": "About as tall as a person, standing on the river bank between tall papyrus plants, seen from a low angle.",
+  "habitat": "A calm bank of the Nile with tall papyrus reeds, lotus flowers, a small mud-brick house and white egrets.",
+  "time": "dusk",
+  "light": "warm orange dusk light on the water",
+  "pose": "standing protectively with one paw raised in blessing",
+  "group": false,
+  "confidence": "medium"
+ },
+ "sobek": {
+  "visual": "A tall man-like figure with the head of a crocodile, long snout and many small teeth in a calm closed mouth, a white linen robe with a wide golden collar and a crown with a sun disk and two tall feathers, a strong calm posture.",
+  "scale": "medium",
+  "scale_cue": "Human height, standing on a sandy Nile bank beside tall papyrus, seen from a low angle.",
+  "habitat": "The sandy bank of the Nile in ancient Egypt with papyrus, palms, a small boat and a temple on the far shore.",
+  "time": "afternoon",
+  "light": "bright warm afternoon sun glittering on the river",
+  "pose": "standing at the water's edge, holding a golden staff",
+  "group": false,
+  "confidence": "medium"
+ },
+ "bennu": {
+  "visual": "A graceful golden-red heron-like bird with long legs, a long beak, two long slender feathers on its head, shimmering gold and red plumage and a faint glow around it.",
+  "scale": "small",
+  "scale_cue": "About as tall as a child, perched on a tall stone pillar, seen from a low angle.",
+  "habitat": "On top of a small stone pillar in front of an ancient Egyptian sun temple with obelisks, palms and sand.",
+  "time": "dawn",
+  "light": "golden sunrise rays behind the bird",
+  "pose": "perched upright on the pillar, spreading its wings to greet the rising sun",
+  "group": false,
+  "confidence": "medium"
+ },
+ "long-chinese-dragon": {
+  "visual": "A long serpentine Chinese dragon with a body of shimmering jade-green and gold scales, a mane, two branching antlers, long whiskers, four clawed legs, a pearl held near its jaw, a calm wise face.",
+  "scale": "huge",
+  "scale_cue": "Far longer than the mountains' peaks beneath it, winding in an S-shape through the clouds, seen from far below.",
+  "habitat": "In the sky among swirling clouds above steep misty Chinese mountains with pagoda roofs far below.",
+  "time": "dusk",
+  "light": "soft red-gold dusk light on the clouds",
+  "pose": "soaring through the clouds, its long body in a great curve",
+  "group": false,
+  "confidence": "medium"
+ },
+ "raven": {
+  "visual": "A large glossy black raven with a sly clever look, a strong beak and sharp eyes, carrying a small glowing golden ball in its beak.",
+  "scale": "small",
+  "scale_cue": "About as big as a child's torso, flying low over the water, seen from the side.",
+  "habitat": "Over a misty Pacific Northwest coast with dark cedar forest, grey rocks and calm water at the edge of the sea.",
+  "time": "dawn",
+  "light": "the first light of dawn glowing on the golden ball and the mist",
+  "pose": "flying low over the water with the golden ball in its beak",
+  "group": false,
+  "confidence": "medium"
+ },
+ "mimic": {
+  "visual": "A sturdy wooden treasure chest with iron bands that has come to life, its lid open like a mouth with rows of wooden teeth and a long red tongue, two glowing eyes under the lid, short stubby legs, gold coins spilling out.",
+  "scale": "small",
+  "scale_cue": "About as big as a large dog, sitting in the middle of a stone passage, seen from a low angle.",
+  "habitat": "A dark stone dungeon passage with torches in iron holders, cobwebs and a few scattered gold coins.",
+  "time": "any",
+  "light": "warm torchlight with dark corners",
+  "pose": "pretending to be a treasure chest, with its lid just opening into a grin",
+  "group": false,
+  "confidence": "medium"
+ }
+}

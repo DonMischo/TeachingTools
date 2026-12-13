@@ -1,0 +1,732 @@
+[
+ {
+  "id": "wolpertinger",
+  "name": "Wolpertinger",
+  "category": "antlered hare creature",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "forest",
+  "game_area": "oldwood",
+  "class": "beast"
+ },
+ {
+  "id": "elwetritsche",
+  "name": "Elwetritsch",
+  "category": "fabled antlered bird",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "beast"
+ },
+ {
+  "id": "heinzelmaennchen",
+  "name": "Heinzelmännchen",
+  "category": "helpful house gnome",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "village",
+  "game_area": "workshops",
+  "class": "wild"
+ },
+ {
+  "id": "kelpie",
+  "name": "Kelpie / Each-uisge",
+  "category": "scottish water horse",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "waters",
+  "game_area": "lakes",
+  "class": "folk"
+ },
+ {
+  "id": "selkie",
+  "name": "Selkie",
+  "category": "seal woman",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "folk"
+ },
+ {
+  "id": "dullahan",
+  "name": "Dullahan",
+  "category": "headless rider knight",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "graveyard",
+  "game_area": "roads",
+  "class": "spirit"
+ },
+ {
+  "id": "draugr",
+  "name": "Draugr",
+  "category": "norse burial guardian",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "graveyard",
+  "game_area": "graves",
+  "class": "spirit"
+ },
+ {
+  "id": "minotaur",
+  "name": "Minotaur",
+  "category": "bull-headed warrior",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "caves",
+  "game_area": "labyrinth",
+  "class": "beast"
+ },
+ {
+  "id": "cerberos",
+  "name": "Cerberus",
+  "category": "three-headed hound",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "graveyard",
+  "game_area": "underworld",
+  "class": "beast"
+ },
+ {
+  "id": "sphinx",
+  "name": "Sphinx",
+  "category": "winged lion sphinx",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "desert",
+  "game_area": "temples",
+  "class": "beast"
+ },
+ {
+  "id": "cyclope",
+  "name": "Cyclopes",
+  "category": "one-eyed giant",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "caves",
+  "game_area": "mines",
+  "class": "folk"
+ },
+ {
+  "id": "centaur",
+  "name": "Centaurs",
+  "category": "human-horse centaur",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "forest",
+  "game_area": "oldwood",
+  "class": "beast"
+ },
+ {
+  "id": "dryad",
+  "name": "Nymphs (Dryads)",
+  "category": "tree nymph",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "wild"
+ },
+ {
+  "id": "pegasus",
+  "name": "Pegasus",
+  "category": "winged white horse",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "sky",
+  "game_area": "clouds",
+  "class": "beast"
+ },
+ {
+  "id": "banshee",
+  "name": "Banshee",
+  "category": "irish keening spirit",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "moor",
+  "game_area": "marsh",
+  "class": "spirit"
+ },
+ {
+  "id": "leprechaun",
+  "name": "Leprechaun",
+  "category": "irish shoemaker sprite",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "castle",
+  "game_area": "ruins",
+  "class": "wild"
+ },
+ {
+  "id": "brownie",
+  "name": "Brownie",
+  "category": "scottish house spirit",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild"
+ },
+ {
+  "id": "pixie",
+  "name": "Pixie",
+  "category": "cornish pixie",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "moor",
+  "game_area": "moorland",
+  "class": "wild"
+ },
+ {
+  "id": "nessie",
+  "name": "Loch Ness Monster",
+  "category": "loch lake monster",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "waters",
+  "game_area": "lakes",
+  "class": "beast"
+ },
+ {
+  "id": "werewolf",
+  "name": "Werewolf",
+  "category": "wolf man",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "folk"
+ },
+ {
+  "id": "unicorn",
+  "name": "Unicorn",
+  "category": "magical unicorn",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "beast"
+ },
+ {
+  "id": "elf",
+  "name": "Elf",
+  "category": "woodland elf",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "mythic_forest",
+  "game_area": "fairy_mounds",
+  "class": "wild"
+ },
+ {
+  "id": "fairy",
+  "name": "Fairy",
+  "category": "winged fairy",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "mythic_forest",
+  "game_area": "fairy_mounds",
+  "class": "wild"
+ },
+ {
+  "id": "troll",
+  "name": "Troll",
+  "category": "mountain troll",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "folk"
+ },
+ {
+  "id": "dwarf",
+  "name": "Dwarf",
+  "category": "mountain dwarf",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "caves",
+  "game_area": "mines",
+  "class": "folk"
+ },
+ {
+  "id": "goblin",
+  "name": "Goblin",
+  "category": "forest goblin",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "dark_forest",
+  "game_area": "deep",
+  "class": "wild"
+ },
+ {
+  "id": "ogre",
+  "name": "Ogre",
+  "category": "fairy-tale ogre",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "castle",
+  "game_area": "ruins",
+  "class": "folk"
+ },
+ {
+  "id": "basilisk",
+  "name": "Basilisk",
+  "category": "serpent-lizard king",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "desert",
+  "game_area": "desert",
+  "class": "beast"
+ },
+ {
+  "id": "cockatrice",
+  "name": "Cockatrice",
+  "category": "rooster dragon",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "castle",
+  "game_area": "towers",
+  "class": "beast"
+ },
+ {
+  "id": "griffin",
+  "name": "Griffin",
+  "category": "eagle-lion griffin",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "beast"
+ },
+ {
+  "id": "phoenix",
+  "name": "Phoenix",
+  "category": "fire bird",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "desert",
+  "game_area": "desert",
+  "class": "beast"
+ },
+ {
+  "id": "manticore",
+  "name": "Manticore",
+  "category": "winged lion beast",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "beast"
+ },
+ {
+  "id": "sea-serpent",
+  "name": "Sea Serpent",
+  "category": "sea serpent",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "beast"
+ },
+ {
+  "id": "gargoyle",
+  "name": "Gargoyle",
+  "category": "stone gargoyle",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "castle",
+  "game_area": "towers",
+  "class": "beast"
+ },
+ {
+  "id": "will-o-the-wisp",
+  "name": "Will-o'-the-wisp",
+  "category": "marsh light spirit",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "moor",
+  "game_area": "marsh",
+  "class": "wild"
+ },
+ {
+  "id": "roc",
+  "name": "Rukh (Roc)",
+  "category": "giant eagle",
+  "culture": "Middle East",
+  "country_region": "",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "beast"
+ },
+ {
+  "id": "ifrit",
+  "name": "Ifrit / Marid",
+  "category": "fire jinn",
+  "culture": "Middle East",
+  "country_region": "",
+  "game_region": "caves",
+  "game_area": "labyrinth",
+  "class": "shadow"
+ },
+ {
+  "id": "marid",
+  "name": "Marid",
+  "category": "sea jinn",
+  "culture": "Middle East",
+  "country_region": "",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "shadow"
+ },
+ {
+  "id": "jinn",
+  "name": "Jinn",
+  "category": "desert jinn",
+  "culture": "Middle East",
+  "country_region": "",
+  "game_region": "desert",
+  "game_area": "desert",
+  "class": "shadow"
+ },
+ {
+  "id": "naga",
+  "name": "Naga",
+  "category": "serpent woman",
+  "culture": "South Asia",
+  "country_region": "",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "beast"
+ },
+ {
+  "id": "yaksha",
+  "name": "Yaksha / Yakshi",
+  "category": "forest spirit guardian",
+  "culture": "South Asia",
+  "country_region": "",
+  "game_region": "mythic_forest",
+  "game_area": "sacred_groves",
+  "class": "wild"
+ },
+ {
+  "id": "yeti",
+  "name": "Yeti (Migoi, Meh-teh)",
+  "category": "snow giant",
+  "culture": "Himalaya and Tibet",
+  "country_region": "",
+  "game_region": "ice",
+  "game_area": "snow",
+  "class": "beast"
+ },
+ {
+  "id": "kappa",
+  "name": "Kappa",
+  "category": "river water spirit",
+  "culture": "East Asia",
+  "country_region": "",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "wild"
+ },
+ {
+  "id": "kitsune-fox-form",
+  "name": "Kitsune",
+  "category": "nine-tailed fox",
+  "culture": "East Asia",
+  "country_region": "",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "folk"
+ },
+ {
+  "id": "oni",
+  "name": "Oni",
+  "category": "horned ogre",
+  "culture": "East Asia",
+  "country_region": "",
+  "game_region": "caves",
+  "game_area": "deep_caves",
+  "class": "shadow"
+ },
+ {
+  "id": "yuki-onna",
+  "name": "Yuki-onna",
+  "category": "snow lady",
+  "culture": "East Asia",
+  "country_region": "",
+  "game_region": "ice",
+  "game_area": "snow",
+  "class": "wild"
+ },
+ {
+  "id": "qilin",
+  "name": "Qilin",
+  "category": "lucky unicorn deer",
+  "culture": "East Asia",
+  "country_region": "",
+  "game_region": "sky",
+  "game_area": "clouds",
+  "class": "beast"
+ },
+ {
+  "id": "fenghuang",
+  "name": "Fenghuang",
+  "category": "Chinese phoenix",
+  "culture": "East Asia",
+  "country_region": "",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "beast"
+ },
+ {
+  "id": "menehune",
+  "name": "Menehune",
+  "category": "Hawaiian little builder",
+  "culture": "Oceania",
+  "country_region": "",
+  "game_region": "rainforest",
+  "game_area": "canopy",
+  "class": "wild"
+ },
+ {
+  "id": "aziza",
+  "name": "Aziza",
+  "category": "forest helper spirit",
+  "culture": "Africa",
+  "country_region": "",
+  "game_region": "mythic_forest",
+  "game_area": "sacred_groves",
+  "class": "wild"
+ },
+ {
+  "id": "ghoul",
+  "name": "Ghoul (Ghul)",
+  "category": "graveyard shapeshifter",
+  "culture": "Africa",
+  "country_region": "",
+  "game_region": "graveyard",
+  "game_area": "graves",
+  "class": "spirit"
+ },
+ {
+  "id": "wendigo",
+  "name": "Wendigo",
+  "category": "winter forest spirit",
+  "culture": "Americas",
+  "country_region": "",
+  "game_region": "dark_forest",
+  "game_area": "deep",
+  "class": "shadow"
+ },
+ {
+  "id": "thunderbird",
+  "name": "Thunderbird",
+  "category": "storm bird spirit",
+  "culture": "Americas",
+  "country_region": "",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "divine"
+ },
+ {
+  "id": "bigfoot",
+  "name": "Bigfoot / Sasquatch",
+  "category": "forest ape-man",
+  "culture": "Modern folklore",
+  "country_region": "",
+  "game_region": "dark_forest",
+  "game_area": "deep",
+  "class": "beast"
+ },
+ {
+  "id": "abaddon",
+  "name": "Abaddon",
+  "category": "angel of the abyss",
+  "culture": "Middle East",
+  "country_region": "",
+  "game_region": "graveyard",
+  "game_area": "underworld",
+  "class": "shadow"
+ },
+ {
+  "id": "airavata",
+  "name": "Airavata",
+  "category": "white sky elephant",
+  "culture": "South Asia",
+  "country_region": "",
+  "game_region": "sky",
+  "game_area": "clouds",
+  "class": "beast"
+ },
+ {
+  "id": "alraune",
+  "name": "Alraune",
+  "category": "mandrake plant spirit",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "moor",
+  "game_area": "moorland",
+  "class": "wild"
+ },
+ {
+  "id": "angel",
+  "name": "Angel",
+  "category": "heavenly messenger",
+  "culture": "Middle East",
+  "country_region": "",
+  "game_region": "sky",
+  "game_area": "heavens",
+  "class": "divine"
+ },
+ {
+  "id": "asrai",
+  "name": "Asrai",
+  "category": "water fairy",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "waters",
+  "game_area": "lakes",
+  "class": "wild"
+ },
+ {
+  "id": "baal",
+  "name": "Baal",
+  "category": "storm god",
+  "culture": "Middle East",
+  "country_region": "",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "divine"
+ },
+ {
+  "id": "blue-men-of-minch",
+  "name": "Blue Men of the Minch",
+  "category": "sea storm spirits",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "wild"
+ },
+ {
+  "id": "coffee_spirit",
+  "name": "Coffee Spirit",
+  "category": "coffee cup spirit",
+  "culture": "Modern folklore",
+  "country_region": "",
+  "game_region": "village",
+  "game_area": "workshops",
+  "class": "folk"
+ },
+ {
+  "id": "dark-elf",
+  "name": "Dark Elf",
+  "category": "cave elf",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "caves",
+  "game_area": "deep_caves",
+  "class": "folk"
+ },
+ {
+  "id": "faun",
+  "name": "Faun",
+  "category": "woodland goat spirit",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "beast"
+ },
+ {
+  "id": "hobgoblin",
+  "name": "Hobgoblin",
+  "category": "farm house goblin",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "wild"
+ },
+ {
+  "id": "imp",
+  "name": "Imp",
+  "category": "little red imp",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "castle",
+  "game_area": "halls",
+  "class": "shadow"
+ },
+ {
+  "id": "jiaoren",
+  "name": "Jiaoren",
+  "category": "pearl mermaid",
+  "culture": "East Asia",
+  "country_region": "",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "beast"
+ },
+ {
+  "id": "kirke",
+  "name": "Circe",
+  "category": "island sorceress",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "folk"
+ },
+ {
+  "id": "lich",
+  "name": "Lich",
+  "category": "undead sorcerer",
+  "culture": "Modern folklore",
+  "country_region": "",
+  "game_region": "castle",
+  "game_area": "towers",
+  "class": "spirit"
+ },
+ {
+  "id": "mephisto",
+  "name": "Mephistopheles",
+  "category": "clever devil",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "castle",
+  "game_area": "halls",
+  "class": "shadow"
+ },
+ {
+  "id": "mummy",
+  "name": "Mummy",
+  "category": "linen mummy",
+  "culture": "Modern folklore",
+  "country_region": "",
+  "game_region": "desert",
+  "game_area": "temples",
+  "class": "spirit"
+ },
+ {
+  "id": "orc",
+  "name": "Orc",
+  "category": "desert orc warrior",
+  "culture": "Modern folklore",
+  "country_region": "",
+  "game_region": "desert",
+  "game_area": "desert",
+  "class": "folk"
+ },
+ {
+  "id": "shellycoat",
+  "name": "Shellycoat",
+  "category": "river shell spirit",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "wild"
+ }
+]

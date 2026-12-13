@@ -1,0 +1,66 @@
+{
+ "kongamato": {
+  "visual": "A flying creature with bare reddish skin and no feathers at all, leathery bat-like membrane wings stretched over long finger bones like a pterosaur, a long toothed beak and a narrow body, stylised and not frightening.",
+  "extra": "Absolutely no feathers anywhere: the wings are bare leathery skin membranes.",
+  "negative": "feathers, feathered wings, bird plumage, eagle, hawk, owl",
+  "group": false
+ },
+ "camazotz": {
+  "extra": "Two long plain wooden bamboo blowguns lie on the stone floor under the bat god; there are no firearms anywhere.",
+  "negative": "rifle, gun, firearm, flintlock, musket, pistol",
+  "group": false
+ },
+ "mapinguari": {
+  "visual": "A big shaggy reddish-brown ape-like beast standing on two legs, with exactly ONE large round eye in the middle of its forehead and no other eyes, a wide friendly toothy mouth in the middle of its belly, long fur and hooked claws, stylised and not scary.",
+  "extra": "A single cyclops eye sits in the centre of the forehead, and the belly has a mouth.",
+  "negative": "two eyes, gorilla face, orangutan, normal ape face, human face",
+  "group": false
+ },
+ "ukuku": {
+  "visual": "Ukuku pilgrim dancers: bear-like figures in thick, stringy black and white fur-like coats with knitted wool masks covering their faces and colourful woven bands.",
+  "extra": "Show exactly three ukuku dancers climbing together in the foreground, close to the camera.",
+  "negative": "real bear face, bear head, single figure, one dancer",
+  "group": true
+ },
+ "la-patasola": {
+  "visual": "A tall woman with long black hair and a long white dress, balancing on a single leg that ends in a small hoof; the long dress hangs over that one leg; pale, solemn face, stylised and dignified.",
+  "extra": "She has only ONE leg, ending in a small hoof, and there is no second leg at all.",
+  "negative": "two legs, both feet, standing on two feet, second leg",
+  "group": false
+ },
+ "mothman": {
+  "visual": "A tall dark grey winged humanoid with large glowing red eyes, broad folded wings and a sleek body with a smooth, featureless face and no horns, stylised and mysterious.",
+  "extra": "The whole scene is a deep black night with stars and thick river fog, lit only by cold blue moonlight and the red glow of its eyes.",
+  "light": "deep black night sky full of stars, thick river fog, only cold blue moonlight and the red glow of its eyes",
+  "time": "midnight",
+  "negative": "daylight, sunset, dawn, blue sky, pink clouds, horns, visible face features, warm light",
+  "group": false
+ },
+ "mandrake": {
+  "visual": "A tiny plant creature, hand-sized, with a human-shaped brown root body, short arms and legs, a face with an open mouth and a rosette of dark green leaves on its head.",
+  "extra": "Macro view at ground level: tall grass blades and violet flowers tower far above it; far away in the distance a tiny leashed dog and a gallows hill on the horizon.",
+  "scale": "tiny",
+  "scale_cue": "Hand-sized, with grass blades and violet flowers towering far above its head, seen from just above the ground in a macro view, a dog tiny and far away behind it.",
+  "negative": "human-sized figure, large figure, dog close by, tall figure",
+  "group": false
+ },
+ "piuchen": {
+  "visual": "A legless winged serpent: a long, thin, dark green scaly snake body with no legs and no arms, bat-like wings and a small head with glowing eyes, only as long as a man's arm.",
+  "extra": "It is tiny, far smaller than the barn roof, a small dark shape in the sky seen from a distance.",
+  "scale_cue": "Only arm-length, a tiny dark shape flying far away above the ridge of a huge wooden barn, seen from a wide, distant view.",
+  "negative": "dragon, legs, claws, large dragon, wyvern, huge creature, big wings",
+  "group": false
+ },
+ "space-wolf": {
+  "extra": "Show exactly three wolf-headed warriors standing together on the glacier, with a snow-covered rock beside them that reaches chest height.",
+  "negative": "single warrior, one warrior",
+  "group": true
+ },
+ "cumacanga": {
+  "extra": "The flaming head is small, only melon-sized, floating low just above the reeds, many times smaller than the stilt hut beside it.",
+  "scale": "tiny",
+  "scale_cue": "A melon-sized flaming head floating at the height of the reeds right next to a stilt hut that is many times larger than it, seen from a low camera.",
+  "negative": "giant head, huge head, head high in the sky, head as large as the hut",
+  "group": false
+ }
+}

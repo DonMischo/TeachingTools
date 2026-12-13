@@ -1,0 +1,4 @@
+{
+ "centaur": {"extra": "It is ONE creature: the body of a dark brown horse with four horse legs and a horse tail, and where a horse's neck would be, the upper body of a young man with a human head with long brown hair, a human face, human arms, wearing a green sleeveless tunic and holding a bow.", "negative": "horse head, rider, saddle, man riding a horse, two beings, bare chest"},
+ "ogre": {"extra": "Exactly one ogre alone in the picture: a hulking pale-green ogre with a wide flat nose, small tusks and messy brown hair, wearing a patched brown leather tunic with a rope belt covering his chest, holding a rough wooden club.", "negative": "two ogres, second creature, small companion, Shrek, bare chest, bare torso, naked"}
+}

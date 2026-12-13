@@ -1,0 +1,11 @@
+{
+ "golem": {"extra": "The clay giant wears a rough brown cloth tunic that covers his chest, belly and hips down to the knees.", "negative": "bare chest, naked, nudity, bare skin, abs, navel"},
+ "mimi": {"extra": "The thin spirit wears a long simple ochre-coloured dress with white painted line patterns on the cloth, covering shoulders to knees; only the face, hands and feet show painted white lines.", "negative": "naked, nudity, bare skin, bare torso, bodysuit"},
+ "masalai": {"extra": "The figure wears a simple green leaf-patterned tunic that covers his chest and shoulders; the lower body is a big coiled green snake.", "negative": "bare chest, bare torso, abs, naked, nudity, bare skin"},
+ "merman": {"extra": "He wears a sea-green scaled sleeveless tunic with shell shoulder pieces that fully covers his chest and belly.", "negative": "bare chest, bare torso, abs, naked, nudity, bare skin, muscular chest"},
+ "glaukos": {"extra": "He wears a seaweed-green woven tunic with long sleeves that fully covers his chest and arms, a fishing net over his shoulder.", "negative": "bare chest, bare torso, abs, naked, nudity, bare skin, muscular chest"},
+ "typhon-and-echidna": {"extra": "The snake woman wears a long scaled green dress with a high neckline that covers her chest and shoulders; the giant storm figure is shown as a huge dark cloud-shaped creature with black wings and arms of smoke.", "negative": "bare chest, bare torso, abs, naked, nudity, bare skin"},
+ "aitu": {"extra": "The glowing man wears a short-sleeved tapa cloth shirt with a leaf lei and a wrapped skirt, so his chest and shoulders are covered.", "negative": "bare chest, bare torso, naked, nudity, bare skin"},
+ "taotaomona": {"extra": "The glowing person wears a short-sleeved white woven shirt with a flower lei and a wrapped skirt, so the chest and shoulders are covered.", "negative": "bare chest, bare torso, naked, nudity, bare skin"},
+ "quinametzin": {"extra": "Both giants wear plain cotton tunics with woven bands that cover their chests and shoulders, plus cloaks; only forearms and legs show.", "negative": "bare chest, bare torso, abs, naked, nudity, bare skin"}
+}

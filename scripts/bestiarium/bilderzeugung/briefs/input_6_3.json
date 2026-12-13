@@ -1,0 +1,338 @@
+[
+{
+"id": "ghoul",
+"name": {
+"de": "Ghul (Ghoul)",
+"en": "Ghoul (Ghul)"
+},
+"klasse": "spirit",
+"kultur": "Africa",
+"region": "graveyard",
+"gebiet": "graves",
+"sprite": "ghul",
+"sprite_info": "Ghule stammen aus arabischen Sagen und treiben sich auf Friedhöfen herum.",
+"hintergrund": "Shape-shifter of the Arabian desert that lures travellers off their path. The graveyard image came from European translations.",
+"wiki": "The ghoul is a shape-shifter of Arabian tradition that lurks in lonely places and graveyards. It belongs to the jinn-like beings."
+},
+{
+"id": "wendigo",
+"name": {
+"de": "Wendigo",
+"en": "Wendigo"
+},
+"klasse": "shadow",
+"kultur": "Americas",
+"region": "dark_forest",
+"gebiet": "deep",
+"sprite": "wendigo",
+"sprite_info": "Ein Wintergeist aus Sagen der Algonkin-Völker Nordamerikas, Sinnbild für Hunger und Kälte.",
+"hintergrund": "A winter spirit of Algonquian peoples: a warning against greed and hunger. Antlers are modern.",
+"wiki": "The wendigo (windigo) is a dangerous being in the traditions of Algonquian-speaking peoples such as the Ojibwe, Cree, Naskapi and Innu. It belongs to living cultures."
+},
+{
+"id": "thunderbird",
+"name": {
+"en": "Thunderbird"
+},
+"klasse": "divine",
+"kultur": "Americas",
+"region": "mountains",
+"gebiet": "peaks",
+"sprite": "donnervogel",
+"sprite_info": "Bei vielen indigenen Völkern Nordamerikas macht der Donnervogel mit seinen Flügeln das Gewitter.",
+"hintergrund": "A mighty being whose wingbeats thunder; told differently by many peoples of North America.",
+"wiki": "The thunderbird is a mighty being in the traditions of many Indigenous peoples of North America. It is told differently from people to people."
+},
+{
+"id": "bigfoot",
+"name": {
+"de": "Bigfoot / Sasquatch",
+"en": "Bigfoot / Sasquatch"
+},
+"klasse": "beast",
+"kultur": "Modern folklore",
+"region": "dark_forest",
+"gebiet": "deep",
+"sprite": "bigfoot",
+"sprite_info": "Der Waldmensch Nordamerikas – angebliche Fußspuren gibt es viele, Beweise keine.",
+"hintergrund": "A huge, hairy creature of North American forests. There is no proof.",
+"wiki": "Bigfoot (Sasquatch) is a hairy, human-like creature said to live in North American forests. Scientists do not consider the evidence credible."
+},
+{
+"id": "abaddon",
+"name": {
+"de": "Abaddon",
+"en": "Abaddon"
+},
+"klasse": "shadow",
+"kultur": "Middle East",
+"region": "graveyard",
+"gebiet": "underworld",
+"sprite": "abaddon",
+"sprite_info": "Abaddon ist in alten Schriften der Name eines Engels des Abgrunds.",
+"hintergrund": "Hebrew for 'destruction': first a name for the realm of the dead, later the angel of the abyss in Revelation.",
+"wiki": "Abaddon is a name from the Bible. It first meant a place of destruction and later also became the name of an angel of the abyss."
+},
+{
+"id": "airavata",
+"name": {
+"en": "Airavata"
+},
+"klasse": "beast",
+"kultur": "South Asia",
+"region": "sky",
+"gebiet": "clouds",
+"sprite": "airavata",
+"sprite_info": "Der weiße Elefant trägt in indischen Sagen den Gewittergott Indra.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "alraune",
+"name": {
+"de": "Alraune",
+"en": "Alraune"
+},
+"klasse": "wild",
+"kultur": "Europe",
+"region": "moor",
+"gebiet": "moorland",
+"sprite": "alraune",
+"sprite_info": "Die Alraune ist eine echte Pflanze; ihre Wurzel sieht aus wie ein kleiner Mensch.",
+"hintergrund": "A human-shaped root once kept as a lucky charm. A later novel turned it into a mysterious woman.",
+"wiki": "Alraune is the German word for the mandrake, a plant whose forked root can look like a small person. In legends it became a lucky little root man, and later, in a novel, a mysterious young woman."
+},
+{
+"id": "angel",
+"name": {
+"en": "Angel"
+},
+"klasse": "divine",
+"kultur": "Middle East",
+"region": "sky",
+"gebiet": "heavens",
+"sprite": "engel",
+"sprite_info": "Engel sind in vielen Religionen Boten zwischen Himmel und Erde.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "asrai",
+"name": {
+"de": "Asrai",
+"en": "Asrai"
+},
+"klasse": "wild",
+"kultur": "Europe",
+"region": "waters",
+"gebiet": "lakes",
+"sprite": "asrai",
+"sprite_info": "Englische Wasserfeen, die im Sonnenlicht zu Wasser zerfließen.",
+"hintergrund": "Shy water fairy that melts into a puddle in sunlight. Her story is only about 150 years old.",
+"wiki": "The asrai is a shy water fairy that cannot survive capture or sunlight. She is one of the young legendary figures of England."
+},
+{
+"id": "baal",
+"name": {
+"en": "Baal"
+},
+"klasse": "divine",
+"kultur": "Middle East",
+"region": "mountains",
+"gebiet": "peaks",
+"sprite": "baal",
+"sprite_info": "Baal war ein Gott im alten Syrien; spätere Sagen machten einen Dämonenfürsten daraus.",
+"hintergrund": "'Baal' means 'lord'. It was used above all for the ancient storm and fertility god.",
+"wiki": "'Baal' was a Northwest Semitic title meaning 'lord' or 'owner'. Later it was used mainly for gods, especially the storm and fertility god Hadad."
+},
+{
+"id": "blue-men-of-minch",
+"name": {
+"en": "Blue Men of the Minch"
+},
+"klasse": "wild",
+"kultur": "Europe",
+"region": "sea",
+"gebiet": "coast",
+"sprite": "blaue_maenner",
+"sprite_info": "Sturmgeister vor Schottland, die Seeleute mit Reimrätseln prüfen.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "coffee_spirit",
+"name": {
+"de": "Kaffeegeist",
+"en": "Coffee Spirit"
+},
+"klasse": "folk",
+"kultur": "Modern folklore",
+"region": "village",
+"gebiet": "workshops",
+"sprite": "kaffeegeist",
+"sprite_info": "Ausgedacht: Er duftet nach Kardamom – Kaffee kam einst über Arabien in die Welt.",
+"hintergrund": "An invented spirit of coffee: warmth, comfort and alertness. It rises from the steam of a cup.",
+"wiki": "The Coffee Spirit is an invented being. It stands for warmth, alertness and a cosy morning."
+},
+{
+"id": "dark-elf",
+"name": {
+"de": "Dunkelelf",
+"en": "Dark Elf"
+},
+"klasse": "folk",
+"kultur": "Europe",
+"region": "caves",
+"gebiet": "deep_caves",
+"sprite": "dunkelelf",
+"sprite_info": "Die nordische Sage kennt Licht- und Dunkelelfen, die unter der Erde wohnen.",
+"hintergrund": "Norse sources mention dark elves only briefly. Their realm of cave cities comes from modern games and novels.",
+"wiki": "Dark elves are elves linked with darkness and the world below the earth. The name comes from Norse mythology, the image we know today almost entirely from modern fantasy."
+},
+{
+"id": "faun",
+"name": {
+"de": "Faun",
+"en": "Faun"
+},
+"klasse": "beast",
+"kultur": "Europe",
+"region": "forest",
+"gebiet": "woods",
+"sprite": "faun",
+"sprite_info": "Der Faun mit Bocksbeinen ist ein Waldgeist aus der römischen Sage.",
+"hintergrund": "Woodland spirit of Roman myth: human above, goat below. A companion of shepherds and their herds.",
+"wiki": "A faun is a being from Roman myth, half human and half goat. He belongs to the woods, fields and herds."
+},
+{
+"id": "hobgoblin",
+"name": {
+"de": "Hobgoblin",
+"en": "Hobgoblin"
+},
+"klasse": "wild",
+"kultur": "Europe",
+"region": "village",
+"gebiet": "farm",
+"sprite": "hobgoblin",
+"sprite_info": "Der Hobgoblin ist der größere, meist gutmütige Vetter des Goblins.",
+"hintergrund": "Originally an English house spirit, helpful and mischievous. The big warrior comes from games.",
+"wiki": "The hobgoblin is a house spirit of English folklore. It was once seen as helpful and later more as mischievous."
+},
+{
+"id": "imp",
+"name": {
+"de": "Imp",
+"en": "Imp"
+},
+"klasse": "shadow",
+"kultur": "Europe",
+"region": "castle",
+"gebiet": "halls",
+"sprite": "imp",
+"sprite_info": "Imps sind kleine, lästige Kobolde aus englischen Sagen.",
+"hintergrund": "Small cheeky devil or familiar of witches. The word once meant a young shoot or a child.",
+"wiki": "An imp is a small, cheeky, devil-like being from European folk belief."
+},
+{
+"id": "jiaoren",
+"name": {
+"en": "Jiaoren"
+},
+"klasse": "beast",
+"kultur": "East Asia",
+"region": "sea",
+"gebiet": "ocean",
+"sprite": "jiaoren",
+"sprite_info": "Chinesische Meerleute, deren Tränen zu Perlen werden.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "kirke",
+"name": {
+"en": "Circe"
+},
+"klasse": "folk",
+"kultur": "Europe",
+"region": "sea",
+"gebiet": "ocean",
+"sprite": "kirke",
+"sprite_info": "Die Zauberin Kirke verwandelte in der Odyssee die Gefährten des Odysseus in Schweine.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "lich",
+"name": {
+"de": "Lich",
+"en": "Lich"
+},
+"klasse": "spirit",
+"kultur": "Modern folklore",
+"region": "castle",
+"gebiet": "towers",
+"sprite": "lich",
+"sprite_info": "Ein untoter Zauberer aus Fantasy-Spielen.",
+"hintergrund": "Undead sorcerer who cheats death by hiding his soul in an object.",
+"wiki": "A lich is an undead sorcerer from fantasy stories and games. He has used magic to cheat death."
+},
+{
+"id": "mephisto",
+"name": {
+"de": "Mephistopheles",
+"en": "Mephistopheles"
+},
+"klasse": "shadow",
+"kultur": "Europe",
+"region": "castle",
+"gebiet": "halls",
+"sprite": "mephisto",
+"sprite_info": "Der Teufel aus Goethes »Faust« – der Gelehrte Faust schließt mit ihm eine Wette ab.",
+"hintergrund": "Witty devil of the Faust legend who bargains for Faust's soul. First printed in 1587, made world-famous by Goethe.",
+"wiki": "Mephistopheles is the devil who makes a bargain with the scholar Faust in the Faust legend."
+},
+{
+"id": "mummy",
+"name": {
+"en": "Mummy"
+},
+"klasse": "spirit",
+"kultur": "Modern folklore",
+"region": "desert",
+"gebiet": "temples",
+"sprite": "mumie",
+"sprite_info": "Im alten Ägypten wurden Tote einbalsamiert und in Leinenbinden gewickelt.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "orc",
+"name": {
+"en": "Orc"
+},
+"klasse": "folk",
+"kultur": "Modern folklore",
+"region": "desert",
+"gebiet": "desert",
+"sprite": "ork",
+"sprite_info": "Orks wurden durch die Bücher von J. R. R. Tolkien bekannt.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "shellycoat",
+"name": {
+"de": "Shellycoat",
+"en": "Shellycoat"
+},
+"klasse": "wild",
+"kultur": "Europe",
+"region": "waters",
+"gebiet": "rivers",
+"sprite": "shellycoat",
+"sprite_info": "Ein schottischer Bachgeist, dessen Muschelmantel bei jedem Schritt klappert.",
+"hintergrund": "Scottish stream spirit in a rattling coat of shells that leads travellers astray for fun.",
+"wiki": "The shellycoat is a mischievous water spirit from Scotland and northern England. It haunts rivers and streams, mostly on Scotland's east coast."
+}
+]

@@ -1,0 +1,2959 @@
+[
+ {
+  "id": "h-tchen-h-dekin",
+  "name": "Hütchen (Hödeken)",
+  "category": "household spirit",
+  "culture": "Europe",
+  "country_region": "germany",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "Felt-hatted goblin of Lower Saxony, either a loyal helper or a vengeful trickster.",
+  "stands_for": "Reciprocity and respect between households and spirits.",
+  "interpretations": [
+   "Loyal to those who treat him well and vengeful to those who break trust, so the tales teach fair dealing."
+  ],
+  "wiki": {
+   "summary": "Hütchen, also called Hödeken or Hödekin, is a goblin-like figure from the Leinebergland in Lower Saxony. He is said to wear a small felt hat, which gave him his name.",
+   "origin_and_history": "The legends tell of Winzenburg castle and the bishop of Hildesheim. Hödeken is said to have carried messages between the two places. When the last Count of Winzenburg died, he rushed the news along the path now called the Rennstieg. The Brothers Grimm wrote down his stories in their 1816 collection of legends.",
+   "stories_and_traits": "At the bishop's court he keeps the night watchmen awake, gives advice and warns of danger. He also helps other people in Hildesheim. But he has a dangerous side too: those who annoy him get into trouble. The legends hardly name fixed rules for how to treat him."
+  },
+  "short": "A dwarf-like spirit in a felt hat from Lower Saxony: loyal helper, but also a prankster who can take revenge."
+ },
+ {
+  "id": "butzemann",
+  "name": "Butzemann",
+  "category": "bogeyman",
+  "culture": "Europe",
+  "country_region": "germany",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "folk",
+  "description": "Household or garden bogeyman used to scare children.",
+  "stands_for": "Parental discipline and fear of the unknown.",
+  "interpretations": [
+   "A bogeyman used to keep children out of gardens, cellars and dark corners."
+  ],
+  "wiki": {
+   "summary": "The Butzemann is a collective name for frightening spirits and goblin- or dwarf-like beings. Today it is mainly known as a bogeyman for children.",
+   "origin_and_history": "It is best known in southern Germany and Switzerland, but also appears in northern Germany and Scandinavia. The name may come from the Middle High German word 'bôzen', meaning 'to strike' or 'to knock'. There are many regional names, such as Buhmann, Putz or Böögg.",
+   "stories_and_traits": "The Butzemann is not one fixed figure but a name for many spooky beings. Originally it was not only a scare figure for children. Related figures include the Frisian Puk and the Hutzelmann of southern Germany."
+  },
+  "short": "A scary figure from southern Germany and Switzerland. Today mostly a bogeyman for children."
+ },
+ {
+  "id": "bilwis-bilwiz",
+  "name": "Bilwis",
+  "category": "field demon",
+  "culture": "Europe",
+  "country_region": "germany",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "shadow",
+  "description": "Field demon with sickles on its feet that cuts crops in strips as it passes.",
+  "stands_for": "Crop damage explained and witchcraft suspicion.",
+  "interpretations": [
+   "Strips of flattened grain were attributed to a sickle-footed demon, though wind or hail may be the cause.",
+   "Human 'Bilwis cutters' were accused of sorcery in late medieval witch beliefs."
+  ],
+  "wiki": {
+   "summary": "The Bilwis (also Bilwiz) is a field spirit from German-speaking folk belief. It was said to run through grain fields with sickles on its feet.",
+   "origin_and_history": "The name appears in many spellings, and even in the Middle Ages people no longer understood the word well. Jacob Grimm pointed this out. Scholars still disagree about where it comes from.",
+   "stories_and_traits": "When a strip of grain lay flattened in a field, people said: the Bilwis was here. Such paths were probably made by hares and deer. Children were told he hurt feet, so they would not play barefoot in the fields. In Thuringia people also knew the \"Bilmesschnitter\", a person suspected of harmful magic."
+  },
+  "short": "A field demon with sickles on its feet that cuts paths through the grain."
+ },
+ {
+  "id": "roggenmuhme-kornmutter",
+  "name": "Roggenmuhme / Kornmutter",
+  "category": "field spirit",
+  "culture": "Europe",
+  "country_region": "germany",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "wild",
+  "description": "'Rye aunt' or grain mother, a cornfield spirit that keeps children out of ripening grain.",
+  "stands_for": "Protection of crops and children.",
+  "interpretations": [
+   "Warned children away from tall grain, where they could get lost, overheated or trample the crop.",
+   "Part of the wider European corn-spirit tradition tied to the last sheaf."
+  ],
+  "wiki": {
+   "summary": "The Roggenmuhme (also Kornmutter or Kornmuhme, 'rye aunt') is a female grain spirit from German legends. She lives in the grain fields and was described to children as a scary figure.",
+   "origin_and_history": "She is one of many grain spirits people imagined in fields. Her names differ from region to region. Where people said 'Korn', they often meant rye.",
+   "stories_and_traits": "She is said to be very tall, all black or snow-white, with long arms and iron claws. She was said to lure children who picked cornflowers. When wind moved through the grain, people said the Roggenmuhme was passing through. At harvest she fled into the last sheaf, and farmers left some grain standing to keep her friendly."
+  },
+  "short": "A grain spirit of German legend, used to keep children out of the ripe grain."
+ },
+ {
+  "id": "mahr-alp-drude",
+  "name": "Mare / Alp / Drude",
+  "category": "night spirit",
+  "culture": "Europe",
+  "country_region": "germany",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "spirit",
+  "description": "Night spirits that sit on sleepers' chests and cause nightmares.",
+  "stands_for": "Nightmares and sleep paralysis.",
+  "interpretations": [
+   "The pressure on the chest matches sleep paralysis experiences.",
+   "The English word 'nightmare' comes from the same root, and Fuseli's painting 'The Nightmare' pictures it."
+  ],
+  "wiki": {
+   "summary": "Mare, Alp and Drude are night spirits from folk belief. They are said to sit on sleepers' chests and bring nightmares.",
+   "origin_and_history": "The belief is known from Germanic and Slavic lands. Old English and Old Norse already had a word for it (mære, mara). Later, the Mare, the Alp and the Drude were often mixed together.",
+   "stories_and_traits": "People said the spirit sits on the chest at night, so that you breathe heavily and cannot move. It can change into animals, rides horses until they are tired and ties hair into \"marelocks\". For protection, people put out bread and butter for it or plugged the hole it came through."
+  },
+  "short": "Night spirits that sit on sleepers' chests and bring nightmares."
+ },
+ {
+  "id": "wechselbalg",
+  "name": "Changeling",
+  "category": "changeling",
+  "culture": "Europe",
+  "country_region": "germany",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "Fairy or demon child swapped in for a human baby.",
+  "stands_for": "Explaining illness, disability and infant failure.",
+  "interpretations": [
+   "Children with illness or developmental differences were sometimes labeled changelings, with tragic consequences.",
+   "The tale also voices parents' fear of losing a child."
+  ],
+  "wiki": {
+   "summary": "In European legends, a changeling is a being that was swapped for a human child. People thought fairies, dwarfs or other beings had stolen the real child.",
+   "origin_and_history": "In Germany it was also called Wechselkind, Kielkopf or Dickkopf. The blamed culprits included the devil, dwarfs, water spirits and the Rye Aunt (Roggenmuhme). Sometimes only a wooden log was said to be left behind.",
+   "stories_and_traits": "A changeling was said to look sickly, grow poorly and have odd features. It was also said to be unusually clever when it thought nobody was watching. To expose it, people brewed water in eggshells, hoping to make it speak. Sadly, children suspected of being changelings were often treated badly in the past."
+  },
+  "short": "A child who, in the legends, was secretly swapped for a human baby."
+ },
+ {
+  "id": "boggart-hob",
+  "name": "Boggart / Hob",
+  "category": "household spirit",
+  "culture": "Europe",
+  "country_region": "british_isles",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "Household spirits that turn spiteful when offended or helpful when treated well.",
+  "stands_for": "Household harmony and the cost of offense.",
+  "interpretations": [
+   "Gives a name to poltergeist-like disturbances.",
+   "Giving clothes to a helpful hob drives it away, as with brownies."
+  ],
+  "wiki": {
+   "summary": "The boggart is a spirit from the folk belief of northern England, especially Lancashire. Usually it is seen as a troublemaker. »Hob« is a related name.",
+   "origin_and_history": "The word comes from Middle English »bugge«, meaning a spirit or bogey. »Boggart« is the Lancashire dialect form and is related to words like »bogeyman«. The belief reached into Cheshire, Derbyshire, Lincolnshire and parts of Yorkshire.",
+   "stories_and_traits": "Boggarts creep into beds at night and pull off the sheets. A household boggart was even said to follow the family when they move. In Lancashire people said you must never call it by its name. The leader of the boggarts is called »Owd Hob«. In a tale from Lincolnshire, a farmer outwits a boggart."
+  },
+  "short": "A household spirit from northern England that tugs off bedsheets at night. Its leader is Owd Hob. Never name it!"
+ },
+ {
+  "id": "tomte",
+  "name": "Tomte / Nisse",
+  "category": "household spirit",
+  "culture": "Europe",
+  "country_region": "scandinavia_iceland",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "wild",
+  "description": "Farm guardian who punishes disrespect.",
+  "stands_for": "Farm prosperity and respect for the unseen.",
+  "interpretations": [
+   "Christmas porridge with butter keeps him content.",
+   "In the 19th century he became a gift-bringing Christmas figure."
+  ],
+  "wiki": {
+   "summary": "The tomte, called nisse in Norway and Denmark, is a small household spirit from northern Europe. He helps on the farm and protects the animals.",
+   "origin_and_history": "He is a small, human-like being in grey clothes and a red cap. He belongs to the farm, not to the family. Where his name comes from is debated among scholars.",
+   "stories_and_traits": "The tomte is small but strong, and he has a short temper. At Christmas he expects a bowl of porridge, best with a pat of butter on top. If he is insulted or forgotten, he spoils the milk, tangles the horses' manes, or leaves the farm and takes its luck with him."
+  },
+  "short": "Small farm spirit of the North. He wants porridge with butter at Christmas and is easily offended."
+ },
+ {
+  "id": "kratt",
+  "name": "Kratt",
+  "category": "servant spirit",
+  "culture": "Europe",
+  "country_region": "baltic_finnic",
+  "game_region": "village",
+  "game_area": "workshops",
+  "class": "folk",
+  "description": "Estonian treasure-fetching servant built from household items and brought to life by a pact with the devil.",
+  "stands_for": "Greed and the dangers of bargains for wealth.",
+  "interpretations": [
+   "Must be kept busy, or it turns on its owner.",
+   "'Kratt' is now used in Estonia in debates about AI and automation."
+  ],
+  "wiki": {
+   "summary": "The kratt is a servant from Estonian folk tales, built from hay or old household things. It brings its master goods and treasure.",
+   "origin_and_history": "In the tales a master builds the kratt and must give the devil three drops of blood to bring it to life. The kratt obeys every order and can fly.",
+   "stories_and_traits": "It must work constantly, or it can become dangerous to its master. Anyone who wanted to get rid of it gave it impossible jobs, such as building a ladder out of bread. Then the kratt burned up. A shooting star was seen as an angry kratt."
+  },
+  "short": "Estonian servant spirit made of hay and household things; it fetches treasure and must be kept busy."
+ },
+ {
+  "id": "aitvaras",
+  "name": "Aitvaras",
+  "category": "household spirit",
+  "culture": "Europe",
+  "country_region": "baltic_finnic",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "Lithuanian spirit that looks like a rooster or fiery serpent and brings stolen wealth.",
+  "stands_for": "Wealth gained by shady means.",
+  "interpretations": [
+   "A sudden rise in fortune could lead neighbors to suspect a household of keeping one, so it also voices envy."
+  ],
+  "wiki": {
+   "summary": "The Aitvaras is a spirit from Lithuanian mythology. It usually appears as a white or black rooster with a fiery tail.",
+   "origin_and_history": "It is also called Pūkis or Spirukas, and in Latvia it is the Pūķis. It is said to hatch from an egg laid by a rooster that is nine to fifteen years old. When it dies, it becomes a spark.",
+   "stories_and_traits": "It picks a house and mostly refuses to leave. It steals gold and grain for its family, but this often brings trouble, since it brings both good and bad luck. Outdoors it is also described as a bird that looks like a dragon."
+  },
+  "short": "Lithuanian house spirit: a rooster with a fiery tail that brings grain and gold."
+ },
+ {
+  "id": "p-is",
+  "name": "Pūķis",
+  "category": "household dragon",
+  "culture": "Europe",
+  "country_region": "baltic_finnic",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "Latvian fiery household dragon that brings grain and gold to its owner.",
+  "stands_for": "Household luck at a neighbor's expense.",
+  "interpretations": [
+   "Fiery trails in the sky may have been read as pūķis flying home, linking the tale to meteors or lights."
+  ],
+  "wiki": {
+   "summary": "The pūķis is a dragon from Latvian folk belief. It is said to bring its owner grain and other treasure.",
+   "origin_and_history": "The belief is part of the stories about sorcerers. They arose mostly after Christianity came to Latvia, when sorcerers were seen as servants of evil. \"Pūķis\" is the Latvian word for dragon.",
+   "stories_and_traits": "It is said that the pūķis belongs to a sorcerer who keeps it like a pet. It steals grain and riches and brings them home. It lives in a room of its own that no one may enter without permission, and it gets the first bite of every meal. If it feels it is not honoured enough, it is said to set the house on fire."
+  },
+  "short": "Latvian household dragon that brings its owner grain and riches, but wants to be fed."
+ },
+ {
+  "id": "haltija",
+  "name": "Haltija",
+  "category": "guardian spirit",
+  "culture": "Europe",
+  "country_region": "baltic_finnic",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "Finnish guardian spirit of a place, home or person.",
+  "stands_for": "The bond between people and place.",
+  "interpretations": [
+   "A Finnic animist idea where each house, forest and water has a guardian.",
+   "Related to the word 'hallita' meaning to rule."
+  ],
+  "wiki": {
+   "summary": "A haltija is a guardian spirit in Finnish mythology. It lives in an unseen world but can show itself to humans.",
+   "origin_and_history": "In modern Finnish the word means owner or holder. It may come from an old word for 'hold' or from the verb 'hallita', to rule. The researcher Risto Pulkkinen distinguished gods, who rule over something large, from haltijas, who look after a small area such as a single lake.",
+   "stories_and_traits": "There were haltijas for the house, farm, sauna, mill, forest and water. A forest haltija could help or punish, depending on how people treated the forest. People moving onto a new plot brought gifts such as bread, water or coins. A well-treated barn cat was also said to please the barn's haltija."
+  },
+  "short": "A Finnish guardian of a place: a home, a lake or a forest."
+ },
+ {
+  "id": "domovoi",
+  "name": "Domovoi",
+  "category": "household spirit",
+  "culture": "Europe",
+  "country_region": "slavic_eastern_europe",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "Household spirit who must be bribed with milk and bread.",
+  "stands_for": "Household continuity and ancestors.",
+  "interpretations": [
+   "Often thought to be an ancestral spirit living behind the stove.",
+   "Moving house traditionally meant inviting him along, sometimes with coals from the old hearth."
+  ],
+  "wiki": {
+   "summary": "The domovoi is a Slavic household spirit that belongs to one particular family. He protects the house and its people.",
+   "origin_and_history": "He is seen as the guardian spirit of the kin and can also appear as a dead ancestor. Small figures of the house spirit stood in niches near the door, later on the mantel above the oven. The chronicler Cosmas of Prague tells how the founder Čech carried household figures to his new land.",
+   "stories_and_traits": "Most often the domovoi is described as an old man with gray hair and bright eyes. He can also turn into a cat, a dog or a bear. He protects children and animals and warns of misfortune. Bad language and swearing make him angry. He was calmed with leftovers from the evening meal and with bread sprinkled with salt and wrapped in a white cloth."
+  },
+  "short": "A Slavic household spirit, often seen as a family ancestor. He guards children and animals but gets angry at swearing."
+ },
+ {
+  "id": "kikimora",
+  "name": "Kikimora",
+  "category": "household spirit",
+  "culture": "Europe",
+  "country_region": "slavic_eastern_europe",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "House spirit who spins at night and brings disorder.",
+  "stands_for": "Domestic neglect and disorder.",
+  "interpretations": [
+   "Said to bring trouble to untidy houses, so she doubles as a housekeeping warning."
+  ],
+  "wiki": {
+   "summary": "The kikimora is a female house spirit from Slavic folk belief. She can help, but also cause trouble.",
+   "origin_and_history": "The belief seems to have arisen between the 8th and 13th centuries, as the old Slavic faith was gradually pushed back by Christianity. It lived on for a long time afterwards and mixed with Christian ideas.",
+   "stories_and_traits": "She can take many shapes: sometimes she has animal features like a dog's snout or a chicken's beak, sometimes she looks like an old woman or a girl. In a tidy house she looks after the chickens and helps with the housework. If the house is neglected, she whistles, breaks dishes and makes noise at night. She is also said to spin thread after dark."
+  },
+  "short": "Female house spirit of the Slavs. Helps in a tidy house, makes noise at night in an untidy one."
+ },
+ {
+  "id": "likho",
+  "name": "Likho",
+  "category": "personified misfortune",
+  "culture": "Europe",
+  "country_region": "slavic_eastern_europe",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "shadow",
+  "description": "One-eyed personification of ill fortune.",
+  "stands_for": "Misfortune as a personified force.",
+  "interpretations": [
+   "A Russian proverb advises not to wake sleeping Likho, meaning not to invite trouble."
+  ],
+  "wiki": {
+   "summary": "Likho is bad luck in person in Slavic fairy tales. It is described as having only one eye.",
+   "origin_and_history": "Likho is not part of the core of Slavic belief but appears mostly in fairy tales. In modern Russian and Ukrainian the word simply means bad luck. There is no story of how it came to be.",
+   "stories_and_traits": "Likho often appears as a thin old woman in black or as an evil forest spirit. In tales it rides on a person's neck or is passed on to somebody else with a gift. Small children were threatened that Likho would come and eat them."
+  },
+  "short": "One-eyed embodiment of bad luck from Slavic fairy tales."
+ },
+ {
+  "id": "poludnitsa",
+  "name": "Poludnitsa",
+  "category": "field spirit",
+  "culture": "Europe",
+  "country_region": "slavic_eastern_europe",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "wild",
+  "description": "'Lady Midday', who punishes people working in the noon heat.",
+  "stands_for": "The dangers of midday sun and overwork.",
+  "interpretations": [
+   "Heatstroke and sudden illness in the fields were attributed to her.",
+   "Enforced a midday rest."
+  ],
+  "wiki": {
+   "summary": "The Poludnitsa ('Lady Midday') is a noon demon from Slavic mythology in Eastern Europe. She shows herself only in the hottest part of the day.",
+   "origin_and_history": "Her name probably comes from words for 'midday' or 'half-day'. She is called Południca in Poland, Polednice in the Czech lands and Mittagsfrau in German-speaking Lusatia. Similar spirits exist in parts of Germany too, such as the Roggenmuhme in Brandenburg.",
+   "stories_and_traits": "She is usually a young woman in white, sometimes an old woman or a twelve-year-old girl. She often comes as a whirl of dust and carries a sickle or shears. She stops people working in the fields and asks hard questions. Those who cannot answer get heatstroke or a stiff neck. She is also said to make girls dance."
+  },
+  "short": "The 'Lady Midday' of Slavic legend: she appears in the fields in the noon heat."
+ },
+ {
+  "id": "kresnik-krsnik",
+  "name": "Kresnik / Krsnik",
+  "category": "hero",
+  "culture": "Europe",
+  "country_region": "slavic_eastern_europe",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "folk",
+  "description": "Slovenian and Croatian heroes who fight witches and vampires.",
+  "stands_for": "Good against witchcraft and vampires.",
+  "interpretations": [
+   "Some link the name to fire or the sun, suggesting a pagan solar hero, which is speculative."
+  ],
+  "wiki": {
+   "summary": "The Krsnik or Kresnik is a good hero from Slovenian and Croatian folk belief. He fights the evil kudlak.",
+   "origin_and_history": "The Krsnik comes from the folk belief of the Slovenes and Croats. It is unclear how much comes from Slavic mythology and how much from a separate tradition of healers and spirit fighters. Similar figures exist around the northern Adriatic, such as the Benandanti in Friuli. The name may come from \"krst\" (cross), but this is not certain.",
+   "stories_and_traits": "His spirit leaves the body at night and fights evil. He appears as a white animal and fights the kudlak, which is black. He is said to have learned magic from fairies and can heal people and cattle. He is seen as a friend of the poor and is said to bring good harvests, health and happiness."
+  },
+  "short": "Slovenian and Croatian hero. His spirit fights evil at night and is said to bring good harvests."
+ },
+ {
+  "id": "kurent",
+  "name": "Kurent",
+  "category": "masked figure",
+  "culture": "Europe",
+  "country_region": "slavic_eastern_europe",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "folk",
+  "description": "Slovenian masked winter-chasing figure in sheepskins.",
+  "stands_for": "Driving out winter and bringing fertility.",
+  "interpretations": [
+   "The door-to-door rounds of the Kurents were inscribed on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity in 2017.",
+   "The Slovenian Ministry of Culture calls the origins of the Kurent and the Kurentovanje festivities obscure, possibly stemming from earlier Slavic, Celtic or Illyrian customs.",
+   "Kurents wear sheepskin costumes, and the rounds are tied to the end of winter and the pre-Lent season; the Ptuj carnival Kurentovanje was first organised in 1960.",
+   "The folk reading that the bells and noise scare winter away is the traditional explanation, not a documented ritual text."
+  ],
+  "wiki": {
+   "summary": "The Kurent (also Korant) is a Slovenian masked figure in sheepskin. It is the main figure of the Kurentovanje carnival in Ptuj.",
+   "origin_and_history": "Where the figure comes from is unclear. The Slovenian Ministry of Culture calls the origin obscure, perhaps linked to older Slavic, Celtic or Illyrian customs. The name may mean 'messenger' or 'runner'. The claim that Kurent was a Slavic god of pleasure is wrong, according to Wikipedia.",
+   "stories_and_traits": "A Kurent wears a thick sheepskin, a mask with a long red tongue, a tall hat with ribbons and a chain of large bells. With a wooden club studded with hedgehog skins, it goes from house to house. People say the noise chases away winter, and the visits are thought to bring luck for spring. In the past only unmarried men could wear the costume."
+  },
+  "short": "Slovenian masked figure in sheepskin whose bells are said to chase winter away."
+ },
+ {
+  "id": "lid-rc",
+  "name": "Lidérc",
+  "category": "shapeshifter",
+  "culture": "Europe",
+  "country_region": "hungary_romania",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "folk",
+  "description": "Hungarian shape-shifting spirit: a fiery hen, a lover or a household fiend.",
+  "stands_for": "Obsession, desire and the cost of wealth.",
+  "interpretations": [
+   "A night-time visitor draining health matches folk explanations of wasting illness and troubling dreams.",
+   "Can also bring treasure, so it is both gift and curse."
+  ],
+  "wiki": {
+   "summary": "The lidérc is a being from Hungarian folk tales with three forms: miracle chick, tiny devil and nightly fire creature.",
+   "origin_and_history": "The Hungarian word for nightmare, »lidércnyomás«, comes from this being, which is said to press down on sleepers. The tales come from Hungary and differ from region to region.",
+   "stories_and_traits": "The miracle chick hatches from the first egg of a black hen, kept warm under a person's arm. It brings gold and wealth, but weakens its owner. You get rid of it by giving it an impossible task, such as carrying sand with a rope. As a tiny devil it is found in rags or old pockets; its owner becomes rich but is said to have pledged his soul. In the third form it flies at night as fire or will-o'-the-wisp. Incense and birch twigs keep it away, and at the first rooster crow it must vanish."
+  },
+  "short": "A Hungarian shape-shifter: miracle chick, will-o'-the-wisp, nightmare spirit. Brings gold but makes you weak."
+ },
+ {
+  "id": "t-ltos",
+  "name": "Táltos",
+  "category": "shaman",
+  "culture": "Europe",
+  "country_region": "hungary_romania",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "folk",
+  "description": "Hungarian shamanic figure born with extra teeth, who battles dragons in the sky.",
+  "stands_for": "The community shaman-healer.",
+  "interpretations": [
+   "Often seen as a link to pre-Christian Hungarian shamanism, though scholars debate how direct the link is."
+  ],
+  "wiki": {
+   "summary": "The táltos is a figure of Hungarian tradition who acts as a go-between between people and the spirit world. He is often compared to a shaman.",
+   "origin_and_history": "People born with teeth, a sixth finger, extra bones or in a caul were seen as chosen. If the extra bone was lost before the age of seven, the gift was gone. Where the word comes from is not settled.",
+   "stories_and_traits": "His main power was a kind of trance in which he could heal the sick and learn hidden truths. He was also said to warn the land of attacks. A statement from 1725 says that táltos fought for Hungary 'in heaven'."
+  },
+  "short": "Hungarian healer figure said to be born with teeth or an extra finger."
+ },
+ {
+  "id": "lange-wapper",
+  "name": "Lange Wapper",
+  "category": "shapeshifter",
+  "culture": "Europe",
+  "country_region": "france_low_countries",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "folk",
+  "description": "Antwerp shape-shifting giant who tricks the townsfolk.",
+  "stands_for": "City tensions between rich and poor.",
+  "interpretations": [
+   "Often portrayed as a trickster who punishes arrogance and a folk hero of the working class."
+  ],
+  "wiki": {
+   "summary": "Lange Wapper is a giant and trickster from Flemish tales. He is best known in Antwerp.",
+   "origin_and_history": "In the story a farmer found a baby inside a cabbage, and a family in Antwerp took it in. The boy grew into a strong, helpful man. When he saved an old woman from drowning in the Scheldt, she gave him the power to change his size.",
+   "stories_and_traits": "He mostly appeared as a giant, hence his name. He frightened drunkards, teased children at their games and laughed with a bleating laugh. Some people therefore called him a \"water devil\"."
+  },
+  "short": "A giant shape-shifting trickster from Antwerp who scares drunkards."
+ },
+ {
+  "id": "trasgu",
+  "name": "Trasgu",
+  "category": "household spirit",
+  "culture": "Europe",
+  "country_region": "southern_europe",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "Asturian house goblin who moves objects and is placated with food.",
+  "stands_for": "Domestic order and bargaining with the unseen.",
+  "interpretations": [
+   "Has counterparts across Iberia, such as the duende."
+  ],
+  "wiki": {
+   "summary": "The Trasgu (also Trasgo or Trasno) is a mischievous house goblin from northern Spain and northern Portugal. He lives mostly in Galicia, Asturias and Cantabria.",
+   "origin_and_history": "He is said to have Celtic roots. Similar figures exist across Europe, such as gnomes and kobolds. Related tales travelled from Portugal to Brazil, where the goblin is called Saci.",
+   "stories_and_traits": "He is usually a tiny man with a limp, red clothes and a pointed red hat. At night he makes noise and moves things around. If angered, he knocks over dishes and frightens the cattle, but in the morning everything is as before. If treated well, he helps with chores at night. He even follows a family when it moves house. You get rid of him by giving him an impossible task, such as carrying water from the sea in a basket."
+  },
+  "short": "A goblin from northern Spain: he moves things around and can be tricked with tasks."
+ },
+ {
+  "id": "monaciello",
+  "name": "Monaciello",
+  "category": "household spirit",
+  "culture": "Europe",
+  "country_region": "southern_europe",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "Hooded Neapolitan house spirit who brings gold or mischief.",
+  "stands_for": "Fortune and ambiguity.",
+  "interpretations": [
+   "Some link him to the pozzari, Naples workers who maintained cisterns and wore hooded clothing."
+  ],
+  "wiki": {
+   "summary": "The Monaciello (\"little monk\") is a small house spirit from Naples. He can bring luck or play tricks.",
+   "origin_and_history": "The name means \"little monk\" in Neapolitan. People said he was the keeper of Naples' underground water channels and wells. Some think the story comes from the well keepers, the \"pozzari\". That is a guess and not proven.",
+   "stories_and_traits": "He is short and stocky and wears a long robe with a broad hood. He is mostly friendly, but also playful: he teases housewives and takes things away. If he is refused food or wine, he can turn spiteful. At night he is said to lead people in great need to hidden treasure."
+  },
+  "short": "Little house spirit from Naples in a long hooded robe. Brings treasure or mischief, depending on his mood."
+ },
+ {
+  "id": "kallikantzaroi",
+  "name": "Kallikantzaroi",
+  "category": "goblin",
+  "culture": "Europe",
+  "country_region": "southern_europe",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "wild",
+  "description": "Goblins of Greece and the Balkans who emerge in the twelve days of Christmas.",
+  "stands_for": "Danger at the turn of the year.",
+  "interpretations": [
+   "Appear in the twelve days before Epiphany, a liminal time like those of Perchta and the Wild Hunt.",
+   "The blessing of waters at Epiphany drives them away."
+  ],
+  "wiki": {
+   "summary": "The Kallikantzaroi are mischievous goblins of Greek folklore. Related figures exist in Bulgaria, Serbia, Albania and Turkey.",
+   "origin_and_history": "Where the name comes from is disputed. Suggestions include the word for 'centaur' and a Turkish expression. Some researchers see a link to old masked winter processions.",
+   "stories_and_traits": "All year they are said to saw at the world tree underground. Between Christmas and 6 January they come up, climb down chimneys and make trouble: they spoil food, break furniture and eat the Christmas roast. People protect themselves with a fire that burns all night, salt or old shoes thrown into the fire, or a sieve, because a Kallikantzaros gets stuck counting the holes. On 6 January they must return and find the tree healed again."
+  },
+  "short": "Goblins from Greece and the Balkans who make mischief in the twelve days of Christmas."
+ },
+ {
+  "id": "gwrach-y-rhibyn",
+  "name": "Gwrach y Rhibyn",
+  "category": "death omen",
+  "culture": "Wales",
+  "country_region": "wales_cornwall_man_shetland",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "spirit",
+  "description": "Winged hag who shrieks the name of someone about to die.",
+  "stands_for": "Foretold death.",
+  "interpretations": [
+   "A Welsh counterpart to the banshee."
+  ],
+  "wiki": {
+   "summary": "Gwrach y Rhibyn, the »hag of the mist«, is a spirit from Welsh folklore: an ugly, winged old woman.",
+   "origin_and_history": "She is known from Welsh legends collected by, among others, Elias Owen and Wirt Sikes (»British Goblins«, 1880). Some guess she was once a water goddess.",
+   "stories_and_traits": "She has wings like thin leather and long black teeth. She wails names, often »Fy ngŵr«, »my husband«, at windows, at streams and at crossroads. She is often confused with the spirit Cyhyraeth, a voice without a body that people hear before a death. Both resemble the Irish banshee."
+  },
+  "short": "The winged hag of the mist from Wales: she wails names at windows and streams. Her cry is seen as an omen."
+ },
+ {
+  "id": "fenodyree",
+  "name": "Fenodyree",
+  "category": "farm helper",
+  "culture": "Isle of Man",
+  "country_region": "wales_cornwall_man_shetland",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "wild",
+  "description": "Strong, hairy helper who worked on farms until offered clothes.",
+  "stands_for": "Reciprocity and the limits of gratitude.",
+  "interpretations": [
+   "Like the brownie, he leaves when given clothing."
+  ],
+  "wiki": {
+   "summary": "The fenodyree is a hairy nature spirit from the Isle of Man, similar to the brownie of Scotland and England. He helps farmers and fishermen with hard work.",
+   "origin_and_history": "The name may mean 'the hairy one', but this is not certain. He has hair all over his body and usually goes naked. Accounts of his size differ widely: sometimes he is a giant, sometimes only about two feet tall.",
+   "stories_and_traits": "He herds sheep in storms, mows meadows very quickly, hauls heavy stones, and helps with threshing and mending nets. As payment he gets simple food such as leftovers or cream. If he is criticised, he can become angry. If he is given clothes, he feels insulted and vanishes, often to Glen Rushen."
+  },
+  "short": "Hairy helper from the Isle of Man. He works hard and leaves if given clothes."
+ },
+ {
+  "id": "zmora",
+  "name": "Zmora",
+  "category": "night spirit",
+  "culture": "Slavic",
+  "country_region": "czech_polish_ukrainian_bulgarian_albanian",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "spirit",
+  "description": "Night spirit that sits on sleepers' chests.",
+  "stands_for": "Nightmares and sleep paralysis.",
+  "interpretations": [
+   "Parallels the German Mahr."
+  ],
+  "wiki": {
+   "summary": "The zmora is a night spirit from Polish and Slavic folk belief. It sits on the chests of sleepers and brings nightmares.",
+   "origin_and_history": "It belongs to the family of mare spirits found in many countries, such as the mora or the German Mahr. The word \"mare\" probably goes back to an old word for \"press\". People used these beings to explain a tight chest and bad dreams.",
+   "stories_and_traits": "In Poland it was said you could recognize one by eyebrows that grew together. It could turn into a moth or a mosquito and drain strength from people and animals. For protection people drew a cross on the pillow, put a broom upside down by the door or changed their sleeping position."
+  },
+  "short": "A Slavic night spirit that sits on sleepers' chests and brings nightmares."
+ },
+ {
+  "id": "karakondzhul",
+  "name": "Karakondzhul",
+  "category": "winter demon",
+  "culture": "Bulgarian",
+  "country_region": "czech_polish_ukrainian_bulgarian_albanian",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "shadow",
+  "description": "Winter demon that roams in the twelve days after Christmas.",
+  "stands_for": "Liminal winter danger.",
+  "interpretations": [
+   "Part of the wider belief in unruly spirits at the turn of the year."
+  ],
+  "wiki": {
+   "summary": "The Karakondzhul (Greek Kallikantzaros) is a goblin from southeastern Europe. He is only about during the twelve days around Christmas.",
+   "origin_and_history": "He is known in Greece, Bulgaria, Serbia, North Macedonia, Turkey, Cyprus and Albania. In Serbia these days were called the 'unbaptized days'. His shape differs from place to place.",
+   "stories_and_traits": "He is usually imagined as black, hairy and red-eyed, sometimes with goat ears. He lives underground and spends the year trying to saw through the tree that holds up the earth. At Christmas he comes up, spoils food and drink and breaks furniture. On 6 January he must return, and the tree has healed. People protected themselves by keeping the hearth fire burning or hanging up a sieve, since he can only count to three."
+  },
+  "short": "A winter goblin of southeastern Europe: in the twelve days after Christmas he comes up and makes trouble."
+ },
+ {
+  "id": "orisnitsi",
+  "name": "Orisnitsi",
+  "category": "fate spirits",
+  "culture": "Bulgarian",
+  "country_region": "czech_polish_ukrainian_bulgarian_albanian",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "Fate spirits who decide a child's destiny on the third night after birth.",
+  "stands_for": "Fate.",
+  "interpretations": [
+   "Offerings were left to win a good fortune for the baby."
+  ],
+  "wiki": {
+   "summary": "The Orisnitsi are fate spirits from Bulgarian folk belief. They are said to decide how a newborn's life will go.",
+   "origin_and_history": "Many Slavic peoples knew similar fate spirits, for example as Rozhanitsy or Sudzhenitsy. In Bulgaria they are called Orisnici or Urisnici, among other names. The word comes from Greek and means roughly \"those who decide\". Later, people often called on Mary and the saints.",
+   "stories_and_traits": "There are usually three invisible women, sometimes up to nine. About three days after the birth they come to the cradle at midnight and foretell whether the life will be good or hard. It is also told that the youngest spins, the second measures and the third cuts the thread of life."
+  },
+  "short": "Bulgarian fate spirits. About three days after a child's birth they decide its life."
+ },
+ {
+  "id": "shtriga",
+  "name": "Shtriga",
+  "category": "witch-vampire",
+  "culture": "Albanian",
+  "country_region": "czech_polish_ukrainian_bulgarian_albanian",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "folk",
+  "description": "Witch that drains infants at night and can be hurt with certain charms.",
+  "stands_for": "Infant mortality fears.",
+  "interpretations": [
+   "A way to explain sudden infant illness."
+  ],
+  "wiki": {
+   "summary": "The shtriga (Albanian 'shtrigë') is a witch of Albanian folklore. She is said to harm small children at night. In everyday speech the word can also mean a spiteful old woman.",
+   "origin_and_history": "The word comes from Latin 'strīga' (evil spirit, witch). Related words exist in Italian, Romanian and Polish. In northern Albania people believed a woman became a witch rather than being born one, often out of envy or childlessness.",
+   "stories_and_traits": "She was imagined as an old or middle-aged woman with pale eyes. She was said to turn into a flying insect such as a moth or a bee. Only the shtriga herself can cure a child she has harmed. For protection people used garlic, salt thrown into the fire, or blessings for newborns."
+  },
+  "short": "A witch from Albanian folklore who is said to harm babies at night."
+ },
+ {
+  "id": "coca",
+  "name": "Coca",
+  "category": "dragon",
+  "culture": "Portugal and Galicia",
+  "country_region": "portugal_sardinia_sicily",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "beast",
+  "description": "Dragon-like beast that appears in festival processions, such as at Monção.",
+  "stands_for": "Civic ritual and the defeat of evil.",
+  "interpretations": [
+   "Lives on as a festival figure."
+  ],
+  "wiki": {
+   "summary": "The Coca is a dragon from Portugal and Galicia. She appears at Corpus Christi festivals and fights Saint George.",
+   "origin_and_history": "In Redondela in Galicia the Coca has been celebrated since 1482. That year Corpus Christi Thursday became a holiday in the diocese of Tui. The town and its guilds contributed images, dances and performances. What has survived to this day is the fight between Saint George and the dragon.",
+   "stories_and_traits": "In Redondela a legend tells of a dragon that lived in the waters around the island of San Simón and carried off young girls. On Corpus Christi day it flees from the Virgin »A Gabacha«. In Monção in northern Portugal the Coca is a green dragon with a movable head, open jaws and smoke from its ears. About six municipal workers push it. Saint George rides a white horse. According to folk belief, his victory brings a good harvest year."
+  },
+  "short": "A dragon from Portugal and Galicia: at Corpus Christi festivals he fights Saint George."
+ },
+ {
+  "id": "mazzamurreddu",
+  "name": "Mazzamurreddu",
+  "category": "household spirit",
+  "culture": "Sicily",
+  "country_region": "portugal_sardinia_sicily",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "Small house spirit that can help or tease the family.",
+  "stands_for": "Domestic luck.",
+  "interpretations": [
+   "Parallels other household spirits in Europe."
+  ],
+  "wiki": {
+   "summary": "The mazzamurreddu (Italian mazzamurello) is a small goblin-like house spirit from Italian folklore. He makes noises in the house at night.",
+   "origin_and_history": "He is known from the Marche all the way to Sicily, and in Sardinia he is called mazzamureddu. The name may come from 'mazza' (blow) and 'murello' (walls), because he knocks on the walls. The Italian poet D'Annunzio describes him as a little fellow with a black or red cap.",
+   "stories_and_traits": "He announces himself with knocking and other noises, mostly at night. It is said this can point to treasure nearby, to danger, or to a message from a dead relative. In the Sibylline Mountains he is seen as a messenger between the everyday world and the otherworld."
+  },
+  "short": "Small house spirit from southern Italy that knocks and makes noises at night. Seen as a messenger."
+ },
+ {
+  "id": "lares",
+  "name": "Lares",
+  "category": "household spirits",
+  "culture": "Roman",
+  "country_region": "greece_rome",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "Guardian spirits of the household and crossroads, honored at small shrines.",
+  "stands_for": "Family continuity and protection.",
+  "interpretations": [
+   "Possibly linked to ancestral spirits; households offered food and wine daily."
+  ],
+  "wiki": {
+   "summary": "The Lares were guardian gods in ancient Rome. They watched over house, family, fields and roads.",
+   "origin_and_history": "Where they come from is not certain. They may have been honored ancestors or guardians of hearth and field. Every family had its own household god, the Lar familiaris, who was passed down in the family.",
+   "stories_and_traits": "In the house there was a small shrine, the lararium. There people set up figures of the Lares and offered grain, honey cakes, fruit or wine. There were also shrines at street crossings, celebrated each year at the festival Compitalia."
+  },
+  "short": "Guardian spirits of home, family and crossroads in ancient Rome, honored at small house shrines."
+ },
+ {
+  "id": "la-befana",
+  "name": "La Befana",
+  "category": "gift-giver",
+  "culture": "Italian",
+  "country_region": "germanic_alpine_more",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "folk",
+  "description": "Old woman who delivers gifts on the eve of Epiphany.",
+  "stands_for": "Gift-giving and the turn of the year.",
+  "interpretations": [
+   "Folk tale says she missed the Magi's journey and hands out gifts as she searches."
+  ],
+  "wiki": {
+   "summary": "La Befana is an old woman from Italian folk belief. On the night of 5 to 6 January she brings gifts to children.",
+   "origin_and_history": "Where she comes from is unclear. Some see her as a Christian figure, others as an old pagan being, some as a mix of both. Links to the Roman Strenia or to German figures such as Perchta and Frau Holle are also suggested.",
+   "stories_and_traits": "She flies on a broomstick, wears a black shawl and is covered in soot from chimneys. Good children get sweets or toys, naughty children get coal, today often made of sugar. The legend says the Three Kings asked her the way and she did not help. She later regretted it and has been searching for the baby Jesus ever since."
+  },
+  "short": "Italian old woman on a broomstick who brings gifts on the eve of Epiphany."
+ },
+ {
+  "id": "knecht-ruprecht",
+  "name": "Knecht Ruprecht",
+  "category": "winter figure",
+  "culture": "German",
+  "country_region": "germanic_alpine_more",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "folk",
+  "description": "Dark helper of St. Nicholas who carries a switch or sack.",
+  "stands_for": "Reward and discipline.",
+  "interpretations": [
+   "Regional counterpart to Krampus and Black Peter."
+  ],
+  "wiki": {
+   "summary": "Knecht Ruprecht is a companion of Saint Nicholas in German folk tradition. He is found mainly in Germany, Austria and Switzerland.",
+   "origin_and_history": "He is first mentioned in the 17th century, in a Christmas procession in Nuremberg. 'Ruprecht' was also a name for the devil, and Jacob Grimm linked him to the household sprite, the kobold. Stories of his origin differ: sometimes he is a farmhand, sometimes a foundling raised by Saint Nicholas.",
+   "stories_and_traits": "He usually wears a dark robe with a pointed hood, a long staff and a bag of ashes. Saint Nicholas rewards good children. Ruprecht asks whether the children can pray: those who can get fruit, nuts and gingerbread, those who cannot get ashes or a switch. In Switzerland he is called Schmutzli, in Mecklenburg Rû Clås."
+  },
+  "short": "Dark companion of St. Nicholas with a switch and sack who checks whether children were good."
+ },
+ {
+  "id": "kobold",
+  "name": "Kobold",
+  "category": "household spirit",
+  "culture": "German",
+  "country_region": "germanic_alpine_more",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "Household or mine spirit that can help or play nasty tricks.",
+  "stands_for": "Domestic and underground luck.",
+  "interpretations": [
+   "The word is connected with 'cobalt' and 'goblin'."
+  ],
+  "wiki": {
+   "summary": "The kobold is a house spirit from German folk belief. He guards the house but likes to tease its people.",
+   "origin_and_history": "The word comes from Middle High German »kobolt«. It probably combines »Kobe« (hut, stall) with »hold« or »walten«, so roughly »keeper of the house«. The metal cobalt is named after the kobold. In Old English such beings were called »cofgodas«, »room gods«; they are related to the Slavic domovoi.",
+   "stories_and_traits": "A kobold usually belongs to one house or family. He teases, for example with a feather on a sleeper's nose, but does no real harm. In the Erzgebirge he appears by day as a black cat and by night as a dragon-like creature from the chimney, bringing money. People put out a bowl of milk for him. The kobold on ships is called Klabautermann."
+  },
+  "short": "A German house spirit: guards the house, loves to tease and enjoys a bowl of milk."
+ },
+ {
+  "id": "incubus",
+  "name": "Incubus",
+  "category": "demon",
+  "culture": "Medieval Christian Europe",
+  "country_region": "pan_european",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "shadow",
+  "description": "Demons that visit sleepers in sexual form.",
+  "stands_for": "Temptation and guilt.",
+  "interpretations": [
+   "Often read as an explanation for nightmares and sleep paralysis."
+  ],
+  "wiki": {
+   "summary": "An incubus is a night spirit from old European belief that torments people in their sleep. Its female counterpart is the succubus.",
+   "origin_and_history": "The word comes from Latin and means roughly 'what lies on you while you sleep'. Very old texts from Mesopotamia already have similar night spirits. In the Middle Ages people used such beings to explain nightmares and frightening nights.",
+   "stories_and_traits": "People reported that they could not move, felt a pressure on the chest and sensed a presence in the room. Against such beings people then advised, for example, confession and the sign of the cross."
+  },
+  "short": "A night spirit from old European belief that torments people in their sleep."
+ },
+ {
+  "id": "succubus",
+  "name": "Succubus",
+  "category": "demon",
+  "culture": "Medieval Christian Europe",
+  "country_region": "pan_european",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "shadow",
+  "description": "Demons that visit sleepers in sexual form.",
+  "stands_for": "Temptation and guilt.",
+  "interpretations": [
+   "Often read as an explanation for nightmares and sleep paralysis."
+  ],
+  "wiki": {
+   "summary": "A succubus is a female night spirit from old European belief. It appears to sleepers in dreams; its male counterpart is the incubus.",
+   "origin_and_history": "The word comes from the Latin 'succubare', which means 'to lie beneath'. Very old texts from Mesopotamia already mention female night spirits. In the Middle Ages people blamed such beings for restless nights and heavy dreams.",
+   "stories_and_traits": "People said the succubus came into dreams at night as a strange figure. Whoever woke up tired and worn out in the morning believed the spirit had drained their strength. A similar spirit is the mare, which sits on sleepers: that is where the word 'nightmare' comes from."
+  },
+  "short": "A female night spirit from old European belief that appears to sleepers in dreams and drains their strength."
+ },
+ {
+  "id": "bannik",
+  "name": "Bannik",
+  "category": "household spirit",
+  "culture": "Russia and Siberia",
+  "country_region": "russia",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "Bathhouse spirit who is dangerous if disturbed after the third steam; leave water and a broom for him.",
+  "stands_for": "A threshold space of birth, cleansing and divination.",
+  "interpretations": [
+   "Bathhouses were used for births and fortune-telling, so the bannik guards a sacred, impure place."
+  ],
+  "wiki": {
+   "summary": "The Bannik (Банник) is a bathhouse spirit from Slavic legends. He watches over the Russian banya, the steam bathhouse.",
+   "origin_and_history": "Long ago, most births took place in the bathhouse. People therefore saw it as a place where good and danger lie close together. The future was also asked about there.",
+   "stories_and_traits": "He is imagined as a small, naked old man with a long beard, often covered in birch leaves. He can also turn into a known person or a stone in the oven. The third steaming belongs to him. Anyone who disturbs him while he bathes is punished. As thanks, people left him water, soap and fir branches. If he gently stroked a woman's back it meant luck, claws meant trouble."
+  },
+  "short": "Bathhouse spirit of the Slavs: the third steaming belongs to him. Leave him water and twigs."
+ },
+ {
+  "id": "ovinnik",
+  "name": "Ovinnik",
+  "category": "household spirit",
+  "culture": "Russia and Siberia",
+  "country_region": "russia",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "wild",
+  "description": "Spirit of the grain-drying barn, often seen as a black cat or a man with fiery eyes.",
+  "stands_for": "The fire hazard of drying barns.",
+  "interpretations": [
+   "Offerings were left so it would not burn the barn; a way to give a name to a recurrent danger."
+  ],
+  "wiki": {
+   "summary": "The Ovinnik is a spirit from Slavic folk belief who lives in the grain-drying barn. He is seen as dangerous because he can set the barn on fire.",
+   "origin_and_history": "The name comes from \"ovin\", the word for the barn where grain was dried and threshed. Fire and heat were always part of the work there. The spirit gives the danger of fire a face.",
+   "stories_and_traits": "People said the Ovinnik could burn down the barn by setting the grain on fire. He is a hostile spirit. To calm him, people offered him a rooster and pancakes (bliny). On New Year's Eve his touch was said to foretell the coming year: warm meant luck, cold meant misfortune."
+  },
+  "short": "Slavic spirit of the grain-drying barn. People calmed him with a rooster and pancakes so he would not set the barn on fire."
+ },
+ {
+  "id": "dvorovoi",
+  "name": "Dvorovoi",
+  "category": "household spirit",
+  "culture": "Russia and Siberia",
+  "country_region": "russia",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "wild",
+  "description": "Yard spirit who guards animals; may favor some livestock and torment others.",
+  "stands_for": "Farm luck and animal welfare.",
+  "interpretations": [
+   "Reflects peasants' view that the success of livestock rests on unseen goodwill."
+  ],
+  "wiki": {
+   "summary": "The dvorovoi (also dvorovoy) is a spirit of the yard in Slavic folklore. It belongs to the farmyard, cattle shed and stable.",
+   "origin_and_history": "It is closely related to the house spirit domovoi but is considered less friendly. The source says little about where the belief comes from; it appears in Russian and Slavic collections of folk belief.",
+   "stories_and_traits": "The dvorovoi is considered dangerous to livestock, especially animals with white fur. It is said to favour some animals and harm others. How people soothed it is not stated in this source."
+  },
+  "short": "Yard spirit of Slavic folklore who watches over barn and yard and is not always friendly."
+ },
+ {
+  "id": "polevik",
+  "name": "Polevik",
+  "category": "field spirit",
+  "culture": "Russia and Siberia",
+  "country_region": "russia",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "wild",
+  "description": "Field spirit who may confuse or punish those who sleep or work in the fields at wrong times.",
+  "stands_for": "The risk of exposure and fatigue in the fields.",
+  "interpretations": [
+   "Often read as a way to enforce rest and avoid work at midday or on holy days."
+  ],
+  "wiki": {
+   "summary": "The polevik (»field spirit«) is a field spirit from Slavic mythology. He is said to lead travellers astray.",
+   "origin_and_history": "The polevik comes from the folk belief of the Slavic peoples, especially Russia. He belongs to the spirits responsible for one particular place, here the field. Written sources about him are scarce.",
+   "stories_and_traits": "He looks strange: his eyes have different colors, and instead of hair, grass grows on his head, sometimes green. He appears at noon or at sunset, dressed all in black or all in white. He leads travellers off the path and can make people ill. To calm him, people secretly left gifts such as eggs in a ditch. A relative is the poludnitsa, »Lady Midday«, a tall beautiful woman in white who pulls the hair of people working at noon."
+  },
+  "short": "A Slavic field spirit with grass for hair. He leads travellers astray and appears at noon or at sunset."
+ },
+ {
+  "id": "chort",
+  "name": "Chort",
+  "category": "devil",
+  "culture": "Russia and Siberia",
+  "country_region": "russia",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "shadow",
+  "description": "Folk devil, often a petty trickster that peasants outwit.",
+  "stands_for": "Temptation and human cunning.",
+  "interpretations": [
+   "Folk versions are comic compared with the church devil, showing popular humor undermining authority."
+  ],
+  "wiki": {
+   "summary": "The chort (Russian chort, Czech čert) is a devil-like spirit from Slavic folk belief. In tales he is often a rogue who gets outwitted.",
+   "origin_and_history": "The word occurs in many Slavic languages, and its origin is unsettled. He is usually drawn with horns, hooves and a tail, like the Christian devil. In folk belief he is a lesser servant of the devil.",
+   "stories_and_traits": "He can change shape, for example into a handsome young man, and hides his horns or hooves. You can recognise him by hidden horns or a single hoof. In Czech and Slovak tales he tries to talk people into bargains, and often a clever hero outwits him. Sometimes he even has to do huge work, such as building a wall in one day."
+  },
+  "short": "The folk devil of the Slavs. Often a trickster that clever peasants outwit."
+ },
+ {
+  "id": "qareen",
+  "name": "Qareen",
+  "category": "companion spirit",
+  "culture": "Arabic and Islamic tradition",
+  "country_region": "persia_and_arab_world",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "shadow",
+  "description": "A jinn companion assigned to every person who whispers temptation.",
+  "stands_for": "The inner voice of temptation.",
+  "interpretations": [
+   "Often read as an externalized conscience or impulse; tradition says each person has one, and that it can be resisted."
+  ],
+  "wiki": {
+   "summary": "The qareen is, in Islamic tradition, a constant companion assigned to every person. It whispers to people what to do.",
+   "origin_and_history": "The word means \"companion\" and appears in the Quran in that meaning. The idea of a personal companion from the jinn comes mainly from hadith, reports about the Prophet Muhammad. Similar ideas existed in pre-Islamic Arabic poetry.",
+   "stories_and_traits": "According to one report every person has a companion from the jinn. Mostly it is linked with bad whispering. Believers are advised to notice where an inner thought comes from, to give thanks for good ones and to seek God's protection from bad ones."
+  },
+  "short": "A companion from the jinn who, in Islamic tradition, is with every person and whispers."
+ },
+ {
+  "id": "golem",
+  "name": "Golem",
+  "category": "created being",
+  "culture": "Jewish (Ashkenazi)",
+  "country_region": "jewish_and_ancient_near_east",
+  "game_region": "village",
+  "game_area": "workshops",
+  "class": "folk",
+  "description": "Clay figure brought to life by sacred words; in the best-known tale, a rabbi of Prague makes one to protect the community.",
+  "stands_for": "Creation, control and responsibility.",
+  "interpretations": [
+   "The Prague tale was attached to the 16th-century Rabbi Loew in later centuries.",
+   "Often compared to Frankenstein and to modern debates about artificial intelligence."
+  ],
+  "wiki": {
+   "summary": "In Jewish tradition, a golem is a clay figure that comes alive through sacred words. The best-known story is that of the Golem of Prague.",
+   "origin_and_history": "The word 'golem' appears once in the Bible (Psalm 139) and means something still unformed. In the Talmud, Adam's body before he was given life is called this. In the Middle Ages, Jewish scholars such as Eleazar of Worms wrote how one might make a golem, using a paper with a name of God in its mouth or on its forehead.",
+   "stories_and_traits": "In the Prague story, Rabbi Loew, the Maharal, built a golem in the 16th century to protect the quarter. The word 'emet' (truth) on its forehead brought it to life; erasing the first letter left 'met' (dead). Before the Sabbath the golem had to rest. When the rabbi once forgot, it ran out of control."
+  },
+  "short": "A clay figure brought to life by sacred words; in the Prague tale a rabbi builds one for protection."
+ },
+ {
+  "id": "dybbuk",
+  "name": "Dybbuk",
+  "category": "possessing spirit",
+  "culture": "Jewish (Ashkenazi)",
+  "country_region": "jewish_and_ancient_near_east",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "spirit",
+  "description": "Wandering soul of a dead person that clings to and speaks through a living one.",
+  "stands_for": "Unfinished business and thwarted love.",
+  "interpretations": [
+   "S. An-sky's play 'The Dybbuk' made it a symbol of love defeated by social rules.",
+   "Read by some as a folk explanation for mental illness and repression."
+  ],
+  "wiki": {
+   "summary": "In Jewish folk belief the dybbuk is the spirit of a dead person who finds no rest and clings to a living one.",
+   "origin_and_history": "The word comes from the Hebrew \"dibbuk\" and means \"attachment\". It appears in writings from the 16th century, especially in Safed in Galilee. The idea is linked to the teaching of the migration of souls.",
+   "stories_and_traits": "People told that the spirit was a soul that found no rest because of a sin or an unfinished duty. It was said to speak out of the affected person. To drive it away, specialists tried to question the spirit and find out what held it. Then they ordered it to leave, with prayers, scripture and the sound of the shofar."
+  },
+  "short": "Restless spirit of a dead person from Jewish folk belief, said to cling to a living one."
+ },
+ {
+  "id": "lamashtu",
+  "name": "Lamashtu",
+  "category": "demoness",
+  "culture": "Mesopotamia",
+  "country_region": "jewish_and_ancient_near_east",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "shadow",
+  "description": "Lion-headed, donkey-toothed demoness said to harm pregnant women and infants.",
+  "stands_for": "Infant mortality and childbirth danger.",
+  "interpretations": [
+   "Amulets and rituals were used against her, often invoking Pazuzu."
+  ],
+  "wiki": {
+   "summary": "Lamashtu is a demoness from the mythology of Mesopotamia, in what is now Iraq. People blamed her for miscarriages and the deaths of small children.",
+   "origin_and_history": "Her name already appears in Old Assyrian texts. Her Sumerian name is Dimme. The best-known amulets date from the Neo-Assyrian period in the 1st millennium BCE. She is called a daughter of the sky god Anu.",
+   "stories_and_traits": "The texts describe her with a lion's head and a donkey's teeth, sometimes with talons and wings. Unlike many demons, she acted on her own and not on the gods' orders. Amulets, incantations and the demon Pazuzu, who drives her away on plaques, protected people from her. On late images she holds serpents and stands on a donkey."
+  },
+  "short": "Lion-headed demoness of ancient Mesopotamia, against whom people wore amulets."
+ },
+ {
+  "id": "ali",
+  "name": "Ali (Al)",
+  "category": "birth demon",
+  "culture": "Georgian",
+  "country_region": "caucasus",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "shadow",
+  "description": "Female spirit that harms women in childbirth.",
+  "stands_for": "Childbirth danger.",
+  "interpretations": [
+   "Similar to the Turkic albasty and the Armenian alk."
+  ],
+  "wiki": {
+   "summary": "Ali (Armenian Al, Persian Āl) is a childbirth demon from the folklore of the Caucasus, Armenia, Iran and Central Asia.",
+   "origin_and_history": "The name differs by language: Georgian Ali, Armenian Al or Alk, Persian Āl. She appears in European books only in the mid-19th century. One tale says God made an Al as Adam's first companion. But Adam, made of earth, did not suit her fiery nature, so she became the enemy of Eve and her daughters.",
+   "stories_and_traits": "In Armenian tales there are male and female Als with noses of clay and fiery eyes. In Iran she is a thin, bony old woman with a clay nose and a basket on her shoulder. She threatens pregnant women, women giving birth and newborns in their first forty days. She tries to reach the nearest source of water. Prayers, iron, onions and garlic were used as protection."
+  },
+  "short": "A childbirth demon from the Caucasus and Iran: threatens mothers and newborns. Iron, onions and prayers protect."
+ },
+ {
+  "id": "alk",
+  "name": "Al / Alk",
+  "category": "birth demon",
+  "culture": "Armenian",
+  "country_region": "caucasus",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "shadow",
+  "description": "Female spirit that harms women in childbirth and newborns.",
+  "stands_for": "Childbirth danger.",
+  "interpretations": [
+   "Part of a Caucasus-wide set of birth-demon beliefs."
+  ],
+  "wiki": {
+   "summary": "The Al (also Alk in Armenian) is an evil spirit from the folk belief of the Caucasus, Armenia and Iran. People feared it around childbirth.",
+   "origin_and_history": "In Armenia Als were imagined as ugly old beings with a clay nose, fiery eyes and iron teeth. In Iran they are described as bony, with a red face and a basket on the shoulder. The belief is very old and widespread across many countries.",
+   "stories_and_traits": "It was said to threaten women before, during and after birth and to harm newborns. So people kept it away from mother and child. Iron, onions, garlic, charms and prayers were meant to protect. It was also important that the Al did not reach water."
+  },
+  "short": "Evil spirit from Armenia and the Caucasus said to harm mothers and newborns."
+ },
+ {
+  "id": "albasty",
+  "name": "Albasty",
+  "category": "birth demon",
+  "culture": "Turkic (Kazakh, Kyrgyz and others)",
+  "country_region": "central_asia_turkic_mongolia",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "shadow",
+  "description": "Female spirit that attacks women in childbirth and newborns.",
+  "stands_for": "Childbirth danger.",
+  "interpretations": [
+   "Iron objects and watchful family members were used as protection."
+  ],
+  "wiki": {
+   "summary": "Albasty (also Al, Almasti) is a female spirit known in Central Asia, the Caucasus and Iran. It threatens women at childbirth and their newborns.",
+   "origin_and_history": "In stories from the region it is the spirit of birth and its dangers. A folk tale says God created it as Adam's first companion. The name Albasty is the Turkic form of the name Al, also known in Armenia and Iran.",
+   "stories_and_traits": "It is described as a thin or hairy old woman. It was said to try to flee once it reached water. In the past people protected themselves with iron, onions, garlic and prayers, and made sure somebody stayed watchful."
+  },
+  "short": "A female spirit from Central Asia that threatens mothers and newborns; iron protects."
+ },
+ {
+  "id": "kuttichathan",
+  "name": "Kuttichathan",
+  "category": "household sprite",
+  "culture": "South Asia",
+  "country_region": "india",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "Mischievous Kerala spirit often appearing as a child who can serve a household or cause trouble.",
+  "stands_for": "Power that needs respect.",
+  "interpretations": [
+   "Folk magic and ritual theater (such as in Theyyam) show how spirits are both feared and propitiated."
+  ],
+  "wiki": {
+   "summary": "Kuttichathan is a figure from the folk belief of the Malabar coast in Kerala, India. He is described as a guardian spirit who likes to play tricks.",
+   "origin_and_history": "In tradition he counts as a kshetrapala, a guardian of a place. Vishnumaya Chathan, one form of him, is said to bring prosperity and create illusions. There is also a Theyyam dance for him, a ritual performance.",
+   "stories_and_traits": "He is often shown as a chubby boy, sometimes with a topknot, or as a boy riding a buffalo. His tricks are annoying but never truly serious: he throws stones, scorches clothes or turns a bed into a bed of thorns. It is said he asks for food and then stops the trouble."
+  },
+  "short": "A mischievous spirit from Kerala, often a boy, who plays tricks and asks for respect."
+ },
+ {
+  "id": "sanni-yakuma",
+  "name": "Sanni Yakuma",
+  "category": "disease demon",
+  "culture": "Sri Lanka (Sinhalese)",
+  "country_region": "south_asia_additional",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "shadow",
+  "description": "Demon of eighteen diseases invoked and driven out in a masked healing ritual called Sanni Yakuma.",
+  "stands_for": "Illness personified.",
+  "interpretations": [
+   "Masks and dance act as healing theater."
+  ],
+  "wiki": {
+   "summary": "Sanni Yakuma (also Daha Ata Sanniya) is a traditional healing ritual of the Sinhalese in Sri Lanka. It consists of 18 masked dances, each standing for an illness.",
+   "origin_and_history": "The story links the 18 demons to the time of the Buddha. One tale is about the demon Kola Sanniya, whom the Buddha tames. When the ritual began is unclear; it may be very old.",
+   "stories_and_traits": "People believe that illness is caused by demons. In the ritual they appear one after another in masks, first frightening and then mocked in comic scenes. At the end Kola Sanniya promises to stop harming people. The leader is the yakadura, who examines the patient and schedules the ritual for the night. Examples are Kana Sanniya for blindness and Amukku Sanniya for stomach trouble."
+  },
+  "short": "Disease demons from a Sinhalese healing ritual with masks and dance."
+ },
+ {
+  "id": "mamo",
+  "name": "Mamo",
+  "category": "disease spirits",
+  "culture": "Tibetan",
+  "country_region": "tibet_nepal_bhutan",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "shadow",
+  "description": "Wrathful female spirits tied to epidemics, some turned into Buddhist protectors.",
+  "stands_for": "Disease and its control.",
+  "interpretations": [
+   "Ritual practice turns a threat into a protector."
+  ],
+  "wiki": {
+   "summary": "The mamo (Tibetan »ma mo«) are a large group of wrathful female beings in Tibetan Buddhism. They are linked with disease.",
+   "origin_and_history": "They are said to be older than Buddhism. Their Sanskrit name is »mātṛkā«. They belong to the entourage of Ekadzati and form the retinue of the great Dharma protectresses.",
+   "stories_and_traits": "They are shown as black goddesses who embody forces of nature. These forces turn destructive when disturbed. They are said to answer wrong behavior and the misuse of the environment with obstacles and disease, and to carry bags full of disease germs. There are three kinds: mamo of wisdom, mamo with special karma, and worldly mamo."
+  },
+  "short": "Wrathful female beings in Tibetan Buddhism: they carry disease, but belong to the retinue of the protectresses."
+ },
+ {
+  "id": "kitsune-human-form",
+  "name": "Kitsune in Human Form",
+  "category": "shapeshifting animal",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "folk",
+  "description": "Fox spirit that gains more tails (up to nine) with age and can take human form.",
+  "stands_for": "Duality of blessing and deception.",
+  "interpretations": [
+   "Zenko (benevolent) foxes serve the rice deity Inari, linking the animal to harvest and prosperity.",
+   "Yako (wild) foxes bewitch and trick people, voicing fear of seductive strangers.",
+   "In wife-fox tales, the fox bride's departure when her nature is revealed explores trust, secrecy and belonging.",
+   "Fox possession (kitsunetsuki) was historically used to explain mental illness and to stigmatize families."
+  ],
+  "wiki": {
+   "summary": "Kitsune are fox spirits from Japanese legend. With age they can turn into people.",
+   "origin_and_history": "Foxes gain tails with age, and after about a hundred years, sometimes fifty, they can take human shape. Good foxes, the zenko, serve the rice goddess Inari. Wild foxes, called yako, are seen as pranksters.",
+   "stories_and_traits": "To transform, they place a leaf or reeds on their head. They appear as a beautiful woman, an old man or a child. A tail, a fox-shaped shadow, a reflection or fear of dogs can give them away. An old tale tells of a fox wife whom her husband recognizes only because of a dog."
+  },
+  "short": "A fox spirit in human shape, often a wife or beguiler; a tail can give it away."
+ },
+ {
+  "id": "rokurokubi",
+  "name": "Rokurokubi",
+  "category": "human-form yokai",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "folk",
+  "description": "Woman whose neck stretches at night, or whose head detaches and flies.",
+  "stands_for": "Hidden nature and secret double life.",
+  "interpretations": [
+   "Edo-era sideshows made it a spectacle; underlying theme is the secret self that emerges when asleep.",
+   "Sometimes read as a projection of male anxieties about women's autonomy and desire."
+  ],
+  "wiki": {
+   "summary": "Rokurokubi are yokai, creatures of Japanese folklore, that look almost human. They are usually women whose neck stretches at night.",
+   "origin_and_history": "There are two kinds. The rokurokubi's neck grows long, while the nukekubi's head detaches and floats around. The head version probably came to Japan from China later. In the Edo period the stretching was sometimes seen as an illness or as a soul wandering during sleep.",
+   "stories_and_traits": "By day they live like everyone else. Tales say they startle travellers at night. For the nukekubi it was said they could not return if the sleeping body was moved. Some stories show them as people suffering under a curse. Lafcadio Hearn wrote down a well-known version."
+  },
+  "short": "A Japanese yokai: a woman whose neck grows at night or whose head floats away."
+ },
+ {
+  "id": "nekomata-bakeneko",
+  "name": "Nekomata / Bakeneko",
+  "category": "animal yokai",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "folk",
+  "description": "Cats that gain a forked tail or the ability to change shape and speak after living long.",
+  "stands_for": "The uncanny side of familiar companions and aging.",
+  "interpretations": [
+   "Expresses unease about domestic animals who watch humans at night and might be more than they seem.",
+   "Kabuki 'cat monster' plays turned vengeful cats into stand-ins for wronged women or servants."
+  ],
+  "wiki": {
+   "summary": "Bakeneko and nekomata are cats from Japanese legend who gain supernatural powers with age.",
+   "origin_and_history": "People believed that very old cats become bakeneko, after seven or twelve years depending on the region. The nekomata has two tails, the bakeneko only one. Cats seemed mysterious because they see at night, walk silently and are hard to predict. In the Edo period, stories about them became popular in books and plays.",
+   "stories_and_traits": "They are said to speak, to change into people, mostly old women, and to dance with a cloth on their heads. Even in old belief cats liked to lick lamp oil, which was seen as a bad sign. A well-known story is that of the Nabeshima cat, which troubled a lord until a loyal servant drove it away."
+  },
+  "short": "Japanese cat yōkai. Old cats are said to speak, shapeshift and grow a split tail."
+ },
+ {
+  "id": "tsukumogami",
+  "name": "Tsukumogami",
+  "category": "object spirit",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "Everyday objects that come alive after about a hundred years, such as umbrellas, lanterns and sandals.",
+  "stands_for": "Respect for objects and consequences of neglect.",
+  "interpretations": [
+   "Comes from animistic belief that things hold spirit; discarded tools are said to take revenge.",
+   "Often paired with the idea of mottainai (not wasting) and the practice of memorial services for needles and dolls.",
+   "The Hyakki Yagyō scrolls show them parading at night, a playful image of cast-offs rebelling."
+  ],
+  "wiki": {
+   "summary": "In Japanese folklore, tsukumogami are objects that come alive after a long time. Well known are the umbrella Kasa-obake and the paper lantern Chōchin-obake.",
+   "origin_and_history": "The term goes back to the word 'tsukumo' and became linked to the number 99. A picture scroll, the Tsukumogami Emaki, says a tool gains a spirit after 100 years. The picture scrolls of the night parade of a hundred demons (Hyakki Yagyō) also date from the Muromachi period. Scholars think the numbers are symbolic: they mean 'very old'.",
+   "stories_and_traits": "Usually tsukumogami are harmless and playful. But people who throw things away carelessly are said to annoy them, so that they take revenge. That is why people cleaned house at year's end (susu-harai) and discarded old things before they could turn into spirits. Behind this is the idea of 'mottainai': do not waste."
+  },
+  "short": "Everyday things such as umbrellas or lanterns that are said to come alive after a long time."
+ },
+ {
+  "id": "karakasa-obake",
+  "name": "Karakasa-obake",
+  "category": "object spirit",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "One-eyed, one-legged umbrella with a long tongue, the best-known tsukumogami.",
+  "stands_for": "Harmless mischief of discarded things.",
+  "interpretations": [
+   "Mostly comic; reflects affection toward worn-out everyday items."
+  ],
+  "wiki": {
+   "summary": "Karakasa-obake (also kasa-obake) is a yōkai from Japan: an umbrella with one eye that hops on one leg.",
+   "origin_and_history": "A scroll from the Muromachi period still shows a human figure with an umbrella on its head. The one-eyed, one-legged form exists only since the Edo period, for example on playing cards and in a board game. Some books count it among the tsukumogami, objects that become spirits after about 100 years. But old texts do not confirm that. One theory says storytellers invented it for ghost-story evenings.",
+   "stories_and_traits": "It hops on one leg, and some pictures give it two arms or two eyes. It sneaks up on people and licks them with its huge tongue. That startles but does not hurt. It is more of a joker than an evil spirit."
+  },
+  "short": "A Japanese umbrella spirit with one eye and one leg. It licks people with a huge tongue, but only for fun."
+ },
+ {
+  "id": "zashiki-warashi",
+  "name": "Zashiki-warashi",
+  "category": "household spirit",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "Child spirit of old houses in northern Japan (Tōhoku) who brings fortune; if it leaves, the family declines.",
+  "stands_for": "Household luck and the fragility of prosperity.",
+  "interpretations": [
+   "Some scholars link it to the memory of infanticide (mabiki) during famine, as a spirit of lost children.",
+   "Others read it as an explanation for sudden family rise and fall in rural communities."
+  ],
+  "wiki": {
+   "summary": "Zashiki-warashi are child-like house spirits from Japanese folklore. They are mostly told about in Iwate and other parts of Tōhoku in northern Japan.",
+   "origin_and_history": "Reports come from Iwate, Aomori, Miyagi and Akita. Where the belief comes from is debated. There are several explanations, for example as a protective child figure from Buddhism or as transformed water beings.",
+   "stories_and_traits": "They look like children of about 3 to 15 years, often with a red face and short hair. They are playful and tease: they leave footprints in ash, make sounds like a spinning wheel and turn pillows over. Sometimes they play with the children of the house."
+  },
+  "short": "Child spirit of old houses in northern Japan. He brings luck, and when he leaves, fortune turns."
+ },
+ {
+  "id": "futakuchi-onna",
+  "name": "Futakuchi-onna",
+  "category": "human-form yokai",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "folk",
+  "description": "Woman with a second mouth on the back of her head that eats voraciously.",
+  "stands_for": "Stinginess and its karmic result.",
+  "interpretations": [
+   "In several versions, a miserly wife starved a stepchild and her hidden mouth demands food in retribution, a moral tale about cruelty.",
+   "Also read as a symbol of repressed hunger."
+  ],
+  "wiki": {
+   "summary": "The futakuchi-onna, \"the two-mouthed woman\", is a yokai from Japan. She has a normal mouth in her face and a second one under the hair at the back of her head.",
+   "origin_and_history": "In one version the woman herself hardly eats, and the second mouth demands food instead. In other versions the mouth appears because a stepchild was left hungry, or from a wound that never healed. One picture of her comes from an old Japanese book of ghost stories.",
+   "stories_and_traits": "A miserly man marries a beautiful woman who never eats. His rice disappears anyway, so he secretly watches her and discovers the second mouth. He flees in fear. Her hair moves like snakes to feed the mouth."
+  },
+  "short": "A woman with a second mouth on the back of her head that eats hungrily."
+ },
+ {
+  "id": "onry",
+  "name": "Onryō",
+  "category": "vengeful ghost",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "spirit",
+  "description": "Spirit of someone who died with powerful resentment, bringing plague, storms or death.",
+  "stands_for": "Injustice demanding resolution.",
+  "interpretations": [
+   "Heian nobles built shrines to appease figures like Sugawara no Michizane, shaping the practice of turning vengeful dead into deities (goryō worship).",
+   "Underpins later ghost stories such as Yotsuya Kaidan and modern J-horror."
+  ],
+  "wiki": {
+   "summary": "An onryō ('vengeful spirit') is, in Japan, the ghost of someone who suffered a great wrong. It is said to bring misfortune on those to blame.",
+   "origin_and_history": "The belief is recorded since the 8th century. Prince Sawara is said to have cursed the rulers after his exile. It is said the court moved from Nagaoka to Kyoto partly because of this. Such spirits were honoured and calmed as goryō.",
+   "stories_and_traits": "People believed very strong hatred could loosen a spirit from the body. Sugawara no Michizane died after an unjust exile. Afterwards there was lightning and misfortune at court, and the emperor restored his rank. He was honoured as the god Tenjin in shrines. Shrines, honorary titles and prayers were meant to help."
+  },
+  "short": "The ghost of someone who was wronged and wants revenge; people calmed it with shrines."
+ },
+ {
+  "id": "baku",
+  "name": "Baku",
+  "category": "protective spirit",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "beast",
+  "description": "Tapir-like chimera that eats nightmares.",
+  "stands_for": "Protection in sleep.",
+  "interpretations": [
+   "Pictures and pillows of the baku were used as charms; a rare example of a benevolent creature from Chinese-influenced lore."
+  ],
+  "wiki": {
+   "summary": "The baku is a creature from Japan that eats nightmares. It is said to protect children while they sleep.",
+   "origin_and_history": "The baku comes originally from China, where it is called \"mo\". In Japan it was known as early as the Muromachi period (14th to 15th century). A book from the early 17th century describes it as a shy chimera.",
+   "stories_and_traits": "It has the trunk and tusks of an elephant, the ears of a rhinoceros, the tail of an ox, the body of a bear and the paws of a tiger. When a child has a bad dream, it calls three times for the baku to eat it. If the baku is still hungry afterwards, it is said to take the dreamer's hopes and wishes as well."
+  },
+  "short": "Japanese chimera with an elephant's trunk that eats nightmares and protects children."
+ },
+ {
+  "id": "akaname",
+  "name": "Akaname",
+  "category": "household yokai",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "Creature that licks dirt from neglected bathrooms.",
+  "stands_for": "Cleanliness and domestic neglect.",
+  "interpretations": [
+   "Likely a playful nudge to keep the bath clean; more a fear of filth than of a monster."
+  ],
+  "wiki": {
+   "summary": "The akaname is a yōkai from Japan. Its name means roughly 'filth licker'.",
+   "origin_and_history": "The artist Toriyama Sekien included it in his picture book Gazu Hyakki Yagyō in 1776, but without text. The earliest known mention dates from 1686. Later Edo-period pictures show a child-sized creature with a long tongue and clawed feet. Today it is often painted red, partly because 'aka' can also mean 'red'.",
+   "stories_and_traits": "It is said to lick the grime from tubs and walls in old bathhouses and abandoned buildings. People say it arises from built-up dirt and eats only dirt. Anyone who kept the bath clean had nothing to fear from it."
+  },
+  "short": "A Japanese yōkai that licks the grime from neglected bathrooms."
+ },
+ {
+  "id": "nurarihyon",
+  "name": "Nurarihyon",
+  "category": "household yokai",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "Elusive, slippery yokai known from Edo-period picture scrolls and Toriyama Sekien's catalogue; modern popular lore makes him a house-intruding 'supreme commander' of yokai.",
+  "stands_for": "Slipperiness and elusiveness; in modern lore, an uninvited authority figure.",
+  "interpretations": [
+   "Wikipedia says the figure is considered a monster that cannot be caught and appears in Edo-period yokai picture scrolls; Sekien's Gazu Hyakki Yagyō shows one hanging from a palanquin.",
+   "Edo-period texts also use the word for something slippery and hard to pin down.",
+   "Toward the end of the Shōwa period, an interpretation based on a caption (Fujisawa's) spread by Mizuki Shigeru and Satō Arifumi turned him into a house-entering 'supreme commander of yokai'.",
+   "Mizuki's 1967 manga and 1968 anime popularized that role; scholars note it lacks a traditional basis."
+  ],
+  "wiki": {
+   "summary": "Nurarihyon is a yōkai from Japan. On Edo-period scrolls he is a bald old man with an elongated head.",
+   "origin_and_history": "The name is made of »nurari« (to slip away) and »hyon« (to float up, written with the character for gourd). Pictures appear for example in the Hyakkai Zukan (1737) and the Hyakki Yagyō Emaki (1832). Toriyama Sekien drew one hanging from a palanquin. Without explanatory text it is often unclear what he is meant to be. In Edo writings the word also means »slippery« or »hard to pin down«.",
+   "stories_and_traits": "In books of the 20th century he sneaks into houses, poses as the master of the house and becomes the »supreme commander of the yōkai«. Researchers find no basis for this in old folk belief. It goes back to a caption by Morihiko Fujisawa from 1929. Mizuki Shigeru and Satō Arifumi spread the idea. In Okayama people tell of a round sea creature with the same name, in Akita of a hill where yōkai gather."
+  },
+  "short": "A slippery yōkai from Edo-period scrolls. His role as the yōkai chief is only modern."
+ },
+ {
+  "id": "hitotsume-koz",
+  "name": "Hitotsume-kozō",
+  "category": "minor yokai",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "wild",
+  "description": "One-eyed boy who startles people.",
+  "stands_for": "Harmless fright.",
+  "interpretations": [
+   "Sometimes connected to a mountain deity's attendant; mostly a comic scare."
+  ],
+  "wiki": {
+   "summary": "The hitotsume-kozō is a harmless yōkai from Japan. He looks like a bald boy with a single eye in the middle of his forehead.",
+   "origin_and_history": "He wears the clothes of a young trainee monk. Where he comes from is unclear. One theory links him to a one-eyed priest from Mount Hiei. The folklorist Kunio Yanagita thought yōkai were fallen gods, and the hitotsume-kozō a fallen mountain god.",
+   "stories_and_traits": "He appears suddenly to startle people and does hardly any harm. In a well-known story he rolls a hanging scroll up and down and, when confronted, shows his one eye. Because he is so harmless, he is often drawn cute or funny."
+  },
+  "short": "A boy with a single eye in the middle of his forehead who startles people."
+ },
+ {
+  "id": "dokkaebi",
+  "name": "Dokkaebi",
+  "category": "goblin",
+  "culture": "도깨비 (Korea)",
+  "country_region": "korea",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "wild",
+  "description": "Goblin-like beings with magic clubs who love wrestling, feasts and pranks; they can enrich or ruin people.",
+  "stands_for": "Luck, mischief and the reward or punishment of character.",
+  "interpretations": [
+   "Often rewards kind or honest people and tricks the greedy.",
+   "Said to arise from old objects that carry strong human energy, echoing animist ideas.",
+   "Under Japanese rule the figure was sometimes conflated with oni, a mix that later Korean scholars have worked to untangle."
+  ],
+  "wiki": {
+   "summary": "Dokkaebi are goblin-like beings from Korean legend. They are strong, carry magic clubs and love playing pranks.",
+   "origin_and_history": "Unlike ghosts of the dead (gwishin), they do not come from dead people. They arise when a spirit takes over an object, such as an old, discarded broom or an object with human blood on it. Their image is known from old roof tiles.",
+   "stories_and_traits": "With the club they can summon things, and a hat makes them invisible. Some challenge travelers to a wrestling match that you can win by using their right side. In tales they help people and bring good harvests, or punish wrongdoing."
+  },
+  "short": "Goblin-like beings of Korea with magic clubs who love wrestling and pranks and reward the kind."
+ },
+ {
+  "id": "cheonyeo-gwishin",
+  "name": "Cheonyeo gwishin",
+  "category": "ghost",
+  "culture": "처녀귀신 (Korea)",
+  "country_region": "korea",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "spirit",
+  "description": "Ghost of an unmarried woman, with long black hair and white clothing, who cannot rest after a death with unresolved sorrow.",
+  "stands_for": "Han, a deep unresolved grief and resentment.",
+  "interpretations": [
+   "Often read as a comment on the pressures on women and the cost of an unfulfilled life under strict marriage norms.",
+   "A staple of Korean horror films."
+  ],
+  "wiki": {
+   "summary": "The cheonyeo gwishin ('virgin ghost') is a ghost from Korean folk belief. She is the ghost of a woman who died unmarried.",
+   "origin_and_history": "Gwishin are ghosts of the dead. In folk belief, a person stays on earth when something unresolved ties them to the living, such as revenge or worry for someone. Once the task is done, they go to the underworld.",
+   "stories_and_traits": "She usually wears a white hanbok, the clothing worn at funerals, and long, hanging black hair. Sometimes she has no face. Gwishin float and often have no legs. For protection people hung a sieve above the house or burned a hair and scattered the ashes in the courtyard."
+  },
+  "short": "Korean ghost of a woman who died unmarried, with long black hair and a white dress."
+ },
+ {
+  "id": "koropokkuru",
+  "name": "Koropokkuru",
+  "category": "little people",
+  "culture": "Ainu",
+  "country_region": "ainu_and_okinawa",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "wild",
+  "description": "Little people who live under butterbur leaves and, in some tales, secretly leave gifts of food or game at villagers' windows while staying out of sight.",
+  "stands_for": "Small, shy, hidden helpers.",
+  "interpretations": [
+   "Early Japanese anthropologists proposed a pre-Ainu 'Koropokkur' people, a theory since discredited.",
+   "The gift-giving tales stress shyness and reciprocity."
+  ],
+  "wiki": {
+   "summary": "The Koropokkuru are little people from the folklore of the Ainu in northern Japan. They are shy and do not show themselves.",
+   "origin_and_history": "The name is often explained as \"people under the butterbur\". The researcher John Batchelor argued instead that it means \"people who live below\" and says nothing about size. In the 19th and 20th centuries some researchers believed the Koropokkuru were a people who lived before the Ainu. This rested on misread finds and is considered disproved.",
+   "stories_and_traits": "In the tale they lived in pit dwellings roofed with butterbur leaves. At night they left game and fish at people's doors and stayed out of sight. When a young man grabbed one of them, they were offended and vanished. All that was left were pits, pots and stone tools."
+  },
+  "short": "Little people of Ainu lore under butterbur leaves, who leave fish and game at doors at night and never show themselves."
+ },
+ {
+  "id": "sh-s",
+  "name": "Shisa",
+  "category": "guardian lion-dog",
+  "culture": "Okinawa",
+  "country_region": "ainu_and_okinawa",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "beast",
+  "description": "Lion-dog statues, often in pairs, on roofs and gates.",
+  "stands_for": "Protection from evil.",
+  "interpretations": [
+   "Derived from Chinese guardian lions and adapted locally."
+  ],
+  "wiki": {
+   "summary": "Shisa are guardian figures of the Ryukyu Islands in Okinawa. They look like a cross between a lion and a dog and usually stand in pairs on roofs or beside gates.",
+   "origin_and_history": "They descend from Chinese guardian lions, like the Japanese komainu. The name Shisa comes from the word 'Shishi-Komainu'. The form was developed further in Okinawa.",
+   "stories_and_traits": "Usually the left figure has a closed mouth and the right an open one. The open mouth is said to ward off evil spirits, the closed one to keep good spirits in the house. Which one is male and which female is told differently from place to place. One legend tells of a sea dragon threatening a village until a shisa figure defeated it with a roar."
+  },
+  "short": "Lion-dog guardians from Okinawa, usually in pairs on roofs and at gates."
+ },
+ {
+  "id": "mabui",
+  "name": "Mabui",
+  "category": "soul",
+  "culture": "Okinawa",
+  "country_region": "ainu_and_okinawa",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "spirit",
+  "description": "Soul that can fall out of the body after a shock, requiring a ritual to restore it.",
+  "stands_for": "Spiritual health.",
+  "interpretations": [
+   "Healers perform a rite to bring the mabui back."
+  ],
+  "wiki": {
+   "summary": "On Okinawa and the Ryūkyū Islands, the mabui is the core of a person, similar to a soul. After a fright it can come loose from the body.",
+   "origin_and_history": "The mabui is seen as immortal and unique to each person. It can pass on by touch, and even a picture can carry it. In children it is not as firmly attached to the body as in adults.",
+   "stories_and_traits": "After a fright, stress or loneliness the mabui can be »lost«. First people become sad or anxious, then tired or ill. Right after a fright people say »Mabuya, mabuya, utikuyou«. In everyday life familiar things such as a favorite chair or one's own bed help. In the »mabui-gumi« ceremony the oldest woman of the family goes to the place of the fright, brings fruit and incense to the ancestors and ties three stones into the clothing. At home there are rice balls for the ancestors. In serious cases a yuta, a woman with a special gift, helps."
+  },
+  "short": "A person's soul in Okinawa. After a fright it can come loose and is called back in a ritual."
+ },
+ {
+  "id": "ma-x",
+  "name": "Ma Xó",
+  "category": "corner ghost",
+  "culture": "Vietnam",
+  "country_region": "vietnam",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "spirit",
+  "description": "Ghost said to lurk in corners of rooms.",
+  "stands_for": "Household unease.",
+  "interpretations": [
+   "Explains vague feelings of a presence at home."
+  ],
+  "wiki": {
+   "summary": "Ma Xó is a ghost from Vietnamese everyday language said to hide in the corners of rooms. We found no reliable sources about it.",
+   "origin_and_history": "The name means roughly 'ghost of the corner'. How old the belief is and where it comes from is unclear to us.",
+   "stories_and_traits": "It is said to lurk in dark corners of rooms. What it does is not clearly handed down. Many people know the feeling that something is hiding in a corner."
+  },
+  "short": "A ghost said to hide in the corners of a room. Sources are thin."
+ },
+ {
+  "id": "jangseung",
+  "name": "Jangseung",
+  "category": "guardian post",
+  "culture": "Korea",
+  "country_region": "korea_more",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "folk",
+  "description": "Carved wooden or stone posts that mark and protect villages.",
+  "stands_for": "Village protection.",
+  "interpretations": [
+   "Shows how guardian spirits are placed in physical form."
+  ],
+  "wiki": {
+   "summary": "Jangseung are posts, mostly carved from wood, that protect a village in Korea. They stand at the edge of the village.",
+   "origin_and_history": "They mark the border of the village and are meant to keep evil spirits away. People also worshipped them as guardian spirits of the village. They exist as village guardians, at temples and as markers on roads and gates.",
+   "stories_and_traits": "The male figures bear the inscription \"Great General of All Under Heaven\", the female ones are plainer and are called generals of the underworld. In some regions they are made of stone and resemble the dol hareubang of Jeju Island. They usually stand in pairs."
+  },
+  "short": "Carved posts at village entrances in Korea that guard the village and mark its borders."
+ },
+ {
+  "id": "penanggalan-krasue-ahp",
+  "name": "Penanggalan / Krasue / Ahp",
+  "category": "floating head",
+  "culture": "Malay, Thai, Khmer",
+  "country_region": "southeast_asia",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "folk",
+  "description": "Woman whose head and trailing organs detach and fly at night, seeking blood or flesh.",
+  "stands_for": "Hidden transgression and impurity.",
+  "interpretations": [
+   "In Thai tales the krasue is often a cursed or disgraced woman, which reads as social punishment of women.",
+   "Households use thorny plants and ritual protections to repel them."
+  ],
+  "wiki": {
+   "summary": "The penanggalan (Malaysia), krasue (Thailand) and ahp (Cambodia) are related night spirits. They are imagined as a floating woman's head with organs hanging beneath it.",
+   "origin_and_history": "In Malaysia it is said to be a living woman who practises black magic. Its name comes from 'tanggal', meaning to take off. In Thailand the krasue is a person cursed for earlier sins. In Cambodia the ahp is said to be half spirit, half human.",
+   "stories_and_traits": "By day they look like ordinary women; at night the head detaches and floats, often with a glow. They are said to hunt pregnant women, newborns and small children. For protection, people put thorny branches at windows and doors, since the organs are said to get caught in them. Scissors under the pillow and guard dogs were meant to help too."
+  },
+  "short": "A Southeast Asian night creature: a floating woman's head that roams at night, glowing."
+ },
+ {
+  "id": "toyol",
+  "name": "Toyol",
+  "category": "child spirit",
+  "culture": "Malay world",
+  "country_region": "southeast_asia",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "spirit",
+  "description": "Spirit of a dead child kept by a person to steal money and goods for them.",
+  "stands_for": "Greed and suspicion of sudden wealth.",
+  "interpretations": [
+   "Accusations of keeping a toyol are often a way to express suspicion about neighbors who become rich quickly."
+  ],
+  "wiki": {
+   "summary": "The toyol is a spirit in the shape of a small child from Malay and Indonesian folk belief. It is said to steal for its owner.",
+   "origin_and_history": "It is told that sorcerers or healers call the spirit as a helper. The owner must tame it. Similar beings exist in other parts of Southeast Asia too. The belief is linked to the idea that every being has a soul.",
+   "stories_and_traits": "The toyol looks like an almost naked toddler, in newer pictures often with green skin and pointed ears. It plays like a child and likes sweets, toys and clothes. It is said to steal only half of a person's valuables. The owner then does well, the victim does badly."
+  },
+  "short": "Child spirit from Malay and Indonesian folk belief that secretly steals money and things for its owner."
+ },
+ {
+  "id": "phi-pob",
+  "name": "Phi Pob",
+  "category": "ghost",
+  "culture": "Laos and northeast Thailand",
+  "country_region": "southeast_asia_additional",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "spirit",
+  "description": "Spirit that possesses a living person and eats entrails.",
+  "stands_for": "Suspicion and social conflict.",
+  "interpretations": [
+   "Accusations of being a phi pob have led to ostracism or harm."
+  ],
+  "wiki": {
+   "summary": "Phi Pop (also Pob) is a spirit from Thai and Lao folklore. People believe it lives inside a person and makes others ill at night.",
+   "origin_and_history": "The belief is strongest in Isan, the northeast of Thailand. There are also reports from Laos. Experts describe it as a 'social process': it often affects people at the edge of the village community.",
+   "stories_and_traits": "The spirit is said to leave its host's body at night. It can also appear as a black dog. Sudden illnesses or deaths are sometimes blamed on it. There have been cases in which old or sick people were suspected and driven out of their village."
+  },
+  "short": "A spirit of Thailand and Laos said to make people ill at night; those accused of it suffer."
+ },
+ {
+  "id": "mae-nak",
+  "name": "Mae Nak",
+  "category": "ghost",
+  "culture": "Thailand",
+  "country_region": "southeast_asia_additional",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "spirit",
+  "description": "Ghost of a woman who died in childbirth and kept living with her husband.",
+  "stands_for": "Love beyond death and its cost.",
+  "interpretations": [
+   "One of Thailand's best-known ghost stories, with a shrine in Bangkok."
+  ],
+  "wiki": {
+   "summary": "Mae Nak is a well-known ghost from Thailand. Her story is set in 19th-century Bangkok.",
+   "origin_and_history": "Nak dies in childbirth while her husband Mak is away at war. When Mak returns, he lives with her and the child without knowing that both have died. When her arm stretches impossibly far to pick up a lime, he realises she is a ghost and flees.",
+   "stories_and_traits": "Mak saves himself in the temple Wat Mahabut, which ghosts cannot enter. The story ends differently in different versions: sometimes a monk traps Nak's spirit in a jar, sometimes he persuades her to leave. She stands for eternal love and devotion."
+  },
+  "short": "Thai ghost story from Bangkok: a mother who died stays with her husband."
+ },
+ {
+  "id": "anansi-ananse",
+  "name": "Anansi",
+  "category": "trickster",
+  "culture": "Akan (Ghana)",
+  "country_region": "west_africa",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "folk",
+  "description": "Spider trickster who gained all stories from the sky god by outwitting him; stars of countless tales.",
+  "stands_for": "Wit, greed and the survival of the weak against the powerful.",
+  "interpretations": [
+   "Stories are told as 'Anansesem' with a lesson on the limits of cunning.",
+   "In the Caribbean and Americas, Anansi became a symbol of resistance and cultural continuity under slavery."
+  ],
+  "wiki": {
+   "summary": "Anansi is a trickster of the Akan in southern Ghana, usually shown as a spider. He stands for stories, wisdom and cunning.",
+   "origin_and_history": "His name comes from the Akan word for spider. The stories are seen as the source of spider tales across West Africa. Some Akan also see him as a minor deity of wisdom.",
+   "stories_and_traits": "The best-known tale tells how he gets the sky god Nyame's stories. To do so he must solve four tasks and catches the python Onini, the hornets, the leopard Osebo and the dwarf Mmoatia. In another tale wisdom spreads across the world because he breaks his pot."
+  },
+  "short": "The Akan spider trickster from Ghana who won all stories from the sky god."
+ },
+ {
+  "id": "abiku-ogbanje",
+  "name": "Abiku / Ogbanje",
+  "category": "spirit child",
+  "culture": "Yoruba (Abiku), Igbo (Ogbanje)",
+  "country_region": "west_africa",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "spirit",
+  "description": "Child born again and again to the same mother who keeps dying young, caught in a cycle between the spirit and human worlds.",
+  "stands_for": "Infant death and the pain of repeated loss.",
+  "interpretations": [
+   "Gave families an explanation and ritual response to high child mortality; protective rituals and marks were used to anchor the child.",
+   "Some researchers have noted overlap with the effects of sickle-cell disease.",
+   "Reworked in literature, such as Soyinka's poem 'Abiku' and Ben Okri's The Famished Road."
+  ],
+  "wiki": {
+   "summary": "Abiku (Yoruba) and ogbanje (Igbo) are spirit children from West Africa. Abiku means 'born to die', ogbanje 'children who come and go'.",
+   "origin_and_history": "People believed a spirit child would die young and be born again in the same family. In 2004, more than half the women surveyed in two Nigerian states still believed in abiku children. Some researchers suggest the stories may relate to inherited illnesses such as sickle cell disease.",
+   "stories_and_traits": "Among the Yoruba there are names such as 'Kokumo' ('will not die again') to keep the child alive, plus little bells and iron bangles. Families asked diviners for advice. Among the Igbo it is said the spirit child hides a stone, the iyi-uwa. If it is found, the cycle ends."
+  },
+  "short": "A West African spirit child: it is born again and again and dies young, until it stays."
+ },
+ {
+  "id": "zar",
+  "name": "Zar",
+  "category": "possession spirit",
+  "culture": "Ethiopia, Sudan, Egypt and the Red Sea region",
+  "country_region": "africa_additional",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "spirit",
+  "description": "Class of spirits believed to possess people, mostly women, and be appeased through music and dance ceremonies.",
+  "stands_for": "Illness, desire and social voice.",
+  "interpretations": [
+   "Scholars read zar communities as support networks that give women status and care.",
+   "Some religious authorities oppose the practice."
+  ],
+  "wiki": {
+   "summary": "Zar is the belief in spirits that make people, mostly women, ill or uneasy. People make peace with them through a ceremony with music and dance.",
+   "origin_and_history": "The belief is known in East Africa, for example in Ethiopia, Sudan and Egypt, and in parts of Arabia and Iran. In Somalia it is called \"saar\". It looks different in each country. In southern Iran zar is also seen as a harmful wind.",
+   "stories_and_traits": "At a zar ceremony a group plays drums and the six-string lyre called the tanbura. Each spirit has its own songs, clothes and dances. The ceremonies last three to seven nights and end in ecstatic dancing. The aim is not to drive the spirit out but to come to terms with it."
+  },
+  "short": "Spirits that, in old belief, mostly affect women and are soothed at music and dance ceremonies."
+ },
+ {
+  "id": "dodo",
+  "name": "Dodo",
+  "category": "bogeyman",
+  "culture": "Hausa (West Africa)",
+  "country_region": "africa_additional",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "folk",
+  "description": "Night-time bogey used to frighten children into obedience.",
+  "stands_for": "Parental authority and fear of the dark.",
+  "interpretations": [
+   "Much like bogeymen elsewhere, it enforces bedtime and safety rules."
+  ],
+  "wiki": {
+   "summary": "Dodo is said to be a night-time bogeyman of the Hausa in West Africa. I could not find a reliable page about it, so everything here is only 'they say'.",
+   "origin_and_history": "I could find nothing verified about where Dodo comes from. Bogeymen for children exist in many cultures. The English 'bogeyman' probably comes from a Middle English word for a ghost or scarecrow.",
+   "stories_and_traits": "Such figures are usually named by parents to make children behave. They often have claws or sharp teeth and are mostly spirits. How exactly Dodo looks is not verified here."
+  },
+  "short": "A Hausa bogeyman of West Africa, said to be used to scare children in the evening."
+ },
+ {
+  "id": "ngozi",
+  "name": "Ngozi",
+  "category": "vengeful spirit",
+  "culture": "Shona (Zimbabwe)",
+  "country_region": "africa_additional",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "spirit",
+  "description": "Spirit of a person who was murdered or wronged and torments the guilty family until redress is made.",
+  "stands_for": "Justice and restitution.",
+  "interpretations": [
+   "Gives moral weight to compensation and reconciliation in families and communities."
+  ],
+  "wiki": {
+   "summary": "Ngozi is an avenging spirit in the belief of the Shona in Zimbabwe. The spirit of a person who was wronged is said to demand redress.",
+   "origin_and_history": "The word ngozi is described in one source as an 'avenging spirit'. The Shona also believe in ancestral spirits that can mediate between the living and God. People who committed a wrong are said to be pursued by the spirit of the person affected.",
+   "stories_and_traits": "According to the tradition this text relies on, an ngozi torments the family responsible for the wrong until the wrong is put right. Putting right means compensation and reconciliation. So the belief is a reminder not to hide wrongdoing."
+  },
+  "short": "Avenging spirit of the Shona in Zimbabwe: the spirit of someone who was wronged."
+ },
+ {
+  "id": "majini",
+  "name": "Majini",
+  "category": "jinn",
+  "culture": "Swahili coast",
+  "country_region": "africa_additional",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "shadow",
+  "description": "Local jinn blended with Islamic belief, said to cause possession and illness.",
+  "stands_for": "Unseen forces behind misfortune.",
+  "interpretations": [
+   "Shows the mix of Islamic and pre-Islamic spirit belief on the coast."
+  ],
+  "wiki": {
+   "summary": "Majini (plural of jini) are spirits of the Swahili coast in East Africa. They are related to the jinn of Islam.",
+   "origin_and_history": "The jinn appear in Islam and, according to the Quran, are created from smokeless fire. Like humans they are responsible for their actions. In many places Islam took in older spirit beliefs instead of forbidding them.",
+   "stories_and_traits": "People say jinn and similar spirits can influence humans in times of weakness. Against illness and bad luck, prayers and protective amulets still help. How a majini is experienced in daily life depends on place and family."
+  },
+  "short": "Spirits of the Swahili coast that blend the jinn of Islam with older spirit beliefs."
+ },
+ {
+  "id": "alux",
+  "name": "Alux",
+  "category": "guardian sprite",
+  "culture": "Yucatec Maya",
+  "country_region": "americas",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "wild",
+  "description": "Small beings who guard fields and homes and need offerings; builders still leave gifts for them.",
+  "stands_for": "Respect for land and reciprocity.",
+  "interpretations": [
+   "Show how agricultural life ties people to unseen guardians of the milpa."
+  ],
+  "wiki": {
+   "summary": "The alux (plural aluxo'ob) is a small being from the belief of the Maya on the Yucatán Peninsula. It watches over fields and homes.",
+   "origin_and_history": "The belief is known in Yucatán, Belize and Guatemala. According to tradition the gods made the alux from mud, leaves and divine breath. Whether the belief existed before the Spanish arrived is not proven.",
+   "stories_and_traits": "An alux is about knee-high and looks like a small Maya in traditional clothes. It is mostly invisible. When a farmer builds a small house in his maize field, an alux is said to move in. It helps for seven years, calls rain and scares thieves away by whistling. After that the house must be sealed, or it plays tricks. Anyone who refuses it offerings gets trouble."
+  },
+  "short": "Knee-high guardians of fields and homes in Maya belief on the Yucatán. They want offerings, and some builders still honour them today."
+ },
+ {
+  "id": "chupacabra",
+  "name": "Chupacabra",
+  "category": "modern legend",
+  "culture": "Puerto Rico and the Americas",
+  "country_region": "americas",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "beast",
+  "description": "Creature said to drain the blood of livestock, reported from the mid-1990s.",
+  "stands_for": "Rural fear and media-spread rumors.",
+  "interpretations": [
+   "Sightings are often explained as mangy coyotes or dogs; first description was influenced by a 1995 film image."
+  ],
+  "wiki": {
+   "summary": "The chupacabra (Spanish for 'goat-sucker') is a legendary animal from the Americas. It gets the blame when farm animals are found dead.",
+   "origin_and_history": "The name comes from the Puerto Rican comedian Silverio Pérez, who used it on the radio in 1995. That year the well-known reports began in Puerto Rico. Madelyne Tolentino described a spiny, reptile-like animal. The researcher Benjamin Radford argues that her description closely matches the creature in the film 'Species', which she had seen shortly before.",
+   "stories_and_traits": "Later, people in Mexico, the southern United States, Chile and Argentina reported the creature. Descriptions ranged from reptile-like to dog-like and hairless. Most of the animals turned out to be coyotes or dogs with mange, a skin disease. Some experts suspect that drought drove hungry predators to farm animals."
+  },
+  "short": "A modern monster said to attack farm animals. Many finds turned out to be sick coyotes."
+ },
+ {
+  "id": "luz-mala",
+  "name": "Luz Mala",
+  "category": "ghost light",
+  "culture": "Argentina and Uruguay",
+  "country_region": "rio_de_la_plata",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "wild",
+  "description": "Glowing light over fields said to mark buried treasure or a restless soul.",
+  "stands_for": "Greed and the unquiet dead.",
+  "interpretations": [
+   "Often explained as marsh gas or bone phosphorescence."
+  ],
+  "wiki": {
+   "summary": "The Luz Mala (»bad light«) is a legend from Argentina and Uruguay: a bright light that floats close to the ground at night.",
+   "origin_and_history": "The legend is known mostly in the countryside, especially in northwest Argentina and in the provinces of San Juan and Mendoza. Truck drivers on mountain roads also report it. The light can stand still, move or, in some tales, chase someone.",
+   "stories_and_traits": "It is often thought to be the soul of a dead person who was not buried in a Christian way. The advice: say a prayer and bite the sheath of your knife. In the northwest one appearance is called »farol de Mandinga« and shows buried gold or silver. A white light counts as good and may mark a treasure, a red one as a temptation of the devil to be avoided. People usually do not disturb such places."
+  },
+  "short": "Ghost light over fields in Argentina and Uruguay: sometimes a treasure marker, sometimes a restless soul."
+ },
+ {
+  "id": "saci",
+  "name": "Saci",
+  "category": "trickster",
+  "culture": "Brazil",
+  "country_region": "brazil",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "wild",
+  "description": "One-legged boy with a red cap and a pipe who rides whirlwinds and plays pranks.",
+  "stands_for": "Mischief and cultural blending.",
+  "interpretations": [
+   "A mix of Indigenous, African and European influences.",
+   "Monteiro Lobato's writing popularized him; Saci Day on 31 October is an alternative to Halloween."
+  ],
+  "wiki": {
+   "summary": "Saci is a one-legged trickster from Brazilian folklore. He goes back to the Tupi and Guarani and later mixed with African and European stories.",
+   "origin_and_history": "The name may come from the Tupi language. The saci-pererê was originally a bird of the cuckoo family, and some think the one-legged figure grew out of it. In 1917 the writer Monteiro Lobato collected stories about Saci from readers in São Paulo. His children's book of 1921 made the figure very famous.",
+   "stories_and_traits": "Usually he is a boy with one leg, a pipe and a red cap that gives him his powers. He arrives in a whirlwind and plays pranks: he sours milk, tangles horses' manes and hides small things. He dislikes water. He can be caught in a bottle, and whoever steals his cap gains power over him."
+  },
+  "short": "One-legged trickster of Brazil with a red cap, who comes in a whirlwind and plays pranks."
+ },
+ {
+  "id": "cuca",
+  "name": "Cuca",
+  "category": "witch",
+  "culture": "Brazil",
+  "country_region": "brazil",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "folk",
+  "description": "Witch with an alligator head from a well-known lullaby that threatens children who do not sleep.",
+  "stands_for": "Bedtime discipline.",
+  "interpretations": [
+   "Traced to the Portuguese 'coca' and popularized by Monteiro Lobato."
+  ],
+  "wiki": {
+   "summary": "Cuca is a bogey figure from Brazil that threatens children who will not sleep. She is usually drawn as a woman with an alligator head.",
+   "origin_and_history": "The bogeyman \"Coco\" comes from northern Portugal and Galicia, and Cuca is his female form. Both words there also mean \"head\". The alligator look is newer: it comes mostly from the 1952 TV series \"Sítio do Pica-pau Amarelo\".",
+   "stories_and_traits": "Parents sing lullabies in which Cuca comes to take babies away. The writer Monteiro Lobato made her an evil witch in his children's books in 1921, but described her looks only roughly. Another bogeyman in Brazil is the \"Bicho Papão\"."
+  },
+  "short": "Witch with an alligator head from a Brazilian lullaby, said to take children who will not sleep."
+ },
+ {
+  "id": "soucouyant",
+  "name": "Soucouyant",
+  "category": "skin-shedding witch",
+  "culture": "Trinidad, Grenada, Guyana",
+  "country_region": "caribbean",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "folk",
+  "description": "Old woman who sheds her skin at night and flies as a fireball to drink blood; salt or rice is used to stop her.",
+  "stands_for": "Suspicion of neighbors and hidden harm.",
+  "interpretations": [
+   "Often compared with West African and French Caribbean vampire-witch beliefs."
+  ],
+  "wiki": {
+   "summary": "The soucouyant is a figure from Caribbean folk stories. By day she is a reclusive old woman; at night she is said to fly around as a fireball.",
+   "origin_and_history": "She is known in Trinidad, Grenada, St. Lucia and elsewhere; in Guyana and Jamaica she is called Ol' Higue, in Suriname Asema. Her name Loogaroo may come from the French 'loup-garou' (werewolf). Some think she is a blend of European vampire tales and the beliefs of enslaved Africans.",
+   "stories_and_traits": "She is said to leave her skin in a mortar and slip into a house through any crack. She is said to hurt sleepers at night. You can protect yourself by scattering rice, since she must pick up every grain. Coarse salt in the skin is also said to help, as she can no longer put it on."
+  },
+  "short": "A Caribbean scary tale: an old woman sheds her skin at night and flies as a fireball."
+ },
+ {
+  "id": "ole-higue",
+  "name": "Ole Higue",
+  "category": "skin-shedding witch",
+  "culture": "Guyana and Jamaica",
+  "country_region": "caribbean",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "folk",
+  "description": "Old hag who sheds her skin to suck blood; she must count scattered grains of rice.",
+  "stands_for": "Hidden malice in the community.",
+  "interpretations": [
+   "The counting rule shows how folk magic builds in a way to defeat a monster."
+  ],
+  "wiki": {
+   "summary": "Ole Higue is a being from Caribbean folk belief. By day she is an old woman, by night she creeps about as a spirit.",
+   "origin_and_history": "The belief comes from Guyana, Jamaica and Belize. In other countries she is called Soucouyant or similar. Some scholars think that French stories mixed with African ideas.",
+   "stories_and_traits": "By day she lives withdrawn. At night she takes off her wrinkled skin, puts it into a mortar and slips into houses as a ball of fire through tiny gaps. She torments sleepers. Anyone who scatters rice around the house catches her: she must pick up the grains one by one."
+  },
+  "short": "Caribbean old woman who sheds her skin at night. She must pick up scattered rice grain by grain."
+ },
+ {
+  "id": "bloody-mary",
+  "name": "Bloody Mary",
+  "category": "mirror legend",
+  "culture": "Anglo-American",
+  "country_region": "modern_folklore",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "spirit",
+  "description": "Ghost summoned by chanting her name in a mirror in the dark.",
+  "stands_for": "Rites of passage and adolescent fear.",
+  "interpretations": [
+   "Folklorists link it to mirror divination games."
+  ],
+  "wiki": {
+   "summary": "Bloody Mary is a spooky story about a ghost who appears when you call her name in front of a mirror in the dark. Usually it is a dare.",
+   "origin_and_history": "As a game it took shape in the late 1960s. Older is a custom in which young women walked backward up a dark staircase with a candle and a hand mirror. They hoped to see the face of their future husband. Whether a real person lies behind it is debated; Queen Mary I of England and a 'Mary Worth' are named.",
+   "stories_and_traits": "Usually you call her name three times, often in a bathroom. Depending on the version she is said to frighten, curse or even show what is to come. Mostly groups of children play it. Similar is the Japanese legend of Hanako-san."
+  },
+  "short": "A mirror ghost from a dare: you call her name in the dark in front of a mirror."
+ },
+ {
+  "id": "beer-spirit",
+  "name": "Beer Spirit",
+  "category": "invented creature",
+  "culture": "Invented",
+  "country_region": "modern_folklore",
+  "game_region": "village",
+  "game_area": "workshops",
+  "class": "folk",
+  "description": "Made-up jolly host of good cheer, with folklore relatives such as the German Biersal.",
+  "stands_for": "Good cheer, and what too much of it can cost.",
+  "interpretations": [
+   "Invented for this project; older spirits of the cellar and the brewery are known in folklore."
+  ],
+  "wiki": {
+   "summary": "The Beer Spirit is an invented figure for this game: a cheerful, round spirit that stands for good cheer. An old model is the Bieresel.",
+   "origin_and_history": "The figure itself is invented. The Bieresel (also Biersal, »beer donkey«) is a kobold-like house spirit from German folklore. The book »Die gestriegelte Rockenphilosophie« by Johann Georg Schmidt (first published in 1705) describes it as a devil or kobold in the shape of a donkey that drinks beer at night. As an insult the word is already recorded in 1597.",
+   "stories_and_traits": "The Bieresel looks donkey-like, sometimes with only three legs. In Ruhla it jumped onto guests' backs, and they then had to carry it all the way home. In Grochwitz it did household chores and wanted a glass of beer every evening, or something would break. In the Vogtland it mingled harmlessly with the pub guests. Our Beer Spirit, in contrast, is friendly, well dressed and laughs heartily."
+  },
+  "short": "An invented festival creature. Old model: the Bieresel, a donkey-like kobold from Saxony and Thuringia."
+ },
+ {
+  "id": "changeling",
+  "name": "Changeling",
+  "category": "changeling",
+  "culture": "European (Irish, British, Scandinavian)",
+  "country_region": "pan_european",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "wild",
+  "description": "Fairy or troll substitute left in place of a stolen child.",
+  "stands_for": "An unexplained illness or a child who seems different.",
+  "interpretations": [
+   "Historians think the stories gave a reason for sickly, disabled or very different children.",
+   "Some cases led to real harm, which makes it a story to treat carefully."
+  ],
+  "wiki": {
+   "summary": "A changeling is a being that fairies, trolls or other creatures were said, in European folk tales, to leave in place of a stolen child.",
+   "origin_and_history": "The belief was widespread across Europe. Many scholars think it was partly meant to explain why children were ill or different, for example because of a disability. The English word 'oaf' also comes from the old word for changeling.",
+   "stories_and_traits": "A changeling was thought to be sickly, grow poorly or seem strangely wise. People put iron such as scissors or knives near the cradle, turned coats inside out, tied on red ribbons or kept a fire burning. Sometimes the substitute is also said to have been a carved log."
+  },
+  "short": "A being fairies were said to leave in place of a stolen child. A story with a serious background."
+ },
+ {
+  "id": "christmas-elf",
+  "name": "Christmas Elf",
+  "category": "gift-giver helper",
+  "culture": "19th-century American and British Christmas writing",
+  "country_region": "modern_folklore",
+  "game_region": "village",
+  "game_area": "workshops",
+  "class": "folk",
+  "description": "Santa's helpers, blending older house spirits with Victorian fairy imagery.",
+  "stands_for": "Cheerful work in the service of giving.",
+  "interpretations": [
+   "The elves of Santa's workshop come from 1800s Christmas stories and poems, not from older folklore."
+  ],
+  "wiki": {
+   "summary": "Christmas elves are Santa Claus's little helpers who make toys in his workshop.",
+   "origin_and_history": "The word elf comes from Norse, and elves have been in legends for centuries. In the Middle Ages they were often seen as dangerous. The 1823 poem \"A Visit from St. Nicholas\" calls Santa himself an \"elf\", and a magazine cover of 1873 showed elves with toys.",
+   "stories_and_traits": "Today they are shown as cheerful and hardworking, mostly in green or red with a pointed hat. In Scandinavia the tomte (nisse), a farm spirit, merged with Santa. In Denmark the nisse wears red."
+  },
+  "short": "Santa's helpers, blending older house spirits with Victorian fairy images."
+ },
+ {
+  "id": "easter-bunny",
+  "name": "Easter Bunny",
+  "category": "folk figure",
+  "culture": "German",
+  "country_region": "germany",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "folk",
+  "description": "Egg-bringing hare carried to America by German settlers.",
+  "stands_for": "Spring and new life.",
+  "interpretations": [
+   "Recorded in Germany in the 1600s; the hare is an old symbol of fertility.",
+   "The link to a goddess \"Eostre\" is much discussed and not proven."
+  ],
+  "wiki": {
+   "summary": "The Easter Bunny is the hare that brings and hides eggs at Easter. It comes from Germany.",
+   "origin_and_history": "The first known written mention of the Easter hare dates from the late 17th century, either 1678 or 1682 depending on the source. At first it was a figure in Germany who judged whether children had been good. In the 18th century German settlers took the custom to Pennsylvania.",
+   "stories_and_traits": "The hare hides coloured eggs in gardens and bushes, and children look for them. Good children got eggs in nests they made from their caps. An old belief said that hares laid eggs. That may help explain the custom, but it is not certain. The link to the goddess Ostara or Eostre is not proven."
+  },
+  "short": "Hare that hides coloured eggs at Easter. German settlers took the custom to America."
+ },
+ {
+  "id": "mangkukulam",
+  "name": "Mangkukulam",
+  "category": "witch",
+  "culture": "Philippine",
+  "country_region": "philippines_more",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "folk",
+  "description": "Witch who curses with dolls, pins and spells, often out of revenge.",
+  "stands_for": "Hidden harm and suspicion between neighbours.",
+  "interpretations": [
+   "The curse is called kulam; belief in it is still found."
+  ],
+  "wiki": {
+   "summary": "A mangkukulam is a person in the Philippines said to harm others with curses, called »kulam«.",
+   "origin_and_history": "Witchcraft existed in the Philippines even before the Spanish conquest. It belonged to old folk religions in which shamans helped against witches. In colonial times these shamans were demonized. Accusations often came from panic and fear and resembled the witch hunts in Europe. The Spaniard Francisco Combés wrote about it in the 17th century.",
+   "stories_and_traits": "Kulam counts as harmful magic through likeness: a doll, a beetle or a boiling pot stands for the victim and is linked to him through hair or nail clippings. Chants, candles and potions are added. Herbal healers, called »albularyo«, treat illnesses and fend off curses with a counter-spell called »sumbalik«."
+  },
+  "short": "In the Philippines someone said to harm with curses (kulam). Healers fend this off with counter-spells."
+ },
+ {
+  "id": "mausebaer",
+  "name": "Mausebär",
+  "category": "invented creature",
+  "culture": "Invented",
+  "country_region": "modern_folklore",
+  "game_region": "village",
+  "game_area": "workshops",
+  "class": "wild",
+  "description": "Made-up furry, enchanting guardian spirit.",
+  "stands_for": "A small guardian for the home.",
+  "interpretations": [
+   "Invented for this project."
+  ],
+  "wiki": {
+   "summary": "The Mausebär is an invented creature: a cute, fluffy guardian that watches over homes. It belongs to no legend or mythology.",
+   "origin_and_history": "The Mausebär was made up for this game. There is no old tradition about him, and so no sources either.",
+   "stories_and_traits": "He has soft fur, an enchanting gaze and a fairy tail. He seems airy and fairy-tale-like and looks playful or peaceful. As a small guardian he looks after the home."
+  },
+  "short": "An invented fluffy guardian creature. It appears in no old legend."
+ },
+ {
+  "id": "minotaurin",
+  "name": "Minotaurin",
+  "category": "hybrid",
+  "culture": "Modern",
+  "country_region": "modern_folklore",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "beast",
+  "description": "Gentle female variant of the minotaur.",
+  "stands_for": "A gentle take on a classic monster.",
+  "interpretations": [
+   "A modern reinvention of the Minotaur, not an ancient figure."
+  ],
+  "wiki": {
+   "summary": "The Minotaurin is the female form of the minotaur. In this game she is a gentle being with horns and a cow's tail.",
+   "origin_and_history": "In Greek myth there is only the Minotaur, a being with a human body and a bull's head, whom King Minos locked in the Labyrinth of Crete. There is no female minotaur there. The Minotaurin is a modern invention.",
+   "stories_and_traits": "In this game she is peaceful and friendly and has nothing to do with the terror of the labyrinth. She shows how an old monster can be turned into a friendly figure."
+  },
+  "short": "A gentle female version of the minotaur, a modern fantasy figure."
+ },
+ {
+  "id": "obambo",
+  "name": "Obambo",
+  "category": "spirit of the dead",
+  "culture": "Myene (Gabon)",
+  "country_region": "central_africa",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "spirit",
+  "description": "Spirit that may possess and sicken, or ask for a house to be built for it.",
+  "stands_for": "The nearness of the ancestors.",
+  "interpretations": [
+   "Written about by outsiders; details of living belief may differ."
+  ],
+  "wiki": {
+   "summary": "The obambo (also obambou) is a spirit in the belief of some peoples of Central Africa, for example in Gabon. It is mostly seen as dangerous but can also do good.",
+   "origin_and_history": "The Mpongwe and the Commi (Nkomi) are named. The reports are old and partly written by outside travellers. How the belief looks today may therefore differ.",
+   "stories_and_traits": "It is said it can enter a person and make them ill or confused. Then family and neighbours gather and try to drive it out with noise, singing and dancing. A dead person not properly buried may appear to a relative and ask for a house near theirs. Then a small hut is built for it."
+  },
+  "short": "A spirit from Gabon: it may make people ill or ask the family for a small house."
+ },
+ {
+  "id": "poltergeist",
+  "name": "Poltergeist",
+  "category": "noisy ghost",
+  "culture": "German",
+  "country_region": "germany",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "spirit",
+  "description": "Unseen cause of knocks and thrown objects.",
+  "stands_for": "Unexplained knocks and moving objects.",
+  "interpretations": [
+   "German for \"noisy spirit\"; many cases have been tied to a household member, often an adolescent."
+  ],
+  "wiki": {
+   "summary": "A poltergeist is an unseen \"noisy ghost\" blamed for bangs, moving objects and other disturbances.",
+   "origin_and_history": "The word is German: \"poltern\" means to rumble and \"Geist\" means spirit. Reports of such events go back many centuries, for example in England in 1662 and 1716. In the past evil spirits were often blamed.",
+   "stories_and_traits": "Reports tell of bangs, flying objects and overturned furniture. Often a teenager is at the centre. Investigations found pranks, tricks and natural causes. In one case smugglers were the cause. A ghost was never proven."
+  },
+  "short": "Unseen \"noisy ghost\" blamed for bangs and flying objects. Investigations mostly found natural causes."
+ },
+ {
+  "id": "witch",
+  "name": "Witch",
+  "category": "witch",
+  "culture": "Worldwide",
+  "country_region": "pan_european",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "folk",
+  "description": "Magic worker, feared or sought; healer or curser.",
+  "stands_for": "Fear of the knowledgeable outsider.",
+  "interpretations": [
+   "Historians connect witch trials with social tension, not with real magic.",
+   "Wise women and healers were sometimes accused."
+  ],
+  "wiki": {
+   "summary": "A witch is a person who was credited with magic powers. What that meant was different in every culture.",
+   "origin_and_history": "In Europe there were witch trials from about 1400 to 1775, with a peak between 1560 and 1630. It is estimated that around 100,000 people were put on trial and 40,000 to 60,000 executed, almost all in Europe. The Holy Roman Empire was hit hardest. The figure of 9 million once quoted is wrong.",
+   "stories_and_traits": "About 80 percent of those convicted were women, mostly over 40. But it affected all classes, including children and men; in Iceland, Finland, Estonia and Russia most of the accused were men. Usually neighbours accused each other. Causes named include religious conflict, crop failure, war and fear, but also torture, which made people name others."
+  },
+  "short": "A figure credited with magic powers; many people were wrongly persecuted."
+ },
+ {
+  "id": "rasselbock",
+  "name": "Rasselbock",
+  "category": "hybrid beast",
+  "culture": "Europe",
+  "country_region": "germany",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "beast",
+  "description": "Thuringian horned hare or roebuck hybrid said to live in the Thuringian Forest.",
+  "stands_for": "Regional pride and hunters' tall tales.",
+  "interpretations": [
+   "A Thuringian variant of the horned-hare tradition, kept alive by local hunting culture and tourism."
+  ],
+  "wiki": {
+   "summary": "The Rasselbock is a fable animal with a hare's head and roebuck antlers. It is best known from the Thuringian Forest.",
+   "origin_and_history": "Tales of the Rasselbock come mainly from the central Thuringian Forest and the Mark Brandenburg. As early as 1554 Conrad Gessner described a horned hare in Saxony. One possible explanation is the Shope papillomavirus, which causes horn-like growths on hares.",
+   "stories_and_traits": "The Rasselbock is said to live very secluded and to be shy. Its large antlers are said to make it dangerous. Strange tracks in the snow are often named as proof. The female form is called Rasselgeiß and has smaller horns."
+  },
+  "short": "A hare's head with roebuck antlers, known from the Thuringian Forest and hunting lodges. Shy, but with big antlers."
+ },
+ {
+  "id": "habergei",
+  "name": "Habergeiß",
+  "category": "omen creature",
+  "culture": "Europe",
+  "country_region": "germany",
+  "game_region": "forest",
+  "game_area": "oldwood",
+  "class": "beast",
+  "description": "Goat-headed night bird of Bavaria and Austria whose cry foretells death.",
+  "stands_for": "Omens of death in the night.",
+  "interpretations": [
+   "The bleating sound may come from the common snipe, whose tail feathers vibrate in display flight.",
+   "Shows how an unseen night sound gets a body and a meaning."
+  ],
+  "wiki": {
+   "summary": "The Habergeiß is a fright figure from Alpine custom. She appears as a billy goat or as a bird.",
+   "origin_and_history": "The name actually says the same thing twice: \"Haber\" means billy goat and \"Geiß\" means goat. The explanation \"oats\" does not hold up linguistically. In the past she may have been a fertility being whose meaning changed over time.",
+   "stories_and_traits": "In tales she is a three-legged billy goat with glowing eyes and a long beard, or an ugly bird. Her bleating sounds eerie, and seeing her is said to be a bad omen. Children were told that she carries them off in her basket."
+  },
+  "short": "Bleating demon of the Alps, imagined as a goat or a bird. Seeing her is said to be a bad omen."
+ },
+ {
+  "id": "nachtkrapp",
+  "name": "Nachtkrapp",
+  "category": "bogeyman",
+  "culture": "Europe",
+  "country_region": "germany",
+  "game_region": "forest",
+  "game_area": "oldwood",
+  "class": "beast",
+  "description": "Giant night raven of the Black Forest and Swabia that snatches children who stay out after dark.",
+  "stands_for": "The dangers of the night for children.",
+  "interpretations": [
+   "Used to keep children indoors after dark.",
+   "Ravens are traditional carrion birds and death omens in Germanic folklore."
+  ],
+  "wiki": {
+   "summary": "The Nachtkrapp (also Nachtkrabb) is a bogeyman from southern Germany and Austria. It is said to take children who are still outside after dark.",
+   "origin_and_history": "The name probably comes from \"Krabb\", a southern German word for raven. It may also refer only to the black colour. Grimm's dictionary knows \"Nachtrabe\" as a name for several night birds. Where the figure exactly comes from is not fully clear.",
+   "stories_and_traits": "It looks different depending on the region: in southern Swabia it is a black figure with a sack, in Austria a giant raven-like bird, in central Thuringia \"Nachtraben\" come in flocks. In Burgenland there is even a \"good Nachtkrapp\" that sings children to sleep."
+  },
+  "short": "Raven-like bogeyman of southern Germany and Austria that takes children who are outside after dark."
+ },
+ {
+  "id": "moosleute-moosweibchen",
+  "name": "Moss Folk / Moss Women",
+  "category": "forest folk",
+  "culture": "Europe",
+  "country_region": "germany",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "wild",
+  "description": "Tiny moss-clad forest folk hunted by the Wild Hunt and tied to the health of the woods.",
+  "stands_for": "The fragility and health of the forest.",
+  "interpretations": [
+   "Their pursuit by the Wild Hunt pairs forest vulnerability with images of aristocratic hunting.",
+   "They are said to share healing knowledge, a link to wise-woman tradition."
+  ],
+  "wiki": {
+   "summary": "The Moosweiblein are small forest spirits in German tales. They live in moss, hollow trees and holes in the ground.",
+   "origin_and_history": "They are known from large parts of central and eastern Germany, such as Saxony, Thuringia, the Vogtland, Franconia and the Bavarian Forest. They are counted among the \"poor souls\". Along the Saale river their mistress is the Buschgroßmutter.",
+   "stories_and_traits": "They are small, old and grey, wear clothes of moss and have wild white hair. They spin, sing and bake and are said to know herbs. Whoever mocks them falls ill. Whoever gives them bread or cloth has luck. They dislike caraway bread. They must fear the Wild Hunt, and a cross cut into a tree stump protects them."
+  },
+  "short": "Small grey forest spirits in moss clothes. They love bread, avoid caraway and fear the Wild Hunt."
+ },
+ {
+  "id": "schlangenk-nig",
+  "name": "Snake King",
+  "category": "animal king",
+  "culture": "Europe",
+  "country_region": "germany",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "beast",
+  "description": "Crowned king of the snakes whose crown grants wisdom or luck.",
+  "stands_for": "Hidden wisdom and fortune.",
+  "interpretations": [
+   "The crown or stone grants luck and knowledge to the one who takes it, usually at great risk.",
+   "Echoes snake-king figures in Baltic and Slavic lore."
+  ],
+  "wiki": {
+   "summary": "The Snake King is a guardian spirit from the Spreewald. He wears a golden crown.",
+   "origin_and_history": "In the Spreewald the Snake King was honoured as a guardian spirit. A possible true core: grass snakes lay their eggs in places safe from floods. Their presence therefore showed a safe building site. Snakes were thus seen as a good sign for a place to live.",
+   "stories_and_traits": "In many stories he gives a crown to poor, honest people and so helps them out of need. In the tale of Count Lynar, the count lures him with a white cloth, takes his crown and becomes rich. A fisherman escapes the snakes that the king calls by throwing back his coat."
+  },
+  "short": "Guardian spirit of the Spreewald with a golden crown. He is said to give a crown to poor, honest people."
+ },
+ {
+  "id": "wildmandli",
+  "name": "Wildmandli",
+  "category": "wild folk",
+  "culture": "Europe",
+  "country_region": "austria_switzerland_alps",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "folk",
+  "description": "Small wild men of Alpine forests.",
+  "stands_for": "The people at the edge of society.",
+  "interpretations": [
+   "May reflect memories of hermits or isolated mountain people.",
+   "Related to the Wild Man figure of European carnivals."
+  ],
+  "wiki": {
+   "summary": "Wildmandli (or Wildmannli) are wild men from Alpine tales. They live in the forest and in the mountains.",
+   "origin_and_history": "Tales of the wild man are found all over Europe. From the Alps they are mainly known from 19th-century stories. In the Middle Ages wild men were painted as hairy figures with a club or an uprooted tree.",
+   "stories_and_traits": "In Alpine tales they can be dangerous but also helpful: they are said to have shown people how to make cheese and butter. They protected the chamois, and hunters who broke their rules fared badly."
+  },
+  "short": "Wild folk of the Alps: hairy, shy, knowing nature. Sometimes they help people, sometimes they annoy them."
+ },
+ {
+  "id": "huldra",
+  "name": "Huldra",
+  "category": "forest spirit",
+  "culture": "Europe",
+  "country_region": "scandinavia_iceland",
+  "game_region": "forest",
+  "game_area": "oldwood",
+  "class": "wild",
+  "description": "Beautiful forest woman with a cow's tail who can marry humans if the tail is lost.",
+  "stands_for": "Temptation and the taming of the wild.",
+  "interpretations": [
+   "Losing the tail through marriage or baptism symbolizes absorption into settled society.",
+   "Also a modern symbol of the Scandinavian forest."
+  ],
+  "wiki": {
+   "summary": "The huldra is a forest woman of Scandinavian folklore. She looks human but hides animal features.",
+   "origin_and_history": "Her name probably comes from a word root meaning \"covered\" or \"secret\". In Norway she is huldra, in Sweden skogsrå or Tallemaja, among the Sámi ulda.",
+   "stories_and_traits": "She looks beautiful but has hairy legs and a tail like a cow's or a fox's. Her back can look like a hollow tree. She hides this under long clothing. She is said to be kind to charcoal burners: she watched their kilns while the men slept and was left food in return."
+  },
+  "short": "Beautiful forest woman of Scandinavia with a hidden cow's or fox's tail. She can be kind to charcoal burners."
+ },
+ {
+  "id": "laum",
+  "name": "Laumė",
+  "category": "fairy",
+  "culture": "Europe",
+  "country_region": "baltic_finnic",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "wild",
+  "description": "Baltic fairy or forest woman associated with weaving and spinning.",
+  "stands_for": "Women's work and fate.",
+  "interpretations": [
+   "Associated with spinning and weaving, and sometimes linked to the fate goddess Laima."
+  ],
+  "wiki": {
+   "summary": "The Laumė (Latvian Lauma) is a fairy-like spirit from Lithuanian and Latvian folk belief. She is seen as a guardian of orphans.",
+   "origin_and_history": "She was originally probably a sky being who came to earth out of pity for people. She lived by lakes, in bathhouses and in the forest. Scholars compare her with the fate goddess Laima, but how closely the two belong together is not clear.",
+   "stories_and_traits": "She can turn into an animal, such as a mare or goat, and fears iron. She is famous as a spinner and weaver: the rainbow was called her lost ribbon, and in Latvia Lauma spins the \"cloth of life\" for a child. A tale tells of a child in a field that the Laumės look after, rewarding the mother."
+  },
+  "short": "Baltic fairy, spinner and weaver. A protector of orphans who can make weather."
+ },
+ {
+  "id": "leshy",
+  "name": "Leshy",
+  "category": "forest spirit",
+  "culture": "Europe",
+  "country_region": "slavic_eastern_europe",
+  "game_region": "forest",
+  "game_area": "oldwood",
+  "class": "wild",
+  "description": "Forest guardian who misleads travelers.",
+  "stands_for": "Forest disorientation and balance with hunters.",
+  "interpretations": [
+   "Wearing clothes inside out was said to break his spell.",
+   "Offerings acknowledged the forest as someone else's domain."
+  ],
+  "wiki": {
+   "summary": "The Leshy is a forest spirit from Slavic tradition. He guards the forest and its animals.",
+   "origin_and_history": "People told of him in many Slavic countries. Old tales describe him as tree-like, later ones more human, with shaggy hair and a beard. He can change shape and size and is said to cast no shadow.",
+   "stories_and_traits": "He lures people off the path with false calls, even in the voices of friends. Some later find out they were nearly home. Whoever behaves badly in the forest is punished by him. He also shows lost people the way or where mushrooms and berries grow. Putting your clothes on inside out was said to break his spell."
+  },
+  "short": "Slavic forest spirit, guardian of the animals. He leads travellers astray but also helps the lost."
+ },
+ {
+  "id": "mavka",
+  "name": "Mavka",
+  "category": "forest spirit",
+  "culture": "Europe",
+  "country_region": "slavic_eastern_europe",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "wild",
+  "description": "Ukrainian forest spirit of women who died unmarried or unborn.",
+  "stands_for": "Lost youth and the beauty and danger of the forest.",
+  "interpretations": [
+   "Lesya Ukrainka's play 'The Forest Song' made her a Ukrainian symbol of nature and love."
+  ],
+  "wiki": {
+   "summary": "The Mavka is a forest spirit from Ukrainian folk tradition. She is described as a beautiful young woman with long hair.",
+   "origin_and_history": "The name comes from a Slavic word root for \"the dead\". Mavkas were believed to be souls of girls who died too early or tragically, especially unbaptised infants. There was a folk custom at Pentecost to save such souls.",
+   "stories_and_traits": "Mavkas cast no shadow and no reflection. They live in groups in forests and caves, spin flax and dance at Pentecost. It is said they lure young men into the forest. Other tales say they tended cattle and kept wild animals away."
+  },
+  "short": "Ukrainian forest spirit: a beautiful young woman with no shadow or reflection. Lesya Ukrainka made her famous."
+ },
+ {
+  "id": "basajaun",
+  "name": "Basajaun",
+  "category": "forest lord",
+  "culture": "Europe",
+  "country_region": "southern_europe",
+  "game_region": "forest",
+  "game_area": "oldwood",
+  "class": "folk",
+  "description": "Basque hairy forest lord who taught people farming and metalwork.",
+  "stands_for": "The wild teacher and guardian of herds.",
+  "interpretations": [
+   "In some tales humans trick him into giving up farming knowledge, marking the origin of agriculture."
+  ],
+  "wiki": {
+   "summary": "The Basajaun is a huge, hairy forest man from Basque mythology. His name means \"lord of the forest\".",
+   "origin_and_history": "He is said to be the first farmer who taught people to grow grain, and also the first blacksmith and miller. In the tales people steal from him the secrets of the saw, the mill axle and welding. In some tales the trickster San Martin Txiki gets the knowledge from the basajaunak and passes it on.",
+   "stories_and_traits": "He walks upright, one foot normal, the other round like a tree stump. He protects sheep flocks from wolves and storms. Before a storm comes he howls in the mountains to warn the shepherds. When the bells of the flock ring, shepherds know he is watching."
+  },
+  "short": "Basque lord of the forest, huge and hairy. He guards sheep and is said to have been the first to grow grain."
+ },
+ {
+  "id": "chuhaister",
+  "name": "Chuhaister",
+  "category": "forest giant",
+  "culture": "Ukrainian (Carpathians, Hutsul)",
+  "country_region": "czech_polish_ukrainian_bulgarian_albanian",
+  "game_region": "forest",
+  "game_area": "oldwood",
+  "class": "folk",
+  "description": "Tall wild man of the Carpathian forests, friendly to shepherds.",
+  "stands_for": "A benevolent wild spirit.",
+  "interpretations": [
+   "Reflects mountain-dweller reliance on the forest."
+  ],
+  "wiki": {
+   "summary": "The Chuhaister (Ukrainian Chuhaister) is a forest spirit of the Ukrainian Carpathians, especially among the Hutsuls.",
+   "origin_and_history": "The legend says he was once an ordinary person who wronged his neighbour. As punishment he must wander through forests and mountains forever and cannot die. There are only a few records and studies about him.",
+   "stories_and_traits": "He is a giant with long hair, a white beard and fur-covered skin, and often wears no clothes because they wore out. He mostly does people no harm, warms himself at their fires, talks with them and helps lost people out of the forest. His dance is so fast that it wears out shoes. The Hutsuls believed you should not answer his call, or you will fall ill."
+  },
+  "short": "Giant forest man of the Carpathians, cursed to wander forever. He helps the lost and dances faster than any human."
+ },
+ {
+  "id": "samodiva",
+  "name": "Samodiva",
+  "category": "forest fairy",
+  "culture": "Bulgarian",
+  "country_region": "czech_polish_ukrainian_bulgarian_albanian",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "wild",
+  "description": "Beautiful forest fairies who dance until men die of exhaustion.",
+  "stands_for": "Temptation and the wild.",
+  "interpretations": [
+   "Close kin of the South Slavic vila."
+  ],
+  "wiki": {
+   "summary": "The samodiva is a fairy from South Slavic tradition, mainly in Bulgaria and Macedonia. She lives by springs, rivers, in caves and groves.",
+   "origin_and_history": "Samodiva and \"vila\" are almost the same. Vila is the wider term, used especially in Serbia, Croatia and Bosnia. In autumn and winter the samodiva retreats to a land of dragons.",
+   "stories_and_traits": "She is tall, has long fair or red hair and wears white with a green sash. Some tales give her wings; her power of flight often comes from her garment. She loves music and dance and challenges people to contests, often with a flute: whoever lasts longer wins. Whoever steals her garment can force her to marry him, but she later flies away."
+  },
+  "short": "Bulgarian forest fairy, beautiful and dangerous. She loves dance and music and challenges people to contests."
+ },
+ {
+  "id": "green-man",
+  "name": "Green Man",
+  "category": "foliate figure",
+  "culture": "British and European",
+  "country_region": "celtic_british",
+  "game_region": "forest",
+  "game_area": "oldwood",
+  "class": "wild",
+  "description": "Face with leaves growing from the mouth, carved in medieval churches.",
+  "stands_for": "Renewal of nature.",
+  "interpretations": [
+   "The name was coined in 1939 by Lady Raglan; whether it reflects pagan survival is disputed."
+  ],
+  "wiki": {
+   "summary": "The Green Man is a face made of leaves, carved in stone or wood in churches and buildings. It is usually seen as a sign of nature's renewal in spring.",
+   "origin_and_history": "The carvings appeared in England in the early 12th century and became very common in the Gothic period, from the 13th to 15th century. The name \"Green Man\" was coined by Lady Raglan in a journal article in 1939. Art historians prefer \"foliate head\".",
+   "stories_and_traits": "Often vines or leaves grow from the mouth. Lady Raglan thought it was an old pagan nature being. Today that is not supported by evidence. One Christian reading links the figure to the legend of Seth, who placed seeds in Adam's mouth."
+  },
+  "short": "A face made of leaves, carved in stone in medieval churches. A sign of spring and renewal."
+ },
+ {
+  "id": "baba-yaga",
+  "name": "Baba Yaga",
+  "category": "forest witch",
+  "culture": "Russia and Siberia",
+  "country_region": "russia",
+  "game_region": "forest",
+  "game_area": "oldwood",
+  "class": "folk",
+  "description": "Old woman in a hut on chicken legs who flies in a mortar and may help or devour visitors.",
+  "stands_for": "The ambiguous border between life and death, nurture and danger.",
+  "interpretations": [
+   "Propp read her as a guardian of the land of the dead and a figure in initiation rites.",
+   "Feminist readings see an independent woman outside social control; others see a memory of an older goddess.",
+   "Her hut is often read as a burial hut or house of the dead, with its bone fence and skulls."
+  ],
+  "wiki": {
+   "summary": "Baba Yaga is a witch-like figure from Slavic fairy tales. She can be a threat or a helper to heroes.",
+   "origin_and_history": "The scholar Vladimir Propp wrote that the tales do not show her as one coherent figure. Interpretations range from a moon or death goddess to a matriarchal ancestor. Her exact origin is not certain.",
+   "stories_and_traits": "She lives deep in the forest in a hut on chicken legs that turns. She flies in a wooden mortar, steering with the pestle and sweeping away her tracks with a broom. In some tales she is a frightening old woman, in others she helps the hero. In \"Vasilisa the Beautiful\" the heroine has to serve her."
+  },
+  "short": "Old woman in the forest with a hut on chicken legs and a flying mortar. Sometimes she helps, sometimes she is dangerous."
+ },
+ {
+  "id": "sirin",
+  "name": "Sirin",
+  "category": "bird-woman",
+  "culture": "Russia and Siberia",
+  "country_region": "russia",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "beast",
+  "description": "Bird with a woman's head whose song makes listeners forget everything.",
+  "stands_for": "Sorrow and the lure of oblivion.",
+  "interpretations": [
+   "Popular in lubok prints and church art as a dark counterpart to Alkonost; derived from the Greek siren."
+  ],
+  "wiki": {
+   "summary": "The Sirin is a creature of Russian folklore with a woman's head and a bird's body. Its song is said to be so beautiful that listeners forget everything else.",
+   "origin_and_history": "The legend of the Sirin may have Persian roots. It is said to live in the paradise land of Iriy or by the river Euphrates. Pictures often show it with a crown or halo, especially in folk prints and church art.",
+   "stories_and_traits": "Whoever hears its song is said to forget everything earthly, follow it and die. People tried to drive it off with cannons, bells or loud noises. Unlike the Greek sirens, its voice sometimes rewards the virtuous. It is often named together with the joy bird Alkonost, but that pairing is disputed."
+  },
+  "short": "Bird with a woman's head from Russian lore. Whoever hears its song forgets everything around them."
+ },
+ {
+  "id": "solovey-razboynik",
+  "name": "Nightingale the Robber (Solovey-Razboynik)",
+  "category": "bandit monster",
+  "culture": "Russia and Siberia",
+  "country_region": "russia",
+  "game_region": "forest",
+  "game_area": "oldwood",
+  "class": "beast",
+  "description": "Nightingale the Robber, a bird-man who sits in an oak and kills travelers with his whistle; captured by Ilya Muromets.",
+  "stands_for": "Banditry on the road to Kyiv.",
+  "interpretations": [
+   "Often read as a stand-in for forest brigands blocking trade routes, and for the hero's role as protector."
+  ],
+  "wiki": {
+   "summary": "Solovey the Robber is a monster from Russian heroic songs, part human and part bird. He sits in a tree and stuns travellers with a mighty whistle.",
+   "origin_and_history": "The folklorist Pavel Melnikov found the story in a 17th-century manuscript and published it in 1845 and 1847. The song of Ilya Muromets' first journey is one of the most popular Russian heroic songs; it was recorded more than 130 times.",
+   "stories_and_traits": "Solovey can fly, lives in a nest and has a family. His whistle flattens half the forest. Ilya Muromets survives the whistle, shoots him out of the tree with arrows and brings him to Prince Vladimir in Kyiv. There Solovey pretends to be too hurt to whistle and asks for wine, but then whistles again and causes damage. He is then put out of action."
+  },
+  "short": "Bird-like robber who sits in a tree and stuns travellers with his whistle. Ilya Muromets defeats him."
+ },
+ {
+  "id": "humbaba",
+  "name": "Humbaba",
+  "category": "forest guardian",
+  "culture": "Mesopotamia (Epic of Gilgamesh)",
+  "country_region": "jewish_and_ancient_near_east",
+  "game_region": "forest",
+  "game_area": "oldwood",
+  "class": "folk",
+  "description": "Fearsome guardian of the Cedar Forest, killed by Gilgamesh and Enkidu.",
+  "stands_for": "Wild nature versus civilization.",
+  "interpretations": [
+   "Read as an early tale of felling forests, with the heroes' act carrying a moral cost."
+  ],
+  "wiki": {
+   "summary": "Humbaba, also called Huwawa, is a giant-like guardian from Mesopotamian myth. He guards the Cedar Forest and is best known from the stories of Gilgamesh.",
+   "origin_and_history": "His name first appears as an ordinary personal name in Sumerian-era documents; where it comes from and what it means is unknown. One scholar thinks he began as a grinning face hung over doors to ward off evil.",
+   "stories_and_traits": "Humbaba's power comes from seven \"auras\", and in later texts also from his terrifying voice. Gilgamesh and his friend Enkidu enter the Cedar Forest to get cedar wood. In the end Humbaba is defeated, and the god Enlil is angry about it."
+  },
+  "short": "Mighty guardian of the Cedar Forest in the Epic of Gilgamesh. Gilgamesh and Enkidu defeat him."
+ },
+ {
+  "id": "ochokochi",
+  "name": "Ochokochi",
+  "category": "wild man",
+  "culture": "Georgian (Mingrelian)",
+  "country_region": "caucasus",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "folk",
+  "description": "Hairy, goat-footed forest being associated with hunters.",
+  "stands_for": "The forest's wild edge.",
+  "interpretations": [
+   "Compared with the faun and with other wild men of European and Asian lore."
+  ],
+  "wiki": {
+   "summary": "Ochokochi is a forest figure from the lore of the Mingrelians in Georgia. The name means roughly \"goat-man\".",
+   "origin_and_history": "He belongs to the lore of the Colchians and Mingrelians in western Georgia. No origin story has been handed down.",
+   "stories_and_traits": "Ochokochi is hairy. Where a person has chest hair, he is said to have a bony spike. He ambushes travellers in the forest and is regarded as dangerous. He is in love with Tkashi-Mapa, the queen of the forest, and chases her. But hunters who visit her forest often foil this."
+  },
+  "short": "Hairy goat-man from Mingrelia in Georgia. He chases the forest queen Tkashi-Mapa."
+ },
+ {
+  "id": "shurale",
+  "name": "Shurale (Şüräle)",
+  "category": "forest spirit",
+  "culture": "Tatar and Bashkir",
+  "country_region": "central_asia_turkic_mongolia",
+  "game_region": "forest",
+  "game_area": "oldwood",
+  "class": "wild",
+  "description": "Forest spirit with a horn who tickles victims to death.",
+  "stands_for": "The forest's dangers and its humor.",
+  "interpretations": [
+   "Gabdulla Tukay's poem and a 20th-century ballet made it a cultural icon."
+  ],
+  "wiki": {
+   "summary": "The Shurale is a forest spirit from the lore of the Tatars and Bashkirs. He has a horn on his forehead and long fingers.",
+   "origin_and_history": "He belongs to Turkic-language lore. Similar figures exist among the Chuvash (Arçuri), the Siberian Tatars (Pitsen) and the Ural Tatars (Yarımtıq).",
+   "stories_and_traits": "He is said to be woolly all over, with glowing eyes. In human form he looks like a peasant wearing his shoes on the wrong feet. He lures people into thickets and is said to tickle them to death. Whoever befriends him is said to learn the secrets of magic. If you are lost, it helps to turn your clothes inside out and wear your shoes on the opposite feet."
+  },
+  "short": "Forest spirit of the Tatars and Bashkirs with a horn on his forehead. He is said to tickle people to death."
+ },
+ {
+  "id": "munjya",
+  "name": "Munjya",
+  "category": "ghost",
+  "culture": "South Asia",
+  "country_region": "india",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "spirit",
+  "description": "Ghost of a Brahmin boy who died after the sacred thread ceremony before marriage; said to haunt a munja tree in Maharashtra and the Konkan.",
+  "stands_for": "Life cut off before key milestones.",
+  "interpretations": [
+   "Shows how Hindu life-stage rites (samskara) shape beliefs about unresolved death; the unmarried dead are especially restless."
+  ],
+  "wiki": {
+   "summary": "According to Indian folklore, a Munjya is the ghost of a boy who died after his initiation ceremony but before marriage. He is said to live in peepal trees.",
+   "origin_and_history": "In Hinduism and Jainism there is a ceremony around age seven that marks the start of schooling. The boy wears a belt of munja grass, hence the name. The legend comes from Maharashtra and the Konkan coast.",
+   "stories_and_traits": "Munjyas are described as restless bachelor ghosts that roam the trees at night. They are said to be clever and to speak many languages. Most are harmless. But those who do not respect their tree may face thrown stones or accidents."
+  },
+  "short": "Ghost of a boy from Maharashtra and the Konkan who died after the thread ceremony. He is said to live in peepal trees."
+ },
+ {
+  "id": "brahmadaitya",
+  "name": "Brahmadaitya",
+  "category": "ghost",
+  "culture": "Bengal",
+  "country_region": "south_asia_additional",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "spirit",
+  "description": "Ghost of a Brahmin who lives in a tree and is often benevolent.",
+  "stands_for": "Learning and protective ancestral presence.",
+  "interpretations": [
+   "Unlike the Brahmarakshasa, usually kindly."
+  ],
+  "wiki": {
+   "summary": "The Brahmadaitya in Bengal is the ghost of a Brahmin, a scholar. He is said to live in a tree and to be often kindly.",
+   "origin_and_history": "He belongs to Bengali folk lore. Reliable written sources on him are hard to find, so much remains uncertain. A related being is the Brahmarakshasa, a more dangerous Brahmin ghost.",
+   "stories_and_traits": "He is said to wear the sacred thread and to live in trees such as the peepal or banyan. Unlike the Brahmarakshasa he is mostly seen as helpful. It is said he protects families and villages if you honour his tree."
+  },
+  "short": "Bengali tree spirit, the ghost of a scholar. He is often seen as kindly."
+ },
+ {
+  "id": "shakchunni",
+  "name": "Shakchunni",
+  "category": "female ghost",
+  "culture": "Bengal",
+  "country_region": "south_asia_additional",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "spirit",
+  "description": "Ghost of a married woman who lives in trees and envies married women.",
+  "stands_for": "Marriage and loss.",
+  "interpretations": [
+   "Reflects anxieties about married life and widowhood."
+  ],
+  "wiki": {
+   "summary": "The Shakchunni in Bengal is the ghost of a married woman who is said to live in trees. She is said to envy married women.",
+   "origin_and_history": "She belongs to Bengali folk lore. Reliable written sources are hard to find, so much remains uncertain.",
+   "stories_and_traits": "It is said she wears shell bangles and appears at night. Whoever sees her should keep away. There is no exact picture, as the tales differ."
+  },
+  "short": "Bengali tree ghost of a married woman. She is said to envy women who are married."
+ },
+ {
+  "id": "kichkandi",
+  "name": "Kichkandi",
+  "category": "female ghost",
+  "culture": "Nepal",
+  "country_region": "south_asia_additional",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "spirit",
+  "description": "Ghost of a woman who died unfulfilled, said to have backward feet.",
+  "stands_for": "Untimely death.",
+  "interpretations": [
+   "Similar to the churel in the plains."
+  ],
+  "wiki": {
+   "summary": "The Kichkandi is a ghost from Nepal, the spirit of a woman. She is said to be tied to an uncremated part of her body, usually a bone.",
+   "origin_and_history": "The stories come from Nepal and are often told to children. Women who were mistreated in life or died in pregnancy or childbirth are said to return as Kichkandi. This is a folk belief, not established fact.",
+   "stories_and_traits": "She is described as a pale, thin woman with very long dark hair and a red bridal dress. Her feet point backwards. She is said to lure lonely men and drain their strength. Drivers who follow her directions are said to end up at cremation grounds or cemeteries."
+  },
+  "short": "Ghost of a woman in Nepal with backward-pointing feet. She is said to lure lonely travellers."
+ },
+ {
+  "id": "banjhakri",
+  "name": "Banjhakri",
+  "category": "forest shaman spirit",
+  "culture": "Nepal (Tamang, Gurung and others)",
+  "country_region": "tibet_nepal_bhutan",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "folk",
+  "description": "Forest being said to be the first shaman and the teacher of healers.",
+  "stands_for": "Origin of shamanic knowledge.",
+  "interpretations": [
+   "Part of living shamanic traditions."
+  ],
+  "wiki": {
+   "summary": "Banjhakri and his partner Banjhakrini are shaman deities of the Kirati in Nepal, Sikkim and Darjeeling. Banjhakri is seen as the teacher of shamans.",
+   "origin_and_history": "\"Ban\" means wilderness, \"jhakri\" means shaman. Nepali shamans regard the first Banjhakri as the founder of their tradition and revere him as a teacher and forest god. Some tales know many such beings.",
+   "stories_and_traits": "Banjhakri is described as a small, wild, ape-like figure with big ears, backward-pointing feet and long hair, about 1 to 1.5 metres tall. He plays a golden frame drum, the dhyangro. He takes children with shamanic talent to his cave, where they are trained. Only powerful shamans can see him."
+  },
+  "short": "Forest deity of the Kirati in Nepal, teacher of the first shamans. He heals and teaches."
+ },
+ {
+  "id": "tanuki",
+  "name": "Tanuki",
+  "category": "shapeshifting animal",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "folk",
+  "description": "Raccoon dog with a taste for sake, a big belly and an ability to transform using leaves.",
+  "stands_for": "Jovial trickery and good fortune.",
+  "interpretations": [
+   "A gentler counterpart to the fox: pranks rather than malice.",
+   "Statues outside shops symbolize prosperity and hospitality.",
+   "Embodies the folk idea of the lovable rogue and indulgence without shame."
+  ],
+  "wiki": {
+   "summary": "The tanuki is the Japanese raccoon dog. In legend there is the bake-danuki, an animal that can change shape and likes to fool people.",
+   "origin_and_history": "The oldest written source is the Nihon Shoki from the Nara period; there tanuki turn into humans and sing. They also appear in other old books. Many famous tales come from Sado island and Shikoku.",
+   "stories_and_traits": "The bake-danuki can imitate objects or people and can even possess humans. It is seen as playful and jolly, but also gullible and absent-minded. Its belly drumming sounds like \"ponpon\". Unlike the fox it mostly changes shape just to fool people."
+  },
+  "short": "Japanese raccoon dog that can change shape and drums on its belly. Known as a jolly prankster."
+ },
+ {
+  "id": "kodama",
+  "name": "Kodama",
+  "category": "tree spirit",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "forest",
+  "game_area": "oldwood",
+  "class": "wild",
+  "description": "Spirit dwelling in old trees; the word also means 'echo'.",
+  "stands_for": "Sacredness of ancient trees.",
+  "interpretations": [
+   "Cutting a spirit-tree is thought to bring disaster, an animist environmental taboo.",
+   "The echo link suggests mountain voices answering back, a sign of a living forest."
+  ],
+  "wiki": {
+   "summary": "Kodama are tree spirits in Japanese lore, sometimes counted among the yokai. The word also means the echo heard in the mountains.",
+   "origin_and_history": "The Kojiki of 712 already mentions a tree god read as a kodama. They also appear in the Heian-period dictionary Wamyō Ruijushō and in \"The Tale of Genji\". In the 13th century the Reikiki describes kodama living in groups deep in the mountains.",
+   "stories_and_traits": "Whoever fells a tree where a kodama lives is said to be cursed, so such trees were protected. Old trees are even said to bleed when felled. Kodama can leave their tree as a human, an animal or a ghost light. On Okinawa people pray to a tree spirit called kiinushii before felling."
+  },
+  "short": "Tree spirit of the Japanese forests. The word also means \"echo\"."
+ },
+ {
+  "id": "huli-jing",
+  "name": "Huli jing (fox spirit)",
+  "category": "shapeshifting animal",
+  "culture": "East Asia",
+  "country_region": "china",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "folk",
+  "description": "Fox spirit that takes human form, usually a beautiful woman, and may be seductive, loyal or destructive.",
+  "stands_for": "Desire, deceit, and the uncertain boundary between human and animal.",
+  "interpretations": [
+   "In Pu Songling's tales fox spirits are often sympathetic lovers who love scholars at a risk to themselves.",
+   "Daji in Fengshen Yanyi is a fox who ruins a dynasty, echoing the old habit of blaming women for political collapse.",
+   "In modern Chinese usage the term can be an insult for a seductress."
+  ],
+  "wiki": {
+   "summary": "Huli jing are fox spirits of Chinese lore that can change shape. They are often, though not always, female, and can be good or evil.",
+   "origin_and_history": "The nine-tailed fox first appears in the Shanhaijing, the \"Classic of Mountains and Seas\". In the Han period the belief arose that animals take human form with age. The scholar Guo Pu wrote around 300 that a fox could become a woman at fifty and ascend to heaven at a thousand.",
+   "stories_and_traits": "Fox spirits are said to seduce and bewilder scholars. In Pu Songling's Liaozhai tales fox women often fall in love with young men. In the novel \"Fengshen Yanyi\" a nine-tailed fox takes over the consort of King Di Xin, the last ruler of the Shang dynasty, and helps bring about its fall. That women were often blamed is one interpretation."
+  },
+  "short": "Chinese fox spirit that takes human form and can be a friend or a foe."
+ },
+ {
+  "id": "yeren",
+  "name": "Yeren (wild man)",
+  "category": "wild man",
+  "culture": "East Asia",
+  "country_region": "china",
+  "game_region": "forest",
+  "game_area": "oldwood",
+  "class": "beast",
+  "description": "Hairy upright 'wild man' reported in forests such as Shennongjia in Hubei.",
+  "stands_for": "The wild edge of civilization.",
+  "interpretations": [
+   "Compared with Bigfoot and the yeti; scientific evidence is lacking.",
+   "Earlier texts describe mountain-dwelling people and spirits, which may have fed the idea."
+  ],
+  "wiki": {
+   "summary": "The Yeren (\"wild man\") is a legendary hairy creature from China's mountain forests. Witnesses describe it walking upright, over two metres tall and covered in reddish-brown hair.",
+   "origin_and_history": "It is most closely linked with the Shennongjia Forestry District in Hubei. The oldest reports come from nearby Fang County, where in 1555 a Yeren was said to have stolen dogs and chickens. Stories of \"wild men\" exist in China since the Warring States period.",
+   "stories_and_traits": "In the 1970s and 80s there was a real \"Yeren fever\" with expeditions by the Chinese Academy of Sciences. Footprints, hair and sightings were found, but they could be traced to bears, monkeys and gibbons. Science therefore does not regard the Yeren as real."
+  },
+  "short": "Hairy upright \"wild man\" reported from China's forests. Proof is missing."
+ },
+ {
+  "id": "gumiho",
+  "name": "Gumiho (nine-tailed fox)",
+  "category": "shapeshifting animal",
+  "culture": "구미호 (Korea)",
+  "country_region": "korea",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "folk",
+  "description": "Nine-tailed fox that becomes a beautiful woman and in many tales eats hearts or livers to become fully human.",
+  "stands_for": "Seduction, hunger and the desire to be human.",
+  "interpretations": [
+   "More predatory in older tales than the Japanese kitsune, which is also a guardian.",
+   "Modern Korean dramas and films recast the gumiho as a tragic or romantic figure."
+  ],
+  "wiki": {
+   "summary": "The gumiho is a nine-tailed fox spirit of Korean lore. It can turn into beautiful women or monks and is seen as cunning.",
+   "origin_and_history": "It is related to the Chinese jiuweihu, the Japanese kitsune and the Vietnamese hồ ly tinh. The oldest Korean sources describe fox spirits without nine tails; the nine-tailed form appears only in texts of the Goryeo period.",
+   "stories_and_traits": "In old tales the fox is mostly deceiving or dangerous: it wants to harm people and steal their life force. A fox wishes to become human and, according to one story, can only do so after receiving a poem from a human. The gumiho is the enemy of the dragon, which is a protector in Korea. It often carries a \"fox marble\" that holds its power."
+  },
+  "short": "Nine-tailed fox of Korea that appears as a beautiful girl or a monk. It often wants to become human."
+ },
+ {
+  "id": "kijimuna",
+  "name": "Kijimuna",
+  "category": "tree sprite",
+  "culture": "Okinawa",
+  "country_region": "ainu_and_okinawa",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "wild",
+  "description": "Red-haired sprite of banyan trees, fond of fishing and fish eyes; accounts say it fears octopuses and, in some versions, fire or chickens.",
+  "stands_for": "Playful luck from trees.",
+  "interpretations": [
+   "An Okinawan icon distinct from mainland yokai."
+  ],
+  "wiki": {
+   "summary": "The kijimuna are child-sized tree spirits from Okinawa with red hair and big heads. They mostly live in gajumaru trees, a kind of banyan.",
+   "origin_and_history": "They look like three- or four-year-old children with wild red hair. Another name for them is \"bunagaya\", roughly \"large-headed\". They are part of Okinawan folktales and differ from the yokai of mainland Japan.",
+   "stories_and_traits": "They are skilful fishers: they catch many fish but eat only one eye of each. They are pranksters and sometimes lie on a sleeper's chest so he cannot move. Sometimes they befriend humans and take them along on leaps over mountains and seas. They dislike octopuses. In a well-known story a friend burns the tree of a kijimuna, who then flees to the mountains."
+  },
+  "short": "Red-haired tree spirit from Okinawa who lives in banyan trees, likes fishing and plays pranks."
+ },
+ {
+  "id": "bifang",
+  "name": "Bifang",
+  "category": "fire bird",
+  "culture": "China (Shan Hai Jing)",
+  "country_region": "more_china",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "beast",
+  "description": "One-legged crane that brings fire.",
+  "stands_for": "Fire omens.",
+  "interpretations": [
+   "Seen as a sign of fire where it appears."
+  ],
+  "wiki": {
+   "summary": "The Bifang is a one-legged bird of Chinese mythology. It looks like a crane, with green plumage with red markings and a white beak.",
+   "origin_and_history": "It is described in the Shanhaijing, the \"Classic of Mountains and Seas\". Its name is said to come from its call. It is said to live on Mount Zhang'e or east of the Feathered People. The Huainanzi links it with the element Wood.",
+   "stories_and_traits": "In the Hanfeizi from the 3rd century BCE it accompanies the Yellow Emperor as a good sign. The Shanhaijing, however, says it is an omen of fire wherever it appears. So the sources see it differently."
+  },
+  "short": "One-legged crane-like bird that, according to the Shanhaijing, foretells fire."
+ },
+ {
+  "id": "mo-sin-a",
+  "name": "Mo-sin-a (魔神仔)",
+  "category": "luring spirit",
+  "culture": "Taiwan",
+  "country_region": "taiwan",
+  "game_region": "forest",
+  "game_area": "oldwood",
+  "class": "wild",
+  "description": "Small being said to lead hikers astray and feed them leaves or dirt.",
+  "stands_for": "Getting lost in the mountains.",
+  "interpretations": [
+   "Often invoked to explain disorientation or disappearances."
+  ],
+  "wiki": {
+   "summary": "The Mo-sin-a is a being from Taiwanese folklore. It is said to be small, short and hairy and to live in mountain forests.",
+   "origin_and_history": "The belief comes from Taiwan. Sources are scarce. All that is certain is that Japanese-era newspapers reported on it several times.",
+   "stories_and_traits": "It is said to lure people into remote places such as mountain forests or caves. He is often named when someone gets lost or goes missing in the mountains."
+  },
+  "short": "Small hairy being from Taiwan's mountain forests said to lead hikers astray."
+ },
+ {
+  "id": "ta-ai",
+  "name": "Ta'ai",
+  "category": "little people",
+  "culture": "Saisiyat (Taiwan)",
+  "country_region": "taiwan",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "wild",
+  "description": "Little people remembered in the Pas-ta'ay festival.",
+  "stands_for": "Memory and atonement.",
+  "interpretations": [
+   "The festival remembers wronged little people through ritual."
+  ],
+  "wiki": {
+   "summary": "The Ta'ai are little people from the traditions of the Saisiyat, an Indigenous people of Taiwan. The festival Pas-ta'ay remembers them.",
+   "origin_and_history": "The Saisiyat live in the hills of northern Taiwan. Their festival Pas-ta'ay is held every two years. The stories about the Ta'ai belong to the people's oral tradition and are passed on in their communities.",
+   "stories_and_traits": "Stories say the Ta'ai were small and dark-skinned and once brought knowledge and songs to the Saisiyat. Later there was a quarrel, and the Ta'ai disappeared. How the story is told differs from village to village and teller to teller."
+  },
+  "short": "Little people remembered in the Saisiyat festival Pas-ta'ay. Stories say they once taught the Saisiyat."
+ },
+ {
+  "id": "nang-tani",
+  "name": "Nang Tani",
+  "category": "tree ghost",
+  "culture": "Thailand",
+  "country_region": "southeast_asia",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "spirit",
+  "description": "Female spirit that lives in banana trees, often a young woman in traditional dress; can be protective or fearsome.",
+  "stands_for": "Respect for trees and spirits of place.",
+  "interpretations": [
+   "Colored cloth tied around old banana trees reflects the practice of honoring tree spirits."
+  ],
+  "wiki": {
+   "summary": "Nang Tani (\"Lady of Tani\") is a female tree spirit from Thai folklore. She lives in clumps of wild banana trees.",
+   "origin_and_history": "The belief belongs to the spirits said to live in trees. Similar spirits exist in Cambodia and Laos. Her tree is the wild Tani banana, whose fruit cannot be eaten and which often grows at the edge of villages or by roads.",
+   "stories_and_traits": "She is usually shown as a beautiful young woman in green traditional dress with long black hair. She floats above the ground and is mostly seen on full-moon nights. She is thought to be gentle, but she is said to harm men who have wronged women. Cutting trees from her clump brings bad luck."
+  },
+  "short": "Spirit of a young woman living in wild banana clumps. Mostly gentle, but cutting her trees brings bad luck."
+ },
+ {
+  "id": "wewe-gombel",
+  "name": "Wewe Gombel",
+  "category": "female ghost",
+  "culture": "Java",
+  "country_region": "southeast_asia_additional",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "spirit",
+  "description": "Ghost that takes neglected children but returns them when parents show care.",
+  "stands_for": "Parental attention.",
+  "interpretations": [
+   "A cautionary figure for child care."
+  ],
+  "wiki": {
+   "summary": "Wewe Gombel is a female ghost from Javanese folklore. She takes children whom nobody looks after well enough.",
+   "origin_and_history": "The legend is tied to the hill Bukit Gombel near Semarang. It says Wewe Gombel was once an unhappy woman who had no children and was driven out of her village. In Sundanese lore she lives in the crown of a sugar palm.",
+   "stories_and_traits": "She cares for the children she takes like a grandmother and does not harm them. These children are said to have been mistreated or neglected at home. When their parents regret it, she gives the children back."
+  },
+  "short": "Javanese ghost who takes neglected children and returns them once their parents truly regret it."
+ },
+ {
+  "id": "patupaiarehe",
+  "name": "Patupaiarehe",
+  "category": "fairy folk",
+  "culture": "Māori",
+  "country_region": "oceania",
+  "game_region": "forest",
+  "game_area": "oldwood",
+  "class": "wild",
+  "description": "Pale, light-skinned folk of misty hills and forest who play flutes and sometimes lure people; they fear fire and red ochre.",
+  "stands_for": "The hidden world of mist and hills.",
+  "interpretations": [
+   "Often read as stories of the unseen and of encounters at the edge of the known landscape."
+  ],
+  "wiki": {
+   "summary": "The patupaiarehe are supernatural beings from Māori tradition in New Zealand, often translated as \"fairy folk\". They live in the forests and mists of the hills.",
+   "origin_and_history": "The stories come from many tribes, and the details differ. Places named include Pirongia, Ngongotahā and the Waitākere Ranges. Some of the tradition is sacred or belongs to particular families and tribes, so only publicly known parts are told here.",
+   "stories_and_traits": "They are described as pale, with fair or red hair, and come mostly at night or on misty days. Their flutes and songs can be heard in the fog. They dislike fire and steam. Some stories tell of them helping people, for example pulling fishing nets or teaching weaving, and others tell of danger."
+  },
+  "short": "Pale fairy-like beings of the Māori from mist and mountain forest. They play flutes and avoid fire and steam."
+ },
+ {
+  "id": "aitu",
+  "name": "Aitu",
+  "category": "spirit",
+  "culture": "Samoa and Polynesia",
+  "country_region": "polynesia_melanesia_micronesia",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "spirit",
+  "description": "Spirits of the dead or of places that can be harmful or protective.",
+  "stands_for": "Ancestors and the unseen.",
+  "interpretations": [
+   "Show the continuity between living and dead."
+  ],
+  "wiki": {
+   "summary": "Aitu are spirits in the belief of many Polynesian peoples. In most languages the word means \"spirit\" or \"ghost\".",
+   "origin_and_history": "The word appears in many island languages. In some it also means misfortune or sickness, and in Tahitian even \"god\". Similar words exist far away, such as anito in the Philippines. In Tonga people say the aitu came from Samoa.",
+   "stories_and_traits": "Aitu are mostly thought dangerous and sometimes cruel. In Tonga, however, they are also lesser gods who protect a village or a family. They often show themselves as a plant or an animal."
+  },
+  "short": "Spirits from Samoa and Polynesia. Mostly thought dangerous, but some protect a village or a family."
+ }
+]

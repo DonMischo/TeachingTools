@@ -1,0 +1,12 @@
+{
+ "centaur": {"extra": "It is ONE single creature: a human torso, arms and head joined to the body of a dark brown horse with four horse legs, wearing a green sleeveless tunic on the human part, no rider, no saddle.", "negative": "rider, saddle, man riding a horse, two separate beings, bare chest"},
+ "ogre": {"extra": "A hulking pale-green ogre with a wide flat nose, small tusks, messy brown hair, a patched brown leather tunic with a rope belt covering his chest, holding a rough wooden club, with a unique original look.", "negative": "Shrek, film character, bare chest, bare torso, naked"},
+ "sphinx": {"extra": "It has a calm human woman's face under a striped blue and gold pharaoh headdress, the body of a lion and two large feathered wings.", "negative": "lion face, lion head, animal face"},
+ "ifrit": {"extra": "He wears a long-sleeved dark orange tunic with gold trim that covers his chest and arms, with flames around his shoulders and horns.", "negative": "bare chest, bare torso, abs, naked, nudity"},
+ "jinn": {"extra": "He wears a closed purple tunic with long sleeves and a gold sash over wide trousers, so his chest is covered.", "negative": "bare chest, bare torso, abs, open vest, naked"},
+ "marid": {"extra": "He wears a closed blue and gold tunic with long sleeves that covers his chest and arms.", "negative": "bare chest, bare torso, abs, open vest, naked"},
+ "yaksha": {"extra": "He wears a saffron-yellow tunic with short sleeves and a gold sash over his dhoti, so his chest and shoulders are covered.", "negative": "bare chest, bare torso, abs, naked"},
+ "menehune": {"extra": "The small figure wears a leaf-green short-sleeved shirt and a leaf skirt, so the chest is covered.", "negative": "bare chest, bare torso, naked"},
+ "minotaur": {"extra": "The bull-headed creature wears a brown leather vest buckled over his chest and a leather kilt, holding a double axe.", "negative": "bare chest, bare torso, abs, naked"},
+ "oni": {"extra": "The red-skinned giant wears a tiger-striped tunic with sleeves that covers his chest and belly, and holds a spiked club.", "negative": "bare chest, bare torso, abs, naked"}
+}

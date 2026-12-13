@@ -1,0 +1,373 @@
+[
+{
+"id": "wolpertinger",
+"name": {
+"de": "Wolpertinger",
+"en": "Wolpertinger"
+},
+"klasse": "beast",
+"kultur": "Europe",
+"region": "forest",
+"gebiet": "oldwood",
+"sprite": "wolpertinger",
+"sprite_info": "Ein bayerisches Fabeltier aus Hase, Ente und Reh – mit Geweih und Flügeln.",
+"hintergrund": "Bavarian joke animal with a hare's head, antlers and wings. Usually a stuffed prank made to amaze tourists.",
+"wiki": "The Wolpertinger is a joke animal from Bavaria. It is put together from parts of several animals, usually with a hare's head, antlers and wings."
+},
+{
+"id": "elwetritsche",
+"name": {
+"de": "Elwetritsche",
+"en": "Elwetritsch"
+},
+"klasse": "beast",
+"kultur": "Europe",
+"region": "village",
+"gebiet": "farm",
+"sprite": "elwedritsche",
+"sprite_info": "Ein Fabelvogel aus der Pfalz: halb Huhn, halb Ente, mit Geweih – man fängt ihn nur nachts mit Sack und Laterne.",
+"hintergrund": "Fabled bird of the Palatinate, chicken-like, sometimes antlered. Hunted at night with sack and lantern, and never caught.",
+"wiki": "The Elwetritsch is an imaginary bird-like creature from the Palatinate in Germany. It is said to be hunted at night with a sack."
+},
+{
+"id": "heinzelmaennchen",
+"name": {
+"de": "Heinzelmännchen",
+"en": "Heinzelmännchen"
+},
+"klasse": "wild",
+"kultur": "Europe",
+"region": "village",
+"gebiet": "workshops",
+"sprite": "heinzelmaennchen",
+"sprite_info": "Die Kölner Heinzelmännchen erledigten nachts heimlich die Arbeit der Leute.",
+"hintergrund": "Little helpers of Cologne who did the work at night, until a curious woman drove them away.",
+"wiki": "The Heinzelmännchen are small, helpful house spirits from a legend of Cologne. They did the townspeople's work at night."
+},
+{
+"id": "kelpie",
+"name": {
+"de": "Kelpie / Each-uisge",
+"en": "Kelpie / Each-uisge"
+},
+"klasse": "folk",
+"kultur": "Europe",
+"region": "waters",
+"gebiet": "lakes",
+"sprite": "kelpie",
+"sprite_info": "Das schottische Wasserpferd lockt Reiter ins Wasser.",
+"hintergrund": "A water horse that carries riders into deep water. Whoever takes its bridle can control it.",
+"wiki": "The kelpie is a shape-changer from Scotland. Usually he appears as a beautiful horse beside a river or pool."
+},
+{
+"id": "selkie",
+"name": {
+"en": "Selkie"
+},
+"klasse": "folk",
+"kultur": "Europe",
+"region": "sea",
+"gebiet": "coast",
+"sprite": "selkie",
+"sprite_info": "Selkies sind Robben, die an Land ihr Fell ablegen – eine Sage von den schottischen Inseln.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "dullahan",
+"name": {
+"de": "Dullahan",
+"en": "Dullahan"
+},
+"klasse": "spirit",
+"kultur": "Europe",
+"region": "graveyard",
+"gebiet": "roads",
+"sprite": "dullahan",
+"sprite_info": "Der irische kopflose Reiter trägt seinen Kopf unter dem Arm.",
+"hintergrund": "Headless Irish rider who carries his head; his coming foretells a death.",
+"wiki": "The Dullahan is a headless rider or coachman of Irish folklore. He carries his own head."
+},
+{
+"id": "draugr",
+"name": {
+"de": "Draugr",
+"en": "Draugr"
+},
+"klasse": "spirit",
+"kultur": "Europe",
+"region": "graveyard",
+"gebiet": "graves",
+"sprite": "draugr",
+"sprite_info": "Ein Wiedergänger aus isländischen Sagas, der Grabhügel bewacht.",
+"hintergrund": "Norse undead with a solid body, very strong, guarding its burial mound.",
+"wiki": "A draugr is a walking dead person from Norse tradition. Unlike a ghost, it has a solid body."
+},
+{
+"id": "minotaur",
+"name": {
+"de": "Minotaurus",
+"en": "Minotaur"
+},
+"klasse": "beast",
+"kultur": "Europe",
+"region": "caves",
+"gebiet": "labyrinth",
+"sprite": "minotaurus",
+"sprite_info": "Der Stiermensch lebte im Labyrinth von Kreta, bis Theseus ihn besiegte.",
+"hintergrund": "A creature of Crete with a man's body and a bull's head. It lived in the Labyrinth until the hero Theseus defeated it.",
+"wiki": "The Minotaur is a creature of Greek mythology with the body of a man and the head of a bull. Its name means “Bull of Minos”."
+},
+{
+"id": "cerberos",
+"name": {
+"de": "Kerberos",
+"en": "Cerberus"
+},
+"klasse": "beast",
+"kultur": "Europe",
+"region": "graveyard",
+"gebiet": "underworld",
+"sprite": "kerberos",
+"sprite_info": "Der dreiköpfige Hund bewachte in der griechischen Sage den Eingang zur Unterwelt.",
+"hintergrund": "Many-headed hound that keeps the dead in; overcome by Heracles, lulled by Orpheus.",
+"wiki": "Cerberus is the many-headed watchdog at the entrance to the Greek underworld."
+},
+{
+"id": "sphinx",
+"name": {
+"en": "Sphinx"
+},
+"klasse": "beast",
+"kultur": "Europe",
+"region": "desert",
+"gebiet": "temples",
+"sprite": "sphinx",
+"sprite_info": "Die Sphinx von Gizeh ist über 4500 Jahre alt; die griechische Sphinx stellte Rätsel.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "cyclope",
+"name": {
+"de": "Kyklopen",
+"en": "Cyclopes"
+},
+"klasse": "folk",
+"kultur": "Europe",
+"region": "caves",
+"gebiet": "mines",
+"sprite": "zyklop",
+"sprite_info": "Der einäugige Riese Polyphem sperrte in der Odyssee Odysseus in seine Höhle.",
+"hintergrund": "One-eyed giants of the Greeks: in Hesiod smiths of Zeus's thunderbolt, in Homer wild shepherds like Polyphemus.",
+"wiki": "A Cyclops is a giant with a single round eye in the middle of the forehead. The name means “round-eye”; the plural is Cyclopes."
+},
+{
+"id": "centaur",
+"name": {
+"de": "Zentauren",
+"en": "Centaurs"
+},
+"klasse": "beast",
+"kultur": "Europe",
+"region": "forest",
+"gebiet": "oldwood",
+"sprite": "zentaur",
+"sprite_info": "Halb Mensch, halb Pferd: Der Zentaur Chiron war in der griechischen Sage ein weiser Lehrer.",
+"hintergrund": "Beings with a human upper body and a horse's body. Most are wild, Chiron is wise and teaches heroes.",
+"wiki": "A centaur has the upper body of a human and the body of a horse. It comes from Greek myth."
+},
+{
+"id": "dryad",
+"name": {
+"de": "Nymphen (Dryaden)",
+"en": "Nymphs (Dryads)"
+},
+"klasse": "wild",
+"kultur": "Europe",
+"region": "forest",
+"gebiet": "woods",
+"sprite": "dryade",
+"sprite_info": "In griechischen Sagen lebt in jedem Baum eine Dryade.",
+"hintergrund": "Tree nymphs of Greek myth. A hamadryad's life is tied to one tree.",
+"wiki": "A dryad is a tree nymph from Greek myth. Originally she was an oak spirit."
+},
+{
+"id": "pegasus",
+"name": {
+"en": "Pegasus"
+},
+"klasse": "beast",
+"kultur": "Europe",
+"region": "sky",
+"gebiet": "clouds",
+"sprite": "pegasus",
+"sprite_info": "Das geflügelte Pferd Pegasus ist auch ein Sternbild am Herbsthimmel.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "banshee",
+"name": {
+"de": "Banshee",
+"en": "Banshee"
+},
+"klasse": "spirit",
+"kultur": "Europe",
+"region": "moor",
+"gebiet": "marsh",
+"sprite": "banshee",
+"sprite_info": "Die irische Banshee klagt laut – eine Ruhe-Safari ist nichts für sie.",
+"hintergrund": "Woman of the fairy mounds whose keening foretells a death; she warns rather than kills.",
+"wiki": "The banshee is a spirit woman of Irish folklore whose crying announces that someone in a family is about to die. She does not cause the death; she mourns it in advance."
+},
+{
+"id": "leprechaun",
+"name": {
+"de": "Leprechaun",
+"en": "Leprechaun"
+},
+"klasse": "wild",
+"kultur": "Europe",
+"region": "castle",
+"gebiet": "ruins",
+"sprite": "leprechaun",
+"sprite_info": "Der irische Schuster-Kobold versteckt seinen Goldtopf am Ende des Regenbogens.",
+"hintergrund": "A small, clever shoemaker spirit of Ireland with hidden gold; earlier usually dressed in red.",
+"wiki": "A leprechaun is a small, solitary being of Irish folklore. He is clever and mischievous and mends shoes."
+},
+{
+"id": "brownie",
+"name": {
+"de": "Brownie",
+"en": "Brownie"
+},
+"klasse": "wild",
+"kultur": "Europe",
+"region": "village",
+"gebiet": "homes",
+"sprite": "brownie",
+"sprite_info": "Ein schottischer Hausgeist, der nachts putzt – Lohn: eine Schale Milch.",
+"hintergrund": "A small house spirit from Scotland that does chores at night. Give it clothes and it leaves for good.",
+"wiki": "A brownie is a helpful house spirit from Scottish folklore, also found in England and Ireland. It works at night while the family sleeps."
+},
+{
+"id": "pixie",
+"name": {
+"de": "Pixie",
+"en": "Pixie"
+},
+"klasse": "wild",
+"kultur": "Europe",
+"region": "moor",
+"gebiet": "moorland",
+"sprite": "pixie",
+"sprite_info": "Pixies sind Kobolde aus Cornwall in England, berühmt für ihre Streiche.",
+"hintergrund": "Little folk of Cornwall and Devon who lead travellers astray; turning your coat inside out breaks the spell.",
+"wiki": "Pixies are small, playful fairy folk from the south-west of England. They are cheeky rather than wicked."
+},
+{
+"id": "nessie",
+"name": {
+"de": "Loch Ness Monster",
+"en": "Loch Ness Monster"
+},
+"klasse": "beast",
+"kultur": "Europe",
+"region": "waters",
+"gebiet": "lakes",
+"sprite": "nessie",
+"sprite_info": "Das Ungeheuer von Loch Ness: oft gesucht, nie gefunden.",
+"hintergrund": "The monster of Loch Ness in Scotland. World-famous since 1933, but never proven.",
+"wiki": "Nessie is the monster said to live in Loch Ness in Scotland, often drawn with a long neck. It has never been proven."
+},
+{
+"id": "werewolf",
+"name": {
+"de": "Werwolf",
+"en": "Werewolf"
+},
+"klasse": "folk",
+"kultur": "Europe",
+"region": "forest",
+"gebiet": "woods",
+"sprite": "werwolf",
+"sprite_info": "Mensch bei Tag, Wolf bei Vollmond – eine Sage aus ganz Europa.",
+"hintergrund": "A person who turns into a wolf. In the Middle Ages and later people were persecuted because of this belief.",
+"wiki": "A werewolf is a person who turns into a wolf. The word means roughly \"man-wolf\"."
+},
+{
+"id": "unicorn",
+"name": {
+"de": "Einhorn",
+"en": "Unicorn"
+},
+"klasse": "beast",
+"kultur": "Europe",
+"region": "forest",
+"gebiet": "woods",
+"sprite": "einhorn",
+"sprite_info": "Das Einhorn ist das Wappentier Schottlands.",
+"hintergrund": "Horse-like creature with one horn, a symbol of purity. Its horn is said to detect poison.",
+"wiki": "A unicorn is a horse-like animal with a single horn on its forehead."
+},
+{
+"id": "elf",
+"name": {
+"de": "Elf",
+"en": "Elf"
+},
+"klasse": "wild",
+"kultur": "Europe",
+"region": "mythic_forest",
+"gebiet": "fairy_mounds",
+"sprite": "elf",
+"sprite_info": "Elfen stammen aus nordischen und englischen Sagen; heute kennt man sie aus Fantasy-Büchern.",
+"hintergrund": "Old elves were powerful and fair, not tiny. Only later did they become pointy-eared woodland sprites.",
+"wiki": "Elves are humanlike magical beings of Germanic, and especially Norse, tradition."
+},
+{
+"id": "fairy",
+"name": {
+"de": "Fee",
+"en": "Fairy"
+},
+"klasse": "wild",
+"kultur": "Europe",
+"region": "mythic_forest",
+"gebiet": "fairy_mounds",
+"sprite": "fee",
+"sprite_info": "Feen kommen in Märchen aus ganz Europa vor – mal hilfsbereit, mal frech.",
+"hintergrund": "Magical beings of European folklore. Tiny winged fairies came later, from art and literature.",
+"wiki": "Fairies are magical, mostly humanlike beings found in the folklore of many parts of Europe."
+},
+{
+"id": "troll",
+"name": {
+"en": "Troll"
+},
+"klasse": "folk",
+"kultur": "Europe",
+"region": "mountains",
+"gebiet": "slopes",
+"sprite": "troll",
+"sprite_info": "Norwegische Trolle werden im Sonnenlicht zu Stein.",
+"hintergrund": "Strong mountain being from Scandinavia; turns to stone in sunlight.",
+"wiki": "Trolls are beings from Nordic folklore. They live in mountains, rocks and caves."
+},
+{
+"id": "dwarf",
+"name": {
+"de": "Zwerg",
+"en": "Dwarf"
+},
+"klasse": "folk",
+"kultur": "Europe",
+"region": "caves",
+"gebiet": "mines",
+"sprite": "zwerg",
+"sprite_info": "Zwerge schmieden in nordischen Sagen Schätze tief im Berg.",
+"hintergrund": "Master smiths in the mountain who made Thor's hammer. The bearded little miners with pointed caps come from later tales.",
+"wiki": "Dwarfs are skilful beings from the legends of the Germanic and Norse peoples. They mostly live under mountains or in caves and count as master smiths."
+}
+]

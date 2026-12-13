@@ -1,0 +1,2362 @@
+[
+ {
+  "id": "azhdaha",
+  "name": "Azhdaha",
+  "category": "dragon",
+  "culture": "Azerbaijani and Persian",
+  "country_region": "caucasus",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "beast",
+  "description": "Dragon that guards water or treasure and is slain by a hero.",
+  "stands_for": "Drought and chaos.",
+  "interpretations": [
+   "Often a rain myth; shares roots with the Persian Zahhak."
+  ],
+  "wiki": {
+   "summary": "The azhdaha (also ezhdeha) is the dragon of Iranian mythology. It is a giant winged serpent.",
+   "origin_and_history": "It comes from Indo-Iranian mythology and is mentioned as early as the Avesta, the oldest sacred texts of the Persians. Persian poets describe it with a huge body, a fierce face, bright eyes and many teeth. It can live in the air, in the sea or on the earth.",
+   "stories_and_traits": "In the Shahnameh the heroes Sam, Rostam, Esfandiyar and Bahram V defeat an azhdaha. Islamic writers tell that it was an ancient snake that God cast into the sea; there it grew fins or wings. Eating its heart was said to give courage and bravery."
+  },
+  "short": "Huge winged dragon of Iranian legend, defeated by heroes in the Shahnameh."
+ },
+ {
+  "id": "abnauayu-almasty",
+  "name": "Abnauayu / Almasty",
+  "category": "wild man (cryptid)",
+  "culture": "Abkhazia and the Caucasus",
+  "country_region": "caucasus",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "beast",
+  "description": "Hairy wild man reported in Caucasus forests and mountains.",
+  "stands_for": "The wild edge.",
+  "interpretations": [
+   "Expeditions in the 20th century found no confirmed evidence."
+  ],
+  "wiki": {
+   "summary": "The almasty (called abnauayu in Abkhazia) is a large, hairy being from tales in the Caucasus and Central Asia. It is a cryptid, a creature for which there is no proof.",
+   "origin_and_history": "The name appears in Mongolian, Turkic and Iranian languages, in many spellings. Reports come from the Caucasus, the Tian Shan, the Pamirs and the Altai. In 1958 and 1992 researchers were sent into the mountains to look for such beings.",
+   "stories_and_traits": "It is described as a large, hairy being with a flat face that is shy and said to move at night. The researcher Boris Porshnev collected many such reports."
+  },
+  "short": "Hairy 'wild man' reported in the Caucasus. There is no proof."
+ },
+ {
+  "id": "almas",
+  "name": "Almas",
+  "category": "wild man (cryptid)",
+  "culture": "Mongolia and Central Asia",
+  "country_region": "central_asia_turkic_mongolia",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "beast",
+  "description": "Hairy 'wild man' reported in Mongolian and Central Asian mountains.",
+  "stands_for": "The unknown wilderness.",
+  "interpretations": [
+   "Soviet-era researchers proposed relict hominids, but no evidence has been found."
+  ],
+  "wiki": {
+   "summary": "The almas is a large, hairy being from tales in the Altai, the Tian Shan and the Pamirs. Like the almasty, it is a cryptid.",
+   "origin_and_history": "Where the name comes from is unknown. In parts of Mongolia people prefer to say 'akhai', roughly 'uncle-brother', out of reluctance to speak the name. The explorer Nikolay Przhevalsky wrote in 1876 about a being with a flat face, black fur and big claws.",
+   "stories_and_traits": "Later reports call the almas half animal, half human, shy and active at night. In northern Mongolia it is hardly known; in the east, south and west it is better known. The Darkhad revere a deity called 'Almas the Black'."
+  },
+  "short": "Hairy 'wild man' from tales in the mountains of Mongolia and Central Asia."
+ },
+ {
+  "id": "zhalmauyz-kempir",
+  "name": "Zhalmauyz Kempir",
+  "category": "ogress",
+  "culture": "Kazakh and Kyrgyz",
+  "country_region": "central_asia_turkic_mongolia",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "folk",
+  "description": "Seven-headed hag in folk tales who devours people and is tricked or beaten.",
+  "stands_for": "Monstrous danger and cunning.",
+  "interpretations": [
+   "Compared to Baba Yaga and the many-headed monsters of Mongolian epics."
+  ],
+  "wiki": {
+   "summary": "Zhalmauyz Kempir is a witch of Kazakh folk tales. Similar figures exist among other Turkic peoples.",
+   "origin_and_history": "She appears in orally told fairy tales, not in heroic epics. Among other Turkic peoples she has names such as Jelmogus or Dzhalmaus; in Uzbekistan a similar figure called Jalmog'iz kampir is known.",
+   "stories_and_traits": "She is described as an old, ugly woman who in some tellings has seven heads, sharp claws, one eye and hooves. She is very strong, can change shape, and in the tales eats people. Unlike other witches such as Albasty, she is not always evil and in some tales even helps."
+  },
+  "short": "Seven-headed hag of Kazakh tales, dangerous and sometimes morally mixed."
+ },
+ {
+  "id": "mangus",
+  "name": "Mangus",
+  "category": "multi-headed monster",
+  "culture": "Mongolian",
+  "country_region": "central_asia_turkic_mongolia",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "folk",
+  "description": "Many-headed monster that threatens people in epics, defeated by heroes.",
+  "stands_for": "External threat and chaos.",
+  "interpretations": [
+   "Appears in epics such as Geser and Jangar."
+  ],
+  "wiki": {
+   "summary": "The mangus (also manggus) is a many-headed monster of Mongolian heroic songs. He steals something from the hero.",
+   "origin_and_history": "The Mongolian epics were passed down orally by singers. The best known are the Geser and the Jangar, which took its present form with the Kalmyks in the 18th century. The mangus is said to stand for all adversity in these stories.",
+   "stories_and_traits": "The mangus is always a multi-headed creature that steals something from the hero. In the epics, good and evil are clearly separated, and the hero fights to restore order. It is said the mangus can change into a huge animal."
+  },
+  "short": "Multi-headed monster of Mongolian epics that steals something from the hero."
+ },
+ {
+  "id": "tulpar",
+  "name": "Tulpar",
+  "category": "winged horse",
+  "culture": "Turkic and Central Asian",
+  "country_region": "central_asia_turkic_mongolia",
+  "game_region": "sky",
+  "game_area": "clouds",
+  "class": "beast",
+  "description": "Winged horse of Central Asian lore, a symbol of speed and freedom.",
+  "stands_for": "Freedom and noble spirit.",
+  "interpretations": [
+   "Appears in state symbols in Kazakhstan; similar to Pegasus."
+  ]
+ },
+ {
+  "id": "olgoi-khorkhoi",
+  "name": "Olgoi-Khorkhoi",
+  "category": "cryptid",
+  "culture": "Mongolia (Gobi)",
+  "country_region": "central_asia_turkic_mongolia",
+  "game_region": "desert",
+  "game_area": "desert",
+  "class": "beast",
+  "description": "'Intestine worm' said to live in the Gobi, spitting acid or shocking prey.",
+  "stands_for": "The Gobi's danger and mystery.",
+  "interpretations": [
+   "No evidence exists; explained as exaggerated reports of desert snakes or lizards."
+  ]
+ },
+ {
+  "id": "gandaberunda",
+  "name": "Gandaberunda",
+  "category": "two-headed bird",
+  "culture": "South Asia",
+  "country_region": "india",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "beast",
+  "description": "Mighty two-headed bird, emblem of the Mysore rulers and of Karnataka.",
+  "stands_for": "Extraordinary power and royal authority.",
+  "interpretations": [
+   "In Vaishnava tradition it is a form of Vishnu who overpowers Sharabha.",
+   "Illustrates how royal emblems absorb mythic power."
+  ],
+  "wiki": {
+   "summary": "The Gandaberunda is a two-headed eagle from Indian tradition. In Vaishnavism it is regarded as a form of the god Vishnu.",
+   "origin_and_history": "According to Vaishnava authors, Vishnu took this bird form, as Narasimha (the man-lion), to subdue Sharabha. The Wodeyar rulers of Mysore adopted the bird as their emblem. Gold coins of Achyuta Deva Raya were the first to carry it.",
+   "stories_and_traits": "It is usually shown as a double-headed eagle holding two elephants in its claws and beaks. Some pictures show a snake in its beak or long peacock-like tail feathers. It stands for immense power."
+  },
+  "short": "A mighty two-headed eagle. It was the emblem of the rulers of Mysore and is a symbol of Karnataka today."
+ },
+ {
+  "id": "sharabha",
+  "name": "Sharabha",
+  "category": "chimera",
+  "culture": "South Asia",
+  "country_region": "india",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "beast",
+  "description": "Lion-bird hybrid, in Shaiva tradition a form of Shiva who calms the fierce Narasimha.",
+  "stands_for": "Divine force beyond wrath.",
+  "interpretations": [
+   "Reflects Shaiva and Vaishnava rivalry; each side tells it so its own god prevails."
+  ],
+  "wiki": {
+   "summary": "Sharabha is a part-lion, part-bird being from Hinduism. The texts describe it as stronger than a lion or an elephant.",
+   "origin_and_history": "Early texts show Sharabha as a wild beast that roared through hills and forests. The Mahabharata calls it an eight-legged creature able to kill lions. In Buddhist Jataka tales it is an earlier life of the Buddha, an eight-legged deer who rescues a king from a gorge.",
+   "stories_and_traits": "In the Shaiva tradition, Shiva took this form to calm Narasimha, Vishnu's man-lion form. Followers of Vishnu reject this. Some tell instead that the Gandaberunda overcame Sharabha. Others read Sharabha as a name of Vishnu."
+  },
+  "short": "Part lion, part bird. In Shaiva tales he is a form of Shiva who calms the fierce Narasimha."
+ },
+ {
+  "id": "yali-vyala",
+  "name": "Yali / Vyala",
+  "category": "temple guardian",
+  "culture": "South Asia",
+  "country_region": "india",
+  "game_region": "desert",
+  "game_area": "temples",
+  "class": "beast",
+  "description": "Composite lion-elephant-horse creature carved on south Indian temples.",
+  "stands_for": "Protection and the taming of fierce energies.",
+  "interpretations": [
+   "Placed on pillars and gateways to ward off evil and to show that wild strength serves sacred space."
+  ]
+ },
+ {
+  "id": "kinnara",
+  "name": "Kinnara",
+  "category": "celestial hybrid",
+  "culture": "South Asia",
+  "country_region": "india",
+  "game_region": "sky",
+  "game_area": "heavens",
+  "class": "divine",
+  "description": "Half-bird or half-horse musical beings known for devoted love.",
+  "stands_for": "Devotion and harmony.",
+  "interpretations": [
+   "Appear in Buddhist tales and temple art as models of faithful love; the term is also used in modern India for a third-gender community, a distinct sense."
+  ]
+ },
+ {
+  "id": "dakshin-rai",
+  "name": "Dakshin Rai",
+  "category": "tiger spirit",
+  "culture": "Sundarbans (Bengal and Bangladesh)",
+  "country_region": "south_asia_additional",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "beast",
+  "description": "Tiger demon-god of the Sundarbans, opposed by the forest protector Bonbibi.",
+  "stands_for": "Tiger danger and forest livelihoods.",
+  "interpretations": [
+   "Both Hindu and Muslim communities revere Bonbibi, a sign of shared tradition."
+  ]
+ },
+ {
+  "id": "tsen",
+  "name": "Tsen",
+  "category": "mountain spirit",
+  "culture": "Tibetan (Bon and Buddhist folk)",
+  "country_region": "tibet_nepal_bhutan",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "wild",
+  "description": "Red spirits of rocks and mountains who cause illness if disturbed.",
+  "stands_for": "Respect for the landscape.",
+  "interpretations": [
+   "Rituals placate tsen before building or traveling."
+  ],
+  "wiki": {
+   "summary": "Tsen are spirits from Tibetan folk belief. They are said to be red, male and to dwell in rocks.",
+   "origin_and_history": "According to a Tibetan encyclopedia, the tsen are the spirits of monks who strayed from the path long ago. Other sources describe them as warlike, wrathful spirits. What exactly is meant differs by school and region.",
+   "stories_and_traits": "The tsen are said to haunt rocks. When a great teacher subdues them, they often become guardians of temples, shrines and monasteries. Red offerings are made to them."
+  },
+  "short": "Red, male spirits of the rocks in Tibet. Once tamed, they become guardians of monasteries."
+ },
+ {
+  "id": "sadak",
+  "name": "Sadak",
+  "category": "earth-owner spirit",
+  "culture": "Tibetan",
+  "country_region": "tibet_nepal_bhutan",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "wild",
+  "description": "Lords of the earth who must be respected before digging or building.",
+  "stands_for": "Land ownership by the unseen.",
+  "interpretations": [
+   "Offerings ask permission to use land."
+  ],
+  "wiki": {
+   "summary": "The sadak (Tibetan: sa bdag) are earth spirits in Tibetan belief. Their name means roughly lords of the earth.",
+   "origin_and_history": "They are said to live in the earth and are described in Tibetan astrology. Their activity follows cycles of year, month and day. Different teachers classify them differently.",
+   "stories_and_traits": "They are said to become restless when the earth is torn open, for example when building a house or digging a well. Calendars show on which days it is better to wait. Before a house or temple is built, offerings are made and permission is asked."
+  },
+  "short": "The lords of the earth in Tibetan belief. Before digging or building, people ask their permission with offerings."
+ },
+ {
+  "id": "d-d",
+  "name": "Düd",
+  "category": "demon",
+  "culture": "Tibetan Buddhism",
+  "country_region": "tibet_nepal_bhutan",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "shadow",
+  "description": "Demons associated with Mara, obstacles on the path.",
+  "stands_for": "Distraction and temptation.",
+  "interpretations": [
+   "Often read as inner obstacles as well as outer demons."
+  ],
+  "wiki": {
+   "summary": "The düd (Tibetan: bdud) are black, hostile spirits in Tibetan Buddhism. The word is also used for Mara, the obstacle on the path to enlightenment.",
+   "origin_and_history": "According to a Tibetan encyclopedia, the düd opposed the teaching of the Buddha already in past lives. They make life hard for those who practise and meditate. In Buddhism, Mara is any force that hinders this path.",
+   "stories_and_traits": "Mara is described in four forms: as feelings like greed, hatred and confusion, as death, as conditioned life as a whole, and as a heavenly being who tried to stop the Buddha's awakening. In pictures the düd are black. Many read them as outer demons and at the same time as inner obstacles."
+  },
+  "short": "Dark obstacle spirits in Tibetan Buddhism. They stand for distraction on the path and are related to Mara."
+ },
+ {
+  "id": "khyung",
+  "name": "Khyung",
+  "category": "garuda bird",
+  "culture": "Tibetan (Bon and Buddhist)",
+  "country_region": "tibet_nepal_bhutan",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "beast",
+  "description": "Tibetan form of Garuda, a great sky bird.",
+  "stands_for": "Awakened mind and sky power.",
+  "interpretations": [
+   "Especially important in Bon, where it appears as a protector."
+  ],
+  "wiki": {
+   "summary": "The khyung is a giant sky bird from Tibet that has merged with the Indian Garuda. It plays a role in the Bon religion and in Tibetan Buddhism.",
+   "origin_and_history": "The name appears in the ancient kingdom of Zhangzhung. Its castle in Khyunglung (Valley of the Khyung) is translated as Silver Palace of Garuda Valley. According to search summaries of Tibetan studies sources, the Indian Garuda was later merged with the khyung, so it became known by the name khyung.",
+   "stories_and_traits": "It is said that Bon priests once wore robes and hats of khyung feathers. The khyung is regarded as the mount of many protective deities of Buddhism and Bon. In pictures it often wears a crown shaped like bird horns."
+  },
+  "short": "The Tibetan sky bird, related to Garuda. In the Bon religion it is an important protector."
+ },
+ {
+  "id": "snow-lion",
+  "name": "Snow Lion",
+  "category": "guardian",
+  "culture": "Tibetan",
+  "country_region": "tibet_nepal_bhutan",
+  "game_region": "ice",
+  "game_area": "snow",
+  "class": "beast",
+  "description": "White lion with a turquoise mane that lives in the mountains.",
+  "stands_for": "Fearlessness and joy.",
+  "interpretations": [
+   "A national symbol of Tibet."
+  ]
+ },
+ {
+  "id": "tulpa-sprul-pa",
+  "name": "Tulpa (Sprul-pa)",
+  "category": "emanation",
+  "culture": "Tibetan Buddhism",
+  "country_region": "tibet_nepal_bhutan",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "folk",
+  "description": "Emanation or manifestation created by a practitioner's mind.",
+  "stands_for": "Mind's creative power.",
+  "interpretations": [
+   "Alexandra David-Néel's 1920s writings spread it in the West, where it became a 'thought-form'."
+  ],
+  "wiki": {
+   "summary": "The Tibetan word sprul pa means among other things phantom or apparition. In the West it grew into the idea of the tulpa as a being a person creates by thought.",
+   "origin_and_history": "Western ideas of tulpas were developed independently by European writers and are not drawn from old Tibetan practice. The researcher Alexandra David-Néel wrote in the 20th century that she had seen tulpa-making practices in Tibet. She called tulpas magic formations of concentrated thought. Theosophists linked the term with the Tibetan tulku and with thought-forms.",
+   "stories_and_traits": "David-Néel told how she created a jolly monk like Friar Tuck. He developed thoughts of his own and she had to dissolve him again. She admitted herself that it might have been a trick of her senses."
+  },
+  "short": "In Tibetan, an appearance produced by the mind. In the West this became the idea of a thought-form."
+ },
+ {
+  "id": "druk",
+  "name": "Druk",
+  "category": "thunder dragon",
+  "culture": "Bhutan",
+  "country_region": "tibet_nepal_bhutan",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "beast",
+  "description": "Thunder dragon on Bhutan's flag; the country is known as 'Druk Yul'.",
+  "stands_for": "National identity and protection.",
+  "interpretations": [
+   "Connected to the Drukpa Kagyu school of Buddhism."
+  ],
+  "wiki": {
+   "summary": "The druk is the thunder dragon of Tibetan and Bhutanese tradition and a national symbol of Bhutan. Its roar is said to be thunder.",
+   "origin_and_history": "The name is linked to the Drukpa lineage of Buddhism. Its founder Tsangpa Gyare built Ralung monastery during a violent storm. He took it as an omen and named it Drug-Ralung. His followers became known as those of the thunder.",
+   "stories_and_traits": "On Bhutan's flag the dragon holds jewels in its claws, which stand for wealth. Bhutan is called Druk Yul in Dzongkha, Land of the Druk. Its kings are called Druk Gyalpo, Thunder Dragon Kings."
+  },
+  "short": "The thunder dragon on Bhutan's flag. Bhutan is called Druk Yul in Dzongkha, Land of the Dragon."
+ },
+ {
+  "id": "tengu",
+  "name": "Tengu",
+  "category": "mountain spirit",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "wild",
+  "description": "Winged, long-nosed or beaked mountain beings with martial skill, often dressed as yamabushi mountain ascetics.",
+  "stands_for": "Pride, spiritual arrogance, and the wildness of mountains.",
+  "interpretations": [
+   "Early Buddhist texts cast them as demons who tempt monks through pride; the phrase 'to become a tengu' still means to get conceited.",
+   "Later seen as protective mountain guardians and teachers of swordsmanship.",
+   "Reflect tension between orthodox temples and wandering mountain ascetics (Shugendō)."
+  ],
+  "wiki": {
+   "summary": "Tengu are beings from Japan, part bird, part human. They live in the mountains and often have red faces.",
+   "origin_and_history": "The name may come from the Chinese tiāngǒu, a comet-like dog monster. The earliest Japanese mention is in the Nihon Shoki of 720. At first tengu looked like kite-like birds with wings and a beak; the long nose came around the 14th century.",
+   "stories_and_traits": "In early Buddhist tales tengu trouble monks. They were thought to be the ghosts of proud priests, so tengu ni naru (to become a tengu) means to be conceited. Later they became protectors of the mountains, though still dangerous. In folk tales they are often foolish and easily tricked. From the 13th century they are shown with the yamabushi, the mountain ascetics of Shugendō. It is said they taught warriors like Minamoto no Yoshitsune swordsmanship."
+  },
+  "short": "Winged mountain spirits of Japan with a beak or long nose. They often wear the clothes of mountain monks."
+ },
+ {
+  "id": "shuten-d-ji",
+  "name": "Shuten-dōji",
+  "category": "demon",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "shadow",
+  "description": "Oni king of Mount Ōe who kidnaps people and is defeated by Minamoto no Raikō after being tricked into drinking drugged sake.",
+  "stands_for": "Banditry, outsiders and the threat to the capital.",
+  "interpretations": [
+   "Often read as a memory of mountain bandits or marginalized outlaw groups opposing the court.",
+   "The sake motif ties him to the theme of destruction through excess."
+  ],
+  "wiki": {
+   "summary": "Shuten-dōji is a legendary chief of the oni, Japanese demons. His name means roughly sake-drinking boy.",
+   "origin_and_history": "The oldest known text is the Ōeyama Ekotoba from the 14th century. In it he carries off young women from Kyoto. In the Otogi Bunko version his lair is on Mount Ōe northwest of Kyoto; other versions name Mount Ibuki in Shiga.",
+   "stories_and_traits": "The hero Minamoto no Yorimitsu, also called Raikō, arrives with his companions disguised as mountain monks. The gods give them a sake that stuns demons. The oni drinks, falls asleep and is defeated. Sake is the hallmark of the story."
+  },
+  "short": "Chief of the oni on Mount Ōe. In the legend he is tricked with poisoned sake."
+ },
+ {
+  "id": "yamauba",
+  "name": "Yamauba",
+  "category": "mountain witch",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "folk",
+  "description": "Old woman living deep in the mountains who may devour travelers or give them aid.",
+  "stands_for": "The ambivalence of the wild and of elderly women.",
+  "interpretations": [
+   "In some tales she is the mother of the hero Kintarō, a nurturing mountain goddess figure.",
+   "Possibly echoes the memory of ubasute (abandonment of the elderly in times of famine) and women pushed to society's margins.",
+   "Feminist readings see her as a figure of power outside patriarchal rules."
+  ],
+  "wiki": {
+   "summary": "The yamauba is a yōkai, a being from Japanese folk tales. Usually she is an old woman in the mountains who can be dangerous or kind.",
+   "origin_and_history": "She is said to look like an old woman with wild, golden-white hair. In the stories those affected are mostly travellers and traders on mountain paths. How she is seen differs from place to place.",
+   "stories_and_traits": "In some tales she rewards a kind girl with treasure and punishes her mean sister. In other stories she chases travellers. She is also part of the legend of Kintarō, the strong boy: in one version she raises him, and he later becomes the warrior Sakata no Kintoki."
+  },
+  "short": "An old woman deep in the mountains. She may threaten travellers or reward them richly."
+ },
+ {
+  "id": "umib-zu",
+  "name": "Umibōzu",
+  "category": "sea spirit",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "wild",
+  "description": "Huge black shape that rises from the sea and may sink ships.",
+  "stands_for": "Dread of the open sea and sudden storms.",
+  "interpretations": [
+   "Often calmed by throwing a barrel or answering riddles; reflects sailors' folk strategies for facing unpredictable weather."
+  ]
+ },
+ {
+  "id": "ningyo",
+  "name": "Ningyo",
+  "category": "sea being",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "beast",
+  "description": "Fish-bodied merfolk, sometimes with a human face; eating the flesh is said to grant long life.",
+  "stands_for": "Longevity and the price of immortality.",
+  "interpretations": [
+   "The tale of Yao Bikuni, a woman who ate ningyo flesh and lived for centuries, treats immortality as lonely and burdensome.",
+   "Their appearance is sometimes seen as an omen of war or calamity."
+  ]
+ },
+ {
+  "id": "amabie",
+  "name": "Amabie",
+  "category": "prophetic spirit",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "beast",
+  "description": "Long-haired, beaked sea creature recorded in 1846 as predicting abundant harvest and an epidemic, and advising people to share its image.",
+  "stands_for": "Protection against plague.",
+  "interpretations": [
+   "Popularity resurged during COVID-19 as a shared coping symbol, showing how folklore adapts to crisis.",
+   "Echoes the tradition of protective talismans and prints during outbreaks."
+  ]
+ },
+ {
+  "id": "kamaitachi",
+  "name": "Kamaitachi",
+  "category": "weather yokai",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "moor",
+  "game_area": "moorland",
+  "class": "wild",
+  "description": "Weasel-like being wielding sickles that cuts skin painlessly as it rides whirlwinds.",
+  "stands_for": "Unexplained injuries from the wind.",
+  "interpretations": [
+   "Likely an explanation for sudden cuts caused by cold, dry wind or pressure changes; a good example of yokai naming a natural puzzle."
+  ],
+  "wiki": {
+   "summary": "The Kamaitachi is a yōkai, a being from Japanese folk tales. It looks like a weasel with claws as sharp as sickles and rides on whirlwinds.",
+   "origin_and_history": "The stories come mainly from the mountainous Kōshin'etsu region with the prefectures of Yamanashi, Nagano and Niigata; similar ones are told all over Japan. The name is made of »kama« (sickle) and »itachi« (weasel). Some think it began as a play on »kamae tachi«, a stance in sword fighting.",
+   "stories_and_traits": "The Kamaitachi is said to be so fast that it cannot be seen. Suddenly someone has a fine cut in the skin that does not even hurt at first. Often people tell of three: the first knocks the person over, the second cuts, and the third at once puts healing salve on the wound. Around Hida they are three gods instead of weasels."
+  },
+  "short": "A weasel yōkai from Japan that rides whirlwinds and leaves fine cuts that do not even hurt at first."
+ },
+ {
+  "id": "satori",
+  "name": "Satori",
+  "category": "mountain spirit",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "wild",
+  "description": "Mind-reading mountain creature that is defeated when a woodcutter's axe head flies off by accident.",
+  "stands_for": "The power of the unplanned.",
+  "interpretations": [
+   "Often read as a Zen-like lesson: a being that predicts every intention cannot handle a spontaneous act."
+  ],
+  "wiki": {
+   "summary": "The satori are monkey-like yōkai from the mountains of Hida and Mino, now Gifu. They read thoughts.",
+   "origin_and_history": "They speak aloud what a person is thinking, faster than the person can. The artist Toriyama Sekien drew them in Konjaku Gazu Zoku Hyakki, modelled on the yamako. The name comes from the verb satoru, to read minds.",
+   "stories_and_traits": "In some accounts they try to eat or kill people but flee when startled. Others say they do no harm to those who work in the mountains. A well-known retelling has a woodcutter startle one by an axe head that flies off by accident."
+  },
+  "short": "A monkey-like mountain creature that reads thoughts. It is faster than you can think."
+ },
+ {
+  "id": "nian",
+  "name": "Nian",
+  "category": "festival beast",
+  "culture": "East Asia",
+  "country_region": "china",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "beast",
+  "description": "Beast said to come out of mountains or sea on New Year's Eve to devour livestock and people; driven off by red, fire and loud noise.",
+  "stands_for": "The fear of winter scarcity and the need to start the year with protection.",
+  "interpretations": [
+   "Explains firecrackers, red couplets and lanterns at New Year.",
+   "Nian is also the word for 'year', so it can be read as the threat of passing time.",
+   "The famous version with an old man tricking the beast is a relatively modern popular telling; the older origin is unclear."
+  ],
+  "wiki": {
+   "summary": "The Nian is a beast from Chinese tradition. It is said to live in the sea or the mountains and to come to the villages at New Year.",
+   "origin_and_history": "The earliest texts that describe the Nian as a creature date only from the early 20th century. Whether it is old folk belief or a local tale is unclear. Old books describe New Year customs but name no creature called Nian.",
+   "stories_and_traits": "The Nian is said to fear loud noise, fire and the colour red. That is why people hang red lanterns and couplets, wear red, and make noise with drums, pots and fireworks. In one version an old visitor advises the villagers. In another, a monk captures the Nian and makes it his mount."
+  },
+  "short": "A beast said to come from mountains or sea at New Year. Red, fire and noise drive it away."
+ },
+ {
+  "id": "baigujing",
+  "name": "Baigujing",
+  "category": "demon",
+  "culture": "East Asia",
+  "country_region": "china",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "shadow",
+  "description": "White Bone Demon of Journey to the West who disguises herself three times to trick the monk Tang Sanzang.",
+  "stands_for": "Illusion and the failure to see clearly.",
+  "interpretations": [
+   "The story contrasts Sun Wukong's perception of truth with the monk's mercy blinded by appearances.",
+   "Read as a Buddhist lesson about seeing through form to reality."
+  ],
+  "wiki": {
+   "summary": "Baigujing is a shape-shifting demon in the Chinese novel Journey to the West from the 16th century. She tries to trick the monk Tang Sanzang.",
+   "origin_and_history": "She is met by the travelling group in chapter 27 of the novel, which is credited to Wu Cheng'en. In one English translation the name is rendered as White Bone Spirit.",
+   "stories_and_traits": "She appears in turn as a village girl, an old woman and an old man. Only Sun Wukong, the Monkey King, sees through her. Tang Sanzang does not believe him and sends him away, until the companions realise too late who they faced. In the end a skeleton is revealed."
+  },
+  "short": "The White Bone Spirit of Journey to the West. She disguises herself three times to trick the monk Tang Sanzang."
+ },
+ {
+  "id": "pixiu",
+  "name": "Pixiu",
+  "category": "auspicious beast",
+  "culture": "East Asia",
+  "country_region": "china",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "beast",
+  "description": "Winged lion-like creature said to eat gold and silver and not give it up.",
+  "stands_for": "Wealth that is gathered and kept.",
+  "interpretations": [
+   "Popular as a charm in business and feng shui, often depicted without an exit for its meal.",
+   "Earlier tradition describes it as a fierce military or guardian beast."
+  ],
+  "wiki": {
+   "summary": "The pixiu is a Chinese hybrid with a dragon's head, a lion's body and feathered wings. It is seen as a lucky sign for wealth.",
+   "origin_and_history": "The Han period (206 BC to 220 AD) already knows it; in the Book of Han it is called Taobo. It stood for military strength and decorated battle banners. Emperor Wu is said to have called it the Treasure of the Emperor, and until the end of the Qing period it belonged only to the court. Statues guarded tombs and the roofs of important buildings.",
+   "stories_and_traits": "Male pixiu have one antler and female ones (bixie) two, but today usually only one is shown. A folk tale says the Jade Emperor punished the pixiu so that it can only take in treasure and never give it up. The image stands for wealth that is gained and kept."
+  },
+  "short": "A winged hybrid that eats gold and treasure and keeps it. Today a popular lucky charm."
+ },
+ {
+  "id": "taotie",
+  "name": "Taotie",
+  "category": "glutton monster",
+  "culture": "East Asia",
+  "country_region": "china",
+  "game_region": "caves",
+  "game_area": "deep_caves",
+  "class": "beast",
+  "description": "Monster with a huge mouth and no body, said to devour endlessly; name later used for the mask motif on Shang bronzes.",
+  "stands_for": "Greed and excess.",
+  "interpretations": [
+   "In later texts it warns rulers and feasters against gluttony and covetousness.",
+   "What the bronze masks originally meant is debated; the connection to the greedy beast appears in later writings."
+  ],
+  "wiki": {
+   "summary": "The taotie is a greedy monster from ancient Chinese writings. Today the name is also used for a mask pattern on very old bronze vessels.",
+   "origin_and_history": "The name first appears in the old history book Zuo Zhuan. There it is the name of a greedy son of a noble family, one of four evil figures. Later the taotie was counted among the 'Four Perils' of Chinese legend.",
+   "stories_and_traits": "The book Lüshi Chunqiu describes it as a being with a head but no body. It is said that its greed harmed the creature itself in the end. Bronze vessels of the Shang and Zhou periods show a face seen from the front with raised eyes, usually without a lower jaw. Nobody knows whether people at that time already called this pattern taotie; later scholars gave it the name."
+  },
+  "short": "A greedy monster from China with a head but no body. Its name is now also used for a mask pattern on ancient bronze vessels."
+ },
+ {
+  "id": "hundun",
+  "name": "Hundun",
+  "category": "primordial being",
+  "culture": "East Asia",
+  "country_region": "china",
+  "game_region": "sky",
+  "game_area": "heavens",
+  "class": "wild",
+  "description": "Shapeless, faceless being with no apertures; in Zhuangzi, friends drill seven holes into it and it dies. Also listed among the Four Perils.",
+  "stands_for": "Primordial chaos and undifferentiated unity.",
+  "interpretations": [
+   "The Zhuangzi story is often read as a critique of imposing human order and categories on a natural whole.",
+   "In other traditions it is one of four monsters banished by Emperor Shun, representing disorder at the edge of the realm."
+  ]
+ },
+ {
+  "id": "jingwei",
+  "name": "Jingwei",
+  "category": "bird",
+  "culture": "East Asia",
+  "country_region": "china",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "beast",
+  "description": "Bird born from the drowned daughter of the Flame Emperor that carries twigs and pebbles to fill the sea.",
+  "stands_for": "Perseverance against impossible odds and revenge against nature's cruelty.",
+  "interpretations": [
+   "A proverb 'Jingwei fills the sea' (精卫填海) describes unyielding determination.",
+   "Read as a lament for those lost to the sea and as defiance of fate."
+  ]
+ },
+ {
+  "id": "xiangliu",
+  "name": "Xiangliu",
+  "category": "serpent monster",
+  "culture": "East Asia",
+  "country_region": "china",
+  "game_region": "moor",
+  "game_area": "marsh",
+  "class": "beast",
+  "description": "Nine-headed serpent minister of Gonggong whose poisonous blood ruins the land; slain by Yu the Great.",
+  "stands_for": "Floods and poisoned waters.",
+  "interpretations": [
+   "Tied to the flood-control myth: taming rivers is a precondition for civilization and rule.",
+   "Shows up in Shan Hai Jing as a hazard of the northern wilds."
+  ],
+  "wiki": {
+   "summary": "Xiangliu is a serpent monster with nine heads from Chinese mythology. It brings floods and makes the land poisonous.",
+   "origin_and_history": "The main source is the ancient »Classic of Mountains and Seas« (Shanhaijing), where the being is called Xiangyao. Xiangliu was a servant of the water god Gonggong. The story belongs to the Chinese legends of the Great Flood.",
+   "stories_and_traits": "Xiangliu was very greedy, and all nine heads fed at the same time. Wherever he rested, the ground became a poisonous, bitter bog where neither people nor animals could live. In some versions the hero Yu the Great, who tamed the flood, defeats him; in others it is the goddess Nüwa. Even afterwards no grain would grow on the land until Yu shut the water in a pond."
+  },
+  "short": "A nine-headed serpent from Chinese myth. Wherever it rests, the land turns into bitter swamp."
+ },
+ {
+  "id": "bai-ze",
+  "name": "Bai Ze",
+  "category": "knowledge beast",
+  "culture": "East Asia",
+  "country_region": "china",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "beast",
+  "description": "Talking lion-like beast with horns and many eyes that taught the Yellow Emperor the names and forms of all supernatural beings.",
+  "stands_for": "Knowledge as protection.",
+  "interpretations": [
+   "Naming a threat gives power over it; images of Bai Ze were used as protective charms.",
+   "It reflects the belief that wise rulers can understand and categorize the unseen world."
+  ],
+  "wiki": {
+   "summary": "Bai Ze is a mythical beast of Chinese legend said to know everything about the ghosts and gods of the world. In Japan it is called Hakutaku.",
+   "origin_and_history": "The tale of the Yellow Emperor is recorded in the Book of Song. The only Chinese evidence is an incomplete manuscript from Dunhuang (9th or 10th century) without pictures. The oldest known picture comes from Japan.",
+   "stories_and_traits": "At the Yellow Emperor's request, Bai Ze drew all the spirits it knew and described them; it is said there were 11,520 of them. Its looks are described differently depending on the source, for example with a dragon head and horn or with a tiger head and red mane."
+  },
+  "short": "A talking mythical beast with a horn that explained all spirits to the Yellow Emperor. Its pictures protected homes."
+ },
+ {
+  "id": "tiangou",
+  "name": "Tiangou",
+  "category": "celestial beast",
+  "culture": "East Asia",
+  "country_region": "china",
+  "game_region": "sky",
+  "game_area": "heavens",
+  "class": "beast",
+  "description": "'Heavenly dog' that swallows the sun or moon during eclipses and falls as a meteor or comet-like omen.",
+  "stands_for": "Disruption of the heavens.",
+  "interpretations": [
+   "Drums and noise were used to scare it away during eclipses.",
+   "The same characters are read 'tengu' in Japan, where the figure changed into a mountain goblin; the two share a name rather than a form."
+  ]
+ },
+ {
+  "id": "gu",
+  "name": "Gu",
+  "category": "sorcerous poison",
+  "culture": "East Asia",
+  "country_region": "china",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "wild",
+  "description": "Poison made by sealing venomous creatures in a jar until one remains, then used to harm or control; also a spirit-creature in some stories.",
+  "stands_for": "Hidden poison and sorcery.",
+  "interpretations": [
+   "Accusations of gu were tied to fear of southern frontier peoples and of women in the household.",
+   "Mixes real poisoning with magical belief and social suspicion."
+  ]
+ },
+ {
+  "id": "kui",
+  "name": "Kui",
+  "category": "thunder beast",
+  "culture": "East Asia",
+  "country_region": "china",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "beast",
+  "description": "One-legged, hornless ox-like creature from the sea whose roar sounded like thunder; the Yellow Emperor made a drum from its hide.",
+  "stands_for": "Thunder and the power of sound.",
+  "interpretations": [
+   "A war-drum origin story connecting natural force to royal authority.",
+   "The name later applied to motifs on bronzes."
+  ]
+ },
+ {
+  "id": "bulgasari",
+  "name": "Bulgasari",
+  "category": "iron-eating monster",
+  "culture": "불가사리 (Korea)",
+  "country_region": "korea",
+  "game_region": "caves",
+  "game_area": "mines",
+  "class": "beast",
+  "description": "Legendary creature that eats iron and grows larger the more it eats.",
+  "stands_for": "Ravenous growth, or in some versions the anger of the oppressed.",
+  "interpretations": [
+   "The folklore is sparse and mostly late; the best-known version is the 1985 North Korean film, which casts it as a rebellion symbol.",
+   "Also read as a warning against rulers who hoard metal and resources."
+  ],
+  "wiki": {
+   "summary": "The Bulgasari is a monster from Korean legend that eats metal. The more it eats, the bigger it grows.",
+   "origin_and_history": "The legend is set in Korea in the Goryeo period and is said to date from the late 14th century. The name is often read as 'something that cannot be killed'. Written with other characters it can also mean 'to be killed by fire'.",
+   "stories_and_traits": "It is said that a monk on the run shaped a small figure from grains of rice and fed it needles. It grew and grew and in the end even ate the soldiers' weapons. The creature is described with a bear's body, an elephant's trunk, a rhinoceros's eyes, a tiger's claws and a bull's tail. How the story ends is told in different ways."
+  },
+  "short": "A monster from Korea that eats metal and keeps growing. Legend says it began as a small figure made of rice grains."
+ },
+ {
+  "id": "samjoko",
+  "name": "Samjoko",
+  "category": "sun bird",
+  "culture": "삼족오 (Korea, Goguryeo)",
+  "country_region": "korea",
+  "game_region": "sky",
+  "game_area": "clouds",
+  "class": "beast",
+  "description": "Three-legged crow in Goguryeo art, linked to the sun.",
+  "stands_for": "The sun and royal legitimacy.",
+  "interpretations": [
+   "Related to wider East Asian sun-crow myths; used today as a symbol of national heritage."
+  ]
+ },
+ {
+  "id": "tsuchigumo",
+  "name": "Tsuchigumo",
+  "category": "giant spider",
+  "culture": "Japan",
+  "country_region": "more_japan",
+  "game_region": "caves",
+  "game_area": "deep_caves",
+  "class": "beast",
+  "description": "Giant earth spider slain by the warrior Minamoto no Raikō.",
+  "stands_for": "Defeated rebels and monsters.",
+  "interpretations": [
+   "The name was historically applied to local groups who resisted the Yamato court."
+  ],
+  "wiki": {
+   "summary": "Tsuchigumo means 'earth spider'. In Japanese legend it is a giant spider that lives in a mountain cave.",
+   "origin_and_history": "At first, tsuchigumo was an insult. In old chronicles such as the Kojiki and the Nihon Shoki, the imperial court used it for groups and leaders who would not submit to it. Some derive the word from 'those who hide in the ground', because these people are said to have lived in caves or pit houses. Only from the Middle Ages on did the stories turn the name into a spider monster.",
+   "stories_and_traits": "The best-known story is about the warrior Minamoto no Yorimitsu, also called Raikō. In the Noh play he lies ill in bed when a strange monk attacks him, who is really the spider. Raikō drives it off with his sword, and his companions follow its trail into the mountains and defeat it. After that the sword was called Kumokiri, 'Spider-Cutter'."
+  },
+  "short": "Japan's 'earth spider': first an insult for enemies of the imperial court, later a giant spider beaten by the warrior Raikō."
+ },
+ {
+  "id": "namahage",
+  "name": "Namahage",
+  "category": "visiting deity",
+  "culture": "Akita, Japan",
+  "country_region": "more_japan",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "folk",
+  "description": "Masked figures who visit homes on New Year's Eve to scold lazy children.",
+  "stands_for": "Discipline and blessings for the year.",
+  "interpretations": [
+   "Part of a tradition inscribed by UNESCO in 2018 among Japan's visiting deities."
+  ],
+  "wiki": {
+   "summary": "The Namahage are men in demon masks and straw capes who go from house to house in a New Year custom on the Oga Peninsula in Akita Prefecture.",
+   "origin_and_history": "The custom is said to have begun with young men playing the deities (kami) who visited at New Year. The name is often explained by 'namomi', the heat blisters you get from sitting too long by the hearth. There are several legends about its origin.",
+   "stories_and_traits": "The Namahage come in small groups, carry wooden pails and toy knives and loudly ask whether there are lazy or naughty children in the house. In the past they were hosted with sake and food. Today they visit families on New Year's Eve."
+  },
+  "short": "Masked visitors who go through Akita's villages at New Year and scold lazy children."
+ },
+ {
+  "id": "zhulong",
+  "name": "Zhulong",
+  "category": "torch dragon",
+  "culture": "China (Shan Hai Jing)",
+  "country_region": "more_china",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "beast",
+  "description": "Giant red dragon whose open eyes bring day and closed eyes bring night.",
+  "stands_for": "Day and night.",
+  "interpretations": [
+   "An early cosmic myth of light."
+  ],
+  "wiki": {
+   "summary": "Zhulong, the 'Torch Dragon', is a giant red solar dragon of Chinese mythology. It has a human face and a snake's body.",
+   "origin_and_history": "He is described in the Shan Hai Jing, the 'Classic of Mountains and Seas'. There he lives on the lower slopes of Mount Bell (Zhongshan). He also appears in the Huainanzi, where he hides far in the north inside a mountain.",
+   "stories_and_traits": "The Shan Hai Jing says in essence: when his eyes are open it is daytime, and when he shuts them it is night. His breath brings winter and his calls bring summer. In this way he creates day and night and the seasons."
+  },
+  "short": "A giant red dragon: when he opens his eyes it is day, when he closes them it is night."
+ },
+ {
+  "id": "yinglong",
+  "name": "Yinglong",
+  "category": "winged dragon",
+  "culture": "China",
+  "country_region": "more_china",
+  "game_region": "sky",
+  "game_area": "clouds",
+  "class": "beast",
+  "description": "Winged dragon that helped the Yellow Emperor and Yu the Great but became stuck on earth.",
+  "stands_for": "Rain and flood control.",
+  "interpretations": [
+   "Associated with rain and drought."
+  ]
+ },
+ {
+  "id": "ma-tr-i",
+  "name": "Ma Trơi",
+  "category": "ghost fire",
+  "culture": "Vietnam",
+  "country_region": "vietnam",
+  "game_region": "moor",
+  "game_area": "marsh",
+  "class": "wild",
+  "description": "Ghostly lights over fields and graves.",
+  "stands_for": "The restless dead.",
+  "interpretations": [
+   "Often explained as marsh gas or bone phosphorescence."
+  ],
+  "wiki": {
+   "summary": "Ma Trơi is the Vietnamese word for will-o'-the-wisp. It means faint, bluish, flickering lights said to be seen at night, mostly near graveyards.",
+   "origin_and_history": "Will-o'-the-wisps are known in many countries, and people everywhere tell different things about them. In Vietnam, folk belief places them mainly in the countryside and the mountains: over graves, empty fields and old battlefields.",
+   "stories_and_traits": "Many people believe the lights are restless souls, for example of soldiers who were never properly buried. They are said to shy away from light and so appear only at night. The little flames count as harmless, but sometimes seem to chase people."
+  },
+  "short": "Faint, flickering lights seen at night over graves and fields in Vietnam."
+ },
+ {
+  "id": "girl-in-red",
+  "name": "Girl in Red",
+  "category": "urban legend",
+  "culture": "Taiwan (modern legend)",
+  "country_region": "taiwan",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "spirit",
+  "description": "Little girl in a red dress seen in the mountains, popularized in the 2000s.",
+  "stands_for": "Mountain accidents.",
+  "interpretations": [
+   "A modern legend that spread through media and hiking communities."
+  ],
+  "wiki": {
+   "summary": "The 'Girl in Red' (Hongyi Xiaonühai) is a modern ghost story from Taiwan. It spread from 1998 through an amateur video shown on television.",
+   "origin_and_history": "On 1 March 1998 a family filmed a hiking trip in the Dakeng area near Taichung. When watching the footage they noticed behind the group a figure in red children's clothes with a wrinkled, old face. They sent the video to the programme 'Shen Chu Gui Mo'.",
+   "stories_and_traits": "It is said that one member of the group died soon afterwards. Some thought the figure was a mountain spirit, others a vengeful ghost. Skeptics said it was a hiker from another group and that light and camera effects made the face look eerie."
+  },
+  "short": "A figure in red children's clothes said to appear in a hiking video in Taiwan."
+ },
+ {
+  "id": "tikbalang",
+  "name": "Tikbalang",
+  "category": "forest creature",
+  "culture": "Philippines",
+  "country_region": "southeast_asia",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "beast",
+  "description": "Tall, thin horse-headed being that lures travelers astray; thought to be near when it rains while the sun shines.",
+  "stands_for": "Getting lost and forest hazards.",
+  "interpretations": [
+   "Travelers turn their clothes inside out to break its spell; some have speculated that the horse features developed after horses arrived with the Spanish."
+  ]
+ },
+ {
+  "id": "leyak",
+  "name": "Leyak",
+  "category": "witch spirit",
+  "culture": "Bali (Indonesia)",
+  "country_region": "southeast_asia",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "folk",
+  "description": "Practitioners of black magic who can fly as a head with trailing entrails.",
+  "stands_for": "Dark magic in balance with light.",
+  "interpretations": [
+   "In Balinese thought good and evil must remain in tension (rwa bhineda); leyak belief reflects that cosmic balance."
+  ]
+ },
+ {
+  "id": "orang-bunian",
+  "name": "Orang Bunian",
+  "category": "hidden folk",
+  "culture": "Malay world",
+  "country_region": "southeast_asia",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "wild",
+  "description": "Beautiful unseen people who live in a parallel world and sometimes take humans there.",
+  "stands_for": "A hidden world next to ours.",
+  "interpretations": [
+   "Compares to the hidden folk of Iceland and Ireland; explanations for missing people and for forest taboos."
+  ]
+ },
+ {
+  "id": "bilu",
+  "name": "Bilu",
+  "category": "ogre",
+  "culture": "Myanmar",
+  "country_region": "southeast_asia_additional",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "folk",
+  "description": "Man-eating ogres in Burmese tales.",
+  "stands_for": "Danger and greed.",
+  "interpretations": [
+   "Often defeated by cleverness or virtue."
+  ]
+ },
+ {
+  "id": "genderuwo",
+  "name": "Genderuwo",
+  "category": "ghost",
+  "culture": "Java (Indonesia)",
+  "country_region": "southeast_asia_additional",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "spirit",
+  "description": "Large, hairy ghost that lives in old trees and can shape-shift.",
+  "stands_for": "Fear of old trees and the unknown.",
+  "interpretations": [
+   "Often tied to men's anxieties and trickery."
+  ]
+ },
+ {
+  "id": "kuyang",
+  "name": "Kuyang",
+  "category": "floating head",
+  "culture": "Kalimantan (Borneo)",
+  "country_region": "southeast_asia_additional",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "folk",
+  "description": "Woman's head with trailing organs that hunts blood of newborns and mothers.",
+  "stands_for": "Childbirth fears.",
+  "interpretations": [
+   "Parallels the Malay penanggalan."
+  ]
+ },
+ {
+  "id": "kapre",
+  "name": "Kapre",
+  "category": "tree giant",
+  "culture": "Philippines",
+  "country_region": "philippines_more",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "folk",
+  "description": "Tall, hairy tree-dwelling giant who smokes a huge cigar.",
+  "stands_for": "Respect for old trees.",
+  "interpretations": [
+   "Explains smoke and lights near old trees."
+  ]
+ },
+ {
+  "id": "tiyanak",
+  "name": "Tiyanak",
+  "category": "baby demon",
+  "culture": "Philippines",
+  "country_region": "philippines_more",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "shadow",
+  "description": "Demon that appears as a crying infant to lure travelers and then attacks.",
+  "stands_for": "Infant death and unbaptized babies.",
+  "interpretations": [
+   "Often said to be the spirit of an unbaptized child."
+  ]
+ },
+ {
+  "id": "bakunawa",
+  "name": "Bakunawa",
+  "category": "moon serpent",
+  "culture": "Visayan (Philippines)",
+  "country_region": "philippines_more",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "beast",
+  "description": "Giant sea serpent that swallows the moon and causes eclipses.",
+  "stands_for": "Eclipses.",
+  "interpretations": [
+   "Noise-making was used to scare it away."
+  ]
+ },
+ {
+  "id": "sigbin",
+  "name": "Sigbin",
+  "category": "creature",
+  "culture": "Visayan (Philippines)",
+  "country_region": "philippines_more",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "beast",
+  "description": "Goat-like creature that walks backward and drinks blood.",
+  "stands_for": "Hidden harm.",
+  "interpretations": [
+   "Details vary by island."
+  ]
+ },
+ {
+  "id": "ponaturi",
+  "name": "Ponaturi",
+  "category": "sea goblin",
+  "culture": "Māori",
+  "country_region": "oceania",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "wild",
+  "description": "Goblin-like sea beings who live underwater by night and are killed by sunlight.",
+  "stands_for": "Danger at the edge of the sea.",
+  "interpretations": [
+   "A story of cunning and light defeating a hidden danger."
+  ]
+ },
+ {
+  "id": "bunyip",
+  "name": "Bunyip",
+  "category": "water creature",
+  "culture": "Aboriginal Australian (name from Wemba-Wemba), widely used by settlers",
+  "country_region": "oceania",
+  "game_region": "moor",
+  "game_area": "marsh",
+  "class": "beast",
+  "description": "Creature of swamps, billabongs and waterholes with varied descriptions.",
+  "stands_for": "The danger of water and the unknown.",
+  "interpretations": [
+   "Reports multiplied in the 19th century among settlers; some suggest memory of extinct megafauna, which is speculative."
+  ],
+  "wiki": {
+   "summary": "The Bunyip is a water being from the traditions of Aboriginal peoples in south-eastern Australia. It is said to live in swamps, creeks, waterholes and billabongs (quiet river backwaters).",
+   "origin_and_history": "The word comes from the language of the Wemba-Wemba or the Wergaia in what is now the state of Victoria. There are at least nine different regional traditions. The Ngarrindjeri know the water spirit Mulyawonk, who punishes people who take more fish than their share. European settlers took over the word; in 1845 it probably appeared in a newspaper for the first time.",
+   "stories_and_traits": "The descriptions differ widely: many sound like a seal or a swimming dog, others like an animal with a long neck and a small head. The Bunyip is said to be shy, active at night and to have a loud, booming call. Some stories warn that it is dangerous for people who come too close to the water."
+  },
+  "short": "A water being from Aboriginal traditions of south-eastern Australia. It lives in swamps and waterholes."
+ },
+ {
+  "id": "mimi",
+  "name": "Mimi",
+  "category": "spirit",
+  "culture": "Arnhem Land (Aboriginal Australia)",
+  "country_region": "oceania",
+  "game_region": "desert",
+  "game_area": "savanna",
+  "class": "wild",
+  "description": "Tall, thin spirits who live in rock crevices; said to have taught people hunting and rock painting.",
+  "stands_for": "Origin of knowledge and art.",
+  "interpretations": [
+   "Connected to rock art traditions; said to be so thin and fragile that a strong wind could break them."
+  ]
+ },
+ {
+  "id": "adaro",
+  "name": "Adaro",
+  "category": "sea spirit",
+  "culture": "Solomon Islands",
+  "country_region": "oceania",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "wild",
+  "description": "Merman-like sea spirits linked with rainbows and flying fish, with a swordfish-like spike.",
+  "stands_for": "The power and unpredictability of the sea.",
+  "interpretations": [
+   "Reflects how island communities understand storms and fishing luck."
+  ]
+ },
+ {
+  "id": "tupapa-u",
+  "name": "Tupapa'u",
+  "category": "ghost",
+  "culture": "Tahiti",
+  "country_region": "polynesia_melanesia_micronesia",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "spirit",
+  "description": "Spirit of the dead that hovers around the living, associated with night and glowing light.",
+  "stands_for": "The nearness of the dead.",
+  "interpretations": [
+   "Gauguin's painting 'Manao Tupapau' (1892) brought it to Western art."
+  ]
+ },
+ {
+  "id": "masalai",
+  "name": "Masalai",
+  "category": "place spirit",
+  "culture": "Papua New Guinea (Tok Pisin)",
+  "country_region": "polynesia_melanesia_micronesia",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "wild",
+  "description": "Spirits tied to pools, mountains and other places that can bring illness if disturbed.",
+  "stands_for": "Land ownership and taboos.",
+  "interpretations": [
+   "Beliefs link place, clan and respect."
+  ]
+ },
+ {
+  "id": "kakamora",
+  "name": "Kakamora",
+  "category": "little people",
+  "culture": "Solomon Islands",
+  "country_region": "polynesia_melanesia_micronesia",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "wild",
+  "description": "Small, hairy forest and cave dwellers with a reputation for stealing.",
+  "stands_for": "The wild edge of settled life.",
+  "interpretations": [
+   "Popularized abroad through animated film."
+  ]
+ },
+ {
+  "id": "veli",
+  "name": "Veli",
+  "category": "little people",
+  "culture": "Fiji",
+  "country_region": "polynesia_melanesia_micronesia",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "wild",
+  "description": "Small forest spirits that can be playful or dangerous.",
+  "stands_for": "Caution in the forest.",
+  "interpretations": [
+   "Similar to little-people traditions worldwide."
+  ]
+ },
+ {
+  "id": "marakihau",
+  "name": "Marakihau",
+  "category": "sea being",
+  "culture": "Māori",
+  "country_region": "polynesia_melanesia_micronesia",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "beast",
+  "description": "Sea being with a long tube-like tongue, said to draw in canoes; carved on meeting houses.",
+  "stands_for": "The sea's pull.",
+  "interpretations": [
+   "Carvings show its role in art and storytelling."
+  ]
+ },
+ {
+  "id": "quinkan",
+  "name": "Quinkan",
+  "category": "rock art spirits",
+  "culture": "Cape York (Aboriginal Australia)",
+  "country_region": "australia_additional",
+  "game_region": "desert",
+  "game_area": "savanna",
+  "class": "wild",
+  "description": "Spirit beings in Laura rock art: tall, thin Timara and short, malevolent Imjim.",
+  "stands_for": "Law, danger and the spirit world.",
+  "interpretations": [
+   "Quinkan Country rock art is a major heritage site; traditions are held by the Traditional Owners."
+  ]
+ },
+ {
+  "id": "yowie",
+  "name": "Yowie",
+  "category": "cryptid",
+  "culture": "Australia",
+  "country_region": "australia_additional",
+  "game_region": "desert",
+  "game_area": "savanna",
+  "class": "beast",
+  "description": "Ape-like creature reported in the bush, with some roots in Aboriginal stories and many in settler reports.",
+  "stands_for": "The bush as wild and unknown.",
+  "interpretations": [
+   "Sightings are unverified; the story blends several traditions."
+  ]
+ },
+ {
+  "id": "min-min-light",
+  "name": "Min Min Light",
+  "category": "ghost light",
+  "culture": "Queensland outback",
+  "country_region": "australia_additional",
+  "game_region": "desert",
+  "game_area": "savanna",
+  "class": "wild",
+  "description": "Mysterious light that appears and follows travelers at night.",
+  "stands_for": "Isolation and the unexplained.",
+  "interpretations": [
+   "Often explained as a mirage or distant headlights."
+  ]
+ },
+ {
+  "id": "qalupalik",
+  "name": "Qalupalik",
+  "category": "sea hag",
+  "culture": "Inuit",
+  "country_region": "arctic_inuit_sami_siberia",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "wild",
+  "description": "Green-skinned sea woman with long nails who carries children away in her amauti.",
+  "stands_for": "Danger at the ice edge.",
+  "interpretations": [
+   "A warning to keep children from the water's edge."
+  ]
+ },
+ {
+  "id": "tupilak",
+  "name": "Tupilak",
+  "category": "avenger creature",
+  "culture": "Greenlandic Inuit",
+  "country_region": "arctic_inuit_sami_siberia",
+  "game_region": "ice",
+  "game_area": "snow",
+  "class": "beast",
+  "description": "Creature made by a shaman from bones and skin to attack an enemy, which can turn on its maker.",
+  "stands_for": "Revenge and its risk.",
+  "interpretations": [
+   "Tupilak figures are now sold as art."
+  ]
+ },
+ {
+  "id": "ijiraq",
+  "name": "Ijiraq",
+  "category": "shapeshifter",
+  "culture": "Inuit",
+  "country_region": "arctic_inuit_sami_siberia",
+  "game_region": "ice",
+  "game_area": "tundra",
+  "class": "folk",
+  "description": "Shapeshifter that hides children and leads them astray.",
+  "stands_for": "Disorientation and the lost.",
+  "interpretations": [
+   "Often tied to caribou and to the dangers of the tundra."
+  ]
+ },
+ {
+  "id": "adlet",
+  "name": "Adlet",
+  "category": "dog-people",
+  "culture": "Inuit",
+  "country_region": "arctic_inuit_sami_siberia",
+  "game_region": "ice",
+  "game_area": "tundra",
+  "class": "folk",
+  "description": "Half-dog, half-human beings said to be hostile to people.",
+  "stands_for": "Dangerous neighbors.",
+  "interpretations": [
+   "Origin tales explain enmity between groups."
+  ]
+ },
+ {
+  "id": "amarok",
+  "name": "Amarok",
+  "category": "giant wolf",
+  "culture": "Inuit",
+  "country_region": "arctic_inuit_sami_siberia",
+  "game_region": "ice",
+  "game_area": "tundra",
+  "class": "beast",
+  "description": "Giant wolf that hunts lone hunters.",
+  "stands_for": "The danger of hunting alone.",
+  "interpretations": [
+   "Reinforces community cooperation."
+  ]
+ },
+ {
+  "id": "akhlut",
+  "name": "Akhlut",
+  "category": "shapeshifter",
+  "culture": "Yup'ik and Iñupiat",
+  "country_region": "arctic_inuit_sami_siberia",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "folk",
+  "description": "Orca that becomes a wolf on land.",
+  "stands_for": "Connection between sea and land predators.",
+  "interpretations": [
+   "Reflects observations of orcas hunting near shore and wolves along coasts."
+  ]
+ },
+ {
+  "id": "qivittoq",
+  "name": "Qivittoq",
+  "category": "wilderness spirit",
+  "culture": "Greenlandic Inuit",
+  "country_region": "arctic_inuit_sami_siberia",
+  "game_region": "ice",
+  "game_area": "tundra",
+  "class": "spirit",
+  "description": "Person who flees society into the wilderness and becomes a spirit.",
+  "stands_for": "Isolation and exile.",
+  "interpretations": [
+   "Speaks to grief and social pressure."
+  ]
+ },
+ {
+  "id": "st-llo",
+  "name": "Stállo",
+  "category": "giant",
+  "culture": "Sámi",
+  "country_region": "arctic_inuit_sami_siberia",
+  "game_region": "ice",
+  "game_area": "tundra",
+  "class": "folk",
+  "description": "Cannibal giant or troll who is often outwitted by clever people.",
+  "stands_for": "Threat of outsiders.",
+  "interpretations": [
+   "The tricks show the Sámi's tactics for dealing with stronger neighbors."
+  ]
+ },
+ {
+  "id": "ulddat",
+  "name": "Ulddat",
+  "category": "hidden people",
+  "culture": "Sámi",
+  "country_region": "arctic_inuit_sami_siberia",
+  "game_region": "ice",
+  "game_area": "tundra",
+  "class": "wild",
+  "description": "Underground people who live beneath the land and keep reindeer.",
+  "stands_for": "A world next to ours.",
+  "interpretations": [
+   "Parallels the Icelandic huldufólk."
+  ]
+ },
+ {
+  "id": "bieggolmm-i",
+  "name": "Bieggolmmái",
+  "category": "wind spirit",
+  "culture": "Sámi",
+  "country_region": "arctic_inuit_sami_siberia",
+  "game_region": "ice",
+  "game_area": "tundra",
+  "class": "wild",
+  "description": "Wind-man who controls the weather.",
+  "stands_for": "Weather control.",
+  "interpretations": [
+   "Shamans sought his favor for safe travel and hunting."
+  ]
+ },
+ {
+  "id": "kele",
+  "name": "Kele",
+  "category": "evil spirits",
+  "culture": "Chukchi and Koryak",
+  "country_region": "arctic_inuit_sami_siberia",
+  "game_region": "ice",
+  "game_area": "tundra",
+  "class": "shadow",
+  "description": "Evil spirits that cause illness and are fought by shamans.",
+  "stands_for": "Disease and misfortune.",
+  "interpretations": [
+   "The shaman's role is to confront them."
+  ]
+ },
+ {
+  "id": "wechuge",
+  "name": "Wechuge",
+  "category": "cannibal spirit",
+  "culture": "Dene",
+  "country_region": "arctic_inuit_sami_siberia",
+  "game_region": "ice",
+  "game_area": "snow",
+  "class": "shadow",
+  "description": "Cannibal spirit like the Wendigo, tied to starvation and winter.",
+  "stands_for": "Starvation and greed.",
+  "interpretations": [
+   "A moral warning about survival and community."
+  ]
+ },
+ {
+  "id": "asanbosam-sasabonsam",
+  "name": "Asanbosam / Sasabonsam",
+  "category": "forest monster",
+  "culture": "Akan (Ghana)",
+  "country_region": "west_africa",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "folk",
+  "description": "Tall forest creature with iron hooks for feet, said to sit in trees and snatch passers-by.",
+  "stands_for": "The danger of the deep forest.",
+  "interpretations": [
+   "Warns people against venturing into dense forest alone.",
+   "Sometimes treated as a vampiric being, a label influenced by outside observers."
+  ]
+ },
+ {
+  "id": "mmoatia",
+  "name": "Mmoatia",
+  "category": "forest dwarf",
+  "culture": "Akan (Ghana)",
+  "country_region": "west_africa",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "wild",
+  "description": "Small forest beings with backward-turned feet, said to help herbalists with knowledge of plants but to kidnap or trick people.",
+  "stands_for": "The forest as a source of medicine and risk.",
+  "interpretations": [
+   "The link to healers reflects the idea that plant knowledge comes from the wild and must be earned respectfully."
+  ]
+ },
+ {
+  "id": "adze-obayifo",
+  "name": "Adze / Obayifo",
+  "category": "vampiric witch",
+  "culture": "Ewe (Adze), Ashanti (Obayifo)",
+  "country_region": "west_africa",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "folk",
+  "description": "Spirit or witch that takes the form of a firefly or glowing light, sucking the blood or life of children and crops.",
+  "stands_for": "Envy, hidden harm and unexplained illness.",
+  "interpretations": [
+   "Witchcraft accusations help communities name sudden misfortune, and can lead to scapegoating.",
+   "The firefly image links a hidden threat with an everyday sight in the night."
+  ]
+ },
+ {
+  "id": "ninki-nanka",
+  "name": "Ninki Nanka",
+  "category": "swamp creature (reported)",
+  "culture": "The Gambia and neighboring areas",
+  "country_region": "west_africa",
+  "game_region": "moor",
+  "game_area": "marsh",
+  "class": "beast",
+  "description": "Long, horned, serpent-like creature said to lurk in swamps and rivers; seeing it is thought to bring death or ill luck.",
+  "stands_for": "The peril of marshland and the sacred and feared.",
+  "interpretations": [
+   "Part local tradition, part modern cryptid story; taboos around sacred water may be the older layer."
+  ],
+  "wiki": {
+   "summary": "The Ninki Nanka is a legendary creature from West Africa, especially from the lower reaches of the Gambia River. It is said to live in swampy forests and caves.",
+   "origin_and_history": "The stories belong mainly to the Mandinka people. As early as 1906 a British colonial official wrote about the creature in a report. A later author called it the most feared spirit on the lower Gambia.",
+   "stories_and_traits": "Everyone describes it differently: as a huge snake, as an animal with a crocodile's head and a donkey's body, or as a nine-metre creature with a long neck, a horse's head and three horns. Its scales are said to shimmer like mirrors. Merely seeing it is said to bring serious illness or death, so people kept away from certain swamps and creeks. Some advise carrying a mirror to turn its gaze aside."
+  },
+  "short": "A dragon-like swamp creature from the Gambia in West Africa. Seeing it is said to bring great misfortune."
+ },
+ {
+  "id": "eloko",
+  "name": "Eloko",
+  "category": "forest dwarf",
+  "culture": "Mongo (DR Congo)",
+  "country_region": "central_africa",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "wild",
+  "description": "Small forest being with a body covered in grass or leaves, carrying a bell whose sound lures victims; may devour people.",
+  "stands_for": "The deceptive pull of the deep forest.",
+  "interpretations": [
+   "The bell is a sign that a lure can be sweet; some stories show elokos being tamed by trickery or kindness."
+  ]
+ },
+ {
+  "id": "kishi",
+  "name": "Kishi",
+  "category": "two-faced demon",
+  "culture": "Mbundu (Angola)",
+  "country_region": "central_africa",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "shadow",
+  "description": "Being with a handsome human face on one side and a hyena face on the back of its head, who lures victims.",
+  "stands_for": "Deceit behind an attractive front.",
+  "interpretations": [
+   "A warning about appearances and about strangers, often told as a morality tale about hospitality and trust."
+  ]
+ },
+ {
+  "id": "mngwa",
+  "name": "Mngwa",
+  "category": "cryptid",
+  "culture": "Tanzania (coastal)",
+  "country_region": "east_africa",
+  "game_region": "desert",
+  "game_area": "savanna",
+  "class": "beast",
+  "description": "'The strange one,' a large gray or brindled cat said to be bigger than a leopard, reported in the 1920s.",
+  "stands_for": "Dread of the unknown predator.",
+  "interpretations": [
+   "Possibly a local legend mixed with reports of large cats; shares features with other big-cat cryptid stories."
+  ]
+ },
+ {
+  "id": "nandi-bear-chemosit",
+  "name": "Nandi bear (Chemosit)",
+  "category": "cryptid / folk beast",
+  "culture": "Nandi (Kenya)",
+  "country_region": "east_africa",
+  "game_region": "desert",
+  "game_area": "savanna",
+  "class": "beast",
+  "description": "Bear-like or hyena-like beast reported in the highlands, said to attack livestock and people.",
+  "stands_for": "Wild-animal danger and rumor.",
+  "interpretations": [
+   "Names and descriptions vary; often linked to hyenas or other known animals reshaped by story."
+  ]
+ },
+ {
+  "id": "zimwi",
+  "name": "Zimwi",
+  "category": "ogre",
+  "culture": "Swahili",
+  "country_region": "east_africa",
+  "game_region": "desert",
+  "game_area": "savanna",
+  "class": "folk",
+  "description": "Cannibal ogre in Swahili tales who tricks children and families.",
+  "stands_for": "Danger of strangers and the lessons of obedience.",
+  "interpretations": [
+   "A bogeyman figure used to teach children about trust and caution."
+  ]
+ },
+ {
+  "id": "buda",
+  "name": "Buda",
+  "category": "evil-eye sorcerer",
+  "culture": "Ethiopia and neighboring regions",
+  "country_region": "east_africa",
+  "game_region": "desert",
+  "game_area": "savanna",
+  "class": "folk",
+  "description": "Person, often a blacksmith or craftworker, believed to turn into a hyena at night and harm others with the evil eye.",
+  "stands_for": "Suspicion of outsiders and misfortune from envy.",
+  "interpretations": [
+   "Historically attached to low-status craft groups and to some minority communities, so belief carried social stigma.",
+   "Protective amulets and spirit healers such as zar specialists were used to treat the harm."
+  ]
+ },
+ {
+  "id": "impundulu",
+  "name": "Impundulu",
+  "category": "lightning bird",
+  "culture": "Xhosa and Zulu",
+  "country_region": "southern_africa",
+  "game_region": "sky",
+  "game_area": "clouds",
+  "class": "beast",
+  "description": "Large bird that brings lightning and thunder, sometimes a witch's familiar that drinks blood.",
+  "stands_for": "Storms and the danger of unnatural power.",
+  "interpretations": [
+   "Reflects awe of lightning storms on the highveld.",
+   "As a witch's familiar it is often connected with fears about women and sexual power."
+  ]
+ },
+ {
+  "id": "grootslang",
+  "name": "Grootslang",
+  "category": "cave monster",
+  "culture": "Afrikaans folklore (Richtersveld, South Africa)",
+  "country_region": "southern_africa",
+  "game_region": "caves",
+  "game_area": "deep_caves",
+  "class": "beast",
+  "description": "'Great snake' with an elephant's head, said to live in a cave filled with diamonds.",
+  "stands_for": "Treasure with a deadly guard.",
+  "interpretations": [
+   "A colonial-era tale that mixes local ideas with the greed of diamond and mineral rushes."
+  ],
+  "wiki": {
+   "summary": "The Grootslang is a giant snake from stories told in South Africa. It is said to live in a deep cave in the Richtersveld.",
+   "origin_and_history": "The name is Afrikaans and Dutch and means 'big snake'. The stories were written down mainly by the South African author Lawrence G. Green in the 1940s. He thought the legend grew out of meetings with real pythons, which can be several metres long.",
+   "stories_and_traits": "Its cave is called the 'Wonder Hole' or 'Bottomless Pit' and is said to be full of diamonds. Early accounts simply describe a snake 12 to 15 metres long. It was given elephant features only later, probably because one author compared its size to an elephant. The story that gods split a first creature into elephants and snakes also spreads online and is not backed by old sources."
+  },
+  "short": "A giant snake from South Africa said to guard a cave full of diamonds. Its elephant's head was added only in more recent books."
+ },
+ {
+  "id": "kalanoro",
+  "name": "Kalanoro",
+  "category": "forest being",
+  "culture": "Malagasy",
+  "country_region": "madagascar",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "wild",
+  "description": "Small, hairy forest people, often described as living in the wild and willing to trade with humans on strict conditions.",
+  "stands_for": "The older, wilder forest world.",
+  "interpretations": [
+   "Often tied to the idea of earlier inhabitants living apart from settled society."
+  ]
+ },
+ {
+  "id": "ammit",
+  "name": "Ammit",
+  "category": "judgment beast",
+  "culture": "Ancient Egypt",
+  "country_region": "north_africa_and_egypt",
+  "game_region": "desert",
+  "game_area": "temples",
+  "class": "beast",
+  "description": "Composite creature (crocodile, lion and hippopotamus) that devours the hearts of those found unworthy in the afterlife judgment.",
+  "stands_for": "Moral accountability after death.",
+  "interpretations": [
+   "In the weighing-of-the-heart scene, a heart heavier than the feather of Ma'at is eaten, ending the chance of an afterlife.",
+   "Shows an ethical system in which truth, justice and order (ma'at) decide one's fate."
+  ]
+ },
+ {
+  "id": "dhegdheer",
+  "name": "Dhegdheer",
+  "category": "ogress",
+  "culture": "Somali",
+  "country_region": "africa_additional",
+  "game_region": "desert",
+  "game_area": "desert",
+  "class": "folk",
+  "description": "Long-eared hag in Somali tales who eats children and can be outwitted.",
+  "stands_for": "Danger of strangers and the cleverness of the weak.",
+  "interpretations": [
+   "A cautionary figure that teaches children to be wary and resourceful."
+  ]
+ },
+ {
+  "id": "kongamato",
+  "name": "Kongamato",
+  "category": "cryptid",
+  "culture": "Zambia, Angola and DR Congo borderlands",
+  "country_region": "africa_additional",
+  "game_region": "moor",
+  "game_area": "marsh",
+  "class": "beast",
+  "description": "'Overwhelmer of boats,' a flying creature said to attack canoes in swamps.",
+  "stands_for": "Dangers of the swamp.",
+  "interpretations": [
+   "Described as pterosaur-like since the 1920s, but no scientific evidence exists; large bats or birds are likelier explanations."
+  ],
+  "wiki": {
+   "summary": "The Kongamato is a flying creature told of in Zambia, Angola and the Congo. No proof that it really exists has ever been found.",
+   "origin_and_history": "It became known through the Briton Frank Melland, who wrote about the Jiundu swamps in western Zambia in his 1923 book »In Witch-Bound Africa«. The name means »overwhelmer of boats«. When people of the Kaonde saw a picture of a pterosaur in a book, they said that was what the Kongamato looked like.",
+   "stories_and_traits": "It is said to have no feathers but smooth, mostly reddish skin, a beak with teeth and wings spanning about 1.2 to 2.1 metres. It is said to attack boats on the water. Melland wrote that nobody had ever seen it up close and been able to tell the tale afterwards."
+  },
+  "short": "A flying creature from Zambia's swamps said to tip over boats. Its name means »overwhelmer of boats«."
+ },
+ {
+  "id": "coyote",
+  "name": "Coyote",
+  "category": "trickster",
+  "culture": "Many nations in western North America",
+  "country_region": "americas",
+  "game_region": "desert",
+  "game_area": "desert",
+  "class": "folk",
+  "description": "Trickster who shapes the world through cleverness, appetite and error.",
+  "stands_for": "Creation through mischief and the cost of folly.",
+  "interpretations": [
+   "Stories teach social rules and humility; roles differ by nation, from creator to fool."
+  ]
+ },
+ {
+  "id": "nahual",
+  "name": "Nahual",
+  "category": "shapeshifter",
+  "culture": "Mesoamerica",
+  "country_region": "americas",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "folk",
+  "description": "A person who can transform into an animal or has an animal spirit counterpart.",
+  "stands_for": "The link between people and animal powers.",
+  "interpretations": [
+   "Tied to ideas of a person's animal spirit companion; in colonial times such beliefs were sometimes treated as witchcraft."
+  ]
+ },
+ {
+  "id": "camazotz",
+  "name": "Camazotz",
+  "category": "death bat",
+  "culture": "K'iche' Maya",
+  "country_region": "americas",
+  "game_region": "caves",
+  "game_area": "deep_caves",
+  "class": "beast",
+  "description": "Bat god of the underworld in the Popol Vuh who beheads the hero twin Hunahpu.",
+  "stands_for": "Night and death.",
+  "interpretations": [
+   "A test in the underworld trials, shows death as a challenge the heroes must outwit."
+  ],
+  "wiki": {
+   "summary": "Camazotz is a bat spirit from the Popol Vuh, an old narrative of the K'iche' Maya. Its name means 'death bat'.",
+   "origin_and_history": "The name is made up of the K'iche' words for 'death' and 'bat'. In the Popol Vuh, Camazotz serves the lords of the underworld, Xibalba. Older Maya pictures also show bat beings; researchers disagree on whether they mean the same creature.",
+   "stories_and_traits": "The Hero Twins Hunahpu and Xbalanque have to pass several tests in Xibalba. They spend one night in the House of Bats and hide inside their blowguns. When Hunahpu looks out to see whether it is getting light, Camazotz makes him lose his head. His brother replaces it with a squash, wins the real head back with a trick during the ballgame, and in the end the twins defeat the lords of the underworld."
+  },
+  "short": "The 'death bat' of the K'iche' Maya Popol Vuh. In the House of Bats it puts the Hero Twins to the test."
+ },
+ {
+  "id": "curupira",
+  "name": "Curupira",
+  "category": "forest guardian",
+  "culture": "Tupi-Guarani (Brazil)",
+  "country_region": "americas",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "wild",
+  "description": "Red-haired forest being with backward feet who misleads hunters and protects animals.",
+  "stands_for": "Protection of the forest.",
+  "interpretations": [
+   "Used today as a symbol in environmental campaigns; the backward feet confuse trackers."
+  ]
+ },
+ {
+  "id": "boitat",
+  "name": "Boitatá",
+  "category": "fire serpent",
+  "culture": "Tupi (Brazil)",
+  "country_region": "americas",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "beast",
+  "description": "Fiery serpent that protects fields and forests and punishes those who set fires.",
+  "stands_for": "The power and danger of fire.",
+  "interpretations": [
+   "Often tied to will-o'-the-wisp lights; shows an environmental message about burning."
+  ]
+ },
+ {
+  "id": "mapinguari",
+  "name": "Mapinguari",
+  "category": "forest giant / cryptid",
+  "culture": "Amazon (Brazil)",
+  "country_region": "americas",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "beast",
+  "description": "Large, shaggy, foul-smelling beast, sometimes one-eyed, said to roam the Amazon.",
+  "stands_for": "The deep forest as untamed and dangerous.",
+  "interpretations": [
+   "Some cryptozoologists connect it to giant ground sloths; no scientific evidence supports a survival."
+  ]
+ },
+ {
+  "id": "pishtaco",
+  "name": "Pishtaco",
+  "category": "fat-stealing monster",
+  "culture": "Andes (Peru, Bolivia)",
+  "country_region": "andes",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "folk",
+  "description": "Figure, often a white outsider, who kills people to steal their fat.",
+  "stands_for": "Exploitation and distrust of outsiders.",
+  "interpretations": [
+   "Anthropologists read it as a memory of colonial and labor exploitation.",
+   "Rumors have resurfaced around mining and foreign projects."
+  ],
+  "wiki": {
+   "summary": "The pishtaco is a bogeyman of the Andes, especially Peru and Bolivia. He is said to kill people to get their fat. In Quechua he is also called ñaqaq, in Aymara kharisiri.",
+   "origin_and_history": "The tale is traced to the 16th century. Back then Spanish conquerors are said to have treated wounds with human fat, and this grew into a rumour about the Spaniards.",
+   "stories_and_traits": "Over time the pishtaco was imagined as a priest, friar, plantation owner, car driver or foreign white man. The fat was supposedly used to make church bells ring better or to oil machines."
+  },
+  "short": "A bogeyman of the Andes, often an outsider said to steal people's fat. The rumour reflects real exploitation."
+ },
+ {
+  "id": "supay",
+  "name": "Supay",
+  "category": "underworld spirit",
+  "culture": "Quechua",
+  "country_region": "andes",
+  "game_region": "caves",
+  "game_area": "mines",
+  "class": "shadow",
+  "description": "Spirit of the underworld, later equated with the Christian devil; miners honor a version called Tío.",
+  "stands_for": "The dangers and wealth of the mine.",
+  "interpretations": [
+   "Offerings to Tío show a blend of Indigenous and Catholic belief."
+  ],
+  "wiki": {
+   "summary": "In the Andes, Supay is a spirit of the underworld. In the mines of Bolivia the miners call him 'Tío', which means uncle.",
+   "origin_and_history": "For Quechua and Aymara people, Supay was at first neither only good nor only bad: he could help and he could harm. A dictionary from 1560 still lists good and bad supay spirits. Spanish missionaries then equated him with the Christian devil.",
+   "stories_and_traits": "Supay was seen as the lord of Uku Pacha, the world below the earth, and is linked with shadow, night and the dead. In the mines, for example in the Cerro Rico near Potosí, there are figures of the Tío with horns and big eyes. The miners bring him gifts and ask for protection, because he counts as the owner of everything that lies underground. It is said that he can protect but can also send misfortune."
+  },
+  "short": "Andean spirit of the underworld, later equated with the devil. Miners in Bolivia call him 'Tío' and ask him for protection."
+ },
+ {
+  "id": "ukuku",
+  "name": "Ukuku",
+  "category": "bear spirit",
+  "culture": "Quechua (Peru)",
+  "country_region": "andes",
+  "game_region": "ice",
+  "game_area": "snow",
+  "class": "wild",
+  "description": "Bear-like figures who act as go-betweens with mountain spirits at the Qoyllur Rit'i pilgrimage.",
+  "stands_for": "Mediation between people and the sacred mountain.",
+  "interpretations": [
+   "The festival is recognized as intangible heritage."
+  ]
+ },
+ {
+  "id": "caleuche",
+  "name": "Caleuche",
+  "category": "ghost ship",
+  "culture": "Chiloé (Chile)",
+  "country_region": "chile",
+  "game_region": "sea",
+  "game_area": "ships",
+  "class": "spirit",
+  "description": "Phantom ship crewed by the drowned that sails at night with music and lights.",
+  "stands_for": "The sea's hidden dangers and island identity.",
+  "interpretations": [
+   "Explained shipwrecks and disappearances; part of Chilote culture."
+  ]
+ },
+ {
+  "id": "pincoya",
+  "name": "Pincoya",
+  "category": "sea nymph",
+  "culture": "Chiloé",
+  "country_region": "chile",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "wild",
+  "description": "Sea maiden whose dance direction predicts fishing abundance or scarcity.",
+  "stands_for": "The fishing community's reliance on the sea.",
+  "interpretations": [
+   "Gives a human face to unpredictable catches."
+  ]
+ },
+ {
+  "id": "la-patasola",
+  "name": "La Patasola",
+  "category": "forest woman",
+  "culture": "Colombia",
+  "country_region": "colombia_venezuela",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "shadow",
+  "description": "One-legged woman who lures men into the forest and attacks them.",
+  "stands_for": "Infidelity and the perils of the wild.",
+  "interpretations": [
+   "A cautionary tale, often aimed at men who stray."
+  ]
+ },
+ {
+  "id": "sisiutl",
+  "name": "Sisiutl",
+  "category": "sea serpent",
+  "culture": "Kwakwaka'wakw and neighbors",
+  "country_region": "north_america_indigenous",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "beast",
+  "description": "Double-headed serpent with a human face in the middle, a figure of great power.",
+  "stands_for": "Dangerous power and protection.",
+  "interpretations": [
+   "Appears in art and ceremonial contexts as a symbol of strength; seeing it is dangerous in stories."
+  ]
+ },
+ {
+  "id": "nunnehi",
+  "name": "Nunnehi",
+  "category": "spirit people",
+  "culture": "Cherokee",
+  "country_region": "north_america_indigenous",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "wild",
+  "description": "Immortal spirit people who live in mountain townhouses and are said to help people in danger.",
+  "stands_for": "Protection by the land.",
+  "interpretations": [
+   "Stories connect mountains with guardianship and memory."
+  ],
+  "wiki": {
+   "summary": "The Nunnehi are an immortal spirit people in Cherokee tradition. Their name is often translated as 'the people who live forever'.",
+   "origin_and_history": "In Cherokee stories they have underground townhouses throughout the southern Appalachians. They are neither ghosts nor nature spirits nor gods, but a separate, human-like people.",
+   "stories_and_traits": "They warned the Cherokee of danger, took in lost travellers, especially in winter, and protected the people in times of need. Hunters sometimes heard their singing and drumming, but the sound seemed to move when they came closer."
+  },
+  "short": "An immortal spirit people of the Cherokee living on mountain peaks and said to help people in need."
+ },
+ {
+  "id": "rougarou",
+  "name": "Rougarou",
+  "category": "werewolf",
+  "culture": "French Louisiana",
+  "country_region": "north_america_indigenous",
+  "game_region": "moor",
+  "game_area": "marsh",
+  "class": "folk",
+  "description": "Cajun werewolf-like creature, said to be someone who failed to keep Lent for years.",
+  "stands_for": "Religious discipline.",
+  "interpretations": [
+   "From the French loup-garou, shaped by Catholic observance."
+  ],
+  "wiki": {
+   "summary": "The Rougarou is a shape-shifter from the tales of the Cajuns and Creoles in the US state of Louisiana. It is half human, half beast and is said to roam the swamps at night.",
+   "origin_and_history": "The name is a variation of the French »loup-garou«, werewolf. French-speaking settlers brought the legend to North America, where it changed. The Métis in Canada also tell of the Rougarou, and among the Ojibwe a hairy man of the woods is called »Rugaru«.",
+   "stories_and_traits": "Usually it has a human body and the head of a wolf or dog. Elders warned children that the Rougarou would catch those who disobey or come home too late. One version says it hunts Catholics who do not keep the rules of Lent. It is also said that it can only count to twelve – so people put thirteen small things by the door, and it gets stuck counting them."
+  },
+  "short": "A werewolf-like creature from Louisiana's swamps. Adults used it to warn children to behave."
+ },
+ {
+  "id": "carbuncle",
+  "name": "Carbuncle",
+  "category": "gem-bearing creature",
+  "culture": "South America (Spanish colonial accounts)",
+  "country_region": "south_america_additional",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "beast",
+  "description": "Small, elusive animal with a glowing gem on its forehead, described in colonial chronicles from the 16th and 17th centuries; descriptions vary from a small mammal to a cat-like creature.",
+  "stands_for": "Treasure that cannot be grasped.",
+  "interpretations": [
+   "Spanish chroniclers recorded it from local accounts, so the colonial and Indigenous layers are hard to separate.",
+   "The name echoes the European 'carbuncle' gem of legend, which was said to glow in the dark."
+  ]
+ },
+ {
+  "id": "cactus-cat",
+  "name": "Cactus Cat",
+  "category": "tall tale",
+  "culture": "American Southwest (fearsome critter lore)",
+  "country_region": "north_america_additional",
+  "game_region": "desert",
+  "game_area": "desert",
+  "class": "beast",
+  "description": "Thorny bobcat with spiked ears and branching tail said to slash cacti and drink the fermented sap.",
+  "stands_for": "Frontier humor.",
+  "interpretations": [
+   "A storytelling joke from the era of 'fearsome critters', comparable to the Jackalope and Hodag.",
+   "The tipsy-cat image plays on drinking culture in the Old West."
+  ]
+ },
+ {
+  "id": "douen",
+  "name": "Douen",
+  "category": "child spirit",
+  "culture": "Trinidad and Tobago",
+  "country_region": "caribbean",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "spirit",
+  "description": "Spirit of an unbaptized child with backward feet and a large hat who lures children.",
+  "stands_for": "Infant death and baptism.",
+  "interpretations": [
+   "Reflects anxieties about unbaptized children and about children wandering off."
+  ]
+ },
+ {
+  "id": "papa-bois",
+  "name": "Papa Bois",
+  "category": "forest guardian",
+  "culture": "Trinidad",
+  "country_region": "caribbean",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "wild",
+  "description": "Horned, goat-legged forest protector who punishes overhunting.",
+  "stands_for": "Conservation.",
+  "interpretations": [
+   "An ecological ethic expressed as folklore."
+  ]
+ },
+ {
+  "id": "lusca",
+  "name": "Lusca",
+  "category": "sea monster",
+  "culture": "Bahamas (Andros)",
+  "country_region": "caribbean",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "beast",
+  "description": "Giant octopus-like creature said to live in the blue holes.",
+  "stands_for": "The danger of deep blue holes.",
+  "interpretations": [
+   "Blue holes have strong currents, so the monster explains real danger."
+  ]
+ },
+ {
+  "id": "ciguapa",
+  "name": "Ciguapa",
+  "category": "forest woman",
+  "culture": "Dominican Republic",
+  "country_region": "caribbean",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "wild",
+  "description": "Woman with backward-turned feet and long hair who lives in the mountains and lures men.",
+  "stands_for": "The mountain wilderness and its allure.",
+  "interpretations": [
+   "The feet confuse trackers; part of Dominican folklore and identity."
+  ]
+ },
+ {
+  "id": "mothman",
+  "name": "Mothman",
+  "category": "cryptid",
+  "culture": "Point Pleasant, West Virginia",
+  "country_region": "modern_folklore",
+  "game_region": "sky",
+  "game_area": "heavens",
+  "class": "beast",
+  "description": "Winged, red-eyed figure reported in 1966–67, tied in legend to the Silver Bridge collapse.",
+  "stands_for": "Omens and disaster.",
+  "interpretations": [
+   "Sightings were reinterpreted after the 1967 collapse; owls and cranes have been suggested."
+  ]
+ },
+ {
+  "id": "flatwoods-monster",
+  "name": "Flatwoods Monster",
+  "category": "cryptid",
+  "culture": "West Virginia (1952)",
+  "country_region": "modern_folklore",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "beast",
+  "description": "Tall figure with a spade-shaped head reported after a bright light in the sky.",
+  "stands_for": "Cold War-era fear of the unknown.",
+  "interpretations": [
+   "Skeptics point to a meteor and a barn owl."
+  ],
+  "wiki": {
+   "summary": "The Flatwoods monster, also called the Braxton County monster or 'Braxie', is an alleged being reported in Flatwoods, West Virginia, on 12 September 1952.",
+   "origin_and_history": "Brothers Edward and Fred May, their friend Tommy Hyer and others went to investigate a glowing object that was said to have landed on a farm. On a hill they saw a red, pulsating light and a tall figure.",
+   "stories_and_traits": "The figure was said to be about three metres (ten feet) tall, with a round red face, a pointed hood-like shape and glowing eyes. Witnesses spoke of a hissing sound, a sharp smell and later nausea. Accounts differed in details."
+  },
+  "short": "Tall figure with a round face reported in West Virginia in 1952 after a light in the sky."
+ },
+ {
+  "id": "skunk-ape",
+  "name": "Skunk Ape",
+  "category": "cryptid",
+  "culture": "Florida",
+  "country_region": "modern_folklore",
+  "game_region": "moor",
+  "game_area": "marsh",
+  "class": "beast",
+  "description": "Foul-smelling ape-like creature reported in the Everglades.",
+  "stands_for": "Swamp wilderness.",
+  "interpretations": [
+   "Often compared to Bigfoot with a regional twist."
+  ],
+  "wiki": {
+   "summary": "The Skunk Ape is an ape-like creature said to live in Florida's swamps. It is named after its foul smell, like that of a skunk. There is no proof that it exists.",
+   "origin_and_history": "Reports come mainly from the Everglades and the Big Cypress preserve in Florida, a few also from Georgia and Alabama. As early as 1818 a newspaper wrote of a »man-sized monkey« raiding food stores. There were especially many reports in the 1970s.",
+   "stories_and_traits": "It is said to walk on two legs, stand 1.5 to 2.1 metres tall and have mottled reddish-brown hair. That would make it smaller than the Bigfoot of the north. In 1977 a law to protect it was even proposed in Florida, but it did not pass. In 2000 a sheriff's office received two anonymous photos said to show it."
+  },
+  "short": "A hairy, foul-smelling ape-like creature said to have been seen in Florida's swamps."
+ },
+ {
+  "id": "jackalope",
+  "name": "Jackalope",
+  "category": "hoax",
+  "culture": "Wyoming, USA",
+  "country_region": "modern_folklore",
+  "game_region": "desert",
+  "game_area": "desert",
+  "class": "beast",
+  "description": "Jackrabbit with antlers, popularized by taxidermy in the 1930s.",
+  "stands_for": "Frontier humor.",
+  "interpretations": [
+   "Real rabbits with Shope papilloma virus can grow horn-like tumors."
+  ]
+ },
+ {
+  "id": "wampus-cat",
+  "name": "Wampus Cat",
+  "category": "folk beast",
+  "culture": "Appalachia and the American South",
+  "country_region": "modern_folklore",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "beast",
+  "description": "Cat-like creature or cursed woman in cat skin.",
+  "stands_for": "Wild danger and curse tales.",
+  "interpretations": [
+   "Claims of a Cherokee origin are debated and may be partly modern."
+  ],
+  "wiki": {
+   "summary": "The wampus cat is a cat-like creature of American folklore, above all from Appalachia and the Southern states.",
+   "origin_and_history": "It is said that the story comes from the Cherokee and from Appalachian storytelling. The evidence for this is thin, and the origin is disputed. The word itself resembles the slang 'catawampus', used in the 19th century for a fierce imaginary animal. An early record from 1890 calls it a 'green-eyed spirit cat'.",
+   "stories_and_traits": "Usually it is a large dark cat with glowing green or yellow eyes and a loud, scream-like howl. Some reports give it six legs, others let it change shape or turn invisible. In one version it is a cursed woman in a cat's skin."
+  },
+  "short": "A cat-like creature of Appalachia with glowing eyes, sometimes an animal, sometimes a cursed woman."
+ },
+ {
+  "id": "amazon",
+  "name": "Amazons",
+  "category": "warrior women",
+  "culture": "Greek",
+  "country_region": "greece_rome",
+  "game_region": "desert",
+  "game_area": "temples",
+  "class": "folk",
+  "description": "Nation of warrior women; possibly inspired by armed women of the steppe nomads.",
+  "stands_for": "A world turned upside down, as Greek writers imagined their enemies.",
+  "interpretations": [
+   "Greek writers used them to show a society opposite to their own.",
+   "Some scholars link them to real women buried with weapons on the Eurasian steppe."
+  ]
+ },
+ {
+  "id": "ammil",
+  "name": "Ammil",
+  "category": "frost spirit",
+  "culture": "Dartmoor, England",
+  "country_region": "british_isles",
+  "game_region": "ice",
+  "game_area": "snow",
+  "class": "wild",
+  "description": "In Dartmoor usage an ammil is a glittering ice glaze, not a being. Treat the spirit version as homebrew.",
+  "stands_for": "The rare beauty of a world frozen over.",
+  "interpretations": [
+   "The word ammil is a Dartmoor term for a glittering coat of ice; the creature is a later idea."
+  ]
+ },
+ {
+  "id": "enenra",
+  "name": "Enenra",
+  "category": "smoke yokai",
+  "culture": "Japanese",
+  "country_region": "japan",
+  "game_region": "caves",
+  "game_area": "deep_caves",
+  "class": "wild",
+  "description": "Face or shape seen in drifting smoke.",
+  "stands_for": "Smoke taking shape, and the unease of a fire.",
+  "interpretations": [
+   "Drawn by Toriyama Sekien in the 1770s; the old picture is nearly all we know of it."
+  ],
+  "wiki": {
+   "summary": "Enenra is a Japanese yōkai made of smoke. Human-like faces are said to appear and vanish again in the drifting smoke of a fire.",
+   "origin_and_history": "The creature comes from the picture book Konjaku Hyakki Shūi by the artist Toriyama Sekien, published around 1781. As far as we know today, Sekien invented it himself. He is said to have been inspired by a passage in the old book Tsurezuregusa about the smoke of summer fires. The name means something like 'smoke like light fabric'.",
+   "stories_and_traits": "Enenra rises from fires, for example from the bonfires in which farmers burn what is left after the harvest. The smoke drifts in the wind as delicately as silk. It is said that only calm people with a pure heart can see Enenra."
+  },
+  "short": "A Japanese yōkai made of smoke. Faces are said to appear and vanish again in the drifting smoke of a fire."
+ },
+ {
+  "id": "gorgon",
+  "name": "Gorgons",
+  "category": "gorgon",
+  "culture": "Greek",
+  "country_region": "greece_rome",
+  "game_region": "caves",
+  "game_area": "deep_caves",
+  "class": "beast",
+  "description": "Three sisters, Stheno, Euryale and Medusa; the first two immortal.",
+  "stands_for": "A look that paralyses with fear.",
+  "interpretations": [
+   "The Gorgoneion face was used on shields and doors to ward off harm."
+  ],
+  "wiki": {
+   "summary": "The Gorgons are three monstrous sisters of Greek mythology: Stheno, Euryale and Medusa. Whoever looked at them turned to stone.",
+   "origin_and_history": "The poet Hesiod calls them daughters of the sea deities Phorcys and Ceto. Stheno and Euryale were immortal; only Medusa was mortal. Their name is linked to the Greek word gorgós, which describes a grim, frightening look. They were said to live at the farthest edge of the world known at the time.",
+   "stories_and_traits": "Early pictures show them with snakes for hair, wings, tusks and a tongue sticking out. The hero Perseus had help from Hermes and Athena, looked at Medusa only in the reflection of his shield, and cut off her head. He gave the head to Athena, who wore it on her breastplate. Gorgon faces like this, called a Gorgoneion, were put on temples, shields and coins as a sign of protection."
+  },
+  "short": "Three sisters of Greek myth: Stheno, Euryale and Medusa. Whoever looked at them turned to stone. Only Medusa was mortal."
+ },
+ {
+  "id": "hinn",
+  "name": "Hinn",
+  "category": "jinn",
+  "culture": "Arabic and Islamic",
+  "country_region": "persia_and_arab_world",
+  "game_region": "desert",
+  "game_area": "desert",
+  "class": "shadow",
+  "description": "A pre-human race or lower kind of jinn, sometimes linked to dogs.",
+  "stands_for": "The unseen parts of the world.",
+  "interpretations": [
+   "Medieval writers rank the hinn among the weaker kinds of jinn; little else is recorded."
+  ]
+ },
+ {
+  "id": "kalku",
+  "name": "Kalku",
+  "category": "sorcerer",
+  "culture": "Mapuche",
+  "country_region": "chile",
+  "game_region": "caves",
+  "game_area": "deep_caves",
+  "class": "folk",
+  "description": "Practitioner of harmful magic, counterpart to the healing machi.",
+  "stands_for": "Hidden harm among neighbours.",
+  "interpretations": [
+   "Illness and bad luck were sometimes blamed on kalku, which could lead to violence."
+  ],
+  "wiki": {
+   "summary": "In the tradition of the Mapuche of Chile and Argentina, a kalku is a sorcerer or sorceress who works with harmful powers.",
+   "origin_and_history": "The idea belongs to the culture of the Mapuche people. The word itself is said to come from Puquina, a language of the Central Andes. The opposite of the kalku is the machi, a healer who mostly does good.",
+   "stories_and_traits": "It is said that a kalku works with wekufe, harmful spirits. Its servants include the Anchimayen and the Chonchon; the Chonchon counts as the magical form of an especially powerful kalku. The role is usually inherited. But a machi can also become a kalku by ignoring the admapu, the rules of the Mapuche."
+  },
+  "short": "In Mapuche tradition, someone who works harmful magic. The counterpart of the healing machi."
+ },
+ {
+  "id": "mandrake",
+  "name": "Mandrake",
+  "category": "plant",
+  "culture": "Mediterranean and medieval European",
+  "country_region": "pan_european",
+  "game_region": "moor",
+  "game_area": "moorland",
+  "class": "wild",
+  "description": "Human-shaped root whose scream kills; a real toxic plant.",
+  "stands_for": "The strange power of a poisonous plant.",
+  "interpretations": [
+   "A real plant with a forked root; tales say it screams when pulled from the ground."
+  ],
+  "wiki": {
+   "summary": "The mandrake is a real, poisonous plant. Its thick root can look like a little person, which is why many legends have grown around it.",
+   "origin_and_history": "The plant grows in southern Europe, the Middle East and North Africa. The Greek physician Dioscorides already described giving patients a mandrake drink before an operation to make them sleep. In the Middle Ages it was one of Europe's most important plants for medicine and magic.",
+   "stories_and_traits": "People said the root screamed when pulled from the ground and that the scream was deadly. So you were supposed to tie a dog to the plant and let the dog pull. The dog is already mentioned by the ancient writer Josephus; the scream was added to the story only in the Middle Ages. The root was also made into amulets that were meant to bring luck."
+  },
+  "short": "A real poisonous plant with a human-shaped root. In legend it screams when pulled out of the ground."
+ },
+ {
+  "id": "merman",
+  "name": "Merman",
+  "category": "sea hybrid",
+  "culture": "Worldwide; Triton is a classical forerunner",
+  "country_region": "pan_european",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "beast",
+  "description": "Male merfolk, often rougher and less seen in tales.",
+  "stands_for": "The sea as a world with its own people.",
+  "interpretations": [
+   "Mermaid stories get more attention than those of mermen, but both appear around the world."
+  ]
+ },
+ {
+  "id": "moon-rabbit",
+  "name": "Moon Rabbit",
+  "category": "moon animal",
+  "culture": "Chinese, Japanese and Korean; Buddhist Jataka tale",
+  "country_region": "china",
+  "game_region": "sky",
+  "game_area": "heavens",
+  "class": "beast",
+  "description": "Pounds the elixir of life (in Japan and Korea, rice cake); honoured for self-sacrifice.",
+  "stands_for": "Sacrifice, and the patterns people see in the moon.",
+  "interpretations": [
+   "In Buddhist tales the hare gives itself to feed a hungry traveller and is placed on the moon.",
+   "Chinese and Korean stories show it pounding herbs or rice cakes."
+  ]
+ },
+ {
+  "id": "piuchen",
+  "name": "Piuchen (peuchen)",
+  "category": "vampiric serpent",
+  "culture": "Mapuche and Chilote",
+  "country_region": "chile",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "folk",
+  "description": "Flying serpent that paralyses and drains blood, especially of livestock.",
+  "stands_for": "Fear of the night and the unexplained illness.",
+  "interpretations": [
+   "Often described as a flying serpent that drinks blood."
+  ]
+ },
+ {
+  "id": "space-wolf",
+  "name": "Space Wolf",
+  "category": "warrior",
+  "culture": "Science fiction",
+  "country_region": "modern_folklore",
+  "game_region": "ice",
+  "game_area": "glacier",
+  "class": "folk",
+  "description": "Wolfish tech warrior.",
+  "stands_for": "The wild in a technological age.",
+  "interpretations": [
+   "A modern figure; the name is also a faction in Warhammer 40,000."
+  ]
+ },
+ {
+  "id": "sun-wukong",
+  "name": "Sun Wukong",
+  "category": "monkey king",
+  "culture": "Chinese, Journey to the West",
+  "country_region": "china",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "divine",
+  "description": "Monkey King with 72 transformations, from rebel to Buddha.",
+  "stands_for": "Rebellion and growing up.",
+  "interpretations": [
+   "In the novel he starts as a rebel against heaven and ends as a Buddha.",
+   "Based partly on older monkey tales from China and India."
+  ],
+  "wiki": {
+   "summary": "Sun Wukong, the Monkey King, is the hero of the 16th-century Chinese novel 'Journey to the West'. He is clever, cheeky and strong.",
+   "origin_and_history": "He is born on the Mountain of Flowers and Fruit from a magical stone that becomes an egg, from which a stone monkey hatches. From his Daoist master Puti Zushi he learns 72 transformations.",
+   "stories_and_traits": "His weapon is a staff he takes from the palace of the Dragon King Ao Guang and that can change size. Because he rebels against Heaven, the Buddha imprisons him under a mountain for 500 years. Later he accompanies a monk on a pilgrimage and in the end becomes a Buddha."
+  },
+  "short": "The Monkey King from 'Journey to the West': clever, cheeky, with 72 transformations."
+ },
+ {
+  "id": "sylph",
+  "name": "Sylph",
+  "category": "air spirit",
+  "culture": "Paracelsus (16th century)",
+  "country_region": "pan_european",
+  "game_region": "sky",
+  "game_area": "clouds",
+  "class": "wild",
+  "description": "Invisible beings of the air.",
+  "stands_for": "The element of air.",
+  "interpretations": [
+   "Paracelsus coined the name for his air elementals; folklore knew no such creature."
+  ]
+ },
+ {
+  "id": "cumacanga",
+  "name": "Cumacanga",
+  "category": "flying head",
+  "culture": "Brazilian",
+  "country_region": "brazil",
+  "game_region": "moor",
+  "game_area": "marsh",
+  "class": "spirit",
+  "description": "A woman's head that leaves her body on Friday nights and flies as a ball of fire.",
+  "stands_for": "Night fears and strange lights.",
+  "interpretations": [
+   "Told in Brazilian regional folklore; sources are few."
+  ],
+  "wiki": {
+   "summary": "The Cumacanga is a glowing head from Brazilian folklore that flies through the night air like a ball of fire.",
+   "origin_and_history": "It is told of in the state of Pará; in Maranhão the same being is called Curacanga. Where exactly the name comes from is uncertain. It does contain the word »akanga«, which means »head« in the Tupi language.",
+   "stories_and_traits": "The Cumacanga is always a woman. On Friday night her body stays at home while her head flies about alone as a ball of fire. One tradition says the seventh daughter of a family becomes a Cumacanga. This can be prevented if the eldest sister becomes godmother to the youngest."
+  },
+  "short": "A glowing head from Brazilian folk tales that flies through the air as a ball of fire on Friday nights."
+ }
+]

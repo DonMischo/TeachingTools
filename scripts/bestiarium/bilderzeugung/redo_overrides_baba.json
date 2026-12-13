@@ -1,0 +1,12 @@
+{"baba-yaga": {
+ "visual": "A stern old woman with a long hooked nose, wild grey hair under a patterned headscarf and a patched wool dress with a shawl, sitting in a large wooden mortar and steering it with a wooden pestle, a straw broom in her other hand.",
+ "scale": "medium",
+ "scale_cue": "A woman's size, flying in her mortar in front of a log hut on huge chicken legs whose door is as tall as two of her, seen from a low camera that shows the whole hut and its legs.",
+ "habitat": "A dark Russian birch and fir forest clearing at night with a log hut standing on giant chicken legs, a plain wooden fence with glowing paper lanterns, red-capped mushrooms and soft fog.",
+ "time": "night",
+ "light": "dim blue forest night with warm orange light from the hut's windows",
+ "pose": "flying low over the clearing in her mortar, sweeping the air behind her with the broom",
+ "group": false,
+ "extra": "Friendly-spooky storybook mood for children.",
+ "negative": "skulls, bones, skeleton, blood, gore, bare skin, cute, chibi"
+}}

@@ -1,0 +1,750 @@
+{
+    "ovinnik":  {
+                    "type":  "biped",
+                    "group":  false
+                },
+    "p-ca":  {
+                 "type":  "quadruped",
+                 "group":  false
+             },
+    "p-is":  {
+                 "type":  "serpent",
+                 "group":  false
+             },
+    "papa-bois":  {
+                      "type":  "biped",
+                      "group":  false
+                  },
+    "pari":  {
+                 "type":  "biped",
+                 "group":  false
+             },
+    "patupaiarehe":  {
+                         "type":  "biped",
+                         "group":  true
+                     },
+    "pazuzu":  {
+                   "type":  "other",
+                   "group":  false
+               },
+    "penanggalan-krasue-ahp":  {
+                                   "type":  "floating",
+                                   "group":  false
+                               },
+    "perchta":  {
+                    "type":  "biped",
+                    "group":  false
+                },
+    "peri":  {
+                 "type":  "biped",
+                 "group":  false
+             },
+    "phi-pob":  {
+                    "type":  "floating",
+                    "group":  false
+                },
+    "pichal-peri":  {
+                        "type":  "biped",
+                        "group":  false
+                    },
+    "pincoya":  {
+                    "type":  "biped",
+                    "group":  false
+                },
+    "pishacha":  {
+                     "type":  "biped",
+                     "group":  false
+                 },
+    "pishtaco":  {
+                     "type":  "biped",
+                     "group":  false
+                 },
+    "piuchen":  {
+                    "type":  "serpent",
+                    "group":  false
+                },
+    "pixiu":  {
+                  "type":  "quadruped",
+                  "group":  false
+              },
+    "pocong":  {
+                   "type":  "biped",
+                   "group":  false
+               },
+    "polevik":  {
+                    "type":  "biped",
+                    "group":  false
+                },
+    "poltergeist":  {
+                        "type":  "floating",
+                        "group":  false
+                    },
+    "poludnitsa":  {
+                       "type":  "biped",
+                       "group":  false
+                   },
+    "pombero":  {
+                    "type":  "biped",
+                    "group":  false
+                },
+    "ponaturi":  {
+                     "type":  "biped",
+                     "group":  true
+                 },
+    "pontianak-kuntilanak":  {
+                                 "type":  "biped",
+                                 "group":  false
+                             },
+    "preta":  {
+                  "type":  "biped",
+                  "group":  false
+              },
+    "pwca":  {
+                 "type":  "biped",
+                 "group":  false
+             },
+    "python":  {
+                   "type":  "serpent",
+                   "group":  false
+               },
+    "qalupalik":  {
+                      "type":  "biped",
+                      "group":  false
+                  },
+    "qareen":  {
+                   "type":  "floating",
+                   "group":  false
+               },
+    "qivittoq":  {
+                     "type":  "biped",
+                     "group":  false
+                 },
+    "quinametzin":  {
+                        "type":  "biped",
+                        "group":  true
+                    },
+    "quinkan":  {
+                    "type":  "biped",
+                    "group":  true
+                },
+    "r-bezahl":  {
+                     "type":  "biped",
+                     "group":  false
+                 },
+    "rabbit-bear":  {
+                        "type":  "quadruped",
+                        "group":  false
+                    },
+    "rakshasa":  {
+                     "type":  "biped",
+                     "group":  false
+                 },
+    "rasselbock":  {
+                       "type":  "quadruped",
+                       "group":  false
+                   },
+    "ratatoskr":  {
+                      "type":  "quadruped",
+                      "group":  false
+                  },
+    "raven":  {
+                  "type":  "winged",
+                  "group":  false
+              },
+    "redcap":  {
+                   "type":  "biped",
+                   "group":  false
+               },
+    "roggenmuhme-kornmutter":  {
+                                   "type":  "biped",
+                                   "group":  false
+                               },
+    "rokurokubi":  {
+                       "type":  "biped",
+                       "group":  false
+                   },
+    "rolang":  {
+                   "type":  "biped",
+                   "group":  false
+               },
+    "rolling-calf":  {
+                         "type":  "quadruped",
+                         "group":  false
+                     },
+    "rougarou":  {
+                     "type":  "biped",
+                     "group":  false
+                 },
+    "saci":  {
+                 "type":  "biped",
+                 "group":  false
+             },
+    "sadak":  {
+                  "type":  "biped",
+                  "group":  false
+              },
+    "salige-frauen":  {
+                          "type":  "biped",
+                          "group":  true
+                      },
+    "samjoko":  {
+                    "type":  "winged",
+                    "group":  false
+                },
+    "samodiva":  {
+                     "type":  "biped",
+                     "group":  true
+                 },
+    "sanni-yakuma":  {
+                         "type":  "biped",
+                         "group":  true
+                     },
+    "santa-compa-a":  {
+                          "type":  "biped",
+                          "group":  true
+                      },
+    "satori":  {
+                   "type":  "biped",
+                   "group":  false
+               },
+    "satyr":  {
+                  "type":  "biped",
+                  "group":  true
+              },
+    "schimmelreiter":  {
+                           "type":  "quadruped",
+                           "group":  false
+                       },
+    "schlangenk-nig":  {
+                           "type":  "serpent",
+                           "group":  false
+                       },
+    "schrat-waldschrat":  {
+                              "type":  "biped",
+                              "group":  false
+                          },
+    "scylla-and-charybdis":  {
+                                 "type":  "other",
+                                 "group":  false
+                             },
+    "semi-ghost":  {
+                       "type":  "biped",
+                       "group":  false
+                   },
+    "sh-s":  {
+                 "type":  "other",
+                 "group":  true
+             },
+    "shakchunni":  {
+                       "type":  "biped",
+                       "group":  false
+                   },
+    "sharabha":  {
+                     "type":  "multileg",
+                     "group":  false
+                 },
+    "shedim":  {
+                   "type":  "biped",
+                   "group":  true
+               },
+    "shishiga":  {
+                     "type":  "biped",
+                     "group":  false
+                 },
+    "shtriga":  {
+                    "type":  "biped",
+                    "group":  false
+                },
+    "shuigui":  {
+                    "type":  "biped",
+                    "group":  false
+                },
+    "shurale":  {
+                    "type":  "biped",
+                    "group":  false
+                },
+    "shuten-d-ji":  {
+                        "type":  "biped",
+                        "group":  false
+                    },
+    "sigbin":  {
+                   "type":  "quadruped",
+                   "group":  false
+               },
+    "simurgh":  {
+                    "type":  "winged",
+                    "group":  false
+                },
+    "siren":  {
+                  "type":  "winged",
+                  "group":  true
+              },
+    "sirin":  {
+                  "type":  "winged",
+                  "group":  false
+              },
+    "sisiutl":  {
+                    "type":  "serpent",
+                    "group":  false
+                },
+    "skarbnik":  {
+                     "type":  "biped",
+                     "group":  false
+                 },
+    "skogsr":  {
+                   "type":  "biped",
+                   "group":  false
+               },
+    "skoll-hati":  {
+                       "type":  "quadruped",
+                       "group":  true
+                   },
+    "skunk-ape":  {
+                      "type":  "biped",
+                      "group":  false
+                  },
+    "sleipnir":  {
+                     "type":  "multileg",
+                     "group":  false
+                 },
+    "slender-man":  {
+                        "type":  "biped",
+                        "group":  false
+                    },
+    "snow-lion":  {
+                      "type":  "quadruped",
+                      "group":  false
+                  },
+    "sobek":  {
+                  "type":  "biped",
+                  "group":  false
+              },
+    "solomonari":  {
+                       "type":  "biped",
+                       "group":  false
+                   },
+    "solovey-razboynik":  {
+                              "type":  "biped",
+                              "group":  false
+                          },
+    "soucouyant":  {
+                       "type":  "biped",
+                       "group":  false
+                   },
+    "space-wolf":  {
+                       "type":  "biped",
+                       "group":  true
+                   },
+    "spriggan":  {
+                     "type":  "biped",
+                     "group":  true
+                 },
+    "spring-heeled-jack":  {
+                               "type":  "biped",
+                               "group":  false
+                           },
+    "st-llo":  {
+                   "type":  "biped",
+                   "group":  false
+               },
+    "strigoi":  {
+                    "type":  "biped",
+                    "group":  false
+                },
+    "strzyga":  {
+                    "type":  "biped",
+                    "group":  false
+                },
+    "succubus":  {
+                     "type":  "biped",
+                     "group":  false
+                 },
+    "suchi":  {
+                  "type":  "biped",
+                  "group":  true
+              },
+    "sun-wukong":  {
+                       "type":  "biped",
+                       "group":  false
+                   },
+    "supay":  {
+                  "type":  "biped",
+                  "group":  false
+              },
+    "sylph":  {
+                  "type":  "biped",
+                  "group":  false
+              },
+    "t-ltos":  {
+                   "type":  "biped",
+                   "group":  false
+               },
+    "ta-ai":  {
+                  "type":  "biped",
+                  "group":  true
+              },
+    "taniwha":  {
+                    "type":  "serpent",
+                    "group":  false
+                },
+    "tanuki":  {
+                   "type":  "biped",
+                   "group":  false
+               },
+    "taotaomona":  {
+                       "type":  "biped",
+                       "group":  true
+                   },
+    "taotie":  {
+                   "type":  "other",
+                   "group":  false
+               },
+    "tarasque":  {
+                     "type":  "multileg",
+                     "group":  false
+                 },
+    "tartalo":  {
+                    "type":  "biped",
+                    "group":  false
+                },
+    "tatzelwurm":  {
+                       "type":  "quadruped",
+                       "group":  false
+                   },
+    "taweret":  {
+                    "type":  "biped",
+                    "group":  false
+                },
+    "tengu":  {
+                  "type":  "biped",
+                  "group":  false
+              },
+    "tepeg-z":  {
+                    "type":  "biped",
+                    "group":  false
+                },
+    "the-backrooms":  {
+                          "type":  "biped",
+                          "group":  false
+                      },
+    "the-vanishing-hitchhiker":  {
+                                     "type":  "biped",
+                                     "group":  false
+                                 },
+    "thoth":  {
+                  "type":  "biped",
+                  "group":  false
+              },
+    "thu-ng-lu-ng":  {
+                         "type":  "quadruped",
+                         "group":  false
+                     },
+    "tiamat":  {
+                   "type":  "serpent",
+                   "group":  false
+               },
+    "tiangou":  {
+                    "type":  "quadruped",
+                    "group":  false
+                },
+    "tikbalang":  {
+                      "type":  "biped",
+                      "group":  false
+                  },
+    "tiyanak":  {
+                    "type":  "biped",
+                    "group":  false
+                },
+    "tokoloshe":  {
+                      "type":  "biped",
+                      "group":  false
+                  },
+    "tomte":  {
+                  "type":  "biped",
+                  "group":  false
+              },
+    "toyol":  {
+                  "type":  "biped",
+                  "group":  false
+              },
+    "trasgu":  {
+                   "type":  "biped",
+                   "group":  false
+               },
+    "trauco":  {
+                   "type":  "biped",
+                   "group":  false
+               },
+    "tree-ent":  {
+                     "type":  "biped",
+                     "group":  false
+                 },
+    "trows":  {
+                  "type":  "biped",
+                  "group":  true
+              },
+    "tsen":  {
+                 "type":  "quadruped",
+                 "group":  false
+             },
+    "tsuchigumo":  {
+                       "type":  "multileg",
+                       "group":  false
+                   },
+    "tsukumogami":  {
+                        "type":  "other",
+                        "group":  true
+                    },
+    "tugarin-zmeyevich":  {
+                              "type":  "biped",
+                              "group":  false
+                          },
+    "tulpa-sprul-pa":  {
+                           "type":  "biped",
+                           "group":  false
+                       },
+    "tulpar":  {
+                   "type":  "winged",
+                   "group":  false
+               },
+    "tupapa-u":  {
+                     "type":  "floating",
+                     "group":  false
+                 },
+    "tupilak":  {
+                    "type":  "other",
+                    "group":  false
+                },
+    "tylwyth-teg":  {
+                        "type":  "biped",
+                        "group":  true
+                    },
+    "typhon-and-echidna":  {
+                               "type":  "other",
+                               "group":  true
+                           },
+    "ubume":  {
+                  "type":  "biped",
+                  "group":  false
+              },
+    "ukuku":  {
+                  "type":  "biped",
+                  "group":  true
+              },
+    "ulddat":  {
+                   "type":  "biped",
+                   "group":  true
+               },
+    "umib-zu":  {
+                    "type":  "floating",
+                    "group":  false
+                },
+    "umkhovu":  {
+                    "type":  "biped",
+                    "group":  false
+                },
+    "undine":  {
+                   "type":  "biped",
+                   "group":  false
+               },
+    "utopiec":  {
+                    "type":  "biped",
+                    "group":  false
+                },
+    "valkyrie":  {
+                     "type":  "biped",
+                     "group":  true
+                 },
+    "vampire":  {
+                    "type":  "biped",
+                    "group":  false
+                },
+    "veli":  {
+                 "type":  "biped",
+                 "group":  true
+             },
+    "vetala":  {
+                   "type":  "biped",
+                   "group":  false
+               },
+    "vila":  {
+                 "type":  "biped",
+                 "group":  true
+             },
+    "vishap":  {
+                   "type":  "serpent",
+                   "group":  false
+               },
+    "viy":  {
+                "type":  "biped",
+                "group":  false
+            },
+    "vodn-k":  {
+                   "type":  "biped",
+                   "group":  false
+               },
+    "vodyanoy-rusalka":  {
+                             "type":  "biped",
+                             "group":  true
+                         },
+    "vrykolakas":  {
+                       "type":  "biped",
+                       "group":  false
+                   },
+    "wampus-cat":  {
+                       "type":  "quadruped",
+                       "group":  false
+                   },
+    "wany-d":  {
+                   "type":  "other",
+                   "group":  false
+               },
+    "wassermann-n-ck":  {
+                            "type":  "biped",
+                            "group":  false
+                        },
+    "wechselbalg":  {
+                        "type":  "biped",
+                        "group":  false
+                    },
+    "wechuge":  {
+                    "type":  "biped",
+                    "group":  false
+                },
+    "wei-e-frau":  {
+                       "type":  "biped",
+                       "group":  false
+                   },
+    "wewe-gombel":  {
+                        "type":  "biped",
+                        "group":  false
+                    },
+    "wild-hunt":  {
+                      "type":  "quadruped",
+                      "group":  true
+                  },
+    "wildmandli":  {
+                       "type":  "biped",
+                       "group":  true
+                   },
+    "wisp":  {
+                 "type":  "floating",
+                 "group":  false
+             },
+    "witch":  {
+                  "type":  "biped",
+                  "group":  false
+              },
+    "witte-wieven":  {
+                         "type":  "biped",
+                         "group":  true
+                     },
+    "wraith":  {
+                   "type":  "biped",
+                   "group":  false
+               },
+    "wyvern":  {
+                   "type":  "winged",
+                   "group":  false
+               },
+    "xana":  {
+                 "type":  "biped",
+                 "group":  false
+             },
+    "xiangliu":  {
+                     "type":  "serpent",
+                     "group":  false
+                 },
+    "y-rei":  {
+                  "type":  "floating",
+                  "group":  false
+              },
+    "yaci-yater":  {
+                       "type":  "biped",
+                       "group":  false
+                   },
+    "yali-vyala":  {
+                       "type":  "other",
+                       "group":  false
+                   },
+    "yamata-no-orochi":  {
+                             "type":  "serpent",
+                             "group":  false
+                         },
+    "yamauba":  {
+                    "type":  "biped",
+                    "group":  false
+                },
+    "yer-su":  {
+                   "type":  "biped",
+                   "group":  false
+               },
+    "yeren":  {
+                  "type":  "biped",
+                  "group":  false
+              },
+    "yinglong":  {
+                     "type":  "winged",
+                     "group":  false
+                 },
+    "yowie":  {
+                  "type":  "biped",
+                  "group":  false
+              },
+    "yunwi-tsunsdi":  {
+                          "type":  "biped",
+                          "group":  true
+                      },
+    "zahhak":  {
+                   "type":  "biped",
+                   "group":  false
+               },
+    "zana":  {
+                 "type":  "biped",
+                 "group":  false
+             },
+    "zar":  {
+                "type":  "biped",
+                "group":  true
+            },
+    "zashiki-warashi":  {
+                            "type":  "biped",
+                            "group":  false
+                        },
+    "zazavavindrano":  {
+                           "type":  "biped",
+                           "group":  true
+                       },
+    "zduha-stuha":  {
+                        "type":  "biped",
+                        "group":  false
+                    },
+    "zhalmauyz-kempir":  {
+                             "type":  "biped",
+                             "group":  false
+                         },
+    "zhulong":  {
+                    "type":  "serpent",
+                    "group":  false
+                },
+    "zimwi":  {
+                  "type":  "biped",
+                  "group":  false
+              },
+    "ziz":  {
+                "type":  "winged",
+                "group":  false
+            },
+    "zmey-gorynych":  {
+                          "type":  "quadruped",
+                          "group":  false
+                      },
+    "zmora":  {
+                  "type":  "biped",
+                  "group":  false
+              },
+    "zombi":  {
+                  "type":  "biped",
+                  "group":  false
+              }
+}

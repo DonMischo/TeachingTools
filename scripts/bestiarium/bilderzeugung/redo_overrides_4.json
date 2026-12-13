@@ -1,0 +1,10 @@
+{
+ "mothman": {
+  "visual": "A tall slender dark grey-brown humanoid with large glowing red eyes, smooth featureless face, no horns, and a pair of huge MOTH wings: broad, soft, velvety, dusty grey-brown wings with a pale moth-like eyespot pattern and fuzzy edges, folded half open behind it. Slim sleek body, not muscular.",
+  "extra": "The whole scene is a deep black night with stars and thick river fog, lit only by cold blue moonlight and the red glow of its eyes. The wings are moth wings made of soft powdery scales with eyespots, definitely not bird feathers.",
+  "light": "deep black night sky full of stars, thick river fog, only cold blue moonlight and the red glow of its eyes",
+  "time": "midnight",
+  "negative": "daylight, sunset, dawn, blue sky, pink clouds, horns, visible face features, warm light, feathers, feathered wings, raven wings, bird wings, angel wings, muscular body, six-pack abs",
+  "group": false
+ }
+}

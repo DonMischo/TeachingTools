@@ -1,0 +1,848 @@
+{
+ "adaro": {
+  "side": "floating in a graceful swimming pose in strict side profile facing right, the body stretched out horizontally with the tail trailing behind, the spike on his head pointing forward",
+  "walk": "swims to the right with strong tail strokes, the body undulating, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the tail fin sways slowly and the chest rises gently while he looks around calmly",
+  "special": "rises up tall, spreads his arms wide and lifts his spike high, then returns to the starting pose"
+ },
+ "akhlut": {
+  "side": "floating in a graceful swimming pose in strict side profile facing right, the body stretched out horizontally with the tail trailing behind, the orca body level with the wolf head facing right",
+  "walk": "swims to the right with strong tail strokes, the body undulating, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the tail flukes sway slowly and the wolf head turns gently side to side",
+  "special": "arches up out of the water, tilts its wolf head back and howls, then returns to the starting pose"
+ },
+ "amabie": {
+  "side": "floating in a graceful swimming pose in strict side profile facing right, the body stretched out horizontally with the tail trailing behind, the long hair flowing back, the three fin-like legs visible",
+  "walk": "swims to the right with strong tail strokes, the body undulating, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long hair floats gently and the fins ripple softly while it blinks",
+  "special": "glows with a soft shimmering blue-green light that pulses brighter, hair spreading wide, then returns to the starting pose"
+ },
+ "bunyip": {
+  "side": "floating in a graceful swimming pose in strict side profile facing right, the body stretched out horizontally with the tail trailing behind, resting low with the flippers visible",
+  "walk": "swims to the right with strong tail strokes, the body undulating, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the shaggy fur sways, the small head turns slowly and the flippers paddle softly",
+  "special": "lifts its long neck high and lets out a deep booming call, then returns to the starting pose"
+ },
+ "champ": {
+  "side": "floating in a graceful swimming pose in strict side profile facing right, the body stretched out horizontally with the tail trailing behind, the long neck raised in a gentle arch, the humped back and flat tail trailing behind",
+  "walk": "swims to the right with strong tail strokes, the body undulating, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long neck sways slowly like a swan and the small head turns",
+  "special": "raises its long neck high and bows its head down in a slow greeting, then returns to the starting pose"
+ },
+ "glaukos": {
+  "side": "floating in a graceful swimming pose in strict side profile facing right, the body stretched out horizontally with the tail trailing behind, the fishing net over his shoulder",
+  "walk": "swims to the right with strong tail strokes, the body undulating, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the beard and hair drift slowly in the current and the tail fin sways gently",
+  "special": "raises one arm high and spins once with a swirl of sea currents around him in a joyful greeting, then returns to the starting pose"
+ },
+ "iara": {
+  "side": "floating in a graceful swimming pose in strict side profile facing right, the body stretched out horizontally with the tail trailing behind, the long hair flowing behind her",
+  "walk": "swims to the right with strong tail strokes, the body undulating, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long hair floats gently and the green tail fin sways while she tilts her head",
+  "special": "sweeps her arms in a wide graceful circle, her hair fanning out in a shimmering spiral, then returns to the starting pose"
+ },
+ "kraken": {
+  "side": "floating in a graceful swimming pose in strict side profile facing right, the body stretched out horizontally with the tail trailing behind, the island-like back raised, the long arms curling ahead",
+  "walk": "swims to the right with strong tail strokes, the body undulating, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long curling arms sway slowly and the huge round eyes blink calmly",
+  "special": "rises up higher with all its long arms lifted high and spread wide, then returns to the starting pose"
+ },
+ "m-lusine": {
+  "side": "floating in a graceful swimming pose in strict side profile facing right, the body stretched out horizontally with the tail trailing behind, the long scaly tail stretched out behind her",
+  "walk": "swims to the right with strong tail strokes, the body undulating, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the golden hair drifts softly and the long scaly tail sways gently",
+  "special": "arches back gracefully, spreads her arms wide and the tail curls up in a graceful curve, then returns to the starting pose"
+ },
+ "makara": {
+  "side": "floating in a graceful swimming pose in strict side profile facing right, the body stretched out horizontally with the tail trailing behind, the trunk curled up, the finned tail trailing behind",
+  "walk": "swims to the right with strong tail strokes, the body undulating, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the curled trunk sways slowly, the ears flap gently and the finned tail drifts",
+  "special": "raises its trunk high and trumpets with its head tilted back, then returns to the starting pose"
+ },
+ "mama-dlo-maman-de-l-eau": {
+  "side": "floating in a graceful swimming pose in strict side profile facing right, the body stretched out horizontally with the tail trailing behind, the green snake tail stretched out behind her, the golden comb in her hand",
+  "walk": "swims to the right with strong tail strokes, the body undulating, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long hair and leaf crown sway gently and the snake tail undulates softly",
+  "special": "raises the golden comb high, the leaves of her crown shimmer and her tail rises in a graceful curve, then returns to the starting pose"
+ },
+ "marakihau": {
+  "side": "floating in a graceful swimming pose in strict side profile facing right, the body stretched out horizontally with the tail trailing behind, the long serpent-like body stretched out horizontally with the hollow tongue extended forward",
+  "walk": "swims to the right with strong tail strokes, the body undulating, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long body undulates gently and the hollow tongue sways softly",
+  "special": "lifts its carved head high, arcs its body in a big spiral swirl and the tongue arcs up, then returns to the starting pose"
+ },
+ "marmennill": {
+  "side": "floating in a graceful swimming pose in strict side profile facing right, the body stretched out horizontally with the tail trailing behind, the white beard flowing back",
+  "walk": "swims to the right with strong tail strokes, the body undulating, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the beard and seaweed hair float gently and the tail fin flicks softly while he blinks his bright eyes",
+  "special": "strokes his white beard wisely and nods with a happy sparkle, then returns to the starting pose"
+ },
+ "mermaid": {
+  "side": "floating in a graceful swimming pose in strict side profile facing right, the body stretched out horizontally with the tail trailing behind, the long hair flowing behind, the shell comb in her hand",
+  "walk": "swims to the right with strong tail strokes, the body undulating, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long hair floats gently and the shimmering tail sways while she combs her hair with the shell",
+  "special": "sweeps her tail up in a big arc and flips it in a graceful twirl, hair spiralling around her, then returns to the starting pose"
+ },
+ "merman": {
+  "side": "floating in a graceful swimming pose in strict side profile facing right, the body stretched out horizontally with the tail trailing behind, the conch shell held to his mouth",
+  "walk": "swims to the right with strong tail strokes, the body undulating, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the beard floats gently and the tail fin sways slowly while he holds the conch",
+  "special": "lifts the conch high and blows a mighty note with his chest puffed out, then returns to the starting pose"
+ },
+ "nhang": {
+  "side": "floating in a graceful swimming pose in strict side profile facing right, the body stretched out horizontally with the tail trailing behind, the whiskered round face forward, flippers visible",
+  "walk": "swims to the right with strong tail strokes, the body undulating, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the whiskers twitch, the head turns gently and the body sways softly",
+  "special": "rears up, claps its flippers together and barks happily, then returns to the starting pose"
+ },
+ "ningyo": {
+  "side": "floating in a graceful swimming pose in strict side profile facing right, the body stretched out horizontally with the tail trailing behind, the long black hair flowing back",
+  "walk": "swims to the right with strong tail strokes, the body undulating, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long hair floats softly and the delicate tail fins ripple while it blinks",
+  "special": "spreads its silver-blue tail fins wide, glows with a soft shimmer and sweeps its hair in a circle, then returns to the starting pose"
+ },
+ "njuzu": {
+  "side": "floating in a graceful swimming pose in strict side profile facing right, the body stretched out horizontally with the tail trailing behind, the long hair flowing behind her, the shell necklace on her chest",
+  "walk": "swims to the right with strong tail strokes, the body undulating, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long hair floats and the shimmering tail sways gently while she smiles calmly",
+  "special": "lifts both arms in a slow graceful wave, her tail curling up with a ripple of shimmering light, then returns to the starting pose"
+ },
+ "olharapo": {
+  "side": "floating in a graceful swimming pose in strict side profile facing right, the body stretched out horizontally with the tail trailing behind, the soft tentacle-like arms floating ahead",
+  "walk": "swims to the right with strong tail strokes, the body undulating, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the tentacle-like arms sway gently and the round eyes blink while the wide mouth smiles",
+  "special": "opens its wide mouth in a big friendly grin and waves all its soft tentacle arms high, then returns to the starting pose"
+ },
+ "abaasy": {
+  "side": "standing in strict side profile facing right on its single leg, with its one arm hanging relaxed and mist swirling around its hooded robe",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the mist trailing behind and the one arm swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, mist swirls around the robe, the hem sways and the one large glowing eye blinks slowly",
+  "special": "the single large eye glows brighter, the mist swells outward and the robe billows, then returns to the starting pose"
+ },
+ "abiku-ogbanje": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the little bells on wrists and ankles hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the tiny bells jingling, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the white wrap sways softly, the pale glow pulses gently and the child blinks its calm eyes",
+  "special": "spins slowly once with arms outstretched, the bells ringing and the pale glow brightening, then returns to the starting pose"
+ },
+ "abnauayu-almasty": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the long arms hanging loosely",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the shaggy fur swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the shaggy fur sways, the chest rises with deep breaths and the head turns shyly",
+  "special": "rises to full height, pounds its chest with both fists and roars, then returns to the starting pose"
+ },
+ "aitu": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the long hair and leaf garland resting softly",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the long hair drifting, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the translucent body glows softly, the tapa wrap sways and the long hair drifts",
+  "special": "glows brighter and lifts both arms, leaves from the garland swirling around it, then returns to the starting pose"
+ },
+ "akaname": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the very long pink tongue hanging down in front",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the long tongue flapping, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long tongue sways and curls, the head bobs and the messy hair sways",
+  "special": "sticks out the very long tongue and swings it in a big loop, then returns to the starting pose"
+ },
+ "albasty": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the long tangled hair falling over the patterned felt cloak",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the long cloak swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long hair and felt cloak sway softly and the yellow eyes blink slowly",
+  "special": "spreads the cloak wide like a curtain with a slow dramatic sweep, the yellow eyes glowing brighter, then returns to the starting pose"
+ },
+ "ali": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the basket resting on her shoulder",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the basket bouncing on her shoulder, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the headscarf and patched dress sway, the fiery eyes flicker and the head tilts",
+  "special": "stamps once, the fiery orange eyes flare brighter and she shakes her thin finger, then returns to the starting pose"
+ },
+ "alk": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the thin arms hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the ragged dress flapping, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the ragged dress sways, the headscarf flutters and the fiery eyes flicker",
+  "special": "draws up to full height, spreads the thin arms wide and the fiery eyes flare, then returns to the starting pose"
+ },
+ "almas": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the strong long arms hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the thick fur swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the thick fur sways, the chest rises and the head turns shyly side to side",
+  "special": "stands tall, beats its chest with both big hands and lets out a deep call, then returns to the starting pose"
+ },
+ "alux": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the small clay jar held in one hand",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the feather headband bobbing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the feather headband sways, the tiny figure shifts its weight and blinks brightly",
+  "special": "lifts the little clay jar high above its head and gives a cheerful hop, then returns to the starting pose"
+ },
+ "amazon": {
+  "side": "all standing upright in strict side profile facing right on two legs, shields and weapons held calmly at their sides",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, braids swinging and moving in step together, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the braids sway, the chitons flutter and they breathe calmly with heads turning",
+  "special": "all raise their pelta shields and weapons high together in a proud salute, then returns to the starting pose"
+ },
+ "ammil": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the glittering gown hanging softly",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, ice crystals glittering behind her, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the icy gown glitters, the diadem of icicles sparkles and the hair sways softly",
+  "special": "spreads her arms wide, glittering with a burst of sparkling ice crystals, then returns to the starting pose"
+ },
+ "ankou": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the long scythe held upright at his side",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the black cloak flowing behind, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the black cloak sways, the wide hat tilts slowly and the head turns",
+  "special": "raises the long scythe high over his head and the cloak sweeps wide, then returns to the starting pose"
+ },
+ "aos-s": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the long hair falling down the back",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the long cloaks flowing behind, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long hair and the green-and-gold cloaks sway softly and the head turns gracefully",
+  "special": "lifts both arms in a graceful gesture, cloaks swirling and the circlet shining, then returns to the starting pose"
+ },
+ "aquane": {
+  "side": "all standing in strict side profile facing right with the webbed or hoofed feet peeking out under the linen dresses, arms relaxed",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, flowers in their braids bobbing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the braids with flowers sway, the dresses flutter and they turn their heads gently",
+  "special": "lift their dresses slightly and perform a quick graceful twirl, then returns to the starting pose"
+ },
+ "asanbosam-sasabonsam": {
+  "side": "standing upright in strict side profile facing right on two legs ending in iron hooks, arms relaxed, the bat-like wings folded on its back",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the folded wings shifting on its back, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the folded wings twitch, the red hair sways and the head turns slowly",
+  "special": "spreads the bat-like wings wide and stretches tall, then returns to the starting pose"
+ },
+ "aufhocker": {
+  "side": "a small goblin-like spirit sitting cheerfully on the shoulders of a traveller who stands upright in strict side profile facing right on two legs",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the little spirit bouncing on his shoulders, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the spirit swings its long arms, the traveller shifts slightly and both breathe gently",
+  "special": "the little spirit throws both long arms up and bounces happily on the shoulders, then returns to the starting pose"
+ },
+ "baba-yaga": {
+  "side": "sitting in the wooden mortar in strict side profile facing right, holding the pestle, the mortar hovering just above the ground",
+  "walk": "glides to the right in place in the mortar, rocking up and down while the pestle sweeps back and forth, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the grey hair and headscarf sway, the pestle shifts and the head turns",
+  "special": "sweeps the pestle in a big circle and the mortar tilts and spins once, then returns to the starting pose"
+ },
+ "baigujing": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the long black hair and bone-patterned sash hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the sash and sleeves flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the pale robe and sash sway softly, the long hair drifts and she blinks calmly",
+  "special": "sweeps the wide sleeves out in a slow graceful circle, the bone-like motifs glowing softly, then returns to the starting pose"
+ },
+ "banjhakri": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, holding the golden frame drum at his side",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the feather headdress bobbing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the feather headdress sways, the big ears twitch and the head tilts",
+  "special": "beats the golden drum with a lively dancing stomp, then returns to the starting pose"
+ },
+ "bannik": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the birch-leaf bundle held at his side",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the towel swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long grey beard sways, the leaves rustle and he blinks kindly",
+  "special": "shakes the birch-leaf bundle and puffs out a cloud of warm steam, then returns to the starting pose"
+ },
+ "baobhan-sith": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the green gown hiding the deer-like hooves",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the gown flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long dark hair and green gown sway and she smiles softly",
+  "special": "twirls once so the gown flares out wide, then returns to the starting pose"
+ },
+ "basajaun": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, holding the stick at his side",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the long fur swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long fur sways, the beard moves and the chest rises",
+  "special": "raises the stick high, lets out a long deep forest call and stomps, then returns to the starting pose"
+ },
+ "bean-nighe": {
+  "side": "standing upright in strict side profile facing right on two webbed red feet, bent slightly over the cloth held in her hands",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the cloth swinging in her hands, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, she gently wrings and washes the cloth, the dark hair sways and she sways slightly",
+  "special": "holds up the cloth, shakes it out slowly and bows her head sorrowfully, then returns to the starting pose"
+ },
+ "beer-spirit": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, holding the foaming mug at his front",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the mug sloshing and the feathered hat bobbing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the feathered hat bobs, the belly jiggles with a laugh and the donkey ears twitch",
+  "special": "raises the foaming mug high with a big laugh and a small hoof stomp, then returns to the starting pose"
+ },
+ "belial": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, hands relaxed at the sides",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the long silk robe flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the silk robe sways, the collar rustles and the head tilts elegantly",
+  "special": "lifts one hand in an elegant orator gesture, the robe flaring softly, then returns to the starting pose"
+ },
+ "bereginia": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the braid hanging over her shoulder",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the braid swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the floral wreath sways, the glow pulses and the embroidered dress moves softly",
+  "special": "opens her arms wide, the soft river-mist glow brightening around her, then returns to the starting pose"
+ },
+ "berggeist": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the small lamp held in one hand and the pickaxe in the other",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the lamp swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the grey beard sways, the lamp swings gently and he nods",
+  "special": "raises the small lamp high, which glows brighter, and nods wisely, then returns to the starting pose"
+ },
+ "bes": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, holding the small tambourine in one hand",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the lion-skin cape swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the feather crown sways, the lion cape swings and he grins widely",
+  "special": "shakes the tambourine overhead with a big dancing stomp and a wide grin, then returns to the starting pose"
+ },
+ "bhuta": {
+  "side": "standing upright in strict side profile facing right on two legs in a dancer pose, arms relaxed, the coconut-leaf skirt hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the leaf skirt swishing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the tall headdress sways, the leaf skirt rustles and the dancer shifts his weight",
+  "special": "spins in a lively ceremonial dance with arms raised, the skirt flaring wide, then returns to the starting pose"
+ },
+ "bieggolmm-i": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, holding the two shovels at his sides",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, cloud wisps trailing behind, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the cloud wisps swirl, the beard sways and he stirs the air gently with a shovel",
+  "special": "swings both shovels in big circles and a swirl of wind and cloud whirls around him, then returns to the starting pose"
+ },
+ "bilu": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the big arms hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the longyi swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the chest rises, the small tusks show with a slow yawn and the head turns",
+  "special": "stomps heavily, puffs out his chest and lets out a deep booming roar, then returns to the starting pose"
+ },
+ "bilwis-bilwiz": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the small sickle blade strapped to the big toe",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the straw hair tufts bouncing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the straw-coloured hair tufts bob, the eyes dart and he fidgets",
+  "special": "does a quick hop and a spin on one foot, then returns to the starting pose"
+ },
+ "black-annis": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the long grey fingernails hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the shawl flapping behind, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the wild grey hair and shawl sway and the eyes blink slowly",
+  "special": "raises both hands high with the long fingers spread and the shawl flaring, then returns to the starting pose"
+ },
+ "bloody-mary": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, hands folded in front",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the veil flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the veil and dark dress sway softly, the candle glow flickers and she blinks slowly",
+  "special": "the candle glow brightens and she slowly raises one hand toward the front, the veil fluttering, then returns to the starting pose"
+ },
+ "boggart-hob": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, holding the bedsheet corner in his long fingers",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the bedsheet corner trailing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the shaggy fur sways, the big ears twitch and he tugs at the sheet corner",
+  "special": "whips the bedsheet up in the air with a cheeky hop, then returns to the starting pose"
+ },
+ "bolotnik": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the webbed hands hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the muddy hair swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the green beard drips, the big round eyes blink and the webbed hands flex",
+  "special": "opens his arms wide, puffs out his cheeks and croaks loudly like a frog, then returns to the starting pose"
+ },
+ "boruta": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, hands clasped behind the sash",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the coat swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the kontusz and sash sway, the moustache twitches and the little horns tilt",
+  "special": "twirls the moustache with a clever smile and bows with a flourish, then returns to the starting pose"
+ },
+ "boto": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, hat low on the forehead",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the white suit flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the white suit sways, the hat tilts and the soft pink glow pulses",
+  "special": "sweeps the hat off briefly with a charming bow and the pink glow brightens, then returns to the starting pose"
+ },
+ "brahmadaitya": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, holding the palm-leaf manuscript in his hands",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the dhoti flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the white beard and dhoti sway and the faint glow pulses gently",
+  "special": "raises the palm-leaf manuscript high and the faint glow brightens, then returns to the starting pose"
+ },
+ "brahmarakshasa": {
+  "side": "hanging upside down in strict side profile facing right, arms hanging toward the ground, the topknot hanging down",
+  "walk": "drifts to the right in place hanging upside down, swinging gently with the dhoti flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, sways gently side to side like a pendulum, the dhoti swaying and the large eyes glowing",
+  "special": "swings in a wide arc with both arms spread and the large eyes glowing brighter, then returns to the starting pose"
+ },
+ "bucca": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, holding the driftwood staff in one hand",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the seaweed cloak flapping, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the seaweed beard and cloak drip and sway and the eyes blink slowly",
+  "special": "raises the driftwood staff high and the sea foam of his cloak swirls and splashes up, then returns to the starting pose"
+ },
+ "buggane": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the big gentle hands hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the black mane swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the black mane sways, the chest rises and the fiery eyes blink",
+  "special": "rises up tall, beats its broad chest and roars, then returns to the starting pose"
+ },
+ "butzemann": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the thin twig-like arms hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the straw coat flapping, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the straw coat rustles, the crooked hat tilts and the twig arms sway",
+  "special": "spreads the twig-like arms wide, the straw flying up, then returns to the starting pose"
+ },
+ "c-ng-thi": {
+  "side": "standing stiff and upright in strict side profile facing right on two legs, both arms held straight forward",
+  "walk": "hops to the right in place with both feet together and arms held straight forward, the robe swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the talisman flutters, the robe sways and the body bobs very slightly",
+  "special": "hops stiffly up on both feet in place, arms still straight, the talisman flapping, then returns to the starting pose"
+ },
+ "cailleach": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, holding the gnarled staff",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the plaid shawl flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the white hair and frosted shawl sway and ice crystals sparkle in her hair",
+  "special": "raises the gnarled staff high and a flurry of frost sparkles swirls around her, then returns to the starting pose"
+ },
+ "changeling": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the patched blanket wrapped around the small body",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the blanket trailing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the wispy hair sways, the large eyes stare and blink and the blanket shifts",
+  "special": "widens its large clever eyes and raises one thin arm in a regal gesture, then returns to the starting pose"
+ },
+ "cheonyeo-gwishin": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the long black hair hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the hanbok and hair flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long hair and white hanbok sway softly and mist drifts at her feet",
+  "special": "slowly raises both arms, the hair and hanbok floating, the mist swelling, then returns to the starting pose"
+ },
+ "chickcharney": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the long grasping tail hanging behind",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the long tail swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the feathers ruffle, the head turns right around slowly and the red eyes glow",
+  "special": "the head spins fully around and the red eyes glow brightly, feathers puffed up, then returns to the starting pose"
+ },
+ "chort": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, hands relaxed",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the tail swishing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the short tail flicks, the snout twitches and the sly grin shifts",
+  "special": "does a quick mischievous hop and flicks its tail with a sly grin, then returns to the starting pose"
+ },
+ "christmas-elf": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, holding the wooden toy in his hands",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the hat bobble bouncing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the hat bobble sways, the curly-toed shoes tap and he smiles",
+  "special": "holds the wooden toy up high and jumps with a cheerful click of his heels, then returns to the starting pose"
+ },
+ "chuchuna": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, holding the bow at his side",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the animal skins swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long tangled hair and skins sway, snow falls from his shoulders and he breathes slowly",
+  "special": "raises the bow high overhead and lets out a mighty call, snow shaking from his shoulders, then returns to the starting pose"
+ },
+ "chuhaister": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the beard and fur hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the soft fur swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the soft fur sways, the long beard moves and he smiles gently",
+  "special": "stretches both arms high, beats his chest and lets out a happy forest call, then returns to the starting pose"
+ },
+ "churel": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the silver bangles on her wrists",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the sari flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long loose hair and red sari sway and the bangles jingle",
+  "special": "lets her hair swirl out and the sari flares as she turns her head slowly, then returns to the starting pose"
+ },
+ "ciguapa": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the long glossy hair covering her like a cloak",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the long hair streaming, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long hair sways like a cloak and she blinks brightly",
+  "special": "whips her hair out in a wide swirl and spins once, then returns to the starting pose"
+ },
+ "colapesce": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the rolled-up trousers and white shirt",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the shirt fluttering, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the dark curly hair and shirt sway and he breathes calmly",
+  "special": "takes a deep breath and strikes a brave pose with arms raised overhead like a diver, then returns to the starting pose"
+ },
+ "cuca": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the pointed hat atop the green alligator head",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the patched dress swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long dress and shawl sway, the alligator head tilts and the sleepy eyes blink",
+  "special": "opens her wide alligator mouth in a big yawn and stretches her arms wide, then returns to the starting pose"
+ },
+ "curupira": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the leaf belt around the waist",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the flame-like hair flickering, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the red-orange flame-like hair flickers, the feet shift and he blinks brightly",
+  "special": "stomps both feet, the flame-like hair blazes taller and he lets out a loud whistle, then returns to the starting pose"
+ },
+ "d-d": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, hands relaxed",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, smoke trailing behind, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the swirling smoke curls around the robes and the golden eyes glow softly",
+  "special": "the golden eyes glow brighter and the smoke swirls outward in a big ring, then returns to the starting pose"
+ },
+ "daayan-dakini": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the flowing fire-coloured scarf hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the scarf flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long braid and the fire-coloured scarf sway softly",
+  "special": "performs a graceful dance turn with the fire-coloured scarf swirling around her, then returns to the starting pose"
+ },
+ "death": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the scythe held upright at his side",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the black robe flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the black robe sways softly and the pale bony head tilts slowly",
+  "special": "raises the scythe slowly overhead and the robe billows, then returns to the starting pose"
+ },
+ "demon": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the dark wings folded behind his back",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the tattered robes flapping, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the ember-orange eyes glow softly, the tattered robes sway and the folded wings twitch",
+  "special": "spreads the dark wings wide, the ember eyes flaring brighter, then returns to the starting pose"
+ },
+ "devi": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, all the heads facing right, the big club resting at his side",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the bearskin swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the heads look around slowly, the bearskin sways and the broad chest rises",
+  "special": "raises the big club high overhead and stomps the ground, all heads roaring, then returns to the starting pose"
+ },
+ "devil": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the tail hanging behind",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the tail swishing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long tail swishes, the cloak sways and the pointed beard twitches",
+  "special": "sweeps the cloak wide with a theatrical bow and a sly grin, then returns to the starting pose"
+ },
+ "dhegdheer": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the one very long ear drooping",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the long dress swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the one long ear sways, the headscarf and dirac dress sway and the long fingers flex",
+  "special": "lifts one long thin hand and slowly raises the drooping ear, then returns to the starting pose"
+ },
+ "diaosigui": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the long red ribbon trailing from her shoulders",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the red ribbon trailing behind, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long black hair and red ribbon float softly and the white robe sways",
+  "special": "lets the long red ribbon swirl up around her as she raises both arms slowly, then returns to the starting pose"
+ },
+ "diw": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the metal belt around the tunic",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the thick mane swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the thick mane sways, the tusks show and the chest rises",
+  "special": "pounds its chest with both fists and roars, then returns to the starting pose"
+ },
+ "dodo": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the long thin arms hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the long cloth trailing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the dark cloth sways, the two glowing eyes blink and the long arms sway",
+  "special": "the two glowing eyes brighten and the long arms spread wide as the cloth billows, then returns to the starting pose"
+ },
+ "dokkaebi": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the big wooden club resting on his shoulder",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the club bouncing on his shoulder, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the bushy eyebrows wiggle, he grins and the hanbok jacket sways",
+  "special": "swings the big wooden club overhead and laughs with a big stomp, then returns to the starting pose"
+ },
+ "domovoi": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, hands at his sides",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the tousled beard swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the tousled hair and beard sway, the bright eyes blink and the linen shirt moves",
+  "special": "smooths his beard, nods and waves with a happy smile, then returns to the starting pose"
+ },
+ "doppelganger": {
+  "side": "two identical figures standing side by side upright in strict side profile facing right on two legs, mirror twins with arms relaxed, in the same pose",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the coat tails flowing, both moving in perfect sync, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, both breathe calmly in perfect sync, the coat tails sway and they blink together",
+  "special": "both tip their top hats in perfect sync, then returns to the starting pose"
+ },
+ "douen": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the large floppy straw hat covering the face",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the hat bobbing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the big straw hat tilts, the clothes sway and the small mouth moves softly",
+  "special": "tilts the big straw hat up briefly and spins once on the backward feet, then returns to the starting pose"
+ },
+ "dragon-human-form": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, hands folded in the sleeves",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the wide robes flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long whiskers, crown and royal robes sway and he blinks calmly",
+  "special": "raises both arms and the wave-patterned robes swell out like a rolling wave, then returns to the starting pose"
+ },
+ "dragonborn": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the clan sash across the tunic",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the sash swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the scaly chest rises, the head turns slowly and the sash sways",
+  "special": "throws back its head, puffs out its chest and roars proudly, then returns to the starting pose"
+ },
+ "drangue": {
+  "side": "standing upright in strict side profile facing right on two legs, holding the stone in one hand, the two large feathered wings on his back folded",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the feathered wings fluttering on his back, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the feathers ruffle, the vest sways and he breathes calmly",
+  "special": "spreads the two large feathered wings wide with the stone raised high, then returns to the starting pose"
+ },
+ "dvergar": {
+  "side": "all standing upright in strict side profile facing right on two legs, hammers and tongs held at their sides",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the braided beards swinging and the hammers bouncing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the braided beards sway, they shift and sooty faces glance around",
+  "special": "all raise their hammers high together and bring them down with a heavy stomp, then returns to the starting pose"
+ },
+ "dvorovoi": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the hair and patched coat hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the patched coat swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the bushy beard and hair sway, the straw wiggles and the eyes glow softly",
+  "special": "shakes himself so straw flies off him and the eyes glow brighter, then returns to the starting pose"
+ },
+ "el-moh-n": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the tobacco leaf held in one hand",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the colourful clothes swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long wild hair and beard sway and he sings with a swaying body",
+  "special": "sings loudly with his arms spread wide, the tobacco leaf raised, then returns to the starting pose"
+ },
+ "el-silb-n": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the large burlap sack of bones on his back",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the sack swaying on his back, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the wide hat tilts, the sack sways slightly and he breathes slowly",
+  "special": "tilts his head back and lets out a long haunting whistle, then returns to the starting pose"
+ },
+ "eloko": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the small bell in one hand",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the leaves rustling and the bell ringing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the grassy beard sways, the leaves rustle and the bell jingles",
+  "special": "rings the small bell high overhead with a happy shake of the leaves, then returns to the starting pose"
+ },
+ "erlking": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the misty cloak hanging behind",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the misty cloak flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the silver beard, oak-leaf crown and misty cloak sway softly",
+  "special": "spreads the misty cloak wide, mist swirling out around him, then returns to the starting pose"
+ },
+ "fanggen": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the long strong arms hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the thick hair swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the thick hair and bark jacket sway, the chest rises and she blinks calmly",
+  "special": "stretches her strong arms wide, stomps once and lets out a deep call, then returns to the starting pose"
+ },
+ "fenodyree": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the big hands hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the shaggy fur swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the shaggy brown fur sways, the chest rises and the bright eyes blink",
+  "special": "flexes both arms, stomps and gives a deep proud grunt, then returns to the starting pose"
+ },
+ "feuriger-mann": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, holding the boundary stone at his side",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the flames trailing behind, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the dancing flames flicker around his body and the long coat sways",
+  "special": "the flames leap higher around him with a big burst of fire, then returns to the starting pose"
+ },
+ "finfolk": {
+  "side": "all standing on a boat in strict side profile facing right, upright on two legs with arms relaxed",
+  "walk": "sail to the right in place on the boat, rocking gently on the waves while the figures stand upright with cloaks and hair flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long hair and cloaks sway and the boat rocks gently",
+  "special": "all raise one arm and the silver clasps on their cloaks flash, then returns to the starting pose"
+ },
+ "frau-holle": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the big white featherbed held in both hands",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, feathers drifting behind her, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the headscarf sways and white feathers drift down from the featherbed",
+  "special": "shakes the featherbed hard and a swirl of white feathers whirls around her like snow, then returns to the starting pose"
+ },
+ "furies-erinyes": {
+  "side": "all three standing upright in strict side profile facing right on two legs, the great black wings folded behind, each holding a burning torch",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the torches flickering and the folded wings shifting, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the torch flames flicker, the hair and robes sway and the red glow in the eyes pulses",
+  "special": "all three spread their great black wings wide and raise their torches high together, then returns to the starting pose"
+ },
+ "futakuchi-onna": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the thick strands of hair drifting toward the rice bowl",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the hair strands drifting, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long hair and kimono sway softly and the hair strands drift gently",
+  "special": "the hair strands sweep out wide like silk ropes and swirl in a graceful circle, then returns to the starting pose"
+ },
+ "gaki": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the very long thin neck stretched up",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the long neck bobbing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long neck sways, the huge belly rises and the spidery limbs shift",
+  "special": "stretches the long neck high and rubs the huge round belly sadly, then returns to the starting pose"
+ },
+ "gashadokuro": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the long arms hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the skulls rattling, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the many skulls rattle slightly and the hollow eyes glow softly",
+  "special": "rises up tall, the hollow eyes blaze brighter and the long arms spread wide, then returns to the starting pose"
+ },
+ "genderuwo": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the thick arms hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the sarong swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the fur sways, the chest rises and the red eyes glow",
+  "special": "pounds its thick chest with both fists and roars, then returns to the starting pose"
+ },
+ "ghost": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the misty hem trailing",
+  "walk": "glides to the right in place with a gentle floating bob, the gown flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the sheet-like gown sways, the soft outline glows and the mist at the hem swirls",
+  "special": "spreads both arms wide, glows brighter and the gown swells like a billowing sheet, then returns to the starting pose"
+ },
+ "ghul-e-biyabani": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the long thin arms hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the tattered robe flapping, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the tattered robe and long dark hair blow in the wind and the pale eyes glow softly",
+  "special": "raises both long arms as a gust sweeps the robe and hair wide, the pale eyes glowing, then returns to the starting pose"
+ },
+ "giant": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, carrying the large boulder on one shoulder",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the boulder bobbing and beard swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the thick beard and tousled hair sway and he breathes deeply",
+  "special": "lifts the large boulder high overhead with both arms, then returns to the starting pose"
+ },
+ "girl-in-red": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, hands at her sides",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the red dress swishing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the red dress and hair sway softly and she blinks calmly",
+  "special": "slowly tilts her head and raises one hand in a small wave, then returns to the starting pose"
+ },
+ "gnome": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the small pickaxe in one hand and the pouch of ore in the other",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the white beard bouncing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the white beard and hat sway and the pouch glitters",
+  "special": "raises the pouch of ore high and it glitters brightly, then returns to the starting pose"
+ },
+ "golem": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the thick arms hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, heavy stomps shaking the ground, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the heavy body shifts slowly, small clay dust falls and the forehead letter glows softly",
+  "special": "stomps heavily, the forehead letter glows brighter and both fists are raised, then returns to the starting pose"
+ },
+ "gorgon": {
+  "side": "all three standing upright in strict side profile facing right on two legs with arms relaxed, the bronze wings folded behind them",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the serpent hair swaying and the wings shifting, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the curly serpent hair sways and the long robes ripple",
+  "special": "all three spread the bronze wings wide and the serpent hair rises up together, then returns to the starting pose"
+ },
+ "gr-la": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the large sack on her back",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the sack swaying on her back, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the heavy fur cloak and thick grey hair sway and she grumbles",
+  "special": "shakes her fist and stomps with a gruff grumble, the cloak swirling, then returns to the starting pose"
+ },
+ "gumiho": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the nine long fluffy tails fanned out behind her, the glowing fox marble in her hand",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the nine tails swaying behind her, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the nine tails sway softly in waves and the fox marble glows",
+  "special": "fans the nine tails wide and lifts the glowing fox marble high, which glows brighter, then returns to the starting pose"
+ },
+ "gwrach-y-rhibyn": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the large leathery bat-like wings folded behind her",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the tattered cloak flapping, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the folded wings twitch, the long hair and cloak sway and her sorrowful eyes blink",
+  "special": "spreads the large leathery bat-like wings wide and tilts her head back in a sorrowful wail, then returns to the starting pose"
+ },
+ "h-tchen-h-dekin": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the pointed felt hat pulled low",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the hat bobbing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the felt hat tilts, the patched breeches sway and the eyes dart under the hat brim",
+  "special": "tips the felt hat up briefly and gives a quick hop, then returns to the starting pose"
+ },
+ "hakenmann": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the long iron boat hook held at his side",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, water dripping from his coat, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the dripping hair and ragged coat sway and water drips from his fingers",
+  "special": "raises the long boat hook high and shakes water from his coat, then returns to the starting pose"
+ },
+ "haltija": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, hands at his sides",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the coat swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the moss-green coat and bark hat sway and the soft glow pulses",
+  "special": "the soft glow grows brighter around him as he bows gently, then returns to the starting pose"
+ },
+ "hashihime": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the very long black hair hanging down her back",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the layered robes flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the layered robes and long hair sway softly and she blinks slowly",
+  "special": "lifts a wide sleeve over her face and turns her head slowly, then returns to the starting pose"
+ },
+ "heibai-wuchang": {
+  "side": "both standing upright in strict side profile facing right on two legs, one in white and one in black, each holding a sign and a fan",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the long robes and red ribbon flowing, both moving in step, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long robes sway, the tall hats bob and the long red ribbon flutters",
+  "special": "both raise their signs and fans high together and the red ribbon flutters, then returns to the starting pose"
+ },
+ "hinzelmann": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, hands at his sides",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the pointed hat bobbing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the red pointed hat sways, the jacket moves and the mischievous smile shifts",
+  "special": "does a cheerful little hop with a mischievous grin and tips his hat, then returns to the starting pose"
+ },
+ "hitotsume-koz": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, hands at his sides",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the robe flapping, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the monk robe sways, the single big eye blinks and he tilts his head",
+  "special": "jumps back in surprise with arms flung wide and the one big eye widening, then returns to the starting pose"
+ },
+ "huldra": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the fox-like tail tip peeking out beneath her hem",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the long hair swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long blond hair and apron sway and the tail tip flicks",
+  "special": "twirls once with her hair streaming and the tail flicking out wide, then returns to the starting pose"
+ },
+ "hulduf-lk": {
+  "side": "all standing upright in strict side profile facing right on two legs, arms relaxed, partly merging into the rocky stone",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the wool clothes swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the knitted caps and wool clothes sway softly and the stone shimmers",
+  "special": "all raise one hand in a quiet greeting while the stone around them shimmers, then returns to the starting pose"
+ },
+ "huli-jing": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the wide sleeves hanging, the faint shadow of a fox tail behind her",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the wide sleeves flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the wide silk sleeves and the shadow of a fox tail sway softly",
+  "special": "sweeps the wide sleeves up in a graceful arc as the shadow of the fox tail swirls, then returns to the starting pose"
+ },
+ "humbaba": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the thick coiled beard hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the lion-like mane swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the lion-like mane and coiled beard sway and the wide eyes blink",
+  "special": "rears up with a mighty roar, the carved beard curls swelling, then returns to the starting pose"
+ },
+ "iblis": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, hands folded in front",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, smoke trailing behind, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, smoke and embers drift from the dark robes and the amber eyes glow",
+  "special": "the amber eyes flare and smoke and ember light swell around him as he lifts his head, then returns to the starting pose"
+ },
+ "iele": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the long loose hair and veils drifting",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, veils trailing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the white gowns and veils drift in the air and the soft glow pulses",
+  "special": "all lift their arms and spin gracefully, veils swirling and the glow brightening, then returns to the starting pose"
+ },
+ "ijiraq": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the big hood up with faint caribou antlers",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the parka fur swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the parka fur sways, the red eyes glow and the faint antlers shimmer",
+  "special": "the faint caribou antlers shimmer brighter and the red eyes glow as the hood tilts, then returns to the starting pose"
+ },
+ "incubus": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the long hooded mantle hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the mantle and mist trailing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, violet mist swirls around the mantle and the eyes glow softly",
+  "special": "the mantle sweeps wide, the violet mist swells and the eyes glow brighter, then returns to the starting pose"
+ },
+ "janas": {
+  "side": "all standing upright in strict side profile facing right on two legs, arms relaxed, holding golden thread, the small translucent wings folded on their backs",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the golden thread trailing, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the small translucent wings flutter slightly, the dresses sway and the golden thread glimmers",
+  "special": "the small translucent wings flutter wide and the golden thread glimmers in a swirl, then returns to the starting pose"
+ },
+ "jenny-greenteeth": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the long thin arms hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the stringy hair swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the stringy green hair and shawl sway and the green teeth smile",
+  "special": "stretches the long thin arms wide with a wide green smile, then returns to the starting pose"
+ },
+ "jeoseung-saja": {
+  "side": "both standing upright in strict side profile facing right on two legs, one holding the red scroll",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the black robes flowing, both moving in step, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the black robes and hats sway and the scroll shifts",
+  "special": "the one raises the red scroll high as both give a solemn bow, then returns to the starting pose"
+ },
+ "jiangshi": {
+  "side": "standing stiff and upright in strict side profile facing right on two legs, both arms held straight forward",
+  "walk": "hops to the right in place with both feet together and arms held straight forward, the robe swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the talisman flutters, the robe sways and the body bobs very slightly",
+  "special": "hops stiffly up on both feet in place, arms still straight, the talisman flapping, then returns to the starting pose"
+ },
+ "jikininki": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, thin hands hanging",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the tattered robe flapping, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the tattered robe sways, the glowing sunken eyes blink and the head bows slowly",
+  "special": "folds his hands in a sorrowful prayer and the sunken eyes glow brighter, then returns to the starting pose"
+ },
+ "jor-gumo": {
+  "side": "standing upright in strict side profile facing right on two legs, arms relaxed, the delicate gold-thread spider legs behind her",
+  "walk": "walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the gold-thread spider legs swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "stays on the spot in a calm gentle loop with no walking, the long hair and kimono sway and the gold-thread spider legs shift softly",
+  "special": "spreads the delicate gold-thread spider legs wide behind her like a web, then returns to the starting pose"
+ }
+}

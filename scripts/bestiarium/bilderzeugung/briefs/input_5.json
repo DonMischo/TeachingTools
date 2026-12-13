@@ -1,0 +1,132 @@
+[
+ {
+  "id": "furies-erinyes",
+  "name": "Erinyes (Furies)",
+  "category": "avenging spirits of Greek myth",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "graveyard",
+  "game_area": "graves",
+  "class": "divine"
+ },
+ {
+  "id": "norns",
+  "name": "Norns",
+  "category": "fate goddesses of Norse myth",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "mythic_forest",
+  "game_area": "sacred_groves",
+  "class": "divine"
+ },
+ {
+  "id": "cailleach",
+  "name": "Cailleach",
+  "category": "winter hag of Scottish folklore",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "divine"
+ },
+ {
+  "id": "mari",
+  "name": "Mari",
+  "category": "Basque earth goddess of folklore",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "caves",
+  "game_area": "deep_caves",
+  "class": "divine"
+ },
+ {
+  "id": "glaukos",
+  "name": "Glaukos",
+  "category": "sea god of Greek myth",
+  "culture": "Europe",
+  "country_region": "",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "divine"
+ },
+ {
+  "id": "thoth",
+  "name": "Thoth",
+  "category": "ibis-headed god of writing in Egyptian myth",
+  "culture": "Middle East",
+  "country_region": "",
+  "game_region": "desert",
+  "game_area": "temples",
+  "class": "divine"
+ },
+ {
+  "id": "bes",
+  "name": "Bes",
+  "category": "dwarf protector god of Egyptian homes",
+  "culture": "Africa",
+  "country_region": "",
+  "game_region": "village",
+  "game_area": "homes",
+  "class": "divine"
+ },
+ {
+  "id": "taweret",
+  "name": "Taweret",
+  "category": "hippo-headed protector goddess of Egyptian myth",
+  "culture": "Africa",
+  "country_region": "",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "divine"
+ },
+ {
+  "id": "sobek",
+  "name": "Sobek",
+  "category": "crocodile-headed god of the Nile",
+  "culture": "Africa",
+  "country_region": "",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "divine"
+ },
+ {
+  "id": "bennu",
+  "name": "Bennu",
+  "category": "sacred sun bird of Egyptian myth",
+  "culture": "Africa",
+  "country_region": "",
+  "game_region": "desert",
+  "game_area": "temples",
+  "class": "beast"
+ },
+ {
+  "id": "long-chinese-dragon",
+  "name": "Long (Chinese dragon)",
+  "category": "Chinese dragon of clouds and rain",
+  "culture": "East Asia",
+  "country_region": "",
+  "game_region": "sky",
+  "game_area": "clouds",
+  "class": "beast"
+ },
+ {
+  "id": "raven",
+  "name": "Raven",
+  "category": "trickster bird of Pacific Northwest tales",
+  "culture": "Americas",
+  "country_region": "",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "folk"
+ },
+ {
+  "id": "mimic",
+  "name": "Mimic",
+  "category": "shapeshifting dungeon monster of modern fantasy games",
+  "culture": "Modern games",
+  "country_region": "",
+  "game_region": "caves",
+  "game_area": "mines",
+  "class": "shadow"
+ }
+]

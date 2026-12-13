@@ -1,0 +1,126 @@
+{
+ "1": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "sprites_in/butzemann.png"
+  },
+  "_meta": {
+   "title": "Creature card image"
+  }
+ },
+ "2": {
+  "class_type": "LoadBackgroundRemovalModel",
+  "inputs": {
+   "bg_removal_name": "birefnet.safetensors"
+  },
+  "_meta": {
+   "title": "Load BiRefNet"
+  }
+ },
+ "3": {
+  "class_type": "RemoveBackground",
+  "inputs": {
+   "bg_removal_model": [
+    "2",
+    0
+   ],
+   "image": [
+    "1",
+    0
+   ],
+   "resolution": 1024
+  },
+  "_meta": {
+   "title": "Creature mask"
+  }
+ },
+ "4": {
+  "class_type": "JoinImageWithAlpha",
+  "inputs": {
+   "image": [
+    "1",
+    0
+   ],
+   "alpha": [
+    "9",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Cut-out with alpha"
+  }
+ },
+ "5": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "4",
+    0
+   ],
+   "filename_prefix": "sprites/cutout/butzemann"
+  },
+  "_meta": {
+   "title": "Save cut-out PNG"
+  }
+ },
+ "6": {
+  "class_type": "FLUnlimitedSVGModelLoader",
+  "inputs": {
+   "download_if_missing": false,
+   "precision": "bf16",
+   "cuda_graphs": true
+  },
+  "_meta": {
+   "title": "Load Unlimited-SVG"
+  }
+ },
+ "7": {
+  "class_type": "FLUnlimitedSVGVectorize",
+  "inputs": {
+   "model": [
+    "6",
+    0
+   ],
+   "images": [
+    "4",
+    0
+   ],
+   "mask": [
+    "9",
+    0
+   ],
+   "seed": 0,
+   "temperature": 0.6,
+   "max_new_tokens": 20000,
+   "crop_to_image": true
+  },
+  "_meta": {
+   "title": "Vectorize cut-out to SVG (transparent areas become white)"
+  }
+ },
+ "8": {
+  "class_type": "FLUnlimitedSVGSave",
+  "inputs": {
+   "svg": [
+    "7",
+    0
+   ],
+   "filename_prefix": "sprites/svg/butzemann"
+  },
+  "_meta": {
+   "title": "Save SVG"
+  }
+ },
+ "9": {
+  "class_type": "InvertMask",
+  "inputs": {
+   "mask": [
+    "3",
+    0
+   ]
+  },
+  "_meta": {
+   "title": "Invert (ComfyUI alpha convention)"
+  }
+ }
+}
