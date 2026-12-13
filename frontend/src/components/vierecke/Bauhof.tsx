@@ -1,17 +1,28 @@
 "use client";
 /**
  * Spiel »Bauhof« zu Rechtecken mit zwei Aufträgen (Logik in lib/vierecke-bauhof.ts):
- *   🦁 Gehege bauen   — Rechteck aufziehen: Zaun (Umfang) reicht, Platz (Fläche) genügt.
+ *   🦁 Gehege bauen   — Rechteck aufziehen: mit dem Zaun (Umfang) das größte Gehege (Fläche).
  *   🖌️ Wand streichen — die Wand ohne Fenster und Tür mit wenigen Rechteck-Strichen.
  * Gezogen wird mit Maus oder Finger von Ecke zu Ecke; Level werden schwerer,
  * das erreichte Level und die Sterne bleiben auf dem Gerät.
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import { useMelden } from "@/components/mathe/MatheStand";
 import {
-  aufziehen, bewerteGehege, flaeche, gehegeLevel, passt, umfang, wandLevel, wandSterne,
+  aufziehen, bewerteGehege, flaeche, gehegeLevel, gehegeSterne, passt, umfang, wandLevel, wandSterne,
   type GehegeLevel, type Gitter, type Rechteck, type WandLevel,
 } from "@/lib/vierecke-bauhof";
+
+/** 3D-Bauernhof für »Gehege bauen«; three.js wird erst geladen, wenn er gebraucht wird. */
+const Gehege3D = dynamic(() => import("./Gehege3D"), {
+  ssr: false,
+  loading: () => <div className="w-full rounded-xl bg-[#bfe6ff] animate-pulse" style={{ aspectRatio: "4 / 3" }} />,
+});
+/** WebGL 2 da? jsdom und alte Geräte nicht — dann bleibt das Kästchenfeld. */
+const webglDa = () => typeof window !== "undefined" && "WebGL2RenderingContext" in window;
+const ANSICHT = "hp_vierecke_bauhof_ansicht";
+const liesAnsicht = () => { try { return localStorage.getItem(ANSICHT); } catch { return null; } };
 
 const Z = 40; // Pixel je Kästchen im viewBox
 const SCHLUESSEL = "hp_vierecke_bauhof";
@@ -60,9 +71,37 @@ function Ziehfeld({ w, h, hintergrund, vorschau, fertig, gesperrt, label }: {
   );
 }
 
-function Masse({ r, x = r.x * Z + (r.b * Z) / 2, y = r.y * Z + (r.h * Z) / 2, text }: { r: Rechteck; x?: number; y?: number; text: string }) {
-  return <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={Math.min(20, 8 + r.b * 4)} fontWeight={900}
+function Masse({ r, x = r.x * Z + (r.b * Z) / 2, y = r.y * Z + (r.h * Z) / 2, text, size = Math.min(20, 8 + r.b * 4) }: {
+  r: Rechteck; x?: number; y?: number; text: string; size?: number;
+}) {
+  return <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={size} fontWeight={900}
     fill="#1f2937" stroke="#fff" strokeWidth={4} paintOrder="stroke">{text}</text>;
+}
+
+/**
+ * Seitenlängen außen an der oberen und linken Kante (geht das am Rand nicht,
+ * gegenüber oder innen), dazu die Umfangsformel. Die Höhe steht in der obersten
+ * Zeile, die Formel darunter, damit sich beide nicht überdecken; bei nur einer
+ * Zeile steht die Formel außen hinter der Breite. Sie bleibt im Bild, auch wenn
+ * das Rechteck schmal am Rand liegt.
+ */
+function UmfangMasse({ q, w, h }: { q: Rechteck; w: number; h: number }) {
+  const text = `u = 2 · (${q.b} + ${q.h}) = ${umfang(q)}`;
+  const size = 18, halb = text.length * size * 0.29 + 4;
+  const mx = Math.max(halb, Math.min(w * Z - halb, q.x * Z + (q.b * Z) / 2));
+  const aussen = (anfang: number, laenge: number, max: number) =>
+    anfang > 0 ? anfang * Z - 12 : anfang + laenge < max ? (anfang + laenge) * Z + 12 : anfang * Z + 12;
+  const by = aussen(q.y, q.h, h);
+  const hy = q.y * Z + Z / 2;
+  const fy = Math.max(12, Math.min(h * Z - 12,
+    q.h >= 2 ? q.y * Z + Math.max((q.h * Z) / 2, 1.5 * Z) : by < q.y * Z ? by - 22 : by + 22));
+  return (
+    <g>
+      <Masse r={q} size={16} text={String(q.b)} y={by} />
+      <Masse r={q} size={16} text={String(q.h)} x={aussen(q.x, q.b, w)} y={hy} />
+      <Masse r={q} size={size} text={text} x={mx} y={fy} />
+    </g>
+  );
 }
 
 /* ─────────────────────────────────────────────────────────── Gehege ── */
@@ -74,14 +113,16 @@ function Gehege({ start, weiter }: { start: number; weiter: (sterne: number, nr:
   const [meldung, setMeldung] = useState<string | null>(null);
   const [fertig, setFertig] = useState<number | null>(null);
   const melden = useMelden();
+  const [in3D, setIn3DState] = useState(() => webglDa() && liesAnsicht() !== "2d");
+  const setIn3D = (v: boolean) => { setIn3DState(v); try { localStorage.setItem(ANSICHT, v ? "3d" : "2d"); } catch { /* privat */ } };
 
   const neu = (nr: number) => { setL(gehegeLevel(nr)); setPlan(null); setFehl(0); setMeldung(null); setFertig(null); };
   const bauen = () => {
     if (!plan) return;
     const b = bewerteGehege(l, plan);
     if (!b.ok) { setFehl(f => f + 1); setMeldung(b.grund!); melden.geprueft("bauhof-gehege", false, `Gehege Level ${l.nr}: ${b.grund}`); return; }
-    const s = fehlversuche ? Math.max(1, b.sterne - 1) : b.sterne;
-    melden.geprueft("bauhof-gehege", true, `Gehege Level ${l.nr} gebaut: ${plan.b} · ${plan.h}, ${s} Sterne`);
+    const s = gehegeSterne(fehlversuche);
+    melden.geprueft("bauhof-gehege", true, `Gehege Level ${l.nr} gebaut: ${plan.b} · ${plan.h} = ${flaeche(plan)}, u = ${umfang(plan)}, ${s} Sterne`);
     setFertig(s); setMeldung(null); weiter(s, l.nr);
   };
 
@@ -103,45 +144,56 @@ function Gehege({ start, weiter }: { start: number; weiter: (sterne: number, nr:
           stroke={ok ? "#92400e" : "#dc2626"} strokeWidth={7} strokeDasharray={fertig ? undefined : "14 6"} />
         {fertig
           ? <text x={q.x * Z + (q.b * Z) / 2} y={q.y * Z + (q.h * Z) / 2} textAnchor="middle" dominantBaseline="central" fontSize={Math.min(44, 14 + q.b * 6)}>{l.tier.emoji.repeat(Math.min(3, Math.max(1, Math.floor(flaeche(q) / 6))))}</text>
-          : <Masse r={q} text={`${q.b} × ${q.h}`} />}
+          : <UmfangMasse q={q} w={l.w} h={l.h} />}
       </g>
     );
   };
 
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_20rem] items-start">
-      <Ziehfeld w={l.w} h={l.h} hintergrund={gelaende} vorschau={zeige} fertig={r => { setPlan(r); setMeldung(null); }}
-        gesperrt={fertig !== null} label="Gelände: Gehege aufziehen" />
+      {in3D
+        ? <Gehege3D l={l} plan={plan} fertig={fertig !== null} wackel={fehlversuche} gesperrt={fertig !== null}
+            onPlan={r => { setPlan(r); setMeldung(null); }} />
+        : <Ziehfeld w={l.w} h={l.h} hintergrund={gelaende} vorschau={zeige} fertig={r => { setPlan(r); setMeldung(null); }}
+            gesperrt={fertig !== null} label="Gelände: Gehege aufziehen" />}
       <div className="flex flex-col gap-3">
         <div className="rounded-xl border border-line p-3">
           <div className="text-xs text-muted">Level {l.nr}</div>
           <div className="text-lg font-black">{l.tier.emoji} Gehege für {l.tier.name}</div>
           <ul className="text-sm mt-1 flex flex-col gap-0.5">
             <li>🚧 Zaun: <strong>{l.zaun} Stücke</strong> (höchstens so viel Umfang)</li>
-            <li>🌿 Platz: <strong>mindestens {l.bedarf} Kästchen</strong> Fläche</li>
+            <li>🎯 Ziel: <strong>das größte Gehege</strong>, das mit diesem Zaun geht</li>
             <li>🪨 Felsen und 💧 Wasser bleiben draußen</li>
           </ul>
         </div>
         {plan ? (
           <div className="rounded-xl border border-line p-3 font-mono text-sm flex flex-col gap-1">
             <span className={umfang(plan) <= l.zaun ? "text-ok" : "text-bad"}>u = 2 · ({plan.b} + {plan.h}) = {umfang(plan)} {umfang(plan) <= l.zaun ? "≤" : ">"} {l.zaun}</span>
-            <span className={flaeche(plan) >= l.bedarf ? "text-ok" : "text-bad"}>A = {plan.b} · {plan.h} = {flaeche(plan)} {flaeche(plan) >= l.bedarf ? "≥" : "<"} {l.bedarf}</span>
+            <span>A = {plan.b} · {plan.h} = {flaeche(plan)} Kästchen</span>
+            {umfang(plan) < l.zaun && <span className="text-muted">{l.zaun - umfang(plan)} Zaunstücke übrig</span>}
           </div>
         ) : <p className="text-sm text-muted">Zieh mit Maus oder Finger ein Rechteck auf — von einer Ecke zur gegenüberliegenden.</p>}
         {meldung && <p className="text-sm text-bad font-bold">{meldung}</p>}
+        {fertig === null && fehlversuche > 0 && (
+          <p className="text-sm">💡 Je quadratischer das Gehege, desto mehr Platz bei gleichem Zaun.
+            {fehlversuche >= 2 && <> Das größte Gehege hier fasst <strong>{l.beste} Kästchen</strong>.</>}</p>
+        )}
         {fertig === null ? (
           <button className="btn btn-primary" onClick={bauen} disabled={!plan}>🏗️ Gehege bauen</button>
         ) : (
           <div className="rounded-xl border border-ok p-3 flex flex-col gap-2">
             <div className="font-black">Die {l.tier.name} ziehen ein! <Sterne n={fertig} /></div>
-            {plan && flaeche(plan) < l.beste && (
-              <p className="text-sm">Mit {l.zaun} Zaunstücken ginge hier sogar ein Gehege mit {l.beste} Kästchen. Tipp: Je quadratischer, desto mehr Platz bei gleichem Zaun.</p>
-            )}
-            {fehlversuche > 0 && <p className="text-xs text-muted">Ein Stern Abzug für den Fehlversuch.</p>}
+            <p className="text-sm">Mehr als {l.beste} Kästchen gehen mit {l.zaun} Zaunstücken hier nicht.</p>
+            {fehlversuche > 0 && <p className="text-xs text-muted">Drei Sterne gibt es nur ohne Fehlversuch.</p>}
             <button className="btn btn-primary" onClick={() => neu(l.nr + 1)}>➡ Level {l.nr + 1}</button>
           </div>
         )}
         {fertig === null && <button className="btn" onClick={() => neu(l.nr)}>🎲 Anderes Gelände</button>}
+        {webglDa() && (
+          <button className="text-xs text-muted underline self-start" onClick={() => setIn3D(!in3D)}>
+            {in3D ? "▦ Kästchen-Ansicht (2D)" : "🧊 Bauernhof in 3D"}
+          </button>
+        )}
       </div>
     </div>
   );

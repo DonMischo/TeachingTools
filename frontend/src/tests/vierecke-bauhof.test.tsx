@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import Vierecke from "@/components/simulationen/Vierecke";
 import {
-  TIERE, aufziehen, besteFlaeche, tierFuer, bewerteGehege, flaeche, gehegeLevel, gierigeStriche, passt, umfang, wandLevel, wandSterne, zellen,
+  TIERE, aufziehen, besteFlaeche, tierFuer, bewerteGehege, flaeche, gehegeLevel, gehegeSterne, gierigeStriche, passt, umfang, wandLevel, wandSterne, zellen,
 } from "@/lib/vierecke-bauhof";
 
 function zufall(seed: number) {
@@ -29,18 +29,18 @@ describe("Gehege bauen", () => {
     expect(besteFlaeche(Array(9).fill("............"), 14)).toBe(12);
   });
 
-  it("jedes Level ist lösbar und die beste Fläche erfüllt den Bedarf", () => {
+  it("jedes Level ist lösbar: das größte Gehege wird angenommen", () => {
     const r = zufall(4);
     for (let nr = 1; nr <= 40; nr++) {
       const l = gehegeLevel(nr, r);
-      expect(l.beste).toBeGreaterThanOrEqual(l.bedarf);
+      expect(l.beste).toBeGreaterThan(0);
       // Ein Rechteck mit der besten Fläche finden und bewerten lassen
       let gefunden = false;
       for (let y = 0; y < l.h && !gefunden; y++) for (let x = 0; x < l.w && !gefunden; x++)
         for (let h = 1; y + h <= l.h && !gefunden; h++) for (let b = 1; x + b <= l.w && !gefunden; b++) {
           const q = { x, y, b, h };
           if (flaeche(q) === l.beste && umfang(q) <= l.zaun && passt(l.gitter, q)) {
-            expect(bewerteGehege(l, q)).toEqual({ ok: true, sterne: 3 });
+            expect(bewerteGehege(l, q)).toEqual({ ok: true });
             gefunden = true;
           }
         }
@@ -55,17 +55,26 @@ describe("Gehege bauen", () => {
     const r = zufall(12);
     for (let nr = 1; nr <= 60; nr++) {
       const l = gehegeLevel(nr, r), i = TIERE.indexOf(l.tier);
-      expect(l.bedarf).toBeGreaterThanOrEqual(l.tier.ab);
-      if (i < TIERE.length - 1) expect(l.bedarf).toBeLessThan(TIERE[i + 1].ab);
+      expect(l.beste).toBeGreaterThanOrEqual(l.tier.ab);
+      if (i < TIERE.length - 1) expect(l.beste).toBeLessThan(TIERE[i + 1].ab);
     }
   });
 
-  it("zu wenig Zaun, zu eng oder Felsen im Gehege: nicht ok", () => {
-    const l = { nr: 1, w: 6, h: 4, gitter: ["......", "..F...", "......", "......"], tier: { emoji: "🐐", name: "Ziegen", ab: 0 }, zaun: 10, bedarf: 4, beste: 6 };
+  it("zu wenig Zaun, Felsen im Gehege oder nicht das größte: nicht ok", () => {
+    const l = { nr: 1, w: 6, h: 4, gitter: ["......", "..F...", "......", "......"], tier: { emoji: "🐐", name: "Ziegen", ab: 0 }, zaun: 10, beste: 6 };
     expect(bewerteGehege(l, { x: 0, y: 0, b: 6, h: 1 }).ok).toBe(false); // u = 14 > 10
-    expect(bewerteGehege(l, { x: 0, y: 0, b: 1, h: 3 }).ok).toBe(false); // A = 3 < 4
     expect(bewerteGehege(l, { x: 1, y: 0, b: 2, h: 2 }).ok).toBe(false); // Felsen
-    expect(bewerteGehege(l, { x: 3, y: 0, b: 2, h: 2 })).toEqual({ ok: true, sterne: 1 });
+    const klein = bewerteGehege(l, { x: 3, y: 0, b: 2, h: 2 }); // A = 4, mit u = 10 gehen 6
+    expect(klein.ok).toBe(false);
+    expect(klein.grund).toMatch(/noch mehr/);
+    expect(bewerteGehege(l, { x: 3, y: 0, b: 3, h: 2 })).toEqual({ ok: true }); // 3 · 2 = 6, u = 10
+  });
+
+  it("Sterne nach Fehlversuchen", () => {
+    expect(gehegeSterne(0)).toBe(3);
+    expect(gehegeSterne(1)).toBe(2);
+    expect(gehegeSterne(2)).toBe(2);
+    expect(gehegeSterne(3)).toBe(1);
   });
 });
 

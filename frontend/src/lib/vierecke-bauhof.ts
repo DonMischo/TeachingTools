@@ -1,11 +1,11 @@
 /**
  * Spiel »Bauhof« zu Rechtecken — reine Logik, ohne Oberfläche.
  *
- *   🦁 Gehege bauen   Ein Tier braucht mindestens `bedarf` Kästchen Platz, es
- *                     gibt nur `zaun` Zaunstücke. Gezogen wird ein Rechteck auf
- *                     dem Gelände, Felsen und Teiche dürfen nicht hinein.
- *                     Umfang gegen Fläche: Bei gleichem Zaun fasst das
- *                     quadratischere Gehege mehr.
+ *   🦁 Gehege bauen   Es gibt `zaun` Zaunstücke, das ist der größte erlaubte
+ *                     Umfang. Ziel ist das größte Gehege, das damit auf dem
+ *                     Gelände geht. Gezogen wird ein Rechteck, Felsen und
+ *                     Teiche dürfen nicht hinein. Umfang gegen Fläche: Bei
+ *                     gleichem Zaun fasst das quadratischere Gehege mehr.
  *   🖌️ Wand streichen Die Wand ohne Fenster und Tür mit möglichst wenigen
  *                     Rollerstrichen streichen; jeder Strich ist ein Rechteck,
  *                     das weder Fenster noch Gestrichenes überdeckt. Am Ende
@@ -37,7 +37,7 @@ export const passt = (g: Gitter, r: Rechteck) => zellen(r).every(([x, y]) => fre
 
 /* ─────────────────────────────────────────────────────────── Gehege ── */
 
-/** `ab`: so viele Kästchen braucht das Tier mindestens — kleine Tiere, kleine Gehege. */
+/** `ab`: ab so vielen Kästchen im größten Gehege zieht das Tier ein — kleine Tiere, kleine Gehege. */
 export type Tier = { emoji: string; name: string; ab: number };
 export const TIERE: Tier[] = [
   { emoji: "🐧", name: "Pinguine", ab: 0 }, { emoji: "🐐", name: "Ziegen", ab: 6 }, { emoji: "🦙", name: "Alpakas", ab: 9 },
@@ -45,10 +45,11 @@ export const TIERE: Tier[] = [
   { emoji: "🦒", name: "Giraffen", ab: 22 }, { emoji: "🐘", name: "Elefanten", ab: 26 },
 ];
 
-/** Das größte Tier, dem der Platzbedarf noch zusteht. */
-export const tierFuer = (bedarf: number): Tier => TIERE.filter(t => t.ab <= bedarf).at(-1)!;
+/** Das größte Tier, für das `platz` Kästchen reichen. */
+export const tierFuer = (platz: number): Tier => TIERE.filter(t => t.ab <= platz).at(-1)!;
 
-export type GehegeLevel = { nr: number; w: number; h: number; gitter: Gitter; tier: Tier; zaun: number; bedarf: number; beste: number };
+/** `beste`: die größte Fläche, die mit `zaun` Zaunstücken auf diesem Gelände geht — das Ziel. */
+export type GehegeLevel = { nr: number; w: number; h: number; gitter: Gitter; tier: Tier; zaun: number; beste: number };
 
 /** Größte Fläche, die mit höchstens `zaun` Zaun auf freiem Gelände geht. */
 export function besteFlaeche(g: Gitter, zaun: number): number {
@@ -65,8 +66,8 @@ export function besteFlaeche(g: Gitter, zaun: number): number {
 
 /**
  * Level `nr`: Je höher, desto mehr Hindernisse und desto knapper der Zaun.
- * Ein Lösungsrechteck wird zuerst gewählt und freigehalten — lösbar ist jedes
- * Level also immer.
+ * Ein Rechteck wird zuerst gewählt und freigehalten, damit das Gelände nicht
+ * zuwächst; das Ziel ist danach die größte Fläche, die der Zaun erlaubt.
  */
 export function gehegeLevel(nr: number, r: Zufall = Math.random): GehegeLevel {
   const w = 12, h = 9;
@@ -80,19 +81,25 @@ export function gehegeLevel(nr: number, r: Zufall = Math.random): GehegeLevel {
     if (!loesZ.has(`${x},${y}`)) zeilen[y][x] = r() < 0.7 ? "F" : "T";
   }
   const gitter = zeilen.map(z => z.join(""));
-  // Anfangs etwas Spielraum beim Zaun, später genau der Umfang der Lösung.
+  // Anfangs etwas Spielraum beim Zaun, später genau der Umfang des freien Rechtecks.
   const zaun = umfang(loes) + (nr < 3 ? 2 : nr < 6 ? ganz(r, 0, 1) * 2 : 0);
-  const bedarf = Math.max(2, flaeche(loes) - (nr < 4 ? ganz(r, 1, 3) : 0));
-  return { nr, w, h, gitter, tier: tierFuer(bedarf), zaun, bedarf, beste: besteFlaeche(gitter, zaun) };
+  const beste = besteFlaeche(gitter, zaun);
+  return { nr, w, h, gitter, tier: tierFuer(beste), zaun, beste };
 }
 
-/** Bewertung eines gezogenen Geheges; `null`, solange etwas nicht passt. */
-export function bewerteGehege(l: GehegeLevel, g: Rechteck): { ok: boolean; grund?: string; sterne: number } {
-  if (!passt(l.gitter, g)) return { ok: false, grund: "Felsen und Teiche dürfen nicht ins Gehege.", sterne: 0 };
-  if (umfang(g) > l.zaun) return { ok: false, grund: `Der Zaun reicht nicht: Umfang ${umfang(g)}, aber nur ${l.zaun} Zaunstücke.`, sterne: 0 };
-  if (flaeche(g) < l.bedarf) return { ok: false, grund: `Zu eng: ${flaeche(g)} Kästchen, die ${l.tier.name} brauchen ${l.bedarf}.`, sterne: 0 };
-  return { ok: true, sterne: flaeche(g) >= l.beste ? 3 : flaeche(g) >= Math.max(l.bedarf + 1, l.beste * 0.85) ? 2 : 1 };
+/**
+ * Bewertung eines gezogenen Geheges. Gelöst ist das Level erst mit der
+ * größten Fläche, die der Zaun hergibt; `grund` sagt, was noch fehlt.
+ */
+export function bewerteGehege(l: GehegeLevel, g: Rechteck): { ok: boolean; grund?: string } {
+  if (!passt(l.gitter, g)) return { ok: false, grund: "Felsen und Teiche dürfen nicht ins Gehege." };
+  if (umfang(g) > l.zaun) return { ok: false, grund: `Der Zaun reicht nicht: Umfang ${umfang(g)}, aber nur ${l.zaun} Zaunstücke.` };
+  if (flaeche(g) < l.beste) return { ok: false, grund: `Das Gehege fasst ${flaeche(g)} Kästchen. Mit ${l.zaun} Zaunstücken geht hier noch mehr!` };
+  return { ok: true };
 }
+
+/** Sterne: größtes Gehege im ersten Versuch = 3, nach ein oder zwei Fehlversuchen = 2, sonst 1. */
+export const gehegeSterne = (fehlversuche: number) => fehlversuche === 0 ? 3 : fehlversuche <= 2 ? 2 : 1;
 
 /* ───────────────────────────────────────────────────────────── Wand ── */
 
