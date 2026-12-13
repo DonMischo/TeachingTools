@@ -1,6 +1,6 @@
 /**
  * »Elemon« — das Monster-Sammelspiel auf dem Klikk-Handy: Arten, Attacken und
- * die Typentabelle der 18 Elemente aus den Elementar-Angriffen. Gefangen wird
+ * die Typentabelle der 20 Elemente aus den Elementar-Angriffen. Gefangen wird
  * mit dem Käfig. Alles eigene Regeln, keine Werte aus anderen Spielen.
  */
 import { ELEMENTE, type ElementId } from "@/lib/angriffe/effekte";
@@ -77,8 +77,8 @@ export const ARTEN: Art[] = [
   a("ghost", "Gespensti", "👻", M("ghost"), ["dunkel"], "schatten", [45, 65, 40, 75], 0.6),
   a("ghost_skull", "Schädelgeist", "💀", M("ghost_skull"), ["dunkel"], "arkan", [55, 75, 50, 70], 0.35, 2),
   a("wizard_blob", "Zauberblob", "🔮", M("wizard_blob"), ["arkan"], "sterne", [55, 75, 50, 60], 0.45, 2),
-  a("alien_blob", "Tentakelstern", "👾", M("alien_blob"), ["sterne"], "dunkel", [65, 80, 60, 60], 0.3, 2),
-  a("hywirl", "Wirbelfee", "🌀", M("hywirl"), ["fee", "wind"], "licht", [50, 65, 50, 85], 0.45, 2),
+  a("alien_blob", "Tentakelstern", "👾", M("alien_blob"), ["sterne"], "riss", [65, 80, 60, 60], 0.3, 2),
+  a("hywirl", "Wirbelfee", "🌀", M("hywirl"), ["fee", "wind"], "glanz", [50, 65, 50, 85], 0.45, 2),
   a("armabee_evolved", "Panzerbiene", "🐞", M("armabee_evolved"), ["blitz"], "klingen", [60, 80, 70, 75], 0.3, 2),
   a("birb", "Sturmvogel", "🐦", M("birb"), ["wind"], "blitz", [60, 70, 50, 85], 0.45),
   a("cactoro", "Kaktoro", "🌵", M("cactoro"), ["pflanzen"], "klingen", [70, 70, 75, 40], 0.5),
@@ -117,6 +117,7 @@ const NAMEN: Record<ElementId, [string, string]> = {
   fee: ["Feenstaub", "Zauberreigen"], wind: ["Windklinge", "Wirbelsturm"], schall: ["Brüller", "Schallwelle"],
   licht: ["Lichtblitz", "Sonnenstrahl"], klingen: ["Kratzer", "Klingentanz"], arkan: ["Runenpfeil", "Arkanbombe"],
   wasser: ["Wasserstrahl", "Flutwelle"], sterne: ["Sternschnuppe", "Meteorregen"], heilung: ["Kräuterkur", "Lebensquelle"],
+  riss: ["Risswirbel", "Weltenriss"], glanz: ["Funkelstern", "Sternenglanz"],
 };
 
 export const RUMPEL: Attacke = { id: "rempler", name: "Rempler", element: null, staerke: 35, genau: 100 };
@@ -154,8 +155,8 @@ const TABELLE: Record<ElementId, [ElementId[], ElementId[]]> = {
   wind: [["pflanzen", "gift"], ["erde", "blitz"]],
   gift: [["pflanzen", "fee", "heilung"], ["erde", "gift", "klingen"]],
   klingen: [["eis", "fee", "gift"], ["erde", "feuer"]],
-  licht: [["dunkel", "schatten"], ["licht", "sterne"]],
-  dunkel: [["licht", "arkan", "fee"], ["dunkel", "schall"]],
+  licht: [["dunkel", "schatten", "riss"], ["licht", "sterne"]],
+  dunkel: [["licht", "arkan", "fee", "glanz"], ["dunkel", "schall"]],
   schatten: [["arkan", "schall"], ["licht", "schatten"]],
   fee: [["dunkel", "blut", "klingen"], ["gift", "feuer"]],
   blut: [["heilung", "licht"], ["fee", "gift"]],
@@ -163,6 +164,8 @@ const TABELLE: Record<ElementId, [ElementId[], ElementId[]]> = {
   arkan: [["blut", "sterne", "gift"], ["dunkel", "schatten"]],
   sterne: [["wind", "arkan"], ["sterne"]],
   heilung: [[], []],
+  riss: [["arkan", "sterne", "schatten"], ["riss", "erde", "licht"]],
+  glanz: [["dunkel", "schatten", "blut"], ["glanz", "licht", "sterne"]],
 };
 
 /** Wirkung einer Attacke auf ein Elemon mit diesen Elementen (Faktoren multiplizieren sich) */

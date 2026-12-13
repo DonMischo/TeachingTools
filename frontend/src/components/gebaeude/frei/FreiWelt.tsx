@@ -27,7 +27,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import * as THREE from "three";
 import {
-  ZELLE, bruckenPflicht, feldBei, feldMitte, freiWeg, freieStrecke, istFrei, ortBei, ortMitte, schiebeHeraus,
+  NAH, ZELLE, bruckenPflicht, feldBei, feldMitte, freiWeg, freieStrecke, istFrei, ortBei, ortMitte, schiebeHeraus,
   type FreiOrt, type FreiPlan,
 } from "@/lib/gebaeude/frei";
 import type { Objekt } from "@/lib/gebaeude/objekte";
@@ -49,6 +49,8 @@ import { kachelName, useBausatz } from "../bausatz";
 import { REZEPT } from "./bauwelt";
 import { THEMA, istStumm, setzeStumm, spieleThema, stoppeMusik } from "./musik";
 import { DREHEN, GEHEN, RENNEN, RUECKWAERTS, SICHTFELD, schwenkeHinter, stelleDraufsicht, stelleSchulter, zieheSchulter, zoomeSchulter } from "./schulter";
+import { Riss } from "@/lib/angriffe/riss";
+import { wenigerBewegung } from "@/lib/challenge/bewegung";
 
 interface Props {
   plan: FreiPlan;
@@ -63,6 +65,11 @@ interface Props {
   avatar?: Avatar;
   /** je Abschnitt: bewacht ein Boss das Tor? */
   waechter?: boolean[];
+  /**
+   * Wann der Boss aus seinem Riss steigt (vorher steht keiner da): »tor« beim ersten Herankommen an das verschlossene Tor
+   * (TaskCrawler: dann wird um das Tor gekämpft), »innerstes« erst am offenen Tor, unmittelbar vor dem Kampf dahinter (Bestiarium-Verlies)
+   */
+  erscheint?: "tor" | "innerstes";
   /** im TaskCrawler vorgegebene Minispiele: je Abschnitt und Station bzw. je Tor (fehlt = reihum; an Info-Stationen = Erz) */
   kaempfe?: (string | undefined)[][];
   bosse?: (string | undefined)[];
@@ -141,7 +148,7 @@ const TON: Record<Marke["ton"], string> = {
 };
 
 export default function FreiWelt({
-  plan, stock, zustaende, zielOffen, objekte, stile, avatar = STANDARD_AVATAR, waechter, kaempfe, bosse, aktiv, auftrag, seed, gegenschlag = 0, stufe = "mittel", ortText, onKampf, onSammeln, onAnkunft,
+  plan, stock, zustaende, zielOffen, objekte, stile, avatar = STANDARD_AVATAR, waechter, erscheint = "tor", kaempfe, bosse, aktiv, auftrag, seed, gegenschlag = 0, stufe = "mittel", ortText, onKampf, onSammeln, onAnkunft,
 }: Props) {
   const huelle = useRef<HTMLDivElement>(null);
   const [fehler, setFehler] = useState(false);
@@ -193,7 +200,7 @@ export default function FreiWelt({
 
   // Alles, was die Zeichenschleife liest, steht in einem Ref.
   const lage = useRef({
-    plan, stock, aktiv, onAnkunft, guete, zustaende, stufe, onKampf, onSammeln, zielOffen, waechter, kaempfe, bosse, oben,
+    plan, stock, aktiv, onAnkunft, guete, zustaende, stufe, onKampf, onSammeln, zielOffen, waechter, erscheint, kaempfe, bosse, oben,
     /** laufender kleiner Kampf, sein Ort und was davon schon geschehen ist */
     duell: null as Kampf | null,
     duellOrt: null as FreiOrt | null,
@@ -211,8 +218,12 @@ export default function FreiWelt({
     kamAnteil: 1,
     /** Sekunden bis zum Kampfbeginn */
     vorlauf: 0,
-    /** kurze Szene (Kampfbeginn, letzter Hieb): danach öffnet sich der Ort */
-    warte: null as { rest: number; ort: FreiOrt } | null,
+    /** kurze Szene (Kampfbeginn, letzter Hieb, Auftritt des Wächters): danach öffnet sich der Ort, oder es geschieht `dann` */
+    warte: null as { rest: number; ort: FreiOrt; dann?: () => void } | null,
+    /** Ebenen, deren Wächter schon aus seinem Riss gestiegen ist; vorher steht keiner am Tor */
+    erschienen: new WeakSet<object>(),
+    /** der Wächter steigt gerade aus dem Riss (lib/angriffe/riss.ts); steig: Sekunden seit der Zündung (−1: noch davor) */
+    auftritt: null as { riss: Riss; ebene: object; steig: number; x: number; z: number } | null,
     /** Wegpunkte (Welt) für das Laufen per Klick oder Auftrag */
     pfad: [] as [number, number][],
     /** Pflicht-Wegpunkte (Brückenenden): Abkürzen und Kurvenschneiden lassen sie stehen */
@@ -251,12 +262,14 @@ export default function FreiWelt({
     marken: [] as Marke[],
     setNah, setGuete, setHiebe, setVorlauf, setKampf, setDuell, setVolltreffer, setOben, setSammelt, setNochmal,
   });
-  Object.assign(lage.current, { plan, stock, aktiv, onAnkunft, guete, zustaende, stufe, onKampf, onSammeln, zielOffen, waechter, kaempfe, bosse, oben });
+  Object.assign(lage.current, { plan, stock, aktiv, onAnkunft, guete, zustaende, stufe, onKampf, onSammeln, zielOffen, waechter, erscheint, kaempfe, bosse, oben });
 
   const drei = useRef<{
     szene: THREE.Scene; land: THREE.Group; orte: THREE.Group; spieler: THREE.Group;
     himmel: THREE.HemisphereLight; sonne: THREE.DirectionalLight; fackel: THREE.PointLight;
     nebel: THREE.FogExp2; maler: Maler; sonneVon: THREE.Vector3;
+    /** Licht des Risses, aus dem der Wächter steigt (sonst aus) */
+    rissLicht: THREE.PointLight;
     /** Splitter sprühen von einem Punkt aus */
     spritze: (x: number, y: number, z: number, farbe: number, anzahl: number) => void;
   } | null>(null);
@@ -301,12 +314,46 @@ export default function FreiWelt({
   };
 
   /**
+   * Der Wächter am verschlossenen Tor (bzw. mit »innerstes« der Boss am offenen) erscheint beim ersten Herankommen: Er steigt aus einem Riss (lib/angriffe/riss.ts,
+   * derselbe Zauber wie der Elementar-Angriff »Riss«). Danach betritt die Figur das Tor, wenn `gleich` oder kein Startknopf nötig ist.
+   * true: der Auftritt läuft.
+   */
+  const rufeWaechter = (ort: FreiOrt, gleich: boolean) => {
+    const l = lage.current, d = drei.current, eb = l.plan.ebenen[l.stock];
+    const offen = !!l.zielOffen[l.stock];
+    if (!d || ort.art !== "ziel" || !l.waechter?.[l.stock] || offen !== (l.erscheint === "innerstes") || l.erschienen.has(eb)) return false;
+    l.erschienen.add(eb);
+    const boss = ortGruppe(ort)?.userData.ding as THREE.Object3D | undefined;
+    if (!boss || wenigerBewegung()) { if (boss) boss.visible = true; return false; }
+    const p = boss.getWorldPosition(new THREE.Vector3());
+    boss.rotation.y = Math.atan2(l.x - p.x, l.z - p.z);
+    const riss = new Riss({
+      groesse: 2.3, aufladen: 2.2, nachhall: 4, dichte: 0.7, licht: d.rissLicht, lichtStaerke: 40,
+      beiZuendung: () => {
+        // bei der Zündung steht er da (neu nachschlagen: die Orte können inzwischen neu gebaut sein) und brüllt
+        const b = ortGruppe(ort)?.userData.ding as THREE.Object3D | undefined;
+        if (b) { b.visible = true; b.position.y = -2.6; (b.userData.figur as { spiele(art: string): number } | undefined)?.spiele("angriff"); }
+        if (l.auftritt) l.auftritt.steig = 0;
+      },
+    });
+    riss.gruppe.position.set(p.x, (l.hoeheBei?.(p.x, p.z) ?? 0) + 0.03, p.z);
+    d.szene.add(riss.gruppe);
+    l.auftritt?.riss.dispose();
+    l.auftritt = { riss, ebene: eb, steig: -1, x: p.x, z: p.z };
+    l.pfad = []; l.pfadOrt = null; l.tasten.clear(); l.maus = null;
+    schaue(p.x, p.z);
+    l.warte = { rest: riss.zuendung + 1.1, ort, dann: () => { if (gleich || !wartetAufStart(ort)) betrete(ort); } };
+    return true;
+  };
+
+  /**
    * Einen Ort betreten: Erz wird erst abgebaut, ein Monster greift erst an —
    * alles andere (und beides danach) öffnet sich sofort.
    */
   const betrete = (ort: FreiOrt) => {
     const l = lage.current;
     if (l.warte || l.duell) return;
+    if (rufeWaechter(ort, true)) return;
     const eb = l.plan.ebenen[l.stock];
     const schon = l.besucht.get(eb) ?? new Set<string>();
     schon.add(ortSchluessel(ort));
@@ -454,7 +501,10 @@ export default function FreiWelt({
         splitter.push({ m, v: new THREE.Vector3((Math.random() - 0.5) * 5, 3 + Math.random() * 4, (Math.random() - 0.5) * 5), leben: 0.9 + Math.random() * 0.4 });
       }
     };
-    drei.current = { szene, land, orte, spieler, himmel, sonne, fackel, nebel, maler, sonneVon: new THREE.Vector3(0, 1, 0), spritze };
+    // von Anfang an in der Szene (aus): ein neues Licht hieße, alle Shader neu zu bauen, mitten im Auftritt
+    const rissLicht = new THREE.PointLight(0x7a3cff, 0, 18, 1.5);
+    szene.add(rissLicht);
+    drei.current = { szene, land, orte, spieler, himmel, sonne, fackel, nebel, maler, sonneVon: new THREE.Vector3(0, 1, 0), spritze, rissLicht };
 
     const kamera = new THREE.PerspectiveCamera(SICHTFELD, 1, 0.2, 500);
     const groesse = () => {
@@ -580,7 +630,35 @@ export default function FreiWelt({
       if (l.warte) {
         l.warte.rest -= dt;
         l.pfad = []; l.pfadOrt = null;
-        if (l.warte.rest <= 0) { const ort = l.warte.ort; l.warte = null; l.tasten.clear(); l.setKampf(false); l.onAnkunft(ort); }
+        if (l.warte.rest <= 0) { const w = l.warte; l.warte = null; l.tasten.clear(); l.setKampf(false); if (w.dann) w.dann(); else l.onAnkunft(w.ort); }
+      }
+      // Auftritt des Wächters: der Riss lädt sich auf und zündet, dann steigt er empor (mit kleinem Überschwung);
+      // die Figur tritt zurück und zur Seite, damit sie der Kamera den Riss nicht verdeckt
+      if (l.auftritt) {
+        const a = l.auftritt;
+        const boss = a.ebene === e ? ortGruppe({ art: "ziel" })?.userData.ding as THREE.Object3D | undefined : undefined;
+        if (boss && a.steig >= 0) {
+          a.steig += dt;
+          const k = Math.min(1, a.steig / 0.7) - 1;
+          boss.position.y = -2.6 * (1 - (1 + 2.9 * k ** 3 + 1.9 * k ** 2));
+        }
+        if (a.ebene === e && l.warte && !l.oben) {
+          // Blickrichtung der Kamera (vorn) und quer dazu, auf der Seite, auf der die Figur schon steht
+          const vx = Math.sin(l.blick), vz = Math.cos(l.blick);
+          const seite = Math.sign((l.x - a.x) * vz - (l.z - a.z) * vx) || 1;
+          let sx = a.x - vx * 1.5 + vz * seite * 1.4, sz = a.z - vz * 1.5 - vx * seite * 1.4;
+          // aber nah am Tor bleiben (sonst verschwindet der Knopf zum Herausfordern)
+          const [gx, gz] = ortMitte(e, { art: "ziel" });
+          const vonTor = Math.hypot(sx - gx, sz - gz);
+          if (vonTor > NAH - 0.4) { sx = gx + (sx - gx) * (NAH - 0.4) / vonTor; sz = gz + (sz - gz) * (NAH - 0.4) / vonTor; }
+          const f = Math.min(1, dt * 4);
+          [l.x, l.z] = schiebeHeraus(e, l.x + (sx - l.x) * f, l.z + (sz - l.z) * f, RADIUS);
+        }
+        if (a.ebene !== e || !a.riss.update(dt)) {
+          a.riss.dispose();
+          if (boss) boss.position.y = 0;
+          l.auftritt = null;
+        }
       }
       if (l.duell && l.duellOrt) {
         const k = l.duell, ort = l.duellOrt;
@@ -749,7 +827,8 @@ export default function FreiWelt({
       const sollY = l.hoeheBei ? l.hoeheBei(l.x, l.z) : 0;
       l.y += (sollY - l.y) * Math.min(1, dt * 12);
       d.spieler.position.set(l.x, l.y, l.z);
-      if (!laeuft && l.warte) schaue(...ortMitte(e, l.warte.ort));
+      if (!laeuft && l.auftritt && l.warte) schaue(l.auftritt.x, l.auftritt.z);
+      else if (!laeuft && l.warte) schaue(...ortMitte(e, l.warte.ort));
       else if (!laeuft && l.duellOrt) schaue(...ortMitte(e, l.duellOrt));
       const figur = d.spieler.children[0];
       if (figur) bewegeAvatar(figur, laeuft ? (tempo > GEHEN + 0.5 ? "rennen" : "lauf") : "idle");
@@ -769,7 +848,9 @@ export default function FreiWelt({
         // Schon betretene Orte öffnen sich beim Drüberlaufen nicht noch einmal (nur mit E oder wenn man ausdrücklich hingeschickt wurde)
         const erz = ort?.art === "raum" && l.zustaende[l.stock]?.[ort.raum] === "info";
         const schon = !!schluessel && !!l.besucht.get(e)?.has(schluessel) && l.gewollt !== schluessel;
-        if (ort && ort.art !== "zurueck" && l.aktiv && !schon) {
+        // am verschlossenen Tor erscheint beim ersten Mal der Wächter (auch wenn der Kampf erst auf E beginnt)
+        if (ort && l.aktiv && !l.duell && rufeWaechter(ort, false)) { /* Auftritt läuft */ }
+        else if (ort && ort.art !== "zurueck" && l.aktiv && !schon) {
           l.pfad = []; l.pfadOrt = null; l.tasten.clear(); l.maus = null;
           if (!erz && !wartetAufStart(ort)) betrete(ort);
         }
@@ -863,6 +944,8 @@ export default function FreiWelt({
       for (const k of spieler.children) beendeAvatar(k);
       for (const s of splitter) (s.m.material as THREE.Material).dispose();
       splitterForm.dispose();
+      lage.current.auftritt?.riss.dispose();
+      lage.current.auftritt = null;
       entsorge(szene);
       maler.entsorge();
       renderer.dispose();
@@ -939,7 +1022,7 @@ export default function FreiWelt({
   }, [plan, stock, stil, seed, modelleDa, bausatzNr, kitNr]);
 
   // ── Stationen und Tor: neu bei jedem Fortschritt ─────────────────────────
-  const schluessel = JSON.stringify([stock, zustaende[stock], zielOffen[stock], objekte?.[stock], stil, waechter?.[stock]]);
+  const schluessel = JSON.stringify([stock, zustaende[stock], zielOffen[stock], objekte?.[stock], stil, waechter?.[stock], erscheint]);
   const vorZustand = useRef<{ stock: number; plan: FreiPlan | null; z: RaumZustand[] }>({ stock: -1, plan: null, z: [] });
   useEffect(() => {
     const d = drei.current;
@@ -948,9 +1031,13 @@ export default function FreiWelt({
     const o = baueOrte(plan.ebenen[stock], {
       zustaende: zustaende[stock] ?? [], zielOffen: zielOffen[stock] ?? false,
       zielArt: stock < plan.ebenen.length - 1 ? "weiter" : "ausgang",
-      objekte: objekte?.[stock], stil, mitZurueck: stock > 0, waechter: waechter?.[stock] ?? false, abschnitt: stock,
+      objekte: objekte?.[stock], stil, mitZurueck: stock > 0, waechter: waechter?.[stock] ?? false, bossHinten: erscheint === "innerstes", abschnitt: stock,
     });
     d.orte.add(o.gruppe);
+    // ein Wächter, der noch nicht erschienen ist, steht noch nicht am Tor: er steigt beim ersten Herankommen aus einem Riss
+    const torDing = o.gruppe.children.find(c => (c.userData.ort as FreiOrt | undefined)?.art === "ziel")?.userData.ding as THREE.Object3D | undefined;
+    const wartet = erscheint === "innerstes" || !(zielOffen[stock] ?? false);
+    if (torDing && wartet && !lage.current.erschienen.has(plan.ebenen[stock]) && !wenigerBewegung()) torDing.visible = false;
     lage.current.marken = o.marken;
     setMarken(o.marken);
     // Sieg: eine Aufgabe dieses Abschnitts ist eben gelöst worden — die Figur schlägt zu und jubelt, Splitter fliegen

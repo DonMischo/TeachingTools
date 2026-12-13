@@ -1314,6 +1314,8 @@ export interface OrteBild {
   mitZurueck: boolean;
   /** ein Boss bewacht das Tor */
   waechter: boolean;
+  /** der Boss wartet hinter dem offenen Tor (Bestiarium-Verlies): steht dann aufrecht statt besiegt daneben zu liegen */
+  bossHinten?: boolean;
   /** Nummer des Abschnitts: wählt die Monster aus */
   abschnitt: number;
 }
@@ -1432,10 +1434,11 @@ export function baueOrte(e: FreiEbene, bild: OrteBild): { gruppe: THREE.Group; m
   tor(zg, stein, offen ? 0x22c55e : 0xe11d48);
   leuchtfeuer(zg, offen ? 0x22c55e : 0xe11d48, true);
   if (bild.waechter) {
-    // der Boss steht neben dem Tor; ist es offen, liegt er besiegt da
-    const boss = baueObjekt("boss", offen, bild.abschnitt, pool);
+    // der Boss steht neben dem Tor; ist es offen, liegt er besiegt da (außer er wartet erst dahinter)
+    const besiegt = offen && !bild.bossHinten;
+    const boss = baueObjekt("boss", besiegt, bild.abschnitt, pool);
     boss.scale.setScalar(1.5);
-    boss.position.set(offen ? 2.6 : 0, 0, offen ? 0.5 : 1.6);
+    boss.position.set(besiegt ? 2.6 : 0, 0, besiegt ? 0.5 : 1.6);
     boss.traverse(o => { o.castShadow = true; });
     zg.userData.ding = boss;
     zg.add(boss);

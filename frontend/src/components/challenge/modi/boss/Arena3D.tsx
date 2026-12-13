@@ -1,7 +1,8 @@
 "use client";
 /**
  * 3D-Kampfarena für den Bosskampf: Avatar (unten links) gegen 3D-Boss (oben rechts) im Pokémon-Blickwinkel.
- * Treffer des Helden lösen dessen Element aus, Fehlversuche den Gegenzug des Bosses; ein besiegter Boss zerfällt.
+ * Treffer des Helden lösen dessen Element aus, Fehlversuche den Gegenzug des Bosses; ein besiegter Boss zerfällt,
+ * zu Beginn jeder Etappe steigt er aus einem Riss.
  */
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
@@ -160,11 +161,17 @@ export default function Arena3D({ skin, himmel, boden, gegnerAnim, heldElement, 
     }
   }, [gegnerAnim]);
 
-  // Besiegt: erst den letzten Treffer ausspielen, dann zerfallen; neue Etappe: Boss steht wieder da
+  // Besiegt: erst den letzten Treffer ausspielen, dann zerfallen; neue Etappe: der Boss steigt aus einem Riss (riss.ts)
   useEffect(() => {
     const d = drei.current;
     if (!d) return;
-    if (!weg) { d.boss.basis.copy(BOSS_POS); d.boss.gruppe.visible = true; d.monster?.spiele("idle"); return; }
+    if (!weg) {
+      d.boss.basis.copy(BOSS_POS);
+      if (wenigerBewegung()) d.boss.gruppe.visible = true;
+      else d.welt.erscheinen(d.boss, { groesse: 2.1 });
+      d.monster?.spiele("idle");
+      return;
+    }
     const tod = setTimeout(() => d.monster?.spiele("tod"), 1400);
     const t = setTimeout(() => d.welt.zerfall(d.boss), d.monster ? 3200 : 2200);
     const jubel = setTimeout(() => bewegeAvatar(d.avatar, "jubel"), 2400);

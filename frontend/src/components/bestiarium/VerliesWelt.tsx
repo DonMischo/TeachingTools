@@ -89,7 +89,7 @@ export default function VerliesWelt({ v, geschafft, avatar, de, aktiv = true, ad
         </span>
       </div>
       <div className="relative h-[60vh] min-h-[340px] overflow-hidden rounded-2xl border border-line bg-black">
-        <FreiWelt plan={plan} stock={0} zustaende={zustaende} zielOffen={[offen]} objekte={objekte} stile={[stil]} waechter={[true]}
+        <FreiWelt plan={plan} stock={0} zustaende={zustaende} zielOffen={[offen]} objekte={objekte} stile={[stil]} waechter={[true]} erscheint="innerstes"
           seed={verliesSaat(v.key)} stufe="aus" ortText={beschrifte} avatar={avatar ?? STANDARD_AVATAR} aktiv={aktiv} auftrag={auftrag} onAnkunft={angekommen} />
         {meldung && <p key={meldung} className="be-auftauchen pointer-events-none absolute inset-x-0 top-1/3 mx-auto w-fit max-w-[90%] rounded-2xl bg-black/80 px-4 py-2.5 text-base font-bold text-white shadow-xl" role="status">{meldung}</p>}
         <style>{`@keyframes be-auftauchen{0%{opacity:0;transform:translateY(8px) scale(.92)}100%{opacity:1;transform:none}}.be-auftauchen{animation:be-auftauchen .18s ease-out}`}</style>
