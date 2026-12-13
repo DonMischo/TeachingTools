@@ -223,7 +223,7 @@ export default function VerliesFenster({ v, stand, setStand, sprache, ruhtBis, a
     </div>
   );
   return (
-    <Fenster titel={name} onSchliessen={onSchliessen} breit={mitKarte} tasten={zeigeKarte}>
+    <Fenster titel={name} onSchliessen={onSchliessen} breit={!!gang} tasten={zeigeKarte}>
       <div className="flex flex-wrap items-center gap-2"><h2 className="text-xl font-bold">🕳️ {name}</h2>{marke}<span className="ml-auto">{wechsel}</span></div>
       {gang && <p className="text-xs text-muted">{de ? `Dein Deck: ${gangDeck.length} Karten · verbraucht ${verbraucht.length} · frei ${frei.length}` : `Your deck: ${gangDeck.length} cards · spent ${verbraucht.length} · free ${frei.length}`}</p>}
       {fundText && !(mitKarte && zeigeKarte) && <p className="rounded-xl border border-line bg-surface-hover/40 p-2 text-sm" role="status">{fundText}</p>}
