@@ -25,14 +25,18 @@ import { tempelLandschaft } from "./tempelwelt";
 import { neonLandschaft } from "./neonwelt";
 import { herrenhausLandschaft } from "./herrenhauswelt";
 import { burgLandschaft } from "./burgwelt";
+import { dorfLandschaft } from "./dorfwelt";
 import { FASSUNGEN, weltModelle, type ModellArt } from "./modelle";
-import { AUSSEHEN, STILE, type RaumZustand, type Stil } from "../szene";
+import { AUSSEHEN, DORF_STILE, STILE, type DorfStil, type RaumZustand, type Stil } from "../szene";
 
-export type Welt = "gebaeude" | "hoehle" | "wald" | "garten" | "winter" | "oase" | "pilze";
+export type Welt = "gebaeude" | "hoehle" | "wald" | "garten" | "winter" | "oase" | "pilze" | "dorf";
+
+const istDorf = (stil: Stil): stil is DorfStil => (DORF_STILE as readonly Stil[]).includes(stil);
 
 /** Welcher Kachelsatz zu welchem Baustil gehört */
 export function weltVon(stil: Stil): Welt {
   if (stil === "wald" || stil === "garten" || stil === "winter" || stil === "oase" || stil === "pilze") return stil;
+  if (istDorf(stil)) return "dorf";
   return AUSSEHEN[stil].organisch ? "hoehle" : "gebaeude";
 }
 
@@ -42,13 +46,17 @@ export function istOrganisch(stil: Stil): boolean {
   return w !== "gebaeude" && w !== "garten";
 }
 
-/** Welcher Kartenbau zu welcher Welt passt: Lichtungen mit Pfaden im Wald (im Pilzwald dazu ein Bach), Hallen und Gänge in der Höhle */
 /** Baukästen aus der Weltenwerkstatt je Stil (FreiWelt lädt sie nach) */
-export const KIT_VON: Partial<Record<Stil, string>> = { pilze: "pilzwald", hoehle: "hoehle", antike: "antike", neon: "neon", viktorianisch: "viktorianisch", burg: "burg" };
+export const KIT_VON: Partial<Record<Stil, string | string[]>> = {
+  pilze: "pilzwald", hoehle: "hoehle", antike: "antike", neon: "neon", viktorianisch: "viktorianisch", burg: "burg",
+  dorf: "dorf", savanne: "kulturdorf", praerie: "kulturdorf", china: "kulturdorf", indien: "kulturdorf", japan: "kulturdorf",
+  orient: "kulturdorf", suedsee: "kulturdorf", reisfeld: "kulturdorf", steppe: "kulturdorf",
+};
 
+/** Welcher Kartenbau zu welcher Welt passt: Lichtungen mit Pfaden im Wald und im Dorf (im Pilzwald dazu ein Bach), Hallen und Gänge in der Höhle */
 export function kartenArt(stil: Stil): KartenArt {
   const w = weltVon(stil);
-  return w === "pilze" ? "bach" : w === "wald" || w === "winter" || w === "oase" ? "lichtung" : stil === "hoehle" ? "hoehlebach" : w === "hoehle" ? "hoehle"
+  return w === "pilze" ? "bach" : w === "wald" || w === "winter" || w === "oase" || w === "dorf" ? "lichtung" : stil === "hoehle" ? "hoehlebach" : w === "hoehle" ? "hoehle"
     : stil === "antike" ? "tempel" : stil === "burg" ? "burgsaal" : stil === "viktorianisch" || stil === "neon" ? "saal" : "raster";
 }
 
@@ -1286,6 +1294,8 @@ export function baueLandschaft(e: FreiEbene, stil: Stil, seed: number): Landscha
   if (stil === "neon") { const n = neonLandschaft(e, seed); if (n) return n; }
   if (stil === "viktorianisch") { const v = herrenhausLandschaft(e, seed); if (v) return v; }
   if (stil === "burg") { const b = burgLandschaft(e, seed); if (b) return b; }
+  // Dörfer: solange die Häuser laden, ein Laubwald auf derselben Karte
+  if (istDorf(stil)) return dorfLandschaft(e, stil, seed) ?? waldLandschaft(e, seed, "wald");
   return w === "wald" || w === "winter" || w === "oase" || w === "pilze" ? waldLandschaft(e, seed, w) : w === "garten" ? gartenLandschaft(e, seed)
     : w === "hoehle" ? hoehleLandschaft(e, stil, seed) : gebaeudeLandschaft(e, stil, seed);
 }

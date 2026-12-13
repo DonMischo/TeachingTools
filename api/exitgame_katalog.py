@@ -17,7 +17,9 @@ ANSICHTEN = {
     "ebene": "Ebene: die Abschnitte liegen nebeneinander, eine verschlossene Tür in der Wand führt weiter.",
     "frei": "3D-Welt: gemalte Landschaft, die Figur läuft frei (Kamera über der Schulter). Der Stil bestimmt die Welt: "
             "'wald' (Standard) ist ein Wald mit Lichtungen, 'winter' ein Winterwald, 'oase' eine Oase mit Palmen, "
-            "'pilze' ein Leuchtpilzwald bei Nacht, 'garten' ein Garten mit Hecken, Kieswegen und Beeten, die "
+            "'pilze' ein Leuchtpilzwald bei Nacht, 'garten' ein Garten mit Hecken, Kieswegen und Beeten, 'dorf' ein "
+            "Fachwerkdorf, die Kulturdörfer (savanne, praerie, china, indien, japan, orient, suedsee, reisfeld, steppe) "
+            "Dörfer mit Häusern ihrer Kultur an den Pfaden, die "
             "Höhlenstile (hoehle, steinzeit, lava) sind Höhlen, alle anderen ein möbliertes Gebäude in diesem Baustil. "
             "Jede Aufgabe ist ein kleiner Kampf gegen ein Monster (falsche Antwort = Gegenschlag), Türen bewacht ein "
             "Boss; Erklärungen stecken als Info-Splitter im Erz und werden mit drei Hieben abgebaut. Braucht WebGL.",
@@ -48,6 +50,17 @@ STILE = {
     "winter": "Winterwald: Tannen mit Schneekappen, verschneiter Boden.",
     "oase": "Oase: Sand, Palmen, Sandsteinfelsen, grüne Plätze am Wasser.",
     "pilze": "Leuchtpilzwald: Nacht, Riesenpilze mit leuchtenden Hüten.",
+    # Dörfer — in der Ansicht "frei" Häuser an den Pfaden einer Lichtung, sonst Wände in der Hausfarbe mit Dach
+    "dorf": "Fachwerkdorf: Dorfhäuser mit Fachwerk, Laubbäume, Erdwege.",
+    "savanne": "Lehmdorf der Savanne: Rundhütten mit Strohdach, Kornspeicher, Baobabs.",
+    "praerie": "Tipi-Lager der Prärie: bemalte Tipis, Langhäuser aus Rinde, Totempfähle.",
+    "china": "Dorf am Gelben Fluss: Hofhäuser mit geschwungenen Dächern, Pagode, Ehrentore.",
+    "indien": "Tempeldorf in Indien: bunte Flachdachhäuser, Tempelturm, Stufenbrunnen, Palmen.",
+    "japan": "Bergdorf in Japan: Minka mit Strohdach, Schreine mit Torii, Steinlaternen, Kirschbäume.",
+    "orient": "Wüstendorf im Orient: weiße Flachdachhäuser mit Markisen, Moschee, Palmen.",
+    "suedsee": "Inseldorf der Südsee: Stelzenhäuser mit Palmdach, Palmen, Sandwege.",
+    "reisfeld": "Dorf am Reisfeld (Südostasien): Stelzenhäuser, Stupa, Kornspeicher.",
+    "steppe": "Jurtenlager der Steppe: Jurten mit bunten Bändern, Blockhäuser, weites Grasland.",
 }
 
 # Minispiele der 3D-Welt ("frei") — muss zu KAMPF_ARTEN/BOSS_ARTEN in frontend/src/lib/gebaeude/kampf.ts passen

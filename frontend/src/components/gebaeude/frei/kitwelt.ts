@@ -65,7 +65,9 @@ export function wasserFlaeche(e: FreiEbene, y: number, mat: THREE.Material): THR
   return m;
 }
 
-interface Platz { p: THREE.Vector3; q: THREE.Quaternion; s: THREE.Vector3 }
+interface Platz { p: THREE.Vector3; q: THREE.Quaternion; s: THREE.Vector3; f?: THREE.Color }
+
+const WEISS = new THREE.Color(1, 1, 1);
 
 /**
  * Stellt Modelle eines Baukastens auf: `setze` merkt alle Teile eines Modells vor, `fertig` baut je Teil
@@ -77,8 +79,11 @@ export function kitAufsteller(K: Record<string, KitTeil>, boden: (x: number, z: 
   const hoch = new THREE.Vector3(0, 1, 0);
   const teileVon = new Map<string, string[]>();
   const frei = (x: number, z: number, rad: number) => belegt.every(([bx, bz, br]) => Math.hypot(bx - x, bz - z) > (br + rad) * 0.72);
-  /** ein Modell (alle seine Teile) bei (x, z), um `w` gedreht, skaliert (Zahl oder je Achse); `y` sonst Bodenhöhe */
-  const setze = (modell: string, x: number, z: number, w: number, s: number | THREE.Vector3 = 1, y?: number): boolean => {
+  /**
+   * ein Modell (alle seine Teile) bei (x, z), um `w` gedreht, skaliert (Zahl oder je Achse); `y` sonst Bodenhöhe.
+   * `farben`: Farbe je Teil (z. B. `{ dach: 0xb8442e }`), sie färbt die Helligkeit der Ecken ein; ohne Angabe bleibt das Teil, wie es ist.
+   */
+  const setze = (modell: string, x: number, z: number, w: number, s: number | THREE.Vector3 = 1, y?: number, farben?: Record<string, number | THREE.Color>): boolean => {
     let teile = teileVon.get(modell);
     if (!teile) teileVon.set(modell, teile = Object.keys(K).filter(k => k.startsWith(`${modell}_`)));
     if (!teile.length) return false;
@@ -87,7 +92,8 @@ export function kitAufsteller(K: Record<string, KitTeil>, boden: (x: number, z: 
     for (const k of teile) {
       let liste = platziert.get(k);
       if (!liste) platziert.set(k, liste = []);
-      liste.push({ p, q, s: sk });
+      const f = farben?.[k.slice(modell.length + 1)];
+      liste.push({ p, q, s: sk, f: f === undefined ? undefined : f instanceof THREE.Color ? f : new THREE.Color(f) });
     }
     if (fuss[modell]) belegt.push([x, z, fuss[modell] * Math.max(sk.x, sk.z)]);
     return true;
@@ -102,6 +108,7 @@ export function kitAufsteller(K: Record<string, KitTeil>, boden: (x: number, z: 
       const teil = K[k];
       const im = new THREE.InstancedMesh(teil.geo, stoff(k, teil), liste.length);
       liste.forEach((s, i) => im.setMatrixAt(i, mx.compose(s.p, s.q, s.s)));
+      if (liste.some(s => s.f)) liste.forEach((s, i) => im.setColorAt(i, s.f ?? WEISS));
       im.castShadow = wirft(k, teil);
       im.receiveShadow = !teil.glut;
       im.frustumCulled = false;

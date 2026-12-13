@@ -32,8 +32,8 @@ vi.mock("@/lib/api", async orig => ({
 }));
 
 import GebaeudeSpiel from "@/components/exitgame/GebaeudeSpiel";
-import { STILE, type Stil } from "@/components/gebaeude/szene";
-import { istOrganisch, weltVon } from "@/components/gebaeude/frei/welt";
+import { DORF_STILE, STILE, type Stil } from "@/components/gebaeude/szene";
+import { istOrganisch, kartenArt, weltVon } from "@/components/gebaeude/frei/welt";
 
 const data: ExitGameData = {
   title: "Testwelt",
@@ -154,15 +154,18 @@ describe("TaskCrawler als freie 3D-Welt", () => {
     expect(screen.getByText("So geht das.")).toBeInTheDocument();
   });
 
-  it("ordnet jedem Stil eine Welt zu: Wald, Garten, Höhlen — alles andere ist ein Gebäude", () => {
+  it("ordnet jedem Stil eine Welt zu: Wald, Garten, Höhlen, Dörfer — alles andere ist ein Gebäude", () => {
     const welten = Object.fromEntries((Object.keys(STILE) as Stil[]).map(s => [s, weltVon(s)]));
     expect(welten).toMatchObject({
       wald: "wald", winter: "winter", oase: "oase", pilze: "pilze", garten: "garten",
       hoehle: "hoehle", steinzeit: "hoehle", lava: "hoehle", klassisch: "gebaeude", burg: "gebaeude",
+      dorf: "dorf", japan: "dorf", steppe: "dorf",
     });
-    expect(Object.values(welten).filter(w => w === "gebaeude")).toHaveLength(Object.keys(STILE).length - 8);
-    // gerade Karten für Gebäude und Garten, angenagte für Wälder und Höhle
-    expect((["wald", "winter", "oase", "pilze", "hoehle", "garten", "burg"] as Stil[]).map(istOrganisch)).toEqual([true, true, true, true, true, false, false]);
+    expect(Object.values(welten).filter(w => w === "dorf")).toHaveLength(DORF_STILE.length);
+    expect(Object.values(welten).filter(w => w === "gebaeude")).toHaveLength(Object.keys(STILE).length - 8 - DORF_STILE.length);
+    // gerade Karten für Gebäude und Garten, angenagte für Wälder, Dörfer und Höhle; Dörfer bauen Lichtungen mit Pfaden
+    expect((["wald", "winter", "oase", "pilze", "hoehle", "dorf", "garten", "burg"] as Stil[]).map(istOrganisch)).toEqual([true, true, true, true, true, true, false, false]);
+    expect(kartenArt("savanne")).toBe("lichtung");
   });
 
   it("nimmt je Abschnitt einen eigenen Stil; wo keiner steht, gilt der gemeinsame", () => {
