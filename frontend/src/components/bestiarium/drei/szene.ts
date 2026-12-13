@@ -481,7 +481,10 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
     const [ox, oy, rb, rh] = I.raum;
     if (rb >= 11) {   // große Räume: Kronleuchter
       const n = rh >= 10 ? 2 : 1;
-      for (let i = 0; i < n; i++) out.push({ modell: "m_leuchter", x: ox + rb / 2, z: oy + (rh * (i + 1)) / (n + 1), y: Math.min(h - 1.7, 3.4) });
+      // Der Ring hängt über Kopfhöhe (gut 2 m, knapp unter niedrigen Decken). Die Kette (1,6 m, baue.py) verschwindet dann in der Decke;
+      // in hohen Sälen hängt er höher, höchstens 3,4 m, damit man ihn noch sieht
+      const ring = Math.max(Math.min(h - 0.6, 2.3), Math.min(h - 1.65, 3.4));
+      for (let i = 0; i < n; i++) out.push({ modell: "m_leuchter", x: ox + rb / 2, z: oy + (rh * (i + 1)) / (n + 1), y: ring });
     }
     return out;
   }
