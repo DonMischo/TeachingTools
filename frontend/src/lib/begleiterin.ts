@@ -13,6 +13,9 @@ export type Zustand = "idle" | "reden" | "lesen" | "schlafen" | "zuhoeren" | "sc
 export const AKTIONEN = ["hallo", "hiListen", "blaettern", "freuen", "staunen", "nicken", "erklaeren", "nachdenken", "schwindelig", "aufwachen", "umschauen"] as const;
 export type BegleitAktion = (typeof AKTIONEN)[number];
 export type AnimationName = Zustand | BegleitAktion;
+/** Wie sie aussieht: Pixelfigur (Sprite.tsx) oder gezeichnet (LexiIllustriert.tsx). */
+export const AUSSEHEN = ["pixel", "illustriert"] as const;
+export type Aussehen = (typeof AUSSEHEN)[number];
 export interface SpriteAnimation { frames: number[]; ms: number; schleife: boolean }
 /** Blickrichtung der Pupillen: l/r = links/rechts, o/u = oben/unten. */
 export type Blick = "l" | "r" | "o" | "u" | "lo" | "ro" | "lu" | "ru";

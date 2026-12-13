@@ -4,6 +4,15 @@ Eingabe: scripts/begleiterin/illustriert/<name>.webp, je Bogen eine Animation in
 Leserichtung, weißer oder farbiger (z. B. oranger) Hintergrund, Rasterlinien, oben links
 in jeder Zelle ein Nummernschild (»3/16«). Ein Ablauf kann einen anderen Bogen als
 Quelle nehmen (»quelle«), etwa denselben Bogen noch einmal auf Orange.
+Ein Bogen kann mehrere Animationen tragen (»teile«: Name → Takte), etwa die Gefühle (je
+Zeile eins) oder Ruhe und Schlafen aus Bildern des Umschauens.
+
+Ungleiches Raster (Gefühle: erste Spalte breiter, Linien nicht auf 256/512/768): die
+Zellen kommen aus den hellen Trennlinien (raster). Statt Nummernschild oben links trägt
+jede Zelle oben rechts ein Abzeichen (»1/4«) und die erste Spalte oben links ein Etikett
+mit dem Gefühl; beide werden mit der Grundfarbe übermalt (aufkleber_weg), die Figur
+daneben (Schleife, Haar, Funken) bleibt. Dann wird die Figur waagerecht mittig auf eine
+normale Zelle gesetzt (mittig).
 
 Farbiger Hintergrund (sicherer als Weiß, denn im Bild ist nichts orange): statt der
 Schritte 4–6 ein Farbschlüssel. Nah an der Grundfarbe: durchsichtig (auch in Lücken
@@ -15,6 +24,9 @@ Gibt es denselben Bogen auf Weiß (»vorlage«), zeigt er, wo Haar und wo Bluse 
 was dort im orangen Bild warm getönt ist (Abglanz zwischen Zopf und Gesicht, auf der
 weißen Bluse und den Buchseiten), bekommt den Ton der Vorlage und behält seine
 Helligkeit.
+Ohne weiße Vorlage (Gefühle): orange beleuchtete Strähnen neben dem Gesicht, oberhalb der
+Schultern und am Haar, bekommen den Haarton daneben (haar_ohne_vorlage). Kleine, von der
+Figur getrennte Teile (Funken, Herz, Tropfen) behalten im Saum ihre Farbe.
 
 Schritte je Zelle:
 1. Rasterlinien weg: nur das Innere der Zelle (2 px Rand ab).
@@ -39,6 +51,8 @@ Schritte je Zelle:
    die Figur nicht, auch nicht beim Wechsel zwischen den Animationen. Die Größe gilt
    je Bogen (Mittelwert der Bilder): einzeln geschätzt pumpt die Figur beim Blinzeln.
    Lagen, die nur 1 px von der gemeinsamen abweichen, rasten auf sie ein.
+   »anker«: "koerper" (Gefühle): nur das erste Bild nach dem Kopf, alle übrigen nach
+   seinem Körper (KOERPER: Schultern, Zöpfe, Buch), denn dort spielt der Kopf.
 8. Ruhig halten: die KI zeichnet jedes Bild neu, Ränder und Strähnen zittern. In
    Abspielfolge übernimmt jedes Bild vom vorigen alles, was sich auf 64×64 verkleinert
    kaum ändert; nur Hand, Arm, Seite, Augen, Mund kommen aus dem neuen Bild.
@@ -71,6 +85,7 @@ RAND = 2          # Rasterlinien liegen auf den letzten/ersten 1–2 px jeder Ze
 INNEN = ZELLE - 2 * RAND
 REFERENZ = ("hiListen", 0)   # Haarfarbe und Lage des Kopfes richten sich nach diesem Bild
 KOPF = (30, 0, 222, 150)     # Ausschnitt zum Ausrichten (Zelle ohne Rand)
+KOERPER = (12, 160, 240, 248)  # Schultern, Zöpfe, Buch: Anker, wenn der Kopf spielt (»anker«)
 SKALEN = [0.94 + 0.02 * i for i in range(7)]
 SUCHE = 14                   # so weit (px) darf ein Bild verschoben werden
 
@@ -84,9 +99,25 @@ ABLAEUFE = {
     "hiListen": {"ms": 100, "schleife": False, "quelle": "hiListen_orange", "vorlage": "hiListen",
                  "takte": [(0, 2), (1, 2), (2, 3), (3, 2), (4, 1), (5, 1), (6, 2), (7, 2), (8, 2),
                            (9, 2), (10, 2), (11, 2), (12, 2), (13, 3), (14, 8)]},
-    "umschauen": {"ms": 120, "schleife": False, "quelle": "umschauen_orange", "vorlage": "umschauen",
-                  "takte": [(0, 4), (1, 4), (2, 1), (3, 3), (4, 3), (5, 4), (6, 3), (7, 3), (8, 4),
-                            (9, 2), (10, 3), (11, 4), (12, 3), (13, 3), (14, 4), (15, 4)]},
+    # Ruhe: Bild 0 (Blick nach vorn) mit Blinzeln (Bilder 1, 2) als Schleife, solange nichts passiert
+    "umschauen": {"quelle": "umschauen_orange", "vorlage": "umschauen", "teile": {
+        "umschauen": {"ms": 120, "schleife": False,
+                      "takte": [(0, 4), (1, 4), (2, 1), (3, 3), (4, 3), (5, 4), (6, 3), (7, 3), (8, 4),
+                                (9, 2), (10, 3), (11, 4), (12, 3), (13, 3), (14, 4), (15, 4)]},
+        "ruhe": {"ms": 120, "schleife": True, "takte": [(0, 32), (1, 1), (2, 1), (1, 1)]},
+        # Schlafen: die Augen bleiben zu (Bild 2 des Blinzelns)
+        "schlafen": {"ms": 1000, "schleife": True, "takte": [(2, 1)]},
+    }},
+    # Gefühle: ein Bogen (ungleiches Raster, ohne weiße Vorlage), je Zeile eine Animation:
+    # ruhig, Ansatz, Höhepunkt, Nachklang
+    # Anker Körper: die KI setzt den Kopf je Spalte etwas anders auf den Körper; Buch und
+    # Schultern stehen still, der Kopf spielt.
+    "gefuehle": {"quelle": "gefuehle_orange", "anker": "koerper", "teile": {
+        "freuen": {"ms": 120, "schleife": False, "takte": [(0, 3), (1, 3), (2, 7), (3, 9)]},
+        "traurig": {"ms": 120, "schleife": False, "takte": [(4, 3), (5, 4), (6, 7), (7, 9)]},
+        "staunen": {"ms": 120, "schleife": False, "takte": [(8, 3), (9, 3), (10, 7), (11, 8)]},
+        "wuetend": {"ms": 120, "schleife": False, "takte": [(12, 3), (13, 4), (14, 7), (15, 8)]},
+    }},
 }
 
 
@@ -552,27 +583,167 @@ def weisse_kerne(px, w, h, weg, kopf, flut):
                 weg[i] = 1
 
 
+REGELRASTER = [((k % 4) * ZELLE + RAND, (k // 4) * ZELLE + RAND,
+                (k % 4) * ZELLE + ZELLE - RAND, (k // 4) * ZELLE + ZELLE - RAND) for k in range(16)]
+
+
+def _randfarbe(im, boxen):
+    rand = []
+    for x0, y0, x1, y1 in boxen:
+        for t in range(0, min(x1 - x0, y1 - y0), 6):
+            rand += [im.getpixel((x0 + t, y0 + 1)), im.getpixel((x0 + 1, y0 + t)), im.getpixel((x1 - 2, y0 + t))]
+    return tuple(sorted(p[c] for p in rand)[len(rand) // 2] for c in range(3))
+
+
 def grundfarbe(name):
     """Farbe des Hintergrunds aus den Zellrändern; None bei weißem oder grauem Grund."""
     im = Image.open(os.path.join(QUELLE, name + ".webp")).convert("RGB")
-    rand = []
-    for k in range(16):
-        sx, sy = (k % 4) * ZELLE + RAND, (k // 4) * ZELLE + RAND
-        for t in range(0, INNEN, 6):
-            rand += [im.getpixel((sx + t, sy + 1)), im.getpixel((sx + 1, sy + t)), im.getpixel((sx + INNEN - 2, sy + t))]
-    f = tuple(sorted(p[c] for p in rand)[len(rand) // 2] for c in range(3))
-    return f if max(f) - min(f) > 40 else None
+    f = _randfarbe(im, REGELRASTER)
+    if max(f) - min(f) <= 40:
+        return None
+    boxen = raster(im, f)
+    return f if boxen is REGELRASTER else _randfarbe(im, boxen)
+
+
+def _trennlinie(p, grund):
+    return sum(p) >= 600 and max(abs(p[c] - grund[c]) for c in range(3)) > 60
+
+
+def raster(im, grund):
+    """Zellen (x0, y0, x1, y1) des Bogens, zeilenweise. Auf Farbe zieht die KI helle
+    Trennlinien, manchmal mit ungleich breiten Spalten (Platz für ein Etikett): dann gelten
+    diese Linien, sonst das 4 × 4-Raster."""
+    if not grund:
+        return REGELRASTER
+    px = im.load()
+    W, H = im.size
+
+    def laeufe(n, quer, f):
+        linie = [sum(1 for s in range(0, quer, 4) if _trennlinie(f(t, s), grund)) >= 0.9 * quer / 4 for t in range(n)]
+        out, t = [], 0
+        while t < n:
+            if linie[t]:
+                a = t
+                while t + 1 < n and linie[t + 1]:
+                    t += 1
+                out.append((a, t))
+            t += 1
+        if not out or out[0][0] > 2:
+            out.insert(0, (-1, -1))
+        if out[-1][1] < n - 3:
+            out.append((n, n))
+        return out
+
+    xs = laeufe(W, H, lambda t, s: px[t, s])
+    ys = laeufe(H, W, lambda t, s: px[s, t])
+    if len(xs) != 5 or len(ys) != 5:
+        return REGELRASTER
+    mitten = [(a + b) / 2 for a, b in xs[1:4] + ys[1:4]]
+    if all(abs(m - k * ZELLE) <= 4 for m, k in zip(mitten, (1, 2, 3, 1, 2, 3))):
+        return REGELRASTER
+    return [(xs[c][1] + 2, ys[r][1] + 2, xs[c + 1][0] - 1, ys[r + 1][0] - 1) for r in range(4) for c in range(4)]
+
+
+AUFKLEBER_RAND = 6   # so weit um Schild und Etikett wird übermalt (heller Rand, Schatten)
+
+
+def _aufkleber(p):
+    """Dunkle, kaum bunte Füllung von Nummernschild und Gefühls-Etikett."""
+    return max(p) < 130 and max(p) - min(p) < 50
+
+
+def _figur_am_aufkleber(p, grund, umriss=True):
+    """Was neben einem Aufkleber zur Figur gehört und stehen bleibt: Schleife (rosa, mit
+    `umriss` auch ihr dunkelroter Umriss), Haar und kräftige Zeichen (Funken, Zornesader,
+    Tropfen). Neben dem Schild oben rechts liegt keine Schleife, nur sein brauner Schatten."""
+    if _aufkleber(p):
+        return False   # die Füllung ist leicht rosa getönt, gehört aber zum Aufkleber
+    h, sat, v = colorsys.rgb_to_hsv(p[0] / 255, p[1] / 255, p[2] / 255)
+    hg = colorsys.rgb_to_hsv(*(c / 255 for c in grund))[0]
+    return ((_rosa(p) and v >= 0.45) or haar_gewicht(p) >= 0.3
+            or (umriss and (h <= 0.06 or h >= 0.9) and sat >= 0.5 and v <= 0.8)
+            or (sat >= 0.5 and v >= 0.6 and abs(h - hg) > 0.04))
+
+
+def aufkleber_weg(z, grund, fenster, bereich, umriss=True):
+    """Dunklen Aufkleber (Schild »1/4«, Etikett »Happy«) entfernen: zusammenhängende dunkle
+    Füllung, die im Fenster beginnt und im Bereich bleibt, zeilenweise geschlossen (Schrift,
+    Emoji): das wird ganz zur Grundfarbe. Im Ring von AUFKLEBER_RAND drumherum (heller Rand,
+    Schatten) alles außer der Figur."""
+    w, h = z.size
+    px = z.load()
+    fx0, fy0, fx1, fy1 = fenster
+    bx0, by0, bx1, by1 = bereich
+    saat = [(x, y) for y in range(max(0, fy0), min(h, fy1)) for x in range(max(0, fx0), min(w, fx1)) if _aufkleber(px[x, y])]
+    if len(saat) < 30:
+        return None
+    gesehen, offen = set(saat), deque(saat)
+    while offen:
+        x, y = offen.popleft()
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                u, v = x + dx, y + dy
+                if bx0 <= u < min(w, bx1) and by0 <= v < min(h, by1) and (u, v) not in gesehen and _aufkleber(px[u, v]):
+                    gesehen.add((u, v))
+                    offen.append((u, v))
+    zeilen = {}
+    for x, y in gesehen:
+        a, b = zeilen.get(y, (x, x))
+        zeilen[y] = (min(a, x), max(b, x))
+    maske = Image.new("L", (w, h), 0)
+    zm = ImageDraw.Draw(maske)
+    for y, (a, b) in zeilen.items():
+        zm.line([(a, y), (b, y)], fill=255)
+    kern = maske.load()
+    ring = maske.filter(ImageFilter.MaxFilter(2 * AUFKLEBER_RAND + 1)).load()
+    for y in range(h):
+        for x in range(w):
+            if kern[x, y] or (ring[x, y] and not _figur_am_aufkleber(px[x, y], grund, umriss)):
+                px[x, y] = grund
+    return (min(x for x, _ in gesehen), min(y for _, y in gesehen), max(x for x, _ in gesehen), max(y for _, y in gesehen))
+
+
+def mittig(z, grund):
+    """Zelle beliebiger Größe auf INNEN × INNEN: Figur (Zöpfe und Körper, Zeilen 150–235)
+    waagerecht in die Mitte, oben bündig, Rest in der Grundfarbe."""
+    w, h = z.size
+    px = z.load()
+    voll = [sum(1 for y in range(150, min(h, 236)) if math.dist(px[x, y], grund) > SCHLUESSEL_HG) >= 3 for x in range(w)]
+    # längster Lauf von Spalten mit Figur (Lücken bis 4 px), Ränder mit Linienresten zählen nicht
+    best, a, luecke = (0, w // 2, w // 2), None, 0
+    for x in range(w + 1):
+        if x < w and voll[x]:
+            a = x if a is None else a
+            luecke, ende = 0, x
+        elif a is not None:
+            luecke += 1
+            if luecke > 4 or x == w:
+                if ende - a > best[0]:
+                    best = (ende - a, a, ende)
+                a, luecke = None, 0
+    mitte = (best[1] + best[2]) / 2
+    lw = Image.new("RGB", (INNEN, INNEN), grund)
+    lw.paste(z, (round(INNEN / 2 - mitte), 0))
+    return lw
 
 
 def zellen(name, grund=None):
-    """16 Zellen eines Bogens: ohne Rasterlinien und Nummernschild (RGB)."""
+    """16 Zellen eines Bogens: ohne Rasterlinien und Nummernschild (RGB, INNEN × INNEN).
+    Im ungleichen Raster sitzt das Schild oben rechts, das Etikett (»Happy«) oben links."""
     im = Image.open(os.path.join(QUELLE, name + ".webp")).convert("RGB")
+    boxen = raster(im, grund)
     out, schilder = [], []
-    for k in range(16):
-        sx, sy = (k % 4) * ZELLE, (k // 4) * ZELLE
-        z = im.crop((sx + RAND, sy + RAND, sx + ZELLE - RAND, sy + ZELLE - RAND))
-        schilder.append(schild_weg(z, grund or (255, 255, 255)))
-        out.append(z)
+    for box in boxen:
+        z = im.crop(box)
+        if boxen is REGELRASTER:
+            schilder.append(schild_weg(z, grund or (255, 255, 255)))
+            out.append(z)
+            continue
+        w, h = z.size
+        schild = aufkleber_weg(z, grund, (w - 45, 0, w, 34), (w - 50, 0, w, 42), umriss=False)
+        aufkleber_weg(z, grund, (0, 0, 40, 60), (0, 0, 128, 64))
+        schilder.append(schild)
+        out.append(mittig(z, grund))
     return out, schilder
 
 
@@ -713,6 +884,80 @@ def haar_aus_vorlage(z, deckung, vorlage):
     return len(neu)
 
 
+INSEL_GROESSE = 3000   # kleinere, von der Figur getrennte Teile sind Zeichen (Funken, Herz, Tropfen)
+
+
+def _inseln(alpha, w, h):
+    """1 für Pixel, die nicht mit der Figur (größtes zusammenhängendes Stück) verbunden sind
+    und klein bleiben: Funken, Herz, Tropfen, Wölkchen. Sie behalten ihre Farbe."""
+    marke = [0] * (w * h)
+    stuecke = []
+    for start in range(w * h):
+        if alpha[start] <= 0 or marke[start]:
+            continue
+        n = len(stuecke) + 1
+        marke[start] = n
+        offen, groesse = [start], 0
+        while offen:
+            i = offen.pop()
+            groesse += 1
+            x, y = i % w, i // w
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    u, v = x + dx, y + dy
+                    if 0 <= u < w and 0 <= v < h:
+                        j = v * w + u
+                        if alpha[j] > 0 and not marke[j]:
+                            marke[j] = n
+                            offen.append(j)
+        stuecke.append(groesse)
+    if not stuecke:
+        return bytearray(w * h)
+    figur = stuecke.index(max(stuecke)) + 1
+    klein = {n + 1 for n, g in enumerate(stuecke) if n + 1 != figur and g < INSEL_GROESSE}
+    return bytearray(marke[i] in klein for i in range(w * h))
+
+
+def _orange_licht(p):
+    """Orange Licht auf Haar: Orange (Ton ab 0.04, die Haut ist rosiger, unter 0.03) und
+    kräftiger als Haut; oder ein dunkler, brauner Strich."""
+    h, sat, v = colorsys.rgb_to_hsv(p[0] / 255, p[1] / 255, p[2] / 255)
+    if not 0.03 <= h <= 0.13:
+        return False
+    return (h >= 0.04 and sat >= 0.3) or (v < 0.65 and sat >= 0.45)
+
+
+HAAR_UMFELD = 12   # so viele Haarpixel (von 81) um ein Pixel: es liegt am Haar
+SCHULTER = 136     # darunter beginnt der Blazer, der so orangebraun ist wie das Licht auf dem Haar
+
+
+def haar_ohne_vorlage(z, deckung, kopf):
+    """Ohne weiße Vorlage: orange beleuchtete Strähnen neben dem Gesicht bekommen den Haarton
+    der Umgebung und behalten ihre Helligkeit. Umgefärbt wird nur, was orange ist und am Haar
+    liegt (HAAR_UMFELD), oberhalb der Schultern (der Blazer ist auch orangebraun) und nicht im
+    Schädel (Stirn unter dem Pony bleibt Haut); Brille und Schleifen bleiben."""
+    w, h = z.size
+    px, dp = z.load(), deckung.load()
+    hb = bytearray(dp[i % w, i // w] > 0 and haar_gewicht(px[i % w, i // w]) >= 0.5 for i in range(w * h))
+    neu = {}
+    for y in range(1, min(h, SCHULTER)):
+        for x in range(w):
+            p = px[x, y]
+            if dp[x, y] == 0 or hb[y * w + x] or not _orange_licht(p) or rahmenrot(p):
+                continue
+            if im_schaedel(x, y, kopf):
+                continue
+            umfeld = sum(hb[yy * w + xx] for yy in range(max(0, y - 4), min(h, y + 5)) for xx in range(max(0, x - 4), min(w, x + 5)))
+            if umfeld < HAAR_UMFELD:
+                continue
+            H = _mittel_in(px, w, h, x, y, hb, (2, 4, 6))
+            s = min(SAUM_HELLER, _hell(p) / max(1.0, _hell(H)))
+            neu[(x, y)] = tuple(max(0, min(255, round(v * s))) for v in H)
+    for (x, y), f in neu.items():
+        px[x, y] = f
+    return len(neu)
+
+
 def schluessel(z, grund):
     """Farbschlüssel: gibt die Deckkraft (L-Bild) zurück. z bekommt die Figurfarben,
     der Hintergrund wird weiß (dann zählt er beim Farbangleich nicht mit)."""
@@ -749,10 +994,11 @@ def schluessel(z, grund):
         px[i % w, i // w] = f
     # Abglanz: im Saum die Farbe der Figur innen übernehmen, Helligkeit behalten
     innen = bytearray(alpha[i] >= 1.0 and ab[i] > SAUM for i in range(w * h))
+    insel = _inseln(alpha, w, h)
     abglanz = {}
     ton_grund = colorsys.rgb_to_hsv(*(c / 255 for c in B))[0]
     for i in range(w * h):
-        if alpha[i] <= 0 or ab[i] > SAUM:
+        if alpha[i] <= 0 or ab[i] > SAUM or insel[i]:
             continue
         x, y = i % w, i // w
         th, ts, _ = colorsys.rgb_to_hsv(*(c / 255 for c in px[x, y]))
@@ -787,12 +1033,13 @@ def grau_auf_weiss(rgba):
     return w.convert("L")
 
 
-def ausrichten(bild, ref_kopf, skala=None):
+def ausrichten(bild, ref_kopf, skala=None, box=KOPF):
     """(s, dx, dy), mit denen der Kopf des Bildes am besten auf dem Bezugskopf liegt.
 
     Maß: Summe der Grauwert-Unterschiede im Kopfausschnitt, je Pixel bei 60 gekappt
-    (eine winkende Hand im Ausschnitt soll nicht alles bestimmen)."""
-    x0, y0, x1, y1 = KOPF
+    (eine winkende Hand im Ausschnitt soll nicht alles bestimmen). box: anderer Ausschnitt,
+    ref_kopf ist dann dieser Ausschnitt des Bezugs."""
+    x0, y0, x1, y1 = box
     kappe = [min(v, 60) for v in range(256)]
     M = SUCHE + 24
     leinwaende = {}
@@ -883,12 +1130,20 @@ def main(uebersicht=None):
         quelle = a.get("quelle", name)
         grund = grundfarbe(quelle)
         roh, schilder = zellen(quelle, grund)
-        gebraucht = sorted({k for k, _ in a["takte"]})
-        deckung = [schluessel(z, grund) if grund else None for z in roh]
+        teile = a.get("teile") or {name: a}   # ein Bogen kann mehrere Animationen tragen
+        gebraucht = sorted({k for t in teile.values() for k, _ in t["takte"]})
+        deckung = [schluessel(z, grund) if grund and k in gebraucht else None for k, z in enumerate(roh)]
         if grund and a.get("vorlage"):
             vorlage, _ = zellen(a["vorlage"])
-            umgefaerbt = [haar_aus_vorlage(z, deckung[k], vorlage[k]) for k, z in enumerate(roh)]
+            umgefaerbt = [haar_aus_vorlage(z, deckung[k], vorlage[k]) if k in gebraucht else 0 for k, z in enumerate(roh)]
             print(name, "Haar nach Vorlage umgefärbt (px je Bild):", umgefaerbt)
+        elif grund:
+            umgefaerbt = []
+            for k, z in enumerate(roh):
+                if k in gebraucht:
+                    _, wi, bx, by = brillen_lage(z, ref_brille)
+                    umgefaerbt.append(haar_ohne_vorlage(z, deckung[k], (wi, bx, by)))
+            print(name, "Haar ohne Vorlage umgefärbt (px je Bild):", umgefaerbt)
         for z in roh:
             farben_angleichen(z, ref_farben)
         # Bluse: ein Farbstich je Bogen (Median der Bilder), gleich für alle Bilder, damit nichts flackert
@@ -902,6 +1157,10 @@ def main(uebersicht=None):
         bilder, lagen, brillen = [], [], []
         for k in range(16):
             z = roh[k]
+            if k not in gebraucht:
+                bilder.append(Image.new("RGBA", (INNEN, INNEN), (0, 0, 0, 0)))
+                brillen.append("–")
+                continue
             treffer, wi, bx, by = brillen_lage(z, ref_brille)
             if treffer >= BRILLE_TREFFER:
                 oberkante_ziehen(z, wi, bx, by, farbe)
@@ -916,7 +1175,17 @@ def main(uebersicht=None):
             bilder.append(b)
         # Größe je Bogen: Mittel der gebrauchten Bilder; je Bild nur noch verschieben
         skala = sorted(ausrichten(bilder[k], ref_kopf)[0] for k in gebraucht)[len(gebraucht) // 2]
-        roh_lagen = [ausrichten(bilder[k], ref_kopf, skala) for k in range(16)]
+        roh_lagen = [ausrichten(bilder[k], ref_kopf, skala) if k in gebraucht else (skala, 0, 0) for k in range(16)]
+        if a.get("anker") == "koerper":
+            # erstes Bild nach dem Kopf (passt zu den anderen Bögen), alle übrigen nach seinem Körper
+            k0 = gebraucht[0]
+            b0 = skaliert(bilder[k0], skala)
+            lw = Image.new("RGBA", (INNEN, INNEN), (0, 0, 0, 0))
+            o = (INNEN - b0.width) // 2
+            lw.paste(b0, (o + roh_lagen[k0][1], o + roh_lagen[k0][2]))
+            ref_koerper = grau_auf_weiss(lw).crop(KOERPER)
+            roh_lagen = [ausrichten(bilder[k], ref_koerper, skala, KOERPER) if k in gebraucht else (skala, 0, 0)
+                         for k in range(16)]
         # Die Bögen stehen schon fast deckungsgleich: um 1 px abweichende Lagen sind Messfehler
         # (blinzelnde Augen, geneigter Kopf) und rasten auf die gemeinsame Lage ein
         mx = sorted(roh_lagen[k][1] for k in gebraucht)[len(gebraucht) // 2]
@@ -931,8 +1200,9 @@ def main(uebersicht=None):
             zelle.paste(b, (o + dx, o + dy))   # leere Zelle: einfach hineinkopieren (auch über den Rand)
             bilder[k] = zelle
             lagen.append((s, dx, dy))
-        folge = list(dict.fromkeys(k for k, _ in a["takte"]))
-        neu_anteil = beruhigen(bilder, folge)
+        neu_anteil = []
+        for t in teile.values():
+            neu_anteil += beruhigen(bilder, list(dict.fromkeys(k for k, _ in t["takte"])))
         # Unterkante gerade: so hoch wie die höchste der gebrauchten Bilder
         schnitt = min(unterkante(bilder[k]) for k in gebraucht)
         sheet = Image.new("RGBA", (4 * ZELLE, 4 * ZELLE), (0, 0, 0, 0))
@@ -944,9 +1214,10 @@ def main(uebersicht=None):
         # WebP mit Alpha: ein Fünftel der PNG-Größe, Unterschied mit bloßem Auge nicht zu sehen
         sheet.save(os.path.join(ZIEL, name + ".webp"), quality=90, alpha_quality=95, method=6)
         boegen[name] = sheet
-        frames = [k for k, n in a["takte"] for _ in range(n)]
-        meta["animationen"][name] = {"bild": f"/begleiterin/illustriert/{name}.webp", "frames": frames,
-                                     "ms": a["ms"], "schleife": a["schleife"]}
+        for tname, t in teile.items():
+            frames = [k for k, n in t["takte"] for _ in range(n)]
+            meta["animationen"][tname] = {"bild": f"/begleiterin/illustriert/{name}.webp", "frames": frames,
+                                          "ms": t["ms"], "schleife": t["schleife"]}
         fehlt = [k + 1 for k, s in enumerate(schilder) if s is None]
         print(name, "Quelle:", quelle, "Grund:", grund or "weiß", "Schilder weg:", 16 - len(fehlt), "fehlt:", fehlt, "Schnitt:", schnitt)
         print("   Bluse Stich:", stich, " neu je Bild (%):", neu_anteil)

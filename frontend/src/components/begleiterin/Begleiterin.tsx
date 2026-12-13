@@ -3,7 +3,8 @@
  * Die Begleiterin unten rechts in Werkzeugen. Sie sagt Tipps der Sims in einer
  * Sprechblase (components/begleiterin/Tipp.tsx). Ein Klick auf sie öffnet ihr
  * Menü: Kurzhilfe zum Werkzeug (lib/featureHelp.ts), den Wiki-Eintrag zum
- * Feature in einer Schublade und den Weg ins Wiki. An/aus in der Seitenleiste.
+ * Feature in einer Schublade und den Weg ins Wiki. An/aus in der Seitenleiste, ihr
+ * Aussehen (Pixel oder gezeichnet, LexiFigur.tsx) unten in ihrem Menü.
  *
  * Was sie gerade spielt (Bilder: scripts/begleiterin/zeichne.py), in dieser Reihenfolge:
  * 1. eine Aktion: Tipp oder Hilfe-Frage → »Hi! Listen!« (hüpft, Ausrufezeichen, winkt),
@@ -14,6 +15,7 @@
  * 3. sonst ihr Grundzustand: Menü offen → hört zu, Maus über ihr → schmunzelt,
  *    lange keine Eingabe → liest, noch länger → schläft; sonst Ruhe, die Augen
  *    folgen der Maus (ist sie ein paar Sekunden still, schaut sie sich einmal um).
+ * Gezeichnet spielt sie dieselben Momente mit ihren Abläufen (ILLUSTRIERT_FUER).
  */
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -24,14 +26,18 @@ import { useBegleiterin } from "@/contexts/BegleiterinContext";
 import { FEATURE_HELP } from "@/lib/featureHelp";
 import {
   LESEN_AB, SCHLAFEN_AB, UMSCHAUEN_AB, SCHWINDEL_KLICKS, SCHWINDEL_MS, blickZu, redeDauer,
-  type AnimationName, type BegleitAktion, type Blick,
+  type AnimationName, type Aussehen, type BegleitAktion, type Blick,
 } from "@/lib/begleiterin";
 import { Schublade } from "@/components/sitzung/Schublade";
 import { WikiAnsicht } from "@/components/wiki/WikiAnsicht";
-import { Sprite } from "./Sprite";
+import { LexiFigur } from "./LexiFigur";
 
 const GRUSS_KEY = "hp_begleiterin_gruss";
 const MENUE_FRAGE = "Wobei kann ich helfen?";
+const AUSSEHEN_WAHL: { wert: Aussehen; label: string }[] = [
+  { wert: "pixel", label: "Pixel" },
+  { wert: "illustriert", label: "Gezeichnet" },
+];
 
 function schonGegruesst(feature: string): boolean {
   try {
@@ -43,7 +49,7 @@ function schonGegruesst(feature: string): boolean {
 }
 
 export function Begleiterin() {
-  const { bereit, feature, nachricht, sage, verstumme, umschalten, aufDerBuehne, wunsch } = useBegleiterin();
+  const { bereit, feature, nachricht, sage, verstumme, umschalten, aussehen, setAussehen, aufDerBuehne, wunsch } = useBegleiterin();
   const { auth } = useAuth();
   const [menue, setMenue] = useState<"zu" | "menue" | "hilfe">("zu");
   const [wiki, setWiki] = useState(false);
@@ -202,6 +208,14 @@ export function Begleiterin() {
                 {seite && <button type="button" className="text-left text-accent hover:underline" onClick={wikiAuf}>📖 Wiki: {seite.titel}</button>}
                 {!hilfe && !seite && <p className="text-muted">Zu diesem Werkzeug habe ich noch nichts gesammelt.</p>}
                 {auth && <Link href="/wiki" className="text-accent hover:underline" onClick={() => setMenue("zu")}>🔎 Im Wiki stöbern</Link>}
+                <div role="group" aria-label="Aussehen" className="flex items-center gap-1.5 mt-1">
+                  <span className="text-xs text-muted">Aussehen:</span>
+                  {AUSSEHEN_WAHL.map(w => (
+                    <button key={w.wert} type="button" aria-pressed={aussehen === w.wert}
+                      className={`chip ${aussehen === w.wert ? "chip-on" : ""}`}
+                      onClick={() => { setAussehen(w.wert); spiele("hallo"); }}>{w.label}</button>
+                  ))}
+                </div>
                 <button type="button" className="self-start mt-1 text-xs text-muted hover:text-fg" onClick={umschalten}>
                   Ausschalten (wieder an: mein Gesicht in der Seitenleiste)
                 </button>
@@ -242,7 +256,7 @@ export function Begleiterin() {
           title={tooltip} onClick={angeklickt}
           onPointerEnter={() => setMaus(true)} onPointerLeave={() => setMaus(false)}
           className="pointer-events-auto rounded-2xl focus-visible:outline-2 focus-visible:outline-accent hover:-translate-y-0.5 transition-transform">
-          <Sprite key={aktion?.id ?? anim} animation={anim} onEnde={aktionZuEnde} blick={anim === "idle" ? blick : null} />
+          <LexiFigur key={`${aussehen}-${aktion?.id ?? anim}`} animation={anim} onEnde={aktionZuEnde} blick={anim === "idle" ? blick : null} />
         </button>
       </div>
 

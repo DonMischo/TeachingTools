@@ -1,7 +1,9 @@
 "use client";
 /**
- * Begleiterin an/aus (pro Browser gemerkt) und was sie gerade sagt.
+ * Begleiterin an/aus und ihr Aussehen (beides pro Browser gemerkt) und was sie gerade sagt.
  *
+ * - `aussehen`: "pixel" (Pixelfigur, Standard) oder "illustriert" (gezeichnete Lexi
+ *   aus den KI-Bögen); umgestellt in ihrem Menü (`setAussehen`).
  * - `sage({ text, titel })` zeigt eine Sprechblase und gibt eine id zurück;
  *   `verstumme(id)` nimmt genau diese wieder weg (eine neuere bleibt stehen).
  * - `aktionen`: Knöpfe in der Blase (Ja/Nein bei Hilfe-Angeboten, siehe
@@ -17,9 +19,10 @@
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { begleiterinSichtbar, featureAusPfad, type BegleitAktion } from "@/lib/begleiterin";
+import { AUSSEHEN, begleiterinSichtbar, featureAusPfad, type Aussehen, type BegleitAktion } from "@/lib/begleiterin";
 
 const LS_KEY = "hp_begleiterin";
+const LS_AUSSEHEN = "hp_begleiterin_aussehen";
 
 /** Knopf in der Sprechblase; nach dem Klick geht die Blase zu. */
 export interface Aktion { label: string; wirkung: () => void }
@@ -29,6 +32,8 @@ type NeueNachricht = { text: string; titel?: string; art?: Nachricht["art"]; akt
 interface Wert {
   an: boolean;
   umschalten: () => void;
+  aussehen: Aussehen;
+  setAussehen: (a: Aussehen) => void;
   sichtbar: boolean;
   bereit: boolean;
   feature: string | null;
@@ -48,6 +53,7 @@ const Ctx = createContext<Wert | null>(null);
 export function BegleiterinProvider({ children }: { children: ReactNode }) {
   const pfad = usePathname() ?? "";
   const [an, setAn] = useState(true);
+  const [aussehen, setAussehenState] = useState<Aussehen>("pixel");
   const [nachricht, setNachricht] = useState<Nachricht | null>(null);
   const [featureOverride, setFeature] = useState<string | null>(null);
   const [buehne, setAufDerBuehne] = useState(0);
@@ -56,7 +62,16 @@ export function BegleiterinProvider({ children }: { children: ReactNode }) {
 
   // Nur lesen; geschrieben wird beim Umschalten (sonst überschreibt StrictMode den Stand).
   useEffect(() => {
-    try { if (localStorage.getItem(LS_KEY) === "0") setAn(false); } catch { /* privat */ }
+    try {
+      if (localStorage.getItem(LS_KEY) === "0") setAn(false);
+      const a = localStorage.getItem(LS_AUSSEHEN);
+      if ((AUSSEHEN as readonly string[]).includes(a ?? "")) setAussehenState(a as Aussehen);
+    } catch { /* privat */ }
+  }, []);
+
+  const setAussehen = useCallback((a: Aussehen) => {
+    setAussehenState(a);
+    try { localStorage.setItem(LS_AUSSEHEN, a); } catch { /* privat */ }
   }, []);
 
   const umschalten = useCallback(() => {
@@ -83,14 +98,14 @@ export function BegleiterinProvider({ children }: { children: ReactNode }) {
   const sichtbar = begleiterinSichtbar(pfad);
   const feature = featureOverride ?? featureAusPfad(pfad);
   const wert = useMemo<Wert>(() => ({
-    an, umschalten, sichtbar, bereit: an && sichtbar, feature, nachricht, sage, verstumme, setFeature,
+    an, umschalten, aussehen, setAussehen, sichtbar, bereit: an && sichtbar, feature, nachricht, sage, verstumme, setFeature,
     aufDerBuehne: buehne > 0, setAufDerBuehne, wunsch, zeige,
-  }), [an, umschalten, sichtbar, feature, nachricht, sage, verstumme, buehne, wunsch, zeige]);
+  }), [an, umschalten, aussehen, setAussehen, sichtbar, feature, nachricht, sage, verstumme, buehne, wunsch, zeige]);
   return <Ctx.Provider value={wert}>{children}</Ctx.Provider>;
 }
 
 const AUS: Wert = {
-  an: false, umschalten: () => {}, sichtbar: false, bereit: false, feature: null, nachricht: null,
+  an: false, umschalten: () => {}, aussehen: "pixel", setAussehen: () => {}, sichtbar: false, bereit: false, feature: null, nachricht: null,
   sage: () => 0, verstumme: () => {}, setFeature: () => {},
   aufDerBuehne: false, setAufDerBuehne: () => {}, wunsch: null, zeige: () => {},
 };

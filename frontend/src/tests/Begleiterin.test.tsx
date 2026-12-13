@@ -247,6 +247,37 @@ describe("Begleiterin", () => {
     }
   });
 
+  it("Aussehen: im Menü »Gezeichnet«, gemerkt; sie spielt das gezeichnete Gegenstück", () => {
+    sessionStorage.setItem("hp_begleiterin_gruss", JSON.stringify(["vulkan"]));
+    aufbauen();
+    const knopf = screen.getByLabelText("Lexi: Hilfe öffnen");
+    const gezeichnet = () => knopf.querySelector<HTMLElement>("[data-animation]")?.dataset.animation;
+    expect(gezeichnet()).toBeUndefined();
+    fireEvent.click(knopf);
+    expect(screen.getByRole("button", { name: "Pixel" }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Gezeichnet" }));
+    expect(localStorage.getItem("hp_begleiterin_aussehen")).toBe("illustriert");
+    expect(screen.getByRole("button", { name: "Gezeichnet" }).getAttribute("aria-pressed")).toBe("true");
+    expect(gezeichnet()).toBe("hiListen");   // winkt zur Begrüßung
+    fireEvent.click(screen.getByText("gelöst"));
+    expect(gezeichnet()).toBe("freuen");
+    fireEvent.click(screen.getByRole("button", { name: "Pixel" }));
+    expect(localStorage.getItem("hp_begleiterin_aussehen")).toBe("pixel");
+    expect(gezeichnet()).toBeUndefined();
+  });
+
+  it("bleibt nach dem Neuladen gezeichnet, in Ruhe mit Blinzeln; ein unbekannter Wert gilt als Pixel", () => {
+    sessionStorage.setItem("hp_begleiterin_gruss", JSON.stringify(["vulkan"]));
+    localStorage.setItem("hp_begleiterin_aussehen", "illustriert");
+    const { unmount } = aufbauen();
+    const figur = () => screen.getByLabelText("Lexi: Hilfe öffnen").querySelector<HTMLElement>("[data-frame]")!;
+    expect(figur().dataset.animation).toBe("ruhe");
+    unmount();
+    localStorage.setItem("hp_begleiterin_aussehen", "anime");
+    aufbauen();
+    expect(figur().dataset.animation).toBeUndefined();
+  });
+
   it("steht nicht auf Seiten außerhalb der Werkzeuge", () => {
     pfad = "/klassen";
     aufbauen();
@@ -267,6 +298,13 @@ describe("(?)-Hilfe auf den Übersichten", () => {
     fireEvent.click(screen.getByLabelText("Hilfe zu Vulkane"));
     expect(screen.getByRole("dialog", { name: "Hilfe zu Vulkane" })).toBeTruthy();
     expect(screen.getByTestId("hilfe-begleiterin")).toBeTruthy();
+  });
+
+  it("im gewählten Aussehen", () => {
+    localStorage.setItem("hp_begleiterin_aussehen", "illustriert");
+    hilfe();
+    fireEvent.click(screen.getByLabelText("Hilfe zu Vulkane"));
+    expect(screen.getByTestId("hilfe-begleiterin").querySelector<HTMLElement>("[data-animation]")?.dataset.animation).toBe("ruhe");
   });
 
   it("ohne sie, wenn sie ausgeschaltet ist", () => {

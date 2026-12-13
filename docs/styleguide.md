@@ -178,7 +178,7 @@ Auswertung jederzeit: Auf Host-Seiten öffnet sie `AuswertungKnopf`, in Sims das
 
 `components/begleiterin/Tipp.tsx`, `components/begleiterin/Begleiterin.tsx`
 
-Die Begleiterin (Pixelfigur unten rechts) steht in jedem Werkzeug und unter `/play`. Ausnahmen: Host-/Beamer-Seiten und die Werkzeuge in `OHNE_BEGLEITERIN` (`lib/begleiterin.ts`, derzeit die Umfrage `barometer`). Sie kommt aus der `AppShell`, kein Werkzeug baut sie selbst ein. Ein Klick auf sie zeigt die Kurzhilfe (`lib/featureHelp.ts`) und den Wiki-Eintrag zum Feature. In der Seitenleiste schaltet ihr Gesicht sie an (farbig) und aus (grau).
+Die Begleiterin (Pixelfigur unten rechts) steht in jedem Werkzeug und unter `/play`. Ausnahmen: Host-/Beamer-Seiten und die Werkzeuge in `OHNE_BEGLEITERIN` (`lib/begleiterin.ts`, derzeit die Umfrage `barometer`). Sie kommt aus der `AppShell`, kein Werkzeug baut sie selbst ein. Ein Klick auf sie zeigt die Kurzhilfe (`lib/featureHelp.ts`) und den Wiki-Eintrag zum Feature. In der Seitenleiste schaltet ihr Gesicht sie an (farbig) und aus (grau). Unten in ihrem Menü wählt man ihr Aussehen: »Pixel« oder »Gezeichnet« (`aussehen` im Kontext, `components/begleiterin/LexiFigur.tsx`). Die Begleiterin und die (?)-Hilfe zeigen sie über `LexiFigur`, damit sie zur Wahl passt; Pixel-Welten (Bestiarium, Play-Along-Tanz) behalten die Pixelfigur.
 
 **Tipps einer Sim** laufen über `<Tipp>`, nicht über eine eigene Zeile:
 

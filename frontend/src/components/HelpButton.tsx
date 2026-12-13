@@ -5,7 +5,7 @@ import { HelpCircle } from "lucide-react";
 import { FEATURE_HELP } from "@/lib/featureHelp";
 import { useBegleiterin } from "@/contexts/BegleiterinContext";
 import { redeDauer } from "@/lib/begleiterin";
-import { Sprite } from "@/components/begleiterin/Sprite";
+import { LexiFigur } from "@/components/begleiterin/LexiFigur";
 
 /**
  * Kleines (?)-Symbol, das eine Kurzhilfe zum jeweiligen Feature öffnet.
@@ -94,7 +94,7 @@ function HilfeBegleiterin({ text }: { text: string }) {
   }, [text]);
   return (
     <div data-testid="hilfe-begleiterin" className="absolute -top-16 -right-6 z-10 pointer-events-none">
-      <Sprite animation={redet ? "reden" : "idle"} groesse={96} />
+      <LexiFigur animation={redet ? "reden" : "idle"} groesse={96} />
     </div>
   );
 }
