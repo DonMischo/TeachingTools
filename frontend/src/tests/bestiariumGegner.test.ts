@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { KARTEN, karteMit } from "@/lib/bestiarium/daten";
+import { KARTEN, karteMit, SPIELBARE_REGIONEN } from "@/lib/bestiarium/daten";
+import { beuteKarte, gewinnKarte, leererStand, schenkKarte, tauschen, zuHaben } from "@/lib/bestiarium/stand";
 import { deckGueltig } from "@/lib/bestiarium/duell";
-import { besteDeck, gegnerDeck, kraftVergleich, studiertVon, trainerAusruestung, trainerSchwere, trainerSterne, TRAINER_STERNE } from "@/lib/bestiarium/deck";
+import { besteDeck, gegnerDeck, kraftVergleich, STERN_PROZENT, studiertVon, trainerAusruestung, trainerSchwere, trainerSterne, TRAINER_STERNE } from "@/lib/bestiarium/deck";
 import { fokusText, HUETER_RANG, kannDuell, kiFuerRang, TRAINER, wesenFokus, wesenRang } from "@/lib/bestiarium/gegner";
 import { DORFLEUTE, KARTEN_DER_REGIONEN } from "@/lib/bestiarium/welt";
 import { KARTEN_MAX, STUFEN } from "@/lib/bestiarium/stufen";
@@ -12,10 +13,11 @@ describe("Gegner mit Stufe und Schwerpunkt", () => {
       for (const region of ["village", "forest", "castle"]) {
         const d = gegnerDeck(region, null, false, st.nr);
         expect(d.length, `${region} ${st.nr}`).toBe(st.karten);
-        // Trainer: Sterne je Karte wie die Obergrenze ihrer Stufe (stärkere etwas mehr); Hüter nach TRAINER_STERNE +0,3; nie mehr als drei je Karte
+        // Trainer: Sterne je Karte wie die Obergrenze ihrer Stufe, ohne Dreisterne höchstens zwei; Hüter nach TRAINER_STERNE +0,3; nie mehr als drei je Karte
         const sterne = (ids: string[]) => ids.reduce((n, id) => n + (KARTEN.find(k => k.id === id)?.sterne ?? 0), 0);
         expect(deckGueltig(d, 999, st.karten), `${region} ${st.nr}`).toBe(true);
-        expect(sterne(d), `${region} ${st.nr}`).toBeLessThanOrEqual(Math.round(st.karten * trainerSterne(region, st.nr)));
+        expect(sterne(d), `${region} ${st.nr}`).toBeLessThanOrEqual(Math.round(st.karten * trainerSterne(st.nr)));
+        expect(d.some(id => karteMit(id)?.sterne === 3), `${region} ${st.nr}`).toBe(false);
         const h = gegnerDeck(region, null, true, st.nr);
         expect(deckGueltig(h, 999, st.karten), `Hüter ${region} ${st.nr}`).toBe(true);
         expect(sterne(h), `Hüter ${region} ${st.nr}`).toBeLessThanOrEqual(Math.min(st.sterneMax, Math.round(st.karten * (TRAINER_STERNE[st.nr - 1] + 0.3))));
@@ -142,26 +144,51 @@ describe("Schwache Wesen mit kleinem Deck", () => {
 });
 
 describe("Trainer spielen so stark wie eine Spielerin ihrer Stufe", () => {
-  const alle = KARTEN.map(k => k.id);
   const sterne = (d: string[]) => d.reduce((n, id) => n + (karteMit(id)?.sterne ?? 0), 0) / d.length;
-  it("innerhalb einer Stufe sind die Leute im dritten Gebiet schwerer als im ersten, das Plus wächst mit der Stufe", () => {
+  // Gebiete, die eine Spielerin der Stufe erreicht hat: je Stufe drei, Lehrlinge die ersten drei
+  const basis = SPIELBARE_REGIONEN.filter(r => !r.startsWith("village_"));
+  const erreicht = (nr: number) => new Set<string>(basis.slice(0, 3 * nr));
+  it("innerhalb einer Stufe sind die Leute im dritten Gebiet schwerer als im ersten; das Plus kommt als Ausrüstung", () => {
     expect(trainerSchwere("village", 1)).toBe(0);
     expect(trainerSchwere("waters", 1)).toBe(1);
     expect(trainerSchwere("city", 2)).toBe(0.5);
-    expect(trainerSterne("village", 1)).toBeCloseTo(STUFEN[0].sterneSchnitt, 5);
-    expect(trainerSterne("castle", 3) - STUFEN[2].sterneSchnitt).toBeCloseTo(0.18, 5);
-    expect(trainerSterne("mythic_forest", 5)).toBe(3);
+    expect(trainerSterne(1)).toBe(2);
+    expect(trainerSterne(5)).toBe(2);
+    // +0,1 Sterne je Karte auf Lehrling, +0,25 auf Erzmeister; ein Stern ist STERN_PROZENT wert
+    expect(trainerAusruestung(1, 1) - trainerAusruestung(1, 0)).toBe(Math.round(0.1 * STERN_PROZENT));
+    expect(trainerAusruestung(5, 1) - trainerAusruestung(5, 0)).toBe(Math.round(0.25 * STERN_PROZENT));
+    expect(trainerAusruestung(3, 0, 0.5)).toBeGreaterThan(trainerAusruestung(3, 0));
   });
-  it("mit studierten Karten und Ausrüstung kommt jeder Trainer an ein gut gebautes Deck seiner Stufe heran (nie deutlich schwächer)", () => {
+  it("Trainer haben keine Dreisterne-Karten und kommen mit studierten Karten und Ausrüstung an eine Spielerin ihrer Stufe heran", () => {
     for (const [key, t] of Object.entries(TRAINER)) {
       const st = STUFEN[t.rang - 1], n = st.karten, region = key.split(":")[0];
       const gd = gegnerDeck(region, null, false, t.rang, t.fokus, n, undefined, st.nr, 0);
-      // die Spielerin: das stärkste Deck aus allen Karten im Rahmen ihrer Stufe, ein Viertel studiert, Ausrüstung wie ein Trainer
-      const mein = besteDeck(alle, undefined, Math.floor(n * st.sterneSchnitt), n, st.dreiMax);
+      expect(gd.some(id => karteMit(id)?.sterne === 3), key).toBe(false);
+      expect(sterne(gd), key).toBeLessThanOrEqual(trainerSterne(t.rang) + 1e-9);
+      // die Spielerin: das stärkste Deck aus den Karten der Gebiete, die sie erreicht hat (Dreisterne nur so viele, wie die Stufe erlaubt:
+      // aus Verliesen und von Hütern dieser Gebiete), ein Viertel studiert, Ausrüstung wie ein Trainer derselben Stufe
+      const pool = KARTEN.filter(k => erreicht(st.nr).has(k.herkunft ?? k.region)).map(k => k.id);
+      const mein = besteDeck(pool, undefined, Math.floor(n * st.sterneSchnitt), n, st.dreiMax);
       const v = kraftVergleich(gd, mein, { studiert: mein.slice(0, Math.round(n / 4)), prozent: trainerAusruestung(t.rang),
-        studiertGegner: studiertVon(gd, { rang: t.rang, schluessel: key }), prozentGegner: trainerAusruestung(t.rang) }).verhaeltnis;
-      expect(v, key).toBeGreaterThanOrEqual(0.88);
-      expect(sterne(gd), key).toBeLessThanOrEqual(Math.round(n * trainerSterne(region, t.rang)) / n + 1e-9);
+        studiertGegner: studiertVon(gd, { rang: t.rang, schluessel: key }), prozentGegner: trainerAusruestung(t.rang, trainerSchwere(region, t.rang)) }).verhaeltnis;
+      expect(v, key).toBeGreaterThanOrEqual(0.85);
     }
+  });
+});
+
+describe("Dreisterne-Karten gibt es nur einmal", () => {
+  const drei = KARTEN.find(k => k.sterne === 3)!.id, zwei = KARTEN.find(k => k.sterne === 2)!.id;
+  it("ein zweiter Gewinn, eine Beute oder ein Tausch bringt keine Kopie", () => {
+    let s = gewinnKarte(leererStand(), drei, 1).stand;
+    s = gewinnKarte(s, drei, 2).stand;
+    s = schenkKarte(s, drei).stand;
+    expect(s.kopien?.[drei]).toBeUndefined();
+    expect(zuHaben(s, drei)).toBe(false);
+    expect(beuteKarte([drei], s, () => 0)).toBeNull();
+    // Zweisterne bleiben, wie sie sind: doppelt und tauschbar
+    let z = gewinnKarte(gewinnKarte(leererStand(), zwei, 1).stand, zwei, 2).stand;
+    expect(z.kopien?.[zwei]).toBe(1);
+    z = tauschen({ ...z, karten: { ...z.karten, [drei]: "getroffen" } }, zwei, drei);
+    expect(z.kopien?.[drei]).toBeUndefined();
   });
 });

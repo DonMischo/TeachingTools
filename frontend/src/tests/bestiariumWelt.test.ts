@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { KARTEN, karteMit, SPIELBARE_REGIONEN, type Karte } from "@/lib/bestiarium/daten";
-import { besteDeck,  } from "@/lib/bestiarium/deck";
+import { besteDeck, trainerAusruestung } from "@/lib/bestiarium/deck";
 import { sterneMax, sterneVerdient, STUFEN, stufeVon } from "@/lib/bestiarium/stufen";
 import { besterWert, DECK_STERNE, deckGueltig, legen, neuesDuell, passen, summe, wertAn, wuerfleRegeln, type Duell, type OrtArt } from "@/lib/bestiarium/duell";
 import { begegnungBeimErscheinen, besucht, gewinnKarte, leererStand, mitStufe, RITUAL_PAUSE_MS, SUCH_PAUSE_MS, versteckt, vorlageLoeschen, vorlageSpeichern, type Stand } from "@/lib/bestiarium/stand";
@@ -124,7 +124,9 @@ describe("Wesen suchen: Standorte, Gerüchte, Flucht, Spürsinn", () => {
     expect(ohne.every(x => !brauchtGeruecht(x.karte))).toBe(true);
     // Nach einem Gerücht steht das Wesen fest an seinem Platz. Nennt das Gerücht ein Versteck, zeigt es sich erst, wenn man es untersucht.
     const plan = wesenPlan(welt, "village", ws);
-    const seltene = ws.filter(k => k.sterne === 3);
+    // Dreisterne-Wesen zeigen sich draußen nie, auch nicht nach einem Gerücht (nur im Verlies und beim Hüter)
+    for (const k of ws.filter(x => x.sterne === 3)) expect(sichtbareWesen(welt, "village", ws, mitStufe(leererStand(), k.id, "geruecht"), () => true).some(x => x.karte.id === k.id), k.id).toBe(false);
+    const seltene = ws.filter(k => k.sterne === 2);
     const imKern = seltene.find(k => { const h = plan.heim.get(k.id)!; return h.ort === "village" && !h.art; })!;
     const amVersteck = seltene.find(k => !!plan.heim.get(k.id)!.art)!;
     expect(imKern && amVersteck).toBeTruthy();
@@ -445,7 +447,9 @@ describe("Faires Duell: Aufstellung wählen, dann Stärke vergleichen", () => {
     expect(sterne(lehrling)).toBeLessThanOrEqual(STUFEN[0].sterneSchnitt);   // so viele, wie eine Spielerin der Stufe auch hat
     // über alle Schwerpunkte gemittelt (ein einzelnes Deck hängt von der zufälligen Auswahl ab): Meister spielen stärkere Karten
     const mittel = (r: number, e?: number) => (["phy", "mag", "int", "elu", "soc"] as const).reduce((x, w) => x + sterne(gegnerDeck("village", null, false, r, w, 12, undefined, e)), 0) / 5;
-    expect(mittel(3, 3)).toBeGreaterThan(mittel(1));
+    // Sterne: höchstens zwei (Trainer haben keine Dreisterne); Meister bringen mehr Ausrüstung mit
+    expect(mittel(3, 3)).toBeGreaterThanOrEqual(mittel(1));
+    expect(trainerAusruestung(3)).toBeGreaterThan(trainerAusruestung(1));
     const stadt = gegnerDeck("city", null, false, 1, "elu", 12);
     expect(stadt.every(id => ["village", "forest", "castle", "graveyard", "waters"].includes(karteMit(id)!.herkunft ?? karteMit(id)!.region))).toBe(true);   // herkunft: Wesen in Kulturdörfern
   });
@@ -521,14 +525,18 @@ describe("Begegnungen, Verstecke, Rituale", () => {
     // fest je Stelle und Versuch
     expect(durchsuche(welt, "village", ws, leererStand(), st[0].nr, () => true)).toEqual(durchsuche(welt, "village", ws, leererStand(), st[0].nr, () => true));
   });
-  it("Rituale rufen starke Wesen: drei Sterne oder legendär, das Feuer immer, danach eine Pause", () => {
-    for (const region of ["village", "forest", "mountains"] as const) {
+  it("Rituale rufen Legenden mit einem oder zwei Sternen (Dreisterne nie), das Feuer immer, danach eine Pause", () => {
+    const mitLegende = SPIELBARE_REGIONEN.filter(r => wesenIn(r).some(k => k.begegnung === "legendary_duel" && k.sterne < 3));
+    expect(mitLegende.length).toBeGreaterThan(2);
+    const ohne = SPIELBARE_REGIONEN.find(r => !mitLegende.includes(r));
+    if (ohne) { const f = stellen(welt, ohne).find(x => x.tat === "feuer"); if (f) expect(rufe(welt, ohne, wesenIn(ohne), leererStand(), f.nr, "feuer", () => true).art).toBe("still"); }
+    for (const region of mitLegende.slice(0, 3)) {
       const w = wesenIn(region);
       const feuer = stellen(welt, region).find(x => x.tat === "feuer") ?? stellen(welt, region)[0];
       const r = rufe(welt, region, w, leererStand(), feuer.nr, "feuer", () => true);
       expect(r.art, region).toBe("wesen");
       if (r.art !== "wesen") continue;
-      expect(r.karte.sterne >= 3 || r.karte.begegnung === "legendary_duel").toBe(true);
+      expect(r.karte.sterne < 3 && r.karte.begegnung === "legendary_duel").toBe(true);
       const s: Stand = { ...leererStand(), ritual: besucht(undefined, `${region}:${feuer.nr}`, 5000) };
       expect(rufe(welt, region, w, s, feuer.nr, "feuer", () => true, new Set(), 5000 + RITUAL_PAUSE_MS - 1).art).toBe("ruht");
       // steht das Wesen noch da, antwortet es wieder (ohne neues Ritual)

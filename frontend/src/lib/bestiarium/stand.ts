@@ -168,11 +168,18 @@ export function gewinnKarte(s: Stand, id: string, jetzt = Date.now()): { stand: 
   // gewonnen: Das Wesen verlässt die Stelle, an der es sich gezeigt hat
   if (s.erschienen && id in s.erschienen) { const erschienen = { ...s.erschienen }; delete erschienen[id]; s = { ...s, erschienen }; }
   if (!schon) return { stand: { ...mitStufe(s, id, "getroffen"), begegnet }, doppelt: false };
+  if (einmalig(id)) return { stand: { ...s, begegnet }, doppelt: true };   // Dreisterne: keine Kopie
   return { stand: { ...s, begegnet, kopien: { ...s.kopien, [id]: (s.kopien?.[id] ?? 0) + 1 } }, doppelt: true };
 }
 
 /** Zeigt sich das Wesen gerade nicht (eigene Respawn-Zeit oder von der Sitzung gesperrt)? */
 export const gesperrtBis = (s: Stand, id: string): number => (s.begegnet?.[id] ?? 0) + RESPAWN_MS;
+
+/** Dreisterne-Karten gibt es nur einmal (Endgegner im Verlies, Lohn eines Hüters): keine Kopien, kein zweites Mal */
+export const einmalig = (id: string): boolean => KARTEN.find(k => k.id === id)?.sterne === 3;
+const besitzt = (s: Stand, id: string) => s.karten[id] === "getroffen" || s.karten[id] === "studiert";
+/** Kann diese Karte (noch) ins Buch kommen? Einmalige nur, solange man sie nicht hat */
+export const zuHaben = (s: Stand, id: string): boolean => !einmalig(id) || !besitzt(s, id);
 
 /** Tausch vollzogen: eine Kopie von `gibt` geht, `erhaelt` kommt (neu im Buch oder eine weitere Kopie). Ohne Kopie bleibt alles, wie es war. */
 export function tauschen(s: Stand, gibt: string, erhaelt: string): Stand {
@@ -180,7 +187,7 @@ export function tauschen(s: Stand, gibt: string, erhaelt: string): Stand {
   const kopien = { ...s.kopien, [gibt]: (s.kopien?.[gibt] ?? 0) - 1 };
   if (kopien[gibt] === 0) delete kopien[gibt];
   const hat = s.karten[erhaelt] === "getroffen" || s.karten[erhaelt] === "studiert";
-  if (hat) kopien[erhaelt] = (kopien[erhaelt] ?? 0) + 1;
+  if (hat && !einmalig(erhaelt)) kopien[erhaelt] = (kopien[erhaelt] ?? 0) + 1;
   return hat ? { ...s, kopien } : mitStufe({ ...s, kopien }, erhaelt, "getroffen");
 }
 
@@ -281,12 +288,14 @@ export function begleiterWaehlen(s: Stand, id: string): Stand {
 export function schenkKarte(s: Stand, id: string): { stand: Stand; doppelt: boolean } {
   const schon = s.karten[id] === "getroffen" || s.karten[id] === "studiert";
   if (!schon) return { stand: mitStufe(s, id, "getroffen"), doppelt: false };
+  if (einmalig(id)) return { stand: s, doppelt: true };   // Dreisterne: keine Kopie
   return { stand: { ...s, kopien: { ...s.kopien, [id]: (s.kopien?.[id] ?? 0) + 1 } }, doppelt: true };
 }
 
 /** Welche Karte aus dem Deck des Besiegten als Beute geht: bevorzugt eine, die man noch nicht hat (zufällig), sonst irgendeine als Kopie */
 export function beuteKarte(deck: string[], s: Stand, zufall: () => number, ausser: string[] = []): string | null {
-  const pool = [...new Set(deck)].filter(id => !ausser.includes(id));
+  // Dreisterne-Karten, die man schon hat, kommen nicht ein zweites Mal
+  const pool = [...new Set(deck)].filter(id => !ausser.includes(id) && zuHaben(s, id));
   if (!pool.length) return null;
   const neu = pool.filter(id => !(s.karten[id] === "getroffen" || s.karten[id] === "studiert"));
   const wahl = neu.length ? neu : pool;

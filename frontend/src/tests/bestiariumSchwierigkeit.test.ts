@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { KARTEN } from "@/lib/bestiarium/daten";
-import { besteDeck, deckKraft, gegnerDeck, studiertVon, TRAINER_STERNE } from "@/lib/bestiarium/deck";
+import { besteDeck, deckKraft, gegnerDeck, studiertVon, trainerAusruestung, TRAINER_STERNE } from "@/lib/bestiarium/deck";
 import { deckGueltig } from "@/lib/bestiarium/duell";
 import { wahlAnteile } from "@/lib/bestiarium/ortwahl";
 import { lohnFaktor, merkeDuell, sterneZuschlag, zaehltFuersLimit, zuschlag } from "@/lib/bestiarium/schwierigkeit";
@@ -46,9 +46,11 @@ describe("Gegner werden mit der Stufe stärker", () => {
     // Hüter haben alle Karten studiert: Ihre Kraft liegt über der eines Trainers derselben Stufe
     expect(deckKraft(h, undefined, h)).toBeGreaterThan(deckKraft(t, undefined, studiertVon(t, { rang: 3, schluessel: "x" })));
   });
-  it("der Zuschlag hebt die Sterne des Gegnerdecks an", () => {
-    const ohne = gegnerDeck("village", null, false, 3, "phy", 12, undefined, 3, 0), mit = gegnerDeck("village", null, false, 3, "phy", 12, undefined, 3, 0.75);
+  it("der Zuschlag hebt die Sterne des Gegnerdecks an (Trainer: als Ausrüstung, Dreisterne haben sie nicht)", () => {
+    const kern = KARTEN.find(k => k.region === "village" && k.sterne === 1)!.id;
+    const ohne = gegnerDeck("village", kern, false, 3, "phy", 12, undefined, 3, 0), mit = gegnerDeck("village", kern, false, 3, "phy", 12, undefined, 3, 0.75);
     expect(sterne(mit)).toBeGreaterThan(sterne(ohne));
+    expect(trainerAusruestung(3, 0, 0.75)).toBeGreaterThan(trainerAusruestung(3, 0, 0));
   });
   it("im schweren Modus sind mehr Karten der Trainer studiert", () => {
     const deck = KARTEN.slice(0, 12).map(k => k.id);

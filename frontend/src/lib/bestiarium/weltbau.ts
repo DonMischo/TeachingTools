@@ -67,6 +67,11 @@ export function weltFuer(saat: string = STANDARD_SAAT): Welt {
 
 /** Seltenere Wesen zeigen sich erst, wenn man ein Gerücht über sie gehört hat. */
 export const brauchtGeruecht = (k: Karte) => k.sterne >= 2;
+/**
+ * Wesen mit drei Sternen gibt es nur einmal: als Endgegner im Innersten eines Verlieses oder als Lohn eines Hüters. Draußen zeigen sie
+ * sich nie, weder an ihrem Standort noch beim Suchen, Herbeirufen oder in Gerüchten.
+ */
+export const imFreien = (k: Karte) => k.sterne < 3;
 
 /** Welche Verstecke zu welcher Klasse passen (das erste am besten) */
 const VORLIEBE: Record<Klasse, BiotopArt[]> = {
@@ -299,7 +304,7 @@ export function sichtbareWesen(welt: Welt, region: string, wesen: Karte[], s: St
   const offen = (id: string) => {
     const k = nachId.get(id), st = s.karten[id];
     // Nachtwesen zeigen sich nur nachts, Tagwesen nur am Tag, alle anderen jederzeit (zeit.ts)
-    return !!k && !gesperrt.has(id) && spielbar(k) && zeitPasst(k, !!s.nacht) && (!brauchtGeruecht(k) || !!st);
+    return !!k && imFreien(k) && !gesperrt.has(id) && spielbar(k) && zeitPasst(k, !!s.nacht) && (!brauchtGeruecht(k) || !!st);
   };
   const drinnen: Sichtbar[] = [], draussen: (Sichtbar & { rang: number; nr: number })[] = [];
   const rnd = zufallAus(`${welt.saat}:${region}:reihe`);
@@ -309,7 +314,7 @@ export function sichtbareWesen(welt: Welt, region: string, wesen: Karte[], s: St
   const festNr = new Set<number>(), festId = new Set<string>();
   for (const [id, nr] of Object.entries(s.erschienen ?? {})) {
     const karte = nachId.get(id), so = plan.standorte[nr];
-    if (!karte || !so || so.ort !== region || gesperrt.has(id) || festNr.has(nr)) continue;
+    if (!karte || !imFreien(karte) || !so || so.ort !== region || gesperrt.has(id) || festNr.has(nr)) continue;   // (auch aus alten Spielständen)
     festNr.add(nr); festId.add(id);
     erschienen.push({ karte, ort: so.ort, p: so.p, art: so.art, nr, fest: true });
   }
@@ -419,13 +424,13 @@ export function durchsuche(welt: Welt, region: string, wesen: Karte[], s: Stand,
   const zuletzt = s.gesucht?.[key];
   if (zuletzt && zuletzt.zeit + SUCH_PAUSE_MS > jetzt) return { art: "ruht", bis: zuletzt.zeit + SUCH_PAUSE_MS };
   const rnd = zufallAus(`${welt.saat}:${key}:such:${zuletzt?.mal ?? 0}`);
-  const unbekannt = wesen.filter(k => brauchtGeruecht(k) && !s.karten[k.id] && k.begegnung !== "legendary_duel" && frei(k));
+  const unbekannt = wesen.filter(k => brauchtGeruecht(k) && imFreien(k) && !s.karten[k.id] && k.begegnung !== "legendary_duel" && frei(k));
   const hier = unbekannt.filter(k => plan.heim.get(k.id)?.standort === nr);
   const passend = unbekannt.filter(k => VORLIEBE[k.klasse]?.includes(so.art!));
   const pool = hier.length ? hier : passend;
   if (!pool.length || rnd() >= (hier.length ? SUCH_CHANCE_HIER : SUCH_CHANCE)) return { art: "nichts" };
-  // scheue Wesen zuerst, drei Sterne selten
-  const gewicht = (k: Karte) => (k.sterne >= 3 ? 1 : 4) * (k.werte.elu >= 7 ? 2 : 1);
+  // scheue Wesen zuerst
+  const gewicht = (k: Karte) => (k.werte.elu >= 7 ? 2 : 1);
   const sortiert = [...pool].sort((a, b) => a.id.localeCompare(b.id));
   let w = rnd() * sortiert.reduce((n, k) => n + gewicht(k), 0);
   for (const k of sortiert) { w -= gewicht(k); if (w <= 0) return { art: "wesen", karte: k, neu: true }; }
@@ -436,8 +441,8 @@ export const SUCH_CHANCE_HIER = 0.7, SUCH_CHANCE = 0.4;
 
 export type Ruf = { art: "wesen"; karte: Karte } | { art: "still" } | { art: "ruht"; bis: number };
 /**
- * Ein Ritual an einem Versteck ruft ein starkes Wesen der Region herbei: drei Sterne oder legendär (Legenden seltener), zuerst
- * solche, deren Karte noch fehlt. Nicht jedes Ritual wird erhört (RUF_CHANCE); danach wirkt es an dieser Stelle eine Weile nicht.
+ * Ein Ritual an einem Versteck ruft eine Legende der Region herbei (mit einem oder zwei Sternen: Dreisterne-Wesen zeigen sich nur in
+ * Verliesen und bei Hütern), zuerst solche, deren Karte noch fehlt. Nicht jedes Ritual wird erhört (RUF_CHANCE); danach wirkt es an dieser Stelle eine Weile nicht.
  */
 export function rufe(welt: Welt, region: string, wesen: Karte[], s: Stand, nr: number, tat: Exclude<StellenTat, "verlies">, spielbar: (k: Karte) => boolean, gesperrt: ReadonlySet<string> = new Set(), jetzt = Date.now()): Ruf {
   const key = `${region}:${nr}`;
@@ -448,14 +453,11 @@ export function rufe(welt: Welt, region: string, wesen: Karte[], s: Stand, nr: n
   if (zuletzt && zuletzt.zeit + RITUAL_PAUSE_MS > jetzt) return { art: "ruht", bis: zuletzt.zeit + RITUAL_PAUSE_MS };
   const rnd = zufallAus(`${welt.saat}:${key}:ruf:${zuletzt?.mal ?? 0}`);
   if (rnd() >= RUF_CHANCE[tat]) return { art: "still" };
-  const stark = wesen.filter(k => (k.sterne >= 3 || k.begegnung === "legendary_duel") && spielbar(k) && !gesperrt.has(k.id) && s.erschienen?.[k.id] === undefined);
+  const stark = wesen.filter(k => k.begegnung === "legendary_duel" && imFreien(k) && spielbar(k) && !gesperrt.has(k.id) && s.erschienen?.[k.id] === undefined);
   const neu = stark.filter(k => !(s.karten[k.id] === "getroffen" || s.karten[k.id] === "studiert"));
   const pool = (neu.length ? neu : stark).sort((a, b) => a.id.localeCompare(b.id));
   if (!pool.length) return { art: "still" };
-  const gewicht = (k: Karte) => (k.begegnung === "legendary_duel" ? 1 : 3);
-  let w = rnd() * pool.reduce((n, k) => n + gewicht(k), 0);
-  for (const k of pool) { w -= gewicht(k); if (w <= 0) return { art: "wesen", karte: k }; }
-  return { art: "wesen", karte: pool[pool.length - 1] };
+  return { art: "wesen", karte: pool[Math.floor(rnd() * pool.length)] };
 }
 
 const RICHTUNG = [

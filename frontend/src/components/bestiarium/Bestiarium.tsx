@@ -21,14 +21,14 @@ import SpielerDuell from "./SpielerDuell";
 import { BuchIcon } from "./BuchIcon";
 import { hausVon } from "@/lib/bestiarium/weltbau";
 import { fokusText, HUETER_RANG, kannDuell, kiFuerRang, schwacheDeckGroesse, TRAINER, trainerAuf, trainerBesiegt, trainerListe, wesenFokus, wesenRang } from "@/lib/bestiarium/gegner";
-import { ersetzeAlteKarten } from "@/lib/bestiarium/stand";
+import { ersetzeAlteKarten, zuHaben } from "@/lib/bestiarium/stand";
 import { HART_STUDIERT, lohnFaktor, merkeDuell, sterneZuschlag, zaehltFuersLimit, zuschlag } from "@/lib/bestiarium/schwierigkeit";
 import { fackelAn, leuchtet } from "@/lib/bestiarium/licht";
 import { dunkelheit, nachtAm, ZEIT_SCHRITT_MS, phase, tageszeit, uhrzeit, zeitAbgleich } from "@/lib/bestiarium/zeit";
 import { abstandZu, aufstieg, naechsterHueter, kartenLimit, stufeNr, stufeVon, trainerStufe, type StufeNr } from "@/lib/bestiarium/stufen";
 import { useGeteilteWelt } from "./geteilteWelt";
 import { ankunftAmStein, begehbar, gegenstandPlaetze, KARTEN_DER_REGIONEN, ORTE, ortName, regionVon, STADT, steinZiele, wegOffen, zufallAus, type Punkt, type RegionKarte } from "@/lib/bestiarium/welt";
-import { brauchtGeruecht, durchsuche, FEUER_GABE, fundort, PFEILE, rufe, sichtbareWesen, SCHRITT_MS, spuersinn, STANDARD_SAAT, stellen, BEWEGT_MAX, BEWEGT_RADIUS, STREIF_MS, streife, truhen as truhenAuf, WANDER_MS, weltFuer, wesenPlan, wittert, type Stelle } from "@/lib/bestiarium/weltbau";
+import { brauchtGeruecht, durchsuche, imFreien, FEUER_GABE, fundort, PFEILE, rufe, sichtbareWesen, SCHRITT_MS, spuersinn, STANDARD_SAAT, stellen, BEWEGT_MAX, BEWEGT_RADIUS, STREIF_MS, streife, truhen as truhenAuf, WANDER_MS, weltFuer, wesenPlan, wittert, type Stelle } from "@/lib/bestiarium/weltbau";
 import { BIOTOP } from "@/lib/bestiarium/umland";
 import { gangIn, SCHWEREN, verlassen, verliesFuer, type Verlies } from "@/lib/bestiarium/verlies";
 import Aufstellung from "./Aufstellung";
@@ -47,7 +47,7 @@ import { KartenFeier } from "./KartenFeier";
 import { WeltKarte } from "./WeltKarte";
 import { aufdecken, mimikEntlarvt, sichten, SICHT } from "@/lib/bestiarium/weltkarte";
 import DuellBrett, { GegnerStaerke } from "./DuellBrett";
-import { aktuellesDeck, aufstellung, aufstellungGueltig, duellGroesse, eigeneKarten, gegnerDeck, kraftVergleich, startkarten, studiertVon, trainerAusruestung } from "@/lib/bestiarium/deck";
+import { aktuellesDeck, aufstellung, aufstellungGueltig, duellGroesse, eigeneKarten, gegnerDeck, kraftVergleich, startkarten, studiertVon, trainerAusruestung, trainerSchwere } from "@/lib/bestiarium/deck";
 import type { Stufe } from "@/lib/bestiarium/duell";
 import { WesenBild } from "./WesenBild";
 import { Vorlesen } from "./Vorlesen";
@@ -330,7 +330,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   /** Was der Gegner im Vergleich mitbringt: studierte Karten (Hüter alle, Trainer und Arena-Meister einen Teil nach ihrer Stufe) und Ausrüstung (Trainer, Arena-Meister) */
   const gegnerExtra = (g: Gegner, gd: string[]) => ({
     studiertGegner: g.hueter || g.trainer || g.arena ? studiertVon(gd, { hueter: !!g.hueter && !g.trainer, rang: g.rang, schluessel: g.trainer ?? g.arena?.meister ?? `hueter:${region}`, plus: stand.schwer ? HART_STUDIERT : 0 }) : undefined,
-    prozentGegner: g.trainer || g.arena ? trainerAusruestung(g.rang ?? 1) : 0,
+    // (Plus der stärkeren Trainer einer Stufe und der Zuschlag aus Siegesserie und schwerem Modus kommen als Ausrüstung: Dreisterne-Karten haben Trainer nicht)
+    prozentGegner: g.trainer || g.arena ? trainerAusruestung(g.rang ?? 1, trainerSchwere(region, g.rang ?? 1), sterneZuschlag(stand)) : 0,
   });
   /** Fordert einen Gegner: Sein Deck steht damit fest, danach wählt man die eigene Aufstellung */
   const fordere = (g: Gegner) => {
@@ -776,7 +777,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         return;
       }
       const neu = (k: Karte) => !stand.karten[k.id] && spielbar(k, texte[k.id]);
-      const verborgen = wesen.filter(k => brauchtGeruecht(k) && neu(k));
+      const verborgen = wesen.filter(k => brauchtGeruecht(k) && imFreien(k) && neu(k));
       const kandidaten = verborgen.length ? verborgen : sicht.map(w => w.karte).filter(neu);
       const rnd = zufallAus(`${n.id}:${Object.keys(stand.karten).length}`);
       const k = kandidaten[Math.floor(rnd() * kandidaten.length)];
@@ -1097,6 +1098,14 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
               melden.erkundet(`Duell gewonnen: ${t(k.name, "de")}`, "karten");
               setMeldung(`🏆 ${t(k.name, sprache)}: ${de ? "Karte gewonnen!" : "card won!"} · 🪙 +${duellLohn(k.sterne)}`);
             } else if (ende === "sieg0" && kampf.hueter && !kampf.trainer) {
+              // Lohn beim ersten Sieg: eine Dreisterne-Karte der Region, die noch fehlt (aus dem Deck des Hüters, sonst eine andere der Region).
+              // Dreisterne-Wesen zeigen sich nur hier und als Endgegner der Verliese, und jede gibt es nur einmal.
+              if (!(stand.hueter ?? []).includes(region)) {
+                const drei = (ids: string[]) => ids.filter(id => karteMit(id)?.sterne === 3 && zuHaben(stand, id)).sort();
+                const ausDeck = drei(kampf.gegnerDeck), ausRegion = drei(wesen.map(w => w.id));
+                const pool = ausDeck.length ? ausDeck : ausRegion;
+                if (pool.length) gebeBeute({ id: pool[Math.floor(zufallAus(`hueterlohn:${welt.saat}:${region}`)() * pool.length)], doppelt: false });
+              }
               setStand(s => ({ ...s, hueter: [...new Set([...(s.hueter ?? []), region])] }));
               melden.erkundet(`Hüter besiegt: ${t(REGIONEN[region]?.name, "de")}`, "hueter");
               const kapitel = t(REGIONEN[region]?.name, sprache);
@@ -1341,7 +1350,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
           setStelle({ s: st, wesen: r.karte, text: de ? "Die Luft flimmert. Etwas Großes hat dich bemerkt und tritt hervor!" : "The air shimmers. Something great has noticed you and steps out!" });
         };
         const hatHolz = stand.tasche.includes(FEUER_GABE);
-        const v = st.tat === "verlies" ? verliesFuer(welt.saat, region, st.nr, st.art, wesen.filter(kannSpielen), stand.verliese?.[key]?.mal ?? 0, gangIn(stand, key)?.stufe ?? meine.nr) : null;
+        const v = st.tat === "verlies" ? verliesFuer(welt.saat, region, st.nr, st.art, wesen.filter(k => kannSpielen(k) && zuHaben(stand, k.id)), stand.verliese?.[key]?.mal ?? 0, gangIn(stand, key)?.stufe ?? meine.nr) : null;
         const name = BIOTOP[st.art].name[sprache];
         return (
           <Fenster titel={name} onSchliessen={() => setStelle(null)}>
