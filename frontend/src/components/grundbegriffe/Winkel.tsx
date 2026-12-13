@@ -1,8 +1,9 @@
 "use client";
 /**
  * Reiter »Winkel«: Ein Winkel mit Scheitel S und den Schenkeln SA und SB.
- * B (und beim Erkunden auch A) lässt sich ziehen. Dazu ein Geodreieck oder
- * ein Vollkreis-Winkelmesser, der sich am Scheitel drehen lässt — angelegt
+ * B (und beim Erkunden auch A) lässt sich ziehen. Dazu ein Halbkreis-
+ * Winkelmesser (0–180°, der übliche im Mäppchen), ein Vollkreis-Winkelmesser
+ * oder ein Geodreieck, die sich am Scheitel drehen lassen — angelegt
  * wird wie im Heft: Nullpunkt auf den Scheitel, 0° auf den ersten Schenkel.
  *
  * Drei Arten: Erkunden (Größe und Winkelart stehen da), Messen (Winkel
@@ -21,7 +22,10 @@ const W = 640, H = 440, S = { x: 320, y: 225 }, L = 190;
 const B = (r: number, grad: number) => { const p = polar({ x: 0, y: 0 }, r, grad); return { x: S.x + p.x, y: S.y - p.y }; };
 
 type Modus = "erkunden" | "messen" | "zeichnen";
-type Werkzeug = "keins" | "geodreieck" | "winkelmesser";
+type Werkzeug = "keins" | "geodreieck" | "halbkreis" | "winkelmesser";
+/** Werkzeuge mit Skala nur bis 180° — überstumpfe Winkel misst man über den Rest bis 360°. */
+const HALBE_SKALA: Werkzeug[] = ["geodreieck", "halbkreis"];
+const HALB_R = 185;
 
 function bogen(r: number, von: number, grad: number) {
   const a = B(r, von), b = B(r, von + grad);
@@ -64,6 +68,14 @@ function Instrument({ art, dreh }: { art: Exclude<Werkzeug, "keins">; dreh: numb
           ))}
           <Skala r={140} bis={180} />
         </>
+      ) : art === "halbkreis" ? (
+        <>
+          {/* Halbkreis mit schmaler Leiste unter der Nulllinie; der Mittelpunkt liegt auf der Kante */}
+          <path d={`M ${-HALB_R} 0 A ${HALB_R} ${HALB_R} 0 0 1 ${HALB_R} 0 L ${HALB_R} 14 L ${-HALB_R} 14 Z`} style={{ fill: "#e0f2fe", fillOpacity: 0.85, stroke: "#1e3a8a", strokeWidth: 1.5 }} />
+          <line x1={-HALB_R} y1={0} x2={HALB_R} y2={0} style={{ stroke: "#1e3a8a" }} strokeWidth={1} />
+          <path d="M -16 0 A 16 16 0 0 1 16 0" fill="none" style={{ stroke: "#1e3a8a" }} strokeWidth={1} />
+          <Skala r={HALB_R} bis={180} />
+        </>
       ) : (
         <>
           <circle r={175} style={{ fill: "#e0f2fe", fillOpacity: 0.85, stroke: "#1e3a8a", strokeWidth: 1.5 }} />
@@ -85,7 +97,7 @@ export default function Winkel() {
   const [modus, setModus] = useState<Modus>("erkunden");
   const [von, setVon] = useState(0);
   const [grad, setGrad] = useState(50);
-  const [werkzeug, setWerkzeug] = useState<Werkzeug>("winkelmesser");
+  const [werkzeug, setWerkzeug] = useState<Werkzeug>("halbkreis");
   const [dreh, setDreh] = useState(0);
   const [raster, setRaster] = useState(1);
   const [name, setName] = useState<string>("α");
@@ -144,9 +156,9 @@ export default function Winkel() {
           </button>
         ))}
         <span className="w-3" />
-        {(["winkelmesser", "geodreieck", "keins"] as Werkzeug[]).map(w => (
+        {(["halbkreis", "winkelmesser", "geodreieck", "keins"] as Werkzeug[]).map(w => (
           <button key={w} className={`chip ${werkzeug === w ? "chip-on" : ""}`} aria-pressed={werkzeug === w} onClick={() => setWerkzeug(w)}>
-            {{ winkelmesser: "⭕ Winkelmesser", geodreieck: "📐 Geodreieck", keins: "ohne Werkzeug" }[w]}
+            {{ halbkreis: "◓ Winkelmesser 180°", winkelmesser: "⭕ Winkelmesser 360°", geodreieck: "📐 Geodreieck", keins: "ohne Werkzeug" }[w]}
           </button>
         ))}
         <span className="flex-1" />
@@ -177,6 +189,11 @@ export default function Winkel() {
         <div className="flex flex-col gap-3 text-sm">
           {modus === "messen" && <p className="font-bold">Miss den Winkel {name}: Drehe das Werkzeug, bis 0° auf dem Schenkel SA liegt, und lies an SB ab.</p>}
           {modus === "zeichnen" && <p className="font-bold">Zeichne {name} = {ziel}°: Ziehe den Punkt B.</p>}
+          {HALBE_SKALA.includes(werkzeug) && ((modus === "messen" && grad > 180) || (modus === "zeichnen" && ziel > 180)) && (
+            <p className="rounded-lg bg-surface-hover px-2 py-1">
+              Die Skala reicht nur bis 180°. Für einen überstumpfen Winkel miss den Rest bis zum Vollwinkel und rechne {name} = 360° − Rest.
+            </p>
+          )}
           {werkzeug !== "keins" && (
             <label className="flex flex-col gap-1">
               <span className="font-bold">Werkzeug drehen: {ganzGrad(dreh)}°</span>

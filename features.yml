@@ -346,14 +346,14 @@ simulationen:
     name: Geometrie
     faehigkeiten: {use: [true, true]}
     kann:
-      - "Winkel ziehen, messen und zeichnen mit drehbarem Winkelmesser (Vollkreis) oder Geodreieck; Einrasten auf 1°, 5°, 15°"
+      - "Winkel ziehen, messen und zeichnen mit drehbarem Winkelmesser (Halbkreis 180° oder Vollkreis 360°) oder Geodreieck; Einrasten auf 1°, 5°, 15°"
       - Winkelarten (spitz, recht, stumpf, gestreckt, überstumpf, Vollwinkel) und Bezeichnungen (Scheitel, Schenkel, ∠ASB, griechische Buchstaben)
       - "Lagebeziehungen auf Kästchenpapier: Strecke, Strahl, Gerade, parallel und senkrecht (∥ ⊥), Schnittpunkt und Schnittwinkel, Abstand Punkt–Gerade"
       - "Neben-, Scheitel-, Stufen- und Wechselwinkel an geschnittenen Geraden, farbig gekoppelt, mit kippbarer Parallele und Übungsmodus"
       - "Symmetrie: Figuren an Achsen und am Punkt ergänzen, Symmetrieachsen finden, Drehwinkel bestimmen"
       - "Spiegeln im Koordinatensystem an x-Achse, y-Achse, Parallelen und Ursprung mit Bildkoordinaten"
       - "Übungen und Sachaufgaben (Uhr, Kompass, Bahnübergang, Billard, Spiegelschrift, Windrad, Schatzkarte, Leiter) mit Skizze, als Word-Arbeitsblatt (.docx)"
-      - "Spiel Winkel-Billard: über die Bande ins Loch, Einfallswinkel = Ausfallswinkel, Spiegeltrick, Rekord im Browser"
+      - "Spiel Winkel-Billard: über die Bande ins Loch, Einfallswinkel = Ausfallswinkel, Spiegeltrick, Hindernisse ab Runde 3, zum Schluss echtes Billard mit bis zu drei farbigen Kugeln und Geisterkugel-Hilfe; 3D-Tisch mit three.js; Rekord im Browser"
       - "Sitzungsstand fürs Dashboard: Winkel messen/zeichnen, Winkel an Geraden, Symmetrie, Spiegeln im Koordinatensystem, Übungen und Anwendungen je Art (Matrix), Bestwert Winkel-Billard; Verlauf je Person"
   - id: funktionen
     name: Funktionen und Koordinatensystem

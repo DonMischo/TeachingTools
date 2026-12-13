@@ -9,7 +9,7 @@
  */
 import { useState, type ReactNode } from "react";
 import { z } from "@/lib/prozent";
-import { abstand, lage, lotfuss, schnittpunkt, schnittwinkel, type Pt } from "@/lib/grundbegriffe";
+import { abstand, lage, lotfuss, richteGerade, schnittpunkt, schnittwinkel, type Pt } from "@/lib/grundbegriffe";
 import { useZiehen } from "./ziehen";
 
 const NX = 16, NY = 10, U = 38, RAND = 14;
@@ -58,15 +58,10 @@ export default function Lage() {
   });
   const { A, B, C, D, P } = pk;
 
-  /** h durch C parallel bzw. senkrecht zu g legen (D passend setzen). */
+  /** h parallel bzw. senkrecht zu g legen — so wenig verschoben wie möglich, auch wenn h g gerade schneidet. */
   const richte = (senk: boolean) => {
-    const d = senk ? { x: -(B.y - A.y), y: B.x - A.x } : { x: B.x - A.x, y: B.y - A.y };
-    for (const f of [1, -1, 0.5, -0.5, 2, -2]) {
-      const q = { x: C.x + d.x * f, y: C.y + d.y * f };
-      if (Number.isInteger(q.x) && Number.isInteger(q.y) && q.x >= 0 && q.x <= NX && q.y >= 0 && q.y <= NY && (q.x !== C.x || q.y !== C.y)) {
-        setPk({ ...pk, D: q }); return;
-      }
-    }
+    const neu = richteGerade(A, B, C, D, senk, NX, NY);
+    if (neu) setPk({ ...pk, C: neu[0], D: neu[1] });
   };
 
   const griffe: Name[] = modus === "linien" ? ["A", "B"] : modus === "geraden" ? ["A", "B", "C", "D"] : ["A", "B", "P"];
