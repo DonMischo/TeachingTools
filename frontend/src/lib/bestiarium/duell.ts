@@ -119,6 +119,8 @@ export interface Duell {
   nachspiel?: number;
   /** das Brett am Ende der letzten Runde, zum Ansehen, bevor es weitergeht */
   letzte?: Rundenbild;
+  /** die Karten, die jede Seite vor der laufenden Runde vom Stapel nachgezogen hat (das Brett spielt sie einzeln in die Hand) */
+  gezogen?: [string[], string[]];
   ende?: "sieg0" | "sieg1" | "remis";
   /** Schneller Sieg: Eine Seite hat in der ersten Runde alle drei Orte gewonnen, das Duell ist sofort entschieden */
   schnell?: boolean;
@@ -420,8 +422,11 @@ function rundeEnde(d: Duell): Duell {
     return d;
   }
   d.runde++;
+  d.gezogen = [[], []];
   for (const [i, s] of d.seiten.entries()) {
-    s.hand.push(...s.stapel.splice(0, Math.max(NACHZIEHEN_MIN, (d.handZiel?.[i] ?? HAND_START) - s.hand.length)));
+    const neu = s.stapel.splice(0, Math.max(NACHZIEHEN_MIN, (d.handZiel?.[i] ?? HAND_START) - s.hand.length));
+    s.hand.push(...neu);
+    d.gezogen[i] = neu;
     s.passt = false;
     s.paesse = 0;
   }

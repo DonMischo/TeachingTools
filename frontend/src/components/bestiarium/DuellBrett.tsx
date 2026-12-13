@@ -3,8 +3,9 @@
  * Kartenduell »Drei Orte« gegen den Computer (Regeln: lib/bestiarium/duell.ts).
  * Karte auf der Hand wählen, dann einen Ort; Volk-Karten dürfen danach eine eigene Karte versetzen.
  * Am Ende jeder Runde bleibt das Brett stehen, bis man weiterklickt: Man sieht, wer welchen Ort gewonnen hat und warum.
+ * Mit dem Weiterklick kommen die nachgezogenen Karten einzeln vom Stapel in die Hand (KartenZiehen, überspringbar).
  */
-import { useEffect, useMemo, useState, type FocusEvent, type MouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FocusEvent, type MouseEvent } from "react";
 import { KLASSEN, WERTE, karteMit, t, type Karte, type Sprache, type Wert } from "@/lib/bestiarium/daten";
 import { ausruestungAn, besterWert, computerZug, heimVon, kniffeNach, kniffZielFrei, proOrtVon, legen, neuesDuell, ORTE, passen, regelText, rundenStand, summe, wertAn, wuerfleRegeln, type Duell, type OrtArt, type SeiteNr, type Stufe } from "@/lib/bestiarium/duell";
 import { gegnerStufe } from "@/lib/bestiarium/deck";
@@ -13,23 +14,25 @@ import { computerWahl, orteAus, wahlAnteile, ALLE, type WahlAnteil, type WahlBon
 import { stufeFuerKarten, stufeNr, type StufeNr } from "@/lib/bestiarium/stufen";
 import { fokusText } from "@/lib/bestiarium/gegner";
 import { WesenBild } from "./WesenBild";
+import KartenZiehen from "./KartenZiehen";
 
 /**
  * Kartenzähler einer Seite: Hand (jetzt spielbar), Stapel (noch nicht gezogen) und zusammen, was für den Rest des Duells übrig ist.
  * Vor jeder neuen Runde zieht man aus dem Stapel nach, bis die Hand wieder voll ist.
  */
-export function KartenZaehler({ d, seite, sprache, wer }: { d: Duell; seite: SeiteNr; sprache: Sprache; wer: string }) {
+export function KartenZaehler({ d, seite, sprache, wer, unterwegs }: { d: Duell; seite: SeiteNr; sprache: Sprache; wer: string;
+  /** nachgezogene Karten, die noch nicht in der Hand liegen (hand) bzw. den Stapel noch nicht verlassen haben (stapel) */ unterwegs?: { hand: number; stapel: number } }) {
   const de = sprache === "de";
-  const s = d.seiten[seite];
+  const hand = d.seiten[seite].hand.length - (unterwegs?.hand ?? 0), stapel = d.seiten[seite].stapel.length + (unterwegs?.stapel ?? 0);
   const ziel = d.handZiel?.[seite] ?? 8;
-  const gesamt = s.hand.length + s.stapel.length;
+  const gesamt = d.seiten[seite].hand.length + d.seiten[seite].stapel.length;
   const hilfe = de
-    ? `${wer}: ${s.hand.length} Karten auf der Hand (jetzt spielbar), ${s.stapel.length} im Stapel (noch nicht gezogen). Vor jeder neuen Runde wird bis ${ziel} Karten nachgezogen, mindestens 2. Insgesamt bleiben ${gesamt}.`
-    : `${wer}: ${s.hand.length} cards in hand (playable now), ${s.stapel.length} in the draw pile. Before each new round the hand is refilled up to ${ziel}, at least 2. ${gesamt} cards remain in total.`;
+    ? `${wer}: ${hand} Karten auf der Hand (jetzt spielbar), ${stapel} im Stapel (noch nicht gezogen). Vor jeder neuen Runde wird bis ${ziel} Karten nachgezogen, mindestens 2. Insgesamt bleiben ${gesamt}.`
+    : `${wer}: ${hand} cards in hand (playable now), ${stapel} in the draw pile. Before each new round the hand is refilled up to ${ziel}, at least 2. ${gesamt} cards remain in total.`;
   return (
     <span className="inline-flex flex-wrap items-center gap-x-2 text-muted" title={hilfe}>
-      <span>✋ {de ? "Hand" : "Hand"} <b className="text-fg tabular-nums">{s.hand.length}</b></span>
-      <span>📚 {de ? "Stapel" : "Pile"} <b className="text-fg tabular-nums">{s.stapel.length}</b></span>
+      <span>✋ {de ? "Hand" : "Hand"} <b className="text-fg tabular-nums">{hand}</b></span>
+      <span data-stapel={seite}>📚 {de ? "Stapel" : "Pile"} <b className="text-fg tabular-nums">{stapel}</b></span>
       <span className="text-xs">({de ? "übrig" : "left"} {gesamt})</span>
     </span>
   );
@@ -111,6 +114,8 @@ const tippVon = (id: string, setTipp: (t: Tipp | null) => void) => {
   return { onMouseEnter: auf, onFocus: auf, onMouseLeave: () => setTipp(null), onBlur: () => setTipp(null) };
 };
 
+const KEIN_TIPP: ReturnType<typeof tippVon> = { onMouseEnter: () => {}, onFocus: () => {}, onMouseLeave: () => {}, onBlur: () => {} };
+
 function KartenTipp({ tipp, d, sprache }: { tipp: Tipp; d: Duell; sprache: Sprache }) {
   const k = karteMit(tipp.id);
   if (!k) return null;
@@ -158,14 +163,16 @@ function BrettKarte({ d, ort, id, fluch, w, sprache, waehlbar, gewaehlt, onClick
   );
 }
 
-function HandKarte({ id, d, sprache, gewaehlt, onClick, aus, tipp }: { id: string; d: Duell; sprache: Sprache; gewaehlt: boolean; onClick(): void; aus: boolean; tipp: ReturnType<typeof tippVon> }) {
+function HandKarte({ id, d, sprache, gewaehlt, onClick, aus, tipp, versteckt = false }: { id: string; d: Duell; sprache: Sprache; gewaehlt: boolean; onClick(): void; aus: boolean; tipp: ReturnType<typeof tippVon>;
+  /** nachgezogen, aber noch unterwegs: Der Platz ist schon da, die Karte erscheint, wenn sie gelandet ist */ versteckt?: boolean }) {
   const k = karteMit(id)!;
   const kl = KLASSEN[k.klasse];
   const gelernt = d.studiert?.includes(id) ? besterWert(k) : null;
   return (
-    <button type="button" onClick={() => !aus && onClick()} aria-disabled={aus} aria-pressed={gewaehlt} {...tipp}
+    <button type="button" data-hand={id} onClick={() => !aus && onClick()} aria-disabled={aus} aria-pressed={gewaehlt} {...(versteckt ? {} : tipp)}
+      aria-hidden={versteckt || undefined} tabIndex={versteckt ? -1 : undefined}
       className={`relative w-[112px] shrink-0 rounded-xl border-2 bg-surface p-1 text-left transition-transform ${gewaehlt ? "-translate-y-3 shadow-xl ring-2 ring-accent" : "hover:-translate-y-1"} ${aus ? "opacity-60" : ""}`}
-      style={{ borderColor: gelernt ? "#f59e0b" : kl.farbe }}>
+      style={{ borderColor: gelernt ? "#f59e0b" : kl.farbe, visibility: versteckt ? "hidden" : undefined }}>
       <div className="flex items-center justify-between text-[10px]"><span className="truncate font-bold">{t(k.name, sprache)}</span><span style={{ color: "#f59e0b" }}>{"★".repeat(k.sterne)}</span></div>
       <div className="flex justify-center rounded-md" style={{ background: `${kl.farbe}22` }}><WesenBild karte={k} groesse={52} /></div>
       <div className="mt-0.5 grid grid-cols-5 text-center text-[10px] leading-tight">
@@ -345,14 +352,27 @@ function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mi
   const [tipp, setTipp] = useState<Tipp | null>(null);
   /** so viele Rundenenden hat man sich schon angesehen */
   const [gesehen, setGesehen] = useState(0);
+  /** Nachziehen nach dem Weiterklick: die Karten der Szene, welche den Stapel schon verlassen haben und welche liegen */
+  const [ziehen, setZiehen] = useState<{ karten: string[]; los: string[]; da: string[] } | null>(null);
+  const brettRef = useRef<HTMLDivElement>(null);
   const de = sprache === "de";
   const runden = d.rundenSieger.length;
   // Rundenende: Das Brett bleibt stehen, bis man weiterklickt
   const rueckblick = runden > gesehen ? d.letzte : undefined;
+  // Was beim Rundenende schon nachgezogen ist, erscheint erst mit dem Weiterklick
+  const neuGezogen = rueckblick && !d.ende ? d.gezogen : undefined;
+  const zieht = ziehen !== null;
+  const unterwegs = (seite: SeiteNr) => neuGezogen ? { hand: neuGezogen[seite].length, stapel: neuGezogen[seite].length }
+    : seite === 0 && ziehen ? { hand: ziehen.karten.length - ziehen.da.length, stapel: ziehen.karten.length - ziehen.los.length } : undefined;
+  const weiter = () => {
+    setGesehen(runden);
+    const neu = d.gezogen?.[0] ?? [];
+    if (!d.ende && neu.length) setZiehen({ karten: neu, los: [], da: [] });
+  };
 
-  // Computer zieht mit kurzer Pause (nicht, solange man sich das Rundenende ansieht)
+  // Computer zieht mit kurzer Pause (nicht, solange man sich das Rundenende ansieht oder Karten nachgezogen werden)
   useEffect(() => {
-    if (d.ende || d.amZug !== 1 || rueckblick) return;
+    if (d.ende || d.amZug !== 1 || rueckblick || zieht) return;
     const t = setTimeout(() => {
       setD(alt => {
         if (alt.ende || alt.amZug !== 1) return alt;
@@ -361,9 +381,9 @@ function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mi
       });
     }, 750);
     return () => clearTimeout(t);
-  }, [d, stufe, rueckblick]);
+  }, [d, stufe, rueckblick, zieht]);
 
-  const meinZug = !d.ende && d.amZug === 0 && !rueckblick;
+  const meinZug = !d.ende && d.amZug === 0 && !rueckblick && !zieht;
   const stand = useMemo(() => rundenStand(d), [d]);
 
   const spiele = (ort: number, kniff?: { von: number; i: number; nach: number }) => {
@@ -393,13 +413,13 @@ function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mi
   const gesamt = rueckblick ? [rueckblick.summen.reduce((n, s) => n + s[0], 0), rueckblick.summen.reduce((n, s) => n + s[1], 0)] : [0, 0];
 
   return (
-    <div className="relative flex flex-col gap-3 rounded-2xl border border-line p-3" style={{ background: "linear-gradient(180deg, color-mix(in srgb, var(--color-surface) 85%, #7c3aed), var(--color-surface))" }}>
+    <div ref={brettRef} className="relative flex flex-col gap-3 rounded-2xl border border-line p-3" style={{ background: "linear-gradient(180deg, color-mix(in srgb, var(--color-surface) 85%, #7c3aed), var(--color-surface))" }}>
       <style>{DUELL_CSS}</style>
       {/* Gegner */}
       <div className="flex flex-wrap items-center gap-3 text-sm">
         {gegnerKarte && <span className="mr-1 inline-block align-middle"><WesenBild karte={gegnerKarte} groesse={34} /></span>}<b>{gegnerName}</b> {punkte(gegnerPunkte)}
         <GegnerStaerke gegner={gegnerDeck} eigen={deck} legende={legende} stufe={stufe} sprache={sprache} rang={gegnerRang} fokus={fokus} />
-        <KartenZaehler d={d} seite={1} sprache={sprache} wer={gegnerName} />
+        <KartenZaehler d={d} seite={1} sprache={sprache} wer={gegnerName} unterwegs={unterwegs(1)} />
         {d.seiten[1].passt && !d.ende && d.amZug === 0 && !rueckblick && <span className="chip">{tx(L.passt, sprache)}</span>}
         {!d.ende && d.amZug === 1 && !rueckblick && <span className="text-muted animate-pulse">{tx(L.denkt, sprache)}</span>}
         <span className="ml-auto text-muted">{tx(L.runde, sprache)} {rueckblick ? rueckblick.runde : d.runde}/3</span>
@@ -421,7 +441,7 @@ function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mi
 
       {/* Brett: oben die Seite des Gegners, unten die eigene; die Summen stehen bei den Karten, zu denen sie gehören */}
       {/* Drei Zeilen für alle Orte gemeinsam (Subgrid): Gegnerkarten, Ortsfeld und eigene Karten liegen in jeder Spalte auf gleicher Höhe */}
-      <div className="grid grid-cols-3 gap-2" style={{ gridTemplateRows: "auto auto auto" }}>
+      <div data-brett className="grid grid-cols-3 gap-2" style={{ gridTemplateRows: "auto auto auto" }}>
         {d.orte.map((o, ort) => {
           const ziel = meinZug && ((wahl && kniffOrt === null && d.feld[ort][0].length < cap) || (kniffVon && kniffOrt !== null && kniffZielFrei(d, 0, kniffOrt, kniffVon.von, ort)));
           const [a, b] = rueckblick ? rueckblick.summen[ort] : [summe(d, ort, 0), summe(d, ort, 1)];
@@ -483,14 +503,14 @@ function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mi
             </p>
             <p className="text-sm text-muted">{de ? "Stand" : "Score"}: {tx(L.du, sprache)} {meinePunkte} : {gegnerPunkte} {gegnerName}</p>
           </div>
-          <button className="btn-primary" autoFocus onClick={() => setGesehen(runden)}>{d.ende ? tx(L.ergebnis, sprache) : `${tx(L.naechste, sprache)} →`}</button>
+          <button className="btn-primary" autoFocus onClick={weiter}>{d.ende ? tx(L.ergebnis, sprache) : `${tx(L.naechste, sprache)} →`}</button>
         </div>
       )}
 
       {/* Eigene Seite */}
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <b>{tx(L.du, sprache)}</b> {punkte(meinePunkte)}
-        <KartenZaehler d={d} seite={0} sprache={sprache} wer={sprache === "de" ? "Du" : "You"} />
+        <KartenZaehler d={d} seite={0} sprache={sprache} wer={sprache === "de" ? "Du" : "You"} unterwegs={unterwegs(0)} />
         {d.seiten[0].passt && !d.ende && !meinZug && !rueckblick && <span className="chip">{de ? "Du hast gepasst" : "You passed"}</span>}
         {meinZug && <span className="text-muted">{kniffOrt !== null ? tx(L.kniff, sprache) : tx(L.dran, sprache)}</span>}
         {d.nachspiel !== undefined && !d.ende && !rueckblick && (
@@ -508,11 +528,18 @@ function Brett({ deck, gegnerDeck, gegnerName, gegnerKarte, legende, stufe = "mi
         </span>
       </div>
       <div className="flex gap-2 overflow-x-auto pt-3 pb-1">
-        {d.seiten[0].hand.map(id => (
+        {d.seiten[0].hand.filter(id => !neuGezogen?.[0].includes(id)).map(id => (
           <HandKarte key={id} id={id} d={d} sprache={sprache} gewaehlt={wahl === id} aus={!meinZug || kniffOrt !== null} tipp={tippVon(id, setTipp)}
-            onClick={() => setWahl(w => (w === id ? null : id))} />
+            versteckt={!!ziehen?.karten.includes(id) && !ziehen.da.includes(id)} onClick={() => setWahl(w => (w === id ? null : id))} />
         ))}
       </div>
+      {ziehen && (
+        <KartenZiehen karten={ziehen.karten} brett={brettRef} sprache={sprache}
+          gesicht={id => <HandKarte id={id} d={d} sprache={sprache} gewaehlt={false} aus={false} onClick={() => {}} tipp={KEIN_TIPP} />}
+          onLos={id => setZiehen(z => z && { ...z, los: [...z.los, id] })}
+          onGelandet={id => setZiehen(z => z && { ...z, da: [...z.da, id] })}
+          onFertig={() => setZiehen(null)} />
+      )}
 
       {tipp && <KartenTipp tipp={tipp} d={d} sprache={sprache} />}
       {d.ende && !rueckblick && (

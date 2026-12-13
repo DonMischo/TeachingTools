@@ -163,12 +163,18 @@ describe("Nachziehen vor der nächsten Runde", () => {
       d = passen(d);   // Seite 1 passt
     }
     expect(d.seiten[0].stapel.length).toBe(3);
+    const stapelVorher = [...d.seiten[0].stapel];
     while (d.runde === 1 && !d.ende) d = passen(d);
     expect(d.runde).toBe(2);
     expect(d.seiten[0].stapel.length).toBe(0);                       // der ganze Stapel kam auf die Hand
     expect(d.seiten[0].hand.length).toBe(9 - 4 + 3);                  // 5 übrig + 3 nachgezogen
     // Seite 1 hat nichts gespielt: Hand 8 (voll), zieht mindestens 2 nach
     expect(d.seiten[1].hand.length).toBe(8 + 2);
+    // Das Duell merkt sich die nachgezogenen Karten (das Brett spielt sie einzeln in die Hand): die letzten der Hand, in Zugreihenfolge
+    expect(d.gezogen?.[0]).toEqual(stapelVorher);
+    expect(d.seiten[0].hand.slice(-3)).toEqual(stapelVorher);
+    expect(d.gezogen?.[1]).toHaveLength(2);
+    expect(d.seiten[1].hand.slice(-2)).toEqual(d.gezogen?.[1]);
   });
 });
 
