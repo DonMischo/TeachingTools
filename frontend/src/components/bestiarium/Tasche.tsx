@@ -47,7 +47,7 @@ export function Zeile({ id, sprache, rechts, anzahl }: { id: string; sprache: Sp
   );
 }
 
-type Reiter = "alle" | "ausruestung" | "gaben" | "funde" | "material" | "koeder";
+type Reiter = "alle" | "ausruestung" | "gaben" | "funde" | "material" | "koeder" | "reise";
 const REITER: { id: Reiter; de: string; en: string; icon: string; passt: (d: Ding) => boolean }[] = [
   { id: "alle", de: "Alles", en: "All", icon: "🎒", passt: () => true },
   { id: "ausruestung", de: "Ausrüstung", en: "Gear", icon: "🛡️", passt: d => d.art === "ausruestung" },
@@ -55,6 +55,7 @@ const REITER: { id: Reiter; de: string; en: string; icon: string; passt: (d: Din
   { id: "funde", de: "Funde", en: "Finds", icon: "💎", passt: d => d.art === "ware" },
   { id: "material", de: "Material", en: "Material", icon: "⚒️", passt: d => d.art === "material" },
   { id: "koeder", de: "Köder", en: "Lures", icon: "🪤", passt: d => d.art === "koeder" },
+  { id: "reise", de: "Reisebedarf", en: "Travel gear", icon: "🧭", passt: d => d.art === "reise" },
 ];
 /** Mindestzahl Fächer im Beutel; er wächst in Reihen zu je sechs mit */
 const FAECHER = 24;

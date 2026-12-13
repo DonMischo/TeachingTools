@@ -53,6 +53,42 @@ export interface ErfolgDef {
   pruefe(s: Stand, e: ErfolgEreignis): boolean;
   /** Fortschritt für die Anzeige (zum Beispiel 3 von 10 Karten) */
   fortschritt?(s: Stand): { hat: number; ziel: number };
+  /** Reihe gleichartiger Erfolge (die Stufen einer Leiter, »Gebiet vollständig« je Gebiet …): Die Liste zeigt sie als einen Stapel */
+  reihe?: string;
+}
+
+/** Ein Stapel der Erfolgsliste: alle Erfolge einer Reihe (oder ein einzelner Erfolg) */
+export interface ErfolgStapel {
+  key: string;
+  /** die sichtbaren Erfolge der Reihe in Listenreihenfolge (geheime erst, wenn errungen) */
+  alle: ErfolgDef[];
+  errungen: ErfolgDef[];
+  /** obenauf: der zuletzt errungene, sonst der nächste */
+  oben: ErfolgDef;
+  /** als Nächstes zu erringen: der offene mit dem meisten Fortschritt (bei einer Leiter die nächste Stufe) */
+  naechster?: ErfolgDef;
+}
+
+/**
+ * Fasst die Erfolge zu Stapeln zusammen wie bei einer Erfolgsreihe in WoW: obenauf der zuletzt errungene, darunter der nächste;
+ * aufgeklappt zeigt die Liste die ganze Reihe. Stapel mit errungenen Erfolgen kommen zuerst, sonst gilt die Listenreihenfolge.
+ */
+export function stapele(defs: ErfolgDef[], s: Stand): ErfolgStapel[] {
+  const gruppen = new Map<string, ErfolgDef[]>();
+  for (const e of defs) {
+    if (e.geheim && !hatErfolg(s, e.id)) continue;
+    const key = e.reihe ?? e.id;
+    gruppen.set(key, [...(gruppen.get(key) ?? []), e]);
+  }
+  const anteil = (e: ErfolgDef) => { const f = e.fortschritt?.(s); return f && f.ziel > 0 ? f.hat / f.ziel : 0; };
+  const zeit = (e: ErfolgDef) => s.erfolge?.[e.id] ?? 0;
+  const stapel = [...gruppen.entries()].map(([key, alle]): ErfolgStapel => {
+    const errungen = alle.filter(e => hatErfolg(s, e.id));
+    const naechster = alle.filter(e => !hatErfolg(s, e.id)).reduce<ErfolgDef | undefined>((b, e) => (!b || anteil(e) > anteil(b) ? e : b), undefined);
+    const zuletzt = errungen.reduce<ErfolgDef | undefined>((b, e) => (!b || zeit(e) >= zeit(b) ? e : b), undefined);
+    return { key, alle, errungen, oben: (zuletzt ?? naechster)!, naechster };
+  });
+  return stapel.sort((a, b) => Number(b.errungen.length > 0) - Number(a.errungen.length > 0));
 }
 
 /** Die Erfolge des Spiels: noch keine (siehe Kopf der Datei) */

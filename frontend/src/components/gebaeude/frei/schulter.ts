@@ -55,6 +55,8 @@ export interface SchulterWelt {
   decke: number;
   /** Abstand der Kamera zu Wandfeldern (m) */
   kameraRand: number;
+  /** Höhe über dem Boden, auf die die Kamera zielt (m); sonst 2,1 (über dem Kopf der Figur des TaskCrawlers) */
+  kopf?: number;
   /** wie weit (0…1) die Strecke von a nach b frei ist, mit Abstand `rand` zu Wänden (Welteinheiten) */
   frei?: (ax: number, az: number, bx: number, bz: number, rand: number) => number;
   /** schiebt einen Punkt mit Radius r aus den Wänden heraus (Welteinheiten) */
@@ -69,7 +71,7 @@ const punkt = new THREE.Vector3(), kopf = new THREE.Vector3();
  */
 export function stelleSchulter(kamera: THREE.Camera, s: Schulter, auge: THREE.Vector3, x: number, z: number, y: number, dt: number, w: SchulterWelt) {
   const m = w.m;
-  kopf.set(x, 2.1 / m + y, z);
+  kopf.set(x, (w.kopf ?? 2.1) / m + y, z);
   const abstand = s.abstand / m;
   let flach = Math.cos(s.neigung) * abstand, steil = Math.sin(s.neigung) * abstand;
   const decke = w.decke / m, luft = 0.35 / m;
@@ -105,11 +107,15 @@ export function stelleSchulter(kamera: THREE.Camera, s: Schulter, auge: THREE.Ve
   kamera.lookAt(kopf.x, kopf.y - (1.1 / m) * gedrueckt, kopf.z);
 }
 
-/** Draufsicht: schräg von Süden, weit oben, nach Norden ausgerichtet (der Abstand der Schulterkamera bestimmt die Höhe) */
-export function stelleDraufsicht(kamera: THREE.Camera, s: Schulter, auge: THREE.Vector3, x: number, z: number, dt: number, m: number) {
-  const weit = (s.abstand * 3.3) / m;
-  punkt.set(x, weit, z + weit * 0.62);
+/**
+ * Draufsicht: schräg von Süden, weit oben, nach Norden ausgerichtet (der Abstand der Schulterkamera bestimmt die Höhe).
+ * hoehe: Höhe als Vielfaches dieses Abstands; hang: wie weit die Kamera südlich steht, als Anteil ihrer Höhe (größer = flacher);
+ * boden: Höhe des Bodens unter dem Blickpunkt (Welteinheiten), wenn das Gelände nicht flach ist
+ */
+export function stelleDraufsicht(kamera: THREE.Camera, s: Schulter, auge: THREE.Vector3, x: number, z: number, dt: number, m: number, hoehe = 3.3, hang = 0.62, boden = 0) {
+  const weit = (s.abstand * hoehe) / m;
+  punkt.set(x, boden + weit, z + weit * hang);
   auge.lerp(punkt, Math.min(1, dt * 10));
   kamera.position.copy(auge);
-  kamera.lookAt(auge.x, 0.6 / m, auge.z - weit * 0.62);
+  kamera.lookAt(auge.x, boden + 0.6 / m, auge.z - weit * hang);
 }

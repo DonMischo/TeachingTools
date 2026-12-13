@@ -303,6 +303,60 @@ def halle(breite, rnd, dach="blau", stock=3, turm=True):
     return bild
 
 
+EISEN = ("#24262e", "#4a4d5a", "#7c8090", "#b0b4c2")   # Umriss, Schatten, Grundton, Licht
+TOR_SCHATTEN = (16, 10, 22)
+
+
+def _torbogen(bild, d, mx, boden, r, h):
+    """Offene Durchfahrt mit Rundbogen (Mitte mx, Unterkante boden, Halbmesser r, lichte Höhe h).
+
+    Steinkranz mit Fugen und Schlussstein. Die Öffnung ist durchsichtig: Auf der Karte liegt sie über begehbaren Feldern
+    und damit über der Spielfigur, darum zeigt sie den Weg dahinter und legt nur Schatten darauf (unter dem Gewölbe dunkel,
+    vorn hell, an den Laibungen etwas dunkler). Oben hängt ein halb hochgezogenes Fallgitter mit Querstreben und Spitzen.
+    """
+    my = boden - h + r          # Mittelpunkt des Bogens
+    k = 3                       # Breite des Steinkranzes
+    d.pieslice((mx - r - k, my - r - k, mx + r + k, my + r + k), 180, 360, fill=STEIN[2], outline=STEIN[0])
+    d.rectangle((mx - r - k, my, mx + r + k, boden), fill=STEIN[2], outline=STEIN[0])
+    for i in range(1, 8):       # Fugen der Bogensteine
+        w = math.pi + i * math.pi / 8
+        d.line((mx + math.cos(w) * r, my + math.sin(w) * r, mx + math.cos(w) * (r + k), my + math.sin(w) * (r + k)), fill=STEIN[0])
+    for y in range(my + 5, boden - 1, 6):      # Fugen der Gewände
+        d.line((mx - r - k, y, mx - r, y), fill=STEIN[0])
+        d.line((mx + r, y, mx + r + k, y), fill=STEIN[0])
+    d.rectangle((mx - 2, my - r - k - 1, mx + 2, my - r + 1), fill=STEIN[3], outline=STEIN[0])   # Schlussstein
+    # Öffnung: dieselbe Form wie früher die dunkle Füllung, jetzt Schatten mit Durchsicht
+    maske = Image.new("L", bild.size, 0)
+    dm = ImageDraw.Draw(maske)
+    dm.pieslice((mx - r, my - r, mx + r, my + r), 180, 360, fill=255)
+    dm.rectangle((mx - r, my, mx + r, boden), fill=255)
+    offen = lambda x, y: 0 <= x < bild.width and 0 <= y < bild.height and maske.getpixel((x, y)) > 0
+    oben = my - r
+    for y in range(oben, boden + 1):
+        for x in range(mx - r, mx + r + 1):
+            if not offen(x, y):
+                continue
+            t = (y - oben) / h
+            rand = r - (math.hypot(x - mx, y - my) if y < my else abs(x - mx))
+            a = 200 - 130 * t + (35 if rand < 2.5 else 0)
+            bild.putpixel((x, y), (*TOR_SCHATTEN, int(max(0, min(255, a)))))
+    # Fallgitter, halb hochgezogen: Querstreben, senkrechte Stäbe mit Licht links, unten Spitzen
+    unten = my + 3              # untere Querstrebe
+    farbe = lambda s: tuple(int(s[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+    setze = lambda x, y, s: offen(x, y) and bild.putpixel((x, y), farbe(s))
+    for y in (oben + 6, my - 4, unten):
+        for x in range(mx - r, mx + r + 1):
+            setze(x, y - 1, EISEN[2])
+            setze(x, y, EISEN[0])
+    for x in range(mx - r + 2, mx + r - 1, 5):
+        for y in range(oben, unten + 2):
+            setze(x, y, EISEN[3] if y in (oben + 5, my - 5, unten - 1) else EISEN[2])
+            setze(x + 1, y, EISEN[1])
+        setze(x, unten + 2, EISEN[2])          # Spitze
+        for y in (oben + 6, my - 4, unten):     # Niete an den Kreuzungen
+            setze(x, y, EISEN[3])
+
+
 def stadttor(breite, rnd):
     """Torhaus zwischen zwei Rundtürmen mit Zinnen; die Durchfahrt bleibt offen."""
     W = breite * T
@@ -315,10 +369,7 @@ def stadttor(breite, rnd):
     _mauerwerk(d, x0 + tb - 2, boden - 3 * T, x1 - tb + 2, boden, rnd)
     for x in range(x0 + tb, x1 - tb, 6):
         d.rectangle((x, boden - 3 * T - 4, x + 3, boden - 3 * T), fill=STEIN[2], outline=STEIN[0])
-    d.pieslice((mitte - 15, boden - 40, mitte + 15, boden - 10), 180, 360, fill="#241c28")
-    d.rectangle((mitte - 15, boden - 25, mitte + 15, boden), fill="#241c28")
-    for x in range(mitte - 13, mitte + 14, 4):
-        d.line((x, boden - 36, x, boden - 26), fill="#5a5a66")
+    _torbogen(bild, d, mitte, boden, 15, 40)
     for tx in (x0, x1 - tb + 1):
         _mauerwerk(d, tx, boden - 4 * T, tx + tb - 1, boden, rnd)
         for x in range(tx, tx + tb - 2, 6):

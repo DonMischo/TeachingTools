@@ -54,6 +54,7 @@ import { ARENA_MEISTER, arenaPreis, DINGE, duellBonus, duellLohn, fundstuecke, S
 import { Schmiede } from "./Schmiede";
 import { auslegen, EREIGNISSE, ereignisMit, fensterIstAuf, fensterUmschalten, gastDa, gastVermerken, istDunkel, istNacht, istSchlafraum, kerzenUmschalten, lockenGeht, schlafen, vampirKommt, vampirVermerken, type Ereignis } from "@/lib/bestiarium/ereignisse";
 import { KOEDER_REZEPTE } from "@/lib/bestiarium/gegenstaende";
+import { dingName, kundeErhalten, kundeVon, zugangFehlt } from "@/lib/bestiarium/zugang";
 import { Speicher } from "./Speicher";
 import { FigurWahl, STANDARD_FIGUR } from "./FigurWahl";
 import { Arena } from "./Arena";
@@ -99,9 +100,9 @@ const tuerFelder = (k: Pick<RegionKarte, "tueren" | "ausgaenge">): Punkt[] => [
   ...(k.ausgaenge ?? []).map(a => a.p),
 ];
 /** Wirbel (Nexus) des Teleportsteins und der Verlieseingänge; an: hell und schnell, sonst dunkel und träge; bogen: kleiner, im Ruinenbogen */
-function Nexus({ an, bogen, drei }: { an: boolean; bogen?: boolean; drei?: boolean }) {
+function Nexus({ an, bogen }: { an: boolean; bogen?: boolean }) {
   return (
-    <span className={`be-nexus ${bogen ? "be-nexus-bogen" : drei ? "be-nexus-3d" : ""} ${an ? "be-nexus-an" : "be-nexus-aus"}`} aria-hidden>
+    <span className={`be-nexus ${bogen ? "be-nexus-bogen" : ""} ${an ? "be-nexus-an" : "be-nexus-aus"}`} aria-hidden>
       <i /><i /><i /><i /><i /><i />
       {[-12, 9, -4, 13].map((dx, k) => <b key={k} style={{ ["--dx" as string]: `${dx}px`, animationDelay: `${k * 0.65}s` }} />)}
     </span>
@@ -472,6 +473,19 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     setMeldung(sprache === "de" ? "💨 Etwas ist davongehuscht! Scheue Wesen erreichst du nur schleichend (Umschalt halten)." : "💨 Something darted away! You only reach shy creatures by sneaking (hold Shift).");
   }, [pos]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  /** 3D: Wirbel in den Ruinenbögen, die in ein Verlies führen. Mitte des Bogens wie in der Szene: Ecke des Verstecks + halber Grundriss */
+  const wirbel3d = useMemo(() => {
+    if (stil !== "3d") return undefined;
+    const aus: { x: number; y: number; an: boolean }[] = [];
+    for (const st of stellenHier) {
+      const v = welt.umland[region]?.verstecke[st.nr];
+      if (st.art !== "ruinenbogen" || st.tat !== "verlies" || !v) continue;
+      const ruht = (stand.gesucht?.[`${region}:${st.nr}`]?.zeit ?? 0) + SUCH_PAUSE_MS > jetzt;
+      aus.push({ x: v.p[0] + BIOTOP[st.art].b / 2, y: v.p[1] + BIOTOP[st.art].t / 2, an: !ruht });
+    }
+    return aus;
+  }, [stil, stellenHier, welt, region, stand.gesucht, jetzt]);
+
   const objekte: WeltObjekt[] = useMemo(() => {
     const os: WeltObjekt[] = [];
     for (const { karte: k, p } of hier) {
@@ -510,14 +524,20 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
           // 3D: Der Höhleneingang steht als Modell auf dem Boden. Statt eines schwebenden 🕳️ ist das Modell selbst die Fläche zum Anklicken
           ? <span aria-hidden style={{ display: "block", width: 64, height: 52, borderRadius: "50%", boxShadow: nah ? "0 0 14px 4px rgba(160,140,255,.55)" : "none", transition: "box-shadow .2s" }} />
           : <span aria-hidden style={{ fontSize: 18, opacity: nah ? 1 : ruht && !st.tat ? 0.3 : 0.7, filter: "drop-shadow(0 1px 1px rgba(0,0,0,.6))" }}>{(st.tat && STELLEN_ICON[st.tat]) || "🔍"}</span> });
-      // Ruinenbogen, der in ein Verlies führt: im Bogen steht derselbe Wirbel wie am Teleportstein (ruhend: dunkel und träge)
+      // Ruinenbogen, der in ein Verlies führt: im Bogen steht derselbe Wirbel wie am Teleportstein (ruhend: dunkel und träge).
+      // 3D: Den Wirbel zeichnet die Szene flach in den Durchgang (wirbel3d); hier bleibt nur die Fläche zum Anklicken
       if (st.art === "ruinenbogen" && st.tat === "verlies")
         os.push({ id: `v:${st.nr}:wirbel`, p: [st.p[0], st.p[1] - 1], art: "person", label: `${BIOTOP[st.art].name[sprache]} · ${de ? "untersuchen" : "examine"}`,
-          render: () => <Nexus an={!ruht} bogen /> });
+          render: nah => stil === "3d"
+            ? <span aria-hidden style={{ display: "block", width: 40, height: 48, borderRadius: "40%", boxShadow: nah ? "0 0 14px 4px rgba(160,140,255,.5)" : "none", transition: "box-shadow .2s" }} />
+            : <Nexus an={!ruht} bogen /> });
     }
     // Teleportstein (gemalt in der Karte): leuchtet, sobald er berührt wurde
+    // 3D: Den Wirbel zeichnet die Szene über dem Becken des Portals (drei/nexus.ts); hier bleibt nur die Fläche zum Anklicken
     if (karte.stein) os.push({ id: "r:stein", p: karte.stein, art: "person", label: de ? "Teleportstein" : "Teleport stone", ueber: true,
-      render: () => <Nexus an={inStadt || !!stand.steine?.includes(region)} drei={stil === "3d"} /> });
+      render: nah => stil === "3d"
+        ? <span aria-hidden style={{ display: "block", width: 72, height: 56, borderRadius: "50%", boxShadow: nah ? "0 0 16px 5px rgba(104,192,255,.55)" : "none", transition: "box-shadow .2s" }} />
+        : <Nexus an={inStadt || !!stand.steine?.includes(region)} /> });
     // Hauptstadt: Lockplätze, der Wasserspeier und Betten zum Schlafen (Ereignisse, ereignisse.ts)
     for (const e of EREIGNISSE) {
       if (e.ort !== ortId || !e.p || (e.art !== "koeder" && e.art !== "nachtgast")) continue;
@@ -544,10 +564,13 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     }
     for (const a of karte.ausgaenge ?? []) {
       const offen = wegOffen(stand, region, a.ziel);
+      // Offen, aber ohne den nötigen Reisebedarf (zugang.ts): Der Ausgang zeigt, was fehlt (👢, 🔥, 🧗, 📜)
+      const fehlt = offen ? zugangFehlt(stand, a.ziel) : null;
       const pfeil = a.p[0] === 0 ? "◀" : a.p[1] === 0 ? "▲" : a.p[0] === karte.breite - 1 ? "▶" : "▼";
+      const zeichen = !offen ? "🔒" : fehlt ? DINGE[fehlt.ding]?.icon ?? "🔒" : pfeil;
       const zielName = a.ziel === STADT ? t(ortName(STADT), sprache) : t(REGIONEN[a.ziel]?.name, sprache);
-      os.push({ id: `a:${a.ziel}`, p: a.p, art: "ding", durchgang: true, label: `${offen ? "" : "🔒 "}${zielName}`,
-        render: () => <span className={`be-ausgang ${offen ? "" : "be-zu"}`} title={zielName} aria-hidden>{offen ? pfeil : "🔒"}</span> });
+      os.push({ id: `a:${a.ziel}`, p: a.p, art: "ding", durchgang: true, label: `${offen && !fehlt ? "" : `${zeichen} `}${zielName}`,
+        render: () => <span className={`be-ausgang ${offen && !fehlt ? "" : "be-zu"}`} title={zielName} aria-hidden>{zeichen}</span> });
     }
     for (const n of leuteHier) {
       const istLexi = n.id === "lexi" && n.figur === "mage";
@@ -693,6 +716,15 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       const n = leute.find(x => x.id === rest);
       if (!n) return;
       if (n.laden && !n.satz) { setHandel({ name: n.name[sprache], laden: n.laden }); return; }
+      // Wissen, das jemand weitergibt (zugang.ts): beim ersten Gespräch, danach redet die Person wie alle anderen
+      const kunde = kundeVon(ortId, n.id);
+      if (kunde && kundeErhalten(stand, kunde) !== stand) {
+        setStand(s => kundeErhalten(s, kunde));
+        setGespraech({ wer: n.name[sprache], zeilen: kunde.zeilen.map(z => t(z, sprache)) });
+        setMeldung(`${dingName(kunde.ding, sprache)} ${de ? "eingesteckt" : "received"}`);
+        spiele("fund");
+        return;
+      }
       const trainerId = trainerAuf(ortId, n.id);
       if (n.satz) { setGespraech({ wer: n.name[sprache], zeilen: [n.satz[sprache], ...(trainerId ? [t(TRAINER[trainerId].spruch, sprache)] : [])], laden: n.laden, trainer: trainerId }); return; }
       if (n.id === "lexi") { setGespraech(lexi(n.name[sprache])); return; }
@@ -762,6 +794,14 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       if (!a) return;
       if (!wegOffen(stand, region, a.ziel)) {
         setMeldung(de ? "🔒 Dieser Weg ist noch versperrt. Besiege zuerst den Hüter dieser Region." : "🔒 This road is still closed. Beat the keeper of this region first.");
+        return;
+      }
+      // Höhere Gebiete brauchen Reisebedarf (zugang.ts): sagen, was fehlt und wo es das gibt
+      const fehlt = zugangFehlt(stand, a.ziel);
+      if (fehlt) {
+        const zielName = t(REGIONEN[a.ziel]?.name, sprache);
+        setGespraech({ wer: `${DINGE[fehlt.ding]?.icon ?? "🔒"} ${de ? "Weg nach" : "Way to"} ${zielName}`, zeilen: [t(fehlt.grund, sprache),
+          `${de ? "Du brauchst" : "You need"}: ${dingName(fehlt.ding, sprache)}. ${t(fehlt.tipp, sprache)}`] });
         return;
       }
       geheNach(a.ziel, a.an);
@@ -1058,7 +1098,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
               style={{ opacity: istDunkel(stand, ortId) ? 1 : dunkel, background: istDunkel(stand, ortId) ? "radial-gradient(ellipse at center, rgba(8,10,28,.55) 0%, rgba(4,6,18,.86) 100%)" : "rgba(14,18,52,.42)", mixBlendMode: "multiply", transition: "opacity .6s" }} />
           )}
           {stil === "3d" && webglDa()
-            ? <Welt3D key={ortId + welt.saat} ort={ortId} saat={welt.saat} nacht={dunkel} fackel={fackelAn(stand)} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} detail={detail} kamera={kamera} onKamera={setKamera} avatar={avatar} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter}
+            ? <Welt3D key={ortId + welt.saat} ort={ortId} saat={welt.saat} nacht={dunkel} fackel={fackelAn(stand)} steinAn={inStadt || !!stand.steine?.includes(region)} wirbel={wirbel3d} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} detail={detail} kamera={kamera} onKamera={setKamera} avatar={avatar} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter}
                 hinweis={{ laden: de ? "Die Welt wird aufgebaut …" : "Building the world …", fehler: de ? "Die 3D-Ansicht lässt sich hier nicht starten. Wähle oben »Kacheln«." : "The 3D view cannot start here. Choose “Tiles” above." }} />
             : <Welt figur={figurId} nacht={dunkel} fackel={fackelAn(stand)} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} key={ortId + welt.saat} ort={ortId} saat={welt.saat} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter} />}
           {meldung && <div className="absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-surface px-3 py-1 text-sm font-semibold shadow" role="status">{meldung}</div>}

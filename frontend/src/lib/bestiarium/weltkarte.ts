@@ -9,10 +9,11 @@
 import { DORFLEUTE, ortName, regionVon, STADT, wegOffen, type Punkt } from "./welt";
 import { KARTEN, KLASSEN, WERTE, type Text } from "./daten";
 import { HUETER_RANG, TRAINER, trainerAuf, trainerBesiegt } from "./gegner";
-import { stufeNr } from "./stufen";
+import { gebietStufe, stufeNr } from "./stufen";
 import { stellen, truhen, wesenPlan, type Welt } from "./weltbau";
 import { versteckt, type Stand } from "./stand";
 import { EREIGNISSE } from "./ereignisse";
+import { dingName, zugangFehlt } from "./zugang";
 
 const T = (de: string, en: string): Text => ({ de, en });
 
@@ -61,12 +62,19 @@ export function aufdecken(s: Stand, welt: Welt, ort: string, p: Punkt, radius = 
 export const istEntdeckt = (s: Stand, ort: string, [x, y]: Punkt): boolean =>
   !!s.entdeckt?.[ort]?.includes(schluessel(Math.floor(x / BLOCK), Math.floor(y / BLOCK)));
 
-/** Anteil aufgedeckter Blöcke 0…1 */
+/**
+ * Ab diesem Anteil gilt eine Karte als ganz erkundet: Manche Ecken (hinter Wasser, Felsen oder dem Kartenrand) erreicht
+ * man nie. Dann zeigt die Karte 100 %, der Nebel verschwindet ganz, und alle Markierungen sind zu sehen.
+ */
+export const VOLL_AB = 0.94;
+
+/** Anteil aufgedeckter Blöcke 0…1; ab VOLL_AB genau 1 (ganz erkundet) */
 export function aufgedeckt(s: Stand, welt: Welt, ort: string): number {
   const k = welt.orte[ort];
   if (!k) return 0;
   const gesamt = Math.ceil(k.breite / BLOCK) * Math.ceil(k.hoehe / BLOCK);
-  return Math.min(1, (s.entdeckt?.[ort]?.length ?? 0) / gesamt);
+  const anteil = Math.min(1, (s.entdeckt?.[ort]?.length ?? 0) / gesamt);
+  return anteil >= VOLL_AB ? 1 : anteil;
 }
 
 /** Merkt ein gesehenes Wesen (nur, wenn sich sein Platz geändert hat) */
@@ -82,22 +90,26 @@ export function mimikEntlarvt(s: Stand, schl: string): Stand {
 }
 
 /**
- * Wo liegt welche Region auf der Weltkarte? Die Ausgänge der Regionen ergeben keinen ebenen Plan (das Dorf hat vier Nachbarn
- * im Norden), deshalb ist die Anordnung von Hand gelegt: Nachbarn liegen, wo es geht, auch auf der Karte nebeneinander.
- * Regionen, die hier fehlen, werden rechts angehängt.
+ * Reihenfolge der Regionen innerhalb einer Zeile der Weltkarte: erst die Grundregionen, dann die Kulturdörfer, Nachbarn
+ * möglichst nebeneinander. Regionen, die hier fehlen, kommen ans Ende ihrer Zeile.
  */
-const ANORDNUNG: string[][] = [
-  ["mountains", "castle", "graveyard", "caves"],
-  [STADT, "village", "waters", "dark_forest"],
-  ["mythic_forest", "forest", "moor"],
-  ["village_japan", "village_china", "village_africa", "village_oceania"],
-  ["village_southeast_asia", "village_steppe", "village_india", "village_middle_east", "village_americas"],
+const REIHE: string[] = [
+  "mountains", "castle", "graveyard", "caves", STADT, "village", "waters", "dark_forest", "mythic_forest", "forest", "moor",
+  "village_japan", "village_china", "village_africa", "village_oceania",
+  "village_southeast_asia", "village_steppe", "village_india", "village_middle_east", "village_americas",
 ];
+/**
+ * Wo liegt welche Region auf der Weltkarte? Nach der Stufe der Leute dort sortiert (gebietStufe: so stark spielen Trainer
+ * und Hüter): je Stufe eine Zeile, die leichteste oben, leere Stufen fallen weg. In der Zeile gilt die Reihenfolge von REIHE.
+ */
 export function weltLayout(welt: Welt): Record<string, Punkt> {
+  const regionen = Object.keys(welt.orte).filter(r => !welt.orte[r].innen && !r.includes("-"));
+  const platz = (r: string) => { const i = REIHE.indexOf(r); return i < 0 ? REIHE.length : i; };
+  const stufen = [...new Set(regionen.map(gebietStufe))].sort((a, b) => a - b);
   const pos: Record<string, Punkt> = {};
-  ANORDNUNG.forEach((zeile, y) => zeile.forEach((r, x) => { if (welt.orte[r]) pos[r] = [x, y]; }));
-  let n = 0;
-  for (const r of Object.keys(welt.orte)) if (!pos[r] && !welt.orte[r].innen && !r.includes("-")) pos[r] = [n++, ANORDNUNG.length];
+  stufen.forEach((stufe, y) => regionen.filter(r => gebietStufe(r) === stufe)
+    .sort((a, b) => platz(a) - platz(b) || a.localeCompare(b))
+    .forEach((r, x) => { pos[r] = [x, y]; }));
   return pos;
 }
 
@@ -110,7 +122,8 @@ export function markierungen(welt: Welt, s: Stand, ort: string): Marke[] {
   const k = welt.orte[ort];
   if (!k) return [];
   const aus: Marke[] = [];
-  const sichtbar = (p: Punkt) => istEntdeckt(s, ort, p);
+  const voll = aufgedeckt(s, welt, ort) >= 1;   // ganz erkundet: auch die unerreichbaren Ecken gelten als gesehen
+  const sichtbar = (p: Punkt) => voll || istEntdeckt(s, ort, p);
   // Händler: draußen auf ihrem Platz, in Häusern an der Tür des Hauses
   for (const [leuteOrt, liste] of Object.entries(welt.leute ?? DORFLEUTE)) {
     for (const n of liste) {
@@ -202,9 +215,11 @@ export function markierungen(welt: Welt, s: Stand, ort: string): Marke[] {
     if (!sichtbar(a.p)) continue;
     const ziel = ortName(a.ziel);
     const offen = wegOffen(s, ort, a.ziel);
+    const fehlt = offen ? zugangFehlt(s, a.ziel) : null;
     aus.push({ art: "ausgang", p: a.p, id: `ausgang:${a.ziel}`, text: ziel ? T(`Weg nach ${ziel.de}`, `Way to ${ziel.en}`) : T("Weg zum Nachbargebiet", "Way to the next area"),
       info: [T("Übergang", "Area exit"), ziel ? T(`Führt nach ${ziel.de}.`, `Leads to ${ziel.en}.`) : T("Führt in ein anderes Gebiet.", "Leads to another area."),
-        offen ? T("Der Weg ist offen.", "The way is open.") : T("Der Hüter dieser Gegend versperrt den Weg, bis du ihn besiegt hast.", "The keeper of this area bars the way until you beat them.")] });
+        offen && fehlt ? T(`Du brauchst: ${dingName(fehlt.ding, "de")}. ${fehlt.tipp.de}`, `You need: ${dingName(fehlt.ding, "en")}. ${fehlt.tipp.en}`)
+          : offen ? T("Der Weg ist offen.", "The way is open.") : T("Der Hüter dieser Gegend versperrt den Weg, bis du ihn besiegt hast.", "The keeper of this area bars the way until you beat them.")] });
   }
   // Portale in die Tiefe: Ruinenbögen, Höhleneingänge und Tropfsteine führen in ein Verlies
   for (const st of stellen(welt, ort)) {

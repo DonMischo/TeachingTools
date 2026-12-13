@@ -18,11 +18,11 @@ const anz = (x: unknown[] | undefined) => x?.length ?? 0;
 
 /**
  * Eine Leiter von Erfolgen für dieselbe Zahl (zum Beispiel 1, 10, 50, 100 Siege): `zahl` liest sie aus dem Spielstand.
- * Name und Text kommen aus den Schwellen.
+ * Name und Text kommen aus den Schwellen. Die Stufen bilden eine Reihe: Die Liste zeigt sie als einen Stapel.
  */
 function leiter(id: string, icon: string, zahl: (s: Stand) => number, stufen: { ab: number; name: Text; text: Text; geheim?: boolean }[], bei: ErfolgDef["bei"] = ["stand"]): ErfolgDef[] {
   return stufen.map(st => ({
-    id: `${id}_${st.ab}`, name: st.name, text: st.text, icon, geheim: st.geheim, bei,
+    id: `${id}_${st.ab}`, name: st.name, text: st.text, icon, geheim: st.geheim, bei, reihe: id,
     pruefe: (s: Stand) => zahl(s) >= st.ab,
     fortschritt: (s: Stand) => ({ hat: Math.min(zahl(s), st.ab), ziel: st.ab }),
   }));
@@ -32,7 +32,7 @@ const REGION_ERFOLGE: ErfolgDef[] = SPIELBARE_REGIONEN.map(r => {
   const karten = KARTEN.filter(k => k.region === r);
   const name = REGIONEN[r]?.name ?? T(r, r);
   return {
-    id: `komplett_${r}`, icon: r.startsWith("village_") ? "🏘️" : "📚", bei: ["stand"],
+    id: `komplett_${r}`, icon: r.startsWith("village_") ? "🏘️" : "📚", bei: ["stand"], reihe: "komplett",
     name: T(`${name.de}: vollständig`, `${name.en}: complete`),
     text: T(`Sammle alle ${karten.length} Karten aus »${name.de}«.`, `Collect all ${karten.length} cards from “${name.en}”.`),
     pruefe: (s: Stand) => karten.length > 0 && karten.every(k => hat(s, k.id)),
@@ -93,7 +93,7 @@ export const ERFOLGE_LISTE: ErfolgDef[] = [
     { ab: 10, name: T("Herrin aller Gebiete", "Lady of all areas"), text: T("Besiege 10 Hüter.", "Beat 10 keepers.") },
   ]),
   ...[2, 3, 4, 5].map(nr => ({
-    id: `stufe_${nr}`, icon: "🎖️", bei: ["stand"] as ErfolgDef["bei"], name: STUFEN[nr - 1].name, text: T(`Erreiche die Stufe »${STUFEN[nr - 1].name.de}«.`, `Reach the level “${STUFEN[nr - 1].name.en}”.`),
+    id: `stufe_${nr}`, icon: "🎖️", bei: ["stand"] as ErfolgDef["bei"], reihe: "stufe", name: STUFEN[nr - 1].name, text: T(`Erreiche die Stufe »${STUFEN[nr - 1].name.de}«.`, `Reach the level “${STUFEN[nr - 1].name.en}”.`),
     pruefe: (s: Stand) => stufeVon(s).nr >= nr,
   } satisfies ErfolgDef)),
   {
@@ -179,7 +179,7 @@ export const ERFOLGE_LISTE: ErfolgDef[] = [
     { ab: 50, name: T("Kind der Nacht", "Child of the night"), text: T("Erlebe 50 Nächte.", "Live through 50 nights.") },
   ]),
   ...EREIGNISSE.filter(e => e.art !== "nachtbesuch").map(e => ({
-    id: `ereignis_${e.id}`, icon: "🌑", bei: ["stand"] as ErfolgDef["bei"], geheim: true, name: e.name, text: T("Erlebe, was in der Stadt nachts geschieht.", "Experience what happens in the city at night."),
+    id: `ereignis_${e.id}`, icon: "🌑", bei: ["stand"] as ErfolgDef["bei"], geheim: true, reihe: "ereignis", name: e.name, text: T("Erlebe, was in der Stadt nachts geschieht.", "Experience what happens in the city at night."),
     pruefe: (s: Stand) => s.ereignisse?.[e.id] !== undefined,
   } satisfies ErfolgDef)),
   { id: "vampir", icon: "🧛", bei: ["stand"], geheim: true, name: T("Besuch in der Nacht", "A visit in the night"), text: T("Lass den Vampir herein.", "Let the vampire in."), pruefe: s => s.ereignisse?.vampir !== undefined },

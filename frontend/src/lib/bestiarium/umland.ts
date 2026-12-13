@@ -144,9 +144,63 @@ export function erweitere(kern: RegionKarte, region: string, saat: string): Umla
     }
     R.push(zeile);
   }
+  // Felswände an der Kernkante (die Berge) laufen draußen ein bis drei Felder weit als ausgefranster Fels weiter, statt gerade gegen die
+  // Wiese zu enden. Nur vor Wandstücken, deren Nachbarn entlang der Kante auch Wand sind: Ausgänge bleiben frei. Wege, Verstecke und die
+  // Erreichbarkeit kommen erst danach und öffnen, was nötig ist.
+  if (!hoehle) {
+    const wand = (x: number, y: number) => imKern(x, y) && R[y][x] === "V";
+    const vorWand = (x: number, y: number): boolean => {
+      const cx = Math.max(dx, Math.min(dx + kern.breite - 1, x)), cy = Math.max(dy, Math.min(dy + kern.hoehe - 1, y));
+      if (!wand(cx, cy)) return false;
+      if (cx !== x && cy !== y) return wand(cx + (cx === dx ? 1 : -1), cy) && wand(cx, cy + (cy === dy ? 1 : -1));   // schräg vor einer Ecke
+      return cx === x ? wand(cx - 1, cy) && wand(cx + 1, cy) : wand(cx, cy - 1) && wand(cx, cy + 1);
+    };
+    for (let y = 0; y < H; y++) for (let x = 0; x < B; x++) {
+      const d = zumKern(x, y);
+      if (d === 0 || d > 3 || !vorWand(x, y)) continue;
+      if (d <= 1 + Math.floor(rausch(x, y, 4, S + 60) * 3)) R[y][x] = "V";
+    }
+  }
+  // Flüsse: Wasser, das an der Kernkante endet (die Flüsse der Dörfer), läuft draußen bis zum Rand weiter, statt an der Kante
+  // abzubrechen. Die ersten zwei Felder gerade (dort schließt das gemalte Wasser des Kerns an), dann in sanften Bögen bis zu vier
+  // Felder zur Seite; in einer Biegung wird er ein Feld breiter, so berühren sich die Reihen nie nur an der Ecke.
+  const fluss = new Set<number>();
+  const flussReihen: { quer: boolean; reihen: Map<number, [number, number]> }[] = [];   // je Fluss: Reihe (quer zur Kante) → erstes, letztes Feld
+  if (!hoehle) {
+    const KANTEN: [number, number, number][] = [[0, -1, kern.breite], [0, 1, kern.breite], [-1, 0, kern.hoehe], [1, 0, kern.hoehe]];
+    KANTEN.forEach(([ox, oy, lang], e) => {
+      const randFeld = (i: number): Punkt => ox ? [ox < 0 ? 0 : kern.breite - 1, i] : [i, oy < 0 ? 0 : kern.hoehe - 1];
+      const nass = (i: number) => { const [x, y] = randFeld(i); return "~l".includes(kern.raster[y][x]); };
+      for (let i = 0; i < lang; i++) {
+        if (!nass(i) || (i > 0 && nass(i - 1))) continue;
+        let w = 0;
+        while (i + w < lang && nass(i + w)) w++;
+        const reihen = new Map<number, [number, number]>();
+        let alt = i;
+        for (let n = 1; n <= RAND; n++) {
+          const anlauf = Math.max(0, Math.min(1, (n - 2) / 5));
+          const ziel = i + Math.round((rausch(n, e, 7, S + 70 + i) - 0.5) * 8 * anlauf);
+          const links = Math.max(alt - 1, Math.min(alt + 1, ziel));
+          const von = Math.min(alt, links), bis = Math.max(alt, links) + w - 1;
+          // Reihe in Umlandkoordinaten: q quer zur Kante (wie weit draußen), j längs der Kante
+          const q = ox ? (ox < 0 ? dx - n : dx + kern.breite - 1 + n) : (oy < 0 ? dy - n : dy + kern.hoehe - 1 + n);
+          reihen.set(q, [(ox ? dy : dx) + von, (ox ? dy : dx) + bis]);
+          for (let j = von; j <= bis; j++) {
+            const [x, y] = ox ? [q, dy + j] : [dx + j, q];
+            if (x < 0 || y < 0 || x >= B || y >= H || imKern(x, y)) continue;
+            R[y][x] = "~";
+            fluss.add(y * B + x);
+          }
+          alt = links;
+        }
+        flussReihen.push({ quer: !!ox, reihen });
+      }
+    });
+  }
   const frei = (x: number, y: number) => x >= 0 && y >= 0 && x < B && y < H && GEHT.has(R[y][x]);
   const setze = (x: number, y: number, z: string) => { if (x >= 0 && y >= 0 && x < B && y < H && !imKern(x, y)) R[y][x] = z; };
-  const oeffne = (x: number, y: number) => { if (!imKern(x, y) && !GEHT.has(R[y]?.[x] ?? "")) setze(x, y, P.grund); };
+  /** Über einen Fluss führt eine Brücke statt eines Damms */
+  const oeffne = (x: number, y: number) => { if (!imKern(x, y) && !GEHT.has(R[y]?.[x] ?? "")) setze(x, y, fluss.has(y * B + x) ? "b" : P.grund); };
 
   // Wege: Jeder Ausgang des Kerns läuft in leichten Bögen weiter bis zum neuen Rand
   const pfade: Record<string, Punkt[]> = {};
@@ -165,11 +219,11 @@ export function erweitere(kern: RegionKarte, region: string, saat: string): Umla
         for (let i = 0; i < Math.abs(quer); i++) {
           const nx = x + (r[0] ? 0 : Math.sign(quer)), ny = y + (r[0] ? Math.sign(quer) : 0);
           if (imKern(nx, ny) || zumRand(nx, ny) < WALL + 2 || Math.abs(r[0] ? ny - ay : nx - ax) > 5) break;
-          setze(x, y, hoehle ? "u" : ","); pfad.push([x, y]);
+          setze(x, y, hoehle ? "u" : fluss.has(y * B + x) ? "b" : ","); pfad.push([x, y]);
           x = nx; y = ny;
         }
       }
-      setze(x, y, hoehle ? "u" : ",");
+      setze(x, y, hoehle ? "u" : fluss.has(y * B + x) ? "b" : ",");
       pfad.push([x, y]);
       if (x <= 0 || y <= 0 || x >= B - 1 || y >= H - 1) break;
     }
@@ -179,15 +233,31 @@ export function erweitere(kern: RegionKarte, region: string, saat: string): Umla
 
   // Rundweg: ein Trampelpfad in losem Abstand um den Kern, mit Lücken — er verbindet die Wege und führt an Verstecken vorbei
   if (!hoehle) {
-    const lauf = (x: number, y: number) => { if (!imKern(x, y) && zwei(x, y, 14, S + 30) > 0.36 && R[y][x] !== "~") setze(x, y, ","); };
-    for (let x = dx - 9; x < dx + kern.breite + 9; x++) {
-      lauf(x, dy - 9 + Math.round((rausch(x, 1, 8, S + 31) - 0.5) * 5));
-      lauf(x, dy + kern.hoehe + 8 + Math.round((rausch(x, 2, 8, S + 32) - 0.5) * 5));
+    const nahFluss = (x: number, y: number) => {
+      for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) if (fluss.has((y + j) * B + x + i)) return true;
+      return false;
+    };
+    const lauf = (x: number, y: number) => {
+      if (imKern(x, y) || "~b".includes(R[y]?.[x] ?? "~")) return;
+      if (zwei(x, y, 14, S + 30) > 0.36 || nahFluss(x, y)) setze(x, y, ",");
+    };
+    const obenY = (x: number) => dy - 9 + Math.round((rausch(x, 1, 8, S + 31) - 0.5) * 5);
+    const untenY = (x: number) => dy + kern.hoehe + 8 + Math.round((rausch(x, 2, 8, S + 32) - 0.5) * 5);
+    const linksX = (y: number) => dx - 9 + Math.round((rausch(3, y, 8, S + 33) - 0.5) * 5);
+    const rechtsX = (y: number) => dx + kern.breite + 8 + Math.round((rausch(4, y, 8, S + 34) - 0.5) * 5);
+    // Brücken zuerst: Wo der Rundweg einen Fluss kreuzt, liegt eine Brücke über die ganze Breite, die Ufer daneben werden Weg
+    for (const { quer, reihen } of flussReihen) {
+      for (const linie of quer ? [linksX, rechtsX] : [obenY, untenY]) {
+        for (const [q, [von, bis]] of reihen) {
+          if (linie(Math.round((von + bis) / 2)) !== q) continue;
+          for (let j = von; j <= bis; j++) { const [x, y] = quer ? [q, j] : [j, q]; if (R[y]?.[x] === "~") setze(x, y, "b"); }
+          for (const j of [von - 2, von - 1, bis + 1, bis + 2]) { const [x, y] = quer ? [q, j] : [j, q]; if (!"~b".includes(R[y]?.[x] ?? "~")) setze(x, y, ","); }
+          break;
+        }
+      }
     }
-    for (let y = dy - 9; y < dy + kern.hoehe + 9; y++) {
-      lauf(dx - 9 + Math.round((rausch(3, y, 8, S + 33) - 0.5) * 5), y);
-      lauf(dx + kern.breite + 8 + Math.round((rausch(4, y, 8, S + 34) - 0.5) * 5), y);
-    }
+    for (let x = dx - 9; x < dx + kern.breite + 9; x++) { lauf(x, obenY(x)); lauf(x, untenY(x)); }
+    for (let y = dy - 9; y < dy + kern.hoehe + 9; y++) { lauf(linksX(y), y); lauf(rechtsX(y), y); }
   }
 
   // Verstecke: locker verteilt (Poisson-Scheiben), mit Lichtung und einem Standplatz davor
@@ -203,6 +273,9 @@ export function erweitere(kern: RegionKarte, region: string, saat: string): Umla
     if (zumKern(x, y) < 4 || zumKern(x + b - 1, y + t) < 4 || imKern(x, y)) continue;
     const mx = x + (b - 1) / 2, my = y + (t - 1) / 2;
     if (verstecke.some(v => weite(v.p[0] - mx, v.p[1] - my) < 9)) continue;
+    let amFluss = false;
+    for (let j = y - 4; j <= y + t + 5 && !amFluss; j++) for (let i = x - 4; i <= x + b + 4; i++) if (fluss.has(j * B + i)) { amFluss = true; break; }
+    if (amFluss) continue;
     let aufWeg = false;
     for (let j = -1; j <= t + 1 && !aufWeg; j++) for (let i = -1; i <= b; i++) if (",b".includes(R[y + j]?.[x + i] ?? "")) { aufWeg = true; break; }
     if (aufWeg) continue;

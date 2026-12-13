@@ -87,9 +87,6 @@ export const KARTEN_CSS = `
 .be-nexus>b{position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1px;border-radius:50%;background:#e8f8ff;box-shadow:0 0 4px #68c0ff;opacity:0;animation:be-nexus-funke 2.6s ease-out infinite}
 /* im Ruinenbogen: kleiner und tiefer, er steht im Durchgang */
 .be-nexus-bogen{width:40px;height:16px;margin-bottom:18px}
-/* in der 3D-Bühne: Die Kristallspitze des Steins ist niedriger als das gemalte Bild, der Wirbel sitzt mit seiner Mitte auf ihr */
-.be-nexus-3d{margin-bottom:19px}
-.be-nexus-3d>i:nth-child(5){top:-20px}.be-nexus-3d>i:nth-child(6){top:-8px}
 .be-nexus-aus{filter:drop-shadow(0 0 3px rgba(120,100,220,.45)) saturate(.55) brightness(.75)}
 .be-nexus-aus>i:nth-child(1){animation-duration:11s}.be-nexus-aus>i:nth-child(2){animation-duration:9s}.be-nexus-aus>i:nth-child(4){animation-duration:12s}
 .be-nexus-an{filter:drop-shadow(0 0 9px rgba(104,192,255,.95)) brightness(1.2)}

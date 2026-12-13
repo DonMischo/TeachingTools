@@ -12,6 +12,7 @@ Wege mit Saum und geschwungene Kanten. Bäume kommen aus pflanzen.py: mehrere Ar
 Aufruf: python scripts/bestiarium/karte_malen.py village      (oder »alle«)
 """
 import json
+import math
 import os
 import random
 import sys
@@ -66,6 +67,12 @@ ERDE = {"grund": (128, 112, 100), "dunkel": (104, 90, 82), "hell": (152, 136, 11
 ERDTON = {"feucht": (0.70, 0.68, 0.76), "feucht_rand": (0.56, 0.54, 0.64), "duerr": (0.98, 1.06, 0.88), "weg": (1.17, 1.19, 1.27), "weg_rand": (1.10, 1.09, 1.06),
           "saum": (88, 74, 70), "wegkiesel": (190, 180, 162)}
 # Um diese Objekte liegt feuchte Erde: Rand in px links/rechts, oben, unten um das Bild des Objekts
+# Gebirge (felsrelief): ab welchem Abstand zum Felsrand (Felder) Stufe 1 … 4 beginnt (wie die Stufen von felsHoehe in drei/szene.ts),
+# wie hoch ihre Felswand im Bild ist (Pixel), die Farbe ihrer Hochfläche und die Töne der Wände von oben nach unten
+FELS_STUFEN = (-1.0, 1.35, 3.1, 5.0)
+FELS_WAND = (18, 22, 16, 14)
+FELS_OBEN = ((128, 119, 114), (146, 137, 129), (163, 155, 147), (182, 176, 170))
+FELS_WANDTOENE = ((132, 118, 110), (110, 97, 94), (88, 77, 79), (66, 57, 62))
 FEUCHT_UM = {"grab": (2, -14, 12), "grab2": (2, -14, 12), "gruft": (8, -6, 12), "fels": (14, 4, 10)}
 # Ufer: Sand im Hellen, Schlamm im Dunkeln (Streifen, Sprenkel, Graskante)
 SAND = ((214, 226, 132), (232, 240, 160), (120, 150, 70))
@@ -159,6 +166,43 @@ def erdkacheln():
     return aus
 
 
+def streu(x, y, s):
+    """Fester Zufall 0 … 1 je Ganzzahlpunkt, Bit für Bit wie streu() in umlandBild.ts (32-Bit-Rechnung wie Math.imul)."""
+    M = 0xFFFFFFFF
+    h = ((x * 374761393) ^ (y * 668265263) ^ (s * 2147483647)) & M
+    h = ((h ^ (h >> 13)) * 1274126177) & M
+    return ((h ^ (h >> 16)) & M) / 4294967296
+
+
+def grenze_dunkel(region, ab, gx, gy):
+    """Ist die Ecke (gx, gy) des Feldrasters (Kartenkoordinaten, auch außerhalb der Karte) im dunklen Teil? Die Grenze schlängelt sich
+    bis zu drei Felder um die Spalte `ab` (Stützpunkte alle 6 Zeilen, weich verbunden), dazu ein kleines Zittern je Ecke.
+    umlandBild.ts (grenzeDunkel) rechnet genauso, damit die Grenze im Umland nahtlos weiterläuft."""
+    saat = sum(map(ord, region)) + 31
+    f = gy / 6
+    i0 = math.floor(f)
+    t = f - i0
+    t = t * t * (3 - 2 * t)
+    a, b = streu(i0, 0, saat), streu(i0 + 1, 0, saat)
+    welle = (a + (b - a) * t - 0.5) * 6
+    zitter = (streu(gx, gy, saat + 1) - 0.5) * 0.9
+    return gx - ab - welle + zitter >= 0
+
+
+class _Schatten:
+    """Zeichnet jeden Schatten zweimal: auf die Schattenschicht der Karte und, um `rand` verschoben, auf die Schicht mit Rand."""
+    def __init__(self, karte, mit_rand, rand):
+        self.karte, self.mit_rand, self.rand = karte, mit_rand, rand
+
+    def ellipse(self, xy, **kw):
+        self.karte.ellipse(xy, **kw)
+        self.mit_rand.ellipse([v + self.rand for v in xy], **kw)
+
+    def rectangle(self, xy, **kw):
+        self.karte.rectangle(xy, **kw)
+        self.mit_rand.rectangle([v + self.rand for v in xy], **kw)
+
+
 class Maler:
     def __init__(self, region, karte=None):
         self.region = region
@@ -172,7 +216,11 @@ class Maler:
                       "innen": Image.open(os.path.join(GFX, "Inner.png")).convert("RGBA")}
         self.stuecke = []  # (Fußpunkt y, Bild, (x, y)) — alles Hohe, nach y sortiert gemalt
         self.schatten = Image.new("RGBA", (self.PW, self.PH), (0, 0, 0, 0))
-        self.ds = ImageDraw.Draw(self.schatten)
+        # Dieselben Schatten noch einmal mit einem Feld Rand rundum: Schatten der äußeren Bäume reichen über die Kartenkante. Das Bodenbild
+        # bleibt wie es war (nur self.schatten), der Rand geht in die Standmaske, und das Umland legt den Rest des Schattens (umlandBild.ts).
+        self.schatten_rand = Image.new("RGBA", (self.PW + 2 * S, self.PH + 2 * S), (0, 0, 0, 0))
+        self.ds = _Schatten(ImageDraw.Draw(self.schatten), ImageDraw.Draw(self.schatten_rand), S)
+        self.felsstufe = self.felsschnee = None   # Gebirge: Höhenstufe und Schnee des Felses je Pixel (felsrelief), gehen in die Standmaske
 
     # --- Bausteine ---
     def z(self, x, y, aussen="T"):
@@ -289,6 +337,48 @@ class Maler:
             return bool(h < self.dunkelweich[py, px])
         return bool(self.dunkel[py, px])
 
+    def uebergangskacheln(self, ab):
+        """Hell und dunkel (Alter Wald ab Spalte `ab`) als Übergangskacheln wie im Umland (umlandBild.ts, wang): Jede Ecke des
+        Feldrasters ist hell oder dunkel (grenze_dunkel, im Umland dieselbe Rechnung, daher läuft die Grenze über den Kartenrand
+        hinweg weiter). Ein Feld mit gemischten Ecken wird in Stufen von 2 × 2 Kachelpixeln geteilt, nahe der Grenze im Schachbrett
+        gemischt (Saum). Ergebnis: 0 hell / 1 dunkel je Pixel."""
+        B, H = self.B, self.H
+        ecken = np.array([[grenze_dunkel(self.region, ab, gx, gy) for gx in range(B + 1)] for gy in range(H + 1)], dtype="float32")
+        # im Kachelraster (16 px je Feld) teilen, dann verdoppeln wie die Kacheln selbst
+        u, v = np.arange(B * T), np.arange(H * T)
+        fx, fy = u // T, v // T
+        ux, vy = (((u % T) >> 1) * 2 + 1) / T, ((((v % T) >> 1) * 2 + 1) / T)[:, None]
+        oben, unten = ecken[fy], ecken[fy + 1]
+        wert = (oben[:, fx] * (1 - ux) + oben[:, fx + 1] * ux) * (1 - vy) + (unten[:, fx] * (1 - ux) + unten[:, fx + 1] * ux) * vy
+        saum = (wert > 0.35) & (wert < 0.65) & (((u[None, :] + v[:, None]) & 1) == 1)
+        m = (wert >= 0.5) ^ saum
+        return np.kron(m.astype("float32"), np.ones((F, F), dtype="float32"))
+
+    def abdunklung(self, dick):
+        """Faktor je Pixel für den Boden des Waldes mit hellem und dunklem Teil. Wasser bleibt wie es ist (so auch im Umland), damit
+        quer durch einen Fluss keine Linie läuft; jede Brücke bekommt im Ganzen den Ton ihrer Mitte."""
+        f = np.where(dick, DICKICHT, 1 - (1 - ABDUNKELN) * self.dunkelweich).astype("float32")
+        f[self.wasser] = 1.0
+        gesehen = set()
+        for y in range(self.H):
+            for x in range(self.B):
+                if self.R[y][x] != "b" or (x, y) in gesehen:
+                    continue
+                teil, offen = [], [(x, y)]
+                gesehen.add((x, y))
+                while offen:
+                    cx, cy = offen.pop()
+                    teil.append((cx, cy))
+                    for nx, ny in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
+                        if self.z(nx, ny, ".") == "b" and (nx, ny) not in gesehen:
+                            gesehen.add((nx, ny))
+                            offen.append((nx, ny))
+                xs, ys = [p[0] for p in teil], [p[1] for p in teil]
+                mx, my = int((min(xs) + max(xs) + 1) * S / 2), int((min(ys) + max(ys) + 1) * S / 2)
+                ton = 1 - (1 - ABDUNKELN) * float(self.dunkelweich[min(self.PH - 1, my), min(self.PW - 1, mx)])
+                f[max(0, min(ys) * S - 6):(max(ys) + 1) * S + 6, max(0, min(xs) * S - 6):(max(xs) + 1) * S + 6] = ton
+        return f
+
     def matsch(self, bild, ab, fleck):
         """Matschiger Boden im Osten: Gras wird dunkler und brauner, dazu schlammige Flecken. Der Verlauf ist weich über rund 9 Felder
         (kein Kachelschritt). Merkt sich den Verlauf in self.dunkelweich, damit auch die Abdunklung am Ende weich ansetzt.
@@ -334,11 +424,14 @@ class Maler:
             dbild = self.lege(dbild, self.toene(dbild, (0.88, 0.92, 0.92)), fleck < -0.2)
             # Übergangskacheln statt Farbverlauf: Jedes Feld ist ganz hell oder ganz dunkel (Mehrheit der Maske in diesem Feld), der Rand
             # des Alten Waldes verläuft in Kachelstufen. Der Browser (umlandBild.ts) macht es im Umland genauso.
-            fm = self.dunkel.astype("float32")
-            fh, fw = self.PH // S, self.PW // S
-            felder = fm[:fh * S, :fw * S].reshape(fh, S, fw, S).mean(axis=(1, 3)) > 0.5
-            self.dunkelweich = np.zeros((self.PH, self.PW), dtype="float32")
-            self.dunkelweich[:fh * S, :fw * S] = np.kron(felder.astype("float32"), np.ones((S, S), dtype="float32"))
+            if ab and self.region not in MATSCH:   # Grenze mitten in der Karte (Wald): Wang-Übergangskacheln entlang einer Schlangenlinie
+                self.dunkelweich = self.uebergangskacheln(ab)
+            else:
+                fm = self.dunkel.astype("float32")
+                fh, fw = self.PH // S, self.PW // S
+                felder = fm[:fh * S, :fw * S].reshape(fh, S, fw, S).mean(axis=(1, 3)) > 0.5
+                self.dunkelweich = np.zeros((self.PH, self.PW), dtype="float32")
+                self.dunkelweich[:fh * S, :fw * S] = np.kron(felder.astype("float32"), np.ones((S, S), dtype="float32"))
             if self.region not in MATSCH:   # Marsch: kein Wechsel der Kachelart, der Matsch geht weich aus dem Gras hervor
                 bild = self.lege(bild, dbild, self.dunkelweich)
             if self.region in MATSCH:
@@ -367,6 +460,8 @@ class Maler:
             bild = self.lege(bild, self.farbe((44, 30, 44)), self.innen(hoehle, 3))
             bild = self.lege(bild, self.farbe((112, 88, 96)), self.innen(hoehle, 5) & ~self.innen(hoehle, 3) & (self.rauschen(5) > 0.05))
             bild = self.lege(bild, self.farbe((26, 18, 30)), self.aussen(fels & ~hoehle, 3) & ~hoehle)
+            if self.region == "mountains":   # unter freiem Himmel ragt der Fels auf (die Höhlen bleiben dunkel)
+                bild = self.felsrelief(bild, fels & ~hoehle)
 
         pflaster = self.weich(ist("s"), rund=3)
         if pflaster.any():
@@ -846,14 +941,146 @@ class Maler:
             self.bild.alpha_composite(unten, (max(0, x0), max(0, y0 + schnitt)), (max(0, -x0), 0))
 
     # --- Zusammensetzen ---
+    def felsabstand(self):
+        """Abstand jedes Felsfelds zum nächsten Feld ohne Fels (in Feldern, über acht Nachbarn), je Pixel zwischen den Feldmitten
+        gemischt wie felsHoehe in drei/szene.ts. Jenseits der Kartenkante zählt kein Fels: Die Stufen fallen zur Kante hin ab, über die
+        Naht ins Umland läuft nur die unterste (das Umland setzt sie fort, ohne die Gipfel zu kennen)."""
+        B, H, R = self.B + 2, self.H + 2, self.R
+        weit = np.full((H, B), 99.0)
+        q = [(x, y) for y in range(H) for x in range(B) if not (0 < x < B - 1 and 0 < y < H - 1) or R[y - 1][x - 1] != "V"]
+        for x, y in q:
+            weit[y, x] = 0
+        n = 0
+        while n < len(q):
+            x, y = q[n]
+            n += 1
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < B and 0 <= ny < H:
+                        d = weit[y, x] + (1.41 if dx and dy else 1)
+                        if d < weit[ny, nx] - 1e-6:
+                            weit[ny, nx] = d
+                            q.append((nx, ny))
+        fx, fy = (np.arange(self.PW) + 0.5) / S + 0.5, (np.arange(self.PH) + 0.5) / S + 0.5   # +1 Feld für den Ring ohne Fels
+        x0, y0 = np.floor(fx).astype(int), np.floor(fy).astype(int)
+        tx, ty = (fx - x0)[None, :], (fy - y0)[:, None]
+        a, b = np.clip(x0, 0, B - 1), np.clip(x0 + 1, 0, B - 1)
+        o, u = weit[np.clip(y0, 0, H - 1)], weit[np.clip(y0 + 1, 0, H - 1)]
+        return (o[:, a] * (1 - tx) + o[:, b] * tx) * (1 - ty) + (u[:, a] * (1 - tx) + u[:, b] * tx) * ty - 0.5
+
+    def felsrelief(self, bild, fels):
+        """Gebirge unter freiem Himmel: Der Fels ist kein schwarzes Loch, er ragt auf. Stufen nach dem Abstand zum Felsrand (wie das
+        Gelände in 3D), jede Stufe eine helle Hochfläche mit Lichtkante im Norden und Westen; ihre Südseite steht als Felswand da (die
+        Karte ist schräg von oben gesehen). Schatten fallen nach Südosten auf den Boden und auf tiefere Stufen, die höchsten tragen Schnee.
+        Die Stufe je Pixel bleibt in self.felsstufe (Standmaske: das Umland setzt den Fels mit denselben Stufen fort)."""
+        rng = np.random.default_rng(83)   # eigener Zufall: der Rest der Karte bleibt, wie er war
+
+        def rausch(zellen, staerke=1.0, nur_x=False):
+            k = rng.random((1 if nur_x else self.PH // zellen + 2, self.PW // zellen + 2))
+            k = Image.fromarray((k * 255).astype("uint8")).resize((self.PW, 1 if nur_x else self.PH), Image.BICUBIC)
+            return (np.asarray(k).astype("float32") / 255 - 0.5) * staerke
+
+        def schieb(m, dx, dy):
+            """m um (dx, dy) verschoben; am Kartenrand geht es weiter wie an der Kante"""
+            p = max(abs(dx), abs(dy))
+            g = np.pad(m, p, mode="edge")
+            return g[p - dy:p - dy + m.shape[0], p - dx:p - dx + m.shape[1]]
+
+        d = self.felsabstand() + rausch(40, 0.7) + rausch(14, 0.3) + rausch(5, 0.22)   # die feinen Anteile machen die Kanten schroff
+        stufe = np.zeros((self.PH, self.PW), dtype="uint8")
+        for i, ab in enumerate(FELS_STUFEN):
+            stufe[fels & (d > ab)] = i + 1
+        stufe[fels & (stufe == 0)] = 1
+        a = np.asarray(bild.convert("RGBA")).astype("float32").copy()
+        fleck, fein, korn, gross = rausch(4, 1.0), rausch(3, 1.0), rausch(5, 1.0, nur_x=True), rausch(36, 1.0)
+        # Risse: kurze dunkle Striche mit hellem Rand daneben
+        risse = Image.new("L", (self.PW, self.PH), 0)
+        dr = ImageDraw.Draw(risse)
+        for _ in range(int(fels.sum() / 700)):
+            x, y = int(rng.integers(0, self.PW)), int(rng.integers(0, self.PH))
+            if not fels[y, x]:
+                continue
+            w, l = rng.uniform(0, math.pi), rng.uniform(3, 8)
+            dx, dy = math.cos(w) * l, math.sin(w) * l * 0.6
+            dr.line((x, y, x + dx, y + dy), fill=255)
+            if rng.random() < 0.5:
+                dr.line((x + dx, y + dy, x + dx + rng.uniform(-3, 3), y + dy + rng.uniform(1, 4)), fill=255)
+        riss = np.asarray(risse) > 0
+        schnee = rausch(30, 1.0) + rausch(9, 0.35)
+        yy, xx = np.indices(stufe.shape)
+        punkt = ((np.sin(xx * 12.9898 + yy * 78.233) * 43758.5453) % 1.0) > 0.985
+
+        def mal(m, farbe, deck=1.0):
+            a[m, :3] = a[m, :3] * (1 - deck) + np.asarray(farbe, "float32") * deck
+
+        def dunkler(m, f):
+            a[m, :3] *= f
+
+        weiss_alle = np.zeros(stufe.shape, dtype=bool)
+
+        for i, (oben, hoehe) in enumerate(zip(FELS_OBEN, FELS_WAND)):
+            R = stufe >= i + 1
+            if not R.any():
+                break
+            # Schatten dieser Stufe nach Südosten: auf den Boden (Stufe 1) bzw. auf die Hochfläche darunter
+            dunkler(schieb(R, 9, 6) & ~R & (stufe >= i), 0.62 if i == 0 else 0.74)
+            # Hochfläche: drei Töne in Flecken, ein paar dunkle Punkte
+            ton = np.asarray(oben, "float32")
+            mal(R, ton)
+            mal(R & (gross < -0.2), ton * 0.95)
+            mal(R & (gross > 0.22), np.minimum(255, ton * 1.04))
+            mal(R & (fleck + gross * 0.4 < -0.24), ton * 0.91)
+            mal(R & (fleck + gross * 0.4 > 0.26), np.minimum(255, ton * 1.06))
+            mal(R & punkt, ton * 0.74)
+            mal(R & riss, ton * 0.7)
+            mal(R & ~riss & schieb(riss, 1, 1), np.minimum(255, ton * 1.12))
+            # Kanten: Licht im Norden und Westen, dunkler im Osten
+            mal(R & ~schieb(R, 0, 2), np.minimum(255, ton * 1.22))
+            mal(R & ~schieb(R, 2, 0), np.minimum(255, ton * 1.1))
+            mal(R & ~schieb(R, -2, 0), ton * 0.8)
+            # Schnee auf den hohen Stufen, mit bläulichem Saum nach Süden
+            if i >= 2:
+                weiss = R & (schnee > (0.12 if i == 2 else -0.12))
+                mal(weiss, (236, 241, 248))
+                mal(weiss & ~schieb(weiss, 0, -2), (192, 205, 224))
+                weiss_alle |= weiss
+            # Felswand: das untere Band der Stufe, so hoch wie die Stufe; Rillen senkrecht, unten dunkler
+            bis = np.full(R.shape, hoehe + 1, dtype="int16")
+            for k in range(hoehe, 0, -1):
+                bis[~schieb(R, 0, -k)] = k
+            wand = R & (bis <= hoehe)
+            t = 1 - (bis - 1) / max(1, hoehe - 1)
+            wert = 0.1 + t * 0.75 + korn * 0.55 + fein * 0.12
+            for j, farbe in enumerate(FELS_WANDTOENE):
+                mal(wand & (np.clip((wert * len(FELS_WANDTOENE)).astype(int), 0, len(FELS_WANDTOENE) - 1) == j), farbe)
+            mal(wand & (bis == hoehe), np.minimum(255, ton * 1.05))   # Abbruchkante oben
+            mal(wand & (bis == 1), (42, 34, 40))                       # Fuß der Wand
+            weiss_alle &= ~wand
+        self.felsstufe, self.felsschnee = stufe, weiss_alle
+        return Image.fromarray(np.clip(a, 0, 255).astype("uint8"), "RGBA")
+
     def fertig(self):
         region, rnd = self.region, self.rnd
-        bild = Image.alpha_composite(self.bild, self.schatten.filter(ImageFilter.GaussianBlur(3)))
+        schatten = self.schatten.filter(ImageFilter.GaussianBlur(3))
+        bild = Image.alpha_composite(self.bild, schatten)
+        dick = self.weich(self.feldmaske(lambda x, y: self.R[y][x] == "D"), rund=6) if region in DUNKEL_AB else None
+        # Wald mit hellem und dunklem Teil (Grenze mitten in der Karte): Der Boden wird je Pixel abgedunkelt (Übergangskacheln), alles Hohe
+        # je Stück nach seinem Fußpunkt. Je Pixel abgedunkelt zerschnitte die Grenze Kronen, Wasser und Brücken mit einer geraden Linie.
+        stueckweise = bool(DUNKEL_AB.get(region)) and region not in MATSCH
+        if stueckweise:
+            bild = self.toene(bild, self.abdunklung(dick))
+
+        def ton(fy, b, p):
+            px, py = min(self.PW - 1, max(0, p[0] + b.width // 2)), min(self.PH - 1, max(0, fy - 2))
+            return DICKICHT if dick[py, px] else 1 - (1 - ABDUNKELN) * float(self.dunkelweich[py, px])
         # Etwas größere Leinwand: Kronen, die über den Kartenrand ragen, gehen nicht verloren, sondern kommen als Randstreifen
         # (<region>_rand.png) mit, den das Umland über die Naht legt. Die Karte selbst bleibt wie sie war.
         M = RAND
         gross = Image.new("RGBA", (self.PW + 2 * M, self.PH + 2 * M), (0, 0, 0, 0))
-        for _, b, p in sorted(self.stuecke, key=lambda s: s[0]):
+        for fy, b, p in sorted(self.stuecke, key=lambda s: s[0]):
+            if stueckweise and (f := ton(fy, b, p)) < 1:
+                b = self.toene(b.convert("RGBA"), f)
             q = (p[0] + M, p[1] + M)
             gross.alpha_composite(b.crop((max(0, -q[0]), max(0, -q[1]), min(b.width, gross.width - q[0]), min(b.height, gross.height - q[1]))),
                                   (max(0, q[0]), max(0, q[1])))
@@ -866,11 +1093,11 @@ class Maler:
         unten, oben = a.copy(), a.copy()
         unten[frei, 3] = 0
         oben[~frei, 3] = 0
+        self.stand = self.standmaske(unten[..., 3], np.asarray(schatten)[..., 3], np.asarray(self.schatten_rand.filter(ImageFilter.GaussianBlur(3)))[..., 3])
         bild = Image.alpha_composite(bild, Image.fromarray(unten, "RGBA"))
         oben = Image.fromarray(oben, "RGBA")
 
-        if region in DUNKEL_AB:   # Alter Wald: dunkler, Dickicht noch einmal
-            dick = self.weich(self.feldmaske(lambda x, y: self.R[y][x] == "D"), rund=6)
+        if region in DUNKEL_AB and not stueckweise:   # Alter Wald: dunkler, Dickicht noch einmal
             f = np.where(dick, DICKICHT, 1 - (1 - ABDUNKELN) * self.dunkelweich).astype("float32")
             bild, oben = self.toene(bild, f), self.toene(oben, f)
         if region in NACHT:
@@ -886,6 +1113,25 @@ class Maler:
             oben = Image.alpha_composite(oben, self.lichter(LICHTER[region]))
         return bild, oben
 
+    def standmaske(self, ding, schatten, schatten_rand):
+        """Maske für die Übergangskacheln am Kernrand (umlandBild.ts, <region>_stand.png), in Umlandgröße (16 px je Feld) mit einem Feld
+        Rand rundum: 255, wo im Bodenbild etwas steht (Stamm, Krone, Haus, Laterne), sonst die Deckkraft des Schattens (0 = blanker Boden).
+        So darf der Übergang auch durch Baumreihen laufen: Was steht, bleibt vom Kern, der Boden des Umlands bekommt die Schatten mit, und
+        Schatten, die über die Kante reichen, laufen im Umland weiter statt dort abzubrechen."""
+        klein = lambda a, h, w: a.astype("float32").reshape(h // 2, 2, w // 2, 2)
+        aussen = klein(schatten_rand, self.PH + 2 * S, self.PW + 2 * S).mean(axis=(1, 3))   # Rand: nur Schatten
+        steht = klein(ding > 40, self.PH, self.PW).max(axis=(1, 3)) > 0
+        innen = np.where(steht, 255, np.minimum(np.rint(klein(schatten, self.PH, self.PW).mean(axis=(1, 3))), 254))
+        m = np.minimum(np.rint(aussen), 254)
+        m[S // 2:S // 2 + self.PH // 2, S // 2:S // 2 + self.PW // 2] = innen
+        maske = Image.fromarray(m.astype("uint8"), "L")
+        if self.felsstufe is None:
+            return maske
+        # Gebirge: die Felsstufe je Pixel (0 kein Fels, 1 … 4) im grünen Kanal, ×60, Schnee im blauen; der Rand wiederholt die Kante
+        st = np.pad(self.felsstufe.reshape(self.PH // 2, 2, self.PW // 2, 2).max(axis=(1, 3)), S // 2, mode="edge")
+        sn = np.pad(self.felsschnee.reshape(self.PH // 2, 2, self.PW // 2, 2).mean(axis=(1, 3)) > 0.5, S // 2, mode="edge")
+        return Image.merge("RGB", (maske, Image.fromarray((st * 60).astype("uint8"), "L"), Image.fromarray((sn * 255).astype("uint8"), "L")))
+
     def mondstrahlen(self, n):
         """Mondlicht, das schräg durch die Kronen fällt: weiche, schmale Lichtbahnen in Silberblau."""
         schicht = Image.new("RGBA", (self.PW, self.PH), (0, 0, 0, 0))
@@ -898,7 +1144,7 @@ class Maler:
             versatz = hoehe * 0.35           # Die Bahnen neigen sich alle gleich nach rechts unten
             a = self.rnd.randint(30, 56)
             d.polygon([(x0, y0), (x0 + br, y0), (x0 + br + versatz, y0 + hoehe), (x0 + versatz * 0.9, y0 + hoehe)], fill=(190, 215, 255, a))
-        return schicht.filter(ImageFilter.GaussianBlur(S * 0.5))
+        return self.randblende(schicht.filter(ImageFilter.GaussianBlur(S * 0.5)))
 
     def nebel(self, bis, farbe=(215, 225, 235)):
         """Weiche, halbdurchsichtige Schwaden."""
@@ -909,7 +1155,17 @@ class Maler:
             cx, cy = self.rnd.uniform(von * S, bis * S), self.rnd.uniform(0, self.PH)
             w, h = self.rnd.uniform(80, 220), self.rnd.uniform(28, 60)
             d.ellipse((cx - w, cy - h, cx + w, cy + h), fill=farbe + (self.rnd.randint(40, 80),))
-        return schicht.filter(ImageFilter.GaussianBlur(20))
+        return self.randblende(schicht.filter(ImageFilter.GaussianBlur(20)))
+
+    def randblende(self, schicht):
+        """Nebel und Mondlicht zum Kartenrand hin über drei Felder weich ausblenden, sonst enden sie an der Kernkante mit einer geraden Linie.
+        Das Umland hat keinen Nebel; nur im Mythischen Wald legt es einen gleichmäßigen Schleier, der ein Stück in den Kern hineinreicht
+        (umlandBild.ts) und die Kante so übernimmt."""
+        yy, xx = np.mgrid[0:self.PH, 0:self.PW]
+        t = np.clip(np.minimum(np.minimum(xx, self.PW - 1 - xx), np.minimum(yy, self.PH - 1 - yy)) / (3 * S), 0, 1)
+        a = np.asarray(schicht).copy()
+        a[..., 3] = np.rint(a[..., 3] * (t * t * (3 - 2 * t))).astype("uint8")
+        return Image.fromarray(a, "RGBA")
 
     def lichter(self, n):
         """Feenlichter: weich leuchtende Punkte über begehbarem Boden, mit hellem Kern."""
@@ -1249,13 +1505,14 @@ def male(region, karte=None, mit_rand=False):
     m.hohes()
     m.stein()
     bild, oben = m.fertig()
-    return (bild, oben, m.rand) if mit_rand else (bild, oben)
+    return (bild, oben, m.rand, m.stand) if mit_rand else (bild, oben)
 
 
 def main(region):
-    bild, oben, rand = male(region, mit_rand=True)
+    bild, oben, rand, stand = male(region, mit_rand=True)
     os.makedirs(ZIEL, exist_ok=True)
     rand.save(os.path.join(ZIEL, f"{region}_rand.png"), optimize=True)
+    stand.save(os.path.join(ZIEL, f"{region}_stand.png"), optimize=True)
     for b, name in ((bild.convert("RGB"), f"{region}.png"), (oben, f"{region}_oben.png")):
         b.save(os.path.join(ZIEL, name), optimize=True)
         print(name, b.size, os.path.getsize(os.path.join(ZIEL, name)) // 1024, "KB")

@@ -9,7 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLauf, type WeltProps } from "./lauf";
 import { Leiste } from "./Welt";
-import { holeSzene, verwerfeBuehne, type KameraArt, type Person3D, type Welt3DSzene } from "./drei/szene";
+import { FIGUR_MASS, holeSzene, verwerfeBuehne, type KameraArt, type Person3D, type Welt3DSzene } from "./drei/szene";
 import type { Detail } from "./drei/leicht";
 import { STREIF_MS } from "@/lib/bestiarium/weltbau";
 import type { Avatar } from "@/components/gebaeude/avatar";
@@ -22,6 +22,10 @@ export default function Welt3D(props: WeltProps & {
   ort: string; detail: Detail; avatar?: Avatar; kamera?: KameraArt; hinweis?: { laden: string; fehler: string };
   /** Taste V: zwischen der Kamera über der Schulter und der Draufsicht wechseln (wie im TaskCrawler) */
   onKamera?: (art: KameraArt) => void;
+  /** Teleportstein dieser Karte berührt: Sein Wirbel leuchtet hell (sonst dunkel und träge) */
+  steinAn?: boolean;
+  /** Wirbel in Ruinenbögen, die in ein Verlies führen: Mitte des Bogens in Feldern, an = hell (sonst ruhend) */
+  wirbel?: { x: number; y: number; an: boolean }[];
 }) {
   const { karte, objekte, pausiert, ort, detail } = props;
   const szene = useRef<Welt3DSzene | null>(null);
@@ -38,6 +42,11 @@ export default function Welt3D(props: WeltProps & {
   const huelle = useRef<HTMLDivElement>(null);
   const fackelRef = useRef(props.fackel);
   fackelRef.current = props.fackel;
+  const steinRef = useRef(props.steinAn);
+  steinRef.current = props.steinAn;
+  const wirbelRef = useRef(props.wirbel);
+  wirbelRef.current = props.wirbel;
+  const wirbelSchluessel = JSON.stringify(props.wirbel ?? []);
   const lagerRef = useRef(props.lager);
   lagerRef.current = props.lager;
   const nachtRef = useRef(props.nacht);
@@ -82,6 +91,8 @@ export default function Welt3D(props: WeltProps & {
     return () => { window.removeEventListener("keydown", runter); window.removeEventListener("keyup", hoch); szene.current?.dreheKamera(0); };
   }, []);
   useEffect(() => { szene.current?.setzeFackel(!!props.fackel); }, [props.fackel]);
+  useEffect(() => { szene.current?.setzeStein(!!props.steinAn); }, [props.steinAn]);
+  useEffect(() => { szene.current?.setzeWirbel(wirbelRef.current ?? []); }, [wirbelSchluessel]);
   // Mausrad zoomt die Kamera (nicht die Seite): darum ein eigener Zuhörer, der das Blättern verhindern darf
   useEffect(() => {
     const el = huelle.current?.parentElement;
@@ -110,7 +121,7 @@ export default function Welt3D(props: WeltProps & {
         const dtS = Math.min(0.1, (jetztMs - letzteMs.current) / 1000);
         letzteMs.current = jetztMs;
         const L = lage.current;
-        const ich = neu.aufSchirm(L.x, L.y, 0.7);
+        const ich = neu.aufSchirm(L.x, L.y, 0.7 * FIGUR_MASS);
         const sicht = neu.durchsicht();
         for (const [i, o] of liste.current.entries()) {
           const el = marken.current.get(o.id);
@@ -144,7 +155,7 @@ export default function Welt3D(props: WeltProps & {
         }
         const zeiger = marken.current.get("#figur");
         if (zeiger) {
-          const a = neu.aufSchirm(L.x, L.y, 1.55);
+          const a = neu.aufSchirm(L.x, L.y, 1.55 * FIGUR_MASS);
           zeiger.style.transform = `translate(${a.x}px, ${a.y}px) translate(-50%, -100%)`;
         }
       });
@@ -152,6 +163,8 @@ export default function Welt3D(props: WeltProps & {
       neu.setzeNacht(nachtRef.current ?? 0);
       neu.setzeLager(lagerRef.current ?? null);
       neu.setzeFackel(!!fackelRef.current);
+      neu.setzeStein(!!steinRef.current);
+      neu.setzeWirbel(wirbelRef.current ?? []);
       setZustand("bereit");
     }).catch(() => { if (!weg) setZustand("fehler"); });
     return () => { weg = true; s?.beiBild(null); s?.pause(); szene.current = null; };
@@ -184,7 +197,7 @@ export default function Welt3D(props: WeltProps & {
             <button key={o.id} ref={merke(o.id)} type="button" aria-label={o.label} title={o.label} data-nah={istNah || undefined}
               onClick={e => { e.stopPropagation(); zuObjekt(o); }}
               className={`absolute left-0 top-0 flex items-end justify-center focus-visible:outline-2 focus-visible:outline-accent ${o.figur3d ? "be-figur3d" : ""}`}
-              style={{ width: 64, height: 64, transformOrigin: "50% 100%" }}>
+              style={{ width: 64, height: o.figur3d ? Math.round(64 * FIGUR_MASS) : 64, transformOrigin: "50% 100%" }}>
               {!o.figur3d && <span className="be-inhalt flex items-end justify-center">{o.render(istNah)}</span>}
               <span className="be-anzeiger" aria-hidden />
               {istNah && <span className="absolute -top-4 left-1/2 -translate-x-1/2 rounded bg-surface/90 px-1.5 text-[11px] font-semibold text-fg shadow whitespace-nowrap">{o.label} · E</span>}

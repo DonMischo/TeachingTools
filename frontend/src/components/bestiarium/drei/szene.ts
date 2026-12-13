@@ -36,6 +36,7 @@ import { webglDa, type Detail } from "./leicht";
 import { handwerkTeile } from "./handwerk3d";
 import { japanTeile } from "./japan3d";
 import { FARBE, kulturDach, kulturHaus, kulturName, kulturTeile, type KulturBau } from "./kultur3d";
+import { baueNexus, type Nexus } from "./nexus";
 
 export { webglDa };
 export type { Detail, Lage };
@@ -64,6 +65,10 @@ function waldEbene(k: RegionKarte): FreiEbene {
 }
 /** Durchsicht des TaskCrawlers in Metern (durchsicht.ts); hier umgerechnet in Felder und nach der Szene wieder zurückgestellt */
 const DS_RADIUS = DURCHSICHT.uDsRadius.value, DS_HOEHE = DURCHSICHT.uDsHoehe.value;
+/** Spielfigur und Leute: kleiner als im TaskCrawler, damit Häuser, Bäume und Portal neben ihnen groß wirken (Welt3D.tsx misst damit Marken) */
+export const FIGUR_MASS = 0.8;
+/** Kamera tiefer als im TaskCrawler: Ziel über dem Kopf (m), Neigung über der Schulter (Bogenmaß), Draufsicht (Höhe, Hang; schulter.ts) */
+const KOPF_M = 2.1 * FIGUR_MASS, SCHULTER_NEIGUNG = 0.22, DRAUF_HOEHE = 2.8, DRAUF_HANG = 0.8;
 function durchsichtZurueck() {
   DURCHSICHT.uDsAn.value = 0;
   DURCHSICHT.uDsRadius.value = DS_RADIUS;
@@ -91,6 +96,9 @@ let dorfDa = false;
 /** Bauformen der Kulturdörfer im selben Stil (Weltenwerkstatt blender/kulturdorf.py → kulturdorf.glb): Rundhaus, Tipi, Hofhaus, Minka …; Vorsatz »kd« */
 const KULTUR_URL = "/modelle/welten/kulturdorf.glb";
 let kulturDa = false;
+/** Teleportstein nach dem 2D-Bild (Weltenwerkstatt blender/portal.py → portal.glb, Meter): Sockel, Runenring, Becken, fünf Pfeiler; Vorsatz »pt« */
+const PORTAL_URL = "/modelle/bestiarium/portal.glb";
+let portalDa = false;
 
 export function ladeTeile(): Promise<Teile> {
   if (teile) return teile;
@@ -163,6 +171,19 @@ export function ladeTeile(): Promise<Teile> {
       });
       kulturDa = m.has("kdrundhaus1_putz");
     } catch { kulturDa = false; }
+    try {
+      const pt = await lader.loadAsync(PORTAL_URL);
+      pt.scene.updateMatrixWorld(true);
+      pt.scene.traverse(o => {
+        const mesh = o as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        const g = mesh.geometry.clone();
+        g.applyMatrix4(mesh.matrixWorld);
+        if (!g.attributes.normal) g.computeVertexNormals();
+        m.set(`pt${o.name}`, g);
+      });
+      portalDa = m.has("ptportal1_ding");
+    } catch { portalDa = false; }
     gltf.scene.updateMatrixWorld(true);
     gltf.scene.traverse(o => {
       const mesh = o as THREE.Mesh;
@@ -425,7 +446,8 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
       if (z(x - dx, y - dy, ".") !== "b") out.push({ modell: "brueckenkopf", x: cx - dx * 0.5, z: cz - dy * 0.5, r: laengs ? Math.PI / 2 : Math.PI });
     }
   }
-  if (k.stein) out.push({ modell: "stein", x: k.stein[0] + 0.5, z: k.stein[1] + 0.5, s: 0.86 });
+  // Teleportstein: das Portal aus portal.glb (Meter, Pfeiler hinten wie im 2D-Bild), sonst der alte Stein aus dem Bausatz
+  if (k.stein) out.push(portalDa ? { modell: "ptportal1", x: k.stein[0] + 0.5, z: k.stein[1] + 0.5, s: 1 / ZELLE } : { modell: "stein", x: k.stein[0] + 0.5, z: k.stein[1] + 0.5, s: 0.86 });
 
   if (k.innen) {
     const I = k.innen as Innen;
@@ -609,6 +631,10 @@ export interface Welt3DSzene {
   setzeLager(p: Punkt | null): void;
   /** Fackel der Spielfigur: warmes, flackerndes Licht rund um sie (nachts) */
   setzeFackel(an: boolean): void;
+  /** Teleportstein berührt: der Wirbel über dem Becken leuchtet hell und dreht schnell (sonst dunkel und träge) */
+  setzeStein(an: boolean): void;
+  /** Wirbel in Ruinenbögen: Mitte des Bogens in Feldern (x, y), an = hell (sonst ruhend). Fehlende verschwinden. */
+  setzeWirbel(liste: { x: number; y: number; an: boolean }[]): void;
   setzeKamera(art: KameraArt): void;
   /** Kamera um die Figur drehen: -1 links, 0 still, 1 rechts (Hinter-Kamera) */
   dreheKamera(richtung: number): void;
@@ -748,6 +774,33 @@ function stoff(art: number, sicht: Sicht | null, opt: THREE.MeshLambertMaterialP
   return m;
 }
 
+/**
+ * Höhe des Bodens (in Feldern) an der Stelle (x, z) der Karte samt Umland. Nur im Gebirge nicht null: Von den Almwiesen im Westen
+ * steigt das Land zu den Gipfeln im Osten an, dazu sanfte Kuppen; zum Rand der Welt (im Waldring) läuft es auf null aus. Alles, was auf
+ * dem Boden steht, steht auf dieser Höhe, die Felsen (felsHoehe) ragen noch darüber auf.
+ */
+export function gelaendeFuer(k: RegionKarte, region: string, innen: boolean): (x: number, z: number) => number {
+  if (innen || region !== "mountains" || !k.kern) return () => 0;
+  const kx = k.kern[0], S = 911;
+  return (x, z) => {
+    const t = Math.max(0, Math.min(1, (x - kx - 3) / 30)), anstieg = t * t * (3 - 2 * t);
+    const kuppen = rausch(x * 16, z * 16, 150, S) - 0.5 + (rausch(x * 16, z * 16, 60, S + 1) - 0.5) * 0.4;
+    const r = Math.max(0, Math.min(1, (Math.min(x, z, k.breite - x, k.hoehe - z) - 2) / 6)), aus = r * r * (3 - 2 * r);
+    return Math.max(0, 3.2 * anstieg + 1.1 * kuppen + 0.6) * aus;
+  };
+}
+
+/** Ebene (vor der Drehung auf den Boden) mit Ecken je halbes Feld, deren Höhe dem Gelände folgt; mitte: Lage der Ebene in der Welt */
+function bodenEbene(b: number, h: number, mitte: [number, number], gelaende: (x: number, z: number) => number, flach: boolean): THREE.PlaneGeometry {
+  if (flach) return new THREE.PlaneGeometry(b, h);
+  const g = new THREE.PlaneGeometry(b, h, Math.round(b * 2), Math.round(h * 2));
+  const p = g.attributes.position as THREE.BufferAttribute;
+  // gedreht um -90° um x: lokal (x, y, z) liegt in der Welt bei (x, z, -y)
+  for (let i = 0; i < p.count; i++) p.setZ(i, gelaende(mitte[0] + p.getX(i), mitte[1] - p.getY(i)));
+  g.computeVertexNormals();
+  return g;
+}
+
 async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   opts: { detail: Detail; ruhig: boolean; lage: () => Lage; personen: Person3D[]; saat?: string; /** Spielfigur (sonst die gespeicherte Figur) */ avatar?: Avatar; kamera?: KameraArt }): Promise<Welt3DSzene> {
   const geo = new Map(await ladeTeile());
@@ -759,6 +812,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   }
   const innen = k.innen as Innen | undefined;
   const region = k.stimmung ?? k.region ?? ort;   // Höhlen im Gebirge: Licht, Funken und Felsfarbe wie in »caves«
+  const gelaende = gelaendeFuer(k, region, !!innen), eben = !k.kern || region !== "mountains" || !!innen;
   const st = innen ? STIMMUNG.innen : STIMMUNG[region] ?? STIMMUNG.tag;
   const fein = opts.detail === 1;
   const { canvas, renderer } = buehne;
@@ -787,9 +841,11 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   const VERSATZ = innen ? new THREE.Vector3(0, 13.5, 10.2) : new THREE.Vector3(0, 17.5, 14.5);
   // Dritte Person draußen und drinnen (drinnen mit Decke und voller Vorderwand); Winkel und Drehgeschwindigkeit sind Sache der Szene
   let kameraArt: KameraArt = opts.kamera ?? "schraeg";
-  // Draußen dieselbe Kamera wie im TaskCrawler (schulter.ts): über der Schulter oder Draufsicht; zu Beginn Blick nach Norden
+  // Draußen dieselbe Kamera wie im TaskCrawler (schulter.ts): über der Schulter oder Draufsicht; zu Beginn Blick nach Norden.
+  // Tiefer als im TaskCrawler: über der Schulter flacher und auf den Kopf der kleineren Figur gezielt, die Draufsicht niedriger und schräger
   const sch = neueSchulter();
   sch.blick = Math.PI;
+  sch.neigung = SCHULTER_NEIGUNG;
   let kameraDreh = 0;
   const auge = new THREE.Vector3();
   let augeDa = false;
@@ -798,7 +854,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   // Drinnen: von schräg oben ein offenes Puppenhaus (niedrige Vorderwand, keine Decke), über der Schulter ein geschlossener Raum wie im TaskCrawler
   const innenHinter: THREE.Object3D[] = [], innenSchraeg: THREE.Object3D[] = [];
   /** Kamera über der Schulter: Wände und Decke, an denen sie heranrückt (draußen offen) */
-  let schulterWelt: Parameters<typeof stelleSchulter>[7] = { m: ZELLE, wandHoehe: 0, decke: 0, kameraRand: 0.3 };
+  let schulterWelt: Parameters<typeof stelleSchulter>[7] = { m: ZELLE, wandHoehe: 0, decke: 0, kameraRand: 0.3, kopf: KOPF_M };
   const waehleKamera = () => {
     const hinter = kameraArt === "hinter";
     for (const m of pwKronen) m.visible = hinter;
@@ -844,7 +900,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     weit.colorSpace = THREE.SRGBColorSpace;
     weit.anisotropy = 4;
     const weitStoff = stoff(3, null, { map: weit });
-    const umland = (umlandFlaeche = new THREE.Mesh(new THREE.PlaneGeometry(k.breite, k.hoehe), weitStoff));
+    const umland = (umlandFlaeche = new THREE.Mesh(bodenEbene(k.breite, k.hoehe, [k.breite / 2, k.hoehe / 2], gelaende, eben), weitStoff));
     umland.rotation.x = -Math.PI / 2;
     umland.position.set(k.breite / 2, -0.02, k.hoehe / 2);
     umland.receiveShadow = true;
@@ -860,7 +916,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     entsorgen.push(rand);
   }
   const bodenStoff = stoff(3, null, rand ? { map: boden, alphaMap: rand, transparent: true } : { map: boden });
-  const flaeche = new THREE.Mesh(new THREE.PlaneGeometry(kb, kh), bodenStoff);
+  const flaeche = new THREE.Mesh(bodenEbene(kb, kh, [kx + kb / 2, ky + kh / 2], gelaende, eben), bodenStoff);
   flaeche.rotation.x = -Math.PI / 2;
   flaeche.position.set(kx + kb / 2, 0, ky + kh / 2);
   flaeche.receiveShadow = true;
@@ -1050,7 +1106,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
       const gebaeude = /^(df|kd|kb_|jp_minka|jp_schrein|jp_teehaus|jp_pagode|fw|steinhaus|gildenhaus|rathaus|kathedrale|bibliothek|scheune|muehle|burg|wehrturm|stadttor|turm|markise)/.test(modell);
       liste.forEach((p, n) => {
         const versatz = gebaeude ? (((Math.round(p.x * 7) * 31 + Math.round(p.z * 7) * 17) >>> 0) % 11) * 0.006 : 0;
-        hilfe.position.set(p.x, (p.y ?? 0) + versatz, p.z);
+        hilfe.position.set(p.x, gelaende(p.x, p.z) + (p.y ?? 0) + versatz, p.z);
         hilfe.rotation.set(0, p.r ?? 0, 0);
         const schmal = p.schmal?.[teil] ?? 1;
         hilfe.scale.set((p.s ?? 1) * schmal, (p.s ?? 1) * (p.sy ?? 1), (p.s ?? 1) * schmal);
@@ -1065,7 +1121,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
       if (modell.startsWith("pw") && (teil === "krone" || teil === "flechten")) { pwKronen.push(mesh); mesh.visible = kameraArt === "hinter"; }
       szene.add(mesh);
       entsorgen.push(mesh);
-      if (teil !== "licht" && teil !== "wasser" && teil !== "tuch" && !/^(brueckenkopf|m_kerze|m_buecher|m_geschirr|m_leuchter|m_treppe|bruecke|zaun|falltuer|stein|stumpf|stamm|busch|kornfeld|kai|pilzring|heu|laterne|jp_laterne|jp_torii|kb_totem|kb_pailou|kb_stufenbrunnen|kdtotem|kdpailou|kdstufenbrunnen|kdtorii|kdsteinlaterne|kdtopf|kdflachmarkise|fahne|tcbusch|tcstumpf|tcfels|tcschilf)/.test(modell)) hindernisse.push(mesh);
+      if (teil !== "licht" && teil !== "wasser" && teil !== "tuch" && !/^(brueckenkopf|m_kerze|m_buecher|m_geschirr|m_leuchter|m_treppe|bruecke|zaun|falltuer|stein|ptportal|stumpf|stamm|busch|kornfeld|kai|pilzring|heu|laterne|jp_laterne|jp_torii|kb_totem|kb_pailou|kb_stufenbrunnen|kdtotem|kdpailou|kdstufenbrunnen|kdtorii|kdsteinlaterne|kdtopf|kdflachmarkise|fahne|tcbusch|tcstumpf|tcfels|tcschilf)/.test(modell)) hindernisse.push(mesh);
       }
     }
   }
@@ -1104,7 +1160,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     const c = new THREE.Color();
     const ecke = (gx: number, gz: number) => {
       const wx = gx / N, wz = gz / N, h = felsHoehe(wx, wz);
-      orte.push(wx, h, wz);
+      orte.push(wx, h + gelaende(wx, wz), wz);
       c.copy(grund).lerp(hell, Math.min(1, h / 3) * 0.7 + (rausch(gx, gz, 9, S + 1) - 0.5) * 0.5);
       farben.push(c.r, c.g, c.b);
       return h;
@@ -1219,7 +1275,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     if (ausgang) raumArt[(oy + h) * eb + ausgang.p[0]] = PLATZ;
     const raumEbene = { b: eb, h: eh, art: raumArt, wasser: new Uint8Array(eb * eh), start: [ox, oy], ziel: [ox, oy], raeume: [] } as unknown as FreiEbene;
     schulterWelt = {
-      m: ZELLE, wandHoehe: 99, decke: hoch * ZELLE, kameraRand: 0.3,
+      m: ZELLE, wandHoehe: 99, decke: hoch * ZELLE, kameraRand: 0.3, kopf: KOPF_M,
       frei: (ax, az, bx, bz, rand) => freieStrecke(raumEbene, ax * ZELLE, az * ZELLE, bx * ZELLE, bz * ZELLE, rand * ZELLE),
       schiebe: (x, z, r) => { const [a, c] = schiebeHeraus(raumEbene, x * ZELLE, z * ZELLE, r * ZELLE); return [a / ZELLE, c / ZELLE]; },
     };
@@ -1297,7 +1353,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     for (const p of alle) {
       if ((p.modell !== "laterne" && p.modell !== "jp_laterne") || laternen.length >= 10) continue;
       const l = new THREE.PointLight(0xffb45a, 0, 10, 1.3);
-      l.position.set(p.x, 1.9, p.z);
+      l.position.set(p.x, 1.9 + gelaende(p.x, p.z), p.z);
       l.visible = false;
       szene.add(l);
       laternen.push(l);
@@ -1365,10 +1421,10 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     for (const p of alle) {
       if (p.modell !== "laterne" && p.modell !== "jp_laterne") continue;
       const kg = new THREE.Mesh(kegelGeo, kegelMat);
-      kg.position.set(p.x, 1.0, p.z);   // Spitze oben an der Lampe, Öffnung unten am Boden
+      kg.position.set(p.x, 1.0 + gelaende(p.x, p.z), p.z);   // Spitze oben an der Lampe, Öffnung unten am Boden
       kg.visible = false; kg.renderOrder = 5;
       const lc = new THREE.Mesh(lacheGeo, lacheMat);
-      lc.rotation.x = -Math.PI / 2; lc.position.set(p.x, 0.04, p.z); lc.visible = false; lc.renderOrder = 4;
+      lc.rotation.x = -Math.PI / 2; lc.position.set(p.x, 0.04 + gelaende(p.x, p.z), p.z); lc.visible = false; lc.renderOrder = 4;
       szene.add(kg, lc);
       kegel.push(kg, lc);
     }
@@ -1405,19 +1461,34 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     maler.belichtung(tagBelichtung * (1 - 0.21 * g));
     canvas.style.filter = g > 0.02 ? `saturate(${(1 - 0.58 * g).toFixed(2)}) contrast(${(1 + 0.05 * g).toFixed(2)})` : "";   // bis ins Dunkelgraue entsättigt; das warme Laternenlicht bleibt kräftig
   };
+  let steinSchein: THREE.PointLight | null = null;
   if (k.stein && fein) {   // der Teleportstein wirft blaues Licht auf seine Umgebung
-    const schein = new THREE.PointLight(0x68c0ff, 10, 5.5, 1.6);
-    schein.position.set(k.stein[0] + 0.5, 1.1, k.stein[1] + 0.5);
-    szene.add(schein);
+    steinSchein = new THREE.PointLight(0x68c0ff, 10, 5.5, 1.6);
+    steinSchein.position.set(k.stein[0] + 0.5, 1.1 + gelaende(k.stein[0] + 0.5, k.stein[1] + 0.5), k.stein[1] + 0.5);
+    szene.add(steinSchein);
   }
+  // Wirbel über dem Becken des Portals (nexus.ts): ein Körper im Raum statt des CSS-Wirbels, damit er aus jedem Blickwinkel auf dem Becken sitzt
+  let nexus: Nexus | null = null;
+  if (k.stein && portalDa) {
+    nexus = baueNexus();
+    nexus.gruppe.position.set(k.stein[0] + 0.5, gelaende(k.stein[0] + 0.5, k.stein[1] + 0.5), k.stein[1] + 0.5);
+    nexus.gruppe.scale.setScalar(1 / ZELLE);
+    szene.add(nexus.gruppe);
+    entsorgen.push(...nexus.frei);
+  }
+  // Wirbel in den Ruinenbögen, die in ein Verlies führen (setzeWirbel): flach im Durchgang wie im 2D-Bild, ohne Splitter.
+  // Das Bogenmodell (bestiarium.glb) misst in Feldern, sein Durchgang ist gut 1,3 Felder breit.
+  const boegen = new Map<string, Nexus>();
+  const BOGEN_MASS = 0.9;
+  const gibFrei = (n: Nexus) => { for (const e of n.frei) e.dispose(); };
 
   // Leute als 3D-Figuren: stehen in der Szene, werfen Schatten und verschwinden richtig hinter Häusern
   const leute: THREE.Object3D[] = [];
   /** Figuren nach Kennung und wohin sie gerade gehen (Feldmitte) */
   const leuteNach = new Map<string, { g: THREE.Object3D; x: number; z: number; avatar: boolean; art: "idle" | "lauf" }>();
-  /** Figuren wie im TaskCrawler: Maßstab 1,4 in Metern, hier in Feldern zu 1,4 m (gleich groß zu Bäumen und Häusern) */
+  /** Figuren wie im TaskCrawler (Maßstab 1,4 in Metern), hier etwas kleiner (FIGUR_MASS) und in Feldern zu 1,4 m */
   const aufMass = (g: THREE.Object3D) => {
-    g.scale.setScalar(1.4 / ZELLE);
+    g.scale.setScalar((1.4 * FIGUR_MASS) / ZELLE);
     g.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh) m.castShadow = !o.userData.umriss; });
   };
   for (const person of opts.personen) {
@@ -1427,6 +1498,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
       if (!gg) continue;
       g = new THREE.Mesh(gg, STOFF.ding);
       g.castShadow = true;
+      if (person.figur === "lexi") g.scale.setScalar(FIGUR_MASS);   // Lexi ist eine der Leute: so klein wie sie
       if (person.figur !== "truhe") g.userData.wippt = person.p[0] * 1.7;
     } else {
       const a = baueAvatar(person.figur);
@@ -1434,7 +1506,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
       a.userData.beiModell = () => aufMass(a);
       g = a;
     }
-    g.position.set(person.p[0] + 0.5, 0, person.p[1] + 0.5);
+    g.position.set(person.p[0] + 0.5, gelaende(person.p[0] + 0.5, person.p[1] + 0.5), person.p[1] + 0.5);
     szene.add(g);
     leute.push(g);
     leuteNach.set(person.id, { g, x: person.p[0] + 0.5, z: person.p[1] + 0.5, avatar: typeof person.figur !== "string", art: "idle" });
@@ -1454,7 +1526,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   halter.add(figur);
   szene.add(halter);
   // weicher Bodenschatten unter der Figur, auch ohne Schattenkarte
-  const fleckG = new THREE.CircleGeometry(0.34, 20);
+  const fleckG = new THREE.CircleGeometry(0.34 * FIGUR_MASS, 20);
   const fleckM = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.28, depthWrite: false });
   const fleck = new THREE.Mesh(fleckG, fleckM);
   fleck.rotation.x = -Math.PI / 2;
@@ -1463,7 +1535,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   entsorgen.push(fleckG, fleckM);
 
   const l0 = lageFn();
-  halter.position.set(l0.x, 0, l0.y);
+  halter.position.set(l0.x, gelaende(l0.x, l0.y), l0.y);
   // Blickpunkt: draußen im Kartenrand gehalten, drinnen auf den Raum (kleine Räume stehen still in der Bildmitte)
   const raum = innen?.raum;
   const mitte = (w: number, lo: number, hi: number, rand: number) => (hi - lo > 2 * rand ? Math.max(lo + rand, Math.min(hi - rand, w)) : (lo + hi) / 2);
@@ -1499,6 +1571,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     return Math.max(z - Math.max(1, abdruck.sued - 2.5), Math.min(z + Math.max(1, abdruck.nord - 4), b));
   };
   const blick = new THREE.Vector3(klemmX(l0.x), 0, klemmZ(l0.y));
+  let blickHoehe = gelaende(l0.x, l0.y);   // Höhe des Bodens unter dem Blickpunkt (Gebirge), der Figur sacht nachgeführt
   let winkel = 0, art: "idle" | "lauf" | null = null, grundmass = 0;
 
   // Die frühere Nachbearbeitung (Miniatur-Unschärfe, warme Farben, Rand) macht jetzt der Malfilter
@@ -1540,7 +1613,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
       winkel += d * Math.min(1, dt * 14);
       figur.rotation.y = winkel;
     }
-    halter.position.set(l.x, 0, l.y);
+    halter.position.set(l.x, gelaende(l.x, l.y), l.y);
     const neu = l.bewegt ? "lauf" : "idle";
     if (neu !== art) { bewegeAvatar(figur, neu); art = neu; }
     if (!grundmass || Math.abs(figur.scale.x - grundmass) > 0.001) grundmass = figur.scale.x;
@@ -1559,10 +1632,11 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
         l.g.rotation.y = Math.atan2(dx, dz);
         geht = true;
       }
+      l.g.position.y = gelaende(l.g.position.x, l.g.position.z);
       const art = geht ? "lauf" : "idle";
       if (l.avatar && art !== l.art) { bewegeAvatar(l.g, art); l.art = art; }
     }
-    if (!opts.ruhig) for (const g of leute) if (g.userData.wippt !== undefined) g.position.y = Math.sin(zeit.value * 1.8 + g.userData.wippt) * 0.025 + 0.025;
+    if (!opts.ruhig) for (const g of leute) if (g.userData.wippt !== undefined) g.position.y = gelaende(g.position.x, g.position.z) + Math.sin(zeit.value * 1.8 + g.userData.wippt) * 0.025 + 0.025;
     const f = opts.ruhig ? 1 : 1 - Math.exp(-dt * 7);
     if (innen && kameraArt !== "hinter") {
       blick.x += (klemmX(halter.position.x) - blick.x) * f;
@@ -1573,21 +1647,23 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
       // wie im TaskCrawler: A/D (bzw. Q/R) drehen, auf einem Weg schwenkt die Kamera sacht hinter die Figur
       if (kameraDreh) sch.blick += kameraDreh * DREHEN * dt;
       else if (kameraArt === "hinter" && l.folgt) schwenkeHinter(sch, Math.sin(winkel), Math.cos(winkel), dt);
-      blick.set(halter.position.x, 0, halter.position.z);
+      // im Gebirge folgt die Kamera der Höhe des Bodens, sacht, damit sie über Kuppen nicht wackelt
+      blickHoehe += (halter.position.y - blickHoehe) * (opts.ruhig || !augeDa ? 1 : Math.min(1, dt * 5));
+      blick.set(halter.position.x, blickHoehe, halter.position.z);
       if (!augeDa) { auge.copy(blick); augeDa = true; }
       const t = opts.ruhig || auge.distanceTo(blick) > 40 ? 1 : dt;
-      if (kameraArt === "hinter") stelleSchulter(kamera, sch, auge, blick.x, blick.z, 0, t, schulterWelt);
-      else stelleDraufsicht(kamera, sch, auge, blick.x, blick.z, t, ZELLE);
+      if (kameraArt === "hinter") stelleSchulter(kamera, sch, auge, blick.x, blick.z, blickHoehe, t, schulterWelt);
+      else stelleDraufsicht(kamera, sch, auge, blick.x, blick.z, t, ZELLE, DRAUF_HOEHE, DRAUF_HANG, blickHoehe);
     }
     kamera.updateMatrixWorld();
     // Durchsicht des TaskCrawlers (durchsicht.ts) in der Draufsicht; die Sicht-Karte (nur Gesehenes hell) gibt es hier nicht
     DURCHSICHT.uDsAn.value = !innen && kameraArt !== "hinter" ? 1 : 0;
     DURCHSICHT.uDsSichtAn.value = 0;
-    DURCHSICHT.uDsSpieler.value.set(blick.x, 0, blick.z);
+    DURCHSICHT.uDsSpieler.value.set(blick.x, blick.y, blick.z);
     DURCHSICHT.uDsRadius.value = DS_RADIUS / ZELLE;
-    DURCHSICHT.uDsHoehe.value = DS_HOEHE / ZELLE;
+    DURCHSICHT.uDsHoehe.value = DS_HOEHE / ZELLE + halter.position.y;   // über dem Boden der Figur (im Gebirge nicht null)
     sonne.target.position.copy(blick);
-    sonne.position.set(blick.x - 11, 16, blick.z + 9);
+    sonne.position.set(blick.x - 11, 16 + blick.y, blick.z + 9);
     if (wald.schwaden.length) {   // Nebel treibt langsam nach Osten und wickelt am Rand um; die Mondbahnen atmen
       for (let i = 0; i < wald.schwaden.length; i++) { const s = wald.schwaden[i]; s.position.x += dt * (0.12 + (i % 5) * 0.03); if (s.position.x > k.breite + 4) s.position.x = -4; s.position.y = 0.5 + Math.sin(zeit.value * 0.3 + i) * 0.25; }
       for (const b of wald.strahlen) (b.m.material as THREE.MeshBasicMaterial).opacity = b.basis * (0.65 + 0.35 * Math.sin(zeit.value * 0.5 + b.t0));
@@ -1602,6 +1678,8 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
     }
     if (!opts.ruhig) zeit.value += dt;
     waldLand?.takt?.(zeit.value);
+    nexus?.takt(opts.ruhig ? 0 : dt);
+    for (const b of boegen.values()) b.takt(opts.ruhig ? 0 : dt);
     // Durchsicht um die Figur: Bildschirmort und Tiefe der Figur (Brusthöhe)
     v.set(halter.position.x, 0.7, halter.position.z).project(kamera);
     sicht.ort.value.set((v.x + 1) / 2 * canvas.width, (v.y + 1) / 2 * canvas.height, (v.z + 1) / 2);
@@ -1616,9 +1694,10 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
   const punkt = new THREE.Vector3();
   return {
     aufSchirm(x, y, hoehe = 0) {
-      v.set(x, hoehe, y).project(kamera);
+      const boden = gelaende(x, y);
+      v.set(x, boden + hoehe, y).project(kamera);
       const w = canvas.clientWidth, h = canvas.clientHeight;
-      const abstand = kamera.position.distanceTo(punkt.set(x, hoehe, y));
+      const abstand = kamera.position.distanceTo(punkt.set(x, boden + hoehe, y));
       const feld = h / (2 * Math.tan((kamera.fov * Math.PI) / 360) * abstand);
       return { x: (v.x + 1) / 2 * w, y: (1 - v.y) / 2 * h, feld, sichtbar: v.z < 1 && Math.abs(v.x) < 1.15 && Math.abs(v.y) < 1.25 };
     },
@@ -1626,17 +1705,25 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
       const r = canvas.getBoundingClientRect();
       strahl.setFromCamera(new THREE.Vector2(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1), kamera);
       strahl.far = Infinity;
-      const p = strahl.ray.intersectPlane(ebene, new THREE.Vector3());
+      // auf dem Gelände: die Ebene zweimal auf die Höhe des Bodens am Treffpunkt nachziehen
+      ebene.constant = -halter.position.y;
+      let p = strahl.ray.intersectPlane(ebene, new THREE.Vector3());
+      for (let n = 0; n < 2 && p; n++) { ebene.constant = -gelaende(p.x, p.z); p = strahl.ray.intersectPlane(ebene, new THREE.Vector3()) ?? p; }
+      ebene.constant = 0;
       return p && p.x >= 0 && p.z >= 0 && p.x < k.breite && p.z < k.hoehe ? [p.x, p.z] : null;
     },
     verdeckt(x, y) {
-      punkt.set(x, 0.6, y);
+      const boden = gelaende(x, y);
+      punkt.set(x, boden + 0.6, y);
       const richtung = punkt.clone().sub(kamera.position);
       const weite = richtung.length();
       strahl.set(kamera.position, richtung.normalize());
       strahl.far = weite - 0.4;
-      // Felswände: entlang der Sichtlinie prüfen, ob das Gelände höher ist als der Strahl
-      for (let t = 0.5; t < 7; t += 0.5) if (felsHoehe(x - richtung.x * t, y - richtung.z * t) > 0.6 - richtung.y * t + 0.15) return true;
+      // Felswände und Kuppen: entlang der Sichtlinie prüfen, ob das Gelände höher ist als der Strahl
+      for (let t = 0.5; t < 7; t += 0.5) {
+        const sx = x - richtung.x * t, sz = y - richtung.z * t;
+        if (felsHoehe(sx, sz) + gelaende(sx, sz) > boden + 0.6 - richtung.y * t + 0.15) return true;
+      }
       return strahl.intersectObjects(hindernisse, false).length > 0;
     },
     durchsicht: () => sicht.r.value / pr,
@@ -1668,10 +1755,31 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
       durchsichtZurueck();
     },
     setzeNacht(g) { setzeNachtIntern(g); },
+    setzeWirbel(liste) {
+      const da = new Set<string>();
+      for (const w of liste) {
+        const schluessel = `${w.x},${w.y}`;
+        da.add(schluessel);
+        let n = boegen.get(schluessel);
+        if (!n) {
+          n = baueNexus({ boden: 0.03, splitter: false, an: w.an });
+          n.gruppe.position.set(w.x, gelaende(w.x, w.y), w.y);
+          n.gruppe.scale.setScalar(BOGEN_MASS);
+          szene.add(n.gruppe);
+          boegen.set(schluessel, n);
+        }
+        n.setze(w.an);
+      }
+      for (const [schluessel, n] of boegen) if (!da.has(schluessel)) { szene.remove(n.gruppe); gibFrei(n); boegen.delete(schluessel); }
+    },
+    setzeStein(an) {
+      nexus?.setze(an);
+      if (steinSchein) steinSchein.intensity = an ? 10 : 4;
+    },
     setzeFackel(an) {
       if (an && !fackelLicht && !innen) {
         fackelLicht = new THREE.PointLight(0xffa550, 0, 8, 1.3);
-        fackelLicht.position.set(0.15, 1.35, 0.1);
+        fackelLicht.position.set(0.15, 1.35 * FIGUR_MASS, 0.1);
         halter.add(fackelLicht);
       }
       if (fackelLicht) fackelLicht.userData.an = an;
@@ -1706,7 +1814,7 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
       const licht = new THREE.PointLight(0xff9a40, 7, 6, 1.5);
       licht.position.set(0.45, 0.5, 0.1);
       gruppe.add(licht);
-      gruppe.position.set(p[0] + 0.5, 0, p[1] + 0.5);
+      gruppe.position.set(p[0] + 0.5, gelaende(p[0] + 0.5, p[1] + 0.5), p[1] + 0.5);
       szene.add(gruppe);
       lager = { gruppe, frei, flamme, kern, licht };
     },
@@ -1730,6 +1838,8 @@ async function baueSzene(buehne: Buehne, ort: string, k: RegionKarte,
       for (const g of leute) beendeAvatar(g);
       if (lager) for (const e of lager.frei) e.dispose();
       for (const e of entsorgen) e.dispose();
+      for (const n of boegen.values()) gibFrei(n);
+      boegen.clear();
     },
   };
 }

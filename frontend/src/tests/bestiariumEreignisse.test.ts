@@ -21,7 +21,8 @@ describe("Ereignisse der Hauptstadt", () => {
     }
   });
   it("Rezepte für Köder: aus Fundstücken und Gaben, der Fallensteller steht in der Stadt", () => {
-    for (const r of KOEDER_REZEPTE) { expect(DINGE[r.ergebnis]?.art).toBe("koeder"); for (const z of Object.keys(r.zutaten)) expect(DINGE[z], `${r.id}: ${z}`).toBeDefined(); }
+    // Der Fallensteller macht Köder und Reisebedarf (Fackel, Bettrolle, Moorschuhe, Bergausrüstung: zugang.ts)
+    for (const r of KOEDER_REZEPTE) { expect(["koeder", "reise"], r.id).toContain(DINGE[r.ergebnis]?.art); for (const z of Object.keys(r.zutaten)) expect(DINGE[z], `${r.id}: ${z}`).toBeDefined(); }
     const s = { ...leererStand(), taler: 100, tasche: ["feder", "feder", "bernstein"] };
     expect(rezeptFehlt(s, KOEDER_REZEPTE[0])).toEqual([]);
     const n = schmieden(s, "koeder_samt");

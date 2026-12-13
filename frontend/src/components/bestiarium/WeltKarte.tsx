@@ -1,6 +1,6 @@
 "use client";
 /**
- * Weltkarte: Alle Regionen so angeordnet, wie ihre Ausgänge sie verbinden. Was man gesehen hat, ist aufgedeckt, der Rest
+ * Weltkarte: Alle Regionen nach der Stufe der Leute dort sortiert, je Stufe eine Zeile (weltLayout). Was man gesehen hat, ist aufgedeckt, der Rest
  * liegt im Nebel. Markiert sind Händler, Truhen, entlarvte Mimiken, gesehene Wesen und Teleportsteine (lib/bestiarium/weltkarte.ts).
  */
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -10,6 +10,7 @@ import type { Welt } from "@/lib/bestiarium/weltbau";
 import type { Stand } from "@/lib/bestiarium/stand";
 import { kacheln } from "./umlandBild";
 import { aufgedeckt, BLOCK, markierungen, weltLayout, type Marke, type MarkeArt } from "@/lib/bestiarium/weltkarte";
+import { gebietStufe, stufeNr } from "@/lib/bestiarium/stufen";
 
 const PX = 6;   // Pixel je Feld im Kartenbild (klein), groß aufgeklappt feiner
 const PX_GROSS = 12;
@@ -61,6 +62,8 @@ function Kachel({ ort, welt, stand, sprache, hier, gross, onGehe }: { ort: strin
   const leinwand = useRef<HTMLCanvasElement>(null);
   const anteil = aufgedeckt(stand, welt, ort);
   const bloecke = stand.entdeckt?.[ort];
+  /** ganz erkundet (ab VOLL_AB): kein Nebel mehr, auch nicht über unerreichbaren Ecken */
+  const ganz = anteil >= 1;
   const marken = useMemo(() => markierungen(welt, stand, ort), [welt, stand, ort]);
   const de = sprache === "de";
   // Rahmen beim Daraufzeigen: Was ist das, und was will es?
@@ -86,6 +89,7 @@ function Kachel({ ort, welt, stand, sprache, hier, gross, onGehe }: { ort: strin
         const [kx, ky, kb, kh] = k.kern ?? [0, 0, k.breite, k.hoehe];
         for (const b of [boden, oben]) if (b) x.drawImage(b, kx * PX_, ky * PX_, kb * PX_, kh * PX_);
       }
+      if (ganz) return;
       // Nebel: ein Pixel je Block, beim Hochskalieren weich verlaufen
       const bw = Math.ceil(k.breite / BLOCK), bh = Math.ceil(k.hoehe / BLOCK);
       const nebel = document.createElement("canvas");
@@ -100,7 +104,7 @@ function Kachel({ ort, welt, stand, sprache, hier, gross, onGehe }: { ort: strin
       x.restore();
     })();
     return () => { an = false; };
-  }, [k, ort, bloecke, PX_, welt]);
+  }, [k, ort, bloecke, ganz, PX_, welt]);
 
   if (!k) return null;
   const seitenverhaeltnis = `${k.breite} / ${k.hoehe}`;
@@ -149,7 +153,7 @@ function Kachel({ ort, welt, stand, sprache, hier, gross, onGehe }: { ort: strin
       </div>
       <figcaption className="flex items-center justify-between gap-2 px-2 py-1 text-xs">
         <b className="truncate">{anteil > 0 ? name : de ? "Unbekanntes Land" : "Unknown land"}</b>
-        <span className="text-muted tabular-nums">{Math.round(anteil * 100)} %</span>
+        <span className="text-muted tabular-nums">{Math.floor(anteil * 100)} %</span>
       </figcaption>
     </figure>
   );
@@ -191,6 +195,8 @@ export function WeltKarte({ welt, stand, sprache, ort, pos, onGehe }: { welt: We
   const eintraege = Object.entries(layout);
   const xs = eintraege.map(([, p]) => p[0]), ys = eintraege.map(([, p]) => p[1]);
   const x0 = Math.min(...xs), y0 = Math.min(...ys), spalten = Math.max(...xs) - x0 + 1;
+  // je Zeile eine Stufe: darüber steht, wie stark die Leute dort spielen
+  const zeilen = [...new Map(eintraege.map(([r, [, y]]) => [y, gebietStufe(r)] as const)).entries()];
   const region = welt.orte[ort]?.region ?? ort;
   // Beim Öffnen (M) steht gleich der Teil da, in dem man ist; »Zur Kartenauswahl« führt zurück zu allen Regionen
   const [offen, setOffen] = useState<string | null>(region in layout ? region : null);
@@ -205,8 +211,13 @@ export function WeltKarte({ welt, stand, sprache, ort, pos, onGehe }: { welt: We
       </div>
       <p className="text-xs text-muted">{de ? "Die Karte wächst, wenn du dich umsiehst. Mimiken sind erst markiert, wenn sie sich gezeigt haben." : "The map grows as you look around. Mimics are only marked once they have shown themselves."}</p>
       <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${spalten}, minmax(0, 1fr))`, maxWidth: spalten * 280 }}>
+        {zeilen.map(([y, stufe]) => (
+          <h3 key={`stufe${stufe}`} className="m-0 mt-1 text-xs font-bold text-muted" style={{ gridColumn: "1 / -1", gridRow: 2 * (y - y0) + 1 }}>
+            {de ? `Stufe ${stufe} · ${stufeNr(stufe).name.de}` : `Level ${stufe} · ${stufeNr(stufe).name.en}`}
+          </h3>
+        ))}
         {eintraege.map(([r, [x, y]]) => (
-          <button key={r} type="button" className="be-wk-kachel block w-full text-left cursor-zoom-in" style={{ gridColumn: x - x0 + 1, gridRow: y - y0 + 1 }}
+          <button key={r} type="button" className="be-wk-kachel block w-full text-left cursor-zoom-in" style={{ gridColumn: x - x0 + 1, gridRow: 2 * (y - y0) + 2 }}
             onClick={() => setOffen(r)} aria-label={de ? `${r === STADT ? t(STADT_NAME, sprache) : t(REGIONEN[r]?.name, sprache)} groß anzeigen` : `Show ${r === STADT ? t(STADT_NAME, sprache) : t(REGIONEN[r]?.name, sprache)} large`}>
             <Kachel ort={r} welt={welt} stand={stand} sprache={sprache} hier={{ ort: region, pos: ort === region ? pos : null }} />
           </button>
