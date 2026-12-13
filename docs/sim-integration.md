@@ -104,6 +104,13 @@ Die Sim entscheidet selbst, was sie mit `vorgabe` macht (fester Reiter,
 feste Aufgabe, schreibgeschützte Felder). Wer `vorgabe` nicht kennt, öffnet frei.
 Wächter: `frontend/src/tests/SimVorgaben.test.tsx`, `vorlageDialog.test.tsx`.
 
+Dieselbe Liste nutzen auch Caputh-Fragen (`q.sim`), Fragmente-Clippings und
+Lückentext-Lücken (`gap.sim`, Symbol neben der Lücke). Eine Sim in
+`SIM_STATIONEN` + `WERKZEUGE` steht damit überall zur Wahl, ohne weiteren
+Eintrag. Editor: `components/vorlagen/SimFelder.tsx`; Vollbild:
+`SimKnopf` (mit eigenem Knopf) oder `SimVollbild` (eigener Auslöser);
+Prüfung: `exitgame_katalog.sim_fehler`.
+
 ## 5. Wiki
 
 - Das ☰-Menü (»📖 Wiki«) und Lexi öffnen `GET /api/wiki/feature/<id>` — die

@@ -15,6 +15,10 @@ Gap types:
                      fuzzy_match to forgive minor typos/umlaut spelling.
   multiple_choice — the student picks from `choices` (2-4 options incl. the
                      correct answer).
+
+Every gap may carry an optional `sim` ({tool, config}, as at TaskCrawler
+tasks and Caputh questions): a simulation the student opens beside the gap
+as a tool, then comes back and fills the gap. The sim never checks anything.
 """
 
 GAP_TYPES = {"word_bank", "free_type", "multiple_choice"}
@@ -22,6 +26,8 @@ DIFFICULTIES = {"easy", "medium", "hard"}
 
 import random
 import re
+
+from .exitgame_katalog import sim_fehler
 
 _PLACEHOLDER_RE = re.compile(r"\{\{([^{}]+)\}\}")
 
@@ -115,6 +121,7 @@ def validate_set_payload(data) -> list[str]:
                 errors.append(f"{w}.choices: muss eine Liste aus 2-4 eindeutigen Texten sein")
             elif isinstance(gap.get("answer"), str) and gap["answer"] not in choices:
                 errors.append(f"{w}.choices: muss die Antwort '{gap['answer']}' enthalten")
+        errors.extend(sim_fehler(gap.get("sim"), w))
 
     placeholders = set(_PLACEHOLDER_RE.findall(text))
     for gid in gap_ids:
@@ -146,6 +153,7 @@ def sanitized_board(s) -> dict:
             "type": gap["type"],
             "difficulty": gap.get("difficulty", "medium"),
             "hint": gap.get("hint"),
+            "sim": gap.get("sim"),
         }
         if gap["type"] == "multiple_choice":
             choices = list(gap.get("choices") or [])

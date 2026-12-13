@@ -205,6 +205,7 @@ aktivitaeten:
     faehigkeiten: {use: [true, true], host: [true, false], create: [true, true], upload: [true, true]}
     kann:
       - Lücken als Wortbank, Freitext oder Multiple Choice (Zieh- und Schreiblücken sehen unterschiedlich aus)
+      - Je Lücke eine Simulation als Hilfsmittel (wie an TaskCrawler-Aufgaben): Symbol neben der Lücke öffnet sie im Vollbild, danach zurück zur Lücke
       - Live-Runde mit Rangliste, Einzelübung, Korrekturmodus
       - PDF-Export leer oder ausgefüllt
       - Einbettbar in Caputh und TaskCrawler

@@ -73,6 +73,7 @@ export const FEATURE_HELP: Record<string, FeatureHelp> = {
       { label: "👥 Beitreten", text: "Schüler spielen bzw. korrigieren über den Code." },
       { label: "⬆️ Hochladen", text: "»+ Lückentext hochladen« importiert eine .json-Datei." },
       { label: "📄 Vorlage", text: "»Vorlage« lädt eine leere lueckentext-vorlage.json herunter. Zusätzlich: PDF-Export (leer oder gefüllt)." },
+      { label: "🧪 Werkzeug an der Lücke", text: "Jede Lücke kann eine Simulation als Hilfsmittel bekommen (im Editor »Werkzeug zum Ausprobieren«, dieselbe Liste wie im TaskCrawler). Neben der Lücke steht dann ihr Symbol: Es öffnet die Simulation im Vollbild, oben steht der Satz mit der Lücke. »✓ Zurück zur Lücke« (oder Esc) führt zurück, dann wird die Lücke gefüllt." },
       { label: "🧑‍🏫 Selbst mitspielen", text: "»▶ Selbst mitspielen« an der Steuerung öffnet dasselbe Spiel wie bei den Schülern. Über »← Steuerung« geht es zurück, der eigene Stand bleibt erhalten. Für die Klasse bist du unsichtbar: keine Rangliste, keine Lobby, keine Hauspunkte; nur in der eigenen Auswertung stehst du, markiert als »Lehrkraft«." },
     ],
   },

@@ -1,5 +1,7 @@
 """Unit tests for api/lueckentext_engine.py."""
-from api.lueckentext_engine import validate_set_payload, fuzzy_match, normalize_de
+from types import SimpleNamespace
+
+from api.lueckentext_engine import validate_set_payload, fuzzy_match, normalize_de, sanitized_board
 
 
 def sample_payload(**over):
@@ -66,6 +68,38 @@ class TestValidateSetPayload:
         data["gaps"][2]["choices"] = ["Schnee", "Hagel"]
         errors = validate_set_payload(data)
         assert any("choices" in e for e in errors)
+
+
+class TestGapSim:
+    """Eine Simulation als Hilfsmittel neben der Lücke — wie an TaskCrawler-Aufgaben."""
+
+    def test_sim_with_known_tool_passes(self):
+        data = sample_payload()
+        data["gaps"][1]["sim"] = {"tool": "abacus", "config": {}}
+        data["gaps"][2]["sim"] = None
+        assert validate_set_payload(data) == []
+
+    def test_unknown_tool_is_named(self):
+        data = sample_payload()
+        data["gaps"][1]["sim"] = {"tool": "toaster"}
+        errors = validate_set_payload(data)
+        assert any(e.startswith("gaps[1]") and "toaster" in e for e in errors)
+
+    def test_config_must_be_an_object(self):
+        data = sample_payload()
+        data["gaps"][0]["sim"] = {"tool": "abacus", "config": "3"}
+        errors = validate_set_payload(data)
+        assert any("sim.config" in e for e in errors)
+
+    def test_board_carries_sim_but_never_the_answer(self):
+        data = sample_payload()
+        data["gaps"][1]["sim"] = {"tool": "abacus", "config": {"zahl": 3}}
+        s = SimpleNamespace(text=data["text"], gaps=data["gaps"], distractors=data["distractors"])
+        board = sanitized_board(s)
+        by_id = {g["id"]: g for g in board["gaps"]}
+        assert by_id["b"]["sim"] == {"tool": "abacus", "config": {"zahl": 3}}
+        assert by_id["a"]["sim"] is None
+        assert all("answer" not in g for g in board["gaps"])
 
 
 class TestFuzzyMatch:

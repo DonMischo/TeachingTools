@@ -1206,6 +1206,8 @@ export type LueckentextGap = {
   difficulty: "easy" | "medium" | "hard";
   hint: string | null;
   choices: string[] | null;
+  /** Simulation als Hilfsmittel neben der Lücke (wie an TaskCrawler-Aufgaben). */
+  sim?: ExitGameSim | null;
 };
 
 export type LueckentextSetOut = {
@@ -1223,6 +1225,7 @@ export type LueckentextBoardGap = {
   difficulty: "easy" | "medium" | "hard";
   hint: string | null;
   choices: string[] | null;
+  sim?: ExitGameSim | null;
 };
 
 export type LueckentextBoard = { text: string; gaps: LueckentextBoardGap[]; word_bank: string[] };
