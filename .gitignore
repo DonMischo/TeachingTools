@@ -52,6 +52,10 @@ frontend/node_modules/
 frontend/.next/
 frontend/coverage/
 frontend/tsconfig.tsbuildinfo
+# erzeugt next dev/build/typegen neu (laut Next-Doku nicht ins Repo)
+frontend/next-env.d.ts
+# Vite-Zwischenspeicher der Vorschauen (frontend/.vorschau)
+.vite/
 
 # root package / node_modules (screenshots helper etc.)
 node_modules/
