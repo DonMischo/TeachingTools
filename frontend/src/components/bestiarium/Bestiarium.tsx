@@ -52,7 +52,7 @@ import type { Stufe } from "@/lib/bestiarium/duell";
 import { WesenBild } from "./WesenBild";
 import { Vorlesen } from "./Vorlesen";
 import { klang, musik, stueckFuer } from "@/lib/bestiarium/klang";
-import { ARENA_MEISTER, arenaPreis, DINGE, duellBonus, duellLohn, fundstuecke, SELTENHEIT, verliesMaterial, wahlBonus, type ArenaRang, type Laden } from "@/lib/bestiarium/gegenstaende";
+import { ARENA_MEISTER, arenaPreis, DINGE, duellBonus, duellLohn, fundstuecke, holzDa, holzHolen, holzStellen, SELTENHEIT, verliesMaterial, wahlBonus, type ArenaRang, type Laden } from "@/lib/bestiarium/gegenstaende";
 import { Schmiede } from "./Schmiede";
 import { auslegen, EREIGNISSE, ereignisMit, fensterIstAuf, fensterUmschalten, gastDa, gastVermerken, istDunkel, istNacht, istSchlafraum, kerzenUmschalten, lockenGeht, schlafen, vampirKommt, vampirVermerken, type Ereignis } from "@/lib/bestiarium/ereignisse";
 import { KOEDER_REZEPTE } from "@/lib/bestiarium/gegenstaende";
@@ -293,6 +293,10 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   const funde = useMemo(() => fundstuecke(ortId, karte,
     plan.standorte.filter(o => o.ort === ortId).map(o => o.p).concat(dinge.filter(d => (d.ort ?? region) === ortId).map(d => d.p), truhen.map(tr => tr.p)), leute.map(n => n.p)),
   [ortId, karte, plan, dinge, region, truhen, leute]);
+  // Feuerholz: feste Stellen am Waldrand, an denen es nach einer Weile wieder liegt
+  const holz = useMemo(() => holzStellen(ortId, karte,
+    plan.standorte.filter(o => o.ort === ortId).map(o => o.p).concat(dinge.filter(d => (d.ort ?? region) === ortId).map(d => d.p), truhen.map(tr => tr.p), funde.map(f => f.p)), leute.map(n => n.p)),
+  [ortId, karte, plan, dinge, region, truhen, funde, leute]);
   // Wer sich gerade zeigt: je Standort eines, draußen höchstens zwölf; seltenere erst nach einem Gerücht
   // Gesperrt: selbst vor kurzem getroffen oder von jemandem in der Sitzung (Server-Zeit)
   const gesperrt = useMemo(() => {
@@ -527,6 +531,10 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       const g = DINGE[f.gegenstand];
       os.push({ id: `d:${f.schluessel}`, p: f.p, art: "ding", label: `${t(g?.name, sprache)} (${t(SELTENHEIT[g.seltenheit].name, sprache)})`, render: () => <DingBild id={f.gegenstand} groesse={30} klein /> });
     }
+    for (const h of holz) {
+      if (!holzDa(stand, h.schluessel, jetzt)) continue;
+      os.push({ id: `h:${h.schluessel}`, p: h.p, art: "ding", label: t(DINGE.holz?.name, sprache), render: () => <DingBild id="holz" groesse={30} klein /> });
+    }
     for (const tr of truhen) {
       if (stand.truhen?.includes(tr.schluessel)) continue;
       // eine Mimik, die einen schon einmal geschlagen hat, verstellt sich nicht mehr
@@ -597,7 +605,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         render: () => istLexi ? <LexiSprite animation="idle" groesse={40} /> : <Sprite src={npcBild(n.figur, n.look)} frame={{ x: 0, y: 0, w: 32, h: 32 }} scale={1.5} /> });
     }
     return os;
-  }, [hier, dinge, funde, truhen, leuteHier, stand, pos, de, sprache, region, ortId, karte, inStadt, schleicht, stellenHier, jetzt, stil, dunkel > 0.2]);
+  }, [hier, dinge, funde, holz, truhen, leuteHier, stand, pos, de, sprache, region, ortId, karte, inStadt, schleicht, stellenHier, jetzt, stil, dunkel > 0.2]);
 
   /** Ein Wesen aus einem Ereignis tritt auf: wie jede Begegnung (Gespräch, Duell, Karte) */
   const zeigeStadtWesen = (wesenId: string) => {
@@ -826,6 +834,14 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       geheNach(a.ziel, a.an);
       spiele("weg");
       melden.erkundet(`Gewandert: ${a.ziel === STADT ? "Hauptstadt" : t(REGIONEN[a.ziel]?.name, "de")}`);
+      return;
+    }
+    const h = holz.find(x => `h:${x.schluessel}` === id);
+    if (h) {
+      if (!holzDa(stand, h.schluessel)) return;
+      setStand(s => holzHolen(s, h.schluessel));
+      spiele("fund");
+      setMeldung(`${DINGE.holz?.icon ?? "🪵"} ${t(DINGE.holz?.name, sprache)} ${de ? "gesammelt: Hier wächst in ein paar Minuten neues nach." : "gathered: more will be here in a few minutes."}`);
       return;
     }
     const d = dinge.find(x => `d:${x.schluessel}` === id) ?? funde.find(x => `d:${x.schluessel}` === id);

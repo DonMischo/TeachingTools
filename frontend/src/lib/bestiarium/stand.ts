@@ -15,6 +15,8 @@ export interface Stand {
   tasche: string[];
   /** schon aufgehobene Gegenstände auf der Karte: "<region>:<nr>" */
   aufgehoben: string[];
+  /** Feuerholz-Stellen: wann man dort zuletzt Holz gesammelt hat (ms seit 1970); es liegt nach HOLZ_MS wieder da */
+  holz?: Record<string, number>;
   /** Kapitel, in dem man gerade ist */
   region: string;
   /** Lexis Auftrag schon gehört */

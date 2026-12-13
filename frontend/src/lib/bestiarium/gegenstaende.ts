@@ -383,6 +383,50 @@ const FUND_JE_STUFE: Record<number, [Seltenheit, number][]> = {
 };
 const fundTabelle = (ort: string) => FUND_JE_STUFE[Math.min(4, gebietStufe(ort))];
 
+/** So lange dauert es, bis an einer Stelle wieder Feuerholz liegt */
+export const HOLZ_MS = 8 * 60 * 1000;
+/** Bäume (im Raster »T«) oder Baumstümpfe und liegende Stämme: Dort fällt Feuerholz an */
+const HOLZ_OBJEKTE = ["stumpf", "stamm"];
+
+/**
+ * Feuerholz-Stellen einer Karte draußen: wenige feste Plätze am Waldrand, neben Bäumen, Stümpfen oder Stämmen. Wer dort Holz aufhebt,
+ * findet nach HOLZ_MS wieder welches (anders als Fundstücke, die nur einmal daliegen). Karten ohne Bäume haben keine. Gebraucht wird
+ * es fürs Feuer-Ritual an den Verstecken und für Fackel und Schirm.
+ */
+export function holzStellen(ort: string, k: RegionKarte, belegt: Punkt[], leute: Punkt[] = (DORFLEUTE[ort] ?? []).map(n => n.p)): { schluessel: string; gegenstand: string; p: Punkt }[] {
+  if (k.innen) return [];
+  const da = erreichbar(k);
+  const frei: Punkt[] = [];
+  for (let y = 1; y < k.hoehe - 1; y++) for (let x = 1; x < k.breite - 1; x++) {
+    if (!".:".includes(k.raster[y][x]) || !da[y * k.breite + x]) continue;
+    const nah = (q: Punkt, d: number) => Math.max(Math.abs(q[0] - x), Math.abs(q[1] - y)) < d;
+    if (nah(k.start, 3) || (k.stein && nah(k.stein, 2)) || k.tueren?.some(t => nah(t.p, 2)) || k.ausgaenge?.some(a => nah(a.an, 2))) continue;
+    let baum = false;
+    for (let dy = -1; dy <= 1 && !baum; dy++) for (let dx = -1; dx <= 1; dx++) if (k.raster[y + dy]?.[x + dx] === "T") { baum = true; break; }
+    if (baum || k.objekte.some(o => HOLZ_OBJEKTE.includes(o.art) && nah([o.x, o.y], 3))) frei.push([x, y]);
+  }
+  // wenige Bäume: kein Holz; sonst nach Größe des Waldrands zwei bis fünf Stellen, weit gestreut
+  if (frei.length < 25) return [];
+  const rnd = zufallAus(ort + ":holz");
+  const besetzt: Punkt[] = [...belegt, ...leute];
+  const anzahl = Math.min(5, Math.max(2, Math.round(frei.length / 120)));
+  const out: { schluessel: string; gegenstand: string; p: Punkt }[] = [];
+  for (let n = 0; n < anzahl; n++) {
+    const p = streue(frei, besetzt, rnd, [10, 8, 6, 4]);
+    if (!p) break;
+    besetzt.push(p);
+    out.push({ schluessel: `${ort}:holz${n}`, gegenstand: "holz", p });
+  }
+  return out;
+}
+/** Liegt an dieser Stelle gerade Holz? */
+export const holzDa = (s: Pick<Stand, "holz">, schluessel: string, jetzt = Date.now()): boolean => s.holz?.[schluessel] === undefined || s.holz[schluessel] + HOLZ_MS <= jetzt;
+/** Holz aufheben: in die Tasche, und die Stelle wächst erst nach HOLZ_MS wieder nach */
+export function holzHolen<S extends Pick<Stand, "holz" | "tasche">>(s: S, schluessel: string, jetzt = Date.now()): S {
+  if (!holzDa(s, schluessel, jetzt)) return s;
+  return { ...s, tasche: [...s.tasche, "holz"], holz: { ...s.holz, [schluessel]: jetzt } };
+}
+
 /**
  * Fundstücke einer Karte: wenige feste Stellen, an denen etwas liegt (einmal aufhebbar). Welche Seltenheit, würfelt
  * die Karte fest aus — seltene Stücke glänzen, gewöhnliche liegen still.
