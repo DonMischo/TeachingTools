@@ -21,6 +21,18 @@ export const FEATURE_HELP: Record<string, FeatureHelp> = {
       { label: "📐 Szene statt Bild", text: "Im Bearbeiten-Modus je Frage »Szene statt Bild« wählen: eine Geometrie-Skizze (Geraden, Strahlen, Punkte, Kreise, Winkel …), einen Funktionsgraphen, einen Küstenquerschnitt (Kliff, Hohlkehle, Düne, Watt …), das Periodensystem, ein Diagramm (auch Klimadiagramm), PC-Bauteile, einen Vulkanquerschnitt — oder ein eigenes Bild, auf dem du Klickflächen zeichnest; aus einer Vorlage oder Zeile für Zeile. Teile mit »id« sind Klickziele: Bekommt jede Antwort ein 🎯-Ziel, tippen die Lernenden die Antwort direkt in der Zeichnung an. Bei der Auflösung leuchten die richtigen Teile grün." },
     ],
   },
+  wissenswand: {
+    title: "Wissenswand",
+    intro: "Eine Wand aus Kategorien (Spalten) und Punktwerten (Feldern). Du wählst am Beamer ein Feld, alle beantworten die Frage dahinter auf dem eigenen Gerät und bekommen den Feldwert.",
+    sections: [
+      { label: "▶️ Starten", text: "Wand in der Bibliothek wählen, »Starten«, Sitzung für Klasse oder Kurs erstellen. Lernende treten mit Code oder QR bei wie bei Caputh. Nach »Wissenswand starten« steht die Wand am Beamer: Feld anklicken, Frage zeigen, auflösen, »Zurück zur Wand«." },
+      { label: "🧮 Punkte", text: "Richtig = Feldwert, Teilpunkte bei Mehrfachauswahl, Sortieren, Zeitstrahl und Karte. Ein 🃏 Joker zählt doppelt und zeigt sich erst beim Aufdecken. Mit »Minuspunkte« kostet eine ganz falsche Antwort den Feldwert; wer nicht antwortet, verliert nichts. Hauspunkte bekommt die Klasse nach dem Anteil der richtig beantworteten Punktwerte." },
+      { label: "✎ Bearbeiten", text: "»✎ Bearbeiten« zeigt die Wand als Raster: Kategorie umbenennen, verschieben, »+ Feld«, »+ Kategorie« (höchstens 6 × 6). Ein Klick auf ein Feld öffnet die Frage mit allen Caputh-Fragetypen, Bildern, Szenen und Werkzeugen. »📥 Frage aus Caputh übernehmen« holt Fragen aus einem bestehenden Caputh." },
+      { label: "🧪 Werkzeuge", text: "Jede Frage kann ein Werkzeug (Simulation) mitbringen: Die Lernenden öffnen es beim Antworten im Vollbild, z. B. die Gleichungswaage oder das Periodensystem. Szenen (Skizze, Graph, Periodensystem …) zeigen die Frage als Zeichnung, auf Wunsch mit Antwort per Klick." },
+      { label: "📄 JSON", text: "»⬆ JSON importieren« nimmt .json oder .zip (mit gfx/). »📄 Vorlage« lädt eine Beispielwand mit KI-Anleitung. Im Bearbeiten-Modus: »⬇ Herunterladen« sichert die Wand, »{ } Expertenmodus« zeigt das JSON. Format: ein Caputh mit \"type\": \"wissenswand\", jede Frage mit \"kategorie\" und \"wert\" (optional \"joker\": true); statt \"questions\" geht auch \"kategorien\": [{\"name\", \"fragen\": [...]}]." },
+      { label: "🏁 Ende", text: "Sind alle Felder gespielt, kommt die Siegertreppe. »🏁 Beenden« an der Wand schließt früher; dann zählen nur die gespielten Felder." },
+    ],
+  },
   bingo: {
     title: "Bingo",
     intro: "Bingo mit Caller/Antwort-Paaren. Jeder Schüler erhält eine individuelle Karte.",

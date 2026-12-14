@@ -25,7 +25,8 @@ type SessionRow = {
   finished_at: string | null;
 };
 
-export function CaputhSitzungen({ quizId, neu }: { quizId: number; neu?: SitzungNeuProps }) {
+/** `basis`: wo der Host liegt — die Wissenswand nutzt dieselben Sitzungen unter eigenem Pfad. */
+export function CaputhSitzungen({ quizId, neu, basis = "/aktivitaeten/caputh" }: { quizId: number; neu?: SitzungNeuProps; basis?: string }) {
   const qc = useQueryClient();
   const { toast } = useToast();
   const key = ["caputh-sessions", quizId];
@@ -72,7 +73,7 @@ export function CaputhSitzungen({ quizId, neu }: { quizId: number; neu?: Sitzung
           info: [`${s.participant_count} Teiln.`, ...points],
           aktionen: <>
             {s.status !== "finished" && (
-              <SitzungAktion art="haupt" href={`/aktivitaeten/caputh/host/${s.join_code}`}>Dashboard</SitzungAktion>
+              <SitzungAktion art="haupt" href={`${basis}/host/${s.join_code}`}>Dashboard</SitzungAktion>
             )}
             {s.status !== "finished" && (
               <SitzungAktion onClick={() => offenMut.mutate({ code: s.join_code, zu: !s.closed })} disabled={offenMut.isPending}

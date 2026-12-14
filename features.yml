@@ -120,6 +120,20 @@ aktivitaeten:
       - "Szene statt Bild: Geometrie-Skizze (Linien, Strahlen, Geraden, Punkte, Kreise, Flächen, Winkel), Funktionsgraph, Küstenquerschnitt (Steilküste mit Hohlkehle, Flachküste, Marsch), Periodensystem, Diagramm (Säulen, Balken, Linie, Kreis, Klimadiagramm), PC-Bauteile, Vulkanquerschnitt oder eigenes Bild mit gezeichneten Klickflächen; Vorlagen und Formular im Bearbeiten-Modus"
       - "Mitspielende Lehrkraft: Schalter »🧑‍🏫 im Ranking« (Hauspunkte bleiben bei der Klasse), »▶ Selbst mitspielen« auch mitten im Spiel"
       - "Antwort per Klick in die Szene (ziel an den Antworten), Auflösung markiert die richtigen Teile am Beamer und auf dem Gerät"
+  - id: wissenswand
+    name: Wissenswand
+    typ: Quiz
+    faehigkeiten: {use: [true, true], host: [true, false], upload: [true, false]}
+    kann:
+      - "Wand aus Kategorien × Punktwerten (bis 6 × 6) am Beamer, Lehrkraft wählt das Feld, alle antworten auf dem eigenen Gerät"
+      - "Punkte = Feldwert × Anteil richtig, 🃏 Joker zählt doppelt (erst beim Aufdecken sichtbar), Minuspunkte schaltbar"
+      - "Läuft auf der Caputh-Sitzung: Code/QR, Gäste, Team-Modus, Auto-Modus, Lehrkraft spielt mit (wählt das Feld auch vom Handy), Siegertreppe, Auswertung"
+      - "Alle Caputh-Fragetypen, Bilder, Szenen statt Bild und Werkzeuge (Simulationen) je Frage"
+      - "Bearbeiten im Raster: Kategorien umbenennen und verschieben, Felder anlegen, Frage je Feld; Fragen aus einem Caputh übernehmen"
+      - "JSON-Import (.json/.zip), Herunterladen und Expertenmodus; flach (questions mit kategorie/wert) oder verschachtelt (kategorien → fragen)"
+      - "Vorlage mit KI-Anleitung (Fragetypen und Werkzeuge wählbar)"
+      - "Hauspunkte nach dem Anteil der richtig beantworteten Punktwerte; vorzeitig beenden zählt nur gespielte Felder"
+      - "Eigener Name und eigenes Aussehen: das Format Kategorien × Werte ist frei, Name, Look und Musik bekannter TV-Quizshows werden nicht verwendet"
   - id: bingo
     name: Bingo
     faehigkeiten: {use: [true, true], host: [true, false], create: [true, true]}

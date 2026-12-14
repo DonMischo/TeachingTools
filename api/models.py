@@ -134,6 +134,8 @@ class Quiz(Base):
     tags: Mapped[list] = mapped_column(JSON, nullable=False, server_default="[]")
     # target grade levels: e.g. [5,6,7] (null/empty = all grades)
     grades: Mapped[list] = mapped_column(JSON, nullable=False, server_default="[]")
+    # Wissenswand (quiz_type "wissenswand", api/wissenswand.py): {"minuspunkte": bool}
+    wand: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     # Student author (shared student pool). NULL = teacher-authored content,
     # which students never see; non-NULL = created by a student and visible to
     # all students. Quizzes have no teacher `created_by` (all teachers share them).
@@ -167,6 +169,8 @@ class QuizQuestion(Base):
     sim: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     # Szene statt Bild (api/szene.py): Skizze oder Graph aus den Sim-Bausteinen
     szene: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    # Feld auf der Wissenswand: {"kategorie", "wert", "joker"?} (api/wissenswand.py)
+    wand: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 
     quiz: Mapped["Quiz"] = relationship(back_populates="questions")
     answers: Mapped[list["QuizAnswer"]] = relationship(
@@ -229,6 +233,8 @@ class QuizSession(Base):
     closed: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false(), default=False)
     # Auto-Modus: der Server schaltet Auflösung, Ranking und naechste Frage selbst weiter.
     auto_mode: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false(), default=False)
+    # Wissenswand: {"gespielt": [question_id, ...]} — welche Felder schon dran waren
+    wand: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     # Mitspielende Lehrkraft im Ranking zeigen (nie in den Klassenpunkten)
     teacher_in_ranking: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false(), default=False)
     # QR/join-link guests may join this session (teacher opt-in)

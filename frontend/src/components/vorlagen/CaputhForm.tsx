@@ -94,16 +94,17 @@ function splitWert(text: string): [string, string] {
 }
 
 /** Bild hochladen; ohne (z. B. im Test) fällt das Bildfeld weg. */
-type Upload = (file: File) => Promise<{ path: string }>;
+export type Upload = (file: File) => Promise<{ path: string }>;
 
-function FrageForm({ q, i, onChange, upload, katalog }: { q: CaputhFrage; i: number; onChange: (q: CaputhFrage) => void; upload?: Upload; katalog?: Katalog }) {
+/** Eine Frage bearbeiten — auch von der Wissenswand genutzt (`typen` ohne Umfrage). */
+export function FrageForm({ q, i, onChange, upload, katalog, typen = FRAGE_TYPEN }: { q: CaputhFrage; i: number; onChange: (q: CaputhFrage) => void; upload?: Upload; katalog?: Katalog; typen?: [CaputhFrage["type"], string][] }) {
   const answers = q.answers ?? [];
   return (
     <>
       <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
         <Feld label="Fragetyp">
           <select className="input" value={q.type} onChange={e => onChange(frageAlsTyp(q, e.target.value as CaputhFrage["type"]))}>
-            {FRAGE_TYPEN.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+            {typen.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
         </Feld>
         <Feld label="Zeit in Sekunden" hint="leer = Standard">

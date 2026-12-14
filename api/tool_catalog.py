@@ -56,6 +56,13 @@ CATALOG: list[CatalogTool] = [
         "host": _cap(True, False),
         "upload": _cap(True, True),
     }),
+    # Wissenswand: Caputh als Wand aus Kategorien × Werten (api/wissenswand.py).
+    # Läuft über die Caputh-Endpunkte; sperrt man Caputh, ist auch die Wand gesperrt.
+    CatalogTool("wissenswand", "🧱 Wissenswand", "🧱", "aktivitaeten", {
+        "use": _cap(True, True),
+        "host": _cap(True, False),
+        "upload": _cap(True, False),
+    }),
     # Karten: Atlas mit Themenebenen, Kartensätze, Arbeitsblätter, Kartenquiz per Code.
     # Erscheint auch auf der Tools-Übersicht (Karte dort von Hand eingetragen).
     CatalogTool("karten", "🗺️ Karten", "🗺️", "aktivitaeten", {

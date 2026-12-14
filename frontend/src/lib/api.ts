@@ -710,6 +710,8 @@ export type QuizQuestion = {
   image_path: string | null;
   time_limit: number | null;
   answers: QuizAnswer[];
+  /** Wissenswand: Feld der Frage */
+  wand?: { kategorie: string; wert: number; joker?: boolean } | null;
 };
 
 export type QuizOut = {
@@ -2623,7 +2625,11 @@ export const api = {
     delete: (id: number) => apiFetch<void>(`capuths/${id}`, { method: "DELETE" }),
     /** Bearbeiten-Modus: Inhalt im Upload-Format laden und zurückschreiben. */
     exportJson: (id: number) => apiFetch<Record<string, unknown>>(`capuths/${id}/export`),
-    template: (auswahl?: VorlageAuswahl) => apiFetch<Record<string, unknown>>("capuths/template" + vorlageQuery(auswahl)),
+    /** `art: "wissenswand"` liefert die Vorlage für eine Wissenswand. */
+    template: (auswahl?: VorlageAuswahl, art?: string) => {
+      const q = vorlageQuery(auswahl);
+      return apiFetch<Record<string, unknown>>("capuths/template" + q + (art ? `${q ? "&" : "?"}art=${encodeURIComponent(art)}` : ""));
+    },
     templateOptionen: () => apiFetch<{ module: VorlageModul[] }>("capuths/template/optionen"),
     uploadAsset: (id: number, file: File) => uploadAsset(`capuths/${id}/assets`, file),
     update: (id: number, data: unknown) =>

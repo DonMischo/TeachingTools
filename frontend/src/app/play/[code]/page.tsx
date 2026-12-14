@@ -21,6 +21,8 @@ import type { ExitGameSim } from "@/lib/api";
 import { SimKnopf } from "@/components/exitgame/SimStation";
 import { SzeneBild, type ZielZustand } from "@/components/szene/SzeneBild";
 import { perKlick, type Szene } from "@/lib/szene";
+import { WandBrett } from "@/components/wissenswand/WandBrett";
+import { punkteText, type WandSpalte } from "@/lib/wissenswand/raster";
 
 type Answer = { id: number; text: string; order: number; ziel?: string };
 type Question = {
@@ -41,10 +43,14 @@ type Question = {
 type Phase =
   | { kind: "join" }
   | { kind: "waiting"; participantId: number; name: string; avatar: string }
-  | { kind: "preview"; participantId: number; avatar: string; questionText: string; imagePath: string | null; szene: Szene | null; timeLimit: number; questionType: string }
+  | { kind: "preview"; participantId: number; avatar: string; questionText: string; imagePath: string | null; szene: Szene | null; timeLimit: number; questionType: string; wand?: WandFeldInfo | null }
   | { kind: "question"; question: Question; participantId: number; chosen: number[]; avatar: string; answered: boolean; timeLimit: number }
-  | { kind: "reveal"; question: Question; chosen: number[]; correct: number[] | null; isCorrect: boolean | null; scoreRatio: number | null; counts: Record<number, number>; avatar: string; myRank: number | null; myDelta: number | null; rankingDa?: boolean; timelineSolution: TimelineSolution | null; kartenLoesung: KartenLoesung | null }
+  | { kind: "reveal"; question: Question; chosen: number[]; correct: number[] | null; isCorrect: boolean | null; scoreRatio: number | null; counts: Record<number, number>; avatar: string; myRank: number | null; myDelta: number | null; rankingDa?: boolean; timelineSolution: TimelineSolution | null; kartenLoesung: KartenLoesung | null; wand?: boolean }
+  | { kind: "wand"; participantId: number; avatar: string; kategorien: WandSpalte[]; ranking: RankEntry[] }
   | { kind: "finished"; points: number; title: string; avatar: string; finalRanking: RankEntry[]; scoreRatio: number };
+
+/** Wissenswand: das gewählte Feld (Kategorie, Wert, Joker) */
+type WandFeldInfo = { kategorie: string; wert: number; joker?: boolean };
 
 type RankEntry = { pid: number; name: string; avatar: string; score: number; delta: number; rank: number };
 
@@ -238,7 +244,14 @@ export default function PlayPage() {
           szene: msg.szene ?? null,
           timeLimit: msg.time_limit,
           questionType: msg.question_type ?? "single",
+          wand: msg.wand ?? null,
         });
+
+      } else if (msg.event === "wand") {
+        setPhase(prev => ({
+          kind: "wand", participantId, avatar: "avatar" in prev ? prev.avatar : playerAvatar,
+          kategorien: msg.kategorien, ranking: msg.ranking ?? [],
+        }));
 
       } else if (msg.event === "question_answering") {
         const answers: Answer[] = msg.answers;
@@ -286,7 +299,10 @@ export default function PlayPage() {
             : question.type === "umrechnung"
               ? scoreRatio !== null && scoreRatio > 0
               : correct.length === chosen.length && chosen.every((id: number) => correct.includes(id));
-          return { kind: "reveal", question, chosen, correct, isCorrect, scoreRatio, counts: msg.answer_counts, avatar: av, myRank: null, myDelta: null, timelineSolution: msg.timeline_solution ?? null, kartenLoesung: msg.karte_loesung ?? null };
+          // Wissenswand: Punkte dieser Frage (auch negative) kommen gleich mit
+          const wand = !!msg.punkte;
+          const myDelta = wand ? (msg.punkte[String(participantId)] ?? 0) : null;
+          return { kind: "reveal", question, chosen, correct, isCorrect, scoreRatio, counts: msg.answer_counts, avatar: av, myRank: null, myDelta, timelineSolution: msg.timeline_solution ?? null, kartenLoesung: msg.karte_loesung ?? null, wand };
         });
 
       } else if (msg.event === "ranking") {
@@ -423,6 +439,7 @@ export default function PlayPage() {
   const weiter: { von: string; label: string } | null =
     phase.kind === "preview" ? { von: "preview", label: "Antworten zeigen →" }
     : phase.kind === "question" ? { von: "answering", label: "Auflösen →" }
+    : phase.kind === "reveal" && phase.wand ? { von: "revealed", label: "Zur Wand →" }
     : phase.kind === "reveal" && !phase.rankingDa ? { von: "revealed", label: "Ranking →" }
     : phase.kind === "reveal" ? { von: "ranking", label: "Weiter →" }
     : null;
@@ -494,10 +511,35 @@ export default function PlayPage() {
     );
   }
 
+  // ── Wissenswand: die Wand ansehen (die steuernde Lehrkraft wählt hier) ─
+  if (phase.kind === "wand") {
+    const ich = phase.ranking.find(r => r.pid === phase.participantId);
+    return (
+      <div className="min-h-screen bg-page text-fg flex flex-col gap-4 p-4">
+        <div className="flex items-center gap-3">
+          <AvatarDisplay avatarId={phase.avatar} size="sm" />
+          <div className="flex-1">
+            <p className="font-bold">{host ? "Wähle ein Feld" : "Gleich kommt das nächste Feld …"}</p>
+            {ich && <p className="text-sm text-muted">Platz {ich.rank} · <span className="font-mono font-bold text-accent">{Math.round(ich.score)}</span> Punkte</p>}
+          </div>
+        </div>
+        <WandBrett kategorien={phase.kategorien}
+          onWaehle={host ? qid => live.send({ action: "feld", question_id: qid }) : undefined} />
+      </div>
+    );
+  }
+
   // ── Preview ────────────────────────────────────────────────────────
   if (phase.kind === "preview") {
     return (
       <div className="min-h-screen bg-page text-fg flex flex-col items-center justify-center gap-5 p-6">
+        {phase.wand && (
+          <div className="flex flex-col items-center">
+            <span className="text-muted font-semibold">{phase.wand.kategorie}</span>
+            <span className="text-5xl font-black text-accent tabular-nums">{phase.wand.wert}</span>
+            {phase.wand.joker && <span className="mt-1 rounded-full bg-accent text-accent-fg px-3 py-0.5 font-black">🃏 Joker ×2</span>}
+          </div>
+        )}
         <QuestionTypeBadge type={phase.questionType} size="lg" />
         {phase.imagePath && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -762,6 +804,11 @@ export default function PlayPage() {
           <AvatarDisplay avatarId={phase.avatar} size="lg" />
           <p className="text-5xl mt-2">{feedbackIcon}</p>
           <p className={`text-2xl font-black ${feedbackColor}`}>{feedbackText}</p>
+          {phase.wand && phase.myDelta !== null && (
+            <p className={`text-3xl font-black tabular-nums ${phase.myDelta > 0 ? "text-ok" : phase.myDelta < 0 ? "text-bad" : "text-muted"}`}>
+              {punkteText(phase.myDelta)} Punkte
+            </p>
+          )}
           {phase.myRank !== null && (
             <div className="mt-1 text-center">
               <p className="text-accent text-xl font-black">Platz {phase.myRank}</p>
@@ -861,7 +908,7 @@ export default function PlayPage() {
             )}
           </div>
         )}
-        <p className="text-center text-muted text-sm pb-4">Warte auf nächste Frage…</p>
+        <p className="text-center text-muted text-sm pb-4">{phase.wand ? "Gleich geht es zurück zur Wand …" : "Warte auf nächste Frage…"}</p>
       </div>
     );
   }

@@ -40,10 +40,12 @@ export default function CaputhsPage() {
   const { auth } = useAuth();
   const { can } = useAvailability();
   const [showVorlage, setShowVorlage] = useState(false);
-  const { data: capuths = [], isLoading } = useQuery({
+  const { data: alle = [], isLoading } = useQuery({
     queryKey: ["capuths"],
     queryFn: api.capuths.list,
   });
+  // Wissenswände haben ihre eigene Bibliothek (/aktivitaeten/wissenswand)
+  const capuths = useMemo(() => alle.filter(q => q.quiz_type !== "wissenswand"), [alle]);
 
   const router = useRouter();
   const fileRef = useRef<HTMLInputElement>(null);

@@ -14,6 +14,14 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#a78bfa",
   },
   {
+    slug: "wissenswand",
+    href: "/aktivitaeten/wissenswand",
+    icon: "🧱",
+    title: "Wissenswand",
+    description: "Kategorien × Punktwerte am Beamer: ein Feld wählen, alle antworten auf dem eigenen Gerät. Joker, Minuspunkte, Teams, Werkzeuge (Simulationen) je Frage; Wand im Raster bearbeiten oder als JSON importieren.",
+    color: "#f97316",
+  },
+  {
     slug: "bingo",
     href: "/aktivitaeten/bingo",
     icon: "🎰",
@@ -78,20 +86,20 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#7c3aed",
   },
   {
-    slug: "uebung",
-    href: "/simulationen/uebung",
-    icon: "📚",
-    title: "Übung",
-    description: "Aufgaben zum Trainieren: Thema auswählen, rechnen, prüfen lassen. Die Schwierigkeit passt sich automatisch dem Können an, der Fortschritt wird gezählt.",
-    color: "#0ea5e9",
-  },
-  {
     slug: "knallduell",
     href: "/aktivitaeten/knallduell",
     icon: "💥",
     title: "Knall-Duell",
     description: "Zu zweit auf dem Spielfeld Knaller legen und Kisten sprengen — alle 20 Sekunden eine Frage der Lehrkraft, wer zuerst richtig antwortet, bekommt ein Power-up. Eigene Fragensätze, JSON-Import/-Export, Caputh übernehmen.",
     color: "#f97316",
+  },
+  {
+    slug: "uebung",
+    href: "/simulationen/uebung",
+    icon: "📚",
+    title: "Übung",
+    description: "Aufgaben zum Trainieren: Thema auswählen, rechnen, prüfen lassen. Die Schwierigkeit passt sich automatisch dem Können an, der Fortschritt wird gezählt.",
+    color: "#0ea5e9",
   },
   {
     slug: "minenquiz",
