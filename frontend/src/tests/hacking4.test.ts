@@ -242,3 +242,41 @@ describe("Fortschritt der neuen Spiele", () => {
     expect(SPIELE).toHaveLength(28);
   });
 });
+
+import * as ko from "@/lib/hacking/konsolenhack";
+
+describe("Konsolen-Hack wie eine echte Shell", () => {
+  const s = ko.erzeuge(zufall(1), 1);
+  const lauf = (befehle: string[]) => befehle.reduce((acc, b) => {
+    const r = ko.ausfuehren(s, acc.sz, b);
+    return { sz: r.sitzung, aus: r.aus, leeren: r.leeren };
+  }, { sz: ko.neueSitzung(), aus: [] as string[], leeren: undefined as boolean | undefined });
+
+  it("cd und cat gehen über mehrere Ordner, mit .., . und /", () => {
+    expect(lauf(["cd logs/alt/"]).sz.pfad).toEqual(["logs", "alt"]);
+    expect(lauf(["cd logs/alt", "cd ../../notizen"]).sz.pfad).toEqual(["notizen"]);
+    expect(lauf(["cd logs/./alt", "cd /"]).sz.pfad).toEqual([]);
+    expect(lauf(["cd logs/alt", "cd"]).sz.pfad).toEqual([]);
+    expect(lauf(["cat logs/alt/vergessen.log"]).aus.join(" ")).toContain(s.passwort);
+    expect(lauf(["cd notizen", "cat ../logs/alt/vergessen.log"]).aus.join(" ")).toContain(s.passwort);
+    expect(lauf(["cd notizen", "cat /logs/alt/vergessen.log"]).aus.join(" ")).toContain(s.passwort);
+  });
+  it("ls mit Pfad, Fehler wie in der Shell, pwd und clear", () => {
+    expect(lauf(["ls notizen/"]).aus).toEqual(["zugang.txt"]);
+    expect(lauf(["ls logs"]).aus).toEqual(["alt/", "system.log"]);
+    expect(lauf(["cd logs/nix"]).aus[0]).toMatch(/nicht gefunden/);
+    expect(lauf(["cd readme.txt"]).aus[0]).toMatch(/kein Ordner/);
+    expect(lauf(["cat logs"]).aus[0]).toMatch(/Ordner/);
+    expect(lauf(["cat readme.txt/x"]).aus[0]).toMatch(/kein Ordner/);
+    expect(lauf(["cd logs/alt", "pwd"]).aus).toEqual(["/logs/alt"]);
+    expect(lauf(["clear"]).leeren).toBe(true);
+    expect(lauf(["cd constructor"]).aus[0]).toMatch(/nicht gefunden/);
+  });
+  it("Tab ergänzt auch das letzte Stück eines Pfades", () => {
+    const sz = ko.neueSitzung();
+    expect(ko.vervollstaendige(s, sz, "cd logs/a").text).toBe("cd logs/alt/");
+    expect(ko.vervollstaendige(s, sz, "cat logs/alt/v").text).toBe("cat logs/alt/vergessen.log");
+    expect(ko.vervollstaendige(s, sz, "ls no").text).toBe("ls notizen/");
+    expect(ko.vervollstaendige(s, sz, "p").text).toBe("pwd ");
+  });
+});

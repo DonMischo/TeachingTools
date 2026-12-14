@@ -116,6 +116,6 @@ button.hx-feld:hover:not(:disabled) { background: color-mix(in srgb, var(--hx) 2
 
 /* Auswahllisten und Eingabefelder in der dunklen Welt */
 .hx-welt select option { background: #02080b; color: #d9fffb; }
-.hx-welt input.hx-feld { cursor: text; }
+.hx-welt input.hx-feld { cursor: text; text-align: left; }
 .hx-welt input.hx-feld:focus { outline: 2px solid var(--hx); outline-offset: 1px; }
 .hx-welt input[type="range"] { accent-color: var(--hx); }
