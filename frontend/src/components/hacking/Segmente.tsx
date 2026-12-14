@@ -1,4 +1,5 @@
 "use client";
+import { segmenteEbene, lade as ladeStand } from "@/lib/hacking/fortschritt";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   EBENEN, FARBEN, LADUNG_FUER_UMFAERBEN, NAMEN, fortschritt, neu, punkteEbene, umfaerben, virenAnzahl, vorschau, zielText, zug, MAX_PFAD, type Brett, type Zelle,
@@ -64,6 +65,11 @@ export default function Segmente({ onEnde, onNochmal, onZurueck }: SpielProps) {
   const [farbModus, setFarbModus] = useState<number | null>(null);
   const [best, setBest] = useState<number[]>(() => EBENEN.map(() => 0));
   const [erg, setErg] = useState<Erg | null>(null);
+  // Gelöste Ebenen merkt sich der Browser: beim nächsten Besuch sind sie noch frei
+  useEffect(() => {
+    const g = ladeStand().segmente;
+    if (g.some(p => p > 0)) setBest(EBENEN.map((_, k) => g[k] ?? 0));
+  }, []);
 
   const e = EBENEN[ebene];
   const frei = (k: number) => k === 0 || best[k - 1] > 0;
@@ -74,6 +80,7 @@ export default function Segmente({ onEnde, onNochmal, onZurueck }: SpielProps) {
       const pkt = punkteEbene(n);
       const neuBest = best.map((p, k) => (k === ebene ? Math.max(p, pkt) : p));
       setBest(neuBest);
+      segmenteEbene(ebene, pkt);
       const summe = neuBest.reduce((a, b) => a + b, 0);
       onEnde(summe, `Ebene ${ebene + 1} »${e.name}« geschafft (+${pkt}), insgesamt ${neuBest.filter(p => p > 0).length} von ${EBENEN.length}.`);
       if (neuBest.every(p => p > 0)) setErg({ ok: true, punkte: summe, text: `Alle ${EBENEN.length} Ebenen geschafft – der Kern läuft wieder.` });
