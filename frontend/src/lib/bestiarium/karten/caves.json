@@ -1,0 +1,171 @@
+{
+ "breite": 56,
+ "hoehe": 38,
+ "raster": [
+  "VVVVVVVVV,VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+  "VVVVVVVVV,VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+  "VVVVVVVVV,VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+  "VVVVVVVVV,VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVuuuuuuuuuuuVuuVV",
+  "VVVVVVVVV,VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVuuuuuuuuuuuVuuVV",
+  "VVVVVVVVV,VVVVVVVVVVVVVVVVVVVVuVVVVVVVVVVVVuuVVVVuuVuuVV",
+  "VVVVVVVXXuuuuVVuuuuXuVVVVVVuuuuuuuVVVVVVuuuuuVuuVuuuuuVV",
+  "VVVVVVVuuuuuuVVuuuuuuVVVVuuuuuuuuuuuVVVVuuuuuVuuVuuuuu,,",
+  "VVVVVVuuuuuuuuuuuuuuuXuuuuuuuuuuuuuuVVVVuuVVVVuuVVVVuuVV",
+  "VVVVVVuuuuuuuuuuuuuuuuuOuuyuuuuuuuuuuVVVuuVuuVuuuuuuuuVV",
+  "VVVVVVVuuuuuuVVuuuuuuVVVVuuuuuuuuuuuVVVVuuVuuVuuuuuuuuVV",
+  "VVVVVVVuuuuuuVVuuuuuuVVVVuuuuuuuuuOuVVVVuuVuuVuuVVVVVVVV",
+  "VVVVVVVVVyuVVVVVVuuVVVVVVVVuuuuOuuVVVVVVuuVuuVuuuuuuuuVV",
+  "VVVVVVVVVuuVVVVVVuuVVVVVVVVVVVuuVVVVVVVVuuVuuVuuuuuuuuVV",
+  "VVVVVVVVVuuVVVVVVuuVVVVVVVVVVVuuVVVVVVVVuuVuuVVVVVVVuuVV",
+  "VVV.VVVVVuuVVVVVVuuVVVVVVVVVVVuuVVVVVVVVuuVuuuuuuuuVuuVV",
+  "VV...VVVVuuVVVVVVuuVVVVVVVVVVuuuVVVVVVVVuuVuuXuuuXuVuuVV",
+  "VT....VVVuuuuuuuuuuVVVVVVVuuuuuuuVVVVVVVuuVuuuuuuuVVuuVV",
+  "VT....VVVuuuuuuuuuuVVVVVVuuuuuuuuuVVVVVVuuVuuuuuuuuuuuVV",
+  ",......uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuVuuuuuuuuuuuVV",
+  "VT....uuuuuuuuuuuuuuuuuuuuuuuuu~uuuuuuuuuuVuuXuuuXuVVVVV",
+  "V.....VVVuuXuuuuuuuVVVVVuuuuuy~~~uuVVVVVuuuuuuuuVuuuuuVV",
+  "VV...VVVVuuuuuuuuuuVVVVVVuuuu~~~~~VVVVVVuuuuuuuuVuuuuuVV",
+  "VVV.VVVVVuuVVVVVVyuVVVVVVuuuuu~~~uVVVVVVuuVVVVuuVVVVuuVV",
+  "VVVVVVVVVuuVVVVVVuuVVVVVVuOuuuu~uuVVVVVVuuuuuVuuuuuuuuVV",
+  "VVVVVVVVVuuVVVVVVuuVVVVVVVuuuuuuuuVVVVVVuuuuuVuuuuuuuuVV",
+  "VVVVVVVVVuuVVVVVVuuVVVVVVVVVVuVVuuVVVVVVVVVuuVVVVVVVVVVV",
+  "VVVVVVVVVuuVVVVVVuuVVVVVVVVVVVVVuuVVVVVVuuVuuVuuuuuuuuVV",
+  "VVVVVVVuuuuuuVVuyuuuuVVVVVVVVVVVuuVVVVVVuuVuuVuuuuuuuuVV",
+  "VVVVVVVuuuuuuVVuuuuuuVVVVuVVVVuuuuuuuVVVuuVuuVVVVuuVuuVV",
+  "VVVVVVuuuuuuuuuuuuuyuuuuuuuuuuuyuuuyuuVVuuVuuuuuVuuVuuVV",
+  "VVVVVVuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuVuuVuuuuuVuuVuuVV",
+  "VVVVVVVuuuyyuVVuuuuuuVVVuuuVVOuuuuuuuuVVuuVVVVuuVVVVuuVV",
+  "VVVVVVVXuuuuuVVXuuuuXVVVVuVVVVuuuuuuuVVVuuuuuuuuuuuuuuVV",
+  "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVuVVVVVVuuuuuuuuuuuuuuVV",
+  "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+  "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+  "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"
+ ],
+ "gebiete": {
+  "mines": [
+   5,
+   1,
+   22,
+   36
+  ],
+  "deep_caves": [
+   23,
+   1,
+   38,
+   36
+  ],
+  "labyrinth": [
+   39,
+   1,
+   54,
+   36
+  ]
+ },
+ "objekte": [
+  {
+   "art": "kiste",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "art": "fass",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "art": "kiste",
+   "x": 19,
+   "y": 6
+  },
+  {
+   "art": "fass",
+   "x": 15,
+   "y": 33
+  },
+  {
+   "art": "kiste",
+   "x": 20,
+   "y": 33
+  },
+  {
+   "art": "kiste",
+   "x": 7,
+   "y": 33
+  },
+  {
+   "art": "fass",
+   "x": 11,
+   "y": 21
+  },
+  {
+   "art": "kiste",
+   "x": 21,
+   "y": 8
+  },
+  {
+   "art": "statue",
+   "x": 45,
+   "y": 16
+  },
+  {
+   "art": "statue2",
+   "x": 49,
+   "y": 16
+  },
+  {
+   "art": "statue",
+   "x": 45,
+   "y": 20
+  },
+  {
+   "art": "statue2",
+   "x": 49,
+   "y": 20
+  }
+ ],
+ "start": [
+  2,
+  19
+ ],
+ "bild": "/bestiarium/karten/caves.png",
+ "stein": [
+  9,
+  10
+ ],
+ "ausgaenge": [
+  {
+   "p": [
+    0,
+    19
+   ],
+   "ziel": "graveyard",
+   "an": [
+    52,
+    9
+   ]
+  },
+  {
+   "p": [
+    9,
+    0
+   ],
+   "ziel": "dark_forest",
+   "an": [
+    16,
+    30
+   ]
+  },
+  {
+   "p": [
+    55,
+    7
+   ],
+   "ziel": "village_india",
+   "an": [
+    1,
+    26
+   ]
+  }
+ ],
+ "tueren": []
+}

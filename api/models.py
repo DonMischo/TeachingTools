@@ -3421,3 +3421,99 @@ class WikiSeite(Base):
     geaendert_von: Mapped[str] = mapped_column(String(120), nullable=False, server_default="")
     erstellt_am: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     geaendert_am: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
+class BestiariumSperre(Base):
+    """Bestiarium, geteilte Welt: Wer ein Wesen getroffen hat, sperrt es für alle in der Sitzung für kurze Zeit.
+    So kann man ein Gebiet nicht hoch und runter abgrasen, und Mitspielende finden das Wesen erst nach der Sperre wieder.
+    Die Zeit liefert der Server (bis), nie der Browser."""
+    __tablename__ = "bestiarium_sperren"
+    __table_args__ = (UniqueConstraint("session_id", "wesen_id", name="uq_bestiarium_sperre"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[int] = mapped_column(ForeignKey("tool_sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    wesen_id: Mapped[str] = mapped_column(String(60), nullable=False)
+    bis: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    von: Mapped[str] = mapped_column(String(100), nullable=False, server_default="")
+
+
+class BestiariumMimik(Base):
+    """Bestiarium, geteilte Welt: Der Hort einer Mimik. Wer gegen sie verliert, füllt ihn mit den eigenen Talern;
+    wer sie besiegt, bekommt alles darin. Die Zuteilung geschieht in einer Zeile unter Sperre: Es gewinnt, wer zuerst meldet."""
+    __tablename__ = "bestiarium_mimiken"
+    __table_args__ = (UniqueConstraint("session_id", "truhe", name="uq_bestiarium_mimik"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[int] = mapped_column(ForeignKey("tool_sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    truhe: Mapped[str] = mapped_column(String(80), nullable=False)
+    schatz: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    besiegt_am: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    besiegt_von: Mapped[str | None] = mapped_column(String(100), nullable=True)
+
+
+class BestiariumTausch(Base):
+    """Bestiarium, geteilte Welt: Ein Tauschangebot für doppelte Karten. Wer ein Wesen mehrfach gewonnen hat, bietet eine Kopie an
+    (``gibt``) und wünscht sich eine bestimmte Karte (``will``) oder irgendeine. Nimmt jemand an, geht seine Karte
+    (``bekommt``) beim Anbietenden ein, sobald der sie abholt."""
+    __tablename__ = "bestiarium_tausch"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[int] = mapped_column(ForeignKey("tool_sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    von_key: Mapped[str] = mapped_column(String(60), nullable=False)
+    von_name: Mapped[str] = mapped_column(String(100), nullable=False)
+    gibt: Mapped[str] = mapped_column(String(60), nullable=False)
+    will: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    # offen | getauscht | zurueck
+    status: Mapped[str] = mapped_column(String(12), nullable=False, server_default="offen")
+    mit_key: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    mit_name: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    bekommt: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    abgeholt: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false())
+    erstellt: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class BestiariumDuellWunsch(Base):
+    """Bestiarium, geteilte Welt: Eintrag in der Duell-Liste. Wer hier steht, will gegen jemanden aus der Sitzung duellieren.
+    Der Server paart Einträge mit ähnlicher Stufe (je länger jemand wartet, desto weiter die Spanne) oder jemand fordert direkt."""
+    __tablename__ = "bestiarium_duell_wunsch"
+    __table_args__ = (UniqueConstraint("session_id", "key", name="uq_bestiarium_duell_wunsch"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[int] = mapped_column(ForeignKey("tool_sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    key: Mapped[str] = mapped_column(String(60), nullable=False)
+    name: Mapped[str] = mapped_column(String(100), nullable=False)
+    stufe: Mapped[int] = mapped_column(Integer, nullable=False)
+    seit: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class BestiariumDuellPartie(Base):
+    """Bestiarium, geteilte Welt: ein Duell zwischen zwei Spielenden. Ablauf: angefragt (beide haben bis ``frist`` Zeit beizutreten)
+    → aufstellung (jede Seite meldet ihr Deck mit ``groesse`` Karten) → laeuft (die Züge kommen in ``zuege``) → beendet.
+    Daneben: verfallen (jemand kam nicht), abgelehnt. Die Regeln rechnen beide Browser gleich aus ``saat`` und den Zügen;
+    der Server reicht nur weiter. Seite a ist im Duell Seite 0, b Seite 1."""
+    __tablename__ = "bestiarium_duell_partie"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[int] = mapped_column(ForeignKey("tool_sessions.id", ondelete="CASCADE"), nullable=False, index=True)
+    a_key: Mapped[str] = mapped_column(String(60), nullable=False)
+    a_name: Mapped[str] = mapped_column(String(100), nullable=False)
+    a_stufe: Mapped[int] = mapped_column(Integer, nullable=False)
+    b_key: Mapped[str] = mapped_column(String(60), nullable=False)
+    b_name: Mapped[str] = mapped_column(String(100), nullable=False)
+    b_stufe: Mapped[int] = mapped_column(Integer, nullable=False)
+    # angefragt | aufstellung | laeuft | beendet | verfallen | abgelehnt
+    status: Mapped[str] = mapped_column(String(12), nullable=False, server_default="angefragt")
+    frist: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    saat: Mapped[int] = mapped_column(Integer, nullable=False)
+    a_da: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false())
+    b_da: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql_expr.false())
+    a_groesse: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    b_groesse: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    a_deck: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    b_deck: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    zuege: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
+    a_gesehen: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    b_gesehen: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # sieg0 | sieg1 | remis (Seite 0 = a)
+    ergebnis: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    erstellt: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

@@ -1,0 +1,311 @@
+{
+ "breite": 56,
+ "hoehe": 44,
+ "raster": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTT",
+  "TT.TTT.TTTTTTTT.T..TT..TTTT.TT.TTT.~~TTTTTTTT..TTT.T.T.T",
+  "TTTT...TTT.T.T.TTT..T.TTT.TTT.T..T.~~T.........T.T....TT",
+  "T..T..T............................~~.ffffffffffffffff.T",
+  "TTT.T.TTTT.........................~~.ffffffffffffffffTT",
+  "TTT...TT...........................~~.ffffffffffffffffTT",
+  "TTT.T.T.T...HHHHH..................~~.ffffffffffffffffTT",
+  "TT..T.......HHHHH.....HH...........~~|||||||,|||||||||.T",
+  "TT..T..T.T..HHHHH...........HH.HH..~~.ffffffffffffffffTT",
+  "T.TT..T.....HHHHH...........HH.HH..~~,,,,,,,,,,,,,,,,,TT",
+  "TT....TTT..................,HH.HH..~~.ffffff,fffffffffTT",
+  "TTT.....T..................,.......~~.ffffff,fffffffffTT",
+  "TTT........................,.......~~|||||||,|||||||||TT",
+  "TTT.....T......,,,,,,,,,,,,,.......~~.ffffff,fff.....TTT",
+  "T.T.....T....,.............,.......~~.ffffff,fff......TT",
+  "TT...........,..........,..,.......~~.......,........T.T",
+  "TT..T,T..T...,..........,..,.......~~.......,.........TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.~~.......,..........T",
+  "TT...,.....................,........~~......,..........T",
+  "TT.........................,........~~......,..........T",
+  "TTT.HHH..HHH..HH..HHH..HHH.,........~~,,,,,,,,,,,,,,,..T",
+  "TT..HHH..HHH..HH..HHH..HHH.,........~~......,........TTT",
+  "TT..HHH..HHH..HH..HHH..HHH.,........~~......,.........TT",
+  "TT.........................,........~~......,.........TT",
+  "TTT..,......,......,......,,.....,..~~......,........TTT",
+  "TT.........................,........~~......,.........TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,bb,,,,,,,,,,,,,,,..T",
+  "TT.........................,........~~................TT",
+  "T....,......,......,......,,.....,..~~...............TTT",
+  "TT..HHH..HHH..HH..HHH..HHH.,........~~................TT",
+  "T.T.HHH..HHH..HH..HHH..HHH.,........~~.....~~~~~~....TTT",
+  "TT..HHH..HHH..HH..HHH..HHH.,.......~~......~~~~~~......T",
+  "TT.........................,.......~~......~~~~~~.....TT",
+  "TT...,......,......,......,,.....,.~~......~~~~~~....T.T",
+  "TT.........................,........~~.....~~~~~~....TTT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..bb.....bbbbbb.....TT",
+  "TT.........................,........~~.................T",
+  "TT..HHH..HH..HHH...........,........~~................TT",
+  "TT..HHH..HH..HHH...........,........~~................TT",
+  "T...HHH..HH..HHH...........,........~~................TT",
+  "TT...,......,......,......,,.....,..~~................TT",
+  "TT..TTT..T...T......T..T...T...T.T..~~....TT.....T.....T",
+  "TTTTT.TTTTTTTT.T..T.TTTTTTTTTTTTTTTT~~TT.T..TTT.TTTT.TTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTT"
+ ],
+ "gebiete": {
+  "wald": [
+   1,
+   1,
+   9,
+   16
+  ],
+  "schrein": [
+   10,
+   1,
+   34,
+   16
+  ],
+  "farm": [
+   37,
+   1,
+   54,
+   15
+  ],
+  "homes": [
+   1,
+   17,
+   34,
+   42
+  ],
+  "teich": [
+   36,
+   16,
+   54,
+   42
+  ]
+ },
+ "objekte": [
+  {
+   "art": "baobab",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "art": "bau",
+   "typ": "rundhaus",
+   "x": 12,
+   "y": 6,
+   "b": 5,
+   "t": 4,
+   "saat": 1674,
+   "wand": "ocker",
+   "dach": "reet",
+   "muster": "band"
+  },
+  {
+   "art": "bau",
+   "typ": "speicher",
+   "x": 28,
+   "y": 8,
+   "b": 2,
+   "t": 3,
+   "saat": 3804
+  },
+  {
+   "art": "bau",
+   "typ": "speicher",
+   "x": 31,
+   "y": 8,
+   "b": 2,
+   "t": 3,
+   "saat": 4197
+  },
+  {
+   "art": "totem",
+   "x": 24,
+   "y": 14
+  },
+  {
+   "art": "totem",
+   "x": 14,
+   "y": 13
+  },
+  {
+   "art": "bau",
+   "typ": "rundhaus",
+   "x": 4,
+   "y": 20,
+   "b": 3,
+   "t": 3,
+   "saat": 864,
+   "wand": "lehm",
+   "dach": "reet"
+  },
+  {
+   "art": "bau",
+   "typ": "rundhaus",
+   "x": 9,
+   "y": 20,
+   "b": 3,
+   "t": 3,
+   "saat": 1519,
+   "wand": "ocker",
+   "dach": "reet"
+  },
+  {
+   "art": "bau",
+   "typ": "speicher",
+   "x": 14,
+   "y": 20,
+   "b": 2,
+   "t": 3,
+   "saat": 2174
+  },
+  {
+   "art": "bau",
+   "typ": "rundhaus",
+   "x": 18,
+   "y": 20,
+   "b": 3,
+   "t": 3,
+   "saat": 2698,
+   "wand": "lehm",
+   "dach": "reet"
+  },
+  {
+   "art": "bau",
+   "typ": "rundhaus",
+   "x": 23,
+   "y": 20,
+   "b": 3,
+   "t": 3,
+   "saat": 3353,
+   "wand": "ocker",
+   "dach": "reet"
+  },
+  {
+   "art": "bau",
+   "typ": "rundhaus",
+   "x": 4,
+   "y": 29,
+   "b": 3,
+   "t": 3,
+   "saat": 1017,
+   "wand": "ocker",
+   "dach": "reet"
+  },
+  {
+   "art": "bau",
+   "typ": "rundhaus",
+   "x": 9,
+   "y": 29,
+   "b": 3,
+   "t": 3,
+   "saat": 1672,
+   "wand": "lehm",
+   "dach": "reet"
+  },
+  {
+   "art": "bau",
+   "typ": "speicher",
+   "x": 14,
+   "y": 29,
+   "b": 2,
+   "t": 3,
+   "saat": 2327
+  },
+  {
+   "art": "bau",
+   "typ": "rundhaus",
+   "x": 18,
+   "y": 29,
+   "b": 3,
+   "t": 3,
+   "saat": 2851,
+   "wand": "lehm",
+   "dach": "reet"
+  },
+  {
+   "art": "bau",
+   "typ": "rundhaus",
+   "x": 23,
+   "y": 29,
+   "b": 3,
+   "t": 3,
+   "saat": 3506,
+   "wand": "ocker",
+   "dach": "reet"
+  },
+  {
+   "art": "bau",
+   "typ": "rundhaus",
+   "x": 4,
+   "y": 37,
+   "b": 3,
+   "t": 3,
+   "saat": 1153,
+   "wand": "lehm",
+   "dach": "reet"
+  },
+  {
+   "art": "bau",
+   "typ": "speicher",
+   "x": 9,
+   "y": 37,
+   "b": 2,
+   "t": 3,
+   "saat": 1808
+  },
+  {
+   "art": "bau",
+   "typ": "rundhaus",
+   "x": 13,
+   "y": 37,
+   "b": 3,
+   "t": 3,
+   "saat": 2332,
+   "wand": "ocker",
+   "dach": "reet"
+  }
+ ],
+ "start": [
+  27,
+  18
+ ],
+ "bild": "/bestiarium/karten/village_africa.png",
+ "leute": {
+  "hueter": [
+   19,
+   12
+  ],
+  "aeltester": [
+   16,
+   11
+  ],
+  "haendler": [
+   40,
+   24
+  ],
+  "bauer": [
+   45,
+   9
+  ],
+  "waldler": [
+   10,
+   6
+  ]
+ },
+ "ausgaenge": [
+  {
+   "p": [
+    0,
+    17
+   ],
+   "ziel": "waters",
+   "an": [
+    50,
+    19
+   ]
+  }
+ ],
+ "stein": [
+  5,
+  14
+ ],
+ "tueren": []
+}

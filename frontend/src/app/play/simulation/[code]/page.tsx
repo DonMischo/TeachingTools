@@ -3,8 +3,8 @@
  * Beitritt zu einem zustandslosen Werkzeug (Abakus, Gleichungswaage).
  *
  * Der QR der Lehrkraft zeigt hierher. Wer angemeldet ist, kommt direkt hinein;
- * wer nicht angemeldet ist, braucht das Gast-Opt-in der Sitzung — dann gilt
- * das übliche 60-Minuten-Fenster. Die Werkzeuge selbst rechnen im Browser und
+ * wer nicht angemeldet ist, meldet sich hier mit seinem Zugang an oder braucht
+ * das Gast-Opt-in der Sitzung — dann gilt das übliche 60-Minuten-Fenster. Die Werkzeuge selbst rechnen im Browser und
  * rufen nichts ab; der Gast-Token ist der Nachweis, dass die Lehrkraft
  * Gäste hereingelassen hat.
  */
@@ -394,10 +394,9 @@ export default function SimulationJoinPage() {
   if (guest.expired) return <GuestExpired gameIcon={tool.icon} onRejoin={guest.rejoin} />;
 
   if (!guest.token) {
-    if (!session.allow_guests) {
-      return <Hinweis icon="🔒" title="Gäste sind hier nicht freigeschaltet"
-        text="Melde dich mit deinem Zugang an — oder bitte deine Lehrkraft, Gäste für diesen Code zu erlauben." />;
-    }
+    // Ohne Gast-Opt-in geht es nur mit eigenem Zugang: das Anmelden steht
+    // gleich hier, denn auf /play gibt es für Unangemeldete keine Seitenleiste.
+    // Nach dem Login ist `auth` gesetzt, und es geht oben direkt ins Werkzeug.
     return (
       <PlayerIdentityForm
         gameCode={code}
@@ -405,6 +404,7 @@ export default function SimulationJoinPage() {
         gameTitle={session.tool_slug === "karten" && session.ref_id == null ? "Karten erkunden" : tool.title}
         error={joinError}
         submitting={joining}
+        nurKonto={!session.allow_guests}
         onJoin={name => handleJoin(name)}
       />
     );

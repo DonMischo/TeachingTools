@@ -21,7 +21,7 @@ ZIEL = os.path.join(WURZEL, "frontend", "src", "lib", "bestiarium")
 
 # Wesen mit fertigem Pixel-Bogen aus der Ruhe-Safari (public/pixel/kreaturen/<sprite>.png)
 SPRITE = {
-    "coffee_spirit": "kaffeegeist", "elwetritsche": "elwedritsche", "kitsune-fox-form": "kitsune",
+    "coffee_spirit": "kaffeegeist", "elwetritsche": "elwedritsche", "kitsune-fox-form": "kitsune", "huli-jing": "kitsune", "gumiho": "kitsune",
     "cerberos": "kerberos", "centaur": "zentaur", "cyclope": "zyklop", "cockatrice": "kokatrix",
     "dark-elf": "dunkelelf", "dragon": "drache", "unicorn": "einhorn", "griffin": "greif",
     "angel": "engel", "dwarf": "zwerg", "ogre": "oger", "orc": "ork", "mummy": "mumie",
@@ -95,6 +95,37 @@ def main():
             if g:
                 t = {f: g[f] for f in ("hintergrund", "wiki", "quellen", "quiz", "spur", "gruss", "raetsel", "hilfe", "gespraech") if g.get(f) is not None}
                 texte.setdefault(e["map"]["region"], {})[wid] = t
+
+    # Ergänzungen von Hand (data/bestiarium/zusatz.json): neue Karten und geänderte Felder, Texte werden tief gemischt
+    def mische(ziel, quelle):
+        for key, wert in quelle.items():
+            if isinstance(wert, dict) and isinstance(ziel.get(key), dict):
+                mische(ziel[key], wert)
+            else:
+                ziel[key] = wert
+    zusatz = json.load(open(os.path.join(DATEN, "zusatz.json"), encoding="utf-8"))
+    nach_id = {k["id"]: k for k in karten}
+    for z in zusatz["karten"]:
+        if z["id"] in nach_id:
+            nach_id[z["id"]].update(z)
+        else:
+            karten.append(z)
+    for region, eintraege in zusatz["texte"].items():
+        for wid, t in eintraege.items():
+            mische(texte.setdefault(region, {}).setdefault(wid, {}), t)
+
+    # Rätsel, die zum Wesen passen (data/bestiarium/raetsel/<region>.json), ersetzen die allgemeinen
+    ersetzt = 0
+    for region, t in texte.items():
+        pfad = os.path.join(DATEN, "raetsel", f"{region}.json")
+        if not os.path.exists(pfad):
+            continue
+        for wid, r in json.load(open(pfad, encoding="utf-8")).items():
+            if wid in t and t[wid].get("raetsel"):
+                assert len(r["antworten"]["de"]) == 3 and len(r["antworten"]["en"]) == 3, wid
+                t[wid]["raetsel"] = {f: r[f] for f in ("frage", "antworten", "geloest", "falsch", "herkunft", "quelle") if r.get(f)}
+                ersetzt += 1
+    print(f"{ersetzt} passende Rätsel eingesetzt")
 
     os.makedirs(os.path.join(ZIEL, "texte"), exist_ok=True)
     with open(os.path.join(ZIEL, "wesen.json"), "w", encoding="utf-8") as f:

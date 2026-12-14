@@ -1,0 +1,269 @@
+{
+ "breite": 56,
+ "hoehe": 44,
+ "raster": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTT",
+  "TTT.TT...TTTTTTTT..TTTTTTTTT.TTT.T.~~TTTTTTTTTTTTTTT.TTT",
+  "TTT.T.TT.TTTT.TTTTT.TTTTT..TT.TTTT.~~...T.T.T.T.T...T.TT",
+  "T..T..TT...........................~~.ffffffffffffffff.T",
+  "TTT...T.TT...HHHH..................~~.ffffffffffffffffTT",
+  "T..T.........HHHH..................~~.ffffffffffffffffTT",
+  "TTT.T.TT.....HHHH..................~~.ffffffffffffffffTT",
+  "TT..T.TT.T...HHHH.......HHH........~~|||||||,|||||||||TT",
+  "T.TTT...TT..............HHH........~~.ffffffffffffffffTT",
+  "T.T.....................HHH........~~,,,,,,,,,,,,,,,,,TT",
+  "TT.....TT..................,.......~~.ffffff,fffffffffTT",
+  "TTT......T.................,.......~~.ffffff,fffffffffTT",
+  "TTT.....TT.................,.......~~|||||||,|||||||||TT",
+  "TTT.....T......,,,,,,,,,,,,,.......~~.ffffff,fff......TT",
+  "TTT.....T....,.............,.......~~.ffffff,fff.....TTT",
+  "TTT.....T....,..........,..,.......~~.......,.........TT",
+  "TTTTT,..TT...,..........,..,.......~~.......,........TTT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.~~.......,........TTT",
+  "TT...,.....................,........~~......,..........T",
+  "T..........................,........~~......,.........TT",
+  "T...HHHH..HHHH..HHHH..HHHH.,........~~,,,,,,,,,,,,,,,..T",
+  "T...HHHH..HHHH..HHHH..HHHH.,........~~......,.........TT",
+  "T.T.HHHH..HHHH..HHHH..HHHH.,........~~......,.........TT",
+  "TT.........................,........~~......,.........TT",
+  "TTT..,......,......,......,,.....,..~~......,.........TT",
+  "TT.........................,........~~......,.........TT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,bb,,,,,,,,,,,,,,,TTT",
+  "TT.........................,........~~...............TTT",
+  "TT...,......,......,......,,.....,..~~................TT",
+  "T...HHHH..HH..HHHH..HHHH...,........~~................TT",
+  "TT..HHHH..HH..HHHH..HHHH...,........~~.....~~~~~~.....TT",
+  "TTT.HHHH..HH..HHHH..HHHH...,.......~~......~~~~~~......T",
+  "TT.........................,.......~~......~~~~~~.....TT",
+  "TT...,......,......,......,,.....,.~~......~~~~~~.....TT",
+  "TT.........................,........~~.....~~~~~~.....TT",
+  "T.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..bb.....bbbbbb.....TT",
+  "T.T........................,........~~................TT",
+  "TT..HHHH..HHHH.............,........~~...............TTT",
+  "TT..HHHH..HHHH.............,........~~................TT",
+  "TT..HHHH..HHHH.............,........~~................TT",
+  "T....,......,......,......,,.....,..~~.................T",
+  "TT....TT....T..T...........,...T....~~.TT..T......T....T",
+  "TTTTT.TT...T.T..TTTT.TTTTTTT.TTTT.TT~~TTTTTTTTT.TT.TTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTT"
+ ],
+ "gebiete": {
+  "wald": [
+   1,
+   1,
+   9,
+   16
+  ],
+  "schrein": [
+   10,
+   1,
+   34,
+   16
+  ],
+  "farm": [
+   37,
+   1,
+   54,
+   15
+  ],
+  "homes": [
+   1,
+   17,
+   34,
+   42
+  ],
+  "teich": [
+   36,
+   16,
+   54,
+   42
+  ]
+ },
+ "objekte": [
+  {
+   "art": "bau",
+   "typ": "tempelturm",
+   "x": 13,
+   "y": 4,
+   "b": 4,
+   "t": 4,
+   "saat": 1771,
+   "wand": "ocker",
+   "spitze": "gold"
+  },
+  {
+   "art": "bau",
+   "typ": "tempelturm",
+   "x": 24,
+   "y": 7,
+   "b": 3,
+   "t": 3,
+   "saat": 3263,
+   "wand": "kalk",
+   "spitze": "gold"
+  },
+  {
+   "art": "stufenbrunnen",
+   "x": 20,
+   "y": 11
+  },
+  {
+   "art": "stufenbrunnen",
+   "x": 28,
+   "y": 12
+  },
+  {
+   "art": "bau",
+   "typ": "stelzenhaus",
+   "x": 4,
+   "y": 20,
+   "b": 4,
+   "t": 3,
+   "saat": 864,
+   "wand": "bambus",
+   "dach": "reet"
+  },
+  {
+   "art": "bau",
+   "typ": "stelzenhaus",
+   "x": 10,
+   "y": 20,
+   "b": 4,
+   "t": 3,
+   "saat": 1650,
+   "wand": "bambus",
+   "dach": "palme"
+  },
+  {
+   "art": "bau",
+   "typ": "stelzenhaus",
+   "x": 16,
+   "y": 20,
+   "b": 4,
+   "t": 3,
+   "saat": 2436,
+   "wand": "bambus",
+   "dach": "reet"
+  },
+  {
+   "art": "bau",
+   "typ": "stelzenhaus",
+   "x": 22,
+   "y": 20,
+   "b": 4,
+   "t": 3,
+   "saat": 3222,
+   "wand": "bambus",
+   "dach": "palme"
+  },
+  {
+   "art": "bau",
+   "typ": "stelzenhaus",
+   "x": 4,
+   "y": 29,
+   "b": 4,
+   "t": 3,
+   "saat": 1017,
+   "wand": "bambus",
+   "dach": "palme"
+  },
+  {
+   "art": "bau",
+   "typ": "speicher",
+   "x": 10,
+   "y": 29,
+   "b": 2,
+   "t": 3,
+   "saat": 1803
+  },
+  {
+   "art": "bau",
+   "typ": "stelzenhaus",
+   "x": 14,
+   "y": 29,
+   "b": 4,
+   "t": 3,
+   "saat": 2327,
+   "wand": "bambus",
+   "dach": "reet"
+  },
+  {
+   "art": "bau",
+   "typ": "stelzenhaus",
+   "x": 20,
+   "y": 29,
+   "b": 4,
+   "t": 3,
+   "saat": 3113,
+   "wand": "bambus",
+   "dach": "palme"
+  },
+  {
+   "art": "bau",
+   "typ": "stelzenhaus",
+   "x": 4,
+   "y": 37,
+   "b": 4,
+   "t": 3,
+   "saat": 1153,
+   "wand": "bambus",
+   "dach": "reet"
+  },
+  {
+   "art": "bau",
+   "typ": "stelzenhaus",
+   "x": 10,
+   "y": 37,
+   "b": 4,
+   "t": 3,
+   "saat": 1939,
+   "wand": "bambus",
+   "dach": "palme"
+  }
+ ],
+ "start": [
+  27,
+  18
+ ],
+ "bild": "/bestiarium/karten/village_southeast_asia.png",
+ "leute": {
+  "hueter": [
+   19,
+   12
+  ],
+  "aeltester": [
+   16,
+   11
+  ],
+  "haendler": [
+   40,
+   24
+  ],
+  "bauer": [
+   45,
+   9
+  ],
+  "waldler": [
+   11,
+   8
+  ]
+ },
+ "ausgaenge": [
+  {
+   "p": [
+    0,
+    17
+   ],
+   "ziel": "moor",
+   "an": [
+    50,
+    18
+   ]
+  }
+ ],
+ "stein": [
+  5,
+  14
+ ],
+ "tueren": []
+}

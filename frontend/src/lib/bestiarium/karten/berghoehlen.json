@@ -1,0 +1,263 @@
+{
+ "mountains-eishoehle": {
+  "breite": 34,
+  "hoehe": 24,
+  "raster": [
+   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVuuuyuuuVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVuuuXXuuuuuVVVVVVVVVVVV",
+   "VVVVVVVVVVVVuuuXXuuXXuuVVuuuuuVVVV",
+   "VVVVVuuuuuVVuuuuuuuXXuVVuuuXXuuVVV",
+   "VVVVuXXuuuyVVVuuuuuuuVVuuuuXXuuuVV",
+   "VVVuuXXuuuuuVVVVyuVVVVVuuuuuuuuuVV",
+   "VVVuuuuuuuuuVVuuuuuuuVVuuXXuuXXuVV",
+   "VVVuuuuuXXuuuuuuuuuuuuuVuXXuuXXVVV",
+   "VVVVuuuuXXuuuuuuuu~~~~uuuuuuuuVVVV",
+   "VVVVVuuuuuuuXXuuu~~~~~~~uVVVVVVVVV",
+   "VVVVVVVVVVuyXXuuu~~~~~~~uVVVVVVVVV",
+   "VVVVVVVVVVVuuuuuu~~~~~~~uVVVVVVVVV",
+   "VVVVVVVVVVuuuOuuuu~~~~~uuVVVVVVVVV",
+   "VVVVuuuuuuuuuuuuuuuuuuuuuuuuuuVVVV",
+   "VVVuuXXuuuuVVuuuuuuuuVVVuuuuuuuVVV",
+   "VVVuuXXuuuVVVVuuVVVVVVVVuuuXXuuVVV",
+   "VVVuuuuuuuVVVVuuuVVVVVVVuuuXXuuVVV",
+   "VVVVVuuuuVVVVVVuuuVVVVVVVVuuuuVVVV",
+   "VVVVVVVVVVVVVVVVuuVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVuuVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVuuVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"
+  ],
+  "gebiete": {},
+  "objekte": [
+   {
+    "art": "kristall",
+    "x": 5,
+    "y": 6
+   },
+   {
+    "art": "kristall",
+    "x": 8,
+    "y": 9
+   },
+   {
+    "art": "kristall",
+    "x": 15,
+    "y": 3
+   },
+   {
+    "art": "tropfstein",
+    "x": 27,
+    "y": 5
+   },
+   {
+    "art": "tropfstein",
+    "x": 29,
+    "y": 8
+   },
+   {
+    "art": "tropfstein",
+    "x": 25,
+    "y": 8
+   },
+   {
+    "art": "tropfstein",
+    "x": 12,
+    "y": 11
+   },
+   {
+    "art": "kristall",
+    "x": 27,
+    "y": 17
+   },
+   {
+    "art": "tropfstein",
+    "x": 5,
+    "y": 16
+   },
+   {
+    "art": "kristall",
+    "x": 19,
+    "y": 4
+   }
+  ],
+  "start": [
+   17,
+   20
+  ],
+  "bild": "/bestiarium/karten/innen/mountains-eishoehle.png",
+  "region": "mountains",
+  "gebiet": "peaks",
+  "name": {
+   "de": "Eishöhle",
+   "en": "Ice cave"
+  },
+  "stimmung": "caves",
+  "tueren": [
+   {
+    "p": [
+     17,
+     22
+    ],
+    "ziel": "mountains",
+    "name": {
+     "de": "Hinaus ins Gebirge",
+     "en": "Out to the mountains"
+    }
+   }
+  ]
+ },
+ "mountains-stollen": {
+  "breite": 34,
+  "hoehe": 24,
+  "raster": [
+   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+   "VVVVXXuuuXVVVVVVVVVVVVVVVXuuuuXVVV",
+   "VVVVuuuuuuVVVVVVVVVVVVVVVuuuuuuVVV",
+   "VVVVuuuuuuuuuuuuuuuuuuuuuuuuuuuVVV",
+   "VVVVuuOuuuuuuuuyuuuuuuuuuuuuuuuVVV",
+   "VVVVuuuuuuVVVVVVuuVVVVuuVuuuuuXVVV",
+   "VVVVuuuuuuVVVVVVuuVVXuuuXuuuuuuVVV",
+   "VVVVVVuuVVVVVVVVuuVVuXXuuVVuuVVVVV",
+   "VVVVVVuuVVVVVVXuuuuuuXXuXVVuuVVVVV",
+   "VVVVVVuuVVVVVVuuuOuuVVVVVVVuuVuuuV",
+   "VVVVVVuuuuuuuuuuuuuuuuuuuuuuuuu~~V",
+   "VVVVVVuuuuuuuuuuuuuuuuuuuuuuuuu~~V",
+   "VVVVVVuuVVVuuVuuuuuuVVVVVVVuuVuuuV",
+   "VVVVVVuuVVXuuuuuuuuXVVVVVVVuuVVVVV",
+   "VVVVVVuuVVuuXuVVuuVVVVVVVVVuuVVVVV",
+   "VVVVVVuuVVuuuXuuuuuuVVVVVuuuuuuVVV",
+   "VVVVVVuuVVVVVVuuuuuuVVVVVuuuuuuVVV",
+   "VVVVVVuuuuuuuuuuuuuuuuuuuuuuuuuVVV",
+   "VVVVVVuuuuuuuuuuuuuuuuuuuuuuuuuVVV",
+   "VVVVVVuuVVVVVVuuuuuuVVVVVuuuuuuVVV",
+   "VVVVVVuuVVVVVVXuuuuXVVVVVXuuuuXVVV",
+   "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"
+  ],
+  "gebiete": {},
+  "objekte": [
+   {
+    "art": "kiste",
+    "x": 4,
+    "y": 3
+   },
+   {
+    "art": "fass",
+    "x": 5,
+    "y": 3
+   },
+   {
+    "art": "kiste",
+    "x": 9,
+    "y": 3
+   },
+   {
+    "art": "kiste",
+    "x": 25,
+    "y": 3
+   },
+   {
+    "art": "fass",
+    "x": 30,
+    "y": 3
+   },
+   {
+    "art": "kiste",
+    "x": 30,
+    "y": 7
+   },
+   {
+    "art": "fass",
+    "x": 14,
+    "y": 10
+   },
+   {
+    "art": "kiste",
+    "x": 19,
+    "y": 15
+   },
+   {
+    "art": "kiste",
+    "x": 20,
+    "y": 8
+   },
+   {
+    "art": "fass",
+    "x": 24,
+    "y": 8
+   },
+   {
+    "art": "kiste",
+    "x": 24,
+    "y": 10
+   },
+   {
+    "art": "fass",
+    "x": 25,
+    "y": 22
+   },
+   {
+    "art": "kiste",
+    "x": 30,
+    "y": 22
+   },
+   {
+    "art": "kiste",
+    "x": 14,
+    "y": 22
+   },
+   {
+    "art": "fass",
+    "x": 19,
+    "y": 22
+   },
+   {
+    "art": "lagerfeuer",
+    "x": 12,
+    "y": 16
+   },
+   {
+    "art": "kiste",
+    "x": 10,
+    "y": 15
+   },
+   {
+    "art": "fass",
+    "x": 13,
+    "y": 17
+   },
+   {
+    "art": "kristall",
+    "x": 21,
+    "y": 9
+   }
+  ],
+  "start": [
+   6,
+   20
+  ],
+  "bild": "/bestiarium/karten/innen/mountains-stollen.png",
+  "region": "mountains",
+  "gebiet": "slopes",
+  "name": {
+   "de": "Alter Stollen",
+   "en": "Old mine"
+  },
+  "stimmung": "caves",
+  "tueren": [
+   {
+    "p": [
+     6,
+     22
+    ],
+    "ziel": "mountains",
+    "name": {
+     "de": "Hinaus ins Gebirge",
+     "en": "Out to the mountains"
+    }
+   }
+  ]
+ }
+}

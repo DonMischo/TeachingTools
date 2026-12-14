@@ -1,0 +1,30 @@
+# Uralte Eiche (nur der Stamm; die Krone baut baue.py): dicker Stamm mit Wurzelanlaeufen, vorn (-y) eine Hoehlung
+# mit Wulst, Knorren, Baumpilze, vier Starkaeste in die Krone.
+def lappen(r,k,w0)=[(r*(1+k*cos(6*a*pi/18+w0))*cos(a*pi/18), r*(1+k*cos(6*a*pi/18+w0))*sin(a*pi/18)) for a in range(36)]
+def kreis(r)=[(r*cos(a*pi/4),r*sin(a*pi/4)) for a in range(8)]
+def wurzel(w,l)=sweep(kreis(0.2), bezier([(0.42*cos(w),0.42*sin(w),0.95),(0.66*cos(w),0.66*sin(w),0.5),(0.86*cos(w+0.12),0.86*sin(w+0.12),0.16),(l*cos(w+0.25),l*sin(w+0.25),-0.02)],segs=8), scale_end=0.4)
+def ast(w,n)=sweep(kreis(0.27), bezier([(0.2*cos(w),0.2*sin(w),2.2),(0.55*cos(w),0.55*sin(w),2.8),(0.95*cos(w+n),0.95*sin(w+n),3.25),(1.25*cos(w+n),1.25*sin(w+n),3.7)],segs=8), scale_end=0.55)
+_schaft = loft([(-0.1,lappen(0.82,0.16,1.57)),(0.25,lappen(0.74,0.13,1.57)),(0.7,lappen(0.66,0.08,1.8)),(1.5,lappen(0.6,0.05,2.2)),(2.3,lappen(0.6,0.06,2.6)),(2.8,lappen(0.68,0.1,3.0)),(3.2,lappen(0.5,0.05,3.2))])
+_w = wurzel(-2.2,1.08) | add(wurzel(-0.95,1.08)) | add(wurzel(0.1,1.02)) | add(wurzel(1.05,1.1)) | add(wurzel(2.0,1.0)) | add(wurzel(3.1,1.08)) | add(wurzel(4.9,0.98))
+_a = ast(0.4,0.3) | add(ast(1.9,-0.25)) | add(ast(3.3,0.3)) | add(ast(4.9,-0.2))
+_k = sphere(0.27,segs=10) | move(0.52,0.3,1.5)
+_k2 = sphere(0.24,segs=10) | move(-0.5,0.32,1.15)
+_k3 = sphere(0.22,segs=10) | scale(1,1,1.2) | move(-0.42,-0.4,1.95)
+_k4 = sphere(0.2,segs=10) | move(0.5,-0.36,1.75)
+_wulst = torus(0.42,0.13,segs=14) | scale(1,1,1.5) | rot(90,0,0) | move(0,-0.62,0.62)
+_roh = _schaft | add(_w) | add(_a) | add(_k) | add(_k2) | add(_k3) | add(_k4) | add(_wulst)
+_loch = sphere(0.5,segs=16) | scale(0.66,1.0,1.25) | move(0,-0.7,0.55)
+_fein = _roh | remesh(0.055) | cut(_loch) | decimate(faces=1700)
+stamm_rinde = _fein | mat("rinde_holz",color=(0.47,0.33,0.23))
+# Baumpilze an der Seite
+def pilz(r)=revolve([(0,0),(r,0.0),(r*1.02,0.03),(r*0.7,0.09),(0,0.12)],segs=10)
+stamm_pilz1 = pilz(0.24) | move(0.6,-0.28,1.05) | mat("pilz",color=(0.93,0.74,0.42))
+stamm_pilz2 = pilz(0.18) | move(0.66,-0.12,1.32) | mat("pilz",color=(0.96,0.82,0.55))
+stamm_pilz3 = pilz(0.2) | move(-0.62,-0.2,0.85) | mat("pilz",color=(0.93,0.74,0.42))
+stamm_boden = cyl(0.36,0.02,segs=12) | scale(1,0.8,1) | move(0,-0.5,0.012) | mat("dunkel",color=(0.1,0.08,0.09))
+# Krone: Wolke aus deutlich abgesetzten Laubballen
+def ball(r,x,y,z)=sphere(r,segs=12) | scale(1,1,0.86) | move(x,y,z)
+_kr = sphere(1.7,segs=14) | scale(1.05,1.05,0.72) | move(0,0,4.25)
+_kr1 = _kr | add(ball(0.95,1.4,0.1,3.95)) | add(ball(0.85,0.85,1.15,4.3)) | add(ball(0.92,-0.4,1.45,3.9)) | add(ball(0.88,-1.35,0.6,4.25)) | add(ball(0.95,-1.3,-0.7,3.85))
+_kr2 = _kr1 | add(ball(0.9,-0.25,-1.5,4.2)) | add(ball(0.92,0.95,-1.15,3.8)) | add(ball(0.85,0.55,0.25,5.1)) | add(ball(0.8,-0.6,0.35,5.0)) | add(ball(0.75,0.0,-0.65,5.05)) | add(ball(0.6,1.75,-0.75,4.3)) | add(ball(0.6,-1.85,-0.05,4.5)) | add(ball(0.55,0.3,1.95,4.4))
+krone_laub = _kr2 | remesh(0.13) | decimate(faces=1500) | mat("laub",color=(1,1,1))

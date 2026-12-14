@@ -2,9 +2,9 @@
  "breite": 56,
  "hoehe": 40,
  "raster": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~DDDDTDTTTTTTT::TTTTTT:TT",
-  "TTTT..TTT.T..T.T.T.TTT.....T.TT~~DDTT:::TTTT::TTTTT:T::T",
+  "TTTT,TTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTT,TTTTTTTTTT",
+  "TTTT,TTTTTTTTTTTTTTTTTTTTTTTTT~~DDDDTDTTTTTTT::TTTTTT:TT",
+  "TTTT..TTT.T..T.T.T.TTT.....T.TT~~DDTT:::TTTT::TTTTT:T::,",
   "TTTTT...T...*..T..............:~~DDDTD:::::::TTT::::::TT",
   "TT*.....HHHHH..........RR...T.:~~DDDDDT:::::::TT:T:::TTT",
   "TTT..T..HHHHH....T.....RR...T.:T~~DDDDTD:TD::T::::::::TT",
@@ -17,12 +17,12 @@
   "TT...RR....,......*RR....T..TTT~~:RR:::::::::::::::DTDDT",
   "TTT..RRT..T,...*RR...T..T.T.RRT~~::::::::O:::::O::::DDDT",
   "TTT.TT....T,.T..RR........T.RRT~~RR::::::::::::::::DD:DT",
-  "TTT...RR...,......TT.RRT.TT...~~TRR:TT::::::O:::::::T::T",
-  "TT....RRT.T,.....T*.TRR...T*..~~::::::::::::::::::::::TT",
-  "TT.........,.....*T..T.*.....~~TT:T:::::::::,:::::::RRTT",
-  "T..........,.T*..*.*.........~~T:T::TT:::TDD,DDDDT:TRRTT",
-  "TT...*.....,..T..............~~::T:::::TT:D:,:DD:T:T::TT",
-  "T,,,,,,,,,,,,,,,,,,,,,,,,,,,bb,,,,,,,,,,,,,,,,,,,,,,,:TT",
+  "T.....RR...,......TT.RRT.TT...~~TRR:TT::::::O:::::::T::T",
+  "T.....RRT.T,.....T*.TRR...T*..~~::::::::::::::::::::::TT",
+  "T..........,.....*T..T.*.....~~TT:T:::::::::,:::::::RRTT",
+  "T..........,..*..*.*.........~~T:T::TT:::TDD,DDDDT:TRRTT",
+  "T....*.....,.................~~::T:::::TT:D:,:DD:T:T::TT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,bb,,,,,,,,,,,,,,,,,,,,,,,:TT",
   "TTT..........*.,.........,..~~:::::::TTT::D:,DDDDT:T::TT",
   "TT.....*.*T..*.,.T.......,..~~T:::::TRR:::D:,DDTT::TTTTT",
   "TT....T.T......,..T...*..,..~~::T:TTTRR:::::,:TT:T::TTTT",
@@ -32,7 +32,7 @@
   "TTT..RR..........SSSSS...,..~~TTRR:::LLL::::::::::T:::TT",
   "TTT..RR.UU.*.....SSSSS.T.,..*~~TRR:::T:T::::::::::::T:TT",
   "TT...T..UU.......SSSSS..T,.T*~~:::TT:::::::::::::::::TTT",
-  "T...T..........*.SSSSS..T,...~~::::T:T::::::::::::::DTTT",
+  ",...T..........*.SSSSS..T,...~~::::T:T::::::::::::::DTTT",
   "TT.....................T.,.T..~~:::T:::::::::::::::DDTTT",
   "T..T..T....UU....*..*.T.T,..T.~~:TT::::::::::::::::DDTTT",
   "TT.........UU.......UU...,,,,,,bb,,,,,,,,:::::::::DDTTTT",
@@ -41,7 +41,7 @@
   "TTT.*..RR.......RR..T.LLLTRR.TTT~~::T:TT:::TDDTDDDTRRTTT",
   "TTTTTT.TTT.T.TTTTTT.T..T.....TTT~~::TTT::::DDTDDDDTTTTTT",
   "TTTTTTTTTTTTTTTTTTTT..TTTTT.TTTT~~TTTTTTT:TTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTTTTTTTTT,TTTTTTTTTTT~~TTTTTTT,TTTTTTTTTTTTTT"
  ],
  "gebiete": {
   "woods": [
@@ -233,5 +233,112 @@
   2,
   20
  ],
- "bild": "/bestiarium/karten/forest.png"
+ "bild": "/bestiarium/karten/forest.png",
+ "stein": [
+  14,
+  18
+ ],
+ "ausgaenge": [
+  {
+   "p": [
+    45,
+    0
+   ],
+   "ziel": "village",
+   "an": [
+    13,
+    38
+   ]
+  },
+  {
+   "p": [
+    4,
+    0
+   ],
+   "ziel": "village_japan",
+   "an": [
+    6,
+    42
+   ]
+  },
+  {
+   "p": [
+    0,
+    20
+   ],
+   "ziel": "village_americas",
+   "an": [
+    54,
+    20
+   ]
+  },
+  {
+   "p": [
+    0,
+    30
+   ],
+   "ziel": "mythic_forest",
+   "an": [
+    42,
+    11
+   ]
+  },
+  {
+   "p": [
+    55,
+    2
+   ],
+   "ziel": "dark_forest",
+   "an": [
+    1,
+    19
+   ]
+  },
+  {
+   "p": [
+    20,
+    39
+   ],
+   "ziel": "moor",
+   "an": [
+    1,
+    18
+   ]
+  },
+  {
+   "p": [
+    41,
+    39
+   ],
+   "ziel": "mountains",
+   "an": [
+    1,
+    18
+   ]
+  }
+ ],
+ "tueren": [
+  {
+   "p": [
+    10,
+    8
+   ],
+   "ziel": "forest-haus0",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "p": [
+    19,
+    31
+   ],
+   "ziel": "forest-hof0",
+   "name": {
+    "de": "Scheune",
+    "en": "Barn"
+   }
+  }
+ ]
 }

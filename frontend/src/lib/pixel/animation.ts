@@ -6,10 +6,12 @@
 import { karteBilder } from "./karte";
 import type { Projekt } from "./dokument";
 import { ansichtenDrehen, drehen3d, scale2x, type Koerper, type Teil } from "./verformen";
+import { EFFEKTE, effektBild, effektEinfuegen, effektPhasen, effektRahmen, istEffekt, STANDARD_FARBEN, type Effekt, type EffektWahl } from "./effekte";
 
 export type Bewegung = "verschieben" | "huepfen" | "wackeln" | "drehen" | "pulsieren" | "atmen" | "blinken" | "ausblenden" | "einblenden" | "farbzyklus"
   | "portal" | "kreiseln" | "wiegen"
-  | "hieb" | "stich" | "piek" | "ueberkopf" | "wirbeln";
+  | "hieb" | "stich" | "piek" | "ueberkopf" | "wirbeln"
+  | Effekt;
 
 /** Waffen-Bewegungen: wirken auf die ganze Ebene — die Waffe gehört deshalb auf eine eigene Ebene */
 export const WAFFEN: Bewegung[] = ["hieb", "stich", "piek", "ueberkopf", "wirbeln"];
@@ -18,7 +20,13 @@ export const WAFFEN_START: Partial<Record<Bewegung, Partial<BewegungsOptionen>>>
   hieb: { winkel: 140 }, ueberkopf: { winkel: 150 }, wirbeln: { winkel: 360 }, stich: { weite: 6 }, piek: { weite: 3 },
 };
 
-export const BEWEGUNGEN: { id: Bewegung; icon: string; label: string; text: string }[] = [
+/** Gruppen der Auswahl: Bewegungen, Waffen und die Effekte aus effekte.ts */
+export const BEWEGUNGS_GRUPPEN: { id: string; label: string }[] = [
+  { id: "bewegung", label: "Bewegung" }, { id: "waffen", label: "Waffen" },
+  { id: "teleport", label: "Teleport" }, { id: "heilen", label: "Heilen" }, { id: "zauberkreis", label: "Zauberkreis" },
+];
+
+export const BEWEGUNGEN: { id: Bewegung; icon: string; label: string; text: string; gruppe?: string }[] = [
   { id: "verschieben", icon: "➡️", label: "Verschieben", text: "Gleitet um dx/dy; mit »Umlauf« kommt es auf der anderen Seite wieder herein (Wasser, Wolken, Förderband)." },
   { id: "huepfen", icon: "🦘", label: "Hüpfen", text: "Springt hoch und landet wieder, unten kurz gestaucht." },
   { id: "wackeln", icon: "〰️", label: "Wackeln", text: "Zittert hin und her (Treffer, Kälte, Ärger)." },
@@ -32,14 +40,16 @@ export const BEWEGUNGEN: { id: Bewegung; icon: string; label: string; text: stri
   { id: "portal", icon: "🌀", label: "Portal", text: "Wellen laufen quer durch Zeilen und Spalten, der Raum wabert (Portal, Hitze, Unterwasser, Zauber)." },
   { id: "kreiseln", icon: "🪙", label: "3D-Drehen", text: "Dreht sich in 3D mit Perspektive um die senkrechte Achse (Münze, Schild, Portal-Tor); über 90° sieht man die Rückseite." },
   { id: "wiegen", icon: "🌾", label: "Wiegen", text: "Biegt sich hin und her, unten bleibt fest (Gras, Baum, Fahne, Flamme)." },
-  { id: "hieb", icon: "🗡️", label: "Hieb", text: "Waffe: ausholen, schnell durchziehen, zurück — um den Griff gedreht (Schwert, Dolch, Keule)." },
-  { id: "stich", icon: "🔱", label: "Stich", text: "Waffe: zurückziehen und weit nach vorn stoßen, entlang der Klinge (Speer, Degen, Lanze)." },
-  { id: "piek", icon: "👉", label: "Piek", text: "Waffe: zwei kurze, schnelle Stöße nach vorn (Dolch, Stock, Finger)." },
-  { id: "ueberkopf", icon: "🪓", label: "Überkopf", text: "Waffe: weit hinter den Kopf ausholen und mit Wucht nach vorn unten schlagen (Axt, Hammer, Stab)." },
-  { id: "wirbeln", icon: "🌀", label: "Wirbeln", text: "Waffe: dreht sich um ihre Mitte (Stab, geworfene Axt, Bumerang)." },
+  { id: "hieb", icon: "🗡️", label: "Hieb", text: "Waffe: ausholen, schnell durchziehen, zurück — um den Griff gedreht (Schwert, Dolch, Keule).", gruppe: "waffen" },
+  { id: "stich", icon: "🔱", label: "Stich", text: "Waffe: zurückziehen und weit nach vorn stoßen, entlang der Klinge (Speer, Degen, Lanze).", gruppe: "waffen" },
+  { id: "piek", icon: "👉", label: "Piek", text: "Waffe: zwei kurze, schnelle Stöße nach vorn (Dolch, Stock, Finger).", gruppe: "waffen" },
+  { id: "ueberkopf", icon: "🪓", label: "Überkopf", text: "Waffe: weit hinter den Kopf ausholen und mit Wucht nach vorn unten schlagen (Axt, Hammer, Stab).", gruppe: "waffen" },
+  { id: "wirbeln", icon: "🌀", label: "Wirbeln", text: "Waffe: dreht sich um ihre Mitte (Stab, geworfene Axt, Bumerang).", gruppe: "waffen" },
+  ...EFFEKTE.map(e => ({ id: e.id, icon: e.icon, label: e.label, text: e.text, gruppe: e.gruppe })),
 ];
 
-export interface BewegungsOptionen {
+/** Effekte (Teleport, Heilen, Zauberkreis) nutzen dazu farbe, phasen, zahl und links aus EffektWahl */
+export interface BewegungsOptionen extends EffektWahl {
   art: Bewegung;
   bilder: number;
   dx: number;
@@ -59,6 +69,8 @@ export interface BewegungsOptionen {
   koerper: Koerper;
   /** »kreiseln« mit Körper »ansichten«: Index des Bilds mit der Seitenansicht */
   seitenBild: number;
+  /** »kreiseln« mit Körper »ansichten«: das Seitenbild schaut nach links (sonst nach rechts) */
+  seiteLinks?: boolean;
   /** Waffen: der Griff ist sonst das untere (bei waagrechter Waffe das linke) Ende */
   griffTauschen: boolean;
   /** Waffen: Wischspur (gerasterte Zwischenlagen) bei schnellen Bewegungen */
@@ -126,13 +138,13 @@ function abgetastet(z: Uint8Array, w: number, h: number, quelle: (x: number, y: 
 }
 
 /** 3D-Drehung um die senkrechte Achse durch die Mitte des Inhalts, auf die Zellgröße zugeschnitten */
-function kreiselt(z: Uint8Array, w: number, h: number, grad: number, koerper: Koerper, seite?: Uint8Array) {
+function kreiselt(z: Uint8Array, w: number, h: number, grad: number, koerper: Koerper, seite?: Uint8Array, seiteLinks = false) {
   let x0 = w, x1 = -1;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (z[y * w + x]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); }
   if (x1 < 0) return z.slice();
   const bw = x1 - x0 + 1, teil = new Uint8Array(bw * h);
   for (let y = 0; y < h; y++) teil.set(z.subarray(y * w + x0, y * w + x1 + 1), y * bw);
-  const d = koerper === "ansichten" && seite ? ansichtenDrehen({ teil, w: bw, h }, { teil: seite, w, h }, grad) : drehen3d({ teil, w: bw, h }, grad, 0, 0, koerper), n = new Uint8Array(z.length);
+  const d = koerper === "ansichten" && seite ? ansichtenDrehen({ teil, w: bw, h }, { teil: seite, w, h }, grad, 0, 0, { seiteLinks }) : drehen3d({ teil, w: bw, h }, grad, 0, 0, koerper), n = new Uint8Array(z.length);
   const ox = Math.round(x0 + bw / 2 - d.w / 2), oy = Math.round(h / 2 - d.h / 2);
   for (let y = 0; y < d.h; y++) for (let x = 0; x < d.w; x++) {
     const v = d.teil[y * d.w + x], X = ox + x, Y = oy + y;
@@ -256,7 +268,7 @@ export function bewegungsBild(z: Uint8Array, w: number, h: number, o: BewegungsO
         Math.floor(y + 0.5 - A * Math.sin(f * (x + 0.5) / w - ph)),
       ]);
     }
-    case "kreiseln": return kreiselt(z, w, h, o.winkel * t, o.koerper, seite);
+    case "kreiseln": return kreiselt(z, w, h, o.winkel * t, o.koerper, seite, o.seiteLinks);
     case "hieb": case "stich": case "piek": case "ueberkopf": case "wirbeln": return waffenBild(z, w, h, o, k, n);
     case "wiegen": {
       // oben schwingt am weitesten, die unterste Zeile des Inhalts steht fest
@@ -271,15 +283,22 @@ export function bewegungsBild(z: Uint8Array, w: number, h: number, o: BewegungsO
       const schritt = Math.round(t * m);
       return z.map(v => v >= a && v <= b ? a + (((v - a + schritt) % m) + m) % m : v);
     }
+    default: {
+      // Effekte ohne Projekt (Farben = Palettenplätze 1…6); im Editor laufen sie über bewegungEinfuegen
+      const ph = effektPhasen(o.art, o.phasen)[0];
+      return effektBild(o.art, ph.id, z, effektRahmen([z], w, h, STANDARD_FARBEN, o), k, n, true);
+    }
   }
 }
 
 /**
  * Die Bewegung ins Projekt schreiben: Bild `bild` wird Bild 1 der Bewegung, dahinter kommen n − 1 neue
  * Bilder. Gewählte Ebenen bewegen sich, die übrigen werden kopiert. Ein Tag mit dem Namen der Bewegung
- * markiert die Bilder.
+ * markiert die Bilder. Effekte (Teleport, Heilen, Zauberkreis) haben eigene Abschnitte und Tags und malen
+ * nur auf `malEbene` (die aktive Ebene).
  */
-export function bewegungEinfuegen(p: Projekt, bild: number, ebenen: string[], o: BewegungsOptionen, dauer: number, tag: string) {
+export function bewegungEinfuegen(p: Projekt, bild: number, ebenen: string[], o: BewegungsOptionen, dauer: number, tag: string, malEbene?: string) {
+  if (istEffekt(o.art)) return effektEinfuegen(p, bild, ebenen, o.art, o, dauer, malEbene);
   const n = Math.max(2, Math.min(o.bilder, 64 - p.bilder.length + 1));
   const quelle = Object.fromEntries(p.ebenen.map(e => [e.id, p.zellen[e.id][bild].slice()]));
   // Seitenansicht vor dem Einfügen der neuen Bilder merken (danach verschieben sich die Nummern)

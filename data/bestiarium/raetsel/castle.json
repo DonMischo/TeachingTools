@@ -1,0 +1,212 @@
+{
+  "wei-e-frau": {
+    "frage": {
+      "de": "Es kam ein Vogel federlos, saß auf dem Baume blattlos. Da kam die Jungfer mundlos und fraß den Vogel federlos. Wer sind die beiden?",
+      "en": "A featherless bird came and sat on a leafless tree. Then a maiden without a mouth came and ate the featherless bird. Who are the two of them?"
+    },
+    "antworten": {
+      "de": ["Schnee und Sonne", "Eule und Nacht", "Blatt und Wind"],
+      "en": ["Snow and sun", "Owl and night", "Leaf and wind"]
+    },
+    "geloest": {
+      "de": "Schnee und Sonne. So leise wie der Schnee vergeht auch die Zeit in diesen Sälen.",
+      "en": "Snow and sun. Time melts away in these halls just as quietly as the snow."
+    },
+    "falsch": {
+      "de": "Nein. Die Nacht ist lang, wandle noch ein wenig mit mir und denk nach.",
+      "en": "No. The night is long; walk with me a little longer and think."
+    },
+    "herkunft": {
+      "de": "Altes deutsches Rätsel, überliefert im Straßburger Rätselbuch (um 1500)",
+      "en": "Old German riddle, recorded in the Strassburg Riddle Book (c. 1500)"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Riddle"
+  },
+  "enfield": {
+    "frage": {
+      "de": "Eine kleine braune Kuh mit zwei Hörnern aus Leder. Sie springt über jeden Graben und knabbert das Korn ab. Was ist das?",
+      "en": "A little brown cow with a pair of leather horns, a leaper of ditches and a cropper of corn. What is it?"
+    },
+    "antworten": {
+      "de": ["Ein Hase", "Ein Fuchs", "Eine Ziege"],
+      "en": ["A hare", "A fox", "A goat"]
+    },
+    "geloest": {
+      "de": "Richtig, ein Hase! Du erkennst ein Tier auch dann, wenn es aus lauter Teilen besteht.",
+      "en": "Right, a hare! You can recognise an animal even when it is made of bits and pieces."
+    },
+    "falsch": {
+      "de": "Nein. Sieh genauer hin, so wie du mich angesehen hast.",
+      "en": "No. Look more closely, the way you looked at me."
+    },
+    "herkunft": {
+      "de": "Volksrätsel aus Irland, aufgezeichnet in der irischen Schulsammlung (Schools' Collection)",
+      "en": "Folk riddle from Ireland, recorded in the Irish Schools' Collection"
+    },
+    "quelle": "https://www.duchas.ie/en/cbes/4758472/4746953/4780230"
+  },
+  "leprechaun": {
+    "frage": {
+      "de": "Ein Schusterrätsel: Was läuft den ganzen Tag mit dem Kopf nach unten?",
+      "en": "A shoemaker's riddle: what walks all day long with its head down?"
+    },
+    "antworten": {
+      "de": ["Ein Nagel im Schuh", "Eine Fledermaus", "Ein Regenwurm"],
+      "en": ["A nail in a boot", "A bat", "An earthworm"]
+    },
+    "geloest": {
+      "de": "Hihi, schlau! Davon habe ich heute schon hundert eingeschlagen.",
+      "en": "Hee hee, clever! I have hammered in a hundred of those today."
+    },
+    "falsch": {
+      "de": "Hihi, nein! So leicht fängt man mich nicht.",
+      "en": "Hee hee, no! I am not caught that easily."
+    },
+    "herkunft": {
+      "de": "Volksrätsel aus Irland, aufgezeichnet in der irischen Schulsammlung (Schools' Collection)",
+      "en": "Folk riddle from Ireland, recorded in the Irish Schools' Collection"
+    },
+    "quelle": "https://duchas.ie/en/cbes/4583320/4579548"
+  },
+  "gargoyle": {
+    "frage": {
+      "de": "Ich hänge hoch im Turm. Ich rufe alle herbei, doch selbst gehe ich nie hinein. Schlägt man mich, so singe ich. Was bin ich?",
+      "en": "I hang high in the tower. I call everyone in, yet I never go in myself. Strike me, and I sing. What am I?"
+    },
+    "antworten": {
+      "de": ["Die Glocke", "Die Turmuhr", "Der Wetterhahn"],
+      "en": ["The bell", "The tower clock", "The weathercock"]
+    },
+    "geloest": {
+      "de": "Richtig. Sie hängt gleich neben mir und redet viel mehr als ich.",
+      "en": "Correct. It hangs right beside me and talks far more than I do."
+    },
+    "falsch": {
+      "de": "Nein. Ich habe Zeit, ich sitze hier schon seit Jahrhunderten.",
+      "en": "No. I have time; I have been sitting here for centuries."
+    }
+  },
+  "shedim": {
+    "frage": {
+      "de": "Solange es lebt, rührt es sich nicht vom Fleck. Erst wenn man ihm den Kopf abgeschnitten hat, geht es auf Reisen. Was ist das?",
+      "en": "While it lives, it does not move from its place. Only when its head has been cut off does it travel. What is it?"
+    },
+    "antworten": {
+      "de": ["Ein Baum, aus dem ein Schiff wird", "Ein Fluss, der gestaut wird", "Ein Stein, der ins Rollen kommt"],
+      "en": ["A tree that becomes a ship", "A river that is dammed", "A stone that starts to roll"]
+    },
+    "geloest": {
+      "de": "Richtig. Du siehst, wie sich die Dinge verwandeln, und darfst vorbei.",
+      "en": "Correct. You can see how things change their shape, and you may pass."
+    },
+    "falsch": {
+      "de": "Nein. So lasse ich dich nicht vorbei, denk nach und komm wieder.",
+      "en": "No. I will not let you pass like this; think, and come back."
+    },
+    "herkunft": {
+      "de": "Eines der Rätsel, die die Königin von Saba König Salomo gestellt haben soll (jüdische Überlieferung, Midrasch ha-Chefez)",
+      "en": "One of the riddles the Queen of Sheba is said to have asked King Solomon (Jewish tradition, Midrash ha-Hefez)"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Riddles_(Hebrew)"
+  },
+  "rakshasa": {
+    "frage": {
+      "de": "Im heißen Sand zeige ich dir einen See. Läufst du zu mir, weiche ich zurück. Wer aus mir trinken will, bleibt durstig. Was bin ich?",
+      "en": "In the hot sand I show you a lake. Run towards me and I move away. Whoever tries to drink from me stays thirsty. What am I?"
+    },
+    "antworten": {
+      "de": ["Eine Luftspiegelung", "Eine Regenwolke", "Ein Brunnen"],
+      "en": ["A mirage", "A rain cloud", "A well"]
+    },
+    "geloest": {
+      "de": "Richtig. Dich täuscht mein Zauber nicht so leicht, Wanderer.",
+      "en": "Correct. My magic does not fool you so easily, wanderer."
+    },
+    "falsch": {
+      "de": "Falsch! Du kennst eben nur eines meiner Gesichter.",
+      "en": "Wrong! You know only one of my faces, after all."
+    }
+  },
+  "brahmarakshasa": {
+    "frage": {
+      "de": "Was ist schneller als der Wind und zahlreicher als die Grashalme?",
+      "en": "What is swifter than the wind and more numerous than the blades of grass?"
+    },
+    "antworten": {
+      "de": ["Die Gedanken", "Die Sterne", "Die Vögel"],
+      "en": ["Thoughts", "The stars", "The birds"]
+    },
+    "geloest": {
+      "de": "Richtig. Das wusste ich einmal, und bei dir geht es nicht verloren.",
+      "en": "Correct. I knew that once, and with you it will not be lost."
+    },
+    "falsch": {
+      "de": "Nein. Auch ich habe einmal etwas Wichtiges vergessen, denk also in Ruhe nach.",
+      "en": "No. I too once forgot something important, so take your time to think."
+    },
+    "herkunft": {
+      "de": "Nach zwei Fragen des Yaksha an Yudhishthira im indischen Epos Mahabharata (Vana Parva)",
+      "en": "After two of the Yaksha's questions to Yudhishthira in the Indian epic Mahabharata (Vana Parva)"
+    },
+    "quelle": "https://en.wikipedia.org/wiki/Yaksha_Prashna"
+  },
+  "dragonborn": {
+    "frage": {
+      "de": "Niemand kann mich dir schenken, du musst mich verdienen. Jahre braucht es, mich aufzubauen, und ein Augenblick genügt, mich zu verlieren. Was bin ich?",
+      "en": "No one can give me to you as a gift; you must earn me. It takes years to build me and a single moment to lose me. What am I?"
+    },
+    "antworten": {
+      "de": ["Vertrauen", "Gold", "Stärke"],
+      "en": ["Trust", "Gold", "Strength"]
+    },
+    "geloest": {
+      "de": "Gut gedacht! Du hast dir meines soeben verdient, und mein Clan hat es gesehen.",
+      "en": "Well thought! You have just earned mine, and my clan saw it."
+    },
+    "falsch": {
+      "de": "Nein. Ein Dragonborn gibt nicht auf, also gib auch du nicht auf.",
+      "en": "No. A dragonborn does not give up, so do not give up either."
+    }
+  },
+  "mephisto": {
+    "frage": {
+      "de": "Du kannst es mir geben und es trotzdem halten. Brichst du es aber, bleibt kein Stück davon übrig. Was ist das?",
+      "en": "You can give it to me and still keep it. But if you break it, not a single piece is left. What is it?"
+    },
+    "antworten": {
+      "de": ["Dein Wort", "Ein Goldstück", "Ein Glas Wein"],
+      "en": ["Your word", "A gold coin", "A glass of wine"]
+    },
+    "geloest": {
+      "de": "Scharf erkannt! Gib es nie leichtfertig her, schon gar nicht mir.",
+      "en": "Sharply spotted! Never give it away lightly, least of all to me."
+    },
+    "falsch": {
+      "de": "Falsch. Aber keine Sorge, ich bin geduldig, und du kommst gewiss wieder.",
+      "en": "Wrong. But do not worry, I am patient, and you will surely be back."
+    }
+  },
+  "quinametzin": {
+    "frage": {
+      "de": "Was ist das: eine blaue Kürbisschale, bis zum Rand gefüllt mit Popcorn?",
+      "en": "What is it: a blue gourd bowl, filled to the brim with popcorn?"
+    },
+    "antworten": {
+      "de": ["Der Sternenhimmel", "Das Meer voller Fische", "Ein Maisfeld im Regen"],
+      "en": ["The starry sky", "The sea full of fish", "A maize field in the rain"]
+    },
+    "geloest": {
+      "de": "Hmm-hm, richtig. Diesen Himmel kannte ich schon, als es eure Städte noch nicht gab.",
+      "en": "Hmm-hm, correct. I knew that sky before your cities existed."
+    },
+    "falsch": {
+      "de": "Hmm-hm, falsch. Denk in Ruhe nach, Kleiner, ich warte schon lange.",
+      "en": "Hmm-hm, wrong. Take your time, little one; I have been waiting a long while."
+    },
+    "herkunft": {
+      "de": "Überliefertes Rätsel in Nahuatl, der Sprache der Azteken",
+      "en": "Traditional riddle in Nahuatl, the language of the Aztecs"
+    },
+    "quelle": "https://www.lifeder.com/adivinanzas-en-nahuatl/"
+  }
+}

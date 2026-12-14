@@ -1,0 +1,292 @@
+{
+ "breite": 56,
+ "hoehe": 44,
+ "raster": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTT",
+  "TTTTTT.TT.TTTTTTTTT.TTTTTT.TTTTTTTT~~.T.TTTTTTTTTTT.TTTT",
+  "TT.TT..T.T.TTTT.TTT...T...TTTT.TTT.~~..TTT.T...TT.T...TT",
+  "TTT...T..T.........................~~.ffffffffffffffffTT",
+  "TT....T.T..........................~~.ffffffffffffffff.T",
+  "TT.T..T.T..........................~~.ffffffffffffffffTT",
+  "TT.T........HHHHHHHH...............~~.ffffffffffffffff.T",
+  "TT..T..TT...HHHHHHHH.......HHHH....~~|||||||,|||||||||TT",
+  "TTTTT.TT....HHHHHHHH.......HHHH....~~.ffffffffffffffffTT",
+  "TT.TT..T.T.................HHHH....~~,,,,,,,,,,,,,,,,,TT",
+  "TTT...T....................HHHH....~~.ffffff,fffffffffTT",
+  "TT.........................,.......~~.ffffff,fffffffffTT",
+  "TTT........................,.......~~|||||||,|||||||||TT",
+  "TTT.....T......,,,,,,,,,,,,,.......~~.ffffff,fff.....TTT",
+  "TT...........,.............,.......~~.ffffff,fff.......T",
+  "TTT..........,..........,..,.......~~.......,..........T",
+  "TTT..,TT.....,..........,..,.......~~.......,.........TT",
+  "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.~~.......,.........TT",
+  "TT...,.....................,........~~......,..........T",
+  "T..........................,........~~......,........T.T",
+  "TT..HHH..HHH..HHHHHH..HHH..HHH......~~,,,,,,,,,,,,,,,,,,",
+  "TT..HHH..HHH..HHHHHH..HHH..HHH......~~......,........T.T",
+  "TT..HHH..HHH..HHHHHH..HHH..HHH......~~......,..........T",
+  "TT.........................,........~~......,........TTT",
+  "TTT..,......,......,......,,.....,..~~......,.........TT",
+  "TT.........................,........~~......,.........TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,bb,,,,,,,,,,,,,,,..T",
+  "TT.........................,........~~................TT",
+  "TT...,......,......,......,,.....,..~~................TT",
+  "T...HHHHHH..HHH..HHH..HHH..,........~~................TT",
+  "TT..HHHHHH..HHH..HHH..HHH..,........~~.....~~~~~~.....TT",
+  "TT..HHHHHH..HHH..HHH..HHH..,.......~~......~~~~~~.....TT",
+  "TT.........................,.......~~......~~~~~~....TTT",
+  "T....,......,......,......,,.....,.~~......~~~~~~.....TT",
+  "TT.........................,........~~.....~~~~~~.....TT",
+  "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..bb.....bbbbbb....TTT",
+  "TT.........................,........~~.................T",
+  "TT..HHH..HHHHHH............,........~~................TT",
+  "TT..HHH..HHHHHH............,........~~................TT",
+  "TTT.HHH..HHHHHH............,........~~................TT",
+  "TTT..,......,......,......,,.....,..~~.................T",
+  "T.....T..........TT....T.T.,.T......~~.TT...T...T......T",
+  "TTTTTTT.TTTTTTTTTTTTTTTTTTT..TTTTTTT~~T.T.TTT.TTT.TTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTT"
+ ],
+ "gebiete": {
+  "wald": [
+   1,
+   1,
+   9,
+   16
+  ],
+  "schrein": [
+   10,
+   1,
+   34,
+   16
+  ],
+  "farm": [
+   37,
+   1,
+   54,
+   15
+  ],
+  "homes": [
+   1,
+   17,
+   34,
+   42
+  ],
+  "teich": [
+   36,
+   16,
+   54,
+   42
+  ]
+ },
+ "objekte": [
+  {
+   "art": "bau",
+   "typ": "langhaus",
+   "x": 12,
+   "y": 6,
+   "b": 8,
+   "t": 3,
+   "saat": 1674,
+   "dach": "holz",
+   "wand": "holz"
+  },
+  {
+   "art": "totem",
+   "x": 22,
+   "y": 4
+  },
+  {
+   "art": "totem",
+   "x": 24,
+   "y": 4
+  },
+  {
+   "art": "bau",
+   "typ": "tipi",
+   "x": 27,
+   "y": 7,
+   "b": 4,
+   "t": 4,
+   "saat": 3656,
+   "tuch": "filz",
+   "muster": "gold"
+  },
+  {
+   "art": "totem",
+   "x": 14,
+   "y": 12
+  },
+  {
+   "art": "totem",
+   "x": 28,
+   "y": 13
+  },
+  {
+   "art": "bau",
+   "typ": "tipi",
+   "x": 4,
+   "y": 20,
+   "b": 3,
+   "t": 3,
+   "saat": 864,
+   "tuch": "filz",
+   "muster": "tuch"
+  },
+  {
+   "art": "bau",
+   "typ": "tipi",
+   "x": 9,
+   "y": 20,
+   "b": 3,
+   "t": 3,
+   "saat": 1519,
+   "tuch": "filz",
+   "muster": "blau"
+  },
+  {
+   "art": "bau",
+   "typ": "langhaus",
+   "x": 14,
+   "y": 20,
+   "b": 6,
+   "t": 3,
+   "saat": 2174,
+   "dach": "holz",
+   "wand": "holz"
+  },
+  {
+   "art": "bau",
+   "typ": "tipi",
+   "x": 22,
+   "y": 20,
+   "b": 3,
+   "t": 3,
+   "saat": 3222,
+   "tuch": "filz",
+   "muster": "rot"
+  },
+  {
+   "art": "bau",
+   "typ": "tipi",
+   "x": 27,
+   "y": 20,
+   "b": 3,
+   "t": 3,
+   "saat": 3877,
+   "tuch": "filz",
+   "muster": "gruen"
+  },
+  {
+   "art": "bau",
+   "typ": "langhaus",
+   "x": 4,
+   "y": 29,
+   "b": 6,
+   "t": 3,
+   "saat": 1017,
+   "dach": "holz",
+   "wand": "holz"
+  },
+  {
+   "art": "bau",
+   "typ": "tipi",
+   "x": 12,
+   "y": 29,
+   "b": 3,
+   "t": 3,
+   "saat": 2065,
+   "tuch": "filz",
+   "muster": "tuch"
+  },
+  {
+   "art": "bau",
+   "typ": "tipi",
+   "x": 17,
+   "y": 29,
+   "b": 3,
+   "t": 3,
+   "saat": 2720,
+   "tuch": "filz",
+   "muster": "blau"
+  },
+  {
+   "art": "bau",
+   "typ": "tipi",
+   "x": 22,
+   "y": 29,
+   "b": 3,
+   "t": 3,
+   "saat": 3375,
+   "tuch": "filz",
+   "muster": "gruen"
+  },
+  {
+   "art": "bau",
+   "typ": "tipi",
+   "x": 4,
+   "y": 37,
+   "b": 3,
+   "t": 3,
+   "saat": 1153,
+   "tuch": "filz",
+   "muster": "tuch"
+  },
+  {
+   "art": "bau",
+   "typ": "langhaus",
+   "x": 9,
+   "y": 37,
+   "b": 6,
+   "t": 3,
+   "saat": 1808,
+   "dach": "holz",
+   "wand": "holz"
+  }
+ ],
+ "start": [
+  27,
+  18
+ ],
+ "bild": "/bestiarium/karten/village_americas.png",
+ "leute": {
+  "hueter": [
+   19,
+   12
+  ],
+  "aeltester": [
+   16,
+   11
+  ],
+  "haendler": [
+   40,
+   24
+  ],
+  "bauer": [
+   45,
+   9
+  ],
+  "waldler": [
+   9,
+   11
+  ]
+ },
+ "ausgaenge": [
+  {
+   "p": [
+    55,
+    20
+   ],
+   "ziel": "forest",
+   "an": [
+    1,
+    20
+   ]
+  }
+ ],
+ "stein": [
+  5,
+  14
+ ],
+ "tueren": []
+}

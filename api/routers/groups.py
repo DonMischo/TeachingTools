@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models import StudentGroup, StudentGroupMember, Student, Transaction, Teacher
 from ..auth import get_current_teacher
-from ..display_names import NameScope
+from ..display_names import NameScope, kurz_nachname
 
 router = APIRouter(prefix="/api/groups", tags=["groups"])
 
@@ -178,7 +178,7 @@ def group_roster(
         RosterEntry(
             id=s.id,
             vorname=s.vorname if scope.full(s) else (s.alias or s.vorname or ""),
-            nachname=(s.nachname or "") if scope.full(s) else f"{(s.nachname or '')[:1]}.",
+            nachname=(s.nachname or "") if scope.full(s) else kurz_nachname(s.nachname),
             alias=s.alias,
         )
         for s in rows

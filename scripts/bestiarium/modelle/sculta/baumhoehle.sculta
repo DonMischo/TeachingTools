@@ -1,0 +1,19 @@
+# Hoher Baum mit rundem Astloch nach vorn (-y), Wulst und Sims davor; im Dunkel zwei Eulenaugen. Krone aus Laubballen.
+def lappen(r,k,w0)=[(r*(1+k*cos(5*a*pi/15+w0))*cos(a*pi/15), r*(1+k*cos(5*a*pi/15+w0))*sin(a*pi/15)) for a in range(30)]
+def kreis(r)=[(r*cos(a*pi/3),r*sin(a*pi/3)) for a in range(6)]
+def wurzel(w)=sweep(kreis(0.12), bezier([(0.14*cos(w),0.14*sin(w),0.6),(0.3*cos(w),0.3*sin(w),0.25),(0.5*cos(w+0.2),0.5*sin(w+0.2),-0.03)],segs=6), scale_end=0.45)
+_schaft = loft([(-0.1,lappen(0.37,0.14,0.3)),(0.3,lappen(0.31,0.1,0.3)),(1.0,lappen(0.28,0.05,0.6)),(1.9,lappen(0.25,0.04,1.0)),(2.7,lappen(0.2,0.04,1.4))])
+_w = wurzel(0.3) | add(wurzel(1.5)) | add(wurzel(2.8)) | add(wurzel(3.9)) | add(wurzel(5.5))
+_wulst = torus(0.2,0.085,segs=12) | scale(1,1,1.15) | rot(90,0,0) | move(0,-0.25,1.38)
+_sims = sphere(1,segs=10) | scale(0.23,0.17,0.055) | move(0,-0.36,1.1)
+_ast = sweep(kreis(0.1), bezier([(0.1,0,1.75),(0.36,-0.06,2.05),(0.48,-0.08,2.35)],segs=5), scale_end=0.55)
+_knorren = sphere(0.12,segs=8) | move(-0.24,-0.1,0.8)
+_loch = sphere(1,segs=14) | scale(0.165,0.34,0.2) | move(0,-0.42,1.38)
+stamm_rinde = _schaft | add(_w) | add(_wulst) | add(_sims) | add(_ast) | add(_knorren) | cut(_loch) | remesh(0.034) | decimate(faces=1000) | mat("rinde_holz",color=(0.47,0.33,0.23))
+_auge = sphere(0.04,segs=8) | mat("auge",color=(1.0,0.85,0.25))
+_pupille = sphere(0.02,segs=6) | mat("dunkel",color=(0.1,0.08,0.09))
+inst(_auge, at=[(-0.06,-0.2,1.4),(0.06,-0.2,1.4)], name="stamm_auge")
+inst(_pupille, at=[(-0.06,-0.235,1.4),(0.06,-0.235,1.4)], name="stamm_pupille")
+def ball(r,x,y,z)=sphere(r,segs=10) | scale(1,1,0.9) | move(x,y,z)
+_kr = ball(0.76,0,0,2.95) | add(ball(0.44,0.5,0.1,2.7)) | add(ball(0.42,0.2,0.5,3.05)) | add(ball(0.44,-0.42,0.34,2.75)) | add(ball(0.4,-0.5,-0.2,3.1)) | add(ball(0.42,-0.05,-0.52,2.72)) | add(ball(0.42,0.44,-0.36,3.1)) | add(ball(0.42,0.05,0.05,3.5))
+krone_laub = _kr | remesh(0.07) | decimate(faces=800) | mat("laub",color=(1,1,1))

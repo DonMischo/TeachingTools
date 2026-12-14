@@ -6,24 +6,13 @@
 import type { Sichtung, Tier } from "@/lib/ruhesafari/typen";
 import type { BuehnenProps, StilDef } from "../typen";
 import type { SvgSzene, TierBildProps } from "./typen";
-import { SAVANNE_SVG } from "./savanne";
-import { RIFF_SVG } from "./riff";
-import { WALD_SVG } from "./wald";
-import { ARKTIS_SVG } from "./arktis";
-import { DSCHUNGEL_SVG } from "./dschungel";
-import { URZEIT_SVG } from "./urzeit";
 import { FANTASIE_SVG } from "./fantasie";
 import { SAGEN_SVG } from "../sagen";
 import { figurFuer, KreaturStandbild } from "../kreatur";
 
 const SAETZE: Record<string, SvgSzene> = {
-  savanne: SAVANNE_SVG,
-  riff: RIFF_SVG,
-  wald: WALD_SVG,
-  arktis: ARKTIS_SVG,
-  dschungel: DSCHUNGEL_SVG,
-  urzeit: URZEIT_SVG,
   fantasie: FANTASIE_SVG,
+  // klassische Szenen und Sagenwelten: Landschaft als Bild, Tiere als Bögen bzw. Vektor-Figuren
   ...SAGEN_SVG,
 };
 
@@ -108,7 +97,7 @@ function Wolke({ x, y, s, farbe }: { x: number; y: number; s: number; farbe: str
 }
 
 function SvgBuehne({ szene, tiere, geflohen, trueb, nacht, himmel, ruhig }: BuehnenProps) {
-  const satz = SAETZE[szene.id] ?? SAVANNE_SVG;
+  const satz = SAETZE[szene.id] ?? SAGEN_SVG.savanne;
   const nachTier = new Map(szene.tiere.map(t => [t.id, t]));
   const [oben, unten] = nacht ? satz.himmel.nacht : satz.himmel.tag;
   const zeichne = (liste: Sichtung[], flucht: boolean) => [...liste].sort((a, b) => a.y - b.y).map(s => {

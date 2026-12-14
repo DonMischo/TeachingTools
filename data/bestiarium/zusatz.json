@@ -1,0 +1,202 @@
+{
+  "_hinweis": "Karten und Texte, die scripts/bestiarium/wesen_bauen.py nach dem Bau ergänzt oder ändert: die Mimik (lebt in Truhen); Incubus und Succubus als zwei eigene Wesen mit eigenem Namen und Text.",
+  "karten": [
+    {
+      "id": "incubus",
+      "name": {
+        "de": "Incubus",
+        "en": "Incubus"
+      }
+    },
+    {
+      "id": "succubus",
+      "name": {
+        "de": "Succubus",
+        "en": "Succubus"
+      }
+    },
+    {
+      "id": "mimic",
+      "name": {
+        "de": "Mimik",
+        "en": "Mimic"
+      },
+      "klasse": "shadow",
+      "sterne": 2,
+      "werte": {
+        "phy": 7,
+        "mag": 3,
+        "int": 5,
+        "elu": 9,
+        "soc": 2
+      },
+      "ali": -2,
+      "region": "caves",
+      "gebiet": "mines",
+      "begegnung": "duel",
+      "kultur": "Modern games",
+      "geprueft": true
+    }
+  ],
+  "texte": {
+    "village": {
+      "incubus": {
+        "wiki": {
+          "de": {
+            "summary": "Ein Incubus ist ein Nachtgeist aus dem alten europäischen Glauben, der Menschen im Schlaf quält. Sein weibliches Gegenstück ist der Succubus."
+          },
+          "en": {
+            "summary": "An incubus is a night spirit from old European belief that torments people in their sleep. Its female counterpart is the succubus."
+          }
+        }
+      },
+      "succubus": {
+        "hintergrund": {
+          "de": "Ein weiblicher Nachtgeist aus altem europäischem Glauben, der Schlafenden im Traum erscheint und ihnen die Kraft raubt.",
+          "en": "A female night spirit from old European belief that appears to sleepers in dreams and drains their strength."
+        },
+        "wiki": {
+          "de": {
+            "summary": "Ein Succubus ist ein weiblicher Nachtgeist aus dem alten europäischen Glauben. Er erscheint Schlafenden im Traum; sein männliches Gegenstück ist der Incubus.",
+            "origin_and_history": "Das Wort kommt vom lateinischen »succubare« und bedeutet »darunter liegen«. Schon in sehr alten Texten aus Mesopotamien kommen weibliche Nachtgeister vor. Im Mittelalter gab man solchen Wesen die Schuld an unruhigen Nächten und schweren Träumen.",
+            "stories_and_traits": "Man erzählte, der Succubus komme nachts als fremde Gestalt in den Traum. Wer am Morgen müde und zerschlagen aufwachte, glaubte, der Geist habe ihm die Kraft geraubt. Ein ähnlicher Geist ist die Mahr, die sich auf Schlafende setzt: Daher kommen die Wörter »Nachtmahr« und das englische »nightmare«.",
+            "today": "Heute weiß man: Beim Einschlafen und Aufwachen mischt das Gehirn manchmal Traumbilder in das, was man im Zimmer sieht. Das wirkt sehr echt, ist aber harmlos. Schlechter Schlaf macht müde, ganz ohne Geist.",
+            "think_about_it": "Warum suchen Menschen eine Gestalt, der sie die Schuld geben können, wenn etwas Unheimliches passiert?"
+          },
+          "en": {
+            "summary": "A succubus is a female night spirit from old European belief. It appears to sleepers in dreams; its male counterpart is the incubus.",
+            "origin_and_history": "The word comes from the Latin 'succubare', which means 'to lie beneath'. Very old texts from Mesopotamia already mention female night spirits. In the Middle Ages people blamed such beings for restless nights and heavy dreams.",
+            "stories_and_traits": "People said the succubus came into dreams at night as a strange figure. Whoever woke up tired and worn out in the morning believed the spirit had drained their strength. A similar spirit is the mare, which sits on sleepers: that is where the word 'nightmare' comes from.",
+            "today": "Today we know that while falling asleep and waking up, the brain sometimes mixes dream images into what you see in the room. It feels very real but is harmless. Bad sleep makes you tired without any spirit.",
+            "think_about_it": "Why do people look for a figure to blame when something eerie happens?"
+          }
+        },
+        "quellen": [
+          "https://en.wikipedia.org/wiki/Succubus",
+          "https://en.wikipedia.org/wiki/Mare_(folklore)",
+          "https://en.wikipedia.org/wiki/Hypnagogia"
+        ],
+        "quiz": [
+          {
+            "frage": {
+              "de": "Wem gab man früher die Schuld, wenn man morgens müde und zerschlagen aufwachte?",
+              "en": "Whom did people once blame when they woke up tired and worn out?"
+            },
+            "antworten": {
+              "de": [
+                "Einem Nachtgeist, der im Traum die Kraft raubt.",
+                "Dem Hahn, der zu früh kräht.",
+                "Dem Mond, der zu hell scheint."
+              ],
+              "en": [
+                "A night spirit that drains your strength in dreams.",
+                "The rooster that crows too early.",
+                "The moon that shines too brightly."
+              ]
+            }
+          },
+          {
+            "frage": {
+              "de": "Welches Wort erinnert noch heute an einen Geist, der sich auf Schlafende setzt?",
+              "en": "Which word still recalls a spirit that sits on sleepers?"
+            },
+            "antworten": {
+              "de": [
+                "Nachtmahr",
+                "Morgenrot",
+                "Schlafmütze"
+              ],
+              "en": [
+                "Nightmare",
+                "Daybreak",
+                "Sleepyhead"
+              ]
+            }
+          }
+        ],
+        "spur": {
+          "de": "Der Müller schwört, eine fremde Gestalt sei durch seinen Traum gegangen. Am Morgen war er so müde, als hätte er gar nicht geschlafen.",
+          "en": "The miller swears a strange figure walked through his dream. In the morning he was as tired as if he had not slept at all."
+        },
+        "gruss": {
+          "de": "Du siehst müde aus. Hast du schlecht geträumt? Wie schade, ich war doch so leise.",
+          "en": "You look tired. Bad dreams? What a pity, and I was so quiet."
+        }
+      }
+    },
+    "caves": {
+      "mimic": {
+        "hintergrund": {
+          "de": "Ein Verwandlungskünstler, der sich als Schatztruhe tarnt. Kein altes Sagenwesen: erfunden 1977 für ein Rollenspiel.",
+          "en": "A shapeshifter that disguises itself as a treasure chest. Not an old legend: invented in 1977 for a role-playing game."
+        },
+        "wiki": {
+          "de": {
+            "summary": "Die Mimik ist ein Wesen, das die Gestalt von Dingen annimmt, am liebsten die einer Schatztruhe. Sie stammt nicht aus alten Sagen, sondern aus dem Rollenspiel Dungeons & Dragons.",
+            "origin_and_history": "Die Mimik erschien zum ersten Mal 1977 im Monsterhandbuch von Dungeons & Dragons, einem Spiel, in dem man gemeinsam Abenteuer erzählt. Ausgedacht hat sie der Spielerfinder Gary Gygax. Sie sollte Abenteurer überraschen, die jede Truhe sofort öffnen.",
+            "stories_and_traits": "Eine Mimik sieht aus wie eine Truhe oder eine Tür und wartet ganz still. Fasst jemand sie an, bleibt er an ihr kleben, und sie zeigt Zähne und Zunge. Sie ist geduldig und hortet gern, was andere verlieren.",
+            "today": "Aus dem Rollenspiel ist die Mimik in viele Videospiele gewandert, zum Beispiel in die Reihen Dragon Quest und Dark Souls. In der Natur gibt es echte Verwandlungskünstler: Der Mimik-Oktopus ahmt die Gestalt anderer Meerestiere nach.",
+            "think_about_it": "Auch heute entstehen neue Fabelwesen. Was braucht ein erfundenes Wesen, damit Menschen es weitererzählen?"
+          },
+          "en": {
+            "summary": "The mimic is a creature that takes the shape of objects, most of all a treasure chest. It does not come from old legends but from the role-playing game Dungeons & Dragons.",
+            "origin_and_history": "The mimic first appeared in 1977 in the Monster Manual of Dungeons & Dragons, a game in which people tell adventures together. The game designer Gary Gygax made it up. It was meant to surprise adventurers who open every chest at once.",
+            "stories_and_traits": "A mimic looks like a chest or a door and waits perfectly still. If someone touches it, they stick to it, and it shows teeth and a tongue. It is patient and likes to hoard what others lose.",
+            "today": "From the role-playing game the mimic moved into many video games, for example the Dragon Quest and Dark Souls series. Nature has real shapeshifters too: the mimic octopus copies the shape of other sea animals.",
+            "think_about_it": "New mythical creatures are still being made up today. What does an invented creature need for people to pass it on?"
+          }
+        },
+        "quellen": [
+          "https://en.wikipedia.org/wiki/Mimic_(Dungeons_%26_Dragons)",
+          "https://en.wikipedia.org/wiki/Mimic_octopus"
+        ],
+        "quiz": [
+          {
+            "frage": {
+              "de": "Woher stammt die Mimik?",
+              "en": "Where does the mimic come from?"
+            },
+            "antworten": {
+              "de": [
+                "Aus dem Rollenspiel Dungeons & Dragons von 1977.",
+                "Aus einer griechischen Sage.",
+                "Aus einem Märchen der Brüder Grimm."
+              ],
+              "en": [
+                "From the role-playing game Dungeons & Dragons of 1977.",
+                "From a Greek myth.",
+                "From a fairy tale by the Brothers Grimm."
+              ]
+            }
+          },
+          {
+            "frage": {
+              "de": "Welches echte Tier ahmt die Gestalt anderer Tiere nach?",
+              "en": "Which real animal copies the shape of other animals?"
+            },
+            "antworten": {
+              "de": [
+                "Der Mimik-Oktopus",
+                "Der Maulwurf",
+                "Die Stubenfliege"
+              ],
+              "en": [
+                "The mimic octopus",
+                "The mole",
+                "The housefly"
+              ]
+            }
+          }
+        ],
+        "spur": {
+          "de": "Im Stollen steht eine Truhe, die gestern noch nicht da war. Der Hauer sagt, sie habe ihm zugezwinkert.",
+          "en": "There is a chest in the tunnel that was not there yesterday. The miner says it winked at him."
+        },
+        "gruss": {
+          "de": "Klapp! Hast du etwa gedacht, ich wäre nur eine Truhe? Her mit den Talern!",
+          "en": "Snap! Did you think I was just a chest? Hand over those thalers!"
+        }
+      }
+    }
+  }
+}

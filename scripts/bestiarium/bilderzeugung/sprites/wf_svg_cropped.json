@@ -1,0 +1,52 @@
+{
+ "1": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "sprites_in/butzemann_crop.png"
+  }
+ },
+ "6": {
+  "class_type": "FLUnlimitedSVGModelLoader",
+  "inputs": {
+   "download_if_missing": false,
+   "precision": "bf16",
+   "cuda_graphs": true
+  }
+ },
+ "7": {
+  "class_type": "FLUnlimitedSVGVectorize",
+  "inputs": {
+   "model": [
+    "6",
+    0
+   ],
+   "images": [
+    "1",
+    0
+   ],
+   "mask": [
+    "1",
+    1
+   ],
+   "seed": 0,
+   "temperature": 0.4,
+   "max_new_tokens": 31000,
+   "crop_to_image": true,
+   "candidates": 3,
+   "color_refine": 0.85,
+   "geometry_snap": 0.6,
+   "detail_patches": 2,
+   "loop_guard": true
+  }
+ },
+ "8": {
+  "class_type": "FLUnlimitedSVGSave",
+  "inputs": {
+   "svg": [
+    "7",
+    0
+   ],
+   "filename_prefix": "sprites/svg_crop/butzemann"
+  }
+ }
+}

@@ -1,0 +1,1406 @@
+[
+ {
+  "id": "wassermann-n-ck",
+  "name": {
+   "de": "Wassermann / Nöck",
+   "en": "Wassermann / Nix"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 3,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 5,
+   "mag": 6,
+   "int": 6,
+   "elu": 7,
+   "soc": 5
+  },
+  "hintergrund": {
+   "de": "Ein männlicher Wassergeist, der Menschen mit Musik und Gestalt täuscht. Oft ein Schreckbild für Kinder am Wasser.",
+   "en": "A male water spirit who fools people with music and shape-changing. Often a bogeyman keeping children from the water."
+  },
+  "summary": "The Wassermann, also called Nix or Nöck, is a water spirit from Germanic folklore. He can change shape and is often a musician.",
+  "traits": "He appears as a man, sometimes ugly, sometimes slim and young, or as an animal, often a white horse. His music is said to draw people to the water. Parents used him as a bogeyman so children would not go to the water alone. Some stories, though, show him as harmless.",
+  "gruss": {
+   "de": "Hörst du das? Meine Melodie kennt kein Ufer.",
+   "en": "Do you hear that? My melody knows no shore."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Man hört mich, doch man sieht mich nicht. Ich antworte nur, wenn du rufst, und wiederhole nur deine Worte. Was bin ich?",
+    "en": "You hear me, but you cannot see me. I answer only when you call, and I only repeat your words. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Das Echo",
+     "Der Wind",
+     "Der Nebel"
+    ],
+    "en": [
+     "The echo",
+     "The wind",
+     "The fog"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Du hörst gut hin.",
+    "en": "Right! You listen well."
+   },
+   "falsch": {
+    "de": "Falsch. Hör noch einmal genau hin.",
+    "en": "Wrong. Listen once more, closely."
+   }
+  }
+ },
+ {
+  "id": "mummelsee-nixen",
+  "name": {
+   "de": "Mummelsee-Nixe",
+   "en": "Mummelsee Nixie"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 2,
+   "mag": 5,
+   "int": 5,
+   "elu": 6,
+   "soc": 5
+  },
+  "hintergrund": {
+   "de": "Eine Nixe im Mummelsee im Schwarzwald, die nachts Menschen half, sang und tanzte.",
+   "en": "A nixie of the Mummelsee in the Black Forest who helped people at night, sang and danced."
+  },
+  "summary": "A nixie is said to live in the Mummelsee in the northern Black Forest. Many legends and poems tell of her.",
+  "traits": "In one legend the nixie helped people at night, danced, sang and played with them. In Grimmelshausen's novel »Simplicissimus«, water beings carry the hero through the lake to the centre of the Earth. A king of the lake is mentioned, but the sources I read give no details.",
+  "gruss": {
+   "de": "Willkommen am Mummelsee. Löst du mein Rätsel?",
+   "en": "Welcome to the Mummelsee. Can you solve my riddle?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe Städte, aber keine Häuser. Ich habe Meere, aber kein Wasser, und Berge, aber keine Bäume. Was bin ich?",
+    "en": "I have cities but no houses. I have seas but no water, and mountains but no trees. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Landkarte",
+     "Ein Traum",
+     "Ein Spiegel"
+    ],
+    "en": [
+     "A map",
+     "A dream",
+     "A mirror"
+    ]
+   },
+   "geloest": {
+    "de": "Gut gemacht! Die Karte kennt jeden See.",
+    "en": "Well done! The map knows every lake."
+   },
+   "falsch": {
+    "de": "Nein, such weiter. Die Antwort hängt oft an der Wand.",
+    "en": "No, keep looking. The answer often hangs on a wall."
+   }
+  }
+ },
+ {
+  "id": "bean-nighe",
+  "name": {
+   "de": "Bean Nighe",
+   "en": "Bean Nighe"
+  },
+  "kultur": "Europe",
+  "klasse": "spirit",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 1,
+   "mag": 4,
+   "int": 5,
+   "elu": 6,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Eine Waschfrau am Bach, die die Kleider derer wäscht, die bald sterben werden. Ein Todesvorzeichen aus Schottland.",
+   "en": "A washerwoman at a stream who washes the clothes of those about to die. An omen spirit from Scotland."
+  },
+  "summary": "The Bean Nighe is a spirit from Scotland; the name means »washerwoman«. She counts as a kind of banshee and foretells a death.",
+  "traits": "She appears at lonely streams and fords and washes the clothes of people who will soon die. Depending on the region she is small and round, wears green, or has red webbed feet. Sometimes she sings a mournful song. Whoever surprises her can gain power over her and turn away misfortune. It is said she is a woman who died too young and must wash until her natural life would have ended.",
+  "gruss": {
+   "de": "Ich wasche, ich wasche. Beantworte erst meine Frage.",
+   "en": "I wash and I wash. First answer my question."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was wird nasser, je mehr es trocknet?",
+    "en": "What gets wetter the more it dries?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Handtuch",
+     "Ein Schwamm",
+     "Ein Stein"
+    ],
+    "en": [
+     "A towel",
+     "A sponge",
+     "A stone"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Du wärst eine gute Wäscherin.",
+    "en": "Right. You would make a fine washerwoman."
+   },
+   "falsch": {
+    "de": "Nein. Denk an etwas, das du nach dem Waschen brauchst.",
+    "en": "No. Think of something you need after washing."
+   }
+  }
+ },
+ {
+  "id": "n-cken-n-kk-fossegrim",
+  "name": {
+   "de": "Näcken / Nøkk / Fossegrim",
+   "en": "Näcken / Nøkk / Fossegrim"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 3,
+   "mag": 6,
+   "int": 7,
+   "elu": 6,
+   "soc": 5
+  },
+  "hintergrund": {
+   "de": "Nordische Wassermusiker, die einem Geiger ihre Kunst beibringen. Nicht jeder überstand die Lehrstunde.",
+   "en": "Nordic water musicians who teach a fiddler their art. Not everyone survived the lesson."
+  },
+  "summary": "Näcken, Nøkk and Fossegrim are male water spirits from Scandinavia. They play the fiddle so enchantingly that chairs and tables dance.",
+  "traits": "Most often the spirit shows himself as a slim man, sometimes old and bearded, or as a black or white horse. Whoever wants to learn his art should play at a stream on three Thursday nights in a row; on the third he appears. Depending on the tale, offerings are a black animal, drops of blood or spirits. A knife stuck in the ground before swimming protects you.",
+  "gruss": {
+   "de": "Willst du lernen? Dann hör gut zu, denn ich zeige es nicht jedem.",
+   "en": "Do you want to learn? Then listen well, for I do not show it to everyone."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich bin leicht wie eine Feder, und doch kann selbst der stärkste Mann mich nicht lange halten. Was bin ich?",
+    "en": "I am light as a feather, yet even the strongest man cannot hold me for long. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Der Atem",
+     "Der Schatten",
+     "Der Staub"
+    ],
+    "en": [
+     "Breath",
+     "A shadow",
+     "Dust"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig. Wer Atem hat, kann auch Musik machen.",
+    "en": "Right. Whoever has breath can make music too."
+   },
+   "falsch": {
+    "de": "Nein. Denk an etwas, das Flötenspieler brauchen.",
+    "en": "No. Think of something flute players need."
+   }
+  }
+ },
+ {
+  "id": "nuggle",
+  "name": {
+   "de": "Nuggle",
+   "en": "Nuggle"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 1,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 5,
+   "mag": 4,
+   "int": 3,
+   "elu": 5,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Ein Wasserpferd von den Shetlandinseln, das Reiter ins Wasser lockt, mehr Schalk als Gefahr.",
+   "en": "A water horse from the Shetland Islands that lures riders into the water, more prankster than peril."
+  },
+  "summary": "The nuggle is a water horse from the folklore of the Shetland Islands. He is sometimes also called shoopiltee.",
+  "traits": "He looks like a handsome Shetland pony with a bluish-grey to white coat. His tail is like a wheel, and he tries to hide it between his hind legs. He pretends to be tame and lures passers-by to mount, then dashes into deep water. Unlike the each-uisge he is more of a prankster and not very brave.",
+  "gruss": {
+   "de": "Hihi! Ein Rätsel für dich, Reiter!",
+   "en": "Hee hee! A riddle for you, rider!"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich laufe, doch ich habe keine Beine. Ich habe ein Bett, doch ich schlafe nie. Was bin ich?",
+    "en": "I run, but I have no legs. I have a bed, but I never sleep. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Fluss",
+     "Ein Hund",
+     "Ein Zug"
+    ],
+    "en": [
+     "A river",
+     "A dog",
+     "A train"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, ein Fluss! Das ist mein Zuhause.",
+    "en": "Yes, a river! That is my home."
+   },
+   "falsch": {
+    "de": "Nein, hihi. Denk an meinen Bach.",
+    "en": "No, hee hee. Think of my stream."
+   }
+  }
+ },
+ {
+  "id": "mouras-encantadas",
+  "name": {
+   "de": "Mouras encantadas",
+   "en": "Mouras encantadas"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 1,
+   "mag": 7,
+   "int": 6,
+   "elu": 7,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Verzauberte schöne Frauen aus Portugal und Galicien, die Quellen, Brunnen und Schätze hüten.",
+   "en": "Enchanted beautiful women from Portugal and Galicia who guard springs, wells and treasure."
+  },
+  "summary": "The mouras encantadas (enchanted mouras) are women from Portuguese and Galician folklore. They watch over springs, wells, rivers, castles and hidden treasure.",
+  "traits": "The moura is very beautiful, likes to sing and combs her long hair with a golden comb. Her gold sometimes shows up as figs or yarn. To break the spell you might bring her unsalted bread, milk or a particular word. If you fail, the spell grows stronger. On St John's Day, at midsummer, they are said to appear with their treasures.",
+  "gruss": {
+   "de": "Schön, dass du da bist. Ein Rätsel für dich, dann sehen wir weiter.",
+   "en": "Welcome. A riddle for you, and then we will see."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe viele Tasten, öffne aber keine Tür. Was bin ich?",
+    "en": "I have many keys but open no door. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Klavier",
+     "Ein Schlüsselbund",
+     "Ein Schloss"
+    ],
+    "en": [
+     "A piano",
+     "A bunch of keys",
+     "A lock"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Du hast klare Augen. Geh weiter, der Bann ist dir wohlgesinnt.",
+    "en": "Right! You have sharp eyes. Go on, the spell favours you."
+   },
+   "falsch": {
+    "de": "Nein, das war es nicht. Denk an etwas, das Musik macht.",
+    "en": "No, that was not it. Think of something that makes music."
+   }
+  }
+ },
+ {
+  "id": "yer-su",
+  "name": {
+   "de": "Yer-su",
+   "en": "Yer-su"
+  },
+  "kultur": "Central Asia and Mongolia",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 2,
+   "mag": 6,
+   "int": 6,
+   "elu": 7,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Yer-su heißt »Erde-Wasser«: Geister von Land und Wasser in den Glaubenswelten der Turkvölker.",
+   "en": "Yer-su means \"earth-water\": spirits of land and water in the belief worlds of the Turkic peoples."
+  },
+  "summary": "Yer-su means \"earth-water\" and in Turkic belief worlds refers to the spirits of land and water. It also means the homeland on which a tribe lives.",
+  "traits": "For water there is the water spirit Su iyesi (\"master of the water\"), who appears as Su Ana (water mother) or Su Ata (water father). People are said to please him by throwing a whole loaf of bread into the water. He is said to dislike people who pollute water, and when angry he can wash away dams and mills.",
+  "gruss": {
+   "de": "Land und Wasser gehören zusammen. Ein Rätsel für die, die sie achten.",
+   "en": "Land and water belong together. A riddle for those who respect them."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr du davon nimmst, desto mehr bleibt hinter dir zurück. Was ist es?",
+    "en": "The more of them you take, the more you leave behind. What are they?"
+   },
+   "antworten": {
+    "de": [
+     "Fußspuren",
+     "Münzen",
+     "Schatten"
+    ],
+    "en": [
+     "Footsteps",
+     "Coins",
+     "Shadows"
+    ]
+   },
+   "geloest": {
+    "de": "Gut gelöst! Geh achtsam, so hinterlässt du nur Spuren.",
+    "en": "Well solved! Walk with care and you leave only footprints."
+   },
+   "falsch": {
+    "de": "Nicht ganz. Denk an den Weg, den du gegangen bist.",
+    "en": "Not quite. Think of the path you have walked."
+   }
+  }
+ },
+ {
+  "id": "lus",
+  "name": {
+   "de": "Lus",
+   "en": "Lus"
+  },
+  "kultur": "Central Asia and Mongolia",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 5,
+   "mag": 6,
+   "int": 6,
+   "elu": 6,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Wassergeister der Mongolen, die zusammen mit den Landgeistern Savdag das Wasser hüten und Verschmutzung übel nehmen.",
+   "en": "Mongolian water spirits who, with the land spirits Savdag, guard the water and resent pollution."
+  },
+  "summary": "Lus are water spirits in Mongolian belief. They are usually named together with the land spirits, the Savdag.",
+  "traits": "Shamans said that Lus and Savdag punish people who mistreat their places. Drought, flood or disease could count as their answer. People are not to pollute water with milk, dirt, hair or rubbish, and not to make a fire at a river's source. Reports name white mare's milk and other dairy products as offerings.",
+  "gruss": {
+   "de": "Wasser ist mehr als Wasser. Beantworte mir etwas, dann erzähle ich dir von ihm.",
+   "en": "Water is more than water. Answer something for me and I will tell you about it."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich bin voller Löcher und kann doch Wasser halten. Was bin ich?",
+    "en": "I am full of holes and yet I can hold water. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Schwamm",
+     "Ein Sieb",
+     "Ein Eimer"
+    ],
+    "en": [
+     "A sponge",
+     "A sieve",
+     "A bucket"
+    ]
+   },
+   "geloest": {
+    "de": "Gut gedacht! Wer das weiß, achtet auch das Wasser.",
+    "en": "Well thought! Whoever knows that respects water too."
+   },
+   "falsch": {
+    "de": "Nein, ein Sieb hält das Wasser nicht. Denk noch einmal nach.",
+    "en": "No, a sieve does not hold the water. Think again."
+   }
+  }
+ },
+ {
+  "id": "lu",
+  "name": {
+   "de": "Lu",
+   "en": "Lu"
+  },
+  "kultur": "Himalaya and Tibet",
+  "klasse": "wild",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 4,
+   "mag": 5,
+   "int": 5,
+   "elu": 6,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Wasser- und Erdgeister der Tibeter, mit den Nagas verwandt. Wer sie kränkt, wird krank.",
+   "en": "Water and earth spirits of the Tibetans, related to nagas. Those who offend them fall ill."
+  },
+  "summary": "Lu (Tibetan klu) are serpent-like spirits in Tibet that correspond to the Indian nagas. They live under the earth or in water and possess riches and magic powers.",
+  "traits": "If people offend the lu through carelessness toward nature, they take revenge. Their displeasure shows up, for example, as skin diseases (\"klu'i nad\"). People build little houses for them, keep their homes clean and offer milk and water. In Kashmir fishing is forbidden at some springs.",
+  "gruss": {
+   "de": "Sei freundlich zum Wasser. Beantworte mir dies, und ich zeige dir, dass du es verstehst.",
+   "en": "Be kind to water. Answer this and I will see that you understand."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was fällt immer wieder, tut sich aber nie weh?",
+    "en": "What falls again and again but never gets hurt?"
+   },
+   "antworten": {
+    "de": [
+     "Der Regen",
+     "Ein Stein",
+     "Ein Blatt"
+    ],
+    "en": [
+     "The rain",
+     "A stone",
+     "A leaf"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, der Regen! Er füllt Quellen und Seen. Geh weiter.",
+    "en": "Yes, the rain! It fills springs and lakes. Go on."
+   },
+   "falsch": {
+    "de": "Nein. Denk an das, was aus den Wolken kommt.",
+    "en": "No. Think of what comes from the clouds."
+   }
+  }
+ },
+ {
+  "id": "kappa",
+  "name": {
+   "de": "Kappa",
+   "en": "Kappa"
+  },
+  "kultur": "East Asia",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": -2,
+  "werte": {
+   "phy": 6,
+   "mag": 3,
+   "int": 5,
+   "elu": 6,
+   "soc": 5
+  },
+  "hintergrund": {
+   "de": "Japanischer Wassergeist mit Wasserschale auf dem Kopf. Er ist höflich: Verbeugt man sich, verbeugt er sich zurück.",
+   "en": "Japanese water spirit with a water dish on its head. It is polite: bow and it bows back."
+  },
+  "summary": "The kappa is a water creature from Japan, about the size of a child, with a turtle shell, a beak and a water-filled hollow on its head.",
+  "traits": "As long as the dish (sara) is full, the kappa is strong. If it spills the water it loses its strength. It is polite: if you bow deeply, the kappa bows back and the water runs out. Kappa like cucumbers and sumo wrestling. Children were warned about deep water with kappa stories. In some tales a kappa teaches the healing of broken bones.",
+  "gruss": {
+   "de": "Guten Tag! Du bist höflich, das gefällt mir. Mal sehen, ob du auch klug bist.",
+   "en": "Good day! You are polite, I like that. Let us see if you are clever too."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was hat einen Kopf und einen Schwanz, aber keinen Körper?",
+    "en": "What has a head and a tail but no body?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Münze",
+     "Ein Wurm",
+     "Ein Komet"
+    ],
+    "en": [
+     "A coin",
+     "A worm",
+     "A comet"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Dafür bekommst du mein Wohlwollen.",
+    "en": "Right! For that you win my good will."
+   },
+   "falsch": {
+    "de": "Falsch! Denk an etwas, das man im Geldbeutel trägt.",
+    "en": "Wrong! Think of something you carry in your purse."
+   }
+  }
+ },
+ {
+  "id": "imugi",
+  "name": {
+   "de": "Imugi",
+   "en": "Imugi"
+  },
+  "kultur": "East Asia",
+  "klasse": "beast",
+  "sterne": 1,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 7,
+   "mag": 4,
+   "int": 5,
+   "elu": 5,
+   "soc": 0
+  },
+  "hintergrund": {
+   "de": "Koreanische Riesenschlange, aus der ein Drache werden kann, wenn sie die Wunschperle bekommt oder lange genug lebt.",
+   "en": "A Korean giant serpent that may become a dragon if it gets the wish-granting pearl or lives long enough."
+  },
+  "summary": "The imugi is a huge serpent-like creature from Korean folk belief. According to folk belief most dragons began as imugi.",
+  "traits": "The imugi is generally regarded as kindly and python-like and lives in water or caves. Seeing one brings good luck. The imugi that fails to rise is shown as bitter and dangerous only in newer TV dramas.",
+  "gruss": {
+   "de": "Ich warte schon lange. Beantworte mir etwas, dann hast du mir die Zeit versüßt.",
+   "en": "I have waited long. Answer something for me and you will have sweetened my time."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je länger ich stehe, desto kürzer werde ich. Was bin ich?",
+    "en": "The longer I stand, the shorter I grow. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Kerze",
+     "Ein Baum",
+     "Ein Schatten"
+    ],
+    "en": [
+     "A candle",
+     "A tree",
+     "A shadow"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Du bist schlau. Vielleicht wirst du ja auch einmal ein Drache.",
+    "en": "Right! You are clever. Maybe you will become a dragon someday."
+   },
+   "falsch": {
+    "de": "Nein. Es leuchtet und schmilzt dabei langsam.",
+    "en": "No. It gives light and slowly melts."
+   }
+  }
+ },
+ {
+  "id": "taniwha",
+  "name": {
+   "de": "Taniwha",
+   "en": "Taniwha"
+  },
+  "kultur": "Oceania",
+  "klasse": "beast",
+  "sterne": 3,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 8,
+   "mag": 7,
+   "int": 7,
+   "elu": 5,
+   "soc": 1
+  },
+  "hintergrund": {
+   "de": "Mächtige Wesen der Māori in tiefen Flusspools, Höhlen und im Meer, die einen Stamm schützen oder Reisende gefährden können.",
+   "en": "Powerful beings of Māori tradition in deep river pools, caves and the sea, who can guard a tribe or endanger travellers."
+  },
+  "summary": "Taniwha are large supernatural beings in Māori tradition. They live in deep river pools, dark caves or the sea, especially where the current is dangerous.",
+  "traits": "People who respected them were warned when enemies drew near and were sometimes saved from drowning. Offerings were green twigs or the first fruits of the harvest. For outsiders who did not know the tapu, taniwha could be dangerous. In some stories humans defeat a taniwha; other stories say taniwha shaped harbours and lakes.",
+  "gruss": {
+   "de": "Ich wache über diesen Ort. Zeig mir, ob du ihn achtest.",
+   "en": "I watch over this place. Show me whether you respect it."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was wird kleiner, je öfter man es wäscht?",
+    "en": "What gets smaller the more you wash it?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Stück Seife",
+     "Ein Hemd",
+     "Ein Stein"
+    ],
+    "en": [
+     "A bar of soap",
+     "A shirt",
+     "A stone"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, die Seife. Du denkst klar, du darfst weiter.",
+    "en": "Yes, soap. You think clearly, so you may pass."
+   },
+   "falsch": {
+    "de": "Nein. Denk an etwas, das beim Händewaschen schäumt.",
+    "en": "No. Think of something that foams when you wash your hands."
+   }
+  }
+ },
+ {
+  "id": "mo-o",
+  "name": {
+   "de": "Moʻo",
+   "en": "Moʻo"
+  },
+  "kultur": "Oceania",
+  "klasse": "beast",
+  "sterne": 2,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 6,
+   "mag": 7,
+   "int": 5,
+   "elu": 5,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Gestaltwandelnde, echsenartige Geister Hawaiis, die Teiche und Fischteiche bewachen; manche werden als Göttinnen verehrt.",
+   "en": "Shape-shifting, lizard-like spirits of Hawaii that guard pools and fishponds; some are revered as goddesses."
+  },
+  "summary": "Moʻo are shape-shifting, lizard-like spirits in Hawaiian tradition. Many were honoured as ʻaumakua, family guardian spirits.",
+  "traits": "Many Hawaiian fishponds were thought to be home to a moʻo. Hauwahine guards Kawainui Marsh, and Kihawahine is said to live at Mokuhinia and Violet Lake. When a moʻo dies, its petrified body becomes part of the landscape. Some moʻo also oppose the goddess Hiʻiaka, sister of the volcano goddess Pele.",
+  "gruss": {
+   "de": "Still, kleiner Gast. Dieser Teich gehört mir. Beantworte mir erst eine Frage.",
+   "en": "Quiet, little guest. This pond is mine. First answer one question."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Man sieht mich nicht, und doch bewege ich die Bäume. Was bin ich?",
+    "en": "You cannot see me, yet I move the trees. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Der Wind",
+     "Der Schatten",
+     "Die Sonne"
+    ],
+    "en": [
+     "The wind",
+     "The shadow",
+     "The sun"
+    ]
+   },
+   "geloest": {
+    "de": "Der Wind, ja. Du kennst die Welt gut.",
+    "en": "The wind, yes. You know the world well."
+   },
+   "falsch": {
+    "de": "Nein. Denk an etwas, das Wellen über das Wasser treibt.",
+    "en": "No. Think of what drives waves across the water."
+   }
+  }
+ },
+ {
+  "id": "mokele-mbembe",
+  "name": {
+   "de": "Mokele-mbembe",
+   "en": "Mokele-mbembe"
+  },
+  "kultur": "Africa",
+  "klasse": "beast",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 9,
+   "mag": 1,
+   "int": 1,
+   "elu": 8,
+   "soc": 0
+  },
+  "hintergrund": {
+   "de": "Geheimnisvolles Wassertier aus dem Kongobecken; wird oft wie ein Dinosaurier mit langem Hals gezeichnet, ohne dass es Beweise gibt.",
+   "en": "Mysterious water creature of the Congo Basin; often drawn like a long-necked dinosaur, though there is no proof it exists."
+  },
+  "summary": "Mokele-mbembe is a creature said to live in the rivers and swamps of the Congo Basin, mainly in the Republic of the Congo. It appears in stories of several Bantu peoples.",
+  "traits": "It is described as half elephant, half dragon, with a long neck, a tail and clawed feet. Nothing was ever found. One photo was probably a floating log, and in a 2001 BBC documentary Biaka people named a rhinoceros as the model.",
+  "gruss": {
+   "de": "Platsch! Ich bin groß und schüchtern. Löse mein Rätsel, dann zeige ich mich.",
+   "en": "Splash! I am big and shy. Solve my riddle and I will show myself."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was hat einen Hals, aber keinen Kopf?",
+    "en": "What has a neck but no head?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Flasche",
+     "Ein Fluss",
+     "Ein Stein"
+    ],
+    "en": [
+     "A bottle",
+     "A river",
+     "A stone"
+    ]
+   },
+   "geloest": {
+    "de": "Eine Flasche, genau! Mein Hals ist länger, aber das Rätsel ist gelöst.",
+    "en": "A bottle, exactly! My neck is longer, but the riddle is solved."
+   },
+   "falsch": {
+    "de": "Nein. Denk an etwas, aus dem man trinkt.",
+    "en": "No. Think of something you drink from."
+   }
+  }
+ },
+ {
+  "id": "tokoloshe",
+  "name": {
+   "de": "Tokoloshe",
+   "en": "Tokoloshe"
+  },
+  "kultur": "Africa",
+  "klasse": "wild",
+  "sterne": 1,
+  "gesinnung": -3,
+  "werte": {
+   "phy": 2,
+   "mag": 5,
+   "int": 4,
+   "elu": 7,
+   "soc": 2
+  },
+  "hintergrund": {
+   "de": "Kleiner, haariger Geist aus dem Glauben der Zulu und Xhosa, der Menschen nachts erschrecken soll; Betten stellt man auf Ziegel.",
+   "en": "Small, hairy spirit from Zulu and Xhosa belief, said to frighten people at night; people put their beds on bricks."
+  },
+  "summary": "The tokoloshe is a small, mischievous spirit in the belief of the Nguni peoples, which include the Zulu and Xhosa. It is called a dwarf-like water spirit.",
+  "traits": "The tokoloshe is described as a small, hairy creature, about hip-high. It can become invisible by drinking water or swallowing a stone. A higher bed gives protection, so people put the bed legs on bricks. According to the tales, a person with bad intentions sends it against an enemy; healers (sangomas) are said to be able to drive it away.",
+  "gruss": {
+   "de": "Hihi! Du siehst mich nicht, aber ich sehe dich. Komm ruhig näher.",
+   "en": "Hee hee! You cannot see me, but I see you. Come closer, if you like."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was kann man geben und trotzdem behalten?",
+    "en": "What can you give and still keep?"
+   },
+   "antworten": {
+    "de": [
+     "Sein Wort",
+     "Einen Stein",
+     "Ein Lied"
+    ],
+    "en": [
+     "Your word",
+     "A stone",
+     "A song"
+    ]
+   },
+   "geloest": {
+    "de": "Hihi, richtig! Dein Wort gehört dir, auch wenn du es gegeben hast.",
+    "en": "Hee hee, right! Your word is yours, even once you have given it."
+   },
+   "falsch": {
+    "de": "Nein! Denk an etwas, das man versprechen kann.",
+    "en": "No! Think of something you can promise."
+   }
+  }
+ },
+ {
+  "id": "inkanyamba",
+  "name": {
+   "de": "Inkanyamba",
+   "en": "Inkanyamba"
+  },
+  "kultur": "Africa",
+  "klasse": "beast",
+  "sterne": 1,
+  "gesinnung": -2,
+  "werte": {
+   "phy": 8,
+   "mag": 6,
+   "int": 3,
+   "elu": 5,
+   "soc": 0
+  },
+  "hintergrund": {
+   "de": "Riesige Schlange mit Pferdekopf aus südafrikanischen Sagen, die im Becken der Howick-Fälle wohnen und Stürme herbeirufen soll.",
+   "en": "Giant serpent with a horse-like head from South African legend, said to live in the pool of Howick Falls and call up storms."
+  },
+  "summary": "The Inkanyamba is a serpent-like creature in South African legend, especially among the Zulu. Its name is often translated \"snake cloud\", a reference to tornadoes.",
+  "traits": "It is mostly described with a snake body and a horse-like or dragon-like head. The Howick Falls version is said to have seven heads. It is linked to tornadoes, storms and hail and is most active in summer. Shiny corrugated metal roofs are said to attract it, and its anger is said to cause the summer storms. If it is calmed, the tales say, rain and fertility follow.",
+  "gruss": {
+   "de": "Grrr! Das Wetter gehorcht mir. Wage dich nicht zu nah an mein Becken.",
+   "en": "Grrr! The weather obeys me. Do not come too near my pool."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was hat Blätter, ist aber kein Baum?",
+    "en": "What has leaves but is not a tree?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Buch",
+     "Ein Strauch",
+     "Ein Regenschirm"
+    ],
+    "en": [
+     "A book",
+     "A bush",
+     "An umbrella"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Du liest gut, sogar das Wetter.",
+    "en": "Right! You read well, even the weather."
+   },
+   "falsch": {
+    "de": "Nein. Denk an etwas mit Seiten, das man aufschlägt.",
+    "en": "No. Think of something with pages that you open."
+   }
+  }
+ },
+ {
+  "id": "mamlambo",
+  "name": {
+   "de": "Mamlambo",
+   "en": "Mamlambo"
+  },
+  "kultur": "Africa",
+  "klasse": "beast",
+  "sterne": 1,
+  "gesinnung": -3,
+  "werte": {
+   "phy": 7,
+   "mag": 4,
+   "int": 2,
+   "elu": 6,
+   "soc": 0
+  },
+  "hintergrund": {
+   "de": "Riesiges schlangenartiges Flusswesen mit Pferdekopf aus Südafrika; 1997 machten Dorfbewohner es für Todesfälle im Fluss verantwortlich.",
+   "en": "Giant snake-like river creature with a horse head from South Africa; in 1997 villagers blamed it for deaths in the river."
+  },
+  "summary": "The Mamlambo is a giant, snake-like river creature from South African tradition. It is also called a river goddess and is linked to the Zulu.",
+  "traits": "Several people died in the river at that time, and villagers blamed the Mamlambo. The police had a different, natural explanation. The researcher Felicity Wood reads the Mamlambo as a picture of wealth and Western materialism, of lost village community and inequality.",
+  "gruss": {
+   "de": "Zisch! Mein Fluss, meine Regeln. Wer mir Wohlstand verspricht, der kommt nicht leicht davon.",
+   "en": "Hiss! My river, my rules. Whoever promises me wealth does not get off lightly."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was kann man fangen, aber nicht werfen?",
+    "en": "What can you catch but not throw?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Erkältung",
+     "Einen Fisch",
+     "Einen Ball"
+    ],
+    "en": [
+     "A cold",
+     "A fish",
+     "A ball"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Pass auf dich auf, wenn du nass wirst.",
+    "en": "Right! Look after yourself when you get wet."
+   },
+   "falsch": {
+    "de": "Nein. Denk an etwas, das man sich im Regen holen kann.",
+    "en": "No. Think of something you can get in the rain."
+   }
+  }
+ },
+ {
+  "id": "mishipeshu-underwater-panther",
+  "name": {
+   "de": "Mishipeshu (Unterwasserpanther)",
+   "en": "Mishipeshu (Underwater panther)"
+  },
+  "kultur": "Americas",
+  "klasse": "beast",
+  "sterne": 2,
+  "gesinnung": -2,
+  "werte": {
+   "phy": 7,
+   "mag": 7,
+   "int": 5,
+   "elu": 6,
+   "soc": 1
+  },
+  "hintergrund": {
+   "de": "Gehörntes Wasserwesen der Anishinaabe mit Katzenkörper und Schuppen. Es bewacht das Kupfer in den Tiefen der Seen.",
+   "en": "Horned water being of the Anishinaabe with a cat's body and scales. It guards the copper in the depths of the lakes."
+  },
+  "summary": "Mishipeshu, often translated as 'Great Lynx', is a powerful water being in Anishinaabe and Ojibwe tradition. It lives in deep lakes and rivers.",
+  "traits": "Mishipeshu can stir up storms and currents and tip over canoes. It is seen as the rival of the Thunderbird, the master of the air. It guards the copper of Lake Superior; taking copper from its territory was taboo. Anyone who wanted to cross a lake tried to calm the being with an offering. Some traditions also see it as a protector.",
+  "gruss": {
+   "de": "Du stehst an meinem Wasser, Fremde. Zeig mir, dass du Respekt hast.",
+   "en": "You stand at my water, stranger. Show me that you have respect."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe Zähne, aber ich beiße nie. Was bin ich?",
+    "en": "I have teeth but I never bite. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Kamm",
+     "Ein Zaun",
+     "Ein Stein"
+    ],
+    "en": [
+     "A comb",
+     "A fence",
+     "A stone"
+    ]
+   },
+   "geloest": {
+    "de": "Gut. Du kennst die Dinge am Ufer. Fahr in Frieden.",
+    "en": "Good. You know the things on the shore. Travel in peace."
+   },
+   "falsch": {
+    "de": "Nein. Das Wasser vergisst solche Antworten nicht.",
+    "en": "No. The water does not forget such answers."
+   }
+  }
+ },
+ {
+  "id": "amaru",
+  "name": {
+   "de": "Amaru",
+   "en": "Amaru"
+  },
+  "kultur": "Americas",
+  "klasse": "beast",
+  "sterne": 3,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 8,
+   "mag": 8,
+   "int": 7,
+   "elu": 4,
+   "soc": 1
+  },
+  "hintergrund": {
+   "de": "Riesige Schlange der Anden, oft zweiköpfig, die tief unten in Seen und Flüssen lebt und Welten verbindet.",
+   "en": "Giant serpent of the Andes, often two-headed, living deep in lakes and rivers and linking worlds."
+  },
+  "summary": "The Amaru is a giant serpent or dragon from the mythology of the Andes. In Aymara it is also called Katari and is known as the 'cosmic serpent'.",
+  "traits": "It is tied to rainbows, storms, hail and the water that irrigates the fields, and is usually seen as kindly, but not always. Among the Huanca of the Mantaro Valley it is told that the god Wiracocha made two Amarus, one dark and one white. After their battle, the dying serpents became two mountain ranges. During thunderstorms, farmers wave their hats so that heroes will drive the Amaru away when it tries to scatter hail on the crops.",
+  "gruss": {
+   "de": "Sss... Zwei Köpfe sehen mehr als einer. Was suchst du an meinem Wasser?",
+   "en": "Sss... Two heads see more than one. What do you seek at my water?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich lebe, wenn man mich füttert, und sterbe, wenn man mir Wasser gibt. Was bin ich?",
+    "en": "I live when you feed me, and I die when you give me water. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Feuer",
+     "Eine Pflanze",
+     "Eine Schlange"
+    ],
+    "en": [
+     "A fire",
+     "A plant",
+     "A snake"
+    ]
+   },
+   "geloest": {
+    "de": "Sss... Ein Feuer, ja. Selbst ich, Herr des Wassers, muss es achten. Geh in Frieden.",
+    "en": "Sss... A fire, yes. Even I, lord of the waters, must respect it. Go in peace."
+   },
+   "falsch": {
+    "de": "Sss... Nein. Mein Wasser würde es löschen. Denk noch einmal nach.",
+    "en": "Sss... No. My water would put it out. Think again."
+   }
+  }
+ },
+ {
+  "id": "boto",
+  "name": {
+   "de": "Boto",
+   "en": "Boto"
+  },
+  "kultur": "Americas",
+  "klasse": "folk",
+  "sterne": 3,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 4,
+   "mag": 6,
+   "int": 6,
+   "elu": 7,
+   "soc": 6
+  },
+  "hintergrund": {
+   "de": "Der rosa Amazonas-Flussdelfin, der sich der Sage nach als Mann mit Hut an Land verwandelt.",
+   "en": "The pink Amazon river dolphin, which in legend turns into a man with a hat on land."
+  },
+  "summary": "The boto is a pink river dolphin from the Amazon. In the legends of northern Brazil it can turn into a human and come ashore.",
+  "traits": "According to tradition, the transformed boto wears a hat to hide the hole on its head through which it breathes. The legend also speaks of the Encante, a golden city under water that it is said to rule. The boto is seen as enchanted, and people sometimes say a child had a boto for a father.",
+  "gruss": {
+   "de": "Guten Abend! Ja, der Hut bleibt auf. Das ist so Mode bei mir. Wollen wir ein Rätsel versuchen?",
+   "en": "Good evening! Yes, the hat stays on. That is simply my style. Shall we try a riddle?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was gehört dir, wird aber von anderen öfter benutzt als von dir?",
+    "en": "What belongs to you but is used by others more than by you?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Name",
+     "Dein Hut",
+     "Dein Schatten"
+    ],
+    "en": [
+     "Your name",
+     "Your hat",
+     "Your shadow"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Dein Name. Meinen verrate ich dir nicht, aber du hast mich ertappt. Gute Nacht!",
+    "en": "Right! Your name. I will not tell you mine, but you have caught me out. Good night!"
+   },
+   "falsch": {
+    "de": "Falsch geraten! Aber der Fluss trägt dich nicht fort, keine Angst.",
+    "en": "Wrong guess! But the river will not carry you off, do not worry."
+   }
+  }
+ },
+ {
+  "id": "el-moh-n",
+  "name": {
+   "de": "El Mohán",
+   "en": "El Mohán"
+  },
+  "kultur": "Americas",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 5,
+   "mag": 6,
+   "int": 5,
+   "elu": 6,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Behaarter Flussmann Kolumbiens, der in Höhlen am Ufer haust und Fischer und Bootsleute erschreckt.",
+   "en": "Hairy river man of Colombia who lives in caves by the bank and scares fishermen and boatmen."
+  },
+  "summary": "El Mohán is a being from the legends of Colombia, mostly from the Tolima and Huila area on the Magdalena River. He is seen as lord of the waters.",
+  "traits": "He scares people who work at the river with loud shouting and laughter: fishermen, boatmen and washerwomen. The stories differ from place to place. In Cundinamarca he plays the guitar or flute, in Tolima he travels on a raft and smokes tobacco against the mosquitoes.",
+  "gruss": {
+   "de": "Hahaha! Haben dich meine Haare erschreckt? Das ist mein Fluss, kleiner Mensch!",
+   "en": "Hahaha! Did my hair frighten you? This is my river, little human!"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr davon da ist, desto weniger siehst du. Was ist es?",
+    "en": "The more of it there is, the less you can see. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Dunkelheit",
+     "Hunger",
+     "Wissen"
+    ],
+    "en": [
+     "Darkness",
+     "Hunger",
+     "Knowledge"
+    ]
+   },
+   "geloest": {
+    "de": "Ho ho, du bist ein Kluger! In der Nacht am Fluss weiß ich das gut. Ich lasse dich passieren.",
+    "en": "Ho ho, you are a clever one! At the river by night I know that well. I will let you pass."
+   },
+   "falsch": {
+    "de": "Hahaha! Falsch! Aber ich bin heute gnädig.",
+    "en": "Hahaha! Wrong! But I am merciful today."
+   }
+  }
+ },
+ {
+  "id": "ogopogo",
+  "name": {
+   "de": "Ogopogo",
+   "en": "Ogopogo"
+  },
+  "kultur": "Modern folklore",
+  "klasse": "beast",
+  "sterne": 2,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 8,
+   "mag": 4,
+   "int": 4,
+   "elu": 7,
+   "soc": 1
+  },
+  "hintergrund": {
+   "de": "Schlangenartiges Seeungeheuer im Okanagan Lake in Kanada, das die Syilx als Wassergeist n'ha-a-itk kennen.",
+   "en": "Serpent-like lake monster in Okanagan Lake, Canada, known to the Syilx as the water spirit n'ha-a-itk."
+  },
+  "summary": "The Ogopogo is an alleged lake monster in Okanagan Lake in British Columbia, Canada. It is described as a dark serpent up to 15 metres long.",
+  "traits": "Witnesses report dark, smooth skin and a body that undulates. The oldest account cited is from Susan Allison in 1872. Researchers think many sightings are otters, waterfowl, beavers, floating logs or waterspouts. Searches with sonar and underwater cameras found no proof.",
+  "gruss": {
+   "de": "Blubb... Der See ist tief, und ich bin lang. Magst du ein Rätsel?",
+   "en": "Blub... The lake is deep, and I am long. Do you like a riddle?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was geht um die ganze Welt, bleibt aber immer in seiner Ecke?",
+    "en": "What travels all around the world but always stays in its corner?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Briefmarke",
+     "Ein Kompass",
+     "Ein Globus"
+    ],
+    "en": [
+     "A stamp",
+     "A compass",
+     "A globe"
+    ]
+   },
+   "geloest": {
+    "de": "Genau! Ich selbst bleibe im See, aber meine Geschichte reist weit.",
+    "en": "Exactly! I stay in my lake, but my story travels far."
+   },
+   "falsch": {
+    "de": "Blubb! Falsch. Die Briefmarke klebt in ihrer Ecke und lacht.",
+    "en": "Blub! Wrong. The stamp sits in its corner and laughs."
+   }
+  }
+ },
+ {
+  "id": "champ",
+  "name": {
+   "de": "Champ",
+   "en": "Champ"
+  },
+  "kultur": "Modern folklore",
+  "klasse": "beast",
+  "sterne": 1,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 8,
+   "mag": 1,
+   "int": 2,
+   "elu": 8,
+   "soc": 1
+  },
+  "hintergrund": {
+   "de": "Angebliches Seeungeheuer im Lake Champlain zwischen den USA und Kanada. Beweise gibt es bis heute keine.",
+   "en": "Alleged lake monster in Lake Champlain between the USA and Canada. There is still no proof."
+  },
+  "summary": "Champ is an alleged lake monster in Lake Champlain, which lies between New York, Vermont and Québec. Its existence is not proven.",
+  "traits": "The showman P. T. Barnum offered rewards for catching it in 1873 and 1887. The most famous photo was taken by Sandra Mansi in 1977: it shows an animal with a long neck, but the negative was lost and the place is unclear; it may be a log. Underwater recordings from 2003 sounded like dolphins or belugas, which do not live in the lake.",
+  "gruss": {
+   "de": "Plitsch! Siehst du mich? Nein? Dann gibt es mich vielleicht gar nicht... oder doch?",
+   "en": "Splash! Can you see me? No? Then maybe I do not exist... or do I?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was hat ein Auge, kann aber nicht sehen?",
+    "en": "What has an eye but cannot see?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Nadel",
+     "Ein Fisch",
+     "Eine Kartoffel"
+    ],
+    "en": [
+     "A needle",
+     "A fish",
+     "A potato"
+    ]
+   },
+   "geloest": {
+    "de": "Genau! Du hast scharfe Augen. Plitsch!",
+    "en": "Exactly! You have sharp eyes. Splash!"
+   },
+   "falsch": {
+    "de": "Nein! Denk ans Nähen.",
+    "en": "No! Think of sewing."
+   }
+  }
+ },
+ {
+  "id": "asrai",
+  "name": {
+   "de": "Asrai",
+   "en": "Asrai"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 1,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 1,
+   "mag": 3,
+   "int": 4,
+   "elu": 8,
+   "soc": 1
+  },
+  "hintergrund": {
+   "de": "Scheue Wasserfee, die in der Sonne zu einer Pfütze zerfließt. Ihre Geschichte ist erst etwa 150 Jahre alt.",
+   "en": "Shy water fairy that melts into a puddle in sunlight. Her story is only about 150 years old."
+  },
+  "summary": "The asrai is a shy water fairy that cannot survive capture or sunlight. She is one of the young legendary figures of England.",
+  "traits": "According to Tongue, asrai are very beautiful, with webbed feet and green hair. They surface only once every hundred years to bathe in moonlight. In the best-known story a fisherman catches an asrai. Her cold, wet touch leaves a lasting scar, and in sunlight she melts into a puddle in his boat.",
+  "gruss": {
+   "de": "Psst... leise, bitte. Ich mag das Licht nicht. Magst du ein Rätsel im Mondschein?",
+   "en": "Shh... quietly, please. I do not like the light. Would you like a riddle in the moonlight?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich werde größer, je mehr du von mir wegnimmst. Was bin ich?",
+    "en": "I get bigger the more you take away from me. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Loch",
+     "Ein Schatten",
+     "Ein Teich"
+    ],
+    "en": [
+     "A hole",
+     "A shadow",
+     "A pond"
+    ]
+   },
+   "geloest": {
+    "de": "Ja, ein Loch! Du bist klug. Nun lass mich im Dunkeln.",
+    "en": "Yes, a hole! You are clever. Now leave me in the dark."
+   },
+   "falsch": {
+    "de": "Nein... aber ich verzeihe dir. Sprich leise.",
+    "en": "No... but I forgive you. Speak softly."
+   }
+  }
+ },
+ {
+  "id": "dragon-human-form",
+  "name": {
+   "de": "Drache in Menschengestalt",
+   "en": "Dragon in human form"
+  },
+  "kultur": "East Asia",
+  "klasse": "folk",
+  "sterne": 3,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 7,
+   "mag": 8,
+   "int": 8,
+   "elu": 7,
+   "soc": 5
+  },
+  "hintergrund": {
+   "de": "Chinesische Drachen und Drachenkönige der Meere, die Regen bringen und sich in Erzählungen auch als Menschen zeigen können.",
+   "en": "Chinese dragons and Dragon Kings of the seas, who bring rain and in tales may also appear as people."
+  },
+  "summary": "In East Asia, dragons are gods of water and weather. The Dragon Kings of the four seas are often shown in human-like form, and in tales and fantasy dragons can also appear as people.",
+  "traits": "In times of drought or flood, people brought offerings to the dragon god and asked for rain or for it to stop. In pictures the Dragon King often wears a king's robe, but has a dragon's head. Tales also say that dragons take human shape. A dragon's daughter, Longnü, appears in a Buddhist text, where she attains enlightenment.",
+  "gruss": {
+   "de": "Sei gegrüßt, Wanderer. Ich bin nur ein einfacher Reisender, nicht wahr? Reich mir ein wenig Brot, und wir sehen weiter.",
+   "en": "Greetings, wanderer. I am just a simple traveller, am I not? Share a little bread, and we will see."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ein Mann schaut auf ein Bild und sagt: »Geschwister habe ich keine, aber der Vater dieses Mannes ist der Sohn meines Vaters.« Wer ist auf dem Bild?",
+    "en": "A man looks at a picture and says: 'Brothers and sisters I have none, but that man's father is my father's son.' Who is in the picture?"
+   },
+   "antworten": {
+    "de": [
+     "Sein eigener Sohn",
+     "Er selbst",
+     "Sein Vater"
+    ],
+    "en": [
+     "His own son",
+     "Himself",
+     "His father"
+    ]
+   },
+   "geloest": {
+    "de": "Gut gedacht! Du siehst klarer als ein Fluss im Frühling.",
+    "en": "Well thought! You see more clearly than a river in spring."
+   },
+   "falsch": {
+    "de": "Nicht ganz. Denk noch einmal: Wer ist der Sohn deines Vaters, wenn du keine Geschwister hast?",
+    "en": "Not quite. Think again: who is your father's son if you have no siblings?"
+   }
+  }
+ },
+ {
+  "id": "shellycoat",
+  "name": {
+   "de": "Shellycoat",
+   "en": "Shellycoat"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 3,
+   "mag": 3,
+   "int": 4,
+   "elu": 7,
+   "soc": 6
+  },
+  "hintergrund": {
+   "de": "Schottischer Bachgeist im klappernden Muschelmantel, der Wanderer zum Spaß in die Irre führt.",
+   "en": "Scottish stream spirit in a rattling coat of shells that leads travellers astray for fun."
+  },
+  "summary": "The shellycoat is a mischievous water spirit from Scotland and northern England. It haunts rivers and streams, mostly on Scotland's east coast.",
+  "traits": "Compared with the kelpie it is rather harmless. It leads travellers astray, especially if they trespass in its territory. A well-known prank: it cries out as if drowning, then laughs like a horse when someone rushes to help. If it is not respected, it may start a fight. It is said that it cannot cross running water and leaves women with children alone.",
+  "gruss": {
+   "de": "Klipper-klapper! Hihi, erschrocken? Ich rufe nur mal: Hilfe, Hilfe! ... Nein, war ein Scherz!",
+   "en": "Clitter-clatter! Hehe, startled? I only shout: help, help! ... No, just a joke!"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe Hände, aber ich kann nicht klatschen. Was bin ich?",
+    "en": "I have hands but I cannot clap. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Uhr",
+     "Eine Glocke",
+     "Ein Schuh"
+    ],
+    "en": [
+     "A clock",
+     "A bell",
+     "A shoe"
+    ]
+   },
+   "geloest": {
+    "de": "Eine Uhr! Tick-tack, du hast mich ertappt. Klipper-klapper!",
+    "en": "A clock! Tick-tock, you have caught me. Clitter-clatter!"
+   },
+   "falsch": {
+    "de": "Hihi, falsch! Klipper-klapper, versuch es noch einmal.",
+    "en": "Hehe, wrong! Clitter-clatter, try again."
+   }
+  }
+ }
+]

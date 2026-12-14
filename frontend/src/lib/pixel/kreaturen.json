@@ -7,13 +7,20 @@
   "nordland": "Nordland",
   "geisterburg": "Geisterburg",
   "oase": "Wüstenoase",
-  "fantasie": "Fantasie"
+  "fantasie": "Fantasie",
+  "savanne": "Savanne",
+  "riff": "Korallenriff",
+  "wald": "Wald",
+  "arktis": "Arktis",
+  "dschungel": "Dschungel",
+  "urzeit": "Urzeit"
  },
  "zeilen": [
   "ruhig",
   "bewegen",
   "aktion",
-  "ausruhen"
+  "ausruhen",
+  "bewegen2"
  ],
  "kreaturen": [
   {
@@ -25,6 +32,7 @@
    "fuss": 61,
    "mass": 55,
    "groesse": 0.09,
+   "ruht": true,
    "buehne": 0.42,
    "buehneFuss": 61
   },
@@ -37,6 +45,7 @@
    "fuss": 61,
    "mass": 50,
    "groesse": 0.06,
+   "ruht": true,
    "buehne": 0.308,
    "buehneFuss": 61
   },
@@ -50,6 +59,7 @@
    "fliegt": true,
    "mass": 37,
    "groesse": 0.05,
+   "ruht": true,
    "buehne": 0.347,
    "buehneFuss": 61
   },
@@ -63,6 +73,7 @@
    "fliegt": true,
    "mass": 46,
    "groesse": 0.07,
+   "ruht": true,
    "buehne": 0.39,
    "buehneFuss": 61
   },
@@ -76,6 +87,7 @@
    "fliegt": true,
    "mass": 50,
    "groesse": 0.06,
+   "ruht": true,
    "buehne": 0.308,
    "buehneFuss": 61
   },
@@ -86,9 +98,10 @@
    "seltenheit": "haeufig",
    "info": "Die Kölner Heinzelmännchen erledigten nachts heimlich die Arbeit der Leute.",
    "fuss": 61,
-   "mass": 53,
+   "mass": 52,
    "groesse": 0.09,
-   "buehne": 0.436,
+   "ruht": true,
+   "buehne": 0.444,
    "buehneFuss": 61
   },
   {
@@ -100,6 +113,7 @@
    "fuss": 61,
    "mass": 56,
    "groesse": 0.1,
+   "ruht": true,
    "buehne": 0.458,
    "buehneFuss": 61
   },
@@ -112,6 +126,7 @@
    "fuss": 61,
    "mass": 53,
    "groesse": 0.1,
+   "ruht": true,
    "buehne": 0.484,
    "buehneFuss": 61
   },
@@ -124,6 +139,7 @@
    "fuss": 61,
    "mass": 57,
    "groesse": 0.1,
+   "ruht": true,
    "buehne": 0.45,
    "buehneFuss": 61
   },
@@ -136,6 +152,7 @@
    "fuss": 61,
    "mass": 57,
    "groesse": 0.144,
+   "ruht": true,
    "buehne": 0.648,
    "buehneFuss": 61
   },
@@ -148,6 +165,7 @@
    "fuss": 61,
    "mass": 62,
    "groesse": 0.158,
+   "ruht": true,
    "buehne": 0.654,
    "buehneFuss": 61
   },
@@ -160,6 +178,7 @@
    "fuss": 61,
    "mass": 53,
    "groesse": 0.144,
+   "ruht": true,
    "buehne": 0.697,
    "buehneFuss": 61
   },
@@ -172,6 +191,7 @@
    "fuss": 61,
    "mass": 56,
    "groesse": 0.144,
+   "ruht": true,
    "buehne": 0.66,
    "buehneFuss": 61
   },
@@ -182,9 +202,10 @@
    "seltenheit": "ungewoehnlich",
    "info": "Goblins sind freche Unholde aus englischen Volksmärchen.",
    "fuss": 61,
-   "mass": 46,
+   "mass": 45,
    "groesse": 0.113,
-   "buehne": 0.63,
+   "zweit": "rennen",
+   "buehne": 0.644,
    "buehneFuss": 61
   },
   {
@@ -196,6 +217,7 @@
    "fuss": 61,
    "mass": 57,
    "groesse": 0.144,
+   "ruht": true,
    "buehne": 0.648,
    "buehneFuss": 61
   },
@@ -206,9 +228,10 @@
    "seltenheit": "ungewoehnlich",
    "info": "Halb Eule, halb Bär: ein Wesen aus Fantasy-Rollenspielen.",
    "fuss": 61,
-   "mass": 54,
+   "mass": 45,
    "groesse": 0.144,
-   "buehne": 0.684,
+   "zweit": "fliegen",
+   "buehne": 0.821,
    "buehneFuss": 61
   },
   {
@@ -220,6 +243,7 @@
    "fuss": 61,
    "mass": 50,
    "groesse": 0.1,
+   "ruht": true,
    "buehne": 0.513,
    "buehneFuss": 61
   },
@@ -232,6 +256,7 @@
    "fuss": 61,
    "mass": 61,
    "groesse": 0.08,
+   "ruht": true,
    "buehne": 0.336,
    "buehneFuss": 61
   },
@@ -244,6 +269,7 @@
    "fuss": 61,
    "mass": 56,
    "groesse": 0.194,
+   "zweit": "rennen",
    "buehne": 0.889,
    "buehneFuss": 61
   },
@@ -256,6 +282,7 @@
    "fuss": 61,
    "mass": 57,
    "groesse": 0.18,
+   "zweit": "rennen",
    "buehne": 0.81,
    "buehneFuss": 61
   },
@@ -267,7 +294,8 @@
    "info": "Wandelnde Bäume gibt es in vielen Sagen – sie bewegen sich nur ganz langsam.",
    "fuss": 61,
    "mass": 58,
-   "groesse": 0.288
+   "groesse": 0.288,
+   "zweit": "rennen"
   },
   {
    "id": "hobgoblin",
@@ -290,6 +318,7 @@
    "fuss": 61,
    "mass": 52,
    "groesse": 0.124,
+   "ruht": true,
    "buehne": 0.612,
    "buehneFuss": 61
   },
@@ -301,7 +330,8 @@
    "info": "Das Einhorn ist das Wappentier Schottlands.",
    "fuss": 61,
    "mass": 46,
-   "groesse": 0.173
+   "groesse": 0.173,
+   "ruht": true
   },
   {
    "id": "erlkoenig",
@@ -312,6 +342,7 @@
    "fuss": 61,
    "mass": 58,
    "groesse": 0.158,
+   "ruht": true,
    "buehne": 0.699,
    "buehneFuss": 61
   },
@@ -325,6 +356,7 @@
    "fliegt": true,
    "mass": 48,
    "groesse": 0.07,
+   "ruht": true,
    "buehne": 0.374,
    "buehneFuss": 61
   },
@@ -335,9 +367,10 @@
    "seltenheit": "haeufig",
    "info": "In Ostasien erzählt man, im Mondgesicht sei ein Hase zu sehen, der Reiskuchen stampft.",
    "fuss": 61,
-   "mass": 57,
+   "mass": 54,
    "groesse": 0.09,
-   "buehne": 0.405,
+   "ruht": true,
+   "buehne": 0.427,
    "buehneFuss": 61
   },
   {
@@ -350,6 +383,7 @@
    "fliegt": true,
    "mass": 53,
    "groesse": 0.1,
+   "ruht": true,
    "buehne": 0.484,
    "buehneFuss": 61
   },
@@ -363,6 +397,7 @@
    "fliegt": true,
    "mass": 49,
    "groesse": 0.1,
+   "ruht": true,
    "buehne": 0.523,
    "buehneFuss": 61
   },
@@ -386,9 +421,9 @@
    "seltenheit": "ungewoehnlich",
    "info": "Das geflügelte Pferd Pegasus ist auch ein Sternbild am Herbsthimmel.",
    "fuss": 61,
-   "fliegt": true,
    "mass": 48,
-   "groesse": 0.18
+   "groesse": 0.18,
+   "zweit": "fliegen"
   },
   {
    "id": "hippogreif",
@@ -397,9 +432,9 @@
    "seltenheit": "ungewoehnlich",
    "info": "Vorne Adler, hinten Pferd – erfunden vom italienischen Dichter Ariosto.",
    "fuss": 61,
-   "fliegt": true,
    "mass": 51,
-   "groesse": 0.187
+   "groesse": 0.187,
+   "zweit": "fliegen"
   },
   {
    "id": "roc",
@@ -408,9 +443,9 @@
    "seltenheit": "selten",
    "info": "In »Tausendundeine Nacht« trägt der Riesenvogel Roch Elefanten durch die Luft.",
    "fuss": 61,
-   "fliegt": true,
    "mass": 54,
-   "groesse": 0.245
+   "groesse": 0.245,
+   "flug": true
   },
   {
    "id": "donnervogel",
@@ -419,9 +454,9 @@
    "seltenheit": "selten",
    "info": "Bei vielen indigenen Völkern Nordamerikas macht der Donnervogel mit seinen Flügeln das Gewitter.",
    "fuss": 61,
-   "fliegt": true,
    "mass": 48,
-   "groesse": 0.216
+   "groesse": 0.216,
+   "flug": true
   },
   {
    "id": "qilin",
@@ -432,6 +467,7 @@
    "fuss": 61,
    "mass": 54,
    "groesse": 0.18,
+   "ruht": true,
    "buehne": 0.855,
    "buehneFuss": 61
   },
@@ -442,11 +478,11 @@
    "seltenheit": "episch",
    "info": "Der Phönix verbrennt am Ende seines Lebens und steigt aus der Asche neu empor.",
    "fuss": 61,
-   "fliegt": true,
-   "mass": 59,
+   "mass": 48,
    "groesse": 0.14,
-   "buehne": 0.609,
-   "buehneFuss": 61
+   "flug": true,
+   "buehne": 0.748,
+   "buehneFuss": 62
   },
   {
    "id": "fenghuang",
@@ -455,9 +491,9 @@
    "seltenheit": "episch",
    "info": "Der chinesische Glücksvogel steht für Harmonie – oft zusammen mit dem Drachen.",
    "fuss": 61,
-   "fliegt": true,
    "mass": 51,
    "groesse": 0.144,
+   "flug": true,
    "buehne": 0.724,
    "buehneFuss": 61
   },
@@ -470,7 +506,8 @@
    "fuss": 61,
    "fliegt": true,
    "mass": 55,
-   "groesse": 0.245
+   "groesse": 0.245,
+   "ruht": true
   },
   {
    "id": "zwerg",
@@ -481,6 +518,7 @@
    "fuss": 61,
    "mass": 51,
    "groesse": 0.124,
+   "ruht": true,
    "buehne": 0.624,
    "buehneFuss": 61
   },
@@ -493,6 +531,7 @@
    "fuss": 61,
    "mass": 50,
    "groesse": 0.113,
+   "ruht": true,
    "buehne": 0.58,
    "buehneFuss": 61
   },
@@ -505,6 +544,7 @@
    "fuss": 61,
    "mass": 59,
    "groesse": 0.124,
+   "ruht": true,
    "buehne": 0.539,
    "buehneFuss": 61
   },
@@ -515,9 +555,9 @@
    "seltenheit": "haeufig",
    "info": "Wasserspeier an Kirchen leiten Regenwasser ab – und sollen böse Geister fernhalten.",
    "fuss": 61,
-   "fliegt": true,
    "mass": 52,
    "groesse": 0.119,
+   "zweit": "fliegen",
    "buehne": 0.587,
    "buehneFuss": 61
   },
@@ -528,9 +568,10 @@
    "seltenheit": "haeufig",
    "info": "Orks wurden durch die Bücher von J. R. R. Tolkien bekannt.",
    "fuss": 61,
-   "mass": 53,
+   "mass": 52,
    "groesse": 0.158,
-   "buehne": 0.765,
+   "zweit": "rennen",
+   "buehne": 0.779,
    "buehneFuss": 62
   },
   {
@@ -541,7 +582,8 @@
    "info": "Der einäugige Riese Polyphem sperrte in der Odyssee Odysseus in seine Höhle.",
    "fuss": 61,
    "mass": 55,
-   "groesse": 0.23
+   "groesse": 0.23,
+   "ruht": true
   },
   {
    "id": "oger",
@@ -551,7 +593,8 @@
    "info": "Oger sind Menschenfresser-Riesen aus französischen Märchen – meist ziemlich dumm.",
    "fuss": 61,
    "mass": 56,
-   "groesse": 0.216
+   "groesse": 0.216,
+   "ruht": true
   },
   {
    "id": "kokatrix",
@@ -560,7 +603,6 @@
    "seltenheit": "ungewoehnlich",
    "info": "Halb Hahn, halb Drache: Nach mittelalterlichen Sagen schlüpft sie aus einem Hahnenei.",
    "fuss": 61,
-   "fliegt": true,
    "mass": 51,
    "groesse": 0.119,
    "links": true,
@@ -576,6 +618,7 @@
    "fuss": 61,
    "mass": 50,
    "groesse": 0.144,
+   "ruht": true,
    "buehne": 0.739,
    "buehneFuss": 61
   },
@@ -596,9 +639,9 @@
    "seltenheit": "selten",
    "info": "Löwenleib, Flügel, Stachelschwanz: ein persisches Fabelwesen.",
    "fuss": 61,
-   "fliegt": true,
    "mass": 50,
-   "groesse": 0.194
+   "groesse": 0.194,
+   "zweit": "fliegen"
   },
   {
    "id": "kerberos",
@@ -608,7 +651,8 @@
    "info": "Der dreiköpfige Hund bewachte in der griechischen Sage den Eingang zur Unterwelt.",
    "fuss": 61,
    "mass": 48,
-   "groesse": 0.194
+   "groesse": 0.194,
+   "ruht": true
   },
   {
    "id": "drache",
@@ -617,9 +661,9 @@
    "seltenheit": "episch",
    "info": "Ein roter Drache ist das Wappentier von Wales.",
    "fuss": 61,
-   "fliegt": true,
-   "mass": 38,
-   "groesse": 0.259
+   "mass": 39,
+   "groesse": 0.259,
+   "flug": true
   },
   {
    "id": "feuerdrache",
@@ -629,7 +673,8 @@
    "info": "Europäische Drachen speien Feuer und hüten Schätze.",
    "fuss": 61,
    "mass": 49,
-   "groesse": 0.259
+   "groesse": 0.259,
+   "ruht": true
   },
   {
    "id": "jabberwock",
@@ -638,9 +683,9 @@
    "seltenheit": "episch",
    "info": "Ein Ungeheuer aus einem Unsinnsgedicht von Lewis Carroll (»Alice hinter den Spiegeln«).",
    "fuss": 61,
-   "fliegt": true,
    "mass": 53,
-   "groesse": 0.245
+   "groesse": 0.245,
+   "zweit": "fliegen"
   },
   {
    "id": "kappa",
@@ -651,6 +696,7 @@
    "fuss": 61,
    "mass": 48,
    "groesse": 0.1,
+   "ruht": true,
    "buehne": 0.534,
    "buehneFuss": 61
   },
@@ -663,6 +709,7 @@
    "fuss": 61,
    "mass": 41,
    "groesse": 0.119,
+   "ruht": true,
    "links": true,
    "buehne": 0.744,
    "buehneFuss": 62
@@ -676,6 +723,7 @@
    "fuss": 61,
    "mass": 54,
    "groesse": 0.113,
+   "ruht": true,
    "buehne": 0.537,
    "buehneFuss": 61
   },
@@ -688,6 +736,7 @@
    "fuss": 61,
    "mass": 60,
    "groesse": 0.124,
+   "ruht": true,
    "buehne": 0.53,
    "buehneFuss": 61
   },
@@ -698,9 +747,10 @@
    "seltenheit": "ungewoehnlich",
    "info": "Selkies sind Robben, die an Land ihr Fell ablegen – eine Sage von den schottischen Inseln.",
    "fuss": 61,
-   "mass": 57,
+   "mass": 58,
    "groesse": 0.133,
-   "buehne": 0.599,
+   "ruht": true,
+   "buehne": 0.588,
    "buehneFuss": 61
   },
   {
@@ -712,6 +762,7 @@
    "fuss": 61,
    "mass": 58,
    "groesse": 0.14,
+   "ruht": true,
    "buehne": 0.619,
    "buehneFuss": 61
   },
@@ -722,9 +773,11 @@
    "seltenheit": "ungewoehnlich",
    "info": "Sturmgeister vor Schottland, die Seeleute mit Reimrätseln prüfen.",
    "fuss": 61,
-   "mass": 56,
+   "mass": 57,
    "groesse": 0.144,
-   "buehne": 0.66,
+   "ruht": true,
+   "wasser": true,
+   "buehne": 0.648,
    "buehneFuss": 61
   },
   {
@@ -736,6 +789,7 @@
    "fuss": 61,
    "mass": 59,
    "groesse": 0.18,
+   "zweit": "rennen",
    "buehne": 0.783,
    "buehneFuss": 62
   },
@@ -747,7 +801,8 @@
    "info": "Das Ungeheuer von Loch Ness: oft gesucht, nie gefunden.",
    "fuss": 61,
    "mass": 40,
-   "groesse": 0.216
+   "groesse": 0.216,
+   "ruht": true
   },
   {
    "id": "seeschlange",
@@ -757,7 +812,8 @@
    "info": "Seeschlangen stehen auf alten Seekarten in den unbekannten Meeren.",
    "fuss": 61,
    "mass": 39,
-   "groesse": 0.216
+   "groesse": 0.216,
+   "zweit": "rennen"
   },
   {
    "id": "eisgeist",
@@ -768,6 +824,7 @@
    "fuss": 61,
    "mass": 55,
    "groesse": 0.113,
+   "ruht": true,
    "buehne": 0.527,
    "buehneFuss": 61
   },
@@ -780,6 +837,7 @@
    "fuss": 61,
    "mass": 57,
    "groesse": 0.144,
+   "ruht": true,
    "buehne": 0.648,
    "buehneFuss": 61
   },
@@ -792,6 +850,7 @@
    "fuss": 61,
    "mass": 58,
    "groesse": 0.202,
+   "zweit": "rennen",
    "buehne": 0.893,
    "buehneFuss": 61
   },
@@ -803,7 +862,8 @@
    "info": "Norwegische Trolle werden im Sonnenlicht zu Stein.",
    "fuss": 61,
    "mass": 53,
-   "groesse": 0.216
+   "groesse": 0.216,
+   "ruht": true
   },
   {
    "id": "yeti",
@@ -813,7 +873,8 @@
    "info": "Der »Schneemensch« des Himalaya; vermutete Spuren stammten meist von Bären.",
    "fuss": 61,
    "mass": 51,
-   "groesse": 0.216
+   "groesse": 0.216,
+   "ruht": true
   },
   {
    "id": "werwolf",
@@ -836,6 +897,7 @@
    "fuss": 61,
    "mass": 61,
    "groesse": 0.194,
+   "zweit": "rennen",
    "buehne": 0.816,
    "buehneFuss": 61
   },
@@ -848,6 +910,7 @@
    "fuss": 61,
    "mass": 56,
    "groesse": 0.144,
+   "ruht": true,
    "buehne": 0.66,
    "buehneFuss": 61
   },
@@ -859,7 +922,8 @@
    "info": "Die Riesen der nordischen Sage wohnen in Jötunheim.",
    "fuss": 61,
    "mass": 60,
-   "groesse": 0.288
+   "groesse": 0.288,
+   "ruht": true
   },
   {
    "id": "eisdrache",
@@ -868,9 +932,9 @@
    "seltenheit": "episch",
    "info": "Ausgedacht nach alten Drachensagen: Sein Atem friert alles ein.",
    "fuss": 61,
-   "fliegt": true,
    "mass": 47,
-   "groesse": 0.259
+   "groesse": 0.259,
+   "zweit": "fliegen"
   },
   {
    "id": "teufelchen",
@@ -881,6 +945,7 @@
    "fuss": 61,
    "mass": 50,
    "groesse": 0.09,
+   "zweit": "fliegen",
    "buehne": 0.462,
    "buehneFuss": 61
   },
@@ -893,6 +958,7 @@
    "fuss": 61,
    "mass": 48,
    "groesse": 0.1,
+   "ruht": true,
    "buehne": 0.534,
    "buehneFuss": 61
   },
@@ -906,6 +972,7 @@
    "fliegt": true,
    "mass": 53,
    "groesse": 0.1,
+   "ruht": true,
    "buehne": 0.484,
    "buehneFuss": 61
   },
@@ -919,6 +986,7 @@
    "fliegt": true,
    "mass": 53,
    "groesse": 0.124,
+   "ruht": true,
    "buehne": 0.6,
    "buehneFuss": 61
   },
@@ -931,6 +999,7 @@
    "fuss": 61,
    "mass": 53,
    "groesse": 0.142,
+   "ruht": true,
    "buehne": 0.687,
    "buehneFuss": 61
   },
@@ -944,6 +1013,7 @@
    "fliegt": true,
    "mass": 55,
    "groesse": 0.144,
+   "ruht": true,
    "buehne": 0.672,
    "buehneFuss": 61
   },
@@ -956,6 +1026,7 @@
    "fuss": 61,
    "mass": 53,
    "groesse": 0.144,
+   "ruht": true,
    "buehne": 0.697,
    "buehneFuss": 61
   },
@@ -968,6 +1039,7 @@
    "fuss": 61,
    "mass": 54,
    "groesse": 0.173,
+   "ruht": true,
    "buehne": 0.822,
    "buehneFuss": 61
   },
@@ -980,6 +1052,7 @@
    "fuss": 61,
    "mass": 57,
    "groesse": 0.158,
+   "ruht": true,
    "buehne": 0.711,
    "buehneFuss": 61
   },
@@ -992,6 +1065,7 @@
    "fuss": 61,
    "mass": 59,
    "groesse": 0.151,
+   "ruht": true,
    "buehne": 0.656,
    "buehneFuss": 61
   },
@@ -1004,6 +1078,7 @@
    "fuss": 61,
    "mass": 55,
    "groesse": 0.173,
+   "ruht": true,
    "buehne": 0.807,
    "buehneFuss": 61
   },
@@ -1016,6 +1091,7 @@
    "fuss": 61,
    "mass": 58,
    "groesse": 0.151,
+   "ruht": true,
    "buehne": 0.668,
    "buehneFuss": 61
   },
@@ -1027,7 +1103,8 @@
    "info": "Abaddon ist in alten Schriften der Name eines Engels des Abgrunds.",
    "fuss": 61,
    "mass": 52,
-   "groesse": 0.187
+   "groesse": 0.187,
+   "ruht": true
   },
   {
    "id": "baal",
@@ -1037,7 +1114,8 @@
    "info": "Baal war ein Gott im alten Syrien; spätere Sagen machten einen Dämonenfürsten daraus.",
    "fuss": 61,
    "mass": 53,
-   "groesse": 0.202
+   "groesse": 0.202,
+   "ruht": true
   },
   {
    "id": "aziza",
@@ -1048,6 +1126,7 @@
    "fuss": 61,
    "mass": 56,
    "groesse": 0.08,
+   "ruht": true,
    "buehne": 0.366,
    "buehneFuss": 61
   },
@@ -1060,6 +1139,7 @@
    "fuss": 61,
    "mass": 54,
    "groesse": 0.144,
+   "ruht": true,
    "buehne": 0.684,
    "buehneFuss": 61
   },
@@ -1073,6 +1153,7 @@
    "fliegt": true,
    "mass": 57,
    "groesse": 0.08,
+   "ruht": true,
    "buehne": 0.36,
    "buehneFuss": 61
   },
@@ -1085,6 +1166,7 @@
    "fuss": 61,
    "mass": 47,
    "groesse": 0.113,
+   "ruht": true,
    "buehne": 0.617,
    "buehneFuss": 61
   },
@@ -1098,6 +1180,7 @@
    "fliegt": true,
    "mass": 57,
    "groesse": 0.173,
+   "zweit": "fliegen",
    "buehne": 0.778,
    "buehneFuss": 62
   },
@@ -1110,6 +1193,7 @@
    "fuss": 61,
    "mass": 53,
    "groesse": 0.158,
+   "ruht": true,
    "buehne": 0.765,
    "buehneFuss": 62
   },
@@ -1135,6 +1219,7 @@
    "fliegt": true,
    "mass": 58,
    "groesse": 0.187,
+   "ruht": true,
    "buehne": 0.827,
    "buehneFuss": 61
   },
@@ -1146,7 +1231,8 @@
    "info": "Der weiße Elefant trägt in indischen Sagen den Gewittergott Indra.",
    "fuss": 61,
    "mass": 43,
-   "groesse": 0.23
+   "groesse": 0.23,
+   "zweit": "fliegen"
   },
   {
    "id": "sphinx",
@@ -1156,7 +1242,8 @@
    "info": "Die Sphinx von Gizeh ist über 4500 Jahre alt; die griechische Sphinx stellte Rätsel.",
    "fuss": 61,
    "mass": 50,
-   "groesse": 0.202
+   "groesse": 0.202,
+   "ruht": true
   },
   {
    "id": "wolpertinger",
@@ -1167,6 +1254,8 @@
    "fuss": 61,
    "mass": 56,
    "groesse": 0.1,
+   "ruht": true,
+   "zweit": "fliegen",
    "buehne": 0.458,
    "buehneFuss": 61
   },
@@ -1179,6 +1268,7 @@
    "fuss": 60,
    "groesse": 0.05,
    "mass": 35,
+   "ruht": true,
    "buehne": 0.366,
    "buehneFuss": 60
   },
@@ -1190,7 +1280,9 @@
    "info": "Halb Adler, halb Löwe: Der Greif bewacht in Sagen Gold und Schätze.",
    "fuss": 61,
    "groesse": 0.173,
-   "mass": 45
+   "mass": 45,
+   "ruht": true,
+   "zweit": "fliegen"
   },
   {
    "id": "pilzwichtel",
@@ -1201,6 +1293,7 @@
    "fuss": 61,
    "groesse": 0.08,
    "mass": 30,
+   "ruht": true,
    "buehne": 0.684,
    "buehneFuss": 61
   },
@@ -1213,6 +1306,7 @@
    "fuss": 60,
    "groesse": 0.05,
    "mass": 32,
+   "ruht": true,
    "buehne": 0.401,
    "buehneFuss": 60
   },
@@ -1225,6 +1319,7 @@
    "fuss": 54,
    "groesse": 0.07,
    "mass": 38,
+   "ruht": true,
    "fliegt": true,
    "buehne": 0.473,
    "buehneFuss": 57
@@ -1238,6 +1333,7 @@
    "fuss": 54,
    "groesse": 0.107,
    "mass": 31,
+   "ruht": true,
    "fliegt": true,
    "buehne": 0.885,
    "buehneFuss": 55
@@ -1251,6 +1347,7 @@
    "fuss": 60,
    "groesse": 0.07,
    "mass": 28,
+   "ruht": true,
    "buehne": 0.641,
    "buehneFuss": 60
   },
@@ -1263,6 +1360,7 @@
    "fuss": 60,
    "groesse": 0.1,
    "mass": 39,
+   "ruht": true,
    "buehne": 0.658,
    "buehneFuss": 60
   },
@@ -1274,7 +1372,8 @@
    "info": "Ausgedacht: Sie ist so langsam, dass auf ihrem Panzer ein kleiner Garten wächst.",
    "fuss": 60,
    "groesse": 0.124,
-   "mass": 33
+   "mass": 33,
+   "ruht": true
   },
   {
    "id": "sternenhirsch",
@@ -1285,6 +1384,7 @@
    "fuss": 61,
    "groesse": 0.187,
    "mass": 60,
+   "ruht": true,
    "buehne": 0.799,
    "buehneFuss": 61
   },
@@ -1297,7 +1397,889 @@
    "fuss": 51,
    "groesse": 0.216,
    "mass": 43,
-   "fliegt": true
+   "ruht": true,
+   "fliegt": true,
+   "buehne": 1.288,
+   "buehneSeite": 128,
+   "buehneFuss": 112
+  },
+  {
+   "id": "zebra",
+   "name": "Zebra",
+   "gruppe": "savanne",
+   "seltenheit": "haeufig",
+   "info": "Kein Streifenmuster gleicht dem anderen, wie ein Fingerabdruck.",
+   "fuss": 60,
+   "groesse": 0.24,
+   "vektor": true,
+   "ruht": true,
+   "zweit": "rennen",
+   "mass": 46,
+   "buehne": 1.338,
+   "buehneSeite": 128,
+   "buehneFuss": 124
+  },
+  {
+   "id": "erdmaennchen",
+   "name": "Erdmännchen",
+   "gruppe": "savanne",
+   "seltenheit": "haeufig",
+   "info": "Eins hält immer Wache, während die anderen nach Futter graben.",
+   "fuss": 61,
+   "groesse": 0.12,
+   "vektor": true,
+   "ruht": true,
+   "mass": 42,
+   "buehne": 0.733,
+   "buehneFuss": 61
+  },
+  {
+   "id": "strauss",
+   "name": "Strauß",
+   "gruppe": "savanne",
+   "seltenheit": "haeufig",
+   "info": "Der größte Vogel der Welt kann nicht fliegen, aber schneller laufen als ein Pferd.",
+   "fuss": 60,
+   "groesse": 0.3,
+   "vektor": true,
+   "ruht": true,
+   "zweit": "rennen",
+   "mass": 52,
+   "buehne": 1.48,
+   "buehneSeite": 128,
+   "buehneFuss": 124
+  },
+  {
+   "id": "giraffe",
+   "name": "Giraffe",
+   "gruppe": "savanne",
+   "seltenheit": "haeufig",
+   "info": "Giraffen schlafen oft nur ein paar Minuten am Stück – und meist im Stehen.",
+   "fuss": 60,
+   "groesse": 0.46,
+   "vektor": true,
+   "ruht": true,
+   "mass": 57,
+   "buehne": 2.0,
+   "buehneSeite": 128,
+   "buehneFuss": 124
+  },
+  {
+   "id": "warzenschwein",
+   "name": "Warzenschwein",
+   "gruppe": "savanne",
+   "seltenheit": "haeufig",
+   "info": "Beim Fressen kniet das Warzenschwein oft auf seinen Vorderbeinen.",
+   "fuss": 60,
+   "groesse": 0.12,
+   "vektor": true,
+   "ruht": true,
+   "zweit": "rennen",
+   "mass": 32
+  },
+  {
+   "id": "elefant",
+   "name": "Elefant",
+   "gruppe": "savanne",
+   "seltenheit": "ungewoehnlich",
+   "info": "Elefanten hören über die Füße: Sie spüren tiefe Töne im Boden.",
+   "fuss": 61,
+   "groesse": 0.36,
+   "vektor": true,
+   "ruht": true,
+   "mass": 44,
+   "buehne": 2.0,
+   "buehneSeite": 128,
+   "buehneFuss": 125
+  },
+  {
+   "id": "nashorn",
+   "name": "Nashorn",
+   "gruppe": "savanne",
+   "seltenheit": "ungewoehnlich",
+   "info": "Das Horn des Nashorns besteht aus Keratin – wie unsere Fingernägel.",
+   "fuss": 60,
+   "groesse": 0.22,
+   "vektor": true,
+   "ruht": true,
+   "mass": 34,
+   "buehne": 1.66,
+   "buehneSeite": 128,
+   "buehneFuss": 125
+  },
+  {
+   "id": "flusspferd",
+   "name": "Flusspferd",
+   "gruppe": "savanne",
+   "seltenheit": "ungewoehnlich",
+   "info": "Flusspferde verbringen den Tag im Wasser und gehen erst nachts an Land zum Fressen.",
+   "fuss": 61,
+   "groesse": 0.2,
+   "vektor": true,
+   "ruht": true,
+   "mass": 36,
+   "buehne": 1.425,
+   "buehneSeite": 128,
+   "buehneFuss": 125
+  },
+  {
+   "id": "gepard",
+   "name": "Gepard",
+   "gruppe": "savanne",
+   "seltenheit": "selten",
+   "info": "Geparden ruhen sich nach einem Sprint lange im Schatten aus.",
+   "fuss": 59,
+   "groesse": 0.17,
+   "vektor": true,
+   "ruht": true,
+   "zweit": "rennen",
+   "mass": 34,
+   "buehne": 1.283,
+   "buehneSeite": 128,
+   "buehneFuss": 123
+  },
+  {
+   "id": "schuppentier",
+   "name": "Schuppentier",
+   "gruppe": "savanne",
+   "seltenheit": "episch",
+   "info": "Bei Gefahr rollt es sich zu einer Kugel aus Schuppen zusammen.",
+   "fuss": 60,
+   "groesse": 0.1,
+   "vektor": true,
+   "ruht": true,
+   "mass": 35,
+   "buehne": 0.733,
+   "buehneFuss": 60
+  },
+  {
+   "id": "clownfisch",
+   "name": "Clownfisch",
+   "gruppe": "riff",
+   "seltenheit": "haeufig",
+   "info": "Clownfische wohnen in Seeanemonen, deren Nesseln ihnen nichts tun.",
+   "fuss": 45,
+   "groesse": 0.1,
+   "vektor": true,
+   "fliegt": true,
+   "ruht": true,
+   "zweit": "rennen",
+   "mass": 30,
+   "buehne": 0.855,
+   "buehneFuss": 47
+  },
+  {
+   "id": "doktorfisch",
+   "name": "Doktorfisch",
+   "gruppe": "riff",
+   "seltenheit": "haeufig",
+   "info": "Am Schwanz trägt er eine scharfe Klinge – wie ein Skalpell.",
+   "fuss": 47,
+   "groesse": 0.13,
+   "vektor": true,
+   "fliegt": true,
+   "ruht": true,
+   "zweit": "rennen",
+   "mass": 34
+  },
+  {
+   "id": "seestern",
+   "name": "Seestern",
+   "gruppe": "riff",
+   "seltenheit": "haeufig",
+   "info": "Seesterne haben an jeder Armspitze ein einfaches Auge.",
+   "fuss": 60,
+   "groesse": 0.1,
+   "vektor": true,
+   "ruht": true,
+   "mass": 27
+  },
+  {
+   "id": "qualle",
+   "name": "Qualle",
+   "gruppe": "riff",
+   "seltenheit": "haeufig",
+   "info": "Quallen bestehen zu fast 98 Prozent aus Wasser.",
+   "fuss": 59,
+   "groesse": 0.16,
+   "vektor": true,
+   "fliegt": true,
+   "ruht": true,
+   "mass": 49,
+   "buehne": 0.838,
+   "buehneFuss": 59
+  },
+  {
+   "id": "einsiedlerkrebs",
+   "name": "Einsiedlerkrebs",
+   "gruppe": "riff",
+   "seltenheit": "haeufig",
+   "info": "Wird sein Schneckenhaus zu eng, zieht der Einsiedlerkrebs in ein größeres um.",
+   "fuss": 60,
+   "groesse": 0.08,
+   "vektor": true,
+   "ruht": true,
+   "mass": 34,
+   "buehne": 0.604,
+   "buehneFuss": 60
+  },
+  {
+   "id": "schildkroete",
+   "name": "Meeresschildkröte",
+   "gruppe": "riff",
+   "seltenheit": "ungewoehnlich",
+   "info": "Sie kehren zum Eierlegen an den Strand zurück, an dem sie selbst geschlüpft sind.",
+   "fuss": 48,
+   "groesse": 0.2,
+   "vektor": true,
+   "fliegt": true,
+   "ruht": true,
+   "mass": 36,
+   "buehne": 1.425,
+   "buehneSeite": 128,
+   "buehneFuss": 107
+  },
+  {
+   "id": "oktopus",
+   "name": "Oktopus",
+   "gruppe": "riff",
+   "seltenheit": "ungewoehnlich",
+   "info": "Ein Oktopus hat drei Herzen und kann in Sekunden seine Farbe ändern.",
+   "fuss": 61,
+   "groesse": 0.13,
+   "vektor": true,
+   "ruht": true,
+   "mass": 42,
+   "buehne": 0.794,
+   "buehneFuss": 61
+  },
+  {
+   "id": "muraene",
+   "name": "Muräne",
+   "gruppe": "riff",
+   "seltenheit": "ungewoehnlich",
+   "info": "Die Muräne öffnet ständig ihr Maul – nicht zum Drohen, sondern zum Atmen.",
+   "fuss": 61,
+   "groesse": 0.14,
+   "vektor": true,
+   "ruht": true,
+   "mass": 38
+  },
+  {
+   "id": "seepferdchen",
+   "name": "Seepferdchen",
+   "gruppe": "riff",
+   "seltenheit": "selten",
+   "info": "Bei Seepferdchen trägt der Vater die Jungen aus.",
+   "fuss": 60,
+   "groesse": 0.13,
+   "vektor": true,
+   "fliegt": true,
+   "ruht": true,
+   "mass": 55,
+   "buehne": 0.606,
+   "buehneFuss": 60
+  },
+  {
+   "id": "mantarochen",
+   "name": "Mantarochen",
+   "gruppe": "riff",
+   "seltenheit": "episch",
+   "info": "Mantas haben im Verhältnis zum Körper eines der größten Gehirne aller Fische.",
+   "fuss": 56,
+   "groesse": 0.24,
+   "vektor": true,
+   "fliegt": true,
+   "ruht": true,
+   "zweit": "fliegen",
+   "mass": 50,
+   "buehne": 1.231,
+   "buehneSeite": 128,
+   "buehneFuss": 120
+  },
+  {
+   "id": "eichhoernchen",
+   "name": "Eichhörnchen",
+   "gruppe": "wald",
+   "seltenheit": "haeufig",
+   "info": "Es vergräbt im Herbst Tausende Nüsse – und vergisst viele davon. So wachsen neue Bäume.",
+   "fuss": 61,
+   "groesse": 0.1,
+   "vektor": true,
+   "ruht": true,
+   "mass": 42,
+   "buehne": 0.611,
+   "buehneFuss": 61
+  },
+  {
+   "id": "igel",
+   "name": "Igel",
+   "gruppe": "wald",
+   "seltenheit": "haeufig",
+   "info": "Ein Igel hat etwa 6000 bis 8000 Stacheln.",
+   "fuss": 61,
+   "groesse": 0.08,
+   "vektor": true,
+   "ruht": true,
+   "mass": 34,
+   "buehne": 0.604,
+   "buehneFuss": 61
+  },
+  {
+   "id": "hase",
+   "name": "Feldhase",
+   "gruppe": "wald",
+   "seltenheit": "haeufig",
+   "info": "Feldhasen schlagen Haken: Sie wechseln im vollen Lauf blitzschnell die Richtung.",
+   "fuss": 61,
+   "groesse": 0.13,
+   "vektor": true,
+   "ruht": true,
+   "zweit": "rennen",
+   "mass": 48,
+   "buehne": 0.695,
+   "buehneFuss": 60
+  },
+  {
+   "id": "fuchs",
+   "name": "Fuchs",
+   "gruppe": "wald",
+   "seltenheit": "haeufig",
+   "info": "Füchse hören eine Maus unter der Schneedecke quieken.",
+   "fuss": 61,
+   "groesse": 0.16,
+   "vektor": true,
+   "ruht": true,
+   "zweit": "rennen",
+   "mass": 43
+  },
+  {
+   "id": "rotkehlchen",
+   "name": "Rotkehlchen",
+   "gruppe": "wald",
+   "seltenheit": "haeufig",
+   "info": "Rotkehlchen singen auch im Winter und sogar nachts unter Straßenlaternen.",
+   "fuss": 61,
+   "groesse": 0.06,
+   "vektor": true,
+   "ruht": true,
+   "zweit": "fliegen",
+   "mass": 36,
+   "buehne": 0.427,
+   "buehneFuss": 60
+  },
+  {
+   "id": "reh",
+   "name": "Reh",
+   "gruppe": "wald",
+   "seltenheit": "ungewoehnlich",
+   "info": "Rehkitze haben weiße Flecken, damit sie im Sonnenlicht am Waldboden kaum auffallen.",
+   "fuss": 60,
+   "groesse": 0.26,
+   "vektor": true,
+   "ruht": true,
+   "zweit": "rennen",
+   "mass": 56,
+   "buehne": 1.191,
+   "buehneSeite": 128,
+   "buehneFuss": 125
+  },
+  {
+   "id": "dachs",
+   "name": "Dachs",
+   "gruppe": "wald",
+   "seltenheit": "ungewoehnlich",
+   "info": "Dachse graben riesige Baue mit vielen Gängen, die oft über Generationen bewohnt werden.",
+   "fuss": 61,
+   "groesse": 0.12,
+   "vektor": true,
+   "ruht": true,
+   "mass": 36,
+   "buehne": 0.855,
+   "buehneFuss": 61
+  },
+  {
+   "id": "wildschwein",
+   "name": "Wildschwein",
+   "gruppe": "wald",
+   "seltenheit": "ungewoehnlich",
+   "info": "Frischlinge tragen helle Längsstreifen – wie ein Tarnmuster im Laub.",
+   "fuss": 61,
+   "groesse": 0.17,
+   "vektor": true,
+   "ruht": true,
+   "zweit": "rennen",
+   "mass": 36,
+   "buehne": 1.211,
+   "buehneSeite": 128,
+   "buehneFuss": 125
+  },
+  {
+   "id": "luchs",
+   "name": "Luchs",
+   "gruppe": "wald",
+   "seltenheit": "selten",
+   "info": "Die Haarpinsel an den Ohren helfen ihm vielleicht beim Hören.",
+   "fuss": 61,
+   "groesse": 0.2,
+   "vektor": true,
+   "ruht": true,
+   "zweit": "rennen",
+   "mass": 47
+  },
+  {
+   "id": "waldkauz",
+   "name": "Waldkauz",
+   "gruppe": "wald",
+   "seltenheit": "episch",
+   "info": "Eulen fliegen fast lautlos – ihre Federn haben weiche, gezackte Ränder.",
+   "fuss": 61,
+   "groesse": 0.13,
+   "vektor": true,
+   "ruht": true,
+   "flug": true,
+   "mass": 48,
+   "buehne": 0.695,
+   "buehneFuss": 61
+  },
+  {
+   "id": "schneehase",
+   "name": "Schneehase",
+   "gruppe": "arktis",
+   "seltenheit": "haeufig",
+   "info": "Seine breiten, behaarten Pfoten wirken wie Schneeschuhe.",
+   "fuss": 60,
+   "groesse": 0.11,
+   "vektor": true,
+   "ruht": true,
+   "zweit": "rennen",
+   "mass": 40,
+   "buehne": 0.705,
+   "buehneFuss": 60
+  },
+  {
+   "id": "polarfuchs",
+   "name": "Polarfuchs",
+   "gruppe": "arktis",
+   "seltenheit": "haeufig",
+   "info": "Im Sommer ist sein Fell braun, im Winter schneeweiß.",
+   "fuss": 60,
+   "groesse": 0.13,
+   "vektor": true,
+   "ruht": true,
+   "zweit": "rennen",
+   "mass": 39,
+   "buehne": 0.855,
+   "buehneFuss": 60
+  },
+  {
+   "id": "robbe",
+   "name": "Robbe",
+   "gruppe": "arktis",
+   "seltenheit": "haeufig",
+   "info": "Robben können über eine Stunde lang die Luft anhalten.",
+   "fuss": 59,
+   "groesse": 0.15,
+   "vektor": true,
+   "ruht": true,
+   "mass": 39
+  },
+  {
+   "id": "rentier",
+   "name": "Rentier",
+   "gruppe": "arktis",
+   "seltenheit": "haeufig",
+   "info": "Bei Rentieren tragen auch die Weibchen ein Geweih.",
+   "fuss": 60,
+   "groesse": 0.27,
+   "vektor": true,
+   "ruht": true,
+   "zweit": "rennen",
+   "mass": 58,
+   "buehne": 1.194,
+   "buehneSeite": 128,
+   "buehneFuss": 124
+  },
+  {
+   "id": "lemming",
+   "name": "Lemming",
+   "gruppe": "arktis",
+   "seltenheit": "haeufig",
+   "info": "Lemminge bleiben den ganzen Winter wach – in Gängen unter der warmen Schneedecke.",
+   "fuss": 60,
+   "groesse": 0.06,
+   "vektor": true,
+   "ruht": true,
+   "mass": 26,
+   "buehne": 0.592,
+   "buehneFuss": 60
+  },
+  {
+   "id": "walross",
+   "name": "Walross",
+   "gruppe": "arktis",
+   "seltenheit": "ungewoehnlich",
+   "info": "Mit seinen langen Stoßzähnen zieht sich das Walross aufs Eis.",
+   "fuss": 60,
+   "groesse": 0.17,
+   "vektor": true,
+   "ruht": true,
+   "mass": 39,
+   "buehne": 1.118,
+   "buehneSeite": 128,
+   "buehneFuss": 124
+  },
+  {
+   "id": "eisbaer",
+   "name": "Eisbär",
+   "gruppe": "arktis",
+   "seltenheit": "ungewoehnlich",
+   "info": "Unter dem weißen Fell ist die Haut des Eisbären schwarz – sie nimmt die Wärme der Sonne auf.",
+   "fuss": 61,
+   "groesse": 0.26,
+   "vektor": true,
+   "ruht": true,
+   "mass": 44,
+   "buehne": 1.516,
+   "buehneSeite": 128,
+   "buehneFuss": 125
+  },
+  {
+   "id": "moschusochse",
+   "name": "Moschusochse",
+   "gruppe": "arktis",
+   "seltenheit": "ungewoehnlich",
+   "info": "Sein Unterfell ist wärmer als Schafwolle; bei Gefahr bildet die Herde einen Kreis.",
+   "fuss": 60,
+   "groesse": 0.21,
+   "vektor": true,
+   "ruht": true,
+   "mass": 42,
+   "buehne": 1.282,
+   "buehneSeite": 128,
+   "buehneFuss": 124
+  },
+  {
+   "id": "schneeeule",
+   "name": "Schneeeule",
+   "gruppe": "arktis",
+   "seltenheit": "selten",
+   "info": "Schneeeulen jagen auch am Tag – im Sommer wird es in der Arktis gar nicht dunkel.",
+   "fuss": 60,
+   "groesse": 0.12,
+   "vektor": true,
+   "ruht": true,
+   "zweit": "fliegen",
+   "flug": true,
+   "mass": 44,
+   "buehne": 0.7,
+   "buehneFuss": 60
+  },
+  {
+   "id": "narwal",
+   "name": "Narwal",
+   "gruppe": "arktis",
+   "seltenheit": "episch",
+   "info": "Der lange Zahn des Narwals wird bis zu drei Meter lang.",
+   "fuss": 42,
+   "groesse": 0.15,
+   "vektor": true,
+   "fliegt": true,
+   "ruht": true,
+   "mass": 40
+  },
+  {
+   "id": "frosch",
+   "name": "Pfeilgiftfrosch",
+   "gruppe": "dschungel",
+   "seltenheit": "haeufig",
+   "info": "Seine leuchtenden Farben warnen: Ich bin giftig!",
+   "fuss": 61,
+   "groesse": 0.07,
+   "vektor": true,
+   "ruht": true,
+   "mass": 22,
+   "buehne": 0.816,
+   "buehneFuss": 61
+  },
+  {
+   "id": "tukan",
+   "name": "Tukan",
+   "gruppe": "dschungel",
+   "seltenheit": "haeufig",
+   "info": "Der riesige Schnabel des Tukans ist innen hohl und daher ganz leicht.",
+   "fuss": 61,
+   "groesse": 0.13,
+   "vektor": true,
+   "ruht": true,
+   "flug": true,
+   "mass": 44,
+   "buehne": 0.758,
+   "buehneFuss": 61
+  },
+  {
+   "id": "ara",
+   "name": "Ara",
+   "gruppe": "dschungel",
+   "seltenheit": "haeufig",
+   "info": "Aras können über 60 Jahre alt werden.",
+   "fuss": 61,
+   "groesse": 0.16,
+   "vektor": true,
+   "ruht": true,
+   "flug": true,
+   "mass": 49,
+   "buehne": 0.838,
+   "buehneFuss": 61
+  },
+  {
+   "id": "kapuziner",
+   "name": "Kapuzineraffe",
+   "gruppe": "dschungel",
+   "seltenheit": "haeufig",
+   "info": "Kapuzineraffen knacken Nüsse mit Steinen – sie benutzen Werkzeuge.",
+   "fuss": 61,
+   "groesse": 0.14,
+   "vektor": true,
+   "ruht": true,
+   "mass": 36
+  },
+  {
+   "id": "leguan",
+   "name": "Leguan",
+   "gruppe": "dschungel",
+   "seltenheit": "haeufig",
+   "info": "Grüne Leguane sonnen sich hoch oben im Geäst und springen bei Gefahr ins Wasser.",
+   "fuss": 61,
+   "groesse": 0.09,
+   "vektor": true,
+   "ruht": true,
+   "mass": 38,
+   "buehne": 0.608,
+   "buehneFuss": 61
+  },
+  {
+   "id": "faultier",
+   "name": "Faultier",
+   "gruppe": "dschungel",
+   "seltenheit": "ungewoehnlich",
+   "info": "Faultiere sind so langsam, dass in ihrem Fell Algen wachsen.",
+   "fuss": 15,
+   "groesse": 0.15,
+   "vektor": true,
+   "ruht": true,
+   "mass": 45,
+   "buehne": 0.855,
+   "buehneFuss": 22
+  },
+  {
+   "id": "tapir",
+   "name": "Tapir",
+   "gruppe": "dschungel",
+   "seltenheit": "ungewoehnlich",
+   "info": "Mit seinem kurzen Rüssel pflückt der Tapir Blätter und Früchte.",
+   "fuss": 62,
+   "groesse": 0.2,
+   "vektor": true,
+   "ruht": true,
+   "mass": 35,
+   "buehne": 1.466,
+   "buehneSeite": 128,
+   "buehneFuss": 127
+  },
+  {
+   "id": "boa",
+   "name": "Boa",
+   "gruppe": "dschungel",
+   "seltenheit": "ungewoehnlich",
+   "info": "Boas sind nicht giftig – sie halten ihre Beute mit ihren Windungen fest.",
+   "fuss": 30,
+   "groesse": 0.12,
+   "vektor": true,
+   "ruht": true,
+   "mass": 37,
+   "buehne": 0.832,
+   "buehneFuss": 35
+  },
+  {
+   "id": "jaguar",
+   "name": "Jaguar",
+   "gruppe": "dschungel",
+   "seltenheit": "selten",
+   "info": "Jaguare schwimmen gern und jagen sogar im Wasser.",
+   "fuss": 62,
+   "groesse": 0.17,
+   "vektor": true,
+   "ruht": true,
+   "zweit": "rennen",
+   "mass": 38,
+   "buehne": 1.148,
+   "buehneSeite": 128,
+   "buehneFuss": 126
+  },
+  {
+   "id": "harpyie",
+   "name": "Harpyie",
+   "gruppe": "dschungel",
+   "seltenheit": "episch",
+   "info": "Die Harpyie ist einer der stärksten Greifvögel der Welt.",
+   "fuss": 61,
+   "groesse": 0.18,
+   "vektor": true,
+   "ruht": true,
+   "flug": true,
+   "mass": 57,
+   "buehne": 0.81,
+   "buehneFuss": 61
+  },
+  {
+   "id": "triceratops",
+   "name": "Triceratops",
+   "gruppe": "urzeit",
+   "seltenheit": "haeufig",
+   "info": "Triceratops heißt »Dreihorngesicht«.",
+   "fuss": 61,
+   "groesse": 0.22,
+   "vektor": true,
+   "ruht": true,
+   "mass": 44,
+   "buehne": 1.282,
+   "buehneSeite": 128,
+   "buehneFuss": 125
+  },
+  {
+   "id": "stegosaurus",
+   "name": "Stegosaurus",
+   "gruppe": "urzeit",
+   "seltenheit": "haeufig",
+   "info": "Das Gehirn des Stegosaurus war nur etwa so groß wie eine Walnuss.",
+   "fuss": 61,
+   "groesse": 0.22,
+   "vektor": true,
+   "ruht": true,
+   "mass": 41,
+   "buehne": 1.376,
+   "buehneSeite": 128,
+   "buehneFuss": 125
+  },
+  {
+   "id": "parasaurolophus",
+   "name": "Parasaurolophus",
+   "gruppe": "urzeit",
+   "seltenheit": "haeufig",
+   "info": "Durch seinen hohlen Kopfkamm konnte er tiefe Töne blasen wie eine Posaune.",
+   "fuss": 61,
+   "groesse": 0.26,
+   "vektor": true,
+   "ruht": true,
+   "zweit": "rennen",
+   "mass": 54,
+   "buehne": 1.235,
+   "buehneSeite": 128,
+   "buehneFuss": 126
+  },
+  {
+   "id": "ankylosaurus",
+   "name": "Ankylosaurus",
+   "gruppe": "urzeit",
+   "seltenheit": "haeufig",
+   "info": "Sein Panzer und die Keule am Schwanz schützten ihn wie eine Rüstung.",
+   "fuss": 61,
+   "groesse": 0.19,
+   "vektor": true,
+   "ruht": true,
+   "mass": 41,
+   "buehne": 1.189,
+   "buehneSeite": 128,
+   "buehneFuss": 125
+  },
+  {
+   "id": "compsognathus",
+   "name": "Compsognathus",
+   "gruppe": "urzeit",
+   "seltenheit": "haeufig",
+   "info": "Einer der kleinsten Dinosaurier: kaum größer als ein Huhn und sehr flink.",
+   "fuss": 60,
+   "groesse": 0.1,
+   "vektor": true,
+   "ruht": true,
+   "zweit": "rennen",
+   "mass": 36,
+   "buehne": 0.712,
+   "buehneFuss": 60
+  },
+  {
+   "id": "pteranodon",
+   "name": "Pteranodon",
+   "gruppe": "urzeit",
+   "seltenheit": "ungewoehnlich",
+   "info": "Pteranodon war kein Dinosaurier, sondern ein Flugsaurier – ohne Zähne im Schnabel.",
+   "fuss": 59,
+   "groesse": 0.2,
+   "vektor": true,
+   "fliegt": true,
+   "mass": 52
+  },
+  {
+   "id": "brachiosaurus",
+   "name": "Brachiosaurus",
+   "gruppe": "urzeit",
+   "seltenheit": "ungewoehnlich",
+   "info": "Er war so hoch wie ein vierstöckiges Haus und fraß Blätter aus den Baumkronen.",
+   "fuss": 62,
+   "groesse": 0.5,
+   "vektor": true,
+   "ruht": true,
+   "mass": 57,
+   "buehne": 2.0,
+   "buehneSeite": 128,
+   "buehneFuss": 127
+  },
+  {
+   "id": "spinosaurus",
+   "name": "Spinosaurus",
+   "gruppe": "urzeit",
+   "seltenheit": "ungewoehnlich",
+   "info": "Mit seinem Rückensegel und der schmalen Schnauze jagte er vor allem Fische.",
+   "fuss": 61,
+   "groesse": 0.28,
+   "vektor": true,
+   "ruht": true,
+   "mass": 50,
+   "buehne": 1.436,
+   "buehneSeite": 128,
+   "buehneFuss": 126
+  },
+  {
+   "id": "trex",
+   "name": "Tyrannosaurus",
+   "gruppe": "urzeit",
+   "seltenheit": "selten",
+   "info": "Der T. rex hatte winzige Arme, aber Zähne so lang wie Bananen.",
+   "fuss": 62,
+   "groesse": 0.32,
+   "vektor": true,
+   "ruht": true,
+   "zweit": "rennen",
+   "mass": 49,
+   "buehne": 1.675,
+   "buehneSeite": 128,
+   "buehneFuss": 127
+  },
+  {
+   "id": "archaeopteryx",
+   "name": "Archaeopteryx",
+   "gruppe": "urzeit",
+   "seltenheit": "episch",
+   "info": "Halb Dinosaurier, halb Vogel: mit Federn, Zähnen und Krallen an den Flügeln.",
+   "fuss": 52,
+   "groesse": 0.14,
+   "vektor": true,
+   "fliegt": true,
+   "mass": 46,
+   "buehne": 0.781,
+   "buehneFuss": 53
   }
- ]
+ ],
+ "spalten": 8
 }

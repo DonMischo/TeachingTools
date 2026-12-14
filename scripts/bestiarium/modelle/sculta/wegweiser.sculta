@@ -1,0 +1,8 @@
+# Wegweiser (ein Feld): Pfahl mit Spitzkappe in einem Steinhaufen, zwei Pfeilbretter in verschiedene Richtungen.
+def pfeil(l)=extrude2d([(0,-0.09),(l-0.14,-0.09),(l,0),(l-0.14,0.09),(0,0.09)],0,0.045) | rot(90,0,0)
+ding_pfahl = box(0.09,0.09,1.5,z0=0) | bevel(vertical,0.015) | mat("pfahl_holz",color=(0.36,0.25,0.17))
+ding_kappe = cone(0.09,0.0,0.14,segs=4) | rot(0,0,45) | align_z0(1.5) | mat("pfahl_holz",color=(0.36,0.25,0.17))
+ding_brett1 = pfeil(0.62) | move(-0.1,-0.045,1.26) | mat("brett_holz",color=(0.85,0.68,0.44))
+ding_brett2 = pfeil(0.56) | rot(0,0,180) | rot(0,0,-14) | move(0.1,-0.07,1.0) | mat("brettd_holz",color=(0.7,0.52,0.32))
+_st = box(0.2,0.18,0.14) | bevel(all,0.045,segs=1) | mat("fels",color=(0.62,0.6,0.57))
+inst(_st, at=[(0.14,0.04,0.06),(-0.13,0.08,0.06),(0.0,-0.15,0.06),(-0.1,-0.1,0.16),(0.1,-0.05,0.17)], rot=[(0,0,20),(0,0,70),(0,0,-30),(0,0,45),(0,0,10)], name="ding_stein")

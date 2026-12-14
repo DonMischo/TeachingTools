@@ -1,193 +1,227 @@
 "use client";
 /**
- * Begehbare Regionskarte von oben. Die Karte ist ein fertiges Bild (scripts/bestiarium/karte_malen.py),
- * das Raster sagt, wo man gehen kann. Steuerung: Pfeile/WASD, Klick auf ein Feld (Weg entlang der Gänge),
- * Enter/E/Leertaste spricht an, was daneben steht. Gegenstände hebt man im Vorbeigehen auf.
+ * Begehbare Regionskarte von oben — die ruhige Kachel-Ansicht. Die Karte besteht aus zwei fertigen Bildern
+ * (scripts/bestiarium/karte_malen.py): dem Boden und einer Ebene »oben« mit Kronen, Dächern und Nebel, die über
+ * der Figur liegt. Das Raster sagt, wo man gehen kann; gelaufen wird frei (lauf.ts): Pfeile/WASD, Maustaste halten
+ * oder klicken, Umschalt schleicht, Enter/E/Leertaste spricht an.
  * Scheue Wesen (Tarnung 8–9) zeigen sich erst als Funkeln und werden sichtbar, wenn man nah herankommt.
  */
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Sprite } from "@/components/challenge/pixel/Sprite";
 import { Passend } from "@/components/challenge/pixel/Passend";
 import { THEMES } from "@/lib/challenge/themes";
-import { wenigerBewegung } from "@/lib/challenge/bewegung";
-import { begehbar, weg, type Punkt, type RegionKarte } from "@/lib/bestiarium/welt";
+import { useLauf, type WeltProps } from "./lauf";
+import { kachelSchluessel, kacheln } from "./umlandBild";
+import { STREIF_MS } from "@/lib/bestiarium/weltbau";
+import { figurBogen, REIHEN } from "./FigurWahl";
+import { FACKEL_REICHWEITE, LEUCHTEND } from "@/lib/bestiarium/licht";
+import { useFigurBogen } from "./figurBogen";
+
+export type { WeltObjekt } from "./lauf";
 
 const T = 32; // Feld auf der Bühne (16-px-Kachel × 2)
 const VB = 21, VH = 13;
-const SCHRITT_MS = 150;
-
-export type WeltObjekt = {
-  id: string;
-  p: Punkt;
-  /** blockiert das Feld; ansprechen mit Enter oder Klick */
-  art: "wesen" | "person" | "ding";
-  label: string;
-  render(nah: boolean): ReactNode;
-};
-
-type Blick = "links" | "rechts" | "hoch" | "runter";
-const RICHTUNG: Record<string, [number, number]> = {
-  arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0], arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1],
-};
-const BLICK: Record<Blick, [number, number]> = { links: [-1, 0], rechts: [1, 0], hoch: [0, -1], runter: [0, 1] };
 const klemme = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
-const nebenan = (a: Punkt, b: Punkt) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) === 1;
+/** Maske für die Dunkelheit: Um die Figur (Fackel) ist es hell; --px, --py und --pr setzt der Bildschritt */
+const FACKEL_MASKE = "radial-gradient(circle at var(--px, -999px) var(--py, -999px), transparent 0, transparent calc(var(--pr, 0px) * .3), rgba(0,0,0,.6) calc(var(--pr, 0px) * .72), #000 var(--pr, 0px))";
 
-export default function Welt({ karte, objekte, onAnsprechen, onAufheben, pausiert, start, onPos }: {
-  karte: RegionKarte; objekte: WeltObjekt[];
-  onAnsprechen(id: string): void; onAufheben(id: string): void;
-  pausiert: boolean; start?: Punkt; onPos?(p: Punkt): void;
-}) {
+export default function Welt(props: WeltProps) {
+  const { karte, objekte, pausiert } = props;
   const sp = THEMES.klassisch.spieler;
-  const [pos, setPos] = useState<Punkt>(start ?? karte.start);
-  const [dir, setDir] = useState<Blick>("runter");
-  const [geht, setGeht] = useState(false);
-  const [route, setRoute] = useState<Punkt[]>([]);
-  const ziel = useRef<string | null>(null);
-  const ruhig = useMemo(wenigerBewegung, []);
-  const aktuell = useRef({ objekte, onAnsprechen, onAufheben, onPos });
-  aktuell.current = { objekte, onAnsprechen, onAufheben, onPos };
-
-  const besetzt = useMemo(() => new Set(objekte.filter(o => o.art !== "ding").map(o => `${o.p[0]},${o.p[1]}`)), [objekte]);
-  const frei = (p: Punkt) => begehbar(karte, p) && !besetzt.has(`${p[0]},${p[1]}`);
-
+  const { pos, dir, geht, nah, ruhig, lage, begleiterLage, schleicht, schritt, ansprechen, zuObjekt, schleichen, maus } = useLauf(props);
+  const ebene = useRef<HTMLDivElement>(null);
+  const gefaehrte = useRef<HTMLDivElement>(null);
+  const figur = useRef<HTMLDivElement>(null);
+  const sh = sp.frameH * 2;
+  // Karten mit Umland malt der Browser selbst (die Landschaft hängt an der Saat); sonst liegen fertige Bilder bereit
+  const untenRef = useRef<HTMLCanvasElement>(null), obenRef = useRef<HTMLCanvasElement>(null);
+  const [gemalt, setGemalt] = useState(false);
+  const umland = !!karte.kern;
+  // Der Schlüssel ändert sich nur mit dem Gebiet: Ein neues Karten-Objekt mit demselben Inhalt malt nicht noch einmal
+  const bildKey = karte.kern ? kachelSchluessel(karte, props.ort ?? karte.region ?? "village", props.saat ?? "") : "";
+  const karteRef = useRef(karte);
+  karteRef.current = karte;
   useEffect(() => {
-    if (!geht) return;
-    const t = setTimeout(() => setGeht(false), SCHRITT_MS + 100);
-    return () => clearTimeout(t);
-  }, [geht, pos]);
+    if (!bildKey) return;
+    let an = true;
+    setGemalt(false);
+    kacheln(karteRef.current, props.ort ?? karteRef.current.region ?? "village", props.saat ?? "").then(({ unten, oben }) => {
+      if (!an) return;
+      for (const [ref, bild] of [[untenRef, unten], [obenRef, oben]] as const) {
+        const c = ref.current;
+        if (!c) continue;
+        c.width = bild.width; c.height = bild.height;
+        c.getContext("2d")!.drawImage(bild, 0, 0);
+      }
+      setGemalt(true);
+    }).catch(() => { if (an) setGemalt(true); });
+    return () => { an = false; };
+  }, [bildKey]);   // eslint-disable-line react-hooks/exhaustive-deps
 
-  const gehe = (p: Punkt) => {
-    setDir(p[0] !== pos[0] ? (p[0] < pos[0] ? "links" : "rechts") : p[1] < pos[1] ? "hoch" : "runter");
-    setPos(p); setGeht(true);
-    aktuell.current.onPos?.(p);
-    const ding = aktuell.current.objekte.find(o => o.art === "ding" && o.p[0] === p[0] && o.p[1] === p[1]);
-    if (ding) aktuell.current.onAufheben(ding.id);
-  };
-
-  const ansprechbar = (): WeltObjekt | undefined => {
-    const os = aktuell.current.objekte.filter(o => o.art !== "ding");
-    const [bx, by] = BLICK[dir];
-    return os.find(o => o.p[0] === pos[0] + bx && o.p[1] === pos[1] + by) ?? os.find(o => nebenan(o.p, pos));
-  };
-  const nah = pausiert ? undefined : ansprechbar();
-
-  const zuObjekt = (o: WeltObjekt) => {
-    if (o.art === "ding" || !nebenan(o.p, pos)) {
-      ziel.current = o.art === "ding" ? null : o.id;
-      setRoute(weg(karte, pos, o.p, besetzt));
-      return;
-    }
-    setDir(o.p[0] !== pos[0] ? (o.p[0] < pos[0] ? "links" : "rechts") : o.p[1] < pos[1] ? "hoch" : "runter");
-    aktuell.current.onAnsprechen(o.id);
-  };
-
-  // Lauf entlang der Route; am Ende ggf. das Ziel ansprechen
+  // ── Nacht (nur draußen): Eine Dunkelheitsebene in kühlem Blau liegt über der Karte, Lichter stoßen Löcher hinein (Laternen, Fenster der
+  // Häuser, Teleportstein, Lagerfeuer), dazu ein warmer Schein. Die Ebene wird klein gezeichnet (8 px je Feld) und weich hochskaliert.
+  const nachtStufe = Math.round(Math.max(0, Math.min(1, props.nacht ?? 0)) * 20) / 20;   // in Schritten von 5 %, damit nicht jede Sekunde neu gemalt wird
+  const lichter = useMemo(() => {
+    if (karte.innen) return [] as { x: number; y: number; r: number; farbe: [number, number, number]; flackern?: boolean; st?: number }[];
+    const l: { x: number; y: number; r: number; farbe: [number, number, number]; flackern?: boolean; st?: number }[] = [];
+    for (const o of karte.objekte as { art: string; x: number; y: number }[]) if (o.art === "laterne") l.push({ x: o.x + 0.5, y: o.y - 0.1, r: 3.0, farbe: [255, 184, 96], flackern: true });
+    for (const tu of karte.tueren ?? []) if (!tu.treppe) l.push({ x: tu.p[0] + 0.5, y: tu.p[1] - 0.2, r: 1.5, farbe: [255, 196, 120], st: 0.7 });   // beleuchtete Haustüren und Fenster
+    if (karte.stein) l.push({ x: karte.stein[0] + 0.5, y: karte.stein[1] - 0.2, r: 3.6, farbe: [110, 190, 255] });
+    if (props.lager) l.push({ x: props.lager[0] + 0.5, y: props.lager[1] + 0.3, r: 4.0, farbe: [255, 150, 70], flackern: true });
+    return l;
+  }, [karte, props.lager]);
+  // Leuchtende Wesen (Irrlicht, Feen, Naturgeister …) erhellen ihre Umgebung, solange sie auf der Karte stehen
+  const wesenLichter = useMemo(() => objekte.filter(o => o.id.startsWith("w:") && LEUCHTEND[o.id.slice(2)]).map(o => {
+    const w = LEUCHTEND[o.id.slice(2)];
+    return { x: o.p[0] + 0.5, y: o.p[1] + 0.2, r: w.reichweite, farbe: w.farbe, flackern: true };
+  }), [objekte]);
+  const dunkelRef = useRef<HTMLCanvasElement>(null), scheinRef = useRef<HTMLCanvasElement>(null);
+  const fackelR = useRef(props.fackel);
+  fackelR.current = props.fackel;
   useEffect(() => {
-    if (pausiert) return;
-    if (!route.length) {
-      const id = ziel.current;
-      const o = id ? aktuell.current.objekte.find(x => x.id === id) : undefined;
-      ziel.current = null;
-      if (o && nebenan(o.p, pos)) aktuell.current.onAnsprechen(o.id);
-      return;
+    const d = dunkelRef.current, s = scheinRef.current;
+    if (!d || !s) return;
+    const G = 8, w = karte.breite * G, h = karte.hoehe * G;
+    for (const c of [d, s]) { c.width = w; c.height = h; c.getContext("2d")!.clearRect(0, 0, w, h); }
+    if (nachtStufe <= 0 || karte.innen) return;
+    const x = d.getContext("2d")!;
+    x.fillStyle = `rgba(14,22,66,${(0.7 * nachtStufe).toFixed(3)})`;   // tiefes Nachtblau über allem
+    x.fillRect(0, 0, w, h);
+    x.globalCompositeOperation = "destination-out";   // Lichter schneiden die Dunkelheit weich auf
+    const y = s.getContext("2d")!;
+    for (const li of [...lichter, ...wesenLichter]) {
+      const cx = li.x * G, cy = li.y * G, r = li.r * G;
+      const loch = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+      const st = (li as { st?: number }).st ?? 1;   // Stärke des Lichtlochs (Haustüren schwächer)
+      loch.addColorStop(0, `rgba(0,0,0,${(0.92 * st * nachtStufe).toFixed(3)})`); loch.addColorStop(0.35, `rgba(0,0,0,${(0.62 * st * nachtStufe).toFixed(3)})`); loch.addColorStop(0.7, `rgba(0,0,0,${(0.16 * st * nachtStufe).toFixed(3)})`); loch.addColorStop(1, "rgba(0,0,0,0)");
+      x.fillStyle = loch; x.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+      const f = li.farbe, schein = y.createRadialGradient(cx, cy, 0, cx, cy, r);
+      schein.addColorStop(0, `rgba(${f[0]},${f[1]},${f[2]},${(0.55 * nachtStufe).toFixed(3)}`); schein.addColorStop(0.6, `rgba(${f[0]},${f[1]},${f[2]},${(0.16 * nachtStufe).toFixed(3)})`); schein.addColorStop(1, `rgba(${f[0]},${f[1]},${f[2]},0)`);
+      y.fillStyle = schein; y.fillRect(cx - r, cy - r, 2 * r, 2 * r);
     }
-    if (ruhig) { setRoute([]); gehe(route[route.length - 1]); return; }
-    const t = setTimeout(() => {
-      const [p, ...rest] = route;
-      if (!frei(p)) { setRoute([]); return; }
-      setRoute(rest); gehe(p);
-    }, SCHRITT_MS);
-    return () => clearTimeout(t);
-  }, [route, pausiert]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [nachtStufe, lichter, wesenLichter, karte.breite, karte.hoehe, karte.innen]);
 
-  // Tastatur
-  const tasten = useRef<(e: KeyboardEvent) => void>(() => {});
-  tasten.current = (e: KeyboardEvent) => {
-    if (pausiert) return;
-    const el = e.target as HTMLElement | null;
-    if (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return;
-    const k = e.key.toLowerCase();
-    if (k === "enter" || k === "e" || k === " ") {
-      const o = ansprechbar();
-      if (o) { e.preventDefault(); aktuell.current.onAnsprechen(o.id); }
-      return;
-    }
-    const r = RICHTUNG[k];
-    if (!r) return;
-    e.preventDefault();
-    setRoute([]); ziel.current = null;
-    const p: Punkt = [pos[0] + r[0], pos[1] + r[1]];
-    if (frei(p)) gehe(p);
-    else setDir(r[0] ? (r[0] < 0 ? "links" : "rechts") : r[1] < 0 ? "hoch" : "runter");
-  };
+  // Figur und Ausschnitt folgen der Lage je Bild (ohne React neu zu zeichnen)
   useEffect(() => {
-    let letzter = 0;
-    const runter = (e: KeyboardEvent) => {
-      if (e.repeat && Date.now() - letzter < SCHRITT_MS) return;
-      letzter = Date.now();
-      tasten.current(e);
+    let an = true, anfrage = 0;
+    const bild = () => {
+      if (!an) return;
+      anfrage = requestAnimationFrame(bild);
+      const L = lage.current;
+      let kx = klemme(L.x - VB / 2, 0, Math.max(0, karte.breite - VB)), ky = klemme(L.y - VH / 2, 0, Math.max(0, karte.hoehe - VH));
+      if (ruhig) { kx = Math.round(kx); ky = Math.round(ky); }   // weniger Bewegung: Der Ausschnitt rückt feldweise
+      if (ebene.current) {
+        ebene.current.style.transform = `translate(${-kx * T}px, ${-ky * T}px)`;
+        // Fackel: Lichtkreis um die Figur (Werte für die Masken in CSS, siehe unten); flackert leicht
+        if (fackelR.current) {
+          const t = performance.now() / 1000, r = FACKEL_REICHWEITE * T * (1 + 0.035 * Math.sin(t * 9) + 0.02 * Math.sin(t * 17));
+          ebene.current.style.setProperty("--px", `${L.x * T}px`);
+          ebene.current.style.setProperty("--py", `${(L.y - 0.35) * T}px`);
+          ebene.current.style.setProperty("--pr", `${r}px`);
+        }
+      }
+      if (figur.current) {
+        figur.current.style.transform = `translate(${(L.x - 0.5) * T}px, ${(L.y - 0.5) * T - (sh - T) + (sp.fuss ?? 0) * 2}px)`;
+        figur.current.style.zIndex = String(Math.floor(L.y));
+      }
+      if (gefaehrte.current) {
+        const B = begleiterLage.current;
+        gefaehrte.current.style.transform = `translate(${B.x * T - 20}px, ${B.y * T - 34}px)`;
+        gefaehrte.current.style.zIndex = String(Math.floor(B.y));
+      }
     };
-    window.addEventListener("keydown", runter);
-    return () => window.removeEventListener("keydown", runter);
-  }, []);
+    bild();
+    return () => { an = false; cancelAnimationFrame(anfrage); };
+  }, [karte, ruhig, lage, begleiterLage, sh, sp.fuss]);
 
-  // Kamera folgt der Figur, bleibt in der Karte
-  const kx = klemme(pos[0] - Math.floor(VB / 2), 0, karte.breite - VB);
-  const ky = klemme(pos[1] - Math.floor(VH / 2), 0, karte.hoehe - VH);
-  const bewegung = ruhig ? undefined : `${SCHRITT_MS}ms linear`;
-
-  const klickFeld = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (pausiert) return;
+  /** Zeiger → Punkt der Karte in Feldern */
+  const punkt = (e: React.PointerEvent<HTMLDivElement>): [number, number] => {
     const r = e.currentTarget.getBoundingClientRect();
     const f = r.width / (karte.breite * T); // Passend kann verkleinern
-    const p: Punkt = [Math.floor((e.clientX - r.left) / f / T), Math.floor((e.clientY - r.top) / f / T)];
-    const o = objekte.find(x => x.p[0] === p[0] && x.p[1] === p[1]);
-    if (o) { zuObjekt(o); return; }
-    if (!begehbar(karte, p)) return;
-    ziel.current = null;
-    setRoute(weg(karte, pos, p, besetzt));
+    return [(e.clientX - r.left) / f / T, (e.clientY - r.top) / f / T];
   };
 
-  const lauf = sp.laufen[dir] ?? sp.laufen.rechts;
-  const sh = sp.frameH * 2;
+  // Eigene Figur: ein Bogen mit acht Blickrichtungen (Reihen) zu je vier Laufbildern; sonst die Zelda-Figur mit vier Richtungen
+  const gebaut = useFigurBogen(props.figur ?? "");
+  const eigene = props.figur ? gebaut ?? figurBogen("wanderer") : null;
+  const reihe = REIHEN.indexOf(dir);
+  const lauf = eigene ? Array.from({ length: 4 }, (_, i) => ({ x: i * 16, y: reihe * 32, w: 16, h: 32 })) : (sp.laufen[dir as "links"] ?? sp.laufen.rechts);
   const sortiert = [...objekte].sort((a, b) => a.p[1] - b.p[1]);
+  const zeichne = (o: (typeof objekte)[number]) => {
+    const istNah = nah?.id === o.id;
+    return (
+      <button key={o.id} type="button" aria-label={o.label} title={o.label} onClick={() => zuObjekt(o)}
+        data-nah={istNah || undefined}
+        className="absolute flex items-end justify-center focus-visible:outline-2 focus-visible:outline-accent"
+        style={{ left: o.p[0] * T - T / 2, top: o.p[1] * T - T, width: 2 * T, height: 2 * T, zIndex: o.ueber ? karte.hoehe + 3 : o.p[1], transition: `left ${STREIF_MS}ms linear, top ${STREIF_MS}ms linear` }}>
+        {o.render(istNah)}
+        {istNah && <span className="absolute -top-4 left-1/2 -translate-x-1/2 rounded bg-surface/90 px-1.5 text-[11px] font-semibold text-fg shadow whitespace-nowrap">{o.label} · E</span>}
+      </button>
+    );
+  };
 
   return (
     <div className="flex flex-col gap-2">
       <Passend breite={VB * T} hoehe={VH * T}>
-        <div className="relative overflow-hidden rounded-xl border border-line select-none" style={{ width: VB * T, height: VH * T, background: "#3a7d2c" }}
-          role="application" aria-label="Karte">
-          <div className="absolute left-0 top-0" style={{ transform: `translate(${-kx * T}px, ${-ky * T}px)`, transition: bewegung && `transform ${bewegung}` }}>
-            <div onClick={klickFeld} style={{ width: karte.breite * T, height: karte.hoehe * T, backgroundImage: `url(${karte.bild})`, backgroundSize: "100% 100%", imageRendering: "pixelated", cursor: "pointer" }} />
-            {sortiert.map(o => {
-              const istNah = nah?.id === o.id;
-              return (
-                <button key={o.id} type="button" aria-label={o.label} title={o.label} onClick={() => !pausiert && zuObjekt(o)}
-                  data-nah={istNah || undefined}
-                  className="absolute flex items-end justify-center focus-visible:outline-2 focus-visible:outline-accent"
-                  style={{ left: o.p[0] * T - T / 2, top: o.p[1] * T - T, width: 2 * T, height: 2 * T, zIndex: o.p[1] }}>
-                  {o.render(istNah)}
-                  {istNah && <span className="absolute -top-4 left-1/2 -translate-x-1/2 rounded bg-surface/90 px-1.5 text-[11px] font-semibold text-fg shadow whitespace-nowrap">{o.label} · ⏎</span>}
-                </button>
-              );
-            })}
-            <div className="absolute pointer-events-none" aria-label="Spielfigur" role="img" data-feld={`${pos[0]},${pos[1]}`}
-              style={{ left: 0, top: 0, zIndex: pos[1], transform: `translate(${pos[0] * T}px, ${pos[1] * T - (sh - T) + (sp.fuss ?? 0) * 2}px)`, transition: bewegung && `transform ${bewegung}` }}>
-              <Sprite src={sp.src} frame={lauf[0]} scale={2} animation={geht ? { frames: lauf, fps: 8 } : undefined} />
+        <div className="relative overflow-hidden rounded-xl border border-line select-none" style={{ width: VB * T, height: VH * T, background: karte.innen ? "#100c14" : "#3a7d2c", isolation: "isolate" }}
+          role="application" aria-label="Karte" onContextMenu={e => e.preventDefault()}>
+          <div ref={ebene} className="absolute left-0 top-0" style={nachtStufe > 0 && !karte.innen ? { filter: `saturate(${(1 - 0.5 * nachtStufe).toFixed(2)}) brightness(${(1 - 0.1 * nachtStufe).toFixed(2)})` } : undefined}>
+            <div onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); maus.runter(punkt(e)); }} onPointerMove={e => maus.bewegt(punkt(e))}
+              onPointerUp={e => maus.hoch(punkt(e))} onPointerCancel={() => maus.weg()}
+              style={{ position: "relative", width: karte.breite * T, height: karte.hoehe * T, backgroundImage: umland ? undefined : `url(${karte.bild})`, backgroundSize: "100% 100%", imageRendering: "pixelated", cursor: "pointer", touchAction: "none" }}>
+              {umland && <canvas ref={untenRef} className="absolute left-0 top-0 pointer-events-none" style={{ width: karte.breite * T, height: karte.hoehe * T, imageRendering: "pixelated" }} />}
             </div>
+            {sortiert.filter(o => !o.ueber).map(zeichne)}
+            <div ref={figur} className="absolute pointer-events-none" aria-label="Spielfigur" role="img" data-feld={`${pos[0]},${pos[1]}`}
+              style={{ left: 0, top: 0, opacity: schleicht ? 0.72 : 1 }}>
+              <Sprite src={eigene ?? sp.src} frame={lauf[0]} scale={2} animation={geht ? { frames: lauf, fps: schleicht ? 4 : 8 } : undefined} />
+            </div>
+            {props.begleiter && <div ref={gefaehrte} className="absolute left-0 top-0 pointer-events-none" aria-label="Begleiter" role="img">{props.begleiter.bild}</div>}
+            {/* Kronen, Dächer und Nebel liegen über Figur und Wesen: wer dahinter steht, ist verdeckt */}
+            <div className="absolute left-0 top-0 pointer-events-none" aria-hidden
+              style={{ width: karte.breite * T, height: karte.hoehe * T, zIndex: karte.hoehe + 1, backgroundImage: umland ? undefined : `url(${karte.bild.replace(/\.png$/, "_oben.png")})`, backgroundSize: "100% 100%", imageRendering: "pixelated" }}>
+              {umland && <canvas ref={obenRef} className="absolute left-0 top-0" style={{ width: karte.breite * T, height: karte.hoehe * T, imageRendering: "pixelated" }} />}
+            </div>
+            {/* Nacht: Dunkelheit (multipliziert) mit Lichtlöchern, darüber der warme Schein */}
+            <canvas ref={dunkelRef} className="absolute left-0 top-0 pointer-events-none" aria-hidden
+              style={{ width: karte.breite * T, height: karte.hoehe * T, zIndex: karte.hoehe + 4, mixBlendMode: "multiply", opacity: nachtStufe > 0 ? 1 : 0,
+                ...(props.fackel ? { WebkitMaskImage: FACKEL_MASKE, maskImage: FACKEL_MASKE } : {}) }} />
+            {props.fackel && nachtStufe > 0 && (
+              <div className="absolute left-0 top-0 pointer-events-none" aria-hidden
+                style={{ width: karte.breite * T, height: karte.hoehe * T, zIndex: karte.hoehe + 5, mixBlendMode: "screen", opacity: nachtStufe,
+                  background: "radial-gradient(circle at var(--px) var(--py), rgba(255,172,84,.55) 0, rgba(255,150,60,.24) calc(var(--pr) * .5), rgba(255,140,50,0) var(--pr))" }} />
+            )}
+            <canvas ref={scheinRef} className="absolute left-0 top-0 pointer-events-none" aria-hidden
+              style={{ width: karte.breite * T, height: karte.hoehe * T, zIndex: karte.hoehe + 5, mixBlendMode: "screen", opacity: nachtStufe > 0 ? 1 : 0 }} />
+            {/* Über den Pfeilern: der Nexus des Teleportsteins */}
+            {sortiert.filter(o => o.ueber).map(zeichne)}
+            {umland && !gemalt && <div className="absolute left-0 top-0 flex items-center justify-center text-sm" style={{ width: VB * T, height: VH * T, color: "#f4ecd8", zIndex: karte.hoehe + 2 }} role="status">Die Landschaft wird gemalt …</div>}
           </div>
         </div>
       </Passend>
-      <div className="flex flex-wrap items-center gap-2">
-        {([["Nach links", "←", [-1, 0]], ["Nach oben", "↑", [0, -1]], ["Nach unten", "↓", [0, 1]], ["Nach rechts", "→", [1, 0]]] as const).map(([l, z, r]) => (
-          <button key={l} className="btn-secondary w-10" aria-label={l} disabled={pausiert}
-            onClick={() => { const p: Punkt = [pos[0] + r[0], pos[1] + r[1]]; setRoute([]); if (frei(p)) gehe(p); }}>{z}</button>
-        ))}
-        <button className="btn-secondary" disabled={!nah} onClick={() => nah && aktuell.current.onAnsprechen(nah.id)}>
-          💬 {nah ? nah.label : "…"} <span className="text-muted text-xs">(Enter)</span>
-        </button>
-      </div>
+      <Leiste pausiert={pausiert} nahLabel={nah?.label} schleicht={schleicht} schritt={schritt} ansprechen={ansprechen} schleichen={schleichen} />
+    </div>
+  );
+}
+
+/** Knöpfe unter der Karte: Schritte, Ansprechen, Schleichen (für Tablets ohne Tastatur) */
+export function Leiste({ pausiert, nahLabel, schleicht, schritt, ansprechen, schleichen }: {
+  pausiert: boolean; nahLabel?: string; schleicht: boolean;
+  schritt(r: readonly [number, number]): void; ansprechen(): void; schleichen(an: boolean): void;
+}) {
+  const dauer = useRef(false);
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      {([["Nach links", "←", [-1, 0]], ["Nach oben", "↑", [0, -1]], ["Nach unten", "↓", [0, 1]], ["Nach rechts", "→", [1, 0]]] as const).map(([l, z, r]) => (
+        <button key={l} className="btn-secondary w-10" aria-label={l} disabled={pausiert} onClick={() => schritt(r)}>{z}</button>
+      ))}
+      <button className="btn-secondary" disabled={!nahLabel} onClick={() => ansprechen()}>
+        💬 {nahLabel ?? "…"} <span className="text-muted text-xs">(E / Enter)</span>
+      </button>
+      <button className="btn-secondary" aria-pressed={schleicht} title="Schleichen: langsamer, scheue Wesen bemerken dich später (Umschalt halten)"
+        onClick={() => { dauer.current = !dauer.current; schleichen(dauer.current); }}>
+        🤫 <span className="text-muted text-xs">(Umschalt)</span>
+      </button>
     </div>
   );
 }

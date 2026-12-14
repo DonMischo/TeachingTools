@@ -283,6 +283,170 @@ def baron_falk(b):
     b.rect(12, 0, 12, 3, heller(hut, 0.2))
 
 
+# ── Figuren für das Bestiarium (Frauen und Männer der Regionen; eigene Arbeit, CC BY 4.0) ─────────
+
+def langes_gewand(b, stoff, schuh="#2e2018"):
+    b.rect(10, 25, 21, 29, stoff, fest=True)
+    b.rect(10, 25, 10, 29, dunkler(stoff), fest=True)
+    b.rect(21, 25, 21, 29, dunkler(stoff), fest=True)
+    b.rect(12, 30, 14, 30, farbe(schuh), fest=True)
+    b.rect(17, 30, 19, 30, farbe(schuh), fest=True)
+
+
+def hueterin(b):
+    """Waldhüterin: langes grünes Gewand, offenes braunes Haar mit Blätterkranz, Stab mit Blatt."""
+    haut, robe, haar = farbe("#f2cdb0"), farbe("#4a7a48"), farbe("#6b3f26")
+    langes_gewand(b, robe)
+    rumpf(b, robe, haut)
+    b.rect(10, 22, 21, 22, farbe("#8a6a3a"))
+    b.rect(14, 19, 17, 19, farbe("#d9c77a"))          # Kragen
+    b.rect(25, 9, 25, 29, farbe("#6b4a2a"))
+    b.rect(24, 5, 26, 8, farbe("#6bbf5a"))
+    b.px(25, 4, farbe("#9be07a"))
+    b.rect(22, 25, 25, 26, haut)
+    kopf(b, haut)
+    b.zeilen(4, [(13, 18), (11, 20), (10, 21), (10, 21)], haar)
+    b.rect(10, 8, 10, 19, haar)
+    b.rect(21, 8, 21, 19, haar)
+    b.rect(9, 9, 9, 17, dunkler(haar))
+    b.rect(22, 9, 22, 17, dunkler(haar))
+    b.rect(11, 8, 14, 8, haar)
+    b.rect(11, 4, 20, 4, farbe("#3f8f3a"))             # Blätterkranz
+    for x in (12, 15, 18):
+        b.px(x, 3, farbe("#6bbf5a"))
+    b.px(13, 4, farbe("#c0392b"))
+    b.px(17, 4, farbe("#c0392b"))
+
+
+def jaegerin(b):
+    """Jägerin: grüne Kappe mit roter Feder, geflochtener Zopf, braunes Wams, Bogen."""
+    haut, wams, haar = farbe("#e9be98"), farbe("#6a5030"), farbe("#c8782f")
+    beine(b, farbe("#4a4034"), farbe("#2e2018"))
+    rumpf(b, farbe("#4f7a3c"), haut)
+    b.rect(10, 18, 21, 23, wams)
+    b.rect(10, 18, 10, 23, dunkler(wams))
+    b.rect(21, 18, 21, 23, dunkler(wams))
+    b.rect(10, 24, 21, 24, farbe("#3b2a1a"))
+    b.px(15, 24, farbe("#d9b44a"))
+    b.rect(5, 8, 5, 27, farbe("#7a5230"))             # Bogen
+    b.px(6, 7, farbe("#7a5230"))
+    b.px(6, 28, farbe("#7a5230"))
+    b.rect(6, 9, 6, 26, farbe("#e8e2c8"))             # Sehne
+    b.rect(8, 25, 9, 26, haut)
+    kopf(b, haut)
+    b.zeilen(5, [(12, 19), (11, 20)], haar)
+    b.rect(10, 8, 10, 13, haar)
+    b.rect(21, 8, 21, 13, haar)
+    b.rect(22, 11, 23, 22, haar)                       # Zopf über der Schulter
+    for y in range(12, 22, 2):
+        b.rect(22, y, 23, y, dunkler(haar, 0.8))
+    b.rect(22, 23, 23, 24, farbe("#c0392b"))
+    kappe = farbe("#3f6a34")
+    b.zeilen(2, [(13, 18), (11, 20), (10, 21), (9, 22)], kappe)
+    b.rect(9, 6, 22, 7, dunkler(kappe))
+    b.rect(18, 0, 19, 4, farbe("#c0392b"))             # Feder
+    b.px(20, 1, farbe("#e0584a"))
+
+
+def heilerin(b):
+    """Kräuterfrau: weißes Kopftuch, hellblaues Kleid, Schürze, Korb mit Kräutern."""
+    haut, kleid = farbe("#f1cba6"), farbe("#6f98b8")
+    langes_gewand(b, kleid)
+    rumpf(b, kleid, haut)
+    b.rect(12, 20, 19, 28, farbe("#f1ede2"))           # Schürze
+    b.rect(12, 20, 12, 28, farbe("#d8d2c4"))
+    b.rect(5, 24, 9, 28, farbe("#a8743a"))             # Korb
+    b.rect(5, 24, 5, 28, dunkler(farbe("#a8743a")))
+    b.rect(5, 23, 9, 23, farbe("#7a5230"))
+    for x, y, c in ((5, 22, "#5fbf5a"), (7, 21, "#3f8f3a"), (8, 22, "#9be07a"), (6, 21, "#c78ae0")):
+        b.px(x, y, farbe(c))
+    b.rect(8, 25, 9, 26, haut)
+    kopf(b, haut)
+    tuch = farbe("#f4f1ea")
+    b.zeilen(4, [(13, 18), (11, 20), (10, 21), (10, 21)], tuch)
+    b.rect(10, 8, 10, 14, tuch)
+    b.rect(21, 8, 21, 14, tuch)
+    b.rect(10, 8, 10, 14, dunkler(tuch, 0.88))
+    b.rect(11, 8, 12, 8, farbe("#8a4a2a"))             # Haarsträhne
+    b.rect(19, 8, 20, 8, farbe("#8a4a2a"))
+    b.rect(11, 15, 20, 15, tuch)                      # Tuch unterm Kinn
+    b.rect(14, 15, 17, 15, dunkler(haut, 0.88))
+    b.px(21, 16, farbe("#c0392b"))
+
+
+def edle(b):
+    """Edelfrau: burgunderrotes Kleid, spitzer Hut mit Schleier, blondes Haar, Goldkette."""
+    haut, kleid, haar = farbe("#f6dcc4"), farbe("#8a2540"), farbe("#e2c26a")
+    langes_gewand(b, kleid, "#3a2230")
+    rumpf(b, kleid, haut, aermel=farbe("#a03050"))
+    b.rect(13, 18, 18, 18, haut)                       # Ausschnitt
+    for x, y in ((13, 19), (14, 20), (15, 20), (16, 20), (17, 20), (18, 19)):
+        b.px(x, y, farbe("#e8c04a"))
+    b.px(15, 21, farbe("#7fe0ff"))
+    b.rect(10, 23, 21, 23, farbe("#d4af37"))           # Gürtel
+    kopf(b, haut)
+    b.zeilen(5, [(12, 19), (11, 20)], haar)
+    b.rect(10, 8, 10, 17, haar)
+    b.rect(21, 8, 21, 17, haar)
+    hut = farbe("#b03a5a")
+    b.zeilen(0, [(15, 16), (14, 17), (14, 17), (13, 18), (13, 18)], hut)   # Hennin
+    b.rect(11, 5, 20, 5, farbe("#d4af37"))
+    b.rect(20, 1, 22, 11, farbe("#f0dde4"))            # Schleier
+    b.rect(22, 3, 22, 13, heller(farbe("#f0dde4"), 0.4))
+
+
+def waechterin(b):
+    """Wächterin: Helm mit Nasenschutz, graues Kettenhemd, blauer Waffenrock, Speer."""
+    haut, ring, rock = farbe("#e8bd96"), farbe("#8d96a3"), farbe("#2f5c9a")
+    beine(b, farbe("#3d3d4a"), farbe("#1e1a14"))
+    rumpf(b, ring, haut)
+    b.rect(12, 18, 19, 26, rock)
+    b.rect(12, 18, 12, 26, dunkler(rock))
+    b.rect(15, 20, 16, 23, farbe("#e8c04a"))           # Wappen
+    b.rect(10, 26, 21, 26, farbe("#3b2a1a"))
+    b.rect(26, 2, 26, 29, farbe("#7a5230"))            # Speer
+    b.rect(25, 0, 27, 3, farbe("#cfd5dc"))
+    b.rect(22, 25, 26, 26, haut)
+    kopf(b, haut)
+    b.rect(10, 8, 10, 14, farbe("#b87a3a"))            # Zopfansatz unterm Helm
+    b.rect(21, 8, 21, 14, farbe("#b87a3a"))
+    helm = farbe("#aab2bd")
+    b.zeilen(2, [(13, 18), (11, 20), (10, 21), (10, 21), (10, 21)], helm)
+    b.rect(10, 7, 21, 7, dunkler(helm))
+    b.rect(15, 8, 16, 12, dunkler(helm, 0.85))         # Nasenschutz
+    b.rect(13, 3, 14, 4, heller(helm, 0.4))
+    b.rect(10, 8, 11, 10, helm)
+    b.rect(20, 8, 21, 10, helm)
+
+
+def druide(b):
+    """Druide: brauner Kapuzenmantel, grauer Bart, Stab mit Geweih."""
+    haut, mantel = farbe("#e6bd96"), farbe("#6a5a3a")
+    langes_gewand(b, mantel)
+    rumpf(b, mantel, haut)
+    b.rect(10, 22, 21, 22, farbe("#3f6a34"))
+    b.rect(14, 18, 17, 19, farbe("#8a7a52"))
+    b.rect(25, 8, 25, 29, farbe("#5a3a22"))
+    b.rect(23, 5, 23, 8, farbe("#d9c9a0"))             # Geweih
+    b.rect(27, 5, 27, 8, farbe("#d9c9a0"))
+    b.rect(24, 8, 26, 8, farbe("#d9c9a0"))
+    b.px(22, 4, farbe("#d9c9a0"))
+    b.px(28, 4, farbe("#d9c9a0"))
+    b.rect(22, 25, 25, 26, haut)
+    kopf(b, haut, wangen=False, mund=False)
+    bart = farbe("#c9c6bc")
+    b.zeilen(13, [(11, 20), (11, 20), (12, 19), (12, 19), (13, 18), (14, 17), (15, 16)], bart)
+    b.rect(14, 13, 17, 13, farbe("#a8a59b"))
+    b.rect(11, 9, 14, 9, bart)
+    b.rect(17, 9, 20, 9, bart)
+    kapuze = farbe("#55472c")
+    b.zeilen(2, [(14, 17), (12, 19), (11, 20), (10, 21), (10, 21)], kapuze)
+    b.rect(9, 7, 11, 17, kapuze)
+    b.rect(20, 7, 22, 17, kapuze)
+    b.rect(10, 7, 21, 7, dunkler(kapuze))
+    b.px(15, 3, farbe("#6bbf5a"))
+
+
 FIGUREN = {
     "townsfolk_m": herr_brandt,
     "townsfolk_f": frau_keller,
@@ -290,6 +454,12 @@ FIGUREN = {
     "mage": magister_lenz,
     "alchemist": dr_siedler,
     "king": baron_falk,
+    "bes_hueterin": hueterin,
+    "bes_jaegerin": jaegerin,
+    "bes_heilerin": heilerin,
+    "bes_edle": edle,
+    "bes_waechterin": waechterin,
+    "bes_druide": druide,
 }
 BILDER = [dict(dy=0), dict(dy=1), dict(dy=0), dict(dy=0, blinzeln=True)]
 

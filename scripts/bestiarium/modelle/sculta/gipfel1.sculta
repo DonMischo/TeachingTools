@@ -1,0 +1,13 @@
+# Gipfel (4 x 4 Felder, 5 hoch): schroffe Zacken um einen Hauptgipfel; den Schnee malt baue.py auf die oberen Flaechen.
+def sechs(a,b,w)=[(a*cos(i*pi/3+w),b*sin(i*pi/3+w)) for i in range(6)]
+def zacke(r,h,w)=loft([(-0.1,sechs(r,r*0.86,w)),(h*0.3,sechs(r*0.84,r*0.7,w+0.2)),(h*0.62,sechs(r*0.55,r*0.46,w+0.45)),(h*0.88,sechs(r*0.24,r*0.2,w+0.6)),(h,sechs(r*0.05,r*0.04,w+0.6))])
+def block(sx,sy,sz,f)=box(sx,sy,sz) | bevel(all,f,segs=1)
+_a = zacke(1.5,5.0,0.2) | rot(2,-3,0) | move(0.1,0.35,0)
+_b = zacke(1.05,3.5,0.9) | rot(-4,8,0) | move(-0.9,-0.25,0)
+_c = zacke(0.95,2.9,0.4) | rot(-3,-9,0) | move(1.0,-0.2,0)
+_d = zacke(0.8,2.1,1.3) | rot(-8,0,0) | move(0.15,-1.05,0)
+_e = zacke(0.75,1.9,0.7) | rot(6,6,0) | move(-1.1,0.95,0)
+_f = zacke(0.7,1.6,0.1) | rot(5,-8,0) | move(1.15,1.0,0)
+_g = block(1.0,0.8,0.7,0.2) | rot(0,0,25) | move(-1.35,-1.25,0.2)
+_h = block(0.8,0.7,0.6,0.18) | rot(0,0,-20) | move(1.4,-1.3,0.18)
+ding_fels = _a | add(_b) | add(_c) | add(_d) | add(_e) | add(_f) | add(_g) | add(_h) | remesh(0.11) | decimate(faces=1900) | mat("fels",color=(0.62,0.6,0.58))

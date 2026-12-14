@@ -39,7 +39,32 @@ const FUSS: Record<string, number> = {
 /** Bachbett und Hügel (m) */
 const BETT = -0.8;
 
-export function pilzwaldLandschaft(e: FreiEbene, seed: number): Landschaft | null {
+/**
+ * Spielarten des Pilzwalds für andere Spiele (Bestiarium: Wald, Finsterwald, Mythischer Wald). Ohne Angabe: der Pilzwald des TaskCrawlers.
+ * Das Spiel, das ihn einbettet, hat eigenen Himmel, eigenes Wasser und eigene Brücken; die Riesenpilze gehören nur in den Zauberwald.
+ */
+export interface WaldArt {
+  /** Riesenpilze in Gruppen (sonst nur Bäume und Unterholz) */
+  pilze?: boolean;
+  /** Menhirkreis ums Ziel und Säulen an den Lichtungen */
+  steine?: boolean;
+  /** eigener Himmel und Umland */
+  himmel?: boolean;
+  /** Bach mit Bett, Wasserfläche und Steinbrücken (sonst bleibt der Boden flach, das Wasser malt nur den Grund dunkel) */
+  wasser?: boolean;
+  /** Lichtbahnen durchs Laub */
+  bahnen?: boolean;
+  /** so viele Glühwürmchen */
+  glueh?: number;
+  /** Anteil tiefer Waldfelder mit einem uralten Baum (Pilzwald 0,32) */
+  baeume?: number;
+  /** Bodenfarben dunkler (0) bis wie gemalt (1) */
+  hell?: number;
+}
+
+export function pilzwaldLandschaft(e: FreiEbene, seed: number, art: WaldArt = {}): Landschaft | null {
+  const { pilze = true, steine = true, mitHimmel = true, mitWasser = true, mitBahnen = true, glueh = 420, baumAnteil = 0.32, hell = 1 } =
+    { pilze: art.pilze, steine: art.steine, mitHimmel: art.himmel, mitWasser: art.wasser, mitBahnen: art.bahnen, glueh: art.glueh, baumAnteil: art.baeume, hell: art.hell };
   const K = kit(PILZWALD);
   if (!K) return null;
   const r = zufallAus(seed * 13 + 7);
@@ -47,15 +72,17 @@ export function pilzwaldLandschaft(e: FreiEbene, seed: number): Landschaft | nul
   const Z = ZELLE, RAND = 8;
   const { t, B } = tiefen(e, RAND, 9);
   const wasser = e.wasser;
-  const { gelaende, wTiefe, istWasser } = bachGelaende(e, t, B, RAND, seed, BETT, 0.55);
+  const { gelaende, wTiefe, istWasser } = bachGelaende(e, t, B, RAND, seed, mitWasser ? BETT : 0, mitWasser ? 0.55 : 0);
 
   // ── Boden: gemalt ──────────────────────────────────────────────────────
   const MOOS = [0x3f5a2a, 0x4a6530, 0x384f26, 0x50692f], LAUB = [0x5e4630, 0x6b5030, 0x4f3c28];
   const LICHT = [0x6f8f35, 0x7e9e3a, 0x8aa63e, 0x67853a, 0x95ac46], ERDE = [0x9a7446, 0xae8650, 0x8a6a40, 0xb8925a];
   const BLUETEN = ["#a070e0", "#f0a040", "#ffffff", "#f2a0c0", "#ffd84a", "#7fd0f0"];
-  g.add(himmel(STIMMUNG.himmelOben, STIMMUNG.himmelUnten));
-  g.add(umland(e, 0x3f5a2a));
-  g.add(boden(e, (ctx, px) => {
+  if (mitHimmel) {
+    g.add(himmel(STIMMUNG.himmelOben, STIMMUNG.himmelUnten));
+    g.add(umland(e, 0x3f5a2a));
+  }
+  const grund = boden(e, (ctx, px) => {
     striche(ctx, e, px, r, 6, (a, x, y) => (istWasser(x, y) ? [0x22424a, 0x2a4a52, 0x1f3a44] : a === WAND ? (r() < 0.25 ? LAUB : MOOS) : a === PLATZ ? LICHT : naheMitte(e, x, y) ? ERDE : LICHT));
     // ausgetretene Erde in der Mitte der Pfade (deckend), darauf Trittsteine
     striche(ctx, e, px, r, 5, (a, x, y) => (a === WEG && !istWasser(x, y) && naheMitte(e, x, y) ? ERDE : null), 0.9);
@@ -77,10 +104,12 @@ export function pilzwaldLandschaft(e: FreiEbene, seed: number): Landschaft | nul
         }
       }
     }
-  }, 0x4f6b2e, gelaende));
+  }, 0x4f6b2e, gelaende);
+  if (hell < 1) (grund.material as THREE.MeshLambertMaterial).color.multiplyScalar(hell);
+  g.add(grund);
 
   // ── Wasser ────────────────────────────────────────────────────────────
-  const wm = wasserFlaeche(e, BETT * 0.42, new THREE.MeshPhongMaterial({ color: 0x2f6f86, specular: 0x9fe8f0, shininess: 90, emissive: 0x0f3a44, transparent: true, opacity: 0.86 }));
+  const wm = mitWasser && wasserFlaeche(e, BETT * 0.42, new THREE.MeshPhongMaterial({ color: 0x2f6f86, specular: 0x9fe8f0, shininess: 90, emissive: 0x0f3a44, transparent: true, opacity: 0.86 }));
   if (wm) g.add(wm);
 
   // ── Modelle aufstellen ───────────────────────────────────────────────
@@ -112,7 +141,7 @@ export function pilzwaldLandschaft(e: FreiEbene, seed: number): Landschaft | nul
   }
 
   // Menhirkreis ums Ziel: am Rand der Lichtung, Lücken wo Pfade hineinführen
-  {
+  if (steine) {
     const [zx, zy] = e.ziel, mx = (zx + 0.5) * Z, mz = (zy + 0.5) * Z, n = 9;
     for (let k = 0; k < n; k++) {
       const a = (k / n) * Math.PI * 2 + 0.2, d = 6.6;
@@ -126,7 +155,7 @@ export function pilzwaldLandschaft(e: FreiEbene, seed: number): Landschaft | nul
     }
   }
   // alte Säulen am Rand mancher Lichtungen
-  for (const p of e.raeume) {
+  for (const p of steine ? e.raeume : []) {
     if (r() > 0.45) continue;
     const a = r() * Math.PI * 2, d = 6.4, x = (p.x + 0.5) * Z + Math.cos(a) * d, z = (p.y + 0.5) * Z + Math.sin(a) * d;
     if (e.art[Math.floor(z / Z) * e.b + Math.floor(x / Z)] === WEG) continue;
@@ -138,13 +167,13 @@ export function pilzwaldLandschaft(e: FreiEbene, seed: number): Landschaft | nul
   const zellen: [number, number, number][] = [];
   for (let Y = 0; Y < B; Y++) for (let X = 0; X < B; X++) zellen.push([X - RAND, Y - RAND, t[Y * B + X]]);
   for (const [x, y, d] of zellen) {
-    if (d < 3 || istWasser(x, y) || r() > 0.32) continue;
+    if (d < 3 || istWasser(x, y) || r() > baumAnteil) continue;
     const wx = (x + 0.2 + r() * 0.6) * Z, wz = (y + 0.2 + r() * 0.6) * Z, s = 0.8 + r() * 0.35;
     if (frei(wx, wz, FUSS.uraltbaum1 * s * 1.6)) setze(`uraltbaum${1 + Math.floor(r() * 3)}`, wx, wz, zufallsDrehung(), s);
   }
   const PILZ_LICHT = ["fliegenpilz", "fliegenpilz", "ockerpilz", "lilapilz", "tuerkispilz"];
   const PILZ_SCHATTEN = ["lilapilz", "tuerkispilz", "lilapilz", "tuerkispilz", "fliegenpilz", "ockerpilz"];
-  for (const [x, y, d] of zellen) {
+  for (const [x, y, d] of pilze ? zellen : []) {
     if (d < 1 || d > 6 || istWasser(x, y)) continue;
     const chance = d === 1 ? 0.07 : d === 2 ? 0.14 : 0.09;
     if (r() > chance) continue;
@@ -173,7 +202,7 @@ export function pilzwaldLandschaft(e: FreiEbene, seed: number): Landschaft | nul
     const dicht = d === 1 ? 1 : d === 2 ? 0.6 : 0.3;
     if (r() < 0.3 * dicht) setze(`farn${1 + Math.floor(r() * 2)}`, wx(), wz(), zufallsDrehung(), 0.8 + r() * 0.5);
     if (r() < 0.1 * dicht) setze(`farnschnecke${1 + Math.floor(r() * 2)}`, wx(), wz(), zufallsDrehung(), 0.8 + r() * 0.4);
-    if (r() < 0.12 * dicht) setze(`pilzchen${1 + Math.floor(r() * 3)}`, wx(), wz(), zufallsDrehung(), 0.8 + r() * 0.5);
+    if (pilze && r() < 0.12 * dicht) setze(`pilzchen${1 + Math.floor(r() * 3)}`, wx(), wz(), zufallsDrehung(), 0.8 + r() * 0.5);
     if (r() < 0.07 * dicht) setze(`moosstein${1 + Math.floor(r() * 3)}`, wx(), wz(), zufallsDrehung(), 0.7 + r() * 0.6);
   }
   // Ufer: Steine und Farne am Bach
@@ -182,7 +211,7 @@ export function pilzwaldLandschaft(e: FreiEbene, seed: number): Landschaft | nul
     setze(r() < 0.6 ? `moosstein${1 + Math.floor(r() * 3)}` : `farn${1 + Math.floor(r() * 2)}`, (x + r()) * Z, (y + r()) * Z, zufallsDrehung(), 0.7 + r() * 0.5);
   }
   // Brücken: Längsachse (Modell x) entlang des Pfads
-  const bruecken = brueckenAus(e);
+  const bruecken = mitWasser ? brueckenAus(e) : [];
   for (const b of bruecken) setze("steinbruecke1", b.x, b.z, -b.w, 1, BETT * 0.42 - 0.1);
 
   // je Teil eine InstancedMesh; leuchtende Teile unbeleuchtet in ihrer Farbe
@@ -203,7 +232,7 @@ export function pilzwaldLandschaft(e: FreiEbene, seed: number): Landschaft | nul
       bahnen.push({ p: new THREE.Vector3((x + r()) * Z, 0, (y + r()) * Z), s: new THREE.Vector3(breit, lang, 1), q: zurSonne.clone().multiply(new THREE.Quaternion().setFromAxisAngle(hoch, d2 + r())) });
     }
   }
-  if (bahnen.length) {
+  if (bahnen.length && mitBahnen) {
     const bahn = new THREE.PlaneGeometry(1, 1);
     bahn.translate(0, 0.5, 0);
     const mat = new THREE.MeshBasicMaterial({ color: 0xffe2a0, transparent: true, opacity: 0.09, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
@@ -217,7 +246,7 @@ export function pilzwaldLandschaft(e: FreiEbene, seed: number): Landschaft | nul
   }
 
   // Glühwürmchen und Funken
-  const luft = schweben(e, r, { farben: [0xffd84a, 0xffe9a0, 0xffc040, 0x9ff0ff], anzahl: 420, groesse: 0.08, fall: -0.06, hoehe: 6, leuchtet: true });
+  const luft = schweben(e, r, { farben: [0xffd84a, 0xffe9a0, 0xffc040, 0x9ff0ff], anzahl: glueh, groesse: 0.08, fall: -0.06, hoehe: 6, leuchtet: true });
   g.add(luft.punkte);
 
   // ein paar Punktlichter wandern zu den leuchtenden Dingen in der Nähe der Figur

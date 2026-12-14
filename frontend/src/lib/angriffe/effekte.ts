@@ -1,15 +1,18 @@
 /**
  * Elementar-Angriffe für 3D-Kämpfe (Bosskampf): ein Baukasten aus Spitzen, Partikeln, Brocken,
- * Rissen, Bodenscheiben, Druckwellen, Lichtsäulen, Blitzen, Ranken und Flammen, dazu achtzehn Elemente (Heilung wirkt auf den Täter selbst),
- * die daraus jeweils Weg, Treffer und Finale zusammensetzen. Alles hängt an einer Szene;
+ * Rissen, Bodenscheiben, Druckwellen, Lichtsäulen, Blitzen, Ranken und Flammen, dazu zwanzig Elemente (Heilung wirkt auf den Täter selbst),
+ * die daraus jeweils Weg, Treffer und Finale zusammensetzen. Riss (riss.ts) und Glanz (sternglanz.ts) sind eigene Zauber-Bausteine;
+ * der Riss dient zugleich als Auftritt (erscheinen). Alles hängt an einer Szene;
  * effektWelt() erzeugt Texturen und Materialien erst im Browser.
  */
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { mergeGeometries, mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { Riss, type RissOptionen } from "./riss";
+import { Sternglanz, type SternglanzOptionen } from "./sternglanz";
 
 export type ElementId = "eis" | "feuer" | "erde" | "blitz" | "pflanzen" | "dunkel" | "gift" | "blut" | "schatten" | "fee" | "wind"
-  | "schall" | "licht" | "klingen" | "arkan" | "wasser" | "sterne" | "heilung";
+  | "schall" | "licht" | "klingen" | "arkan" | "wasser" | "sterne" | "heilung" | "riss" | "glanz";
 export const ELEMENTE: { id: ElementId; name: string; icon: string }[] = [
   { id: "eis", name: "Eis", icon: "❄️" }, { id: "feuer", name: "Feuer", icon: "🔥" }, { id: "erde", name: "Erde", icon: "🪨" },
   { id: "blitz", name: "Blitz", icon: "⚡" }, { id: "pflanzen", name: "Pflanzen", icon: "🌿" }, { id: "dunkel", name: "Dunkelheit", icon: "🌑" },
@@ -17,6 +20,7 @@ export const ELEMENTE: { id: ElementId; name: string; icon: string }[] = [
   { id: "fee", name: "Fee", icon: "🧚" }, { id: "wind", name: "Wind", icon: "🌪️" }, { id: "schall", name: "Schall", icon: "🔊" },
   { id: "licht", name: "Licht", icon: "✨" }, { id: "klingen", name: "Klingen", icon: "⚔️" }, { id: "arkan", name: "Arkan", icon: "🔮" },
   { id: "wasser", name: "Wasser", icon: "🌊" }, { id: "sterne", name: "Sterne", icon: "🌌" }, { id: "heilung", name: "Heilung", icon: "🍃" },
+  { id: "riss", name: "Riss", icon: "🌀" }, { id: "glanz", name: "Glanz", icon: "✨" },
 ];
 
 type V3 = THREE.Vector3;
@@ -1888,6 +1892,72 @@ export function effektWelt(scene: THREE.Scene, renderer: THREE.WebGLRenderer) {
     a.ende = 2.8;
   }
 
+  // 🌀 Riss: unter dem Opfer öffnet sich ein violetter Wirbel und zieht Funken an, dann zündet er: grüne Flammenzungen,
+  // Druckwelle, zurück bleibt ein Kreis aus Lichtsäulen (riss.ts). Derselbe Riss dient als Auftritt (erscheinen).
+  const RISS: Rgb[] = [[1.1, 0.5, 2.4], [0.5, 2.2, 1.2], [1.6, 1.2, 2.4]];
+  // ein Punktlicht für Riss und Glanz; es führt nur ein Zauber zugleich (ein zweites Licht hieße: alle Shader neu bauen)
+  const zauberLicht = new THREE.PointLight(0x7a3cff, 0, 12, 2);
+  scene.add(zauberLicht);
+  const offeneRisse = new Set<Riss>();
+  const offeneGlaenze = new Set<Sternglanz>();
+  const lichtFrei = () => ![...offeneRisse, ...offeneGlaenze].some(z => z.fuehrtLicht);
+  /** Riss am Boden bei `ort`; läuft mit den übrigen Effekten und räumt sich selbst weg */
+  function rissAuf(ort: V3, o: RissOptionen) {
+    const r = new Riss({ helligkeit: 0.6, ...o, licht: lichtFrei() ? zauberLicht : undefined, lichtStaerke: 22 });
+    r.gruppe.position.copy(ort).setY(0.005);
+    scene.add(r.gruppe);
+    offeneRisse.add(r);
+    effekte.push({ update: (dt) => { if (r.update(dt)) return true; r.dispose(); offeneRisse.delete(r); return false; } });
+    return r;
+  }
+  function planRiss(a: Angriff) {
+    // ein Funkenstrom kriecht am Boden zum Opfer, während sich der Riss unter ihm auflädt
+    a.spur(0.3, (s, f, t, p) => leucht.wurf(p.setY(zufall(0.05, 0.35)), a.dir.clone().multiplyScalar(zufall(1, 2.5)).add(P(0, 0.4, 0)), { farbe: wahl(RISS), dauer: 0.55, g0: 0.16, g1: 0.02, alpha: 0.8 }));
+    const laden = a.reise + 1.1, H = a.opfer.hoehe;
+    a.bei(0.05, () => rissAuf(a.ziel, {
+      groesse: Math.max(1.5, H * 0.8), aufladen: laden, nachhall: 2.6, dichte: 0.6,
+      beiZuendung: () => {
+        a.treffer({ tint: 0xb48cff, staerke: 0.65, blitz: [1.3, 2.4, 1.7], stoss: 0.45, dir: a.dir });
+        a.opfer.puls = 1;
+        ruetteln(0.65);
+      },
+    }));
+    a.bei(0.05 + laden + 2.0, a.loesen);
+    a.ende = 0.05 + laden + 2.5;
+  }
+
+  // ✨ Glanz: eine Glitzerspur läuft zum Opfer, vor ihm winden sich Lichtfäden um einen warmweißen Kern, der Kern verdichtet
+  // sich, Sterne springen auf, dann bricht eine blaue Lichtkugel voller Sterne und weißer Splitter aus (sternglanz.ts).
+  const GLANZ: Rgb[] = [[2.0, 2.0, 2.4], [1.3, 1.5, 2.6], [2.2, 2.0, 1.6]];
+  /** Sternglanz mit Fußpunkt `ort`; läuft mit den übrigen Effekten und räumt sich selbst weg */
+  function glanzAuf(ort: V3, o: SternglanzOptionen) {
+    // Kern und Licht sitzen in Körperhöhe, eine halbe Armlänge vor dem Opfer: das Licht muss viel schwächer sein als beim Riss,
+    // sonst strahlt die Figur weiß aus. Ohne Tonemapping (Elemon, Klikk) schneidet alles über 1 hart ab und der Bloom macht
+    // einen weißen Fleck daraus: dort begrenzt der Zauber seine Farben selbst.
+    const ohneTon = renderer.toneMapping === THREE.NoToneMapping;
+    const g = new Sternglanz({ helligkeit: ohneTon ? 0.8 : 0.55, begrenzen: ohneTon, ...o, licht: lichtFrei() ? zauberLicht : undefined, lichtStaerke: ohneTon ? 1.2 : 2.5 });
+    g.gruppe.position.copy(ort).setY(0.005);
+    scene.add(g.gruppe);
+    offeneGlaenze.add(g);
+    effekte.push({ update: (dt) => { if (g.update(dt)) return true; g.dispose(); offeneGlaenze.delete(g); return false; } });
+    return g;
+  }
+  function planGlanz(a: Angriff) {
+    const H = a.opfer.hoehe, aufbau = a.reise + 1.2;
+    a.spur(0.22, (s, f, t, p) => leucht.wurf(p.setY(zufall(0.35, H * 0.7)), P(zufall(-0.2, 0.2), zufall(0.2, 0.7), zufall(-0.2, 0.2)), { farbe: wahl(GLANZ), dauer: zufall(0.45, 0.8), g0: 0.14, g1: 0.02, alpha: 0.9 }));
+    // vor dem Opfer, damit der Kern nicht im Körper verschwindet; die Kugel hüllt es trotzdem ein
+    a.bei(0.05, () => glanzAuf(a.ziel.clone().addScaledVector(a.dir, -0.3 * H), {
+      groesse: H * 0.5, aufbau, dichte: 0.8,
+      beiAusbruch: () => {
+        a.treffer({ tint: 0xb8c4ff, staerke: 0.6, blitz: [1.1, 1.3, 2.2], stoss: 0.3, dir: a.dir });
+        a.opfer.puls = 1;
+        ruetteln(0.35);
+      },
+    }));
+    a.bei(0.05 + aufbau + 1.4, a.loesen);
+    a.ende = 0.05 + aufbau + 2.0;
+  }
+
   const PLAENE: Record<ElementId, Plan> = {
     eis: { licht: 0x5ab8ff, plan: planEis },
     feuer: { licht: 0xff7a20, plan: planFeuer },
@@ -1907,6 +1977,8 @@ export function effektWelt(scene: THREE.Scene, renderer: THREE.WebGLRenderer) {
     wasser: { licht: 0x3aa0f0, tempo: 1.25, plan: planWasser },
     sterne: { licht: 0xb0a0ff, tempo: 1.2, frontLicht: false, plan: planSterne },
     heilung: { licht: 0x9aff7a, frontLicht: false, plan: planHeilung },
+    riss: { licht: 0x9a60ff, frontLicht: false, plan: planRiss },
+    glanz: { licht: 0xb8c4ff, frontLicht: false, plan: planGlanz },
   };
 
   return {
@@ -1915,6 +1987,24 @@ export function effektWelt(scene: THREE.Scene, renderer: THREE.WebGLRenderer) {
       const a = new Angriff(PLAENE[el], taeter, opfer);
       effekte.push(a);
       return a.ende;
+    },
+    /**
+     * Auftritt: Unter der Figur öffnet sich ein Riss; bei der Zündung steigt sie daraus empor, die Lichtsäulen bleiben noch stehen.
+     * Gibt die Sekunden zurück, bis sie steht.
+     */
+    erscheinen(f: Figur, o: { groesse?: number; aufladen?: number; nachhall?: number } = {}) {
+      f.gruppe.visible = false;
+      const boden = f.basis.y, H = f.hoehe;
+      const r = rissAuf(f.basis, {
+        groesse: o.groesse ?? Math.max(1.6, H * 0.85), aufladen: o.aufladen ?? 1.8, nachhall: o.nachhall ?? 3.2, dichte: 0.8,
+        beiZuendung: () => {
+          f.gruppe.visible = true;
+          f.blitzFarbe.setRGB(1.0, 2.2, 1.4); f.blitz = 1; f.puls = 1;
+          ablauf(0.7, (t, k) => { f.basis.y = boden - H * (1 - easeOutBack(k)); }, () => { f.basis.y = boden; });
+          ruetteln(0.55);
+        },
+      });
+      return r.zuendung + 0.7;
     },
     /** Zerfall einer besiegten Figur: Funken und Rauch, die Figur sinkt weg */
     zerfall(f: Figur, farbe: Farbe = [1.2, 1.2, 1.6]) {
@@ -1939,6 +2029,10 @@ export function effektWelt(scene: THREE.Scene, renderer: THREE.WebGLRenderer) {
     setzeSkala(px: number) { rauch.mat.uniforms.uSkala.value = leucht.mat.uniforms.uSkala.value = px; },
     dispose() {
       effekte.length = 0;
+      for (const r of offeneRisse) r.dispose();
+      offeneRisse.clear();
+      for (const g of offeneGlaenze) g.dispose();
+      offeneGlaenze.clear();
       for (const w of wegwerfen) w.dispose();
     },
   };

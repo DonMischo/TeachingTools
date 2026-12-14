@@ -1,0 +1,2694 @@
+[
+ {
+  "id": "bereginia",
+  "name": "Bereginia",
+  "category": "protective spirit",
+  "culture": "Slavic (Ukrainian)",
+  "country_region": "czech_polish_ukrainian_bulgarian_albanian",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "wild",
+  "description": "Female protector figure associated with water and home.",
+  "stands_for": "Protection.",
+  "interpretations": [
+   "Scholars debate how old the figure is."
+  ],
+  "wiki": {
+   "summary": "The bereginya is a being from Slavic tradition, also called berehynia. She is usually understood as a kindly water spirit of the riverbank.",
+   "origin_and_history": "The name appears in an old text about pagan gods, preserved in a 15th-century manuscript. It only says that the Slavs once worshipped \"vampires and bereginyas\" and gives no details. The scholar Boris Rybakov linked the name to the word for riverbank and thought they were benevolent water spirits, unlike the rusalkas.",
+   "stories_and_traits": "Because the old texts say so little, almost all stories about her are later interpretations. How old the figure really is is debated among scholars. People usually picture her as a guardian of the bank and the home."
+  },
+  "short": "A protector at the riverbank. Her name seems linked to Slavic »bereg« (bank) and »berech« (to protect)."
+ },
+ {
+  "id": "mouras-encantadas",
+  "name": "Mouras encantadas",
+  "category": "enchanted women",
+  "culture": "Portugal",
+  "country_region": "portugal_sardinia_sicily",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "wild",
+  "description": "Enchanted Moorish women who guard treasure and springs.",
+  "stands_for": "Memory of the Moorish past and hidden wealth.",
+  "interpretations": [
+   "Often tied to ruins and wells; stories of breaking the spell are common."
+  ],
+  "wiki": {
+   "summary": "The mouras encantadas (enchanted mouras) are women from Portuguese and Galician folklore. They watch over springs, wells, rivers, castles and hidden treasure.",
+   "origin_and_history": "The name recalls \"Moors\", but scholars are not sure. It might also come from a Celtic word, and some stories are probably older than Roman times. Some interpretations link them to ancient Celtic water goddesses.",
+   "stories_and_traits": "The moura is very beautiful, likes to sing and combs her long hair with a golden comb. Her gold sometimes shows up as figs or yarn. To break the spell you might bring her unsalted bread, milk or a particular word. If you fail, the spell grows stronger. On St John's Day, at midsummer, they are said to appear with their treasures."
+  },
+  "short": "Enchanted beautiful women from Portugal and Galicia who guard springs, wells and treasure."
+ },
+ {
+  "id": "lorelei",
+  "name": "Lorelei",
+  "category": "siren figure",
+  "culture": "German (Rhine)",
+  "country_region": "germanic_alpine_more",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "beast",
+  "description": "Maiden on a cliff above the Rhine whose song lures sailors to their deaths.",
+  "stands_for": "Dangerous beauty and river hazard.",
+  "interpretations": [
+   "The legend was created by the poet Clemens Brentano in 1801 and popularized by Heine."
+  ],
+  "wiki": {
+   "summary": "The Loreley is the legendary figure on the rock of the same name on the Rhine near Sankt Goarshausen. She is described as a beautiful woman whose singing distracts boatmen.",
+   "origin_and_history": "The figure is not ancient: the poet Clemens Brentano invented her in 1801 in a ballad (\"Lore Lay\") in his novel \"Godwi\". His Lore Lay is a sorceress who turns men's heads and in the end leaps from the rock. The name Loreley probably comes from \"Ley\" (rock); the origin of \"Lore\" is unclear, perhaps from the rock's echo.",
+   "stories_and_traits": "The poet Heinrich Heine wrote his poem \"Die Lore-Ley\" in 1824. Friedrich Silcher turned it into a well-known song in 1837. The rock is about 132 metres high, and this narrow stretch of the Rhine once had dangerous currents and rocks in the water."
+  },
+  "short": "A singer on the Rhine cliff who distracts boatmen. The poet Brentano invented her in 1801."
+ },
+ {
+  "id": "nhang",
+  "name": "Nhang",
+  "category": "water monster",
+  "culture": "Armenian",
+  "country_region": "caucasus",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "wild",
+  "description": "River monster that drags victims under the water.",
+  "stands_for": "Dangerous rivers.",
+  "interpretations": [
+   "A water-safety figure, as in many cultures."
+  ],
+  "wiki": {
+   "summary": "The nhang is a water spirit from Armenian folk belief. It lives in rivers and drags swimmers into the depths.",
+   "origin_and_history": "The word comes from Persian, where it means crocodile. It was written down in folklore reference works, for example the Funk & Wagnalls Standard Dictionary (1984).",
+   "stories_and_traits": "The nhang can take the shape of a woman or a seal. It is regarded as an evil spirit that drags swimmers to the bottom of the river. The sources read give little more than this."
+  },
+  "short": "A water spirit from Armenian folk belief that pulls swimmers under and appears as a woman or a seal."
+ },
+ {
+  "id": "yer-su",
+  "name": "Yer-su",
+  "category": "land and water spirits",
+  "culture": "Turkic",
+  "country_region": "central_asia_turkic_mongolia",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "wild",
+  "description": "Spirits of land and water that must be honored.",
+  "stands_for": "Respect for nature.",
+  "interpretations": [
+   "Part of Tengrist worldviews that treat land and water as owned by spirits."
+  ],
+  "wiki": {
+   "summary": "Yer-su means \"earth-water\" and in Turkic belief worlds refers to the spirits of land and water. It also means the homeland on which a tribe lives.",
+   "origin_and_history": "They belong to Tengrism, the faith of many Turkic and Mongolic peoples, such as the Göktürks. In Tengrism things like mountains, trees and rivers have a spirit that people respect. The faith knows guardian spirits for particular places in a clan's territory.",
+   "stories_and_traits": "For water there is the water spirit Su iyesi (\"master of the water\"), who appears as Su Ana (water mother) or Su Ata (water father). People are said to please him by throwing a whole loaf of bread into the water. He is said to dislike people who pollute water, and when angry he can wash away dams and mills."
+  },
+  "short": "Yer-su means \"earth-water\": spirits of land and water in the belief worlds of the Turkic peoples."
+ },
+ {
+  "id": "lus",
+  "name": "Lus",
+  "category": "water serpent spirits",
+  "culture": "Mongolian",
+  "country_region": "central_asia_turkic_mongolia",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "wild",
+  "description": "Serpent-like lords of earth and water, linked to rain and springs, who punish pollution.",
+  "stands_for": "Water's sacred power.",
+  "interpretations": [
+   "Related to the Indian naga; taboos protect springs and rivers."
+  ],
+  "wiki": {
+   "summary": "Lus are water spirits in Mongolian belief. They are usually named together with the land spirits, the Savdag.",
+   "origin_and_history": "In Mongolian tradition land and water are seen as inseparable. Under the influence of Buddhism the water spirits came to be called Lus and the land spirits Savdag. Researchers say that snakes and dragons (Luu) are also closely connected with them.",
+   "stories_and_traits": "Shamans said that Lus and Savdag punish people who mistreat their places. Drought, flood or disease could count as their answer. People are not to pollute water with milk, dirt, hair or rubbish, and not to make a fire at a river's source. Reports name white mare's milk and other dairy products as offerings."
+  },
+  "short": "Mongolian water spirits who, with the land spirits Savdag, guard the water and resent pollution."
+ },
+ {
+  "id": "makara",
+  "name": "Makara",
+  "category": "sea hybrid",
+  "culture": "South Asia",
+  "country_region": "india",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "beast",
+  "description": "Crocodile-like hybrid with elephant or fish features; vehicle of the river goddess Ganga and sea god Varuna.",
+  "stands_for": "Water, fertility and guarded thresholds.",
+  "interpretations": [
+   "Carved at temple gateways as a guardian and as a symbol of the life-giving, dangerous nature of rivers."
+  ],
+  "wiki": {
+   "summary": "The makara is a water creature in Hinduism. Its front is a land animal such as an elephant or deer and its back is a fish or serpent tail. It is also the Indian zodiac sign for Capricorn.",
+   "origin_and_history": "The name points to a sea creature or crocodile. Makara images have been made since ancient times, for example on the gateways of the Buddhist stupa of Sanchi in India. In Java and Cambodia they are found on temples such as Borobudur and Prambanan.",
+   "stories_and_traits": "It carries the river goddess Ganga, the river goddess Narmada and the sea god Varuna. It is regarded as a guardian of gateways and thresholds and stands at the entrances of temples and throne rooms. Some gods wear earrings in the shape of a makara, and the god of love Kamadeva has it as his emblem."
+  },
+  "short": "A water creature from India with a land animal's front and a fish tail; the mount of the river goddess Ganga."
+ },
+ {
+  "id": "lu",
+  "name": "Lu",
+  "category": "water spirit",
+  "culture": "Tibetan",
+  "country_region": "tibet_nepal_bhutan",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "wild",
+  "description": "Water spirits similar to nagas, who cause disease when waters are polluted.",
+  "stands_for": "Water purity.",
+  "interpretations": [
+   "An environmental ethic framed as spirit protection."
+  ],
+  "wiki": {
+   "summary": "Lu (Tibetan klu) are serpent-like spirits in Tibet that correspond to the Indian nagas. They live under the earth or in water and possess riches and magic powers.",
+   "origin_and_history": "The belief blends Indian Buddhist, Bon and local Tibetan elements. In Bon there are special ritual texts for the lu, used to win their favour so that rain comes and drought stays away. In the Buddhist view their leader is Virupaksha, guardian king of the West.",
+   "stories_and_traits": "If people offend the lu through carelessness toward nature, they take revenge. Their displeasure shows up, for example, as skin diseases (\"klu'i nad\"). People build little houses for them, keep their homes clean and offer milk and water. In Kashmir fishing is forbidden at some springs."
+  },
+  "short": "Water and earth spirits of the Tibetans, related to nagas. Those who offend them fall ill."
+ },
+ {
+  "id": "hashihime",
+  "name": "Hashihime",
+  "category": "ghost / demoness",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "spirit",
+  "description": "'Bridge princess' who is consumed by jealousy and turns into a demon, linked to the Uji Bridge.",
+  "stands_for": "Jealousy and the haunted nature of bridges.",
+  "interpretations": [
+   "Bridges are boundary places in folk belief, so intense emotion lingers there.",
+   "Associated with the 'ushi no koku' curse ritual in Noh and later tales."
+  ],
+  "wiki": {
+   "summary": "Hashihime (\"Bridge Princess\") is a figure of Japanese folklore and literature, most closely tied to the Uji Bridge near Kyoto.",
+   "origin_and_history": "In the Heian period she first appears as a lonely woman waiting for her beloved, for example in a poem in the Kokin Wakashu (around 905). Later she became either a guardian spirit of bridges or a jealous demoness. Her name may also be a pun on \"hashi\" (bridge, beloved).",
+   "stories_and_traits": "In one version of the Heike epic a jealous noblewoman prays at the Kifune Shrine and becomes a demon after bathing in the Uji River. The warrior Watanabe no Tsuna cuts off her arm, and the sorcerer Abe no Seimei seals it. In the Noh play \"Kanawa\" a wife curses her husband. It is said newlyweds should not cross the Uji Bridge together."
+  },
+  "short": "The \"Bridge Princess\" who turns into a demon from jealousy, tied to the Uji Bridge."
+ },
+ {
+  "id": "yamata-no-orochi",
+  "name": "Yamata no Orochi",
+  "category": "serpent / myth monster",
+  "culture": "East Asia",
+  "country_region": "japan",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "beast",
+  "description": "Eight-headed, eight-tailed serpent slain by the storm god Susanoo in the Kojiki.",
+  "stands_for": "Destructive floods and the taming of rivers.",
+  "interpretations": [
+   "The eight heads and tails may represent river branches; killing it is a metaphor for flood control.",
+   "The sword found in its tail ties the story to imperial regalia and political legitimacy."
+  ],
+  "wiki": {
+   "summary": "Yamata no Orochi is a giant serpent with eight heads and eight tails from Japanese mythology.",
+   "origin_and_history": "The oldest record is the Kojiki of 712; the Nihon Shoki of 720 tells variants. The storm god Susanoo comes to Izumo and meets an old couple with their daughter Kushinada-hime. The serpent has already taken eight other daughters, one each year.",
+   "stories_and_traits": "Susanoo promises to help and turns Kushinada-hime into a comb in his hair. The couple set out eight vats of strong rice wine at eight gates. The serpent drinks, falls asleep, and Susanoo defeats it. In its tail he finds the sword Kusanagi, which later counts among Japan's three imperial regalia."
+  },
+  "short": "The eight-headed giant serpent that Susanoo defeats in the Kojiki. In its tail he finds a sword."
+ },
+ {
+  "id": "shuigui",
+  "name": "Shuigui",
+  "category": "water ghost",
+  "culture": "East Asia",
+  "country_region": "china",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "spirit",
+  "description": "Ghost of a drowned person that cannot be reborn until it drags another victim to take its place.",
+  "stands_for": "Dangerous water and the burden of an unfinished death.",
+  "interpretations": [
+   "Warns children against swimming alone.",
+   "Some tales treat the ghost as compassionate and refusing to take a replacement, earning rebirth as a deity."
+  ],
+  "wiki": {
+   "summary": "The shuigui (\"water ghost\") is a ghost from Chinese folk tradition. It is said to be the spirit of a person who drowned.",
+   "origin_and_history": "According to folk belief such a ghost cannot be reborn and stays where it died. It is also called a \"water monkey\" and blamed for unexplained accidents at the water. The idea that it looks for a replacement is called \"tishen\" (body swap).",
+   "stories_and_traits": "In the tale it pulls people into the water so that it can live again itself. Stories like this warned children not to swim alone. Amulets were meant to protect against it. During the Ghost Festival people avoid bodies of water."
+  },
+  "short": "A water ghost from China: said to be the spirit of someone who drowned, bound to the place of the accident."
+ },
+ {
+  "id": "imugi",
+  "name": "Imugi",
+  "category": "proto-dragon",
+  "culture": "이무기 (Korea)",
+  "country_region": "korea",
+  "game_region": "waters",
+  "game_area": "lakes",
+  "class": "beast",
+  "description": "Giant serpent that may become a dragon after a thousand years if it earns the right.",
+  "stands_for": "Ambition and unfulfilled potential.",
+  "interpretations": [
+   "Often tells of perseverance and chance: a creature that failed to ascend can be bitter and dangerous."
+  ],
+  "wiki": {
+   "summary": "The imugi is a huge serpent-like creature from Korean folk belief. According to folk belief most dragons began as imugi.",
+   "origin_and_history": "How it becomes a dragon is told in different ways: by catching a wish-granting pearl (yeouiju) fallen from heaven, by surviving 1,000 years, or it stays hornless and an imugi forever. It has many other names, such as ishimi or miri.",
+   "stories_and_traits": "The imugi is generally regarded as kindly and python-like and lives in water or caves. Seeing one brings good luck. The imugi that fails to rise is shown as bitter and dangerous only in newer TV dramas."
+  },
+  "short": "A Korean giant serpent that may become a dragon if it gets the wish-granting pearl or lives long enough."
+ },
+ {
+  "id": "thu-ng-lu-ng",
+  "name": "Thuồng Luồng",
+  "category": "river serpent",
+  "culture": "Vietnam",
+  "country_region": "vietnam",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "beast",
+  "description": "Dragon-like river and sea serpent that swallows people.",
+  "stands_for": "Dangerous waters.",
+  "interpretations": [
+   "Tattoos were said to ward it off in old traditions."
+  ],
+  "wiki": {
+   "summary": "Thuồng Luồng is a dragon- or serpent-like water creature from Vietnam. The name also stands for the crocodile.",
+   "origin_and_history": "People in Vietnam lived by rivers and venerated crocodiles as Thuồng Luồng or Giao Long. The source calls this \"the first kind of Vietnamese dragon\". The dragon king Lạc Long Quân, married to the fairy Âu Cơ, is in legend the father of the first Hùng kings.",
+   "stories_and_traits": "Stories about Thuồng Luồng tell of a dangerous water animal more than a friend. It is a warning image for dangerous rivers and deep water."
+  },
+  "short": "Dragon-like river serpent of Vietnam, once venerated as a crocodile and feared."
+ },
+ {
+  "id": "ma-da",
+  "name": "Ma da",
+  "category": "water ghost",
+  "culture": "Vietnam",
+  "country_region": "southeast_asia",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "spirit",
+  "description": "Ghost of a drowned person that drags victims into water to find a replacement.",
+  "stands_for": "Dangerous waters and unsettled death.",
+  "interpretations": [
+   "A close cousin of the Chinese shuigui, reflecting shared belief across river regions."
+  ],
+  "wiki": {
+   "summary": "Ma da is the ghost of a person who lost their life in the water, in Vietnamese belief. It is one of the best-known ghosts of the country.",
+   "origin_and_history": "Ma da belongs to Vietnam's world of ghosts, where souls without a proper burial are said to wander restlessly. As a ma da, the spirit lurks in lakes and rivers.",
+   "stories_and_traits": "People picture the ma da as a bloated corpse with hair made of water weeds. It is said to be reborn only if another person takes its place, so it tries to pull unsuspecting swimmers under."
+  },
+  "short": "Ghost of a drowned person from Vietnamese tales who lurks in rivers and lakes and pulls others under."
+ },
+ {
+  "id": "bang-fai-phaya-nak",
+  "name": "Bang Fai Phaya Nak",
+  "category": "naga fireballs",
+  "culture": "Mekong (Laos, Thailand)",
+  "country_region": "southeast_asia_additional",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "wild",
+  "description": "Fireballs rising from the Mekong at the end of Buddhist Lent, credited to the naga.",
+  "stands_for": "Wonder and faith.",
+  "interpretations": [
+   "Explanations range from natural gas to human-made; festivals draw crowds."
+  ],
+  "wiki": {
+   "summary": "Bang Fai Phaya Nak are reddish balls of light that rise from the Mekong River in Thailand and Laos. The name means roughly \"fireballs of the naga king\".",
+   "origin_and_history": "Every year the balls are reported along about 250 kilometres of the Mekong, mostly around the town of Phon Phisai. Until the mid-1980s they were called \"ghost lights\". Then a local council officially renamed them after the serpent Phaya Nak.",
+   "stories_and_traits": "Local people explain the lights with the Phaya Nak, a giant serpent (naga) said to live in the Mekong. They are reported most often around Wan Ok Phansa, the end of the Buddhist rains retreat, in October. The balls rise up to a few hundred metres."
+  },
+  "short": "Reddish fireballs rising from the Mekong, which locals say come from the naga serpent."
+ },
+ {
+  "id": "taniwha",
+  "name": "Taniwha",
+  "category": "guardian or monster",
+  "culture": "Māori (Aotearoa New Zealand)",
+  "country_region": "oceania",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "beast",
+  "description": "Powerful beings of rivers, sea and caves who can guard a tribe or endanger travelers.",
+  "stands_for": "Protection and respect for water and place.",
+  "interpretations": [
+   "Taniwha beliefs have been taken seriously in modern planning and road disputes, showing how tradition shapes land use."
+  ],
+  "wiki": {
+   "summary": "Taniwha are large supernatural beings in Māori tradition. They live in deep river pools, dark caves or the sea, especially where the current is dangerous.",
+   "origin_and_history": "Many taniwha belong to particular tribes, and some arrived on the ancestral canoes to Aotearoa. At sea they often appear as whales or big sharks. Inland they can look like geckos or tuatara, or like a floating log.",
+   "stories_and_traits": "People who respected them were warned when enemies drew near and were sometimes saved from drowning. Offerings were green twigs or the first fruits of the harvest. For outsiders who did not know the tapu, taniwha could be dangerous. In some stories humans defeat a taniwha; other stories say taniwha shaped harbours and lakes."
+  },
+  "short": "Powerful beings of Māori tradition in deep river pools, caves and the sea, who can guard a tribe or endanger travellers."
+ },
+ {
+  "id": "mo-o",
+  "name": "Moʻo",
+  "category": "water guardian",
+  "culture": "Hawaii",
+  "country_region": "oceania",
+  "game_region": "waters",
+  "game_area": "lakes",
+  "class": "beast",
+  "description": "Large lizard-like beings that guard pools and fishponds; some are revered as goddesses.",
+  "stands_for": "The guardianship and danger of fresh water.",
+  "interpretations": [
+   "Respect for freshwater sources is linked to the belief in mo'o guardians."
+  ],
+  "wiki": {
+   "summary": "Moʻo are shape-shifting, lizard-like spirits in Hawaiian tradition. Many were honoured as ʻaumakua, family guardian spirits.",
+   "origin_and_history": "A moʻo can appear as a huge lizard, a tiny gecko or a human. Most are thought to be female. They are said to control weather and water and to belong to land and water alike.",
+   "stories_and_traits": "Many Hawaiian fishponds were thought to be home to a moʻo. Hauwahine guards Kawainui Marsh, and Kihawahine is said to live at Mokuhinia and Violet Lake. When a moʻo dies, its petrified body becomes part of the landscape. Some moʻo also oppose the goddess Hiʻiaka, sister of the volcano goddess Pele."
+  },
+  "short": "Shape-shifting, lizard-like spirits of Hawaii that guard pools and fishponds; some are revered as goddesses."
+ },
+ {
+  "id": "mokele-mbembe",
+  "name": "Mokele-mbembe",
+  "category": "cryptid",
+  "culture": "Likouala region, Republic of the Congo",
+  "country_region": "central_africa",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "beast",
+  "description": "Large river creature whose name is said to mean 'one who stops the flow of rivers'; popularly pictured as a sauropod-like animal.",
+  "stands_for": "The hidden depths of the Congo Basin.",
+  "interpretations": [
+   "Little scientific evidence exists; sauropod claims largely come from Western cryptozoology.",
+   "May reflect local accounts of dangerous river animals such as hippos or large reptiles."
+  ],
+  "wiki": {
+   "summary": "Mokele-mbembe is a creature said to live in the rivers and swamps of the Congo Basin, mainly in the Republic of the Congo. It appears in stories of several Bantu peoples.",
+   "origin_and_history": "The reports differ a lot. It is called a reptile, a spirit or a surviving dinosaur. The German officer Ludwig von Stein recorded local accounts in 1913. In the 1980s Henry Powell and Roy Mackal searched for the animal and shaped today's image of it.",
+   "stories_and_traits": "It is described as half elephant, half dragon, with a long neck, a tail and clawed feet. Nothing was ever found. One photo was probably a floating log, and in a 2001 BBC documentary Biaka people named a rhinoceros as the model."
+  },
+  "short": "Mysterious water creature of the Congo Basin; often drawn like a long-necked dinosaur, though there is no proof it exists."
+ },
+ {
+  "id": "lukwata",
+  "name": "Lukwata",
+  "category": "lake monster",
+  "culture": "Ganda (Uganda)",
+  "country_region": "east_africa",
+  "game_region": "waters",
+  "game_area": "lakes",
+  "class": "beast",
+  "description": "Giant serpent-like creature said to live in Lake Victoria.",
+  "stands_for": "The mystery of the great lake.",
+  "interpretations": [
+   "Lakes are sacred or dangerous in many traditions, and big-water stories explain drownings and storms."
+  ],
+  "wiki": {
+   "summary": "The Lukwata is a legendary water creature in the stories of the Baganda in Uganda. Its name is Luganda and means \"sea serpent\"; it comes from \"kukwata\", \"to seize\".",
+   "origin_and_history": "It is said to live in Lake Victoria, at least in the Ugandan part. It is described as six to nine metres long, with dark, smooth skin and a round head. In 1913 the British colonial official C. W. Hobley reported similar stories on both sides of the lake. He wondered whether large pythons or an unknown animal might be behind them.",
+   "stories_and_traits": "In the stories the Lukwata attacks fishermen and boats. It is said the tales may be connected with spirits and deities that belong to canoes and fishing. Remains of the creature were thought to have magic powers and were revered as relics."
+  },
+  "short": "Legend of a giant serpent-like water creature from the Baganda; it is said to attack fishermen and boats on Lake Victoria."
+ },
+ {
+  "id": "tokoloshe",
+  "name": "Tokoloshe",
+  "category": "water sprite",
+  "culture": "Zulu and Xhosa",
+  "country_region": "southern_africa",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "wild",
+  "description": "Small, hairy sprite sent by a witch to harm people at night; beds are raised on bricks for protection.",
+  "stands_for": "Hidden malice and nighttime fear.",
+  "interpretations": [
+   "A way to explain unexpected nighttime illness or death, and tied to witchcraft fears.",
+   "Became part of urban South African folk belief and popular culture."
+  ],
+  "wiki": {
+   "summary": "The tokoloshe is a small, mischievous spirit in the belief of the Nguni peoples, which include the Zulu and Xhosa. It is called a dwarf-like water spirit.",
+   "origin_and_history": "One explanation says the stories began because people in round huts on the highveld died in their sleep at night. Today the cause is thought to be smoke and gas from fires inside the house, which settles close to the floor.",
+   "stories_and_traits": "The tokoloshe is described as a small, hairy creature, about hip-high. It can become invisible by drinking water or swallowing a stone. A higher bed gives protection, so people put the bed legs on bricks. According to the tales, a person with bad intentions sends it against an enemy; healers (sangomas) are said to be able to drive it away."
+  },
+  "short": "Small, hairy spirit from Zulu and Xhosa belief, said to frighten people at night; people put their beds on bricks."
+ },
+ {
+  "id": "inkanyamba",
+  "name": "Inkanyamba",
+  "category": "water serpent",
+  "culture": "Zulu",
+  "country_region": "southern_africa",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "beast",
+  "description": "Giant eel-like serpent said to live in the pool below Howick Falls and cause storms and floods.",
+  "stands_for": "The link between water and violent weather.",
+  "interpretations": [
+   "Storm and tornado season is tied to its movements, a way to explain dramatic weather and drownings."
+  ],
+  "wiki": {
+   "summary": "The Inkanyamba is a serpent-like creature in South African legend, especially among the Zulu. Its name is often translated \"snake cloud\", a reference to tornadoes.",
+   "origin_and_history": "The stories come mainly from the Umgeni and Umkomazi river systems in KwaZulu-Natal. It is said to live in the pool of Howick Falls, nicknamed \"Howie\". Reports also exist from Hogsback.",
+   "stories_and_traits": "It is mostly described with a snake body and a horse-like or dragon-like head. The Howick Falls version is said to have seven heads. It is linked to tornadoes, storms and hail and is most active in summer. Shiny corrugated metal roofs are said to attract it, and its anger is said to cause the summer storms. If it is calmed, the tales say, rain and fertility follow."
+  },
+  "short": "Giant serpent with a horse-like head from South African legend, said to live in the pool of Howick Falls and call up storms."
+ },
+ {
+  "id": "mamlambo",
+  "name": "Mamlambo",
+  "category": "river monster",
+  "culture": "Mpondo and Zulu (Eastern Cape)",
+  "country_region": "southern_africa",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "beast",
+  "description": "Snake-bodied river creature with a horse-like head, said to be controlled by witches and to drown people in rivers.",
+  "stands_for": "Dangerous rivers and malicious influence.",
+  "interpretations": [
+   "Also appears as a modern urban legend of a witch's familiar that brings wealth at a terrible price."
+  ],
+  "wiki": {
+   "summary": "The Mamlambo is a giant, snake-like river creature from South African tradition. It is also called a river goddess and is linked to the Zulu.",
+   "origin_and_history": "It became known in 1997 through reports from the Mzintlava River near Mount Ayliff in the east of South Africa. Newspapers wrote about a \"giant reptile\". Villagers described a creature about 20 metres long with a horse's head, a fish's body, short legs and a snake's neck that glowed green at night.",
+   "stories_and_traits": "Several people died in the river at that time, and villagers blamed the Mamlambo. The police had a different, natural explanation. The researcher Felicity Wood reads the Mamlambo as a picture of wealth and Western materialism, of lost village community and inequality."
+  },
+  "short": "Giant snake-like river creature with a horse head from South Africa; in 1997 villagers blamed it for deaths in the river."
+ },
+ {
+  "id": "bida",
+  "name": "Bida",
+  "category": "guardian serpent",
+  "culture": "Soninke (Wagadu)",
+  "country_region": "africa_additional",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "beast",
+  "description": "Serpent guardian of Wagadu that gave rain and gold in return for a yearly maiden, until a hero defied it.",
+  "stands_for": "Wealth bought with sacrifice.",
+  "interpretations": [
+   "Some link the legend to the decline of the early Ghana Empire.",
+   "Celebrates the individual who refuses an unjust bargain."
+  ],
+  "wiki": {
+   "summary": "Bida is a serpent spirit in the oral tradition of the Soninke. It is seen as a protector linked to the rains of the seasons.",
+   "origin_and_history": "According to the tale, the ancestor Dinga came from the east. To win power he killed Bida. In some versions he made a pact with Bida: each year a young girl was handed over, and in return rain fell. Other versions add gold.",
+   "stories_and_traits": "Later Dinga's son Dyabe founded the realm of Wagadu. At the end of the tale a noble kills Bida to save a girl, against her wishes. This brings a curse: seven years of drought and hunger. Some versions link this to the discovery of gold at Bure and less gold at Bambuk."
+  },
+  "short": "Serpent spirit of Wagadu that gave rain and gold if a girl was given each year, until a noble killed it."
+ },
+ {
+  "id": "njuzu",
+  "name": "Njuzu",
+  "category": "water spirit",
+  "culture": "Shona",
+  "country_region": "africa_additional",
+  "game_region": "waters",
+  "game_area": "lakes",
+  "class": "wild",
+  "description": "Mermaid-like water spirits that may take a chosen person to their pool and return them as a healer.",
+  "stands_for": "Healing initiation and respect for pools.",
+  "interpretations": [
+   "Sacred pools are protected by taboos, a form of conservation."
+  ],
+  "wiki": {
+   "summary": "Njuzu are water spirits of the Shona in Zimbabwe. They are imagined as women, half human and half fish, much like mermaids.",
+   "origin_and_history": "According to tradition the njuzu live in deep waters and caves beneath the water. There lies a world of their own, into which they can take people.",
+   "stories_and_traits": "A person with the gift of healing may vanish at a river and return after a time in the water world as a healer. The family should not weep, but ask a traditional healer for advice. Njuzu are said to dislike dogs and the colour red. It is also said that meeting them can be dangerous and confuse people."
+  },
+  "short": "Mermaid-like spirits of the Shona in Zimbabwe; those they take into the water often return as healers."
+ },
+ {
+  "id": "zazavavindrano",
+  "name": "Zazavavindrano",
+  "category": "water spirit",
+  "culture": "Malagasy",
+  "country_region": "africa_additional",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "wild",
+  "description": "Water 'daughters' that appear at pools and rivers, benign if taboos are kept.",
+  "stands_for": "Reverence for water.",
+  "interpretations": [
+   "Accounts vary by region; taboos at sacred pools shape local behavior."
+  ],
+  "wiki": {
+   "summary": "The Zazavavindrano are the \"daughters of the water\" in Malagasy tradition. They belong to the time of the Vazimba, the oldest inhabitants of Madagascar.",
+   "origin_and_history": "One of the best known is Ranoro, daughter of Andriantsira, the \"Lord of the Salt\". She lived at the bottom of the river with the other water spirits. The stories differ from region to region.",
+   "stories_and_traits": "Ranoro married a Betsileo man named Andriambodilova on one condition: he must never say the word \"salt\". When he said it in anger, she jumped into the Mamba River and did not return. Afterwards she appeared to people in dreams and promised protection to those who remember her good deeds."
+  },
+  "short": "Water daughters of Malagasy tradition, including Ranoro; they protect those who respect their taboos."
+ },
+ {
+  "id": "mishipeshu-underwater-panther",
+  "name": "Mishipeshu (Underwater panther)",
+  "category": "water being",
+  "culture": "Anishinaabe",
+  "country_region": "americas",
+  "game_region": "waters",
+  "game_area": "lakes",
+  "class": "beast",
+  "description": "Horned, scaled cat-like being that lives in lakes and guards copper; shown in rock art.",
+  "stands_for": "The power and danger of water.",
+  "interpretations": [
+   "Its link to copper shows respect owed to resources; travelers made offerings to cross dangerous water safely."
+  ],
+  "wiki": {
+   "summary": "Mishipeshu, often translated as 'Great Lynx', is a powerful water being in Anishinaabe and Ojibwe tradition. It lives in deep lakes and rivers.",
+   "origin_and_history": "The being appears in the traditions of several peoples around the Great Lakes, for example the Ojibwe, Odawa and Potawatomi. It is shown with a cat's body, horns, scales on its back and a very long tail. Rock paintings at Agawa Rock in Lake Superior Provincial Park show it together with serpents and a canoe.",
+   "stories_and_traits": "Mishipeshu can stir up storms and currents and tip over canoes. It is seen as the rival of the Thunderbird, the master of the air. It guards the copper of Lake Superior; taking copper from its territory was taboo. Anyone who wanted to cross a lake tried to calm the being with an offering. Some traditions also see it as a protector."
+  },
+  "short": "Horned water being of the Anishinaabe with a cat's body and scales. It guards the copper in the depths of the lakes."
+ },
+ {
+  "id": "la-llorona",
+  "name": "La Llorona",
+  "category": "ghost",
+  "culture": "Mexico and Latin America (Spanish and Indigenous roots)",
+  "country_region": "americas",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "spirit",
+  "description": "Weeping woman who drowned her children and wanders by water seeking them.",
+  "stands_for": "Maternal grief, guilt and the dangers of water at night.",
+  "interpretations": [
+   "Some link her to Aztec omens and the goddess Cihuacoatl, though this connection is debated.",
+   "Also read through the figure of La Malinche and as a warning to children and to wayward men."
+  ],
+  "wiki": {
+   "summary": "La Llorona, 'the Weeping Woman', is a ghost from the legends of Mexico and Latin America. She walks along rivers and lakes at night, mourning her lost children.",
+   "origin_and_history": "The best-known version tells of a woman who lost her children in deep grief and guilt and now cannot rest. Scholars see links to Aztec omens, such as a weeping woman in the Florentine Codex, and to the goddess Cihuacóatl, but this is debated. Europe has similar ghosts too, for example the White Lady. In colonial times she was linked with La Malinche.",
+   "stories_and_traits": "Whoever hears her weeping is said to meet misfortune. Parents used the tale to keep children away from dangerous water at night. Every country tells it differently: in parts of Colombia she is called María Pardo, and in Ecuador she is said to take the little finger of those she meets."
+  },
+  "short": "The 'Weeping Woman': a ghost who cries by the water at night, searching for her lost children. She warns of dangerous shores."
+ },
+ {
+  "id": "iara",
+  "name": "Iara",
+  "category": "water spirit",
+  "culture": "Brazil (Tupi roots, European influence)",
+  "country_region": "americas",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "wild",
+  "description": "River woman who lures men to the water.",
+  "stands_for": "Alluring and fatal rivers.",
+  "interpretations": [
+   "The best-known form was shaped in the 19th century by writers combining Indigenous and European mermaid ideas."
+  ],
+  "wiki": {
+   "summary": "Iara, also called Mãe das Águas ('Mother of the Waters'), is a water woman from Brazil. She lures people to the water with her singing.",
+   "origin_and_history": "She is based on beliefs of the Tupi and Guaraní and may have grown out of Ipupiara, an Indigenous water monster. Her name comes from Nheengatu and means roughly 'lady of the water'. Later she mixed with European images of sirens and mermaids.",
+   "stories_and_traits": "Early accounts describe Iara with dark hair and dark skin. Poets of the 19th century gave her blonde or green hair. It is said she lures men with her singing and pulls them into her home underwater; some came back confused. One tale tells of a warrior maiden who was cast out by jealous brothers and turned into a water woman."
+  },
+  "short": "Brazilian 'Mother of the Waters'. With her singing she is said to lure men to the shore and pull them into the depths."
+ },
+ {
+  "id": "amaru",
+  "name": "Amaru",
+  "category": "serpent",
+  "culture": "Andes",
+  "country_region": "andes",
+  "game_region": "waters",
+  "game_area": "lakes",
+  "class": "beast",
+  "description": "Two-headed serpent linked to water and the underground, connecting worlds.",
+  "stands_for": "Water, earth and cosmic order.",
+  "interpretations": [
+   "The name Túpac Amaru shows the figure's political power."
+  ],
+  "wiki": {
+   "summary": "The Amaru is a giant serpent or dragon from the mythology of the Andes. In Aymara it is also called Katari and is known as the 'cosmic serpent'.",
+   "origin_and_history": "In Inca belief, the Amaru was a mighty, double-headed serpent living underground and at the bottom of lakes and rivers. It links the human world with the spirit world and the underworld. At Tiwanaku, the Gateway of the Sun shows an Amaru with bird and puma heads.",
+   "stories_and_traits": "It is tied to rainbows, storms, hail and the water that irrigates the fields, and is usually seen as kindly, but not always. Among the Huanca of the Mantaro Valley it is told that the god Wiracocha made two Amarus, one dark and one white. After their battle, the dying serpents became two mountain ranges. During thunderstorms, farmers wave their hats so that heroes will drive the Amaru away when it tries to scatter hail on the crops."
+  },
+  "short": "Giant serpent of the Andes, often two-headed, living deep in lakes and rivers and linking worlds."
+ },
+ {
+  "id": "boto",
+  "name": "Boto",
+  "category": "shapeshifter",
+  "culture": "Amazon",
+  "country_region": "brazil",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "folk",
+  "description": "Pink river dolphin that becomes a handsome man in white to seduce women.",
+  "stands_for": "Unexplained pregnancy and river mystery.",
+  "interpretations": [
+   "Used to explain paternity and cover up uncomfortable truths."
+  ],
+  "wiki": {
+   "summary": "The boto is a pink river dolphin from the Amazon. In the legends of northern Brazil it can turn into a human and come ashore.",
+   "origin_and_history": "The name boto comes from the languages of the people along the Amazon. In Portuguese it is also called 'boto cor-de-rosa', pink boto. The legend says it turns into a man and courts young women.",
+   "stories_and_traits": "According to tradition, the transformed boto wears a hat to hide the hole on its head through which it breathes. The legend also speaks of the Encante, a golden city under water that it is said to rule. The boto is seen as enchanted, and people sometimes say a child had a boto for a father."
+  },
+  "short": "The pink Amazon river dolphin, which in legend turns into a man with a hat on land."
+ },
+ {
+  "id": "el-moh-n",
+  "name": "El Mohán",
+  "category": "river spirit",
+  "culture": "Colombia (Magdalena River)",
+  "country_region": "colombia_venezuela",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "wild",
+  "description": "Hairy river man who protects the river and lures fishermen.",
+  "stands_for": "The power of rivers and the taboo of overfishing.",
+  "interpretations": [
+   "Often connected to Indigenous river traditions, though details vary."
+  ],
+  "wiki": {
+   "summary": "El Mohán is a being from the legends of Colombia, mostly from the Tolima and Huila area on the Magdalena River. He is seen as lord of the waters.",
+   "origin_and_history": "He is usually described as a huge, hairy man with long, shaggy hair. Some accounts also mention glowing eyes and long, sharp nails. He is said to live in caves near streams, rivers and lagoons and to be seen at the river at night.",
+   "stories_and_traits": "He scares people who work at the river with loud shouting and laughter: fishermen, boatmen and washerwomen. The stories differ from place to place. In Cundinamarca he plays the guitar or flute, in Tolima he travels on a raft and smokes tobacco against the mosquitoes."
+  },
+  "short": "Hairy river man of Colombia who lives in caves by the bank and scares fishermen and boatmen."
+ },
+ {
+  "id": "mama-dlo-maman-de-l-eau",
+  "name": "Mama Dlo (Maman de l'Eau)",
+  "category": "water guardian",
+  "culture": "Trinidad and the French Caribbean",
+  "country_region": "caribbean",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "wild",
+  "description": "Half-woman, half-snake guardian of rivers who punishes polluters and poachers.",
+  "stands_for": "Protection of rivers.",
+  "interpretations": [
+   "Often paired with Papa Bois as guardians of forest and water."
+  ],
+  "wiki": {
+   "summary": "Mama Dlo or Mama D'Leau is a figure from the legends of Trinidad and Tobago, Saint Lucia and Dominica. She is seen as protector and healer of all river animals.",
+   "origin_and_history": "Her name comes from French: 'maman de l'eau', mother of the river. She is usually shown as a beautiful woman with long hair whose body from the waist down is a snake. She has a forked tongue and combs her snake hair with a golden comb.",
+   "stories_and_traits": "She watches over the rivers and their animals. It is said that whoever disturbs the water or hurts animals will have to deal with her. Her counterpart is Papa Bois, keeper of the forest, who also lures hunters deep into the woods until they are lost. In some tales the two are a couple."
+  },
+  "short": "Half woman, half snake: the protector of the rivers and their animals in the Caribbean."
+ },
+ {
+  "id": "ogopogo",
+  "name": "Ogopogo",
+  "category": "lake monster",
+  "culture": "Okanagan Lake, Canada",
+  "country_region": "modern_folklore",
+  "game_region": "waters",
+  "game_area": "lakes",
+  "class": "beast",
+  "description": "Serpent-like creature of Okanagan Lake, tied to Syilx stories of a lake spirit.",
+  "stands_for": "Local water mystery and tourism.",
+  "interpretations": [
+   "Modern sightings overlay older Indigenous traditions."
+  ],
+  "wiki": {
+   "summary": "The Ogopogo is an alleged lake monster in Okanagan Lake in British Columbia, Canada. It is described as a dark serpent up to 15 metres long.",
+   "origin_and_history": "The Syilx and Secwepemc have long known the being as n'ha-a-itk. In some accounts it is a dangerous water spirit; according to the Syilx it is a sacred, protective spirit to be respected. The name Ogopogo only came in the early 20th century, probably from an English music-hall song of 1924.",
+   "stories_and_traits": "Witnesses report dark, smooth skin and a body that undulates. The oldest account cited is from Susan Allison in 1872. Researchers think many sightings are otters, waterfowl, beavers, floating logs or waterspouts. Searches with sonar and underwater cameras found no proof."
+  },
+  "short": "Serpent-like lake monster in Okanagan Lake, Canada, known to the Syilx as the water spirit n'ha-a-itk."
+ },
+ {
+  "id": "champ",
+  "name": "Champ",
+  "category": "lake monster",
+  "culture": "Lake Champlain",
+  "country_region": "modern_folklore",
+  "game_region": "waters",
+  "game_area": "lakes",
+  "class": "beast",
+  "description": "Lake creature reported on Lake Champlain.",
+  "stands_for": "Regional identity.",
+  "interpretations": [
+   "Photos and sonar claims are unverified."
+  ],
+  "wiki": {
+   "summary": "Champ is an alleged lake monster in Lake Champlain, which lies between New York, Vermont and Québec. Its existence is not proven.",
+   "origin_and_history": "The story is tied to Mohawk and Iroquois legends of giant serpents. It is often said that Samuel de Champlain saw the creature in 1609, but there is no evidence for this; the claim first appears in a magazine article in 1970. Champlain probably described a large fish, the longnose gar. Reports of a lake serpent go back to 1819, and in 1883 a sheriff reported a water serpent.",
+   "stories_and_traits": "The showman P. T. Barnum offered rewards for catching it in 1873 and 1887. The most famous photo was taken by Sandra Mansi in 1977: it shows an animal with a long neck, but the negative was lost and the place is unclear; it may be a log. Underwater recordings from 2003 sounded like dolphins or belugas, which do not live in the lake."
+  },
+  "short": "Alleged lake monster in Lake Champlain between the USA and Canada. There is still no proof."
+ },
+ {
+  "id": "dragon-human-form",
+  "name": "Dragon in human form",
+  "category": "shapeshifting dragon",
+  "culture": "Chinese, Japanese and Korean",
+  "country_region": "china",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "folk",
+  "description": "Dragons, such as the Dragon Kings and their daughters, taking human shape.",
+  "stands_for": "Power that hides behind an ordinary face.",
+  "interpretations": [
+   "East Asian dragon kings often take human shape to deal with people."
+  ],
+  "wiki": {
+   "summary": "In East Asia, dragons are gods of water and weather. The Dragon Kings of the four seas are often shown in human-like form, and in tales and fantasy dragons can also appear as people.",
+   "origin_and_history": "Chinese dragons (long) are heavenly beings tied to rain. There are four Dragon Kings for the East, South, West and North Seas, for example Ao Guang for the East Sea. The idea of Dragon Kings came to China from India through Buddhism. In Korea the Dragon King is called Yongwang and is honoured mostly in fishing villages.",
+   "stories_and_traits": "In times of drought or flood, people brought offerings to the dragon god and asked for rain or for it to stop. In pictures the Dragon King often wears a king's robe, but has a dragon's head. Tales also say that dragons take human shape. A dragon's daughter, Longnü, appears in a Buddhist text, where she attains enlightenment."
+  },
+  "short": "Chinese dragons and Dragon Kings of the seas, who bring rain and in tales may also appear as people."
+ },
+ {
+  "id": "undine",
+  "name": "Undine",
+  "category": "water spirit",
+  "culture": "Paracelsus; Fouqué's Undine (1811)",
+  "country_region": "germany",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "wild",
+  "description": "Water elemental who can gain a soul by marrying a human.",
+  "stands_for": "Longing between two worlds.",
+  "interpretations": [
+   "A water spirit who gains a soul by marrying a human; the story of Fouqué inspired later mermaid tales."
+  ],
+  "wiki": {
+   "summary": "An undine is a water spirit that looks like a human but has no immortal soul. Marrying a human can give her a soul.",
+   "origin_and_history": "The word appears in the alchemical writings of Paracelsus, printed in 1566 after his death. It probably comes from the Latin 'unda', the wave. Friedrich de la Motte Fouqué made the undine famous in 1811 with his tale 'Undine'.",
+   "stories_and_traits": "According to Paracelsus, an undine gains a share of immortality by marrying a human, and her children receive a human soul. But the marriage shortens her life on earth. If her husband wrongs her near water, she returns to her element, but the marriage remains valid."
+  },
+  "short": "Water spirit who, according to Paracelsus, gains a soul by marrying a human. Fouqué's tale made her famous."
+ },
+ {
+  "id": "tatzelwurm",
+  "name": "Tatzelwurm",
+  "category": "hybrid beast",
+  "culture": "Europe",
+  "country_region": "germany",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "beast",
+  "description": "Cat-faced, stubby-legged Alpine serpent reported by herders.",
+  "stands_for": "The wild, unmapped Alps.",
+  "interpretations": [
+   "Sightings may be misidentified salamanders or lizards.",
+   "Reported from the 18th and 19th centuries, it sits between folklore and early cryptozoology."
+  ],
+  "wiki": {
+   "summary": "The Tatzelwurm is a dragon-like creature from Alpine folklore. It is said to have a cat's face, a serpent's body and short legs.",
+   "origin_and_history": "Stories of the Tatzelwurm are told in Bavaria, Austria, Switzerland, Italy and France. In Switzerland it was often called the Stollenwurm. As early as 1723 the scholar Johann Jakob Scheuchzer drew Alpine dragons, later known as Scheuchzer's dragons. In the 1800s the researcher Dalla Torre argued that the reports came from known lizards and snakes.",
+   "stories_and_traits": "The Tatzelwurm is described as one to two metres long, with two or four short legs. It is said to hiss or whistle and to be poisonous. The researcher Samuel Studer wrote that it appears in damp, changeable weather, and offered a reward for a real specimen. None was ever found."
+  },
+  "short": "A snake-like creature with a cat's face and stubby legs, told of by herders and hunters in the Alps."
+ },
+ {
+  "id": "klabautermann",
+  "name": "Klabautermann",
+  "category": "ship spirit",
+  "culture": "Europe",
+  "country_region": "germany",
+  "game_region": "sea",
+  "game_area": "ships",
+  "class": "wild",
+  "description": "North Sea and Baltic ship spirit who repairs the vessel but appears just before a wreck.",
+  "stands_for": "The ship's welfare and sailors' omens.",
+  "interpretations": [
+   "The sounds of creaking and hammering on board gain a personality.",
+   "Seeing him is a sign that the ship is lost, which makes him both guardian and warning."
+  ]
+ },
+ {
+  "id": "r-bezahl",
+  "name": "Rübezahl",
+  "category": "mountain spirit",
+  "culture": "Europe",
+  "country_region": "germany",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "wild",
+  "description": "Moody lord of the Giant Mountains (Silesia) who controls weather and plays tricks on travelers.",
+  "stands_for": "Mountain weather and the moods of nature.",
+  "interpretations": [
+   "Punishes the arrogant and rewards the kind, a trickster of the Giant Mountains.",
+   "Today an icon of the region, known in Czech as Krakonoš."
+  ],
+  "wiki": {
+   "summary": "Rübezahl is a mountain spirit of the Giant Mountains on the border of the Czech Republic and Poland. In Czech he is called Krakonoš.",
+   "origin_and_history": "The stories are considered very old. He is first mentioned in a poem of 1565, and Johannes Praetorius collected many tales about him in 1662. Where his name comes from is unclear: one explanation points to the turnip, another to an old word for tail. Later, Musäus, Hauptmann and Otfried Preußler wrote about him.",
+   "stories_and_traits": "Rübezahl can appear as a giant, a dwarf or a wanderer, and his mood changes quickly. He is said to send sudden fog, storms and snow. He rewards kind people with gifts and healing knowledge. Those who mock him, especially by calling him Rübezahl, get tricks played on them. In Czech tales he protects the poor."
+  },
+  "short": "Moody mountain spirit of the Giant Mountains: gifts the kind, tricks the arrogant and makes the weather."
+ },
+ {
+  "id": "berggeist",
+  "name": "Berggeist",
+  "category": "mine spirit",
+  "culture": "Europe",
+  "country_region": "germany",
+  "game_region": "caves",
+  "game_area": "mines",
+  "class": "wild",
+  "description": "Mine or mountain spirit that guards ore and sometimes warns miners.",
+  "stands_for": "The wealth and danger of the mine.",
+  "interpretations": [
+   "Gave miners a way to talk about cave-ins and bad air.",
+   "'Kobold' lent its name to cobalt, the ore that poisoned smelters, so the spirit became a metal."
+  ],
+  "wiki": {
+   "summary": "Berggeist, “mountain spirit”, is a general name for spirits said to live in mines and mountains. They were also called Bergmännlein (little mine men) or Bergmönch (mine monk).",
+   "origin_and_history": "The tales come from miners, for example in the Harz mountains, the Ore Mountains and Saxony. The word “Bergmännlein” is recorded as early as 1487 as the name of a mine in Schneeberg. In the 16th century the scholar Georgius Agricola told evil mine devils apart from gentle little mine men. The physician Paracelsus called such beings gnomes.",
+   "stories_and_traits": "The Berggeist often appears as a little old man in hooded miner's clothing, sometimes as a giant monk. He shows miners new veins of ore, rewards hard work and honesty, and punishes greed and broken promises. Miners are said to have left him food and a mine lamp. Anyone who laughed at him or insulted him could expect bad luck in the tunnel."
+  },
+  "short": "A spirit of the mines who guards the ore. He rewards honest, hard workers and punishes the greedy."
+ },
+ {
+  "id": "schimmelreiter",
+  "name": "Schimmelreiter",
+  "category": "ghost",
+  "culture": "Europe",
+  "country_region": "germany",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "spirit",
+  "description": "Frisian ghostly rider on a white horse who appears when dikes are in danger.",
+  "stands_for": "Storm and flood dread, and the cost of coastal safety.",
+  "interpretations": [
+   "Theodor Storm's 1888 novella made him a literary classic about progress and superstition in dike-building."
+  ]
+ },
+ {
+  "id": "perchta",
+  "name": "Perchta",
+  "category": "winter figure",
+  "culture": "Europe",
+  "country_region": "austria_switzerland_alps",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "folk",
+  "description": "Alpine figure who rewards the diligent and punishes the lazy, with a gruesome 'belly-slitting' reputation.",
+  "stands_for": "Household discipline and the turning of the year.",
+  "interpretations": [
+   "Rules about spinning, cleanliness and fasting during the Twelve Nights show a moral calendar.",
+   "Masked Perchten parades still run in Austria; claims of an ancient goddess are debated."
+  ],
+  "wiki": {
+   "summary": "Perchta is a figure from Alpine folklore in southern Germany, Austria and Slovenia. She roams during the Twelve Nights between Christmas and Epiphany.",
+   "origin_and_history": "She is first recorded in the 13th century. She was often read as an old goddess, but today's scholars regard that as disputed. Her name may come from Epiphany eve or from an old word meaning 'the bright one'. She is often compared with Frau Holle.",
+   "stories_and_traits": "Perchta watches over spinning. In the Twelve Nights the work at the distaff was supposed to be finished. The diligent are rewarded, the lazy get trouble. Very old, grim tales threatened harsh punishments, above all for breaking a fast. It was probably little more than a warning for children."
+  },
+  "short": "Alpine winter figure of the Twelve Nights: rewards the diligent, warns the lazy. Perchten runs still take place today."
+ },
+ {
+  "id": "salige-frauen",
+  "name": "Salige Frauen",
+  "category": "benevolent spirit",
+  "culture": "Europe",
+  "country_region": "austria_switzerland_alps",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "wild",
+  "description": "White-clad women of the Alpine meadows who share knowledge of herbs and weather.",
+  "stands_for": "The kindly wisdom of nature.",
+  "interpretations": [
+   "Teach farm skills and herb lore, and leave if mistreated.",
+   "Often read as a memory of the village wise woman."
+  ],
+  "wiki": {
+   "summary": "The Salige Frauen are shy, helpful and wise women from Alpine legend. They are also called Salkweiber or white women.",
+   "origin_and_history": "The word 'salig' means roughly 'blessed'. The legends come mainly from Tyrol, Carinthia and other Alpine areas. They are said to live in rock or glacier caves or on riverbanks, for example by the Drava. Some see in them a memory of wise women in the village.",
+   "stories_and_traits": "The Salige avoid people, but help poor farmers and visitors who find them by surprise. They do not like noise. Anyone meeting them on a bright moonlit night should be loud, so that they do not take offence. In a legend from the Vinschgau they bring buckwheat to the valley during a drought. At Lake Weissensee, one Salige is a healer and singer."
+  },
+  "short": "Shy, wise women from Alpine caves who help poor farmers and dislike noise."
+ },
+ {
+  "id": "fanggen",
+  "name": "Fanggen",
+  "category": "wild folk",
+  "culture": "Europe",
+  "country_region": "austria_switzerland_alps",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "folk",
+  "description": "Hairy wild women of the Alps, sometimes helpful, sometimes dangerous.",
+  "stands_for": "The dual nature of the wild: threat and teacher.",
+  "interpretations": [
+   "Part of the Europe-wide 'wild folk' tradition.",
+   "They share knowledge but vanish if betrayed."
+  ],
+  "wiki": {
+   "summary": "The Fänggen are female woodland spirits from the Alps, above all from Tyrol. Mostly they are huge and hairy.",
+   "origin_and_history": "They belong to Europe's wider tradition of wild folk. They are found in the Alps and in parts of Bavaria, Liechtenstein, Switzerland and Austria. Individual Fänggen had names such as Stutzamutza or Hoachrinta, often referring to trees. Some legends know smaller, dwarf-like Fänggen.",
+   "stories_and_traits": "A Fängge is said to be as tall as a tree, with dark, shaggy hair. She wears a jacket of bark and a skirt of fur. Each is bound to an old tree. If it is cut down, she dies, and if a whole forest is cleared, the Fänggen vanish. In one tale a Fängge works as a maid on a farm, and a clever farmer tricks her with the name 'Did-it-myself'."
+  },
+  "short": "Hairy woodland women of Tyrol, tall as trees. Each belongs to an old tree."
+ },
+ {
+  "id": "laurin",
+  "name": "Laurin",
+  "category": "dwarf king",
+  "culture": "Europe",
+  "country_region": "austria_switzerland_alps",
+  "game_region": "caves",
+  "game_area": "deep_caves",
+  "class": "folk",
+  "description": "South Tyrolean dwarf king with a magical rose garden and invisibility cap.",
+  "stands_for": "Pride and the beauty of the alpenglow.",
+  "interpretations": [
+   "The legend explains the enrosadira, when the Rosengarten (Catinaccio) peaks glow red at dusk."
+  ],
+  "wiki": {
+   "summary": "Laurin is a dwarf king from the legends of South Tyrol. He owns a rose garden in the Dolomite mountains.",
+   "origin_and_history": "The oldest version is a Middle High German poem about the hero Dietrich von Bern. It was probably written around 1230 in the South Tyrol area; nobody knows who wrote it. It was printed often until about 1600. In the 19th and 20th centuries the legend collector Karl Felix Wolff made the folk legend well known again.",
+   "stories_and_traits": "Laurin's rose garden is fenced only by a thread, and whoever breaks it must fight the king. Laurin has a cloak that makes him invisible and a belt with the strength of twelve men; even so, Dietrich von Bern defeats him. In the folk legend Laurin then curses his garden: nobody shall see it by day or by night. He forgot the twilight, and that is why the mountains glow red at sunrise and sunset."
+  },
+  "short": "Dwarf king of South Tyrol with a cloak of invisibility and a magic belt. His rose garden explains the alpenglow."
+ },
+ {
+  "id": "lindwurm",
+  "name": "Lindwurm",
+  "category": "dragon",
+  "culture": "Europe",
+  "country_region": "austria_switzerland_alps",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "beast",
+  "description": "Wingless dragon of Klagenfurt whose legend gave the city its monument.",
+  "stands_for": "Civic identity and the taming of chaos.",
+  "interpretations": [
+   "A skull found in a quarry near Klagenfurt in 1335 was shown for centuries as the dragon's skull; it is a woolly rhinoceros skull and is kept at the Carinthian State Museum.",
+   "The fountain's dragon head is modeled on that skull, and Wikipedia cites it as the earliest reconstruction of an extinct animal.",
+   "Sources date the fountain between about 1582 and 1590 (the Hercules figure was added in 1636).",
+   "Heraldry of the World notes a dragon already appeared on 13th-century city seals, so the skull fitted the legend but was probably not its origin."
+  ],
+  "wiki": {
+   "summary": "The Klagenfurt Lindworm is a dragon from a town legend in Carinthia, Austria. It stands as a statue on the Lindwurm Fountain.",
+   "origin_and_history": "According to a legend from the 13th century, a lindworm caused trouble near the town. A duke promised a reward, and young men caught it with a bull on a chain. The lindworm swallowed the bull and was caught on the hook. In 1335 a skull was found in a quarry that was long thought to be a dragon's. It comes from a woolly rhinoceros.",
+   "stories_and_traits": "Lindworms are huge serpent-like monsters from the legends of northern and central Europe. Some have no legs, others have forelegs. Where they lie, a treasure is said to grow along with them. Some stories tell of enchanted princes."
+  },
+  "short": "The Lindworm of Klagenfurt: a dragon whose legend gave the city its famous monument."
+ },
+ {
+  "id": "nuckelavee",
+  "name": "Nuckelavee",
+  "category": "sea monster",
+  "culture": "Europe",
+  "country_region": "british_isles",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "beast",
+  "description": "Skinless horse-and-rider creature from the sea (Orkney).",
+  "stands_for": "The destructive sea and the causes of blight.",
+  "interpretations": [
+   "Orkney lore blames it for crop failure and disease.",
+   "Said to hate fresh water, a rule that reflects island life."
+  ]
+ },
+ {
+  "id": "baobhan-sith",
+  "name": "Baobhan Sith",
+  "category": "vampiric spirit",
+  "culture": "Europe",
+  "country_region": "british_isles",
+  "game_region": "moor",
+  "game_area": "moorland",
+  "class": "spirit",
+  "description": "Scottish female vampire-spirit who lures hunters.",
+  "stands_for": "The risk of lonely nights and charming strangers.",
+  "interpretations": [
+   "The vampire framing is likely a later gloss on an older fairy-woman tale."
+  ],
+  "wiki": {
+   "summary": "The Baobhan Sith is a dangerous fairy woman from the folklore of the Scottish Highlands. She appears as a beautiful young woman and brings harm to hunters who are alone in the wild at night.",
+   "origin_and_history": "The name is Scottish Gaelic and means roughly 'fairy witch'. The stories were written down late, mainly by the collectors John Gregorson Campbell (1900) and Donald Mackenzie (1935). Nobody knows how old the belief really is.",
+   "stories_and_traits": "In the best-known tale four hunters sit in a hut at night and wish aloud for dancing partners. At once four women come in and dance with them, but only one hunter gets through the night: he escapes to the horses. The folklorist Katharine Briggs suggested that the iron of the horseshoes protected him, because fairies avoid iron. In another version a hunter notices that the women have deer hooves instead of feet."
+  },
+  "short": "Scottish fairy woman who visits lonely hunters at night as a beautiful dancer. Iron is said to keep her away."
+ },
+ {
+  "id": "fachan",
+  "name": "Fachan",
+  "category": "monster",
+  "culture": "Europe",
+  "country_region": "british_isles",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "beast",
+  "description": "One-legged, one-armed, one-eyed Highland monster.",
+  "stands_for": "The monstrous strangeness of the wilderness.",
+  "interpretations": [
+   "Its single-limbed body is a classic folk inversion of the human form."
+  ],
+  "wiki": {
+   "summary": "The Fachan is a monster or giant from Scottish folklore. It has only one of everything.",
+   "origin_and_history": "John Francis Campbell described it in 1862 in his collection of Scottish tales. He also calls it the 'dwarf of Glen Etive'. The writer Douglas Hyde found a similar being in an Irish manuscript in 1890 and thought both came from the same Gaelic tradition. The word may be related to the Gaelic word for 'giant'.",
+   "stories_and_traits": "The Fachan has one eye, one hand growing from its chest, one leg and a single tuft of hair on its head. Campbell wrote that it would be easier to uproot a mountain than to bend that tuft. The being of the Irish manuscript also carries a flail as a weapon. Few stories of its own survive."
+  },
+  "short": "Scottish monster with one eye, one arm from its chest and one leg. Stands for the strange wilderness."
+ },
+ {
+  "id": "p-ca",
+  "name": "Púca",
+  "category": "shapeshifter",
+  "culture": "Europe",
+  "country_region": "british_isles",
+  "game_region": "moor",
+  "game_area": "moorland",
+  "class": "folk",
+  "description": "Irish shape-shifter, a dark horse, goat or hare who can help or harass.",
+  "stands_for": "Unpredictable luck and the uncanny countryside.",
+  "interpretations": [
+   "Said to spoil blackberries after 1 November, tying it to the turning of the season."
+  ],
+  "wiki": {
+   "summary": "The púca is a shape-shifter from Irish folklore. It can bring good or bad luck, and it enjoys helping people just as much as frightening them.",
+   "origin_and_history": "Púca is Irish and means 'spirit'. Related words exist in English (puck) and in the Scandinavian languages; in Wales the being is called pwca, in Cornwall bucca. The púca is closely tied to Samhain, the harvest festival at the start of November: 1 November counts as its day.",
+   "stories_and_traits": "Most often it appears as a sleek black horse with golden eyes, but also as a goat, a hare, a dog or a human with animal ears. It likes to tempt travellers onto its back, race with them through the night and set them down where they got on. It is said to spoil the blackberries at the start of November; in some places farmers left it a small part of the harvest, the 'púca's share'. Only the High King Brian Boru is said to have ridden it, using a bridle made from three hairs of the púca's tail."
+  },
+  "short": "Irish shape-shifter, often a black horse with golden eyes. It may help people or play tricks on them."
+ },
+ {
+  "id": "gr-la",
+  "name": "Grýla",
+  "category": "ogress",
+  "culture": "Europe",
+  "country_region": "scandinavia_iceland",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "folk",
+  "description": "Icelandic ogress who eats misbehaving children, mother of the Yule Lads.",
+  "stands_for": "Parental discipline and winter hunger.",
+  "interpretations": [
+   "The name is first attested in medieval sources: the Prose Edda lists it among terms for troll-women, and 13th-century texts such as Íslendinga saga and Sverris saga mention her.",
+   "She is not explicitly tied to Christmas until the 17th century, when poets begin linking her with Yule.",
+   "Scholar Terry Gunnell (cited by Wikipedia) suggests she may originally have been conceived as a male monster.",
+   "Secondary sources report a 1746 public decree banning the use of her and the Yule Lads to frighten children (some call it a Danish decree).",
+   "Her sons, the Yule Lads, softened her into a Christmas tradition."
+  ],
+  "wiki": {
+   "summary": "Grýla is a troll woman from Icelandic folklore. She lives in the wilderness and is the mother of the Yule Lads.",
+   "origin_and_history": "Her name appears in sources as early as the Middle Ages, for example in the Prose Edda as a word for troll women. She is linked with Christmas only in the 17th century. The oldest known poem about it, the Grýlukvæði, was probably written around 1640. In older sources it is not clear whether she is female.",
+   "stories_and_traits": "In 17th-century poems she is an ugly, greedy old troll woman who goes from farm to farm asking for naughty children. Her husband Leppalúði is lazy. Her sons are the Jólasveinar, the Yule Lads. Parents used her in the past to make children behave."
+  },
+  "short": "Icelandic troll woman, mother of the Yule Lads. Naughty children were warned with her."
+ },
+ {
+  "id": "marmennill",
+  "name": "Marmennill",
+  "category": "sea being",
+  "culture": "Europe",
+  "country_region": "scandinavia_iceland",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "beast",
+  "description": "Icelandic merman who knows the future.",
+  "stands_for": "Knowledge from the sea.",
+  "interpretations": [
+   "Catching one to learn the future shows the sea as a source of fate."
+  ]
+ },
+ {
+  "id": "zduha-stuha",
+  "name": "Zduhać / Stuhać",
+  "category": "protector",
+  "culture": "Europe",
+  "country_region": "slavic_eastern_europe",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "folk",
+  "description": "Balkan protectors born with a caul who battle storm demons.",
+  "stands_for": "Community defense by gifted individuals.",
+  "interpretations": [
+   "Their souls leave the body in sleep to fight storm-makers, much like the Friulian benandanti studied by Carlo Ginzburg."
+  ],
+  "wiki": {
+   "summary": "The Zduhaće are men from Balkan folk belief who are said to protect their land from hail and storms. They are said to have been born with a caul.",
+   "origin_and_history": "The name may come from an old word for 'the elements'. Others derive it from an Albanian word for 'storm'. The belief is recorded in Montenegro, Herzegovina, parts of Bosnia and the Sandžak, and there are other names in Serbia, Bulgaria and Macedonia, such as Vetrovnjak or 'dragon man'.",
+   "stories_and_traits": "It was believed that a Zduhać's soul leaves his body in sleep and fights demons that lead hail clouds over the fields. Afterwards he wakes up exhausted. The caul he was born with was dried by his mother and sewn into a piece of clothing. If it is lost, the power is lost too. A sleeping Zduhać must not be woken or moved."
+  },
+  "short": "Balkan protectors born with a caul whose souls fight storm spirits in sleep."
+ },
+ {
+  "id": "vila",
+  "name": "Vila",
+  "category": "fairy",
+  "culture": "Europe",
+  "country_region": "slavic_eastern_europe",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "wild",
+  "description": "South Slavic mountain fairies, warriors and healers.",
+  "stands_for": "Nature's power, fate and heroic ideals.",
+  "interpretations": [
+   "In South Slavic epic poetry they help or oppose heroes such as Marko Kraljević.",
+   "Associated with mountains and clouds, with some prophetic fate-like roles."
+  ],
+  "wiki": {
+   "summary": "The Vila is a female fairy from South and West Slavic folklore, similar to a nymph. There are air, water and mountain vilas.",
+   "origin_and_history": "Where the word comes from is disputed. The oldest mention is in a Bulgarian document of the 13th century. One reading sees the vilas as souls of girls who died young. In Slovakia and Poland the word means something different.",
+   "stories_and_traits": "Vilas are beautiful, have light hair and wear fine clothes. They love song and round dances. Towards humans they are ambivalent: they help heroes, but also punish people who anger them. They are healers, can call storms and can turn into swans, wolves or falcons."
+  },
+  "short": "South Slavic mountain and cloud fairies: beautiful, singing, healers and friends of heroes."
+ },
+ {
+  "id": "iele",
+  "name": "Iele",
+  "category": "fairy",
+  "culture": "Europe",
+  "country_region": "hungary_romania",
+  "game_region": "moor",
+  "game_area": "moorland",
+  "class": "wild",
+  "description": "Dangerous dancing Romanian fairies who curse trespassers.",
+  "stands_for": "The danger of the night forest and its dances.",
+  "interpretations": [
+   "Called 'the Ones' as a euphemism, since naming them is dangerous.",
+   "The Căluș ritual dance is said to protect against them."
+  ],
+  "wiki": {
+   "summary": "The iele are fairies from Romanian folklore. They are young, beautiful and immortal, they dance in a ring at night, and they can punish people who disturb them severely.",
+   "origin_and_history": "Nobody knows where the belief comes from. The word 'iele' sounds almost like the Romanian word for 'they': the fairies' true names are thought to be secret, so people use substitute names such as 'the Beautiful Ones' or 'the White Ones'. As early as 1714 the scholar Dimitrie Cantemir described them as 'nymphs of the air'.",
+   "stories_and_traits": "The iele usually appear in groups of three or seven and dance the hora, a ring dance, by moonlight in glades, on riverbanks or at crossroads. Where they have danced, the ground is said to look scorched, and later mushrooms grow there. Anyone who watches them, steps on their dancing ground or hears their song is said to fall mute or ill. For protection people carried garlic and mugwort; the most important cure was the dance of the Călușari."
+  },
+  "short": "Romanian fairies who dance in a ring by moonlight. Those who disturb or watch them are punished."
+ },
+ {
+  "id": "solomonari",
+  "name": "Solomonari",
+  "category": "wizard",
+  "culture": "Europe",
+  "country_region": "hungary_romania",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "folk",
+  "description": "Wizards who ride dragons and control storms.",
+  "stands_for": "Weather magic and secret knowledge.",
+  "interpretations": [
+   "Said to learn in a mountain school, the Scholomance, which Bram Stoker borrowed for Dracula.",
+   "Provide a human cause for hailstorms."
+  ],
+  "wiki": {
+   "summary": "The Solomonari are weather wizards from Romanian folk tradition. They are said to ride a dragon and to bring rain, thunder or hail.",
+   "origin_and_history": "The name is usually linked to King Solomon, but that is considered folk etymology. They are said to be trained at the Scholomance, a school connected with the Devil, spending seven years away from sunlight. The stories were collected in the 19th century, mainly in Transylvania, for example by Emily Gerard and Simion Florea Marian.",
+   "stories_and_traits": "A Solomonar is tall and red-haired and wears ragged white peasant clothes. Often he begs in disguise. In his bag are an iron axe, reins of birch bark and a book of wisdom that is the source of his power. How peasants treated him decided which fields the hail struck. One could hire a counter-Solomonar."
+  },
+  "short": "Romanian weather wizards who ride dragons and can bring hail. They learned at the Scholomance."
+ },
+ {
+  "id": "balaur",
+  "name": "Balaur",
+  "category": "dragon",
+  "culture": "Europe",
+  "country_region": "hungary_romania",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "beast",
+  "description": "Multi-headed Romanian dragon.",
+  "stands_for": "The hero's trial.",
+  "interpretations": [
+   "The multi-headed dragon of Romanian tales tests the youngest son.",
+   "Sometimes compared to the Dacian dragon standard, though the link is unproven."
+  ],
+  "wiki": {
+   "summary": "The Balaur is a many-headed dragon or giant serpent from Romanian folk tales. Sometimes it has wings.",
+   "origin_and_history": "The word exists in Romanian and Aromanian. Where it comes from is unclear; it has been compared with Albanian or Thracian-Illyrian words for snake or monster. The researcher Tudor Pamfile distinguished water, land and air dragons. A link with the Dacian dragon standard is not proven.",
+   "stories_and_traits": "Usually the Balaur has three heads, in some tales seven or twelve. In fairy tales it carries off girls or princesses such as Ileana Cosânzeana. Heroes such as Făt-Frumos or Saint George defeat it. Air balauri are linked with the weather, and precious stones are said to come from their saliva."
+  },
+  "short": "Many-headed dragon of Romanian tales who tests heroes and must be faced by them."
+ },
+ {
+  "id": "dahu",
+  "name": "Dahu",
+  "category": "hoax animal",
+  "culture": "Europe",
+  "country_region": "france_low_countries",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "beast",
+  "description": "Alpine mountain animal with legs shorter on one side, used in hunting pranks.",
+  "stands_for": "Pranks on outsiders.",
+  "interpretations": [
+   "Legs shorter on one side let it walk the slope, a playful nod to mountain life and chamois hunting."
+  ],
+  "wiki": {
+   "summary": "The dahu is an invented animal of the Alps that looks like a chamois. Its legs on one side are shorter than on the other.",
+   "origin_and_history": "It became known in the late 19th century, when rich city folk travelled to the mountains. Hunters and guides told them of the dahu and took them on a joking hunt. The model may be the chamois or the ibex. The dahu is known in France, western Switzerland and the Aosta Valley, with many names such as dahut or tamarou.",
+   "stories_and_traits": "Because of its uneven legs the dahu can run on steep slopes, but only one way around the mountain. There are right-turning and left-turning dahus. In the dahu hunt the victim stays alone on the slope at night, holding a bag, and waits in vain. It is a prank, similar to the snipe hunt."
+  },
+  "short": "Joke creature of the Alps with shorter legs on one side. The dahu hunt is a prank on newcomers."
+ },
+ {
+  "id": "witte-wieven",
+  "name": "Witte Wieven",
+  "category": "fairy",
+  "culture": "Europe",
+  "country_region": "france_low_countries",
+  "game_region": "moor",
+  "game_area": "marsh",
+  "class": "wild",
+  "description": "White women of the Low Countries, elf-like beings who live in mists and bogs.",
+  "stands_for": "Earlier female spirits and ancestor figures.",
+  "interpretations": [
+   "Medieval clergy condemned belief in them.",
+   "Sometimes linked to Germanic fate women, a debated connection."
+  ],
+  "wiki": {
+   "summary": "The Witte Wieven are spirit women from the folklore of the Netherlands, especially the Low Saxon-speaking areas. They live in burial mounds, appear in the mist, and may help people or make life hard for them.",
+   "origin_and_history": "The name literally means 'white women', but it is often understood as 'wise women', because the two words sound alike in the dialects. It is said that they were originally wise healers and herb women whose spirits lived on in their burial mounds after death. Other scholars see them as relatives of Germanic beings such as the dísir and elves. In 1835 Jacob Grimm compared them to the German 'Weiße Frauen'.",
+   "stories_and_traits": "When mist lay over a burial mound, people took it for the spirit of a wise woman. They brought gifts there and asked for help. In early medieval texts the Witte Wieven appear more as pests, and later, it is said, they were recast under the influence of the Church as wicked mist witches. Near Eefde they are said to dance on a hill every Christmas Eve."
+  },
+  "short": "'White women' of the Netherlands who live in burial mounds and appear in the mist. They may help or tease."
+ },
+ {
+  "id": "cu-lebre",
+  "name": "Cuélebre",
+  "category": "winged serpent",
+  "culture": "Europe",
+  "country_region": "southern_europe",
+  "game_region": "caves",
+  "game_area": "deep_caves",
+  "class": "beast",
+  "description": "Asturian winged serpent who guards treasure.",
+  "stands_for": "Guardian of hidden treasure and springs.",
+  "interpretations": [
+   "Shares stories with the Xana, such as guarding an enchanted maiden or hoard."
+  ],
+  "wiki": {
+   "summary": "The Cuélebre is a giant winged serpent from the legends of northern Spain. It lives in caves and guards treasure.",
+   "origin_and_history": "The stories come from Asturias and Cantabria in the north of Spain. In Cantabria the creature is called Culebre. There it is also said to be especially powerful on Saint Bartholomew's night.",
+   "stories_and_traits": "The older the Cuélebre gets, the harder its scales become, and it grows wings like a bat's. It rarely moves, guards a treasure and keeps xanas captive, which are fairy-like beings. On Saint John's night at midsummer its spells grow weaker; then brave people can challenge it. Very old Cuélebres are said to fly across the sea to a legendary land called Mar Cuajada."
+  },
+  "short": "A giant winged serpent from Asturias and Cantabria. It lives in caves and guards treasure."
+ },
+ {
+  "id": "nuberu",
+  "name": "Nuberu",
+  "category": "weather wizard",
+  "culture": "Europe",
+  "country_region": "southern_europe",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "folk",
+  "description": "Asturian weather wizard who brings storms.",
+  "stands_for": "Hail and storms.",
+  "interpretations": [
+   "Gave farmers a culprit for crop-destroying weather."
+  ],
+  "wiki": {
+   "summary": "The Nuberu is a weather spirit from the folklore of Asturias, Cantabria, Galicia and León in Spain. His name means roughly 'cloud-maker'.",
+   "origin_and_history": "In Asturias he is regarded as the god of clouds and storms. Researchers have compared him with the Celtic thunder god Taranis or with Norse and Germanic gods. His exact origin is not certain.",
+   "stories_and_traits": "Usually he is pictured as an old, dark, bearded man with wings, animal skins and a big hat, sometimes with a wolf-drawn chariot. In Cantabria they are small, chubby creatures with black wings. In one story he falls from a cloud and finds shelter with a farmer. In thanks he lets rain fall on the farmer's fields. To drive him away, church bells were rung."
+  },
+  "short": "Weather spirit from Asturias who makes storms, hail and clouds. His name means roughly 'cloud-maker'."
+ },
+ {
+  "id": "tartalo",
+  "name": "Tartalo",
+  "category": "giant",
+  "culture": "Europe",
+  "country_region": "southern_europe",
+  "game_region": "caves",
+  "game_area": "deep_caves",
+  "class": "folk",
+  "description": "One-eyed Basque giant.",
+  "stands_for": "Giants and shepherd tales.",
+  "interpretations": [
+   "His blinding follows the Polyphemus-type story found across Europe."
+  ],
+  "wiki": {
+   "summary": "Tartalo is a hugely strong, one-eyed giant of Basque legend. He resembles the Cyclops Polyphemus from the Greek Odyssey.",
+   "origin_and_history": "The legends come from the Basque Country. Depending on the area, the giant is also called Tartaro or Torto. In the 19th century collectors such as Jean-François Cerquand and Wentworth Webster wrote the tales down, and later José Miguel de Barandiarán did too. Where the name comes from is disputed.",
+   "stories_and_traits": "Tartalo lives in a mountain cave, keeps sheep and catches people who look for shelter with him. In the best-known tale two brothers end up in his cave during a storm. The younger one takes a ring from the sleeping giant, blinds him and escapes under a sheepskin. But the ring calls out “Here I am!” and gives the boy away, until he throws it over a cliff and the giant tumbles after it."
+  },
+  "short": "One-eyed giant of Basque legend. He lives in a mountain cave and is outwitted by a clever boy."
+ },
+ {
+  "id": "knockers",
+  "name": "Knockers",
+  "category": "mine spirits",
+  "culture": "Cornwall and Devon",
+  "country_region": "wales_cornwall_man_shetland",
+  "game_region": "caves",
+  "game_area": "mines",
+  "class": "wild",
+  "description": "Spirits in tin mines whose knocking can guide or warn miners; a bit of pasty crust was left for them.",
+  "stands_for": "Mine hazards and luck.",
+  "interpretations": [
+   "Mining sounds became voices; shows the culture of miners."
+  ],
+  "wiki": {
+   "summary": "Knockers are small spirits that, according to folk belief, live in the mines of Cornwall and Devon in the south-west of England. They are named after their knocking.",
+   "origin_and_history": "The tales come from the miners of the tin mines. In Wales a similar being is called a coblyn. In the 19th century miners who emigrated from Cornwall and Wales took the belief with them to America, where the spirits are called tommyknockers. Some people thought they were the spirits of people who had lost their lives in the mine.",
+   "stories_and_traits": "Knockers are said to be about two feet tall, with a large head, long arms, wrinkled skin and white whiskers, and they wear tiny miners' clothes. They are mostly friendly but play tricks: they hide tools and blow out candles. At first people said their knocking led to rich veins of tin; later it was taken as a warning of a cave-in. The miners left them the last bite of their pasty in the tunnel."
+  },
+  "short": "Small knocking spirits of Cornwall's tin mines. Their knocking leads to ore or warns of a cave-in."
+ },
+ {
+  "id": "bucca",
+  "name": "Bucca",
+  "category": "sea and storm spirit",
+  "culture": "Cornwall",
+  "country_region": "wales_cornwall_man_shetland",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "wild",
+  "description": "Storm spirit to whom fishermen left a portion of the catch.",
+  "stands_for": "Respect for the sea.",
+  "interpretations": [
+   "Offerings show reciprocity with a dangerous coast."
+  ]
+ },
+ {
+  "id": "morgawr",
+  "name": "Morgawr",
+  "category": "sea serpent (reported)",
+  "culture": "Cornwall",
+  "country_region": "wales_cornwall_man_shetland",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "beast",
+  "description": "Sea serpent reported off Falmouth Bay, notably in 1976; the name means 'sea giant'.",
+  "stands_for": "Mystery off the coast.",
+  "interpretations": [
+   "More cryptid report than old folklore; sightings are unverified."
+  ]
+ },
+ {
+  "id": "glashtyn",
+  "name": "Glashtyn",
+  "category": "water horse",
+  "culture": "Isle of Man",
+  "country_region": "wales_cornwall_man_shetland",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "wild",
+  "description": "Water-horse that lures riders into the sea.",
+  "stands_for": "Dangerous water.",
+  "interpretations": [
+   "Parallels the Scottish kelpie."
+  ]
+ },
+ {
+  "id": "finfolk",
+  "name": "Finfolk",
+  "category": "sea people",
+  "culture": "Orkney",
+  "country_region": "wales_cornwall_man_shetland",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "folk",
+  "description": "Shape-shifting sea people who kidnap humans and live on a hidden island.",
+  "stands_for": "The sea's hold on islanders.",
+  "interpretations": [
+   "Combines Norse and local beliefs about sea danger and loss."
+  ]
+ },
+ {
+  "id": "meluz-na",
+  "name": "Meluzína",
+  "category": "wind spirit",
+  "culture": "Czech",
+  "country_region": "czech_polish_ukrainian_bulgarian_albanian",
+  "game_region": "moor",
+  "game_area": "moorland",
+  "class": "wild",
+  "description": "Female wind spirit whose wail is heard on winter nights.",
+  "stands_for": "Winter wind and loss.",
+  "interpretations": [
+   "Gives voice to an eerie natural sound."
+  ],
+  "wiki": {
+   "summary": "In the Czech lands, Meluzína is the name of the wind that howls around the houses. Behind it stands the legend of the fairy Melusine, who had to leave her castle wailing.",
+   "origin_and_history": "The story comes from France: in 1392–93 Jean d'Arras wrote the romance of Melusine, a fairy who turns into a serpent creature every Saturday. When her husband discovers the secret, she flies away wailing. The tale reached Bohemia through a German version of 1456; the oldest surviving Czech edition dates from 1595.",
+   "stories_and_traits": "In Bohemia and Moravia the fairy became a wind spirit: her wailing is heard when the wind whistles through cracks, trees and rocks. When Meluzína howled, people threw a handful of flour or salt out of the window. This was meant to calm her, and she could use it to cook porridge for her little sons. She is said to haunt Velké Losiny Castle in Moravia."
+  },
+  "short": "In the Czech lands the howling wind is called Meluzína. People threw flour or salt out of the window to calm her."
+ },
+ {
+  "id": "skarbnik",
+  "name": "Skarbnik",
+  "category": "mine spirit",
+  "culture": "Polish (Silesia)",
+  "country_region": "czech_polish_ukrainian_bulgarian_albanian",
+  "game_region": "caves",
+  "game_area": "mines",
+  "class": "wild",
+  "description": "Treasure-keeper of mines who tests and sometimes rewards miners.",
+  "stands_for": "The mine's wealth and danger.",
+  "interpretations": [
+   "Both helps and punishes, much like other mine spirits."
+  ],
+  "wiki": {
+   "summary": "The Skarbnik is a spirit that, in Slavic folk belief, lives underground, above all in mines. He guards the riches of the earth and buried treasure.",
+   "origin_and_history": "The name comes from the Polish word “skarb”, which means treasure; “skarbnik” really means treasurer. He is especially well known among the miners of Upper Silesia. He belongs to the large family of mine spirits that miners in many regions told of.",
+   "stories_and_traits": "He mostly shows himself as an old, bearded miner with a lamp. But he can also appear as a mouse, frog, horse or dog, or stay invisible; then only a tapping is heard. He is friendly to most miners and warns them of cave-ins, water and fire. He is strict with those who are lazy, careless or stingy, or who swear."
+  },
+  "short": "Mine spirit from Poland and Silesia. As an old miner with a lamp he guards treasure and warns of danger."
+ },
+ {
+  "id": "kulshedra",
+  "name": "Kulshedra",
+  "category": "dragon",
+  "culture": "Albanian",
+  "country_region": "czech_polish_ukrainian_bulgarian_albanian",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "beast",
+  "description": "Multi-headed female dragon that brings drought and demands water.",
+  "stands_for": "Drought and chaos.",
+  "interpretations": [
+   "Her defeat by the drangue is a rain myth."
+  ],
+  "wiki": {
+   "summary": "The Kulshedra is a dragon or serpent being from Albanian mythology, usually with many heads. She stands for drought, storms and floods.",
+   "origin_and_history": "She is the counterpart of the drangue, a winged hero who protects people. Their battle is regarded as the best-known picture of the struggle between good and evil in Albanian tradition. In the stories saints such as Saint George and Saint Elias also defeat her.",
+   "stories_and_traits": "She is pictured with seven to twelve heads, red shaggy hair and a long tail, spitting fire. In the south it is said that she demanded young villagers regularly as sacrifices to delay disaster. In the north she is said to be able to seize the sun and moon, and she was driven off with noise and bells. Before that she is a snake and later a bolla."
+  },
+  "short": "Many-headed dragon woman of Albanian legends who brings drought and storms. The drangue defeats her."
+ },
+ {
+  "id": "drangue",
+  "name": "Drangue",
+  "category": "hero-spirit",
+  "culture": "Albanian",
+  "country_region": "czech_polish_ukrainian_bulgarian_albanian",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "folk",
+  "description": "Winged heroes born with special marks who battle the kulshedra.",
+  "stands_for": "Protection of the community.",
+  "interpretations": [
+   "Similar to the Balkan zduhać."
+  ],
+  "wiki": {
+   "summary": "The drangue is a winged hero from Albanian tradition. People linked him with thunderstorms and lightning.",
+   "origin_and_history": "Scholars see him as an Albanian version of an old Indo-European sky and lightning god. Plaques from Lake Shkodra from the 6th century BCE show sky, lightning and fire signs that are linked to him.",
+   "stories_and_traits": "A future drangue is born with a caul over his head and two wings under his arms. He is very strong and fights the kulshedra, a many-headed water and drought monster. Thunder is said to be the sound of the fight. In one tale a drangue hurls trees and boulders at her and drives her into the Shkumbin River."
+  },
+  "short": "Winged hero of the Albanian mountains who fights the kulshedra in thunderstorms."
+ },
+ {
+  "id": "zana",
+  "name": "Zana",
+  "category": "fairy",
+  "culture": "Albanian",
+  "country_region": "czech_polish_ukrainian_bulgarian_albanian",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "wild",
+  "description": "Mountain fairies that can aid or punish people.",
+  "stands_for": "Nature's aid and caution.",
+  "interpretations": [
+   "Reflect a tradition of respectful dealings with nature."
+  ],
+  "wiki": {
+   "summary": "The zana are mountain and forest fairies of Albanian tradition. They are seen as brave and beautiful.",
+   "origin_and_history": "The Great Zana was probably an ancient Illyrian goddess, matching the Greek Artemis and the Roman Diana. Many Roman-era inscriptions to Diana survive in Albania. The name may come from a nymph or goddess called Thana.",
+   "stories_and_traits": "In northern Albania and Kosovo every mountain had its own zana, who appeared as a fair maiden bathing in mountain streams. They protect warriors and are said to paralyse people with a glance. The original Zana is accompanied by three wild goats with golden horns. Three zana decide a newborn child's fate at night."
+  },
+  "short": "Mountain fairies of Albanian tradition: every mountain has its own zana."
+ },
+ {
+  "id": "olharapo",
+  "name": "Olharapo",
+  "category": "sea monster",
+  "culture": "Portugal (Algarve)",
+  "country_region": "portugal_sardinia_sicily",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "beast",
+  "description": "Fearsome sea monster of Algarve lore.",
+  "stands_for": "Dangers of the sea.",
+  "interpretations": [
+   "Details vary by teller."
+  ]
+ },
+ {
+  "id": "colapesce",
+  "name": "Colapesce",
+  "category": "legendary diver",
+  "culture": "Sicily",
+  "country_region": "portugal_sardinia_sicily",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "folk",
+  "description": "Boy who dives and holds up a collapsing pillar under Sicily.",
+  "stands_for": "Sacrifice and the island's fragility.",
+  "interpretations": [
+   "May reflect earthquake and volcano anxiety."
+  ]
+ },
+ {
+  "id": "fata-morgana",
+  "name": "Fata Morgana",
+  "category": "mirage",
+  "culture": "Sicily (Strait of Messina)",
+  "country_region": "portugal_sardinia_sicily",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "wild",
+  "description": "Mirage over the Strait of Messina attributed to the fairy Morgan.",
+  "stands_for": "Illusion.",
+  "interpretations": [
+   "A real optical effect with a folk explanation; name connects to Arthurian legend."
+  ]
+ },
+ {
+  "id": "medusa",
+  "name": "Medusa",
+  "category": "gorgon",
+  "culture": "Greek",
+  "country_region": "greece_rome",
+  "game_region": "caves",
+  "game_area": "deep_caves",
+  "class": "beast",
+  "description": "Snake-haired Gorgon whose gaze turns people to stone; killed by Perseus.",
+  "stands_for": "Fear, protection and danger of the gaze.",
+  "interpretations": [
+   "The Gorgon face was used as a protective emblem.",
+   "Ovid's version, where Athena punishes her, is late; modern writers have reclaimed her as a figure of wronged women."
+  ],
+  "wiki": {
+   "summary": "Medusa is one of the three Gorgons of Greek mythology. She has snakes instead of hair, and whoever looks at her turns to stone.",
+   "origin_and_history": "Her sisters Stheno and Euryale were immortal; only Medusa was not. In the Greek poet Hesiod she is a monster. The Roman poet Ovid tells it differently: Medusa was a beautiful maiden who was wronged by the god Poseidon, and the goddess Athena punished her by turning her hair into snakes.",
+   "stories_and_traits": "King Polydectes sent the hero Perseus to fetch Medusa's head. The gods helped him: Athena gave him a mirrored shield, Hermes winged sandals, and a cap made him invisible. Perseus looked only at the reflection in the shield and cut off her head that way. The winged horse Pegasus sprang from her body, and later Athena wore the head as a sign of protection."
+  },
+  "short": "One of the three Gorgons, with snakes for hair. Whoever looked at her turned to stone. The hero Perseus defeated her."
+ },
+ {
+  "id": "hydra",
+  "name": "Hydra",
+  "category": "serpent monster",
+  "culture": "Greek",
+  "country_region": "greece_rome",
+  "game_region": "moor",
+  "game_area": "marsh",
+  "class": "beast",
+  "description": "Many-headed water serpent of Lerna whose heads regrow when cut off.",
+  "stands_for": "A problem that multiplies when attacked.",
+  "interpretations": [
+   "Possibly linked to the marshy springs of Lerna that were drained.",
+   "Heracles and Iolaus beat it by cauterizing the stumps."
+  ],
+  "wiki": {
+   "summary": "The Hydra of Lerna is a many-headed water serpent from Greek mythology. The hero Heracles defeated it in his second labour.",
+   "origin_and_history": "The oldest surviving account is by the poet Hesiod: there the Hydra is a child of the monsters Typhon and Echidna, and the goddess Hera raised it to harm Heracles. It lived by the lake of Lerna in the region of Argolis. The oldest pictures, on brooches from around 700 BC, show it with six heads; later poets speak of nine or even fifty.",
+   "stories_and_traits": "Its breath and blood were said to be poisonous. Heracles fought it, but for every head cut off new ones grew back – two, according to the poet Euripides. Only when his nephew Iolaus burned the stumps with a torch did nothing grow back; Heracles buried the immortal head under a rock. Hera sent a giant crab to help the Hydra, but it was defeated too."
+  },
+  "short": "Many-headed water serpent from the swamp of Lerna. For every head cut off, new ones grow back."
+ },
+ {
+  "id": "chimera",
+  "name": "Chimera",
+  "category": "hybrid monster",
+  "culture": "Greek (Lycia)",
+  "country_region": "greece_rome",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "beast",
+  "description": "Fire-breathing hybrid of lion, goat and serpent killed by Bellerophon.",
+  "stands_for": "Chaos and unnatural mixture.",
+  "interpretations": [
+   "Often linked to the natural flames at Yanartaş in Turkey, a Lycian site."
+  ],
+  "wiki": {
+   "summary": "The Chimera is a fire-breathing hybrid monster of Greek myth. It had parts of a lion, a goat and a snake.",
+   "origin_and_history": "The Chimera came from Lycia in the south-west of today's Turkey. In the myth its parents were the monster Typhon and Echidna. Near the ancient city of Olympos, gas burns from the ground at Mount Yanartaş (Turkish for 'flaming rock'). Ancient writers such as Pliny linked these fires with the story.",
+   "stories_and_traits": "It had a lion's front, a goat's head rising from its back and a snake for a tail. The Lycian king Iobates sent the hero Bellerophon against it. The hero flew over it on the winged horse Pegasus and beat it from above."
+  },
+  "short": "Fire-breathing mix of lion, goat and snake, beaten by Bellerophon."
+ },
+ {
+  "id": "harpy",
+  "name": "Harpies",
+  "category": "winged spirits",
+  "culture": "Greek",
+  "country_region": "greece_rome",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "beast",
+  "description": "Winged women who snatch food and people, notably tormenting Phineus.",
+  "stands_for": "Sudden loss and winds that carry things away.",
+  "interpretations": [
+   "The name means 'snatchers'; early versions are closer to storm winds."
+  ],
+  "wiki": {
+   "summary": "Harpies are winged beings of Greek myth, part woman and part bird. Their name is often translated as 'snatchers'.",
+   "origin_and_history": "They are seen as figures for destructive storm winds. In Hesiod they are fair winged maidens, swift as the wind. Later stories made them wilder, with claws and feathers.",
+   "stories_and_traits": "King Phineus could see the future, but he revealed Zeus's secrets and was punished for it. The harpies snatched or spoiled his food, so he could never eat his fill. The Argonauts and the sons of the North Wind drove them off. In thanks Phineus told the Argonauts how to pass the clashing rocks."
+  },
+  "short": "Winged wind spirits who stole the seer Phineus's food."
+ },
+ {
+  "id": "siren",
+  "name": "Sirens",
+  "category": "bird-women",
+  "culture": "Greek",
+  "country_region": "greece_rome",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "beast",
+  "description": "Women with birds' bodies whose song lures sailors to their deaths.",
+  "stands_for": "Temptation and the lure of knowledge.",
+  "interpretations": [
+   "In the Odyssey they promise knowledge; fish-tailed sirens appear in later medieval tradition."
+  ]
+ },
+ {
+  "id": "satyr",
+  "name": "Satyrs",
+  "category": "wild folk",
+  "culture": "Greek",
+  "country_region": "greece_rome",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "beast",
+  "description": "Goat- or horse-featured followers of Dionysus, known for wine, music and lust.",
+  "stands_for": "Wild, unrestrained appetite.",
+  "interpretations": [
+   "Satyr plays were comic dramas that followed tragedies."
+  ],
+  "wiki": {
+   "summary": "Satyrs are playful nature spirits of Greek myth, half human and half animal. They accompany the god Dionysus.",
+   "origin_and_history": "In early Greek art they have horse ears and a horse tail and walk on human legs. Later they often got goat legs and horns, as they were mixed up with the god Pan. Goat legs became common especially in the Renaissance.",
+   "stories_and_traits": "Satyrs love music, dancing and pranks. In ancient Athens actors dressed as satyrs formed the chorus of funny plays that poked fun at serious tragedies. The only complete surviving satyr play is 'Cyclops' by Euripides."
+  },
+  "short": "Playful companions of Dionysus; first with horse ears, later with goat legs."
+ },
+ {
+  "id": "scylla-and-charybdis",
+  "name": "Scylla and Charybdis",
+  "category": "strait monsters",
+  "culture": "Greek",
+  "country_region": "greece_rome",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "beast",
+  "description": "Six-headed cliff monster and a whirlpool monster on either side of a narrow strait.",
+  "stands_for": "Choosing between two evils.",
+  "interpretations": [
+   "Traditionally placed near the Strait of Messina, a real hazard to ships."
+  ]
+ },
+ {
+  "id": "typhon-and-echidna",
+  "name": "Typhon and Echidna",
+  "category": "primordial monsters",
+  "culture": "Greek",
+  "country_region": "greece_rome",
+  "game_region": "caves",
+  "game_area": "deep_caves",
+  "class": "beast",
+  "description": "Storm-giant Typhon and his mate Echidna, parents of many monsters.",
+  "stands_for": "Primal chaos challenging the gods.",
+  "interpretations": [
+   "Typhon is buried under Etna in some tales, tying him to volcanoes.",
+   "The origin of the word 'typhoon' is uncertain and probably mixes several sources."
+  ],
+  "wiki": {
+   "summary": "Typhon and Echidna are two monsters of Greek mythology. Typhon is a huge storm giant, Echidna is half woman and half snake. Together they count as the parents of many famous monsters.",
+   "origin_and_history": "The poet Hesiod tells that Typhon was a son of the earth goddess Gaia and of Tartarus, the deepest underworld. Echidna is said to have lived alone in a cave deep under the earth, in a place called Arima. Even the ancient Greeks were not sure where Arima was.",
+   "stories_and_traits": "In Hesiod, Typhon has a hundred snake heads and fire flashes from his eyes. He wanted to take the rule of the world from Zeus, but Zeus defeated him with his thunderbolts. Later poets say Typhon lies buried under the volcano Etna and makes it spit fire. The children of the two include the hell-hound Cerberus, the Hydra and, in later texts, the Sphinx."
+  },
+  "short": "Storm giant Typhon and snake-woman Echidna are the parents of many monsters. Zeus defeated Typhon with his thunderbolts."
+ },
+ {
+  "id": "python",
+  "name": "Python",
+  "category": "serpent",
+  "culture": "Greek (Delphi)",
+  "country_region": "greece_rome",
+  "game_region": "caves",
+  "game_area": "deep_caves",
+  "class": "beast",
+  "description": "Serpent killed by Apollo at Delphi.",
+  "stands_for": "The old order replaced by Apollo's oracle.",
+  "interpretations": [
+   "Often read as a memory of an earlier earth cult at Delphi, which is debated."
+  ],
+  "wiki": {
+   "summary": "Python is a giant serpent or dragon of Greek mythology. The creature guarded the oracle at Delphi until the god Apollo defeated it.",
+   "origin_and_history": "According to the poets Ovid and Hyginus, Python was a child of the earth goddess Gaia. It lived on Mount Parnassus at the place once called Pytho and now called Delphi. The Greeks thought this place was the centre of the earth. Some scholars think the story remembers an older shrine of the earth; this is debated.",
+   "stories_and_traits": "In one version Python chased Apollo's mother Leto on the orders of the goddess Hera. Apollo tracked the serpent to Delphi and defeated it with his arrows. After that the oracle belonged to him. He is said to have founded the Pythian Games in memory of it."
+  },
+  "short": "A giant serpent that guarded the oracle at Delphi. The god Apollo defeated it and took over the site."
+ },
+ {
+  "id": "fenrir",
+  "name": "Fenrir",
+  "category": "giant wolf",
+  "culture": "Norse",
+  "country_region": "norse",
+  "game_region": "ice",
+  "game_area": "glacier",
+  "class": "beast",
+  "description": "Monstrous wolf bound by the gods, fated to break free at Ragnarök and kill Odin.",
+  "stands_for": "Doom held back by deceit.",
+  "interpretations": [
+   "The binding with a deceptively slight ribbon, and Týr's lost hand, are the myth's moral center."
+  ]
+ },
+ {
+  "id": "jormungandr",
+  "name": "Jörmungandr",
+  "category": "world serpent",
+  "culture": "Norse",
+  "country_region": "norse",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "beast",
+  "description": "Serpent encircling the world, fated to fight Thor at Ragnarök.",
+  "stands_for": "The boundary of the world and the threat beyond it.",
+  "interpretations": [
+   "The serpent biting its tail echoes cosmic cycles."
+  ]
+ },
+ {
+  "id": "sleipnir",
+  "name": "Sleipnir",
+  "category": "eight-legged horse",
+  "culture": "Norse",
+  "country_region": "norse",
+  "game_region": "sky",
+  "game_area": "clouds",
+  "class": "beast",
+  "description": "Odin's eight-legged horse, born of Loki.",
+  "stands_for": "Speed between worlds.",
+  "interpretations": [
+   "Eight legs may relate to funeral bearers carrying a coffin, one common proposal."
+  ]
+ },
+ {
+  "id": "valkyrie",
+  "name": "Valkyries",
+  "category": "battle spirits",
+  "culture": "Norse",
+  "country_region": "norse",
+  "game_region": "sky",
+  "game_area": "heavens",
+  "class": "divine",
+  "description": "Female figures who choose the slain and escort them to Valhalla.",
+  "stands_for": "Fate on the battlefield.",
+  "interpretations": [
+   "Early sources show them as both fierce and tender; Wagner reshaped their popular image."
+  ]
+ },
+ {
+  "id": "jotun",
+  "name": "Jötnar",
+  "category": "giants",
+  "culture": "Norse",
+  "country_region": "norse",
+  "game_region": "ice",
+  "game_area": "glacier",
+  "class": "folk",
+  "description": "Giants who oppose or intermarry with the gods.",
+  "stands_for": "Chaos and primeval power.",
+  "interpretations": [
+   "Often sources of wisdom as well as danger."
+  ]
+ },
+ {
+  "id": "dvergar",
+  "name": "Dvergar",
+  "category": "dwarves",
+  "culture": "Norse",
+  "country_region": "norse",
+  "game_region": "caves",
+  "game_area": "mines",
+  "class": "folk",
+  "description": "Smiths who made the gods' treasures such as Thor's hammer.",
+  "stands_for": "Craft and hidden skill.",
+  "interpretations": [
+   "Associated with earth and stone; some sources link them to maggots in Ymir's body."
+  ],
+  "wiki": {
+   "summary": "Dvergar is the Old Norse word for dwarfs. In Norse myth they are skilful smiths who live in rocks and stones.",
+   "origin_and_history": "In the old poem Völuspá the dwarfs come out of the earth. The Icelandic scholar Snorri Sturluson later wrote that they formed like maggots in the flesh of the first giant Ymir, which became the earth, and that the gods gave them reason. The oldest texts do not say that they are small; that was added in later sagas.",
+   "stories_and_traits": "The brothers Brokkr and Sindri forged Thor's hammer Mjölnir, the gold ring Draupnir and a golden boar. The sons of Ivaldi made Odin's spear Gungnir, the ship Skidbladnir and golden hair for the goddess Sif. The dwarf Alvíss turned to stone because Thor kept him busy with questions until the sun rose."
+  },
+  "short": "The dwarfs of Norse myth. They live in rocks and forged the treasures of the gods, including Thor's hammer."
+ },
+ {
+  "id": "huginn-muninn",
+  "name": "Huginn and Muninn",
+  "category": "ravens",
+  "culture": "Norse",
+  "country_region": "norse",
+  "game_region": "sky",
+  "game_area": "clouds",
+  "class": "beast",
+  "description": "Odin's ravens whose names mean thought and memory.",
+  "stands_for": "Mind and memory.",
+  "interpretations": [
+   "They fly out each day to report to Odin, a picture of intelligence-gathering."
+  ]
+ },
+ {
+  "id": "skoll-hati",
+  "name": "Sköll and Hati",
+  "category": "sky wolves",
+  "culture": "Norse",
+  "country_region": "norse",
+  "game_region": "sky",
+  "game_area": "heavens",
+  "class": "beast",
+  "description": "Wolves that chase the sun and moon across the sky.",
+  "stands_for": "Eclipses and the fragility of day and night.",
+  "interpretations": [
+   "Their catching of the sun and moon is part of Ragnarök."
+  ]
+ },
+ {
+  "id": "kraken",
+  "name": "Kraken",
+  "category": "sea monster",
+  "culture": "Norwegian",
+  "country_region": "norse",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "beast",
+  "description": "Giant sea creature said to drag down ships, described in 18th-century Scandinavian accounts.",
+  "stands_for": "The deep sea's dangers.",
+  "interpretations": [
+   "Often tied to sightings of giant squid or to floating island-like fish shoals."
+  ]
+ },
+ {
+  "id": "cat-s-th",
+  "name": "Cat Sìth",
+  "category": "fairy cat",
+  "culture": "Scottish Highlands",
+  "country_region": "celtic_british",
+  "game_region": "moor",
+  "game_area": "moorland",
+  "class": "wild",
+  "description": "Large black cat with a white chest spot said to be a fairy or a witch in disguise.",
+  "stands_for": "Uncanny animals and the soul.",
+  "interpretations": [
+   "Stories of wakes warn that it might steal a soul unless guarded."
+  ],
+  "wiki": {
+   "summary": "The Cat Sìth is a fairy cat from the folklore of the Scottish Highlands. It is black with a white spot on its chest, as big as a dog, and walks on its hind legs when it thinks nobody is watching.",
+   "origin_and_history": "Most of the stories come from Scotland, a few from Ireland. Real animals may have been the model: the Scottish wildcat or the Kellas cat, a cross between wildcat and domestic cat found only in Scotland. Some people thought the Cat Sìth was not a fairy but a witch in disguise: a witch who turns into a cat nine times, it is said, stays one for ever.",
+   "stories_and_traits": "People believed the cat could steal the soul of someone who had died before the burial. So they kept watch over the dead and distracted the cat with music, games and catnip. No fire was lit in the room, because warmth attracts it. At Samhain people put out a saucer of milk for it: that brought good luck, and the cows of those who forgot were said to give no more milk."
+  },
+  "short": "Black fairy cat of the Scottish Highlands, as big as a dog, with a white spot on its chest."
+ },
+ {
+  "id": "c-s-th",
+  "name": "Cù Sìth",
+  "category": "fairy hound",
+  "culture": "Scottish Highlands",
+  "country_region": "celtic_british",
+  "game_region": "moor",
+  "game_area": "moorland",
+  "class": "wild",
+  "description": "Large green hound whose bark is heard three times as an omen.",
+  "stands_for": "Omens and fairy power.",
+  "interpretations": [
+   "Parallels the spectral dogs of other British traditions."
+  ],
+  "wiki": {
+   "summary": "The Cù Sìth is a fairy hound from the folklore of the Scottish Highlands. It has a shaggy dark green coat and is said to be as big as a small cow.",
+   "origin_and_history": "The name is Scottish Gaelic and means 'fairy dog'. Most of the details were written down by the collector John Gregorson Campbell in 1900. In Ireland it is known as the cú sídhe, and it resembles the Cŵn Annwn, the spectral hounds of Wales.",
+   "stories_and_traits": "The Cù Sìth is said to live in clefts in the rocks and roam the moors of the Highlands. Its paw prints are as wide as a hand with spread fingers, and its long tail lies coiled or plaited on its back. It usually hunts silently, but sometimes it gives exactly three barks, so loud that they can be heard for miles, even out at sea. Anyone who hears them must reach safety before the third bark or be overcome by terror."
+  },
+  "short": "Shaggy green fairy hound of the Highlands, as big as a small cow. It barks exactly three times, heard for miles."
+ },
+ {
+  "id": "pwca",
+  "name": "Pwca",
+  "category": "trickster",
+  "culture": "Wales",
+  "country_region": "celtic_british",
+  "game_region": "moor",
+  "game_area": "moorland",
+  "class": "wild",
+  "description": "Shape-shifting trickster who leads travelers astray.",
+  "stands_for": "Mischief in the countryside.",
+  "interpretations": [
+   "Close relative of the Irish púca and the Shakespearean Puck."
+  ],
+  "wiki": {
+   "summary": "The pwca is a goblin from Welsh folklore, a relative of the Irish púca and the English Puck. He can change his shape and likes to lead travellers astray at night.",
+   "origin_and_history": "The great dictionary of the Welsh language explains 'pwca' as a goblin or spirit. The collector Wirt Sikes described him in 1880 in his book on Welsh fairies and treated him as the same being as the will-o'-the-wisp. A Welsh tradition even claims that Shakespeare got his Puck in 'A Midsummer Night's Dream' from here: the valley of Cwm Pwca in Breconshire is said to have been the model. This has not been proved.",
+   "stories_and_traits": "In the usual story a farmer at night follows a light that a small dusky figure carries above its head. After many miles he suddenly stands at the edge of a precipice; the goblin leaps across, laughs, blows out the lantern and vanishes. At Trwyn farm a servant girl put out a bowl of milk and a slice of white bread for 'Master Pwca'. When she once ate the gift herself and left only water and crusts, she soon felt his anger."
+  },
+  "short": "Welsh goblin and shape-shifter. With his lantern he leads night travellers astray for miles."
+ },
+ {
+  "id": "black-annis",
+  "name": "Black Annis",
+  "category": "hag",
+  "culture": "Leicestershire (England)",
+  "country_region": "celtic_british",
+  "game_region": "caves",
+  "game_area": "deep_caves",
+  "class": "folk",
+  "description": "Blue-faced hag said to live in a cave and eat children.",
+  "stands_for": "A bogeywoman of the countryside.",
+  "interpretations": [
+   "Local lore; older roots are uncertain."
+  ],
+  "wiki": {
+   "summary": "Black Annis is a bogeywoman from the English county of Leicestershire. She is described as an old witch with a blue face and iron claws.",
+   "origin_and_history": "The legend belongs to the Dane Hills near the city of Leicester. The oldest written trace is a deed from the 18th century that names a piece of land 'Black Anny's Bower Close'. The historian Ronald Hutton thinks a real woman stands behind the figure: the pious hermit Agnes Scott, who prayed in a cave in the Dane Hills in the late Middle Ages. Others saw her as a very old goddess; there is no proof of that.",
+   "stories_and_traits": "It is said that she dug her cave out of the sandstone with her own claws and that an oak tree stands at the entrance. At night she was said to roam about and carry off children and lambs. Parents warned their children about her so that they behaved and came home before dark."
+  },
+  "short": "A bogeywoman from Leicestershire with a blue face and iron claws. She is said to live in a cave in the Dane Hills."
+ },
+ {
+  "id": "krampus",
+  "name": "Krampus",
+  "category": "winter figure",
+  "culture": "Alpine (Austria, Bavaria, South Tyrol)",
+  "country_region": "germanic_alpine_more",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "shadow",
+  "description": "Horned, furry companion of St. Nicholas who punishes naughty children.",
+  "stands_for": "Discipline and winter fear.",
+  "interpretations": [
+   "Krampuslauf parades continue each December; pre-Christian roots are often claimed but are unproven."
+  ],
+  "wiki": {
+   "summary": "Krampus is a horned, shaggy figure from the folk customs of the Alps in Austria, Bavaria and neighbouring lands. He accompanies Saint Nicholas.",
+   "origin_and_history": "Nobody knows for sure where he comes from. Some suspect ancient pre-Christian roots, but historians find that unlikely, because he is only described from the 16th century. By the 17th century he was Saint Nicholas's helper.",
+   "stories_and_traits": "He has horns, a long tongue, one human foot and one goat hoof. He carries chains, bells and a bundle of birch twigs. On the night before St Nicholas Day, 5 December, he roams the streets. Nicholas gives gifts to good children, while Krampus threatens cheeky ones with coal or a light tap with the twigs."
+  },
+  "short": "Horned, shaggy companion of St Nicholas from the Alps."
+ },
+ {
+  "id": "frau-holle",
+  "name": "Frau Holle",
+  "category": "winter figure",
+  "culture": "German",
+  "country_region": "germanic_alpine_more",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "folk",
+  "description": "Old woman who shakes her bed to make snow and rewards or punishes spinners.",
+  "stands_for": "Household virtue and snow.",
+  "interpretations": [
+   "Grimm's tale made her famous; some link her to older goddess figures, which is debated."
+  ],
+  "wiki": {
+   "summary": "Frau Holle is the old woman in the Brothers Grimm fairy tale who shakes out her featherbed so that it snows on earth.",
+   "origin_and_history": "The tale appeared in 1812 in the Grimms' collection (KHM 24). In Hesse people still say 'Frau Holle is making her bed' when it snows. Jacob Grimm thought Holda was an ancient Germanic goddess, but other scholars dispute this.",
+   "stories_and_traits": "In the tale the hard-working stepdaughter falls down a well and serves Frau Holle. In reward she returns with gold, while her lazy stepsister returns with pitch. Frau Holle is linked with spinning and weaving and is said to punish lazy spinners."
+  },
+  "short": "Old woman in the fairy tale who shakes her bed to make it snow."
+ },
+ {
+  "id": "wild-hunt",
+  "name": "Wild Hunt",
+  "category": "ghost procession",
+  "culture": "Germanic and wider Europe",
+  "country_region": "germanic_alpine_more",
+  "game_region": "ice",
+  "game_area": "glacier",
+  "class": "spirit",
+  "description": "Spectral hunting party that rides across the sky in winter storms.",
+  "stands_for": "Storms and the dead.",
+  "interpretations": [
+   "Grimm linked it to Odin, a view later scholars have questioned."
+  ]
+ },
+ {
+  "id": "dragon-european",
+  "name": "Dragon (European)",
+  "category": "dragon",
+  "culture": "European",
+  "country_region": "pan_european",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "beast",
+  "description": "Winged, fire-breathing reptile that guards a hoard or terrorizes a town.",
+  "stands_for": "Evil, greed and chaos.",
+  "interpretations": [
+   "Saint George and Beowulf type stories show hero-versus-dragon as a moral frame; fossil discoveries may have fed the legends, a popular but unproven idea."
+  ],
+  "wiki": {
+   "summary": "The European dragon is a large, scaly, usually fire-breathing creature with wings. It often guards a treasure in a cave.",
+   "origin_and_history": "It grew in the Middle Ages from ancient Greek and Roman serpents, dragons of the Bible and local tales. Dragons were especially popular in the 11th to 13th centuries. The Greek word 'drakon' first meant a large snake.",
+   "stories_and_traits": "In the poem Beowulf the dragon is called 'draca' or 'wyrm'; it has poisonous breath, spits fire and guards treasure. In the legend of Saint George a dragon threatens a town until the hero overcomes it. Often the dragon is greedy and a hero beats it; a good dragon may sometimes give wise advice."
+  },
+  "short": "Winged, fire-breathing dragon guarding a treasure in a cave."
+ },
+ {
+  "id": "mermaid",
+  "name": "Mermaid / Merfolk",
+  "category": "sea being",
+  "culture": "Worldwide, especially European",
+  "country_region": "pan_european",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "beast",
+  "description": "Humanlike beings with fish tails who live in the sea.",
+  "stands_for": "Desire and the sea's mystery.",
+  "interpretations": [
+   "Sailors' reports of manatees or dugongs are one popular explanation."
+  ]
+ },
+ {
+  "id": "gnome",
+  "name": "Gnome",
+  "category": "earth spirit",
+  "culture": "European (Renaissance coinage)",
+  "country_region": "pan_european",
+  "game_region": "caves",
+  "game_area": "mines",
+  "class": "wild",
+  "description": "Small earth spirit that lives underground.",
+  "stands_for": "Hidden treasure and the earth's secrets.",
+  "interpretations": [
+   "The word is credited to Paracelsus in the 16th century; garden gnomes came from 19th-century German gardens."
+  ],
+  "wiki": {
+   "summary": "A gnome is a small earth spirit that lives underground. The word is only about 450 years old.",
+   "origin_and_history": "The Swiss physician and scholar Paracelsus introduced the word; his book on nature spirits was published in 1566, after his death. Where he took the word from is not certain, and he may have made it up himself. His model was the German miners' legend of the Bergmännlein, the 'little mountain man'.",
+   "stories_and_traits": "Paracelsus described gnomes as about two spans tall, which is a little under half a metre. They are said to move through solid earth as easily as humans move through air, and yet they eat, drink and talk. Miners said the Bergmännlein threw pebbles for fun but could also show rich veins of silver."
+  },
+  "short": "A small earth spirit. Paracelsus wrote that it moves through rock as we move through air. Garden gnomes came much later."
+ },
+ {
+  "id": "giant",
+  "name": "Giant",
+  "category": "giants",
+  "culture": "European",
+  "country_region": "pan_european",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "folk",
+  "description": "Huge beings who shape landscapes and fight heroes.",
+  "stands_for": "Primeval power.",
+  "interpretations": [
+   "Many landforms and megaliths are said to be their handiwork."
+  ],
+  "wiki": {
+   "summary": "Giants are enormous human-like beings found in stories from many lands.",
+   "origin_and_history": "The English word 'giant' comes from Greek 'gigas' and the Gigantes, children of Gaia and Uranus. In Greek myth they fought the gods and were beaten with the help of Heracles. Some, like Enceladus, were said to lie under the earth, and their stirring caused earthquakes and volcanic eruptions.",
+   "stories_and_traits": "In Norse myth the giants are the jötnar; many oppose the gods, and some are only human-sized. Many legends credit giants with shaping the land, such as the Giant's Causeway in Northern Ireland, attributed to Fionn mac Cumhaill. In the Netherlands giants are said to have dug channels."
+  },
+  "short": "Huge beings often credited with shaping the landscape."
+ },
+ {
+  "id": "wyvern",
+  "name": "Wyvern",
+  "category": "heraldic dragon",
+  "culture": "European heraldry",
+  "country_region": "pan_european",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "beast",
+  "description": "Two-legged winged dragon in heraldry.",
+  "stands_for": "Strength.",
+  "interpretations": [
+   "A heraldic form that was later popularized in fantasy."
+  ],
+  "wiki": {
+   "summary": "The wyvern is a dragon with two legs, two wings and usually a pointed tail. It comes from English heraldry.",
+   "origin_and_history": "The word comes from Middle English 'wyver' and goes back to Latin 'vipera', viper. In English, Welsh, Scottish, French and Irish heraldry since the 16th century, wyverns (two legs) are told apart from dragons (four legs).",
+   "stories_and_traits": "A wyvern rarely breathes fire in heraldry and legend. It often appears as a supporter or crest, for example in the arms of Leicester. The royal arms of Portugal also use two wyverns as supporters."
+  },
+  "short": "Two-legged winged dragon of heraldry."
+ },
+ {
+  "id": "hippogriff",
+  "name": "Hippogriff",
+  "category": "hybrid",
+  "culture": "Italian Renaissance (Ariosto)",
+  "country_region": "pan_european",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "beast",
+  "description": "Half-horse, half-griffin steed from Orlando Furioso (1516).",
+  "stands_for": "Impossible love and quests.",
+  "interpretations": [
+   "A literary invention built on the proverb that griffins and horses are enemies."
+  ],
+  "wiki": {
+   "summary": "The hippogriff has the front of an eagle and the back of a horse. The poet Ludovico Ariosto invented it.",
+   "origin_and_history": "Ariosto described it in 1516 in the epic 'Orlando Furioso'. There it is the child of a mare and a griffin, who are natural enemies, which was thought impossible.",
+   "stories_and_traits": "The sorcerer Atlantes owned it first, then the hero Ruggiero rode it to rescue Angelica. The hero Astolfo borrowed it and flew to the Moon to find Orlando's lost wits. Because its parents were enemies, it sometimes stands for love."
+  },
+  "short": "Half eagle, half horse, invented by Ariosto in 1516."
+ },
+ {
+  "id": "zmey-gorynych",
+  "name": "Zmey Gorynych",
+  "category": "dragon",
+  "culture": "Russia and Siberia",
+  "country_region": "russia",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "beast",
+  "description": "Three-headed fire-breathing dragon defeated by heroes such as Dobrynya Nikitich.",
+  "stands_for": "Chaos and invasion.",
+  "interpretations": [
+   "In byliny it often reads as a stand-in for steppe raiders menacing the Rus lands.",
+   "The mountain name may link it to mythic mountain or storm serpents."
+  ],
+  "wiki": {
+   "summary": "Zmey Gorynych is a dragon of Russian folk tales and hero songs. 'Zmey' means 'serpent'.",
+   "origin_and_history": "The word 'zmey' is related to the old word for 'dragon' in many Indo-European languages. The dragon often has several heads, usually three to twelve, and the twelve-headed version is the hardest to beat. In the oldest hero songs its looks are barely described; later green or red scales and iron claws are added.",
+   "stories_and_traits": "In the song 'Dobrynya and the Zmey' the hero (bogatyr) Dobrynya Nikitich defeats the dragon. In a Karelian version a she-dragon carries off a princess from Kiev. The zmey is often tied to fire and water and linked with weather phenomena."
+  },
+  "short": "Multi-headed dragon of Russian hero songs, beaten by Dobrynya Nikitich."
+ },
+ {
+  "id": "firebird",
+  "name": "Zhar-ptitsa",
+  "category": "magic bird",
+  "culture": "Russia and Siberia",
+  "country_region": "russia",
+  "game_region": "sky",
+  "game_area": "clouds",
+  "class": "beast",
+  "description": "Glowing bird whose feather lights a room; heroes are sent to capture it.",
+  "stands_for": "The beautiful, hard-to-reach object of a quest.",
+  "interpretations": [
+   "Often a pretext that sends the youngest son on a journey, so the bird stands for desire and growth.",
+   "Stravinsky's ballet made it an international symbol."
+  ]
+ },
+ {
+  "id": "alkonost",
+  "name": "Alkonost",
+  "category": "bird-woman",
+  "culture": "Russia and Siberia",
+  "country_region": "russia",
+  "game_region": "sky",
+  "game_area": "clouds",
+  "class": "beast",
+  "description": "Bird-woman who sings of joy and whose song could make a person forget the world.",
+  "stands_for": "Joy and paradise.",
+  "interpretations": [
+   "Paired with Sirin as light and dark; name from the Greek halcyon (kingfisher)."
+  ]
+ },
+ {
+  "id": "gamayun",
+  "name": "Gamayun",
+  "category": "prophetic bird",
+  "culture": "Russia and Siberia",
+  "country_region": "russia",
+  "game_region": "sky",
+  "game_area": "clouds",
+  "class": "beast",
+  "description": "Bird-woman who knows the future and the origin of all things.",
+  "stands_for": "Prophecy and knowledge.",
+  "interpretations": [
+   "Vasnetsov's painting links Gamayun to the tragedy of the Russian people, showing how folklore shaped national art."
+  ]
+ },
+ {
+  "id": "bolotnik",
+  "name": "Bolotnik",
+  "category": "swamp spirit",
+  "culture": "Russia and Siberia",
+  "country_region": "russia",
+  "game_region": "moor",
+  "game_area": "marsh",
+  "class": "wild",
+  "description": "Swamp spirit who leads travelers into bogs.",
+  "stands_for": "The danger of marshes.",
+  "interpretations": [
+   "Warns against straying off safe paths in wetlands."
+  ],
+  "wiki": {
+   "summary": "The bolotnik is a male swamp spirit from Slavic folklore. He lures people off the safe path into the bog.",
+   "origin_and_history": "The name comes from the Slavic word 'boloto', swamp. The spirit is known in Russia, Belarus, Ukraine and Poland, where he is called 'błotnik'. Swamps were seen there as eerie places where evil spirits live. The bolotnik was often confused with the water spirit vodyanoy or the forest spirit leshy.",
+   "stories_and_traits": "He is usually an old man with large frog-like eyes, a green beard and long hair, covered in mud, algae and fish scales. He imitates the quack of a duck or the moo of a cow and makes pale lights flicker over the marsh to attract travellers. In Ukrainian and Belarusian tales he invites them into splendid halls with music and feasting – in the morning they find themselves sitting in the swamp. Lightning cannot harm him, but when the swamp freezes or is drained, he is finished."
+  },
+  "short": "Slavic swamp spirit with frog eyes and a green beard. He lures travellers off the path with animal calls and lights."
+ },
+ {
+  "id": "shishiga",
+  "name": "Shishiga",
+  "category": "forest spirit",
+  "culture": "Russia and Siberia",
+  "country_region": "russia",
+  "game_region": "moor",
+  "game_area": "marsh",
+  "class": "wild",
+  "description": "Northern Russian forest or swamp spirit, sometimes a pale wanderer who lures people, sometimes a witch figure.",
+  "stands_for": "The edge of settled land.",
+  "interpretations": [
+   "Regional term whose meaning varies; in some regions linked to evil spirits that appear at dusk."
+  ],
+  "wiki": {
+   "summary": "The Shishiga is a spirit from Russian folk belief. Most often she is a female figure who lives in the swamp or the forest and pesters people.",
+   "origin_and_history": "The word comes from Russian dialects, for example from the areas around Vladimir and Ivanovo. There it was a name for various »unclean« spirits said to live behind the stove, in the bathhouse, in the barn, in the forest or in the swamp. The Shishiga is also known on the upper Kama River, among the Komi, where she is a water being.",
+   "stories_and_traits": "She is said to be pale with tousled hair. She teases people and is said to bring bad luck to drunkards in particular. A story from the Kama tells of a fisherman who found a Shishiga braiding her hair on the shore. She fled and left her comb behind; that night she came to his door and begged until he gave it back."
+  },
+  "short": "A tousled spirit from Russian folk tales that lives in swamps, forests or bathhouses and pesters people."
+ },
+ {
+  "id": "morozko",
+  "name": "Morozko",
+  "category": "winter spirit",
+  "culture": "Russia and Siberia",
+  "country_region": "russia",
+  "game_region": "ice",
+  "game_area": "snow",
+  "class": "wild",
+  "description": "Frost spirit who tests travelers; rewards the polite stepdaughter and freezes the rude one.",
+  "stands_for": "Winter's harshness and the reward of humility.",
+  "interpretations": [
+   "A moral test: kindness under hardship is rewarded.",
+   "Ancestor of the Soviet Ded Moroz (Father Frost), a gift-giving figure that replaced the Christmas saint."
+  ]
+ },
+ {
+  "id": "tugarin-zmeyevich",
+  "name": "Tugarin Zmeyevich",
+  "category": "monster foe",
+  "culture": "Russia and Siberia",
+  "country_region": "russia",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "beast",
+  "description": "Dragon-like warrior in the byliny, defeated by Alyosha Popovich.",
+  "stands_for": "Foreign invasion and arrogance.",
+  "interpretations": [
+   "Commonly linked to steppe peoples such as the Cumans, with a dragon form making a historical enemy mythic."
+  ],
+  "wiki": {
+   "summary": "Tugarin Zmeyevich is a dragon-like foe from the Russian byliny, the old heroic songs. He fights the hero Alyosha Popovich.",
+   "origin_and_history": "Tugarin comes from the byliny and from Russian fairy tales. His name may go back to Tugar-Khan, a leader of the Turkic Polovtsians; other scholars derive it from a word for 'grief'. There are many name forms.",
+   "stories_and_traits": "Tugarin mostly looks like a man, rides a horse, has a huge head and is a glutton. In the fight by the river Safat he flies on paper-like wings and throws fire and smoke. Then rain falls, the wings become useless, and Alyosha wins the fight."
+  },
+  "short": "Dragon-like warrior of Russian heroic songs, beaten by the hero Alyosha Popovich."
+ },
+ {
+  "id": "chuchuna",
+  "name": "Chuchuna",
+  "category": "wild man (Siberia)",
+  "culture": "Russia and Siberia",
+  "country_region": "russia",
+  "game_region": "ice",
+  "game_area": "snow",
+  "class": "beast",
+  "description": "Tall hairy wild man of Yakutia (Sakha), said to live in remote Arctic forests.",
+  "stands_for": "The unknown wilderness and its frontier people.",
+  "interpretations": [
+   "Seen as a cryptid; folklorists connect it to older tales of neighboring forest peoples and to survival in the Siberian wilds."
+  ]
+ },
+ {
+  "id": "abaasy",
+  "name": "Abaasy",
+  "category": "spirit (Sakha)",
+  "culture": "Russia and Siberia",
+  "country_region": "russia",
+  "game_region": "ice",
+  "game_area": "snow",
+  "class": "shadow",
+  "description": "Evil spirits of Sakha belief, associated with illness and misfortune, opposed by the sky deities (aiyy).",
+  "stands_for": "Misfortune and illness from the lower world.",
+  "interpretations": [
+   "Shamans mediate between humans and these spirits; shows the dualist sky-versus-underworld cosmology of Siberian traditions."
+  ]
+ },
+ {
+  "id": "simurgh",
+  "name": "Simurgh",
+  "category": "benevolent bird",
+  "culture": "سیمرغ (Persia)",
+  "country_region": "persia_and_arab_world",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "beast",
+  "description": "Giant, wise bird that raised the hero Zal and healed Rostam in the Shahnameh.",
+  "stands_for": "Wisdom, healing and divine unity.",
+  "interpretations": [
+   "In Attar's Conference of the Birds, thirty birds find the Simurgh is themselves, a Persian pun (si morgh means thirty birds)."
+  ],
+  "wiki": {
+   "summary": "The Simurgh is a kind, mythical bird of Iranian legend and poetry. It is said to be very wise and a healer.",
+   "origin_and_history": "The name comes from Middle Persian 'sēnmurw', which goes back to the bird 'Saēna', probably a raptor such as an eagle or falcon. It is tied to the Tree of Life, whose seeds spread healing plants across the world. The Sasanians used it as an emblem.",
+   "stories_and_traits": "The Simurgh is huge and is often shown with a peacock's body, a dog's head and lion's claws. In the Shahnameh she raises the abandoned child Zal and gives him three feathers; when Zal burns one, she comes to help. Later she heals Rostam and advises him to make an arrow from tamarisk wood."
+  },
+  "short": "Giant, wise bird that raised the hero Zal and healed Rostam in the Shahnameh."
+ },
+ {
+  "id": "diw",
+  "name": "Div",
+  "category": "demon",
+  "culture": "دیو (Persia)",
+  "country_region": "persia_and_arab_world",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "shadow",
+  "description": "Demons and giants of Persian lore; the White Div is defeated by Rostam in the Shahnameh.",
+  "stands_for": "Chaos and evil in the Zoroastrian worldview.",
+  "interpretations": [
+   "Related to the old Indo-Iranian word for gods (deva); in Iran the term turned negative, while in India deva stayed divine."
+  ],
+  "wiki": {
+   "summary": "Divs are huge demons of Persian tradition. In the Shahnameh they are the foes of the hero Rostam.",
+   "origin_and_history": "The word goes back to an old Indo-Iranian word for 'god' and is related to Indian 'deva'. In Zarathustra's religion the divs became gods to be rejected and later beings that bring disorder. In India, by contrast, 'deva' stayed divine.",
+   "stories_and_traits": "Divs are described as giants with horns and tusks who can work magic and like to do the opposite of what they are told. In the Shahnameh the White Div is their king, as big as a mountain; Rostam faces him in the last of his seven trials. Some tales say a div's soul is hidden in an object."
+  },
+  "short": "Huge demons of Persian lore; Rostam defeats the White Div in the Shahnameh."
+ },
+ {
+  "id": "karkadann",
+  "name": "Karkadann",
+  "category": "horned beast",
+  "culture": "Persian and Arabic",
+  "country_region": "persia_and_arab_world",
+  "game_region": "desert",
+  "game_area": "desert",
+  "class": "beast",
+  "description": "Fierce one-horned beast in Islamic bestiaries, often identified with the rhinoceros.",
+  "stands_for": "Raw strength.",
+  "interpretations": [
+   "Descriptions blend actual rhinoceros accounts with wonder-tale elaboration."
+  ]
+ },
+ {
+  "id": "nasnas",
+  "name": "Nasnas",
+  "category": "half-being",
+  "culture": "Arabic",
+  "country_region": "persia_and_arab_world",
+  "game_region": "desert",
+  "game_area": "desert",
+  "class": "folk",
+  "description": "Creature described as half a human, with one eye, one arm and one leg, hopping rapidly.",
+  "stands_for": "Marvels at the edge of the known world.",
+  "interpretations": [
+   "Appears in medieval 'wonders of creation' literature, reflecting curiosity about distant peoples and animals."
+  ]
+ },
+ {
+  "id": "humay",
+  "name": "Humay",
+  "category": "fortune bird",
+  "culture": "هما (Persia)",
+  "country_region": "persia_and_arab_world",
+  "game_region": "sky",
+  "game_area": "clouds",
+  "class": "beast",
+  "description": "Legendary bird that never lands; whoever its shadow falls on is destined to rule.",
+  "stands_for": "Royal fortune.",
+  "interpretations": [
+   "Its image appears in Persian and Mughal court art, and the name Humayun means 'fortunate'."
+  ]
+ },
+ {
+  "id": "ziz",
+  "name": "Ziz",
+  "category": "giant bird",
+  "culture": "Jewish",
+  "country_region": "jewish_and_ancient_near_east",
+  "game_region": "sky",
+  "game_area": "clouds",
+  "class": "beast",
+  "description": "Giant bird whose wings are said to block the sun, tied to a verse in Psalm 50.",
+  "stands_for": "Cosmic order and divine protection of the sky.",
+  "interpretations": [
+   "Paired in midrash with Leviathan and Behemoth as rulers of sky, sea and land."
+  ]
+ },
+ {
+  "id": "leviathan",
+  "name": "Leviathan",
+  "category": "sea monster",
+  "culture": "Hebrew Bible",
+  "country_region": "jewish_and_ancient_near_east",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "beast",
+  "description": "Sea serpent in Job, Psalms and Isaiah, defeated or tamed by God.",
+  "stands_for": "Primordial chaos.",
+  "interpretations": [
+   "Echoes the Ugaritic sea beast Lotan.",
+   "Later tradition describes it as food for the righteous at the end of days."
+  ]
+ },
+ {
+  "id": "behemoth",
+  "name": "Behemoth",
+  "category": "land beast",
+  "culture": "Hebrew Bible",
+  "country_region": "jewish_and_ancient_near_east",
+  "game_region": "moor",
+  "game_area": "marsh",
+  "class": "beast",
+  "description": "Massive land creature described in the Book of Job.",
+  "stands_for": "Nature's strength beyond human control.",
+  "interpretations": [
+   "Often compared to a hippopotamus or an ox, though the text is poetic and symbolic."
+  ],
+  "wiki": {
+   "summary": "Behemoth is a mighty land animal from the Bible. It is described in only one place, in the Book of Job.",
+   "origin_and_history": "In the Book of Job (chapter 40, verses 15–24) God speaks about Behemoth. The Hebrew word is probably an intensified form of »behemah«, beast, and means something like »great beast«. Many scholars think of a hippopotamus, others of an elephant, a water buffalo or a purely mythical creature.",
+   "stories_and_traits": "The text says Behemoth eats grass like an ox, its bones are like tubes of bronze, and it lies among the reeds in the marsh. Even when the River Jordan swells, it stays calm. It is called »the first of God's works«, and only its Maker can overcome it. It is often named together with the sea monster Leviathan."
+  },
+  "short": "A giant land animal from the Book of Job in the Bible. It eats grass like an ox and is stronger than any human."
+ },
+ {
+  "id": "pazuzu",
+  "name": "Pazuzu",
+  "category": "protective demon",
+  "culture": "Mesopotamia (Assyria, Babylonia)",
+  "country_region": "jewish_and_ancient_near_east",
+  "game_region": "desert",
+  "game_area": "desert",
+  "class": "shadow",
+  "description": "Winged wind demon with a grotesque face, invoked to drive away Lamashtu.",
+  "stands_for": "Fighting evil with evil.",
+  "interpretations": [
+   "Apotropaic figure used in amulets; popular culture knows him from the film The Exorcist."
+  ]
+ },
+ {
+  "id": "lamassu",
+  "name": "Lamassu",
+  "category": "guardian",
+  "culture": "Assyria",
+  "country_region": "jewish_and_ancient_near_east",
+  "game_region": "desert",
+  "game_area": "temples",
+  "class": "beast",
+  "description": "Winged bull or lion with a human head, set at palace gates.",
+  "stands_for": "Royal protection and order.",
+  "interpretations": [
+   "Guardian figures meant to ward off chaos; several sites have suffered deliberate destruction in recent decades."
+  ]
+ },
+ {
+  "id": "anzu",
+  "name": "Anzu",
+  "category": "storm bird",
+  "culture": "Mesopotamia",
+  "country_region": "jewish_and_ancient_near_east",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "beast",
+  "description": "Lion-headed eagle that steals the Tablet of Destinies and is defeated by the hero-god Ninurta.",
+  "stands_for": "Storm chaos against divine order.",
+  "interpretations": [
+   "The tablet represents the authority to decree fates, so the tale asserts rightful rule."
+  ],
+  "wiki": {
+   "summary": "Anzu is a giant storm bird of Mesopotamian myth, sometimes with a lion's head. He steals the gods' Tablet of Destinies.",
+   "origin_and_history": "Anzu (also Imdugud) was known as early as Sumerian times and was the emblem of the city of Lagash. One scholar thinks he began as an eagle-shaped thundercloud, with the lion's head showing the roar of thunder. The tale exists in an older Babylonian and a younger, better-known version.",
+   "stories_and_traits": "Anzu steals the Tablet of Destinies from the god Enlil and hides it on a mountaintop. The other gods fear him until the god Ninurta defeats him with arrows. In the older version the hero is Ningirsu, and one text names Marduk."
+  },
+  "short": "Lion-headed eagle that steals the Tablet of Destinies; the god Ninurta defeats him."
+ },
+ {
+  "id": "mu-u-u",
+  "name": "Mušḫuššu",
+  "category": "dragon",
+  "culture": "Babylon",
+  "country_region": "jewish_and_ancient_near_east",
+  "game_region": "desert",
+  "game_area": "temples",
+  "class": "beast",
+  "description": "Scaled, horned serpent-dragon with lion forelegs and eagle talons, associated with Marduk and shown on the Ishtar Gate.",
+  "stands_for": "Divine authority.",
+  "interpretations": [
+   "A symbol of the god's power and the city's protection."
+  ]
+ },
+ {
+  "id": "tiamat",
+  "name": "Tiamat",
+  "category": "primordial monster",
+  "culture": "Mesopotamia (Enuma Elish)",
+  "country_region": "jewish_and_ancient_near_east",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "beast",
+  "description": "Sea goddess and monster slain by Marduk, whose body forms the heavens and earth.",
+  "stands_for": "Chaos turned into cosmos.",
+  "interpretations": [
+   "Often read as political myth justifying Marduk's and Babylon's rise."
+  ]
+ },
+ {
+  "id": "ahmaran",
+  "name": "Shahmaran",
+  "category": "snake queen",
+  "culture": "Anatolia (Turkish and Kurdish)",
+  "country_region": "jewish_and_ancient_near_east",
+  "game_region": "caves",
+  "game_area": "deep_caves",
+  "class": "folk",
+  "description": "Half-woman, half-snake queen of snakes who shares wisdom with a human and is betrayed.",
+  "stands_for": "Wisdom, secrecy and betrayal.",
+  "interpretations": [
+   "Popular in Turkish and Kurdish art and in home decoration; the tale warns about keeping trust."
+  ],
+  "wiki": {
+   "summary": "Shahmaran is the wise queen of the snakes, half woman and half snake. Her story is told above all among Kurds, Turks and Persians.",
+   "origin_and_history": "The name comes from Persian: 'shah' means king and 'mar' means snake, so together roughly 'king of the snakes'. There are many versions of the story, and the young man in it is called Camasb in some and Jamasp in others. A similar tale is also found in the Thousand and One Nights. The city of Tarsus in Turkey is said to be Shahmaran's home, and people in Mardin tell of her too.",
+   "stories_and_traits": "In the best-known version a young man falls into a cave while gathering honey and finds Shahmaran's garden full of snakes. She welcomes him kindly and teaches him about healing herbs. Later he returns to the surface. When the king falls gravely ill and only Shahmaran can cure him, the young man gives away her hiding place. She loses her life, but her knowledge passes to him and he becomes a healer."
+  },
+  "short": "The queen of snakes: half woman, half snake. She shares her knowledge of healing herbs with a human and is betrayed."
+ },
+ {
+  "id": "tepeg-z",
+  "name": "Tepegöz",
+  "category": "one-eyed giant",
+  "culture": "Turkic (Book of Dede Korkut)",
+  "country_region": "jewish_and_ancient_near_east",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "folk",
+  "description": "One-eyed man-eating giant defeated by the hero Basat.",
+  "stands_for": "Brute strength beaten by courage.",
+  "interpretations": [
+   "Parallels the Greek Cyclops; the blinding scene is a widespread folktale motif."
+  ],
+  "wiki": {
+   "summary": "Tepegöz is a one-eyed giant from the 'Book of Dede Korkut', an epic of the Oghuz Turks.",
+   "origin_and_history": "In the story he is born as a shapeless lump of flesh, brought into the world by a nymph. A crack in the flesh reveals a boy with just one eye on his forehead. Aruz raises him, and Bayandur Khan later regrets letting him stay.",
+   "stories_and_traits": "Tepegöz grows wild and dangerous, and his hard skin turns away swords and arrows. Many heroes fail against him. Basat, Aruz's son, who was raised by a wolf and is Tepegöz's half-brother, strikes his one eye and defeats him."
+  },
+  "short": "One-eyed giant from a Turkic heroic epic, defeated by the hero Basat."
+ },
+ {
+  "id": "pari",
+  "name": "Pari",
+  "category": "mountain fairy",
+  "culture": "Hunza, Chitral and Gilgit-Baltistan",
+  "country_region": "jewish_and_ancient_near_east",
+  "game_region": "sky",
+  "game_area": "heavens",
+  "class": "wild",
+  "description": "Beautiful mountain fairies of northern Pakistan who live in high places and may help or harm.",
+  "stands_for": "The high mountains as sacred and dangerous.",
+  "interpretations": [
+   "Related to the Persian peri, shaped by local mountain life."
+  ]
+ },
+ {
+  "id": "suchi",
+  "name": "Suchi",
+  "category": "mountain spirit",
+  "culture": "Kalasha (Chitral, Pakistan)",
+  "country_region": "jewish_and_ancient_near_east",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "wild",
+  "description": "Fairy-like spirits of high pastures and peaks, tied to purity rules in Kalasha religion.",
+  "stands_for": "Purity and the mountain's authority.",
+  "interpretations": [
+   "Kalasha ritual life keeps the high pastures pure; the beliefs are part of a living religion."
+  ],
+  "wiki": {
+   "summary": "The Suchi are mountain fairies of the Kalasha, a mountain people in Chitral in Pakistan. They belong to a religion that is still practised there today.",
+   "origin_and_history": "The Kalasha live in the valleys of Bumburet, Rumbur and Birir. Their traditional religion contains features of the old Indo-Iranian religion; most Kalash have since converted to Islam. The Suchi are often compared with the fairies (peri) of other peoples.",
+   "stories_and_traits": "The Suchi live in the high mountains, for example on Tirich Mir, and come down to the mountain meadows in late autumn. They are said to help with hunting. Their wild male counterparts are called Varōti."
+  },
+  "short": "Fairy-like spirits of the high mountains, important in the Kalasha religion."
+ },
+ {
+  "id": "pichal-peri",
+  "name": "Pichal Peri",
+  "category": "female ghost",
+  "culture": "Punjab (Pakistan and India)",
+  "country_region": "jewish_and_ancient_near_east",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "spirit",
+  "description": "Witch-like female spirit with backward-turned feet who lures travelers.",
+  "stands_for": "Dangerous strangers and untimely death.",
+  "interpretations": [
+   "Backward feet are a widespread mark of spirits, from the churel to the Curupira."
+  ],
+  "wiki": {
+   "summary": "The Pichal Peri is a ghostly woman from tales in Pakistan and India. Her Punjabi name means roughly 'the one with the reversed feet'.",
+   "origin_and_history": "The Pichal Peri is a name for the churel in north-western India and Central Asia. Reports come mostly from rural mountain regions, especially Khyber Pakhtunkhwa, sometimes from Punjab. They are usually told by village elders.",
+   "stories_and_traits": "She has long hair covering her face and feet that point backwards. At night in the woods she is said to lure men as a beautiful woman; only her feet give her away. In most stories the men manage to escape."
+  },
+  "short": "Female spirit with backward-turned feet who, in tales, lures travellers."
+ },
+ {
+  "id": "ghul-e-biyabani",
+  "name": "Ghul-e Biyabani",
+  "category": "desert ghoul",
+  "culture": "Persian and Afghan",
+  "country_region": "jewish_and_ancient_near_east",
+  "game_region": "desert",
+  "game_area": "desert",
+  "class": "folk",
+  "description": "Wilderness ghoul that misleads travelers and preys on the lost.",
+  "stands_for": "Desert danger.",
+  "interpretations": [
+   "Reflects the risks of travel across steppe and desert."
+  ]
+ },
+ {
+  "id": "devi",
+  "name": "Devi",
+  "category": "giants",
+  "culture": "Georgian",
+  "country_region": "caucasus",
+  "game_region": "caves",
+  "game_area": "deep_caves",
+  "class": "folk",
+  "description": "Multi-headed giants or ogres who guard treasure and are defeated by heroes.",
+  "stands_for": "Brute force and the hero's cunning.",
+  "interpretations": [
+   "Related to the Persian div."
+  ],
+  "wiki": {
+   "summary": "Devi are malevolent giants with many heads from the myths and folk tales of Georgia in the Caucasus. They hoard treasure and hold captives.",
+   "origin_and_history": "The word devi is related to the daevas, the evil spirits of the old Persian religion. In a myth from the Georgian highlands the divine heroes Iakhsar and Kopala drive the devi under the earth because they were troubling humans. The sources I read do not say clearly whether they also live in caves.",
+   "stories_and_traits": "Devi live in the underworld or in remote mountains, usually as a family of nine brothers. If you cut off one of a devi's heads, it grows back, much like the Hydra of the Greeks. The strongest of them was called Bakbak-Devi. So the heroes often beat the devi not by strength but with tricks and games."
+  },
+  "short": "Many-headed giants from Georgia. They hoard treasure in remote mountains and are beaten by heroes who use cunning."
+ },
+ {
+  "id": "vishap",
+  "name": "Vishap",
+  "category": "dragon",
+  "culture": "Armenian",
+  "country_region": "caucasus",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "beast",
+  "description": "Dragon or serpent linked to water; ancient stone steles called vishapakar mark mountain springs.",
+  "stands_for": "Water control and drought.",
+  "interpretations": [
+   "The steles show an ancient water cult, with carved fish or animals."
+  ],
+  "wiki": {
+   "summary": "The Vishap is a dragon or giant serpent of Armenian tradition. It is tied to water and storms.",
+   "origin_and_history": "The name may come from an old Iranian word meaning 'with poisonous juices', used for snakes. 'Vishapakar' (dragon stone) is the name for tall stone pillars in the Armenian Highlands. About 150 are known, around 90 of them in Armenia.",
+   "stories_and_traits": "The Vishap is said to live on Mount Ararat, steal children, and rise into the sky, where it brings storms, whirlwinds and eclipses. It fights the hero Vahagn, the Dragon Slayer. The dragon stones are about three to five metres tall and often show fish or bulls."
+  },
+  "short": "Armenian dragon tied to water and storms; stones near water carry its name."
+ },
+ {
+  "id": "aralez",
+  "name": "Aralez",
+  "category": "dog spirits",
+  "culture": "Armenian",
+  "country_region": "caucasus",
+  "game_region": "mountains",
+  "game_area": "peaks",
+  "class": "beast",
+  "description": "Dog-like spirits that lick the wounds of fallen heroes to restore life.",
+  "stands_for": "Healing and resurrection.",
+  "interpretations": [
+   "Appears in the legend of Ara the Beautiful and Semiramis."
+  ],
+  "wiki": {
+   "summary": "The aralez (plural 'aralezk') are winged, dog-like spirits of Armenian tradition. They lick the wounds of fallen heroes.",
+   "origin_and_history": "Scholars do not agree on the word's origin; folk tradition links it to the name Ara and the word for 'to lick'. The aralez are said to live on Mount Ararat. An account from the 4th or 5th century shows that the belief lived on after Armenia became Christian.",
+   "stories_and_traits": "Best known is the legend of King Ara the Beautiful: after his death, Queen Shamiram (Semiramis) calls the aralez to lick him back to life. After the commander Mushegh Mamikonian died, his relatives also laid him on a tower, hoping the aralez would revive him."
+  },
+  "short": "Winged dog-like spirits that lick fallen heroes' wounds to heal them."
+ }
+]

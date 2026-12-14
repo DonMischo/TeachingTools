@@ -2,7 +2,7 @@
  "breite": 56,
  "hoehe": 40,
  "raster": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTT,TTTTTTTTTTTTTTTTTTTT~~TTTTTT,TTTTTTTTTTTT",
   "TTTTTTTTTTTTTT.TTT.TT.T.TTTT.TTTTTT~~TTTTTT.TTTT..T.TT.T",
   "TT.T.............T.......T.TTT.T...~~.........TT.....TTT",
   "TT.................................~~.................TT",
@@ -17,8 +17,8 @@
   "TT..HHHHH..HHHHH..HHHHH...www.......~~.,......|......TTT",
   "TT..HHHHH..HHHHH..HHHHH....,........~~..ffffff|.fffff.TT",
   "TTT.HHHHH..HHHHHT.HHHHH....,........~~..ffffff|.fffff.TT",
-  "TTT.HHHHH..HHHHH..HHHHH....,........~~..ffffff|.fffff..T",
-  "T.....,......,......,......,........~~..ffffff|.fffff.TT",
+  "TTT.HHHHH..HHHHH..HHHHH....,........~~..ffffff|.fffff..,",
+  ",.....,......,......,......,........~~..ffffff|.fffff.TT",
   "TT.,,,,,,,,,,,,,,,,,,,,,,,,,........~~..ffffff|.fffff..T",
   "TT.........................,........~~..ffffff|.fffff..T",
   "T...HHHHH..HHHHH...........,........~~..ffffff|.fffff..T",
@@ -36,12 +36,12 @@
   "TT...WWWWW,..WWWWW.,.WWWWW.,SSSSS..~~.....,,...~~~~...TT",
   "TT...WWWWW,..WWWWW.,.WWWWW.,SSSSS..~~.....,,.........TTT",
   "T......,..,....,...,...,...,..,....~~......,T..........T",
-  "TT........,,,,,,,,,,,,,,,,,,.......~~......,..........TT",
-  "TT.......................T.........~~......,..........TT",
-  "TT.................................~~................T.T",
-  "TT........T.TT.T.......T...........~~...........TT.T.TTT",
+  "T.........,,,,,,,,,,,,,,,,,,.......~~......,..........TT",
+  "T........................T.........~~......,..........TT",
+  "T..................................~~................T.T",
+  "T.........T.TT.T.......T...........~~...........TT.T.TTT",
   "T..T.TT..T.TT..TTTTTT.TTTTTTTT...TT~~TTT..TT.T.TTTTT.T.T",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTTT,TTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTT"
  ],
  "gebiete": {
   "homes": [
@@ -149,5 +149,200 @@
   27,
   8
  ],
- "bild": "/bestiarium/karten/village.png"
+ "bild": "/bestiarium/karten/village.png",
+ "stein": [
+  3,
+  36
+ ],
+ "ausgaenge": [
+  {
+   "p": [
+    0,
+    16
+   ],
+   "ziel": "city",
+   "an": [
+    37,
+    56
+   ]
+  },
+  {
+   "p": [
+    13,
+    39
+   ],
+   "ziel": "forest",
+   "an": [
+    45,
+    1
+   ]
+  },
+  {
+   "p": [
+    14,
+    0
+   ],
+   "ziel": "castle",
+   "an": [
+    22,
+    32
+   ]
+  },
+  {
+   "p": [
+    43,
+    0
+   ],
+   "ziel": "graveyard",
+   "an": [
+    28,
+    36
+   ]
+  },
+  {
+   "p": [
+    55,
+    15
+   ],
+   "ziel": "waters",
+   "an": [
+    1,
+    18
+   ]
+  }
+ ],
+ "tueren": [
+  {
+   "p": [
+    6,
+    8
+   ],
+   "ziel": "village-haus0",
+   "name": {
+    "de": "Backstube",
+    "en": "Bakery"
+   }
+  },
+  {
+   "p": [
+    13,
+    8
+   ],
+   "ziel": "village-haus1",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "p": [
+    20,
+    8
+   ],
+   "ziel": "village-haus2",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "p": [
+    6,
+    16
+   ],
+   "ziel": "village-haus3",
+   "name": {
+    "de": "Schmiede",
+    "en": "Smithy"
+   }
+  },
+  {
+   "p": [
+    13,
+    16
+   ],
+   "ziel": "village-haus4",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "p": [
+    20,
+    16
+   ],
+   "ziel": "village-haus5",
+   "name": {
+    "de": "Wirtshaus",
+    "en": "Inn"
+   }
+  },
+  {
+   "p": [
+    6,
+    23
+   ],
+   "ziel": "village-haus6",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "p": [
+    13,
+    23
+   ],
+   "ziel": "village-haus7",
+   "name": {
+    "de": "Wohnhaus",
+    "en": "House"
+   }
+  },
+  {
+   "p": [
+    27,
+    7
+   ],
+   "ziel": "village-bibliothek0",
+   "name": {
+    "de": "Dorfbücherei",
+    "en": "Village library"
+   }
+  },
+  {
+   "p": [
+    30,
+    33
+   ],
+   "ziel": "village-hof0",
+   "name": {
+    "de": "Scheune",
+    "en": "Barn"
+   }
+  },
+  {
+   "p": [
+    42,
+    30
+   ],
+   "ziel": "village-hof1",
+   "name": {
+    "de": "Scheune",
+    "en": "Barn"
+   }
+  },
+  {
+   "p": [
+    51,
+    8
+   ],
+   "ziel": "village-muehle0",
+   "name": {
+    "de": "Mühle",
+    "en": "Mill"
+   }
+  }
+ ]
 }

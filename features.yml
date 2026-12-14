@@ -45,6 +45,8 @@ kern:
       - QR-Code je Sitzung
       - Befristeter Gastzugang ohne Konto, gilt nur für eine Sitzung
       - Gastzugang schließt nach dem eingestellten Fenster von selbst
+      - "Beitritt mit eigenem Zugang: »Mit Zugang anmelden« direkt im Beitrittsformular (QR/Code), ohne Gast-Opt-in nur so; »Nicht du? Abmelden« für geteilte Tablets"
+      - Stand einer Sim je Konto gespeichert und vom Server zurückgeholt (anderes Gerät, geleerter Browser)
       - Sitzungen für Klasse, A/B-Hälfte, Kurs oder WPF-Gruppe (jedes Werkzeug, je Klasse ein eigener Code)
       - "Sitzungsmenü ☰: Dashboard (Tabelle, Kacheln, Matrix, Rangliste) und Auswertung (Kennzahlen, schwerste Aufgaben, CSV/PDF/DOCX) als Schublade, jederzeit"
       - Gemeinsamer Sitzungsstand aller Werkzeuge (/api/sitzungen)
@@ -83,7 +85,7 @@ kern:
   - id: begleiterin
     name: Begleiterin
     kann:
-      - "Chibi-Pixelfigur Lexi (64×64, Bibliothekarin mit Brille und Zöpfen) unten rechts in jedem Werkzeug und unter /play; nicht auf Übersichten und Beamer-/Host-Seiten"
+      - "Chibi-Pixelfigur Lexi (64×64, Bibliothekarin mit Brille, Zöpfen und Schleifen) unten rechts in jedem Werkzeug und unter /play; nicht auf Übersichten und Beamer-/Host-Seiten"
       - Sagt Tipps der Sims in einer Sprechblase (Baustein <Tipp>); ist sie aus, stehen die Tipps wie bisher in der Sim
       - "Klick auf sie: Kurzhilfe zum Werkzeug (wie das (?)), Wiki-Eintrag zum Feature in einer Schublade, »Im Wiki stöbern«"
       - "(?)-Hilfe auf den Übersichtskarten: sie lugt oben rechts über den Rahmen des Hilfefensters (wie die Büroklammer) und spricht beim Öffnen"
@@ -92,7 +94,8 @@ kern:
       - "TaskCrawler: bietet den Hinweis an, sobald die DDA-Stufe ihn freigibt (falsche Antwort oder Richtzeit um), sagt ihn dann in der Sprechblase; nach aufgebrauchten Hinweisen die leichtere Aufgabe"
       - Grüßt einmal je Tab und Werkzeug, wenn es Hilfe oder einen Wiki-Eintrag gibt; Infos verschwinden nach 7 s, Tipps bleiben, solange die Sim sie zeigt
       - "An/aus in der Seitenleiste über ihr Gesicht (farbig = an, grau = aus), je Browser gemerkt"
-      - Animationen Ruhe mit Blinzeln, Reden, Blättern; Sprite-Sheet aus scripts/begleiterin/zeichne.py
+      - "Aussehen im Menü: »Pixel« (Standard) oder »Gezeichnet« (Brustbild aus KI-Bögen, scripts/begleiterin/illustriert.py, mit Blinzeln in Ruhe), je Browser gemerkt; gezeichnet spielt sie dieselben Momente mit ihren Abläufen (Winken, Blättern, Umschauen, Freuen, Staunen, Schlafen), die Augen folgen der Maus nur bei der Pixelfigur"
+      - "Animationen (Sprite-Sheet aus scripts/begleiterin/zeichne.py): Tipps und Fragen kündigt sie mit »Hi! Listen!« an (hüpft, Ausrufezeichen, winkt), Begrüßungen mit Winken, dann redet sie; Klick blättert, viele schnelle Klicks machen sie schwindelig; Menü offen: sie hört zu; Maus über ihr: sie schmunzelt; die Augen folgen der Maus, nach ein paar Sekunden ohne Bewegung schaut sie sich um und blinzelt, nach 25 s liest sie, nach 80 s schläft sie (Zzz) und wacht bei der nächsten Eingabe mit Schreck auf. Gelöster Tipp oder »Nein, ich schaff das«: sie freut sich; »Ja«: sie nickt; »Was kann ich hier machen?«: sie erklärt mit Zeigefinger"
       - "Play-Along: Lexi tanzt auf der Bühne (und klein auf den Handys) im Takt der gemeinsamen Uhr, Outfit und Tanz je Groove: Hard Rock (Lederjacke mit Nieten, Bandana, Headbangen mit Pommesgabel), Disco, Hip-Hop, Reggae, Latin, Marsch, Walzer, sonst Schuluniform mit Buch (scripts/begleiterin/musik.py)"
 
 aktivitaeten:
@@ -138,7 +141,6 @@ aktivitaeten:
       - Werkzeuge (Simulationen) an Aufgaben und auch an Erklärung/Beispiel zum Ausprobieren
       - "Szene statt Bild an Folie (media kind szene) und Aufgabe (task.szene): Geometrie-Skizze, Funktionsgraph, Küste, Periodensystem, Diagramm, PC-Bauteile, Vulkan oder eigenes Bild mit Klickflächen, Antwort per Klick in die Szene"
       - Serverseitige Fuzzy-Anpassung der Schwierigkeit (Hinweise, Zeitlimits, leichtere Aufgaben)
-      - Richtzeit bis zum Hinweis sinkt mit jedem Hinweis, um den nach abgelaufener Richtzeit gebeten wird, um ein Viertel (bis 10 s, je Durchgang)
       - Aufgaben aus Generatoren, eingebettete Lückentexte und Zeitstrahlen
       - Import als .json/.zip, Vorlage mit allen Bausteinen
       - Bearbeiten per Formular: Folien, Aufgaben, Codeschnipsel, Hinweise, Objekte, Werkzeuge, Bilder direkt hochladen
@@ -185,7 +187,7 @@ aktivitaeten:
       - "Zehn Spielarten auf denselben Daten, von der Lehrkraft freigegeben, von Schülern gewählt: Normal, Kartenspiel (Deck bauen, Ablenker im Deck werden berichtet), Bosskampf mit Skins (Drache, Rap-Battle, Prinzessin, Einhorn), Jump'n'Run (Schlüssel und Türen), Turmverteidigung, Detektiv, Alchemie, Brückenbau, Gerichtssaal (falsche Behauptungen »claims« widerlegen), Glücksrad (Rätselwand mit dem Etappentitel, richtige Antworten decken Buchstaben auf, Fehler füllen den Galgen)"
       - Pixelgrafik mit Themes (Wald, Ninja, Verlies, Antike, Weltraum) aus freien Kachelsätzen (CC0), Sammelphase je Spiel überspringbar, Bühnen passen aufs Handy
       - "Drachenkampf: Sammelkarte als Verlies aus den Markov-Regeln des Regel-Labors (wie der TaskCrawler-Grundriss), Figur läuft per Pfeiltasten oder Klick, Truhen öffnen, Mini-Monster im animierten Klicker-Kampf; jeder Kampf beginnt im Pokémon-Stil (Blitz, Wischblende, Textbox), bei reduzierter Bewegung ohne Intro"
-      - "Bosskampf als 3D-Arena (mit WebGL, sonst Pixelbühne): eigener Avatar gegen animierten 3D-Boss aus Quaternius »Ultimate Monsters« (CC0: Drache, Tentakel-Blob, Dämon, Ork; mit Angriffs-, Treffer- und Todesanimation); Gegner-Liste mit mindestens einem Monster je Element; Lebensbalken mit weichem Absinken, Geisterbalken (zeigt den Verlust kurz an, sammelt schnelle Treffer), Trefferblitz mit Rütteln und rotem Pulsieren bei wenig Leben (auch Helden-KP und Kartenspiel); Treffer lösen das Element des Helden aus – nach der Klasse des Avatars (Krieger Klingen, Magier Arkan, Priester Licht, Rapper und Rocker Schall), sonst nach dem Skin (Held Eis, Rapper Blitz, Prinzessin Pflanzen, Einhorn Fee) –, Fehlversuche den Gegenzug des Bosses mit dem Element seines Zugs (z. B. Feueratem, Schleimwelle, Schattenbiss); achtzehn Elemente: Eis, Feuer, Erde, Blitz, Pflanzen, Dunkelheit, Gift, Blut, Schatten, Fee, Wind, Schall, Licht, Klingen, Arkan, Wasser (Welle, Wasserblase, Geysir), Sterne (Nachthimmel, Galaxie, Sternschnuppen, Supernova) und Heilung (wirkt auf den Zaubernden selbst)"
+      - "Bosskampf als 3D-Arena (mit WebGL, sonst Pixelbühne): eigener Avatar gegen animierten 3D-Boss aus Quaternius »Ultimate Monsters« (CC0: Drache, Tentakel-Blob, Dämon, Ork; mit Angriffs-, Treffer- und Todesanimation); Gegner-Liste mit mindestens einem Monster je Element; Lebensbalken mit weichem Absinken, Geisterbalken (zeigt den Verlust kurz an, sammelt schnelle Treffer), Trefferblitz mit Rütteln und rotem Pulsieren bei wenig Leben (auch Helden-KP und Kartenspiel); Treffer lösen das Element des Helden aus – nach der Klasse des Avatars (Krieger Klingen, Magier Arkan, Priester Licht, Rapper und Rocker Schall), sonst nach dem Skin (Held Eis, Rapper Blitz, Prinzessin Pflanzen, Einhorn Fee) –, Fehlversuche den Gegenzug des Bosses mit dem Element seines Zugs (z. B. Feueratem, Schleimwelle, Schattenbiss); zwanzig Elemente: Eis, Feuer, Erde, Blitz, Pflanzen, Dunkelheit, Gift, Blut, Schatten, Fee, Wind, Schall, Licht, Klingen, Arkan, Wasser (Welle, Wasserblase, Geysir), Sterne (Nachthimmel, Galaxie, Sternschnuppen, Supernova), Heilung (wirkt auf den Zaubernden selbst), Riss (violetter Bodenwirbel, Zündung mit grünen Flammenzungen, Kreis aus Lichtsäulen) und Glanz (Lichtfäden um einen warmweißen Kern, vierzackige Sterne, blaue Lichtkugel mit Splittern); der Boss steigt zu Beginn jeder Etappe aus einem solchen Riss"
       - "Jump'n'Run: jede Etappe bei jedem Besuch eine neue Karte in sechs Stilen (Treppe, Tal, Türme, Inseln, Höhle, Zickzack), Abgründe, bewegliche Plattformen, Gegner zum Draufspringen, Edelsteine an schwierigen Stellen; Schlüssel und Türen immer sicher erreichbar"
       - "Spielmechaniken nach Genre-Vorbildern: Kartenspiel als Deckbuilder (Booster mit fünf verdeckten Karten, Nachziehstapel, Hand, Ablage, Energie, Absichten der Gegner, Etappenkarte), Bosskampf mit Kampfmenü und Levelaufstieg, Jump'n'Run mit Sprungpuffer, variabler Sprunghöhe und Pogostock, Turmverteidigung mit Wellen, Gold und Türmen auf dem Labyrinth-Pfad, Detektiv im Film-noir-Stil mit Fallakte, dunklem Tatort-Haus mit Taschenlampe (Spuren mit Enter/E untersuchen, leere Stellen) und Ermittlungswand (Spuren an Aussagen heften, rote Fäden), Alchemie als Trankladen mit Heckenlabyrinth und Kundschaft, Brückenbau mit Testfahrt über alle belegten Segmente (bricht am ersten falschen), Baumaterial Holz, Stein, Stahl, Hanf- und Stahlseil, fertige Brücke mit Überfahrt und Konfetti, Gerichtssaal als Kreuzverhör"
       - Karten aller Draufsicht-Spiele aus den Markov-Regeln des Regel-Labors (Verlies, Haus, Hecken- und Waldlabyrinth) mit Minikarte; Spielpunkte jeder Spielart in der Bestenliste
@@ -204,6 +206,7 @@ aktivitaeten:
     faehigkeiten: {use: [true, true], host: [true, false], create: [true, true], upload: [true, true]}
     kann:
       - Lücken als Wortbank, Freitext oder Multiple Choice (Zieh- und Schreiblücken sehen unterschiedlich aus)
+      - Je Lücke eine Simulation als Hilfsmittel (wie an TaskCrawler-Aufgaben): Symbol neben der Lücke öffnet sie im Vollbild, danach zurück zur Lücke
       - Live-Runde mit Rangliste, Einzelübung, Korrekturmodus
       - PDF-Export leer oder ausgefüllt
       - Einbettbar in Caputh und TaskCrawler
@@ -229,7 +232,7 @@ aktivitaeten:
       - Europa genauer - BIP pro Kopf und Bevölkerungsdichte je NUTS-2-Region, EU/Eurozone/EFTA, Kraftwerke, Verkehr
       - USA-Wirtschaft - Landwirtschaft und Viehhaltung je Bundesstaat, Manufacturing Belt und Sun Belt, Industriestandorte (schematisch)
       - Atlas-Signaturen für Kraftwerke, Bergbau, Flug- und Seehäfen, Industrie und Sonderkulturen (Karte und Legende)
-      - Stadtmodelle Berlin, Paris, New York - Zentrum, Innenstadt, Stadtrand aus amtlichen Bezirken; dazu je Stadt ein Stadtplan mit Straßen (Autobahn, Haupt- und wichtige Straßen, mit Namen), Flüssen und Kanälen (OpenStreetMap) und rund 30 Sehenswürdigkeiten nach Art (Wahrzeichen, Regierung, Kirchen, Museen, Gedenkorte, Plätze, Parks, Bahnhöfe und Flughäfen), alles quizfähig
+      - Stadtmodelle Berlin, Paris, New York - Zentrum, Innenstadt, Stadtrand aus amtlichen Bezirken
       - Alle Siedlungen Deutschlands mit Größenklassen-Filter in der Legende, Ortssuche
       - Flaggen der Staaten (flag-icons, MIT) und der Bundesländer (Wikimedia Commons) als quizfähige Ebenen
       - Meeresboden mit Tiefenstufen und Schummerung, Tiefseegräben und Rücken (quizfähig)
@@ -274,12 +277,25 @@ aktivitaeten:
     name: Das zerstreute Bestiarium
     faehigkeiten: {use: [true, true]}
     kann:
-      - Fabelwesen aus aller Welt auf einer begehbaren Pixelkarte treffen (Dorf und Hof mit 110 Wesen, Wald mit Gehölz und Altem Wald, Mythischer Wald mit Feenhügeln und heiligen Hainen, Finsterwald mit Nebel und Dickicht, Burg mit Ruinen, Hof und Türmen, Friedhof mit nächtlichen Wegen und Unterwelt, Flüsse und Seen mit Teichen, Mühle und Seeinsel, Moor und Marsch mit Bohlenwegen, Nebel und Steinkreisen, Gebirge mit Serpentinen und Gipfeln; weitere Regionen per Wegweiser nach dem Hüter-Duell)
+      - Fabelwesen aus aller Welt in einer zusammenhängenden Welt treffen (Dorf und Hof mit 110 Wesen, Wald, Mythischer Wald, Finsterwald, Burg, Friedhof mit Unterwelt, Flüsse und Seen, Moor und Marsch, Höhlen und Minen); die Regionen sind über Wege am Kartenrand verbunden, die sich nach dem Hüter-Duell öffnen
+      - Hauptstadt Aldermark als Knotenpunkt (Marktplatz, Kathedrale, Große Bibliothek mit Lexi, Rathaus, Gildenhaus, Fachwerkgassen, Kanal, Südtor zum Dorf); in jeder Region ein Teleportstein, der in die Stadt und zu allen berührten Steinen führt
+      - Gebäude betreten — 37 Häuser mit 79 Räumen, hohe Häuser mit Treppen und Stockwerken passend zur Höhe (Wohnhäuser, Backstube, Schmiede, Wirtshaus, Bibliothek, Kathedrale, Rathaus, Scheune, Mühle, Turm, Rittersaal, Kapelle, Gruft); Hausgeister wohnen im Haus
+      - Prozedurales Umland um jede Region mit Verstecken (Saat = Sitzungscode, alle teilen dieselbe Karte); Wesen je Versteck, seltene erst nach einem Gerücht; scheue Wesen fliehen; Begleiter mit Spürsinn; Truhen und die Mimik
+      - Duell mit Ortsregeln, Rundenpause, Lernbonus für studierte Karten und wachsender Sternengrenze; Karten sortieren und filtern; 188 zum Wesen passende Rätsel, 92 davon überliefert mit Quelle
+      - Fortschritt über Leute und Gebiete — das Kartenlimit steigt innerhalb einer Stufe an festen Schwellen (nach 1, 2, 4, 8, 12 und 16 besiegten Trainern dieser Stufe, je um eine Karte; Revanchen zählen nicht), der Hüter jedes dritten Gebiets hebt die Stufe
+      - Faire Duelle — vor jedem Duell die Aufstellung wählen (gleich viele Karten auf beiden Seiten), Stärkevergleich mit den Karten, die antreten; Aufstellungen als Vorlagen speichern
+      - Verstecke untersuchen (Gerüchte bestätigen, scheue Wesen aufstöbern), Rituale für starke Wesen (Feuer, Stein ins Wasser, Anklopfen) und Verliese unter zwei Werten — mit dem eigenen Deck hinein, Begegnungen mit 8 bis 18 Angreifern (nach Stufe), die mit der Tiefe schwerer werden, Einstufung normal, schwer, episch oder legendär am Höchstwert beider Werte, Duell im Innersten
+      - Hauptstadt als Burgstadt mit Burg, Wehrtürmen, Markt, Kanal und Feldern vor der Mauer
+      - Freies Laufen wie in Diablo (Tasten in acht Richtungen, Maustaste halten oder klicken), Schleichen mit Umschalt; Durchsicht um die Figur und Schemen für Verdecktes in der 3D-Ansicht
+      - Gegenstände in fünf Seltenheiten, gestapelte Tasche, Taler, vier Händler; Ausrüstung (16 Stücke, drei Plätze) mit Bonus an einem Ort des Kartenduells; Begleiter aus den gesammelten Wesen, der Gegenstände holt (Reichweite nach Seltenheit)
+      - Zwei Darstellungen, je Person gemerkt — 3D-Bühne im Bilderbuch-Stil (gemalter Boden, Modelle aus Blender, bewegtes Wasser, Schatten; »fein« oder »sparsam« für Tablets) und ruhige Kachelkarte (runde Ufer, Wegsäume, neun Baumarten in vier Größen, Figur verschwindet hinter Kronen und Dächern)
+      - Vorlese-Knopf neben Gesprächen, Fragen und Wiki-Seiten (Sprachausgabe des Browsers, Deutsch und Englisch)
+      - Musik je Gegend (drei Stücke, aus REAPER) und leise Klänge, mit einem Knopf ein- und auszuschalten; zu Beginn aus
       - Begegnungen je Gesinnung — Hilfe (Gegenstand bringen), Rätsel, Gespräch bei heiligen Wesen, Kartenduell bei bösen Wesen und Legenden
       - Animierte Sammelkarten mit Klasse, Sternen und fünf Werten; Gerücht, getroffen, studiert (goldener Rahmen)
       - Wiki-Seite je Wesen, geprüft gegen Quellen, Deutsch und Englisch, Studieren mit zwei Fragen
       - Dorfleute erzählen Gerüchte, scheue Wesen zeigen sich erst aus der Nähe
-      - Kartenduell »Drei Orte« gegen den Computer (drei Stufen), sechs Klassenfähigkeiten, Deck mit 12 Karten/24 Sternen, Dorfhüter als Kapitel-Abschluss
+      - Kartenduell »Drei Orte« gegen den Computer (drei Stufen), sechs Klassenfähigkeiten, Deck mit 12 Karten/24 Sternen, Dorfhüter als Kapitel-Abschluss; vor Runde 2 und 3 kommen die nachgezogenen Karten einzeln auf die Hand (aus 20 Kacheln gebaut, wackeln nach Sternen und drehen sich um, zehn goldene Punkte zeigen den Weg, Fallen mit Staub, Ausbruch je Klasse, Sternstein), überspringbar per Knopf, Klick oder Esc
 simulationen:
   - id: gleichungswaage
     name: Gleichungswaage
@@ -325,20 +341,20 @@ simulationen:
       - "Anwendungsaufgaben: Garten einzäunen, Bad fliesen, Wand streichen, Drachen bauen, Dach decken, Grundstückspreis, Rasen säen, Sportplatz"
       - Übungen und Anwendungen als Word-Arbeitsblatt (.docx) mit Skizzen, Antwortlinien und Lösungen hinten
       - "Spiel Flächen-Duell: zwei Vierecke auf Kästchenpapier, das größere antippen; 60 s, Serienbonus, Flächen rücken mit der Serie zusammen"
-      - "Spiel Bauhof mit Levels und Sternen: Gehege bauen (Rechteck aufziehen, Zaun = Umfang reicht, Platz = Fläche genügt, Felsen/Wasser draußen; drei Sterne für das größtmögliche Gehege) und Wand streichen (Wand ohne Fenster und Tür mit möglichst wenigen Rechteck-Strichen, Summe der Teilflächen als Rechnung)"
+      - "Spiel Bauhof mit Levels und Sternen: Gehege bauen (Rechteck aufziehen, die Umfangsformel steht im Rechteck; Ziel ist das größte Gehege = Fläche, das die Zaunstücke = Umfang erlauben, Felsen/Wasser draußen; Tipps nach Fehlversuchen, drei Sterne ohne Fehlversuch) und Wand streichen (Wand ohne Fenster und Tür mit möglichst wenigen Rechteck-Strichen, Summe der Teilflächen als Rechnung)"
       - "Sitzungsstand fürs Dashboard: Weide/Fläche selbst gelegt, Übungen und Anwendungen je Art, Bauhof-Level (Matrix, richtig/geprüft), Bestwert Flächen-Duell; Verlauf je Person"
   - id: geometrie
     name: Geometrie
     faehigkeiten: {use: [true, true]}
     kann:
-      - "Winkel ziehen, messen und zeichnen mit drehbarem Winkelmesser (Vollkreis) oder Geodreieck; Einrasten auf 1°, 5°, 15°"
+      - "Winkel ziehen, messen und zeichnen mit drehbarem Winkelmesser (Halbkreis 180° oder Vollkreis 360°) oder Geodreieck; Einrasten auf 1°, 5°, 15°"
       - Winkelarten (spitz, recht, stumpf, gestreckt, überstumpf, Vollwinkel) und Bezeichnungen (Scheitel, Schenkel, ∠ASB, griechische Buchstaben)
       - "Lagebeziehungen auf Kästchenpapier: Strecke, Strahl, Gerade, parallel und senkrecht (∥ ⊥), Schnittpunkt und Schnittwinkel, Abstand Punkt–Gerade"
       - "Neben-, Scheitel-, Stufen- und Wechselwinkel an geschnittenen Geraden, farbig gekoppelt, mit kippbarer Parallele und Übungsmodus"
       - "Symmetrie: Figuren an Achsen und am Punkt ergänzen, Symmetrieachsen finden, Drehwinkel bestimmen"
       - "Spiegeln im Koordinatensystem an x-Achse, y-Achse, Parallelen und Ursprung mit Bildkoordinaten"
       - "Übungen und Sachaufgaben (Uhr, Kompass, Bahnübergang, Billard, Spiegelschrift, Windrad, Schatzkarte, Leiter) mit Skizze, als Word-Arbeitsblatt (.docx)"
-      - "Spiel Winkel-Billard: über die Bande ins Loch, Einfallswinkel = Ausfallswinkel, Spiegeltrick, Rekord im Browser"
+      - "Spiel Winkel-Billard: über die Bande ins Loch, Einfallswinkel = Ausfallswinkel, Spiegeltrick, Hindernisse ab Runde 3, zum Schluss echtes Billard mit bis zu drei farbigen Kugeln und Geisterkugel-Hilfe; 3D-Tisch mit three.js; Rekord im Browser"
       - "Sitzungsstand fürs Dashboard: Winkel messen/zeichnen, Winkel an Geraden, Symmetrie, Spiegeln im Koordinatensystem, Übungen und Anwendungen je Art (Matrix), Bestwert Winkel-Billard; Verlauf je Person"
   - id: funktionen
     name: Funktionen und Koordinatensystem
@@ -609,7 +625,7 @@ simulationen:
       - Schaltplan mit DIN-Schaltzeichen oder realistische Ansicht wie im Experimentierkasten
       - 16 Beispielschaltungen; Speichern und Öffnen als JSON-Datei
       - Lehrkraft gibt Schaltung und Arbeitsauftrag an die Sitzung; Beitretende starten mit einer eigenen Kopie
-      - Wassermodell in 3D (three.js) - zwei gleich hohe Fässer, Schiffschraube als Quelle, Turbine mit Bohrer als Verbraucher, Rohre, Ventile bis 0 Ω (einzeln, Reihe, parallel), Hahn als Schalter, Einspeisung durch Solar/Wind mit Rückspeisung und Netzüberspannung (Grenze 110 % wie EN 50160, Wechselrichter-Schutz); Regler blendet Batterie, Motor, Widerstände, Ströme und Potenziale darüber
+      - Wassermodell - Fass, Rohre, Ventile (einzeln, Reihe, parallel), Rückrohr mit Pumpe und Hahn als Schalter; Regler blendet Batterie, Widerstände, Ströme und Potenziale darüber
       - Sitzungs-Dashboard - gebaute Schaltungen nach Bauteilen, geöffnete Beispiele und Wassermodell im Verlauf
   - id: stroemung
     name: Druck & Strömung
@@ -793,6 +809,9 @@ simulationen:
       - Gelände aus Gradientenrauschen – Oktaven nacheinander und einzeln, Persistenz, Lakunarität, Domain Warping, Inselmaske, Meeresspiegel
       - Wegsuche Dijkstra, A* und Greedy auf malbarem Gelände mit Wänden und Sumpf, Vergleichstabelle; Flowfield mit 60 Figuren
       - Zyklische Generierung nach Joris Dormans – Ablauf-Graph (Schlüssel und Schloss, zwei Wege, versteckte Abkürzung, gefährlicher Weg, Nebenschleifen mit Aussicht, Tempo), Lösbarkeitsprüfung und Karte mit A*-Gängen, wahlweise in Höhlenform
+      - Parallax-Scrolling – vier selbst gemalte Pixelszenen (Fachwerkdorf, Wald, Stadt bei Nacht, Weltall) aus flachen Ebenen, Faktor = 1 ÷ Abstand, Ebenen zur Seite aufklappen, Faktor-Regeln (flach, alte Spiele, verkehrt), Luftperspektive, Tabelle mit Abstand, Faktor und Tempo
+      - Springen zum Selberspielen – Physik »wie früher« gegen modern mit einzeln schaltbarer Coyote-Zeit, Sprungpuffer, schwererem Fallen und steuerbarer Sprunghöhe, Geist ohne Hilfen, Zeitleiste der letzten 3 Sekunden, Sprungkurve und alle Werte als Regler
+      - Minimalbeispiele für Scratch zu Parallax und Springen (einfach und modern) – Skripte als Scratch-Blöcke und fertiges .sb3-Projekt zum Herunterladen
       - Je Reiter aufklappbar »Genauer hinschauen« – gekürzter Code, Hintergrund und Stellschrauben für Parameter und Regeln (u. a. eigener Growing-Tree-Erzeuger als fünfte Spalte, BSP-Schnittregeln und Rundgänge, Nachbarschaft 4/8/24, Dichte aus Rauschen, Voronoi-Abstandsarten, Grat- und Wertrauschen, gewichtetes A* mit Diagonalen, Graph-Regeln und Kartenform)
       - Verweise auf Regel-Labor, Wellenfunktionskollaps, Fraktales Wachstum, Algorithmen-Werkstatt, Erosion und Stadtentwicklung
       - "Sitzungs-Dashboard: nur Erkunden – selbst angestoßene Läufe je Reiter (Schritte, Notiz) als Zähler und im Verlauf"
@@ -804,7 +823,7 @@ simulationen:
       - Symmetrie-Zeichnen links/rechts und oben/unten, Dither (Schachbrett), Shift für gerade Linien und Quadrate, linke/rechte Maustaste = zwei Farben
       - Palette bearbeiten (Farbe ändern färbt alle Pixel mit), Farben hinzufügen/entfernen/umsortieren, fünf Vorlagen-Paletten mit Umrechnung auf die ähnlichste Farbe
       - Bis 16 Ebenen mit Sichtbarkeit, Deckkraft, Verdoppeln, Umsortieren, Verschmelzen
-      - Reiter »Kreaturen« – 109 animierte Fabelwesen (64 × 64, 16 Bilder, Tags ruhig/bewegen/aktion/ausruhen), nach Lebensraum gefiltert, zum Ansehen oder als Kopie bearbeiten
+      - Reiter »Kreaturen« – 169 animierte Wesen (109 Fabelwesen und die 60 Tiere der Ruhe-Safari; 64 × 64, acht Bilder je Ablauf, Tags ruhig/bewegen/aktion, bei vielen ausruhen, bei manchen fliegen oder rennen), nach Lebensraum gefiltert, zum Ansehen oder als Kopie bearbeiten
       - Animation mit bis 64 Bildern, Dauer je Bild, Zwiebelhaut, Vorschau, Tags für Abschnitte (z. B. laufen, springen)
       - Kachelraster und Kachel-3×3-Vorschau für nahtlose Muster
       - Pixel-Prüfung – findet Einzelpixel, unruhige Treppen (Jaggies), Banding, Kissen-Schattierung und fast gleiche Farben im aktuellen Bild und markiert die Pixel auf der Leinwand
@@ -823,12 +842,16 @@ simulationen:
       - "Vorschläge für die Bibliothek: Lernende reichen in einer Sitzung ein eigenes Bild ein (eingefrorene Kopie); nur die Lehrkräfte der Sitzung sehen es, mit jedem Einzelbild aus den echten Daten; erst nach dem Annehmen steht es mit Autorname in der Bibliothek, Ablehnen löscht die Bilddaten"
       - "Beispiel »Lexi, unsere Bibliothekarin«: die Begleiterin (64×64) mit ihren Animationen als Tags, zum Ansehen und als Kopie Umgestalten"
       - Bewegung aus einem Bild erzeugen – Verschieben (mit Umlauf), Hüpfen, Wackeln, Drehen, Pulsieren, Atmen, Blinken, Aus-/Einblenden (Dither), Farbzyklus, Portal (wabernde Wellen), 3D-Drehen (auch als Kugel/Block), Wiegen; Waffen-Schwünge Hieb, Stich, Piek, Überkopf, Wirbeln (Griff erkannt, Wischspur, Auswahl per Knopf auf eigene Ebene »Waffe«); nur aktive oder alle Ebenen, mit Tag
+      - Effekte in »Bewegung erzeugen« – Teleport mit Verschwinden und Erscheinen (Wischsprung, Scanstrahl, Glitch, Röhre aus, Himmelssprung, Rauchschritt), Heilen (Pluszeichen, Heilzahl, Glanz, Bodenkreis, Lebensbalken, Lichtstrahl) und Zauberkreise mit Aufbau und nahtloser Schleife (Runenring, Wabengitter, Doppelring, Lichtsäule, Siegel, Funkenspirale); Maße nach der Figur, Farbe wählbar, fehlende Töne kommen in die Palette, ein Tag je Abschnitt
       - Modifier je Ebene (nicht-destruktiv, in allen Bildern) – Farbe (Farbton, Sättigung, Helligkeit, Kontrast, Deckkraft) und Umriss außen/innen 1–8 px; einbacken in die Pixel
       - Befehle – Inseln ordnen, Inseln zu Bildern, Sprite-Sheet zerschneiden, Farbrampe (Hue Shifter), Pixel-Shift mit Alt+Pfeilen, pixelgenaue Striche
       - Import animierter GIFs (alle Bilder mit Dauer) und von Sprite-Sheets
       - "Import-Dialog in Originalgröße: Raster (große quadratische Bilder als 4×4-Sheet mit Tags je Zeile), Bildgröße, Hintergrund freistellen (Randfarbe, helles Weiß, eine Farbe; Saum, Toleranz, Deckkraft-Schwelle, Farbe per Klick; eingeschlossene Flächen über die Folge der Nachbarbilder oder ab Mindestgröße), bis 255 Farben per Median-Cut + k-Means, danach Abbilden auf eine Palette, Floyd-Steinberg"
       - "Drehen (beliebiger Winkel, RotSprite) und Verformen (3D-Drehung mit Perspektive um x/y/z in einem Schritt, »3D annehmen«: Kreis → Kugel, Quadrat → Würfel, oder Körper aus Vorder- und Seitenbild mit Übergängen dazwischen; Bogen, Welle je Achse) mit Vorschau, aufeinander aufbauend, auf Wunsch in allen Bildern"
-      - Vorschau spielt einen gewählten Tag; Dialoge statt Browser-Rückfragen; Zoom mit Shift+Mausrad
+      - "Vorschau spielt einen gewählten Tag; Dialoge statt Browser-Rückfragen; Zoom mit dem Mausrad (Touchpad: zwei Finger schieben oder spreizen), Pinselgröße mit den Ziffern 1–9 oder Alt+Mausrad, Alt+Klick nimmt eine Farbe auf"
+      - "Tablet: zwei Finger verschieben und zoomen, Tippen mit zwei Fingern macht rückgängig, mit drei wiederholt; Rückgängig bis 200 Schritte (nur geänderte Bilder kosten Speicher)"
+      - "Import automatisch freistellen: Hintergrund aus dem Rand geschätzt (auch Verlauf und Schachbrett), hält an Kanten an, weiche Schatten fallen weg, Kanten werden entmischt statt abgetragen; Klick entfernt oder schützt Flächen; »Figuren finden« für Sheets ohne Raster (Füße auf einer Linie); Verkleinern »häufigste Farbe«; geordnetes Dithering für Animationen"
+      - "Rundum-Ansichten: aus Vorder- und Seitenbild (auf Wunsch Rückansicht) 4, 8 oder 16 Blickrichtungen als Bilder mit Tag je Richtung — runder Querschnitt statt Quader, abgeleitete Rückseite, Umriss neu gezogen, Blick von oben, Körperteile je Ebene, Angleichen des Seitenbilds"
       - Drei eingebaute Beispiele (Schleim mit Ebenen/Tags/Umriss, Lagerfeuer mit Farbzyklus, nahtlose Wasser-Kachel) zum Ansehen und Kopieren
       - "Sitzungs-Dashboard: zuletzt bearbeitetes Projekt (Name, Größe, Bilder, letzte Änderung), angelegte Projekte, Exporte, Verlauf; keine Bilddaten"
   - id: verkehr
@@ -992,7 +1015,7 @@ simulationen:
       - Morgenroutine mit Wecker, Bus und Hygiene-Anzeige; Fall »Tim riecht« mit Grund und Folgen; Geruchsanzeige und Geruchs-Kommentar im Klassen-Feed
       - Spielergebnisse und Quiz-Typ teilen, mit festen Sprüchen; Lehrkraft-Meldungen mit eigenem Bild
       - Klassenmodus mit gemeinsamer Uhr (Lehrkraft startet, pausiert, stoppt)
-      - Handy-App »Elemon« — Monster sammeln mit dem Käfig, 51 Arten aus Tier-Avataren und Monstern, 18 Elemente mit Typentabelle, Trainer, Arenen und Orden in 3D mit den Elementar-Angriffen
+      - Handy-App »Elemon« — Monster sammeln mit dem Käfig, 51 Arten aus Tier-Avataren und Monstern, 20 Elemente mit Typentabelle, Trainer, Arenen und Orden in 3D mit den Elementar-Angriffen
       - Elemon mit Energie, Werbevideos, Countdown-Angeboten, gestaffelter »Extra-Nutzung« (gesperrte In-App-Käufe) und Standort-Abfrage als AdKit-Spuren im Datenspiegel
       - Eltern um Extra-Zeit bitten (einmal am Tag) — ob es klappt, hängt an Hausaufgaben, Mithilfe in der Familie, Handyzeit und Elterntyp
       - Hausaufgaben werden von Tag zu Tag schwerer; zum Schluss eine Seite zum Lesen — Geschichtsbuch (Limes, Buchdruck, Kinderarbeit, Mauerfall, Frauenwahlrecht), Goethes »Zauberlehrling«, Fontanes »John Maynard« und eine Kurzgeschichte — mit Verständnisfrage aus sechs Antworten; falsch sperrt die Simulation 10 Sekunden, der Text bleibt dabei lesbar
@@ -1276,7 +1299,8 @@ tools:
     kann:
       - Lautstärke-Begleiter für den Beamer, Mikrofon nur im Browser (nichts wird aufgenommen oder verschickt)
       - Scheue Tiere zeigen sich in der Stille, bei Lärm zieht die Szene zu; keine Punkte, keine Nadel, keine Ampel
-      - Sieben Szenen (Savanne, Korallenriff, Wald, Arktis, Dschungel, Urzeit, Fantasie) mit je 10 Tieren, Fantasie mit 20 Fabelwesen – im Pixel-Stil alle als animierte Bögen, nach Größe gestaffelt (Irrlicht winzig, Drache riesig; kleine Wesen als eigens klein gezeichnete Bögen statt verkleinert) und in ihrem Lebensraum (Fliegendes am Himmel, Frosch am See, Hirsch im Schnee, Drache in der Wüste); Tiere stehen nie übereinander – ist ihr Lebensraum voll, kommt ein anderes; die Fabelwesen leben: stehen ruhig, laufen bzw. fliegen in ihrem Bereich umher (Blick in Laufrichtung), zeigen ihre Spezialaktion und ruhen sich aus – jede Tätigkeit mit ihrer eigenen Bogenzeile
+      - Sieben Szenen (Savanne, Korallenriff, Wald, Arktis, Dschungel, Urzeit, Fantasie) mit je 10 Tieren, Fantasie mit 20 Fabelwesen – im Pixel-Stil alle als animierte Bögen, nach Größe gestaffelt (Irrlicht winzig, Drache riesig; kleine Wesen als eigens klein gezeichnete Bögen statt verkleinert) und in ihrem Lebensraum (Fliegendes am Himmel, Frosch am See, Hirsch im Schnee, Drache in der Wüste); Tiere stehen nie übereinander – ist ihr Lebensraum voll, kommt ein anderes; die Fabelwesen leben: stehen ruhig, laufen bzw. fliegen in ihrem Bereich umher (Blick in Laufrichtung), zeigen ihre Spezialaktion und ruhen sich aus – jede Tätigkeit mit ihrem eigenen Ablauf aus acht Bildern, der nah an der Ruhe beginnt und endet, damit die Abläufe ohne Sprung ineinander übergehen; Geflügelte, die stehen (Pegasus, Drache, Vogel Roch), leben am Boden und fliegen ab und zu auf, manche rennen weite Wege
+      - Savanne, Korallenriff, Wald, Arktis, Dschungel und Urzeit: je zehn Tiere als gezeichnete Figuren mit eigenen Abläufen (Ruhe, Bewegung, Spezialaktion, Ausruhen, manche rennen oder fliegen), Landschaften als Blender-Render mit Tag und Nacht (Polarlicht, Glühwürmchen, glühende Lava); im Vektor-Stil dieselben Figuren als glatte Formen im Look der Pixel-Wesen, im Pixel-Stil in ihrer wahren Größe gezeichnet (Elefant groß, Maus klein, gleiche Pixelgröße)
       - Sieben Sagenwelten (Sagenwald, Wolkenreich, Drachenberge, Nebelsee, Nordland, Geisterburg, Wüstenoase) mit 97 animierten Fabelwesen aus dem Pixel-Studio, Landschaften als Blender-Render; Vektor- und Pixel-Stil (Pixel-Auflösung grob/mittel/fein per Scale2x), Tag und Nacht (Polarlicht, Glühwürmchen)
       - Vier Seltenheitsstufen (häufig, ungewöhnlich, selten, episch) mit einstellbarer Chance je Stufe; je länger es am Stück ruhig ist, desto öfter kommt Seltenes (nach 10 min doppelt, nach 20 min dreifach so oft)
       - Unter Wasser kein Himmel: Lichtfleck an der Oberfläche zeigt die Zeit, bei Lärm wird das Wasser trüb
@@ -1414,9 +1438,9 @@ verwaltung:
       - Warnungen bei kaputten oder überlappenden Einträgen
 
 admin:
-  - {id: schuelerdaten, name: Schülerdaten, kann: [CSV-Import mit Diff, Zugänge generieren, Export]}
+  - {id: schuelerdaten, name: Schülerdaten, kann: [CSV-Import mit Diff, Zugänge generieren, Export, "Klasse mit anonymen Zugängen anlegen (Kürzel + zwei Buchstaben, z. B. 5bgt), Liste als CSV oder Kärtchen", "Benutzerliste mit Suche, Filtern und Mehrfachauswahl", "Alle Schülerdaten löschen (nur Admin, mit Bestätigung)"]}
   - {id: lehrerdaten, name: Lehrerdaten, kann: [Konten und Lehrerrollen verwalten]}
-  - {id: schuelerkarten, name: Schülerkarten, kann: [Felder und Klassen wählen, Drucklayout, PDF-Export]}
+  - {id: schuelerkarten, name: Schülerkarten, kann: [Felder und Klassen wählen, Drucklayout, PDF-Export, "Dieselben Karten als »Kärtchen drucken« für neue Zugänge in der Benutzerverwaltung (Felder wählbar, Anleitung zum Anmelden als Fußzeile)"]}
   - {id: freigaben, name: Werkzeug-Freigaben, kann: [Je Werkzeug, Fähigkeit und Zielgruppe erlauben oder sperren]}
   - {id: admin_rechte, name: Admin-Rechte, kann: [Admin-Bereiche an Lehrerrollen oder einzelne Lehrkräfte vergeben]}
   - {id: generatoren, name: Aufgaben-Generatoren, kann: [Eigene Übungsthemen deklarativ anlegen]}
@@ -1429,6 +1453,7 @@ datenschutz_sicherheit:
   - Schülernamen außerhalb von Klassenleitung und Datenverwaltung nur als »Vorname N.«
   - Zwei-Faktor (TOTP) für Lehrkraft-Passwörter und Zugangsdaten-Export
   - bcrypt für Logins, Fernet-Verschlüsselung für druckbare Zugangsdaten
+  - Login-Drossel gegen Passwort-Raten - höchstens 10 Fehlversuche je Benutzername in 10 Minuten
   - Audit-Log für sicherheitsrelevante Zugriffe, zehn Schuljahre aufbewahrt
   - Löschen der Spielsitzungen zum Schuljahreswechsel (1. August), Punkte bleiben
   - Kein ausführbarer Code in Uploads, SSRF-Schutz bei Link-Vorschauen

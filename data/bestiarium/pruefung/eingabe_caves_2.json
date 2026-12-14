@@ -1,0 +1,452 @@
+[
+ {
+  "id": "typhon-and-echidna",
+  "eintrag": {
+   "name": "Typhon and Echidna",
+   "native": null,
+   "culture": "Greek",
+   "category": "primordial monsters",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Storm-giant Typhon and his mate Echidna, parents of many monsters.",
+   "stands_for": "Primal chaos challenging the gods.",
+   "interpretations": [
+    "Typhon is buried under Etna in some tales, tying him to volcanoes.",
+    "The origin of the word 'typhoon' is uncertain and probably mixes several sources."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "typhon-and-echidna",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 2,
+   "stats": {
+    "mag": 8,
+    "phy": 9,
+    "elu": 3,
+    "ali": -4,
+    "int": 5,
+    "soc": 0
+   },
+   "map": {
+    "region": "caves",
+    "area": "deep_caves"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Storm-giant Typhon and his mate Echidna, parents of many monsters.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "python",
+  "eintrag": {
+   "name": "Python",
+   "native": null,
+   "culture": "Greek (Delphi)",
+   "category": "serpent",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Serpent killed by Apollo at Delphi.",
+   "stands_for": "The old order replaced by Apollo's oracle.",
+   "interpretations": [
+    "Often read as a memory of an earlier earth cult at Delphi, which is debated."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "python",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 8,
+    "elu": 4,
+    "ali": -3,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "caves",
+    "area": "deep_caves"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Serpent killed by Apollo at Delphi.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "dvergar",
+  "eintrag": {
+   "name": "Dvergar",
+   "native": null,
+   "culture": "Norse",
+   "category": "dwarves",
+   "region_group": "Europe",
+   "region": "norse",
+   "description": "Smiths who made the gods' treasures such as Thor's hammer.",
+   "stands_for": "Craft and hidden skill.",
+   "interpretations": [
+    "Associated with earth and stone; some sources link them to maggots in Ymir's body."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "dvergar",
+   "class": "folk",
+   "cat": "humanoid",
+   "stars": 3,
+   "stats": {
+    "mag": 6,
+    "phy": 6,
+    "elu": 5,
+    "ali": 0,
+    "int": 8,
+    "soc": 3
+   },
+   "map": {
+    "region": "caves",
+    "area": "mines"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Smiths who made the gods' treasures such as Thor's hammer.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "black-annis",
+  "eintrag": {
+   "name": "Black Annis",
+   "native": null,
+   "culture": "Leicestershire (England)",
+   "category": "hag",
+   "region_group": "Europe",
+   "region": "celtic_british",
+   "description": "Blue-faced hag said to live in a cave and eat children.",
+   "stands_for": "A bogeywoman of the countryside.",
+   "interpretations": [
+    "Local lore; older roots are uncertain."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "black-annis",
+   "class": "folk",
+   "cat": "caster",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 6,
+    "elu": 5,
+    "ali": -5,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "caves",
+    "area": "deep_caves"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Blue-faced hag said to live in a cave and eat children.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "gnome",
+  "eintrag": {
+   "name": "Gnome",
+   "native": null,
+   "culture": "European (Renaissance coinage)",
+   "category": "earth spirit",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Small earth spirit that lives underground.",
+   "stands_for": "Hidden treasure and the earth's secrets.",
+   "interpretations": [
+    "The word is credited to Paracelsus in the 16th century; garden gnomes came from 19th-century German gardens."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "gnome",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 8,
+    "ali": 2,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "caves",
+    "area": "mines"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Moves through earth as fish through water; garden image is later.",
+   "wiki": {
+    "summary": "A gnome is a small earth spirit that lives underground and guards treasure.",
+    "origin_and_history": "The 16th-century scholar Paracelsus popularised the word. He wrote that gnomes move through solid earth as easily as fish swim through water.",
+    "stories_and_traits": "Gnomes are pictured as small, old-looking beings connected with mines.",
+    "today": "The cheerful garden gnome with a pointed cap is a familiar later image.",
+    "think_about_it": "Why might miners imagine helpers or guardians inside the rock?",
+    "sources": [
+     "https://www.britannica.com/art/gnome"
+    ]
+   },
+   "cat": "elemental"
+  }
+ },
+ {
+  "id": "dwarf",
+  "eintrag": {
+   "name": "Dwarf",
+   "native": null,
+   "culture": "Germanic and Norse",
+   "category": "underground folk",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Short, bearded craft-workers living in mountains.",
+   "stands_for": "Skill and hidden wealth.",
+   "interpretations": [
+    "Tolkien drew on the Norse dvergar."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "dwarf",
+   "class": "folk",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 6,
+    "elu": 5,
+    "ali": 1,
+    "ali_range": [
+     -2,
+     3
+    ],
+    "int": 7,
+    "soc": 4
+   },
+   "map": {
+    "region": "caves",
+    "area": "mines"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Master smiths who made Mjolnir and other treasures; stout bearded miners come from later tales.",
+   "wiki": {
+    "summary": "Dwarves are skilled beings of earth and mountain in Norse and Germanic tradition.",
+    "origin_and_history": "Norse texts call them dvergar. Snorri Sturluson wrote that they arose from the flesh of the giant Ymir and were then given reason.",
+    "stories_and_traits": "They are master smiths: they forged Thor's hammer Mjölnir. They could be helpful, greedy or dangerous. The line between dwarves and elves was often blurry.",
+    "today": "The bearded miners of Snow White and Tolkien's dwarves shape the modern picture.",
+    "think_about_it": "Why might people have imagined the best smiths living inside mountains?",
+    "sources": [
+     "https://www.worldhistory.org/article/1695/elves--dwarves-in-norse-mythology"
+    ]
+   },
+   "cat": "humanoid"
+  }
+ },
+ {
+  "id": "ifrit",
+  "eintrag": {
+   "name": "Ifrit / Marid",
+   "native": null,
+   "culture": "Arabic and Islamic tradition",
+   "category": "jinn",
+   "region_group": "Middle East",
+   "region": "persia_and_arab_world",
+   "description": "Powerful types of jinn; an ifrit is strong and cunning, a marid especially defiant.",
+   "stands_for": "Pride and the limits of power.",
+   "interpretations": [
+    "An 'ifrit from the jinn' is mentioned in the Qur'an, in the story of Solomon and the throne of Sheba.",
+    "In Islamic belief jinn have free will, so they can be believers or not; the ranks are a later elaboration."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "ifrit",
+   "class": "shadow",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 8,
+    "elu": 5,
+    "ali": -3,
+    "int": 7,
+    "soc": 4
+   },
+   "map": {
+    "region": "caves",
+    "area": "labyrinth"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Powerful, rebellious class of jinn, later strongly tied to fire.",
+   "wiki": {
+    "summary": "An ifrit is a particularly powerful and often fierce being among the jinn.",
+    "origin_and_history": "The word appears in the Quran as a description of one of the jinn. Later storytelling treated the ifrit as a kind of its own.",
+    "stories_and_traits": "Ifrits are linked with smoke, fire and the underworld. They are usually dangerous but not always purely evil. A famous spirit in 'The Fisherman and the Jinni' from the Thousand and One Nights is outwitted by a clever man.",
+    "today": "Ifrits are familiar fire creatures in games such as Final Fantasy.",
+    "think_about_it": "How can cleverness beat strength? Think of an example.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Ifrit"
+    ]
+   },
+   "cat": "jinn"
+  }
+ },
+ {
+  "id": "ahmaran",
+  "eintrag": {
+   "name": "Şahmaran",
+   "native": null,
+   "culture": "Anatolia (Turkish and Kurdish)",
+   "category": "snake queen",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Half-woman, half-snake queen of snakes who shares wisdom with a human and is betrayed.",
+   "stands_for": "Wisdom, secrecy and betrayal.",
+   "interpretations": [
+    "Popular in Turkish and Kurdish art and in home decoration; the tale warns about keeping trust."
+   ],
+   "sources": [],
+   "research_note": "Check Anatolian and Kurdish tale versions."
+  },
+  "spiel": {
+   "creature_sim_id": "ahmaran",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 3,
+    "elu": 6,
+    "ali": 4,
+    "int": 9,
+    "soc": 3
+   },
+   "map": {
+    "region": "caves",
+    "area": "deep_caves"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Half-woman, half-snake queen of snakes who shares wisdom with a human and is betrayed.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "devi",
+  "eintrag": {
+   "name": "Devi",
+   "native": null,
+   "culture": "Georgian",
+   "category": "giants",
+   "region_group": "Caucasus",
+   "region": "caucasus",
+   "description": "Multi-headed giants or ogres who guard treasure and are defeated by heroes.",
+   "stands_for": "Brute force and the hero's cunning.",
+   "interpretations": [
+    "Related to the Persian div."
+   ],
+   "sources": [],
+   "research_note": "Thin sourcing in my entry; details written from memory. Check Georgian, Armenian and Ossetian folklore collections and ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "devi",
+   "class": "folk",
+   "cat": "giant",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 8,
+    "elu": 3,
+    "ali": -3,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "caves",
+    "area": "deep_caves"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Multi-headed giants or ogres who guard treasure and are defeated by heroes.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "oni",
+  "eintrag": {
+   "name": "Oni",
+   "native": null,
+   "culture": null,
+   "category": "demon",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Horned ogres with fangs and clubs, usually red or blue.",
+   "stands_for": "Disaster, disease, social outsiders and inner passions.",
+   "interpretations": [
+    "The word may derive from 'on' (hidden), a invisible malevolent force.",
+    "Associated with the northeast 'demon gate' (kimon) from Chinese geomancy, the unlucky direction.",
+    "Setsubun bean-throwing drives out oni and ill luck each spring.",
+    "In some tales oni represent bandits or foreigners; in Noh theater, jealous women become oni (as in the Hannya mask), symbolizing passion that destroys."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "oni",
+   "class": "shadow",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 9,
+    "elu": 4,
+    "ali": -3,
+    "ali_range": [
+     -4,
+     2
+    ],
+    "int": 4,
+    "soc": 4
+   },
+   "map": {
+    "region": "caves",
+    "area": "deep_caves"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Horned ogres with iron clubs; driven off with beans at Setsubun; some turn protector.",
+   "wiki": {
+    "summary": "Oni are horned ogre-like beings of Japanese folklore.",
+    "origin_and_history": "They appear in old legends such as the story of the hero Momotaro.",
+    "stories_and_traits": "Oni often have red or blue skin, carry metal clubs and wear tiger skin. At the Setsubun festival people throw beans and shout for the oni to go out and good luck to come in.",
+    "today": "Today they are often drawn as cute or comical.",
+    "think_about_it": "If you could drive one bad thing out of your home with beans, what would it be?",
+    "sources": [
+     "https://www.nippon.com/en/articles/print/14043"
+    ]
+   },
+   "cat": "demon"
+  }
+ }
+]

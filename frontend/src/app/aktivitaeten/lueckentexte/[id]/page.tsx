@@ -4,6 +4,8 @@ import { useParams, useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, LueckentextGap, LueckentextSessionOut, LueckentextSetDetail } from "@/lib/api";
 import { SitzungListe, SitzungAktion, type SitzungEintrag } from "@/components/sitzung/SitzungListe";
+import { SimFelder, type Katalog } from "@/components/vorlagen/SimFelder";
+import { SIM_STATIONEN } from "@/components/exitgame/SimStation";
 import { parseUploadError } from "@/lib/uploadError";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/contexts/ToastContext";
@@ -65,6 +67,11 @@ export default function LueckentextDetailPage() {
 
   // Teachers may edit any set; students only shared-pool (student-authored) sets.
   const canEdit = isTeacher || (!!set && set.created_by_student != null);
+
+  // Werkzeuge (Simulationen) samt erlaubter Einstellungen — dieselbe Liste wie an TaskCrawler-Aufgaben.
+  const { data: katalog } = useQuery<Katalog>({
+    queryKey: ["exitgame-katalog"], queryFn: api.exitgame.katalog, staleTime: Infinity, enabled: canEdit,
+  });
 
   const [draft, setDraft] = useState<Draft | null>(null);
   useEffect(() => { if (set) setDraft(toDraft(set)); }, [set]);
@@ -174,6 +181,7 @@ export default function LueckentextDetailPage() {
               <th className="text-left p-2">Antwort</th>
               <th className="text-left p-2">Typ</th>
               <th className="text-left p-2">Schwierigkeit</th>
+              <th className="text-left p-2">Werkzeug</th>
             </tr>
           </thead>
           <tbody>
@@ -183,6 +191,7 @@ export default function LueckentextDetailPage() {
                 <td className="p-2">{g.answer}</td>
                 <td className="p-2">{g.type}</td>
                 <td className="p-2">{g.difficulty}</td>
+                <td className="p-2">{g.sim ? `${SIM_STATIONEN[g.sim.tool]?.icon ?? "🧪"} ${SIM_STATIONEN[g.sim.tool]?.name ?? g.sim.tool}` : "—"}</td>
               </tr>
             ))}
           </tbody>
@@ -306,6 +315,12 @@ export default function LueckentextDetailPage() {
                   + Antwortmöglichkeit
                 </button>
               </div>
+            )}
+            {/* Wie an TaskCrawler-Aufgaben: ein Symbol neben der Lücke öffnet die
+                Simulation, danach geht es zurück zur Lücke. */}
+            {katalog && (
+              <SimFelder sim={g.sim ?? undefined} katalog={katalog}
+                onChange={sim => patchGap(idx, { sim: sim ?? null })} />
             )}
           </div>
         ))}

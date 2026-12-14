@@ -1,0 +1,261 @@
+{
+  "leanan-s-dhe": {
+    "frage": {
+      "de": "Was wächst im Wald, klingt in der Stadt und verdient seinem Herrn so manche Münze?",
+      "en": "What grows in the wood, sounds in the town, and earns its master many a pound?"
+    },
+    "antworten": {
+      "de": [
+        "Eine Geige",
+        "Eine Axt",
+        "Eine Glocke"
+      ],
+      "en": [
+        "A fiddle",
+        "An axe",
+        "A bell"
+      ]
+    },
+    "geloest": {
+      "de": "Schön erkannt. In ihrem Holz schläft ein Lied, das noch niemand gehört hat.",
+      "en": "Beautifully seen. In its wood sleeps a song that nobody has heard yet."
+    },
+    "falsch": {
+      "de": "Nein. Lausche noch einmal in dich hinein.",
+      "en": "No. Listen within yourself once more."
+    },
+    "herkunft": {
+      "de": "Irisches Volksrätsel aus der Schools’ Collection (Grafschaft Donegal)",
+      "en": "Irish folk riddle from the Schools’ Collection (County Donegal)"
+    },
+    "quelle": "https://duchas.ie/en/cbes/4428298/4392853/4476086"
+  },
+  "hulduf-lk": {
+    "frage": {
+      "de": "Wer ist der Große, der über die Erde zieht und Wald und Wasser verschluckt? Er fürchtet den Wind, aber keinen Menschen, und legt sich mit der Sonne an.",
+      "en": "Who is the great one who passes over the earth, swallowing wood and water? He fears the wind but no man, and picks a fight with the sun."
+    },
+    "antworten": {
+      "de": [
+        "Der Nebel",
+        "Das Feuer",
+        "Die Nacht"
+      ],
+      "en": [
+        "The fog",
+        "Fire",
+        "Night"
+      ]
+    },
+    "geloest": {
+      "de": "Richtig. In ihm bleiben wir verborgen. Geh ruhig weiter, aber leise.",
+      "en": "Right. In it we stay hidden. Go on your way, but quietly."
+    },
+    "falsch": {
+      "de": "Leider nein. Sei freundlich zu den Steinen und denk noch einmal nach.",
+      "en": "I am afraid not. Be kind to the stones and think again."
+    },
+    "herkunft": {
+      "de": "Altnordisches Rätsel des Gestumblindi aus der isländischen Hervarar saga",
+      "en": "Old Norse riddle of Gestumblindi from the Icelandic Hervarar saga"
+    },
+    "quelle": "https://www.germanicmythology.com/FORNALDARSAGAS/HervararSagaTunstall.html"
+  },
+  "korrigan": {
+    "frage": {
+      "de": "Ich bin immer auf dem Weg zu dir und komme doch nie an. Bin ich endlich da, trage ich schon einen anderen Namen. Wer bin ich?",
+      "en": "I am always on my way to you, yet I never arrive. When I am here at last, I already bear another name. Who am I?"
+    },
+    "antworten": {
+      "de": [
+        "Der morgige Tag",
+        "Der Horizont",
+        "Der Wind"
+      ],
+      "en": [
+        "Tomorrow",
+        "The horizon",
+        "The wind"
+      ]
+    },
+    "geloest": {
+      "de": "Ha, richtig! Wir sehen ihn schon, bevor er da ist. Und jetzt tanz mit uns!",
+      "en": "Ha, right! We see it before it is here. And now dance with us!"
+    },
+    "falsch": {
+      "de": "Falsch gedacht. Geh uns aus dem Weg und rate noch einmal.",
+      "en": "Wrongly thought. Step out of our way and guess again."
+    }
+  },
+  "tylwyth-teg": {
+    "frage": {
+      "de": "Rate, wer es ist: erschaffen vor der großen Flut, ein starkes Geschöpf ohne Fleisch und ohne Knochen, ohne Kopf und ohne Füße, im Feld und im Wald.",
+      "en": "Guess who it is: created before the Flood, a strong creature without flesh, without bone, without head and without feet, in the field and in the wood."
+    },
+    "antworten": {
+      "de": [
+        "Der Wind",
+        "Das Meer",
+        "Der Schatten"
+      ],
+      "en": [
+        "The wind",
+        "The sea",
+        "The shadow"
+      ]
+    },
+    "geloest": {
+      "de": "Genau! Er spielt uns auf, wenn wir im Ring tanzen. Das gefällt uns.",
+      "en": "Exactly! It plays for us when we dance in the ring. We like that."
+    },
+    "falsch": {
+      "de": "Nein. Bleib ein Weilchen, tanz mit uns und rate noch einmal.",
+      "en": "No. Stay a while, dance with us and guess again."
+    },
+    "herkunft": {
+      "de": "Walisisches Rätselgedicht vom Wind, dem Barden Taliesin zugeschrieben",
+      "en": "Welsh riddle poem about the wind, attributed to the bard Taliesin"
+    },
+    "quelle": "https://poetry-chaikhana.com/Poets/T/Taliesin/APoemforWind/index.html"
+  },
+  "ratatoskr": {
+    "frage": {
+      "de": "Ich habe keine Beine und laufe doch von Mund zu Ohr. Je weiter ich laufe, desto größer werde ich. Ob ich wahr bin, fragt keiner. Was bin ich?",
+      "en": "I have no legs, yet I run from mouth to ear. The farther I run, the bigger I grow. Nobody asks whether I am true. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Ein Gerücht",
+        "Ein Lied",
+        "Ein Schneeball"
+      ],
+      "en": [
+        "A rumour",
+        "A song",
+        "A snowball"
+      ]
+    },
+    "geloest": {
+      "de": "Richtig! Du kennst mein Handwerk. Aber sag es bloß nicht dem Adler!",
+      "en": "Right! You know my trade. But whatever you do, do not tell the eagle!"
+    },
+    "falsch": {
+      "de": "Nein, nein! Psst, ich habe gehört, du kannst das besser.",
+      "en": "No, no! Psst, I heard you can do better than that."
+    }
+  },
+  "aos-s": {
+    "frage": {
+      "de": "So rund wie ein Apfel, so tief wie ein Becher, und alle Pferde des Königs ziehen es nicht herauf. Was ist das?",
+      "en": "As round as an apple, as deep as a cup, and all the king’s horses could not pull it up. What is it?"
+    },
+    "antworten": {
+      "de": [
+        "Ein Brunnen",
+        "Ein Baumstumpf",
+        "Der Mond"
+      ],
+      "en": [
+        "A well",
+        "A tree stump",
+        "The moon"
+      ]
+    },
+    "geloest": {
+      "de": "Wohl gesprochen. Auch ein Brunnen ist ein alter Ort. Tritt achtsam.",
+      "en": "Well spoken. A well, too, is an old place. Tread carefully."
+    },
+    "falsch": {
+      "de": "Noch nicht, Reisende. Sieh dich an diesem alten Ort gut um.",
+      "en": "Not yet, traveller. Look carefully about you in this old place."
+    },
+    "herkunft": {
+      "de": "Irisches Volksrätsel aus der Schools’ Collection (Grafschaft Donegal)",
+      "en": "Irish folk riddle from the Schools’ Collection (County Donegal)"
+    },
+    "quelle": "https://duchas.ie/en/cbes/4493753/4416645"
+  },
+  "elf": {
+    "frage": {
+      "de": "Eine Motte fraß Wörter. Wie seltsam: Ein Wurm verschlang im Dunkeln das Lied eines Menschen, und doch war der Dieb um kein Wort klüger. Wer ist der Dieb?",
+      "en": "A moth ate words. How strange: a worm in the dark swallowed a man’s song, and yet the thief was not one word the wiser. Who is the thief?"
+    },
+    "antworten": {
+      "de": [
+        "Der Bücherwurm",
+        "Der Papagei",
+        "Das Echo"
+      ],
+      "en": [
+        "The bookworm",
+        "The parrot",
+        "The echo"
+      ]
+    },
+    "geloest": {
+      "de": "Klug! Wer Wörter nur verschlingt, wird nicht weise. Du aber denkst nach.",
+      "en": "Clever! Whoever merely devours words does not grow wise. But you think."
+    },
+    "falsch": {
+      "de": "Nicht doch. Du siehst nur, was du dir vorstellst. Schau noch einmal hin.",
+      "en": "Not so. You see only what you imagine. Look again."
+    },
+    "herkunft": {
+      "de": "Altenglisches Rätsel aus dem Exeter-Buch (Rätsel 47)",
+      "en": "Old English riddle from the Exeter Book (Riddle 47)"
+    },
+    "quelle": "https://theriddleages.com/riddles/post/exeter-riddle-47/"
+  },
+  "fairy": {
+    "frage": {
+      "de": "Ich koste nichts und bin doch viel wert. Wer mich gibt, wird nicht ärmer, und wer mich vergisst, macht sich keine Freunde. Was bin ich?",
+      "en": "I cost nothing, yet I am worth a great deal. Whoever gives me grows no poorer, and whoever forgets me makes no friends. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Ein Dankeschön",
+        "Eine Goldmünze",
+        "Ein Geheimnis"
+      ],
+      "en": [
+        "A thank-you",
+        "A gold coin",
+        "A secret"
+      ]
+    },
+    "geloest": {
+      "de": "Ha, genau! Und gern geschehen. Höflichkeit ist bei uns die halbe Zauberei.",
+      "en": "Ha, exactly! And you are welcome. With us, politeness is half the magic."
+    },
+    "falsch": {
+      "de": "Hm, nein. Aber du hast freundlich geraten, also versuch es noch einmal.",
+      "en": "Hm, no. But you guessed politely, so try again."
+    }
+  },
+  "nature-spirit": {
+    "frage": {
+      "de": "Ich bleibe mein Leben lang an einem Ort und sehe doch hundert Sommer. Ich trage viele Ringe, aber keinen Finger. Vögel wohnen bei mir und zahlen keine Miete. Was bin ich?",
+      "en": "I stay in one place all my life, yet I see a hundred summers. I wear many rings but have no finger. Birds live with me and pay no rent. What am I?"
+    },
+    "antworten": {
+      "de": [
+        "Ein alter Baum",
+        "Ein Berg",
+        "Ein Brunnen"
+      ],
+      "en": [
+        "An old tree",
+        "A mountain",
+        "A well"
+      ]
+    },
+    "geloest": {
+      "de": "Genau. Jeder Ring ist ein Jahr an meinem Ort. Achte ihn, dann achte ich dich.",
+      "en": "Exactly. Each ring is a year in my place. Respect it, and I respect you."
+    },
+    "falsch": {
+      "de": "Nein. Bleib eine Weile still an meinem Ort, dann weißt du es.",
+      "en": "No. Stay quietly in my place for a while, and you will know."
+    }
+  }
+}

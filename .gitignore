@@ -52,6 +52,10 @@ frontend/node_modules/
 frontend/.next/
 frontend/coverage/
 frontend/tsconfig.tsbuildinfo
+# erzeugt next dev/build/typegen neu (laut Next-Doku nicht ins Repo)
+frontend/next-env.d.ts
+# Vite-Zwischenspeicher der Vorschauen (frontend/.vorschau)
+.vite/
 
 # root package / node_modules (screenshots helper etc.)
 node_modules/
@@ -97,3 +101,9 @@ data/karten/ebenen/.namen/
 
 # graphify knowledge graph (local, rebuild with /graphify)
 graphify-out/
+
+# Verworfene Bilder der Bildgenerierung (lokal)
+data/bestiarium/*verworfen*/
+
+# Bestiarium-Musik: WAV-Zwischenstände (mit themen.py neu erzeugbar)
+scripts/bestiarium/musik/themen/*.wav

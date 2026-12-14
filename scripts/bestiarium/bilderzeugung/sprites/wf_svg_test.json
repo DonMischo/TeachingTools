@@ -1,0 +1,6 @@
+{
+ "1": {"class_type": "LoadImage", "inputs": {"image": "sprites_in/butzemann.png"}, "_meta": {"title": "Creature card image"}},
+ "2": {"class_type": "FLUnlimitedSVGModelLoader", "inputs": {"download_if_missing": false, "precision": "bf16", "cuda_graphs": true}, "_meta": {"title": "Load Unlimited-SVG"}},
+ "3": {"class_type": "FLUnlimitedSVGVectorize", "inputs": {"model": ["2", 0], "images": ["1", 0], "seed": 0, "temperature": 0.6, "max_new_tokens": 20000, "crop_to_image": true}, "_meta": {"title": "Vectorize to SVG"}},
+ "4": {"class_type": "FLUnlimitedSVGSave", "inputs": {"svg": ["3", 0], "filename_prefix": "sprites/butzemann_test"}, "_meta": {"title": "Save SVG"}}
+}

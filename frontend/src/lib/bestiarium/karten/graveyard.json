@@ -11,17 +11,17 @@
   "TT:|:::::HHHHH:TKK::|:::::::,:::T:TT:VVuXuuuuXVVVVVVVT",
   "TT:|:::::HHHHH::::::|:::RRT:,::::RR::VuuuuuyuuuuuuVVVT",
   "TT:|::::T::::::::::T|T:TRRTT,,,,,,R::VuuuuuuuuuuuuuVVT",
-  "TT:|:GG:GG::::GG:GG:|::::TT:,T::::TT:VuuuuuuuuuuuuuuVT",
+  "TT:|:GG:GG::::GG:GG:|::::TT:,T::::TT:Vuuuuuuuuuuuuuu,,",
   "TT:|:GG:GG::::GG:GG:|:::::O:,::::::::VVuuuuuuuuuuuuXVT",
   "TT:|::T:::::::::::::|T::x:::,:::::::OVVVuuuuuuuyuuuuVT",
   "TT:|:GG:GG::::GG:GG:|:T:::::,xT::::::VVVVuuyuuuuuuuuVT",
   "TT:|:GG:GG::::GG:GG:|:::::TT,:T::::::VVVVVVuuuuuuuuuVT",
   "TT:|::::::::::::::::|::::T::,:::::T::VVVVVVuVuuuuuuuVT",
-  "TT:|::::::::::::T:::|:::::x:,T:::TT:TVVVVVVuVuuuuuuuVT",
+  "TT:|::::::::::::T:::|:::::x:,:::::T:TVVVVVVuVuuuuuuuVT",
   "TT:||||||||,,||||||||T::::::,::::::KKVVVVVuuuVuuuuuVVT",
   "TT:::::::::,::::::::T:TRR::T,:::::TKKVVuXuuuuuuuuuVVVT",
   "TT:T:::::::,:::::::::::RR::T,::::::::VVuuyuuuuuuVVVVVT",
-  "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,uuuuuuuuuyuVVVVT",
+  ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,uuuuuuuuuyuVVVVT",
   "TT::::::,:T:::::T::::::::::x,::::RR:TVVuuuuuuuuuVVVVVT",
   "TT::::::,::::::::T::::O:::::,O::TRR::VVuuuuuuuuuVVVVVT",
   "TT::::::,:::::::::::::::::TT,:::x::::VVVVVuuuVuuuVVVVT",
@@ -38,8 +38,8 @@
   "TT:|::::::::::|O:FF::O::::::,:::T:T::VVuuuuuVVVVVVVVVT",
   "TT:||||||||||||::::T:T:::::O,::::::T:VVVVuVVVVVVVVVVVT",
   "TT::T:::::::::::::T::::T::::,:::T::T:VVVVVVVVVVVVVVVVT",
-  "TTTTTTTT::TT:TTTTOTTOTTTT:TTTTTTTTTTTVVVVVVVVVVVVVVVVT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTT::TT:TTTTOTTOTTTT:TT,TTTTTTTTVVVVVVVVVVVVVVVVT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT,TTTTTTTTTTTTTTTTTTTTTTTTT"
  ],
  "gebiete": {
   "graves": [
@@ -222,5 +222,68 @@
   2,
   19
  ],
- "bild": "/bestiarium/karten/graveyard.png"
+ "bild": "/bestiarium/karten/graveyard.png",
+ "stein": [
+  31,
+  17
+ ],
+ "ausgaenge": [
+  {
+   "p": [
+    28,
+    37
+   ],
+   "ziel": "village",
+   "an": [
+    43,
+    1
+   ]
+  },
+  {
+   "p": [
+    0,
+    19
+   ],
+   "ziel": "castle",
+   "an": [
+    46,
+    31
+   ]
+  },
+  {
+   "p": [
+    53,
+    9
+   ],
+   "ziel": "caves",
+   "an": [
+    1,
+    19
+   ]
+  }
+ ],
+ "tueren": [
+  {
+   "p": [
+    11,
+    8
+   ],
+   "ziel": "graveyard-haus0",
+   "name": {
+    "de": "Kapelle",
+    "en": "Chapel"
+   }
+  },
+  {
+   "p": [
+    16,
+    7
+   ],
+   "ziel": "graveyard-gruft0",
+   "name": {
+    "de": "Gruft",
+    "en": "Crypt"
+   }
+  }
+ ]
 }

@@ -27,13 +27,13 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import * as THREE from "three";
 import {
-  ZELLE, feldBei, feldMitte, freiWeg, freieStrecke, istFrei, ortBei, ortMitte, schiebeHeraus,
+  NAH, ZELLE, bruckenPflicht, feldBei, feldMitte, freiWeg, freieStrecke, istFrei, ortBei, ortMitte, schiebeHeraus,
   type FreiOrt, type FreiPlan,
 } from "@/lib/gebaeude/frei";
 import type { Objekt } from "@/lib/gebaeude/objekte";
 import {
-  BLOCK_ZIEL, KAMPF_NAME, KONTER_ZIEL, SAMMEL_NAME, kampfFuer, sammelFuer, ZEITEN, kampfEingabe, kampfLoslassen, kampfSchritt, neuerKampf,
-  taktStelle, taktTreffer, type Kampf, type KampfArt, type Stufe, type Taste,
+  BLOCK_ZIEL, KAMPF_NAME, KEIN_KAMPF, KONTER_ZIEL, SAMMEL_NAME, kampfFuer, sammelFuer, ZEITEN, kampfEingabe, kampfLoslassen, kampfSchritt, neuerKampf,
+  hiebImTakt, taktStelle, taktTreffer, type Kampf, type KampfArt, type Stufe, type Taste,
 } from "@/lib/gebaeude/kampf";
 import { tickMonster } from "@/lib/angriffe/monsterLader";
 import { STANDARD_AVATAR, baueAvatar, type Avatar } from "../avatar";
@@ -48,6 +48,9 @@ import { neueSicht, type Sicht } from "./sicht";
 import { kachelName, useBausatz } from "../bausatz";
 import { REZEPT } from "./bauwelt";
 import { THEMA, istStumm, setzeStumm, spieleThema, stoppeMusik } from "./musik";
+import { DREHEN, GEHEN, RENNEN, RUECKWAERTS, SICHTFELD, schwenkeHinter, stelleDraufsicht, stelleSchulter, zieheSchulter, zoomeSchulter } from "./schulter";
+import { Riss } from "@/lib/angriffe/riss";
+import { wenigerBewegung } from "@/lib/challenge/bewegung";
 
 interface Props {
   plan: FreiPlan;
@@ -62,7 +65,12 @@ interface Props {
   avatar?: Avatar;
   /** je Abschnitt: bewacht ein Boss das Tor? */
   waechter?: boolean[];
-  /** im TaskCrawler vorgegebene Minispiele: je Abschnitt und Station bzw. je Tor (fehlt = reihum; an Info-Stationen = Erz) */
+  /**
+   * Wann der Boss aus seinem Riss steigt (vorher steht keiner da): »tor« beim ersten Herankommen an das verschlossene Tor
+   * (TaskCrawler: dann wird um das Tor gekämpft), »innerstes« erst am offenen Tor, unmittelbar vor dem Kampf dahinter (Bestiarium-Verlies)
+   */
+  erscheint?: "tor" | "innerstes";
+  /** im TaskCrawler vorgegebene Minispiele: je Abschnitt und Station bzw. je Tor (fehlt = reihum; an Info-Stationen = Erz; »keins« = ohne) */
   kaempfe?: (string | undefined)[][];
   bosse?: (string | undefined)[];
   /** Tastatur und Zeiger an (aus, solange z. B. ein Aufgabenfenster offen ist) */
@@ -75,8 +83,10 @@ interface Props {
   gegenschlag?: number;
   /** wie schwer die kleinen Kämpfe vor den Aufgaben sind (aus = ohne) */
   stufe?: Stufe;
-  /** Ausgang eines kleinen Kampfes: gewonnen?, Reaktionszeit beim Ausweichen */
-  onKampf?: (gut: boolean, art: KampfArt, reaktion: number | null) => void;
+  /** Eigene Beschriftung des Knopfs an einer Station (Bestiarium: bestanden, gesperrt, leer); undefined: die übliche */
+  ortText?: (ort: FreiOrt) => string | undefined;
+  /** Ausgang eines kleinen Kampfes: gewonnen?, Reaktionszeit beim Ausweichen, wo gekämpft wurde */
+  onKampf?: (gut: boolean, art: KampfArt, reaktion: number | null, ort: FreiOrt) => void;
   /** Sammelspiel an einer Info-Station gelungen oder nicht */
   onSammeln?: (gut: boolean, art: KampfArt) => void;
   onAnkunft: (ort: FreiOrt) => void;
@@ -124,7 +134,6 @@ const SIEG: Record<KampfArt, string> = {
 const KARTE_PX = 150;
 const ZUSTAND_FARBE: Record<RaumZustand, string> = { offen: "#f59e0b", geloest: "#22c55e", info: "#60a5fa", gelesen: "#94a3b8" };
 
-const GEHEN = 6.2, RENNEN = 9.5, DREHEN = 2.3;
 const RADIUS = 0.42;
 /** Wegabkürzungen halten so viel Abstand zur Wand; ab dieser Nähe zum Wegpunkt wird eingelenkt; Wendegeschwindigkeit (rad/s) */
 const ABSTAND_WAND = 0.62, KURVE = 1.3, WENDE = 7;
@@ -139,7 +148,7 @@ const TON: Record<Marke["ton"], string> = {
 };
 
 export default function FreiWelt({
-  plan, stock, zustaende, zielOffen, objekte, stile, avatar = STANDARD_AVATAR, waechter, kaempfe, bosse, aktiv, auftrag, seed, gegenschlag = 0, stufe = "mittel", onKampf, onSammeln, onAnkunft,
+  plan, stock, zustaende, zielOffen, objekte, stile, avatar = STANDARD_AVATAR, waechter, erscheint = "tor", kaempfe, bosse, aktiv, auftrag, seed, gegenschlag = 0, stufe = "mittel", ortText, onKampf, onSammeln, onAnkunft,
 }: Props) {
   const huelle = useRef<HTMLDivElement>(null);
   const [fehler, setFehler] = useState(false);
@@ -191,7 +200,7 @@ export default function FreiWelt({
 
   // Alles, was die Zeichenschleife liest, steht in einem Ref.
   const lage = useRef({
-    plan, stock, aktiv, onAnkunft, guete, zustaende, stufe, onKampf, onSammeln, zielOffen, waechter, kaempfe, bosse, oben,
+    plan, stock, aktiv, onAnkunft, guete, zustaende, stufe, onKampf, onSammeln, zielOffen, waechter, erscheint, kaempfe, bosse, oben,
     /** laufender kleiner Kampf, sein Ort und was davon schon geschehen ist */
     duell: null as Kampf | null,
     duellOrt: null as FreiOrt | null,
@@ -209,10 +218,16 @@ export default function FreiWelt({
     kamAnteil: 1,
     /** Sekunden bis zum Kampfbeginn */
     vorlauf: 0,
-    /** kurze Szene (Kampfbeginn, letzter Hieb): danach öffnet sich der Ort */
-    warte: null as { rest: number; ort: FreiOrt } | null,
+    /** kurze Szene (Kampfbeginn, letzter Hieb, Auftritt des Wächters): danach öffnet sich der Ort, oder es geschieht `dann` */
+    warte: null as { rest: number; ort: FreiOrt; dann?: () => void } | null,
+    /** Ebenen, deren Wächter schon aus seinem Riss gestiegen ist; vorher steht keiner am Tor */
+    erschienen: new WeakSet<object>(),
+    /** der Wächter steigt gerade aus dem Riss (lib/angriffe/riss.ts); steig: Sekunden seit der Zündung (−1: noch davor) */
+    auftritt: null as { riss: Riss; ebene: object; steig: number; x: number; z: number } | null,
     /** Wegpunkte (Welt) für das Laufen per Klick oder Auftrag */
     pfad: [] as [number, number][],
+    /** Pflicht-Wegpunkte (Brückenenden): Abkürzen und Kurvenschneiden lassen sie stehen */
+    pflicht: new Set<[number, number]>(),
     /** an diesem Ort soll der Weg enden */
     pfadOrt: null as FreiOrt | null,
     tasten: new Set<string>(),
@@ -247,12 +262,14 @@ export default function FreiWelt({
     marken: [] as Marke[],
     setNah, setGuete, setHiebe, setVorlauf, setKampf, setDuell, setVolltreffer, setOben, setSammelt, setNochmal,
   });
-  Object.assign(lage.current, { plan, stock, aktiv, onAnkunft, guete, zustaende, stufe, onKampf, onSammeln, zielOffen, waechter, kaempfe, bosse, oben });
+  Object.assign(lage.current, { plan, stock, aktiv, onAnkunft, guete, zustaende, stufe, onKampf, onSammeln, zielOffen, waechter, erscheint, kaempfe, bosse, oben });
 
   const drei = useRef<{
     szene: THREE.Scene; land: THREE.Group; orte: THREE.Group; spieler: THREE.Group;
     himmel: THREE.HemisphereLight; sonne: THREE.DirectionalLight; fackel: THREE.PointLight;
     nebel: THREE.FogExp2; maler: Maler; sonneVon: THREE.Vector3;
+    /** Licht des Risses, aus dem der Wächter steigt (sonst aus) */
+    rissLicht: THREE.PointLight;
     /** Splitter sprühen von einem Punkt aus */
     spritze: (x: number, y: number, z: number, farbe: number, anzahl: number) => void;
   } | null>(null);
@@ -292,8 +309,41 @@ export default function FreiWelt({
   const wartetAufStart = (ort: FreiOrt) => {
     const l = lage.current;
     if (l.stufe === "aus") return false;
-    if (ort.art === "raum") return l.zustaende[l.stock]?.[ort.raum] === "offen";
-    return ort.art === "ziel" && !!l.waechter?.[l.stock] && !l.zielOffen[l.stock];
+    if (ort.art === "raum") return l.zustaende[l.stock]?.[ort.raum] === "offen" && l.kaempfe?.[l.stock]?.[ort.raum] !== KEIN_KAMPF;
+    return ort.art === "ziel" && !!l.waechter?.[l.stock] && !l.zielOffen[l.stock] && l.bosse?.[l.stock] !== KEIN_KAMPF;
+  };
+
+  /**
+   * Der Wächter am verschlossenen Tor (bzw. mit »innerstes« der Boss am offenen) erscheint beim ersten Herankommen: Er steigt aus einem Riss (lib/angriffe/riss.ts,
+   * derselbe Zauber wie der Elementar-Angriff »Riss«). Danach betritt die Figur das Tor, wenn `gleich` oder kein Startknopf nötig ist.
+   * true: der Auftritt läuft.
+   */
+  const rufeWaechter = (ort: FreiOrt, gleich: boolean) => {
+    const l = lage.current, d = drei.current, eb = l.plan.ebenen[l.stock];
+    const offen = !!l.zielOffen[l.stock];
+    if (!d || ort.art !== "ziel" || !l.waechter?.[l.stock] || offen !== (l.erscheint === "innerstes") || l.erschienen.has(eb)) return false;
+    l.erschienen.add(eb);
+    const boss = ortGruppe(ort)?.userData.ding as THREE.Object3D | undefined;
+    if (!boss || wenigerBewegung()) { if (boss) boss.visible = true; return false; }
+    const p = boss.getWorldPosition(new THREE.Vector3());
+    boss.rotation.y = Math.atan2(l.x - p.x, l.z - p.z);
+    const riss = new Riss({
+      groesse: 2.3, aufladen: 2.2, nachhall: 4, dichte: 0.7, licht: d.rissLicht, lichtStaerke: 40,
+      beiZuendung: () => {
+        // bei der Zündung steht er da (neu nachschlagen: die Orte können inzwischen neu gebaut sein) und brüllt
+        const b = ortGruppe(ort)?.userData.ding as THREE.Object3D | undefined;
+        if (b) { b.visible = true; b.position.y = -2.6; (b.userData.figur as { spiele(art: string): number } | undefined)?.spiele("angriff"); }
+        if (l.auftritt) l.auftritt.steig = 0;
+      },
+    });
+    riss.gruppe.position.set(p.x, (l.hoeheBei?.(p.x, p.z) ?? 0) + 0.03, p.z);
+    d.szene.add(riss.gruppe);
+    l.auftritt?.riss.dispose();
+    l.auftritt = { riss, ebene: eb, steig: -1, x: p.x, z: p.z };
+    l.pfad = []; l.pfadOrt = null; l.tasten.clear(); l.maus = null;
+    schaue(p.x, p.z);
+    l.warte = { rest: riss.zuendung + 1.1, ort, dann: () => { if (gleich || !wartetAufStart(ort)) betrete(ort); } };
+    return true;
   };
 
   /**
@@ -303,6 +353,7 @@ export default function FreiWelt({
   const betrete = (ort: FreiOrt) => {
     const l = lage.current;
     if (l.warte || l.duell) return;
+    if (rufeWaechter(ort, true)) return;
     const eb = l.plan.ebenen[l.stock];
     const schon = l.besucht.get(eb) ?? new Set<string>();
     schon.add(ortSchluessel(ort));
@@ -326,8 +377,11 @@ export default function FreiWelt({
       l.setHiebe(Math.min(HIEBE, l.hiebe));
       schaue(st.position.x, st.position.z);
       const f = figur();
-      const schwung = f ? bewegeAvatar(f, "angriff") : 0;
-      l.hiebSperre = Math.min(HIEB_MAX, Math.max(HIEB_MIN, schwung));
+      // Im Takt ist der Schwung kürzer als der Weg des Zeigers von der Mitte zurück zur Mitte: So trifft man auf dem Hin- und
+      // auf dem Rückweg (beide zählen doppelt). Ohne Takt dauert er, so lange die Bewegung eben dauert.
+      const imTakt = l.stufe !== "aus" ? hiebImTakt(l.stufe) : undefined;
+      const schwung = f ? bewegeAvatar(f, "angriff", imTakt) : 0;
+      l.hiebSperre = imTakt ?? Math.min(HIEB_MAX, Math.max(HIEB_MIN, schwung));
       const erz = st.userData.erz as THREE.Object3D | undefined;
       erz?.scale.setScalar(1 - 0.55 * Math.min(HIEBE, l.hiebe) / HIEBE);
       drei.current?.spritze(st.position.x, 1.2, st.position.z, 0x60a5fa, 10);
@@ -340,18 +394,18 @@ export default function FreiWelt({
       if (ding) ding.rotation.y = Math.atan2(l.x - st.position.x, l.z - st.position.z);
       (ding?.userData.figur as { spiele(art: string): number } | undefined)?.spiele("angriff");
       schaue(st.position.x, st.position.z);
-      if (l.stufe !== "aus") {
+      if (l.stufe !== "aus" && !(ort.art === "raum" && l.kaempfe?.[l.stock]?.[ort.raum] === KEIN_KAMPF)) {
         // kleiner Kampf vor der Frage: wie im TaskCrawler vorgegeben, sonst reihum Konter, Ausweichen, Kombo, Schildblock, Schwachstelle
         const nr = (ort.art === "raum" ? ort.raum : 0) + l.stock;
         beginne(kampfFuer(ort.art === "raum" ? l.kaempfe?.[l.stock]?.[ort.raum] : undefined, nr), ort);
         return;
       }
       l.setKampf(true);
-      l.warte = { rest: 0.9, ort };
+      l.warte = { rest: 0.35, ort };
       return;
     }
     // der Boss am verschlossenen Tor: Runen oder Kräftemessen — vorgegeben oder abwechselnd je Abschnitt
-    if (ort.art === "ziel" && l.stufe !== "aus" && l.waechter?.[l.stock] && !l.zielOffen[l.stock]) {
+    if (ort.art === "ziel" && l.stufe !== "aus" && l.waechter?.[l.stock] && !l.zielOffen[l.stock] && l.bosse?.[l.stock] !== KEIN_KAMPF) {
       const tor = ortGruppe(ort);
       const boss = tor?.userData.ding as THREE.Object3D | undefined;
       if (tor && boss) boss.rotation.y = Math.atan2(l.x - (tor.position.x + boss.position.x), l.z - (tor.position.z + boss.position.z));
@@ -392,7 +446,8 @@ export default function FreiWelt({
     const ziel: [number, number] = ort ? (ort.art === "ziel" ? e.ziel : ort.art === "zurueck" ? e.start : [e.raeume[ort.raum].x, e.raeume[ort.raum].y]) : feld!;
     const von: [number, number] = [feldBei(l.x), feldBei(l.z)];
     if (ort && ortSchluessel(ortBei(e, l.x, l.z, l.stock > 0)) === ortSchluessel(ort)) { if (!wartetAufStart(ort)) betrete(ort); return; }
-    l.pfad = freiWeg(e, von, ziel).map(([x, y]) => [feldMitte(x), feldMitte(y)]);
+    const bp = bruckenPflicht(e, freiWeg(e, von, ziel).map(([x, y]): [number, number] => [feldMitte(x), feldMitte(y)]));
+    l.pfad = bp.pfad; l.pflicht = new Set(bp.pflicht);
     l.pfadOrt = ort;
     l.gewollt = ort ? ortSchluessel(ort) : "";
   };
@@ -449,9 +504,12 @@ export default function FreiWelt({
         splitter.push({ m, v: new THREE.Vector3((Math.random() - 0.5) * 5, 3 + Math.random() * 4, (Math.random() - 0.5) * 5), leben: 0.9 + Math.random() * 0.4 });
       }
     };
-    drei.current = { szene, land, orte, spieler, himmel, sonne, fackel, nebel, maler, sonneVon: new THREE.Vector3(0, 1, 0), spritze };
+    // von Anfang an in der Szene (aus): ein neues Licht hieße, alle Shader neu zu bauen, mitten im Auftritt
+    const rissLicht = new THREE.PointLight(0x7a3cff, 0, 18, 1.5);
+    szene.add(rissLicht);
+    drei.current = { szene, land, orte, spieler, himmel, sonne, fackel, nebel, maler, sonneVon: new THREE.Vector3(0, 1, 0), spritze, rissLicht };
 
-    const kamera = new THREE.PerspectiveCamera(55, 1, 0.2, 500);
+    const kamera = new THREE.PerspectiveCamera(SICHTFELD, 1, 0.2, 500);
     const groesse = () => {
       const b = el.clientWidth || 1, h = el.clientHeight || 1;
       maler.groesse(b, h);
@@ -522,8 +580,7 @@ export default function FreiWelt({
       if (griff.art === "lauf") { if (l.maus) l.maus = { x: ev.clientX, y: ev.clientY }; return; }
       if (griff.weit < 6) return;
       if (l.oben) return; // die Draufsicht bleibt nach Norden ausgerichtet
-      l.blick -= dx * 0.006;
-      l.neigung = Math.max(0.05, Math.min(1.25, l.neigung + dy * 0.004));
+      zieheSchulter(l, dx, dy);
     };
     const los = (ev: PointerEvent) => {
       if (!griff || griff.id !== ev.pointerId) return;
@@ -548,7 +605,7 @@ export default function FreiWelt({
     const rad = (ev: WheelEvent) => {
       if (!lage.current.aktiv) return;
       ev.preventDefault();
-      lage.current.abstand = Math.max(3, Math.min(12, lage.current.abstand * (ev.deltaY > 0 ? 1.1 : 0.9)));
+      zoomeSchulter(lage.current, ev.deltaY);
     };
     flaeche.addEventListener("pointerdown", druck);
     flaeche.addEventListener("pointermove", zug);
@@ -560,7 +617,7 @@ export default function FreiWelt({
     flaeche.addEventListener("contextmenu", keinMenue);
 
     // ── Schleife ──
-    const auge = new THREE.Vector3(), kopf = new THREE.Vector3(), punkt = new THREE.Vector3();
+    const auge = new THREE.Vector3(), punkt = new THREE.Vector3();
     let id = 0, zuletzt = performance.now(), lahm = 0, gemessen = 0, bilder = 0, gelaufen = 0;
     const bild = (jetzt: number) => {
       const roh = (jetzt - zuletzt) / 1000;
@@ -576,7 +633,35 @@ export default function FreiWelt({
       if (l.warte) {
         l.warte.rest -= dt;
         l.pfad = []; l.pfadOrt = null;
-        if (l.warte.rest <= 0) { const ort = l.warte.ort; l.warte = null; l.tasten.clear(); l.setKampf(false); l.onAnkunft(ort); }
+        if (l.warte.rest <= 0) { const w = l.warte; l.warte = null; l.tasten.clear(); l.setKampf(false); if (w.dann) w.dann(); else l.onAnkunft(w.ort); }
+      }
+      // Auftritt des Wächters: der Riss lädt sich auf und zündet, dann steigt er empor (mit kleinem Überschwung);
+      // die Figur tritt zurück und zur Seite, damit sie der Kamera den Riss nicht verdeckt
+      if (l.auftritt) {
+        const a = l.auftritt;
+        const boss = a.ebene === e ? ortGruppe({ art: "ziel" })?.userData.ding as THREE.Object3D | undefined : undefined;
+        if (boss && a.steig >= 0) {
+          a.steig += dt;
+          const k = Math.min(1, a.steig / 0.7) - 1;
+          boss.position.y = -2.6 * (1 - (1 + 2.9 * k ** 3 + 1.9 * k ** 2));
+        }
+        if (a.ebene === e && l.warte && !l.oben) {
+          // Blickrichtung der Kamera (vorn) und quer dazu, auf der Seite, auf der die Figur schon steht
+          const vx = Math.sin(l.blick), vz = Math.cos(l.blick);
+          const seite = Math.sign((l.x - a.x) * vz - (l.z - a.z) * vx) || 1;
+          let sx = a.x - vx * 1.5 + vz * seite * 1.4, sz = a.z - vz * 1.5 - vx * seite * 1.4;
+          // aber nah am Tor bleiben (sonst verschwindet der Knopf zum Herausfordern)
+          const [gx, gz] = ortMitte(e, { art: "ziel" });
+          const vonTor = Math.hypot(sx - gx, sz - gz);
+          if (vonTor > NAH - 0.4) { sx = gx + (sx - gx) * (NAH - 0.4) / vonTor; sz = gz + (sz - gz) * (NAH - 0.4) / vonTor; }
+          const f = Math.min(1, dt * 4);
+          [l.x, l.z] = schiebeHeraus(e, l.x + (sx - l.x) * f, l.z + (sz - l.z) * f, RADIUS);
+        }
+        if (a.ebene !== e || !a.riss.update(dt)) {
+          a.riss.dispose();
+          if (boss) boss.position.y = 0;
+          l.auftritt = null;
+        }
       }
       if (l.duell && l.duellOrt) {
         const k = l.duell, ort = l.duellOrt;
@@ -629,7 +714,7 @@ export default function FreiWelt({
           }
           if (!l.duellSammeln) {
             l.setDuell(bildVon(k, true));
-            l.onKampf?.(k.ergebnis === "gut", k.art, k.reaktion);
+            l.onKampf?.(k.ergebnis === "gut", k.art, k.reaktion, ort);
           }
         } else if (!k.ergebnis && k.stand !== l.duellStand) {
           // etwas Sichtbares hat sich geändert (Treffer, neue Schwachstelle, nächste Rune …)
@@ -684,7 +769,7 @@ export default function FreiWelt({
       } else if (l.pfad.length) {
         // gerade Strecken abkürzen: den fernsten Wegpunkt ansteuern, zu dem nichts im Weg ist
         // (mit Abstand zur Wand: sonst schneidet die Figur Ecken an und prallt ab)
-        while (l.pfad.length > 1 && freieStrecke(e, l.x, l.z, l.pfad[1][0], l.pfad[1][1], ABSTAND_WAND) === 1) l.pfad.shift();
+        while (l.pfad.length > 1 && !l.pflicht.has(l.pfad[0]) && freieStrecke(e, l.x, l.z, l.pfad[1][0], l.pfad[1][1], ABSTAND_WAND) === 1) l.pfad.shift();
         const [zx, zz] = l.pfad[0];
         const rest = Math.hypot(zx - l.x, zz - l.z);
         const weiter = l.pfad.length > 1;
@@ -696,7 +781,7 @@ export default function FreiWelt({
         else {
           vx = (zx - l.x) / rest; vz = (zz - l.z) / rest;
           // kurz vor dem Wegpunkt schon zum nächsten einlenken: runde Kurven statt spitzer Haken
-          if (weiter && rest < KURVE) {
+          if (weiter && rest < KURVE && !l.pflicht.has(l.pfad[0])) {
             const [nx, nz] = l.pfad[1], nl = Math.hypot(nx - l.x, nz - l.z) || 1, w = 1 - rest / KURVE;
             vx = vx * (1 - w) + ((nx - l.x) / nl) * w; vz = vz * (1 - w) + ((nz - l.z) / nl) * w;
           }
@@ -709,24 +794,21 @@ export default function FreiWelt({
           vx = Math.sin(l.richtung); vz = Math.cos(l.richtung);
         }
         // die Kamera schwenkt sacht hinter die Figur
-        if (vx || vz) {
-          let diff = Math.atan2(vx, vz) - l.blick;
-          diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-          l.blick += diff * Math.min(1, dt * 1.6);
-        }
+        if (vx || vz) schwenkeHinter(l, vx, vz, dt);
       } else if (l.oben && (ox || oz)) {
         const n = Math.hypot(ox, oz);
         vx = ox / n; vz = oz / n;
         tempo = (l.tasten.has("shift") ? RENNEN : GEHEN) * Math.min(1, n);
       } else if (!l.oben && vor) {
         vx = Math.sin(l.blick) * vor; vz = Math.cos(l.blick) * vor;
-        tempo = (l.tasten.has("shift") ? RENNEN : GEHEN) * (vor < 0 ? 0.6 : 1) * Math.abs(vor);
+        tempo = (l.tasten.has("shift") ? RENNEN : GEHEN) * (vor < 0 ? RUECKWAERTS : 1) * Math.abs(vor);
         const n = Math.hypot(vx, vz);
         vx /= n; vz /= n;
       }
       const laeuft = tempo > 0 && (vx !== 0 || vz !== 0);
       if (!l.pfad.length) l.richtung = laeuft ? Math.atan2(vx, vz) : null;
       if (laeuft) {
+        const x0 = l.x, z0 = l.z;
         [l.x, l.z] = schiebeHeraus(e, l.x + vx * tempo * dt, l.z + vz * tempo * dt, RADIUS);
         // um die Stationen herum: nicht durch das Objekt laufen
         e.raeume.forEach((_, k) => {
@@ -734,15 +816,22 @@ export default function FreiWelt({
           const ab = Math.hypot(l.x - mx, l.z - mz);
           if (ab < 1.15 && ab > 1e-6) { l.x = mx + ((l.x - mx) / ab) * 1.15; l.z = mz + ((l.z - mz) / ab) * 1.15; }
         });
-        let diff = Math.atan2(vx, vz) - d.spieler.rotation.y;
-        diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-        d.spieler.rotation.y += diff * Math.min(1, dt * 12);
+        // An einer Wand entlang: Die Figur blickt in die Richtung, in die sie wirklich rutscht, nicht in die Wand. Steht sie fest, dreht sie sich nicht.
+        const echtX = l.x - x0, echtZ = l.z - z0, echt = Math.hypot(echtX, echtZ), gewollt = tempo * dt;
+        const blockiert = echt < gewollt * 0.7;
+        if (!(blockiert && echt < gewollt * 0.15)) {
+          const bx = blockiert ? echtX : vx, bz = blockiert ? echtZ : vz;
+          let diff = Math.atan2(bx, bz) - d.spieler.rotation.y;
+          diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+          d.spieler.rotation.y += diff * Math.min(1, dt * (blockiert ? 6 : 12));
+        }
       }
       // Höhe folgt dem Boden (z. B. über eine Brücke), sanft nachgezogen
       const sollY = l.hoeheBei ? l.hoeheBei(l.x, l.z) : 0;
       l.y += (sollY - l.y) * Math.min(1, dt * 12);
       d.spieler.position.set(l.x, l.y, l.z);
-      if (!laeuft && l.warte) schaue(...ortMitte(e, l.warte.ort));
+      if (!laeuft && l.auftritt && l.warte) schaue(l.auftritt.x, l.auftritt.z);
+      else if (!laeuft && l.warte) schaue(...ortMitte(e, l.warte.ort));
       else if (!laeuft && l.duellOrt) schaue(...ortMitte(e, l.duellOrt));
       const figur = d.spieler.children[0];
       if (figur) bewegeAvatar(figur, laeuft ? (tempo > GEHEN + 0.5 ? "rennen" : "lauf") : "idle");
@@ -755,14 +844,17 @@ export default function FreiWelt({
       if (schluessel !== l.drin) {
         l.drin = schluessel;
         l.setNah(ort);
-        if (l.hiebe) { l.hiebe = 0; l.setHiebe(0); }
+        // auch nach fertig abgebautem Erz (dann steht l.hiebe schon auf 0, die Anzeige noch auf voll)
+        l.hiebe = 0; l.setHiebe(0);
         l.hiebSperre = 0;
         // Der Rückweg öffnet sich nur auf Wunsch (E bzw. Knopf), sonst liefe man aus Versehen zurück;
         // ein Erz wartet auf die Hiebe, ein Kampf auf den Startknopf. Alles andere beginnt von selbst.
         // Schon betretene Orte öffnen sich beim Drüberlaufen nicht noch einmal (nur mit E oder wenn man ausdrücklich hingeschickt wurde)
         const erz = ort?.art === "raum" && l.zustaende[l.stock]?.[ort.raum] === "info";
         const schon = !!schluessel && !!l.besucht.get(e)?.has(schluessel) && l.gewollt !== schluessel;
-        if (ort && ort.art !== "zurueck" && l.aktiv && !schon) {
+        // am verschlossenen Tor erscheint beim ersten Mal der Wächter (auch wenn der Kampf erst auf E beginnt)
+        if (ort && l.aktiv && !l.duell && rufeWaechter(ort, false)) { /* Auftritt läuft */ }
+        else if (ort && ort.art !== "zurueck" && l.aktiv && !schon) {
           l.pfad = []; l.pfadOrt = null; l.tasten.clear(); l.maus = null;
           if (!erz && !wartetAufStart(ort)) betrete(ort);
         }
@@ -786,48 +878,12 @@ export default function FreiWelt({
         DURCHSICHT.uDsSichtAn.value = l.oben ? 1 : 0;
       }
       d.nebel.density = l.nebelBasis * (l.oben ? 0.4 : 1);
-      if (l.oben) {
-        const weit = l.abstand * 3.3;
-        kopf.set(l.x, 0.6, l.z);
-        punkt.set(l.x, weit, l.z + weit * 0.62);
-        auge.lerp(punkt, Math.min(1, dt * 10));
-        kamera.position.copy(auge);
-        kamera.lookAt(auge.x, 0.6, auge.z - weit * 0.62);
-      } else {
-      // Kamera über der Schulter; Wände halten sie auf
-      kopf.set(l.x, 2.1 + l.y, l.z);
-      let flach = Math.cos(l.neigung) * l.abstand, steil = Math.sin(l.neigung) * l.abstand;
-      const decke = l.deckeBei ? l.deckeBei(l.x, l.z) : l.decke;
-      // unter einer Decke flacher schauen statt höher steigen (gleicher Abstand)
-      // wie weit die Decke die Kamera herunterdrückt (0…1): dann auch tiefer zielen, sonst füllt die Decke das halbe Bild
-      let gedrueckt = 0;
-      if (decke && kopf.y + steil > decke - 0.35) {
-        gedrueckt = Math.min(1, (kopf.y + steil - (decke - 0.35)) / 3);
-        steil = Math.max(0.3, decke - 0.35 - kopf.y);
-        flach = Math.sqrt(Math.max(0, l.abstand * l.abstand - steil * steil));
-      }
-      let anteil = 1;
-      const unterWand = l.wandHoehe > 0 && kopf.y + steil < l.wandHoehe + 0.4;
-      if (unterWand) {
-        anteil = freieStrecke(e, l.x, l.z, l.x - Math.sin(l.blick) * flach, l.z - Math.cos(l.blick) * flach, l.kameraRand);
-        anteil = Math.max(0, anteil - 0.05);
-      }
-      // vor eine Wand sofort heranrücken, danach sacht zurückfedern
-      l.kamAnteil = anteil < l.kamAnteil ? anteil : l.kamAnteil + (anteil - l.kamAnteil) * Math.min(1, dt * 2.5);
-      const a = Math.max(0.12, l.kamAnteil);
-      // nah herangerückt: etwas höher, damit die Figur nicht das ganze Bild füllt
-      punkt.set(l.x - Math.sin(l.blick) * flach * a, kopf.y + steil * a + (1 - a) * (decke ? 0 : 0.9), l.z - Math.cos(l.blick) * flach * a);
-      // unter einer geschlossenen Decke bleiben
-      if (decke) punkt.y = Math.min(punkt.y, decke - 0.35);
-      auge.lerp(punkt, Math.min(1, dt * 14));
-      if (unterWand) {
-        // das Nachziehen darf nicht durch eine Ecke führen: verdeckt etwas den Blick zum Kopf, springt die Kamera auf ihren Platz
-        if (freieStrecke(e, l.x, l.z, auge.x, auge.z, 0.12) < 1) auge.copy(punkt);
-        [auge.x, auge.z] = schiebeHeraus(e, auge.x, auge.z, Math.max(0.25, l.kameraRand - 0.05));
-      }
-      kamera.position.copy(auge);
-      kamera.lookAt(kopf.x, kopf.y - 1.1 * gedrueckt, kopf.z);
-      }
+      // Kamera: Draufsicht oder über der Schulter (schulter.ts, dieselbe wie im Bestiarium); Wände halten sie auf
+      if (l.oben) stelleDraufsicht(kamera, l, auge, l.x, l.z, dt, 1);
+      else stelleSchulter(kamera, l, auge, l.x, l.z, l.y, dt, {
+        m: 1, wandHoehe: l.wandHoehe, decke: l.deckeBei ? l.deckeBei(l.x, l.z) : l.decke, kameraRand: l.kameraRand,
+        frei: (ax, az, bx, bz, rand) => freieStrecke(e, ax, az, bx, bz, rand), schiebe: (x, z, r) => schiebeHeraus(e, x, z, r),
+      });
 
       // Licht wandert mit
       d.fackel.position.set(l.x, 3.4, l.z);
@@ -892,6 +948,8 @@ export default function FreiWelt({
       for (const k of spieler.children) beendeAvatar(k);
       for (const s of splitter) (s.m.material as THREE.Material).dispose();
       splitterForm.dispose();
+      lage.current.auftritt?.riss.dispose();
+      lage.current.auftritt = null;
       entsorge(szene);
       maler.entsorge();
       renderer.dispose();
@@ -968,7 +1026,7 @@ export default function FreiWelt({
   }, [plan, stock, stil, seed, modelleDa, bausatzNr, kitNr]);
 
   // ── Stationen und Tor: neu bei jedem Fortschritt ─────────────────────────
-  const schluessel = JSON.stringify([stock, zustaende[stock], zielOffen[stock], objekte?.[stock], stil, waechter?.[stock]]);
+  const schluessel = JSON.stringify([stock, zustaende[stock], zielOffen[stock], objekte?.[stock], stil, waechter?.[stock], erscheint]);
   const vorZustand = useRef<{ stock: number; plan: FreiPlan | null; z: RaumZustand[] }>({ stock: -1, plan: null, z: [] });
   useEffect(() => {
     const d = drei.current;
@@ -977,9 +1035,13 @@ export default function FreiWelt({
     const o = baueOrte(plan.ebenen[stock], {
       zustaende: zustaende[stock] ?? [], zielOffen: zielOffen[stock] ?? false,
       zielArt: stock < plan.ebenen.length - 1 ? "weiter" : "ausgang",
-      objekte: objekte?.[stock], stil, mitZurueck: stock > 0, waechter: waechter?.[stock] ?? false, abschnitt: stock,
+      objekte: objekte?.[stock], stil, mitZurueck: stock > 0, waechter: waechter?.[stock] ?? false, bossHinten: erscheint === "innerstes", abschnitt: stock,
     });
     d.orte.add(o.gruppe);
+    // ein Wächter, der noch nicht erschienen ist, steht noch nicht am Tor: er steigt beim ersten Herankommen aus einem Riss
+    const torDing = o.gruppe.children.find(c => (c.userData.ort as FreiOrt | undefined)?.art === "ziel")?.userData.ding as THREE.Object3D | undefined;
+    const wartet = erscheint === "innerstes" || !(zielOffen[stock] ?? false);
+    if (torDing && wartet && !lage.current.erschienen.has(plan.ebenen[stock]) && !wenigerBewegung()) torDing.visible = false;
     lage.current.marken = o.marken;
     setMarken(o.marken);
     // Sieg: eine Aufgabe dieses Abschnitts ist eben gelöst worden — die Figur schlägt zu und jubelt, Splitter fliegen
@@ -1279,8 +1341,8 @@ export default function FreiWelt({
             )}
           <button onClick={() => betrete(nah)} data-ort-knopf
             className="btn-primary text-sm py-2 px-4 shadow-xl">
-            {wiederholen ? "🔁 E · Nochmal versuchen" : nah.art === "ziel" ? (stufe !== "aus" && waechter?.[stock] && !zielOffen[stock] ? "⚔️ E · Wächter herausfordern" : "E · Zum Tor") : nah.art === "zurueck" ? "E · Zurück in den Abschnitt davor"
-              : sammelArt ? `📜 E · Info bergen: ${SAMMEL_NAME[sammelArt]}` : z === "info" ? `⛏️ E · Erz abbauen (${hiebe}/${HIEBE})` : z === "offen" ? (stufe === "aus" ? "⚔️ E · Kämpfen" : "⚔️ E · Kampf starten") : z === "gelesen" ? "E · Info-Splitter lesen" : "E · Ansehen"}
+            {ortText?.(nah) ?? (wiederholen ? "🔁 E · Nochmal versuchen" : nah.art === "ziel" ? (stufe !== "aus" && waechter?.[stock] && !zielOffen[stock] && bosse?.[stock] !== KEIN_KAMPF ? "⚔️ E · Wächter herausfordern" : "E · Zum Tor") : nah.art === "zurueck" ? "E · Zurück in den Abschnitt davor"
+              : sammelArt ? `📜 E · Info bergen: ${SAMMEL_NAME[sammelArt]}` : z === "info" ? `⛏️ E · Erz abbauen (${hiebe}/${HIEBE})` : z === "offen" ? (stufe === "aus" || (nah.art === "raum" && kaempfe?.[stock]?.[nah.raum] === KEIN_KAMPF) ? "⚔️ E · Kämpfen" : "⚔️ E · Kampf starten") : z === "gelesen" ? "E · Info-Splitter lesen" : "E · Ansehen")}
           </button>
           </div>
         );

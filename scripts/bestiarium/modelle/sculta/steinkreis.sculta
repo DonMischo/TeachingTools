@@ -1,0 +1,17 @@
+# Steinkreis: sieben kantige Menhire im Kreis um einen Altartisch auf zwei Tragsteinen.
+def sechs(a,b,w)=[(a*cos(i*pi/3+w),b*sin(i*pi/3+w)) for i in range(6)]
+def menhir(h,w)=loft([(-0.05,sechs(0.3,0.2,w)),(h*0.35,sechs(0.29,0.19,w+0.15)),(h*0.8,sechs(0.22,0.15,w+0.3)),(h*0.96,sechs(0.14,0.1,w+0.4)),(h,sechs(0.07,0.05,w+0.4))])
+def fels(m)=m | mat("fels",color=(0.68,0.67,0.64))
+ding_m1 = fels(menhir(1.5,0.2) | rot(3,0,25.7-90+90) | move(1.24*cos(-1.122),1.24*sin(-1.122),0))
+ding_m2 = fels(menhir(1.05,0.5) | rot(-4,2,77.1) | move(1.24*cos(-0.224),1.24*sin(-0.224),0))
+ding_m3 = fels(menhir(1.3,0.9) | rot(2,-3,128.6) | move(1.24*cos(0.673),1.24*sin(0.673),0))
+ding_m4 = fels(menhir(0.9,0.1) | rot(-3,4,180) | move(1.24*cos(1.571),1.24*sin(1.571),0))
+ding_m5 = fels(menhir(1.42,0.7) | rot(4,2,231.4) | move(1.24*cos(2.468),1.24*sin(2.468),0))
+ding_m6 = fels(menhir(1.1,0.3) | rot(-2,-4,282.9) | move(1.24*cos(3.366),1.24*sin(3.366),0))
+ding_m7 = fels(menhir(1.25,0.6) | rot(3,3,334.3) | move(1.24*cos(4.264),1.24*sin(4.264),0))
+ding_trag1 = fels(box(0.26,0.5,0.3,z0=0) | bevel(all,0.06) | move(-0.34,0,0))
+ding_trag2 = fels(box(0.26,0.5,0.3,z0=0) | bevel(all,0.06) | move(0.34,0,0))
+ding_altar = box(1.14,0.78,0.2) | bevel(all,0.055) | rot(0,0,3) | move(0,0,0.38) | mat("altar",color=(0.80,0.78,0.73))
+# eingeritzte Spirale auf dem Altar
+ding_rune1 = torus(0.17,0.022,segs=12) | scale(1,1,0.4) | move(0,0,0.482) | mat("rune",color=(0.5,0.5,0.47))
+ding_rune2 = torus(0.07,0.022,segs=8) | scale(1,1,0.4) | move(0,0,0.482) | mat("rune",color=(0.5,0.5,0.47))

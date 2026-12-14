@@ -33,6 +33,13 @@ const RAUM_FARBE: Record<RaumZustand, number> = {
 };
 
 /**
+ * Dörfer: in der freien 3D-Ansicht Häuser an den Pfaden einer Lichtung (frei/dorfwelt.ts), das Fachwerkdorf aus dorf.glb,
+ * die Kulturdörfer aus kulturdorf.glb (Weltenwerkstatt); in den anderen Ansichten Wände in der Hausfarbe mit Dach obenauf.
+ */
+export const DORF_STILE = ["dorf", "savanne", "praerie", "china", "indien", "japan", "orient", "suedsee", "reisfeld", "steppe"] as const;
+export type DorfStil = (typeof DORF_STILE)[number];
+
+/**
  * Aussehen des Hauses. Beton und Neon nach den Bildern von MarkovJunior
  * (Apartemazements), Garten wie ein Palast mit Hecken am Wasser.
  */
@@ -40,7 +47,8 @@ export type Stil =
   | "klassisch" | "beton" | "neon" | "garten" | "verlies"
   | "burg" | "holz" | "eis" | "wueste" | "raumstation" | "lava"
   | "steinzeit" | "antike" | "mittelalter" | "gotisch" | "viktorianisch" | "retro"
-  | "wald" | "hoehle" | "winter" | "oase" | "pilze";
+  | "wald" | "hoehle" | "winter" | "oase" | "pilze"
+  | DorfStil;
 
 interface Palette {
   boden: number; wand: number; wandH: number; oben: number; obenH: number;
@@ -78,6 +86,17 @@ export const STILE: Record<Stil, Palette & { name: string }> = {
   oase: { name: "Oase", boden: 0xedd39a, wand: 0xc9a56c, wandH: 1.2, oben: 0xdfc07c, obenH: 0.2, tuer: 0x8a6a44, treppe: 0xd6b577, stuetze: 0x8a6a44, sockel: 0x3f95e6 },
   pilze: { name: "Leuchtpilzwald", boden: 0x25444c, wand: 0x3a2a6a, wandH: 1.4, oben: 0x9a7bff, obenH: 0.25, tuer: 0x1a1440, treppe: 0x2a3550, stuetze: 0xd8d0e8, sockel: 0x070618, leuchten: true, licht: 0x38e1d6 },
   hoehle: { name: "Tropfsteinhöhle", boden: 0x5a554e, wand: 0x4c505c, wandH: 1.6, oben: 0x6b7080, obenH: 0.2, tuer: 0x2b2e38, treppe: 0x6b7080, stuetze: 0x3a3d48, sockel: 0x16181f, leuchten: true, licht: 0x38e1d6 },
+  // Dörfer: Wand = Hauswand, oben = Dach, Boden = Pfad
+  dorf: { name: "Fachwerkdorf", boden: 0xb8a070, wand: 0xf0e6d0, wandH: 1.3, oben: 0xa0402a, obenH: 0.3, tuer: 0x5c3a1a, treppe: 0x9c8a70, stuetze: 0x4a2c17, sockel: 0x4f6b2e },
+  savanne: { name: "Lehmdorf (Savanne)", boden: 0xc8884a, wand: 0xc47a45, wandH: 1.2, oben: 0xa9802f, obenH: 0.35, tuer: 0x4a3424, treppe: 0xb8643a, stuetze: 0x7a5234, sockel: 0xa8903e },
+  praerie: { name: "Tipi-Lager (Prärie)", boden: 0xae8650, wand: 0xe8dcc0, wandH: 1.3, oben: 0xc83c3c, obenH: 0.15, tuer: 0x7a5234, treppe: 0x9a7446, stuetze: 0x6b4a32, sockel: 0x8a9a3a },
+  china: { name: "Dorf am Gelben Fluss (China)", boden: 0xc8a868, wand: 0xece4cf, wandH: 1.2, oben: 0xb8442e, obenH: 0.3, tuer: 0x8a2a1a, treppe: 0xb8b0a0, stuetze: 0x8a2a1a, sockel: 0x6f9a3a },
+  indien: { name: "Tempeldorf (Indien)", boden: 0xd4a868, wand: 0xd8688a, wandH: 1.4, oben: 0xdcc088, obenH: 0.15, tuer: 0x2f5ab0, treppe: 0xdcc088, stuetze: 0xd87a2c, sockel: 0x8a9a3a },
+  japan: { name: "Bergdorf (Japan)", boden: 0xb0aa9a, wand: 0xf0e8d8, wandH: 1.2, oben: 0x3c4252, obenH: 0.3, tuer: 0x6b4a32, treppe: 0xa49e8e, stuetze: 0xc8402a, sockel: 0x5f8a3a },
+  orient: { name: "Wüstendorf (Orient)", boden: 0xe0c690, wand: 0xece4cf, wandH: 1.4, oben: 0x2f5ab0, obenH: 0.12, tuer: 0x2f5ab0, treppe: 0xd8bc84, stuetze: 0xb08850, sockel: 0xc9a56c },
+  suedsee: { name: "Inseldorf (Südsee)", boden: 0xecd8a0, wand: 0xb8b84a, wandH: 1.2, oben: 0x4a9a48, obenH: 0.35, tuer: 0x7a5234, treppe: 0xd8c48c, stuetze: 0x7a5234, sockel: 0x2f8ab0 },
+  reisfeld: { name: "Dorf am Reisfeld (Südostasien)", boden: 0xa88450, wand: 0xb8b84a, wandH: 1.2, oben: 0xa9802f, obenH: 0.35, tuer: 0x7a5234, treppe: 0x9a7646, stuetze: 0x6b4a32, sockel: 0x5f9a3a },
+  steppe: { name: "Jurtenlager (Steppe)", boden: 0x9a8a6a, wand: 0xe8dcc0, wandH: 1.1, oben: 0xc83c3c, obenH: 0.2, tuer: 0xc83c3c, treppe: 0xb0a080, stuetze: 0x7a5234, sockel: 0xa8a060 },
 };
 
 /** Verzierung auf den Eckpfeilern der Wände */
@@ -110,6 +129,16 @@ export const AUSSEHEN: Record<Stil, { boden?: Muster; wand?: Muster; organisch?:
   oase: { boden: "sand", organisch: true },
   pilze: { boden: "erde", organisch: true },
   hoehle: { boden: "fels", wand: "fels", organisch: true, ecken: "tropfstein" },
+  dorf: { boden: "erde", wand: "fachwerk" },
+  savanne: { boden: "erde", wand: "putz" },
+  praerie: { boden: "erde", wand: "putz" },
+  china: { boden: "stein", wand: "putz" },
+  indien: { boden: "sand", wand: "putz" },
+  japan: { boden: "stein", wand: "holz" },
+  orient: { boden: "sand", wand: "putz" },
+  suedsee: { boden: "sand", wand: "holz" },
+  reisfeld: { boden: "erde", wand: "holz" },
+  steppe: { boden: "erde", wand: "putz" },
 };
 
 const box = new THREE.BoxGeometry(1, 1, 1);

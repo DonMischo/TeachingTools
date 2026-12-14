@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { drehen90 } from "@/lib/pixel/werkzeuge";
-import { ansichtenDrehen, drehen3d, drehenTeil, scale2x, verformen, STANDARD_VERFORMEN } from "@/lib/pixel/verformen";
+import { ansichtenDrehen, ansichtenTeile, drehen3d, drehenTeil, scale2x, seiteAngleichen, umrissFarbe, verformen, STANDARD_VERFORMEN } from "@/lib/pixel/verformen";
 import { bewegungsBild, STANDARD_BEWEGUNG } from "@/lib/pixel/animation";
 
 const t = (w: number, h: number, f: (x: number, y: number) => number) => {
@@ -147,5 +147,85 @@ describe("Vorder- und Seitenbild", () => {
   it("ohne Seitenbild-Inhalt wie flach", () => {
     const leer = t(7, 8, () => 0);
     expect([...ansichtenDrehen(vorn, leer, 30).teil]).toEqual([...drehen3d(vorn, 30).teil]);
+  });
+});
+
+describe("Vorder- und Seitenbild: runder Körper, Rückseite, Umriss", () => {
+  // Figur 20×20 mit schwarzem Umriss (1): runder Kopf mit Haaren (3) oben und hinten, Haut (2), Augen (4), Hemd (5)
+  const W = 20, H = 20;
+  const kopf = (x: number, y: number) => (x - 9.5) ** 2 + (y - 5.5) ** 2 <= 5.2 ** 2;
+  const mitUmriss = (f: (x: number, y: number) => number) => {
+    const roh = t(W, H, f);
+    return t(W, H, (x, y) => (roh.teil[y * W + x] && (!roh.teil[y * W + x - 1] || !roh.teil[y * W + x + 1] || !roh.teil[(y - 1) * W + x] || !roh.teil[(y + 1) * W + x]) ? 1 : roh.teil[y * W + x]));
+  };
+  const vorn = mitUmriss((x, y) => ((y === 5 && (x === 7 || x === 12)) ? 4 : kopf(x, y) ? (y < 4 ? 3 : 2) : y >= 11 && y <= 18 && x >= 6 && x <= 13 ? 5 : 0));
+  // Seitenbild schaut nach rechts: Auge rechts, Haare hinten (links)
+  const seite = mitUmriss((x, y) => ((y === 5 && x === 13) ? 4 : kopf(x, y) ? (y < 4 || x < 8 ? 3 : 2) : y >= 11 && y <= 18 && x >= 7 && x <= 12 ? 5 : 0));
+  const breite = (d: { teil: Uint8Array; w: number }, y: number) => { let a = d.w, b = -1; for (let x = 0; x < d.w; x++) if (d.teil[y * d.w + x]) { a = Math.min(a, x); b = Math.max(b, x); } return b - a + 1; };
+  const hat = (d: { teil: Uint8Array }, farbe: number) => d.teil.includes(farbe);
+
+  it("Umrissfarbe: erkannt, wenn der Rand sie hat und das Innere nicht", () => {
+    expect(umrissFarbe(vorn)).toBe(1);
+    expect(umrissFarbe(t(8, 8, () => 2))).toBe(0);
+  });
+  it("0° und 90° bleiben pixelgenau, auch mit Umriss und Rundung", () => {
+    expect([...ansichtenDrehen(vorn, seite, 0).teil]).toEqual([...vorn.teil]);
+    const d = ansichtenDrehen(vorn, seite, 90), s0 = 5;
+    expect([...d.teil]).toEqual(Array.from({ length: d.w * H }, (_, i) => seite.teil[Math.floor(i / d.w) * W + s0 + (i % d.w)]));
+  });
+  it("45°: der runde Kopf ist schmaler als der Quader, und der Umriss liegt wieder außen herum", () => {
+    const rund = ansichtenDrehen(vorn, seite, 45), kantig = ansichtenDrehen(vorn, seite, 45, 0, 0, { rundung: 0, umriss: false });
+    expect(breite(kantig, 6)).toBeGreaterThanOrEqual(14);
+    expect(breite(rund, 6)).toBeLessThanOrEqual(12);
+    // jedes Randpixel hat die Umrissfarbe, im Inneren steht sie nicht mehr als Streifen
+    let rand = 0, randFalsch = 0, innen = 0;
+    for (let y = 1; y < rund.h - 1; y++) for (let x = 1; x < rund.w - 1; x++) {
+      const v = rund.teil[y * rund.w + x];
+      if (!v) continue;
+      const aussen = !rund.teil[y * rund.w + x - 1] || !rund.teil[y * rund.w + x + 1] || !rund.teil[(y - 1) * rund.w + x] || !rund.teil[(y + 1) * rund.w + x];
+      if (aussen) { rand++; if (v !== 1) randFalsch++; } else if (v === 1) innen++;
+    }
+    expect(rand).toBeGreaterThan(30);
+    expect(randFalsch).toBe(0);
+    expect(innen).toBe(0);
+  });
+  it("180°: abgeleitete Rückseite ohne Gesicht, Hinterkopf in der Haarfarbe des Seitenbilds", () => {
+    const d = ansichtenDrehen(vorn, seite, 180);
+    expect(hat(d, 4)).toBe(false);
+    expect(d.teil[6 * d.w + 9]).toBe(3);
+    expect(hat(d, 5)).toBe(true);
+    // der Umriss von vorn bleibt
+    expect(breite(d, 6)).toBe(breite(vorn, 6));
+  });
+  it("180° mit gezeichneter Rückansicht zeigt genau diese", () => {
+    const rueck = mitUmriss((x, y) => (kopf(x, y) ? 3 : y >= 11 && y <= 18 && x >= 6 && x <= 13 ? (x === 7 ? 4 : 5) : 0));
+    const d = ansichtenDrehen(vorn, seite, 180, 0, 0, { rueck });
+    expect([...d.teil]).toEqual([...rueck.teil]);
+  });
+  it("Seitenbild schaut nach links: +90° zeigt es wieder genau, und das Gesicht ist bei 45° zu sehen", () => {
+    const links = t(W, H, (x, y) => seite.teil[y * W + W - 1 - x]);
+    const d = ansichtenDrehen(vorn, links, 90, 0, 0, { seiteLinks: true });
+    const s0 = W - 1 - 14;
+    expect([...d.teil]).toEqual(Array.from({ length: d.w * H }, (_, i) => links.teil[Math.floor(i / d.w) * W + s0 + (i % d.w)]));
+    expect(hat(ansichtenDrehen(vorn, links, 45, 0, 0, { seiteLinks: true }), 4)).toBe(true);
+    // bei 150° sieht man die Figur fast von hinten: kein Auge mehr
+    expect(hat(ansichtenDrehen(vorn, links, 150, 0, 0, { seiteLinks: true }), 4)).toBe(false);
+  });
+  it("Seitenbild angleichen: verschoben und anders hoch → auf Kopf und Füße des Vorderbilds", () => {
+    const tief = t(W, H + 4, (x, y) => (y >= 3 && y < H + 3 ? seite.teil[(y - 3) * W + x] : 0));
+    const a = seiteAngleichen(vorn, tief);
+    expect([...a.teil.subarray(0, W * H)]).toEqual([...seite.teil]);
+    expect(seiteAngleichen(vorn, seite)).toBe(seite);
+  });
+  it("mehrere Teile: gemeinsame Tiefe, das vordere verdeckt das hintere", () => {
+    // Rumpf (5) tief, davor ein Schild (6) — nur im Seitenbild vorn (rechts)
+    const rumpf = { front: t(12, 8, (x, y) => (x >= 3 && x <= 8 && y >= 1 && y <= 6 ? 5 : 0)), seite: t(12, 8, (x, y) => (x >= 3 && x <= 7 && y >= 1 && y <= 6 ? 5 : 0)) };
+    const schild = { front: t(12, 8, (x, y) => (x >= 4 && x <= 7 && y >= 2 && y <= 5 ? 6 : 0)), seite: t(12, 8, (x, y) => (x === 8 && y >= 2 && y <= 5 ? 6 : 0)) };
+    const vornBild = ansichtenTeile([rumpf, schild], 0)!, hinten = ansichtenTeile([rumpf, schild], 180)!;
+    expect(vornBild.teil.includes(6)).toBe(true);
+    expect(hinten.teil.includes(6)).toBe(false);
+    // von der Seite steht der Schild vor dem Rumpf (rechts)
+    const s = ansichtenTeile([rumpf, schild], 90)!;
+    expect([s.w, s.teil[3 * s.w + s.w - 1], s.teil[3 * s.w]]).toEqual([6, 6, 5]);
   });
 });

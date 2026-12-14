@@ -118,6 +118,24 @@ export function kit(name: string): Record<string, KitTeil> | null {
 }
 
 /** einmal laden; `true`, wenn der Baukasten da ist */
+/**
+ * Die Brückenpfosten tragen im Modell fast schwarze Striche (gemalte Risse in den Vertex-Farben); im Spiel wirken sie wie Kratzer.
+ * Sehr dunkle Punkte bekommen die Steinfarbe des Teils (dunkler Ton des Mittels), der Rest bleibt, wie er ist.
+ */
+export function hellDunkleAus(g: THREE.BufferGeometry): void {
+  const c = g.getAttribute("color");
+  if (!c || c.itemSize < 3) return;
+  const hell = (i: number) => (c.getX(i) + c.getY(i) + c.getZ(i)) / 3;
+  let n = 0, r = 0, gr = 0, b = 0, m = 0;
+  for (let i = 0; i < c.count; i++) { m += hell(i); }
+  m /= Math.max(1, c.count);
+  for (let i = 0; i < c.count; i++) if (hell(i) >= m * 0.6) { n++; r += c.getX(i); gr += c.getY(i); b += c.getZ(i); }
+  if (!n) return;
+  const f = 0.85;
+  for (let i = 0; i < c.count; i++) if (hell(i) < m * 0.6) c.setXYZ(i, (r / n) * f, (gr / n) * f, (b / n) * f);
+  c.needsUpdate = true;
+}
+
 export function ladeKit(name: string): Promise<boolean> {
   const schon = kitLaden.get(name);
   if (schon) return schon;
@@ -135,6 +153,7 @@ export function ladeKit(name: string): Promise<boolean> {
       const g = m.geometry.clone();
       g.applyMatrix4(m.matrixWorld);
       g.userData.geteilt = true;
+      if (m.name.startsWith("steinbruecke")) hellDunkleAus(g);
       const stoff = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.MeshStandardMaterial | undefined;
       teile[m.name] = { geo: g, glut: !!(m.userData.glut ?? m.parent?.userData.glut), map: stoff?.map ?? undefined, normalMap: stoff?.normalMap ?? undefined, stoffName: stoff?.name };
     });

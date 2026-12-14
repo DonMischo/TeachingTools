@@ -28,7 +28,7 @@ vi.mock("@/components/pixel/Challenges", () => ({ Challenges: () => null }));
 
 import PixelStudio from "@/components/pixel/PixelStudio";
 import { BEISPIELE } from "@/lib/pixel/beispiele";
-import { neuesProjekt, zuDaten } from "@/lib/pixel/dokument";
+import { MAX_BILDER, neuesProjekt, zuDaten } from "@/lib/pixel/dokument";
 
 const PROJEKT = { id: 7, name: "Drache", breite: 16, hoehe: 16, bilder: 1, vorschau: null, geteilt: false, aktualisiert_am: null, besitzer: null };
 
@@ -116,11 +116,12 @@ describe("Lehrkraft entscheidet", () => {
 });
 
 describe("Beispiel Bibliothekarin", () => {
-  it("hat alle Animationen als Tags, 64 × 64", () => {
+  it("hat ihre Animationen als Tags, 64 × 64, und passt ins Studio", () => {
     const p = BEISPIELE.find(b => b.id === "bibliothekarin")!.bauen();
     expect([p.breite, p.hoehe]).toEqual([64, 64]);
-    expect(p.tags.map(t => t.name)).toEqual(["idle", "reden", "blaettern"]);
+    expect(p.tags.map(t => t.name)).toEqual(["idle", "reden", "blaettern", "hallo", "freuen", "umschauen", "schlafen"]);
     expect(p.bilder.length).toBe(p.tags.at(-1)!.bis + 1);
+    expect(p.bilder.length).toBeLessThanOrEqual(MAX_BILDER);
     const zelle = p.zellen[p.ebenen[0].id][0];
     expect(zelle.some(v => v > 0)).toBe(true);
     expect(Math.max(...zelle)).toBeLessThanOrEqual(p.palette.length);

@@ -153,7 +153,7 @@ const ALL_CARDS: Werkzeug[] = [
     href: "/simulationen/spielalgo",
     icon: "🎲",
     title: "Spielalgorithmen",
-    description: "Wie Spiele ihre Welten selbst bauen: vier Labyrinth-Erzeuger im Vergleich, BSP-Räume, Zellautomat-Höhlen, Poisson-Disc und Voronoi, Gelände aus Rauschen, A*/Dijkstra/Greedy samt Flowfield und ein Ablauf-Graph mit Schlüssel und Schloss, aus dem eine Karte wird — alles Schritt für Schritt.",
+    description: "Wie Spiele ihre Welten selbst bauen: vier Labyrinth-Erzeuger im Vergleich, BSP-Räume, Zellautomat-Höhlen, Poisson-Disc und Voronoi, Gelände aus Rauschen, A*/Dijkstra/Greedy samt Flowfield und ein Ablauf-Graph mit Schlüssel und Schloss, aus dem eine Karte wird — alles Schritt für Schritt. Dazu Parallax-Scrolling und Sprünge mit Coyote-Zeit zum Selberspielen und Nachbauen in Scratch.",
     color: "#7c3aed",
   },
   {

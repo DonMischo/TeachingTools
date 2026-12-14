@@ -40,7 +40,7 @@ Details, Workshop-Instanz und Gestaltungsregeln: [Wiki → Setup](https://github
 ### 🏆 Plattform
 
 - **[Hauspokal und Punkte](https://github.com/DonMischo/TeachingTools/wiki/Hauspokal-und-Punkte)** — Live-Häuserdiagramm, Punkte an Klassen, Kurse und Gruppen, Punkte-Leitfaden und Log
-- **[Mitmachen per Code](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code)** — ein Code für alle Werkzeuge (`/play`), QR-Beitritt, zeitlich begrenzter Gastzugang
+- **[Mitmachen per Code](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code)** — ein Code für alle Werkzeuge (`/play`), QR-Beitritt mit eigenem Zugang oder zeitlich begrenztem Gastzugang, Stand bleibt am Konto
 - **[Sitzungsmenü](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code#sitzungsmenü)** — Live-Dashboard und Auswertung (CSV, PDF, DOCX) für jedes Werkzeug; eigene Sitzungen mit Kolleg·innen teilen (Vertretung)
 - **[Selbst mitspielen](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code#selbst-mitspielen)** — Lehrkraft spielt mit, ohne in Ranglisten oder Hauspunkten aufzutauchen
 - **[Erfolge](https://github.com/DonMischo/TeachingTools/wiki/Mitmachen-per-Code#erfolge)** — alle Erfolge aller Werkzeuge auf einer Seite
@@ -59,7 +59,7 @@ Details, Workshop-Instanz und Gestaltungsregeln: [Wiki → Setup](https://github
 - **[Karten](https://github.com/DonMischo/TeachingTools/wiki/Karten)** — selbst gehostete Atlaskarten, Kartensätze, Arbeitsblätter und Kartenquiz
 - **[Übung](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#übung)** — generierte Matheaufgaben Kl. 1–7 mit mitwachsender Schwierigkeit
 - **[Elemon](https://github.com/DonMischo/TeachingTools/wiki/Aktivitaeten#elemon)** — Monster-Sammelspiel mit QR-Karten, Arenen und Duellen
-- **Das zerstreute Bestiarium** — Fabelwesen aus aller Welt auf einer Pixelkarte treffen, animierte Karten sammeln, geprüfte Wiki-Seiten (DE/EN) studieren, Kartenduell »Drei Orte« gegen den Computer
+- **Das zerstreute Bestiarium** — Fabelwesen aus aller Welt in einer zusammenhängenden Welt treffen (Burgstadt Aldermark, neun Regionen mit prozeduralem Umland je Sitzung, Verstecke, Truhen, Teleportsteine, betretbare Gebäude), wahlweise als 3D-Bühne im Bilderbuch-Stil oder als ruhige Kachelkarte; animierte Karten sammeln, geprüfte Wiki-Seiten (DE/EN) studieren und vorlesen lassen, Kartenduell »Drei Orte« gegen den Computer mit Ortsregeln, Ausrüstung und Rätseln, die zum Wesen passen
 
 ### 🔬 Simulationen
 
@@ -123,9 +123,9 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Diagramm-Werkstatt** — Ablaufdiagramme und Mindmaps mit D2
 - **KI-Werkstatt** — wie Sprach- und Bildmodelle arbeiten
 - **Regel-Labor** — Ersetzungsregeln nach MarkovJunior, Labyrinthe, Gebäude
-- **Spielalgorithmen** — wie Spiele ihre Welten prozedural bauen
+- **Spielalgorithmen** — wie Spiele ihre Welten prozedural bauen, dazu Parallax-Scrolling und Sprünge, die sich gut anfühlen (mit Scratch-Minimalbeispielen)
 - **Wellenfunktionskollaps** — Wave Function Collapse und Textur-Synthese Schritt für Schritt
-- **Pixel-Studio** — Zeichenprogramm im Vollbild (Menüs, Werkzeugkasten mit Gruppen wie in GIMP – angedockt oder schwebend, einklappbare Felder und Bilderreihe, passt ohne Scrollen auf PC und Tablet) für Pixelgrafik mit Ebenen und Animation bis 512 Pixel je Seite (Formatvorschläge und feste Seitenverhältnisse), Import-Dialog für Sprite-Sheets (Freistellen, Farbreduktion), Lasso/Zauberstab, Muster-Pinsel, Drehen und Verformen (3D mit angenommenem Körper oder aus Vorder- und Seitenbild), Waffen-Schwünge, Pixel-Prüfung auf typische Fehler, Zeitraffer, Referenzbild, Abtönen mit Farbtonverschiebung, Lospec-Paletten, Export in jeder ganzzahligen Vergrößerung, Formen wie Stern, Vieleck, Herz und schattierte 3D-Körper (Würfel, Kugel, Zylinder …), Hitboxen und Ankerpunkt je Bild (mit Erklärfenster), Export als Scratch-Figur samt unsichtbaren Hitbox-Figuren, Kachelkarte mit Auto-Tiling, Farben anpassen wie in IrfanView mit Live-Vorschau, Klassen-Challenge mit anonymer Abstimmung, Reiter »Kreaturen« mit 109 animierten Fabelwesen; Lernende schlagen Bilder für die Bibliothek vor, die Lehrkraft gibt sie frei
+- **Pixel-Studio** — Zeichenprogramm im Vollbild (Menüs, Werkzeugkasten mit Gruppen wie in GIMP – angedockt oder schwebend, einklappbare Felder und Bilderreihe, passt ohne Scrollen auf PC und Tablet) für Pixelgrafik mit Ebenen und Animation bis 512 Pixel je Seite (Formatvorschläge und feste Seitenverhältnisse), Import-Dialog für Sprite-Sheets (Freistellen, Farbreduktion), Lasso/Zauberstab, Muster-Pinsel, Drehen und Verformen (3D mit angenommenem Körper oder aus Vorder- und Seitenbild), Waffen-Schwünge, Effekte für Teleport (verschwinden und erscheinen), Heilen und Zauberkreise, Pixel-Prüfung auf typische Fehler, Zeitraffer, Referenzbild, Abtönen mit Farbtonverschiebung, Lospec-Paletten, Export in jeder ganzzahligen Vergrößerung, Formen wie Stern, Vieleck, Herz und schattierte 3D-Körper (Würfel, Kugel, Zylinder …), Hitboxen und Ankerpunkt je Bild (mit Erklärfenster), Export als Scratch-Figur samt unsichtbaren Hitbox-Figuren, Kachelkarte mit Auto-Tiling, Farben anpassen wie in IrfanView mit Live-Vorschau, Klassen-Challenge mit anonymer Abstimmung, Reiter »Kreaturen« mit 169 animierten Wesen (Fabelwesen und Tiere); Lernende schlagen Bilder für die Bibliothek vor, die Lehrkraft gibt sie frei
 
 **[Medien und Gesellschaft](https://github.com/DonMischo/TeachingTools/wiki/Sim-Medien-und-Gesellschaft)**
 
@@ -163,13 +163,13 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **[Kalender](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#kalender)** — Schuljahreskalender mit Zielgruppen, Ferien und ICS
 - **[Fragmente](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#fragmente)** — Pinnwände für Material und Recherche mit Zugriffsrechten
 - **[Startseiten-Slideshow](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#startseiten-slideshow)** — Kiosk-Ansicht für den Bildschirm im Schulflur
-- **[Admin](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#admin)** — Schüler- und Lehrerdaten, Freigaben, Darstellung, Quellen
+- **[Admin](https://github.com/DonMischo/TeachingTools/wiki/Schulorganisation#admin)** — Schüler- und Lehrerdaten (Klassen mit Zugängen anlegen), Freigaben, Darstellung, Quellen
 
 ### 🔒 Rollen und Datenschutz
 
 - Rollen: Admin, Lehrkraft, Klassenlehrkraft, Schüler, Gast
 - Schülernamen außerhalb der Klassenleitung nur als »Vorname N.«
-- 2FA für Lehrkräfte, verschlüsselte Zugangsdaten, Audit-Log
+- 2FA für Lehrkräfte, verschlüsselte Zugangsdaten, Audit-Log, Login-Drossel gegen Passwort-Raten
 - Keine KI in der App: KI-Funktionen erzeugen nur Prompts, Schülerdaten bleiben auf dem Server
 - Ruhe-Safari: Die Lautstärke wird nur auf dem Gerät gemessen, nichts wird aufgenommen, gespeichert oder verschickt
 - Details: [Wiki → Rollen und Datenschutz](https://github.com/DonMischo/TeachingTools/wiki/Rollen-und-Datenschutz)

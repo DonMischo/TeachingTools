@@ -202,6 +202,32 @@ describe("Karten aus den Spielalgorithmen", () => {
       }
     });
 
+    it("jede Brücke spannt über Wasser: unter der Mitte liegt der Bach, an beiden Enden Land", () => {
+      let n = 0;
+      for (const art of ["bach", "hoehlebach"] as KartenArt[]) for (const e of alle(art)) for (const b of e.bruecken ?? []) {
+        const ux = Math.cos(b.winkel), uy = Math.sin(b.winkel);
+        const feld = (t: number) => e.wasser?.[Math.floor(b.y + uy * t) * e.b + Math.floor(b.x + ux * t)] ?? 0;
+        let nass = 0;
+        for (let t = -2.5; t <= 2.5; t += 0.5) nass += feld(t) ? 1 : 0;
+        expect(nass, `${art} seed=${e.seed}: unter der Brücke liegt kein Wasser`).toBeGreaterThan(0);
+        expect(feld(0), `${art} seed=${e.seed}: Brückenmitte nicht über dem Bach`).toBe(1);
+        n++;
+      }
+      expect(n).toBeGreaterThan(50);
+    });
+
+    it("das Brückendeck liegt an beiden Enden auf Land auf (auch schräg über dem Bach, auf ganzer Breite)", () => {
+      let falsch = 0, n = 0;
+      for (const art of ["bach", "hoehlebach"] as KartenArt[]) for (const e of alle(art)) for (const b of e.bruecken ?? []) {
+        const ux = Math.cos(b.winkel), uy = Math.sin(b.winkel);
+        const nass = (t: number, s: number) => e.wasser?.[Math.floor(b.y + uy * t + ux * s) * e.b + Math.floor(b.x + ux * t - uy * s)] ?? 0;
+        n++;
+        if ([-3.5, -3, 3, 3.5].some(t => [-1.7, -0.85, 0, 0.85, 1.7].some(s => nass(t, s)))) falsch++;
+      }
+      expect(n).toBeGreaterThan(50);
+      expect(falsch, "Brücken mit Wasser unter dem Auflager").toBe(0);
+    });
+
     it("Wasser ist nicht begehbar, außer unter Brücken", () => {
       for (const e of alle("bach")) {
         const w = e.wasser!;

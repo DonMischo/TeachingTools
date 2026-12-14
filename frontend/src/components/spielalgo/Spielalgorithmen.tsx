@@ -1,7 +1,8 @@
 "use client";
 /**
  * Spielalgorithmen — wie Computerspiele ihre Welten selbst bauen.
- * Je Reiter ein Verfahren mit Erklärung und Schritt-für-Schritt-Ablauf.
+ * Je Reiter ein Verfahren mit Erklärung und Schritt-für-Schritt-Ablauf; »Parallax«
+ * und »Springen« sind spielbar und haben je ein Scratch-Minimalbeispiel.
  * Rechenkerne in `lib/spielalgo/`, Labyrinth-Erzeuger aus `lib/regeln`.
  */
 import { useMemo, useState, type ReactNode } from "react";
@@ -14,6 +15,8 @@ import Verteilen from "./Verteilen";
 import Gelaende from "./Gelaende";
 import Wegsuche from "./Wegsuche";
 import Zyklisch from "./Zyklisch";
+import Parallax from "./Parallax";
+import Springen from "./Springen";
 import { SimKopf } from "@/components/SimKopf";
 import { SimMelden, useStandMelden, type Melden } from "@/hooks/useSimStand";
 
@@ -25,6 +28,8 @@ const REITER = [
   { id: "gelaende", icon: "🏔️", label: "Gelände" },
   { id: "wege", icon: "🧭", label: "Wegsuche" },
   { id: "zyklus", icon: "🔁", label: "Ablauf-Graph" },
+  { id: "parallax", icon: "🏞️", label: "Parallax" },
+  { id: "sprung", icon: "🦘", label: "Springen" },
   { id: "mehr", icon: "➕", label: "Mehr davon" },
 ] as const;
 type Reiter = (typeof REITER)[number]["id"];
@@ -44,7 +49,7 @@ export default function Spielalgorithmen({ action, vorgabe }: { action?: ReactNo
     <SimMelden.Provider value={imReiter}>
     <div className="flex flex-col gap-5 p-4 sm:p-6 max-w-seite mx-auto w-full">
       <SimKopf titel="🎲 Spielalgorithmen" action={action}>
-        Wie bauen Spiele ihre Welten selbst? Labyrinthe, Räume, Höhlen, Wälder, Gebirge, Wege und ganze Abenteuer – Schritt für Schritt zum Zuschauen und Ausprobieren.
+        Wie bauen Spiele ihre Welten selbst, und warum fühlen sie sich gut an? Labyrinthe, Räume, Höhlen, Wälder, Gebirge, Wege, Abenteuer, Parallax und Sprünge – zum Zuschauen, Ausprobieren und Nachbauen in Scratch.
       </SimKopf>
       {!fest && (
         <div className="inline-flex flex-wrap self-start rounded-xl border border-line p-1 bg-surface" role="tablist">
@@ -60,6 +65,8 @@ export default function Spielalgorithmen({ action, vorgabe }: { action?: ReactNo
       {reiter === "gelaende" && <Gelaende />}
       {reiter === "wege" && <Wegsuche />}
       {reiter === "zyklus" && <Zyklisch />}
+      {reiter === "parallax" && <Parallax />}
+      {reiter === "sprung" && <Springen />}
       {reiter === "mehr" && <Mehr />}
     </div>
     </SimMelden.Provider>

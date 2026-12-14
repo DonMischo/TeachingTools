@@ -1,0 +1,438 @@
+[
+ {
+  "id": "berggeist",
+  "eintrag": {
+   "name": "Berggeist",
+   "native": null,
+   "culture": null,
+   "category": "mine spirit",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Mine or mountain spirit that guards ore and sometimes warns miners.",
+   "stands_for": "The wealth and danger of the mine.",
+   "interpretations": [
+    "Gave miners a way to talk about cave-ins and bad air.",
+    "'Kobold' lent its name to cobalt, the ore that poisoned smelters, so the spirit became a metal."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "berggeist",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 5,
+    "elu": 6,
+    "ali": 1,
+    "int": 6,
+    "soc": 4
+   },
+   "map": {
+    "region": "caves",
+    "area": "mines"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Mine or mountain spirit that guards ore and sometimes warns miners.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "laurin",
+  "eintrag": {
+   "name": "Laurin",
+   "native": null,
+   "culture": null,
+   "category": "dwarf king",
+   "region_group": "Europe",
+   "region": "austria_switzerland_alps",
+   "description": "South Tyrolean dwarf king with a magical rose garden and invisibility cap.",
+   "stands_for": "Pride and the beauty of the alpenglow.",
+   "interpretations": [
+    "The legend explains the enrosadira, when the Rosengarten (Catinaccio) peaks glow red at dusk."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "laurin",
+   "class": "folk",
+   "cat": "humanoid",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 4,
+    "elu": 6,
+    "ali": 0,
+    "int": 8,
+    "soc": 4
+   },
+   "map": {
+    "region": "caves",
+    "area": "deep_caves"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "South Tyrolean dwarf king with a magical rose garden and invisibility cap.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "cu-lebre",
+  "eintrag": {
+   "name": "Cuélebre",
+   "native": null,
+   "culture": null,
+   "category": "winged serpent",
+   "region_group": "Europe",
+   "region": "southern_europe",
+   "description": "Asturian winged serpent who guards treasure.",
+   "stands_for": "Guardian of hidden treasure and springs.",
+   "interpretations": [
+    "Shares stories with the Xana, such as guarding an enchanted maiden or hoard."
+   ],
+   "sources": [],
+   "research_note": "Asturian details written from memory; check Asturian collections."
+  },
+  "spiel": {
+   "creature_sim_id": "cu-lebre",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 9,
+    "elu": 3,
+    "ali": -3,
+    "int": 5,
+    "soc": 0
+   },
+   "map": {
+    "region": "caves",
+    "area": "deep_caves"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Asturian winged serpent who guards treasure.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mari",
+  "eintrag": {
+   "name": "Mari",
+   "native": null,
+   "culture": null,
+   "category": "earth goddess",
+   "region_group": "Europe",
+   "region": "southern_europe",
+   "description": "Basque goddess who lives in caves and controls storms.",
+   "stands_for": "Earth's power and moral order.",
+   "interpretations": [
+    "A cave-dwelling goddess who punishes lies, often seen as pre-Christian Basque belief that survived."
+   ],
+   "sources": [],
+   "research_note": "Continuity from pre-Christian belief is debated."
+  },
+  "spiel": {
+   "creature_sim_id": "mari",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 5,
+    "elu": 5,
+    "ali": 1,
+    "int": 8,
+    "soc": 3
+   },
+   "map": {
+    "region": "caves",
+    "area": "deep_caves"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Basque goddess who lives in caves and controls storms.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "tartalo",
+  "eintrag": {
+   "name": "Tartalo",
+   "native": null,
+   "culture": null,
+   "category": "giant",
+   "region_group": "Europe",
+   "region": "southern_europe",
+   "description": "One-eyed Basque giant.",
+   "stands_for": "Giants and shepherd tales.",
+   "interpretations": [
+    "His blinding follows the Polyphemus-type story found across Europe."
+   ],
+   "sources": [],
+   "research_note": "Verify tale-type parallels and Basque sources."
+  },
+  "spiel": {
+   "creature_sim_id": "tartalo",
+   "class": "folk",
+   "cat": "giant",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 9,
+    "elu": 3,
+    "ali": -3,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "caves",
+    "area": "deep_caves"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "One-eyed Basque giant.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "knockers",
+  "eintrag": {
+   "name": "Knockers",
+   "native": null,
+   "culture": "Cornwall and Devon",
+   "category": "mine spirits",
+   "region_group": "Europe",
+   "region": "wales_cornwall_man_shetland",
+   "description": "Spirits in tin mines whose knocking can guide or warn miners; a bit of pasty crust was left for them.",
+   "stands_for": "Mine hazards and luck.",
+   "interpretations": [
+    "Mining sounds became voices; shows the culture of miners."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "knockers",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 7,
+    "ali": 2,
+    "int": 5,
+    "soc": 4
+   },
+   "map": {
+    "region": "caves",
+    "area": "mines"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Spirits in tin mines whose knocking can guide or warn miners; a bit of pasty crust was left for them.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "skarbnik",
+  "eintrag": {
+   "name": "Skarbnik",
+   "native": null,
+   "culture": "Polish (Silesia)",
+   "category": "mine spirit",
+   "region_group": "Europe",
+   "region": "czech_polish_ukrainian_bulgarian_albanian",
+   "description": "Treasure-keeper of mines who tests and sometimes rewards miners.",
+   "stands_for": "The mine's wealth and danger.",
+   "interpretations": [
+    "Both helps and punishes, much like other mine spirits."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "skarbnik",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 5,
+    "elu": 6,
+    "ali": 1,
+    "int": 6,
+    "soc": 4
+   },
+   "map": {
+    "region": "caves",
+    "area": "mines"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Treasure-keeper of mines who tests and sometimes rewards miners.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "minotaur",
+  "eintrag": {
+   "name": "Minotaur",
+   "native": null,
+   "culture": "Greek (Crete)",
+   "category": "hybrid monster",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Bull-headed man kept in the Labyrinth and killed by Theseus.",
+   "stands_for": "Hidden monstrosity and the price of tribute.",
+   "interpretations": [
+    "Often tied to Minoan bull imagery at Knossos, though the Labyrinth's origin is debated.",
+    "Read as a story of Athens escaping Cretan dominance."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "minotaur",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 0,
+    "phy": 9,
+    "elu": 2,
+    "ali": -3,
+    "int": 2,
+    "soc": 1
+   },
+   "map": {
+    "region": "caves",
+    "area": "labyrinth"
+   },
+   "encounter": "duel",
+   "fsk": 16,
+   "fsk_reason": "violence: human victims; birth from a union with a bull",
+   "background": "Son of Pasiphae and a bull, fed on Athenian youths until Theseus killed him.",
+   "wiki": {
+    "summary": "The Minotaur is a creature of Greek mythology with a man's body and a bull's head.",
+    "origin_and_history": "He was the son of Queen Pasiphae of Crete and a bull, the result of a god's curse. His given name was Asterion.",
+    "stories_and_traits": "King Minos shut him in the Labyrinth built by Daedalus and sent young Athenians to him as tribute. Theseus killed him and found his way out with Ariadne's thread.",
+    "today": "Labyrinths and minotaurs are everywhere in games and fantasy.",
+    "think_about_it": "Did the Minotaur choose to be a monster? How might he tell the story?",
+    "sources": [
+     "https://worldhistory.org/Minotaur"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ },
+ {
+  "id": "medusa",
+  "eintrag": {
+   "name": "Medusa",
+   "native": null,
+   "culture": "Greek",
+   "category": "gorgon",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Snake-haired Gorgon whose gaze turns people to stone; killed by Perseus.",
+   "stands_for": "Fear, protection and danger of the gaze.",
+   "interpretations": [
+    "The Gorgon face was used as a protective emblem.",
+    "Ovid's version, where Athena punishes her, is late; modern writers have reclaimed her as a figure of wronged women."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "medusa",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 8,
+    "phy": 4,
+    "elu": 4,
+    "ali": -2,
+    "int": 5,
+    "soc": 1
+   },
+   "map": {
+    "region": "caves",
+    "area": "deep_caves"
+   },
+   "encounter": "duel",
+   "fsk": 16,
+   "fsk_reason": "violence: beheading; implied assault",
+   "background": "The mortal Gorgon, beheaded by Perseus. Ovid says Athena transformed her.",
+   "wiki": {
+    "summary": "Medusa is one of the three Gorgons of Greek mythology. Her gaze turns people to stone.",
+    "origin_and_history": "Her two sisters were immortal, but she was not. The Roman poet Ovid tells that she was once a beautiful maiden who was wronged by a god and then cruelly punished by a goddess, who turned her hair into snakes.",
+    "stories_and_traits": "The hero Perseus beheaded her while she slept, looking only at her reflection in his shield.",
+    "today": "Her face was used in antiquity to ward off evil, and many people today see her story with sympathy.",
+    "think_about_it": "Is Medusa a monster, a victim or both? Give your reasons.",
+    "sources": [
+     "https://worldhistory.org/Medusa"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ },
+ {
+  "id": "cyclope",
+  "eintrag": {
+   "name": "Cyclopes",
+   "native": null,
+   "culture": "Greek",
+   "category": "giants",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "One-eyed giants; Polyphemus is blinded by Odysseus, while in Hesiod they are smiths of Zeus's thunderbolts.",
+   "stands_for": "Raw power and the edge of civilization.",
+   "interpretations": [
+    "Massive Mycenaean walls were later called 'Cyclopean', as if only giants could build them."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "cyclope",
+   "class": "folk",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 9,
+    "elu": 1,
+    "ali": -2,
+    "ali_range": [
+     -4,
+     1
+    ],
+    "int": 3,
+    "soc": 2
+   },
+   "map": {
+    "region": "caves",
+    "area": "mines"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "One-eyed giants: Hesiod's smiths of Zeus's thunderbolt, Homer's brutish shepherds.",
+   "wiki": {
+    "summary": "A Cyclops is a giant with a single eye in the middle of the forehead. The plural is Cyclopes.",
+    "origin_and_history": "Greek poets show two kinds. In Hesiod they are three divine smiths who make Zeus's thunderbolt. In Homer's Odyssey they are lawless giant shepherds.",
+    "stories_and_traits": "The most famous is Polyphemus, who traps Odysseus in his cave. Odysseus escapes by cleverness. One theory says that skulls of extinct dwarf elephants, with a large central nose opening, inspired the idea. Scholars do not agree.",
+    "today": "Cyclopes are common in films, games and comics.",
+    "think_about_it": "How could a fossil be mistaken for a giant? What would you need to test the idea?",
+    "sources": [
+     "https://www.thecollector.com/cyclops-fossil-greek-myth/"
+    ]
+   },
+   "cat": "giant"
+  }
+ }
+]

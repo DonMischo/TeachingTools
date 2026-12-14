@@ -1,4 +1,4 @@
-"""Eigene Fabelwesen im Stil der Kreaturen-Bögen zeichnen (64 × 64, 4 × 4 Bilder).
+"""Eigene Fabelwesen im Stil der Kreaturen-Bögen zeichnen (64 × 64, 8 Bilder je Ablauf).
 
 Ein Wesen besteht aus Teilen (Ellipse, Kapsel, Vieleck) mit Grundfarbe, Ebene und
 Gelenkpunkt. Je Bild bekommt jedes Teil eine Lage (Versatz, Drehung, Streckung).
@@ -7,7 +7,9 @@ Gezeichnet wird 4-fach überabgetastet: jedes Teil wird wie ein Körper beleucht
 Farbstufen gesetzt und mit dunkler Umrandung versehen – wie die KI-Bögen.
 Augen, Glanzpunkte und Funken kommen als Einzelpixel obendrauf.
 
-Zeilen wie bei allen Bögen: 0 ruhig, 1 bewegen, 2 Aktion, 3 ausruhen.
+Zeilen wie bei allen Bögen (siehe kreaturen_ablauf.py): 0 ruhig, 1 bewegen, 2 Aktion,
+3 ausruhen, 4 zweite Bewegung (nur der Greif: fliegen). Jede Zeile hat acht Bilder; jede
+beginnt und endet nah an der Ruhe, damit sich die Abläufe aneinanderreihen lassen.
 
 Aufruf: python scripts/ruhesafari/kreaturen_zeichnen.py [vorschau.png] [nur_id]
 """
@@ -16,6 +18,7 @@ import json
 import math
 import os
 import sys
+import time
 
 import numpy as np
 from PIL import Image
@@ -231,10 +234,17 @@ def funke(teil, x, y, f=(255, 240, 170)):
 def bogen(wesen, skala=1.0):
     """wesen: dict mit teile, posen(zeile, bild) -> (lage, punkte); skala < 1 zeichnet
     die Figur gleich klein (um den Fußpunkt), statt sie später zu verkleinern"""
-    b = np.zeros((N * 4, N * 4, 4), np.uint8)
-    for r in range(4):
-        for c in range(4):
-            lage, punkte = wesen["posen"](r, c)
+    b = np.zeros((N * ZEILEN, N * SPALTEN, 4), np.uint8)
+    for r in range(ZEILEN):
+        for c in range(SPALTEN):
+            pose = wesen["posen"](r, c)
+            if pose is None:
+                continue
+            lage, punkte = pose
+            if r == 3 and c == SPALTEN - 1:
+                # letztes Ruhebild: ein Atemzug (wechselt beim Verweilen mit dem vorletzten)
+                dx, dy, rot, sx, sy = lage.get("*", (0, 0, 0, 1, 1))
+                lage = {**lage, "*": (dx, dy, rot, sx, sy * 1.03)}
             if skala != 1:
                 dx, dy, rot, sx, sy = lage.get("*", (0, 0, 0, 1, 1))
                 lage = {**lage, "*": (dx * skala, dy * skala, rot, sx * skala, sy * skala)}
@@ -256,6 +266,27 @@ def L(dx=0, dy=0, rot=0, sx=1, sy=1):
 
 S = math.sin
 TAU = math.tau
+SPALTEN, ZEILEN = 8, 5
+
+
+def welle(c):
+    """Schleife über acht Bilder: 0, hoch, 0, runter"""
+    return math.sin(TAU * c / SPALTEN)
+
+
+def huelle(c):
+    """einmaliger Ablauf: anschwellen, halten, zurück fast bis zur Ruhe"""
+    return [0, 0.35, 0.75, 1, 1, 0.7, 0.35, 0.1][c]
+
+
+def runter(c):
+    """zur Ruhe legen; die letzten beiden Bilder liegen ganz"""
+    return [0.12, 0.28, 0.45, 0.62, 0.78, 0.92, 1, 1][c]
+
+
+def misch(lage, f):
+    """Lage anteilig einnehmen (0 = Grundhaltung, 1 = ganz)"""
+    return {n: (dx * f, dy * f, rot * f, 1 + (sx - 1) * f, 1 + (sy - 1) * f) for n, (dx, dy, rot, sx, sy) in lage.items()}
 
 
 # ── Laternenfrosch ────────────────────────────────────────────────────────
@@ -279,24 +310,27 @@ def laternenfrosch():
         lage, pkt = {}, []
         offen = True
         if r == 0:  # ruhig: atmen, Kehle pulsiert
-            a = [0, 1, 0, -1][c]
-            lage["koerper"] = L(0, 0, 0, 1, 1 + 0.03 * a)
-            lage["kehle"] = L(0, 0, 0, 1 + 0.08 * (c % 2), 1 + 0.08 * (c % 2))
-            offen = c != 3
-        elif r == 1:  # hüpfen
-            hoch = [0, 6, 9, 3][c]
-            dreh = [0, -8, -4, 4][c]
-            lage["*"] = L(0, -hoch, 0, 1, [0.92, 1.08, 1.05, 0.95][c])
-            lage["beinH"] = L(-2 * (c in (1, 2)), 3 * (c in (1, 2)), dreh)
-            lage["fussH"] = L(-3 * (c in (1, 2)), 2 * (c in (1, 2)))
+            lage["koerper"] = L(0, 0, 0, 1, 1 + 0.03 * welle(c))
+            g = 1 + 0.04 * (1 - math.cos(TAU * c / 4))
+            lage["kehle"] = L(0, 0, 0, g, g)
+            offen = c != 6
+        elif r == 1:  # hüpfen: ducken, Sprung, landen
+            hoch = [0, 3, 7, 9, 8, 5, 2, 0][c]
+            dreh = [0, -6, -8, -5, -2, 2, 4, 1][c]
+            luft = [0, 0.6, 1, 1, 1, 0.7, 0.3, 0][c]
+            lage["*"] = L(0, -hoch, 0, 1, [0.9, 1.02, 1.08, 1.06, 1.04, 1, 0.94, 0.97][c])
+            lage["beinH"] = L(-2 * luft, 3 * luft, dreh)
+            lage["fussH"] = L(-3 * luft, 2 * luft)
         elif r == 2:  # quaken: Kehle bläht sich, Funken
-            g = [1, 1.35, 1.6, 1.2][c]
+            g = 1 + 0.6 * huelle(c)
             lage["kehle"] = L(1 * (g > 1.3), 0, 0, g, g)
-            if c in (2, 3):
-                pkt += funke("kopf", 52, 30 - 2 * c)
-        else:  # ausruhen: flach, Augen zu
-            lage["*"] = L(0, 0, 0, 1.04, 0.9)
-            offen = False
+            if c in (3, 4, 5):
+                pkt += funke("kopf", 52, 30 - 2 * (c - 1))
+        elif r == 3:  # ausruhen: flach, Augen zu
+            lage = misch({"*": L(0, 0, 0, 1.04, 0.9)}, runter(c))
+            offen = c < 3
+        else:
+            return None
         pkt += auge("augeL", 31, 30, not offen) + auge("augeR", 42, 30, not offen) + wange("kopf", 44, 42)
         pkt += [("kopf", 38 + i, 44, (60, 90, 40)) for i in range(5)]
         return lage, pkt
@@ -346,32 +380,42 @@ def greif():
 
     def posen(r, c):
         lage, pkt, offen = {}, [], True
+        beine = ("beinHH", "pfoteHH", "beinVH", "krallenVH", "beinHV", "pfoteHV", "beinVV", "krallenVV")
         if r == 0:
-            a = [0, 1, 0, -1][c]
+            a = welle(c)
             lage["koerper"] = L(0, 0, 0, 1, 1 + 0.03 * a)
             setze(lage, fluegel, L(0, 0, 2 * a))
             setze(lage, schwanz, L(0, 0, 6 * a))
-            setze(lage, kopf, L(0, -0.5 * (a > 0), 0))
-            offen = c != 2
-        elif r == 1:
-            w = [1, 0, -1, 0][c] * 14
+            setze(lage, kopf, L(0, -0.5 * (a > 0.5), 0))
+            offen = c != 6
+        elif r == 1:  # gehen: beginnt mit geschlossenen Beinen wie in der Ruhe
+            w = 14 * welle(c)
             setze(lage, ("beinHH", "pfoteHH", "beinVV", "krallenVV"), L(0, 0, w))
             setze(lage, ("beinHV", "pfoteHV", "beinVH", "krallenVH"), L(0, 0, -w))
-            lage["*"] = L(0, -(c % 2), 0)
-            setze(lage, schwanz, L(0, 0, 8 * [1, 0, -1, 0][c]))
-            setze(lage, kopf, L(0, -(c % 2) * 0.5, 0))
-        elif r == 2:
-            f = [0, -14, -26, -8][c]
-            setze(lage, fluegel, L(0, -1 * (c == 2), f))
+            lage["*"] = L(0, 0.6 * abs(welle(c)), 0)
+            setze(lage, schwanz, L(0, 0, 8 * welle(c)))
+        elif r == 2:  # Schwingen ausbreiten
+            h = huelle(c)
+            f = -26 * h
+            setze(lage, fluegel, L(0, -1 * (h > 0.9), f))
             lage["fluegelHinten"] = L(0, 0, -f * 0.6)
-            setze(lage, kopf, L(0, -1 * (c in (1, 2)), -8 * (c in (1, 2))))
-            if c == 2:
+            setze(lage, kopf, L(0, -h, -8 * h))
+            if c in (3, 4):
                 pkt += funke("kopf", 54, 22)
-        else:
-            lage["*"] = L(0, 0, 0, 1.03, 0.84)
-            setze(lage, ("beinHH", "pfoteHH", "beinVH", "krallenVH", "beinHV", "pfoteHV", "beinVV", "krallenVV"), L(0, 0, 0, 1, 0.45))
+        elif r == 3:
+            setze(lage, beine, L(0, 0, 0, 1, 0.45))
             setze(lage, kopf, L(0, 3, 10))
-            offen = False
+            lage["*"] = L(0, 0, 0, 1.03, 0.84)
+            lage = misch(lage, runter(c))
+            offen = c < 3
+        else:  # fliegen: Flügelschlag, Beine angezogen
+            f = -18 + 26 * welle(c)
+            setze(lage, fluegel, L(0, 0, f))
+            lage["fluegelHinten"] = L(0, 0, -f * 0.6)
+            setze(lage, ("beinHH", "pfoteHH", "beinHV", "pfoteHV"), L(-1, -3, 28, 1, 0.8))
+            setze(lage, ("beinVH", "krallenVH", "beinVV", "krallenVV"), L(1, -3, -28, 1, 0.8))
+            setze(lage, schwanz, L(0, 0, -10 + 6 * welle(c)))
+            lage["*"] = L(0, -3 + welle(c), 0)
         pkt += auge("kopf", 45, 29, not offen) + wange("kopf", 46, 34)
         if offen:
             pkt += [("kopf", 44, 28, (90, 60, 40)), ("kopf", 45, 28, (90, 60, 40)), ("kopf", 46, 28, (90, 60, 40))]
@@ -397,27 +441,29 @@ def pilzwichtel():
         lage, pkt, offen = {}, [], True
         hutdy = 0
         if r == 0:
-            a = [0, 1, 0, -1][c]
-            lage["koerper"] = L(0, 0, 0, 1, 1 + 0.04 * a)
-            offen = c != 3
-        elif r == 1:
-            h = [0, 4, 6, 2][c]
-            lage["*"] = L(0, -h, 0, 1, [0.9, 1.08, 1.04, 0.96][c])
-            lage["beinL"] = L(0, 0, 15 * (c in (1, 2)))
-            lage["beinR"] = L(0, 0, -15 * (c in (1, 2)))
-        elif r == 2:
-            hutdy = -[0, 3, 5, 3][c]
-            lage["arm"] = L(0, 0, -[0, 70, 110, 70][c])
-            if c == 2:
+            lage["koerper"] = L(0, 0, 0, 1, 1 + 0.04 * welle(c))
+            offen = c != 6
+        elif r == 1:  # hüpfen
+            h = [0, 2, 5, 6, 5, 3, 1, 0][c]
+            luft = [0, 0.5, 1, 1, 1, 0.6, 0.2, 0][c]
+            lage["*"] = L(0, -h, 0, 1, [0.92, 1.04, 1.08, 1.05, 1.03, 1, 0.95, 0.98][c])
+            lage["beinL"] = L(0, 0, 15 * luft)
+            lage["beinR"] = L(0, 0, -15 * luft)
+        elif r == 2:  # Hut lüften
+            hutdy = -5 * huelle(c)
+            lage["arm"] = L(0, 0, -110 * huelle(c))
+            if c in (3, 4):
                 pkt += funke("hut", 46, 34)
+        elif r == 3:  # unter den Hut ducken
+            hutdy = 4 * runter(c)
+            lage = misch({"*": L(0, 0, 0, 1.02, 0.92)}, runter(c))
+            offen = c < 1
         else:
-            hutdy = 4
-            lage["*"] = L(0, 0, 0, 1.02, 0.92)
-            offen = False
+            return None
         lage["hut"] = L(0, hutdy)
         w = (255, 250, 240)
         pkt += [("hut", x, y, w) for x, y in ((26, 36), (27, 36), (32, 34), (33, 34), (38, 37), (38, 36), (23, 40), (41, 41))]
-        if r != 3:
+        if r != 3 or c < 3:
             pkt += auge("kopf", 33, 44, not offen) + auge("kopf", 36, 44, not offen) + wange("kopf", 37, 47)
         return lage, pkt
     return {"teile": teile, "posen": posen}
@@ -441,25 +487,28 @@ def kristallschnecke():
     def posen(r, c):
         lage, pkt, offen = {}, [], True
         if r == 0:
-            a = [0, 1, 0, -1][c]
             for n in ("hals", "fuehlerL", "fuehlerR"):
-                lage[n] = L(0, 0, 2 * a)
-            offen = c != 3
-        elif r == 1:
-            st = [1, 1.05, 1.1, 1.04][c]
+                lage[n] = L(0, 0, 2 * welle(c))
+            offen = c != 6
+        elif r == 1:  # kriechen: strecken und nachziehen
+            st = 1 + 0.05 * (1 - math.cos(TAU * c / SPALTEN))
             lage["fuss"] = L(0, 0, 0, st, 1)
             for n in ("hals", "fuehlerL", "fuehlerR"):
                 lage[n] = L(30 * (st - 1), 0, 0)
             lage["haus"] = lage["facette"] = L(10 * (st - 1), 0, 0)
-        elif r == 2:
-            lage["haus"] = lage["facette"] = L(0, 0, [0, -3, 0, 3][c])
-            pkt += funke("haus", [24, 34, 30, 26][c], [36, 40, 31, 46][c], (240, 255, 255))
-        else:
+        elif r == 2:  # das Haus funkelt
+            lage["haus"] = lage["facette"] = L(0, 0, -3 * math.sin(TAU * c / (SPALTEN - 1)))
+            if 0 < c < SPALTEN - 1:
+                pkt += funke("haus", [24, 34, 30, 26][c % 4], [36, 40, 31, 46][c % 4], (240, 255, 255))
+        elif r == 3:  # ins Haus zurückziehen
             for n in ("hals", "fuehlerL", "fuehlerR"):
                 lage[n] = L(-6, 3, 0, 1, 0.5)
             lage["fuss"] = L(2, 0, 0, 0.8, 1)
-            offen = False
-        if r != 3:
+            lage = misch(lage, runter(c))
+            offen = c < 1
+        else:
+            return None
+        if r != 3 or c < 3:
             pkt += auge("hals", 45, 48, not offen) + wange("hals", 47, 52)
         return lage, pkt
     return {"teile": teile, "posen": posen}
@@ -487,25 +536,32 @@ def feendrache():
 
     def posen(r, c):
         lage, pkt, offen = {}, [], True
-        if r == 0:
-            f = [0, -12, -20, -8][c]
-        elif r == 1:
-            f = [10, -30, -45, -15][c]
-            lage["schwanz"] = lage["schwanzspitze"] = L(0, 0, [6, 0, -6, 0][c])
-        elif r == 2:
-            f = [0, -10, -15, -5][c]
+        flach = 1
+        if r == 0:  # schweben: sanfter Flügelschlag
+            f = -10 * (1 - math.cos(TAU * c / SPALTEN))
+            offen = c != 6
+        elif r == 1:  # fliegen: kräftiger Schlag
+            f = -17.5 + 27.5 * math.cos(TAU * c / SPALTEN)
+            lage["schwanz"] = lage["schwanzspitze"] = L(0, 0, 6 * math.cos(TAU * c / SPALTEN))
+        elif r == 2:  # Funken pusten
+            h = huelle(c)
+            f = -15 * h
             for n in ("kopf", "schnauze", "horn"):
-                lage[n] = L(0, 0, [0, -6, -10, -4][c])
-            if c >= 1:
-                pkt += funke("schnauze", 49 + 3 * c, 37 - c, (255, 220, 120))
+                lage[n] = L(0, 0, -10 * h)
+            if 2 <= c <= 5:
+                pkt += funke("schnauze", 49 + 2 * (c - 1), 37 - (c - 1) // 2 - 1, (255, 220, 120))
+        elif r == 3:  # Flügel anlegen, Kopf senken
+            d = runter(c)
+            f = 35 * d
+            flach = 1 - 0.4 * d
+            lage["*"] = L(0, 0, 0, 1, 1 - 0.08 * d)
+            for n in ("kopf", "schnauze", "horn"):
+                lage[n] = L(0, 2 * d, 12 * d)
+            offen = c < 3
         else:
-            f = 35
-            lage["*"] = L(0, 0, 0, 1, 0.92)
-            for n in ("kopf", "schnauze", "horn"):
-                lage[n] = L(0, 2, 12)
-            offen = False
-        lage["fluegelV"] = L(0, 0, f, 1, 1 if r != 3 else 0.6)
-        lage["fluegelH"] = L(0, 0, -f * 0.8, 1, 1 if r != 3 else 0.6)
+            return None
+        lage["fluegelV"] = L(0, 0, f, 1, flach)
+        lage["fluegelH"] = L(0, 0, -f * 0.8, 1, flach)
         pkt += auge("kopf", 39, 34, not offen) + wange("kopf", 41, 38)
         return lage, pkt
     return {"teile": teile, "posen": posen}
@@ -539,32 +595,35 @@ def wolkenschaf():
     def posen(r, c):
         lage, pkt, offen = {}, [], True
         if r == 0:
-            a = [0, 1, 0, -1][c]
             for i, n in enumerate(wolle):
-                g = 1 + 0.035 * a * (1 if i % 2 else -1)
+                g = 1 + 0.035 * welle(c) * (1 if i % 2 else -1)
                 lage[n] = L(0, 0, 0, g, 2 - g)
-            offen = c != 3
-        elif r == 1:
-            w = [1, 0, -1, 0][c] * 28
+            offen = c != 6
+        elif r == 1:  # traben
+            w = 28 * welle(c)
             for i, n in enumerate(beine):
                 lage[n] = L(0, 0, w if i % 2 else -w)
             for n in kopf:
-                lage[n] = L(0, 0, [3, 0, -3, 0][c])
-            lage["puschel"] = L(0, 0, [8, 0, -8, 0][c])
-        elif r == 2:
-            g = [1, 1.06, 1.1, 1.04][c]
+                lage[n] = L(0, 0, 3 * welle(c))
+            lage["puschel"] = L(0, 0, 8 * welle(c))
+        elif r == 2:  # aufplustern
+            h = huelle(c)
+            g = 1 + 0.1 * h
             for n in wolle:
                 lage[n] = L(0, 0, 0, g, g)
             for n in kopf:
-                lage[n] = L(0, -1 * (c in (1, 2)), -8 * (c in (1, 2)))
-            if c >= 1:
-                pkt += funke("w2", [26, 21, 17][c - 1], [24, 21, 18][c - 1], (255, 255, 255))
-        else:
+                lage[n] = L(0, -h, -8 * h)
+            if 2 <= c <= 5:
+                pkt += funke("w2", [26, 21, 17, 17][c - 2], [24, 21, 18, 16][c - 2], (255, 255, 255))
+        elif r == 3:  # Beine einziehen, Kopf ablegen
             for n in beine:
                 lage[n] = L(0, 0, 0, 1, 0.3)
             for n in kopf:
                 lage[n] = L(-1, 2, 15)
-            offen = False
+            lage = misch(lage, runter(c))
+            offen = c < 3
+        else:
+            return None
         pkt += auge("kopf", 48, 37, not offen) + wange("kopf", 50, 41)
         pkt += [("kopf", 52, 40, (230, 140, 150)), ("kopf", 52, 41, (230, 140, 150))]
         pkt += [(n, x, 53 + (n in ("bein2", "bein3")), (40, 30, 50)) for n, x in (("bein1", 25), ("bein2", 31), ("bein3", 37), ("bein4", 42))]
@@ -591,21 +650,23 @@ def moosling():
     def posen(r, c):
         lage, pkt, offen = {}, [], True
         if r == 0:
-            a = [0, 1, 0, -1][c]
-            lage["huegel"] = L(0, 0, 0, 1, 1 + 0.03 * a)
-            offen = c != 3
-        elif r == 1:
-            lage["*"] = L([0, 1, 2, 1][c], -(c % 2), 0, 1, 1)
-            lage["fussL"] = L(0, -2 * (c == 1))
-            lage["fussR"] = L(0, -2 * (c == 3))
-        elif r == 2:
-            lage["stiel"] = L(0, -[0, 2, 4, 2][c])
-            lage["bluete"] = L(0, -[0, 2, 4, 2][c], 0, [1, 1.3, 1.5, 1.2][c], [1, 1.3, 1.5, 1.2][c])
-            if c == 2:
+            lage["huegel"] = L(0, 0, 0, 1, 1 + 0.03 * welle(c))
+            offen = c != 6
+        elif r == 1:  # watscheln: zwei Schritte
+            lage["*"] = L([0, 0.5, 1, 1.5, 2, 1.5, 1, 0.5][c], -[0, 1, 1, 0, 0, 1, 1, 0][c], 0, 1, 1)
+            lage["fussL"] = L(0, -2 * (c in (1, 2)))
+            lage["fussR"] = L(0, -2 * (c in (5, 6)))
+        elif r == 2:  # die Blüte wächst
+            h = huelle(c)
+            lage["stiel"] = L(0, -4 * h)
+            lage["bluete"] = L(0, -4 * h, 0, 1 + 0.5 * h, 1 + 0.5 * h)
+            if c in (3, 4):
                 pkt += funke("bluete", 38, 30, (255, 220, 235))
+        elif r == 3:
+            lage = misch({"*": L(0, 0, 0, 1.06, 0.86)}, runter(c))
+            offen = c < 3
         else:
-            lage["*"] = L(0, 0, 0, 1.06, 0.86)
-            offen = False
+            return None
         pkt += auge("huegel", 29, 50, not offen) + auge("huegel", 35, 50, not offen) + wange("huegel", 38, 54)
         return lage, pkt
     return {"teile": teile, "posen": posen}
@@ -635,24 +696,27 @@ def elwedritsche():
     def posen(r, c):
         lage, pkt, offen = {}, [], True
         if r == 0:
-            a = [0, 1, 0, -1][c]
             for n in kopfteile:
-                lage[n] = L(0, 0, 3 * a)
-            offen = c != 2
-        elif r == 1:
-            w = [1, 0, -1, 0][c] * 18
+                lage[n] = L(0, 0, 3 * welle(c))
+            offen = c != 6
+        elif r == 1:  # staksen
+            w = 18 * welle(c)
             lage["beinL"] = L(0, 0, w)
             lage["beinR"] = L(0, 0, -w)
-            lage["*"] = L(0, -(c % 2), 0)
-            lage["schwanz"] = L(0, 0, [6, 0, -6, 0][c])
-        elif r == 2:
-            lage["fluegel"] = L(0, 0, [0, -40, -10, -40][c])
+            lage["*"] = L(0, 0.5 * abs(welle(c)), 0)
+            lage["schwanz"] = L(0, 0, 6 * welle(c))
+        elif r == 2:  # zweimal mit den Flügeln schlagen
+            lage["fluegel"] = L(0, 0, -40 * [0, 0.6, 1, 0.5, 0.2, 0.8, 0.6, 0.15][c])
+            hoch = 0 < c < SPALTEN - 1
             for n in kopfteile:
-                lage[n] = L(0, -1, -10 * (c > 0))
-        else:
+                lage[n] = L(0, -1 * hoch, -10 * hoch)
+        elif r == 3:  # hinhocken
             lage["*"] = L(0, 5, 0, 1.03, 1)
             lage["beinL"] = lage["beinR"] = L(0, -5, 0, 1, 0.1)
-            offen = False
+            lage = misch(lage, runter(c))
+            offen = c < 3
+        else:
+            return None
         pkt += auge("kopf", 37, 34, not offen) + wange("kopf", 39, 38)
         return lage, pkt
     return {"teile": teile, "posen": posen}
@@ -686,31 +750,33 @@ def gartenschildkroete():
     def posen(r, c):
         lage, pkt, offen = {}, [], True
         if r == 0:
-            a = [0, 1, 0, -1][c]
             for n in kopf:
-                lage[n] = L(0, 0, 3 * a)
-            offen = c != 3
-        elif r == 1:
-            w = [1, 0, -1, 0][c] * 1.5
+                lage[n] = L(0, 0, 3 * welle(c))
+            offen = c != 6
+        elif r == 1:  # gemächlich schreiten
+            w = 1.5 * welle(c)
             lage["beinH1"] = lage["beinV2"] = L(w, -abs(w) / 1.5)
             lage["beinH2"] = lage["beinV1"] = L(-w, 0)
             for n in kopf:
-                lage[n] = L([1, 0, -1, 0][c] * 0.8, 0)
-        elif r == 2:
-            g = [1, 1.25, 1.45, 1.2][c]
+                lage[n] = L(0.8 * welle(c), 0)
+        elif r == 2:  # der Garten blüht auf
+            g = 1 + 0.45 * huelle(c)
             for n in blueten:
                 lage[n] = L(0, -(g - 1) * 3, 0, g, g)
-            if c in (1, 2):
-                pkt += funke("panzer", [30, 44][c - 1], [26, 28][c - 1], (255, 240, 170))
-        else:
+            if c in (2, 3, 4):
+                pkt += funke("panzer", [30, 44, 36][c - 2], [26, 28, 24][c - 2], (255, 240, 170))
+        elif r == 3:  # in den Panzer zurückziehen
             for n in kopf:
                 lage[n] = L(-6, 1)
             for n in ("beinH1", "beinV1", "beinH2", "beinV2"):
                 lage[n] = L(0, -2, 0, 1, 0.5)
-            offen = False
+            lage = misch(lage, runter(c))
+            offen = c < 1
+        else:
+            return None
         d = (74, 98, 44)
         pkt += [("panzer", x, y, d) for x, y in ((24, 45), (25, 46), (31, 43), (32, 44), (39, 45), (40, 46), (28, 50), (36, 50), (35, 50))]
-        if r != 3:
+        if r != 3 or c < 4:
             pkt += auge("kopf", 54, 46, not offen) + wange("kopf", 55, 50)
         return lage, pkt
     return {"teile": teile, "posen": posen}
@@ -745,29 +811,32 @@ def sternenhirsch():
     def posen(r, c):
         lage, pkt, offen = {}, [], True
         if r == 0:
-            a = [0, 1, 0, -1][c]
+            a = welle(c)
             lage["koerper"] = L(0, 0, 0, 1, 1 + 0.03 * a)
             for n in kopfteile:
                 lage[n] = L(0, 0, 2 * a)
-            offen = c != 2
-        elif r == 1:
-            w = [1, 0, -1, 0][c] * 18
+            offen = c != 6
+        elif r == 1:  # schreiten
+            w = 18 * welle(c)
             lage["beinHH"] = lage["beinVV"] = L(0, 0, w)
             lage["beinHV"] = lage["beinVH"] = L(0, 0, -w)
-            lage["*"] = L(0, -[0, 2, 0, 2][c])
-        elif r == 2:
+            lage["*"] = L(0, 0.6 * abs(welle(c)))
+        elif r == 2:  # Kopf heben, das Geweih funkelt
             for n in kopfteile:
-                lage[n] = L(0, 0, [0, -8, -12, -6][c])
-            pkt += funke("g4", 53, 9) if c % 2 else funke("g1", 44, 9)
-        else:
+                lage[n] = L(0, 0, -12 * huelle(c))
+            if 0 < c < SPALTEN - 1:
+                pkt += funke("g4", 53, 9) if c % 2 else funke("g1", 44, 9)
+        elif r == 3:  # niederlegen
             for n in ("beinHH", "beinVH", "beinHV", "beinVV"):
                 lage[n] = L(0, 0, 0, 1, 0.35)
-            lage["*"] = L(0, 0, 0, 1, 1)
             for n in kopfteile + ("koerper", "schwanz"):
                 lage[n] = L(0, 9, 0)
             for n in kopfteile:
                 lage[n] = L(-1, 11, 12)
-            offen = False
+            lage = misch(lage, runter(c))
+            offen = c < 3
+        else:
+            return None
         stern = (255, 246, 190)
         pkt += [("koerper", x, y, stern) for x, y in ((22, 39), (26, 37), (31, 40), (36, 38), (29, 44), (34, 43))]
         pkt += auge("kopf", 49, 22, not offen) + wange("kopf", 51, 26)
@@ -799,28 +868,30 @@ def himmelswal():
     def posen(r, c):
         lage, pkt, offen = {}, [], True
         if r == 0:
-            a = [0, 1, 0, -1][c]
+            a = welle(c)
             lage["kopf"] = L(0, 0, 0, 1, 1 + 0.015 * a)
             for n in schwanz:
                 lage[n] = L(0, 0, 4 * a)
-            offen = c != 3
-        elif r == 1:
+            offen = c != 6
+        elif r == 1:  # schwimmen: Schwanzschlag, die Wolken bleiben zurück
             for n in schwanz:
-                lage[n] = L(0, 0, [14, 0, -14, 0][c])
-            lage["flosse"] = L(0, 0, [-18, 0, 18, 0][c])
+                lage[n] = L(0, 0, 14 * welle(c))
+            lage["flosse"] = L(0, 0, -18 * welle(c))
             for n in ("wolkeA", "wolkeB", "wolkeC"):
-                lage[n] = L(-[0, 2, 4, 6][c], 0)
-        elif r == 2:
-            hoch = [0, 4, 8, 11][c]
-            if c:
+                lage[n] = L(-0.8 * c, 0)
+        elif r == 2:  # Fontäne
+            hoch = round(11 * huelle(c))
+            if hoch:
                 f = (200, 236, 255, 255)
                 # Fontäne wächst aus dem Blasloch, oben sprüht sie zur Seite
                 pkt += [("kopf", 44, 22 - d, f) for d in range(hoch + 1)]
                 pkt += [("kopf", 44 + dx, 21 - hoch + dy, f) for dx, dy in ((-1, -1), (1, -1), (-2, -2), (2, -2), (-3, -1), (3, -1))]
-            offen = c != 2
+            offen = c not in (3, 4)
+        elif r == 3:
+            lage = misch({"*": L(0, 0, 0, 1.01, 0.97)}, runter(c))
+            offen = c < 3
         else:
-            lage["*"] = L(0, 0, 0, 1.01, 0.97)
-            offen = False
+            return None
         # Furchen am Bauch, Auge, Wange, Lächeln
         furche = (150, 175, 215)
         pkt += [("bauch", x, y, furche) for y, x0, x1 in ((44, 34, 50), (46, 37, 49)) for x in range(x0, x1)]
@@ -861,10 +932,26 @@ def als_index(b):
     return p
 
 
+def sichern(bild, pfad, **k):
+    """PNG speichern; unter Windows sperrt ein Dateiwächter die Datei manchmal kurz"""
+    for versuch in range(8):
+        try:
+            bild.save(pfad, **k)
+            return
+        except OSError:
+            if versuch == 7:
+                raise
+            time.sleep(0.3)
+
+
 def fuss_von(b):
     """unterste deckende Zeile der Ruhe-Bilder (Zeile 0)"""
     a = np.array(b)[:N, :, 3]
-    return int(max(np.nonzero(a[:, c * N:(c + 1) * N].any(axis=1))[0].max() for c in range(4)))
+    return int(max(np.nonzero(a[:, c * N:(c + 1) * N].any(axis=1))[0].max() for c in range(SPALTEN)))
+
+
+# zweite Bewegung (Zeile 4)
+ZWEIT = {"greif": "fliegen"}
 
 
 def eintragen(neu):
@@ -878,6 +965,11 @@ def eintragen(neu):
         e.pop("fliegt", None)
         if fliegt:
             e["fliegt"] = True
+        # alle eigenen Wesen ruhen sich aus (Zeile 3)
+        e["ruht"] = True
+        e.pop("zweit", None)
+        if kid in ZWEIT:
+            e["zweit"] = ZWEIT[kid]
         if kid in alt:
             d["kreaturen"][d["kreaturen"].index(alt[kid])] = e
         else:
@@ -895,13 +987,14 @@ if __name__ == "__main__":
         if nur and name != nur:
             continue
         b = bogen(fn())
-        als_index(b).save(os.path.join(PNG_ORDNER, f"{name}.png"), optimize=True, transparency=0)
+        sichern(als_index(b), os.path.join(PNG_ORDNER, f"{name}.png"), optimize=True, transparency=0)
         bilder.append(b)
         fertig.append((name, fuss_von(b)))
         print("gezeichnet:", name)
     eintragen(fertig)
     if len(sys.argv) > 1 and bilder:
-        v = Image.new("RGBA", (256 * len(bilder), 256), (200, 222, 200, 255))
+        je = 3
+        v = Image.new("RGBA", (N * SPALTEN * je, N * ZEILEN * ((len(bilder) + je - 1) // je)), (232, 240, 224, 255))
         for i, b in enumerate(bilder):
-            v.alpha_composite(b, (256 * i, 0))
-        v.resize((v.width * 3, v.height * 3), Image.NEAREST).save(sys.argv[1])
+            v.alpha_composite(b, (N * SPALTEN * (i % je), N * ZEILEN * (i // je)))
+        v.resize((v.width * 2, v.height * 2), Image.NEAREST).save(sys.argv[1])

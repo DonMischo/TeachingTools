@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  BLOCK_ZIEL, KONTER_ZIEL, ZEITEN, istStufe, kampfEingabe, kampfFuer, sammelFuer, kampfLoslassen, kampfSchritt, neuerKampf, taktStelle, taktTreffer,
+  BLOCK_ZIEL, KONTER_ZIEL, ZEITEN, istStufe, kampfEingabe, kampfFuer, sammelFuer, kampfLoslassen, kampfSchritt, neuerKampf, hiebImTakt, taktStelle, taktTreffer,
 } from "@/lib/gebaeude/kampf";
 
 const fest = (...werte: number[]) => { let i = 0; return () => werte[i++ % werte.length]; };
@@ -255,5 +255,20 @@ describe("Erz-Takt", () => {
     expect(taktTreffer(d * 0.75, "mittel")).toBe(true);
     expect(taktTreffer(0, "mittel")).toBe(false);
     expect(taktTreffer(d / 2, "mittel")).toBe(false);
+  });
+
+  it("ein Hieb ist kürzer als der Weg von Mitte zu Mitte: Hin- und Rückweg lassen sich beide treffen", () => {
+    for (const stufe of ["leicht", "mittel", "schwer"] as const) {
+      const d = ZEITEN[stufe].taktDauer, hieb = hiebImTakt(stufe);
+      // Wer jedes Mal genau in der Mitte schlägt (hin, zurück, hin, …), ist mit dem Schwung rechtzeitig fertig
+      let frei = 0, voll = 0;
+      for (let k = 0; k < 6; k++) {
+        const t = d / 4 + k * d / 2;
+        if (t >= frei && taktTreffer(t, stufe)) { voll++; frei = t + hieb; }
+      }
+      expect(voll).toBe(6);
+      // und hat noch etwas Luft, falls der Druck nicht ganz in der Mitte kommt
+      expect(d / 2 - hieb).toBeGreaterThanOrEqual(0.09);
+    }
   });
 });

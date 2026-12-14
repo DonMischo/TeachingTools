@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { AvatarPicker, AvatarDisplay, AVATARS } from "@/components/AvatarPicker";
+import { KontoAnmelden } from "@/components/KontoAnmelden";
 
 export type Team = { id: number; name: string; color: string | null };
 
@@ -30,13 +31,23 @@ interface Props {
   showAvatar?: boolean;
   /** Im Playhub bereits gewählt: Name und Avatar stehen fest, es bleibt nur der Rest (Teams). */
   identity?: { name: string; avatar: string } | null;
+  /**
+   * Gäste sind für diese Sitzung nicht freigeschaltet: statt des Namensfelds
+   * nur »Mit Zugang anmelden«. Sonst gibt es das Anmelden als Wahl neben dem
+   * Gastnamen — mit Konto hängt der Stand am Konto statt am Namen.
+   */
+  nurKonto?: boolean;
 }
 
 export function PlayerIdentityForm({
   gameCode, gameIcon = "🎮", gameTitle, error, submitting, onJoin,
   teams = [], classes = [], savedSession = null, onRejoin, showAvatar = true, identity = null,
+  nurKonto = false,
 }: Props) {
-  const { auth } = useAuth();
+  const { auth, logout } = useAuth();
+  // Anmelden statt Gastname: Pflicht ohne Gast-Opt-in, sonst auf Wunsch.
+  const [mitKonto, setMitKonto] = useState(nurKonto);
+  useEffect(() => { if (nurKonto) setMitKonto(true); }, [nurKonto]);
   const [nameInput, setNameInput] = useState("");
   const [avatar, setAvatar] = useState<string>(
     () => identity?.avatar ?? AVATARS[Math.floor(Math.random() * AVATARS.length)].id,
@@ -122,6 +133,26 @@ export function PlayerIdentityForm({
     );
   }
 
+  // ── Anmelden mit eigenem Zugang (QR-Beitritt ohne Gastnamen) ───────────
+  if (!lockedName && mitKonto) {
+    return shell(
+      <>
+        <p className="text-white/70 text-sm text-center">
+          {nurKonto
+            ? "Für diese Sitzung brauchst du deinen eigenen Zugang."
+            : "Mit deinem Zugang bleibt dein Fortschritt gespeichert."}
+        </p>
+        <KontoAnmelden dunkel />
+        {!nurKonto && (
+          <button onClick={() => setMitKonto(false)}
+            className="w-full py-2 text-white/50 text-sm hover:text-white/80 transition-colors">
+            ← Ohne Zugang mit Namen beitreten
+          </button>
+        )}
+      </>
+    );
+  }
+
   // ── New-player form ─────────────────────────────────────────────────
   return shell(
     <>
@@ -132,6 +163,12 @@ export function PlayerIdentityForm({
             <span className="text-white font-semibold">{lockedName}</span>
             {!identity && <span className="text-white/40 text-xs">eingeloggt</span>}
           </div>
+          {/* Geteilte Tablets: wer nicht der angemeldete ist, meldet sich hier ab statt unter fremdem Konto zu spielen. */}
+          {!identity && auth?.student && (
+            <button onClick={() => { void logout(); }} className="text-white/50 text-xs hover:text-white/80 underline">
+              Nicht du? Abmelden
+            </button>
+          )}
         </div>
       ) : (
         <input
@@ -198,6 +235,18 @@ export function PlayerIdentityForm({
       >
         {submitting ? "Verbinde…" : "Beitreten"}
       </button>
+
+      {!lockedName && (
+        <div className="flex flex-col items-center gap-2 pt-1">
+          <div className="flex items-center gap-3 w-full text-white/30 text-xs">
+            <span className="h-px flex-1 bg-white/15" />oder<span className="h-px flex-1 bg-white/15" />
+          </div>
+          <button onClick={() => setMitKonto(true)}
+            className="w-full py-2.5 rounded-xl border border-white/20 text-white/80 text-sm font-semibold hover:border-white/50 hover:text-white transition-colors">
+            🔑 Mit Zugang anmelden
+          </button>
+        </div>
+      )}
 
       {savedSession && onRejoin && (
         <button

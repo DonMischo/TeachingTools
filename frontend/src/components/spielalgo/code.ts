@@ -256,3 +256,78 @@ for (const kante of graph.kanten) {
 for (let r = 0; r < runden; r++) annagen();`,
   },
 ];
+
+export const CODE_PARALLAX: Schnipsel[] = [
+  {
+    name: "Ebenen zeichnen", datei: "lib/spielalgo/parallax.ts",
+    text: `// von hinten nach vorn: was später gezeichnet wird, verdeckt das Frühere
+for (const ebene of ebenen) {
+  const faktor = 1 / ebene.tiefe;          // Himmel: 1 / unendlich = 0
+  // wie weit die Ebene gerückt ist, immer 0 bis breite (sie wiederholt sich)
+  const versatz = mod(kameraX * faktor + ebene.drift * zeit, ebene.breite);
+  // so oft nebeneinander, bis die Sicht voll ist (meist 2-mal)
+  for (let x = -versatz; x < sichtBreite; x += ebene.breite)
+    zeichne(ebene.bild, x, 0);
+  if (ebene.tiefe === 1) zeichne(figur);   // die Figur steht auf ihrer Ebene
+}
+
+function mod(a, b) { return ((a % b) + b) % b; }   // auch für negative a`,
+  },
+  {
+    name: "Faktor-Regeln", datei: "lib/spielalgo/parallax.ts",
+    text: `function faktor(tiefe, regel) {
+  if (regel === "gleich")  return 1;                    // alles klebt zusammen
+  if (regel === "kulisse") return tiefe > 1 ? 0 : 1;    // Hintergrund steht still
+  const nah = 1 / tiefe;                                // wie echt
+  return regel === "verkehrt" ? 2 - nah : nah;
+}`,
+  },
+  {
+    name: "Luftperspektive", datei: "lib/spielalgo/parallax.ts",
+    text: `// je weiter weg, desto mehr Luftfarbe – nur hinter der Figur, nie der Himmel
+const anteil = ebene.himmel || ebene.tiefe <= 1 ? 0 : dunst * (1 - 1 / ebene.tiefe);
+for (const pixel of ebene.bild)
+  pixel.farbe = mische(pixel.farbe, luftFarbe, anteil);`,
+  },
+];
+
+export const CODE_SPRUNG: Schnipsel[] = [
+  {
+    name: "Ein Schritt", datei: "lib/spielalgo/sprung.ts",
+    text: `// 120-mal je Sekunde, egal wie schnell der Bildschirm ist
+const wunsch = taste.neuGedrueckt || figur.puffer > 0;           // Sprungpuffer
+const darf = figur.amBoden ||
+             (!figur.gesprungen && figur.seitBoden <= coyoteZeit); // Coyote-Zeit
+if (wunsch && darf) {
+  figur.vy = -v0;               // nach oben (y zeigt nach unten)
+  figur.gesprungen = true;
+  figur.puffer = 0;
+} else if (taste.neuGedrueckt) {
+  figur.puffer = pufferZeit;    // zu früh: merken statt vergessen
+} else {
+  figur.puffer -= dt;
+}
+
+// Schwerkraft wählen
+let g = schwerkraft;
+if (taste.gehalten && Math.abs(figur.vy) < v0 * 0.18) g *= scheitel; // kurz schweben
+else if (figur.vy > 0)        g *= fallFaktor;  // fallen: härter
+else if (!taste.gehalten)     g *= abbruch;     // losgelassen: Sprung endet früh
+figur.vy = Math.min(figur.vy + g * dt, maxFall);
+
+bewegeUndSchiebeAusWaenden(figur);   // erst x, dann y
+if (figur.amBoden) { figur.seitBoden = 0; figur.gesprungen = false; }
+else figur.seitBoden += dt;`,
+  },
+  {
+    name: "Höhe und Zeit", datei: "lib/spielalgo/sprung.ts",
+    text: `// Statt Schwerkraft auszuprobieren, legt man fest, was man will:
+//   h = Sprunghöhe (Kacheln), t = Zeit bis zum Scheitel (Sekunden)
+// und rechnet zurück (gleichmäßig gebremste Bewegung):
+const g  = 2 * h / (t * t);   // Schwerkraft
+const v0 = 2 * h / t;         // Startgeschwindigkeit
+
+// Beispiel: h = 3,2  t = 0,36  →  g ≈ 49 Kacheln/s²,  v0 ≈ 17,8 Kacheln/s
+// Fallen mit fallFaktor f dauert nur t / Wurzel(f):  f = 2 → 0,25 s statt 0,36 s`,
+  },
+];

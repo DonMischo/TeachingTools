@@ -2,42 +2,42 @@
  "breite": 52,
  "hoehe": 36,
  "raster": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTVVVVVVVVVVVVVVVVVVVVVVVVVV",
-  "TTTTTTTTT.TTT.TT.TVVTTTTTTuVVuVVVVVVVVVVuVVVVVVuVVVV",
-  "TTTTTTVV..........VV.*....uuuuuuuVuuuuuuuuuuuuuuuuVV",
-  "THHHHHVV...*......VVT.....uuuuVVVVVVVuuuuuuuuuVuuuVV",
-  "THHHHHVV......T.T.VV.....*uuVVVVVVVVVVuuuuuuVVVVVuuV",
-  "THHHHHVV.........OVV......uuuVVVVVVVVVuuuuuuVVVVVuVV",
-  "THHHHHVV..........VV..T...uuVVVVVVVVVVVuuuuVVVVVVVVV",
-  "T.....VV..........VV......uuuVVVVVVVVVuuuuuVVVVVVVVV",
-  "TT....VV..,,,,,,,.VV.,,,,,uuuVVVVVVVVVuuuuuVVVVVVVVV",
-  "TT.....V..,....T,.VV.,....uuuuVVVVVVVuuuuuVVVVVVVVVV",
-  "TT....VV..,.....,.V..,....uuuuuuuVuuuuuuuuuVVVVVVVVV",
-  "TT..O.VV..,O..O.,.VVO,T...uuuuVuuuuuuuuuuuuVVVVVVVVV",
-  "TT....VV..,.VV..,.VV.,.VV.uuuuuuuuuuuuuuuuuVVVVVVVVV",
-  "TT.T..VVT.,..V..,.VV.,.VV.uuuuFFuuuuuuuVuuuuVVVVVuVV",
-  "TT....VVO.,.VV..,.VV.,TVV.uuuuFFuuuuuuuuVuuuVVVVVuVV",
-  "TT...TVV..,.VV..,.VVO,.VV.uuuuuuuuuuuuuuVuuuuuVuuuVV",
-  "TT....VV..,.VV..,.VV.,.VV.uuuuVuuuuuuuuVVVuuuuuuuuuV",
-  "TT*...VV..,.VV..,.VV.,.VV.uuuuuuuuuuuuuuuuuuuuuuuuuV",
-  "T,,,,.VV..,.VVO.,.VV.,.VV.uuuuuuuuuuuuuVVVuuuuuuuuVV",
-  "TT..,.VV..,..V..,.VV.,.VV.uuuuuuVuuuuuVuVuuVuuuuuuVV",
-  "TT..,.VV..,..V.T,.VV.,.VV.uuuuuuuuuuuuuuuuuuVuuuuuVV",
-  "T..T,.VV..,.VV..,.VV.,.VV.uuuuuuuuuuuuuuuuVuuVVuuuVV",
-  "TT..,TVV..,.VV..,.VV.,..V.uuuuuuVuuuVuuuuuuuFFuuuuuV",
-  "T...,.VV..,.VV..,.VV.,.VV.uuuuuuuVVVVVVVuuuuFFuuuuVV",
-  "TT..,..TO.,.VO..,....,.VV.uuuuuVVVVVVVVVVuuuuuuVuuVV",
-  "TT..,.T...,.VO..,....,.VV.uuuuuVVVVVVVVVVVuuuuVVVVVV",
-  "TT..,.....,.VV..,....,..V.uuuuuVVVVVVVVVVVuuuVVVVVVV",
-  "T..*,.....,.VVO.,....,.V..uuuuVVVVVVVVVVVVVuuVVVVVVV",
-  "TT.T,,,,,,,.VV.T,,,,,,.VV.uuVuuVVVVVVVVVVVuuVVVVVVVV",
-  "T...........VV....T.....V.uuuuuVVVVVVVVVVVuuuVVVVVVV",
-  "T...........VV...O.....VV.uuuuuuVVVVVVVVVuuuuVVVVVVV",
-  "TTT....T....VV....T....VV.uuuuuuuVVVVVVVuuuuuuVVVuuV",
-  "T...........VV....TT...T..uuuuuuuuuuuuuuuuuuuuuVuuVV",
-  "TT...*......VV.......*.VV.uuuuuuuuuVuuuuuuuuuuuuuuVV",
-  "TTTT.TTTTT.TVVT.TO.TTT.VVTVuVVVVVVVuuVVuVVVVVVVuVVVV",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTVVVVVVVVVVVVVVVVVVVVVVVVVV"
+  "TT,TTTTTTTTTTTTTTTTTTTTTTTVVVVVVVVVVVVVVVVVVVVVVVVVV",
+  "TT.TTTTTT.TTT.TT.TVVTTTTTTuVVuVVVVVVVuVVVVVVVVVuVVVV",
+  "TT**..VV.*........VV......uuuuuuuVuuuuuuuuuuuuuuuuVV",
+  "TT....VV......T...VV......uuuuVVVVVVVuuuuuuuuuVuuuVV",
+  "TT..T.VVT.....RR..VV.O...*uuuVVVVVVVVVuuuuuuVVVVVVVV",
+  "TTHHH.VV......RR*.VV..O...uuuVVVVVVVVVuuuuuuVVVVVVVV",
+  "TTHHH.VV,......T..VV......uuVVVVVVVVVVVuuuuVVVVVVVVV",
+  "T.,,,.VV,*........VV..X...uuuVVVVVVVVVuuuuuVVVVVVVVV",
+  "TT.,,.VV,,,,,,,,,.VV.,,,,,uuuVVVVVVVVVuuuuuVVVVVVVVV",
+  "TT..,.XV..,.....,.VV.,...TuuuuVVVVVVVuuuuuVVVVVVVVVV",
+  "TT..,.VV..,.....,.V..,..O.uVVVVVuVuuuFFFuuuVVVVVVVVV",
+  "TT..,.VV..,.....,.VV.,....uVFFFVuuVuuFFFuuuVVVVVVVVV",
+  "TT..,.VV.T,.VV..,.VV.,.VV.uuFFFuuuuuuFFFuuXVVVVVVVVV",
+  "TTRR,.VV..,..V..,.VV.,.VVTuuuuuuuVuuuuVuuuuuVVVVVVVV",
+  "TTRR,.VV.T,.VV..,.VV.,.VV.uuuuFFuuuuuuuuuuuuVVVVVVVV",
+  "TT..,.VV..,.VV..,.VV.,.VV.uuuuFFuuuuuuuuVuuuuuVuRRVV",
+  "TT*T,.VV..,.VVT.,.VV.,*VV.uXuuuuVuuuuuXVVVuuuuuuRRu,",
+  "TT..,.VV..,.VV..,.VV.,.VV.uuuuuuuuuuuuuuuuuuuuuuuuuV",
+  ",,,,,.VV..,.V...,.VV.,OVV.uuuuuuuuuuuuuVVVuuuuuuuuVV",
+  "TT..,XVVO.,.OVVV,.VV.,OVV.uXuuuuuuuuuuuuVuuuuuuuuuVV",
+  "TT..,.VV..,..FFF,.VV.,.VV.uuuuFFFuuuuuuuVuuuFFFFuuVV",
+  "T...,.VV*.,.VFFF,.VV.,.VV.uuuuFFFuuuuuuuRRuuFFFFuuVV",
+  "TT..,*VV..,.V,,,,.VVT,..V.uuuuFFFuuuVuuuRRuuFFFFuuuV",
+  "TTO.,TVV..,.VV,.,.VV.,.VV.uuuuuuVVVVVVVVuuuuFFFFuuVV",
+  "TT..,..T..,.VO,,,....,.VV.uuuuuuVVVVVVVVVuuuuVVVuuVV",
+  "TT..,.....,.V...,....,.VV.uuuuuVVVVVVVVVVVuuFFVVVuVV",
+  "TTT.,.....,.VV.O,....,..VTuuuuuVVVVVVVVVVVuuFFVVVVVV",
+  "T...,.....,.VV..,....,.V..uuuuVVVVVVVVVVVVVuuVVVVVVV",
+  "TT.*,,,,,,,.VV..,,,,,,.VV.uuuuuVVVVVVVVVVVuVVVVVVVVV",
+  "T...........VV..........V.uuuuuVVVVVVVVVVVuuuVVVVVVV",
+  "T..T..T.....VV..*......VV*uuuuRRVVVVVVVVVuuuuVVVVVVV",
+  "TT..TO.*RR*.VVO....RR..VVXuuuuRRuVVVVVVVuXuuuuVVVVVV",
+  "T.......RR..VVO....RR.T...uuuuuuuuuuuuuuuuuuuuuVVVVV",
+  "TT.T.*......VVT........VV.uuuuuuuuuuuVuuuuuVuuuVVVVV",
+  "TT.T.TTTTT.TVVT.T..TTT.VVTVuVVVVVVVuuVVuVVVVVVVVVVVV",
+  "TTTTTTTTTT,TTTTTTTTTTTTTTTVVVVVVVVVVVVVVVVVVVVVVVVVV"
  ],
  "gebiete": {
   "slopes": [
@@ -55,24 +55,214 @@
  },
  "objekte": [
   {
-   "art": "haus",
-   "x": 1,
-   "y": 3
+   "art": "berghuette",
+   "x": 2,
+   "y": 5
   },
   {
-   "art": "fels",
+   "art": "lagerfeuer",
+   "x": 6,
+   "y": 9
+  },
+  {
+   "art": "stollen",
+   "x": 13,
+   "y": 20
+  },
+  {
+   "art": "berghoehle",
+   "x": 28,
+   "y": 11
+  },
+  {
+   "art": "gipfel1",
+   "x": 44,
+   "y": 20
+  },
+  {
+   "art": "gipfel2",
    "x": 30,
+   "y": 20
+  },
+  {
+   "art": "gipfel2",
+   "x": 37,
+   "y": 10
+  },
+  {
+   "art": "findling",
+   "x": 30,
+   "y": 14
+  },
+  {
+   "art": "findling",
+   "x": 44,
+   "y": 25
+  },
+  {
+   "art": "gipfelkreuz",
+   "x": 42,
+   "y": 12
+  },
+  {
+   "art": "steinmann",
+   "x": 27,
+   "y": 19
+  },
+  {
+   "art": "steinmann",
+   "x": 38,
+   "y": 16
+  },
+  {
+   "art": "steinmann",
+   "x": 25,
+   "y": 31
+  },
+  {
+   "art": "steinmann",
+   "x": 41,
+   "y": 31
+  },
+  {
+   "art": "steinmann",
+   "x": 22,
+   "y": 7
+  },
+  {
+   "art": "wegweiser",
+   "x": 5,
+   "y": 19
+  },
+  {
+   "art": "wegweiser",
+   "x": 27,
+   "y": 16
+  },
+  {
+   "art": "bergkiefer",
+   "x": 2,
    "y": 13
   },
   {
-   "art": "fels",
-   "x": 44,
-   "y": 22
+   "art": "bergkiefer",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "art": "bergkiefer",
+   "x": 19,
+   "y": 31
+  },
+  {
+   "art": "schneetanne",
+   "x": 48,
+   "y": 15
+  },
+  {
+   "art": "schneetanne",
+   "x": 30,
+   "y": 30
+  },
+  {
+   "art": "bergkiefer",
+   "x": 8,
+   "y": 31
+  },
+  {
+   "art": "schneetanne",
+   "x": 40,
+   "y": 21
   }
  ],
  "start": [
   2,
   18
  ],
- "bild": "/bestiarium/karten/mountains.png"
+ "bild": "/bestiarium/karten/mountains.png",
+ "stein": [
+  11,
+  6
+ ],
+ "ausgaenge": [
+  {
+   "p": [
+    0,
+    18
+   ],
+   "ziel": "forest",
+   "an": [
+    41,
+    38
+   ]
+  },
+  {
+   "p": [
+    10,
+    35
+   ],
+   "ziel": "castle",
+   "an": [
+    32,
+    1
+   ]
+  },
+  {
+   "p": [
+    2,
+    0
+   ],
+   "ziel": "village_japan",
+   "an": [
+    29,
+    42
+   ]
+  },
+  {
+   "p": [
+    51,
+    16
+   ],
+   "ziel": "village_steppe",
+   "an": [
+    1,
+    26
+   ]
+  }
+ ],
+ "tueren": [
+  {
+   "p": [
+    3,
+    7
+   ],
+   "ziel": "mountains-berghuette0",
+   "name": {
+    "de": "Hütte",
+    "en": "Hut"
+   }
+  },
+  {
+   "p": [
+    14,
+    22
+   ],
+   "ziel": "mountains-stollen",
+   "name": {
+    "de": "Alter Stollen",
+    "en": "Old mine"
+   }
+  },
+  {
+   "p": [
+    29,
+    13
+   ],
+   "ziel": "mountains-eishoehle",
+   "name": {
+    "de": "Eishöhle",
+    "en": "Ice cave"
+   }
+  }
+ ]
 }

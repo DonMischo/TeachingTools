@@ -1,13 +1,16 @@
-"""Fabelwesen-Tilesheets -> Pixel-Bögen für Pixel-Studio (Reiter »Kreaturen«) und Ruhe-Safari.
+"""Fabelwesen-Tilesheets -> gesäuberte Schlüsselbilder für Pixel-Studio (Reiter »Kreaturen«) und Ruhe-Safari.
 
 Jedes Sheet (1024 × 1024, 4 × 4 Zellen, Kunstpixel 4 px, je Zeile eine Aktion) wird
 mit sprite_aufbereiten.aufbereiten gesäubert (Hintergrund weg, feste Palette,
 Kunstraster, Fußlinie). Ausgabe:
 
-- frontend/public/pixel/kreaturen/<id>.png   256 × 256, 4 × 4 Bilder à 64 × 64, durchsichtig
+- scripts/ruhesafari/quellen/<id>.png        256 × 256, 4 × 4 Schlüsselbilder à 64 × 64, durchsichtig
 - frontend/src/lib/pixel/kreaturen.json      Liste: id, name, gruppe, seltenheit, info, fuss, fliegt
 
-Zeilen sind bei allen gleich gedeutet: 1 ruhig, 2 bewegen, 3 Aktion, 4 ausruhen.
+Daraus baut kreaturen_ablauf.py die Bögen der App (acht Bilder je Ablauf) – dort steht je
+Wesen, welche Schlüsselbilder Ruhe, Bewegung, Aktion und Ausruhen ergeben, denn die vier
+Zeilen der Sheets zeigen nicht bei allen dasselbe. Danach kreaturen_zeichnen.py und
+kreaturen_masse.py aufrufen.
 Ausgelassen (nicht in TABELLE): Blut (Aswang, Strigoi, Chupacabra, Vampir), freizügige
 Fassungen (Succubus, Incubus, Lilith, Nymphen, Gorgone, Sirene, Belial, Alraune ohne Ranken),
 fremde Marken (Diablo, Dementor, Hauself, Meerjungfrau im Arielle-Look), religiös heikle
@@ -26,7 +29,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from sprite_aufbereiten import ZEILEN, aufbereiten, N  # noqa: E402
 
 WURZEL = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-PNG_ORDNER = os.path.join(WURZEL, "frontend", "public", "pixel", "kreaturen")
+PNG_ORDNER = os.path.join(os.path.dirname(__file__), "quellen")
 JSON_DATEI = os.path.join(WURZEL, "frontend", "src", "lib", "pixel", "kreaturen.json")
 
 # Gruppen = Ruhe-Safari-Szenen der Sagenwelt
@@ -43,6 +46,8 @@ GRUPPEN = {
 H, U, S, E = "haeufig", "ungewoehnlich", "selten", "episch"
 
 # (id, #Nummer des Sheets in alphabetischer Reihenfolge, Name, Gruppe, Seltenheit, fliegt, Info)
+# fliegt = schwebt am Himmel der Szene. Geflügelte, die stehen oder sitzen (Pegasus, Drache, Vogel
+# Roch), leben am Boden und fliegen nur als Bewegung (kreaturen_ablauf.py: zweit bzw. flug).
 TABELLE = [
     # ── Sagenwald ──
     ("wichtel", "#62", "Wichtel", "sagenwald", H, False,
@@ -106,19 +111,19 @@ TABELLE = [
      "Ein Luftelementar: Die Antike zählte Luft zu den vier Elementen."),
     ("engel", "#15", "Engel", "wolkenreich", U, True,
      "Engel sind in vielen Religionen Boten zwischen Himmel und Erde."),
-    ("pegasus", "#117", "Pegasus", "wolkenreich", U, True,
+    ("pegasus", "#117", "Pegasus", "wolkenreich", U, False,
      "Das geflügelte Pferd Pegasus ist auch ein Sternbild am Herbsthimmel."),
-    ("hippogreif", "#68", "Hippogreif", "wolkenreich", U, True,
+    ("hippogreif", "#68", "Hippogreif", "wolkenreich", U, False,
      "Vorne Adler, hinten Pferd – erfunden vom italienischen Dichter Ariosto."),
-    ("roc", "#123", "Vogel Roch", "wolkenreich", S, True,
+    ("roc", "#123", "Vogel Roch", "wolkenreich", S, False,
      "In »Tausendundeine Nacht« trägt der Riesenvogel Roch Elefanten durch die Luft."),
-    ("donnervogel", "#135", "Donnervogel", "wolkenreich", S, True,
+    ("donnervogel", "#135", "Donnervogel", "wolkenreich", S, False,
      "Bei vielen indigenen Völkern Nordamerikas macht der Donnervogel mit seinen Flügeln das Gewitter."),
     ("qilin", "#122", "Qilin", "wolkenreich", S, False,
      "Das chinesische Glückstier zeigt sich nur in friedlichen Zeiten."),
-    ("phoenix", "#120", "Phönix", "wolkenreich", E, True,
+    ("phoenix", "#120", "Phönix", "wolkenreich", E, False,
      "Der Phönix verbrennt am Ende seines Lebens und steigt aus der Asche neu empor."),
-    ("fenghuang", "#55", "Fenghuang", "wolkenreich", E, True,
+    ("fenghuang", "#55", "Fenghuang", "wolkenreich", E, False,
      "Der chinesische Glücksvogel steht für Harmonie – oft zusammen mit dem Drachen."),
     ("wolkendrache", "#33", "Wolkendrache", "wolkenreich", E, True,
      "Ostasiatische Drachen haben keine Flügel und bringen den Regen."),
@@ -129,7 +134,7 @@ TABELLE = [
      "Ein Erdelementar aus Fels und Moos."),
     ("feuergeist", "#57", "Feuergeist", "drachenberge", H, False,
      "Ein Feuerelementar; Paracelsus nannte Feuergeister »Salamander«."),
-    ("wasserspeier", "#58", "Wasserspeier", "drachenberge", H, True,
+    ("wasserspeier", "#58", "Wasserspeier", "drachenberge", H, False,
      "Wasserspeier an Kirchen leiten Regenwasser ab – und sollen böse Geister fernhalten."),
     ("ork", "#112", "Ork", "drachenberge", H, False,
      "Orks wurden durch die Bücher von J. R. R. Tolkien bekannt."),
@@ -137,21 +142,21 @@ TABELLE = [
      "Der einäugige Riese Polyphem sperrte in der Odyssee Odysseus in seine Höhle."),
     ("oger", "#110", "Oger", "drachenberge", U, False,
      "Oger sind Menschenfresser-Riesen aus französischen Märchen – meist ziemlich dumm."),
-    ("kokatrix", "#34", "Kokatrix", "drachenberge", U, True,
+    ("kokatrix", "#34", "Kokatrix", "drachenberge", U, False,
      "Halb Hahn, halb Drache: Nach mittelalterlichen Sagen schlüpft sie aus einem Hahnenei."),
     ("milchdrache", "#99", "Milchdrache", "drachenberge", U, False,
      "Ausgedacht: ein Drachenjunges, das noch Milch statt Feuer spuckt."),
     ("minotaurus", "#102", "Minotaurus", "drachenberge", S, False,
      "Der Stiermensch lebte im Labyrinth von Kreta, bis Theseus ihn besiegte."),
-    ("mantikor", "#93", "Mantikor", "drachenberge", S, True,
+    ("mantikor", "#93", "Mantikor", "drachenberge", S, False,
      "Löwenleib, Flügel, Stachelschwanz: ein persisches Fabelwesen."),
     ("kerberos", "#29", "Kerberos", "drachenberge", S, False,
      "Der dreiköpfige Hund bewachte in der griechischen Sage den Eingang zur Unterwelt."),
-    ("drache", "#43", "Roter Drache", "drachenberge", E, True,
+    ("drache", "#43", "Roter Drache", "drachenberge", E, False,
      "Ein roter Drache ist das Wappentier von Wales."),
     ("feuerdrache", "#56", "Feuerdrache", "drachenberge", E, False,
      "Europäische Drachen speien Feuer und hüten Schätze."),
-    ("jabberwock", "#78", "Jabberwock", "drachenberge", E, True,
+    ("jabberwock", "#78", "Jabberwock", "drachenberge", E, False,
      "Ein Ungeheuer aus einem Unsinnsgedicht von Lewis Carroll (»Alice hinter den Spiegeln«)."),
     # ── Nebelsee ──
     ("kappa", "#84", "Kappa", "nebelsee", H, False,
@@ -193,7 +198,7 @@ TABELLE = [
      "Die japanische Schneefrau erscheint in Schneestürmen."),
     ("joetunn", "#82", "Jötunn", "nordland", S, False,
      "Die Riesen der nordischen Sage wohnen in Jötunheim."),
-    ("eisdrache", "#72", "Eisdrache", "nordland", E, True,
+    ("eisdrache", "#72", "Eisdrache", "nordland", E, False,
      "Ausgedacht nach alten Drachensagen: Sein Atem friert alles ein."),
     # ── Geisterburg ──
     ("teufelchen", "#40", "Teufelchen", "geisterburg", H, False,
@@ -295,14 +300,14 @@ if __name__ == "__main__":
         gruppen = {**bisher.get("gruppen", {}), **GRUPPEN}
         alt_je_id = {e["id"]: e for e in bisher["kreaturen"]}
         for e in eintraege:
-            for feld in ("mass", "groesse"):
+            for feld in ("mass", "groesse", "ruht", "zweit", "flug", "wasser"):
                 if feld in alt_je_id.get(e["id"], {}):
                     e[feld] = alt_je_id[e["id"]][feld]
         ids = {e["id"] for e in eintraege}
         eintraege += [e for e in bisher["kreaturen"] if e["id"] not in ids]
     with open(JSON_DATEI, "w", encoding="utf-8") as f:
-        json.dump({"gruppen": gruppen, "zeilen": ["ruhig", "bewegen", "aktion", "ausruhen"], "kreaturen": eintraege},
-                  f, ensure_ascii=False, indent=1)
+        json.dump({"gruppen": gruppen, "zeilen": ["ruhig", "bewegen", "aktion", "ausruhen", "bewegen2"], "spalten": 8,
+                   "kreaturen": eintraege}, f, ensure_ascii=False, indent=1)
     if len(sys.argv) > 2:
         sp = 8
         zeilen = (len(vorschau) + sp - 1) // sp

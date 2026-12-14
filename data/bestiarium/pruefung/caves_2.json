@@ -1,0 +1,970 @@
+{
+ "typhon-and-echidna": {
+  "name": {
+   "de": "Typhon und Echidna",
+   "en": "Typhon and Echidna"
+  },
+  "hintergrund": {
+   "de": "Der Sturmriese Typhon und die Schlangenfrau Echidna sind die Eltern vieler Ungeheuer. Zeus besiegte Typhon mit seinen Blitzen.",
+   "en": "Storm giant Typhon and snake-woman Echidna are the parents of many monsters. Zeus defeated Typhon with his thunderbolts."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Typhon und Echidna sind zwei Ungeheuer der griechischen Mythologie. Typhon ist ein riesiger Sturmriese, Echidna halb Frau, halb Schlange. Zusammen gelten sie als Eltern vieler berühmter Ungeheuer.",
+    "origin_and_history": "Der Dichter Hesiod erzählt, Typhon sei ein Sohn der Erdgöttin Gaia und des Tartaros, der tiefsten Unterwelt. Echidna soll allein in einer Höhle tief unter der Erde gelebt haben, an einem Ort namens Arima. Wo Arima lag, wussten schon die alten Griechen nicht sicher.",
+    "stories_and_traits": "Bei Hesiod hat Typhon hundert Schlangenköpfe, und aus seinen Augen sprüht Feuer. Er wollte Zeus die Herrschaft über die Welt nehmen, doch Zeus besiegte ihn mit seinen Blitzen. Spätere Dichter erzählen, Typhon liege unter dem Vulkan Ätna begraben und lasse ihn Feuer speien. Zu den Kindern der beiden zählen der Höllenhund Kerberos, die Hydra und in späteren Texten auch die Sphinx.",
+    "today": "Der Name Typhon wurde schon in der Antike mit einem griechischen Wort für Wirbelwind verbunden. Ob unser Wort Taifun mit ihm zusammenhängt, ist unsicher. Nach Echidna ist ein Tier benannt: der Ameisenigel, der in Australien und Neuguinea lebt.",
+    "think_about_it": "Warum erklärten sich Menschen früher Vulkanausbrüche und Stürme mit einem gefangenen Riesen?"
+   },
+   "en": {
+    "summary": "Typhon and Echidna are two monsters of Greek mythology. Typhon is a huge storm giant, Echidna is half woman and half snake. Together they count as the parents of many famous monsters.",
+    "origin_and_history": "The poet Hesiod tells that Typhon was a son of the earth goddess Gaia and of Tartarus, the deepest underworld. Echidna is said to have lived alone in a cave deep under the earth, in a place called Arima. Even the ancient Greeks were not sure where Arima was.",
+    "stories_and_traits": "In Hesiod, Typhon has a hundred snake heads and fire flashes from his eyes. He wanted to take the rule of the world from Zeus, but Zeus defeated him with his thunderbolts. Later poets say Typhon lies buried under the volcano Etna and makes it spit fire. The children of the two include the hell-hound Cerberus, the Hydra and, in later texts, the Sphinx.",
+    "today": "Already in ancient times the name Typhon was linked with a Greek word for whirlwind. Whether our word typhoon is connected with him is uncertain. An animal is named after Echidna: the echidna, a spiny anteater that lives in Australia and New Guinea.",
+    "think_about_it": "Why did people in the past explain volcanic eruptions and storms with a trapped giant?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Typhon",
+   "https://en.wikipedia.org/wiki/Echidna_(mythology)"
+  ],
+  "korrekturen": "Entwurf im Kern bestätigt (Sturmriese, Gefährtin Echidna, Eltern vieler Ungeheuer, Ätna in manchen Fassungen, Taifun-Herkunft unsicher). Ergänzt: Bei Hesiod wird Typhon in den Tartaros geworfen, der Ätna kommt erst bei späteren Dichtern vor. Echidnas Höhle »in Arima« ist nicht sicher zu verorten. Dass Echidna in einer späteren Fassung getötet wird, wurde weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Unter welchem Vulkan liegt Typhon nach späteren Dichtern begraben?",
+     "en": "Under which volcano does Typhon lie buried according to later poets?"
+    },
+    "antworten": {
+     "de": [
+      "Unter dem Ätna",
+      "Unter dem Vesuv",
+      "Unter dem Olymp"
+     ],
+     "en": [
+      "Under Etna",
+      "Under Vesuvius",
+      "Under Olympus"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Welches Tier trägt heute Echidnas Namen?",
+     "en": "Which animal carries Echidna's name today?"
+    },
+    "antworten": {
+     "de": [
+      "Der Ameisenigel",
+      "Die Seeschlange",
+      "Der Komodowaran"
+     ],
+     "en": [
+      "The echidna, a spiny anteater",
+      "The sea snake",
+      "The Komodo dragon"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wenn der Berg Feuer spuckt, sagen die Alten, dreht sich tief unten ein gefangener Riese um.",
+   "en": "When the mountain spits fire, the old folk say, a trapped giant is turning over deep below."
+  },
+  "gruss": {
+   "de": "Hörst du den Sturm im Berg? Das sind wir.",
+   "en": "Do you hear the storm inside the mountain? That is us."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "python": {
+  "name": {
+   "de": "Python",
+   "en": "Python"
+  },
+  "hintergrund": {
+   "de": "Eine riesige Schlange, die das Orakel von Delphi bewachte. Der Gott Apollon besiegte sie und übernahm den Ort.",
+   "en": "A giant serpent that guarded the oracle at Delphi. The god Apollo defeated it and took over the site."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Python ist eine riesige Schlange oder ein Drache der griechischen Mythologie. Das Wesen bewachte das Orakel von Delphi, bis der Gott Apollon es besiegte.",
+    "origin_and_history": "Nach den Dichtern Ovid und Hyginus war Python ein Kind der Erdgöttin Gaia. Es lebte am Berg Parnass an dem Ort, der früher Pytho hieß und heute Delphi heißt. Die Griechen hielten diesen Ort für den Mittelpunkt der Erde. Manche Forscher vermuten, dass die Geschichte an ein älteres Heiligtum der Erde erinnert; das ist aber umstritten.",
+    "stories_and_traits": "In einer Fassung verfolgte Python im Auftrag der Göttin Hera Apollons Mutter Leto. Apollon spürte die Schlange in Delphi auf und besiegte sie mit seinen Pfeilen. Danach gehörte das Orakel ihm. Zur Erinnerung soll er die Pythischen Spiele gegründet haben.",
+    "today": "Die Priesterin, die in Delphi die Orakelsprüche gab, hieß Pythia; ihr Titel kommt vom alten Ortsnamen Pytho. Den Namen Python tragen heute auch große Schlangen.",
+    "think_about_it": "Warum erzählen viele Mythen davon, dass ein neuer Gott zuerst ein altes Ungeheuer besiegen muss?"
+   },
+   "en": {
+    "summary": "Python is a giant serpent or dragon of Greek mythology. The creature guarded the oracle at Delphi until the god Apollo defeated it.",
+    "origin_and_history": "According to the poets Ovid and Hyginus, Python was a child of the earth goddess Gaia. It lived on Mount Parnassus at the place once called Pytho and now called Delphi. The Greeks thought this place was the centre of the earth. Some scholars think the story remembers an older shrine of the earth; this is debated.",
+    "stories_and_traits": "In one version Python chased Apollo's mother Leto on the orders of the goddess Hera. Apollo tracked the serpent to Delphi and defeated it with his arrows. After that the oracle belonged to him. He is said to have founded the Pythian Games in memory of it.",
+    "today": "The priestess who gave the oracle's answers at Delphi was called the Pythia; her title comes from the old place name Pytho. Today large snakes also carry the name python.",
+    "think_about_it": "Why do many myths tell of a new god who first has to defeat an old monster?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Python_(mythology)",
+   "https://de.wikipedia.org/wiki/Python_(Mythologie)"
+  ],
+  "korrekturen": "Entwurf bestätigt (Schlange, von Apollon in Delphi besiegt; Deutung als Erinnerung an einen älteren Erdkult ist umstritten). Ergänzt: In der ältesten Fassung (Homerischer Hymnos) ist der Drache weiblich. Dass die Schlangengattung Python nach dem Mythos benannt wurde, steht in den gelesenen Seiten nicht ausdrücklich; der Text sagt deshalb nur, dass große Schlangen denselben Namen tragen. Die antike Namensdeutung (»verfaulen«) wurde weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie hieß der Ort Delphi früher?",
+     "en": "What was Delphi called in earlier times?"
+    },
+    "antworten": {
+     "de": [
+      "Pytho",
+      "Arima",
+      "Olympia"
+     ],
+     "en": [
+      "Pytho",
+      "Arima",
+      "Olympia"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was soll Apollon zur Erinnerung an Python gegründet haben?",
+     "en": "What is Apollo said to have founded in memory of Python?"
+    },
+    "antworten": {
+     "de": [
+      "Die Pythischen Spiele",
+      "Die Olympischen Spiele",
+      "Die Stadt Athen"
+     ],
+     "en": [
+      "The Pythian Games",
+      "The Olympic Games",
+      "The city of Athens"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Mittelpunkt der Erde, heißt es, bewachte einst eine riesige Schlange einen Ort, an dem man die Zukunft erfragen konnte.",
+   "en": "At the centre of the earth, they say, a giant serpent once guarded a place where people could ask about the future."
+  },
+  "gruss": {
+   "de": "Sss … wer wagt sich so nah an meinen Berg?",
+   "en": "Sss ... who dares to come so close to my mountain?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "dvergar": {
+  "name": {
+   "de": "Dvergar",
+   "en": "Dvergar"
+  },
+  "hintergrund": {
+   "de": "Die Zwerge der nordischen Mythen. Sie wohnen in Felsen und schmiedeten die Schätze der Götter, auch Thors Hammer.",
+   "en": "The dwarfs of Norse myth. They live in rocks and forged the treasures of the gods, including Thor's hammer."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Dvergar ist das altnordische Wort für Zwerge. In den nordischen Mythen sind sie kunstreiche Schmiede, die in Felsen und Steinen wohnen.",
+    "origin_and_history": "Im alten Gedicht Völuspá entstehen die Zwerge aus der Erde. Der isländische Gelehrte Snorri Sturluson schrieb später, sie seien wie Maden im Fleisch des Urriesen Ymir entstanden, aus dem die Erde wurde, und die Götter hätten ihnen Verstand gegeben. Dass sie klein sind, steht in den ältesten Texten nicht; das kam erst in späteren Sagen dazu.",
+    "stories_and_traits": "Die Brüder Brokkr und Sindri schmiedeten Thors Hammer Mjölnir, den Goldring Draupnir und einen goldenen Eber. Die Söhne Ivaldis machten Odins Speer Gungnir, das Schiff Skidbladnir und goldenes Haar für die Göttin Sif. Der Zwerg Alvíss wurde zu Stein, weil Thor ihn mit Fragen aufhielt, bis die Sonne aufging.",
+    "today": "Die Zwerge in den Büchern von J. R. R. Tolkien und in vielen Fantasy-Spielen gehen auf die Dvergar zurück. Auf den Orkney-Inseln und in Island tragen noch heute Felsen Namen, die an Zwerge erinnern.",
+    "think_about_it": "Warum stellten sich die Menschen vor, dass die wertvollsten Dinge der Götter von Zwergen gemacht wurden und nicht von den Göttern selbst?"
+   },
+   "en": {
+    "summary": "Dvergar is the Old Norse word for dwarfs. In Norse myth they are skilful smiths who live in rocks and stones.",
+    "origin_and_history": "In the old poem Völuspá the dwarfs come out of the earth. The Icelandic scholar Snorri Sturluson later wrote that they formed like maggots in the flesh of the first giant Ymir, which became the earth, and that the gods gave them reason. The oldest texts do not say that they are small; that was added in later sagas.",
+    "stories_and_traits": "The brothers Brokkr and Sindri forged Thor's hammer Mjölnir, the gold ring Draupnir and a golden boar. The sons of Ivaldi made Odin's spear Gungnir, the ship Skidbladnir and golden hair for the goddess Sif. The dwarf Alvíss turned to stone because Thor kept him busy with questions until the sun rose.",
+    "today": "The dwarves in the books of J. R. R. Tolkien and in many fantasy games go back to the dvergar. In the Orkney Islands and in Iceland some rocks still carry names that recall dwarfs.",
+    "think_about_it": "Why did people imagine that the most precious things of the gods were made by dwarfs and not by the gods themselves?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Dwarf_(folklore)",
+   "https://de.wikipedia.org/wiki/Zwerg_(Mythologie)"
+  ],
+  "korrekturen": "Entwurf bestätigt (Schmiede der Götterschätze, Thors Hammer, Maden in Ymirs Leib bei Snorri). Ergänzt: Die Völuspá nennt eine andere Herkunft (aus der Erde), und in den ältesten Quellen werden die Dvergar nicht als klein beschrieben.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Warum wurde der Zwerg Alvíss zu Stein?",
+     "en": "Why did the dwarf Alvíss turn to stone?"
+    },
+    "antworten": {
+     "de": [
+      "Thor hielt ihn mit Fragen auf, bis die Sonne aufging",
+      "Er berührte Thors Hammer",
+      "Er verriet das Geheimnis der Schmiede"
+     ],
+     "en": [
+      "Thor kept him busy with questions until the sun rose",
+      "He touched Thor's hammer",
+      "He gave away the secret of the forge"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wer schmiedete Thors Hammer Mjölnir?",
+     "en": "Who forged Thor's hammer Mjölnir?"
+    },
+    "antworten": {
+     "de": [
+      "Die Brüder Brokkr und Sindri",
+      "Die Söhne Ivaldis",
+      "Der Zwerg Alvíss"
+     ],
+     "en": [
+      "The brothers Brokkr and Sindri",
+      "The sons of Ivaldi",
+      "The dwarf Alvíss"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Aus manchem Felsen hört man nachts Hammerschläge, als stünde darin eine Schmiede.",
+   "en": "At night you can hear hammer blows from inside some rocks, as if a forge stood in there."
+  },
+  "gruss": {
+   "de": "Du störst mich am Amboss. Löse mein Rätsel, dann höre ich dir zu.",
+   "en": "You are disturbing me at the anvil. Solve my riddle and I will listen to you."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Wer es macht, der sagt es nicht. Wer es nimmt, der kennt es nicht. Wer es kennt, der nimmt es nicht. Was ist es?",
+    "en": "Whoever makes it does not tell. Whoever takes it does not know. Whoever knows it does not take it. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Falschgeld",
+     "Ein Geschenk",
+     "Ein Geheimnis"
+    ],
+    "en": [
+     "Fake money",
+     "A present",
+     "A secret"
+    ]
+   },
+   "geloest": {
+    "de": "Gut gedacht! Du erkennst echtes Gold, wenn du es siehst.",
+    "en": "Well thought! You know real gold when you see it."
+   },
+   "falsch": {
+    "de": "Falsch. An deinem Verstand muss noch geschmiedet werden.",
+    "en": "Wrong. Your wits still need some work at the forge."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "black-annis": {
+  "name": {
+   "de": "Black Annis",
+   "en": "Black Annis"
+  },
+  "hintergrund": {
+   "de": "Eine Schreckgestalt aus Leicestershire mit blauem Gesicht und Eisenkrallen. Sie soll in einer Höhle in den Dane Hills hausen.",
+   "en": "A bogeywoman from Leicestershire with a blue face and iron claws. She is said to live in a cave in the Dane Hills."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Black Annis ist eine Schreckgestalt aus der englischen Grafschaft Leicestershire. Sie wird als alte Hexe mit blauem Gesicht und eisernen Krallen beschrieben.",
+    "origin_and_history": "Die Sage gehört zu den Dane Hills bei der Stadt Leicester. Die älteste schriftliche Spur ist eine Urkunde aus dem 18. Jahrhundert, die ein Grundstück »Black Anny's Bower Close« nennt. Der Historiker Ronald Hutton vermutet, dass hinter der Figur eine echte Frau steckt: die fromme Einsiedlerin Agnes Scott, die im späten Mittelalter in einer Höhle in den Dane Hills betete. Andere sahen in ihr eine uralte Göttin; dafür gibt es keine Beweise.",
+    "stories_and_traits": "Es heißt, sie habe ihre Höhle mit den eigenen Krallen aus dem Sandstein gegraben, und vor dem Eingang stehe eine Eiche. Nachts soll sie umhergezogen sein und Kinder und Lämmer geholt haben. Eltern drohten ihren Kindern mit ihr, damit sie brav waren und vor der Dunkelheit nach Hause kamen.",
+    "today": "Black Annis ist ein Beispiel dafür, wie aus einer wirklichen Person über Jahrhunderte eine Spukgestalt werden kann. Schon 1837 wurde in Leicester ein Theaterstück über sie aufgeführt.",
+    "think_about_it": "Wie kann aus einer frommen Einsiedlerin in den Erzählungen der Leute eine Schreckgestalt werden?"
+   },
+   "en": {
+    "summary": "Black Annis is a bogeywoman from the English county of Leicestershire. She is described as an old witch with a blue face and iron claws.",
+    "origin_and_history": "The legend belongs to the Dane Hills near the city of Leicester. The oldest written trace is a deed from the 18th century that names a piece of land 'Black Anny's Bower Close'. The historian Ronald Hutton thinks a real woman stands behind the figure: the pious hermit Agnes Scott, who prayed in a cave in the Dane Hills in the late Middle Ages. Others saw her as a very old goddess; there is no proof of that.",
+    "stories_and_traits": "It is said that she dug her cave out of the sandstone with her own claws and that an oak tree stands at the entrance. At night she was said to roam about and carry off children and lambs. Parents warned their children about her so that they behaved and came home before dark.",
+    "today": "Black Annis shows how a real person can turn into a spooky figure over the centuries. As early as 1837 a play about her was staged in Leicester.",
+    "think_about_it": "How can a pious hermit turn into a bogey figure in the stories people tell?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Black_Annis"
+  ],
+  "korrekturen": "Entwurf bestätigt (blaues Gesicht, Höhle, Kinderschreck; ältere Wurzeln unsicher). Ergänzt: Eisenkrallen, Dane Hills, älteste Erwähnung erst im 18. Jahrhundert, Huttons Erklärung mit der Einsiedlerin Agnes Scott. »Frisst Kinder« wurde zu »soll Kinder und Lämmer geholt haben« abgemildert; die Einzelheiten der Sage wurden weggelassen.",
+  "fsk": 12,
+  "fsk_grund": "Schreckgestalt, die laut Sage Kinder holt; ohne Einzelheiten erzählt.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welche echte Person steckt nach dem Historiker Ronald Hutton hinter Black Annis?",
+     "en": "Which real person stands behind Black Annis according to the historian Ronald Hutton?"
+    },
+    "antworten": {
+     "de": [
+      "Die Einsiedlerin Agnes Scott",
+      "Eine Königin von England",
+      "Eine Schäferin aus Schottland"
+     ],
+     "en": [
+      "The hermit Agnes Scott",
+      "A queen of England",
+      "A shepherdess from Scotland"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Womit soll Black Annis ihre Höhle gegraben haben?",
+     "en": "What is Black Annis said to have dug her cave with?"
+    },
+    "antworten": {
+     "de": [
+      "Mit ihren eigenen Krallen",
+      "Mit einer Spitzhacke aus Silber",
+      "Mit Hilfe von Zwergen"
+     ],
+     "en": [
+      "With her own claws",
+      "With a silver pickaxe",
+      "With the help of dwarfs"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In den Hügeln steht eine alte Eiche vor einer Höhle – nach Einbruch der Dunkelheit geht dort niemand mehr vorbei.",
+   "en": "In the hills an old oak stands in front of a cave – after dark nobody walks past it any more."
+  },
+  "gruss": {
+   "de": "Wer schleicht da so spät noch an meiner Eiche vorbei?",
+   "en": "Who is creeping past my oak tree so late?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "gnome": {
+  "name": {
+   "de": "Gnom",
+   "en": "Gnome"
+  },
+  "hintergrund": {
+   "de": "Ein kleiner Erdgeist. Paracelsus schrieb, er gehe durch Fels wie wir durch Luft. Der Gartenzwerg kam erst viel später.",
+   "en": "A small earth spirit. Paracelsus wrote that it moves through rock as we move through air. Garden gnomes came much later."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Gnom ist ein kleiner Erdgeist, der unter der Erde lebt. Das Wort ist erst etwa 450 Jahre alt.",
+    "origin_and_history": "Der Schweizer Arzt und Gelehrte Paracelsus führte das Wort ein; sein Buch über Naturgeister erschien 1566, nach seinem Tod. Woher er das Wort nahm, ist nicht sicher, vielleicht hat er es selbst erfunden. Als Vorbild dienten ihm die Sagen deutscher Bergleute vom Bergmännlein.",
+    "stories_and_traits": "Paracelsus beschrieb Gnome als etwa zwei Spannen groß, das ist knapp ein halber Meter. Sie sollen sich durch feste Erde so leicht bewegen wie Menschen durch die Luft, aber trotzdem essen, trinken und sprechen. Von den Bergmännlein erzählten die Bergleute, sie würfen zum Spaß mit Steinchen, könnten aber auch reiche Silberadern zeigen.",
+    "today": "Im 19. Jahrhundert begann man in Gräfenroda in Thüringen, Gartenzwerge in großer Zahl herzustellen. Ihre Schürzen, Laternen und Spitzhacken erinnern an Bergleute. Gnome kommen heute in vielen Fantasy-Büchern und Spielen vor.",
+    "think_about_it": "Warum stellten sich Bergleute vor, dass im Fels kleine Helfer oder Wächter wohnen?"
+   },
+   "en": {
+    "summary": "A gnome is a small earth spirit that lives underground. The word is only about 450 years old.",
+    "origin_and_history": "The Swiss physician and scholar Paracelsus introduced the word; his book on nature spirits was published in 1566, after his death. Where he took the word from is not certain, and he may have made it up himself. His model was the German miners' legend of the Bergmännlein, the 'little mountain man'.",
+    "stories_and_traits": "Paracelsus described gnomes as about two spans tall, which is a little under half a metre. They are said to move through solid earth as easily as humans move through air, and yet they eat, drink and talk. Miners said the Bergmännlein threw pebbles for fun but could also show rich veins of silver.",
+    "today": "In the 19th century workshops in Gräfenroda in Thuringia, Germany, began to make garden gnomes in large numbers. Their aprons, lanterns and pickaxes recall miners. Today gnomes appear in many fantasy books and games.",
+    "think_about_it": "Why did miners imagine little helpers or guardians living inside the rock?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Gnome",
+   "https://de.wikipedia.org/wiki/Gartenzwerg"
+  ],
+  "korrekturen": "Der Vergleich im Entwurf (»wie Fische durch Wasser«) wurde nach der gelesenen Quelle geändert: Gnome bewegen sich durch Erde wie Menschen durch Luft. »Bewacht Schätze« ist in den gelesenen Seiten für Paracelsus' Gnome nicht belegt und wurde weggelassen; belegt sind die Bergmännlein, die Silberadern zeigen. Gartenzwerge: Massenfertigung im 19. Jahrhundert in Gräfenroda (Thüringen) bestätigt; die ältesten Gartenfiguren dieser Art stehen aber schon seit etwa 1690 in Salzburg. Die im Entwurf genannte Britannica-Seite wurde nicht gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer führte das Wort »Gnom« ein?",
+     "en": "Who introduced the word 'gnome'?"
+    },
+    "antworten": {
+     "de": [
+      "Der Arzt und Gelehrte Paracelsus",
+      "Die Brüder Grimm",
+      "Der Dichter Hesiod"
+     ],
+     "en": [
+      "The physician and scholar Paracelsus",
+      "The Brothers Grimm",
+      "The poet Hesiod"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "In welchem Ort begann man im 19. Jahrhundert, Gartenzwerge in großer Zahl herzustellen?",
+     "en": "In which place did people begin to make garden gnomes in large numbers in the 19th century?"
+    },
+    "antworten": {
+     "de": [
+      "In Gräfenroda in Thüringen",
+      "In Leicester in England",
+      "In Delphi in Griechenland"
+     ],
+     "en": [
+      "In Gräfenroda in Thuringia",
+      "In Leicester in England",
+      "In Delphi in Greece"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Die Bergleute sagen, im Stollen werfe manchmal jemand mit Steinchen, den keiner sieht.",
+   "en": "The miners say that in the tunnel someone nobody can see sometimes throws pebbles."
+  },
+  "gruss": {
+   "de": "Pst! Tritt leise auf, du stehst genau über meinem Weg.",
+   "en": "Psst! Step softly, you are standing right above my path."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "laterne",
+   "bitte": {
+    "de": "Im Stollen ist mein Licht ausgegangen. Hast du eine Laterne für mich?",
+    "en": "My light has gone out in the tunnel. Do you have a lantern for me?"
+   },
+   "dank": {
+    "de": "Danke! Nun finde ich die Silberader wieder. Pass gut auf dich auf, hier unten.",
+    "en": "Thank you! Now I can find the silver vein again. Take good care of yourself down here."
+   }
+  },
+  "gespraech": null
+ },
+ "dwarf": {
+  "name": {
+   "de": "Zwerg",
+   "en": "Dwarf"
+  },
+  "hintergrund": {
+   "de": "Meisterschmiede im Berg, die Thors Hammer schufen. Die bärtigen Bergmännlein mit Zipfelmütze stammen aus späteren Sagen.",
+   "en": "Master smiths in the mountain who made Thor's hammer. The bearded little miners with pointed caps come from later tales."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Zwerge sind kunstfertige Wesen aus den Sagen der germanischen und nordischen Völker. Sie leben meist unter Bergen oder in Höhlen und gelten als Meisterschmiede.",
+    "origin_and_history": "In nordischen Texten heißen sie Dvergar. Snorri Sturluson schrieb, sie seien im Fleisch des Riesen Ymir entstanden, und die Götter hätten ihnen Verstand gegeben. In den Heldengedichten des Mittelalters treten Zwergenkönige wie Laurin auf, und der Zwerg Alberich hütet den Schatz der Nibelungen.",
+    "stories_and_traits": "Zwerge schmiedeten Thors Hammer Mjölnir und andere Schätze der Götter. In deutschen Sagen sind sie meist alte, bärtige Männchen mit Zipfelmütze, die im Bergwerk oder im Haus helfen. Sie können großzügig sein, rächen sich aber, wenn man sie beleidigt oder geizig ist. Mit einer Tarnkappe machen sie sich unsichtbar.",
+    "today": "Die sieben Zwerge aus dem Märchen Schneewittchen wurden 1937 durch den Film von Walt Disney weltbekannt. J. R. R. Tolkien prägte das Bild der kriegerischen Zwerge mit Axt und Kettenhemd, das heute in vielen Fantasy-Spielen vorkommt.",
+    "think_about_it": "Warum stellten sich die Menschen die besten Schmiede ausgerechnet im Inneren der Berge vor?"
+   },
+   "en": {
+    "summary": "Dwarfs are skilful beings from the legends of the Germanic and Norse peoples. They mostly live under mountains or in caves and count as master smiths.",
+    "origin_and_history": "Norse texts call them dvergar. Snorri Sturluson wrote that they arose in the flesh of the giant Ymir and that the gods gave them reason. In the heroic poems of the Middle Ages there are dwarf kings such as Laurin, and the dwarf Alberich guards the treasure of the Nibelungs.",
+    "stories_and_traits": "Dwarfs forged Thor's hammer Mjölnir and other treasures of the gods. In German legends they are mostly old, bearded little men with pointed caps who help in the mine or in the house. They can be generous, but they take revenge when someone insults them or is stingy. With a cap of invisibility they can make themselves unseen.",
+    "today": "The seven dwarfs from the fairy tale Snow White became world-famous through Walt Disney's film of 1937. J. R. R. Tolkien shaped the picture of warlike dwarves with axes and mail shirts that appears in many fantasy games today.",
+    "think_about_it": "Why did people imagine the best smiths living inside the mountains, of all places?"
+   }
+  },
+  "quellen": [
+   "https://de.wikipedia.org/wiki/Zwerg_(Mythologie)",
+   "https://en.wikipedia.org/wiki/Dwarf_(folklore)"
+  ],
+  "korrekturen": "Entwurf im Kern bestätigt (Dvergar, Ymir bei Snorri, Mjölnir, hilfreich oder gefährlich, Schneewittchen und Tolkien). Der Satz über die unscharfe Grenze zwischen Zwergen und Elfen wurde weggelassen, weil er in den gelesenen Abschnitten nicht ausdrücklich stand. Ergänzt: Laurin, Alberich, Tarnkappe und was Zwerge übel nehmen (Beleidigung, Geiz). Die im Entwurf genannte Seite worldhistory.org wurde nicht gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welcher Zwerg hütet den Schatz der Nibelungen?",
+     "en": "Which dwarf guards the treasure of the Nibelungs?"
+    },
+    "antworten": {
+     "de": [
+      "Alberich",
+      "Laurin",
+      "Ymir"
+     ],
+     "en": [
+      "Alberich",
+      "Laurin",
+      "Ymir"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wann rächen sich Zwerge in deutschen Sagen?",
+     "en": "When do dwarfs take revenge in German legends?"
+    },
+    "antworten": {
+     "de": [
+      "Wenn man sie beleidigt oder geizig ist",
+      "Wenn man ihnen Brot schenkt",
+      "Wenn man im Bergwerk singt"
+     ],
+     "en": [
+      "When someone insults them or is stingy",
+      "When someone gives them bread",
+      "When someone sings in the mine"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wer im Berg spottet oder geizig ist, dem spielt angeblich ein bärtiges Männlein mit Zipfelmütze einen bösen Streich.",
+   "en": "They say that anyone who mocks or is stingy inside the mountain gets a nasty trick played on them by a bearded little man in a pointed cap."
+  },
+  "gruss": {
+   "de": "Glück auf! Was suchst du in meinem Stollen?",
+   "en": "Glück auf! That is how miners say hello. What are you looking for in my tunnel?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr man davon wegnimmt, desto größer wird es. Was ist das?",
+    "en": "The more you take away from it, the bigger it gets. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Loch",
+     "Ein Schatten",
+     "Ein Berg"
+    ],
+    "en": [
+     "A hole",
+     "A shadow",
+     "A mountain"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Du denkst wie ein Bergmann.",
+    "en": "Right! You think like a miner."
+   },
+   "falsch": {
+    "de": "Falsch. Grab noch einmal tiefer in deinem Kopf.",
+    "en": "Wrong. Dig a little deeper in your head."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "werkzeug",
+   "bitte": {
+    "de": "Mein Hammer ist mir in den tiefen Schacht gefallen. Bringst du mir einen neuen?",
+    "en": "My hammer has fallen down the deep shaft. Will you bring me a new one?"
+   },
+   "dank": {
+    "de": "Hab Dank! Ein Zwerg vergisst keine Hilfe.",
+    "en": "Many thanks! A dwarf never forgets a kindness."
+   }
+  },
+  "gespraech": null
+ },
+ "ifrit": {
+  "name": {
+   "de": "Ifrit / Marid",
+   "en": "Ifrit / Marid"
+  },
+  "hintergrund": {
+   "de": "Mächtige Wesen unter den Dschinn, mit Rauch und Feuer verbunden. In den Geschichten überlistet sie oft ein kluger Mensch.",
+   "en": "Powerful beings among the jinn, linked with smoke and fire. In the tales a clever human often outwits them."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ifrit und Marid sind Namen für besonders mächtige Wesen unter den Dschinn in der arabischen und islamischen Überlieferung. Sie werden mit Rauch, Feuer und der Unterwelt verbunden.",
+    "origin_and_history": "Das Wort Ifrit steht im Koran in Sure 27: Ein »Ifrit von den Dschinn« bietet König Salomo an, den Thron der Königin von Saba herbeizuholen. Die Aufgabe übernimmt dann aber ein anderer. Im Koran beschreibt das Wort einen starken Geist; erst spätere Erzähler machten daraus eine eigene Art. Marid kommt von einem arabischen Wort für »aufsässig«.",
+    "stories_and_traits": "In Volkserzählungen sind Ifrits meist gefährlich und listig, sie gelten aber nicht als von Grund auf böse, und ihre Macht ist immer kleiner als die Gottes. Marids gelten als trotzig, lassen sich aber leichter überlisten. Im Märchen vom Fischer und dem Dschinn aus Tausendundeiner Nacht befreit ein Fischer einen Geist aus einem versiegelten Gefäß und lockt ihn mit einer List wieder hinein.",
+    "today": "Viele kennen den Ifrit heute als Feuerwesen aus Spielen wie Final Fantasy oder aus Fernsehserien. Dieses Bild hat mit der alten Überlieferung nur noch wenig zu tun.",
+    "think_about_it": "Der Fischer besiegt den Geist nicht mit Kraft, sondern mit einer List. Wo hast du schon erlebt, dass Klugheit stärker war als Stärke?"
+   },
+   "en": {
+    "summary": "Ifrit and marid are names for especially powerful beings among the jinn in Arabic and Islamic tradition. They are linked with smoke, fire and the underworld.",
+    "origin_and_history": "The word ifrit appears in the Quran in Sura 27: an 'ifrit from the jinn' offers to fetch the throne of the Queen of Sheba for King Solomon. In the end someone else carries out the task. In the Quran the word describes a strong spirit; only later storytellers turned it into a kind of its own. Marid comes from an Arabic word for 'rebellious'.",
+    "stories_and_traits": "In folk tales ifrits are mostly dangerous and cunning, but they do not count as evil through and through, and their power is always less than God's. Marids count as defiant but are easier to trick. In the tale of the Fisherman and the Jinni from the Thousand and One Nights, a fisherman frees a spirit from a sealed jar and lures it back inside with a trick.",
+    "today": "Many people today know the ifrit as a fire creature from games such as Final Fantasy or from television series. This picture has little to do with the old tradition.",
+    "think_about_it": "The fisherman beats the spirit not with strength but with a trick. Where have you seen cleverness win over strength?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Ifrit",
+   "https://en.wikipedia.org/wiki/Marid"
+  ],
+  "korrekturen": "Begegnung von »duel« auf »riddle« geändert, weil Ifrit und Marid zu den Dschinn einer heute gelebten Religion gehören (Ausnahmeregel). Entwurf inhaltlich bestätigt: Koranstelle (Sure 27, Salomo und der Thron der Königin von Saba), Ränge als spätere Ausgestaltung, Marid als »aufsässig«. Der Satz, Dschinn hätten einen freien Willen und könnten gläubig sein, stand in den gelesenen Seiten nicht ausdrücklich und wurde weggelassen; belegt ist, dass Ifrits nicht als von Grund auf böse gelten. Im Fischer-Märchen heißt der Geist je nach Ausgabe Ifrit oder Marid.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bietet der Ifrit im Koran König Salomo an?",
+     "en": "What does the ifrit in the Quran offer King Solomon?"
+    },
+    "antworten": {
+     "de": [
+      "Den Thron der Königin von Saba herbeizuholen",
+      "Ihm einen Palast aus Gold zu bauen",
+      "Ihm drei Wünsche zu erfüllen"
+     ],
+     "en": [
+      "To fetch the throne of the Queen of Sheba",
+      "To build him a palace of gold",
+      "To grant him three wishes"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was bedeutet das arabische Wort, von dem »Marid« kommt?",
+     "en": "What does the Arabic word that 'marid' comes from mean?"
+    },
+    "antworten": {
+     "de": [
+      "Aufsässig",
+      "Feurig",
+      "Unsichtbar"
+     ],
+     "en": [
+      "Rebellious",
+      "Fiery",
+      "Invisible"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im Labyrinth soll ein Wesen aus Rauch und Feuer wohnen, gegen das keine Kraft hilft, nur ein kluger Kopf.",
+   "en": "They say a being of smoke and fire lives in the labyrinth, and no strength helps against it, only a clever head."
+  },
+  "gruss": {
+   "de": "Ich bin aus Rauch und Feuer. Zeig mir, ob dein Verstand so hell brennt wie ich.",
+   "en": "I am made of smoke and fire. Show me whether your mind burns as brightly as I do."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich lebe nicht und wachse doch. Ich habe keine Lunge und brauche doch Luft. Ich habe keinen Mund, und doch löscht mich das Wasser aus. Was bin ich?",
+    "en": "I am not alive, yet I grow. I have no lungs, yet I need air. I have no mouth, yet water puts me out. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Das Feuer",
+     "Eine Wolke",
+     "Der Rost"
+    ],
+    "en": [
+     "Fire",
+     "A cloud",
+     "Rust"
+    ]
+   },
+   "geloest": {
+    "de": "Du hast mich erkannt. Kluge Menschen lasse ich in Frieden ziehen.",
+    "en": "You have recognised me. I let clever people go in peace."
+   },
+   "falsch": {
+    "de": "Nein. Denk an das, was vor dir flackert, und versuch es noch einmal.",
+    "en": "No. Think of what is flickering in front of you and try again."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "ahmaran": {
+  "name": {
+   "de": "Şahmaran",
+   "en": "Shahmaran"
+  },
+  "hintergrund": {
+   "de": "Die Schlangenkönigin: halb Frau, halb Schlange. Sie teilt ihr Wissen über Heilkräuter mit einem Menschen und wird verraten.",
+   "en": "The queen of snakes: half woman, half snake. She shares her knowledge of healing herbs with a human and is betrayed."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Şahmaran ist die weise Königin der Schlangen, halb Frau und halb Schlange. Ihre Geschichte wird vor allem bei Kurden, Türken und Persern erzählt.",
+    "origin_and_history": "Der Name kommt aus dem Persischen: »Schah« heißt König und »mar« Schlange, zusammen also etwa »König der Schlangen«. Es gibt viele Fassungen der Geschichte, und der junge Mann darin heißt mal Camasb, mal Jamasp. Eine ähnliche Erzählung steht auch in Tausendundeiner Nacht. Als Şahmarans Heimat gilt die Stadt Tarsus in der Türkei, und auch in Mardin erzählt man von ihr.",
+    "stories_and_traits": "In der bekanntesten Fassung fällt ein junger Mann beim Honigsammeln in eine Höhle und findet dort Şahmarans Garten voller Schlangen. Sie nimmt ihn freundlich auf und lehrt ihn die Heilkräuter. Später kehrt er nach oben zurück. Als der König schwer krank wird und nur Şahmaran ihn heilen kann, verrät der junge Mann ihr Versteck. Sie verliert ihr Leben, doch ihr Wissen geht auf ihn über, und er wird ein Heiler.",
+    "today": "Şahmarans Bild schmückt bis heute Glasbilder, Stickereien, Teppiche und Schmuck. Sie wird oft mit einem gekrönten Frauenkopf und einem Schlangenkopf am Schwanzende gezeigt. In Mardin gab es 2020 eine Ausstellung mit Şahmaran-Figuren, und 2023 erschien eine Fernsehserie mit ihrem Namen.",
+    "think_about_it": "Der junge Mann bricht sein Vertrauen zu Şahmaran und erbt trotzdem ihr Wissen. Was will die Geschichte damit wohl sagen?"
+   },
+   "en": {
+    "summary": "Shahmaran is the wise queen of the snakes, half woman and half snake. Her story is told above all among Kurds, Turks and Persians.",
+    "origin_and_history": "The name comes from Persian: 'shah' means king and 'mar' means snake, so together roughly 'king of the snakes'. There are many versions of the story, and the young man in it is called Camasb in some and Jamasp in others. A similar tale is also found in the Thousand and One Nights. The city of Tarsus in Turkey is said to be Shahmaran's home, and people in Mardin tell of her too.",
+    "stories_and_traits": "In the best-known version a young man falls into a cave while gathering honey and finds Shahmaran's garden full of snakes. She welcomes him kindly and teaches him about healing herbs. Later he returns to the surface. When the king falls gravely ill and only Shahmaran can cure him, the young man gives away her hiding place. She loses her life, but her knowledge passes to him and he becomes a healer.",
+    "today": "Shahmaran's picture still decorates glass paintings, embroidery, rugs and jewellery. She is often shown with a crowned woman's head and a snake's head at the end of her tail. In 2020 Mardin held an exhibition of Shahmaran statues, and in 2023 a television series with her name appeared.",
+    "think_about_it": "The young man breaks Shahmaran's trust and still inherits her knowledge. What do you think the story wants to say with that?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Shahmaran"
+  ],
+  "korrekturen": "Entwurf bestätigt (halb Frau, halb Schlange, teilt ihr Wissen, wird verraten; beliebt in türkischer und kurdischer Kunst). Ergänzt: persische Herkunft des Namens und Verbreitung auch im Persischen; die Weltliste führt sie unter »jewish_and_ancient_near_east«, was nicht zur Überlieferung passt. Die Fassungen weichen stark voneinander ab (Name des jungen Mannes, Ablauf). Die Art, wie Şahmaran stirbt und der König geheilt wird, sowie die Liebesgeschichte wurden für die Altersgruppe weggelassen. Kurdische und anatolische Einzelfassungen (Forschungshinweis im Entwurf) wurden nicht gesondert gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet der Name Şahmaran?",
+     "en": "What does the name Shahmaran mean?"
+    },
+    "antworten": {
+     "de": [
+      "König der Schlangen",
+      "Hüterin des Honigs",
+      "Tochter des Berges"
+     ],
+     "en": [
+      "King of the snakes",
+      "Keeper of the honey",
+      "Daughter of the mountain"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie gelangt der junge Mann in Şahmarans Reich?",
+     "en": "How does the young man get into Shahmaran's realm?"
+    },
+    "antworten": {
+     "de": [
+      "Er fällt beim Honigsammeln in eine Höhle",
+      "Er folgt einer Schlange durch einen Fluss",
+      "Er wird vom König dorthin geschickt"
+     ],
+     "en": [
+      "He falls into a cave while gathering honey",
+      "He follows a snake through a river",
+      "The king sends him there"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wer beim Honigsammeln in die tiefe Höhle fällt, heißt es, findet dort einen Garten voller Schlangen und ihre weise Königin.",
+   "en": "They say that whoever falls into the deep cave while gathering honey finds a garden full of snakes there, and their wise queen."
+  },
+  "gruss": {
+   "de": "Fürchte dich nicht. In meinem Garten tut dir keine Schlange etwas.",
+   "en": "Do not be afraid. No snake will harm you in my garden."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "kraeuter",
+   "bitte": {
+    "de": "Mein Garten liegt tief unter der Erde, und manches Kraut wächst nur im Sonnenlicht. Bringst du mir Heilkräuter von oben?",
+    "en": "My garden lies deep under the earth, and some herbs grow only in sunlight. Will you bring me healing herbs from above?"
+   },
+   "dank": {
+    "de": "Ich danke dir. Behalte, was du hier gesehen hast, für dich – ein gehaltenes Versprechen ist mehr wert als Gold.",
+    "en": "I thank you. Keep what you have seen here to yourself – a promise kept is worth more than gold."
+   }
+  },
+  "gespraech": null
+ },
+ "devi": {
+  "name": {
+   "de": "Devi",
+   "en": "Devi"
+  },
+  "hintergrund": {
+   "de": "Vielköpfige Riesen aus Georgien. Sie horten Schätze in fernen Bergen und werden von Helden mit List besiegt.",
+   "en": "Many-headed giants from Georgia. They hoard treasure in remote mountains and are beaten by heroes who use cunning."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Devi sind bösartige Riesen mit vielen Köpfen aus den Mythen und Märchen Georgiens im Kaukasus. Sie horten Schätze und halten Gefangene fest.",
+    "origin_and_history": "Das Wort Devi ist mit den Daevas verwandt, den bösen Geistern der alten persischen Religion. In einem Mythos aus dem georgischen Bergland vertreiben die Götterhelden Iakhsar und Kopala die Devi unter die Erde, weil sie die Menschen bedrängten. Ob sie auch in Höhlen wohnen, sagen die gelesenen Quellen nicht ausdrücklich.",
+    "stories_and_traits": "Devi leben in der Unterwelt oder in abgelegenen Bergen, meist als Familie von neun Brüdern. Schlägt man einem Devi einen Kopf ab, wächst er nach, ähnlich wie bei der Hydra der Griechen. Der stärkste von ihnen hieß Bakbak-Devi. Die Helden besiegen die Devi deshalb oft nicht mit Kraft, sondern mit Listen und Spielen.",
+    "today": "Der berühmteste Gegner der Devi ist Amirani, der Held eines georgischen Epos. Er wird oft mit dem griechischen Prometheus verglichen, weil auch er im Kaukasus angekettet wurde. Über den heutigen Umgang mit den Devi sagen die gelesenen Quellen wenig.",
+    "think_about_it": "Warum gewinnen in vielen Märchen die Klugen gegen die Starken?"
+   },
+   "en": {
+    "summary": "Devi are malevolent giants with many heads from the myths and folk tales of Georgia in the Caucasus. They hoard treasure and hold captives.",
+    "origin_and_history": "The word devi is related to the daevas, the evil spirits of the old Persian religion. In a myth from the Georgian highlands the divine heroes Iakhsar and Kopala drive the devi under the earth because they were troubling humans. The sources I read do not say clearly whether they also live in caves.",
+    "stories_and_traits": "Devi live in the underworld or in remote mountains, usually as a family of nine brothers. If you cut off one of a devi's heads, it grows back, much like the Hydra of the Greeks. The strongest of them was called Bakbak-Devi. So the heroes often beat the devi not by strength but with tricks and games.",
+    "today": "The most famous enemy of the devi is Amirani, the hero of a Georgian epic. He is often compared with the Greek Prometheus because he too was chained in the Caucasus. The sources I read say little about how people treat the devi today.",
+    "think_about_it": "Why do the clever win against the strong in so many folk tales?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Georgian_mythology",
+   "https://en.wikipedia.org/wiki/Amirani"
+  ],
+  "korrekturen": "Entwurf bestätigt (vielköpfige Riesen, horten Schätze, von Helden besiegt, verwandt mit persischem Div/Daeva). Eine eigene Wikipedia-Seite zu den Devi gibt es nicht; gelesen wurden die Übersichtsseite zur georgischen Mythologie und die Seite zu Amirani. Die Quellenlage bleibt dünn: Märchensammlungen (z. B. Wardrop, Georgian Folk Tales) waren nicht abrufbar. Als Wohnort nennt die Quelle Unterwelt und abgelegene Berge, keine Höhlen. Armenische und ossetische Entsprechungen (Forschungshinweis im Entwurf) wurden nicht geprüft.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie viele Brüder gehören meist zu einer Devi-Familie?",
+     "en": "How many brothers usually belong to a devi family?"
+    },
+    "antworten": {
+     "de": [
+      "Neun",
+      "Drei",
+      "Sieben"
+     ],
+     "en": [
+      "Nine",
+      "Three",
+      "Seven"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was geschieht, wenn man einem Devi einen Kopf abschlägt?",
+     "en": "What happens when one of a devi's heads is cut off?"
+    },
+    "antworten": {
+     "de": [
+      "Der Kopf wächst nach",
+      "Der Devi wird zu Stein",
+      "Der Devi wird unsichtbar"
+     ],
+     "en": [
+      "The head grows back",
+      "The devi turns to stone",
+      "The devi becomes invisible"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In den fernen Bergen sollen neun riesige Brüder mit vielen Köpfen auf einem Schatz sitzen.",
+   "en": "In the far mountains nine giant brothers with many heads are said to sit on a treasure."
+  },
+  "gruss": {
+   "de": "Neun Brüder sind wir, und der Schatz gehört uns!",
+   "en": "We are nine brothers, and the treasure is ours!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "oni": {
+  "name": {
+   "de": "Oni",
+   "en": "Oni"
+  },
+  "hintergrund": {
+   "de": "Gehörnte Riesen aus Japan mit Eisenkeule. Beim Setsubun-Fest vertreibt man sie mit Bohnen; manche gelten als Beschützer.",
+   "en": "Horned ogres from Japan with iron clubs. At Setsubun people drive them out with beans; some count as protectors."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Oni sind gehörnte, riesenhafte Wesen aus den Volkserzählungen Japans. Sie sollen in Höhlen und tief in den Bergen leben und sind für ihre gewaltige Kraft bekannt.",
+    "origin_and_history": "Ein japanisches Wörterbuch aus dem 10. Jahrhundert leitet das Wort Oni von einem Wort für »sich verbergen« ab. Der Nordosten galt als Unglücksrichtung und hieß Kimon, »Dämonentor«, weil man glaubte, dass böse Geister von dort kommen. Oni kommen in alten Erzählungen vor, etwa in der Geschichte vom Pfirsichjungen Momotarō, der mit einem Hund, einem Affen und einem Fasan zur Insel der Oni zieht.",
+    "stories_and_traits": "Oni haben oft rote oder blaue Haut, Hörner und große Zähne. Sie tragen einen Lendenschurz aus Tigerfell und eine eiserne Keule. Beim Setsubun-Fest im Februar werfen die Menschen geröstete Sojabohnen und rufen: »Oni wa soto! Fuku wa uchi!« – »Oni hinaus! Glück herein!« Es gibt auch freundliche Oni: Dachziegel mit Oni-Gesichtern sollen Häuser vor Unglück schützen.",
+    "today": "Heute werden Oni oft weniger furchterregend gezeigt als früher, in Mangas, Videospielen und sogar als Emoji. Ein japanisches Sprichwort sagt: »einem Oni eine Eisenkeule geben«. Das bedeutet, jemanden noch stärker zu machen, der schon stark ist.",
+    "think_about_it": "Wenn du mit einer Handvoll Bohnen eine schlechte Sache aus deinem Zuhause vertreiben könntest – welche wäre es?"
+   },
+   "en": {
+    "summary": "Oni are horned, ogre-like beings from the folk tales of Japan. They are said to live in caves and deep in the mountains and are known for their enormous strength.",
+    "origin_and_history": "A Japanese dictionary from the 10th century derives the word oni from a word meaning 'to hide'. The northeast counted as the unlucky direction and was called kimon, 'demon gate', because people believed evil spirits came from there. Oni appear in old tales such as the story of the Peach Boy Momotarō, who travels to the island of the oni with a dog, a monkey and a pheasant.",
+    "stories_and_traits": "Oni often have red or blue skin, horns and large teeth. They wear a loincloth of tiger skin and carry an iron club. At the Setsubun festival in February people throw roasted soybeans and shout: 'Oni wa soto! Fuku wa uchi!' – 'Oni out! Good luck in!' There are friendly oni too: roof tiles with oni faces are meant to protect houses from bad luck.",
+    "today": "Today oni are often shown as less frightening than in the past, in manga, video games and even as an emoji. A Japanese saying goes: 'giving an iron club to an oni'. It means making someone even stronger who is strong already.",
+    "think_about_it": "If you could drive one bad thing out of your home with a handful of beans, which would it be?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Oni",
+   "https://en.wikipedia.org/wiki/Kanab%C5%8D"
+  ],
+  "korrekturen": "Entwurf im Kern bestätigt (Hörner, rote oder blaue Haut, Eisenkeule, Tigerfell, Wortherkunft von »verborgen«, Kimon, Setsubun, Momotarō, schützende Oni). Nicht in den gelesenen Seiten belegt und deshalb weggelassen: Oni als Bild für Räuber oder Fremde sowie die Hannya-Maske des Nō-Theaters. Setsubun liegt im Februar (Entwurf: »jedes Frühjahr«). Die im Entwurf genannte Seite nippon.com wurde nicht gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was rufen die Menschen beim Setsubun-Fest?",
+     "en": "What do people shout at the Setsubun festival?"
+    },
+    "antworten": {
+     "de": [
+      "Oni hinaus! Glück herein!",
+      "Oni, komm und tanz mit uns!",
+      "Oni, bring uns Regen!"
+     ],
+     "en": [
+      "Oni out! Good luck in!",
+      "Oni, come and dance with us!",
+      "Oni, bring us rain!"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was bedeutet »Kimon«, der Name für die Unglücksrichtung Nordosten?",
+     "en": "What does 'kimon', the name for the unlucky northeast direction, mean?"
+    },
+    "antworten": {
+     "de": [
+      "Dämonentor",
+      "Eisenkeule",
+      "Tigerberg"
+     ],
+     "en": [
+      "Demon gate",
+      "Iron club",
+      "Tiger mountain"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Tief im Berg wohnt einer mit Hörnern und Eisenkeule, heißt es – aber Bohnen mag er gar nicht.",
+   "en": "Deep in the mountain lives one with horns and an iron club, they say – but he does not like beans at all."
+  },
+  "gruss": {
+   "de": "Hoho! Du hast doch hoffentlich keine Bohnen in der Tasche?",
+   "en": "Ho ho! I hope you have no beans in your pocket?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich rede ohne Mund und höre ohne Ohren. Ich wohne in den Bergen und antworte nur, wenn du rufst. Wer bin ich?",
+    "en": "I speak without a mouth and hear without ears. I live in the mountains and answer only when you call. Who am I?"
+   },
+   "antworten": {
+    "de": [
+     "Das Echo",
+     "Der Schatten",
+     "Der Bergbach"
+    ],
+    "en": [
+     "The echo",
+     "The shadow",
+     "The mountain stream"
+    ]
+   },
+   "geloest": {
+    "de": "Hoho, richtig! Du hast gute Ohren für die Berge.",
+    "en": "Ho ho, right! You have good ears for the mountains."
+   },
+   "falsch": {
+    "de": "Falsch! Ruf einmal laut in die Höhle hinein, dann weißt du es.",
+    "en": "Wrong! Shout loudly into the cave once, then you will know."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "honig",
+   "bitte": {
+    "de": "Ich möchte die Leute aus dem Dorf zu mir einladen, aber alle laufen vor mir weg. Bringst du mir Honig, damit ich ihnen etwas Süßes anbieten kann?",
+    "en": "I would like to invite the village people to my home, but everyone runs away from me. Will you bring me honey so that I can offer them something sweet?"
+   },
+   "dank": {
+    "de": "Danke, kleiner Mensch! Von heute an bewache ich dein Dach vor dem Unglück.",
+    "en": "Thank you, little human! From today on I will guard your roof against bad luck."
+   }
+  },
+  "gespraech": null
+ }
+}

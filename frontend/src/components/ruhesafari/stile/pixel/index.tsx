@@ -12,12 +12,6 @@ import { PB, PH, type Palette, type PixelSzene } from "./typen";
 import { kreis, mische, verlauf } from "./werkzeug";
 import { hochskalieren } from "./scale2x";
 import { ablaufFuer, bildImAblauf, paletteVon, type AnimFigur } from "./animiert";
-import { SAVANNE_PIXEL } from "./savanne";
-import { RIFF_PIXEL } from "./riff";
-import { WALD_PIXEL } from "./wald";
-import { ARKTIS_PIXEL } from "./arktis";
-import { DSCHUNGEL_PIXEL } from "./dschungel";
-import { URZEIT_PIXEL } from "./urzeit";
 import { FANTASIE_PIXEL } from "./fantasie";
 import { SAGEN_PIXEL } from "../sagen";
 import { bogenPixel, figurFuer, kreaturBildJetzt, KreaturStandbild, neuerWandel, spiegeln, type KreaturFigur } from "../kreatur";
@@ -25,13 +19,8 @@ import type { Stand, Wandel } from "@/lib/ruhesafari/verhalten";
 import { bildOrt, kreaturBild, kreaturBuehne, KREATUR_SEITE } from "@/lib/pixel/kreaturen";
 
 const SAETZE: Record<string, PixelSzene> = {
-  savanne: SAVANNE_PIXEL,
-  riff: RIFF_PIXEL,
-  wald: WALD_PIXEL,
-  arktis: ARKTIS_PIXEL,
-  dschungel: DSCHUNGEL_PIXEL,
-  urzeit: URZEIT_PIXEL,
   fantasie: FANTASIE_PIXEL,
+  // klassische Szenen und Sagenwelten: Landschaft als Bild, Tiere als Bögen
   ...SAGEN_PIXEL,
 };
 
@@ -146,7 +135,7 @@ function PixelBuehne(props: BuehnenProps) {
 
     const zeichne = (t: number) => {
       const { szene, tiere, geflohen, nacht, himmel, ruhig } = aktuell.current;
-      const satz = SAETZE[szene.id] ?? SAVANNE_PIXEL;
+      const satz = SAETZE[szene.id] ?? SAGEN_PIXEL.savanne;
       // Auflösung der Szene: Fläche anpassen, gezeichnet wird in 160 × 90-Koordinaten
       const a = satz.aufloesung ?? 1;
       if (roh.width !== PB * a) { roh.width = PB * a; roh.height = PH * a; land = null; }
@@ -244,8 +233,9 @@ function PixelBuehne(props: BuehnenProps) {
       };
       // Fabelwesen aus einem Bogen (64 × 64 je Bild, Figurpixel = Bühnenpixel)
       const maleBogen = (s: Sichtung, fliehend: boolean, id: string, fig: KreaturFigur) => {
-        // kleine Wesen: eigener, klein gezeichneter Bühnenbogen 1 : 1
+        // eigener Bühnenbogen (kleine Wesen kleiner, große Tiere größer gezeichnet): immer 1 : 1
         const klein = fig.buehne != null;
+        const seite = klein ? fig.buehneSeite : KREATUR_SEITE;
         const quelle = ladeBild(klein ? kreaturBuehne(id) : kreaturBild(id));
         const tier = nachTier.get(s.tierId);
         if (!quelle || !tier) return;
@@ -254,7 +244,7 @@ function PixelBuehne(props: BuehnenProps) {
         const fluchtMs = fliehend ? jetzt - flucht.current.get(s.nr)! : 0;
         // was es gerade tut; beim Fliehen bleibt der letzte Stand und es rennt in Blickrichtung
         let w = wandel.current.get(s.nr);
-        if (!w) { w = neuerWandel(s, tier); wandel.current.set(s.nr, w); }
+        if (!w) { w = neuerWandel(s, tier, fig); wandel.current.set(s.nr, w); }
         let stand: Stand | null = null;
         if (!ruhig) {
           stand = fliehend ? (fluchtStand.current.get(s.nr) ?? w.stand(alter)) : w.stand(alter);
@@ -266,17 +256,19 @@ function PixelBuehne(props: BuehnenProps) {
         const hoch = tier.groesse * PH * (0.45 + 0.65 * Math.max(s.y, 0.7)) * aufl;
         const px = (klein ? 1 : bogenPixel(fig, hoch)) / aufl;
         const mass = fig.mass * (fig.buehne ?? 1);
-        const b = KREATUR_SEITE * px;
+        const b = seite * px;
         const rund = (v: number) => Math.round(v * aufl) / aufl;
         const rechts = stand?.rechts ?? !s.gespiegelt;
         const fussX = (s.x + (stand?.dx ?? 0)) * PB;
         const fussY = (s.y + (stand?.dy ?? 0)) * PH;
         let x = fussX - b / 2;
-        const y = fussY - ((klein ? fig.buehneFuss : fig.fuss) + 1 + dy) * px;
+        let y = fussY - ((klein ? fig.buehneFuss : fig.fuss) + 1 + dy) * px;
         let alpha = ruhig ? 1 : Math.min(1, alter / 1200);
         if (fliehend) {
           const fp = fluchtMs / 1800;
           x += fp * fp * 200 * (rechts ? 1 : -1);
+          // wer fliegen kann, flieht nach oben
+          if (fig.zweit === "fliegen" || fig.flug) y -= fp * fp * 45;
           alpha = Math.max(0, 1 - fp * 0.8);
         }
         ctx.globalAlpha = alpha * 0.2;
@@ -287,7 +279,8 @@ function PixelBuehne(props: BuehnenProps) {
         ctx.save();
         ctx.translate(rund(x) + (gespiegelt ? b : 0), rund(y));
         if (gespiegelt) ctx.scale(-1, 1);
-        ctx.drawImage(quelle, o.x, o.y, KREATUR_SEITE, KREATUR_SEITE, 0, 0, b, b);
+        const fq = seite / KREATUR_SEITE;
+        ctx.drawImage(quelle, o.x * fq, o.y * fq, seite, seite, 0, 0, b, b);
         ctx.restore();
         ctx.globalAlpha = 1;
       };

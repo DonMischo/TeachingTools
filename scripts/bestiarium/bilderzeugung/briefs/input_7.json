@@ -1,0 +1,312 @@
+[
+ {
+  "id": "dali",
+  "name": "Dali",
+  "category": "deity or sacred being",
+  "culture": "Caucasus",
+  "country_region": "",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "divine"
+ },
+ {
+  "id": "erlik",
+  "name": "Erlik",
+  "category": "deity or sacred being",
+  "culture": "Central Asia and Mongolia",
+  "country_region": "",
+  "game_region": "graveyard",
+  "game_area": "underworld",
+  "class": "divine"
+ },
+ {
+  "id": "garuda",
+  "name": "Garuda",
+  "category": "sacred beast",
+  "culture": "South Asia",
+  "country_region": "",
+  "game_region": "sky",
+  "game_area": "clouds",
+  "class": "beast"
+ },
+ {
+  "id": "gandharva-and-apsara",
+  "name": "Gandharva and Apsara",
+  "category": "deity or sacred being",
+  "culture": "South Asia",
+  "country_region": "",
+  "game_region": "sky",
+  "game_area": "heavens",
+  "class": "divine"
+ },
+ {
+  "id": "kamadhenu",
+  "name": "Kamadhenu",
+  "category": "sacred beast",
+  "culture": "South Asia",
+  "country_region": "",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "beast"
+ },
+ {
+  "id": "n-ba",
+  "name": "Nüba",
+  "category": "deity or sacred being",
+  "culture": "East Asia",
+  "country_region": "",
+  "game_region": "desert",
+  "game_area": "desert",
+  "class": "divine"
+ },
+ {
+  "id": "kotan-kor-kamuy",
+  "name": "Kotan-kor-kamuy",
+  "category": "deity or sacred being",
+  "culture": "East Asia",
+  "country_region": "",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "divine"
+ },
+ {
+  "id": "kim-un-kamuy",
+  "name": "Kim-un Kamuy",
+  "category": "deity or sacred being",
+  "culture": "East Asia",
+  "country_region": "",
+  "game_region": "mountains",
+  "game_area": "slopes",
+  "class": "divine"
+ },
+ {
+  "id": "repun-kamuy",
+  "name": "Repun Kamuy",
+  "category": "deity or sacred being",
+  "culture": "East Asia",
+  "country_region": "",
+  "game_region": "sea",
+  "game_area": "coast",
+  "class": "divine"
+ },
+ {
+  "id": "wakka-ush-kamuy",
+  "name": "Wakka-us Kamuy",
+  "category": "deity or sacred being",
+  "culture": "East Asia",
+  "country_region": "",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "divine"
+ },
+ {
+  "id": "meng-po",
+  "name": "Meng Po",
+  "category": "deity or sacred being",
+  "culture": "East Asia",
+  "country_region": "",
+  "game_region": "graveyard",
+  "game_area": "underworld",
+  "class": "divine"
+ },
+ {
+  "id": "kim-quy",
+  "name": "Kim Quy",
+  "category": "deity or sacred being",
+  "culture": "East Asia",
+  "country_region": "",
+  "game_region": "waters",
+  "game_area": "lakes",
+  "class": "divine"
+ },
+ {
+  "id": "utux",
+  "name": "Utux",
+  "category": "spirit",
+  "culture": "East Asia",
+  "country_region": "",
+  "game_region": "forest",
+  "game_area": "woods",
+  "class": "spirit"
+ },
+ {
+  "id": "barong-and-rangda",
+  "name": "Barong and Rangda",
+  "category": "deity or sacred being",
+  "culture": "Southeast Asia",
+  "country_region": "",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "divine"
+ },
+ {
+  "id": "nat",
+  "name": "Nat",
+  "category": "spirit being",
+  "culture": "Southeast Asia",
+  "country_region": "",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "wild"
+ },
+ {
+  "id": "neak-ta",
+  "name": "Neak Ta",
+  "category": "spirit being",
+  "culture": "Southeast Asia",
+  "country_region": "",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "wild"
+ },
+ {
+  "id": "nyi-roro-kidul",
+  "name": "Nyi Roro Kidul",
+  "category": "deity or sacred being",
+  "culture": "Southeast Asia",
+  "country_region": "",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "divine"
+ },
+ {
+  "id": "diwata",
+  "name": "Diwata",
+  "category": "spirit being",
+  "culture": "Southeast Asia",
+  "country_region": "",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "wild"
+ },
+ {
+  "id": "rainbow-serpent",
+  "name": "Rainbow Serpent",
+  "category": "deity or sacred being",
+  "culture": "Oceania",
+  "country_region": "",
+  "game_region": "waters",
+  "game_area": "lakes",
+  "class": "divine"
+ },
+ {
+  "id": "dakuwaqa",
+  "name": "Dakuwaqa",
+  "category": "deity or sacred being",
+  "culture": "Oceania",
+  "country_region": "",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "divine"
+ },
+ {
+  "id": "sedna",
+  "name": "Sedna",
+  "category": "deity or sacred being",
+  "culture": "Arctic",
+  "country_region": "",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "divine"
+ },
+ {
+  "id": "mami-wata",
+  "name": "Mami Wata",
+  "category": "deity or sacred being",
+  "culture": "Africa",
+  "country_region": "",
+  "game_region": "waters",
+  "game_area": "rivers",
+  "class": "divine"
+ },
+ {
+  "id": "nommo",
+  "name": "Nommo",
+  "category": "deity or sacred being",
+  "culture": "Africa",
+  "country_region": "",
+  "game_region": "waters",
+  "game_area": "lakes",
+  "class": "divine"
+ },
+ {
+  "id": "kaggen-the-mantis",
+  "name": "/Kaggen (the Mantis)",
+  "category": "deity or sacred being",
+  "culture": "Africa",
+  "country_region": "",
+  "game_region": "desert",
+  "game_area": "savanna",
+  "class": "divine"
+ },
+ {
+  "id": "vazimba",
+  "name": "Vazimba",
+  "category": "spirit",
+  "culture": "Africa",
+  "country_region": "",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "spirit"
+ },
+ {
+  "id": "bori-spirits",
+  "name": "Bori spirits",
+  "category": "spirit being",
+  "culture": "Africa",
+  "country_region": "",
+  "game_region": "desert",
+  "game_area": "savanna",
+  "class": "wild"
+ },
+ {
+  "id": "chi-wara-tyi-wara",
+  "name": "Chi Wara (Tyi Wara)",
+  "category": "spirit being",
+  "culture": "Africa",
+  "country_region": "",
+  "game_region": "village",
+  "game_area": "farm",
+  "class": "wild"
+ },
+ {
+  "id": "iroko",
+  "name": "Iroko",
+  "category": "spirit being",
+  "culture": "Africa",
+  "country_region": "",
+  "game_region": "rainforest",
+  "game_area": "jungle",
+  "class": "wild"
+ },
+ {
+  "id": "mhondoro",
+  "name": "Mhondoro",
+  "category": "spirit being",
+  "culture": "Africa",
+  "country_region": "",
+  "game_region": "desert",
+  "game_area": "savanna",
+  "class": "wild"
+ },
+ {
+  "id": "baron-samedi",
+  "name": "Baron Samedi",
+  "category": "deity or sacred being",
+  "culture": "Caribbean",
+  "country_region": "",
+  "game_region": "graveyard",
+  "game_area": "graves",
+  "class": "divine"
+ },
+ {
+  "id": "guabancex",
+  "name": "Guabancex",
+  "category": "deity or sacred being",
+  "culture": "Caribbean",
+  "country_region": "",
+  "game_region": "sea",
+  "game_area": "ocean",
+  "class": "divine"
+ }
+]

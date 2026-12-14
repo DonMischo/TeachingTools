@@ -4,11 +4,14 @@
  * Hilfe: gesuchten Gegenstand abgeben. Rätsel: drei Antworten. Gespräch (heilige Wesen): zuhören, dann zwei Fragen.
  * Duelle kommen mit dem Kartenspiel; bis dahin sagt das Wesen das nur an. Falsche Antworten kosten nichts.
  */
-import { useMemo, useState, type ReactNode } from "react";
-import { GEGENSTAENDE, liste, t, type Frage, type Karte, type Sprache, type WesenText } from "@/lib/bestiarium/daten";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { GEGENSTAENDE, KLASSEN, liste, t, type Frage, type Karte, type Sprache, type WesenText } from "@/lib/bestiarium/daten";
 import { mischen, type Art } from "@/lib/bestiarium/stand";
 import { WesenBild } from "./WesenBild";
 import { WesenKarte } from "./WesenKarte";
+import { BuchIcon, buchText } from "./BuchIcon";
+import type { Stufe } from "@/lib/bestiarium/stand";
+import { Vorlesen } from "./Vorlesen";
 
 const L = {
   weiter: { de: "Weiter", en: "Next" }, schliessen: { de: "Schließen", en: "Close" },
@@ -26,11 +29,26 @@ const L = {
 };
 const tx = (x: { de: string; en: string }, s: Sprache) => x[s];
 
-export function Fenster({ children, onSchliessen, titel }: { children: ReactNode; onSchliessen(): void; titel: string }) {
+export function Fenster({ children, onSchliessen, titel, breit, frei, tasten }: { children: ReactNode; /** Laufen, E und Enter erreichen die Szene im Fenster (begehbares Verlies), der Hintergrund bleibt aber ein Hintergrund */ tasten?: boolean; onSchliessen(): void; titel: string; /** großes Fenster (Tasche, Karte) */ breit?: boolean; /** Die Welt läuft weiter: Der Hintergrund fängt keine Klicks, und Laufen, E und Enter gehen durch (Karte) */ frei?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const zu = useRef(onSchliessen);
+  zu.current = onSchliessen;
+  // Esc schließt das oberste Fenster, auch wenn der Fokus noch im Spiel steht (nicht in einem Fenster)
+  useEffect(() => {
+    const taste = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented || document.querySelector(".be-wk-gross")) return;
+      const fenster = document.querySelectorAll("[role=dialog][aria-modal]");
+      if (fenster[fenster.length - 1] !== ref.current) return;
+      e.preventDefault();
+      zu.current();
+    };
+    window.addEventListener("keydown", taste);
+    return () => window.removeEventListener("keydown", taste);
+  }, []);
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3" role="dialog" aria-modal aria-label={titel}
-      onKeyDown={e => { if (e.key === "Escape") onSchliessen(); e.stopPropagation(); }}>
-      <div className="card w-full max-w-xl max-h-[90vh] overflow-y-auto p-4 flex flex-col gap-3">{children}</div>
+    <div ref={ref} className={`fixed inset-0 z-50 flex items-center justify-center p-3 ${frei ? "bg-black/20 pointer-events-none" : "bg-black/50"}`} role="dialog" aria-modal aria-label={titel}
+      onKeyDown={e => { if (!["i", "b", "m", "c", "escape", ...(frei || tasten ? ["w", "a", "s", "d", "q", "r", "e", "arrowup", "arrowdown", "arrowleft", "arrowright", " ", "shift", "enter"] : [])].includes(e.key.toLowerCase())) e.stopPropagation(); }}>   {/* eine aufgeklappte Region der Karte schließt zuerst */}
+      <div className={`card w-full ${frei ? "pointer-events-auto" : ""} ${breit ? "max-w-5xl max-h-[92vh]" : "max-w-xl max-h-[90vh]"} overflow-y-auto p-4 flex flex-col gap-3`}>{children}</div>
     </div>
   );
 }
@@ -40,7 +58,10 @@ function Auswahl({ frage, sprache, onAntwort }: { frage: Frage; sprache: Sprache
   const { liste: antworten, richtig } = useMemo(() => mischen(liste(frage.antworten, sprache)), [frage, sprache]);
   return (
     <div className="flex flex-col gap-2">
-      <p className="font-semibold">{t(frage.frage, sprache)}</p>
+      <div className="flex items-start gap-2">
+        <p className="font-semibold flex-1">{t(frage.frage, sprache)}</p>
+        <Vorlesen text={[t(frage.frage, sprache), ...antworten.map((a, i) => `${i + 1}: ${a}.`)]} sprache={sprache} />
+      </div>
       {antworten.map((a, i) => (
         <button key={i} type="button" className="btn-secondary text-left" onClick={() => onAntwort(i === richtig)}>{a}</button>
       ))}
@@ -53,12 +74,15 @@ function Sprechblase({ karte, text, sprache, zeile = 0 }: { karte: Karte; text: 
     <div className="flex items-end gap-3">
       <div className="shrink-0 rounded-xl bg-surface-hover p-1"><WesenBild karte={karte} groesse={96} zeile={zeile} /></div>
       <div className="relative rounded-xl border border-line bg-surface px-3 py-2 text-sm leading-snug" lang={sprache}>{text}</div>
+      <Vorlesen text={text} sprache={sprache} className="self-start" />
     </div>
   );
 }
 
-export function Begegnung({ karte, text, art, tasche, sprache, onGewonnen, onSchliessen, onDuell, staerke }: {
+export function Begegnung({ karte, text, art, tasche, sprache, onGewonnen, onSchliessen, onDuell, staerke, stufe, kopien }: {
   karte: Karte; text: WesenText; art: Art; tasche: string[]; sprache: Sprache;
+  /** Ist das Wesen schon im Sammelbuch? (fehlt: noch nicht) und wie viele Kopien über die erste hinaus */
+  stufe?: Stufe; kopien?: number;
   /** Duell starten; null = kein spielbares Deck */
   onDuell: (() => void) | null;
   /** Anzeige, wie stark der Duellgegner ist */
@@ -106,6 +130,11 @@ export function Begegnung({ karte, text, art, tasche, sprache, onGewonnen, onSch
       <>
         <Sprechblase karte={karte} text={t(text.gruss, sprache)} sprache={sprache} />
         <Auswahl frage={r} sprache={sprache} onAntwort={ok => (ok ? gewinnen(t(r.geloest, sprache)) : verlieren(t(r.falsch, sprache)))} />
+        {r.herkunft && (
+          <p className="text-xs text-muted">📜 {t(r.herkunft, sprache)}
+            {r.quelle && <> · <a className="underline" href={r.quelle} target="_blank" rel="noreferrer">{sprache === "de" ? "Quelle" : "source"}</a></>}
+          </p>
+        )}
       </>
     );
   } else if (art === "talk" && text.gespraech) {
@@ -137,6 +166,14 @@ export function Begegnung({ karte, text, art, tasche, sprache, onGewonnen, onSch
   } else {
     inhalt = (
       <>
+        {/* Wer fordert mich heraus? Bild, Name, Klasse und Sterne stehen schon vor dem Duell da */}
+        <div className="flex items-center gap-3 rounded-xl border-2 p-2" style={{ borderColor: KLASSEN[karte.klasse].farbe, background: `${KLASSEN[karte.klasse].farbe}14` }}>
+          <WesenBild karte={karte} groesse={karte.sprite ? 84 : 64} />
+          <div className="min-w-0">
+            <div className="text-lg font-bold leading-tight">{name}</div>
+            <div className="text-sm"><span style={{ color: KLASSEN[karte.klasse].farbe }}>{KLASSEN[karte.klasse].icon} {t(KLASSEN[karte.klasse].name, sprache)}</span> · <span style={{ color: "#f59e0b" }}>{"★".repeat(karte.sterne)}</span></div>
+          </div>
+        </div>
         <Sprechblase karte={karte} text={`${t(text.gruss, sprache)} ${tx(L.duell, sprache)}`} sprache={sprache} zeile={2} />
         {art === "legendary_duel" && <p className="text-sm font-semibold">⚡ {tx(L.legende, sprache)}</p>}
         {staerke && <p>{staerke}</p>}
@@ -151,7 +188,17 @@ export function Begegnung({ karte, text, art, tasche, sprache, onGewonnen, onSch
 
   return (
     <Fenster titel={name} onSchliessen={onSchliessen}>
-      <h2 className="text-xl font-bold">{ende === "gewonnen" || art === "talk" ? name : sprache === "de" ? "Ein Wesen!" : "A creature!"}</h2>
+      <div className="flex flex-wrap items-center gap-2">
+        <h2 className="text-xl font-bold">{ende === "gewonnen" || art === "talk" || art === "duel" || art === "legendary_duel" || stufe === "getroffen" || stufe === "studiert" ? name : sprache === "de" ? "Ein Wesen!" : "A creature!"}</h2>
+        {/* Buch-Symbol: schon im Sammelbuch oder noch nicht (nach dem Sieg im Dialog: gesammelt) */}
+        {(() => {
+          const z: Stufe | undefined = ende === "gewonnen" && !stufe ? "getroffen" : stufe;
+          return <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2 py-0.5 text-xs font-semibold" title={buchText(z, sprache, kopien)}
+            style={{ color: z === "studiert" ? "#b45309" : z === "getroffen" ? "#15803d" : undefined }}>
+            <BuchIcon stufe={z ?? "leer"} groesse={18} /> {buchText(z, sprache, kopien)}
+          </span>;
+        })()}
+      </div>
       {inhalt}
       {ende && (
         <div className="flex justify-end"><button className="btn-primary" autoFocus onClick={onSchliessen}>{tx(L.schliessen, sprache)}</button></div>
@@ -164,7 +211,15 @@ export function Begegnung({ karte, text, art, tasche, sprache, onGewonnen, onSch
 export function Studieren({ text, sprache, onFertig }: { text: WesenText; sprache: Sprache; onFertig(ok: boolean): void }) {
   const [i, setI] = useState(0);
   const [aus, setAus] = useState<boolean | null>(null);
-  if (aus !== null) return <p className={`font-semibold ${aus ? "text-ok" : "text-bad"}`}>{aus ? `⭐ ${tx(L.studiert, sprache)}` : tx(L.falsch, sprache)}</p>;
+  if (aus !== null) {
+    return (
+      <div className="flex flex-wrap items-center gap-3">
+        <p className={`font-semibold ${aus ? "text-ok" : "text-bad"}`}>{aus ? `⭐ ${tx(L.studiert, sprache)}` : tx(L.falsch, sprache)}</p>
+        {/* Falsch beantwortet: noch einmal von vorn, mit neu gemischten Antworten */}
+        {!aus && <button type="button" className="btn-primary" autoFocus onClick={() => { setI(0); setAus(null); }}>🔁 {sprache === "de" ? "Nochmal versuchen" : "Try again"}</button>}
+      </div>
+    );
+  }
   return (
     <div className="flex flex-col gap-1">
       <p className="text-sm text-muted">{tx(L.frage, sprache)} {i + 1}/{text.quiz.length}</p>

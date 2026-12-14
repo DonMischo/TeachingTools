@@ -1,0 +1,848 @@
+{
+ "spring-heeled-jack": {
+  "side": "standing upright on two legs in strict side profile facing right, cloak hanging behind, spring-boots planted, glowing eyes forward",
+  "walk": "Bounds to the right with big springy hops, cloak streaming behind and arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the cloak hem swaying and the head tilting slightly",
+  "special": "Crouches deep on the spring-boots, then leaps high with the cloak billowing out wide, lands and flourishes the cloak, then returns to the starting pose"
+ },
+ "st-llo": {
+  "side": "standing upright on two legs in strict side profile facing right, arms relaxed, a bit hunched and gruff",
+  "walk": "Plods to the right with heavy, slow but big strides, arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, shifts weight and strokes the beard, the head nodding slightly",
+  "special": "Stomps one boot heavily, puffs out the chest and gives a deep grumbling belly laugh with shoulders shaking, then returns to the starting pose"
+ },
+ "strigoi": {
+  "side": "standing upright on two legs in strict side profile facing right, arms relaxed, solemn calm face",
+  "walk": "Walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the long coat hem and sheepskin hat edge swaying, eyes glowing softly",
+  "special": "Slowly raises both arms outward as the eyes glow brighter and the coat flares, holds a moment, then returns to the starting pose"
+ },
+ "strzyga": {
+  "side": "standing upright on two legs in strict side profile facing right, the soft owl-feather wings folded at the back, long hair hanging",
+  "walk": "Walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the long hair and dress swaying and the wings ruffling slightly",
+  "special": "Spreads the soft owl-feather wings wide and lifts the head, holds the pose with the hair drifting, then returns to the starting pose"
+ },
+ "succubus": {
+  "side": "standing upright on two legs in strict side profile facing right in a long hooded gown of violet mist, arms relaxed",
+  "walk": "Glides briskly to the right with long graceful strides, the misty gown trailing behind, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the violet mist of the gown swirling and the eyes glowing softly",
+  "special": "Spreads the arms wide as the violet mist swirls up around her and the eyes glow brighter, then returns to the starting pose"
+ },
+ "suchi": {
+  "side": "a group of fairy-like spirits standing upright side by side in strict side profile facing right, long white dresses hanging, all of them visible",
+  "walk": "Walk together to the right with big graceful strides, dresses and braids swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathe gently, the dress edges and long braids swaying, headdress beads jingling",
+  "special": "All lift their arms and twirl once in a graceful dance so the white dresses flare out, then returns to the starting pose"
+ },
+ "sun-wukong": {
+  "side": "standing upright on two legs in strict side profile facing right, holding the staff in one hand, cape hanging behind, long tail visible",
+  "walk": "Walks briskly to the right with big bouncy strides, the cape streaming behind and the staff in hand, the camera follows so it stays in the centre of the frame",
+  "idle": "Bounces lightly on the spot, the tail and the cape swaying and the head turning",
+  "special": "Twirls the staff overhead in a fast circle, strikes a heroic pose with the cape flaring, then returns to the starting pose"
+ },
+ "supay": {
+  "side": "standing upright on two legs in strict side profile facing right, arms relaxed, horns and miner's helmet visible",
+  "walk": "Walks briskly to the right with big strides, the streamers fluttering, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the streamers and coca leaves swaying and the head nodding",
+  "special": "Straightens up tall, spreads the arms wide with the streamers flying and grins broadly, then returns to the starting pose"
+ },
+ "sylph": {
+  "side": "standing upright on two legs in strict side profile facing right on tiptoe, the translucent dragonfly-like wings behind, gown flowing",
+  "walk": "Walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Floats lightly on tiptoe, the wings fluttering gently and the cloud-wisp hair drifting",
+  "special": "Spreads the translucent wings wide and spins once with the gown swirling like a breeze, then returns to the starting pose"
+ },
+ "t-ltos": {
+  "side": "standing upright on two legs in strict side profile facing right beside a strong white horse, both facing right, the horse standing on four legs",
+  "walk": "Walks briskly to the right with the white horse alongside, both with big strides, the cloak swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes calmly, the cloak swaying and the horse flicking its tail and tossing its head slightly",
+  "special": "Raises one arm solemnly to the sky as the feather in the hat sways, the horse rears slightly and neighs, then returns to the starting pose"
+ },
+ "ta-ai": {
+  "side": "a group of small people standing upright side by side in strict side profile facing right, mouths open as if singing, all of them visible",
+  "walk": "March together to the right with big cheerful strides, bells jingling and arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Sway side to side as they sing, the bells and tunic trims swinging",
+  "special": "All lift their heads and arms and sing loudly together with the bells ringing, then returns to the starting pose"
+ },
+ "tanuki": {
+  "side": "standing upright on two legs in strict side profile facing right on two legs with the big round belly, straw hat and sake bottle",
+  "walk": "Waddles briskly to the right with big bouncy steps, the belly bouncing and the sake bottle swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Gently drums the round belly with a soft bounce, the leaf on the head wobbling",
+  "special": "Drums the big belly with both paws in a fast rhythm, the whole body bouncing, then returns to the starting pose"
+ },
+ "taotaomona": {
+  "side": "a group of calm ancestral spirits standing upright side by side in strict side profile facing right, half merged with the banyan roots, all of them visible",
+  "walk": "Float gently to the right in a slow walking glide, garlands and hair swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathe calmly, the long hair and garlands swaying and the glow pulsing softly",
+  "special": "All raise their arms slowly as the glow brightens and the banyan roots seem to stir, then returns to the starting pose"
+ },
+ "tartalo": {
+  "side": "standing upright on two legs in strict side profile facing right, the big wooden club resting in one hand, single eye forward",
+  "walk": "Stomps to the right with huge heavy strides, the club on the shoulder and arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the beard and tunic swaying and the single eye blinking",
+  "special": "Beats the chest with one fist and bellows with the head thrown back, then returns to the starting pose"
+ },
+ "taweret": {
+  "side": "standing upright on two legs in strict side profile facing right, belly rounded, hippopotamus head in profile, crocodile tail down her back",
+  "walk": "Walks to the right with big dignified strides, the dress swaying and the tail swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the plumed headdress and crocodile tail swaying and the head turning gently",
+  "special": "Raises both lioness paws high in a protective blessing gesture while the headdress plumes sway, then returns to the starting pose"
+ },
+ "tengu": {
+  "side": "standing upright on two legs in strict side profile facing right with the big black wings folded behind, leaf fan in hand",
+  "walk": "Walks briskly to the right with big strides, the wings flapping lightly and the robe swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the wings shifting and the pompom neckband and robe swaying",
+  "special": "Spreads the big black wings wide and sweeps the leaf fan so a gust makes the robe flutter, then returns to the starting pose"
+ },
+ "tepeg-z": {
+  "side": "standing upright on two legs in strict side profile facing right, the big wooden club in one hand, single eye forward",
+  "walk": "Stomps to the right with huge heavy strides, the club on the shoulder and arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the thick hair and tunic swaying and the single eye blinking",
+  "special": "Rears the head back and roars with the arms spread and chest puffed out, then returns to the starting pose"
+ },
+ "the-backrooms": {
+  "side": "standing upright on two legs in strict side profile facing right, long slender arms hanging, smooth blank face",
+  "walk": "Walks briskly to the right with long loose strides, the arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Sways slowly side to side, the long arms swinging softly and the head tilting",
+  "special": "Slowly raises both long arms out to the sides and tilts the head, holding the pose, then returns to the starting pose"
+ },
+ "the-vanishing-hitchhiker": {
+  "side": "standing upright on two legs in strict side profile facing right, hands lightly clasped, glowing outline",
+  "walk": "Walks briskly to the right with light strides, the dress and cardigan swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the dress hem swaying and the glow pulsing softly",
+  "special": "Raises one hand in a gentle wistful wave as the glow brightens, then returns to the starting pose"
+ },
+ "thoth": {
+  "side": "standing upright on two legs in strict side profile facing right, holding the palette and reed pen, ibis head with long curved beak in profile",
+  "walk": "Walks briskly to the right with big strides, the robe swinging and the head bobbing like an ibis, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes calmly, the robe swaying and the head tilting slowly",
+  "special": "Raises the reed pen high and the crown's moon disk glows brighter as he stands tall, then returns to the starting pose"
+ },
+ "tikbalang": {
+  "side": "standing upright on two legs in strict side profile facing right, long thin limbs, horse head and mane in profile",
+  "walk": "Walks briskly to the right on long thin legs with big strides, the mane flowing and the arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the mane swaying and the ears flicking",
+  "special": "Rears the horse head back and whinnies with the long arms spread and the mane flying, then returns to the starting pose"
+ },
+ "tiyanak": {
+  "side": "a small baby-shaped spirit sitting quietly in the grass in strict side profile facing right, wrapped in pale cloth",
+  "walk": "Crawls briskly to the right in a lively loop, the cloth swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes softly, the head tilting slowly and the cloth gently moving",
+  "special": "Lifts the head and arms with a sad wail-like cry, the cloth fluttering, then returns to the starting pose"
+ },
+ "tokoloshe": {
+  "side": "standing upright on two legs in strict side profile facing right, long thin arms hanging, shaggy fur",
+  "walk": "Scampers briskly to the right with big bouncy strides, the long arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the shaggy fur swaying and the head turning with a grin",
+  "special": "Jumps up and down with a gleeful cackle, arms thrown high, then returns to the starting pose"
+ },
+ "tomte": {
+  "side": "standing upright on two legs in strict side profile facing right, white beard hanging, hands relaxed",
+  "walk": "Walks briskly to the right with big strides, the beard swaying and the clogs clomping, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the beard and cap tip swaying and the head nodding",
+  "special": "Tips the red cap with one hand and bows warmly with a twinkle, then returns to the starting pose"
+ },
+ "toyol": {
+  "side": "standing upright on two legs in strict side profile facing right, big head, arms relaxed",
+  "walk": "Scampers briskly to the right with big bouncy strides, the arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the head tilting and the ears twitching with a cheeky grin",
+  "special": "Hops up and down on the spot with arms thrown up and a big giggle, then returns to the starting pose"
+ },
+ "trasgu": {
+  "side": "standing upright on two legs in strict side profile facing right, leaning on the limping leg",
+  "walk": "Limps briskly to the right in a bouncy hop-step, the arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, shifts weight on the limping leg and grins, the hat tip swaying",
+  "special": "Does a quick cheeky jig on the spot with arms waving and a wide grin, then returns to the starting pose"
+ },
+ "trauco": {
+  "side": "standing upright on two legs in strict side profile facing right on stubby footless legs, hatchet in one hand",
+  "walk": "Waddles briskly to the right on the stubby legs, arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the reed tunic rustling and the beard swaying",
+  "special": "Stamps the stubby legs and raises the hatchet in a gruff warning gesture, then returns to the starting pose"
+ },
+ "tree-ent": {
+  "side": "standing upright on two legs in strict side profile facing right on knotted root-feet, long branch arms hanging",
+  "walk": "Strides to the right with slow huge steps, branch arms swinging and the leaves rustling, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the branches and leaf hair swaying and the mossy beard rustling",
+  "special": "Raises both branch arms high and booms a deep call as the leaves rustle, then returns to the starting pose"
+ },
+ "trows": {
+  "side": "a group of small trowie folk standing upright side by side in strict side profile facing right, holding fiddles, all of them visible",
+  "walk": "Stride together to the right with big bouncy steps, fiddles in hand, the camera follows so it stays in the centre of the frame",
+  "idle": "Sway to a tune, the fiddle bows moving and the hair swaying",
+  "special": "All play their fiddles with great energy and dance a quick jig, then returns to the starting pose"
+ },
+ "tugarin-zmeyevich": {
+  "side": "standing upright on two legs in strict side profile facing right, the paper-like wings folded on his back, broad shoulders",
+  "walk": "Stomps to the right with big heavy strides, the wings flapping slightly and the arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the chest heaving and the wings rustling",
+  "special": "Spreads the large paper-like wings wide and roars with the chest puffed out, then returns to the starting pose"
+ },
+ "tulpa-sprul-pa": {
+  "side": "standing upright on two legs in strict side profile facing right, translucent, hands relaxed, edges fading into golden mist",
+  "walk": "Glides briskly to the right in a smooth walking motion, robes swaying and the mist trailing, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the golden mist shimmering and the robe edges swaying",
+  "special": "Presses the palms together and the golden glow brightens around him, then returns to the starting pose"
+ },
+ "tylwyth-teg": {
+  "side": "a group of fair-haired fairy folk standing upright side by side in strict side profile facing right, all of them visible",
+  "walk": "Dance forward to the right with light bouncy steps, the gowns swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Sway gently, the gowns and flower crowns swaying and the glow softly pulsing",
+  "special": "All spin in a joyful dance with arms raised and the gowns flaring, then returns to the starting pose"
+ },
+ "ubume": {
+  "side": "standing upright on two legs in strict side profile facing right, holding the small bundle in a cloth",
+  "walk": "Walks briskly to the right with long soft strides, the wet hair and kimono swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the long wet hair swaying and the head bowing to the bundle",
+  "special": "Lifts the bundle gently and cradles it with a soft sorrowful sway, then returns to the starting pose"
+ },
+ "ukuku": {
+  "side": "a group of bear-like pilgrim dancers standing upright side by side in strict side profile facing right, all of them visible",
+  "walk": "Dance forward to the right with big stomping strides, the stringy fur swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Sway from side to side, the fur and woven bands swinging",
+  "special": "All stamp and spin in a lively pilgrim dance, the fur flying out, then returns to the starting pose"
+ },
+ "ulddat": {
+  "side": "a group of slender graceful hidden people standing upright side by side in strict side profile facing right near the hillside opening, all of them visible",
+  "walk": "Walk together to the right with big graceful strides, the long hair and clothing swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathe gently, the long hair and silver ornaments swaying",
+  "special": "All lift their arms in a graceful welcoming gesture and the silver glimmers, then returns to the starting pose"
+ },
+ "umkhovu": {
+  "side": "standing upright on two legs in strict side profile facing right, arms hanging, head lowered",
+  "walk": "Walks stiffly but briskly to the right with big even strides, the blanket swaying and dust puffing, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the blanket cloak swaying and dust drifting off",
+  "special": "Slowly raises the head and one arm, a cloud of dust puffs out, then returns to the starting pose"
+ },
+ "undine": {
+  "side": "standing upright on two legs in strict side profile facing right, hair and watery dress flowing",
+  "walk": "Walks briskly to the right with graceful strides, the watery dress rippling and the hair flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the seafoam hair and dress rippling like flowing water",
+  "special": "Sweeps both arms up as the water of the dress surges upward in a sparkling swirl, then returns to the starting pose"
+ },
+ "utopiec": {
+  "side": "standing upright on two legs in strict side profile facing right, partly in the water, arms hanging",
+  "walk": "Wades briskly to the right with slow big strides, water rippling and the wet hair dripping, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the wet hair dripping and the glow pulsing",
+  "special": "Slowly raises both arms as a splash of water lifts around him and the glow brightens, then returns to the starting pose"
+ },
+ "valkyrie": {
+  "side": "a tall warrior woman standing upright in strict side profile facing right, shield on the arm and spear held upright, braids hanging",
+  "walk": "Marches briskly to the right with big strides, the cloak streaming and braids swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes steadily, the cloak and braids swaying",
+  "special": "Raises the spear high and the shield forward, the cloak flaring in a heroic pose, then returns to the starting pose"
+ },
+ "vampire": {
+  "side": "standing upright on two legs in strict side profile facing right, cape hanging behind, hands relaxed",
+  "walk": "Walks briskly to the right with long elegant strides, the cape sweeping behind, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes calmly, the cape swaying and the head turning slightly",
+  "special": "Sweeps the cape wide in a dramatic flourish and bows elegantly, then returns to the starting pose"
+ },
+ "veli": {
+  "side": "a group of small hairy forest people standing upright side by side in strict side profile facing right, all of them visible",
+  "walk": "Scamper together to the right with big bouncy strides, arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Sway and bounce lightly, the leaf skirts rustling and the heads turning",
+  "special": "All hop and wave their arms with mischievous giggles, then returns to the starting pose"
+ },
+ "vetala": {
+  "side": "a thin long-limbed spirit hanging upside down from a tree branch in strict side profile facing right, the pale cloth hanging",
+  "walk": "Swings along the branch to the right with big long-armed reaches, the camera follows so it stays in the centre of the frame",
+  "idle": "Sways gently back and forth upside down, the cloth and long arms swinging",
+  "special": "Swings wide and spreads the long arms with the eyes shining brighter, then returns to the starting pose"
+ },
+ "vila": {
+  "side": "standing upright on two legs in strict side profile facing right, the cloud-white wings or cloak behind, flower wreath on head",
+  "walk": "Walks briskly to the right with big graceful strides, the dress and hair flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the golden hair and wings or cloak swaying",
+  "special": "Spreads the soft wings or cloak wide and twirls once with the hair flying, then returns to the starting pose"
+ },
+ "viy": {
+  "side": "standing upright on two legs in strict side profile facing right, long heavy eyelids hanging to the ground, long thick arms",
+  "walk": "Stomps heavily to the right with slow big strides, the long arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the heavy eyelids swaying and the hair shifting",
+  "special": "Lifts the heavy head and the long arms with a deep rumble, the eyelids swinging, then returns to the starting pose"
+ },
+ "vodn-k": {
+  "side": "standing upright on two legs in strict side profile facing right, holding the stack of upside-down pots, wet coat hem dripping",
+  "walk": "Walks briskly to the right with bouncy strides, the pots held steady and the hem dripping, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the beard and coat hem dripping water",
+  "special": "Tips the pots forward with a splash of water droplets and a mischievous grin, then returns to the starting pose"
+ },
+ "vodyanoy-rusalka": {
+  "side": "an old water man sitting beside a young rusalka, both in strict side profile facing right, all of them visible",
+  "walk": "Sway and glide to the right together in a slow loop, the water weeds and the hair swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathe gently, the green beard, water weeds and the hair swaying",
+  "special": "Both raise their arms and a gentle splash of water rises around them, then returns to the starting pose"
+ },
+ "vrykolakas": {
+  "side": "standing upright on two legs in strict side profile facing right wrapped in the loose white burial cloth",
+  "walk": "Walks slowly but steadily to the right with big strides, the cloth swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the burial cloth swaying and the head turning slightly",
+  "special": "Raises both arms slowly as the white cloth flares out wide, then returns to the starting pose"
+ },
+ "wassermann-n-ck": {
+  "side": "standing upright on two legs in strict side profile facing right, holding the fiddle in his hands, wet coat hem dripping",
+  "walk": "Walks briskly to the right with big strides, the fiddle held and the hem dripping, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the hem dripping and the head bowing sadly",
+  "special": "Draws the bow across the fiddle with a swaying body, water droplets floating up, then returns to the starting pose"
+ },
+ "wechselbalg": {
+  "side": "standing upright on two legs in strict side profile facing right on thin legs, wrapped in the baby swaddling cloth",
+  "walk": "Toddles briskly to the right with big wobbly strides, the arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the wispy hair and cloth swaying and the eyes staring",
+  "special": "Lifts the arms and gives a wide-eyed wail, the head shaking, then returns to the starting pose"
+ },
+ "wechuge": {
+  "side": "standing upright on two legs in strict side profile facing right, misty breath, coat rimed with ice",
+  "walk": "Walks briskly to the right with long strides, the icy coat swinging and breath misting, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, misty breath rising and the coat fur swaying",
+  "special": "Exhales a big cloud of frosty mist with the arms spread, then returns to the starting pose"
+ },
+ "wei-e-frau": {
+  "side": "standing upright on two legs in strict side profile facing right, ring of pale light around her, veil hanging",
+  "walk": "Glides briskly to the right with long graceful strides, the veil and gown flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the veil and gown swaying and the light ring pulsing",
+  "special": "Slowly raises both arms as the ring of light brightens and the veil lifts, then returns to the starting pose"
+ },
+ "wewe-gombel": {
+  "side": "standing upright on two legs in strict side profile facing right, holding a child's hand",
+  "walk": "Walks briskly to the right with big strides, the kebaya and batik wrap swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the long hair swaying and the head nodding with a smile",
+  "special": "Lifts the child's hand and sways in a warm grandmotherly rocking dance, then returns to the starting pose"
+ },
+ "wildmandli": {
+  "side": "standing upright on two legs in strict side profile facing right with the cheese-wheel and small wooden club",
+  "walk": "Walks briskly to the right with big bouncy strides, the belt and beard swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the long beard and moss belt swaying",
+  "special": "Beats the chest with a fist and gives a hearty laugh, holding the cheese wheel high, then returns to the starting pose"
+ },
+ "witch": {
+  "side": "standing upright on two legs in strict side profile facing right, holding the wooden staff, the herb basket on the arm, a black cat at her feet",
+  "walk": "Walks briskly to the right with big strides, the staff tapping and the cloak swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the cloak and hat tip swaying and the cat swishing its tail",
+  "special": "Raises the staff and the cloak billows as the herbs in the basket sway, then returns to the starting pose"
+ },
+ "witte-wieven": {
+  "side": "a group of women in long white veils and gowns standing upright side by side in strict side profile facing right, misty trails behind them, all of them visible",
+  "walk": "Glide together to the right with slow walking strides, veils trailing in the mist, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathe slowly, the veils and misty trails swaying",
+  "special": "All raise their arms as the mist swirls up around them, then returns to the starting pose"
+ },
+ "wraith": {
+  "side": "a pale translucent figure in a plaid shawl in strict side profile facing right, drifting just above the ground",
+  "walk": "Walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Drifts gently up and down, the shawl swaying and the white glow pulsing",
+  "special": "Raises both arms slowly and the glow brightens as the shawl flutters, then returns to the starting pose"
+ },
+ "xana": {
+  "side": "standing upright on two legs in strict side profile facing right, holding the golden comb, veil hanging",
+  "walk": "Walks briskly to the right with long graceful strides, the gown and veil flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the long golden hair swaying and the comb gleaming",
+  "special": "Combs the long hair with the golden comb and the hair shimmers brightly, then returns to the starting pose"
+ },
+ "yaci-yater": {
+  "side": "standing upright on two legs in strict side profile facing right, holding the shining golden staff",
+  "walk": "Walks briskly to the right with bouncy strides, the golden staff swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the golden hair and shirt swaying and the staff glimmering",
+  "special": "Raises the golden staff high and the whole figure glows brighter, then returns to the starting pose"
+ },
+ "yamauba": {
+  "side": "standing upright on two legs in strict side profile facing right, strong hands hanging",
+  "walk": "Walks briskly to the right with big strides, the long hair and kimono swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the wild long hair swaying and the head nodding with a smile",
+  "special": "Throws back the head with a hearty laugh and flings both arms wide, then returns to the starting pose"
+ },
+ "yer-su": {
+  "side": "standing upright on two legs in strict side profile facing right, arms relaxed, hair like flowing water",
+  "walk": "Glides briskly to the right with graceful strides, the robe and silvery hair flowing, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the silvery hair rippling and the robe shimmering",
+  "special": "Raises both arms as water-like shimmer swirls up around her, then returns to the starting pose"
+ },
+ "yeren": {
+  "side": "standing upright on two legs in strict side profile facing right, long arms hanging",
+  "walk": "Walks briskly to the right with big strides, the long arms swinging and the hair swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the reddish hair swaying and the head turning",
+  "special": "Beats the chest with both fists and lets out a hoot with head thrown back, then returns to the starting pose"
+ },
+ "yowie": {
+  "side": "standing upright on two legs in strict side profile facing right, long arms hanging",
+  "walk": "Walks briskly to the right with big strides, the long arms swinging and the fur swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the shaggy fur swaying and the head turning",
+  "special": "Beats the chest with both fists and lets out a hoot with head thrown back, then returns to the starting pose"
+ },
+ "yunwi-tsunsdi": {
+  "side": "a group of very small people with ground-length black hair standing upright side by side in strict side profile facing right, all of them visible",
+  "walk": "Scamper together to the right with big bouncy strides, the long hair swaying and the fringes swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Sway lightly, the long hair and fringes swaying and the heads turning",
+  "special": "All wave their arms and spin so the long hair swirls out, then returns to the starting pose"
+ },
+ "zahhak": {
+  "side": "standing upright on two legs in strict side profile facing right, the two dark snakes rising from the shoulders",
+  "walk": "Strides briskly to the right with big strides, the royal robe swinging and the two snakes swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the robe swaying and the two snakes weaving",
+  "special": "Raises the arms and the two snakes rear up and sway wide above the shoulders, then returns to the starting pose"
+ },
+ "zana": {
+  "side": "standing upright on two legs in strict side profile facing right beside a golden-horned wild goat standing on four legs, both facing right",
+  "walk": "Walks briskly to the right with the goat trotting alongside, the dress swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the long hair and dress swaying and the goat flicking its ears",
+  "special": "Lifts both arms and the goat rears up lightly, the flower crown glowing, then returns to the starting pose"
+ },
+ "zar": {
+  "side": "a group of women standing upright side by side in strict side profile facing right beside a drum and a tanbura lyre, incense smoke swirling",
+  "walk": "Dance forward to the right in a rhythmic sway, the dresses swinging and the bells jingling, the camera follows so it stays in the centre of the frame",
+  "idle": "Sway to a slow rhythm, the dresses, head wraps and the smoke swaying",
+  "special": "All dance a fast spinning dance, the dresses flaring and the bells ringing, then returns to the starting pose"
+ },
+ "zashiki-warashi": {
+  "side": "standing upright on two legs in strict side profile facing right, barefoot, hands relaxed",
+  "walk": "Scampers briskly to the right with bouncy strides, the arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the bob hair and kimono sleeves swaying and the head tilting playfully",
+  "special": "Giggles and hops up and down with both arms thrown up, then returns to the starting pose"
+ },
+ "zazavavindrano": {
+  "side": "standing upright on two legs in strict side profile facing right, long hair hanging, arms relaxed",
+  "walk": "Walks briskly to the right with graceful strides, the lamba wrap swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the long hair and lamba wrap swaying",
+  "special": "Lifts both arms in a graceful wave gesture like flowing water, then returns to the starting pose"
+ },
+ "zduha-stuha": {
+  "side": "a strong man lying asleep on his back in strict side profile with the head to the left, a faint ghostly outline floating above him",
+  "walk": "Walks briskly to the right with big exaggerated strides, knees lifting high and arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Sleeps peacefully, the chest rising and falling and the ghostly outline drifting gently",
+  "special": "The ghostly outline rises and stretches its arms wide above the sleeping man, glowing brighter, then returns to the starting pose"
+ },
+ "zhalmauyz-kempir": {
+  "side": "standing upright on two legs in strict side profile facing right, the seven heads fanning out behind her shoulders",
+  "walk": "Walks briskly to the right with big strides, the robe swinging and the seven heads swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the seven heads swaying and turning and the headscarf moving",
+  "special": "Stretches up tall as the seven heads fan wider and cackle, then returns to the starting pose"
+ },
+ "zimwi": {
+  "side": "standing upright on two legs in strict side profile facing right, big arms hanging, wide grin",
+  "walk": "Stomps briskly to the right with big heavy strides, the arms swinging and the kanga cloth swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the big ears twitching and the head turning with a grin",
+  "special": "Pats the big belly and lets out a rumbling laugh, then returns to the starting pose"
+ },
+ "zmora": {
+  "side": "standing upright on two legs in strict side profile facing right, the large moth-like wings spread softly behind, nightdress hanging",
+  "walk": "Flutters and glides briskly to the right with the moth wings beating gently, the nightdress swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the moth wings fanning softly and the long hair swaying",
+  "special": "Spreads the moth wings wide and arches back, the nightdress and hair drifting, then returns to the starting pose"
+ },
+ "zombi": {
+  "side": "standing upright on two legs in strict side profile facing right, holding the hoe, head lowered",
+  "walk": "Shuffles briskly to the right with big stiff strides, the hoe carried and the arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, swaying slightly with the straw hat and the hoe",
+  "special": "Raises the hoe slowly above the head and sways stiffly, then returns to the starting pose"
+ },
+ "bang-fai-phaya-nak": {
+  "side": "several glowing pink-red balls of light rising out of the river in strict side view, a faint translucent seven-headed naga shape curling in the glow below the surface",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "The glowing balls bob gently up and down and the naga shape curls slowly",
+  "special": "The balls rise up high one after another in a glowing burst, then sink back, then returns to the starting pose"
+ },
+ "cabeca-satanica": {
+  "side": "a round grinning head with long black hair rolling along the ground in strict side profile facing right, no body",
+  "walk": "Rolls along to the right in a bouncy loop, the long hair flying and a mist puff trailing, the camera follows so it stays in the centre of the frame",
+  "idle": "Bobs gently, the hair swaying and the head giggling with a tiny mist puff",
+  "special": "Bounces up high laughing, the hair flying out, then lands with a mist puff, then returns to the starting pose"
+ },
+ "chonch-n": {
+  "side": "a flying human head with long black hair, large feathered ear-wings and small bird claws, hovering in strict side profile facing right",
+  "walk": "Flies to the right in place with powerful wing-ear beats, the ear-wings sweeping up and down and the hair streaming, the camera follows so it stays in the centre of the frame",
+  "idle": "Hovers gently, the feathered ears flapping lightly and the hair swaying",
+  "special": "Flaps the ear-wings wide and does a swooping loop through the air, then returns to the starting pose"
+ },
+ "cumacanga": {
+  "side": "a woman's head with long flowing black hair wrapped in a glowing ball of orange-red fire, floating alone in strict side profile facing right",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Bobs gently, the flames flickering and sparks trailing",
+  "special": "Flares into a big bright burst of fire and sparks, then settles, then returns to the starting pose"
+ },
+ "dalgyal-gwishin": {
+  "side": "a smooth egg-shaped being with no arms, legs or face, floating just above the ground with the hanbok-like cloth around its base",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Bobs gently and softly pulses its glow, the cloth swaying",
+  "special": "Spins once on the spot and glows brightly, then returns to the starting pose"
+ },
+ "duppy": {
+  "side": "floating just above the ground in strict side profile facing right, wearing a hat and Sunday clothes, arms relaxed",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Bobs gently, the clothes swaying and the glow pulsing softly",
+  "special": "Tips the hat politely and the glow brightens as the figure sways, then returns to the starting pose"
+ },
+ "dybbuk": {
+  "side": "floating just above the ground in strict side profile facing right, long white shroud-like garment hanging",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Bobs gently, the shroud swaying and the blue glow pulsing",
+  "special": "Slowly lifts both arms and the blue glow flares as the shroud billows, then returns to the starting pose"
+ },
+ "edimmu": {
+  "side": "floating just above the ground in strict side profile facing right, long ragged robe and dark hair trailing",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Drifts gently, the ragged robe and hair streaming like wind and sand",
+  "special": "Spreads the arms wide as a gust of sand and breath swirls around it, then returns to the starting pose"
+ },
+ "enenra": {
+  "side": "a tall wisp of grey-white smoke shaped like a calm human-like figure floating in strict side profile facing right",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Drifts gently, the smoke edges swirling and the robes flowing",
+  "special": "Billows outward into a big puff of smoke with arms spread, then re-forms, then returns to the starting pose"
+ },
+ "flatwoods-monster": {
+  "side": "floating just above the ground in strict side profile facing right, the spade-shaped hood, round red face and pleated dress-like body",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Bobs gently, the pleated body swaying and the eyes glowing",
+  "special": "The eyes glow brighter and the hood spreads slightly as the body rises a little, then returns to the starting pose"
+ },
+ "kele": {
+  "side": "a tall shadowy spirit wrapped in swirling dark smoke floating in strict side profile facing right, fur-clad outline",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Drifts gently, the dark smoke swirling and the eyes glowing softly",
+  "special": "The smoke swells wide and swirls upward with the eyes glowing brighter, then returns to the starting pose"
+ },
+ "kodama": {
+  "side": "a group of small white round big-headed spirits clinging to an old tree trunk in strict side profile, all of them visible",
+  "walk": "Bob and sway gently in place, the leaves rustling and glow pulsing, the camera follows so it stays in the centre of the frame",
+  "idle": "Tilt their heads and bob gently, the glow pulsing",
+  "special": "All spin their heads around and glow brighter at once, then returns to the starting pose"
+ },
+ "kuyang": {
+  "side": "a gentle-faced woman's head with long flowing black hair floating alone in strict side profile facing right, a spiral of pale blue glow and a ribbon of mist",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Bobs gently, the hair swaying and the mist ribbon trailing",
+  "special": "Spins slowly in the air with the blue glow spiralling brighter, then returns to the starting pose"
+ },
+ "lemures": {
+  "side": "a group of pale translucent spirits in Roman tunics and togas standing side by side floating in strict side profile facing right, all of them visible",
+  "walk": "Drift to the right together, the togas swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Drift gently, the togas swaying and the glow pulsing",
+  "special": "All raise their arms as the glow brightens, then returns to the starting pose"
+ },
+ "leyak": {
+  "side": "a gentle woman's head with long flowing hair and wide golden eyes floating alone in strict side profile facing right, a ribbon of glowing mist trailing",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Bobs gently, the hair swaying and the glowing mist trailing",
+  "special": "Rises up and spins once with the mist ribbon swirling, then returns to the starting pose"
+ },
+ "luz-mala": {
+  "side": "a softly glowing white ball of light with a faint halo and drifting sparks floating near the ground, no body or face",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Bobs gently, the halo pulsing and sparks drifting",
+  "special": "Flares up bright with a burst of sparks, then returns to the starting pose"
+ },
+ "ma-tr-i": {
+  "side": "several small floating balls of faint bluish-green flame with thin wispy trails, no faces",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Bob and flicker gently, the wispy trails swaying",
+  "special": "All flare up and swirl around each other, then returns to the starting pose"
+ },
+ "mabui": {
+  "side": "a small softly glowing orb of pale blue-white light shaped like a little bird-like wisp floating in strict side profile facing right, a faint ripple halo and trailing wisps",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Bobs gently, the halo rippling and the wisps trailing",
+  "special": "Flutters up and spreads its wisps wide while glowing brighter, then returns to the starting pose"
+ },
+ "majini": {
+  "side": "floating just above the ground in strict side profile facing right, a swirling blue-grey smoke body shaped like a tall hooded person, glowing eyes",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Drifts gently, the smoke and the cloth of mist swirling and tiny sparks rising",
+  "special": "Billows the smoke wide and spreads the arms as the eyes glow brighter, then returns to the starting pose"
+ },
+ "meluz-na": {
+  "side": "floating just above the ground in strict side profile facing right, a woman with long flowing white-grey hair and a snow-and-mist cloak, gown trailing in the wind",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Drifts gently, the cloak of snow and mist and the hair streaming in the wind",
+  "special": "Spreads the cloak wide as a swirl of snow and mist bursts around her, then returns to the starting pose"
+ },
+ "min-min-light": {
+  "side": "a single pale glowing ball of light the size of a football with a soft halo floating in the air, no face",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Bobs gently, flickering softly and the halo pulsing",
+  "special": "Swells and flares bright, then flickers, then returns to the starting pose"
+ },
+ "munjya": {
+  "side": "floating just above the ground in strict side profile facing right, thin, arms relaxed, faint glow",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Bobs gently, the dhoti swaying and the glow pulsing",
+  "special": "Raises both hands in a calm greeting and the glow brightens, then returns to the starting pose"
+ },
+ "nang-tani": {
+  "side": "floating just above the ground in strict side profile facing right inside a clump of wild banana trees, arms relaxed",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Bobs gently, the long hair, sash and banana leaves swaying",
+  "special": "Raises both arms gracefully in a Thai dance pose and the leaves rustle, then returns to the starting pose"
+ },
+ "nature-spirit": {
+  "side": "floating just above the ground in strict side profile facing right, rising from a spring",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Bobs gently, the leaf hair and flowers swaying and eyes glowing softly",
+  "special": "Rises higher from the spring with arms spread and flowers blooming brighter, then returns to the starting pose"
+ },
+ "ngozi": {
+  "side": "floating just above the ground in strict side profile facing right, long faded wrap, trail of mist",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Drifts gently, the cloth wrap swaying and the mist trailing",
+  "special": "Slowly spreads the arms as the mist swells around it, then returns to the starting pose"
+ },
+ "onry": {
+  "side": "floating just above the ground in strict side profile facing right, the white funeral kimono and long black hair hanging, the lower robe fading into mist",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Drifts gently, the long hair and robe swaying and the mist swirling",
+  "special": "Slowly lifts both arms as the hair and robe flow upward in a swirl of mist, then returns to the starting pose"
+ },
+ "penanggalan-krasue-ahp": {
+  "side": "a woman's floating head with long dark hair and a soft golden glow, trailing long glowing ribbons of light and fine mist beneath, floating in strict side profile facing right",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Bobs gently, the long hair swaying and the ribbons of light waving",
+  "special": "Rises with the ribbons of light fanning out wide, glowing brighter, then returns to the starting pose"
+ },
+ "phi-pob": {
+  "side": "floating just above the ground in strict side profile facing right, a faint hooded figure in ragged cloth beside a black dog with pale eyes standing on four legs",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Drifts gently, the ragged cloth swaying and the dog's tail swishing",
+  "special": "The dog raises its head and howls softly as the hooded figure glows brighter, then returns to the starting pose"
+ },
+ "poltergeist": {
+  "side": "floating just above the ground in strict side profile facing right, a little ghost with a round head and a trailing sheet-like body, big dark eyes and a wide grin",
+  "walk": "Zooms and bobs to the right in a playful loop, the sheet body trailing, the camera follows so it stays in the centre of the frame",
+  "idle": "Bobs gently, the sheet body wiggling and eyes darting",
+  "special": "Twirls around in a playful spin with a big giggle, pots and pans bouncing around, then returns to the starting pose"
+ },
+ "qareen": {
+  "side": "floating just above the ground in strict side profile facing right, a hooded smoke-like figure in a swirling dark blue robe, glowing eyes, beside a person",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Drifts gently, the smoke robe swirling and the eyes glowing",
+  "special": "Billows the smoke robe wide with the eyes glowing brighter, then returns to the starting pose"
+ },
+ "tupapa-u": {
+  "side": "floating just above the ground in strict side profile facing right, a glowing spirit with a human outline wrapped in a white tapa cloth",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Drifts gently, the tapa cloth swaying and the blue-green light pulsing",
+  "special": "Slowly lifts both arms as the glow brightens and the cloth lifts, then returns to the starting pose"
+ },
+ "umib-zu": {
+  "side": "a huge smooth black head and shoulders rising from the sea in strict side profile facing right, round blank face and calm glowing eyes",
+  "walk": "Glides to the right through the waves, rising and sinking gently with the water streaming, the camera follows so it stays in the centre of the frame",
+  "idle": "Bobs slowly in the waves, the eyes glowing and the water rippling",
+  "special": "Rises higher out of the sea with a swelling wave and the eyes glowing brighter, then returns to the starting pose"
+ },
+ "wisp": {
+  "side": "a small floating ball of soft blue-green light with a gentle flame-like tail and a faint halo, no body",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Bobs gently, the flame tail flickering and the halo pulsing",
+  "special": "Flares up bright, darting up and sparkling, then returns to the starting pose"
+ },
+ "y-rei": {
+  "side": "floating just above the ground in strict side profile facing right, a woman in a white burial kimono with long loose black hair, hands hanging forward, no feet, small blue-green flames floating beside her",
+  "walk": "Floats and bobs gently up and down, drifting slightly to the right, trailing parts swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Drifts gently, the hair and kimono swaying and the flames flickering",
+  "special": "Slowly lifts the hair and hands as the flames flare up around her, then returns to the starting pose"
+ },
+ "anansi-ananse": {
+  "side": "a big friendly spider standing on its long thin legs in strict side profile facing right, the clay pot beside him, the checkered cap on his head",
+  "walk": "Walks to the right on the long thin legs with a lively crawl, the legs swinging far forward and back, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the legs shifting and the body bobbing",
+  "special": "Rears up and waves the front legs while spinning a shiny web thread, then returns to the starting pose"
+ },
+ "bukavac": {
+  "side": "a six-legged horned beast standing on all six legs in strict side profile facing right, all six legs visible",
+  "walk": "Trots to the right on all six legs in a lively gait, legs swinging far forward and back, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the shaggy body rising and falling and the tail swaying",
+  "special": "Rears up on the hind legs and shakes the horned head with a comic bellow, then returns to the starting pose"
+ },
+ "hundun": {
+  "side": "a soft round shapeless being like a yellow sack glowing scarlet, standing on six small legs with four wings folded, no face",
+  "walk": "Waddles to the right on the six small legs, the legs swinging and the body bouncing, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the body swelling and the wings fluttering",
+  "special": "Flaps all four wings and glows brighter scarlet while bouncing, then returns to the starting pose"
+ },
+ "lamassu": {
+  "side": "a winged bull body with five legs standing in strict side profile facing right, the bearded man's head with a horned crown, feathered wings folded, five legs visible",
+  "walk": "Walks to the right with a stately gait, the five legs swinging, and the wings flapping lightly, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the tail and the beard swaying and the wings rustling",
+  "special": "Spreads the large feathered wings wide with a stately raise of the head, then returns to the starting pose"
+ },
+ "lusca": {
+  "side": "a giant octopus with long tentacles curled around it, floating in strict side view facing right, large calm eyes",
+  "walk": "Swims to the right by pulsing the body, the tentacles trailing and curling, the camera follows so it stays in the centre of the frame",
+  "idle": "Floats gently, the tentacles curling and swaying and the eyes blinking",
+  "special": "Unfurls all the tentacles wide in a grand sweep, then returns to the starting pose"
+ },
+ "sharabha": {
+  "side": "a lion-bodied being with eight legs, feathered wings folded, a bird's beak and strong tail standing in strict side profile facing right, eight legs visible",
+  "walk": "Trots to the right on all eight legs in a lively gait, legs swinging far forward and back, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the tail swaying and the wings ruffling",
+  "special": "Rears up and spreads the great feathered wings wide with a cry, then returns to the starting pose"
+ },
+ "sleipnir": {
+  "side": "a powerful grey horse with eight slender legs standing in strict side profile facing right, all eight legs visible",
+  "walk": "Gallops to the right in place on all eight slender legs, the mane and tail streaming, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the silver mane and tail swaying and the ears flicking",
+  "special": "Rears up and neighs with the mane flying, then returns to the starting pose"
+ },
+ "tarasque": {
+  "side": "a dragon-like beast with a lion's head, a big turtle-like spiked shell, and six scaly clawed legs standing in strict side profile facing right, all six legs visible",
+  "walk": "Stomps to the right on all six legs in a heavy gait, the long tail swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the mane and tail swaying and the head turning",
+  "special": "Rears up and roars with the head thrown back, the mane flying, then returns to the starting pose"
+ },
+ "tsuchigumo": {
+  "side": "a giant spider with a dark brown body and thin striped long legs standing in strict side profile facing right, web threads nearby",
+  "walk": "Walks to the right on the thin long legs with a lively crawl, the legs swinging far forward and back, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the body bobbing and the legs shifting",
+  "special": "Rears up the front legs high and spins a shimmering web thread, then returns to the starting pose"
+ },
+ "caleuche": {
+  "side": "a glowing phantom sailing ship with dark masts and billowing sails floating on a cloud of mist in strict side view, bow pointing right",
+  "walk": "Sails to the right in place, rocking on the mist, the sails billowing, the camera follows so it stays in the centre of the frame",
+  "idle": "Rocks gently on the mist, the sails and lanterns swaying",
+  "special": "The lanterns blaze brighter and the sails billow wide as the ship glows, then returns to the starting pose"
+ },
+ "fachan": {
+  "side": "a strange monster with one large eye, a single arm growing from the middle of its chest and a single thick leg, hopping in strict side profile facing right",
+  "walk": "Hops to the right on the single leg in a lively bouncing loop, the arm swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Balances gently on the single leg, the shaggy fur swaying and the eye blinking",
+  "special": "Rears up on the single leg and swings the single arm with a roar, then returns to the starting pose"
+ },
+ "fata-morgana": {
+  "side": "a shimmering mirage of a sparkling fairy-tale castle and towers floating above the sea, a graceful woman in a blue gown with a pearl crown in the shimmer",
+  "walk": "Hops and sways to the right in a lively simple loop, the camera follows so it stays in the centre of the frame",
+  "idle": "Shimmers gently, the castle and the woman rippling like a mirage",
+  "special": "The whole mirage shimmers brighter and the woman raises her arms as the towers sparkle, then returns to the starting pose"
+ },
+ "green-man": {
+  "side": "a weathered stone-carved face of a man made of oak leaves, in strict side view facing right, vines and leaves growing from the mouth and beard",
+  "walk": "Hops and sways to the right in a lively simple loop, the camera follows so it stays in the centre of the frame",
+  "idle": "The leaves and vines sway gently as the eyes blink slowly",
+  "special": "The vines grow and sway wider, leaves rustling, with a warm smile, then returns to the starting pose"
+ },
+ "jangseung": {
+  "side": "a pair of tall carved wooden guardian posts standing side by side in strict side view facing right, grinning faces, both posts visible",
+  "walk": "Hops and sways to the right in a lively simple loop, the camera follows so it stays in the centre of the frame",
+  "idle": "Sway gently, the faces grinning and the topknots swaying",
+  "special": "Both posts rock side to side with a loud grin and a stomp, then returns to the starting pose"
+ },
+ "karakasa-obake": {
+  "side": "a red-brown oiled-paper umbrella hopping on one leg with a single big round eye, a long pink tongue, a geta sandal on its foot and two little arms, in strict side profile facing right",
+  "walk": "Hops to the right on the single leg with big bounces, the tongue flapping and the arms swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Balances gently on the one leg, the tongue flicking and the eye blinking",
+  "special": "Does a big hop with a full spin and sticks the tongue out, then returns to the starting pose"
+ },
+ "kui": {
+  "side": "a one-legged hornless ox-like creature with a blue-grey body standing on a single thick leg in strict side profile facing right, eyes glowing",
+  "walk": "Hops to the right on the single thick leg in a lively loop, the tail swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Balances gently, the tail swaying and the eyes glowing",
+  "special": "Stomps the single leg and bellows as the glowing eyes brighten, then returns to the starting pose"
+ },
+ "mandrake": {
+  "side": "a small plant creature with a human-shaped brown root body, short arms and legs and a leafy rosette on its head with violet flowers, standing in strict side profile facing right",
+  "walk": "Scampers to the right with bouncy strides, the arms swinging and the leaves bouncing, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the leaves and flowers swaying",
+  "special": "Opens the mouth wide in a loud shriek, the leaves flaring, then returns to the starting pose"
+ },
+ "mimic": {
+  "side": "a wooden treasure chest with iron bands and open lid-mouth with wooden teeth and red tongue, two glowing eyes, short stubby legs, gold coins spilling out, in strict side profile facing right",
+  "walk": "Scuttles to the right on the short stubby legs with a bouncy gait, the lid chomping, the camera follows so it stays in the centre of the frame",
+  "idle": "The lid opens and closes gently, the tongue lolling and coins shifting",
+  "special": "The lid snaps open wide, the tongue flopping and the coins jingling, then returns to the starting pose"
+ },
+ "pazuzu": {
+  "side": "a winged demon statue with a snarling dog-like face, a human body, eagle feet, four wings folded and a curled scorpion tail, standing upright in strict side profile facing right",
+  "walk": "Walks to the right with big stone-like strides, the four wings flapping lightly and the tail swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the wings and the curled tail shifting",
+  "special": "Spreads all four wings wide and snarls with the head raised, then returns to the starting pose"
+ },
+ "scylla-and-charybdis": {
+  "side": "a cliff monster with a woman's upper body ringed by dog-like heads and six long necks with gentle dog-like heads, a whirlpool swirling in the waves beside her, in strict side view",
+  "walk": "Hops and sways to the right in a lively simple loop, the camera follows so it stays in the centre of the frame",
+  "idle": "The necks sway gently and the whirlpool swirls",
+  "special": "All the dog-like heads rise high on the long necks and the whirlpool swirls faster, then returns to the starting pose"
+ },
+ "sh-s": {
+  "side": "a pair of lion-dog statues in glazed red-orange clay standing on four legs side by side in strict side profile facing right, one with an open mouth and one with a closed mouth, both visible",
+  "walk": "Trot together to the right in a lively gait, legs swinging far forward and back, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathe gently, the curly manes and tails swaying",
+  "special": "Both rear up and grin widely with the mane shaking, then returns to the starting pose"
+ },
+ "taotie": {
+  "side": "a bronze-coloured mask-like monster with a broad mouth, round raised eyes and curling horns, no lower body, floating in strict side view facing right",
+  "walk": "Hops and sways to the right in a lively simple loop, the camera follows so it stays in the centre of the frame",
+  "idle": "Bobs gently, the horns and spiral patterns shimmering",
+  "special": "Opens the broad mouth wide and the eyes bulge, the horns curling, then returns to the starting pose"
+ },
+ "tsukumogami": {
+  "side": "a group of old household objects come alive, a paper umbrella, a paper lantern, a straw sandal and a teapot with small faces and tiny limbs, all standing in strict side profile facing right",
+  "walk": "Hop together to the right in a lively playful loop, the little limbs swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Bounce gently, the faces blinking and the limbs swaying",
+  "special": "All hop up and spin in a playful dance, the lantern glowing, then returns to the starting pose"
+ },
+ "tupilak": {
+  "side": "a small carved figure of mixed animal parts with tusks, flippers and a long tail, bone-white with dark patches, standing in strict side profile facing right",
+  "walk": "Waddles to the right with the flippers swinging and the tail swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the tail swaying and the head turning",
+  "special": "Rears up and waves the flippers while the tusks gleam, then returns to the starting pose"
+ },
+ "typhon-and-echidna": {
+  "side": "a storm giant with a hundred snake heads and glowing eyes, wings and a body of dark clouds, beside a woman with a snake body from the waist down and long dark hair, both in strict side profile facing right",
+  "walk": "Slither and sweep to the right, the snake heads weaving and the snake tail undulating, the camera follows so it stays in the centre of the frame",
+  "idle": "Sway gently, the snake heads weaving and the cloud body swirling",
+  "special": "The giant spreads the wings wide as the snake heads rise and the woman rears up, then returns to the starting pose"
+ },
+ "wany-d": {
+  "side": "a large burning ox-cart wheel in dark wood, wrapped in orange flames, with the calm face of a bald man in the hub, in strict side view facing right",
+  "walk": "Rolls to the right in place, the wheel turning and the flames streaming, the camera follows so it stays in the centre of the frame",
+  "idle": "The flames flicker and the wheel rocks slightly with the face blinking",
+  "special": "Spins fast and the flames blaze up high, then returns to the starting pose"
+ },
+ "yali-vyala": {
+  "side": "a carved stone guardian with a lion's body, an elephant's head with tusks and trunk and a coiled tail, rearing on a pillar base, in strict side profile facing right",
+  "walk": "Strides to the right with big stone strides, the trunk swinging and the tail coiling, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the trunk swaying and the tail shifting",
+  "special": "Rears up higher and trumpets with the trunk raised, then returns to the starting pose"
+ },
+ "adlet": {
+  "side": "half-dog half-human beings with a human upper body and thick fur-covered dog-like legs standing on four legs side by side in strict side profile facing right, all of them visible",
+  "walk": "Trot together to the right in a lively gait, legs swinging far forward and back, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathe gently, the fur and jackets swaying and the heads turning",
+  "special": "All throw their heads back and howl together, then returns to the starting pose"
+ },
+ "afanc": {
+  "side": "a beaver- and crocodile-like lake monster standing on four webbed legs in strict side profile facing right, broad flat tail behind, all four legs visible",
+  "walk": "Waddles to the right in a lively gait, legs swinging and the flat tail swaying, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes gently, the tail swaying and the head turning",
+  "special": "Slaps the flat tail down hard and opens the mouth in a big grin, then returns to the starting pose"
+ },
+ "amarok": {
+  "side": "a giant grey wolf standing on four legs in strict side profile facing right, all four legs visible",
+  "walk": "Trots to the right in a lively gait, legs swinging far forward and back, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the thick fur and tail swaying",
+  "special": "Throws the head back and howls, then returns to the starting pose"
+ },
+ "ammit": {
+  "side": "a composite beast with a crocodile head, a lion front body and mane, and a hippopotamus hind body standing on four legs in strict side profile facing right, all four legs visible",
+  "walk": "Trots to the right in a lively gait, legs swinging far forward and back, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the tail swaying and the mane shifting",
+  "special": "Rears up and snaps the crocodile jaws wide with a roar, then returns to the starting pose"
+ },
+ "bai-ze": {
+  "side": "a lion-like beast with a gentle bearded face, a dragon horn and red mane, extra eyes along its flanks, standing on four legs in strict side profile facing right, all four legs visible",
+  "walk": "Trots to the right in a lively gait, legs swinging far forward and back, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the mane and tail swaying and the flank eyes blinking",
+  "special": "Rears up and spreads its mane as the flank eyes glow, then returns to the starting pose"
+ },
+ "baku": {
+  "side": "a gentle chimera with an elephant's trunk and small tusks, a bear's rounded body, an ox's tail and tiger-striped paws, standing on four legs in strict side profile facing right, all four legs visible",
+  "walk": "Trots to the right in a lively gait, legs swinging far forward and back, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the trunk and tail swaying and the ears flapping",
+  "special": "Raises the trunk high and trumpets, then returns to the starting pose"
+ },
+ "balaur": {
+  "side": "a large dragon with three heads on long necks, small wings folded and a spiked tail, standing on four legs in strict side profile facing right, all four legs visible",
+  "walk": "Stomps to the right on all four legs in a lively gait, the three necks bobbing and the tail swinging, the camera follows so it stays in the centre of the frame",
+  "idle": "Breathes slowly, the three necks swaying and the tail shifting",
+  "special": "Rears up as all three heads rise and roar together, then returns to the starting pose"
+ }
+}

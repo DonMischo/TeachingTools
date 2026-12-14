@@ -1,4 +1,9 @@
+import threading
+import time
+from collections import defaultdict, deque
+
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models import Teacher, Student
@@ -18,6 +23,71 @@ from .teachers import _teacher_out
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 _COOKIE_NAME = "hp_session"
+
+# ---------------------------------------------------------------------------
+# Drossel gegen Passwort-Raten
+# ---------------------------------------------------------------------------
+# Klassenkonten heissen vorhersagbar (»5b« + zwei Buchstaben) und ihre
+# Passwoerter sind kindgerecht kurz (Farbe + Tier + Zahl, ~900 000 Moeglich-
+# keiten). Ohne Grenze liesse sich ein Konto per Skript in Stunden erraten.
+# Deshalb: hoechstens LOGIN_MAX_FEHLER falsche Versuche je Benutzername in
+# LOGIN_FENSTER Sekunden, danach 429 bis das Fenster abgelaufen ist.
+#
+# Bewusst *nicht* je IP: eine ganze Schule sitzt hinter einer Adresse, und
+# hinter dem Next-Proxy sieht die API ohnehin nur dessen Adresse — eine
+# IP-Sperre wuerde alle Kinder auf einmal aussperren. Im Speicher des Prozesses
+# reicht: die API laeuft als ein uvicorn-Prozess, ein Neustart leert nur die Zaehler.
+LOGIN_FENSTER = 600
+LOGIN_MAX_FEHLER = 10
+_fehlversuche: dict[str, deque] = defaultdict(deque)
+_fehlversuche_lock = threading.Lock()
+
+
+def _drossel_schluessel(username: str) -> str:
+    return username.strip().lower()
+
+
+def _frische_fehler(schluessel: str, jetzt: float) -> deque:
+    liste = _fehlversuche[schluessel]
+    while liste and jetzt - liste[0] > LOGIN_FENSTER:
+        liste.popleft()
+    return liste
+
+
+def _pruefe_drossel(username: str) -> None:
+    schluessel = _drossel_schluessel(username)
+    with _fehlversuche_lock:
+        if schluessel not in _fehlversuche:
+            return
+        liste = _frische_fehler(schluessel, time.monotonic())
+        if len(liste) >= LOGIN_MAX_FEHLER:
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail="Zu viele falsche Versuche. Bitte in ein paar Minuten noch einmal.",
+            )
+
+
+def _merke_fehler(username: str) -> None:
+    schluessel = _drossel_schluessel(username)
+    with _fehlversuche_lock:
+        jetzt = time.monotonic()
+        _frische_fehler(schluessel, jetzt).append(jetzt)
+        # Geratene Fantasienamen sollen den Speicher nicht fuellen: abgelaufene Eintraege raeumen.
+        if len(_fehlversuche) > 5000:
+            for k in [k for k in _fehlversuche if not _frische_fehler(k, jetzt)]:
+                del _fehlversuche[k]
+
+
+def _vergiss_fehler(username: str) -> None:
+    with _fehlversuche_lock:
+        _fehlversuche.pop(_drossel_schluessel(username), None)
+
+
+def reset_login_drossel() -> None:
+    """Fuer Tests: alle Zaehler leeren."""
+    with _fehlversuche_lock:
+        _fehlversuche.clear()
+
 _COOKIE_MAX_AGE = settings.access_token_expire_minutes * 60
 
 
@@ -34,20 +104,35 @@ def _set_auth_cookie(response: Response, token: str) -> None:
 
 @router.post("/login", response_model=TokenOut)
 def login(body: LoginRequest, response: Response, db: Session = Depends(get_db)):
+    _pruefe_drossel(body.username)
     teacher = _find_teacher(body.username, db)
     if teacher:
         if not teacher.password_hash or not verify_password(body.password, teacher.password_hash):
+            _merke_fehler(body.username)
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
+        _vergiss_fehler(body.username)
         token = create_access_token({"sub": str(teacher.id), "type": "teacher"})
         _set_auth_cookie(response, token)
         return TokenOut(access_token=token, teacher=_teacher_out(teacher))
 
     # Try student login
+    ident = body.username.strip()
     student = db.query(Student).filter(
-        Student.username == body.username.strip(),
+        Student.username == ident,
         Student.active == True,
     ).first()
+    if student is None and ident:
+        # Kinder tippen »5Bgt« (Tablet-Großschreibung) oder lesen den Namen vom
+        # Kärtchen ab: ohne genauen Treffer gilt Groß-/Kleinschreibung nicht —
+        # aber nur, wenn das eindeutig genau ein Konto trifft.
+        treffer = db.query(Student).filter(
+            func.lower(Student.username) == ident.lower(),
+            Student.active == True,
+        ).limit(2).all()
+        if len(treffer) == 1:
+            student = treffer[0]
     if student and student.password_hash and verify_password(body.password, student.password_hash):
+        _vergiss_fehler(body.username)
         token = create_access_token({"sub": str(student.id), "type": "student"})
         _set_auth_cookie(response, token)
         # Return a TokenOut with a synthetic TeacherOut so legacy clients keep working
@@ -60,6 +145,7 @@ def login(body: LoginRequest, response: Response, db: Session = Depends(get_db))
         )
         return TokenOut(access_token=token, teacher=fake_teacher)
 
+    _merke_fehler(body.username)
     raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
 
 

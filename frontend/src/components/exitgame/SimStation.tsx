@@ -10,7 +10,7 @@
  * (z. B. genau eine Gleichung, nur ein Reiter), entscheidet sie selbst; wer
  * `vorgabe` noch nicht kennt, öffnet sich frei.
  */
-import { Suspense, createContext, lazy, useContext, useEffect, useState, type ComponentType, type LazyExoticComponent } from "react";
+import { Suspense, createContext, lazy, useCallback, useContext, useEffect, useState, type ComponentType, type LazyExoticComponent } from "react";
 import { createPortal } from "react-dom";
 import type { ExitGameSim } from "@/lib/api";
 import { MathText } from "@/components/MathText";
@@ -86,45 +86,57 @@ export const SIM_STATIONEN: Record<string, { name: string; icon: string; Kompone
   kikompass: { name: "KI-Kompass", icon: "🧭", Komponente: laden(() => import("@/components/kikompass/KiKompass").then(m => ({ default: (p: { vorgabe?: Vorgabe }) => <m.default konto={false} speicherSchluessel="taskcrawler" {...p} /> }))) },
 };
 
-/** `zurueck`: Beschriftung des Schließen-Knopfs (an Erklärungen gibt es keine Antwort). */
-export function SimKnopf({ sim, frage, zurueck = "✓ Zur Antwort" }: { sim: ExitGameSim; frage?: string; zurueck?: string }) {
-  const [offen, setOffen] = useState(false);
+/**
+ * Die Simulation im Vollbild über allem, mit einer Kopfzeile: Frage (oder Name)
+ * und ein Knopf zurück. Escape schließt ebenfalls. Wer einen eigenen Auslöser
+ * braucht (Lückentext: Symbol an der Lücke), nimmt das hier statt `SimKnopf`.
+ */
+export function SimVollbild({ sim, frage, zurueck = "✓ Zur Antwort", onClose }: { sim: ExitGameSim; frage?: string; zurueck?: string; onClose: () => void }) {
   const eintrag = SIM_STATIONEN[sim.tool];
 
   useEffect(() => {
-    if (!offen) return;
-    const zu = (e: KeyboardEvent) => { if (e.key === "Escape") setOffen(false); };
+    const zu = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", zu);
     return () => window.removeEventListener("keydown", zu);
-  }, [offen]);
+  }, [onClose]);
+
+  if (!eintrag) return null;
+  const { Komponente } = eintrag;
+  return createPortal(
+    <div className="fixed inset-0 z-100 bg-page flex flex-col" role="dialog" aria-label={eintrag.name} data-sim-station={sim.tool}>
+      <div className="flex items-center gap-3 border-b border-line bg-surface px-4 py-2">
+        <span className="text-xl">{eintrag.icon}</span>
+        <div className="flex-1 min-w-0 text-sm">
+          {frage ? <MathText text={frage} className="font-medium" /> : <b>{eintrag.name}</b>}
+        </div>
+        <button onClick={onClose} className="btn-primary text-sm py-1.5 px-4 shrink-0 whitespace-nowrap">{zurueck}</button>
+      </div>
+      <div className="flex-1 overflow-y-auto app-scroll">
+        <Suspense fallback={<p className="p-6 text-sm text-muted">Lade {eintrag.name} …</p>}>
+          <Komponente vorgabe={sim.config} />
+        </Suspense>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+/** `zurueck`: Beschriftung des Schließen-Knopfs (an Erklärungen gibt es keine Antwort). */
+export function SimKnopf({ sim, frage, zurueck = "✓ Zur Antwort" }: { sim: ExitGameSim; frage?: string; zurueck?: string }) {
+  const [offen, setOffen] = useState(false);
+  const schliessen = useCallback(() => setOffen(false), []);
+  const eintrag = SIM_STATIONEN[sim.tool];
 
   if (!eintrag) {
     return <p className="text-xs text-red-400">Das Werkzeug »{sim.tool}« gibt es nicht.</p>;
   }
-  const { Komponente } = eintrag;
   return (
     <>
       <button onClick={() => setOffen(true)}
         className="self-start text-sm px-3 py-1.5 rounded-lg border-2 border-accent font-bold hover:bg-surface-hover">
         {eintrag.icon} {eintrag.name} öffnen
       </button>
-      {offen && createPortal(
-        <div className="fixed inset-0 z-100 bg-page flex flex-col" role="dialog" aria-label={eintrag.name} data-sim-station={sim.tool}>
-          <div className="flex items-center gap-3 border-b border-line bg-surface px-4 py-2">
-            <span className="text-xl">{eintrag.icon}</span>
-            <div className="flex-1 min-w-0 text-sm">
-              {frage ? <MathText text={frage} className="font-medium" /> : <b>{eintrag.name}</b>}
-            </div>
-            <button onClick={() => setOffen(false)} className="btn-primary text-sm py-1.5 px-4 shrink-0 whitespace-nowrap">{zurueck}</button>
-          </div>
-          <div className="flex-1 overflow-y-auto app-scroll">
-            <Suspense fallback={<p className="p-6 text-sm text-muted">Lade {eintrag.name} …</p>}>
-              <Komponente vorgabe={sim.config} />
-            </Suspense>
-          </div>
-        </div>,
-        document.body,
-      )}
+      {offen && <SimVollbild sim={sim} frage={frage} zurueck={zurueck} onClose={schliessen} />}
     </>
   );
 }

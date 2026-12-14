@@ -217,7 +217,7 @@ export default function AdminPage() {
           <Link href="/admin/users" className={CARD}>
             <div className="text-2xl mb-2">👤</div>
             <div className="font-semibold">Benutzerverwaltung</div>
-            <div className="text-xs text-muted mt-1">Konten anlegen · Zugänge generieren · CSV-Import · Passwort-Reset · Löschen</div>
+            <div className="text-xs text-muted mt-1">Klassen mit Zugängen anlegen · Konten suchen und verwalten · CSV-Import · Passwörter</div>
           </Link>
         )}
         {show("students") && (

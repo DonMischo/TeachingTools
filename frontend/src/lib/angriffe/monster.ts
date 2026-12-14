@@ -1,7 +1,7 @@
 /**
  * Gegner-Monster aus Quaternius „Ultimate Monsters" (CC0, public/modelle/monster), dazu eigene Roboter
  * aus der Weltenwerkstatt (TT-Weltenwerkstatt/blender/roboter.py, gleicher Aufbau: Skelett, Clips Idle/Weapon/HitReact/Death).
- * Jedes Monster greift mit einem Element an (Heilung: heilt sich selbst); für jedes der 18 Elemente gibt es mindestens eins.
+ * Jedes Monster greift mit einem Element an (Heilung: heilt sich selbst); für jedes der 20 Elemente gibt es mindestens eins.
  */
 import type { ElementId } from "./effekte";
 
@@ -52,7 +52,7 @@ export const MONSTER: Record<MonsterId, Monster> = {
 export const ELEMENT_MONSTER: Record<ElementId, MonsterId> = {
   eis: "yeti", feuer: "dragon_evolved", erde: "dino", blitz: "armabee_evolved", pflanzen: "cactoro", dunkel: "ghost_skull",
   gift: "greenspikyblob", blut: "demon", schatten: "ninja", fee: "hywirl", wind: "birb", schall: "orc",
-  licht: "alpaking_evolved", klingen: "orc_skull", arkan: "wizard_blob", wasser: "glub", sterne: "alien_blob", heilung: "mushnub",
+  licht: "alpaking_evolved", klingen: "orc_skull", arkan: "wizard_blob", wasser: "glub", sterne: "alien_blob", heilung: "mushnub", riss: "alien_blob", glanz: "pinkblob",
 };
 
 /** Boss der Bosskampf-Skins */

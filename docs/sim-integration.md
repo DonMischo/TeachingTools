@@ -104,6 +104,13 @@ Die Sim entscheidet selbst, was sie mit `vorgabe` macht (fester Reiter,
 feste Aufgabe, schreibgeschützte Felder). Wer `vorgabe` nicht kennt, öffnet frei.
 Wächter: `frontend/src/tests/SimVorgaben.test.tsx`, `vorlageDialog.test.tsx`.
 
+Dieselbe Liste nutzen auch Caputh-Fragen (`q.sim`), Fragmente-Clippings und
+Lückentext-Lücken (`gap.sim`, Symbol neben der Lücke). Eine Sim in
+`SIM_STATIONEN` + `WERKZEUGE` steht damit überall zur Wahl, ohne weiteren
+Eintrag. Editor: `components/vorlagen/SimFelder.tsx`; Vollbild:
+`SimKnopf` (mit eigenem Knopf) oder `SimVollbild` (eigener Auslöser);
+Prüfung: `exitgame_katalog.sim_fehler`.
+
 ## 5. Wiki
 
 - Das ☰-Menü (»📖 Wiki«) und Lexi öffnen `GET /api/wiki/feature/<id>` — die
@@ -118,6 +125,8 @@ Wächter: `frontend/src/tests/SimVorgaben.test.tsx`, `vorlageDialog.test.tsx`.
 
 Lexi steht automatisch in jedem Werkzeug (aus der `AppShell`), kein Werkzeug
 baut sie ein. Im Code heißt sie `begleiterin`. Details: `docs/styleguide.md` §10.
+Soll ein Werkzeug ganz ohne Lexi laufen (wie die Umfrage `barometer`), kommt
+seine Feature-ID in `OHNE_BEGLEITERIN` (`lib/begleiterin.ts`).
 
 - Sie findet das Werkzeug über den Pfad `/<bereich>/<slug>`
   (`featureAusPfad` in `lib/begleiterin.ts`) und zeigt `featureHelp[<slug>]`
@@ -129,6 +138,8 @@ baut sie ein. Im Code heißt sie `begleiterin`. Details: `docs/styleguide.md` §
   `children` an Ort und Stelle.
 - Festhängen: `useHilfeAngebot({ wann, schluessel, text, ja, onJa })` — Lexi
   fragt mit Ja/Nein, je Schlüssel einmal. Im Prüfungsmodus `wann` falsch lassen.
+- Optional: `zeige("freuen")` (aus `useBegleiterin()`), wenn eine Aufgabe gelöst
+  ist; weitere Aktionen in `AKTIONEN` (`lib/begleiterin.ts`).
 
 ## 7. Optionale Stellen
 

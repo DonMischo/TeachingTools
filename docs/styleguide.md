@@ -178,7 +178,7 @@ Auswertung jederzeit: Auf Host-Seiten öffnet sie `AuswertungKnopf`, in Sims das
 
 `components/begleiterin/Tipp.tsx`, `components/begleiterin/Begleiterin.tsx`
 
-Die Begleiterin (Pixelfigur unten rechts) steht in jedem Werkzeug und unter `/play`. Sie kommt aus der `AppShell`, kein Werkzeug baut sie selbst ein. Ein Klick auf sie zeigt die Kurzhilfe (`lib/featureHelp.ts`) und den Wiki-Eintrag zum Feature. In der Seitenleiste schaltet ihr Gesicht sie an (farbig) und aus (grau).
+Die Begleiterin (Pixelfigur unten rechts) steht in jedem Werkzeug und unter `/play`. Ausnahmen: Host-/Beamer-Seiten und die Werkzeuge in `OHNE_BEGLEITERIN` (`lib/begleiterin.ts`, derzeit die Umfrage `barometer`). Sie kommt aus der `AppShell`, kein Werkzeug baut sie selbst ein. Ein Klick auf sie zeigt die Kurzhilfe (`lib/featureHelp.ts`) und den Wiki-Eintrag zum Feature. In der Seitenleiste schaltet ihr Gesicht sie an (farbig) und aus (grau). Unten in ihrem Menü wählt man ihr Aussehen: »Pixel« oder »Gezeichnet« (`aussehen` im Kontext, `components/begleiterin/LexiFigur.tsx`). Die Begleiterin und die (?)-Hilfe zeigen sie über `LexiFigur`, damit sie zur Wahl passt; Pixel-Welten (Bestiarium, Play-Along-Tanz) behalten die Pixelfigur.
 
 **Tipps einer Sim** laufen über `<Tipp>`, nicht über eine eigene Zeile:
 
@@ -207,4 +207,13 @@ useHilfeAngebot({
 ```
 
 Die Knöpfe der Sim (»Vorführen«, »Hinweis anzeigen«) bleiben stehen; ist die Begleiterin aus, fragt niemand. Im Prüfungsmodus `wann` falsch lassen.
+
+**Was sie spielt** regelt die Begleiterin selbst: Tipps und Fragen kündigt sie mit »Hi! Listen!« an, nimmt die Sim einen Tipp zurück, freut sie sich, bei »Ja« nickt sie, bei »Nein« freut sie sich mit. Eine Sim baut dafür nichts. Für einen eigenen Moment (Aufgabe gelöst, Überraschung) ruft sie `zeige(aktion)` aus `useBegleiterin()`:
+
+```tsx
+const { zeige } = useBegleiterin();
+useEffect(() => { if (geschafft) zeige("freuen"); }, [geschafft, zeige]);
+```
+
+Aktionen: `AKTIONEN` in `lib/begleiterin.ts` (hallo, hiListen, blaettern, freuen, staunen, nicken, erklaeren, nachdenken, schwindelig, aufwachen, umschauen). Neue Bilder und Animationen entstehen in `scripts/begleiterin/zeichne.py`, nicht von Hand im Sheet.
 

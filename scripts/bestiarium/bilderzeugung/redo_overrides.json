@@ -1,0 +1,375 @@
+{
+ "nue": {
+  "visual": "A Japanese nue: a monkey-like grey face, a tan raccoon-dog body, four tiger-striped legs, and a tail that ends in a snake's head. Pony-sized, standing on a castle roof ridge, side view, whole body visible.",
+  "extra": "The face is a grey monkey face, not a raccoon; the tail clearly ends in a snake head.",
+  "negative": "raccoon face, plain raccoon, cat, dog, human-sized, tail without snake head",
+  "group": false,
+  "scale": "large",
+  "scale_cue": "Pony-sized, about as long as a pony, standing on the tiled ridge of a castle roof, seen from a low side view."
+ },
+ "lamassu": {
+  "visual": "An Assyrian lamassu: the head of a bearded man with curled hair and a tall horned crown, the body of a winged bull, with five legs (four seen from the side plus one extra front leg seen from the front), carved in stone relief style at a palace gate.",
+  "extra": "The face is a calm human male face with a long curled beard, not a bull head; the bull has big feathered wings.",
+  "negative": "bull head, cow face, snout, muzzle, horns growing from a bull skull",
+  "group": false
+ },
+ "min-min-light": {
+  "visual": "A single soft round glowing ball of pale white-yellow light with a gentle halo, floating low over a dark outback plain beside a fence line, smooth with no texture and no seams.",
+  "extra": "Only one plain smooth glowing sphere; no people anywhere in the picture.",
+  "negative": "rugby ball, football, laces, stitches, person, stockman, man, animal, car headlights",
+  "group": false
+ },
+ "nasnas": {
+  "visual": "A nasnas: exactly half of a person, only the left half of a man, with one eye, one arm and one leg, hopping on its single leg, wearing half a simple robe. Side view, whole body visible, the body is cleanly cut in half lengthwise.",
+  "extra": "Show exactly one eye, one arm and one leg; the figure balances on its single leg in mid-hop.",
+  "negative": "two legs, two arms, two eyes, whole man, full body person, camel rider",
+  "group": false
+ },
+ "pazuzu": {
+  "visual": "A Mesopotamian Pazuzu: a stern carved-stone demon with a dog-like lion face, four wings (two large upper and two smaller lower, four in total), eagle talons and a scorpion tail, wearing a long robe or kilt that covers the chest. A stepped mud-brick ziggurat stands behind.",
+  "extra": "Count four wings, two on each side; the chest is covered by a robe.",
+  "negative": "Egyptian pyramid, bare chest, bare skin, nudity, two wings only, sphinx",
+  "group": false,
+  "habitat": "dry plain in front of a stepped mud-brick Babylonian ziggurat"
+ },
+ "quinkan": {
+  "visual": "Flat Aboriginal rock-art painting of several Quinkan spirits: very thin stick-like figures with extremely long limbs, painted in red and white ochre on a sandstone cave wall at Cape York. They are paintings on rock, not living bodies.",
+  "extra": "Show exactly three flat painted stick figures on the stone wall, clearly pigment on rock with no anatomy.",
+  "negative": "nude body, breasts, realistic human, body paint on a person, woman, muscular body, single figure",
+  "group": true
+ },
+ "sirin": {
+  "visual": "A Russian Sirin: the head and chest of a beautiful woman with long dark hair, a golden crown and a halo, joined to the body, wings and long blue-gold tail of a large colourful bird, perched on a blossoming branch at dawn.",
+  "extra": "The face and chest are a woman's, wearing a feathered bodice; below the waist it is a bird. Not a bird head.",
+  "negative": "bird head, beak, plain bird, parrot, bare chest, nudity",
+  "group": false
+ },
+ "mula-sem-cabe-a": {
+  "visual": "A headless mule: a mule's body with a neck that ends in no head, and a blazing ball of orange fire burning where the head should be. Side view, galloping on a graveyard path at night, whole body visible.",
+  "extra": "The neck has no head, no ears, no bridle; only a roaring ball of fire sits on the neck stump.",
+  "negative": "mule head, donkey head, ears, face, eyes, bridle, skull, gore, blood",
+  "group": false
+ },
+ "noppera-b": {
+  "visual": "A noppera-bo: a man in a plain kimono with a perfectly smooth blank egg-like face, with no eyes, no brows, no nose and no mouth. He stands at a noodle stall with his back half turned, face toward the viewer being blank, at night.",
+  "extra": "The face is one smooth blank surface like an egg; he stands right beside the noodle stall.",
+  "negative": "eyes, eyebrows, nose, mouth, frown, facial features, mask drawn with features, standing far from the stall",
+  "group": false
+ },
+ "fachan": {
+  "visual": "A Highland fachan: a shaggy dark monster with exactly one large round eye in the middle of its face, one single arm growing from the middle of its chest, one thick leg, and one tuft of hair on the top of its head, hopping on the leg. Whole body visible in scree.",
+  "extra": "Count exactly one eye, one arm from the chest centre, one leg and one head tuft.",
+  "negative": "two eyes, two arms, two legs, ape, gorilla, bigfoot",
+  "group": false
+ },
+ "harpy": {
+  "visual": "Harpies: creatures with the head and upper body of a woman with wild light hair and a covered chest, and the body, wings and talons of a great brown-gold bird of prey. Perched on a Greek cliff, side view.",
+  "extra": "Show exactly two harpies, side by side, each with a woman's face.",
+  "negative": "plain eagle, bird head, beak, single bird, bare chest, nudity",
+  "group": true
+ },
+ "satyr": {
+  "visual": "Satyrs: men with a human face, curly brown hair, a beard and small curved horns on the forehead, human arms, a grape-leaf loincloth, and goat legs with hooves and a tail. One plays panpipes, in a vineyard.",
+  "extra": "Show exactly two satyrs, one playing panpipes and one dancing, both with human faces.",
+  "negative": "goat head, goat face, snout, muzzle, single satyr, bare chest only",
+  "group": true
+ },
+ "sharabha": {
+  "visual": "A Sharabha: a lion body with eight legs in total, four pairs in a row, a hooked bird beak and an eagle's head instead of a lion muzzle, and large feathered wings. Side view, all eight legs visible.",
+  "extra": "Count eight legs, four pairs, and a hooked beak.",
+  "negative": "lion head, lion muzzle, four legs, six legs, mane around a lion face",
+  "group": false
+ },
+ "wyvern": {
+  "visual": "A heraldic wyvern with exactly two hind legs and two bat wings that are its front limbs, no front legs, a long barbed tail, perched on a rock among purple heather. Side view, whole body visible.",
+  "extra": "Only two legs; the wings take the place of front legs.",
+  "negative": "four legs, front claws, front legs, quadruped dragon",
+  "group": false,
+  "habitat": "a grey rock in a Highland moor covered with purple heather"
+ },
+ "masalai": {
+  "visual": "A masalai: a half-snake, half-human spirit with a mossy human torso, face and two arms rising from the thick coils of a green snake body, with glowing eyes, beside a jungle pool. Upper half human, lower half snake.",
+  "extra": "Show a human face, torso and arms above the snake coils; not a plain snake.",
+  "negative": "plain snake, only a snake, no human half, nude chest, bare skin",
+  "group": false
+ },
+ "tikbalang": {
+  "visual": "A tikbalang: a very tall thin humanoid standing upright on two long thin legs, with a horse's head and long mane, long thin fingers, wearing ragged trousers and a shirt. Its head reaches the palm fronds, about twice a person's height.",
+  "extra": "Exactly two legs and two arms, standing upright like a man; towering over a small bystander.",
+  "negative": "four-legged horse, centaur, quadruped, horse body, short figure",
+  "group": false,
+  "scale": "large",
+  "scale_cue": "Twice the height of a person, its head level with the palm fronds, seen from a low viewpoint."
+ },
+ "adaro": {
+  "visual": "An adaro: a merman with a human face and a long swordfish-like spike on his forehead, wearing a shirt of blue-silver fish scales that covers the chest and shoulders, with a fish tail instead of legs. Seen in the sea.",
+  "extra": "The face is human with a spike on the forehead; the scaled shirt covers the whole chest.",
+  "negative": "marlin head, swordfish head, fish head, bare chest, bare skin, nudity",
+  "group": false
+ },
+ "kui": {
+  "visual": "A Chinese kui: an ox-like creature with no horns, a round head and softly glowing eyes, standing on exactly one thick leg, balanced upright. Blue-grey body, side view, whole body visible among waves.",
+  "extra": "Count exactly one leg, and the head is hornless.",
+  "negative": "horns, antlers, four legs, two legs, bull, buffalo",
+  "group": false
+ },
+ "nuckelavee": {
+  "visual": "A nuckelavee: a dark horse with a man-like torso rising from the horse's back where the neck should join, with long arms and a big calm face, in dark red and black lacquer pattern. Centaur-like, side view, whole body visible.",
+  "extra": "A separate man-like upper body with a head and two long arms grows from the horse's back.",
+  "negative": "plain horse, only a horse, rider, saddle, gore, exposed muscle, flayed skin",
+  "group": false
+ },
+ "siren": {
+  "visual": "Sirens: creatures with a woman's head with long hair and a feather-covered chest, and the body, wings and feet of a blue-green seabird. They sing together on a rock by the sea.",
+  "extra": "Show exactly two sirens singing together, both with a woman's face.",
+  "negative": "bird head, beak, plain seabird, single bird, bare chest, nudity",
+  "group": true
+ },
+ "alkonost": {
+  "visual": "An Alkonost: a gentle crowned woman's head, human chest and two arms, with the wings, tail and claws of a rainbow-coloured bird below the waist. The chest is covered by feathers.",
+  "extra": "The head is a woman's with a crown, not a bird head; visible human arms.",
+  "negative": "bird head, beak, plain bird, bare chest, nudity",
+  "group": false
+ },
+ "hundun": {
+  "visual": "A Chinese hundun: a smooth round faceless sack-like body in yellow-red with no ears, no mouth, no nose and no eyes, six small legs and four wings, floating in mist. Whole body visible.",
+  "extra": "Count six small legs and four wings; the body surface is completely smooth and blank.",
+  "negative": "cat face, ears, eyes, mouth, nose, face, two legs, four legs",
+  "group": false
+ },
+ "sleipnir": {
+  "visual": "A grey horse with exactly eight slender legs, four pairs, all eight legs in motion, side view, galloping with a silver mane through a frosty meadow at dawn.",
+  "extra": "Count eight legs, four visible pairs, front and back.",
+  "negative": "four legs, six legs, ordinary horse, front view",
+  "group": false
+ },
+ "hitotsume-koz": {
+  "visual": "A hitotsume-kozo: a bald boy monk with exactly one single large round eye in the middle of his forehead and no other eyes, peeking from behind a stone lantern. Smooth skin where the other eyes would be.",
+  "extra": "Count exactly one eye, in the centre of the forehead.",
+  "negative": "two eyes, three eyes, normal eyes, eyes beside the nose",
+  "group": false
+ },
+ "roggenmuhme-kornmutter": {
+  "visual": "A towering thin woman in a long black dress with very long arms and long dark nails, her head far above the ripe rye, in a golden rye field. Seen from ground level among the stalks, looking up.",
+  "extra": "The figure towers far above the tallest stalks, its head higher than the ripe rye.",
+  "negative": "normal-sized woman, wheat, short figure, claws like an animal",
+  "group": false,
+  "scale": "huge",
+  "scale_cue": "Many times taller than the rye stalks, seen from a low viewpoint among the stalks looking up."
+ },
+ "bukavac": {
+  "visual": "A bukavac: a horned shaggy beast with six legs, three pairs, each with a webbed foot, a comic look, standing at the shore of a dark glassy lake. Side view, all six legs visible.",
+  "extra": "Count six legs, three pairs, with webbed feet; a cold full moon shines in the night sky.",
+  "negative": "four legs, bison, bull, blue sky, dusk",
+  "group": false,
+  "time": "night"
+ },
+ "quinametzin": {
+  "visual": "Two Nahua giants wearing a feathered headband and a cotton cape that covers the chest and shoulders, carrying huge stone blocks past thatched huts. Whole bodies visible.",
+  "extra": "Show exactly two giants carrying stone blocks.",
+  "negative": "feather war bonnet, Plains Indian headdress, Spanish tiled roofs, bare chest, bare skin, nudity",
+  "group": true
+ },
+ "dvergar": {
+  "visual": "Two Norse dwarf smiths, both with human-like bearded faces, sooty cheeks, braided beards and iron caps, working at an anvil with hammers in a forge lit by fire, with gold nearby.",
+  "extra": "Show exactly two dwarves, both with human faces and beards.",
+  "negative": "cat face, whiskers, fur, animal face, single dwarf",
+  "group": true
+ },
+ "laum": {
+  "visual": "Laume fairy sisters in embroidered white dresses, one spinning at a wheel and others holding spindles and thread at a lakeshore with a rainbow, birches and a sauna hut. Separate individuals.",
+  "extra": "Show exactly three sisters at the lakeshore.",
+  "negative": "single woman, one figure",
+  "group": true
+ },
+ "samodiva": {
+  "visual": "Samodivi: winged fairies in white and green dresses, dancing in a circle on a moonlit meadow, one of them playing a flute. Separate individuals with joined hands.",
+  "extra": "Show exactly four samodivi dancing in a circle.",
+  "negative": "single fairy, one figure",
+  "group": true
+ },
+ "witte-wieven": {
+  "visual": "White ladies: white-veiled women in long pale gowns standing close together on a misty burial mound with heather, partly merging with the mist.",
+  "extra": "Show exactly three white-veiled women standing together side by side.",
+  "negative": "single woman, one figure, gore, skull faces",
+  "group": true
+ },
+ "korrigan": {
+  "visual": "Korrigans: small fairy figures with golden hair, dancing in a circle with hands joined around a woodland spring.",
+  "extra": "Show exactly five small korrigans dancing in a circle around the spring, hands joined.",
+  "negative": "single girl, one figure",
+  "group": true
+ },
+ "bloody-mary": {
+  "visual": "An empty old bathroom with nobody standing in front of the oval mirror; only a misty reflection of a pale lady in a veil appears inside the mirror, faint candlelight.",
+  "extra": "Only one single figure, and it exists only inside the mirror; nobody stands in front of it.",
+  "negative": "second woman, dark-haired woman standing in the room, person in front of mirror, blood, gore",
+  "group": false
+ },
+ "christmas-elf": {
+  "visual": "Christmas elves in pointed hats working together in a cosy toy workshop at benches, painting toys and carrying toys.",
+  "extra": "Show exactly four elves working together at benches.",
+  "negative": "single elf, one figure",
+  "group": true
+ },
+ "kallikantzaroi": {
+  "visual": "Kallikantzaroi: small goofy black goblins with goat ears and big grins, popping out of a hearth, no large horns, friendly and funny.",
+  "extra": "Show exactly four small goblins popping out of the hearth.",
+  "negative": "large curved horns, red glowing eyes, menacing glare, single goblin, scary",
+  "group": true
+ },
+ "koropokkuru": {
+  "visual": "Koropokkuru: tiny hand-high Ainu little people in bark robes standing under huge butterbur leaves that tower over them like roofs, a thatched Ainu house much larger next to them.",
+  "extra": "Show exactly three tiny people, each under a giant leaf; the house is far bigger than they are.",
+  "negative": "child-sized figure, human-sized figure, single figure",
+  "group": true,
+  "scale": "tiny",
+  "scale_cue": "Hand-high, seen from a low macro viewpoint, butterbur leaves as tall as roofs and a thatched house looming behind."
+ },
+ "kurent": {
+  "visual": "Kurents: figures in thick sheepskin with long coloured ribbons, large cow bells and horned masks, jumping together in a row down a snowy lane.",
+  "extra": "Show exactly four Kurent figures jumping in a row.",
+  "negative": "single figure, one figure",
+  "group": true
+ },
+ "mamo": {
+  "visual": "Mamo: dark-blue goddess figures with flame halos in black robes, hovering together in front of a Tibetan monastery with a chorten and yaks.",
+  "extra": "Show exactly three Mamo figures hovering side by side.",
+  "negative": "single goddess, one figure, bare skin, nudity",
+  "group": true
+ },
+ "sanni-yakuma": {
+  "visual": "Sanni Yakuma: masked dancers with cobra-crown masks, coconut-leaf skirts and sashes, dancing in a ring in front of a frond hut with lamps, with drummers visible.",
+  "extra": "Show exactly three masked dancers in a ring, with two drummers at the side.",
+  "negative": "single dancer, one figure, bare chest",
+  "group": true
+ },
+ "mummelsee-nixen": {
+  "visual": "Nixies in lily-decorated gowns dancing together on the shore of a moonlit lake, one of them singing.",
+  "extra": "Show exactly three nixies dancing together at the shore.",
+  "negative": "single maiden, one figure, nudity",
+  "group": true
+ },
+ "behemoth": {
+  "visual": "A colossal bull-like Behemoth as big as a house, standing in a marsh where the reeds only reach its knees, with tiny willows and hills far behind.",
+  "extra": "A far wide view; the beast is as big as a house, reeds knee-high on its legs.",
+  "negative": "normal-sized bull, close view, small cow",
+  "group": false,
+  "scale": "giant",
+  "scale_cue": "As big as a house, seen from a far wide view, with tiny willows and hills behind it."
+ },
+ "ma-tr-i": {
+  "visual": "Several tiny hand-sized blue-green flames hovering just above the grass between huge gravestones, which tower over them, on a misty rice-field edge at night.",
+  "extra": "Show exactly three tiny flames, each small as a hand, far smaller than the gravestones.",
+  "negative": "large flame, flame as big as a gravestone, bonfire",
+  "group": true,
+  "scale": "tiny",
+  "scale_cue": "Hand-sized flames seen from a low macro viewpoint near the grass, gravestones towering over them."
+ },
+ "fanggen": {
+  "visual": "A giant shaggy bark-and-fur woman with dark hair, whose head reaches the first branches of the old larches, standing among the tree trunks in a misty forest.",
+  "extra": "She is as tall as the old larches, seen from a low viewpoint.",
+  "negative": "human-sized woman, small figure",
+  "group": false,
+  "scale": "giant",
+  "scale_cue": "Tall as the larch trees, her head at the first branches, seen from low ground level looking up."
+ },
+ "tepeg-z": {
+  "visual": "A one-eyed giant as tall as a house, with legs wider than pine trunks, sitting by a cave with a club, with a herd of goats like toys at his feet.",
+  "extra": "Far wide view; the giant is as tall as a house and the goats are toy-sized beside him.",
+  "negative": "human-sized man, close view, two eyes",
+  "group": false,
+  "scale": "giant",
+  "scale_cue": "House-tall, seen from a far wide view with pine trees reaching only his knees and tiny goats at his feet."
+ },
+ "kuyang": {
+  "visual": "A melon-sized gentle woman's head with a blue spiral glow, floating just outside a window of a stilt house at night, with a river and boat below. The house is large in the frame.",
+  "extra": "The head is melon-sized and much smaller than the window.",
+  "negative": "giant head, head bigger than house",
+  "group": false,
+  "scale": "small",
+  "scale_cue": "Melon-sized, next to the window of a large stilt house, seen from across the yard."
+ },
+ "amabie": {
+  "visual": "A child-sized beaked, long-haired, blue-green scaled creature standing in shallow water at the stern of a large wooden fishing boat that towers far above it.",
+  "extra": "The creature is tiny compared with the boat, which towers over it.",
+  "negative": "creature taller than boat, giant creature",
+  "group": false,
+  "scale": "small",
+  "scale_cue": "Child-sized at the stern of a large fishing boat that towers far above it, seen from water level."
+ },
+ "alux": {
+  "visual": "A small figure in a white cotton tunic with a plain cotton headband with one or two small feathers, pointed ears, standing in a Maya milpa under maize stalks that tower far above him, beside a stone hut.",
+  "extra": "The maize stalks are about three times his height.",
+  "negative": "feather war bonnet, Plains Indian headdress, tipi",
+  "group": false,
+  "scale": "tiny",
+  "scale_cue": "Knee-high, seen from a low viewpoint among maize stalks that tower far above him."
+ },
+ "lares": {
+  "visual": "Two hand-high bronze statuette figures of dancing youths with wreaths, horns and bowls, standing inside a small shrine niche (lararium) with offerings in front.",
+  "extra": "Show exactly two small bronze statuettes inside a small niche.",
+  "negative": "human-sized youths, whole atrium room, living people",
+  "group": true,
+  "scale": "tiny",
+  "scale_cue": "Hand-high statuettes in a wall niche, seen in close view with offerings in front."
+ },
+ "mabui": {
+  "visual": "A fist-sized glowing white orb floating just above a rice ball offering on a stone step, close to the camera.",
+  "extra": "The orb is the size of a fist, similar to the rice ball.",
+  "negative": "large bird, person-sized wisp",
+  "group": false,
+  "scale": "tiny",
+  "scale_cue": "Fist-sized, seen in a close view above a rice ball on a stone step."
+ },
+ "mahr-alp-drude": {
+  "visual": "A cat-sized pale grey spirit with a misty shawl sitting at the foot of a quilted bed in a moonlit room, much smaller than the pillows.",
+  "extra": "The pillows are clearly larger than her whole body.",
+  "negative": "human-sized woman, large figure",
+  "group": false,
+  "scale": "small",
+  "scale_cue": "Cat-sized, on the quilt at the foot of a bed with pillows larger than her."
+ },
+ "zmora": {
+  "visual": "A tiny hand-sized moth-winged figure perched on the edge of a huge pillow, in a close macro view in a bedroom at night.",
+  "extra": "The figure is as small as a hand, much smaller than the pillow.",
+  "negative": "human-sized woman, lying in a bed",
+  "group": false,
+  "scale": "tiny",
+  "scale_cue": "Hand-sized, on the pillow edge, in a close macro view."
+ },
+ "op-a": {
+  "visual": "A Taino spirit wearing a woven cotton top and skirt covering the chest and shoulders, glowing softly, standing under a guava tree near a Taino village.",
+  "extra": "The chest and shoulders are fully covered by the cotton top.",
+  "negative": "bare chest, bare skin, nudity",
+  "group": false
+ },
+ "berggeist": {
+  "visual": "A kindly hooded miner spirit with a pickaxe and lamp in a mine tunnel with timber props, rock walls, a silver vein and an ore cart. The scene fills the whole frame.",
+  "extra": "The picture fills the whole frame with the tunnel interior and has no border.",
+  "negative": "frame, border, inset, mountain sunset, outdoor sky, vignette",
+  "group": false,
+  "habitat": "inside a mine tunnel with timber props and rock walls"
+ },
+ "nightmarchers-huaka-i-p": {
+  "visual": "Hawaiian warrior spirits wearing red and yellow feather mahiole helmets and feather cloaks with malo cloths, marching with spears in front of a low lava-rock heiau platform at night.",
+  "extra": "Show a column of exactly five warriors in mahiole helmets, side by side in a row; the platform is low and made of lava rock.",
+  "negative": "feather war bonnet, Plains Indian headdress, pyramid, stepped pyramid, Mesoamerican temple",
+  "group": true,
+  "habitat": "a low lava-rock heiau platform in Hawaii"
+ },
+ "tiamat": {
+  "visual": "A blue-green sea dragon coiling in a rough open stormy sea with a tiny reed boat, no land in sight.",
+  "extra": "Only open sea and a tiny reed boat.",
+  "negative": "island, church steeple, cottages, houses, village, lighthouse",
+  "group": false,
+  "habitat": "open stormy primeval sea with no land"
+ },
+ "wild-hunt": {
+  "visual": "Ghostly riders on pale horses with a hat-wearing leader and wolf-like hounds, galloping through the storm clouds high in the sky above a tiny snowy valley, with silver mist trails.",
+  "extra": "The riders and hounds gallop in the sky, far above the ground. Show exactly four spectral riders on horses galloping through the night sky, high above the ground.",
+  "negative": "snowy ground, husky, sled dog, riders on the ground",
+  "group": true,
+  "habitat": "stormy sky above a tiny snowy valley"
+ }
+}

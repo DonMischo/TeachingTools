@@ -1,0 +1,488 @@
+[
+ {
+  "id": "leanan-s-dhe",
+  "name": {
+   "de": "Leanan Sídhe",
+   "en": "Leanan Sídhe"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 1,
+   "mag": 7,
+   "int": 6,
+   "elu": 6,
+   "soc": 6
+  },
+  "hintergrund": {
+   "de": "Schöne Elfenfrau der Feenvölker Irlands. Ihre Liebe schenkt Inspiration, doch Künstler leben dann oft kurz.",
+   "en": "A beautiful fairy woman of Irish lore. Her love brings inspiration, but artists are said to live short lives."
+  },
+  "summary": "The leannán sídhe ('fairy lover') is a beautiful woman of the Aos Sí who takes a human as her beloved. Those who follow her are said to live briefly but full of inspiration.",
+  "traits": "The poet W. B. Yeats turned her into a darker 'Gaelic muse': she gives inspiration and asks for love in return. In his version this often ends in madness and an early death. Anyone who refuses her becomes her servant. So the trade of genius for life is mostly Yeats's version.",
+  "gruss": {
+   "de": "Du trägst ein Lied in dir, das noch niemand gehört hat. Möchtest du es hören?",
+   "en": "You carry a song nobody has heard yet. Would you like to hear it?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe Städte, aber keine Häuser, Berge, aber keine Bäume, und Wasser, aber keine Fische. Was bin ich?",
+    "en": "I have cities but no houses, mountains but no trees, and water but no fish. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Landkarte",
+     "Ein Traum",
+     "Ein Gemälde"
+    ],
+    "en": [
+     "A map",
+     "A dream",
+     "A painting"
+    ]
+   },
+   "geloest": {
+    "de": "Klug erkannt! Du siehst die Welt mit offenen Augen.",
+    "en": "Well seen! You look at the world with open eyes."
+   },
+   "falsch": {
+    "de": "Nicht ganz. Such weiter, die Antwort liegt auf Papier.",
+    "en": "Not quite. Keep looking; the answer lies on paper."
+   }
+  }
+ },
+ {
+  "id": "hulduf-lk",
+  "name": {
+   "de": "Huldufólk",
+   "en": "Huldufólk"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 3,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 3,
+   "mag": 7,
+   "int": 6,
+   "elu": 9,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Isländisches »verborgenes Volk« in Felsen und Hügeln. Auch heute wird Rücksicht auf ihre Steine genommen.",
+   "en": "Iceland's 'hidden people' who live in rocks and hills. Even today, people sometimes take care around their stones."
+  },
+  "summary": "The huldufólk ('hidden people') are said in Icelandic tradition to live in rocks and hills and to show themselves only when they choose. They are closely tied to elves (álfar).",
+  "traits": "People passing rocks take care, because the hidden folk might live there. In 2013 a road project near Álftanes was delayed after protests. In the end the road was routed around a striking rock, officially to protect cultural heritage.",
+  "gruss": {
+   "de": "Du siehst uns nur, weil wir es zulassen. Sei freundlich zu den Steinen.",
+   "en": "You only see us because we allow it. Be kind to the stones."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr du davon nimmst, desto mehr lässt du hinter dir. Was ist es?",
+    "en": "The more of them you take, the more you leave behind. What are they?"
+   },
+   "antworten": {
+    "de": [
+     "Schritte",
+     "Steine",
+     "Wörter"
+    ],
+    "en": [
+     "Steps",
+     "Stones",
+     "Words"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Geh ruhig weiter, aber leise.",
+    "en": "Correct! Walk on, but walk quietly."
+   },
+   "falsch": {
+    "de": "Leider nein. Denk an einen Weg über den Hügel.",
+    "en": "Sadly no. Think of a path over the hill."
+   }
+  }
+ },
+ {
+  "id": "korrigan",
+  "name": {
+   "de": "Korrigan",
+   "en": "Korrigan"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": -1,
+  "werte": {
+   "phy": 3,
+   "mag": 5,
+   "int": 5,
+   "elu": 6,
+   "soc": 4
+  },
+  "hintergrund": {
+   "de": "Zwergenhafte Feen aus der Bretagne. Sie tanzen nachts an Quellen und Dolmen, und es heißt, sie tauschen Kinder.",
+   "en": "Dwarf-like fairies of Brittany. They dance at night by springs and dolmens, and are said to swap children."
+  },
+  "summary": "Korrigans are small fairies or dwarf-like spirits from Breton folklore. The name means roughly 'little dwarf'.",
+  "traits": "They have beautiful hair, sing, comb themselves and show up at wells and springs, where they dance by the full moon. They are said to see the future and change shape. Many tales say they steal children and leave changelings behind. On the night of Samhain (31 October) they are said to lurk near dolmens.",
+  "gruss": {
+   "de": "Tanz mit uns oder geh vorbei. Aber stell dich uns nicht in den Weg!",
+   "en": "Dance with us or pass by. But do not stand in our way!"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe Zähne und beiße doch nicht. Was bin ich?",
+    "en": "I have teeth but I do not bite. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Kamm",
+     "Eine Säge im Wald",
+     "Ein Hund"
+    ],
+    "en": [
+     "A comb",
+     "A saw in the woods",
+     "A dog"
+    ]
+   },
+   "geloest": {
+    "de": "Ha, richtig! Der macht mein Haar schön.",
+    "en": "Ha, right! It makes my hair beautiful."
+   },
+   "falsch": {
+    "de": "Falsch gedacht. Es liegt auf meinem Waschstein, neben dem Spiegel.",
+    "en": "Wrong guess. It lies on my washing stone next to the mirror."
+   }
+  }
+ },
+ {
+  "id": "tylwyth-teg",
+  "name": {
+   "de": "Tylwyth Teg",
+   "en": "Tylwyth Teg"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 2,
+   "mag": 7,
+   "int": 6,
+   "elu": 7,
+   "soc": 4
+  },
+  "hintergrund": {
+   "de": "Die »Schöne Familie« aus Wales. Sie tanzen in Feenringen, und es heißt, sie locken Menschen mit in die Nacht.",
+   "en": "Wales's 'Fair Family'. They dance in fairy rings and are said to lead people off into the night."
+  },
+  "summary": "Tylwyth Teg is the most common Welsh word for fairy folk. In Middle Welsh it means 'Fair Family'.",
+  "traits": "They are described as fair-haired. They dance and make fairy rings, live underground or underwater, and give riches that vanish if you speak of them. Fairy wives are said to vanish if they touch iron. People once left bowls of milk out for them.",
+  "gruss": {
+   "de": "Die Nacht ist schön, nicht wahr? Bleib ein Weilchen und tanz mit uns.",
+   "en": "The night is lovely, is it not? Stay a while and dance with us."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Je mehr es trocknet, desto nasser wird es. Was ist es?",
+    "en": "The more it dries, the wetter it gets. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Handtuch",
+     "Ein Fluss",
+     "Ein Schwamm im Regen"
+    ],
+    "en": [
+     "A towel",
+     "A river",
+     "A sponge in the rain"
+    ]
+   },
+   "geloest": {
+    "de": "Genau! Du denkst klar. Das gefällt uns.",
+    "en": "Exactly! You think clearly. We like that."
+   },
+   "falsch": {
+    "de": "Nein. Denk an das, was du nach dem Waschen benutzt.",
+    "en": "No. Think of what you use after washing."
+   }
+  }
+ },
+ {
+  "id": "ratatoskr",
+  "name": {
+   "de": "Ratatoskr",
+   "en": "Ratatoskr"
+  },
+  "kultur": "Europe",
+  "klasse": "beast",
+  "sterne": 2,
+  "gesinnung": -2,
+  "werte": {
+   "phy": 1,
+   "mag": 2,
+   "int": 7,
+   "elu": 8,
+   "soc": 5
+  },
+  "hintergrund": {
+   "de": "Eichhörnchen aus der nordischen Mythologie. Es trägt Spottworte zwischen Adler und Drache am Weltenbaum.",
+   "en": "A squirrel of Norse myth. He carries spiteful words between the eagle and the dragon on the world tree."
+  },
+  "summary": "Ratatoskr is a squirrel in Norse myth who runs up and down the world tree Yggdrasil.",
+  "traits": "He carries spiteful words back and forth between the eagle at the top of the tree and the dragon Níðhöggr at its root. In that way he keeps the quarrel going. Whether he is a troublemaker or merely a messenger, the sources do not say.",
+  "gruss": {
+   "de": "Psst, komm näher! Ich habe da etwas über dich gehört ...",
+   "en": "Psst, come closer! I heard something about you ..."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich spreche ohne Mund und höre ohne Ohren. Ich habe keinen Körper, aber der Wind weckt mich. Was bin ich?",
+    "en": "I speak without a mouth and hear without ears. I have no body, but the wind wakes me. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Echo",
+     "Ein Schatten",
+     "Ein Geist"
+    ],
+    "en": [
+     "An echo",
+     "A shadow",
+     "A ghost"
+    ]
+   },
+   "geloest": {
+    "de": "Richtig! Dein Kopf ist schneller als mein Schwanz.",
+    "en": "Correct! Your head is quicker than my tail."
+   },
+   "falsch": {
+    "de": "Nein, nein! Ruf einmal laut in den Wald, dann weißt du es.",
+    "en": "No, no! Shout once into the forest and you will know."
+   }
+  }
+ },
+ {
+  "id": "aos-s",
+  "name": {
+   "de": "Aos Sí",
+   "en": "Aos Sí"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 3,
+  "gesinnung": 0,
+  "werte": {
+   "phy": 4,
+   "mag": 8,
+   "int": 8,
+   "elu": 7,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Das »Volk der Hügel« der irischen Überlieferung. Wer sie achtet, wird in Ruhe gelassen.",
+   "en": "The 'people of the mounds' of Irish lore. Those who respect them are left in peace."
+  },
+  "summary": "Aos sí (or aos sídhe) is the Irish name for a supernatural people of Gaelic folklore. It means 'folk of the mounds'.",
+  "traits": "People showed respect by leaving food, drink and part of the harvest, and by not harming fairy trees, forts or mounds. Those who did not risked revenge. At Samhain and Bealtaine the border to the Otherworld was thought thin. People stayed home or carried iron and salt.",
+  "gruss": {
+   "de": "Wir sehen dich, Reisende. Tritt achtsam, denn dies ist ein alter Ort.",
+   "en": "We see you, traveller. Tread carefully, for this is an old place."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Man kann mich geben und halten, aber nie sehen oder anfassen. Wenn man mich bricht, verliert man etwas Wertvolles. Was bin ich?",
+    "en": "You can give me and keep me, but never see or touch me. If you break me, you lose something precious. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Versprechen",
+     "Ein Schatz",
+     "Ein Geheimnis im Stein"
+    ],
+    "en": [
+     "A promise",
+     "A treasure",
+     "A secret in stone"
+    ]
+   },
+   "geloest": {
+    "de": "Wohl gesprochen. Wer seine Versprechen achtet, ist bei uns willkommen.",
+    "en": "Well said. Those who honour their promises are welcome with us."
+   },
+   "falsch": {
+    "de": "Noch nicht. Es hat mit Worten zu tun, die man hält.",
+    "en": "Not yet. It has to do with words one keeps."
+   }
+  }
+ },
+ {
+  "id": "elf",
+  "name": {
+   "de": "Elf",
+   "en": "Elf"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 3,
+  "gesinnung": 2,
+  "werte": {
+   "phy": 5,
+   "mag": 6,
+   "int": 8,
+   "elu": 7,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Alte Elfen waren mächtig und schön, nicht klein. Erst später wurden daraus die spitzohrigen Waldgeister.",
+   "en": "Old elves were powerful and fair, not tiny. Only later did they become pointy-eared woodland sprites."
+  },
+  "summary": "Elves are humanlike magical beings of Germanic, and especially Norse, tradition.",
+  "traits": "Medieval elves were powerful and fair and could help or harm. Old English medical texts blame elves for sharp pains. Later this was called 'elf-shot', but the medieval evidence for that is thin.",
+  "gruss": {
+   "de": "Du siehst mich so, wie du mich dir vorstellst. Aber bin ich es auch?",
+   "en": "You see me the way you imagine me. But is that who I am?"
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was gehört dir, wird aber öfter von anderen benutzt als von dir?",
+    "en": "What belongs to you but is used more by others than by you?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Name",
+     "Dein Schatten",
+     "Dein Mantel"
+    ],
+    "en": [
+     "Your name",
+     "Your shadow",
+     "Your coat"
+    ]
+   },
+   "geloest": {
+    "de": "Klug! Namen sind mächtig, das wissen wir Elfen gut.",
+    "en": "Clever! Names are powerful, we elves know that well."
+   },
+   "falsch": {
+    "de": "Nicht doch. Es wird laut ausgesprochen, wenn man dich ruft.",
+    "en": "Not so. It is spoken aloud when someone calls you."
+   }
+  }
+ },
+ {
+  "id": "fairy",
+  "name": {
+   "de": "Fee",
+   "en": "Fairy"
+  },
+  "kultur": "Europe",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": 1,
+  "werte": {
+   "phy": 1,
+   "mag": 6,
+   "int": 6,
+   "elu": 8,
+   "soc": 5
+  },
+  "hintergrund": {
+   "de": "Magische Wesen der europäischen Volkskunde. Geflügelte Winzlinge sind erst später Kunst und Literatur.",
+   "en": "Magical beings of European folklore. Tiny winged fairies came later, from art and literature."
+  },
+  "summary": "Fairies are magical, mostly humanlike beings found in the folklore of many parts of Europe.",
+  "traits": "They were politely called the 'good folk', because offending them was risky. Iron, rowan, bells, a coat worn inside out or bread were said to protect you. In Scotland people spoke of a kinder Seelie Court and a harsher Unseelie Court.",
+  "gruss": {
+   "de": "Du bist höflich, das gefällt mir. Sprich weiter, ich höre zu.",
+   "en": "You are polite, and I like that. Go on, I am listening."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Was kann man fangen, aber nicht werfen?",
+    "en": "What can you catch but not throw?"
+   },
+   "antworten": {
+    "de": [
+     "Eine Erkältung",
+     "Einen Schmetterling",
+     "Einen Fisch"
+    ],
+    "en": [
+     "A cold",
+     "A butterfly",
+     "A fish"
+    ]
+   },
+   "geloest": {
+    "de": "Ha, genau! Du hast Witz.",
+    "en": "Ha, exactly! You have wit."
+   },
+   "falsch": {
+    "de": "Hm, das könnte man werfen. Denk an etwas, das man sich holt.",
+    "en": "Hm, you could throw that. Think of something you pick up."
+   }
+  }
+ },
+ {
+  "id": "nature-spirit",
+  "name": {
+   "de": "Naturgeist",
+   "en": "Nature spirit"
+  },
+  "kultur": "Modern folklore",
+  "klasse": "wild",
+  "sterne": 2,
+  "gesinnung": 2,
+  "werte": {
+   "phy": 3,
+   "mag": 6,
+   "int": 6,
+   "elu": 8,
+   "soc": 3
+  },
+  "hintergrund": {
+   "de": "Ein Hüter eines Ortes wie Quelle, Baum oder Berg. Solche Geister gibt es in vielen Kulturen.",
+   "en": "A guardian of a place such as a spring, tree or mountain. Such spirits appear in many cultures."
+  },
+  "summary": "A nature spirit is a being believed to live in and protect a place such as a spring, tree or mountain.",
+  "traits": "This entry is a general type, not one particular legend. Such spirits give a place its character and expect respect. Similar ideas are known from Japanese Shinto and from some Catholic traditions.",
+  "gruss": {
+   "de": "Dies ist mein Ort. Wenn du ihn achtest, achte ich dich.",
+   "en": "This is my place. If you respect it, I respect you."
+  },
+  "raetsel_alt": {
+   "frage": {
+    "de": "Ich habe Blätter, aber ich bin kein Baum. Ich habe einen Rücken, aber keine Beine. Was bin ich?",
+    "en": "I have leaves but I am not a tree. I have a spine but no legs. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Buch",
+     "Ein Farn",
+     "Ein Igel"
+    ],
+    "en": [
+     "A book",
+     "A fern",
+     "A hedgehog"
+    ]
+   },
+   "geloest": {
+    "de": "Genau! Auch Bücher bewahren die Seele von Orten.",
+    "en": "Exactly! Books also keep the soul of places."
+   },
+   "falsch": {
+    "de": "Nein. Es steht im Regal und enthält Geschichten.",
+    "en": "No. It stands on a shelf and holds stories."
+   }
+  }
+ }
+]

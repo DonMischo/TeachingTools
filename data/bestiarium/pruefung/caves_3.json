@@ -1,0 +1,1000 @@
+{
+ "taotie": {
+  "name": {
+   "de": "Taotie",
+   "en": "Taotie"
+  },
+  "hintergrund": {
+   "de": "Gefräßiges Ungeheuer aus China, nur Kopf, kein Körper. Sein Name bezeichnet heute auch ein Maskenmuster auf uralten Bronzegefäßen.",
+   "en": "A greedy monster from China with a head but no body. Its name is now also used for a mask pattern on ancient bronze vessels."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Taotie ist ein gefräßiges Ungeheuer aus alten chinesischen Schriften. Heute nennt man auch ein Maskenmuster auf uralten Bronzegefäßen so.",
+    "origin_and_history": "Der Name steht zuerst im alten Geschichtswerk Zuo Zhuan. Dort heißt so ein gieriger Sohn einer vornehmen Familie, eine von vier bösen Gestalten. Später zählte man den Taotie zu den »Vier Übeln« der chinesischen Sagenwelt.",
+    "stories_and_traits": "Das Buch Lüshi Chunqiu beschreibt ihn als Wesen mit Kopf, aber ohne Körper. Es heißt, seine Gier habe ihm am Ende selbst geschadet. Auf Bronzegefäßen der Shang- und Zhou-Zeit sieht man ein Gesicht von vorn mit hervortretenden Augen, meist ohne Unterkiefer. Ob die Menschen damals dieses Muster schon Taotie nannten, weiß niemand; den Namen gaben ihm erst spätere Gelehrte.",
+    "today": "Forschende sind sich bis heute nicht einig, was die Masken bedeuten sollten. Der Taotie taucht auch in Filmen und Spielen auf, zum Beispiel im Film »The Great Wall« von 2016.",
+    "think_about_it": "Warum erzählt man wohl von einem Monster, das nur aus einem Kopf besteht, wenn man vor Gier warnen will?"
+   },
+   "en": {
+    "summary": "The taotie is a greedy monster from ancient Chinese writings. Today the name is also used for a mask pattern on very old bronze vessels.",
+    "origin_and_history": "The name first appears in the old history book Zuo Zhuan. There it is the name of a greedy son of a noble family, one of four evil figures. Later the taotie was counted among the 'Four Perils' of Chinese legend.",
+    "stories_and_traits": "The book Lüshi Chunqiu describes it as a being with a head but no body. It is said that its greed harmed the creature itself in the end. Bronze vessels of the Shang and Zhou periods show a face seen from the front with raised eyes, usually without a lower jaw. Nobody knows whether people at that time already called this pattern taotie; later scholars gave it the name.",
+    "today": "Researchers still do not agree on what the masks were meant to say. The taotie also appears in films and games, for example in the 2016 film 'The Great Wall'.",
+    "think_about_it": "Why might people tell of a monster that is only a head when they want to warn against greed?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Taotie"
+  ],
+  "korrekturen": "Entwurf: »riesiges Maul«, »verschlingt endlos« – in der gelesenen Quelle steht nur »Kopf, aber kein Körper« (Lüshi Chunqiu) und die Verbindung zu Gefräßigkeit; das Maul wurde weggelassen. Ergänzt: Der Name steht zuerst im Zuo Zhuan für einen gierigen Menschen, nicht für ein Tier. Bestätigt: Der Name wurde erst später auf das Bronzemuster übertragen, dessen Bedeutung umstritten ist.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie beschreibt das Buch Lüshi Chunqiu den Taotie?",
+     "en": "How does the book Lüshi Chunqiu describe the taotie?"
+    },
+    "antworten": {
+     "de": [
+      "Mit Kopf, aber ohne Körper",
+      "Mit Körper, aber ohne Kopf",
+      "Als Schlange mit zwei Köpfen"
+     ],
+     "en": [
+      "With a head but no body",
+      "With a body but no head",
+      "As a snake with two heads"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Auf welchen Gegenständen findet man das Taotie-Muster?",
+     "en": "On which objects is the taotie pattern found?"
+    },
+    "antworten": {
+     "de": [
+      "Auf Bronzegefäßen der Shang- und Zhou-Zeit",
+      "Auf Seidenfahnen der Ming-Zeit",
+      "Auf Münzen der Han-Zeit"
+     ],
+     "en": [
+      "On bronze vessels of the Shang and Zhou periods",
+      "On silk banners of the Ming period",
+      "On coins of the Han period"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Tief unten soll etwas hausen, das nur aus einem Kopf und großem Hunger besteht.",
+   "en": "They say something lives deep down that is nothing but a head and a great hunger."
+  },
+  "gruss": {
+   "de": "Mehr! Hast du noch mehr mitgebracht?",
+   "en": "More! Have you brought more?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "bulgasari": {
+  "name": {
+   "de": "Bulgasari",
+   "en": "Bulgasari"
+  },
+  "hintergrund": {
+   "de": "Ein Ungeheuer aus Korea, das Metall frisst und dabei immer größer wird. Der Sage nach begann es als Figur aus Reiskörnern.",
+   "en": "A monster from Korea that eats metal and keeps growing. Legend says it began as a small figure made of rice grains."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Bulgasari ist ein Ungeheuer aus koreanischen Sagen, das Metall frisst. Je mehr es frisst, desto größer wird es.",
+    "origin_and_history": "Die Sage spielt in der Goryeo-Zeit in Korea und soll im späten 14. Jahrhundert entstanden sein. Der Name wird oft als »etwas, das man nicht töten kann« gedeutet. Mit anderen Schriftzeichen geschrieben kann er auch »durch Feuer zu töten« bedeuten.",
+    "stories_and_traits": "Es heißt, ein Mönch auf der Flucht habe aus Reiskörnern eine kleine Figur geformt und sie mit Nadeln gefüttert. Sie wuchs und wuchs und fraß schließlich sogar die Waffen der Soldaten. Beschrieben wird das Wesen mit Bärenkörper, Elefantenrüssel, Nashornaugen, Tigerkrallen und Stierschwanz. Wie die Geschichte ausgeht, wird verschieden erzählt.",
+    "today": "Man glaubte auch, der Bulgasari vertreibe Albträume, böse Geister und Seuchen, und bildete ihn deshalb an Mauern, Schornsteinen und Säulen ab. 1962 entstand in Südkorea ein Monsterfilm über ihn, 1985 in Nordkorea der Film »Pulgasari«.",
+    "think_about_it": "Ein Wesen, das Waffen frisst, kann Schrecken oder Schutz bedeuten. Wovon hängt das ab?"
+   },
+   "en": {
+    "summary": "The Bulgasari is a monster from Korean legend that eats metal. The more it eats, the bigger it grows.",
+    "origin_and_history": "The legend is set in Korea in the Goryeo period and is said to date from the late 14th century. The name is often read as 'something that cannot be killed'. Written with other characters it can also mean 'to be killed by fire'.",
+    "stories_and_traits": "It is said that a monk on the run shaped a small figure from grains of rice and fed it needles. It grew and grew and in the end even ate the soldiers' weapons. The creature is described with a bear's body, an elephant's trunk, a rhinoceros's eyes, a tiger's claws and a bull's tail. How the story ends is told in different ways.",
+    "today": "People also believed that the Bulgasari drives away nightmares, evil spirits and plagues, so it was shown on walls, chimneys and pillars. In 1962 a monster film about it was made in South Korea, and in 1985 the film 'Pulgasari' in North Korea.",
+    "think_about_it": "A creature that eats weapons can mean terror or protection. What does that depend on?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Bulgasari_(creature)",
+   "https://en.wikipedia.org/wiki/Bulgasari"
+  ],
+  "korrekturen": "Entwurf: »die Überlieferung ist dünn und spät, die bekannteste Fassung ist der Film von 1985, der es zum Symbol des Aufstands macht«. Die gelesene Seite nennt eine Sage aus der späten Goryeo-Zeit (Mönch, Reiskörner, Nadeln) und eine Schutzfunktion gegen Albträume und Seuchen; beides ergänzt. Die Deutung als Symbol für den Zorn der Unterdrückten war in den gelesenen Seiten nicht belegt und wurde weggelassen. Alte schriftliche Quellen nennt die Seite nicht; die Datierung ist deshalb mit »soll« gekennzeichnet. Das Wesen frisst Metall allgemein, nicht nur Eisen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Woraus formte der Mönch der Sage nach den Bulgasari?",
+     "en": "According to the legend, what did the monk shape the Bulgasari from?"
+    },
+    "antworten": {
+     "de": [
+      "Aus Reiskörnern",
+      "Aus Lehm",
+      "Aus Eisenspänen"
+     ],
+     "en": [
+      "From grains of rice",
+      "From clay",
+      "From iron filings"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie wird der Name Bulgasari oft gedeutet?",
+     "en": "How is the name Bulgasari often read?"
+    },
+    "antworten": {
+     "de": [
+      "Etwas, das man nicht töten kann",
+      "Der Bär mit dem Rüssel",
+      "Der Hüter der Schmiede"
+     ],
+     "en": [
+      "Something that cannot be killed",
+      "The bear with the trunk",
+      "The guardian of the forge"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "In den Stollen fehlen jeden Morgen Nägel und Hacken, und nachts stapft dort etwas Schweres herum.",
+   "en": "Every morning nails and picks are missing from the tunnels, and at night something heavy stomps around down there."
+  },
+  "gruss": {
+   "de": "Knirsch, knack ... hast du etwas aus Eisen dabei?",
+   "en": "Crunch, crack ... have you got anything made of iron?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe einen Kopf, aber keine Augen und keinen Mund. Man schlägt mich, und ich beklage mich nie. Was bin ich?",
+    "en": "I have a head but no eyes and no mouth. People hit me, and I never complain. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Nagel",
+     "Ein Schlüssel",
+     "Eine Glocke"
+    ],
+    "en": [
+     "A nail",
+     "A key",
+     "A bell"
+    ]
+   },
+   "geloest": {
+    "de": "Ein Nagel, richtig! Die schmecken mir am besten. Geh nur weiter.",
+    "en": "A nail, that's right! Those are my favourite. Go on, then."
+   },
+   "falsch": {
+    "de": "Nein. Ein Nagel wäre es gewesen. Mmh, Nägel.",
+    "en": "No. It would have been a nail. Mmm, nails."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "tsuchigumo": {
+  "name": {
+   "de": "Tsuchigumo",
+   "en": "Tsuchigumo"
+  },
+  "hintergrund": {
+   "de": "»Erdspinne« aus Japan: erst ein Schimpfname für Gegner des Kaiserhofs, später eine Riesenspinne, die der Krieger Raikō besiegt.",
+   "en": "Japan's 'earth spider': first an insult for enemies of the imperial court, later a giant spider beaten by the warrior Raikō."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Tsuchigumo bedeutet »Erdspinne«. In japanischen Sagen ist sie eine riesige Spinne, die in einer Berghöhle haust.",
+    "origin_and_history": "Ursprünglich war Tsuchigumo ein Schimpfname. In alten Chroniken wie Kojiki und Nihon Shoki nannte der Kaiserhof so Gruppen und Anführer, die sich ihm nicht unterwerfen wollten. Manche leiten das Wort von »die sich in der Erde verbergen« ab, weil diese Menschen in Höhlen oder Grubenhäusern gelebt haben sollen. Erst seit dem Mittelalter wurde daraus in den Erzählungen ein Spinnenungeheuer.",
+    "stories_and_traits": "Die bekannteste Geschichte handelt vom Krieger Minamoto no Yorimitsu, auch Raikō genannt. Im Nō-Stück liegt er krank im Bett, als ihn ein fremder Mönch angreift, der in Wahrheit die Spinne ist. Raikō vertreibt sie mit seinem Schwert, und seine Gefährten folgen ihrer Spur bis in die Berge und besiegen sie. Das Schwert hieß danach Kumokiri, »Spinnenschneider«.",
+    "today": "Die Sage wird bis heute im Nō- und Kabuki-Theater gespielt und ist auf bekannten Holzschnitten zu sehen. In Kyoto und am Berg Katsuragi zeigt man Hügel, die das Nest der Spinne gewesen sein sollen.",
+    "think_about_it": "Aus besiegten Gegnern wurde in den Erzählungen ein Ungeheuer. Wer erzählt hier die Geschichte, und wer kommt nicht zu Wort?"
+   },
+   "en": {
+    "summary": "Tsuchigumo means 'earth spider'. In Japanese legend it is a giant spider that lives in a mountain cave.",
+    "origin_and_history": "At first, tsuchigumo was an insult. In old chronicles such as the Kojiki and the Nihon Shoki, the imperial court used it for groups and leaders who would not submit to it. Some derive the word from 'those who hide in the ground', because these people are said to have lived in caves or pit houses. Only from the Middle Ages on did the stories turn the name into a spider monster.",
+    "stories_and_traits": "The best-known story is about the warrior Minamoto no Yorimitsu, also called Raikō. In the Noh play he lies ill in bed when a strange monk attacks him, who is really the spider. Raikō drives it off with his sword, and his companions follow its trail into the mountains and defeat it. After that the sword was called Kumokiri, 'Spider-Cutter'.",
+    "today": "The legend is still performed in Noh and Kabuki theatre and can be seen on well-known woodblock prints. In Kyoto and on Mount Katsuragi people show mounds that are said to have been the spider's nest.",
+    "think_about_it": "In the stories, defeated opponents were turned into a monster. Who is telling the story here, and who does not get a say?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Tsuchigumo",
+   "https://de.wikipedia.org/wiki/Tsuchigumo"
+  ],
+  "korrekturen": "Entwurf im Kern bestätigt (Riesenspinne, Minamoto no Raikō, Name für Gruppen, die sich dem Yamato-Hof widersetzten). Ergänzt: Die geschichtliche Bedeutung ist die ältere, das Ungeheuer kam erst im Mittelalter dazu. Grausige Einzelheiten der Bildrolle Tsuchigumo Sōshi wurden weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wen bezeichnete das Wort Tsuchigumo ursprünglich?",
+     "en": "Who did the word tsuchigumo originally refer to?"
+    },
+    "antworten": {
+     "de": [
+      "Gruppen, die sich dem Kaiserhof nicht unterwerfen wollten",
+      "Bergleute, die für den Kaiser nach Gold gruben",
+      "Mönche, die in Höhlen meditierten"
+     ],
+     "en": [
+      "Groups who would not submit to the imperial court",
+      "Miners who dug for gold for the emperor",
+      "Monks who meditated in caves"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie hieß Raikōs Schwert nach dem Kampf?",
+     "en": "What was Raikō's sword called after the fight?"
+    },
+    "antworten": {
+     "de": [
+      "Kumokiri, »Spinnenschneider«",
+      "Kusanagi, »Grasschneider«",
+      "Onimaru, »Dämonenklinge«"
+     ],
+     "en": [
+      "Kumokiri, 'Spider-Cutter'",
+      "Kusanagi, 'Grass-Cutter'",
+      "Onimaru, 'Demon Blade'"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am Höhleneingang hängen Fäden, so dick wie Seile, und kein Wanderer mag dort rasten.",
+   "en": "Threads as thick as ropes hang at the cave mouth, and no traveller likes to rest there."
+  },
+  "gruss": {
+   "de": "Du bist meinem Faden gefolgt. Das war mutig, aber nicht klug.",
+   "en": "You followed my thread. That was brave, but not wise."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "grootslang": {
+  "name": {
+   "de": "Grootslang",
+   "en": "Grootslang"
+  },
+  "hintergrund": {
+   "de": "Riesenschlange aus Südafrika, die eine Höhle voller Diamanten bewachen soll. Den Elefantenkopf bekam sie erst in neueren Büchern.",
+   "en": "A giant snake from South Africa said to guard a cave full of diamonds. Its elephant's head was added only in more recent books."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Grootslang ist eine riesige Schlange aus Erzählungen Südafrikas. Sie soll in einer tiefen Höhle im Richtersveld hausen.",
+    "origin_and_history": "Der Name ist Afrikaans und Niederländisch und bedeutet »große Schlange«. Aufgeschrieben hat die Geschichten vor allem der südafrikanische Autor Lawrence G. Green in den 1940er-Jahren. Er vermutete, dass die Sage aus Begegnungen mit echten Pythons entstand, die mehrere Meter lang werden.",
+    "stories_and_traits": "Ihre Höhle heißt »Wunderloch« oder »Bodenloses Loch« und soll voller Diamanten sein. Frühe Berichte beschreiben einfach eine Schlange von 12 bis 15 Metern Länge. Elefantenmerkmale bekam sie erst später, wohl weil eine Autorin sie in der Größe mit einem Elefanten verglich. Auch die Geschichte, Götter hätten ein Urwesen in Elefanten und Schlangen geteilt, verbreitet sich im Internet und ist nicht durch alte Quellen belegt.",
+    "today": "Als 1917 ein Schatzsucher im Richtersveld verschwand, ging das Gerücht um, die Grootslang sei schuld. Wer später in die Höhle stieg, fand statt Diamanten nur Fledermäuse. In neueren Büchern und Medien wird sie meist mit Elefantenkopf gezeigt.",
+    "think_about_it": "Im Internet wachsen Sagen weiter. Wie findest du heraus, welcher Teil einer Geschichte wirklich alt ist?"
+   },
+   "en": {
+    "summary": "The Grootslang is a giant snake from stories told in South Africa. It is said to live in a deep cave in the Richtersveld.",
+    "origin_and_history": "The name is Afrikaans and Dutch and means 'big snake'. The stories were written down mainly by the South African author Lawrence G. Green in the 1940s. He thought the legend grew out of meetings with real pythons, which can be several metres long.",
+    "stories_and_traits": "Its cave is called the 'Wonder Hole' or 'Bottomless Pit' and is said to be full of diamonds. Early accounts simply describe a snake 12 to 15 metres long. It was given elephant features only later, probably because one author compared its size to an elephant. The story that gods split a first creature into elephants and snakes also spreads online and is not backed by old sources.",
+    "today": "When a treasure hunter vanished in the Richtersveld in 1917, rumour blamed the Grootslang. People who later climbed into the cave found bats instead of diamonds. Newer books and media mostly show it with an elephant's head.",
+    "think_about_it": "Legends keep growing on the internet. How can you find out which part of a story is really old?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Grootslang"
+  ],
+  "korrekturen": "Entwurf: »große Schlange mit Elefantenkopf«. Laut gelesener Seite beschreiben die frühen Berichte nur eine 12–15 m lange Schlange; die Elefantenmerkmale stammen aus späteren Büchern und Medien. Die Schöpfungsgeschichte (Götter teilen das Wesen in Elefanten und Schlangen) gilt dort als unbelegte Internet-Erzählung und ist im Text so gekennzeichnet. Die Deutung als Erzählung der Kolonialzeit über Diamantengier war nicht belegt und wurde weggelassen. Wie alt die Sage ist, bleibt unklar.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet der Name Grootslang?",
+     "en": "What does the name Grootslang mean?"
+    },
+    "antworten": {
+     "de": [
+      "Große Schlange",
+      "Grauer Elefant",
+      "Tiefes Loch"
+     ],
+     "en": [
+      "Big snake",
+      "Grey elephant",
+      "Deep hole"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Was fanden Leute, die später in die Höhle der Grootslang stiegen?",
+     "en": "What did people find who later climbed into the Grootslang's cave?"
+    },
+    "antworten": {
+     "de": [
+      "Fledermäuse statt Diamanten",
+      "Eine Truhe voller Goldmünzen",
+      "Riesige Schlangenhäute"
+     ],
+     "en": [
+      "Bats instead of diamonds",
+      "A chest full of gold coins",
+      "Huge snake skins"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Im bodenlosen Loch sollen Diamanten funkeln, aber wer danach suchte, kam mit leeren Händen und blassem Gesicht zurück.",
+   "en": "Diamonds are said to sparkle in the bottomless pit, but those who went looking came back empty-handed and pale."
+  },
+  "gruss": {
+   "de": "Sssso, noch einer, der meine Steine zählen will.",
+   "en": "Sssso, another one who wants to count my stones."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "camazotz": {
+  "name": {
+   "de": "Camazotz",
+   "en": "Camazotz"
+  },
+  "hintergrund": {
+   "de": "Die »Todesfledermaus« aus dem Popol Vuh der K'iche'-Maya. Im Haus der Fledermäuse stellt sie die Heldenzwillinge auf die Probe.",
+   "en": "The 'death bat' of the K'iche' Maya Popol Vuh. In the House of Bats it puts the Hero Twins to the test."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Camazotz ist ein Fledermausgeist aus dem Popol Vuh, einer alten Erzählung der K'iche'-Maya. Sein Name bedeutet »Todesfledermaus«.",
+    "origin_and_history": "Der Name setzt sich aus den K'iche'-Wörtern für »Tod« und »Fledermaus« zusammen. Im Popol Vuh steht Camazotz im Dienst der Herren der Unterwelt Xibalba. Auch auf älteren Maya-Bildern gibt es Fledermauswesen; ob damit dasselbe Wesen gemeint ist, ist unter Forschenden umstritten.",
+    "stories_and_traits": "Die Heldenzwillinge Hunahpu und Xbalanque müssen in Xibalba mehrere Prüfungen bestehen. Eine Nacht verbringen sie im Haus der Fledermäuse und verstecken sich in ihren Blasrohren. Als Hunahpu hinausschaut, ob es schon hell wird, verliert er durch Camazotz seinen Kopf. Sein Bruder ersetzt ihn durch einen Kürbis, holt den echten Kopf beim Ballspiel mit einer List zurück, und am Ende besiegen die Zwillinge die Herren der Unterwelt.",
+    "today": "Der Name Camazotz taucht in moderner Unterhaltung auf. Im Roman »A Wrinkle in Time« von 1962 heißt so ein dunkler Planet, und auch in Spielen und Comics kommt eine Riesenfledermaus dieses Namens vor.",
+    "think_about_it": "Die Zwillinge siegen mit List statt mit Stärke. Wann ist ein kluger Einfall mehr wert als Kraft?"
+   },
+   "en": {
+    "summary": "Camazotz is a bat spirit from the Popol Vuh, an old narrative of the K'iche' Maya. Its name means 'death bat'.",
+    "origin_and_history": "The name is made up of the K'iche' words for 'death' and 'bat'. In the Popol Vuh, Camazotz serves the lords of the underworld, Xibalba. Older Maya pictures also show bat beings; researchers disagree on whether they mean the same creature.",
+    "stories_and_traits": "The Hero Twins Hunahpu and Xbalanque have to pass several tests in Xibalba. They spend one night in the House of Bats and hide inside their blowguns. When Hunahpu looks out to see whether it is getting light, Camazotz makes him lose his head. His brother replaces it with a squash, wins the real head back with a trick during the ballgame, and in the end the twins defeat the lords of the underworld.",
+    "today": "The name Camazotz turns up in modern entertainment. In the 1962 novel 'A Wrinkle in Time' it is the name of a dark planet, and a giant bat of that name also appears in games and comics.",
+    "think_about_it": "The twins win by cleverness, not strength. When is a clever idea worth more than force?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Camazotz",
+   "https://en.wikipedia.org/wiki/Maya_Hero_Twins"
+  ],
+  "korrekturen": "Entwurf: »Fledermausgott«. Die gelesene Seite nennt Camazotz einen Fledermausgeist im Dienst der Herren der Unterwelt; im Popol Vuh sind es Fledermäuse im Fledermaushaus. Deshalb im Text »Fledermausgeist«. Ergänzt: Die Geschichte geht gut aus, der Kopf wird zurückgewonnen. Begegnung von duel auf riddle geändert: Das Popol Vuh gehört zur bis heute gelebten Überlieferung der K'iche'-Maya, und Camazotz ist dort kein heiliges Wesen; die Prüfung im Fledermaushaus passt zudem besser zu einem Rätsel. Bitte prüfen, ob diese Auslegung der Regel gewünscht ist.",
+  "fsk": 12,
+  "fsk_grund": "In der Erzählung verliert ein Held seinen Kopf (ohne Einzelheiten erzählt).",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Was bedeutet der Name Camazotz?",
+     "en": "What does the name Camazotz mean?"
+    },
+    "antworten": {
+     "de": [
+      "Todesfledermaus",
+      "Nachtvogel",
+      "Herr der Höhle"
+     ],
+     "en": [
+      "Death bat",
+      "Night bird",
+      "Lord of the cave"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Womit ersetzt Xbalanque den Kopf seines Bruders?",
+     "en": "What does Xbalanque use to replace his brother's head?"
+    },
+    "antworten": {
+     "de": [
+      "Mit einem Kürbis",
+      "Mit einem Ball aus Kautschuk",
+      "Mit einem Tonkrug"
+     ],
+     "en": [
+      "A squash",
+      "A rubber ball",
+      "A clay jug"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Wer in der hintersten Höhle übernachtet, soll bis zum Morgen den Kopf unten halten, sagen die Alten.",
+   "en": "The old folk say that anyone who spends the night in the farthest cave should keep their head down until morning."
+  },
+  "gruss": {
+   "de": "In meinem Haus ist jede Nacht eine Prüfung. Bist du bereit für deine?",
+   "en": "In my house every night is a test. Are you ready for yours?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Bei Tag folge ich dir auf Schritt und Tritt. In meinem dunklen Haus aber findest du mich nicht mehr. Was bin ich?",
+    "en": "By day I follow your every step. But in my dark house you cannot find me any more. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Schatten",
+     "Dein Echo",
+     "Der Wind"
+    ],
+    "en": [
+     "Your shadow",
+     "Your echo",
+     "The wind"
+    ]
+   },
+   "geloest": {
+    "de": "Dein Schatten, ja. Du denkst nach, bevor du den Kopf hinausstreckst. Geh.",
+    "en": "Your shadow, yes. You think before you stick your head out. Go."
+   },
+   "falsch": {
+    "de": "Nein. Es ist dein Schatten. Im Dunkeln lässt er dich allein.",
+    "en": "No. It is your shadow. In the dark it leaves you alone."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "supay": {
+  "name": {
+   "de": "Supay",
+   "en": "Supay"
+  },
+  "hintergrund": {
+   "de": "Geist der Unterwelt in den Anden, später mit dem Teufel gleichgesetzt. Bergleute in Bolivien nennen ihn »Tío« und bitten um Schutz.",
+   "en": "Andean spirit of the underworld, later equated with the devil. Miners in Bolivia call him 'Tío' and ask him for protection."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Supay ist in den Anden ein Geist der Unterwelt. In den Bergwerken Boliviens nennen ihn die Bergleute »Tío«, das heißt Onkel.",
+    "origin_and_history": "Für Quechua und Aymara war Supay ursprünglich weder nur gut noch nur böse: Er konnte helfen und schaden. Ein Wörterbuch von 1560 verzeichnet noch gute und schlechte Supay-Geister. Spanische Missionare setzten ihn dann mit dem christlichen Teufel gleich.",
+    "stories_and_traits": "Supay galt als Herr von Uku Pacha, der Welt unter der Erde, und wird mit Schatten, Nacht und den Toten verbunden. In den Minen, etwa im Cerro Rico bei Potosí, stehen Figuren des Tío mit Hörnern und großen Augen. Die Bergleute bringen ihm Gaben und bitten um Schutz, denn er gilt als Besitzer von allem, was unter der Erde liegt. Es heißt, er könne beschützen, aber auch Unglück schicken.",
+    "today": "Der Brauch lebt bis heute in den Bergwerken des bolivianischen Hochlands. Beim Karneval von Oruro ist Supay die wichtigste Teufelsfigur im Tanz Diablada; im selben Fest wird die Jungfrau vom Stollen geehrt.",
+    "think_about_it": "Im selben Fest ehren Menschen eine Teufelsfigur und die Jungfrau Maria. Wie können zwei Glaubenswelten zusammenkommen?"
+   },
+   "en": {
+    "summary": "In the Andes, Supay is a spirit of the underworld. In the mines of Bolivia the miners call him 'Tío', which means uncle.",
+    "origin_and_history": "For Quechua and Aymara people, Supay was at first neither only good nor only bad: he could help and he could harm. A dictionary from 1560 still lists good and bad supay spirits. Spanish missionaries then equated him with the Christian devil.",
+    "stories_and_traits": "Supay was seen as the lord of Uku Pacha, the world below the earth, and is linked with shadow, night and the dead. In the mines, for example in the Cerro Rico near Potosí, there are figures of the Tío with horns and big eyes. The miners bring him gifts and ask for protection, because he counts as the owner of everything that lies underground. It is said that he can protect but can also send misfortune.",
+    "today": "The custom is still alive in the mines of the Bolivian highlands. At the Carnival of Oruro, Supay is the most important devil figure in the Diablada dance; the same festival honours the Virgin of the Mineshaft.",
+    "think_about_it": "In the same festival, people honour a devil figure and the Virgin Mary. How can two worlds of belief come together?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Supay",
+   "https://en.wikipedia.org/wiki/El_Tío"
+  ],
+  "korrekturen": "Entwurf bestätigt (Geist der Unterwelt, später mit dem Teufel gleichgesetzt, Tío der Bergleute). Ergänzt: Supay war vor der Missionierung ein zwiespältiges Wesen, nicht einfach böse; laut Quelle meiden Bergleute das Wort Supay und sagen Tío. Die echten Gaben (Kokablätter, Tabak, Alkohol) passen nicht für ein Schülerspiel; die Kerze in `hilfe` ist eine Spielerfindung. Der Supay-Artikel ist als lückenhaft belegt markiert. Begegnung unverändert (kein Duell vorgesehen).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie nennen die Bergleute in Bolivien Supay?",
+     "en": "What do miners in Bolivia call Supay?"
+    },
+    "antworten": {
+     "de": [
+      "Tío, also Onkel",
+      "Abuelo, also Großvater",
+      "Padre, also Vater"
+     ],
+     "en": [
+      "Tío, meaning uncle",
+      "Abuelo, meaning grandfather",
+      "Padre, meaning father"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wer setzte Supay mit dem christlichen Teufel gleich?",
+     "en": "Who equated Supay with the Christian devil?"
+    },
+    "antworten": {
+     "de": [
+      "Spanische Missionare",
+      "Die Herrscher der Inka",
+      "Die Bergleute von Potosí"
+     ],
+     "en": [
+      "Spanish missionaries",
+      "The Inca rulers",
+      "The miners of Potosí"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Die Bergleute grüßen am Stolleneingang eine gehörnte Figur und nennen sie nur »Onkel«.",
+   "en": "At the tunnel entrance the miners greet a horned figure and only ever call it 'uncle'."
+  },
+  "gruss": {
+   "de": "Hier unten gehört alles mir, das Erz und die Dunkelheit. Nenn mich Tío.",
+   "en": "Down here everything is mine, the ore and the dark. Call me Tío."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr man von mir wegnimmt, desto größer werde ich. Was bin ich?",
+    "en": "The more you take away from me, the bigger I get. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Ein Loch",
+     "Ein Berg",
+     "Ein Schatten"
+    ],
+    "en": [
+     "A hole",
+     "A mountain",
+     "A shadow"
+    ]
+   },
+   "geloest": {
+    "de": "Ein Loch, richtig. Du verstehst etwas vom Berg. Geh in Frieden durch meine Stollen.",
+    "en": "A hole, correct. You understand the mountain. Go through my tunnels in peace."
+   },
+   "falsch": {
+    "de": "Falsch. Es ist das Loch. Jeder Bergmann weiß das.",
+    "en": "Wrong. It is a hole. Every miner knows that."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "kerze",
+   "bitte": {
+    "de": "Hier unten ist es finster. Bringst du mir eine Kerze für meinen Stollen?",
+    "en": "It is pitch dark down here. Will you bring me a candle for my tunnel?"
+   },
+   "dank": {
+    "de": "Gut. Wer dem Tío etwas bringt, auf den gibt der Berg acht.",
+    "en": "Good. The mountain watches over those who bring the Tío a gift."
+   }
+  },
+  "gespraech": null
+ },
+ "dark-elf": {
+  "name": {
+   "de": "Dunkelelf",
+   "en": "Dark Elf"
+  },
+  "hintergrund": {
+   "de": "Die nordischen Quellen nennen Dunkelelfen nur kurz. Ihr Reich aus Höhlenstädten stammt aus modernen Spielen und Romanen.",
+   "en": "Norse sources mention dark elves only briefly. Their realm of cave cities comes from modern games and novels."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Dunkelelfen sind Elfen, die mit Dunkelheit und der Welt unter der Erde verbunden werden. Der Name kommt aus der nordischen Mythologie, das heutige Bild fast ganz aus moderner Fantasy.",
+    "origin_and_history": "Der Isländer Snorri Sturluson schrieb im 13. Jahrhundert in seiner Prosa-Edda von zwei Arten Elfen: Die Lichtelfen seien »schöner als die Sonne«, die Dunkelelfen (dökkálfar) wohnten unter der Erde und seien »schwärzer als Pech«. Außer bei ihm kommen sie nur in einem späten Gedicht vor. Manche Forschende vermuten, dass er damit eigentlich die Zwerge meinte oder dass christliche Vorstellungen von Engeln des Lichts und der Finsternis mitspielten.",
+    "stories_and_traits": "Mehr erzählen die alten Texte über Dunkelelfen nicht. Das Spiel Dungeons & Dragons führte ab 1977 die Drow ein: Elfen, die in Höhlenstädten im »Underdark« leben, einem riesigen Netz aus Gängen unter der Erde. Das Wort Drow kommt von »trow«, einem Kobold aus Erzählungen der Orkney- und Shetlandinseln. Bekannt wurde der Drow Drizzt Do'Urden aus den Romanen von R. A. Salvatore, der sich vom Bösen in seinem Volk abwendet.",
+    "today": "Dunkelelfen gibt es in vielen Romanen und Spielen. Es gab Kritik daran, ein ganzes Volk mit dunkler Haut als von Geburt an böse zu zeigen. Die Macher von Dungeons & Dragons erklärten 2020, Drow seien so vielschichtig wie andere Völker auch.",
+    "think_about_it": "Sollte ein ganzes Volk in einer Geschichte von Geburt an böse sein? Was würde es interessanter machen?"
+   },
+   "en": {
+    "summary": "Dark elves are elves linked with darkness and the world below the earth. The name comes from Norse mythology, the image we know today almost entirely from modern fantasy.",
+    "origin_and_history": "In the 13th century the Icelander Snorri Sturluson wrote in his Prose Edda about two kinds of elves: the light elves are 'fairer than the sun', while the dark elves (dökkálfar) live under the earth and are 'blacker than pitch'. Apart from his book they appear only in one late poem. Some researchers think he really meant the dwarfs, or that Christian ideas of angels of light and darkness played a part.",
+    "stories_and_traits": "The old texts tell us nothing more about dark elves. From 1977 on, the game Dungeons & Dragons introduced the drow: elves who live in cave cities in the 'Underdark', a huge network of tunnels below the surface. The word drow comes from 'trow', a sprite in the folklore of the Orkney and Shetland islands. The drow Drizzt Do'Urden from R. A. Salvatore's novels became famous; he turns away from the evil in his people.",
+    "today": "Dark elves appear in many novels and games. There has been criticism of showing a whole dark-skinned people as evil by birth. In 2020 the makers of Dungeons & Dragons said that drow are just as complex as other peoples.",
+    "think_about_it": "Should a whole people in a story be evil by birth? What would make them more interesting?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Dökkálfar_and_Ljósálfar",
+   "https://en.wikipedia.org/wiki/Drow",
+   "https://en.wikipedia.org/wiki/Dark_elf"
+  ],
+  "korrekturen": "Die im Entwurf genannte Seite Dark_elf ist nur eine Begriffsklärung; gelesen wurden zusätzlich die Artikel zu Dökkálfar und Drow. Entwurf bestätigt (Snorri sagt wenig, die unterirdische Gesellschaft ist eine Erfindung der Spiele). Genauer gefasst: Dökkálfar stehen nur in der Prosa-Edda und einem späten Gedicht; svartálfar sind dort vermutlich Zwerge, deshalb im Text nicht als eigene Elfenart genannt. Der Schmiedehammer in `hilfe` ist eine Spielerfindung in Anlehnung an die Zwergen-Deutung.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wie beschreibt Snorri Sturluson die Dunkelelfen?",
+     "en": "How does Snorri Sturluson describe the dark elves?"
+    },
+    "antworten": {
+     "de": [
+      "Sie wohnen unter der Erde und sind »schwärzer als Pech«",
+      "Sie wohnen in den Wolken und sind unsichtbar",
+      "Sie wohnen im Meer und glänzen wie Silber"
+     ],
+     "en": [
+      "They live under the earth and are 'blacker than pitch'",
+      "They live in the clouds and are invisible",
+      "They live in the sea and shine like silver"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Woher kommt das Wort »Drow«?",
+     "en": "Where does the word 'drow' come from?"
+    },
+    "antworten": {
+     "de": [
+      "Von »trow«, einem Kobold der Orkney- und Shetlandinseln",
+      "Aus der Prosa-Edda von Snorri Sturluson",
+      "Aus einer erfundenen Elfensprache eines Romans"
+     ],
+     "en": [
+      "From 'trow', a sprite of the Orkney and Shetland islands",
+      "From Snorri Sturluson's Prose Edda",
+      "From an invented elf language in a novel"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Tief im Berg soll ein Volk wohnen, das kein Tageslicht mag und von dem die alten Bücher fast nichts verraten.",
+   "en": "Deep in the mountain a people is said to live that dislikes daylight and that the old books say almost nothing about."
+  },
+  "gruss": {
+   "de": "Du hast dich weit unter die Erde gewagt. Ob ich Freund oder Feind bin, hängt auch von dir ab.",
+   "en": "You have come a long way below the earth. Whether I am friend or foe depends on you as well."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich spreche ohne Mund und höre ohne Ohren. Ich habe keinen Körper, doch dein Ruf weckt mich in jeder Höhle. Was bin ich?",
+    "en": "I speak without a mouth and hear without ears. I have no body, but your call wakes me in every cave. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Das Echo",
+     "Der Wind",
+     "Der Schatten"
+    ],
+    "en": [
+     "An echo",
+     "The wind",
+     "A shadow"
+    ]
+   },
+   "geloest": {
+    "de": "Das Echo. Du hörst gut zu, das schätzen wir hier unten. Du darfst weitergehen.",
+    "en": "An echo. You listen well, and we value that down here. You may go on."
+   },
+   "falsch": {
+    "de": "Nein, es ist das Echo. Ruf einmal in den Gang, dann hörst du die Antwort.",
+    "en": "No, it is an echo. Call into the tunnel once and you will hear the answer."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "werkzeug",
+   "bitte": {
+    "de": "Mein Schmiedehammer ist zersprungen, und hier unten wächst kein Holz für einen neuen Stiel. Bringst du mir einen Hammer?",
+    "en": "My forge hammer has cracked, and no wood for a new handle grows down here. Will you bring me a hammer?"
+   },
+   "dank": {
+    "de": "Ein guter Hammer. Die Leute oben erzählen viel Schlechtes über uns, aber wir vergessen keinen Gefallen.",
+    "en": "A good hammer. People up above say many bad things about us, but we never forget a favour."
+   }
+  },
+  "gespraech": null
+ },
+ "enenra": {
+  "name": {
+   "de": "Enenra",
+   "en": "Enenra"
+  },
+  "hintergrund": {
+   "de": "Ein japanischer Yōkai aus Rauch. In den Schwaden eines Feuers sollen Gesichter erscheinen und wieder verschwinden.",
+   "en": "A Japanese yōkai made of smoke. Faces are said to appear and vanish again in the drifting smoke of a fire."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Enenra ist ein japanischer Yōkai aus Rauch. In den Rauchschwaden eines Feuers sollen menschenähnliche Gesichter erscheinen und wieder verschwinden.",
+    "origin_and_history": "Das Wesen stammt aus dem Bilderbuch Konjaku Hyakki Shūi des Künstlers Toriyama Sekien, das um 1781 erschien. Nach heutigem Wissen hat Sekien es selbst erfunden. Angeregt haben soll ihn eine Stelle im alten Buch Tsurezuregusa über den Rauch von Sommerfeuern. Der Name bedeutet etwa »Rauch wie leichter Stoff«.",
+    "stories_and_traits": "Enenra steigt aus Feuern auf, zum Beispiel aus den Feuern, in denen Bauern Erntereste verbrennen. Der Rauch weht dabei so zart wie Seide im Wind. Es heißt, nur ruhige Menschen mit reinem Herzen könnten Enenra sehen.",
+    "today": "Enenra steht heute in Sammlungen japanischer Geisterwesen. Manche bringen den Namen mit Enma in Verbindung, dem Richter der Toten; sicher ist das nicht.",
+    "think_about_it": "Welche Formen hast du schon in Rauch oder Wolken gesehen?"
+   },
+   "en": {
+    "summary": "Enenra is a Japanese yōkai made of smoke. Human-like faces are said to appear and vanish again in the drifting smoke of a fire.",
+    "origin_and_history": "The creature comes from the picture book Konjaku Hyakki Shūi by the artist Toriyama Sekien, published around 1781. As far as we know today, Sekien invented it himself. He is said to have been inspired by a passage in the old book Tsurezuregusa about the smoke of summer fires. The name means something like 'smoke like light fabric'.",
+    "stories_and_traits": "Enenra rises from fires, for example from the bonfires in which farmers burn what is left after the harvest. The smoke drifts in the wind as delicately as silk. It is said that only calm people with a pure heart can see Enenra.",
+    "today": "Today Enenra is found in collections of Japanese spirit beings. Some link the name with Enma, the judge of the dead, but that is not certain.",
+    "think_about_it": "What shapes have you seen in smoke or clouds?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Enenra",
+   "https://yokai.com/enenra/"
+  ],
+  "korrekturen": "Entwurf: »in den 1770er-Jahren gezeichnet« – die gelesenen Seiten nennen das Buch Konjaku Hyakki Shūi um 1781. Ergänzt: Sekien hat das Wesen laut yokai.com selbst erfunden, es ist keine alte Volkssage. Die Angaben zu Lagerfeuern und zum reinen Herzen sind in Wikipedia unbelegt, stehen aber auch bei yokai.com; im Text mit »es heißt« gekennzeichnet. Die Wikipedia-Angaben über zwei Arten von Enenra (geborene und verwandelte Menschen) sind unbelegt und wurden weggelassen. Der Satz über Spiele aus dem vorhandenen Wiki war nicht belegt und entfällt. Ein Bezug zu Höhlen ist nicht belegt (nur Spielkarte).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer hat Enenra nach heutigem Wissen erfunden?",
+     "en": "As far as we know today, who invented Enenra?"
+    },
+    "antworten": {
+     "de": [
+      "Der Künstler Toriyama Sekien",
+      "Der Dichter Matsuo Bashō",
+      "Der Maler Katsushika Hokusai"
+     ],
+     "en": [
+      "The artist Toriyama Sekien",
+      "The poet Matsuo Bashō",
+      "The painter Katsushika Hokusai"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wer soll Enenra sehen können?",
+     "en": "Who is said to be able to see Enenra?"
+    },
+    "antworten": {
+     "de": [
+      "Ruhige Menschen mit reinem Herzen",
+      "Nur Kinder unter sieben Jahren",
+      "Wer um Mitternacht ein Feuer anzündet"
+     ],
+     "en": [
+      "Calm people with a pure heart",
+      "Only children under seven",
+      "Anyone who lights a fire at midnight"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Am alten Lagerfeuer in der Höhle will jemand ein Gesicht im Rauch gesehen haben, das gleich wieder zerfloss.",
+   "en": "By the old campfire in the cave, someone claims to have seen a face in the smoke that melted away at once."
+  },
+  "gruss": {
+   "de": "Fffhh ... du siehst mich? Dann hast du wohl ein ruhiges Herz.",
+   "en": "Fffhh ... you can see me? Then you must have a calm heart."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Gibst du mir zu essen, lebe ich. Gibst du mir zu trinken, sterbe ich. Was bin ich?",
+    "en": "Feed me and I live. Give me a drink and I die. What am I?"
+   },
+   "antworten": {
+    "de": [
+     "Das Feuer",
+     "Eine Blume",
+     "Der Schnee"
+    ],
+    "en": [
+     "Fire",
+     "A flower",
+     "Snow"
+    ]
+   },
+   "geloest": {
+    "de": "Das Feuer, ja. Ohne Feuer gäbe es mich nicht. Geh nur, ich wehe dir aus dem Weg.",
+    "en": "Fire, yes. Without fire there would be no me. Go on, I will drift out of your way."
+   },
+   "falsch": {
+    "de": "Nein, es ist das Feuer. Sieh ihm einmal in Ruhe zu, dann siehst du auch mich.",
+    "en": "No, it is fire. Watch it calmly for a while and you will see me too."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "gorgon": {
+  "name": {
+   "de": "Gorgonen",
+   "en": "Gorgons"
+  },
+  "hintergrund": {
+   "de": "Drei Schwestern der griechischen Sage: Stheno, Euryale und Medusa. Wer sie ansah, wurde zu Stein. Nur Medusa war sterblich.",
+   "en": "Three sisters of Greek myth: Stheno, Euryale and Medusa. Whoever looked at them turned to stone. Only Medusa was mortal."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Gorgonen sind drei schreckliche Schwestern der griechischen Mythologie: Stheno, Euryale und Medusa. Wer sie ansah, wurde zu Stein.",
+    "origin_and_history": "Der Dichter Hesiod nennt sie Töchter der Meeresgottheiten Phorkys und Keto. Stheno und Euryale waren unsterblich, nur Medusa war sterblich. Ihr Name hängt mit dem griechischen Wort gorgós zusammen, das einen grimmigen, furchterregenden Blick beschreibt. Wohnen sollten sie am äußersten Rand der damals bekannten Welt.",
+    "stories_and_traits": "Frühe Bilder zeigen sie mit Schlangenhaaren, Flügeln, Hauern und herausgestreckter Zunge. Der Held Perseus bekam Hilfe von Hermes und Athene, sah Medusa nur im Spiegelbild seines Schildes an und schlug ihr den Kopf ab. Den Kopf gab er Athene, die ihn auf ihrem Brustschild trug. Solche Gorgonengesichter, Gorgoneion genannt, brachte man als Schutzzeichen an Tempeln, Schilden und Münzen an.",
+    "today": "Seit dem 5. Jahrhundert v. Chr. stellten Künstler die Gorgonen immer öfter als schöne junge Frauen dar. Medusa gehört bis heute zu den bekanntesten Gestalten der griechischen Sagen.",
+    "think_about_it": "Warum bringt man ein erschreckendes Gesicht an etwas an, das man schützen will?"
+   },
+   "en": {
+    "summary": "The Gorgons are three monstrous sisters of Greek mythology: Stheno, Euryale and Medusa. Whoever looked at them turned to stone.",
+    "origin_and_history": "The poet Hesiod calls them daughters of the sea deities Phorcys and Ceto. Stheno and Euryale were immortal; only Medusa was mortal. Their name is linked to the Greek word gorgós, which describes a grim, frightening look. They were said to live at the farthest edge of the world known at the time.",
+    "stories_and_traits": "Early pictures show them with snakes for hair, wings, tusks and a tongue sticking out. The hero Perseus had help from Hermes and Athena, looked at Medusa only in the reflection of his shield, and cut off her head. He gave the head to Athena, who wore it on her breastplate. Gorgon faces like this, called a Gorgoneion, were put on temples, shields and coins as a sign of protection.",
+    "today": "From the 5th century BC on, artists more and more often showed the Gorgons as beautiful young women. Medusa is still one of the best-known figures of Greek myth.",
+    "think_about_it": "Why would people put a frightening face on something they want to protect?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Gorgon",
+   "https://de.wikipedia.org/wiki/Gorgonen"
+  ],
+  "korrekturen": "Entwurf bestätigt (drei Schwestern, zwei unsterblich, Gorgoneion als Schutzzeichen). Der Satz des vorhandenen Wikis, Medusa gelte heute manchen als Figur, mit der man mitfühlt, stand nicht im gelesenen Teil der Seite und wurde weggelassen. Zum Wohnort nennen die Quellen verschiedene Orte (weit im Westen, bei Aischylos im Osten, später Libyen); im Text deshalb nur »am Rand der bekannten Welt«. Bezug zu Höhlen ist nicht belegt (nur Spielkarte).",
+  "fsk": 12,
+  "fsk_grund": "Die Enthauptung der Medusa wird erwähnt (ohne Einzelheiten).",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Welche der drei Gorgonen war sterblich?",
+     "en": "Which of the three Gorgons was mortal?"
+    },
+    "antworten": {
+     "de": [
+      "Medusa",
+      "Stheno",
+      "Euryale"
+     ],
+     "en": [
+      "Medusa",
+      "Stheno",
+      "Euryale"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie konnte Perseus Medusa ansehen, ohne zu Stein zu werden?",
+     "en": "How could Perseus look at Medusa without turning to stone?"
+    },
+    "antworten": {
+     "de": [
+      "Im Spiegelbild seines Schildes",
+      "Durch einen Schleier der Athene",
+      "Mit einer Binde vor den Augen"
+     ],
+     "en": [
+      "In the reflection of his shield",
+      "Through a veil from Athena",
+      "With a blindfold over his eyes"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Vor der Höhle stehen seltsam echte Steinfiguren, und alle schauen erschrocken in dieselbe Richtung.",
+   "en": "Outside the cave stand strangely lifelike stone figures, all looking in the same direction in alarm."
+  },
+  "gruss": {
+   "de": "Sieh mich an, wenn du dich traust. Die meisten trauen sich nur einmal.",
+   "en": "Look at me if you dare. Most only dare once."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "kalku": {
+  "name": {
+   "de": "Kalku",
+   "en": "Kalku"
+  },
+  "hintergrund": {
+   "de": "In der Überlieferung der Mapuche jemand, der mit schädlicher Magie arbeitet. Gegenstück zur heilenden Machi.",
+   "en": "In Mapuche tradition, someone who works harmful magic. The counterpart of the healing machi."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Kalku ist in der Überlieferung der Mapuche in Chile und Argentinien ein Zauberer oder eine Zauberin, die mit schädlichen Kräften arbeitet.",
+    "origin_and_history": "Die Vorstellung gehört zur Kultur der Mapuche. Das Wort selbst soll aus dem Puquina stammen, einer Sprache der Zentralanden. Dem Kalku steht die Machi gegenüber, eine Heilerin oder ein Heiler, die meist Gutes bewirken.",
+    "stories_and_traits": "Es heißt, ein Kalku arbeite mit Wekufe zusammen, schädlichen Geistern. Zu seinen Dienern zählen der Anchimayen und der Chonchon; der Chonchon gilt als magische Gestalt eines besonders mächtigen Kalku. Meist wird die Rolle vererbt. Aber auch eine Machi kann zum Kalku werden, wenn sie das Admapu missachtet, die Regeln der Mapuche.",
+    "today": "Im chilenisch-brasilianischen Trickfilm »Nahuel and the Magic Book« von 2020 ist ein Kalku der Gegenspieler. Die Vorstellung gehört zu einer Kultur, die bis heute lebt; darum spricht man mit Respekt darüber.",
+    "think_about_it": "Dasselbe Wissen kann heilen oder schaden. Fällt dir ein Beispiel aus unserer Zeit ein?"
+   },
+   "en": {
+    "summary": "In the tradition of the Mapuche of Chile and Argentina, a kalku is a sorcerer or sorceress who works with harmful powers.",
+    "origin_and_history": "The idea belongs to the culture of the Mapuche people. The word itself is said to come from Puquina, a language of the Central Andes. The opposite of the kalku is the machi, a healer who mostly does good.",
+    "stories_and_traits": "It is said that a kalku works with wekufe, harmful spirits. Its servants include the Anchimayen and the Chonchon; the Chonchon counts as the magical form of an especially powerful kalku. The role is usually inherited. But a machi can also become a kalku by ignoring the admapu, the rules of the Mapuche.",
+    "today": "In the 2020 Chilean-Brazilian animated film 'Nahuel and the Magic Book', a kalku is the villain. The idea belongs to a culture that is alive today, so people speak about it with respect.",
+    "think_about_it": "The same knowledge can heal or harm. Can you think of an example from our own time?"
+   }
+  },
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Kalku"
+  ],
+  "korrekturen": "Entwurf und vorhandenes Wiki bestätigt (schädliche Magie, Gegenstück zur Machi, Wekufe, Vererbung, Film). Die Aussage, Krankheit und Unglück seien Kalku angelastet worden, was zu Gewalt führen konnte, steht nicht auf der gelesenen Seite und wurde weggelassen. Ergänzt: Herkunft des Wortes aus dem Puquina, Diener Anchimayen und Chonchon. Bezug zu Höhlen ist nicht belegt (nur Spielkarte). Begegnung von duel auf riddle geändert: Der Kalku ist eine menschliche Rolle in der bis heute gelebten Glaubenswelt der Mapuche und kein heiliges Wesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": {
+     "de": "Wer ist bei den Mapuche das Gegenstück zum Kalku?",
+     "en": "Who is the counterpart of the kalku among the Mapuche?"
+    },
+    "antworten": {
+     "de": [
+      "Die Machi",
+      "Der Chonchon",
+      "Der Anchimayen"
+     ],
+     "en": [
+      "The machi",
+      "The Chonchon",
+      "The Anchimayen"
+     ]
+    }
+   },
+   {
+    "frage": {
+     "de": "Wie wird jemand meistens zum Kalku?",
+     "en": "How does someone usually become a kalku?"
+    },
+    "antworten": {
+     "de": [
+      "Die Rolle wird vererbt",
+      "Durch eine Wahl im Dorf",
+      "Durch eine Prüfung im Wald"
+     ],
+     "en": [
+      "The role is inherited",
+      "By a vote in the village",
+      "By a test in the forest"
+     ]
+    }
+   }
+  ],
+  "spur": {
+   "de": "Man erzählt von jemandem, der viel über Kräuter und Geister weiß, aber dieses Wissen nicht zum Heilen nutzt.",
+   "en": "People tell of someone who knows a great deal about herbs and spirits but does not use that knowledge to heal."
+  },
+  "gruss": {
+   "de": "Du suchst mich? Die meisten gehen mir lieber aus dem Weg.",
+   "en": "You are looking for me? Most people would rather keep out of my way."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Es gehört dir ganz allein, und doch benutzen es andere viel öfter als du. Was ist es?",
+    "en": "It belongs to you alone, and yet others use it far more often than you do. What is it?"
+   },
+   "antworten": {
+    "de": [
+     "Dein Name",
+     "Dein Schatten",
+     "Dein Spiegelbild"
+    ],
+    "en": [
+     "Your name",
+     "Your shadow",
+     "Your reflection"
+    ]
+   },
+   "geloest": {
+    "de": "Dein Name, so ist es. Du bist klüger, als ich dachte. Geh, und behalte ihn gut.",
+    "en": "Your name, quite so. You are cleverer than I thought. Go, and keep it safe."
+   },
+   "falsch": {
+    "de": "Nein. Es ist dein Name. Denk darüber nach, wem du ihn nennst.",
+    "en": "No. It is your name. Think about who you give it to."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ }
+}

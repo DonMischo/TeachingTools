@@ -31,7 +31,7 @@ def schwimmer(ky, kz, r, z):
     k = ky + r * 0.2
     return ([("koerper", (0, k, z - 0.2), (0, k, z), None),
              ("kopf", (0, k, z), (0, ky - r * 1.05, kz), "koerper")]
-            + kette("schwanz", [V(0, k, z), V(0, ky + r * 1.2, z + 0.01), V(0, ky + r * 1.9, z + 0.04), V(0, ky + r * 2.6, z + 0.08)])
+            + kette("schwanz", [V(0, k, z), V(0, ky + r * 1.2, z + 0.02), V(0, ky + r * 2.0, z + 0.06), V(0, ky + r * 2.65, z + 0.18)])
             + paar("flosse", (r * 0.55, ky + r * 0.4, z - 0.1), (r * 1.2, ky + r * 0.45, z - 0.2)))
 
 def vierbeiner(vorn, hinten, y_vorn, y_hinten, hoehe):
@@ -62,7 +62,8 @@ SKELETTE = {
     "dog": CHIBI + kette("schwanz", [V(0, 0.28, 0.33), V(0, 0.4, 0.56)]),
     "fox": rumpf((0, 0.08, 0.18), (0, 0.0, 0.62), (0, -0.02, 1.3)) + vierbeiner(0.13, 0.16, -0.1, 0.17, 0.33)
            + kette("schwanz", [V(0, 0.3, 0.34), V(0, 0.5, 0.5), V(0, 0.64, 0.76), V(0, 0.67, 1.0), V(0, 0.63, 1.2)]),
-    "panda": CHIBI, "koala": CHIBI, "cow": CHIBI, "hedgehog": CHIBI, "turtle": CHIBI,
+    "panda": CHIBI, "koala": CHIBI, "hedgehog": CHIBI, "turtle": CHIBI,
+    "cow": CHIBI + kette("schwanz", [V(0, 0.3, 0.3), V(0, 0.38, 0.18), V(0, 0.4, 0.05)]),
     "pig": CHIBI,
     "tiger": CHIBI + kette("schwanz", [V(0, 0.28, 0.3), V(0, 0.48, 0.38), V(0, 0.56, 0.55), V(0, 0.52, 0.74)]),
     "lion": CHIBI + kette("schwanz", [V(0, 0.28, 0.3), V(0, 0.48, 0.36), V(0, 0.62, 0.5)]),

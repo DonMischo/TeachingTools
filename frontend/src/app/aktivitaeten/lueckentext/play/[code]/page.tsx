@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import {
   DndContext, useDraggable, useDroppable, DragEndEvent,
@@ -12,6 +12,8 @@ import { useGuestSession } from "@/hooks/useGuestSession";
 import { useAuth } from "@/contexts/AuthContext";
 import { api, LueckentextBoard, LueckentextBoardGap } from "@/lib/api";
 import { krabbeln } from "@/lib/krabbler";
+import { SIM_STATIONEN, SimVollbild } from "@/components/exitgame/SimStation";
+import { satzUmLuecke } from "@/lib/lueckentext/satz";
 
 type Phase = "join" | "waiting" | "active" | "finished";
 
@@ -54,6 +56,18 @@ export default function LueckentextPlayPage() {
   const [gapValues, setGapValues] = useState<Record<string, string>>({});
   // Gap whose word list is open on phones (see WordPicker).
   const [pickerGap, setPickerGap] = useState<string | null>(null);
+  // Gap whose simulation is open full screen (a tool beside the gap, as at
+  // TaskCrawler tasks). Closing it puts the focus back on that gap.
+  const [simGap, setSimGap] = useState<string | null>(null);
+  const zurLuecke = useCallback(() => {
+    const id = simGap;
+    setSimGap(null);
+    if (!id) return;
+    requestAnimationFrame(() => {
+      const huelle = Array.from(document.querySelectorAll<HTMLElement>("[data-luecke]")).find((el) => el.dataset.luecke === id);
+      huelle?.querySelector<HTMLElement>("input, button:not([data-sim-knopf])")?.focus();
+    });
+  }, [simGap]);
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // Auto-rejoin if we have a saved session for this code.
@@ -239,6 +253,7 @@ export default function LueckentextPlayPage() {
                   }
                 }}
                 onSubmit={(text) => placeWord(gap.id, text)}
+                onOpenSim={() => setSimGap(gap.id)}
               />
             );
           })}
@@ -272,6 +287,15 @@ export default function LueckentextPlayPage() {
           words={remainingWords(wordBankOrder, usedUpWords)}
           onPick={(word) => { placeWord(pickerGap, word); setPickerGap(null); }}
           onClose={() => setPickerGap(null)}
+        />
+      )}
+
+      {simGap && gapsById.get(simGap)?.sim && (
+        <SimVollbild
+          sim={gapsById.get(simGap)!.sim!}
+          frage={satzUmLuecke(board.text, simGap) || undefined}
+          zurueck="✓ Zurück zur Lücke"
+          onClose={zurLuecke}
         />
       )}
     </DndContext>
@@ -352,8 +376,29 @@ function WordChip({ index, word, selected, onClick }: { index: number; word: str
   );
 }
 
+/** Sim icon beside a gap: always visible (hover does not exist on phones), in
+ *  the accent colour until the gap is solved, quieter afterwards. */
+function SimSymbol({ tool, solved, onOpen, onPress }: { tool: string; solved: boolean; onOpen: () => void; onPress: () => void }) {
+  const eintrag = SIM_STATIONEN[tool];
+  if (!eintrag) return null;
+  return (
+    <button
+      type="button"
+      data-sim-knopf=""
+      onPointerDown={onPress}
+      onClick={onOpen}
+      title={`${eintrag.name} öffnen – Hilfsmittel für diese Lücke`}
+      aria-label={`${eintrag.name} öffnen`}
+      className={`inline-flex items-center justify-center w-7 h-7 shrink-0 rounded-full border-2 text-sm leading-none transition-colors ${
+        solved ? "border-line opacity-60 hover:opacity-100" : "border-accent bg-accent/10 hover:bg-accent/20"}`}
+    >
+      {eintrag.icon}
+    </button>
+  );
+}
+
 function Gap({
-  gap, value, onChange, attempt, selectedWord, onSelectSlot, onSubmit,
+  gap, value, onChange, attempt, selectedWord, onSelectSlot, onSubmit, onOpenSim,
 }: {
   gap: LueckentextBoardGap;
   value: string;
@@ -362,6 +407,7 @@ function Gap({
   selectedWord: string | null;
   onSelectSlot: () => void;
   onSubmit: (text: string) => void;
+  onOpenSim: () => void;
 }) {
   const matchClass =
     attempt?.match === "exact" ? "border-green-500 bg-green-500/10 text-green-600"
@@ -371,9 +417,24 @@ function Gap({
 
   const { setNodeRef, isOver } = useDroppable({ id: gap.id });
 
+  // Pressing the sim icon must not hand in a half-typed free-text answer via
+  // the input's blur — that would count as a (wrong) attempt.
+  const zumWerkzeug = useRef(false);
+  const werkzeug = gap.sim ? (
+    <SimSymbol tool={gap.sim.tool} solved={!!attempt?.solved}
+      onPress={() => { zumWerkzeug.current = true; }}
+      onOpen={() => { zumWerkzeug.current = false; onOpenSim(); }} />
+  ) : null;
+
+  const rueckmeldung = <>
+    {attempt?.match === "near" && <span className="text-xs text-amber-600">fast richtig!</span>}
+    {attempt?.revealed && attempt.hint && <span className="text-xs text-muted">{attempt.hint}</span>}
+  </>;
+
   if (gap.type === "word_bank") {
     return (
-      <span className="inline-flex flex-col items-center align-middle mx-1">
+      <span data-luecke={gap.id} className="inline-flex flex-col items-center align-middle mx-1">
+        <span className="inline-flex items-center gap-1">
         {/* A real button, not a clickable span: on phones this is how a word
             gets picked at all, so it needs a name and the keyboard. */}
         <button
@@ -388,16 +449,17 @@ function Gap({
         >
           {value || " "}
         </button>
-        {attempt?.match === "near" && <span className="text-xs text-amber-600">fast richtig!</span>}
-        {attempt?.revealed && attempt.hint && <span className="text-xs text-muted">{attempt.hint}</span>}
+        {werkzeug}
+        </span>
+        {rueckmeldung}
       </span>
     );
   }
 
   if (gap.type === "multiple_choice") {
     return (
-      <span className="inline-flex flex-col items-center align-middle mx-1 gap-1">
-        <span className="inline-flex gap-1 flex-wrap justify-center">
+      <span data-luecke={gap.id} className="inline-flex flex-col items-center align-middle mx-1 gap-1">
+        <span className="inline-flex gap-1 flex-wrap justify-center items-center">
           {/* Only the option the student actually picked carries the verdict —
               colouring every button green would read as "all of them fit". */}
           {(gap.choices ?? []).map((choice) => (
@@ -409,21 +471,27 @@ function Gap({
               {choice}
             </button>
           ))}
+          {werkzeug}
         </span>
-        {attempt?.match === "near" && <span className="text-xs text-amber-600">fast richtig!</span>}
-        {attempt?.revealed && attempt.hint && <span className="text-xs text-muted">{attempt.hint}</span>}
+        {rueckmeldung}
       </span>
     );
   }
 
   // free_type
   return (
-    <span className="inline-flex flex-col items-center align-middle mx-1">
+    <span data-luecke={gap.id} className="inline-flex flex-col items-center align-middle mx-1">
+      <span className="inline-flex items-center gap-1 max-w-full">
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => { if (e.key === "Enter") onSubmit(value); }}
-        onBlur={() => { if (value) onSubmit(value); }}
+        onFocus={() => { zumWerkzeug.current = false; }}
+        onBlur={(e) => {
+          const ziel = e.relatedTarget as HTMLElement | null;
+          if (zumWerkzeug.current || ziel?.hasAttribute("data-sim-knopf")) return;
+          if (value) onSubmit(value);
+        }}
         // Grows with what's typed instead of clipping long answers at a fixed
         // width — the minimum keeps an empty gap visible as a gap.
         style={{ width: `${Math.min(Math.max(value.length + 2, 8), 28)}ch` }}
@@ -432,8 +500,9 @@ function Gap({
         // Freitext: eine Schreiblinie statt eines Kastens.
         className={`inline-block max-w-full px-1 py-0.5 rounded-none border-0 border-b-2 text-center bg-transparent placeholder:text-muted focus:outline-hidden focus:bg-accent/5 ${matchClass}`}
       />
-      {attempt?.match === "near" && <span className="text-xs text-amber-600">fast richtig!</span>}
-      {attempt?.revealed && attempt.hint && <span className="text-xs text-muted">{attempt.hint}</span>}
+      {werkzeug}
+      </span>
+      {rueckmeldung}
     </span>
   );
 }

@@ -90,6 +90,12 @@ def burg():
     r.weg([(6, 17), (6, 9)])
     r.weg([(9, 17), (9, 25)])
     r.runde_baeume(5, 2, 14)
+    # Mehrere Wege in jedes Gebiet (nach dem Streuen, damit der Rest der Karte gleich bleibt):
+    # Burg mit Toren im Norden und Süden, Vorburg mit Toren nach Norden (Weg zum Pass), Süden (Weg zum Friedhof) und Osten (ins Umland)
+    oeffnen(r, [(24, 5), (25, 5), (24, 28), (25, 28)], "s")
+    oeffnen(r, [(39, 3), (39, 30), (46, 12), (46, 13)], "s")
+    r.weg([(32, 1), (39, 1), (39, 2)])
+    oeffnen(r, [(47, 12), (47, 13)], ",")
     start = (2, 17)
     n = r.zuwachsen(start)
     gebiete = {"ruins": [1, 1, 15, r.H - 2], "halls": [16, 1, 32, r.H - 2], "towers": [33, 1, r.B - 2, r.H - 2]}

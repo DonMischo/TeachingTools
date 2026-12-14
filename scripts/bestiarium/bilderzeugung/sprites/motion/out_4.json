@@ -1,0 +1,842 @@
+{
+ "behemoth": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the head held low and calm.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly with its huge flanks, chews the grass and flicks its cedar-like tail.",
+  "special": "plants its thick legs, lifts its head high and lets out a deep bellow that shakes its body, then returns to the starting pose."
+ },
+ "black-shuck-barghest": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the head level.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the shaggy fur ruffling, ears twitching and the tail swaying slowly.",
+  "special": "throws its head back and gives a long soft howl with the amber eyes glowing brighter, then returns to the starting pose."
+ },
+ "buda": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the head turned slightly forward.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, turns its head slowly and the faint smoky apron wisps drift.",
+  "special": "rises on its strong shoulders, lifts its head and the amulet glints while the smoky apron swirls, then returns to the starting pose."
+ },
+ "bulgasari": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the trunk hanging relaxed.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the trunk swaying gently and the bull-like tail flicking.",
+  "special": "raises its trunk high and trumpets with a mighty stomp of its front feet, then returns to the starting pose."
+ },
+ "c-n-annwn": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the whole pack visible side by side, heads held level.",
+  "walk": "trots to the right together in a lively gait, legs swinging far forward and back, the pale fur flowing; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathe calmly, ears flicking and the pale fur stirring softly.",
+  "special": "all tilt their heads back and howl together while the red ears glow brighter, then returns to the starting pose."
+ },
+ "c-s-th": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the plaited tail coiled on its back.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, ears twitching and the fur stirring.",
+  "special": "stretches into a playful bow, then stands tall and gives a deep bark with a ripple through the green coat, then returns to the starting pose."
+ },
+ "cactus-cat": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the branching tail raised.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "blinks sleepily, ears twitching and the thorny tail swaying slightly.",
+  "special": "stretches long with a big yawn, the spiny tail fanning out wide, then returns to the starting pose."
+ },
+ "cadejo": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the head held gently.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the shaggy coat swaying and the blue eyes glowing softly.",
+  "special": "rears slightly and shakes its coat so it shines brighter in a soft glow, then returns to the starting pose."
+ },
+ "carbuncle": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the bushy tail curved behind.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes softly, ears twitching and the red gem on its forehead pulsing gently.",
+  "special": "lifts its head and the red gem glows brightly, sending out a soft pulse of light, then returns to the starting pose."
+ },
+ "cat-s-th": {
+  "side": "sitting upright in strict side profile with the front legs straight and the tail curled around its feet.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the whiskers twitching and the tail tip flicking.",
+  "special": "stretches its front paws forward in a deep bow, then sits tall and the green eyes flash brighter, then returns to the starting pose."
+ },
+ "chimera": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the lion head forward, the goat head rising from the back and the snake tail curving behind.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the goat head turning, the snake tail swaying and small flames flickering.",
+  "special": "rears up on its hind legs and roars while a puff of flame blows from the lion's mouth, then returns to the starting pose."
+ },
+ "chupacabra": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the snout forward.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the large ears turning and the back spines rising and falling.",
+  "special": "sniffs the air, raises its head and rises tall as the spines ruffle along its back, then returns to the starting pose."
+ },
+ "coca": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the long tail curling behind.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the head nodding, smoke drifting from the ears and the tail swaying.",
+  "special": "rears up and opens its jaws wide in a big friendly roar while smoke puffs from its ears, then returns to the starting pose."
+ },
+ "coyote": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the bushy tail low.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, ears turning and the tail swaying with a mischievous grin.",
+  "special": "throws its head back and howls with the whole body stretching, then returns to the starting pose."
+ },
+ "dahu": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the legs on one side shorter than the other.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, chews, ears twitching and the shaggy coat swaying.",
+  "special": "lifts its head proudly and gives a bleat while hopping on its uneven legs once, then returns to the starting pose."
+ },
+ "dakshin-rai": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the head held high and dignified.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the tail swaying and the whiskers twitching.",
+  "special": "rears up and gives a mighty roar while the golden ornament gleams, then returns to the starting pose."
+ },
+ "drekavac": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the long thin legs straight.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the ragged mane stirring and the ears twitching.",
+  "special": "stretches its neck up and lets out a long eerie but gentle howl with the eyes glowing brighter, then returns to the starting pose."
+ },
+ "drop-bear": {
+  "side": "perched on a branch in strict side profile, the chunky body sitting with big paws gripping the branch.",
+  "walk": "shuffles to the right along the branch with big paws gripping and swinging forward, the body bobbing; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, ears twitching, blinking and chewing playfully.",
+  "special": "spreads its arms wide, bares its playful teeth and gives a big cartoonish roar, then returns to the starting pose."
+ },
+ "easter-bunny": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the long ears upright and the basket on its back.",
+  "walk": "hops to the right in lively bounds, hind legs pushing off and landing, ears flopping and the basket bouncing; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the ears twitching and the nose wiggling.",
+  "special": "rears up on its hind legs, ears standing tall and the basket of eggs sparkling, then returns to the starting pose."
+ },
+ "enfield": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the eagle talons as forelegs and the bushy tail low.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the fox ears turning and the tail swaying.",
+  "special": "rears up proudly on its hind legs with the head lifted in a noble heraldic pose, then returns to the starting pose."
+ },
+ "fenrir": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the head held high.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the thick fur stirring and the silvery ribbon shimmering.",
+  "special": "throws its head back and howls, the silver ribbon glowing brighter, then returns to the starting pose."
+ },
+ "garm": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the chain hanging from its neck.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the chain swaying and the pale eyes glowing softly.",
+  "special": "rears its head back and gives a deep noble howl with the chain rattling, then returns to the starting pose."
+ },
+ "glashtyn": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the wet mane flowing.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the wet mane and seaweed hair swaying and the tail swishing.",
+  "special": "rears up on its hind legs with a loud whinny, the wet mane flying, then returns to the starting pose."
+ },
+ "haetae": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the head upright with the bell on its neck.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the curly mane swaying and the bell swinging a little.",
+  "special": "rears up and gives a mighty roar, the bell ringing and the scales gleaming, then returns to the starting pose."
+ },
+ "hinn": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the smoke tail wisping behind.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the ears twitching and the smoky tail drifting.",
+  "special": "lifts its head and howls as the smoke swirls up and the amber eyes glow brighter, then returns to the starting pose."
+ },
+ "hodag": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the spiked tail behind.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the toothy grin shifting and the back spines rising a little.",
+  "special": "stomps its short legs, throws back its head and gives a big goofy roar, then returns to the starting pose."
+ },
+ "jackalope": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the long ears and antlers upright.",
+  "walk": "hops to the right in lively bounds, hind legs pushing off and landing, ears flopping; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the ears twitching and the nose wiggling.",
+  "special": "rears up on its hind legs with ears and antlers tall and gives a cheerful little jump, then returns to the starting pose."
+ },
+ "kachima": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the long tail behind.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the owl eyes blinking, the ears turning and the tail swaying.",
+  "special": "turns its head slowly toward the viewer and rises tall as its dark fur shimmers in soft light, then returns to the starting pose."
+ },
+ "kamaitachi": {
+  "side": "standing on four legs in strict side profile, all four legs visible, riding a small whirlwind of leaves.",
+  "walk": "runs to the right in lively bounds on the whirling leaves, legs swinging far forward and back; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly while the leaves swirl gently and the long body sways.",
+  "special": "spins up the whirlwind of leaves faster and rises tall on its legs, the sickle claws gleaming, then returns to the starting pose."
+ },
+ "karkadann": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the single nose horn forward.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the ears twitching and the tail flicking.",
+  "special": "lowers its head and stomps, then lifts its head high and snorts a puff of dust, then returns to the starting pose."
+ },
+ "kasha": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the forked tail curling behind.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the two tail tips swaying and the gentle flames flickering.",
+  "special": "arches its back, the forked tail fanning out and the flames flaring brighter, then returns to the starting pose."
+ },
+ "kludde": {
+  "side": "standing upright on its hind legs in strict side profile, the arms hanging relaxed and the chain on its ankle.",
+  "walk": "walks briskly to the right on its hind legs with big exaggerated strides, knees lifting high, arms swinging and the chain rattling; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the shaggy fur stirring and the chain swaying slightly.",
+  "special": "throws its head back and howls while the red eyes glow brighter and the chain rattles, then returns to the starting pose."
+ },
+ "lindwurm": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the long heavy tail trailing behind.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the head swaying and the tail swinging slightly.",
+  "special": "rears up on its hind legs and gives a noble roar, then returns to the starting pose."
+ },
+ "long-chinese-dragon": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, all four clawed legs visible and not coiled upright.",
+  "walk": "glides to the right with its four legs striding and the long body undulating in large smooth waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the whiskers and mane flowing and the body swaying in a gentle wave.",
+  "special": "raises its head high and the pearl glows brighter as the mane and whiskers flare, then returns to the starting pose."
+ },
+ "mangus": {
+  "side": "standing on four legs in strict side profile, all four legs visible, all the horned heads upright on their thick necks.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the heads turning and the mane swaying.",
+  "special": "rears up, all heads lifting and roaring together, then returns to the starting pose."
+ },
+ "mausebaer": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the tail with the star lying behind.",
+  "walk": "toddles to the right with quick little steps, tiny paws patting, the fluffy body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes softly, the ears twitching and the star on the tail twinkling.",
+  "special": "sits up, wiggles and the star on the tail sparkles brightly, then returns to the starting pose."
+ },
+ "mishipeshu-underwater-panther": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the long tail trailing behind.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the spiny ridge rising and falling and the tail swaying.",
+  "special": "rears up and gives a deep roar while the copper scales gleam, then returns to the starting pose."
+ },
+ "mngwa": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the head level.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the whiskers and short mane stirring and the tail flicking.",
+  "special": "rears up on its hind legs and gives a deep growl, then returns to the starting pose."
+ },
+ "mo-o": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the long tail trailing behind.",
+  "walk": "walks to the right with its short legs striding, the long body and tail undulating from side to side; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the head turning, the crest rising and falling and the ferns swaying.",
+  "special": "lifts its head and body tall, the crest fanning out and the ferns waving, then returns to the starting pose."
+ },
+ "mokele-mbembe": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the long neck raised and the thick tail behind.",
+  "walk": "walks to the right with slow heavy strides, the long neck bobbing and the thick tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the long neck swaying and the tail swinging gently.",
+  "special": "raises its long neck high and gives a deep gentle call, then returns to the starting pose."
+ },
+ "mu-u-u": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the long neck and tail stretched out.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head swaying and the tail swaying gently.",
+  "special": "rears up and raises its horned head, the golden relief gleaming, then returns to the starting pose."
+ },
+ "mula-sem-cabe-a": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the fire burning where the head would be.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the flame head and flaming mane flickering and the tail swishing.",
+  "special": "rears up on its hind legs while the flames flare high, then returns to the starting pose."
+ },
+ "nandi-bear-chemosit": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the high front shoulders and sloping back.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the shaggy fur stirring and the small ears twitching.",
+  "special": "rises up on its hind legs and gives a deep growl, then returns to the starting pose."
+ },
+ "nekomata-bakeneko": {
+  "side": "standing upright on its hind legs in strict side profile, the two tails curling behind and the arms relaxed.",
+  "walk": "walks briskly to the right on its hind legs in a dancing gait, knees lifting, arms swinging and both tails swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the two tails swaying and the head cloth fluttering.",
+  "special": "dances in a graceful spin, the two tails fanning out and the green eyes glowing brighter, then returns to the starting pose."
+ },
+ "nian": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the head held high.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the shaggy fur swaying and the tail swishing.",
+  "special": "rears up and roars cheerfully, the golden decorations shining, then returns to the starting pose."
+ },
+ "nuckelavee": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the man-like upper body upright on the horse back, the long arms hanging.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the upper body swaying, the long arms moving and the horse tail swishing.",
+  "special": "rears up on the hind legs, the upper body rising tall with the arms spread wide, then returns to the starting pose."
+ },
+ "nue": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the snake tail curving behind.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the monkey face turning and the snake tail swaying.",
+  "special": "rises tall, the snake tail rearing up and the monkey face giving a mysterious call, then returns to the starting pose."
+ },
+ "nuggle": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the wheel-like tail tucked between the hind legs.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the white mane swaying, the ears twitching and the seaweed wrap swaying.",
+  "special": "rears up on its hind legs with a loud whinny, the white mane flying, then returns to the starting pose."
+ },
+ "p-ca": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the long mane and tail flowing.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the mane swaying, the ears turning and the tail swishing.",
+  "special": "rears up on its hind legs with a loud whinny and the golden eyes and shimmer glow brighter, then returns to the starting pose."
+ },
+ "pixiu": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the wings folded neatly on its back and the antler raised.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the curled mane swaying and the feathered wings fluttering slightly.",
+  "special": "spreads its feathered wings wide with a proud roar, then returns to the starting pose."
+ },
+ "rabbit-bear": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the long ears upright.",
+  "walk": "waddles to the right with quick bouncy steps, the chubby body bobbing and the long ears flopping; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes softly, the ears twitching and the fluffy tail wiggling.",
+  "special": "rises on its hind legs, ears standing tall and the paws raised in a cheerful wave, then returns to the starting pose."
+ },
+ "rasselbock": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the pointed antlers upright.",
+  "walk": "hops to the right in lively bounds, hind legs pushing off and landing, ears flopping; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the ears twitching and the nose wiggling.",
+  "special": "rises on its hind legs, lifts its head with the antlers high and gives a shy little jump, then returns to the starting pose."
+ },
+ "ratatoskr": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the big fluffy tail curved up behind.",
+  "walk": "bounds to the right in quick lively leaps, legs swinging far forward and back and the big tail waving; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes quickly, the tufted ears twitching and the tail flicking.",
+  "special": "rears up on its hind legs, tail fanning out and the scroll fluttering, then chatters loudly, then returns to the starting pose."
+ },
+ "rolling-calf": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the chain trailing behind.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the chain swaying and the gentle flames flickering.",
+  "special": "rears up and bellows as the flames flare brighter and the chain rattles, then returns to the starting pose."
+ },
+ "schimmelreiter": {
+  "side": "a ghostly white horse in strict side profile with its rider sitting upright in the saddle, the horse standing on four legs with all four legs visible.",
+  "walk": "the horse trots to the right in a lively gait, legs swinging far forward and back, the rider bobbing and the long coat flowing; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the horse mane swaying and the long coat of the rider fluttering softly.",
+  "special": "the horse rears up on its hind legs while the rider holds on, coat flying and the glow brightening, then returns to the starting pose."
+ },
+ "sigbin": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the head low and the thin whip-like tail raised.",
+  "walk": "walks to the right with quick steps, the head low and the floppy ears swaying and the thin tail flicking; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the large floppy ears swaying and the thin tail flicking.",
+  "special": "flaps its large ears wide and flicks the whip-like tail high in the air, then returns to the starting pose."
+ },
+ "skoll-hati": {
+  "side": "standing on four legs in strict side profile, all four legs visible, both wolves visible one behind the other in strict side profile, heads held high.",
+  "walk": "run to the right together in long stretching bounds, legs swinging far forward and back and the fur streaming; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathe calmly, the thick fur stirring and the eyes glowing softly.",
+  "special": "both throw their heads back and howl while the eyes glow brighter, then returns to the starting pose."
+ },
+ "snow-lion": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the turquoise tail curled up behind.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the turquoise mane and fur tufts swaying like clouds.",
+  "special": "leaps up lightly with a joyful roar and the turquoise mane flying, then returns to the starting pose."
+ },
+ "tatzelwurm": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the thick body low with its short legs visible.",
+  "walk": "crawls to the right on its short legs, the thick body undulating gently; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the whiskers twitching and the body swaying slightly.",
+  "special": "rears up the front of its body and opens its cat-like mouth wide in a hiss, then returns to the starting pose."
+ },
+ "thu-ng-lu-ng": {
+  "side": "standing in strict side profile with the long body stretched out horizontally, all four short legs visible and the head raised.",
+  "walk": "crawls to the right on its four short legs while the long body and tail undulate in smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head turning slowly and the crest rising and falling.",
+  "special": "lifts its head high and opens its crocodile-like jaws in a calm roar, then returns to the starting pose."
+ },
+ "tiangou": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the comet-like tail streaming behind.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the cloud mane drifting and the star tail twinkling.",
+  "special": "throws its head back and howls while the tail blazes like a comet, then returns to the starting pose."
+ },
+ "tsen": {
+  "side": "a red horse in strict side profile standing on four legs with all four legs visible, the red-armoured rider sitting upright in the saddle with the spear and lasso.",
+  "walk": "the horse trots to the right in a lively gait, legs swinging far forward and back, the rider bobbing and the cloak flowing; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the red cloak fluttering and the red smoke drifting.",
+  "special": "the horse rears up while the rider raises one arm and the red flames and smoke swirl brighter, then returns to the starting pose."
+ },
+ "wampus-cat": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the long tail low.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the whiskers twitching and the green-yellow eyes glowing.",
+  "special": "crouches then rises tall and gives a deep, mysterious yowl, then returns to the starting pose."
+ },
+ "wild-hunt": {
+  "side": "standing on four legs in strict side profile, all four legs visible, the whole procession visible: riders on pale horses with hounds, all in strict side profile.",
+  "walk": "the whole procession trots to the right together, horses and hounds legs swinging far forward and back, cloaks streaming; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the cloaks and manes fluttering like silver mist and the hounds' tails swaying.",
+  "special": "the leader raises one arm, the horses rear and the silver mist swirls brightly around all of them, then returns to the starting pose."
+ },
+ "zmey-gorynych": {
+  "side": "standing on four legs in strict side profile, all four legs visible, all three heads raised on their long necks and the short wings folded.",
+  "walk": "trots to the right in a lively gait, legs swinging far forward and back, the body bobbing and the tail swaying; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes slowly, the three heads swaying and turning and small flames flickering from the nostrils.",
+  "special": "rears up with all three heads roaring and puffing small flames, then returns to the starting pose."
+ },
+ "ahmaran": {
+  "side": "the upper body of the woman upright facing right in strict side profile with the long snake body stretched out horizontally behind her in gentle S-curves.",
+  "walk": "glides to the right in place, the woman upper body swaying and the long snake body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the long dark hair swaying and the snake tail undulating gently.",
+  "special": "raises her arms gracefully, the golden crown and green and gold scales shimmering brighter, then returns to the starting pose."
+ },
+ "amaru": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, both heads raised, one puma-like and one bird-like.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, both heads swaying and turning and the banded body undulating gently.",
+  "special": "rears both heads high and opens both mouths in a mighty call, then returns to the starting pose."
+ },
+ "apep-apophis": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head swaying and the long body undulating gently with the red eyes glowing.",
+  "special": "rears the head high and spreads out the body with a deep hiss as the red eyes glow brighter, then returns to the starting pose."
+ },
+ "bakunawa": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the head raised toward the moon.",
+  "walk": "swims to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the fins swaying and the body undulating gently.",
+  "special": "rears its head high and opens its big mouth wide toward the moon, then returns to the starting pose."
+ },
+ "bida": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the crowned head raised.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the crest and head swaying and the golden patterns shimmering.",
+  "special": "rears the crowned head high and the golden patterns glow brighter, then returns to the starting pose."
+ },
+ "boitat": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head swaying, the flame glow flickering and the smoke wisp trailing.",
+  "special": "rears the head high and the whole body flares brighter with a burst of embers, then returns to the starting pose."
+ },
+ "druk": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the head raised among clouds.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the green mane and whiskers flowing and the body undulating gently.",
+  "special": "rears up and gives a big roar while the mane and whiskers flare and the jewels sparkle, then returns to the starting pose."
+ },
+ "grootslang": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the elephant-like head raised.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the big ears flapping gently and the short trunk swaying.",
+  "special": "raises the head and trumpets with the ears spread wide, then returns to the starting pose."
+ },
+ "gu": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, small and low, with the curled tail.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes softly, the head swaying and the curled tail twitching.",
+  "special": "rises up and sways the head with the green scales glinting, then returns to the starting pose."
+ },
+ "hydra": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, all the snake heads raised on their long necks.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, all the heads swaying and turning on their long necks.",
+  "special": "rears all the heads high and spreads them out in a wide fan with a hiss, then returns to the starting pose."
+ },
+ "imugi": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head swaying and the faint glow in the eyes shining.",
+  "special": "rears the head high toward the sky and the eyes glow brighter, then returns to the starting pose."
+ },
+ "inkanyamba": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the horse-like head raised with the mane flowing.",
+  "walk": "swims to the right in place, the long eel-like body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the mane flowing and the long body undulating gently.",
+  "special": "rears the horse-like head high with the mane flying and a neigh-like call, then returns to the starting pose."
+ },
+ "jormungandr": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the broad head raised.",
+  "walk": "swims to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head swaying and the long body undulating gently.",
+  "special": "rears the broad head high and opens its mouth in a deep roar, then returns to the starting pose."
+ },
+ "knucker": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the small wings folded and the head raised.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the yellow eyes blinking, the head swaying and the spiky ridge rising and falling.",
+  "special": "raises the head, spreads the small wings and gives a hiss, then returns to the starting pose."
+ },
+ "kulshedra": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, all the heads raised.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, all the heads swaying and the red hair swirling.",
+  "special": "rears all the heads high and breathes stylised fiery breath, then returns to the starting pose."
+ },
+ "leviathan": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the calm head raised.",
+  "walk": "swims to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head swaying and the crest spikes shifting.",
+  "special": "rears its powerful head high and opens its mouth in a deep roar, then returns to the starting pose."
+ },
+ "lu": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the crowned head raised.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head swaying and the jewel on its brow glowing softly.",
+  "special": "rears up and the jewel on its brow glows brightly while the body shimmers, then returns to the starting pose."
+ },
+ "lukwata": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the round head raised and the humps showing.",
+  "walk": "swims to the right in place, the humps rolling along the body in smooth waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head swaying and the humps rising and falling.",
+  "special": "rears the round head high and lets out a deep call, then returns to the starting pose."
+ },
+ "lus": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the whiskered head raised.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the whiskers flowing and the body undulating gently with a pearly sheen.",
+  "special": "rears up and the whiskers flow as the pearly sheen shimmers, then returns to the starting pose."
+ },
+ "mamlambo": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the horse-like head raised on the snake neck and the short legs visible.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head swaying and the faint green glow pulsing.",
+  "special": "rears the head high and the green glow brightens, then returns to the starting pose."
+ },
+ "masalai": {
+  "side": "the half-human upper body upright facing right in strict side profile and the snake body stretched out horizontally behind in gentle S-curves.",
+  "walk": "glides to the right in place, the upper body swaying and the snake body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the small vines swaying and the eyes glowing softly.",
+  "special": "raises its arms and the moss and vines sway while the eyes glow brighter, then returns to the starting pose."
+ },
+ "morgawr": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the small head raised on the long neck and the humps showing.",
+  "walk": "swims to the right in place, the humps rolling along the body in smooth waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head swaying and the humps rising and falling.",
+  "special": "rears the small head high on its long neck and gives a call, then returns to the starting pose."
+ },
+ "nidhoggr": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the small wings folded and the head raised.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head swaying and the body undulating gently.",
+  "special": "rears the head high and spreads the small wings with a deep roar, then returns to the starting pose."
+ },
+ "ninki-nanka": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the horse-like head raised on the long neck with its three horns.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head swaying and the mirror-like scales glinting.",
+  "special": "rears the head high on its long neck as the mirror-like scales flash, then returns to the starting pose."
+ },
+ "ogopogo": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the small head raised and the humps showing.",
+  "walk": "swims to the right in place, the humps rolling along the body in smooth waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head swaying and the humps rising and falling.",
+  "special": "rears the small head high and lets out a gentle call, then returns to the starting pose."
+ },
+ "olgoi-khorkhoi": {
+  "side": "the thick worm stretched out horizontally in gentle slight curves, not coiled upright.",
+  "walk": "inches to the right in place, the thick body stretching and contracting in smooth waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes softly, the body swelling and shrinking slightly and the blunt ends swaying.",
+  "special": "rears the front end up high, wiggles and shimmers a little, then returns to the starting pose."
+ },
+ "p-is": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the fiery ball-like head raised and the short wings folded.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes softly, the fiery head glowing and the sparks trailing.",
+  "special": "spreads the short wings and the fiery head flares bright with a burst of sparks, then returns to the starting pose."
+ },
+ "piuchen": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the wings folded and the head raised.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head swaying and the glowing eyes blinking.",
+  "special": "spreads the bat-like wings wide and gives a hiss, then returns to the starting pose."
+ },
+ "python": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the triangular head raised.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head swaying, the tongue flicking and the golden scales glinting.",
+  "special": "rears the head high and the golden scales shimmer, then returns to the starting pose."
+ },
+ "schlangenk-nig": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the crowned head raised.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head swaying, the golden crown glittering and the tongue flicking.",
+  "special": "rears up proudly and the golden crown and jewel-like eyes glitter, then returns to the starting pose."
+ },
+ "sisiutl": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, both heads raised, one at each end of the body, with the small face in the middle.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, both heads swaying and the tongues flicking.",
+  "special": "rears both heads high and the formline patterns glow brighter, then returns to the starting pose."
+ },
+ "taniwha": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the large head raised.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head turning and the spiny crest rising and falling.",
+  "special": "rears the head high, the crest standing tall, with a calm roar, then returns to the starting pose."
+ },
+ "tiamat": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the crested head raised.",
+  "walk": "swims to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head swaying and the mist drifting.",
+  "special": "rears the crested head high as the mist swirls around her, then returns to the starting pose."
+ },
+ "vishap": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the horned head raised, the small wings folded and the body coiled in loose curves beside the stone pillar.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head swaying and the tail swaying.",
+  "special": "rears the horned head high and spreads the small wings, then returns to the starting pose."
+ },
+ "xiangliu": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, all nine heads raised on thick necks.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, all nine heads swaying and the scales shimmering.",
+  "special": "rears all nine heads high and spreads them in a wide fan with a hiss, then returns to the starting pose."
+ },
+ "yamata-no-orochi": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, all eight heads raised and the eight tails trailing.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, all eight heads swaying and the red eyes glowing.",
+  "special": "rears all eight heads high and spreads them in a fan while the eyes glow brighter, then returns to the starting pose."
+ },
+ "zhulong": {
+  "side": "the long body stretched out horizontally in gentle S-curves with the head raised, not coiled upright, the human face raised.",
+  "walk": "slithers to the right in place, the long body undulating in large smooth S-waves; the camera follows so it stays in the centre of the frame.",
+  "idle": "breathes calmly, the head swaying and the flame-like patterns glowing.",
+  "special": "rears up and the flame-like patterns flare brighter as the golden scales shimmer, then returns to the starting pose."
+ },
+ "adze-obayifo": {
+  "side": "hovering with the wings spread, flying in strict side profile, small insect body with the delicate wings spread.",
+  "walk": "flies to the right in place with fast wing flutters, the small body bobbing and the antennae trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings fluttering softly, the antennae swaying and the glow pulsing.",
+  "special": "glows much brighter in a soft golden-green flash, then returns to the starting pose."
+ },
+ "aitvaras": {
+  "side": "hovering with the wings spread, flying in strict side profile, the wings spread and the flame tail trailing.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping lightly and the flame tail flickering.",
+  "special": "throws its head back and crows as the flame tail flares high with sparks, then returns to the starting pose."
+ },
+ "alkonost": {
+  "side": "hovering with the wings spread, flying in strict side profile, the woman upper body upright and the wings spread.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the feathers shimmering.",
+  "special": "spreads the wings wide and the halo-like crown glows brighter, then returns to the starting pose."
+ },
+ "angel-treasure": {
+  "side": "hovering with the wings spread, flying in strict side profile, small round body with the tiny wings fluttering.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the tiny wings fluttering, the halo glowing and the gem sparkling.",
+  "special": "spreads the tiny wings wide and the halo and gem shine brightly, then returns to the starting pose."
+ },
+ "anzu": {
+  "side": "hovering with the wings spread, flying in strict side profile, the lion head forward.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the mane stirring.",
+  "special": "spreads the huge wings wide and roars with the lion head, then returns to the starting pose."
+ },
+ "aralez": {
+  "side": "hovering with the wings spread, flying in strict side profile, the feathered wings spread and the bushy tail behind.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the fur stirring.",
+  "special": "spreads the large white wings wide and the fur glows softly, then returns to the starting pose."
+ },
+ "azhdaha": {
+  "side": "hovering with the wings spread, flying in strict side profile, the broad wings spread and the coiled body trailing behind.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the body undulating.",
+  "special": "spreads the broad wings wide and roars with the amber eyes blazing, then returns to the starting pose."
+ },
+ "bennu": {
+  "side": "hovering with the wings spread, flying in strict side profile, the long legs trailing and the two long head feathers streaming.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the glow pulsing.",
+  "special": "spreads the wings wide and the golden-red plumage glows brighter, then returns to the starting pose."
+ },
+ "bifang": {
+  "side": "hovering with the wings spread, flying in strict side profile, the single leg tucked beneath the body.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the tail glow flickering.",
+  "special": "spreads the wings wide and the flame-like glow at the tail flares, then returns to the starting pose."
+ },
+ "camazotz": {
+  "side": "hovering with the wings spread, flying in strict side profile, the leathery wings spread.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the headdress ornaments swaying.",
+  "special": "spreads the leathery wings wide and gives a deep call, then returns to the starting pose."
+ },
+ "cu-lebre": {
+  "side": "hovering with the wings spread, flying in strict side profile, the large bat-like wings spread and the body stretched out.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the body swaying.",
+  "special": "spreads the large wings wide and roars, then returns to the starting pose."
+ },
+ "dragon-european": {
+  "side": "hovering with the wings spread, flying in strict side profile, the large wings spread, the long neck and tail stretched and all four legs visible.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the tail swaying.",
+  "special": "spreads the wings wide and roars, then returns to the starting pose."
+ },
+ "firebird": {
+  "side": "hovering with the wings spread, flying in strict side profile, the wings spread and the long fan-shaped tail trailing.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the glow pulsing.",
+  "special": "spreads the wings wide as the golden feathers glow brighter, then returns to the starting pose."
+ },
+ "gamayun": {
+  "side": "hovering with the wings spread, flying in strict side profile, the wings spread and the woman head forward.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the long dark hair swaying.",
+  "special": "spreads the wings wide and the halo glows brighter, then returns to the starting pose."
+ },
+ "gandaberunda": {
+  "side": "hovering with the wings spread, flying in strict side profile, both heads forward and the wings spread.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and both heads turning slightly.",
+  "special": "spreads the wings wide and both heads call out together, then returns to the starting pose."
+ },
+ "habergei": {
+  "side": "hovering with the wings spread, flying in strict side profile, the goat head forward, the wings spread and all three legs visible.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the beard swaying.",
+  "special": "spreads the wings wide and lets out a goat's bleat with the eyes glowing brighter, then returns to the starting pose."
+ },
+ "harpy": {
+  "side": "hovering with the wings spread, flying in strict side profile, the wings spread and the woman head and chest forward.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the wild hair drifting.",
+  "special": "spreads the wings wide and gives a loud shriek, then returns to the starting pose."
+ },
+ "hippogriff": {
+  "side": "hovering with the wings spread, flying in strict side profile, the eagle wings spread and the horse hind legs visible.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the tail swishing.",
+  "special": "spreads the wings wide and gives a proud screech, then returns to the starting pose."
+ },
+ "huginn-muninn": {
+  "side": "hovering with the wings spread, flying in strict side profile, both ravens side by side with the wings spread.",
+  "walk": "fly to the right in place together with powerful wing beats, wings sweeping up and down; the camera follows so it stays in the centre of the frame.",
+  "idle": "hover gently, the wings flapping slowly and the heads turning.",
+  "special": "both spread the wings wide and caw loudly together, then returns to the starting pose."
+ },
+ "humay": {
+  "side": "hovering with the wings spread, flying in strict side profile, the wings spread and the long tail feathers flowing.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the tail feathers flowing.",
+  "special": "spreads the wings wide and the tail feathers fan out and shimmer, then returns to the starting pose."
+ },
+ "impundulu": {
+  "side": "hovering with the wings spread, flying in strict side profile, the wings spread and the long tail feathers trailing.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the blue sparks crackling.",
+  "special": "spreads the wings wide and a burst of blue sparks flashes through them, then returns to the starting pose."
+ },
+ "jabberwocky": {
+  "side": "hovering with the wings spread, flying in strict side profile, the leathery wings spread, the long neck stretched and all legs visible.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the head swaying.",
+  "special": "spreads the wings wide and gives a whimsical roar, then returns to the starting pose."
+ },
+ "jersey-devil": {
+  "side": "hovering with the wings spread, flying in strict side profile, the bat-like wings spread and the hooves visible.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the forked tail swaying.",
+  "special": "spreads the leathery wings wide and gives a neigh-like call, then returns to the starting pose."
+ },
+ "jingwei": {
+  "side": "hovering with the wings spread, flying in strict side profile, small bird with the twig in its beak and the wings spread.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping lightly.",
+  "special": "spreads the wings wide and chirps loudly, then returns to the starting pose."
+ },
+ "khyung": {
+  "side": "hovering with the wings spread, flying in strict side profile, the sweeping wings spread and the talons forward.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the tail feathers flowing.",
+  "special": "spreads the golden wings wide and gives a mighty cry, then returns to the starting pose."
+ },
+ "kinnara": {
+  "side": "hovering with the wings spread, flying in strict side profile, the human upper body upright and the feathered lower body behind, holding the veena.",
+  "walk": "glide to the right in place, the feathered tail swaying and the arms moving gracefully; the camera follows so it stays in the centre of the frame.",
+  "idle": "hover gently, the feathered tail swaying and the jewellery shimmering.",
+  "special": "plays the veena gracefully while the golden jewellery sparkles, then returns to the starting pose."
+ },
+ "kongamato": {
+  "side": "hovering with the wings spread, flying in strict side profile, the leathery wings spread and the toothed beak forward.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly.",
+  "special": "spreads the leathery wings wide and gives a call, then returns to the starting pose."
+ },
+ "lid-rc": {
+  "side": "hovering with the wings spread, flying in strict side profile, small round chick with tiny wings fluttering.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the tiny wings fluttering and the halo glowing.",
+  "special": "spreads the tiny wings wide and the ember-like feathers glow brighter, then returns to the starting pose."
+ },
+ "nachtkrapp": {
+  "side": "hovering with the wings spread, flying in strict side profile, the long wings spread.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the amber eyes glowing.",
+  "special": "spreads the wings wide and caws loudly, then returns to the starting pose."
+ },
+ "raven": {
+  "side": "hovering with the wings spread, flying in strict side profile, the wings spread and the golden ball in its beak.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the golden ball glowing.",
+  "special": "spreads the wings wide and the golden ball glows brightly, then returns to the starting pose."
+ },
+ "samjoko": {
+  "side": "hovering with the wings spread, flying in strict side profile, the wings spread and all three legs visible.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly.",
+  "special": "spreads the wings wide and caws loudly while the red sun disc glows, then returns to the starting pose."
+ },
+ "simurgh": {
+  "side": "hovering with the wings spread, flying in strict side profile, the wings spread, the long tail flowing and the lion-like claws visible.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the tail shimmering.",
+  "special": "spreads the wings wide as the turquoise and gold feathers shimmer, then returns to the starting pose."
+ },
+ "siren": {
+  "side": "hovering with the wings spread, flying in strict side profile, the wings spread and the woman head and chest forward, singing.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the long hair drifting.",
+  "special": "spreads the wings wide and sings a long note, then returns to the starting pose."
+ },
+ "sirin": {
+  "side": "hovering with the wings spread, flying in strict side profile, the wings spread, the woman head and chest forward and the long tail trailing.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the long hair drifting.",
+  "special": "spreads the wings wide and the halo glows brighter as she sings, then returns to the starting pose."
+ },
+ "tulpar": {
+  "side": "hovering with the wings spread, flying in strict side profile, the wings spread and all four legs visible.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the mane and tail flowing.",
+  "special": "spreads the wings wide and rears with a neigh, then returns to the starting pose."
+ },
+ "wyvern": {
+  "side": "hovering with the wings spread, flying in strict side profile, the two large wings spread, the two legs visible and the barbed tail trailing.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the tail swaying.",
+  "special": "spreads the wings wide and roars, then returns to the starting pose."
+ },
+ "yinglong": {
+  "side": "hovering with the wings spread, flying in strict side profile, the broad wings spread, the long body and tail stretched and the claws visible.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the body undulating.",
+  "special": "spreads the wings wide and roars, then returns to the starting pose."
+ },
+ "ziz": {
+  "side": "hovering with the wings spread, flying in strict side profile, the huge wings spread and the eagle-like head forward.",
+  "walk": "flies to the right in place with powerful wing beats, wings sweeping up and down and the tail trailing; the camera follows so it stays in the centre of the frame.",
+  "idle": "hovers gently, the wings flapping slowly and the feathers shimmering.",
+  "special": "spreads the huge wings wide and gives a mighty cry, then returns to the starting pose."
+ }
+}

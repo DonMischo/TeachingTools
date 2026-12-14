@@ -16,6 +16,7 @@ export function bestiariumAnsicht(): SitzungAnsicht {
     extra: [
       { id: "karten", titel: "Karten gewonnen", icon: "🃏", art: "zahl", wert: d => zaehler(d, "karten") },
       { id: "geruechte", titel: "Gerüchte gehört", icon: "👂", art: "zahl", wert: d => zaehler(d, "geruechte") },
+      { id: "steine", titel: "Teleportsteine entdeckt", icon: "✨", art: "zahl", wert: d => zaehler(d, "steine") },
     ],
   });
 }

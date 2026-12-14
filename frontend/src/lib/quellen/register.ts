@@ -254,6 +254,8 @@ export const REGISTER: WerkzeugQuellen[] = [
       "Perlin, K. (2002): Improving Noise. ACM Transactions on Graphics 21 (3), 681–682.",
       "Hart, P. E., Nilsson, N. J. & Raphael, B. (1968): A Formal Basis for the Heuristic Determination of Minimum Cost Paths. IEEE Transactions on Systems Science and Cybernetics 4 (2), 100–107.",
       "Wilson, D. B. (1996): Generating Random Spanning Trees More Quickly than the Cover Time. Proceedings of STOC 1996, 296–303.",
+      "Pittman, K. (2016): Math for Game Programmers: Building a Better Jump. Game Developers Conference (GDC) 2016.",
+      "Swink, S. (2008): Game Feel. A Game Designer's Guide to Virtual Sensation. Morgan Kaufmann.",
     ],
   },
   {

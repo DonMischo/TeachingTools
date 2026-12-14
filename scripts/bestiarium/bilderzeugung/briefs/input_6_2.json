@@ -1,0 +1,364 @@
+[
+{
+"id": "goblin",
+"name": {
+"de": "Goblin",
+"en": "Goblin"
+},
+"klasse": "wild",
+"kultur": "Europe",
+"region": "dark_forest",
+"gebiet": "deep",
+"sprite": "goblin",
+"sprite_info": "Goblins sind freche Unholde aus englischen Volksmärchen.",
+"hintergrund": "A small, ugly sprite from folklore: sometimes a prankster, sometimes dangerous.",
+"wiki": "A goblin is a small, grotesque being of European folklore. It ranges from mischievous to malicious."
+},
+{
+"id": "ogre",
+"name": {
+"de": "Oger",
+"en": "Ogre"
+},
+"klasse": "folk",
+"kultur": "Europe",
+"region": "castle",
+"gebiet": "ruins",
+"sprite": "oger",
+"sprite_info": "Oger sind Menschenfresser-Riesen aus französischen Märchen – meist ziemlich dumm.",
+"hintergrund": "A huge man-eating brute of fairy tales that clever heroes often outwit.",
+"wiki": "An ogre is a huge, ugly, man-eating brute of European fairy tales. It is closely related to giants and cannibals."
+},
+{
+"id": "basilisk",
+"name": {
+"en": "Basilisk"
+},
+"klasse": "beast",
+"kultur": "Europe",
+"region": "desert",
+"gebiet": "desert",
+"sprite": "basilisk",
+"sprite_info": "Der Basilisk, »kleiner König« der Schlangen, sollte mit seinem Blick versteinern.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "cockatrice",
+"name": {
+"de": "Kokatrix",
+"en": "Cockatrice"
+},
+"klasse": "beast",
+"kultur": "Europe",
+"region": "castle",
+"gebiet": "towers",
+"sprite": "kokatrix",
+"sprite_info": "Halb Hahn, halb Drache: Nach mittelalterlichen Sagen schlüpft sie aus einem Hahnenei.",
+"hintergrund": "A rooster-serpent hatched from a cock's egg, said to kill with a look; kin to the basilisk.",
+"wiki": "The cockatrice is a two-legged dragon or serpent with a rooster's head. Its glance is said to be deadly."
+},
+{
+"id": "griffin",
+"name": {
+"en": "Griffin"
+},
+"klasse": "beast",
+"kultur": "Europe",
+"region": "mountains",
+"gebiet": "peaks",
+"sprite": "greif",
+"sprite_info": "Halb Adler, halb Löwe: Der Greif bewacht in Sagen Gold und Schätze.",
+"hintergrund": "Lion with eagle head and wings that guards gold.",
+"wiki": "The griffin has the body of a lion and the head and wings of an eagle. It is seen as a guardian of gold."
+},
+{
+"id": "phoenix",
+"name": {
+"en": "Phoenix"
+},
+"klasse": "beast",
+"kultur": "Europe",
+"region": "desert",
+"gebiet": "desert",
+"sprite": "phoenix",
+"sprite_info": "Der Phönix verbrennt am Ende seines Lebens und steigt aus der Asche neu empor.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "manticore",
+"name": {
+"en": "Manticore"
+},
+"klasse": "beast",
+"kultur": "Europe",
+"region": "rainforest",
+"gebiet": "jungle",
+"sprite": "mantikor",
+"sprite_info": "Löwenleib, Flügel, Stachelschwanz: ein persisches Fabelwesen.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "sea-serpent",
+"name": {
+"en": "Sea Serpent"
+},
+"klasse": "beast",
+"kultur": "Europe",
+"region": "sea",
+"gebiet": "ocean",
+"sprite": "seeschlange",
+"sprite_info": "Seeschlangen stehen auf alten Seekarten in den unbekannten Meeren.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "gargoyle",
+"name": {
+"de": "Gargoyle (Wasserspeier)",
+"en": "Gargoyle"
+},
+"klasse": "beast",
+"kultur": "Europe",
+"region": "castle",
+"gebiet": "towers",
+"sprite": "wasserspeier",
+"sprite_info": "Wasserspeier an Kirchen leiten Regenwasser ab – und sollen böse Geister fernhalten.",
+"hintergrund": "A carved waterspout that drains rain from roofs; stories turned it into a creature.",
+"wiki": "A gargoyle is a carved figure with a spout that throws rainwater off the roof and away from the walls. Stories also turned it into a creature."
+},
+{
+"id": "will-o-the-wisp",
+"name": {
+"de": "Irrlicht",
+"en": "Will-o'-the-wisp"
+},
+"klasse": "wild",
+"kultur": "Europe",
+"region": "moor",
+"gebiet": "marsh",
+"sprite": "irrlicht",
+"sprite_info": "Irrlichter tanzen über Mooren; man erklärt sie heute mit brennendem Sumpfgas.",
+"hintergrund": "Night lights leading travellers astray; often explained by marsh gases.",
+"wiki": "A will-o'-the-wisp is a flickering light seen at night over bogs and marshes. In stories it lures travellers off the safe path."
+},
+{
+"id": "roc",
+"name": {
+"en": "Rukh (Roc)"
+},
+"klasse": "beast",
+"kultur": "Middle East",
+"region": "sea",
+"gebiet": "ocean",
+"sprite": "roc",
+"sprite_info": "In »Tausendundeine Nacht« trägt der Riesenvogel Roch Elefanten durch die Luft.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "ifrit",
+"name": {
+"de": "Ifrit / Marid",
+"en": "Ifrit / Marid"
+},
+"klasse": "shadow",
+"kultur": "Middle East",
+"region": "caves",
+"gebiet": "labyrinth",
+"sprite": "ifrit",
+"sprite_info": "Ein besonders mächtiger Feuer-Dschinn aus »Tausendundeine Nacht«.",
+"hintergrund": "Powerful beings among the jinn, linked with smoke and fire. In the tales a clever human often outwits them.",
+"wiki": "Ifrit and marid are names for especially powerful beings among the jinn in Arabic and Islamic tradition. They are linked with smoke, fire and the underworld."
+},
+{
+"id": "marid",
+"name": {
+"en": "Marid"
+},
+"klasse": "shadow",
+"kultur": "Middle East",
+"region": "sea",
+"gebiet": "ocean",
+"sprite": "marid",
+"sprite_info": "Marids sind die stolzesten Dschinn und wohnen im Meer.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "jinn",
+"name": {
+"en": "Jinn"
+},
+"klasse": "shadow",
+"kultur": "Middle East",
+"region": "desert",
+"gebiet": "desert",
+"sprite": "dschinn",
+"sprite_info": "Dschinn sind Geister aus arabischen Sagen – der Flaschengeist aus Aladin ist einer.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "naga",
+"name": {
+"de": "Naga",
+"en": "Naga"
+},
+"klasse": "beast",
+"kultur": "South Asia",
+"region": "waters",
+"gebiet": "rivers",
+"sprite": "naga",
+"sprite_info": "Nagas sind Schlangenwesen aus Indien und Südostasien, oft Hüter von Wasser.",
+"hintergrund": "Serpent beings from Hindu and Buddhist tradition. The naga king Mucalinda sheltered the Buddha.",
+"wiki": "Nagas are semi-divine serpent beings from Hindu and Buddhist tradition. The Sanskrit word naga usually means \"snake\", often the cobra."
+},
+{
+"id": "yaksha",
+"name": {
+"de": "Yaksha / Yakshi",
+"en": "Yaksha / Yakshi"
+},
+"klasse": "wild",
+"kultur": "South Asia",
+"region": "mythic_forest",
+"gebiet": "sacred_groves",
+"sprite": "yaksha",
+"sprite_info": "Yakshas sind Naturgeister aus Indien, die Schätze unter der Erde hüten.",
+"hintergrund": "Nature spirits of India, guardians of trees, water and treasure. Their king is Kubera, god of wealth.",
+"wiki": "Yakshas are nature spirits of Indian tradition. They are linked to water, trees, forests, treasure and fertility."
+},
+{
+"id": "yeti",
+"name": {
+"en": "Yeti (Migoi, Meh-teh)"
+},
+"klasse": "beast",
+"kultur": "Himalaya and Tibet",
+"region": "ice",
+"gebiet": "snow",
+"sprite": "yeti",
+"sprite_info": "Der »Schneemensch« des Himalaya; vermutete Spuren stammten meist von Bären.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "kappa",
+"name": {
+"de": "Kappa",
+"en": "Kappa"
+},
+"klasse": "wild",
+"kultur": "East Asia",
+"region": "waters",
+"gebiet": "rivers",
+"sprite": "kappa",
+"sprite_info": "Japanischer Wassergeist mit einer Wasserschale auf dem Kopf – verbeugt er sich, verliert er seine Kraft.",
+"hintergrund": "Japanese water spirit with a water dish on its head. It is polite: bow and it bows back.",
+"wiki": "The kappa is a water creature from Japan, about the size of a child, with a turtle shell, a beak and a water-filled hollow on its head."
+},
+{
+"id": "kitsune-fox-form",
+"name": {
+"de": "Kitsune",
+"en": "Kitsune"
+},
+"klasse": "folk",
+"kultur": "East Asia",
+"region": "village",
+"gebiet": "farm",
+"sprite": "kitsune",
+"sprite_info": "In Japan bekommt ein Fuchs alle hundert Jahre einen weiteren Schwanz – bis zu neun.",
+"hintergrund": "Japan's fox spirit: more tails with age, a messenger of rice deity Inari or a trickster.",
+"wiki": "The kitsune is a fox with supernatural powers in Japanese folklore. The older it gets, the more powerful it is."
+},
+{
+"id": "oni",
+"name": {
+"de": "Oni",
+"en": "Oni"
+},
+"klasse": "shadow",
+"kultur": "East Asia",
+"region": "caves",
+"gebiet": "deep_caves",
+"sprite": "oni",
+"sprite_info": "Japanische Oger mit Hörnern und Keule; beim Fest Setsubun vertreibt man sie mit Bohnen.",
+"hintergrund": "Horned ogres from Japan with iron clubs. At Setsubun people drive them out with beans; some count as protectors.",
+"wiki": "Oni are horned, ogre-like beings from the folk tales of Japan. They are said to live in caves and deep in the mountains and are known for their enormous strength."
+},
+{
+"id": "yuki-onna",
+"name": {
+"en": "Yuki-onna"
+},
+"klasse": "wild",
+"kultur": "East Asia",
+"region": "ice",
+"gebiet": "snow",
+"sprite": "yuki_onna",
+"sprite_info": "Die japanische Schneefrau erscheint in Schneestürmen.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "qilin",
+"name": {
+"en": "Qilin"
+},
+"klasse": "beast",
+"kultur": "East Asia",
+"region": "sky",
+"gebiet": "clouds",
+"sprite": "qilin",
+"sprite_info": "Das chinesische Glückstier zeigt sich nur in friedlichen Zeiten.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "fenghuang",
+"name": {
+"en": "Fenghuang"
+},
+"klasse": "beast",
+"kultur": "East Asia",
+"region": "mountains",
+"gebiet": "peaks",
+"sprite": "fenghuang",
+"sprite_info": "Der chinesische Glücksvogel steht für Harmonie – oft zusammen mit dem Drachen.",
+"hintergrund": "A bird made of parts of many animals, bringing virtue and peace. Not a fire bird like the phoenix.",
+"wiki": "The fenghuang is a mythical bird of Chinese tradition. In the West it is often called the Chinese phoenix, although it hardly resembles the phoenix."
+},
+{
+"id": "menehune",
+"name": {
+"en": "Menehune"
+},
+"klasse": "wild",
+"kultur": "Oceania",
+"region": "rainforest",
+"gebiet": "canopy",
+"sprite": "menehune",
+"sprite_info": "Menehune sind kleine Baumeister aus Sagen von Hawaii, die nur nachts arbeiten.",
+"hintergrund": "",
+"wiki": ""
+},
+{
+"id": "aziza",
+"name": {
+"de": "Aziza",
+"en": "Aziza"
+},
+"klasse": "wild",
+"kultur": "Africa",
+"region": "mythic_forest",
+"gebiet": "sacred_groves",
+"sprite": "aziza",
+"sprite_info": "Aziza sind hilfreiche Waldgeister aus Westafrika, die Jägern Wissen schenken.",
+"hintergrund": "Small forest beings from Dahomey (Benin). They live in anthills and trees and help hunters.",
+"wiki": "The aziza are small, helpful forest beings from the folklore of Dahomey, today's Benin in West Africa."
+}
+]

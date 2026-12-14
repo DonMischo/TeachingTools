@@ -8,7 +8,59 @@
     "reden_zu",
     "blaettern1",
     "blaettern2",
-    "blaettern3"
+    "blaettern3",
+    "winken1",
+    "winken2",
+    "hi_sprung",
+    "hi_oben",
+    "hi_land",
+    "hi_winken1",
+    "hi_winken2",
+    "freu_oben",
+    "freu_unten",
+    "staun_auf",
+    "staunen",
+    "wach_auf",
+    "nick1",
+    "nick2",
+    "zeigen1",
+    "zeigen2",
+    "denken1",
+    "denken2",
+    "schwindel1",
+    "schwindel2",
+    "schwindel3",
+    "lesen",
+    "lesen_tief",
+    "lesen_b1",
+    "lesen_b2",
+    "lesen_b3",
+    "schlaf1",
+    "schlaf2",
+    "schlaf3",
+    "hoeren",
+    "hoeren_tief",
+    "hoeren_blinzeln",
+    "schau_halb_l",
+    "schau_halb_u",
+    "schmunzeln",
+    "schmunzeln_tief",
+    "ruhe_l",
+    "ruhe_tief_l",
+    "ruhe_r",
+    "ruhe_tief_r",
+    "ruhe_o",
+    "ruhe_tief_o",
+    "ruhe_u",
+    "ruhe_tief_u",
+    "ruhe_lo",
+    "ruhe_tief_lo",
+    "ruhe_ro",
+    "ruhe_tief_ro",
+    "ruhe_lu",
+    "ruhe_tief_lu",
+    "ruhe_ru",
+    "ruhe_tief_ru"
   ],
   "animationen": {
     "idle": {
@@ -45,6 +97,256 @@
       ],
       "ms": 130,
       "schleife": false
+    },
+    "hallo": {
+      "frames": [
+        8,
+        9,
+        8,
+        9,
+        8,
+        9,
+        0
+      ],
+      "ms": 150,
+      "schleife": false
+    },
+    "hiListen": {
+      "frames": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        13,
+        14,
+        13,
+        14,
+        0
+      ],
+      "ms": 120,
+      "schleife": false
+    },
+    "freuen": {
+      "frames": [
+        15,
+        16,
+        15,
+        16,
+        15,
+        16,
+        0
+      ],
+      "ms": 140,
+      "schleife": false
+    },
+    "staunen": {
+      "frames": [
+        17,
+        18,
+        18,
+        18,
+        18,
+        2,
+        0
+      ],
+      "ms": 150,
+      "schleife": false
+    },
+    "nicken": {
+      "frames": [
+        20,
+        21,
+        20,
+        0,
+        20,
+        21,
+        20,
+        0
+      ],
+      "ms": 110,
+      "schleife": false
+    },
+    "erklaeren": {
+      "frames": [
+        22,
+        23,
+        22,
+        23,
+        22,
+        23,
+        22,
+        23,
+        0
+      ],
+      "ms": 220,
+      "schleife": false
+    },
+    "nachdenken": {
+      "frames": [
+        24,
+        24,
+        25,
+        25,
+        24,
+        24,
+        25,
+        25,
+        0
+      ],
+      "ms": 220,
+      "schleife": false
+    },
+    "schwindelig": {
+      "frames": [
+        26,
+        27,
+        28,
+        27,
+        26,
+        27,
+        28,
+        27,
+        26,
+        27,
+        28,
+        27,
+        2,
+        0
+      ],
+      "ms": 120,
+      "schleife": false
+    },
+    "aufwachen": {
+      "frames": [
+        19,
+        18,
+        18,
+        2,
+        0
+      ],
+      "ms": 160,
+      "schleife": false
+    },
+    "lesen": {
+      "frames": [
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        30,
+        30,
+        30,
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        31,
+        32,
+        33,
+        29,
+        29,
+        29,
+        29
+      ],
+      "ms": 220,
+      "schleife": true
+    },
+    "schlafen": {
+      "frames": [
+        34,
+        34,
+        35,
+        35,
+        36,
+        36
+      ],
+      "ms": 450,
+      "schleife": true
+    },
+    "zuhoeren": {
+      "frames": [
+        37,
+        37,
+        37,
+        37,
+        38,
+        38,
+        38,
+        37,
+        37,
+        39,
+        37,
+        37
+      ],
+      "ms": 160,
+      "schleife": true
+    },
+    "schmunzeln": {
+      "frames": [
+        42,
+        42,
+        42,
+        42,
+        42,
+        43,
+        43,
+        43,
+        2
+      ],
+      "ms": 160,
+      "schleife": true
+    },
+    "umschauen": {
+      "frames": [
+        44,
+        44,
+        44,
+        2,
+        0,
+        46,
+        46,
+        46,
+        54,
+        48,
+        52,
+        40,
+        40,
+        0,
+        2,
+        50,
+        41,
+        41,
+        0
+      ],
+      "ms": 230,
+      "schleife": false
+    }
+  },
+  "blick": {
+    "ruhe": {
+      "l": 44,
+      "r": 46,
+      "o": 48,
+      "u": 50,
+      "lo": 52,
+      "ro": 54,
+      "lu": 56,
+      "ru": 58
+    },
+    "ruhe_tief": {
+      "l": 45,
+      "r": 47,
+      "o": 49,
+      "u": 51,
+      "lo": 53,
+      "ro": 55,
+      "lu": 57,
+      "ru": 59
     }
   }
 }
