@@ -104,3 +104,6 @@ graphify-out/
 
 # Verworfene Bilder der Bildgenerierung (lokal)
 data/bestiarium/*verworfen*/
+
+# Bestiarium-Musik: WAV-Zwischenstände (mit themen.py neu erzeugbar)
+scripts/bestiarium/musik/themen/*.wav
