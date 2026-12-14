@@ -161,6 +161,8 @@ describe("Welt aus einem Stück: Hauptstadt, Wege, Steine, Innenräume", () => {
     expect(steinZiele(s, "village").find(z => z.ort === STADT)?.aktiv).toBe(true);
     expect(steinZiele(s, STADT).find(z => z.ort === "village")?.aktiv).toBe(false);
     expect(steinZiele({ ...s, steine: ["village"] }, STADT).find(z => z.ort === "village")?.aktiv).toBe(true);
+    // der eigene Stein steht mit in der Liste, als »hier«
+    expect(steinZiele(s, "village").filter(z => z.hier).map(z => z.ort)).toEqual(["village"]);
   });
 
   it("Wege: Stadt und Dorf sind immer verbunden, der Wald erst nach dem Dorfhüter", () => {

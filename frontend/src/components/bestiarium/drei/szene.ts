@@ -529,7 +529,13 @@ export function plaetze(ort: string, k: RegionKarte, detail: Detail): Platz[] {
       case "bibliothek": out.push({ modell: "steinhaus", x: x + 2, z: y + 1.4, farbe: DACH.blau }); break;
       case "muehle": out.push({ modell: "muehle", x: x + 1.5, z: y + 2.5, farbe: DACH.orange }); break;
       case "brunnen": out.push({ modell: "brunnen", x: x + 1.5, z: y + 1 }); break;
-      case "stand": out.push({ modell: "stand", x: x + 2.5, z: y + 2.6, farbe: 0x3f86da }); break;
+      case "stand":
+        out.push({ modell: "stand", x: x + 2.5, z: y + 2.6, farbe: 0x3f86da });
+        // Der Stand ist kaum zwei Felder tief, versperrt im Raster aber vier: Hinter ihm stehen Kisten und Fässer, damit die
+        // gesperrten hinteren Felder nicht wie ein freier Weg aussehen
+        out.push({ modell: "kiste", x: x + 0.7, z: y + 0.9, s: 1.3 }, { modell: "fass", x: x + 1.8, z: y + 0.7, s: 1.3 },
+          { modell: "kiste", x: x + 3.1, z: y + 1.0, s: 1.3 }, { modell: "fass", x: x + 4.3, z: y + 0.8, s: 1.3 });
+        break;
       case "turm": out.push({ modell: "turm", x: x + 1.5, z: y + 2.5 }); break;
       case "baum": {
         let art = baumart(x, y);

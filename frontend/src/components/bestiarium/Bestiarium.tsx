@@ -42,6 +42,7 @@ import AvatarWahl from "@/components/gebaeude/AvatarWahl";
 import { STANDARD_AVATAR, alsMensch, ladeAvatar, type Avatar } from "@/components/gebaeude/avatar";
 import Sammelbuch from "./Sammelbuch";
 import { Begegnung, Fenster } from "./Begegnung";
+import { SteinReise } from "./SteinReise";
 import { KARTEN_CSS } from "./WesenKarte";
 import { KartenFeier } from "./KartenFeier";
 import { WeltKarte } from "./WeltKarte";
@@ -406,8 +407,15 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   /** wo die Leute zuletzt standen (sie wandern): Wesen halten Abstand dazu */
   const leuteLetzte = useRef(new Map<string, Punkt>());
   const leuteMerk = useRef<{ takt: number; hier: unknown; leute: unknown; eingefroren: boolean; aus: Array<(typeof leute)[number]> } | null>(null);
-  const schrittMerk = useRef<{ takt: number; sicht: unknown; ort: string; gespraech: string | undefined; leute: unknown; stellen: unknown; aus: typeof sicht } | null>(null);
+  const schrittMerk = useRef<{ takt: number; sicht: unknown; ort: string; gespraech: string | undefined; leute: unknown; stellen: unknown; schub: number; aus: typeof sicht } | null>(null);
+  // Beiseitegeschoben (Kennung des Weltobjekts, »w:…« bzw. »p:…« → neues Feld): Draußen übernimmt das Streifen die Lage, in Häusern gilt
+  // sie, bis man den Ort verlässt. Ein geschobenes Wesen bleibt eine Weile stehen, statt gleich zurückzulaufen.
+  const beiseite = useRef(new Map<string, Punkt>());
+  const geschobenBis = useRef(new Map<string, number>());
+  const [schubNr, setSchubNr] = useState(0);
+  const beiseiteOrt = useRef(ortId);
   const hier = useMemo(() => {
+    if (beiseiteOrt.current !== ortId) { beiseiteOrt.current = ortId; beiseite.current.clear(); }
     const hierW = sicht.filter(w => w.ort === ortId);
     if (karte?.innen) {
       const key = hausVon(ortId);
@@ -416,40 +424,45 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
         haus.current = { key, kuehl, ids: kuehl ? new Set() : new Set(sicht.filter(w => hausVon(w.ort) === key).map(w => w.karte.id)) };
       }
       const erlaubt = haus.current.ids;
-      return hierW.filter(w => erlaubt.has(w.karte.id));
+      return hierW.filter(w => erlaubt.has(w.karte.id)).map(w => { const b = beiseite.current.get(`w:${w.karte.id}`); return b ? { ...w, p: b } : w; });
     }
     if (!karte || ortId !== region) return hierW;
     // Ein Schritt je Takt: Wer nur die Spielfigur bewegt, ändert nichts an den Wesen (sonst gingen sie bei jedem Schritt der Spielerin weiter)
     // (verglichen wird, wer wo steht, nicht das Feld selbst: `sicht` wird mit jedem Zeitschritt neu gebildet, auch ohne Änderung)
     const sichtKey = hierW.map(w => `${w.karte.id}@${w.p.join()}`).join("|");
     const vor = schrittMerk.current;
-    if (vor && vor.takt === wTakt && vor.sicht === sichtKey && vor.ort === ortId && vor.gespraech === imGespraech && vor.leute === leute && vor.stellen === stellenHier) return vor.aus;
+    if (vor && vor.takt === wTakt && vor.sicht === sichtKey && vor.ort === ortId && vor.gespraech === imGespraech && vor.leute === leute && vor.stellen === stellenHier && vor.schub === schubNr) return vor.aus;
     const bisher = letzte.current;
+    for (const [id, p] of beiseite.current) if (id.startsWith("w:")) { bisher.set(id.slice(2), p); beiseite.current.delete(id); }
+    const geschoben = (id: string) => (geschobenBis.current.get(`w:${id}`) ?? 0) > Date.now();
     // Nur wer im Gespräch oder Duell ist, steht still; alle anderen streifen weiter (auch nahe der Spielfigur) und räumen ihr das Feld
     // Es bewegen sich nur die nächsten paar im sichtbaren Ausschnitt; der Rest steht (das spart Arbeit und lässt die Welt ruhiger wirken)
     const abstandZu = (p: Punkt) => (pos ? Math.max(Math.abs(p[0] - pos[0]), Math.abs(p[1] - pos[1])) : 0);
     const aktiv = new Set(hierW.map(w => ({ id: w.karte.id, d: abstandZu(bisher.get(w.karte.id) ?? w.p) })).filter(x => x.d <= BEWEGT_RADIUS)
       .sort((a, b) => a.d - b.d || a.id.localeCompare(b.id)).slice(0, BEWEGT_MAX).map(x => x.id));
-    const still = (id: string) => id === imGespraech || !aktiv.has(id);
+    const still = (id: string) => id === imGespraech || !aktiv.has(id) || geschoben(id);
     // alle zusammen setzen: nie zwei Wesen aufeinander, auch nicht auf Leuten
     const neu = streife(karte, hierW.map(w => ({ id: w.karte.id, p: bisher.get(w.karte.id) ?? w.p, heim: w.p, still: still(w.karte.id) })), wTakt, [...leute.map(n => n.p), ...leuteLetzte.current.values(), ...stellenHier.map(x => x.marke), ...tuerFelder(karte)], pos);
     const aus = hierW.map(w => ({ ...w, p: neu.get(w.karte.id) ?? w.p }));
     letzte.current = new Map(aus.map(w => [w.karte.id, w.p] as [string, Punkt]));
-    schrittMerk.current = { takt: wTakt, sicht: sichtKey, ort: ortId, gespraech: imGespraech, leute, stellen: stellenHier, aus };
+    schrittMerk.current = { takt: wTakt, sicht: sichtKey, ort: ortId, gespraech: imGespraech, leute, stellen: stellenHier, schub: schubNr, aus };
     return aus;
-  }, [sicht, ortId, region, karte, wTakt, leute, pos, imGespraech, stellenHier]);
+  }, [sicht, ortId, region, karte, wTakt, leute, pos, imGespraech, stellenHier, schubNr]);
   // Leute streifen draußen in kleinen Schritten um ihren Platz (wie die Wesen); in Häusern bleiben sie stehen. Sie halten Abstand zu
   // Wesen, Türen, Ausgängen und der Spielfigur, und sie stehen still, solange man mit jemandem spricht, handelt oder kämpft und wenn
   // man ihnen nahe ist.
   const leuteHier = useMemo(() => {
-    if (!karte || karte.innen) return leute;
+    if (!karte) return leute;
+    if (karte.innen) return leute.map(n => { const b = beiseite.current.get(`p:${n.id}`); return b ? { ...n, p: b } : n; });
     const bisher = leuteLetzte.current;
+    let beiseiteNeu = false;
+    for (const [id, p] of beiseite.current) if (id.startsWith("p:")) { bisher.set(id.slice(2), p); beiseite.current.delete(id); beiseiteNeu = true; }
     const eingefroren = !!(gespraech || handel || begegnung || kampf);
     const gesperrt: Punkt[] = [...tuerFelder(karte), karte.start, ...(karte.stein ? [karte.stein] : [])];
     const belegt: Punkt[] = hier.map(w => w.p);
     // Ein Schritt je Takt (wie bei den Wesen): Wer nur die Spielfigur bewegt, lässt die Leute nicht weitergehen
     const vor = leuteMerk.current;
-    if (vor && vor.takt === wTakt && vor.hier === hier && vor.leute === leute && vor.eingefroren === eingefroren) return vor.aus;
+    if (vor && vor.takt === wTakt && vor.hier === hier && vor.leute === leute && vor.eingefroren === eingefroren && !beiseiteNeu) return vor.aus;
     const abstandZu = (p: Punkt) => (pos ? Math.max(Math.abs(p[0] - pos[0]), Math.abs(p[1] - pos[1])) : 0);
     const stehend = new Set(leute.filter(n => { const p0 = bisher.get(n.id) ?? n.p; return eingefroren || abstandZu(p0) <= 3 || abstandZu(p0) > BEWEGT_RADIUS; }).map(n => n.id));
     // höchstens BEWEGT_MAX Leute gehen zugleich: die nächsten
@@ -460,7 +473,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     leuteLetzte.current = new Map(aus.map(n => [n.id, n.p] as [string, Punkt]));
     leuteMerk.current = { takt: wTakt, hier, leute, eingefroren, aus };
     return aus;
-  }, [karte, leute, hier, wTakt, pos, gespraech, handel, begegnung, kampf]);
+  }, [karte, leute, hier, wTakt, pos, gespraech, handel, begegnung, kampf, schubNr]);
   // Haus verlassen: Zeit merken. Außerhalb eines Hauses gilt kein Bewohner-Stand mehr.
   const vorher = useRef(ortId);
   /** Wurde die Karte gerade durch eine Tür gewechselt? Nach dem Neuladen steht man plötzlich im Haus: Das ist kein Betreten. */
@@ -513,7 +526,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     for (const { karte: k, p } of hier) {
       const scheu = versteckt(k) && (!pos || Math.max(Math.abs(pos[0] - p[0]), Math.abs(pos[1] - p[1])) > (schleicht ? 4 : 1));
       os.push({
-        id: `w:${k.id}`, p, art: "wesen",
+        id: `w:${k.id}`, p, art: "wesen", schiebbar: true,
         label: scheu ? (de ? "Es raschelt …" : "A rustle …") : stand.karten[k.id] === "geruecht" ? t(k.name, sprache) : de ? "Ein Wesen" : "A creature",
         render: () => scheu
           ? <span className="be-funkeln text-2xl" aria-hidden>✨</span>
@@ -601,11 +614,35 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     }
     for (const n of leuteHier) {
       const istLexi = n.id === "lexi" && n.figur === "mage";
-      os.push({ id: `p:${n.id}`, p: n.p, art: "person", label: n.name[sprache], figur3d: istLexi ? "lexi" : avatarFuer(n.figur, n.look),
+      os.push({ id: `p:${n.id}`, p: n.p, art: "person", schiebbar: true, label: n.name[sprache], figur3d: istLexi ? "lexi" : avatarFuer(n.figur, n.look),
         render: () => istLexi ? <LexiSprite animation="idle" groesse={40} /> : <Sprite src={npcBild(n.figur, n.look)} frame={{ x: 0, y: 0, w: 32, h: 32 }} scale={1.5} /> });
     }
     return os;
   }, [hier, dinge, funde, holz, truhen, leuteHier, stand, pos, de, sprache, region, ortId, karte, inStadt, schleicht, stellenHier, jetzt, stil, dunkel > 0.2]);
+
+  /**
+   * Die Spielfigur drückt gegen ein Wesen oder eine Person, die im Weg steht: Sie tritt ein Feld zur Seite (quer zur Laufrichtung,
+   * sonst ein Stück weiter vor), damit niemand in einer schmalen Gasse festsitzt. Rückgabe: ob Platz war.
+   */
+  const schieben = (id: string, [rx, ry]: Punkt): boolean => {
+    const o = objekte.find(q => q.id === id);
+    if (!karte || !o?.schiebbar) return false;
+    const belegt = new Set<string>([...objekte.filter(q => q.art !== "ding" || q.durchgang).map(q => q.p.join()), ...tuerFelder(karte).map(p => p.join()), karte.start.join()]);
+    if (pos) belegt.add(pos.join());
+    const quer: Punkt[] = rx && ry ? [[rx, 0], [0, ry]] : [[-ry, rx], [ry, -rx]];
+    const wege: Punkt[] = [...quer, [rx, ry], ...(rx && ry ? [] : quer.map(([a, b]) => [a + rx, b + ry] as Punkt))];
+    const ziel = wege.map(([dx, dy]) => [o.p[0] + dx, o.p[1] + dy] as Punkt).find(p => begehbar(karte, p) && !belegt.has(p.join()));
+    const person = id.startsWith("p:");
+    if (!ziel) {
+      setMeldung(person ? (de ? `${o.label} kann hier gerade nicht ausweichen.` : `${o.label} can't step aside here.`) : (de ? "Das Wesen kann hier nicht ausweichen." : "The creature has nowhere to go."));
+      return false;
+    }
+    beiseite.current.set(id, ziel);
+    geschobenBis.current.set(id, Date.now() + 8000);
+    setSchubNr(n => n + 1);
+    setMeldung(person ? (de ? `${o.label}: »Oh, Verzeihung!« – und macht dir Platz.` : `${o.label}: “Oh, excuse me!” – and steps aside.`) : (de ? "Du schiebst das Wesen sanft beiseite." : "You gently nudge the creature aside."));
+    return true;
+  };
 
   /** Ein Wesen aus einem Ereignis tritt auf: wie jede Begegnung (Gespräch, Duell, Karte) */
   const zeigeStadtWesen = (wesenId: string) => {
@@ -1158,9 +1195,9 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
               style={{ opacity: istDunkel(stand, ortId) ? 1 : dunkel, background: istDunkel(stand, ortId) ? "radial-gradient(ellipse at center, rgba(8,10,28,.55) 0%, rgba(4,6,18,.86) 100%)" : "rgba(14,18,52,.42)", mixBlendMode: "multiply", transition: "opacity .6s" }} />
           )}
           {stil === "3d" && webglDa()
-            ? <Welt3D key={ortId + welt.saat} ort={ortId} saat={welt.saat} nacht={dunkel} fackel={fackelAn(stand)} steinAn={inStadt || !!stand.steine?.includes(region)} wirbel={wirbel3d} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} detail={detail} kamera={kamera} onKamera={setKamera} avatar={avatar} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter}
+            ? <Welt3D key={ortId + welt.saat} ort={ortId} saat={welt.saat} nacht={dunkel} fackel={fackelAn(stand)} steinAn={inStadt || !!stand.steine?.includes(region)} wirbel={wirbel3d} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} detail={detail} kamera={kamera} onKamera={setKamera} avatar={avatar} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} onSchieben={schieben} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter}
                 hinweis={{ laden: de ? "Die Welt wird aufgebaut …" : "Building the world …", fehler: de ? "Die 3D-Ansicht lässt sich hier nicht starten. Wähle oben »Kacheln«." : "The 3D view cannot start here. Choose “Tiles” above." }} />
-            : <Welt figur={figurId} nacht={dunkel} fackel={fackelAn(stand)} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} key={ortId + welt.saat} ort={ortId} saat={welt.saat} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter} />}
+            : <Welt figur={figurId} nacht={dunkel} fackel={fackelAn(stand)} lager={stand.lager && stand.lager.ort === ortId ? stand.lager.p : null} gehZu={gehZu} key={ortId + welt.saat} ort={ortId} saat={welt.saat} karte={karte} objekte={objekte} onAnsprechen={ansprechen} onAufheben={aufheben_} onSchieben={schieben} pausiert={fenster} start={pos ?? gemerkt} onPos={setPos} onSchleichen={setSchleicht} begleiter={begleiter} />}
           {meldung && <div className="absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-surface px-3 py-1 text-sm font-semibold shadow" role="status">{meldung}</div>}
         </div>
       ) : (
@@ -1262,22 +1299,12 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
       {reise && (
         <Fenster titel={de ? "Teleportstein" : "Teleport stone"} onSchliessen={() => setReise(false)}>
           <h2 className="font-bold">✨ {de ? "Wohin soll der Stein dich bringen?" : "Where should the stone take you?"}</h2>
-          <ul className="flex flex-col gap-2">
-            {steinZiele(stand, region).map(z => {
-              const name = z.ort === STADT ? t(ortName(STADT), sprache) : t(REGIONEN[z.ort]?.name, sprache);
-              return (
-                <li key={z.ort} className="flex flex-wrap items-center gap-2">
-                  <button type="button" className={z.aktiv ? "btn-primary" : "btn-secondary"} disabled={!z.aktiv} onClick={() => {
-                    geheNach(z.ort, ankunftAmStein(welt.orte[z.ort]));
-                    spiele("stein");
-                    setReise(false);
-                    melden.erkundet(`Teleportiert: ${z.ort === STADT ? "Hauptstadt" : t(REGIONEN[z.ort]?.name, "de")}`);
-                  }}>{z.aktiv ? "✨" : "🔒"} {name}</button>
-                  {!z.aktiv && <span className="text-xs text-muted">{de ? "Berühre zuerst den Stein dieser Region." : "Touch this region's stone first."}</span>}
-                </li>
-              );
-            })}
-          </ul>
+          <SteinReise ziele={steinZiele(stand, region)} sprache={sprache} onReise={ort => {
+            geheNach(ort, ankunftAmStein(welt.orte[ort]));
+            spiele("stein");
+            setReise(false);
+            melden.erkundet(`Teleportiert: ${ort === STADT ? "Hauptstadt" : t(REGIONEN[ort]?.name, "de")}`);
+          }} />
           <div className="flex justify-end"><button className="btn-secondary" autoFocus onClick={() => setReise(false)}>{de ? "Hierbleiben" : "Stay here"}</button></div>
         </Fenster>
       )}

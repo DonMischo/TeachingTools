@@ -5,6 +5,7 @@
  *   Maustaste halten: Die Figur läuft dem Zeiger nach. Kurzer Klick: Sie sucht den Weg dorthin selbst.
  *   Klick auf ein Wesen, eine Person, eine Tür: hinlaufen und ansprechen bzw. hindurchgehen
  *   Enter/E/Leertaste spricht an, was in Reichweite steht
+ *   Wer gegen ein Wesen oder eine Person drückt, die im Weg steht, bittet sie beiseite (`onSchieben`): Sie rückt ein Feld zur Seite.
  *
  * Die Figur ist ein Kreis, der an versperrten Feldern entlanggleitet statt hängen zu bleiben; steht sie doch
  * einmal auf einem versperrten Feld (ein Wesen ist dort erschienen), rückt sie auf das nächste freie.
@@ -34,6 +35,8 @@ export type WeltObjekt = {
   durchgang?: boolean;
   /** Liegt über den Pfeilern und Kronen (eigene oberste Schicht), etwa der Nexus des Teleportsteins */
   ueber?: boolean;
+  /** Lässt sich beiseiteschieben bzw. bitten, Platz zu machen (Wesen und Leute, die umherstreifen) */
+  schiebbar?: boolean;
   /** In der 3D-Ansicht steht hier eine Figur in der Szene statt eines Bildes darüber */
   figur3d?: "lexi" | "truhe" | "mimik" | Avatar;
   render(nah: boolean): ReactNode;
@@ -66,6 +69,8 @@ const RICHTUNG: Record<string, [number, number]> = {
 export interface WeltProps {
   karte: RegionKarte; objekte: WeltObjekt[];
   onAnsprechen(id: string): void; onAufheben(id: string): void;
+  /** Die Figur drückt gegen ein schiebbares Objekt (`richtung`: Feldschritt, in den gedrückt wird). Rückgabe: ob es Platz gemacht hat. */
+  onSchieben?(id: string, richtung: Punkt): boolean;
   pausiert: boolean; start?: Punkt; onPos?(p: Punkt): void;
   /** Kennung der Karte und Saat der Welt: daraus malt die Ansicht das prozedurale Umland */
   ort?: string; saat?: string;
@@ -95,7 +100,10 @@ export interface WeltProps {
   figur?: string;
 }
 
-export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, start, onPos, onSchleichen, begleiter, gehZu, kameraWinkel, schulter }: WeltProps) {
+/** So lange (ms) muss man gegen ein Wesen oder eine Person drücken, bis es Platz macht */
+const DRUECK_MS = 280;
+
+export function useLauf({ karte, objekte, onAnsprechen, onAufheben, onSchieben, pausiert, start, onPos, onSchleichen, begleiter, gehZu, kameraWinkel, schulter }: WeltProps) {
   const anfang = start ?? karte.start;
   const [pos, setPos] = useState<Punkt>(anfang);
   const [dir, setDir] = useState<Blick>("runter");
@@ -112,9 +120,11 @@ export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, st
     route: [] as [number, number][], zielObjekt: null as string | null,
     steuer: null as [number, number] | null,
     feld: anfang as Punkt, ausgeloest: null as string | null, dir: "runter" as Blick, geht: false, nah: null as string | null, schlich: false,
+    /** gegen wen gerade gedrückt wird und seit wann (nach einem Schubs in der Zukunft: so lange nicht erneut) */
+    drueck: null as { id: string; seit: number } | null,
   });
-  const aktuell = useRef({ objekte, onAnsprechen, onAufheben, onPos, onSchleichen, pausiert, karte, radius: begleiter?.radius ?? 0 });
-  aktuell.current = { objekte, onAnsprechen, onAufheben, onPos, onSchleichen, pausiert, karte, radius: begleiter?.radius ?? 0 };
+  const aktuell = useRef({ objekte, onAnsprechen, onAufheben, onSchieben, onPos, onSchleichen, pausiert, karte, radius: begleiter?.radius ?? 0 });
+  aktuell.current = { objekte, onAnsprechen, onAufheben, onSchieben, onPos, onSchleichen, pausiert, karte, radius: begleiter?.radius ?? 0 };
   const winkelRef = useRef(kameraWinkel);
   winkelRef.current = kameraWinkel;
   const schulterRef = useRef(schulter);
@@ -138,7 +148,13 @@ export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, st
     return s;
   };
   const plane = (ziel: Punkt, ende?: [number, number]) => {
-    const pfad = weg(aktuell.current.karte, z.current.feld, ziel, gemieden(ziel));
+    let pfad = weg(aktuell.current.karte, z.current.feld, ziel, gemieden(ziel));
+    // Kein Weg drumherum? Dann mitten durch: Wer schiebbar im Weg steht, macht Platz, sobald die Figur ankommt
+    if (!pfad.length) {
+      const g = gemieden(ziel);
+      for (const o of aktuell.current.objekte) if (o.schiebbar) g.delete(`${o.p[0]},${o.p[1]}`);
+      pfad = weg(aktuell.current.karte, z.current.feld, ziel, g);
+    }
     const punkte = pfad.map(p => [p[0] + 0.5, p[1] + 0.5] as [number, number]);
     if (ende && punkte.length && pfad[pfad.length - 1][0] === ziel[0] && pfad[pfad.length - 1][1] === ziel[1]) {
       const rand = RADIUS + 0.04;   // genau dorthin, wohin geklickt wurde, aber mit Abstand zum Feldrand
@@ -185,7 +201,20 @@ export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, st
     const f = z.current.feld;
     z.current.zielObjekt = null;
     z.current.steuer = null;
-    if (frei(f[0] + r[0], f[1] + r[1])) z.current.route = [[f[0] + r[0] + 0.5, f[1] + r[1] + 0.5]];
+    const n: Punkt = [f[0] + r[0], f[1] + r[1]];
+    const o = aktuell.current.objekte.find(q => q.schiebbar && q.p[0] === n[0] && q.p[1] === n[1]);
+    if (o ? aktuell.current.onSchieben?.(o.id, [r[0], r[1]]) : frei(n[0], n[1])) z.current.route = [[n[0] + 0.5, n[1] + 0.5]];
+  };
+  /** Wer schiebbar auf dem Feld steht, auf das die Figur in Richtung (ux, uy) gerade zuläuft */
+  const imWeg = (ux: number, uy: number): WeltObjekt | undefined => {
+    const L = lage.current;
+    for (const w of [RADIUS + 0.12, RADIUS + 0.45]) {
+      const fx = Math.floor(L.x + ux * w), fy = Math.floor(L.y + uy * w);
+      if (fx === Math.floor(L.x) && fy === Math.floor(L.y)) continue;
+      const o = aktuell.current.objekte.find(q => q.schiebbar && q.p[0] === fx && q.p[1] === fy);
+      if (o) return o;
+    }
+    return undefined;
   };
   const ansprechen = () => {
     const o = naechstes();
@@ -295,7 +324,20 @@ export function useLauf({ karte, objekte, onAnsprechen, onAufheben, pausiert, st
           if (r && passt(L.x + r * weit * 0.8, L.y)) L.x += r * weit * 0.8;
         }
         bewegt = Math.hypot(L.x - x0, L.y - y0) > weit * 0.2;
-        if (!bewegt && s.route.length) s.route = [];   // Weg versperrt: stehen bleiben statt gegen die Wand zu laufen
+        // Kaum vorangekommen, und jemand Schiebbares steht im Weg: Nach kurzem Drücken bittet die Figur ihn beiseite
+        const ux = vx / laenge, uy = vy / laenge;
+        const voran = (L.x - x0) * ux + (L.y - y0) * uy;
+        const vorIhr = !a.pausiert && voran < weit * 0.35 ? imWeg(ux, uy) : undefined;
+        if (vorIhr && vorIhr.id !== s.zielObjekt) {
+          if (s.drueck?.id !== vorIhr.id) s.drueck = { id: vorIhr.id, seit: jetzt };
+          else if (jetzt - s.drueck.seit > DRUECK_MS) {
+            const r: Punkt = Math.abs(ux) > 2 * Math.abs(uy) ? [Math.sign(ux), 0] : Math.abs(uy) > 2 * Math.abs(ux) ? [0, Math.sign(uy)] : [Math.sign(ux), Math.sign(uy)];
+            const ok = a.onSchieben?.(vorIhr.id, r) ?? false;
+            s.drueck = { id: vorIhr.id, seit: jetzt + (ok ? 400 : 1400) };   // gleich danach nicht schon wieder
+            if (!ok) s.route = [];
+          }
+        } else s.drueck = null;
+        if (!bewegt && s.route.length && !vorIhr) s.route = [];   // Weg versperrt: stehen bleiben statt gegen die Wand zu laufen
         const neu = blickZu(vx, vy);
         if (neu !== s.dir) { s.dir = neu; setDir(neu); }
       }

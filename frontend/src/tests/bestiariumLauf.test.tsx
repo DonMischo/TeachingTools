@@ -133,6 +133,32 @@ describe("Bestiarium: freies Laufen", () => {
     expect(onAnsprechen).toHaveBeenCalledWith("w");
   });
 
+  it("wer im schmalen Durchgang steht, wird nach kurzem Drücken gebeten, Platz zu machen", () => {
+    const person: WeltObjekt = { id: "p", p: [4, 3], art: "person", label: "Jorinde", schiebbar: true, render: () => null };
+    const onSchieben = vi.fn(() => true);
+    spiel([person], { onSchieben });
+    taste("keydown", "d");
+    bilder(60);   // hinlaufen und gegen sie drücken
+    taste("keyup", "d");
+    expect(onSchieben).toHaveBeenCalledWith("p", [1, 0]);
+    expect(onSchieben).toHaveBeenCalledTimes(1);
+  });
+
+  it("ein Klick hinter den versperrten Durchgang plant mitten hindurch und bittet um Platz, Unschiebbares nicht", () => {
+    const person: WeltObjekt = { id: "p", p: [4, 3], art: "person", label: "Jorinde", schiebbar: true, render: () => null };
+    const onSchieben = vi.fn(() => true);
+    const { h } = spiel([person], { onSchieben });
+    act(() => { h.result.current.zuPunkt(6.5, 3.5); });
+    bilder(150);
+    expect(onSchieben).toHaveBeenCalledWith("p", [1, 0]);
+    const truhe: WeltObjekt = { id: "k", p: [4, 3], art: "person", label: "Truhe", render: () => null };
+    const nein = vi.fn(() => true);
+    const zwei = spiel([truhe], { onSchieben: nein });
+    act(() => { zwei.h.result.current.zuPunkt(6.5, 3.5); });
+    bilder(150);
+    expect(nein).not.toHaveBeenCalled();
+  });
+
   it("Begleiter holt Gegenstände in seiner Reichweite, Türen fasst er nicht an", () => {
     const { h, onAufheben } = spiel([ding("perle", [3, 3]), ding("fern", [7, 5]), ding("tuer", [2, 3], { durchgang: true })], { begleiter: { radius: 2.6, bild: null } });
     bilder(90);

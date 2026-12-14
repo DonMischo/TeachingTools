@@ -7,7 +7,7 @@
  * Vorher sieht sie aus wie jede Truhe.
  */
 import { DORFLEUTE, ortName, regionVon, STADT, wegOffen, type Punkt } from "./welt";
-import { KARTEN, KLASSEN, WERTE, type Text } from "./daten";
+import { KARTEN, KLASSEN, REGIONEN, WERTE, type Text } from "./daten";
 import { HUETER_RANG, TRAINER, trainerAuf, trainerBesiegt } from "./gegner";
 import { gebietStufe, stufeNr } from "./stufen";
 import { stellen, truhen, wesenPlan, type Welt } from "./weltbau";
@@ -213,7 +213,7 @@ export function markierungen(welt: Welt, s: Stand, ort: string): Marke[] {
   // Übergänge in die Nachbargebiete (Ausgänge am Kartenrand): Wohin führt der Weg, und ist er schon offen?
   for (const a of k.ausgaenge ?? []) {
     if (!sichtbar(a.p)) continue;
-    const ziel = ortName(a.ziel);
+    const ziel = ortName(a.ziel) ?? REGIONEN[a.ziel]?.name;   // Regionen tragen ihren Namen in REGIONEN, nicht in der Karte
     const offen = wegOffen(s, ort, a.ziel);
     const fehlt = offen ? zugangFehlt(s, a.ziel) : null;
     aus.push({ art: "ausgang", p: a.p, id: `ausgang:${a.ziel}`, text: ziel ? T(`Weg nach ${ziel.de}`, `Way to ${ziel.en}`) : T("Weg zum Nachbargebiet", "Way to the next area"),

@@ -531,10 +531,13 @@ export function wegOffen(s: Stand, hier: string, ziel: string): boolean {
   return reiseZiele(s, hier).some(z => z.region === ziel && z.offen && z.gebaut);
 }
 
-/** Ziele eines Teleportsteins: die Hauptstadt immer, Regionen, sobald man ihren Stein berührt hat. */
-export function steinZiele(s: Stand, hier: string): { ort: string; aktiv: boolean }[] {
+/**
+ * Ziele eines Teleportsteins: die Hauptstadt immer, Regionen, sobald man ihren Stein berührt hat. Der Stein, an dem man steht,
+ * ist mit `hier` dabei (die Liste zeigt ihn, man reist aber nicht dorthin).
+ */
+export function steinZiele(s: Stand, hier: string): { ort: string; aktiv: boolean; hier: boolean }[] {
   const aktiv = new Set([STADT, ...(s.steine ?? [])]);
-  return [STADT, ...SPIELBARE_REGIONEN].filter(o => o !== hier).map(ort => ({ ort, aktiv: aktiv.has(ort) }));
+  return [STADT, ...SPIELBARE_REGIONEN].map(ort => ({ ort, aktiv: aktiv.has(ort) || ort === hier, hier: ort === hier }));
 }
 
 /** Ein Reiseziel: offen (Hüter einer Nachbarregion besiegt), schon gebaut (Seiten geprüft) und von hier aus erreichbar. */
