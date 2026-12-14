@@ -153,10 +153,9 @@ export function gegnerKarten(rang: number, eigeneKarten?: number, meineStufe?: n
 /** Sterne je Karte im Deck eines Hüters (dazu HUETER_PLUS) und eines wilden Wesens nach seiner Stufe */
 export const TRAINER_STERNE = [1.8, 2.25, 2.5, 2.75, 3];
 /**
- * Trainer und Arena-Meister wählen ihre Karten wie eine Spielerin ihrer Stufe: so viele Sterne je Karte, wie die Stufe erlaubt
- * (stufen.ts, sterneSchnitt), aber ohne Dreisterne-Karten. Die gibt es nur einmal (Endgegner der Verliese, Lohn der Hüter), kein Trainer hat sie.
- * Damit bleibt es bei höchstens zwei Sternen je Karte. Die stärkeren innerhalb einer Stufe legen etwas drauf, bis zu TRAINER_PLUS Sterne
- * je Karte (Lehrling 0,1 … Erzmeister 0,25); weil Dreisterne fehlen, kommt das Plus als Ausrüstung (STERN_PROZENT je Stern).
+ * Trainer und Arena-Meister wählen ihre Karten wie eine Spielerin ihrer Stufe: so viele Sterne je Karte und so viele Dreisterne-Karten,
+ * wie die Stufe erlaubt (stufen.ts; trainerSterne, trainerDrei), die leichteren einer Stufe etwas weniger. TRAINER_PLUS ist das Plus des
+ * stärksten Trainers einer Stufe in Sternen je Karte: Es misst die gut ausgerüstete Spielerin (trainerAusruestung mit `schwere` 1, für Hüter).
  */
 export const TRAINER_PLUS = [0.1, 0.14, 0.18, 0.22, 0.25];
 /** Ein Stern mehr je Karte ist im Schnitt so viel Kampfkraft wert (Prozent): Zweisterne 6,2 gegen Einsterne 5,1 und Dreisterne 7,5 */
@@ -181,8 +180,29 @@ export function trainerSchwere(regionRoh: string, rang: number): number {
   const gebiet = Math.floor(i / 3) + 1;
   return stufeNr(rang).nr > gebiet ? 1 : stufeNr(rang).nr < gebiet ? 0 : (i % 3) / 2;
 }
-/** Sterne je Karte im Deck eines Trainers: die Obergrenze seiner Stufe, ohne Dreisterne-Karten also höchstens zwei */
-export const trainerSterne = (rang: number): number => Math.min(2, stufeNr(rang).sterneSchnitt);
+/** So viele Sterne je Karte liegt der leichteste Trainer einer Stufe unter der Obergrenze der Stufe */
+export const TRAINER_ABZUG = 0.2;
+/**
+ * Sterne je Karte im Deck eines Trainers: die Obergrenze seiner Stufe (wie die Spielerin), der leichteste (`schwere` 0) etwas darunter.
+ * Ohne `schwere`: der stärkste.
+ */
+export const trainerSterne = (rang: number, schwere = 1): number => stufeNr(rang).sterneSchnitt - TRAINER_ABZUG * (1 - schwere);
+/**
+ * Dreisterne-Karten im Deck eines Trainers: so viele, wie die Spielerin seiner Stufe haben darf, für die leichteren anteilig weniger
+ * (Geselle: 0 bis 3). Erzmeister dürfen beliebig viele, die stärksten spielen dann nur Dreisterne.
+ */
+export function trainerDrei(rang: number, schwere = 1, karten = stufeNr(rang).karten): number {
+  const max = stufeNr(rang).dreiMax;
+  return Math.round(Math.max(0, Math.min(1, schwere)) * (Number.isFinite(max) ? max : karten));
+}
+/**
+ * Ausrüstung eines Trainers oder Arena-Meisters im Duell: die einer Spielerin seiner Stufe, dazu sein Plus innerhalb der Stufe (`schwere`
+ * 0 … 1, bis zu doppelt TRAINER_PLUS Sterne je Karte) und der Zuschlag aus Siegesserie und schwerem Modus, beides in Prozent umgerechnet.
+ * Zusammen mit den Sternen und Dreisterne-Karten seines Decks (trainerSterne, trainerDrei) liegt er so um eine Spielerin seiner Stufe herum:
+ * die leichtesten knapp darunter, die schwersten knapp darüber.
+ */
+export const trainerGegnerAusruestung = (rang: number, zuschlag = 0, schwere = 1): number =>
+  TRAINER_AUSRUESTUNG[stufeNr(rang).nr - 1] + Math.round((2 * TRAINER_PLUS[stufeNr(rang).nr - 1] * schwere + zuschlag) * STERN_PROZENT);
 /** Hüter spielen mit etwas stärkeren Karten als die Trainer ihrer Stufe */
 export const HUETER_PLUS = 0.3;
 /** Die Hauptstadt hat keine eigenen Wesen: Ihre Trainer spielen mit Karten aus dem Dorf und seinen Nachbarn */
@@ -193,7 +213,7 @@ const KARTEN_REGION: Record<string, string> = { city: "village" };
  * Duell fordert: es selbst und Karten seiner Region (gemischt nach festem Zufall, damit jede Revanche gleich ist). Hüter: die
  * stärksten Karten. `fokus`: Trainer bevorzugen Karten mit hohem Wert in diesem Bereich.
  */
-export function gegnerDeck(regionRoh: string, kern: string | null, hueter = false, rang = 1, fokus?: Wert, eigeneKarten?: number, maxKarten?: number, meineStufe?: number, zuschlag = 0): string[] {
+export function gegnerDeck(regionRoh: string, kern: string | null, hueter = false, rang = 1, fokus?: Wert, eigeneKarten?: number, maxKarten?: number, meineStufe?: number, zuschlag = 0, schwere = 1): string[] {
   const region = KARTEN_REGION[regionRoh] ?? regionRoh;
   // schwache Wesen am Anfang haben weniger als zwölf Karten (maxKarten, höchstens MIN_GEGNER_KARTEN abwärts)
   const karten = Math.max(MIN_GEGNER_KARTEN, Math.min(gegnerKarten(rang, eigeneKarten, meineStufe), maxKarten ?? Infinity));
@@ -201,15 +221,14 @@ export function gegnerDeck(regionRoh: string, kern: string | null, hueter = fals
   // Sterne je Karte: Trainer nach ihrer Stufe, Hüter etwas darüber, wilde Wesen zwei; dazu der Zuschlag (Siegesserie, schwerer Modus), höchstens drei
   // (wilde Wesen wie ein Trainer ihrer Stufe, aber ohne studierte Karten: Das Studieren und die Ausrüstung bleiben Trainern, Hütern und dir)
   const trainer = !kern && !hueter;
-  const basis = hueter ? TRAINER_STERNE[stufeNr(rang).nr - 1] + HUETER_PLUS : trainer ? trainerSterne(rang) : TRAINER_STERNE[stufeNr(rang).nr - 1];
-  // Dreisterne-Plätze wie bei der Spielerin nach der Stufe (Hüter zwei mehr); wilde Wesen ohne Grenze
-  // (der Zuschlag aus Siegesserie und schwerem Modus öffnet je 0,25 Sterne einen weiteren Dreisterne-Platz)
-  const extraDrei = Math.round(zuschlag * 4);
-  // Trainer haben keine Dreisterne-Karten (die gibt es nur einmal); ihr Zuschlag kommt als Ausrüstung (trainerAusruestung)
-  const dreiLimit = trainer ? 0 : (hueter ? stufeNr(rang).dreiMax + 2 : stufeNr(rang).dreiMax) + extraDrei;
+  const basis = hueter ? TRAINER_STERNE[stufeNr(rang).nr - 1] + HUETER_PLUS : trainer ? trainerSterne(rang, schwere) : TRAINER_STERNE[stufeNr(rang).nr - 1];
+  // Dreisterne-Plätze wie bei der Spielerin nach der Stufe (Hüter zwei mehr, Trainer je nach `schwere` bis zur Grenze der Stufe)
+  // (der Zuschlag aus Siegesserie und schwerem Modus öffnet je 0,25 Sterne einen weiteren Dreisterne-Platz; Trainern gibt er Ausrüstung)
+  const extraDrei = trainer ? 0 : Math.round(zuschlag * 4);
+  const dreiLimit = trainer ? trainerDrei(rang, schwere, karten) : (hueter ? stufeNr(rang).dreiMax + 2 : stufeNr(rang).dreiMax) + extraDrei;
   const drei = Math.min(dreiLimit, karten);
   // mehr als die erlaubten Dreisterne und lauter Zweisterne sind nicht möglich: Das Budget kann nie darüber liegen
-  const budget = Math.min(Math.round(karten * Math.min(3, basis + zuschlag)), 3 * drei + 2 * (karten - drei));
+  const budget = Math.min(Math.round(karten * Math.min(3, basis + (trainer ? 0 : zuschlag))), 3 * drei + 2 * (karten - drei));
   const eigene = KARTEN.filter(k => (k.region === region || k.herkunft === region) && k.id !== kern).map(k => k.id);
   const nachbarn = [...new Set([...eigene, ...KARTEN.filter(k => NACHBARN[region]?.includes(k.herkunft ?? k.region) && k.id !== kern).map(k => k.id)])];
   const alle = [...new Set([...nachbarn, ...KARTEN.filter(k => k.id !== kern && (SPIELBARE_REGIONEN as readonly string[]).includes(k.region)).map(k => k.id)])];

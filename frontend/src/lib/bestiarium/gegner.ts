@@ -3,10 +3,12 @@
  * so viele Karten wie das Deck der Stufe, siehe stufen.ts) und einen Schwerpunkt, einen Wert, auf den sein Deck setzt. Den Schwerpunkt
  * erfährt man: Trainer sagen ihn selbst, bei Wesen steckt er im Gerücht. Wer sein Deck darauf abstimmt, hat es leichter.
  */
-import { WERTE, type Karte, type Text, type Wert } from "./daten";
+import { KARTEN, WERTE, type Karte, type Text, type Wert } from "./daten";
 import { besterWert, ORTE, type OrtArt, type Stufe as KiStufe } from "./duell";
 import { gebietStufe, stufeNr, type StufeNr } from "./stufen";
-import { DORFLEUTE } from "./welt";
+import { DORFLEUTE, regionVon, STADT } from "./welt";
+import { trainerSchwere } from "./deck";
+import { beuteKarte, type Stand } from "./stand";
 import { KULTUR_LEUTE, TRAINER_ROLLEN } from "./kulturleute";
 import { kulturStufe } from "./kulturen";
 
@@ -111,6 +113,28 @@ for (const [region, leute] of Object.entries(KULTUR_LEUTE)) {
 
 /** Kennung eines Trainers auf einer Karte, wenn dort einer steht */
 export const trainerAuf = (ort: string, id: string): string | undefined => (TRAINER[`${ort}:${id}`] ? `${ort}:${id}` : undefined);
+
+/**
+ * Lohn eines Trainers beim ersten Sieg: eine Karte aus seiner Region. Die leichteren geben eine Einstern-Karte, die stärkeren
+ * (die schwereren ihrer Stufe, ab Meister alle) eine Zweistern-Karte.
+ */
+export function trainerLohnSterne(key: string): 1 | 2 {
+  const tr = TRAINER[key];
+  if (!tr) return 1;
+  return tr.rang >= 3 || trainerSchwere(regionVon(key.split(":")[0]), tr.rang) > 0.5 ? 2 : 1;
+}
+/** Die Region, aus der ein Trainer seine Lohnkarte gibt (die Hauptstadt hat keine eigenen Wesen: aus dem Dorf) */
+const lohnRegion = (key: string) => { const r = regionVon(key.split(":")[0]); return r === STADT ? "village" : r; };
+/**
+ * Welche Karte ein Trainer als Lohn gibt: eine seiner Region mit trainerLohnSterne Sternen, bevorzugt eine, die man noch nicht hat
+ * (sonst eine Kopie). Hat die Region keine solche, eine andere ihrer Ein- oder Zweistern-Karten.
+ */
+export function trainerBeute(key: string, s: Stand, zufall: () => number, ausser: string[] = []): string | null {
+  const region = lohnRegion(key), sterne = trainerLohnSterne(key);
+  const eigen = KARTEN.filter(k => k.region === region || k.herkunft === region);
+  return beuteKarte(eigen.filter(k => k.sterne === sterne).map(k => k.id), s, zufall, ausser)
+    ?? beuteKarte(eigen.filter(k => k.sterne <= 2).map(k => k.id), s, zufall, ausser);
+}
 
 /** Frühere Spielstände merkten Trainer nur mit der Kennung der Person: Das waren diese acht */
 const ALTE_TRAINER: Record<string, string> = {

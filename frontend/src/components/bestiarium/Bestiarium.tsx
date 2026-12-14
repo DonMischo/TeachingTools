@@ -20,7 +20,7 @@ import Duelle, { DuellRuf } from "./Duelle";
 import SpielerDuell from "./SpielerDuell";
 import { BuchIcon } from "./BuchIcon";
 import { hausVon } from "@/lib/bestiarium/weltbau";
-import { fokusText, HUETER_RANG, kannDuell, kiFuerRang, schwacheDeckGroesse, TRAINER, trainerAuf, trainerBesiegt, trainerListe, wesenFokus, wesenRang } from "@/lib/bestiarium/gegner";
+import { fokusText, HUETER_RANG, kannDuell, kiFuerRang, schwacheDeckGroesse, TRAINER, trainerAuf, trainerBeute, trainerBesiegt, trainerListe, wesenFokus, wesenRang } from "@/lib/bestiarium/gegner";
 import { ersetzeAlteKarten, zuHaben } from "@/lib/bestiarium/stand";
 import { HART_STUDIERT, lohnFaktor, merkeDuell, sterneZuschlag, zaehltFuersLimit, zuschlag } from "@/lib/bestiarium/schwierigkeit";
 import { fackelAn, leuchtet } from "@/lib/bestiarium/licht";
@@ -48,7 +48,7 @@ import { KartenFeier } from "./KartenFeier";
 import { WeltKarte } from "./WeltKarte";
 import { aufdecken, mimikEntlarvt, sichten, SICHT } from "@/lib/bestiarium/weltkarte";
 import DuellBrett, { GegnerStaerke } from "./DuellBrett";
-import { aktuellesDeck, aufstellung, aufstellungGueltig, duellGroesse, eigeneKarten, gegnerDeck, kraftVergleich, startkarten, hueterAusruestung, studiertVon, trainerAusruestung, trainerSchwere } from "@/lib/bestiarium/deck";
+import { aktuellesDeck, aufstellung, aufstellungGueltig, duellGroesse, eigeneKarten, gegnerDeck, kraftVergleich, startkarten, hueterAusruestung, studiertVon, trainerGegnerAusruestung, trainerSchwere } from "@/lib/bestiarium/deck";
 import type { Stufe } from "@/lib/bestiarium/duell";
 import { WesenBild } from "./WesenBild";
 import { Vorlesen } from "./Vorlesen";
@@ -324,7 +324,9 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
     const deck = verliesDeck(g) ?? aktuellesDeck(stand);
     if (!deck) return null;
     const schwach = g.wesen && !g.hueter && !g.trainer && !g.truhe && !g.verlies ? schwacheDeckGroesse(g.wesen) : undefined;
-    return gegnerDeck(region, g.wesen?.id ?? null, !!g.hueter, g.rang ?? 1, g.fokus, deck.length, schwach, meine.nr, sterneZuschlag(stand));
+    // Trainer: die leichteren ihrer Stufe mit etwas weniger Sternen und Dreisterne-Karten (trainerSchwere); Arena-Meister wie die stärksten
+    const schwere = g.trainer ? trainerSchwere(region, g.rang ?? 1) : 1;
+    return gegnerDeck(region, g.wesen?.id ?? null, !!g.hueter, g.rang ?? 1, g.fokus, deck.length, schwach, meine.nr, sterneZuschlag(stand), schwere);
   };
   /** Im Verlies spielt man mit dem Deck, mit dem man hineingegangen ist: auch das Duell im Innersten (alle Karten sind dafür wieder da) */
   const verliesDeck = (g: Gegner): string[] | undefined => (g.verlies ? gangIn(stand, g.verlies.key)?.deck : undefined);
@@ -335,8 +337,8 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
   /** Was der Gegner im Vergleich mitbringt: studierte Karten (Hüter alle, Trainer und Arena-Meister einen Teil nach ihrer Stufe) und Ausrüstung (Trainer, Arena-Meister) */
   const gegnerExtra = (g: Gegner, gd: string[]) => ({
     studiertGegner: g.hueter || g.trainer || g.arena ? studiertVon(gd, { hueter: !!g.hueter && !g.trainer, rang: g.rang, schluessel: g.trainer ?? g.arena?.meister ?? `hueter:${region}`, plus: stand.schwer ? HART_STUDIERT : 0 }) : undefined,
-    // (Plus der stärkeren Trainer einer Stufe und der Zuschlag aus Siegesserie und schwerem Modus kommen als Ausrüstung: Dreisterne-Karten haben Trainer nicht)
-    prozentGegner: g.hueter && !g.trainer ? hueterAusruestung(gd, g.rang ?? 1, sterneZuschlag(stand)) : g.trainer || g.arena ? trainerAusruestung(g.rang ?? 1, trainerSchwere(region, g.rang ?? 1), sterneZuschlag(stand)) : 0,
+    // (Plus der stärkeren Trainer einer Stufe und der Zuschlag aus Siegesserie und schwerem Modus kommen als Ausrüstung, dazu ihre Dreisterne-Karten im Deck)
+    prozentGegner: g.hueter && !g.trainer ? hueterAusruestung(gd, g.rang ?? 1, sterneZuschlag(stand)) : g.trainer || g.arena ? trainerGegnerAusruestung(g.rang ?? 1, sterneZuschlag(stand), g.trainer ? trainerSchwere(region, g.rang ?? 1) : 1) : 0,
   });
   /** Fordert einen Gegner: Sein Deck steht damit fest, danach wählt man die eigene Aufstellung */
   const fordere = (g: Gegner) => {
@@ -1060,9 +1062,13 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
               if (ende === "sieg0" && kampf.hueter) erfolge.melde({ typ: "hueter_besiegt", region });
               if (ende === "sieg0" && kampf.trainer) erfolge.melde({ typ: "trainer_besiegt", key: kampf.trainer, zaehlt: zaehltFuersLimit(kampf.staerke) });
             }, 0);
-            // Beute: Trainer (beim ersten Sieg) und Mimiken geben eine Karte aus ihrem Deck
+            // Beute: Mimiken geben eine Karte aus ihrem Deck, Trainer (beim ersten Sieg) eine ihrer Region (trainerLohn)
             const beute = (): { id: string; doppelt: boolean } | null => {
               const id = beuteKarte(kampf.gegnerDeck, stand, zufallAus(`beute:${kampf.gegner}:${stand.siege ?? 0}`), [MIMIK]);
+              return id ? { id, doppelt: stand.karten[id] === "getroffen" || stand.karten[id] === "studiert" } : null;
+            };
+            const trainerLohn = (key: string): { id: string; doppelt: boolean } | null => {
+              const id = trainerBeute(key, stand, zufallAus(`beute:${key}:${stand.siege ?? 0}`), [MIMIK]);
               return id ? { id, doppelt: stand.karten[id] === "getroffen" || stand.karten[id] === "studiert" } : null;
             };
             const gebeBeute = (b: { id: string; doppelt: boolean } | null) => {
@@ -1095,7 +1101,7 @@ export default function Bestiarium({ action }: { action?: ReactNode }) {
               });
               if (kampf.trainer) {
                 const erst = !trainerBesiegt(stand.trainer, kampf.trainer);   // die Karte gibt es einmal, auch gegen einen zu schwachen Trainer
-                const b = erst ? beute() : null;
+                const b = erst ? trainerLohn(kampf.trainer) : null;   // eine Karte seiner Region: 1 Stern von leichteren, 2 von stärkeren Trainern
                 gebeBeute(b);
                 const bn = b ? t(karteMit(b.id)?.name, sprache) : "";
                 const zaehltNicht = trainerStufe(kampf.trainer) !== meine.nr;
