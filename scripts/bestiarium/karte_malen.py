@@ -21,6 +21,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 import bauten
+import bergwerk
 import pflanzen
 from drachenstatue import drachenstatue
 
@@ -507,6 +508,14 @@ class Maler:
         self.bild = bild
         self.d = ImageDraw.Draw(bild)
         self.bruecken()
+        self.gleise()
+
+    def gleise(self):
+        """Grubengleise (Feld-Liste »gleise« der Karte, Höhlen und Minen): je Feld ein Gleisstück aus bergwerk.py, zu den Nachbarn verbunden."""
+        felder = {tuple(p) for p in self.K.get("gleise", [])}
+        for x, y in sorted(felder):
+            stueck = bergwerk.gleis((x + 1, y) in felder, (x - 1, y) in felder, (x, y - 1) in felder, (x, y + 1) in felder)
+            self.bild.alpha_composite(stueck.resize((S, S), Image.NEAREST), (x * S, y * S))
 
     def feuchtfeld(self, rund=5):
         """Feuchte Erde um Gräber, Gruft und Hügelgräber (FEUCHT_UM) als weiche Maske 0..1."""

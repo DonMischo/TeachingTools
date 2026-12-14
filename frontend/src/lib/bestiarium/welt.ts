@@ -58,6 +58,8 @@ export interface RegionKarte {
   leute?: Record<string, Punkt>;
   /** Karte mit Umland (umland.ts): Rechteck des handgebauten Kerns [x, y, Breite, Höhe] */
   kern?: [number, number, number, number];
+  /** Höhlen und Minen: Felder mit Grubengleis (begehbar; 2D gemalt, in 3D die Gleise der Tropfsteinhöhle) */
+  gleise?: Punkt[];
 }
 
 export const KARTEN_DER_REGIONEN: Record<string, RegionKarte> = {
