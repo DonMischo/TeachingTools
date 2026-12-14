@@ -95,6 +95,11 @@ CATALOG: list[CatalogTool] = [
     CatalogTool("uebung", "📚 Übung", "📚", "aktivitaeten", {
         "use": _cap(True, True),
     }),
+    # Minen-Quiz: Minesweeper, Minen werden mit Fragen entschärft (DDA wählt
+    # die Frage). Fragen und Feldgröße stehen in den Sitzungs-Einstellungen.
+    CatalogTool("minenquiz", "💣 Minen-Quiz", "💣", "aktivitaeten", {
+        "use": _cap(True, True),
+    }),
     # ── Simulationen (Modelle zum Ausprobieren — wie die Aktivitäten für alle offen) ──
     # Tippen rechnet im Browser: kein Hosten, kein Erstellen — die Sitzung ist
     # nur der Beitritts-Code (siehe routers/tool_sessions.py).

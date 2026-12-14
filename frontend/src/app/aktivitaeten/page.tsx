@@ -85,6 +85,14 @@ const ALL_CARDS: Werkzeug[] = [
     description: "Aufgaben zum Trainieren: Thema auswählen, rechnen, prüfen lassen. Die Schwierigkeit passt sich automatisch dem Können an, der Fortschritt wird gezählt.",
     color: "#0ea5e9",
   },
+  {
+    slug: "minenquiz",
+    href: "/simulationen/minenquiz",
+    icon: "💣",
+    title: "Minen-Quiz",
+    description: "Minesweeper mit Fragen: Jede Mine wird mit einer richtigen Antwort entschärft, wer auf eine tritt, fängt von vorn an. Die Fragenauswahl passt sich an, das Feld legt die Lehrkraft fest. Auch als schlichtes Textquiz.",
+    color: "#dc2626",
+  },
 ];
 
 export default function AktivitaetenPage() {

@@ -257,6 +257,17 @@ aktivitaeten:
       - Generierte Mathe-Aufgaben Kl. 1–7 (Thüringer Lehrplan)
       - Schwierigkeit steigt nach drei richtigen, sinkt nach zwei falschen
       - Prüfung auf dem Server, Fortschritt je Thema
+  - id: minenquiz
+    name: Minen-Quiz
+    faehigkeiten: {use: [true, true]}
+    kann:
+      - Minesweeper mit Fragen - so viele Minen wie Fragen, entschärft wird nur mit einer richtigen Antwort
+      - Rechtsklick markiert, Rechtsklick auf die Markierung stellt die Frage zum Entschärfen (Tablet - Werkzeug »Markieren / Entschärfen«)
+      - Auf eine Mine treten heißt von vorn beginnen (neues Feld, alle Minen scharf)
+      - Fuzzy-DDA wählt die Frage nach Fehlerquote und Antwortzeit (leicht, mittel, schwer) und hilft bei vielen Fehlern
+      - Schlichtes Textquiz mit denselben Fragen als Ausweichform, Startform legt die Lehrkraft fest
+      - Erstellen zuerst - Feldgröße (5–30 × 5–20) und Fragen je Sitzung (Klassenwahl wie bei allen Werkzeugen) - Formular, Text (eine Frage je Zeile) oder JSON, JSON-Import und -Export
+      - Dashboard - richtig, Quote, Explosionen, geräumte Felder, Bestzeit, Stufe, Verlauf
 
 # Übersicht /simulationen: Fächer je Simulation (mehrere möglich), Filter nach
 # einem oder mehreren Fächern; Admins ändern Fächer schulweit oder legen eigene

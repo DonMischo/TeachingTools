@@ -69,6 +69,7 @@ import Erosion from "@/components/erosion/Erosion";
 import Vulkan from "@/components/vulkan/Vulkan";
 import Baumleben from "@/components/baum/Baumleben";
 import Stromkreis from "@/components/stromkreis/Stromkreis";
+import Minenquiz from "@/components/minenquiz/Minenquiz";
 import DiagrammWerkstatt from "@/components/diagramme/DiagrammWerkstatt";
 import Spielalgorithmen from "@/components/spielalgo/Spielalgorithmen";
 import Schichtenmodell from "@/components/schichten/Schichtenmodell";
@@ -168,6 +169,8 @@ const TOOLS: Record<string, { title: string; icon: string; node: React.ReactNode
   leviathan: { title: "Leviathan", icon: "🐋", node: null },
   // Die Stromkreise holen über den Code die Schaltung der Lehrkraft.
   stromkreis: { title: "Stromkreise", icon: "💡", node: null },
+  // Das Minen-Quiz liest Fragen und Feldgröße der Lehrkraft über den Code.
+  minenquiz: { title: "Minen-Quiz", icon: "💣", node: null },
   // Die KI-Werkstatt braucht den Code: an ihm hängt die gemeinsame Tafel.
   ki: { title: "KI-Werkstatt", icon: "🤖", node: null },
   // Übung holt ihre Aufgaben vom Server und braucht dafür Code und Gast-Token.
@@ -306,6 +309,8 @@ export default function SimulationJoinPage() {
                 : guest.token ? schluesselFuerGast(code, guest.token) : `gast-${code}`} />
         : session.tool_slug === "stromkreis"
           ? <Stromkreis code={code} />
+        : session.tool_slug === "minenquiz"
+          ? <Minenquiz code={code} />
         : session.tool_slug === "pixel"
           ? <PixelStudio zugang={{ code, token: auth ? null : guest.token }} />
         : session.tool_slug === "stroemung"

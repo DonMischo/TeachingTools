@@ -1117,6 +1117,18 @@ export const FEATURE_HELP: Record<string, FeatureHelp> = {
       { label: "📱 Mitmachen", text: "»Zum Mitmachen« zeigt einen Beitritts-Code samt QR fürs Schülergerät; mit »Gäste erlauben« kommt auch ohne Konto hinein, wer den Code scannt (befristet, Länge stellt der Admin ein). Der Fortschritt eines Gastes hängt an seinem Gast-Token und lebt genauso lange — wer ein Konto hat, behält seinen Zählerstand dauerhaft." },
     ],
   },
+  minenquiz: {
+    title: "Minen-Quiz",
+    intro: "Minesweeper mit Fragen: Minen findet man wie gewohnt über die Zahlen, entschärfen lassen sie sich nur mit einer richtigen Antwort. Es gibt so viele Minen wie Fragen. Wer auf eine Mine tritt, fängt von vorn an.",
+    sections: [
+      { label: "💣 Spielen", text: "Klick deckt auf und zeigt, wie viele Minen ringsum liegen; das erste Feld ist immer frei. Rechtsklick markiert einen Verdacht mit 🚩, ein zweiter Rechtsklick auf die Markierung stellt die Frage zum Entschärfen: richtig und Mine → entschärft; richtig ohne Mine → Fehlalarm, das Feld geht auf; falsch → nichts passiert, der nächste Versuch bringt eine andere Frage. »🚩 Markierung entfernen« im Fragefenster nimmt die Markierung zurück (die Frage bleibt am Feld). Auf dem Tablet übernimmt das Werkzeug »🚩 Markieren / Entschärfen« den Rechtsklick. Gewonnen ist, wenn alle Minen entschärft sind." },
+      { label: "💥 Explosion", text: "Wer eine Mine aufdeckt, verliert alles: neues Feld, alle Minen wieder scharf, alle Fragen wieder im Topf. Was die Anpassung über einen weiß, bleibt." },
+      { label: "📶 Anpassung (DDA)", text: "Ein Fuzzy-Regler wertet Fehlerquote und Antwortzeit der letzten sechs Antworten aus. Sicher und flott → schwerere Fragen; viele Fehler → leichtere Fragen und Hilfe (eine falsche Auswahl weniger, bei Freitext der erste Buchstabe). Die Stufe der nächsten Frage steht oben (📶)." },
+      { label: "📝 Textquiz", text: "Dieselben Fragen ohne Minenfeld, eine nach der anderen. Falsche kommen später wieder, fertig ist, wer alle einmal richtig hatte. Umschalten jederzeit über die Reiter; Lexi bietet es nach zwei Explosionen an." },
+      { label: "✏️ Erstellen", text: "Nur Lehrkräfte, der erste Reiter. Die Sitzung (Klasse/Kurs) wählst du wie überall über »📱 Zum Mitmachen« bzw. ☰ → »Sitzung wechseln«; jede hat ihren eigenen Fragensatz. Breite 5–30, Höhe 5–20, womit die Lernenden starten (Minenfeld oder Textquiz) und die Fragen mit Stufe leicht/mittel/schwer. Bearbeiten im Formular, als Text (eine Frage je Zeile: »2: Frage | richtig | falsch | falsch«, ohne falsche Antworten Freitext) oder als JSON; JSON auch als Datei importieren und exportieren. Erst »Speichern« gibt die Fragen frei, »▶ Ausprobieren« spielt sie gleich selbst. Ohne eigene Fragen laufen Beispielfragen." },
+      { label: "📊 Dashboard", text: "Je Person: richtige Antworten, Trefferquote, Explosionen, geräumte Felder, Bestzeit, aktuelle Stufe und der Verlauf jeder Antwort. Hinweis: Die Fragen stehen in den Sitzungs-Einstellungen und sind damit für Lernende lesbar — für Klassenarbeiten ungeeignet." },
+    ],
+  },
   schreibraum: {
     title: "Schreibraum",
     intro: "Kollaborativer Schreibraum — die Klasse schreibt gemeinsam an einem Text.",
