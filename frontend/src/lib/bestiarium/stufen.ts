@@ -149,9 +149,15 @@ export function aufstieg(s: Stand): { hueter: number; naechste?: Stufe; fehlt: n
   return { hueter, naechste: n, fehlt: n ? Math.max(0, n.ab - hueter) : 0 };
 }
 
-/** Wo wartet der nächste Hüter, den man noch nicht besiegt hat? (Reihenfolge der Gebiete) */
-export function naechsterHueter(s: Stand): { region: string; name: Text; gebiet: Text; /** eine Hüterin (für »sie«, »die«) */ weiblich: boolean } | undefined {
-  const region = SPIELBARE_REGIONEN.find(r => !s.hueter?.includes(r) && DORFLEUTE[r]?.some(n => n.id === "hueter"));
+/**
+ * Wo wartet der nächste Hüter, den man noch nicht besiegt hat? (Reihenfolge der Gebiete)
+ * Mit `rang` (Stufe des Hüters je Region) nur einer, der auch antritt: Ein Hüter zwei Stufen über einem lehnt ab, und der Rat darf
+ * nicht zu ihm führen (sonst schickt die Burgherrin einen zu sich selbst). Tritt keiner an, bleibt es beim ersten der Reihe.
+ */
+export function naechsterHueter(s: Stand, rang?: (region: string) => number): { region: string; name: Text; gebiet: Text; /** eine Hüterin (für »sie«, »die«) */ weiblich: boolean } | undefined {
+  const offen = SPIELBARE_REGIONEN.filter(r => !s.hueter?.includes(r) && DORFLEUTE[r]?.some(n => n.id === "hueter"));
+  const meine = stufeVon(s).nr;
+  const region = (rang && offen.find(r => abstandZu(meine, rang(r)) !== "zuhoch")) || offen[0];
   const n = region ? DORFLEUTE[region].find(x => x.id === "hueter") : undefined;
   return region && n ? { region, name: n.name, gebiet: REGIONEN[region].name, weiblich: !!n.look?.endsWith("_w") } : undefined;
 }
