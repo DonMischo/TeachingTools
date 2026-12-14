@@ -1,0 +1,91 @@
+{
+  "title": "Minenquiz: Digitale Bilder",
+  "description": "Fragen zu Pixeln, Farben und Dateiformaten – für Klasse 5 in Thüringen",
+  "type": "minenquiz",
+  "grade": "5",
+  "tags": ["informatik", "digitale bilder", "thüringen"],
+  "max_points": 25,
+  "time_limit_default": 45,
+  "preview_time_default": 3,
+  "settings": {
+    "randomize_answer_order": true,
+    "minuspunkte": false
+  },
+  "breite": 9,
+  "hoehe": 9,
+  "modus": "minen",
+  "fragen": [
+    {
+      "stufe": 1,
+      "text": "Woraus besteht ein digitales Bild auf dem Bildschirm?",
+      "richtig": ["Pixel", "aus Pixeln", "Bildpunkte", "aus Bildpunkten"],
+      "falsch": ["Papier", "Töne", "Buchstaben"]
+    },
+    {
+      "stufe": 1,
+      "text": "Welche drei Farben mischt ein Bildschirm, um alle Farben darzustellen?",
+      "richtig": ["Rot, Grün, Blau", "RGB", "Rot Grün Blau"],
+      "falsch": ["Rot, Gelb, Blau", "Schwarz, Weiß, Grau", "Cyan, Magenta, Gelb"]
+    },
+    {
+      "stufe": 1,
+      "text": "Welches Dateiformat wird oft für Fotos im Internet verwendet?",
+      "richtig": ["JPG", "JPEG"],
+      "falsch": ["DOCX", "MP3", "TXT"]
+    },
+    {
+      "stufe": 1,
+      "text": "Was bedeutet „zuschneiden“ (Crop) bei einem Bild?",
+      "richtig": ["Einen Teil des Bildes ausschneiden", "Teil ausschneiden", "Bildteil abschneiden"],
+      "falsch": ["Das Bild heller machen", "Das Bild drehen", "Das Bild speichern"]
+    },
+    {
+      "stufe": 2,
+      "text": "Ein Bild hat 4 Pixel in der Breite und 3 Pixel in der Höhe. Wie viele Pixel hat es insgesamt?",
+      "richtig": ["12", "zwölf"],
+      "falsch": ["7", "34", "43"]
+    },
+    {
+      "stufe": 2,
+      "text": "Wie viele verschiedene Farbwerte kann ein einzelner Pixel bei 8 Bit pro Farbkanal haben?",
+      "richtig": ["256", "zweihundertsechsundfünfzig"],
+      "falsch": ["8", "16", "100"]
+    },
+    {
+      "stufe": 2,
+      "text": "Welches Format speichert Bilder verlustfrei und unterstützt Transparenz?",
+      "richtig": ["PNG"],
+      "falsch": ["JPG", "GIF", "BMP"]
+    },
+    {
+      "stufe": 2,
+      "text": "Was bedeutet „Auflösung“ bei einem Bild?",
+      "richtig": ["Wie viele Pixel das Bild hat", "Pixelanzahl", "Anzahl der Pixel"],
+      "falsch": ["Wie hell das Bild ist", "Wie groß die Datei ist", "Wie viele Farben es gibt"]
+    },
+    {
+      "stufe": 3,
+      "text": "Ein Bild hat 800 Pixel Breite und 600 Pixel Höhe. Wie viele Pixel hat es insgesamt?",
+      "richtig": ["480000", "480.000", "vierhundertachtzigtausend"],
+      "falsch": ["1400", "4800", "48000"]
+    },
+    {
+      "stufe": 3,
+      "text": "Wie viele verschiedene Farben lassen sich mit 8 Bit pro Kanal (24 Bit insgesamt) darstellen?",
+      "richtig": ["16777216", "16.777.216", "sechzehn Millionen"],
+      "falsch": ["256", "24", "1024"]
+    },
+    {
+      "stufe": 3,
+      "text": "Darf man jedes Bild aus dem Internet einfach herunterladen und weiterverwenden?",
+      "richtig": ["Nein", "Nein, man braucht die Erlaubnis des Urhebers", "Nur mit Erlaubnis"],
+      "falsch": ["Ja", "Ja, alles im Internet ist frei", "Ja, wenn man die Quelle nicht angibt"]
+    },
+    {
+      "stufe": 3,
+      "text": "Was ist der Nachteil von JPG gegenüber PNG?",
+      "richtig": ["JPG verliert bei jedem Speichern Bildqualität", "Qualitätsverlust", "verlustbehaftet"],
+      "falsch": ["JPG kann keine Farben darstellen", "JPG ist immer größer als PNG", "JPG funktioniert nicht im Internet"]
+    }
+  ]
+}

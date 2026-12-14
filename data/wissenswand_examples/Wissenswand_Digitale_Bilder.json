@@ -1,0 +1,307 @@
+{
+  "title": "Wissenswand: Digitale Bilder",
+  "description": "Bilder, Pixel, Farben und Dateiformate – für Klasse 5 in Thüringen",
+  "type": "wissenswand",
+  "grade": "5",
+  "tags": ["informatik", "digitale bilder", "thüringen"],
+  "max_points": 30,
+  "time_limit_default": 45,
+  "preview_time_default": 3,
+  "settings": {
+    "randomize_answer_order": true,
+    "minuspunkte": false
+  },
+  "questions": [
+    {
+      "kategorie": "Pixel & Auflösung",
+      "wert": 100,
+      "type": "single",
+      "question": "Woraus besteht ein digitales Bild auf dem Bildschirm?",
+      "answers": [
+        { "text": "Aus vielen kleinen Pixeln", "correct": true },
+        { "text": "Aus Papier", "correct": false },
+        { "text": "Aus Tönen", "correct": false },
+        { "text": "Aus Buchstaben", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Pixel & Auflösung",
+      "wert": 200,
+      "type": "single",
+      "question": "Was bedeutet „Auflösung“ bei einem Bild?",
+      "answers": [
+        { "text": "Wie viele Pixel das Bild hat", "correct": true },
+        { "text": "Wie hell das Bild ist", "correct": false },
+        { "text": "Wie groß die Datei ist", "correct": false },
+        { "text": "Wie viele Farben es gibt", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Pixel & Auflösung",
+      "wert": 300,
+      "type": "single",
+      "question": "Ein Bild hat 4 Pixel in der Breite und 3 Pixel in der Höhe. Wie viele Pixel hat es insgesamt?",
+      "answers": [
+        { "text": "12", "correct": true },
+        { "text": "7", "correct": false },
+        { "text": "34", "correct": false },
+        { "text": "43", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Pixel & Auflösung",
+      "wert": 400,
+      "type": "true_false",
+      "question": "Wenn man ein Bild stark vergrößert, werden die einzelnen Pixel sichtbar.",
+      "answers": [
+        { "text": "Wahr", "correct": true },
+        { "text": "Falsch", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Pixel & Auflösung",
+      "wert": 500,
+      "joker": true,
+      "type": "single",
+      "question": "Ein Bild hat 800 Pixel Breite und 600 Pixel Höhe. Wie viele Pixel hat es insgesamt?",
+      "answers": [
+        { "text": "480.000", "correct": true },
+        { "text": "1.400", "correct": false },
+        { "text": "4.800", "correct": false },
+        { "text": "48.000", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Farben",
+      "wert": 100,
+      "type": "single",
+      "question": "Welche drei Farben mischt ein Bildschirm, um alle Farben darzustellen?",
+      "answers": [
+        { "text": "Rot, Grün, Blau", "correct": true },
+        { "text": "Rot, Gelb, Blau", "correct": false },
+        { "text": "Schwarz, Weiß, Grau", "correct": false },
+        { "text": "Cyan, Magenta, Gelb", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Farben",
+      "wert": 200,
+      "type": "single",
+      "question": "Wie viele verschiedene Farbwerte kann ein einzelner Pixel bei 8 Bit pro Farbkanal haben?",
+      "answers": [
+        { "text": "256", "correct": true },
+        { "text": "8", "correct": false },
+        { "text": "16", "correct": false },
+        { "text": "100", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Farben",
+      "wert": 300,
+      "type": "single",
+      "question": "Welche Farbe entsteht, wenn alle drei Farbkanäle (Rot, Grün, Blau) voll aufgedreht sind?",
+      "answers": [
+        { "text": "Weiß", "correct": true },
+        { "text": "Schwarz", "correct": false },
+        { "text": "Grau", "correct": false },
+        { "text": "Gelb", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Farben",
+      "wert": 400,
+      "type": "true_false",
+      "question": "Ein Pixel mit den Werten Rot = 0, Grün = 0, Blau = 0 erscheint schwarz.",
+      "answers": [
+        { "text": "Wahr", "correct": true },
+        { "text": "Falsch", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Farben",
+      "wert": 500,
+      "type": "single",
+      "question": "Wie viele verschiedene Farben lassen sich mit 8 Bit pro Kanal (24 Bit insgesamt) darstellen?",
+      "answers": [
+        { "text": "16.777.216", "correct": true },
+        { "text": "256", "correct": false },
+        { "text": "24", "correct": false },
+        { "text": "1.024", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Dateiformate",
+      "wert": 100,
+      "type": "single",
+      "question": "Welches Dateiformat wird oft für Fotos im Internet verwendet?",
+      "answers": [
+        { "text": "JPG", "correct": true },
+        { "text": "DOCX", "correct": false },
+        { "text": "MP3", "correct": false },
+        { "text": "TXT", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Dateiformate",
+      "wert": 200,
+      "type": "single",
+      "question": "Welches Format speichert Bilder verlustfrei und unterstützt Transparenz?",
+      "answers": [
+        { "text": "PNG", "correct": true },
+        { "text": "JPG", "correct": false },
+        { "text": "GIF", "correct": false },
+        { "text": "BMP", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Dateiformate",
+      "wert": 300,
+      "type": "single",
+      "question": "Was ist der Nachteil von JPG gegenüber PNG?",
+      "answers": [
+        { "text": "JPG verliert bei jedem Speichern Bildqualität", "correct": true },
+        { "text": "JPG kann keine Farben darstellen", "correct": false },
+        { "text": "JPG ist immer größer als PNG", "correct": false },
+        { "text": "JPG funktioniert nicht im Internet", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Dateiformate",
+      "wert": 400,
+      "type": "true_false",
+      "question": "Das GIF-Format kann einfache Animationen speichern.",
+      "answers": [
+        { "text": "Wahr", "correct": true },
+        { "text": "Falsch", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Dateiformate",
+      "wert": 500,
+      "joker": true,
+      "type": "sort",
+      "question": "Ordne die Formate nach typischer Dateigröße bei gleichem Bild – kleinste zuerst.",
+      "answers": [
+        { "text": "JPG", "order": 1 },
+        { "text": "PNG", "order": 2 },
+        { "text": "BMP", "order": 3 }
+      ]
+    },
+    {
+      "kategorie": "Bildbearbeitung",
+      "wert": 100,
+      "type": "single",
+      "question": "Was bedeutet „zuschneiden“ (Crop) bei einem Bild?",
+      "answers": [
+        { "text": "Einen Teil des Bildes ausschneiden", "correct": true },
+        { "text": "Das Bild heller machen", "correct": false },
+        { "text": "Das Bild drehen", "correct": false },
+        { "text": "Das Bild speichern", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Bildbearbeitung",
+      "wert": 200,
+      "type": "single",
+      "question": "Was passiert, wenn man ein Bild „dreht“?",
+      "answers": [
+        { "text": "Es wird um einen Winkel gedreht", "correct": true },
+        { "text": "Es wird kleiner", "correct": false },
+        { "text": "Es wird bunter", "correct": false },
+        { "text": "Es wird gelöscht", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Bildbearbeitung",
+      "wert": 300,
+      "type": "single",
+      "question": "Welche Funktion macht ein Bild heller oder dunkler?",
+      "answers": [
+        { "text": "Helligkeit anpassen", "correct": true },
+        { "text": "Zuschneiden", "correct": false },
+        { "text": "Drehen", "correct": false },
+        { "text": "Speichern", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Bildbearbeitung",
+      "wert": 400,
+      "type": "true_false",
+      "question": "Wenn man ein Bild vergrößert und speichert, gewinnt es an Detailschärfe dazu.",
+      "answers": [
+        { "text": "Falsch", "correct": true },
+        { "text": "Wahr", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Bildbearbeitung",
+      "wert": 500,
+      "type": "single",
+      "question": "Ein Bild ist 10 cm breit und wird auf 5 cm verkleinert. Was passiert mit der Pixelanzahl?",
+      "answers": [
+        { "text": "Sie wird geringer", "correct": true },
+        { "text": "Sie bleibt gleich", "correct": false },
+        { "text": "Sie wird größer", "correct": false },
+        { "text": "Sie verdoppelt sich", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Bilder im Netz",
+      "wert": 100,
+      "type": "single",
+      "question": "Darf man jedes Bild aus dem Internet einfach herunterladen und weiterverwenden?",
+      "answers": [
+        { "text": "Nein, man braucht die Erlaubnis des Urhebers", "correct": true },
+        { "text": "Ja, alles im Internet ist frei", "correct": false },
+        { "text": "Ja, wenn man die Quelle nicht angibt", "correct": false },
+        { "text": "Nur am Wochenende", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Bilder im Netz",
+      "wert": 200,
+      "type": "single",
+      "question": "Was ist eine Lizenz wie „CC BY“?",
+      "answers": [
+        { "text": "Eine Erlaubnis zur Nutzung unter Bedingungen", "correct": true },
+        { "text": "Ein Dateiformat für Bilder", "correct": false },
+        { "text": "Ein Programm zum Bearbeiten", "correct": false },
+        { "text": "Ein Passwort für Bilder", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Bilder im Netz",
+      "wert": 300,
+      "type": "single",
+      "question": "Warum sollten Bilder für eine Webseite nicht zu groß sein?",
+      "answers": [
+        { "text": "Damit die Seite schnell lädt", "correct": true },
+        { "text": "Damit sie bunter aussehen", "correct": false },
+        { "text": "Damit sie nicht gedruckt werden können", "correct": false },
+        { "text": "Damit sie länger halten", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Bilder im Netz",
+      "wert": 400,
+      "type": "true_false",
+      "question": "Ein Screenshot eines urheberrechtlich geschützten Bildes ist immer erlaubt.",
+      "answers": [
+        { "text": "Falsch", "correct": true },
+        { "text": "Wahr", "correct": false }
+      ]
+    },
+    {
+      "kategorie": "Bilder im Netz",
+      "wert": 500,
+      "type": "single",
+      "question": "Was bedeutet „Bildrechte“?",
+      "answers": [
+        { "text": "Der Urheber bestimmt, wer sein Bild nutzen darf", "correct": true },
+        { "text": "Jeder darf jedes Bild benutzen", "correct": false },
+        { "text": "Bilder dürfen nur in Schwarz-Weiß gedruckt werden", "correct": false },
+        { "text": "Bilder müssen immer kostenlos sein", "correct": false }
+      ]
+    }
+  ]
+}
