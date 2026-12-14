@@ -220,6 +220,13 @@ CATALOG: list[CatalogTool] = [
         "use": _cap(True, True),
         "host": _cap(True, False),
     }),
+    # Duell zu zweit auf dem Raster: Knaller legen, Kisten sprengen; alle 20 s
+    # eine Frage der Lehrkraft, wer zuerst richtig antwortet, bekommt ein
+    # Power-up. Der Server führt jedes Duell (routers/knallduell.py).
+    CatalogTool("knallduell", "💥 Knall-Duell", "💥", "aktivitaeten", {
+        "use": _cap(True, True),
+        "host": _cap(True, False),
+    }),
     CatalogTool("algo", "🔀 Algorithmen-Werkstatt", "🔀", "simulationen", {
         "use": _cap(True, True),
     }),

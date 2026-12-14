@@ -1798,6 +1798,7 @@ export interface WikiSeiteOut extends WikiSeiteKurz { inhalt: string; autor: str
 export interface WikiVorlage { seiten: WikiSeiteIn[] }
 
 export interface PlayalongStueckKurz { id: number; titel: string; geteilt: boolean; mein: boolean; von: string | null; stimmen: number; tempo: number; daten: import("@/lib/playalong/typen").Stueck }
+export interface KnallduellSatz { id: number; titel: string; geteilt: boolean; mein: boolean; von: string | null; fragen: number; daten: import("@/lib/knallduell/typen").Fragensatz }
 export interface PlayalongStueckOut { id: number; titel: string; geteilt: boolean; mein: boolean; daten: import("@/lib/playalong/typen").Stueck }
 
 export const api = {
@@ -2341,6 +2342,18 @@ export const api = {
     template: (auswahl?: VorlageAuswahl) =>
       apiFetch<Record<string, unknown>>("playalong/template" + (auswahl ? `?module=${encodeURIComponent(auswahl.module.join(","))}` : "")),
     templateOptionen: () => apiFetch<{ module: VorlageModul[] }>("playalong/template/optionen"),
+  },
+
+  // Knall-Duell: eigene Fragensätze (api/routers/knallduell.py)
+  knallduell: {
+    liste: () => apiFetch<KnallduellSatz[]>("knallduell/fragen"),
+    anlegen: (daten: unknown, geteilt: boolean) =>
+      apiFetch<KnallduellSatz>("knallduell/fragen", { method: "POST", body: JSON.stringify({ daten, geteilt }) }),
+    aendern: (id: number, daten: unknown, geteilt: boolean) =>
+      apiFetch<KnallduellSatz>(`knallduell/fragen/${id}`, { method: "PUT", body: JSON.stringify({ daten, geteilt }) }),
+    loeschen: (id: number) => apiFetch<void>(`knallduell/fragen/${id}`, { method: "DELETE" }),
+    /** Beispiel samt KI-Anleitung */
+    template: () => apiFetch<Record<string, unknown>>("knallduell/template"),
   },
 
   // Hochgeladenes Tippmaterial (siehe api/routers/tipptexte.py)

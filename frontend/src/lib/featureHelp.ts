@@ -729,6 +729,17 @@ export const FEATURE_HELP: Record<string, FeatureHelp> = {
       { label: "🎯 Üben", text: "Allein üben: Stück und Stimme wählen, Tempo 50–120 %. Mit »Mittippen« wird es ein Rhythmusspiel: bei jedem Einsatz tippen oder die Leertaste drücken — perfekt, gut, daneben, verpasst und eine Treffsicherheit in Prozent. Der Bestwert erscheint im Dashboard der Sitzung." },
     ],
   },
+  knallduell: {
+    title: "Knall-Duell",
+    intro: "Ein Duell zu zweit auf einem Raster: Knaller legen, Kisten sprengen, die Gegner·in erwischen. Alle paar Sekunden erscheint bei beiden dieselbe Frage — wer zuerst richtig antwortet, bekommt ein Power-up (mehr Knaller, Reichweite, Tempo, Schild oder ein Herz).",
+    sections: [
+      { label: "🎮 Arena", text: "Sitzung öffnen, Fragensatz wählen, »▶ Duelle starten«. Der Server teilt alle in Paare ein; wer übrig ist, spielt nach ein paar Sekunden gegen den Bot Robo. Alle Paare laufen als kleine Spielfelder live mit — gut für den Beamer. »🔀 Neue Runde« lost neu aus, »🎮 Selbst gegen Robo« zum Ausprobieren." },
+      { label: "⚙️ Regeln", text: "Frage-Abstand (Standard 20 s), Antwortzeit, Herzen, Dauer, Kistenmenge; ob das Feld während der Frage stillsteht und ob nach einem Duell gleich eine neue Gegner·in kommt." },
+      { label: "❓ Fragen", text: "Eigene Fragensätze im Editor (2–4 Antworten, eine oder mehrere richtig, LaTeX zwischen $…$), mit Kolleg·innen teilen, als JSON herunterladen und hochladen. Hochladen nimmt auch Caputh-Dateien; »🦉 Aus Caputh« übernimmt ein eigenes Caputh. »📄 Vorlage« lädt ein Beispiel samt Anleitung für eine KI." },
+      { label: "🕹 Steuerung", text: "Pfeiltasten oder WASD laufen stufenlos in den Gängen; an Ecken rutscht die Figur von selbst in die Lücke. Zwei Richtungen gleichzeitig: die zuletzt gedrückte gilt, sobald sie geht — so biegt man an der nächsten Lücke ab. Leertaste legt einen Knaller auf das Feld unter der Figur, gehalten auf jedem neuen Feld einen. 1–4 beantwortet die Frage. Auf Handys und Tablets gibt es Steuerkreuz und 💥-Knopf." },
+      { label: "📊 Dashboard", text: "Je Person Siege, Duelle, richtige Antworten, Anteil richtig, wie oft schneller (Power-ups), schnellste Antwort und Treffer, dazu der Verlauf jeder Frage." },
+    ],
+  },
   stromkreis: {
     title: "Stromkreise",
     intro: "Schaltungen bauen und zusehen, wie der Strom fließt. Gerechnet wird wie in einem Schaltungssimulator (Knotenpotenzialverfahren), vereinfacht für die Schule: ideale Leitungen, Quellen mit Innenwiderstand, Trafo ohne Kernverluste. Vorbild ist der Circuit Simulator von Paul Falstad; alles läuft im Browser.",

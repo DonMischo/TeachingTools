@@ -122,6 +122,8 @@ from .routers import sonnensystem as sonnensystem_router
 app.include_router(sonnensystem_router.router)
 from .routers import playalong as playalong_router
 app.include_router(playalong_router.router)
+from .routers import knallduell as knallduell_router
+app.include_router(knallduell_router.router)
 from .routers import leben as leben_router
 app.include_router(leben_router.router)
 from .routers import algo as algo_router

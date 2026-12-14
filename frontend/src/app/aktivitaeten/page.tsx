@@ -86,6 +86,14 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#0ea5e9",
   },
   {
+    slug: "knallduell",
+    href: "/aktivitaeten/knallduell",
+    icon: "💥",
+    title: "Knall-Duell",
+    description: "Zu zweit auf dem Spielfeld Knaller legen und Kisten sprengen — alle 20 Sekunden eine Frage der Lehrkraft, wer zuerst richtig antwortet, bekommt ein Power-up. Eigene Fragensätze, JSON-Import/-Export, Caputh übernehmen.",
+    color: "#f97316",
+  },
+  {
     slug: "minenquiz",
     href: "/simulationen/minenquiz",
     icon: "💣",
