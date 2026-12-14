@@ -99,7 +99,7 @@ Alle Simulationen sind für Schüler offen, haben einen eigenen Beitritts-Code u
 - **Atommodelle** — fünf Atommodelle, Bindungs- und Lewis-Labor, Teilchenmodell
 - **Strukturformeln** — IUPAC-Namen eintippen, Strukturformel und 3D-Modell entstehen
 - **Baumleben** — ein Baum vom Samen bis zum Humus, Fotosynthese, Bestimmen, Spiel
-- **Cyberspace – Hacking-Spiele** — sechzehn Minispiele nach Vorbildern aus Computerspielen auf einem Mainboard von oben: ein Daten-Käfer fährt über Leiterbahnen zu Bauteilen (CPU, RAM, Netzwerk …); Einsteiger-Erklärungen, Fortschritt im Browser und 17 Erfolge
+- **Cyberspace – Hacking-Spiele** — achtundzwanzig Minispiele nach Vorbildern aus Computerspielen auf einem Mainboard von oben: ein Daten-Käfer fährt über Leiterbahnen und Busse zu dreizehn Bauteilen (CPU, RAM, Netzwerk …) und betritt sie als Räume; dabei Kryptografie, Binärzahlen, Logikgatter, Phishing, SQL-Injection und Passwortsicherheit; Einsteiger-Erklärungen, Fortschritt im Browser und 44 Erfolge
 - **Fraktales Wachstum** — diffusionsbegrenzte Aggregation in 2D und 3D
 
 **[Geografie](https://github.com/DonMischo/TeachingTools/wiki/Sim-Geografie)**

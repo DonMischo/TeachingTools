@@ -113,3 +113,9 @@ button.hx-feld:hover:not(:disabled) { background: color-mix(in srgb, var(--hx) 2
 @keyframes hx-ring { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.5); } }
 .hx-ring { animation: hx-ring .5s ease-out forwards; transform-box: fill-box; transform-origin: center; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .hx-geist, .hx-steig, .hx-sel, .hx-virus, .hx-bombe, .hx-radar, .hx-ring { animation: none; } .hx-geist, .hx-ring, .hx-steig { display: none; } }
+
+/* Auswahllisten und Eingabefelder in der dunklen Welt */
+.hx-welt select option { background: #02080b; color: #d9fffb; }
+.hx-welt input.hx-feld { cursor: text; }
+.hx-welt input.hx-feld:focus { outline: 2px solid var(--hx); outline-offset: 1px; }
+.hx-welt input[type="range"] { accent-color: var(--hx); }

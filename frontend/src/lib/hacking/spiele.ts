@@ -1,6 +1,7 @@
-/** Die sechzehn Hacking-Spiele (ihr Platz auf der Platine steht in platine.ts). */
+/** Die achtundzwanzig Hacking-Spiele (ihr Bauteil auf der Platine steht in platine.ts). */
 export type SpielId = "breach" | "terminal" | "knoten" | "rohre" | "ice" | "anruf" | "schloss" | "segmente"
-  | "nadel" | "abgleich" | "datenstrom" | "schaltkreis" | "quickhack" | "serverlauf" | "konsole" | "assembler";
+  | "nadel" | "abgleich" | "datenstrom" | "schaltkreis" | "quickhack" | "serverlauf" | "konsole" | "assembler"
+  | "chiffre" | "bits" | "gatter" | "phishing" | "login" | "passwort" | "digipick" | "glyphen" | "frequenz" | "strom" | "wette" | "labyrinth";
 
 export type Spiel = {
   id: SpielId; titel: string; icon: string;
@@ -59,4 +60,40 @@ export const SPIELE: Spiel[] = [
   { id: "assembler", titel: "Assembler", icon: "🧮", vorbild: "TIS-100",
     kurz: "Ein Mini-Programm schreiben", farbe: "#e8a6ff",
     anleitung: "Du steuerst einen winzigen Prozessor, ganz ohne Vorwissen: Zahlen kommen auf einem Band herein, du schreibst eine Liste einfacher Befehle (IN, OUT, ADD, SUB, NEG, SAV, SWP), und am Ende muss die richtige Zahlenfolge auf dem Ausgabeband liegen – mit möglichst wenigen Zeilen. Die Einführung unten erklärt alles, und »Schritt für Schritt« zeigt dir, was dein Programm tut." },
+  { id: "chiffre", titel: "Chiffre-Knacker", icon: "📜", vorbild: "Enigma und Kryptogramme",
+    kurz: "Geheimtexte mit Häufigkeiten knacken", farbe: "#ffd36b",
+    anleitung: "Ein abgefangener Geheimtext. Verschiebe das Alphabet, bis Klartext erscheint – das Balkendiagramm hilft: Im Deutschen ist E der häufigste Buchstabe. Erst zwei Caesar-Texte, dann eine Vigenère-Nachricht mit drei Schlüsselbuchstaben." },
+  { id: "bits", titel: "Bit-Schalter", icon: "🎚️", vorbild: "Cisco Binary Game",
+    kurz: "Zahlen in Bits stellen", farbe: "#62f0ff",
+    anleitung: "Jeder Schalter ist ein Bit mit einem Wert (1, 2, 4, 8 …). Schalte so viele an, dass ihre Summe die Zielzahl ergibt. Erst 4 Bits, dann 8 Bits, zuletzt kommt das Ziel als Hexadezimalzahl. Zwölf Zahlen gegen die Uhr." },
+  { id: "gatter", titel: "Logikgatter", icon: "🔌", vorbild: "nandgame und Turing Complete",
+    kurz: "Aus NAND alle Gatter bauen", farbe: "#ffa0e8",
+    anleitung: "Ein Prozessor besteht aus Gattern. Du fängst nur mit NAND an und baust daraus NICHT, UND, ODER und XOR – jedes gebaute Gatter darfst du danach benutzen. Zum Schluss rechnet dein Halbaddierer 1 + 1. Die Wahrheitstabelle zeigt, ob deine Schaltung stimmt." },
+  { id: "phishing", titel: "Phishing-Check", icon: "🎣", vorbild: "Papers, Please (Prüfen)",
+    kurz: "Echte Mails von Fallen trennen", farbe: "#7cf0a0",
+    anleitung: "Im Postfach liegen acht Mails. Klicke auf alles, was verdächtig ist (Absender, Link, Drohung, Anhang …), und entscheide dann: echt oder Phishing? Richtig entschieden und Warnzeichen gefunden gibt Punkte, falscher Alarm kostet welche." },
+  { id: "login", titel: "Login-Lücke", icon: "🚪", vorbild: "CTF-Übungen (SQL-Injection)",
+    kurz: "Eine unsichere Anmeldung austricksen – und reparieren", farbe: "#ff8f6b",
+    anleitung: "Eine erfundene Schul-Datenbank prüft Logins mit einer SQL-Abfrage, in die deine Eingabe einfach hineinkopiert wird. Du siehst die Abfrage live. Melde dich als admin an, ohne das Passwort zu kennen – dann schließt du die Lücke selbst." },
+  { id: "passwort", titel: "Passwort-Knacker", icon: "🔑", vorbild: "Hashcat",
+    kurz: "Angriffe wählen, Rechenzeit einteilen", farbe: "#c5ff7a",
+    anleitung: "Ein erfundenes Leck: sechs Passwörter als Hash. Du hast 24 Stunden Rechenzeit. Wähle Angriffe – Wörterbuch, Wörterbuch mit Regeln, Durchprobieren – und knacke mindestens vier. Am Ende siehst du, warum lange Passwörter sicher sind." },
+  { id: "digipick", titel: "Digipick", icon: "🗝️", vorbild: "Starfield",
+    kurz: "Dietriche in Ringe drehen", farbe: "#ffc45c",
+    anleitung: "Das Schloss hat Ringe mit Lücken. Wähle einen Dietrich, drehe ihn mit ← → und setze ihn in den äußersten offenen Ring: Er passt nur, wenn jeder Zahn auf eine freie Lücke trifft. Sind alle Lücken eines Rings gefüllt, geht es nach innen. Nicht jeder Dietrich wird gebraucht." },
+  { id: "glyphen", titel: "Glyphen-Rätsel", icon: "🔣", vorbild: "Mass Effect: Andromeda",
+    kurz: "Jedes Zeichen einmal je Zeile und Spalte", farbe: "#a89bff",
+    anleitung: "Fülle das Raster so, dass jedes Zeichen in jeder Zeile und jeder Spalte genau einmal vorkommt. Feld wählen, dann Zeichen wählen (oder Taste 1 bis 6). Drei Raster: 4×4, 5×5, 6×6. Jedes hat genau eine Lösung." },
+  { id: "frequenz", titel: "Frequenz-Scanner", icon: "📡", vorbild: "Batman: Arkham (Sequenzer)",
+    kurz: "Zwei Regler, ein Signal", farbe: "#5cf2c8",
+    anleitung: "Ein Funksignal ist versteckt. Mit zwei Reglern (oder ← → und ↑ ↓) stellst du deine Welle ein, bis sie auf der gestrichelten Zielwelle liegt, und hältst sie kurz dort. Drei Signale: Frequenz und Amplitude, dann Frequenz und Phase, dann mit Rauschen." },
+  { id: "strom", titel: "Strom umleiten", icon: "🔋", vorbild: "Alien: Isolation",
+    kurz: "Knappe Energie richtig verteilen", farbe: "#ffe14d",
+    anleitung: "Das Netzteil liefert nur wenige Einheiten. Schalte die Systeme so, dass du zum Ziel kommst: Was du brauchst, muss Strom haben, Kameras sollen aus sein – und lies die Regeln, manche Systeme hängen voneinander ab. Fünf Stationen." },
+  { id: "wette", titel: "Knoten-Wette", icon: "🎲", vorbild: "System Shock 2",
+    kurz: "Mit Wahrscheinlichkeiten einen Weg bauen", farbe: "#ff6bd5",
+    anleitung: "Jeder Knoten gelingt nur mit einer bestimmten Wahrscheinlichkeit. Klappt es, gehört er dir, sonst ist er gesperrt. Baue einen Weg von links nach rechts. Plane mit den Prozenten: Drei Knoten mit 80 % gelingen zusammen nur zu 0,8 · 0,8 · 0,8 ≈ 51 %." },
+  { id: "labyrinth", titel: "Signal-Labyrinth", icon: "🌀", vorbild: "Prey (2017)",
+    kurz: "Den Impuls durchs Labyrinth steuern", farbe: "#6fb6ff",
+    anleitung: "Steuere den Datenimpuls mit Pfeiltasten oder WASD (oder den Knöpfen) durchs Labyrinth zum Ausgang, bevor die Zeit abläuft. Unterwegs liegen Datenkristalle für Bonuspunkte. Drei Labyrinthe, jedes größer." },
 ];

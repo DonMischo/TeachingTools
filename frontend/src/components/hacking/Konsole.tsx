@@ -29,11 +29,11 @@ export function useEnde(onEnde: SpielProps["onEnde"]) {
 
 export const farbStil = (farbe: string): CSSProperties => ({ ["--hx" as string]: farbe });
 
-export function Konsole({ spiel, onZurueck, children }: { spiel: Spiel; onZurueck: () => void; children: ReactNode }) {
+export function Konsole({ spiel, onZurueck, zurueckText = "← Zurück ins Netz", children }: { spiel: Spiel; onZurueck: () => void; zurueckText?: string; children: ReactNode }) {
   return (
     <section className="hx-welt hx-scan p-4 sm:p-6 flex flex-col gap-4" style={farbStil(spiel.farbe)} aria-label={spiel.titel}>
       <div className="flex items-start gap-3 flex-wrap">
-        <button className="hx-btn" onClick={onZurueck}>← Zurück ins Netz</button>
+        <button className="hx-btn" onClick={onZurueck}>{zurueckText}</button>
         <div className="min-w-0">
           <h2 className="text-xl font-black hx-glow hx-mono uppercase">{spiel.icon} {spiel.titel}</h2>
           <p className="text-xs hx-mono opacity-70">Nach dem Vorbild: {spiel.vorbild} · eigene Regeln</p>

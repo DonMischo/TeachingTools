@@ -256,7 +256,7 @@ WERKZEUGE = {
         "name": "Schichtenmodell",
         "config": {"reiter": "reise|weg|pakete|wissen|mission|fehler", "modell?": "osi|tcpip"},
     },
-    "hacking": {"name": "Cyberspace – Hacking-Spiele", "config": {"spiel?": "breach|terminal|knoten|rohre|ice|anruf|schloss|segmente|nadel|abgleich|datenstrom|schaltkreis|quickhack|serverlauf|konsole|assembler"}},
+    "hacking": {"name": "Cyberspace – Hacking-Spiele", "config": {"spiel?": "breach|terminal|knoten|rohre|ice|anruf|schloss|segmente|nadel|abgleich|datenstrom|schaltkreis|quickhack|serverlauf|konsole|assembler|chiffre|bits|gatter|phishing|login|passwort|digipick|glyphen|frequenz|strom|wette|labyrinth"}},
     "dla": {"name": "Fraktales Wachstum", "config": {"reiter": "flaeche|raum|erklaerung"}},
     "stadt": {"name": "Stadtentwicklung", "config": {"reiter": "wachstum|planen|sandkasten|erklaerung", "stil?": "roemisch|europaeisch|amerikanisch|residenz|festung|sozialistisch|lateinamerika|orientalisch"}},
     "erosion": {"name": "Erosion", "config": {"modus?": "fluss|kueste|gestein", "ansicht?": "gelaende|wasser|aenderung|vorher", "kueste?": "steil|flach|deich", "gestein?": "granit|sandstein|kalk|gips|schiefer|basalt|loess|ton|sand"}},

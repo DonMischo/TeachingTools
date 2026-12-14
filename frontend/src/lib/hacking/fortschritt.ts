@@ -6,8 +6,15 @@
  * Jeder Erfolg liest nur Zahlen aus dem Stand – die Übersicht /erfolge liest denselben Schlüssel.
  */
 import { AUFGABEN } from "./assembler";
+import { AUFGABEN as GATTER_AUFGABEN } from "./gatter";
+import { EINGAENGE, SPIEL_BAUTEIL } from "./platine";
 import { EBENEN } from "./segmente";
 import { SPIELE, type SpielId } from "./spiele";
+import { STATIONEN } from "./strom";
+
+const BAUTEIL_ZAHL = Object.keys(EINGAENGE).length;
+const GATTER_ZAHL = GATTER_AUFGABEN.length;
+const STROM_ZAHL = STATIONEN.length;
 
 export const SPEICHER = "hp_hacking_stand";
 export const EREIGNIS = "hx-erfolg";
@@ -22,9 +29,11 @@ export interface Stand {
   assembler: number[];
   /** Besondere Taten, z. B. »klammer«, »tab«, »kurz:durch«. */
   marken: string[];
+  /** Beste Punkte je Aufgabe/Station der übrigen Spiele mit mehreren Stufen (Logikgatter, Strom umleiten …). */
+  ebenen: Partial<Record<SpielId, number[]>>;
 }
 
-export const leer = (): Stand => ({ best: {}, runden: {}, siege: {}, segmente: [], assembler: [], marken: [] });
+export const leer = (): Stand => ({ best: {}, runden: {}, siege: {}, segmente: [], assembler: [], marken: [], ebenen: {} });
 
 export function sauber(roh: unknown): Stand {
   const s = (roh && typeof roh === "object" ? roh : {}) as Partial<Stand>;
@@ -34,6 +43,7 @@ export function sauber(roh: unknown): Stand {
     best: obj(s.best), runden: obj(s.runden), siege: obj(s.siege),
     segmente: zahlen(s.segmente), assembler: zahlen(s.assembler),
     marken: Array.isArray(s.marken) ? s.marken.filter(x => typeof x === "string") : [],
+    ebenen: Object.fromEntries(Object.entries(obj<Record<string, unknown>>(s.ebenen)).filter(([k]) => SPIELE.some(g => g.id === k)).map(([k, v]) => [k, zahlen(v)])),
   };
 }
 
@@ -76,6 +86,9 @@ const setzeIn = (liste: number[], k: number, punkte: number) => {
 };
 export const segmenteEbene = (k: number, punkte: number) => melde(s => ({ ...s, segmente: setzeIn(s.segmente, k, punkte) }));
 export const assemblerAufgabe = (k: number, punkte: number) => melde(s => ({ ...s, assembler: setzeIn(s.assembler, k, punkte) }));
+/** Stufe k eines Spiels mit mehreren Aufgaben geschafft (Logikgatter, Strom umleiten, Login-Lücke …). */
+export const ebeneGeschafft = (id: SpielId, k: number, punkte: number) => melde(s => ({ ...s, ebenen: { ...s.ebenen, [id]: setzeIn(s.ebenen[id] ?? [], k, punkte) } }));
+export const geschafftIn = (s: Stand, id: SpielId) => (s.ebenen[id] ?? []).filter(p => p > 0).length;
 
 const summe = (a: Partial<Record<SpielId, number>>) => Object.values(a).reduce<number>((n, x) => n + (x ?? 0), 0);
 const gespielt = (s: Stand) => SPIELE.filter(g => (s.runden[g.id] ?? 0) > 0).length;
@@ -102,4 +115,34 @@ export const ERFOLGE: Erfolg[] = [
   { id: "assembler-drei", gruppe: "Wissen", icon: "🧮", name: "Erste Programme", text: "Löse drei Aufgaben im Assembler.", ziel: 3, wert: s => s.assembler.filter(p => p > 0).length },
   { id: "assembler-alle", gruppe: "Wissen", icon: "🧮", name: "Prozessor-Flüsterer", text: "Löse alle Assembler-Aufgaben.", ziel: AUFGABEN.length, wert: s => s.assembler.filter(p => p > 0).length },
   { id: "assembler-kurz", gruppe: "Wissen", icon: "✂️", name: "Kürzer geht's nicht", text: "Löse drei Assembler-Aufgaben mit der kürzesten Zeilenzahl.", ziel: 3, wert: s => s.marken.filter(m => m.startsWith("kurz:")).length },
+  // ---- Platine und Räume
+  { id: "raumfahrt", gruppe: "Im Netz", icon: "🚪", name: "Raumfahrer", text: "Betritt alle Bauteile der Platine.", ziel: BAUTEIL_ZAHL, wert: s => s.marken.filter(m => m.startsWith("raum:")).length },
+  { id: "busfahrt", gruppe: "Im Netz", icon: "🚌", name: "Busfahrt", text: "Halte auf einem Bus der oberen Lage an (Speicherbus, DMI, PCIe, Stromschiene).", ziel: 1, wert: s => hat(s, "bus") },
+  { id: "jedes-bauteil", gruppe: "Im Netz", icon: "🏅", name: "Überall drin", text: "Schaffe in jedem Bauteil mindestens ein Spiel.", ziel: BAUTEIL_ZAHL, wert: s => new Set((Object.keys(s.siege) as SpielId[]).filter(id => (s.siege[id] ?? 0) > 0).map(id => SPIEL_BAUTEIL[id])).size },
+  // ---- Wissen: Kryptografie, Zahlen, Logik, Sicherheit
+  { id: "chiffre-vigenere", gruppe: "Wissen", icon: "📜", name: "Geheimschrift", text: "Entschlüssle im Chiffre-Knacker eine Vigenère-Nachricht.", ziel: 1, wert: s => hat(s, "chiffre-vigenere") },
+  { id: "chiffre-ohne-tipp", gruppe: "Wissen", icon: "🧐", name: "Ohne Spickzettel", text: "Knacke alle drei Nachrichten ohne den E-Trick.", ziel: 1, wert: s => hat(s, "chiffre-ohne-tipp") },
+  { id: "bits", gruppe: "Wissen", icon: "🎚️", name: "Byte-Flüsterer", text: "Stelle beim Bit-Schalter alle zwölf Zahlen.", ziel: 1, wert: s => s.siege.bits ?? 0 },
+  { id: "bits-schnell", gruppe: "Geschick", icon: "⚡", name: "Binär-Blitz", text: "Stelle alle zwölf Zahlen in höchstens 60 Sekunden.", ziel: 1, wert: s => hat(s, "bits-schnell") },
+  { id: "gatter-halb", gruppe: "Wissen", icon: "➕", name: "1 + 1 = 10", text: "Baue im Logikgatter-Spiel den Halbaddierer.", ziel: 1, wert: s => ((s.ebenen.gatter ?? [])[4] ?? 0) > 0 ? 1 : 0 },
+  { id: "gatter-alle", gruppe: "Wissen", icon: "🔌", name: "Alles aus NAND", text: "Baue alle Schaltungen bis zum Volladdierer.", ziel: GATTER_ZAHL, wert: s => geschafftIn(s, "gatter") },
+  { id: "gatter-kurz", gruppe: "Wissen", icon: "✂️", name: "Sparsame Schaltung", text: "Baue drei Schaltungen mit der kleinstmöglichen Zahl Gatter.", ziel: 3, wert: s => s.marken.filter(m => m.startsWith("gatter-kurz:")).length },
+  { id: "phishing-alle", gruppe: "Wissen", icon: "🎣", name: "Kein Köder", text: "Ordne im Phishing-Check alle acht Mails richtig ein.", ziel: 1, wert: s => hat(s, "phishing-alle") },
+  { id: "phishing-adlerauge", gruppe: "Wissen", icon: "🦅", name: "Adlerauge", text: "Alle Mails richtig, jedes Warnzeichen gefunden, kein falscher Alarm.", ziel: 1, wert: s => hat(s, "phishing-adlerauge") },
+  { id: "login-repariert", gruppe: "Wissen", icon: "🚪", name: "Tür zu", text: "Brich in die Login-Lücke ein – und schließe sie.", ziel: 1, wert: s => hat(s, "login-repariert") },
+  { id: "passwort-fuenf", gruppe: "Wissen", icon: "🔑", name: "Fünf von sechs", text: "Knacke im Passwort-Knacker fünf Passwörter.", ziel: 1, wert: s => hat(s, "passwort-fuenf") },
+  { id: "passwort-sparsam", gruppe: "Wissen", icon: "⏱️", name: "Sparsam gerechnet", text: "Knacke mindestens vier Passwörter und behalte mehr als 12 Stunden Rechenzeit.", ziel: 1, wert: s => hat(s, "passwort-sparsam") },
+  { id: "strom-alle", gruppe: "Wissen", icon: "🔋", name: "Elektrikerin", text: "Versorge alle Stationen bei »Strom umleiten«.", ziel: STROM_ZAHL, wert: s => geschafftIn(s, "strom") },
+  { id: "strom-fehlerlos", gruppe: "Wissen", icon: "💡", name: "Kurzschlussfrei", text: "Schaffe alle Stationen ohne einen einzigen Fehlversuch.", ziel: 1, wert: s => hat(s, "strom-fehlerlos") },
+  { id: "wette", gruppe: "Wissen", icon: "🎲", name: "Glücksritter", text: "Durchquere alle drei Netze der Knoten-Wette.", ziel: 1, wert: s => s.siege.wette ?? 0 },
+  // ---- Geschick
+  { id: "digipick", gruppe: "Geschick", icon: "🗝️", name: "Meisterdieb", text: "Öffne alle drei Schlösser im Digipick.", ziel: 1, wert: s => s.siege.digipick ?? 0 },
+  { id: "digipick-sauber", gruppe: "Geschick", icon: "🎯", name: "Ohne Zögern", text: "Öffne ein Digipick-Schloss, ohne einen Dietrich zurückzunehmen.", ziel: 1, wert: s => hat(s, "digipick-sauber") },
+  { id: "glyphen", gruppe: "Geschick", icon: "🔣", name: "Glyphenleserin", text: "Löse alle drei Glyphen-Raster.", ziel: 1, wert: s => s.siege.glyphen ?? 0 },
+  { id: "glyphen-fehlerlos", gruppe: "Geschick", icon: "✨", name: "Fehlerlos", text: "Löse alle Glyphen-Raster ohne einen Konflikt.", ziel: 1, wert: s => hat(s, "glyphen-fehlerlos") },
+  { id: "frequenz", gruppe: "Geschick", icon: "📡", name: "Auf Empfang", text: "Fange alle drei Signale im Frequenz-Scanner.", ziel: 1, wert: s => s.siege.frequenz ?? 0 },
+  { id: "frequenz-flink", gruppe: "Geschick", icon: "🎛️", name: "Feine Finger", text: "Fange das verrauschte letzte Signal in unter 15 Sekunden.", ziel: 1, wert: s => hat(s, "frequenz-flink") },
+  { id: "wette-mutig", gruppe: "Geschick", icon: "🍀", name: "Mutig gewonnen", text: "Gewinne die Knoten-Wette, nachdem ein Knoten mit höchstens 55 % geklappt hat.", ziel: 1, wert: s => hat(s, "wette-mutig") },
+  { id: "labyrinth", gruppe: "Geschick", icon: "🌀", name: "Pfadfinderin", text: "Durchquere alle drei Signal-Labyrinthe.", ziel: 1, wert: s => s.siege.labyrinth ?? 0 },
+  { id: "labyrinth-kristalle", gruppe: "Geschick", icon: "💎", name: "Kristallsammler", text: "Sammle in allen drei Labyrinthen jeden Kristall.", ziel: 1, wert: s => hat(s, "labyrinth-kristalle") },
 ];

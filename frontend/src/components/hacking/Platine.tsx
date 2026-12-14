@@ -2,22 +2,22 @@
 /**
  * Die Platine: ein Mainboard von oben, auf dem ein Daten-Käfer entlang der Leiterbahnen fährt.
  * Die Kamera folgt dem Käfer dicht über dem Board; im Hintergrund pulsieren Datentürme und Wellen
- * (Parallaxe), über den Bahnen laufen Energieschübe. An den Anschlüssen (Pads) der Bauteile
- * startet der Käfer das jeweilige Hacking-Spiel.
+ * (Parallaxe), über den Bahnen laufen Energieschübe. Auf einer zweiten Lage liegen Busse
+ * (Speicherbus, DMI, PCIe, Stromschiene). An den Eingängen der Bauteile betritt der Käfer
+ * deren Raum mit den Hacking-Spielen (Raum.tsx).
  */
-import { memo, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { SPIELE, type Spiel, type SpielId } from "@/lib/hacking/spiele";
+import { memo, type ReactNode } from "react";
+import { SPIELE } from "@/lib/hacking/spiele";
 import {
-  baue, BAUTEILE, BREITE, HOEHE, kamera, nachbarIn, PADS, richtungVon, START, weg, weglaenge, XS, YS, ZELLE_B, ZELLE_H,
-  type PKnoten, type Richtung,
+  baue, BAUTEILE, BREITE, BUSSE, EINGAENGE, HOEHE, spieleIn, START, XS, YS, ZELLE_B, ZELLE_H,
+  type BauteilId, type PKnoten,
 } from "@/lib/hacking/platine";
+import { markiere } from "@/lib/hacking/fortschritt";
 import { zufall } from "@/lib/hacking/zufall";
 import type { SimStand } from "@/lib/simStand";
+import Fahrbahn from "./Fahrbahn";
 
 const VB = 880, VH = 600;   // Bildausschnitt der Kamera (Weltkoordinaten)
-const TEMPO = 470;          // Käfer-Geschwindigkeit in Einheiten pro Sekunde
-const WINKEL: Record<Richtung, number> = { hoch: 0, rechts: 90, runter: 180, links: 270 };
-const GEGEN: Record<Richtung, Richtung> = { hoch: "runter", runter: "hoch", links: "rechts", rechts: "links" };
 
 const platine = baue();
 
@@ -223,11 +223,16 @@ const Tiefe = memo(function Tiefe() {
 const Brett = memo(function Brett() {
   const welt = WELT;
 
-  const bahnen = platine.kanten.map((k, n) => {
+  const bahnen = platine.kanten.filter(k => !k.bus).map((k, n) => {
     const p = platine.knoten.get(k.a)!, q = platine.knoten.get(k.b)!;
     const farbe = bahnFarbe((p.x + q.x) / 2, (p.y + q.y) / 2);
     const dx = p.x === q.x ? 1 : 0, dy = p.y === q.y ? 1 : 0; // Querversatz
     return { k, p, q, farbe, dx, dy, dauer: 1.6 + ((n * 37) % 17) / 6, rueck: n % 3 === 0 };
+  });
+
+  const busse = platine.kanten.filter(k => k.bus).map((k, n) => {
+    const p = platine.knoten.get(k.a)!, q = platine.knoten.get(k.b)!;
+    return { k, p, q, farbe: BUSSE.find(b => b.id === k.bus)?.farbe ?? "#ffd166", dx: p.x === q.x ? 1 : 0, dy: p.y === q.y ? 1 : 0, dauer: 1.2 + ((n * 29) % 13) / 8 };
   });
 
   return (
@@ -259,231 +264,95 @@ const Brett = memo(function Brett() {
             ))}
           </g>
         ))}
-        {[...platine.knoten.values()].filter(k => !k.spiel).map(k => (
+        {[...platine.knoten.values()].filter(k => !k.bauteil && !k.bus).map(k => (
           <g key={k.id}><circle cx={k.x} cy={k.y} r={15} fill="#04181d" stroke="#19f0e6" strokeWidth={2.4} opacity={0.95} /><circle cx={k.x} cy={k.y} r={5} fill="#19f0e6" className="hx-blink" /></g>
         ))}
+
+        {/* Obere Lage: Busse als breite Bänder mit vielen Adern, Durchkontaktierungen an den Ecken */}
+        <g>
+          {busse.map(({ k, p, q, farbe, dx, dy, dauer }) => (
+            <g key={k.id}>
+              <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke="#02080b" strokeWidth={30} opacity={0.75} strokeLinecap="round" />
+              <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={farbe} strokeWidth={24} opacity={0.12} strokeLinecap="round" />
+              {[-9, -4.5, 0, 4.5, 9].map(o => <line key={o} x1={p.x + o * dx} y1={p.y + o * dy} x2={q.x + o * dx} y2={q.y + o * dy} stroke={farbe} strokeWidth={1.6} opacity={0.55} />)}
+              <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke={farbe} strokeWidth={4} className="hx-burst" style={{ ["--dauer" as string]: `${dauer}s` }} />
+            </g>
+          ))}
+          {[...platine.knoten.values()].filter(k => k.bus).map(k => (
+            <g key={k.id}><circle cx={k.x} cy={k.y} r={13} fill="#02080b" stroke="#ffd166" strokeWidth={2.4} /><circle cx={k.x} cy={k.y} r={4.5} fill="#ffd166" /></g>
+          ))}
+          {BUSSE.filter(b => b.name).map(b => (
+            <text key={b.id} x={b.schild[0]} y={b.schild[1]} textAnchor={b.id === "pcie16" ? "start" : "middle"} fontSize={15} fontWeight={800} fill={b.farbe} stroke="#02080b" strokeWidth={4} paintOrder="stroke" style={{ letterSpacing: ".18em" }}>{b.name.toUpperCase()}</text>
+          ))}
+        </g>
       </g>
     </g>
   );
 });
 
-// ---------------------------------------------------------------- Anschlüsse
+// ---------------------------------------------------------------- Eingänge
 
-function Pad({ sp, k, stand, aktiv, onKlick }: { sp: Spiel; k: PKnoten; stand: SimStand; aktiv: boolean; onKlick: () => void }) {
-  const info = PADS[sp.id];
+function Eingang({ id, k, stand, aktiv, onKlick }: { id: BauteilId; k: PKnoten; stand: SimStand; aktiv: boolean; onKlick: () => void }) {
+  const b = BAUTEILE[id], info = EINGAENGE[id];
   const cx = XS[info.zelle[0]] + ZELLE_B / 2, cy = YS[info.zelle[1]] + ZELLE_H / 2;
   const waagerecht = info.kante.startsWith("H");
   const dy = cy > k.y ? 1 : -1, dx = cx > k.x ? 1 : -1;
-  const st = stand.spiele[sp.id];
-  const best = st?.best ?? 0;
-  const [lx, ly, anker]: [number, number, "start" | "middle" | "end"] = waagerecht ? [k.x, k.y + dy * 56, "middle"] : [k.x + dx * 40, k.y + 2, dx > 0 ? "start" : "end"];
-  const ly2 = waagerecht ? (dy > 0 ? ly + 20 : ly) : ly + 20;
-  const lyTitel = waagerecht && dy < 0 ? ly - 20 : ly;
+  const spiele = spieleIn(id);
+  const gespielt = spiele.filter(s => (stand.spiele[s]?.runden ?? 0) > 0).length;
+  const [lx, ly, anker]: [number, number, "start" | "middle" | "end"] = waagerecht ? [k.x + 46, k.y + dy * 52, "start"] : [k.x + dx * 46, k.y - 8, dx > 0 ? "start" : "end"];
   return (
-    <g className="hx-knoten" role="button" tabIndex={0} aria-label={`${sp.titel} – ${sp.kurz}. Vorbild: ${sp.vorbild}`}
+    <g className="hx-knoten" role="button" tabIndex={0} aria-label={`${b.name} betreten – ${spiele.length} Spiele`}
       onClick={onKlick} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); onKlick(); } }}>
-      <circle cx={k.x} cy={k.y} r={aktiv ? 40 : 34} fill={sp.farbe} opacity={0.12} className={aktiv ? "hx-blink" : undefined} />
+      <rect x={k.x - 38} y={k.y - 38} width={76} height={76} rx={14} fill={b.farbe} opacity={aktiv ? 0.22 : 0.12} className={aktiv ? "hx-blink" : undefined} />
       <g filter="url(#hx-bloom)">
-        <circle cx={k.x} cy={k.y} r={25} fill="#04181d" stroke={sp.farbe} strokeWidth={3} />
-        <circle cx={k.x} cy={k.y} r={31} fill="none" stroke={sp.farbe} strokeWidth={1.4} strokeDasharray="5 6" opacity={0.7} />
+        <rect x={k.x - 28} y={k.y - 28} width={56} height={56} rx={10} fill="#04181d" stroke={b.farbe} strokeWidth={3} />
+        <rect x={k.x - 34} y={k.y - 34} width={68} height={68} rx={13} fill="none" stroke={b.farbe} strokeWidth={1.4} strokeDasharray="5 6" opacity={0.7} />
       </g>
-      <text x={k.x} y={k.y + 9} textAnchor="middle" fontSize={26}>{sp.icon}</text>
-      <text x={lx} y={lyTitel} textAnchor={anker} fontSize={19} fontWeight={800} fill={sp.farbe} stroke="#02080b" strokeWidth={5} paintOrder="stroke" style={{ letterSpacing: ".03em" }}>{sp.titel.toUpperCase()}</text>
-      <text x={lx} y={ly2} textAnchor={anker} fontSize={14} fill="#d9fffb" stroke="#02080b" strokeWidth={4} paintOrder="stroke">{sp.vorbild}{best > 0 ? `  ★ ${best}` : ""}{(st?.runden ?? 0) > 0 ? " ✔" : ""}</text>
-    </g>
-  );
-}
-
-// ---------------------------------------------------------------- Käfer
-
-function Kaefer() {
-  return (
-    <g filter="url(#hx-bloom)">
-      <circle r={34} fill="#19f0e6" opacity={0.1} className="hx-blink" />
-      {[-1, 1].map(s => [-9, 2, 13].map((y, n) => (
-        <path key={`${s}${n}`} d={`M${s * 8},${y} l${s * 14},${n === 1 ? 4 : n === 0 ? -9 : 9} l${s * 7},${n === 1 ? 0 : n === 0 ? -5 : 5}`} stroke="#19f0e6" strokeWidth={2.4} fill="none" strokeLinecap="round" className="hx-bein" style={{ animationDelay: `${(n + (s > 0 ? 1 : 0)) * -0.12}s` }} />
-      )))}
-      <ellipse cx={0} cy={3} rx={12} ry={17} fill="#06242b" stroke="#19f0e6" strokeWidth={2.6} />
-      <circle cx={0} cy={-15} r={8} fill="#06242b" stroke="#19f0e6" strokeWidth={2.4} />
-      <circle cx={-3.4} cy={-17} r={2.2} fill="#ff3b5c" /><circle cx={3.4} cy={-17} r={2.2} fill="#ff3b5c" />
-      <path d="M-3,-22 l-6,-10 M3,-22 l6,-10" stroke="#19f0e6" strokeWidth={2} strokeLinecap="round" />
-      <path d="M-6 0h12M-6 8h12" stroke="#19f0e6" opacity={0.6} strokeWidth={1.6} />
-      <circle cx={0} cy={4} r={4} fill="#e9ffff" className="hx-blink" />
+      <text x={k.x} y={k.y + 10} textAnchor="middle" fontSize={28}>{b.icon}</text>
+      <text x={lx} y={ly} textAnchor={anker} fontSize={20} fontWeight={800} fill={b.farbe} stroke="#02080b" strokeWidth={5} paintOrder="stroke" style={{ letterSpacing: ".04em" }}>{b.kurz}</text>
+      <text x={lx} y={ly + 19} textAnchor={anker} fontSize={14} fill="#d9fffb" stroke="#02080b" strokeWidth={4} paintOrder="stroke">{spiele.map(s => SPIELE.find(q => q.id === s)!.icon).join(" ")}  {gespielt}/{spiele.length}</text>
     </g>
   );
 }
 
 // ---------------------------------------------------------------- Hauptkomponente
 
-export default function Platine({ stand, onOpen, start }: { stand: SimStand; onOpen: (id: SpielId) => void; start?: SpielId | null }) {
+const BAUTEIL_IDS = Object.keys(EINGAENGE) as BauteilId[];
+const MINI = BAUTEIL_IDS.map(id => { const k = platine.knoten.get(id)!; return { x: k.x, y: k.y, farbe: BAUTEILE[id].farbe }; });
+const VORNE = Array.from({ length: 22 }, (_, i) => { const r = zufall(i * 91 + 7); return <circle key={i} cx={r() * 3000 - 300} cy={r() * 2000 - 200} r={3 + r() * 10} className="hx-blink" fill="#bffcf7" style={{ animationDelay: `${-r() * 4}s` }} opacity={0.14 + r() * 0.16} />; });
+
+export default function Platine({ stand, onRaum, start }: { stand: SimStand; onRaum: (id: BauteilId) => void; start?: BauteilId | null }) {
   const startId = start && platine.knoten.has(start) ? start : START;
-  const svg = useRef<SVGSVGElement>(null);
-  const bug = useRef<SVGGElement>(null);
-  const bugDreh = useRef<SVGGElement>(null);
-  const tiefe = useRef<SVGGElement>(null);
-  const vorne = useRef<SVGGElement>(null);
-  const routeLinie = useRef<SVGPolylineElement>(null);
-  const miniBug = useRef<SVGCircleElement>(null);
-  const miniKam = useRef<SVGRectElement>(null);
-  const feld = useRef<HTMLDivElement>(null);
-  const [halt, setHalt] = useState<string | null>(startId);
-  const haltRef = useRef<string | null>(startId);
-
-  const s = useRef({
-    a: startId, b: null as string | null, t: 0, kopf: "runter" as Richtung, winkel: 180,
-    route: [] as string[], gehalten: [] as Richtung[], cam: { x: 0, y: 0 },
-  });
-
-  const setzeHalt = useCallback((id: string | null) => { if (haltRef.current !== id) { haltRef.current = id; setHalt(id); } }, []);
-
-  const fahre = useCallback((id: string) => {
-    const z = s.current;
-    z.gehalten = [];
-    if (!z.b) {
-      z.route = weg(platine, z.a, id);
-    } else {
-      const A = platine.knoten.get(z.a)!, B = platine.knoten.get(z.b)!;
-      const L = Math.abs(A.x - B.x) + Math.abs(A.y - B.y);
-      const vor = L * (1 - z.t) + weglaenge(platine, z.b, weg(platine, z.b, id));
-      const zurueck = L * z.t + weglaenge(platine, z.a, weg(platine, z.a, id));
-      if (zurueck < vor) { [z.a, z.b] = [z.b, z.a]; z.t = 1 - z.t; z.kopf = richtungVon(platine.knoten.get(z.a)!, platine.knoten.get(z.b!)!); }
-      z.route = weg(platine, z.b!, id);
-    }
-    if (haltRef.current && z.route.length) setzeHalt(null);
-  }, [setzeHalt]);
-
-  // Bewegung, Kamera, Parallaxe: alles direkt am DOM, damit React nicht je Bild neu rechnet
-  useEffect(() => {
-    const z = s.current;
-    const k0 = platine.knoten.get(z.a)!;
-    z.cam = kamera(k0, VB, VH);
-    let letzte = performance.now();
-    let id = 0;
-    const bild = (jetzt: number) => {
-      const dt = Math.min(0.05, (jetzt - letzte) / 1000);
-      letzte = jetzt;
-      // Umkehren mitten auf der Bahn
-      const halte = z.gehalten[z.gehalten.length - 1];
-      if (z.b && !z.route.length && halte && halte === GEGEN[z.kopf]) {
-        [z.a, z.b] = [z.b, z.a]; z.t = 1 - z.t; z.kopf = halte;
-      }
-      let rest = TEMPO * dt;
-      let guard = 0;
-      while (rest > 0 && guard++ < 20) {
-        if (!z.b) {
-          let ziel: string | null = null;
-          if (z.route.length) ziel = z.route.shift()!;
-          else if (halte) ziel = nachbarIn(platine, z.a, halte);
-          if (!ziel) break;
-          z.b = ziel; z.t = 0; z.kopf = richtungVon(platine.knoten.get(z.a)!, platine.knoten.get(ziel)!);
-          setzeHalt(null);
-        }
-        const A = platine.knoten.get(z.a)!, B = platine.knoten.get(z.b)!;
-        const L = Math.abs(A.x - B.x) + Math.abs(A.y - B.y);
-        const bis = L * (1 - z.t);
-        if (rest >= bis) { rest -= bis; z.a = z.b; z.b = null; z.t = 0; } else { z.t += rest / L; rest = 0; }
-      }
-      if (!z.b) {
-        const weiter = z.route.length > 0 || (halte && nachbarIn(platine, z.a, halte));
-        if (!weiter) setzeHalt(z.a);
-      }
-      // Weltposition und Drehung
-      const A = platine.knoten.get(z.a)!, B = z.b ? platine.knoten.get(z.b)! : A;
-      const x = A.x + (B.x - A.x) * z.t, y = A.y + (B.y - A.y) * z.t;
-      let d = WINKEL[z.kopf] - z.winkel;
-      d = ((d + 540) % 360) - 180;
-      z.winkel += d * Math.min(1, dt * 16);
-      bug.current?.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)})`);
-      bugDreh.current?.setAttribute("transform", `rotate(${z.winkel.toFixed(1)})`);
-      // Kamera folgt weich
-      const ziel = kamera({ x, y }, VB, VH);
-      const f = 1 - Math.exp(-dt * 5);
-      z.cam.x += (ziel.x - z.cam.x) * f; z.cam.y += (ziel.y - z.cam.y) * f;
-      svg.current?.setAttribute("viewBox", `${z.cam.x.toFixed(1)} ${z.cam.y.toFixed(1)} ${VB} ${VH}`);
-      tiefe.current?.setAttribute("transform", `translate(${(z.cam.x * 0.45).toFixed(1)},${(z.cam.y * 0.45).toFixed(1)})`);
-      vorne.current?.setAttribute("transform", `translate(${(-z.cam.x * 0.35).toFixed(1)},${(-z.cam.y * 0.35).toFixed(1)})`);
-      if (routeLinie.current) {
-        const pts = z.route.length || z.b ? [[x, y], ...(z.b ? [[B.x, B.y]] : []), ...z.route.map(r => { const q = platine.knoten.get(r)!; return [q.x, q.y]; })] : [];
-        routeLinie.current.setAttribute("points", pts.map(p => p.join(",")).join(" "));
-      }
-      miniBug.current?.setAttribute("cx", x.toFixed(0)); miniBug.current?.setAttribute("cy", y.toFixed(0));
-      miniKam.current?.setAttribute("x", z.cam.x.toFixed(0)); miniKam.current?.setAttribute("y", z.cam.y.toFixed(0));
-      id = requestAnimationFrame(bild);
-    };
-    id = requestAnimationFrame(bild);
-    return () => cancelAnimationFrame(id);
-  }, [setzeHalt]);
-
-  useEffect(() => { feld.current?.focus({ preventScroll: true }); }, []);
-
-  const taste = (e: React.KeyboardEvent, runter: boolean) => {
-    const m: Record<string, Richtung> = { ArrowUp: "hoch", w: "hoch", W: "hoch", ArrowDown: "runter", s: "runter", S: "runter", ArrowLeft: "links", a: "links", A: "links", ArrowRight: "rechts", d: "rechts", D: "rechts" };
-    const r = m[e.key];
-    if (r) {
-      e.preventDefault();
-      const z = s.current;
-      if (runter) { if (!z.gehalten.includes(r)) { z.gehalten.push(r); z.route = []; if (!z.b) { const nb = nachbarIn(platine, z.a, r); if (nb) z.route = [nb]; } } } else z.gehalten = z.gehalten.filter(x => x !== r);
-      return;
-    }
-    if (runter && (e.key === "Enter" || e.key === " " || e.key === "e" || e.key === "E") && haltRef.current && platine.knoten.get(haltRef.current)?.spiel && e.target === e.currentTarget) {
-      e.preventDefault();
-      onOpen(platine.knoten.get(haltRef.current)!.spiel!);
-    }
-  };
-  const richtung = (r: Richtung) => { const z = s.current; z.route = []; z.gehalten = [r]; if (!z.b) { const nb = nachbarIn(platine, z.a, r); if (nb) z.route = [nb]; } setTimeout(() => { s.current.gehalten = s.current.gehalten.filter(x => x !== r); }, 260); };
-
-  const hier = halt ? platine.knoten.get(halt) : null;
-  const spielHier = hier?.spiel ? SPIELE.find(q => q.id === hier.spiel) : null;
-  const bauteil = spielHier ? BAUTEILE[PADS[spielHier.id].bauteil] : null;
-  const gesamtBest = stand.spiele[spielHier?.id ?? ""]?.best ?? 0;
-
+  const betretbar = (id: string) => !!platine.knoten.get(id)?.bauteil;
   return (
-    <div className="flex flex-col gap-3">
-      <div ref={feld} tabIndex={0} className="hx-platine relative outline-none" onKeyDown={e => taste(e, true)} onKeyUp={e => taste(e, false)}
-        aria-label="Die Platine: Mit den Pfeiltasten oder WASD fährt der Daten-Käfer über die Leiterbahnen, ein Klick auf ein Spiel fährt dorthin, E oder Enter startet es.">
-        <svg ref={svg} viewBox={`0 0 ${VB} ${VH}`} className="hx-netz" role="group" aria-label="Mainboard von oben mit sechzehn Spielen" onMouseDown={() => feld.current?.focus({ preventScroll: true })}>
-          <defs>
-            <filter id="hx-bloom" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-            <filter id="hx-bloom-stark" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="8" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-            <linearGradient id="hx-pcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#06303a" /><stop offset="0.5" stopColor="#05242c" /><stop offset="1" stopColor="#042027" /></linearGradient>
-          </defs>
-          <g ref={tiefe}><Tiefe /></g>
-          <Brett />
-          <polyline ref={routeLinie} fill="none" stroke="#ffffff" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" className="hx-paket" opacity={0.85} filter="url(#hx-bloom)" />
-          {SPIELE.map(sp => <Pad key={sp.id} sp={sp} k={platine.knoten.get(sp.id)!} stand={stand} aktiv={halt === sp.id} onKlick={() => fahre(sp.id)} />)}
-          <g ref={bug}><g ref={bugDreh}><Kaefer /></g></g>
-          <g ref={vorne} className="hx-vorne" pointerEvents="none" fill="#bffcf7">
-            {Array.from({ length: 22 }, (_, i) => { const r = zufall(i * 91 + 7); return <circle key={i} cx={r() * 3000 - 300} cy={r() * 2000 - 200} r={3 + r() * 10} className="hx-blink" style={{ animationDelay: `${-r() * 4}s` }} opacity={0.14 + r() * 0.16} />; })}
-          </g>
-        </svg>
-        <div className="hx-vignette" aria-hidden />
-        <svg className="hx-mini" viewBox={`0 0 ${BREITE} ${HOEHE}`} aria-hidden>
-          <rect x={0} y={0} width={BREITE} height={HOEHE} rx={30} fill="#02161b" stroke="#19f0e6" strokeWidth={14} />
-          {platine.kanten.map(k => { const p = platine.knoten.get(k.a)!, q = platine.knoten.get(k.b)!; return <line key={k.id} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke="#19f0e6" strokeWidth={14} opacity={0.5} />; })}
-          {SPIELE.map(sp => { const k = platine.knoten.get(sp.id)!; return <circle key={sp.id} cx={k.x} cy={k.y} r={36} fill={sp.farbe} />; })}
-          <rect ref={miniKam} width={VB} height={VH} fill="none" stroke="#fff" strokeWidth={12} opacity={0.8} />
-          <circle ref={miniBug} r={52} fill="#ff3b5c" stroke="#fff" strokeWidth={10} />
-        </svg>
-      </div>
-
-      <div className="hx-box p-3 flex flex-col gap-2 min-h-24" role="status" style={spielHier ? { ["--hx" as string]: spielHier.farbe } : undefined}>
-        {spielHier && bauteil ? (
-          <>
-            <div className="flex items-center gap-3 flex-wrap">
-              <span className="hx-mono font-black hx-glow uppercase">{spielHier.icon} {spielHier.titel}</span>
-              <span className="hx-mono text-xs opacity-70">{bauteil.name}{gesamtBest > 0 ? ` · ★ ${gesamtBest}` : ""}</span>
-              <button className="hx-btn ml-auto" onClick={() => onOpen(spielHier.id)}>▶ Starten (E)</button>
-            </div>
-            <p className="text-sm opacity-90">{spielHier.kurz}. <span className="opacity-75">Bauteil: {bauteil.info}</span></p>
-          </>
-        ) : (
-          <p className="hx-mono text-sm opacity-80">Du bist ein Daten-Käfer auf einer Platine. Fahre mit Pfeiltasten oder WASD über die Leiterbahnen – oder klicke auf einen Anschluss – und halte an einem Bauteil, um dort ein Hacking-Spiel zu starten.</p>
-        )}
-      </div>
-
-      <div className="flex gap-1 justify-center sm:hidden" role="group" aria-label="Steuerkreuz">
-        {([["hoch", "↑"], ["links", "←"], ["runter", "↓"], ["rechts", "→"]] as [Richtung, string][]).map(([r, t]) => <button key={r} className="hx-btn px-5" onPointerDown={() => richtung(r)} aria-label={r}>{t}</button>)}
-      </div>
-    </div>
+    <Fahrbahn netz={platine} breite={BREITE} hoehe={HOEHE} vb={VB} vh={VH} luft={120} start={startId}
+      label="Die Platine: Mit den Pfeiltasten oder WASD fährt der Daten-Käfer über Leiterbahnen und Busse, ein Klick auf ein Bauteil fährt dorthin, E oder Enter betritt es."
+      tiefe={<Tiefe />} brett={<Brett />} vorne={VORNE} mini={MINI}
+      betretbar={betretbar} onBetreten={id => onRaum(id as BauteilId)}
+      onHalt={id => { if (id && platine.knoten.get(id)?.bus) markiere("bus"); }}
+      ziele={(fahre, halt) => BAUTEIL_IDS.map(id => <Eingang key={id} id={id} k={platine.knoten.get(id)!} stand={stand} aktiv={halt === id} onKlick={() => fahre(id)} />)}
+      info={halt => {
+        const k = halt ? platine.knoten.get(halt) : null;
+        const b = k?.bauteil ? BAUTEILE[k.bauteil] : null;
+        const bus = k && !b ? BUSSE.find(x => x.name && platine.kanten.some(e => e.bus === x.id && (e.a === k.id || e.b === k.id))) : null;
+        return (
+          <div className="hx-box p-3 flex flex-col gap-2 min-h-24" role="status" style={b ? { ["--hx" as string]: b.farbe } : undefined}>
+            {b && k?.bauteil ? (
+              <>
+                <div className="flex items-center gap-3 flex-wrap">
+                  <span className="hx-mono font-black hx-glow uppercase">{b.icon} {b.name}</span>
+                  <span className="hx-mono text-xs opacity-70">{spieleIn(k.bauteil).map(s => SPIELE.find(q => q.id === s)!.titel).join(" · ")}</span>
+                  <button className="hx-btn ml-auto" onClick={() => onRaum(k.bauteil!)}>▶ Betreten (E)</button>
+                </div>
+                <p className="text-sm opacity-90">{b.info}</p>
+              </>
+            ) : bus ? (
+              <p className="hx-mono text-sm opacity-85"><b style={{ color: bus.farbe }}>{bus.name}</b> – {bus.info}</p>
+            ) : (
+              <p className="hx-mono text-sm opacity-80">Du bist ein Daten-Käfer auf einer Platine. Fahre mit Pfeiltasten oder WASD über die Leiterbahnen und die breiten Busse – oder klicke auf ein Bauteil – und betritt es mit E. Drinnen warten seine Hacking-Spiele.</p>
+            )}
+          </div>
+        );
+      }} />
   );
 }
