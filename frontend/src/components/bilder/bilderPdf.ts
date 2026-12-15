@@ -10,19 +10,19 @@ import { pixi } from "@/lib/bilder/bildfunk";
 import { skalieren } from "@/lib/bilder/raster";
 import { canvasAus } from "./bildLaden";
 
-type Rgb = [number, number, number];
+export type Rgb = [number, number, number];
 // Farben wie in der Mathe-Zusammenfassung
-const BG: Rgb = [244, 240, 234], TXT: Rgb = [26, 48, 96], MUT: Rgb = [90, 104, 128], ACC: Rgb = [224, 120, 32];
-const RAHMEN: Rgb = [204, 192, 160], KOPFZEILE: Rgb = [237, 232, 224], ZEILENLINIE: Rgb = [236, 230, 218];
+export const BG: Rgb = [244, 240, 234], TXT: Rgb = [26, 48, 96], MUT: Rgb = [90, 104, 128], ACC: Rgb = [224, 120, 32];
+export const RAHMEN: Rgb = [204, 192, 160], KOPFZEILE: Rgb = [237, 232, 224], ZEILENLINIE: Rgb = [236, 230, 218];
 const GRUEN: Rgb = [106, 146, 26], GRUEN_T: Rgb = [77, 108, 16], GRUEN_BG: Rgb = [246, 250, 238];
 const ROT: Rgb = [200, 48, 48], ROT_BG: Rgb = [253, 243, 242], BLAU: Rgb = [37, 99, 235], GOLD: Rgb = [245, 158, 11];
 
-const pdf = (s: string) => fuerPdf(s.replace(/ⁿ/g, "^n"));
+export const pdf = (s: string) => fuerPdf(s.replace(/ⁿ/g, "^n"));
 /** »🔲 Pixel und Bits« → ["🔲", "Pixel und Bits"]. */
 const emojiTeilen = (s: string): [string, string] => { const m = s.match(/^(\S+)\s+(.*)$/u); return m && !/[A-Za-zÄÖÜäöü0-9]/.test(m[1]) ? [m[1], m[2]] : ["", s]; };
 
 /** Emoji als Bild (die PDF-Schrift kennt keine). Ohne Canvas (Tests) bleibt die Stelle leer. */
-function emoji(doc: JsPdf, zeichen: string, x: number, y: number, mm: number) {
+export function emoji(doc: JsPdf, zeichen: string, x: number, y: number, mm: number) {
   if (!zeichen || typeof document === "undefined") return;
   try {
     const cv = document.createElement("canvas"); cv.width = cv.height = 96;
@@ -34,7 +34,7 @@ function emoji(doc: JsPdf, zeichen: string, x: number, y: number, mm: number) {
   } catch { /* nur Schmuck */ }
 }
 
-async function logo(): Promise<string | null> {
+export async function logo(): Promise<string | null> {
   try {
     const b = await (await fetch("/EGE_logo.png")).blob();
     return await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result as string); r.onerror = () => res(null); r.readAsDataURL(b); });
@@ -59,7 +59,7 @@ function kopf(doc: JsPdf, x: number, y: number, b: number, em: string, kicker: s
   return y + 22;
 }
 
-function fuss(doc: JsPdf, b: number, h: number, links: string, rechts: string) {
+export function fuss(doc: JsPdf, b: number, h: number, links: string, rechts: string) {
   doc.setDrawColor(...RAHMEN).setLineWidth(0.25).line(11, h - 9, b - 11, h - 9);
   doc.setFont("helvetica", "normal").setFontSize(7).setTextColor(...MUT);
   doc.text(pdf(links), 11, h - 5.5).text(pdf(rechts), b - 11, h - 5.5, { align: "right" });

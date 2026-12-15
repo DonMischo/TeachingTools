@@ -34,6 +34,7 @@ export const STANDARD_FAECHER: Record<string, string[]> = {
   playalong: ["Musik"],
   knallduell: ["Mathematik", "Geografie", "Biologie", "Informatik", "Sozialkunde"],
   leben: ["Wirtschaft und Recht", "Sozialkunde"],
+  karteikarten: ["Deutsch", "Mathematik", "Geografie", "Biologie", "Sozialkunde", "Informatik"],
   leviathan: ["Sozialkunde", "Wirtschaft und Recht", "Geografie"],
   kueste: ["Geografie"],
   erdaufbau: ["Geografie", "Physik"],

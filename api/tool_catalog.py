@@ -241,6 +241,10 @@ CATALOG: list[CatalogTool] = [
     # Küstendynamik: Querschnitt mit Erosion und Küstenschutz, Längsstrom
     # in der Draufsicht, Gezeiten — rechnet ganz im Browser.
     CatalogTool("kueste", "🌊 Küstendynamik", "🌊", "simulationen", {
+    # Karteikarten-Builder: Werkzeug ohne Sitzung, alles im Browser (JSON, PDF, Word).
+    CatalogTool("karteikarten", "🗂️ Karteikarten-Builder", "🗂️", "aktivitaeten", {
+        "use": _cap(True, True),
+    }),
         "use": _cap(True, True),
     }),
     # Aufbau der Erde: Keilschnitt, Tiefenprofil, Erdbebenwellen und

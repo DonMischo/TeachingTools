@@ -102,6 +102,14 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#0ea5e9",
   },
   {
+    slug: "karteikarten",
+    href: "/aktivitaeten/karteikarten",
+    icon: "🗂️",
+    title: "Karteikarten-Builder",
+    description: "Lernkarten mit Thema und Fakten bauen: im Editor oder per JSON (Import, Export, Bearbeiten), sechs Karten je A4-Seite als PDF oder Word zum Ausdrucken.",
+    color: "#0891b2",
+  },
+  {
     slug: "minenquiz",
     href: "/simulationen/minenquiz",
     icon: "💣",

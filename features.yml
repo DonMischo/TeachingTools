@@ -145,6 +145,15 @@ aktivitaeten:
       - Zurücksetzen oder neu starten (alle Karten neu gemischt)
       - Auswertung je Karte: Treffer gegen auf der eigenen Karte Gerufenes
   - id: exitgame
+  - id: karteikarten
+    name: Karteikarten-Builder
+    faehigkeiten: {use: [true, true]}
+    kann:
+      - "Lernkarten mit Thema, Überschrift, Symbol und kurzen Fakten; Karten mit gleichem Thema haben dieselbe Farbe"
+      - "Editor mit Verschieben, Duplizieren und Löschen; der Satz bleibt im Browser gespeichert"
+      - "JSON-Import (Datei oder eingefügt, alle Fehler auf einmal, nichts wird halb übernommen), Export und Bearbeiten; Vorlage mit KI-Anleitung"
+      - "Lernen: Karten durchklicken, Fakten aufdecken, »Gewusst«/»Nochmal«, Themenfilter, Mischen, Tastatur und Wischen; als eine eigenständige HTML-Datei ladbar, die offline auf jedem Gerät läuft"
+      - "Vorschau der A4-Seiten; Druck als PDF und Word mit sechs Karten je Seite im TT-Druckdesign (wie die Digitalen Bilder)"
     name: TaskCrawler
     faehigkeiten: {use: [true, true], host: [true, false], upload: [true, true]}
     kann:
