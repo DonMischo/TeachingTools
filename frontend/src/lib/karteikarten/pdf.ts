@@ -84,4 +84,56 @@ export async function kartenPdf(satz: Kartensatz, opt: { hintergrund?: boolean }
   doc.save(dateiname(satz, "pdf"));
 }
 
+/** Vorderseite: Kopfband mit Thema, groß Symbol und Überschrift (bei fehlender Überschrift das Thema). */
+function vorderseite(doc: Doc, k: Karte, x: number, y: number, c: Rgb, nr: number, gesamt: number, satzTitel: string) {
+  const { b, h } = KARTE;
+  doc.setFillColor(255, 255, 255).setDrawColor(...RAHMEN).setLineWidth(0.3).roundedRect(x, y, b, h, 3.5, 3.5, "FD");
+  const KB = 12.5;
+  doc.setFillColor(...c).roundedRect(x, y, b, KB, 3.5, 3.5, "F").rect(x, y + KB / 2, b, KB / 2, "F");
+  doc.setFont("helvetica", "bold").setFontSize(8.5).setTextColor(255, 255, 255)
+    .text(pdf(k.thema.toUpperCase()), x + b / 2, y + 7.6, { charSpace: 0.35, maxWidth: b - 10, align: "center" });
+  let yy = y + KB + (h - KB) / 2;
+  if (k.icon) { emoji(doc, k.icon, x + b / 2 - 8, yy - 24, 16); }
+  doc.setFont("helvetica", "bold").setFontSize(18).setTextColor(...TXT);
+  const t = (doc.splitTextToSize(pdf(k.titel || k.thema), b - 14) as string[]).slice(0, 4);
+  doc.text(t, x + b / 2, yy + (k.icon ? 4 : -t.length * 3), { align: "center" });
+  yy = y + KB + (h - KB) / 2;
+  doc.setFillColor(...c).rect(x + b / 2 - 6, y + h - 14, 12, 0.8, "F");
+  doc.setFont("helvetica", "normal").setFontSize(6.5).setTextColor(...MUT);
+  doc.text(pdf(satzTitel), x + 5, y + h - 4, { maxWidth: b - 24 });
+  doc.text(`${nr} / ${gesamt}`, x + b - 5, y + h - 4, { align: "right" });
+}
+
+/**
+ * Zum doppelseitigen Drucken (Wenden an der langen Kante): Seite 1 Vorderseiten,
+ * Seite 2 die Rückseiten mit vertauschten Spalten, damit jede Rückseite genau
+ * hinter ihrer Vorderseite liegt. Danach ausschneiden.
+ */
+export async function kartenPdfDoppelseitig(satz: Kartensatz, opt: { hintergrund?: boolean } = {}) {
+  const { jsPDF } = await import("jspdf");
+  const doc = new jsPDF({ unit: "mm", format: "a4" });
+  const farben = themenFarben(satz.karten);
+  const bogen = seiten(satz.karten);
+  const l = await logo();
+  let start = 0;
+  bogen.forEach((karten, s) => {
+    for (const rueck of [false, true]) {
+      if (s || rueck) doc.addPage();
+      if (opt.hintergrund !== false) doc.setFillColor(...BG).rect(0, 0, SEITE.b, SEITE.h, "F");
+      if (l) { try { doc.addImage(l, "PNG", SEITE.rand, 3.2, 6, 6, "logo", "FAST"); } catch { /* ohne Logo */ } }
+      doc.setFont("helvetica", "bold").setFontSize(8).setTextColor(...MUT)
+        .text(pdf(`TT – Teaching Tools · Karteikarten${satz.fach ? ` · ${satz.fach}` : ""} · ${rueck ? "Rückseiten" : "Vorderseiten"}`), SEITE.rand + (l ? 8 : 0), 7.2);
+      karten.forEach((k, i) => {
+        const sp = rueck ? 1 - (i % 2) : i % 2;
+        const x = SEITE.rand + sp * (KARTE.b + SEITE.luecke), y = SEITE.kopf + Math.floor(i / 2) * (KARTE.h + SEITE.luecke);
+        (rueck ? karte : vorderseite)(doc, k, x, y, farbe(farben, k), start + i + 1, satz.karten.length, satz.titel);
+      });
+      fuss(doc, SEITE.b, SEITE.h, `TT – Teaching Tools · ${satz.titel}`,
+        `${rueck ? "Rückseite" : "Vorderseite"} · Bogen ${s + 1} von ${bogen.length} · beidseitig drucken, an der langen Kante wenden`);
+    }
+    start += karten.length;
+  });
+  doc.save(dateiname(satz, "pdf").replace(/\.pdf$/, "_vor-rueck.pdf"));
+}
+
 export { PRO_SEITE };

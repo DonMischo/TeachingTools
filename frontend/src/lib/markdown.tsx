@@ -36,9 +36,12 @@ const LISTE = /^(\s*)([-*]|\d+[.)])\s+(.*)$/;
 /** Überschriften für ganze Seiten (Wiki); ohne `gross` bleiben sie klein wie in Karten und Notizen. */
 const GROSS = ["text-2xl font-black mt-3", "text-xl font-bold mt-3", "text-lg font-semibold mt-2", "text-base font-semibold mt-1"];
 
-export function Markdown({ text, className = "", gross = false }: { text: string; className?: string; gross?: boolean }) {
+export function Markdown({ text, className = "", gross = false, einklappbar = false }: { text: string; className?: string; gross?: boolean; einklappbar?: boolean }) {
   const zeilen = text.replace(/\r\n?/g, "\n").split("\n");
-  const bloecke: ReactNode[] = [];
+  const oben: ReactNode[] = [];
+  let bloecke: ReactNode[] = oben;
+  // Einklappbar: jede Überschrift der Stufe 1–2 beginnt einen zugeklappten Abschnitt (Inhaltsverzeichnis → Abschnitt)
+  const abschnitte: { k: string; titel: string; kinder: ReactNode[] }[] = [];
   let i = 0;
   while (i < zeilen.length) {
     const z = zeilen[i];
@@ -53,6 +56,13 @@ export function Markdown({ text, className = "", gross = false }: { text: string
       continue;
     }
     const h = /^(#{1,6})\s+(.*)$/.exec(z);
+    if (h && einklappbar && h[1].length <= 2) {
+      const a = { k, titel: h[2], kinder: [] as ReactNode[] };
+      abschnitte.push(a);
+      bloecke = a.kinder;
+      i++;
+      continue;
+    }
     if (h) {
       const groesse = gross ? GROSS[Math.min(h[1].length, 4) - 1]
         : `font-semibold ${h[1].length === 1 ? "text-base" : h[1].length === 2 ? "text-sm" : "text-sm text-muted"}`;
@@ -94,7 +104,20 @@ export function Markdown({ text, className = "", gross = false }: { text: string
     while (i < zeilen.length && zeilen[i].trim() && !LISTE.test(zeilen[i]) && !/^(#{1,6}\s|```|>)/.test(zeilen[i].trimStart())) absatz.push(zeilen[i++].trim());
     bloecke.push(<p key={k}>{inline(absatz.join(" "), k)}</p>);
   }
-  return <div className={`flex flex-col gap-1.5 ${className}`}>{bloecke}</div>;
+  return (
+    <div className={`flex flex-col gap-1.5 ${className}`}>
+      {oben}
+      {abschnitte.map(a => (
+        <details key={a.k} className="group rounded-lg border border-line bg-surface">
+          <summary className="cursor-pointer select-none list-none px-3 py-2 font-bold flex items-center gap-2 hover:bg-surface-hover rounded-lg">
+            <span aria-hidden className="text-muted transition-transform group-open:rotate-90">▸</span>
+            {inline(a.titel, a.k)}
+          </summary>
+          <div className="flex flex-col gap-1.5 px-3 pb-3 pt-1">{a.kinder}</div>
+        </details>
+      ))}
+    </div>
+  );
 }
 
 function Liste({ punkte, nummeriert, schluessel }: { punkte: Punkt[]; nummeriert: boolean; schluessel: string }) {

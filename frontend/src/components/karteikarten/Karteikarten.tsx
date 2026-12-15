@@ -44,12 +44,13 @@ export default function Karteikarten({ action }: { action?: ReactNode }) {
   const pruefung = useMemo(() => pruefeEditor(satz), [satz]);
   const offen = (pruefung.satz ? 1 : 0) + Object.keys(pruefung.karten).length;
 
-  async function ausgeben(art: "pdf" | "docx" | "html") {
+  async function ausgeben(art: "pdf" | "pdf2" | "docx" | "html") {
     const sauber = bereinigt(satz);
     if (!sauber) { setMeldung("Erst die markierten Angaben ergänzen (Titel, Thema, mindestens ein Fakt je Karte)."); setReiter("karten"); return; }
     setMeldung(null); setArbeitet(true);
     try {
       if (art === "html") herunterladen(new Blob([(await import("@/lib/karteikarten/html")).kartenHtml(sauber)], { type: "text/html" }), dateiname(sauber, "html"));
+      else if (art === "pdf2") await (await import("@/lib/karteikarten/pdf")).kartenPdfDoppelseitig(sauber);
       else if (art === "pdf") await (await import("@/lib/karteikarten/pdf")).kartenPdf(sauber);
       else herunterladen(await (await import("@/lib/karteikarten/docx")).kartenDocx(sauber), dateiname(sauber, "docx"));
     } catch (e) { setMeldung(`Export fehlgeschlagen: ${e instanceof Error ? e.message : String(e)}`); }
@@ -74,6 +75,7 @@ export default function Karteikarten({ action }: { action?: ReactNode }) {
         </label>
         <div className="flex gap-2 flex-wrap">
           <button className="btn-primary" disabled={arbeitet} onClick={() => ausgeben("pdf")}>⬇ PDF</button>
+          <button className="btn-secondary" disabled={arbeitet} title="Vorderseite (Thema, Überschrift) und Rückseite (Fakten) zum beidseitigen Drucken" onClick={() => ausgeben("pdf2")}>⬇ PDF Vor-/Rückseite</button>
           <button className="btn-secondary" disabled={arbeitet} onClick={() => ausgeben("docx")}>⬇ Word</button>
           <button className="btn-secondary" disabled={arbeitet} title="Eine HTML-Datei zum Lernen, läuft ohne Internet auf jedem Gerät" onClick={() => ausgeben("html")}>⬇ Lern-HTML</button>
         </div>

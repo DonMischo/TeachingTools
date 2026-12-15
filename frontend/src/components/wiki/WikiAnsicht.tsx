@@ -46,7 +46,7 @@ export function WikiAnsicht({ feature }: { feature: string }) {
       </div>
       <h2 className="text-2xl font-black">{s.titel}</h2>
       <div onClick={klick}>
-        <Markdown text={s.inhalt} gross className="gap-2 leading-relaxed" />
+        <Markdown text={s.inhalt} gross einklappbar className="gap-2 leading-relaxed" />
       </div>
     </div>
   );

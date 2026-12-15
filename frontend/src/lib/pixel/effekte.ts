@@ -928,11 +928,11 @@ export function zwischenbilder(p: Projekt, von: number, bis: number, m: number):
  * (oder auf `malEbene`, wenn keine mehr hineinpasst), die gemalte Figur bleibt darunter unberührt.
  * Gibt die Zahl der Bilder zurück, 0 wenn die Strecke für die Abschnitte zu kurz ist.
  */
-export function effektAufBereich(p: Projekt, von: number, bis: number, ebenen: string[], art: Effekt, o: EffektWahl, malEbene?: string): number {
+export function effektAufBereich(p: Projekt, von: number, bis: number, ebenen: string[], art: Effekt, o: EffektWahl, malEbene?: string, neueEbene = true): number {
   const def = effektDef(art), phasen = effektPhasen(art, o.phasen), N = bis - von + 1;
   if (N < 2 * phasen.length || von < 0 || bis >= p.bilder.length) return 0;
   const f = effektFarben(p.palette, art, o.farbe ?? def.farbe);
-  const eigene = p.ebenen.length < MAX_EBENEN;
+  const eigene = neueEbene && p.ebenen.length < MAX_EBENEN;
   let mal: string;
   if (eigene) {
     mal = neueId();

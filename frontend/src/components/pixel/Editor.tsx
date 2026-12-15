@@ -1253,7 +1253,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
               <button className="chip px-1 py-0" title="neue Ebene" disabled={p.ebenen.length >= MAX_EBENEN} onClick={() => {
                 const nid = neueId();
                 aendern(() => {
-                  p.ebenen.splice(ebIdx + 1, 0, { id: nid, name: `Ebene ${p.ebenen.length + 1}`, sichtbar: true, deckkraft: 1 });
+                  p.ebenen.splice(ebIdx, 0, { id: nid, name: `Ebene ${p.ebenen.length + 1}`, sichtbar: true, deckkraft: 1 });
                   p.zellen[nid] = p.bilder.map(() => leereZelle(p));
                 });
                 setEbene(nid);
@@ -1305,24 +1305,35 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
         <BewegungsFeld p={p} bild={bildOk} frei={MAX_BILDER - p.bilder.length + 1}
           bereich={[Math.min(...bereich, p.bilder.length - 1), Math.min(Math.max(...bereich), p.bilder.length - 1)]}
           waffeEbene={auswahl.current && p.ebenen.length < MAX_EBENEN ? () => auswahlAufEbene("Waffe") : undefined}
-          los={(o, alle, dauer, auf) => {
+          los={(o, alle, dauer, auf, neueEbene) => {
             const art = BEWEGUNGEN.find(b => b.id === o.art)!;
             let n = 0;
             const eart = o.art;
+            // Effekt auf eigene Ebene (einzelnes Bild): leere Ebene »Effekt« über der aktiven anlegen und dort malen
+            let mal = ebeneOk, ziel = alle ? p.ebenen.map(e => e.id) : [ebeneOk];
+            const neuAnlegen = !!neueEbene && istEffekt(eart) && !auf && p.ebenen.length < MAX_EBENEN;
             if (auf && istEffekt(eart)) {
               // Effekt über die gewählten Bilder: Zwischenbilder einfügen, dann den Effekt über die ganze Strecke legen
               const [a, b] = [Math.min(...bereich), Math.max(...bereich)];
               aendern(() => {
                 const bis = b + zwischenbilder(p, a, b, auf.zwischen);
-                n = effektAufBereich(p, a, bis, alle ? p.ebenen.map(e => e.id) : [ebeneOk], eart, o, ebeneOk);
+                n = effektAufBereich(p, a, bis, alle ? p.ebenen.map(e => e.id) : [ebeneOk], eart, o, ebeneOk, neueEbene !== false);
                 for (let k = a; k <= bis && n; k++) p.bilder[k].dauer = dauer;
               });
               if (!n) return setFehler("Der Effekt braucht mindestens zwei Bilder je Abschnitt. Wähle mehr Bilder oder füge Zwischenbilder ein.");
               setBild(a); setBereich([a, a + n - 1]); setAbspielen(true); setBewegungOffen(false);
               return;
             }
+            const neu: { id?: string } = {};
             aendern(() => {
-              n = bewegungEinfuegen(p, bildOk, alle ? p.ebenen.map(e => e.id) : [ebeneOk], o, dauer, art.label.toLowerCase(), ebeneOk);
+              if (neuAnlegen) {
+                const nid = neu.id = neueId();
+                p.ebenen.push({ id: nid, name: "Effekt", sichtbar: true, deckkraft: 1 });
+                p.zellen[nid] = p.bilder.map(() => leereZelle(p));
+                mal = nid;
+                ziel = alle ? p.ebenen.map(e => e.id) : [nid];
+              }
+              n = bewegungEinfuegen(p, bildOk, ziel, o, dauer, art.label.toLowerCase(), mal);
               // Waffe auf eigener Ebene: in jedem Bild des Schwungs eine Trefferbox um die Waffe
               if (WAFFEN.includes(o.art) && !alle && p.ebenen.length > 1) for (let k = bildOk; k < bildOk + n; k++) {
                 const b = boxUm(p.zellen[ebeneOk][k], p.breite, p.hoehe, "treffer"), bb = p.bilder[k];
@@ -1330,6 +1341,7 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
                 if (!bb.boxen.length) delete bb.boxen;
               }
             });
+            if (neu.id) setEbene(neu.id);
             setBereich([bildOk, bildOk + n - 1]); setAbspielen(true); setBewegungOffen(false);
           }} />
       </Fenster>}
@@ -1767,8 +1779,9 @@ function BewegungsFeld({ p, bild, bereich, waffeEbene, frei, los }: {
   /** gewählte Bilder der Zeitleiste (Shift+Klick), von…bis */
   bereich: [number, number];
   /** `auf`: Effekt über die gewählten Bilder legen, mit so vielen Zwischenbildern je Lücke */
-  los: (o: BewegungsOptionen, alleEbenen: boolean, dauer: number, auf?: { zwischen: number }) => void;
+  los: (o: BewegungsOptionen, alleEbenen: boolean, dauer: number, auf?: { zwischen: number }, neueEbene?: boolean) => void;
 }) {
+  const [neueEbene, setNeueEbene] = useState(true);
   const [o, setO] = useState<BewegungsOptionen>({ ...STANDARD_BEWEGUNG, farbBis: Math.min(4, p.palette.length) });
   const [alle, setAlle] = useState(false);
   const [dauer, setDauer] = useState(100);
@@ -1847,7 +1860,8 @@ function BewegungsFeld({ p, bild, bereich, waffeEbene, frei, los }: {
         {o.art === "heilzahl" && zahl("Zahl", o.zahl ?? 30, v => setO({ ...o, zahl: v }), 0, 9999)}
         {effekt?.richtung && <Haken an={!!o.links} setze={v => setO({ ...o, links: v })} titel="sonst nach rechts">nach links</Haken>}
         <Haken an={alle} setze={setAlle} titel="sonst bewegt sich nur die aktive Ebene, die anderen bleiben stehen">alle Ebenen</Haken>
-        <button className="btn-primary py-1" disabled={zuWenig} onClick={() => los(o, alle, dauer, auf ? { zwischen } : undefined)}>{auf ? `Auf Bilder ${von + 1}–${bis + 1} anwenden` : "Erzeugen"}</button>
+        {effekt && effekt.gruppe !== "teleport" && <Haken an={neueEbene} setze={setNeueEbene} titel="legt eine leere Ebene »Effekt« über der aktiven an und malt den Effekt dorthin; sonst wird auf die aktive Ebene gemalt">Effekt auf neue Ebene</Haken>}
+        <button className="btn-primary py-1" disabled={zuWenig} onClick={() => los(o, alle, dauer, auf ? { zwischen } : undefined, effekt && effekt.gruppe !== "teleport" ? neueEbene : undefined)}>{auf ? `Auf Bilder ${von + 1}–${bis + 1} anwenden` : "Erzeugen"}</button>
       </div>
       {effekt && mehrere && <div className="flex flex-wrap items-center gap-3 text-xs rounded border border-line px-2 py-1">
         <Haken an={aufBereich} setze={setAufBereich} titel="sonst entstehen neue Bilder hinter dem aktuellen Bild">Auf die gewählten Bilder {von + 1}–{bis + 1} anwenden</Haken>
