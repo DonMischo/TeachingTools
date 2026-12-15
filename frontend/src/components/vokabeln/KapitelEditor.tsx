@@ -10,8 +10,9 @@ import {
   ARTEN, LUECKEN_TYPEN, type Art, type Eintrag, type Kapitel, type Luecke, type Satzaufgabe, type Sprache,
 } from "@/lib/vokabeln/typen";
 import {
-  alsMarkierung, ausMarkierung, ausTabelle, ausText, ausZeilen, kapitelAlsText, neuerEintrag, pruefeKapitel,
+  alsMarkierung, ausMarkierung, dateiText, ausTabelle, ausText, ausZeilen, kapitelAlsText, neuerEintrag, pruefeKapitel,
 } from "@/lib/vokabeln/satz";
+import DateiWahl from "./DateiWahl";
 import { pruefeSatzWoerter, type Band } from "@/lib/vokabeln/woerterbuch";
 
 type Reiter = "woerter" | "saetze" | "grammatik" | "import" | "json";
@@ -248,6 +249,13 @@ function Import({ k, aendern, gehe }: { k: Kapitel; aendern: (f: (k: Kapitel) =>
         {art === "zeilen" && "Eine Zeile je Wort, getrennt mit =, – oder Doppelpunkt."}
         {art === "json" && "Ein Kapitel mit eintraege und saetze. Neue Einträge werden angehängt."}
       </p>
+      {art === "json" && <DateiWahl art="kapitel" geladen={t => setText(t)} fehler={m => setText(`// ${m}`)} />}
+      {art !== "json" && (
+        <label className="btn-secondary self-start cursor-pointer">⬆ Datei wählen (.csv, .tsv, .txt)
+          <input type="file" accept=".csv,.tsv,.txt,text/plain,text/csv" hidden aria-label="Textdatei"
+            onChange={async e => { const d = e.target.files?.[0]; e.target.value = ""; if (d) { try { setText(await dateiText(d)); } catch { setText(""); } } }} />
+        </label>
+      )}
       <textarea className="input min-h-40 font-mono text-sm" aria-label="Importtext" value={text} onChange={e => setText(e.target.value)} />
       {vorschau && (vorschau.fehler.length
         ? <ul className="text-sm text-bad list-disc pl-5">{vorschau.fehler.slice(0, 8).map((f, i) => <li key={i}>{f}</li>)}</ul>

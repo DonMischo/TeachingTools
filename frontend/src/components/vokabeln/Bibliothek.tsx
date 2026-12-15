@@ -9,6 +9,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, type VokabelLehrwerkKurz } from "@/lib/api";
 import { SPRACHEN, sprache as sprachInfo } from "@/lib/vokabeln/sprachen";
 import { ausText, lehrwerkAlsText } from "@/lib/vokabeln/satz";
+import DateiWahl from "./DateiWahl";
 import { herunterladen } from "@/lib/docx";
 
 export default function Bibliothek({ offen, oeffnen }: { offen: number | null; oeffnen: (id: number | null) => void }) {
@@ -81,9 +82,10 @@ export default function Bibliothek({ offen, oeffnen }: { offen: number | null; o
       {neu && <NeuesLehrwerk liste={liste} abbrechen={() => setNeu(false)} fertig={id => { setNeu(false); neuLaden(); oeffnen(id); }} />}
 
       <details className="card p-3 text-sm">
-        <summary className="cursor-pointer font-bold">📥 Importieren (JSON)</summary>
+        <summary className="cursor-pointer font-bold">📥 Importieren (JSON-Datei)</summary>
         <p className="text-xs text-muted my-2">Ein ganzes Lehrwerk oder ein einzelnes Kapitel (dann wird es an das geöffnete Lehrwerk angehängt).</p>
-        <textarea className="input w-full min-h-28 font-mono text-xs" aria-label="JSON importieren" value={importText} onChange={e => setImportText(e.target.value)} />
+        <DateiWahl art="lehrwerk" geladen={t => { setImportText(t); setMeldung([]); }} fehler={m => setMeldung([m])} />
+        <textarea className="input w-full min-h-28 font-mono text-xs mt-2" placeholder="… oder JSON hier einfügen" aria-label="JSON importieren" value={importText} onChange={e => setImportText(e.target.value)} />
         {meldung.length > 0 && <ul className="text-bad list-disc pl-5 my-1">{meldung.slice(0, 6).map((m, i) => <li key={i}>{m}</li>)}</ul>}
         <button className="btn-secondary mt-2" disabled={!importText.trim()} onClick={importieren}>Importieren</button>
       </details>

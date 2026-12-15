@@ -455,3 +455,15 @@ describe("Wiederholung in der Runde", () => {
     expect(nachAntwort([], q[0], false)).toHaveLength(0);
   });
 });
+
+describe("Vorlage", () => {
+  it("lässt sich als Kapitel und als Lehrwerk wieder einlesen", async () => {
+    const { vorlageAlsText, ausText } = await import("@/lib/vokabeln/satz");
+    const k = ausText(vorlageAlsText("kapitel"));
+    expect(k.fehler).toEqual([]);
+    expect(k.datei?.art).toBe("kapitel");
+    const l = ausText(vorlageAlsText("lehrwerk"));
+    expect(l.fehler).toEqual([]);
+    expect(l.datei?.art).toBe("lehrwerk");
+  });
+});

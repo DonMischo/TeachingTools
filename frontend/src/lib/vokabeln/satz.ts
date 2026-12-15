@@ -294,3 +294,23 @@ export const BEISPIEL: Kapitel = {
     luecken: [{ nr: 1, antwort: "went", alternativen: [], lemma: "go", typ: "form", kategorie: "simple-past-unregelmaessig", ablenker: ["goed", "gone", "go"] }] }],
   bekannt: [],
 };
+
+/** Beispieldatei mit Anleitung (Schlüssel »_anleitung« wird beim Import ignoriert), für Menschen und KI. */
+export function vorlageAlsText(art: "kapitel" | "lehrwerk"): string {
+  const anleitung = [
+    "Felder: fremd (Wort in der Fremdsprache), deutsch (Liste der Übersetzungen), art (nomen|verb|adjektiv|adverb|phrase|sonstiges), artikel (nur bei Nomen, sonst weglassen), formen (z. B. Mehrzahl oder Verbformen), bsp/bspDeutsch (Beispielsatz), hilfe (Eselsbrücke).",
+    "Sätze mit Lücken: In satz steht {{1}}, {{2}} … für jede Lücke. Je Lücke: nr, antwort, lemma (Grundform, bei Formen), typ (form = eintippen, wahl = Auswahl, wort = Funktionswort), kategorie (Grammatikthema), ablenker (typische falsche Formen), alternativen (weitere richtige Antworten).",
+    "Verwende nur Wörter und Grammatik, die bis zu diesem Kapitel bekannt sind. Wörter aus früheren Kapiteln stehen nicht noch einmal in eintraege.",
+    "ids (w1, w2 …, s1 …) sind nur innerhalb eines Kapitels eindeutig und dürfen nach dem Üben nicht geändert werden.",
+  ];
+  const k = zumExport(BEISPIEL);
+  return JSON.stringify(art === "kapitel"
+    ? { _anleitung: anleitung, version: VERSION, ...k }
+    : { _anleitung: anleitung, version: VERSION, lehrwerk: { titel: "Beispiel-Lehrwerk", sprache: "en", jahrgang: 5 }, kapitel: [k] }, null, 2);
+}
+
+/** Datei einlesen (nur Text, begrenzt), damit nichts Riesiges im Browser landet. */
+export async function dateiText(f: File, maxBytes = 2_000_000): Promise<string> {
+  if (f.size > maxBytes) throw new Error("Die Datei ist zu groß.");
+  return f.text();
+}

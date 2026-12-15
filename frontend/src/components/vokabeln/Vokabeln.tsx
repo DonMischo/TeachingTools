@@ -13,9 +13,10 @@ import { useSimZugang } from "@/contexts/SimSitzungContext";
 import { api, type VokabelKapitelVoll, type VokabelLehrwerkVoll } from "@/lib/api";
 import { sprache as sprachInfo } from "@/lib/vokabeln/sprachen";
 import { vokabelnAnsicht } from "@/lib/vokabeln/sitzung";
-import { neuesKapitel } from "@/lib/vokabeln/satz";
+import { lehrwerkAlsText, neuesKapitel } from "@/lib/vokabeln/satz";
 import type { Kapitel } from "@/lib/vokabeln/typen";
 import type { Band } from "@/lib/vokabeln/woerterbuch";
+import { herunterladen } from "@/lib/docx";
 import Bibliothek, { inhaltVon } from "./Bibliothek";
 import ExportDialog from "./ExportDialog";
 import KapitelEditor from "./KapitelEditor";
@@ -92,6 +93,8 @@ function LehrwerkAnsicht({ id, code }: { id: number; code?: string }) {
   const [reiter, setReiter] = useState<Reiter>("kapitel");
   const [bearbeite, setBearbeite] = useState<number | null>(null);
   const [export_, setExport] = useState(false);
+  const [meta, setMeta] = useState(false);
+  const alle = useQuery({ queryKey: ["vokabeln", "lehrwerke"], queryFn: api.vokabeln.lehrwerke });
   const [fehler, setFehler] = useState("");
   const neuLaden = () => { qc.invalidateQueries({ queryKey: ["vokabeln", "lehrwerk", id] }); qc.invalidateQueries({ queryKey: ["vokabeln", "lehrwerke"] }); };
 
@@ -137,8 +140,12 @@ function LehrwerkAnsicht({ id, code }: { id: number; code?: string }) {
       <div className="flex flex-wrap items-center gap-3">
         <h2 className="text-xl font-black">{sp.icon} {lw.titel}{lw.jahrgang ? <span className="text-muted font-normal text-sm"> · Klasse {lw.jahrgang}</span> : null}</h2>
         {baende && baende.length > 1 && <span className="chip">baut auf „{baende[baende.length - 2].titel}“ auf</span>}
-        <button className="btn-secondary ml-auto" onClick={() => setExport(true)} disabled={kapitel.length === 0}>⬇ Exportieren</button>
+        {lw.eigen && <button className="btn-secondary ml-auto" onClick={() => setMeta(m => !m)} aria-pressed={meta}>✏️ Lehrwerk bearbeiten</button>}
+        <button className="btn-secondary" title="Ganzes Lehrwerk als JSON sichern" disabled={kapitel.length === 0}
+          onClick={() => herunterladen(new Blob([lehrwerkAlsText({ titel: lw.titel, sprache: lw.sprache, jahrgang: lw.jahrgang, kapitel: alsBaende[alsBaende.length - 1].kapitel })], { type: "application/json" }), `vokabeln_${lw.titel.replace(/[^\wäöüÄÖÜß-]+/g, "_")}.json`)}>⬇ JSON</button>
+        <button className="btn-secondary" onClick={() => setExport(true)} disabled={kapitel.length === 0}>⬇ Exportieren</button>
       </div>
+      {meta && <LehrwerkMeta lw={lw} andere={(alle.data ?? []).filter(x => x.eigen && x.id !== lw.id && x.sprache === lw.sprache)} fertig={() => { setMeta(false); neuLaden(); }} />}
       <nav className="inline-flex rounded-xl border border-line p-1 bg-surface self-start" aria-label="Bereich">
         {([["kapitel", "📖 Kapitel"], ["ueben", "🎯 Üben"], ["klasse", "🧑‍🏫 Klasse"]] as const).map(([r, t]) => (
           <button key={r} className={`px-3 py-1.5 rounded-lg text-sm font-bold ${reiter === r ? "bg-accent text-accent-fg" : ""}`} aria-pressed={reiter === r} onClick={() => setReiter(r)}>{t}</button>
@@ -181,5 +188,34 @@ function LehrwerkAnsicht({ id, code }: { id: number; code?: string }) {
         <ExportDialog titel={lw.titel} jahrgang={lw.jahrgang} sprache={sp} baende={alsBaende} kapitelNummern={kapitel.map(k => k.nr)} schliessen={() => setExport(false)} />
       )}
     </section>
+  );
+}
+
+function LehrwerkMeta({ lw, andere, fertig }: { lw: VokabelLehrwerkVoll; andere: { id: number; titel: string }[]; fertig: () => void }) {
+  const [titel, setTitel] = useState(lw.titel);
+  const [jg, setJg] = useState<number | "">(lw.jahrgang ?? "");
+  const [vor, setVor] = useState<number | "">(lw.vorgaenger_id ?? "");
+  const [geteilt, setGeteilt] = useState(lw.geteilt);
+  const [fehler, setFehler] = useState("");
+  async function sichern() {
+    setFehler("");
+    try {
+      await api.vokabeln.lehrwerkAendern(lw.id, { titel: titel.trim(), sprache: lw.sprache, jahrgang: jg === "" ? null : jg, vorgaenger_id: vor === "" ? null : vor, geteilt });
+      fertig();
+    } catch (e) { setFehler(e instanceof Error ? e.message : "Nicht gespeichert."); }
+  }
+  return (
+    <div className="card p-3 flex flex-col gap-2" aria-label="Lehrwerk bearbeiten">
+      <div className="flex flex-wrap gap-2">
+        <input className="input flex-1 min-w-56" aria-label="Titel" value={titel} maxLength={120} onChange={e => setTitel(e.target.value)} />
+        <input className="input w-24" type="number" min={1} max={13} aria-label="Klassenstufe" placeholder="Klasse" value={jg} onChange={e => setJg(e.target.value === "" ? "" : Number(e.target.value))} />
+        <select className="input" aria-label="Vorgänger-Band" value={vor} onChange={e => setVor(e.target.value === "" ? "" : Number(e.target.value))}>
+          <option value="">Kein Vorgänger</option>{andere.map(a => <option key={a.id} value={a.id}>baut auf „{a.titel}“ auf</option>)}
+        </select>
+      </div>
+      <label className="text-sm flex items-center gap-2"><input type="checkbox" checked={geteilt} onChange={e => setGeteilt(e.target.checked)} /> Mit Kolleginnen und Kollegen teilen (nur lesen). Bitte nur eigene Inhalte, keine Verlags-Wortlisten.</label>
+      {fehler && <p className="text-sm text-bad" role="alert">{fehler}</p>}
+      <div className="flex gap-2"><button className="btn-primary" disabled={!titel.trim()} onClick={sichern}>💾 Speichern</button><button className="btn-secondary" onClick={fertig}>Schließen</button></div>
+    </div>
   );
 }
