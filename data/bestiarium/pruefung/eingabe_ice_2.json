@@ -1,0 +1,465 @@
+[
+ {
+  "id": "adlet",
+  "eintrag": {
+   "name": "Adlet",
+   "native": null,
+   "culture": "Inuit",
+   "category": "dog-people",
+   "region_group": "Arctic",
+   "region": "arctic_inuit_sami_siberia",
+   "description": "Half-dog, half-human beings said to be hostile to people.",
+   "stands_for": "Dangerous neighbors.",
+   "interpretations": [
+    "Origin tales explain enmity between groups."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community. Prefer Inuit-, Sámi- and Indigenous-authored sources over outside collectors."
+  },
+  "spiel": {
+   "creature_sim_id": "adlet",
+   "class": "folk",
+   "cat": "humanoid",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 7,
+    "elu": 5,
+    "ali": -3,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "ice",
+    "area": "tundra"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Half-dog, half-human beings said to be hostile to people.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "amarok",
+  "eintrag": {
+   "name": "Amarok",
+   "native": null,
+   "culture": "Inuit",
+   "category": "giant wolf",
+   "region_group": "Arctic",
+   "region": "arctic_inuit_sami_siberia",
+   "description": "Giant wolf that hunts lone hunters.",
+   "stands_for": "The danger of hunting alone.",
+   "interpretations": [
+    "Reinforces community cooperation."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community. Prefer Inuit-, Sámi- and Indigenous-authored sources over outside collectors."
+  },
+  "spiel": {
+   "creature_sim_id": "amarok",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 9,
+    "elu": 6,
+    "ali": -3,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "ice",
+    "area": "tundra"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Giant wolf that hunts lone hunters.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "qivittoq",
+  "eintrag": {
+   "name": "Qivittoq",
+   "native": null,
+   "culture": "Greenlandic Inuit",
+   "category": "wilderness spirit",
+   "region_group": "Arctic",
+   "region": "arctic_inuit_sami_siberia",
+   "description": "Person who flees society into the wilderness and becomes a spirit.",
+   "stands_for": "Isolation and exile.",
+   "interpretations": [
+    "Speaks to grief and social pressure."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community. Prefer Inuit-, Sámi- and Indigenous-authored sources over outside collectors."
+  },
+  "spiel": {
+   "creature_sim_id": "qivittoq",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 7,
+    "ali": -2,
+    "int": 5,
+    "soc": 0
+   },
+   "map": {
+    "region": "ice",
+    "area": "tundra"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Person who flees society into the wilderness and becomes a spirit.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "st-llo",
+  "eintrag": {
+   "name": "Stállo",
+   "native": null,
+   "culture": "Sámi",
+   "category": "giant",
+   "region_group": "Arctic",
+   "region": "arctic_inuit_sami_siberia",
+   "description": "Cannibal giant or troll who is often outwitted by clever people.",
+   "stands_for": "Threat of outsiders.",
+   "interpretations": [
+    "The tricks show the Sámi's tactics for dealing with stronger neighbors."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community. Prefer Inuit-, Sámi- and Indigenous-authored sources over outside collectors."
+  },
+  "spiel": {
+   "creature_sim_id": "st-llo",
+   "class": "folk",
+   "cat": "giant",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 8,
+    "elu": 3,
+    "ali": -4,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "ice",
+    "area": "tundra"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Cannibal giant or troll who is often outwitted by clever people.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "ulddat",
+  "eintrag": {
+   "name": "Ulddat",
+   "native": null,
+   "culture": "Sámi",
+   "category": "hidden people",
+   "region_group": "Arctic",
+   "region": "arctic_inuit_sami_siberia",
+   "description": "Underground people who live beneath the land and keep reindeer.",
+   "stands_for": "A world next to ours.",
+   "interpretations": [
+    "Parallels the Icelandic huldufólk."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community. Prefer Inuit-, Sámi- and Indigenous-authored sources over outside collectors."
+  },
+  "spiel": {
+   "creature_sim_id": "ulddat",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 8,
+    "ali": 1,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "ice",
+    "area": "tundra"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Underground people who live beneath the land and keep reindeer.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "bieggolmm-i",
+  "eintrag": {
+   "name": "Bieggolmmái",
+   "native": null,
+   "culture": "Sámi",
+   "category": "wind spirit",
+   "region_group": "Arctic",
+   "region": "arctic_inuit_sami_siberia",
+   "description": "Wind-man who controls the weather.",
+   "stands_for": "Weather control.",
+   "interpretations": [
+    "Shamans sought his favor for safe travel and hunting."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community. Prefer Inuit-, Sámi- and Indigenous-authored sources over outside collectors."
+  },
+  "spiel": {
+   "creature_sim_id": "bieggolmm-i",
+   "class": "wild",
+   "cat": "elemental",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 7,
+    "ali": 0,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "ice",
+    "area": "tundra"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Wind-man who controls the weather.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kele",
+  "eintrag": {
+   "name": "Kele",
+   "native": null,
+   "culture": "Chukchi and Koryak",
+   "category": "evil spirits",
+   "region_group": "Arctic",
+   "region": "arctic_inuit_sami_siberia",
+   "description": "Evil spirits that cause illness and are fought by shamans.",
+   "stands_for": "Disease and misfortune.",
+   "interpretations": [
+    "The shaman's role is to confront them."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community. Prefer Inuit-, Sámi- and Indigenous-authored sources over outside collectors."
+  },
+  "spiel": {
+   "creature_sim_id": "kele",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 6,
+    "ali": -4,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "ice",
+    "area": "tundra"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Evil spirits that cause illness and are fought by shamans.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "wechuge",
+  "eintrag": {
+   "name": "Wechuge",
+   "native": null,
+   "culture": "Dene",
+   "category": "cannibal spirit",
+   "region_group": "Arctic",
+   "region": "arctic_inuit_sami_siberia",
+   "description": "Cannibal spirit like the Wendigo, tied to starvation and winter.",
+   "stands_for": "Starvation and greed.",
+   "interpretations": [
+    "A moral warning about survival and community."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community. Prefer Inuit-, Sámi- and Indigenous-authored sources over outside collectors."
+  },
+  "spiel": {
+   "creature_sim_id": "wechuge",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 8,
+    "elu": 5,
+    "ali": -5,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "ice",
+    "area": "snow"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Cannibal spirit like the Wendigo, tied to starvation and winter.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "ukuku",
+  "eintrag": {
+   "name": "Ukuku",
+   "native": null,
+   "culture": "Quechua (Peru)",
+   "category": "bear spirit",
+   "region_group": "Americas",
+   "region": "andes",
+   "description": "Bear-like figures who act as go-betweens with mountain spirits at the Qoyllur Rit'i pilgrimage.",
+   "stands_for": "Mediation between people and the sacred mountain.",
+   "interpretations": [
+    "The festival is recognized as intangible heritage."
+   ],
+   "sources": [],
+   "research_note": "Verify festival details."
+  },
+  "spiel": {
+   "creature_sim_id": "ukuku",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 7,
+    "elu": 5,
+    "ali": 3,
+    "int": 5,
+    "soc": 5
+   },
+   "map": {
+    "region": "ice",
+    "area": "snow"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Bear-like figures who act as go-betweens with mountain spirits at the Qoyllur Rit'i pilgrimage.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "ammil",
+  "eintrag": {
+   "name": "Ammil",
+   "native": null,
+   "culture": "Dartmoor, England",
+   "category": "frost spirit",
+   "region_group": "Europe",
+   "region": "british_isles",
+   "description": "In Dartmoor usage an ammil is a glittering ice glaze, not a being. Treat the spirit version as homebrew.",
+   "stands_for": "The rare beauty of a world frozen over.",
+   "interpretations": [
+    "The word ammil is a Dartmoor term for a glittering coat of ice; the creature is a later idea."
+   ],
+   "sources": [
+    "https://www.legendarydartmoor.co.uk/?p=1545"
+   ],
+   "research_note": "Author says real sources exist; to be added."
+  },
+  "spiel": {
+   "creature_sim_id": "ammil",
+   "class": "wild",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 1,
+    "elu": 8,
+    "ali": 0,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "ice",
+    "area": "snow"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "In Dartmoor usage an ammil is a glittering ice glaze, not a being. Treat the spirit version as homebrew.",
+   "wiki": {
+    "summary": "An ammil is not originally a creature. It is the Dartmoor word for a rare glittering coat of ice over the whole landscape.",
+    "origin_and_history": "The word is thought to come from an old English word for enamel, because the ice covers everything like a glaze.",
+    "stories_and_traits": "It forms when a thaw is suddenly stopped by a sharp frost, so that grass, twigs and rocks are wrapped in clear ice. The idea of an ammil as a frost spirit is an invention for this sim, not recorded folklore.",
+    "today": "Walkers and photographers treasure a day with an ammil on Dartmoor.",
+    "think_about_it": "If you invented a spirit for a kind of weather, which would you choose and how would it behave?",
+    "sources": [
+     "https://www.legendarydartmoor.co.uk/?p=1545"
+    ]
+   },
+   "cat": "nature_spirit"
+  }
+ },
+ {
+  "id": "space-wolf",
+  "eintrag": {
+   "name": "Space Wolf",
+   "native": null,
+   "culture": "Science fiction",
+   "category": "warrior",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Wolfish tech warrior.",
+   "stands_for": "The wild in a technological age.",
+   "interpretations": [
+    "A modern figure; the name is also a faction in Warhammer 40,000."
+   ],
+   "sources": [
+    "https://www.wargamer.com/warhammer-40k/space-wolves"
+   ],
+   "research_note": "Literary or modern figure, not traditional folklore."
+  },
+  "spiel": {
+   "creature_sim_id": "space-wolf",
+   "class": "folk",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 8,
+    "elu": 3,
+    "ali": 1,
+    "int": 6,
+    "soc": 4
+   },
+   "map": {
+    "region": "ice",
+    "area": "glacier"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Wolfish tech warrior.",
+   "wiki": {
+    "summary": "A space wolf is a wolf-like warrior of science fiction.",
+    "origin_and_history": "The name Space Wolves belongs to an army in the tabletop game Warhammer 40,000 by Games Workshop.",
+    "stories_and_traits": "The game's Space Wolves are fierce warriors with a Viking flavour who fight in packs. In this sim the figure combines wolf traits and technology.",
+    "today": "The game has miniatures, novels and video games.",
+    "think_about_it": "What is the difference between being inspired by a story and copying it?",
+    "sources": [
+     "https://www.wargamer.com/warhammer-40k/space-wolves"
+    ]
+   },
+   "cat": "humanoid"
+  }
+ }
+]

@@ -1,0 +1,514 @@
+[
+ {
+  "id": "dhegdheer",
+  "eintrag": {
+   "name": "Dhegdheer",
+   "native": null,
+   "culture": "Somali",
+   "category": "ogress",
+   "region_group": "Africa",
+   "region": "africa_additional",
+   "description": "Long-eared hag in Somali tales who eats children and can be outwitted.",
+   "stands_for": "Danger of strangers and the cleverness of the weak.",
+   "interpretations": [
+    "A cautionary figure that teaches children to be wary and resourceful."
+   ],
+   "sources": [],
+   "research_note": "Check Somali sources."
+  },
+  "spiel": {
+   "creature_sim_id": "dhegdheer",
+   "class": "folk",
+   "cat": "humanoid",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 6,
+    "elu": 3,
+    "ali": -4,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "desert",
+    "area": "desert"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Long-eared hag in Somali tales who eats children and can be outwitted.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "bori-spirits",
+  "eintrag": {
+   "name": "Bori spirits",
+   "native": null,
+   "culture": "Hausa",
+   "category": "possession spirits",
+   "region_group": "Africa",
+   "region": "africa_additional",
+   "description": "Pantheon of spirits (iskoki) that possess adepts in a healing and divination cult that predates Islam in the region.",
+   "stands_for": "Illness, status and negotiation with the unseen.",
+   "interpretations": [
+    "Spirit types often map onto social roles, so possession can express tensions in society.",
+    "Practice has shrunk under religious pressure but persists."
+   ],
+   "sources": [],
+   "research_note": "Check Hausa ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "bori-spirits",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 6,
+    "ali": 0,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "desert",
+    "area": "savanna"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Pantheon of spirits (iskoki) that possess adepts in a healing and divination cult that predates Islam in the region.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mhondoro",
+  "eintrag": {
+   "name": "Mhondoro",
+   "native": null,
+   "culture": "Shona",
+   "category": "lion spirit",
+   "region_group": "Africa",
+   "region": "africa_additional",
+   "description": "Royal ancestral spirits that take the form of lions and speak through mediums.",
+   "stands_for": "Land, ancestry and legitimate rule.",
+   "interpretations": [
+    "Spirit mediums such as Nehanda played a role in the anti-colonial uprisings of the 1890s."
+   ],
+   "sources": [],
+   "research_note": "Check Shona sources."
+  },
+  "spiel": {
+   "creature_sim_id": "mhondoro",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 7,
+    "elu": 5,
+    "ali": 3,
+    "int": 7,
+    "soc": 3
+   },
+   "map": {
+    "region": "desert",
+    "area": "savanna"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Royal ancestral spirits that take the form of lions and speak through mediums.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "coyote",
+  "eintrag": {
+   "name": "Coyote",
+   "native": null,
+   "culture": "Many nations in western North America",
+   "category": "trickster",
+   "region_group": "Americas",
+   "region": "americas",
+   "description": "Trickster who shapes the world through cleverness, appetite and error.",
+   "stands_for": "Creation through mischief and the cost of folly.",
+   "interpretations": [
+    "Stories teach social rules and humility; roles differ by nation, from creator to fool."
+   ],
+   "sources": [],
+   "research_note": "Roles differ by nation; check nation-specific sources."
+  },
+  "spiel": {
+   "creature_sim_id": "coyote",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 8,
+    "ali": 0,
+    "int": 8,
+    "soc": 6,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "desert",
+    "area": "desert"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Trickster who shapes the world through cleverness, appetite and error.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "cactus-cat",
+  "eintrag": {
+   "name": "Cactus Cat",
+   "native": null,
+   "culture": "American Southwest (fearsome critter lore)",
+   "category": "tall tale",
+   "region_group": "Americas",
+   "region": "north_america_additional",
+   "description": "Thorny bobcat with spiked ears and branching tail said to slash cacti and drink the fermented sap.",
+   "stands_for": "Frontier humor.",
+   "interpretations": [
+    "A storytelling joke from the era of 'fearsome critters', comparable to the Jackalope and Hodag.",
+    "The tipsy-cat image plays on drinking culture in the Old West."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "cactus-cat",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 0,
+    "phy": 4,
+    "elu": 7,
+    "ali": 0,
+    "int": 2,
+    "soc": 3
+   },
+   "map": {
+    "region": "desert",
+    "area": "desert"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Thorny bobcat with spiked ears and branching tail said to slash cacti and drink the fermented sap.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "jackalope",
+  "eintrag": {
+   "name": "Jackalope",
+   "native": null,
+   "culture": "Wyoming, USA",
+   "category": "hoax",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Jackrabbit with antlers, popularized by taxidermy in the 1930s.",
+   "stands_for": "Frontier humor.",
+   "interpretations": [
+    "Real rabbits with Shope papilloma virus can grow horn-like tumors."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "jackalope",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 3,
+    "elu": 8,
+    "ali": 0,
+    "int": 2,
+    "soc": 4
+   },
+   "map": {
+    "region": "desert",
+    "area": "desert"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Jackrabbit with antlers, popularized by taxidermy in the 1930s.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "amazon",
+  "eintrag": {
+   "name": "Amazons",
+   "native": "Ἀμαζόνες",
+   "culture": "Greek",
+   "category": "warrior women",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Nation of warrior women; possibly inspired by armed women of the steppe nomads.",
+   "stands_for": "A world turned upside down, as Greek writers imagined their enemies.",
+   "interpretations": [
+    "Greek writers used them to show a society opposite to their own.",
+    "Some scholars link them to real women buried with weapons on the Eurasian steppe."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Amazons"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "amazon",
+   "class": "folk",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 7,
+    "elu": 3,
+    "ali": 1,
+    "int": 6,
+    "soc": 4
+   },
+   "map": {
+    "region": "desert",
+    "area": "temples"
+   },
+   "encounter": "riddle",
+   "fsk": 12,
+   "fsk_reason": "story of breast removal",
+   "background": "Nation of warrior women; possibly inspired by armed women of the steppe nomads.",
+   "wiki": {
+    "summary": "The Amazons were a people of warrior women in Greek mythology.",
+    "origin_and_history": "Greek writers usually placed their home on the southern coast of the Black Sea. Archaeologists have found graves of armed women among the horse-riding peoples of the steppes, the Scythians and Sarmatians. Whether these inspired the myth is still debated.",
+    "stories_and_traits": "Famous queens include Hippolyta, whose belt Heracles was sent to fetch, and Penthesilea, who fought at Troy. A popular story that they removed a breast to shoot better comes from a doubtful explanation of their name; Greek art does not show it.",
+    "today": "The name lives on in the Amazon River and in heroines such as warrior women in comics and films.",
+    "think_about_it": "How can archaeology change the way we read a myth?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Amazons"
+    ]
+   },
+   "cat": "humanoid"
+  }
+ },
+ {
+  "id": "hinn",
+  "eintrag": {
+   "name": "Hinn",
+   "native": "هن",
+   "culture": "Arabic and Islamic",
+   "category": "jinn",
+   "region_group": "Middle East",
+   "region": "persia_and_arab_world",
+   "description": "A pre-human race or lower kind of jinn, sometimes linked to dogs.",
+   "stands_for": "The unseen parts of the world.",
+   "interpretations": [
+    "Medieval writers rank the hinn among the weaker kinds of jinn; little else is recorded."
+   ],
+   "sources": [
+    "https://www.wikiwand.com/en/Hinn_(mythology)"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "hinn",
+   "class": "shadow",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 7,
+    "ali": -1,
+    "ali_range": [
+     -3,
+     2
+    ],
+    "int": 3,
+    "soc": 2
+   },
+   "map": {
+    "region": "desert",
+    "area": "desert"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "A pre-human race or lower kind of jinn, sometimes linked to dogs.",
+   "wiki": {
+    "summary": "The hinn are little-known supernatural beings of Arabian tradition, related to the jinn.",
+    "origin_and_history": "They are mentioned in pre-Islamic poetry. Some Islamic writers count them among beings who lived before humans.",
+    "stories_and_traits": "Folklore links them with wild dogs. Authors disagree about their power: some describe mighty primordial beings, one calls them a weak kind of spirit.",
+    "today": "They are rarely seen in popular culture.",
+    "think_about_it": "What does it tell us when old writers disagree about a being?",
+    "sources": [
+     "https://www.wikiwand.com/en/Hinn_(mythology)"
+    ]
+   },
+   "cat": "jinn"
+  }
+ },
+ {
+  "id": "mummy",
+  "eintrag": {
+   "name": "Mummy",
+   "native": null,
+   "culture": "Egyptian burial practice; 19th-century fiction and film",
+   "category": "undead",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "The cursed walking mummy is a modern Western invention.",
+   "stands_for": "Disturbing the dead and the fear of old tombs.",
+   "interpretations": [
+    "The curse story grew in the 1800s and after the 1922 discovery of Tutankhamun's tomb."
+   ],
+   "sources": [
+    "https://www.worldhistory.org/article/1063/the-mummys-curse-tutankhamuns-tomb--the-modern-day/"
+   ],
+   "research_note": "Literary or modern figure, not traditional folklore."
+  },
+  "spiel": {
+   "creature_sim_id": "mummy",
+   "class": "spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 7,
+    "elu": 2,
+    "ali": -2,
+    "int": 4,
+    "soc": 2
+   },
+   "map": {
+    "region": "desert",
+    "area": "temples"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "The cursed walking mummy is a modern Western invention.",
+   "wiki": {
+    "summary": "The walking mummy of horror stories is a wrapped body that comes back to life.",
+    "origin_and_history": "Real mummies are the preserved bodies of people. Ancient Egyptians prepared them for a good life after death.",
+    "stories_and_traits": "The famous 'curse' grew in newspapers after Tutankhamun's tomb was opened in 1922. Most people who worked there lived long lives. The film The Mummy followed in 1932.",
+    "today": "Mummies are popular monsters, while museums increasingly ask how to treat human remains with respect.",
+    "think_about_it": "How would you want your remains and belongings treated in 3,000 years?",
+    "sources": [
+     "https://www.worldhistory.org/article/1063/the-mummys-curse-tutankhamuns-tomb--the-modern-day/"
+    ]
+   },
+   "cat": "undead"
+  }
+ },
+ {
+  "id": "orc",
+  "eintrag": {
+   "name": "Orc",
+   "native": null,
+   "culture": "Tolkien; the word from Old English",
+   "category": "monster",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Warlike humanoid; later games give them richer cultures.",
+   "stands_for": "The enemy as a faceless horde.",
+   "interpretations": [
+    "The word is old but the warrior people is Tolkien's and later games'."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Orc"
+   ],
+   "research_note": "Literary or modern figure, not traditional folklore."
+  },
+  "spiel": {
+   "creature_sim_id": "orc",
+   "class": "folk",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 7,
+    "elu": 2,
+    "ali": -2,
+    "ali_range": [
+     -4,
+     2
+    ],
+    "int": 4,
+    "soc": 4
+   },
+   "map": {
+    "region": "desert",
+    "area": "desert"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Warlike humanoid; later games give them richer cultures.",
+   "wiki": {
+    "summary": "Orcs are warlike humanoids of modern fantasy.",
+    "origin_and_history": "An Old English word related to orc meant a kind of demon or goblin. J. R. R. Tolkien made orcs famous in The Lord of the Rings.",
+    "stories_and_traits": "Tolkien's orcs are cruel foot soldiers, and he was never fully settled on where they came from.",
+    "today": "Games such as Warcraft give orcs their own cultures and make them playable heroes.",
+    "think_about_it": "Is it fair for a story to make a whole people evil? Why or why not?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Orc"
+    ]
+   },
+   "cat": "humanoid"
+  }
+ },
+ {
+  "id": "thoth",
+  "eintrag": {
+   "name": "Thoth",
+   "native": "ḏḥwty",
+   "culture": "Ancient Egyptian",
+   "category": "god of writing",
+   "region_group": "Middle East",
+   "region": "north_africa_and_egypt",
+   "description": "Ibis or baboon god of writing, wisdom and reckoning of time.",
+   "stands_for": "Knowledge, writing and the measure of time.",
+   "interpretations": [
+    "Often shown as an ibis or a baboon; he keeps the record at the weighing of the heart."
+   ],
+   "sources": [
+    "https://www.worldhistory.org/thoth"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "thoth",
+   "class": "divine",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 4,
+    "elu": 4,
+    "ali": 4,
+    "int": 9,
+    "soc": 6
+   },
+   "map": {
+    "region": "desert",
+    "area": "temples"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Ibis or baboon god of writing, wisdom and reckoning of time.",
+   "wiki": {
+    "summary": "Thoth was the ancient Egyptian god of writing, wisdom, magic and the moon, and the patron of scribes.",
+    "origin_and_history": "His Egyptian name was Djehuty. His main centre of worship was Khemenu, which the Greeks called Hermopolis because they identified him with their god Hermes.",
+    "stories_and_traits": "He is usually shown as a man with the head of an ibis, or as a baboon, often crowned with the moon's disc. He kept track of time and records. When the heart of a dead person was weighed against the feather of truth, Thoth wrote down the result, so he stood for fairness.",
+    "today": "The Greek blend Hermes Trismegistus, 'thrice-great Hermes', was later credited with the Hermetic writings on philosophy and magic.",
+    "think_about_it": "Why would a culture give writing its own god?",
+    "sources": [
+     "https://www.worldhistory.org/thoth"
+    ]
+   },
+   "cat": "deity"
+  }
+ }
+]

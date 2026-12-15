@@ -1,0 +1,1265 @@
+{
+  "tiyanak": {
+    "name": {
+      "de": "Tiyanak",
+      "en": "Tiyanak"
+    },
+    "hintergrund": {
+      "de": "Philippinisches Wesen, das wie ein weinendes Baby im Wald klingt. Wer es aufhebt, erlebt eine böse Überraschung.",
+      "en": "Philippine creature that sounds like a crying baby in the forest. Whoever picks it up gets a nasty surprise."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Tiyanak ist ein Wesen der philippinischen Überlieferung. Der Name ist Tagalog. Er weint im Dschungel wie ein Säugling, um verirrte Reisende anzulocken; hebt man ihn auf, zeigt er seine wahre, unheimliche Gestalt.",
+        "origin_and_history": "Schon 1589 erwähnte der Priester Juan de Plasencia ein ähnliches Wesen. Die Mandaya auf Mindanao erzählen, der Tiyanak sei der Geist eines Kindes, dessen Mutter vor der Geburt starb. Nach der spanischen Kolonisierung im 16. Jahrhundert wurde er mit dem katholischen Glauben verbunden und galt als Seele eines ungetauften Kindes.",
+        "stories_and_traits": "Je nach Region sieht er anders aus: In Pampanga ist er ein kleines, nussbraunes Wesen, das über dem Boden schwebt, auf Mindoro verwandelt er sich in einen schwarzen Vogel. Er führt Reisende gern in die Irre. Wer verzaubert ist, soll seine Kleidung verkehrt herum anziehen; auch Lärm, eine weiße Kerze oder das Klimpern von Münzen sollen helfen.",
+        "today": "Der Tiyanak ist eine beliebte Figur in philippinischen Gruselfilmen, etwa in »Shake, Rattle and Roll II« (1990).",
+        "think_about_it": "Der Tiyanak benutzt das Weinen eines Babys als Falle. Warum wirkt eine Gefahr, die harmlos aussieht, in Geschichten besonders unheimlich?"
+      },
+      "en": {
+        "summary": "The tiyanak is a creature of Philippine tradition. The name is Tagalog. It cries in the jungle like an infant to lure lost travellers; if you pick it up, it shows its true, eerie form.",
+        "origin_and_history": "As early as 1589 the priest Juan de Plasencia mentioned a similar being. The Mandaya of Mindanao say the tiyanak is the spirit of a child whose mother died before giving birth. After Spanish colonisation in the 16th century it became linked with Catholic belief and was seen as the soul of an unbaptised child.",
+        "stories_and_traits": "Its look varies by region: in Pampanga it is a small, nut-brown being that floats above the ground, on Mindoro it turns into a black bird. It likes to lead travellers astray. Anyone under its spell should turn their clothes inside out; noise, a white candle or the jingling of coins are also said to help.",
+        "today": "The tiyanak is a popular figure in Filipino horror films, such as 'Shake, Rattle and Roll II' (1990).",
+        "think_about_it": "The tiyanak uses a baby's crying as a trap. Why does a danger that looks harmless seem especially eerie in stories?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Tiyanak"
+    ],
+    "korrekturen": "Entwurf bestätigt (weinendes Baby als Falle, Tagalog, Seele eines ungetauften Kindes als kolonialzeitliche Deutung, Kleidung verkehrt herum). Die Mandaya-Fassung ist laut Quelle nicht ausdrücklich vorkolonial datiert. Krallen und Angriff abstrakt gehalten.",
+    "fsk": 12,
+    "fsk_grund": "Unheimliches Wesen in Babygestalt; Angriff nur angedeutet.",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Womit lockt der Tiyanak Reisende an?",
+          "en": "How does the tiyanak lure travellers?"
+        },
+        "antworten": {
+          "de": [
+            "Mit dem Weinen eines Babys",
+            "Mit einem hellen Licht",
+            "Mit süßem Gesang"
+          ],
+          "en": [
+            "With a baby's crying",
+            "With a bright light",
+            "With sweet singing"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "In was verwandelt sich der Tiyanak auf Mindoro?",
+          "en": "What does the tiyanak turn into on Mindoro?"
+        },
+        "antworten": {
+          "de": [
+            "In einen schwarzen Vogel",
+            "In eine Schlange",
+            "In einen Hund"
+          ],
+          "en": [
+            "Into a black bird",
+            "Into a snake",
+            "Into a dog"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Ein Holzsammler sagt, im Wald weine seit Tagen ein Kind, aber niemand im Dorf vermisse eines.",
+      "en": "A wood gatherer says a child has been crying in the forest for days, but no one in the village is missing one."
+    },
+    "gruss": {
+      "de": "Uäää … uäää … Das Weinen kommt näher. Dann hört es plötzlich auf.",
+      "en": "Waaah ... waaah ... The crying comes closer. Then it suddenly stops."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "diwata": {
+    "name": {
+      "de": "Diwata",
+      "en": "Diwata"
+    },
+    "hintergrund": {
+      "de": "Naturgeister der Philippinen, Hüter von Wäldern, Feldern und Meer. Wer an ihrem Ort vorbeigeht, sagt höflich »tabi po«.",
+      "en": "Nature spirits of the Philippines, guardians of forests, fields and sea. Whoever passes their place politely says 'tabi po'."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Diwata sind Geister der Philippinen, besonders bei Völkern der Visayas, Palawans und Mindanaos. Je nach Volk sind sie Naturgeister, Feen, Gottheiten oder Ahnengeister.",
+        "origin_and_history": "Das Wort stammt vom Sanskrit »devata«, »Gottheit«. Es kam wohl über Handelsbeziehungen mit den Reichen Srivijaya und Majapahit auf die Philippinen. In der spanischen Kolonialzeit wurden Diwata mit europäischen Elfen und Feen gleichgesetzt.",
+        "stories_and_traits": "Jede Diwata gehört zu einem bestimmten Ort, etwa einem Wald, einem Feld, einer Klippe, dem Meer oder dem Wind. Die meisten sind freundlich oder neutral, können aber Krankheit schicken, wenn man sie verärgert. Darum sagt man vor ihrem Ort »tabi po« – »mit Verlaub, Ältere«.",
+        "today": "Die berühmteste Diwata ist Maria Makiling, Hüterin des Berges Makiling in der Provinz Laguna. In einer Sage verwandelt sie Ingwer in Gold, um armen Dorfleuten zu helfen. 2022 erschien eine Zeichentrickserie über sie.",
+        "think_about_it": "Vor dem Ort einer Diwata bittet man um Erlaubnis. Was bedeutet es, die Natur wie einen Gastgeber zu behandeln?"
+      },
+      "en": {
+        "summary": "Diwata are spirits of the Philippines, especially among peoples of the Visayas, Palawan and Mindanao. Depending on the people, they are nature spirits, fairies, deities or ancestor spirits.",
+        "origin_and_history": "The word comes from the Sanskrit 'devata', 'deity'. It probably reached the Philippines through trade links with the realms of Srivijaya and Majapahit. In the Spanish colonial period diwata were equated with European elves and fairies.",
+        "stories_and_traits": "Each diwata belongs to a particular place, such as a forest, a field, a cliff, the sea or the wind. Most are friendly or neutral but can send illness if angered. That is why people say 'tabi po' – 'by your leave, elder' – in front of their place.",
+        "today": "The most famous diwata is Maria Makiling, guardian of Mount Makiling in Laguna province. In one legend she turns ginger into gold to help poor villagers. In 2022 an animated series about her was released.",
+        "think_about_it": "In front of a diwata's place people ask for permission. What does it mean to treat nature like a host?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Diwata",
+      "https://en.wikipedia.org/wiki/Anito",
+      "https://en.wikipedia.org/wiki/Maria_Makiling"
+    ],
+    "korrekturen": "Die Seite »Diwata« ist eine Begriffsklärung; Inhalte aus »Anito« und »Maria Makiling«. Bestätigt: Sanskrit devata, Gleichsetzung mit Feen in der Kolonialzeit, Maria Makiling. Korrigiert: Die Quelle nennt »tabi po« bzw. »tabi apo«, nicht »tabi tabi po«. Opfergaben stehen nur im nicht wörtlich gelesenen Teil und wurden weggelassen. Es spricht eine Großmutter aus der Tradition.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "talk",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Aus welcher Sprache stammt das Wort »Diwata«?",
+          "en": "Which language does the word 'diwata' come from?"
+        },
+        "antworten": {
+          "de": [
+            "Sanskrit",
+            "Spanisch",
+            "Arabisch"
+          ],
+          "en": [
+            "Sanskrit",
+            "Spanish",
+            "Arabic"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Welche Diwata hütet den Berg Makiling?",
+          "en": "Which diwata guards Mount Makiling?"
+        },
+        "antworten": {
+          "de": [
+            "Maria Makiling",
+            "Maria Cacao",
+            "Dayang Bulan"
+          ],
+          "en": [
+            "Maria Makiling",
+            "Maria Cacao",
+            "Dayang Bulan"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Am Waldrand murmelt eine alte Frau »tabi po« und verbeugt sich leicht, bevor sie den Pfad betritt.",
+      "en": "At the edge of the forest an old woman murmurs 'tabi po' and bows slightly before stepping onto the path."
+    },
+    "gruss": {
+      "de": "Ah, ein junger Wanderer! Bevor du weitergehst, setz dich zu mir. Ich erzähle dir, wem dieser Wald gehört.",
+      "en": "Ah, a young traveller! Before you go on, sit with me. I'll tell you whom this forest belongs to."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": {
+      "saetze": [
+        {
+          "de": "Meine Großmutter hat mich gelehrt: Jeder Baum, jeder Fluss und jeder Felsen hat seinen Hüter.",
+          "en": "My grandmother taught me: every tree, every river and every rock has its guardian."
+        },
+        {
+          "de": "Wenn wir an einem solchen Ort vorbeigehen, sagen wir »tabi po«. So bitten wir die Diwata um Erlaubnis.",
+          "en": "When we pass such a place, we say 'tabi po'. That is how we ask the diwata for permission."
+        },
+        {
+          "de": "Wer die Natur achtet, dem tun die Diwata nichts. Wer sie verletzt, sollte sich in Acht nehmen.",
+          "en": "Whoever respects nature has nothing to fear from the diwata. Whoever harms it should beware."
+        }
+      ],
+      "dank": {
+        "de": "Salamat, danke, dass du zugehört hast. Vergiss nicht, höflich zu sein, wenn du in den Wald gehst.",
+        "en": "Salamat, thank you for listening. Don't forget to be polite when you go into the forest."
+      }
+    }
+  },
+  "sigbin": {
+    "name": {
+      "de": "Sigbin",
+      "en": "Sigbin"
+    },
+    "hintergrund": {
+      "de": "Ziegenartiges Nachtwesen der Philippinen, das rückwärts läuft, den Kopf zwischen den Hinterbeinen. Seine Ohren klatschen wie Hände.",
+      "en": "Goat-like night creature of the Philippines that walks backwards, head between its hind legs. Its ears clap like hands."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Sigbin ist ein Wesen der philippinischen Mythologie, das besonders auf den Visayas und auf Mindanao bekannt ist. Er sieht aus wie eine Ziege ohne Hörner, manchmal auch wie ein Hund.",
+        "origin_and_history": "Der Volksglaube sagt, er komme nachts hervor und schade Menschen über ihren Schatten. Es heißt, bestimmte Familien, die »Sigbinan« (»die Wissenden«), könnten ihn befehligen und hielten ihn in Tonkrügen.",
+        "stories_and_traits": "Der Sigbin läuft rückwärts, den Kopf zwischen den Hinterbeinen gesenkt. Er kann sich unsichtbar machen, hat riesige Ohren, die wie Hände klatschen können, und einen langen Schwanz, den er wie eine Peitsche benutzt. Außerdem verbreitet er einen ekelhaften Geruch.",
+        "today": "Manche vermuten, dass ein selten gesehenes echtes Tier die Sage angeregt hat, etwa ein känguruartiges Beuteltier. Dagegen spricht, dass Beuteltiere auf den Philippinen gar nicht vorkommen.",
+        "think_about_it": "Manche glauben, hinter dem Sigbin stecke ein echtes Tier. Wie könnte man so eine Vermutung überprüfen?"
+      },
+      "en": {
+        "summary": "The sigbin is a creature of Philippine mythology, known especially in the Visayas and on Mindanao. It looks like a goat without horns, sometimes also like a dog.",
+        "origin_and_history": "Folk belief says it comes out at night and harms people through their shadows. It is said that certain families, the 'sigbinan' ('those who know'), can command it and keep it in clay jars.",
+        "stories_and_traits": "The sigbin walks backwards with its head lowered between its hind legs. It can make itself invisible, has huge ears that can clap like hands, and a long tail it uses like a whip. It also gives off a disgusting smell.",
+        "today": "Some suspect that a rarely seen real animal inspired the legend, such as a kangaroo-like marsupial. Against this is the fact that marsupials do not live in the Philippines at all.",
+        "think_about_it": "Some believe a real animal is behind the sigbin. How could such a guess be checked?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Sigbin"
+    ],
+    "korrekturen": "Entwurf bestätigt (ziegen- oder hundeartig, rückwärts mit Kopf zwischen den Hinterbeinen, unsichtbar, klatschende Ohren, Geruch, Sigbinan-Familien). Ergänzt: Tonkrüge, Schwanz als Peitsche, Beuteltier-Vermutung (Quelle nennt Einwände wie die Wallace-Linie). Blut und die Karwochen-Sage weggelassen.",
+    "fsk": 12,
+    "fsk_grund": "Unheimliches Nachtwesen, das Menschen schaden soll; Einzelheiten weggelassen.",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wie läuft der Sigbin?",
+          "en": "How does the sigbin walk?"
+        },
+        "antworten": {
+          "de": [
+            "Rückwärts, den Kopf zwischen den Hinterbeinen",
+            "Auf zwei Beinen wie ein Mensch",
+            "Hüpfend wie ein Frosch"
+          ],
+          "en": [
+            "Backwards, with its head between its hind legs",
+            "On two legs like a human",
+            "Hopping like a frog"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wie heißen die Familien, die den Sigbin angeblich befehligen?",
+          "en": "What are the families called who supposedly command the sigbin?"
+        },
+        "antworten": {
+          "de": [
+            "Sigbinan",
+            "Babaylan",
+            "Datu"
+          ],
+          "en": [
+            "Sigbinan",
+            "Babaylan",
+            "Datu"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Hinter der Scheune riecht es fürchterlich, und jemand hat ein Klatschen gehört, aber niemanden gesehen.",
+      "en": "It smells terrible behind the barn, and someone heard clapping but saw no one."
+    },
+    "gruss": {
+      "de": "Klatsch! Klatsch! Etwas kommt rückwärts auf dich zu und schaut dich zwischen seinen Beinen hindurch an.",
+      "en": "Clap! Clap! Something comes towards you backwards and looks at you from between its legs."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "yara-me-yha-who": {
+    "name": {
+      "de": "Yara-ma-yha-who",
+      "en": "Yara-ma-yha-who"
+    },
+    "hintergrund": {
+      "de": "Kleiner roter Mann mit großem Kopf aus einer Erzählung der Aborigines, der in Feigenbäumen auf müde Reisende wartet.",
+      "en": "Little red man with a big head from an Aboriginal story, who waits in fig trees for tired travellers."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Yara-ma-yha-who ist ein Wesen aus der Überlieferung der Aborigines im Südosten Australiens. Er wird als kleiner, roter, froschähnlicher Mann mit sehr großem Kopf, zahnlosem Mund und Saugnäpfen an Händen und Füßen beschrieben.",
+        "origin_and_history": "Bekannt wurde die Geschichte unter anderem durch den Aborigine-Schriftsteller David Unaipon. Sein Buch mit Erzählungen erschien 2001 unter seinem eigenen Namen. Manche vermuten, die Sage erinnere an Tiere wie den Koboldmaki oder an den ausgestorbenen Beutellöwen, der von Bäumen sprang.",
+        "stories_and_traits": "Der Yara-ma-yha-who lebt in Feigenbäumen und wartet, bis sich ein Reisender darunter ausruht. Dann lässt er sich herab, verschluckt ihn, trinkt Wasser, schläft und spuckt ihn später wieder aus. Der Reisende ist danach ein Stück kleiner und röter. Es heißt, man solle sich bis zum Sonnenuntergang tot stellen, denn er jage nur bei Tag.",
+        "today": "Die Geschichte wurde Kindern erzählt, die nicht gehorchen wollten. Heute ist der Yara-ma-yha-who eine bekannte Gestalt in Büchern über australische Sagen.",
+        "think_about_it": "Mit der Geschichte sollten Kinder zum Gehorchen gebracht werden. Kennst du Geschichten, die vor Gefahren warnen sollen?"
+      },
+      "en": {
+        "summary": "The yara-ma-yha-who is a being from the traditions of Aboriginal people in south-eastern Australia. It is described as a small, red, frog-like man with a very big head, a toothless mouth and suckers on its hands and feet.",
+        "origin_and_history": "The story became known partly through the Aboriginal writer David Unaipon. His book of tales was published under his own name in 2001. Some suggest the legend recalls animals such as the tarsier or the extinct marsupial lion, which dropped from trees.",
+        "stories_and_traits": "The yara-ma-yha-who lives in fig trees and waits until a traveller rests beneath. Then it drops down, swallows him, drinks water, sleeps and later spits him out again. Afterwards the traveller is a little shorter and redder. It is said you should play dead until sunset, because it only hunts by day.",
+        "today": "The story was told to children who would not behave. Today the yara-ma-yha-who is a well-known figure in books about Australian legends.",
+        "think_about_it": "The story was meant to make children behave. Do you know stories that are meant to warn of dangers?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Yara-ma-yha-who"
+    ],
+    "korrekturen": "Entwurf bestätigt (klein, rot, großer Kopf, Feigenbäume, Saugnäpfe an Händen und Füßen, Verschlucken und Ausspucken, Unaipon, Buch 2001). Nicht in der Quelle: Ngarrindjeri, 1920er, Veröffentlichung unter Ramsay Smiths Namen (die Quelle zitiert Ramsay Smith 1932, ohne die Urheberfrage). Begegnung von duel auf riddle geändert: Erzählung einer lebenden indigenen Tradition (wie Quinkan). FSK von 16 auf 12: Blutsaugen weggelassen, die Geschichte ist eine Warnerzählung für Kinder – dadurch neue Karte. Dünne Quelle: kurzer Artikel.",
+    "fsk": 12,
+    "fsk_grund": "Verschlucken von Reisenden; ohne Einzelheiten erzählt.",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "In welchen Bäumen wartet der Yara-ma-yha-who?",
+          "en": "In which trees does the yara-ma-yha-who wait?"
+        },
+        "antworten": {
+          "de": [
+            "In Feigenbäumen",
+            "In Eukalyptusbäumen",
+            "In Palmen"
+          ],
+          "en": [
+            "In fig trees",
+            "In eucalyptus trees",
+            "In palm trees"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wie verändert sich ein Reisender, nachdem er wieder ausgespuckt wurde?",
+          "en": "How does a traveller change after being spat out?"
+        },
+        "antworten": {
+          "de": [
+            "Er ist kleiner und röter",
+            "Er ist größer und grüner",
+            "Er kann fliegen"
+          ],
+          "en": [
+            "He is shorter and redder",
+            "He is taller and greener",
+            "He can fly"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Eine Großmutter warnt die Kinder: Ruht euch nie allein unter dem großen Feigenbaum aus.",
+      "en": "A grandmother warns the children: never rest alone under the big fig tree."
+    },
+    "gruss": {
+      "de": "Plopp! Ein kleiner roter Mann mit riesigem Kopf hängt kopfüber vom Ast. »Müde? Erst ein Rätsel!«",
+      "en": "Plop! A little red man with a huge head hangs upside down from the branch. 'Tired? A riddle first!'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe Äste, aber keine Arme, Blätter, aber kein Buch, und ich stehe immer am selben Ort. Was bin ich?",
+        "en": "I have branches but no arms, leaves but no book, and I always stand in the same place. What am I?"
+      },
+      "antworten": {
+        "de": [
+          "Ein Baum",
+          "Ein Fluss",
+          "Ein Haus"
+        ],
+        "en": [
+          "A tree",
+          "A river",
+          "A house"
+        ]
+      },
+      "geloest": {
+        "de": "Ein Baum, genau! Mein Zuhause. Dann geh lieber weiter, bevor ich Hunger bekomme.",
+        "en": "A tree, exactly! My home. Then you'd better go on before I get hungry."
+      },
+      "falsch": {
+        "de": "Falsch! Schau doch nach oben, wo ich sitze.",
+        "en": "Wrong! Just look up at where I'm sitting."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "menehune": {
+    "name": {
+      "de": "Menehune",
+      "en": "Menehune"
+    },
+    "hintergrund": {
+      "de": "Kleine, geschickte Baumeister aus Hawaiʻi, die nur nachts arbeiten. Fischteiche und Gräben auf Kauaʻi sollen von ihnen stammen.",
+      "en": "Small, skilled builders from Hawaiʻi who only work at night. Fishponds and ditches on Kauaʻi are said to be theirs."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Menehune sind kleine Menschen aus der hawaiischen Überlieferung. Sie sollen in tiefen Wäldern und versteckten Tälern leben und schon vor den polynesischen Siedlern auf Hawaiʻi gewesen sein.",
+        "origin_and_history": "Es gibt verschiedene Erklärungen. Eine verbindet ihren Namen mit dem tahitischen Wort »manahune« für einfache Leute. Die Volkskundlerin Katharine Luomala meinte, die Sagen seien erst nach der Ankunft der Europäer entstanden und hätten auch europäische Heinzelmännchen-Geschichten aufgenommen.",
+        "stories_and_traits": "Menehune gelten als großartige Handwerker, die Tempel, Fischteiche, Straßen, Kanus und Häuser bauten. Sie arbeiten nur nachts; wird ein Werk bis zum Morgen nicht fertig, lassen sie es liegen. Am liebsten essen sie Bananen, aber auch Fisch.",
+        "today": "Auf Kauaʻi tragen der Menehune-Fischteich bei Niumalu und der Kīkīaola-Graben bei Waimea ihren Namen. Mehrere Schulen auf Hawaiʻi haben Menehune als Maskottchen.",
+        "think_about_it": "Die Menehune bauen nur nachts und lassen Unfertiges liegen. Warum erzählen Menschen gern, dass alte Bauwerke von besonderen Wesen stammen?"
+      },
+      "en": {
+        "summary": "Menehune are little people from Hawaiian tradition. They are said to live in deep forests and hidden valleys and to have been in Hawaiʻi before the Polynesian settlers.",
+        "origin_and_history": "There are different explanations. One links their name to the Tahitian word 'manahune' for common people. The folklorist Katharine Luomala thought the legends only arose after the arrival of Europeans and also took in European brownie stories.",
+        "stories_and_traits": "Menehune are seen as superb craftspeople who built temples, fishponds, roads, canoes and houses. They only work at night; if a job is not finished by morning, they leave it. Their favourite food is bananas, but they also like fish.",
+        "today": "On Kauaʻi the Menehune Fishpond near Niumalu and the Kīkīaola ditch near Waimea bear their name. Several schools in Hawaiʻi have menehune as mascots.",
+        "think_about_it": "The menehune build only at night and leave unfinished work behind. Why do people like to say that old buildings were made by special beings?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Menehune"
+    ],
+    "korrekturen": "Entwurf bestätigt (kleine Baumeister, nur nachts, Unfertiges bleibt liegen, Bezug zu »manahune«, Schulmaskottchen). Korrigiert: Der Graben heißt in der Quelle Kīkīaola-Graben (Waimea), nicht »Menehune-Graben«; der Fischteich liegt bei Niumalu (Bildunterschrift: Alekoko). Ergänzt: Luomalas Deutung, Bananen und Fisch.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wann arbeiten die Menehune?",
+          "en": "When do the menehune work?"
+        },
+        "antworten": {
+          "de": [
+            "Nur nachts",
+            "Nur mittags",
+            "Nur bei Regen"
+          ],
+          "en": [
+            "Only at night",
+            "Only at noon",
+            "Only in the rain"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was ist das Lieblingsessen der Menehune?",
+          "en": "What is the menehune's favourite food?"
+        },
+        "antworten": {
+          "de": [
+            "Bananen",
+            "Kokosmilch",
+            "Reis"
+          ],
+          "en": [
+            "Bananas",
+            "Coconut milk",
+            "Rice"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Am Morgen steht am Strand eine halb fertige Mauer aus schweren Steinen, die gestern noch nicht da war.",
+      "en": "In the morning a half-finished wall of heavy stones stands on the beach that wasn't there yesterday."
+    },
+    "gruss": {
+      "de": "Pssst! Nicht so laut! Wir bauen hier. Aber wo du schon wach bist: Kannst du uns helfen?",
+      "en": "Shhh! Not so loud! We're building here. But since you're awake: can you help us?"
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "fisch",
+      "bitte": {
+        "de": "Wir müssen den Fischteich vor Sonnenaufgang fertig bauen, aber vor Hunger schaffen wir es kaum. Bringst du uns einen Fisch?",
+        "en": "We must finish the fishpond before sunrise, but we're so hungry we can hardly manage. Will you bring us a fish?"
+      },
+      "dank": {
+        "de": "Mahalo! Jetzt schaffen wir es bis zum Morgen. Wenn du morgen kommst, steht der Teich fertig da.",
+        "en": "Mahalo! Now we'll make it by morning. If you come tomorrow, the pond will be finished."
+      }
+    },
+    "gespraech": null
+  },
+  "masalai": {
+    "name": {
+      "de": "Masalai",
+      "en": "Masalai"
+    },
+    "hintergrund": {
+      "de": "Geister Papua-Neuguineas, die über Wasserlöcher, Flussbiegungen und Klippen wachen. Sie zeigen sich als Schlangen oder Krokodile.",
+      "en": "Spirits of Papua New Guinea that watch over water holes, river bends and cliffs. They appear as snakes or crocodiles."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Masalai sind übernatürliche Geister in Papua-Neuguinea. Jeder Masalai gehört zu einem bestimmten Ort, der meist durch etwas Besonderes in der Natur gekennzeichnet ist.",
+        "origin_and_history": "Die Ethnologin Margaret Mead beschrieb sie als Wesen, die an Orte wie Wasserlöcher, Wasserfälle, Flussbiegungen, Klippen oder Sümpfe gebunden sind und dort eine begrenzte Macht ausüben. Masalai können mit Abstammungslinien, Dörfern und Weilern verbunden sein.",
+        "stories_and_traits": "Sie zeigen sich als Schlangen, Krokodile oder andere Tiere, manchmal mit seltsamen Merkmalen wie zwei Köpfen. In Geschichten locken sie Menschen mit Tricks, und solche Begegnungen können gefährlich sein. Früher hielt man weiße Fremde manchmal für Masalai, weil ihre Kleidung wie abgestreifte Schlangenhaut aussah.",
+        "today": "Viele Volkserzählungen über Masalai wurden gesammelt, etwa in dem Buch »One Thousand One Papua New Guinean Nights« (2001), das auf Geschichten aus der Zeitung »Wantok« beruht.",
+        "think_about_it": "Fremde wurden einst für Masalai gehalten, weil ihre Kleidung wie Schlangenhaut aussah. Wie deuten Menschen etwas völlig Neues?"
+      },
+      "en": {
+        "summary": "Masalai are supernatural spirits in Papua New Guinea. Each masalai belongs to a particular place, usually marked by something special in nature.",
+        "origin_and_history": "The anthropologist Margaret Mead described them as beings bound to places such as water holes, waterfalls, river bends, cliffs or marshes, where they hold limited power. Masalai can be linked with descent lines, villages and hamlets.",
+        "stories_and_traits": "They appear as snakes, crocodiles or other animals, sometimes with strange features such as two heads. In stories they lure people with tricks, and such encounters can be dangerous. In the past white strangers were sometimes taken for masalai because their clothes looked like shed snake skin.",
+        "today": "Many folk tales about masalai have been collected, for example in the book 'One Thousand One Papua New Guinean Nights' (2001), based on stories from the newspaper 'Wantok'.",
+        "think_about_it": "Strangers were once taken for masalai because their clothes looked like snake skin. How do people make sense of something completely new?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Masalai"
+    ],
+    "korrekturen": "Bestätigt: Papua-Neuguinea, an Orte gebunden (Wasserlöcher, Klippen, Flüsse), Bezug zu Abstammung und Dorf. Nicht in der Quelle: Tok Pisin, Berge, Krankheit bei Störung; weggelassen. Ergänzt: Schlangen- und Krokodilgestalt, Margaret Mead, Verwechslung mit Weißen. Dünne Quelle: kurzer Artikel.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Als welche Tiere zeigen sich Masalai oft?",
+          "en": "Which animals do masalai often appear as?"
+        },
+        "antworten": {
+          "de": [
+            "Als Schlangen oder Krokodile",
+            "Als Vögel oder Fledermäuse",
+            "Als Schweine oder Hunde"
+          ],
+          "en": [
+            "As snakes or crocodiles",
+            "As birds or bats",
+            "As pigs or dogs"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Warum hielt man weiße Fremde manchmal für Masalai?",
+          "en": "Why were white strangers sometimes taken for masalai?"
+        },
+        "antworten": {
+          "de": [
+            "Ihre Kleidung sah aus wie abgestreifte Schlangenhaut",
+            "Sie kamen aus dem Wasser",
+            "Sie konnten sich unsichtbar machen"
+          ],
+          "en": [
+            "Their clothes looked like shed snake skin",
+            "They came out of the water",
+            "They could make themselves invisible"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Ein Fischer rudert einen weiten Bogen um die stille Flussbiegung und sagt, dort fische man nicht.",
+      "en": "A fisherman rows in a wide arc around the quiet river bend and says no one fishes there."
+    },
+    "gruss": {
+      "de": "Das Wasser kräuselt sich. Eine große Schlange mit zwei Köpfen hebt sich heraus. Beide Köpfe sprechen zugleich.",
+      "en": "The water ripples. A large snake with two heads rises out of it. Both heads speak at once."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe ein Bett, schlafe aber nie. Ich habe einen Mund, spreche aber nie. Ich laufe immer, habe aber keine Füße. Was bin ich?",
+        "en": "I have a bed but never sleep. I have a mouth but never speak. I always run but have no feet. What am I?"
+      },
+      "antworten": {
+        "de": [
+          "Ein Fluss",
+          "Ein Krokodil",
+          "Der Wind"
+        ],
+        "en": [
+          "A river",
+          "A crocodile",
+          "The wind"
+        ]
+      },
+      "geloest": {
+        "de": "Ein Fluss. Mein Fluss. Du darfst ihn überqueren, aber störe nicht meine Ruhe.",
+        "en": "A river. My river. You may cross it, but do not disturb my peace."
+      },
+      "falsch": {
+        "de": "Falsch. Schau, worin ich wohne, und denk noch einmal nach.",
+        "en": "Wrong. Look at what I live in, and think again."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "kakamora": {
+    "name": {
+      "de": "Kakamora",
+      "en": "Kakamora"
+    },
+    "hintergrund": {
+      "de": "Sagenhaftes kleines Volk der Salomonen mit langem Haar und langen Fingernägeln. Es lebt in Bergen und Höhlen und kennt kein Feuer.",
+      "en": "Legendary little people of the Solomon Islands with long hair and long fingernails. They live in mountains and caves and know no fire."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Kakamora sind sagenhafte kleine Menschen aus der Überlieferung der Salomonen, besonders der Inseln Makira, Guadalcanal und Malaita. Sie sollen etwa einen halben bis einen Meter groß sein, mit langem schwarzem Haar und langen Fingernägeln.",
+        "origin_and_history": "Auf verschiedenen Inseln heißen sie anders, etwa Mumu oder Dodore auf Malaita und Kalibohibohi auf Guadalcanal. Der Missionar Charles Fox schrieb 1924 über sie und veröffentlichte 1962 ein Buch mit dem Titel »Kakamora«.",
+        "stories_and_traits": "Es heißt, die Kakamora verstecken sich in Bergen und Höhlen, essen wilde Waldfrüchte und benutzen nie Feuer. Sie gelten als Schelme, die aber angriffslustig werden, wenn man sie in die Enge treibt. In den 1930er-Jahren berichtete ein Bezirksbeamter von sehr kleinen Menschen auf Guadalcanal.",
+        "today": "Weltweit bekannt wurden die Kakamora durch die Disney-Filme »Vaiana« (»Moana«), wo sie als Kokosnuss-Piraten auftreten. Auf Makira ist sogar ein Fußballverein nach ihnen benannt.",
+        "think_about_it": "Im Film sind die Kakamora Piraten in Kokosnussrüstungen, in der Überlieferung scheue Waldbewohner. Was verändert sich, wenn ein Film eine Sage übernimmt?"
+      },
+      "en": {
+        "summary": "The kakamora are legendary little people from the traditions of the Solomon Islands, especially the islands of Makira, Guadalcanal and Malaita. They are said to be about half a metre to one metre tall, with long black hair and long fingernails.",
+        "origin_and_history": "They have different names on different islands, such as mumu or dodore on Malaita and kalibohibohi on Guadalcanal. The missionary Charles Fox wrote about them in 1924 and in 1962 published a book called 'Kakamora'.",
+        "stories_and_traits": "It is said the kakamora hide in mountains and caves, eat wild forest foods and never use fire. They are seen as mischief-makers, but become aggressive when cornered. In the 1930s a district officer reported very small people on Guadalcanal.",
+        "today": "The kakamora became known worldwide through the Disney films 'Moana', where they appear as coconut pirates. On Makira there is even a football club named after them.",
+        "think_about_it": "In the film the kakamora are pirates in coconut armour; in tradition they are shy forest dwellers. What changes when a film takes over a legend?"
+      }
+    },
+    "quellen": [
+      "https://solomonencyclopaedia.net/biogs/E000150b.htm",
+      "https://en.wikipedia.org/w/index.php?search=Kakamora"
+    ],
+    "korrekturen": "Englische Wikipedia-Seite gibt es nicht (404); gelesen wurde der Eintrag der Solomon Islands Encyclopaedia. Bestätigt: Salomonen, klein, langes Haar, lange Nägel, Höhlen. Diebstahl und Angst vor Weißem nicht belegt; weggelassen. Moana und der Fußballverein nur aus Wikipedia-Suchergebnissen. Dünne Quelle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was benutzen die Kakamora der Überlieferung nach nie?",
+          "en": "According to tradition, what do the kakamora never use?"
+        },
+        "antworten": {
+          "de": [
+            "Feuer",
+            "Wasser",
+            "Steine"
+          ],
+          "en": [
+            "Fire",
+            "Water",
+            "Stones"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wie groß sollen die Kakamora sein?",
+          "en": "How tall are the kakamora said to be?"
+        },
+        "antworten": {
+          "de": [
+            "Etwa einen halben bis einen Meter",
+            "Etwa so groß wie eine Maus",
+            "Größer als ein Haus"
+          ],
+          "en": [
+            "About half a metre to one metre",
+            "About as big as a mouse",
+            "Taller than a house"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Vor einer Höhle liegen angebissene wilde Früchte, aber weit und breit ist keine Feuerstelle zu sehen.",
+      "en": "Half-eaten wild fruit lies in front of a cave, but there is no fireplace anywhere to be seen."
+    },
+    "gruss": {
+      "de": "Kichern aus der Höhle! Dann springt ein kleiner Kerl mit langen Nägeln heraus und faucht.",
+      "en": "Giggling from the cave! Then a little fellow with long nails leaps out and hisses."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "veli": {
+    "name": {
+      "de": "Veli",
+      "en": "Veli"
+    },
+    "hintergrund": {
+      "de": "Das »kleine Volk« Fidschis: winzige, behaarte Waldwesen mit buschigem Haar. Sie werden böse, wenn man ihre Bäume fällt.",
+      "en": "Fiji's 'little people': tiny, hairy forest beings with bushy hair. They get angry if you cut down their trees."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Veli sind das »kleine Volk« aus der Überlieferung Fidschis; in manchen Gegenden heißen sie Leka. Sie sollen winzig und behaart sein und in Wäldern, Höhlen und Pflanzungen leben.",
+        "origin_and_history": "Schon 1862 hörte der Naturforscher Berthold Seemann Geschichten über sie: Manche Veli hätten Flügel, trügen weiße Rindenstoffe (Tapa) und würden wütend, wenn man ihre Bäume fällte. Ein Buch von 1922 beschreibt hübsche kleine Leute mit buschigem Haar, die in hohlen Bäumen an Bächen wohnen.",
+        "stories_and_traits": "Es heißt, sie essen wilde Bananen und trinken Kava. Ein Farn, »iri ni veli«, ist nach ihnen benannt. Immer wieder berichten Menschen von Begegnungen, etwa 1975 Schüler bei Lautoka, die acht kleine Gestalten mit schwarzem Haar im Wald gesehen haben wollten.",
+        "today": "Fachleute sind sich nicht einig: Manche sehen in den Veli eine Erinnerung an frühere Bewohner, andere Fidschis Version der kleinen Zauberwesen, die es in vielen Kulturen gibt. In Fidschi erzählt man bis heute von ihnen.",
+        "think_about_it": "Fast überall auf der Welt gibt es Geschichten über ein kleines Volk im Wald. Woran könnte das liegen?"
+      },
+      "en": {
+        "summary": "The veli are the 'little people' of Fijian tradition; in some areas they are called leka. They are said to be tiny and hairy and to live in forests, caves and plantations.",
+        "origin_and_history": "As early as 1862 the naturalist Berthold Seemann heard stories about them: some veli had wings, wore white bark cloth (tapa) and grew angry if their trees were cut. A book from 1922 describes handsome little people with bushy hair who live in hollow trees beside streams.",
+        "stories_and_traits": "It is said they eat wild bananas and drink kava. A fern, 'iri ni veli', is named after them. People keep reporting encounters, such as schoolchildren near Lautoka in 1975 who said they had seen eight small black-haired figures in the forest.",
+        "today": "Experts disagree: some see the veli as a memory of earlier inhabitants, others as Fiji's version of the small magical beings found in many cultures. In Fiji people still tell of them today.",
+        "think_about_it": "Almost everywhere in the world there are stories about a little people in the forest. Why might that be?"
+      }
+    },
+    "quellen": [
+      "https://www.fijitimes.com.fj/folklore-the-little-people-of-the-land-encounter-on-the-mountain/"
+    ],
+    "korrekturen": "Englische Wikipedia-Seite gibt es nicht (404), »Fijian mythology« erwähnt sie nicht; gelesen wurde ein Fiji-Times-Artikel (2026) mit älteren Quellen (Seemann 1862, Brewster 1922). Bestätigt: kleines Waldvolk, Leka. Die zwei Deutungen stammen aus einem Suchergebnis-Überblick und sind allgemein gehalten. Dünne Quelle (Zeitungsartikel).",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wie heißen die Veli in manchen Gegenden Fidschis?",
+          "en": "What are the veli called in some areas of Fiji?"
+        },
+        "antworten": {
+          "de": [
+            "Leka",
+            "Menehune",
+            "Kakamora"
+          ],
+          "en": [
+            "Leka",
+            "Menehune",
+            "Kakamora"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was macht die Veli laut Berthold Seemann wütend?",
+          "en": "According to Berthold Seemann, what makes the veli angry?"
+        },
+        "antworten": {
+          "de": [
+            "Wenn man ihre Bäume fällt",
+            "Wenn man laut singt",
+            "Wenn man Fisch isst"
+          ],
+          "en": [
+            "When their trees are cut down",
+            "When people sing loudly",
+            "When people eat fish"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Neben einem hohlen Baum am Bach liegen Bananenschalen, so klein angebissen, als hätte ein Kind gegessen.",
+      "en": "Beside a hollow tree by the stream lie banana peels with tiny bites, as if a child had been eating."
+    },
+    "gruss": {
+      "de": "Aus dem hohlen Baum schaut ein kleiner Kerl mit buschigem Haar. »Bula! Bist du Freund oder Holzfäller?«",
+      "en": "A little fellow with bushy hair peeks out of the hollow tree. 'Bula! Are you a friend or a woodcutter?'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Was wird immer nasser, je mehr es trocknet?",
+        "en": "What gets wetter the more it dries?"
+      },
+      "antworten": {
+        "de": [
+          "Ein Handtuch",
+          "Ein Bach",
+          "Ein Stein"
+        ],
+        "en": [
+          "A towel",
+          "A stream",
+          "A stone"
+        ]
+      },
+      "geloest": {
+        "de": "Ein Handtuch! Ha, du bist kein Dummkopf. Geh in Frieden durch unseren Wald.",
+        "en": "A towel! Ha, you're no fool. Go through our forest in peace."
+      },
+      "falsch": {
+        "de": "Falsch! Denk an das, womit du dich nach dem Baden abtrocknest.",
+        "en": "Wrong! Think of what you use to dry yourself after bathing."
+      }
+    },
+    "hilfe": {
+      "gegenstand": "laterne",
+      "bitte": {
+        "de": "In unserer Höhle ist es so dunkel, dass meine Kinder sich fürchten. Bringst du uns eine Laterne aus dem Dorf?",
+        "en": "It's so dark in our cave that my children are afraid. Will you bring us a lantern from the village?"
+      },
+      "dank": {
+        "de": "Vinaka! Jetzt leuchtet unsere Höhle. Wir passen auf, dass du dich im Wald nie verirrst.",
+        "en": "Vinaka! Now our cave is bright. We'll make sure you never get lost in the forest."
+      }
+    },
+    "gespraech": null
+  },
+  "asanbosam-sasabonsam": {
+    "name": {
+      "de": "Asanbosam / Sasabonsam",
+      "en": "Asanbosam / Sasabonsam"
+    },
+    "hintergrund": {
+      "de": "Waldunhold der Akan in Ghana mit Eisenzähnen und langen Beinen. Er sitzt hoch im Baum und lässt die Beine baumeln.",
+      "en": "Forest ogre of the Akan in Ghana with iron teeth and long legs. He sits high in a tree, dangling his legs."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Asanbosam, auch Sasabonsam genannt, ist ein Wesen aus der Überlieferung der Akan im Süden Ghanas. Den Glauben kennt man auch bei Akan in der Elfenbeinküste und in Togo.",
+        "origin_and_history": "Er wird meist als Unhold mit Eisenzähnen und langem Haar dargestellt. Ein Nachschlagewerk beschreibt ein behaartes Wesen mit großen, roten Augen, langen Beinen und Füßen, die in beide Richtungen zeigen. Versklavte Akan brachten den Glauben im 18. Jahrhundert nach Jamaika.",
+        "stories_and_traits": "Sein liebster Trick: Er sitzt auf den hohen Ästen eines Baumes und lässt die Beine herabbaumeln, um unvorsichtige Jäger zu fangen. Im Glauben der Akan wacht er über Regeln im Wald und betrachtet die Bäume als sein Gebiet.",
+        "today": "Der Asanbosam wird heute oft als afrikanischer »Vampir« bezeichnet, ist in der Überlieferung aber vor allem ein Waldunhold. Er erscheint in Fantasy-Büchern und Spielen.",
+        "think_about_it": "Der Asanbosam wacht über Regeln im Wald. Warum könnte es Menschen helfen, wenn man sich den Wald als bewachten Ort vorstellt?"
+      },
+      "en": {
+        "summary": "The asanbosam, also called sasabonsam, is a being from the traditions of the Akan in southern Ghana. The belief is also known among Akan in Côte d'Ivoire and Togo.",
+        "origin_and_history": "He is usually shown as an ogre with iron teeth and long hair. One reference work describes a hairy creature with large, bloodshot eyes, long legs and feet pointing both ways. Enslaved Akan people brought the belief to Jamaica in the 18th century.",
+        "stories_and_traits": "His favourite trick: he sits on the high branches of a tree and dangles his legs to catch unwary hunters. In Akan belief he watches over rules in the forest and regards the trees as his territory.",
+        "today": "Today the asanbosam is often called an African 'vampire', but in tradition he is above all a forest ogre. He appears in fantasy books and games.",
+        "think_about_it": "The asanbosam watches over rules in the forest. Why might it help people to imagine the forest as a guarded place?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Asanbosam"
+    ],
+    "korrekturen": "Seite leitet auf »Sasabonsam« weiter. Korrigiert: Die Quelle nennt Eisenzähne, keine Eisenhaken an den Füßen; die Füße zeigen in beide Richtungen. Bestätigt: Akan, Ghana, Bäume, Jäger. Die Vampir-Bezeichnung nennt die Quelle »vampirähnlich«; »von außen« ist nicht belegt und wurde weich formuliert. Fantasy-Auftritte sind allgemeines Wissen. Dünne Quelle: kurzer Artikel.",
+    "fsk": 12,
+    "fsk_grund": "Unhold, der Jägern auflauert.",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Woraus sind die Zähne des Asanbosam?",
+          "en": "What are the asanbosam's teeth made of?"
+        },
+        "antworten": {
+          "de": [
+            "Aus Eisen",
+            "Aus Gold",
+            "Aus Holz"
+          ],
+          "en": [
+            "Iron",
+            "Gold",
+            "Wood"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wohin brachten versklavte Akan den Glauben an den Asanbosam?",
+          "en": "Where did enslaved Akan people take the belief in the asanbosam?"
+        },
+        "antworten": {
+          "de": [
+            "Nach Jamaika",
+            "Nach Island",
+            "Nach Japan"
+          ],
+          "en": [
+            "To Jamaica",
+            "To Iceland",
+            "To Japan"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Ein Jäger zeigt auf einen riesigen Baum und sagt, er gehe nie darunter hindurch, ohne nach oben zu schauen.",
+      "en": "A hunter points at a huge tree and says he never walks beneath it without looking up."
+    },
+    "gruss": {
+      "de": "Über dir baumeln zwei lange Beine. Von oben klirrt ein Lachen wie Eisen.",
+      "en": "Two long legs dangle above you. From above comes a laugh that clinks like iron."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "mmoatia": {
+    "name": {
+      "de": "Mmoatia",
+      "en": "Mmoatia"
+    },
+    "hintergrund": {
+      "de": "Kleine Waldwesen der Akan in Ghana. In einer Anansi-Geschichte fängt die Spinne eine Mmoatia mit einer klebrigen Puppe.",
+      "en": "Little forest beings of the Akan in Ghana. In an Anansi story the spider catches a mmoatia with a sticky doll."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Mmoatia sind kleine Wesen aus der Überlieferung der Akan in Ghana, oft als Zwerge oder Feen übersetzt. Im Glauben der Akan gehört der Wald neben Göttern und anderen Wesen auch den Mmoatia.",
+        "origin_and_history": "Volkstümliche Beschreibungen sagen, sie seien etwa 30 Zentimeter groß, hätten Füße, die nach hinten zeigen, und könnten sich unsichtbar machen. Manche Geschichten erzählen, sie verständigten sich mit Pfiffen und hätten begabten Heilern die Wirkung von Pflanzen beigebracht.",
+        "stories_and_traits": "Berühmt ist die Geschichte, wie die Spinne Anansi die Geschichten des Himmelsgottes Nyame kaufte. Dafür musste sie vier Wesen bringen: die Pythonschlange Onini, die Hornissen Mmoboro, den Leoparden Osebo und die Zwergin Mmoatia. Für Mmoatia baute Anansi eine Holzpuppe, bestrich sie mit klebrigem Harz und legte ihr Yams in den Schoß. Mmoatia aß den Yams, ärgerte sich, dass die Puppe nicht antwortete, schlug zu und blieb kleben.",
+        "today": "Seitdem heißen die Geschichten, so erzählt man, »Spinnengeschichten«. Die Anansi-Geschichten wurden mit versklavten Menschen bis in die Karibik getragen und werden heute weltweit erzählt.",
+        "think_about_it": "Mmoatia bleibt kleben, weil sie wütend auf eine Puppe wird. Was lehrt die Geschichte über Ärger?"
+      },
+      "en": {
+        "summary": "Mmoatia are little beings from the traditions of the Akan in Ghana, often translated as dwarfs or fairies. In Akan belief the forest belongs to the mmoatia as well as to gods and other beings.",
+        "origin_and_history": "Popular descriptions say they are about 30 centimetres tall, have feet that point backwards and can make themselves invisible. Some stories say they communicate by whistling and taught gifted healers the powers of plants.",
+        "stories_and_traits": "A famous story tells how the spider Anansi bought the stories of the sky god Nyame. For this he had to bring four beings: the python Onini, the hornets Mmoboro, the leopard Osebo and the dwarf Mmoatia. For Mmoatia Anansi made a wooden doll, smeared it with sticky gum and put yams in its lap. Mmoatia ate the yams, got angry that the doll did not answer, struck it and got stuck.",
+        "today": "Since then, the story goes, the tales have been called 'spider stories'. The Anansi stories were carried to the Caribbean by enslaved people and are told all over the world today.",
+        "think_about_it": "Mmoatia gets stuck because she becomes angry at a doll. What does the story teach about anger?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Anansi",
+      "https://en.wikipedia.org/wiki/Tar-Baby",
+      "https://en.wikipedia.org/wiki/Akan_religion",
+      "https://mythlok.com/beings/mmoatia/"
+    ],
+    "korrekturen": "Keine eigene Wikipedia-Seite. Anansi-Geschichte (vier Aufgaben, Onini, Mmoboro, Osebo, Mmoatia) aus »Anansi« (nach Rattray 1930); Klebepuppe mit Yams aus »Tar-Baby« (dort ohne Beleg markiert). Aussehen, Pfiffe und Heilpflanzenwissen nur von mythlok.com (populäre Seite) und darum als »volkstümliche Beschreibungen« formuliert. Bananen als Gabe nicht belegt; weggelassen. Dünne Quelle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Womit fängt Anansi in der Geschichte die Mmoatia?",
+          "en": "In the story, what does Anansi catch the mmoatia with?"
+        },
+        "antworten": {
+          "de": [
+            "Mit einer klebrigen Puppe und Yams",
+            "Mit einem Netz aus Spinnenseide",
+            "Mit einem Lied"
+          ],
+          "en": [
+            "With a sticky doll and yams",
+            "With a net of spider silk",
+            "With a song"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wessen Geschichten wollte Anansi kaufen?",
+          "en": "Whose stories did Anansi want to buy?"
+        },
+        "antworten": {
+          "de": [
+            "Die des Himmelsgottes Nyame",
+            "Die des Leoparden Osebo",
+            "Die des Flussgeistes"
+          ],
+          "en": [
+            "Those of the sky god Nyame",
+            "Those of the leopard Osebo",
+            "Those of the river spirit"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Im Wald pfeift es von links, dann von rechts. Die winzigen Fußspuren im Schlamm zeigen in die falsche Richtung.",
+      "en": "In the forest there is whistling from the left, then from the right. The tiny footprints in the mud point the wrong way."
+    },
+    "gruss": {
+      "de": "Fiiiep! Eine kleine Gestalt erscheint aus dem Nichts. »Ich lass mich nicht noch einmal reinlegen! Du bekommst ein Rätsel.«",
+      "en": "Tweeet! A small figure appears out of nowhere. 'I won't be tricked again! You get a riddle.'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Es gehört dir, aber andere benutzen es viel öfter als du. Was ist es?",
+        "en": "It belongs to you, but others use it far more often than you do. What is it?"
+      },
+      "antworten": {
+        "de": [
+          "Dein Name",
+          "Dein Schatten",
+          "Deine Schuhe"
+        ],
+        "en": [
+          "Your name",
+          "Your shadow",
+          "Your shoes"
+        ]
+      },
+      "geloest": {
+        "de": "Dein Name! Klug bist du, klüger als Anansi. Geh nur, ich verrate dir keinen Pfad in die Irre.",
+        "en": "Your name! You're clever, cleverer than Anansi. Go on, I won't whistle you down the wrong path."
+      },
+      "falsch": {
+        "de": "Fiep, falsch! Wie rufen dich denn deine Freunde?",
+        "en": "Tweet, wrong! What do your friends call you?"
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "adze-obayifo": {
+    "name": {
+      "de": "Adze / Obayifo",
+      "en": "Adze / Obayifo"
+    },
+    "hintergrund": {
+      "de": "Hexengestalten Westafrikas, die nachts als Glühwürmchen oder Leuchtkugel umherziehen sollen. Der Verdacht traf oft Unschuldige.",
+      "en": "Witch figures of West Africa said to roam at night as a firefly or glowing ball. Suspicion often fell on innocent people."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Adze und Obayifo sind zwei ähnliche Gestalten aus Westafrika. Die Adze stammt aus der Überlieferung der Ewe in Togo und Ghana, der Obayifo aus der der Akan, besonders der Ashanti.",
+        "origin_and_history": "Die Adze soll in der Wildnis die Gestalt eines Glühwürmchens haben und nachts durch Schlüssellöcher und Ritzen in Häuser schlüpfen, um Schlafenden zu schaden. Wird sie gefangen, verwandelt sie sich in einen Menschen. Der Obayifo zieht nachts als Kugel aus leuchtendem Licht umher und soll auch den Saft aus Früchten stehlen.",
+        "stories_and_traits": "Beide Gestalten sollen in gewöhnlichen Menschen wohnen können. Darum wurden Menschen verdächtigt, Hexen zu sein: oft Frauen, alte Menschen, wenn junge starben, oder Arme, die angeblich die Reichen beneideten. Solche Verdächtigungen führten zur Ausgrenzung.",
+        "today": "Fachleute vermuten, dass hinter der Angst vor der Adze auch Mücken und Malaria stecken könnten, die nachts ins Haus kommen und Krankheit bringen.",
+        "think_about_it": "Hinter der Adze könnten Mücken und Malaria stecken. Wie hilft Wissen über Krankheiten, falsche Verdächtigungen zu verhindern?"
+      },
+      "en": {
+        "summary": "Adze and obayifo are two similar figures from West Africa. The adze comes from the traditions of the Ewe in Togo and Ghana, the obayifo from those of the Akan, especially the Ashanti.",
+        "origin_and_history": "In the wild the adze is said to take the form of a firefly and to slip into houses at night through keyholes and cracks to harm sleepers. If caught, it turns into a human. The obayifo travels at night as a ball of glowing light and is also said to steal the juice from fruit.",
+        "stories_and_traits": "Both figures are said to be able to live inside ordinary people. So people were suspected of being witches: often women, old people when young ones died, or poor people who supposedly envied the rich. Such suspicions led to exclusion.",
+        "today": "Experts suspect that mosquitoes and malaria, which come into the house at night and bring illness, may lie behind the fear of the adze.",
+        "think_about_it": "Mosquitoes and malaria might be behind the adze. How does knowledge about diseases help to prevent false suspicions?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Adze_(folklore)",
+      "https://en.wikipedia.org/wiki/Obayifo"
+    ],
+    "korrekturen": "Begegnung von duel auf riddle geändert: Der Glaube richtete sich gegen echte Menschen, die als Hexen verdächtigt und ausgegrenzt wurden (wie Buda). Korrigiert: Die Adze schadet laut Quelle Schlafenden allgemein, nicht nur Kindern; der Obayifo stiehlt Saft aus Früchten, nicht Ernte. Bestätigt: Glühwürmchen, Leuchtkugel, Besessenheit. Blut weggelassen. Dünne Quelle: zwei kurze Artikel.",
+    "fsk": 12,
+    "fsk_grund": "Hexenglaube und Verdächtigung von Menschen als Thema.",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "In welcher Gestalt zieht die Adze umher?",
+          "en": "In what form does the adze roam?"
+        },
+        "antworten": {
+          "de": [
+            "Als Glühwürmchen",
+            "Als Eule",
+            "Als Schlange"
+          ],
+          "en": [
+            "As a firefly",
+            "As an owl",
+            "As a snake"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was könnte laut Fachleuten hinter der Angst vor der Adze stecken?",
+          "en": "According to experts, what might be behind the fear of the adze?"
+        },
+        "antworten": {
+          "de": [
+            "Mücken und Malaria",
+            "Erdbeben",
+            "Giftige Pilze"
+          ],
+          "en": [
+            "Mosquitoes and malaria",
+            "Earthquakes",
+            "Poisonous mushrooms"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Eine Mutter stopft Tücher in die Ritzen der Tür und sagt, nachts dürfe kein einziges Licht hereinfliegen.",
+      "en": "A mother stuffs cloths into the cracks in the door and says not a single light may fly in at night."
+    },
+    "gruss": {
+      "de": "Ein Glühwürmchen tanzt vor deiner Nase. Dann flüstert es: »Wenn du mich erkennst, darfst du gehen.«",
+      "en": "A firefly dances in front of your nose. Then it whispers: 'If you know what I am, you may go.'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich leuchte in der Nacht, bin aber kein Stern und keine Lampe. Ich fliege, bin aber kein Vogel. Was bin ich?",
+        "en": "I glow at night, but I am no star and no lamp. I fly, but I am no bird. What am I?"
+      },
+      "antworten": {
+        "de": [
+          "Ein Glühwürmchen",
+          "Der Mond",
+          "Eine Fledermaus"
+        ],
+        "en": [
+          "A firefly",
+          "The moon",
+          "A bat"
+        ]
+      },
+      "geloest": {
+        "de": "Ein Glühwürmchen … Du hast mich erkannt. Dann flieg ich lieber weiter.",
+        "en": "A firefly ... You've recognised me. Then I'd better fly on."
+      },
+      "falsch": {
+        "de": "Falsch! Schau doch genau hin, wer da vor dir leuchtet.",
+        "en": "Wrong! Look closely at who is glowing in front of you."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "eloko": {
+    "name": {
+      "de": "Eloko",
+      "en": "Eloko"
+    },
+    "hintergrund": {
+      "de": "Zwergenhafte Waldgeister der Mongo im Kongo, mit Gras statt Haaren und einem Glöckchen, dessen Klang Menschen verzaubert.",
+      "en": "Dwarf-like forest spirits of the Mongo in Congo, with grass instead of hair and a little bell whose sound bewitches people."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Eloko (Mehrzahl Biloko) ist ein Wort in der Sprache der Mongo-Nkundo für ein zwergenhaftes Waldwesen im Zentrum der heutigen Demokratischen Republik Kongo. Man glaubt, Biloko seien Geister von Ahnen, die einen Groll hegen.",
+        "origin_and_history": "Biloko wohnen in hohlen Bäumen tief im Regenwald und tragen nur Blätter. Auf ihrem Körper wächst Gras statt Haaren. Sie haben stechende Augen, lange Krallen und ein riesiges Maul.",
+        "stories_and_traits": "Biloko tragen kleine Glöckchen, deren Klang Vorübergehende verzaubern soll. Gegen diesen Zauber hilft ein Amulett. Nur furchtlose Jäger wagen sich in den tiefen Wald. Eine bekannte Erzählung handelt von einer Jägersfrau, die die Warnung ihres Mannes vor dem Glöckchen nicht beachtet, und endet traurig.",
+        "today": "Biloko erscheinen in modernen Fantasy-Romanen, etwa in Marlon James' Romanreihe »Dark Star«.",
+        "think_about_it": "Die Jägersfrau hört nicht auf die Warnung vor dem Glöckchen. Wann ist es klug, auf eine Warnung zu hören, auch wenn man sie nicht versteht?"
+      },
+      "en": {
+        "summary": "Eloko (plural biloko) is a word in the Mongo-Nkundo language for a dwarf-like forest being in the centre of today's Democratic Republic of the Congo. Biloko are believed to be spirits of ancestors who hold a grudge.",
+        "origin_and_history": "Biloko live in hollow trees deep in the rainforest and wear only leaves. Grass grows on their bodies instead of hair. They have piercing eyes, long claws and a huge mouth.",
+        "stories_and_traits": "Biloko carry little bells whose sound is said to bewitch passers-by. An amulet protects against this magic. Only fearless hunters dare to go into the deep forest. A well-known tale is about a hunter's wife who ignores her husband's warning about the bell, and it ends sadly.",
+        "today": "Biloko appear in modern fantasy novels, for example in Marlon James's 'Dark Star' series.",
+        "think_about_it": "The hunter's wife does not listen to the warning about the bell. When is it wise to heed a warning even if you don't understand it?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Eloko"
+    ],
+    "korrekturen": "Entwurf bestätigt (Mongo, Kongo, Gras und Blätter, Glöckchen, grollende Ahnengeister, Amulette der Jäger). Korrigiert: Mehrzahl »Biloko«, nicht »Elokos«. Begegnung von duel auf riddle geändert: Biloko gelten als Ahnengeister einer lebenden Tradition. Das Ende der Jägersfrau-Erzählung nur angedeutet.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wie lautet die Mehrzahl von Eloko?",
+          "en": "What is the plural of eloko?"
+        },
+        "antworten": {
+          "de": [
+            "Biloko",
+            "Elokos",
+            "Maloko"
+          ],
+          "en": [
+            "Biloko",
+            "Elokos",
+            "Maloko"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Womit verzaubern die Biloko Vorübergehende?",
+          "en": "What do the biloko bewitch passers-by with?"
+        },
+        "antworten": {
+          "de": [
+            "Mit einem Glöckchen",
+            "Mit einer Flöte",
+            "Mit einem Spiegel"
+          ],
+          "en": [
+            "With a little bell",
+            "With a flute",
+            "With a mirror"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Tief im Wald klingelt leise ein Glöckchen. Ein Jäger hält sich die Ohren zu und greift nach seinem Amulett.",
+      "en": "Deep in the forest a little bell rings softly. A hunter covers his ears and reaches for his amulet."
+    },
+    "gruss": {
+      "de": "Kling, kling … Aus einem hohlen Baum tritt ein kleines Wesen in Blättern. Gras wächst auf seinem Kopf.",
+      "en": "Ding, ding ... A small being dressed in leaves steps out of a hollow tree. Grass grows on its head."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe eine Zunge, kann aber nichts schmecken. Ich rufe laut, habe aber keinen Mund. Was bin ich?",
+        "en": "I have a tongue but cannot taste. I call out loud but have no mouth. What am I?"
+      },
+      "antworten": {
+        "de": [
+          "Eine Glocke",
+          "Ein Frosch",
+          "Eine Trommel"
+        ],
+        "en": [
+          "A bell",
+          "A frog",
+          "A drum"
+        ]
+      },
+      "geloest": {
+        "de": "Eine Glocke. Du hast gut zugehört. Geh, mein Klang soll dich heute nicht halten.",
+        "en": "A bell. You listened well. Go, my ringing shall not hold you today."
+      },
+      "falsch": {
+        "de": "Falsch. Kling, kling … hör genau hin.",
+        "en": "Wrong. Ding, ding ... listen carefully."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "kishi": {
+    "name": {
+      "de": "Kishi",
+      "en": "Kishi"
+    },
+    "hintergrund": {
+      "de": "Unhold aus Erzählungen der Ambundu in Angola, mit langem, wirrem Haar vor dem Gesicht. Manche Geschichten geben ihm mehrere Köpfe.",
+      "en": "Ogre from tales of the Ambundu in Angola, with long, tangled hair over its face. Some stories give it several heads."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Ein Kishi (Mehrzahl Makishi) ist ein Unhold aus den Erzählungen der Ambundu in Angola. Er wird als gefährliches Wesen mit langem, verfilztem Haar beschrieben, das ihm übers Gesicht fällt, und oft mit mehreren Köpfen.",
+        "origin_and_history": "Viele dieser Erzählungen schrieb der Schweizer Missionar Héli Chatelain 1894 in seinem Buch »Folk-tales of Angola« auf. Das Wort »kishi«, »nkishi« oder »mukisi« bedeutet in mehreren Bantusprachen des Kongo, Angolas und Sambias »Geist«.",
+        "stories_and_traits": "In einer Sage hat ein Kishi-Häuptling die Fähigkeit, einen abgeschlagenen Kopf nachwachsen zu lassen. In der Heldensage von Sudika-mbambi zerstören Makishi das Dorf von Kimanaueze, und der Held zieht gegen sie aus. Andere Beschreibungen nennen den Kishi einen Dämon mit zwei Gesichtern.",
+        "today": "Makishi gehören zu den bekanntesten Unholden der Volkserzählungen Angolas und tauchen in Sammlungen afrikanischer Sagen auf.",
+        "think_about_it": "Der Kishi wird mal mit vielen Köpfen, mal mit zwei Gesichtern beschrieben. Warum verändern sich Wesen, wenn Geschichten lange weitererzählt werden?"
+      },
+      "en": {
+        "summary": "A kishi (plural makishi) is an ogre from the tales of the Ambundu in Angola. It is described as a dangerous being with long, matted hair falling over its face, and often with several heads.",
+        "origin_and_history": "Many of these tales were written down by the Swiss missionary Héli Chatelain in 1894 in his book 'Folk-tales of Angola'. The word 'kishi', 'nkishi' or 'mukisi' means 'spirit' in several Bantu languages of Congo, Angola and Zambia.",
+        "stories_and_traits": "In one legend a kishi chief can regrow a head that has been cut off. In the hero tale of Sudika-mbambi, makishi destroy Kimanaueze's village, and the hero sets out against them. Other descriptions call the kishi a two-faced demon.",
+        "today": "Makishi are among the best-known ogres of Angolan folk tales and appear in collections of African legends.",
+        "think_about_it": "The kishi is sometimes described with many heads, sometimes with two faces. Why do beings change when stories are retold for a long time?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Kishi_(folklore)",
+      "https://en.wikipedia.org/w/index.php?search=Kishi"
+    ],
+    "korrekturen": "URL »Kishi_(mythology)« gibt es nicht; gelesen wurde »Kishi (folklore)«. Widersprochen: Das schöne Menschengesicht vorn und das Hyänengesicht hinten, das Anlocken junger Frauen und das Nicht-Drehen-Können des Kopfes stehen nicht in der Quelle; weggelassen. Die Begriffsklärungsseite nennt »zweigesichtiger Dämon«. Ergänzt: Makishi, Chatelain 1894, Sudika-mbambi. Menschenfressen weggelassen. Dünne Quelle.",
+    "fsk": 12,
+    "fsk_grund": "Gefährlicher Unhold, der Dörfer zerstört; ohne Einzelheiten.",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wie lautet die Mehrzahl von Kishi?",
+          "en": "What is the plural of kishi?"
+        },
+        "antworten": {
+          "de": [
+            "Makishi",
+            "Kishis",
+            "Bikishi"
+          ],
+          "en": [
+            "Makishi",
+            "Kishis",
+            "Bikishi"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was bedeutet das Wort »kishi« in mehreren Bantusprachen?",
+          "en": "What does the word 'kishi' mean in several Bantu languages?"
+        },
+        "antworten": {
+          "de": [
+            "Geist",
+            "Hyäne",
+            "König"
+          ],
+          "en": [
+            "Spirit",
+            "Hyena",
+            "King"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Ein Erzähler am Feuer verstummt, als hinter den Hütten etwas mit langem, wirrem Haar vorbeihuscht.",
+      "en": "A storyteller at the fire falls silent as something with long, tangled hair scurries past behind the huts."
+    },
+    "gruss": {
+      "de": "Das wirre Haar teilt sich, und darunter grinst ein Gesicht. Dann noch eins.",
+      "en": "The tangled hair parts, and beneath it a face grins. Then another."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  }
+}
