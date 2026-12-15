@@ -1,0 +1,623 @@
+[
+ {
+  "id": "pegasus",
+  "eintrag": {
+   "name": "Pegasus",
+   "native": null,
+   "culture": "Greek",
+   "category": "winged horse",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Winged horse born from Medusa's blood, ridden by Bellerophon.",
+   "stands_for": "Poetic inspiration.",
+   "interpretations": [
+    "His hoof struck the spring Hippocrene, source of poets' inspiration."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "pegasus",
+   "class": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 7,
+    "elu": 7,
+    "ali": 4,
+    "int": 5,
+    "soc": 2
+   },
+   "map": {
+    "region": "sky",
+    "area": "clouds"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Winged horse born from Medusa's blood; his hoof struck the Hippocrene spring.",
+   "wiki": {
+    "summary": "Pegasus is the winged horse of Greek mythology.",
+    "origin_and_history": "He is a child of Poseidon and sprang from Medusa when Perseus beheaded her.",
+    "stories_and_traits": "With a stroke of his hoof he made the spring Hippocrene, sacred to the Muses. The hero Bellerophon rode him, but was thrown when he tried to fly to Olympus.",
+    "today": "A constellation and many company logos carry his name or image.",
+    "think_about_it": "Where would you fly, and where should you not?",
+    "sources": [
+     "https://worldhistory.org/Pegasus"
+    ]
+   },
+   "cat": "beast"
+  }
+ },
+ {
+  "id": "sleipnir",
+  "eintrag": {
+   "name": "Sleipnir",
+   "native": null,
+   "culture": "Norse",
+   "category": "eight-legged horse",
+   "region_group": "Europe",
+   "region": "norse",
+   "description": "Odin's eight-legged horse, born of Loki.",
+   "stands_for": "Speed between worlds.",
+   "interpretations": [
+    "Eight legs may relate to funeral bearers carrying a coffin, one common proposal."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "sleipnir",
+   "class": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 6,
+    "phy": 8,
+    "elu": 6,
+    "ali": 4,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "sky",
+    "area": "clouds"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Odin's eight-legged horse, the fastest of all, who can cross sky and underworld.",
+   "wiki": {
+    "summary": "Sleipnir is the eight-legged horse of the god Odin, said to be the best of all horses.",
+    "origin_and_history": "The Prose Edda tells how he was born. A builder offered to build the gods a wall, helped by his stallion. Loki, in the shape of a mare, lured the stallion away, and later gave birth to Sleipnir.",
+    "stories_and_traits": "Sleipnir carries Odin over land, sea and sky and even into the realm of the dead. In one tale, the god Hermod borrows him to ride to the underworld and ask for the dead god Baldr to be returned.",
+    "today": "The eight legs have made him a popular figure in fantasy. Some scholars link the eight legs to the four bearers of a coffin, but that is only one idea.",
+    "think_about_it": "Why might a horse with eight legs be the right companion for a god who travels between worlds?",
+    "sources": []
+   },
+   "cat": "beast"
+  }
+ },
+ {
+  "id": "valkyrie",
+  "eintrag": {
+   "name": "Valkyries",
+   "native": null,
+   "culture": "Norse",
+   "category": "battle spirits",
+   "region_group": "Europe",
+   "region": "norse",
+   "description": "Female figures who choose the slain and escort them to Valhalla.",
+   "stands_for": "Fate on the battlefield.",
+   "interpretations": [
+    "Early sources show them as both fierce and tender; Wagner reshaped their popular image."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "valkyrie",
+   "class": "divine",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 7,
+    "elu": 6,
+    "ali": 1,
+    "int": 7,
+    "soc": 5
+   },
+   "map": {
+    "region": "sky",
+    "area": "heavens"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Choosers of the slain who serve Odin.",
+   "wiki": {
+    "summary": "Valkyries are women of Norse myth who choose which warriors die in battle.",
+    "origin_and_history": "Their name means 'chooser of the slain'. They serve the god Odin.",
+    "stories_and_traits": "They bring fallen heroes to Valhalla, where the warriors fight by day and feast by night. Early images are grim; later ones are radiant warriors.",
+    "today": "Wagner's 'Ride of the Valkyries' and Marvel films made them famous.",
+    "think_about_it": "Why might warriors have wanted to believe someone would choose them?",
+    "sources": [
+     "https://worldhistory.org/Valkyrie"
+    ]
+   },
+   "cat": "celestial"
+  }
+ },
+ {
+  "id": "huginn-muninn",
+  "eintrag": {
+   "name": "Huginn and Muninn",
+   "native": null,
+   "culture": "Norse",
+   "category": "ravens",
+   "region_group": "Europe",
+   "region": "norse",
+   "description": "Odin's ravens whose names mean thought and memory.",
+   "stands_for": "Mind and memory.",
+   "interpretations": [
+    "They fly out each day to report to Odin, a picture of intelligence-gathering."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "huginn-muninn",
+   "class": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 1,
+    "elu": 7,
+    "ali": 1,
+    "int": 9,
+    "soc": 4
+   },
+   "map": {
+    "region": "sky",
+    "area": "clouds"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Odin's two ravens, Thought and Memory, who fly the world each day and report back.",
+   "wiki": {
+    "summary": "Huginn and Muninn are the two ravens of the god Odin, whose names mean roughly \"thought\" and \"memory\".",
+    "origin_and_history": "They appear in the Poetic Edda and the Prose Edda, and ravens are also shown on Viking Age objects and on helmets.",
+    "stories_and_traits": "Each morning they fly across the world and return to whisper what they saw into Odin's ear. The Edda says Odin fears that Huginn might not come back, and fears even more for Muninn.",
+    "today": "The pair are used in the logos of companies, bands and games. They are a popular symbol of wisdom and of knowing what is going on.",
+    "think_about_it": "Odin fears more for Memory than for Thought. Why might he think losing memory is the greater loss?",
+    "names_and_differences": "Two ravens, one card. Huginn stands for thought and Muninn for memory.",
+    "sources": []
+   },
+   "cat": "beast"
+  }
+ },
+ {
+  "id": "skoll-hati",
+  "eintrag": {
+   "name": "Sköll and Hati",
+   "native": null,
+   "culture": "Norse",
+   "category": "sky wolves",
+   "region_group": "Europe",
+   "region": "norse",
+   "description": "Wolves that chase the sun and moon across the sky.",
+   "stands_for": "Eclipses and the fragility of day and night.",
+   "interpretations": [
+    "Their catching of the sun and moon is part of Ragnarök."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "skoll-hati",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 6,
+    "elu": 5,
+    "ali": -2,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "sky",
+    "area": "heavens"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Two wolves that chase the sun and the moon across the sky; at Ragnarok they catch them.",
+   "wiki": {
+    "summary": "Sköll and Hati are two wolves in Norse myth, one chasing the sun and the other the moon.",
+    "origin_and_history": "They are told about in the Poetic Edda and the Prose Edda. Hati is called the \"hater\" and Sköll \"treachery\" or \"mockery\", depending on the translation.",
+    "stories_and_traits": "Sköll runs after the sun goddess and Hati after the moon god. At Ragnarok they catch and swallow them and the world goes dark. Many cultures explain eclipses with stories of a creature that eats the sun or moon.",
+    "today": "The two wolves are popular in games and music. The chase is a simple way to explain day and night.",
+    "think_about_it": "Why would a story about two wolves be a good way to remember why the sky goes dark at an eclipse?",
+    "names_and_differences": "They are two separate wolves with separate roles, which we keep as one card. Sköll chases the sun; Hati chases the moon.",
+    "sources": []
+   },
+   "cat": "beast"
+  }
+ },
+ {
+  "id": "firebird",
+  "eintrag": {
+   "name": "Zhar-ptitsa",
+   "native": "Жар-птица",
+   "culture": null,
+   "category": "magic bird",
+   "region_group": "Russia and Siberia",
+   "region": "russia",
+   "description": "Glowing bird whose feather lights a room; heroes are sent to capture it.",
+   "stands_for": "The beautiful, hard-to-reach object of a quest.",
+   "interpretations": [
+    "Often a pretext that sends the youngest son on a journey, so the bird stands for desire and growth.",
+    "Stravinsky's ballet made it an international symbol."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "firebird",
+   "class": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 8,
+    "ali": 1,
+    "int": 4,
+    "soc": 2
+   },
+   "map": {
+    "region": "sky",
+    "area": "clouds"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Glowing bird whose single feather starts a dangerous quest.",
+   "wiki": {
+    "summary": "The Firebird is a glowing magical bird from Slavic fairy tales.",
+    "origin_and_history": "It belongs to the storytelling of Eastern Europe, where it lives in a faraway land.",
+    "stories_and_traits": "A single feather can light up a room. A hero often finds a feather and is sent to catch the bird, which brings him great trouble as well as fortune. In a well-known version it steals a tsar's golden apples.",
+    "today": "Igor Stravinsky's ballet The Firebird (1910) made it famous around the world.",
+    "think_about_it": "Would you pick up the glowing feather? Why or why not?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Firebird_(Slavic_folklore)"
+    ]
+   },
+   "cat": "beast"
+  }
+ },
+ {
+  "id": "alkonost",
+  "eintrag": {
+   "name": "Alkonost",
+   "native": "Алконост",
+   "culture": null,
+   "category": "bird-woman",
+   "region_group": "Russia and Siberia",
+   "region": "russia",
+   "description": "Bird-woman who sings of joy and whose song could make a person forget the world.",
+   "stands_for": "Joy and paradise.",
+   "interpretations": [
+    "Paired with Sirin as light and dark; name from the Greek halcyon (kingfisher)."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "alkonost",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 2,
+    "elu": 7,
+    "ali": 4,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "sky",
+    "area": "clouds"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Bird-woman who sings of joy and whose song could make a person forget the world.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "gamayun",
+  "eintrag": {
+   "name": "Gamayun",
+   "native": "Гамаюн",
+   "culture": null,
+   "category": "prophetic bird",
+   "region_group": "Russia and Siberia",
+   "region": "russia",
+   "description": "Bird-woman who knows the future and the origin of all things.",
+   "stands_for": "Prophecy and knowledge.",
+   "interpretations": [
+    "Vasnetsov's painting links Gamayun to the tragedy of the Russian people, showing how folklore shaped national art."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "gamayun",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 2,
+    "elu": 7,
+    "ali": 4,
+    "int": 9,
+    "soc": 3
+   },
+   "map": {
+    "region": "sky",
+    "area": "clouds"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Bird-woman who knows the future and the origin of all things.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "humay",
+  "eintrag": {
+   "name": "Humay",
+   "native": null,
+   "culture": "هما (Persia)",
+   "category": "fortune bird",
+   "region_group": "Middle East",
+   "region": "persia_and_arab_world",
+   "description": "Legendary bird that never lands; whoever its shadow falls on is destined to rule.",
+   "stands_for": "Royal fortune.",
+   "interpretations": [
+    "Its image appears in Persian and Mughal court art, and the name Humayun means 'fortunate'."
+   ],
+   "sources": [],
+   "research_note": "Verify Persian sources."
+  },
+  "spiel": {
+   "creature_sim_id": "humay",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 2,
+    "elu": 9,
+    "ali": 5,
+    "int": 7,
+    "soc": 2
+   },
+   "map": {
+    "region": "sky",
+    "area": "clouds"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Legendary bird that never lands; whoever its shadow falls on is destined to rule.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "ziz",
+  "eintrag": {
+   "name": "Ziz",
+   "native": null,
+   "culture": "Jewish",
+   "category": "giant bird",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Giant bird whose wings are said to block the sun, tied to a verse in Psalm 50.",
+   "stands_for": "Cosmic order and divine protection of the sky.",
+   "interpretations": [
+    "Paired in midrash with Leviathan and Behemoth as rulers of sky, sea and land."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "ziz",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 9,
+    "elu": 3,
+    "ali": 2,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "sky",
+    "area": "clouds"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Giant bird whose wings are said to block the sun, tied to a verse in Psalm 50.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "pari",
+  "eintrag": {
+   "name": "Pari",
+   "native": null,
+   "culture": "Hunza, Chitral and Gilgit-Baltistan",
+   "category": "mountain fairy",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Beautiful mountain fairies of northern Pakistan who live in high places and may help or harm.",
+   "stands_for": "The high mountains as sacred and dangerous.",
+   "interpretations": [
+    "Related to the Persian peri, shaped by local mountain life."
+   ],
+   "sources": [],
+   "research_note": "Check Hunza and Chitral ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "pari",
+   "class": "wild",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 2,
+    "elu": 8,
+    "ali": 3,
+    "int": 7,
+    "soc": 4
+   },
+   "map": {
+    "region": "sky",
+    "area": "heavens"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Graceful winged beings, often opposed to the divs.",
+   "wiki": {
+    "summary": "A pari (peri) is a beautiful winged being of Persian tradition.",
+    "origin_and_history": "The name comes from Middle Persian, and its link to the English word 'fairy' is disputed.",
+    "stories_and_traits": "Paris live in societies of their own and are often contrasted with the ugly divs. They can be helpful but also carry people off or punish wrongdoing.",
+    "today": "The tale of Prince Ahmad and Pari Banu and Thomas Moore's poetry brought them to European readers.",
+    "think_about_it": "Does being beautiful make a character good? Find a story where it does not.",
+    "sources": [
+     "https://www.wikiwand.com/en/articles/Peri"
+    ]
+   },
+   "cat": "fae"
+  }
+ },
+ {
+  "id": "tulpar",
+  "eintrag": {
+   "name": "Tulpar",
+   "native": null,
+   "culture": "Turkic and Central Asian",
+   "category": "winged horse",
+   "region_group": "Central Asia and Mongolia",
+   "region": "central_asia_turkic_mongolia",
+   "description": "Winged horse of Central Asian lore, a symbol of speed and freedom.",
+   "stands_for": "Freedom and noble spirit.",
+   "interpretations": [
+    "Appears in state symbols in Kazakhstan; similar to Pegasus."
+   ],
+   "sources": [],
+   "research_note": "Thin sourcing in my entry; names and spellings vary across languages. Check epic traditions and ethnographic studies."
+  },
+  "spiel": {
+   "creature_sim_id": "tulpar",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 6,
+    "elu": 5,
+    "ali": 5,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "sky",
+    "area": "clouds"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Winged horse of Central Asian lore, a symbol of speed and freedom.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "garuda",
+  "eintrag": {
+   "name": "Garuda",
+   "native": "गरुड़",
+   "culture": null,
+   "category": "bird king",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "Eagle-like bird who carries Vishnu and eats snakes; national symbol in Indonesia and Thailand.",
+   "stands_for": "Speed, loyalty and the conquest of poison.",
+   "interpretations": [
+    "His feud with the nagas is read as the clash between sky and earth powers or as rival cults.",
+    "Became a royal emblem across Southeast Asia."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "garuda",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 9,
+    "elu": 5,
+    "ali": 4,
+    "int": 8,
+    "soc": 2
+   },
+   "map": {
+    "region": "sky",
+    "area": "clouds"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Eagle-like bird who carries Vishnu and eats snakes; national symbol in Indonesia and Thailand.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "gandharva-and-apsara",
+  "eintrag": {
+   "name": "Gandharva and Apsara",
+   "native": "गन्धर्व / अप्सरा",
+   "culture": null,
+   "category": "celestial beings",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "Heavenly musicians and dancers who entertain the gods and sometimes seduce sages.",
+   "stands_for": "Art, beauty and the test of ascetic discipline.",
+   "interpretations": [
+    "Apsaras sent to break a sage's penance show the tension between desire and renunciation; also a divine source for the performing arts."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "gandharva-and-apsara",
+   "class": "divine",
+   "cat": "celestial",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 1,
+    "elu": 7,
+    "ali": 4,
+    "int": 7,
+    "soc": 7
+   },
+   "map": {
+    "region": "sky",
+    "area": "heavens"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Heavenly musicians and dancers who entertain the gods and sometimes seduce sages.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ }
+]

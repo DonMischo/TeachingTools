@@ -1,0 +1,592 @@
+[
+ {
+  "id": "kinnara",
+  "eintrag": {
+   "name": "Kinnara",
+   "native": "किन्नर",
+   "culture": null,
+   "category": "celestial hybrid",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "Half-bird or half-horse musical beings known for devoted love.",
+   "stands_for": "Devotion and harmony.",
+   "interpretations": [
+    "Appear in Buddhist tales and temple art as models of faithful love; the term is also used in modern India for a third-gender community, a distinct sense."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "kinnara",
+   "class": "divine",
+   "cat": "celestial",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 2,
+    "elu": 6,
+    "ali": 4,
+    "int": 5,
+    "soc": 5
+   },
+   "map": {
+    "region": "sky",
+    "area": "heavens"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Half-bird or half-horse musical beings known for devoted love.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "qilin",
+  "eintrag": {
+   "name": "Qilin",
+   "native": "麒麟",
+   "culture": null,
+   "category": "auspicious beast",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Gentle hoofed chimera with a single horn or two, scales and a mane; walks without trampling grass.",
+   "stands_for": "Benevolence, wise rule and the arrival of a sage.",
+   "interpretations": [
+    "Said to appear at the birth or death of a sage; Confucius is linked to its capture or death legend.",
+    "When a giraffe was brought by Zheng He's fleet, it was presented as a qilin to endorse the emperor's legitimacy."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "qilin",
+   "class": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 6,
+    "elu": 9,
+    "ali": 5,
+    "int": 8,
+    "soc": 2
+   },
+   "map": {
+    "region": "sky",
+    "area": "clouds"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Gentle omen beast that harms no living thing and judges the guilty.",
+   "wiki": {
+    "summary": "The qilin is a gentle, hoofed creature of Chinese mythology that brings good omens.",
+    "origin_and_history": "It is mentioned in very old Chinese poetry. In 1414 a giraffe brought to the Ming court was taken to be a qilin.",
+    "stories_and_traits": "It often has a dragon-like head, scales and the body of a deer or ox. Its appearance was said to announce a wise ruler or sage.",
+    "today": "It stands for good fortune and appears in dances at New Year and weddings.",
+    "think_about_it": "If you saw a strange animal for the first time, which story creature might you take it for?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Qilin"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ },
+ {
+  "id": "hundun",
+  "eintrag": {
+   "name": "Hundun",
+   "native": "混沌",
+   "culture": null,
+   "category": "primordial being",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Shapeless, faceless being with no apertures; in Zhuangzi, friends drill seven holes into it and it dies. Also listed among the Four Perils.",
+   "stands_for": "Primordial chaos and undifferentiated unity.",
+   "interpretations": [
+    "The Zhuangzi story is often read as a critique of imposing human order and categories on a natural whole.",
+    "In other traditions it is one of four monsters banished by Emperor Shun, representing disorder at the edge of the realm."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "hundun",
+   "class": "wild",
+   "cat": "elemental",
+   "stars": 1,
+   "stats": {
+    "mag": 7,
+    "phy": 2,
+    "elu": 4,
+    "ali": 0,
+    "int": 1,
+    "soc": 1
+   },
+   "map": {
+    "region": "sky",
+    "area": "heavens"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Shapeless, faceless being with no apertures; in Zhuangzi, friends drill seven holes into it and it dies. Also listed among the Four Perils.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "tiangou",
+  "eintrag": {
+   "name": "Tiangou",
+   "native": "天狗",
+   "culture": null,
+   "category": "celestial beast",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "'Heavenly dog' that swallows the sun or moon during eclipses and falls as a meteor or comet-like omen.",
+   "stands_for": "Disruption of the heavens.",
+   "interpretations": [
+    "Drums and noise were used to scare it away during eclipses.",
+    "The same characters are read 'tengu' in Japan, where the figure changed into a mountain goblin; the two share a name rather than a form."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "tiangou",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 7,
+    "elu": 5,
+    "ali": -2,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "sky",
+    "area": "heavens"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "'Heavenly dog' that swallows the sun or moon during eclipses and falls as a meteor or comet-like omen.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "samjoko",
+  "eintrag": {
+   "name": "Samjoko",
+   "native": null,
+   "culture": "삼족오 (Korea, Goguryeo)",
+   "category": "sun bird",
+   "region_group": "East Asia",
+   "region": "korea",
+   "description": "Three-legged crow in Goguryeo art, linked to the sun.",
+   "stands_for": "The sun and royal legitimacy.",
+   "interpretations": [
+    "Related to wider East Asian sun-crow myths; used today as a symbol of national heritage."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "samjoko",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 6,
+    "ali": 4,
+    "int": 5,
+    "soc": 1
+   },
+   "map": {
+    "region": "sky",
+    "area": "clouds"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Three-legged crow in Goguryeo art, linked to the sun.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "yinglong",
+  "eintrag": {
+   "name": "Yinglong",
+   "native": null,
+   "culture": "China",
+   "category": "winged dragon",
+   "region_group": "East Asia",
+   "region": "more_china",
+   "description": "Winged dragon that helped the Yellow Emperor and Yu the Great but became stuck on earth.",
+   "stands_for": "Rain and flood control.",
+   "interpretations": [
+    "Associated with rain and drought."
+   ],
+   "sources": [],
+   "research_note": "Check Shan Hai Jing and later accounts for the drought and rain details."
+  },
+  "spiel": {
+   "creature_sim_id": "yinglong",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 9,
+    "elu": 4,
+    "ali": 2,
+    "int": 7,
+    "soc": 0
+   },
+   "map": {
+    "region": "sky",
+    "area": "clouds"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Winged dragon that helped the Yellow Emperor and Yu the Great but became stuck on earth.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "long-chinese-dragon",
+  "eintrag": {
+   "name": "Long (Chinese dragon)",
+   "native": null,
+   "culture": "China",
+   "category": "dragon",
+   "region_group": "East Asia",
+   "region": "china_mainstream",
+   "description": "Serpentine, benevolent water-and-rain being, unlike the European dragon.",
+   "stands_for": "Imperial power, rain and good fortune.",
+   "interpretations": [
+    "Associated with the emperor; dragon kings rule the seas."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "long-chinese-dragon",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 8,
+    "elu": 4,
+    "ali": 5,
+    "int": 8,
+    "soc": 2
+   },
+   "map": {
+    "region": "sky",
+    "area": "clouds"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Serpentine, benevolent water-and-rain being, unlike the European dragon.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "impundulu",
+  "eintrag": {
+   "name": "Impundulu",
+   "native": null,
+   "culture": "Xhosa and Zulu",
+   "category": "lightning bird",
+   "region_group": "Africa",
+   "region": "southern_africa",
+   "description": "Large bird that brings lightning and thunder, sometimes a witch's familiar that drinks blood.",
+   "stands_for": "Storms and the danger of unnatural power.",
+   "interpretations": [
+    "Reflects awe of lightning storms on the highveld.",
+    "As a witch's familiar it is often connected with fears about women and sexual power."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "impundulu",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 5,
+    "elu": 6,
+    "ali": -2,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "sky",
+    "area": "clouds"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Large bird that brings lightning and thunder, sometimes a witch's familiar that drinks blood.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mothman",
+  "eintrag": {
+   "name": "Mothman",
+   "native": null,
+   "culture": "Point Pleasant, West Virginia",
+   "category": "cryptid",
+   "region_group": "Modern folklore",
+   "region": "modern_folklore",
+   "description": "Winged, red-eyed figure reported in 1966–67, tied in legend to the Silver Bridge collapse.",
+   "stands_for": "Omens and disaster.",
+   "interpretations": [
+    "Sightings were reinterpreted after the 1967 collapse; owls and cranes have been suggested."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "mothman",
+   "class": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 5,
+    "elu": 8,
+    "ali": 0,
+    "int": 4,
+    "soc": 3
+   },
+   "map": {
+    "region": "sky",
+    "area": "heavens"
+   },
+   "encounter": "riddle",
+   "fsk": 12,
+   "fsk_reason": "real disaster with 46 dead",
+   "background": "Winged red-eyed figure later tied to the 1967 Silver Bridge collapse.",
+   "wiki": {
+    "summary": "Mothman is a winged figure with glowing red eyes, reported in West Virginia, USA.",
+    "origin_and_history": "The first reports came from the area of Point Pleasant in November 1966. A newspaper gave it a name inspired by Batman comics.",
+    "stories_and_traits": "In December 1967 the Silver Bridge collapsed and 46 people died. Some later claimed Mothman had been a warning, an idea spread by a 1975 book. The collapse was caused by a failed part of the bridge.",
+    "today": "Point Pleasant has a Mothman statue and an annual festival.",
+    "think_about_it": "Why do people look for warnings after a disaster has happened?",
+    "sources": [
+     "https://www.history.com/articles/mothman-legend"
+    ]
+   },
+   "cat": "cryptid"
+  }
+ },
+ {
+  "id": "airavata",
+  "eintrag": {
+   "name": "Airavata",
+   "native": "ऐरावत",
+   "culture": "Hindu",
+   "category": "celestial elephant",
+   "region_group": "South Asia",
+   "region": "india",
+   "description": "White elephant mount of Indra, born from the churning of the ocean; linked to clouds and rain.",
+   "stands_for": "Rain clouds and the power of kings.",
+   "interpretations": [
+    "Born from the churning of the ocean and ridden by the god Indra.",
+    "White elephants are tied to rain and royalty across South and Southeast Asia."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Airavata"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "airavata",
+   "class": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 9,
+    "elu": 4,
+    "ali": 4,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "sky",
+    "area": "clouds"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "White elephant mount of Indra, born from the churning of the ocean; linked to clouds and rain.",
+   "wiki": {
+    "summary": "Airavata is the great white elephant of Hindu mythology, the mount of Indra, king of the gods.",
+    "origin_and_history": "Texts tell his birth differently. In the Vishnu Purana he rises from the churning of the ocean of milk. Another work says he hatched from an eggshell over which the god Brahma sang.",
+    "stories_and_traits": "He is pure white and often shown with three heads and several tusks. He is linked with rain and clouds, carries Indra into battle and stands as a guardian at the entrance of Indra's heaven. He is also known in Jain tradition.",
+    "today": "In Thailand he is known as Erawan and appears widely in art and architecture.",
+    "think_about_it": "Why might an elephant be connected with rain clouds?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Airavata"
+    ]
+   },
+   "cat": "beast"
+  }
+ },
+ {
+  "id": "angel",
+  "eintrag": {
+   "name": "Angel",
+   "native": "מלאך",
+   "culture": "Jewish, Christian and Islamic",
+   "category": "celestial beings",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Messengers and servants of God, arranged in ranks in later theology; wings and halo come from art.",
+   "stands_for": "Messengers between the divine and people.",
+   "interpretations": [
+    "The Hebrew mal'akh and Greek angelos both mean \"messenger\".",
+    "Zoroastrian ideas about helper spirits may have influenced later Jewish views."
+   ],
+   "sources": [
+    "https://www.wikiwand.com/en/articles/Angel"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "angel",
+   "class": "divine",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 7,
+    "elu": 7,
+    "ali": 5,
+    "int": 8,
+    "soc": 4
+   },
+   "map": {
+    "region": "sky",
+    "area": "heavens"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Messengers and servants of God, arranged in ranks in later theology; wings and halo come from art.",
+   "wiki": {
+    "summary": "Angels are heavenly beings who serve God and carry messages, known in Judaism, Christianity, Islam and other faiths.",
+    "origin_and_history": "The word comes from Greek angelos, 'messenger', a translation of a Hebrew word with the same meaning. Zoroastrianism has related heavenly beings.",
+    "stories_and_traits": "Well-known names include Michael and Gabriel. Traditions differ on ranks, and on what angels are made of: light, in much of Islamic thought. The earliest known Christian picture of an angel has no wings; winged angels appear in the 4th century.",
+    "today": "Angels are part of living faiths and also a very common motif in art, from church paintings to greeting cards.",
+    "think_about_it": "Why do you think artists gave angels wings?",
+    "sources": [
+     "https://www.wikiwand.com/en/articles/Angel"
+    ]
+   },
+   "cat": "celestial"
+  }
+ },
+ {
+  "id": "moon-rabbit",
+  "eintrag": {
+   "name": "Moon Rabbit",
+   "native": null,
+   "culture": "Chinese, Japanese and Korean; Buddhist Jataka tale",
+   "category": "moon animal",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Pounds the elixir of life (in Japan and Korea, rice cake); honoured for self-sacrifice.",
+   "stands_for": "Sacrifice, and the patterns people see in the moon.",
+   "interpretations": [
+    "In Buddhist tales the hare gives itself to feed a hungry traveller and is placed on the moon.",
+    "Chinese and Korean stories show it pounding herbs or rice cakes."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Moon_rabbit"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "moon-rabbit",
+   "class": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 1,
+    "elu": 9,
+    "ali": 5,
+    "int": 5,
+    "soc": 2
+   },
+   "map": {
+    "region": "sky",
+    "area": "heavens"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Pounds the elixir of life (in Japan and Korea, rice cake); honoured for self-sacrifice.",
+   "wiki": {
+    "summary": "The Moon rabbit lives on the Moon, where people in many lands see its shape in the dark patches.",
+    "origin_and_history": "The story is told across Asia, and some Indigenous American cultures have similar tales.",
+    "stories_and_traits": "In China the rabbit pounds the elixir of life; in Japan and Korea it makes rice cakes. A Buddhist tale says a rabbit with nothing else to give offered itself as food, and was honoured with its picture on the Moon.",
+    "today": "China named its lunar rover Yutu, 'Jade Rabbit'.",
+    "think_about_it": "Look at a full moon. What shape do you see?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Moon_rabbit"
+    ]
+   },
+   "cat": "beast"
+  }
+ },
+ {
+  "id": "sylph",
+  "eintrag": {
+   "name": "Sylph",
+   "native": null,
+   "culture": "Paracelsus (16th century)",
+   "category": "air spirit",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Invisible beings of the air.",
+   "stands_for": "The element of air.",
+   "interpretations": [
+    "Paracelsus coined the name for his air elementals; folklore knew no such creature."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sylph"
+   ],
+   "research_note": "Literary or modern figure, not traditional folklore."
+  },
+  "spiel": {
+   "creature_sim_id": "sylph",
+   "class": "wild",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 1,
+    "elu": 9,
+    "ali": 2,
+    "int": 5,
+    "soc": 2
+   },
+   "map": {
+    "region": "sky",
+    "area": "clouds"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Invisible beings of the air.",
+   "wiki": {
+    "summary": "A sylph is a spirit of the air.",
+    "origin_and_history": "The scholar Paracelsus introduced the word in the 16th century as part of a system of four elemental spirits.",
+    "stories_and_traits": "His sylphs are invisible beings that move through air as we do. Later writers made them light and graceful.",
+    "today": "The ballet La Sylphide is well known, and 'sylph-like' means slender and graceful.",
+    "think_about_it": "Which being would you invent for each of the four elements?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Sylph"
+    ]
+   },
+   "cat": "elemental"
+  }
+ }
+]
