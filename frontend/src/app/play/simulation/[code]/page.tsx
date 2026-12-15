@@ -56,6 +56,7 @@ import Sonnensystem from "@/components/sonnensystem/Sonnensystem";
 import { PlayAlongSpieler } from "@/components/playalong/Spieler";
 import { KnallduellSpieler } from "@/components/knallduell/Spieler";
 import { ZettelSpieler } from "@/components/zettelbombe/Spieler";
+import Trainer from "@/components/vokabeln/Trainer";
 import Verkehr from "@/components/verkehr/Verkehr";
 import RockYourLife from "@/components/leben/RockYourLife";
 import Leviathan from "@/components/leviathan/Leviathan";
@@ -162,6 +163,8 @@ const TOOLS: Record<string, { title: string; icon: string; node: React.ReactNode
   knallduell: { title: "Knall-Duell", icon: "💥", node: null },
   // Zettelbombe: Live-Raum je Code (Melden, Flaggen) — Code und Gast-Token.
   zettelbombe: { title: "Zettelbombe", icon: "💣", node: null },
+  // Vokabeltrainer: Lehrwerk und Lernstand je Code (Trainer holt beides selbst).
+  vokabeln: { title: "Vokabeltrainer", icon: "🔤", node: null },
   // Die Ruhe-Safari läuft nur auf dem Beamer; wer den Code scannt, bekommt einen Hinweis.
   "ruhe-safari": {
     title: "Ruhe-Safari", icon: "🦒",
@@ -303,6 +306,8 @@ export default function SimulationJoinPage() {
           ? <div className="max-w-4xl mx-auto w-full"><KnallduellSpieler zugang={{ code, token: auth ? null : guest.token }} /></div>
         : session.tool_slug === "zettelbombe"
           ? <div className="max-w-2xl mx-auto w-full"><ZettelSpieler zugang={{ code, token: auth ? null : guest.token }} /></div>
+        : session.tool_slug === "vokabeln"
+          ? <div className="max-w-3xl mx-auto w-full"><Trainer code={code} token={auth ? null : guest.token} /></div>
         : session.tool_slug === "verkehr"
           ? <Verkehr zugang={{ code, token: guest.token }}
               // Wie beim Maus-Führerschein: Angemeldete je Konto, Gäste je Code und Gast-Id.

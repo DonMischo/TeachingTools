@@ -145,6 +145,17 @@ aktivitaeten:
       - "Ende, wenn alle Fragen gelöst oder übersprungen sind; mehr Fragen als Lernende: nur so viele wie Zettel da sind; Spät-Einsteiger bekommen einen freien Zettel"
       - "JSON-Vorlage: importieren (Datei oder eingefügt, alle Fehler auf einmal, nichts wird halb übernommen), exportieren und im Editor bearbeiten; Vorlage mit KI-Anleitung"
       - "Dashboard: angenommene Antworten, als falsch markierte, Meldungen, gesetzte und aufgehobene Flags, Verlauf je Person"
+  - id: vokabeln
+    name: Vokabeltrainer
+    typ: Üben
+    faehigkeiten: {use: [true, true], host: [true, false]}
+    kann:
+      - "Bibliothek: Sprache → Lehrwerk (nach Klassenstufe) → Kapitel; Kapitel lassen sich einzeln nachtragen, ein Lehrwerk darf leer beginnen"
+      - "Wörter mit Artikel, Formen und Beispiel sowie Sätze mit Lücken (Grammatik); Import aus Tabelle, Liste oder JSON, Export, Editor"
+      - "Wachsendes Wörterbuch: Vorgänger-Bände und Kapitel bis zum freigeschalteten Stand; Auswahl-Antworten stammen nur aus bekannten Wörtern"
+      - "Gedächtnismodell je Wort und Richtung (FSRS-artig): Falsches und Langsames kommt öfter, Sicheres seltener, dazwischen Erfolgskarten; Antwort zählt nach Richtigkeit und Zeit"
+      - "Sitzung mit QR: Klassenübersicht (Problemwörter, Verwechslungen, Grammatik, Kapitel); Lernende sehen Wörterbuch und eigenen Stand, keine Rangliste"
+      - "KI-Export: Wortschatz bis Kapitel X (kumulativ) mit Grammatik und fertigem Prompt, ohne Schülerdaten"
   - id: karteikarten
     name: Karteikarten-Builder
     faehigkeiten: {use: [true, true]}

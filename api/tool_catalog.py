@@ -241,6 +241,12 @@ CATALOG: list[CatalogTool] = [
         "use": _cap(True, True),
         "host": _cap(True, False),
     }),
+    # Vokabeltrainer: Lehrwerke und Kapitel, Zeitplan im Browser, Lernstand je Person
+    # (routers/vokabeln.py, Plan: docs/plan-vokabeltrainer.md).
+    CatalogTool("vokabeln", "🔤 Vokabeltrainer", "🔤", "aktivitaeten", {
+        "use": _cap(True, True),
+        "host": _cap(True, False),
+    }),
     # Karteikarten-Builder: Werkzeug ohne Sitzung, alles im Browser (JSON, PDF, Word).
     CatalogTool("karteikarten", "🗂️ Karteikarten-Builder", "🗂️", "aktivitaeten", {
         "use": _cap(True, True),

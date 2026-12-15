@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 
 from ..database import get_db
 from ..auth import get_current_teacher, get_current_user, get_player
-from ..models import ChallengeSet, KartenSatz, SimBeitrag, Student, StudentGroupMember, Teacher, TimelineSet, ToolSession
+from ..models import ChallengeSet, KartenSatz, SimBeitrag, Student, StudentGroupMember, Teacher, TimelineSet, ToolSession, VokabelLehrwerk
 from ..sitzung import teilnehmer
 from ..utils import gen_code
 from .. import availability, scoping, tool_catalog
@@ -27,12 +27,12 @@ router = APIRouter(prefix="/api/tool-sessions", tags=["tool-sessions"])
 SESSION_TOOLS = ("abacus", "gleichungswaage", "bildformate", "tippen", "zeitstrahl",
                  "vierecke", "geometrie", "funktionen", "rechenregeln", "groessen", "rechenzeichen", "prozent", "dreiecke", "trigonometrie", "quadratisch", "stochastik", "kreis", "koerper", "stellenwert", "zahlenbereiche", "brueche", "lgs", "aehnlichkeit", "strahlensaetze", "schriftlich", "farbmodelle", "uebung",
                  "ki", "maus", "kikompass", "markieren", "pcbau", "klikk", "medien", "elemon", "bestiarium", "sonnensystem", "verkehr", "leben", "kueste",
-                 "erdaufbau", "wilson", "regeln", "wfc", "leviathan", "karten", "algo", "dla", "hacking", "schichten", "pse", "atommodelle", "strukturformeln", "challenge", "stadt", "erosion", "vulkan", "baum", "stromkreis", "stroemung", "diagramme", "spielalgo", "pixel", "main-character", "playalong", "knallduell", "zettelbombe", "ruhe-safari", "minenquiz")
+                 "erdaufbau", "wilson", "regeln", "wfc", "leviathan", "karten", "algo", "dla", "hacking", "schichten", "pse", "atommodelle", "strukturformeln", "challenge", "stadt", "erosion", "vulkan", "baum", "stromkreis", "stroemung", "diagramme", "spielalgo", "pixel", "main-character", "playalong", "knallduell", "zettelbombe", "ruhe-safari", "minenquiz", "vokabeln")
 
 # Werkzeuge, die einen konkreten Inhalt teilen statt nur sich selbst. Der
 # Zeitstrahl ist eine Bibliothek: geteilt wird immer *eine* Zeitleiste, also
 # gehoert ihre Id zur Sitzung — und je Zeitleiste gibt es einen eigenen Code.
-REF_TOOLS = {"zeitstrahl": TimelineSet, "karten": KartenSatz, "challenge": ChallengeSet}
+REF_TOOLS = {"zeitstrahl": TimelineSet, "karten": KartenSatz, "challenge": ChallengeSet, "vokabeln": VokabelLehrwerk}
 # Werkzeuge, die auch ohne Inhalt einen Code bekommen: Karten ohne Kartensatz
 # ist das ganze Kartentool zum Erkunden (routers/karten.py, /sitzung/{code}).
 OHNE_INHALT_MOEGLICH = ("karten",)

@@ -3128,6 +3128,73 @@ class KartenLernstand(Base):
     )
 
 
+class VokabelLehrwerk(Base):
+    """Ein Lehrwerk (Band) des Vokabeltrainers: Sprache, Jahrgang, Kapitel.
+
+    Kapitel kommen nach und nach dazu (``VokabelKapitel``); ein Lehrwerk darf mit null
+    Kapiteln beginnen. ``vorgaenger_id`` verkettet Bände (Band 2 kennt Band 1).
+    """
+    __tablename__ = "vokabel_lehrwerke"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    titel: Mapped[str] = mapped_column(String(200), nullable=False)
+    sprache: Mapped[str] = mapped_column(String(10), nullable=False, index=True)
+    jahrgang: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    vorgaenger_id: Mapped[int | None] = mapped_column(ForeignKey("vokabel_lehrwerke.id", ondelete="SET NULL"), nullable=True)
+    # Für alle Lehrkräfte sichtbar (nur die Besitzerin darf ändern). Standard: privat.
+    geteilt: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default=sql_expr.false())
+    created_by: Mapped[int] = mapped_column(ForeignKey("teachers.id", ondelete="CASCADE"), nullable=False, index=True)
+    aktualisiert_am: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+    autor: Mapped["Teacher"] = relationship()
+    kapitel: Mapped[list["VokabelKapitel"]] = relationship(
+        back_populates="lehrwerk", order_by="VokabelKapitel.nr", cascade="all, delete-orphan"
+    )
+
+
+class VokabelKapitel(Base):
+    """Ein Kapitel: Wörter, Grammatik, Übungssätze (``inhalt``, siehe api/vokabel_satz.py)."""
+    __tablename__ = "vokabel_kapitel"
+    __table_args__ = (UniqueConstraint("lehrwerk_id", "nr", name="uq_vokabel_kapitel_nr"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    lehrwerk_id: Mapped[int] = mapped_column(ForeignKey("vokabel_lehrwerke.id", ondelete="CASCADE"), nullable=False, index=True)
+    nr: Mapped[int] = mapped_column(Integer, nullable=False)
+    titel: Mapped[str] = mapped_column(String(200), nullable=False)
+    inhalt: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
+    aktualisiert_am: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+    lehrwerk: Mapped["VokabelLehrwerk"] = relationship(back_populates="kapitel")
+
+
+class VokabelLernstand(Base):
+    """Was jemand im Lehrwerk schon kann — über Sitzungen und Kapitel hinweg.
+
+    ``stand``: {spuren, kategorien, tage, zeiten, log, sekunden} (frontend/src/lib/vokabeln/stand.ts).
+    Der Browser rechnet den Zeitplan; der Server speichert und führt Stände zusammen.
+    """
+    __tablename__ = "vokabel_lernstaende"
+    __table_args__ = (
+        UniqueConstraint("lehrwerk_id", "student_id", name="uq_vokabel_lernstand_student"),
+        UniqueConstraint("lehrwerk_id", "teacher_id", name="uq_vokabel_lernstand_teacher"),
+        UniqueConstraint("lehrwerk_id", "guest_id", name="uq_vokabel_lernstand_guest"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    lehrwerk_id: Mapped[int] = mapped_column(ForeignKey("vokabel_lehrwerke.id", ondelete="CASCADE"), nullable=False, index=True)
+    student_id: Mapped[int | None] = mapped_column(ForeignKey("students.id", ondelete="CASCADE"), nullable=True)
+    teacher_id: Mapped[int | None] = mapped_column(ForeignKey("teachers.id", ondelete="CASCADE"), nullable=True)
+    guest_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    stand: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict, server_default="{}")
+    aktualisiert_am: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
 class KartenBrett(Base):
     """Öffentlicher Zugang zu den entschärften Ebenen einer eingebetteten Kartenfrage
     (Caputh/TaskCrawler). ``schluessel`` steht im Spielerbrett, ``geheim`` nie."""

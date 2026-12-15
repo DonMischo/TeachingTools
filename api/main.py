@@ -136,6 +136,8 @@ from .routers import karten as karten_router
 app.include_router(karten_router.router)
 from .routers import karten_quiz as karten_quiz_router
 app.include_router(karten_quiz_router.router)
+from .routers import vokabeln as vokabeln_router
+app.include_router(vokabeln_router.router)
 from .routers import challenge as challenge_router
 app.include_router(challenge_router.router)
 

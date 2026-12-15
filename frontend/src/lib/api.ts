@@ -1330,6 +1330,32 @@ export type MausPruefungOut = { bestanden: boolean; punkte: number; schon_vergeb
 /** Beitritt über Code/QR; `token` nur für Gäste ohne Konto. */
 export type MausZugang = { code: string; token: string | null };
 
+// Vokabeltrainer (siehe api/routers/vokabeln.py, frontend/src/lib/vokabeln)
+export interface VokabelKapitelKurz { id: number; nr: number; titel: string; woerter: number; saetze: number; grammatik: number }
+export interface VokabelLehrwerkIn { titel: string; sprache: string; jahrgang: number | null; vorgaenger_id: number | null; geteilt: boolean }
+export interface VokabelLehrwerkKurz extends VokabelLehrwerkIn {
+  id: number; eigen: boolean; autor: string; kapitel: VokabelKapitelKurz[]; aktualisiert_am: string;
+}
+export interface VokabelKapitelVoll extends VokabelKapitelKurz { inhalt: import("@/lib/vokabeln/typen").KapitelInhalt }
+export interface VokabelLehrwerkVoll extends Omit<VokabelLehrwerkKurz, "kapitel"> { kapitel: VokabelKapitelVoll[] }
+export interface VokabelEinstellungen {
+  kapitel_bis: number | null; modus: "auto" | "wahl" | "tippen"; laenge: number; neue_max: number; erfolg_anteil: number;
+  richtungen: ("fd" | "df")[]; akzente: "egal" | "zaehlen"; tippfehler: boolean; pruefungstermin: string | null;
+}
+export interface VokabelSpiel {
+  lehrwerk: { id: number; titel: string; sprache: string; jahrgang: number | null };
+  baende: { id: number; titel: string; sprache: string; kapitel: (import("@/lib/vokabeln/typen").KapitelInhalt & { nr: number; titel: string })[] }[];
+  einstellungen: VokabelEinstellungen;
+  stand: object;
+  geschlossen: boolean;
+}
+export interface VokabelKlasse {
+  teilnehmer: number;
+  spuren: Record<string, { personen: number; n: number; f: number; schwach: number; rt: number | null; verwechselt: Record<string, number> }>;
+  kategorien: Record<string, { n: number; r: number; personen: number }>;
+  einstellungen: VokabelEinstellungen;
+}
+
 // Pixel-Studio (siehe api/routers/pixel.py)
 export interface PixelProjektKurz {
   id: number; name: string; breite: number; hoehe: number; bilder: number;
@@ -2108,6 +2134,28 @@ export const api = {
     kalibrierungLoeschen: (classId: number) => apiFetch<void>(`challenge/kalibrierung/${classId}`, { method: "DELETE" }),
     statistik: (classId?: number) =>
       apiFetch<ChallengeStatistikZeile[]>(`challenge/statistik${classId != null ? `?class_id=${classId}` : ""}`),
+  },
+
+  // Vokabeltrainer (api/routers/vokabeln.py): Lehrwerke und Kapitel der Lehrkraft, Üben mit Code
+  vokabeln: {
+    lehrwerke: () => apiFetch<VokabelLehrwerkKurz[]>("vokabeln/lehrwerke"),
+    lehrwerk: (id: number) => apiFetch<VokabelLehrwerkVoll>(`vokabeln/lehrwerke/${id}`),
+    lehrwerkAnlegen: (body: VokabelLehrwerkIn & { kapitel?: { titel: string; nr?: number; inhalt: object }[] }) =>
+      apiFetch<VokabelLehrwerkVoll>("vokabeln/lehrwerke", { method: "POST", body: JSON.stringify(body) }),
+    lehrwerkAendern: (id: number, body: VokabelLehrwerkIn) =>
+      apiFetch<VokabelLehrwerkKurz>(`vokabeln/lehrwerke/${id}`, { method: "PUT", body: JSON.stringify(body) }),
+    lehrwerkLoeschen: (id: number) => apiFetch<void>(`vokabeln/lehrwerke/${id}`, { method: "DELETE" }),
+    kapitelHinzufuegen: (lwId: number, body: { titel: string; nr?: number; inhalt: object }) =>
+      apiFetch<VokabelKapitelVoll>(`vokabeln/lehrwerke/${lwId}/kapitel`, { method: "POST", body: JSON.stringify(body) }),
+    kapitelAendern: (id: number, body: { titel: string; nr?: number; inhalt: object }) =>
+      apiFetch<VokabelKapitelVoll>(`vokabeln/kapitel/${id}`, { method: "PUT", body: JSON.stringify(body) }),
+    kapitelLoeschen: (id: number) => apiFetch<void>(`vokabeln/kapitel/${id}`, { method: "DELETE" }),
+    spiel: (code: string, token?: string | null) =>
+      ffetch<VokabelSpiel>(`vokabeln/${encodeURIComponent(code)}/spiel`, undefined, token ?? undefined),
+    lernstand: (code: string, stand: object, token?: string | null) =>
+      ffetch<{ stand: object }>(`vokabeln/${encodeURIComponent(code)}/lernstand`,
+        { method: "PUT", body: JSON.stringify({ stand }) }, token ?? undefined),
+    klasse: (code: string) => apiFetch<VokabelKlasse>(`vokabeln/${encodeURIComponent(code)}/klasse`),
   },
 
   // Kartentool: Ebenen-Katalog (die GeoJSONs lädt MapLibre selbst, siehe lib/karten/stil.ts)

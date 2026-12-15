@@ -102,6 +102,14 @@ const ALL_CARDS: Werkzeug[] = [
     color: "#e11d48",
   },
   {
+    slug: "vokabeln",
+    href: "/aktivitaeten/vokabeln",
+    icon: "🔤",
+    title: "Vokabeltrainer",
+    description: "Wörter und Sätze mit Lücken üben, kapitelweise nach Lehrwerk. Was schwerfällt, kommt öfter dran, was sitzt, seltener; das Wörterbuch wächst mit. Mit Klassenübersicht, Import, Export und KI-Wörterbuch.",
+    color: "#0d9488",
+  },
+  {
     slug: "karteikarten",
     href: "/aktivitaeten/karteikarten",
     icon: "🗂️",
