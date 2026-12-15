@@ -466,6 +466,27 @@ def sculta_erzeugen(name):
         raise RuntimeError(f"sculta {name}: {lauf.stdout[-800:]} {lauf.stderr[-800:]}")
 
 
+def sculta_palette(name):
+    """Optional sculta/<name>.palette.json (Format von palettekit): flache Streifen färben die Stoffe gleichen Namens um.
+    {"strips": [{"name": "fass_holz", "color": "#57210a"}], "map": {"stoff": "streifen"}}. Verläufe werden hier nicht gelesen."""
+    import json
+    pfad = os.path.join(SCULTA, name + ".palette.json")
+    if not os.path.exists(pfad):
+        return {}
+    with open(pfad, encoding="utf-8") as f:
+        pal = json.load(f)
+
+    def linear(h):                                               # #rrggbb (sRGB) → lineare Blender-Farbe
+        v = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        return tuple(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in v)
+    streifen = {st["name"]: linear(st["color"]) for st in pal["strips"] if "color" in st}
+    out = dict(streifen)
+    for stoff, st in pal.get("map", {}).items():
+        if st in streifen:
+            out[stoff] = streifen[st]
+    return out
+
+
 def sculta(name, stoffe=None, kantig=(), boden=True, hell=None, ziel=None):
     """Liest sculta/<name>.glb und liefert {teil: Objekt}, benannt <ziel oder name>_<teil>, fertig gefärbt und schattiert.
     stoffe: Stoffname → Funktion(ort, normale, grundfarbe) → Farbe, für gewachsene Oberflächen (Moos auf Fels, Maserung);
@@ -479,6 +500,7 @@ def sculta(name, stoffe=None, kantig=(), boden=True, hell=None, ziel=None):
     bpy.context.view_layer.update()
     neu = [o for o in bpy.data.objects if o not in vorher]
     bms, flach = {}, {}
+    palette = sculta_palette(name)
     for o in sorted((o for o in neu if o.type == "MESH"), key=lambda o: o.name):
         teil = o.name.split("_")[0]
         if teil not in SCULTA_TEILE:
@@ -489,6 +511,8 @@ def sculta(name, stoffe=None, kantig=(), boden=True, hell=None, ziel=None):
             bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
             c = bsdf.inputs["Base Color"].default_value
             stoffname = mat.name.split(".")[0]
+            if stoffname in palette:
+                c = palette[stoffname]
             grund = (c[0], c[1], c[2], SCULTA_STOFF.get(stoffname.split("_")[-1], GLATT))
         fn = (stoffe or {}).get(stoffname)
         bm = bms.setdefault(teil, bmesh.new())
