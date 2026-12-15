@@ -26,13 +26,13 @@ describe("Erster Fang", () => {
   const ersterFang = ERFOLGE_LISTE.find(e => e.id === "karten_1")!;
   it("zählt die geschenkten Startkarten nicht", () => {
     const karten = Object.fromEntries(startkarten("village").map(id => [id, "getroffen"])) as Stand["karten"];
-    expect(ersterFang.pruefe(stand({ karten, startkarten: true }))).toBe(false);
+    expect(ersterFang.pruefe(stand({ karten, startkarten: true }), { typ: "stand" })).toBe(false);
   });
   it("gilt, sobald eine Karte dazukommt", () => {
     const start = startkarten("village");
     expect(start.length).toBeGreaterThan(0);
     const karten = Object.fromEntries(start.map(id => [id, "getroffen"])) as Stand["karten"];
     karten["__neu"] = "getroffen";
-    expect(ersterFang.pruefe(stand({ karten, startkarten: true }))).toBe(true);
+    expect(ersterFang.pruefe(stand({ karten, startkarten: true }), { typ: "stand" })).toBe(true);
   });
 });

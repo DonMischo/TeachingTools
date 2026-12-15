@@ -1,0 +1,576 @@
+[
+ {
+  "id": "scylla-and-charybdis",
+  "eintrag": {
+   "name": "Scylla and Charybdis",
+   "native": null,
+   "culture": "Greek",
+   "category": "strait monsters",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Six-headed cliff monster and a whirlpool monster on either side of a narrow strait.",
+   "stands_for": "Choosing between two evils.",
+   "interpretations": [
+    "Traditionally placed near the Strait of Messina, a real hazard to ships."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "scylla-and-charybdis",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 9,
+    "elu": 4,
+    "ali": -4,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Six-headed cliff monster and a whirlpool monster on either side of a narrow strait.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "jormungandr",
+  "eintrag": {
+   "name": "Jörmungandr",
+   "native": null,
+   "culture": "Norse",
+   "category": "world serpent",
+   "region_group": "Europe",
+   "region": "norse",
+   "description": "Serpent encircling the world, fated to fight Thor at Ragnarök.",
+   "stands_for": "The boundary of the world and the threat beyond it.",
+   "interpretations": [
+    "The serpent biting its tail echoes cosmic cycles."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "jormungandr",
+   "class": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 9,
+    "elu": 3,
+    "ali": -3,
+    "int": 5,
+    "soc": 0
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "World serpent so long it circles the earth and bites its own tail; Thor's great enemy.",
+   "wiki": {
+    "summary": "Jörmungandr, also called the Midgard Serpent, is the huge sea serpent of Norse myth that surrounds the human world.",
+    "origin_and_history": "He is a child of Loki and the giantess Angrboda. The Eddas tell that Odin threw him into the sea, where he grew until he circled the whole earth and bit his own tail.",
+    "stories_and_traits": "Thor, god of thunder, meets him twice. In one story Thor goes fishing with the giant Hymir and hooks the serpent with an ox head as bait, but the line is cut. At Ragnarok the two fight and Thor kills the serpent, then dies from its poison after nine steps.",
+    "today": "The snake that bites its own tail echoes the ouroboros, an older symbol. Jörmungandr appears in the Marvel Thor stories and in video games.",
+    "think_about_it": "What do you think the serpent biting its own tail, surrounding the world, stands for?",
+    "sources": []
+   },
+   "cat": "beast"
+  }
+ },
+ {
+  "id": "kraken",
+  "eintrag": {
+   "name": "Kraken",
+   "native": null,
+   "culture": "Norwegian",
+   "category": "sea monster",
+   "region_group": "Europe",
+   "region": "norse",
+   "description": "Giant sea creature said to drag down ships, described in 18th-century Scandinavian accounts.",
+   "stands_for": "The deep sea's dangers.",
+   "interpretations": [
+    "Often tied to sightings of giant squid or to floating island-like fish shoals."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "kraken",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 9,
+    "elu": 8,
+    "ali": -1,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Enormous sea monster reported by Scandinavian sailors; may rise from the deep and drag ships down.",
+   "wiki": {
+    "summary": "The kraken is a gigantic sea creature from Scandinavian sailors' tales, often drawn as a huge squid or octopus.",
+    "origin_and_history": "It is not an Edda myth. The stories come from Norwegian and Icelandic sailors and were written down in the 1700s, for example by Bishop Erik Pontoppidan, who described it as an island-sized creature.",
+    "stories_and_traits": "In the tales, sailors who landed on a kraken mistook it for an island. When it dived, it made a whirlpool that could sink ships. Scientists think such reports may be based on real giant squid and sightings of other sea animals.",
+    "today": "The kraken is a favourite in films, stories and games, and the giant squid it may come from was filmed alive in its deep-sea home only in 2012.",
+    "think_about_it": "How might a real animal, seen only rarely, grow into a monster in sailors' stories?",
+    "sources": []
+   },
+   "cat": "beast"
+  }
+ },
+ {
+  "id": "mermaid",
+  "eintrag": {
+   "name": "Mermaid / Merfolk",
+   "native": null,
+   "culture": "Worldwide, especially European",
+   "category": "sea being",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Humanlike beings with fish tails who live in the sea.",
+   "stands_for": "Desire and the sea's mystery.",
+   "interpretations": [
+    "Sailors' reports of manatees or dugongs are one popular explanation."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "mermaid",
+   "class": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 4,
+    "elu": 7,
+    "ali": 0,
+    "ali_range": [
+     -3,
+     3
+    ],
+    "int": 5,
+    "soc": 5
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Fish-tailed woman, omen of storm or bringer of favour.",
+   "wiki": {
+    "summary": "A mermaid is a being with a woman's upper body and a fish's tail.",
+    "origin_and_history": "Tales of part-fish beings are very old: a Syrian legend tells of the goddess Atargatis becoming part fish.",
+    "stories_and_traits": "Mermaids can bring good luck or warn of storms and disaster. Sailors both feared and welcomed them, and carved them as figureheads on ships.",
+    "today": "Andersen's The Little Mermaid and its films shape how many picture her today.",
+    "think_about_it": "Why might people far out at sea tell stories about beings in the water?",
+    "sources": [
+     "https://www.rmg.co.uk/discover/explore/what-mermaid"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ },
+ {
+  "id": "sea-serpent",
+  "eintrag": {
+   "name": "Sea Serpent",
+   "native": null,
+   "culture": "European and worldwide",
+   "category": "sea monster",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Long, snake-like creature reported at sea.",
+   "stands_for": "Dangers of the deep.",
+   "interpretations": [
+    "Reports are often explained as oarfish, whales or kelp."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "sea-serpent",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 8,
+    "elu": 7,
+    "ali": 0,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Long, snake-like creature reported at sea.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "roc",
+  "eintrag": {
+   "name": "Rukh (Roc)",
+   "native": null,
+   "culture": "Arabic, Persian",
+   "category": "giant bird",
+   "region_group": "Middle East",
+   "region": "persia_and_arab_world",
+   "description": "Gigantic bird capable of carrying off elephants; featured in Sinbad's voyages and in Marco Polo.",
+   "stands_for": "The marvels of far lands.",
+   "interpretations": [
+    "Some suggest Madagascar's extinct elephant bird inspired it, though this link is uncertain."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "roc",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 9,
+    "elu": 6,
+    "ali": 0,
+    "int": 2,
+    "soc": 1
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Bird large enough to carry off elephants.",
+   "wiki": {
+    "summary": "The roc is a gigantic bird, strong enough to carry off an elephant.",
+    "origin_and_history": "It comes from Middle Eastern tradition, where it is called rukh. Marco Polo also wrote about it.",
+    "stories_and_traits": "In the Thousand and One Nights, Sinbad finds its enormous egg and escapes an island by tying himself to the bird's leg.",
+    "today": "Huge eggs of the extinct elephant bird of Madagascar may have helped inspire the legend.",
+    "think_about_it": "What would you think if you found an egg bigger than your head?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Roc_(mythology)"
+    ]
+   },
+   "cat": "beast"
+  }
+ },
+ {
+  "id": "marid",
+  "eintrag": {
+   "name": "Ifrit / Marid",
+   "native": null,
+   "culture": "Arabic and Islamic tradition",
+   "category": "jinn",
+   "region_group": "Middle East",
+   "region": "persia_and_arab_world",
+   "description": "Powerful types of jinn; an ifrit is strong and cunning, a marid especially defiant.",
+   "stands_for": "Pride and the limits of power.",
+   "interpretations": [
+    "An 'ifrit from the jinn' is mentioned in the Qur'an, in the story of Solomon and the throne of Sheba.",
+    "In Islamic belief jinn have free will, so they can be believers or not; the ranks are a later elaboration."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "marid",
+   "class": "shadow",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 8,
+    "elu": 5,
+    "ali": -2,
+    "ali_range": [
+     -4,
+     2
+    ],
+    "int": 7,
+    "soc": 3
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Rebellious, mighty jinn; the sea link comes largely from later fantasy.",
+   "wiki": {
+    "summary": "A marid is a mighty and rebellious kind of jinn in Arabic tradition.",
+    "origin_and_history": "The name comes from an Arabic word root meaning 'to be rebellious'.",
+    "stories_and_traits": "Marids are strong and defiant. In one old epic a marid does the opposite of what it is told, so its master must order the reverse of what he wants. The link with the sea seems to come mostly from later fantasy.",
+    "today": "In many games marids are water genies.",
+    "think_about_it": "How would you give instructions to someone who always does the opposite?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Marid"
+    ]
+   },
+   "cat": "jinn"
+  }
+ },
+ {
+  "id": "leviathan",
+  "eintrag": {
+   "name": "Leviathan",
+   "native": null,
+   "culture": "Hebrew Bible",
+   "category": "sea monster",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Sea serpent in Job, Psalms and Isaiah, defeated or tamed by God.",
+   "stands_for": "Primordial chaos.",
+   "interpretations": [
+    "Echoes the Ugaritic sea beast Lotan.",
+    "Later tradition describes it as food for the righteous at the end of days."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "leviathan",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 9,
+    "elu": 4,
+    "ali": -2,
+    "int": 5,
+    "soc": 0
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Sea serpent in Job, Psalms and Isaiah, defeated or tamed by God.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "tiamat",
+  "eintrag": {
+   "name": "Tiamat",
+   "native": null,
+   "culture": "Mesopotamia (Enuma Elish)",
+   "category": "primordial monster",
+   "region_group": "Middle East",
+   "region": "jewish_and_ancient_near_east",
+   "description": "Sea goddess and monster slain by Marduk, whose body forms the heavens and earth.",
+   "stands_for": "Chaos turned into cosmos.",
+   "interpretations": [
+    "Often read as political myth justifying Marduk's and Babylon's rise."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "tiamat",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 9,
+    "phy": 9,
+    "elu": 3,
+    "ali": -4,
+    "int": 6,
+    "soc": 0
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Sea goddess and monster slain by Marduk, whose body forms the heavens and earth.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "umib-zu",
+  "eintrag": {
+   "name": "Umibōzu",
+   "native": null,
+   "culture": null,
+   "category": "sea spirit",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Huge black shape that rises from the sea and may sink ships.",
+   "stands_for": "Dread of the open sea and sudden storms.",
+   "interpretations": [
+    "Often calmed by throwing a barrel or answering riddles; reflects sailors' folk strategies for facing unpredictable weather."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "umib-zu",
+   "class": "wild",
+   "cat": "elemental",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 9,
+    "elu": 4,
+    "ali": -3,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Huge black shape that rises from the sea and may sink ships.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "ningyo",
+  "eintrag": {
+   "name": "Ningyo",
+   "native": null,
+   "culture": null,
+   "category": "sea being",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Fish-bodied merfolk, sometimes with a human face; eating the flesh is said to grant long life.",
+   "stands_for": "Longevity and the price of immortality.",
+   "interpretations": [
+    "The tale of Yao Bikuni, a woman who ate ningyo flesh and lived for centuries, treats immortality as lonely and burdensome.",
+    "Their appearance is sometimes seen as an omen of war or calamity."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "ningyo",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 6,
+    "ali": 1,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Fish-bodied merfolk, sometimes with a human face; eating the flesh is said to grant long life.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "amabie",
+  "eintrag": {
+   "name": "Amabie",
+   "native": null,
+   "culture": null,
+   "category": "prophetic spirit",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Long-haired, beaked sea creature recorded in 1846 as predicting abundant harvest and an epidemic, and advising people to share its image.",
+   "stands_for": "Protection against plague.",
+   "interpretations": [
+    "Popularity resurged during COVID-19 as a shared coping symbol, showing how folklore adapts to crisis.",
+    "Echoes the tradition of protective talismans and prints during outbreaks."
+   ],
+   "sources": [],
+   "research_note": "Verify the original 1846 record."
+  },
+  "spiel": {
+   "creature_sim_id": "amabie",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 1,
+    "elu": 6,
+    "ali": 4,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Long-haired, beaked sea creature recorded in 1846 as predicting abundant harvest and an epidemic, and advising people to share its image.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "jingwei",
+  "eintrag": {
+   "name": "Jingwei",
+   "native": "精卫",
+   "culture": null,
+   "category": "bird",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Bird born from the drowned daughter of the Flame Emperor that carries twigs and pebbles to fill the sea.",
+   "stands_for": "Perseverance against impossible odds and revenge against nature's cruelty.",
+   "interpretations": [
+    "A proverb 'Jingwei fills the sea' (精卫填海) describes unyielding determination.",
+    "Read as a lament for those lost to the sea and as defiance of fate."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "jingwei",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 3,
+    "elu": 6,
+    "ali": 4,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Bird born from the drowned daughter of the Flame Emperor that carries twigs and pebbles to fill the sea.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ }
+]

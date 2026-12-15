@@ -1,0 +1,689 @@
+{
+ "pincoya": {
+  "name": { "de": "Pincoya", "en": "Pincoya" },
+  "hintergrund": {
+   "de": "Meeresgeist von Chiloé. Tanzt sie mit dem Gesicht zum Meer, gibt es viele Fische; zum Land hin wird der Fang knapp.",
+   "en": "Sea spirit of Chiloé. If she dances facing the sea, fish will be plentiful; facing the land, the catch will be poor."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Pincoya ist ein weiblicher Wassergeist aus den Sagen der Insel Chiloé im Süden Chiles. Sie steht für den Reichtum des Meeres an Fischen und Muscheln.",
+    "origin_and_history": "Die Pincoya gehört zur Sagenwelt von Chiloé, wo die Menschen seit jeher vom Meer leben. Sie wird als sehr schöne junge Frau mit langen blonden Haaren beschrieben, die fröhlich ist und gern tanzt. Nach einer Überlieferung ist sie die Tochter des Meereskönigs Millalobo und einer Menschenfrau namens Huenchula.",
+    "stories_and_traits": "Am Strand tanzt die Pincoya, und ihr Tanz entscheidet über den Fang: Blickt sie dabei zum Meer, wird es viele Fische geben; blickt sie zu den Bergen, wird der Fang knapp. Sie gilt als gut und menschenfreundlich. Zusammen mit ihren Geschwistern soll sie Ertrunkene zum Geisterschiff Caleuche geleiten.",
+    "today": "Die Pincoya ist in Chile sehr bekannt. 2013 wurde eine Sturmvogelart nach ihr benannt, und seit 2019 trägt ein Planet außerhalb unseres Sonnensystems ihren Namen.",
+    "think_about_it": "Fischer konnten nie sicher wissen, ob der Fang gut wird. Warum erfanden Menschen wohl eine Gestalt, die über den Fang entscheidet?"
+   },
+   "en": {
+    "summary": "The Pincoya is a female water spirit from the legends of the island of Chiloé in southern Chile. She stands for the sea's wealth of fish and shellfish.",
+    "origin_and_history": "The Pincoya belongs to the legends of Chiloé, where people have always lived from the sea. She is described as a very beautiful young woman with long blond hair who is cheerful and loves to dance. According to one tradition she is the daughter of the sea king Millalobo and a human woman named Huenchula.",
+    "stories_and_traits": "The Pincoya dances on the beach, and her dance decides the catch: if she faces the sea, there will be plenty of fish; if she faces the mountains, the catch will be poor. She is considered good and kind to people. Together with her siblings she is said to guide drowned sailors to the ghost ship Caleuche.",
+    "today": "The Pincoya is very well known in Chile. In 2013 a species of storm petrel was named after her, and since 2019 a planet outside our solar system has carried her name.",
+    "think_about_it": "Fishermen could never be sure whether the catch would be good. Why do you think people invented a figure who decides the catch?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Pincoya"],
+  "korrekturen": "Entwurf bestätigt (Tanzrichtung entscheidet über den Fang). Ergänzt: Aussehen, Eltern (laut Quelle nur eine Überlieferung), Geschwister und Caleuche, Sturmvogel 2013, Planet 2019. Dünne Quelle: kurzer Wikipedia-Stub mit einer chilenischen Buchquelle; keine Quellen aus Chiloé selbst gelesen. »Sinnlich« aus der Quelle nicht übernommen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": { "de": "Was bedeutet es, wenn die Pincoya mit dem Gesicht zum Meer tanzt?", "en": "What does it mean when the Pincoya dances facing the sea?" },
+    "antworten": { "de": ["Es wird viele Fische geben", "Ein Sturm zieht auf", "Ein Schiff wird ankommen"], "en": ["There will be plenty of fish", "A storm is coming", "A ship will arrive"] }
+   },
+   {
+    "frage": { "de": "Wer ist nach einer Überlieferung der Vater der Pincoya?", "en": "According to one tradition, who is the Pincoya's father?" },
+    "antworten": { "de": ["Der Meereskönig Millalobo", "Der Wettergott Thor", "Ein Fischer aus Chiloé"], "en": ["The sea king Millalobo", "The weather god Thor", "A fisherman from Chiloé"] }
+   }
+  ],
+  "spur": {
+   "de": "Die Fischerin sagt, sie habe heute früh jemanden am Strand tanzen sehen, mit dem Gesicht zum Meer, und lacht zufrieden.",
+   "en": "The fisherwoman says she saw someone dancing on the beach this morning, facing the sea, and laughs happily."
+  },
+  "gruss": {
+   "de": "Hallo! Tanz mit mir, dann tanzen auch die Fische!",
+   "en": "Hello! Dance with me, and the fish will dance too!"
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "blume",
+   "bitte": {
+    "de": "Heute ist ein Festtag am Meer, aber mir fehlt eine Blume für mein Haar. Hast du eine für mich?",
+    "en": "Today is a feast day by the sea, but I have no flower for my hair. Do you have one for me?"
+   },
+   "dank": {
+    "de": "Wie schön! Jetzt tanze ich mit dem Gesicht zum Meer, und eure Netze werden voll.",
+    "en": "How lovely! Now I'll dance facing the sea, and your nets will be full."
+   }
+  },
+  "gespraech": null
+ },
+ "raven": {
+  "name": { "de": "Rabe", "en": "Raven" },
+  "hintergrund": {
+   "de": "Schlauer Gestaltwandler und Weltgestalter der Völker an der Nordwestküste Amerikas. Er soll das Licht in die Welt gebracht haben.",
+   "en": "Clever shape-shifter and world-shaper of the peoples of America's Northwest Coast. He is said to have brought light into the world."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Rabe ist in den Erzählungen vieler indigener Völker an der Nordwestküste Nordamerikas, etwa der Haida, Tlingit und Tsimshian, ein Schöpfer und Trickster. Er ist schlau, neugierig, oft gierig und kann seine Gestalt wandeln.",
+    "origin_and_history": "Rabengeschichten werden seit sehr langer Zeit mündlich weitergegeben, und jede Nation erzählt sie anders. Forscher wie Franz Boas und John Swanton schrieben Anfang des 20. Jahrhunderts einige davon auf. Manche Geschichten gehören bestimmten Clans und dürfen nur mit deren Erlaubnis erzählt werden.",
+    "stories_and_traits": "In einer bekannten Erzählung ist die Welt dunkel, weil ein Mann Sonne, Mond und Sterne in Kisten versteckt hält. Der Rabe überlistet ihn, stiehlt das Licht und bringt es in die Welt. In einer Geschichte der Haida findet der Rabe die ersten Menschen in einer Muschelschale am Strand und lockt sie heraus.",
+    "today": "Der Künstler Bill Reid (Haida) schuf 1980 die berühmte Holzskulptur »Der Rabe und die ersten Menschen«, die in einem Museum in Vancouver steht. Der Rabe ist bis heute auf Totempfählen, Masken und in der Kunst der Nordwestküste zu sehen.",
+    "think_about_it": "Der Rabe tut oft gute Dinge aus eigennützigen Gründen. Kann eine Tat gut sein, auch wenn der Grund dafür nicht ganz selbstlos ist?"
+   },
+   "en": {
+    "summary": "In the stories of many Indigenous peoples of North America's Northwest Coast, such as the Haida, Tlingit and Tsimshian, Raven is a creator and trickster. He is clever, curious, often greedy, and can change his shape.",
+    "origin_and_history": "Raven stories have been passed on by word of mouth for a very long time, and every nation tells them differently. Researchers such as Franz Boas and John Swanton wrote some of them down in the early 20th century. Some stories belong to particular clans and may only be told with their permission.",
+    "stories_and_traits": "In a well-known story the world is dark because a man keeps the sun, moon and stars hidden in boxes. Raven tricks him, steals the light and brings it into the world. In a Haida story Raven finds the first humans in a clam shell on the beach and coaxes them out.",
+    "today": "The Haida artist Bill Reid created the famous wooden sculpture »The Raven and the First Men« in 1980; it stands in a museum in Vancouver. Raven can still be seen today on totem poles, masks and in the art of the Northwest Coast.",
+    "think_about_it": "Raven often does good things for selfish reasons. Can a deed be good even if the reason for it is not entirely unselfish?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Ravens_in_Native_American_mythology"],
+  "korrekturen": "Entwurf bestätigt (Trickster, stiehlt das Licht, formt die Welt). Die Seite »Raven Tales« leitet auf »Ravens in Native American mythology« weiter; nur teilweise wörtlich gelesen. Die Fassung mit Licht in Kisten stammt teils aus dem zusammengefassten Teil (Tlingit); belegt ist sie wörtlich für andere Völker. Wichtig: Manche Geschichten sind Eigentum von Clans; deshalb nur weit verbreitete, veröffentlichte Motive. Die Seite hat Warnhinweise zur Genauigkeit. Gespräch spricht ein Erzähler, nicht der Rabe selbst.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": { "de": "Was stiehlt der Rabe in der bekannten Erzählung und bringt es in die Welt?", "en": "In the well-known story, what does Raven steal and bring into the world?" },
+    "antworten": { "de": ["Das Licht: Sonne, Mond und Sterne", "Das Feuer der Vulkane", "Den ersten Lachs"], "en": ["The light: sun, moon and stars", "The fire of the volcanoes", "The first salmon"] }
+   },
+   {
+    "frage": { "de": "Wo findet der Rabe in einer Haida-Geschichte die ersten Menschen?", "en": "Where does Raven find the first humans in a Haida story?" },
+    "antworten": { "de": ["In einer Muschelschale", "In einem hohlen Baum", "In einem Vogelnest"], "en": ["In a clam shell", "In a hollow tree", "In a bird's nest"] }
+   }
+  ],
+  "spur": {
+   "de": "Ein Mädchen erzählt, ein Rabe habe ihr heute einen glänzenden Knopf geklaut und dabei gelacht wie ein Mensch.",
+   "en": "A girl says a raven stole a shiny button from her today and laughed like a person while doing it."
+  },
+  "gruss": {
+   "de": "Komm, setz dich. Ich erzähle dir eine Geschichte von dem, der das Licht gestohlen hat.",
+   "en": "Come, sit down. I'll tell you a story about the one who stole the light."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Bei uns an der Küste erzählen die Familien seit vielen Generationen vom Raben. Jede Familie hat ihre eigenen Geschichten, und manche erzählen wir nur unter uns.",
+     "en": "Here on the coast, families have told of Raven for many generations. Each family has its own stories, and some we tell only among ourselves."
+    },
+    {
+     "de": "Eine Geschichte dürfen alle hören: Einst war die Welt dunkel, bis der Rabe das Licht stahl und es freiließ.",
+     "en": "One story everyone may hear: once the world was dark, until Raven stole the light and set it free."
+    },
+    {
+     "de": "Der Rabe ist schlau und manchmal frech. Von ihm lernen wir, dass auch ein Schelm Gutes bewirken kann.",
+     "en": "Raven is clever and sometimes cheeky. From him we learn that even a trickster can do good."
+    }
+   ],
+   "dank": {
+    "de": "Danke fürs Zuhören. Wenn du das nächste Mal einen Raben siehst, grüß ihn von mir.",
+    "en": "Thank you for listening. Next time you see a raven, say hello from me."
+   }
+  }
+ },
+ "sisiutl": {
+  "name": { "de": "Sisiutl", "en": "Sisiutl" },
+  "hintergrund": {
+   "de": "Doppelköpfige Seeschlange mit einem menschlichen Gesicht in der Mitte, ein mächtiges Wesen in der Kunst der Kwakwaka'wakw.",
+   "en": "Double-headed sea serpent with a human face in the middle, a powerful being in the art of the Kwakwaka'wakw."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Sisiutl ist eine Seeschlange mit zwei Köpfen aus der Überlieferung der Kwakwaka'wakw und anderer Völker an der Nordwestküste Kanadas. In der Mitte ihres Körpers zeigt sich oft ein menschliches Gesicht.",
+    "origin_and_history": "Sisiutl gehört zu den mächtigen übernatürlichen Wesen dieser Kulturen. Man findet ihn in Kunst, Tänzen und Liedern. Die gelesene Quelle stützt sich vor allem auf eine Forschungsarbeit von 1975 und braucht laut eigener Markierung mehr Belege.",
+    "stories_and_traits": "Die Köpfe tragen oft Hörner, gerollte Nasen und herausgestreckte Zungen. Die Zunge wird mit Blitzen und übernatürlicher Kraft verbunden. Heiler und Krieger sollen seine Kraft zum Schutz und zur Heilung genutzt haben. Sein Bild wurde auf Gewänder, Kanus und Hauseingänge gemalt.",
+    "today": "Kwakwaka'wakw-Künstler wie Oscar Matilpi schnitzen bis heute Sisiutl-Masken für Tänze. Sisiutl ist auch auf Totempfählen und in Museen zu sehen.",
+    "think_about_it": "Sisiutl schaut mit zwei Köpfen in zwei Richtungen. Was könnte es bedeuten, eine Sache von zwei Seiten zu betrachten?"
+   },
+   "en": {
+    "summary": "Sisiutl is a two-headed sea serpent from the traditions of the Kwakwaka'wakw and other peoples of Canada's Northwest Coast. A human face often appears in the middle of its body.",
+    "origin_and_history": "Sisiutl is one of the powerful supernatural beings of these cultures. It appears in art, dances and songs. The source I read relies mainly on a research paper from 1975 and is marked as needing more citations.",
+    "stories_and_traits": "The heads often have horns, curled noses and protruding tongues. The tongue is linked with lightning and supernatural power. Healers and warriors are said to have used its power for protection and healing. Its image was painted on garments, canoes and house entrances.",
+    "today": "Kwakwaka'wakw artists such as Oscar Matilpi still carve Sisiutl masks for dances. Sisiutl can also be seen on totem poles and in museums.",
+    "think_about_it": "Sisiutl looks in two directions with its two heads. What might it mean to look at something from two sides?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Sisiutl"],
+  "korrekturen": "Begegnung von legendary_duel auf riddle geändert: Sisiutl gehört zu einer lebenden Kwakwaka'wakw-Tradition mit Tänzen und Masken (wie Wendigo und andere indigene Wesen). Entwurf bestätigt (zwei Köpfe, menschliches Gesicht, große Kraft). Dünne Quelle: Wikipedia mit einer Hauptquelle von 1975, als belegarm markiert; keine Kwakwaka'wakw-Quellen gelesen. Der Glaube, durch Töten die Kraft zu erlangen, wurde weggelassen. Die Denkfrage ist eigene Deutung.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Was zeigt sich oft in der Mitte von Sisiutls Körper?", "en": "What often appears in the middle of Sisiutl's body?" },
+    "antworten": { "de": ["Ein menschliches Gesicht", "Ein drittes Auge", "Eine Flosse aus Kupfer"], "en": ["A human face", "A third eye", "A copper fin"] }
+   },
+   {
+    "frage": { "de": "Womit wird Sisiutls Zunge verbunden?", "en": "What is Sisiutl's tongue linked with?" },
+    "antworten": { "de": ["Mit Blitzen und übernatürlicher Kraft", "Mit Nebel und Kälte", "Mit dem Gesang der Wale"], "en": ["With lightning and supernatural power", "With fog and cold", "With the song of whales"] }
+   }
+  ],
+  "spur": {
+   "de": "Am Eingang des großen Hauses ist eine Schlange gemalt, die in zwei Richtungen zugleich schaut.",
+   "en": "At the entrance of the big house a serpent is painted that looks in two directions at once."
+  },
+  "gruss": {
+   "de": "Ein Kopf schaut aufs Meer, der andere aufs Land. Und ich in der Mitte schaue dich an.",
+   "en": "One head looks to the sea, the other to the land. And I, in the middle, look at you."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe ein Kopfende und ein Fußende, aber keinen Körper. Was bin ich?",
+    "en": "I have a head and a foot, but no body. What am I?"
+   },
+   "antworten": { "de": ["Ein Bett", "Ein Baum", "Eine Schlange"], "en": ["A bed", "A tree", "A snake"] },
+   "geloest": {
+    "de": "Ein Bett. Gut gedacht, von beiden Enden her.",
+    "en": "A bed. Well thought out, from both ends."
+   },
+   "falsch": {
+    "de": "Nein. Denk an den Ort, an dem du jede Nacht liegst.",
+    "en": "No. Think of the place where you lie every night."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "lusca": {
+  "name": { "de": "Lusca", "en": "Lusca" },
+  "hintergrund": {
+   "de": "Riesiges krakenartiges Seeungeheuer, das in den Blue Holes der Bahamas lauern soll. Taucher wurden vor ihm gewarnt.",
+   "en": "Giant octopus-like sea monster said to lurk in the blue holes of the Bahamas. Divers were warned about it."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Lusca ist ein sagenhaftes Seeungeheuer aus den Bahamas. Sie soll in den »Blue Holes« leben, tiefen Unterwasserhöhlen vor der Insel Andros.",
+    "origin_and_history": "Schon 1872 berichtete eine Fachzeitschrift von einem toten, drei Meter großen Kraken auf den Bahamas. Der Forscher Bruce Wright schrieb 1967 einen Bericht mit dem Titel »Die Lusca von Andros«. Einheimische nannten das Wesen auch »Der mit den Händen«.",
+    "stories_and_traits": "Beschrieben wird sie mal als Riesenkrake, mal als halb Hai, halb Krake, angeblich über 20 Meter lang. Taucherführer warnten, sie lauere in den Blue Holes. Es heißt, sie ziehe Fischer und sogar Boote hinab.",
+    "today": "Ein so großer Krake wurde nie gefunden, und Forscher halten es für unwahrscheinlich, dass es ihn gibt. In Puerto Rico ist ein Filmfestival nach der Lusca benannt, und sie kommt in Videospielen vor.",
+    "think_about_it": "Blue Holes haben starke Strömungen und sind für Taucher gefährlich. Wie kann eine Ungeheuer-Geschichte Menschen vor einer echten Gefahr warnen?"
+   },
+   "en": {
+    "summary": "The lusca is a legendary sea monster from the Bahamas. It is said to live in the »blue holes«, deep underwater caves off the island of Andros.",
+    "origin_and_history": "As early as 1872 a science journal reported a dead, three-metre octopus in the Bahamas. The researcher Bruce Wright wrote a report in 1967 titled »The Lusca of Andros«. Locals also called the creature »Him of the Hands«.",
+    "stories_and_traits": "It is described sometimes as a giant octopus, sometimes as half shark, half octopus, supposedly over 20 metres long. Dive guides warned that it lurked in the blue holes. It is said to drag down fishermen and even boats.",
+    "today": "No octopus this large has ever been found, and researchers think it unlikely that one exists. A film festival in Puerto Rico is named after the lusca, and it appears in video games.",
+    "think_about_it": "Blue holes have strong currents and are dangerous for divers. How can a monster story warn people about a real danger?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Lusca"],
+  "korrekturen": "Entwurf bestätigt (krakenartig, Blue Holes). Ergänzt: Bericht 1872, Wright 1967, Beiname »Der mit den Händen«, Filmfestival. Die Strömungen in den Blue Holes sind allgemeines Wissen und nicht aus der Seite (die Seite nennt sie nicht); deshalb nur als Denkfrage. Die Größenangabe (über 75 Fuß) ist umgerechnet.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": { "de": "Wo soll die Lusca leben?", "en": "Where is the lusca said to live?" },
+    "antworten": { "de": ["In den Blue Holes vor Andros", "In einem See in Schottland", "Im Eis der Antarktis"], "en": ["In the blue holes off Andros", "In a lake in Scotland", "In the Antarctic ice"] }
+   },
+   {
+    "frage": { "de": "Wie nannten Einheimische die Lusca auch?", "en": "What else did locals call the lusca?" },
+    "antworten": { "de": ["»Der mit den Händen«", "»Der Schwarze Kapitän«", "»Die Stille Mutter«"], "en": ["»Him of the Hands«", "»The Black Captain«", "»The Silent Mother«"] }
+   }
+  ],
+  "spur": {
+   "de": "Der Tauchlehrer zeigt auf ein dunkelblaues Loch im Meer und sagt: Da gehen wir heute nicht hinein.",
+   "en": "The dive instructor points at a dark blue hole in the sea and says: We're not going in there today."
+  },
+  "gruss": {
+   "de": "Blubb. Acht Arme, und alle wollen dich festhalten.",
+   "en": "Blub. Eight arms, and all of them want to hold on to you."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "guabancex": {
+  "name": { "de": "Guabancex", "en": "Guabancex" },
+  "hintergrund": {
+   "de": "Sturmgottheit der Taíno in der Karibik. Ihre ausgestreckten Arme zeigen die Spirale eines Hurrikans.",
+   "en": "Storm deity of the Taíno in the Caribbean. Her outstretched arms show the spiral of a hurricane."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Guabancex ist in der Religion der Taíno, der ursprünglichen Bewohner der Großen Antillen, eine Zemí (Gottheit) der Stürme, des Chaos und der Unordnung. Sie bringt die Hurrikane.",
+    "origin_and_history": "Die Taíno lebten unter anderem auf Puerto Rico und Hispaniola. Ihre Zemí-Figuren zeigen Guabancex meist als Frau mit wütendem Gesicht, deren Arme in Form einer Spirale ausgestreckt sind. Das zeigt, dass die Taíno die Wirbelform von Wirbelstürmen kannten. Das Wort »Hurrikan« stammt vielleicht aus der Sprache der Taíno.",
+    "stories_and_traits": "Guabancex hat zwei Helfer: Guataubá kündigt sie mit Wolken, Blitz und Donner an, und Coatrisquie treibt das Wasser über die Dörfer. Sie bringt das Gleichgewicht zwischen den Gottheiten von Regen und Trockenheit durcheinander. Die Kaziken, die Anführer der Taíno, boten ihr bei Zeremonien Speisen an, um sie zu besänftigen.",
+    "today": "Puerto Rico und die Nachbarinseln liegen bis heute oft auf der Bahn starker Hurrikane. Viele Menschen in der Karibik, die sich als Nachfahren der Taíno sehen, pflegen ihre Kultur und Geschichten wieder.",
+    "think_about_it": "Die Taíno zeichneten die Spirale eines Hurrikans, ohne Satellitenbilder zu haben. Wie konnten sie das wohl wissen?"
+   },
+   "en": {
+    "summary": "In the religion of the Taíno, the original inhabitants of the Greater Antilles, Guabancex is a zemí (deity) of storms, chaos and disorder. She brings the hurricanes.",
+    "origin_and_history": "The Taíno lived on Puerto Rico and Hispaniola, among other islands. Their zemí figures usually show Guabancex as a woman with a furious face whose arms are stretched out in the shape of a spiral. This shows that the Taíno knew the whirling shape of tropical storms. The word »hurricane« may come from the Taíno language.",
+    "stories_and_traits": "Guabancex has two helpers: Guataubá announces her with clouds, lightning and thunder, and Coatrisquie drives the water over the villages. She upsets the balance between the deities of rain and drought. The caciques, the leaders of the Taíno, offered her food during ceremonies to calm her.",
+    "today": "Puerto Rico and its neighbouring islands still often lie in the path of strong hurricanes. Many people in the Caribbean who see themselves as descendants of the Taíno are reviving their culture and stories.",
+    "think_about_it": "The Taíno drew the spiral of a hurricane without satellite images. How might they have known?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Guabancex"],
+  "korrekturen": "Entwurf bestätigt (Sturmgöttin mit Helfern für Wind und Flut). Ergänzt: Namen der Helfer, Spiralarme, Opfergaben der Kaziken. Die Herleitung von »Hurrikan« ist laut Quelle nur möglich. Ramón Pané wird auf der Seite nicht genannt und deshalb nicht erwähnt. Dünne Quelle: Seite als belegarm markiert. Der Satz zur heutigen Wiederbelebung der Taíno-Kultur ist allgemeines Wissen. Gespräch spricht eine Hüterin der Überlieferung.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": { "de": "Wie sind die Arme der Guabancex in den Figuren meist ausgestreckt?", "en": "How are Guabancex's arms usually stretched out in the figures?" },
+    "antworten": { "de": ["In Form einer Spirale", "Gerade nach oben", "Gekreuzt vor der Brust"], "en": ["In the shape of a spiral", "Straight up", "Crossed over the chest"] }
+   },
+   {
+    "frage": { "de": "Was tut ihr Helfer Guataubá?", "en": "What does her helper Guataubá do?" },
+    "antworten": { "de": ["Er kündigt sie mit Wolken, Blitz und Donner an", "Er bringt die Sonne zurück", "Er schützt die Fischerboote"], "en": ["He announces her with clouds, lightning and thunder", "He brings back the sun", "He protects the fishing boats"] }
+   }
+  ],
+  "spur": {
+   "de": "Die alte Frau schaut zum Himmel, wo die Wolken sich zu drehen beginnen, und holt die Wäsche herein.",
+   "en": "The old woman looks at the sky, where the clouds are starting to turn, and brings in the washing."
+  },
+  "gruss": {
+   "de": "Spürst du den Wind? Setz dich, bevor er stärker wird, und hör mir zu.",
+   "en": "Do you feel the wind? Sit down before it grows stronger, and listen to me."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Meine Familie bewahrt die Geschichten der Taíno, die lange vor uns auf diesen Inseln lebten.",
+     "en": "My family keeps the stories of the Taíno, who lived on these islands long before us."
+    },
+    {
+     "de": "Sie erzählten von Guabancex, die mit ausgestreckten Armen die großen Stürme dreht. Guataubá ruft den Donner, Coatrisquie bringt die Flut.",
+     "en": "They told of Guabancex, who whirls the great storms with her outstretched arms. Guataubá calls the thunder, Coatrisquie brings the flood."
+    },
+    {
+     "de": "Die Geschichten lehren uns, die Kraft des Wetters ernst zu nehmen.",
+     "en": "The stories teach us to take the power of the weather seriously."
+    }
+   ],
+   "dank": {
+    "de": "Danke, dass du zugehört hast. Und wenn der Himmel sich dreht: Such dir einen sicheren Ort.",
+    "en": "Thank you for listening. And when the sky starts to turn: find yourself a safe place."
+   }
+  }
+ },
+ "blue-men-of-minch": {
+  "name": { "de": "Blaue Männer von Minch", "en": "Blue Men of the Minch" },
+  "hintergrund": {
+   "de": "Blauhäutiges Meeresvolk in Schottland, das Stürme macht. Ein Kapitän entkommt nur, wenn er ihre Reime vollendet.",
+   "en": "Blue-skinned sea folk in Scotland who raise storms. A skipper escapes only if he can finish their rhymes."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Blauen Männer von Minch sind Meereswesen aus der gälischen Volkskunde Schottlands. Sie leben in der Meerenge Minch zwischen den Äußeren Hebriden und dem Festland.",
+    "origin_and_history": "Auf Gälisch heißen sie »na fir ghorma«, die blauen Männer. Ausführlich erzählt der Sammler Donald Mackenzie 1917 von ihnen. Bis auf ihre blaue Farbe sehen sie aus wie Menschen; sie schwimmen wie Tümmler und können Stürme auslösen.",
+    "stories_and_traits": "Nahe den Shiant-Inseln taucht ihr Anführer auf und ruft dem Kapitän zwei Verszeilen zu. Kann der Kapitän den Reim nicht vollenden, versuchen die Blauen Männer, sein Schiff umzuwerfen. Ein schlagfertiger Kapitän aber antwortet in Versen, und die Blauen Männer ziehen sich in ihre Höhlen zurück.",
+    "today": "Woher die Sage kommt, ist unklar. Manche sehen in den Blauen Männern eine Verkörperung des Meeres, andere Erinnerungen an bemalte Pikten oder an verschleppte Menschen aus Nordafrika. Keine dieser Deutungen ist bewiesen.",
+    "think_about_it": "Der Kapitän rettet sein Schiff mit Worten statt mit Waffen. Wann hat dir schon einmal eine schlagfertige Antwort geholfen?"
+   },
+   "en": {
+    "summary": "The Blue Men of the Minch are sea beings from the Gaelic folklore of Scotland. They live in the Minch, the strait between the Outer Hebrides and the mainland.",
+    "origin_and_history": "In Gaelic they are called »na fir ghorma«, the blue men. The collector Donald Mackenzie tells of them in detail in 1917. Apart from their blue colour they look like humans; they swim like porpoises and can raise storms.",
+    "stories_and_traits": "Near the Shiant Isles their chief rises and calls two lines of verse to the skipper. If the skipper cannot finish the rhyme, the Blue Men try to overturn his ship. But a quick-witted skipper answers in verse, and the Blue Men withdraw to their caves.",
+    "today": "Where the legend comes from is unclear. Some see the Blue Men as a personification of the sea, others as memories of painted Picts or of people abducted from North Africa. None of these explanations is proven.",
+    "think_about_it": "The skipper saves his ship with words instead of weapons. When has a quick answer ever helped you?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Blue_men_of_the_Minch"],
+  "korrekturen": "Entwurf und vorhandenes Wiki bestätigt (Stürme, Reimwettstreit). Ergänzt: gälischer Name, Shiant-Inseln, Mackenzie 1917, Deutungen (laut Quelle nur Vermutungen). Eine abwertende Formulierung eines Historikers von 1922 über »Mauren« wurde nicht übernommen. Seite nur zum Teil wörtlich gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": { "de": "Wie kann ein Kapitän den Blauen Männern entkommen?", "en": "How can a skipper escape the Blue Men?" },
+    "antworten": { "de": ["Indem er ihren Reim vollendet", "Indem er ihnen Gold zuwirft", "Indem er die Segel einholt"], "en": ["By finishing their rhyme", "By throwing them gold", "By lowering the sails"] }
+   },
+   {
+    "frage": { "de": "Bei welchen Inseln tauchen die Blauen Männer in der Sage auf?", "en": "Near which islands do the Blue Men appear in the legend?" },
+    "antworten": { "de": ["Bei den Shiant-Inseln", "Bei den Kanarischen Inseln", "Bei den Färöern"], "en": ["Near the Shiant Isles", "Near the Canary Islands", "Near the Faroe Islands"] }
+   }
+  ],
+  "spur": {
+   "de": "Der alte Kapitän übt leise Reime, bevor er durch die Meerenge fährt, und will nicht sagen, warum.",
+   "en": "The old skipper quietly practises rhymes before he sails through the strait, and won't say why."
+  },
+  "gruss": {
+   "de": "Mann am Steuer, hör gut zu, was sagst du zum Sturme nun?",
+   "en": "Man at the helm, now heed my call, what say you to the waves so tall?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "dirawong": {
+  "name": { "de": "Dirawong", "en": "Dirawong" },
+  "hintergrund": {
+   "de": "Goanna-Ahnenwesen der Bundjalung in Australien. Es beschützt die Menschen vor der Regenbogenschlange.",
+   "en": "Goanna ancestral being of the Bundjalung in Australia. It protects people from the Rainbow Serpent."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Dirawong ist ein Ahnenwesen der Bundjalung, eines Aborigine-Volkes an der Küste von New South Wales und Queensland. Es hat die Gestalt eines großen Warans (Goanna) und gilt als guter Beschützer seines Volkes.",
+    "origin_and_history": "Nach der Überlieferung lehrte Dirawong die Menschen, auf dem Land zu leben, und brachte ihnen Zeremonien bei. Die Geschichte gehört zu einer lebenden Tradition der Bundjalung. Manches Wissen darüber ist nicht für alle bestimmt; hier steht nur, was öffentlich erzählt wird.",
+    "stories_and_traits": "Ein weiser Mann bat Dirawong, einen Vogel vor der Regenbogenschlange zu schützen. Dirawong jagte die Schlange nach Osten; dabei entstand der Richmond River. Am Evans River kam es zum Kampf, und Dirawong wurde am Kopf verletzt. Die rote Erde am Goanna Headland soll von dieser Wunde stammen. Die Schlange wurde zu einer Insel im Meer, und Dirawong legte sich bei Evans Head nieder, um über ihre Rückkehr zu wachen.",
+    "today": "Man glaubt, dass Dirawong bis heute im Goanna Headland bei Evans Head wohnt. Dort gibt es eine Regenhöhle, in der Älteste der Bundjalung früher Regenzeremonien vorbereiteten.",
+    "think_about_it": "In dieser Geschichte erklärt eine Erzählung, wie Flüsse, Inseln und Felsen entstanden sind. Welche Orte in deiner Umgebung haben eine eigene Geschichte?"
+   },
+   "en": {
+    "summary": "Dirawong is an ancestral being of the Bundjalung, an Aboriginal people on the coast of New South Wales and Queensland. It has the form of a great goanna and is seen as a kind protector of its people.",
+    "origin_and_history": "According to tradition Dirawong taught people how to live on the land and taught them ceremonies. The story belongs to a living tradition of the Bundjalung. Some knowledge about it is not meant for everyone; this page only tells what is shared publicly.",
+    "stories_and_traits": "A wise man asked Dirawong to protect a bird from the Rainbow Serpent. Dirawong chased the serpent east, and the Richmond River was formed. At the Evans River they fought, and Dirawong was wounded on the head. The red earth at Goanna Headland is said to come from this wound. The serpent became an island in the sea, and Dirawong lay down at Evans Head to watch for its return.",
+    "today": "Dirawong is believed to live in Goanna Headland near Evans Head to this day. There is a rain cave there where Bundjalung elders once prepared rain ceremonies.",
+    "think_about_it": "In this story a tale explains how rivers, islands and rocks came to be. Which places near you have a story of their own?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Dirawong"],
+  "korrekturen": "Entwurf und vorhandenes Wiki bestätigt (Goanna-Ahnenwesen, Schutz vor der Regenbogenschlange). Ergänzt: Richmond und Evans River, Goanna Headland, Regenhöhle. Dünne Quelle: Die Wikipedia-Seite stützt sich auf eine einzige Webseite und ist als belegarm markiert; keine von Bundjalung verfassten Quellen gelesen. Geschlecht laut Quelle offen, deshalb »es«. Nur öffentlich erzählte Teile verwendet. Gespräch spricht ein Mitglied der Gemeinschaft.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": { "de": "Welcher Fluss entstand, als Dirawong die Regenbogenschlange nach Osten jagte?", "en": "Which river was formed when Dirawong chased the Rainbow Serpent east?" },
+    "antworten": { "de": ["Der Richmond River", "Der Murray River", "Der Amazonas"], "en": ["The Richmond River", "The Murray River", "The Amazon"] }
+   },
+   {
+    "frage": { "de": "Woher soll die rote Erde am Goanna Headland stammen?", "en": "Where is the red earth at Goanna Headland said to come from?" },
+    "antworten": { "de": ["Von Dirawongs Wunde am Kopf", "Von einem alten Lagerfeuer", "Vom Sonnenuntergang"], "en": ["From Dirawong's head wound", "From an old campfire", "From the sunset"] }
+   }
+  ],
+  "spur": {
+   "de": "Ein Ranger zeigt auf die Landzunge am Meer und sagt, für die Bundjalung sei das kein gewöhnlicher Felsen.",
+   "en": "A ranger points at the headland by the sea and says that for the Bundjalung it is no ordinary rock."
+  },
+  "gruss": {
+   "de": "Willkommen auf Bundjalung-Land. Komm, ich erzähle dir, was wir allen erzählen dürfen.",
+   "en": "Welcome to Bundjalung country. Come, I'll tell you what we may share with everyone."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich gehöre zum Volk der Bundjalung. Unsere Ältesten erzählen von Dirawong, dem großen Goanna, der uns beschützt.",
+     "en": "I belong to the Bundjalung people. Our elders tell of Dirawong, the great goanna who protects us."
+    },
+    {
+     "de": "Dirawong jagte die Regenbogenschlange bis ans Meer. Die Flüsse, die Inseln und die Landzunge dort erinnern uns daran.",
+     "en": "Dirawong chased the Rainbow Serpent all the way to the sea. The rivers, the islands and the headland there remind us of it."
+    },
+    {
+     "de": "Manche Teile der Geschichte bleiben bei uns. Aber alle dürfen wissen: Das Land erzählt, wenn man ihm zuhört.",
+     "en": "Some parts of the story stay with us. But everyone may know: the land speaks if you listen to it."
+    }
+   ],
+   "dank": {
+    "de": "Danke, dass du zugehört hast. Geh mit Respekt über unser Land.",
+    "en": "Thank you for listening. Walk with respect on our country."
+   }
+  }
+ },
+ "glaukos": {
+  "name": { "de": "Glaukos", "en": "Glaucus" },
+  "hintergrund": {
+   "de": "Fischer aus Anthedon, der ein Zauberkraut aß und zum unsterblichen Meeresgott wurde. Er sagt Seeleuten die Zukunft voraus.",
+   "en": "Fisherman from Anthedon who ate a magic herb and became an immortal sea god. He foretells the future to sailors."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Glaukos ist eine Gestalt der griechischen Mythologie: ein Fischer, der zum Meeresgott wurde. Er ist Freund der Seeleute und kann die Zukunft vorhersagen.",
+    "origin_and_history": "Glaukos stammt der Sage nach aus Anthedon, einer Stadt in Böotien. Viele antike Dichter erzählen von ihm, am ausführlichsten der Römer Ovid in den »Metamorphosen«. Über seine Eltern gibt es mindestens fünf verschiedene Überlieferungen.",
+    "stories_and_traits": "Glaukos bemerkte, dass seine gefangenen Fische wieder lebendig wurden, wenn sie ein bestimmtes Kraut berührten. Er aß selbst davon, wurde unsterblich und sprang ins Meer, wo ihm statt der Beine ein Fischschwanz wuchs. Die Meeresgötter Okeanos und Tethys lehrten ihn das Weissagen. Den Argonauten erschien er bei einem Sturm und sagte ihnen ihre Zukunft voraus.",
+    "today": "Der Dichter John Keats erzählt seine Geschichte nach, und Maler wie Bartholomäus Spranger haben ihn gemalt. Der griechische Philosoph Platon verglich die menschliche Seele mit dem von Muscheln und Algen überwachsenen Glaukos.",
+    "think_about_it": "Glaukos wurde unsterblich, musste dafür aber sein altes Leben aufgeben. Würdest du so einen Tausch machen?"
+   },
+   "en": {
+    "summary": "Glaucus is a figure from Greek mythology: a fisherman who became a sea god. He is a friend of sailors and can foretell the future.",
+    "origin_and_history": "According to legend, Glaucus came from Anthedon, a city in Boeotia. Many ancient poets tell of him, most fully the Roman poet Ovid in the »Metamorphoses«. There are at least five different traditions about his parents.",
+    "stories_and_traits": "Glaucus noticed that the fish he had caught came back to life when they touched a certain herb. He ate some himself, became immortal and leapt into the sea, where a fish tail grew in place of his legs. The sea gods Oceanus and Tethys taught him prophecy. He appeared to the Argonauts in a storm and foretold their future.",
+    "today": "The poet John Keats retells his story, and painters such as Bartholomeus Spranger painted him. The Greek philosopher Plato compared the human soul to Glaucus overgrown with shells and seaweed.",
+    "think_about_it": "Glaucus became immortal but had to give up his old life for it. Would you make such a trade?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Glaucus"],
+  "korrekturen": "Entwurf und vorhandenes Wiki bestätigt (Zauberkraut, Meeresgott, Weissagung). Ergänzt: Anthedon, Okeanos und Tethys, Argonauten, Keats, Platon. Das Muschel-Bild bei Platon ist sinngemäß wiedergegeben. Die Liebesgeschichte mit Skylla und Kirke wurde weggelassen (steht bei Kirke und Skylla). Die vorher angegebene Quelle (Britannica) wurde nicht gelesen und nicht übernommen. Keine gelebte Religion: Glaukos spricht selbst.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": { "de": "Was bemerkte Glaukos an seinen gefangenen Fischen?", "en": "What did Glaucus notice about the fish he had caught?" },
+    "antworten": { "de": ["Sie wurden wieder lebendig, wenn sie ein Kraut berührten", "Sie fingen an zu sprechen", "Sie verwandelten sich in Gold"], "en": ["They came back to life when they touched a herb", "They began to talk", "They turned into gold"] }
+   },
+   {
+    "frage": { "de": "Wer lehrte Glaukos das Weissagen?", "en": "Who taught Glaucus prophecy?" },
+    "antworten": { "de": ["Okeanos und Tethys", "Zeus und Hera", "Die Sirenen"], "en": ["Oceanus and Tethys", "Zeus and Hera", "The Sirens"] }
+   }
+  ],
+  "spur": {
+   "de": "Ein Matrose erzählt, im Sturm sei ein bärtiger Mann mit Fischschwanz neben dem Schiff aufgetaucht und habe ihnen gute Fahrt gewünscht.",
+   "en": "A sailor says that in the storm a bearded man with a fish tail rose beside the ship and wished them a good voyage."
+  },
+  "gruss": {
+   "de": "Sei gegrüßt, Reisender! Ich war auch einmal ein Fischer wie die Leute hier.",
+   "en": "Greetings, traveller! I was once a fisherman like the people here."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich bin Glaukos aus Anthedon. Einst warf ich meine Netze aus wie jeder andere Fischer.",
+     "en": "I am Glaucus of Anthedon. Once I cast my nets like any other fisherman."
+    },
+    {
+     "de": "Dann aß ich von einem Kraut, das tote Fische wieder munter machte, und das Meer rief mich zu sich. Nun habe ich einen Fischschwanz und lebe ewig.",
+     "en": "Then I ate a herb that made dead fish lively again, and the sea called me to it. Now I have a fish tail and live forever."
+    },
+    {
+     "de": "Okeanos und Tethys lehrten mich, in die Zukunft zu sehen. Deshalb helfe ich den Seeleuten, wenn der Sturm tobt.",
+     "en": "Oceanus and Tethys taught me to see the future. That is why I help sailors when the storm rages."
+    }
+   ],
+   "dank": {
+    "de": "Ich sehe eine gute Fahrt für dich voraus. Leb wohl!",
+    "en": "I foresee a good voyage for you. Farewell!"
+   }
+  }
+ },
+ "jiaoren": {
+  "name": { "de": "Jiaoren", "en": "Jiaoren" },
+  "hintergrund": {
+   "de": "Meervolk aus dem Südmeer in chinesischen Sagen. Es webt feinste Seide, und seine Tränen werden zu Perlen.",
+   "en": "Merfolk of the Southern Sea in Chinese legend. They weave the finest silk, and their tears turn into pearls."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Jiaoren sind ein Meervolk aus alten chinesischen Erzählungen. Sie leben im Südmeer wie Fische im Wasser, weben unermüdlich und weinen Perlen.",
+    "origin_and_history": "Sie werden in mehreren alten Büchern erwähnt, etwa im »Bowuzhi« des Gelehrten Zhang Hua und in der Geschichtensammlung »Soushen ji« von Gan Bao, beide aus dem 3. bis 4. Jahrhundert. Dort heißt es, sie lebten im Wasser, hörten nie auf zu weben und ihre Augen könnten Perlen weinen.",
+    "stories_and_traits": "Ihre Seide heißt »Jiaoxiao«. Es heißt, ein Gewand daraus werde im Wasser nicht nass und sei sehr wertvoll. Eine Erzählung verlegt ihre Webstube in einen Palast des Drachenkönigs. Der Schriftsteller Lafcadio Hearn erzählte später eine Geschichte nach, in der ein Meermensch seinem Retter zum Dank Edelsteine aus seinen Tränen schenkt.",
+    "today": "Die Jiaoren tauchen in chinesischen Gedichten, Romanen und Fernsehserien auf. Ihre Perlentränen sind ein bekanntes Bild für Kostbarkeit und Trauer.",
+    "think_about_it": "Aus Tränen werden Perlen: Was könnte dieses Bild darüber sagen, wie aus traurigen Erfahrungen etwas Wertvolles entstehen kann?"
+   },
+   "en": {
+    "summary": "The jiaoren are merfolk from old Chinese tales. They live in the Southern Sea like fish in the water, weave tirelessly and weep pearls.",
+    "origin_and_history": "They are mentioned in several old books, such as the »Bowuzhi« by the scholar Zhang Hua and the story collection »Soushen ji« by Gan Bao, both from the 3rd to 4th centuries. These say that they lived in water, never stopped weaving, and their eyes could weep pearls.",
+    "stories_and_traits": "Their silk is called »jiaoxiao«. It is said that a garment made of it does not get wet in water and is very precious. One tale places their weaving room in a palace of the Dragon King. The writer Lafcadio Hearn later retold a story in which a sea person gives its rescuer gems made from its tears as thanks.",
+    "today": "The jiaoren appear in Chinese poems, novels and TV series. Their pearl tears are a well-known image for preciousness and sorrow.",
+    "think_about_it": "Tears turn into pearls: what might this image say about how something valuable can come from sad experiences?"
+   }
+  },
+  "quellen": ["https://zh.wikipedia.org/wiki/%E9%AE%AB%E4%BA%BA"],
+  "korrekturen": "Entwurf und vorhandenes Wiki bestätigt (Seide, Perlentränen). Ergänzt: Bowuzhi, Soushen ji, Seide Jiaoxiao, Drachenpalast, Lafcadio Hearn. Dünne Quelle: englische Wikipedia-Seite existiert nicht (404); gelesen wurde ein kurzer chinesischer Wikipedia-Stub. Datierung »3.–4. Jahrhundert« nach den Dynastien (West-/Ost-Jin) umgerechnet. Der Absatz »heute« ist allgemeines Wissen und nicht aus der Quelle. Die vorher angegebene Quelle (godsandmonsters.info) wurde nicht gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": { "de": "Was wird aus den Tränen der Jiaoren?", "en": "What do the tears of the jiaoren turn into?" },
+    "antworten": { "de": ["Perlen", "Salzkristalle", "Muscheln"], "en": ["Pearls", "Salt crystals", "Shells"] }
+   },
+   {
+    "frage": { "de": "Was soll das Besondere an der Seide der Jiaoren sein?", "en": "What is said to be special about the jiaoren's silk?" },
+    "antworten": { "de": ["Sie wird im Wasser nicht nass", "Sie leuchtet im Dunkeln", "Sie wird nie schmutzig"], "en": ["It does not get wet in water", "It glows in the dark", "It never gets dirty"] }
+   }
+  ],
+  "spur": {
+   "de": "Eine Händlerin zeigt dir ein Tuch, das sie aus dem Meer gezogen hat, und es ist ganz trocken.",
+   "en": "A trader shows you a cloth she pulled out of the sea, and it is completely dry."
+  },
+  "gruss": {
+   "de": "Klack, klack, klack … Oh, entschuldige, mein Webstuhl steht nie still.",
+   "en": "Clack, clack, clack ... Oh, sorry, my loom never stops."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "wolle",
+   "bitte": {
+    "de": "Mir ist der Faden ausgegangen, und ein Webstuhl ohne Faden macht mich traurig. Hast du ein Wollknäuel für mich?",
+    "en": "I've run out of thread, and a loom without thread makes me sad. Do you have a ball of wool for me?"
+   },
+   "dank": {
+    "de": "Danke! Vor Freude könnte ich weinen, und sieh, da ist schon eine Perle für dich.",
+    "en": "Thank you! I could weep for joy, and look, here's a pearl for you already."
+   }
+  },
+  "gespraech": null
+ },
+ "kirke": {
+  "name": { "de": "Kirke", "en": "Circe" },
+  "hintergrund": {
+   "de": "Zauberin und Tochter des Sonnengottes Helios. Sie verwandelte die Gefährten des Odysseus in Schweine und half ihm später.",
+   "en": "Sorceress and daughter of the sun god Helios. She turned Odysseus's companions into pigs and later helped him."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Kirke (lateinisch Circe) ist eine Zauberin und Göttin aus der griechischen Mythologie. Sie lebt auf der Insel Aiaia und kennt sich mit Kräutern und Zaubertränken aus.",
+    "origin_and_history": "Sie ist die Tochter des Sonnengottes Helios und der Meeresnymphe Perse. Homer erzählt in der Odyssee (8. Jahrhundert v. Chr.) von ihr, später auch Hesiod, Apollonios von Rhodos und der Römer Ovid. Wo ihre Insel genau liegt, bleibt bei Homer unklar; spätere Dichter suchten sie an der Küste Italiens.",
+    "stories_and_traits": "Als die Gefährten des Odysseus auf ihre Insel kommen, bewirtet sie sie mit einem Zaubertrank, der sie in Schweine verwandelt. Der Gott Hermes gibt Odysseus das Kraut Moly, das ihn vor ihrem Zauber schützt. Kirke verwandelt die Männer zurück, und Odysseus bleibt ein Jahr bei ihr. Danach gibt sie ihm wichtige Ratschläge für die gefährliche Heimreise.",
+    "today": "Der Berg Monte Circeo in Italien trägt ihren Namen, ebenso ein Asteroid und eine Pflanzengattung. Viele Bücher, darunter ein bekannter Roman von 2018, erzählen ihre Geschichte aus ihrer eigenen Sicht.",
+    "think_about_it": "Kirke ist zuerst gefährlich und wird dann zur Helferin. Sind Menschen in Geschichten oft komplizierter als nur »gut« oder »böse«?"
+   },
+   "en": {
+    "summary": "Circe is a sorceress and goddess from Greek mythology. She lives on the island of Aeaea and is skilled with herbs and potions.",
+    "origin_and_history": "She is the daughter of the sun god Helios and the sea nymph Perse. Homer tells of her in the Odyssey (8th century BC), and later Hesiod, Apollonius of Rhodes and the Roman poet Ovid. Where exactly her island lies remains unclear in Homer; later poets placed it on the coast of Italy.",
+    "stories_and_traits": "When Odysseus's companions come to her island, she serves them a potion that turns them into pigs. The god Hermes gives Odysseus the herb moly, which protects him from her magic. Circe turns the men back, and Odysseus stays with her for a year. Afterwards she gives him important advice for the dangerous journey home.",
+    "today": "Mount Circeo in Italy bears her name, as do an asteroid and a genus of plants. Many books, including a well-known novel from 2018, tell her story from her own point of view.",
+    "think_about_it": "Circe is dangerous at first and then becomes a helper. Are characters in stories often more complicated than just »good« or »evil«?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Circe"],
+  "korrekturen": "Entwurf und vorhandenes Wiki bestätigt. Ergänzt: Mutter Perse, Insel Aiaia, Hermes und Moly, ein Jahr bei Kirke, Monte Circeo, Asteroid. Der Roman von 2018 ist nur aus der Navigationsleiste belegt (Autorin dort nicht genannt), deshalb ohne Namen. Die vorher angegebene Quelle (worldhistory.org) wurde nicht gelesen. Kirkes Rolle bei Skylla (Ovid) weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Welches Kraut schützte Odysseus vor Kirkes Zauber?", "en": "Which herb protected Odysseus from Circe's magic?" },
+    "antworten": { "de": ["Moly", "Lorbeer", "Minze"], "en": ["Moly", "Laurel", "Mint"] }
+   },
+   {
+    "frage": { "de": "Wer ist Kirkes Vater?", "en": "Who is Circe's father?" },
+    "antworten": { "de": ["Der Sonnengott Helios", "Der Meeresgott Poseidon", "Der Götterbote Hermes"], "en": ["The sun god Helios", "The sea god Poseidon", "The messenger god Hermes"] }
+   }
+  ],
+  "spur": {
+   "de": "Auf der Insel, erzählt ein Seemann, liefen ungewöhnlich viele Schweine herum, und sie schauten einen an, als wollten sie etwas sagen.",
+   "en": "On the island, says a sailor, there were unusually many pigs, and they looked at you as if they wanted to say something."
+  },
+  "gruss": {
+   "de": "Willkommen auf Aiaia. Du darfst bleiben, aber nur, wenn du klug genug bist.",
+   "en": "Welcome to Aeaea. You may stay, but only if you are clever enough."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Es gehört dir, aber andere benutzen es viel öfter als du selbst. Was ist es?",
+    "en": "It belongs to you, but other people use it far more often than you do. What is it?"
+   },
+   "antworten": { "de": ["Dein Name", "Dein Schatten", "Dein Spiegelbild"], "en": ["Your name", "Your shadow", "Your reflection"] },
+   "geloest": {
+    "de": "Dein Name. Klug! Die anderen hier haben ihren beinahe vergessen.",
+    "en": "Your name. Clever! The others here have almost forgotten theirs."
+   },
+   "falsch": {
+    "de": "Falsch. Ich habe Zaubertränke für Leute, die falsch raten. Denk an etwas, womit andere dich rufen.",
+    "en": "Wrong. I have potions for people who guess wrong. Think of something others call you by."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "merman": {
+  "name": { "de": "Meermann", "en": "Merman" },
+  "hintergrund": {
+   "de": "Männliches Meervolk mit Fischschwanz. In alten Sagen oft wild und bärtig, in neuen Geschichten eher freundlich.",
+   "en": "Male merfolk with fish tails. In old legends often wild and bearded, in newer stories rather friendly."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Meermänner sind das männliche Gegenstück zu den Meerjungfrauen: oben Mensch, unten Fisch. In vielen Sagen tauchen sie seltener auf als Meerjungfrauen.",
+    "origin_and_history": "Als einer der ältesten Meermänner gilt der babylonische Gott Ea, der mit dem fischgestaltigen Weisen Oannes verbunden wird. In der griechischen Kunst wurde Triton, ein Sohn des Meeresgottes Poseidon, als halb Mensch, halb Fisch dargestellt. Später erzählten auch Island (vom Marmennill), Norwegen (vom Havmand) und England von Meermännern.",
+    "stories_and_traits": "In älteren Sagen werden Meermänner oft als hässlich und wild beschrieben, in neueren als gutaussehend. Der norwegische Havmand soll dunkel, bärtig und schwarzhaarig sein. Um 1210 berichtete der englische Mönch Ralph von Coggeshall von einem »wilden Mann«, der in einem Netz gefangen wurde, rohen Fisch aß und schließlich ins Meer zurückkehrte.",
+    "today": "Meermänner sieht man in Wappen, in Comics wie »Aquaman« und in Fantasy-Büchern. Im 19. Jahrhundert wurden auf Jahrmärkten gefälschte »Meermänner« aus Affen- und Fischteilen gezeigt.",
+    "think_about_it": "Warum glaubst du, gibt es viel mehr Geschichten über Meerjungfrauen als über Meermänner?"
+   },
+   "en": {
+    "summary": "Mermen are the male counterpart of mermaids: human above, fish below. In many legends they appear less often than mermaids.",
+    "origin_and_history": "One of the oldest mermen is considered to be the Babylonian god Ea, who is linked to the fish-shaped sage Oannes. In Greek art Triton, a son of the sea god Poseidon, was shown as half man, half fish. Later Iceland (with the marmennill), Norway (with the havmand) and England also told of mermen.",
+    "stories_and_traits": "In older legends mermen are often described as ugly and wild, in newer ones as handsome. The Norwegian havmand is said to be dark, bearded and black-haired. Around 1210 the English monk Ralph of Coggeshall reported a »wild man« caught in a net who ate raw fish and finally returned to the sea.",
+    "today": "Mermen can be seen in coats of arms, in comics such as »Aquaman« and in fantasy books. In the 19th century fake »mermen« made from monkey and fish parts were shown at fairs.",
+    "think_about_it": "Why do you think there are many more stories about mermaids than about mermen?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Merman"],
+  "korrekturen": "Entwurf und vorhandenes Wiki bestätigt (seltener, oft rauer). Ergänzt: Ea/Oannes (laut Quelle umstritten), Triton, Havmand (norwegisch, nicht dänisch), Ralph von Coggeshall. Die Fälschungen (Feejee-Meerjungfrau) sind auf der Seite erwähnt; »Affen- und Fischteile« ist allgemeines Wissen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": { "de": "Welcher Sohn Poseidons wurde in der griechischen Kunst als halb Mensch, halb Fisch dargestellt?", "en": "Which son of Poseidon was shown in Greek art as half man, half fish?" },
+    "antworten": { "de": ["Triton", "Perseus", "Ikarus"], "en": ["Triton", "Perseus", "Icarus"] }
+   },
+   {
+    "frage": { "de": "Was tat der »wilde Mann« aus dem Bericht von Ralph von Coggeshall am Ende?", "en": "What did the »wild man« from Ralph of Coggeshall's report do in the end?" },
+    "antworten": { "de": ["Er kehrte ins Meer zurück", "Er wurde König von England", "Er wurde zu Stein"], "en": ["He returned to the sea", "He became king of England", "He turned to stone"] }
+   }
+  ],
+  "spur": {
+   "de": "Die Fischer haben etwas Bärtiges in den Wellen gesehen, das ihnen zuwinkte, oder drohte, so genau wisse das keiner.",
+   "en": "The fishermen saw something bearded in the waves that waved at them, or threatened them; nobody is quite sure."
+  },
+  "gruss": {
+   "de": "Hrmpf. Immer reden alle nur von Meerjungfrauen. Was willst du?",
+   "en": "Hmph. Everyone only ever talks about mermaids. What do you want?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich bin ein Haus ohne Tür und ohne Fenster, und doch wohnt jemand in mir. Was bin ich?",
+    "en": "I am a house with no door and no windows, and yet someone lives inside me. What am I?"
+   },
+   "antworten": { "de": ["Ein Ei", "Ein Leuchtturm", "Ein Iglu"], "en": ["An egg", "A lighthouse", "An igloo"] },
+   "geloest": {
+    "de": "Ein Ei! Nicht schlecht für eine Landratte.",
+    "en": "An egg! Not bad for a landlubber."
+   },
+   "falsch": {
+    "de": "Hrmpf, falsch. Denk an das, was ein Huhn legt.",
+    "en": "Hmph, wrong. Think of what a hen lays."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "schluessel",
+   "bitte": {
+    "de": "Ich habe den Schlüssel zu meiner Schatztruhe am Strand verloren. Ohne ihn komme ich nicht an mein Gold. Hast du einen?",
+    "en": "I lost the key to my treasure chest on the beach. Without it I can't get to my gold. Do you have one?"
+   },
+   "dank": {
+    "de": "Er passt! Hrmpf … danke. Du bist gar nicht so übel für einen Menschen.",
+    "en": "It fits! Hmph ... thanks. You're not so bad for a human."
+   }
+  },
+  "gespraech": null
+ }
+}

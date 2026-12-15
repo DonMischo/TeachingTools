@@ -1,0 +1,524 @@
+[
+ {
+  "id": "kui",
+  "eintrag": {
+   "name": "Kui",
+   "native": "夔",
+   "culture": null,
+   "category": "thunder beast",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "One-legged, hornless ox-like creature from the sea whose roar sounded like thunder; the Yellow Emperor made a drum from its hide.",
+   "stands_for": "Thunder and the power of sound.",
+   "interpretations": [
+    "A war-drum origin story connecting natural force to royal authority.",
+    "The name later applied to motifs on bronzes."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "kui",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 8,
+    "phy": 7,
+    "elu": 4,
+    "ali": 0,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "One-legged, hornless ox-like creature from the sea whose roar sounded like thunder; the Yellow Emperor made a drum from its hide.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "repun-kamuy",
+  "eintrag": {
+   "name": "Repun Kamuy",
+   "native": null,
+   "culture": "Ainu",
+   "category": "orca god",
+   "region_group": "East Asia",
+   "region": "ainu_and_okinawa",
+   "description": "Sea god in orca form who aids fishers.",
+   "stands_for": "The sea's bounty and protection.",
+   "interpretations": [
+    "Reflects reverence for the orca as a hunter and partner."
+   ],
+   "sources": [],
+   "research_note": "Check Ainu-authored sources."
+  },
+  "spiel": {
+   "creature_sim_id": "repun-kamuy",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 9,
+    "elu": 5,
+    "ali": 4,
+    "int": 6,
+    "soc": 2
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Sea god in orca form who aids fishers.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "nyi-roro-kidul",
+  "eintrag": {
+   "name": "Nyi Roro Kidul",
+   "native": null,
+   "culture": "Java",
+   "category": "sea queen",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia_additional",
+   "description": "Queen of the Southern Sea, said to marry the rulers of Java and to claim swimmers in green.",
+   "stands_for": "Royal legitimacy and sea danger.",
+   "interpretations": [
+    "Court tradition ties the dynasty to her; beach safety warnings keep the story alive."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "nyi-roro-kidul",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 5,
+    "elu": 6,
+    "ali": 0,
+    "int": 8,
+    "soc": 4
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Queen of the Southern Sea, said to marry the rulers of Java and to claim swimmers in green.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "bakunawa",
+  "eintrag": {
+   "name": "Bakunawa",
+   "native": null,
+   "culture": "Visayan (Philippines)",
+   "category": "moon serpent",
+   "region_group": "Southeast Asia",
+   "region": "philippines_more",
+   "description": "Giant sea serpent that swallows the moon and causes eclipses.",
+   "stands_for": "Eclipses.",
+   "interpretations": [
+    "Noise-making was used to scare it away."
+   ],
+   "sources": [],
+   "research_note": "Verify Visayan sources."
+  },
+  "spiel": {
+   "creature_sim_id": "bakunawa",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 8,
+    "phy": 9,
+    "elu": 4,
+    "ali": -4,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Giant sea serpent that swallows the moon and causes eclipses.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "ponaturi",
+  "eintrag": {
+   "name": "Ponaturi",
+   "native": null,
+   "culture": "Māori",
+   "category": "sea goblin",
+   "region_group": "Oceania",
+   "region": "oceania",
+   "description": "Goblin-like sea beings who live underwater by night and are killed by sunlight.",
+   "stands_for": "Danger at the edge of the sea.",
+   "interpretations": [
+    "A story of cunning and light defeating a hidden danger."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "ponaturi",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 4,
+    "elu": 5,
+    "ali": -3,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Goblin-like sea beings who live underwater by night and are killed by sunlight.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "adaro",
+  "eintrag": {
+   "name": "Adaro",
+   "native": null,
+   "culture": "Solomon Islands",
+   "category": "sea spirit",
+   "region_group": "Oceania",
+   "region": "oceania",
+   "description": "Merman-like sea spirits linked with rainbows and flying fish, with a swordfish-like spike.",
+   "stands_for": "The power and unpredictability of the sea.",
+   "interpretations": [
+    "Reflects how island communities understand storms and fishing luck."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "adaro",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 6,
+    "elu": 6,
+    "ali": -1,
+    "int": 5,
+    "soc": 2
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Merman-like sea spirits linked with rainbows and flying fish, with a swordfish-like spike.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "dakuwaqa",
+  "eintrag": {
+   "name": "Dakuwaqa",
+   "native": null,
+   "culture": "Fiji",
+   "category": "shark god",
+   "region_group": "Oceania",
+   "region": "polynesia_melanesia_micronesia",
+   "description": "Shark god who protects fishermen and sailors but must be respected.",
+   "stands_for": "The sea's protection and danger.",
+   "interpretations": [
+    "Reflects reliance on the ocean."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "dakuwaqa",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 9,
+    "elu": 4,
+    "ali": 1,
+    "int": 6,
+    "soc": 2
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Shark god who protects fishermen and sailors but must be respected.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "tupapa-u",
+  "eintrag": {
+   "name": "Tupapa'u",
+   "native": null,
+   "culture": "Tahiti",
+   "category": "ghost",
+   "region_group": "Oceania",
+   "region": "polynesia_melanesia_micronesia",
+   "description": "Spirit of the dead that hovers around the living, associated with night and glowing light.",
+   "stands_for": "The nearness of the dead.",
+   "interpretations": [
+    "Gauguin's painting 'Manao Tupapau' (1892) brought it to Western art."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "tupapa-u",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 1,
+    "elu": 7,
+    "ali": -1,
+    "int": 3,
+    "soc": 2
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Spirit of the dead that hovers around the living, associated with night and glowing light.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "marakihau",
+  "eintrag": {
+   "name": "Marakihau",
+   "native": null,
+   "culture": "Māori",
+   "category": "sea being",
+   "region_group": "Oceania",
+   "region": "polynesia_melanesia_micronesia",
+   "description": "Sea being with a long tube-like tongue, said to draw in canoes; carved on meeting houses.",
+   "stands_for": "The sea's pull.",
+   "interpretations": [
+    "Carvings show its role in art and storytelling."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "marakihau",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 6,
+    "elu": 5,
+    "ali": -2,
+    "int": 5,
+    "soc": 1
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Sea being with a long tube-like tongue, said to draw in canoes; carved on meeting houses.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "qalupalik",
+  "eintrag": {
+   "name": "Qalupalik",
+   "native": null,
+   "culture": "Inuit",
+   "category": "sea hag",
+   "region_group": "Arctic",
+   "region": "arctic_inuit_sami_siberia",
+   "description": "Green-skinned sea woman with long nails who carries children away in her amauti.",
+   "stands_for": "Danger at the ice edge.",
+   "interpretations": [
+    "A warning to keep children from the water's edge."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community. Prefer Inuit-, Sámi- and Indigenous-authored sources over outside collectors."
+  },
+  "spiel": {
+   "creature_sim_id": "qalupalik",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 5,
+    "elu": 6,
+    "ali": -3,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Green-skinned sea woman with long nails who carries children away in her amauti.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "sedna",
+  "eintrag": {
+   "name": "Sedna",
+   "native": null,
+   "culture": "Inuit",
+   "category": "sea spirit",
+   "region_group": "Arctic",
+   "region": "arctic_inuit_sami_siberia",
+   "description": "Mother of sea animals who is angered by broken taboos; a shaman visits her to restore the hunt.",
+   "stands_for": "Respect for hunting and the sea.",
+   "interpretations": [
+    "Expresses reciprocity between hunters and animals."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community. Prefer Inuit-, Sámi- and Indigenous-authored sources over outside collectors."
+  },
+  "spiel": {
+   "creature_sim_id": "sedna",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 4,
+    "elu": 5,
+    "ali": 0,
+    "int": 8,
+    "soc": 2
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Mother of sea animals who is angered by broken taboos; a shaman visits her to restore the hunt.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "akhlut",
+  "eintrag": {
+   "name": "Akhlut",
+   "native": null,
+   "culture": "Yup'ik and Iñupiat",
+   "category": "shapeshifter",
+   "region_group": "Arctic",
+   "region": "arctic_inuit_sami_siberia",
+   "description": "Orca that becomes a wolf on land.",
+   "stands_for": "Connection between sea and land predators.",
+   "interpretations": [
+    "Reflects observations of orcas hunting near shore and wolves along coasts."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community. Prefer Inuit-, Sámi- and Indigenous-authored sources over outside collectors."
+  },
+  "spiel": {
+   "creature_sim_id": "akhlut",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 9,
+    "elu": 5,
+    "ali": -3,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Orca that becomes a wolf on land.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "caleuche",
+  "eintrag": {
+   "name": "Caleuche",
+   "native": null,
+   "culture": "Chiloé (Chile)",
+   "category": "ghost ship",
+   "region_group": "Americas",
+   "region": "chile",
+   "description": "Phantom ship crewed by the drowned that sails at night with music and lights.",
+   "stands_for": "The sea's hidden dangers and island identity.",
+   "interpretations": [
+    "Explained shipwrecks and disappearances; part of Chilote culture."
+   ],
+   "sources": [],
+   "research_note": "Verify Chilote sources."
+  },
+  "spiel": {
+   "creature_sim_id": "caleuche",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 5,
+    "elu": 7,
+    "ali": -1,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "sea",
+    "area": "ships"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Phantom ship crewed by the drowned that sails at night with music and lights.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ }
+]

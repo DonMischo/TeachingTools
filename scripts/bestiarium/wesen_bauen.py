@@ -36,6 +36,9 @@ SPRITE = {
 # ramanga: bei Frazer (Golden Bough, Kap. XXI.4) Diener der Betsileo-Adligen in Madagaskar, kein Wesen
 # Nicht ins Bestiarium: Figuren aus geschützten Werken (Diablo: Blizzard; Dementor, Hauself: J. K. Rowling)
 AUSGESCHLOSSEN = {"ramanga", "diablo", "dementor", "house-elf"}
+# Doppelte Karten, im Spiel zusammengelegt (frontend/src/lib/bestiarium/stand.ts, ZUSAMMENGELEGT):
+# keine eigene Karte mehr, ihre Texte bleiben aber erhalten
+ZUSAMMENGELEGT = {"wechselbalg", "wisp"}
 
 
 def slug(s):
@@ -91,7 +94,8 @@ def main():
             sp = SPRITE.get(wid, wid)
             if sp in sprites:
                 k["sprite"] = sp
-            karten.append(k)
+            if wid not in ZUSAMMENGELEGT:
+                karten.append(k)
             if g:
                 t = {f: g[f] for f in ("hintergrund", "wiki", "quellen", "quiz", "spur", "gruss", "raetsel", "hilfe", "gespraech") if g.get(f) is not None}
                 texte.setdefault(e["map"]["region"], {})[wid] = t

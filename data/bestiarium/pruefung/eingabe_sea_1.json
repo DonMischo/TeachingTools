@@ -1,0 +1,546 @@
+[
+ {
+  "id": "klabautermann",
+  "eintrag": {
+   "name": "Klabautermann",
+   "native": null,
+   "culture": null,
+   "category": "ship spirit",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "North Sea and Baltic ship spirit who repairs the vessel but appears just before a wreck.",
+   "stands_for": "The ship's welfare and sailors' omens.",
+   "interpretations": [
+    "The sounds of creaking and hammering on board gain a personality.",
+    "Seeing him is a sign that the ship is lost, which makes him both guardian and warning."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "klabautermann",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 6,
+    "ali": 2,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "sea",
+    "area": "ships"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "North Sea and Baltic ship spirit who repairs the vessel but appears just before a wreck.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "schimmelreiter",
+  "eintrag": {
+   "name": "Schimmelreiter",
+   "native": null,
+   "culture": null,
+   "category": "ghost",
+   "region_group": "Europe",
+   "region": "germany",
+   "description": "Frisian ghostly rider on a white horse who appears when dikes are in danger.",
+   "stands_for": "Storm and flood dread, and the cost of coastal safety.",
+   "interpretations": [
+    "Theodor Storm's 1888 novella made him a literary classic about progress and superstition in dike-building."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "schimmelreiter",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 6,
+    "elu": 5,
+    "ali": 1,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Frisian ghostly rider on a white horse who appears when dikes are in danger.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "nuckelavee",
+  "eintrag": {
+   "name": "Nuckelavee",
+   "native": null,
+   "culture": null,
+   "category": "sea monster",
+   "region_group": "Europe",
+   "region": "british_isles",
+   "description": "Skinless horse-and-rider creature from the sea (Orkney).",
+   "stands_for": "The destructive sea and the causes of blight.",
+   "interpretations": [
+    "Orkney lore blames it for crop failure and disease.",
+    "Said to hate fresh water, a rule that reflects island life."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "nuckelavee",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 8,
+    "elu": 3,
+    "ali": -5,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Skinless horse-and-rider creature from the sea (Orkney).",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "selkie",
+  "eintrag": {
+   "name": "Selkie",
+   "native": null,
+   "culture": null,
+   "category": "shapeshifter",
+   "region_group": "Europe",
+   "region": "british_isles",
+   "description": "Seal people who shed their skins to become human.",
+   "stands_for": "Longing for freedom and divided belonging.",
+   "interpretations": [
+    "Seal-wife tales speak of captivity, loss and the pull of home.",
+    "Some link them to memories of people in sealskin boats, which is speculative.",
+    "Modern readings stress environmental themes."
+   ],
+   "sources": [],
+   "research_note": "Sealskin-boat origin theory is speculative."
+  },
+  "spiel": {
+   "creature_sim_id": "selkie",
+   "class": "folk",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 4,
+    "elu": 7,
+    "ali": 2,
+    "int": 6,
+    "soc": 6
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "help",
+   "fsk": 12,
+   "fsk_reason": "a woman held against her will",
+   "background": "Seal folk who shed their skins; whoever hides the skin holds them ashore.",
+   "wiki": {
+    "summary": "Selkies are seal folk who become human by taking off their seal skins.",
+    "origin_and_history": "The tales are best known from Orkney and Shetland. The name comes from the Scots word for seal.",
+    "stories_and_traits": "In a common story a man hides a selkie woman's skin so she must stay. She longs for the sea and returns to it once she finds the skin.",
+    "today": "The film Song of the Sea draws on these tales.",
+    "think_about_it": "Can you really keep someone who wants to be elsewhere? Was the man's act fair?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Selkie"
+    ]
+   },
+   "cat": "shapeshifter"
+  }
+ },
+ {
+  "id": "marmennill",
+  "eintrag": {
+   "name": "Marmennill",
+   "native": null,
+   "culture": null,
+   "category": "sea being",
+   "region_group": "Europe",
+   "region": "scandinavia_iceland",
+   "description": "Icelandic merman who knows the future.",
+   "stands_for": "Knowledge from the sea.",
+   "interpretations": [
+    "Catching one to learn the future shows the sea as a source of fate."
+   ],
+   "sources": [],
+   "research_note": "Thin; verify Icelandic sources."
+  },
+  "spiel": {
+   "creature_sim_id": "marmennill",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 3,
+    "elu": 6,
+    "ali": 1,
+    "int": 8,
+    "soc": 3
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Icelandic merman who knows the future.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "bucca",
+  "eintrag": {
+   "name": "Bucca",
+   "native": null,
+   "culture": "Cornwall",
+   "category": "sea and storm spirit",
+   "region_group": "Europe",
+   "region": "wales_cornwall_man_shetland",
+   "description": "Storm spirit to whom fishermen left a portion of the catch.",
+   "stands_for": "Respect for the sea.",
+   "interpretations": [
+    "Offerings show reciprocity with a dangerous coast."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "bucca",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 5,
+    "elu": 6,
+    "ali": 0,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Storm spirit to whom fishermen left a portion of the catch.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "morgawr",
+  "eintrag": {
+   "name": "Morgawr",
+   "native": null,
+   "culture": "Cornwall",
+   "category": "sea serpent (reported)",
+   "region_group": "Europe",
+   "region": "wales_cornwall_man_shetland",
+   "description": "Sea serpent reported off Falmouth Bay, notably in 1976; the name means 'sea giant'.",
+   "stands_for": "Mystery off the coast.",
+   "interpretations": [
+    "More cryptid report than old folklore; sightings are unverified."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "morgawr",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 8,
+    "elu": 7,
+    "ali": 0,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Sea serpent reported off Falmouth Bay, notably in 1976; the name means 'sea giant'.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "glashtyn",
+  "eintrag": {
+   "name": "Glashtyn",
+   "native": null,
+   "culture": "Isle of Man",
+   "category": "water horse",
+   "region_group": "Europe",
+   "region": "wales_cornwall_man_shetland",
+   "description": "Water-horse that lures riders into the sea.",
+   "stands_for": "Dangerous water.",
+   "interpretations": [
+    "Parallels the Scottish kelpie."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "glashtyn",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 6,
+    "elu": 6,
+    "ali": -3,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Water-horse that lures riders into the sea.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "finfolk",
+  "eintrag": {
+   "name": "Finfolk",
+   "native": null,
+   "culture": "Orkney",
+   "category": "sea people",
+   "region_group": "Europe",
+   "region": "wales_cornwall_man_shetland",
+   "description": "Shape-shifting sea people who kidnap humans and live on a hidden island.",
+   "stands_for": "The sea's hold on islanders.",
+   "interpretations": [
+    "Combines Norse and local beliefs about sea danger and loss."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "finfolk",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 5,
+    "elu": 6,
+    "ali": -3,
+    "int": 7,
+    "soc": 3
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Shape-shifting sea people who kidnap humans and live on a hidden island.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "olharapo",
+  "eintrag": {
+   "name": "Olharapo",
+   "native": null,
+   "culture": "Portugal (Algarve)",
+   "category": "sea monster",
+   "region_group": "Europe",
+   "region": "portugal_sardinia_sicily",
+   "description": "Fearsome sea monster of Algarve lore.",
+   "stands_for": "Dangers of the sea.",
+   "interpretations": [
+    "Details vary by teller."
+   ],
+   "sources": [],
+   "research_note": "My description is vague; verify against Portuguese sources."
+  },
+  "spiel": {
+   "creature_sim_id": "olharapo",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 7,
+    "elu": 5,
+    "ali": -4,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Fearsome sea monster of Algarve lore.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "colapesce",
+  "eintrag": {
+   "name": "Colapesce",
+   "native": null,
+   "culture": "Sicily",
+   "category": "legendary diver",
+   "region_group": "Europe",
+   "region": "portugal_sardinia_sicily",
+   "description": "Boy who dives and holds up a collapsing pillar under Sicily.",
+   "stands_for": "Sacrifice and the island's fragility.",
+   "interpretations": [
+    "May reflect earthquake and volcano anxiety."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "colapesce",
+   "class": "folk",
+   "cat": "humanoid",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 6,
+    "elu": 6,
+    "ali": 5,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Boy who dives and holds up a collapsing pillar under Sicily.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "fata-morgana",
+  "eintrag": {
+   "name": "Fata Morgana",
+   "native": null,
+   "culture": "Sicily (Strait of Messina)",
+   "category": "mirage",
+   "region_group": "Europe",
+   "region": "portugal_sardinia_sicily",
+   "description": "Mirage over the Strait of Messina attributed to the fairy Morgan.",
+   "stands_for": "Illusion.",
+   "interpretations": [
+    "A real optical effect with a folk explanation; name connects to Arthurian legend."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "fata-morgana",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 0,
+    "elu": 9,
+    "ali": 0,
+    "int": 6,
+    "soc": 1
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Mirage over the Strait of Messina attributed to the fairy Morgan.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "siren",
+  "eintrag": {
+   "name": "Sirens",
+   "native": null,
+   "culture": "Greek",
+   "category": "bird-women",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Women with birds' bodies whose song lures sailors to their deaths.",
+   "stands_for": "Temptation and the lure of knowledge.",
+   "interpretations": [
+    "In the Odyssey they promise knowledge; fish-tailed sirens appear in later medieval tradition."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "siren",
+   "class": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 5,
+    "ali": -4,
+    "int": 7,
+    "soc": 8
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Bird-women whose song lures sailors; fish tails are a medieval shift.",
+   "wiki": {
+    "summary": "Sirens are beings of Greek mythology whose song lures sailors.",
+    "origin_and_history": "The Greeks pictured them as birds with human faces. The fish tail came much later.",
+    "stories_and_traits": "In the Odyssey their song promises knowledge. Odysseus has his crew plug their ears and ties himself to the mast so he can listen safely.",
+    "today": "The warning siren on ambulances borrows their name.",
+    "think_about_it": "What tempts you like a siren song, and what is your mast?",
+    "sources": [
+     "https://www.audubon.org/magazine/sirens-greek-myth-were-bird-women-not-mermaids"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ }
+]

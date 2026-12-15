@@ -1,0 +1,514 @@
+[
+ {
+  "id": "pincoya",
+  "eintrag": {
+   "name": "Pincoya",
+   "native": null,
+   "culture": "Chiloé",
+   "category": "sea nymph",
+   "region_group": "Americas",
+   "region": "chile",
+   "description": "Sea maiden whose dance direction predicts fishing abundance or scarcity.",
+   "stands_for": "The fishing community's reliance on the sea.",
+   "interpretations": [
+    "Gives a human face to unpredictable catches."
+   ],
+   "sources": [],
+   "research_note": "Verify Chilote sources."
+  },
+  "spiel": {
+   "creature_sim_id": "pincoya",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 2,
+    "elu": 6,
+    "ali": 4,
+    "int": 6,
+    "soc": 4
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Sea maiden whose dance direction predicts fishing abundance or scarcity.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "raven",
+  "eintrag": {
+   "name": "Raven",
+   "native": null,
+   "culture": "Pacific Northwest (Haida, Tlingit, Tsimshian and others)",
+   "category": "trickster-creator",
+   "region_group": "Americas",
+   "region": "north_america_indigenous",
+   "description": "Trickster who steals the light and shapes the world.",
+   "stands_for": "Creation through cunning and appetite.",
+   "interpretations": [
+    "Stories teach about the costs of greed and the origins of the world; details differ by nation."
+   ],
+   "sources": [],
+   "research_note": "Details differ by nation; check nation-specific sources."
+  },
+  "spiel": {
+   "creature_sim_id": "raven",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 3,
+    "elu": 8,
+    "ali": 1,
+    "int": 9,
+    "soc": 5
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Trickster who steals the light and shapes the world.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "sisiutl",
+  "eintrag": {
+   "name": "Sisiutl",
+   "native": null,
+   "culture": "Kwakwaka'wakw and neighbors",
+   "category": "sea serpent",
+   "region_group": "Americas",
+   "region": "north_america_indigenous",
+   "description": "Double-headed serpent with a human face in the middle, a figure of great power.",
+   "stands_for": "Dangerous power and protection.",
+   "interpretations": [
+    "Appears in art and ceremonial contexts as a symbol of strength; seeing it is dangerous in stories."
+   ],
+   "sources": [],
+   "research_note": "Check Kwakwaka'wakw sources."
+  },
+  "spiel": {
+   "creature_sim_id": "sisiutl",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 8,
+    "phy": 8,
+    "elu": 5,
+    "ali": 0,
+    "int": 5,
+    "soc": 1
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Double-headed serpent with a human face in the middle, a figure of great power.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "lusca",
+  "eintrag": {
+   "name": "Lusca",
+   "native": null,
+   "culture": "Bahamas (Andros)",
+   "category": "sea monster",
+   "region_group": "Caribbean",
+   "region": "caribbean",
+   "description": "Giant octopus-like creature said to live in the blue holes.",
+   "stands_for": "The danger of deep blue holes.",
+   "interpretations": [
+    "Blue holes have strong currents, so the monster explains real danger."
+   ],
+   "sources": [],
+   "research_note": "Local variants differ island by island; details written from memory. Check regional folklore collections."
+  },
+  "spiel": {
+   "creature_sim_id": "lusca",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 9,
+    "elu": 8,
+    "ali": -3,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Giant octopus-like creature said to live in the blue holes.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "guabancex",
+  "eintrag": {
+   "name": "Guabancex",
+   "native": null,
+   "culture": "Taíno",
+   "category": "storm spirit",
+   "region_group": "Caribbean",
+   "region": "caribbean",
+   "description": "Storm and hurricane goddess with helpers who bring wind and flood.",
+   "stands_for": "Hurricanes.",
+   "interpretations": [
+    "The Taíno word for hurricane gave English the word 'hurricane'."
+   ],
+   "sources": [],
+   "research_note": "Local variants differ island by island; details written from memory. Check regional folklore collections."
+  },
+  "spiel": {
+   "creature_sim_id": "guabancex",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 2,
+   "stats": {
+    "mag": 9,
+    "phy": 5,
+    "elu": 4,
+    "ali": -1,
+    "int": 6,
+    "soc": 1
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Storm and hurricane goddess with helpers who bring wind and flood.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "blue-men-of-minch",
+  "eintrag": {
+   "name": "Blue Men of the Minch",
+   "native": null,
+   "culture": "Scottish Gaelic",
+   "category": "sea folk",
+   "region_group": "Europe",
+   "region": "wales_cornwall_man_shetland",
+   "description": "Blue-skinned sea folk who raise storms; a skipper may escape by matching their rhymes.",
+   "stands_for": "The danger of a stormy strait.",
+   "interpretations": [
+    "The tales warn sailors; a captain who can finish the rhyme the Blue Men begin gets away.",
+    "Some link the blue skin to the dyes and tattoos of earlier peoples or to the colour of the sea."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Blue_men_of_the_Minch"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "blue-men-of-minch",
+   "class": "wild",
+   "stars": 3,
+   "stats": {
+    "mag": 5,
+    "phy": 6,
+    "elu": 6,
+    "ali": -2,
+    "int": 6,
+    "soc": 5
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Blue-skinned sea folk who raise storms; a skipper may escape by matching their rhymes.",
+   "wiki": {
+    "summary": "The Blue Men of the Minch are blue-skinned sea folk said to live in the strait between the Outer Hebrides and mainland Scotland.",
+    "origin_and_history": "They belong to Scottish Gaelic tradition, where they are called na fir ghorma. Their home waters are near the Shiant Isles. Writers have suggested several origins, from a picture of the stormy sea to memories of real people, but none is proven.",
+    "stories_and_traits": "They look much like people, raise storms and try to sink boats. Their chief may call out a line of verse, and the skipper must answer with a rhyme to save the ship.",
+    "today": "They appear in books and art about Scottish myths.",
+    "think_about_it": "Can you finish a rhyme quickly enough to save your ship? Try it with a partner.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Blue_men_of_the_Minch"
+    ]
+   },
+   "cat": "elemental"
+  }
+ },
+ {
+  "id": "dirawong",
+  "eintrag": {
+   "name": "Dirawong",
+   "native": null,
+   "culture": "Bundjalung (living tradition)",
+   "category": "ancestral being",
+   "region_group": "Oceania",
+   "region": "australia_additional",
+   "description": "Great goanna ancestral being who protects people, notably against the Rainbow Snake.",
+   "stands_for": "Law and the shaping of the land.",
+   "interpretations": [
+    "A creation figure of the Bundjalung people of eastern Australia, tied to the coast and headlands.",
+    "Treat with respect: a living tradition, and some details may be restricted."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dirawong"
+   ],
+   "research_note": "Living tradition; some details may be restricted."
+  },
+  "spiel": {
+   "creature_sim_id": "dirawong",
+   "class": "divine",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 7,
+    "elu": 6,
+    "ali": 4,
+    "int": 8,
+    "soc": 4
+   },
+   "map": {
+    "region": "sea",
+    "area": "coast"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Great goanna ancestral being who protects people, notably against the Rainbow Snake.",
+   "wiki": {
+    "summary": "Dirawong is a goanna Ancestral Being of the Bundjalung people on the east coast of Australia.",
+    "origin_and_history": "The story belongs to a living Aboriginal culture in northern New South Wales and southeast Queensland.",
+    "stories_and_traits": "Dirawong taught people how to live on the land and hold ceremonies, and protects them from the Rainbow Serpent. Their struggle is said to have shaped rivers and islands. Dirawong is linked with rain.",
+    "today": "Goanna Headland at Evans Head is understood as Dirawong, and the place remains significant.",
+    "think_about_it": "How can a story and a landscape keep each other alive?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Dirawong"
+    ]
+   },
+   "cat": "deity"
+  }
+ },
+ {
+  "id": "glaukos",
+  "eintrag": {
+   "name": "Glaukos",
+   "native": "Γλαῦκος",
+   "culture": "Greek",
+   "category": "sea god",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Fisherman who ate a magic herb, became a prophetic sea god and friend of sailors.",
+   "stands_for": "The sea's power to change a person.",
+   "interpretations": [
+    "A fisherman who ate a magic herb and became a sea god; the myth is told in several versions."
+   ],
+   "sources": [
+    "https://www.britannica.com/topic/Glaucus-Greek-mythology"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "glaukos",
+   "class": "divine",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 5,
+    "elu": 6,
+    "ali": 3,
+    "int": 7,
+    "soc": 5
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Fisherman who ate a magic herb, became a prophetic sea god and friend of sailors.",
+   "wiki": {
+    "summary": "Glaukos (Latin Glaucus) was a fisherman of Greek mythology who became a sea god.",
+    "origin_and_history": "His home was in Boeotia. Several other figures in Greek myth share the name.",
+    "stories_and_traits": "After eating a magical herb he leapt into the sea, became immortal and gained the gift of prophecy. Artists showed him as a merman covered in shells and seaweed.",
+    "today": "He appears in classical art and poetry and is far less known than Poseidon.",
+    "think_about_it": "If you could see the future, would sailors thank you or avoid you?",
+    "sources": [
+     "https://www.britannica.com/topic/Glaucus-Greek-mythology"
+    ]
+   },
+   "cat": "deity"
+  }
+ },
+ {
+  "id": "jiaoren",
+  "eintrag": {
+   "name": "Jiaoren",
+   "native": "鲛人",
+   "culture": "Chinese",
+   "category": "sea people",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Merfolk who weave fine silk and weep pearls.",
+   "stands_for": "The sea and its treasures.",
+   "interpretations": [
+    "Said to weep pearls; old accounts place them in the South China Sea."
+   ],
+   "sources": [
+    "https://godsandmonsters.info/jiaoren/"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "jiaoren",
+   "class": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 8,
+    "ali": 2,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Merfolk who weave fine silk and weep pearls.",
+   "wiki": {
+    "summary": "The jiaoren are merpeople of Chinese tradition, linked with the South China Sea.",
+    "origin_and_history": "They are described in texts of around the 3rd century, such as the Bowuzhi.",
+    "stories_and_traits": "They never stop weaving, producing a fine waterproof silk, and their tears turn into pearls. In one story a jiaoren stays with a human family and weeps a bowl of pearls as a parting gift.",
+    "today": "Their pearl tears live on in Chinese poetry and modern fantasy.",
+    "think_about_it": "What would be a fitting parting gift from you to a host?",
+    "sources": [
+     "https://godsandmonsters.info/jiaoren/"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ },
+ {
+  "id": "kirke",
+  "eintrag": {
+   "name": "Circe",
+   "native": "Κίρκη",
+   "culture": "Greek",
+   "category": "sorceress",
+   "region_group": "Europe",
+   "region": "greece_rome",
+   "description": "Daughter of Helios who turns men into animals, later helps Odysseus.",
+   "stands_for": "Temptation and the power to change a person.",
+   "interpretations": [
+    "In the Odyssey she turns Odysseus' crew into pigs; the herb moly protects him."
+   ],
+   "sources": [
+    "https://worldhistory.org/Circe"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "kirke",
+   "class": "folk",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 3,
+    "elu": 4,
+    "ali": 0,
+    "int": 8,
+    "soc": 6
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Daughter of Helios who turns men into animals, later helps Odysseus.",
+   "wiki": {
+    "summary": "Kirke (Circe) is a sorceress and goddess of Greek mythology, famous for her potions.",
+    "origin_and_history": "She is a daughter of the sun god Helios and lives on the island of Aeaea. Homer's Odyssey tells her best-known story.",
+    "stories_and_traits": "She turns Odysseus's companions into pigs. Odysseus resists her magic, she restores them, and they stay with her for a year.",
+    "today": "Madeline Miller's novel Circe (2018) tells the story from her point of view.",
+    "think_about_it": "How might the story sound if Kirke told it herself?",
+    "sources": [
+     "https://worldhistory.org/Circe"
+    ]
+   },
+   "cat": "caster"
+  }
+ },
+ {
+  "id": "merman",
+  "eintrag": {
+   "name": "Merman",
+   "native": null,
+   "culture": "Worldwide; Triton is a classical forerunner",
+   "category": "sea hybrid",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Male merfolk, often rougher and less seen in tales.",
+   "stands_for": "The sea as a world with its own people.",
+   "interpretations": [
+    "Mermaid stories get more attention than those of mermen, but both appear around the world."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Merman"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "merman",
+   "class": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 6,
+    "elu": 7,
+    "ali": 0,
+    "ali_range": [
+     -3,
+     3
+    ],
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "sea",
+    "area": "ocean"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Male merfolk, often rougher and less seen in tales.",
+   "wiki": {
+    "summary": "A merman is the male counterpart of the mermaid.",
+    "origin_and_history": "Greek art shows Triton, son of the sea god Poseidon, as half man and half fish, often with a conch shell.",
+    "stories_and_traits": "Mermen vary from handsome to ugly. A captured merman in an Icelandic account tells the future, and Finland has a bearded water man who can heal or harm.",
+    "today": "Mermen appear less often than mermaids, though Triton is known from many fountains.",
+    "think_about_it": "Why do you think mermaids became more famous than mermen?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Merman"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ }
+]

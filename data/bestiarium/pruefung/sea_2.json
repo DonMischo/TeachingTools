@@ -1,0 +1,739 @@
+{
+ "scylla-and-charybdis": {
+  "name": { "de": "Skylla und Charybdis", "en": "Scylla and Charybdis" },
+  "hintergrund": {
+   "de": "Zwei Meeresungeheuer an einer engen Meerenge: Skylla mit sechs Köpfen am Felsen, Charybdis als Strudel gegenüber.",
+   "en": "Two sea monsters at a narrow strait: six-headed Scylla on the cliff, and Charybdis as a whirlpool opposite her."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Skylla und Charybdis sind zwei Meeresungeheuer aus der griechischen Sage. Sie lauern an den beiden Seiten einer engen Meerenge, sodass Seeleute nur zwischen zwei Gefahren wählen können.",
+    "origin_and_history": "Die Geschichte steht schon in Homers Odyssee, im 12. Gesang. Später setzte man den Ort mit der Straße von Messina zwischen Sizilien und Kalabrien gleich. Skylla wurde dabei als gefährliche Felsklippe auf der kalabrischen Seite gedeutet, Charybdis als Strudel vor Sizilien.",
+    "stories_and_traits": "Skylla hat sechs Köpfe und schnappt vom Felsen aus nach vorbeifahrenden Seeleuten. Charybdis schluckt dreimal am Tag das Meerwasser und speit es wieder aus. Odysseus erhält den Rat, lieber nahe an Skylla vorbeizufahren und wenige Männer zu verlieren als das ganze Schiff im Strudel.",
+    "today": "»Zwischen Skylla und Charybdis« sagt man bis heute, wenn jemand zwischen zwei Übeln wählen muss. Schon Erasmus von Rotterdam sammelte die Redewendung 1515. Auch Dichter, Maler und Musiker haben die beiden Ungeheuer aufgegriffen.",
+    "think_about_it": "Kennst du eine Lage, in der man nur zwischen zwei schlechten Möglichkeiten wählen kann? Wie entscheidet man sich dann?"
+   },
+   "en": {
+    "summary": "Scylla and Charybdis are two sea monsters from Greek myth. They lurk on either side of a narrow strait, so sailors can only choose between two dangers.",
+    "origin_and_history": "The story already appears in Book 12 of Homer's Odyssey. Later the place was identified with the Strait of Messina between Sicily and Calabria. Scylla was explained as a dangerous rocky shoal on the Calabrian side, Charybdis as a whirlpool off Sicily.",
+    "stories_and_traits": "Scylla has six heads and snatches at passing sailors from her cliff. Charybdis swallows the sea three times a day and spits it out again. Odysseus is advised to sail close to Scylla and lose a few men rather than lose the whole ship in the whirlpool.",
+    "today": "People still say »between Scylla and Charybdis« when someone must choose between two evils. Erasmus of Rotterdam already collected the saying in 1515. Poets, painters and musicians have also taken up the two monsters.",
+    "think_about_it": "Can you think of a situation where you could only choose between two bad options? How do you decide then?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Scylla_and_Charybdis"],
+  "korrekturen": "Entwurf bestätigt (sechsköpfiges Ungeheuer am Felsen, Strudel gegenüber). Die gelesene Seite behandelt vor allem die Redewendung; dass Charybdis dreimal täglich das Meer schluckt, stammt aus der Odyssee und ist allgemeines Wissen, nicht ausdrücklich aus der Seite. Die Verwandlung Skyllas durch Kirke steht nicht im gelesenen Text und wurde weggelassen. Die verlorenen Männer werden nur erwähnt, ohne Einzelheiten.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": { "de": "Was bedeutet die Redewendung »zwischen Skylla und Charybdis«?", "en": "What does the saying »between Scylla and Charybdis« mean?" },
+    "antworten": { "de": ["Zwischen zwei Übeln wählen müssen", "Sehr schnell segeln", "Ein Geheimnis verraten"], "en": ["Having to choose between two evils", "Sailing very fast", "Giving away a secret"] }
+   },
+   {
+    "frage": { "de": "Mit welcher Meerenge hat man den Ort von Skylla und Charybdis später gleichgesetzt?", "en": "Which strait was later identified as the home of Scylla and Charybdis?" },
+    "antworten": { "de": ["Mit der Straße von Messina", "Mit der Straße von Gibraltar", "Mit dem Ärmelkanal"], "en": ["The Strait of Messina", "The Strait of Gibraltar", "The English Channel"] }
+   }
+  ],
+  "spur": {
+   "de": "Der Lotse sagt, in der Enge gebe es nur zwei Wege, und beide seien schlecht.",
+   "en": "The pilot says there are only two ways through the narrows, and both are bad."
+  },
+  "gruss": {
+   "de": "Links ich, rechts der Strudel. Na, wofür entscheidest du dich?",
+   "en": "Me on the left, the whirlpool on the right. Well, which will you choose?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "jormungandr": {
+  "name": { "de": "Jörmungandr", "en": "Jörmungandr" },
+  "hintergrund": {
+   "de": "Die Midgardschlange der nordischen Sage: so lang, dass sie die ganze Welt umschlingt und sich in den Schwanz beißt.",
+   "en": "The Midgard Serpent of Norse myth: so long that it circles the whole world and bites its own tail."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Jörmungandr, auch Midgardschlange genannt, ist eine riesige Seeschlange aus der nordischen Mythologie. Sie liegt im Meer rund um die Welt der Menschen und ist die große Feindin des Gottes Thor.",
+    "origin_and_history": "Ausführlich erzählt Snorri Sturluson um 1220 in der Prosa-Edda von ihr. Ältere Gedichte und Bildsteine aus der Wikingerzeit, etwa der Altuna-Stein in Schweden, zeigen Thors Kampf mit der Schlange. Ihre Eltern sind der listige Loki und die Riesin Angrboða.",
+    "stories_and_traits": "Odin warf die junge Schlange ins Meer, wo sie so groß wurde, dass sie die Welt umschließt und ihren eigenen Schwanz im Maul hält. Thor fuhr einmal mit dem Riesen Hymir zum Fischen und angelte sie mit einem Ochsenkopf als Köder. Beim Riesen Utgarda-Loki sollte Thor eine Katze hochheben, schaffte aber nur eine Pfote; in Wahrheit war die Katze die verzauberte Midgardschlange. Beim Weltende Ragnarök sollen Thor und die Schlange einander besiegen.",
+    "today": "Jörmungandr kommt in Videospielen wie »God of War« und in Fernsehserien vor. Seit 2018 trägt sogar ein Asteroid ihren Namen.",
+    "think_about_it": "Thor glaubte, er habe beim Katzenheben versagt, dabei hob er die halbe Welt an. Kann es sein, dass man stärker ist, als man denkt?"
+   },
+   "en": {
+    "summary": "Jörmungandr, also called the Midgard Serpent, is a giant sea serpent from Norse mythology. It lies in the sea around the world of humans and is the great enemy of the god Thor.",
+    "origin_and_history": "Snorri Sturluson tells of it in detail around 1220 in the Prose Edda. Older poems and Viking Age picture stones, such as the Altuna stone in Sweden, show Thor's fight with the serpent. Its parents are the cunning Loki and the giantess Angrboða.",
+    "stories_and_traits": "Odin threw the young serpent into the sea, where it grew so large that it encircles the world and holds its own tail in its mouth. Thor once went fishing with the giant Hymir and hooked it with an ox head as bait. At the hall of the giant Utgarda-Loki, Thor was told to lift a cat but managed only one paw; in truth the cat was the enchanted Midgard Serpent. At Ragnarök, the end of the world, Thor and the serpent are said to defeat each other.",
+    "today": "Jörmungandr appears in video games such as »God of War« and in TV series. Since 2018 even an asteroid has carried its name.",
+    "think_about_it": "Thor thought he had failed at lifting the cat, yet he had lifted half the world. Could you be stronger than you think?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/J%C3%B6rmungandr"],
+  "korrekturen": "Entwurf und vorhandenes Wiki bestätigt. Ergänzt: Eltern, Odins Wurf ins Meer, Fischzug mit Hymir, Katze bei Utgarda-Loki, Bildsteine, Asteroid. Die Enden der Fischzug-Geschichte unterscheiden sich je nach Quelle; das Gift bei Ragnarök wurde nicht beschrieben.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": { "de": "Was benutzte Thor als Köder, als er die Midgardschlange angelte?", "en": "What did Thor use as bait when he fished for the Midgard Serpent?" },
+    "antworten": { "de": ["Einen Ochsenkopf", "Einen goldenen Ring", "Einen Hering"], "en": ["An ox head", "A golden ring", "A herring"] }
+   },
+   {
+    "frage": { "de": "Welches Tier sollte Thor bei Utgarda-Loki hochheben?", "en": "Which animal was Thor told to lift at Utgarda-Loki's hall?" },
+    "antworten": { "de": ["Eine Katze", "Ein Pferd", "Einen Bären"], "en": ["A cat", "A horse", "A bear"] }
+   }
+  ],
+  "spur": {
+   "de": "Die Fischer sagen, weit draußen sehe man manchmal einen Rücken, der kein Ende nimmt.",
+   "en": "The fishermen say that far out you can sometimes see a back that never seems to end."
+  },
+  "gruss": {
+   "de": "Ich halte die Welt zusammen. Störst du mich, lasse ich vielleicht los.",
+   "en": "I hold the world together. If you disturb me, I might let go."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "kraken": {
+  "name": { "de": "Krake", "en": "Kraken" },
+  "hintergrund": {
+   "de": "Riesiges Meeresungeheuer aus norwegischen Seemannsgeschichten, so groß wie eine Insel, das Schiffe hinabziehen soll.",
+   "en": "Huge sea monster from Norwegian sailors' tales, as big as an island, said to drag ships down."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Krake ist ein riesiges, tintenfischartiges Seeungeheuer aus norwegischen Sagen. Es soll so groß sein, dass Seeleute es für eine Insel hielten.",
+    "origin_and_history": "Das Wort kommt aus dem Norwegischen und hängt wohl mit einem Wort für einen krummen Baum oder einen Anker zusammen. Schon 1646 steht es in einem norwegischen Wörterbuch. Ausführlich beschrieb ihn der Bischof Erik Pontoppidan um 1753 in seiner Naturgeschichte Norwegens.",
+    "stories_and_traits": "Pontoppidan schrieb, der Krake treibe die Fische vor sich her, sodass Fischer über ihm reiche Beute machten. Taucht er auf, sehe sein Rücken aus wie mehrere kleine Inseln. Es heißt, er könne beim Abtauchen einen Strudel erzeugen, der Schiffe in die Tiefe zieht.",
+    "today": "Viele Forscher vermuten, dass Sichtungen von Riesenkalmaren hinter den Geschichten stecken, doch das ist umstritten. Der Krake kommt in Romanen wie Jules Vernes »20.000 Meilen unter dem Meer«, in Filmen und sogar im Namen eines Eishockeyclubs vor.",
+    "think_about_it": "Riesenkalmare wurden lange nur tot an Stränden gefunden. Wie kann aus einem seltenen echten Tier eine Sage werden?"
+   },
+   "en": {
+    "summary": "The kraken is a giant squid-like sea monster from Norwegian legend. It is said to be so big that sailors mistook it for an island.",
+    "origin_and_history": "The word comes from Norwegian and is probably related to a word for a crooked tree or an anchor. It already appears in a Norwegian glossary in 1646. Bishop Erik Pontoppidan described it in detail around 1753 in his natural history of Norway.",
+    "stories_and_traits": "Pontoppidan wrote that the kraken drove fish ahead of it, so that fishermen above it made great catches. When it surfaced, its back looked like several small islands. It is said that when it dived it could create a whirlpool that pulled ships into the deep.",
+    "today": "Many researchers suspect that sightings of giant squid lie behind the stories, but this is debated. The kraken appears in novels such as Jules Verne's »Twenty Thousand Leagues Under the Seas«, in films and even in the name of an ice hockey team.",
+    "think_about_it": "For a long time giant squid were only found dead on beaches. How can a rare real animal turn into a legend?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Kraken"],
+  "korrekturen": "Entwurf und vorhandenes Wiki bestätigt. Genauer: Erstbeleg des Wortes 1646, Pontoppidan um 1753 (nicht der erste Erwähner). Die Riesenkalmar-Erklärung ist laut Quelle umstritten. Die Angaben zu Pontoppidans Inseln und Fischen sowie zum Eishockeyclub stammen aus dem nur zusammengefasst gelesenen Teil der Seite.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": { "de": "Wer beschrieb den Kraken um 1753 ausführlich?", "en": "Who described the kraken in detail around 1753?" },
+    "antworten": { "de": ["Der Bischof Erik Pontoppidan", "Der Seefahrer Christoph Kolumbus", "Der Dichter Homer"], "en": ["Bishop Erik Pontoppidan", "The explorer Christopher Columbus", "The poet Homer"] }
+   },
+   {
+    "frage": { "de": "Welches echte Tier steckt vermutlich hinter den Geschichten vom Kraken?", "en": "Which real animal probably lies behind the kraken stories?" },
+    "antworten": { "de": ["Der Riesenkalmar", "Der Blauwal", "Der Hammerhai"], "en": ["The giant squid", "The blue whale", "The hammerhead shark"] }
+   }
+  ],
+  "spur": {
+   "de": "Ein Kapitän erzählt, er habe einmal Inseln gesehen, die am nächsten Tag nicht mehr da waren.",
+   "en": "A captain says he once saw islands that were no longer there the next day."
+  },
+  "gruss": {
+   "de": "Du stehst gerade auf meinem Rücken. Halt dich gut fest.",
+   "en": "You are standing on my back right now. Hold on tight."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "mermaid": {
+  "name": { "de": "Meerjungfrau", "en": "Mermaid" },
+  "hintergrund": {
+   "de": "Halb Frau, halb Fisch: In vielen Ländern erzählt man von Meerjungfrauen, die Glück bringen oder Stürme ankündigen.",
+   "en": "Half woman, half fish: many countries tell of mermaids who bring good fortune or warn of storms."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Meerjungfrauen sind Wesen mit dem Oberkörper einer Frau und dem Schwanz eines Fisches. Geschichten über sie gibt es fast auf der ganzen Welt.",
+    "origin_and_history": "Schon in Mesopotamien gab es fischschwänzige Figuren, und die syrische Göttin Atargatis wurde teils mit Fischleib dargestellt. Die griechischen Sirenen waren ursprünglich Vogelfrauen; erst ein Buch aus dem frühen Mittelalter beschreibt sie mit »schuppigen Fischschwänzen«. Seitdem verschmolzen Sirenen und Meerjungfrauen in Europa.",
+    "stories_and_traits": "Oft galten Meerjungfrauen als Vorzeichen für Stürme oder Schiffbruch, manchmal aber auch als Glücksbringerinnen. Bekannte Figuren sind Melusine, die Undine und die Loreley. Christoph Kolumbus berichtete 1493 von »Meerjungfrauen«, die vermutlich Seekühe (Manatis) waren.",
+    "today": "Das berühmteste Märchen ist »Die kleine Meerjungfrau« von Hans Christian Andersen (1837); in Kopenhagen erinnert eine Bronzestatue an sie. Bis heute gibt es Filme, Bücher und Statuen von Meerjungfrauen in aller Welt.",
+    "think_about_it": "Seeleute hielten Seekühe für Meerjungfrauen. Warum sehen Menschen manchmal, was sie zu sehen erwarten?"
+   },
+   "en": {
+    "summary": "Mermaids are beings with the upper body of a woman and the tail of a fish. Stories about them exist almost all over the world.",
+    "origin_and_history": "Fish-tailed figures already existed in Mesopotamia, and the Syrian goddess Atargatis was sometimes shown with a fish body. The Greek sirens were originally bird-women; only a book from the early Middle Ages describes them with »scaly fish tails«. From then on, sirens and mermaids merged in Europe.",
+    "stories_and_traits": "Mermaids were often seen as omens of storms or shipwreck, but sometimes as bringers of good luck. Famous figures include Melusine, Undine and the Lorelei. Christopher Columbus reported »mermaids« in 1493 that were probably manatees.",
+    "today": "The most famous tale is Hans Christian Andersen's »The Little Mermaid« (1837); a bronze statue in Copenhagen remembers her. To this day there are films, books and statues of mermaids all over the world.",
+    "think_about_it": "Sailors mistook manatees for mermaids. Why do people sometimes see what they expect to see?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Mermaid"],
+  "korrekturen": "Entwurf und vorhandenes Wiki bestätigt. Ergänzt: Atargatis, Übergang Vogel-Sirene zu Fischschwanz (Liber Monstrorum), Kolumbus und Seekühe (laut Quelle »vermutlich«), Andersen. Lange Seite nur teilweise wörtlich gelesen; Kolumbus 1493 und die Statue stammen aus dem zusammengefassten Teil. Die vorher angegebene Quelle (rmg.co.uk) wurde nicht gelesen und nicht übernommen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "by_alignment_roll",
+  "quiz": [
+   {
+    "frage": { "de": "Welche Tiere hielt Kolumbus vermutlich für Meerjungfrauen?", "en": "Which animals did Columbus probably mistake for mermaids?" },
+    "antworten": { "de": ["Seekühe (Manatis)", "Delfine", "Robben"], "en": ["Manatees", "Dolphins", "Seals"] }
+   },
+   {
+    "frage": { "de": "Wer schrieb das Märchen »Die kleine Meerjungfrau«?", "en": "Who wrote the fairy tale »The Little Mermaid«?" },
+    "antworten": { "de": ["Hans Christian Andersen", "Die Brüder Grimm", "Charles Perrault"], "en": ["Hans Christian Andersen", "The Brothers Grimm", "Charles Perrault"] }
+   }
+  ],
+  "spur": {
+   "de": "Ein Junge am Hafen schwört, auf dem Felsen habe jemand gesessen und sich die Haare gekämmt, und dann sei ein Fischschwanz ins Wasser geklatscht.",
+   "en": "A boy at the harbour swears someone sat on the rock combing her hair, and then a fish tail splashed into the water."
+  },
+  "gruss": {
+   "de": "Oh, ein Mensch! Komm nicht zu nah ans Wasser, aber auch nicht zu weit weg.",
+   "en": "Oh, a human! Don't come too close to the water, but don't go too far away either."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Was wird nasser, je mehr es trocknet?",
+    "en": "What gets wetter the more it dries?"
+   },
+   "antworten": { "de": ["Ein Handtuch", "Ein Fischernetz", "Ein Segel"], "en": ["A towel", "A fishing net", "A sail"] },
+   "geloest": {
+    "de": "Ein Handtuch! So etwas brauche ich zum Glück nie.",
+    "en": "A towel! Luckily I never need one of those."
+   },
+   "falsch": {
+    "de": "Nein, nein. Denk an das, was Menschen nach dem Baden benutzen.",
+    "en": "No, no. Think of what humans use after a swim."
+   }
+  },
+  "hilfe": {
+   "gegenstand": "apfel",
+   "bitte": {
+    "de": "Ich habe noch nie etwas gegessen, das an Land wächst. Hast du vielleicht einen Apfel für mich?",
+    "en": "I've never eaten anything that grows on land. Do you perhaps have an apple for me?"
+   },
+   "dank": {
+    "de": "So süß! Dafür sage ich dir: Wenn der Wind dreht, bleib heute im Hafen.",
+    "en": "So sweet! In return I'll tell you: when the wind turns, stay in the harbour today."
+   }
+  },
+  "gespraech": null
+ },
+ "sea-serpent": {
+  "name": { "de": "Seeschlange", "en": "Sea Serpent" },
+  "hintergrund": {
+   "de": "Riesige, schlangenartige Wesen, von denen Seeleute seit der Antike berichten. Manche Sichtung hat eine echte Erklärung.",
+   "en": "Huge snake-like creatures reported by sailors since ancient times. Some sightings have a real explanation."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Seeschlangen sind riesige, schlangenartige Ungeheuer, von denen Seeleute in vielen Kulturen erzählen. Im Unterschied zu echten Seeschlangen sollen sie viele Meter lang sein.",
+    "origin_and_history": "Schon der griechische Gelehrte Aristoteles erwähnte einen Bericht über eine Seeschlange. Olaus Magnus beschrieb 1555 eine norwegische Seeschlange mit roten Augen und malte solche Tiere auf seine berühmte Seekarte, die Carta Marina. 1734 berichtete der Missionar Hans Egede vor Grönland von einem Wesen, das den Kopf bis zur Mastspitze hob.",
+    "stories_and_traits": "Besonders bekannt ist der Bericht von der britischen Fregatte HMS Daedalus von 1848: Sieben Seeleute beobachteten etwa 20 Minuten lang ein langes Tier zwischen Südafrika und St. Helena. Ein Forscher vermutet dahinter einen Wal. Viele Berichte konnten nie überprüft werden.",
+    "today": "Als mögliche Erklärungen gelten der Riemenfisch, ein sehr langer, flacher Fisch, sowie Wale, die sich in Fischernetzen verfangen haben. Seeschlangen kommen in vielen Büchern vor, zum Beispiel in den Narnia-Geschichten.",
+    "think_about_it": "Sieben Seeleute sahen dasselbe Tier. Reicht das als Beweis, oder was bräuchte man noch?"
+   },
+   "en": {
+    "summary": "Sea serpents are huge snake-like monsters that sailors in many cultures tell of. Unlike real sea snakes, they are said to be many metres long.",
+    "origin_and_history": "The Greek scholar Aristotle already mentioned a report of a sea serpent. In 1555 Olaus Magnus described a Norwegian sea serpent with red eyes and painted such animals on his famous sea chart, the Carta Marina. In 1734 the missionary Hans Egede reported a creature off Greenland that raised its head as high as the masthead.",
+    "stories_and_traits": "Especially famous is the report from the British frigate HMS Daedalus in 1848: seven sailors watched a long animal for about 20 minutes between South Africa and St Helena. One researcher thinks it was a whale. Many reports could never be checked.",
+    "today": "Possible explanations include the oarfish, a very long, flat fish, and whales tangled in fishing gear. Sea serpents appear in many books, for example in the Narnia stories.",
+    "think_about_it": "Seven sailors saw the same animal. Is that enough proof, or what else would you need?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Sea_serpent"],
+  "korrekturen": "Entwurf (allgemein) bestätigt und mit belegten Berichten ergänzt: Olaus Magnus 1555, Hans Egede 1734, HMS Daedalus 1848, Erklärungen (Riemenfisch, verfangene Wale; laut Quelle Vermutungen). Narnia stammt aus dem nur zusammengefasst gelesenen Teil der Seite.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Welcher lange Fisch gilt als mögliche Erklärung für Seeschlangen?", "en": "Which long fish is a possible explanation for sea serpents?" },
+    "antworten": { "de": ["Der Riemenfisch", "Der Kugelfisch", "Der Clownfisch"], "en": ["The oarfish", "The pufferfish", "The clownfish"] }
+   },
+   {
+    "frage": { "de": "Auf welcher berühmten Karte malte Olaus Magnus 1555 Seeschlangen?", "en": "On which famous map did Olaus Magnus paint sea serpents in 1555?" },
+    "antworten": { "de": ["Auf der Carta Marina", "Auf dem Globus des Behaim", "Auf der Tabula Rogeriana"], "en": ["On the Carta Marina", "On Behaim's globe", "On the Tabula Rogeriana"] }
+   }
+  ],
+  "spur": {
+   "de": "Der Matrose sagt, er habe einen Kopf gesehen, so hoch wie der Mast, und dahinter noch sehr viel mehr Schlange.",
+   "en": "The sailor says he saw a head as high as the mast, and a great deal more serpent behind it."
+  },
+  "gruss": {
+   "de": "Sssso, ein Besucher! Errätst du, was ich mir ausgedacht habe?",
+   "en": "Ssso, a visitor! Can you guess what I've thought up?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe viele Zähne, aber ich beiße nie. Was bin ich?",
+    "en": "I have many teeth, but I never bite. What am I?"
+   },
+   "antworten": { "de": ["Ein Kamm", "Ein Hai", "Ein Krokodil"], "en": ["A comb", "A shark", "A crocodile"] },
+   "geloest": {
+    "de": "Ein Kamm! Schade, dass ich keine Haare habe.",
+    "en": "A comb! Too bad I have no hair."
+   },
+   "falsch": {
+    "de": "Sssschade. Denk an etwas, das du morgens im Bad benutzt.",
+    "en": "Ssssorry. Think of something you use in the bathroom in the morning."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "roc": {
+  "name": { "de": "Vogel Roch", "en": "Roc" },
+  "hintergrund": {
+   "de": "Riesenvogel aus arabischen und persischen Erzählungen, so groß, dass er Elefanten tragen kann. Sindbad begegnete ihm.",
+   "en": "Giant bird from Arabic and Persian tales, big enough to carry elephants. Sinbad met it on his voyages."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Vogel Roch (auch Rokh oder Ruch) ist ein riesiger Vogel aus Erzählungen des Nahen Ostens. Er soll so stark sein, dass er Elefanten durch die Luft trägt.",
+    "origin_and_history": "Der Name kommt aus dem Persischen und gelangte über das Arabische nach Europa. Berühmt wurde der Vogel durch die Erzählungen aus »Tausendundeine Nacht«. Auch der Reisende Marco Polo berichtete um 1298 von ihm und meinte, seine Federn seien zwölf Schritte lang.",
+    "stories_and_traits": "Auf seiner zweiten Reise findet Sindbad der Seefahrer ein riesiges weißes Ei, das er erst für eine Kuppel hält. Als der Roch kommt, bindet sich Sindbad mit seinem Turban an dessen Fuß und lässt sich forttragen. Es heißt, der Vogel lasse Elefanten aus großer Höhe fallen, um sie zu fressen.",
+    "today": "Weil Marco Polo den Roch mit Madagaskar verband, dachten manche an die dort ausgestorbenen Elefantenvögel. Diese konnten aber nicht fliegen und sahen ganz anders aus. Heute trägt ein riesiges Flugzeug den Spitznamen »Roc«.",
+    "think_about_it": "Wie hätte man früher ohne Fotos beweisen können, dass es ein so großes Tier gibt oder nicht gibt?"
+   },
+   "en": {
+    "summary": "The roc (also rukh) is a gigantic bird from tales of the Middle East. It is said to be so strong that it carries elephants through the air.",
+    "origin_and_history": "The name comes from Persian and reached Europe via Arabic. The bird became famous through the tales of »One Thousand and One Nights«. The traveller Marco Polo also reported on it around 1298 and claimed its feathers were twelve paces long.",
+    "stories_and_traits": "On his second voyage Sinbad the Sailor finds a huge white egg that he first takes for a dome. When the roc arrives, Sinbad ties himself to its foot with his turban and lets himself be carried away. The bird is said to drop elephants from a great height in order to eat them.",
+    "today": "Because Marco Polo linked the roc with Madagascar, some thought of the extinct elephant birds that lived there. But these could not fly and looked quite different. Today a gigantic aircraft carries the nickname »Roc«.",
+    "think_about_it": "Before photographs, how could anyone have proved whether such a huge animal existed or not?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Roc_(mythology)"],
+  "korrekturen": "Entwurf und vorhandenes Wiki bestätigt. Ergänzt: Sindbads Ei und Turban, Marco Polo, Madagaskar und Elefantenvögel (laut Quelle keine gute Erklärung). Achtung: Der Haupttext der Seite kam nur als Zusammenfassung des Abrufwerkzeugs an, nicht wörtlich; die Datierung von Marco Polo schwankt (1294/1298). »Kuppel« für das Ei ist aus der Sindbad-Geschichte bekannt, auf der Seite nicht ausdrücklich bestätigt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": { "de": "Wie entkommt Sindbad von der Insel mit dem Roch-Ei?", "en": "How does Sinbad escape from the island with the roc's egg?" },
+    "antworten": { "de": ["Er bindet sich mit seinem Turban an den Fuß des Vogels", "Er baut ein Floß aus Federn", "Er reitet auf einem Elefanten davon"], "en": ["He ties himself to the bird's foot with his turban", "He builds a raft of feathers", "He rides away on an elephant"] }
+   },
+   {
+    "frage": { "de": "Warum passen die Elefantenvögel aus Madagaskar nicht gut zum Roch?", "en": "Why are the elephant birds of Madagascar a poor match for the roc?" },
+    "antworten": { "de": ["Sie konnten nicht fliegen", "Sie lebten nur im Wasser", "Sie waren winzig klein"], "en": ["They could not fly", "They lived only in water", "They were tiny"] }
+   }
+  ],
+  "spur": {
+   "de": "Ein Händler erzählt, über dem Meer sei ein Schatten über sein Schiff gezogen, so groß wie eine Wolke, aber mit Flügeln.",
+   "en": "A merchant says a shadow as big as a cloud, but with wings, passed over his ship at sea."
+  },
+  "gruss": {
+   "de": "Kraaah! Du bist ja kleiner als mein Ei.",
+   "en": "Kraaah! You are smaller than my egg."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "marid": {
+  "name": { "de": "Marid", "en": "Marid" },
+  "hintergrund": {
+   "de": "Mächtiger, aufsässiger Dschinn aus der arabischen Überlieferung. Die Verbindung zum Meer stammt eher aus späterer Fantasy.",
+   "en": "Mighty, rebellious jinn from Arabic tradition. The link to the sea comes mostly from later fantasy."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Ein Marid ist in der arabischen und islamischen Überlieferung ein besonders aufsässiger Dschinn. Das arabische Wort »marid« bedeutet »rebellisch«.",
+    "origin_and_history": "Im Koran wird das Wort in Sure 37,7 gebraucht: Dort heißt es, die Sterne des untersten Himmels schützten vor jedem »aufsässigen Satan«. Spätere Gelehrte ordneten die Dschinn in Gruppen; der Marid gilt manchen als sehr mächtig, anderen als schwächer als ein Ifrit. Dschinn gehören bis heute zum Glauben vieler Musliminnen und Muslime.",
+    "stories_and_traits": "In den Erzählungen aus »Tausendundeine Nacht« werden Marid und Ifrit oft gleichbedeutend gebraucht. In der Geschichte vom Fischer und dem Dschinn zieht ein armer Fischer eine Kupferflasche aus dem Meer, die mit dem Siegel Salomos verschlossen ist. Heraus steigt ein riesiger Dschinn, doch der Fischer überlistet ihn und lockt ihn zurück in die Flasche.",
+    "today": "In Romanen, Filmen und Spielen tauchen Marids oft als Wassergeister auf. Diese Verbindung zum Meer ist aber eine moderne Erfindung; in den alten Quellen ist sie nicht belegt.",
+    "think_about_it": "Der Fischer besiegt den Dschinn nicht mit Kraft, sondern mit Klugheit. Kennst du andere Geschichten, in denen List über Stärke siegt?"
+   },
+   "en": {
+    "summary": "In Arabic and Islamic tradition a marid is an especially rebellious jinn. The Arabic word »marid« means »rebellious«.",
+    "origin_and_history": "The Quran uses the word in Surah 37:7, which says the stars of the lowest heaven protect against every »rebellious devil«. Later scholars sorted the jinn into groups; some see the marid as very powerful, others as weaker than an ifrit. Jinn are still part of the faith of many Muslims today.",
+    "stories_and_traits": "In the tales of »One Thousand and One Nights«, marid and ifrit are often used to mean the same thing. In the story of the fisherman and the jinni, a poor fisherman pulls a copper bottle sealed with the seal of Solomon out of the sea. A huge jinni rises out of it, but the fisherman tricks it and lures it back into the bottle.",
+    "today": "In novels, films and games marids often appear as water spirits. This link to the sea is a modern invention, however; the old sources do not support it.",
+    "think_about_it": "The fisherman beats the jinni not with strength but with cleverness. Do you know other stories where cunning wins over strength?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Marid", "https://en.wikipedia.org/wiki/Ifrit"],
+  "korrekturen": "Begegnung von by_alignment_roll auf riddle geändert: Dschinn gehören zum Glauben einer heute gelebten Religion und sind keine heiligen Wesen (Ausnahmeregel, wie beim Ifrit der Höhlen). Entwurf bestätigt (»aufsässig«), Verbindung zum Meer laut Quellen nicht belegt (moderne Fantasy). Die Flasche mit dem Siegel Salomos stammt aus dem Ifrit-Artikel; dass sie aus dem Meer gefischt wird, ist aus dem Märchen allgemein bekannt. Name auf »Marid« verkürzt, weil der Ifrit eine eigene Karte hat. Moderne Wassergeister-Darstellungen sind allgemeines Wissen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Was bedeutet das arabische Wort »marid«?", "en": "What does the Arabic word »marid« mean?" },
+    "antworten": { "de": ["Rebellisch, aufsässig", "Glänzend, golden", "Unsichtbar"], "en": ["Rebellious", "Shining, golden", "Invisible"] }
+   },
+   {
+    "frage": { "de": "Womit war die Flasche im Märchen vom Fischer und dem Dschinn verschlossen?", "en": "What sealed the bottle in the tale of the fisherman and the jinni?" },
+    "antworten": { "de": ["Mit dem Siegel Salomos", "Mit einem Korken aus Gold", "Mit einem Zauberknoten"], "en": ["With the seal of Solomon", "With a golden cork", "With a magic knot"] }
+   }
+  ],
+  "spur": {
+   "de": "Ein Fischer erzählt, er habe eine alte Kupferflasche im Netz gehabt und sie lieber ungeöffnet zurück ins Meer geworfen.",
+   "en": "A fisherman says he found an old copper bottle in his net and preferred to throw it back into the sea unopened."
+  },
+  "gruss": {
+   "de": "Wer stört mich? Ich gehorche niemandem, aber ein kluges Wort höre ich mir an.",
+   "en": "Who disturbs me? I obey no one, but I will listen to a clever word."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ein Mann baut ein Haus mit vier Wänden. Alle vier Fenster zeigen nach Süden. Ein Bär läuft am Haus vorbei. Welche Farbe hat der Bär?",
+    "en": "A man builds a house with four walls. All four windows face south. A bear walks past the house. What colour is the bear?"
+   },
+   "antworten": { "de": ["Weiß", "Braun", "Schwarz"], "en": ["White", "Brown", "Black"] },
+   "geloest": {
+    "de": "Weiß! Nur am Nordpol zeigt jede Wand nach Süden. Du bist klüger als der Fischer.",
+    "en": "White! Only at the North Pole does every wall face south. You are cleverer than the fisherman."
+   },
+   "falsch": {
+    "de": "Falsch! Überleg, an welchem Ort der Welt alle Richtungen nach Süden zeigen.",
+    "en": "Wrong! Think about where in the world every direction points south."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "leviathan": {
+  "name": { "de": "Leviathan", "en": "Leviathan" },
+  "hintergrund": {
+   "de": "Gewaltiges Meeresungeheuer aus der Hebräischen Bibel, beschrieben im Buch Hiob, in den Psalmen und bei Jesaja.",
+   "en": "Mighty sea monster from the Hebrew Bible, described in the Book of Job, the Psalms and Isaiah."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Leviathan ist ein riesiges Meereswesen aus der Hebräischen Bibel, dem Alten Testament. Er steht für die ungeheure Kraft des Meeres, über die nach der Bibel nur Gott Macht hat.",
+    "origin_and_history": "Das Buch Hiob beschreibt ihn im 41. Kapitel mit undurchdringlichen Schuppen und Feuer, das aus seinem Maul kommt. Psalm 104 nennt ihn ein Geschöpf Gottes, und bei Jesaja 27,1 heißt er »die gewundene Schlange«. Fachleute sehen Verbindungen zu Lotan, einer Meeresschlange aus älteren Texten der Stadt Ugarit in Syrien.",
+    "stories_and_traits": "In späteren jüdischen Überlieferungen, etwa im Talmud, heißt es, am Ende der Zeiten werde der Leviathan den Gerechten bei einem großen Festmahl vorgesetzt. Manche Lehrer deuten das als Bild für eine geistige Erkenntnis. Auch christliche Schriften nehmen den Leviathan auf.",
+    "today": "Im modernen Hebräisch bedeutet »livyatan« einfach »Wal«. Der Philosoph Thomas Hobbes nannte sein berühmtes Buch über den Staat »Leviathan«. Das Wort steht heute allgemein für etwas riesig Großes und Mächtiges.",
+    "think_about_it": "Warum haben Menschen das Meer wohl oft mit einem riesigen Ungeheuer verglichen?"
+   },
+   "en": {
+    "summary": "Leviathan is a huge sea creature from the Hebrew Bible, the Old Testament. It stands for the immense power of the sea, over which, according to the Bible, only God has control.",
+    "origin_and_history": "The Book of Job describes it in chapter 41 with impenetrable scales and fire coming from its mouth. Psalm 104 calls it a creature made by God, and Isaiah 27:1 calls it »the twisting serpent«. Scholars see links to Lotan, a sea serpent from older texts of the city of Ugarit in Syria.",
+    "stories_and_traits": "Later Jewish traditions, such as the Talmud, say that at the end of time Leviathan will be served to the righteous at a great feast. Some teachers understand this as an image for spiritual insight. Christian writings also take up Leviathan.",
+    "today": "In modern Hebrew »livyatan« simply means »whale«. The philosopher Thomas Hobbes named his famous book about the state »Leviathan«. Today the word stands generally for something enormous and powerful.",
+    "think_about_it": "Why do you think people so often compared the sea to a giant monster?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Leviathan"],
+  "korrekturen": "Begegnung von legendary_duel auf riddle geändert: Der Leviathan ist eine Gestalt aus den heiligen Schriften heute gelebter Religionen (Judentum, Christentum), aber kein heiliges Wesen (wie beim Behemoth im Moor). Entwurf bestätigt (Hiob, Psalmen, Jesaja). Ergänzt: Lotan aus Ugarit, Talmud-Festmahl, Hobbes, moderne Bedeutung »Wal« (aus dem zusammengefassten Teil). Psalm 74 wird auf der Seite nur erwähnt und deshalb nicht beschrieben.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Was bedeutet »livyatan« im modernen Hebräisch?", "en": "What does »livyatan« mean in modern Hebrew?" },
+    "antworten": { "de": ["Wal", "Schlange", "Sturm"], "en": ["Whale", "Snake", "Storm"] }
+   },
+   {
+    "frage": { "de": "In welchem biblischen Buch wird der Leviathan mit undurchdringlichen Schuppen beschrieben?", "en": "In which book of the Bible is Leviathan described with impenetrable scales?" },
+    "antworten": { "de": ["Im Buch Hiob", "Im Buch Ruth", "Im Buch Esther"], "en": ["In the Book of Job", "In the Book of Ruth", "In the Book of Esther"] }
+   }
+  ],
+  "spur": {
+   "de": "Die Fischer sagen, draußen bewege sich das Meer manchmal, als ob es atmen würde.",
+   "en": "The fishermen say that far out the sea sometimes moves as if it were breathing."
+  },
+  "gruss": {
+   "de": "Das Meer ist tief und alt. Bevor du weiterfährst, lös dies.",
+   "en": "The sea is deep and old. Before you sail on, solve this."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich trage ein schweres Schiff, aber einen kleinen Kieselstein lasse ich fallen. Was bin ich?",
+    "en": "I carry a heavy ship, but I let a small pebble drop. What am I?"
+   },
+   "antworten": { "de": ["Das Wasser", "Ein Wal", "Ein Floß"], "en": ["Water", "A whale", "A raft"] },
+   "geloest": {
+    "de": "Das Wasser. Es trägt die Großen und verschluckt die Kleinen.",
+    "en": "Water. It carries the great and swallows the small."
+  },
+   "falsch": {
+    "de": "Nein. Schau auf das, worauf alle Schiffe fahren.",
+    "en": "No. Look at what every ship sails on."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "tiamat": {
+  "name": { "de": "Tiamat", "en": "Tiamat" },
+  "hintergrund": {
+   "de": "Urmeer und Urmutter aus der babylonischen Schöpfungsgeschichte. Aus ihrem Körper formte Marduk Himmel und Erde.",
+   "en": "Primeval sea and first mother in the Babylonian creation story. Marduk shaped heaven and earth from her body."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Tiamat ist in der babylonischen Religion das salzige Urmeer, als Göttin gedacht. Zusammen mit Abzu, dem Süßwasser unter der Erde, ist sie die Mutter der ersten Götter.",
+    "origin_and_history": "Ihre Geschichte steht im »Enuma Elisch« (»Als droben«), einem babylonischen Schöpfungsepos aus dem 2. Jahrtausend v. Chr. Lange stellte man sich Tiamat als Drachen vor, doch Fachleute halten das heute für unsicher. Im Text wird sie eher wie eine Frau mit Schwanz beschrieben.",
+    "stories_and_traits": "Die jungen Götter sind so laut, dass Abzu sie loswerden will; doch der Gott Enki besiegt ihn. Tiamat schafft daraufhin elf Ungeheuer und gibt ihrem Gefährten Qingu die Schicksalstafel. Der junge Gott Marduk besiegt sie und formt aus ihrem Körper die Welt: Ihre Rippen werden zum Himmel, aus ihren Augen fließen Euphrat und Tigris.",
+    "today": "Tiamat kommt heute in Spielen wie »Dungeons & Dragons« als vielköpfiger Drache vor, außerdem in Filmen und Romanen. Das Enuma Elisch ist eine der ältesten Schöpfungserzählungen der Welt.",
+    "think_about_it": "In dieser Geschichte entsteht die Welt aus dem Meer. Warum könnte das Wasser für Menschen in Mesopotamien so wichtig gewesen sein?"
+   },
+   "en": {
+    "summary": "In Babylonian religion Tiamat is the salty primeval sea, thought of as a goddess. Together with Abzu, the fresh water beneath the earth, she is the mother of the first gods.",
+    "origin_and_history": "Her story is told in the »Enuma Elish« (»When on high«), a Babylonian creation epic from the 2nd millennium BC. For a long time Tiamat was imagined as a dragon, but scholars now consider this uncertain. The text describes her more like a woman with a tail.",
+    "stories_and_traits": "The young gods are so noisy that Abzu wants to get rid of them, but the god Enki defeats him. Tiamat then creates eleven monsters and gives her consort Qingu the Tablet of Destinies. The young god Marduk defeats her and shapes the world from her body: her ribs become the sky, and the Euphrates and Tigris flow from her eyes.",
+    "today": "Today Tiamat appears in games such as »Dungeons & Dragons« as a many-headed dragon, and also in films and novels. The Enuma Elish is one of the oldest creation stories in the world.",
+    "think_about_it": "In this story the world comes from the sea. Why might water have been so important to people in Mesopotamia?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Tiamat"],
+  "korrekturen": "Entwurf bestätigt. Korrigiert: Tiamat als Drache ist laut Quelle unsicher und »glaubwürdig in Frage gestellt«; im Epos wird sie mit Schwanz, Rippen und Euter beschrieben. Ergänzt: Abzu, Qingu, Schicksalstafel, elf Ungeheuer. Kein Begegnungswechsel: die babylonische Religion wird nicht mehr gelebt. Der Kampf wird ohne Einzelheiten erzählt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": { "de": "Wie heißt das babylonische Epos, in dem Tiamat vorkommt?", "en": "What is the name of the Babylonian epic in which Tiamat appears?" },
+    "antworten": { "de": ["Enuma Elisch", "Gilgamesch-Epos", "Odyssee"], "en": ["Enuma Elish", "Epic of Gilgamesh", "Odyssey"] }
+   },
+   {
+    "frage": { "de": "Was wurde laut dem Epos aus Tiamats Rippen?", "en": "According to the epic, what did Tiamat's ribs become?" },
+    "antworten": { "de": ["Der Himmel", "Die Berge", "Der Mond"], "en": ["The sky", "The mountains", "The moon"] }
+   }
+  ],
+  "spur": {
+   "de": "Ein alter Gelehrter murmelt, unter allen Meeren liege ein noch älteres, und das sei nie ganz eingeschlafen.",
+   "en": "An old scholar mutters that beneath all the seas lies an even older one, and it has never quite fallen asleep."
+  },
+  "gruss": {
+   "de": "Ich war hier, bevor es Himmel und Erde gab. Was willst du, Kleines?",
+   "en": "I was here before there was heaven or earth. What do you want, little one?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "umib-zu": {
+  "name": { "de": "Umibōzu", "en": "Umibōzu" },
+  "hintergrund": {
+   "de": "Riesiger schwarzer Meeresgeist mit kahlem Mönchskopf aus Japan. Er verlangt eine Schöpfkelle, um Schiffe zu fluten.",
+   "en": "Giant black sea spirit with a bald monk's head from Japan. He demands a ladle to flood ships."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Umibōzu, »Meeresmönch«, ist ein Yōkai, ein Geisterwesen aus der japanischen Volkskunde. Er taucht plötzlich aus dem ruhigen Meer auf und bedroht Schiffe.",
+    "origin_and_history": "Woher die Sagen stammen, weiß man nicht genau. Erzählungen über ihn stehen in japanischen Sammlungen ab dem 17. Jahrhundert, etwa im »Kii Zōdan Shū« von 1687. Man erzählte von ihm an vielen Küsten Japans, zum Beispiel auf den Gotō-Inseln, in Ehime und auf Sado.",
+    "stories_and_traits": "Er ist riesig und schwarz, hat einen kahlen Kopf wie ein buddhistischer Mönch und ist meist nur vom Bauch an aufwärts zu sehen. Oft verlangt er eine Schöpfkelle, um damit Wasser ins Boot zu schöpfen, bis es sinkt. Kluge Seeleute gaben ihm deshalb eine Kelle ohne Boden: Während er verwirrt schöpft, segeln sie davon.",
+    "today": "Der Umibōzu gehört zu den bekanntesten Meeres-Yōkai Japans und kommt in Mangas, Animes und Spielen vor.",
+    "think_about_it": "Die Seeleute retten sich mit einem Trick statt mit Gewalt. Warum war eine Kelle ohne Boden so eine kluge Lösung?"
+   },
+   "en": {
+    "summary": "The umibōzu, »sea monk«, is a yōkai, a spirit creature from Japanese folklore. It suddenly rises from a calm sea and threatens ships.",
+    "origin_and_history": "Nobody knows exactly where the legends come from. Tales about it appear in Japanese collections from the 17th century on, for example in the »Kii Zōdan Shū« of 1687. People told of it on many Japanese coasts, such as the Gotō Islands, Ehime and Sado.",
+    "stories_and_traits": "It is huge and black, with a bald head like a Buddhist monk, and is usually seen only from the waist up. Often it demands a ladle so it can scoop water into the boat until it sinks. Clever sailors therefore gave it a ladle with no bottom: while it scoops in confusion, they sail away.",
+    "today": "The umibōzu is one of Japan's best-known sea yōkai and appears in manga, anime and games.",
+    "think_about_it": "The sailors save themselves with a trick instead of force. Why was a bottomless ladle such a clever solution?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Umib%C5%8Dzu"],
+  "korrekturen": "Entwurf bestätigt (großer schwarzer Schatten, versenkt Schiffe). Ergänzt: Kelle und Kelle ohne Boden, Mönchskopf, Regionen, Kii Zōdan Shū 1687. Herkunft laut Quelle unklar. Moderne Mangas und Animes sind allgemeines Wissen, nicht aus dem gelesenen Teil. Die Seite wurde nur teilweise wörtlich gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": { "de": "Was gaben kluge Seeleute dem Umibōzu?", "en": "What did clever sailors give the umibōzu?" },
+    "antworten": { "de": ["Eine Schöpfkelle ohne Boden", "Einen Sack Reis", "Eine Laterne"], "en": ["A ladle with no bottom", "A sack of rice", "A lantern"] }
+   },
+   {
+    "frage": { "de": "Was bedeutet der Name »Umibōzu«?", "en": "What does the name »umibōzu« mean?" },
+    "antworten": { "de": ["Meeresmönch", "Sturmkönig", "Schwarzer Fisch"], "en": ["Sea monk", "Storm king", "Black fish"] }
+   }
+  ],
+  "spur": {
+   "de": "Der Bootsmann bohrt ein Loch in eine alte Kelle und sagt, die müsse immer an Bord sein.",
+   "en": "The boatswain drills a hole in an old ladle and says it must always be on board."
+  },
+  "gruss": {
+   "de": "Gib mir eine Kelle … eine Kelle …",
+   "en": "Give me a ladle ... a ladle ..."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "ningyo": {
+  "name": { "de": "Ningyo", "en": "Ningyo" },
+  "hintergrund": {
+   "de": "»Menschenfisch« aus Japan: ein Fisch mit menschlichem Gesicht. Wer sein Fleisch isst, soll sehr lange leben.",
+   "en": "»Human fish« from Japan: a fish with a human face. Whoever eats its flesh is said to live a very long time."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Ningyo, »Menschenfisch«, ist ein Wesen aus der japanischen Volkskunde, eine Art Meermensch. Anders als europäische Meerjungfrauen hat er oft nur ein menschliches Gesicht auf einem Fischkörper.",
+    "origin_and_history": "Das Geschichtswerk Nihon Shoki von 720 berichtet, im Jahr 619 seien zweimal »menschenähnliche Fische« gefangen worden. Das älteste Bild eines Ningyo stammt aus dem Jahr 1069. Ältere Berichte beschreiben einen Kopf mit Fischzähnen und Affenmund; spätere Bilder zeigen das Gesicht einer Frau.",
+    "stories_and_traits": "In der bekanntesten Sage isst ein Mädchen aus Obama in der Provinz Wakasa Ningyo-Fleisch. Sie wird nicht alt, wird Nonne und lebt 800 Jahre: die Yao Bikuni. Strandete ein Ningyo im Norden Japans, galt das oft als Vorzeichen für Krieg, manche Sichtungen aber auch als gutes Zeichen. Gefangene Ningyo sollen wie Menschen geweint haben.",
+    "today": "Der Ningyo kommt in Mangas, Animes und Spielen vor. In Tempeln wurden früher angebliche Ningyo-Mumien gezeigt, die meist aus Teilen verschiedener Tiere zusammengesetzt waren.",
+    "think_about_it": "Die Yao Bikuni lebte 800 Jahre, während alle anderen älter wurden. Wäre ein so langes Leben ein Glück oder eher eine Last?"
+   },
+   "en": {
+    "summary": "The ningyo, »human fish«, is a creature from Japanese folklore, a kind of merfolk. Unlike European mermaids, it often has only a human face on a fish body.",
+    "origin_and_history": "The chronicle Nihon Shoki of 720 reports that in the year 619 »man-like fish« were caught twice. The oldest picture of a ningyo dates from 1069. Older accounts describe a head with fish teeth and a monkey-like mouth; later pictures show a woman's face.",
+    "stories_and_traits": "In the best-known legend a girl from Obama in Wakasa Province eats ningyo flesh. She does not grow old, becomes a nun and lives for 800 years: the Yao Bikuni. When a ningyo washed ashore in northern Japan, it was often taken as an omen of war, though some sightings counted as good signs. Captured ningyo are said to have wept like humans.",
+    "today": "The ningyo appears in manga, anime and games. Temples once displayed supposed ningyo mummies, which were usually made from parts of different animals.",
+    "think_about_it": "The Yao Bikuni lived 800 years while everyone else grew old. Would such a long life be a blessing or rather a burden?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Ningyo"],
+  "korrekturen": "Entwurf bestätigt (Fischkörper mit Menschengesicht, langes Leben durch Fleisch). Ergänzt: Nihon Shoki 619 (der Text nennt das Wort »Ningyo« selbst nicht), ältestes Bild 1069, Yao Bikuni, Vorzeichen. Das Ende der Yao Bikuni (Höhle) wurde bewusst weggelassen. Die Angaben zu Mangas und zu zusammengesetzten Mumien sind allgemeines Wissen bzw. aus dem nur zusammengefassten Teil.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Wie lange soll die Yao Bikuni gelebt haben?", "en": "How long is the Yao Bikuni said to have lived?" },
+    "antworten": { "de": ["800 Jahre", "80 Jahre", "8000 Jahre"], "en": ["800 years", "80 years", "8,000 years"] }
+   },
+   {
+    "frage": { "de": "Wofür galt ein gestrandeter Ningyo im Norden Japans oft?", "en": "What was a stranded ningyo in northern Japan often taken as?" },
+    "antworten": { "de": ["Als Vorzeichen für Krieg", "Als Zeichen für eine Hochzeit", "Als Ankündigung von Schnee"], "en": ["An omen of war", "A sign of a wedding", "A warning of snow"] }
+   }
+  ],
+  "spur": {
+   "de": "Die Fischerfrau erzählt, in der Nacht habe am Strand etwas geweint, das klang wie ein Kind, aber nach Fisch roch.",
+   "en": "The fisherwoman says something wept on the beach at night that sounded like a child but smelled of fish."
+  },
+  "gruss": {
+   "de": "Du schaust mich an, als wolltest du ewig leben. Das will ich dir nicht raten.",
+   "en": "You look at me as if you wanted to live forever. I wouldn't advise it."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Man kann mich brechen, ohne mich je zu berühren. Was bin ich?",
+    "en": "You can break me without ever touching me. What am I?"
+   },
+   "antworten": { "de": ["Ein Versprechen", "Eine Muschel", "Eine Welle"], "en": ["A promise", "A shell", "A wave"] },
+   "geloest": {
+    "de": "Ein Versprechen. Halte deine gut, Menschenkind.",
+    "en": "A promise. Keep yours well, child of humans."
+   },
+   "falsch": {
+    "de": "Nein. Es ist nichts, was man anfassen kann, aber etwas, das man gibt.",
+    "en": "No. It's nothing you can touch, but something you give."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "amabie": {
+  "name": { "de": "Amabie", "en": "Amabie" },
+  "hintergrund": {
+   "de": "Leuchtendes Meereswesen mit Schnabel und langem Haar, 1846 in Japan gezeichnet. Sein Bild soll vor Krankheit schützen.",
+   "en": "Glowing sea creature with a beak and long hair, drawn in Japan in 1846. Its picture is said to protect against disease."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Amabie ist ein Meereswesen aus einer japanischen Sage mit langem Haar, Vogelschnabel, Schuppen und drei Beinen. Es sagte gute Ernten voraus und riet, bei Krankheit sein Bild zu zeigen.",
+    "origin_and_history": "Der einzige bekannte Bericht ist ein Holzschnitt-Flugblatt von 1846, das heute in der Universitätsbibliothek Kyoto liegt. Darin steht, in der Provinz Higo (heute Kumamoto) habe nachts etwas im Meer geleuchtet. Ein Beamter sah nach und zeichnete das Wesen, das sich Amabie nannte. Vielleicht ist der Name ein Abschreibfehler von »Amabiko«, einem ähnlichen Wesen.",
+    "stories_and_traits": "Amabie sagte voraus, dass es sechs Jahre lang gute Ernten geben werde. Wenn sich aber eine Krankheit ausbreite, solle man sein Bild zeichnen und den Kranken zeigen. Danach kehrte es ins Meer zurück. Ob es »sechs Jahre« oder »sechs Monate« heißt, lesen Fachleute unterschiedlich.",
+    "today": "Während der Corona-Pandemie 2020 wurde Amabie plötzlich berühmt: Viele Menschen in Japan zeichneten es und teilten die Bilder im Internet. Sogar das japanische Gesundheitsministerium nutzte es auf einem Plakat.",
+    "think_about_it": "Warum teilen Menschen in schweren Zeiten gern Bilder von Glücksbringern, obwohl sie wissen, dass Medizin wichtiger ist?"
+   },
+   "en": {
+    "summary": "Amabie is a sea creature from a Japanese legend with long hair, a bird's beak, scales and three legs. It foretold good harvests and advised people to show its picture in times of disease.",
+    "origin_and_history": "The only known record is a woodblock print from 1846, now held at Kyoto University Library. It says that something glowed in the sea at night in Higo Province (today Kumamoto). An official went to look and drew the creature, which called itself Amabie. The name may be a copying mistake for »Amabiko«, a similar creature.",
+    "stories_and_traits": "Amabie foretold six years of good harvests. But if a disease spread, people should draw its picture and show it to the sick. Then it went back into the sea. Experts read the text differently as »six years« or »six months«.",
+    "today": "During the coronavirus pandemic in 2020 Amabie suddenly became famous: many people in Japan drew it and shared the pictures online. Even the Japanese Ministry of Health used it on a poster.",
+    "think_about_it": "Why do people like to share pictures of good-luck figures in hard times, even though they know medicine matters more?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Amabie"],
+  "korrekturen": "Entwurf bestätigt. Genauer: Das Flugblatt von 1846 ist der einzige Beleg; »sechs Jahre« oder »sechs Monate« ist umstritten; der Name ist vielleicht ein Abschreibfehler von Amabiko. Ergänzt: Corona-Pandemie 2020, Plakat des Gesundheitsministeriums.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": { "de": "Was sollten die Menschen laut Amabie tun, wenn sich eine Krankheit ausbreitet?", "en": "According to Amabie, what should people do if a disease spreads?" },
+    "antworten": { "de": ["Sein Bild zeichnen und den Kranken zeigen", "Drei Tage lang fasten", "Fisch ins Meer zurückwerfen"], "en": ["Draw its picture and show it to the sick", "Fast for three days", "Throw fish back into the sea"] }
+   },
+   {
+    "frage": { "de": "Wann wurde Amabie in ganz Japan plötzlich berühmt?", "en": "When did Amabie suddenly become famous all over Japan?" },
+    "antworten": { "de": ["Während der Corona-Pandemie 2020", "Bei den Olympischen Spielen 1964", "Nach einem Erdbeben 1923"], "en": ["During the coronavirus pandemic in 2020", "At the 1964 Olympic Games", "After an earthquake in 1923"] }
+   }
+  ],
+  "spur": {
+   "de": "Im Dorf hängen plötzlich überall Zeichnungen eines Wesens mit Schnabel und langen Haaren, und niemand weiß, wer damit angefangen hat.",
+   "en": "Suddenly drawings of a creature with a beak and long hair hang all over the village, and nobody knows who started it."
+  },
+  "gruss": {
+   "de": "Keine Angst! Ich bringe gute Nachrichten und einen Rat.",
+   "en": "Don't be afraid! I bring good news and some advice."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "kraeuter",
+   "bitte": {
+    "de": "Im Dorf am Strand sind einige krank. Mein Bild tröstet sie, aber Heilkräuter helfen ihnen wirklich. Bringst du welche hin?",
+    "en": "Some people in the village by the beach are ill. My picture comforts them, but healing herbs really help. Will you take some there?"
+   },
+   "dank": {
+    "de": "Danke! Jetzt zeichne mich und zeig das Bild allen. Gute Ernten werden kommen.",
+    "en": "Thank you! Now draw me and show the picture to everyone. Good harvests will come."
+   }
+  },
+  "gespraech": null
+ },
+ "jingwei": {
+  "name": { "de": "Jingwei", "en": "Jingwei" },
+  "hintergrund": {
+   "de": "Vogel aus der chinesischen Sage, einst die Tochter des Flammenkaisers. Unermüdlich trägt sie Zweige und Steine, um das Meer zu füllen.",
+   "en": "Bird from Chinese legend, once the Flame Emperor's daughter. Tirelessly she carries twigs and stones to fill the sea."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Jingwei ist ein Vogel aus der chinesischen Mythologie. Sie war einst ein Mädchen, das im Meer ertrank, und versucht seitdem, das Meer mit Zweigen und Steinen aufzufüllen.",
+    "origin_and_history": "Ihre Geschichte steht im »Shanhaijing«, dem »Klassiker der Berge und Meere«, einer sehr alten chinesischen Sammlung von Wundern. Dort wird sie als krähenähnlicher Vogel mit gemustertem Kopf, weißem Schnabel und roten Füßen beschrieben. Sie war die jüngste Tochter des Flammenkaisers (Yandi) und hieß Nüwa, nicht zu verwechseln mit der Göttin Nüwa.",
+    "stories_and_traits": "Das Mädchen ertrank im Ostmeer und wurde zum Vogel Jingwei. Seither trägt sie Zweige und Steinchen von den Westbergen herbei und lässt sie ins Meer fallen. In späteren Fassungen spottet das Meer, sie könne es niemals füllen; sie antwortet, sie werde es auch in Millionen Jahren noch versuchen.",
+    "today": "Die chinesische Redewendung »Jingwei füllt das Meer« steht für große Ausdauer gegen alle Hindernisse. Ein Wandbild im Bahnhof von Tianjin zeigt sie, und ein Forscher benannte sogar ein Gen nach ihr.",
+    "think_about_it": "Ist Jingweis Ausdauer bewundernswert oder sinnlos? Gibt es Ziele, die sich lohnen, auch wenn man sie nie ganz erreicht?"
+   },
+   "en": {
+    "summary": "Jingwei is a bird from Chinese mythology. She was once a girl who drowned in the sea, and ever since she has tried to fill up the sea with twigs and stones.",
+    "origin_and_history": "Her story appears in the »Shanhaijing«, the »Classic of Mountains and Seas«, a very old Chinese collection of wonders. There she is described as a crow-like bird with a patterned head, a white beak and red feet. She was the youngest daughter of the Flame Emperor (Yandi) and was called Nüwa, not to be confused with the goddess Nüwa.",
+    "stories_and_traits": "The girl drowned in the Eastern Sea and became the bird Jingwei. Since then she carries twigs and pebbles from the Western Mountains and drops them into the sea. In later versions the sea mocks her, saying she can never fill it; she answers that she will still be trying in millions of years.",
+    "today": "The Chinese saying »Jingwei fills the sea« stands for great perseverance against all obstacles. A mural in Tianjin railway station shows her, and a researcher even named a gene after her.",
+    "think_about_it": "Is Jingwei's perseverance admirable or pointless? Are there goals worth pursuing even if you never fully reach them?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Jingwei"],
+  "korrekturen": "Entwurf bestätigt. Ergänzt: Shanhaijing-Beschreibung, Name Nüwa (nicht die Göttin), Ostmeer und Westberge, Redewendung, Wandbild in Tianjin, Gen. Das Shanhaijing wird auf der Seite nicht datiert, deshalb »sehr alt«.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": { "de": "Wofür steht die Redewendung »Jingwei füllt das Meer«?", "en": "What does the saying »Jingwei fills the sea« stand for?" },
+    "antworten": { "de": ["Für große Ausdauer", "Für Verschwendung", "Für schlechtes Wetter"], "en": ["Great perseverance", "Wastefulness", "Bad weather"] }
+   },
+   {
+    "frage": { "de": "Wessen Tochter war Jingwei, bevor sie ein Vogel wurde?", "en": "Whose daughter was Jingwei before she became a bird?" },
+    "antworten": { "de": ["Die Tochter des Flammenkaisers", "Die Tochter des Drachenkönigs", "Die Tochter eines Fischers"], "en": ["The daughter of the Flame Emperor", "The daughter of the Dragon King", "A fisherman's daughter"] }
+   }
+  ],
+  "spur": {
+   "de": "Ein Kind erzählt von einem kleinen Vogel, der den ganzen Tag Steinchen ins Meer wirft und nie müde wird.",
+   "en": "A child tells of a little bird that drops pebbles into the sea all day long and never gets tired."
+  },
+  "gruss": {
+   "de": "Jing-wei! Jing-wei! Stör mich nicht lange, ich habe noch ein ganzes Meer vor mir.",
+   "en": "Jing-wei! Jing-wei! Don't keep me long, I still have a whole sea ahead of me."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "holz",
+   "bitte": {
+    "de": "Meine Flügel sind müde vom weiten Weg zu den Westbergen. Hast du ein paar Zweige, die ich ins Meer tragen kann?",
+    "en": "My wings are tired from the long way to the Western Mountains. Do you have a few twigs I can carry to the sea?"
+   },
+   "dank": {
+    "de": "Danke! Jeder Zweig zählt. Eines Tages wird das Meer niemanden mehr verschlucken.",
+    "en": "Thank you! Every twig counts. One day the sea will swallow no one anymore."
+   }
+  },
+  "gespraech": null
+ }
+}

@@ -1,0 +1,827 @@
+{
+ "kui": {
+  "name": { "de": "Kui", "en": "Kui" },
+  "hintergrund": {
+   "de": "Einbeiniges, hornloses Rind aus dem Meer, dessen Stimme wie Donner klingt. Der Gelbe Kaiser machte aus seiner Haut eine Trommel.",
+   "en": "One-legged, hornless ox from the sea whose voice sounds like thunder. The Yellow Emperor made a drum from its hide."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Kui ist ein Wesen aus der chinesischen Mythologie: ein blaues, hornloses Rind mit nur einem Bein, das aus dem Meer kommt. Wenn es auftaucht, bringt es Wind und Regen, und seine Stimme klingt wie Donner.",
+    "origin_and_history": "So beschreibt es der »Klassiker der Berge und Meere« (Shanhaijing), eine alte Sammlung von Wundern. In anderen alten Texten ist Kui aber kein Tier, sondern ein Mensch: der Meister der Musik am Hof des sagenhaften Herrschers Shun. Fachleute streiten bis heute, wie diese verschiedenen Kuis zusammenhängen.",
+    "stories_and_traits": "Es heißt, der Gelbe Kaiser habe aus der Haut des Kui eine Trommel gemacht, die man 500 Meilen weit hörte. Ein Fürst fragte einmal Konfuzius, ob Kui wirklich nur einen Fuß hatte. Konfuzius antwortete, das sei ein Missverständnis: Das alte Wort für »Fuß« bedeute auch »genug«. Gemeint sei also: »Einen wie Kui zu haben, ist genug.«",
+    "today": "Kui-Muster findet man auf alten chinesischen Bronzegefäßen. Im Chinesischen gibt es noch das seltene Wort »kuikui« für »ehrfürchtig« oder »ernst«.",
+    "think_about_it": "Konfuzius erklärte das einbeinige Wesen mit einem Wortmissverständnis. Kennst du Wörter, die zwei Bedeutungen haben und zu Verwechslungen führen können?"
+   },
+   "en": {
+    "summary": "Kui is a creature from Chinese mythology: a blue, hornless ox with only one leg that comes out of the sea. When it appears it brings wind and rain, and its voice sounds like thunder.",
+    "origin_and_history": "This is how it is described in the »Classic of Mountains and Seas« (Shanhaijing), an old collection of wonders. In other ancient texts, however, Kui is not an animal but a man: the master of music at the court of the legendary ruler Shun. Scholars still argue about how these different Kuis are connected.",
+    "stories_and_traits": "It is said that the Yellow Emperor made a drum from Kui's hide that could be heard 500 leagues away. A duke once asked Confucius whether Kui really had only one foot. Confucius replied that this was a misunderstanding: the old word for »foot« also means »enough«. So the saying meant: »With one like Kui, one is enough.«",
+    "today": "Kui patterns can be found on ancient Chinese bronze vessels. Chinese still has the rare word »kuikui« meaning »awe-struck« or »grave«.",
+    "think_about_it": "Confucius explained the one-legged creature as a misunderstanding of words. Do you know words with two meanings that can cause mix-ups?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Kui_(Chinese_mythology)"],
+  "korrekturen": "Entwurf bestätigt (einbeinig, hornlos, Donnerstimme, Trommel des Gelben Kaisers). Ergänzt: blaue Farbe, Wind und Regen, Kui als Musikmeister unter Shun, Konfuzius und das Wortspiel »Fuß/genug« (Lüshi Chunqiu). Fachleute sind uneins, ob ein- oder einbeinig und wie die Bedeutungen zusammenhängen. Seite nur zu etwa zwei Dritteln wörtlich gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Was machte der Gelbe Kaiser der Sage nach aus der Haut des Kui?", "en": "According to legend, what did the Yellow Emperor make from Kui's hide?" },
+    "antworten": { "de": ["Eine Trommel", "Einen Mantel", "Ein Segel"], "en": ["A drum", "A coat", "A sail"] }
+   },
+   {
+    "frage": { "de": "Wie erklärte Konfuzius, dass Kui angeblich nur einen Fuß hatte?", "en": "How did Confucius explain that Kui supposedly had only one foot?" },
+    "antworten": { "de": ["Das Wort für »Fuß« bedeute auch »genug«", "Kui habe ein Bein im Krieg verloren", "Kui sei immer auf einem Bein gehüpft"], "en": ["The word for »foot« also means »enough«", "Kui lost a leg in a war", "Kui always hopped on one leg"] }
+   }
+  ],
+  "spur": {
+   "de": "Vom Meer her donnert es, sagt die Fischerin, aber am Himmel ist keine einzige Wolke.",
+   "en": "There is thunder from the sea, says the fisherwoman, but there isn't a single cloud in the sky."
+  },
+  "gruss": {
+   "de": "BUMM! Oh, entschuldige. Das war nur meine Stimme.",
+   "en": "BOOM! Oh, sorry. That was just my voice."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich stehe auf einem Bein und habe mein Herz im Kopf. Was bin ich?",
+    "en": "I stand on one leg and keep my heart in my head. What am I?"
+   },
+   "antworten": { "de": ["Ein Kohlkopf", "Ein Storch", "Ein Regenschirm"], "en": ["A cabbage", "A stork", "An umbrella"] },
+   "geloest": {
+    "de": "Ein Kohlkopf! Einbeinig wie ich, aber viel leiser.",
+    "en": "A cabbage! One-legged like me, but much quieter."
+   },
+   "falsch": {
+    "de": "BUMM, falsch! Denk an etwas, das im Garten wächst.",
+    "en": "BOOM, wrong! Think of something that grows in the garden."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "repun-kamuy": {
+  "name": { "de": "Repun Kamuy", "en": "Repun Kamuy" },
+  "hintergrund": {
+   "de": "Kamuy des Meeres bei den Ainu, oft als Schwertwal gedacht. Er treibt Wale an die Küste, damit die Menschen nicht hungern.",
+   "en": "Kamuy of the sea among the Ainu, often thought of as an orca. He drives whales to the shore so that people do not go hungry."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Repun Kamuy (Rep-un-kamuy) ist in der Religion der Ainu, des indigenen Volkes im Norden Japans, der Kamuy des Meeres, des Fischfangs und der Meerestiere. Ein Kamuy ist ein göttliches Wesen, das in Tieren, Pflanzen und Naturkräften wohnt.",
+    "origin_and_history": "Oft wird Repun Kamuy als Schwertwal (Orca) dargestellt, in anderen Erzählungen als fröhlicher, etwas frecher junger Mann mit Harpune. Die Geschichten wurden mündlich weitergegeben; schriftlich findet man sie vor allem in Büchern des 20. Jahrhunderts.",
+    "stories_and_traits": "In einer Geschichte harpuniert Repun Kamuy einen Wal und wirft ihn bei einem Dorf an Land. Ein Vogel berichtet ihm, die Menschen zerlegten den Wal achtlos. Später sieht er aber, dass sie es mit Respekt tun, mit Festgewändern und heiligen Schwertern, und verspricht, dass sie nie hungern werden. Ein anderer Erzählstrang berichtet, er habe eine riesige Spinne ins Meer gezogen.",
+    "today": "Ainu ehren gestrandete Schwertwale bis heute mit traditionellen Zeremonien, zum Beispiel 2014 auf der Insel Rebun. Die Ainu-Kultur wird heute wieder stärker gepflegt und gelehrt.",
+    "think_about_it": "In der Geschichte zählt nicht nur, dass die Menschen Nahrung bekommen, sondern wie sie damit umgehen. Warum ist Respekt vor dem, was wir essen, wichtig?"
+   },
+   "en": {
+    "summary": "In the religion of the Ainu, the Indigenous people of northern Japan, Repun Kamuy (Rep-un-kamuy) is the kamuy of the sea, fishing and sea animals. A kamuy is a divine being that dwells in animals, plants and forces of nature.",
+    "origin_and_history": "Repun Kamuy is often pictured as an orca, in other tales as a cheerful, slightly cheeky young man with a harpoon. The stories were passed on by word of mouth; in writing they are found mainly in 20th-century books.",
+    "stories_and_traits": "In one story Repun Kamuy harpoons a whale and throws it ashore near a village. A bird tells him the people are cutting up the whale carelessly. Later, however, he sees them doing it with respect, in ceremonial robes and with sacred swords, and he promises they will never go hungry. Another tale says he pulled a giant spider into the sea.",
+    "today": "Ainu still honour stranded orcas with traditional ceremonies, for example on Rebun Island in 2014. Ainu culture is being cared for and taught more widely again today.",
+    "think_about_it": "In the story it matters not only that people get food, but how they treat it. Why is respect for what we eat important?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Rep-un-kamuy", "https://en.wikipedia.org/wiki/Ainu_religion"],
+  "korrekturen": "Entwurf (Meereskamuy in Orca-Gestalt, hilft Fischern) bestätigt; die Orca-Gestalt ist laut Quelle nur »manchmal«. Ergänzt: Walgeschichte mit dem Vogel (Quelle: Seezaunkönig), Zeremonie auf Rebun 2014. Dünne Quelle: kurze Wikipedia-Seite auf Grundlage von Büchern Außenstehender; Quellen von Ainu selbst wurden nicht gefunden (japanische Seite: 404). Die Spinne (Akkorokamui-Sage) nur angedeutet. Gespräch spricht eine Hüterin der Tradition.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": { "de": "Wie wird Repun Kamuy oft dargestellt?", "en": "How is Repun Kamuy often pictured?" },
+    "antworten": { "de": ["Als Schwertwal", "Als Seeadler", "Als Riesenkrabbe"], "en": ["As an orca", "As a sea eagle", "As a giant crab"] }
+   },
+   {
+    "frage": { "de": "Was verspricht Repun Kamuy, als er sieht, dass die Menschen den Wal respektvoll zerlegen?", "en": "What does Repun Kamuy promise when he sees the people cutting up the whale respectfully?" },
+    "antworten": { "de": ["Dass sie nie hungern werden", "Dass das Meer immer ruhig bleibt", "Dass sie fliegen lernen"], "en": ["That they will never go hungry", "That the sea will always stay calm", "That they will learn to fly"] }
+   }
+  ],
+  "spur": {
+   "de": "Eine alte Frau am Strand erzählt, früher habe man einem gestrandeten Schwertwal gedankt wie einem Gast.",
+   "en": "An old woman on the beach says that people used to thank a stranded orca as they would a guest."
+  },
+  "gruss": {
+   "de": "Sei gegrüßt. Setz dich zu mir ans Feuer, ich erzähle dir vom Herrn des Meeres.",
+   "en": "Greetings. Sit with me by the fire, and I will tell you about the lord of the sea."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich bin Hüterin der alten Erzählungen meines Dorfes. Wir nennen den Kamuy des Meeres Repun Kamuy.",
+     "en": "I am a keeper of the old tales of my village. We call the kamuy of the sea Repun Kamuy."
+    },
+    {
+     "de": "Er schickte unseren Vorfahren Wale, damit sie im Winter nicht hungern mussten. Dafür behandeln wir jede Gabe des Meeres mit Respekt.",
+     "en": "He sent whales to our ancestors so they would not go hungry in winter. In return we treat every gift of the sea with respect."
+    },
+    {
+     "de": "Wenn heute ein Schwertwal strandet, danken wir ihm mit einer Zeremonie.",
+     "en": "When an orca strands today, we thank it with a ceremony."
+    }
+   ],
+   "dank": {
+    "de": "Du hast gut zugehört. Möge das Meer auch dir gut gesinnt sein.",
+    "en": "You listened well. May the sea be kind to you too."
+   }
+  }
+ },
+ "nyi-roro-kidul": {
+  "name": { "de": "Nyi Roro Kidul", "en": "Nyi Roro Kidul" },
+  "hintergrund": {
+   "de": "Königin des Südmeers in javanischen und sundanesischen Sagen. Grün ist ihre Farbe; die Sultane Javas ehren sie bis heute.",
+   "en": "Queen of the Southern Sea in Javanese and Sundanese legend. Green is her colour; the sultans of Java still honour her."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Nyi Roro Kidul (auch Nyai Roro Kidul) ist die Königin des Südmeers vor der Insel Java in Indonesien. Sie erscheint als schöne Frau oder als Meerjungfrau und kann ihre Gestalt ändern.",
+    "origin_and_history": "Woher die Sage genau stammt, ist nicht sicher; manche verbinden sie mit dem sundanesischen Königreich Pajajaran im 15. Jahrhundert, andere mit noch älteren Vorstellungen. Eine bekannte Fassung erzählt von Prinzessin Dewi Kadita, die durch einen Fluch krank wird, im Meer geheilt wird und dort Königin wird.",
+    "stories_and_traits": "Nach der Überlieferung begegnete sie Panembahan Senopati, dem Gründer des Reiches Mataram, und war mit seinen Nachfahren verbunden. Die Sultane von Yogyakarta und Surakarta ehren sie bis heute, und ein heiliger Hoftanz, der Bedhaya, erzählt von ihr. Grün gilt als ihre Farbe; deshalb soll man an Javas Südküste keine grüne Kleidung tragen.",
+    "today": "In einem Hotel in Palabuhanratu ist das Zimmer 308 in Grün eingerichtet und für sie freigehalten. Die Stadt feiert jedes Jahr am 6. April einen Festtag mit Gaben an das Meer. Viele Menschen auf Java begegnen ihr mit Respekt, und sie kommt auch in Filmen und Serien vor.",
+    "think_about_it": "Das Meer vor Javas Südküste hat sehr starke Strömungen. Wie können Geschichten über eine Meereskönigin helfen, dass Menschen vorsichtig sind?"
+   },
+   "en": {
+    "summary": "Nyi Roro Kidul (also Nyai Roro Kidul) is the Queen of the Southern Sea off the island of Java in Indonesia. She appears as a beautiful woman or as a mermaid and can change her form.",
+    "origin_and_history": "Where the legend comes from exactly is uncertain; some link it to the Sundanese kingdom of Pajajaran in the 15th century, others to even older beliefs. A well-known version tells of Princess Dewi Kadita, who falls ill through a curse, is healed in the sea and becomes queen there.",
+    "stories_and_traits": "According to tradition she met Panembahan Senopati, the founder of the kingdom of Mataram, and was bound to his descendants. The sultans of Yogyakarta and Surakarta still honour her, and a sacred court dance, the Bedhaya, tells of her. Green is considered her colour, so people say you should not wear green clothes on Java's south coast.",
+    "today": "In a hotel in Palabuhanratu, room 308 is furnished in green and kept free for her. The town holds a festival every year on 6 April with offerings to the sea. Many people on Java treat her with respect, and she also appears in films and TV series.",
+    "think_about_it": "The sea off Java's south coast has very strong currents. How can stories about a sea queen help people stay careful?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Nyai_Roro_Kidul"],
+  "korrekturen": "Entwurf teils bestätigt: Verbindung zu den Herrschern Javas (Senopati, Sultane) und Grün als ihre Farbe sind belegt. »Heiratet die Herrscher« und »holt Schwimmer in Grün« wurden respektvoll abgeschwächt (Verbindung zu den Herrschern, Kleidungsverbot). Die Herkunft aus Pajajaran ist auf der Seite ohne Beleg. Die starken Strömungen sind allgemeines Wissen, als Denkfrage formuliert. Labuhan-Zeremonie stand nicht im gelesenen Teil und entfällt. Gelebte Tradition: Gespräch spricht ein Hüter.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": { "de": "Welche Farbe gilt als die Farbe von Nyi Roro Kidul?", "en": "Which colour is considered Nyi Roro Kidul's colour?" },
+    "antworten": { "de": ["Grün", "Rot", "Gold"], "en": ["Green", "Red", "Gold"] }
+   },
+   {
+    "frage": { "de": "Welcher Hoftanz erzählt von ihr?", "en": "Which court dance tells of her?" },
+    "antworten": { "de": ["Der Bedhaya", "Der Haka", "Der Flamenco"], "en": ["The Bedhaya", "The Haka", "Flamenco"] }
+   }
+  ],
+  "spur": {
+   "de": "Am Strand rät dir ein Fischer freundlich, dein grünes Tuch lieber im Beutel zu lassen.",
+   "en": "On the beach a fisherman kindly advises you to keep your green scarf in your bag."
+  },
+  "gruss": {
+   "de": "Willkommen am Südmeer. Hör mir zu, bevor du ans Wasser gehst.",
+   "en": "Welcome to the Southern Sea. Listen to me before you go down to the water."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Ich hüte einen kleinen Schrein an dieser Küste. Hier ehren wir Kanjeng Ratu Kidul, die Königin des Südmeers.",
+     "en": "I look after a small shrine on this coast. Here we honour Kanjeng Ratu Kidul, the Queen of the Southern Sea."
+    },
+    {
+     "de": "Die Sultane von Yogyakarta und Surakarta erinnern mit dem Bedhaya-Tanz an sie. Und wir tragen am Strand kein Grün, denn das ist ihre Farbe.",
+     "en": "The sultans of Yogyakarta and Surakarta remember her with the Bedhaya dance. And we wear no green on the beach, for it is her colour."
+    },
+    {
+     "de": "Das Meer hier ist mächtig. Wer es respektiert, kommt sicher heim.",
+     "en": "The sea here is mighty. Whoever respects it comes home safely."
+    }
+   ],
+   "dank": {
+    "de": "Danke, dass du zugehört hast. Geh behutsam, und bleib nicht zu nah an den Wellen.",
+    "en": "Thank you for listening. Go gently, and don't stay too close to the waves."
+   }
+  }
+ },
+ "bakunawa": {
+  "name": { "de": "Bakunawa", "en": "Bakunawa" },
+  "hintergrund": {
+   "de": "Riesige Seeschlange von den Philippinen, die den Mond verschlingen will. Bei Finsternissen schlug man auf Töpfe, um ihn zurückzuholen.",
+   "en": "Giant sea serpent from the Philippines that tries to swallow the moon. During eclipses people banged pots to get it back."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Bakunawa ist eine riesige Seeschlange aus der Überlieferung der Visayas und von Bicol auf den Philippinen. Sie soll den Mond verschlucken und so Mondfinsternisse verursachen.",
+    "origin_and_history": "Schon ein spanischer Priester beschrieb 1731, wie Menschen bei Finsternissen auf Glocken und Pfannen schlugen. Die Geschichte von den sieben Monden wurde 1913 aufgeschrieben. Die Bewegungen der Bakunawa dienten den Babaylan, den traditionellen Priesterinnen, als eine Art Kalender.",
+    "stories_and_traits": "Einst schuf der Himmelsgott Bathala sieben Monde, so heißt es, und die Bakunawa liebte sie so sehr, dass sie sechs davon verschlang. Auf den letzten Mond pflanzte Bathala Bambus, um ihn zu schützen; die Flecken auf dem Mond sollen dieser Bambus sein. Bei einer Finsternis liefen die Menschen nach draußen, schlugen auf Töpfe und riefen, die Schlange solle den Mond zurückgeben.",
+    "today": "Kinder auf den Philippinen spielen noch »Bulan Bulan«, ein Fangspiel, bei dem ein Kind die Bakunawa und eines den Mond spielt. Die Bakunawa erscheint auch in Opern, Liedern und Kunst.",
+    "think_about_it": "Heute wissen wir, dass bei einer Mondfinsternis der Erdschatten auf den Mond fällt. Warum erzählen Menschen trotzdem gern die alten Geschichten weiter?"
+   },
+   "en": {
+    "summary": "The Bakunawa is a giant sea serpent from the traditions of the Visayas and Bicol in the Philippines. It is said to swallow the moon and so cause lunar eclipses.",
+    "origin_and_history": "A Spanish priest already described in 1731 how people struck bells and pans during eclipses. The story of the seven moons was written down in 1913. The movements of the Bakunawa served the babaylan, the traditional priestesses, as a kind of calendar.",
+    "stories_and_traits": "Long ago, it is said, the sky god Bathala created seven moons, and the Bakunawa loved them so much that it swallowed six. Bathala planted bamboo on the last moon to protect it; the marks on the moon are said to be that bamboo. During an eclipse people ran outside, banged pots and shouted for the serpent to give back the moon.",
+    "today": "Children in the Philippines still play »Bulan Bulan«, a game of tag where one child plays the Bakunawa and another the moon. The Bakunawa also appears in operas, songs and art.",
+    "think_about_it": "Today we know that in a lunar eclipse the Earth's shadow falls on the moon. Why do people still like to retell the old stories?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Bakunawa"],
+  "korrekturen": "Entwurf bestätigt (verschlingt den Mond, Finsternisse). Ergänzt: sieben Monde und Bathala (aufgeschrieben 1913), Topfschlagen (1731), Babaylan-Kalender, Kinderspiel Bulan Bulan. Die Seite braucht laut eigener Markierung mehr Belege und lässt offen, ob die Bakunawa Gottheit oder Wesen ist. Begegnung legendary_duel beibehalten: der alte Glaube ist heute vor allem Erzählgut, keine gelebte Verehrung der Bakunawa.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "legendary_duel",
+  "quiz": [
+   {
+    "frage": { "de": "Wie viele Monde schuf Bathala laut der Sage?", "en": "According to the legend, how many moons did Bathala create?" },
+    "antworten": { "de": ["Sieben", "Drei", "Zwölf"], "en": ["Seven", "Three", "Twelve"] }
+   },
+   {
+    "frage": { "de": "Was taten die Menschen bei einer Mondfinsternis?", "en": "What did people do during a lunar eclipse?" },
+    "antworten": { "de": ["Sie schlugen auf Töpfe und riefen nach dem Mond", "Sie löschten alle Feuer und schliefen", "Sie warfen Reis ins Meer"], "en": ["They banged pots and called for the moon", "They put out all fires and slept", "They threw rice into the sea"] }
+   }
+  ],
+  "spur": {
+   "de": "Die Kinder im Dorf legen schon Töpfe und Löffel bereit, falls der Mond heute Nacht dunkel wird.",
+   "en": "The village children are already setting out pots and spoons in case the moon goes dark tonight."
+  },
+  "gruss": {
+   "de": "So hell, so rund … Du hast nicht zufällig einen Mond für mich?",
+   "en": "So bright, so round ... You wouldn't happen to have a moon for me?"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "ponaturi": {
+  "name": { "de": "Ponaturi", "en": "Ponaturi" },
+  "hintergrund": {
+   "de": "Feindselige Meereswesen aus Māori-Erzählungen. Tagsüber leben sie unter Wasser, und Sonnenlicht ist für sie tödlich.",
+   "en": "Hostile sea beings from Māori tradition. By day they live under water, and sunlight is deadly to them."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Ponaturi sind feindselige Wesen aus den Erzählungen der Māori in Neuseeland. Sie leben tagsüber unter dem Meer und kommen abends an Land, um in einem Haus zu schlafen.",
+    "origin_and_history": "Die Ponaturi gehören zu den Geschichten um den Helden Tāwhaki und um Rātā, die in vielen Teilen Polynesiens erzählt werden. Aufgeschrieben wurden sie im 19. Jahrhundert, unter anderem von George Grey (1855) und Edward Tregear (1891). Die Erzählungen unterscheiden sich je nach Stamm.",
+    "stories_and_traits": "In der bekanntesten Geschichte haben die Ponaturi Tāwhakis Vater Hemā getötet und seine Mutter Urutonga gefangen. Sie muss die Tür ihres Hauses Manawa-tāne hüten. Tāwhaki und sein Bruder Karihi verstecken sich dort und verstopfen alle Ritzen, damit die Ponaturi glauben, es sei noch Nacht. Dann öffnen sie die Tür, das Sonnenlicht fällt hinein, und die Ponaturi vergehen.",
+    "today": "Die Geschichte von Tāwhaki gehört bis heute zum Erzählgut der Māori. Manches Wissen darüber wird in den Familien und Stämmen selbst bewahrt und ist nicht für alle bestimmt.",
+    "think_about_it": "Tāwhaki siegt nicht durch Kraft, sondern weil er weiß, was die Ponaturi fürchten. Warum ist es oft klüger, nachzudenken, als zu kämpfen?"
+   },
+   "en": {
+    "summary": "The Ponaturi are hostile beings from the stories of the Māori in New Zealand. By day they live under the sea, and in the evening they come ashore to sleep in a house.",
+    "origin_and_history": "The Ponaturi belong to the stories of the hero Tāwhaki and of Rātā, which are told in many parts of Polynesia. They were written down in the 19th century, among others by George Grey (1855) and Edward Tregear (1891). The stories differ from tribe to tribe.",
+    "stories_and_traits": "In the best-known story the Ponaturi have killed Tāwhaki's father Hemā and captured his mother Urutonga. She has to guard the door of their house, Manawa-tāne. Tāwhaki and his brother Karihi hide there and stop up every crack so the Ponaturi think it is still night. Then they open the door, sunlight falls in, and the Ponaturi perish.",
+    "today": "The story of Tāwhaki is still part of Māori storytelling today. Some knowledge about it is kept within families and tribes themselves and is not meant for everyone.",
+    "think_about_it": "Tāwhaki wins not by strength but because he knows what the Ponaturi fear. Why is it often wiser to think than to fight?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Ponaturi"],
+  "korrekturen": "Begegnung von duel auf riddle geändert: Die Ponaturi gehören zu lebenden Māori-Überlieferungen (wie Wendigo und Chonchon in anderen Regionen). Entwurf bestätigt (unter Wasser, Sonnenlicht tödlich). Dünne Quelle: Die Wikipedia-Seite stützt sich auf eine Hauptquelle aus dem 19. Jahrhundert, Bearbeiter Außenstehende; Te Ara verweigerte den Abruf (403), von Māori verfasste Quellen wurden nicht gelesen. Rātās Geschichte (Gebeine des Vaters) bewusst weggelassen. Das Haus der Ponaturi heißt laut Quelle Manawa-tāne.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Was ist für die Ponaturi tödlich?", "en": "What is deadly to the Ponaturi?" },
+    "antworten": { "de": ["Sonnenlicht", "Süßwasser", "Lautes Singen"], "en": ["Sunlight", "Fresh water", "Loud singing"] }
+   },
+   {
+    "frage": { "de": "Wie überlisten Tāwhaki und Karihi die Ponaturi?", "en": "How do Tāwhaki and Karihi trick the Ponaturi?" },
+    "antworten": { "de": ["Sie verstopfen alle Ritzen, damit es drinnen dunkel bleibt", "Sie singen sie in den Schlaf", "Sie bauen ein Boot aus Stein"], "en": ["They stop up every crack so it stays dark inside", "They sing them to sleep", "They build a boat of stone"] }
+   }
+  ],
+  "spur": {
+   "de": "Ein Junge sagt, das Haus am Strand sei tagsüber leer, aber nachts höre man drinnen viele Stimmen.",
+   "en": "A boy says the house on the beach is empty by day, but at night you can hear many voices inside."
+  },
+  "gruss": {
+   "de": "Pssst! Ist es draußen noch dunkel? Sag schon!",
+   "en": "Psst! Is it still dark outside? Tell me!"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr von mir da ist, desto weniger siehst du. Was bin ich?",
+    "en": "The more of me there is, the less you see. What am I?"
+   },
+   "antworten": { "de": ["Die Dunkelheit", "Das Wasser", "Der Sand"], "en": ["Darkness", "Water", "Sand"] },
+   "geloest": {
+    "de": "Die Dunkelheit … Wir lieben sie. Geh, bevor die Sonne kommt.",
+    "en": "Darkness ... We love it. Go, before the sun comes."
+   },
+   "falsch": {
+    "de": "Falsch! Denk an das, was wir am meisten mögen und was die Sonne vertreibt.",
+    "en": "Wrong! Think of what we like most and what the sun drives away."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "adaro": {
+  "name": { "de": "Adaro", "en": "Adaro" },
+  "hintergrund": {
+   "de": "Geister aus dem Glauben von Makira auf den Salomonen. Manche wohnen im Meer, andere im Regenbogen.",
+   "en": "Spirits from the beliefs of Makira in the Solomon Islands. Some live in the sea, others in the rainbow."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Adaro ist ein Wort aus der Arosi-Sprache der Insel Makira (San Cristóbal) auf den Salomonen. Es bezeichnet Geister, und zwar zwei Arten: Totengeister und Naturgeister.",
+    "origin_and_history": "Das Wort bedeutet so viel wie Geist, Seele oder Verstorbener. Aufgeschrieben haben den Glauben vor allem der Missionar Charles Fox und Frederick Drew (1915) sowie spätere Forscher. Nach diesem Glauben hat jeder Mensch einen Adaro und eine gute Seele, die Aunga.",
+    "stories_and_traits": "Totengeister können in Tiere, Bäume oder Steine eingehen; manche sollen sich in Haien zeigen. Zu den Naturgeistern gehören der Adaro des Meeres und der Adaro des Regenbogens. In den Schöpfungsgeschichten mancher Familienverbände auf Makira spielen Adaro eine wichtige Rolle.",
+    "today": "Adaro gehören zu den Überlieferungen der Menschen auf Makira. In Fantasy-Spielen erscheinen sie manchmal als Meermenschen, doch diese Darstellung hat mit dem ursprünglichen Glauben wenig zu tun.",
+    "think_about_it": "In vielen Kulturen glaubt man, dass die Seele eines Menschen nach dem Tod weiterlebt. Welche Vorstellungen davon kennst du?"
+   },
+   "en": {
+    "summary": "Adaro is a word from the Arosi language of Makira island (San Cristóbal) in the Solomon Islands. It refers to spirits of two kinds: ghosts of the dead and spirits of nature.",
+    "origin_and_history": "The word means something like ghost, soul or dead person. The beliefs were written down mainly by the missionary Charles Fox and Frederick Drew (1915) and by later researchers. According to this belief every person has an adaro and a good soul, the aunga.",
+    "stories_and_traits": "Ghosts of the dead can enter animals, trees or stones; some are said to show themselves in sharks. The nature spirits include the adaro of the sea and the adaro of the rainbow. Adaro play an important part in the creation stories of some family groups on Makira.",
+    "today": "Adaro belong to the traditions of the people of Makira. In fantasy games they sometimes appear as merfolk, but that picture has little to do with the original belief.",
+    "think_about_it": "Many cultures believe that a person's soul lives on after death. Which ideas about this do you know?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Adaro_(mythology)"],
+  "korrekturen": "Entwurf (meermannartig, fliegende Fische, Schwertfisch-Stachel) auf der gelesenen Seite nicht belegt und weggelassen; das Bild stammt wohl aus späteren Nacherzählungen. Belegt: zwei Arten von Adaro, Meer und Regenbogen, Fox und Drew 1915, Adaro und Aunga. Dünne Quelle, nur Wikipedia, keine Quellen aus Makira selbst. Die Bemerkung zu Fantasy-Spielen ist allgemeines Wissen. Gefahren durch Haie nur angedeutet.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Welche zwei Arten von Adaro unterscheidet der Glaube auf Makira?", "en": "Which two kinds of adaro do the beliefs of Makira distinguish?" },
+    "antworten": { "de": ["Totengeister und Naturgeister", "Feuergeister und Eisgeister", "Tag- und Nachtgeister"], "en": ["Ghosts of the dead and nature spirits", "Fire spirits and ice spirits", "Day spirits and night spirits"] }
+   },
+   {
+    "frage": { "de": "Wie heißt die gute Seele, die jeder Mensch neben seinem Adaro hat?", "en": "What is the good soul that every person has besides their adaro called?" },
+    "antworten": { "de": ["Aunga", "Mana", "Tapu"], "en": ["Aunga", "Mana", "Tapu"] }
+   }
+  ],
+  "spur": {
+   "de": "Nach dem Regen, sagt der Bootsbauer, solle man den Regenbogen über dem Meer nicht auslachen.",
+   "en": "After the rain, says the boat builder, you should not laugh at the rainbow over the sea."
+  },
+  "gruss": {
+   "de": "Siehst du die Farben über dem Wasser? Dort wohne ich.",
+   "en": "Do you see the colours above the water? That is where I live."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe sieben Farben, aber keinen Pinsel. Ich komme nach dem Regen, wenn die Sonne scheint. Was bin ich?",
+    "en": "I have seven colours but no brush. I come after the rain when the sun shines. What am I?"
+   },
+   "antworten": { "de": ["Ein Regenbogen", "Ein Gewitter", "Ein Sonnenuntergang"], "en": ["A rainbow", "A thunderstorm", "A sunset"] },
+   "geloest": {
+    "de": "Ein Regenbogen. Mein Zuhause. Du darfst weiterfahren.",
+    "en": "A rainbow. My home. You may sail on."
+   },
+   "falsch": {
+    "de": "Nein. Schau nach dem nächsten Regen in den Himmel.",
+    "en": "No. Look up at the sky after the next rain."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "dakuwaqa": {
+  "name": { "de": "Dakuwaqa", "en": "Dakuwaqa" },
+  "hintergrund": {
+   "de": "Haigott aus Fidschi, der die Inseln bewacht und Fischer schützt. Eine Krake besiegte ihn einst bei der Insel Kadavu.",
+   "en": "Shark god of Fiji who guards the islands and protects fishermen. An octopus once defeated him at the island of Kadavu."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Dakuwaqa ist in der Überlieferung Fidschis ein Haigott, der die Inseln bewacht. Fischer achten ihn sehr, denn er soll sie auf See vor Gefahren schützen.",
+    "origin_and_history": "Er kann seine Gestalt wandeln; seine wahre Gestalt soll ein kräftiger Mann mit dem Oberkörper eines Hais sein. Geschichten über ihn haben Forscher im 20. Jahrhundert gesammelt. Früher gossen Bootsmannschaften Kava, ein traditionelles Getränk, ins Meer, um die Fischgötter freundlich zu stimmen.",
+    "stories_and_traits": "In einer bekannten Geschichte wollte Dakuwaqa die Insel Kadavu erobern. Dort trat ihm die Göttin Rokobakaniceva in Gestalt einer Krake entgegen und hielt ihn mit ihren acht Armen fest. Dakuwaqa versprach, Kadavu nie wieder anzugreifen, und wurde stattdessen ihr Beschützer. Deshalb, so heißt es, sind die Menschen von Kadavu vor Haien sicher.",
+    "today": "Dakuwaqa ist in Fidschi bis heute bekannt. Sein Name taucht auch in Comics und Fernsehsendungen auf.",
+    "think_about_it": "Dakuwaqa wird vom Angreifer zum Beschützer. Kennst du Geschichten, in denen aus Feinden Freunde werden?"
+   },
+   "en": {
+    "summary": "In Fijian tradition Dakuwaqa is a shark god who guards the islands. Fishermen respect him greatly, for he is said to protect them from danger at sea.",
+    "origin_and_history": "He can change his shape; his true form is said to be a strong man with the upper body of a shark. Researchers collected stories about him in the 20th century. Boat crews used to pour kava, a traditional drink, into the sea to keep the fish gods friendly.",
+    "stories_and_traits": "In a well-known story Dakuwaqa wanted to conquer the island of Kadavu. There the goddess Rokobakaniceva faced him in the form of an octopus and held him fast with her eight arms. Dakuwaqa promised never to attack Kadavu again and became its protector instead. That is why, people say, the people of Kadavu are safe from sharks.",
+    "today": "Dakuwaqa is still well known in Fiji today. His name also appears in comics and TV shows.",
+    "think_about_it": "Dakuwaqa turns from attacker into protector. Do you know stories in which enemies become friends?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Dakuwaqa"],
+  "korrekturen": "Entwurf bestätigt (Haigott, schützt Fischer, verlangt Respekt). Ergänzt: Kadavu und die Kraken-Göttin Rokobakaniceva, Kava-Gaben, Gestaltwandel. Dass die Menschen von Kadavu vor Haien sicher sind, ist als »so heißt es« gekennzeichnet. Seite ist als belegarm markiert, keine Quellen aus Fidschi selbst gelesen. Das Ausreißen der Zähne wurde zu »hielt ihn fest« abgemildert. Gespräch spricht ein Fischer aus der Tradition.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": { "de": "In welcher Gestalt besiegte die Göttin Rokobakaniceva Dakuwaqa?", "en": "In what form did the goddess Rokobakaniceva defeat Dakuwaqa?" },
+    "antworten": { "de": ["Als Krake", "Als Wal", "Als Schildkröte"], "en": ["As an octopus", "As a whale", "As a turtle"] }
+   },
+   {
+    "frage": { "de": "Was gossen Bootsmannschaften früher ins Meer, um die Fischgötter freundlich zu stimmen?", "en": "What did boat crews once pour into the sea to keep the fish gods friendly?" },
+    "antworten": { "de": ["Kava", "Kokosmilch", "Salzwasser"], "en": ["Kava", "Coconut milk", "Salt water"] }
+   }
+  ],
+  "spur": {
+   "de": "Die Fischer von Kadavu sagen, ein großer Schatten begleite ihre Boote, und sie hätten nichts von ihm zu fürchten.",
+   "en": "The fishermen of Kadavu say a great shadow follows their boats, and they have nothing to fear from it."
+  },
+  "gruss": {
+   "de": "Bula! Komm, setz dich ins Boot. Ich erzähle dir vom Wächter unserer Inseln.",
+   "en": "Bula! Come, sit in the boat. I'll tell you about the guardian of our islands."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Mein Großvater und sein Großvater fuhren schon von Kadavu aus zum Fischen. Sie erzählten von Dakuwaqa, dem Haigott, der unsere Inseln bewacht.",
+     "en": "My grandfather and his grandfather already went fishing from Kadavu. They told of Dakuwaqa, the shark god who guards our islands."
+    },
+    {
+     "de": "Einst wollte er Kadavu erobern, doch eine Krake hielt ihn fest. Seitdem schützt er uns, statt uns anzugreifen.",
+     "en": "Once he wanted to conquer Kadavu, but an octopus held him fast. Since then he protects us instead of attacking us."
+    },
+    {
+     "de": "Wer auf dem Meer arbeitet, begegnet ihm mit Respekt.",
+     "en": "Whoever works on the sea meets him with respect."
+    }
+   ],
+   "dank": {
+    "de": "Vinaka, danke fürs Zuhören. Möge das Meer dich sicher tragen.",
+    "en": "Vinaka, thank you for listening. May the sea carry you safely."
+   }
+  }
+ },
+ "tupapa-u": {
+  "name": { "de": "Tupapaʻu", "en": "Tupapaʻu" },
+  "hintergrund": {
+   "de": "Geist eines Verstorbenen in Tahiti. Nächtliche Leuchterscheinungen hielt man für Seelen der Toten.",
+   "en": "Spirit of a dead person in Tahiti. Lights seen at night were taken for the souls of the dead."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Tupapaʻu ist in Tahiti und Französisch-Polynesien das Wort für den Geist eines Verstorbenen. Man stellte sich vor, dass solche Geister nachts in der Nähe der Lebenden sein können.",
+    "origin_and_history": "In der alten Kultur Tahitis wurden Verstorbene oft für Monate in einem eigenen Haus aufbewahrt, dem »fare tupapaʻu« (Geisterhaus). In dieser Zeit brachte man Speisen und Gebete dar, damit der Geist zufrieden blieb. Man glaubte, die Seele sei auf ihrem Weg in Gefahr durch umherziehende böse Geister.",
+    "stories_and_traits": "Der Maler Paul Gauguin, der in Tahiti lebte, schrieb 1892, die Menschen dort hielten Leuchterscheinungen in der Nacht für die Seelen der Toten. Er berichtete auch, dass viele nicht gern im Dunkeln schliefen. Er selbst vermutete später, das Leuchten stamme von Pilzen an Bäumen.",
+    "today": "Gauguin nannte eines seiner Bilder nach dem Tupapaʻu. Viele Menschen in Polynesien sehen in Geschichten über die Geister der Ahnen keinen Widerspruch zu ihrem heutigen Glauben.",
+    "think_about_it": "Leuchtende Pilze gibt es wirklich. Wie kann aus einem echten Naturereignis eine Geistergeschichte werden?"
+   },
+   "en": {
+    "summary": "Tupapaʻu is the word in Tahiti and French Polynesia for the spirit of a dead person. People imagined that such spirits could be near the living at night.",
+    "origin_and_history": "In the old culture of Tahiti the dead were often kept for months in a special house, the »fare tupapaʻu« (ghost house). During this time people brought food and prayers so the spirit would stay content. It was believed that the soul was in danger on its journey from roaming evil spirits.",
+    "stories_and_traits": "The painter Paul Gauguin, who lived in Tahiti, wrote in 1892 that people there took lights at night for the souls of the dead. He also reported that many did not like to sleep in the dark. He himself later suggested that the glow came from fungi on trees.",
+    "today": "Gauguin named one of his paintings after the tupapaʻu. Many people in Polynesia see no contradiction between stories about the spirits of ancestors and their faith today.",
+    "think_about_it": "Glowing fungi really exist. How can a real natural event turn into a ghost story?"
+   }
+  },
+  "quellen": ["https://paulturnbull.org/project/southseas/biogs/P000417b.htm", "https://en.wikipedia.org/wiki/Spirit_of_the_Dead_Watching"],
+  "korrekturen": "Sehr dünne Quellenlage: Wikipedia-Seiten zum Tupapaʻu existieren nicht (404). Gelesen wurden eine Seite zu Tod und Bestattung in der Maohi-Gesellschaft (fare tupapaʻu, Gaben) und der Artikel zu Gauguins Bild (Brief von 1892 über nächtliche Lichter, wörtlich nur zum Teil). Entwurf »schwebt um die Lebenden, Nacht und Licht« damit nur vorsichtig gestützt. Der Satz zu heutigem Glauben stammt aus einer Suchzusammenfassung (Cook-Inseln), nicht aus einer gelesenen Seite, und ist allgemein gehalten. Keine tahitischen Quellen gelesen. Das Bild selbst und seine Entstehung werden bewusst nicht beschrieben.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Was war ein »fare tupapaʻu«?", "en": "What was a »fare tupapaʻu«?" },
+    "antworten": { "de": ["Ein Haus, in dem Verstorbene eine Zeit lang aufbewahrt wurden", "Ein Boot für Geisterfahrten", "Ein Tanz zum Neujahrsfest"], "en": ["A house where the dead were kept for a time", "A boat for ghost voyages", "A dance for the New Year festival"] }
+   },
+   {
+    "frage": { "de": "Wofür hielten die Menschen in Tahiti laut Gauguin nächtliche Leuchterscheinungen?", "en": "According to Gauguin, what did people in Tahiti take lights at night for?" },
+    "antworten": { "de": ["Für die Seelen der Toten", "Für Sternschnuppen", "Für die Augen von Haien"], "en": ["The souls of the dead", "Shooting stars", "The eyes of sharks"] }
+   }
+  ],
+  "spur": {
+   "de": "Die Kinder im Dorf wollen nicht ohne Licht schlafen, denn draußen am Waldrand habe etwas geleuchtet.",
+   "en": "The village children don't want to sleep without a light, because something was glowing at the edge of the forest."
+  },
+  "gruss": {
+   "de": "Hab keine Angst. Ich bin nur ein Licht in der Nacht.",
+   "en": "Don't be afraid. I am only a light in the night."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Wir kommen jede Nacht, ohne dass man uns ruft, und verschwinden am Tag, ohne dass man uns stiehlt. Wer sind wir?",
+    "en": "We come every night without being called and vanish by day without being stolen. Who are we?"
+   },
+   "antworten": { "de": ["Die Sterne", "Die Fledermäuse", "Die Flut"], "en": ["The stars", "The bats", "The tide"] },
+   "geloest": {
+    "de": "Die Sterne. Auch sie leuchten in der Dunkelheit, wie ich.",
+    "en": "The stars. They glow in the darkness too, like me."
+   },
+   "falsch": {
+    "de": "Nein. Schau heute Nacht einmal nach oben.",
+    "en": "No. Look up tonight."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "marakihau": {
+  "name": { "de": "Marakihau", "en": "Marakihau" },
+  "hintergrund": {
+   "de": "Meereswesen der Māori mit Fischschwanz, halbmenschlichem Kopf und röhrenförmiger Zunge. Es wird oft in Holz geschnitzt.",
+   "en": "Māori sea creature with a fish tail, a half-human head and a tube-like tongue. It is often carved in wood."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Marakihau ist ein sagenhaftes Meereswesen der Māori in Neuseeland. Der Name bezeichnet auch Holzschnitzereien, die dieses Wesen mit Fischschwanz, halbmenschlichem Kopf und einer langen, röhrenförmigen Zunge zeigen.",
+    "origin_and_history": "Viele sehen im Marakihau eine Art Taniwha, ein mächtiges Wasserwesen. Taniwha können in Māori-Überlieferungen geachtete Beschützer (kaitiaki) eines Ortes oder Stammes sein, in anderen Geschichten aber gefährlich. Manche Fachleute deuten Marakihau-Schnitzereien auch als Ahnenfiguren.",
+    "stories_and_traits": "Mit seiner hohlen Zunge soll der Marakihau Fische einsaugen. Ein Beispielsatz im Māori-Wörterbuch erzählt, er könne gewöhnliche Kanus umwerfen. Die Geschichten unterscheiden sich je nach Stamm, und manches Wissen wird nur innerhalb der Gemeinschaft weitergegeben.",
+    "today": "Marakihau-Figuren sieht man an Versammlungshäusern und in Museen. Die Künstlerin Lisa Reihana schuf 2001 ein großes Foto mit dem Titel »Marakihau«; sie sagte, sie benutze den Computer als ihr Schnitzwerkzeug.",
+    "think_about_it": "Ein Taniwha kann Beschützer oder Gefahr sein, je nachdem, wie man ihm begegnet. Was sagt das über den Umgang mit der Natur aus?"
+   },
+   "en": {
+    "summary": "Marakihau is a legendary sea creature of the Māori in New Zealand. The name also refers to wood carvings that show this creature with a fish tail, a half-human head and a long, tube-like tongue.",
+    "origin_and_history": "Many see the marakihau as a kind of taniwha, a powerful water being. In Māori tradition taniwha can be respected guardians (kaitiaki) of a place or tribe, but in other stories they are dangerous. Some scholars also read marakihau carvings as ancestor figures.",
+    "stories_and_traits": "With its hollow tongue the marakihau is said to suck in fish. An example sentence in the Māori dictionary says it could overturn ordinary canoes. The stories differ from tribe to tribe, and some knowledge is passed on only within the community.",
+    "today": "Marakihau figures can be seen on meeting houses and in museums. In 2001 the artist Lisa Reihana made a large photograph titled »Marakihau«; she said she uses the computer as her carving tool.",
+    "think_about_it": "A taniwha can be a protector or a danger, depending on how people treat it. What does that say about how we treat nature?"
+   }
+  },
+  "quellen": ["https://maoridictionary.co.nz/word/3669", "https://www.aucklandartgallery.com/explore/art-and-artists/artwork/11839/marakihau", "https://en.wikipedia.org/wiki/Taniwha"],
+  "korrekturen": "Begegnung von duel auf riddle geändert: lebende Māori-Überlieferung, Taniwha gelten oft als Beschützer. Dünne Quelle: Keine Wikipedia-Seite (404), Te Ara verweigerte den Abruf (403). Gelesen: Te Aka Māori-Wörterbuch, Auckland Art Gallery, Wikipedia »Taniwha« (nennt Marakihau nicht). Entwurf bestätigt (röhrenförmige Zunge, Kanus, Schnitzereien); »Kanus einsaugen« präzisiert zu »umwerfen« (Wörterbuch). Deutung als Ahnenfigur und Verbindung zum Stamm Mataatua nur aus Suchergebnissen, die Ahnendeutung vorsichtig, Mataatua weggelassen. Schnitzereien an Versammlungshäusern laut Entwurf und Suchergebnissen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Wozu soll der Marakihau seine hohle Zunge benutzen?", "en": "What is the marakihau said to use its hollow tongue for?" },
+    "antworten": { "de": ["Um Fische einzusaugen", "Um zu singen", "Um Feuer zu speien"], "en": ["To suck in fish", "To sing", "To breathe fire"] }
+   },
+   {
+    "frage": { "de": "Was bedeutet »kaitiaki«?", "en": "What does »kaitiaki« mean?" },
+    "antworten": { "de": ["Beschützer, Hüter", "Ungeheuer", "Kanu"], "en": ["Guardian, protector", "Monster", "Canoe"] }
+   }
+  ],
+  "spur": {
+   "de": "Am geschnitzten Giebel des Versammlungshauses zeigt dir ein Kind ein Wesen mit Fischschwanz und langer Zunge.",
+   "en": "On the carved gable of the meeting house a child points out a creature with a fish tail and a long tongue."
+  },
+  "gruss": {
+   "de": "Schlürf! Oh, Besuch. Wer zu mir kommt, muss erst klug sein.",
+   "en": "Slurp! Oh, a visitor. Whoever comes to me must first be clever."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe eine Zunge, aber ich schmecke nichts. Ich gehe überall hin, aber nie allein. Was bin ich?",
+    "en": "I have a tongue but taste nothing. I go everywhere, but never alone. What am I?"
+   },
+   "antworten": { "de": ["Ein Schuh", "Ein Kanu", "Ein Fisch"], "en": ["A shoe", "A canoe", "A fish"] },
+   "geloest": {
+    "de": "Ein Schuh! Der geht immer im Paar. Meine Zunge ist zum Glück nützlicher.",
+    "en": "A shoe! It always goes in a pair. Luckily my tongue is more useful."
+   },
+   "falsch": {
+    "de": "Nein. Schau mal auf deine Füße.",
+    "en": "No. Take a look at your feet."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "qalupalik": {
+  "name": { "de": "Qalupalik", "en": "Qalupalik" },
+  "hintergrund": {
+   "de": "Meereswesen der Inuit mit grüner Haut und langen Nägeln. Es summt unter dem Eis und warnt Kinder vor dem gefährlichen Eisrand.",
+   "en": "Inuit sea being with green skin and long nails. It hums beneath the ice and warns children away from the dangerous ice edge."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Qalupalik (Mehrzahl Qallupilluit) ist ein Wesen aus der Überlieferung der Inuit in Kanada und Alaska. Er lebt im Meer unter dem Eis und soll Kinder holen, die zu nahe ans Wasser kommen.",
+    "origin_and_history": "Erzählungen über ihn wurden schon 1888 von Franz Boas aufgeschrieben und werden bis heute weitergegeben. Man nimmt an, dass die Geschichte Kinder vor dem gefährlichen Rand des Meereises schützen soll. Meist wird der Qalupalik als weiblich beschrieben.",
+    "stories_and_traits": "Er hat grüne, schleimige Haut, langes Haar, lange Fingernägel und Schwimmhäute. Er trägt ein Amauti, einen Frauenmantel mit Kapuze, in dem man ein Kind tragen kann. Mit einem Summen lockt er Kinder ans Wasser. Wie die Geschichten ausgehen, unterscheidet sich; in einer wird ein Junge von einem jungen Paar gerettet.",
+    "today": "Inuit-Autoren und -Künstler erzählen die Geschichte heute neu, etwa im Bilderbuch »A Promise Is a Promise« von Michael Kusugak und Robert Munsch oder in einer Graphic Novel von Roselynn Akulukjuk.",
+    "think_about_it": "Eltern erzählen solche Geschichten, damit Kinder nicht allein ans Eis gehen. Welche Warn-Geschichten hast du als kleines Kind gehört?"
+   },
+   "en": {
+    "summary": "The qalupalik (plural qallupilluit) is a being from the traditions of the Inuit in Canada and Alaska. It lives in the sea beneath the ice and is said to take children who come too close to the water.",
+    "origin_and_history": "Tales about it were already written down by Franz Boas in 1888 and are still passed on today. The story is thought to protect children from the dangerous edge of the sea ice. The qalupalik is usually described as female.",
+    "stories_and_traits": "It has green, slimy skin, long hair, long fingernails and webbed hands. It wears an amauti, a woman's hooded parka in which a child can be carried. With a humming sound it lures children to the water. How the stories end differs; in one, a boy is rescued by a young couple.",
+    "today": "Inuit authors and artists retell the story today, for example in the picture book »A Promise Is a Promise« by Michael Kusugak and Robert Munsch, or in a graphic novel by Roselynn Akulukjuk.",
+    "think_about_it": "Parents tell stories like this so that children don't go onto the ice alone. Which warning stories did you hear as a small child?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Qalupalik"],
+  "korrekturen": "Begegnung von duel auf riddle geändert: lebende Inuit-Überlieferung (wie der Wendigo). FSK von 12 auf null: Es ist eine Warngeschichte für Kinder, ohne Einzelheiten erzählt; das Verschlingen wurde weggelassen. Entwurf bestätigt (grüne Haut, lange Nägel, Amauti). Die Seite leitet auf »Qallupilluit« weiter; Canadian Encyclopedia: 404. Inuit-Autorinnen und -Autoren werden genannt, ihre Werke aber nicht selbst gelesen.",
+  "fsk": null,
+  "fsk_grund": "Warngeschichte für Kinder, ohne verstörende Einzelheiten erzählt.",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Wovor soll die Geschichte vom Qalupalik Kinder schützen?", "en": "What is the story of the qalupalik meant to protect children from?" },
+    "antworten": { "de": ["Vor dem gefährlichen Rand des Meereises", "Vor Eisbären an Land", "Vor dem Verirren im Schneesturm"], "en": ["The dangerous edge of the sea ice", "Polar bears on land", "Getting lost in a blizzard"] }
+   },
+   {
+    "frage": { "de": "Was ist ein Amauti?", "en": "What is an amauti?" },
+    "antworten": { "de": ["Ein Frauenmantel mit Kapuze, in dem man ein Kind tragen kann", "Ein Schlitten aus Walknochen", "Ein Haus aus Schnee"], "en": ["A woman's hooded parka in which a child can be carried", "A sled made of whalebone", "A house made of snow"] }
+   }
+  ],
+  "spur": {
+   "de": "Eine Großmutter ruft die Kinder vom Eisrand zurück: Hört ihr das Summen nicht?",
+   "en": "A grandmother calls the children back from the ice edge: Don't you hear the humming?"
+  },
+  "gruss": {
+   "de": "Mmmmmh … mmmmmh … Komm doch näher ans Wasser …",
+   "en": "Mmmmmm ... mmmmmm ... Come closer to the water ..."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich bin hart wie Stein und doch nur aus Wasser. In der Sonne werde ich wieder zu dem, was ich war. Was bin ich?",
+    "en": "I am hard as stone and yet made only of water. In the sun I turn back into what I was. What am I?"
+   },
+   "antworten": { "de": ["Eis", "Ein Kieselstein", "Eine Muschel"], "en": ["Ice", "A pebble", "A shell"] },
+   "geloest": {
+    "de": "Eis … Und am Rand ist es dünn. Geh lieber zurück zu deiner Familie.",
+    "en": "Ice ... And at the edge it is thin. You had better go back to your family."
+   },
+   "falsch": {
+    "de": "Mmmmh, falsch. Schau, worauf du gerade stehst.",
+    "en": "Mmmmm, wrong. Look at what you are standing on."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "sedna": {
+  "name": { "de": "Sedna", "en": "Sedna" },
+  "hintergrund": {
+   "de": "Meeresgöttin der Inuit und Mutter der Meerestiere. Werden Regeln gebrochen, hält sie die Tiere zurück.",
+   "en": "Inuit sea goddess and mother of the sea animals. When rules are broken, she holds the animals back."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Sedna ist in der Religion der Inuit die Herrin des Meeres und die Mutter der Meerestiere. Je nach Gegend hat sie viele Namen, etwa Sanna (»die Große dort unten«) oder Nuliajuk.",
+    "origin_and_history": "Den Namen Sedna machte der Forscher Franz Boas 1888 bekannt. Spätere Aufzeichnungen stammen von Inuit-Erzählerinnen und -Erzählern aus Iglulik und Netsilik. Viele ihrer Namen sind Umschreibungen, weil man ihren eigentlichen Namen nicht leichtfertig aussprechen sollte.",
+    "stories_and_traits": "Die Geschichten unterscheiden sich. In einer verbreiteten Fassung will eine junge Frau keinen Ehemann. Bei einem Sturm auf See stößt ihr Vater sie aus dem Boot; als sie sich festhält, verliert sie ihre Finger, und daraus werden Robben, Walrosse und Wale. Sie sinkt auf den Meeresgrund und wird dort die Herrin der Meerestiere. Bricht man Regeln, hält sie die Tiere zurück; dann reist ein Angakkuq (Schamane) zu ihr und kämmt ihr Haar, was sie ohne Finger nicht selbst kann.",
+    "today": "In Nuuk auf Grönland steht eine Statue der »Mutter des Meeres«, und eine kanadische Münze von 2024 zeigt Nuliajuk. Ein weit entfernter Zwergplanet, 2003 entdeckt, wurde nach Sedna benannt.",
+    "think_about_it": "Nach der Geschichte teilt Sedna die Tiere nur, wenn die Menschen Regeln achten. Welche Regeln helfen heute, dass das Meer nicht leergefischt wird?"
+   },
+   "en": {
+    "summary": "In Inuit religion Sedna is the mistress of the sea and the mother of the sea animals. Depending on the region she has many names, such as Sanna (»the great one down below«) or Nuliajuk.",
+    "origin_and_history": "The name Sedna was made known by the researcher Franz Boas in 1888. Later records come from Inuit storytellers from Iglulik and Netsilik. Many of her names are roundabout names, because her real name should not be spoken lightly.",
+    "stories_and_traits": "The stories differ. In a common version a young woman does not want a husband. During a storm at sea her father pushes her out of the boat; as she clings on she loses her fingers, and they become seals, walruses and whales. She sinks to the bottom of the sea and becomes mistress of the sea animals there. When rules are broken she holds the animals back; then an angakkuq (shaman) travels to her and combs her hair, which she cannot do herself without fingers.",
+    "today": "In Nuuk in Greenland there is a statue of the »Mother of the Sea«, and a Canadian coin from 2024 shows Nuliajuk. A distant dwarf planet discovered in 2003 was named after Sedna.",
+    "think_about_it": "In the story Sedna shares the animals only when people respect the rules. Which rules help today to keep the sea from being overfished?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Sedna_(mythology)"],
+  "korrekturen": "Entwurf bestätigt (Mutter der Meerestiere, Tabubruch, Schamane besucht sie). Ergänzt: Namen (Sanna, Nuliajuk u. a.), Boas 1888, Inuit-Erzähler, Haarekämmen, Statue in Nuuk, Münze 2024, Zwergplanet. Die Ursprungsgeschichte wird ohne Gewaltdetails erzählt (Finger nur erwähnt). Canadian Encyclopedia: 404. Die Seite behauptet, ein Film von 2002 sei von John Huston (gest. 1987) — offensichtlich falsch, nicht übernommen. Heilige, lebende Tradition: Gespräch spricht eine Älteste, nicht Sedna selbst.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "talk",
+  "quiz": [
+   {
+    "frage": { "de": "Was wurde in der Geschichte aus Sednas Fingern?", "en": "In the story, what did Sedna's fingers become?" },
+    "antworten": { "de": ["Robben, Walrosse und Wale", "Eisberge", "Polarlichter"], "en": ["Seals, walruses and whales", "Icebergs", "Northern lights"] }
+   },
+   {
+    "frage": { "de": "Was tut der Angakkuq, wenn er Sedna am Meeresgrund besucht?", "en": "What does the angakkuq do when he visits Sedna on the seabed?" },
+    "antworten": { "de": ["Er kämmt ihr Haar", "Er schenkt ihr einen Fisch", "Er singt ihr ein Wiegenlied"], "en": ["He combs her hair", "He gives her a fish", "He sings her a lullaby"] }
+   }
+  ],
+  "spur": {
+   "de": "Die Jäger kehren seit Tagen mit leeren Händen zurück, und die Ältesten sagen, man müsse sich an die alten Regeln erinnern.",
+   "en": "The hunters have come back empty-handed for days, and the elders say people must remember the old rules."
+  },
+  "gruss": {
+   "de": "Komm herein ins Warme. Ich erzähle dir von der Großen dort unten.",
+   "en": "Come inside where it's warm. I will tell you about the great one down below."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": {
+   "saetze": [
+    {
+     "de": "Meine Großmutter hat mir von ihr erzählt, und ihre Großmutter ihr. Wir nennen sie Sanna oder Nuliajuk; ihren Namen sagt man nicht leichtfertig.",
+     "en": "My grandmother told me about her, and her grandmother told her. We call her Sanna or Nuliajuk; her name is not spoken lightly."
+    },
+    {
+     "de": "Sie lebt auf dem Grund des Meeres, und alle Robben, Walrosse und Wale gehören zu ihr.",
+     "en": "She lives at the bottom of the sea, and all the seals, walruses and whales belong to her."
+    },
+    {
+     "de": "Wenn wir die Regeln achten und die Tiere mit Respekt behandeln, schickt sie sie zu uns.",
+     "en": "When we keep the rules and treat the animals with respect, she sends them to us."
+    }
+   ],
+   "dank": {
+    "de": "Qujannamiik, danke, dass du zugehört hast. Vergiss nicht: Das Meer gibt, wenn man es achtet.",
+    "en": "Qujannamiik, thank you for listening. Don't forget: the sea gives when it is respected."
+   }
+  }
+ },
+ "akhlut": {
+  "name": { "de": "Akhlut", "en": "Akhlut" },
+  "hintergrund": {
+   "de": "Schwertwal, der an Land zum Wolf wird. Seine Spuren sollen am Eisrand ins Wasser führen.",
+   "en": "Orca that turns into a wolf on land. Its tracks are said to lead from the ice edge into the water."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Akhlut ist ein Wesen aus der Überlieferung der Inuit an der Beringstraße. Im Meer ist er ein Schwertwal (Orca), an Land verwandelt er sich in einen Wolf.",
+    "origin_and_history": "Aufgeschrieben hat die Geschichte der Forscher Edward William Nelson, der 1900 ein Buch über die Menschen an der Beringstraße veröffentlichte. Er beschrieb das Wesen als »ähnlich wie der Schwertwal«. Spätere Bücher über Fabelwesen haben den Akhlut übernommen.",
+    "stories_and_traits": "Es heißt, der Akhlut könne sich in einen Wolf verwandeln, über das Land streifen und dann ins Meer zurückkehren, um wieder ein Wal zu sein. Man erzählte, seine Spuren führten vom Rand des Meereises direkt ins Wasser. Er galt als gefährlich für Menschen. Nelson meinte, solche Spuren entstünden, wenn Eisstücke mit Tierspuren abbrechen.",
+    "today": "Schwertwale und Wölfe jagen beide in Gruppen und gehören zu den geschicktesten Jägern ihrer Lebensräume. Der Akhlut verbindet diese beiden Tiere in einer Gestalt und erscheint heute in Büchern und Spielen.",
+    "think_about_it": "Schwertwal und Wolf sind sehr verschiedene Tiere, jagen aber ähnlich. Warum könnten Menschen auf die Idee gekommen sein, sie seien ein und dasselbe Wesen?"
+   },
+   "en": {
+    "summary": "The akhlut is a being from the traditions of the Inuit of the Bering Strait. In the sea it is an orca; on land it turns into a wolf.",
+    "origin_and_history": "The story was written down by the researcher Edward William Nelson, who published a book about the people of the Bering Strait in 1900. He described the creature as »similar in form to the killer whale«. Later books about fabulous beasts took up the akhlut.",
+    "stories_and_traits": "It is said that the akhlut can turn into a wolf, roam the land and then return to the sea to become a whale again. People said its tracks led from the edge of the sea ice straight into the water. It was thought to be dangerous to people. Nelson thought such tracks came about when pieces of ice with animal tracks broke away.",
+    "today": "Orcas and wolves both hunt in groups and are among the most skilful hunters of their habitats. The akhlut joins these two animals in one form and appears today in books and games.",
+    "think_about_it": "Orcas and wolves are very different animals, yet they hunt in similar ways. Why might people have thought they were one and the same creature?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Akhlut"],
+  "korrekturen": "Begegnung von duel auf riddle geändert: Inuit-Überlieferung (wie Wendigo und Qalupalik). Entwurf bestätigt (Orca, an Land Wolf). Entwurf nannte Yup'ik und Iñupiat; die Quelle sagt nur »Inuit« an der Beringstraße (nach Nelson 1900), deshalb so formuliert. Dünne Quelle: kurzer Wikipedia-Stub, gestützt auf einen Außenstehenden von 1900 und spätere Lexika; keine Quellen aus den Gemeinschaften selbst gelesen. Das Jagdverhalten von Orcas und Wölfen ist allgemeines Wissen; »in Spielen« ebenso.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "In welches Tier verwandelt sich der Akhlut an Land?", "en": "Which animal does the akhlut turn into on land?" },
+    "antworten": { "de": ["In einen Wolf", "In einen Eisbären", "In einen Fuchs"], "en": ["A wolf", "A polar bear", "A fox"] }
+   },
+   {
+    "frage": { "de": "Wie erklärte Edward Nelson die Spuren, die ins Wasser führen?", "en": "How did Edward Nelson explain the tracks leading into the water?" },
+    "antworten": { "de": ["Eisstücke mit Tierspuren brechen ab", "Robben ziehen Schlitten ins Meer", "Der Wind formt Spuren in den Schnee"], "en": ["Pieces of ice with animal tracks break away", "Seals drag sleds into the sea", "The wind shapes tracks in the snow"] }
+   }
+  ],
+  "spur": {
+   "de": "Ein Jäger zeigt dir Wolfsspuren im Schnee, die am Eisrand einfach im Wasser enden.",
+   "en": "A hunter shows you wolf tracks in the snow that simply end in the water at the ice edge."
+  },
+  "gruss": {
+   "de": "Hier auf dem Eis bin ich ein Wolf. Im Wasser bin ich etwas anderes. Rate mal, wer schneller ist.",
+   "en": "Here on the ice I am a wolf. In the water I am something else. Guess which is faster."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr du davon machst, desto mehr lässt du hinter dir zurück. Was ist das?",
+    "en": "The more of them you make, the more you leave behind. What are they?"
+   },
+   "antworten": { "de": ["Fußspuren", "Schneebälle", "Löcher im Eis"], "en": ["Footprints", "Snowballs", "Holes in the ice"] },
+   "geloest": {
+    "de": "Fußspuren! Und meine enden im Wasser. Folge ihnen besser nicht.",
+    "en": "Footprints! And mine end in the water. Better not follow them."
+   },
+   "falsch": {
+    "de": "Falsch. Schau hinter dich in den Schnee.",
+    "en": "Wrong. Look behind you in the snow."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "caleuche": {
+  "name": { "de": "Caleuche", "en": "Caleuche" },
+  "hintergrund": {
+   "de": "Hell erleuchtetes Geisterschiff von Chiloé in Chile. Nachts hört man Musik von Bord, dann verschwindet es im Nebel.",
+   "en": "Brightly lit ghost ship of Chiloé in Chile. At night music sounds from on board, then it vanishes into the fog."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Caleuche ist ein Geisterschiff aus den Sagen der Inselgruppe Chiloé im Süden Chiles. Es fährt nachts hell erleuchtet übers Meer, und von Bord klingt Musik.",
+    "origin_and_history": "Die Sage wurde ab 1896 von chilenischen Volkskundlern wie Francisco Cavada und Julio Vicuña Cifuentes aufgeschrieben. Woher sie kommt, ist unklar; vermutet werden Meeresleuchten, die Sage vom Fliegenden Holländer oder ein Schiff namens Kalache.",
+    "stories_and_traits": "Der Caleuche fährt sehr schnell und kann untertauchen oder sich in einen Baumstamm oder Felsen verwandeln. An nebligen Tagen hört man Flöten, Hörner und Trommeln von Bord. Seine Besatzung soll aus Zauberern bestehen, und es heißt, die Meerjungfrau Pincoya bringe Ertrunkene an Bord, wo sie weiterleben. Wer dem Schiff begegnet, soll sich hinter einem Baum verstecken.",
+    "today": "Der Caleuche ist eine der bekanntesten Sagen Chiles und kommt in mehreren Filmen vor. Ein Planet außerhalb unseres Sonnensystems und eine Schlucht auf Plutos Mond Charon tragen seinen Namen.",
+    "think_about_it": "Auf einer Inselgruppe, wo viele vom Meer lebten, war ein Schiff voller Musik vielleicht auch ein Trost. Wie können Geschichten helfen, mit Verlusten umzugehen?"
+   },
+   "en": {
+    "summary": "The Caleuche is a ghost ship from the legends of the Chiloé archipelago in southern Chile. It sails the sea brightly lit at night, and music sounds from on board.",
+    "origin_and_history": "The legend was written down from 1896 on by Chilean folklorists such as Francisco Cavada and Julio Vicuña Cifuentes. Where it comes from is unclear; suggestions include glowing sea plankton, the legend of the Flying Dutchman, or a ship called the Kalache.",
+    "stories_and_traits": "The Caleuche sails very fast and can dive under water or turn into a tree trunk or a rock. On foggy days flutes, horns and drums can be heard from on board. Its crew is said to be made of sorcerers, and it is said that the mermaid Pincoya brings drowned sailors on board, where they live on. Anyone who meets the ship should hide behind a tree.",
+    "today": "The Caleuche is one of Chile's best-known legends and appears in several films. A planet outside our solar system and a canyon on Pluto's moon Charon bear its name.",
+    "think_about_it": "On islands where many people lived from the sea, a ship full of music may also have been a comfort. How can stories help people cope with loss?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Caleuche"],
+  "korrekturen": "Entwurf bestätigt (Geisterschiff, Musik und Licht, Ertrunkene). Genauer: Besatzung laut Quelle Zauberer und Dämonen (vereinfacht zu »Zauberer«); die Pincoya bringt Ertrunkene, in einer anderen Fassung holt das Schiff sie selbst. Die Deutung als Trost ist eine Denkfrage, keine Aussage der Quelle. Mehrere Angaben der Seite sind ohne Beleg. Verstecken hinter Maqui- oder Tique-Bäumen vereinfacht.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "In was kann sich der Caleuche verwandeln?", "en": "What can the Caleuche turn into?" },
+    "antworten": { "de": ["In einen Baumstamm oder Felsen", "In einen Wal", "In eine Wolke"], "en": ["A tree trunk or a rock", "A whale", "A cloud"] }
+   },
+   {
+    "frage": { "de": "Wer bringt der Sage nach Ertrunkene an Bord des Caleuche?", "en": "According to legend, who brings drowned sailors on board the Caleuche?" },
+    "antworten": { "de": ["Die Meerjungfrau Pincoya", "Ein Riesenalbatros", "Der Leuchtturmwärter"], "en": ["The mermaid Pincoya", "A giant albatross", "The lighthouse keeper"] }
+   }
+  ],
+  "spur": {
+   "de": "Gestern Nacht, sagt der Fischer, habe er im Nebel Flöten und Trommeln gehört, aber kein Schiff sei im Hafen eingelaufen.",
+   "en": "Last night, says the fisherman, he heard flutes and drums in the fog, but no ship came into the harbour."
+  },
+  "gruss": {
+   "de": "Hörst du die Musik? Komm an Bord, aber erst, wenn du meine Frage beantwortest.",
+   "en": "Do you hear the music? Come aboard, but only once you've answered my question."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Man kann mich hören, aber nicht sehen. Ich antworte dir, aber nur, wenn du zuerst sprichst. Was bin ich?",
+    "en": "You can hear me but not see me. I answer you, but only if you speak first. What am I?"
+   },
+   "antworten": { "de": ["Ein Echo", "Ein Geist", "Der Wind"], "en": ["An echo", "A ghost", "The wind"] },
+   "geloest": {
+    "de": "Ein Echo … Echo … Echo … Richtig! Die Musik bleibt bei uns, du darfst gehen.",
+    "en": "An echo ... echo ... echo ... Right! The music stays with us, you may go."
+   },
+   "falsch": {
+    "de": "Falsch … falsch … falsch … Ruf einmal laut über das Wasser.",
+    "en": "Wrong ... wrong ... wrong ... Try shouting across the water."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ }
+}

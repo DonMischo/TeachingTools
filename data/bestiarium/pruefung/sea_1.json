@@ -1,0 +1,739 @@
+{
+ "klabautermann": {
+  "name": { "de": "Klabautermann", "en": "Klabautermann" },
+  "hintergrund": {
+   "de": "Unsichtbarer Schiffskobold mit Hammer und Pfeife. Er warnt vor Gefahr; zeigt er sich an Deck, soll das Schiff sinken.",
+   "en": "Invisible ship goblin with hammer and pipe. He warns of danger; if he shows himself on deck, the ship is said to sink."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Klabautermann ist ein Schiffsgeist aus dem Aberglauben norddeutscher Seeleute. Er wohnt unsichtbar im Bauch des Schiffes und hilft der Mannschaft.",
+    "origin_and_history": "Der Glaube an ihn stammt aus der Seefahrt an Nord- und Ostsee. Der Name kommt wohl vom niederdeutschen »klabastern« (poltern) oder von »kalfatern«, dem Abdichten der Schiffsfugen. Dichter wie Heinrich Heine (1825) und Theodor Storm haben ihn in ihren Texten erwähnt.",
+    "stories_and_traits": "Es heißt, er sehe aus wie ein kleiner Matrose mit Hammer, Pfeife, roten Haaren und grünen Zähnen. Im Laderaum klopft und hämmert er, wenn er Lecks abdichtet, und er warnt den Kapitän vor Gefahr. Zeigt er sich aber an Deck, gilt das als Zeichen, dass das Schiff untergeht. Seeleute sagten: »Wenn er klopft, bleibt er, wenn er hobelt, geht er.«",
+    "today": "In Bremerhaven, Husum und Flensburg-Mürwik stehen Figuren von ihm, in Bremerhaven sogar ein Klabautermann-Brunnen. Auch der Kobold Pumuckl ist als Nachfahre eines Klabautermanns erfunden worden.",
+    "think_about_it": "Warum könnte es Seeleuten auf langer Fahrt gutgetan haben, an einen unsichtbaren Helfer an Bord zu glauben?"
+   },
+   "en": {
+    "summary": "The Klabautermann is a ship spirit from the beliefs of North German sailors. He lives unseen in the belly of the ship and helps the crew.",
+    "origin_and_history": "The belief comes from seafaring on the North Sea and the Baltic. The name probably comes from Low German »klabastern« (to rumble) or from »kalfatern«, caulking the seams of a ship. Writers such as Heinrich Heine (1825) and Theodor Storm mention him.",
+    "stories_and_traits": "He is said to look like a small sailor with a hammer, a pipe, red hair and green teeth. Down in the hold he knocks and hammers as he seals leaks, and he warns the captain of danger. But if he shows himself on deck, it is a sign that the ship will sink. Sailors said: »If he knocks, he stays; if he planes, he leaves.«",
+    "today": "Statues of him stand in Bremerhaven, Husum and Flensburg-Mürwik, and Bremerhaven even has a Klabautermann fountain. The goblin Pumuckl was invented as a descendant of a Klabautermann.",
+    "think_about_it": "Why might believing in an invisible helper on board have comforted sailors on long voyages?"
+   }
+  },
+  "quellen": ["https://de.wikipedia.org/wiki/Klabautermann"],
+  "korrekturen": "Entwurf im Kern bestätigt (Schiffsgeist, repariert, zeigt sich vor dem Untergang). Ergänzt: Aussehen, Namensherkunft, Seemannsspruch, Denkmäler. Der Brauch, ein Huhn an Bord gegen ihn zu halten, steht ohne Beleg auf der Seite und wurde weggelassen. Nur eine Quelle gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": { "de": "Was bedeutet es, wenn sich der Klabautermann an Deck zeigt?", "en": "What does it mean when the Klabautermann shows himself on deck?" },
+    "antworten": { "de": ["Das Schiff soll bald sinken", "Es gibt eine reiche Fischbeute", "Der Wind wird bald drehen"], "en": ["The ship is about to sink", "There will be a rich catch of fish", "The wind will soon change"] }
+   },
+   {
+    "frage": { "de": "Welches Werkzeug trägt der Klabautermann in den Beschreibungen?", "en": "Which tool does the Klabautermann carry in the descriptions?" },
+    "antworten": { "de": ["Einen Hammer", "Eine Säge", "Einen Anker"], "en": ["A hammer", "A saw", "An anchor"] }
+   }
+  ],
+  "spur": {
+   "de": "Der alte Bootsmann sagt, nachts klopfe es unten im Laderaum, und solange es klopfe, sei das Schiff sicher.",
+   "en": "The old boatswain says something knocks down in the hold at night, and as long as it knocks, the ship is safe."
+  },
+  "gruss": {
+   "de": "Pst! Nicht so laut, ich hör grad ein Leck tropfen.",
+   "en": "Shh! Not so loud, I can hear a leak dripping."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "werkzeug",
+   "bitte": {
+    "de": "Mein Hammer ist über Bord gegangen! Ohne ihn kann ich die Fugen nicht dicht klopfen. Hast du einen für mich?",
+    "en": "My hammer went overboard! Without it I can't knock the seams tight. Do you have one for me?"
+   },
+   "dank": {
+    "de": "Hör nur, wie schön das klopft! Solange ich klopfe, bleibt dein Schiff über Wasser.",
+    "en": "Listen to that lovely knocking! As long as I knock, your ship stays afloat."
+   }
+  },
+  "gespraech": null
+ },
+ "schimmelreiter": {
+  "name": { "de": "Schimmelreiter", "en": "Rider on the White Horse" },
+  "hintergrund": {
+   "de": "Gespenstischer Reiter auf einem weißen Pferd, der bei Sturmflut auf dem Deich erscheinen soll. Berühmt durch Theodor Storm.",
+   "en": "Ghostly rider on a white horse said to appear on the dike in a storm flood. Made famous by Theodor Storm."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Schimmelreiter ist ein gespenstischer Reiter auf einem Schimmel, der an der Küste auf dem Deich erscheinen soll. Am bekanntesten ist er aus Theodor Storms Novelle »Der Schimmelreiter« von 1888.",
+    "origin_and_history": "Storm schrieb die Novelle von 1886 bis 1888; sie erschien kurz vor seinem Tod. Er griff dabei eine ältere Sage auf: 1838 wurden Geschichten von einem gespenstischen Reiter gedruckt, die allerdings an der Weichsel bei Danzig spielen. Die Figur Hauke Haien und den Schauplatz in Nordfriesland hat Storm selbst erfunden.",
+    "stories_and_traits": "In der Novelle wird Hauke Haien Deichgraf und baut einen neuen, besseren Deich. Er reitet einen mageren Schimmel, von dem die Leute munkeln, er sei unheimlich. Bei einer schweren Sturmflut bricht der alte Deich, Hauke verliert seine Familie und reitet selbst in die Flut. Seitdem, so erzählt man im Buch, erscheint der Reiter auf dem Deich, wenn Gefahr droht.",
+    "today": "Die Novelle ist bis heute Schullektüre und wurde mehrfach verfilmt, zum ersten Mal 1934. Sie zeigt auch, wie wichtig Deiche für das Leben an der Nordsee sind.",
+    "think_about_it": "Hauke Haien hatte neue Ideen, aber viele Leute im Dorf misstrauten ihm. Warum ist es oft schwer, mit einer neuen Idee Gehör zu finden?"
+   },
+   "en": {
+    "summary": "The Schimmelreiter is a ghostly rider on a white horse said to appear on the dike by the coast. He is best known from Theodor Storm's 1888 novella »Der Schimmelreiter« (The Rider on the White Horse).",
+    "origin_and_history": "Storm wrote the novella from 1886 to 1888; it came out shortly before his death. He drew on an older legend: in 1838 tales of a ghostly rider were printed, but they are set on the Vistula river near Danzig. The character Hauke Haien and the North Frisian setting were Storm's own inventions.",
+    "stories_and_traits": "In the novella Hauke Haien becomes dike master and builds a new, better dike. He rides a thin white horse that people whisper is uncanny. In a terrible storm flood the old dike breaks, Hauke loses his family and rides into the flood himself. Since then, the book says, the rider appears on the dike whenever danger threatens.",
+    "today": "The novella is still read in German schools and has been filmed several times, first in 1934. It also shows how important dikes are for life on the North Sea.",
+    "think_about_it": "Hauke Haien had new ideas, but many villagers distrusted him. Why is it often hard to get people to listen to a new idea?"
+   }
+  },
+  "quellen": ["https://de.wikipedia.org/wiki/Der_Schimmelreiter"],
+  "korrekturen": "Entwurf »friesischer Gespensterreiter« korrigiert: Der friesische Schauplatz und Hauke Haien stammen von Storm; die ältere Sage (zwei Texte von 1838) spielt laut Quelle an der Weichsel bei Danzig. Die Angaben zur Sage stammen aus dem nur als Zusammenfassung gelesenen zweiten Teil der Seite. Der Tod der Familie wird nur angedeutet.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Wer hat die berühmte Novelle »Der Schimmelreiter« geschrieben?", "en": "Who wrote the famous novella »Der Schimmelreiter«?" },
+    "antworten": { "de": ["Theodor Storm", "Heinrich Heine", "die Brüder Grimm"], "en": ["Theodor Storm", "Heinrich Heine", "the Brothers Grimm"] }
+   },
+   {
+    "frage": { "de": "Wo spielt die ältere Sage vom gespenstischen Reiter, die 1838 gedruckt wurde?", "en": "Where is the older legend of the ghostly rider, printed in 1838, set?" },
+    "antworten": { "de": ["An der Weichsel bei Danzig", "Auf der Insel Sylt", "In den Alpen"], "en": ["On the Vistula river near Danzig", "On the island of Sylt", "In the Alps"] }
+   }
+  ],
+  "spur": {
+   "de": "Bei Sturm, sagt der Deichwächter, sehe man manchmal etwas Weißes oben auf dem Deich galoppieren.",
+   "en": "In a storm, the dike keeper says, you can sometimes see something white galloping along the top of the dike."
+  },
+  "gruss": {
+   "de": "Halt! Hörst du das Wasser gegen den Deich schlagen? Beantworte mir erst eine Frage.",
+   "en": "Halt! Do you hear the water beating against the dike? First answer me a question."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe ein Bett, schlafe aber nie. Ich habe einen Mund, spreche aber nie. Ich laufe immer, habe aber keine Füße. Was bin ich?",
+    "en": "I have a bed but never sleep. I have a mouth but never speak. I always run but have no feet. What am I?"
+   },
+   "antworten": { "de": ["Ein Fluss", "Ein Deich", "Eine Wolke"], "en": ["A river", "A dike", "A cloud"] },
+   "geloest": {
+    "de": "Ein Fluss, richtig. Und jeder Fluss will ins Meer. Gut, dass der Deich hält.",
+    "en": "A river, right. And every river wants to reach the sea. Good that the dike holds."
+   },
+   "falsch": {
+    "de": "Nein. Denk an das Wasser, das hinter dem Deich rauscht.",
+    "en": "No. Think of the water rushing behind the dike."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "nuckelavee": {
+  "name": { "de": "Nuckelavee", "en": "Nuckelavee" },
+  "hintergrund": {
+   "de": "Schreckliches Meereswesen aus Orkney: Pferd und Reiter in einem, ohne Haut. Fließendes Süßwasser kann es nicht überqueren.",
+   "en": "Dreadful sea creature from Orkney: horse and rider in one, with no skin. It cannot cross running fresh water."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Nuckelavee ist ein böses Meereswesen aus der Volkskunde der Orkney-Inseln vor Schottland. Er sieht aus wie ein Pferd, auf dessen Rücken ein menschlicher Oberkörper wächst.",
+    "origin_and_history": "Der Name kommt wohl vom orkadischen »knoggelvi«, das der Sammler Walter Traill Dennison mit »Teufel des Meeres« übersetzte. Dennison schrieb die Geschichten zwischen 1880 und 1894 auf, hat manche aber ausgeschmückt. Vielleicht verbindet die Gestalt ein keltisches Wasserpferd mit Vorstellungen aus Skandinavien.",
+    "stories_and_traits": "Es heißt, er habe keine Haut, nur ein rotes Auge und einen giftigen Atem. Die Leute machten ihn für Dürre, kranke Tiere und verdorbene Ernten verantwortlich. Als auf Stronsay ab 1722 Seetang verbrannt wurde, soll ihn der Rauch erzürnt haben. Im Sommer, so erzählte man, halte ihn die »Mutter des Meeres« gefangen.",
+    "today": "Der Nuckelavee wird in vielen Büchern über schottische Sagen genannt. Ein Inselbewohner namens Tammas soll ihm entkommen sein, indem er über einen Bach sprang, denn fließendes Süßwasser kann der Nuckelavee nicht überqueren.",
+    "think_about_it": "Früher wusste man nicht, woher Seuchen und Dürren kommen. Wie halfen solche Schreckgestalten, das Unerklärliche zu erklären?"
+   },
+   "en": {
+    "summary": "The Nuckelavee is an evil sea creature from the folklore of the Orkney Islands off Scotland. It looks like a horse with a human upper body growing from its back.",
+    "origin_and_history": "The name probably comes from Orcadian »knoggelvi«, which the collector Walter Traill Dennison translated as »Devil of the Sea«. Dennison wrote down the tales between 1880 and 1894, but he embellished some of them. The figure may combine a Celtic water horse with ideas from Scandinavia.",
+    "stories_and_traits": "It is said to have no skin, a single red eye and poisonous breath. People blamed it for drought, sick animals and ruined crops. When islanders on Stronsay began burning seaweed in 1722, the smoke is said to have angered it. In summer, people said, the »Mither o' the Sea« kept it locked away.",
+    "today": "The Nuckelavee appears in many books on Scottish folklore. An islander called Tammas is said to have escaped it by jumping over a stream, because the Nuckelavee cannot cross running fresh water.",
+    "think_about_it": "In the past people did not know where plagues and droughts came from. How did frightening figures like this help explain the unexplainable?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Nuckelavee"],
+  "korrekturen": "Entwurf bestätigt. Ergänzt: Namensdeutung nach Dennison, Seetangbrennen auf Stronsay, Mutter des Meeres, Schutz durch fließendes Süßwasser. Aussehen bewusst nur knapp beschrieben (keine Details zur fehlenden Haut). FSK 12 beibehalten.",
+  "fsk": 12,
+  "fsk_grund": "Gruseliges Aussehen (ohne Haut) und Verbindung zu Seuchen; im Text nur knapp erwähnt.",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": { "de": "Was kann der Nuckelavee nicht überqueren?", "en": "What can the Nuckelavee not cross?" },
+    "antworten": { "de": ["Fließendes Süßwasser", "Eine Steinmauer", "Ein Feld mit Hafer"], "en": ["Running fresh water", "A stone wall", "A field of oats"] }
+   },
+   {
+    "frage": { "de": "Was soll den Nuckelavee auf Stronsay erzürnt haben?", "en": "What is said to have angered the Nuckelavee on Stronsay?" },
+    "antworten": { "de": ["Der Rauch von verbranntem Seetang", "Das Läuten der Kirchenglocken", "Lautes Singen der Fischer"], "en": ["The smoke of burning seaweed", "The ringing of church bells", "Loud singing by the fishermen"] }
+   }
+  ],
+  "spur": {
+   "de": "Die Bauern flüstern, wenn das Korn welkt, sei etwas aus dem Meer an Land gekommen, und man solle am Bach entlang heimgehen.",
+   "en": "The farmers whisper that when the corn wilts, something has come ashore from the sea, and you should walk home along the stream."
+  },
+  "gruss": {
+   "de": "Riechst du das Salz? Hier gibt es keinen Bach, der dich rettet.",
+   "en": "Do you smell the salt? There is no stream here to save you."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "selkie": {
+  "name": { "de": "Selkie", "en": "Selkie" },
+  "hintergrund": {
+   "de": "Robbenvolk, das an Land sein Fell ablegt und Menschengestalt annimmt. Wer das Fell versteckt, hält die Selkie an Land.",
+   "en": "Seal folk who shed their skins on land and take human form. Whoever hides the skin keeps the selkie ashore."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Selkies sind Wesen aus den Sagen Schottlands, vor allem von den Orkney- und Shetland-Inseln. Im Meer sind sie Robben, an Land legen sie ihr Fell ab und sehen aus wie Menschen.",
+    "origin_and_history": "Der Name kommt vom schottischen Wort für Robbe. Ähnliche Geschichten gibt es in Irland, Island und auf den Färöern. Aufgeschrieben wurden sie unter anderem von Samuel Hibbert (1822) und Walter Traill Dennison (1893); eine isländische Fassung stammt schon von 1641.",
+    "stories_and_traits": "In der bekanntesten Geschichte versteckt ein Mann das Robbenfell einer Selkie-Frau, damit sie bei ihm bleibt. Sie lebt viele Jahre an Land, sehnt sich aber nach dem Meer. Als sie das Fell findet, kehrt sie ins Wasser zurück. Auf den Färöern erzählt man von der Kópakona aus Mikladalur, die heute eine Statue hat.",
+    "today": "Früher galt es auf den Inseln als Unglück, Robben zu töten. Heute kommen Selkies in Büchern, Liedern und Filmen vor, zum Beispiel im Zeichentrickfilm »Die Melodie des Meeres« (Song of the Sea).",
+    "think_about_it": "Kann man jemanden wirklich festhalten, der lieber woanders sein möchte? War es richtig, das Fell zu verstecken?"
+   },
+   "en": {
+    "summary": "Selkies are beings from the legends of Scotland, especially Orkney and Shetland. In the sea they are seals; on land they take off their skins and look like people.",
+    "origin_and_history": "The name comes from the Scots word for seal. Similar tales exist in Ireland, Iceland and the Faroe Islands. They were written down by Samuel Hibbert (1822) and Walter Traill Dennison (1893), among others; an Icelandic version dates back to 1641.",
+    "stories_and_traits": "In the best-known story a man hides a selkie woman's sealskin so that she stays with him. She lives on land for many years but longs for the sea. When she finds the skin, she returns to the water. In the Faroes people tell of the Kópakona of Mikladalur, who now has a statue.",
+    "today": "On the islands it was once thought to bring bad luck to kill seals. Today selkies appear in books, songs and films, such as the animated film »Song of the Sea«.",
+    "think_about_it": "Can you really keep someone who would rather be somewhere else? Was it right to hide the skin?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Selkie"],
+  "korrekturen": "Entwurf und vorhandenes Wiki bestätigt. Die Deutung als Erinnerung an Menschen in Fellbooten ist eine von mehreren unsicheren Theorien und wurde weggelassen. Die Statue in Mikladalur ist allgemeines Wissen und nicht aus dem gelesenen Teil belegt; die Filmliste der Seite war nur als Zusammenfassung lesbar. FSK von 12 auf null: Die Gefangenschaft wird ohne belastende Einzelheiten erzählt.",
+  "fsk": null,
+  "fsk_grund": "Die Geschichte vom versteckten Fell wird ruhig und ohne Gewalt erzählt.",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": { "de": "Wie hält der Mann in der bekanntesten Geschichte die Selkie-Frau an Land?", "en": "How does the man in the best-known story keep the selkie woman on land?" },
+    "antworten": { "de": ["Er versteckt ihr Robbenfell", "Er sperrt sie in einen Turm", "Er schenkt ihr einen Ring"], "en": ["He hides her sealskin", "He locks her in a tower", "He gives her a ring"] }
+   },
+   {
+    "frage": { "de": "Was galt auf den Inseln früher als Unglück?", "en": "What was once thought to bring bad luck on the islands?" },
+    "antworten": { "de": ["Robben zu töten", "Bei Vollmond zu fischen", "Muscheln zu sammeln"], "en": ["Killing seals", "Fishing at full moon", "Collecting shells"] }
+   }
+  ],
+  "spur": {
+   "de": "Eine Fischerin erzählt, am Strand habe ein nasses graues Fell gelegen, und am nächsten Morgen sei es verschwunden gewesen.",
+   "en": "A fisherwoman says a wet grey skin lay on the beach, and the next morning it was gone."
+  },
+  "gruss": {
+   "de": "Oh! Bitte erschrick nicht. Ich bin nur kurz an Land, die Wellen warten auf mich.",
+   "en": "Oh! Please don't be frightened. I'm only ashore for a little while, the waves are waiting for me."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "fisch",
+   "bitte": {
+    "de": "Meine Kleinen draußen auf den Felsen haben Hunger, und ich kann ohne mein Fell nicht jagen. Hast du einen Fisch für sie?",
+    "en": "My little ones out on the rocks are hungry, and I can't hunt without my skin. Do you have a fish for them?"
+   },
+   "dank": {
+    "de": "Danke! Wenn du einmal Robben auf den Felsen siehst, winke ihnen. Vielleicht winkt eine zurück.",
+    "en": "Thank you! If you ever see seals on the rocks, wave to them. Perhaps one will wave back."
+   }
+  },
+  "gespraech": null
+ },
+ "marmennill": {
+  "name": { "de": "Marmennill", "en": "Marmennill" },
+  "hintergrund": {
+   "de": "Isländischer Meermann, der in die Zukunft sehen kann. Gefangen lacht er geheimnisvoll und verrät nur ungern, was er weiß.",
+   "en": "Icelandic merman who can see the future. When caught he laughs mysteriously and is reluctant to tell what he knows."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Marmennill, auch Marbendill genannt, ist ein Meermann aus der isländischen und skandinavischen Überlieferung. Er lebt am Meeresgrund und kennt die Zukunft.",
+    "origin_and_history": "Er wird schon im Landnámabók erwähnt, dem isländischen »Buch der Landnahme« aus dem Mittelalter. Dort zieht der Fischer Grímr einen Marmennill aus dem Meer, der ihm vorhersagt, wo sein Sohn sich ansiedeln wird: dort, wo sich die Stute Skálm hinlegt. Auch die Hálfs saga aus dem 14. Jahrhundert erzählt von einem gefangenen Meermann, der in Versen weissagt.",
+    "stories_and_traits": "In einem Märchen, das Jón Árnason sammelte, bringt ein Bauer einen Marmennill mit nach Hause. Der lacht dreimal: als der Bauer seinen treuen Hund schlägt, als er über einen Grashügel stolpert und bei einer weiteren Gelegenheit. Erst als er wieder ins Meer darf, erklärt er sein Lachen, zum Beispiel, dass unter dem Grashügel ein Schatz liegt. Alles, was er sagt, stimmt.",
+    "today": "In Island sagt man noch heute »Þá hló marbendill« (»da lachte der Marbendill«), wenn jemand plötzlich spöttisch lacht. Auch einige Korallen tragen im Isländischen seinen Namen.",
+    "think_about_it": "Der Marmennill lacht über Dinge, deren wahre Bedeutung der Bauer nicht kennt. Worüber würdest du lachen, wenn du die Zukunft kennen würdest?"
+   },
+   "en": {
+    "summary": "The marmennill, also called marbendill, is a merman from Icelandic and Scandinavian tradition. He lives on the seabed and knows the future.",
+    "origin_and_history": "He is already mentioned in the Landnámabók, the medieval Icelandic »Book of Settlements«. There the fisherman Grímr hauls a marmennill out of the sea, and it foretells where his son will settle: where the mare Skálm lies down. The Hálfs saga from the 14th century also tells of a captured merman who prophesies in verse.",
+    "stories_and_traits": "In a tale collected by Jón Árnason, a farmer takes a marmennill home. It laughs three times: when the farmer hits his loyal dog, when he trips over a grassy mound, and on one more occasion. Only when it is allowed back into the sea does it explain its laughter, for example that treasure lies beneath the grassy mound. Everything it says turns out to be true.",
+    "today": "In Iceland people still say »Þá hló marbendill« (»then the marbendill laughed«) when someone suddenly laughs mockingly. Some corals also carry his name in Icelandic.",
+    "think_about_it": "The marmennill laughs at things whose true meaning the farmer does not know. What would you laugh at if you knew the future?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Marmennill"],
+  "korrekturen": "Entwurf (»kennt die Zukunft«) bestätigt, Hinweis »dünn« ausgeräumt. Wichtig: Die Geschichte mit dem dreifachen Lachen steht nicht im Landnámabók, sondern in Jón Árnasons Märchensammlung. Der dritte Anlass zum Lachen (Untreue der Frau) wurde bewusst nicht erzählt. Die Herleitung des Namens von Merlin ist nur eine Vermutung und entfällt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Was liegt laut dem Marmennill unter dem Grashügel, über den der Bauer stolpert?", "en": "According to the marmennill, what lies beneath the grassy mound the farmer trips over?" },
+    "antworten": { "de": ["Ein Schatz", "Ein alter Brunnen", "Ein schlafender Troll"], "en": ["A treasure", "An old well", "A sleeping troll"] }
+   },
+   {
+    "frage": { "de": "In welchem mittelalterlichen Buch wird der Marmennill schon erwähnt?", "en": "In which medieval book is the marmennill already mentioned?" },
+    "antworten": { "de": ["Im Landnámabók, dem Buch der Landnahme", "Im Nibelungenlied", "In der Edda des Snorri über Thor"], "en": ["In the Landnámabók, the Book of Settlements", "In the Song of the Nibelungs", "In Snorri's Edda about Thor"] }
+   }
+  ],
+  "spur": {
+   "de": "Ein Fischer erzählt, er habe einmal etwas im Netz gehabt, das ihn auslachte, als wüsste es mehr als er.",
+   "en": "A fisherman says he once had something in his net that laughed at him, as if it knew more than he did."
+  },
+  "gruss": {
+   "de": "Ha! Ich weiß schon, was du gleich sagen wirst. Aber sag es ruhig trotzdem.",
+   "en": "Ha! I already know what you are about to say. But go ahead and say it anyway."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich komme immer, aber ich komme nie an. Jeder wartet auf mich, doch wenn ich da bin, habe ich schon einen anderen Namen. Was bin ich?",
+    "en": "I am always coming, but I never arrive. Everyone waits for me, yet when I am here I already have another name. What am I?"
+   },
+   "antworten": { "de": ["Der morgige Tag", "Die Flut", "Ein Schiff am Horizont"], "en": ["Tomorrow", "The tide", "A ship on the horizon"] },
+   "geloest": {
+    "de": "Ha! Der Morgen kommt nie an, er wird immer zum Heute. Ich kenne ihn trotzdem.",
+    "en": "Ha! Tomorrow never arrives, it always turns into today. I know it anyway."
+   },
+   "falsch": {
+    "de": "Ha, ha! Das habe ich kommen sehen. Denk an die Zeit, nicht ans Wasser.",
+    "en": "Ha, ha! I saw that coming. Think about time, not about water."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "bucca": {
+  "name": { "de": "Bucca", "en": "Bucca" },
+  "hintergrund": {
+   "de": "Meeres- und Sturmgeist aus Cornwall. Fischer ließen ihm nachts einen Teil des Fangs am Strand zurück.",
+   "en": "Sea and storm spirit from Cornwall. Fishermen left part of their catch on the beach for him at night."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Bucca ist ein Meeresgeist und Meermann aus der Volkskunde von Cornwall in Südwestengland. Man stellte ihn sich auch als Kobold vor, der bei Sturm an den Küsten umgeht.",
+    "origin_and_history": "Der Name taucht schon 1611 in einem Theaterstück in kornischer Sprache auf. Der Sammler William Bottrell berichtete 1890 von einem guten und einem bösen Bucca. Er ist wohl verwandt mit dem irischen Púca. Die Vermutung, er sei ein alter Meeresgott, gilt heute als unbelegt.",
+    "stories_and_traits": "Fischer aus Newlyn und Mousehole ließen nachts einen Teil ihres Fangs für ihn am Sand liegen, damit er ihnen gewogen bleibt. Stürme aus Südwesten nannte man »Bucca ruft«. In einer Geschichte aus Lamorna ist der Bucca ein verfluchter Prinz mit Aalhaut, der den Fischern die Fische in die Netze treibt.",
+    "today": "Der Bucca kommt in Kinderbüchern und Romanen vor. Manche heutige Gruppen, die alte Bräuche neu beleben, haben ihn zu ihrem Sinnbild gemacht.",
+    "think_about_it": "Warum teilten Fischer ihren Fang mit einem Wesen, das sie nie gesehen hatten?"
+   },
+   "en": {
+    "summary": "The bucca is a sea spirit and merman from the folklore of Cornwall in south-west England. People also pictured him as a goblin who roams the coasts in storms.",
+    "origin_and_history": "The name already appears in 1611 in a play in the Cornish language. The collector William Bottrell reported in 1890 on a good and an evil bucca. He is probably related to the Irish púca. The idea that he was an ancient sea god is now considered unproven.",
+    "stories_and_traits": "Fishermen from Newlyn and Mousehole left part of their catch on the sand at night to keep him friendly. Storms from the south-west were called »Bucca calling«. In a tale from Lamorna the bucca is a cursed prince with a conger-eel skin who drives fish into the fishermen's nets.",
+    "today": "The bucca appears in children's books and novels. Some modern groups that revive old customs have taken him as their emblem.",
+    "think_about_it": "Why did fishermen share their catch with a being they had never seen?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Bucca_(mythological_creature)"],
+  "korrekturen": "Entwurf bestätigt (Fang am Strand). Ergänzt: Erstbeleg 1611, Bottrell 1890, guter und böser Bucca (auf der Seite teils ohne Beleg), Lamorna-Geschichte, Verwandtschaft mit dem Púca. Die Deutung als heidnischer Meeresgott gilt laut Quelle als Vermutung.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Was ließen Fischer aus Newlyn und Mousehole für den Bucca zurück?", "en": "What did fishermen from Newlyn and Mousehole leave for the bucca?" },
+    "antworten": { "de": ["Einen Teil ihres Fangs am Strand", "Eine Laterne am Hafen", "Brot auf dem Kirchendach"], "en": ["Part of their catch on the beach", "A lantern at the harbour", "Bread on the church roof"] }
+   },
+   {
+    "frage": { "de": "Wie nannte man in Cornwall Stürme aus Südwesten?", "en": "What were storms from the south-west called in Cornwall?" },
+    "antworten": { "de": ["»Bucca ruft«", "»Buccas Hochzeit«", "»Der Bucca schläft«"], "en": ["»Bucca calling«", "»Bucca's wedding«", "»The bucca sleeps«"] }
+   }
+  ],
+  "spur": {
+   "de": "Wenn der Wind von Südwesten heult, sagen die Alten im Hafen, ruft jemand nach seinem Anteil.",
+   "en": "When the wind howls from the south-west, the old folk at the harbour say someone is calling for his share."
+  },
+  "gruss": {
+   "de": "Hörst du den Wind? Das bin ich. Und wo ist mein Anteil vom Fang?",
+   "en": "Do you hear the wind? That's me. And where is my share of the catch?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Je mehr man davon wegnimmt, desto größer wird es. Was ist es?",
+    "en": "The more you take away from it, the bigger it gets. What is it?"
+   },
+   "antworten": { "de": ["Ein Loch", "Ein Fischernetz", "Eine Welle"], "en": ["A hole", "A fishing net", "A wave"] },
+   "geloest": {
+    "de": "Ein Loch, so ist es! Wie das Loch in deinem Netz, wenn du mich vergisst.",
+    "en": "A hole, that's it! Like the hole in your net if you forget me."
+   },
+   "falsch": {
+    "de": "Hoho, falsch! Der Sturm lacht über dich.",
+    "en": "Hoho, wrong! The storm laughs at you."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "morgawr": {
+  "name": { "de": "Morgawr", "en": "Morgawr" },
+  "hintergrund": {
+   "de": "Seeungeheuer mit langem Hals, das ab 1975 vor Falmouth in Cornwall gesichtet worden sein soll. Vermutlich ein Scherz.",
+   "en": "Long-necked sea monster said to have been seen off Falmouth in Cornwall from 1975 on. Probably a hoax."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Morgawr ist eine angebliche Seeschlange in der Bucht von Falmouth in Cornwall. Der Name bedeutet auf Kornisch »Meeresriese«.",
+    "origin_and_history": "Der Legende nach wurde Morgawr 1975 zum ersten Mal gesehen. 1976 erhielt die Lokalzeitung »Falmouth Packet« Fotos von einer »Mary F.«, und Fischer berichteten von einer Sichtung vor dem Kap Lizard. Volkskundler vermuten, dass ein Mann namens Tony Shiels die Geschichte erfunden hat; eine Studie von 2022 spricht von einem Scherz.",
+    "stories_and_traits": "Beschrieben wird ein Tier mit langem Hals und schwarzer oder brauner Haut. Manche Erzählungen machen es bis zu 18 Meter lang. Später kamen weitere Berichte hinzu, die aber nicht überprüft werden konnten.",
+    "today": "Morgawr ist ein gutes Beispiel dafür, wie eine moderne Legende entsteht. Es gibt einen Roman über das Wesen, und Fans suchen die Küste immer noch nach ihm ab.",
+    "think_about_it": "Wie kann man herausfinden, ob ein Foto von einem Ungeheuer echt ist?"
+   },
+   "en": {
+    "summary": "Morgawr is a supposed sea serpent in Falmouth Bay in Cornwall. Its name means »sea giant« in Cornish.",
+    "origin_and_history": "According to the legend Morgawr was first seen in 1975. In 1976 the local newspaper, the Falmouth Packet, received photos from a »Mary F.«, and fishermen reported a sighting off Lizard Point. Folklorists suspect that a man named Tony Shiels invented the story; a study from 2022 calls it a hoax.",
+    "stories_and_traits": "It is described as an animal with a long neck and black or brown skin. Some versions make it up to 18 metres long. More reports followed later, but none could be checked.",
+    "today": "Morgawr is a good example of how a modern legend is born. There is a novel about the creature, and fans still search the coast for it.",
+    "think_about_it": "How could you find out whether a photo of a monster is real?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Morgawr_(folklore)"],
+  "korrekturen": "Entwurf (Falmouth, 1976, »Meeresriese«) bestätigt. Ergänzt: Fotos der »Mary F.« in der Lokalzeitung, Verdacht auf Tony Shiels, Studie 2022 (Scherz). Die Wikipedia-Seite »Morgawr« ist eine Begriffsklärung; gelesen wurde »Morgawr (folklore)«. Die Namensbedeutung stammt aus dem Entwurf und passt zum Kornischen, ist aber auf der gelesenen Seite nicht ausdrücklich bestätigt.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Was vermuten Volkskundler über die Geschichte von Morgawr?", "en": "What do folklorists suspect about the story of Morgawr?" },
+    "antworten": { "de": ["Dass sie ein Scherz war", "Dass es ein verirrter Wal war", "Dass sie aus dem Mittelalter stammt"], "en": ["That it was a hoax", "That it was a lost whale", "That it dates from the Middle Ages"] }
+   },
+   {
+    "frage": { "de": "Wie wird Morgawr meist beschrieben?", "en": "How is Morgawr usually described?" },
+    "antworten": { "de": ["Mit langem Hals und dunkler Haut", "Mit acht Armen und Saugnäpfen", "Mit Flügeln und Federn"], "en": ["With a long neck and dark skin", "With eight arms and suckers", "With wings and feathers"] }
+   }
+  ],
+  "spur": {
+   "de": "In der Hafenkneipe zeigt jemand ein verwackeltes Foto von etwas Langem im Wasser und schwört, es sei echt.",
+   "en": "In the harbour pub someone shows a blurry photo of something long in the water and swears it is real."
+  },
+  "gruss": {
+   "de": "Na, hast du deine Kamera dabei? Heute zeige ich mich mal.",
+   "en": "Well, did you bring your camera? Today I'll show myself."
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich habe einen Hals, aber keinen Kopf. Was bin ich?",
+    "en": "I have a neck but no head. What am I?"
+   },
+   "antworten": { "de": ["Eine Flasche", "Ein Schal", "Eine Schlange"], "en": ["A bottle", "A scarf", "A snake"] },
+   "geloest": {
+    "de": "Eine Flasche! Ich dagegen habe beides, einen langen Hals und einen Kopf.",
+    "en": "A bottle! I, on the other hand, have both: a long neck and a head."
+   },
+   "falsch": {
+    "de": "Blubb, nein. Etwas aus Glas, das manchmal im Meer treibt.",
+    "en": "Blub, no. Something made of glass that sometimes drifts in the sea."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "glashtyn": {
+  "name": { "de": "Glashtyn", "en": "Glashtyn" },
+  "hintergrund": {
+   "de": "Wasserpferd oder Kobold der Isle of Man. In Menschengestalt verraten ihn seine Pferdeohren.",
+   "en": "Water horse or goblin of the Isle of Man. In human form his horse's ears give him away."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Glashtyn ist ein Wasserwesen aus der Volkskunde der Isle of Man in der Irischen See. Mal wird er als Wasserpferd, mal als haariger Kobold beschrieben.",
+    "origin_and_history": "Der Name kommt vielleicht von einem keltischen Wort für »Bach«. Die Schreibweise »glashtin« steht in einem manx-englischen Wörterbuch von 1835. Der Geschichtsschreiber Joseph Train beschrieb ihn 1845 als Wasserpferd, das aus dem Meer kam.",
+    "stories_and_traits": "Es heißt, der Glashtyn könne sich in einen hübschen jungen Mann verwandeln. Seine Pferdeohren verraten ihn aber. In einer Geschichte aus Scarlett erkennt eine junge Frau namens Kirree die Ohren eines Fremden und wird gerettet, als ein Hahn kräht. Andere Erzählungen sagen, seine Hufe zeigten rückwärts.",
+    "today": "Train meinte, der Glashtyn sei verschwunden, seit die einheimischen Ponys mit anderen Pferden gekreuzt wurden. Heute kennt man ihn vor allem aus Büchern über die Sagen der Insel.",
+    "think_about_it": "Warum spielen in so vielen Sagen kleine Erkennungszeichen wie Ohren oder Hufe eine große Rolle?"
+   },
+   "en": {
+    "summary": "The glashtyn is a water creature from the folklore of the Isle of Man in the Irish Sea. Sometimes it is described as a water horse, sometimes as a hairy goblin.",
+    "origin_and_history": "The name may come from a Celtic word for »stream«. The spelling »glashtin« appears in a Manx-English dictionary from 1835. The historian Joseph Train described it in 1845 as a water horse that came out of the sea.",
+    "stories_and_traits": "It is said that the glashtyn could turn into a handsome young man. But his horse's ears gave him away. In a tale from Scarlett a young woman named Kirree notices a stranger's ears and is saved when a rooster crows. Other tales say his hooves pointed backwards.",
+    "today": "Train thought the glashtyn had vanished once the native ponies were cross-bred with other horses. Today it is known mainly from books on the island's legends.",
+    "think_about_it": "Why do small giveaway signs like ears or hooves play such a big role in so many legends?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Glashtyn"],
+  "korrekturen": "Entwurf »lockt Reiter ins Meer« ist auf der gelesenen Seite nicht belegt (das ist eher ein Motiv anderer Wasserpferde wie des Kelpie) und wurde weggelassen. Belegt: Wasserpferd oder haariger Kobold, Pferdeohren in Menschengestalt, Scarlett-Geschichte, Train 1845. Die Quellen widersprechen sich teilweise (Verwechslung mit dem Glashan).",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": { "de": "Was verrät den Glashtyn, wenn er wie ein Mensch aussieht?", "en": "What gives the glashtyn away when he looks like a person?" },
+    "antworten": { "de": ["Seine Pferdeohren", "Seine nassen Füße", "Sein grüner Bart"], "en": ["His horse's ears", "His wet feet", "His green beard"] }
+   },
+   {
+    "frage": { "de": "Was rettet Kirree in der Geschichte aus Scarlett?", "en": "What saves Kirree in the tale from Scarlett?" },
+    "antworten": { "de": ["Ein krähender Hahn", "Ein bellender Hund", "Eine läutende Glocke"], "en": ["A crowing rooster", "A barking dog", "A ringing bell"] }
+   }
+  ],
+  "spur": {
+   "de": "Die Leute vom Hafen sagen, ein Fremder mit seltsam spitzen Ohren sei abends am Strand gesehen worden.",
+   "en": "The harbour folk say a stranger with oddly pointed ears was seen on the beach in the evening."
+  },
+  "gruss": {
+   "de": "Guten Abend. Starr nicht so auf meine Ohren!",
+   "en": "Good evening. Stop staring at my ears!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "finfolk": {
+  "name": { "de": "Finfolk", "en": "Finfolk" },
+  "hintergrund": {
+   "de": "Gestaltwandelndes Meeresvolk aus Orkney. Im Winter leben sie im Unterwasserpalast Finfolkaheem, im Sommer auf der Insel Hildaland.",
+   "en": "Shape-shifting sea folk from Orkney. In winter they live in the undersea palace Finfolkaheem, in summer on the island Hildaland."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Finfolk sind ein geheimnisvolles Meeresvolk aus der Volkskunde der Orkney-Inseln. Sie können ihre Gestalt wandeln und holen sich Menschen als Ehepartner.",
+    "origin_and_history": "Die Geschichten stammen aus Orkney vor der Nordküste Schottlands. Viel davon ist durch moderne Sammlungen wie das Buch von Ernest Marwick (1975) und die Heimatseite Orkneyjar bekannt. Alte schriftliche Belege nennt die gelesene Quelle nicht.",
+    "stories_and_traits": "Ein Finman soll groß und dünn sein, mit ernstem, düsterem Gesicht, und in sieben Ruderschlägen bis Norwegen rudern können. Die Finfolk entführen der Sage nach Fischer und bringen sie auf ihre Sommerinsel Hildaland, die unsichtbar oder im Nebel verborgen ist. Wer ihnen eine Silbermünze zuwirft, soll entkommen können. Kreuze aus Kreide oder Teer an Booten sollen sie fernhalten.",
+    "today": "Viele Leute sehen in der echten Insel Eynhallow das sagenhafte Hildaland, doch das ist umstritten. Schriftsteller wie George Mackay Brown haben die Finfolk in ihre Geschichten aufgenommen.",
+    "think_about_it": "Warum erzählt man sich gerade auf Inseln, die oft im Nebel liegen, von unsichtbaren Inseln?"
+   },
+   "en": {
+    "summary": "The Finfolk are a mysterious sea people from the folklore of the Orkney Islands. They can change shape and take humans as husbands or wives.",
+    "origin_and_history": "The tales come from Orkney off the north coast of Scotland. Much of it is known from modern collections such as Ernest Marwick's book (1975) and the heritage website Orkneyjar. The source I read gives no old written records.",
+    "stories_and_traits": "A Finman is said to be tall and thin with a stern, gloomy face, and able to row to Norway in seven strokes. In the legends the Finfolk carry off fishermen to their summer island Hildaland, which is invisible or hidden in fog. Throwing them a silver coin is said to help you escape. Crosses of chalk or tar on boats are said to keep them away.",
+    "today": "Many people believe the real island of Eynhallow is the legendary Hildaland, but this is disputed. Writers such as George Mackay Brown have used the Finfolk in their stories.",
+    "think_about_it": "Why might people on islands that often lie in fog tell stories about invisible islands?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Finfolk"],
+  "korrekturen": "Entwurf bestätigt (Gestaltwandler, Entführungen, verborgene Insel). Ergänzt: Finfolkaheem und Hildaland, Silbermünze, Kreidekreuz, Eynhallow (umstritten). Die Seite hat wenige Einzelbelege und stützt sich vor allem auf Orkneyjar und Marwick.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": { "de": "Womit soll man den Finfolk entkommen können?", "en": "What is said to help you escape the Finfolk?" },
+    "antworten": { "de": ["Mit einer Silbermünze", "Mit einer Handvoll Salz", "Mit einem Lied"], "en": ["With a silver coin", "With a handful of salt", "With a song"] }
+   },
+   {
+    "frage": { "de": "Wie heißt die Sommerinsel der Finfolk?", "en": "What is the name of the Finfolk's summer island?" },
+    "antworten": { "de": ["Hildaland", "Avalon", "Tír na nÓg"], "en": ["Hildaland", "Avalon", "Tír na nÓg"] }
+   }
+  ],
+  "spur": {
+   "de": "Ein Fischer behauptet, im Nebel eine Insel gesehen zu haben, die es auf keiner Karte gibt.",
+   "en": "A fisherman claims to have seen an island in the fog that is on no map."
+  },
+  "gruss": {
+   "de": "Sieben Ruderschläge bis Norwegen, und nur einer bis zu dir.",
+   "en": "Seven strokes to Norway, and only one to you."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "olharapo": {
+  "name": { "de": "Olharapo", "en": "Olharapo" },
+  "hintergrund": {
+   "de": "Einäugiger Riese aus portugiesischen Märchen mit einem großen Auge mitten auf der Stirn, ähnlich einem Zyklopen.",
+   "en": "One-eyed giant from Portuguese folk tales with one large eye in the middle of his forehead, much like a cyclops."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Der Olharapo ist ein Riese aus portugiesischen Märchen. Er hat nur ein einziges großes Auge mitten auf der Stirn und erinnert damit an die Zyklopen der griechischen Sagen.",
+    "origin_and_history": "Der Volkskundler Alexandre Parafita fand ihn vor allem in Märchen aus Trás-os-Montes im Nordosten Portugals. Auch das Buch »Bestiário Tradicional Português« (2016) beschreibt ihn. Es gibt auch eine weibliche Form, die Olharapa, und den verwandten Olhapim.",
+    "stories_and_traits": "In den Märchen ist der Olharapo ein gefährlicher Riese, vor dem man sich hüten muss. Aus der Gegend von Vinhais stammt das Sprichwort: »Im Land der Olhapins ist König, wer zwei Augen hat.« Das ist eine Umkehrung des bekannten Spruchs »Unter den Blinden ist der Einäugige König«.",
+    "today": "Der Olharapo ist wenig bekannt. Er gehört zu den Wesen, die Volkskundler in Portugal heute sammeln, damit die alten Märchen nicht vergessen werden.",
+    "think_about_it": "Warum gibt es wohl in vielen Ländern Geschichten über einäugige Riesen?"
+   },
+   "en": {
+    "summary": "The olharapo is a giant from Portuguese folk tales. He has only one large eye in the middle of his forehead, which makes him resemble the Cyclopes of Greek legend.",
+    "origin_and_history": "The folklorist Alexandre Parafita found him mainly in tales from Trás-os-Montes in north-eastern Portugal. The book »Bestiário Tradicional Português« (2016) also describes him. There is also a female form, the olharapa, and the related olhapim.",
+    "stories_and_traits": "In the tales the olharapo is a dangerous giant to beware of. From the area of Vinhais comes the proverb: »In the land of the olhapins, whoever has two eyes is king.« It turns around the well-known saying »In the land of the blind, the one-eyed man is king«.",
+    "today": "The olharapo is little known. He is one of the beings that folklorists in Portugal collect today so that the old tales are not forgotten.",
+    "think_about_it": "Why might so many countries have stories about one-eyed giants?"
+   }
+  },
+  "quellen": ["https://pt.wikipedia.org/wiki/Olharapo"],
+  "korrekturen": "Entwurf »furchtbares Meeresungeheuer der Algarve« ist falsch: Laut gelesener Quelle ist der Olharapo ein einäugiger Riese aus Märchen, vor allem aus Trás-os-Montes (Nordosten, Binnenland). Ein Bezug zum Meer ist nicht belegt; die Einordnung der Karte in die Region Meer sollte überdacht werden. Dünne Quelle: kurzer Wikipedia-Stub ohne Einzelnachweise. »Menschenfresser« (antropófago) bewusst weggelassen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": { "de": "Wie viele Augen hat der Olharapo?", "en": "How many eyes does the olharapo have?" },
+    "antworten": { "de": ["Eines, mitten auf der Stirn", "Drei, im Dreieck angeordnet", "Gar keines"], "en": ["One, in the middle of his forehead", "Three, set in a triangle", "None at all"] }
+   },
+   {
+    "frage": { "de": "Aus welcher Gegend Portugals stammen vor allem die Märchen vom Olharapo?", "en": "Which part of Portugal do most tales of the olharapo come from?" },
+    "antworten": { "de": ["Aus Trás-os-Montes im Nordosten", "Von der Insel Madeira", "Aus der Hauptstadt Lissabon"], "en": ["From Trás-os-Montes in the north-east", "From the island of Madeira", "From the capital, Lisbon"] }
+   }
+  ],
+  "spur": {
+   "de": "Ein Hirte erzählt von einem riesigen Kerl, der ihn mit nur einem Auge angestarrt habe.",
+   "en": "A shepherd tells of a huge fellow who stared at him with just one eye."
+  },
+  "gruss": {
+   "de": "Zwei Augen? Wie unpraktisch. Mir reicht eins, um dich zu sehen!",
+   "en": "Two eyes? How impractical. One is enough for me to see you!"
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ },
+ "colapesce": {
+  "name": { "de": "Colapesce", "en": "Colapesce" },
+  "hintergrund": {
+   "de": "Junge aus Sizilien, der wie ein Fisch taucht. Er soll unter Messina eine bröckelnde Säule stützen, auf der die Insel ruht.",
+   "en": "Sicilian boy who dives like a fish. He is said to hold up a crumbling column beneath Messina on which the island rests."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Colapesce, auf Deutsch etwa »Nikolaus der Fisch«, ist der Held einer Sage aus Sizilien. Er schwimmt und taucht so gut, dass er halb zum Fisch geworden ist.",
+    "origin_and_history": "Die Sage ist sehr alt: Schon im 12. Jahrhundert schrieben Walter Map und Gervasius von Tilbury über einen Taucher namens Nikolaus. Die bekanntesten Fassungen stammen aus Palermo und Messina; ähnliche Geschichten gibt es auf Mallorca und in Katalonien.",
+    "stories_and_traits": "Ein König, in einer Fassung Kaiser Friedrich II., stellt Colapesce auf die Probe und wirft einen goldenen Becher oder eine Krone ins Meer. Colapesce holt sie herauf und berichtet, dass Sizilien auf drei Säulen ruht, von denen eine brüchig ist. Beim letzten Tauchgang kehrt er nicht zurück. Es heißt, er bleibe unten und stütze die Säule, damit die Insel nicht versinkt.",
+    "today": "Die Geschichte von Colapesce wird in Sizilien bis heute erzählt. Friedrich Schillers Ballade »Der Taucher« (1797) beruht möglicherweise auf ihr, und es gibt Bilderbücher über ihn.",
+    "think_about_it": "Colapesce opfert sich für seine Insel. Wie erklärt die Sage vielleicht, warum die Erde in Sizilien manchmal bebt?"
+   },
+   "en": {
+    "summary": "Colapesce, roughly »Nicholas the Fish«, is the hero of a Sicilian legend. He swims and dives so well that he has become half fish.",
+    "origin_and_history": "The legend is very old: in the 12th century Walter Map and Gervase of Tilbury already wrote about a diver called Nicholas. The best-known versions come from Palermo and Messina; similar tales exist in Mallorca and Catalonia.",
+    "stories_and_traits": "A king, in one version Emperor Frederick II, tests Colapesce by throwing a golden cup or a crown into the sea. Colapesce brings it up and reports that Sicily rests on three columns, one of which is crumbling. On his last dive he does not come back. It is said that he stays below and holds up the column so that the island does not sink.",
+    "today": "The story of Colapesce is still told in Sicily today. Friedrich Schiller's ballad »The Diver« (1797) may be based on it, and there are picture books about him.",
+    "think_about_it": "Colapesce sacrifices himself for his island. How might the legend explain why the earth sometimes shakes in Sicily?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Colapesce"],
+  "korrekturen": "Entwurf bestätigt. Ergänzt: Erwähnungen im 12. Jahrhundert (Walter Map, Gervasius von Tilbury), Fassungen aus Palermo und Messina, Friedrich II., Bezug zu Schillers »Der Taucher« (laut Quelle nur möglich). Die Frage nach Erdbeben ist eine Denkfrage, keine Aussage der Quelle.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "help",
+  "quiz": [
+   {
+    "frage": { "de": "Worauf ruht Sizilien laut Colapesce?", "en": "According to Colapesce, what does Sicily rest on?" },
+    "antworten": { "de": ["Auf drei Säulen", "Auf dem Rücken eines Wals", "Auf einem Vulkan aus Glas"], "en": ["On three columns", "On the back of a whale", "On a volcano of glass"] }
+   },
+   {
+    "frage": { "de": "Was wirft der König in einer Fassung ins Meer, um Colapesce zu prüfen?", "en": "In one version, what does the king throw into the sea to test Colapesce?" },
+    "antworten": { "de": ["Einen goldenen Becher", "Einen Anker", "Sein Schwert"], "en": ["A golden cup", "An anchor", "His sword"] }
+   }
+  ],
+  "spur": {
+   "de": "Die Fischer von Messina sagen, ein Junge tauche dort so tief, dass er schon halb ein Fisch sei.",
+   "en": "The fishermen of Messina say a boy dives there so deep that he is already half a fish."
+  },
+  "gruss": {
+   "de": "Hallo von unten! Ich kann nicht lange bleiben, die Säule hält sich nicht von allein.",
+   "en": "Hello from down below! I can't stay long, the column won't hold itself up."
+  },
+  "raetsel": null,
+  "hilfe": {
+   "gegenstand": "laterne",
+   "bitte": {
+    "de": "Da unten bei der Säule ist es stockdunkel. Kannst du mir eine Laterne leihen, damit ich die Risse sehe?",
+    "en": "Down by the column it's pitch dark. Could you lend me a lantern so I can see the cracks?"
+   },
+   "dank": {
+    "de": "Jetzt sehe ich alles! Keine Sorge, ich halte die Insel fest.",
+    "en": "Now I can see everything! Don't worry, I'll hold the island steady."
+   }
+  },
+  "gespraech": null
+ },
+ "fata-morgana": {
+  "name": { "de": "Fata Morgana", "en": "Fata Morgana" },
+  "hintergrund": {
+   "de": "Luftspiegelung über der Straße von Messina, die Schlösser in der Luft zeigt. Man schrieb sie der Fee Morgana zu.",
+   "en": "Mirage over the Strait of Messina that shows castles in the air. People credited it to the fairy Morgana."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Fata Morgana ist eine besondere Luftspiegelung, die Dinge am Horizont verzerrt, gestapelt oder auf dem Kopf zeigt. Ihr Name bedeutet »die Fee Morgana«.",
+    "origin_and_history": "Über der Straße von Messina zwischen Sizilien und dem Festland sah man schon in der Antike solche Spiegelungen. Die Menschen dort schrieben sie der Fee Morgana zu, die aus den Sagen um König Artus als Zauberin bekannt ist. Das englische Wort ist seit 1818 belegt.",
+    "stories_and_traits": "Bei einer Fata Morgana erscheinen über dem Meer Türme, Schlösser oder ganze Städte, die gar nicht da sind. Man glaubte, die Fee locke Seeleute damit in die Irre. In Wahrheit entsteht das Bild, wenn warme Luft über kalter Luft liegt und das Licht dadurch gebogen wird.",
+    "today": "Fata Morganen sieht man auch in Polargebieten und über großen Seen. Manche Inseln, die früher auf Seekarten standen und nie gefunden wurden, könnten Fata Morganen gewesen sein. Im Deutschen sagt man »Fata Morgana« auch für eine Hoffnung, die sich als Täuschung herausstellt.",
+    "think_about_it": "Wie kannst du herausfinden, ob du etwas wirklich siehst oder ob deine Augen getäuscht werden?"
+   },
+   "en": {
+    "summary": "A Fata Morgana is a special mirage that shows things on the horizon distorted, stacked or upside down. Its name means »the fairy Morgana«.",
+    "origin_and_history": "Over the Strait of Messina between Sicily and the mainland such mirages were seen even in ancient times. People there credited them to the fairy Morgana, known from the legends of King Arthur as an enchantress. The English word is recorded from 1818.",
+    "stories_and_traits": "In a Fata Morgana, towers, castles or whole cities appear above the sea that are not really there. People believed the fairy used them to lead sailors astray. In truth the image forms when warm air lies over cold air and bends the light.",
+    "today": "Fata Morganas are also seen in polar regions and over large lakes. Some islands that once appeared on sea charts and were never found may have been Fata Morganas. People also use the word for a hope that turns out to be an illusion.",
+    "think_about_it": "How can you find out whether you really see something or whether your eyes are being fooled?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Fata_Morgana_(mirage)"],
+  "korrekturen": "Entwurf bestätigt (Straße von Messina, Fee Morgana). Ergänzt: physikalische Erklärung (Inversion), Phantominseln (laut Quelle nur vermutet), englischer Erstbeleg 1818. Dass die Fee Seeleute in die Irre locke, ist eine verbreitete Deutung und als »man glaubte« gekennzeichnet; die Quelle spricht von »Feenschlössern in der Luft«. Der deutsche Sprachgebrauch ist allgemeines Wissen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "riddle",
+  "quiz": [
+   {
+    "frage": { "de": "Was bedeutet der Name »Fata Morgana«?", "en": "What does the name »Fata Morgana« mean?" },
+    "antworten": { "de": ["Die Fee Morgana", "Das Morgenrot", "Das tote Meer"], "en": ["The fairy Morgana", "The red dawn", "The dead sea"] }
+   },
+   {
+    "frage": { "de": "Wie entsteht eine Fata Morgana wirklich?", "en": "How does a Fata Morgana really form?" },
+    "antworten": { "de": ["Warme Luft liegt über kalter Luft und biegt das Licht", "Nebel reflektiert das Mondlicht", "Salz in der Luft leuchtet im Dunkeln"], "en": ["Warm air lies over cold air and bends the light", "Fog reflects the moonlight", "Salt in the air glows in the dark"] }
+   }
+  ],
+  "spur": {
+   "de": "Die Seeleute schwören, über dem Wasser habe eine Stadt mit Türmen geschwebt, und eine Stunde später sei sie verschwunden gewesen.",
+   "en": "The sailors swear a city with towers was floating above the water, and an hour later it was gone."
+  },
+  "gruss": {
+   "de": "Siehst du mich? Oder glaubst du nur, mich zu sehen?",
+   "en": "Do you see me? Or do you only think you see me?"
+  },
+  "raetsel": {
+   "frage": {
+    "de": "Ich bin im Wasser, aber ich werde nie nass. Ich mache alles nach, was du tust, aber ich habe keinen eigenen Willen. Was bin ich?",
+    "en": "I am in the water, but I never get wet. I copy everything you do, but I have no will of my own. What am I?"
+   },
+   "antworten": { "de": ["Dein Spiegelbild", "Ein Fisch", "Eine Welle"], "en": ["Your reflection", "A fish", "A wave"] },
+   "geloest": {
+    "de": "Dein Spiegelbild! Auch ich bin nur ein Bild aus Licht, und doch glauben die Leute an mich.",
+    "en": "Your reflection! I too am only a picture made of light, and yet people believe in me."
+   },
+   "falsch": {
+    "de": "Nein. Schau genauer hin, was dich da aus dem Wasser ansieht.",
+    "en": "No. Look more closely at what is looking back at you from the water."
+   }
+  },
+  "hilfe": null,
+  "gespraech": null
+ },
+ "siren": {
+  "name": { "de": "Sirenen", "en": "Sirens" },
+  "hintergrund": {
+   "de": "Vogelfrauen aus der griechischen Sage, deren Gesang Seeleute anlockt. Fischschwänze bekamen sie erst im Mittelalter.",
+   "en": "Bird-women from Greek myth whose song lures sailors. They only got fish tails in the Middle Ages."
+  },
+  "wiki": {
+   "de": {
+    "summary": "Die Sirenen sind Wesen aus der griechischen Mythologie, die mit ihrem Gesang Seeleute anlocken. In der Antike stellte man sie als Vögel mit Frauenköpfen dar.",
+    "origin_and_history": "Zuerst erwähnt Homer sie in der Odyssee; dort sind es zwei, und er beschreibt ihr Aussehen nicht. Ab dem 7. Jahrhundert v. Chr. zeigen Bilder sie als Vögel mit menschlichem Kopf. Meist gelten sie als Töchter des Flussgottes Acheloos und einer Muse. Erst im Mittelalter wurden sie oft mit Fischschwanz gezeigt, ähnlich wie Meerjungfrauen.",
+    "stories_and_traits": "Odysseus wollte den Gesang hören, ohne in Gefahr zu geraten. Auf Rat der Zauberin Kirke verstopften seine Männer ihre Ohren mit Wachs und banden ihn an den Mast. Die Argonauten kamen an den Sirenen vorbei, weil der Sänger Orpheus lauter und schöner spielte als sie. Einmal sollen die Sirenen die Musen zu einem Wettsingen herausgefordert und verloren haben.",
+    "today": "Das Martinshorn von Polizei und Feuerwehr heißt nach ihnen Sirene. Ein »Sirenengesang« ist bis heute ein verlockendes Angebot, das gefährlich sein kann.",
+    "think_about_it": "Odysseus ließ sich festbinden, um einer Versuchung zu widerstehen. Welche Tricks helfen dir, wenn etwas sehr verlockend ist?"
+   },
+   "en": {
+    "summary": "The Sirens are beings from Greek mythology who lure sailors with their song. In ancient times they were shown as birds with women's heads.",
+    "origin_and_history": "Homer mentions them first in the Odyssey; there are two, and he does not describe their looks. From the 7th century BC images show them as birds with human heads. They are usually called daughters of the river god Achelous and a Muse. Only in the Middle Ages were they often shown with fish tails, like mermaids.",
+    "stories_and_traits": "Odysseus wanted to hear the song without being in danger. On the advice of the sorceress Circe, his men plugged their ears with wax and tied him to the mast. The Argonauts got past the Sirens because the singer Orpheus played louder and more beautifully than they sang. Once the Sirens are said to have challenged the Muses to a singing contest and lost.",
+    "today": "Warning sirens on police cars and fire engines are named after them. A »siren song« is still something tempting that may be dangerous.",
+    "think_about_it": "Odysseus had himself tied up to resist a temptation. What tricks help you when something is very tempting?"
+   }
+  },
+  "quellen": ["https://en.wikipedia.org/wiki/Siren_(mythology)"],
+  "korrekturen": "Entwurf bestätigt (Vogelfrauen, Fischschwanz erst später). Genauer: Homer beschreibt kein Aussehen; Vogelbilder ab dem 7. Jh. v. Chr.; Fischschwänze in Texten ab etwa dem 8. Jh. n. Chr. »Tod der Seeleute« nur angedeutet. Die Herleitung des Wortes »Sirene« für das Warngerät ist allgemeines Wissen. Nur der erste Teil der langen Seite wurde wörtlich gelesen.",
+  "fsk": null,
+  "fsk_grund": "",
+  "begegnung": "duel",
+  "quiz": [
+   {
+    "frage": { "de": "Womit verstopften die Männer des Odysseus ihre Ohren?", "en": "What did Odysseus's men plug their ears with?" },
+    "antworten": { "de": ["Mit Wachs", "Mit Seetang", "Mit Wolle"], "en": ["With wax", "With seaweed", "With wool"] }
+   },
+   {
+    "frage": { "de": "Wie wurden die Sirenen in der Antike meist dargestellt?", "en": "How were the Sirens usually shown in ancient times?" },
+    "antworten": { "de": ["Als Vögel mit Frauenköpfen", "Als Frauen mit Fischschwanz", "Als Schlangen mit Flügeln"], "en": ["As birds with women's heads", "As women with fish tails", "As snakes with wings"] }
+   }
+  ],
+  "spur": {
+   "de": "Die Seeleute stopfen sich Wachs in die Ohren, bevor sie an den Klippen vorbeifahren, und keiner will sagen, warum.",
+   "en": "The sailors stuff wax in their ears before they sail past the cliffs, and nobody will say why."
+  },
+  "gruss": {
+   "de": "Komm näher, Reisender, hör nur ein einziges Lied …",
+   "en": "Come closer, traveller, listen to just one song ..."
+  },
+  "raetsel": null,
+  "hilfe": null,
+  "gespraech": null
+ }
+}
