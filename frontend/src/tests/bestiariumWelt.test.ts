@@ -383,8 +383,8 @@ describe("Kartenlimit: Trainer der Stufe, jede Karte kostet mehr (1, 2, 4, 8, 12
     expect(stufeVon(voll).nr).toBe(1);
     expect(kartenLimit(voll)).toBe(18);
     expect(fortschritt(voll)).toMatchObject({ limit: 18, leute: 16, hueter: 2, voll: true, naechste: null });
-    expect(aufstieg(voll)).toMatchObject({ fehlt: 1 });
-    const geselle = { ...voll, hueter: ["village", "forest", "mythic_forest"] };
+    expect(aufstieg(voll)).toMatchObject({ fehlt: 2 });   // der dritte Hüter und die Stufenprüfung
+    const geselle = { ...voll, hueter: ["village", "forest", "mythic_forest", "pruefung:1"] };
     expect(stufeVon(geselle).nr).toBe(2);
     expect(kartenLimit(geselle)).toBe(18);                                           // die neue Stufe beginnt bei 18; die 16 Trainer der ersten zählen nicht mehr
     expect(fortschritt(geselle)).toMatchObject({ leute: 0, naechste: 1, voll: false });
@@ -587,7 +587,7 @@ describe("Verliese: mit dem Deck hinein, Begegnungen werden schwerer, im Innerst
         if (v.spass) expect(v.karten).toBe(Math.max(4, von - 2));
         else { expect(v.karten).toBeGreaterThanOrEqual(von); expect(v.karten).toBeLessThanOrEqual(bis); groessen.add(v.karten); }
       }
-      expect(Math.min(...groessen), `Stufe ${stufe}`).toBeLessThanOrEqual(von + 1);
+      expect(Math.min(...groessen), `Stufe ${stufe}`).toBeLessThanOrEqual(von + Math.ceil((bis - von) * 0.1) + 1);   // Dreisterne-Wesen im Innersten: nie die kleinsten
       expect(Math.max(...groessen), `Stufe ${stufe}`).toBeGreaterThanOrEqual(bis - 2);
     }
   });
@@ -635,7 +635,8 @@ describe("Verliese: mit dem Deck hinein, Begegnungen werden schwerer, im Innerst
       zahl[v.schwere]++;
       jeSchwere[v.schwere].push(v.karten);
       // das Duell im Innersten: normal und schwer auf deiner Stufe, episch eine, legendär zwei darüber
-      expect(v.rang).toBe(1 + (v.schwere === "legendaer" ? 2 : v.schwere === "episch" ? 1 : 0));
+      // (ein Dreisterne-Wesen spielt eine Stufe höher, außer bei legendären Verliesen, die schon zwei darüber liegen)
+      expect(v.rang).toBe(Math.min(5, 1 + (v.schwere === "legendaer" ? 2 : v.schwere === "episch" ? 1 : 0) + (v.schwere !== "legendaer" && (v.boss.sterne >= 3 || v.legendaer) ? 1 : 0)));
       expect(verliesFuer(welt.saat, region, st.nr, st.art, wesenIn(region), mal, 1)).toEqual(v);   // fest je Welt, Stelle, Besuch und Stufe
     }
     for (const x of SCHWEREN) expect(zahl[x], x).toBeGreaterThan(0);

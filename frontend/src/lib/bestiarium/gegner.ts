@@ -3,7 +3,7 @@
  * so viele Karten wie das Deck der Stufe, siehe stufen.ts) und einen Schwerpunkt, einen Wert, auf den sein Deck setzt. Den Schwerpunkt
  * erfährt man: Trainer sagen ihn selbst, bei Wesen steckt er im Gerücht. Wer sein Deck darauf abstimmt, hat es leichter.
  */
-import { KARTEN, WERTE, type Karte, type Text, type Wert } from "./daten";
+import { KARTEN, SPIELBARE_REGIONEN, WERTE, type Karte, type Text, type Wert } from "./daten";
 import { besterWert, ORTE, type OrtArt, type Stufe as KiStufe } from "./duell";
 import { gebietStufe, GEBIET_STUFE, stufeNr, type StufeNr } from "./stufen";
 import { DORFLEUTE, regionVon, STADT } from "./welt";
@@ -154,10 +154,8 @@ export const trainerBesiegt = (liste: string[] | undefined, key: string): boolea
  * Gebiet der Stufe 2, also spielt sie als Stufe 3. Die Stufe des Gebiets selbst steht in stufen.ts (GEBIET_STUFE).
  */
 export const HUETER_RANG: Record<string, StufeNr> = Object.fromEntries(
-  Object.keys(GEBIET_STUFE).map(r => [r, Math.min(5, GEBIET_STUFE[r] + 1) as StufeNr]),
+  [...new Set([...Object.keys(GEBIET_STUFE), ...SPIELBARE_REGIONEN])].map(r => [r, Math.min(5, gebietStufe(r) + 1) as StufeNr]),   // Kulturdörfer: eine Stufe über dem Dorf (kulturStufe)
 );
-// Hüter der Kulturdörfer: eine Stufe über dem Dorf
-for (const region of Object.keys(KULTUR_LEUTE)) HUETER_RANG[region] = Math.min(5, kulturStufe(region) + 1) as StufeNr;
 
 /**
  * Wie tief eine Region liegt (für Verliese: Material und Fundstellen werden mit der Tiefe besser). Das ist die frühere Staffelung der

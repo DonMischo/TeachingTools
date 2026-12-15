@@ -38,7 +38,7 @@ describe("Unterwelt (Stufe 5)", () => {
 
   it("braucht für Stufe 5 alle Hüter der Stufen darunter, nicht den eigenen", () => {
     const darunter = SPIELBARE_REGIONEN.filter(r => !r.startsWith("village_") && gebietStufe(r) < 5);
-    expect(STUFEN[4].ab).toBe(darunter.length);
+    expect(STUFEN[4].ab).toBe(darunter.length + 4);   // dazu die vier Stufenprüfungen
     expect(darunter).not.toContain(UNTERWELT);
     expect(STUFEN.map(s => s.ab)).toEqual([...STUFEN.map(s => s.ab)].sort((a, b) => a - b));
   });

@@ -11,7 +11,7 @@ describe("Schmiede", () => {
     }
   });
   it("Schmieden verbraucht Zutaten und Taler und legt das neue Stück in die Tasche", () => {
-    const s = { ...leererStand(), taler: 100, tasche: ["eisenbarren", "eisenbarren", "eisenbarren", "lederstreifen", "lederstreifen", "kiesel"] };
+    const s = { ...leererStand(), taler: 100, tasche: ["eisenbarren", "eisenbarren", "eisenbarren", "eisenbarren", "eisenbarren", "lederstreifen", "lederstreifen", "lederstreifen", "silbererz", "silbererz", "kiesel"] };
     expect(rezeptFehlt(s, REZEPTE.find(r => r.id === "stahlhandschuhe")!)).toEqual([]);
     const n = schmieden(s, "stahlhandschuhe");
     expect(n.tasche.sort()).toEqual(["kiesel", "stahlhandschuhe"]);
@@ -21,7 +21,9 @@ describe("Schmiede", () => {
     expect(schmieden({ ...s, taler: 5 }, "stahlhandschuhe").tasche.length).toBe(s.tasche.length);
   });
   it("Das starke Stück braucht das schwächere; ein angelegter Vorgänger wird dabei abgelegt", () => {
-    let s: Stand = { ...leererStand(), taler: 400, tasche: ["stahlhandschuhe", "drachenschuppe", "drachenschuppe"] };
+    // episch: drei magische Stücke derselben Art und ein besonderer Stoff
+    expect(rezeptFehlt({ ...leererStand(), taler: 400, tasche: ["stahlhandschuhe", "stahlhandschuhe", "drachenschuppe"] }, REZEPTE.find(r => r.id === "schuppenhandschuhe")!).map(f => f.id)).toEqual(["stahlhandschuhe"]);
+    let s: Stand = { ...leererStand(), taler: 400, tasche: ["stahlhandschuhe", "stahlhandschuhe", "stahlhandschuhe", "drachenschuppe"] };
     s = anlegen(s, "stahlhandschuhe");
     expect(duellBonus(s).arena).toBe(2);
     s = schmieden(s, "schuppenhandschuhe");
@@ -80,10 +82,10 @@ describe("Preise und Seltenes: teuer, selten und erst in höheren Stufen", () =>
     const anfang = stufe([]);
     expect(sortiment("schaetze", anfang, TAG)).toEqual([]);                                   // Stufe 1: noch nichts Episches
     expect(sortiment("ausruestung", anfang, TAG).every(id => DINGE[id].seltenheit === "ungewoehnlich")).toBe(true);
-    const geselle = stufe(["village", "forest", "mythic_forest"]);
+    const geselle = stufe(["village", "forest", "mythic_forest", "pruefung:1"]);
     expect(sortiment("schaetze", geselle, TAG).every(id => DINGE[id].seltenheit !== "legendaer")).toBe(true);
     const meister = stufe(["village", "forest", "mythic_forest", "dark_forest", "castle", "graveyard"]);
-    const spaet = stufe(["village", "forest", "mythic_forest", "dark_forest", "castle", "graveyard", "waters", "moor", "caves"]);
+    const spaet = stufe(["village", "forest", "mythic_forest", "dark_forest", "castle", "graveyard", "waters", "moor", "caves", "pruefung:1", "pruefung:2", "pruefung:3"]);
     const tage = Array.from({ length: 60 }, (_, i) => sortiment("schaetze", spaet, TAG + i * 86_400_000));
     expect(tage.some(l => l.length === 0 || l.length < 5)).toBe(true);                       // nicht alles zugleich
     expect(new Set(tage.map(l => l.join())).size).toBeGreaterThan(5);                         // das Angebot wechselt

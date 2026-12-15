@@ -187,8 +187,8 @@ export function verliesFuer(saat: string, region: string, nr: number, art: Bioto
   const reihePasst = reihe.some(passt) ? reihe.filter(passt) : reihe;
   const boss = reihePasst[((mal % reihePasst.length) + reihePasst.length) % reihePasst.length];
   const dreiSterne = !spass && (boss.sterne >= 3 || boss.begegnung === "legendary_duel");
-  // Verliese mit einem Dreisterne-Wesen im Innersten sind schwerer: mindestens mittlere Größe und Stärke, Legenden noch mehr
-  const ziel = spass ? 0 : dreiSterne ? Math.max(zielRoh, boss.begegnung === "legendary_duel" ? 0.7 : 0.5 + 0.3 * zielRoh) : zielRoh;
+  // Verliese mit einem Dreisterne-Wesen im Innersten sind schwerer: Größe und Stärke der Angreifer beginnen nie ganz unten (ein Zehntel statt Null), Legenden noch höher
+  const ziel = spass ? 0 : dreiSterne ? Math.max(0.1 + 0.9 * zielRoh, boss.begegnung === "legendary_duel" ? 0.6 : 0) : zielRoh;
   const haupt = besterWert(boss), neben = zweiterWert(boss);
   const legendaer = boss.begegnung === "legendary_duel";
 
@@ -221,8 +221,7 @@ export function verliesFuer(saat: string, region: string, nr: number, art: Bioto
   const summeHaupt = alle.reduce((n, k) => n + k.werte[haupt], 0), summeNeben = alle.reduce((n, k) => n + k.werte[neben], 0);
   const anspruch = alle.reduce((n, k) => n + raumWert(k, haupt, neben), 0);
   const wertung = anspruch / Math.max(1, hoechst);
-  let schwere: Schwere = spass ? "normal" : schwereVon(wertung);
-  if (dreiSterne && SCHWEREN.indexOf(schwere) < SCHWEREN.indexOf("schwer")) schwere = "schwer";   // nie »normal« mit einem Dreisterne-Wesen im Innersten
+  const schwere: Schwere = spass ? "normal" : schwereVon(wertung);
   // Das Duell im Innersten: normal und schwer auf deiner Stufe (gleich viele Karten), episch eine, legendär zwei Stufen darüber
   // (ein Dreisterne-Wesen spielt eine Stufe höher als der Schwerere ihm sonst gäbe: die Spielerin braucht ihre besten Karten)
   const rang = Math.min(5, meine.nr + (schwere === "legendaer" ? 2 : schwere === "episch" ? 1 : 0) + (dreiSterne && schwere !== "legendaer" ? 1 : 0)) as StufeNr;
