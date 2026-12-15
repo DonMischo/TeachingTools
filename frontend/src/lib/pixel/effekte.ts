@@ -9,12 +9,14 @@
  * Farben kommen in die Palette. Kein Weichzeichnen: nächster Nachbar und Dither, damit es Pixelgrafik bleibt.
  */
 import { karteBilder } from "./karte";
-import { hexZuRgb, MAX_BILDER, MAX_FARBEN, rgbZuHex, type Projekt } from "./dokument";
+import { hexZuRgb, MAX_BILDER, MAX_EBENEN, MAX_FARBEN, neueId, rgbZuHex, type Projekt } from "./dokument";
+import { blitzLinie, flug, schleife, schwarm, zufall } from "./teilchen";
 
-export type EffektGruppe = "teleport" | "heilen" | "zauberkreis";
+export type EffektGruppe = "teleport" | "heilen" | "zauberkreis" | "elemente";
 export type Effekt = "smear" | "scan" | "glitch" | "crt" | "himmelsprung" | "rauchschritt"
   | "pluszeichen" | "heilzahl" | "minzglanz" | "bodenkreis" | "lebensbalken" | "lichtstrahl"
-  | "runenring" | "wabengitter" | "doppelring" | "lichtsaeule" | "siegel" | "funkenspirale";
+  | "runenring" | "wabengitter" | "doppelring" | "lichtsaeule" | "siegel" | "funkenspirale"
+  | "feuer" | "wasser" | "eis" | "blitz";
 
 export interface EffektDef {
   id: Effekt; gruppe: EffektGruppe; icon: string; label: string; text: string;
@@ -24,6 +26,8 @@ export interface EffektDef {
   bilder: number; dauer: number;
   /** hat eine Richtung (nach rechts, umschaltbar nach links) */
   richtung?: boolean;
+  /** läuft als nahtlose Schleife (Bild n wäre wieder Bild 1) */
+  schleife?: boolean;
 }
 
 const MINZE = "#5ee6b0", GOLD = "#ffcc4d";
@@ -46,6 +50,10 @@ export const EFFEKTE: EffektDef[] = [
   { id: "lichtsaeule", gruppe: "zauberkreis", icon: "🌟", label: "Lichtsäule", farbe: GOLD, bilder: 12, dauer: 60, text: "Der Kreis lädt sich auf, dann schießt eine Säule aus Licht hoch und wird schmaler (Pillar of Light)." },
   { id: "siegel", gruppe: "zauberkreis", icon: "🔮", label: "Siegel", farbe: "#b07cff", bilder: 10, dauer: 50, text: "Ein Siegel aus 13 × 13 Pixeln fällt von oben und stempelt sich platt auf den Boden, 1,7-fach breit gequetscht (Sigil Stamp)." },
   { id: "funkenspirale", gruppe: "zauberkreis", icon: "✴️", label: "Funkenspirale", farbe: GOLD, bilder: 12, dauer: 50, text: "36 Funken drehen sich in drei Spiralarmen zu einem Ring auf, der weiterkreist (Particle Spiral)." },
+  { id: "feuer", gruppe: "elemente", icon: "🔥", label: "Feuer", farbe: "#ff7a2e", bilder: 12, dauer: 70, schleife: true, text: "Flammenzungen steigen um die Figur auf, werden kleiner und dunkler; nahtlose Schleife (Fackel, Lagerfeuer, brennende Figur)." },
+  { id: "wasser", gruppe: "elemente", icon: "💧", label: "Wasser", farbe: "#4fa8ff", bilder: 12, dauer: 80, schleife: true, text: "Blasen schweben wackelnd nach oben, dazwischen springen Tropfen; nahtlose Schleife (unter Wasser, Regen, Brunnen)." },
+  { id: "eis", gruppe: "elemente", icon: "❄️", label: "Eis", farbe: "#8fe3ff", bilder: 10, dauer: 60, text: "Die Figur friert mit Reif an, Eissplitter platzen nach außen und fallen, am Boden bildet sich Frost (Frost Burst)." },
+  { id: "blitz", gruppe: "elemente", icon: "⚡", label: "Blitz", farbe: "#ffe85e", bilder: 10, dauer: 50, text: "Ein zackiger Blitz schlägt von oben in die Figur, sie blitzt weiß auf, Funken sprühen (Lightning Strike). Jedes Bild zuckt anders." },
 ];
 
 /** Abschnitte je Gruppe: `tag` hängt am Namen des Tags, `name` steht in der Auswahl */
@@ -53,7 +61,9 @@ export const PHASEN: Record<EffektGruppe, { id: string; tag: string; name: strin
   teleport: [{ id: "weg", tag: "weg", name: "verschwinden" }, { id: "an", tag: "an", name: "erscheinen" }],
   heilen: [{ id: "heilen", tag: "", name: "heilen" }],
   zauberkreis: [{ id: "auf", tag: "auf", name: "aufbauen" }, { id: "kreisen", tag: "kreisen", name: "kreisen (Schleife)" }],
+  elemente: [{ id: "spiel", tag: "", name: "abspielen" }],
 };
+const SCHLEIFE = [{ id: "kreisen", tag: "", name: "Schleife" }];
 export type PhasenWahl = "beide" | "erste" | "zweite";
 
 /** Einstellungen eines Effekts (Teil der Bewegungs-Optionen) */
@@ -62,7 +72,7 @@ export interface EffektWahl { farbe?: string; phasen?: PhasenWahl; zahl?: number
 export const istEffekt = (art: string): art is Effekt => EFFEKTE.some(e => e.id === art);
 export const effektDef = (art: Effekt) => EFFEKTE.find(e => e.id === art)!;
 export function effektPhasen(art: Effekt, wahl: PhasenWahl = "beide") {
-  const alle = PHASEN[effektDef(art).gruppe];
+  const def = effektDef(art), alle = def.schleife ? SCHLEIFE : PHASEN[def.gruppe];
   return alle.length < 2 || wahl === "beide" ? alle : [alle[wahl === "erste" ? 0 : 1]];
 }
 
@@ -77,6 +87,7 @@ const ROLLEN: Record<Effekt, Rolle[]> = {
   bodenkreis: ["haupt", "hell"], lebensbalken: ["haupt", "hell", "dunkel", "weiss"], lichtstrahl: ["haupt", "hell", "weiss"],
   runenring: ["haupt", "hell", "weiss"], wabengitter: ["haupt", "hell", "weiss"], doppelring: ["haupt", "hell", "weiss"],
   lichtsaeule: ["haupt", "hell", "weiss"], siegel: ["haupt", "hell", "weiss", "rauch", "rauchDunkel"], funkenspirale: ["haupt", "hell", "weiss"],
+  feuer: ["haupt", "hell", "dunkel", "weiss"], wasser: ["haupt", "hell", "dunkel", "weiss"], eis: ["haupt", "hell", "dunkel", "weiss"], blitz: ["haupt", "hell", "dunkel", "weiss"],
 };
 /** Ersatz, wenn ohne Projekt gemalt wird (Tests, Vorschau): Palettenplätze 1…6 */
 export const STANDARD_FARBEN: EffektFarben = { haupt: 1, hell: 2, dunkel: 3, weiss: 4, rauch: 5, rauchDunkel: 6 };
@@ -156,12 +167,6 @@ const rein = (u: number) => { u = klemm(u); return u * u; };
 /** von a nach b; bei u ≥ 1 genau b (keine Rundungsreste, damit Schleifen nahtlos passen) */
 const mix = (a: number, b: number, u: number) => (u >= 1 ? b : a + (b - a) * u);
 const RAD = Math.PI / 180;
-/** fester Zufall 0…1 aus zwei Zahlen */
-function zufall(a: number, b = 0) {
-  let x = Math.imul(a + 0x632be5ab, 0x9e3779b1) ^ Math.imul(b + 0x85ebca6b, 0xc2b2ae35);
-  x ^= x >>> 15; x = Math.imul(x, 0x2c1b3c6d); x ^= x >>> 12; x = Math.imul(x, 0x297a2d39); x ^= x >>> 15;
-  return (x >>> 0) / 4294967296;
-}
 /** Schlüsselwerte (Zeit, Wert) weich verbunden */
 function kurve(keys: [number, number][], t: number) {
   for (let i = 1; i < keys.length; i++) {
@@ -745,10 +750,111 @@ const funkenspirale: Bau = (z, r, phase, t) => {
   return { hinten: m => malen(m, false), vorn: m => malen(m, true) };
 };
 
+/** Farbe einer Flamme nach Alter u: weiß → hell → Hauptton → dunkel */
+const flammenFarbe = (f: EffektFarben, u: number) => (u < 0.18 ? f.weiss : u < 0.42 ? f.hell : u < 0.78 ? f.haupt : f.dunkel);
+const kleckse = (m: Maler, x: number, y: number, rad: number, c: number, a: number) => { if (rad < 1.2) m.p(x, y, c, a); else m.scheibe(x, y, rad, c, a); };
+
+const feuer: Bau = (z, r, _p, t) => {
+  const { f, held: H } = r, hoch = mass(r, 64, 5), gross = mass(r, 5, 1.5);
+  const malen = (m: Maler, vorn: boolean) => schleife(t, 1, 24, 31, 0.7, (u, _i, w) => {
+    if ((w(1) < 0.4) !== vorn) return;
+    const x = H.x0 + w(2) * H.b + Math.sin((u * 1.5 + w(4)) * Math.PI * 2) * mass(r, 3, 1) * u;
+    const y = H.y0 + H.h * (0.4 + 0.55 * w(3)) - hoch * (0.3 + 0.7 * w(5)) * raus(u);
+    kleckse(m, x, y, gross * (1 - u) * (0.55 + 0.6 * w(6)), flammenFarbe(f, u), u > 0.85 ? (1 - u) / 0.15 : 1);
+  });
+  return { hinten: m => malen(m, false), vorn: m => malen(m, true) };
+};
+
+const wasser: Bau = (z, r, _p, t) => {
+  const { f, held: H } = r, steig = Math.max(6, H.h * 1.05), g = mass(r, 800, 4);
+  const blasen = (m: Maler, vorn: boolean) => schleife(t, 1, 10, 41, 0.8, (u, _i, w) => {
+    if ((w(7) < 0.5) !== vorn) return;
+    const rad = mass(r, 2 + 4 * w(4), 1), x = H.x0 + w(1) * H.b + Math.sin((u * 2 + w(2)) * Math.PI * 2) * mass(r, 3, 1);
+    const y = H.y1 - H.h * 0.1 * w(3) - steig * (0.55 + 0.45 * w(5)) * raus(u);
+    if (u > 0.9) {   // platzt: vier Tröpfchen
+      const e = (u - 0.9) / 0.1;
+      for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) m.p(x + dx * (rad + e * 2), y + dy * (rad + e * 2), f.hell, 1 - e);
+      return;
+    }
+    if (rad < 1.5) { m.p(x, y, f.hell); return; }
+    m.ellipse(x, y, rad, rad, f.haupt);
+    m.p(x - rad * 0.45, y - rad * 0.45, f.weiss);
+  });
+  const tropfen = (m: Maler) => schleife(t, 1, 8, 53, 0.35, (u, _i, w) => {
+    const [x, y] = flug(H.cx + (w(1) - 0.5) * H.b, H.y0 + H.h * 0.1, (w(2) - 0.5) * mass(r, 50, 2), -mass(r, 120, 4) * (0.7 + 0.3 * w(3)), u * 0.3, g);
+    m.p(x, y, f.hell); m.p(x, y + 1, f.haupt, 1 - u * 0.5);
+  });
+  return { hinten: m => blasen(m, false), vorn: m => { blasen(m, true); tropfen(m); } };
+};
+
+const eis: Bau = (z, r, _p, t) => {
+  const { w, f, held: H } = r, K = bodenKreis(r, 44, 0.3), reif = 0.5 * glatt(abschnitt(t, 0, 0.25));
+  const splitter = (m: Maler) => {
+    if (t < 0.12) return;
+    const u = abschnitt(t, 0.12, 1);
+    schwarm(14, 5, (i, wu) => {
+      const g = (i / 14) * 2 * Math.PI + wu(1) * 0.4, sp = mass(r, 80, 3) * (0.6 + 0.6 * wu(2));
+      const [x, y] = flug(H.cx, H.my, Math.cos(g) * sp, Math.sin(g) * sp - mass(r, 30, 1), u * 0.9, mass(r, 280, 6), 2);
+      punkt(m, x, y, i % 3 === 0 && H.h >= 24, f.weiss, f.hell);
+      if (u < 0.75) m.p(x - Math.cos(g), y - Math.sin(g), f.haupt, 1 - u);
+    });
+  };
+  return {
+    held: reif > 0 ? umgefaerbt(z, w, f.hell, reif) : undefined,
+    hinten: m => {
+      const e = raus(abschnitt(t, 0.1, 0.5));
+      m.scheibe(K.cx, K.cy, K.rx * e, f.hell, 0.45 * (1 - 0.6 * abschnitt(t, 0.6, 1)), K.ry * e);
+      m.ellipse(K.cx, K.cy, K.rx * e, K.ry * e, f.haupt);
+      schein(m, r.maske, f.haupt, reif * 1.6);
+    },
+    vorn: m => {
+      splitter(m);
+      for (const [px, py, tp] of [[0.2, 0.2, 0.3], [0.75, 0.45, 0.5], [0.4, 0.7, 0.7]]) {
+        const d = Math.abs(t - tp);
+        if (d < 0.09) plus(m, Math.round(H.x0 + px * H.b), Math.round(H.y0 + py * H.h), d < 0.04 ? 2 : 1, f.weiss, f.weiss, 1);
+      }
+    },
+  };
+};
+
+const blitz: Bau = (z, r, _p, t, k) => {
+  const { w, f, held: H } = r, ziel: [number, number] = [H.cx, H.y0 + H.h * 0.12];
+  const bolzen = (m: Maler) => {
+    if (t < 0.04 || t > 0.6) return;
+    const start: [number, number] = [ziel[0] + (zufall(k, 1) - 0.5) * H.b * 0.8, 0];
+    const strich = (pts: [number, number][], dick: boolean) => {
+      for (let i = 1; i < pts.length; i++) {
+        if (dick) for (const dx of [-1, 1]) m.linie(pts[i - 1][0] + dx, pts[i - 1][1], pts[i][0] + dx, pts[i][1], f.hell, 0.7);
+        m.linie(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1], dick ? f.haupt : f.weiss);
+      }
+    };
+    const hauptBolzen = blitzLinie(start[0], start[1], ziel[0], ziel[1], k * 7 + 1, 0.16, 5);
+    const mitte = hauptBolzen[Math.floor(hauptBolzen.length / 2)], seite = zufall(k, 2) < 0.5 ? -1 : 1;
+    const ast = blitzLinie(mitte[0], mitte[1], mitte[0] + seite * H.b * 0.7, mitte[1] + H.h * 0.35, k * 7 + 2, 0.2, 4);
+    for (const dick of [true, false]) { strich(hauptBolzen, dick && H.h >= 24); if (t < 0.45) strich(ast, dick && H.h >= 24); }
+  };
+  const funken = (m: Maler) => {
+    if (t < 0.1) return;
+    const u = abschnitt(t, 0.1, 0.9);
+    schwarm(12, 9, (i, wu) => {
+      const g = -Math.PI * (0.05 + 0.9 * wu(1)), sp = mass(r, 70, 3) * (0.5 + 0.7 * wu(2));
+      const [x, y] = flug(ziel[0], ziel[1] + H.h * 0.1, Math.cos(g) * sp, Math.sin(g) * sp, u * 0.8, mass(r, 320, 6), 1.5);
+      m.p(x, y, u < 0.4 ? f.weiss : f.haupt, u > 0.7 ? 1 - (u - 0.7) / 0.3 : 1);
+    });
+  };
+  const blitzt = t >= 0.08 && t < 0.2 ? 1 : t >= 0.2 && t < 0.4 ? 0.5 : 0;
+  return {
+    held: blitzt ? umgefaerbt(z, w, blitzt === 1 ? f.weiss : f.hell, blitzt) : undefined,
+    hinten: m => { if (blitzt === 1) schein(m, r.maske, f.haupt, 1); if (t >= 0.04 && t < 0.12) m.scheibe(ziel[0], ziel[1], mass(r, 10, 2), f.hell, 0.35); },
+    vorn: m => { bolzen(m); funken(m); },
+  };
+};
+
 const BAUTEN: Record<Effekt, Bau> = {
   smear, scan, glitch, crt, himmelsprung, rauchschritt,
   pluszeichen, heilzahl, minzglanz, bodenkreis, lebensbalken, lichtstrahl,
   runenring, wabengitter, doppelring, lichtsaeule, siegel, funkenspirale,
+  feuer, wasser, eis, blitz,
 };
 
 /**
@@ -794,5 +900,73 @@ export function effektEinfuegen(p: Projekt, bild: number, ebenen: string[], art:
   for (const t of p.tags) { if (t.von > bild) t.von += N - 1; if (t.bis >= bild) t.bis += N - 1; }
   karteBilder(p, v => (v > bild ? v + N - 1 : v));
   phasen.forEach((ph, i) => p.tags.push({ name: def.label.toLowerCase() + (ph.tag ? " " + ph.tag : ""), von: bild + i * n, bis: bild + (i + 1) * n - 1 }));
+  return N;
+}
+
+/**
+ * Zwischenbilder: hinter jedem der Bilder von…bis−1 kommen `m` Kopien (alle Ebenen, gleiche Dauer). So hat ein
+ * Effekt, der über die gewählten Bilder läuft, mehr Schritte; die Kopien lassen sich danach einzeln übermalen.
+ * Tags, die beide Nachbarn enthalten, wachsen mit. Gibt die Zahl neuer Bilder zurück (weniger, wenn kein Platz ist).
+ */
+export function zwischenbilder(p: Projekt, von: number, bis: number, m: number): number {
+  const luecken = bis - von;
+  m = Math.max(0, Math.min(Math.floor(m), luecken > 0 ? Math.floor((MAX_BILDER - p.bilder.length) / luecken) : 0));
+  if (!m) return 0;
+  for (let j = bis - 1; j >= von; j--) {
+    p.bilder.splice(j + 1, 0, ...Array.from({ length: m }, () => ({ dauer: p.bilder[j].dauer })));
+    for (const e of p.ebenen) p.zellen[e.id].splice(j + 1, 0, ...Array.from({ length: m }, () => p.zellen[e.id][j].slice()));
+    for (const t of p.tags) { if (t.von > j) t.von += m; if (t.bis > j) t.bis += m; }
+    karteBilder(p, v => (v > j ? v + m : v));
+  }
+  return m * luecken;
+}
+
+/**
+ * Effekt über vorhandene Bilder `von`…`bis` legen (statt neue zu erzeugen): jedes Bild behält seine gemalte
+ * Figur, der Effekt läuft über die ganze Strecke (t verteilt sich auf die Bilder) und folgt der Figur Bild für
+ * Bild. Teleport mit zwei Abschnitten teilt die Strecke in der Mitte. Gemalt wird auf eine neue Ebene »Effekt«
+ * (oder auf `malEbene`, wenn keine mehr hineinpasst), die gemalte Figur bleibt darunter unberührt.
+ * Gibt die Zahl der Bilder zurück, 0 wenn die Strecke für die Abschnitte zu kurz ist.
+ */
+export function effektAufBereich(p: Projekt, von: number, bis: number, ebenen: string[], art: Effekt, o: EffektWahl, malEbene?: string): number {
+  const def = effektDef(art), phasen = effektPhasen(art, o.phasen), N = bis - von + 1;
+  if (N < 2 * phasen.length || von < 0 || bis >= p.bilder.length) return 0;
+  const f = effektFarben(p.palette, art, o.farbe ?? def.farbe);
+  const eigene = p.ebenen.length < MAX_EBENEN;
+  let mal: string;
+  if (eigene) {
+    mal = neueId();
+    p.ebenen.push({ id: mal, name: "Effekt", sichtbar: true, deckkraft: 1 });
+    p.zellen[mal] = p.bilder.map(() => new Uint8Array(p.breite * p.hoehe));
+  } else mal = malEbene && ebenen.includes(malEbene) ? malEbene : ebenen[0];
+  const sprite = p.ebenen.filter(e => e.id !== (eigene ? mal : ""));
+  const quelle = (id: string, b: number) => p.zellen[id][b].slice();
+  let b0 = von;
+  phasen.forEach((ph, i) => {
+    const n = Math.floor(N / phasen.length) + (i < N % phasen.length ? 1 : 0);
+    for (let k = 0; k < n; k++) {
+      const b = b0 + k;
+      const sichtbar = sprite.filter(e => e.sichtbar).map(e => quelle(e.id, b));
+      const r = effektRahmen(sichtbar.length ? sichtbar : ebenen.map(id => quelle(id, b)), p.breite, p.hoehe, f, o);
+      // Teleport muss die gemalte Figur selbst verändern (weg/an); ohne eigene Ebene geht alles in die gewählten Ebenen
+      if (!eigene || def.gruppe === "teleport") {
+        for (const e of sprite) if (ebenen.includes(e.id)) p.zellen[e.id][b] = effektBild(art, ph.id, quelle(e.id, b), r, k, n, !eigene && e.id === mal);
+      }
+      if (eigene) {
+        const leerZelle = new Uint8Array(p.breite * p.hoehe);
+        if (def.gruppe === "teleport") p.zellen[mal][b] = effektBild(art, ph.id, leerZelle, r, k, n, true);
+        else {
+          // Die Figur (alle sichtbaren Ebenen) bleibt unberührt; was der Effekt an ihr ändert (Aufblitzen, Reif), liegt auf der Effekt-Ebene darüber
+          const figur = leerZelle.slice();
+          for (const z of sichtbar) for (let i = 0; i < figur.length; i++) if (z[i]) figur[i] = z[i];
+          const res = effektBild(art, ph.id, figur, r, k, n, true);
+          for (let i = 0; i < res.length; i++) if (res[i] === figur[i]) res[i] = 0;
+          p.zellen[mal][b] = res;
+        }
+      }
+    }
+    p.tags.push({ name: def.label.toLowerCase() + (ph.tag ? " " + ph.tag : ""), von: b0, bis: b0 + n - 1 });
+    b0 += n;
+  });
   return N;
 }

@@ -17,7 +17,7 @@ import {
 } from "@/lib/pixel/werkzeuge";
 import { gif } from "@/lib/pixel/export";
 import { BEWEGUNGEN, BEWEGUNGS_GRUPPEN, bewegungEinfuegen, STANDARD_BEWEGUNG, WAFFEN, WAFFEN_START, type BewegungsOptionen } from "@/lib/pixel/animation";
-import { EFFEKTE, heldIn, PHASEN, type PhasenWahl } from "@/lib/pixel/effekte";
+import { effektAufBereich, EFFEKTE, heldIn, istEffekt, PHASEN, zwischenbilder, type PhasenWahl } from "@/lib/pixel/effekte";
 import { farbrampe, neuerModifier, type Modifier } from "@/lib/pixel/modifier";
 import { bereichSchieben, bilderEinfuegen, einbacken, inselnOrdnen, inselnZuBildern, sheetZuBildern } from "@/lib/pixel/befehle";
 import { bildCanvas, bildDateiLesen, dateiname, herunterladen, pngVon, rgbaCanvas, sheetPng, vorschauPng } from "./leinwand";
@@ -1303,10 +1303,24 @@ export default function Editor({ id, name: name0, daten, geteilt: geteilt0, nurL
       {dlg.element}
       {bewegungOffen && !nurLesen && <Fenster titel="🎬 Bewegung erzeugen" breite="max-w-3xl" schliessen={() => setBewegungOffen(false)}>
         <BewegungsFeld p={p} bild={bildOk} frei={MAX_BILDER - p.bilder.length + 1}
+          bereich={[Math.min(...bereich, p.bilder.length - 1), Math.min(Math.max(...bereich), p.bilder.length - 1)]}
           waffeEbene={auswahl.current && p.ebenen.length < MAX_EBENEN ? () => auswahlAufEbene("Waffe") : undefined}
-          los={(o, alle, dauer) => {
+          los={(o, alle, dauer, auf) => {
             const art = BEWEGUNGEN.find(b => b.id === o.art)!;
             let n = 0;
+            const eart = o.art;
+            if (auf && istEffekt(eart)) {
+              // Effekt über die gewählten Bilder: Zwischenbilder einfügen, dann den Effekt über die ganze Strecke legen
+              const [a, b] = [Math.min(...bereich), Math.max(...bereich)];
+              aendern(() => {
+                const bis = b + zwischenbilder(p, a, b, auf.zwischen);
+                n = effektAufBereich(p, a, bis, alle ? p.ebenen.map(e => e.id) : [ebeneOk], eart, o, ebeneOk);
+                for (let k = a; k <= bis && n; k++) p.bilder[k].dauer = dauer;
+              });
+              if (!n) return setFehler("Der Effekt braucht mindestens zwei Bilder je Abschnitt. Wähle mehr Bilder oder füge Zwischenbilder ein.");
+              setBild(a); setBereich([a, a + n - 1]); setAbspielen(true); setBewegungOffen(false);
+              return;
+            }
             aendern(() => {
               n = bewegungEinfuegen(p, bildOk, alle ? p.ebenen.map(e => e.id) : [ebeneOk], o, dauer, art.label.toLowerCase(), ebeneOk);
               // Waffe auf eigener Ebene: in jedem Bild des Schwungs eine Trefferbox um die Waffe
@@ -1748,10 +1762,19 @@ function exportEintraege(p: Projekt, name: string, bild: number, melde?: (text: 
 }
 
 /** Bewegung aus dem aktuellen Bild: Art, Bilderzahl, Werte, Ebenen */
-function BewegungsFeld({ p, bild, waffeEbene, frei, los }: { p: Projekt; bild: number; waffeEbene?: () => void; frei: number; los: (o: BewegungsOptionen, alleEbenen: boolean, dauer: number) => void }) {
+function BewegungsFeld({ p, bild, bereich, waffeEbene, frei, los }: {
+  p: Projekt; bild: number; waffeEbene?: () => void; frei: number;
+  /** gewählte Bilder der Zeitleiste (Shift+Klick), von…bis */
+  bereich: [number, number];
+  /** `auf`: Effekt über die gewählten Bilder legen, mit so vielen Zwischenbildern je Lücke */
+  los: (o: BewegungsOptionen, alleEbenen: boolean, dauer: number, auf?: { zwischen: number }) => void;
+}) {
   const [o, setO] = useState<BewegungsOptionen>({ ...STANDARD_BEWEGUNG, farbBis: Math.min(4, p.palette.length) });
   const [alle, setAlle] = useState(false);
   const [dauer, setDauer] = useState(100);
+  const [aufBereich, setAufBereich] = useState(true);
+  const [zwischen, setZwischen] = useState(0);
+  const [von, bis] = bereich, mehrere = bis > von;
   const art = BEWEGUNGEN.find(b => b.id === o.art)!;
   const effekt = EFFEKTE.find(e => e.id === o.art);
   const phasen = effekt ? PHASEN[effekt.gruppe] : [];
@@ -1759,6 +1782,8 @@ function BewegungsFeld({ p, bild, waffeEbene, frei, los }: { p: Projekt; bild: n
   // füllt die Figur (alle sichtbaren Ebenen) die Leinwand fast aus, ist für Licht und Ringe kein Platz
   const held = effekt ? heldIn(p.ebenen.filter(e => e.sichtbar).map(e => p.zellen[e.id][bild]), p.breite, p.hoehe) : null;
   const eng = !!held && !held.leer && (held.b > p.breite * 0.6 || held.h > p.hoehe * 0.6);
+  const auf = !!effekt && mehrere && aufBereich;
+  const zuWenig = auf ? (bis - von + 1) + zwischen * (bis - von) < 2 * abschnitte : frei < 2 * abschnitte;
   const waehle = (id: BewegungsOptionen["art"]) => {
     const e = EFFEKTE.find(x => x.id === id);
     if (e) { setO({ ...o, art: id, bilder: e.bilder, farbe: e.farbe, phasen: "beide" }); setDauer(e.dauer); }
@@ -1791,7 +1816,7 @@ function BewegungsFeld({ p, bild, waffeEbene, frei, los }: { p: Projekt; bild: n
         <button className="chip" disabled={!waffeEbene} title={waffeEbene ? "die Auswahl aus diesem Bild auf eine neue Ebene »Waffe« legen" : "erst die Waffe auswählen"} onClick={waffeEbene}>✂️ Auswahl → Ebene »Waffe«</button>
       </div>}
       <div className="flex flex-wrap gap-3 items-center">
-        {zahl(abschnitte > 1 ? "Bilder je Abschnitt" : "Bilder", o.bilder, v => setO({ ...o, bilder: v }), 2, Math.max(2, Math.min(32, Math.floor(frei / abschnitte))))}
+        {!auf && zahl(abschnitte > 1 ? "Bilder je Abschnitt" : "Bilder", o.bilder, v => setO({ ...o, bilder: v }), 2, Math.max(2, Math.min(32, Math.floor(frei / abschnitte))))}
         {zahl("Dauer (ms)", dauer, setDauer, 20, 2000, 10)}
         {o.art === "verschieben" && <>{zahl("dx", o.dx, v => setO({ ...o, dx: v }), -256, 256)}{zahl("dy", o.dy, v => setO({ ...o, dy: v }), -256, 256)}
           <Haken an={o.umlauf} setze={v => setO({ ...o, umlauf: v })} titel="was hinausgleitet, kommt gegenüber wieder herein">Umlauf</Haken></>}
@@ -1822,9 +1847,16 @@ function BewegungsFeld({ p, bild, waffeEbene, frei, los }: { p: Projekt; bild: n
         {o.art === "heilzahl" && zahl("Zahl", o.zahl ?? 30, v => setO({ ...o, zahl: v }), 0, 9999)}
         {effekt?.richtung && <Haken an={!!o.links} setze={v => setO({ ...o, links: v })} titel="sonst nach rechts">nach links</Haken>}
         <Haken an={alle} setze={setAlle} titel="sonst bewegt sich nur die aktive Ebene, die anderen bleiben stehen">alle Ebenen</Haken>
-        <button className="btn-primary py-1" disabled={frei < 2 * abschnitte} onClick={() => los(o, alle, dauer)}>Erzeugen</button>
+        <button className="btn-primary py-1" disabled={zuWenig} onClick={() => los(o, alle, dauer, auf ? { zwischen } : undefined)}>{auf ? `Auf Bilder ${von + 1}–${bis + 1} anwenden` : "Erzeugen"}</button>
       </div>
-      {frei < 2 * abschnitte && <p className="text-xs text-bad">Es passen keine weiteren Bilder hinein (höchstens {MAX_BILDER}).</p>}
+      {effekt && mehrere && <div className="flex flex-wrap items-center gap-3 text-xs rounded border border-line px-2 py-1">
+        <Haken an={aufBereich} setze={setAufBereich} titel="sonst entstehen neue Bilder hinter dem aktuellen Bild">Auf die gewählten Bilder {von + 1}–{bis + 1} anwenden</Haken>
+        {aufBereich && <>
+          {zahl("Zwischenbilder je Lücke", zwischen, setZwischen, 0, Math.max(0, Math.min(4, Math.floor(frei / Math.max(1, bis - von)))))}
+          <span className="text-muted flex-1">Die gemalten Bilder bleiben, der Effekt läuft darüber auf einer neuen Ebene »Effekt« und folgt der Figur. Zwischenbilder sind Kopien des Bilds davor – du kannst sie danach übermalen. Die Dauer oben gilt dann für alle Bilder der Strecke.</span>
+        </>}
+      </div>}
+      {zuWenig && <p className="text-xs text-bad">{auf ? "Für diesen Effekt reichen die gewählten Bilder nicht (je Abschnitt mindestens zwei, ggf. Zwischenbilder einfügen)." : `Es passen keine weiteren Bilder hinein (höchstens ${MAX_BILDER}).`}</p>}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { neuesProjekt } from "@/lib/pixel/dokument";
 import { bewegungEinfuegen, bewegungsBild, BEWEGUNGEN, STANDARD_BEWEGUNG } from "@/lib/pixel/animation";
-import { EFFEKTE, effektBild, effektFarben, effektPhasen, effektRahmen, heldIn, PHASEN, STANDARD_FARBEN, type Effekt } from "@/lib/pixel/effekte";
+import { effektAufBereich, zwischenbilder, EFFEKTE, effektBild, effektFarben, effektPhasen, effektRahmen, heldIn, PHASEN, STANDARD_FARBEN, type Effekt } from "@/lib/pixel/effekte";
 
 // Leinwand 64×64, Figur 12×24 mit zwei Farben (7 und 8), Füße auf Zeile 52
 const W = 64, H = 64;
@@ -17,9 +17,10 @@ const leer = (a: Uint8Array) => a.every(v => v === 0);
 const nach = (g: string) => EFFEKTE.filter(e => e.gruppe === g).map(e => e.id);
 
 describe("Pixel-Studio: Effekte", () => {
-  it("18 Effekte in drei Gruppen, alle in der Auswahl", () => {
-    expect(EFFEKTE).toHaveLength(18);
+  it("22 Effekte in vier Gruppen, alle in der Auswahl", () => {
+    expect(EFFEKTE).toHaveLength(22);
     for (const g of ["teleport", "heilen", "zauberkreis"]) expect(nach(g)).toHaveLength(6);
+    expect(nach("elemente")).toEqual(["feuer", "wasser", "eis", "blitz"]);
     for (const e of EFFEKTE) expect(BEWEGUNGEN.find(b => b.id === e.id)?.gruppe).toBe(e.gruppe);
   });
 
@@ -87,6 +88,94 @@ describe("Pixel-Studio: Effekte", () => {
       const ph = effektPhasen(id)[0].id, b = bild(id, ph, 7, 8);
       expect(z.every((v, i) => !v || b[i] === v), id).toBe(true);
     }
+  });
+
+  it("Elemente: Feuer und Wasser sind nahtlose Schleifen, Eis und Blitz laufen einmal ab", () => {
+    for (const id of ["feuer", "wasser"] as Effekt[]) {
+      expect(effektPhasen(id).map(x => x.id)).toEqual(["kreisen"]);
+      for (const n of [6, 12]) {
+        expect(gleich(bild(id, "kreisen", n, n), bild(id, "kreisen", 0, n)), `${id} n=${n}`).toBe(true);
+        expect(gleich(bild(id, "kreisen", 2, n), bild(id, "kreisen", 0, n)), `${id} bewegt sich`).toBe(false);
+      }
+    }
+    for (const id of ["eis", "blitz"] as Effekt[]) {
+      expect(effektPhasen(id).map(x => x.id)).toEqual(["spiel"]);
+      expect(gleich(bild(id, "spiel", 4, 10), figur()), `${id} zeigt in der Mitte etwas`).toBe(false);
+    }
+  });
+
+  it("Elemente: Blitz kommt von oben in die Figur und zuckt in jedem Bild anders; gleiche Eingabe gibt gleiches Bild", () => {
+    const b = bild("blitz", "spiel", 3, 10), oben = [...b.subarray(0, 4 * W)];
+    expect(oben.some(v => v === STANDARD_FARBEN.weiss || v === STANDARD_FARBEN.haupt)).toBe(true);
+    expect(gleich(bild("blitz", "spiel", 3, 10), b)).toBe(true);
+    expect(gleich(bild("blitz", "spiel", 4, 10), b)).toBe(false);
+  });
+
+  it("Elemente: Eis friert die Figur an (Hellton) und lässt Splitter fliegen", () => {
+    const b = bild("eis", "spiel", 5, 10);
+    expect([...b].filter(v => v === STANDARD_FARBEN.hell).length).toBeGreaterThan(20);
+    expect(b.some((v, i) => v && !figur()[i] && ((i % W < 25 || i % W > 38) && ((i / W) | 0) < 50)), "Splitter außerhalb der Figur").toBe(true);
+  });
+
+  it("Elemente: Schweif und Funken bleiben im Bild und der Effekt malt nur Farben der Rollen", () => {
+    const erlaubt = new Set([0, 7, 8, ...Object.values(STANDARD_FARBEN)]);
+    for (const id of nach("elemente") as Effekt[]) for (let k = 0; k < 12; k++) {
+      const b = bild(id, effektPhasen(id)[0].id, k, 12);
+      expect(b.length).toBe(W * H);
+      expect([...b].every(v => erlaubt.has(v)), `${id} ${k}`).toBe(true);
+    }
+  });
+
+  it("Zwischenbilder: Kopien hinter jedem Bild der Strecke, Tags und Dauer wachsen mit", () => {
+    const p = neuesProjekt(W, H, ["#1a1c2c", "#f0c0a0"]);
+    const id = p.ebenen[0].id;
+    p.zellen[id] = [1, 2, 1, 2].map(v => new Uint8Array(W * H).fill(v));
+    p.bilder = [{ dauer: 10 }, { dauer: 20 }, { dauer: 30 }, { dauer: 40 }];
+    p.tags = [{ name: "a", von: 1, bis: 2 }, { name: "b", von: 3, bis: 3 }];
+    expect(zwischenbilder(p, 1, 3, 2)).toBe(4);
+    expect(p.bilder.map(b => b.dauer)).toEqual([10, 20, 20, 20, 30, 30, 30, 40]);
+    expect(p.zellen[id].map(z => z[0])).toEqual([1, 2, 2, 2, 1, 1, 1, 2]);
+    expect(p.tags).toEqual([{ name: "a", von: 1, bis: 4 }, { name: "b", von: 7, bis: 7 }]);
+    expect(zwischenbilder(p, 0, 0, 3)).toBe(0);   // einzelnes Bild: keine Lücke
+  });
+
+  it("Zwischenbilder: höchstens bis MAX_BILDER", () => {
+    const p = neuesProjekt(W, H, ["#1a1c2c"]);
+    const id = p.ebenen[0].id;
+    p.bilder = Array.from({ length: 50 }, () => ({ dauer: 50 }));
+    p.zellen[id] = p.bilder.map(() => new Uint8Array(W * H));
+    expect(zwischenbilder(p, 0, 9, 3)).toBe(9);    // 14 Plätze frei, 9 Lücken: nur eine Kopie je Lücke
+    expect(p.bilder).toHaveLength(59);
+    expect(zwischenbilder(p, 0, 9, 3)).toBe(0);
+  });
+
+  it("Effekt über gewählte Bilder: neue Ebene »Effekt«, gemalte Figur bleibt, Tag über die Strecke", () => {
+    const p = neuesProjekt(W, H, ["#1a1c2c", "#f0c0a0"]);
+    const fig = p.ebenen[0].id;
+    p.zellen[fig] = [0, 1, 2, 3, 4].map(k => { const z = figur().map(v => (v ? 2 : 0)); z[k] = 2; return z; });
+    p.bilder = Array.from({ length: 5 }, () => ({ dauer: 100 }));
+    const vorher = p.zellen[fig].map(z => z.slice());
+    expect(effektAufBereich(p, 1, 4, [fig], "blitz", { farbe: "#ffe85e" })).toBe(4);
+    expect(p.ebenen.map(e => e.name)).toEqual([p.ebenen[0].name, "Effekt"]);
+    const fx = p.ebenen[1].id;
+    expect(p.zellen[fig].every((z, i) => gleich(z, vorher[i]))).toBe(true);
+    expect(p.zellen[fx]).toHaveLength(5);
+    expect(leer(p.zellen[fx][0])).toBe(true);
+    expect(p.zellen[fx].slice(1).some(z => !leer(z))).toBe(true);
+    expect(p.tags).toEqual([{ name: "blitz", von: 1, bis: 4 }]);
+  });
+
+  it("Effekt über Bilder: Teleport teilt die Strecke, zu kurze Strecken tun nichts", () => {
+    const p = neuesProjekt(W, H, ["#1a1c2c", "#f0c0a0"]);
+    const fig = p.ebenen[0].id;
+    p.zellen[fig] = Array.from({ length: 6 }, () => figur().map(v => (v ? 2 : 0)));
+    p.bilder = Array.from({ length: 6 }, () => ({ dauer: 100 }));
+    expect(effektAufBereich(p, 1, 3, [fig], "glitch", {})).toBe(0);   // 3 Bilder < 2 Abschnitte × 2
+    expect(p.ebenen).toHaveLength(1);
+    expect(effektAufBereich(p, 0, 5, [fig], "glitch", {})).toBe(6);
+    expect(p.tags).toEqual([{ name: "glitch weg", von: 0, bis: 2 }, { name: "glitch an", von: 3, bis: 5 }]);
+    expect(leer(p.zellen[fig][2])).toBe(true);                         // »weg« endet leer
+    expect(gleich(p.zellen[fig][5], figur().map(v => (v ? 2 : 0)))).toBe(true);   // »an« endet mit der Figur
   });
 
   it("Farben: vorhandene werden genutzt, fehlende angehängt", () => {
