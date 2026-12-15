@@ -1,0 +1,677 @@
+{
+  "adlet": {
+    "name": { "de": "Adlet", "en": "Adlet" },
+    "hintergrund": {
+      "de": "Wesen der Inuit, oben Mensch und unten Hund, schnelle Läufer. Ihre Sage erzählt, woher verschiedene Völker stammen.",
+      "en": "Inuit beings, human above and dog below, fast runners. Their legend tells where different peoples come from."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Adlet (auch Erqigdlit) sind Wesen aus der Mythologie der Inuit an den Küsten Grönlands, Labradors und der Hudson Bay. Sie haben einen menschlichen Oberkörper und den Unterkörper eines Hundes.",
+        "origin_and_history": "Der Forscher Franz Boas schrieb die Ursprungsgeschichte am Cumberland Sound auf Baffin Island nach der Erzählung eines Inuk namens Pakaq auf; sie erschien 1889. Eine Frau namens Niviarsiang weist alle Bewerber ab und heiratet einen gefleckten Hund. Ihre zehn Kinder sind fünf Hunde und fünf Adlet. Ihr Vater setzt die Familie auf einer kleinen Insel aus.",
+        "stories_and_traits": "Niviarsiang schickt die Adlet ins Landesinnere, wo sie zu einem großen Volk werden. Die jungen Hunde fahren in einem Boot über das Meer und werden der Sage nach zu Vorfahren der Skandinavier, die später als fremde Seefahrer nach Grönland kamen. Die Adlet gelten als schnelle Läufer und geraten oft in Streit mit Menschen.",
+        "today": "Die Sage zeigt, wie die Inuit sich erklärten, woher andere Völker, auch die Europäer, kamen. Bei Labrador-Inuit heißen die Wesen Adlet, westlich der Hudson Bay Erqigdlit.",
+        "think_about_it": "Die Sage erklärt, woher fremde Völker stammen. Warum erzählen viele Kulturen Geschichten über ihre Nachbarn?"
+      },
+      "en": {
+        "summary": "The adlet (also erqigdlit) are beings from Inuit mythology on the coasts of Greenland, Labrador and Hudson Bay. They have a human upper body and the lower body of a dog.",
+        "origin_and_history": "The researcher Franz Boas wrote down the origin story at Cumberland Sound on Baffin Island as told by an Inuk named Pakaq; it was published in 1889. A woman called Niviarsiang refuses every suitor and marries a spotted dog. Their ten children are five dogs and five adlet. Her father leaves the family on a small island.",
+        "stories_and_traits": "Niviarsiang sends the adlet inland, where they become a great people. The young dogs sail across the sea in a boat and, according to the legend, become ancestors of the Scandinavians, who later came to Greenland as foreign seafarers. The adlet are seen as fast runners and often clash with humans.",
+        "today": "The legend shows how the Inuit explained where other peoples, including Europeans, came from. Among Labrador Inuit the beings are called adlet, west of Hudson Bay erqigdlit.",
+        "think_about_it": "The legend explains where foreign peoples came from. Why do many cultures tell stories about their neighbours?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Adlet"],
+    "korrekturen": "Entwurf bestätigt (Frau heiratet Hund, Hunde- und Adlet-Kinder, Erqigdlit, feindselig). Präzisiert: Die Hunde werden laut Quelle zu Vorfahren der Skandinavier, nicht allgemein der Europäer. Menschenfresserei weggelassen. Der Satz über fremde Seefahrer in Grönland ist eine Erläuterung. Begegnung von duel auf riddle geändert: Inuit-Tradition, wie bei Qalupalik.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Wie sehen die Adlet aus?", "en": "What do the adlet look like?" },
+        "antworten": { "de": ["Oben Mensch, unten Hund", "Oben Vogel, unten Fisch", "Ganz aus Eis"], "en": ["Human above, dog below", "Bird above, fish below", "Made entirely of ice"] }
+      },
+      {
+        "frage": { "de": "Wie viele Kinder hat Niviarsiang in der Sage?", "en": "How many children does Niviarsiang have in the legend?" },
+        "antworten": { "de": ["Zehn", "Zwei", "Hundert"], "en": ["Ten", "Two", "A hundred"] }
+      }
+    ],
+    "spur": {
+      "de": "Im Schnee laufen Menschenspuren und Hundespuren nebeneinander, doch nirgends ist ein Schlitten zu sehen.",
+      "en": "Human tracks and dog tracks run side by side in the snow, but there is no sled anywhere."
+    },
+    "gruss": {
+      "de": "Hechelnd hält ein Wesen vor dir, oben ein Mann, unten ein Hund. »Schnell sein reicht nicht. Bist du auch klug?«",
+      "en": "Panting, a creature stops in front of you, a man above and a dog below. 'Being fast isn't enough. Are you clever too?'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich bewache das Haus, aber ich belle nicht und beiße nicht. Ohne mich kommt niemand hinein. Was bin ich?",
+        "en": "I guard the house, but I don't bark and I don't bite. Without me no one gets in. What am I?"
+      },
+      "antworten": { "de": ["Ein Türschloss", "Ein Wachhund", "Ein Zaun"], "en": ["A door lock", "A guard dog", "A fence"] },
+      "geloest": {
+        "de": "Ein Schloss! Ha, du denkst schneller, als ich laufe. Lauf weiter, ich lasse dich in Ruhe.",
+        "en": "A lock! Ha, you think faster than I run. Run on, I'll leave you alone."
+      },
+      "falsch": {
+        "de": "Grrr, falsch! Was steckt man in die Tür, bevor man sie öffnet?",
+        "en": "Grrr, wrong! What do you put into a door before opening it?"
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "amarok": {
+    "name": { "de": "Amarok", "en": "Amarok" },
+    "hintergrund": {
+      "de": "Riesenwolf der Inuit, der allein jagt und einsamen Jägern in der Nacht nachstellt. Einem schwachen Jungen half er, stark zu werden.",
+      "en": "Giant wolf of the Inuit that hunts alone and stalks lone hunters at night. He helped a weak boy grow strong."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Amarok (auch Amaroq) ist ein riesiger Wolf aus den Erzählungen der Inuit, besonders in Grönland. Der Name bedeutet »Wolf« oder »Wolfsgeist«.",
+        "origin_and_history": "Der dänische Gelehrte Hinrich Johannes Rink schrieb mehrere Geschichten über ihn auf und veröffentlichte sie 1866 in seinem Buch »Tales and Traditions of the Eskimo«.",
+        "stories_and_traits": "Anders als echte Wölfe jagt der Amarok nicht im Rudel, sondern allein, und er stellt Menschen nach, die so unvorsichtig sind, nachts allein auf die Jagd zu gehen. In einer Geschichte ruft ein kleiner, schwacher Junge den »Herrn der Stärke« an. Ein Amarok ringt mit ihm, wobei kleine Knochen aus dem Körper des Jungen fallen, die ihn am Wachsen gehindert hatten. Er kommt jeden Tag wieder, wird immer stärker und besiegt schließlich drei große Bären.",
+        "today": "Der Amarok gehört zu den bekanntesten Wesen der Inuit-Überlieferung und erscheint in Sammlungen über Wölfe in Mythen.",
+        "think_about_it": "Der Amarok ist gefährlich und hilft doch einem schwachen Jungen. Kann etwas zugleich bedrohlich und hilfreich sein?"
+      },
+      "en": {
+        "summary": "The amarok (also amaroq) is a giant wolf from Inuit tales, especially in Greenland. The name means 'wolf' or 'wolf spirit'.",
+        "origin_and_history": "The Danish scholar Hinrich Johannes Rink wrote down several stories about it and published them in 1866 in his book 'Tales and Traditions of the Eskimo'.",
+        "stories_and_traits": "Unlike real wolves, the amarok does not hunt in a pack but alone, and it stalks people careless enough to go hunting alone at night. In one story a small, weak boy calls on the 'lord of strength'. An amarok wrestles with him, and small bones fall out of the boy's body that had stopped him from growing. He comes back every day, grows stronger and stronger and finally overcomes three big bears.",
+        "today": "The amarok is one of the best-known beings of Inuit tradition and appears in collections about wolves in myth.",
+        "think_about_it": "The amarok is dangerous and yet helps a weak boy. Can something be threatening and helpful at the same time?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Amarok_(legendary_creature)"],
+    "korrekturen": "URL »Amarok_(wolf)« leitet auf »Amarok (legendary creature)« weiter. Bestätigt: jagt einsame Jäger nachts, hilft dem schwachen Jungen (Ringen mit dem Schwanz), Name »Wolf«. Präzisiert: Die Quelle nennt das Inuinnaqtun-Wort, nicht Inuktitut. Begegnung von duel auf riddle geändert: Inuit-Tradition, wie bei Qalupalik. Quelle stützt sich auf eine einzige Sammlung.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Wie jagt der Amarok, anders als echte Wölfe?", "en": "How does the amarok hunt, unlike real wolves?" },
+        "antworten": { "de": ["Allein", "In riesigen Rudeln", "Nur im Wasser"], "en": ["Alone", "In huge packs", "Only in water"] }
+      },
+      {
+        "frage": { "de": "Wen besiegt der Junge, nachdem der Amarok ihn stark gemacht hat?", "en": "Whom does the boy overcome after the amarok has made him strong?" },
+        "antworten": { "de": ["Drei große Bären", "Einen Riesen", "Ein Walross"], "en": ["Three big bears", "A giant", "A walrus"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein alter Jäger warnt: Geh nie allein hinaus, wenn der Mond scheint. Die Wolfsspuren draußen sind so groß wie Teller.",
+      "en": "An old hunter warns: never go out alone when the moon is up. The wolf tracks outside are as big as plates."
+    },
+    "gruss": {
+      "de": "Ein riesiger Wolf tritt aus dem Schneetreiben, allein. Er mustert dich lange. »Du bist allein unterwegs. Warum?«",
+      "en": "A huge wolf steps out of the drifting snow, alone. It studies you for a long time. 'You are out alone. Why?'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich bin größer als jeder Wolf und folge dir überallhin, doch ich wiege gar nichts. Was bin ich?",
+        "en": "I am bigger than any wolf and follow you everywhere, yet I weigh nothing at all. What am I?"
+      },
+      "antworten": { "de": ["Dein Schatten", "Der Wind", "Ein Echo"], "en": ["Your shadow", "The wind", "An echo"] },
+      "geloest": {
+        "de": "Dein Schatten, ja. Klug bist du. Doch geh nachts nie wieder allein hinaus.",
+        "en": "Your shadow, yes. You are clever. But never go out alone at night again."
+      },
+      "falsch": {
+        "de": "Falsch. Sieh im Mondlicht hinter dich.",
+        "en": "Wrong. Look behind you in the moonlight."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "qivittoq": {
+    "name": { "de": "Qivittoq", "en": "Qivittoq" },
+    "hintergrund": {
+      "de": "In Grönland ein Mensch, der sein Dorf verlässt und allein in der Wildnis lebt. Man glaubte, er werde zu einem wandernden Geist.",
+      "en": "In Greenland, a person who leaves their village to live alone in the wilderness. It was believed they became a wandering spirit."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Ein Qivittoq ist in der Überlieferung der Inuit Grönlands ein Mensch, der sein Dorf verlässt und allein in der Wildnis lebt. Man glaubte, er werde dort zu einem wandernden Geist.",
+        "origin_and_history": "Manche gingen freiwillig, andere wurden ausgestoßen. Oft sollen Scham, Schuldgefühle, Wut oder Trauer der Grund gewesen sein. Weil niemand das harte Klima Grönlands allein überleben konnte, nahm man an, dass diese Menschen zu Geistern wurden.",
+        "stories_and_traits": "Qivittut sollen durch verlassene Siedlungen, über Friedhöfe und durch die Wildnis streifen. Man erzählt, sie entwickelten tierhafte Sinne, besonders ein sehr scharfes Gehör, und bewegten sich schnell und lautlos.",
+        "today": "Bis heute erzählen Menschen in Grönland, sie hätten draußen in der Natur einen Qivittoq gesehen. Die Gestalt gehört lebendig zur grönländischen Überlieferung.",
+        "think_about_it": "Ein Qivittoq geht oft aus Kummer oder Scham fort. Was kann eine Gemeinschaft tun, damit niemand sich so allein fühlt?"
+      },
+      "en": {
+        "summary": "In the traditions of the Greenlandic Inuit, a qivittoq is a person who leaves their village and lives alone in the wilderness. It was believed they became a wandering spirit there.",
+        "origin_and_history": "Some left by choice, others were cast out. Shame, guilt, anger or grief are often said to have been the reason. Because no one could survive Greenland's harsh climate alone, people assumed these persons became spirits.",
+        "stories_and_traits": "Qivittut are said to roam through abandoned settlements, over graveyards and through the wilderness. People say they develop animal-like senses, especially very sharp hearing, and move quickly and silently.",
+        "today": "To this day people in Greenland tell of seeing a qivittoq out in nature. The figure is a living part of Greenlandic tradition.",
+        "think_about_it": "A qivittoq often leaves out of sorrow or shame. What can a community do so that no one feels so alone?"
+      }
+    },
+    "quellen": ["https://visitgreenland.com/articles/greenlands-myths-legends/", "https://panoramajournal.org/issues/issue-5-lost/lost-going-the-way-of-the-qivittoq/"],
+    "korrekturen": "Keine Wikipedia-Seite (404). Gelesen: Visit Greenland und ein Reiseessay (Panorama Journal) mit erzählter Überlieferung. Bestätigt: verlässt die Gemeinschaft, wird zum Geist, gefürchtet, bis heute lebendig; übernatürliche Sinne laut Essay. Gletscher als Ort nicht belegt. Begegnung von duel auf riddle geändert: Ein Qivittoq ist ein Mensch aus einer lebenden Tradition, oft aus Kummer fortgegangen. Dünne Quelle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Was tut ein Mensch, der zum Qivittoq wird?", "en": "What does a person who becomes a qivittoq do?" },
+        "antworten": { "de": ["Er verlässt sein Dorf und lebt allein in der Wildnis", "Er baut ein Iglu aus Gold", "Er fährt mit dem Kajak über das Meer"], "en": ["They leave their village and live alone in the wilderness", "They build an igloo of gold", "They paddle a kayak across the sea"] }
+      },
+      {
+        "frage": { "de": "Welcher Sinn soll bei einem Qivittoq besonders scharf sein?", "en": "Which sense is said to be especially sharp in a qivittoq?" },
+        "antworten": { "de": ["Das Gehör", "Der Geschmack", "Der Tastsinn"], "en": ["Hearing", "Taste", "Touch"] }
+      }
+    ],
+    "spur": {
+      "de": "In einer verlassenen Siedlung liegen frische Spuren, doch niemand antwortet, als du rufst. Nur der Wind pfeift.",
+      "en": "There are fresh tracks in an abandoned settlement, but no one answers when you call. Only the wind whistles."
+    },
+    "gruss": {
+      "de": "Eine Gestalt in zerrissenen Fellen steht reglos zwischen den Felsen. Sie hat dich längst gehört. »Was willst du hier draußen?«",
+      "en": "A figure in torn furs stands motionless among the rocks. It heard you long ago. 'What do you want out here?'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich bin so zerbrechlich, dass schon ein einziges Wort mich zerbricht. Was bin ich?",
+        "en": "I am so fragile that a single word breaks me. What am I?"
+      },
+      "antworten": { "de": ["Die Stille", "Das Eis", "Ein Spiegel"], "en": ["Silence", "Ice", "A mirror"] },
+      "geloest": {
+        "de": "Die Stille. Die kenne ich gut. Geh zurück zu deinen Leuten. Und lass niemanden allein.",
+        "en": "Silence. I know it well. Go back to your people. And leave no one alone."
+      },
+      "falsch": {
+        "de": "Nein. Hör einmal genau hin, wie es hier draußen klingt.",
+        "en": "No. Listen closely to how it sounds out here."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "st-llo": {
+    "name": { "de": "Stállo", "en": "Stállo" },
+    "hintergrund": {
+      "de": "Ungeschlachter Riese der Sámi-Sagen, stark, aber nicht sehr klug. Kluge Menschen überlisten ihn immer wieder.",
+      "en": "Hulking giant of Sámi legend, strong but not very clever. Clever people outwit him again and again."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Stállo (auch Stallo oder Stalo) ist ein Riese aus der Überlieferung der Sámi im Norden Skandinaviens. Er ist ein großes, menschenähnliches Wesen und gilt als Menschenfresser.",
+        "origin_and_history": "In der alten Sámi-Religion waren die Stállo gefürchtete Riesen der Wildnis, ähnlich den Trollen der Nordgermanen. Man kennt etwa sechzig sogenannte »Stállo-Plätze«: runde oder ovale Steinfundamente von vier bis sechs Metern Durchmesser oberhalb der Baumgrenze, die meist aus der Zeit um 800 bis 1050 stammen.",
+        "stories_and_traits": "Stállo sind plump und nicht sehr klug, darum gewinnen die Menschen in den Geschichten oft die Oberhand, etwa in »Wie die Stállo überlistet wurden«. Ein großer Stein am See Giengeljaure heißt »Stallostein«; der Sage nach legte ihn ein Stállo dorthin, um seine Kraft zu zeigen.",
+        "today": "Der schwedische Maler John Bauer illustrierte das Märchen »Stalo och Kauras«. Forschende streiten noch, wer die Stállo-Plätze wirklich gebaut hat, Sámi oder Nordmänner; heute gelten sie meist als Sommerwohnplätze der Sámi.",
+        "think_about_it": "In den Geschichten siegt die Klugheit über die Kraft. Kennst du andere Geschichten, in denen ein Kleiner einen Großen überlistet?"
+      },
+      "en": {
+        "summary": "The stállo (also stallo or stalo) is a giant from the traditions of the Sámi in northern Scandinavia. He is a large, human-like being and is seen as a man-eater.",
+        "origin_and_history": "In the old Sámi religion the stállo were feared giants of the wilderness, similar to the trolls of the Norse. About sixty so-called 'stállo sites' are known: round or oval stone foundations four to six metres across above the tree line, mostly from around 800 to 1050.",
+        "stories_and_traits": "Stállo are clumsy and not very clever, so in the stories people often get the upper hand, for example in 'How the Stalos Were Tricked'. A large stone by Lake Giengeljaure is called the 'Stallo stone'; legend says a stállo put it there to show his strength.",
+        "today": "The Swedish painter John Bauer illustrated the tale 'Stalo och Kauras'. Researchers still argue about who really built the stállo sites, Sámi or Norsemen; today they are mostly seen as Sámi summer dwellings.",
+        "think_about_it": "In the stories cleverness beats strength. Do you know other stories in which a small one outwits a big one?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Stallo", "https://en.wikipedia.org/wiki/Ancient_S%C3%A1mi_religion"],
+    "korrekturen": "Bestätigt: Riese der Sámi, Menschenfresser (nur genannt), wird überlistet, Schreibweisen. Nicht in der Quelle: Njávvis-Ánte, der Hund Fáhkir, Eisenkleidung; weggelassen. Ergänzt: Stállo-Plätze, Stallostein, John Bauer. Begegnung duel beibehalten: Märchenriese, der in den Geschichten selbst besiegt wird.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": { "de": "Warum gewinnen die Menschen in den Geschichten oft gegen den Stállo?", "en": "Why do people often win against the stállo in the stories?" },
+        "antworten": { "de": ["Er ist plump und nicht sehr klug", "Er schläft immer ein", "Er fürchtet sich vor Rentieren"], "en": ["He is clumsy and not very clever", "He always falls asleep", "He is afraid of reindeer"] }
+      },
+      {
+        "frage": { "de": "Wie viele »Stállo-Plätze« kennt man etwa?", "en": "About how many 'stállo sites' are known?" },
+        "antworten": { "de": ["Etwa sechzig", "Etwa drei", "Etwa tausend"], "en": ["About sixty", "About three", "About a thousand"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein riesiger Felsblock liegt mitten im Moor, als hätte ihn jemand zum Angeben dorthin getragen.",
+      "en": "A huge boulder lies in the middle of the bog, as if someone had carried it there to show off."
+    },
+    "gruss": {
+      "de": "Ein ungeschlachter Riese stapft heran und schnuppert. »Hmm! Riecht nach Mensch! Riecht nach Abendessen!«",
+      "en": "A hulking giant stomps closer and sniffs. 'Hmm! Smells of human! Smells of supper!'"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "ulddat": {
+    "name": { "de": "Ulddat", "en": "Ulddat" },
+    "hintergrund": {
+      "de": "Das unterirdische Volk der Sámi: schön, reich und unsichtbar. Ihre bunten Rentiere hinterlassen keine Spuren im Schnee.",
+      "en": "The underground people of the Sámi: beautiful, rich and invisible. Their colourful reindeer leave no tracks in the snow."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Ulddat (Einzahl Ulda) sind in der Überlieferung der Sámi ein Volk, das unter der Erde lebt. Bei den Inari-Sámi heißen ähnliche Wesen Kufittâr.",
+        "origin_and_history": "Die Ulda ist mit der Huldra der skandinavischen Sagen verwandt, deren Name »verborgen« bedeutet. In Nordnorwegen tragen Orte ihren Namen, etwa der Berg Ulddaidvárri, »Berg der Unterirdischen«, in Kvænangen.",
+        "stories_and_traits": "Die Kufittâr gelten als freundlich. Sie leben unter der Erde, können aber manchmal sichtbar werden, und sind schön, reich und gut gekleidet. Ihre Rentiere haben ungewöhnliche Farben, und eine Herde soll durch den Schnee ziehen, ohne Spuren zu hinterlassen. Wichtig war: Nimm nie mehr von der Natur, als du brauchst, sonst verärgerst du das Volk unter der Erde.",
+        "today": "Geschichten über Wesen aus einer anderen, verborgenen Welt sind in ganz Sápmi, dem Land der Sámi, bekannt und werden bis heute erzählt.",
+        "think_about_it": "»Nimm nie mehr, als du brauchst« war eine wichtige Regel. Warum ist diese Regel gerade in einer kargen Landschaft so wichtig?"
+      },
+      "en": {
+        "summary": "In Sámi tradition the ulddat (singular ulda) are a people who live underground. Among the Inari Sámi similar beings are called kufittâr.",
+        "origin_and_history": "The ulda is related to the huldra of Scandinavian legend, whose name means 'hidden'. In northern Norway places bear their name, such as the mountain Ulddaidvárri, 'mountain of the underground people', in Kvænangen.",
+        "stories_and_traits": "The kufittâr are considered kind. They live underground but can sometimes become visible, and they are beautiful, rich and well dressed. Their reindeer have unusual colours, and one herd is said to move through the snow without leaving any tracks. One rule mattered: never take more from nature than you need, or you will anger the people under the ground.",
+        "today": "Stories about beings from another, hidden world are known throughout Sápmi, the land of the Sámi, and are still told today.",
+        "think_about_it": "'Never take more than you need' was an important rule. Why does this rule matter so much in a harsh landscape?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Hulder", "https://uit.no/ressurs/uit/mediebok/english/2013/files/assets/basic-html/page11.html", "https://gtsvn.uit.no/freecorpus/orig/eng/facta/samemusea_siida/kertomaperinne.html"],
+    "korrekturen": "Keine eigene Wikipedia-Seite (Ulda und Gufihtar 404). Gelesen: »Hulder« (Ulda als Sámi-Name, Ortsnamen), eine Seite der Universität Tromsø (Unterirdische, nicht mehr nehmen als nötig) und das Siida-Museum (Kufittâr: schön, reich, bunte Rentiere ohne Spuren). Bestätigt: unter der Erde, Rentiere. Nicht belegt: Warnung vor heißem Wasser; weggelassen. Kindertausch weggelassen. »Ganz Sápmi« aus einem Suchergebnis. Dünne Quelle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Was ist das Besondere an der Rentierherde der Unterirdischen?", "en": "What is special about the reindeer herd of the underground people?" },
+        "antworten": { "de": ["Sie hinterlässt keine Spuren im Schnee", "Sie kann fliegen", "Sie ist ganz schwarz"], "en": ["It leaves no tracks in the snow", "It can fly", "It is all black"] }
+      },
+      {
+        "frage": { "de": "Welche Regel war wichtig, um das Volk unter der Erde nicht zu verärgern?", "en": "Which rule mattered so as not to anger the people under the ground?" },
+        "antworten": { "de": ["Nimm nie mehr von der Natur, als du brauchst", "Sing nie nach Sonnenuntergang", "Trag immer etwas Rotes"], "en": ["Never take more from nature than you need", "Never sing after sunset", "Always wear something red"] }
+      }
+    ],
+    "spur": {
+      "de": "Eine Rentierherde mit seltsam bunten Fellen zieht über den Hang, und doch bleibt der Schnee hinter ihr unberührt.",
+      "en": "A reindeer herd with strangely colourful coats crosses the slope, yet the snow behind it stays untouched."
+    },
+    "gruss": {
+      "de": "Aus einem Spalt im Fels tritt eine schöne, reich gekleidete Gestalt. »Du hast nicht mehr genommen, als du brauchst? Dann hör zu.«",
+      "en": "A beautiful, richly dressed figure steps out of a crack in the rock. 'You haven't taken more than you need? Then listen.'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich ziehe über Schnee und Gras, beuge Bäume und treibe Wolken, und doch hinterlasse ich keine einzige Spur. Was bin ich?",
+        "en": "I travel over snow and grass, bend trees and drive clouds, yet I leave not a single track. What am I?"
+      },
+      "antworten": { "de": ["Der Wind", "Ein Rentier", "Ein Vogel"], "en": ["The wind", "A reindeer", "A bird"] },
+      "geloest": {
+        "de": "Der Wind, so ist es. Geh in Frieden und nimm nur, was du brauchst.",
+        "en": "The wind, so it is. Go in peace, and take only what you need."
+      },
+      "falsch": {
+        "de": "Nein. Spür, was dir gerade um die Ohren weht.",
+        "en": "No. Feel what is blowing around your ears right now."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "bieggolmm-i": {
+    "name": { "de": "Bieggolmmái", "en": "Bieggolmmái" },
+    "hintergrund": {
+      "de": "Der »Windmann« der alten Sámi-Religion. Mit zwei Schaufeln treibt er die Winde aus seiner Höhle hinaus und wieder hinein.",
+      "en": "The 'wind man' of the old Sámi religion. With two shovels he drives the winds out of his cave and back in again."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Bieggolmmái (auch Bieggolmai) ist der Gott des Windes in der alten Religion der Sámi. Sein Name bedeutet »Windmann«. Er gehörte zu den wichtigsten Göttern der Sámi.",
+        "origin_and_history": "Er wird oft mit zwei Schaufeln dargestellt, mit denen er die Winde in seine Höhle hinein- und wieder hinausschiebt. Ein alter Bericht erzählt, mit einer Schaufel hole er den Wind zurück, wenn er genug geweht hat, und mit einer Keule treibe er ihn wieder hinaus.",
+        "stories_and_traits": "Die Menschen baten ihn, schädliche Winde zu mildern, die den Rentieren schadeten, und Stürme auf dem Meer zu beruhigen. Weil Rentiere gegen den Wind laufen, um Mücken zu entkommen, konnte er auch ihre Wanderungen lenken. Man opferte ihm unter anderem Geweihe, kleine Boote und Holzschaufeln, etwa an den Bergen von Inari in Finnland.",
+        "today": "Auf Sámi-Zaubertrommeln ist er als Zeichen zu sehen. Sein Gegenstück im Winter ist Biegkegaellies, der »alte Windmann«.",
+        "think_about_it": "Für Rentierhirten entschied der Wind, wohin die Herde zog. Wie beeinflusst das Wetter dein eigenes Leben?"
+      },
+      "en": {
+        "summary": "Bieggolmmái (also Bieggolmai) is the god of wind in the old religion of the Sámi. His name means 'wind man'. He was one of the most important Sámi gods.",
+        "origin_and_history": "He is often shown with two shovels with which he pushes the winds into his cave and out again. An old account says that with one shovel he brings the wind back when it has blown enough, and with a club he drives it out again.",
+        "stories_and_traits": "People asked him to soften harmful winds that hurt the reindeer and to calm storms at sea. Because reindeer walk into the wind to escape mosquitoes, he could also steer their migrations. People offered him antlers, small boats and wooden shovels, for example at the mountains of Inari in Finland.",
+        "today": "He appears as a symbol on Sámi drums. His winter counterpart is Biegkegaellies, the 'old wind man'.",
+        "think_about_it": "For reindeer herders the wind decided where the herd went. How does the weather affect your own life?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Bieggolmai"],
+    "korrekturen": "Bestätigt: Windgott der Sámi, »Windmann«, Schaufeln, Opfergaben, Schreibweise Bieggaolmmái. Korrigiert: Die Quelle beschreibt eine Höhle, keine »Windkiste«. Ergänzt: Rentiere und Mücken, Inari, Winter-Gegenstück. Begegnung riddle beibehalten: Gott der alten, heute nicht mehr gelebten Sámi-Religion. Kurzer Artikel.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Womit treibt Bieggolmmái die Winde?", "en": "What does Bieggolmmái drive the winds with?" },
+        "antworten": { "de": ["Mit zwei Schaufeln", "Mit einem Blasebalg", "Mit einer Trommel"], "en": ["With two shovels", "With bellows", "With a drum"] }
+      },
+      {
+        "frage": { "de": "Warum laufen Rentiere gegen den Wind?", "en": "Why do reindeer walk into the wind?" },
+        "antworten": { "de": ["Um Mücken zu entkommen", "Um schneller zu werden", "Um den Weg zu finden"], "en": ["To escape mosquitoes", "To go faster", "To find the way"] }
+      }
+    ],
+    "spur": {
+      "de": "Der Wind dreht sich plötzlich, und die ganze Rentierherde wendet mit ihm. Aus einer Felshöhle heult es.",
+      "en": "The wind suddenly turns, and the whole reindeer herd turns with it. Something howls from a rocky cave."
+    },
+    "gruss": {
+      "de": "Ein Mann mit einer Schaufel in jeder Hand steht im Höhleneingang. Sein Bart weht, obwohl alles still ist. »Willst du Sturm oder Stille?«",
+      "en": "A man with a shovel in each hand stands at the cave mouth. His beard blows though everything is still. 'Do you want storm or calm?'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Du kannst mich hören, aber nicht sehen. Ich beuge Bäume, habe aber keine Hände. Was bin ich?",
+        "en": "You can hear me but not see me. I bend trees, but I have no hands. What am I?"
+      },
+      "antworten": { "de": ["Der Wind", "Der Donner", "Ein Geist"], "en": ["The wind", "Thunder", "A ghost"] },
+      "geloest": {
+        "de": "Der Wind! Mein Wind. Ich schaufle ihn für dich in die Höhle zurück. Geh, der Weg ist ruhig.",
+        "en": "The wind! My wind. I'll shovel it back into the cave for you. Go, the way is calm."
+      },
+      "falsch": {
+        "de": "Falsch! Hörst du, wie es draußen pfeift? Das ist die Antwort.",
+        "en": "Wrong! Do you hear it whistling outside? That is the answer."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "kele": {
+    "name": { "de": "Kele", "en": "Kele" },
+    "hintergrund": {
+      "de": "Böse Geister im Glauben der Tschuktschen in Sibirien. Man gab ihnen die Schuld an Krankheiten wie Husten und Pocken.",
+      "en": "Evil spirits in the beliefs of the Chukchi in Siberia. They were blamed for illnesses such as coughs and smallpox."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Ke'let (Einzahl Ke'le) sind böse Geister oder Unholde in der Mythologie der Tschuktschen im äußersten Nordosten Sibiriens. Gute Geister heißen dagegen Va'irgin.",
+        "origin_and_history": "Vieles über sie schrieb der Forscher Waldemar Bogoras auf, dessen Buch »Chukchee Mythology« 1910 erschien. Im Glauben der Tschuktschen hat jedes Ding einen Geist, der helfen oder schaden kann, und Schamanen sprechen mit den Geistern und heilen Kranke.",
+        "stories_and_traits": "Zu den Ke'let gehören Geister, die Schamanen rufen, Verkörperungen von Krankheit und Tod, Riesen und Naturgeister von Flüssen und Seen. Manche sollen sich in Beeren versteckt haben, um in den Körper von Menschen zu gelangen. Der Hustengeist Te'ggi wurde als hustender alter Mann beschrieben, der ein weißes Rentier lenkt. Ein Erzähler nannte 1901 die Pocken den »Roten Ke'le«.",
+        "today": "Die Tschuktschen leben heute vor allem im Autonomen Kreis Tschukotka in Russland. Viele ihrer alten Geschichten sind durch Bogoras' Sammlung erhalten.",
+        "think_about_it": "Früher erklärten Menschen Krankheiten mit Geistern. Wie erklären wir heute, wie Krankheiten entstehen?"
+      },
+      "en": {
+        "summary": "The ke'let (singular ke'le) are evil spirits or ogres in the mythology of the Chukchi in the far north-east of Siberia. Good spirits, by contrast, are called va'irgin.",
+        "origin_and_history": "Much about them was written down by the researcher Waldemar Bogoras, whose book 'Chukchee Mythology' was published in 1910. In Chukchi belief every thing has a spirit that can help or harm, and shamans speak with the spirits and heal the sick.",
+        "stories_and_traits": "The ke'let include spirits called by shamans, personifications of illness and death, giants, and nature spirits of rivers and lakes. Some are said to have hidden in berries to get into people's bodies. The cough spirit Te'ggi was described as a coughing old man driving a white reindeer. In 1901 a storyteller called smallpox the 'Red Ke'le'.",
+        "today": "Today the Chukchi live mainly in the Chukotka Autonomous Okrug in Russia. Many of their old stories have been preserved through Bogoras's collection.",
+        "think_about_it": "In the past people explained illnesses with spirits. How do we explain today how illnesses arise?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Ke%27let", "https://en.wikipedia.org/wiki/Chukchi_people"],
+    "korrekturen": "Seite »Kele (mythology)« gibt es nicht (404); gelesen wurden »Ke'let« und »Chukchi people«. Bestätigt: böse Geister der Tschuktschen, Krankheit, Schamanen. Korjaken werden nicht als Träger dieses Glaubens genannt; weggelassen. »sacred-texts« verweigerte den Zugriff (403). Begegnung von duel auf riddle geändert: Geister einer indigenen Tradition, deren Schamanismus fortlebt (wie bei Chonchon). Kurzer Artikel.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Wie heißen die guten Geister der Tschuktschen?", "en": "What are the good spirits of the Chukchi called?" },
+        "antworten": { "de": ["Va'irgin", "Ke'let", "Abaasy"], "en": ["Va'irgin", "Ke'let", "Abaasy"] }
+      },
+      {
+        "frage": { "de": "Wie wurde der Hustengeist Te'ggi beschrieben?", "en": "How was the cough spirit Te'ggi described?" },
+        "antworten": { "de": ["Als hustender alter Mann mit einem weißen Rentier", "Als roter Fuchs", "Als Riese aus Eis"], "en": ["As a coughing old man with a white reindeer", "As a red fox", "As a giant of ice"] }
+      }
+    ],
+    "spur": {
+      "de": "In der Jaranga hustet ein Kind, und die Großmutter wirft misstrauisch einen Blick auf die Schale mit Beeren.",
+      "en": "In the yaranga a child is coughing, and the grandmother glances suspiciously at the bowl of berries."
+    },
+    "gruss": {
+      "de": "Hust, hust … Ein alter Mann auf einem Schlitten mit weißem Rentier hält an. »Lass mich rein, oder rate mein Rätsel!«",
+      "en": "Cough, cough ... An old man on a sled pulled by a white reindeer stops. 'Let me in, or guess my riddle!'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe viele Augen, aber ich kann nichts sehen. Man gräbt mich aus der Erde. Was bin ich?",
+        "en": "I have many eyes, but I can't see anything. People dig me out of the ground. What am I?"
+      },
+      "antworten": { "de": ["Eine Kartoffel", "Ein Maulwurf", "Ein Stein"], "en": ["A potato", "A mole", "A stone"] },
+      "geloest": {
+        "de": "Hust! Eine Kartoffel … Schon gut, schon gut. Ich fahre weiter, zu einem anderen Zelt.",
+        "en": "Cough! A potato ... All right, all right. I'll drive on, to another tent."
+      },
+      "falsch": {
+        "de": "Hust, hust, falsch! Was hat Augen und liegt im Keller?",
+        "en": "Cough, cough, wrong! What has eyes and lies in the cellar?"
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "wechuge": {
+    "name": { "de": "Wechuge", "en": "Wechuge" },
+    "hintergrund": {
+      "de": "Gefährlicher Geist der Athabasken, ähnlich dem Wendigo. Ein Mensch wird zum Wechuge, wenn er ein Tabu bricht und »zu stark« wird.",
+      "en": "Dangerous spirit of the Athabaskan peoples, similar to the Wendigo. A person becomes a wechuge by breaking a taboo and growing 'too strong'."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Wechuge ist ein furchterregendes Geistwesen aus den Überlieferungen athabaskischer Völker in Kanada und den USA, besonders der Beaver (Dane-zaa) am Peace River in Westkanada. Er ähnelt dem Wendigo.",
+        "origin_and_history": "Im Glauben der Dane-zaa wird ein Mensch zum Wechuge, wenn er ein Tabu bricht und dadurch »zu stark« wird, oder wenn ihn die Macht eines uralten Riesentiergeistes überwältigt. Ein Wechuge zu sein, gilt als Fluch und zugleich als Strafe.",
+        "stories_and_traits": "Wie der Wendigo versucht der Wechuge mit List, Menschen von ihren Gefährten wegzulocken. In einer Erzählung besteht ein Wechuge aus Eis; er kann nur besiegt werden, indem man ihn eine ganze Nacht lang ins Lagerfeuer legt, bis er geschmolzen ist.",
+        "today": "Der Ethnologe Robin Ridington schrieb die Geschichten der Dane-zaa auf und verglich sie 1976 in einem Fachaufsatz mit dem Wendigo.",
+        "think_about_it": "Ein Mensch wird zum Wechuge, wenn er »zu stark« wird. Was könnte die Geschichte darüber sagen, wie man mit Macht umgehen sollte?"
+      },
+      "en": {
+        "summary": "The wechuge is a fearsome spirit being from the traditions of Athabaskan peoples in Canada and the USA, especially the Beaver (Dane-zaa) on the Peace River in western Canada. It resembles the Wendigo.",
+        "origin_and_history": "In Dane-zaa belief a person becomes a wechuge by breaking a taboo and so becoming 'too strong', or when the power of an ancient giant animal spirit overwhelms them. Being a wechuge is seen as both a curse and a punishment.",
+        "stories_and_traits": "Like the Wendigo, the wechuge tries to lure people away from their companions by cunning. In one tale a wechuge is made of ice; it can only be defeated by laying it in the campfire for a whole night until it has melted.",
+        "today": "The anthropologist Robin Ridington wrote down the Dane-zaa stories and compared them with the Wendigo in a scholarly article in 1976.",
+        "think_about_it": "A person becomes a wechuge by growing 'too strong'. What might the story say about how power should be handled?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Wechuge"],
+    "korrekturen": "Bestätigt: Athabasken, Beaver/Dane-zaa, ähnlich dem Wendigo, Tabubruch und »zu stark«. Nicht in der Quelle: »Dene« als Name, Winter und Hunger; weggelassen. Menschenfresserei nur angedeutet. Ergänzt: Eis-Wechuge, Ridington 1976. Begegnung von duel auf riddle geändert: lebende indigene Tradition, wie beim Wendigo.",
+    "fsk": 12,
+    "fsk_grund": "Gefährlicher, Menschen bedrohender Geist; ohne Einzelheiten.",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Welchem bekannten Wesen ähnelt der Wechuge?", "en": "Which well-known being does the wechuge resemble?" },
+        "antworten": { "de": ["Dem Wendigo", "Dem Yeti", "Dem Kraken"], "en": ["The Wendigo", "The yeti", "The kraken"] }
+      },
+      {
+        "frage": { "de": "Wie wird in einer Erzählung ein Wechuge aus Eis besiegt?", "en": "In one tale, how is a wechuge made of ice defeated?" },
+        "antworten": { "de": ["Man lässt ihn über Nacht im Lagerfeuer schmelzen", "Man wirft ihn in einen See", "Man singt ihm ein Lied"], "en": ["It is left to melt in the campfire overnight", "It is thrown into a lake", "It is sung a song"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Jäger erzählt, ein Gefährte habe nachts seinen Namen rufen hören, weit draußen im Wald. Er sei nicht hingegangen.",
+      "en": "A hunter says a companion heard his name being called at night, far out in the forest. He did not go."
+    },
+    "gruss": {
+      "de": "Eine eisige Gestalt steht am Rand des Feuerscheins und lockt mit sanfter Stimme: »Komm doch ein Stück mit …«",
+      "en": "An icy figure stands at the edge of the firelight and beckons in a gentle voice: 'Come along a little way ...'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich bin hart wie Stein und klar wie Glas, doch wenn die Sonne mich berührt, werde ich zu Wasser. Was bin ich?",
+        "en": "I am hard as stone and clear as glass, yet when the sun touches me, I turn to water. What am I?"
+      },
+      "antworten": { "de": ["Eis", "Ein Kristall", "Salz"], "en": ["Ice", "A crystal", "Salt"] },
+      "geloest": {
+        "de": "Eis … Die Gestalt weicht vor dem Feuer zurück und verschwindet zwischen den Bäumen.",
+        "en": "Ice ... The figure shrinks back from the fire and vanishes among the trees."
+      },
+      "falsch": {
+        "de": "Falsch. Bleib nah am Feuer und denk noch einmal nach.",
+        "en": "Wrong. Stay close to the fire and think again."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "ukuku": {
+    "name": { "de": "Ukuku", "en": "Ukuku" },
+    "hintergrund": {
+      "de": "Bärentänzer der Anden beim Fest Qoyllur Rit'i in Peru. Sie halten Ordnung, spielen Streiche und steigen nachts auf den Gletscher.",
+      "en": "Bear dancers of the Andes at the Qoyllur Rit'i festival in Peru. They keep order, play pranks and climb the glacier at night."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Ukuku sind Tänzerinnen und Tänzer beim Fest Qoyllur Rit'i in der Region Cusco in Peru. Sie tragen einen dunklen Umhang und eine Wollmaske und werden mit dem Brillenbären der Anden verbunden.",
+        "origin_and_history": "Qoyllur Rit'i bedeutet auf Quechua »leuchtend weißer Schnee«. Das Fest im Sinakara-Tal verbindet katholische und andine Traditionen; die katholische Legende reicht ins späte 18. Jahrhundert zurück. Jedes Jahr Ende Mai oder Anfang Juni kommen mehr als zehntausend Pilger.",
+        "stories_and_traits": "Die Ukuku treten als Spaßmacher auf: Sie sprechen mit hoher, piepsiger Stimme und spielen Streiche, sorgen aber auch für Ordnung unter den Pilgern. Früher stiegen sie in der Morgendämmerung des dritten Tages auf die Gletscher und brachten Eisblöcke herab, denen man heilende Kraft zuschrieb.",
+        "today": "Weil der Gletscher schmilzt, wird heute kein Eis mehr heruntergetragen. 2011 nahm die UNESCO das Fest in die Liste des immateriellen Kulturerbes der Menschheit auf.",
+        "think_about_it": "Die Ukuku dürfen kein Eis mehr holen, weil der Gletscher schmilzt. Wie verändert der Klimawandel alte Bräuche?"
+      },
+      "en": {
+        "summary": "The ukuku are dancers at the Qoyllur Rit'i festival in the Cusco region of Peru. They wear a dark coat and a woollen mask and are linked with the spectacled bear of the Andes.",
+        "origin_and_history": "Qoyllur Rit'i means 'bright white snow' in Quechua. The festival in the Sinakara valley blends Catholic and Andean traditions; the Catholic legend goes back to the late 18th century. Every year in late May or early June more than ten thousand pilgrims come.",
+        "stories_and_traits": "The ukuku act as jesters: they speak in high, squeaky voices and play pranks, but they also keep order among the pilgrims. In the past they climbed the glaciers at dawn on the third day and brought down blocks of ice that were believed to heal.",
+        "today": "Because the glacier is melting, no ice is carried down any more. In 2011 UNESCO added the festival to its list of the Intangible Cultural Heritage of Humanity.",
+        "think_about_it": "The ukuku may no longer fetch ice because the glacier is melting. How is climate change altering old customs?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Qoyllur_Rit%27i"],
+    "korrekturen": "Seite heißt »Quyllurit'i«; eine eigene Ukuku-Seite gibt es nicht. Bestätigt: Gletscher und Eis, hohe Stimmen, Ordnungshüter. Präzisiert: Die Quelle beschreibt dunklen Umhang und Wollmaske mit Bezug zum Brillenbären, kein Bärenkostüm; »Vermittler zu Berggeistern«, Ausangate und »Pablito« stehen nicht in der Quelle. Ergänzt: Eis wird heute nicht mehr geholt, UNESCO 2011. Lebende Tradition: Ukuku sind Menschen, darum freundliche Hilfe-Begegnung.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": { "de": "Was bedeutet »Qoyllur Rit'i«?", "en": "What does 'Qoyllur Rit'i' mean?" },
+        "antworten": { "de": ["Leuchtend weißer Schnee", "Großer schwarzer Bär", "Heiliger Berg"], "en": ["Bright white snow", "Great black bear", "Holy mountain"] }
+      },
+      {
+        "frage": { "de": "Warum tragen die Ukuku heute kein Eis mehr vom Gletscher?", "en": "Why do the ukuku no longer carry ice down from the glacier?" },
+        "antworten": { "de": ["Weil der Gletscher schmilzt", "Weil Eis verboten wurde", "Weil die Bären es fressen"], "en": ["Because the glacier is melting", "Because ice was banned", "Because the bears eat it"] }
+      }
+    ],
+    "spur": {
+      "de": "Hoch oben im Tal klingen Flöten und Trommeln, und jemand mit Wollmaske ruft mit piepsiger Stimme Witze in die Menge.",
+      "en": "High up in the valley flutes and drums sound, and someone in a woollen mask calls jokes into the crowd in a squeaky voice."
+    },
+    "gruss": {
+      "de": "»Iiih, ein Gast!«, piepst eine Gestalt im dunklen Umhang mit Wollmaske. »Willkommen beim Fest! Hilfst du mir?«",
+      "en": "'Eeee, a guest!' squeaks a figure in a dark coat and woollen mask. 'Welcome to the festival! Will you help me?'"
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "laterne",
+      "bitte": {
+        "de": "Vor dem Morgengrauen steigen wir hinauf zum Gletscher, aber meine Laterne ist kaputt. Leihst du mir eine?",
+        "en": "Before dawn we climb up to the glacier, but my lantern is broken. Will you lend me one?"
+      },
+      "dank": {
+        "de": "Añay, danke! Jetzt sehe ich den Weg im Dunkeln. Komm morgen zum Tanz, ich halte dir einen Platz frei!",
+        "en": "Añay, thank you! Now I can see the path in the dark. Come to the dance tomorrow; I'll save you a spot!"
+      }
+    },
+    "gespraech": null
+  },
+  "ammil": {
+    "name": { "de": "Ammil", "en": "Ammil" },
+    "hintergrund": {
+      "de": "Ein für dieses Spiel erfundener Eisgeist. Vorbild ist ein echtes Wort aus Dartmoor in England für glitzerndes Glatteis.",
+      "en": "An ice spirit invented for this game. Its model is a real word from Dartmoor in England for glittering glaze ice."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Eisgeist Ammil ist ein ausgedachtes Wesen, das es nur in diesem Spiel gibt. Sein Name stammt von einem echten Wort aus Dartmoor, einer Moorlandschaft in Südwestengland.",
+        "origin_and_history": "In Dartmoor heißt »Ammil« eine Eisschicht, die nach einem Tauwetter alles überzieht. Sie entsteht, wenn auf Tauwetter plötzlich wieder starker Frost folgt und die Feuchtigkeit gefriert. Das Wort kommt vermutlich vom alten englischen »ammel«, »Emaille«, denn das Eis glasiert Gras, Blätter, Steine und Zweige wie eine Glasur.",
+        "stories_and_traits": "Über einen Geist namens Ammil gibt es keine überlieferten Geschichten. Das echte Ammil aber ist eindrucksvoll: Dicke Eisschichten können alte Bäume zerbrechen, und bei leichtem Wind klingeln die Eiszapfen. Am berühmtesten ist das »Große Ammil« vom März 1947.",
+        "today": "Das Wort wird in Dartmoor noch verwendet. Der Geist in diesem Spiel zeigt, wie man aus einem Naturereignis ein eigenes Fabelwesen erfinden kann.",
+        "think_about_it": "Aus einem Wort für Eis wurde hier ein Geist. Welches Wetter würdest du dir als Fabelwesen vorstellen?"
+      },
+      "en": {
+        "summary": "The ice spirit Ammil is an invented being that exists only in this game. Its name comes from a real word from Dartmoor, a moorland in south-west England.",
+        "origin_and_history": "On Dartmoor an 'ammil' is a coat of ice that covers everything after a thaw. It forms when a thaw is suddenly followed by hard frost again and the moisture freezes. The word probably comes from the old English 'ammel', 'enamel', because the ice glazes grass, leaves, stones and twigs like a coating.",
+        "stories_and_traits": "There are no handed-down stories about a spirit called Ammil. The real ammil, though, is impressive: thick layers of ice can break old trees, and in a light wind the icicles chime. The most famous is the 'Great Ammil' of March 1947.",
+        "today": "The word is still used on Dartmoor. The spirit in this game shows how you can invent your own mythical creature from a natural event.",
+        "think_about_it": "Here a word for ice became a spirit. Which kind of weather would you imagine as a mythical creature?"
+      }
+    },
+    "quellen": ["https://www.legendarydartmoor.co.uk/?p=1545"],
+    "korrekturen": "Wie im Entwurf vermerkt: Ammil ist in Dartmoor eine Eisglasur, kein Wesen; der Geist ist eine Erfindung für dieses Spiel und wird so benannt. Fakten zum echten Ammil aus legendarydartmoor.co.uk (Heimatseite, keine Fachquelle). Keine Volkssage hinzuerfunden.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Was bedeutet »Ammil« in Dartmoor wirklich?", "en": "What does 'ammil' really mean on Dartmoor?" },
+        "antworten": { "de": ["Eine glitzernde Eisschicht nach Tauwetter", "Ein Geist im Moor", "Ein Schneesturm"], "en": ["A glittering coat of ice after a thaw", "A spirit in the moor", "A snowstorm"] }
+      },
+      {
+        "frage": { "de": "Wann war das berühmte »Große Ammil«?", "en": "When was the famous 'Great Ammil'?" },
+        "antworten": { "de": ["Im März 1947", "Im Juli 1890", "Im Dezember 2010"], "en": ["In March 1947", "In July 1890", "In December 2010"] }
+      }
+    ],
+    "spur": {
+      "de": "Jeder Grashalm, jeder Zweig, jeder Stein ist über Nacht mit glänzendem Eis überzogen. Leise klingeln die Eiszapfen im Wind.",
+      "en": "Every blade of grass, every twig, every stone has been coated in shining ice overnight. The icicles chime softly in the wind."
+    },
+    "gruss": {
+      "de": "Ein Glitzern huscht über die vereisten Halme und formt ein Gesicht aus Licht. »Klirr! Errätst du mich?«",
+      "en": "A glitter flits over the iced grass and forms a face of light. 'Clink! Can you guess me?'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Am Morgen glitzere ich auf jedem Halm, am Mittag bin ich verschwunden. Was bin ich?",
+        "en": "In the morning I glitter on every blade of grass; by noon I am gone. What am I?"
+      },
+      "antworten": { "de": ["Der Reif", "Der Mond", "Ein Glühwürmchen"], "en": ["Frost", "The moon", "A firefly"] },
+      "geloest": {
+        "de": "Klirr, klirr! Richtig! Und jetzt schmelze ich, bis morgen früh!",
+        "en": "Clink, clink! Right! And now I'll melt, until tomorrow morning!"
+      },
+      "falsch": {
+        "de": "Klirr! Nein! Schau dir das Gras an, bevor die Sonne höher steigt.",
+        "en": "Clink! No! Look at the grass before the sun climbs higher."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "space-wolf": {
+    "name": { "de": "Space Wolf", "en": "Space Wolf" },
+    "hintergrund": {
+      "de": "Kein Sagenwesen: Weltraumkrieger aus dem Tabletop-Spiel »Warhammer 40.000«, angelehnt an die Wikinger.",
+      "en": "Not a creature of legend: space warriors from the tabletop game 'Warhammer 40,000', modelled on the Vikings."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Space Wolves sind keine Gestalten aus Sagen, sondern aus dem Tabletop-Spiel »Warhammer 40.000« der britischen Firma Games Workshop. Sie gehören zu den Space Marines, übermenschlichen Kriegern in Panzerrüstungen.",
+        "origin_and_history": "Die Space Marines erschienen zum ersten Mal 1987 in »Warhammer 40.000: Rogue Trader«. In der Spielwelt sind die Space Wolves die sechste Legion; ihr Anführer heißt Leman Russ.",
+        "stories_and_traits": "Die Space Wolves sind ausdrücklich von der Kultur der Wikinger inspiriert. Ihr Name, ihr Aussehen und ihre Geschichten greifen nordische Motive auf, etwa Wölfe, Pelze und Sagen aus dem hohen Norden.",
+        "today": "Warhammer ist ein weltweit gespieltes Spiel mit bemalten Miniaturfiguren, Büchern und Videospielen. Die Space Wolves zeigen, wie moderne Fantasy alte Mythen wie die vom Wolf Fenrir neu verwendet.",
+        "think_about_it": "Moderne Spiele borgen sich viel aus alten Sagen. Welche Figur aus einem Spiel oder Film kennst du, die auf eine alte Sage zurückgeht?"
+      },
+      "en": {
+        "summary": "The Space Wolves are not figures from legend but from the tabletop game 'Warhammer 40,000' by the British company Games Workshop. They belong to the Space Marines, superhuman warriors in powered armour.",
+        "origin_and_history": "The Space Marines first appeared in 1987 in 'Warhammer 40,000: Rogue Trader'. In the game world the Space Wolves are the sixth legion; their leader is called Leman Russ.",
+        "stories_and_traits": "The Space Wolves are explicitly inspired by Viking culture. Their name, look and stories draw on Norse motifs such as wolves, furs and legends of the far north.",
+        "today": "Warhammer is played worldwide with painted miniature figures, books and video games. The Space Wolves show how modern fantasy reuses old myths such as that of the wolf Fenrir.",
+        "think_about_it": "Modern games borrow a lot from old legends. Which character from a game or film do you know that goes back to an old legend?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Space_Wolves"],
+    "korrekturen": "Seite leitet auf »Space Marine (Warhammer 40,000)« weiter. Belegt: Legion VI, Leman Russ, von Wikingern inspiriert, Space Marines seit 1987. Heimatwelt Fenris und Logan Grimnar stehen nicht im gelesenen Teil; weggelassen. Eintrag als moderne Spielfigur gekennzeichnet (wie Hauself im Burg-Stapel); Texte in eigenen Worten, keine Inhalte aus Regelwerken. Die Verbindung zu Fenrir in »today« ist eine Erläuterung.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Aus welchem Spiel stammen die Space Wolves?", "en": "Which game do the Space Wolves come from?" },
+        "antworten": { "de": ["Warhammer 40.000", "Minecraft", "Schach"], "en": ["Warhammer 40,000", "Minecraft", "Chess"] }
+      },
+      {
+        "frage": { "de": "Von welcher Kultur sind die Space Wolves inspiriert?", "en": "Which culture are the Space Wolves inspired by?" },
+        "antworten": { "de": ["Von den Wikingern", "Von den alten Ägyptern", "Von den Azteken"], "en": ["The Vikings", "The ancient Egyptians", "The Aztecs"] }
+      }
+    ],
+    "spur": {
+      "de": "Im Schnee liegt ein Stück graue Panzerplatte mit einem aufgemalten Wolfskopf, viel zu schwer für einen gewöhnlichen Menschen.",
+      "en": "A piece of grey armour plate with a painted wolf's head lies in the snow, far too heavy for an ordinary person."
+    },
+    "gruss": {
+      "de": "Ein Krieger in grauer Rüstung mit Wolfspelz über den Schultern stapft heran. »Bist du ein Freund? Beweise deinen Verstand!«",
+      "en": "A warrior in grey armour with a wolf pelt over his shoulders stomps closer. 'Are you a friend? Prove your wits!'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich reise um die ganze Welt und bleibe doch immer in derselben Ecke. Was bin ich?",
+        "en": "I travel around the whole world, yet I always stay in the same corner. What am I?"
+      },
+      "antworten": { "de": ["Eine Briefmarke", "Ein Raumschiff", "Ein Kompass"], "en": ["A postage stamp", "A spaceship", "A compass"] },
+      "geloest": {
+        "de": "Eine Briefmarke! Gut gedacht. Du darfst passieren, Freund.",
+        "en": "A postage stamp! Well thought. You may pass, friend."
+      },
+      "falsch": {
+        "de": "Falsch! Denk an einen Brief, der weit reist.",
+        "en": "Wrong! Think of a letter that travels far."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  }
+}

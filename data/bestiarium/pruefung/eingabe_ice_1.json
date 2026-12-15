@@ -1,0 +1,507 @@
+[
+ {
+  "id": "fenrir",
+  "eintrag": {
+   "name": "Fenrir",
+   "native": null,
+   "culture": "Norse",
+   "category": "giant wolf",
+   "region_group": "Europe",
+   "region": "norse",
+   "description": "Monstrous wolf bound by the gods, fated to break free at Ragnarök and kill Odin.",
+   "stands_for": "Doom held back by deceit.",
+   "interpretations": [
+    "The binding with a deceptively slight ribbon, and Týr's lost hand, are the myth's moral center."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "fenrir",
+   "class": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 9,
+    "elu": 3,
+    "ali": -3,
+    "int": 6,
+    "soc": 2
+   },
+   "map": {
+    "region": "ice",
+    "area": "glacier"
+   },
+   "encounter": "legendary_duel",
+   "fsk": 12,
+   "fsk_reason": "Violence: swallows a god at Ragnarok.",
+   "background": "Giant wolf of Norse myth, bound by the gods; at Ragnarok he breaks free.",
+   "wiki": {
+    "summary": "Fenrir is the giant wolf of Norse myth, a child of the trickster Loki, who is bound by the gods and breaks free at the end of the world.",
+    "origin_and_history": "Our main sources are the Poetic Edda and the Prose Edda, written down in Iceland in the 1200s from older oral tradition. Fenrir is raised among the gods, but he grows so quickly that they fear him.",
+    "stories_and_traits": "The gods bind him with a magic ribbon, Gleipnir, made of impossible things such as the sound of a cat's footfall. Fenrir only allows it after the god Tyr puts his hand in the wolf's mouth as a pledge. The gods do not free him, so Tyr loses the hand. At Ragnarok, Fenrir breaks loose and kills Odin.",
+    "today": "Fenrir appears in comics, films and games, often as a huge wolf. The name is also used in many bands and games.",
+    "think_about_it": "The gods bound Fenrir because of what he might do, not because of what he had done. Is that fair?",
+    "sources": []
+   },
+   "cat": "beast"
+  }
+ },
+ {
+  "id": "jotun",
+  "eintrag": {
+   "name": "Jötnar",
+   "native": null,
+   "culture": "Norse",
+   "category": "giants",
+   "region_group": "Europe",
+   "region": "norse",
+   "description": "Giants who oppose or intermarry with the gods.",
+   "stands_for": "Chaos and primeval power.",
+   "interpretations": [
+    "Often sources of wisdom as well as danger."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "jotun",
+   "class": "folk",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 9,
+    "elu": 3,
+    "ali": -2,
+    "ali_range": [
+     -4,
+     2
+    ],
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "ice",
+    "area": "glacier"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Primordial rivals and kin of the gods, not always large; includes Ymir and Surtr.",
+   "wiki": {
+    "summary": "A jötunn (plural jötnar) is a powerful being of Norse mythology, often translated as 'giant'.",
+    "origin_and_history": "The first of them, Ymir, was killed by the first gods, and in Norse myth the world was made from him.",
+    "stories_and_traits": "Jötnar are not necessarily huge. They are rivals of the gods but also their relatives: Odin, Thor and Loki have jötunn ancestry. Many live in Jötunheim.",
+    "today": "Marvel's Frost Giants are a loose modern version.",
+    "think_about_it": "Why might enemies in a story also be family?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/J%C3%B6tunn"
+    ]
+   },
+   "cat": "giant"
+  }
+ },
+ {
+  "id": "wild-hunt",
+  "eintrag": {
+   "name": "Wild Hunt",
+   "native": null,
+   "culture": "Germanic and wider Europe",
+   "category": "ghost procession",
+   "region_group": "Europe",
+   "region": "germanic_alpine_more",
+   "description": "Spectral hunting party that rides across the sky in winter storms.",
+   "stands_for": "Storms and the dead.",
+   "interpretations": [
+    "Grimm linked it to Odin, a view later scholars have questioned."
+   ],
+   "sources": [],
+   "research_note": "Grimm's Odin link has been questioned."
+  },
+  "spiel": {
+   "creature_sim_id": "wild-hunt",
+   "class": "spirit",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 8,
+    "elu": 6,
+    "ali": -3,
+    "int": 5,
+    "soc": 2
+   },
+   "map": {
+    "region": "ice",
+    "area": "glacier"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Spectral host, omen of disaster; led by Odin, Herne or others. Treat as one group unit.",
+   "wiki": {
+    "summary": "The Wild Hunt is a ghostly band of riders that storms across the night sky.",
+    "origin_and_history": "Versions are told in Germanic and other European traditions.",
+    "stories_and_traits": "Odin is a well-known leader. The hunt was a bad omen, foretelling war, famine or death.",
+    "today": "It appears in fantasy, including The Witcher games.",
+    "think_about_it": "How might a winter storm sound like a hunt?",
+    "sources": [
+     "https://www.historytoday.com/archive/foundations/wild-hunt-odin"
+    ]
+   },
+   "cat": "ghost"
+  }
+ },
+ {
+  "id": "morozko",
+  "eintrag": {
+   "name": "Morozko",
+   "native": "Морозко",
+   "culture": null,
+   "category": "winter spirit",
+   "region_group": "Russia and Siberia",
+   "region": "russia",
+   "description": "Frost spirit who tests travelers; rewards the polite stepdaughter and freezes the rude one.",
+   "stands_for": "Winter's harshness and the reward of humility.",
+   "interpretations": [
+    "A moral test: kindness under hardship is rewarded.",
+    "Ancestor of the Soviet Ded Moroz (Father Frost), a gift-giving figure that replaced the Christmas saint."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "morozko",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 8,
+    "phy": 4,
+    "elu": 5,
+    "ali": 0,
+    "int": 7,
+    "soc": 3,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "ice",
+    "area": "snow"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Frost spirit who tests travelers; rewards the polite stepdaughter and freezes the rude one.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "chuchuna",
+  "eintrag": {
+   "name": "Chuchuna",
+   "native": "Чучуна",
+   "culture": null,
+   "category": "wild man (Siberia)",
+   "region_group": "Russia and Siberia",
+   "region": "russia",
+   "description": "Tall hairy wild man of Yakutia (Sakha), said to live in remote Arctic forests.",
+   "stands_for": "The unknown wilderness and its frontier people.",
+   "interpretations": [
+    "Seen as a cryptid; folklorists connect it to older tales of neighboring forest peoples and to survival in the Siberian wilds."
+   ],
+   "sources": [],
+   "research_note": "Cryptid-like; check Sakha sources."
+  },
+  "spiel": {
+   "creature_sim_id": "chuchuna",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 8,
+    "elu": 7,
+    "ali": 0,
+    "int": 2,
+    "soc": 1
+   },
+   "map": {
+    "region": "ice",
+    "area": "snow"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Tall hairy wild man of Yakutia (Sakha), said to live in remote Arctic forests.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "abaasy",
+  "eintrag": {
+   "name": "Abaasy",
+   "native": "Абааһы",
+   "culture": null,
+   "category": "spirit (Sakha)",
+   "region_group": "Russia and Siberia",
+   "region": "russia",
+   "description": "Evil spirits of Sakha belief, associated with illness and misfortune, opposed by the sky deities (aiyy).",
+   "stands_for": "Misfortune and illness from the lower world.",
+   "interpretations": [
+    "Shamans mediate between humans and these spirits; shows the dualist sky-versus-underworld cosmology of Siberian traditions."
+   ],
+   "sources": [],
+   "research_note": "Check Sakha ethnographic sources."
+  },
+  "spiel": {
+   "creature_sim_id": "abaasy",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 4,
+    "elu": 6,
+    "ali": -4,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "ice",
+    "area": "snow"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Evil spirits of Sakha belief, associated with illness and misfortune, opposed by the sky deities (aiyy).",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "yeti",
+  "eintrag": {
+   "name": "Yeti (Migoi, Meh-teh)",
+   "native": null,
+   "culture": "Tibet, Nepal, Bhutan",
+   "category": "cryptid",
+   "region_group": "Himalaya and Tibet",
+   "region": "tibet_nepal_bhutan",
+   "description": "Hairy 'snowman' of the high Himalaya.",
+   "stands_for": "The mountain wilderness.",
+   "interpretations": [
+    "DNA tests of purported samples have pointed to bears; the legend remains strong."
+   ],
+   "sources": [],
+   "research_note": "Cryptid; DNA-study claims should be checked."
+  },
+  "spiel": {
+   "creature_sim_id": "yeti",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 1,
+    "phy": 8,
+    "elu": 9,
+    "ali": 0,
+    "int": 4,
+    "soc": 0
+   },
+   "map": {
+    "region": "ice",
+    "area": "snow"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Mountain wild man; the white fur is mostly Western popular imagery.",
+   "wiki": {
+    "summary": "The yeti is a wild, ape-like being said to live in the Himalayas.",
+    "origin_and_history": "It comes from the traditions of Sherpa and Tibetan people.",
+    "stories_and_traits": "DNA tests on supposed yeti remains showed that most came from bears and one from a dog.",
+    "today": "The 'Abominable Snowman' is famous in films and comics.",
+    "think_about_it": "Why can a legend survive after evidence points to bears?",
+    "sources": [
+     "https://www.nationalgeographic.com/science/article/yeti-legends-real-animals-dna-bears-himalaya-science"
+    ]
+   },
+   "cat": "cryptid"
+  }
+ },
+ {
+  "id": "snow-lion",
+  "eintrag": {
+   "name": "Snow Lion",
+   "native": null,
+   "culture": "Tibetan",
+   "category": "guardian",
+   "region_group": "Himalaya and Tibet",
+   "region": "tibet_nepal_bhutan",
+   "description": "White lion with a turquoise mane that lives in the mountains.",
+   "stands_for": "Fearlessness and joy.",
+   "interpretations": [
+    "A national symbol of Tibet."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory; terms and practices vary by school and community. Check ritual literature and ethnographies."
+  },
+  "spiel": {
+   "creature_sim_id": "snow-lion",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 7,
+    "elu": 5,
+    "ali": 4,
+    "int": 7,
+    "soc": 2
+   },
+   "map": {
+    "region": "ice",
+    "area": "snow"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "White lion with a turquoise mane that lives in the mountains.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "yuki-onna",
+  "eintrag": {
+   "name": "Yuki-onna",
+   "native": null,
+   "culture": null,
+   "category": "snow spirit",
+   "region_group": "East Asia",
+   "region": "japan",
+   "description": "Pale woman in the snow who freezes travelers; in Hearn's version she spares a young man and later marries him.",
+   "stands_for": "The beauty and lethality of winter.",
+   "interpretations": [
+    "Personifies the mountain cold that killed travelers in snow country.",
+    "The broken-promise ending echoes taboo-and-betrayal stories found across Japanese 'otherworldly wife' tales.",
+    "Modern readings emphasize her as an ambivalent figure of nature, both gentle and merciless."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "yuki-onna",
+   "class": "wild",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 8,
+    "ali": -2,
+    "ali_range": [
+     -4,
+     2
+    ],
+    "int": 6,
+    "soc": 5
+   },
+   "map": {
+    "region": "ice",
+    "area": "snow"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": 12,
+   "fsk_reason": "freezes travellers to death",
+   "background": "Pale snow woman who freezes travellers, yet in one famous tale marries and spares a man.",
+   "wiki": {
+    "summary": "Yuki-onna is the pale snow woman of Japanese folklore.",
+    "origin_and_history": "Her best-known story was published by Lafcadio Hearn in Kwaidan (1905).",
+    "stories_and_traits": "In it she spares a young woodcutter if he never speaks of her. Years later he tells his wife, who reveals that she is the snow woman. For their children's sake she spares him and leaves.",
+    "today": "She appears in anime, games and films.",
+    "think_about_it": "Why do so many tales turn on keeping a promise?",
+    "sources": [
+     "https://hyakumonogatari.com/2013/12/18/yuki-onna-the-snow-woman"
+    ]
+   },
+   "cat": "nature_spirit"
+  }
+ },
+ {
+  "id": "tupilak",
+  "eintrag": {
+   "name": "Tupilak",
+   "native": null,
+   "culture": "Greenlandic Inuit",
+   "category": "avenger creature",
+   "region_group": "Arctic",
+   "region": "arctic_inuit_sami_siberia",
+   "description": "Creature made by a shaman from bones and skin to attack an enemy, which can turn on its maker.",
+   "stands_for": "Revenge and its risk.",
+   "interpretations": [
+    "Tupilak figures are now sold as art."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community. Prefer Inuit-, Sámi- and Indigenous-authored sources over outside collectors."
+  },
+  "spiel": {
+   "creature_sim_id": "tupilak",
+   "class": "beast",
+   "cat": "hybrid",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 6,
+    "elu": 6,
+    "ali": -5,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "ice",
+    "area": "snow"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Creature made by a shaman from bones and skin to attack an enemy, which can turn on its maker.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "ijiraq",
+  "eintrag": {
+   "name": "Ijiraq",
+   "native": null,
+   "culture": "Inuit",
+   "category": "shapeshifter",
+   "region_group": "Arctic",
+   "region": "arctic_inuit_sami_siberia",
+   "description": "Shapeshifter that hides children and leads them astray.",
+   "stands_for": "Disorientation and the lost.",
+   "interpretations": [
+    "Often tied to caribou and to the dangers of the tundra."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community. Prefer Inuit-, Sámi- and Indigenous-authored sources over outside collectors."
+  },
+  "spiel": {
+   "creature_sim_id": "ijiraq",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 3,
+    "elu": 8,
+    "ali": -1,
+    "int": 5,
+    "soc": 1,
+    "ali_range": [
+     -3,
+     1
+    ]
+   },
+   "map": {
+    "region": "ice",
+    "area": "tundra"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Shapeshifter that hides children and leads them astray.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ }
+]

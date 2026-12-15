@@ -1,0 +1,693 @@
+{
+  "fenrir": {
+    "name": { "de": "Fenrir", "en": "Fenrir" },
+    "hintergrund": {
+      "de": "Riesenwolf der nordischen Mythen, Sohn Lokis. Die Götter fesselten ihn mit dem Band Gleipnir, bis zum Weltende Ragnarök.",
+      "en": "Giant wolf of Norse myth, son of Loki. The gods bound him with the fetter Gleipnir until the end of the world, Ragnarök."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Fenrir (altnordisch Fenrisúlfr, »Fenriswolf«) ist ein riesiger Wolf der nordischen Mythologie. Sein Name wird meist als »Sumpfbewohner« gedeutet.",
+        "origin_and_history": "Man kennt ihn aus der Lieder-Edda und aus der Prosa-Edda des Isländers Snorri Sturluson, beide aus dem 13. Jahrhundert. Fenrir ist ein Kind des Gottes Loki und der Riesin Angrboða; seine Geschwister sind Hel und die Midgardschlange Jörmungandr.",
+        "stories_and_traits": "Weissagungen warnten, dass Fenrir großes Unheil bringen würde, darum wollten die Götter ihn fesseln. Zwei Ketten zerriss er. Die dritte, Gleipnir, schmiedeten Zwerge; sie war weich und glatt wie ein Seidenband. Damit Fenrir sich fesseln ließ, legte der Gott Týr seine rechte Hand als Pfand in sein Maul, und als die Götter den Wolf nicht freiließen, verlor Týr die Hand. Beim Weltende Ragnarök soll Fenrir freikommen und Odin besiegen; Odins Sohn Víðarr rächt seinen Vater.",
+        "today": "Fenrir ist auf Bildsteinen des 11. Jahrhunderts zu sehen, etwa auf dem Ledberg-Stein in Schweden und dem Gosforth-Kreuz in England. Heute erscheint er in Büchern, Filmen und Spielen wie »God of War Ragnarök«.",
+        "think_about_it": "Týr opferte seine Hand, um ein Versprechen glaubwürdig zu machen. Was ist dir ein Versprechen wert?"
+      },
+      "en": {
+        "summary": "Fenrir (Old Norse Fenrisúlfr, 'Fenris-wolf') is a giant wolf of Norse mythology. His name is usually read as 'fen-dweller'.",
+        "origin_and_history": "He is known from the Poetic Edda and from the Prose Edda of the Icelander Snorri Sturluson, both from the 13th century. Fenrir is a child of the god Loki and the giantess Angrboða; his siblings are Hel and the Midgard serpent Jörmungandr.",
+        "stories_and_traits": "Prophecies warned that Fenrir would bring great harm, so the gods wanted to bind him. He broke two chains. The third, Gleipnir, was made by dwarves; it was soft and smooth as a silk ribbon. To get Fenrir to let himself be bound, the god Týr placed his right hand in the wolf's mouth as a pledge, and when the gods did not release the wolf, Týr lost his hand. At the end of the world, Ragnarök, Fenrir is to break free and defeat Odin; Odin's son Víðarr avenges his father.",
+        "today": "Fenrir can be seen on 11th-century picture stones, such as the Ledberg stone in Sweden and the Gosforth Cross in England. Today he appears in books, films and games such as 'God of War Ragnarök'.",
+        "think_about_it": "Týr gave up his hand to make a promise believable. What is a promise worth to you?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Fenrir"],
+    "korrekturen": "Entwurf bestätigt (Gleipnir, Týrs Hand, Ragnarök, Odin, Víðarr, Loki und Angrboða). Ergänzt: Edden, zwei zerrissene Ketten, Bildsteine.",
+    "fsk": 12,
+    "fsk_grund": "Kampf beim Weltende und Verlust einer Hand.",
+    "begegnung": "legendary_duel",
+    "quiz": [
+      {
+        "frage": { "de": "Wie heißt das Band, mit dem die Götter Fenrir fesselten?", "en": "What is the fetter called with which the gods bound Fenrir?" },
+        "antworten": { "de": ["Gleipnir", "Mjölnir", "Gungnir"], "en": ["Gleipnir", "Mjölnir", "Gungnir"] }
+      },
+      {
+        "frage": { "de": "Welcher Gott verlor durch Fenrir seine Hand?", "en": "Which god lost his hand to Fenrir?" },
+        "antworten": { "de": ["Týr", "Thor", "Freyr"], "en": ["Týr", "Thor", "Freyr"] }
+      }
+    ],
+    "spur": {
+      "de": "Im Schnee liegt ein zerrissenes Kettenglied, so groß wie ein Wagenrad. Daneben Pfotenabdrücke, tiefer als jeder Brunnen.",
+      "en": "A broken chain link as big as a cartwheel lies in the snow. Beside it are paw prints deeper than any well."
+    },
+    "gruss": {
+      "de": "Ein Heulen lässt die Eiszapfen zerspringen. Zwei gelbe Augen, groß wie Schilde, öffnen sich im Sturm.",
+      "en": "A howl makes the icicles shatter. Two yellow eyes, big as shields, open in the storm."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "jotun": {
+    "name": { "de": "Jötnar", "en": "Jötnar" },
+    "hintergrund": {
+      "de": "Die Riesen der nordischen Mythen aus Jötunheimr. Sie kämpfen gegen die Götter, doch manche heiraten auch in ihre Familien ein.",
+      "en": "The giants of Norse myth from Jötunheimr. They fight the gods, yet some also marry into their families."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Jötnar (Einzahl Jötunn) sind Wesen der germanischen Mythologie, oft mit »Riesen« übersetzt. Sie stehen häufig den Göttern gegenüber und leben jenseits der Grenzen von Göttern und Menschen, etwa in Jötunheimr.",
+        "origin_and_history": "In der Schöpfungsgeschichte der Prosa-Edda entsteht der Urriese Ymir in der Leere Ginnungagap; eine Kuh namens Auðumbla nährt ihn. Die ersten Götter töten Ymir und formen aus seinem Körper die Welt. Alle anderen Jötnar stammen von ihm ab. Die Übersetzung »Riese« ist übrigens schwierig, denn Jötnar waren nicht unbedingt groß.",
+        "stories_and_traits": "Oft versucht ein Jötunn, eine Göttin zur Frau zu gewinnen, und scheitert. Es gibt aber auch Ehen: Die Riesin Skaði wählte den Gott Njörðr, und der Gott Freyr heiratete die Riesin Gerðr. In den Edden heißen manche Jötnar »Reifriesen« (hrímþursar).",
+        "today": "Auf dem Wappen Islands hält ein Bergriese Wache. Auf Orkney soll ein Stehender Stein ein versteinerter Riese sein, und das englische Dorf Thursford trägt das alte Riesenwort »þyrs« im Namen.",
+        "think_about_it": "Götter und Riesen sind Feinde und heiraten doch untereinander. Warum sind Gut und Böse in Mythen oft nicht klar getrennt?"
+      },
+      "en": {
+        "summary": "The jötnar (singular jötunn) are beings of Germanic mythology, often translated as 'giants'. They are often set against the gods and live beyond the borders of gods and humans, for instance in Jötunheimr.",
+        "origin_and_history": "In the creation story of the Prose Edda, the primordial giant Ymir arises in the void Ginnungagap; a cow called Auðumbla feeds him. The first gods kill Ymir and shape the world from his body. All other jötnar descend from him. The translation 'giant' is tricky, by the way, because jötnar were not necessarily large.",
+        "stories_and_traits": "Often a jötunn tries to win a goddess as his wife and fails. But there are also marriages: the giantess Skaði chose the god Njörðr, and the god Freyr married the giantess Gerðr. In the Eddas some jötnar are called 'rime giants' (hrímþursar).",
+        "today": "On Iceland's coat of arms a mountain giant keeps watch. On Orkney a standing stone is said to be a giant turned to stone, and the English village of Thursford carries the old giant word 'þyrs' in its name.",
+        "think_about_it": "Gods and giants are enemies and yet marry each other. Why are good and evil often not clearly separated in myths?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/J%C3%B6tunn"],
+    "korrekturen": "Entwurf bestätigt (Gegner und Ehepartner der Götter, Jötunheimr, Ymir, Skaði, Gerðr). Präzisiert: »Reifriesen« kommen nur als Wort hrímþurs vor, die Quelle beschreibt keine eigenen Frostriesen. Ergänzt: »Riese« als schwierige Übersetzung, Wappen Islands.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": { "de": "Wie heißt der Urriese, aus dessen Körper die Welt gemacht wurde?", "en": "What is the name of the primordial giant from whose body the world was made?" },
+        "antworten": { "de": ["Ymir", "Surtr", "Thrym"], "en": ["Ymir", "Surtr", "Thrym"] }
+      },
+      {
+        "frage": { "de": "Welche Riesin wählte den Gott Njörðr zum Mann?", "en": "Which giantess chose the god Njörðr as her husband?" },
+        "antworten": { "de": ["Skaði", "Hel", "Frigg"], "en": ["Skaði", "Hel", "Frigg"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Felsbrocken liegt mitten auf dem Gletscher, als hätte ihn jemand zum Spaß hierher geworfen.",
+      "en": "A boulder lies in the middle of the glacier as if someone had tossed it here for fun."
+    },
+    "gruss": {
+      "de": "Der Berg bewegt sich. Nein, es ist ein Riese, bärtig vom Reif. »Klein bist du. Bist du auch klug?«",
+      "en": "The mountain moves. No, it is a giant, bearded with frost. 'You're small. Are you clever, too?'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Was kannst du mit deiner rechten Hand festhalten, aber niemals mit deiner linken?",
+        "en": "What can you hold with your right hand but never with your left?"
+      },
+      "antworten": { "de": ["Deinen linken Ellbogen", "Einen Stein", "Deinen Atem"], "en": ["Your left elbow", "A stone", "Your breath"] },
+      "geloest": {
+        "de": "Hohoho! Den linken Ellbogen! Das hat noch kein Gott herausgefunden. Zieh weiter, Kleiner.",
+        "en": "Ho-ho-ho! The left elbow! No god has ever worked that out. Go on your way, little one."
+      },
+      "falsch": {
+        "de": "Falsch! Probier es doch selbst aus, mit beiden Händen.",
+        "en": "Wrong! Try it yourself, with both hands."
+      }
+    },
+    "hilfe": {
+      "gegenstand": "holz",
+      "bitte": {
+        "de": "Selbst einem Riesen wird es in Jötunheimr kalt, und mein Feuer ist erloschen. Bringst du mir Feuerholz?",
+        "en": "Even a giant gets cold in Jötunheimr, and my fire has gone out. Will you bring me firewood?"
+      },
+      "dank": {
+        "de": "Ah, das wärmt die alten Knochen! Du bist ein guter Gast. Kein Riese soll dir den Weg versperren.",
+        "en": "Ah, that warms the old bones! You're a good guest. No giant shall block your path."
+      }
+    },
+    "gespraech": null
+  },
+  "wild-hunt": {
+    "name": { "de": "Wilde Jagd", "en": "Wild Hunt" },
+    "hintergrund": {
+      "de": "Geisterhafte Jagdgesellschaft, die mit Getöse durch Wald und Luft braust. Wer sie sah, fürchtete Krieg oder Seuche.",
+      "en": "Ghostly hunting party that roars through forest and sky. Whoever saw it feared war or plague."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Wilde Jagd ist ein Sagenmotiv aus germanischen, keltischen und slawischen Gegenden Europas. Ein sagenhafter Anführer reitet an der Spitze einer gespenstischen Schar, meist Seelen von Toten oder Geisterhunde.",
+        "origin_and_history": "Jacob Grimm beschrieb 1835 in seinem Buch »Deutsche Mythologie«, wie die Jagd mit schrecklichem Lärm durch Wald und Luft fegt, und machte den Namen »Wilde Jagd« bekannt. Seine Meinung, darin lebe ein alter heidnischer Glaube fort, ist umstritten.",
+        "stories_and_traits": "Die Anführer wechseln je nach Gegend: in Deutschland etwa Wodan, Frau Holle oder Perchta, in England Herne der Jäger oder König Artus, in Wales Gwyn ap Nudd, in Skandinavien Odin. Wer die Jagd sah, galt als Vorbote von Krieg, Seuche oder dem eigenen Tod. In einer Sage besucht König Herla den Feenkönig und kehrt erst nach drei Jahrhunderten zurück; seitdem reitet er ohne Ende.",
+        "today": "Die Wilde Jagd inspirierte Musik wie Carl Maria von Webers Oper »Der Freischütz« (1821) und Franz Liszts Klavierstück »Wilde Jagd«, aber auch das Videospiel »The Witcher 3: Wild Hunt« (2015).",
+        "think_about_it": "In Sturmnächten hörten Menschen die Wilde Jagd vorbeiziehen. Welche Geräusche der Natur klingen für dich unheimlich?"
+      },
+      "en": {
+        "summary": "The Wild Hunt is a folklore motif from Germanic, Celtic and Slavic regions of Europe. A legendary leader rides at the head of a ghostly company, usually the souls of the dead or spectral hounds.",
+        "origin_and_history": "In 1835 Jacob Grimm described in his book 'Deutsche Mythologie' how the hunt sweeps through forest and sky with a terrible din, and made the name 'Wilde Jagd' known. His view that an old pagan belief lived on in it is disputed.",
+        "stories_and_traits": "The leaders change from place to place: in Germany for example Wodan, Frau Holle or Perchta, in England Herne the Hunter or King Arthur, in Wales Gwyn ap Nudd, in Scandinavia Odin. Seeing the hunt was taken as a sign of war, plague or one's own death. In one legend King Herla visits the Fairy King and returns only after three centuries; ever since, he has ridden without end.",
+        "today": "The Wild Hunt inspired music such as Carl Maria von Weber's opera 'Der Freischütz' (1821) and Franz Liszt's piano piece 'Wilde Jagd', and also the video game 'The Witcher 3: Wild Hunt' (2015).",
+        "think_about_it": "On stormy nights people heard the Wild Hunt passing. Which sounds of nature seem eerie to you?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Wild_Hunt"],
+    "korrekturen": "Entwurf bestätigt (Geisterjagd am Himmel, Anführer Odin/Wodan, Herne, Artus, Holle/Perchta, Grimm 1835, Unheil). Präzisiert: Winterstürme sind nicht allgemein das Umfeld; die Quelle spricht von Lärm, Wind und Himmel. Das Entführen von Menschen weggelassen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": { "de": "Wer machte 1835 den Namen »Wilde Jagd« bekannt?", "en": "Who made the name 'Wilde Jagd' (Wild Hunt) known in 1835?" },
+        "antworten": { "de": ["Jacob Grimm", "Hans Christian Andersen", "Snorri Sturluson"], "en": ["Jacob Grimm", "Hans Christian Andersen", "Snorri Sturluson"] }
+      },
+      {
+        "frage": { "de": "Wer führt die Wilde Jagd in Skandinavien an?", "en": "Who leads the Wild Hunt in Scandinavia?" },
+        "antworten": { "de": ["Odin", "König Artus", "Gwyn ap Nudd"], "en": ["Odin", "King Arthur", "Gwyn ap Nudd"] }
+      }
+    ],
+    "spur": {
+      "de": "Die Hunde im Dorf winseln, und über den Wolken hört man Hörner und Hufschläge, obwohl kein Reiter zu sehen ist.",
+      "en": "The village dogs whimper, and above the clouds you hear horns and hoofbeats, though no rider is in sight."
+    },
+    "gruss": {
+      "de": "Hörnerschall, Hundegebell, Sturm! Ein Reiter mit zerfetztem Mantel zügelt sein Geisterpferd vor dir.",
+      "en": "Horns, baying hounds, storm! A rider in a tattered cloak reins in his ghost horse in front of you."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "morozko": {
+    "name": { "de": "Morosko", "en": "Morozko" },
+    "hintergrund": {
+      "de": "Der Frost aus einem russischen Märchen. Wer im Winterwald höflich zu ihm ist, wird reich beschenkt, wer grob ist, nicht.",
+      "en": "Frost from a Russian fairy tale. Whoever is polite to him in the winter forest is richly rewarded; whoever is rude is not."
+    },
+    "wiki": {
+      "de": {
+        "summary": "»Morosko« (deutsch oft »Väterchen Frost«) ist ein russisches Märchen. Darin begegnet ein Mädchen im Winterwald dem Frost in Gestalt eines alten Herrn.",
+        "origin_and_history": "Alexander Afanassjew sammelte das Märchen für seine »Russischen Volksmärchen«, die 1855 bis 1863 erschienen. Andrew Lang veröffentlichte es 1894 auf Englisch als »The Story of King Frost«. Es gehört zum weltweit verbreiteten Märchentyp »Die gute und die schlechte Tochter«, zu dem auch »Frau Holle« zählt.",
+        "stories_and_traits": "Eine Stiefmutter lässt ihre Stieftochter im verschneiten Wald unter einem Baum zurück. Morosko kommt vorbei; das Mädchen bleibt freundlich und höflich zu ihm, obwohl es friert. Dafür schenkt er ihr eine Truhe mit Schmuck und schöne Kleider. Als die Stiefmutter ihre eigene, unfreundliche Tochter schickt, ist diese grob zum Frost und kehrt nicht beschenkt zurück.",
+        "today": "Das Märchen wurde 1964 in der Sowjetunion verfilmt; der Film ist in vielen Ländern ein beliebter Weihnachtsfilm. Auch moderne Romane wie Katherine Ardens »Winternacht«-Reihe greifen Morosko auf.",
+        "think_about_it": "Das Mädchen bleibt freundlich, obwohl es friert. Warum belohnen Märchen so oft Freundlichkeit in schwierigen Lagen?"
+      },
+      "en": {
+        "summary": "'Morozko' (often 'Father Frost' in English) is a Russian fairy tale. In it a girl meets Frost, in the shape of an old gentleman, in the winter forest.",
+        "origin_and_history": "Alexander Afanasyev collected the tale for his 'Russian Folk Tales', published 1855 to 1863. Andrew Lang published it in English in 1894 as 'The Story of King Frost'. It belongs to the worldwide tale type 'The Kind and the Unkind Girls', which also includes 'Mother Holle'.",
+        "stories_and_traits": "A stepmother has her stepdaughter left under a tree in the snowy forest. Morozko comes by; the girl stays kind and polite to him although she is freezing. In return he gives her a chest of jewels and fine clothes. When the stepmother sends her own unkind daughter, that girl is rude to Frost and does not come back with gifts.",
+        "today": "The tale was filmed in the Soviet Union in 1964; the film is a popular Christmas film in many countries. Modern novels such as Katherine Arden's 'Winternight' trilogy also take up Morozko.",
+        "think_about_it": "The girl stays kind even though she is freezing. Why do fairy tales so often reward kindness in hard situations?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Father_Frost_(fairy_tale)", "https://en.wikipedia.org/w/index.php?search=Morozko"],
+    "korrekturen": "Die Seite »Morozko (fairy tale)« gibt es nicht (404); gelesen wurde »Father Frost (fairy tale)«. Bestätigt: russisches Märchen, Afanassjew, Belohnung der Höflichen. Das Erfrieren der unfreundlichen Tochter abgeschwächt. Der Film von 1964 steht nur als Verweis auf der Seite. »Frau Holle« als Beispiel für den Märchentyp ATU 480 ist allgemeines Wissen. Verhältnis zu Ded Moros steht nicht in der Quelle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": { "de": "Warum beschenkt Morosko die Stieftochter?", "en": "Why does Morozko give the stepdaughter gifts?" },
+        "antworten": { "de": ["Weil sie höflich und freundlich bleibt", "Weil sie ihm ein Lied singt", "Weil sie ihn besiegt"], "en": ["Because she stays polite and kind", "Because she sings him a song", "Because she defeats him"] }
+      },
+      {
+        "frage": { "de": "Wer sammelte das Märchen für seine »Russischen Volksmärchen«?", "en": "Who collected the tale for his 'Russian Folk Tales'?" },
+        "antworten": { "de": ["Alexander Afanassjew", "Leo Tolstoi", "Jacob Grimm"], "en": ["Alexander Afanasyev", "Leo Tolstoy", "Jacob Grimm"] }
+      }
+    ],
+    "spur": {
+      "de": "Die Tannen knacken vor Kälte, und von Baum zu Baum springt ein Knistern, als ginge jemand über die Wipfel.",
+      "en": "The fir trees crack with cold, and a crackling leaps from tree to tree as if someone were walking over the treetops."
+    },
+    "gruss": {
+      "de": "Ein alter Herr mit weißem Bart und Eiskristallen im Pelz lächelt. »Ist dir warm, mein Kind? Ist dir warm?«",
+      "en": "An old gentleman with a white beard and ice crystals in his fur smiles. 'Are you warm, my child? Are you warm?'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich bin leichter als eine Feder, und doch kann der stärkste Mensch mich nicht lange festhalten. Im Winter kannst du mich sehen. Was bin ich?",
+        "en": "I am lighter than a feather, yet the strongest person cannot hold me for long. In winter you can see me. What am I?"
+      },
+      "antworten": { "de": ["Dein Atem", "Eine Schneeflocke", "Ein Gedanke"], "en": ["Your breath", "A snowflake", "A thought"] },
+      "geloest": {
+        "de": "Dein Atem, ganz recht! Klug und höflich zugleich, das gefällt mir. Geh nur, der Frost beißt dich heute nicht.",
+        "en": "Your breath, quite right! Clever and polite at once, I like that. Go on, the frost won't bite you today."
+      },
+      "falsch": {
+        "de": "Nein, nein. Hauch einmal in die kalte Luft und sieh hin.",
+        "en": "No, no. Breathe out into the cold air and look."
+      }
+    },
+    "hilfe": {
+      "gegenstand": "kerze",
+      "bitte": {
+        "de": "Im Wald hat sich ein Kind verlaufen, und meine Kälte kann ihm nicht leuchten. Bringst du mir eine Kerze, damit es den Weg findet?",
+        "en": "A child has got lost in the forest, and my cold cannot light its way. Will you bring me a candle so it can find the path?"
+      },
+      "dank": {
+        "de": "Ein gutes Herz hast du. Nimm diesen Glanz von Raureif mit, er soll dich schützen, wohin du auch gehst.",
+        "en": "You have a good heart. Take this gleam of hoarfrost with you; may it protect you wherever you go."
+      }
+    },
+    "gespraech": null
+  },
+  "chuchuna": {
+    "name": { "de": "Chuchuna", "en": "Chuchuna" },
+    "hintergrund": {
+      "de": "Großer, behaarter Wilder Mann aus Sibirien, von dem Jakuten und Tungusen erzählen. Er soll Felle tragen.",
+      "en": "Large, hairy wild man from Siberia told of by Yakut and Tungus peoples. He is said to wear furs."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Chuchuna ist ein Wesen aus der Überlieferung Sibiriens. Er soll zwei Meter groß oder größer und mit dunklem Haar bedeckt sein.",
+        "origin_and_history": "Berichte stammen von den Jakuten und Tungusen, nomadischen Völkern Sibiriens. Sie beschreiben eine kräftige Gestalt, die Felle trägt und einen weißen Fellfleck an den Unterarmen hat. Manche Zeugen wollen sogar einen Schwanz gesehen haben.",
+        "stories_and_traits": "Der Chuchuna wird mit dem Almas aus der Mongolei und mit dem Yeti aus dem Himalaya verglichen. Geschichten über behaarte Wilde Menschen in abgelegenen Gegenden gibt es auf der ganzen Welt.",
+        "today": "Der Chuchuna wird heute zu den Kryptiden gezählt, also zu Wesen, nach denen manche suchen, ohne dass es Beweise gibt.",
+        "think_about_it": "Fast jede Weltgegend hat ihren »Wilden Mann«. Warum könnten Menschen sich solche Wesen am Rand ihrer Welt vorstellen?"
+      },
+      "en": {
+        "summary": "The chuchuna is a being from the folklore of Siberia. It is said to be two metres tall or taller and covered in dark hair.",
+        "origin_and_history": "Reports come from the Yakut and Tungus, nomadic peoples of Siberia. They describe a sturdy figure that wears furs and has a white patch of fur on its forearms. Some witnesses even claim to have seen a tail.",
+        "stories_and_traits": "The chuchuna is compared to the almas of Mongolia and to the yeti of the Himalaya. Stories of hairy wild people in remote areas exist all over the world.",
+        "today": "Today the chuchuna is counted among the cryptids, beings that some people search for without any proof.",
+        "think_about_it": "Almost every part of the world has its 'wild man'. Why might people imagine such beings at the edge of their world?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Chuchuna"],
+    "korrekturen": "Die Seite leitet auf »Yeti« weiter; Chuchuna ist dort ein kurzer Abschnitt. Bestätigt: groß, behaart, Felle, Jakuten. Korrigiert: Die Quelle nennt Tungusen statt Evenken und Sibirien statt ausdrücklich Jakutien; abgelegene arktische Wälder werden nicht erwähnt. Größenangabe in der Quelle als unbelegt markiert. Gewalt-Erzählungen weggelassen. Dünne Quelle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Welche Völker erzählen vom Chuchuna?", "en": "Which peoples tell of the chuchuna?" },
+        "antworten": { "de": ["Jakuten und Tungusen", "Inuit und Sámi", "Mongolen und Tibeter"], "en": ["Yakut and Tungus", "Inuit and Sámi", "Mongols and Tibetans"] }
+      },
+      {
+        "frage": { "de": "Was soll der Chuchuna tragen?", "en": "What is the chuchuna said to wear?" },
+        "antworten": { "de": ["Felle", "Eine Rüstung", "Einen Mantel aus Federn"], "en": ["Furs", "Armour", "A cloak of feathers"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Rentierhirte zeigt auf riesige Fußspuren im Schnee und sagt, hier sei einer in Fellen vorbeigegangen, aber ohne Schlitten.",
+      "en": "A reindeer herder points at huge footprints in the snow and says someone in furs passed by here, but without a sled."
+    },
+    "gruss": {
+      "de": "Eine große, behaarte Gestalt in Fellen tritt zwischen den Lärchen hervor und brummt neugierig.",
+      "en": "A big, hairy figure in furs steps out from between the larches and grunts curiously."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe Augen aus Kohle und eine Nase aus Möhre. Im Winter stehe ich draußen, im Frühling bin ich verschwunden. Was bin ich?",
+        "en": "I have eyes of coal and a carrot for a nose. In winter I stand outside; in spring I'm gone. What am I?"
+      },
+      "antworten": { "de": ["Ein Schneemann", "Ein Rentier", "Ein Eisbär"], "en": ["A snowman", "A reindeer", "A polar bear"] },
+      "geloest": {
+        "de": "Brumm! Schneemann! Der Chuchuna nickt zufrieden und stapft zurück in den Wald.",
+        "en": "Grunt! Snowman! The chuchuna nods, satisfied, and stomps back into the forest."
+      },
+      "falsch": {
+        "de": "Brumm-brumm. Er schüttelt den Kopf und zeigt auf einen Schneehaufen mit einer Möhre darin.",
+        "en": "Grunt-grunt. He shakes his head and points at a pile of snow with a carrot in it."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "abaasy": {
+    "name": { "de": "Abaasy", "en": "Abaasy" },
+    "hintergrund": {
+      "de": "Dämonen der Unterwelt im Glauben der Sacha (Jakuten), einäugig und einbeinig. Sie sollen Krankheit und Unheil bringen.",
+      "en": "Underworld demons in the beliefs of the Sakha (Yakuts), one-eyed and one-legged. They are said to bring illness and misfortune."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Abaasy (auch Abasy) sind Dämonen in der Mythologie der Sacha, auch Jakuten genannt, in Ostsibirien. Sie sollen in der unteren Welt leben, dem »Reich der Dunkelheit«.",
+        "origin_and_history": "Im Glauben der Sacha ist die Welt in obere und untere Schichten geteilt. Die Abaasy gelten als Geister längst Verstorbener, die sich an Gräbern oder verlassenen Orten aufhalten. Sie dienen Arsan-Duolai, dem Herrscher der Toten.",
+        "stories_and_traits": "Sie werden als einäugige, einarmige und einbeinige Ungeheuer beschrieben, die auf zweiköpfigen Drachen reiten. Man verbindet sie mit Krankheit, Wahnsinn und Zerstörung. In den Olonkho, den großen Heldenepen der Sacha, sind sie hässliche, gefährliche Gegner der Helden.",
+        "today": "Im Alltag der Sacha bedeutet die Redewendung »Abaasy sehen« so viel wie »jemanden nicht leiden können«. Die Olonkho-Epen gehören heute zum Weltkulturerbe der UNESCO.",
+        "think_about_it": "In der Sprache sagt man »Abaasy sehen«, wenn man jemanden nicht mag. Welche Redewendungen kennst du, in denen Fabelwesen vorkommen?"
+      },
+      "en": {
+        "summary": "The abaasy (also abasy) are demons in the mythology of the Sakha, also called Yakuts, in eastern Siberia. They are said to live in the lower world, the 'kingdom of darkness'.",
+        "origin_and_history": "In Sakha belief the world is divided into upper and lower layers. The abaasy are seen as spirits of the long dead who linger at graves or in deserted places. They serve Arsan-Duolai, the ruler of the dead.",
+        "stories_and_traits": "They are described as one-eyed, one-armed and one-legged monsters that ride two-headed dragons. They are linked with illness, madness and destruction. In the Olonkho, the great heroic epics of the Sakha, they are ugly, dangerous opponents of the heroes.",
+        "today": "In everyday Sakha speech the phrase 'to see abaasy' means roughly 'to dislike someone'. The Olonkho epics are now part of UNESCO's world cultural heritage.",
+        "think_about_it": "People say 'to see abaasy' when they dislike someone. Which sayings do you know that feature mythical creatures?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Abaasy"],
+    "korrekturen": "Seite heißt »Abasy«. Bestätigt: Dämonen der Sacha, Krankheit und Unheil, untere Welt, einäugig und einbeinig, Olonkho. Korrigiert: Der eiserne Körper gehört dem Anführer Alyp Khara, nicht allen Abaasy; die Gegnerschaft der Aiyy steht nicht im Text. UNESCO-Status der Olonkho ist allgemeines Wissen. Blutopfer weggelassen. Begegnung von duel auf riddle geändert: Figuren der heute wieder gelebten Sacha-Religion, keine heiligen Wesen. Dünne Quelle: kurzer Artikel.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Wie heißen die Heldenepen der Sacha, in denen Abaasy vorkommen?", "en": "What are the Sakha heroic epics in which abaasy appear called?" },
+        "antworten": { "de": ["Olonkho", "Kalevala", "Edda"], "en": ["Olonkho", "Kalevala", "Edda"] }
+      },
+      {
+        "frage": { "de": "Was bedeutet die Redewendung »Abaasy sehen«?", "en": "What does the phrase 'to see abaasy' mean?" },
+        "antworten": { "de": ["Jemanden nicht leiden können", "Großes Glück haben", "Krank werden"], "en": ["To dislike someone", "To be very lucky", "To fall ill"] }
+      }
+    ],
+    "spur": {
+      "de": "Eine Erzählerin hält mitten im Heldenlied inne: Draußen hüpft etwas auf einem Bein durch den Schnee.",
+      "en": "A storyteller pauses in the middle of the heroic song: outside, something is hopping through the snow on one leg."
+    },
+    "gruss": {
+      "de": "Ein einziges großes Auge starrt dich an. Ein Wesen auf einem Bein grinst schief. »Rate, oder bleib hier im Dunkeln!«",
+      "en": "A single big eye stares at you. A creature on one leg grins crookedly. 'Guess, or stay here in the dark!'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe ein Auge, doch ich sehe nichts. Ich ziehe einen Faden hinter mir her. Was bin ich?",
+        "en": "I have one eye, yet I see nothing. I pull a thread behind me. What am I?"
+      },
+      "antworten": { "de": ["Eine Nähnadel", "Ein Zyklop", "Ein Schlüsselloch"], "en": ["A sewing needle", "A cyclops", "A keyhole"] },
+      "geloest": {
+        "de": "Grrr, eine Nadel! Ein Auge wie meins und doch so harmlos. Verschwinde, bevor ich es mir anders überlege.",
+        "en": "Grrr, a needle! One eye like mine and yet so harmless. Off you go before I change my mind."
+      },
+      "falsch": {
+        "de": "Hehehe! Falsch! Denk an etwas, das deine Großmutter zum Nähen braucht.",
+        "en": "Heh-heh-heh! Wrong! Think of something your grandmother needs for sewing."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "yeti": {
+    "name": { "de": "Yeti", "en": "Yeti (Migoi, Meh-teh)" },
+    "hintergrund": {
+      "de": "Großes, behaartes Wesen des Himalaya, im Englischen »Abominable Snowman«. In der Sherpa-Überlieferung zu Hause.",
+      "en": "Large, hairy being of the Himalaya, in English the 'Abominable Snowman'. At home in Sherpa tradition."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Yeti ist ein großes, behaartes, menschenähnliches Wesen, das im Himalaya in Nepal, Tibet, Bhutan und Indien leben soll. Andere Namen sind Migoi (»Wilder Mann«) und Meh-teh.",
+        "origin_and_history": "Der Name kommt wohl aus dem Tibetischen und verbindet »Felsgegend« und »Bär«. Volkskundler sehen seinen Ursprung in der Sherpa-Überlieferung und in echten Tieren wie Bären. Den englischen Namen »Abominable Snowman« (»Abscheulicher Schneemensch«) erfand 1921 ein Journalist, nachdem Träger einer britischen Everest-Expedition von einem »Metoh« erzählt hatten.",
+        "stories_and_traits": "In tibetischen Erzählungen gibt es drei Arten: den riesigen, schwarzbehaarten Nyalmo, den mittelgroßen Chuti und den kleinen, rotbraunen Rang Shim Bombo. Für die Lepcha ist ein »Gletscherwesen« ein Gott der Jagd. Im tibetischen Buddhismus gilt der Yeti als Tier, das der Lehre Buddhas folgen kann.",
+        "today": "Seit über hundert Jahren suchen Bergsteiger nach Spuren des Yeti. Gefunden wurde nichts, was seine Existenz beweist. Als Figur ist er weltberühmt, in Filmen, Comics und Werbung.",
+        "think_about_it": "Ein Journalist machte aus »Metoh« den »Abscheulichen Schneemenschen«. Wie kann eine falsche Übersetzung das Bild eines Wesens verändern?"
+      },
+      "en": {
+        "summary": "The yeti is a large, hairy, human-like being said to live in the Himalaya in Nepal, Tibet, Bhutan and India. Other names are migoi ('wild man') and meh-teh.",
+        "origin_and_history": "The name probably comes from Tibetan and combines 'rocky place' and 'bear'. Folklorists see its origin in Sherpa tradition and in real animals such as bears. The English name 'Abominable Snowman' was invented in 1921 by a journalist after porters on a British Everest expedition told of a 'metoh'.",
+        "stories_and_traits": "Tibetan tales describe three kinds: the huge, black-haired nyalmo, the middle-sized chuti and the small, reddish-brown rang shim bombo. For the Lepcha a 'glacier being' is a god of the hunt. In Tibetan Buddhism the yeti is seen as an animal that can follow the Buddha's teaching.",
+        "today": "For more than a hundred years mountaineers have looked for traces of the yeti. Nothing has been found that proves it exists. As a figure it is world-famous, in films, comics and advertising.",
+        "think_about_it": "A journalist turned 'metoh' into the 'Abominable Snowman'. How can a wrong translation change the image of a being?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Yeti"],
+    "korrekturen": "Bestätigt: behaartes Wesen des Himalaya, Migoi und Meh-teh, »Abominable Snowman« 1921 (Howard-Bury-Expedition, Henry Newman), Sherpa und Lepcha. Shiptons Foto von 1951, die DNA-Studie von 2017 und ein Schutzgebiet in Bhutan stehen nur im nicht wörtlich gelesenen Teil; weggelassen. Die nationalgeographic-Quelle des Entwurfs wurde nicht gelesen. »Nichts gefunden« ist eine vorsichtige Zusammenfassung.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "In welchem Jahr entstand der englische Name »Abominable Snowman«?", "en": "In which year did the English name 'Abominable Snowman' arise?" },
+        "antworten": { "de": ["1921", "1851", "1969"], "en": ["1921", "1851", "1969"] }
+      },
+      {
+        "frage": { "de": "Was bedeutet »Migoi«?", "en": "What does 'migoi' mean?" },
+        "antworten": { "de": ["Wilder Mann", "Weißer Bär", "Schneegeist"], "en": ["Wild man", "White bear", "Snow spirit"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Sherpa zeigt auf eine Reihe riesiger Fußspuren, die über den Grat führen und dann einfach aufhören.",
+      "en": "A Sherpa points at a line of huge footprints that run across the ridge and then simply stop."
+    },
+    "gruss": {
+      "de": "Hinter einem Felsen richtet sich eine zottelige Gestalt auf, größer als jeder Mensch. Sie legt den Kopf schief.",
+      "en": "Behind a rock a shaggy figure rises up, taller than any human. It tilts its head."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich gehe den Berg hinauf und den Berg hinunter und bewege mich doch nie von der Stelle. Was bin ich?",
+        "en": "I go up the mountain and down the mountain, yet I never move from my place. What am I?"
+      },
+      "antworten": { "de": ["Ein Weg", "Ein Fluss", "Eine Lawine"], "en": ["A path", "A river", "An avalanche"] },
+      "geloest": {
+        "de": "Der Yeti brummt zufrieden, tritt zur Seite und gibt den Pfad frei.",
+        "en": "The yeti rumbles contentedly, steps aside and clears the path."
+      },
+      "falsch": {
+        "de": "Der Yeti schüttelt den Kopf und zeigt auf den Pfad unter deinen Füßen.",
+        "en": "The yeti shakes its head and points at the path under your feet."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "snow-lion": {
+    "name": { "de": "Schneelöwe", "en": "Snow Lion" },
+    "hintergrund": {
+      "de": "Himmlisches Tier Tibets, weiß mit türkisfarbener Mähne. Es springt von Gipfel zu Gipfel und steht für Furchtlosigkeit und Freude.",
+      "en": "Celestial animal of Tibet, white with a turquoise mane. It leaps from peak to peak and stands for fearlessness and joy."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Schneelöwe (tibetisch »gangs seng ge«) ist ein himmlisches Tier und das Wahrzeichen Tibets. Er steht für die schneebedeckten Berge und Gletscher des Landes, für Kraft, Furchtlosigkeit und Freude.",
+        "origin_and_history": "Meist wird er weiß mit türkisfarbener Mähne dargestellt. Er lebt auf den höchsten Bergen, wo er »König der Tiere« ist. Seine Füße berühren nie den Boden, darum springt er von Gipfel zu Gipfel.",
+        "stories_and_traits": "In der buddhistischen Kunst tragen Schneelöwen den Thron des Buddha und dienen Gottheiten wie Manjushri als Reittiere. Sein Brüllen steht für Wahrheit; ein einziges Brüllen soll sieben Drachen vom Himmel geholt haben. Der Sage nach wuchsen der Held Gesar und der Dichter Milarepa bei einer Schneelöwin auf.",
+        "today": "Von 1909 bis 1959 erschienen Schneelöwen auf tibetischen Münzen, Briefmarken und Geldscheinen. Die tibetische Flagge zeigt zwei Schneelöwen. Beim Schneelöwentanz tanzen bis heute Menschen in Löwenkostümen.",
+        "think_about_it": "Der Schneelöwe steht für Furchtlosigkeit und Freude zugleich. Wie passen Mut und Fröhlichkeit zusammen?"
+      },
+      "en": {
+        "summary": "The snow lion (Tibetan 'gangs seng ge') is a celestial animal and the emblem of Tibet. It stands for the country's snowy mountains and glaciers, and for strength, fearlessness and joy.",
+        "origin_and_history": "It is usually shown white with a turquoise mane. It lives on the highest mountains, where it is the 'king of beasts'. Its feet never touch the ground, so it leaps from peak to peak.",
+        "stories_and_traits": "In Buddhist art snow lions carry the Buddha's throne and serve as mounts for deities such as Manjushri. Its roar stands for truth; a single roar is said to have brought seven dragons down from the sky. Legend says the hero Gesar and the poet Milarepa were raised by a snow lioness.",
+        "today": "From 1909 to 1959 snow lions appeared on Tibetan coins, stamps and banknotes. The Tibetan flag shows two snow lions. In the snow lion dance people still dance in lion costumes today.",
+        "think_about_it": "The snow lion stands for fearlessness and joy at the same time. How do courage and cheerfulness go together?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Snow_lion"],
+    "korrekturen": "Entwurf bestätigt (himmlisches Tier, weiß mit türkiser Mähne, Flagge, Furchtlosigkeit und Freude, Berge, Reittier von Gottheiten, Tanz). Ergänzt: Füße berühren nie den Boden, Gesar und Milarepa, Münzen 1909–1959. Das Verbot der Flagge in China weggelassen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": { "de": "Welche Farbe hat die Mähne des Schneelöwen?", "en": "What colour is the snow lion's mane?" },
+        "antworten": { "de": ["Türkis", "Golden", "Schwarz"], "en": ["Turquoise", "Golden", "Black"] }
+      },
+      {
+        "frage": { "de": "Warum springt der Schneelöwe von Gipfel zu Gipfel?", "en": "Why does the snow lion leap from peak to peak?" },
+        "antworten": { "de": ["Seine Füße berühren nie den Boden", "Er hat Angst vor Schnee", "Er sucht nach Drachen"], "en": ["Its feet never touch the ground", "It is afraid of snow", "It is looking for dragons"] }
+      }
+    ],
+    "spur": {
+      "de": "Über den Gipfeln blitzt etwas Weißes mit einem türkisen Schimmer auf. Ein Mönch lächelt und sagt: Ein gutes Zeichen.",
+      "en": "Something white with a turquoise shimmer flashes above the peaks. A monk smiles and says: a good sign."
+    },
+    "gruss": {
+      "de": "Mit einem Satz landet ein weißer Löwe vor dir, ohne den Schnee zu berühren. Seine türkise Mähne leuchtet.",
+      "en": "With one leap a white lion lands in front of you without touching the snow. Its turquoise mane glows."
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "milch",
+      "bitte": {
+        "de": "Ein junges Löwenkind wartet oben im Eis auf mich, und es hat Hunger. Bringst du mir eine Kanne Milch?",
+        "en": "A young lion cub is waiting for me up in the ice, and it is hungry. Will you bring me a jug of milk?"
+      },
+      "dank": {
+        "de": "Danke, du hast ein mutiges und frohes Herz. Wenn du dich fürchtest, denk an mein Brüllen.",
+        "en": "Thank you, you have a brave and joyful heart. When you are afraid, think of my roar."
+      }
+    },
+    "gespraech": null
+  },
+  "yuki-onna": {
+    "name": { "de": "Yuki-onna", "en": "Yuki-onna" },
+    "hintergrund": {
+      "de": "Die »Schneefrau« Japans: bleich, im weißen Kimono, ohne Fußspuren. In Lafcadio Hearns Fassung verschont sie einen jungen Holzfäller.",
+      "en": "Japan's 'snow woman': pale, in a white kimono, leaving no footprints. In Lafcadio Hearn's version she spares a young woodcutter."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Yuki-onna, die »Schneefrau«, ist ein Geist der japanischen Überlieferung. Sie erscheint in Schneenächten als große, schöne Frau mit langem schwarzem Haar und so bleicher Haut, dass sie mit dem Schnee verschmilzt.",
+        "origin_and_history": "Erzählungen über sie gab es schon in der Muromachi-Zeit. Der Dichter Sōgi schrieb, er habe in der Provinz Echigo, dem heutigen Niigata, eine Yuki-onna gesehen.",
+        "stories_and_traits": "Sie trägt oft einen weißen Kimono, hinterlässt keine Fußspuren und kann zu Nebel oder Schnee werden. Am bekanntesten ist die Fassung von Lafcadio Hearn in »Kwaidan«: Zwei Holzfäller geraten in einen Schneesturm. Die Schneefrau verschont den jungen Minokichi, wenn er niemandem davon erzählt. Jahre später heiratet er O-Yuki; als er ihr das Geheimnis verrät, gibt sie sich zu erkennen und schmilzt davon.",
+        "today": "Die Geschichten unterscheiden sich je nach Gegend: In Tottori bittet sie um Wasser, in Yamagata ist sie eine Mondprinzessin, die auf die Erde fiel. Heute ist Yuki-onna eine bekannte Figur in Mangas, Animes und Spielen.",
+        "think_about_it": "Minokichi bricht sein Versprechen und verliert dadurch O-Yuki. Warum ist es so schwer, ein Geheimnis für immer zu bewahren?"
+      },
+      "en": {
+        "summary": "Yuki-onna, the 'snow woman', is a spirit of Japanese folklore. She appears on snowy nights as a tall, beautiful woman with long black hair and skin so pale she blends into the snow.",
+        "origin_and_history": "Stories about her already existed in the Muromachi period. The poet Sōgi wrote that he had seen a yuki-onna in Echigo Province, today's Niigata.",
+        "stories_and_traits": "She often wears a white kimono, leaves no footprints and can turn into mist or snow. The best-known version is Lafcadio Hearn's in 'Kwaidan': two woodcutters are caught in a snowstorm. The snow woman spares young Minokichi if he tells no one about her. Years later he marries O-Yuki; when he tells her the secret, she reveals herself and melts away.",
+        "today": "The stories differ by region: in Tottori she asks for water, in Yamagata she is a moon princess who fell to Earth. Today yuki-onna is a well-known figure in manga, anime and games.",
+        "think_about_it": "Minokichi breaks his promise and so loses O-Yuki. Why is it so hard to keep a secret forever?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Yuki-onna"],
+    "korrekturen": "Entwurf bestätigt (Schneefrau, bleich, Schneenächte, Hearns »Kwaidan« mit Minokichi und O-Yuki, Muromachi-Zeit und Sōgi, regionale Fassungen). Das Jahr 1904 steht nicht im gelesenen Text; weggelassen. Den Tod des alten Holzfällers nur angedeutet. Mangas und Animes sind allgemeines Wissen.",
+    "fsk": 12,
+    "fsk_grund": "Geist, der Reisende im Schneesturm erfrieren lässt.",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": { "de": "Wie heißt der junge Holzfäller, den die Yuki-onna bei Hearn verschont?", "en": "What is the name of the young woodcutter whom the yuki-onna spares in Hearn's story?" },
+        "antworten": { "de": ["Minokichi", "Momotarō", "Urashima"], "en": ["Minokichi", "Momotarō", "Urashima"] }
+      },
+      {
+        "frage": { "de": "Was hinterlässt die Yuki-onna nicht?", "en": "What does the yuki-onna not leave behind?" },
+        "antworten": { "de": ["Fußspuren", "Eiskristalle", "Kälte"], "en": ["Footprints", "Ice crystals", "Cold"] }
+      }
+    ],
+    "spur": {
+      "de": "Im frischen Schnee vor der Hütte steht niemand, und doch hat jemand an die Tür geklopft. Keine einzige Spur führt hierher.",
+      "en": "No one is in the fresh snow in front of the hut, yet someone knocked on the door. Not a single track leads here."
+    },
+    "gruss": {
+      "de": "Eine Frau im weißen Kimono steht im Schneegestöber. Ihr Atem ist wie Reif. »Du bist noch so jung …«",
+      "en": "A woman in a white kimono stands in the swirling snow. Her breath is like frost. 'You are still so young ...'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Je wärmer es wird, desto kleiner werde ich, und am Ende bleibt nur ein Tropfen. Was bin ich?",
+        "en": "The warmer it gets, the smaller I become, and in the end only a drop remains. What am I?"
+      },
+      "antworten": { "de": ["Ein Eiszapfen", "Eine Kerze", "Ein Fluss"], "en": ["An icicle", "A candle", "A river"] },
+      "geloest": {
+        "de": "Ein Eiszapfen … So wie ich, wenn der Frühling kommt. Geh, bevor der Sturm zurückkehrt.",
+        "en": "An icicle ... Just like me when spring comes. Go, before the storm returns."
+      },
+      "falsch": {
+        "de": "Falsch. Sieh zum Dach hinauf, dort hängt die Antwort.",
+        "en": "Wrong. Look up at the roof; the answer hangs there."
+      }
+    },
+    "hilfe": {
+      "gegenstand": "blume",
+      "bitte": {
+        "de": "Im Winter blüht nichts, und ich habe noch nie eine Blume gesehen, die nicht aus Eis ist. Bringst du mir eine?",
+        "en": "Nothing blooms in winter, and I have never seen a flower that is not made of ice. Will you bring me one?"
+      },
+      "dank": {
+        "de": "Wie zart sie ist … Ich will sie nicht berühren, sonst erfriert sie. Danke. Der Schnee wird dich heute schonen.",
+        "en": "How delicate it is ... I won't touch it, or it would freeze. Thank you. The snow will spare you today."
+      }
+    },
+    "gespraech": null
+  },
+  "tupilak": {
+    "name": { "de": "Tupilak", "en": "Tupilak" },
+    "hintergrund": {
+      "de": "Rachewesen der Inuit Grönlands, heimlich von einem Schamanen gemacht. Es konnte sich gegen seinen Schöpfer wenden.",
+      "en": "Avenging creature of the Greenlandic Inuit, secretly made by a shaman. It could turn on its maker."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Ein Tupilak (Mehrzahl Tupilait) war im Glauben der Inuit, besonders in Grönland, ein Rachewesen. Ein Angakkuq, ein Schamane, stellte es heimlich her, oft nachts.",
+        "origin_and_history": "Es wurde aus Teilen von Tieren gebaut, etwa Knochen, Haut und Sehnen, und durch Gesänge zum Leben erweckt. Dann schickte man es ins Meer, damit es einen bestimmten Feind aufsuchte.",
+        "stories_and_traits": "Einen Tupilak zu machen war gefährlich: Hatte der Gegner stärkere Zauberkräfte, konnte sich das Wesen gegen seinen Schöpfer wenden. Die einzige bekannte Rettung war, die Tat öffentlich zu gestehen. Weil Tupilait heimlich und aus vergänglichen Stoffen gemacht wurden, ist keiner erhalten.",
+        "today": "Europäische Besucher wollten gern einen Tupilak sehen. Darum begannen Inuit, kleine Figuren zu schnitzen, zuerst aus Pottwalzähnen, heute aus Narwal- und Walrosszahn, Holz und Rentiergeweih. Diese Schnitzereien sind ein wichtiger Teil der grönländischen Kunst.",
+        "think_about_it": "Wer einen Tupilak schickte, konnte selbst getroffen werden. Was sagt das über Rache?"
+      },
+      "en": {
+        "summary": "In Inuit belief, especially in Greenland, a tupilak (plural tupilait) was an avenging creature. An angakkuq, a shaman, made it in secret, often at night.",
+        "origin_and_history": "It was built from animal parts such as bone, skin and sinew, and brought to life by chants. Then it was sent into the sea to seek out a particular enemy.",
+        "stories_and_traits": "Making a tupilak was dangerous: if the target had stronger magic, the creature could turn on its maker. The only known rescue was to confess the deed publicly. Because tupilait were made in secret from perishable materials, none have survived.",
+        "today": "European visitors were keen to see a tupilak. So Inuit began to carve small figures, first from sperm whale teeth, today from narwhal and walrus tusk, wood and caribou antler. These carvings are an important part of Greenlandic art.",
+        "think_about_it": "Whoever sent a tupilak could be struck themselves. What does that say about revenge?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Tupilaq"],
+    "korrekturen": "Entwurf bestätigt (Grönland, Schamane, Knochen und Haut, ins Meer geschickt, Rückschlag auf den Schöpfer, heutige Schnitzkunst). Korrigiert: Heutige Schnitzereien sind aus Narwal- und Walrosszahn, Holz und Geweih, nur anfangs aus Pottwalzähnen; das 19. Jahrhundert steht nicht in der Quelle. Kinderüberreste weggelassen. Ergänzt: öffentliches Geständnis. Begegnung von duel auf riddle geändert: Inuit-Tradition, wie bei Qalupalik.",
+    "fsk": 12,
+    "fsk_grund": "Rachezauber als Thema.",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Was konnte einem Schamanen geschehen, wenn sein Gegner stärkere Zauberkräfte hatte?", "en": "What could happen to a shaman if the enemy had stronger magic?" },
+        "antworten": { "de": ["Der Tupilak wandte sich gegen ihn", "Der Tupilak wurde zu Stein", "Der Tupilak schwamm davon"], "en": ["The tupilak turned on him", "The tupilak turned to stone", "The tupilak swam away"] }
+      },
+      {
+        "frage": { "de": "Woraus schnitzt man heute Tupilak-Figuren?", "en": "What are tupilak figures carved from today?" },
+        "antworten": { "de": ["Aus Narwal- und Walrosszahn, Holz und Geweih", "Aus Marmor und Glas", "Aus Ton und Wachs"], "en": ["Narwhal and walrus tusk, wood and antler", "Marble and glass", "Clay and wax"] }
+      }
+    ],
+    "spur": {
+      "de": "In einer Bucht treibt etwas Kleines, Krummes gegen die Strömung. Die Fischer ziehen schweigend ihre Kajaks an Land.",
+      "en": "In a bay something small and crooked drifts against the current. The fishers silently pull their kayaks ashore."
+    },
+    "gruss": {
+      "de": "Aus dem eisigen Wasser steigt ein Wesen aus Knochen und Haut, zusammengeflickt und schief. Es sucht jemanden. Bist du es?",
+      "en": "A creature of bone and skin, patched together and crooked, rises from the icy water. It is looking for someone. Is it you?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe einen Hals, aber keinen Kopf, und einen Bauch, aber keine Beine. Was bin ich?",
+        "en": "I have a neck but no head, and a belly but no legs. What am I?"
+      },
+      "antworten": { "de": ["Eine Flasche", "Ein Fisch", "Ein Schneemann"], "en": ["A bottle", "A fish", "A snowman"] },
+      "geloest": {
+        "de": "Das Wesen zögert, dreht sich um und sinkt lautlos zurück ins Meer. Dich hat es nicht gesucht.",
+        "en": "The creature hesitates, turns and sinks silently back into the sea. It was not looking for you."
+      },
+      "falsch": {
+        "de": "Es kommt einen Schritt näher. Denk an etwas, das man mit Wasser füllt.",
+        "en": "It comes a step closer. Think of something you fill with water."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "ijiraq": {
+    "name": { "de": "Ijiraq", "en": "Ijiraq" },
+    "hintergrund": {
+      "de": "Gestaltwandler der Inuit mit roten Augen, der Kinder versteckt. Steinmännchen (Inuksuit) helfen ihnen nach Hause.",
+      "en": "Inuit shape-shifter with red eyes that hides children. Stone markers (inuksuit) help them find their way home."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Ein Ijiraq (Mehrzahl Ijirait) ist ein Gestaltwandler in der Mythologie der Inuit. In Dialekten von Nord-Baffin bedeutet der Name »Gestaltwandler«.",
+        "origin_and_history": "Ein Ijiraq kann jede Gestalt annehmen, die er will, aber seine Augen bleiben immer rot. Man sieht ihn höchstens kurz aus dem Augenwinkel, als Schatten oder als seltsames Karibu; schaut man direkt hin, ist er verschwunden. Die Ijirait sollen zwischen der Welt der Lebenden und der der Toten leben.",
+        "stories_and_traits": "Es heißt, ein Ijiraq entführt Kinder, versteckt sie und lässt sie allein. Verirrte Kinder können mit Hilfe der Inuksuit, aufgeschichteter Steinmännchen, nach Hause finden, wenn sie den Ijiraq überreden, sie gehen zu lassen. Wer in das Land der Ijirait gerät, verliert den Weg, so erfahren er auch ist.",
+        "today": "Ein Mond des Saturn heißt seit 2003 Ijiraq. Der Astronom John Kavelaars schlug den Namen vor, nachdem er seinen Kindern eine Inuit-Geschichte vorgelesen hatte, in der ein Ijiraq Verstecken spielt, wie die schwer zu findenden kleinen Monde.",
+        "think_about_it": "Die Inuksuit zeigen Menschen in der weiten Tundra den Weg. Woran orientierst du dich, wenn du an einem fremden Ort bist?"
+      },
+      "en": {
+        "summary": "An ijiraq (plural ijirait) is a shape-shifter in Inuit mythology. In North Baffin dialects the name means 'shape-shifter'.",
+        "origin_and_history": "An ijiraq can take any form it wishes, but its eyes always stay red. You see it at most briefly out of the corner of your eye, as a shadow or a strange caribou; if you look directly, it has vanished. The ijirait are said to live between the world of the living and that of the dead.",
+        "stories_and_traits": "It is said an ijiraq takes children away, hides them and leaves them alone. Lost children can find their way home with the help of the inuksuit, piled-up stone markers, if they persuade the ijiraq to let them go. Whoever strays into the land of the ijirait loses their way, however experienced they are.",
+        "today": "Since 2003 a moon of Saturn has been called Ijiraq. The astronomer John Kavelaars suggested the name after reading his children an Inuit story in which an ijiraq plays hide-and-seek, just like the hard-to-find little moons.",
+        "think_about_it": "The inuksuit show people the way across the wide tundra. What do you use to find your way in an unfamiliar place?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Ijiraq_(mythology)", "https://en.wikipedia.org/wiki/Ijiraq_(moon)"],
+    "korrekturen": "Bestätigt: Gestaltwandler, versteckt Kinder, Inuksuit helfen (unter der Bedingung, dass der Ijiraq sie gehen lässt), Saturnmond (benannt 2003, Kavelaars). Präzisiert: »Man kann sich nicht erinnern, ihn gesehen zu haben« steht so nicht in der Quelle; dort ist er nur flüchtig zu sehen. Begegnung von by_alignment_roll auf riddle geändert: Inuit-Tradition, wie bei Qalupalik; damit entfällt die Hilfe. Quelle mit wenigen Belegen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Was hilft verirrten Kindern, nach Hause zu finden?", "en": "What helps lost children find their way home?" },
+        "antworten": { "de": ["Inuksuit, Steinmännchen", "Ein Feuer am Strand", "Der Ruf einer Eule"], "en": ["Inuksuit, stone markers", "A fire on the beach", "The call of an owl"] }
+      },
+      {
+        "frage": { "de": "Was ist seit 2003 nach dem Ijiraq benannt?", "en": "What has been named after the ijiraq since 2003?" },
+        "antworten": { "de": ["Ein Mond des Saturn", "Ein Gletscher in Grönland", "Ein Schiff"], "en": ["A moon of Saturn", "A glacier in Greenland", "A ship"] }
+      }
+    ],
+    "spur": {
+      "de": "Aus dem Augenwinkel siehst du ein Karibu mit roten Augen. Als du dich umdrehst, ist da nur ein Steinmännchen.",
+      "en": "Out of the corner of your eye you see a caribou with red eyes. When you turn round, there is only a stone marker."
+    },
+    "gruss": {
+      "de": "Eine Stimme hinter dir, dann neben dir, dann nirgends. »Spielst du Verstecken mit mir? Dann rate erst!«",
+      "en": "A voice behind you, then beside you, then nowhere. 'Will you play hide-and-seek with me? Then guess first!'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich bin immer vor dir, doch du kannst mich nie sehen. Was bin ich?",
+        "en": "I am always ahead of you, yet you can never see me. What am I?"
+      },
+      "antworten": { "de": ["Die Zukunft", "Dein Schatten", "Der Horizont"], "en": ["The future", "Your shadow", "The horizon"] },
+      "geloest": {
+        "de": "Die Zukunft … Gut geraten. Dann folge den Steinmännchen, sie bringen dich nach Hause.",
+        "en": "The future ... Well guessed. Then follow the stone markers; they will bring you home."
+      },
+      "falsch": {
+        "de": "Falsch! Hihi … Wo bin ich jetzt? Rate noch einmal.",
+        "en": "Wrong! Heehee ... Where am I now? Guess again."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  }
+}
