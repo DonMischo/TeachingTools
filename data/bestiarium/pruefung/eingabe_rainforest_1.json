@@ -1,0 +1,560 @@
+[
+ {
+  "id": "manticore",
+  "eintrag": {
+   "name": "Manticore",
+   "native": null,
+   "culture": "Persian and Greek",
+   "category": "hybrid",
+   "region_group": "Europe",
+   "region": "pan_european",
+   "description": "Lion body with a human face and scorpion tail, said to eat humans.",
+   "stands_for": "Distant danger.",
+   "interpretations": [
+    "Possibly a distorted report of the tiger."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "manticore",
+   "class": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 8,
+    "elu": 4,
+    "ali": -4,
+    "int": 4,
+    "soc": 3
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "legendary_duel",
+   "fsk": null,
+   "background": "Man-faced lion with a stinging tail; the name means man-eater.",
+   "wiki": {
+    "summary": "The manticore is a beast with a lion's body, a human face and a deadly stinging tail.",
+    "origin_and_history": "Its name comes from a Persian word meaning 'man-eater'. The Greek writer Ctesias described it in the 5th century BCE.",
+    "stories_and_traits": "It was said to have three rows of teeth and to shoot poisoned spines from its tail. Even in ancient times some doubted it; Pausanias thought it was really a tiger.",
+    "today": "It appears in medieval bestiaries and in games and books such as Percy Jackson.",
+    "think_about_it": "How could a description of a tiger turn into a manticore after many retellings?",
+    "sources": [
+     "https://www.worldhistory.org/Manticore/"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ },
+ {
+  "id": "dakshin-rai",
+  "eintrag": {
+   "name": "Dakshin Rai",
+   "native": null,
+   "culture": "Sundarbans (Bengal and Bangladesh)",
+   "category": "tiger spirit",
+   "region_group": "South Asia",
+   "region": "south_asia_additional",
+   "description": "Tiger demon-god of the Sundarbans, opposed by the forest protector Bonbibi.",
+   "stands_for": "Tiger danger and forest livelihoods.",
+   "interpretations": [
+    "Both Hindu and Muslim communities revere Bonbibi, a sign of shared tradition."
+   ],
+   "sources": [],
+   "research_note": "Check Sundarbans studies."
+  },
+  "spiel": {
+   "creature_sim_id": "dakshin-rai",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 8,
+    "elu": 5,
+    "ali": -2,
+    "int": 5,
+    "soc": 2
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Tiger demon-god of the Sundarbans, opposed by the forest protector Bonbibi.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "gu",
+  "eintrag": {
+   "name": "Gu",
+   "native": "蛊",
+   "culture": null,
+   "category": "sorcerous poison",
+   "region_group": "East Asia",
+   "region": "china",
+   "description": "Poison made by sealing venomous creatures in a jar until one remains, then used to harm or control; also a spirit-creature in some stories.",
+   "stands_for": "Hidden poison and sorcery.",
+   "interpretations": [
+    "Accusations of gu were tied to fear of southern frontier peoples and of women in the household.",
+    "Mixes real poisoning with magical belief and social suspicion."
+   ],
+   "sources": [],
+   "research_note": "Mixes poison and magic claims; verify sources."
+  },
+  "spiel": {
+   "creature_sim_id": "gu",
+   "class": "wild",
+   "cat": "elemental",
+   "stars": 1,
+   "stats": {
+    "mag": 7,
+    "phy": 2,
+    "elu": 7,
+    "ali": -4,
+    "int": 5,
+    "soc": 1
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Poison made by sealing venomous creatures in a jar until one remains, then used to harm or control; also a spirit-creature in some stories.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "aswang",
+  "eintrag": {
+   "name": "Aswang",
+   "native": null,
+   "culture": "Philippines",
+   "category": "shapeshifter",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia",
+   "description": "Umbrella term for ghoul-like shapeshifters, ranging from vampiric to witch-like, who appear as ordinary people by day.",
+   "stands_for": "Suspicion of neighbors and hidden evil.",
+   "interpretations": [
+    "Accusations have been used to scapegoat people, especially women and outsiders.",
+    "Some scholars suggest Spanish colonial authors demonized pre-colonial ritual specialists, such as babaylan, through such beliefs."
+   ],
+   "sources": [],
+   "research_note": "Babaylan theory is debated; verify."
+  },
+  "spiel": {
+   "creature_sim_id": "aswang",
+   "class": "folk",
+   "stars": 3,
+   "stats": {
+    "mag": 5,
+    "phy": 6,
+    "elu": 7,
+    "ali": -4,
+    "int": 6,
+    "soc": 7
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "canopy"
+   },
+   "encounter": "duel",
+   "fsk": 16,
+   "fsk_reason": "violence: flesh-eating hunter",
+   "background": "Umbrella term for flesh-eating shapeshifters who pass as ordinary neighbours by day.",
+   "wiki": {
+    "summary": "Aswang is a Filipino name for a whole family of shape-changing evil beings that can look like ordinary people.",
+    "origin_and_history": "Spanish colonisers wrote about them in the 16th century and noted that they were greatly feared. The province of Capiz is often called their home.",
+    "stories_and_traits": "By day an aswang may seem to be a quiet neighbour. By night it may take the shape of a dog or another animal and hunt. Scholars group the stories into types such as vampire, witch and ghoul.",
+    "today": "Aswang appear in Filipino films and comics. The belief has also done harm: people with a rare movement disorder on Panay were wrongly labelled aswang.",
+    "think_about_it": "What can happen when people believe a monster might be living next door?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Aswang"
+    ]
+   },
+   "cat": "shapeshifter"
+  }
+ },
+ {
+  "id": "tikbalang",
+  "eintrag": {
+   "name": "Tikbalang",
+   "native": null,
+   "culture": "Philippines",
+   "category": "forest creature",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia",
+   "description": "Tall, thin horse-headed being that lures travelers astray; thought to be near when it rains while the sun shines.",
+   "stands_for": "Getting lost and forest hazards.",
+   "interpretations": [
+    "Travelers turn their clothes inside out to break its spell; some have speculated that the horse features developed after horses arrived with the Spanish."
+   ],
+   "sources": [],
+   "research_note": "The horse-after-Spanish theory is speculative."
+  },
+  "spiel": {
+   "creature_sim_id": "tikbalang",
+   "class": "beast",
+   "stars": 3,
+   "stats": {
+    "mag": 4,
+    "phy": 7,
+    "elu": 7,
+    "ali": -1,
+    "int": 5,
+    "soc": 5
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Horse-headed long-limbed trickster who makes travellers lose their way.",
+   "wiki": {
+    "summary": "The tikbalang is a tall, thin being with a horse's head, from Philippine folklore.",
+    "origin_and_history": "It is said to live in mountains and forests, for example in large trees or under bridges.",
+    "stories_and_traits": "Its legs are so long that its knees rise above its head when it squats. It leads travellers in circles. Wearing your shirt inside out or politely asking to pass may help.",
+    "today": "It appears in Filipino comics, films and games.",
+    "think_about_it": "Several creatures are stopped by turning clothes inside out. Can you find them?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Tikbalang"
+    ]
+   },
+   "cat": "hybrid"
+  }
+ },
+ {
+  "id": "leyak",
+  "eintrag": {
+   "name": "Leyak",
+   "native": null,
+   "culture": "Bali (Indonesia)",
+   "category": "witch spirit",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia",
+   "description": "Practitioners of black magic who can fly as a head with trailing entrails.",
+   "stands_for": "Dark magic in balance with light.",
+   "interpretations": [
+    "In Balinese thought good and evil must remain in tension (rwa bhineda); leyak belief reflects that cosmic balance."
+   ],
+   "sources": [],
+   "research_note": "Check Balinese sources."
+  },
+  "spiel": {
+   "creature_sim_id": "leyak",
+   "class": "folk",
+   "cat": "caster",
+   "stars": 2,
+   "stats": {
+    "mag": 8,
+    "phy": 5,
+    "elu": 6,
+    "ali": -5,
+    "int": 6,
+    "soc": 1
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Practitioners of black magic who can fly as a head with trailing entrails.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "barong-and-rangda",
+  "eintrag": {
+   "name": "Barong and Rangda",
+   "native": null,
+   "culture": "Bali (Indonesia)",
+   "category": "ritual pair",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia",
+   "description": "Barong is a lion-like protective spirit; Rangda is a fearsome widow-witch queen; their clash is enacted in ritual dance.",
+   "stands_for": "The balance of protection and destruction.",
+   "interpretations": [
+    "The battle has no final winner, reflecting a worldview in which opposing forces stay balanced."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "barong-and-rangda",
+   "class": "divine",
+   "cat": "deity",
+   "stars": 3,
+   "stats": {
+    "mag": 9,
+    "phy": 7,
+    "elu": 4,
+    "ali": 0,
+    "int": 8,
+    "soc": 3
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Barong is a lion-like protective spirit; Rangda is a fearsome widow-witch queen; their clash is enacted in ritual dance.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "orang-bunian",
+  "eintrag": {
+   "name": "Orang Bunian",
+   "native": null,
+   "culture": "Malay world",
+   "category": "hidden folk",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia",
+   "description": "Beautiful unseen people who live in a parallel world and sometimes take humans there.",
+   "stands_for": "A hidden world next to ours.",
+   "interpretations": [
+    "Compares to the hidden folk of Iceland and Ireland; explanations for missing people and for forest taboos."
+   ],
+   "sources": [],
+   "research_note": "Verify Malay sources."
+  },
+  "spiel": {
+   "creature_sim_id": "orang-bunian",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 3,
+    "elu": 9,
+    "ali": 2,
+    "int": 7,
+    "soc": 3
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Beautiful unseen people who live in a parallel world and sometimes take humans there.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "nat",
+  "eintrag": {
+   "name": "Nat",
+   "native": null,
+   "culture": "Myanmar",
+   "category": "spirit",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia_additional",
+   "description": "Spirits, including the Thirty-Seven Lords, often of people who died violent deaths.",
+   "stands_for": "Memory of the wronged dead and local power.",
+   "interpretations": [
+    "Folk spirit worship coexists with Buddhism, as at the Taungbyone festival."
+   ],
+   "sources": [],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "nat",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 2,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 5,
+    "ali": 1,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Spirits, including the Thirty-Seven Lords, often of people who died violent deaths.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "bilu",
+  "eintrag": {
+   "name": "Bilu",
+   "native": null,
+   "culture": "Myanmar",
+   "category": "ogre",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia_additional",
+   "description": "Man-eating ogres in Burmese tales.",
+   "stands_for": "Danger and greed.",
+   "interpretations": [
+    "Often defeated by cleverness or virtue."
+   ],
+   "sources": [],
+   "research_note": "Check Burmese sources."
+  },
+  "spiel": {
+   "creature_sim_id": "bilu",
+   "class": "folk",
+   "cat": "giant",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 8,
+    "elu": 3,
+    "ali": -4,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Man-eating ogres in Burmese tales.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "genderuwo",
+  "eintrag": {
+   "name": "Genderuwo",
+   "native": null,
+   "culture": "Java (Indonesia)",
+   "category": "ghost",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia_additional",
+   "description": "Large, hairy ghost that lives in old trees and can shape-shift.",
+   "stands_for": "Fear of old trees and the unknown.",
+   "interpretations": [
+    "Often tied to men's anxieties and trickery."
+   ],
+   "sources": [],
+   "research_note": "Check Javanese sources."
+  },
+  "spiel": {
+   "creature_sim_id": "genderuwo",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 7,
+    "elu": 6,
+    "ali": -1,
+    "int": 3,
+    "soc": 2,
+    "ali_range": [
+     -3,
+     1
+    ]
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Large, hairy ghost that lives in old trees and can shape-shift.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kuyang",
+  "eintrag": {
+   "name": "Kuyang",
+   "native": null,
+   "culture": "Kalimantan (Borneo)",
+   "category": "floating head",
+   "region_group": "Southeast Asia",
+   "region": "southeast_asia_additional",
+   "description": "Woman's head with trailing organs that hunts blood of newborns and mothers.",
+   "stands_for": "Childbirth fears.",
+   "interpretations": [
+    "Parallels the Malay penanggalan."
+   ],
+   "sources": [],
+   "research_note": "Check Kalimantan sources."
+  },
+  "spiel": {
+   "creature_sim_id": "kuyang",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 5,
+    "elu": 6,
+    "ali": -5,
+    "int": 4,
+    "soc": 1
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Woman's head with trailing organs that hunts blood of newborns and mothers.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "kapre",
+  "eintrag": {
+   "name": "Kapre",
+   "native": null,
+   "culture": "Philippines",
+   "category": "tree giant",
+   "region_group": "Southeast Asia",
+   "region": "philippines_more",
+   "description": "Tall, hairy tree-dwelling giant who smokes a huge cigar.",
+   "stands_for": "Respect for old trees.",
+   "interpretations": [
+    "Explains smoke and lights near old trees."
+   ],
+   "sources": [],
+   "research_note": "Verify Philippine sources."
+  },
+  "spiel": {
+   "creature_sim_id": "kapre",
+   "class": "folk",
+   "cat": "giant",
+   "stars": 2,
+   "stats": {
+    "mag": 3,
+    "phy": 8,
+    "elu": 6,
+    "ali": 1,
+    "int": 3,
+    "soc": 4
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Tall, hairy tree-dwelling giant who smokes a huge cigar.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ }
+]

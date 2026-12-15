@@ -1,0 +1,773 @@
+{
+  "kalanoro": {
+    "name": { "de": "Kalanoro", "en": "Kalanoro" },
+    "hintergrund": {
+      "de": "Kleine, behaarte Waldgeister Madagaskars mit rückwärts gerichteten Füßen und roten Augen. Ihre Stimme erschreckt Hunde.",
+      "en": "Small, hairy forest spirits of Madagascar with backward-facing feet and red eyes. Their voice frightens dogs."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Kalanoro sind Wesen aus der Überlieferung Madagaskars. Sie werden als kleine, behaarte, menschenähnliche Gestalten mit Reißzähnen beschrieben.",
+        "origin_and_history": "Die Überlieferung sagt, sie hätten einst leibhaftig in den Regenwäldern gelebt. Als ihre Wälder zerstört wurden, seien ihre Körper verschwunden, und nun lebten sie als Geister weiter.",
+        "stories_and_traits": "Ihre Füße zeigen nach hinten, ihre Augen leuchten rot, und Haar und Fingernägel sind lang und ungepflegt. Ihre jammernde Stimme soll Hunde erschrecken. Manche Geschichten erzählen von diebischen Geistern, andere von treuen Helfern. Früher besuchte man nachts einen »Besitzer« eines Kalanoro und sprach mit dem Geist durch eine geschlossene Tür.",
+        "today": "Heute gelten die Kalanoro auch als Kryptiden, also als Wesen, nach denen manche Menschen suchen, obwohl es keine Beweise gibt. Eine Fernsehsendung ging auf die Suche nach ihnen.",
+        "think_about_it": "Die Kalanoro verloren der Sage nach ihre Körper, als die Wälder zerstört wurden. Was erzählt diese Geschichte über Madagaskars Regenwald?"
+      },
+      "en": {
+        "summary": "The kalanoro are beings from the traditions of Madagascar. They are described as small, hairy, human-like figures with fangs.",
+        "origin_and_history": "Tradition says they once lived in the rainforests in bodily form. When their forests were destroyed, their bodies vanished, and now they live on as spirits.",
+        "stories_and_traits": "Their feet point backwards, their eyes glow red, and their hair and fingernails are long and unkempt. Their whining voice is said to frighten dogs. Some stories tell of thieving spirits, others of loyal helpers. In the past people visited a kalanoro's 'owner' at night and spoke to the spirit through a closed door.",
+        "today": "Today the kalanoro are also seen as cryptids, beings that some people search for although there is no proof. A television programme went looking for them.",
+        "think_about_it": "According to legend, the kalanoro lost their bodies when the forests were destroyed. What does this story say about Madagascar's rainforest?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Kalanoro"],
+    "korrekturen": "Bestätigt: klein, behaart, lange Nägel, Füße nach hinten. Korrigiert: Sie lebten laut Quelle einst im Regenwald und leben heute als Geister; Höhlen nur als Region im Infokasten. »Handel unter strengen Bedingungen« ist so nicht belegt; ersetzt durch das Gespräch durch eine geschlossene Tür. »Frühere Bewohner« steht so nicht in der Quelle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "In welche Richtung zeigen die Füße der Kalanoro?", "en": "Which way do the kalanoro's feet point?" },
+        "antworten": { "de": ["Nach hinten", "Nach oben", "Zur Seite"], "en": ["Backwards", "Upwards", "Sideways"] }
+      },
+      {
+        "frage": { "de": "Wie sprach man früher mit einem Kalanoro?", "en": "How did people once speak to a kalanoro?" },
+        "antworten": { "de": ["Durch eine geschlossene Tür", "Durch eine Trommel", "In einem Brief"], "en": ["Through a closed door", "Through a drum", "In a letter"] }
+      }
+    ],
+    "spur": {
+      "de": "Die Dorfhunde winseln und verkriechen sich. Im Schlamm sind Fußspuren, die zum Wald hin führen, aber vom Wald weg zeigen.",
+      "en": "The village dogs whimper and hide. In the mud are footprints leading to the forest but pointing away from it."
+    },
+    "gruss": {
+      "de": "Eine jammernde Stimme hinter dem Baum: »Hüüü … Wer stört? Antworte richtig, dann darfst du vorbei.«",
+      "en": "A whining voice behind the tree: 'Hoooo ... Who disturbs me? Answer rightly and you may pass.'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Je mehr du davon wegnimmst, desto größer wird es. Was ist es?",
+        "en": "The more you take away from it, the bigger it gets. What is it?"
+      },
+      "antworten": { "de": ["Ein Loch", "Ein Berg", "Ein Feuer"], "en": ["A hole", "A mountain", "A fire"] },
+      "geloest": {
+        "de": "Ein Loch, hüü! So wie die Lücken im Wald, die man uns gerissen hat. Geh, und schütze die Bäume.",
+        "en": "A hole, hoo! Like the gaps that were torn into our forest. Go, and protect the trees."
+      },
+      "falsch": {
+        "de": "Hüüü, falsch! Denk an eine Schaufel.",
+        "en": "Hoooo, wrong! Think of a shovel."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "vazimba": {
+    "name": { "de": "Vazimba", "en": "Vazimba" },
+    "hintergrund": {
+      "de": "Nach der Überlieferung die ersten Bewohner Madagaskars, »Herren des Landes«. Ihre Gräber gelten bis heute als heilig.",
+      "en": "In tradition, the first inhabitants of Madagascar, 'masters of the land'. Their graves are still considered sacred."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Vazimba sind nach verbreitetem Glauben die ersten Menschen, die auf Madagaskar lebten. Man nennt sie »tompon-tany«, die »Herren des Landes«.",
+        "origin_and_history": "Forschende vermuten, dass früh eine Gruppe aus dem Gebiet des heutigen Indonesiens kam, irgendwann zwischen etwa 350 v. Chr. und 500 n. Chr.; bewiesen ist das nicht. Die Vazimba rodeten Wald für Felder, bauten Bananen und Ingwer an, und ihre Königreiche im Hochland wurden oft von Königinnen regiert. Später eroberten die Merina-Könige, etwa Andriamanelo, ihr Land.",
+        "stories_and_traits": "Die Geschichten über die Vazimba reichen von Geschichte bis zum Übernatürlichen. Ihre Toten wurden in Sümpfen oder Gewässern bestattet, und diese Orte gelten als heilig. Für ein Vazimba-Grab gilt ein Tabu (fady): Knoblauch und Schweinefleisch dürfen nicht in die Nähe gebracht werden. Manche Vazimba gelten auch als Geister, die Naturorte bewohnen.",
+        "today": "Menschen besuchen die Vazimba-Stätten bis heute. Die Vazimba-Zeit ist die erste Epoche der mündlich überlieferten Geschichte Madagaskars.",
+        "think_about_it": "Die Vazimba heißen »Herren des Landes«, obwohl sie selbst vertrieben wurden. Warum ehren Menschen die, die vor ihnen da waren?"
+      },
+      "en": {
+        "summary": "According to widespread belief, the Vazimba are the first people who lived on Madagascar. They are called 'tompon-tany', the 'masters of the land'.",
+        "origin_and_history": "Researchers suspect that an early group came from the area of today's Indonesia, sometime between about 350 BC and AD 500; this is not proven. The Vazimba cleared forest for fields, grew bananas and ginger, and their highland kingdoms were often ruled by queens. Later the Merina kings, such as Andriamanelo, conquered their land.",
+        "stories_and_traits": "The stories about the Vazimba range from history to the supernatural. Their dead were buried in marshes or waters, and these places are considered sacred. A taboo (fady) applies to a Vazimba grave: garlic and pork must not be brought near it. Some Vazimba are also seen as spirits that dwell in natural places.",
+        "today": "People still visit Vazimba sites today. The Vazimba period is the first era of Madagascar's oral history.",
+        "think_about_it": "The Vazimba are called 'masters of the land' although they themselves were driven out. Why do people honour those who were there before them?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Vazimba"],
+    "korrekturen": "Bestätigt: erste Bewohner, Hochland, »Herren des Landes«, Gräber, Geschichte und Übernatürliches gemischt. Widersprochen: Die Merina-Könige baten laut Quelle nicht um ihren Segen, sondern eroberten ihr Land (Andriamanelo). Ergänzt: fady (Knoblauch, Schweinefleisch). Lebende Tradition: Es spricht eine Hüterin einer Vazimba-Stätte.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "talk",
+    "quiz": [
+      {
+        "frage": { "de": "Was bedeutet »tompon-tany«?", "en": "What does 'tompon-tany' mean?" },
+        "antworten": { "de": ["Herren des Landes", "Kinder des Meeres", "Hüter des Feuers"], "en": ["Masters of the land", "Children of the sea", "Keepers of the fire"] }
+      },
+      {
+        "frage": { "de": "Was darf man nicht in die Nähe eines Vazimba-Grabes bringen?", "en": "What must not be brought near a Vazimba grave?" },
+        "antworten": { "de": ["Knoblauch und Schweinefleisch", "Reis und Wasser", "Blumen und Kerzen"], "en": ["Garlic and pork", "Rice and water", "Flowers and candles"] }
+      }
+    ],
+    "spur": {
+      "de": "Am Rand eines stillen Teichs liegt ein Kreis aus Steinen. Ein Junge flüstert, man solle hier kein Schweinefleisch essen.",
+      "en": "A circle of stones lies at the edge of a still pond. A boy whispers that you must not eat pork here."
+    },
+    "gruss": {
+      "de": "Manao ahoana! Du stehst an einem besonderen Ort. Komm, ich erzähle dir, wer hier ruht.",
+      "en": "Manao ahoana! You are standing in a special place. Come, I'll tell you who rests here."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": {
+      "saetze": [
+        { "de": "Ich hüte diesen Ort, wie es schon meine Mutter tat. Hier ruhen die Vazimba, die Herren des Landes.", "en": "I keep this place, as my mother did before me. Here rest the Vazimba, the masters of the land." },
+        { "de": "Sie waren zuerst hier. Darum bitten wir sie um Wohlwollen, bevor wir etwas Neues beginnen.", "en": "They were here first. That is why we ask for their goodwill before we begin something new." },
+        { "de": "Bring keinen Knoblauch und kein Schweinefleisch hierher. Das ist fady, verboten, an diesem Ort.", "en": "Bring no garlic and no pork here. That is fady, forbidden, in this place." }
+      ],
+      "dank": {
+        "de": "Misaotra, danke für deinen Respekt. Geh in Frieden.",
+        "en": "Misaotra, thank you for your respect. Go in peace."
+      }
+    }
+  },
+  "iroko": {
+    "name": { "de": "Iroko", "en": "Iroko" },
+    "hintergrund": {
+      "de": "Riesiger Baum Westafrikas, der bis zu 500 Jahre alt wird. Die Yoruba glauben, in ihm wohne ein Geist, Olúwéré.",
+      "en": "Giant tree of West Africa that can live up to 500 years. The Yoruba believe a spirit, Olúwéré, dwells in it."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Iroko ist ein großer Hartholzbaum der tropischen Westküste Afrikas. Bei den Yoruba heißt er »ìrókò«, und man glaubt, dass in ihm ein Geist namens Olúwéré wohnt.",
+        "origin_and_history": "Botanisch gehört der Iroko zur Gattung Milicia, mit den Arten Milicia excelsa und Milicia regia. Er kann bis zu 500 Jahre alt werden. Weil sein Holz ähnlich aussieht wie Teak, nennt man ihn »Afrikanisches Teak«, obwohl er damit nicht verwandt ist.",
+        "stories_and_traits": "Die Yoruba schreiben dem Baum heilende Kräfte zu. Wer einen Iroko fällt, so der Volksglaube, bringt großes Unglück über sich und seine Familie; wer es doch tun muss, soll danach beten. Manche glauben sogar, man könne den Geist in Häusern aus Irokoholz hören. Mancherorts fürchtet man den Baum, anderswo ehrt man ihn mit Gaben.",
+        "today": "Irokoholz wird für Boote, Böden, Möbel und Trommeln wie die Djembe verwendet. Milicia excelsa gilt heute als »potenziell gefährdet«.",
+        "think_about_it": "Der Glaube an den Geist im Iroko schützt den Baum vor dem Fällen. Können alte Glaubensvorstellungen helfen, die Natur zu bewahren?"
+      },
+      "en": {
+        "summary": "The iroko is a large hardwood tree of tropical West Africa's coast. Among the Yoruba it is called 'ìrókò', and people believe a spirit called Olúwéré lives in it.",
+        "origin_and_history": "Botanically the iroko belongs to the genus Milicia, with the species Milicia excelsa and Milicia regia. It can live up to 500 years. Because its wood looks similar to teak, it is called 'African teak', although it is not related to it.",
+        "stories_and_traits": "The Yoruba credit the tree with healing powers. Whoever cuts down an iroko, folk belief says, brings great misfortune on himself and his family; anyone who must do it should pray afterwards. Some even believe the spirit can be heard in houses built of iroko wood. In some places the tree is feared, elsewhere it is honoured with offerings.",
+        "today": "Iroko wood is used for boats, floors, furniture and drums such as the djembe. Milicia excelsa is now listed as 'near threatened'.",
+        "think_about_it": "Belief in the spirit in the iroko protects the tree from being felled. Can old beliefs help to protect nature?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Iroko"],
+    "korrekturen": "Bestätigt: Yoruba, Geist im Baum, Unglück beim Fällen, Milicia excelsa, »Afrikanisches Teak«. Ergänzt: Name Olúwéré, Alter bis 500 Jahre, Gefährdungsstatus. Nicht in der Quelle: dass der Geist segnet, Iroko als Orisha in Candomblé/Santería, Baumhöhe; weggelassen. Lebende Tradition: Es spricht ein Yoruba-Ältester.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "talk",
+    "quiz": [
+      {
+        "frage": { "de": "Wie heißt der Geist, der nach Yoruba-Glauben im Iroko wohnt?", "en": "What is the name of the spirit that, in Yoruba belief, lives in the iroko?" },
+        "antworten": { "de": ["Olúwéré", "Ogun", "Anansi"], "en": ["Olúwéré", "Ogun", "Anansi"] }
+      },
+      {
+        "frage": { "de": "Wie alt kann ein Iroko werden?", "en": "How old can an iroko become?" },
+        "antworten": { "de": ["Bis zu 500 Jahre", "Bis zu 50 Jahre", "Bis zu 5000 Jahre"], "en": ["Up to 500 years", "Up to 50 years", "Up to 5,000 years"] }
+      }
+    ],
+    "spur": {
+      "de": "Die Holzfäller machen einen großen Bogen um den mächtigsten Baum im Wald und senken dabei die Stimme.",
+      "en": "The woodcutters make a wide detour around the mightiest tree in the forest and lower their voices as they pass."
+    },
+    "gruss": {
+      "de": "Ẹ kú àbọ̀, willkommen! Du schaust den alten Baum an? Setz dich, ich erzähle dir von ihm.",
+      "en": "Ẹ kú àbọ̀, welcome! You're looking at the old tree? Sit down, I'll tell you about it."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": {
+      "saetze": [
+        { "de": "Dieser Iroko stand schon hier, als mein Urgroßvater ein Kind war. In ihm wohnt Olúwéré.", "en": "This iroko was already standing here when my great-grandfather was a child. Olúwéré lives in it." },
+        { "de": "Niemand fällt so einen Baum leichtfertig. Wer es tun muss, betet und bittet um Vergebung.", "en": "No one fells such a tree lightly. Whoever must do it prays and asks for forgiveness." },
+        { "de": "Der Baum gibt uns Schatten und Heilmittel. Wir geben ihm Respekt.", "en": "The tree gives us shade and remedies. We give it respect." }
+      ],
+      "dank": {
+        "de": "E se, danke fürs Zuhören. Mögest du immer einen guten Baum finden, der dir Schatten spendet.",
+        "en": "E se, thank you for listening. May you always find a good tree to give you shade."
+      }
+    }
+  },
+  "nahual": {
+    "name": { "de": "Nahual", "en": "Nahual" },
+    "hintergrund": {
+      "de": "In Mesoamerika ein Mensch, der sich in sein Tier verwandeln kann. Das Wort kommt aus dem Nahuatl, der Sprache der Azteken.",
+      "en": "In Mesoamerica, a person who can turn into their animal. The word comes from Nahuatl, the language of the Aztecs."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Ein Nahual (oder Nagual) ist im Volksglauben Mesoamerikas ein Mensch, der sich in ein Tier verwandeln kann. Das Wort stammt vom Nahuatl-Wort »nāhualli«, das die Spanier mit »Zauberer« übersetzten.",
+        "origin_and_history": "Nach altem Glauben hat jeder Mensch ein »Tonal«, ein Tier, das mit seinem Geburtstag im Kalender verbunden ist. Ein Nahual kann sich in dieses Tier verwandeln. Schon in Bilderhandschriften wie dem Codex Borgia sind Gestaltwandler zu sehen, und der Aztekengott Tezcatlipoca, dessen Tier der Jaguar war, galt als Beschützer der Nahuales.",
+        "stories_and_traits": "Im ländlichen Mexiko kann das Wort heute einen Zauberer meinen, der sich nachts in einen Hund, eine Eule, eine Fledermaus oder einen Truthahn verwandelt. Manche Gemeinschaften ehren Nahuales und bitten sie, Flüche aufzuheben. Anderswo wurden Menschen, die man für Nahuales hielt, angegriffen.",
+        "today": "Der Glaube lebt in vielen indigenen Gemeinschaften weiter, etwa in Oaxaca. 1894 erschien die erste wissenschaftliche Untersuchung, und später machte der Schriftsteller Carlos Castaneda das Wort weltbekannt.",
+        "think_about_it": "Nach altem Glauben gehört zu jedem Menschen ein Tier, je nach Geburtstag. Welches Tier würde zu dir passen, und warum?"
+      },
+      "en": {
+        "summary": "In Mesoamerican folk belief, a nahual (or nagual) is a person who can turn into an animal. The word comes from the Nahuatl word 'nāhualli', which the Spanish translated as 'magician'.",
+        "origin_and_history": "According to old belief, every person has a 'tonal', an animal linked to their birthday in the calendar. A nahual can turn into this animal. Shape-shifters can already be seen in picture manuscripts such as the Codex Borgia, and the Aztec god Tezcatlipoca, whose animal was the jaguar, was seen as the protector of the nahuales.",
+        "stories_and_traits": "In rural Mexico today, the word can mean a sorcerer who turns into a dog, an owl, a bat or a turkey at night. Some communities honour nahuales and ask them to lift curses. Elsewhere, people thought to be nahuales were attacked.",
+        "today": "The belief lives on in many Indigenous communities, for example in Oaxaca. The first scholarly study appeared in 1894, and later the writer Carlos Castaneda made the word famous worldwide.",
+        "think_about_it": "According to old belief, every person has an animal, depending on their birthday. Which animal would suit you, and why?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Nagual"],
+    "korrekturen": "Bestätigt: Mesoamerika, Verwandlung in ein Tier, Tonal, Nahuatl-Herkunft, heute noch geglaubt. Präzisiert: Der Nahual verwandelt sich in sein Tonal-Tier. »Koloniale Behörden behandelten es als Hexerei« steht so nicht in der Quelle; weggelassen. Begegnung von by_alignment_roll auf riddle geändert: lebende indigene Tradition, und Menschen, die man für Nahuales hielt, wurden angegriffen (wie Buda); damit entfällt die Hilfe.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Was ist nach altem Glauben ein »Tonal«?", "en": "According to old belief, what is a 'tonal'?" },
+        "antworten": { "de": ["Ein Tier, das mit dem Geburtstag verbunden ist", "Ein heiliger Berg", "Eine Zaubertrommel"], "en": ["An animal linked to one's birthday", "A sacred mountain", "A magic drum"] }
+      },
+      {
+        "frage": { "de": "Welches Tier gehörte zum Aztekengott Tezcatlipoca?", "en": "Which animal belonged to the Aztec god Tezcatlipoca?" },
+        "antworten": { "de": ["Der Jaguar", "Der Adler", "Die Schlange"], "en": ["The jaguar", "The eagle", "The snake"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Truthahn läuft seltsam aufrecht über den Dorfplatz und schaut dir nach, als wüsste er deinen Namen.",
+      "en": "A turkey walks strangely upright across the village square and watches you as if it knew your name."
+    },
+    "gruss": {
+      "de": "Ein Hund mit klugen Augen setzt sich vor dich. Dann spricht er mit der Stimme eines alten Mannes.",
+      "en": "A dog with clever eyes sits down in front of you. Then it speaks with the voice of an old man."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich folge dir den ganzen Tag, ahme jede Bewegung nach, doch in der Dunkelheit verschwinde ich. Was bin ich?",
+        "en": "I follow you all day and copy every move, but in the dark I disappear. What am I?"
+      },
+      "antworten": { "de": ["Dein Schatten", "Dein Tonal", "Ein Hund"], "en": ["Your shadow", "Your tonal", "A dog"] },
+      "geloest": {
+        "de": "Dein Schatten. Auch ich wechsle meine Gestalt, aber mein Schatten bleibt derselbe. Geh in Frieden.",
+        "en": "Your shadow. I too change my shape, but my shadow stays the same. Go in peace."
+      },
+      "falsch": {
+        "de": "Nein. Dreh dich zur Sonne um, dann siehst du es hinter dir.",
+        "en": "No. Turn towards the sun and you'll see it behind you."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "curupira": {
+    "name": { "de": "Curupira", "en": "Curupira" },
+    "hintergrund": {
+      "de": "Waldgeist Brasiliens mit rückwärts gerichteten Füßen. Er führt Jäger in die Irre und schützt die Tiere des Waldes.",
+      "en": "Forest spirit of Brazil with backward-facing feet. He leads hunters astray and protects the animals of the forest."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Curupira ist ein Waldgeist aus der Überlieferung Tupí-Guaraní-sprachiger Völker in Brasilien, Paraguay und Guayana. Sein Name soll »mit Wunden oder Blasen bedeckt« bedeuten.",
+        "origin_and_history": "Die älteste bekannte Erwähnung stammt vom Jesuiten José de Anchieta, der am 30. Mai 1560 in São Vicente über ihn schrieb. Je nach Gegend wird er unterschiedlich beschrieben: meist klein, mal kahl, mal behaart, manchmal mit riesigen Ohren. Das heute bekannte rote Haar kam erst in späteren Erzählungen auf.",
+        "stories_and_traits": "Seine Füße zeigen nach hinten, sodass Jäger seinen Spuren in die falsche Richtung folgen. Wer zu viele Bäume fällt, den lässt er sich verirren. Er pfeift wie ein Steißhuhn, um Reisende zu verwirren. Jäger hinterließen ihm Geschenke wie Tabak.",
+        "today": "Der Curupira ist ein Symbol des Naturschutzes: 1958 wählte ihn eine brasilianische Naturschutzorganisation als Wahrzeichen, und 1970 machte der Bundesstaat São Paulo ihn per Gesetz zum Hüter der Wälder und ihrer Tiere.",
+        "think_about_it": "Der Curupira ist heute ein Wahrzeichen des Naturschutzes. Welche Figur würdest du wählen, um für den Schutz der Natur zu werben?"
+      },
+      "en": {
+        "summary": "The curupira is a forest spirit from the traditions of Tupí-Guaraní-speaking peoples in Brazil, Paraguay and the Guianas. His name is said to mean 'covered in wounds or blisters'.",
+        "origin_and_history": "The earliest known mention comes from the Jesuit José de Anchieta, who wrote about him in São Vicente on 30 May 1560. He is described differently from region to region: usually small, sometimes bald, sometimes hairy, sometimes with huge ears. The red hair known today only appeared in later tales.",
+        "stories_and_traits": "His feet point backwards, so hunters follow his tracks in the wrong direction. He makes those who cut down too many trees lose their way. He whistles like a tinamou bird to confuse travellers. Hunters left him gifts such as tobacco.",
+        "today": "The curupira is a symbol of nature conservation: in 1958 a Brazilian conservation group chose him as its emblem, and in 1970 the state of São Paulo made him by law the guardian of the forests and their animals.",
+        "think_about_it": "Today the curupira is an emblem of nature conservation. Which figure would you choose to promote protecting nature?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Curupira"],
+    "korrekturen": "Bestätigt: Tupí-Guaraní, Füße nach hinten, führt Jäger in die Irre, schützt Tiere, Anchieta 1560 (genau: 30. Mai, São Vicente), Pfeifen. Korrigiert: Rotes Haar ist laut Quelle ein späteres Bild. »Dia do Curupira« steht nicht im gelesenen Teil; ersetzt durch Wahrzeichen 1958 und Gesetz 1970. Begegnung by_alignment_roll beibehalten: heute vor allem brasilianische Volkssage.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": { "de": "Warum folgen Jäger den Spuren des Curupira in die falsche Richtung?", "en": "Why do hunters follow the curupira's tracks the wrong way?" },
+        "antworten": { "de": ["Seine Füße zeigen nach hinten", "Er fliegt über den Boden", "Er verwischt alle Spuren mit dem Schwanz"], "en": ["His feet point backwards", "He flies above the ground", "He wipes all tracks away with his tail"] }
+      },
+      {
+        "frage": { "de": "Wer erwähnte den Curupira 1560 zum ersten Mal schriftlich?", "en": "Who first mentioned the curupira in writing in 1560?" },
+        "antworten": { "de": ["Der Jesuit José de Anchieta", "Christoph Kolumbus", "Alexander von Humboldt"], "en": ["The Jesuit José de Anchieta", "Christopher Columbus", "Alexander von Humboldt"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Jäger kommt erschöpft zurück: Er sei stundenlang Fußspuren gefolgt und am Ende wieder am Waldrand gelandet.",
+      "en": "A hunter returns exhausted: he followed footprints for hours and ended up back at the edge of the forest."
+    },
+    "gruss": {
+      "de": "Fiüüt! Ein kleiner Kerl mit verkehrten Füßen springt vom Ast. »Bist du Jäger oder Gast?«",
+      "en": "Fweeet! A little fellow with backward feet jumps down from a branch. 'Are you a hunter or a guest?'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe Wälder, aber keine Bäume, Flüsse, aber kein Wasser, und Städte, aber keine Häuser. Was bin ich?",
+        "en": "I have forests but no trees, rivers but no water, and cities but no houses. What am I?"
+      },
+      "antworten": { "de": ["Eine Landkarte", "Ein Traum", "Ein Bild an der Wand"], "en": ["A map", "A dream", "A picture on the wall"] },
+      "geloest": {
+        "de": "Eine Landkarte! Die brauchst du in meinem Wald trotzdem nicht. Ich zeige dir den richtigen Weg.",
+        "en": "A map! You won't need one in my forest anyway. I'll show you the right path."
+      },
+      "falsch": {
+        "de": "Fiüüt, falsch! Und jetzt viel Glück beim Finden des Rückwegs.",
+        "en": "Fweeet, wrong! And now good luck finding your way back."
+      }
+    },
+    "hilfe": {
+      "gegenstand": "kraeuter",
+      "bitte": {
+        "de": "Ein junges Reh hat sich am Bein verletzt. Bringst du mir Heilkräuter, damit ich es versorgen kann?",
+        "en": "A young deer has hurt its leg. Will you bring me healing herbs so I can tend to it?"
+      },
+      "dank": {
+        "de": "Danke! Wer den Tieren hilft, ist mein Freund. In meinem Wald wirst du dich nie verirren.",
+        "en": "Thank you! Whoever helps the animals is my friend. You will never get lost in my forest."
+      }
+    },
+    "gespraech": null
+  },
+  "boitat": {
+    "name": { "de": "Boitatá", "en": "Boitatá" },
+    "hintergrund": {
+      "de": "Feuerschlange Brasiliens, deren Name »Ding aus Feuer« bedeutet. Sie wacht über Felder und Wälder und straft Brandstifter.",
+      "en": "Fire serpent of Brazil whose name means 'thing of fire'. It guards fields and forests and punishes those who set fires."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Boitatá ist ein Wesen der brasilianischen Überlieferung. Ihr Name kommt aus dem Tupi-Guaraní und bedeutet etwa »Ding aus Feuer«. Gemeint sein kann ein Irrlicht, eine Feuerschlange oder ein stierähnliches Wesen.",
+        "origin_and_history": "Die älteste Erwähnung steht in einem Brief des Jesuiten José de Anchieta vom 31. Mai 1560. Er beschrieb die »Baetatá« als feuriges Licht, das an Stränden und Flüssen entlangraste.",
+        "stories_and_traits": "Eine Sage aus Rio Grande do Sul erzählt: Nach endlosen Nächten und Überschwemmungen flüchteten die Tiere auf Anhöhen. Eine riesige Anakonda fraß die Augen anderer Tiere, ihr Körper begann zu leuchten, und sie starb. Sie kehrte als Schlange mit Augen wie zwei Leuchtfeuern zurück, die über Felder und Ufer gleitet. Wer ihr begegnet, soll still stehen und die Augen schließen.",
+        "today": "Die Boitatá ist Hauptfigur in brasilianischen Kinderbüchern und gilt als Hüterin gegen Waldbrände.",
+        "think_about_it": "Die Boitatá straft Menschen, die Felder anzünden. Warum sind Brände für Wälder und Felder so gefährlich?"
+      },
+      "en": {
+        "summary": "The boitatá is a being of Brazilian tradition. Its name comes from Tupi-Guaraní and means roughly 'thing of fire'. It can mean a will-o'-the-wisp, a fire serpent or a bull-like creature.",
+        "origin_and_history": "The earliest mention is in a letter by the Jesuit José de Anchieta dated 31 May 1560. He described the 'baetatá' as a fiery light racing along beaches and rivers.",
+        "stories_and_traits": "A legend from Rio Grande do Sul tells: after endless nights and floods the animals fled to high ground. A huge anaconda ate the eyes of other animals, its body began to glow, and it died. It returned as a snake with eyes like two beacons that glides over fields and riverbanks. Anyone who meets it should stand still and close their eyes.",
+        "today": "The boitatá is the main character in Brazilian children's books and is seen as a guardian against wildfires.",
+        "think_about_it": "The boitatá punishes people who set fields on fire. Why are fires so dangerous for forests and fields?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Boitat%C3%A1"],
+    "korrekturen": "Bestätigt: Tupi »Ding aus Feuer«, schützt Felder und Wälder, straft Brandstifter, Irrlicht, Anchieta (31. Mai 1560), Augen-Sage (laut Quelle aus Rio Grande do Sul, Anakonda). Die Strafe selbst nur angedeutet. »Hüterin gegen Waldbrände« in »today« ist eine Zusammenfassung der belegten Schutzrolle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Was bedeutet der Name Boitatá ungefähr?", "en": "What does the name boitatá roughly mean?" },
+        "antworten": { "de": ["Ding aus Feuer", "Schlange des Wassers", "Auge der Nacht"], "en": ["Thing of fire", "Snake of the water", "Eye of the night"] }
+      },
+      {
+        "frage": { "de": "Was soll man tun, wenn man der Boitatá begegnet?", "en": "What should you do if you meet the boitatá?" },
+        "antworten": { "de": ["Still stehen und die Augen schließen", "Laut schreien und wegrennen", "Wasser auf sie schütten"], "en": ["Stand still and close your eyes", "Shout loudly and run away", "Pour water on it"] }
+      }
+    ],
+    "spur": {
+      "de": "Über dem Flussufer gleitet in der Nacht ein Licht, viel zu lang für eine Laterne. Die Hirten schließen die Augen.",
+      "en": "At night a light glides over the riverbank, far too long for a lantern. The herders close their eyes."
+    },
+    "gruss": {
+      "de": "Zwei Augen wie Leuchtfeuer öffnen sich im Dunkeln. »Du trägst kein Feuer bei dir? Gut. Dann hör mein Rätsel.«",
+      "en": "Two eyes like beacons open in the dark. 'You carry no fire? Good. Then hear my riddle.'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich fresse alles, was man mir gibt, und werde immer größer. Doch gibst du mir Wasser zu trinken, sterbe ich. Was bin ich?",
+        "en": "I eat everything I'm given and keep growing. But if you give me water to drink, I die. What am I?"
+      },
+      "antworten": { "de": ["Feuer", "Ein Baum", "Hunger"], "en": ["Fire", "A tree", "Hunger"] },
+      "geloest": {
+        "de": "Feuer. Darum hüte ich die Felder. Geh, und zünde niemals den Wald an.",
+        "en": "Fire. That is why I guard the fields. Go, and never set the forest alight."
+      },
+      "falsch": {
+        "de": "Falsch! Schau in meine Augen, dann weißt du es.",
+        "en": "Wrong! Look into my eyes and you'll know."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "mapinguari": {
+    "name": { "de": "Mapinguari", "en": "Mapinguari" },
+    "hintergrund": {
+      "de": "Zotteliges, übel riechendes Waldungeheuer Amazoniens mit verdrehten Füßen. Ein Forscher dachte an ein Riesenfaultier.",
+      "en": "Shaggy, foul-smelling forest monster of Amazonia with twisted feet. One scientist thought of a giant ground sloth."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Mapinguari ist ein sagenhaftes Wesen der brasilianischen Überlieferung. Noch im 20. Jahrhundert glaubte man, er spuke in den Wäldern von Pará, Amazonas und Acre.",
+        "origin_and_history": "Sein Name kommt aus dem Tupí-Guaraní und bedeutet etwa »das Ding mit dem verdrehten Fuß«. Das Volk der Karitiana nennt ihn »kida harara«, das »lachende Tier«.",
+        "stories_and_traits": "Erzähler beschreiben ein behaartes Wesen mit rückwärts gedrehten Füßen, einem riesigen Maul, das vom Gesicht bis zum Bauch reicht, und manchmal nur einem Auge. Es soll so schrecklich stinken, dass Jäger es nicht aushalten. Sein dickes Fell soll fast undurchdringlich sein, außer am Bauch.",
+        "today": "1993 schlug der Vogelkundler David Oren vor, die Sage könne auf Erinnerungen an ausgestorbene Riesenfaultiere zurückgehen, die gepanzerte Haut und verdrehte Füße hatten. Andere Fachleute widersprachen; die Frage ist umstritten.",
+        "think_about_it": "Ein Forscher vermutete hinter dem Mapinguari ein ausgestorbenes Tier. Können Sagen Erinnerungen an längst vergangene Zeiten enthalten?"
+      },
+      "en": {
+        "summary": "The mapinguari is a legendary creature of Brazilian tradition. Even in the 20th century people believed it haunted the forests of Pará, Amazonas and Acre.",
+        "origin_and_history": "Its name comes from Tupí-Guaraní and means roughly 'the thing with the twisted foot'. The Karitiana people call it 'kida harara', the 'laughing beast'.",
+        "stories_and_traits": "Storytellers describe a hairy creature with backward-turned feet, a huge mouth reaching from its face to its belly, and sometimes only one eye. It is said to stink so terribly that hunters cannot bear it. Its thick hide is said to be almost impenetrable, except at the belly.",
+        "today": "In 1993 the ornithologist David Oren suggested the legend might go back to memories of extinct giant ground sloths, which had armoured skin and twisted feet. Other experts disagreed; the question is disputed.",
+        "think_about_it": "One scientist suspected an extinct animal behind the mapinguari. Can legends hold memories of times long past?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Mapinguari"],
+    "korrekturen": "Bestätigt: Amazonien, behaart, übel riechend, manchmal einäugig, Maul bis zum Bauch, Oren und Riesenfaultier (1993). Präzisiert: »groß« ist umstritten (teils menschengroß). »Keine Beweise« ersetzt durch »umstritten«, da die Quelle Oren nur widersprochen sieht. Ergänzt: Name, Karitiana-Name.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": { "de": "Auf welches ausgestorbene Tier führte David Oren den Mapinguari zurück?", "en": "Which extinct animal did David Oren link the mapinguari to?" },
+        "antworten": { "de": ["Ein Riesenfaultier", "Ein Mammut", "Ein Säbelzahntiger"], "en": ["A giant ground sloth", "A mammoth", "A sabre-toothed cat"] }
+      },
+      {
+        "frage": { "de": "Wie nennen die Karitiana den Mapinguari?", "en": "What do the Karitiana call the mapinguari?" },
+        "antworten": { "de": ["Das lachende Tier", "Den stillen Riesen", "Den roten Jäger"], "en": ["The laughing beast", "The silent giant", "The red hunter"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein fürchterlicher Gestank liegt über dem Pfad, und im Schlamm sind riesige, verdrehte Fußabdrücke.",
+      "en": "A dreadful stench hangs over the path, and in the mud are huge, twisted footprints."
+    },
+    "gruss": {
+      "de": "Ein tiefes Lachen rollt durch den Wald. Dann bricht etwas Zotteliges durchs Gebüsch.",
+      "en": "A deep laugh rolls through the forest. Then something shaggy breaks through the bushes."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "la-patasola": {
+    "name": { "de": "La Patasola", "en": "La Patasola" },
+    "hintergrund": {
+      "de": "Einbeinige Waldfrau aus Kolumbien. Sie lockt Jäger und Holzfäller tief in den Wald und schützt die Tiere vor ihnen.",
+      "en": "One-legged forest woman from Colombia. She lures hunters and loggers deep into the forest and protects the animals from them."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Patasola, das »einzelne Bein«, ist eine Frauengestalt aus der kolumbianischen Überlieferung. Sie spukt in Dschungeln und dicht bewaldeten Bergen.",
+        "origin_and_history": "Ihr Name setzt sich aus »pata« (Fuß, Bein) und »sola« (einzeln) zusammen. Über ihre Herkunft gibt es mehrere, sehr unterschiedliche Geschichten; in allen wird eine Frau für ein Unrecht aus der Gemeinschaft verstoßen oder bestraft.",
+        "stories_and_traits": "Am Waldrand, meist nachts, lockt sie Jäger, Holzfäller, Bergleute und Hirten von ihren Gefährten weg. Sie erscheint als schöne Frau, oft in der Gestalt eines geliebten Menschen. Tief im Wald zeigt sie ihre wahre Gestalt: ein einziges Bein mit gespaltenem Huf, hervorquellende Augen und Reißzähne. Sie kann sich auch in einen schwarzen Hund oder eine Kuh verwandeln.",
+        "today": "Die Patasola gilt als Beschützerin der Waldtiere und unerbittlich gegenüber Menschen, die der Natur schaden. Ähnliche Gestalten in Lateinamerika sind die Tunda und die Sayona.",
+        "think_about_it": "Die Patasola lockt besonders Menschen, die vom Wald nehmen: Jäger, Holzfäller, Bergleute. Was könnte die Geschichte ihnen sagen wollen?"
+      },
+      "en": {
+        "summary": "The patasola, the 'single leg', is a female figure from Colombian tradition. She haunts jungles and densely wooded mountains.",
+        "origin_and_history": "Her name combines 'pata' (foot, leg) and 'sola' (single). There are several very different stories about her origin; in all of them a woman is cast out or punished for a wrong.",
+        "stories_and_traits": "At the forest edge, usually at night, she lures hunters, loggers, miners and herders away from their companions. She appears as a beautiful woman, often in the shape of a loved one. Deep in the forest she shows her true form: a single leg ending in a split hoof, bulging eyes and fangs. She can also turn into a black dog or a cow.",
+        "today": "The patasola is seen as a protector of forest animals and merciless towards people who harm nature. Similar figures in Latin America are the Tunda and the Sayona.",
+        "think_about_it": "The patasola lures especially people who take from the forest: hunters, loggers, miners. What might the story want to tell them?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Patasola"],
+    "korrekturen": "Bestätigt: Kolumbien, einbeinig, lockt Jäger und Holzfäller (auch Bergleute, Hirten). Korrigiert: Die Herkunftsgeschichten sind laut Quelle drei verschiedene; das abgetrennte Bein gehört nur zu einer, und die nicht zur untreuen Frau. Alle Herkunftsgeschichten abstrakt zusammengefasst, Gewalt weggelassen. Ergänzt: Schutz der Waldtiere. Die Quelle trägt einen Hinweis auf fehlende Belege.",
+    "fsk": 12,
+    "fsk_grund": "Unheimliche Verwandlung; Herkunftsgeschichten mit Gewalt nur angedeutet.",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": { "de": "Was bedeutet der Name »Patasola«?", "en": "What does the name 'patasola' mean?" },
+        "antworten": { "de": ["Einzelnes Bein", "Schöne Frau", "Waldmutter"], "en": ["Single leg", "Beautiful woman", "Forest mother"] }
+      },
+      {
+        "frage": { "de": "Wen schützt die Patasola?", "en": "Whom does the patasola protect?" },
+        "antworten": { "de": ["Die Tiere des Waldes", "Die Holzfäller", "Die Bergleute"], "en": ["The animals of the forest", "The loggers", "The miners"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Holzfäller erzählt, er habe nachts seine Frau am Waldrand rufen hören, obwohl sie zu Hause schlief.",
+      "en": "A logger says he heard his wife calling at the forest edge at night, although she was asleep at home."
+    },
+    "gruss": {
+      "de": "Eine vertraute Stimme ruft deinen Namen. Dann hörst du es: tock … tock … tock. Nur ein einziger Schritt.",
+      "en": "A familiar voice calls your name. Then you hear it: tock ... tock ... tock. Only one footstep."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "carbuncle": {
+    "name": { "de": "Karfunkel", "en": "Carbuncle" },
+    "hintergrund": {
+      "de": "Kleines, scheues Tier aus spanischen Berichten über Südamerika, mit einem leuchtenden roten Stein auf dem Kopf.",
+      "en": "Small, shy animal from Spanish accounts of South America, with a glowing red stone on its head."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Karfunkel ist ein sagenhaftes kleines Tier aus der Überlieferung Südamerikas. Sein Name kommt vom lateinischen »carbunculus«, »kleine Kohle«, einem Wort für einen roten Edelstein.",
+        "origin_and_history": "Spanische Eroberer benutzten den Namen etwa ab dem 17. Jahrhundert. Der bekannteste frühe Bericht stammt vom Priester und Entdecker Martín del Barco Centenera, der 1602 in seinem Gedicht »La Argentina« ein Tier mit einem glänzenden, kohleartigen Spiegel auf dem Kopf beschrieb. Er nannte es mit einem Guaraní-Namen Añagpitán.",
+        "stories_and_traits": "Barco Centenera suchte es lange in Flüssen und Wäldern Paraguays, fand es aber nie. Die Beschreibungen gehen weit auseinander; niemand konnte sagen, ob es ein Vogel oder ein Säugetier war. Wer es fing, so hieß es, würde reich.",
+        "today": "Heute ist der Karfunkel vor allem aus Videospielen bekannt, etwa als beschützendes Wesen in der Reihe »Final Fantasy«.",
+        "think_about_it": "Niemand fand den Karfunkel, trotzdem suchten viele nach ihm. Warum reizt die Menschen etwas, das sie nicht finden können?"
+      },
+      "en": {
+        "summary": "The carbuncle is a legendary small animal from South American tradition. Its name comes from the Latin 'carbunculus', 'little coal', a word for a red gemstone.",
+        "origin_and_history": "Spanish conquerors used the name from around the 17th century. The best-known early account comes from the priest and explorer Martín del Barco Centenera, who in 1602, in his poem 'La Argentina', described an animal with a shining, coal-like mirror on its head. He called it by a Guaraní name, Añagpitán.",
+        "stories_and_traits": "Barco Centenera searched for it for a long time in the rivers and forests of Paraguay, but never found it. Descriptions vary widely; no one could say whether it was a bird or a mammal. Whoever caught it, people said, would become rich.",
+        "today": "Today the carbuncle is known above all from video games, for example as a protective creature in the 'Final Fantasy' series.",
+        "think_about_it": "No one found the carbuncle, yet many searched for it. Why are people drawn to something they cannot find?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Carbuncle_(legendary_creature)"],
+    "korrekturen": "Bestätigt: kleines Tier mit leuchtendem Stein, Barco Centenera 1602 »La Argentina«, Oviedo (nicht übernommen), unterschiedliche Beschreibungen, Final Fantasy. Korrigiert: Der Name kam laut Quelle erst um das 17. Jahrhundert in Gebrauch, nicht im 16. Ergänzt: lateinische Herkunft, Añagpitán, Reichtum.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": { "de": "Was bedeutet das lateinische Wort »carbunculus«?", "en": "What does the Latin word 'carbunculus' mean?" },
+        "antworten": { "de": ["Kleine Kohle", "Rotes Auge", "Heller Stern"], "en": ["Little coal", "Red eye", "Bright star"] }
+      },
+      {
+        "frage": { "de": "In welchem Gedicht beschrieb Barco Centenera 1602 den Karfunkel?", "en": "In which poem did Barco Centenera describe the carbuncle in 1602?" },
+        "antworten": { "de": ["»La Argentina«", "»Don Quijote«", "»La Araucana«"], "en": ["'La Argentina'", "'Don Quixote'", "'La Araucana'"] }
+      }
+    ],
+    "spur": {
+      "de": "Zwischen den Farnen blitzt für einen Augenblick ein rotes Licht auf, wie ein Funke, der nicht erlischt.",
+      "en": "Between the ferns a red light flashes for a moment, like a spark that won't go out."
+    },
+    "gruss": {
+      "de": "Ein kleines Tier mit einem glühenden Stein auf der Stirn lugt hervor. Es zittert, läuft aber nicht weg.",
+      "en": "A small animal with a glowing stone on its forehead peeks out. It trembles but does not run away."
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "apfel",
+      "bitte": {
+        "de": "Alle wollen nur meinen Stein, keiner fragt, ob ich Hunger habe. Bringst du mir einen Apfel?",
+        "en": "Everyone only wants my stone; no one asks whether I'm hungry. Will you bring me an apple?"
+      },
+      "dank": {
+        "de": "Danke! Du bist der Erste, der mir etwas schenkt, statt mich zu jagen. Mein Licht soll dir heute den Weg zeigen.",
+        "en": "Thank you! You're the first to give me something instead of hunting me. My light shall show you the way today."
+      }
+    },
+    "gespraech": null
+  },
+  "douen": {
+    "name": { "de": "Douen", "en": "Douen" },
+    "hintergrund": {
+      "de": "Schelmische Kindergeister aus Trinidad und Tobago mit verkehrten Füßen und großen Strohhüten, unter denen kein Gesicht ist.",
+      "en": "Mischievous child spirits from Trinidad and Tobago with backward feet and big straw hats with no face beneath."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Douen ist ein schelmischer Geist aus der Überlieferung von Trinidad und Tobago; auf St. Lucia schreibt man »Dwen«. Die Volkssagen dort stammen vor allem aus Afrika, mit französischen, spanischen und englischen Einflüssen.",
+        "origin_and_history": "Douens haben Füße, die nach hinten zeigen, mit der Ferse vorn. Sie haben kein Gesicht außer einem kleinen Mund zum Sprechen und tragen große, schlappe Strohhüte, um das zu verbergen.",
+        "stories_and_traits": "Hört ein Douen den Namen eines Kindes, kann er es mit der Stimme der Eltern rufen und in den Wald locken. Douens plündern auch Gärten, spielen Streiche und führen Kinder gern so lange in die Irre, bis sie sich im Wald verlaufen haben.",
+        "today": "Douens tauchen in Romanen und Fernsehserien auf, zum Beispiel in Nalo Hopkinsons Roman »Midnight Robber«.",
+        "think_about_it": "Der Douen ruft Kinder mit der Stimme ihrer Eltern. Wie kann man erkennen, ob man jemandem wirklich trauen kann?"
+      },
+      "en": {
+        "summary": "The douen is a mischievous spirit from the traditions of Trinidad and Tobago; on St Lucia it is spelled 'dwen'. The folk tales there come mainly from Africa, with French, Spanish and English influences.",
+        "origin_and_history": "Douens have feet that point backwards, with the heel in front. They have no face except a small mouth for speaking and wear big, floppy straw hats to hide this.",
+        "stories_and_traits": "If a douen hears a child's name, it can call the child in the parents' voice and lure it into the forest. Douens also raid gardens, play pranks and like to lead children astray until they are lost in the woods.",
+        "today": "Douens appear in novels and TV series, for example in Nalo Hopkinson's novel 'Midnight Robber'.",
+        "think_about_it": "The douen calls children in their parents' voice. How can you tell whether you can really trust someone?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Douen"],
+    "korrekturen": "Bestätigt: Trinidad und Tobago, Füße nach hinten, Strohhüte, kein Gesicht (laut Quelle bis auf einen kleinen Mund), lockt Kinder in den Wald. Nicht in der Quelle: Geister ungetaufter Kinder, eine Regel, Kinder draußen nicht beim Namen zu rufen; weggelassen bzw. nur als Fähigkeit des Douen erzählt.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Was trägt der Douen, um zu verbergen, dass er kein Gesicht hat?", "en": "What does the douen wear to hide that it has no face?" },
+        "antworten": { "de": ["Einen großen Strohhut", "Eine Maske aus Holz", "Ein Tuch aus Seide"], "en": ["A big straw hat", "A wooden mask", "A silk scarf"] }
+      },
+      {
+        "frage": { "de": "Was kann ein Douen tun, wenn er den Namen eines Kindes hört?", "en": "What can a douen do when it hears a child's name?" },
+        "antworten": { "de": ["Es mit der Stimme der Eltern rufen", "Sich in das Kind verwandeln", "Den Namen stehlen"], "en": ["Call it in the parents' voice", "Turn into the child", "Steal the name"] }
+      }
+    ],
+    "spur": {
+      "de": "Im Garten sind die Mangos abgeerntet, und die kleinen Fußspuren zeigen genau in die falsche Richtung.",
+      "en": "The mangoes in the garden have been picked, and the little footprints point exactly the wrong way."
+    },
+    "gruss": {
+      "de": "Kicher, kicher! Unter einem riesigen Strohhut fragt ein winziger Mund: »Willst du mit mir spielen?«",
+      "en": "Giggle, giggle! Under a huge straw hat a tiny mouth asks: 'Do you want to play with me?'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe viele Zähne, aber ich beiße nie. Was bin ich?",
+        "en": "I have many teeth, but I never bite. What am I?"
+      },
+      "antworten": { "de": ["Ein Kamm", "Ein Hai", "Ein Hund"], "en": ["A comb", "A shark", "A dog"] },
+      "geloest": {
+        "de": "Ein Kamm! Menno, du bist zu schlau für mich. Lauf nach Hause, bevor es dunkel wird.",
+        "en": "A comb! Aw, you're too clever for me. Run home before it gets dark."
+      },
+      "falsch": {
+        "de": "Hihi, falsch! Komm mit in den Wald, da denkst du besser nach!",
+        "en": "Heehee, wrong! Come with me into the forest, you'll think better there!"
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "papa-bois": {
+    "name": { "de": "Papa Bois", "en": "Papa Bois" },
+    "hintergrund": {
+      "de": "»Vater des Waldes« in der Karibik: ein alter Mann mit Hörnchen und Huf, der die Tiere mit einem Horn vor Jägern warnt.",
+      "en": "'Father of the forest' in the Caribbean: an old man with little horns and a hoof who warns animals of hunters with a horn."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Papa Bois, auch Papa Bwa oder »Maître Bois« (»Herr des Waldes«), ist eine Gestalt der Überlieferung von St. Lucia, Dominica, Grenada sowie Trinidad und Tobago. Der Name bedeutet im französischen Kreol »Vater des Waldes«.",
+        "origin_and_history": "Er gilt als Hüter des Waldes, der Pflanzen und Tiere beschützt. Meist wird er als kleiner, alter Mann beschrieben, mit gespaltenen Hufen, einem Bart aus Blättern und kleinen Hörnern auf der Stirn. Trotz seines Alters ist er kräftig und schneller als ein Hirsch.",
+        "stories_and_traits": "Er trägt ein ausgehöhltes Stierhorn, mit dem er die Tiere warnt, wenn Jäger kommen. Man glaubt, er könne sich in einen Hirsch verwandeln und Jäger so tief in den Wald locken, dass sie sich verirren. Wer ihm begegnet, soll ihn höflich mit »Bon jour, vieux Papa« (»Guten Tag, alter Vater«) grüßen und nicht auf seine Hufe starren. Seine Frau ist Mama D'Leau, die Mutter des Wassers.",
+        "today": "Papa Bois ist bis heute ein bekanntes Sinnbild für den Schutz des Waldes in der Karibik.",
+        "think_about_it": "Man soll Papa Bois höflich grüßen und nicht auf seine Hufe starren. Warum ist Höflichkeit gegenüber Fremden so wichtig?"
+      },
+      "en": {
+        "summary": "Papa Bois, also Papa Bwa or 'Maître Bois' ('master of the woods'), is a figure from the traditions of St Lucia, Dominica, Grenada and Trinidad and Tobago. The name means 'father of the forest' in French Creole.",
+        "origin_and_history": "He is seen as the keeper of the forest who protects plants and animals. He is usually described as a short old man with cloven hooves, a beard of leaves and little horns on his forehead. Despite his age he is strong and faster than a deer.",
+        "stories_and_traits": "He carries a hollowed-out bull's horn with which he warns the animals when hunters come. People believe he can turn into a deer and lure hunters so deep into the forest that they get lost. Whoever meets him should greet him politely with 'Bon jour, vieux Papa' ('Good day, old father') and not stare at his hooves. His wife is Mama D'Leau, the mother of the water.",
+        "today": "Papa Bois is still a well-known symbol of forest protection in the Caribbean today.",
+        "think_about_it": "You should greet Papa Bois politely and not stare at his hooves. Why is politeness towards strangers so important?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Papa_Bois"],
+    "korrekturen": "Bestätigt: Waldhüter, Hufe, Hörner, schützt Tiere, Maître Bois, Verwandlung in einen Hirsch, Gruß »Bon jour, vieux Papa«. Präzisiert: vier Inseln, nicht nur Trinidad; »Ziegenbeine« steht nicht in der Quelle; das Stierhorn wird zum Warnen getragen. »Bestraft Überjagung« nicht belegt; weggelassen. »today« ist eine Zusammenfassung der belegten Rolle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": { "de": "Wie soll man Papa Bois grüßen?", "en": "How should you greet Papa Bois?" },
+        "antworten": { "de": ["»Bon jour, vieux Papa«", "»Bonne nuit, petit Bois«", "»Salut, mon ami«"], "en": ["'Bon jour, vieux Papa'", "'Bonne nuit, petit Bois'", "'Salut, mon ami'"] }
+      },
+      {
+        "frage": { "de": "Womit warnt Papa Bois die Tiere vor Jägern?", "en": "What does Papa Bois use to warn animals of hunters?" },
+        "antworten": { "de": ["Mit einem ausgehöhlten Stierhorn", "Mit einer Trommel", "Mit einem Spiegel"], "en": ["With a hollowed-out bull's horn", "With a drum", "With a mirror"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Hirsch bleibt stehen und schaut dich an, als wolle er prüfen, ob du ein Jäger bist. Dann ertönt ein Horn.",
+      "en": "A deer stops and looks at you as if checking whether you're a hunter. Then a horn sounds."
+    },
+    "gruss": {
+      "de": "Ein kleiner, alter Mann mit Blätterbart tritt aus dem Dickicht. »Na? Wie grüßt man einen alten Vater?«",
+      "en": "A short old man with a beard of leaves steps out of the thicket. 'Well? How does one greet an old father?'"
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "glocke",
+      "bitte": {
+        "de": "Mein Horn hat einen Sprung, es tönt nicht mehr weit. Bringst du mir eine Glocke, damit ich die Tiere warnen kann?",
+        "en": "My horn has a crack and no longer carries far. Will you bring me a bell so that I can warn the animals?"
+      },
+      "dank": {
+        "de": "Bon! Jetzt hört mich jedes Reh im Tal. Du bist ein Freund des Waldes, und der Wald vergisst seine Freunde nicht.",
+        "en": "Bon! Now every deer in the valley can hear me. You are a friend of the forest, and the forest doesn't forget its friends."
+      }
+    },
+    "gespraech": null
+  },
+  "ciguapa": {
+    "name": { "de": "Ciguapa", "en": "Ciguapa" },
+    "hintergrund": {
+      "de": "Scheue Waldfrau aus der Dominikanischen Republik mit knielangem Haar. Ihre Fußspuren zeigen in die falsche Richtung.",
+      "en": "Shy forest woman from the Dominican Republic with knee-length hair. Her footprints point the wrong way."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Die Ciguapa ist ein sagenhaftes Wesen aus der Überlieferung der Dominikanischen Republik. Meist wird sie als Frau mit nach hinten gedrehten Füßen und knielangem Haar beschrieben, die nachts durch die Wälder streift.",
+        "origin_and_history": "Die erste bekannte schriftliche Fassung ist die Erzählung »La Ciguapa« von Francisco Javier Angulo Guridi aus dem Jahr 1866. Dort ist sie eine kleine, schöne Frau, die nicht sprechen, sondern nur heulen kann. Die verdrehten Füße kamen erst in späteren Fassungen hinzu, etwa bei Juan Bosch 1935.",
+        "stories_and_traits": "Sie lebt in den Wäldern und an den Flüssen der Berge des Cibao. Je nach Erzählung ist sie verspielt, eifersüchtig oder unheimlich. Sie soll Früchte von Feldern stehlen, durch Baumkronen springen und im Morgengrauen auf Pferden reiten. Manche Geschichten erzählen von Jagden mit besonderen Hunden, doch gefangen stirbt sie schnell.",
+        "today": "Jaime Colsons Gemälde von 1949 gilt als erstes Kunstwerk über die Ciguapa. 2012 wurde ein Gecko nach ihr benannt: Sphaerodactylus ciguapa.",
+        "think_about_it": "Die Ciguapa stirbt, wenn man sie einsperrt. Was könnte diese Sage über Freiheit erzählen?"
+      },
+      "en": {
+        "summary": "The ciguapa is a legendary being from the traditions of the Dominican Republic. She is usually described as a woman with backward-turned feet and knee-length hair who roams the forests at night.",
+        "origin_and_history": "The first known written version is the story 'La Ciguapa' by Francisco Javier Angulo Guridi from 1866. In it she is a small, beautiful woman who cannot speak, only howl. The backward feet were added only in later versions, for example by Juan Bosch in 1935.",
+        "stories_and_traits": "She lives in the forests and by the rivers of the mountains of the Cibao. Depending on the tale she is playful, jealous or eerie. She is said to steal fruit from fields, leap through treetops and ride horses at dawn. Some stories tell of hunts with special dogs, but once captured she quickly dies.",
+        "today": "Jaime Colson's painting from 1949 is considered the first artwork about the ciguapa. In 2012 a gecko was named after her: Sphaerodactylus ciguapa.",
+        "think_about_it": "The ciguapa dies if she is locked up. What might this legend say about freedom?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Ciguapa"],
+    "korrekturen": "Bestätigt: Dominikanische Republik, Füße nach hinten (laut Quelle spätere Zutat), Berge, lockt Männer (nicht übernommen). Korrigiert: knielanges Haar statt »Haar, das den Körper bedeckt«; die Jagd »nur mit schwarz-weißem, vielzehigem Hund bei Vollmond« ist so nicht belegt; die Quelle nennt verschiedene Hunde und dass sie gefangen schnell stirbt. Heulen statt Winseln.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": { "de": "Wer schrieb 1866 die erste bekannte Erzählung über die Ciguapa?", "en": "Who wrote the first known story about the ciguapa in 1866?" },
+        "antworten": { "de": ["Francisco Javier Angulo Guridi", "Juan Bosch", "Jaime Colson"], "en": ["Francisco Javier Angulo Guridi", "Juan Bosch", "Jaime Colson"] }
+      },
+      {
+        "frage": { "de": "Welches Tier wurde 2012 nach der Ciguapa benannt?", "en": "Which animal was named after the ciguapa in 2012?" },
+        "antworten": { "de": ["Ein Gecko", "Ein Kolibri", "Ein Frosch"], "en": ["A gecko", "A hummingbird", "A frog"] }
+      }
+    ],
+    "spur": {
+      "de": "Am Flussufer führen kleine Fußspuren vom Wasser weg, und doch ist niemand aus dem Wald herausgekommen.",
+      "en": "On the riverbank small footprints lead away from the water, yet no one has come out of the forest."
+    },
+    "gruss": {
+      "de": "Ein leises Heulen aus der Baumkrone. Langes Haar fällt herab, und zwei dunkle Augen mustern dich.",
+      "en": "A soft howl from the treetop. Long hair falls down, and two dark eyes study you."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Je mehr Schritte du machst, desto mehr lässt du hinter dir zurück. Was ist es?",
+        "en": "The more steps you take, the more of them you leave behind. What are they?"
+      },
+      "antworten": { "de": ["Fußspuren", "Schatten", "Freunde"], "en": ["Footprints", "Shadows", "Friends"] },
+      "geloest": {
+        "de": "Ein zufriedenes Heulen. Die Ciguapa springt davon, und ihre Spuren zeigen, wie immer, in die falsche Richtung.",
+        "en": "A contented howl. The ciguapa leaps away, and her tracks, as always, point the wrong way."
+      },
+      "falsch": {
+        "de": "Ein enttäuschtes Heulen. Sie deutet auf den Boden, wo deine eigenen Abdrücke im Schlamm stehen.",
+        "en": "A disappointed howl. She points at the ground, where your own prints are in the mud."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "piuchen": {
+    "name": { "de": "Piuchén", "en": "Piuchén" },
+    "hintergrund": {
+      "de": "Geflügelte Schlange aus dem Glauben der Mapuche und von Chiloé. Ihr Pfiff kündigt sie an, ihr Blick soll lähmen.",
+      "en": "Winged serpent from the beliefs of the Mapuche and of Chiloé. Its whistle announces it; its gaze is said to paralyse."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Piuchén (auch Piguchén oder Pihuichén) ist ein Wesen aus der Überlieferung der Mapuche und der Insel Chiloé im Süden Chiles. Sein Name kommt vom Mapuche-Wort »piwichen« und bedeutet »sagenhafter Vogel, Fledermaus« oder »fliegende Schlange«.",
+        "origin_and_history": "Meist wird er als geflügelte Schlange beschrieben, die nachts fliegt und schlafenden Tieren schadet. Andere Fassungen beschreiben eine große Eidechse mit Fledermausflügeln oder ein Wesen mit Papageienschnabel, Krötenkörper und Schlangenschwanz.",
+        "stories_and_traits": "Sein Pfiff oder Zischen kündigt ihn an, und sein Blick soll lähmen. Auf Chiloé soll er am See Huillinco hausen und große Wellen schlagen können. Hirten gaben ihm die Schuld, wenn über Nacht Schafe oder Ziegen zu Schaden kamen. Nach einer Vorstellung kann ihn nur die Machi, eine Heilerin der Mapuche, mit Heilkräutern besiegen.",
+        "today": "Wissenschaftler vermuten, dass die Sage auf Begegnungen mit der Gemeinen Vampirfledermaus zurückgeht. Ein chilenischer Schriftsteller hielt den Piuchén sogar für einen Vorläufer des Chupacabra.",
+        "think_about_it": "Hinter dem Piuchén könnte die Vampirfledermaus stecken. Welche echten Tiere haben noch Sagen hervorgebracht?"
+      },
+      "en": {
+        "summary": "The piuchén (also piguchén or pihuichén) is a being from the traditions of the Mapuche and the island of Chiloé in southern Chile. Its name comes from the Mapuche word 'piwichen' and means 'mythic bird, bat' or 'flying serpent'.",
+        "origin_and_history": "It is usually described as a winged serpent that flies at night and harms sleeping animals. Other versions describe a large lizard with bat wings, or a creature with a parrot's beak, a toad's body and a snake's tail.",
+        "stories_and_traits": "Its whistle or hiss announces it, and its gaze is said to paralyse. On Chiloé it is said to live at Lake Huillinco and to be able to raise huge waves. Herders blamed it when sheep or goats came to harm overnight. According to one belief, only the machi, a Mapuche healer, can defeat it with healing herbs.",
+        "today": "Scientists suspect the legend goes back to encounters with the common vampire bat. One Chilean writer even thought the piuchén was a forerunner of the chupacabra.",
+        "think_about_it": "The vampire bat might be behind the piuchén. Which other real animals have given rise to legends?"
+      }
+    },
+    "quellen": ["https://en.wikipedia.org/wiki/Piuch%C3%A9n"],
+    "korrekturen": "Entwurf bestätigt (Mapuche und Chiloé, fliegende Schlange, Pfiff und lähmender Blick, Vieh, Vampirfledermaus als Vorbild, Machi). Ergänzt: Namensvarianten, See Huillinco, Chupacabra. Blut nur angedeutet. Begegnung duel beibehalten: ein tierähnliches Sagenwesen, keine Person und kein verehrtes Wesen.",
+    "fsk": 12,
+    "fsk_grund": "Nächtliches Wesen, das Tieren schadet; Blut nur angedeutet.",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": { "de": "Welches echte Tier steckt vermutlich hinter dem Piuchén?", "en": "Which real animal is probably behind the piuchén?" },
+        "antworten": { "de": ["Die Vampirfledermaus", "Der Kondor", "Die Klapperschlange"], "en": ["The vampire bat", "The condor", "The rattlesnake"] }
+      },
+      {
+        "frage": { "de": "Wer kann den Piuchén nach einer Vorstellung besiegen?", "en": "According to one belief, who can defeat the piuchén?" },
+        "antworten": { "de": ["Die Machi, eine Heilerin der Mapuche", "Ein Fischer von Chiloé", "Ein spanischer Soldat"], "en": ["The machi, a Mapuche healer", "A fisherman from Chiloé", "A Spanish soldier"] }
+      }
+    ],
+    "spur": {
+      "de": "Ein Hirte zählt seine Schafe zum dritten Mal und erzählt, in der Nacht habe ein seltsamer Pfiff über dem Stall gelegen.",
+      "en": "A shepherd counts his sheep for the third time and says a strange whistle hung over the fold during the night."
+    },
+    "gruss": {
+      "de": "Fiiiuuu … Ein schriller Pfiff. Über dir entfaltet eine Schlange ledrige Flügel. Schau ihr nicht in die Augen!",
+      "en": "Feeeeooo ... A shrill whistle. Above you a serpent unfolds leathery wings. Don't look into its eyes!"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  }
+}

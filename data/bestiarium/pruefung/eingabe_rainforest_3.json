@@ -1,0 +1,545 @@
+[
+ {
+  "id": "kalanoro",
+  "eintrag": {
+   "name": "Kalanoro",
+   "native": null,
+   "culture": "Malagasy",
+   "category": "forest being",
+   "region_group": "Africa",
+   "region": "madagascar",
+   "description": "Small, hairy forest people, often described as living in the wild and willing to trade with humans on strict conditions.",
+   "stands_for": "The older, wilder forest world.",
+   "interpretations": [
+    "Often tied to the idea of earlier inhabitants living apart from settled society."
+   ],
+   "sources": [],
+   "research_note": "Check Malagasy sources; details vary."
+  },
+  "spiel": {
+   "creature_sim_id": "kalanoro",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 8,
+    "ali": 1,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Small, hairy forest people, often described as living in the wild and willing to trade with humans on strict conditions.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "vazimba",
+  "eintrag": {
+   "name": "Vazimba",
+   "native": null,
+   "culture": "Malagasy",
+   "category": "ancestral spirits",
+   "region_group": "Africa",
+   "region": "madagascar",
+   "description": "Name given to the earlier inhabitants of the island, whose spirits are honored as owners of the land.",
+   "stands_for": "Land ownership, ancestry and respect for the first people.",
+   "interpretations": [
+    "Their tombs and spirits were respected, and rulers sought their blessing, showing how memory of earlier peoples is built into legitimacy."
+   ],
+   "sources": [],
+   "research_note": "Check Malagasy sources."
+  },
+  "spiel": {
+   "creature_sim_id": "vazimba",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 3,
+    "elu": 7,
+    "ali": 2,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Name given to the earlier inhabitants of the island, whose spirits are honored as owners of the land.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "iroko",
+  "eintrag": {
+   "name": "Iroko",
+   "native": null,
+   "culture": "Yoruba (Nigeria)",
+   "category": "tree spirit",
+   "region_group": "Africa",
+   "region": "africa_additional",
+   "description": "Spirit of the iroko tree, a sacred tree whose spirit can bless or punish.",
+   "stands_for": "Respect for sacred trees.",
+   "interpretations": [
+    "Taboos on cutting iroko trees show an environmental ethic.",
+    "Popular in West African film and fiction."
+   ],
+   "sources": [],
+   "research_note": "Check Yoruba sources."
+  },
+  "spiel": {
+   "creature_sim_id": "iroko",
+   "class": "wild",
+   "cat": "plant",
+   "stars": 1,
+   "stats": {
+    "mag": 7,
+    "phy": 3,
+    "elu": 5,
+    "ali": 2,
+    "int": 5,
+    "soc": 2
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Spirit of the iroko tree, a sacred tree whose spirit can bless or punish.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "nahual",
+  "eintrag": {
+   "name": "Nahual",
+   "native": null,
+   "culture": "Mesoamerica",
+   "category": "shapeshifter",
+   "region_group": "Americas",
+   "region": "americas",
+   "description": "A person who can transform into an animal or has an animal spirit counterpart.",
+   "stands_for": "The link between people and animal powers.",
+   "interpretations": [
+    "Tied to ideas of a person's animal spirit companion; in colonial times such beliefs were sometimes treated as witchcraft."
+   ],
+   "sources": [],
+   "research_note": "Check Mesoamerican ethnography."
+  },
+  "spiel": {
+   "creature_sim_id": "nahual",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 5,
+    "elu": 7,
+    "ali": 0,
+    "int": 6,
+    "soc": 3,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "A person who can transform into an animal or has an animal spirit counterpart.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "curupira",
+  "eintrag": {
+   "name": "Curupira",
+   "native": null,
+   "culture": "Tupi-Guarani (Brazil)",
+   "category": "forest guardian",
+   "region_group": "Americas",
+   "region": "americas",
+   "description": "Red-haired forest being with backward feet who misleads hunters and protects animals.",
+   "stands_for": "Protection of the forest.",
+   "interpretations": [
+    "Used today as a symbol in environmental campaigns; the backward feet confuse trackers."
+   ],
+   "sources": [],
+   "research_note": "Check Tupi-Guarani sources."
+  },
+  "spiel": {
+   "creature_sim_id": "curupira",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 6,
+    "elu": 7,
+    "ali": 0,
+    "int": 6,
+    "soc": 2,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Red-haired forest being with backward feet who misleads hunters and protects animals.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "boitat",
+  "eintrag": {
+   "name": "Boitatá",
+   "native": null,
+   "culture": "Tupi (Brazil)",
+   "category": "fire serpent",
+   "region_group": "Americas",
+   "region": "americas",
+   "description": "Fiery serpent that protects fields and forests and punishes those who set fires.",
+   "stands_for": "The power and danger of fire.",
+   "interpretations": [
+    "Often tied to will-o'-the-wisp lights; shows an environmental message about burning."
+   ],
+   "sources": [],
+   "research_note": "Verify Tupi etymology."
+  },
+  "spiel": {
+   "creature_sim_id": "boitat",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 7,
+    "elu": 5,
+    "ali": 1,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Fiery serpent that protects fields and forests and punishes those who set fires.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "mapinguari",
+  "eintrag": {
+   "name": "Mapinguari",
+   "native": null,
+   "culture": "Amazon (Brazil)",
+   "category": "forest giant / cryptid",
+   "region_group": "Americas",
+   "region": "americas",
+   "description": "Large, shaggy, foul-smelling beast, sometimes one-eyed, said to roam the Amazon.",
+   "stands_for": "The deep forest as untamed and dangerous.",
+   "interpretations": [
+    "Some cryptozoologists connect it to giant ground sloths; no scientific evidence supports a survival."
+   ],
+   "sources": [],
+   "research_note": "Cryptid; check Amazonian accounts."
+  },
+  "spiel": {
+   "creature_sim_id": "mapinguari",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 9,
+    "elu": 6,
+    "ali": -3,
+    "int": 2,
+    "soc": 0
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Large, shaggy, foul-smelling beast, sometimes one-eyed, said to roam the Amazon.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "la-patasola",
+  "eintrag": {
+   "name": "La Patasola",
+   "native": null,
+   "culture": "Colombia",
+   "category": "forest woman",
+   "region_group": "Americas",
+   "region": "colombia_venezuela",
+   "description": "One-legged woman who lures men into the forest and attacks them.",
+   "stands_for": "Infidelity and the perils of the wild.",
+   "interpretations": [
+    "A cautionary tale, often aimed at men who stray."
+   ],
+   "sources": [],
+   "research_note": "Verify Colombian sources."
+  },
+  "spiel": {
+   "creature_sim_id": "la-patasola",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 5,
+    "elu": 6,
+    "ali": -5,
+    "int": 3,
+    "soc": 2
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "One-legged woman who lures men into the forest and attacks them.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "carbuncle",
+  "eintrag": {
+   "name": "Carbuncle",
+   "native": null,
+   "culture": "South America (Spanish colonial accounts)",
+   "category": "gem-bearing creature",
+   "region_group": "Americas",
+   "region": "south_america_additional",
+   "description": "Small, elusive animal with a glowing gem on its forehead, described in colonial chronicles from the 16th and 17th centuries; descriptions vary from a small mammal to a cat-like creature.",
+   "stands_for": "Treasure that cannot be grasped.",
+   "interpretations": [
+    "Spanish chroniclers recorded it from local accounts, so the colonial and Indigenous layers are hard to separate.",
+    "The name echoes the European 'carbuncle' gem of legend, which was said to glow in the dark."
+   ],
+   "sources": [],
+   "research_note": "Check colonial chronicles; colonial and Indigenous layers are hard to separate."
+  },
+  "spiel": {
+   "creature_sim_id": "carbuncle",
+   "class": "beast",
+   "cat": "beast",
+   "stars": 1,
+   "stats": {
+    "mag": 5,
+    "phy": 1,
+    "elu": 8,
+    "ali": 3,
+    "int": 4,
+    "soc": 2
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Small, elusive animal with a glowing gem on its forehead, described in colonial chronicles from the 16th and 17th centuries; descriptions vary from a small mammal to a cat-like creature.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "douen",
+  "eintrag": {
+   "name": "Douen",
+   "native": null,
+   "culture": "Trinidad and Tobago",
+   "category": "child spirit",
+   "region_group": "Caribbean",
+   "region": "caribbean",
+   "description": "Spirit of an unbaptized child with backward feet and a large hat who lures children.",
+   "stands_for": "Infant death and baptism.",
+   "interpretations": [
+    "Reflects anxieties about unbaptized children and about children wandering off."
+   ],
+   "sources": [],
+   "research_note": "Local variants differ island by island; details written from memory. Check regional folklore collections."
+  },
+  "spiel": {
+   "creature_sim_id": "douen",
+   "class": "spirit",
+   "cat": "ghost",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 2,
+    "elu": 6,
+    "ali": -1,
+    "int": 2,
+    "soc": 3
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Spirit of an unbaptized child with backward feet and a large hat who lures children.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "papa-bois",
+  "eintrag": {
+   "name": "Papa Bois",
+   "native": null,
+   "culture": "Trinidad",
+   "category": "forest guardian",
+   "region_group": "Caribbean",
+   "region": "caribbean",
+   "description": "Horned, goat-legged forest protector who punishes overhunting.",
+   "stands_for": "Conservation.",
+   "interpretations": [
+    "An ecological ethic expressed as folklore."
+   ],
+   "sources": [],
+   "research_note": "Local variants differ island by island; details written from memory. Check regional folklore collections."
+  },
+  "spiel": {
+   "creature_sim_id": "papa-bois",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 3,
+   "stats": {
+    "mag": 7,
+    "phy": 6,
+    "elu": 7,
+    "ali": 2,
+    "int": 7,
+    "soc": 2
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Horned, goat-legged forest protector who punishes overhunting.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "ciguapa",
+  "eintrag": {
+   "name": "Ciguapa",
+   "native": null,
+   "culture": "Dominican Republic",
+   "category": "forest woman",
+   "region_group": "Caribbean",
+   "region": "caribbean",
+   "description": "Woman with backward-turned feet and long hair who lives in the mountains and lures men.",
+   "stands_for": "The mountain wilderness and its allure.",
+   "interpretations": [
+    "The feet confuse trackers; part of Dominican folklore and identity."
+   ],
+   "sources": [],
+   "research_note": "Local variants differ island by island; details written from memory. Check regional folklore collections."
+  },
+  "spiel": {
+   "creature_sim_id": "ciguapa",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 8,
+    "ali": -1,
+    "int": 4,
+    "soc": 3
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Woman with backward-turned feet and long hair who lives in the mountains and lures men.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "piuchen",
+  "eintrag": {
+   "name": "Piuchen (peuchen)",
+   "native": null,
+   "culture": "Mapuche and Chilote",
+   "category": "vampiric serpent",
+   "region_group": "Americas",
+   "region": "chile",
+   "description": "Flying serpent that paralyses and drains blood, especially of livestock.",
+   "stands_for": "Fear of the night and the unexplained illness.",
+   "interpretations": [
+    "Often described as a flying serpent that drinks blood."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Piuch%C3%A9n"
+   ],
+   "research_note": null
+  },
+  "spiel": {
+   "creature_sim_id": "piuchen",
+   "class": "folk",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 5,
+    "elu": 7,
+    "ali": -3,
+    "int": 3,
+    "soc": 3
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "fsk_reason": "drinks blood",
+   "background": "Flying serpent that paralyses and drains blood, especially of livestock.",
+   "wiki": {
+    "summary": "The piuchen is a blood-drinking creature of Mapuche and Chilote folklore in Chile, often a flying serpent.",
+    "origin_and_history": "The name may mean 'flying serpent'. Vampire bats may have helped inspire the stories.",
+    "stories_and_traits": "Its whistle or gaze can freeze its prey, usually sheep or cattle. A Mapuche healer can counter its power.",
+    "today": "It remains part of Chilean folklore.",
+    "think_about_it": "Which real animals might lie behind a monster that attacks livestock at night?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Piuch%C3%A9n"
+    ]
+   },
+   "cat": "shapeshifter"
+  }
+ }
+]

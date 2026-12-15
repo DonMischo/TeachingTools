@@ -1,0 +1,1299 @@
+{
+  "manticore": {
+    "name": {
+      "de": "Mantikor",
+      "en": "Manticore"
+    },
+    "hintergrund": {
+      "de": "Löwe mit Menschengesicht, drei Zahnreihen und Stachelschwanz. Sein persischer Name bedeutet »Menschenfresser«.",
+      "en": "Lion with a human face, three rows of teeth and a spiked tail. Its Persian name means 'man-eater'."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Mantikor ist ein Fabeltier aus der alten persischen Überlieferung. Er hat den Körper eines Löwen, ein Menschengesicht und einen Schwanz mit giftigem Stachel.",
+        "origin_and_history": "Sein altpersischer Name setzt sich aus »Mensch« und »essen« zusammen. Der griechische Arzt Ktesias, der im 5. Jahrhundert v. Chr. am persischen Königshof lebte, beschrieb ihn in seinem Buch über Indien. Später schrieb auch Plinius der Ältere über ihn, und über mittelalterliche Tierbücher kam er in die europäische Kunst.",
+        "stories_and_traits": "Der Mantikor soll rotes Fell, blaue Augen und drei Reihen Zähne haben. Nach manchen Berichten konnte er die Stacheln seines Schwanzes wie Pfeile abschießen. Schon in der Antike zweifelten Gelehrte: Der Reiseschriftsteller Pausanias hielt die Geschichten für einen übertriebenen Bericht über einen Tiger.",
+        "today": "Man findet den Mantikor in mittelalterlichen Tierbüchern, auf einer Steinmetzarbeit in der Kirche von Kilpeck in England und in englischen Wappen. Heute ist er ein beliebtes Ungeheuer in Fantasy-Büchern und Spielen.",
+        "think_about_it": "Pausanias glaubte, hinter dem Mantikor stecke ein Tiger. Wie kann aus einem echten Tier durch Weitererzählen ein Ungeheuer werden?"
+      },
+      "en": {
+        "summary": "The manticore is a mythical beast from ancient Persian tradition. It has the body of a lion, a human face and a tail with a venomous sting.",
+        "origin_and_history": "Its Old Persian name combines 'man' and 'to eat'. The Greek physician Ctesias, who lived at the Persian royal court in the 5th century BC, described it in his book about India. Later Pliny the Elder also wrote about it, and through medieval bestiaries it entered European art.",
+        "stories_and_traits": "The manticore is said to have red fur, blue eyes and three rows of teeth. According to some accounts, it could shoot the spines of its tail like arrows. Even in ancient times scholars doubted it: the travel writer Pausanias thought the stories were an exaggerated report of a tiger.",
+        "today": "The manticore can be found in medieval bestiaries, in a stone carving at Kilpeck church in England and in English coats of arms. Today it is a popular monster in fantasy books and games.",
+        "think_about_it": "Pausanias thought a tiger was behind the manticore. How can a real animal turn into a monster through retelling?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Manticore"
+    ],
+    "korrekturen": "Entwurf bestätigt (persisch »Menschenfresser«, Ktesias, drei Zahnreihen, Stacheln wie Pfeile, Pausanias' Tiger). Ergänzt: rotes Fell, blaue Augen, Kilpeck, Wappen. Die vorige Quelle (worldhistory.org) wurde nicht gelesen und entfernt; Percy Jackson weggelassen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "legendary_duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was bedeutet der persische Name des Mantikors?",
+          "en": "What does the manticore's Persian name mean?"
+        },
+        "antworten": {
+          "de": [
+            "Menschenfresser",
+            "Sonnenlöwe",
+            "Stachelkönig"
+          ],
+          "en": [
+            "Man-eater",
+            "Sun lion",
+            "Spike king"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Welches Tier steckte laut Pausanias hinter den Mantikor-Geschichten?",
+          "en": "According to Pausanias, which animal was behind the manticore stories?"
+        },
+        "antworten": {
+          "de": [
+            "Ein Tiger",
+            "Ein Skorpion",
+            "Ein Gorilla"
+          ],
+          "en": [
+            "A tiger",
+            "A scorpion",
+            "A gorilla"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Ein Jäger zeigt auf einen Baumstamm, in dem lange Stacheln stecken, als hätte jemand Pfeile geschossen.",
+      "en": "A hunter points at a tree trunk with long spines stuck in it, as if someone had shot arrows."
+    },
+    "gruss": {
+      "de": "Ein Menschengesicht lächelt dich aus dem Dickicht an. Dann siehst du die drei Zahnreihen.",
+      "en": "A human face smiles at you from the thicket. Then you see the three rows of teeth."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "dakshin-rai": {
+    "name": {
+      "de": "Dakshin Rai",
+      "en": "Dakshin Rai"
+    },
+    "hintergrund": {
+      "de": "Tigergott der Sundarbans, »König des Südens«. Wer die Mangroven betritt, bittet ihn oder die Waldhüterin Bonbibi um Schutz.",
+      "en": "Tiger god of the Sundarbans, 'King of the South'. Whoever enters the mangroves asks him or the forest guardian Bonbibi for protection."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Dakshin Rai ist eine Gottheit der Sundarbans, des großen Mangrovenwaldes in Westbengalen (Indien) und Bangladesch. Sein Name bedeutet »König des Südens«; er herrscht über die Tiere und Dämonen des Waldes und erscheint als Tiger.",
+        "origin_and_history": "In den Sundarbans leben echte Bengal-Tiger, und für Honigsammler, Fischer und Holzfäller ist der Wald gefährlich. Dakshin Rai wird mit großem Schnurrbart und gestreiftem, gelbem Körper beschrieben. Seine Mutter heißt Narayani.",
+        "stories_and_traits": "In der Geschichte der Waldhüterin Bonbibi ist Dakshin Rai ihr großer Gegenspieler. Bonbibi besiegt seine Mutter, teilt das Waldreich aber danach mit ihnen. Bekannt ist die Geschichte vom armen Hirtenjungen Dukhe, der im Wald zurückgelassen wird; Bonbibi rettet ihn, und ihr Krokodil Seko trägt ihn heim.",
+        "today": "Bis heute beten Menschen in den Sundarbans zu Dakshin Rai oder zu Bonbibi, bevor sie in die Mangroven gehen. Bonbibi wird von Hindus und Muslimen gemeinsam verehrt. Der Roman »The Hungry Tide« von Amitav Ghosh erzählt ihre Geschichte nach.",
+        "think_about_it": "In den Sundarbans teilen sich Menschen den Wald mit Tigern. Wie können Geschichten helfen, mit einer echten Gefahr umzugehen?"
+      },
+      "en": {
+        "summary": "Dakshin Rai is a deity of the Sundarbans, the great mangrove forest in West Bengal (India) and Bangladesh. His name means 'King of the South'; he rules over the animals and demons of the forest and appears as a tiger.",
+        "origin_and_history": "Real Bengal tigers live in the Sundarbans, and the forest is dangerous for honey collectors, fishers and woodcutters. Dakshin Rai is described with great whiskers and a striped, yellow body. His mother is called Narayani.",
+        "stories_and_traits": "In the story of the forest guardian Bonbibi, Dakshin Rai is her great opponent. Bonbibi defeats his mother but then shares the forest realm with them. A well-known story is that of the poor herd boy Dukhe, who is left behind in the forest; Bonbibi rescues him, and her crocodile Seko carries him home.",
+        "today": "To this day people in the Sundarbans pray to Dakshin Rai or to Bonbibi before going into the mangroves. Bonbibi is honoured by Hindus and Muslims together. The novel 'The Hungry Tide' by Amitav Ghosh retells her story.",
+        "think_about_it": "In the Sundarbans people share the forest with tigers. How can stories help people deal with a real danger?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Dakshin_Rai",
+      "https://en.wikipedia.org/wiki/Bonbibi"
+    ],
+    "korrekturen": "Begegnung von duel auf talk geändert: Dakshin Rai ist eine laut Quelle bis heute verehrte Gottheit (heiliges Wesen einer lebenden Religion); es spricht ein Honigsammler aus der Tradition. Bonbibi als Gegenspielerin, die Dukhe-Geschichte und die gemeinsame Verehrung durch Hindus und Muslime stehen auf der Bonbibi-Seite. Tieropfer weggelassen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "talk",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was bedeutet der Name Dakshin Rai?",
+          "en": "What does the name Dakshin Rai mean?"
+        },
+        "antworten": {
+          "de": [
+            "König des Südens",
+            "Herr des Regens",
+            "Tiger der Nacht"
+          ],
+          "en": [
+            "King of the South",
+            "Lord of the rain",
+            "Tiger of the night"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wer rettet in der Geschichte den Hirtenjungen Dukhe?",
+          "en": "Who rescues the herd boy Dukhe in the story?"
+        },
+        "antworten": {
+          "de": [
+            "Die Waldhüterin Bonbibi",
+            "Dakshin Rai selbst",
+            "Ein Fischer namens Dhona"
+          ],
+          "en": [
+            "The forest guardian Bonbibi",
+            "Dakshin Rai himself",
+            "A fisherman called Dhona"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Ein Honigsammler bindet sich eine Maske an den Hinterkopf und sagt, der König des Südens greife nie von vorn an.",
+      "en": "A honey collector ties a mask to the back of his head and says the King of the South never attacks from the front."
+    },
+    "gruss": {
+      "de": "Nomoskar! Du willst in die Mangroven? Dann setz dich kurz zu mir ans Boot.",
+      "en": "Nomoskar! You want to go into the mangroves? Then sit with me by the boat for a moment."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": {
+      "saetze": [
+        {
+          "de": "Ich sammle seit vielen Jahren wilden Honig in den Sundarbans. Hier herrscht Dakshin Rai, der König des Südens.",
+          "en": "I have collected wild honey in the Sundarbans for many years. Here Dakshin Rai, the King of the South, rules."
+        },
+        {
+          "de": "Bevor wir in den Wald gehen, beten wir zu ihm oder zu Bonbibi. Wir nehmen nur, was wir brauchen.",
+          "en": "Before we go into the forest we pray to him or to Bonbibi. We take only what we need."
+        },
+        {
+          "de": "Der Tiger ist kein Ungeheuer. Der Wald gehört auch ihm, und wir sind hier Gäste.",
+          "en": "The tiger is not a monster. The forest belongs to him too, and we are guests here."
+        }
+      ],
+      "dank": {
+        "de": "Danke fürs Zuhören. Möge Bonbibi dich im Wald beschützen.",
+        "en": "Thank you for listening. May Bonbibi protect you in the forest."
+      }
+    }
+  },
+  "gu": {
+    "name": {
+      "de": "Gu",
+      "en": "Gu"
+    },
+    "hintergrund": {
+      "de": "Gefürchtetes Gift-Zauberwesen aus Südchina, angeblich aus giftigen Tieren in einem Gefäß gewonnen. Schon im Altertum streng verboten.",
+      "en": "Feared poison-magic creature from southern China, said to be made from venomous animals in a vessel. Strictly banned since ancient times."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Gu (蛊) ist im alten China ein Zaubergift, das besonders mit dem Süden des Landes verbunden wurde. Man glaubte, aus dem Gift könne ein Geist entstehen, der als Wurm, Schlange, Frosch, Hund oder Schwein erscheint.",
+        "origin_and_history": "Das Wort steht schon auf Orakelknochen aus dem 14. Jahrhundert v. Chr. Das chinesische Schriftzeichen zeigt Insekten in einem Gefäß. Es hieß, man sperre giftige Tiere wie Tausendfüßer, Schlangen und Skorpione zusammen ein, und das letzte überlebende Tier enthalte das stärkste Gift.",
+        "stories_and_traits": "Gu sollte Menschen krank machen oder ihren Willen beeinflussen. Die chinesischen Gesetze verboten Gu-Zauberei streng, und schon zur Han-Zeit führten Vorwürfe der Gu-Zauberei zu schweren Krisen am Kaiserhof. Oft wurden Frauen oder Völker des Südens verdächtigt.",
+        "today": "Das Wort lebt in chinesischen Begriffen für Zauberei weiter. Fachleute sehen im Gu-Glauben eine Mischung aus echten Vergiftungen, Zauberglauben und Misstrauen gegenüber Fremden.",
+        "think_about_it": "Oft wurden bestimmte Gruppen beschuldigt, Gu zu benutzen. Warum suchen Menschen bei Unglück gern Schuldige unter denen, die anders sind?"
+      },
+      "en": {
+        "summary": "In ancient China, gu (蛊) was a magic poison especially linked to the south of the country. People believed a spirit could arise from the poison, appearing as a worm, snake, frog, dog or pig.",
+        "origin_and_history": "The word already appears on oracle bones from the 14th century BC. The Chinese character shows insects inside a vessel. It was said that venomous creatures such as centipedes, snakes and scorpions were shut in together, and the last one to survive held the strongest poison.",
+        "stories_and_traits": "Gu was supposed to make people ill or to influence their will. Chinese law strictly banned gu sorcery, and as early as the Han dynasty accusations of gu sorcery caused grave crises at the imperial court. Often women or southern peoples were suspected.",
+        "today": "The word lives on in Chinese terms for sorcery. Experts see gu belief as a mixture of real poisonings, magical belief and distrust of strangers.",
+        "think_about_it": "Particular groups were often accused of using gu. Why do people like to look for culprits among those who are different when misfortune strikes?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Gu_(poison)"
+    ],
+    "korrekturen": "Entwurf bestätigt (Herstellung im Gefäß, Schaden und Beeinflussung, Verdacht gegen Frauen und Völker des Südens, gesetzliches Verbot). Präzisiert: »Gefäß« statt »Krug«. Hinrichtungszahlen und Liebeszauber weggelassen. Die letzte Satzhälfte in »today« ist eine Zusammenfassung des Entwurfs, gestützt auf die Quelle.",
+    "fsk": 12,
+    "fsk_grund": "Giftzauber und Verfolgung Verdächtiger als Thema.",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was zeigt das chinesische Schriftzeichen für Gu?",
+          "en": "What does the Chinese character for gu show?"
+        },
+        "antworten": {
+          "de": [
+            "Insekten in einem Gefäß",
+            "Einen Drachen im Wolkenmeer",
+            "Eine Schlange um einen Baum"
+          ],
+          "en": [
+            "Insects inside a vessel",
+            "A dragon in a sea of clouds",
+            "A snake around a tree"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wie reagierten die chinesischen Gesetze auf Gu-Zauberei?",
+          "en": "How did Chinese law respond to gu sorcery?"
+        },
+        "antworten": {
+          "de": [
+            "Sie verboten sie streng",
+            "Sie erlaubten sie nur Ärzten",
+            "Sie erwähnten sie nie"
+          ],
+          "en": [
+            "They strictly banned it",
+            "They allowed it only for doctors",
+            "They never mentioned it"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Eine Kräuterfrau warnt: In einem verschlossenen Tonkrug im verlassenen Haus raschle es seit Wochen.",
+      "en": "A herb woman warns that something has been rustling for weeks in a sealed clay jar in the abandoned house."
+    },
+    "gruss": {
+      "de": "Kss-kss … Aus dem zerbrochenen Krug kriecht etwas mit zu vielen Beinen.",
+      "en": "Kss-kss ... Something with too many legs crawls out of the broken jar."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "aswang": {
+    "name": {
+      "de": "Aswang",
+      "en": "Aswang"
+    },
+    "hintergrund": {
+      "de": "Sammelname für Gestaltwandler der Philippinen, die tagsüber wie Nachbarn wirken. Der Glaube traf oft unschuldige Menschen.",
+      "en": "Umbrella name for shape-shifters of the Philippines who seem like neighbours by day. The belief often struck innocent people."
+    },
+    "wiki": {
+      "de": {
+        "summary": "»Aswang« ist auf den Philippinen ein Sammelbegriff für böse Gestaltwandler. Spanische Kolonisten schrieben im 16. Jahrhundert, sie seien die meistgefürchteten Wesen der Inseln.",
+        "origin_and_history": "Schon 1589 beschrieb der Priester Juan de Plasencia verschiedene Arten. In einer Ursprungssage aus der Region Bicol gibt es einen guten Gott, Gugurang, und einen bösen, Asuang, der das Feuer in einer Kokosnussschale stehlen wollte. Besonders verbunden wird der Aswang mit der Provinz Capiz auf der Insel Panay.",
+        "stories_and_traits": "Der Forscher Maximo Ramos teilte die Aswang in fünf Gruppen ein, darunter Vampir-, Hexen- und Werhund-Gestalten. Tagsüber sollen sie wie gewöhnliche Menschen aussehen, nachts in Tiergestalt umherstreifen. Zum Schutz nahm man Salz, Essig, Gewürze und geweihte Dinge, und bei Totenwachen ließ man das Licht brennen.",
+        "today": "Der Glaube hat echten Schaden angerichtet: Menschen mit einer seltenen Erbkrankheit, die vor allem auf Panay vorkommt, wurden als Aswang beschimpft und gemieden, sodass sie keine ärztliche Hilfe bekamen. Heute sind Aswang auch Figuren in philippinischen Filmen und Comics.",
+        "think_about_it": "Kranke Menschen wurden für Aswang gehalten. Was kann man tun, damit niemand wegen einer Krankheit ausgegrenzt wird?"
+      },
+      "en": {
+        "summary": "In the Philippines, 'aswang' is an umbrella term for evil shape-shifters. Spanish colonists wrote in the 16th century that they were the most feared beings of the islands.",
+        "origin_and_history": "As early as 1589 the priest Juan de Plasencia described several kinds. In an origin legend from the Bicol region there is a good god, Gugurang, and an evil one, Asuang, who tried to steal fire in a coconut shell. The aswang is especially linked with the province of Capiz on the island of Panay.",
+        "stories_and_traits": "The scholar Maximo Ramos divided the aswang into five groups, including vampire, witch and were-dog forms. By day they are said to look like ordinary people and by night to roam in animal shape. For protection people used salt, vinegar, spices and blessed objects, and kept lights burning at wakes.",
+        "today": "The belief has done real harm: people with a rare hereditary illness found mainly on Panay were called aswang and shunned, so that they did not get medical help. Today aswang are also characters in Filipino films and comics.",
+        "think_about_it": "Sick people were taken for aswang. What can be done so that no one is excluded because of an illness?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Aswang"
+    ],
+    "korrekturen": "Entwurf bestätigt (Sammelbegriff, spanische Berichte des 16. Jahrhunderts, Capiz, fünf Arten nach Ramos, Schaden durch Etikettierung Kranker auf Panay). Die Babaylan werden in der Quelle nicht genannt und wurden weggelassen. FSK von 16 auf 12: Die Arten werden nur benannt, ohne Einzelheiten (Organe, Leichen) — dadurch neue Karte. Begegnung von duel auf riddle geändert: Der Glaube traf nachweislich echte Menschen, die als Aswang gebrandmarkt wurden (wie Buda).",
+    "fsk": 12,
+    "fsk_grund": "Unheimliche Gestaltwandler; Einzelheiten zu Blut und Leichen weggelassen.",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Mit welcher Provinz wird der Aswang besonders verbunden?",
+          "en": "Which province is the aswang especially linked with?"
+        },
+        "antworten": {
+          "de": [
+            "Capiz",
+            "Manila",
+            "Cebu"
+          ],
+          "en": [
+            "Capiz",
+            "Manila",
+            "Cebu"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Womit schützte man sich der Überlieferung nach vor dem Aswang?",
+          "en": "According to tradition, what did people use to protect themselves from the aswang?"
+        },
+        "antworten": {
+          "de": [
+            "Salz, Essig und Gewürze",
+            "Silberne Kugeln",
+            "Rote Bänder an den Türen"
+          ],
+          "en": [
+            "Salt, vinegar and spices",
+            "Silver bullets",
+            "Red ribbons on the doors"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Ein Bauer streut Salz vor die Tür und sagt, der freundliche Fremde vom Markt sei ihm irgendwie nicht geheuer.",
+      "en": "A farmer scatters salt in front of the door and says the friendly stranger from the market somehow worries him."
+    },
+    "gruss": {
+      "de": "Guten Abend, Nachbar … Seltsam, dass du mich noch nie bei Tag gesehen hast. Löst du mein Rätsel, lasse ich dich in Ruhe.",
+      "en": "Good evening, neighbour ... Strange that you've never seen me by day. Solve my riddle and I'll leave you alone."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe ein Gesicht und zwei Hände, aber keine Arme und keine Beine. Ich laufe immer weiter und bleibe doch an der Wand. Was bin ich?",
+        "en": "I have a face and two hands, but no arms and no legs. I keep running yet stay on the wall. What am I?"
+      },
+      "antworten": {
+        "de": [
+          "Eine Uhr",
+          "Ein Bild",
+          "Ein Spiegel"
+        ],
+        "en": [
+          "A clock",
+          "A picture",
+          "A mirror"
+        ]
+      },
+      "geloest": {
+        "de": "Eine Uhr … Und sie zeigt, dass bald die Sonne aufgeht. Dann muss ich gehen.",
+        "en": "A clock ... And it shows that the sun will soon rise. Then I must go."
+      },
+      "falsch": {
+        "de": "Falsch. Hör doch, wie es an der Wand tickt.",
+        "en": "Wrong. Listen to it ticking on the wall."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "tikbalang": {
+    "name": {
+      "de": "Tikbalang",
+      "en": "Tikbalang"
+    },
+    "hintergrund": {
+      "de": "Großes, knochiges Wesen mit Pferdekopf aus den Philippinen. Es lässt Wanderer im Kreis laufen, bis sie das Hemd verkehrt herum anziehen.",
+      "en": "Tall, bony being with a horse's head from the Philippines. It makes travellers walk in circles until they turn their shirts inside out."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Tikbalang ist ein Wesen der philippinischen Volksüberlieferung, das in Bergen und Regenwäldern lauern soll. Er ist groß und knochig, hat einen Pferdekopf, Hufe und sehr lange Glieder.",
+        "origin_and_history": "Der Priester Juan de Plasencia beschrieb 1589 »Tigbalang« als Waldgeister, noch ohne Pferdegestalt. Die Pferdeform setzte sich wohl erst durch, nachdem unter spanischer Kolonialherrschaft Pferde auf die Inseln kamen.",
+        "stories_and_traits": "Seine Beine sind so lang, dass beim Hocken die Knie über den Kopf ragen. Er erschreckt Reisende und lässt sie immer wieder auf denselben Weg zurückkehren. Dagegen hilft es, das Hemd verkehrt herum anzuziehen, laut um Erlaubnis zum Durchgehen zu bitten oder im Wald still zu sein. Regnet es bei Sonnenschein, sagt man: »Ein Tikbalang heiratet.«",
+        "today": "Der Freiheitskämpfer Mariano Ponce schrieb in den 1880er-Jahren unter dem Namen »Tikbalang«. Heute erscheint er in Kinderbüchern, Comics, Filmen und Spielen.",
+        "think_about_it": "Wer sich im Wald verirrt, läuft oft im Kreis. Wie könnte die Geschichte vom Tikbalang entstanden sein?"
+      },
+      "en": {
+        "summary": "The tikbalang is a being of Philippine folklore said to lurk in mountains and rainforests. It is tall and bony, with a horse's head, hooves and very long limbs.",
+        "origin_and_history": "In 1589 the priest Juan de Plasencia described 'tigbalang' as forest spirits, not yet horse-shaped. The horse form probably only took hold after horses came to the islands under Spanish colonial rule.",
+        "stories_and_traits": "Its legs are so long that when it squats, its knees rise above its head. It frightens travellers and makes them return to the same path again and again. Wearing your shirt inside out, asking aloud for permission to pass or keeping quiet in the forest helps. When it rains while the sun shines, people say: 'A tikbalang is getting married.'",
+        "today": "The freedom fighter Mariano Ponce wrote under the name 'Tikbalang' in the 1880s. Today it appears in children's books, comics, films and games.",
+        "think_about_it": "People who get lost in a forest often walk in circles. How might the story of the tikbalang have arisen?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Tikbalang"
+    ],
+    "korrekturen": "Entwurf bestätigt. Ergänzt: Plasencia 1589 (noch ohne Pferdegestalt), Pferde unter spanischer Herrschaft, Mariano Ponce. Das Zähmen über goldene Haare ist laut Quelle unbelegt und wurde weggelassen.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was sagt man auf den Philippinen, wenn es bei Sonnenschein regnet?",
+          "en": "What do people in the Philippines say when it rains while the sun shines?"
+        },
+        "antworten": {
+          "de": [
+            "Ein Tikbalang heiratet",
+            "Ein Tikbalang weint",
+            "Ein Tikbalang schläft"
+          ],
+          "en": [
+            "A tikbalang is getting married",
+            "A tikbalang is crying",
+            "A tikbalang is sleeping"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was hilft gegen den Zauber des Tikbalang?",
+          "en": "What helps against the tikbalang's spell?"
+        },
+        "antworten": {
+          "de": [
+            "Das Hemd verkehrt herum anziehen",
+            "Rückwärts laufen",
+            "Ein Lied pfeifen"
+          ],
+          "en": [
+            "Wearing your shirt inside out",
+            "Walking backwards",
+            "Whistling a song"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Ein Wanderer schwört, er sei dreimal an derselben Brücke vorbeigekommen, obwohl er immer geradeaus ging.",
+      "en": "A traveller swears he passed the same bridge three times although he always walked straight ahead."
+    },
+    "gruss": {
+      "de": "Hihiii! Wohin des Weges? Ach, es ist egal, du kommst ja doch wieder hier an.",
+      "en": "Heeheee! Where are you off to? Oh, it doesn't matter, you'll end up back here anyway."
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe keinen Anfang und kein Ende. Wer mir folgt, kommt immer wieder am selben Ort an. Was bin ich?",
+        "en": "I have no beginning and no end. Whoever follows me always arrives back at the same place. What am I?"
+      },
+      "antworten": {
+        "de": [
+          "Ein Kreis",
+          "Ein Fluss",
+          "Ein Schatten"
+        ],
+        "en": [
+          "A circle",
+          "A river",
+          "A shadow"
+        ]
+      },
+      "geloest": {
+        "de": "Ein Kreis! Hihi, du hast meinen Trick durchschaut. Der Weg ist frei.",
+        "en": "A circle! Heehee, you saw through my trick. The path is clear."
+      },
+      "falsch": {
+        "de": "Falsch! Lauf noch eine Runde, vielleicht fällt es dir dann ein.",
+        "en": "Wrong! Walk another lap, maybe it will come to you then."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "leyak": {
+    "name": {
+      "de": "Leyak",
+      "en": "Leyak"
+    },
+    "hintergrund": {
+      "de": "In Bali Menschen, die schwarze Magie üben sollen. Tagsüber gewöhnlich, nachts angeblich als fliegender Kopf unterwegs.",
+      "en": "In Bali, people said to practise black magic. Ordinary by day, at night they supposedly travel as a flying head."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Leyak sind Gestalten der balinesischen Überlieferung in Indonesien. Es sind Menschen, denen man nachsagt, schwarze Magie zu üben.",
+        "origin_and_history": "Tagsüber sehen Leyak aus wie gewöhnliche Menschen. Nachts sollen sie als fliegender Kopf mit langer Zunge und großen Eckzähnen umherfliegen oder sich in Tiere wie Schweine verwandeln. Ihre Königin ist die Hexe Rangda.",
+        "stories_and_traits": "Es heißt, Leyak spuken auf Friedhöfen und schaden besonders Schwangeren und Neugeborenen. Manche Krankheiten und Todesfälle werden ihnen zugeschrieben. Ein Heiler, Balian genannt, versucht dann herauszufinden, wer dahinter steckt; Rache wird aber nicht gutgeheißen.",
+        "today": "Auf Bali gehört der Leyak-Glaube bis heute zur Welt der Geister und Rituale. Köpfe von Leyak-Figuren hängen manchmal an Hauswänden, und Leyak tauchen in Videospielen auf.",
+        "think_about_it": "Auf Bali wird Rache an vermeintlichen Leyak nicht gutgeheißen. Warum ist es klug, bei einem Verdacht nicht selbst zu strafen?"
+      },
+      "en": {
+        "summary": "Leyak are figures of Balinese tradition in Indonesia. They are people said to practise black magic.",
+        "origin_and_history": "By day leyak look like ordinary people. At night they are said to fly about as a head with a long tongue and big fangs, or to turn into animals such as pigs. Their queen is the witch Rangda.",
+        "stories_and_traits": "It is said that leyak haunt graveyards and harm especially pregnant women and newborns. Some illnesses and deaths are blamed on them. A healer, called a balian, then tries to find out who is behind it; revenge, however, is discouraged.",
+        "today": "On Bali, belief in leyak is still part of the world of spirits and rituals. Heads of leyak figures sometimes hang on house walls, and leyak appear in video games.",
+        "think_about_it": "On Bali, taking revenge on supposed leyak is discouraged. Why is it wise not to punish someone yourself on a mere suspicion?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Leyak"
+    ],
+    "korrekturen": "Begegnung von duel auf riddle geändert: Figur des heute gelebten balinesischen Hinduismus, kein heiliges Wesen (Ausnahme der Anleitung). Entwurf bestätigt (Bali, schwarze Magie, fliegender Kopf, Rangda als Königin, Friedhöfe). Rwa Bhineda und Calon Arang stehen nicht auf dieser Seite. Organe und Leichen weggelassen. Dünne Quelle: Seite stützt sich auf eine einzige Studie.",
+    "fsk": 12,
+    "fsk_grund": "Schwarze Magie und unheimlicher fliegender Kopf.",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wer ist die Königin der Leyak?",
+          "en": "Who is the queen of the leyak?"
+        },
+        "antworten": {
+          "de": [
+            "Die Hexe Rangda",
+            "Die Göttin Durga",
+            "Die Mondfrau Ratih"
+          ],
+          "en": [
+            "The witch Rangda",
+            "The goddess Durga",
+            "The moon woman Ratih"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wie heißt der Heiler, der herausfinden soll, wer hinter einem Unglück steckt?",
+          "en": "What is the healer called who tries to find out who is behind a misfortune?"
+        },
+        "antworten": {
+          "de": [
+            "Balian",
+            "Dalang",
+            "Pemangku Barong"
+          ],
+          "en": [
+            "Balian",
+            "Dalang",
+            "Pemangku Barong"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Ein Junge erzählt, über dem Friedhof sei nachts ein Licht geflogen, viel zu tief für einen Vogel.",
+      "en": "A boy says a light flew over the graveyard at night, much too low for a bird."
+    },
+    "gruss": {
+      "de": "Ein Kopf schwebt aus dem Dunkel, mit funkelnden Augen. »Fürchtest du dich? Dann zeig mir, wie klug du bist.«",
+      "en": "A head floats out of the dark with glittering eyes. 'Are you afraid? Then show me how clever you are.'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe einen Kopf und einen Fuß, aber keine Beine und keinen Körper. Jede Nacht liegst du in mir. Was bin ich?",
+        "en": "I have a head and a foot, but no legs and no body. Every night you lie in me. What am I?"
+      },
+      "antworten": {
+        "de": [
+          "Ein Bett",
+          "Ein Nagel",
+          "Ein Pilz"
+        ],
+        "en": [
+          "A bed",
+          "A nail",
+          "A mushroom"
+        ]
+      },
+      "geloest": {
+        "de": "Ein Bett … Dann geh schnell hinein und schlaf, bevor ich wiederkomme.",
+        "en": "A bed ... Then hurry into it and sleep before I come back."
+      },
+      "falsch": {
+        "de": "Falsch. Denk an den Ort, an dem du jede Nacht liegst.",
+        "en": "Wrong. Think of the place where you lie every night."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "barong-and-rangda": {
+    "name": {
+      "de": "Barong und Rangda",
+      "en": "Barong and Rangda"
+    },
+    "hintergrund": {
+      "de": "Barong, der schützende Löwengeist, und Rangda, die Witwenhexe: In Balis Tanz kämpfen Gut und Böse immer wieder gegeneinander.",
+      "en": "Barong, the protective lion spirit, and Rangda, the widow-witch: in Bali's dance good and evil fight again and again."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Barong und Rangda sind zwei große Gestalten aus Bali in Indonesien. Barong ist ein löwenartiger König der Geister, der beschützt; Rangda ist eine furchterregende Hexenkönigin. Ihr Kampf wird in einem berühmten Tanz aufgeführt.",
+        "origin_and_history": "Der Barong-Tanz mit Tiermasken ist wohl älter als der Hinduismus auf Bali. Am bekanntesten ist der Barong Ket, ein Löwe mit rotem Kopf, dichtem weißem Fell und vergoldetem Schmuck mit Spiegelstücken. »Rangda« bedeutet »Witwe«; sie wird mit der Sage von Calon Arang verbunden, einer Witwe mit schwarzer Magie, und manche sehen in ihr die Königin Mahendradatta aus dem 11. Jahrhundert.",
+        "stories_and_traits": "Im Tanz necken zuerst zwei Affen den Barong. Dann tritt Rangda mit ihrem Heer von Hexen auf. Ihr Zauber versetzt Tänzer mit Dolchen in Trance, doch Barong und ein Priester schützen sie. Am Ende siegt Barong, und Rangda flieht, aber der Kampf wird immer wieder neu aufgeführt.",
+        "today": "Rangdas Maske wird im Totentempel eines Dorfes aufbewahrt und bei Tempelfesten herumgetragen. Barong-Tänze, etwa in Ubud und Gianyar, sind heute auch bei Gästen aus aller Welt bekannt.",
+        "think_about_it": "Der Kampf zwischen Barong und Rangda wird immer wieder neu getanzt. Warum könnte es wichtig sein, dass dieser Kampf nie ganz zu Ende ist?"
+      },
+      "en": {
+        "summary": "Barong and Rangda are two great figures from Bali in Indonesia. Barong is a lion-like king of the spirits who protects; Rangda is a fearsome witch queen. Their battle is performed in a famous dance.",
+        "origin_and_history": "The Barong dance with animal masks is probably older than Hinduism on Bali. The best known is the Barong Ket, a lion with a red head, thick white fur and gilded jewellery with pieces of mirror. 'Rangda' means 'widow'; she is linked with the legend of Calon Arang, a widow with black magic, and some see in her the 11th-century queen Mahendradatta.",
+        "stories_and_traits": "In the dance two monkeys first tease the Barong. Then Rangda appears with her army of witches. Her magic puts dancers with daggers into a trance, but Barong and a priest protect them. In the end Barong wins and Rangda flees, but the battle is performed again and again.",
+        "today": "Rangda's mask is kept in a village's death temple and carried around at temple festivals. Barong dances, for example in Ubud and Gianyar, are now known to visitors from all over the world.",
+        "think_about_it": "The battle between Barong and Rangda is danced again and again. Why might it matter that this battle never quite ends?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Barong_(mythology)",
+      "https://en.wikipedia.org/wiki/Rangda",
+      "https://en.wikipedia.org/wiki/Leyak"
+    ],
+    "korrekturen": "Korrigiert: Im Tanz siegt laut Quelle Barong und Rangda flieht; »kein endgültiger Sieger« steht nicht in der Quelle (der Kampf wird aber immer wieder aufgeführt). Ergänzt: Barong Ket, Bedeutung »Witwe«, Calon Arang, Mahendradatta, Aufbewahrung der Maske im Totentempel (Leyak-Seite). Das Gespräch führt eine Tänzerin; lebende Religion.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "talk",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was bedeutet der Name »Rangda«?",
+          "en": "What does the name 'Rangda' mean?"
+        },
+        "antworten": {
+          "de": [
+            "Witwe",
+            "Königin",
+            "Feuer"
+          ],
+          "en": [
+            "Widow",
+            "Queen",
+            "Fire"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Welche Tiere necken den Barong zu Beginn des Tanzes?",
+          "en": "Which animals tease the Barong at the start of the dance?"
+        },
+        "antworten": {
+          "de": [
+            "Zwei Affen",
+            "Zwei Tiger",
+            "Zwei Hähne"
+          ],
+          "en": [
+            "Two monkeys",
+            "Two tigers",
+            "Two roosters"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Im Dorf werden Gamelan-Instrumente gestimmt; ein Mädchen flüstert, heute Abend komme der große Löwe aus dem Tempel.",
+      "en": "Gamelan instruments are being tuned in the village; a girl whispers that tonight the great lion will come out of the temple."
+    },
+    "gruss": {
+      "de": "Om Swastiastu! Komm, setz dich, gleich beginnt der Tanz. Ich erkläre dir, wer da kämpft.",
+      "en": "Om Swastiastu! Come, sit down, the dance is about to begin. I'll explain who is fighting."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": {
+      "saetze": [
+        {
+          "de": "Ich tanze seit meiner Kindheit im Barong-Tanz. Der Barong ist unser Beschützer, der König der Geister.",
+          "en": "I have danced in the Barong dance since I was a child. The Barong is our protector, the king of the spirits."
+        },
+        {
+          "de": "Rangda bringt Unheil und Krankheit. Wenn sie und der Barong kämpfen, sehen wir, wie Gut und Böse miteinander ringen.",
+          "en": "Rangda brings misfortune and illness. When she and the Barong fight, we see good and evil wrestling with each other."
+        },
+        {
+          "de": "Die Masken sind für uns keine Verkleidung. Darum behandeln wir sie mit großer Ehrfurcht und bewahren sie im Tempel auf.",
+          "en": "For us the masks are not a costume. That is why we treat them with great reverence and keep them in the temple."
+        }
+      ],
+      "dank": {
+        "de": "Terima kasih, danke fürs Zuhören. Möge der Barong auch über dich wachen.",
+        "en": "Terima kasih, thank you for listening. May the Barong watch over you too."
+      }
+    }
+  },
+  "orang-bunian": {
+    "name": {
+      "de": "Orang Bunian",
+      "en": "Orang Bunian"
+    },
+    "hintergrund": {
+      "de": "Das »verborgene Volk« der malaiischen Welt: schöne, unsichtbare Menschen in Wäldern und Bergen, mit Familien und Königen.",
+      "en": "The 'hidden people' of the Malay world: beautiful, invisible people in forests and mountains, with families and kings."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Orang Bunian sind übernatürliche Wesen aus der Überlieferung der malaiischen Welt, also Malaysias, Singapurs, Bruneis und Indonesiens. Der Name bedeutet meist »verborgene Menschen«, aber auch »pfeifende Menschen«.",
+        "origin_and_history": "Die meisten Menschen können sie nicht sehen. Sie sollen schön sein, sich in alter südostasiatischer Kleidung zeigen und fast wie Menschen aussehen. Man erzählt, sie lebten tief in den Wäldern und Bergen Sumatras, Borneos und der Malaiischen Halbinsel, manchmal aber auch nahe bei Dörfern.",
+        "stories_and_traits": "Ihre Gesellschaft gleicht der des alten Malaya, mit Familien, Sippen und Königshäusern. Bevor Menschen ihr Gebiet betreten, sollen sie mit Bräuchen besänftigt werden. In manchen Geschichten heiratet ein Mann eine Bunian-Frau; als er zurückkehrt, sind viele Jahre vergangen, ähnlich wie bei Rip van Winkle.",
+        "today": "Orang Bunian gelten meist als freundlich. Auf modernen Bildern bekommen sie oft spitze Elfenohren oder lange Mäntel im Stil der Minangkabau. Bis heute erzählt man sich, man solle im Wald höflich sein.",
+        "think_about_it": "Viele Kulturen erzählen von einem verborgenen Volk, das neben uns lebt. Warum glaubst du, sind solche Geschichten so verbreitet?"
+      },
+      "en": {
+        "summary": "Orang bunian are supernatural beings from the traditions of the Malay world, that is Malaysia, Singapore, Brunei and Indonesia. The name usually means 'hidden people', but also 'whistling people'.",
+        "origin_and_history": "Most people cannot see them. They are said to be beautiful, to appear in old Southeast Asian clothing and to look almost like humans. People say they live deep in the forests and mountains of Sumatra, Borneo and the Malay Peninsula, but sometimes also near villages.",
+        "stories_and_traits": "Their society resembles that of old Malaya, with families, clans and royal houses. Before people enter their area, they are supposed to be appeased with customs. In some stories a man marries a bunian woman; when he returns, many years have passed, much as with Rip Van Winkle.",
+        "today": "Orang bunian are mostly seen as friendly. In modern pictures they often get pointed elf ears or long coats in the Minangkabau style. People still say you should be polite in the forest.",
+        "think_about_it": "Many cultures tell of a hidden people living alongside us. Why do you think such stories are so widespread?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Orang_bunian"
+    ],
+    "korrekturen": "Entwurf bestätigt (malaiische Welt, schön, unsichtbar, Wälder). Eine »Parallelwelt« und das Entführen von Menschen stehen nicht in der Quelle; stattdessen Heiratsgeschichten mit Zeitverschiebung. Der letzte Satz in »today« ist eine Verallgemeinerung der belegten Besänftigungsbräuche.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "help",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was bedeutet »Orang Bunian« meistens?",
+          "en": "What does 'orang bunian' usually mean?"
+        },
+        "antworten": {
+          "de": [
+            "Verborgene Menschen",
+            "Menschen des Meeres",
+            "Kleine Diebe"
+          ],
+          "en": [
+            "Hidden people",
+            "People of the sea",
+            "Little thieves"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was erlebt in manchen Geschichten ein Mann, der eine Bunian-Frau heiratet?",
+          "en": "In some stories, what happens to a man who marries a bunian woman?"
+        },
+        "antworten": {
+          "de": [
+            "Bei seiner Rückkehr sind viele Jahre vergangen",
+            "Er wird zu einem Vogel",
+            "Er vergisst seinen Namen"
+          ],
+          "en": [
+            "When he returns, many years have passed",
+            "He turns into a bird",
+            "He forgets his name"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Eine Großmutter sagt, im Wald solle man laut grüßen, denn man wisse nie, wessen Dorf man gerade durchquert.",
+      "en": "A grandmother says you should greet aloud in the forest, because you never know whose village you are crossing."
+    },
+    "gruss": {
+      "de": "Du kannst mich sehen? Das geschieht selten. Dann hilf mir doch bitte bei einer Kleinigkeit.",
+      "en": "You can see me? That rarely happens. Then please help me with a small thing."
+    },
+    "raetsel": null,
+    "hilfe": {
+      "gegenstand": "blume",
+      "bitte": {
+        "de": "Heute feiert unsere Prinzessin ein Fest, und mir fehlt eine Blume für ihr Haar. Bringst du mir eine aus der Menschenwelt?",
+        "en": "Today our princess holds a feast, and I lack a flower for her hair. Will you bring me one from the human world?"
+      },
+      "dank": {
+        "de": "Wie schön sie duftet! Die Prinzessin wird sich freuen. Du bist bei uns immer willkommen.",
+        "en": "How lovely it smells! The princess will be delighted. You are always welcome among us."
+      }
+    },
+    "gespraech": null
+  },
+  "nat": {
+    "name": {
+      "de": "Nat",
+      "en": "Nat"
+    },
+    "hintergrund": {
+      "de": "Geister Myanmars, die neben dem Buddhismus verehrt werden. Die 37 großen Nats waren oft Menschen, die ein tragisches Ende fanden.",
+      "en": "Spirits of Myanmar honoured alongside Buddhism. The 37 great nats were often people who met a tragic end."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Nats sind Geister oder Gottheiten, die in Myanmar (Birma) neben dem Buddhismus verehrt werden. Der Nat-Glaube ist älter als der Buddhismus im Land und hat sich mit ihm verbunden.",
+        "origin_and_history": "König Anawrahta von Bagan (Regierungszeit 1044–1077) legte eine offizielle Liste von 37 »großen Nats« fest. Die meisten von ihnen waren Menschen, die einen gewaltsamen Tod fanden. Anawrahta soll die Nats genutzt haben, um Menschen zum Buddhismus zu führen: Sie sollten für ihre alten Götter kommen und so den neuen Glauben kennenlernen.",
+        "stories_and_traits": "An der Spitze der Liste steht Thagyamin, ein buddhistischer Schutzgott. Jedes Dorf hat einen Schrein für seinen Schutz-Nat, und viele Häuser hängen eine Kokosnuss als Gabe in eine Ecke. Bei Festen tanzen Nat Kadaw, Geistermedien, durch die die Nats sprechen sollen.",
+        "today": "Wichtigster Pilgerort ist der Berg Popa, ein erloschener Vulkan bei Bagan. Große Feste wie das Taungbyone-Fest bei Mandalay ziehen viele Menschen an, auch wenn der Nat-Glaube heute an Bedeutung verliert.",
+        "think_about_it": "König Anawrahta verband einen alten Glauben mit einem neuen. Kennst du Feste oder Bräuche, in denen Altes und Neues zusammenkommen?"
+      },
+      "en": {
+        "summary": "Nats are spirits or deities honoured in Myanmar (Burma) alongside Buddhism. Nat belief is older than Buddhism in the country and has merged with it.",
+        "origin_and_history": "King Anawrahta of Bagan (reigned 1044–1077) set an official list of 37 'great nats'. Most of them were people who died violent deaths. Anawrahta is said to have used the nats to lead people to Buddhism: they would come for their old gods and so get to know the new faith.",
+        "stories_and_traits": "At the head of the list stands Thagyamin, a Buddhist protective god. Every village has a shrine for its guardian nat, and many houses hang a coconut in a corner as an offering. At festivals nat kadaw, spirit mediums through whom the nats are said to speak, dance.",
+        "today": "The most important pilgrimage site is Mount Popa, an extinct volcano near Bagan. Big festivals such as the Taungbyone festival near Mandalay draw many people, even though nat belief is losing importance today.",
+        "think_about_it": "King Anawrahta combined an old faith with a new one. Do you know festivals or customs in which old and new come together?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Nat_(spirit)"
+    ],
+    "korrekturen": "Entwurf bestätigt (37 Nats, oft gewaltsamer Tod, neben dem Buddhismus, Taungbyone, Popa, Nat Kadaw). Präzisiert: Thagyamin steht an der Spitze (»König« sagt die Quelle nicht); die Kokosnuss wird nicht ausdrücklich Min Mahagiri zugeordnet. Die Seite heißt inzwischen »Nat (deity)«. Lebende Tradition: Das Gespräch führt eine Nat Kadaw.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "talk",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wie viele »große Nats« legte König Anawrahta fest?",
+          "en": "How many 'great nats' did King Anawrahta set?"
+        },
+        "antworten": {
+          "de": [
+            "37",
+            "12",
+            "108"
+          ],
+          "en": [
+            "37",
+            "12",
+            "108"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was hängen viele Familien in Myanmar als Gabe für den Haus-Nat auf?",
+          "en": "What do many families in Myanmar hang up as an offering for the house nat?"
+        },
+        "antworten": {
+          "de": [
+            "Eine Kokosnuss",
+            "Eine Glocke",
+            "Einen Spiegel"
+          ],
+          "en": [
+            "A coconut",
+            "A bell",
+            "A mirror"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Ein Mönch lächelt und sagt, die Leute aus dem Dorf brächten am Fest der Nats ebenso gern Blumen zum Berg wie zur Pagode.",
+      "en": "A monk smiles and says the village people like to bring flowers to the mountain at the nat festival just as much as to the pagoda."
+    },
+    "gruss": {
+      "de": "Mingalaba! Du kommst gerade recht, das Fest beginnt. Komm, ich erzähle dir von den Geistern unseres Landes.",
+      "en": "Mingalaba! You are just in time, the festival is starting. Come, I'll tell you about the spirits of our land."
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": {
+      "saetze": [
+        {
+          "de": "Ich bin eine Nat Kadaw. Wenn die Musik spielt, tanze ich, und die Nats sprechen durch mich.",
+          "en": "I am a nat kadaw. When the music plays, I dance, and the nats speak through me."
+        },
+        {
+          "de": "Viele Nats waren einst Menschen mit einem traurigen Schicksal. Wir ehren sie, damit sie unser Dorf beschützen.",
+          "en": "Many nats were once people with a sad fate. We honour them so that they protect our village."
+        },
+        {
+          "de": "Wir gehen in die Pagode zu Buddha und bringen auch den Nats Gaben. Für uns gehört beides zusammen.",
+          "en": "We go to the pagoda to the Buddha and also bring gifts to the nats. For us both belong together."
+        }
+      ],
+      "dank": {
+        "de": "Danke, dass du zugehört hast. Mögen die Nats dir gewogen sein.",
+        "en": "Thank you for listening. May the nats be kind to you."
+      }
+    }
+  },
+  "bilu": {
+    "name": {
+      "de": "Bilu",
+      "en": "Bilu"
+    },
+    "hintergrund": {
+      "de": "Dämonen und Unholde aus Birma, berühmt aus dem Tanz. Furchterregend, doch der Dämon Dasagiri hat auch eine sanfte Seite.",
+      "en": "Demons and ogres from Burma, famous from dance. Fearsome, yet the demon Dasagiri also has a gentle side."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Bilu (auch Belu) sind Dämonen oder Unholde in der Überlieferung, im Tanz und im Theater Myanmars (Birmas). Sie können ihre Gestalt verändern.",
+        "origin_and_history": "Sie gelten als sehr alte Figuren; man erzählt, sie stammten von einem sagenhaften Volk, das vor etwa 4000 Jahren durch Indien und Birma zog. Buddhistische Schriften beschreiben sie als wild und von anderen Völkern gefürchtet.",
+        "stories_and_traits": "Im klassischen Tanz gibt es 24 Dämonenformen, jede mit eigenem Namen und eigener Rolle. Am bekanntesten ist Dasagiri aus dem indischen Ramayana. Er ist schrecklich anzusehen, hat aber eine sanfte Seite: In einem typischen Tanz bietet er einer jungen Frau Blumen an, sie weist ihn ab, und er zeigt seine Traurigkeit.",
+        "today": "Bilu-Tänze werden in Myanmar noch heute aufgeführt, und Dämonenmasken gehören zu vielen traditionellen Tänzen.",
+        "think_about_it": "Selbst der schreckliche Dasagiri kann traurig sein. Warum ist es spannend, wenn ein »Böser« in einer Geschichte auch Gefühle zeigt?"
+      },
+      "en": {
+        "summary": "Bilu (also belu) are demons or ogres in the folklore, dance and theatre of Myanmar (Burma). They can change their shape.",
+        "origin_and_history": "They are considered very old figures; it is said they come from a legendary people who roamed India and Burma about 4,000 years ago. Buddhist writings describe them as wild and feared by other peoples.",
+        "stories_and_traits": "In classical dance there are 24 demon forms, each with its own name and role. The best known is Dasagiri from the Indian Ramayana. He is terrible to look at but has a gentle side: in a typical dance he offers flowers to a young woman, she turns him down, and he shows his sadness.",
+        "today": "Bilu dances are still performed in Myanmar today, and demon masks are part of many traditional dances.",
+        "think_about_it": "Even the terrible Dasagiri can be sad. Why is it interesting when a 'villain' in a story also shows feelings?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Burmese_dance"
+    ],
+    "korrekturen": "Eigene Wikipedia-Seite gibt es nicht (404); gelesen wurde der Abschnitt »Bilu dance« der Seite »Burmese dance«. Dort steht nichts vom Menschenfressen und nichts davon, dass sie durch Klugheit besiegt werden; beides weggelassen. FSK von 12 auf null. Die Fortführung der Tänze heute ist allgemeines Wissen. Dünne Quelle.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "duel",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Wie viele klassische Dämonenformen gibt es im birmanischen Tanz?",
+          "en": "How many classical demon forms are there in Burmese dance?"
+        },
+        "antworten": {
+          "de": [
+            "24",
+            "7",
+            "100"
+          ],
+          "en": [
+            "24",
+            "7",
+            "100"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was tut der Dämon Dasagiri in einem typischen Tanz?",
+          "en": "What does the demon Dasagiri do in a typical dance?"
+        },
+        "antworten": {
+          "de": [
+            "Er bietet einer jungen Frau Blumen an",
+            "Er stiehlt den Mond",
+            "Er baut eine Pagode"
+          ],
+          "en": [
+            "He offers flowers to a young woman",
+            "He steals the moon",
+            "He builds a pagoda"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Eine Puppenspielerin erzählt, im Wald gehe einer mit roter Fratze und Hauern um, der schöner tanze als alle im Dorf.",
+      "en": "A puppeteer says someone with a red grimace and tusks roams the forest, who dances better than anyone in the village."
+    },
+    "gruss": {
+      "de": "Hoho! Ein Menschlein! Lauf weg oder kämpfe, aber steh nicht so da!",
+      "en": "Ho-ho! A little human! Run away or fight, but don't just stand there!"
+    },
+    "raetsel": null,
+    "hilfe": null,
+    "gespraech": null
+  },
+  "genderuwo": {
+    "name": {
+      "de": "Genderuwo",
+      "en": "Genderuwo"
+    },
+    "hintergrund": {
+      "de": "Großer, behaarter Geist aus Java, der in alten Gemäuern, feuchten Steinen und schattigen Bäumen wohnt. Manche sind gute Wächter.",
+      "en": "Large, hairy spirit from Java that dwells in old ruins, damp stones and shady trees. Some are good guardians."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Genderuwo ist ein Geistwesen aus der Überlieferung Javas in Indonesien. Er sieht aus wie ein großer, muskulöser, behaarter Affenmensch mit rötlich-schwarzer Haut.",
+        "origin_and_history": "Der Name stammt wohl vom altjavanischen und Sanskrit-Wort »Gandharva«, einem Himmelswesen. Bei den Sundanesen heißt er »Gandaruwa«. Er soll feuchte Steine, alte Gebäude, große schattige Bäume und dunkle, stille Ecken lieben; als Wohnorte nennt man etwa einen Teakwald bei Wonogiri.",
+        "stories_and_traits": "Die meisten Genderuwo gelten als Schabernack treibende, unheimliche Geister. Es heißt aber auch, manche seien gut und erschienen als alter Mann in weißem Gewand, der einen Ort bewacht.",
+        "today": "Der Genderuwo ist eine bekannte Gestalt in indonesischen Gruselfilmen, etwa »Gondoruwo« (1981), und taucht im indonesischen Videospiel »DreadOut« auf.",
+        "think_about_it": "Derselbe Geist kann Angst machen oder als guter Wächter erscheinen. Wovon hängt es ab, ob uns etwas Unbekanntes Angst macht?"
+      },
+      "en": {
+        "summary": "The genderuwo is a spirit being from the traditions of Java in Indonesia. It looks like a large, muscular, hairy ape-man with reddish-black skin.",
+        "origin_and_history": "The name probably comes from the Old Javanese and Sanskrit word 'gandharva', a heavenly being. Among the Sundanese it is called 'gandaruwa'. It is said to love damp stones, old buildings, big shady trees and dark, quiet corners; places named as its home include a teak forest near Wonogiri.",
+        "stories_and_traits": "Most genderuwo are thought of as mischievous, eerie spirits. But it is also said that some are good and appear as an old man in a white robe who guards a place.",
+        "today": "The genderuwo is a well-known figure in Indonesian horror films, such as 'Gondoruwo' (1981), and appears in the Indonesian video game 'DreadOut'.",
+        "think_about_it": "The same spirit can frighten people or appear as a good guardian. What decides whether something unknown frightens us?"
+      }
+    },
+    "quellen": [
+      "https://id.wikipedia.org/wiki/Genderuwo"
+    ],
+    "korrekturen": "Englische Wikipedia-Seite gibt es nicht (404); gelesen wurde die indonesische Seite. Bestätigt: Java, groß und behaart, alte Bäume und Gemäuer. Gestaltwandel und »Ängste von Männern« weggelassen (bzw. nicht kindgerecht). Ergänzt: Name von Gandharva, gute Wächtergestalt, Filme.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "by_alignment_roll",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Von welchem Wort stammt der Name Genderuwo wahrscheinlich?",
+          "en": "Which word does the name genderuwo probably come from?"
+        },
+        "antworten": {
+          "de": [
+            "Gandharva",
+            "Garuda",
+            "Gamelan"
+          ],
+          "en": [
+            "Gandharva",
+            "Garuda",
+            "Gamelan"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wie erscheinen gute Genderuwo der Überlieferung nach?",
+          "en": "According to tradition, how do good genderuwo appear?"
+        },
+        "antworten": {
+          "de": [
+            "Als alter Mann in weißem Gewand",
+            "Als kleines Kind mit Laterne",
+            "Als goldener Hirsch"
+          ],
+          "en": [
+            "As an old man in a white robe",
+            "As a small child with a lantern",
+            "As a golden deer"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Ein Junge erzählt, aus der Ruine am Dorfrand habe ihn ein großer, haariger Schatten beobachtet und dann gekichert.",
+      "en": "A boy says a big, hairy shadow watched him from the ruin at the edge of the village and then giggled."
+    },
+    "gruss": {
+      "de": "Hehehe … Ein großer, haariger Kerl tritt hinter dem Banyanbaum hervor. »Na, erschrocken?«",
+      "en": "Heh-heh-heh ... A big, hairy fellow steps out from behind the banyan tree. 'Well, scared?'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich habe viele Blätter, bin aber kein Baum. Ich habe einen Rücken, bin aber kein Tier. Was bin ich?",
+        "en": "I have many leaves, but I am not a tree. I have a spine, but I am not an animal. What am I?"
+      },
+      "antworten": {
+        "de": [
+          "Ein Buch",
+          "Ein Busch",
+          "Ein Fächer"
+        ],
+        "en": [
+          "A book",
+          "A bush",
+          "A fan"
+        ]
+      },
+      "geloest": {
+        "de": "Ein Buch! Hehe, du bist klüger, als du aussiehst. Geh nur weiter.",
+        "en": "A book! Heh-heh, you're cleverer than you look. Go on then."
+      },
+      "falsch": {
+        "de": "Hahaha! Falsch! Wer liest, wüsste es.",
+        "en": "Ha-ha-ha! Wrong! Anyone who reads would know."
+      }
+    },
+    "hilfe": {
+      "gegenstand": "werkzeug",
+      "bitte": {
+        "de": "Die alte Mauer, unter der ich wohne, bröckelt. Wenn sie einstürzt, habe ich kein Zuhause mehr. Bringst du mir einen Hammer?",
+        "en": "The old wall I live under is crumbling. If it collapses, I'll have no home. Will you bring me a hammer?"
+      },
+      "dank": {
+        "de": "Danke, Freund! Jetzt kann ich hier weiter wachen, und ich erschrecke dich auch nicht mehr. Versprochen.",
+        "en": "Thanks, friend! Now I can keep watch here, and I won't scare you any more. Promise."
+      }
+    },
+    "gespraech": null
+  },
+  "kuyang": {
+    "name": {
+      "de": "Kuyang",
+      "en": "Kuyang"
+    },
+    "hintergrund": {
+      "de": "Wesen aus dem Glauben Kalimantans: ein Mensch mit schwarzer Magie, dessen Kopf nachts fliegen soll. Gefürchtet bei Geburten.",
+      "en": "Being from the beliefs of Kalimantan: a person with black magic whose head is said to fly at night. Feared at childbirth."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Kuyang ist ein übernatürliches Wesen aus dem Glauben auf Kalimantan, dem indonesischen Teil der Insel Borneo. Man stellt sich darunter einen lebenden Menschen mit Kenntnissen der schwarzen Magie vor.",
+        "origin_and_history": "Der Glaube wird mit der alten Zeit der Hindu- und Kaharingan-Religion in Verbindung gebracht, etwa mit dem Königreich Kutai um das 4. Jahrhundert. Ähnliche Gestalten kennt man in ganz Südostasien: die Krasue in Thailand, die Penanggalan in Malaysia, den Leyak auf Bali und die Manananggal auf den Philippinen.",
+        "stories_and_traits": "Es heißt, nachts löse sich der Kopf des Kuyang vom Körper und fliege umher, besonders dort, wo eine Frau ein Kind bekommt. Zum Schutz bittet man einen Mann, der Gebete kennt, bei der Geburt zu wachen. In der Nachbarregion schützt man Häuser mit Dornenzweigen.",
+        "today": "Der Kuyang-Glaube lebt auf Kalimantan weiter. Die ähnliche thailändische Krasue ist ein beliebtes Thema in Gruselfilmen.",
+        "think_about_it": "Früher war eine Geburt für Mutter und Kind sehr gefährlich. Wie könnten Geschichten wie die vom Kuyang mit dieser Angst zusammenhängen?"
+      },
+      "en": {
+        "summary": "The kuyang is a supernatural being from the beliefs of Kalimantan, the Indonesian part of the island of Borneo. It is imagined as a living person with knowledge of black magic.",
+        "origin_and_history": "The belief is linked with the old era of the Hindu and Kaharingan religions, for example with the kingdom of Kutai around the 4th century. Similar figures are known throughout Southeast Asia: the krasue in Thailand, the penanggalan in Malaysia, the leyak on Bali and the manananggal in the Philippines.",
+        "stories_and_traits": "It is said that at night the kuyang's head leaves its body and flies about, especially where a woman is giving birth. For protection a man who knows prayers is asked to keep watch at the birth. In the neighbouring region houses are protected with thorny branches.",
+        "today": "Belief in the kuyang lives on in Kalimantan. The similar Thai krasue is a popular subject of horror films.",
+        "think_about_it": "In the past, giving birth was very dangerous for mother and child. How might stories like that of the kuyang be connected to this fear?"
+      }
+    },
+    "quellen": [
+      "https://id.wikipedia.org/wiki/Kuyang",
+      "https://en.wikipedia.org/wiki/Krasue"
+    ],
+    "korrekturen": "Die englische Seite »Kuyang« leitet auf »Krasue« (Thailand) weiter; für Kalimantan wurde die indonesische Seite gelesen. Bestätigt: schwarze Magie, fliegender Kopf, Gefahr bei Geburten, Verwandtschaft mit der Penanggalan. Dayak/Banjar werden nicht ausdrücklich genannt (Seite gehört zur Kategorie »Banjar-Mythologie«). Dornenzweige sind für Thailand/Kambodscha belegt. Organe und Blut weggelassen. Begegnung von duel auf riddle geändert: Der Kuyang gilt als lebender Mensch aus der Nachbarschaft, wie der Leyak; ein Kampf hieße, gegen eine verdächtigte Person zu kämpfen.",
+    "fsk": 12,
+    "fsk_grund": "Schwarze Magie, fliegender Kopf, Bedrohung bei Geburten.",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Auf welcher Insel ist der Kuyang-Glaube zu Hause?",
+          "en": "On which island is belief in the kuyang at home?"
+        },
+        "antworten": {
+          "de": [
+            "Borneo (Kalimantan)",
+            "Java",
+            "Sri Lanka"
+          ],
+          "en": [
+            "Borneo (Kalimantan)",
+            "Java",
+            "Sri Lanka"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Wie heißt ein ähnliches Wesen in Thailand?",
+          "en": "What is a similar being called in Thailand?"
+        },
+        "antworten": {
+          "de": [
+            "Krasue",
+            "Kappa",
+            "Kitsune"
+          ],
+          "en": [
+            "Krasue",
+            "Kappa",
+            "Kitsune"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Vor dem Haus, in dem ein Kind geboren werden soll, sitzt ein alter Mann die ganze Nacht und betet leise.",
+      "en": "In front of the house where a child is about to be born, an old man sits all night, quietly praying."
+    },
+    "gruss": {
+      "de": "Ein schwaches Licht schwebt über dem Fluss heran, ein Gesicht darin. »Errätst du, was ich frage, fliege ich weiter.«",
+      "en": "A faint light floats closer over the river, a face within it. 'If you guess what I ask, I'll fly on.'"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich fliege ohne Flügel und weine ohne Augen. Was bin ich?",
+        "en": "I fly without wings and cry without eyes. What am I?"
+      },
+      "antworten": {
+        "de": [
+          "Eine Wolke",
+          "Ein Vogel",
+          "Ein Blatt"
+        ],
+        "en": [
+          "A cloud",
+          "A bird",
+          "A leaf"
+        ]
+      },
+      "geloest": {
+        "de": "Eine Wolke … Dann ziehe ich mit ihr davon, weit weg von diesem Haus.",
+        "en": "A cloud ... Then I'll drift away with it, far from this house."
+      },
+      "falsch": {
+        "de": "Falsch. Schau zum Himmel, wenn es regnet.",
+        "en": "Wrong. Look at the sky when it rains."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  },
+  "kapre": {
+    "name": {
+      "de": "Kapre",
+      "en": "Kapre"
+    },
+    "hintergrund": {
+      "de": "Riese der Philippinen, der rauchend in großen Bäumen sitzt. Eher Schelm als Bösewicht, doch wer seinen Baum fällt, bekommt Ärger.",
+      "en": "Giant of the Philippines who sits smoking in big trees. More prankster than villain, but whoever fells his tree gets into trouble."
+    },
+    "wiki": {
+      "de": {
+        "summary": "Der Kapre ist ein Riese aus der philippinischen Überlieferung. Er ist groß, behaart und muskulös und sitzt oft rauchend auf großen Bäumen wie Akazien, Mangobäumen oder Banyan-Feigen, die man dort Balete nennt.",
+        "origin_and_history": "Der Name hat eine schwierige Geschichte: Er stammt vom arabisch-spanischen Wort »cafre« (Ungläubiger), mit dem spanische Kolonisten abwertend die Aeta bezeichneten, ein Volk der Philippinen. Die heutige Gestalt des Kapre ist von solchen Vorurteilen geprägt.",
+        "stories_and_traits": "Der Kapre gilt nicht unbedingt als böse. Er spielt Streiche und lässt Reisende im Wald oder sogar im eigenen Garten den Weg verlieren. Zeichen für ihn sind dicker Rauch aus einer Baumkrone, lautes Lachen aus dem Nichts und große Augen in der Nacht; Glühwürmchen sollen die Funken seiner Zigarre sein. Wird sein Baum gefällt, kann er sich rächen.",
+        "today": "Der Kapre taucht in philippinischen Comics wie »Darna« (1950er-Jahre), in Filmen und Serien auf. Fachleute erinnern daran, die Herkunft seines Namens kritisch zu sehen.",
+        "think_about_it": "Der Name des Kapre entstand aus einem Schimpfwort für ein echtes Volk. Warum ist es wichtig zu wissen, woher Wörter kommen?"
+      },
+      "en": {
+        "summary": "The kapre is a giant from Philippine tradition. He is tall, hairy and muscular and often sits smoking in big trees such as acacias, mango trees or banyan figs, called balete there.",
+        "origin_and_history": "The name has a difficult history: it comes from the Arabic-Spanish word 'cafre' (unbeliever), which Spanish colonists used as an insult for the Aeta, a people of the Philippines. The kapre's present-day form was shaped by such prejudices.",
+        "stories_and_traits": "The kapre is not necessarily thought of as evil. He plays pranks and makes travellers lose their way in the forest or even in their own garden. Signs of him are thick smoke from a treetop, loud laughter from nowhere and big eyes at night; fireflies are said to be the sparks of his cigar. If his tree is cut down, he may take revenge.",
+        "today": "The kapre appears in Philippine comics such as 'Darna' (1950s), in films and series. Experts remind us to look critically at the origin of his name.",
+        "think_about_it": "The kapre's name came from an insult for a real people. Why is it important to know where words come from?"
+      }
+    },
+    "quellen": [
+      "https://en.wikipedia.org/wiki/Kapre"
+    ],
+    "korrekturen": "Entwurf bestätigt (Riese, behaart, Bäume, Zigarre, Streiche, Verirren). Ergänzt: koloniale, abwertende Herkunft des Namens (Aeta), Glühwürmchen als Funken, Rache bei gefälltem Baum. Die Quelle trägt Hinweise auf Überarbeitungsbedarf.",
+    "fsk": null,
+    "fsk_grund": "",
+    "begegnung": "riddle",
+    "quiz": [
+      {
+        "frage": {
+          "de": "Was sollen Glühwürmchen nach der Überlieferung sein?",
+          "en": "According to tradition, what are fireflies said to be?"
+        },
+        "antworten": {
+          "de": [
+            "Funken von der Zigarre des Kapre",
+            "Die Augen von Waldgeistern",
+            "Verlorene Sterne"
+          ],
+          "en": [
+            "Sparks from the kapre's cigar",
+            "The eyes of forest spirits",
+            "Lost stars"
+          ]
+        }
+      },
+      {
+        "frage": {
+          "de": "Was ist ein Zeichen dafür, dass ein Kapre in der Nähe ist?",
+          "en": "What is a sign that a kapre is nearby?"
+        },
+        "antworten": {
+          "de": [
+            "Dicker Rauch aus einer Baumkrone",
+            "Ein Regenbogen in der Nacht",
+            "Frost auf den Blättern"
+          ],
+          "en": [
+            "Thick smoke from a treetop",
+            "A rainbow at night",
+            "Frost on the leaves"
+          ]
+        }
+      }
+    ],
+    "spur": {
+      "de": "Ein Bauer schimpft: Aus dem alten Mangobaum qualmt es schon wieder, und das Lachen hört man bis zum Feld.",
+      "en": "A farmer grumbles: smoke is coming out of the old mango tree again, and the laughter can be heard all the way to the field."
+    },
+    "gruss": {
+      "de": "Hohoho! Da unten! Ja, du! Schau nach oben! Hast du Lust auf ein Rätsel?",
+      "en": "Ho-ho-ho! Down there! Yes, you! Look up! Fancy a riddle?"
+    },
+    "raetsel": {
+      "frage": {
+        "de": "Ich steige auf, wenn etwas brennt, und doch kann mich niemand festhalten. Was bin ich?",
+        "en": "I rise when something burns, yet no one can hold on to me. What am I?"
+      },
+      "antworten": {
+        "de": [
+          "Rauch",
+          "Ein Funke",
+          "Ein Blatt"
+        ],
+        "en": [
+          "Smoke",
+          "A spark",
+          "A leaf"
+        ]
+      },
+      "geloest": {
+        "de": "Rauch! Hohoho, und davon mache ich jede Menge. Geh nur, ich lasse dich heute nicht im Kreis laufen.",
+        "en": "Smoke! Ho-ho-ho, and I make lots of it. Off you go, I won't make you walk in circles today."
+      },
+      "falsch": {
+        "de": "Hoho, nein! Schnupper mal, was hier aus meinem Baum kommt.",
+        "en": "Ho-ho, no! Sniff what's coming out of my tree."
+      }
+    },
+    "hilfe": null,
+    "gespraech": null
+  }
+}

@@ -1,0 +1,552 @@
+[
+ {
+  "id": "tiyanak",
+  "eintrag": {
+   "name": "Tiyanak",
+   "native": null,
+   "culture": "Philippines",
+   "category": "baby demon",
+   "region_group": "Southeast Asia",
+   "region": "philippines_more",
+   "description": "Demon that appears as a crying infant to lure travelers and then attacks.",
+   "stands_for": "Infant death and unbaptized babies.",
+   "interpretations": [
+    "Often said to be the spirit of an unbaptized child."
+   ],
+   "sources": [],
+   "research_note": "Verify."
+  },
+  "spiel": {
+   "creature_sim_id": "tiyanak",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 3,
+    "elu": 6,
+    "ali": -4,
+    "int": 2,
+    "soc": 3
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Demon that appears as a crying infant to lure travelers and then attacks.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "diwata",
+  "eintrag": {
+   "name": "Diwata",
+   "native": null,
+   "culture": "Philippines",
+   "category": "nature spirit",
+   "region_group": "Southeast Asia",
+   "region": "philippines_more",
+   "description": "Nature spirits or deities of forests, mountains and fields.",
+   "stands_for": "Guardianship of nature.",
+   "interpretations": [
+    "Some scholars see them as pre-colonial deities reframed as fairies."
+   ],
+   "sources": [],
+   "research_note": "Pre-colonial status is debated."
+  },
+  "spiel": {
+   "creature_sim_id": "diwata",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 3,
+   "stats": {
+    "mag": 8,
+    "phy": 3,
+    "elu": 7,
+    "ali": 3,
+    "int": 7,
+    "soc": 3
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "talk",
+   "fsk": null,
+   "background": "Nature spirits or deities of forests, mountains and fields.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "sigbin",
+  "eintrag": {
+   "name": "Sigbin",
+   "native": null,
+   "culture": "Visayan (Philippines)",
+   "category": "creature",
+   "region_group": "Southeast Asia",
+   "region": "philippines_more",
+   "description": "Goat-like creature that walks backward and drinks blood.",
+   "stands_for": "Hidden harm.",
+   "interpretations": [
+    "Details vary by island."
+   ],
+   "sources": [],
+   "research_note": "Verify Visayan sources."
+  },
+  "spiel": {
+   "creature_sim_id": "sigbin",
+   "class": "beast",
+   "cat": "cryptid",
+   "stars": 1,
+   "stats": {
+    "mag": 3,
+    "phy": 4,
+    "elu": 8,
+    "ali": -3,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Goat-like creature that walks backward and drinks blood.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "yara-me-yha-who",
+  "eintrag": {
+   "name": "Yara-ma-yha-who",
+   "native": null,
+   "culture": "Australia",
+   "category": "tree creature",
+   "region_group": "Oceania",
+   "region": "oceania",
+   "description": "Small red being that drops from fig trees to drain blood, swallow victims and spit them out.",
+   "stands_for": "A warning about resting under trees.",
+   "interpretations": [
+    "Seen as a children's cautionary tale; its details vary and have been influenced by later retellings."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "yara-me-yha-who",
+   "class": "folk",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 4,
+    "elu": 6,
+    "ali": -3,
+    "int": 2,
+    "soc": 4
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "canopy"
+   },
+   "encounter": "duel",
+   "fsk": 16,
+   "fsk_reason": "violence: drains and swallows victims",
+   "background": "Waits in a tree, drains victims through sucker fingers, then swallows and regurgitates them.",
+   "wiki": {
+    "summary": "The Yara-ma-yha-who is a small red being from an Aboriginal Australian story, living in fig trees.",
+    "origin_and_history": "The Ngarrindjeri writer David Unaipon recorded it in the 1920s. Another man first published his collection under his own name.",
+    "stories_and_traits": "It has suckers on its fingers and toes and a very large head. It drains and swallows a person and later spits them out, changed. The tale warns children not to wander alone.",
+    "today": "Unaipon is now recognised, and his book was published under his name in 2006.",
+    "think_about_it": "Why does it matter who gets credit for a story?",
+    "sources": [
+     "https://www.atlasobscura.com/articles/yara-ma-yha-who"
+    ]
+   },
+   "cat": "humanoid"
+  }
+ },
+ {
+  "id": "menehune",
+  "eintrag": {
+   "name": "Menehune",
+   "native": null,
+   "culture": "Hawaii",
+   "category": "builders",
+   "region_group": "Oceania",
+   "region": "oceania",
+   "description": "Small, skilled people who build fishponds and temples overnight.",
+   "stands_for": "Hidden skill and work done in secret.",
+   "interpretations": [
+    "Some scholars suggest the name relates to commoners or earlier settlers rather than small stature; accounts vary."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "menehune",
+   "class": "wild",
+   "stars": 2,
+   "stats": {
+    "mag": 4,
+    "phy": 4,
+    "elu": 8,
+    "ali": 2,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "canopy"
+   },
+   "encounter": "help",
+   "fsk": null,
+   "background": "Night builders of fishponds and walls, finishing before dawn.",
+   "wiki": {
+    "summary": "The menehune are small, skilled builders of Hawaiian tradition.",
+    "origin_and_history": "They are said to live hidden in forests and valleys. Scholars disagree about how old the stories are and where they come from.",
+    "stories_and_traits": "They work only at night, and what is not finished by dawn stays unfinished. Fishponds, walls and temples are credited to them, such as the Alekoko fishpond on Kauai.",
+    "today": "They appear as school mascots and in children's stories.",
+    "think_about_it": "Why might people credit hidden builders with great old structures? Who else could have built them?",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Menehune"
+    ]
+   },
+   "cat": "fae"
+  }
+ },
+ {
+  "id": "masalai",
+  "eintrag": {
+   "name": "Masalai",
+   "native": null,
+   "culture": "Papua New Guinea (Tok Pisin)",
+   "category": "place spirit",
+   "region_group": "Oceania",
+   "region": "polynesia_melanesia_micronesia",
+   "description": "Spirits tied to pools, mountains and other places that can bring illness if disturbed.",
+   "stands_for": "Land ownership and taboos.",
+   "interpretations": [
+    "Beliefs link place, clan and respect."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "masalai",
+   "class": "wild",
+   "cat": "nature_spirit",
+   "stars": 1,
+   "stats": {
+    "mag": 6,
+    "phy": 3,
+    "elu": 7,
+    "ali": -1,
+    "int": 5,
+    "soc": 1
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Spirits tied to pools, mountains and other places that can bring illness if disturbed.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kakamora",
+  "eintrag": {
+   "name": "Kakamora",
+   "native": null,
+   "culture": "Solomon Islands",
+   "category": "little people",
+   "region_group": "Oceania",
+   "region": "polynesia_melanesia_micronesia",
+   "description": "Small, hairy forest and cave dwellers with a reputation for stealing.",
+   "stands_for": "The wild edge of settled life.",
+   "interpretations": [
+    "Popularized abroad through animated film."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "kakamora",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 4,
+    "elu": 7,
+    "ali": -2,
+    "int": 4,
+    "soc": 2
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Small, hairy forest and cave dwellers with a reputation for stealing.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "veli",
+  "eintrag": {
+   "name": "Veli",
+   "native": null,
+   "culture": "Fiji",
+   "category": "little people",
+   "region_group": "Oceania",
+   "region": "polynesia_melanesia_micronesia",
+   "description": "Small forest spirits that can be playful or dangerous.",
+   "stands_for": "Caution in the forest.",
+   "interpretations": [
+    "Similar to little-people traditions worldwide."
+   ],
+   "sources": [],
+   "research_note": "Details written from memory and vary by community; some material is sacred or restricted. Consult community-held and Indigenous-authored sources first."
+  },
+  "spiel": {
+   "creature_sim_id": "veli",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 7,
+    "ali": 0,
+    "int": 4,
+    "soc": 3,
+    "ali_range": [
+     -2,
+     2
+    ]
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "by_alignment_roll",
+   "fsk": null,
+   "background": "Small forest spirits that can be playful or dangerous.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "asanbosam-sasabonsam",
+  "eintrag": {
+   "name": "Asanbosam / Sasabonsam",
+   "native": null,
+   "culture": "Akan (Ghana)",
+   "category": "forest monster",
+   "region_group": "Africa",
+   "region": "west_africa",
+   "description": "Tall forest creature with iron hooks for feet, said to sit in trees and snatch passers-by.",
+   "stands_for": "The danger of the deep forest.",
+   "interpretations": [
+    "Warns people against venturing into dense forest alone.",
+    "Sometimes treated as a vampiric being, a label influenced by outside observers."
+   ],
+   "sources": [],
+   "research_note": "Check Rattray and later Akan sources."
+  },
+  "spiel": {
+   "creature_sim_id": "asanbosam-sasabonsam",
+   "class": "folk",
+   "cat": "giant",
+   "stars": 1,
+   "stats": {
+    "mag": 2,
+    "phy": 7,
+    "elu": 6,
+    "ali": -4,
+    "int": 3,
+    "soc": 0
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Tall forest creature with iron hooks for feet, said to sit in trees and snatch passers-by.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "mmoatia",
+  "eintrag": {
+   "name": "Mmoatia",
+   "native": null,
+   "culture": "Akan (Ghana)",
+   "category": "forest dwarf",
+   "region_group": "Africa",
+   "region": "west_africa",
+   "description": "Small forest beings with backward-turned feet, said to help herbalists with knowledge of plants but to kidnap or trick people.",
+   "stands_for": "The forest as a source of medicine and risk.",
+   "interpretations": [
+    "The link to healers reflects the idea that plant knowledge comes from the wild and must be earned respectfully."
+   ],
+   "sources": [],
+   "research_note": "Check Akan sources."
+  },
+  "spiel": {
+   "creature_sim_id": "mmoatia",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 2,
+   "stats": {
+    "mag": 6,
+    "phy": 2,
+    "elu": 8,
+    "ali": 1,
+    "int": 6,
+    "soc": 3
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "riddle",
+   "fsk": null,
+   "background": "Small forest beings with backward-turned feet, said to help herbalists with knowledge of plants but to kidnap or trick people.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "adze-obayifo",
+  "eintrag": {
+   "name": "Adze / Obayifo",
+   "native": null,
+   "culture": "Ewe (Adze), Ashanti (Obayifo)",
+   "category": "vampiric witch",
+   "region_group": "Africa",
+   "region": "west_africa",
+   "description": "Spirit or witch that takes the form of a firefly or glowing light, sucking the blood or life of children and crops.",
+   "stands_for": "Envy, hidden harm and unexplained illness.",
+   "interpretations": [
+    "Witchcraft accusations help communities name sudden misfortune, and can lead to scapegoating.",
+    "The firefly image links a hidden threat with an everyday sight in the night."
+   ],
+   "sources": [],
+   "research_note": "Check Ewe and Ashanti sources for the firefly-vampire detail."
+  },
+  "spiel": {
+   "creature_sim_id": "adze-obayifo",
+   "class": "folk",
+   "cat": "shapeshifter",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 2,
+    "elu": 8,
+    "ali": -4,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Spirit or witch that takes the form of a firefly or glowing light, sucking the blood or life of children and crops.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ },
+ {
+  "id": "eloko",
+  "eintrag": {
+   "name": "Eloko",
+   "native": null,
+   "culture": "Mongo (DR Congo)",
+   "category": "forest dwarf",
+   "region_group": "Africa",
+   "region": "central_africa",
+   "description": "Small forest being with a body covered in grass or leaves, carrying a bell whose sound lures victims; may devour people.",
+   "stands_for": "The deceptive pull of the deep forest.",
+   "interpretations": [
+    "The bell is a sign that a lure can be sweet; some stories show elokos being tamed by trickery or kindness."
+   ],
+   "sources": [],
+   "research_note": "Check Mongo ethnography."
+  },
+  "spiel": {
+   "creature_sim_id": "eloko",
+   "class": "wild",
+   "cat": "fae",
+   "stars": 1,
+   "stats": {
+    "mag": 4,
+    "phy": 3,
+    "elu": 8,
+    "ali": -3,
+    "int": 3,
+    "soc": 1
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "duel",
+   "fsk": null,
+   "background": "Small forest being with a body covered in grass or leaves, carrying a bell whose sound lures victims; may devour people.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested"
+  }
+ },
+ {
+  "id": "kishi",
+  "eintrag": {
+   "name": "Kishi",
+   "native": null,
+   "culture": "Mbundu (Angola)",
+   "category": "two-faced demon",
+   "region_group": "Africa",
+   "region": "central_africa",
+   "description": "Being with a handsome human face on one side and a hyena face on the back of its head, who lures victims.",
+   "stands_for": "Deceit behind an attractive front.",
+   "interpretations": [
+    "A warning about appearances and about strangers, often told as a morality tale about hospitality and trust."
+   ],
+   "sources": [],
+   "research_note": "Check Mbundu sources."
+  },
+  "spiel": {
+   "creature_sim_id": "kishi",
+   "class": "shadow",
+   "cat": "demon",
+   "stars": 2,
+   "stats": {
+    "mag": 5,
+    "phy": 5,
+    "elu": 6,
+    "ali": -4,
+    "int": 5,
+    "soc": 3
+   },
+   "map": {
+    "region": "rainforest",
+    "area": "jungle"
+   },
+   "encounter": "duel",
+   "fsk": 12,
+   "background": "Being with a handsome human face on one side and a hyena face on the back of its head, who lures victims.",
+   "stats_note": "first draft, same scale as creature_sim.json, not yet playtested",
+   "fsk_reason": "violence or horror in the description"
+  }
+ }
+]
